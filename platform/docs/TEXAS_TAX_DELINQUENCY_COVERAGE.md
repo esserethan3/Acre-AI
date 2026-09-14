@@ -26,7 +26,7 @@ Each row is measured from a different artifact, and a county may sit in several 
 | Acquisition method verified | 17 | 4,209,451 | a route to the data was seen to work — a bulk file, an API or a per-account portal (CONFIRMED_* in the registry); a portal counts here and nowhere below |
 | Data acquired | 14 | 3,436,747 | bytes are on hand: a fetch succeeded in cad_local/.delinquency.json or a file is retained under cad_local/raw/tax_delinquency/<fips>/ |
 | Ingested | 12 | 3,058,012 | a QA report exists in reports/tax_delinquency/ with parsed records — the parser has run on the real file |
-| Reconciled to the county's own total | 4 | 438,361 | the QA report's reconciliation block says ok: our totals equal a figure the county itself states, to the cent |
+| Reconciled to the county's own total | 8 | 1,649,475 | the QA report's reconciliation block says ok: our totals equal a figure the county itself states, to the cent |
 | Parcel linkage verified | 12 | 3,058,012 | the QA report is publishable — the match gate passed (reject rate and match rate) and records attached to parcels by a verified identifier |
 | Results available in ACRE | 12 | 3,058,012 | the index a customer's search reads carries the collector's stamps and is at least as new as the county file, which is at least as new as the artifact |
 | Awaiting records, blocked or needing refresh | 231 | 6,534,421 | awaiting records (RECORDS_REQUEST_REQUIRED), BLOCKED, the last fetch failed, or the source date is older than the county's max_age_days — overlaps with every other stage |
@@ -35,113 +35,122 @@ All 254 counties are accounted for: every county is in *Researched*, and the 237
 
 ### The sale-list signal, kept apart from the seven
 
-The taxing units' delinquent-tax counsel publishes the properties it has in the foreclosure process (scheduled for a tax sale or resale, struck off and held for resale, or listed for a future sale) at taxsales.lgbs.com. `cli.py sales` reads it statewide and, for each county it names, matches the listings to parcels and checks every match against the listing's own point. That is the *tail* of delinquency: a parcel absent from the list is not thereby current, no county is counted as ingested or checked because of it, and it carries no money and no tax year.
+Two delinquent-tax counsel firms publish the properties they have in the foreclosure process. Linebarger Goggan Blair & Sampson lists statewide at taxsales.lgbs.com (scheduled for a tax sale or resale, struck off and held for resale, or listed for a future sale); `cli.py sales` reads it and, for each county it names, matches the listings to parcels and checks every match against the listing's own point. McCreary, Veselka, Bragg & Allen (MVBA) posts a PDF bid sheet per county sold in person each month and an in-trust list per county holding struck-off land at mvbalaw.com; `cli.py sales --provider mvba` reads those, matching on the district's own prop_id crosswalk (the sheets carry no point). Either is the *tail* of delinquency: a parcel absent from a list is not thereby current, no county is counted as ingested or checked because of it, a minimum bid is never a balance, and neither carries a tax year. A parcel on both lists is one parcel here.
 
 | Signal | Counties | Parcels named | Means |
 |---|---:|---:|---|
-| Sale list names parcels, gate passed | 36 | 2,614 | the delinquent-tax counsel's tax-sale list names parcels here and the run's gate passed (reports/tax_delinquency/<fips>_sales_qa.json publishable, at least one listing attached to a parcel) — a partial signal about the parcels it names, not coverage of the county, and not one of the seven |
-| …and the stage is in the ACRE index | 0 | — | the index a customer's search reads carries parcel.tax_sale_stage on at least one parcel, and sales artifact → county file → index are in that order of age |
+| Sale list names parcels, gate passed | 49 | 2,981 | the delinquent-tax counsel's tax-sale list names parcels here and the run's gate passed (reports/tax_delinquency/<fips>_sales_qa.json publishable, at least one listing attached to a parcel) — a partial signal about the parcels it names, not coverage of the county, and not one of the seven |
+| …and the stage is in the ACRE index | 13 | — | the index a customer's search reads carries parcel.tax_sale_stage on at least one parcel, and sales artifact → county file → index are in that order of age |
 
-Last complete statewide read: 2026-09-14. A match is made on the county's identifier basis (crosswalk, measured rule, registry statement, or verbatim equality); the *Within 2 km* column is proximity corroboration — the listing's geocoded point against the matched parcel's centroid — which can only detach a match, never make one.
+Linebarger: last complete read 2026-09-14, 44 counties, 2,831 parcels; MVBA: last complete read 2026-09-14, 5 counties, 150 parcels. A match is made on the county's identifier basis (crosswalk, measured rule, registry statement, or verbatim equality); the *Within 2 km* column is proximity corroboration — the listing's geocoded point against the matched parcel's centroid — which can only detach a match, never make one, and is blank where a publisher's list carries no point.
 
-| County | Listings | Attached | Parcels named | Basis | Within 2 km | Gate | In ACRE | Read |
-|---|---:|---:|---:|---|---:|---|---|---|
-| Anderson | 1 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
-| Angelina | 32 | 0 | 0 | rule | — | not published | no: no sale-list signal | 2026-09-14 |
-| Aransas | 6 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
-| Atascosa | 64 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
-| Bee | 4 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
-| Bexar | 70 | 69 | 69 | rule | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
-| Bosque | 18 | 15 | 15 | default | 94% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
-| Brooks | 6 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
-| Caldwell | 4 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
-| Cameron | 79 | 76 | 76 | rule | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
-| Camp | 1 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
-| Cass | 43 | 42 | 42 | rule | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
-| Cherokee | 10 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
-| Coleman | 8 | 8 | 8 | default | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
-| Collin | 1 | 1 | 1 | rule | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
-| Concho | 0 | 0 | 0 | — | — | passed | no: no sale-list signal | 2026-09-14 |
-| Dallas | 536 | 511 | 511 | registry | 99% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
-| DeWitt | 3 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
-| Delta | 2 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
-| Duval | 19 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
-| Ector | 48 | 46 | 46 | crosswalk | 98% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
-| El Paso | 41 | 41 | 41 | default | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
-| Ellis | 9 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
-| Erath | 2 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
-| Falls | 11 | 10 | 10 | default | 91% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
-| Fannin | 6 | 5 | 5 | default | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
-| Fort Bend | 11 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
-| Franklin | 2 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
-| Frio | 12 | 10 | 10 | default | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
-| Galveston | 173 | 163 | 163 | rule | 99% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
-| Goliad | 1 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
-| Gonzales | 13 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
-| Gregg | 35 | 1 | 1 | default | 100% | not published | no: no sale-list signal | 2026-09-14 |
-| Hamilton | 7 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
-| Hardin | 9 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
-| Harris | 392 | 184 | 184 | registry | 99% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
-| Hays | 10 | 6 | 6 | default | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
-| Henderson | 13 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
-| Hidalgo | 58 | 58 | 58 | default | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
-| Hopkins | 1 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
-| Houston | 3 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
-| Hunt | 66 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
-| Jackson | 17 | 15 | 15 | default | 94% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
-| Jasper | 143 | 142 | 142 | rule | 99% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
-| Jefferson | 223 | 221 | 221 | default | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
-| Jim Hogg | 7 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
-| Jim Wells | 23 | 22 | 22 | default | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
-| Kaufman | 12 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
-| Kerr | 9 | 7 | 7 | default | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
-| Kleberg | 7 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
-| La Salle | 8 | 5 | 5 | default | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
-| Lamar | 31 | 2 | 2 | default | 100% | not published | no: no sale-list signal | 2026-09-14 |
-| Leon | 84 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
-| Liberty | 113 | 82 | 82 | rule | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
-| Limestone | 6 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
-| Live Oak | 30 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
-| Llano | 18 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
-| Madison | 1 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
-| Marion | 22 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
-| Matagorda | 36 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
-| Maverick | 14 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
-| McLennan | 48 | 41 | 41 | default | 87% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
-| Montague | 7 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
-| Montgomery | 87 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
-| Morris | 6 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
-| Navarro | 204 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
-| Nueces | 48 | 47 | 47 | default | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
-| Orange | 223 | 220 | 220 | default | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
-| Panola | 1 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
-| Parker | 9 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
-| Pecos | 1 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
-| Polk | 19 | 19 | 19 | default | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
-| Red River | 24 | 12 | 12 | default | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
-| Reeves | 2 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
-| Robertson | 15 | 15 | 15 | default | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
-| Rockwall | 0 | 0 | 0 | — | — | passed | no: no sale-list signal | 2026-09-14 |
-| Rusk | 1 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
-| Sabine | 2 | 0 | 0 | registry | — | not published | no: no sale-list signal | 2026-09-14 |
-| San Augustine | 1 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
-| San Patricio | 109 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
-| Shelby | 13 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
-| Smith | 27 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
-| Starr | 44 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
-| Tarrant | 407 | 389 | 387 | crosswalk | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
-| Titus | 0 | 0 | 0 | — | — | passed | no: no sale-list signal | 2026-09-14 |
-| Tom Green | 5 | 5 | 5 | default | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
-| Tyler | 30 | 28 | 28 | default | 93% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
-| Upshur | 16 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
-| Val Verde | 33 | 31 | 31 | rule | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
-| Van Zandt | 4 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
-| Victoria | 55 | 45 | 45 | rule | 98% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
-| Wilson | 4 | 3 | 3 | default | 75% | not published | no: no sale-list signal | 2026-09-14 |
-| Wise | 15 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
-| Wood | 17 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
-| Zapata | 11 | 11 | 11 | default | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
-| Zavala | 15 | 14 | 14 | default | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| County | Source | Listings | Attached | Parcels named | Basis | Within 2 km | Gate | In ACRE | Read |
+|---|---|---:|---:|---:|---|---:|---|---|---|
+| Anderson | Linebarger | 1 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
+| Angelina | Linebarger | 32 | 30 | 30 | crosswalk | 94% | passed | yes | 2026-09-14 |
+| Aransas | Linebarger | 6 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
+| Atascosa | Linebarger | 64 | 58 | 58 | crosswalk | 94% | passed | yes | 2026-09-14 |
+| Bandera | MVBA | 28 | 28 | 28 | crosswalk | — | passed | yes | 2026-09-14 |
+| Bee | Linebarger | 4 | 3 | 3 | crosswalk | 100% | passed | yes | 2026-09-14 |
+| Bexar | Linebarger | 70 | 69 | 69 | rule | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Bosque | Linebarger | 18 | 15 | 15 | default | 94% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Brooks | Linebarger | 6 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
+| Brown | MVBA | 27 | 27 | 27 | crosswalk | — | passed | yes | 2026-09-14 |
+| Caldwell | Linebarger | 4 | 2 | 2 | crosswalk | 100% | passed | yes | 2026-09-14 |
+| Cameron | Linebarger | 79 | 76 | 76 | rule | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Camp | Linebarger | 1 | 1 | 1 | crosswalk | 100% | passed | yes | 2026-09-14 |
+| Cass | Linebarger | 43 | 42 | 42 | rule | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Cherokee | Linebarger | 10 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
+| Coleman | Linebarger | 8 | 8 | 8 | default | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Collin | Linebarger | 1 | 1 | 1 | rule | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Concho | Linebarger | 2 | 2 | 0 | — | — | not published | no: no sale-list signal | — |
+| Dallas | Linebarger | 536 | 511 | 511 | registry | 99% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| DeWitt | Linebarger | 3 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
+| Delta | Linebarger | 2 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
+| Duval | Linebarger | 19 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
+| Ector | Linebarger | 48 | 46 | 46 | crosswalk | 98% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| El Paso | Linebarger | 41 | 41 | 41 | default | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Ellis | Linebarger | 9 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
+| Erath | Linebarger | 2 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
+| Falls | Linebarger | 11 | 10 | 10 | default | 91% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Fannin | Linebarger | 6 | 5 | 5 | default | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Fort Bend | Linebarger | 11 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
+| Franklin | Linebarger | 2 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
+| Freestone | MVBA | 29 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
+| Frio | Linebarger | 12 | 10 | 10 | default | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Galveston | Linebarger | 173 | 163 | 163 | rule | 99% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Goliad | Linebarger | 1 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
+| Gonzales | Linebarger | 13 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
+| Gregg | Linebarger | 35 | 1 | 0 | — | — | not published | no: no sale-list signal | — |
+| Hamilton | Linebarger | 7 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
+| Hardin | Linebarger | 9 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
+| Harris | Linebarger | 392 | 184 | 184 | registry | 99% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Hays | Linebarger | 10 | 6 | 6 | default | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Henderson | Linebarger | 13 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
+| Hidalgo | Linebarger | 58 | 58 | 58 | default | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Hill | MVBA | 58 | 58 | 58 | crosswalk | — | passed | yes | 2026-09-14 |
+| Hopkins | Linebarger | 1 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
+| Houston | Linebarger | 3 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
+| Hunt | Linebarger | 66 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
+| Jackson | Linebarger | 17 | 15 | 15 | default | 94% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Jasper | Linebarger | 143 | 142 | 142 | rule | 99% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Jefferson | Linebarger | 223 | 221 | 221 | default | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Jim Hogg | Linebarger | 7 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
+| Jim Wells | Linebarger | 23 | 22 | 22 | default | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Kaufman | Linebarger | 12 | 11 | 11 | crosswalk | 100% | passed | yes | 2026-09-14 |
+| Kerr | Linebarger | 9 | 7 | 7 | default | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Kleberg | Linebarger | 7 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
+| La Salle | Linebarger | 8 | 5 | 5 | default | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Lamar | Linebarger | 31 | 2 | 0 | — | — | not published | no: no sale-list signal | — |
+| Lampasas | MVBA | 8 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
+| Leon | Linebarger | 84 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
+| Liberty | Linebarger | 113 | 82 | 82 | rule | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Limestone | Linebarger | 6 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
+| Live Oak | Linebarger | 30 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
+| Llano | Linebarger | 18 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
+| Madison | Linebarger | 1 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
+| Marion | Linebarger | 22 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
+| Mason | MVBA | 7 | 4 | 0 | — | — | not published | no: no sale-list signal | — |
+| Matagorda | Linebarger | 36 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
+| Maverick | Linebarger | 14 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
+| McLennan | Linebarger | 48 | 41 | 41 | default | 87% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Midland | MVBA | 19 | 18 | 18 | crosswalk | — | passed | yes | 2026-09-14 |
+| Montague | Linebarger | 7 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
+| Montgomery | Linebarger | 87 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
+| Morris | Linebarger | 6 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
+| Navarro | Linebarger | 204 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
+| Newton | MVBA | 22 | 20 | 19 | crosswalk | — | passed | yes | 2026-09-14 |
+| Nueces | Linebarger | 48 | 47 | 47 | default | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Orange | Linebarger | 223 | 220 | 220 | default | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Panola | Linebarger | 1 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
+| Parker | Linebarger | 9 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
+| Pecos | Linebarger | 1 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
+| Polk | Linebarger | 19 | 19 | 19 | default | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Red River | Linebarger | 24 | 12 | 12 | default | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Reeves | Linebarger | 2 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
+| Robertson | Linebarger | 15 | 15 | 15 | default | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Rockwall | Linebarger | 1 | 1 | 0 | — | — | not published | no: no sale-list signal | — |
+| Runnels | MVBA | 1 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
+| Rusk | Linebarger | 1 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
+| Sabine | Linebarger | 2 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
+| San Augustine | Linebarger | 1 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
+| San Patricio | Linebarger | 109 | 100 | 100 | crosswalk | 97% | passed | yes | 2026-09-14 |
+| Shelby | Linebarger | 13 | 12 | 12 | crosswalk | 100% | passed | yes | 2026-09-14 |
+| Smith | Linebarger | 27 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
+| Starr | Linebarger | 44 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
+| Tarrant | Linebarger | 407 | 389 | 387 | crosswalk | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Titus | Linebarger | 4 | 4 | 0 | — | — | not published | no: no sale-list signal | — |
+| Tom Green | Linebarger | 5 | 5 | 5 | default | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Tyler | Linebarger | 30 | 28 | 28 | default | 93% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Upshur | Linebarger | 16 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
+| Val Verde | Linebarger | 33 | 31 | 31 | rule | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Van Zandt | Linebarger | 4 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
+| Victoria | Linebarger | 55 | 45 | 45 | rule | 98% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Wilson | Linebarger | 4 | 3 | 0 | — | — | not published | no: no sale-list signal | — |
+| Wise | Linebarger | 15 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
+| Wood | Linebarger | 17 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
+| Zapata | Linebarger | 11 | 11 | 11 | default | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Zavala | Linebarger | 15 | 14 | 14 | default | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
 
 ### Where each county with data on hand stands
 
@@ -149,13 +158,13 @@ Freshness is a separate column from status: a county can be fully published and 
 
 | County | Acquired | Ingested | Reconciled | Linkage | In ACRE | Source date | Days old | Limit | Fresh | Last fetch | Waiting because |
 |---|---|---|---|---|---|---|---:|---:|---|---|---|
-| Angelina | yes | yes | no | yes | yes | — | — | — | — | 2026-09-14 | — |
+| Angelina | yes | yes | yes | yes | yes | — | — | — | — | 2026-09-14 | — |
 | Bell | yes | yes | no | yes | yes | 2026-07-17 | 59 | 120 | yes | 2026-09-12 | — |
 | Cameron | yes | yes | no | yes | yes | — | — | — | — | 2026-09-11 | — |
-| Collin | yes | yes | no | yes | yes | — | — | — | — | 2026-09-14 | — |
-| Dallas | yes | yes | no | yes | yes | — | — | — | — | 2026-09-14 | — |
+| Collin | yes | yes | yes | yes | yes | — | — | — | — | 2026-09-14 | — |
+| Dallas | yes | yes | yes | yes | yes | 2026-09-14 | 0 | — | — | 2026-09-14 | — |
 | Denton | yes | no | no | no | no: no delinquency artifact (platform/delinquency/cli.py update) | — | — | — | — | — | — |
-| Ector | yes | yes | no | yes | yes | 2026-08-20 | 25 | 60 | yes | 2026-09-14 | — |
+| Ector | yes | yes | yes | yes | yes | 2026-08-20 | 25 | 60 | yes | 2026-09-14 | — |
 | Kendall | yes | no | no | no | no: no delinquency artifact (platform/delinquency/cli.py update) | 2026-08-31 | 14 | 120 | yes | — | — |
 | Midland | yes | yes | yes | yes | yes | 2025-12-31 | 257 | 400 | yes | 2026-09-12 | — |
 | Sabine | yes | yes | yes | yes | yes | 2026-07-27 | 49 | 400 | yes | 2026-09-12 | — |
@@ -183,17 +192,17 @@ Availability and usefulness are different questions. `Access` and `Automation` a
 
 | County | Access | Automation | Semantic | Match | Reconciled | Current year | Tax suit | Vendor |
 |---|---|---|---|---:|---|---|---|---|
-| Angelina | BULK_DOWNLOAD | AUTOMATED | MEDIUM | 68.7% | NOT_ATTEMPTED | INCLUDED_COUNTY_ASSERTS | CONFIRMED | ACT 'trwfile' delinquent export (CONFIRMED) |
+| Angelina | BULK_DOWNLOAD | AUTOMATED | MEDIUM | 68.7% | PASSED | INCLUDED_COUNTY_ASSERTS | CONFIRMED | ACT 'trwfile' delinquent export (CONFIRMED) |
 | Bell | BULK_DOWNLOAD | AUTOMATED | MEDIUM | 84.6% | NO_AGGREGATE_PUBLISHED | SOURCE_IS_DELINQUENT_ONLY | NONE_IN_SOURCE | PACS condensed delinquent roll (workbook) (CONFIRMED) |
-| Cameron | BULK_DOWNLOAD | AUTOMATED | HIGH | 99.5% | PARTIAL | EXCLUDED_NOT_ASSERTED | POSSIBLE | EZ-TAX 3.6 (CONFIRMED) |
+| Cameron | BULK_DOWNLOAD | AUTOMATED | HIGH | 99.5% | NO_AGGREGATE_PUBLISHED | EXCLUDED_NOT_ASSERTED | POSSIBLE | EZ-TAX 3.6 (CONFIRMED) |
 | Collin | BULK_DOWNLOAD | AUTOMATED | HIGH | 76.7% | PASSED | SOURCE_IS_DELINQUENT_ONLY | UNKNOWN | AM/AR receivable family (PROBABLE) |
-| Dallas | BULK_DOWNLOAD | AUTOMATED | HIGH | 71.5% | NO_AGGREGATE_PUBLISHED | INCLUDED_COUNTY_ASSERTS | CONFIRMED | Dallas TRW (county-built) (CONFIRMED) |
-| Ector | BULK_DOWNLOAD | AUTOMATED | HIGH | 95.7% | NOT_ATTEMPTED | INCLUDED_COUNTY_ASSERTS | CONFIRMED | ACT TRW unpaid-balance file (CONFIRMED) |
+| Dallas | BULK_DOWNLOAD | AUTOMATED | HIGH | 71.5% | PASSED | INCLUDED_COUNTY_ASSERTS | CONFIRMED | Dallas TRW (county-built) (CONFIRMED) |
+| Ector | BULK_DOWNLOAD | AUTOMATED | HIGH | 95.7% | PASSED | INCLUDED_COUNTY_ASSERTS | CONFIRMED | ACT TRW unpaid-balance file (CONFIRMED) |
 | Midland | BULK_DOWNLOAD | AUTOMATED | HIGH | 92.2% | PASSED | SOURCE_IS_DELINQUENT_ONLY | CONFIRMED | Collection-system delinquent attorney export (export_dlqatty) (CONFIRMED) |
 | Sabine | BULK_DOWNLOAD | AUTOMATED | HIGH | 79.1% | PASSED | SOURCE_IS_DELINQUENT_ONLY | CONFIRMED | Collection-system delinquent attorney export (export_dlqatty) (CONFIRMED) |
 | Tarrant | BULK_DOWNLOAD | AUTOMATED | HIGH | 98.2% | PARTIAL | EXCLUDED_NOT_ASSERTED | CONFIRMED | AM/AR receivable family (PROBABLE) |
 | Taylor | BULK_DOWNLOAD | AUTOMATED | HIGH | 90.0% | PASSED | SOURCE_IS_DELINQUENT_ONLY | POSSIBLE | True Automation Collection Transfer File 8.0.50.x / 8_1_0_x (CONFIRMED) |
-| Travis | BULK_DOWNLOAD | AUTOMATED | LOW | 90.5% | NOT_ATTEMPTED | INCLUDED_COUNTY_ASSERTS | CONFIRMED | Travis delinquent open-data CSV (CONFIRMED) |
+| Travis | BULK_DOWNLOAD | AUTOMATED | LOW | 90.5% | NO_AGGREGATE_PUBLISHED | INCLUDED_COUNTY_ASSERTS | CONFIRMED | Travis delinquent open-data CSV (CONFIRMED) |
 | Williamson | BULK_DOWNLOAD | AUTOMATED | HIGH | 86.4% | PASSED | EXCLUDED_NOT_ASSERTED | UNKNOWN | Fixed-Width Data Export (WTAXSaaS / ATC-Orion family) layout 08.21.19 (CONFIRMED) |
 | Denton | BULK_DOWNLOAD | BUILDABLE | MEDIUM | — | NOT_ATTEMPTED | SOURCE_IS_DELINQUENT_ONLY | UNKNOWN | AM/AR receivable family (PROBABLE) |
 | Kendall | BULK_DOWNLOAD | BUILDABLE | HIGH | — | NOT_ATTEMPTED | INCLUDED_COUNTY_ASSERTS | NONE_IN_SOURCE | True Automation PACS condensed delinquent roll (CONFIRMED) |
@@ -450,13 +459,13 @@ Availability and usefulness are different questions. `Access` and `Automation` a
 | Aransas | 48007 | Anna Marshall | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Archer | 48009 | Dawn Vieth | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Armstrong | 48011 | Jamie Craig | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
-| Atascosa | 48013 | Loretta Holley | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
+| Atascosa | 48013 | Loretta Holley | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN | CROSSWALK FROM THE DISTRICT'S OWN EXPORT (2026-09-14): the sale list writes the district's prop_id (63 of 64 in the CAD's export); crosswalk |
 | Austin | 48015 | Kim Rinn | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Bailey | 48017 | Maria Gonzalez | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
-| Bandera | 48019 | Andrea Jankoski | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
+| Bandera | 48019 | Andrea Jankoski | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN | CROSSWALK FROM THE DISTRICT'S OWN EXPORT (2026-09-14): MVBA's bid sheet (10 tracts) and the county's land-held-in-trust list (18 suited rows |
 | Bastrop | 48021 | Ms. Ellen Owens | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Baylor | 48023 | Jeanette Holub | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
-| Bee | 48025 | Michelle Matus | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
+| Bee | 48025 | Michelle Matus | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN | CROSSWALK FROM THE DISTRICT'S OWN EXPORT (2026-09-14): the sale list writes the district's prop_id (4 of 4 in the CAD's export); crosswalk E |
 | Bell | 48027 | Tax Appraisal District of Bell County (the CAD collects; the county contracts collection to it) | bulk_download | yes | no | yes | CONFIRMED_AUTOMATED | HIGH | UNKNOWN | A good illustration of why the collector must be identified rather than assumed: in Bell the appraisal district collects, and the delinquent |
 | Bexar | 48029 | Bexar County Tax Assessor-Collector | contracted_portal | no | no | partial | PARTIAL | LOW | UNKNOWN | PARTIAL — the contracted portal is the county's public tax system and per-account balances exist, but it is not yet verified that the portal |
 | Blanco | 48031 | Kristen Spies | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
@@ -468,14 +477,14 @@ Availability and usefulness are different questions. `Access` and `Automation` a
 | Brewster | 48043 | Sylvia Vega | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Briscoe | 48045 | Jon Etta Ziegler | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Brooks | 48047 | Sheriff Benny Martinez | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
-| Brown | 48049 | — | — | — | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
+| Brown | 48049 | — | — | — | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN | CROSSWALK FROM THE DISTRICT'S OWN EXPORT (2026-09-14): MVBA's in-trust list (27 tracts, each struck off at an earlier sale on the date the s |
 | Burleson | 48051 | Jessica Lucero | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Burnet | 48053 | DeAnne Fisher | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
-| Caldwell | 48055 | Debbie Sanders | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
+| Caldwell | 48055 | Debbie Sanders | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN | CROSSWALK FROM THE DISTRICT'S OWN EXPORT (2026-09-14): the sale list writes the district's prop_id for 2 of its 4 listings (the other two ar |
 | Calhoun | 48057 | Kerri Boyd | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Callahan | 48059 | — | printed_roll_pdf | yes | no | no | RECORDS_REQUEST_REQUIRED | HIGH | UNKNOWN | Callahan CAD publishes a 'Tax Roll' for each year 2020-2025 from its front-page menu |
 | Cameron | 48061 | Cameron County Tax Office (Tax Assessor-Collector) | bulk_download | yes | no | yes | CONFIRMED_AUTOMATED | HIGH | WEEKLY | Tenth-largest county in ACRE (175,338 parcels) |
-| Camp | 48063 | Mary Huffman | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
+| Camp | 48063 | Mary Huffman | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN | CROSSWALK FROM THE DISTRICT'S OWN EXPORT (2026-09-14): the sale list writes the district's prop_id (1 of 1); crosswalk EXACT; 1 attached, wi |
 | Carson | 48065 | Ashley Montgomery | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Cass | 48067 | Angela Young | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Castro | 48069 | Connie Gilbreath | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
@@ -524,7 +533,7 @@ Availability and usefulness are different questions. `Access` and `Automation` a
 | Foard | 48155 | Perry Shaw | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Fort Bend | 48157 | Fort Bend County Tax Assessor-Collector | contracted_portal | no | no | partial | PARTIAL | LOW | UNKNOWN | PARTIAL — actweb |
 | Franklin | 48159 | Melissa McSwain Clawson | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
-| Freestone | 48161 | Daniel Ralstin | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
+| Freestone | 48161 | Daniel Ralstin | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN | MVBA SALE LIST (2026-09-14): MVBA's October 2026 bid sheet names 22 tracts under 29 accounts (46729000001, 00456-00039-04000-000000 …), none |
 | Frio | 48163 | Anna Alaniz | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Gaines | 48165 | — | appraisal_roll_only | yes | no | no | RECORDS_REQUEST_REQUIRED | HIGH | UNKNOWN | Thirteen pages read, twelve of them about property tax |
 | Galveston | 48167 | Galveston County Tax Assessor-Collector | contracted_portal | no | no | partial | PARTIAL | LOW | UNKNOWN | PARTIAL — acttax portal linked from the county's Lookup/Pay Property Taxes page |
@@ -552,7 +561,7 @@ Availability and usefulness are different questions. `Access` and `Automation` a
 | Hemphill | 48211 | Chris Jackson | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Henderson | 48213 | Peggy Goodall | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Hidalgo | 48215 | Hidalgo County Tax Assessor-Collector | none_found | no | no | no | RECORDS_REQUEST_REQUIRED | LOW | UNKNOWN | Weakly researched: the tax assessor-collector's own site was not reached directly |
-| Hill | 48217 | Krystal Hightower | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
+| Hill | 48217 | Krystal Hightower | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN | CROSSWALK FROM THE DISTRICT'S OWN EXPORT (2026-09-14): MVBA's bid sheet writes the district's prop_id (58 of 58 in Hill CAD's export); cross |
 | Hockley | 48219 | — | — | — | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Hood | 48221 | Andrea Ferguson | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Hopkins | 48223 | Chasity Campbell | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
@@ -572,7 +581,7 @@ Availability and usefulness are different questions. `Access` and `Automation` a
 | Johnson | 48251 | Johnson County Tax Assessor-Collector (Scott Porter) | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Jones | 48253 | Gloria Little | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Karnes | 48255 | Tammy Braudaway | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
-| Kaufman | 48257 | Kaufman County Tax Assessor-Collector (Teressa Floyd) | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
+| Kaufman | 48257 | Kaufman County Tax Assessor-Collector (Teressa Floyd) | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN | CROSSWALK FROM THE DISTRICT'S OWN EXPORT (2026-09-14): the sale list writes the district's prop_id (11 of 12 in the CAD's export); crosswalk |
 | Kendall | 48259 | — | bulk_download | yes | no | yes | CONFIRMED_DOWNLOAD | HIGH | UNKNOWN | Found only because relabel recovered the county's own link text: the file is called KENDALL-COUNTY-AS-OF-8-31-26 |
 | Kenedy | 48261 | Irma Longoria | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Kent | 48263 | William D. Scogin | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
@@ -585,7 +594,7 @@ Availability and usefulness are different questions. `Access` and `Automation` a
 | La Salle | 48283 | — | — | — | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Lamar | 48277 | Brooke Hill | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Lamb | 48279 | Tammy Kirkland | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
-| Lampasas | 48281 | Betty Salinas | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
+| Lampasas | 48281 | Betty Salinas | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN | MVBA SALE LIST (2026-09-14): MVBA's October 2026 bid sheet names 7 tracts under twelve-digit zero-padded accounts (000000000068 …), the dist |
 | Lavaca | 48285 | Deborah Sevcik | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Lee | 48287 | David Matthijetz, AAP | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Leon | 48289 | Victoria Willis | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
@@ -600,7 +609,7 @@ Availability and usefulness are different questions. `Access` and `Automation` a
 | Madison | 48313 | Karen Lane | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Marion | 48315 | Karen Jones | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Martin | 48317 | — | — | — | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
-| Mason | 48319 | Sheriff Joe Lancaster | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
+| Mason | 48319 | Sheriff Joe Lancaster | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN | MVBA SALE LIST (2026-09-14): MVBA's October 2026 bid sheet names 5 tracts under 7 accounts (2501, 10389, 1795 …); 4 of 7 equal an ACRE apn v |
 | Matagorda | 48321 | Becky Cook | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Maverick | 48323 | Ruben Montemayor | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | McCulloch | 48307 | Silvia Campos | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
@@ -618,8 +627,8 @@ Availability and usefulness are different questions. `Access` and `Automation` a
 | Morris | 48343 | — | BULK_FILE | yes | no | partial | PARTIAL | HIGH | UNKNOWN |  |
 | Motley | 48345 | — | — | — | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Nacogdoches | 48347 | — | — | — | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
-| Navarro | 48349 | Mike Dowd | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
-| Newton | 48351 | Tracy M Noble | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
+| Navarro | 48349 | Mike Dowd | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN | SALE-LIST NAMESPACE (2026-09-14): Linebarger's list names 204 Navarro properties under five-digit accounts; ACRE's Navarro apn is a dotted m |
+| Newton | 48351 | Tracy M Noble | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN | CROSSWALK FROM THE DISTRICT'S OWN EXPORT (2026-09-14): MVBA's bid sheet writes the geo_id and the prop_id side by side (000565-001000/18953) |
 | Nolan | 48353 | — | — | — | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Nueces | 48355 | — | — | — | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Ochiltree | 48357 | Angel Hernandez | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
@@ -643,17 +652,17 @@ Availability and usefulness are different questions. `Access` and `Automation` a
 | Roberts | 48393 | Hether Williams | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Robertson | 48395 | Michael Brewer | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Rockwall | 48397 | Kim Sweet | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
-| Runnels | 48399 | — | — | — | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
+| Runnels | 48399 | — | — | — | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN | MVBA SALE LIST (2026-09-14): MVBA's in-trust list names one struck-off property (struck off 2023-04-04) under an R-prefixed account; Runnels |
 | Rusk | 48401 | Nesha Partin | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Sabine | 48403 | — | bulk_download | yes | no | yes | CONFIRMED_AUTOMATED | MEDIUM | UNKNOWN | The county publishes no layout and no totals, so column meanings rest on their headers |
 | San Augustine | 48405 | Regina Barthol | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | San Jacinto | 48407 | Betty Davis | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
-| San Patricio | 48409 | Marcela Thormaehlen | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
+| San Patricio | 48409 | Marcela Thormaehlen | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN | CROSSWALK FROM THE DISTRICT'S OWN EXPORT (2026-09-14): the sale list writes the district's prop_id (96 of 109 in the CAD's export; the five- |
 | San Saba | 48411 | Sheriff David Jenkins | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Schleicher | 48413 | Vanessa Covarrubiaz | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Scurry | 48415 | Jana Young | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Shackelford | 48417 | Edward Miller | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
-| Shelby | 48419 | Debora Riley | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
+| Shelby | 48419 | Debora Riley | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN | CROSSWALK FROM THE DISTRICT'S OWN EXPORT (2026-09-14): the sale list writes the district's twelve-digit zero-padded prop_id (12 of 13); cros |
 | Sherman | 48421 | Kalee Flippin | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Smith | 48423 | Smith County Tax Assessor-Collector | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Somervell | 48425 | April Gann | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |

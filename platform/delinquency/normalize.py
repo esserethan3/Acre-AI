@@ -116,6 +116,13 @@ def parse_implied_decimal(value, places: int = 2, *, field: str = "amount") -> D
         return None
     neg = s.startswith("-")
     s = s.lstrip("-").strip()
+    # A sign written INSIDE the zero padding. Williamson's export spells -$0.01
+    # as "000000-001": the field is right-justified digits and the minus takes
+    # the place of a leading zero. Read literally it is not a number at all and
+    # the row is rejected; read as the vendor means it, it is a one-cent credit.
+    m = re.fullmatch(r"0*-(\d+)", s)
+    if m:
+        neg, s = True, m.group(1)
     if not s.isdigit():
         # A file that mixes a formatted amount into an implied-decimal column
         # is telling us the config is wrong; fall back rather than mis-scale.

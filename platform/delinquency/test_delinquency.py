@@ -1252,6 +1252,24 @@ except ValueError:
 check(_ok, "a reconciler name this module does not implement RAISES — a typo that silently "
            "skipped the strongest check in the file is the worst kind of pass")
 
+# Two spellings Williamson's export uses that the parser did not read.
+section("Williamson's date and money spellings")
+check(A._ymd("01/01/18", "MMDDYY") == "2018-01-01" and A._ymd("03/15/98", "MMDDYY") == "1998-03-15"
+      and A._ymd("06/02/26", "MMDDYY") == "2026-06-02" and A._ymd("01/01/2018", "MMDDYY") is None,
+      "a six-digit MM/DD/YY date reads with a century pivot, and an eight-digit one under that format is refused, not guessed")
+_dfr = A.rows_to_records([{"acct": "R1", "yr": "2024", "ds": "01/01/18", "due": "0000001892", "__line__": "1"}],
+                         {"adapter": "csv", "date_format": "MMDDYY", "implied_decimals": 2,
+                          "fields": {"account": "acct", "tax_year": "yr", "deferred_flag": "ds", "base_tax": "due"},
+                          "flag_nonempty": ["deferred_flag"], "delinquent_rule": "prior_year_with_balance",
+                          "current_tax_year": 2026},
+                         county="Williamson", county_fips="48491", source={"path": "x"})[0]
+check(_dfr and _dfr[0].delinquent_status == S.STATUS_DEFERRED and _dfr[0].deferred_status is True,
+      "a deferral start written as MM/DD/YY sets the deferral — under MMDDYYYY it was nulled and 12,603 deferred "
+      "accounts would have read as plain delinquencies")
+check(N.parse_implied_decimal("000000-001", 2, field="x") == Decimal("-0.01")
+      and N.parse_implied_decimal("0000001892", 2, field="x") == Decimal("18.92"),
+      "a sign written inside the zero padding is the vendor's negative, not a parse failure")
+
 # Williamson's in-file totals and record count.
 _W = {
     "adapter": "fixed_width", "encoding": "latin-1", "record_length": 1038,
@@ -1270,15 +1288,23 @@ def _w_line(ent="RFM", pid="R527983", mno="0000001892", ins="0000001387"):
     return "".join(line)
 
 
-_w_totals = "TOTALS " + "RFM  " + "000000000003784" + "000000000002774" + "000000000006558"
+# The real file, not the layout: the TOTALS line ends with a lone "3" block
+# (the record-type byte, written after the entities rather than at position
+# 768), the count lines are padded to the data width, and a data row can carry
+# a "4" at the column where the count line keeps its marker — "R527948" does.
+# The first reconciler dropped 9,721 of Williamson's 105,532 rows on that byte.
+_w_totals = "TOTALS " + "RFM  " + "000000000003784" + "000000000002774" + "000000000006558" + "3".ljust(50)
 _w_count = ("2".ljust(10) + "2".rjust(10) + "4").ljust(1038)
 _wpath = os.path.join(_TMP, "wilco.txt")
 with open(_wpath, "w", encoding="latin-1") as fh:
-    fh.write("\r\n".join([_w_line(), _w_line(), _w_totals, _w_count]) + "\r\n")
+    fh.write("\r\n".join([_w_line(pid="R527948"), _w_line(), _w_totals, _w_count]) + "\r\n")
 _wrc = RCN.check(_wpath, _W)
 check(_wrc["ok"], "Williamson's record-type-3 entity totals reconcile against its type-2 rows")
 check(_wrc.get("stated_record_count") == 2 and _wrc.get("read_record_count") == 2,
-      "and its record-type-4 line states a row count that is checked, not trusted")
+      "and its record-type-4 line states a row count that is checked, not trusted — and a data "
+      "row with a '4' where the count line keeps its marker is still a data row")
+check(all(k[0] != "3" for k in (_wrc.get("detail") or []) for k in [(k.get("key"),)]) and _wrc["keys"] == 1,
+      "the lone record-type byte after the entity blocks is not an entity")
 with open(_wpath, "w", encoding="latin-1") as fh:
     fh.write("\r\n".join([_w_line(), _w_totals, _w_count]) + "\r\n")
 check(not RCN.check(_wpath, _W)["ok"],

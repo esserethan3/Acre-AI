@@ -1,6 +1,6 @@
 # Texas property-tax delinquency: statewide coverage
 
-Generated 2026-09-12 from `data/tax_delinquency/sources.yaml` by `platform/delinquency/cli.py coverage`. Do not edit by hand.
+Generated 2026-09-14 from `data/tax_delinquency/sources.yaml` by `platform/delinquency/cli.py coverage`. Do not edit by hand.
 
 ## The milestone
 
@@ -8,9 +8,9 @@ Two measurements, and they are not the same measurement. A county that is portal
 
 | | Counties | Share | ACRE parcels | Share |
 |---|---:|---:|---:|---:|
-| **Researched** | 254 / 254 | 100.0% | 12,122,481 | 100.0% |
-| Machine-readable (download/API) | 14 | 5.5% | 3,439,838 | 28.4% |
-| Ingesting here today | 11 | 4.3% | 2,778,533 | 22.9% |
+| **Researched** | 254 / 254 | 100.0% | 12,125,469 | 100.0% |
+| Machine-readable (download/API) | 14 | 5.5% | 3,436,747 | 28.3% |
+| Ingesting here today | 12 | 4.7% | 3,058,012 | 25.2% |
 
 **NOT_RESEARCHED: 0** — the target is zero. Every Texas county is now in a defensible state.
 
@@ -18,8 +18,8 @@ ACRE holds parcels in 253 counties.
 
 | Status | Counties | Means |
 |---|---:|---|
-| CONFIRMED_AUTOMATED | 11 | a verified delinquency source AND ingestion running against it here |
-| CONFIRMED_DOWNLOAD | 3 | a verified bulk file of delinquent accounts; ingestion not yet built |
+| CONFIRMED_AUTOMATED | 12 | a verified delinquency source AND ingestion running against it here |
+| CONFIRMED_DOWNLOAD | 2 | a verified bulk file of delinquent accounts; ingestion not yet built |
 | CONFIRMED_API | 0 | a verified API that returns delinquent tax information |
 | CONFIRMED_PORTAL | 3 | the official portal shows delinquency per account; no bulk route confirmed |
 | PARTIAL | 6 | some delinquency information exists; countywide completeness unverified |
@@ -46,9 +46,9 @@ Availability and usefulness are different questions. `Access` and `Automation` a
 | Tarrant | BULK_DOWNLOAD | AUTOMATED | HIGH | 27.7% | PARTIAL | EXCLUDED_NOT_ASSERTED | CONFIRMED | AM/AR receivable family (PROBABLE) |
 | Taylor | BULK_DOWNLOAD | AUTOMATED | HIGH | 90.0% | PASSED | SOURCE_IS_DELINQUENT_ONLY | POSSIBLE | True Automation Collection Transfer File 8.0.50.x / 8_1_0_x (CONFIRMED) |
 | Travis | BULK_DOWNLOAD | AUTOMATED | LOW | 90.5% | NOT_ATTEMPTED | INCLUDED_COUNTY_ASSERTS | CONFIRMED | Travis delinquent open-data CSV (CONFIRMED) |
+| Williamson | BULK_DOWNLOAD | AUTOMATED | HIGH | 86.4% | PASSED | EXCLUDED_NOT_ASSERTED | UNKNOWN | Fixed-Width Data Export (WTAXSaaS / ATC-Orion family) layout 08.21.19 (CONFIRMED) |
 | Denton | BULK_DOWNLOAD | BUILDABLE | MEDIUM | — | NOT_ATTEMPTED | SOURCE_IS_DELINQUENT_ONLY | UNKNOWN | AM/AR receivable family (PROBABLE) |
-| Kendall | BULK_DOWNLOAD | BUILDABLE | HIGH | — | NOT_ATTEMPTED | INCLUDED_COUNTY_ASSERTS | NONE_IN_SOURCE | True Automation PACS (SUSPECTED) |
-| Williamson | BULK_DOWNLOAD | BUILDABLE | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | — (UNKNOWN) |
+| Kendall | BULK_DOWNLOAD | BUILDABLE | HIGH | — | NOT_ATTEMPTED | INCLUDED_COUNTY_ASSERTS | NONE_IN_SOURCE | True Automation PACS condensed delinquent roll (CONFIRMED) |
 | Harris | PORTAL | NOT_POSSIBLE | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | — (UNKNOWN) |
 | Jefferson | PORTAL | NOT_POSSIBLE | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | ACT (acttax.com) (CONFIRMED) |
 | McLennan | PORTAL | NOT_POSSIBLE | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | ACT (acttax.com) (CONFIRMED) |
@@ -541,7 +541,7 @@ Availability and usefulness are different questions. `Access` and `Automation` a
 | Wichita | 48485 | Tommy Smyth | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Wilbarger | 48487 | Tissha Taylor | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Willacy | 48489 | Melissa Muniz | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
-| Williamson | 48491 | Williamson County Tax Assessor-Collector | bulk_download | yes | no | yes | CONFIRMED_DOWNLOAD | MEDIUM | UNKNOWN | CONFIRMED_DOWNLOAD on a verified file that was actually fetched and opened |
+| Williamson | 48491 | Williamson County Tax Assessor-Collector | bulk_download | yes | no | yes | CONFIRMED_AUTOMATED | MEDIUM | UNKNOWN | CONFIRMED_DOWNLOAD on a verified file that was actually fetched and opened |
 | Wilson | 48493 | Dawn Polasek Barnett | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Winkler | 48495 | Minerva Soltero | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Wise | 48497 | Monte S. Shaw | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |

@@ -9858,6 +9858,13 @@ counties:
         amounts, no cause or suit number, no deferral flag, no payment history. One row per account with
         a year RANGE, so per-unit detail and per-year amounts cannot be derived from it and must be requested
         if they are needed.'
+    - url: https://kendallad.org/wp-content/uploads/2026/09/KENDALL-COUNTY-AS-OF-8-31-26.xlsx
+      checked: '2026-09-14'
+      saw: 'crosswalk built from the file''s own legal_desc against ACRE''s Kendall legal descriptions,
+        one-to-one on both sides: 320 R accounts, 134 bridged to 134 distinct parcels (HIGH), 180 with
+        no unique legal in the county file, 6 whose legal is shared by two accounts. situs_display resolved
+        none — the file writes street only and ACRE''s situs carries city and zip; not bridged on a prefix
+        because that is not one-to-one evidence.'
     last_verified: '2026-09-11'
     notes: 'Found only because relabel recovered the county''s own link text: the file is called KENDALL-COUNTY-AS-OF-8-31-26.xlsx,
       which says nothing, and the anchor beside it on kendallad.org says ''Delinquent Tax Roll''. The
@@ -9888,10 +9895,45 @@ counties:
       current_year_policy: INCLUDED_COUNTY_ASSERTS
       tax_suit_confidence: NONE_IN_SOURCE
     vendor:
-      key: true_automation
-      name: True Automation PACS
+      key: pacs_condensed_delinquent
+      name: True Automation PACS condensed delinquent roll
       version: null
-      proof: SUSPECTED
+      proof: CONFIRMED
+    ingestion:
+      adapter: excel
+      stream: true
+      expect: zip_or_xlsx
+      rows_are_delinquent: true
+      rule_because: the anchor on kendallad.org beside this file reads 'Delinquent Tax Roll' — the county
+        names the file as its delinquent roll (evidence[0])
+      property_type_filter:
+      - R
+      type_because: prop_type_cd R real (320 rows), P personal (488), MH mobile home (82); only R may
+        reach a land parcel
+      taxing_unit_name: Kendall Appraisal District (all collected units combined)
+      taxing_unit_type: unknown
+      units_note: one row per account with a years_owed range and Base_tax_due / Tot_Due for all units
+        together; no per-unit breakdown exists in the file and none is invented
+      source_date: '2026-08-31'
+      max_age_days: 120
+      latest:
+        page: https://kendallad.org/
+        match: KENDALL-COUNTY-AS-OF-(?P<m>\d{1,2})-(?P<d>\d{1,2})-(?P<y>\d{2})\.xlsx
+      fields:
+        account: prop_id
+        property_type: prop_type_cd
+        tax_year: years_owed
+        base_tax: Base_tax_due
+        total_due: Tot_Due
+        owner: file_as_name
+        mailing: addr_line1
+        situs: situs_display
+        legal: legal_desc
+      year_note: years_owed is a range ('2021-2024'); tax_year records its first year, as Bell's identical
+        column does — the range itself is preserved on the raw record reference
+      crosswalk_only: true
+      crosswalk_because: prop_id is a PACS integer and ACRE's Kendall apn is a dashed geo id; the only
+        bridge is the legal-description crosswalk (HIGH), so nothing below it may attach
   Kenedy:
     county_name: Kenedy
     county_fips: '48261'
@@ -18421,7 +18463,7 @@ counties:
   Williamson:
     county_name: Williamson
     county_fips: '48491'
-    research_status: CONFIRMED_DOWNLOAD
+    research_status: CONFIRMED_AUTOMATED
     primary_collector:
       name: Williamson County Tax Assessor-Collector
       type: county_tax_office
@@ -18458,9 +18500,16 @@ counties:
     public_access: public download, no login, no fee
     usage_terms_url: null
     redistribution_notes: unclear — no terms published on the page
-    automation_notes: File is 109,659,678 bytes of fixed-width text inside a 5.5 MB zip, with a header
-      line enumerating taxing-unit codes. NOT YET PARSED — the county publishes a Tax File Layout PDF
-      (DocumentCenter/View/6539) that has to be read before offsets are assigned. Deliberately not guessed.
+    automation_notes: 'INGESTING. Property ID is the WCAD quick-ref (R527983) and ACRE''s Williamson apn
+      is the same identifier, so real-property rows attach at level 1 with no crosswalk: 41,862 of 48,457
+      R rows (86.39%), 2,947 of 3,758 distinct R accounts; the 811 that do not attach are accounts ACRE''s
+      parcel file does not carry (215 of them are in the WCAD tax roll, so they are real accounts, not
+      typos). P (personal), M (mobile home) and N rows are excluded by prefix. The county''s own TOTALS
+      record reconciles the levy on all 129 entities to the cent, and its record-count line agrees. Delinquency
+      is the county''s own prior/current split (prior_year_with_balance, current year 2026); the 174 tax-year-2026
+      rows are all rollback bills and stay UNKNOWN; 12,603 rows with an open deferral are DEFERRED. Legal
+      Action Codes (YS, S, B, F-LineB, O) have no published code table, so tax-suit evidence stays UNKNOWN
+      rather than read as suits. Dated file name; the landing page is re-read for the newest.'
     records_request_required: false
     evidence:
     - url: https://www.wilcotx.gov/761/Property-Tax-Roll-Information-Request
@@ -18473,17 +18522,193 @@ counties:
       saw: 5,535,943 bytes downloaded; contains DataExport597254.txt, 109,659,678 bytes of fixed-width
         records. Sample row shows taxing-unit code, account, dashed property id, owner, address and a
         legal description
-    last_verified: '2026-09-11'
+    - url: https://www.wilcotx.gov/DocumentCenter/View/6539
+      checked: '2026-09-14'
+      saw: 'Tax File Layout PDF, 3 pages: Record Type 1 header (run date, entity codes, office name, P&I
+        flag), Record Type 2 data body (Entity Code 1/5, Property ID 16/10 ''QuickRef'', XRef ID 26/25
+        ''Geographical account #'', Tax M&O 547/10, Tax I&S 557/10, Tax Year 567/4, Tax Due M&O 642/10,
+        Tax Due I&S 652/10, Defer Start 672/8, Defer End 680/8, Legal Action Code 808/80, Record Type
+        888/1, Effective Due Date 949/8 ATC only), Record Type 3 totals per entity, Record Type 4 record
+        counts'
+    - url: https://www.wilcotx.gov/DocumentCenter/View/8552/Current-Year-and-Prior-Taxes-Due-zip-9-8-2026
+      checked: '2026-09-14'
+      saw: 'read against the layout: 105,532 type-2 rows of 1,038 chars, count line agrees; office WTAXSaaS,
+        run date 09/04/26, P&I flag 0. Property ID prefixes P 55,808 / R 48,457 / M 967 / N 300; 3,758
+        distinct R ids of which 2,947 (78.4%) are ACRE Williamson apns outright. Tax years 2001-2026;
+        the 174 tax-year-2026 rows are all rollback (RB). 12,603 rows carry a deferral start and no end.
+        Effective Due Date blank on every row. Dates are MM/DD/YY.'
+    last_verified: '2026-09-14'
     notes: 'CONFIRMED_DOWNLOAD on a verified file that was actually fetched and opened. Ingestion deferred:
       the layout PDF must be read first rather than offsets inferred from sample rows.'
     quality:
       access_status: BULK_DOWNLOAD
-      automation_status: BUILDABLE
-      semantic_confidence: UNKNOWN
-      parcel_match_rate: null
-      financial_reconciliation: NOT_ATTEMPTED
-      current_year_policy: UNKNOWN
+      automation_status: AUTOMATED
+      semantic_confidence: HIGH
+      parcel_match_rate: 0.8639
+      financial_reconciliation: PASSED
+      current_year_policy: EXCLUDED_NOT_ASSERTED
       tax_suit_confidence: UNKNOWN
+    ingestion:
+      adapter: fixed_width
+      stream: true
+      expect: zip_or_xlsx
+      encoding: latin-1
+      zip_member: null
+      record_length: 1038
+      record_type:
+        at: 887
+        data: '2'
+        count_at: 20
+      implied_decimals: 2
+      date_format: MMDDYY
+      delinquent_rule: prior_year_with_balance
+      current_tax_year: 2026
+      rule_because: 'The product is named ''Current Year and Prior Taxes Due'': the county itself splits
+        current from prior. Its current year is 2026 — the file carries tax-year-2026 rows (all rollback
+        bills) and no 2026 levy yet — so every prior-year balance is what the county calls prior taxes
+        still due. Tax Code 31.02(a) says the same independently: a year''s taxes are delinquent if unpaid
+        on February 1 of the following year, and the newest prior year (2025) passed that on 2026-02-01,
+        seven months before this file. Effective Due Date (pos 949) is blank on every row — it is an ATC-only
+        field and this office runs WTAXSaaS — so past_due_date_with_balance is not available here.'
+      account_prefix_filter:
+      - R
+      prefix_because: 'Property ID''s first letter is the class: R real, P personal, M mobile home, N
+        (300 rows, undocumented). Only R may reach a land parcel.'
+      flag_nonempty:
+      - deferred_flag
+      undetermined_when:
+        field: rollback_flag
+        values:
+        - RB
+        because: the layout marks 'RB if bill is Rollback'. A rollback bill under Tax Code 23.55 is due
+          on its own schedule — delinquent on the next February 1 at least 20 days after the bill is delivered
+          — and this file states no bill date, so its standing cannot be read from the tax year. 186 rows;
+          the 174 tax-year-2026 rows are all rollback.
+      taxing_unit_name: null
+      taxing_unit_type: unknown
+      units_note: entity codes (RFM, GWI, W09, J01 ...) are the county's; the file carries no names and
+        none are invented
+      source_date: '2026-09-08'
+      max_age_days: 60
+      latest:
+        page: https://www.wilcotx.gov/761/Property-Tax-Roll-Information-Request
+        match: Current-Year-and-Prior-Taxes-Due-zip-(?P<m>\d{1,2})-(?P<d>\d{1,2})-(?P<y>\d{4})
+      columns:
+        entity:
+        - 0
+        - 5
+        rollback:
+        - 5
+        - 10
+        prop_id:
+        - 15
+        - 10
+        xref:
+        - 25
+        - 25
+        owner_name:
+        - 50
+        - 35
+        addr1:
+        - 85
+        - 35
+        addr2:
+        - 120
+        - 35
+        city:
+        - 155
+        - 25
+        state:
+        - 180
+        - 10
+        zip:
+        - 190
+        - 10
+        legal_desc:
+        - 204
+        - 170
+        situs:
+        - 374
+        - 100
+        pi:
+        - 474
+        - 10
+        att_fee:
+        - 484
+        - 10
+        discount:
+        - 494
+        - 10
+        tax_mno:
+        - 546
+        - 10
+        tax_ins:
+        - 556
+        - 10
+        tax_year:
+        - 566
+        - 4
+        last_paid:
+        - 570
+        - 8
+        base_paid:
+        - 578
+        - 10
+        due_mno:
+        - 641
+        - 10
+        due_ins:
+        - 651
+        - 10
+        defer_start:
+        - 671
+        - 8
+        defer_end:
+        - 679
+        - 8
+        legal_action:
+        - 807
+        - 80
+        rec_type:
+        - 887
+        - 1
+        cad_id:
+        - 888
+        - 60
+        eff_due:
+        - 948
+        - 8
+      fields:
+        account: prop_id
+        property_id: xref
+        tax_year: tax_year
+        taxing_unit: entity
+        original_levy:
+        - tax_mno
+        - tax_ins
+        base_tax:
+        - due_mno
+        - due_ins
+        deferred_flag: defer_start
+        rollback_flag: rollback
+        owner: owner_name
+        mailing: addr1
+        situs: situs
+        legal: legal_desc
+      unmapped_because:
+        penalty, attorney_fee: the header's P&I flag is 0 — the vendor did not calculate them and the
+          columns are zero-filled; mapping them would assert a $0 penalty
+        total_due: not published; base is the M&O and I&S still due, the county's own arithmetic
+        base_tax_paid: Tax Due already nets it; subtracting again would double-count
+        suit_flag: Legal Action Code carries event codes (YS, S, B, F-LineB, O) and the county publishes
+          no code table, so tax-suit evidence stays UNKNOWN rather than guessed
+      reconcile:
+        kind: true_automation_fixed_export
+    vendor:
+      key: true_automation_fixed_export
+      name: Fixed-Width Data Export (WTAXSaaS / ATC-Orion family)
+      version: layout 08.21.19
+      proof: CONFIRMED
   Wilson:
     county_name: Wilson
     county_fips: '48493'

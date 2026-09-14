@@ -130,7 +130,12 @@ DELINQUENT_RULES = ("rows_are_delinquent", "flag_column", "past_due_date_with_ba
 # delinquent and looked like a county with no delinquency rather than a typo.
 # Tarrant's config said "MM/DD/YYYY", which is what its layout document calls
 # the format and the obvious thing to write.
-DATE_FORMATS = {"YYYYMMDD", "MMDDYYYY"}
+# MMDDYY is a six-digit spelling with a two-digit year. Williamson's export
+# writes its deferral start, last-payment and lien dates as "01/01/18", and a
+# config that declared MMDDYYYY for it would null every one of them — which,
+# because a deferral is read from that date being SET, would turn 12,603
+# deferred accounts into ordinary delinquencies without an error anywhere.
+DATE_FORMATS = {"YYYYMMDD", "MMDDYYYY", "MMDDYY"}
 DATE_ALIASES = {"MM/DD/YYYY": "MMDDYYYY", "MM-DD-YYYY": "MMDDYYYY",
                 "YYYY-MM-DD": "YYYYMMDD", "YYYY/MM/DD": "YYYYMMDD"}
 
@@ -209,9 +214,18 @@ def _ymd(value, fmt: str = "YYYYMMDD"):
     """A date as ISO, or None. Anything not matching the declared format is
     None, never a guess — and the counties' own null sentinels are None too."""
     s = re.sub(r"[^0-9]", "", str(value or ""))
-    if len(s) != 8:
+    if fmt == "MMDDYY":
+        if len(s) != 6:
+            return None
+        m, d, yy = s[:2], s[2:4], s[4:]
+        # The century pivot: a year up to next year is this century, anything
+        # later is last century. A deferral granted in 1998 is "98"; a payment
+        # made this June is "26". Nothing a county writes today is in 2098.
+        pivot = date.today().year % 100 + 1
+        y = f"{2000 + int(yy)}" if int(yy) <= pivot else f"{1900 + int(yy)}"
+    elif len(s) != 8:
         return None
-    if fmt == "MMDDYYYY":
+    elif fmt == "MMDDYYYY":
         m, d, y = s[:2], s[2:4], s[4:]
     else:
         y, m, d = s[:4], s[4:6], s[6:]

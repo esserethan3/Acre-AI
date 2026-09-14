@@ -242,6 +242,12 @@ def run(county: str, dry: bool = False, cad_dir: str = CAD) -> dict:
             merged = merge_sale(u, s, sale_asof)
             n_sale += merged is not u and "parcel.tax_sale_asof" in merged
             u = merged
+            # A parcel the roll could have named and did not, that the sale
+            # list names: the roll's checked stamp still holds — the
+            # collector's file of that date did not list it — beside the
+            # listing. Only where the roll could have reached it.
+            if roll is not None and "parcel.tax_delinquency_checked" not in u and (could is None or apn in could):
+                u["parcel.tax_delinquency_checked"] = asof
         if u:
             updates[apn] = u
             n_del += bool(u.get("parcel.tax_delinquent")); n_def += bool(u.get("parcel.tax_deferred")); n_suit += bool(u.get("parcel.tax_suit"))

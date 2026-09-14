@@ -871,11 +871,16 @@ what it is:
   2026-09-14)*, or *… a tax suit is on the account; in the delinquent-tax
   counsel's inventory for a future tax sale; no sale date set*.
 
-The first statewide read named 4,144 Texas properties across 96 counties.
-The counties it cannot reach are those whose collector's account is not
-ACRE's apn and has no crosswalk (Galveston's fifteen digits against ACRE's
-dashed 4-4-4-3, Navarro's five, Montgomery's thirteen) — each a per-county
-identifier question, written down in its QA file, not a threshold to lower.
+The first statewide read named 4,144 Texas properties across 96 counties;
+39 counties published, 2,627 parcels named. Where the list's bare digits are
+the apn's own without its dashes or leading zeros — Galveston (165 of 173),
+Liberty, Val Verde, Cass, Victoria, Jasper — a measured rule in
+`normalize.py` joins them and the points confirm it. The counties it still
+cannot reach are those whose collector's account is not ACRE's apn in any
+spelling and has no crosswalk (Navarro's five digits against a dotted map
+key, Montgomery's thirteen against a dashed eleven, San Patricio's five
+against a dashed fifteen) — each a per-county identifier question, written
+down in its QA file, not a threshold to lower.
 
 ## Commands
 

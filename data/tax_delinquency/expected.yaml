@@ -140,7 +140,7 @@ counties:
       unknown_records: 381223
       min_tax_year: 1987
       max_tax_year: 2025
-      sum_base_tax: '42708369.76'
+      sum_base_tax: '31040582.68'
       sum_total_due: '56676361.75'
     snapshot: UNPAID_BALANCE_FILE_2026-08-20-8202026.ZIP
   Bell:

@@ -117,6 +117,15 @@ def build_tarrant(zip_path: str, apns: set) -> tuple:
             if roll == cfg["real_property_roll"]:
                 real.append(rec[slice(*cfg["account"])].strip())
             cands = [k for k in tarrant_keys(rec) if k in apns]
+            # ONLY REAL PROPERTY ENTERS THE MAP. 312 personal-property and
+            # 1,052 roll-09 accounts carry a map-block-lot that IS an ACRE
+            # parcel, and their receivables (2,676 and 7,090 rows) attached
+            # to it. A business's personal-property tax is a lien on the
+            # personal property, not on the land it sits on, so that was a
+            # false claim about the parcel. Counted, dropped.
+            if cands and roll != cfg["real_property_roll"]:
+                stats["map_hits_not_real_property"] = stats.get("map_hits_not_real_property", 0) + 1
+                continue
             if not cands:
                 if not tarrant_keys(rec):
                     stats["no_map"] += 1

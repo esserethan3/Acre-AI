@@ -16383,10 +16383,24 @@ counties:
     usage_terms_url: https://www.tarrantcountytx.gov/en/tax/property-tax/tarrant-county-tax-roll.html
     redistribution_notes: Public record; the page states no redistribution restriction. Owner columns
       remain restricted by ACRE policy.
-    automation_notes: IDENTIFIER MISMATCH, UNRESOLVED. ACRE's Tarrant apn is '14437-2-1' style (4-18 chars,
-      only 6 of 689,838 all-digit); the roll's key is an 11-digit tax account. A crosswalk must be built
-      from MASTER.DAT's 'Appraisal District Number' before ingestion. Dated file name (TaxRoll<YYYYMMDD>.zip)
+    automation_notes: 'IDENTIFIER MISMATCH, UNRESOLVED. ACRE''s Tarrant apn is ''14437-2-1'' style (4-18
+      chars, only 6 of 689,838 all-digit); the roll''s key is an 11-digit tax account. A crosswalk must
+      be built from MASTER.DAT''s ''Appraisal District Number'' before ingestion. Dated file name (TaxRoll<YYYYMMDD>.zip)
       changes weekly, so the landing page must be re-read.
+
+      DENOMINATORS MEASURED (2026-09-14), from Master.dat roll codes over the 2026-09-03 snapshot. Master
+      accounts 2,755,543: real (01) 898,726; personal (02) 400,045; mineral (03) 1,441,528; roll 09 (undocumented
+      in the county''s layout) 12,955; VIT/other 2,289. Of the real accounts 640,112 (71.2%) map to an
+      ACRE parcel by map-block-lot; 258,614 do not. Rec.DAT''s 13,812,647 rows split: mineral 8,465,027
+      (61.3%), personal 832,806 (6.0%), roll 09 98,402, real in the crosswalk 3,792,699 (27.5%), real
+      outside it 621,016 (4.5%). So 68.0% of rows are on accounts that could never name a parcel; among
+      REAL-property rows 85.9% reach a parcel. The 27.7% match rate the QA printed was attached over every
+      row. Rows carrying a balance tell the gap''s weight: real-in-crosswalk 215,090, real-outside 137,043
+      — the accounts outside the crosswalk carry 39% of the real-property balance rows, so closing that
+      gap matters more than its 14% row share suggests. The crosswalk now carries the master roll''s real
+      accounts and admits only roll-01 accounts to the map (1,364 personal/roll-09 accounts whose map-block-lot
+      is an ACRE parcel were dropped: a business''s personal-property tax is not a lien on the land it
+      sits on); the matcher excludes rows on any other account before matching and counts them as excluded_not_real_by_master.'
     records_request_required: false
     evidence:
     - url: https://www.tarrantcountytx.gov/en/tax/property-tax/tarrant-county-tax-roll.html
@@ -16404,7 +16418,7 @@ counties:
       checked: '2026-09-10'
       saw: HTTP 200, Content-Type application/zip, Content-Length 419,209,636 — file exists and is reachable
         without login. Not yet downloaded or parsed.
-    last_verified: '2026-09-10'
+    last_verified: '2026-09-14'
     notes: 'Best-documented delinquency source found so far — an explicit Delinquency Date, lawsuit number,
       judgment date, bankruptcy number, deferral window and instalment flag, i.e. every distinction the
       data model needs.

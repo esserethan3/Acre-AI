@@ -1,0 +1,54 @@
+{
+ "ambiguous": 0,
+ "attached": 5,
+ "by_match_confidence": {
+  "EXACT": 5,
+  "UNMATCHED": 3
+ },
+ "by_sale_type": {
+  "STRUCK OFF": 8
+ },
+ "by_status": {
+  "Available for Future Sale": 8
+ },
+ "checked_at": "2026-09-14",
+ "county": "La Salle",
+ "county_fips": "48283",
+ "deferred_records": 0,
+ "delinquent_records": 8,
+ "duplicate_count": 0,
+ "excluded": {},
+ "excluded_not_real_by_master": 0,
+ "findings": [],
+ "geo": {
+  "agreement": 1.0,
+  "agrees": 5,
+  "conflicts": 0,
+  "tolerance_m": 2000.0,
+  "unverifiable": 0
+ },
+ "invalid_record_count": 0,
+ "kind": "sale_list",
+ "listings": 8,
+ "live_listings": 8,
+ "match_rate": 0.625,
+ "max_tax_year": null,
+ "means": "a tax-sale list names properties in the foreclosure process; a parcel absent from it is not thereby current, and this county's count is kept apart from the seven",
+ "min_tax_year": null,
+ "parcels_named": 5,
+ "parsed_record_count": 8,
+ "parser": "tx_lgbs_tax_sales_v1",
+ "partial_signal": true,
+ "provider": "Linebarger Goggan Blair & Sampson, LLP",
+ "publishable": true,
+ "reconciliation": null,
+ "reject_reasons": [],
+ "sha256": "006ddbbe7b29453140a173384eee0ddfd4819c3a410c7045e1dca9e7e2ba3ad2",
+ "source_date": "2026-09-14",
+ "source_record_count": 8,
+ "source_url": "https://taxsales.lgbs.com/api/property_sales/?area=TX",
+ "sum_base_tax": "0",
+ "sum_total_due": "0",
+ "unknown_status_records": 0,
+ "unmatched": 3
+}

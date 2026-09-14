@@ -170,6 +170,11 @@ class DelinquentRecord:
     tax_suit_evidence: str = SUIT_UNKNOWN        # what the source actually supports
     foreclosure_status: bool | None = None
     tax_sale_status: bool | None = None
+    # Where the source is a tax-sale list rather than a roll: the stage the
+    # listing states, in the source's own terms (scheduled for sale on a date,
+    # struck off and held for resale, listed for a future sale). Never money,
+    # never identity — a phrase about the PROPERTY's place in the process.
+    tax_sale_stage: str | None = None
 
     # provenance — every one of these is required for a record to publish ---
     source_name: str | None = None
@@ -237,6 +242,7 @@ class ParcelDelinquency:
     tax_suit_evidence: str = SUIT_UNKNOWN        # strongest evidence among this parcel's records
     has_foreclosure: bool = False
     has_tax_sale: bool = False
+    tax_sale_stage: str | None = None            # the listing's stage(s), where a sale list is the source
     record_count: int = 0
     confidence: str = CONF_UNKNOWN
     match_confidence: str = MATCH_UNMATCHED
@@ -296,6 +302,7 @@ def summarise(parcel_id: str, county: str, county_fips: str, records: list) -> P
     out.tax_suit_evidence = _strongest([r.tax_suit_evidence for r in records], SUIT_ORDER)
     out.has_foreclosure = any(r.foreclosure_status for r in records)
     out.has_tax_sale = any(r.tax_sale_status for r in records)
+    out.tax_sale_stage = "; ".join(sorted({r.tax_sale_stage for r in records if r.tax_sale_stage})) or None
     # The parcel is only as good as its WEAKEST attaching record: a summary
     # built from one exact match and one address guess is an address guess.
     out.match_confidence = _weakest([r.match_confidence for r in records], MATCH_LEVELS)

@@ -1566,5 +1566,168 @@ check(pc["counts"]["available_in_acre"] == 1 and pc["measured"]["available_in_ac
       "...and the statewide count is now 1, measured")
 check(set(R.STAGES) == set(R.STAGE_MEANS) and all(R.STAGE_MEANS[k] for k in R.STAGES), "every stage says what it means")
 
+# ------------------------------------------------------- the tax-sale list
+section("the tax-sale list is a signal about the parcels it names, never a roll")
+import salelist as SLS
+import validate as V2
+import duckdb as _dk2
+_sd = _tf.mkdtemp()
+_scad, _srep, _six = (os.path.join(_sd, d) for d in ("cad_local", "reports", "index"))
+for _d in (_scad, _srep, _six):
+    os.makedirs(_d)
+_sreg = R.seed()
+_sreg["Anderson"] = dict(_sreg["Anderson"], research_status="RECORDS_REQUEST_REQUIRED", records_request_required=True,
+                         evidence=[{"url": "http://x", "saw": "nothing electronic"}], last_verified="2026-09-01")
+_sfips = _sreg["Anderson"]["county_fips"]
+# a county index: six parcels with centroids; the apn IS the collector's account here
+_pts = {"A1": (31.60, -95.85), "A2": (31.61, -95.86), "A3": (31.62, -95.87), "A4": (31.63, -95.88), "A5": (31.64, -95.89), "A6": (31.90, -95.50)}
+_pts.update({f"A{i}": (31.65 + i * 0.01, -95.80) for i in range(7, 31)})     # 24 more parcels for the partial-coverage case
+_dk2.connect().execute("copy (select * from (values " + ", ".join(f"('{k}', {la}, {lo})" for k, (la, lo) in _pts.items())
+                       + ') t(apn, "location.lat", "location.lon")) to \'' + os.path.join(_six, "Anderson.parquet") + "' (format parquet)")
+def _row(uid, acct, kind="SALE", status="Scheduled for Auction", lat=None, lon=None, when="2026-10-06T10:00:00", county="ANDERSON COUNTY"):
+    return {"uid": uid, "state": "TX", "county": county, "cause_nbr": f"C-{uid}", "sale_type": kind, "status": status,
+            "account_nbr": acct, "sale_date": when if kind in ("SALE", "RESALE") else None, "minimum_bid": "609.56", "value": "3584.00",
+            "geometry": {"type": "Point", "coordinates": [lon, lat]} if lat is not None else None}
+_src = {"source_name": SLS.SOURCE_NAME, "source_url": "https://taxsales.lgbs.com/api/property_sales/?area=TX", "source_date": "2026-09-14",
+        "retrieved_at": "2026-09-14T15:00:00+00:00", "sha256": "abc", "path": "/raw/lgbs/2026-09-14", "parser": SLS.PARSER}
+_rows = [_row(1, "A1", lat=31.60, lon=-95.85),
+         _row(2, "A2", "STRUCK OFF", "Available for Future Sale", lat=31.61, lon=-95.86),
+         _row(3, "A3", "FUTURE SALE", "Available for Future Sale", lat=31.62, lon=-95.87),
+         _row(4, "A4", "RESALE", "Scheduled for Online Auction", lat=31.63, lon=-95.88),
+         _row(5, "A5", "SALE", "Cancelled", lat=31.64, lon=-95.89),
+         _row(6, "A6", "SALE", "Sold", lat=31.90, lon=-95.50),
+         _row(7, "", "SALE", "Scheduled for Auction"),
+         _row(8, "Z9", "SALE", "Scheduled for Auction", lat=31.60, lon=-95.85)]
+_recs, _rej, _exc, _points = SLS.records_for("Anderson", _sfips, _rows, _src)
+check(len(_recs) == 5 and len(_rej) == 1 and dict(_exc) == {"status:Cancelled": 1, "status:Sold": 1},
+      f"live listings become records; Cancelled and Sold are EXCLUDED (the source characterised them), a blank account is REJECTED — {dict(_exc)}")
+_by = {r.source_account_number: r for r in _recs}
+check(_by["A1"].delinquent_status == S.STATUS_SALE and _by["A2"].delinquent_status == S.STATUS_SALE
+      and _by["A4"].delinquent_status == S.STATUS_SALE and _by["A3"].delinquent_status == S.STATUS_SUIT,
+      "scheduled, struck off and resale are DELINQUENT_TAX_SALE; a future sale with no date is DELINQUENT_TAX_SUIT, not a sale")
+check(all(r.tax_suit_status is True and r.tax_suit_evidence == S.SUIT_CONFIRMED for r in _recs)
+      and _by["A1"].tax_sale_status is True and _by["A1"].foreclosure_status is True
+      and _by["A3"].tax_sale_status is None and _by["A3"].foreclosure_status is None,
+      "the suit is CONFIRMED on every listing (the firm that filed it publishes the list); sale and foreclosure are stated only where a sale is")
+check(all(r.tax_year is None and r.base_tax_due is None and r.total_due is None and r.original_levy is None for r in _recs),
+      "no money and no tax year: a minimum bid is the officer's estimate, not a debt the collector states")
+check(all(r.situs_address is None and r.owner_name is None and r.legal_description is None for r in _recs),
+      "the listing's address never enters the record — it is not needed for a level-1 or level-2 match")
+check(_by["A1"].tax_sale_stage == "scheduled for tax sale on 2026-10-06"
+      and _by["A4"].tax_sale_stage == "struck off at an earlier tax sale; scheduled for online resale on 2026-10-06"
+      and _by["A2"].tax_sale_stage.startswith("struck off to the taxing units") and "no sale date set" in _by["A3"].tax_sale_stage,
+      "the stage is the source's own vocabulary: the date and 'online' where a sale is scheduled, held in trust where struck off")
+check(len(_points) == 5 and _points["uid:1"] == (31.60, -95.85), "each record's point is kept beside it, keyed by the listing's id")
+check(S.summarise("A1", "Anderson", _sfips, [_by["A1"], _by["A3"]]).tax_sale_stage
+      == "in the delinquent-tax counsel's inventory for a future tax sale; no sale date set; scheduled for tax sale on 2026-10-06"
+      and S.summarise("A1", "Anderson", _sfips, [_by["A1"], _by["A3"]]).status == S.STATUS_SALE
+      and not S.carries_pii(S.summarise("A1", "Anderson", _sfips, [_by["A1"]])),
+      "a parcel with two listings carries both stages and the worse status; the summary carries no identity")
+check(SLS.canon_county("DE WITT COUNTY", SLS.county_lookup(_sreg)) == "DeWitt"
+      and SLS.canon_county("Jim Wells County", SLS.county_lookup(_sreg)) == "Jim Wells"
+      and SLS.canon_county("PHILADELPHIA COUNTY", SLS.county_lookup(_sreg)) is None,
+      "county names resolve with or without spaces; a county not in the registry is not guessed")
+_bytx, _unpl = SLS.split_by_county([_row(1, "A1"), dict(_row(2, "A2"), state="PA", county="PHILADELPHIA COUNTY"), _row(3, "A3", county="NOWHERE COUNTY")], _sreg)
+check(set(_bytx) == {"Anderson"} and len(_unpl) == 1, "out-of-state rows are dropped and unplaceable Texas rows are counted, not guessed")
+
+# the geometry check: a coincidence of digits sits on the wrong parcel
+_keys = M.ParcelKeys.from_index("Anderson", _six)
+_r2, _, _, _p2 = SLS.records_for("Anderson", _sfips, [_row(1, "A1", lat=31.60, lon=-95.85), _row(6, "A6", lat=31.60, lon=-95.85)], _src)
+_rep2 = M.match_records(_r2, _keys)
+_geo = SLS.geo_check(_r2, _p2, SLS.centroids("Anderson", ["A1", "A6"], _six), _rep2)
+check(_geo == {"tolerance_m": SLS.GEO_TOLERANCE_M, "agrees": 1, "conflicts": 1, "unverifiable": 0, "agreement": 0.5}
+      and _rep2["attached"] == 1 and _rep2["unmatched"] == 1 and _rep2["match_rate"] == 0.5
+      and _rep2["by_confidence"] == {"EXACT": 1, "UNMATCHED": 1},
+      "a listing whose point is 45 km from the matched parcel is detached as a coincidence and the match report says so")
+_a6 = [r for r in _r2 if r.source_account_number == "A6"][0]
+check(_a6.parcel_id is None and _a6.match_confidence == S.MATCH_UNMATCHED and _a6.match_method == "account:geo_conflict",
+      "the detached record keeps the method it matched by, flagged, so a person can see why it is not attached")
+check(SLS.haversine_m(31.60, -95.85, 31.60, -95.85) == 0 and 1_500 < SLS.haversine_m(31.60, -95.85, 31.6135, -95.85) < 1_520,
+      "the distance is metres on the sphere: 0.0135° of latitude is about 1.5 km")
+
+# the whole county, through the gate, to its own artifact (the blank-account
+# row is left out: one reject in six is 17%, and the roll's reject-rate check
+# rightly refuses that — the real list has no blank accounts)
+_rows_ok = [r for r in _rows if r["account_nbr"]]
+_sum = SLS.run_county("Anderson", _sreg["Anderson"], _rows_ok, _src, index_dir=_six, cad_dir=_scad, reports_dir=_srep, ledger=False)
+check(_sum["publishable"] and _sum["attached"] == 4 and _sum["parcels"] == 4 and _sum["records"] == 5 and _sum["unmatched"] == 1
+      and _sum["geo"]["agrees"] == 4 and _sum["geo"]["conflicts"] == 0,
+      f"four listings attach on their own parcels; the coincidence without a point (Z9) stays unmatched — {_sum}")
+_sart = os.path.join(_scad, "Anderson.delinquency.sales.json")
+check(os.path.exists(_sart) and not os.path.exists(os.path.join(_scad, "Anderson.delinquency.json"))
+      and os.path.exists(os.path.join(_srep, f"{_sfips}_sales_qa.json")) and not os.path.exists(os.path.join(_srep, f"{_sfips}_qa.json")),
+      "the sale list writes its OWN artifact and QA file and never the roll's")
+_sdoc = json.load(open(_sart))
+check(_sdoc["_meta"]["kind"] == "sales" and _sdoc["_meta"]["partial_signal"] is True and set(_sdoc["parcels"]) == {"A1", "A2", "A3", "A4"}
+      and _sdoc["parcels"]["A3"]["status"] == "DELINQUENT_TAX_SUIT" and _sdoc["parcels"]["A1"]["tax_sale_stage"] == "scheduled for tax sale on 2026-10-06"
+      and _sdoc["parcels"]["A1"]["total_base_tax_due"] is None and _sdoc["parcels"]["A1"]["has_tax_suit"] is True
+      and not any(S.carries_pii(p) for p in _sdoc["parcels"].values()),
+      "the artifact is labelled a partial signal, names the four parcels with their stages, and carries no money and no identity")
+_sqa = json.load(open(os.path.join(_srep, f"{_sfips}_sales_qa.json")))
+check(_sqa["kind"] == "sale_list" and _sqa["partial_signal"] is True and _sqa["listings"] == 7 and _sqa["excluded"] == {"status:Cancelled": 1, "status:Sold": 1}
+      and _sqa["by_sale_type"] == {"SALE": 4, "STRUCK OFF": 1, "FUTURE SALE": 1, "RESALE": 1} and _sqa["geo"]["agreement"] == 1.0
+      and _sqa["parcels_named"] == 4 and "account" not in json.dumps(_sqa["excluded"]) and "A1" not in json.dumps(_sqa),
+      "the QA report counts listings by kind and status and carries no account number")
+check(not any(f["severity"] == "FAIL" for f in _sqa["findings"]) and _sqa["min_tax_year"] is None and _sqa["sum_base_tax"] == "0",
+      "no tax year and no money are not failures for a sale list — the gate was told what kind of source this is")
+
+# the identifier gate's cases
+_none = SLS.run_county("Anderson", _sreg["Anderson"], [_row(1, "Q1", lat=31.6, lon=-95.85), _row(2, "Q2", lat=31.6, lon=-95.85)], _src,
+                       index_dir=_six, cad_dir=_scad, reports_dir=_srep, ledger=False, dry=True)
+check(not _none["publishable"] and _none["attached"] == 0, "no listing matched: nothing is published")
+_far = [_row(i, f"A{i}", lat=31.9, lon=-95.5) for i in (1, 2, 3, 4)] + [_row(5, "A5", lat=31.64, lon=-95.89)]
+_farsum = SLS.run_county("Anderson", _sreg["Anderson"], _far, _src, index_dir=_six, cad_dir=_scad, reports_dir=_srep, ledger=False, dry=True)
+check(not _farsum["publishable"] and _farsum["geo"]["agreement"] == 0.2,
+      "four of five matches sit 45 km from their listing's point: the identifier is not the apn and the county is not published")
+_nopts = SLS.run_county("Anderson", _sreg["Anderson"], [_row(1, "A1"), _row(2, "A2")], _src, index_dir=_six, cad_dir=_scad, reports_dir=_srep, ledger=False, dry=True)
+check(not _nopts["publishable"] and _nopts["attached"] == 2 and _nopts["geo"]["agreement"] is None,
+      "two matches and no point to check them against: too few to tell coincidence from identity, not published")
+# a county whose ACRE index carries only part of the roll: the points establish the identifier and the floor becomes a warning
+_many = [_row(i, f"A{i}", lat=_pts[f"A{i}"][0], lon=_pts[f"A{i}"][1]) for i in range(7, 31)] \
+        + [_row(100 + i, f"NOTINACRE{i}", lat=31.6, lon=-95.85) for i in range(40)]
+_partial = SLS.run_county("Anderson", _sreg["Anderson"], _many, _src, index_dir=_six, cad_dir=_scad, reports_dir=_srep, ledger=False, dry=True)
+check(_partial["publishable"] and _partial["match_rate"] < 0.5 and _partial["geo"]["agrees"] >= SLS.MIN_GEO_VERIFIED_FOR_IDENTITY,
+      f"24 point-verified matches establish the identifier; 40 accounts the index does not carry make the floor a WARNING, not a verdict — {_partial['match_rate']:.0%}")
+_few = [_row(i, f"A{i}", lat=_pts[f"A{i}"][0], lon=_pts[f"A{i}"][1]) for i in (1, 2, 3)] + [_row(100 + i, f"NOTINACRE{i}", lat=31.6, lon=-95.85) for i in range(10)]
+_fewsum = SLS.run_county("Anderson", _sreg["Anderson"], _few, _src, index_dir=_six, cad_dir=_scad, reports_dir=_srep, ledger=False, dry=True)
+check(not _fewsum["publishable"] and _fewsum["geo"]["agreement"] == 1.0,
+      "three verified matches below the floor are too few to carry the identifier on their own: not published")
+# the gate's flags
+_qa_roll = V2.check_run("Anderson", _recs[:1], [], {"match_rate": 1.0, "attached": 1, "unmatched": 0, "records": 1, "by_confidence": {}})
+_qa_sale = V2.check_run("Anderson", _recs[:1], [], {"match_rate": 1.0, "attached": 1, "unmatched": 0, "records": 1, "by_confidence": {}},
+                        require_year=False, require_money=False, kind="sale_list")
+check(not _qa_roll["publishable"] and any("tax year" in f["message"] for f in _qa_roll["findings"]) and any("money" in f["message"] for f in _qa_roll["findings"])
+      and _qa_sale["publishable"] and _qa_sale["kind"] == "sale_list" and _qa_roll["kind"] == "delinquent_roll",
+      "the same record fails the gate as a roll (no year, no money) and passes it as a sale list — the caller says what the source is")
+_qa_floor = V2.check_run("Anderson", _recs[:2], [], {"match_rate": 0.1, "attached": 1, "unmatched": 9, "records": 10, "by_confidence": {}},
+                         require_year=False, require_money=False, min_match_rate=None)
+check(_qa_floor["publishable"], "min_match_rate=None leaves the identifier judgement to a caller with better evidence")
+
+# withdrawal: the list stopped naming the county
+_w = SLS.withdraw("Anderson", _sreg["Anderson"], _src, cad_dir=_scad, reports_dir=_srep, ledger=False)
+_wdoc = json.load(open(_sart))
+check(_w["withdrawn"] and _wdoc["parcels"] == {} and _wdoc["_meta"]["withdrawn"] is True
+      and json.load(open(os.path.join(_srep, f"{_sfips}_sales_qa.json")))["parsed_record_count"] == 0,
+      "a county the list no longer names gets an EMPTY artifact so its stamps clear, and a QA file that says the listings were withdrawn")
+
+# the count is kept apart from the seven
+SLS.run_county("Anderson", _sreg["Anderson"], _rows_ok, _src, index_dir=_six, cad_dir=_scad, reports_dir=_srep, ledger=False)
+open(os.path.join(_scad, "Anderson.json"), "w").write("{}")
+_pc2 = R.pipeline_counts(_sreg, cad_dir=_scad, reports_dir=_srep, index_dir=_six, ledger={}, today=_today)
+_b2 = _pc2["by_county"]["Anderson"]
+check(_pc2["sale_list"]["counties"] == 1 and _pc2["sale_list"]["parcels_named"] == 4 and _b2[R.SALE_STAGE]
+      and not _b2["ingested"] and not _b2["acquired"] and not _b2["linkage_verified"] and not _b2["available_in_acre"]
+      and _pc2["counts"]["ingested"] == 0 and _b2["waiting"],
+      "a county the sale list reaches is counted on the sale-list line and in NONE of the seven; it is still awaiting its records")
+check(not _b2[R.SALE_IN_ACRE] and "predates" in _b2["sale_list_why"] or "null" in _b2["sale_list_why"] or "built before" in _b2["sale_list_why"],
+      f"the sale signal is not in ACRE until the stage is in the index — {_b2['sale_list_why']}")
+_ixp = os.path.join(_six, "Anderson.parquet")
+_dk2.connect().execute(f"copy (select 'A1' as apn, 31.6 as \"location.lat\", -95.85 as \"location.lon\", 'scheduled for tax sale on 2026-10-06' as \"{R.SALE_INDEX_COLUMN}\") to '{_ixp}' (format parquet)")
+os.utime(_sart, (1_000, 1_000)); os.utime(os.path.join(_scad, "Anderson.json"), (2_000, 2_000)); os.utime(_ixp, (3_000, 3_000))
+_pc3 = R.pipeline_counts(_sreg, cad_dir=_scad, reports_dir=_srep, index_dir=_six, ledger={}, today=_today)
+check(_pc3["by_county"]["Anderson"][R.SALE_IN_ACRE] and _pc3["sale_list"]["in_acre"] == 1 and _pc3["counts"]["available_in_acre"] == 0,
+      "with the stage in the index in the right order of age the signal is in ACRE — and 'results available in ACRE' for the roll is still zero")
+check(set(R.SALE_MEANS) == {R.SALE_STAGE, R.SALE_IN_ACRE} and R.SALE_STAGE not in R.STAGES, "the sale-list line says what it means and is not one of the seven")
+
 print(f"\n{FAILED} FAILED" if FAILED else "\nall tax-delinquency tests passed")
 raise SystemExit(1 if FAILED else 0)

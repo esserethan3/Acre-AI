@@ -811,6 +811,72 @@ each is a separate command with a separate failure:
    its county file, means the product is asserting something the collector's
    own file no longer says.
 
+## The tax-sale list: a partial signal, kept apart
+
+The taxing units' delinquent-tax counsel — Linebarger Goggan Blair & Sampson,
+in a large share of Texas counties — publishes at taxsales.lgbs.com the
+properties it has in the foreclosure process: scheduled for a tax sale or a
+resale, struck off to the taxing units at a sale that drew no bidder, or
+listed for a future sale. Every listing carries the collector's account
+number, the suit's cause number and a point. `salelist.py`
+(`cli.py sales`) reads the statewide list through its public API, one page
+at a time under the same throttle and retained-snapshot rules as any fetch
+(`cad_local/raw/tax_delinquency/lgbs/<date>/`), and treats it as exactly
+what it is:
+
+- **It is the tail of delinquency, never the roll.** A parcel can owe for
+  years without reaching a suit; most never do. So a county the list names
+  is counted on its own line (`registry.SALE_STAGE`, printed under the seven
+  by `cli.py status` and on the coverage page) and in **none** of the seven:
+  not ingested, not linked, not available. Its parcels are never stamped
+  `parcel.tax_delinquency_checked`; absence from a sale list means nothing.
+- **What a listing establishes**, in the source's own words (its FAQ):
+  scheduled SALE/RESALE and STRUCK OFF ("struck off to the taxing
+  jurisdictions in trust … may be purchased for the minimum bid") are
+  `DELINQUENT_TAX_SALE`; FUTURE SALE ("have not been scheduled for sale, may
+  be set for sale in the future") is `DELINQUENT_TAX_SUIT`. The suit is
+  `TAX_SUIT_CONFIRMED` on every listing, because the firm that filed it
+  publishes the list and names the cause. Cancelled and Sold listings are
+  excluded, counted, and establish nothing.
+- **It carries no money and no tax year.** The FAQ calls the posted minimum
+  bid an estimate of the judgment plus costs; the "value" is not a balance.
+  Neither reaches a parcel. The gate is told so (`check_run(...,
+  require_year=False, require_money=False, kind="sale_list")`) and runs every
+  other check unchanged.
+- **Every match is checked against the listing's point.** Levels 1 and 2 are
+  the only matches (the record carries no address); a match whose parcel
+  centroid lies more than 2,000 m from the listing's point is detached as a
+  coincidence of digits, and a county whose attached listings mostly fail
+  that check is not published — its identifier is not the apn. Where at
+  least twenty point-verified matches establish the identifier, the roll's
+  50% match floor becomes a warning about ACRE's coverage rather than a
+  verdict: Harris attaches 184 of 386 listings, and every one but two sits on
+  its parcel; the other 200 are accounts the ACRE index does not carry.
+  Tarrant's listings carry the district's form of the account and reach the
+  crosswalk through the eleven-digit zero-fill rule in `normalize.py`. The
+  site's own terms call its geocoding "not reliable", which is why the point
+  only ever *checks* a match made on the account and never makes one: a wrong
+  point detaches a true match, the safe direction, and can never attach a
+  false one.
+- **Its own files.** `cad_local/<County>.delinquency.sales.json` and
+  `reports/tax_delinquency/<fips>_sales_qa.json`, never the roll's. The
+  stamping pass merges the two knowing which is which: the status becomes
+  the worse of the roll's standing and the listing's, the roll's money and
+  years stand, and `parcel.tax_sale_stage` / `parcel.tax_sale_asof` carry
+  the listing's stage and provenance. A parcel only the list names gets the
+  listing's standing with the list as its as-of. When the list stops naming a
+  county, its artifact is rewritten empty so the stamps clear.
+- **The tax line says it in the list's terms**: *delinquent property taxes —
+  scheduled for tax sale on 2026-10-06 (Linebarger … tax-sale list … read
+  2026-09-14)*, or *… a tax suit is on the account; in the delinquent-tax
+  counsel's inventory for a future tax sale; no sale date set*.
+
+The first statewide read named 4,144 Texas properties across 96 counties.
+The counties it cannot reach are those whose collector's account is not
+ACRE's apn and has no crosswalk (Galveston's fifteen digits against ACRE's
+dashed 4-4-4-3, Navarro's five, Montgomery's thirteen) — each a per-county
+identifier question, written down in its QA file, not a threshold to lower.
+
 ## Commands
 
 ```bash
@@ -825,6 +891,7 @@ python3 platform/delinquency/cli.py update --all
 python3 platform/bulk/delinquency_bulk.py --county Williamson [--dry-run]   # stamp the county file from the artifact
 python3 platform/bulk/delinquency_bulk.py --all; python3 platform/bulk/build_index.py --stale   # ...then the index a search reads
 python3 platform/delinquency/cli.py import --county Kerr   # adopt a records-request response
+python3 platform/delinquency/cli.py sales [--county Dallas] [--dry-run]   # the delinquent-tax counsel's tax-sale list, a partial signal per county
 ```
 
 ## Adding a county whose file arrives by records request

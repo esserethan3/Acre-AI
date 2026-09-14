@@ -399,6 +399,17 @@ def delinquency_clause(r: dict) -> str | None:
     asof = r.get("parcel.tax_delinquency_asof") or r.get("parcel.tax_delinquency_checked")
     if status:
         bits = [DELINQUENCY_WORDS.get(str(status), str(status).lower().replace("_", " "))]
+        # The tax-sale list (delinquency_bulk merging salelist's artifact):
+        # the stage in the list's own terms, and which list said so where it
+        # is not already the sentence's as-of. A sale the list states replaces
+        # the roll's generic "shows a tax sale".
+        stage, sale_asof = r.get("parcel.tax_sale_stage"), r.get("parcel.tax_sale_asof")
+        if stage:
+            said = f"{stage} ({sale_asof})" if sale_asof and sale_asof != asof else str(stage)
+            if status == "DELINQUENT_TAX_SALE":
+                bits = [f"delinquent property taxes — {said}"]
+            else:
+                bits.append(said)
         n, yrs = _num(r.get("parcel.tax_delinquent_year_count")), r.get("parcel.tax_delinquent_years")
         if n:
             bits.append(f"{int(n)} tax year{'s' if n != 1 else ''}" + (f" ({yrs})" if yrs else ""))
@@ -1254,6 +1265,7 @@ SITE_FIELDS = (
     "parcel.tax_delinquent", "parcel.tax_delinquency_status", "parcel.tax_delinquent_years", "parcel.tax_delinquent_year_count",
     "parcel.tax_delinquent_base_due", "parcel.tax_delinquent_total_due", "parcel.tax_deferred", "parcel.tax_suit",
     "parcel.tax_suit_evidence", "parcel.tax_delinquency_match", "parcel.tax_delinquency_asof", "parcel.tax_delinquency_checked",
+    "parcel.tax_sale_stage", "parcel.tax_sale_asof",
     "parcel.water_ccn", "parcel.water_ccn_no", "parcel.sewer_ccn", "parcel.sewer_ccn_no",
     "parcel.highway_m", "parcel.highway_class", "parcel.highway_name", "parcel.interstate_m",
     "parcel.interchange_m", "parcel.interchange",

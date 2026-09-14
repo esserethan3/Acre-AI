@@ -199,6 +199,14 @@ COUNTY_ACCOUNT_RULES: dict[str, dict] = {
     # digits; ACRE's apn is the same 15 digits dashed 4-3-3-3-2. Stripping
     # separators joins 4,592 of the file's 7,305 delinquent accounts (62.9%).
     "Angelina": {"upper": True, "strip_separators": True, "zero_pad": None},
+    # Tarrant's tax office writes its account as eleven zero-filled digits
+    # (Rec.DAT, Master.dat and the crosswalk are keyed on that form); the
+    # appraisal district — and the delinquent-tax counsel's sale list, which
+    # copies it — writes the same number without the leading zeros ("41645618").
+    # Zero-filling joins 400 of the list's 407 Tarrant accounts to the
+    # crosswalk. ACRE's Tarrant apn is dashed text ("14437-2-1") that the pad
+    # never touches, and an eleven-digit account is left as it is.
+    "Tarrant": {"upper": True, "strip_separators": False, "zero_pad": 11},
 }
 
 

@@ -5864,6 +5864,67 @@ check(_bi17.kind("parcel.tax_delinquent_years") == "string" and _bi17.kind("parc
       and _bi17.kind("parcel.tax_delinquent") == "bool" and _bi17.kind("parcel.tax_delinquent_base_due") == "double",
       "the index keeps the year RANGE as text — the _years suffix rule was nulling '2024–2025' — and types the count, flag and amount")
 
+# the tax-sale list's artifact, merged over the roll's stamps
+_sa = "Linebarger Goggan Blair & Sampson, LLP tax-sale list (taxsales.lgbs.com) for Somewhere County taxing units, read 2026-09-14"
+_ms = _dq.merge_sale({}, {"status": "DELINQUENT_TAX_SALE", "tax_sale_stage": "scheduled for tax sale on 2026-10-06", "has_tax_suit": True,
+                          "tax_suit_evidence": "TAX_SUIT_CONFIRMED", "match_confidence": "EXACT"}, _sa)
+check(_ms["parcel.tax_delinquency_status"] == "DELINQUENT_TAX_SALE" and _ms["parcel.tax_delinquent"] is True and _ms["parcel.tax_delinquency_asof"] == _sa
+      and _ms["parcel.tax_sale_stage"] == "scheduled for tax sale on 2026-10-06" and _ms["parcel.tax_sale_asof"] == _sa
+      and _ms["parcel.tax_suit"] is True and _ms["parcel.tax_delinquency_match"] == "EXACT"
+      and "parcel.tax_delinquency_checked" not in _ms and "parcel.tax_delinquent_base_due" not in _ms,
+      "a parcel only the sale list names gets the listing's standing, stage, suit and match with the list as its as-of — never a checked stamp, never a figure")
+_mr = _dq.merge_sale({"parcel.tax_delinquency_status": "DELINQUENT", "parcel.tax_delinquent": True, "parcel.tax_delinquent_base_due": 10.0,
+                      "parcel.tax_delinquency_asof": _dq_asof, "parcel.tax_suit_evidence": "TAX_SUIT_POSSIBLE"},
+                     {"status": "DELINQUENT_TAX_SUIT", "tax_sale_stage": "in the delinquent-tax counsel's inventory for a future tax sale; no sale date set",
+                      "has_tax_suit": True, "tax_suit_evidence": "TAX_SUIT_CONFIRMED"}, _sa)
+check(_mr["parcel.tax_delinquency_status"] == "DELINQUENT_TAX_SUIT" and _mr["parcel.tax_delinquent_base_due"] == 10.0
+      and _mr["parcel.tax_delinquency_asof"] == _dq_asof and _mr["parcel.tax_sale_asof"] == _sa and _mr["parcel.tax_suit_evidence"] == "TAX_SUIT_CONFIRMED",
+      "over the roll's stamps the status becomes the worse of the two, the roll's money and as-of stand, and the stronger suit evidence wins")
+check(_dq.merge_sale({"parcel.tax_delinquency_status": "DELINQUENT_TAX_SALE", "parcel.tax_delinquency_asof": _dq_asof},
+                     {"status": "DELINQUENT_TAX_SUIT", "tax_sale_stage": "x"}, _sa)["parcel.tax_delinquency_status"] == "DELINQUENT_TAX_SALE"
+      and _dq.merge_sale({"parcel.tax_delinquency_status": "DEFERRED", "parcel.tax_deferred": True},
+                         {"status": "DELINQUENT_TAX_SALE", "tax_sale_stage": "x"}, _sa)["parcel.tax_delinquency_status"] == "DELINQUENT_TAX_SALE"
+      and _dq.merge_sale({"a": 1}, {"status": "PAID", "tax_sale_stage": "x"}, _sa) == {"a": 1},
+      "the roll's sale is not downgraded by a listing in suit; a deferral is overtaken by a sale; a non-adverse summary changes nothing")
+json.dump({"_meta": {"kind": "sales", "provider": "Linebarger Goggan Blair & Sampson, LLP", "source_date": "2026-09-14", "county": "Somewhere"},
+           "parcels": {"A1": {"status": "DELINQUENT_TAX_SALE", "tax_sale_stage": "scheduled for tax sale on 2026-10-06", "has_tax_suit": True,
+                              "tax_suit_evidence": "TAX_SUIT_CONFIRMED", "match_confidence": "EXACT"},
+                       "C3": {"status": "DELINQUENT_TAX_SUIT", "tax_sale_stage": "in the delinquent-tax counsel's inventory for a future tax sale; no sale date set",
+                              "has_tax_suit": True, "tax_suit_evidence": "TAX_SUIT_CONFIRMED", "match_confidence": "EXACT"},
+                       "Y8": {"status": "DELINQUENT_TAX_SALE", "tax_sale_stage": "x"}}},
+          open(os.path.join(_dq_dir, "Somewhere.delinquency.sales.json"), "w"))
+_dq.checkable = lambda county: None
+_dq_s3 = _dq.run("Somewhere", cad_dir=_dq_dir)
+_dq_after3, _ = _cadio.read_lite(os.path.join(_dq_dir, "Somewhere.json"), tuple(_dq.FIELDS))
+check(_dq_s3["sale_listed"] == 2 and _dq_s3["named_but_not_in_county_file"] == 2
+      and _dq_after3["A1"]["parcel.tax_delinquency_status"] == "DELINQUENT_TAX_SALE" and _dq_after3["A1"]["parcel.tax_delinquent_base_due"] == 10.0
+      and _dq_after3["A1"]["parcel.tax_sale_stage"] == "scheduled for tax sale on 2026-10-06" and "Somewhere County taxing units" in _dq_after3["A1"]["parcel.tax_sale_asof"]
+      and _dq_after3["A1"]["parcel.tax_delinquency_checked"]
+      and _dq_after3["C3"]["parcel.tax_delinquency_status"] == "DELINQUENT_TAX_SUIT" and _dq_after3["C3"]["parcel.tax_delinquency_checked"]
+      and "parcel.tax_sale_stage" not in _dq_after3["B2"] and _dq_after3["B2"]["parcel.tax_delinquency_checked"],
+      "with both artifacts: the roll's parcel gains the stage and keeps its money, the sale-only parcel gains the listing's standing, the unnamed parcel is only checked")
+os.remove(os.path.join(_dq_dir, "Somewhere.delinquency.json"))
+_dq_s4 = _dq.run("Somewhere", cad_dir=_dq_dir)
+_dq_after4, _ = _cadio.read_lite(os.path.join(_dq_dir, "Somewhere.json"), tuple(_dq.FIELDS))
+check(_dq_s4["status"] == "ok" and _dq_s4["sale_listed"] == 2 and _dq_s4["checked_not_named"] == 0
+      and _dq_after4["A1"]["parcel.tax_delinquency_status"] == "DELINQUENT_TAX_SALE" and "parcel.tax_delinquent_base_due" not in _dq_after4["A1"]
+      and _dq_after4["A1"]["parcel.tax_delinquency_asof"] == _dq_after4["A1"]["parcel.tax_sale_asof"]
+      and "parcel.tax_delinquency_checked" not in _dq_after4["A1"] and _dq_after4["B2"] == {} and "no roll" in _dq_s4["coverage"],
+      "with the sale list ALONE nothing is ever stamped 'checked' — the named parcels carry the listing, the rest carry nothing")
+_dq_sale_line = _sl17.delinquency_clause(dict(_dq_after4["A1"]))
+check(_dq_sale_line.startswith("delinquent property taxes — scheduled for tax sale on 2026-10-06") and _dq_sale_line.count("taxsales.lgbs.com") == 1
+      and "tax suit confirmed" in _dq_sale_line,
+      "the tax line names the sale and its date in the list's own terms, and the list once, as the sentence's as-of")
+_dq_both_line = _sl17.delinquency_clause(dict(_dq_after3["A1"]))
+check("scheduled for tax sale on 2026-10-06 (" in _dq_both_line and _dq_both_line.count("taxsales.lgbs.com") == 1 and _dq_both_line.endswith(f"({_dq_asof})")
+      and "$10 base tax due" in _dq_both_line,
+      "over the roll, the sale clause names the list beside the stage and the sentence still closes on the collector's file")
+check("a tax suit is on the account; in the delinquent-tax counsel's inventory" in _sl17.delinquency_clause(dict(_dq_after4["C3"])),
+      "a future-sale listing reads as a suit with the listing's stage after it, not as a sale")
+check(_bi17.kind("parcel.tax_sale_stage") == "string" and _bi17.kind("parcel.tax_sale_asof") == "string"
+      and "parcel.tax_sale_stage" in _sl17.SITE_FIELDS and "parcel.tax_sale_asof" in _sl17.SITE_FIELDS,
+      "the stage and its as-of are text in the index and travel with the site fields")
+
 print("parcel geometry")
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "portal")))
 import geometry as _geo

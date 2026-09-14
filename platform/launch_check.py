@@ -299,48 +299,61 @@ def check_delinquency_reach() -> None:
     collector's own file no longer says, so this is CRITICAL, and its
     denominator is every county with an artifact.
 
+    The tax-sale list's artifact (cad_local/<County>.delinquency.sales.json,
+    with reports/tax_delinquency/<fips>_sales_qa.json beside it) is held to
+    the same chain: a listing that says "scheduled for tax sale on <date>"
+    must reach the index before the date, and must leave it when the list
+    withdraws it.
+
     The QA report beside each artifact is the second thing checked: an artifact
     whose report is missing or not publishable was written by something other
     than the gate, and that is a defect in the pipeline, not in the data.
     """
     cad = os.path.join(ROOT, "cad_local")
     reports = os.path.join(ROOT, "reports", "tax_delinquency")
-    arts = sorted(glob.glob(os.path.join(cad, "*.delinquency.json")))
-    behind, unstamped, ungated = [], [], []
-    for art in arts:
-        county = os.path.basename(art)[: -len(".delinquency.json")]
+    arts = {}                                          # county -> [(artifact path, qa suffix)]
+    for path in sorted(glob.glob(os.path.join(cad, "*.delinquency.json"))):
+        arts.setdefault(os.path.basename(path)[: -len(".delinquency.json")], []).append((path, "qa"))
+    for path in sorted(glob.glob(os.path.join(cad, "*.delinquency.sales.json"))):
+        arts.setdefault(os.path.basename(path)[: -len(".delinquency.sales.json")], []).append((path, "sales_qa"))
+    behind, unstamped, ungated, n_arts = [], [], [], 0
+    for county, items in sorted(arts.items()):
         cf = os.path.join(cad, f"{county}.json")
         cf = cf if os.path.exists(cf) else cf + ".gz"
         ix = os.path.join(INDEX, f"{county}.parquet")
         if not os.path.exists(cf):
             continue                                   # no county file: nothing a customer can be shown
-        if os.path.getmtime(cf) < os.path.getmtime(art):
+        newest = max(os.path.getmtime(a) for a, _ in items)
+        if os.path.getmtime(cf) < newest:
             unstamped.append(county)
         elif os.path.exists(ix) and os.path.getmtime(ix) < os.path.getmtime(cf):
             behind.append(county)
-        try:
-            with open(art, encoding="utf-8") as fh:
-                fips = str(((json.load(fh) or {}).get("_meta") or {}).get("county_fips") or "")
-            with open(os.path.join(reports, f"{fips}_qa.json"), encoding="utf-8") as fh:
-                if (json.load(fh) or {}).get("publishable") is not True:
-                    ungated.append(county)
-        except (OSError, ValueError):
-            ungated.append(county)
+        for art, suffix in items:
+            n_arts += 1
+            try:
+                with open(art, encoding="utf-8") as fh:
+                    fips = str(((json.load(fh) or {}).get("_meta") or {}).get("county_fips") or "")
+                with open(os.path.join(reports, f"{fips}_{suffix}.json"), encoding="utf-8") as fh:
+                    if (json.load(fh) or {}).get("publishable") is not True:
+                        ungated.append(os.path.basename(art))
+            except (OSError, ValueError):
+                ungated.append(os.path.basename(art))
     bad = unstamped + behind
     report("the tax collectors' files have reached the index customers search", CRITICAL, not bad,
-           (f"{len(unstamped)} county file(s) predate their delinquency artifact, so parcels the collector names "
+           (f"{len(unstamped)} county file(s) predate a delinquency artifact, so parcels the collector or the sale list names "
             f"carry no delinquency: {', '.join(unstamped[:6])} (python3 platform/bulk/delinquency_bulk.py --all); "
             if unstamped else "")
            + (f"{len(behind)} county file(s) are newer than their index, so a search answers from before the "
               f"collector's file: {', '.join(behind[:6])} (python3 platform/bulk/build_index.py --stale)"
               if behind else "")
            if bad else
-           f"every one of the {len(arts)} counties with a delinquency artifact is stamped and indexed at least as recently"
+           f"every one of the {len(arts)} counties with a delinquency artifact ({n_arts} artifacts, roll and sale list) "
+           f"is stamped and indexed at least as recently"
            if arts else "no county has a delinquency artifact yet — nothing to check")
     if arts:
         report("every delinquency artifact was written by the QA gate", ADVISORY, not ungated,
                f"{len(ungated)} artifact(s) have no publishable QA report beside them: {', '.join(ungated[:6])}"
-               if ungated else f"{len(arts)} artifact(s), each with a publishable QA report in reports/tax_delinquency/")
+               if ungated else f"{n_arts} artifact(s), each with a publishable QA report in reports/tax_delinquency/")
 
 
 def _counties_on_disk() -> list:

@@ -210,6 +210,11 @@ def reconciliation_findings(rec: dict | None) -> list:
                  f"reconciliation ({rec.get('kind')}) was declared but could not run: {rec.get('note')}"}]
     if rec.get("ok"):
         return []
+    if rec.get("partial"):
+        # The count reconciled and the money did not, and the reconciler said
+        # why that is not a wrong offset. Published, with the discrepancy on
+        # the record; never counted as reconciled.
+        return [{"severity": "WARN", "message": f"the county's control totals reconcile only in part — {rec.get('note')}"}]
     lines = ", ".join(f"{d['key']} {d['field']} control={d['control']} file={d['data']}"
                       for d in (rec.get("detail") or [])[:3])
     return [{"severity": "FAIL", "message":

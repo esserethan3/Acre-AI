@@ -24,7 +24,29 @@
  "parsed_record_count": 622278,
  "parser": "tx_ector_fixed_width_v1",
  "publishable": true,
- "reconciliation": null,
+ "reconciliation": {
+  "available": true,
+  "control_total": "60542252.31",
+  "data_total": "60542252.31",
+  "detail": [],
+  "final_totals": {
+   "control": [
+    1426193,
+    "477907842.02",
+    "60542252.31"
+   ],
+   "data": [
+    1426193,
+    "477907842.02",
+    "60542252.31"
+   ]
+  },
+  "keys": 300,
+  "kind": "act_trw_summary",
+  "mismatched": 0,
+  "note": "every one of 300 jurisdiction-and-year groups agrees on count, levy and levy due, and the Final Totals do too: 1,426,193 rows, levy due 60,542,252.31",
+  "ok": true
+ },
  "reject_reasons": [],
  "sha256": "16eb98c26f100be8720596d61bdea57688fffe4adcf832bbd412ee20ae1dd242",
  "source_date": "2026-08-20",

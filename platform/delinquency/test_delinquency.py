@@ -1354,6 +1354,41 @@ check(C._as_date({"m": "9", "d": "8", "y": "2026"}) == _date(2026, 9, 8), "and 9
 check(C._as_date({"d": "31", "m": "02", "y": "26"}) is None, "31 February is not a date")
 check(C._as_date({"d": "11", "y": "26"}) is None, "a pattern missing a group yields no date")
 
+# A county whose link carries a running number and no date (Dallas:
+# trwfile.752447.zip). The highest number is the newest file; the date is
+# not invented from it. A page with only date-less links under a date
+# pattern chooses nothing, and a pattern with no ordering group is refused.
+_page = ('<a href="/Assets/uploads/docs/tax/trw/trwfile.441510_SampleFile.zip">sample</a>'
+         '<a href="https://www.dallascounty.org/Assets/uploads/docs/tax/trw/trwfile.752039.zip">old</a>'
+         '<a href="https://www.dallascounty.org/Assets/uploads/docs/tax/trw/trwfile.752447.zip">CLICK HERE</a>')
+_seq = C.latest_link("https://www.dallascounty.org/departments/tax/tax-roll.php",
+                     r"trwfile\.(?P<n>\d+)\.zip$", html=_page)
+check(_seq["ok"] and _seq["url"].endswith("trwfile.752447.zip") and _seq["sequence"] == 752447,
+      "under a sequence pattern the highest number wins")
+check(_seq["source_date"] is None, "and no date is invented from a sequence number")
+check(_seq["candidates"] == 2, "the sample file, whose name is not a plain sequence, is not a candidate")
+_dated = C.latest_link("https://x/", r"trwfile\.(?P<y>\d{4})(?P<m>\d{2})(?P<d>\d{2})\.zip", html=_page)
+check(not _dated["ok"] and "readable date" in _dated["error"],
+      "a date pattern over date-less links chooses nothing and says why")
+_none = C.latest_link("https://x/", r"trwfile\.\d+\.zip", html=_page)
+check(not _none["ok"] and "neither" in _none["error"], "a pattern with no ordering group is refused, not guessed")
+
+# The date the county wrote INSIDE the archive. Dallas's member is
+# flat404.DALLASCOUNTY.20260908.752039; that date is the run's source_date.
+import zipfile as _zf                      # noqa: E402
+_zp = os.path.join(_TMP, "trwfile.752447.zip")
+with _zf.ZipFile(_zp, "w") as _z:
+    _z.writestr("usr2/spool/act/Important_Read_Me.DALLASCOUNTY.752447", "read me")
+    _z.writestr("usr2/spool/act/flat404.DALLASCOUNTY.20260908.752447", "x" * 534)
+    _z.writestr("usr2/spool/act/tcs404p.DALLASCOUNTY.20260908.752447", "summary")
+_md = C.member_date(_zp, r"flat404\.DALLASCOUNTY\.(?P<y>\d{4})(?P<m>\d{2})(?P<d>\d{2})")
+check(_md["ok"] and _md["source_date"] == "2026-09-08" and _md["member"].endswith("20260908.752447"),
+      "the source date is read from the member the county dated")
+check(not C.member_date(_zp, r"nothing_like_this")["ok"], "a member pattern that matches nothing yields no date")
+_plain = os.path.join(_TMP, "plain.txt")
+open(_plain, "w").write("not a zip")
+check(not C.member_date(_plain, r"(?P<y>\d{4})")["ok"], "a plain file has no member names to date")
+
 # ----------------------------------------------------------- streaming shapes
 section("the fold reads whatever shape the county publishes")
 _c = {"lines": 0, "bad_length": 0}
@@ -1409,10 +1444,17 @@ for _name, _c in sorted(_reg.items()):
     _lt = _ing.get("latest") or {}
     if _lt:
         import re as _re
+        def _full_date(pattern):
+            g = set(_re.compile(pattern).groupindex)
+            return bool(g & {"y", "yr", "year"}) and bool(g & {"m", "mon", "month"}) and bool(g & {"d", "day"})
         _groups = set(_re.compile(_lt["match"]).groupindex)
-        check(bool(_groups & {"y", "yr", "year"}) and bool(_groups & {"m", "mon", "month"})
-              and bool(_groups & {"d", "day"}),
-              f"{_name}'s latest-link pattern captures a full date")
+        if "n" in _groups and not (_groups & {"y", "yr", "year"}):
+            # A link ordered by a running number must get its date from
+            # somewhere the county wrote one — never from the number.
+            check(bool(_ing.get("source_date_member")) and _full_date(_ing["source_date_member"]),
+                  f"{_name}'s sequence-ordered link reads a full date from a named archive member")
+        else:
+            check(_full_date(_lt["match"]), f"{_name}'s latest-link pattern captures a full date")
 
 
 
@@ -1844,6 +1886,88 @@ check(_bf2["counties"]["Anderson"]["publishable"] and json.load(open(_wart))["_m
       and json.load(open(os.path.join(_wrep, f"{_sfips}_sales_qa.json")))["identifier_basis_text"].startswith("verbatim equality"),
       "five corroborated matches establish the verbatim basis and the QA says that is all it rests on")
 C2.RAW, C2.LEDGER = _RAW_WAS, _LEDGER_WAS
+
+# ------------------------------------------- the county's own control totals, three more vendors
+section("three more counties' own control totals: ACT's TRW summary, Tarrant's Stats.txt, Collin's AS member")
+import reconcile as RC2, zipfile as _zf
+_rd = _tf.mkdtemp()
+def _fw(fields):
+    """A 534-byte ACT line from a few named slices."""
+    line = [" "] * 534
+    for start, width, val in fields:
+        v = str(val).rjust(width, "0") if str(val).isdigit() else str(val).ljust(width)
+        line[start:start + width] = list(v[:width])
+    return "".join(line)
+_act_cfg = {"adapter": "fixed_width", "record_length": 534, "encoding": "latin-1", "implied_decimals": 2,
+            "columns": {"tax_year": [34, 4], "taxing_unit": [38, 4], "levy": [76, 11], "levy_balance": [110, 11]},
+            "fields": {"tax_year": "tax_year", "taxing_unit": "taxing_unit", "original_levy": "levy", "base_tax": "levy_balance"},
+            "reconcile": {"kind": "act_trw_summary"}}
+_rows = [_fw([(34, 4, "2024"), (38, 4, "0010"), (76, 11, 123456), (110, 11, 100000)]),
+         _fw([(34, 4, "2024"), (38, 4, "0010"), (76, 11, 50), (110, 11, 50)]),
+         _fw([(34, 4, "2023"), (38, 4, "0020"), (76, 11, 99), (110, 11, 1)])]
+_summary = ("Date:01/01/2026        TAX COLLECTION SYSTEM  -  TEST\n  JR     Year          Count                   Levy               Levy Due\n"
+            "0010     2024              2               1,235.06               1,000.50\n \nTotals For 0010            2               1,235.06               1,000.50\n"
+            "0020     2023              1                    .99                    .01\n \nFinal Totals               3               1,236.05               1,000.51\n")
+_actzip = os.path.join(_rd, "trw.zip")
+with _zf.ZipFile(_actzip, "w") as z:
+    z.writestr("usr2/spool/act/flat404.TEST.20260101.1", "\n".join(_rows) + "\n")
+    z.writestr("usr2/spool/act/tcs404p.TEST.20260101.1", _summary)
+_r = RC2.check(_actzip, _act_cfg)
+check(_r["ok"] and _r["keys"] == 2 and _r["mismatched"] == 0 and _r["final_totals"]["data"] == [3, "1236.05", "1000.51"]
+      and "Final Totals do too" in _r["note"],
+      "ACT's summary reconciles per jurisdiction and year on count, levy and levy due — implied decimals honoured — and the Final Totals line as well")
+with _zf.ZipFile(_actzip, "w") as z:
+    z.writestr("usr2/spool/act/flat404.TEST.20260101.1", "\n".join(_rows[:2]) + "\n")
+    z.writestr("usr2/spool/act/tcs404p.TEST.20260101.1", _summary)
+_r = RC2.check(_actzip, _act_cfg)
+check(not _r["ok"] and _r["mismatched"] == 1 and any(d["key"] == "0020/2023" for d in _r["detail"]) and "differ from the data read" in _r["note"],
+      "a row the file lost against its own summary is a mismatch named by jurisdiction and year, and the Final Totals disagree")
+with _zf.ZipFile(_actzip, "w") as z:
+    z.writestr("usr2/spool/act/flat404.TEST.20260101.1", "\n".join(_rows) + "\n")
+check(RC2.check(_actzip, _act_cfg)["available"] is False, "a zip without the summary member reports the control as unavailable, never as passed")
+# Tarrant's Stats.txt
+_tar_cfg = {"record_length": 267, "encoding": "latin-1", "columns": {"amount_due": [78, 12]}, "fields": {"base_tax": "amount_due"},
+            "reconcile": {"kind": "tarrant_stats", "stats_member": "Stats.txt", "data_member": "Rec.DAT"}}
+def _tl(due):
+    line = [" "] * 267; line[78:90] = list(f"{due:012.2f}"); return "".join(line)
+_tarzip = os.path.join(_rd, "tar.zip")
+with _zf.ZipFile(_tarzip, "w") as z:
+    z.writestr("Rec.DAT", "\n".join([_tl(10.5), _tl(0), _tl(2331.59)]) + "\n")
+    z.writestr("Stats.txt", "Account Totals For        : TaxRoll\nTotal Master Records      : 5\nTotal Receivable Records  : 3\nTotal Amount Due          : $2,342.09\n")
+_r = RC2.check(_tarzip, _tar_cfg)
+check(_r["ok"] and _r["control_total"] == "2342.09" and "3 receivable records" in _r["note"],
+      "Tarrant's Stats.txt reconciles the receivable record count and the total amount due over every roll code")
+with _zf.ZipFile(_tarzip, "w") as z:
+    z.writestr("Rec.DAT", "\n".join([_tl(10.5), _tl(0)]) + "\n")
+    z.writestr("Stats.txt", "Total Receivable Records  : 3\nTotal Amount Due          : $2,342.09\n")
+_r = RC2.check(_tarzip, _tar_cfg)
+check(not _r["ok"] and {d["field"] for d in _r["detail"]} == {"records", "amount_due"}, "a short Rec.DAT fails both the count and the total")
+with _zf.ZipFile(_tarzip, "w") as z:
+    z.writestr("Rec.DAT", "\n".join([_tl(10.5), _tl(0), _tl(2331.59)]) + "\n")
+    z.writestr("Stats.txt", "Total Receivable Records  : 3\nTotal Amount Due          : $2,300.00\n")
+_r = RC2.check(_tarzip, _tar_cfg)
+_f = V2.reconciliation_findings(_r)
+check(not _r["ok"] and _r.get("partial") is True and "NOT reconciled" in _r["note"] and "42.09" in _r["note"]
+      and _f[0]["severity"] == "WARN" and "reconcile only in part" in _f[0]["message"],
+      "a count that reconciles beside a total that does not is reported as partial: ok stays False with the exact difference, and the gate warns instead of refusing")
+# Collin's AS member
+_col_cfg = {"record_length": 224, "encoding": "latin-1", "columns": {"tax_year": [30, 4], "amount_due": [75, 12]},
+            "fields": {"tax_year": "tax_year", "base_tax": "amount_due"}, "reconcile": {"kind": "collin_as_summary"}}
+def _cl(year, due):
+    line = [" "] * 224; line[30:34] = list(year); line[75:87] = list(f"{due:012.2f}"); return "".join(line)
+_colzip = os.path.join(_rd, "col.zip")
+with _zf.ZipFile(_colzip, "w") as z:
+    z.writestr("AR091226.DAT", "\n".join([_cl("2024", 23.14), _cl("2024", 1.86), _cl("2016", 5)]) + "\n")
+    z.writestr("AS091226.DAT", "Year\tCount\tAmountDue\n2016\t1\t5.00\n2024\t2\t25.00\nALL\t3\t30.00\n")
+_r = RC2.check(_colzip, _col_cfg)
+check(_r["ok"] and _r["keys"] == 2 and _r["final_totals"]["data"] == [3, "30.00"] and "ALL line does too" in _r["note"],
+      "Collin's AS member reconciles per tax year and on its ALL line")
+with _zf.ZipFile(_colzip, "w") as z:
+    z.writestr("AR091226.DAT", "\n".join([_cl("2024", 23.14), _cl("2024", 1.86), _cl("2016", 5)]) + "\n")
+    z.writestr("AS091226.DAT", "Year\tCount\tAmountDue\n2016\t1\t5.00\n2024\t2\t25.01\nALL\t3\t30.01\n")
+_r = RC2.check(_colzip, _col_cfg)
+check(not _r["ok"] and _r["detail"][0]["key"] == "2024" and _r["detail"][0]["field"] == "amount_due", "a cent's disagreement in one year is a mismatch, not a rounding")
+check(all(k in RC2.RECONCILERS for k in ("act_trw_summary", "tarrant_stats", "collin_as_summary")), "the three kinds are dispatchable by name from a county's config")
 
 print(f"\n{FAILED} FAILED" if FAILED else "\nall tax-delinquency tests passed")
 raise SystemExit(1 if FAILED else 0)

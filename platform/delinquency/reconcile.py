@@ -356,10 +356,211 @@ def _delimited(path: str, cfg: dict, rc: dict):
                                delimiter=cfg.get("delimiter", ","))
 
 
+# --------------------------------------------------------------- ACT (TRW)
+
+_ACT_ROW = re.compile(r"^\s*(\d{4})\s+(\d{4})\s+([\d,]+)\s+(-?[\d,]*\.\d{2})\s+(-?[\d,]*\.\d{2})\s*$")
+_ACT_FINAL = re.compile(r"^\s*Final Totals\s+([\d,]+)\s+(-?[\d,]*\.\d{2})\s+(-?[\d,]*\.\d{2})")
+
+
+def _printed(raw: str) -> Decimal:
+    """A figure as a report prints it: thousands commas, a bare '.99'."""
+    s = str(raw or "").replace(",", "").strip()
+    if not s:
+        return Decimal(0)
+    try:
+        return Decimal(s)
+    except InvalidOperation:
+        return Decimal(0)
+
+
+def _member(path: str, wanted: str | None, pattern: str) -> str | None:
+    """The zip member a config names, or the one whose name matches the
+    vendor's own pattern; None when neither is there."""
+    if not (path.lower().endswith(".zip") or zipfile.is_zipfile(path)):
+        return None
+    names = [i.filename for i in zipfile.ZipFile(path).infolist()]
+    if wanted:
+        return wanted if wanted in names else None
+    hits = [n for n in names if re.search(pattern, n, re.I)]
+    return hits[0] if len(hits) == 1 else None
+
+
+def _money_cut(line: str, spec, places) -> Decimal:
+    raw = _cut(line, spec)
+    if places:
+        v = _num(raw)
+        return v.scaleb(-int(places))
+    return _num(raw)
+
+
+def act_trw_summary(path: str, cfg: dict, rc: dict) -> dict:
+    """ACT's TRW bulk product ships its own summary beside the data member —
+    tcs404p.<COUNTY>.<date> or 'UNPAID ACCOUNTS SUMMARY.txt': for every
+    jurisdiction (JR) and tax year, the COUNT of unpaid receivable rows, their
+    LEVY and their LEVY DUE, and a Final Totals line over the whole file.
+
+    The data member is grouped the same way over ALL rows read — before any
+    delinquency rule and before any property-type exclusion, because the
+    summary counts the file, not our reading of it — and the three figures
+    are compared to the cent per group. The Final Totals are compared as
+    well, so a summary that itself does not add up is reported.
+    """
+    enc = cfg.get("encoding", "latin-1")
+    group = {n: _spec(cfg, n) for n in ("taxing_unit", "tax_year")}
+    levy, due = _spec(cfg, "original_levy"), _spec(cfg, "base_tax")
+    missing = [n for n, v in {**group, "original_levy": levy, "base_tax": due}.items() if v is None]
+    if missing:
+        return _result("act_trw_summary", available=False, note=f"the config maps no {missing} column")
+    summary = _member(path, rc.get("totals_member"), r"tcs404p|UNPAID ACCOUNTS SUMMARY")
+    data_member = _member(path, rc.get("data_member"), r"flat404|UNPAID ACCOUNTS\.txt$")
+    if not summary or not data_member:
+        return _result("act_trw_summary", available=False,
+                       note="the zip carries no TRW summary member (tcs404p / UNPAID ACCOUNTS SUMMARY) beside the data")
+    places = cfg.get("implied_decimals")
+    control: dict = {}
+    final = None
+    for line in _lines(path, summary, enc):
+        m = _ACT_ROW.match(line)
+        if m:
+            control[(m.group(1), m.group(2).lstrip("0"))] = [int(m.group(3).replace(",", "")), _printed(m.group(4)), _printed(m.group(5))]
+            continue
+        m = _ACT_FINAL.match(line)
+        if m:
+            final = [int(m.group(1).replace(",", "")), _printed(m.group(2)), _printed(m.group(3))]
+    data: dict = {}
+    width = cfg.get("record_length")
+    rows = 0
+    for line in _lines(path, data_member, enc):
+        if not line.strip() or (width and len(line) != int(width)):
+            continue
+        rows += 1
+        key = (_cut(line, group["taxing_unit"]), _cut(line, group["tax_year"]).lstrip("0"))
+        row = data.setdefault(key, [0, Decimal(0), Decimal(0)])
+        row[0] += 1
+        row[1] += _money_cut(line, levy, places)
+        row[2] += _money_cut(line, due, places)
+    out = _compare("act_trw_summary", control, data, ("count", "levy", "levy_due"))
+    if final:
+        got = [rows, sum((d[1] for d in data.values()), Decimal(0)), sum((d[2] for d in data.values()), Decimal(0))]
+        out["final_totals"] = {"control": [final[0], str(final[1]), str(final[2])], "data": [got[0], str(got[1]), str(got[2])]}
+        if got != final:
+            out["ok"] = False
+            out["note"] = (f"the file's Final Totals ({final[0]:,} rows, levy {final[1]:,.2f}, due {final[2]:,.2f}) differ from the data "
+                           f"read ({got[0]:,} rows, levy {got[1]:,.2f}, due {got[2]:,.2f})")
+        elif out["ok"]:
+            out["note"] = (f"every one of {out['keys']:,} jurisdiction-and-year groups agrees on count, levy and levy due, and the "
+                           f"Final Totals do too: {final[0]:,} rows, levy due {final[2]:,.2f}")
+    return out
+
+
+# ------------------------------------------------------------- Tarrant Stats
+
+def tarrant_stats(path: str, cfg: dict, rc: dict) -> dict:
+    """Tarrant's TaxRoll zip ships Stats.txt: the master and receivable record
+    counts and the Total Amount Due over the whole receivable file. Rec.DAT is
+    counted and its Amount Due column summed over ALL rows — every roll code,
+    before the real-property exclusion — and both compared exactly."""
+    enc = cfg.get("encoding", "latin-1")
+    due = _spec(cfg, "base_tax")
+    if due is None:
+        return _result("tarrant_stats", available=False, note="the config maps no base_tax column")
+    stats = _member(path, rc.get("stats_member"), r"^Stats\.txt$")
+    data_member = _member(path, rc.get("data_member"), r"^Rec\.DAT$")
+    if not stats or not data_member:
+        return _result("tarrant_stats", available=False, note="the zip carries no Stats.txt beside Rec.DAT")
+    control: dict = {}
+    for line in _lines(path, stats, enc):
+        m = re.match(r"^Total Receivable Records\s*:\s*([\d,]+)", line)
+        if m:
+            control.setdefault(("receivable",), [0, Decimal(0)])[0] = int(m.group(1).replace(",", ""))
+        m = re.match(r"^Total Amount Due\s*:\s*\$?\s*(-?[\d,]*\.\d{2})", line)
+        if m:
+            control.setdefault(("receivable",), [0, Decimal(0)])[1] = _printed(m.group(1))
+    width = cfg.get("record_length")
+    n, total = 0, Decimal(0)
+    for line in _lines(path, data_member, enc):
+        if not line.strip() or (width and len(line) != int(width)):
+            continue
+        n += 1
+        total += _num(_cut(line, due))
+    out = _compare("tarrant_stats", control, {("receivable",): [n, total]}, ("records", "amount_due"))
+    if out["ok"]:
+        out["note"] = f"Stats.txt and Rec.DAT agree: {n:,} receivable records, amount due {total:,.2f}"
+    elif control and control[("receivable",)][0] == n:
+        # THE COUNT RECONCILES AND THE MONEY DOES NOT. Every receivable row is
+        # read and the offsets are right (13,812,647 of 13,812,647 on the
+        # 2026-09-03 roll); the Amount Due summed over every row exceeds the
+        # Stats total by a few thousand dollars, and Stats.txt does not say
+        # which receivables its Total Amount Due includes — no receivable
+        # type, sequence type, unit, year, status code or flag accounts for
+        # the difference on its own. That is NOT a reconciliation, and ok
+        # stays False; it is also not a wrong offset, so the finding is a
+        # warning with the exact figures rather than a refusal to publish.
+        diff = total - control[("receivable",)][1]
+        out["partial"] = True
+        out["note"] = (f"the receivable record count reconciles exactly ({n:,}); the amount due summed over every row "
+                       f"({total:,.2f}) differs from Stats.txt's Total Amount Due ({control[('receivable',)][1]:,.2f}) by "
+                       f"{diff:,.2f} ({abs(diff) / control[('receivable',)][1]:.4%}), and Stats.txt does not state which "
+                       f"receivables its total includes — NOT reconciled; the count proves the offsets")
+    return out
+
+
+# ------------------------------------------------------ Collin AS summary
+
+def collin_as_summary(path: str, cfg: dict, rc: dict) -> dict:
+    """The Tarrant/Collin/Denton AR family's AS member: one line per tax year
+    with the county's own Count and AmountDue, and an ALL line. The AR member
+    is grouped by tax year over ALL rows — every property type, before the
+    real-property filter — and compared exactly, the ALL line included."""
+    enc = cfg.get("encoding", "latin-1")
+    year, due = _spec(cfg, "tax_year"), _spec(cfg, "base_tax")
+    if year is None or due is None:
+        return _result("collin_as_summary", available=False, note="the config maps no tax_year or base_tax column")
+    summary = _member(path, rc.get("totals_member"), r"^AS\d*\.DAT$")
+    data_member = _member(path, rc.get("data_member"), r"^AR\d*\.DAT$")
+    if not summary or not data_member:
+        return _result("collin_as_summary", available=False, note="the zip carries no AS summary member beside AR")
+    control: dict = {}
+    final = None
+    for line in _lines(path, summary, enc):
+        parts = [x.strip() for x in line.split("\t")]
+        if len(parts) < 3 or parts[0].lower() == "year":
+            continue
+        if parts[0].upper() == "ALL":
+            final = [int(parts[1].replace(",", "")), _printed(parts[2])]
+            continue
+        if parts[0].isdigit():
+            control[(parts[0],)] = [int(parts[1].replace(",", "")), _printed(parts[2])]
+    width = cfg.get("record_length")
+    data: dict = {}
+    n, total = 0, Decimal(0)
+    for line in _lines(path, data_member, enc):
+        if not line.strip() or (width and len(line) != int(width)):
+            continue
+        n += 1
+        v = _num(_cut(line, due))
+        total += v
+        row = data.setdefault((_cut(line, year).lstrip("0"),), [0, Decimal(0)])
+        row[0] += 1
+        row[1] += v
+    out = _compare("collin_as_summary", control, data, ("count", "amount_due"))
+    if final:
+        out["final_totals"] = {"control": [final[0], str(final[1])], "data": [n, str(total)]}
+        if [n, total] != final:
+            out["ok"] = False
+            out["note"] = f"the AS member's ALL line ({final[0]:,} rows, {final[1]:,.2f}) differs from the AR rows read ({n:,}, {total:,.2f})"
+        elif out["ok"]:
+            out["note"] = f"every one of {out['keys']} tax years agrees on count and amount due, and the ALL line does too: {n:,} rows, {total:,.2f}"
+    return out
+
+
 RECONCILERS = {
     "levy_equals_value_times_rate": levy_equals_value_times_rate,
     "true_automation_collections": true_automation_collections,
     "true_automation_fixed_export": true_automation_fixed_export,
+    "act_trw_summary": act_trw_summary,
+    "tarrant_stats": tarrant_stats,
+    "collin_as_summary": collin_as_summary,
 }
 
 

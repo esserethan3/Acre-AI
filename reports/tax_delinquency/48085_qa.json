@@ -24,7 +24,27 @@
  "parsed_record_count": 71547,
  "parser": "tx_collin_fixed_width_v1",
  "publishable": true,
- "reconciliation": null,
+ "reconciliation": {
+  "available": true,
+  "control_total": "55104311.68",
+  "data_total": "55104311.68",
+  "detail": [],
+  "final_totals": {
+   "control": [
+    239886,
+    "55104311.68"
+   ],
+   "data": [
+    239886,
+    "55104311.68"
+   ]
+  },
+  "keys": 37,
+  "kind": "collin_as_summary",
+  "mismatched": 0,
+  "note": "every one of 37 tax years agrees on count and amount due, and the ALL line does too: 239,886 rows, 55,104,311.68",
+  "ok": true
+ },
  "reject_reasons": [],
  "sha256": "9e3ab6488c9b8eba598a155a7ccbc38489f945c06fd6356475d2e41a6279b53f",
  "source_date": null,

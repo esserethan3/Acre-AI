@@ -20,7 +20,7 @@ four gigabytes free is a disk failure, so the member is read through
 zipfile.open as a stream.
 """
 from __future__ import annotations
-import io, json, os, zipfile
+import io, json, os, re, zipfile
 from dataclasses import asdict
 from decimal import Decimal
 
@@ -31,11 +31,12 @@ import schema as S
 CHUNK = 50_000
 
 
-def iter_lines(path: str, *, member: str | None = None, encoding: str = "latin-1"):
+def iter_lines(path: str, *, member: str | None = None, encoding: str = "latin-1",
+               member_pattern: str | None = None):
     """Lines from a text file, or from one member of a zip, never extracted."""
-    if path.lower().endswith(".zip"):
+    if path.lower().endswith(".zip") or zipfile.is_zipfile(path):
         z = zipfile.ZipFile(path)
-        name = member or _largest_member(z)
+        name = zip_member(z, member=member, pattern=member_pattern)
         with z.open(name) as fh:
             for line in io.TextIOWrapper(fh, encoding=encoding, newline=""):
                 yield line.rstrip("\r\n")
@@ -49,7 +50,30 @@ def _largest_member(z: zipfile.ZipFile) -> str:
     return max(z.infolist(), key=lambda i: i.file_size).filename
 
 
-def rows_of(path: str, cfg: dict, counters: dict, *, member: str | None = None):
+def zip_member(z: zipfile.ZipFile, *, member: str | None = None, pattern: str | None = None) -> str:
+    """The member a run reads: the one the config names, else the ONE whose
+    name matches the config's pattern, else the largest.
+
+    A county whose member names carry the run date (Denton's AR090826.DAT, next
+    week AR091526.DAT) cannot name a member; it names a pattern. A pattern
+    that matches nothing, or two things, is an error and not a fallback: the
+    largest member of the wrong archive (the full roll's MR beside the
+    delinquent AR) parses cleanly and publishes paid accounts as delinquent.
+    """
+    names = [i.filename for i in z.infolist()]
+    if member:
+        if member not in names:
+            raise ValueError(f"the archive has no member {member!r}; it holds {names}")
+        return member
+    if pattern:
+        hits = [n for n in names if re.search(pattern, n)]
+        if len(hits) != 1:
+            raise ValueError(f"{len(hits)} member(s) match {pattern!r} where exactly one must; the archive holds {names}")
+        return hits[0]
+    return _largest_member(z)
+
+
+def rows_of(path: str, cfg: dict, counters: dict, *, member: str | None = None, member_pattern: str | None = None):
     """Row dicts from a source, one at a time, whatever shape it is.
 
     The fold was written for fixed-width because the counties that needed it
@@ -66,10 +90,10 @@ def rows_of(path: str, cfg: dict, counters: dict, *, member: str | None = None):
     kind = cfg.get("adapter", "fixed_width")
     enc = cfg.get("encoding", "latin-1")
     if kind == "fixed_width":
-        yield from _rows(iter_lines(path, member=member, encoding=enc), cfg, counters)
+        yield from _rows(iter_lines(path, member=member, encoding=enc, member_pattern=member_pattern), cfg, counters)
     elif kind == "csv":
         import csv
-        rd = csv.DictReader(iter_lines(path, member=member, encoding=enc),
+        rd = csv.DictReader(iter_lines(path, member=member, encoding=enc, member_pattern=member_pattern),
                             delimiter=cfg.get("delimiter", ","))
         for n, row in enumerate(rd):
             counters["lines"] += 1
@@ -250,7 +274,7 @@ def _weakest(values, order):
 
 def fold(path: str, cfg: dict, *, county: str, county_fips: str, source: dict,
          keys: M.ParcelKeys, crosswalk: dict | None = None, member: str | None = None,
-         records_out=None, progress=None) -> tuple:
+         records_out=None, progress=None, member_pattern: str | None = None) -> tuple:
     """Stream the file into (accumulator, report, qa_counters).
 
     `records_out` is an open text file the attached detail rows are written to
@@ -264,7 +288,7 @@ def fold(path: str, cfg: dict, *, county: str, county_fips: str, source: dict,
                 "delinquent": 0, "deferred": 0, "unknown": 0, "paid": 0, "current_balance": 0}
     chunk = []
     seen = 0
-    for row in rows_of(path, cfg, counters, member=member):
+    for row in rows_of(path, cfg, counters, member=member, member_pattern=member_pattern):
         chunk.append(row)
         seen += 1
         if len(chunk) >= CHUNK:

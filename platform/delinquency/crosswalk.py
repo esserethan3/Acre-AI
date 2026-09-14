@@ -22,8 +22,9 @@ regenerated from the county's published file in a few minutes and never needs
 to travel.
 """
 from __future__ import annotations
-import json, os, re, sys, zipfile
+import io, json, os, re, sys, zipfile
 from datetime import date
+import schema as S
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -463,6 +464,199 @@ def build_kendall(xlsx_path: str, apns: set) -> tuple:
     return build_legal_from_workbook(xlsx_path, apns, county="Kendall")
 
 
+# Denton's bridge is the county's own master roll, read the way Tarrant's is.
+#
+# The tax office's TaxRoll_V1 archive (the MORTGAGE, or full, roll: members
+# MM/MR/MS/TU) prints on every master record the collector's ACCOUNT
+# ("333222DEN": the appraisal district's number with the district's three-letter
+# tag) beside an "Appraisal District Number" that IS the Denton CAD geo id ACRE
+# carries as the apn ("SL2957A-00000D-0000-0028-0000"). The same evidence as
+# Ector's: the county states both identifiers of one property in one row. Two
+# things measured on the 2026-09-08 roll (639,463 master records against
+# 350,175 ACRE parcels) shape the rule, and both are re-measured on every build.
+#
+# 1. THE FIELD IS CUT AT 25 CHARACTERS for most accounts. The layout gives it
+#    30 columns and 9,876 records use up to 30, but 306,733 real-property
+#    records hold exactly 25 characters of a 29- or 30-character id: the 29-char
+#    "SL2957A-00000D-0000-0028-0000" arrives as "SL2957A-00000D-0000-0028-" (the
+#    final 0000 cut, its dash left standing) and the 30-char
+#    "SD5194A-000000N-0000-0020-0000" as "SD5194A-000000N-0000-0020" (the final
+#    "-0000" cut whole). Completing a cut key with zeros is reading the county's
+#    field, not guessing at it -- but ONLY where the index holds exactly one
+#    parcel under that prefix. Where it holds siblings (units and replats:
+#    "SC0032A-000009-0000-0000-0002", "-0003", ...) the cut key cannot say which
+#    and the account is DROPPED as ambiguous (11,222 on 2026-09-08). Where the
+#    only parcel under the prefix ends in something other than zeros ("-000R",
+#    "-0HOA") the account is left unmatched (5,213): the county's field does not
+#    say that, and a replat is not this layer's call.
+#    HELD-OUT CHECK, run on every build: every full-length key the master DOES
+#    state is cut to 25 characters and completed by the rule, and the answer is
+#    compared with the key as written. On 2026-09-08 the rule was right 9,076
+#    times, abstained 455 times and was wrong 0 times. A build on which it is
+#    wrong even once REFUSES to write: a wrong EXACT join is worse than no join.
+#
+# 2. THE ROLL COLLECTS FOR OTHER COUNTIES' DISTRICTS. 93,275 accounts carry the
+#    Tarrant tag (TAR), 67,130 Wise (WIS), 2,507 Cooke (COK) and a few hundred
+#    Grayson, Collin and Dallas: property the Denton County tax office bills for
+#    a city or school district that crosses the county line. Those parcels lie
+#    in the other county and cannot be in ACRE's Denton file, so real property
+#    with a foreign tag is left OUT of real_accounts and counted apart, instead
+#    of dragging the match rate down as "unmatched Denton parcels". Their
+#    receivable rows are then excluded before matching with the personal,
+#    mineral and mobile-home rows, and the count says so.
+DENTON = {
+    "member": r"^MM\d+\.DAT$",          # the full roll's master; the delinquent archive's AM lists only debtors and cannot define the roll's reach
+    "account": (0, 30),
+    "sptb_code": (30, 33),
+    "roll_code": (33, 36),
+    "district_number": (173, 203),        # "Appraisal District Number", 30 columns after Account 30 / SPTB 3 / Roll 3 / Legal 124 / Acres 13
+    "real_property_roll": "001",
+    "home_tag": "DEN",
+    "cut_width": 25,
+    "zero_group": "0000",
+}
+_DENTON_ACCOUNT = re.compile(r"^(\d+)(-\d+)?([A-Z]{3})$")
+
+
+def denton_prefixes(apns: set) -> dict:
+    """{everything before an apn's last dash-group, dash included: [apns]}."""
+    out: dict = {}
+    for a in apns:
+        head, sep, _ = a.rpartition("-")
+        if sep:
+            out.setdefault(head + "-", []).append(a)
+    return out
+
+
+def denton_complete(key: str, apns: set, prefixes: dict, cfg: dict = DENTON) -> tuple:
+    """(apn or None, how) for one master key under the rule above."""
+    if not key:
+        return None, "empty_key"
+    if key in apns:
+        return key, "verbatim"
+    if len(key) != cfg["cut_width"]:
+        return None, "unmatched_key_form"
+    cut_dash = key.endswith("-")
+    prefix = key if cut_dash else key + "-"
+    hits = prefixes.get(prefix, [])
+    if len(hits) > 1:
+        return None, "ambiguous_prefix"
+    if not hits:
+        return None, "no_parcel_under_prefix"
+    want = key + cfg["zero_group"] if cut_dash else key + "-" + cfg["zero_group"]
+    if hits[0] != want:
+        return None, "prefix_other_suffix"
+    return hits[0], "zero_completed_dash" if cut_dash else "zero_completed_group"
+
+
+def build_denton(zip_path: str, apns: set) -> tuple:
+    """{account: apn} for every real-property Denton CAD account whose master
+    record names an ACRE parcel under the measured rule, with the master's
+    list of real Denton accounts as the roll's reach."""
+    cfg = DENTON
+    with zipfile.ZipFile(zip_path) as z:
+        names = [i.filename for i in z.infolist()]
+        members = [n for n in names if re.search(cfg["member"], n)]
+        if len(members) != 1:
+            raise SystemExit(f"{os.path.basename(zip_path)} holds {names}; the crosswalk needs exactly one member "
+                             f"matching {cfg['member']} (the FULL roll's master, TaxRoll_V1_*.zip with MM/MR/MS/TU), "
+                             f"not the delinquent archive (AM/AR/AS/TU)")
+        member = members[0]
+    prefixes = denton_prefixes(apns)
+    how_counts: dict = {}
+    by_roll: dict = {}
+    by_tag: dict = {}
+    real: list = []
+    other_district_real = 0
+    out: dict = {}
+    seen: dict = {}
+    exact: dict = {}
+    collisions = 0
+    validation = {"tested": 0, "right": 0, "abstained": 0, "wrong": 0}
+    records = 0
+    with zipfile.ZipFile(zip_path) as z, z.open(member) as fh:
+        for raw in io.TextIOWrapper(fh, encoding="latin-1", newline=""):
+            rec = raw.rstrip("\r\n")
+            records += 1
+            acct = rec[slice(*cfg["account"])].strip().upper()
+            roll = rec[slice(*cfg["roll_code"])]
+            key = rec[slice(*cfg["district_number"])].strip().upper()
+            by_roll[roll] = by_roll.get(roll, 0) + 1
+            m = _DENTON_ACCOUNT.match(acct)
+            tag = m.group(3) if m else "other"
+            by_tag[tag] = by_tag.get(tag, 0) + 1
+            if roll != cfg["real_property_roll"]:
+                continue
+            if tag != cfg["home_tag"]:
+                other_district_real += 1
+                continue
+            real.append(acct)
+            apn, how = denton_complete(key, apns, prefixes, cfg)
+            how_counts[how] = how_counts.get(how, 0) + 1
+            # The held-out check: a key the county wrote in full, cut the way
+            # the field cuts the others, must come back as itself or not at all.
+            if how == "verbatim" and len(key) > cfg["cut_width"]:
+                validation["tested"] += 1
+                got, _ = denton_complete(key[:cfg["cut_width"]], apns, prefixes, cfg)
+                if got == key:
+                    validation["right"] += 1
+                elif got is None:
+                    validation["abstained"] += 1
+                else:
+                    validation["wrong"] += 1
+            if apn is None:
+                continue
+            if apn in seen:
+                collisions += 1
+            seen[apn] = acct
+            out[acct] = apn
+            if how == "verbatim":
+                exact[acct] = S.MATCH_EXACT
+    if validation["wrong"]:
+        raise SystemExit(f"REFUSING to write the Denton crosswalk: the zero-completion rule named the wrong parcel "
+                         f"{validation['wrong']} time(s) on {validation['tested']} full-length keys cut to "
+                         f"{cfg['cut_width']} characters. The rule is not this roll's rule any more; re-measure before "
+                         f"any account is joined on it.")
+    stats = {"records": records, "master_by_roll_code": dict(sorted(by_roll.items())),
+             "master_by_district_tag": dict(sorted(by_tag.items(), key=lambda kv: -kv[1])),
+             "real_property_accounts": len(real), "real_property_other_district": other_district_real,
+             "matched": len(out), "distinct_parcels": len(seen), "key_collisions": collisions,
+             "matched_verbatim": how_counts.get("verbatim", 0),
+             "matched_zero_completed_dash": how_counts.get("zero_completed_dash", 0),
+             "matched_zero_completed_group": how_counts.get("zero_completed_group", 0),
+             "ambiguous_prefix": how_counts.get("ambiguous_prefix", 0),
+             "prefix_other_suffix": how_counts.get("prefix_other_suffix", 0),
+             "no_parcel_under_prefix": how_counts.get("no_parcel_under_prefix", 0),
+             "unmatched_key_form": how_counts.get("unmatched_key_form", 0),
+             "empty_key": how_counts.get("empty_key", 0),
+             "real_property_in_map": len(out),
+             "rule_validation": validation, "member": member}
+    # TWO STRENGTHS IN ONE FILE. A key the county wrote in full is the county's
+    # own statement of both identifiers: EXACT. A key the field cut and the rule
+    # completed is a measured inference with a residual the measurement cannot
+    # see (a unit parcel absent from the index leaves its base lot alone under
+    # the prefix): HIGH, the strength of a level-3 join, and the crosswalk's
+    # own strength. The matcher reads the per-key value (match.Crosswalk).
+    extra = {"map_confidence": exact,
+             "map_confidence_because": (f"{len(exact):,} keys the master writes in full are EXACT (the county states both "
+                                        f"identifiers); the {len(out) - len(exact):,} keys the {cfg['cut_width']}-character "
+                                        "field cut and the zero rule completed are HIGH, the crosswalk's own strength"),
+             "real_accounts": real,
+             "real_accounts_because": ("TaxRoll_V1 master (MM) roll code 001 (Real Property) carrying the Denton CAD tag; "
+                                       "a receivable row on any other account (002 Personal, 003 Mineral, 009 Mobile Home, ...), "
+                                       "on a real-property account of another county's district (TAR, WIS, COK, GRA, COL, DAL: "
+                                       f"{other_district_real:,} accounts, property outside Denton County that this office bills "
+                                       "for a unit crossing the county line), or on no master account is excluded before "
+                                       "matching and counted as excluded_not_real_by_master"),
+             "key_rule": ("the master's Appraisal District Number is the Denton CAD geo id (ACRE's apn); a key the field cut "
+                          f"to {cfg['cut_width']} characters is completed with the zero final group only where the index "
+                          "holds exactly one parcel under that prefix and that parcel ends in zeros; siblings drop the "
+                          "account as ambiguous; any other ending leaves it unmatched"),
+             "rule_validation_because": ("every full-length key the master states was cut to the field's width and completed "
+                                         "by the same rule; a build on which that names a wrong parcel even once refuses to write")}
+    return out, stats, extra
+
+
 # county -> (builder, fips, snapshot glob, method, confidence, why that confidence)
 # ------------------------------------------------ the district's own roll export
 #
@@ -602,6 +796,19 @@ BUILDERS = {
                 "the join runs through the delinquent file's own legal description, one account "
                 "on one side and one ACRE parcel on the other — level-3 evidence, so HIGH, not "
                 "EXACT; the county states no geo id for these accounts anywhere"),
+    "Denton": (build_denton, "48121", "TaxRoll_V1_*.zip",
+               "Denton County Tax Office TaxRoll_V1 master (MM): the Appraisal District Number beside each "
+               "account IS the Denton CAD geo id (ACRE's apn); a key the 25-character field cut is completed "
+               "with its zero final group only where the index holds exactly one parcel under that prefix",
+               "HIGH",
+               "the county's own master record prints the collector's account and the appraisal district's "
+               "number of one property in one row, but the field cuts most numbers at 25 characters and the "
+               "final group is completed by a measured rule, so the crosswalk's strength is HIGH (level-3 "
+               "evidence) and only a key the county wrote in full is EXACT, per key; a cut key is completed "
+               "only where the index holds one parcel under it and that parcel ends in zeros, siblings drop "
+               "the account, the rule is re-tested on every full-length key at each build and the build "
+               "refuses on a single wrong answer, nothing is inferred from text, and real property of another "
+               "county's district is kept out"),
     "Ector": (build_ector, "48135", "*CERTIFIED_RE_APPRAISAL_ROLL*.ZIP",
               "Ector CAD certified roll: ACCOUNT_NUMBER (separators removed) == the "
               "collector's ACCOUNT, and GIS_IDENTIFICATION_NUM == the StratMap parcel id",

@@ -93,7 +93,7 @@ product or an answer.
 | level | evidence | confidence | auto-attaches |
 |---|---|---|---|
 | 1 | normalised account == parcel apn | EXACT | yes |
-| 2 | county crosswalk | EXACT | yes |
+| 2 | county crosswalk | EXACT, or HIGH where the crosswalk says so per key (Denton's completed keys) | yes |
 | 3 | legal description, unique in county | HIGH | yes |
 | 4 | situs address, unique in county | MEDIUM | **no** |
 | 5 | owner name AND a property key | LOW | **never** |
@@ -546,12 +546,23 @@ it. The file, the layout and the reconciliation are all recorded, so the day
 the county labels it the conversion is an afternoon.
 
 **Denton** confirmed a vendor family on a second county — Collin's
-`ar_receivable` config parses Denton's `AR090826.DAT` unchanged — and still
-cannot be ingested, because no published file reaches ACRE's StratMap-style
-`apn`. The legal-description bridge covers 16.0% of non-mineral, non-personal
-accounts, well under the 50% floor. **The unmatched identifiers are the
-finding.** Forcing them would have produced a high-looking match rate over
-parcels that are not those parcels.
+`ar_receivable` config parses Denton's `AR090826.DAT` unchanged — and for two
+batches could not be ingested, because no published file seemed to reach
+ACRE's StratMap-style `apn`: the legal-description bridge covered 16.0% and a
+first read of the master's "Appraisal District Number" matched 2.5%. The 2.5%
+was a reading error, not the county's: the master is line-based (950
+characters + CRLF) and one 953-byte line in 639,463 shifts a fixed-width read
+by a byte for every record after it. Read by line, the field IS the Denton CAD
+geo id ACRE carries as the apn — cut to 25 characters on most records. The
+rule that completes a cut key (`crosswalk.build_denton`) is measured, held-out
+tested on every build, and labelled per key: a key the county wrote in full is
+EXACT, a completed key HIGH. 335,612 accounts reach 332,560 parcels (94.97% of
+the county); 22,124 of 29,616 real Denton receivable rows attach (74.7%), and
+the 193,948 rows on personal, mineral, mobile-home and other-district accounts
+are excluded before matching and counted. **The unmatched identifiers were the
+finding** until the field was read correctly; forcing them would have produced
+a high-looking rate over parcels that are not those parcels, and the 7,492
+rows the rule still abstains on stay unmatched for the same reason.
 
 **Kendall** has no bridge to build: the district publishes no appraisal export,
 and the collector's `prop_id` reaches 2 of 890 ACRE parcels.
@@ -998,6 +1009,18 @@ a reason to add an adapter, not to hand-roll a script.
   parcels (22.92%)**. For the other 77% the product must say it does not know,
   and must never let "no delinquent record found" be read as "taxes are
   current" — the distinction this whole layer is built around.
+- ~~**Denton is blocked on an identifier crosswalk.**~~ Built and ingesting
+  (2026-09-14). The county's full roll (`TaxRoll_V1_*.zip`, member `MM`)
+  prints the Denton CAD geo id beside every account, cut to 25 characters on
+  most records; `crosswalk.build_denton` completes a cut key with its zero
+  final group only where the index holds exactly one parcel under that
+  prefix, drops siblings as ambiguous, refuses to write if the held-out check
+  on the full-length keys is wrong even once (9,523 tested, 0 wrong), and
+  labels completed keys HIGH and full keys EXACT per key. The weekly fetch
+  tells the delinquent archive from the full roll, both published under one
+  name pattern and one date, by reading each tied link's first member name
+  with a 4 KB ranged GET (`collect.first_member`; the county refuses HEAD).
+  Reconciles to the county's AS summary on all 33 years and the ALL line.
 - ~~**Tarrant is blocked on an identifier crosswalk.**~~ Built and ingesting.
   `Master.dat`'s map number, block and lot (1-based 169/177/182) reconstruct
   StratMap's parcel id: 641,476 accounts to 622,849 parcels, 90.29% of ACRE's

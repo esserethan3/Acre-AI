@@ -126,6 +126,18 @@ truncated download; and that first run's balance is not compared to the
 previous run's, which counted mineral and personal debt, but named as
 incomparable and compared again the next week.
 
+**Two statements of one join, compared.** Tarrant's map-block-lot reached
+640,112 real accounts. The appraisal district's own roll export prints its
+Account_Num beside the GIS_Link that is the StratMap id, and the tax office's
+account is that number with leading zeros — equal on 98.3% of the pairs the
+map-block-lot had made. The builder reads both for every real account: where
+both name a parcel they must agree (629,077 do; 1,332 do not and are
+dropped), where one speaks it stands (72,119 by the district's table, 9,703
+by map-block-lot). 710,899 real accounts map — 79.1% — and 99.31% of ACRE's
+Tarrant parcels are reachable. The 187,827 still outside are mostly accounts
+the district's 2025 certified export does not list and whose map prefix
+StratMap does not know; a newer export is the next lever, not a looser rule.
+
 ## Account numbers
 
 `source_account_number` is preserved verbatim, always. `normalized_account_number`

@@ -184,6 +184,11 @@ def _fee_the_county_states(county: dict) -> str:
 
 def cmd_requests(args) -> int:
     counties = R.load()
+    if getattr(args, "manifest", False):
+        import requests_manifest as RM
+        out = RM.build(counties, R.parcel_counts(), AG.REPORTS)
+        print(f"wrote {os.path.relpath(out, ROOT)} (NOT SENT — a person reads this before deciding to send)")
+        return 0
     made, by_queue = 0, {}
     for name, c in sorted(counties.items()):
         if c.get("research_status") != "RECORDS_REQUEST_REQUIRED" and not c.get("records_request_required"):
@@ -356,6 +361,20 @@ def run_county(county: str, cfg: dict, *, dry: bool = False) -> int:
         C.record_run(county, snap)
         return 1
     log(fips, county, f"{snap['bytes']:,} bytes, sha256 {snap['sha256'][:12]}, saved to {os.path.relpath(snap['path'], ROOT)}")
+
+    # A COUNTY THAT DATES THE MEMBER, NOT THE FILE. When the link carries no
+    # date (a running number, or nothing), the date the county wrote inside
+    # the archive is the run's source_date. Read, never assumed: a member
+    # that carries none leaves source_date as it was and the freshness
+    # check says so.
+    if ing.get("source_date_member"):
+        md = C.member_date(snap["path"], ing["source_date_member"])
+        if md["ok"]:
+            if md["source_date"] != source_date:
+                log(fips, county, f"source date {md['source_date']} read from member {md['member']}")
+            source_date = md["source_date"]
+        else:
+            log(fips, county, f"could not read the source date from the archive ({md['error']}) — source_date stays {source_date!r}")
 
     source = {"source_name": src.get("source_type") or "county delinquent roll", "source_url": url,
               "source_date": source_date, "retrieved_at": snap["retrieved_at"],
@@ -624,7 +643,7 @@ def main() -> int:
     s = sub.add_parser("next"); s.add_argument("--n", type=int, default=10); s.set_defaults(fn=cmd_next)
     sub.add_parser("validate-registry").set_defaults(fn=cmd_validate_registry)
     sub.add_parser("coverage").set_defaults(fn=cmd_coverage)
-    sub.add_parser("requests").set_defaults(fn=cmd_requests)
+    s = sub.add_parser("requests"); s.add_argument("--manifest", action="store_true", help="write records_requests/DISPATCH_MANIFEST.md"); s.set_defaults(fn=cmd_requests)
     s = sub.add_parser("update"); s.add_argument("--county"); s.add_argument("--all", action="store_true")
     s.add_argument("--dry-run", action="store_true"); s.set_defaults(fn=cmd_update)
     s = sub.add_parser("import"); s.add_argument("--county", required=True); s.set_defaults(fn=cmd_import)

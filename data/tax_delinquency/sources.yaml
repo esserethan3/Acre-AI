@@ -226,13 +226,16 @@ counties:
         ATTORNEY 204/1 ''33.07 date is set'', DEFERRAL 219/1 "''D'' if deferred", SPLIT-PMTFLAG, TOT_AMT_DUE
         490/11. Identical to Dallas''s TRW layout'
     last_verified: '2026-09-11'
-    notes: 'Discovered by the statewide sweep: the only DISCOVERY_HIGH in the first 63 counties probed.'
+    notes: 'Discovered by the statewide sweep: the only DISCOVERY_HIGH in the first 63 counties probed.
+
+      RECONCILED (act_trw_summary, 2026-09-14): every one of 449 jurisdiction-and-year groups agrees on
+      count, levy and levy due, and the Final Totals do too: 93,174 rows, levy due 9,286,865.31'
     quality:
       access_status: BULK_DOWNLOAD
       automation_status: AUTOMATED
       semantic_confidence: MEDIUM
       parcel_match_rate: 0.6869
-      financial_reconciliation: NOT_ATTEMPTED
+      financial_reconciliation: PASSED
       current_year_policy: INCLUDED_COUNTY_ASSERTS
       tax_suit_confidence: CONFIRMED
     vendor:
@@ -329,6 +332,10 @@ counties:
         - D
         - Y
       zip_member: null
+      reconcile:
+        kind: act_trw_summary
+        because: the ACT TRW zip ships tcs404p, its own per-jurisdiction per-year count, levy and levy-due
+          summary with Final Totals; compared over every row read, before any rule or exclusion
   Aransas:
     county_name: Aransas
     county_fips: '48007'
@@ -1137,7 +1144,12 @@ counties:
     notes: 'A good illustration of why the collector must be identified rather than assumed: in Bell the
       appraisal district collects, and the delinquent roll is published on the CAD''s data portal, not
       the assessor-collector''s site. Source quality is HIGH; only the account-to-parcel crosswalk is
-      missing.'
+      missing.
+
+      NO_AGGREGATE_PUBLISHED: BellCAD''s delinquent-roll export carries no totals member and the CAD''s
+      data portal publishes no delinquent total or count. What would reconcile it: the appraisal district''s
+      collections summary for the roll date (PACS prints one), or the count of accounts on the delinquent
+      roll as of the export date.'
     quality:
       access_status: BULK_DOWNLOAD
       automation_status: AUTOMATED
@@ -2437,7 +2449,13 @@ counties:
     last_verified: '2026-09-11'
     notes: 'Tenth-largest county in ACRE (175,338 parcels). Second distinct vendor layout after the Tarrant/Collin/Denton
       family: ''EZ-TAX 3.6'', which other Texas collectors also use — the repeating-block support added
-      for it should carry to them.'
+      for it should carry to them.
+
+      NO_AGGREGATE_PUBLISHED: the weekly TXTRWT zip carries one member (WKLDEL .TXT) and no trailer, summary
+      or count record; the collector''s site publishes no delinquent-roll total or account count to compare
+      1,799,518 rows and $37,908,812.69 against. What would reconcile it: the collector''s weekly delinquent
+      totals report (the EZ-TAX product prints one) or a stated count of delinquent accounts as of the
+      file date.'
     ingestion:
       adapter: fixed_width
       stream: true
@@ -2511,7 +2529,7 @@ counties:
       automation_status: AUTOMATED
       semantic_confidence: HIGH
       parcel_match_rate: 0.9945
-      financial_reconciliation: PARTIAL
+      financial_reconciliation: NO_AGGREGATE_PUBLISHED
       current_year_policy: EXCLUDED_NOT_ASSERTED
       tax_suit_confidence: POSSIBLE
     vendor:
@@ -3468,7 +3486,10 @@ counties:
       mineral accounts cannot attach to a land parcel. DEFERRAL IS NOT CAPTURED — the deferral dates live
       in the AM master file and this layer ingests the AR receivable file, so a Collin deferral will read
       as ordinary delinquency until the master is joined. The AS member is the county''s own year-by-year
-      count and amount, which makes a real reconciliation possible.'
+      count and amount, which makes a real reconciliation possible.
+
+      RECONCILED (collin_as_summary, 2026-09-14): every one of 37 tax years agrees on count and amount
+      due, and the ALL line does too: 239,886 rows, 55,104,311.68'
     ingestion:
       adapter: fixed_width
       stream: true
@@ -3525,6 +3546,10 @@ counties:
           — the county's statistic record lists Amount Due and Total Amount Due as two figures, and the
           receivable carries only the first; on the sampled receivables Amount Due never exceeds the levy.
           Mapping it as the total would print penalty and interest the file does not state
+      reconcile:
+        kind: collin_as_summary
+        because: the AS member is the county's own per-tax-year Count and AmountDue with an ALL line;
+          the AR member is grouped by year over every property type, before the R filter
     quality:
       access_status: BULK_DOWNLOAD
       automation_status: AUTOMATED
@@ -4495,7 +4520,7 @@ counties:
     delinquency_source:
       source_type: bulk_download
       official: true
-      source_url: https://www.dallascounty.org/Assets/uploads/docs/tax/trw/trwfile.752039.zip
+      source_url: https://www.dallascounty.org/Assets/uploads/docs/tax/trw/trwfile.752447.zip
       landing_page_url: https://www.dallascounty.org/departments/tax/tax-roll.php
       file_format: fixed-width ASCII in ZIP
       requires_login: false
@@ -4560,6 +4585,12 @@ counties:
         accounts match an ACRE Dallas apn (99.53% of ACRE''s 693,556 parcels). 90,298 distinct accounts
         delinquent by the county''s own DUE-DATE rule; 26,106 of those are ACRE parcels; $538,577,996.43
         outstanding'
+    - url: https://www.dallascounty.org/departments/tax/tax-roll.php
+      checked: '2026-09-14'
+      saw: 'the weekly link rotates by sequence number, not date: the page now links trwfile.752447.zip
+        ("CLICK HERE to download the Tax Roll (TRW)") and trwfile.752039.zip answers 404. The zip members
+        carry the county''s date (flat404.DALLASCOUNTY.20260908.752039, tcs404p.DALLASCOUNTY.20260908.752039),
+        so the latest block orders links by sequence and source_date_member reads the date from the member'
     - url: https://taxoffice.dallascounty.org/hc/en-us/articles/52331684250779-Questions-regarding-the-TRW-file-delinquent-tax-roll
       checked: '2026-09-10'
       saw: county help article titled 'Questions regarding the TRW file (delinquent tax roll)'. States
@@ -4599,6 +4630,10 @@ counties:
       delinquent_rule: past_due_date_with_balance
       taxing_unit_type: unknown
       source_date: null
+      latest:
+        page: https://www.dallascounty.org/departments/tax/tax-roll.php
+        match: trwfile\.(?P<n>\d+)\.zip$
+      source_date_member: flat404\.DALLASCOUNTY\.(?P<y>\d{4})(?P<m>\d{2})(?P<d>\d{2})
       columns:
         account:
         - 42
@@ -4673,6 +4708,11 @@ counties:
         - H
         - D
         - Y
+      reconcile:
+        kind: act_trw_summary
+        because: the ACT TRW zip ships tcs404p.DALLASCOUNTY.<date>, the county's own per-jurisdiction
+          per-year count, levy and levy-due summary with Final Totals (5,247,132 rows, levy due 351,131,511.35
+          on 2026-09-08); compared over every row read
     quality:
       access_status: BULK_DOWNLOAD
       automation_status: AUTOMATED
@@ -5531,7 +5571,10 @@ counties:
       THE CAD''S OWN PAGE UNDERSTATES IT: ''This file includes ONLY accounts that have an original tax
       amount due, and there are no penalty or interest amounts calculated.'' True as far as it goes —
       there is no separable penalty or interest column, exactly as in Dallas — but the file is the unpaid
-      population with due dates and suit and deferral flags, not a billing extract.'
+      population with due dates and suit and deferral flags, not a billing extract.
+
+      RECONCILED (act_trw_summary, 2026-09-14): every one of 300 jurisdiction-and-year groups agrees on
+      count, levy and levy due, and the Final Totals do too: 1,426,193 rows, levy due 60,542,252.31'
     discovery:
       classification: DISCOVERY_MEDIUM
       checked: '2026-09-11'
@@ -5636,12 +5679,16 @@ counties:
       latest:
         page: https://www.ectorcad.org/home/downloads
         match: UNPAID_BALANCE_FILE_(?P<y>\d{4})-(?P<m>\d{2})-(?P<d>\d{2})
+      reconcile:
+        kind: act_trw_summary
+        because: the zip ships 'UNPAID ACCOUNTS SUMMARY.txt', the same ACT tcs404p summary under the county's
+          own name; compared over every row read
     quality:
       access_status: BULK_DOWNLOAD
       automation_status: AUTOMATED
       semantic_confidence: HIGH
       parcel_match_rate: 0.957
-      financial_reconciliation: NOT_ATTEMPTED
+      financial_reconciliation: PASSED
       current_year_policy: INCLUDED_COUNTY_ASSERTS
       tax_suit_confidence: CONFIRMED
     vendor:
@@ -16919,6 +16966,13 @@ counties:
           — Tarrant's layout instructs the reader to compute those on top of it (Tax Code 33.01); on the
           sampled receivables Amount Due never exceeds the levy. Mapping it as the total would print penalty
           and interest the file does not state
+      reconcile:
+        kind: tarrant_stats
+        stats_member: Stats.txt
+        data_member: Rec.DAT
+        because: TaxRoll<date>.zip ships Stats.txt with Total Receivable Records and Total Amount Due
+          over the whole receivable file; Rec.DAT is counted and its Amount Due summed over every roll
+          code, before the real-property exclusion
     quality:
       access_status: BULK_DOWNLOAD
       automation_status: AUTOMATED
@@ -17608,7 +17662,12 @@ counties:
       THE QUESTION FOR THE COUNTY, and the reason this county belongs in the records queue despite having
       an automated source: which of the two meanings does 0000 carry, and is there a field or a companion
       file that separates fees-only from paid-off? Answering it would return up to 4,606 accounts to the
-      delinquent population or remove them for good. Either is better than UNKNOWN.'
+      delinquent population or remove them for good. Either is better than UNKNOWN.
+
+      NO_AGGREGATE_PUBLISHED: TaxDelqOpenData.csv carries no control record; the county publishes no delinquent-account
+      count or total (the open-data portal''s Delinquent Parcels page is marked Expired). What would reconcile
+      it: the tax office''s delinquent roll summary as of the file date, or a published count of accounts
+      with a positive Delinquent Total.'
     ingestion:
       adapter: csv
       expect: text
@@ -17649,7 +17708,7 @@ counties:
       automation_status: AUTOMATED
       semantic_confidence: LOW
       parcel_match_rate: 0.9053
-      financial_reconciliation: NOT_ATTEMPTED
+      financial_reconciliation: NO_AGGREGATE_PUBLISHED
       current_year_policy: INCLUDED_COUNTY_ASSERTS
       tax_suit_confidence: CONFIRMED
     vendor:

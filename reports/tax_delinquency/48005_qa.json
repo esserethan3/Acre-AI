@@ -24,7 +24,29 @@
  "parsed_record_count": 93174,
  "parser": "tx_angelina_fixed_width_v1",
  "publishable": true,
- "reconciliation": null,
+ "reconciliation": {
+  "available": true,
+  "control_total": "9286865.31",
+  "data_total": "9286865.31",
+  "detail": [],
+  "final_totals": {
+   "control": [
+    93174,
+    "11562144.52",
+    "9286865.31"
+   ],
+   "data": [
+    93174,
+    "11562144.52",
+    "9286865.31"
+   ]
+  },
+  "keys": 449,
+  "kind": "act_trw_summary",
+  "mismatched": 0,
+  "note": "every one of 449 jurisdiction-and-year groups agrees on count, levy and levy due, and the Final Totals do too: 93,174 rows, levy due 9,286,865.31",
+  "ok": true
+ },
  "reject_reasons": [],
  "sha256": "2a3e03c94fda3f8a02abcc3d6233f09d87dfd1b9c6287e1eb0b49f42523664e4",
  "source_date": null,

@@ -225,25 +225,39 @@ def _as_date(g: dict) -> date | None:
         return None
 
 
-def latest_link(page_url: str, pattern: str, *, timeout: int = 120) -> dict:
-    """The newest dated file linked from a landing page.
+def latest_link(page_url: str, pattern: str, *, timeout: int = 120, html: str | None = None) -> dict:
+    """The newest file linked from a landing page.
 
-    `pattern` is a regex with named date groups (y/m/d, or year/month/day)
-    matched against each href. Returns the winning absolute URL and the date
-    the COUNTY put in its name, which becomes the run's source_date.
+    `pattern` is a regex matched against each href, carrying EITHER named
+    date groups (y/m/d, or year/month/day) — the newest date wins and
+    becomes the run's source_date — OR a named sequence group `n`, for a
+    county whose file name carries a running number and no date (Dallas
+    publishes trwfile.752447.zip, then a higher number the next week). Under
+    a sequence the highest number wins and source_date stays None: the
+    number is an ordering, not a date, and the date is read from inside the
+    file by member_date() when the county writes one there. A pattern with
+    neither kind of group cannot choose and says so.
+
+    `html` lets a test hand in a page instead of fetching one.
     """
     import urllib.parse
-    out = {"url": None, "source_date": None, "candidates": 0, "ok": False, "error": None}
-    host = page_url.split("/")[2] if "://" in page_url else page_url
-    try:
-        _throttle(host)
-        req = urllib.request.Request(page_url, headers={"User-Agent": UA, "Accept": "text/html,*/*"})
-        with urllib.request.urlopen(req, timeout=timeout, context=_ctx()) as r:
-            html = r.read().decode("utf-8", "replace")
-    except Exception as e:                                   # noqa: BLE001 — the caller falls back to the pinned URL and says so
-        out["error"] = f"{type(e).__name__}: {e}"
-        return out
+    out = {"url": None, "source_date": None, "sequence": None, "candidates": 0, "ok": False, "error": None}
     rx = re.compile(pattern)
+    by_date = any(k in rx.groupindex for k in ("y", "yr", "year"))
+    by_seq = "n" in rx.groupindex
+    if not by_date and not by_seq:
+        out["error"] = "the pattern carries neither a date group (y/m/d) nor a sequence group (n) — nothing to order by"
+        return out
+    if html is None:
+        host = page_url.split("/")[2] if "://" in page_url else page_url
+        try:
+            _throttle(host)
+            req = urllib.request.Request(page_url, headers={"User-Agent": UA, "Accept": "text/html,*/*"})
+            with urllib.request.urlopen(req, timeout=timeout, context=_ctx()) as r:
+                html = r.read().decode("utf-8", "replace")
+        except Exception as e:                                   # noqa: BLE001 — the caller falls back to the pinned URL and says so
+            out["error"] = f"{type(e).__name__}: {e}"
+            return out
     best: tuple | None = None
     seen = set()
     for href in _HREF.findall(html):
@@ -255,7 +269,13 @@ def latest_link(page_url: str, pattern: str, *, timeout: int = 120) -> dict:
         if not m:
             continue
         out["candidates"] += 1
-        when = _as_date(m.groupdict())
+        if by_date:
+            when = _as_date(m.groupdict())
+        else:
+            try:
+                when = int(m.group("n"))
+            except (TypeError, ValueError):
+                when = None
         if when is None:
             continue
         # A county that writes literal spaces in its own hrefs. Sabine links
@@ -267,10 +287,50 @@ def latest_link(page_url: str, pattern: str, *, timeout: int = 120) -> dict:
         if best is None or when > best[0]:
             best = (when, url)
     if best is None:
-        out["error"] = (f"no link on {page_url} matched the pattern with a readable date "
+        out["error"] = (f"no link on {page_url} matched the pattern with a readable {'date' if by_date else 'sequence number'} "
                         f"({out['candidates']} matched the pattern itself)")
         return out
-    out["url"], out["source_date"], out["ok"] = best[1], best[0].isoformat(), True
+    out["url"], out["ok"] = best[1], True
+    if by_date:
+        out["source_date"] = best[0].isoformat()
+    else:
+        out["sequence"] = best[0]
+    return out
+
+
+def member_date(path: str, pattern: str) -> dict:
+    """The date a county wrote into an archive member's name.
+
+    Dallas's weekly zip is trwfile.<sequence>.zip on the outside and carries
+    flat404.DALLASCOUNTY.20260908.<sequence> inside — the county's own
+    as-of date, in the county's own hand. `pattern` is a regex with named
+    date groups matched against each member name; the newest readable date
+    wins. A plain (non-zip) file, or a zip whose members carry no readable
+    date, yields None and the reason — the run then keeps whatever
+    source_date it already had, and the freshness check says it is unread.
+    """
+    import zipfile
+    out = {"source_date": None, "member": None, "candidates": 0, "ok": False, "error": None}
+    if not zipfile.is_zipfile(path):
+        out["error"] = "not a zip archive — no member names to read a date from"
+        return out
+    rx = re.compile(pattern)
+    best: tuple | None = None
+    with zipfile.ZipFile(path) as z:
+        for name in z.namelist():
+            m = rx.search(name)
+            if not m:
+                continue
+            out["candidates"] += 1
+            when = _as_date(m.groupdict())
+            if when is None:
+                continue
+            if best is None or when > best[0]:
+                best = (when, name)
+    if best is None:
+        out["error"] = f"no member name matched the pattern with a readable date ({out['candidates']} matched the pattern itself)"
+        return out
+    out["source_date"], out["member"], out["ok"] = best[0].isoformat(), best[1], True
     return out
 
 

@@ -383,6 +383,23 @@ Every `parcel.*` field the intake passes stamp onto a county record in `cad_loca
 | `parcel.taxroll_asof` | ✓ | the district, roll year and file date the stamps came from |
 | `parcel.taxroll_note` | ✓ | why something above is missing: the district's own rows for the account disagreed, or several accounts share the parcel key. A field they do not agree on is left unstamped rather than taken from whichever row loaded last |
 
+## delinquency — `delinquency_bulk.py`
+
+| field | site | what it is |
+|---|:---:|---|
+| `parcel.tax_delinquent` | ✓ | True — the collector's own file says taxes on this parcel are delinquent (never inferred from an unpaid balance: platform/delinquency/adapters establishes it only under a named per-county rule). Never False: absence is not a measurement |
+| `parcel.tax_delinquency_status` | ✓ | DELINQUENT, DELINQUENT_TAX_SUIT, DEFERRED, DELINQUENT_FORECLOSURE or DELINQUENT_TAX_SALE — the worst standing among the parcel's records; one taxing unit in suit makes the parcel in suit |
+| `parcel.tax_delinquent_years` | ✓ | the tax years owed, oldest–newest |
+| `parcel.tax_delinquent_year_count` | ✓ | how many tax years are owed |
+| `parcel.tax_delinquent_base_due` | ✓ | the base tax still due, all years and units, in the collector's own arithmetic |
+| `parcel.tax_delinquent_total_due` | ✓ | base plus penalty, interest and fees, where the collector publishes that figure; absent where it does not — never a zero |
+| `parcel.tax_deferred` | ✓ | True where collection is suspended under Tax Code 33.06/33.065 (interest still accrues) |
+| `parcel.tax_suit` | ✓ | True only where the collector CONFIRMS a suit (a judgment date, an explicit suit column); a cause number alone is "possible", below |
+| `parcel.tax_suit_evidence` | ✓ | TAX_SUIT_CONFIRMED, TAX_SUIT_POSSIBLE, NO_TAX_SUIT_EVIDENCE or UNKNOWN — what the source actually supports about litigation |
+| `parcel.tax_delinquency_match` | ✓ | EXACT (the collector's account IS the apn, or the county states both) or HIGH (joined through a legal description that names exactly one account and one parcel) |
+| `parcel.tax_delinquency_asof` | ✓ | the collector, the file and its date |
+| `parcel.tax_delinquency_checked` | ✓ | the collector and the date of the file that did not name this parcel. What that means, and does not mean, is said on the parcel's tax line: a parcel absent from a collector's delinquent file may be paid, or billed by a collector the file does not cover. It is not a statement that taxes are current |
+
 ## county_repair — `county_repair.py`
 
 | field | site | what it is |
@@ -406,23 +423,6 @@ Every `parcel.*` field the intake passes stamp onto a county record in `cad_loca
 | `parcel.water_ccn_no` | ✓ | the PUC certificate number (joins to the docket) |
 | `parcel.sewer_ccn` | ✓ | same for sewer |
 | `parcel.sewer_ccn_no` | ✓ | its certificate number |
-
-## delinquency_bulk — `delinquency_bulk.py`
-
-| field | site | what it is |
-|---|:---:|---|
-| `parcel.tax_delinquent` | ✓ | True — the collector's own file says taxes on this parcel are delinquent (never inferred from an unpaid balance: platform/delinquency/adapters establishes it only under a named per-county rule). Never False: absence is not a measurement |
-| `parcel.tax_delinquency_status` | ✓ | DELINQUENT, DELINQUENT_TAX_SUIT, DEFERRED, DELINQUENT_FORECLOSURE or DELINQUENT_TAX_SALE — the worst standing among the parcel's records; one taxing unit in suit makes the parcel in suit |
-| `parcel.tax_delinquent_years` | ✓ | the tax years owed, oldest–newest |
-| `parcel.tax_delinquent_year_count` | ✓ | how many tax years are owed |
-| `parcel.tax_delinquent_base_due` | ✓ | the base tax still due, all years and units, in the collector's own arithmetic |
-| `parcel.tax_delinquent_total_due` | ✓ | base plus penalty, interest and fees, where the collector publishes that figure; absent where it does not — never a zero |
-| `parcel.tax_deferred` | ✓ | True where collection is suspended under Tax Code 33.06/33.065 (interest still accrues) |
-| `parcel.tax_suit` | ✓ | True only where the collector CONFIRMS a suit (a judgment date, an explicit suit column); a cause number alone is "possible", below |
-| `parcel.tax_suit_evidence` | ✓ | TAX_SUIT_CONFIRMED, TAX_SUIT_POSSIBLE, NO_TAX_SUIT_EVIDENCE or UNKNOWN — what the source actually supports about litigation |
-| `parcel.tax_delinquency_match` | ✓ | EXACT (the collector's account IS the apn, or the county states both) or HIGH (joined through a legal description that names exactly one account and one parcel) |
-| `parcel.tax_delinquency_asof` | ✓ | the collector, the file and its date |
-| `parcel.tax_delinquency_checked` | ✓ | the collector and the date of the file that did not name this parcel. What that means, and does not mean, is said on the parcel's tax line: a parcel absent from a collector's delinquent file may be paid, or billed by a collector the file does not cover. It is not a statement that taxes are current |
 
 ## districts_bulk — `districts_bulk.py`
 

@@ -16420,7 +16420,10 @@ counties:
       on 22,427 parcels (from 15,393 when only map-block-lot bridged); base $115,971,507.31, total due
       $90,150,895.33 on real property. The previous run''s $155.1M counted mineral and personal debt and
       is not comparable; the QA says so and compares again next week. quality.parcel_match_rate is now
-      the real-property row rate; the all-rows figure (27.7%) is retired.'
+      the real-property row rate; the all-rows figure (27.7%) is retired. Stamped onto the county file
+      2026-09-14: 22,427 parcels DELINQUENT (none deferred or in suit — the file carries no deferral flag
+      and suit evidence is per record), 662,676 parcels checked and not named, 4,735 parcels the crosswalk
+      cannot reach and therefore not marked checked (from 66,989 before the district join).'
     records_request_required: false
     evidence:
     - url: https://www.tarrantcountytx.gov/en/tax/property-tax/tarrant-county-tax-roll.html

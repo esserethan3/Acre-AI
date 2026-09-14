@@ -426,6 +426,23 @@ STAGE_MEANS = {
     "waiting": "awaiting records (RECORDS_REQUEST_REQUIRED), BLOCKED, the last fetch failed, or the source date is older than the county's max_age_days — overlaps with every other stage",
 }
 DELINQUENCY_INDEX_COLUMN = "parcel.tax_delinquency_checked"
+# THE SALE-LIST SIGNAL, KEPT APART FROM THE SEVEN. The tax-sale list
+# (salelist.py) names the parcels in the foreclosure process for the taxing
+# units its publisher represents — the tail of delinquency, never the roll —
+# so a county it reaches is counted here and NOWHERE in the seven: it is not
+# "ingested", its parcels are not "checked", and nothing about the rest of the
+# county follows. Measured from reports/tax_delinquency/<fips>_sales_qa.json
+# and, for the ACRE half, from the index carrying parcel.tax_sale_stage.
+SALE_STAGE = "sale_list_signal"
+SALE_IN_ACRE = "sale_list_in_acre"
+SALE_INDEX_COLUMN = "parcel.tax_sale_stage"
+SALE_MEANS = {
+    SALE_STAGE: "the delinquent-tax counsel's tax-sale list names parcels here and the run's gate passed "
+                "(reports/tax_delinquency/<fips>_sales_qa.json publishable, at least one listing attached to a parcel) — "
+                "a partial signal about the parcels it names, not coverage of the county, and not one of the seven",
+    SALE_IN_ACRE: "the index a customer's search reads carries parcel.tax_sale_stage on at least one parcel, and sales "
+                  "artifact → county file → index are in that order of age",
+}
 
 
 def _files_under(d: str) -> bool:
@@ -442,7 +459,7 @@ def _mtime(path: str) -> float | None:
         return None
 
 
-def _stamped_in_index(ix: str) -> tuple[bool, str]:
+def _stamped_in_index(ix: str, column: str = DELINQUENCY_INDEX_COLUMN) -> tuple[bool, str]:
     """Does this county's index carry the delinquency pass's column with at
     least one stamped parcel? Read from the parquet, not the county file: the
     index is what a search answers from, and it is cheap to ask."""
@@ -453,27 +470,31 @@ def _stamped_in_index(ix: str) -> tuple[bool, str]:
     try:
         con = duckdb.connect()
         cols = {r[0] for r in con.execute("select name from parquet_schema(?)", [ix]).fetchall()}
-        if DELINQUENCY_INDEX_COLUMN not in cols:
+        if column not in cols:
             return False, "the index was built before the delinquency pass stamped this county"
-        n = con.execute(f'select count(*) from read_parquet(?) where "{DELINQUENCY_INDEX_COLUMN}" is not null', [ix]).fetchone()[0]
-        return (n > 0), (f"{n:,} parcels carry the collector's stamp" if n else "the column is present and every parcel is null")
+        n = con.execute(f'select count(*) from read_parquet(?) where "{column}" is not null', [ix]).fetchone()[0]
+        what = "the collector's stamp" if column == DELINQUENCY_INDEX_COLUMN else "the sale list's stage"
+        return (n > 0), (f"{n:,} parcels carry {what}" if n else "the column is present and every parcel is null")
     except Exception as e:                                          # noqa: BLE001 — an unreadable index is a measured "no", with the reason
         return False, f"{type(e).__name__} reading the index"
 
 
-def available_in_acre(county: str, cad_dir: str, index_dir: str) -> tuple[bool, str]:
+def available_in_acre(county: str, cad_dir: str, index_dir: str, *, kind: str | None = None) -> tuple[bool, str]:
     """Can a customer see this county's delinquency results? Three files must
     exist and be in the right order of age — artifact, then county file, then
     index — and the index must actually carry the stamp. Any break in that
     chain is a measured "no" with the step that is behind named, so the
-    remedy is the next command and not a guess."""
-    art = os.path.join(cad_dir, f"{county}.delinquency.json")
+    remedy is the next command and not a guess. `kind="sales"` asks the same
+    of the sale list's artifact and its own index column."""
+    art = os.path.join(cad_dir, f"{county}.delinquency{'.' + kind if kind else ''}.json")
+    column = SALE_INDEX_COLUMN if kind == "sales" else DELINQUENCY_INDEX_COLUMN
     cf = os.path.join(cad_dir, f"{county}.json")
     cf = cf if os.path.exists(cf) else cf + ".gz"
     ix = os.path.join(index_dir, f"{county}.parquet")
     t_art, t_cf, t_ix = _mtime(art), _mtime(cf), _mtime(ix)
     if t_art is None:
-        return False, "no delinquency artifact (platform/delinquency/cli.py update)"
+        return False, ("no sales artifact (platform/delinquency/cli.py sales)" if kind == "sales"
+                       else "no delinquency artifact (platform/delinquency/cli.py update)")
     if t_cf is None:
         return False, "no county file to stamp"
     if t_ix is None:
@@ -482,7 +503,7 @@ def available_in_acre(county: str, cad_dir: str, index_dir: str) -> tuple[bool, 
         return False, "county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py)"
     if t_ix < t_cf:
         return False, "index predates the county file: a search answers from before the stamp (build_index.py --stale)"
-    return _stamped_in_index(ix)
+    return _stamped_in_index(ix, column)
 
 
 def pipeline_counts(counties: dict, *, cad_dir: str | None = None, reports_dir: str | None = None,
@@ -528,6 +549,20 @@ def pipeline_counts(counties: dict, *, cad_dir: str | None = None, reports_dir: 
              "reconciled": bool(rec) and rec.get("ok") is True,
              "linkage_verified": bool(qa) and qa.get("publishable") is True and (qa.get("attached") or 0) > 0}
         s["available_in_acre"], s["available_why"] = available_in_acre(name, cad_dir, index_dir)
+        # The sale-list signal, measured from its own QA report and its own
+        # index column; nothing here feeds the seven.
+        sqa = None
+        try:
+            with open(os.path.join(reports_dir, f"{fips}_sales_qa.json"), encoding="utf-8") as fh:
+                sqa = json.load(fh)
+        except (OSError, ValueError):
+            sqa = None
+        s[SALE_STAGE] = bool(sqa) and sqa.get("publishable") is True and (sqa.get("attached") or 0) > 0
+        s[SALE_IN_ACRE], s["sale_list_why"] = available_in_acre(name, cad_dir, index_dir, kind="sales") if s[SALE_STAGE] else (False, "no sale-list signal")
+        s["sale_list"] = {"listings": (sqa or {}).get("listings"), "attached": (sqa or {}).get("attached"),
+                          "parcels": (sqa or {}).get("parcels_named"), "publishable": (sqa or {}).get("publishable"),
+                          "source_date": (sqa or {}).get("source_date"), "checked_at": (sqa or {}).get("checked_at"),
+                          "geo_agreement": ((sqa or {}).get("geo") or {}).get("agreement")} if sqa else None
         src = (qa or {}).get("source_date") or ing.get("source_date")
         age = None
         if src:
@@ -556,5 +591,12 @@ def pipeline_counts(counties: dict, *, cad_dir: str | None = None, reports_dir: 
         by[name] = s
     counts = {k: sum(1 for s in by.values() if s[k]) for k in STAGES}
     parcel_sums = {k: sum(s["parcels"] for s in by.values() if s[k]) for k in STAGES}
+    # The sale-list line: counties reached, parcels the list NAMED there (not
+    # the county's parcels — the list covers a few hundred, not the county).
+    sale = {"counties": sum(1 for s in by.values() if s[SALE_STAGE]),
+            "parcels_named": sum((s["sale_list"] or {}).get("parcels") or 0 for s in by.values() if s[SALE_STAGE]),
+            "in_acre": sum(1 for s in by.values() if s[SALE_IN_ACRE]),
+            "measured_in_acre": measured["available_in_acre"], "means": SALE_MEANS}
     return {"counties": len(counties), "counts": counts, "parcels": parcel_sums, "measured": measured,
-            "parcels_measured": bool(sum(parcels.values())), "by_county": by, "means": STAGE_MEANS}
+            "parcels_measured": bool(sum(parcels.values())), "by_county": by, "means": STAGE_MEANS,
+            "sale_list": sale}

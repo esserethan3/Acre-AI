@@ -63,6 +63,12 @@ exception and has its own page (`docs/data-licensing.md`).
 | GLO energy leases | GLO | public record | "Texas GLO" |
 | County subdivision regulations, GCD rules (archived PDFs) | counties, districts | public documents; archived copies kept under `sources/` with retrieval dates | cite the order and its date |
 
+## Public notices published by a private party (read, attributed, never re-hosted)
+
+| Layer | Publisher | Terms | Attribution to carry |
+|---|---|---|---|
+| Tax-sale list: properties scheduled for tax sale or resale, struck off and held for resale, or listed for a future sale, with the collector's account number, the cause number and a point (`platform/delinquency/salelist.py`) | Linebarger Goggan Blair & Sampson, LLP at taxsales.lgbs.com, for the taxing units it represents | The site's Terms of Use (rev. 2018-12-19): "strictly for informational purposes only"; "properties may be removed from the list at any time, for any reason"; "street addresses and geocoding information, in particular, are not reliable and are subject to change". No reuse or redistribution clause is published. ACRE reads the list through its public API under a per-host throttle, keeps the pages as dated snapshots under the licensed tree, carries only the listing's stage and standing to a parcel, uses the point only to *check* a match (never to place one), and never re-hosts the list, its addresses or its bid figures | "Linebarger Goggan Blair & Sampson tax-sale list (taxsales.lgbs.com), read <date>" on every parcel it reaches; the stage in the list's own words |
+
 ## Open data with share-alike terms
 
 | Layer | Publisher | Terms | Obligation |

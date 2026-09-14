@@ -48,9 +48,20 @@ def _sum(records, attr) -> Decimal:
 def check_run(county: str, records: list, rejects: list, match_report: dict, *,
               previous: dict | None = None, source: dict | None = None,
               this_year: int | None = None, reconciliation: dict | None = None,
-              max_age_days: int | None = None) -> dict:
+              max_age_days: int | None = None, require_year: bool = True,
+              require_money: bool = True, kind: str = "delinquent_roll",
+              min_match_rate: float | None = MIN_MATCH_RATE) -> dict:
     """Every check, as a QA record with findings. `previous` is the last
-    successful run's QA record for this county, or None on a first run."""
+    successful run's QA record for this county, or None on a first run.
+
+    `require_year` and `require_money` are on for a roll: a delinquent roll
+    that names no tax year or no amount was misread. A tax-sale list (kind
+    "sale_list") states neither — it names properties in the foreclosure
+    process, not what they owe for which years — so its caller turns both
+    off; every other check and the wall run the same for it. `min_match_rate`
+    is the floor below which the identifier is judged wrong for the county;
+    None leaves that judgement to a caller with better evidence (the sale
+    list checks each match against the listing's own point)."""
     this_year = this_year or date.today().year
     source = source or {}
     findings = []
@@ -62,6 +73,7 @@ def check_run(county: str, records: list, rejects: list, match_report: dict, *,
     # matching (which the caller counted on the match report).
     parsed_total = n + len(rejects) + int(match_report.get("excluded_not_real_by_master") or 0)
     qa = {
+        "kind": kind,
         "county": county,
         "county_fips": records[0].county_fips if records else None,
         "checked_at": date.today().isoformat(),
@@ -111,13 +123,14 @@ def check_run(county: str, records: list, rejects: list, match_report: dict, *,
         warn(f"{len(rejects)} rows rejected ({rate:.1%})")
 
     if not years:
-        fail("not one record carries a tax year — the year column is unmapped or unparseable")
+        if require_year:
+            fail("not one record carries a tax year — the year column is unmapped or unparseable")
     elif len(years) < n * 0.9:
         warn(f"{n - len(years)} of {n} records carry no tax year ({(n - len(years)) / n:.0%})")
     if years and qa["max_tax_year"] > this_year + 1:
         fail(f"a tax year of {qa['max_tax_year']} is in the future — the column is not a tax year")
 
-    if all(r.total_due is None for r in records) and all(r.base_tax_due is None for r in records):
+    if require_money and all(r.total_due is None for r in records) and all(r.base_tax_due is None for r in records):
         fail("no record carries either a base tax or a total due — no money column was mapped")
 
     neg = sum(1 for r in records if r.total_due is not None and r.total_due < 0)
@@ -134,7 +147,7 @@ def check_run(county: str, records: list, rejects: list, match_report: dict, *,
 
     # -- matching ----------------------------------------------------------
     mr = match_report.get("match_rate")
-    if mr is not None and mr < MIN_MATCH_RATE:
+    if mr is not None and min_match_rate is not None and mr < min_match_rate:
         fail(f"only {mr:.1%} of records matched a parcel — the account identifier does not line up with this county's apn; "
              f"publishing would attach a few accidental matches and silently drop the rest")
     if match_report.get("ambiguous"):

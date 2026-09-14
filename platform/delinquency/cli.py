@@ -84,6 +84,10 @@ def cmd_status(args) -> int:
     for k in R.STAGES:
         unmeasured = k in pc["measured"] and not pc["measured"][k]
         print(f"  {k:<26} {'not measured here' if unmeasured else pc['counts'][k]:>4}")
+    sl = pc["sale_list"]
+    print("\n  SALE-LIST SIGNAL, KEPT APART (the tail of delinquency; not coverage, not one of the seven)")
+    print(f"  {'counties named':<26} {sl['counties']:>4}   {sl['parcels_named']:,} parcels named by the list")
+    print(f"  {'in ACRE':<26} {'not measured here' if not sl['measured_in_acre'] else sl['in_acre']:>4}")
     print(f"\n  pipelines healthy          {healthy:>4}")
     print(f"  pipelines needing attention{attention:>4}")
     print(f"  records requests generated {_request_count():>4}")
@@ -576,6 +580,14 @@ def _run_streaming(county: str, fips: str, cfg: dict, ing: dict, source: dict, s
     return 0
 
 
+def cmd_sales(args) -> int:
+    """The tax-sale list, statewide, as a partial signal per county it names.
+    Never a records request, never a roll: see salelist.py's docstring."""
+    import salelist as SL
+    res = SL.run_all(args.county or None, dry=args.dry_run, from_file=args.from_file)
+    return 0 if res.get("ok") else 1
+
+
 def cmd_import(args) -> int:
     counties = R.load()
     c = counties.get(args.county)
@@ -611,6 +623,9 @@ def main() -> int:
     s = sub.add_parser("update"); s.add_argument("--county"); s.add_argument("--all", action="store_true")
     s.add_argument("--dry-run", action="store_true"); s.set_defaults(fn=cmd_update)
     s = sub.add_parser("import"); s.add_argument("--county", required=True); s.set_defaults(fn=cmd_import)
+    s = sub.add_parser("sales", help="the delinquent-tax counsel's tax-sale list, as a partial signal per county")
+    s.add_argument("--county", action="append"); s.add_argument("--dry-run", action="store_true")
+    s.add_argument("--from-file"); s.set_defaults(fn=cmd_sales)
     s = sub.add_parser("directory"); s.add_argument("counties", nargs="*"); s.set_defaults(fn=cmd_directory)
     s = sub.add_parser("discover"); s.add_argument("counties", nargs="*")
     s.add_argument("--n", type=int, default=10)

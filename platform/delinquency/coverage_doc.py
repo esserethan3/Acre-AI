@@ -76,6 +76,35 @@ def write(counties: dict, path: str = OUT) -> str:
     L.append(f"All {pc['counties']} counties are accounted for: every county is in *Researched*, and the "
              f"{pc['counties'] - pc['counts']['acquisition_verified']} that are not in *Acquisition method verified* are "
              f"PARTIAL, RECORDS_REQUEST_REQUIRED or BLOCKED — the last two are the bulk of *Awaiting records*.\n")
+    # THE SALE-LIST SIGNAL, ON ITS OWN LINE. It is deliberately not a row of
+    # the table above: a county the sale list reaches is not thereby ingested,
+    # and its parcels are not thereby checked.
+    sl = pc["sale_list"]
+    L.append("### The sale-list signal, kept apart from the seven\n")
+    L.append("The taxing units' delinquent-tax counsel publishes the properties it has in the foreclosure process "
+             "(scheduled for a tax sale or resale, struck off and held for resale, or listed for a future sale) at "
+             "taxsales.lgbs.com. `cli.py sales` reads it statewide and, for each county it names, matches the listings "
+             "to parcels and checks every match against the listing's own point. That is the *tail* of delinquency: a "
+             "parcel absent from the list is not thereby current, no county is counted as ingested or checked because "
+             "of it, and it carries no money and no tax year.\n")
+    L.append("| Signal | Counties | Parcels named | Means |")
+    L.append("|---|---:|---:|---|")
+    L.append(f"| Sale list names parcels, gate passed | {sl['counties']} | {sl['parcels_named']:,} | {sl['means'][R.SALE_STAGE]} |")
+    L.append(f"| …and the stage is in the ACRE index | {'not measured here' if not sl['measured_in_acre'] else sl['in_acre']} "
+             f"| — | {sl['means'][R.SALE_IN_ACRE]} |")
+    L.append("")
+    srows = [(n, s) for n, s in sorted(pc["by_county"].items()) if s.get("sale_list")]
+    if srows:
+        L.append("| County | Listings | Attached | Parcels named | Points agree | Gate | In ACRE | Read |")
+        L.append("|---|---:|---:|---:|---:|---|---|---|")
+        for n, s in srows:
+            q = s["sale_list"]
+            agree = "—" if q.get("geo_agreement") is None else f"{float(q['geo_agreement']):.0%}"
+            in_acre = "yes" if s[R.SALE_IN_ACRE] else f"no: {s['sale_list_why']}"
+            L.append(f"| {n} | {q.get('listings') if q.get('listings') is not None else '—'} | {q.get('attached') if q.get('attached') is not None else '—'} "
+                     f"| {q.get('parcels') if q.get('parcels') is not None else '—'} | {agree} | {'passed' if q.get('publishable') else 'not published'} "
+                     f"| {in_acre} | {q.get('source_date') or '—'} |")
+        L.append("")
     # WHERE EACH COUNTY WITH BYTES ON HAND STANDS, WITH FRESHNESS BESIDE STATUS.
     rows = [(n, s) for n, s in sorted(pc["by_county"].items()) if s["acquired"] or s["ingested"]]
     if rows:

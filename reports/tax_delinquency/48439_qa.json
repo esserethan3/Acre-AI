@@ -1,35 +1,42 @@
 {
  "ambiguous": 0,
- "attached": 3802465,
+ "attached": 4286896,
  "by_match_confidence": {
-  "EXACT": 3802465,
-  "UNMATCHED": 9913785
+  "EXACT": 4286896,
+  "UNMATCHED": 79832
  },
- "checked_at": "2026-09-11",
+ "checked_at": "2026-09-14",
  "county": "Tarrant",
  "county_fips": "48439",
  "current_balance_records": 0,
  "deferred_records": 0,
- "delinquent_records": 3180959,
+ "delinquent_records": 343388,
  "duplicate_count": 0,
- "excluded_not_real_property": 96397,
- "findings": [],
+ "excluded_not_real_by_master": 9349522,
+ "excluded_not_real_property": 9445919,
+ "findings": [
+  {
+   "message": "9,349,522 rows on accounts the master roll does not call real property are excluded for the first time; the last run counted them, so its balance (155,100,694.90) is not comparable to today's (90,150,895.33) \u2014 compared again next run",
+   "severity": "WARN"
+  }
+ ],
  "invalid_record_count": 0,
- "match_rate": 0.2772,
+ "match_rate": 0.9817,
  "max_tax_year": 2025,
  "min_tax_year": 1939,
  "paid_records": 0,
- "parcels_with_delinquency_or_deferral": 15393,
- "parsed_record_count": 13716250,
+ "parcels_with_delinquency_or_deferral": 22427,
+ "parsed_record_count": 4366728,
  "parser": "tx_tarrant_fixed_width_v1",
  "publishable": true,
+ "reconciliation": null,
  "reject_reasons": [],
  "sha256": "50af78609e86ed373aba5e5aa52972ce9d5aa335b056d0cf8e2a060f88ad6a56",
  "source_date": null,
  "source_record_count": 13812647,
  "source_url": "https://www.tarrantcountytx.gov/content/dam/main/tax/tax-rolls/2026/TaxRoll20260903.zip",
- "sum_base_tax": "196207261.72",
- "sum_total_due": "155100694.90",
- "unknown_status_records": 10535291,
- "unmatched": 9913785
+ "sum_base_tax": "115971507.31",
+ "sum_total_due": "90150895.33",
+ "unknown_status_records": 4023340,
+ "unmatched": 79832
 }

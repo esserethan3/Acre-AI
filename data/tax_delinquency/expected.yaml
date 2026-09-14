@@ -47,21 +47,21 @@ counties:
     expected:
       input_lines: 13812647
       bad_length_lines: 0
-      parsed_records: 13716250
+      parsed_records: 4366728
       rejected: 0
-      excluded_not_real_property: 96397
-      attached: 3802465
-      match_rate: 0.2772
-      parcels: 15393
-      delinquent_records: 3180959
+      excluded_not_real_property: 9445919
+      attached: 4286896
+      match_rate: 0.9817
+      parcels: 22427
+      delinquent_records: 343388
       deferred_records: 0
       paid_records: 0
       current_balance_records: 0
-      unknown_records: 10535291
+      unknown_records: 4023340
       min_tax_year: 1939
       max_tax_year: 2025
-      sum_base_tax: '196207261.72'
-      sum_total_due: '155100694.90'
+      sum_base_tax: '115971507.31'
+      sum_total_due: '90150895.33'
     snapshot: TaxRoll20260903.zip
   Taylor:
     expected:

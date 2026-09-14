@@ -28,7 +28,7 @@ Each row is measured from a different artifact, and a county may sit in several 
 | Ingested | 12 | 3,058,012 | a QA report exists in reports/tax_delinquency/ with parsed records — the parser has run on the real file |
 | Reconciled to the county's own total | 8 | 1,649,475 | the QA report's reconciliation block says ok: our totals equal a figure the county itself states, to the cent |
 | Parcel linkage verified | 12 | 3,058,012 | the QA report is publishable — the match gate passed (reject rate and match rate) and records attached to parcels by a verified identifier |
-| Results available in ACRE | 12 | 3,058,012 | the index a customer's search reads carries the collector's stamps and is at least as new as the county file, which is at least as new as the artifact |
+| Results available in ACRE | 8 | 1,211,240 | the index a customer's search reads carries the collector's stamps and is at least as new as the county file, which is at least as new as the artifact |
 | Awaiting records, blocked or needing refresh | 231 | 6,534,421 | awaiting records (RECORDS_REQUEST_REQUIRED), BLOCKED, the last fetch failed, or the source date is older than the county's max_age_days — overlaps with every other stage |
 
 All 254 counties are accounted for: every county is in *Researched*, and the 237 that are not in *Acquisition method verified* are PARTIAL, RECORDS_REQUEST_REQUIRED or BLOCKED — the last two are the bulk of *Awaiting records*.
@@ -40,7 +40,7 @@ Two delinquent-tax counsel firms publish the properties they have in the foreclo
 | Signal | Counties | Parcels named | Means |
 |---|---:|---:|---|
 | Sale list names parcels, gate passed | 49 | 2,981 | the delinquent-tax counsel's tax-sale list names parcels here and the run's gate passed (reports/tax_delinquency/<fips>_sales_qa.json publishable, at least one listing attached to a parcel) — a partial signal about the parcels it names, not coverage of the county, and not one of the seven |
-| …and the stage is in the ACRE index | 13 | — | the index a customer's search reads carries parcel.tax_sale_stage on at least one parcel, and sales artifact → county file → index are in that order of age |
+| …and the stage is in the ACRE index | 17 | — | the index a customer's search reads carries parcel.tax_sale_stage on at least one parcel, and sales artifact → county file → index are in that order of age |
 
 Linebarger: last complete read 2026-09-14, 44 counties, 2,831 parcels; MVBA: last complete read 2026-09-14, 5 counties, 150 parcels. A match is made on the county's identifier basis (crosswalk, measured rule, registry statement, or verbatim equality); the *Within 2 km* column is proximity corroboration — the listing's geocoded point against the matched parcel's centroid — which can only detach a match, never make one, and is blank where a publisher's list carries no point.
 
@@ -52,59 +52,59 @@ Linebarger: last complete read 2026-09-14, 44 counties, 2,831 parcels; MVBA: las
 | Atascosa | Linebarger | 64 | 58 | 58 | crosswalk | 94% | passed | yes | 2026-09-14 |
 | Bandera | MVBA | 28 | 28 | 28 | crosswalk | — | passed | yes | 2026-09-14 |
 | Bee | Linebarger | 4 | 3 | 3 | crosswalk | 100% | passed | yes | 2026-09-14 |
-| Bexar | Linebarger | 70 | 69 | 69 | rule | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
-| Bosque | Linebarger | 18 | 15 | 15 | default | 94% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Bexar | Linebarger | 70 | 69 | 69 | rule | 100% | passed | no: index predates the county file: a search answers from before the stamp (build_index.py --stale) | 2026-09-14 |
+| Bosque | Linebarger | 18 | 15 | 15 | default | 94% | passed | yes | 2026-09-14 |
 | Brooks | Linebarger | 6 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
 | Brown | MVBA | 27 | 27 | 27 | crosswalk | — | passed | yes | 2026-09-14 |
 | Caldwell | Linebarger | 4 | 2 | 2 | crosswalk | 100% | passed | yes | 2026-09-14 |
-| Cameron | Linebarger | 79 | 76 | 76 | rule | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Cameron | Linebarger | 79 | 76 | 76 | rule | 100% | passed | yes | 2026-09-14 |
 | Camp | Linebarger | 1 | 1 | 1 | crosswalk | 100% | passed | yes | 2026-09-14 |
-| Cass | Linebarger | 43 | 42 | 42 | rule | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Cass | Linebarger | 43 | 42 | 42 | rule | 100% | passed | yes | 2026-09-14 |
 | Cherokee | Linebarger | 10 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
-| Coleman | Linebarger | 8 | 8 | 8 | default | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
-| Collin | Linebarger | 1 | 1 | 1 | rule | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Coleman | Linebarger | 8 | 8 | 8 | default | 100% | passed | yes | 2026-09-14 |
+| Collin | Linebarger | 1 | 1 | 1 | rule | 100% | passed | no: index predates the county file: a search answers from before the stamp (build_index.py --stale) | 2026-09-14 |
 | Concho | Linebarger | 2 | 2 | 0 | — | — | not published | no: no sale-list signal | — |
-| Dallas | Linebarger | 536 | 511 | 511 | registry | 99% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Dallas | Linebarger | 536 | 511 | 511 | registry | 99% | passed | no: index predates the county file: a search answers from before the stamp (build_index.py --stale) | 2026-09-14 |
 | DeWitt | Linebarger | 3 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
 | Delta | Linebarger | 2 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
 | Duval | Linebarger | 19 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
-| Ector | Linebarger | 48 | 46 | 46 | crosswalk | 98% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
-| El Paso | Linebarger | 41 | 41 | 41 | default | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Ector | Linebarger | 48 | 46 | 46 | crosswalk | 98% | passed | no: index predates the county file: a search answers from before the stamp (build_index.py --stale) | 2026-09-14 |
+| El Paso | Linebarger | 41 | 41 | 41 | default | 100% | passed | no: index predates the county file: a search answers from before the stamp (build_index.py --stale) | 2026-09-14 |
 | Ellis | Linebarger | 9 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
 | Erath | Linebarger | 2 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
-| Falls | Linebarger | 11 | 10 | 10 | default | 91% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
-| Fannin | Linebarger | 6 | 5 | 5 | default | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Falls | Linebarger | 11 | 10 | 10 | default | 91% | passed | no: index predates the county file: a search answers from before the stamp (build_index.py --stale) | 2026-09-14 |
+| Fannin | Linebarger | 6 | 5 | 5 | default | 100% | passed | no: index predates the county file: a search answers from before the stamp (build_index.py --stale) | 2026-09-14 |
 | Fort Bend | Linebarger | 11 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
 | Franklin | Linebarger | 2 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
 | Freestone | MVBA | 29 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
-| Frio | Linebarger | 12 | 10 | 10 | default | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
-| Galveston | Linebarger | 173 | 163 | 163 | rule | 99% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Frio | Linebarger | 12 | 10 | 10 | default | 100% | passed | no: index predates the county file: a search answers from before the stamp (build_index.py --stale) | 2026-09-14 |
+| Galveston | Linebarger | 173 | 163 | 163 | rule | 99% | passed | no: index predates the county file: a search answers from before the stamp (build_index.py --stale) | 2026-09-14 |
 | Goliad | Linebarger | 1 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
 | Gonzales | Linebarger | 13 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
 | Gregg | Linebarger | 35 | 1 | 0 | — | — | not published | no: no sale-list signal | — |
 | Hamilton | Linebarger | 7 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
 | Hardin | Linebarger | 9 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
-| Harris | Linebarger | 392 | 184 | 184 | registry | 99% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
-| Hays | Linebarger | 10 | 6 | 6 | default | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Harris | Linebarger | 392 | 184 | 184 | registry | 99% | passed | no: index predates the county file: a search answers from before the stamp (build_index.py --stale) | 2026-09-14 |
+| Hays | Linebarger | 10 | 6 | 6 | default | 100% | passed | no: index predates the county file: a search answers from before the stamp (build_index.py --stale) | 2026-09-14 |
 | Henderson | Linebarger | 13 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
-| Hidalgo | Linebarger | 58 | 58 | 58 | default | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Hidalgo | Linebarger | 58 | 58 | 58 | default | 100% | passed | no: index predates the county file: a search answers from before the stamp (build_index.py --stale) | 2026-09-14 |
 | Hill | MVBA | 58 | 58 | 58 | crosswalk | — | passed | yes | 2026-09-14 |
 | Hopkins | Linebarger | 1 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
 | Houston | Linebarger | 3 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
 | Hunt | Linebarger | 66 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
-| Jackson | Linebarger | 17 | 15 | 15 | default | 94% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
-| Jasper | Linebarger | 143 | 142 | 142 | rule | 99% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
-| Jefferson | Linebarger | 223 | 221 | 221 | default | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Jackson | Linebarger | 17 | 15 | 15 | default | 94% | passed | no: index predates the county file: a search answers from before the stamp (build_index.py --stale) | 2026-09-14 |
+| Jasper | Linebarger | 143 | 142 | 142 | rule | 99% | passed | no: index predates the county file: a search answers from before the stamp (build_index.py --stale) | 2026-09-14 |
+| Jefferson | Linebarger | 223 | 221 | 221 | default | 100% | passed | no: index predates the county file: a search answers from before the stamp (build_index.py --stale) | 2026-09-14 |
 | Jim Hogg | Linebarger | 7 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
-| Jim Wells | Linebarger | 23 | 22 | 22 | default | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Jim Wells | Linebarger | 23 | 22 | 22 | default | 100% | passed | no: index predates the county file: a search answers from before the stamp (build_index.py --stale) | 2026-09-14 |
 | Kaufman | Linebarger | 12 | 11 | 11 | crosswalk | 100% | passed | yes | 2026-09-14 |
-| Kerr | Linebarger | 9 | 7 | 7 | default | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Kerr | Linebarger | 9 | 7 | 7 | default | 100% | passed | no: index predates the county file: a search answers from before the stamp (build_index.py --stale) | 2026-09-14 |
 | Kleberg | Linebarger | 7 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
-| La Salle | Linebarger | 8 | 5 | 5 | default | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| La Salle | Linebarger | 8 | 5 | 5 | default | 100% | passed | no: index predates the county file: a search answers from before the stamp (build_index.py --stale) | 2026-09-14 |
 | Lamar | Linebarger | 31 | 2 | 0 | — | — | not published | no: no sale-list signal | — |
 | Lampasas | MVBA | 8 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
 | Leon | Linebarger | 84 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
-| Liberty | Linebarger | 113 | 82 | 82 | rule | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Liberty | Linebarger | 113 | 82 | 82 | rule | 100% | passed | no: index predates the county file: a search answers from before the stamp (build_index.py --stale) | 2026-09-14 |
 | Limestone | Linebarger | 6 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
 | Live Oak | Linebarger | 30 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
 | Llano | Linebarger | 18 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
@@ -113,22 +113,22 @@ Linebarger: last complete read 2026-09-14, 44 counties, 2,831 parcels; MVBA: las
 | Mason | MVBA | 7 | 4 | 0 | — | — | not published | no: no sale-list signal | — |
 | Matagorda | Linebarger | 36 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
 | Maverick | Linebarger | 14 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
-| McLennan | Linebarger | 48 | 41 | 41 | default | 87% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| McLennan | Linebarger | 48 | 41 | 41 | default | 87% | passed | no: index predates the county file: a search answers from before the stamp (build_index.py --stale) | 2026-09-14 |
 | Midland | MVBA | 19 | 18 | 18 | crosswalk | — | passed | yes | 2026-09-14 |
 | Montague | Linebarger | 7 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
 | Montgomery | Linebarger | 87 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
 | Morris | Linebarger | 6 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
 | Navarro | Linebarger | 204 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
 | Newton | MVBA | 22 | 20 | 19 | crosswalk | — | passed | yes | 2026-09-14 |
-| Nueces | Linebarger | 48 | 47 | 47 | default | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
-| Orange | Linebarger | 223 | 220 | 220 | default | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Nueces | Linebarger | 48 | 47 | 47 | default | 100% | passed | no: index predates the county file: a search answers from before the stamp (build_index.py --stale) | 2026-09-14 |
+| Orange | Linebarger | 223 | 220 | 220 | default | 100% | passed | no: index predates the county file: a search answers from before the stamp (build_index.py --stale) | 2026-09-14 |
 | Panola | Linebarger | 1 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
 | Parker | Linebarger | 9 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
 | Pecos | Linebarger | 1 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
-| Polk | Linebarger | 19 | 19 | 19 | default | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
-| Red River | Linebarger | 24 | 12 | 12 | default | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Polk | Linebarger | 19 | 19 | 19 | default | 100% | passed | no: index predates the county file: a search answers from before the stamp (build_index.py --stale) | 2026-09-14 |
+| Red River | Linebarger | 24 | 12 | 12 | default | 100% | passed | no: index predates the county file: a search answers from before the stamp (build_index.py --stale) | 2026-09-14 |
 | Reeves | Linebarger | 2 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
-| Robertson | Linebarger | 15 | 15 | 15 | default | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Robertson | Linebarger | 15 | 15 | 15 | default | 100% | passed | no: index predates the county file: a search answers from before the stamp (build_index.py --stale) | 2026-09-14 |
 | Rockwall | Linebarger | 1 | 1 | 0 | — | — | not published | no: no sale-list signal | — |
 | Runnels | MVBA | 1 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
 | Rusk | Linebarger | 1 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
@@ -138,19 +138,19 @@ Linebarger: last complete read 2026-09-14, 44 counties, 2,831 parcels; MVBA: las
 | Shelby | Linebarger | 13 | 12 | 12 | crosswalk | 100% | passed | yes | 2026-09-14 |
 | Smith | Linebarger | 27 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
 | Starr | Linebarger | 44 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
-| Tarrant | Linebarger | 407 | 389 | 387 | crosswalk | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Tarrant | Linebarger | 407 | 389 | 387 | crosswalk | 100% | passed | no: index predates the county file: a search answers from before the stamp (build_index.py --stale) | 2026-09-14 |
 | Titus | Linebarger | 4 | 4 | 0 | — | — | not published | no: no sale-list signal | — |
-| Tom Green | Linebarger | 5 | 5 | 5 | default | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
-| Tyler | Linebarger | 30 | 28 | 28 | default | 93% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Tom Green | Linebarger | 5 | 5 | 5 | default | 100% | passed | no: index predates the county file: a search answers from before the stamp (build_index.py --stale) | 2026-09-14 |
+| Tyler | Linebarger | 30 | 28 | 28 | default | 93% | passed | no: index predates the county file: a search answers from before the stamp (build_index.py --stale) | 2026-09-14 |
 | Upshur | Linebarger | 16 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
-| Val Verde | Linebarger | 33 | 31 | 31 | rule | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Val Verde | Linebarger | 33 | 31 | 31 | rule | 100% | passed | no: index predates the county file: a search answers from before the stamp (build_index.py --stale) | 2026-09-14 |
 | Van Zandt | Linebarger | 4 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
-| Victoria | Linebarger | 55 | 45 | 45 | rule | 98% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Victoria | Linebarger | 55 | 45 | 45 | rule | 98% | passed | no: index predates the county file: a search answers from before the stamp (build_index.py --stale) | 2026-09-14 |
 | Wilson | Linebarger | 4 | 3 | 0 | — | — | not published | no: no sale-list signal | — |
 | Wise | Linebarger | 15 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
 | Wood | Linebarger | 17 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
-| Zapata | Linebarger | 11 | 11 | 11 | default | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
-| Zavala | Linebarger | 15 | 14 | 14 | default | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Zapata | Linebarger | 11 | 11 | 11 | default | 100% | passed | no: index predates the county file: a search answers from before the stamp (build_index.py --stale) | 2026-09-14 |
+| Zavala | Linebarger | 15 | 14 | 14 | default | 100% | passed | no: index predates the county file: a search answers from before the stamp (build_index.py --stale) | 2026-09-14 |
 
 ### Where each county with data on hand stands
 
@@ -161,14 +161,14 @@ Freshness is a separate column from status: a county can be fully published and 
 | Angelina | yes | yes | yes | yes | yes | — | — | — | — | 2026-09-14 | — |
 | Bell | yes | yes | no | yes | yes | 2026-07-17 | 59 | 120 | yes | 2026-09-12 | — |
 | Cameron | yes | yes | no | yes | yes | — | — | — | — | 2026-09-11 | — |
-| Collin | yes | yes | yes | yes | yes | — | — | — | — | 2026-09-14 | — |
-| Dallas | yes | yes | yes | yes | yes | 2026-09-14 | 0 | — | — | 2026-09-14 | — |
+| Collin | yes | yes | yes | yes | no: index predates the county file: a search answers from before the stamp (build_index.py --stale) | — | — | — | — | 2026-09-14 | — |
+| Dallas | yes | yes | yes | yes | no: index predates the county file: a search answers from before the stamp (build_index.py --stale) | 2026-09-14 | 0 | — | — | 2026-09-14 | — |
 | Denton | yes | no | no | no | no: no delinquency artifact (platform/delinquency/cli.py update) | — | — | — | — | — | — |
-| Ector | yes | yes | yes | yes | yes | 2026-08-20 | 25 | 60 | yes | 2026-09-14 | — |
+| Ector | yes | yes | yes | yes | no: index predates the county file: a search answers from before the stamp (build_index.py --stale) | 2026-08-20 | 25 | 60 | yes | 2026-09-14 | — |
 | Kendall | yes | no | no | no | no: no delinquency artifact (platform/delinquency/cli.py update) | 2026-08-31 | 14 | 120 | yes | — | — |
 | Midland | yes | yes | yes | yes | yes | 2025-12-31 | 257 | 400 | yes | 2026-09-12 | — |
 | Sabine | yes | yes | yes | yes | yes | 2026-07-27 | 49 | 400 | yes | 2026-09-12 | — |
-| Tarrant | yes | yes | no | yes | yes | — | — | — | — | 2026-09-14 | — |
+| Tarrant | yes | yes | no | yes | no: index predates the county file: a search answers from before the stamp (build_index.py --stale) | — | — | — | — | 2026-09-14 | — |
 | Taylor | yes | yes | yes | yes | yes | 2026-09-11 | 3 | — | — | 2026-09-12 | — |
 | Travis | yes | yes | no | yes | yes | — | — | — | — | 2026-09-11 | — |
 | Williamson | yes | yes | yes | yes | yes | 2026-09-08 | 6 | 60 | yes | 2026-09-14 | — |

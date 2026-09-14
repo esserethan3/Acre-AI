@@ -48,6 +48,31 @@ session cookie is `Secure`, and allows a request body of 28 MB: the uploads
 travel base64 in JSON, so the data room's 20 MB document needs 27 MB on the
 wire. Raise both together if a cap changes. `/health` also reports `monitor_last` (the epoch of the monitor's last pass) and `monitor_stale` (true when that pass is more than twelve hours old, or there has been none), so an external check can alert on a monitor that stopped; the Data page shows the same pass in words.
 
+## The weekly delinquency refresh
+
+```bash
+bash deploy/refresh_delinquency.sh            # every confirmed county, both sale-list publishers, fixtures, stamps, index, gate, coverage
+bash deploy/refresh_delinquency.sh Denton     # one county (the sale lists still run)
+```
+
+Put it in cron on the host that holds `cad_local/` (Monday 04:15 is after the
+counties' weekend runs and before anyone reads the Data page):
+
+```
+15 4 * * 1  cd /srv/acre/Acre-AI && bash deploy/refresh_delinquency.sh >> /srv/acre/logs/delinquency-$(date +\%F).log 2>&1
+```
+
+It sends nothing and contacts no office: it fetches what the counties publish
+(resolving Dallas's rotating file number and Denton's two same-named archives
+by what is inside them), reconciles each file against the county's own control
+totals, refuses to publish a county that fails, keeps that county's last good
+artifact, stamps the parcels, rebuilds only the index slices that changed and
+re-runs the launch gate. The exit status is the worst step's, so a failed week
+shows in cron's mail and in `cli.py status`; the ledger
+(`cad_local/.delinquency.json`) carries the same outcome for the Data page.
+Denton's account-to-parcel crosswalk is rebuilt by hand from the county's full
+roll when that changes (`platform/RUN.md`), not weekly.
+
 ## Backups
 
 ```bash

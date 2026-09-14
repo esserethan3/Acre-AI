@@ -39,10 +39,10 @@ Two delinquent-tax counsel firms publish the properties they have in the foreclo
 
 | Signal | Counties | Parcels named | Means |
 |---|---:|---:|---|
-| Sale list names parcels, gate passed | 49 | 2,981 | the delinquent-tax counsel's tax-sale list names parcels here and the run's gate passed (reports/tax_delinquency/<fips>_sales_qa.json publishable, at least one listing attached to a parcel) — a partial signal about the parcels it names, not coverage of the county, and not one of the seven |
-| …and the stage is in the ACRE index | 49 | — | the index a customer's search reads carries parcel.tax_sale_stage on at least one parcel, and sales artifact → county file → index are in that order of age |
+| Sale list names parcels, gate passed | 50 | 2,985 | the delinquent-tax counsel's tax-sale list names parcels here and the run's gate passed (reports/tax_delinquency/<fips>_sales_qa.json publishable, at least one listing attached to a parcel) — a partial signal about the parcels it names, not coverage of the county, and not one of the seven |
+| …and the stage is in the ACRE index | 50 | — | the index a customer's search reads carries parcel.tax_sale_stage on at least one parcel, and sales artifact → county file → index are in that order of age |
 
-Linebarger: last complete read 2026-09-14, 44 counties, 2,831 parcels; MVBA: last complete read 2026-09-14, 5 counties, 150 parcels. A match is made on the county's identifier basis (crosswalk, measured rule, registry statement, or verbatim equality); the *Within 2 km* column is proximity corroboration — the listing's geocoded point against the matched parcel's centroid — which can only detach a match, never make one, and is blank where a publisher's list carries no point.
+Linebarger: last complete read 2026-09-14, 45 counties, 2,835 parcels; MVBA: last complete read 2026-09-14, 5 counties, 150 parcels. A match is made on the county's identifier basis (crosswalk, measured rule, registry statement, or verbatim equality); the *Within 2 km* column is proximity corroboration — the listing's geocoded point against the matched parcel's centroid — which can only detach a match, never make one, and is blank where a publisher's list carries no point.
 
 | County | Source | Listings | Attached | Parcels named | Basis | Within 2 km | Gate | In ACRE | Read |
 |---|---|---:|---:|---:|---|---:|---|---|---|
@@ -83,7 +83,7 @@ Linebarger: last complete read 2026-09-14, 44 counties, 2,831 parcels; MVBA: las
 | Gonzales | Linebarger | 13 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
 | Gregg | Linebarger | 35 | 1 | 0 | — | — | not published | no: no sale-list signal | — |
 | Hamilton | Linebarger | 7 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
-| Hardin | Linebarger | 9 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
+| Hardin | Linebarger | 9 | 1 | 0 | — | — | not published | no: no sale-list signal | — |
 | Harris | Linebarger | 392 | 184 | 184 | registry | 99% | passed | yes | 2026-09-14 |
 | Hays | Linebarger | 10 | 6 | 6 | default | 100% | passed | yes | 2026-09-14 |
 | Henderson | Linebarger | 13 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
@@ -139,7 +139,7 @@ Linebarger: last complete read 2026-09-14, 44 counties, 2,831 parcels; MVBA: las
 | Smith | Linebarger | 27 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
 | Starr | Linebarger | 44 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
 | Tarrant | Linebarger | 407 | 389 | 387 | crosswalk | 100% | passed | yes | 2026-09-14 |
-| Titus | Linebarger | 4 | 4 | 0 | — | — | not published | no: no sale-list signal | — |
+| Titus | Linebarger | 4 | 4 | 4 | crosswalk | 100% | passed | yes | 2026-09-14 |
 | Tom Green | Linebarger | 5 | 5 | 5 | default | 100% | passed | yes | 2026-09-14 |
 | Tyler | Linebarger | 30 | 28 | 28 | default | 93% | passed | yes | 2026-09-14 |
 | Upshur | Linebarger | 16 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
@@ -513,7 +513,9 @@ Availability and usefulness are different questions. `Access` and `Automation` a
 | Dawson | 48115 | Yvonne Moreno | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | DeWitt | 48123 | Ashley Mraz | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Deaf Smith | 48117 | Gina Nunez | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
-| Delta | 48119 | Dawn Moody | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
+| Delta | 48119 | Dawn Moody | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN | 
+
+SALE-LIST CROSSWALK (2026-09-14): 0 of 2 live listings matched through the district's export crosswalk (cad_local/crosswalks/Delta |
 | Denton | 48121 | Denton County Tax Assessor/Collector | bulk_download | yes | no | yes | CONFIRMED_AUTOMATED | HIGH | WEEKLY | Source quality is HIGH and independent of the matching problem: a dedicated weekly delinquent roll with full per-year per-unit detail and th |
 | Dickens | 48125 | Rhonda Brendle | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Dimmit | 48127 | Mary E. Sandoval | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
@@ -552,7 +554,9 @@ Availability and usefulness are different questions. `Access` and `Automation` a
 | Hamilton | 48193 | Terry Short | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Hansford | 48195 | Linda Cummings | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Hardeman | 48197 | Jan Evans | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
-| Hardin | 48199 | Steve Smith | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
+| Hardin | 48199 | Steve Smith | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN | 
+
+SALE-LIST CROSSWALK (2026-09-14): 11 |
 | Harris | 48201 | Harris County Tax Assessor-Collector | official_portal | no | no | yes | CONFIRMED_PORTAL | MEDIUM | UNKNOWN | Delinquency IS exposed per account, so the source is confirmed as a portal; countywide bulk coverage is not |
 | Harrison | 48203 | Elizabeth Cook | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Hartley | 48205 | Chanze Fowler | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
@@ -699,7 +703,9 @@ Availability and usefulness are different questions. `Access` and `Automation` a
 | Wilbarger | 48487 | Tissha Taylor | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Willacy | 48489 | Melissa Muniz | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Williamson | 48491 | Williamson County Tax Assessor-Collector | bulk_download | yes | no | yes | CONFIRMED_AUTOMATED | MEDIUM | UNKNOWN | CONFIRMED_DOWNLOAD on a verified file that was actually fetched and opened |
-| Wilson | 48493 | Dawn Polasek Barnett | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
+| Wilson | 48493 | Dawn Polasek Barnett | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN | 
+
+SALE-LIST CROSSWALK (2026-09-14): Through the district's export crosswalk (27,325 prop_ids, 97 |
 | Winkler | 48495 | Minerva Soltero | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Wise | 48497 | Monte S. Shaw | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Wood | 48499 | Angie Luman | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |

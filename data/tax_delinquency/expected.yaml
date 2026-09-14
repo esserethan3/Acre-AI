@@ -60,8 +60,8 @@ counties:
       unknown_records: 4023340
       min_tax_year: 1939
       max_tax_year: 2025
-      sum_base_tax: '115971507.31'
-      sum_total_due: '90150895.33'
+      sum_base_tax: '90150895.33'
+      sum_total_due: '0'
     snapshot: TaxRoll20260903.zip
   Taylor:
     expected:

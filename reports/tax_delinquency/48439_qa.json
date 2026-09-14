@@ -16,7 +16,7 @@
  "excluded_not_real_property": 9445919,
  "findings": [
   {
-   "message": "9,349,522 rows on accounts the master roll does not call real property are excluded for the first time; the last run counted them, so its balance (155,100,694.90) is not comparable to today's (90,150,895.33) \u2014 compared again next run",
+   "message": "this config maps no total_due (the file's Amount Due is the unpaid BASE before penalty, interest and attorney fees \u2014 Tarrant's layout instructs the reader to compute those on top of it (Tax Code 33.01); on the sampled receivables Amount Due never exceeds the levy. Mapping it as the total would print penalty and interest the file does not state); the previous run's total (90,150,895.33) was read under an earlier mapping and is not compared \u2014 the base is",
    "severity": "WARN"
   }
  ],
@@ -35,8 +35,8 @@
  "source_date": null,
  "source_record_count": 13812647,
  "source_url": "https://www.tarrantcountytx.gov/content/dam/main/tax/tax-rolls/2026/TaxRoll20260903.zip",
- "sum_base_tax": "115971507.31",
- "sum_total_due": "90150895.33",
+ "sum_base_tax": "90150895.33",
+ "sum_total_due": "0",
  "unknown_status_records": 4023340,
  "unmatched": 79832
 }

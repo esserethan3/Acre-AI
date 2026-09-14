@@ -843,21 +843,41 @@ what it is:
   Neither reaches a parcel. The gate is told so (`check_run(...,
   require_year=False, require_money=False, kind="sale_list")`) and runs every
   other check unchanged.
-- **Every match is checked against the listing's point.** Levels 1 and 2 are
-  the only matches (the record carries no address); a match whose parcel
-  centroid lies more than 2,000 m from the listing's point is detached as a
-  coincidence of digits, and a county whose attached listings mostly fail
-  that check is not published — its identifier is not the apn. Where at
-  least twenty point-verified matches establish the identifier, the roll's
-  50% match floor becomes a warning about ACRE's coverage rather than a
-  verdict: Harris attaches 184 of 386 listings, and every one but two sits on
-  its parcel; the other 200 are accounts the ACRE index does not carry.
-  Tarrant's listings carry the district's form of the account and reach the
-  crosswalk through the eleven-digit zero-fill rule in `normalize.py`. The
-  site's own terms call its geocoding "not reliable", which is why the point
-  only ever *checks* a match made on the account and never makes one: a wrong
-  point detaches a true match, the safe direction, and can never attach a
-  false one.
+- **A match is made on an identifier, and the basis is written down.** In
+  order of strength: the county's crosswalk, a measured account rule in
+  `normalize.py`, the registry's research statement of the collector's
+  account, or verbatim equality of the listing's account and ACRE's apn; the
+  QA report carries `identifier_basis`. Levels 1 and 2 are the only matches
+  (the record carries no address). Under the verbatim basis nothing but the
+  listings themselves establishes the namespace, so at least five
+  proximity-corroborated matches are required before the county publishes.
+- **Every match is corroborated by proximity, never made by it.** A match
+  whose parcel centroid lies more than 2,000 m from the listing's geocoded
+  point is detached as a probable coincidence of digits, and a county whose
+  matches mostly fail that test is not published — its identifier is not the
+  apn. Within 2 km corroborates the match; it does not place the point on the
+  parcel (the site's own terms call its geocoding "not reliable"), which is
+  why the point only ever *removes* a match made on the identifier and can
+  never attach one: a wrong point detaches a true match, the safe direction.
+  Where twenty or more corroborated matches say a low match rate is ACRE's
+  coverage rather than a wrong identifier, the roll's 50% floor becomes a
+  warning: Harris attaches 184 of 386 listings under its registry-stated
+  HCAD account, 182 within 2 km of their parcel's centroid; the other 200 are
+  accounts the ACRE index does not carry. Tarrant's listings carry the
+  district's form of the account and reach the crosswalk through the
+  eleven-digit zero-fill rule in `normalize.py`.
+- **The statewide read is verified before anything is believed.** The API is
+  read page by page; the read is accepted only when the last page has no
+  next page, the rows equal the total the API reports, offsets are
+  contiguous, no page repeats, no page before the last is empty, and every
+  listing id is unique. A manifest is written beside the pages either way.
+  An incomplete or malformed read publishes nothing, withdraws nothing and
+  refreshes no date: the last complete snapshot stands with its own dates,
+  the ledger records the failed attempt, and `cli.py status` and the
+  coverage page say so. `--from-manifest` replays a snapshot with the
+  original read's date as the evidence date and the replay recorded
+  separately; a replay never withdraws a county, and a county leaves the
+  signal only on a fresh, complete read that no longer names it.
 - **Its own files.** `cad_local/<County>.delinquency.sales.json` and
   `reports/tax_delinquency/<fips>_sales_qa.json`, never the roll's. The
   stamping pass merges the two knowing which is which: the status becomes
@@ -875,7 +895,7 @@ The first statewide read named 4,144 Texas properties across 96 counties;
 39 counties published, 2,627 parcels named. Where the list's bare digits are
 the apn's own without its dashes or leading zeros — Galveston (165 of 173),
 Liberty, Val Verde, Cass, Victoria, Jasper — a measured rule in
-`normalize.py` joins them and the points confirm it. The counties it still
+`normalize.py` joins them and proximity corroborates the matches. The counties it still
 cannot reach are those whose collector's account is not ACRE's apn in any
 spelling and has no crosswalk (Navarro's five digits against a dotted map
 key, Montgomery's thirteen against a dashed eleven, San Patricio's five

@@ -93,16 +93,24 @@ def write(counties: dict, path: str = OUT) -> str:
     L.append(f"| …and the stage is in the ACRE index | {'not measured here' if not sl['measured_in_acre'] else sl['in_acre']} "
              f"| — | {sl['means'][R.SALE_IN_ACRE]} |")
     L.append("")
+    lf = sl.get("last_fetch")
+    if lf:
+        L.append(f"Last complete statewide read: {str(lf['succeeded_at'] or '—')[:10]}"
+                 + (f". **The last attempt ({str(lf['last_attempt_at'] or '')[:10]}) failed and published nothing:** "
+                    f"{lf['error']}. Every county's signal stands on its previous read." if lf["last_attempt"] == "failed" else ".")
+                 + " A match is made on the county's identifier basis (crosswalk, measured rule, registry statement, or verbatim "
+                 "equality); the *Within 2 km* column is proximity corroboration — the listing's geocoded point against the "
+                 "matched parcel's centroid — which can only detach a match, never make one.\n")
     srows = [(n, s) for n, s in sorted(pc["by_county"].items()) if s.get("sale_list")]
     if srows:
-        L.append("| County | Listings | Attached | Parcels named | Points agree | Gate | In ACRE | Read |")
-        L.append("|---|---:|---:|---:|---:|---|---|---|")
+        L.append("| County | Listings | Attached | Parcels named | Basis | Within 2 km | Gate | In ACRE | Read |")
+        L.append("|---|---:|---:|---:|---|---:|---|---|---|")
         for n, s in srows:
             q = s["sale_list"]
             agree = "—" if q.get("geo_agreement") is None else f"{float(q['geo_agreement']):.0%}"
             in_acre = "yes" if s[R.SALE_IN_ACRE] else f"no: {s['sale_list_why']}"
             L.append(f"| {n} | {q.get('listings') if q.get('listings') is not None else '—'} | {q.get('attached') if q.get('attached') is not None else '—'} "
-                     f"| {q.get('parcels') if q.get('parcels') is not None else '—'} | {agree} | {'passed' if q.get('publishable') else 'not published'} "
+                     f"| {q.get('parcels') if q.get('parcels') is not None else '—'} | {q.get('basis') or '—'} | {agree} | {'passed' if q.get('publishable') else 'not published'} "
                      f"| {in_acre} | {q.get('source_date') or '—'} |")
         L.append("")
     # WHERE EACH COUNTY WITH BYTES ON HAND STANDS, WITH FRESHNESS BESIDE STATUS.

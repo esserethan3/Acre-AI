@@ -28,11 +28,11 @@
  "excluded_not_real_by_master": 0,
  "findings": [
   {
-   "message": "only 47.7% of records matched a parcel; the 184 that did sit on their parcels, so the identifier is the apn and the 202 unmatched listings are accounts the ACRE index does not carry \u2014 nothing is inferred about them",
+   "message": "only 47.7% of records matched a parcel; 184 of the matches are corroborated by proximity, so the low rate is read as coverage \u2014 the 202 unmatched listings are accounts the ACRE index does not carry \u2014 and nothing is inferred about them",
    "severity": "WARN"
   },
   {
-   "message": "2 listing(s) matched an account whose parcel lies more than 2,000 m from the listing's point and were detached as coincidences",
+   "message": "2 listing(s) matched an account whose parcel centroid lies more than 2,000 m from the listing's geocoded point and were detached as probable coincidences",
    "severity": "WARN"
   }
  ],
@@ -40,9 +40,12 @@
   "agreement": 0.9892,
   "agrees": 184,
   "conflicts": 2,
+  "means": "proximity corroboration: `agrees` counts matched listings whose geocoded point lies within 2,000 m of the matched parcel's centroid; it corroborates a match made on the identifier and never makes one, and it does not place the point on the parcel",
   "tolerance_m": 2000.0,
   "unverifiable": 0
  },
+ "identifier_basis": "registry",
+ "identifier_basis_text": "the registry's research statement of the collector's account: HCAD 13-digit account (the same key taxroll_import already uses for Harris)",
  "invalid_record_count": 0,
  "kind": "sale_list",
  "listings": 392,
@@ -59,7 +62,12 @@
  "publishable": true,
  "reconciliation": null,
  "reject_reasons": [],
- "sha256": "006ddbbe7b29453140a173384eee0ddfd4819c3a410c7045e1dca9e7e2ba3ad2",
+ "sha256": "fa7df9ec4ebb7d2ba703de907f8609647095ef5fec3190d0fcbb6d3d312fd71a",
+ "snapshot": {
+  "manifest": "cad_local/raw/tax_delinquency/lgbs/2026-09-14/manifest.20260914T181317.json",
+  "replayed_at": null,
+  "retrieved_at": "2026-09-14T18:13:17+00:00"
+ },
  "source_date": "2026-09-14",
  "source_record_count": 386,
  "source_url": "https://taxsales.lgbs.com/api/property_sales/?area=TX",

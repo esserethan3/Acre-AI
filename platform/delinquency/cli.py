@@ -88,6 +88,11 @@ def cmd_status(args) -> int:
     print("\n  SALE-LIST SIGNAL, KEPT APART (the tail of delinquency; not coverage, not one of the seven)")
     print(f"  {'counties named':<26} {sl['counties']:>4}   {sl['parcels_named']:,} parcels named by the list")
     print(f"  {'in ACRE':<26} {'not measured here' if not sl['measured_in_acre'] else sl['in_acre']:>4}")
+    lf = sl.get("last_fetch")
+    if lf:
+        print(f"  {'statewide read':<26} last complete {str(lf['succeeded_at'] or '—')[:10]}"
+              + (f"   LAST ATTEMPT FAILED {str(lf['last_attempt_at'] or '')[:10]}: {str(lf['error'] or '')[:90]}"
+                 if lf["last_attempt"] == "failed" else ""))
     print(f"\n  pipelines healthy          {healthy:>4}")
     print(f"  pipelines needing attention{attention:>4}")
     print(f"  records requests generated {_request_count():>4}")
@@ -584,7 +589,7 @@ def cmd_sales(args) -> int:
     """The tax-sale list, statewide, as a partial signal per county it names.
     Never a records request, never a roll: see salelist.py's docstring."""
     import salelist as SL
-    res = SL.run_all(args.county or None, dry=args.dry_run, from_file=args.from_file)
+    res = SL.run_all(args.county or None, dry=args.dry_run, from_file=args.from_file, from_manifest=args.from_manifest)
     return 0 if res.get("ok") else 1
 
 
@@ -625,7 +630,7 @@ def main() -> int:
     s = sub.add_parser("import"); s.add_argument("--county", required=True); s.set_defaults(fn=cmd_import)
     s = sub.add_parser("sales", help="the delinquent-tax counsel's tax-sale list, as a partial signal per county")
     s.add_argument("--county", action="append"); s.add_argument("--dry-run", action="store_true")
-    s.add_argument("--from-file"); s.set_defaults(fn=cmd_sales)
+    s.add_argument("--from-file"); s.add_argument("--from-manifest"); s.set_defaults(fn=cmd_sales)
     s = sub.add_parser("directory"); s.add_argument("counties", nargs="*"); s.set_defaults(fn=cmd_directory)
     s = sub.add_parser("discover"); s.add_argument("counties", nargs="*")
     s.add_argument("--n", type=int, default=10)

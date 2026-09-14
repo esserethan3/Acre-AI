@@ -203,7 +203,12 @@ counties:
 
       THE SNAPSHOT IS STALE. The file''s own Read_Me says ''Amounts due are current as of 11/04/2025''
       and the URL carries that date, so this is ten months old. Whether Angelina publishes a newer one
-      is unknown; the probe found only this.'
+      is unknown; the probe found only this.
+
+      MONEY FIELDS CORRECTED (2026-09-14): base_tax now reads LEVY-BALANCE (the layout''s ''remaining
+      levy due''), not LEVY; on 300,000 sampled Dallas rows the balance is below the levy on 94,808 (a
+      partly paid year) and never above it, and TOT_AMT_DUE exceeds the balance on 213,432 (penalty and
+      interest on top), so the total stays as mapped and the levy is kept as original_levy.'
     records_request_required: false
     evidence:
     - url: https://www.angelinacounty.net/files/pdf/tax/Delinquent/trwfile.110125.zip
@@ -262,9 +267,6 @@ counties:
         taxing_unit:
         - 38
         - 4
-        base_tax:
-        - 76
-        - 11
         due_date:
         - 100
         - 8
@@ -292,11 +294,17 @@ counties:
         mailing:
         - 265
         - 40
+        levy:
+        - 76
+        - 11
+        levy_balance:
+        - 110
+        - 11
       fields:
         account: account
         tax_year: tax_year
         taxing_unit: taxing_unit
-        base_tax: base_tax
+        base_tax: levy_balance
         due_date: due_date
         total_due: total_due
         suit_flag: suit_flag
@@ -306,6 +314,7 @@ counties:
         installment_flag: installment_flag
         owner: owner
         mailing: mailing
+        original_levy: levy
       unit_code_map: true
       flag_values:
         suit:
@@ -3361,7 +3370,12 @@ counties:
       AM master (950 B V2), AR receivable (224 B — V1 widths for unit/sequence despite the V2 master),
       AS a year-by-year summary the county computes itself, TU the taxing-unit code list. The AR file
       is the per-year per-unit detail this layer ingests. The zip''s member names carry the run date (AR<MMDDYY>.DAT),
-      so the largest member is selected rather than a hard-coded name.'
+      so the largest member is selected rather than a hard-coded name.
+
+      MONEY FIELDS CORRECTED (2026-09-14): the file''s Amount Due is the unpaid base, not a total with
+      penalty and interest — never above the levy on the sampled receivables — so base_tax now reads it,
+      the levy is kept as original_levy, and total_due is unmapped with the reason. The parcel line will
+      say penalty, interest and fees are not stated in this file, which is true.'
     records_request_required: false
     evidence:
     - url: https://www.collincountytx.gov/tax-assessor/property-taxes
@@ -3418,12 +3432,6 @@ counties:
         taxing_unit:
         - 34
         - 3
-        base_tax:
-        - 64
-        - 11
-        total_due:
-        - 75
-        - 12
         due_date:
         - 87
         - 10
@@ -3436,16 +3444,27 @@ counties:
         installment_flag:
         - 190
         - 1
+        levy:
+        - 64
+        - 11
+        amount_due:
+        - 75
+        - 12
       fields:
         account: account
         tax_year: tax_year
         taxing_unit: taxing_unit
-        base_tax: base_tax
-        total_due: total_due
+        base_tax: amount_due
         due_date: due_date
         delinquency_date: delinquency_date
         suit_flag: suit_flag
         installment_flag: installment_flag
+        original_levy: levy
+      unmapped_because:
+        total_due: the file's Amount Due is the unpaid BASE before penalty, interest and attorney fees
+          — the county's statistic record lists Amount Due and Total Amount Due as two figures, and the
+          receivable carries only the first; on the sampled receivables Amount Due never exceeds the levy.
+          Mapping it as the total would print penalty and interest the file does not state
     quality:
       access_status: BULK_DOWNLOAD
       automation_status: AUTOMATED
@@ -4440,9 +4459,14 @@ counties:
     redistribution_notes: Texas tax roll is a public record (Tax Code 25.02/33.03). The county states
       no redistribution terms on the page; treat onward publication of owner names as restricted by ACRE's
       own policy regardless.
-    automation_notes: The file NUMBER in the URL rotates each week (trwfile.<n>.zip), so the landing page
-      must be re-read for the current link rather than the URL being hard-coded. 2.8 GB uncompressed,
+    automation_notes: 'The file NUMBER in the URL rotates each week (trwfile.<n>.zip), so the landing
+      page must be re-read for the current link rather than the URL being hard-coded. 2.8 GB uncompressed,
       streamed from the zip, never extracted.
+
+      MONEY FIELDS CORRECTED (2026-09-14): base_tax now reads LEVY-BALANCE (the layout''s ''remaining
+      levy due''), not LEVY; on 300,000 sampled Dallas rows the balance is below the levy on 94,808 (a
+      partly paid year) and never above it, and TOT_AMT_DUE exceeds the balance on 213,432 (penalty and
+      interest on top), so the total stays as mapped and the levy is kept as original_levy.'
     records_request_required: false
     evidence:
     - url: https://www.dallascounty.org/departments/tax/tax-roll.php
@@ -4508,9 +4532,6 @@ counties:
         taxing_unit:
         - 38
         - 4
-        base_tax:
-        - 76
-        - 11
         due_date:
         - 100
         - 8
@@ -4538,11 +4559,17 @@ counties:
         mailing:
         - 265
         - 40
+        levy:
+        - 76
+        - 11
+        levy_balance:
+        - 110
+        - 11
       fields:
         account: account
         tax_year: tax_year
         taxing_unit: taxing_unit
-        base_tax: base_tax
+        base_tax: levy_balance
         due_date: due_date
         total_due: total_due
         suit_flag: suit_flag
@@ -4552,6 +4579,7 @@ counties:
         installment_flag: installment_flag
         owner: owner
         mailing: mailing
+        original_levy: levy
       unit_code_map: true
       flag_values:
         suit:
@@ -5350,17 +5378,22 @@ counties:
     public_access: open download, no login, no fee
     usage_terms_url: null
     redistribution_notes: null
-    automation_notes: INGESTING — the identifier crosswalk that blocked this county is built. THE ZIP
-      CONTAINS ITS OWN FIELD LAYOUT (Field_layout.txt), which confirms the ACT TRW positions Dallas's
-      config already used and names field 1 ACCOUNT 'a unique number that identifies a property' and field
-      4 TAX-UNIT-ACCT 'Appraisal District No.'. Neither is ACRE's apn. Ector CAD's certified real-property
-      appraisal roll publishes ACCOUNT_NUMBER ('00050.00010.00000') beside GIS_IDENTIFICATION_NUM ('00050-00401-00100'),
-      and ACCOUNT_NUMBER is the collector's ACCOUNT with the district's separators in it — so the county
-      states both halves of the join in its own export. The crosswalk maps 85,801 accounts onto 74,590
-      distinct parcels, 98.53% of ACRE's Ector parcels, with zero accounts naming two parcels. 622,278
-      real-property records parsed from 1,426,193 rows, 0 rejected, 0 wrong-length lines, 803,915 excluded
-      by ROLL-CODE (N mineral, M mobile home, P personal, U, E), 595,520 rows attached to 10,000 parcels
-      (95.70%, up from 0%).
+    automation_notes: 'INGESTING — the identifier crosswalk that blocked this county is built. THE ZIP
+      CONTAINS ITS OWN FIELD LAYOUT (Field_layout.txt), which confirms the ACT TRW positions Dallas''s
+      config already used and names field 1 ACCOUNT ''a unique number that identifies a property'' and
+      field 4 TAX-UNIT-ACCT ''Appraisal District No.''. Neither is ACRE''s apn. Ector CAD''s certified
+      real-property appraisal roll publishes ACCOUNT_NUMBER (''00050.00010.00000'') beside GIS_IDENTIFICATION_NUM
+      (''00050-00401-00100''), and ACCOUNT_NUMBER is the collector''s ACCOUNT with the district''s separators
+      in it — so the county states both halves of the join in its own export. The crosswalk maps 85,801
+      accounts onto 74,590 distinct parcels, 98.53% of ACRE''s Ector parcels, with zero accounts naming
+      two parcels. 622,278 real-property records parsed from 1,426,193 rows, 0 rejected, 0 wrong-length
+      lines, 803,915 excluded by ROLL-CODE (N mineral, M mobile home, P personal, U, E), 595,520 rows
+      attached to 10,000 parcels (95.70%, up from 0%).
+
+      MONEY FIELDS CORRECTED (2026-09-14): base_tax now reads LEVY-BALANCE (the layout''s ''remaining
+      levy due''), not LEVY; on 300,000 sampled Dallas rows the balance is below the levy on 94,808 (a
+      partly paid year) and never above it, and TOT_AMT_DUE exceeds the balance on 213,432 (penalty and
+      interest on top), so the total stays as mapped and the levy is kept as original_levy.'
     records_request_required: false
     evidence:
     - url: https://www.ectorcad.org/home/downloads
@@ -5436,9 +5469,6 @@ counties:
         taxing_unit:
         - 38
         - 4
-        base_tax:
-        - 76
-        - 11
         due_date:
         - 100
         - 8
@@ -5472,11 +5502,17 @@ counties:
         adn:
         - 42
         - 34
+        levy:
+        - 76
+        - 11
+        levy_balance:
+        - 110
+        - 11
       fields:
         account: source_account
         tax_year: tax_year
         taxing_unit: taxing_unit
-        base_tax: base_tax
+        base_tax: levy_balance
         due_date: due_date
         total_due: total_due
         suit_flag: suit_flag
@@ -5488,6 +5524,7 @@ counties:
         mailing: mailing
         property_id: adn
         property_type: roll_code
+        original_levy: levy
       unit_code_map: true
       flag_values:
         suit:
@@ -16423,7 +16460,12 @@ counties:
       the real-property row rate; the all-rows figure (27.7%) is retired. Stamped onto the county file
       2026-09-14: 22,427 parcels DELINQUENT (none deferred or in suit — the file carries no deferral flag
       and suit evidence is per record), 662,676 parcels checked and not named, 4,735 parcels the crosswalk
-      cannot reach and therefore not marked checked (from 66,989 before the district join).'
+      cannot reach and therefore not marked checked (from 66,989 before the district join).
+
+      MONEY FIELDS CORRECTED (2026-09-14): the file''s Amount Due is the unpaid base, not a total with
+      penalty and interest — never above the levy on the sampled receivables — so base_tax now reads it,
+      the levy is kept as original_levy, and total_due is unmapped with the reason. The parcel line will
+      say penalty, interest and fees are not stated in this file, which is true.'
     records_request_required: false
     evidence:
     - url: https://www.tarrantcountytx.gov/en/tax/property-tax/tarrant-county-tax-roll.html
@@ -16513,12 +16555,6 @@ counties:
         taxing_unit:
         - 34
         - 3
-        base_tax:
-        - 66
-        - 12
-        total_due:
-        - 78
-        - 12
         delinquency_date:
         - 90
         - 10
@@ -16531,16 +16567,22 @@ counties:
         overlap_county:
         - 221
         - 10
+        levy:
+        - 66
+        - 12
+        amount_due:
+        - 78
+        - 12
       fields:
         account: account
         tax_year: tax_year
         taxing_unit: taxing_unit
-        base_tax: base_tax
-        total_due: total_due
+        base_tax: amount_due
         delinquency_date: delinquency_date
         due_date: due_date
         suit_flag: suit_flag
         overlap_county: overlap_county
+        original_levy: levy
       exclude_when:
         field: overlap_county
         values:
@@ -16552,6 +16594,11 @@ counties:
         because: Tarrant's layout documents these as Overlap County Codes - Denton, Ellis, Johnson, Parker
           and Wise. 96,397 receivables carry one and the property is in that county, not this one; attaching
           them to a Tarrant parcel would be a false match at scale.
+      unmapped_because:
+        total_due: the file's Amount Due is the unpaid BASE before penalty, interest and attorney fees
+          — Tarrant's layout instructs the reader to compute those on top of it (Tax Code 33.01); on the
+          sampled receivables Amount Due never exceeds the levy. Mapping it as the total would print penalty
+          and interest the file does not state
     quality:
       access_status: BULK_DOWNLOAD
       automation_status: AUTOMATED

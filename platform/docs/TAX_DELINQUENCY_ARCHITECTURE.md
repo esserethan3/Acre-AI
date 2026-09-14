@@ -928,6 +928,12 @@ a reason to add an adapter, not to hand-roll a script.
   1939-2025. Its receivable sum reconciles to the county's own published total
   within 0.004%, the first county in the programme where that check is
   possible at all.
+- **The tax-sale list is a signal, not coverage.** It reaches 39 counties
+  (2,621 parcels in the index on 2026-09-14) and names properties in 57 more
+  whose collector's account is not ACRE's apn in any spelling and has no
+  crosswalk; those stay unpublished with the identifier question written in
+  their QA files. A parcel absent from the list is not thereby current, and
+  no county is counted as ingested, checked or available because of it.
 - **Dallas's file URL rotates weekly** (`trwfile.<n>.zip`), so the landing page
   must be re-read rather than the URL hard-coded. Not yet automated.
 - **Penalty and interest are not separable in Dallas.** The file publishes a

@@ -1,10 +1,10 @@
 {
- "bytes_total": 3573273658,
+ "bytes_total": 3598379533,
  "files": {
   "cad_local/.delinquency.json": {
-   "bytes": 50588,
+   "bytes": 50577,
    "group": "ledger",
-   "sha256": "8e5ad56167a187f93904450097f59c8b1462d17f985ee3497a4a74378269ecfd"
+   "sha256": "1f333ec55aa9a57c9790b147731403d9057be5005cba400b5bac196986daf931"
   },
   "cad_local/Angelina.delinquency.json": {
    "bytes": 4455970,
@@ -567,14 +567,14 @@
    "sha256": "0434802391f8bcbd363cc56f8b3fb0c0b48496bc888cfcbc3301f2f4ad3a2375"
   },
   "cad_local/Titus.delinquency.sales.json": {
-   "bytes": 607,
+   "bytes": 5278,
    "group": "artifacts",
-   "sha256": "78e48975b3d1939e66593dbf4c4c476980a63d76a2048a7ae5818a344f84b111"
+   "sha256": "ae0ef97b409b74ae76bc109fd333fea2f8d8e8cbe1dd44f9cd4aacfccba16c6d"
   },
   "cad_local/Titus.delinquency.sales.records.json": {
-   "bytes": 607,
+   "bytes": 7490,
    "group": "artifacts",
-   "sha256": "8f04a876635e4e33b47f047b9d28235d08fedffe6cc3444d3aacff7f4be0ab1b"
+   "sha256": "afe60ed83caf123c9e00e347910f1c727e52a27d0f1d519280e382ed254378cf"
   },
   "cad_local/Tom Green.delinquency.sales.json": {
    "bytes": 6306,
@@ -696,6 +696,11 @@
    "group": "crosswalks",
    "sha256": "5aecfac097c86fa1e8fa1a13dac30741dc99ac36d3767ac290ffd8ea22babc3e"
   },
+  "cad_local/crosswalks/Delta.json": {
+   "bytes": 397961,
+   "group": "crosswalks",
+   "sha256": "7c15f98c87b5bc7add1d8c74090d2b645195d4be85591c33a54aed846b204912"
+  },
   "cad_local/crosswalks/Denton.json": {
    "bytes": 20814223,
    "group": "crosswalks",
@@ -705,6 +710,16 @@
    "bytes": 3432715,
    "group": "crosswalks",
    "sha256": "ad16704add7d7bfc9bf79d562c6d0a48d197e44aae4c1d2c64c6f5eeca87d067"
+  },
+  "cad_local/crosswalks/Fort Bend.json": {
+   "bytes": 12739537,
+   "group": "crosswalks",
+   "sha256": "9f3d86f162948e695b72008c627b4dc4a41b7053f432a752efbade9a04369aba"
+  },
+  "cad_local/crosswalks/Hardin.json": {
+   "bytes": 2220220,
+   "group": "crosswalks",
+   "sha256": "e5393eafd7e5061b72ee7cb5eba102a86d39ab1d06bafd44a7ce56d78bf589ae"
   },
   "cad_local/crosswalks/Hill.json": {
    "bytes": 3160257,
@@ -745,6 +760,16 @@
    "bytes": 34223680,
    "group": "crosswalks",
    "sha256": "5650e70392d3c394cb4ce5274094ff43f76ec18be1695968dd4bb1ffb93faada"
+  },
+  "cad_local/crosswalks/Titus.json": {
+   "bytes": 1340677,
+   "group": "crosswalks",
+   "sha256": "5394322d740e5a694c429169f65655ba0d53c040b11206ff400dcfcfe5680186"
+  },
+  "cad_local/crosswalks/Wilson.json": {
+   "bytes": 1788120,
+   "group": "crosswalks",
+   "sha256": "4a9cca4849e6f492519ba87245a640507ba00e2fb501cd7b381386130881135c"
   },
   "cad_local/raw/tax_delinquency/48005/2026-09-11/trwfile.110125.zip": {
    "bytes": 6447662,
@@ -876,6 +901,31 @@
    "group": "raw_snapshots",
    "sha256": "bdaad9ba38fd7e71ac305aa1e42ea4e8b9386eac8686499f50b6aa51bad7d8b8"
   },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-14/manifest.20260914T232141.json": {
+   "bytes": 2394,
+   "group": "raw_snapshots",
+   "sha256": "4cf7059ccc684bdf680dd88ebb3ac47aa435d99cb90495160628f6e49ec7d2e5"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-14/manifest.20260914T232218.json": {
+   "bytes": 2388,
+   "group": "raw_snapshots",
+   "sha256": "7daf254951786f392941fa21df274e80a720d2fe3385c82481aefd0be19379c3"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-14/manifest.20260914T232240.json": {
+   "bytes": 2390,
+   "group": "raw_snapshots",
+   "sha256": "cf3dc50be862d0f94dbf0036e4fd7d5d7a1d8365033396c740e06954076b2e81"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-14/manifest.20260914T232300.json": {
+   "bytes": 2387,
+   "group": "raw_snapshots",
+   "sha256": "7db900921ed07f6870f87d02c3299cdcbe071c5ae1f3cfdb08990fc08b1640d1"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-14/manifest.20260914T232321.json": {
+   "bytes": 2387,
+   "group": "raw_snapshots",
+   "sha256": "44aabb6914964cfaf32e8a413cfbda08d7fb08cbc1626addef918c429c8e039b"
+  },
   "cad_local/raw/tax_delinquency/lgbs/2026-09-14/property_sales_TX_000000.2.json": {
    "bytes": 713033,
    "group": "raw_snapshots",
@@ -886,10 +936,30 @@
    "group": "raw_snapshots",
    "sha256": "c1925b212dbb66144a3fc812eb87826d5fe696b9b47ba696b56bae4eca281f98"
   },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-14/property_sales_TX_000000.4.json": {
+   "bytes": 713392,
+   "group": "raw_snapshots",
+   "sha256": "816b175ade9f06db910c510c1c357e1121d8b5a80250a9be1868b1729e1a8d86"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-14/property_sales_TX_000000.5.json": {
+   "bytes": 713387,
+   "group": "raw_snapshots",
+   "sha256": "e928ab3766b74393cc37bd7899f55916b9e751b917cc5e1b0f119a64adc0a414"
+  },
   "cad_local/raw/tax_delinquency/lgbs/2026-09-14/property_sales_TX_000000.json": {
    "bytes": 713033,
    "group": "raw_snapshots",
    "sha256": "95b3683ea07b6c2b81774e5351bc0d5d383cc752b9b41347840049c92b61d599"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-14/property_sales_TX_001000.2.json": {
+   "bytes": 685658,
+   "group": "raw_snapshots",
+   "sha256": "2956eb8b01bec8f0c2b1f75fe4cb3b6fe0f1b5c914f826abe0e72a953cd46264"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-14/property_sales_TX_001000.3.json": {
+   "bytes": 685663,
+   "group": "raw_snapshots",
+   "sha256": "2b286f02e517bae23337a930c9af89f8445806c44d210f847f72c52b675973ce"
   },
   "cad_local/raw/tax_delinquency/lgbs/2026-09-14/property_sales_TX_001000.json": {
    "bytes": 685641,
@@ -906,6 +976,11 @@
    "group": "raw_snapshots",
    "sha256": "d33c2da5b2aad3ade4f660eaed249ee3959b173fa50c16077c2a13042ccfce2c"
   },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-14/property_sales_TX_002000.4.json": {
+   "bytes": 686052,
+   "group": "raw_snapshots",
+   "sha256": "6f13e4ac26defd30228469ff68b390a50f8d29379d0778c31ae83e254e2c0557"
+  },
   "cad_local/raw/tax_delinquency/lgbs/2026-09-14/property_sales_TX_002000.json": {
    "bytes": 685843,
    "group": "raw_snapshots",
@@ -921,10 +996,25 @@
    "group": "raw_snapshots",
    "sha256": "c20eafdd240f4787a9aeaf4f89055b0c79de08460431f6b7818f0500c911ac7b"
   },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-14/property_sales_TX_003000.4.json": {
+   "bytes": 691919,
+   "group": "raw_snapshots",
+   "sha256": "ea17498af6e379e794bbbb6fd02fdc201e4e64b3ffa6836b34e54cf6937a9988"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-14/property_sales_TX_003000.5.json": {
+   "bytes": 691919,
+   "group": "raw_snapshots",
+   "sha256": "a4dadd27b6616d4a7826c942c3bb81d8170235ff8fde4cc25f812be012f3fdf5"
+  },
   "cad_local/raw/tax_delinquency/lgbs/2026-09-14/property_sales_TX_003000.json": {
    "bytes": 691980,
    "group": "raw_snapshots",
    "sha256": "884d35407e3e5b1ebf20b9c1f314a9f444f2c128a76da482f61f6fb28b05caee"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-14/property_sales_TX_004000.2.json": {
+   "bytes": 689191,
+   "group": "raw_snapshots",
+   "sha256": "70ae7893872c302262b7a50bfe0c1d6c4b08a51beec0f231fc4e5af8a3531f4d"
   },
   "cad_local/raw/tax_delinquency/lgbs/2026-09-14/property_sales_TX_004000.json": {
    "bytes": 686891,
@@ -936,6 +1026,11 @@
    "group": "raw_snapshots",
    "sha256": "a090f3720e7b8c77f6f81fadcdd2332fc8297eed7b72db010a2cf77b440b6c1b"
   },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-14/property_sales_TX_005000.3.json": {
+   "bytes": 686938,
+   "group": "raw_snapshots",
+   "sha256": "f45cbff71abf6c662196a66b8028ac8c9aa3e539a7bf6e3b467396eb9eec76df"
+  },
   "cad_local/raw/tax_delinquency/lgbs/2026-09-14/property_sales_TX_005000.json": {
    "bytes": 687122,
    "group": "raw_snapshots",
@@ -945,6 +1040,16 @@
    "bytes": 158939,
    "group": "raw_snapshots",
    "sha256": "8d4a8ceb4707e1bc0fa5a546525937f7f7260ad2c1c06f2f1df3502d392aa4e5"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-14/property_sales_TX_006000.3.json": {
+   "bytes": 176127,
+   "group": "raw_snapshots",
+   "sha256": "3254b868b269959ba39bd4b148c1099d504b7330b2e4535505e1d910d3f84055"
+  },
+  "cad_local/raw/tax_delinquency/lgbs/2026-09-14/property_sales_TX_006000.4.json": {
+   "bytes": 176127,
+   "group": "raw_snapshots",
+   "sha256": "3e4e780ee1f9967710363954b285892a138d8b669d2ec76dc65e690a377c5a84"
   },
   "cad_local/raw/tax_delinquency/lgbs/2026-09-14/property_sales_TX_006000.json": {
    "bytes": 158939,
@@ -1142,9 +1247,9 @@
    "sha256": "bf5f407874292b17a89fa40609c2b80577c5ce77c3fc21f73fddf12947883267"
   },
   "reports/tax_delinquency/48119_sales_qa.json": {
-   "bytes": 2459,
+   "bytes": 2405,
    "group": "qa_reports",
-   "sha256": "082d56238688eb69eee76bbcc51ebde577ee0887c0af87f82ef554f583fc648c"
+   "sha256": "c481f0b0ccb7aca42b551884245a35e9cd5f4220aa3a2f947f17d816350b7057"
   },
   "reports/tax_delinquency/48121_qa.json": {
    "bytes": 1497,
@@ -1197,9 +1302,9 @@
    "sha256": "84a2fc0537fcdfa29b3ee40d7bcfbd4b5bbfbfe2509317fdbd8f6026910ed530"
   },
   "reports/tax_delinquency/48157_sales_qa.json": {
-   "bytes": 2473,
+   "bytes": 2420,
    "group": "qa_reports",
-   "sha256": "a7121192a456b2875e829b90fa1089a51d67ed52f61e5b82c433df261e9bb537"
+   "sha256": "1d938c1fa6194964489d85f301747035d5cca56a394ce40667a72cd23c89c5de"
   },
   "reports/tax_delinquency/48159_sales_qa.json": {
    "bytes": 2462,
@@ -1242,9 +1347,9 @@
    "sha256": "c93eaea9d212a00b5b2d6159e693998c78c88434395da5d72cbccd75a20fc0f4"
   },
   "reports/tax_delinquency/48199_sales_qa.json": {
-   "bytes": 2460,
+   "bytes": 2450,
    "group": "qa_reports",
-   "sha256": "1b80abcb25f67531074e8c14d4983f69a206cdc02b163227c6bd9a33911d78d3"
+   "sha256": "75541b75f7fd4566f1248515bd5eaab5beea8f1e8292825a12342277d3f2aa70"
   },
   "reports/tax_delinquency/48201_sales_qa.json": {
    "bytes": 2861,
@@ -1542,9 +1647,9 @@
    "sha256": "2a6aa5514c646f2bb4f603ba3ba1f2d63aa5a573ada6136333d0d0c699ec7e7e"
   },
   "reports/tax_delinquency/48449_sales_qa.json": {
-   "bytes": 2507,
+   "bytes": 2176,
    "group": "qa_reports",
-   "sha256": "ff0030b96fa40ed927079d02415b4f19e501061b46139d3884c9e66db5e7b45f"
+   "sha256": "14564eb25f369a735dba3b96fc3fd4a7901225d1dd8ffbd8312ba05028faded9"
   },
   "reports/tax_delinquency/48451_sales_qa.json": {
    "bytes": 2278,
@@ -1587,9 +1692,9 @@
    "sha256": "2ac7b5b14827e03328c72cdbf84e9b705f37f20678dd7af4f3cd7f15e8c187d7"
   },
   "reports/tax_delinquency/48493_sales_qa.json": {
-   "bytes": 2700,
+   "bytes": 2646,
    "group": "qa_reports",
-   "sha256": "a34b8b0cff24fb3f3005e32b2051728edc5e1a7d4ad9407d2d0a28f3ffe833c8"
+   "sha256": "8fbfa9540e191e61a338b0cdf99b8409e9907100ba87aaa857ea1b9fd9cb0dbd"
   },
   "reports/tax_delinquency/48497_sales_qa.json": {
    "bytes": 2518,
@@ -1612,30 +1717,30 @@
    "sha256": "9d5f5cf31f37459844e92b909564222026e6bec2f92bb8b1276bf2aa21fedd54"
   }
  },
- "files_total": 322,
+ "files_total": 343,
  "groups": {
   "artifacts": {
-   "bytes": 1086478197,
+   "bytes": 1086489751,
    "files": 130
   },
   "crosswalks": {
-   "bytes": 96572057,
-   "files": 18
+   "bytes": 115058572,
+   "files": 23
   },
   "ledger": {
-   "bytes": 50588,
+   "bytes": 50577,
    "files": 1
   },
   "qa_reports": {
-   "bytes": 274605,
+   "bytes": 274103,
    "files": 118
   },
   "raw_snapshots": {
-   "bytes": 2389898211,
-   "files": 55
+   "bytes": 2396506530,
+   "files": 71
   }
  },
  "means": "every file the delinquency layer cannot recreate from git, with its size and sha256; no content, no account, no owner \u2014 verify a restored tree with archive.py verify",
  "root": "the repository root",
- "written": "2026-09-14T23:08:15+00:00"
+ "written": "2026-09-14T23:25:17+00:00"
 }

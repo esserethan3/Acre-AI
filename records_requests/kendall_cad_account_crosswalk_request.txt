@@ -1,0 +1,56 @@
+PUBLIC INFORMATION ACT REQUEST — APPRAISAL ROLL EXPORT (ACCOUNT-TO-PARCEL IDENTIFIERS)
+County: Kendall County, Texas
+Office: Kendall Appraisal District
+Contact page: https://kendallad.org/contact-us/
+Prepared: 2026-09-14
+Prepared by ACRE AI for submission by a person. NOT SENT.
+
+---
+
+To the Public Information Officer, Kendall Appraisal District:
+
+Under the Texas Public Information Act, Chapter 552 of the Government Code, I
+am requesting an electronic copy of the district's current appraisal roll
+export for real-property accounts, or, if it is simpler for your office, only
+the columns of that export that identify each account:
+
+  - the district's Property ID (account number), and
+  - the Geographic ID / parcel number for the same account, and
+  - any other identifier your system keeps for the account (a legacy
+    account number, a map-block-lot key, or the tax office's account key).
+
+I am requesting EXISTING RECORDS in their existing native electronic format —
+the appraisal export your system already produces (for PACS districts, the
+"Appraisal Export" property file; for TrueProdigy districts, the property
+roll export), or any CSV, TXT, XLSX or database extract that carries the
+columns above. I am not asking your office to create a new report or to
+perform analysis. Owner names, mailing addresses and values are not needed
+for this request; if omitting them is simpler, please omit them.
+
+Why the identifiers alone are enough: the Kendall Appraisal District (tax office) publishes its
+delinquent tax file and identifies each account by the district's Property
+ID (for example "32927"), while the statewide parcel layer
+identifies the same land by the Geographic ID (for example "1-0931-0284-0010").
+Without the district's own table saying which is which, the two cannot be
+joined responsibly.
+
+If this export is already published as a bulk download or through a public
+data portal, please simply tell me where that file is; that would fully
+satisfy this request and cost your office nothing further.
+
+If any portion of the request is withheld, please cite the specific exception
+relied on. If responsive records exist only in a format that would require a
+programming or manipulation charge under Section 552.231, please tell me
+before incurring it, and describe what standard export formats are available
+instead. If charges will exceed $40, please provide an itemized estimate
+before proceeding, as provided by Section 552.2615.
+
+Thank you for your assistance.
+
+---
+NOTES FOR THE SENDER
+- kendallad.org publishes the delinquent roll (xlsx) and PDF appraisal reports; no roll export and no
+  Property ID <-> Geographic ID table is offered anywhere on the site, so this asks for the district's existing
+  PACS appraisal export (the property file carries prop_id and geo_id side by side).
+- The delinquent roll's 320 real-property accounts were matched by legal description to 134 ACRE parcels (41.9%),
+  under the 50% floor; the results are held back rather than published on a partial join.

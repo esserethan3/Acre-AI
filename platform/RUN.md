@@ -216,6 +216,9 @@ python3 platform/etl/taxroll_import.py --district hcad --county Harris --fetch  
 python3 platform/bulk/taxroll_bulk.py --county Harris                               # exemptions, the open-space (1-d-1) appraisal, its saving and the rollback estimate on every parcel
 python3 platform/etl/taxroll_sweep.py --all                                        # every county in data/taxroll/sources.yaml: fetch the district's export, read it, stamp, drop the download; ledger cad_local/.taxroll.json
 python3 platform/etl/taxroll_sweep.py --status; python3 platform/etl/taxroll_sweep.py --report   # what each county did; platform/docs/taxroll-sweep.md, county by county
+python3 platform/delinquency/cli.py update --county Williamson                     # the tax collector's delinquent file: fetch, reconcile, parse, match, QA → cad_local/Williamson.delinquency.json
+python3 platform/bulk/delinquency_bulk.py --county Williamson [--dry-run]          # stamp parcel.tax_delinquent / _status / _years / _base_due / _deferred / _suit / _checked from the artifact (last pass in the chain)
+python3 platform/delinquency/cli.py status                                         # the seven statewide counts, kept apart; `coverage` writes platform/docs/TEXAS_TAX_DELINQUENCY_COVERAGE.md
 python3 platform/etl/site_memo.py --county Llano --from-leads industrial --top 10   # one buy memo per lead, contacts/memos/
 python3 platform/etl/calibration_score.py --key contacts/Llano_calibration_key.json --answers answers.csv   # the broker's buckets vs the key
 python3 platform/bulk/intake_chain.py --status      # per-pass counts and the failures

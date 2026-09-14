@@ -51,6 +51,7 @@ def cmd_status(args) -> int:
     healthy = sum(1 for c in led.values() if c.get("latest_attempt_status") == "ok")
     attention = sum(1 for c in led.values() if c.get("latest_attempt_status") == "failed")
     payload = {"milestone": R.milestone(counties),
+               "pipeline": {k: v for k, v in R.pipeline_counts(counties).items() if k != "by_county"},
                "total_counties": len(counties), "status_counts": counts,
                "acre_counties_with_parcels": len(R.acre_counties()),
                "pipelines_healthy": healthy, "pipelines_needing_attention": attention,
@@ -78,6 +79,11 @@ def cmd_status(args) -> int:
           f"   ({m['parcels_machine_readable_pct']:.1%})")
     print(f"  ACRE parcels ingesting:     {m['parcels_ingesting']:,}"
           f"   ({m['parcels_ingesting_pct']:.1%})")
+    pc = R.pipeline_counts(counties)
+    print("\n  SEVEN COUNTS, KEPT APART (a county may sit in several)")
+    for k in R.STAGES:
+        unmeasured = k in pc["measured"] and not pc["measured"][k]
+        print(f"  {k:<26} {'not measured here' if unmeasured else pc['counts'][k]:>4}")
     print(f"\n  pipelines healthy          {healthy:>4}")
     print(f"  pipelines needing attention{attention:>4}")
     print(f"  records requests generated {_request_count():>4}")

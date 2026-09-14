@@ -399,3 +399,162 @@ def as_json(counties: dict) -> str:
     brief named. YAML is the source of truth because that is what the rest of
     this repository's per-county registries use."""
     return json.dumps({"counties": [counties[k] for k in sorted(counties)]}, indent=2)
+
+
+# ---------------------------------------------------------------------------
+# THE SEVEN COUNTS, KEPT APART.
+#
+# "254 researched" was quoted as if it meant 254 ingested; a green test suite
+# was quoted as if it meant statewide data. Each stage below is measured from
+# a DIFFERENT artifact — the registry, the retained bytes, the QA report, the
+# reconciler, the match gate, the index a customer's search reads — and a
+# county may sit in several stages at once (Williamson is in all of the first
+# six) or in the last one as well as the first (a CONFIRMED_AUTOMATED county
+# whose file is older than its max_age_days is both "ingested" and "needing
+# refresh"). The count for a stage is the number of counties for which THAT
+# stage's artifact says yes, and nothing is inferred from an earlier stage.
+STAGES = ("researched", "acquisition_verified", "acquired", "ingested", "reconciled",
+          "linkage_verified", "available_in_acre", "waiting")
+STAGE_MEANS = {
+    "researched": "research_status is not NOT_RESEARCHED: a person here fetched the county's official pages and wrote down what they saw",
+    "acquisition_verified": "a route to the data was seen to work — a bulk file, an API or a per-account portal (CONFIRMED_* in the registry); a portal counts here and nowhere below",
+    "acquired": "bytes are on hand: a fetch succeeded in cad_local/.delinquency.json or a file is retained under cad_local/raw/tax_delinquency/<fips>/",
+    "ingested": "a QA report exists in reports/tax_delinquency/ with parsed records — the parser has run on the real file",
+    "reconciled": "the QA report's reconciliation block says ok: our totals equal a figure the county itself states, to the cent",
+    "linkage_verified": "the QA report is publishable — the match gate passed (reject rate and match rate) and records attached to parcels by a verified identifier",
+    "available_in_acre": "the index a customer's search reads carries the collector's stamps and is at least as new as the county file, which is at least as new as the artifact",
+    "waiting": "awaiting records (RECORDS_REQUEST_REQUIRED), BLOCKED, the last fetch failed, or the source date is older than the county's max_age_days — overlaps with every other stage",
+}
+DELINQUENCY_INDEX_COLUMN = "parcel.tax_delinquency_checked"
+
+
+def _files_under(d: str) -> bool:
+    for _root, _dirs, files in os.walk(d):
+        if files:
+            return True
+    return False
+
+
+def _mtime(path: str) -> float | None:
+    try:
+        return os.path.getmtime(path)
+    except OSError:
+        return None
+
+
+def _stamped_in_index(ix: str) -> tuple[bool, str]:
+    """Does this county's index carry the delinquency pass's column with at
+    least one stamped parcel? Read from the parquet, not the county file: the
+    index is what a search answers from, and it is cheap to ask."""
+    try:
+        import duckdb
+    except ImportError:
+        return False, "duckdb is not installed, so the index cannot be read here"
+    try:
+        con = duckdb.connect()
+        cols = {r[0] for r in con.execute("select name from parquet_schema(?)", [ix]).fetchall()}
+        if DELINQUENCY_INDEX_COLUMN not in cols:
+            return False, "the index was built before the delinquency pass stamped this county"
+        n = con.execute(f'select count(*) from read_parquet(?) where "{DELINQUENCY_INDEX_COLUMN}" is not null', [ix]).fetchone()[0]
+        return (n > 0), (f"{n:,} parcels carry the collector's stamp" if n else "the column is present and every parcel is null")
+    except Exception as e:                                          # noqa: BLE001 — an unreadable index is a measured "no", with the reason
+        return False, f"{type(e).__name__} reading the index"
+
+
+def available_in_acre(county: str, cad_dir: str, index_dir: str) -> tuple[bool, str]:
+    """Can a customer see this county's delinquency results? Three files must
+    exist and be in the right order of age — artifact, then county file, then
+    index — and the index must actually carry the stamp. Any break in that
+    chain is a measured "no" with the step that is behind named, so the
+    remedy is the next command and not a guess."""
+    art = os.path.join(cad_dir, f"{county}.delinquency.json")
+    cf = os.path.join(cad_dir, f"{county}.json")
+    cf = cf if os.path.exists(cf) else cf + ".gz"
+    ix = os.path.join(index_dir, f"{county}.parquet")
+    t_art, t_cf, t_ix = _mtime(art), _mtime(cf), _mtime(ix)
+    if t_art is None:
+        return False, "no delinquency artifact (platform/delinquency/cli.py update)"
+    if t_cf is None:
+        return False, "no county file to stamp"
+    if t_ix is None:
+        return False, "no index for this county"
+    if t_cf < t_art:
+        return False, "county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py)"
+    if t_ix < t_cf:
+        return False, "index predates the county file: a search answers from before the stamp (build_index.py --stale)"
+    return _stamped_in_index(ix)
+
+
+def pipeline_counts(counties: dict, *, cad_dir: str | None = None, reports_dir: str | None = None,
+                    index_dir: str | None = None, ledger: dict | None = None, today: date | None = None) -> dict:
+    """The seven statewide counts and, per county, which stages it has
+    reached, with freshness kept beside status rather than folded into it.
+
+    Two of the stages read licensed, gitignored artifacts (the retained bytes
+    and the index) that a fresh clone does not have. Those come back as zero
+    there, and `measured` says so, so that a zero is never read as "nothing
+    has been acquired"."""
+    cad_dir = cad_dir or os.path.join(ROOT, "cad_local")
+    reports_dir = reports_dir or os.path.join(ROOT, "reports", "tax_delinquency")
+    index_dir = index_dir or INDEX_DIR
+    today = today or date.today()
+    if ledger is None:
+        try:
+            with open(os.path.join(cad_dir, ".delinquency.json"), encoding="utf-8") as fh:
+                ledger = json.load(fh) or {}
+        except (OSError, ValueError):
+            ledger = {}
+    raw_root = os.path.join(cad_dir, "raw", "tax_delinquency")
+    measured = {"acquired": bool(ledger) or os.path.isdir(raw_root),
+                "available_in_acre": os.path.isdir(index_dir)}
+    parcels = parcel_counts()
+    by = {}
+    for name, c in counties.items():
+        st = c.get("research_status", "NOT_RESEARCHED")
+        fips = str(c.get("county_fips") or "")
+        ing = c.get("ingestion") or {}
+        qa = None
+        try:
+            with open(os.path.join(reports_dir, f"{fips}_qa.json"), encoding="utf-8") as fh:
+                qa = json.load(fh)
+        except (OSError, ValueError):
+            qa = None
+        led = ledger.get(name) or {}
+        rec = (qa or {}).get("reconciliation") or {}
+        s = {"researched": st != "NOT_RESEARCHED",
+             "acquisition_verified": st in CONFIRMED,
+             "acquired": bool(led.get("latest_successful_at")) or (bool(fips) and _files_under(os.path.join(raw_root, fips))),
+             "ingested": bool(qa) and (qa.get("parsed_record_count") or 0) > 0,
+             "reconciled": bool(rec) and rec.get("ok") is True,
+             "linkage_verified": bool(qa) and qa.get("publishable") is True and (qa.get("attached") or 0) > 0}
+        s["available_in_acre"], s["available_why"] = available_in_acre(name, cad_dir, index_dir)
+        src = (qa or {}).get("source_date") or ing.get("source_date")
+        age = None
+        if src:
+            try:
+                age = (today - date.fromisoformat(str(src))).days
+            except ValueError:
+                age = None
+        max_age = ing.get("max_age_days")
+        stale = (age > max_age) if (age is not None and max_age) else None
+        failed = led.get("latest_attempt_status") == "failed"
+        why = []
+        if st == "RECORDS_REQUEST_REQUIRED":
+            why.append("awaiting a records request (prepared, unsent)")
+        if st == "BLOCKED":
+            why.append("blocked at the source")
+        if failed:
+            why.append(f"the last fetch failed: {str(led.get('latest_attempt_error') or '')[:80]}")
+        if stale:
+            why.append(f"source is {age} days old against a {max_age}-day limit")
+        s["waiting"] = bool(why)
+        s["waiting_why"] = "; ".join(why)
+        s["freshness"] = {"source_date": src, "days_old": age, "max_age_days": max_age, "stale": stale,
+                          "last_fetch": led.get("latest_successful_at"), "last_attempt": led.get("latest_attempt_status"),
+                          "qa_checked_at": (qa or {}).get("checked_at")}
+        s["parcels"] = parcels.get(name, 0)
+        by[name] = s
+    counts = {k: sum(1 for s in by.values() if s[k]) for k in STAGES}
+    parcel_sums = {k: sum(s["parcels"] for s in by.values() if s[k]) for k in STAGES}
+    return {"counties": len(counties), "counts": counts, "parcels": parcel_sums, "measured": measured,
+            "parcels_measured": bool(sum(parcels.values())), "by_county": by, "means": STAGE_MEANS}

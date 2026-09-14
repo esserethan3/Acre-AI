@@ -4926,7 +4926,13 @@ counties:
       ''637940DEN'', ''M1057-000F32-2005''): only 1,094 of 43,171 values (2.5%) match an ACRE Denton apn.
       A different DCAD crosswalk is needed. The county also publishes an SFTP route whose credentials
       are printed on its own page; those are deliberately NOT stored here — the HTTPS directory at apps.dentoncounty.gov/website/taxfiles/
-      serves the same files without them.'
+      serves the same files without them.
+
+      NEXT ACTION (2026-09-14): a records request to Denton Central Appraisal District for its appraisal-roll
+      export''s Property ID <-> Geographic ID columns is PREPARED and UNSENT at records_requests/denton_cad_account_crosswalk_request.txt
+      (queue NEEDS_MORE_RESEARCH: a person must first confirm in a browser that the TrueProdigy portal''s
+      Reports page offers no roll export). The AR layout is Collin''s, so the day that table exists this
+      county runs unchanged.'
     records_request_required: false
     evidence:
     - url: https://www.dentoncounty.gov/890/Tax-Roll-Data-Current-Delinquent
@@ -4951,7 +4957,13 @@ counties:
       saw: 223,564 receivable rows, every one exactly 224 bytes, MM/DD/YYYY dates at offsets 87/97/107/135/163/194/204/214
         — identical to Collin's verified layout. The AS member ends 'ALL 223564 41256863.00', giving a
         county-computed reconciliation total
-    last_verified: '2026-09-11'
+    - url: https://www.dentoncad.com/
+      checked: '2026-09-14'
+      saw: a 2,966-byte JavaScript shell (TrueProdigy public portal) on every path tried, including /reports
+        and download paths. Its bundle names a Reports page (PropertyTaxTransparency), a per-account 'Export
+        data' and bulk downloads of a logged-in account's notices — no appraisal-roll or data export route.
+        The Reports page itself cannot be rendered here; a browser is needed to confirm.
+    last_verified: '2026-09-14'
     notes: 'Source quality is HIGH and independent of the matching problem: a dedicated weekly delinquent
       roll with full per-year per-unit detail and the county''s own reconciliation totals. Ingestion is
       blocked only on the account-to-parcel crosswalk. The AR layout is already implemented (Collin uses
@@ -9832,12 +9844,17 @@ counties:
       roll as a spreadsheet from its front page
     usage_terms_url: null
     redistribution_notes: null
-    automation_notes: Buildable. Single .xlsx, 890 rows, one row per account with a years_owed range rather
-      than one row per receivable, so a per-taxing-unit breakdown is NOT available from this file and
-      must not be invented from it. The file carries owner name, three mailing address lines, city, state,
-      zip, situs and legal description; all of those stop at DelinquentRecord and none may reach a ParcelDelinquency,
-      an export or a memo. Parcel matching will need a crosswalk from the PACS prop_id to the ACRE parcel
-      id.
+    automation_notes: 'Buildable. Single .xlsx, 890 rows, one row per account with a years_owed range
+      rather than one row per receivable, so a per-taxing-unit breakdown is NOT available from this file
+      and must not be invented from it. The file carries owner name, three mailing address lines, city,
+      state, zip, situs and legal description; all of those stop at DelinquentRecord and none may reach
+      a ParcelDelinquency, an export or a memo. Parcel matching will need a crosswalk from the PACS prop_id
+      to the ACRE parcel id.
+
+      NEXT ACTION (2026-09-14): a records request to Kendall Appraisal District for its PACS appraisal
+      export''s prop_id <-> geo_id columns is PREPARED and UNSENT at records_requests/kendall_cad_account_crosswalk_request.txt
+      (queue READY_TO_SEND). Until it is answered the county stays CONFIRMED_DOWNLOAD with a 41.9% legal
+      crosswalk that the gate rightly refuses.'
     records_request_required: false
     evidence:
     - url: https://kendallad.org/
@@ -9865,7 +9882,15 @@ counties:
         no unique legal in the county file, 6 whose legal is shared by two accounts. situs_display resolved
         none — the file writes street only and ACRE''s situs carries city and zip; not bridged on a prefix
         because that is not one-to-one evidence.'
-    last_verified: '2026-09-11'
+    - url: https://kendallad.org/
+      checked: '2026-09-14'
+      saw: 'every internal page listed: the delinquent roll xlsx, a BPP depreciation schedule, KAD REPORTS
+        as PDF (annual appraisal reports, mass appraisal summaries, certified totals), forms, notices.
+        No appraisal-roll export, no data page (/reports, /downloads, /gis, /data, /exports, /appraisal-roll
+        all 404), no prop_id <-> geo_id table. The dry run of the built legal-description crosswalk matched
+        134 of 320 real-property accounts (41.9%); the QA gate refused to publish under the 50% floor
+        and nothing was forced.'
+    last_verified: '2026-09-14'
     notes: 'Found only because relabel recovered the county''s own link text: the file is called KENDALL-COUNTY-AS-OF-8-31-26.xlsx,
       which says nothing, and the anchor beside it on kendallad.org says ''Delinquent Tax Roll''. The
       sweep had stored that link with the placeholder ''(from page source, not a rendered link)'' and

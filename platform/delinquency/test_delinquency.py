@@ -1457,6 +1457,19 @@ _qa = V.check_run("Test", good, [], {"match_rate": 1.0, "attached": 1, "unmatche
 check(not _qa["publishable"] and any("collapsed" in f["message"] for f in _qa["findings"]),
       "...and one row read against 42,000 read last week still FAILS")
 
+
+import crosswalk as XW
+_tad_d = tempfile.mkdtemp(); _tad_p = os.path.join(_tad_d, "Tarrant.taxroll.json")
+json.dump({"_meta": {"source": "tad.org PropertyData_2025", "source_sha256": "abc", "as_of": "2026-06-06"},
+           "14437-2-1": {"acct": "00000051"}, "14437-5-1": {"acct": ["00000140", "06698913"], "accounts": 2},
+           "14437-9-9": {"acct": "00000051"}, "14437-7-7": {"acct": "n/a"}}, open(_tad_p, "w"))
+_tad, _tst = XW.tad_accounts(_tad_p)
+check(_tad == {"00000000140": "14437-5-1", "00006698913": "14437-5-1"} and _tst["ambiguous_dropped"] == 1 and _tst["district_accounts"] == 2
+      and _tst["sha256"] == "abc",
+      "the district's table: accounts zero-filled to the tax office's 11 digits, a co-tenancy's two accounts both to one parcel, an account "
+      "printed under two parcels names neither, a non-numeric account skipped, and the export's digest carried")
+check(XW.tad_accounts(os.path.join(_tad_d, "nope.json")) == ({}, {"present": False}), "no district export on hand: an empty table that says so, never a guess")
+
 # ------------------------------------------------------------ the seven counts
 section("seven counts, kept apart: no stage is inferred from the one before it")
 import tempfile as _tf

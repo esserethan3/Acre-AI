@@ -84,16 +84,64 @@ def tarrant_keys(rec: str) -> list:
     return out
 
 
+# A SECOND, INDEPENDENT STATEMENT OF THE SAME JOIN. Tarrant Appraisal District's
+# own roll export (PropertyData_<year>_Certified, tad.org data downloads) prints
+# its Account_Num beside the GIS_Link that IS the StratMap parcel id, and the
+# taxroll import keeps both under cad_local/Tarrant.taxroll.json with the
+# export's digest. The tax office's 11-digit Tax Account is the district's
+# account number with leading zeros: equal ignoring them on 98.3% of the
+# 640,112 map-block-lot pairs (00000000051 <-> 00000051). The 1.7% that
+# disagree are exactly why two joins are compared rather than unioned: where
+# both name a parcel they must agree, or the account is dropped as a conflict.
+TARRANT_TAD_ROLL = os.path.join(ROOT, "cad_local", "Tarrant.taxroll.json")
+
+
+def tad_accounts(path: str = TARRANT_TAD_ROLL) -> tuple[dict, dict]:
+    """{11-digit tax account: apn} from the district's export. A district
+    account that the export prints under two parcel keys names neither."""
+    if not os.path.exists(path):
+        return {}, {"present": False}
+    with open(path, encoding="utf-8") as fh:
+        doc = json.load(fh)
+    meta = doc.get("_meta") or {}
+    out, dup = {}, set()
+    for apn, r in doc.items():
+        if apn.startswith("_") or not isinstance(r, dict):
+            continue
+        accts = r.get("acct")
+        for a in (accts if isinstance(accts, list) else [accts]):
+            a = str(a or "").strip()
+            if not a.isdigit():
+                continue
+            key = str(int(a)).zfill(11)
+            if key in out and out[key] != apn:
+                dup.add(key)
+            out[key] = apn
+    for k in dup:
+        out.pop(k, None)
+    return out, {"present": True, "source": meta.get("source"), "sha256": meta.get("source_sha256"),
+                 "as_of": meta.get("as_of"), "district_accounts": len(out), "ambiguous_dropped": len(dup)}
+
+
 def build_tarrant(zip_path: str, apns: set) -> tuple:
-    """{account: apn} for every master record whose key IS an ACRE parcel.
+    """{account: apn} for every REAL master record that the county itself ties
+    to an ACRE parcel — by its map-block-lot, by the appraisal district's own
+    account-to-GIS-link table, or by both agreeing.
 
     A key that does not match is DROPPED, not recorded as a near miss: this map
     is consumed as EXACT evidence, so a row in it is a claim that these two
-    identifiers are the same property.
+    identifiers are the same property. Where the two statements name different
+    parcels the account is dropped and counted: a wrong EXACT join is worse
+    than no join.
     """
     cfg, rl = TARRANT, TARRANT["record_length"]
     out, seen_keys, stats = {}, {}, {"records": 0, "no_map": 0, "no_acre_parcel": 0,
-                                     "matched": 0, "key_collisions": 0, "ambiguous": 0}
+                                     "matched": 0, "key_collisions": 0, "ambiguous": 0,
+                                     "matched_by_both": 0, "matched_by_map_block_lot_only": 0,
+                                     "matched_by_district_account_only": 0, "conflict_district_vs_map_block_lot": 0,
+                                     "district_account_apn_not_in_acre": 0}
+    tad, tad_stats = tad_accounts()
+    stats["district_export"] = tad_stats
     # THE DENOMINATOR THE MATCH RATE IS OWED. Rec.DAT carries no property type;
     # only Master.dat says whether an account is real property (roll code 01)
     # or personal, mineral, VIT or other (02, 03, 04, ...). Measured on the
@@ -126,22 +174,37 @@ def build_tarrant(zip_path: str, apns: set) -> tuple:
             if cands and roll != cfg["real_property_roll"]:
                 stats["map_hits_not_real_property"] = stats.get("map_hits_not_real_property", 0) + 1
                 continue
-            if not cands:
+            acct = rec[slice(*cfg["account"])].strip()
+            # THE GUARD THAT MAKES THE UNION OF SPELLINGS LEGITIMATE. If two
+            # spellings of one record's key name two different parcels, we
+            # cannot tell which property the debt belongs to. Drop that
+            # statement and count it. Zero on the 2026-09-03 snapshot; checked.
+            mbl = None
+            if cands:
+                if len({*cands}) > 1:
+                    stats["ambiguous"] += 1
+                else:
+                    mbl = cands[0]
+            dist = tad.get(acct) if roll == cfg["real_property_roll"] else None
+            if dist is not None and dist not in apns:
+                stats["district_account_apn_not_in_acre"] += 1
+                dist = None
+            if mbl and dist:
+                if mbl != dist:
+                    stats["conflict_district_vs_map_block_lot"] += 1
+                    continue
+                stats["matched_by_both"] += 1
+            elif dist:
+                stats["matched_by_district_account_only"] += 1
+            elif mbl:
+                stats["matched_by_map_block_lot_only"] += 1
+            else:
                 if not tarrant_keys(rec):
                     stats["no_map"] += 1
                 else:
                     stats["no_acre_parcel"] += 1
                 continue
-            # THE GUARD THAT MAKES THE UNION LEGITIMATE. If two spellings of
-            # one record's key name two different parcels, we cannot tell which
-            # property the debt belongs to, and a wrong EXACT join is worse
-            # than no join. Drop it and count it. This is zero on the
-            # 2026-09-03 snapshot; it is checked, not assumed.
-            if len({*cands}) > 1:
-                stats["ambiguous"] += 1
-                continue
-            key = cands[0]
-            acct = rec[slice(*cfg["account"])].strip()
+            key = mbl or dist
             # Several tax accounts can sit on one parcel — a mobile home on a
             # lot, a split interest. That is not a collision to resolve; it is
             # many-to-one and the delinquency layer aggregates by parcel
@@ -403,10 +466,13 @@ def build_kendall(xlsx_path: str, apns: set) -> tuple:
 # county -> (builder, fips, snapshot glob, method, confidence, why that confidence)
 BUILDERS = {
     "Tarrant": (build_tarrant, "48439", "*.zip",
-                "Master.dat map-block-lot (offsets 168/176/181) == StratMap parcel id",
+                "Master.dat map-block-lot (offsets 168/176/181) == StratMap parcel id, and the appraisal "
+                "district's own Account_Num beside its GIS_Link (tad.org PropertyData export); where both "
+                "speak they must agree",
                 "EXACT",
                 "the county's own master record carries the map, block and lot that ARE the "
-                "StratMap parcel id; nothing is inferred from text"),
+                "StratMap parcel id, and the district's own export prints its account beside the "
+                "parcel id; nothing is inferred from text, and a disagreement drops the account"),
     "Bell": (build_bell, "48027", "*Certified-Export*.zip",
              "BellCAD PACS externallegal.tab: a legal description naming exactly one PACS "
              "account and exactly one ACRE parcel joins the two",

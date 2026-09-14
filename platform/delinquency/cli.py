@@ -527,6 +527,10 @@ def _run_streaming(county: str, fips: str, cfg: dict, ing: dict, source: dict, s
                   f"{qa['excluded_not_real_by_master']:,} rows on accounts the master roll does not call real property are "
                   f"excluded for the first time; the last run counted them, so its balance ({Decimal(prev['sum_total_due']):,.2f}) "
                   f"is not comparable to today's ({counters['sum_total']:,.2f}) — compared again next run"})
+    elif prev and prev.get("sum_total_due") not in (None, "0") and "total_due" not in (ing.get("fields") or {}):
+        f.append({"severity": "WARN", "message":
+                  f"this config maps no total_due ({(ing.get('unmapped_because') or {}).get('total_due') or 'unmapped'}); the previous run's "
+                  f"total ({Decimal(prev['sum_total_due']):,.2f}) was read under an earlier mapping and is not compared — the base is"})
     elif prev and prev.get("sum_total_due") not in (None, "0"):
         try:
             pt, ct = Decimal(prev["sum_total_due"]), counters["sum_total"]

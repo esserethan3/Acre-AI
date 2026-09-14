@@ -142,9 +142,11 @@ def fetch(url: str, county_fips: str, *, filename: str | None = None, expect: st
     name = filename or (url.rsplit("/", 1)[-1].split("?")[0] or "download") or "download"
     # Immutability means never OVERWRITING a snapshot, not writing the same
     # bytes twice. Three re-runs of Dallas on one day wrote 830 MB of identical
-    # zip. If a snapshot in today's directory already has this checksum, that
-    # IS this snapshot.
-    existing = _same_bytes(d, rec["sha256"], len(blob))
+    # zip, and three DAYS of it wrote the same 276 MB under three dates. If a
+    # snapshot under any date already has this checksum, that IS this
+    # snapshot: the county has not republished, and the ledger records today's
+    # fetch against the file it already holds.
+    existing = _same_bytes(d, rec["sha256"], len(blob)) or _same_bytes_any_day(os.path.dirname(d), rec["sha256"], len(blob))
     if existing:
         rec["path"], rec["ok"], rec["reused"] = existing, True, True
         return rec
@@ -153,6 +155,17 @@ def fetch(url: str, county_fips: str, *, filename: str | None = None, expect: st
         fh.write(blob)
     rec["path"], rec["ok"] = path, True
     return rec
+
+
+def _same_bytes_any_day(county_dir: str, sha: str, size: int) -> str | None:
+    """The same file under an earlier dated directory of this county."""
+    if not os.path.isdir(county_dir):
+        return None
+    for day in sorted(os.listdir(county_dir), reverse=True):
+        p = _same_bytes(os.path.join(county_dir, day), sha, size)
+        if p:
+            return p
+    return None
 
 
 def _same_bytes(directory: str, sha: str, size: int) -> str | None:

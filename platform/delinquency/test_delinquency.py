@@ -1470,6 +1470,21 @@ check(_tad == {"00000000140": "14437-5-1", "00006698913": "14437-5-1"} and _tst[
       "printed under two parcels names neither, a non-numeric account skipped, and the export's digest carried")
 check(XW.tad_accounts(os.path.join(_tad_d, "nope.json")) == ({}, {"present": False}), "no district export on hand: an empty table that says so, never a guess")
 
+
+# a total the config no longer maps is not a collapsed balance
+_qa_nt = V.check_run("Test", [mk(source_account_number="R1", tax_year=2022, taxing_unit_name="COUNTY", base_tax_due=Decimal("100"),
+                                total_due=None, delinquent_status=S.STATUS_DELINQUENT, match_confidence=S.MATCH_EXACT)], [],
+                     {"match_rate": 1.0, "attached": 1, "unmatched": 0, "ambiguous": 0}, previous={"parsed_record_count": 1, "sum_total_due": "35882930.27"})
+check(_qa_nt["publishable"] and any("not compared" in f["message"] and f["severity"] == "WARN" for f in _qa_nt["findings"]),
+      "a run whose config maps no total is NOT failed against a previous run's total read under an earlier mapping — it is named and the base is compared")
+# identical bytes under an earlier date are the same snapshot
+_rd = tempfile.mkdtemp(); _cty = os.path.join(_rd, "48001"); os.makedirs(os.path.join(_cty, "2026-09-10"))
+open(os.path.join(_cty, "2026-09-10", "roll.zip"), "wb").write(b"same bytes")
+import hashlib as _hl
+_hit = C._same_bytes_any_day(_cty, _hl.sha256(b"same bytes").hexdigest(), len(b"same bytes"))
+check(_hit and _hit.endswith(os.path.join("2026-09-10", "roll.zip")) and C._same_bytes_any_day(_cty, "00" * 32, 10) is None,
+      "a fetch whose bytes already sit under an earlier date reuses that file; different bytes do not")
+
 # ------------------------------------------------------------ the seven counts
 section("seven counts, kept apart: no stage is inferred from the one before it")
 import tempfile as _tf

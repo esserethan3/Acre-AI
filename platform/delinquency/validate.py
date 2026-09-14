@@ -151,7 +151,10 @@ def check_run(county: str, records: list, rejects: list, match_report: dict, *,
         elif pn and n_read > pn * 5:
             warn(f"record count grew from {pn:,} to {n:,} — check the file is not a multi-year cumulative where a single year was expected")
         pt = previous.get("sum_total_due")
-        if pt not in (None, "0"):
+        if pt not in (None, "0") and records and all(r.total_due is None for r in records):
+            warn(f"no record carries a total_due under this config; the previous run's total ({Decimal(pt):,.2f}) was read under "
+                 f"an earlier mapping and is not compared — the base is")
+        elif pt not in (None, "0"):
             try:
                 prev_total, cur_total = Decimal(pt), Decimal(qa["sum_total_due"])
                 if prev_total > 0 and (cur_total > prev_total * Decimal(BALANCE_JUMP) or cur_total * Decimal(BALANCE_JUMP) < prev_total):

@@ -188,7 +188,12 @@ def true_automation_fixed_export(path: str, cfg: dict, rc: dict) -> dict:
             body = line[7:]
             for i in range(0, len(body) - 49, 50):
                 ent = body[i:i + 5].strip()
-                if not ent or ent == str((rt or {}).get("data", "")):
+                # The layout puts the record-type byte at position 768; the
+                # file writes it straight after the last entity block instead,
+                # as a lone "3" with no figures behind it. An entity block has
+                # figures. A block without them is the end of the list, whatever
+                # its first character says.
+                if not ent or not body[i + 5:i + 50].strip():
                     break
                 control[(ent,)] = [_num(body[i + 5:i + 20]), _num(body[i + 20:i + 35])]
             continue
@@ -199,11 +204,23 @@ def true_automation_fixed_export(path: str, cfg: dict, rc: dict) -> dict:
         # Looking for the '4' where the '2' lives finds nothing and skips the
         # count check silently.
         cat = int(rt.get("count_at", 20)) if rt else 20
-        if rt and len(line) > cat and line[cat] == "4":
+        # A COUNT LINE IS KNOWN BY ITS SHAPE, NOT BY ONE BYTE. Index 20 of a
+        # DATA row sits inside Property ID, so testing that byte first read
+        # every account whose sixth character is a "4" — 10,447 of
+        # Williamson's 105,532 rows — as a count line and dropped it from the
+        # sums, which then fell short of the county's totals on 81 of 130
+        # entities. The count line is "<detail type>(10) <count>(10) 4" with
+        # digits and nothing else in its first twenty characters; a data row
+        # has an entity code there.
+        head = line[:cat]
+        is_count = (rt is not None and len(line) > cat and line[cat] == "4"
+                    and head[:10].strip().isdigit() and head[10:].strip().isdigit()
+                    and not line[cat + 1:].strip())
+        if is_count:
             # "<record type of detail>(10) <count>(10) 4" — the count of rows
             # of that detail type.
-            if line[:10].strip() == str(rt.get("data", "2")):
-                stated_count = int(_num(line[10:20]))
+            if head[:10].strip() == str(rt.get("data", "2")):
+                stated_count = int(_num(head[10:]))
             continue
         if width and len(line) != width:
             continue

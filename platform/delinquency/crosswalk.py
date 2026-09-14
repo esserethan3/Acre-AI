@@ -300,6 +300,71 @@ def build_bell(zip_path: str, apns: set) -> tuple:
     return build_pacs_legal(zip_path, apns, county="Bell")
 
 
+# Kendall's delinquent roll is a PACS "condensed" workbook of the same shape as
+# Bell's, and it carries no geo id either. The difference is where the legal
+# text comes from: Bell needed the district's separate externallegal.tab, while
+# Kendall's own delinquent file writes legal_desc on every row. So the SAME
+# rule — a legal description naming exactly one account and exactly one ACRE
+# parcel — is applied to the delinquent file itself, and the crosswalk is HIGH
+# for the same reason Bell's is: level-3 evidence, not a county stating a join.
+#
+# Only real-property rows (prop_type_cd R) are bridged. A mobile home's legal
+# text names the tract it stands on; joining it would hand the home's debt to
+# the land, which is the false match this layer exists to refuse.
+def build_legal_from_workbook(xlsx_path: str, apns: set, *, county: str, id_col: str = "prop_id",
+                              legal_col: str = "legal_desc", type_col: str = "prop_type_cd",
+                              real_types=("R",)) -> tuple:
+    """{account: ACRE apn} through the delinquent file's own legal description."""
+    sys.path.insert(0, os.path.join(ROOT, "platform", "etl"))
+    sys.path.insert(0, os.path.join(ROOT, "platform", "bulk"))
+    import openpyxl
+    import taxroll_import as TI
+
+    legals = TI.county_legals(county)
+    stats = {"county_legals_unique": len(legals), "export_accounts": 0, "not_real_property": 0,
+             "legal_shared_by_two_accounts": 0, "legal_not_in_county_file": 0, "matched": 0}
+    if not legals:
+        return {}, dict(stats, note=f"no cad_local/{county}.json to read legal descriptions from")
+    wb = openpyxl.load_workbook(xlsx_path, read_only=True)
+    ws = wb[wb.sheetnames[0]]
+    rows = ws.iter_rows(values_only=True)
+    hdr = [str(h or "").strip() for h in next(rows)]
+    ix = {h: i for i, h in enumerate(hdr)}
+    for need in (id_col, legal_col, type_col):
+        if need not in ix:
+            return {}, dict(stats, note=f"column {need!r} not in the workbook header {hdr}")
+    texts: dict = {}
+    for r in rows:
+        pid = str(r[ix[id_col]] or "").strip()
+        if not pid:
+            continue
+        if str(r[ix[type_col]] or "").strip().upper() not in {t.upper() for t in real_types}:
+            stats["not_real_property"] += 1
+            continue
+        stats["export_accounts"] += 1
+        texts[pid] = TI.norm_legal(r[ix[legal_col]])
+    shared: dict = {}
+    for t in texts.values():
+        shared[t] = shared.get(t, 0) + 1
+    out = {}
+    for pid, t in texts.items():
+        if not t or shared[t] > 1:
+            stats["legal_shared_by_two_accounts"] += 1
+            continue
+        apn = legals.get(t)
+        if not apn or apn not in apns:
+            stats["legal_not_in_county_file"] += 1
+            continue
+        out[pid] = apn
+    stats["matched"] = len(out)
+    stats["distinct_parcels"] = len(set(out.values()))
+    return out, stats
+
+
+def build_kendall(xlsx_path: str, apns: set) -> tuple:
+    return build_legal_from_workbook(xlsx_path, apns, county="Kendall")
+
+
 # county -> (builder, fips, snapshot glob, method, confidence, why that confidence)
 BUILDERS = {
     "Tarrant": (build_tarrant, "48439", "*.zip",
@@ -315,6 +380,13 @@ BUILDERS = {
              "one side and exactly one ACRE parcel on the other. That is match level 3 evidence, "
              "and level 3 is HIGH. Neither file states that prop_id and this apn are the same "
              "property."),
+    "Kendall": (build_kendall, "48259", "*.xlsx",
+                "Kendall CAD delinquent roll: a legal description naming exactly one PACS account "
+                "in the file and exactly one ACRE parcel joins the two",
+                "HIGH",
+                "the join runs through the delinquent file's own legal description, one account "
+                "on one side and one ACRE parcel on the other — level-3 evidence, so HIGH, not "
+                "EXACT; the county states no geo id for these accounts anywhere"),
     "Ector": (build_ector, "48135", "*CERTIFIED_RE_APPRAISAL_ROLL*.ZIP",
               "Ector CAD certified roll: ACCOUNT_NUMBER (separators removed) == the "
               "collector's ACCOUNT, and GIS_IDENTIFICATION_NUM == the StratMap parcel id",

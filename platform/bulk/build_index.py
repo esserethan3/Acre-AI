@@ -79,7 +79,7 @@ NUMERIC_SUFFIX = re.compile(r"_(" + RADIUS + r"|m|pct|fraction|mw|kv|acres|ft|mi
 # the reason "_year" is NOT in the suffix rule above: TEA's accountability year
 # is "2024-25", so the obvious generalisation would have emptied the column
 # rather than typed it. The two real year fields are named below instead.
-STRING_NAMES = {"parcel.tract_geoid", "parcel.fiber_block", "parcel.sewer_ccn_no",
+STRING_NAMES = {"parcel.tract_geoid", "parcel.fiber_block", "parcel.sewer_ccn_no", "parcel.tax_delinquent_years",   # "2018–2024" is a range, not a count
                 "parcel.water_ccn_no", "parcel.school_district_no", "parcel.water_right_id",
                 "parcel.district_id", "parcel.school_year",
                 # The two key columns. An appraisal account number is numeric in

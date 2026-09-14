@@ -5800,7 +5800,7 @@ check("withheld_confirmed" in _ai_src and "inconclusive" in _ai_src and "no_cont
 
 # 17. the tax collector's file on the parcel: what may be stamped and what may not
 print("delinquency on the parcel")
-_sl17 = _mod("sitelines")          # by name: the taxroll block above rebinds _sl to a dict of layout slices
+_sl17 = sys.modules["sitelines"]   # by name: the taxroll block above rebinds _sl to a dict of layout slices
 import delinquency_bulk as _dq
 _dq_asof = "Somewhere County Tax Assessor-Collector, delinquent tax file, file of 2026-09-08"
 _dq_d = _dq.stamps_for({"status": "DELINQUENT", "tax_delinquent": True, "oldest_delinquent_year": 2019,
@@ -5859,6 +5859,10 @@ _dq_only = _sl17.tax_line({"parcel.tax_delinquency_status": "DELINQUENT", "parce
                            "parcel.tax_delinquent_years": "2025", "parcel.tax_delinquency_asof": _dq_asof})
 check(_dq_only is not None and _dq_only.startswith("delinquent property taxes") and _sl17.tax_line({}) is None,
       "a delinquent parcel in a county with no rate table and no roll still gets a tax line — the collector's clause alone; a parcel with nothing gets none")
+_bi17 = _mod("build_index")
+check(_bi17.kind("parcel.tax_delinquent_years") == "string" and _bi17.kind("parcel.tax_delinquent_year_count") == "double"
+      and _bi17.kind("parcel.tax_delinquent") == "bool" and _bi17.kind("parcel.tax_delinquent_base_due") == "double",
+      "the index keeps the year RANGE as text — the _years suffix rule was nulling '2024–2025' — and types the count, flag and amount")
 
 print("parcel geometry")
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "portal")))

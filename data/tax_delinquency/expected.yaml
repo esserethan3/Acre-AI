@@ -150,9 +150,9 @@ counties:
       parsed_records: 8307
       rejected: 0
       excluded_not_real_property: 10560
-      attached: 7030
-      match_rate: 0.8463
-      parcels: 7030
+      attached: 6886
+      match_rate: 0.8289
+      parcels: 6886
       delinquent_records: 8307
       deferred_records: 0
       paid_records: 0

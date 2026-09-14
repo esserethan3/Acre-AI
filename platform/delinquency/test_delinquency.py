@@ -1887,6 +1887,21 @@ check(_bf2["counties"]["Anderson"]["publishable"] and json.load(open(_wart))["_m
       "five corroborated matches establish the verbatim basis and the QA says that is all it rests on")
 C2.RAW, C2.LEDGER = _RAW_WAS, _LEDGER_WAS
 
+# ------------------------------------------- the golden fixture folds the file it pinned
+section("a golden fixture folds the snapshot it was measured on while that file is retained")
+import regress as RG                       # noqa: E402
+_rg_raw = os.path.join(_TMP, "rg_raw"); _RG0 = RG.RAW; RG.RAW = _rg_raw
+try:
+    for d, f in (("2026-09-11", "trwfile.752039.zip"), ("2026-09-14", "trwfile.752447.zip")):
+        os.makedirs(os.path.join(_rg_raw, "48113", d), exist_ok=True)
+        open(os.path.join(_rg_raw, "48113", d, f), "w").write("x")
+    check(RG.pinned_snapshot("Dallas", "48113", {"snapshot": "trwfile.752039.zip"}).endswith("2026-09-11/trwfile.752039.zip"),
+          "the pinned file is found under its dated directory even when a newer file exists")
+    check(RG.pinned_snapshot("Dallas", "48113", {"snapshot": "trwfile.700000.zip"}) is None, "a pinned file no longer on hand yields None, so the latest stands in and is named")
+    check(RG.pinned_snapshot("Dallas", "48113", {}) is None, "a fixture that pins no file names none")
+finally:
+    RG.RAW = _RG0
+
 # ------------------------------------------ an identical artifact is not rewritten
 section("a replay of the same evidence leaves the artifact, and its mtime, alone")
 import aggregate as AG                     # noqa: E402

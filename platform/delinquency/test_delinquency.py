@@ -1415,5 +1415,96 @@ for _name, _c in sorted(_reg.items()):
               f"{_name}'s latest-link pattern captures a full date")
 
 
+
+
+_xd = tempfile.mkdtemp()
+_xp = RQ.generate_crosswalk("Kendall", "48259", district="Kendall Appraisal District", collector="Kendall County Tax Office",
+                            sample_account="12345", sample_parcel="1-0931-0284-0010", directory=_xd)
+_xt = open(_xp, encoding="utf-8").read()
+check(_xp.endswith("kendall_cad_account_crosswalk_request.txt") and "NOT SENT" in _xt and "Property ID" in _xt
+      and "Geographic ID" in _xt and "1-0931-0284-0010" in _xt and "EXISTING RECORDS" in _xt and "Owner names" in _xt,
+      "a crosswalk request asks the DISTRICT for its existing roll export's two identifiers, is marked NOT SENT, and asks for no owner data")
+
+# ------------------------------------------------------------ the seven counts
+section("seven counts, kept apart: no stage is inferred from the one before it")
+import tempfile as _tf
+_td = _tf.mkdtemp()
+_cad, _rep, _ix = (os.path.join(_td, d) for d in ("cad_local", "reports", "index"))
+for _d in (_cad, _rep):
+    os.makedirs(_d)
+_reg = R.seed()
+def _conf(name, status, **ing):
+    _reg[name] = dict(_reg[name], research_status=status, evidence=[{"url": "http://x", "saw": "a delinquent roll"}],
+                      last_verified="2026-09-01", ingestion=ing or None)
+_conf("Anderson", "CONFIRMED_AUTOMATED", max_age_days=60)          # bytes, QA, reconciled, published, in the index
+_conf("Andrews", "CONFIRMED_DOWNLOAD")                              # bytes on hand, never parsed
+_conf("Angelina", "CONFIRMED_PORTAL")                               # a route, nothing acquired
+_conf("Archer", "CONFIRMED_AUTOMATED", max_age_days=30)            # ingested and STALE
+_reg["Armstrong"] = dict(_reg["Armstrong"], research_status="RECORDS_REQUEST_REQUIRED", records_request_required=True,
+                         evidence=[{"url": "http://x", "saw": "nothing electronic"}], last_verified="2026-09-01")
+_fips = {n: _reg[n]["county_fips"] for n in ("Anderson", "Andrews", "Archer")}
+_led = {"Anderson": {"latest_successful_at": "2026-09-10T00:00:00+00:00", "latest_attempt_status": "ok"},
+        "Archer": {"latest_successful_at": "2026-07-01T00:00:00+00:00", "latest_attempt_status": "failed", "latest_attempt_error": "HTTP 503"}}
+os.makedirs(os.path.join(_cad, "raw", "tax_delinquency", _fips["Andrews"], "2026-09-01"))
+open(os.path.join(_cad, "raw", "tax_delinquency", _fips["Andrews"], "2026-09-01", "roll.zip"), "w").write("x")
+json.dump({"parsed_record_count": 10, "attached": 8, "publishable": True, "source_date": "2026-09-08", "checked_at": "2026-09-14",
+           "reconciliation": {"ok": True, "kind": "t"}}, open(os.path.join(_rep, f"{_fips['Anderson']}_qa.json"), "w"))
+json.dump({"parsed_record_count": 10, "attached": 8, "publishable": True, "source_date": "2026-07-01", "checked_at": "2026-09-14",
+           "reconciliation": None}, open(os.path.join(_rep, f"{_fips['Archer']}_qa.json"), "w"))
+from datetime import date as _pcdate
+_today = _pcdate(2026, 9, 14)
+pc = R.pipeline_counts(_reg, cad_dir=_cad, reports_dir=_rep, index_dir=_ix, ledger=_led, today=_today)
+c = pc["counts"]
+check(c["researched"] == 5 and c["acquisition_verified"] == 4 and c["acquired"] == 3 and c["ingested"] == 2
+      and c["reconciled"] == 1 and c["linkage_verified"] == 2 and c["available_in_acre"] == 0 and c["waiting"] == 2,
+      f"5 researched, 4 with a verified route, 3 with bytes, 2 ingested, 1 reconciled, 2 linked, 0 in ACRE, 2 waiting — {c}")
+check(pc["measured"]["available_in_acre"] is False and pc["measured"]["acquired"] is True,
+      "with no index on disk the ACRE count is reported as NOT MEASURED, never as zero counties")
+b = pc["by_county"]
+check(b["Angelina"]["acquisition_verified"] and not b["Angelina"]["acquired"],
+      "a per-account portal is a verified route and NOT acquired data")
+check(b["Andrews"]["acquired"] and not b["Andrews"]["ingested"],
+      "retained bytes under raw/<fips>/ count as acquired without a ledger entry, and are not ingested until a QA report exists")
+check(b["Archer"]["ingested"] and b["Archer"]["linkage_verified"] and not b["Archer"]["reconciled"]
+      and b["Archer"]["waiting"] and "75 days old against a 30-day limit" in b["Archer"]["waiting_why"]
+      and "last fetch failed" in b["Archer"]["waiting_why"],
+      "a county can be ingested, linked, unreconciled AND waiting at once: staleness and a failed fetch are named, not folded into status")
+check(b["Archer"]["freshness"] == {"source_date": "2026-07-01", "days_old": 75, "max_age_days": 30, "stale": True,
+                                    "last_fetch": "2026-07-01T00:00:00+00:00", "last_attempt": "failed", "qa_checked_at": "2026-09-14"},
+      "freshness travels beside status with the source date, its age, the limit and the last fetch")
+check(b["Armstrong"]["waiting"] and "records request" in b["Armstrong"]["waiting_why"] and not b["Armstrong"]["acquisition_verified"],
+      "RECORDS_REQUEST_REQUIRED is waiting and has no verified acquisition route")
+check(b["Anderson"]["freshness"]["stale"] is False and not b["Anderson"]["waiting"], "a 6-day-old file under a 60-day limit is fresh and not waiting")
+# the chain to the customer: artifact -> county file -> index, in that order of age, and the stamp actually in the index
+_art = os.path.join(_cad, "Anderson.delinquency.json"); _cf = os.path.join(_cad, "Anderson.json"); _ixf = os.path.join(_ix, "Anderson.parquet")
+json.dump({"_meta": {"county_fips": _fips["Anderson"]}, "parcels": {}}, open(_art, "w"))
+ok, why = R.available_in_acre("Anderson", _cad, _ix)
+check(not ok and "no county file" in why, "no county file: not available, and the reason says which link is missing")
+open(_cf, "w").write("{}"); os.utime(_cf, (1_000, 1_000)); os.utime(_art, (2_000, 2_000))
+ok, why = R.available_in_acre("Anderson", _cad, _ix)
+check(not ok and "no index" in why, "no index: not available")
+os.makedirs(_ix)
+import duckdb as _dk
+_dk.connect().execute(f"copy (select 'A1' as apn, cast(null as varchar) as \"{R.DELINQUENCY_INDEX_COLUMN}\") to '{_ixf}' (format parquet)")
+os.utime(_ixf, (3_000, 3_000))
+ok, why = R.available_in_acre("Anderson", _cad, _ix)
+check(not ok and "predates the artifact" in why and "delinquency_bulk" in why,
+      "county file older than the artifact: the pass has not run, and the remedy is named")
+os.utime(_cf, (2_500, 2_500)); os.utime(_ixf, (2_400, 2_400))
+ok, why = R.available_in_acre("Anderson", _cad, _ix)
+check(not ok and "index predates the county file" in why and "--stale" in why,
+      "index older than the county file: a search answers from before the stamp, and the remedy is named")
+os.utime(_ixf, (3_000, 3_000))
+ok, why = R.available_in_acre("Anderson", _cad, _ix)
+check(not ok and "every parcel is null" in why, "ages in order but no parcel stamped in the index: still not available")
+_dk.connect().execute(f"copy (select 'A1' as apn, 'Anderson County Tax Office, file of 2026-09-08' as \"{R.DELINQUENCY_INDEX_COLUMN}\") to '{_ixf}' (format parquet)")
+os.utime(_ixf, (3_000, 3_000))
+ok, why = R.available_in_acre("Anderson", _cad, _ix)
+check(ok and "1 parcels carry" in why, "artifact, then county file, then index, and the stamp in the index: available in ACRE")
+pc = R.pipeline_counts(_reg, cad_dir=_cad, reports_dir=_rep, index_dir=_ix, ledger=_led, today=_today)
+check(pc["counts"]["available_in_acre"] == 1 and pc["measured"]["available_in_acre"] is True,
+      "...and the statewide count is now 1, measured")
+check(set(R.STAGES) == set(R.STAGE_MEANS) and all(R.STAGE_MEANS[k] for k in R.STAGES), "every stage says what it means")
+
 print(f"\n{FAILED} FAILED" if FAILED else "\nall tax-delinquency tests passed")
 raise SystemExit(1 if FAILED else 0)

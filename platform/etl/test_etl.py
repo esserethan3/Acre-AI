@@ -5795,6 +5795,63 @@ check("withheld_confirmed" in _ai_src and "inconclusive" in _ai_src and "no_cont
       "one that dropped only a field the district publishes inconsistently is reported as inconclusive, "
       "not as a pass — an unverifiable claim is not a passing one")
 
+# 17. the tax collector's file on the parcel: what may be stamped and what may not
+print("delinquency on the parcel")
+import delinquency_bulk as _dq
+_dq_asof = "Somewhere County Tax Assessor-Collector, delinquent tax file, file of 2026-09-08"
+_dq_d = _dq.stamps_for({"status": "DELINQUENT", "tax_delinquent": True, "oldest_delinquent_year": 2019,
+                        "newest_delinquent_year": 2025, "delinquent_year_count": 7, "total_base_tax_due": "1234.56",
+                        "total_amount_due": None, "has_tax_suit": False, "tax_suit_evidence": "UNKNOWN",
+                        "match_confidence": "EXACT"}, _dq_asof)
+check(_dq_d["parcel.tax_delinquent"] is True and _dq_d["parcel.tax_delinquent_years"] == "2019–2025"
+      and _dq_d["parcel.tax_delinquent_base_due"] == 1234.56 and "parcel.tax_delinquent_total_due" not in _dq_d
+      and "parcel.tax_suit" not in _dq_d,
+      "a delinquent parcel carries the collector's base figure; a total the collector does not publish is absent, not $0")
+_dq_f = _dq.stamps_for({"status": "DEFERRED", "tax_delinquent": False, "has_deferred_tax": True,
+                        "oldest_delinquent_year": 2021, "newest_delinquent_year": 2021, "delinquent_year_count": 1}, _dq_asof)
+check(_dq_f["parcel.tax_deferred"] is True and "parcel.tax_delinquent" not in _dq_f
+      and _dq_f["parcel.tax_delinquent_years"] == "2021",
+      "a deferred-only parcel is DEFERRED and never carries tax_delinquent=False — the field is only ever True")
+check(_dq.stamps_for({"status": "UNKNOWN", "tax_delinquent": False}, _dq_asof) == {}
+      and _dq.stamps_for({"status": "PAID"}, _dq_asof) == {}
+      and _dq.stamps_for({"status": "NO_DELINQUENCY_FOUND"}, _dq_asof) == {},
+      "UNKNOWN, PAID and NO_DELINQUENCY_FOUND stamp nothing: absence is never a measurement")
+_dq_dir = os.path.join(_tmp, "dqcad"); os.makedirs(_dq_dir, exist_ok=True)
+_cadio.write(os.path.join(_dq_dir, "Somewhere.json"), {"A1": {"parcel.county": "Somewhere"}, "B2": {"parcel.county": "Somewhere"},
+                                                        "C3": {"parcel.county": "Somewhere"}})
+json.dump({"_meta": {"county": "Somewhere", "source_date": "2026-09-08"},
+           "parcels": {"A1": {"status": "DELINQUENT", "tax_delinquent": True, "oldest_delinquent_year": 2024,
+                              "newest_delinquent_year": 2025, "delinquent_year_count": 2, "total_base_tax_due": "10.00",
+                              "match_confidence": "EXACT"},
+                       "Z9": {"status": "DELINQUENT", "tax_delinquent": True, "total_base_tax_due": "5.00"}}},
+          open(os.path.join(_dq_dir, "Somewhere.delinquency.json"), "w"))
+_dq_s = _dq.run("Somewhere", cad_dir=_dq_dir)
+_dq_after, _ = _cadio.read_lite(os.path.join(_dq_dir, "Somewhere.json"), tuple(_dq.FIELDS))
+check(_dq_s["delinquent"] == 1 and _dq_s["checked_not_named"] == 2 and _dq_s["named_but_not_in_county_file"] == 1
+      and _dq_after["A1"]["parcel.tax_delinquent"] is True and _dq_after["A1"]["parcel.tax_delinquency_checked"]
+      and "parcel.tax_delinquent" not in _dq_after["B2"] and _dq_after["B2"]["parcel.tax_delinquency_checked"]
+      and "parcel.tax_delinquency_status" not in _dq_after["C3"],
+      "the named parcel is stamped in full, the unnamed ones only as checked, and an account the county file lacks is counted")
+_dq.checkable = lambda county: {"A1", "B2"}          # a crosswalk that never reached C3
+_dq_s2 = _dq.run("Somewhere", cad_dir=_dq_dir)
+_dq_after2, _ = _cadio.read_lite(os.path.join(_dq_dir, "Somewhere.json"), tuple(_dq.FIELDS))
+check(_dq_s2["checked_not_named"] == 1 and _dq_s2["not_reachable_by_the_source"] == 1
+      and "parcel.tax_delinquency_checked" not in _dq_after2["C3"] and _dq_after2["B2"]["parcel.tax_delinquency_checked"],
+      "where a crosswalk was the bridge, only the parcels it reaches are stamped as checked — the rest were never looked up")
+_dq_line = _sl.delinquency_clause({"parcel.tax_delinquency_status": "DELINQUENT", "parcel.tax_delinquent_year_count": 7,
+                                   "parcel.tax_delinquent_years": "2019–2025", "parcel.tax_delinquent_base_due": 1234.56,
+                                   "parcel.tax_delinquency_asof": _dq_asof})
+check("delinquent property taxes" in _dq_line and "7 tax years (2019–2025)" in _dq_line and "$1,235 base tax due" in _dq_line
+      and "not stated in the file" in _dq_line and _dq_asof in _dq_line,
+      "the tax line names the years, the base figure, that fees are not stated, and whose file said so")
+_dq_none = _sl.delinquency_clause({"parcel.tax_delinquency_checked": _dq_asof})
+check("no delinquent record on " + _dq_asof in _dq_none and "not a statement that taxes are current" in _dq_none
+      and _sl.delinquency_clause({}) is None,
+      "an unnamed parcel says which file did not name it and that this is not 'taxes are current'; an unchecked parcel says nothing")
+check("no delinquent record" in _sl.tax_line({"parcel.county": "Nowhere", "parcel.exemptions": "", "parcel.special_appraisal": "none",
+                                               "parcel.tax_delinquency_checked": _dq_asof}),
+      "the delinquency clause rides on the tax line beside the exemption clause")
+
 print("parcel geometry")
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "portal")))
 import geometry as _geo

@@ -370,7 +370,53 @@ def tax_line(r: dict) -> str | None:
     tail = f" — {t['not_counted']} not counted"
     if t["missing"]:
         tail += f"; {', '.join(t['missing'])} rate not matched"
-    return " · ".join(bits) + tail + (f" · {roll}" if roll else "")
+    dq = delinquency_clause(r)
+    return " · ".join(bits) + tail + (f" · {roll}" if roll else "") + (f" · {dq}" if dq else "")
+
+
+DELINQUENCY_WORDS = {"DELINQUENT": "delinquent property taxes on the collector's file",
+                     "DELINQUENT_TAX_SUIT": "delinquent property taxes — a tax suit is on the account",
+                     "DELINQUENT_FORECLOSURE": "delinquent property taxes — in tax foreclosure",
+                     "DELINQUENT_TAX_SALE": "delinquent property taxes — the collector's file shows a tax sale",
+                     "DEFERRED": "property taxes under a deferral (Tax Code 33.06/33.065: collection is suspended and interest accrues)"}
+
+
+def delinquency_clause(r: dict) -> str | None:
+    """delinquency_bulk's stamps: what the tax collector's own file says is
+    owed and unpaid on this parcel, or that the file did not name it.
+
+    THE SECOND SENTENCE IS THE CAREFUL ONE. A delinquent file lists accounts
+    that owe; a parcel absent from it may be paid, or billed by a collector the
+    file does not cover, and the file cannot tell those apart. So absence is
+    reported as absence from a named file on a named date — never as "taxes
+    are current" — and only on parcels the file could have named at all: a
+    parcel the crosswalk never reached carries no checked stamp and gets no
+    sentence here."""
+    status = r.get("parcel.tax_delinquency_status")
+    asof = r.get("parcel.tax_delinquency_asof") or r.get("parcel.tax_delinquency_checked")
+    if status:
+        bits = [DELINQUENCY_WORDS.get(str(status), str(status).lower().replace("_", " "))]
+        n, yrs = _num(r.get("parcel.tax_delinquent_year_count")), r.get("parcel.tax_delinquent_years")
+        if n:
+            bits.append(f"{int(n)} tax year{'s' if n != 1 else ''}" + (f" ({yrs})" if yrs else ""))
+        base, total = _num(r.get("parcel.tax_delinquent_base_due")), _num(r.get("parcel.tax_delinquent_total_due"))
+        if base is not None:
+            money = f"${base:,.0f} base tax due"
+            money += (f", ${total:,.0f} with penalty, interest and fees" if total is not None
+                      else " — penalty, interest and fees not stated in the file")
+            bits.append(money)
+        ev = r.get("parcel.tax_suit_evidence")
+        if ev == "TAX_SUIT_CONFIRMED" and status != "DELINQUENT_TAX_SUIT":
+            bits.append("tax suit confirmed")
+        elif ev == "TAX_SUIT_POSSIBLE":
+            bits.append("a cause number is on the account — a suit is possible, not confirmed")
+        if r.get("parcel.tax_delinquency_match") == "HIGH":
+            bits.append("matched to this parcel by its legal description, not by an account the county states")
+        return "; ".join(bits) + (f" ({asof})" if asof else "")
+    if r.get("parcel.tax_delinquency_checked"):
+        return (f"no delinquent record on {asof} — a parcel absent from a collector's file may be paid, or billed by a "
+                f"collector that file does not cover; this is not a statement that taxes are current")
+    return None
 
 
 EXEMPTION_WORDS = {"HS": "residence homestead", "OV65": "over-65", "DP": "disabled person", "DV": "disabled veteran (partial)",
@@ -1201,6 +1247,10 @@ SITE_FIELDS = (
     "parcel.source_apn", "parcel.source_row_count", "parcel.identity_note",
     "parcel.exemptions", "parcel.homestead", "parcel.tax_exempt", "parcel.special_appraisal", "parcel.ag_use_value",
     "parcel.ag_market_value", "parcel.tax_savings_est", "parcel.rollback_est", "parcel.taxroll_asof", "parcel.taxroll_note",
+    # What the tax collector's own file says is owed and unpaid (delinquency_bulk).
+    "parcel.tax_delinquent", "parcel.tax_delinquency_status", "parcel.tax_delinquent_years", "parcel.tax_delinquent_year_count",
+    "parcel.tax_delinquent_base_due", "parcel.tax_delinquent_total_due", "parcel.tax_deferred", "parcel.tax_suit",
+    "parcel.tax_suit_evidence", "parcel.tax_delinquency_match", "parcel.tax_delinquency_asof", "parcel.tax_delinquency_checked",
     "parcel.water_ccn", "parcel.water_ccn_no", "parcel.sewer_ccn", "parcel.sewer_ccn_no",
     "parcel.highway_m", "parcel.highway_class", "parcel.highway_name", "parcel.interstate_m",
     "parcel.interchange_m", "parcel.interchange",

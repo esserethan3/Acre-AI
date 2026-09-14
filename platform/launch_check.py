@@ -284,6 +284,65 @@ def check_taxroll_ingestion() -> None:
            f"every one of the {rolls} counties with a roll has an index at least as new as its parcel file")
 
 
+def check_delinquency_reach() -> None:
+    """Has every delinquency artifact reached the index a customer's search reads?
+
+    The delinquency layer publishes a county artifact (cad_local/<County>.delinquency.json)
+    only after its QA gate passes; the delinquency pass then stamps the parcels,
+    and build_index carries the stamps into the parquet a search answers from.
+    A break anywhere in that chain is one of two customer-visible faults. A
+    county file older than its artifact means a parcel the collector now names
+    is shown with no delinquency at all; an index older than the county file
+    means a search still answers from before the collector's newer file — a
+    parcel that cured its delinquency is still shown as DELINQUENT, or one that
+    fell into it is shown clean. Both are the product asserting something the
+    collector's own file no longer says, so this is CRITICAL, and its
+    denominator is every county with an artifact.
+
+    The QA report beside each artifact is the second thing checked: an artifact
+    whose report is missing or not publishable was written by something other
+    than the gate, and that is a defect in the pipeline, not in the data.
+    """
+    cad = os.path.join(ROOT, "cad_local")
+    reports = os.path.join(ROOT, "reports", "tax_delinquency")
+    arts = sorted(glob.glob(os.path.join(cad, "*.delinquency.json")))
+    behind, unstamped, ungated = [], [], []
+    for art in arts:
+        county = os.path.basename(art)[: -len(".delinquency.json")]
+        cf = os.path.join(cad, f"{county}.json")
+        cf = cf if os.path.exists(cf) else cf + ".gz"
+        ix = os.path.join(INDEX, f"{county}.parquet")
+        if not os.path.exists(cf):
+            continue                                   # no county file: nothing a customer can be shown
+        if os.path.getmtime(cf) < os.path.getmtime(art):
+            unstamped.append(county)
+        elif os.path.exists(ix) and os.path.getmtime(ix) < os.path.getmtime(cf):
+            behind.append(county)
+        try:
+            with open(art, encoding="utf-8") as fh:
+                fips = str(((json.load(fh) or {}).get("_meta") or {}).get("county_fips") or "")
+            with open(os.path.join(reports, f"{fips}_qa.json"), encoding="utf-8") as fh:
+                if (json.load(fh) or {}).get("publishable") is not True:
+                    ungated.append(county)
+        except (OSError, ValueError):
+            ungated.append(county)
+    bad = unstamped + behind
+    report("the tax collectors' files have reached the index customers search", CRITICAL, not bad,
+           (f"{len(unstamped)} county file(s) predate their delinquency artifact, so parcels the collector names "
+            f"carry no delinquency: {', '.join(unstamped[:6])} (python3 platform/bulk/delinquency_bulk.py --all); "
+            if unstamped else "")
+           + (f"{len(behind)} county file(s) are newer than their index, so a search answers from before the "
+              f"collector's file: {', '.join(behind[:6])} (python3 platform/bulk/build_index.py --stale)"
+              if behind else "")
+           if bad else
+           f"every one of the {len(arts)} counties with a delinquency artifact is stamped and indexed at least as recently"
+           if arts else "no county has a delinquency artifact yet — nothing to check")
+    if arts:
+        report("every delinquency artifact was written by the QA gate", ADVISORY, not ungated,
+               f"{len(ungated)} artifact(s) have no publishable QA report beside them: {', '.join(ungated[:6])}"
+               if ungated else f"{len(arts)} artifact(s), each with a publishable QA report in reports/tax_delinquency/")
+
+
 def _counties_on_disk() -> list:
     """County files, by the boundary layer's own list of county names.
 
@@ -771,7 +830,7 @@ def main() -> None:
     print(f"ACRE AI launch check — {time.strftime('%Y-%m-%d %H:%M:%SZ', time.gmtime())}")
     print(f"index: {INDEX}\n")
     print("data")
-    check_index(); check_ingestion(); check_taxroll_ingestion(); check_data_integrity()
+    check_index(); check_ingestion(); check_taxroll_ingestion(); check_delinquency_reach(); check_data_integrity()
     check_optional_data(); check_disk()
     print("\nthe application")
     check_store(); check_secrets(); check_backup_restore()

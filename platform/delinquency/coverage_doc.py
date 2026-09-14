@@ -51,6 +51,46 @@ def write(counties: dict, path: str = OUT) -> str:
                 if not m["not_researched"] else
                 f"{m['not_researched']} counties remain unexamined.\n"))
     L.append(f"ACRE holds parcels in {len(mine)} counties.\n")
+    # SEVEN COUNTS, KEPT APART. Research completion does not establish
+    # ingestion completion, and a passing suite does not establish statewide
+    # data completeness; each row is measured from its own artifact.
+    pc = R.pipeline_counts(counties)
+    L.append("## Seven counts, kept apart\n")
+    L.append("Each row is measured from a different artifact, and a county may sit in several rows at once: "
+             "Williamson is in the first six, and a county whose file has aged past its `max_age_days` is "
+             "both ingested and *needing refresh*. No row is inferred from the row above it. The two rows that "
+             "read licensed, gitignored artifacts (retained bytes, the search index) are marked when they could "
+             "not be measured where this page was generated.\n")
+    L.append("| Stage | Counties | ACRE parcels | Means |")
+    L.append("|---|---:|---:|---|")
+    labels = {"researched": "Researched", "acquisition_verified": "Acquisition method verified",
+              "acquired": "Data acquired", "ingested": "Ingested", "reconciled": "Reconciled to the county's own total",
+              "linkage_verified": "Parcel linkage verified", "available_in_acre": "Results available in ACRE",
+              "waiting": "Awaiting records, blocked or needing refresh"}
+    for k in R.STAGES:
+        unmeasured = k in pc["measured"] and not pc["measured"][k]
+        n = "not measured here" if unmeasured else f"{pc['counts'][k]}"
+        par = "—" if unmeasured or not pc["parcels_measured"] else f"{pc['parcels'][k]:,}"
+        L.append(f"| {labels[k]} | {n} | {par} | {pc['means'][k]} |")
+    L.append("")
+    L.append(f"All {pc['counties']} counties are accounted for: every county is in *Researched*, and the "
+             f"{pc['counties'] - pc['counts']['acquisition_verified']} that are not in *Acquisition method verified* are "
+             f"PARTIAL, RECORDS_REQUEST_REQUIRED or BLOCKED — the last two are the bulk of *Awaiting records*.\n")
+    # WHERE EACH COUNTY WITH BYTES ON HAND STANDS, WITH FRESHNESS BESIDE STATUS.
+    rows = [(n, s) for n, s in sorted(pc["by_county"].items()) if s["acquired"] or s["ingested"]]
+    if rows:
+        L.append("### Where each county with data on hand stands\n")
+        L.append("Freshness is a separate column from status: a county can be fully published and stale.\n")
+        L.append("| County | Acquired | Ingested | Reconciled | Linkage | In ACRE | Source date | Days old | Limit | Fresh | Last fetch | Waiting because |")
+        L.append("|---|---|---|---|---|---|---|---:|---:|---|---|---|")
+        for n, s in rows:
+            f = s["freshness"]
+            fresh = "—" if f["stale"] is None else ("no" if f["stale"] else "yes")
+            in_acre = "yes" if s["available_in_acre"] else f"no: {s['available_why']}"
+            L.append(f"| {n} | {_yn(s['acquired'])} | {_yn(s['ingested'])} | {_yn(s['reconciled'])} | {_yn(s['linkage_verified'])} "
+                     f"| {in_acre} | {f['source_date'] or '—'} | {f['days_old'] if f['days_old'] is not None else '—'} "
+                     f"| {f['max_age_days'] or '—'} | {fresh} | {(f['last_fetch'] or '—')[:10]} | {s['waiting_why'] or '—'} |")
+        L.append("")
     L.append("| Status | Counties | Means |")
     L.append("|---|---:|---|")
     for k in ORDER:

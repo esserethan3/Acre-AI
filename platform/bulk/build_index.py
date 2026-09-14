@@ -87,6 +87,7 @@ STRING_NAMES = {"parcel.tract_geoid", "parcel.fiber_block", "parcel.sewer_ccn_no
                 # is the whole reason it is a key and not a quantity.
                 "apn", "county"}
 NUMERIC_NAMES = {"parcel.gross_acres", "parcel.land_value", "parcel.land_value_per_acre", "parcel.lots_1mi", "parcel.roll_new_1mi", "parcel.relief_m", "parcel.dem_res_m",
+                 "parcel.tax_delinquent_base_due", "parcel.tax_delinquent_total_due",
                  "parcel.plant_since", "parcel.plant_retire",
                  # The traffic read. These were named "parcel.traffic_aadt" and
                  # "parcel.traffic_year" — names no pass has ever stamped, so
@@ -167,6 +168,7 @@ BOOL_NAMES = {"ownership.owner_is_entity", "ownership.owner_out_of_state", "parc
               "parcel.flood_zones_checked", "parcel.existing_well", "parcel.airport_customs", "parcel.orphan_well_near",
               "parcel.fiber_business", "parcel.lcra_wqz",
               "parcel.homestead", "parcel.tax_exempt",
+              "parcel.tax_delinquent", "parcel.tax_deferred", "parcel.tax_suit",
               # NOT the same field as parcel.wells_on_site, which rrc_wells_bulk
               # stamps as a COUNT and which is typed as a number above. This one
               # is the well pass's own flag: a driller's report whose coordinate

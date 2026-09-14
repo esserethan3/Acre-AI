@@ -177,6 +177,83 @@ def generate(county: str, county_fips: str, *, office: str | None = None,
     return path
 
 
+# A SECOND KIND OF REQUEST, TO A DIFFERENT OFFICE. Denton's and Kendall's
+# delinquent files are on hand and readable; what is missing is the appraisal
+# district's own table saying which Property ID is which parcel. That is asked
+# of the district, not the collector, and it is a request for an EXISTING
+# export — every PACS and TrueProdigy district's appraisal-roll export already
+# carries both identifiers side by side.
+CROSSWALK_TEMPLATE = """PUBLIC INFORMATION ACT REQUEST — APPRAISAL ROLL EXPORT (ACCOUNT-TO-PARCEL IDENTIFIERS)
+County: {county} County, Texas
+Office: {office}
+{contact_line}Prepared: {today}
+Prepared by ACRE AI for submission by a person. NOT SENT.
+
+---
+
+To the Public Information Officer, {office}:
+
+Under the Texas Public Information Act, Chapter 552 of the Government Code, I
+am requesting an electronic copy of the district's current appraisal roll
+export for real-property accounts, or, if it is simpler for your office, only
+the columns of that export that identify each account:
+
+  - the district's Property ID (account number), and
+  - the Geographic ID / parcel number for the same account, and
+  - any other identifier your system keeps for the account (a legacy
+    account number, a map-block-lot key, or the tax office's account key).
+
+I am requesting EXISTING RECORDS in their existing native electronic format —
+the appraisal export your system already produces (for PACS districts, the
+"Appraisal Export" property file; for TrueProdigy districts, the property
+roll export), or any CSV, TXT, XLSX or database extract that carries the
+columns above. I am not asking your office to create a new report or to
+perform analysis. Owner names, mailing addresses and values are not needed
+for this request; if omitting them is simpler, please omit them.
+
+Why the identifiers alone are enough: the {collector} publishes its
+delinquent tax file and identifies each account by the district's Property
+ID (for example "{sample_account}"), while the statewide parcel layer
+identifies the same land by the Geographic ID (for example "{sample_parcel}").
+Without the district's own table saying which is which, the two cannot be
+joined responsibly.
+
+If this export is already published as a bulk download or through a public
+data portal, please simply tell me where that file is; that would fully
+satisfy this request and cost your office nothing further.
+
+If any portion of the request is withheld, please cite the specific exception
+relied on. If responsive records exist only in a format that would require a
+programming or manipulation charge under Section 552.231, please tell me
+before incurring it, and describe what standard export formats are available
+instead. If charges will exceed $40, please provide an itemized estimate
+before proceeding, as provided by Section 552.2615.
+
+Thank you for your assistance.
+
+---
+NOTES FOR THE SENDER
+{notes}
+"""
+
+
+def generate_crosswalk(county: str, county_fips: str, *, district: str, collector: str,
+                       sample_account: str, sample_parcel: str, contact_page: str | None = None,
+                       notes: str | None = None, directory: str = REQUESTS) -> str:
+    """Write the crosswalk request and return its path. A template, overwritten
+    on regeneration, never sent by this code."""
+    os.makedirs(directory, exist_ok=True)
+    path = os.path.join(directory, f"{slug(county)}_cad_account_crosswalk_request.txt")
+    body = CROSSWALK_TEMPLATE.format(
+        county=county, office=district, collector=collector, today=date.today().isoformat(),
+        sample_account=sample_account, sample_parcel=sample_parcel,
+        contact_line=(f"Contact page: {contact_page}\n" if contact_page else ""),
+        notes=notes or "- Confirm the district's PIA contact on its own site before sending.")
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(body)
+    return path
+
+
 def track(county: str, county_fips: str, *, office: str | None = None, contact_page: str | None = None,
           request_file: str | None = None, status: str = "GENERATED", notes: str = "",
           queue: str = "NEEDS_MORE_RESEARCH", fee_estimate: str | None = None,

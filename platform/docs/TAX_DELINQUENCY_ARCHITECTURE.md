@@ -253,6 +253,34 @@ rather than an outage. BLOCKED is 2, not 6, and the two that remain refuse on
 the same paths they refused before. Re-asking is not working around a refusal;
 it is finding out whether there is still one.
 
+## Seven counts, kept apart
+
+"254 researched" was once quoted as if it meant 254 ingested, and a green
+suite as if it meant statewide data. Neither follows. `registry.pipeline_counts`
+measures seven stages, each from a **different artifact**, and infers none of
+them from the stage before:
+
+| Stage | Measured from |
+|---|---|
+| Researched | `research_status` in the registry is not NOT_RESEARCHED |
+| Acquisition method verified | `research_status` is CONFIRMED_* — a bulk file, an API or a per-account portal was seen to work. A portal counts here and nowhere below |
+| Data acquired | a successful fetch in `cad_local/.delinquency.json`, or bytes retained under `cad_local/raw/tax_delinquency/<fips>/` |
+| Ingested | a QA report in `reports/tax_delinquency/<fips>_qa.json` with parsed records |
+| Reconciled | that report's `reconciliation.ok` — our totals equal a figure the county itself states, to the cent. `NO_AGGREGATE_PUBLISHED` is not this |
+| Parcel linkage verified | the report is `publishable`: the match gate passed and records attached by a verified identifier |
+| Results available in ACRE | the county's index parquet carries `parcel.tax_delinquency_checked` on at least one parcel **and** artifact → county file → index are in that order of age. Any break names the link and the command that mends it |
+| Awaiting records, blocked or needing refresh | RECORDS_REQUEST_REQUIRED, BLOCKED, the last fetch failed, or the source date is past the county's `max_age_days` |
+
+A county may sit in several rows: Williamson is in the first six; a
+CONFIRMED_AUTOMATED county whose file has aged past its limit is both
+*ingested* and *needing refresh*. Freshness therefore travels beside status
+(`freshness.source_date`, `days_old`, `max_age_days`, `stale`, `last_fetch`)
+and is never folded into it. Two rows read licensed, gitignored artifacts —
+the retained bytes and the search index — and where those are absent (CI, a
+fresh clone) the count is reported as *not measured here*, never as zero.
+`cli.py status` prints the seven; `cli.py coverage` writes them with a
+per-county table of where every county with bytes on hand stands.
+
 ## Making each county cheaper than the last
 
 Twenty-one counties researched one browser tab at a time is a rate that never
@@ -719,6 +747,40 @@ objects; the aggregation is associative, so it folds, and the accumulator is
 bounded by the county's *delinquent* parcel count (30,221) rather than the
 file's length. The zip is never extracted.
 
+## Reaching the parcel
+
+A county artifact is not a result a customer can see. Three things must
+happen after `cli.py update` writes `cad_local/<County>.delinquency.json`, and
+each is a separate command with a separate failure:
+
+1. **The delinquency pass stamps the county file.**
+   `platform/bulk/delinquency_bulk.py --county Williamson` (or `--all`; it is
+   also the last pass in `intake_chain.ORDER`, after `taxroll`). It reads the
+   artifact's *publishable* layer only — `ParcelDelinquency`, never a record —
+   and writes twelve `parcel.tax_*` fields. A parcel is stamped
+   `parcel.tax_delinquent: True` only under an adverse status; the field is
+   **never written False**. A parcel the collector's file does not name gets
+   `parcel.tax_delinquency_checked` alone — *which file was looked at, and
+   when* — and only where the source can reach it: in a `crosswalk_only`
+   county, parcels outside the crosswalk are left untouched rather than
+   marked checked, because the file was never able to name them. Nothing an
+   owner is identified by leaves the artifact.
+
+2. **The site line says what a checked, unnamed parcel means.**
+   `sitelines.delinquency_clause` reads *no delinquent record on <file> — a
+   parcel absent from a collector's file may be paid, or billed by a collector
+   that file does not cover; this is not a statement that taxes are current*.
+   A named parcel reads its status, the years, the base due, deferral, and any
+   suit evidence. The clause is appended to the existing `tax` line, so every
+   consumer of that line (site page, memo, exports) carries it.
+
+3. **The index is rebuilt** — `build_index.py --stale` — because a search
+   answers from the parquet, not the county file. The launch gate's
+   *the tax collectors' files have reached the index customers search* check
+   is CRITICAL: a county file older than its artifact, or an index older than
+   its county file, means the product is asserting something the collector's
+   own file no longer says.
+
 ## Commands
 
 ```bash
@@ -730,6 +792,8 @@ python3 platform/delinquency/cli.py coverage            # regenerate the tracker
 python3 platform/delinquency/cli.py requests            # PIA templates (NOT SENT)
 python3 platform/delinquency/cli.py update --county Dallas [--dry-run]
 python3 platform/delinquency/cli.py update --all
+python3 platform/bulk/delinquency_bulk.py --county Williamson [--dry-run]   # stamp the county file from the artifact
+python3 platform/bulk/delinquency_bulk.py --all; python3 platform/bulk/build_index.py --stale   # ...then the index a search reads
 python3 platform/delinquency/cli.py import --county Kerr   # adopt a records-request response
 ```
 

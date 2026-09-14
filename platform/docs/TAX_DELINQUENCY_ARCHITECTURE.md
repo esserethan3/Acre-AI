@@ -108,6 +108,24 @@ explicitly opted in with `attach_below_high`.
 Matching is a hash join built once per county — 5.2M rows against 693,556
 parcels is O(n+m), not the 3.6 trillion comparisons the nested loop invites.
 
+**The denominator is the county's, not ours.** Tarrant's Rec.DAT carries no
+property type; only Master.dat says whether an account is real property (roll
+code 01) or personal, mineral, VIT or other. On the 2026-09-03 snapshot the
+master roll holds 2,755,543 accounts, 898,726 of them real, and 640,112 of
+those map to an ACRE parcel. A match rate over every receivable row counted
+1.86 million accounts that never could name a parcel and read 27.7%. So a
+crosswalk builder that reads the master roll writes its list of real accounts
+into the crosswalk (`real_accounts`), and `match.split_by_master` EXCLUDES a
+record whose account is on neither the map nor that list before matching —
+counted on the QA report as `excluded_not_real_by_master`, never reported as
+an unmatched parcel and never dropped silently. The match rate the gate judges
+is then attached over real-property rows. Two consequences are handled: the
+collapse check compares rows READ rather than rows parsed, so the first run
+that excludes ten million rows of the same bytes is not mistaken for a
+truncated download; and that first run's balance is not compared to the
+previous run's, which counted mineral and personal debt, but named as
+incomparable and compared again the next week.
+
 ## Account numbers
 
 `source_account_number` is preserved verbatim, always. `normalized_account_number`

@@ -124,9 +124,12 @@ class Crosswalk(dict):
     text-matched county that claim would be false.
     """
 
-    def __init__(self, mapping=None, confidence: str = S.MATCH_EXACT):
+    def __init__(self, mapping=None, confidence: str = S.MATCH_EXACT, real_accounts=None):
         super().__init__(mapping or {})
         self.confidence = confidence if confidence in S.MATCH_LEVELS else S.MATCH_EXACT
+        # The county's master roll, where the crosswalk's builder read one: the
+        # accounts it calls REAL property. None where no builder says so.
+        self.real_accounts = frozenset(real_accounts) if real_accounts else None
 
 
 def load_crosswalk(county: str, directory: str = CROSSWALK_DIR) -> Crosswalk:
@@ -138,8 +141,30 @@ def load_crosswalk(county: str, directory: str = CROSSWALK_DIR) -> Crosswalk:
         if os.path.exists(path):
             with open(path, encoding="utf-8") as fh:
                 doc = json.load(fh)
-            return Crosswalk(doc.get("map") or {}, doc.get("confidence") or S.MATCH_EXACT)
+            return Crosswalk(doc.get("map") or {}, doc.get("confidence") or S.MATCH_EXACT,
+                             real_accounts=doc.get("real_accounts"))
     return Crosswalk()
+
+
+def split_by_master(records: list, crosswalk, county: str) -> tuple[list, list]:
+    """Where the crosswalk carries the county's master roll, a record whose
+    account that roll does not call real property is EXCLUDED before matching
+    and returned in the second list, so it is counted and never reported as an
+    unmatched parcel. Tarrant's Rec.DAT names 1.86 million personal, mineral
+    and VIT accounts that could never name a parcel; a match rate that counts
+    them as unmatched reads 27.7% where the real-property figure is the one
+    the gate should judge. Without a master roll every record is kept."""
+    real = getattr(crosswalk, "real_accounts", None)
+    if not real:
+        return records, []
+    keep, out = [], []
+    for r in records:
+        acct = r.normalized_account_number or N.normalize_account(r.source_account_number, county)
+        if acct and (acct in crosswalk or acct in real):
+            keep.append(r)
+        else:
+            out.append(r)
+    return keep, out
 
 
 def match_records(records: list, keys: ParcelKeys, *, crosswalk: dict | None = None,

@@ -43,6 +43,8 @@ TARRANT = {
     "map": (168, 176),
     "block": (176, 181),
     "lot": (181, 185),
+    "roll_code": (33, 35),           # 34/2 in the county's layout: 0 None, 1 Real, 2 Personal, 3 Mineral, 4 VIT, ...
+    "real_property_roll": "01",
 }
 
 
@@ -92,6 +94,17 @@ def build_tarrant(zip_path: str, apns: set) -> tuple:
     cfg, rl = TARRANT, TARRANT["record_length"]
     out, seen_keys, stats = {}, {}, {"records": 0, "no_map": 0, "no_acre_parcel": 0,
                                      "matched": 0, "key_collisions": 0, "ambiguous": 0}
+    # THE DENOMINATOR THE MATCH RATE IS OWED. Rec.DAT carries no property type;
+    # only Master.dat says whether an account is real property (roll code 01)
+    # or personal, mineral, VIT or other (02, 03, 04, ...). Measured on the
+    # 2026-09-03 snapshot: 2,755,543 master accounts, of which 898,726 are real
+    # and 1,856,817 are not; 640,112 of the real ones map to an ACRE parcel. A
+    # match rate over every receivable row therefore counts 1.86 million
+    # accounts that never could name a parcel, and reads 27.7% where the
+    # real-property figure is what the gate should judge. So the crosswalk
+    # carries the master roll's list of real accounts, and the matcher
+    # EXCLUDES (counts, never drops silently) a row whose account is not on it.
+    real, by_roll = [], {}
     with zipfile.ZipFile(zip_path) as z, z.open(cfg["member"]) as fh:
         while True:
             raw = fh.read(rl)
@@ -99,6 +112,10 @@ def build_tarrant(zip_path: str, apns: set) -> tuple:
                 break
             rec = raw.decode("latin-1")
             stats["records"] += 1
+            roll = rec[slice(*cfg["roll_code"])]
+            by_roll[roll] = by_roll.get(roll, 0) + 1
+            if roll == cfg["real_property_roll"]:
+                real.append(rec[slice(*cfg["account"])].strip())
             cands = [k for k in tarrant_keys(rec) if k in apns]
             if not cands:
                 if not tarrant_keys(rec):
@@ -126,7 +143,15 @@ def build_tarrant(zip_path: str, apns: set) -> tuple:
             out[acct] = key
             stats["matched"] += 1
     stats["distinct_parcels"] = len(seen_keys)
-    return out, stats
+    stats["master_by_roll_code"] = dict(sorted(by_roll.items()))
+    stats["real_property_accounts"] = len(real)
+    stats["real_property_in_map"] = sum(1 for a in real if a in out)
+    stats["not_real_property_accounts"] = stats["records"] - len(real)
+    extra = {"real_accounts": real,
+             "real_accounts_because": "Master.dat roll code 01 (Real); a receivable row on any other account "
+                                      "(02 Personal, 03 Mineral, 04 VIT, ...) or on no master account is excluded "
+                                      "before matching and counted as excluded_not_real_by_master"}
+    return out, stats, extra
 
 
 # Ector's bridge is a SECOND FILE FROM THE SAME OFFICE, not a transformation.
@@ -211,7 +236,7 @@ def build_ector(zip_path: str, apns: set) -> tuple:
 
 
 def write(county: str, mapping: dict, *, source: str, method: str, stats: dict,
-          confidence: str = "EXACT", because: str = "") -> str:
+          confidence: str = "EXACT", because: str = "", extra: dict | None = None) -> str:
     """Persist a crosswalk WITH the strength of the evidence that built it.
 
     A crosswalk built from two identifiers the county printed in one row is
@@ -233,6 +258,7 @@ def write(county: str, mapping: dict, *, source: str, method: str, stats: dict,
         "stats": stats,
         "map": mapping,
     }
+    doc.update(extra or {})
     tmp = f"{path}.{os.getpid()}.tmp"
     with open(tmp, "w", encoding="utf-8") as fh:
         json.dump(doc, fh)
@@ -417,12 +443,14 @@ if __name__ == "__main__":
     apns = set(pd.read_parquet(os.path.join(ROOT, "cad_local", "index", f"{county}.parquet"),
                                columns=["apn"])["apn"].astype(str))
     print(f"ACRE {county} parcels: {len(apns):,}")
-    mapping, stats = build(snap, apns)
+    built = build(snap, apns)
+    mapping, stats = built[0], built[1]
+    extra = built[2] if len(built) > 2 else None
     cover = stats["distinct_parcels"] / len(apns)
     for k, v in stats.items():
         print(f"  {k:24s} {v:,}" if isinstance(v, int) else f"  {k:24s} {v}")
     print(f"  parcel coverage          {100*cover:.2f}% of ACRE's {county} parcels")
     stats["parcel_coverage"] = round(cover, 4)
     path = write(county, mapping, source=os.path.basename(snap), method=method, stats=stats,
-                 confidence=conf, because=because)
+                 confidence=conf, because=because, extra=extra)
     print(f"wrote {path} ({conf})")

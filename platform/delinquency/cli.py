@@ -388,10 +388,15 @@ def run_county(county: str, cfg: dict, *, dry: bool = False) -> int:
         log(fips, county, f"{dupes:,} duplicate rows collapsed on county+account+year+unit+bill")
 
     keys = M.ParcelKeys.from_index(county)
-    report = M.match_records(records, keys, crosswalk=M.load_crosswalk(county),
+    crosswalk = M.load_crosswalk(county)
+    records, not_real = M.split_by_master(records, crosswalk, county)
+    if not_real:
+        log(fips, county, f"{len(not_real):,} rows on accounts the master roll does not call real property excluded before matching")
+    report = M.match_records(records, keys, crosswalk=crosswalk,
                              attach_below_high=bool(ing.get("attach_below_high")),
                              crosswalk_only=bool(ing.get("crosswalk_only")))
     report["duplicates"] = dupes
+    report["excluded_not_real_by_master"] = len(not_real)
     log(fips, county, f"{report['attached']:,} parcel matches, {report['unmatched']:,} unmatched "
                       f"({report['match_rate']:.2%} of {report['records']:,})")
 
@@ -459,6 +464,7 @@ def _run_streaming(county: str, fips: str, cfg: dict, ing: dict, source: dict, s
           "source_record_count": counters["lines"], "parsed_record_count": report["records"],
           "invalid_record_count": counters["rejects"] + counters["bad_length"],
           "excluded_not_real_property": counters.get("excluded", 0),
+          "excluded_not_real_by_master": counters.get("excluded_not_real_by_master", 0),
           "reject_reasons": [{"reason": k, "count": v} for k, v in sorted(counters["reject_reasons"].items(), key=lambda x: -x[1])[:5]],
           "duplicate_count": 0, "match_rate": report["match_rate"], "attached": report["attached"],
           "unmatched": report["unmatched"], "ambiguous": report["ambiguous"],
@@ -505,9 +511,23 @@ def _run_streaming(county: str, fips: str, cfg: dict, ing: dict, source: dict, s
                   f"only {report['match_rate']:.1%} of records matched a parcel — the account "
                   f"identifier does not line up with this county's apn; publishing would attach a "
                   f"few accidental matches and silently drop the rest"})
-    if prev and (prev.get("parsed_record_count") or 0) and qa["parsed_record_count"] < prev["parsed_record_count"] * V.COLLAPSE_RATIO:
-        f.append({"severity": "FAIL", "message": f"record count collapsed from {prev['parsed_record_count']:,} to {qa['parsed_record_count']:,}"})
-    if prev and prev.get("sum_total_due") not in (None, "0"):
+    # A truncated download is fewer rows READ, so the collapse test compares
+    # the rows read (source_record_count) where both runs recorded them, and
+    # falls back to parsed rows for a previous run that did not. Comparing
+    # parsed rows would fail the run in which a county's non-parcel accounts
+    # are first excluded by its master roll — the same bytes, honestly counted.
+    if prev and (prev.get("parsed_record_count") or 0):
+        n_prev = prev.get("source_record_count") or prev["parsed_record_count"]
+        n_now = qa.get("source_record_count") or qa["parsed_record_count"]
+        if n_now < n_prev * V.COLLAPSE_RATIO:
+            f.append({"severity": "FAIL", "message": f"record count collapsed from {n_prev:,} to {n_now:,} rows read"})
+    if prev and prev.get("sum_total_due") not in (None, "0") and qa["excluded_not_real_by_master"] \
+            and not prev.get("excluded_not_real_by_master"):
+        f.append({"severity": "WARN", "message":
+                  f"{qa['excluded_not_real_by_master']:,} rows on accounts the master roll does not call real property are "
+                  f"excluded for the first time; the last run counted them, so its balance ({Decimal(prev['sum_total_due']):,.2f}) "
+                  f"is not comparable to today's ({counters['sum_total']:,.2f}) — compared again next run"})
+    elif prev and prev.get("sum_total_due") not in (None, "0"):
         try:
             pt, ct = Decimal(prev["sum_total_due"]), counters["sum_total"]
             if pt > 0 and (ct > pt * Decimal(V.BALANCE_JUMP) or ct * Decimal(V.BALANCE_JUMP) < pt):

@@ -1577,7 +1577,8 @@ for _d in (_scad, _srep, _six):
     os.makedirs(_d)
 _sreg = R.seed()
 _sreg["Anderson"] = dict(_sreg["Anderson"], research_status="RECORDS_REQUEST_REQUIRED", records_request_required=True,
-                         evidence=[{"url": "http://x", "saw": "nothing electronic"}], last_verified="2026-09-01")
+                         evidence=[{"url": "http://x", "saw": "nothing electronic"}], last_verified="2026-09-01",
+                         account_identifier="the collector's account is the appraisal district's geo id, the same key ACRE's apn carries")
 _sfips = _sreg["Anderson"]["county_fips"]
 # a county index: six parcels with centroids; the apn IS the collector's account here
 _pts = {"A1": (31.60, -95.85), "A2": (31.61, -95.86), "A3": (31.62, -95.87), "A4": (31.63, -95.88), "A5": (31.64, -95.89), "A6": (31.90, -95.50)}
@@ -1634,13 +1635,13 @@ check(SLS.canon_county("DE WITT COUNTY", SLS.county_lookup(_sreg)) == "DeWitt"
 _bytx, _unpl = SLS.split_by_county([_row(1, "A1"), dict(_row(2, "A2"), state="PA", county="PHILADELPHIA COUNTY"), _row(3, "A3", county="NOWHERE COUNTY")], _sreg)
 check(set(_bytx) == {"Anderson"} and len(_unpl) == 1, "out-of-state rows are dropped and unplaceable Texas rows are counted, not guessed")
 
-# the geometry check: a coincidence of digits sits on the wrong parcel
+# proximity corroboration: a coincidence of digits lands far from the listing's point
 _keys = M.ParcelKeys.from_index("Anderson", _six)
 _r2, _, _, _p2 = SLS.records_for("Anderson", _sfips, [_row(1, "A1", lat=31.60, lon=-95.85), _row(6, "A6", lat=31.60, lon=-95.85)], _src)
 _rep2 = M.match_records(_r2, _keys)
 _geo = SLS.geo_check(_r2, _p2, SLS.centroids("Anderson", ["A1", "A6"], _six), _rep2)
-check(_geo == {"tolerance_m": SLS.GEO_TOLERANCE_M, "agrees": 1, "conflicts": 1, "unverifiable": 0, "agreement": 0.5}
-      and _rep2["attached"] == 1 and _rep2["unmatched"] == 1 and _rep2["match_rate"] == 0.5
+check({k: v for k, v in _geo.items() if k != "means"} == {"tolerance_m": SLS.GEO_TOLERANCE_M, "agrees": 1, "conflicts": 1, "unverifiable": 0, "agreement": 0.5}
+      and "corroborat" in _geo["means"] and "never makes one" in _geo["means"] and _rep2["attached"] == 1 and _rep2["unmatched"] == 1 and _rep2["match_rate"] == 0.5
       and _rep2["by_confidence"] == {"EXACT": 1, "UNMATCHED": 1},
       "a listing whose point is 45 km from the matched parcel is detached as a coincidence and the match report says so")
 _a6 = [r for r in _r2 if r.source_account_number == "A6"][0]
@@ -1690,7 +1691,7 @@ check(not _nopts["publishable"] and _nopts["attached"] == 2 and _nopts["geo"]["a
 _many = [_row(i, f"A{i}", lat=_pts[f"A{i}"][0], lon=_pts[f"A{i}"][1]) for i in range(7, 31)] \
         + [_row(100 + i, f"NOTINACRE{i}", lat=31.6, lon=-95.85) for i in range(40)]
 _partial = SLS.run_county("Anderson", _sreg["Anderson"], _many, _src, index_dir=_six, cad_dir=_scad, reports_dir=_srep, ledger=False, dry=True)
-check(_partial["publishable"] and _partial["match_rate"] < 0.5 and _partial["geo"]["agrees"] >= SLS.MIN_GEO_VERIFIED_FOR_IDENTITY,
+check(_partial["publishable"] and _partial["match_rate"] < 0.5 and _partial["geo"]["agrees"] >= SLS.MIN_CORROBORATED_FOR_FLOOR_WAIVER,
       f"24 point-verified matches establish the identifier; 40 accounts the index does not carry make the floor a WARNING, not a verdict — {_partial['match_rate']:.0%}")
 _few = [_row(i, f"A{i}", lat=_pts[f"A{i}"][0], lon=_pts[f"A{i}"][1]) for i in (1, 2, 3)] + [_row(100 + i, f"NOTINACRE{i}", lat=31.6, lon=-95.85) for i in range(10)]
 _fewsum = SLS.run_county("Anderson", _sreg["Anderson"], _few, _src, index_dir=_six, cad_dir=_scad, reports_dir=_srep, ledger=False, dry=True)
@@ -1732,6 +1733,117 @@ _pc3 = R.pipeline_counts(_sreg, cad_dir=_scad, reports_dir=_srep, index_dir=_six
 check(_pc3["by_county"]["Anderson"][R.SALE_IN_ACRE] and _pc3["sale_list"]["in_acre"] == 1 and _pc3["counts"]["available_in_acre"] == 0,
       "with the stage in the index in the right order of age the signal is in ACRE — and 'results available in ACRE' for the roll is still zero")
 check(set(R.SALE_MEANS) == {R.SALE_STAGE, R.SALE_IN_ACRE} and R.SALE_STAGE not in R.STAGES, "the sale-list line says what it means and is not one of the seven")
+
+# --------------------------------------- the statewide read is verified first
+section("the statewide read is verified before anything is believed; a replay keeps its own date")
+import collect as C2, hashlib as _hl
+# the seven-counts check above replaced the fixture index with a one-parcel parquet; put the thirty parcels back
+_dk2.connect().execute("copy (select * from (values " + ", ".join(f"('{k}', {la}, {lo})" for k, (la, lo) in _pts.items())
+                       + ') t(apn, "location.lat", "location.lon")) to \'' + os.path.join(_six, "Anderson.parquet") + "' (format parquet)")
+_rawd = _tf.mkdtemp(); _RAW_WAS, _LEDGER_WAS = C2.RAW, C2.LEDGER
+C2.RAW = _rawd; C2.LEDGER = os.path.join(_rawd, ".ledger.json")
+_pgn = [0]
+def _pager(spec, total):
+    """A page fetcher in C.fetch's shape. spec: list of (results, has_next); one page per call, in order."""
+    calls = []
+    def fetch(url, key, *, filename=None, expect=None):
+        i = len(calls); calls.append(url)
+        if i >= len(spec):
+            return {"ok": False, "error": "asked for a page that does not exist", "http_status": 404}
+        results, nxt = spec[i]
+        if results is None:
+            return {"ok": False, "error": "HTTP 503", "http_status": 503}
+        d = os.path.join(_rawd, "pages"); os.makedirs(d, exist_ok=True)
+        _pgn[0] += 1
+        path = os.path.join(d, f"p{_pgn[0]}.json")
+        blob = json.dumps({"count": total, "next": "http://x/next" if nxt else None, "results": results}).encode()
+        open(path, "wb").write(blob)
+        return {"ok": True, "path": path, "sha256": _hl.sha256(blob).hexdigest(), "bytes": len(blob)}
+    fetch.calls = calls
+    return fetch
+def _L(uid, acct="A1", county="ANDERSON COUNTY", **kw):
+    r = _row(uid, acct, lat=_pts.get(acct, (31.6, -95.85))[0], lon=_pts.get(acct, (31.6, -95.85))[1], county=county); r.update(kw); return r
+_good = [([_L(1, "A1"), _L(2, "A2")], True), ([_L(3, "A3"), _L(4, "A4")], True), ([_L(5, "A5")], False)]
+_snap = SLS.fetch_statewide(fetch=_pager(_good, 5))
+check(_snap["ok"] and _snap["complete"] and _snap["fresh"] and len(_snap["rows"]) == 5 and _snap["problems"] == []
+      and os.path.exists(_snap["manifest"]) and json.load(open(_snap["manifest"]))["complete"] is True
+      and json.load(open(_snap["manifest"]))["unique_ids"] == 5 and _snap["source_date"] == _snap["retrieved_at"][:10],
+      "a read that ends on a page with no next, totals what the API reports and carries unique ids is complete, and its manifest says so")
+_bad = SLS.fetch_statewide(fetch=_pager(_good, 6))
+check(not _bad["ok"] and not _bad["complete"] and any("total of 6" in p for p in _bad["problems"])
+      and json.load(open(_bad["manifest"]))["complete"] is False,
+      "five listings against a reported total of six: not accepted, and the manifest records the shortfall")
+_short = SLS.fetch_statewide(fetch=_pager(_good, 5), max_pages=2)
+check(not _short["ok"] and any("still points to a next page" in p for p in _short["problems"]),
+      "a read that hits the page limit with a next page still pending is incomplete, never accepted as the whole list")
+_rep = SLS.fetch_statewide(fetch=_pager([([_L(1, "A1")], True), ([_L(1, "A1")], True), ([_L(2, "A2")], False)], 3))
+check(not _rep["ok"] and any("byte-identical" in p for p in _rep["problems"]) and any("more than one page" in p for p in _rep["problems"]),
+      "a page that repeats, and a listing id seen twice, are both malformed reads")
+_empty = SLS.fetch_statewide(fetch=_pager([([_L(1, "A1")], True), ([], True), ([_L(2, "A2")], False)], 2))
+check(not _empty["ok"] and any("empty page" in p for p in _empty["problems"]),
+      "an empty page before the last is malformed — the read stops there and is not accepted")
+_fail = SLS.fetch_statewide(fetch=_pager([([_L(1, "A1")], True), (None, True)], 2))
+check(not _fail["ok"] and any("HTTP 503" in p for p in _fail["problems"]) and os.path.exists(_fail["manifest"]),
+      "a page the server refuses fails the whole read, with the manifest written all the same")
+
+# a failed or incomplete read touches nothing: artifact, QA and dates stand; the ledger records the attempt
+_wd = _tf.mkdtemp(); _wcad, _wrep = os.path.join(_wd, "cad"), os.path.join(_wd, "rep"); os.makedirs(_wcad); os.makedirs(_wrep)
+_wreg = {"Anderson": _sreg["Anderson"], "Andrews": dict(_sreg["Andrews"], account_identifier="the CAD geo id")}
+_ok = SLS.run_all(registry=_wreg, index_dir=_six, cad_dir=_wcad, reports_dir=_wrep, ledger=True, fetch=_pager(_good, 5))
+_wart = os.path.join(_wcad, "Anderson.delinquency.sales.json")
+check(_ok["ok"] and _ok["complete"] and os.path.exists(_wart) and json.load(open(_wart))["_meta"]["parcels"] == 5
+      and json.load(open(C2.LEDGER))["Linebarger:TX"]["latest_attempt_status"] == "ok",
+      "a complete fresh read publishes the county and records the statewide success")
+_before = (open(_wart, "rb").read(), os.path.getmtime(_wart), open(os.path.join(_wrep, f"{_sfips}_sales_qa.json"), "rb").read())
+os.utime(_wart, (1_000, 1_000))
+_no = SLS.run_all(registry=_wreg, index_dir=_six, cad_dir=_wcad, reports_dir=_wrep, ledger=True, fetch=_pager(_good, 6))
+_led = json.load(open(C2.LEDGER))["Linebarger:TX"]
+check(not _no["ok"] and open(_wart, "rb").read() == _before[0] and os.path.getmtime(_wart) == 1_000
+      and open(os.path.join(_wrep, f"{_sfips}_sales_qa.json"), "rb").read() == _before[2]
+      and _led["latest_attempt_status"] == "failed" and "total of 6" in _led["latest_attempt_error"]
+      and _led["latest_successful_source_date"] == _ok["source_date"] and "Anderson:sales" in json.load(open(C2.LEDGER)),
+      "an incomplete read publishes nothing, withdraws nothing, refreshes no date, and the ledger keeps the last success beside the failed attempt")
+_pc4 = R.pipeline_counts(_wreg, cad_dir=_wcad, reports_dir=_wrep, index_dir=_six, ledger=json.load(open(C2.LEDGER)), today=_today)
+check(_pc4["sale_list"]["last_fetch"]["last_attempt"] == "failed" and "total of 6" in _pc4["sale_list"]["last_fetch"]["error"]
+      and _pc4["sale_list"]["last_fetch"]["source_date"] == _ok["source_date"],
+      "the seven-counts payload exposes the failed statewide read beside the last complete one")
+
+# a replay from the manifest keeps the original read's date and never withdraws
+_man = json.load(open(_ok["manifest"])); _man["retrieved_at"] = "2026-08-01T12:00:00+00:00"; _man["source_date"] = "2026-08-01"
+_manp = os.path.join(_rawd, "old-manifest.json"); json.dump(_man, open(_manp, "w"))
+json.dump({"_meta": {"county": "Andrews", "county_fips": _sreg["Andrews"]["county_fips"], "kind": "sales", "parcels": 1}, "parcels": {"Z1": {"status": "DELINQUENT_TAX_SALE"}}},
+          open(os.path.join(_wcad, "Andrews.delinquency.sales.json"), "w"))
+_rp = SLS.run_all(registry=_wreg, index_dir=_six, cad_dir=_wcad, reports_dir=_wrep, ledger=True, from_manifest=_manp)
+_m = json.load(open(_wart))["_meta"]
+check(_rp["ok"] and not _rp["fresh"] and _m["source_date"] == "2026-08-01" and _m["retrieved_at"] == "2026-08-01T12:00:00+00:00"
+      and _m["replayed_at"] and _m["replayed_at"][:4] != "2026-08" and _m["manifest"] == _manp
+      and json.load(open(os.path.join(_wcad, "Andrews.delinquency.sales.json")))["_meta"].get("withdrawn") is None
+      and json.load(open(C2.LEDGER))["Linebarger:TX"]["latest_successful_at"] == _ok["retrieved_at"],
+      "a replay carries the snapshot's own date as the evidence date, records the replay separately, withdraws nothing, and does not pose as a new statewide read")
+_wq = json.load(open(os.path.join(_wrep, f"{_sfips}_sales_qa.json")))
+check(_wq["snapshot"]["replayed_at"] and _wq["source_date"] == "2026-08-01" and _wq["identifier_basis"] == "registry",
+      "the QA report says the run was a replay of a dated snapshot and names the identifier basis")
+# an incomplete manifest replays nothing
+_man2 = dict(_man, complete=False, problems=["short"]); _manp2 = os.path.join(_rawd, "bad-manifest.json"); json.dump(_man2, open(_manp2, "w"))
+check(not SLS.run_all(registry=_wreg, index_dir=_six, cad_dir=_wcad, reports_dir=_wrep, ledger=False, from_manifest=_manp2)["ok"],
+      "a manifest that describes an incomplete read cannot be replayed into a publication")
+# a fresh complete read that no longer names a county withdraws it; a county failing on its identifier basis is withdrawn too
+_fresh = SLS.run_all(registry=_wreg, index_dir=_six, cad_dir=_wcad, reports_dir=_wrep, ledger=False, fetch=_pager(_good, 5))
+_aw = json.load(open(os.path.join(_wcad, "Andrews.delinquency.sales.json")))["_meta"]
+check(_aw.get("withdrawn") is True and "names no property" in _aw["withdrawn_because"],
+      "on a fresh, complete read the county the list no longer names is withdrawn, with the reason")
+_wreg2 = {"Anderson": {k: v for k, v in _sreg["Anderson"].items() if k != "account_identifier"}}
+_two = [([_L(1, "A1"), _L(2, "A2")], False)]
+_bf = SLS.run_all(registry=_wreg2, index_dir=_six, cad_dir=_wcad, reports_dir=_wrep, ledger=False, fetch=_pager(_two, 2))
+_bm = json.load(open(_wart))["_meta"]
+check(not _bf["counties"]["Anderson"]["publishable"] and _bf["counties"]["Anderson"]["identifier_basis"] == "default"
+      and _bm.get("withdrawn") is True and "identifier basis" in _bm["withdrawn_because"],
+      "with no rule, crosswalk or registry statement, two corroborated matches do not establish the namespace: not published, and the earlier artifact is withdrawn with that reason")
+_bf2 = SLS.run_all(registry=_wreg2, index_dir=_six, cad_dir=_wcad, reports_dir=_wrep, ledger=False, fetch=_pager([([_L(i, f"A{i}") for i in (1, 2, 3, 4, 5)], False)], 5))
+check(_bf2["counties"]["Anderson"]["publishable"] and json.load(open(_wart))["_meta"]["identifier_basis"] == "default"
+      and json.load(open(os.path.join(_wrep, f"{_sfips}_sales_qa.json")))["identifier_basis_text"].startswith("verbatim equality"),
+      "five corroborated matches establish the verbatim basis and the QA says that is all it rests on")
+C2.RAW, C2.LEDGER = _RAW_WAS, _LEDGER_WAS
 
 print(f"\n{FAILED} FAILED" if FAILED else "\nall tax-delinquency tests passed")
 raise SystemExit(1 if FAILED else 0)

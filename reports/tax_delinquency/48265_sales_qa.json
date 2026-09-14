@@ -28,9 +28,12 @@
   "agreement": 1.0,
   "agrees": 7,
   "conflicts": 0,
+  "means": "proximity corroboration: `agrees` counts matched listings whose geocoded point lies within 2,000 m of the matched parcel's centroid; it corroborates a match made on the identifier and never makes one, and it does not place the point on the parcel",
   "tolerance_m": 2000.0,
   "unverifiable": 0
  },
+ "identifier_basis": "default",
+ "identifier_basis_text": "verbatim equality of the listing's account and ACRE's apn \u2014 no county rule, crosswalk or registry statement; the namespace is established only by the listings corroborated here",
  "invalid_record_count": 0,
  "kind": "sale_list",
  "listings": 9,
@@ -47,7 +50,12 @@
  "publishable": true,
  "reconciliation": null,
  "reject_reasons": [],
- "sha256": "006ddbbe7b29453140a173384eee0ddfd4819c3a410c7045e1dca9e7e2ba3ad2",
+ "sha256": "fa7df9ec4ebb7d2ba703de907f8609647095ef5fec3190d0fcbb6d3d312fd71a",
+ "snapshot": {
+  "manifest": "cad_local/raw/tax_delinquency/lgbs/2026-09-14/manifest.20260914T181317.json",
+  "replayed_at": null,
+  "retrieved_at": "2026-09-14T18:13:17+00:00"
+ },
  "source_date": "2026-09-14",
  "source_record_count": 7,
  "source_url": "https://taxsales.lgbs.com/api/property_sales/?area=TX",

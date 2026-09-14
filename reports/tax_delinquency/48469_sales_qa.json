@@ -24,7 +24,7 @@
  "excluded_not_real_by_master": 0,
  "findings": [
   {
-   "message": "1 listing(s) matched an account whose parcel lies more than 2,000 m from the listing's point and were detached as coincidences",
+   "message": "1 listing(s) matched an account whose parcel centroid lies more than 2,000 m from the listing's geocoded point and were detached as probable coincidences",
    "severity": "WARN"
   }
  ],
@@ -32,9 +32,12 @@
   "agreement": 0.9783,
   "agrees": 45,
   "conflicts": 1,
+  "means": "proximity corroboration: `agrees` counts matched listings whose geocoded point lies within 2,000 m of the matched parcel's centroid; it corroborates a match made on the identifier and never makes one, and it does not place the point on the parcel",
   "tolerance_m": 2000.0,
   "unverifiable": 0
  },
+ "identifier_basis": "rule",
+ "identifier_basis_text": "a measured account rule in normalize.py (strip_separators, upper), written from a count against this county's index",
  "invalid_record_count": 0,
  "kind": "sale_list",
  "listings": 55,
@@ -51,7 +54,12 @@
  "publishable": true,
  "reconciliation": null,
  "reject_reasons": [],
- "sha256": "d26cc2db9798c5617b9658df8d2415fd4b5e63f05b60a0159f42a59d0c0b038e",
+ "sha256": "fa7df9ec4ebb7d2ba703de907f8609647095ef5fec3190d0fcbb6d3d312fd71a",
+ "snapshot": {
+  "manifest": "cad_local/raw/tax_delinquency/lgbs/2026-09-14/manifest.20260914T181317.json",
+  "replayed_at": null,
+  "retrieved_at": "2026-09-14T18:13:17+00:00"
+ },
  "source_date": "2026-09-14",
  "source_record_count": 55,
  "source_url": "https://taxsales.lgbs.com/api/property_sales/?area=TX",

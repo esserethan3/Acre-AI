@@ -47,20 +47,41 @@ MATCHING IS THE RISK. The account number is whatever the county's collector
 uses, which in most counties IS the appraisal district's number ACRE keys on
 and in some is not (Bell's PACS prop_id, Tarrant's eleven-digit tax account).
 A coincidence of digits attaches a struck-off lot to a stranger's tract with
-the strongest label this layer prints, so every county goes through the gate a
-roll goes through — the match-rate floor — AND a check a roll cannot offer:
-each listing carries a point, and a match whose point lies more than
-GEO_TOLERANCE_M from the matched parcel's centroid is detached as a
-coincidence. A county whose attached listings mostly fail that check is not
-published at all, because its identifier is not the apn; a county with too few
-verifiable points to tell coincidence from identity is not published either.
+the strongest label this layer prints. So a match is made ONLY on an
+identifier — the county's crosswalk, a measured account rule in normalize.py,
+the registry's research statement of the collector's account, or, failing
+those, verbatim equality of the listing's account and ACRE's apn — and the
+basis is written into the county's QA report (identifier_basis). Then two
+things guard the identifier:
 
-The site's own Terms of Use say its "street addresses and geocoding
-information, in particular, are not reliable". That is why the point is used
-only to CHECK a match made on the account number and never to make one: a
-wrong point detaches a true match (a miss, which is the safe direction) and
-can never attach a false one. The first statewide read had 99% of matched
-points within 2 km of their parcel.
+  - PROXIMITY CORROBORATION. Each listing carries a geocoded point. A match
+    whose parcel centroid lies more than GEO_TOLERANCE_M from that point is
+    detached as a probable coincidence, and a county whose matches mostly
+    fail the test is not published. This corroborates a match; it does not
+    prove the point sits on the parcel (the site's own terms call its
+    geocoding "not reliable"), and it never MAKES a match. A wrong point
+    detaches a true match — a miss, the safe direction — and can never
+    attach a false one.
+  - MINIMUMS. Under the verbatim-equality basis the namespace is established
+    only by the listings themselves, so at least MIN_CORROBORATED_DEFAULT_BASIS
+    matches must be corroborated before the county publishes; with no point
+    to check at all, MIN_ATTACHED_UNVERIFIED matches; and the roll's 50%
+    match-rate floor is waived only where MIN_CORROBORATED_FOR_FLOOR_WAIVER
+    corroborated matches say the low rate is ACRE's coverage, not the
+    identifier.
+
+THE STATEWIDE READ IS ALL OR NOTHING. A list read page by page can be cut
+short (a page limit, a failed page), can move under the reader (a listing
+that shifts between pages is read twice or missed), and can come back short
+of the total the API itself reports. fetch_statewide verifies the read —
+terminal pagination, the reported total, contiguous offsets, no repeated
+page, no empty page before the last, unique listing ids — and writes a
+manifest beside the pages. An incomplete or malformed read publishes
+nothing, withdraws nothing and refreshes no date; the last complete snapshot
+stands with its own dates, and the failure is recorded in the ledger and
+shown by `cli.py status`. A replay from a manifest (--from-manifest) keeps
+the snapshot's original retrieval date as the evidence date and records the
+replay separately; a replay never withdraws a county.
 """
 from __future__ import annotations
 import argparse, hashlib, json, math, os, sys
@@ -87,27 +108,36 @@ KIND = "sales"                    # the artifact and QA suffix: <County>.delinqu
 RAW_KEY = "lgbs"                  # cad_local/raw/tax_delinquency/lgbs/<date>/ — the list is statewide, not one county's
 LEDGER_KEY = "Linebarger:TX"      # the statewide fetch in cad_local/.delinquency.json; per county it is "<County>:sales"
 PAGE = 1000
-MAX_PAGES = 200                   # a runaway pager stops here: 200,000 listings is not a plausible Texas
+MAX_PAGES = 200                   # a read that still has a next page here is INCOMPLETE, never accepted
 MAX_AGE_DAYS = 45                 # the list turns over on the first-Tuesday sale cycle; older than this is stale
-# A listing's point against the matched parcel's centroid. A section is 1.6 km
-# on a side, so its centroid is within ~1.2 km of any point on it; 2 km leaves
-# room for a geocoder that lands on the road rather than the tract, and still
-# catches a coincidental account in another part of the county.
+# PROXIMITY CORROBORATION: the listing's geocoded point against the matched
+# parcel's centroid. A section is 1.6 km on a side, so its centroid is within
+# ~1.2 km of any point on it; 2 km leaves room for a geocoder that lands on
+# the road rather than the tract, and still catches a coincidental account
+# in another part of the county. Within tolerance CORROBORATES the match; it
+# does not place the point on the parcel.
 GEO_TOLERANCE_M = 2000.0
-# Below this share of agreeing points among the verifiable attached listings,
+# Below this share of corroborated matches among those with a point to check,
 # the county's identifier is not its apn and nothing is published.
 MIN_GEO_AGREEMENT = 0.80
 # A county with no verifiable point at all publishes only if this many
 # listings attached: at a ~2% coincidence rate (Bell's measured 144 of 8,307)
 # the chance that three or more of five attach by accident is under 0.01%.
 MIN_ATTACHED_UNVERIFIED = 5
-# With at least this many attached listings checked against their points and
-# agreeing, the identifier is established by the points themselves, and the
-# roll's match-rate floor becomes a warning about ACRE's coverage rather than
-# a verdict on the identifier: Harris attaches 184 of 386 listings and every
-# one of the 184 but two sits on its parcel — the other 200 are accounts the
-# ACRE index does not carry, not accidents.
-MIN_GEO_VERIFIED_FOR_IDENTITY = 20
+# With at least this many attached listings corroborated by proximity, a low
+# match rate is read as ACRE's coverage rather than a wrong identifier, and
+# the roll's 50% floor becomes a warning: Harris attaches 184 of 386 listings
+# under its registry-stated HCAD account, 182 of them within 2 km of their
+# parcel's centroid — the other 200 are accounts the ACRE index does not
+# carry, not accidents.
+MIN_CORROBORATED_FOR_FLOOR_WAIVER = 20
+# Under the verbatim-equality basis nothing but the listings themselves says
+# the collector's account is the apn, so this many corroborated matches are
+# needed before the county publishes. At Bell's measured coincidence rate
+# (144 of 8,307 accounts, 1.7%) and a ~1% chance that a coincidental parcel
+# also lies within 2 km, five corroborated matches by accident is ~1e-19;
+# one or two is a namespace nobody has established.
+MIN_CORROBORATED_DEFAULT_BASIS = 5
 
 # The source's own vocabulary, mapped to what this layer may say.
 KINDS = {
@@ -130,50 +160,143 @@ def log(county: str, msg: str) -> None:
 
 # --------------------------------------------------------------------- fetch
 
-def fetch_statewide(*, from_file: str | None = None) -> dict:
-    """Every page of the list, each retained as its own immutable snapshot
-    under cad_local/raw/tax_delinquency/lgbs/<date>/. Returns a record with
-    the rows, the page paths, and one digest over the pages' checksums so a
-    later run can tell an unchanged list from a republished one.
+def verify_pages(pages: list, total, *, max_pages: int = MAX_PAGES) -> list:
+    """Every way a paged read can be short or malformed, as a list of problems;
+    [] means the read is complete and well-formed. Each page is
+    {"offset", "n", "sha256", "uids", "next"} in the order read."""
+    problems = []
+    if not pages:
+        return ["no page was read"]
+    if pages[-1].get("next"):
+        problems.append(f"the last page read still points to a next page — the read stopped early "
+                        f"(page limit {max_pages}) and the list is not all here")
+    rows = sum(p["n"] for p in pages)
+    if total is None:
+        problems.append("the API reported no total count to check the read against")
+    elif rows != total:
+        problems.append(f"{rows:,} listings read against a total of {total:,} the API reports")
+    shas = [p["sha256"] for p in pages]
+    if len(set(shas)) != len(shas):
+        problems.append("a page came back byte-identical to an earlier page of the same read")
+    for p in pages:
+        if p["n"] == 0 and (p is not pages[-1] or p.get("next")):
+            problems.append(f"an empty page at offset {p['offset']:,} in the middle of the list")
+    off = 0
+    for p in pages:
+        if p["offset"] != off:
+            problems.append(f"the page at offset {p['offset']:,} does not follow the {off:,} listings before it")
+        off += p["n"]
+    uids = [u for p in pages for u in p["uids"]]
+    if any(u is None for u in uids):
+        problems.append("a listing carries no id")
+    dup = len(uids) - len(set(uids))
+    if dup:
+        problems.append(f"{dup} listing id(s) appear on more than one page — the list moved while it was read")
+    return problems
 
-    `from_file` reads a saved response (a list, or a {"results": [...]} page)
-    instead of the network — for a dry run over a snapshot already on disk."""
+
+def _page_meta(offset: int, results: list, snap: dict, doc: dict) -> dict:
+    return {"offset": offset, "n": len(results), "sha256": snap["sha256"], "path": snap["path"],
+            "bytes": snap.get("bytes"), "reused": bool(snap.get("reused")), "next": bool(doc.get("next")),
+            "uids": [r.get("uid") for r in results]}
+
+
+def write_manifest(meta: dict, directory: str | None = None) -> str:
+    """The read, as a file beside its pages: what was fetched, when, whether it
+    is complete, and why not. Written for complete and incomplete reads alike,
+    so a failure is on disk and not only in a log."""
+    d = directory or C.raw_dir(RAW_KEY)
+    os.makedirs(d, exist_ok=True)
+    stamp = meta["retrieved_at"].replace(":", "").replace("-", "")[:15]
+    path = C._unique(os.path.join(d, f"manifest.{stamp}.json"))
+    slim = dict(meta, pages=[{k: v for k, v in p.items() if k != "uids"} for p in meta["pages"]])
+    with open(path + ".tmp", "w", encoding="utf-8") as fh:
+        json.dump(slim, fh, indent=1, sort_keys=True)
+    os.replace(path + ".tmp", path)
+    return path
+
+
+def fetch_statewide(*, from_file: str | None = None, from_manifest: str | None = None,
+                    max_pages: int = MAX_PAGES, fetch=None) -> dict:
+    """Every page of the list, each retained as its own immutable snapshot
+    under cad_local/raw/tax_delinquency/lgbs/<date>/, VERIFIED complete
+    (verify_pages) and described by a manifest beside the pages. Returns a
+    record with the rows, the pages, one digest over the pages' checksums,
+    and `ok`/`complete` — a read with problems is ok=False and nothing
+    downstream runs on it.
+
+    `from_manifest` replays a snapshot already on disk: the rows come from the
+    manifest's pages, `retrieved_at` and `source_date` are the ORIGINAL read's
+    (the evidence was observed then, not now), `replayed_at` is now, and
+    `fresh` is False so the caller withdraws nothing. `from_file` reads a
+    saved response (a flat list, or a {"results": [...]} page) the same way,
+    dated by the file's own modification time. `fetch` is the page fetcher,
+    C.fetch by default — a test hands in its own."""
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    if from_manifest:
+        with open(from_manifest, encoding="utf-8") as fh:
+            man = json.load(fh)
+        rows = []
+        for pg in man.get("pages") or []:
+            with open(pg["path"], encoding="utf-8") as fh:
+                doc = json.load(fh)
+            rows.extend(doc.get("results") or [])
+        complete = bool(man.get("complete"))
+        return {"ok": complete, "complete": complete, "fresh": False, "rows": rows,
+                "pages": [pg["path"] for pg in man.get("pages") or []], "sha256": man.get("sha256"),
+                "retrieved_at": man.get("retrieved_at"), "source_date": man.get("source_date"),
+                "replayed_at": now, "source_url": man.get("source_url"), "count": man.get("count"),
+                "manifest": from_manifest, "problems": man.get("problems") or ([] if complete else ["the manifest is not complete"]),
+                "error": None if complete else "the manifest describes an incomplete read; nothing is published from it"}
     if from_file:
         with open(from_file, encoding="utf-8") as fh:
             doc = json.load(fh)
         rows = doc if isinstance(doc, list) else list(doc.get("results") or [])
         with open(from_file, "rb") as fh:
             sha = hashlib.sha256(fh.read()).hexdigest()
-        return {"ok": True, "rows": rows, "pages": [from_file], "sha256": sha, "retrieved_at": now,
-                "source_url": from_file, "count": len(rows), "from_file": True}
-    rows, pages, shas, offset, total = [], [], [], 0, None
-    for _ in range(MAX_PAGES):
+        observed = datetime.fromtimestamp(os.path.getmtime(from_file), timezone.utc)
+        return {"ok": True, "complete": None, "fresh": False, "rows": rows, "pages": [from_file], "sha256": sha,
+                "retrieved_at": observed.isoformat(timespec="seconds"), "source_date": observed.date().isoformat(),
+                "replayed_at": now, "source_url": from_file, "count": len(rows), "from_file": True, "problems": []}
+    fetch = fetch or C.fetch
+    rows, pages, offset, total, error = [], [], 0, None, None
+    for _ in range(max_pages):
         url = f"{API}?area=TX&limit={PAGE}&offset={offset}"
-        snap = C.fetch(url, RAW_KEY, filename=f"property_sales_TX_{offset:06d}.json", expect="text")
+        snap = fetch(url, RAW_KEY, filename=f"property_sales_TX_{offset:06d}.json", expect="text")
         if not snap.get("ok"):
-            return {"ok": False, "error": snap.get("error"), "retrieved_at": now, "source_url": url,
-                    "rows": rows, "pages": pages, "http_status": snap.get("http_status")}
+            error = f"page at offset {offset:,}: {snap.get('error')}"
+            break
         try:
             with open(snap["path"], encoding="utf-8") as fh:
                 doc = json.load(fh)
         except ValueError as e:
-            return {"ok": False, "error": f"page at offset {offset} is not JSON: {e}", "retrieved_at": now,
-                    "source_url": url, "rows": rows, "pages": pages}
+            error = f"page at offset {offset:,} is not JSON: {e}"
+            break
         results = doc.get("results") if isinstance(doc, dict) else None
-        if results is None:
-            return {"ok": False, "error": f"page at offset {offset} carries no results envelope", "retrieved_at": now,
-                    "source_url": url, "rows": rows, "pages": pages}
-        pages.append(snap["path"]); shas.append(snap["sha256"])
-        total = doc.get("count", total)
+        if not isinstance(results, list):
+            error = f"page at offset {offset:,} carries no results envelope"
+            break
+        pages.append(_page_meta(offset, results, snap, doc))
+        if doc.get("count") is not None:
+            total = doc.get("count")
         rows.extend(results)
         offset += len(results)
         if not doc.get("next") or not results:
             break
-    digest = hashlib.sha256("\n".join(shas).encode()).hexdigest()
-    return {"ok": True, "rows": rows, "pages": pages, "sha256": digest, "retrieved_at": now,
-            "source_url": f"{API}?area=TX", "count": total, "bytes": sum(os.path.getsize(p) for p in pages),
-            "path": os.path.dirname(pages[0]) if pages else None}
+    problems = ([error] if error else []) + verify_pages(pages, total, max_pages=max_pages)
+    complete = not problems
+    digest = hashlib.sha256("\n".join(p["sha256"] for p in pages).encode()).hexdigest() if pages else None
+    meta = {"source_url": f"{API}?area=TX", "retrieved_at": now, "source_date": now[:10], "count": total,
+            "rows": len(rows), "unique_ids": len({u for p in pages for u in p["uids"]}), "pages": pages,
+            "sha256": digest, "complete": complete, "problems": problems, "parser": PARSER}
+    manifest = write_manifest(meta)
+    out = {"ok": complete, "complete": complete, "fresh": True, "rows": rows, "pages": [p["path"] for p in pages],
+           "sha256": digest, "retrieved_at": now, "source_date": now[:10], "source_url": meta["source_url"],
+           "count": total, "bytes": sum(p.get("bytes") or 0 for p in pages), "manifest": manifest, "problems": problems,
+           "path": os.path.dirname(pages[0]["path"]) if pages else None}
+    if not complete:
+        out["error"] = "incomplete or malformed read: " + "; ".join(problems)
+    return out
 
 
 # ------------------------------------------------------------------- records
@@ -272,6 +395,26 @@ def records_for(county: str, fips: str, rows: list, source: dict) -> tuple[list,
 
 # ---------------------------------------------------------------- geometry
 
+def identifier_basis(county: str, cfg: dict, crosswalk) -> tuple[str, str]:
+    """What says the listing's account number names an ACRE parcel at all.
+    In order of strength: the county's crosswalk; a measured account rule in
+    normalize.py; the registry's research statement of the collector's
+    account; and, failing all three, verbatim equality of the two strings —
+    a basis the listings themselves must establish (MIN_CORROBORATED_DEFAULT_BASIS)."""
+    if crosswalk:
+        return "crosswalk", (f"a crosswalk from the collector's account to the parcel ({crosswalk.confidence}, "
+                             f"{len(crosswalk):,} accounts) — data/tax_delinquency/crosswalks or cad_local/crosswalks")
+    rule = N.COUNTY_ACCOUNT_RULES.get(county)
+    if rule:
+        how = ", ".join(k for k in ("strip_separators", "upper") if rule.get(k)) + (f", zero_pad {rule['zero_pad']}" if rule.get("zero_pad") else "")
+        return "rule", f"a measured account rule in normalize.py ({how}), written from a count against this county's index"
+    said = str((cfg or {}).get("account_identifier") or "").strip()
+    if said and not said.lower().startswith("not established"):
+        return "registry", f"the registry's research statement of the collector's account: {said[:200]}"
+    return "default", ("verbatim equality of the listing's account and ACRE's apn — no county rule, crosswalk or registry "
+                       "statement; the namespace is established only by the listings corroborated here")
+
+
 def haversine_m(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
     p1, p2 = math.radians(lat1), math.radians(lat2)
     dp, dl = p2 - p1, math.radians(lon2 - lon1)
@@ -298,9 +441,12 @@ def centroids(county: str, apns: list, index_dir: str = M.INDEX_DIR) -> dict:
 
 
 def geo_check(records: list, points: dict, cent: dict, report: dict, *, tolerance_m: float = GEO_TOLERANCE_M) -> dict:
-    """Detach every attached record whose listing point lies more than
-    `tolerance_m` from the matched parcel's centroid, and rewrite the match
-    report to say so. Returns the geo block for the QA record."""
+    """PROXIMITY CORROBORATION. Detach every attached record whose listing
+    point lies more than `tolerance_m` from the matched parcel's centroid,
+    and rewrite the match report to say so. Returns the geo block for the QA
+    record: `agrees` is the count corroborated (within tolerance), never a
+    claim that the point sits on the parcel. This only ever removes a match;
+    the match itself was made on the identifier."""
     agrees = conflicts = unverifiable = 0
     for r in records:
         if not r.parcel_id:
@@ -323,7 +469,10 @@ def geo_check(records: list, points: dict, cent: dict, report: dict, *, toleranc
         report["match_rate"] = round(report["attached"] / report["records"], 4) if report["records"] else 0.0
     verifiable = agrees + conflicts
     return {"tolerance_m": tolerance_m, "agrees": agrees, "conflicts": conflicts, "unverifiable": unverifiable,
-            "agreement": round(agrees / verifiable, 4) if verifiable else None}
+            "agreement": round(agrees / verifiable, 4) if verifiable else None,
+            "means": (f"proximity corroboration: `agrees` counts matched listings whose geocoded point lies within "
+                      f"{int(tolerance_m):,} m of the matched parcel's centroid; it corroborates a match made on the "
+                      f"identifier and never makes one, and it does not place the point on the parcel")}
 
 
 # ------------------------------------------------------------------ one county
@@ -339,6 +488,7 @@ def run_county(county: str, cfg: dict, rows: list, source: dict, *, dry: bool = 
     records, dupes = M.dedupe(records)
     keys = M.ParcelKeys.from_index(county, index_dir)
     crosswalk = M.load_crosswalk(county)
+    basis, basis_text = identifier_basis(county, cfg, crosswalk)
     records, not_real = M.split_by_master(records, crosswalk, county)
     report = M.match_records(records, keys, crosswalk=crosswalk, crosswalk_only=bool(ing.get("crosswalk_only")))
     report["duplicates"] = dupes
@@ -348,12 +498,15 @@ def run_county(county: str, cfg: dict, rows: list, source: dict, *, dry: bool = 
 
     log(county, f"{len(rows):,} listings, {len(records):,} live records, {len(rejects)} rejected, "
                 f"{sum(excluded.values())} not live, {len(not_real)} not real property; "
-                f"{report['attached']:,} attached ({report['match_rate']:.1%}), points: {geo['agrees']} agree, "
-                f"{geo['conflicts']} conflict, {geo['unverifiable']} unverifiable")
+                f"{report['attached']:,} attached ({report['match_rate']:.1%}) on {basis}; proximity: {geo['agrees']} within "
+                f"{int(GEO_TOLERANCE_M):,} m, {geo['conflicts']} beyond, {geo['unverifiable']} without a point")
     qa = V.check_run(county, records, rejects, report, previous=AG.previous_qa(fips, reports_dir, KIND),
                      source=source, max_age_days=MAX_AGE_DAYS, require_year=False, require_money=False,
                      kind="sale_list", min_match_rate=None)
     qa.update({"partial_signal": True, "provider": PROVIDER, "geo": geo,
+               "identifier_basis": basis, "identifier_basis_text": basis_text,
+               "snapshot": {"retrieved_at": source.get("retrieved_at"), "replayed_at": source.get("replayed_at"),
+                            "manifest": os.path.relpath(source["manifest"], ROOT) if source.get("manifest") else None},
                "listings": len(rows), "live_listings": len(records) + len(not_real),
                "excluded": dict(excluded), "excluded_not_real_by_master": len(not_real),
                "by_sale_type": dict(Counter(str(r.get("sale_type") or "").upper() for r in rows)),
@@ -361,8 +514,10 @@ def run_county(county: str, cfg: dict, rows: list, source: dict, *, dry: bool = 
                "parcels_named": len({r.parcel_id for r in records if r.parcel_id}),
                "means": "a tax-sale list names properties in the foreclosure process; a parcel absent from it is "
                         "not thereby current, and this county's count is kept apart from the seven"})
-    # THE IDENTIFIER GATE, in three cases. The points decide where they can;
-    # where they cannot, the roll's floor and a minimum count stand in.
+    # THE IDENTIFIER GATE. The match is made on the identifier basis; the
+    # proximity corroboration and the minimums decide whether the basis holds
+    # for this county; where no point can be checked, the roll's floor and a
+    # minimum count stand in.
     if records:
         verified, mr = geo["agrees"], report["match_rate"]
         if report["attached"] == 0:
@@ -371,8 +526,14 @@ def run_county(county: str, cfg: dict, rows: list, source: dict, *, dry: bool = 
                 f"this county's apn (or the crosswalk does not reach it); nothing is published"})
         elif geo["agreement"] is not None and geo["agreement"] < MIN_GEO_AGREEMENT:
             qa["findings"].append({"severity": "FAIL", "message":
-                f"only {geo['agreement']:.0%} of the attached listings' points fall within {int(GEO_TOLERANCE_M):,} m of "
-                f"the matched parcel — the account identifier is not this county's apn; nothing is published"})
+                f"only {geo['agreement']:.0%} of the attached listings are corroborated by proximity (point within "
+                f"{int(GEO_TOLERANCE_M):,} m of the matched parcel's centroid) — the account identifier is not this "
+                f"county's apn; nothing is published"})
+        elif basis == "default" and verified < MIN_CORROBORATED_DEFAULT_BASIS:
+            qa["findings"].append({"severity": "FAIL", "message":
+                f"this county has no account rule, crosswalk or registry statement of its identifier, and {verified} "
+                f"proximity-corroborated match(es) are too few to establish that the collector's account is the apn "
+                f"(the floor is {MIN_CORROBORATED_DEFAULT_BASIS}); nothing is published"})
         elif geo["agreement"] is None and mr < V.MIN_MATCH_RATE:
             qa["findings"].append({"severity": "FAIL", "message":
                 f"only {mr:.1%} of records matched a parcel and no listing carries a point to check the matches against — "
@@ -381,44 +542,55 @@ def run_county(county: str, cfg: dict, rows: list, source: dict, *, dry: bool = 
             qa["findings"].append({"severity": "FAIL", "message":
                 f"{report['attached']} listing(s) attached and none carries a point that can be checked against the parcel — "
                 f"too few to tell a coincidence of digits from an identifier; nothing is published"})
-        elif mr < V.MIN_MATCH_RATE and verified < MIN_GEO_VERIFIED_FOR_IDENTITY:
+        elif mr < V.MIN_MATCH_RATE and verified < MIN_CORROBORATED_FOR_FLOOR_WAIVER:
             qa["findings"].append({"severity": "FAIL", "message":
-                f"only {mr:.1%} of records matched a parcel, and {verified} verified point(s) are too few to establish the "
-                f"identifier on their own (the floor is {MIN_GEO_VERIFIED_FOR_IDENTITY}); nothing is published"})
+                f"only {mr:.1%} of records matched a parcel, and {verified} proximity-corroborated match(es) are too few to "
+                f"read the low rate as ACRE's coverage rather than a wrong identifier (the floor is "
+                f"{MIN_CORROBORATED_FOR_FLOOR_WAIVER}); nothing is published"})
         elif mr < V.MIN_MATCH_RATE:
             qa["findings"].append({"severity": "WARN", "message":
-                f"only {mr:.1%} of records matched a parcel; the {verified} that did sit on their parcels, so the identifier "
-                f"is the apn and the {report['unmatched']} unmatched listings are accounts the ACRE index does not carry — "
-                f"nothing is inferred about them"})
+                f"only {mr:.1%} of records matched a parcel; {verified} of the matches are corroborated by proximity, so the "
+                f"low rate is read as coverage — the {report['unmatched']} unmatched listings are accounts the ACRE index "
+                f"does not carry — and nothing is inferred about them"})
         if geo["conflicts"]:
             qa["findings"].append({"severity": "WARN", "message":
-                f"{geo['conflicts']} listing(s) matched an account whose parcel lies more than {int(GEO_TOLERANCE_M):,} m "
-                f"from the listing's point and were detached as coincidences"})
+                f"{geo['conflicts']} listing(s) matched an account whose parcel centroid lies more than {int(GEO_TOLERANCE_M):,} m "
+                f"from the listing's geocoded point and were detached as probable coincidences"})
     qa["publishable"] = not any(f["severity"] == "FAIL" for f in qa["findings"])
+    # A failure on the identifier itself — nothing matched, proximity refuted
+    # the matches, or the basis is not established — is a finding about the
+    # county, not about this read; an artifact written under a weaker rule
+    # must not stand on it (run_all withdraws it on a fresh, complete read).
+    basis_failed = any(f["severity"] == "FAIL" and ("identifier" in f["message"] or "nothing is published" in f["message"])
+                       for f in qa["findings"])
     for line in V.format_findings(qa).splitlines():
         log(county, line)
 
     summary = {"county": county, "fips": fips, "listings": len(rows), "records": len(records), "rejected": len(rejects),
                "attached": report["attached"], "unmatched": report["unmatched"], "match_rate": report["match_rate"],
-               "parcels": qa["parcels_named"], "geo": geo, "publishable": qa["publishable"], "excluded": dict(excluded)}
+               "parcels": qa["parcels_named"], "geo": geo, "publishable": qa["publishable"], "excluded": dict(excluded),
+               "identifier_basis": basis, "basis_failed": basis_failed}
     if not qa["publishable"]:
         log(county, "NOT PUBLISHED — no sales artifact written for this county")
         if not dry:
             AG.write_qa(fips, qa, reports_dir=reports_dir, kind=KIND)
             if ledger:
-                C.record_run(f"{county}:sales", {"ok": False, "error": "qa failed", "retrieved_at": source.get("retrieved_at")})
+                C.record_run(f"{county}:sales", {"ok": False, "error": "qa failed",
+                                                 "retrieved_at": datetime.now(timezone.utc).isoformat(timespec="seconds")})
         return summary
     payload = AG.build(county, fips, records, meta={"kind": KIND, "partial_signal": True, "provider": PROVIDER,
                                                     "source_name": SOURCE_NAME, "source_url": source.get("source_url"),
                                                     "source_date": source.get("source_date"),
-                                                    "retrieved_at": source.get("retrieved_at"), "sha256": source.get("sha256")})
+                                                    "retrieved_at": source.get("retrieved_at"), "replayed_at": source.get("replayed_at"),
+                                                    "manifest": source.get("manifest"), "sha256": source.get("sha256"),
+                                                    "identifier_basis": basis})
     if dry:
         log(county, f"DRY RUN — would write {payload['_meta']['parcels']:,} parcel summaries")
         return summary
     p, _r = AG.write(county, payload, records, cad_dir=cad_dir, kind=KIND)
     AG.write_qa(fips, qa, reports_dir=reports_dir, kind=KIND)
     if ledger:
-        C.record_run(f"{county}:sales", {"ok": True, "retrieved_at": source.get("retrieved_at"),
+        C.record_run(f"{county}:sales", {"ok": True, "retrieved_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                                          "source_url": source.get("source_url"), "source_date": source.get("source_date"),
                                          "sha256": source.get("sha256"), "parser": PARSER, "path": source.get("path"),
                                          "records_ingested": len(records), "records_rejected": len(rejects),
@@ -429,12 +601,15 @@ def run_county(county: str, cfg: dict, rows: list, source: dict, *, dry: bool = 
 
 
 def withdraw(county: str, cfg: dict, source: dict, *, dry: bool = False, cad_dir: str = AG.CAD,
-             reports_dir: str = AG.REPORTS, ledger: bool = True) -> dict:
-    """A county with a sales artifact that the fresh list no longer names at
-    all: the artifact is rewritten EMPTY, so the stamping pass clears the
-    stage from its parcels, and the QA report says the listings were
-    withdrawn. Leaving the old artifact would keep telling a buyer a sale is
-    scheduled after the list stopped saying so."""
+             reports_dir: str = AG.REPORTS, ledger: bool = True,
+             reason: str = "the list names no property in this county now") -> dict:
+    """A county with a sales artifact that a FRESH, COMPLETE read of the list
+    no longer supports — the list no longer names it, or the county's
+    identifier basis failed the gate: the artifact is rewritten EMPTY, so the
+    stamping pass clears the stage from its parcels, and the QA report says
+    why. Leaving the old artifact would keep telling a buyer a sale is
+    scheduled after the list stopped saying so. Never called on a replay or an
+    unverified read (run_all's may_withdraw)."""
     fips = str(cfg["county_fips"])
     prev = AG.previous_qa(fips, reports_dir, KIND) or {}
     qa = {"kind": "sale_list", "county": county, "county_fips": fips, "checked_at": date.today().isoformat(),
@@ -442,47 +617,56 @@ def withdraw(county: str, cfg: dict, source: dict, *, dry: bool = False, cad_dir
           "parser": PARSER, "partial_signal": True, "provider": PROVIDER, "listings": 0, "live_listings": 0,
           "source_record_count": 0, "parsed_record_count": 0, "invalid_record_count": 0, "attached": 0, "unmatched": 0,
           "match_rate": None, "parcels_named": 0, "publishable": True,
+          "withdrawn_because": reason,
           "findings": [{"severity": "WARN", "message":
-                        f"the list names no property in this county now; the previous run's {prev.get('parcels_named') or 0} "
+                        f"{reason}; the previous run's {prev.get('parcels_named') or 0} "
                         f"parcel(s) are withdrawn and the artifact is empty"}]}
     if not dry:
         AG.write(county, {"_meta": {"kind": KIND, "partial_signal": True, "provider": PROVIDER, "county": county,
-                                    "county_fips": fips, "parcels": 0, "records": 0, "withdrawn": True,
+                                    "county_fips": fips, "parcels": 0, "records": 0, "withdrawn": True, "withdrawn_because": reason,
                                     "source_url": source.get("source_url"), "source_date": source.get("source_date"),
-                                    "retrieved_at": source.get("retrieved_at"), "built": date.today().isoformat()},
+                                    "retrieved_at": source.get("retrieved_at"), "manifest": source.get("manifest"),
+                                    "built": date.today().isoformat()},
                           "parcels": {}}, [], cad_dir=cad_dir, kind=KIND)
         AG.write_qa(fips, qa, reports_dir=reports_dir, kind=KIND)
         if ledger:
             C.record_run(f"{county}:sales", {"ok": True, "retrieved_at": source.get("retrieved_at"), "records_ingested": 0,
                                              "records_matched": 0, "records_unmatched": 0, "source_date": source.get("source_date")})
-    log(county, "the list no longer names this county — artifact emptied, previous stamps will clear")
+    log(county, f"withdrawn — {reason}; artifact emptied, previous stamps will clear")
     return {"county": county, "fips": fips, "listings": 0, "records": 0, "attached": 0, "parcels": 0,
-            "publishable": True, "withdrawn": True}
+            "publishable": True, "withdrawn": True, "withdrawn_because": reason}
 
 
 # ------------------------------------------------------------- the whole list
 
 def run_all(counties: list | None = None, *, dry: bool = False, from_file: str | None = None,
-            registry: dict | None = None, index_dir: str = M.INDEX_DIR, cad_dir: str = AG.CAD,
-            reports_dir: str = AG.REPORTS, ledger: bool = True) -> dict:
+            from_manifest: str | None = None, registry: dict | None = None, index_dir: str = M.INDEX_DIR,
+            cad_dir: str = AG.CAD, reports_dir: str = AG.REPORTS, ledger: bool = True, fetch=None) -> dict:
     registry = registry or R.load()
-    snap = fetch_statewide(from_file=from_file)
+    snap = fetch_statewide(from_file=from_file, from_manifest=from_manifest, fetch=fetch)
     if not snap.get("ok"):
-        print(f"[sales] FETCH FAILED: {snap.get('error')} — no county touched", flush=True)
-        if ledger and not dry:
-            C.record_run(LEDGER_KEY, dict(snap, ok=False))
-        return {"ok": False, "error": snap.get("error")}
-    today = date.today().isoformat()
-    source = {"source_name": SOURCE_NAME, "source_url": snap["source_url"], "source_date": today,
-              "retrieved_at": snap["retrieved_at"], "sha256": snap["sha256"], "path": snap.get("path"), "parser": PARSER}
+        print(f"[sales] FETCH NOT ACCEPTED: {snap.get('error')} — no county touched, nothing withdrawn, no date refreshed"
+              + (f"; manifest {os.path.relpath(snap['manifest'], ROOT)}" if snap.get("manifest") else ""), flush=True)
+        if ledger and not dry and snap.get("fresh"):
+            C.record_run(LEDGER_KEY, {"ok": False, "error": snap.get("error"), "retrieved_at": snap.get("retrieved_at")})
+        return {"ok": False, "error": snap.get("error"), "problems": snap.get("problems"), "manifest": snap.get("manifest")}
+    # The evidence date is the day the list was READ, which for a replay is
+    # the original read, never today.
+    source = {"source_name": SOURCE_NAME, "source_url": snap["source_url"], "source_date": snap["source_date"],
+              "retrieved_at": snap["retrieved_at"], "replayed_at": snap.get("replayed_at"), "manifest": snap.get("manifest"),
+              "sha256": snap["sha256"], "path": snap.get("path"), "parser": PARSER}
     by, unplaced = split_by_county(snap["rows"], registry)
     tx = sum(len(v) for v in by.values())
-    print(f"[sales] {len(snap['rows']):,} listings fetched, {tx:,} in Texas across {len(by)} counties, "
-          f"{len(unplaced)} not placed in a county, {len(snap['rows']) - tx - len(unplaced):,} outside Texas", flush=True)
-    if ledger and not dry:
+    print(f"[sales] {len(snap['rows']):,} listings {'replayed from ' + str(snap.get('manifest') or snap.get('source_url')) + ' (read ' + str(snap['source_date']) + ')' if not snap.get('fresh') else 'fetched'}, "
+          f"{tx:,} in Texas across {len(by)} counties, {len(unplaced)} not placed in a county, "
+          f"{len(snap['rows']) - tx - len(unplaced):,} outside Texas", flush=True)
+    if ledger and not dry and snap.get("fresh"):
         C.record_run(LEDGER_KEY, {"ok": True, "retrieved_at": snap["retrieved_at"], "source_url": snap["source_url"],
-                                  "source_date": today, "sha256": snap["sha256"], "bytes": snap.get("bytes"),
+                                  "source_date": snap["source_date"], "sha256": snap["sha256"], "bytes": snap.get("bytes"),
                                   "path": snap.get("path"), "parser": PARSER, "records_ingested": tx})
+    # A county drops off the list only on a FRESH, COMPLETE read. A replay or
+    # a partial read can never withdraw a signal.
+    may_withdraw = bool(snap.get("fresh")) and snap.get("complete") is True
     wanted = set(counties) if counties else None
     out = {"ok": True, "retrieved_at": snap["retrieved_at"], "listings": len(snap["rows"]), "texas": tx,
            "counties": {}, "unplaced": len(unplaced)}
@@ -494,15 +678,29 @@ def run_all(counties: list | None = None, *, dry: bool = False, from_file: str |
             continue
         rows = by.get(name) or []
         if not rows:
-            if os.path.exists(AG.parcel_file(name, cad_dir, KIND)):
+            if not os.path.exists(AG.parcel_file(name, cad_dir, KIND)):
+                log(name, "the list names no property here and no artifact exists — nothing to do")
+            elif may_withdraw:
                 out["counties"][name] = withdraw(name, cfg, source, dry=dry, cad_dir=cad_dir, reports_dir=reports_dir, ledger=ledger)
             else:
-                log(name, "the list names no property here and no artifact exists — nothing to do")
+                log(name, "the list names no property here, but this is a replay or an unverified read — the artifact stands")
             continue
-        out["counties"][name] = run_county(name, cfg, rows, source, dry=dry, index_dir=index_dir,
-                                           cad_dir=cad_dir, reports_dir=reports_dir, ledger=ledger)
-    # Counties that had an artifact and are not on the list at all any more.
-    if wanted is None and not from_file:
+        res = run_county(name, cfg, rows, source, dry=dry, index_dir=index_dir,
+                         cad_dir=cad_dir, reports_dir=reports_dir, ledger=ledger)
+        out["counties"][name] = res
+        # An artifact written under an earlier rule, now failing on the
+        # identifier itself: withdrawn, on a fresh complete read only.
+        art = AG.parcel_file(name, cad_dir, KIND)
+        if res.get("basis_failed") and may_withdraw and not dry and os.path.exists(art):
+            with open(art, encoding="utf-8") as fh:
+                already = bool(((json.load(fh) or {}).get("_meta") or {}).get("withdrawn"))
+            if not already:
+                w = withdraw(name, cfg, source, dry=dry, cad_dir=cad_dir, reports_dir=reports_dir, ledger=ledger,
+                             reason="the county's identifier basis failed the gate on this read")
+                res["withdrawn"], res["withdrawn_because"] = True, w["withdrawn_because"]
+    # Counties that had an artifact and are not on the list at all any more —
+    # only ever on a fresh, complete read of the whole list.
+    if wanted is None and may_withdraw:
         for name in sorted(registry):
             if name not in by and os.path.exists(AG.parcel_file(name, cad_dir, KIND)):
                 doc = json.load(open(AG.parcel_file(name, cad_dir, KIND), encoding="utf-8"))
@@ -512,6 +710,7 @@ def run_all(counties: list | None = None, *, dry: bool = False, from_file: str |
                                                  reports_dir=reports_dir, ledger=ledger)
     pub = [n for n, s in out["counties"].items() if s.get("publishable") and not s.get("withdrawn")]
     out["published"] = len(pub)
+    out["fresh"], out["complete"], out["manifest"], out["source_date"] = snap.get("fresh"), snap.get("complete"), snap.get("manifest"), snap["source_date"]
     out["parcels"] = sum(s.get("parcels", 0) for s in out["counties"].values())
     print(f"[sales] {len(pub)} counties published, {len(out['counties']) - len(pub)} not, "
           f"{out['parcels']:,} parcels named" + (" (DRY RUN)" if dry else ""), flush=True)
@@ -522,9 +721,10 @@ def main(argv: list | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--county", action="append", help="one county (repeatable); default every county the list names")
     ap.add_argument("--dry-run", action="store_true")
-    ap.add_argument("--from-file", help="a saved response instead of the network")
+    ap.add_argument("--from-file", help="a saved response instead of the network (dated by the file's mtime; never withdraws)")
+    ap.add_argument("--from-manifest", help="replay a snapshot from its manifest, keeping the original read's date; never withdraws")
     a = ap.parse_args(argv)
-    res = run_all(a.county, dry=a.dry_run, from_file=a.from_file)
+    res = run_all(a.county, dry=a.dry_run, from_file=a.from_file, from_manifest=a.from_manifest)
     return 0 if res.get("ok") else 1
 
 

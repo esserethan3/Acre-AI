@@ -39,107 +39,109 @@ The taxing units' delinquent-tax counsel publishes the properties it has in the 
 
 | Signal | Counties | Parcels named | Means |
 |---|---:|---:|---|
-| Sale list names parcels, gate passed | 39 | 2,621 | the delinquent-tax counsel's tax-sale list names parcels here and the run's gate passed (reports/tax_delinquency/<fips>_sales_qa.json publishable, at least one listing attached to a parcel) — a partial signal about the parcels it names, not coverage of the county, and not one of the seven |
-| …and the stage is in the ACRE index | 39 | — | the index a customer's search reads carries parcel.tax_sale_stage on at least one parcel, and sales artifact → county file → index are in that order of age |
+| Sale list names parcels, gate passed | 36 | 2,614 | the delinquent-tax counsel's tax-sale list names parcels here and the run's gate passed (reports/tax_delinquency/<fips>_sales_qa.json publishable, at least one listing attached to a parcel) — a partial signal about the parcels it names, not coverage of the county, and not one of the seven |
+| …and the stage is in the ACRE index | 0 | — | the index a customer's search reads carries parcel.tax_sale_stage on at least one parcel, and sales artifact → county file → index are in that order of age |
 
-| County | Listings | Attached | Parcels named | Points agree | Gate | In ACRE | Read |
-|---|---:|---:|---:|---:|---|---|---|
-| Anderson | 1 | 0 | 0 | — | not published | no: no sale-list signal | 2026-09-14 |
-| Angelina | 32 | 0 | 0 | — | not published | no: no sale-list signal | 2026-09-14 |
-| Aransas | 6 | 0 | 0 | — | not published | no: no sale-list signal | 2026-09-14 |
-| Atascosa | 64 | 0 | 0 | — | not published | no: no sale-list signal | 2026-09-14 |
-| Bee | 4 | 0 | 0 | — | not published | no: no sale-list signal | 2026-09-14 |
-| Bexar | 70 | 69 | 69 | 100% | passed | yes | 2026-09-14 |
-| Bosque | 18 | 15 | 15 | 94% | passed | yes | 2026-09-14 |
-| Brooks | 6 | 0 | 0 | — | not published | no: no sale-list signal | 2026-09-14 |
-| Caldwell | 4 | 0 | 0 | — | not published | no: no sale-list signal | 2026-09-14 |
-| Cameron | 79 | 76 | 76 | 100% | passed | yes | 2026-09-14 |
-| Camp | 1 | 0 | 0 | — | not published | no: no sale-list signal | 2026-09-14 |
-| Cass | 43 | 42 | 42 | 100% | passed | yes | 2026-09-14 |
-| Cherokee | 10 | 0 | 0 | — | not published | no: no sale-list signal | 2026-09-14 |
-| Coleman | 8 | 8 | 8 | 100% | passed | yes | 2026-09-14 |
-| Collin | 1 | 1 | 1 | 100% | passed | yes | 2026-09-14 |
-| Concho | 2 | 2 | 2 | 100% | passed | yes | 2026-09-14 |
-| Dallas | 536 | 511 | 511 | 99% | passed | yes | 2026-09-14 |
-| DeWitt | 3 | 0 | 0 | — | not published | no: no sale-list signal | 2026-09-14 |
-| Delta | 2 | 0 | 0 | — | not published | no: no sale-list signal | 2026-09-14 |
-| Duval | 19 | 0 | 0 | — | not published | no: no sale-list signal | 2026-09-14 |
-| Ector | 48 | 46 | 46 | 98% | passed | yes | 2026-09-14 |
-| El Paso | 41 | 41 | 41 | 100% | passed | yes | 2026-09-14 |
-| Ellis | 9 | 0 | 0 | — | not published | no: no sale-list signal | 2026-09-14 |
-| Erath | 2 | 0 | 0 | — | not published | no: no sale-list signal | 2026-09-14 |
-| Falls | 11 | 10 | 10 | 91% | passed | yes | 2026-09-14 |
-| Fannin | 6 | 5 | 5 | 100% | passed | yes | 2026-09-14 |
-| Fort Bend | 11 | 0 | 0 | — | not published | no: no sale-list signal | 2026-09-14 |
-| Franklin | 2 | 0 | 0 | — | not published | no: no sale-list signal | 2026-09-14 |
-| Frio | 12 | 10 | 10 | 100% | passed | yes | 2026-09-14 |
-| Galveston | 173 | 163 | 163 | 99% | passed | yes | 2026-09-14 |
-| Goliad | 1 | 0 | 0 | — | not published | no: no sale-list signal | 2026-09-14 |
-| Gonzales | 13 | 0 | 0 | — | not published | no: no sale-list signal | 2026-09-14 |
-| Gregg | 35 | 1 | 1 | 100% | not published | no: no sale-list signal | 2026-09-14 |
-| Hamilton | 7 | 0 | 0 | — | not published | no: no sale-list signal | 2026-09-14 |
-| Hardin | 9 | 0 | 0 | — | not published | no: no sale-list signal | 2026-09-14 |
-| Harris | 392 | 184 | 184 | 99% | passed | yes | 2026-09-14 |
-| Hays | 10 | 6 | 6 | 100% | passed | yes | 2026-09-14 |
-| Henderson | 13 | 0 | 0 | — | not published | no: no sale-list signal | 2026-09-14 |
-| Hidalgo | 58 | 58 | 58 | 100% | passed | yes | 2026-09-14 |
-| Hopkins | 1 | 0 | 0 | — | not published | no: no sale-list signal | 2026-09-14 |
-| Houston | 3 | 0 | 0 | — | not published | no: no sale-list signal | 2026-09-14 |
-| Hunt | 66 | 0 | 0 | — | not published | no: no sale-list signal | 2026-09-14 |
-| Jackson | 17 | 15 | 15 | 94% | passed | yes | 2026-09-14 |
-| Jasper | 143 | 142 | 142 | 99% | passed | yes | 2026-09-14 |
-| Jefferson | 223 | 221 | 221 | 100% | passed | yes | 2026-09-14 |
-| Jim Hogg | 7 | 0 | 0 | — | not published | no: no sale-list signal | 2026-09-14 |
-| Jim Wells | 23 | 22 | 22 | 100% | passed | yes | 2026-09-14 |
-| Kaufman | 12 | 0 | 0 | — | not published | no: no sale-list signal | 2026-09-14 |
-| Kerr | 9 | 7 | 7 | 100% | passed | yes | 2026-09-14 |
-| Kleberg | 7 | 0 | 0 | — | not published | no: no sale-list signal | 2026-09-14 |
-| La Salle | 8 | 5 | 5 | 100% | passed | yes | 2026-09-14 |
-| Lamar | 31 | 2 | 2 | 100% | not published | no: no sale-list signal | 2026-09-14 |
-| Leon | 84 | 0 | 0 | — | not published | no: no sale-list signal | 2026-09-14 |
-| Liberty | 113 | 82 | 82 | 100% | passed | yes | 2026-09-14 |
-| Limestone | 6 | 0 | 0 | — | not published | no: no sale-list signal | 2026-09-14 |
-| Live Oak | 30 | 0 | 0 | — | not published | no: no sale-list signal | 2026-09-14 |
-| Llano | 18 | 0 | 0 | — | not published | no: no sale-list signal | 2026-09-14 |
-| Madison | 1 | 0 | 0 | — | not published | no: no sale-list signal | 2026-09-14 |
-| Marion | 22 | 0 | 0 | — | not published | no: no sale-list signal | 2026-09-14 |
-| Matagorda | 36 | 0 | 0 | — | not published | no: no sale-list signal | 2026-09-14 |
-| Maverick | 14 | 0 | 0 | — | not published | no: no sale-list signal | 2026-09-14 |
-| McLennan | 48 | 41 | 41 | 87% | passed | yes | 2026-09-14 |
-| Montague | 7 | 0 | 0 | — | not published | no: no sale-list signal | 2026-09-14 |
-| Montgomery | 87 | 0 | 0 | — | not published | no: no sale-list signal | 2026-09-14 |
-| Morris | 6 | 0 | 0 | — | not published | no: no sale-list signal | 2026-09-14 |
-| Navarro | 204 | 0 | 0 | — | not published | no: no sale-list signal | 2026-09-14 |
-| Nueces | 48 | 47 | 47 | 100% | passed | yes | 2026-09-14 |
-| Orange | 223 | 220 | 220 | 100% | passed | yes | 2026-09-14 |
-| Panola | 1 | 0 | 0 | — | not published | no: no sale-list signal | 2026-09-14 |
-| Parker | 9 | 0 | 0 | — | not published | no: no sale-list signal | 2026-09-14 |
-| Pecos | 1 | 0 | 0 | — | not published | no: no sale-list signal | 2026-09-14 |
-| Polk | 19 | 19 | 19 | 100% | passed | yes | 2026-09-14 |
-| Red River | 24 | 12 | 12 | 100% | passed | yes | 2026-09-14 |
-| Reeves | 2 | 0 | 0 | — | not published | no: no sale-list signal | 2026-09-14 |
-| Robertson | 15 | 15 | 15 | 100% | passed | yes | 2026-09-14 |
-| Rockwall | 1 | 1 | 1 | 100% | passed | yes | 2026-09-14 |
-| Rusk | 1 | 0 | 0 | — | not published | no: no sale-list signal | 2026-09-14 |
-| Sabine | 2 | 0 | 0 | — | not published | no: no sale-list signal | 2026-09-14 |
-| San Augustine | 1 | 0 | 0 | — | not published | no: no sale-list signal | 2026-09-14 |
-| San Patricio | 109 | 0 | 0 | — | not published | no: no sale-list signal | 2026-09-14 |
-| Shelby | 13 | 0 | 0 | — | not published | no: no sale-list signal | 2026-09-14 |
-| Smith | 27 | 0 | 0 | — | not published | no: no sale-list signal | 2026-09-14 |
-| Starr | 44 | 0 | 0 | — | not published | no: no sale-list signal | 2026-09-14 |
-| Tarrant | 407 | 389 | 387 | 100% | passed | yes | 2026-09-14 |
-| Titus | 4 | 4 | 4 | 100% | passed | yes | 2026-09-14 |
-| Tom Green | 5 | 5 | 5 | 100% | passed | yes | 2026-09-14 |
-| Tyler | 30 | 28 | 28 | 93% | passed | yes | 2026-09-14 |
-| Upshur | 16 | 0 | 0 | — | not published | no: no sale-list signal | 2026-09-14 |
-| Val Verde | 33 | 31 | 31 | 100% | passed | yes | 2026-09-14 |
-| Van Zandt | 4 | 0 | 0 | — | not published | no: no sale-list signal | 2026-09-14 |
-| Victoria | 55 | 45 | 45 | 98% | passed | yes | 2026-09-14 |
-| Wilson | 4 | 3 | 3 | 75% | not published | no: no sale-list signal | 2026-09-14 |
-| Wise | 15 | 0 | 0 | — | not published | no: no sale-list signal | 2026-09-14 |
-| Wood | 17 | 0 | 0 | — | not published | no: no sale-list signal | 2026-09-14 |
-| Zapata | 11 | 11 | 11 | 100% | passed | yes | 2026-09-14 |
-| Zavala | 15 | 14 | 14 | 100% | passed | yes | 2026-09-14 |
+Last complete statewide read: 2026-09-14. A match is made on the county's identifier basis (crosswalk, measured rule, registry statement, or verbatim equality); the *Within 2 km* column is proximity corroboration — the listing's geocoded point against the matched parcel's centroid — which can only detach a match, never make one.
+
+| County | Listings | Attached | Parcels named | Basis | Within 2 km | Gate | In ACRE | Read |
+|---|---:|---:|---:|---|---:|---|---|---|
+| Anderson | 1 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
+| Angelina | 32 | 0 | 0 | rule | — | not published | no: no sale-list signal | 2026-09-14 |
+| Aransas | 6 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
+| Atascosa | 64 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
+| Bee | 4 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
+| Bexar | 70 | 69 | 69 | rule | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Bosque | 18 | 15 | 15 | default | 94% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Brooks | 6 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
+| Caldwell | 4 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
+| Cameron | 79 | 76 | 76 | rule | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Camp | 1 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
+| Cass | 43 | 42 | 42 | rule | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Cherokee | 10 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
+| Coleman | 8 | 8 | 8 | default | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Collin | 1 | 1 | 1 | rule | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Concho | 0 | 0 | 0 | — | — | passed | no: no sale-list signal | 2026-09-14 |
+| Dallas | 536 | 511 | 511 | registry | 99% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| DeWitt | 3 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
+| Delta | 2 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
+| Duval | 19 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
+| Ector | 48 | 46 | 46 | crosswalk | 98% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| El Paso | 41 | 41 | 41 | default | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Ellis | 9 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
+| Erath | 2 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
+| Falls | 11 | 10 | 10 | default | 91% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Fannin | 6 | 5 | 5 | default | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Fort Bend | 11 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
+| Franklin | 2 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
+| Frio | 12 | 10 | 10 | default | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Galveston | 173 | 163 | 163 | rule | 99% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Goliad | 1 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
+| Gonzales | 13 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
+| Gregg | 35 | 1 | 1 | default | 100% | not published | no: no sale-list signal | 2026-09-14 |
+| Hamilton | 7 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
+| Hardin | 9 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
+| Harris | 392 | 184 | 184 | registry | 99% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Hays | 10 | 6 | 6 | default | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Henderson | 13 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
+| Hidalgo | 58 | 58 | 58 | default | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Hopkins | 1 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
+| Houston | 3 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
+| Hunt | 66 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
+| Jackson | 17 | 15 | 15 | default | 94% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Jasper | 143 | 142 | 142 | rule | 99% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Jefferson | 223 | 221 | 221 | default | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Jim Hogg | 7 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
+| Jim Wells | 23 | 22 | 22 | default | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Kaufman | 12 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
+| Kerr | 9 | 7 | 7 | default | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Kleberg | 7 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
+| La Salle | 8 | 5 | 5 | default | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Lamar | 31 | 2 | 2 | default | 100% | not published | no: no sale-list signal | 2026-09-14 |
+| Leon | 84 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
+| Liberty | 113 | 82 | 82 | rule | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Limestone | 6 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
+| Live Oak | 30 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
+| Llano | 18 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
+| Madison | 1 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
+| Marion | 22 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
+| Matagorda | 36 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
+| Maverick | 14 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
+| McLennan | 48 | 41 | 41 | default | 87% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Montague | 7 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
+| Montgomery | 87 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
+| Morris | 6 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
+| Navarro | 204 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
+| Nueces | 48 | 47 | 47 | default | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Orange | 223 | 220 | 220 | default | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Panola | 1 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
+| Parker | 9 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
+| Pecos | 1 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
+| Polk | 19 | 19 | 19 | default | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Red River | 24 | 12 | 12 | default | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Reeves | 2 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
+| Robertson | 15 | 15 | 15 | default | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Rockwall | 0 | 0 | 0 | — | — | passed | no: no sale-list signal | 2026-09-14 |
+| Rusk | 1 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
+| Sabine | 2 | 0 | 0 | registry | — | not published | no: no sale-list signal | 2026-09-14 |
+| San Augustine | 1 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
+| San Patricio | 109 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
+| Shelby | 13 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
+| Smith | 27 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
+| Starr | 44 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
+| Tarrant | 407 | 389 | 387 | crosswalk | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Titus | 0 | 0 | 0 | — | — | passed | no: no sale-list signal | 2026-09-14 |
+| Tom Green | 5 | 5 | 5 | default | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Tyler | 30 | 28 | 28 | default | 93% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Upshur | 16 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
+| Val Verde | 33 | 31 | 31 | rule | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Van Zandt | 4 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
+| Victoria | 55 | 45 | 45 | rule | 98% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Wilson | 4 | 3 | 3 | default | 75% | not published | no: no sale-list signal | 2026-09-14 |
+| Wise | 15 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
+| Wood | 17 | 0 | 0 | default | — | not published | no: no sale-list signal | 2026-09-14 |
+| Zapata | 11 | 11 | 11 | default | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
+| Zavala | 15 | 14 | 14 | default | 100% | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-14 |
 
 ### Where each county with data on hand stands
 

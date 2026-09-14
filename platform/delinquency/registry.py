@@ -562,7 +562,8 @@ def pipeline_counts(counties: dict, *, cad_dir: str | None = None, reports_dir: 
         s["sale_list"] = {"listings": (sqa or {}).get("listings"), "attached": (sqa or {}).get("attached"),
                           "parcels": (sqa or {}).get("parcels_named"), "publishable": (sqa or {}).get("publishable"),
                           "source_date": (sqa or {}).get("source_date"), "checked_at": (sqa or {}).get("checked_at"),
-                          "geo_agreement": ((sqa or {}).get("geo") or {}).get("agreement")} if sqa else None
+                          "geo_agreement": ((sqa or {}).get("geo") or {}).get("agreement"),
+                          "basis": (sqa or {}).get("identifier_basis")} if sqa else None
         src = (qa or {}).get("source_date") or ing.get("source_date")
         age = None
         if src:
@@ -593,10 +594,17 @@ def pipeline_counts(counties: dict, *, cad_dir: str | None = None, reports_dir: 
     parcel_sums = {k: sum(s["parcels"] for s in by.values() if s[k]) for k in STAGES}
     # The sale-list line: counties reached, parcels the list NAMED there (not
     # the county's parcels — the list covers a few hundred, not the county).
+    # The statewide read itself: when it last succeeded, and whether the last
+    # attempt failed — a failed or incomplete read leaves every county's
+    # signal standing on its previous date, and this is where that shows.
+    lf = ledger.get("Linebarger:TX") or {}
     sale = {"counties": sum(1 for s in by.values() if s[SALE_STAGE]),
             "parcels_named": sum((s["sale_list"] or {}).get("parcels") or 0 for s in by.values() if s[SALE_STAGE]),
             "in_acre": sum(1 for s in by.values() if s[SALE_IN_ACRE]),
-            "measured_in_acre": measured["available_in_acre"], "means": SALE_MEANS}
+            "measured_in_acre": measured["available_in_acre"], "means": SALE_MEANS,
+            "last_fetch": {"succeeded_at": lf.get("latest_successful_at"), "source_date": lf.get("latest_successful_source_date"),
+                           "last_attempt_at": lf.get("latest_attempt_at"), "last_attempt": lf.get("latest_attempt_status"),
+                           "error": lf.get("latest_attempt_error")} if lf else None}
     return {"counties": len(counties), "counts": counts, "parcels": parcel_sums, "measured": measured,
             "parcels_measured": bool(sum(parcels.values())), "by_county": by, "means": STAGE_MEANS,
             "sale_list": sale}

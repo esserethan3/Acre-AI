@@ -78,6 +78,22 @@ def latest_snapshot(county: str, fips: str) -> str | None:
     return hits[-1] if hits else None
 
 
+def pinned_snapshot(county: str, fips: str, fx: dict) -> str | None:
+    """The file the fixture was MEASURED on, if it is still retained.
+
+    A golden fixture pins figures read off one file; a county that publishes
+    weekly (Dallas) has a newer file under the ledger within days, and folding
+    that instead compares this week's roll with last week's numbers — a
+    difference in the county, not in the code. So the pinned snapshot is
+    folded while it is on hand, under any dated directory; only when it is
+    gone does the ledger's latest stand in, and the run says which it used."""
+    name = (fx or {}).get("snapshot")
+    if not name:
+        return None
+    hits = sorted(glob.glob(os.path.join(RAW, str(fips), "*", name)))
+    return hits[-1] if hits else None
+
+
 class Unstreamable(RuntimeError):
     """This harness cannot fold this county, and will not guess."""
 
@@ -156,7 +172,10 @@ def run(names=None, *, require: bool = False, update: bool = False) -> int:
         cfg = counties.get(name) or {}
         ing = cfg.get("ingestion")
         fips = cfg.get("county_fips")
-        snap = latest_snapshot(name, fips) if fips else None
+        snap = (pinned_snapshot(name, fips, fx) or latest_snapshot(name, fips)) if fips else None
+        if snap and fx.get("snapshot") and os.path.basename(snap) != fx["snapshot"] and not update:
+            print(f"  {name}: the pinned snapshot {fx['snapshot']} is no longer on hand; folding {os.path.basename(snap)} "
+                  f"(the ledger's latest) — a difference below may be the county's new file, not the code")
         if not ing or not snap:
             why = "no ingestion config" if not ing else f"no snapshot under cad_local/raw/tax_delinquency/{fips}/"
             print(f"  {name}: SKIPPED — {why}")

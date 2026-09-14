@@ -5067,7 +5067,7 @@ counties:
   Denton:
     county_name: Denton
     county_fips: '48121'
-    research_status: CONFIRMED_DOWNLOAD
+    research_status: CONFIRMED_AUTOMATED
     primary_collector:
       name: Denton County Tax Assessor/Collector
       type: county_tax_office
@@ -5103,27 +5103,50 @@ counties:
       suit_indicator: true
       installment_indicator: true
       property_type_code: true
-    account_identifier: 6-digit number + 3-letter office suffix (e.g. 333222DEN). DOES NOT MATCH ACRE's
-      Denton apn (SL9104A-00000G-0000-0022-0000 style).
-    automation_feasibility: MODERATE
+    account_identifier: 'the appraisal district''s number with the district''s three-letter tag (333222DEN;
+      13126261TAR for Tarrant CAD property this office bills; a split interest 123456-1DEN). Never an
+      apn: ACRE''s Denton apn is the Denton CAD geo id (SL2957A-00000D-0000-0028-0000). Joined through
+      the county''s own master roll (crosswalk.build_denton), crosswalk_only.'
+    automation_feasibility: EASY
     update_frequency: WEEKLY
     confidence: HIGH
     public_access: public HTTPS download, no login, no fee
     usage_terms_url: https://www.dentoncounty.gov/890/Tax-Roll-Data-Current-Delinquent
     redistribution_notes: The county cites Tax Code 1.10 as the requirement to make these electronic files
       publicly available. Owner columns remain restricted by ACRE policy.
-    automation_notes: 'IDENTIFIER MISMATCH, UNRESOLVED — the reason this is not CONFIRMED_AUTOMATED. The
-      master file''s ''Appraisal District Number'' was tested as a crosswalk and is heterogeneous (''0181710-0172652-RI'',
-      ''637940DEN'', ''M1057-000F32-2005''): only 1,094 of 43,171 values (2.5%) match an ACRE Denton apn.
-      A different DCAD crosswalk is needed. The county also publishes an SFTP route whose credentials
-      are printed on its own page; those are deliberately NOT stored here — the HTTPS directory at apps.dentoncounty.gov/website/taxfiles/
-      serves the same files without them.
+    automation_notes: 'IDENTIFIER RESOLVED (2026-09-14). The county''s FULL roll (TaxRoll_V1_*_084508.zip,
+      members MM/MR/MS/TU, 104,737,718 bytes) prints on every master record the collector''s account beside
+      an ''Appraisal District Number'' that is the Denton CAD geo id ACRE carries as the apn. Read by
+      line (950 characters + CRLF; one 953-byte line in 639,463 drifts a fixed-width read by a byte, which
+      is what made the earlier 2.5% test read heterogeneous). Measured on the 2026-09-08 roll: 410,551
+      real-property accounts, of which 370,279 carry the Denton tag and 40,272 belong to Tarrant, Wise,
+      Cooke, Grayson, Collin and Dallas CAD (property outside the county that this office bills for a
+      unit crossing the line; kept out of the roll''s reach). The field cuts most geo ids at 25 characters:
+      a key ending in ''-'' is a 29-character id with its final 0000 cut, a 25-character four-group key
+      is a 30-character id with its ''-0000'' cut. Rule: verbatim, else complete a cut key with its zero
+      final group ONLY where the index holds exactly one parcel under that prefix and that parcel ends
+      in zeros; siblings drop the account as ambiguous (11,222), any other ending leaves it unmatched
+      (5,213). Result: 335,612 accounts to 332,560 distinct parcels, 94.97% of ACRE''s 350,175 Denton
+      parcels; 34,214 keys written in full are EXACT, 301,398 completed keys are HIGH (per-key strength
+      in the crosswalk, read by the matcher). Held-out check on every build: the 9,523 full-length keys
+      cut to 25 characters came back right 9,068 times, abstained 455, wrong 0; the build refuses on a
+      single wrong answer. Residual the check cannot see: a unit or split parcel absent from the index
+      leaves its base lot alone under the prefix — 12 of the 653 full-length keys whose parcel the index
+      lacks would have been completed to the base lot, i.e. about 0.1% of completed keys, which is why
+      a completed key is HIGH and not EXACT.
 
-      NEXT ACTION (2026-09-14): a records request to Denton Central Appraisal District for its appraisal-roll
-      export''s Property ID <-> Geographic ID columns is PREPARED and UNSENT at records_requests/denton_cad_account_crosswalk_request.txt
-      (queue NEEDS_MORE_RESEARCH: a person must first confirm in a browser that the TrueProdigy portal''s
-      Reports page offers no roll export). The AR layout is Collin''s, so the day that table exists this
-      county runs unchanged.'
+      WEEKLY FETCH. The directory lists the delinquent roll and the full roll under one name pattern and
+      one date; the collector reads each tied link''s first member name by a 4 KB ranged GET (HEAD is
+      refused with 403) and takes the one that opens on AM/AR/AS (collect.first_member). The AR member
+      is chosen by pattern, the run date by the member''s name (AR090826 = 2026-09-08). The full roll
+      is fetched by hand for the crosswalk: `python3 platform/delinquency/crosswalk.py Denton` reads the
+      newest TaxRoll_V1_*.zip under cad_local/raw/tax_delinquency/48121/ that holds an MM member.
+
+      DENTON CAD''s own export was looked for and not found: dentoncad.com is a TrueProdigy single-page
+      portal whose route table (read from its bundle 2026-09-14) has no data-download page; the prepared
+      crosswalk request to the district stays UNSENT and is now optional (it would replace the cut-key
+      rule with the district''s full geo id). The SFTP credentials the county prints on its own page are
+      deliberately not stored; the HTTPS directory serves the same files.'
     records_request_required: false
     evidence:
     - url: https://www.dentoncounty.gov/890/Tax-Roll-Data-Current-Delinquent
@@ -5154,6 +5177,29 @@ counties:
         and download paths. Its bundle names a Reports page (PropertyTaxTransparency), a per-account 'Export
         data' and bulk downloads of a logged-in account's notices — no appraisal-roll or data export route.
         The Reports page itself cannot be rendered here; a browser is needed to confirm.
+    - url: cad_local/raw/tax_delinquency/48121/2026-09-14/TaxRoll_V1_20260908_084508.zip
+      checked: '2026-09-14'
+      saw: 'MM090826.DAT read by line: 639,463 records (639,462 of 952 bytes, one of 953). Roll codes
+        001 410,551 / 003 187,131 / 002 31,870 / 009 6,998 / 007 2,855; district tags DEN 475,570 / TAR
+        93,276 / WIS 67,130 / COK 2,517 / GRA 403 / COL 120 / DAL 46. Appraisal District Number at columns
+        173-203: 306,733 real Denton records hold exactly 25 characters of a 29/30-character geo id, 34,214
+        match an ACRE apn verbatim, 9,523 full-length keys cut to 25 and completed by the rule were right
+        9,068 / abstained 455 / wrong 0'
+    - url: https://apps.dentoncounty.gov/website/taxfiles/
+      checked: '2026-09-14'
+      saw: 'two links tied on date 2026-09-08: Download.ashx?file=TaxRoll_V1_20260908_085155.zip opens
+        on AM090826.DAT (delinquent), …_084508.zip on MM090826.DAT (full); HEAD returns 403, a ranged
+        GET (bytes=0-63) returns 206 with the first local header'
+    - url: https://www.dentoncad.com/static/js/index.c1b76632.js
+      checked: '2026-09-14'
+      saw: the TrueProdigy portal's route table (home, property-search, maps, reports, forms, my-properties,
+        download-logs …) names no data-download or roll-export page; the API hosts are *.trueprodigyapi.com.
+        No district roll export to build a prop_id/geo_id bridge from
+    - url: reports/tax_delinquency/48121_qa.json
+      checked: '2026-09-14'
+      saw: source_record_count 223,564; excluded_not_real_by_master 193,948; parsed 29,616; attached 22,124
+        (EXACT 5,442, HIGH 16,682); unmatched 7,492; parcels 3,995; reconciliation PASS on 33 years and
+        the ALL line; publishable true
     last_verified: '2026-09-14'
     notes: 'Source quality is HIGH and independent of the matching problem: a dedicated weekly delinquent
       roll with full per-year per-unit detail and the county''s own reconciliation totals. Ingestion is
@@ -5178,7 +5224,19 @@ counties:
       and writes abstract tracts as ''A1348   1A01'' where the index has ''A0168A-000-0021-00A1'', so
       the spellings differ the way Tarrant''s did. A crosswalk needs the county''s layout for MM (the
       taxfiles directory may publish one) and a key-spelling rule measured against the index, as crosswalk.tarrant_keys
-      does; it must not be guessed from 6%.'
+      does; it must not be guessed from 6%.
+
+
+      INGESTED (2026-09-14): TaxRoll_V1_20260908_085155.zip (7,981,009 bytes, sha256 5c2f34876e74…, AR090826.DAT
+      223,564 rows of 224 bytes). RECONCILED (collin_as_summary): every one of 33 tax years agrees on
+      count and amount due, and the ALL line does too: 223,564 rows, 41,256,863.00. Of the 223,564 receivable
+      rows, 193,948 are on accounts the master does not call Denton real property (74,588 personal, 97,291
+      mineral across three districts, 9,333 mobile home, 5,714 roll 007, and 3,229 real property of other
+      counties'' districts) and are excluded before matching; 29,616 real Denton rows parsed, 22,124 attached
+      (74.7%: 5,442 EXACT on full keys, 16,682 HIGH on completed keys), 7,492 unmatched (accounts the
+      rule abstains on: siblings, other endings, prefixes with no parcel, older key forms). 3,995 parcels
+      carry a delinquency; base due 22,322,733.10 over tax years 1993-2025; deferral is NOT captured (it
+      lives in the AM master). QA PASS, no findings.'
     quality:
       access_status: BULK_DOWNLOAD
       automation_status: BUILDABLE
@@ -5192,6 +5250,86 @@ counties:
       name: AM/AR receivable family
       version: null
       proof: PROBABLE
+    ingestion:
+      adapter: fixed_width
+      stream: true
+      expect: zip_or_xlsx
+      encoding: latin-1
+      record_length: 224
+      date_format: MMDDYYYY
+      delinquent_rule: past_due_date_with_balance
+      unit_code_map: true
+      flag_nonempty:
+      - suit_flag
+      zip_member_pattern: ^AR\d+\.DAT$
+      zip_member_because: the archive's member names carry the run date (AR090826.DAT, next week another);
+        AR is the per-year per-unit receivable this layer ingests, AM the master, AS the county's own
+        summary, TU the taxing-unit codes. A pattern that matches nothing or two members fails the run
+        rather than falling back to the largest member
+      crosswalk_only: true
+      crosswalk_only_because: 'the account (333222DEN) is the appraisal district''s number with an office
+        tag and ACRE''s Denton apn is the district''s geo id (SL2957A-00000D-0000-0028-0000): different
+        identifier systems, so no spelling of one is ever the other, and identifier evidence comes only
+        from the master-roll crosswalk (crosswalk.build_denton, measured 2026-09-14)'
+      latest:
+        page: https://apps.dentoncounty.gov/website/taxfiles/
+        match: TaxRoll_V1_(?P<y>\d{4})(?P<m>\d{2})(?P<d>\d{2})_\d{6}\.zip
+        member: ^A[MRS]\d{6}\.DAT$
+        because: 'the county''s directory lists the delinquent roll and the full roll under one name pattern
+          and one date (TaxRoll_V1_20260908_085155.zip and _084508.zip); only the archive''s contents
+          tell them apart. The delinquent archive opens on AM/AR/AS/TU, the full roll on MM/MR/MS/TU,
+          so the first member''s name is read from each tied link''s first local header by a 4 KB ranged
+          GET (collect.first_member) and the one that opens on A-members is the delinquent roll. Confirmed
+          2026-09-14: 085155 -> AM090826.DAT, 084508 -> MM090826.DAT'
+      source_date_member: AR(?P<m>\d{2})(?P<d>\d{2})(?P<y>\d{2})\.DAT
+      columns:
+        account:
+        - 0
+        - 30
+        tax_year:
+        - 30
+        - 4
+        taxing_unit:
+        - 34
+        - 3
+        due_date:
+        - 87
+        - 10
+        delinquency_date:
+        - 87
+        - 10
+        suit_flag:
+        - 117
+        - 18
+        installment_flag:
+        - 190
+        - 1
+        levy:
+        - 64
+        - 11
+        amount_due:
+        - 75
+        - 12
+      fields:
+        account: account
+        tax_year: tax_year
+        taxing_unit: taxing_unit
+        base_tax: amount_due
+        due_date: due_date
+        delinquency_date: delinquency_date
+        suit_flag: suit_flag
+        installment_flag: installment_flag
+        original_levy: levy
+      unmapped_because:
+        total_due: the file's Amount Due is the unpaid BASE before penalty, interest and attorney fees
+          — the county's statistic record lists Amount Due and Total Amount Due as two figures, and the
+          receivable carries only the first; on the sampled receivables Amount Due never exceeds the levy.
+          Mapping it as the total would print penalty and interest the file does not state
+      reconcile:
+        kind: collin_as_summary
+        because: the AS member is the county's own per-tax-year Count and AmountDue with an ALL line (ALL
+          223564 41256863.00 on the 2026-09-08 file); the AR member is grouped by year over every property
+          type, before the real-property filter
   Dickens:
     county_name: Dickens
     county_fips: '48125'

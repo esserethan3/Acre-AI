@@ -163,3 +163,23 @@ counties:
       sum_base_tax: '19647664.17'
       sum_total_due: '0'
     snapshot: BellCAD_Delinquent_Roll_Condensed_20260717.xlsx
+  Denton:
+    expected:
+      input_lines: 223564
+      bad_length_lines: 0
+      parsed_records: 29616
+      rejected: 0
+      excluded_not_real_property: 193948
+      attached: 22124
+      match_rate: 0.747
+      parcels: 3995
+      delinquent_records: 29600
+      deferred_records: 0
+      paid_records: 0
+      current_balance_records: 0
+      unknown_records: 16
+      min_tax_year: 1993
+      max_tax_year: 2025
+      sum_base_tax: '22322733.10'
+      sum_total_due: '0'
+    snapshot: TaxRoll_V1_20260908_085155.zip

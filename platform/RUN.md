@@ -222,6 +222,7 @@ python3 platform/delinquency/cli.py status                                      
 python3 platform/delinquency/cli.py sales [--county Dallas] [--dry-run]           # Linebarger's tax-sale list (taxsales.lgbs.com) → cad_local/<County>.delinquency.sales.json; a partial signal, counted apart from the seven, never a checked stamp
 python3 platform/delinquency/cli.py sales --provider mvba [--county Hill]           # MVBA's monthly bid sheets and in-trust lists (mvbalaw.com, ten seconds between fetches) → cad_local/<County>.delinquency.mvba.json; a minimum bid is never a balance
 python3 platform/delinquency/crosswalk.py --from-taxroll Hill Bandera Midland      # EXACT prop_id → apn crosswalk from the district's own roll export (cad_local/<County>.taxroll.json); never narrows a roll's reach
+python3 platform/delinquency/crosswalk.py Denton                                    # account → apn from the county's FULL roll (newest cad_local/raw/tax_delinquency/48121/*/TaxRoll_V1_*.zip holding an MM member; fetch it by hand from apps.dentoncounty.gov/website/taxfiles/ — the larger archive); EXACT per full key, HIGH per completed key; refuses on a wrong held-out answer
 python3 platform/etl/site_memo.py --county Llano --from-leads industrial --top 10   # one buy memo per lead, contacts/memos/
 python3 platform/etl/calibration_score.py --key contacts/Llano_calibration_key.json --answers answers.csv   # the broker's buckets vs the key
 python3 platform/bulk/intake_chain.py --status      # per-pass counts and the failures

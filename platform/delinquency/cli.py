@@ -471,11 +471,23 @@ def _run_streaming(county: str, fips: str, cfg: dict, ing: dict, source: dict, s
     # safe is one pid in a filename.
     out_path = f"{AG.records_file(county)}.jsonl.{os.getpid()}.tmp"
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
-    with open(out_path, "w", encoding="utf-8") as fh:
-        acc, report, counters = ST.fold(
-            snap["path"], ing, county=county, county_fips=fips, source=source, keys=keys,
-            crosswalk=M.load_crosswalk(county), member=ing.get("zip_member"),
-            records_out=fh, progress=lambda n: log(fips, county, f"  {n:,} rows read"))
+    try:
+        with open(out_path, "w", encoding="utf-8") as fh:
+            acc, report, counters = ST.fold(
+                snap["path"], ing, county=county, county_fips=fips, source=source, keys=keys,
+                crosswalk=M.load_crosswalk(county), member=ing.get("zip_member"),
+                member_pattern=ing.get("zip_member_pattern"),
+                records_out=fh, progress=lambda n: log(fips, county, f"  {n:,} rows read"))
+    except ValueError as e:
+        # The archive does not hold the member the config names. A run on the
+        # wrong member is worse than no run, so this is a failure, not a fallback.
+        log(fips, county, f"PARSE FAILED: {e}")
+        try:
+            os.remove(out_path)
+        except OSError:
+            pass
+        C.record_run(county, dict(snap, ok=False, error=f"parse: {e}"))
+        return 1
     log(fips, county, f"{report['records']:,} records parsed, {counters['rejects']:,} rejected, "
                       f"{counters['bad_length']:,} wrong-length lines"
                       + (f", {counters['excluded']:,} excluded as not real property" if counters.get("excluded") else ""))

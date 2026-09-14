@@ -2162,3 +2162,163 @@ check(all(k in RC2.RECONCILERS for k in ("act_trw_summary", "tarrant_stats", "co
 
 print(f"\n{FAILED} FAILED" if FAILED else "\nall tax-delinquency tests passed")
 raise SystemExit(1 if FAILED else 0)
+
+
+# ------------------------------------------------- Denton's master-roll bridge
+section("Denton's master roll: a cut geo id is completed only where the index holds one parcel under it")
+import zipfile as _dzf                       # noqa: E402
+
+
+def _mm_line(acct, roll, key, sptb="001"):
+    line = acct.ljust(30) + sptb + roll + " " * 124 + "000000.000000" + key.ljust(30)
+    return (line + " " * (950 - len(line)))[:950] + "\r\n"
+
+
+_den_apns = {"SL2957A-00000D-0000-0028-0000", "SD5194A-000000N-0000-0020-0000", "SC0032A-000009-0000-0000-0002",
+             "SC0032A-000009-0000-0000-0003", "SJ0188A-000002-0000-0004-000R", "A0734A-000-0009-0000",
+             "X0001A-00000A-0000-0001-0000"}
+_den_dir = tempfile.mkdtemp()
+_den_zip = os.path.join(_den_dir, "TaxRoll_V1_20260908_084508.zip")
+with _dzf.ZipFile(_den_zip, "w") as _z:
+    _z.writestr("MM090826.DAT", "".join([
+        _mm_line("1DEN", "001", "SL2957A-00000D-0000-0028-"),      # a 29-char id cut after its dash: completed
+        _mm_line("2DEN", "001", "SD5194A-000000N-0000-0020"),      # a 30-char id cut before its last group: completed
+        _mm_line("3DEN", "001", "SC0032A-000009-0000-0000-"),      # siblings under the prefix: ambiguous, dropped
+        _mm_line("4DEN", "001", "SJ0188A-000002-0000-0004-"),      # the only parcel ends in 000R: left unmatched
+        _mm_line("5DEN", "001", "A0734A-000-0009-0000"),           # written in full, 20 chars: verbatim
+        _mm_line("6DEN", "001", "X0001A-00000A-0000-0001-0000"),   # written in full, 29 chars: verbatim, and the held-out check
+        _mm_line("7TAR", "001", "SL2957A-00000D-0000-0028-"),      # Tarrant CAD's real property: outside the county
+        _mm_line("8DEN", "002", "SL2957A-00000D-0000-0028-"),      # personal property on a lot: not real
+        _mm_line("9DEN", "001", "ZZ9999A-000000-0000-0001-"),      # no parcel under the prefix
+        _mm_line("10-1DEN", "001", "A0734A-000-0009-0000"),        # a split interest on 5DEN's parcel: many-to-one, counted
+        _mm_line("11DEN", "001", ""),
+    ]))
+    _z.writestr("MR090826.DAT", "")
+    _z.writestr("MS090826.DAT", "Year\tCount\tAmountDue\r\n")
+    _z.writestr("TU090826.DAT", "")
+_dm, _ds, _dx = XW.build_denton(_den_zip, _den_apns)
+check(_dm == {"1DEN": "SL2957A-00000D-0000-0028-0000", "2DEN": "SD5194A-000000N-0000-0020-0000",
+              "5DEN": "A0734A-000-0009-0000", "6DEN": "X0001A-00000A-0000-0001-0000", "10-1DEN": "A0734A-000-0009-0000"},
+      "the two cut spellings complete to the one parcel under them, full-length keys join verbatim; siblings, "
+      "other endings, foreign districts, personal property and unknown prefixes do not join")
+check(_ds["ambiguous_prefix"] == 1 and _ds["prefix_other_suffix"] == 1 and _ds["no_parcel_under_prefix"] == 1
+      and _ds["empty_key"] == 1 and _ds["key_collisions"] == 1 and _ds["distinct_parcels"] == 4
+      and _ds["matched_zero_completed_dash"] == 1 and _ds["matched_zero_completed_group"] == 1 and _ds["matched_verbatim"] == 3,
+      "every refusal is counted by its reason, and a split interest is many-to-one rather than a collision to resolve")
+check(_ds["real_property_other_district"] == 1 and "7TAR" not in _dx["real_accounts"] and "8DEN" not in _dx["real_accounts"]
+      and set(_dx["real_accounts"]) == {"1DEN", "2DEN", "3DEN", "4DEN", "5DEN", "6DEN", "9DEN", "10-1DEN", "11DEN"},
+      "real_accounts is the master's real property with the Denton tag; another district's real property and "
+      "Denton's personal property are outside it")
+check(_ds["rule_validation"] == {"tested": 1, "right": 1, "abstained": 0, "wrong": 0},
+      "a key the county wrote in full, cut to the field's width, comes back as itself")
+check(_dx["map_confidence"] == {"5DEN": S.MATCH_EXACT, "6DEN": S.MATCH_EXACT, "10-1DEN": S.MATCH_EXACT},
+      "a key the county wrote in full is EXACT; a completed one takes the crosswalk's HIGH")
+_dpre = XW.denton_prefixes(_den_apns)
+check(XW.denton_complete("SL2957A-00000D-0000-0028-", _den_apns, _dpre) == ("SL2957A-00000D-0000-0028-0000", "zero_completed_dash")
+      and XW.denton_complete("SD5194A-000000N-0000-0020", _den_apns, _dpre)[1] == "zero_completed_group"
+      and XW.denton_complete("SL2957A-00000D-0000-002", _den_apns, _dpre) == (None, "unmatched_key_form")
+      and XW.denton_complete("sl2957a-00000d-0000-0028-0000".upper(), _den_apns, _dpre) == ("SL2957A-00000D-0000-0028-0000", "verbatim"),
+      "only a key of exactly the field's width is treated as cut; any other length joins verbatim or not at all")
+_den_zip2 = os.path.join(_den_dir, "TaxRoll_V1_20260908_085155.zip")
+with _dzf.ZipFile(_den_zip2, "w") as _z:
+    _z.writestr("AM090826.DAT", _mm_line("1DEN", "001", "SL2957A-00000D-0000-0028-"))
+try:
+    XW.build_denton(_den_zip2, _den_apns)
+    _refused = False
+except SystemExit as e:
+    _refused = "MM" in str(e)
+check(_refused, "the builder refuses the delinquent archive: its master lists only debtors and cannot define the roll's reach")
+_den_out_dir, XW.OUT_DIR = XW.OUT_DIR, _den_dir
+try:
+    _den_xw_path = XW.write("DentonTest", _dm, source="test", method="test", stats=_ds, confidence=S.MATCH_HIGH, because="test", extra=_dx)
+finally:
+    XW.OUT_DIR = _den_out_dir
+_den_xw = M.load_crosswalk("DentonTest", directory=_den_dir)
+check(_den_xw.confidence == S.MATCH_HIGH and _den_xw.confidence_of("1DEN") == S.MATCH_HIGH
+      and _den_xw.confidence_of("5DEN") == S.MATCH_EXACT and _den_xw.confidence_of("nope") == S.MATCH_HIGH
+      and set(_den_xw.real_accounts) == set(_dx["real_accounts"]) and _den_xw.defines_roll_reach,
+      "the written crosswalk carries the per-key strength, the roll's reach, and answers confidence_of per key")
+_dk = M.ParcelKeys("Denton")
+_dk.by_account = {a: a for a in _den_apns}
+_dk.parcel_count = len(_den_apns)
+_drecs = [mk(source_account_number=a, normalized_account_number=a, delinquent_status=S.STATUS_DELINQUENT)
+          for a in ("1DEN", "5DEN", "3DEN", "SL2957A-00000D-0000-0028-0000")]
+_drecs, _dnot = M.split_by_master(_drecs, _den_xw, "Denton")
+_drep = M.match_records(_drecs, _dk, crosswalk=_den_xw, crosswalk_only=True)
+check(len(_dnot) == 1 and _dnot[0].source_account_number == "SL2957A-00000D-0000-0028-0000"
+      and _drep["by_confidence"].get(S.MATCH_HIGH) == 1 and _drep["by_confidence"].get(S.MATCH_EXACT) == 1
+      and _drecs[0].parcel_id == "SL2957A-00000D-0000-0028-0000" and _drecs[0].match_confidence == S.MATCH_HIGH
+      and _drecs[1].parcel_id == "A0734A-000-0009-0000" and _drecs[1].match_confidence == S.MATCH_EXACT
+      and _drecs[2].parcel_id is None and _drep["unmatched"] == 1,
+      "a completed key attaches at HIGH and a full one at EXACT; an ambiguous account stays unmatched; "
+      "an apn written as an account is not on the master and is excluded, never matched by coincidence")
+
+# ------------------------------------------- the newest link, when two tie
+section("a tie between same-date links is settled by what the archives open on")
+_tie_page = ('<a href="Download.ashx?file=TaxRoll_V1_20260908_085155.zip">x</a> '
+             '<a href="Download.ashx?file=TaxRoll_V1_20260908_084508.zip">y</a> '
+             '<a href="Download.ashx?file=TaxRoll_V1_20260901_085155.zip">old</a>')
+_tie_pat = r"TaxRoll_V1_(?P<y>\d{4})(?P<m>\d{2})(?P<d>\d{2})_\d{6}\.zip"
+_tie_pg = "https://apps.dentoncounty.gov/website/taxfiles/"
+_probed = []
+
+
+def _probe_ok(u):
+    _probed.append(u)
+    return {"member": "AM090826.DAT" if "085155" in u else "MM090826.DAT"}
+
+
+_tie = C.latest_link(_tie_pg, _tie_pat, html=_tie_page, member=r"^A[MRS]\d{6}\.DAT$", probe=_probe_ok)
+check(_tie["ok"] and _tie["url"].endswith("085155.zip") and _tie["tied"] == 2 and _tie["member"] == "AM090826.DAT"
+      and _tie["source_date"] == "2026-09-08" and len(_probed) == 2 and not any("20260901" in u for u in _probed),
+      "the newest date's two links are both probed, the older one is not, and the one opening on an A-member wins")
+_tie2 = C.latest_link(_tie_pg, _tie_pat, html=_tie_page, member=r"^A[MRS]\d{6}\.DAT$", probe=lambda u: {"member": "MM090826.DAT"})
+_tie3 = C.latest_link(_tie_pg, _tie_pat, html=_tie_page, member=r"^A[MRS]\d{6}\.DAT$", probe=lambda u: {"member": "AM090826.DAT"})
+_tie4 = C.latest_link(_tie_pg, _tie_pat, html=_tie_page, member=r"^A[MRS]\d{6}\.DAT$", probe=lambda u: {"member": None, "error": "HTTP 503"})
+check(not _tie2["ok"] and "0 of the 2" in _tie2["error"] and not _tie3["ok"] and "2 of the 2" in _tie3["error"]
+      and not _tie4["ok"] and "HTTP 503" in _tie4["error"],
+      "no link opening on the wanted member, or two, or a probe that fails, is an error the caller falls back from — never a guess")
+_tie5 = C.latest_link(_tie_pg, _tie_pat, html=_tie_page)
+check(_tie5["ok"] and _tie5["tied"] == 2 and _tie5["url"].endswith("085155.zip") and _tie5["member"] is None,
+      "without a member rule the first of the tied links stands, as before, and the tie is reported")
+_hb = open(_den_zip, "rb").read(64)
+check(C.zip_first_member(_hb) == "MM090826.DAT" and C.zip_first_member(b"<html>not a zip") is None
+      and C.zip_first_member(_hb[:20]) is None and C.zip_first_member(b"") is None,
+      "the first member's name is read from the first local header; anything else is None")
+check(C.snapshot_name("https://apps.dentoncounty.gov/website/taxfiles/Download.ashx?file=TaxRoll_V1_20260908_085155.zip") == "TaxRoll_V1_20260908_085155.zip"
+      and C.snapshot_name("https://www.dallascounty.org/Assets/uploads/docs/tax/trw/trwfile.752447.zip") == "trwfile.752447.zip"
+      and C.snapshot_name("https://x/y/roll.csv?download=1&file=other.zip") == "roll.csv"
+      and C.snapshot_name("https://x/y/") == "download" and C.snapshot_name("https://x/y/?f=../a.zip") == "a.zip"
+      and C.snapshot_name("https://x/go.php", "given.zip") == "given.zip" and C.snapshot_name("https://x/go.php?x=1") == "go.php",
+      "a handler URL's snapshot takes the county's file name from its query; a real file name in the path keeps it")
+with _dzf.ZipFile(_den_zip) as _z:
+    check(ST.zip_member(_z, pattern=r"^MM\d+\.DAT$") == "MM090826.DAT" and ST.zip_member(_z) == "MM090826.DAT"
+          and ST.zip_member(_z, member="MS090826.DAT") == "MS090826.DAT",
+          "a member is chosen by name, else by the one pattern match, else by size")
+    _zm_bad = []
+    for _pat in (r"^AR\d+\.DAT$", r"\.DAT$"):
+        try:
+            ST.zip_member(_z, pattern=_pat)
+            _zm_bad.append(False)
+        except ValueError as e:
+            _zm_bad.append("exactly one" in str(e))
+    try:
+        ST.zip_member(_z, member="nope.DAT")
+        _zm_bad.append(False)
+    except ValueError as e:
+        _zm_bad.append("no member" in str(e))
+    check(all(_zm_bad) and len(_zm_bad) == 3,
+          "a pattern matching nothing or several members, or a named member that is absent, is an error and never the largest member")
+_zm_lines = list(ST.iter_lines(_den_zip, member_pattern=r"^MS\d+\.DAT$"))
+check(_zm_lines == ["Year\tCount\tAmountDue"], "iter_lines reads the member the pattern names")
+for _name, _c in sorted(R.load().items()):
+    _ing = _c.get("ingestion") or {}
+    for _k in ("zip_member_pattern",):
+        if _ing.get(_k):
+            import re as _re2
+            _re2.compile(_ing[_k])
+            check(True, f"{_name}'s {_k} compiles")
+    if (_ing.get("latest") or {}).get("member"):
+        import re as _re3
+        _re3.compile(_ing["latest"]["member"])
+        check(bool((_ing.get("latest") or {}).get("because")), f"{_name}'s latest-link member rule says why")

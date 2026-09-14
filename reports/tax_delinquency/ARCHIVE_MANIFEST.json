@@ -1,10 +1,10 @@
 {
- "bytes_total": 3536757334,
+ "bytes_total": 3573273658,
  "files": {
   "cad_local/.delinquency.json": {
-   "bytes": 49856,
+   "bytes": 50588,
    "group": "ledger",
-   "sha256": "6822f92cd56df5e106b3099dedd6af19de6094da81072cc2ba928791f6cb6a46"
+   "sha256": "8e5ad56167a187f93904450097f59c8b1462d17f985ee3497a4a74378269ecfd"
   },
   "cad_local/Angelina.delinquency.json": {
    "bytes": 4455970,
@@ -205,6 +205,16 @@
    "bytes": 787217,
    "group": "artifacts",
    "sha256": "a8f7c0fd00a917440234221751558d8380b44a8a5afe728c9a92f3414f2aeec1"
+  },
+  "cad_local/Denton.delinquency.json": {
+   "bytes": 4064788,
+   "group": "artifacts",
+   "sha256": "6effabf99076d51b245c48c6351b10e6a9a38af2f376b02e7e49bd9900b757a9"
+  },
+  "cad_local/Denton.delinquency.records.jsonl": {
+   "bytes": 11635084,
+   "group": "artifacts",
+   "sha256": "766295f0b447f37e1b20687fcaf907783604d0084155b3ebd0ab89c22b0daff7"
   },
   "cad_local/Ector.delinquency.json": {
    "bytes": 9739993,
@@ -686,6 +696,11 @@
    "group": "crosswalks",
    "sha256": "5aecfac097c86fa1e8fa1a13dac30741dc99ac36d3767ac290ffd8ea22babc3e"
   },
+  "cad_local/crosswalks/Denton.json": {
+   "bytes": 20814223,
+   "group": "crosswalks",
+   "sha256": "6f64b3de4dd6010df2440fe4feaab4eeedf322415131d62ebfa4778da99e8f8c"
+  },
   "cad_local/crosswalks/Ector.json": {
    "bytes": 3432715,
    "group": "crosswalks",
@@ -781,7 +796,7 @@
    "group": "raw_snapshots",
    "sha256": "cbceabed881a130e5b4f082c5fa31540c9cd8a2facbcde6ddadafa9494a70f65"
   },
-  "cad_local/raw/tax_delinquency/48121/2026-09-12/Download.ashx": {
+  "cad_local/raw/tax_delinquency/48121/2026-09-12/TaxRoll_V1_20260908_085155.zip": {
    "bytes": 7981009,
    "group": "raw_snapshots",
    "sha256": "5c2f34876e7417eadf77b7d33fd8fcf0f2d600c0224783a67a24b05aba7ae13b"
@@ -1130,6 +1145,11 @@
    "bytes": 2459,
    "group": "qa_reports",
    "sha256": "082d56238688eb69eee76bbcc51ebde577ee0887c0af87f82ef554f583fc648c"
+  },
+  "reports/tax_delinquency/48121_qa.json": {
+   "bytes": 1497,
+   "group": "qa_reports",
+   "sha256": "41a0aac9d7c2cc0b5e093d1b061cfc53f6b61c580e0630d65719eaa44608ead0"
   },
   "reports/tax_delinquency/48123_sales_qa.json": {
    "bytes": 2460,
@@ -1592,23 +1612,23 @@
    "sha256": "9d5f5cf31f37459844e92b909564222026e6bec2f92bb8b1276bf2aa21fedd54"
   }
  },
- "files_total": 318,
+ "files_total": 322,
  "groups": {
   "artifacts": {
-   "bytes": 1070778325,
-   "files": 128
+   "bytes": 1086478197,
+   "files": 130
   },
   "crosswalks": {
-   "bytes": 75757834,
-   "files": 17
+   "bytes": 96572057,
+   "files": 18
   },
   "ledger": {
-   "bytes": 49856,
+   "bytes": 50588,
    "files": 1
   },
   "qa_reports": {
-   "bytes": 273108,
-   "files": 117
+   "bytes": 274605,
+   "files": 118
   },
   "raw_snapshots": {
    "bytes": 2389898211,
@@ -1617,5 +1637,5 @@
  },
  "means": "every file the delinquency layer cannot recreate from git, with its size and sha256; no content, no account, no owner \u2014 verify a restored tree with archive.py verify",
  "root": "the repository root",
- "written": "2026-09-14T19:07:40+00:00"
+ "written": "2026-09-14T23:08:15+00:00"
 }

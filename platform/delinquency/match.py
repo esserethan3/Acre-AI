@@ -125,9 +125,15 @@ class Crosswalk(dict):
     """
 
     def __init__(self, mapping=None, confidence: str = S.MATCH_EXACT, real_accounts=None,
-                 *, defines_roll_reach: bool = True, method: str | None = None):
+                 *, defines_roll_reach: bool = True, method: str | None = None, confidence_by_key=None):
         super().__init__(mapping or {})
         self.confidence = confidence if confidence in S.MATCH_LEVELS else S.MATCH_EXACT
+        # ONE FILE, TWO STRENGTHS. Denton's master roll writes some geo ids in
+        # full and cuts most at 25 characters; a full key is the county's own
+        # statement (EXACT) and a completed one is a measured rule (HIGH). A
+        # crosswalk may therefore carry a per-key strength, and confidence_of()
+        # answers for one key. Keys not listed take the crosswalk's own.
+        self.confidence_by_key = {k: v for k, v in (confidence_by_key or {}).items() if v in S.MATCH_LEVELS}
         # The county's master roll, where the crosswalk's builder read one: the
         # accounts it calls REAL property. None where no builder says so.
         self.real_accounts = frozenset(real_accounts) if real_accounts else None
@@ -139,6 +145,10 @@ class Crosswalk(dict):
         # the roll's "checked" stamps (delinquency_bulk.checkable).
         self.defines_roll_reach = bool(defines_roll_reach)
         self.method = method
+
+    def confidence_of(self, account) -> str:
+        """The strength of this crosswalk's statement about one account."""
+        return self.confidence_by_key.get(account, self.confidence)
 
 
 def load_crosswalk(county: str, directory: str = CROSSWALK_DIR) -> Crosswalk:
@@ -152,7 +162,8 @@ def load_crosswalk(county: str, directory: str = CROSSWALK_DIR) -> Crosswalk:
                 doc = json.load(fh)
             return Crosswalk(doc.get("map") or {}, doc.get("confidence") or S.MATCH_EXACT,
                              real_accounts=doc.get("real_accounts"),
-                             defines_roll_reach=doc.get("defines_roll_reach", True), method=doc.get("method"))
+                             defines_roll_reach=doc.get("defines_roll_reach", True), method=doc.get("method"),
+                             confidence_by_key=doc.get("map_confidence"))
     return Crosswalk()
 
 
@@ -256,7 +267,10 @@ def match_records(records: list, keys: ParcelKeys, *, crosswalk: dict | None = N
 
         # A crosswalk carries its OWN declared strength; every other method's
         # strength is a property of the method.
-        conf = cw_conf if method == "crosswalk" else METHOD_CONFIDENCE[method]
+        if method == "crosswalk":
+            conf = crosswalk.confidence_of(acct) if hasattr(crosswalk, "confidence_of") else cw_conf
+        else:
+            conf = METHOD_CONFIDENCE[method]
         r.match_method, r.match_confidence = method, conf
         report["by_method"][method] += 1
         report["by_confidence"][conf] += 1

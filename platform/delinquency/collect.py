@@ -143,7 +143,7 @@ def fetch(url: str, county_fips: str, *, filename: str | None = None, expect: st
         return rec
     d = raw_dir(county_fips)
     os.makedirs(d, exist_ok=True)
-    name = filename or (url.rsplit("/", 1)[-1].split("?")[0] or "download") or "download"
+    name = snapshot_name(url, filename)
     # Immutability means never OVERWRITING a snapshot, not writing the same
     # bytes twice. Three re-runs of Dallas on one day wrote 830 MB of identical
     # zip, and three DAYS of it wrote the same 276 MB under three dates. If a
@@ -159,6 +159,32 @@ def fetch(url: str, county_fips: str, *, filename: str | None = None, expect: st
         fh.write(blob)
     rec["path"], rec["ok"] = path, True
     return rec
+
+
+# A download handler names the file in its query, not its path. Denton serves
+# Download.ashx?file=TaxRoll_V1_20260908_085155.zip; saving that under the
+# path's last segment writes every week's archive as "Download.ashx", which
+# the archive manifest, the regress fixture and a person reading the directory
+# all then fail to tell apart. The query's file name is the county's name for
+# the file, and it is used when the path names a handler (or nothing).
+_HANDLER_EXT = (".ashx", ".aspx", ".asp", ".php", ".cgi", ".do", ".jsp", ".pl")
+_QUERY_FILE_KEYS = ("file", "filename", "fname", "name", "f")
+
+
+def snapshot_name(url: str, filename: str | None = None) -> str:
+    """The file name a snapshot is saved under."""
+    import urllib.parse
+    if filename:
+        return filename
+    path, _, query = url.partition("?")
+    last = path.rsplit("/", 1)[-1]
+    if query and (not last or "." not in last or last.lower().endswith(_HANDLER_EXT)):
+        qs = urllib.parse.parse_qs(query)
+        for k in _QUERY_FILE_KEYS:
+            v = os.path.basename((qs.get(k) or [""])[0].replace("\\", "/")).strip()
+            if v and "." in v and not v.startswith("."):
+                return v
+    return last or "download"
 
 
 def _same_bytes_any_day(county_dir: str, sha: str, size: int) -> str | None:
@@ -229,7 +255,8 @@ def _as_date(g: dict) -> date | None:
         return None
 
 
-def latest_link(page_url: str, pattern: str, *, timeout: int = 120, html: str | None = None) -> dict:
+def latest_link(page_url: str, pattern: str, *, timeout: int = 120, html: str | None = None,
+                member: str | None = None, probe=None) -> dict:
     """The newest file linked from a landing page.
 
     `pattern` is a regex matched against each href, carrying EITHER named
@@ -242,10 +269,22 @@ def latest_link(page_url: str, pattern: str, *, timeout: int = 120, html: str | 
     file by member_date() when the county writes one there. A pattern with
     neither kind of group cannot choose and says so.
 
+    `member` settles a TIE. Denton publishes its delinquent roll and its full
+    roll on one page under one name pattern and one date
+    (TaxRoll_V1_20260908_085155.zip and _084508.zip), and only what is inside
+    tells them apart: the delinquent archive opens on AM/AR/AS/TU, the full
+    roll on MM/MR/MS/TU. `member` is a regex the FIRST member's name must
+    match, read from the archive's first local header by a ranged GET of
+    4 KB (first_member) — no archive is downloaded to choose. Among the links
+    tied on the newest date exactly one must pass; none or several is an
+    error, and the caller falls back to its pinned URL and says so. `probe`
+    lets a test stand in for first_member.
+
     `html` lets a test hand in a page instead of fetching one.
     """
     import urllib.parse
-    out = {"url": None, "source_date": None, "sequence": None, "candidates": 0, "ok": False, "error": None}
+    out = {"url": None, "source_date": None, "sequence": None, "candidates": 0, "ok": False, "error": None,
+           "member": None, "tied": 0}
     rx = re.compile(pattern)
     by_date = any(k in rx.groupindex for k in ("y", "yr", "year"))
     by_seq = "n" in rx.groupindex
@@ -263,6 +302,7 @@ def latest_link(page_url: str, pattern: str, *, timeout: int = 120, html: str | 
             out["error"] = f"{type(e).__name__}: {e}"
             return out
     best: tuple | None = None
+    tied: list = []
     seen = set()
     for href in _HREF.findall(html):
         href = href.replace("&amp;", "&")
@@ -290,15 +330,73 @@ def latest_link(page_url: str, pattern: str, *, timeout: int = 120, html: str | 
                                  safe="%:/?#[]@!$&'()*+,;=~")
         if best is None or when > best[0]:
             best = (when, url)
+            tied = [url]
+        elif when == best[0] and url not in tied:
+            tied.append(url)
     if best is None:
         out["error"] = (f"no link on {page_url} matched the pattern with a readable {'date' if by_date else 'sequence number'} "
                         f"({out['candidates']} matched the pattern itself)")
         return out
+    out["tied"] = len(tied)
+    if member:
+        rx_m = re.compile(member)
+        look = probe or first_member
+        passed, opened = [], []
+        for u in tied:
+            got = look(u)
+            name = (got or {}).get("member")
+            opened.append(f"{u.rsplit('/', 1)[-1]} -> {name or (got or {}).get('error')}")
+            if name and rx_m.search(name):
+                passed.append((u, name))
+        if len(passed) != 1:
+            out["error"] = (f"{len(passed)} of the {len(tied)} newest link(s) open on a member matching {member!r} "
+                            f"(need exactly one): " + "; ".join(opened))
+            return out
+        best = (best[0], passed[0][0])
+        out["member"] = passed[0][1]
     out["url"], out["ok"] = best[1], True
     if by_date:
         out["source_date"] = best[0].isoformat()
     else:
         out["sequence"] = best[0]
+    return out
+
+
+def zip_first_member(head: bytes) -> str | None:
+    """The name in a zip's first local file header, or None when `head` does
+    not begin with one. Thirty bytes of header, then the name."""
+    if len(head) < 30 or head[:4] != b"PK\x03\x04":
+        return None
+    n = int.from_bytes(head[26:28], "little")
+    if n == 0 or len(head) < 30 + n:
+        return None
+    raw = head[30:30 + n]
+    try:
+        return raw.decode("utf-8")
+    except UnicodeDecodeError:
+        return raw.decode("latin-1")
+
+
+def first_member(url: str, *, timeout: int = 60, span: int = 4096) -> dict:
+    """The name of the first member of the zip at `url`, read by a ranged GET
+    of its first bytes. A server that ignores the Range header answers 200
+    with the whole file; only `span` bytes are read before the connection is
+    closed, so the cost is the same either way. Nothing is saved."""
+    out = {"url": url, "member": None, "status": None, "bytes": 0, "error": None}
+    host = url.split("/")[2] if "://" in url else url
+    try:
+        _throttle(host)
+        req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*", "Range": f"bytes=0-{span - 1}"})
+        with urllib.request.urlopen(req, timeout=timeout, context=_ctx()) as r:
+            out["status"] = r.status
+            head = r.read(span)
+    except Exception as e:                                       # noqa: BLE001 — the caller reports and falls back
+        out["error"] = f"{type(e).__name__}: {e}"
+        return out
+    out["bytes"] = len(head)
+    out["member"] = zip_first_member(head)
+    if out["member"] is None:
+        out["error"] = "the first bytes are not a zip local file header"
     return out
 
 

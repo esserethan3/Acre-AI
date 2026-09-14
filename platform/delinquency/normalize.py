@@ -207,6 +207,14 @@ COUNTY_ACCOUNT_RULES: dict[str, dict] = {
     # crosswalk. ACRE's Tarrant apn is dashed text ("14437-2-1") that the pad
     # never touches, and an eleven-digit account is left as it is.
     "Tarrant": {"upper": True, "strip_separators": False, "zero_pad": 11},
+    # Denton's tax office writes its account as the appraisal district's number
+    # with the district's three-letter tag ("333222DEN", "13126261TAR", and a
+    # split interest "123456-1DEN"); ACRE's Denton apn is the district's geo id
+    # ("SL2957A-00000D-0000-0028-0000"), a different identifier system, so no
+    # spelling of the account is ever an apn and the county runs crosswalk_only
+    # through the master-roll crosswalk (crosswalk.build_denton). The dash in a
+    # split-interest account is part of the key the master writes, so it stays.
+    "Denton": {"upper": True, "strip_separators": False, "zero_pad": None},
     # THE SALE LIST'S COUNTIES. The delinquent-tax counsel's list writes the
     # collector's account as bare digits; ACRE's apn in these counties is the
     # same digits with dashes. Each rule below was measured against the

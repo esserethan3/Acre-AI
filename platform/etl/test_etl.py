@@ -5916,8 +5916,8 @@ check(_dq_sale_line.startswith("delinquent property taxes — scheduled for tax 
       and "tax suit confirmed" in _dq_sale_line,
       "the tax line names the sale and its date in the list's own terms, and the list once, as the sentence's as-of")
 _dq_both_line = _sl17.delinquency_clause(dict(_dq_after3["A1"]))
-check("scheduled for tax sale on 2026-10-06 (" in _dq_both_line and _dq_both_line.count("taxsales.lgbs.com") == 1 and _dq_both_line.endswith(f"({_dq_asof})")
-      and "$10 base tax due" in _dq_both_line,
+check("scheduled for tax sale on 2026-10-06 (" in _dq_both_line and _dq_both_line.count("taxsales.lgbs.com") == 1
+      and _dq_both_line.endswith(f"({_dq_after3['A1']['parcel.tax_delinquency_asof']})") and "$10 base tax due" in _dq_both_line,
       "over the roll, the sale clause names the list beside the stage and the sentence still closes on the collector's file")
 check("a tax suit is on the account; in the delinquent-tax counsel's inventory" in _sl17.delinquency_clause(dict(_dq_after4["C3"])),
       "a future-sale listing reads as a suit with the listing's stage after it, not as a sale")

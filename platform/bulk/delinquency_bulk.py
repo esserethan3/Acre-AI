@@ -57,8 +57,8 @@ Where a parcel is on it:
 and parcel.tax_delinquency_status becomes the WORSE of the roll's standing
 and the listing's; a parcel the roll does not name but the list does gets the
 listing's status, tax_delinquent, suit and match stamps from the list, with
-the list named as the as-of. The sales artifact NEVER produces
-parcel.tax_delinquency_checked: absence from a sale list means nothing.
+the list named as the as-of. The sales artifact never produces a checked
+stamp on its own: absence from a sale list means nothing.
 
 A county with neither artifact is left as it is and the pass says so. The
 parcel-level summaries this reads carry no owner name, mailing address, situs

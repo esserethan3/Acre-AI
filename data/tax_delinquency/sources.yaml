@@ -16411,7 +16411,16 @@ counties:
       district accounts name a parcel ACRE does not hold. Parcel coverage 99.31% of ACRE''s 689,838 Tarrant
       parcels (from 90.28%). The 187,827 real accounts still outside are mostly ones the district''s 2025
       certified export does not list and whose map prefix StratMap does not know — a newer TAD export
-      is the next lever, not a looser rule.'
+      is the next lever, not a looser rule.
+
+      RE-RUN (2026-09-14) on the district-joined crosswalk: 13,812,647 rows read; 9,445,919 excluded (9,349,522
+      on accounts the master roll does not call real property, 96,397 in overlap counties); 4,366,728
+      real-property rows kept, of which 4,286,896 (98.17%) attached to a parcel and 79,832 did not — the
+      187,827 real accounts outside the crosswalk carry few receivable rows. 343,388 delinquent records
+      on 22,427 parcels (from 15,393 when only map-block-lot bridged); base $115,971,507.31, total due
+      $90,150,895.33 on real property. The previous run''s $155.1M counted mineral and personal debt and
+      is not comparable; the QA says so and compares again next week. quality.parcel_match_rate is now
+      the real-property row rate; the all-rows figure (27.7%) is retired.'
     records_request_required: false
     evidence:
     - url: https://www.tarrantcountytx.gov/en/tax/property-tax/tarrant-county-tax-roll.html
@@ -16544,7 +16553,7 @@ counties:
       access_status: BULK_DOWNLOAD
       automation_status: AUTOMATED
       semantic_confidence: HIGH
-      parcel_match_rate: 0.2772
+      parcel_match_rate: 0.9817
       financial_reconciliation: PARTIAL
       current_year_policy: EXCLUDED_NOT_ASSERTED
       tax_suit_confidence: CONFIRMED

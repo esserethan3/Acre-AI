@@ -4628,7 +4628,8 @@ check("new account on the roll" in _sl.roll_clause({"parcel.roll_prev": "2024-02
       and _sl.roll_clause({}) is None,
       "a new account, a quiet neighbourhood and an unstamped parcel each read right")
 _ic3 = __import__("intake_chain")
-check("roll" in _ic3.PASSES and _ic3.ORDER[-2:] == ["roll", "taxroll"], "the roll pass is in the chain, second to last — it downloads a county per run; the tax roll reads after it")
+check("roll" in _ic3.PASSES and _ic3.ORDER[-3:] == ["roll", "taxroll", "delinquency"],
+      "the roll pass is in the chain third from last — it downloads a county per run; the tax roll and then the collector's delinquent file read after it")
 # Panola's 2024 file pairs a different owner with almost every co-located
 # parcel: its attributes do not sit on its geometries. A county matched
 # mostly by place whose owners disagree more often than not is incomparable
@@ -5490,7 +5491,9 @@ check(any("homestead exemption is on the account" in f for f in _rh["facts"]) an
       and any("totally exempt" in f for f in _rx["facts"]) and any("exempt entity" in c for c in _rx["confirm"]),
       "a homestead is a fact and a small penalty; a total exemption is a fact and a confirmation about the owner's power to sell")
 _ic4 = __import__("intake_chain")
-check("taxroll" in _ic4.PASSES and _ic4.ORDER[-1] == "taxroll" and _ic4.ORDER[-2] == "roll", "the taxroll pass is in the chain, after the roll")
+check("taxroll" in _ic4.PASSES and _ic4.ORDER.index("taxroll") == _ic4.ORDER.index("roll") + 1
+      and _ic4.ORDER[-1] == "delinquency" and _ic4.PASSES["delinquency"][0] == "delinquency_bulk.py",
+      "the taxroll pass is in the chain after the roll, and the delinquency pass — which reads the collector's file the taxroll pass does not — is last")
 
 
 # ---- taxroll: the statewide sweep's readers — PACS tab and fixed width, the web export, the Property Data Export bundle,

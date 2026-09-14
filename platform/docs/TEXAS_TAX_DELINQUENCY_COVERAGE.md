@@ -10,7 +10,7 @@ Two measurements, and they are not the same measurement. A county that is portal
 |---|---:|---:|---:|---:|
 | **Researched** | 254 / 254 | 100.0% | 12,125,469 | 100.0% |
 | Machine-readable (download/API) | 14 | 5.5% | 3,436,747 | 28.3% |
-| Ingesting here today | 12 | 4.7% | 3,058,012 | 25.2% |
+| Ingesting here today | 13 | 5.1% | 3,408,187 | 28.1% |
 
 **NOT_RESEARCHED: 0** — the target is zero. Every Texas county is now in a defensible state.
 
@@ -25,10 +25,10 @@ Each row is measured from a different artifact, and a county may sit in several 
 | Researched | 254 | 12,125,469 | research_status is not NOT_RESEARCHED: a person here fetched the county's official pages and wrote down what they saw |
 | Acquisition method verified | 17 | 4,209,451 | a route to the data was seen to work — a bulk file, an API or a per-account portal (CONFIRMED_* in the registry); a portal counts here and nowhere below |
 | Data acquired | 14 | 3,436,747 | bytes are on hand: a fetch succeeded in cad_local/.delinquency.json or a file is retained under cad_local/raw/tax_delinquency/<fips>/ |
-| Ingested | 12 | 3,058,012 | a QA report exists in reports/tax_delinquency/ with parsed records — the parser has run on the real file |
-| Reconciled to the county's own total | 8 | 1,649,475 | the QA report's reconciliation block says ok: our totals equal a figure the county itself states, to the cent |
-| Parcel linkage verified | 12 | 3,058,012 | the QA report is publishable — the match gate passed (reject rate and match rate) and records attached to parcels by a verified identifier |
-| Results available in ACRE | 12 | 3,058,012 | the index a customer's search reads carries the collector's stamps and is at least as new as the county file, which is at least as new as the artifact |
+| Ingested | 13 | 3,408,187 | a QA report exists in reports/tax_delinquency/ with parsed records — the parser has run on the real file |
+| Reconciled to the county's own total | 9 | 1,999,650 | the QA report's reconciliation block says ok: our totals equal a figure the county itself states, to the cent |
+| Parcel linkage verified | 13 | 3,408,187 | the QA report is publishable — the match gate passed (reject rate and match rate) and records attached to parcels by a verified identifier |
+| Results available in ACRE | 13 | 3,408,187 | the index a customer's search reads carries the collector's stamps and is at least as new as the county file, which is at least as new as the artifact |
 | Awaiting records, blocked or needing refresh | 231 | 6,534,421 | awaiting records (RECORDS_REQUEST_REQUIRED), BLOCKED, the last fetch failed, or the source date is older than the county's max_age_days — overlaps with every other stage |
 
 All 254 counties are accounted for: every county is in *Researched*, and the 237 that are not in *Acquisition method verified* are PARTIAL, RECORDS_REQUEST_REQUIRED or BLOCKED — the last two are the bulk of *Awaiting records*.
@@ -163,7 +163,7 @@ Freshness is a separate column from status: a county can be fully published and 
 | Cameron | yes | yes | no | yes | yes | — | — | — | — | 2026-09-11 | — |
 | Collin | yes | yes | yes | yes | yes | — | — | — | — | 2026-09-14 | — |
 | Dallas | yes | yes | yes | yes | yes | 2026-09-14 | 0 | — | — | 2026-09-14 | — |
-| Denton | yes | no | no | no | no: no delinquency artifact (platform/delinquency/cli.py update) | — | — | — | — | — | — |
+| Denton | yes | yes | yes | yes | yes | 2026-09-08 | 6 | — | — | 2026-09-14 | — |
 | Ector | yes | yes | yes | yes | yes | 2026-08-20 | 25 | 60 | yes | 2026-09-14 | — |
 | Kendall | yes | no | no | no | no: no delinquency artifact (platform/delinquency/cli.py update) | 2026-08-31 | 14 | 120 | yes | — | — |
 | Midland | yes | yes | yes | yes | yes | 2025-12-31 | 257 | 400 | yes | 2026-09-12 | — |
@@ -175,8 +175,8 @@ Freshness is a separate column from status: a county can be fully published and 
 
 | Status | Counties | Means |
 |---|---:|---|
-| CONFIRMED_AUTOMATED | 12 | a verified delinquency source AND ingestion running against it here |
-| CONFIRMED_DOWNLOAD | 2 | a verified bulk file of delinquent accounts; ingestion not yet built |
+| CONFIRMED_AUTOMATED | 13 | a verified delinquency source AND ingestion running against it here |
+| CONFIRMED_DOWNLOAD | 1 | a verified bulk file of delinquent accounts; ingestion not yet built |
 | CONFIRMED_API | 0 | a verified API that returns delinquent tax information |
 | CONFIRMED_PORTAL | 3 | the official portal shows delinquency per account; no bulk route confirmed |
 | PARTIAL | 6 | some delinquency information exists; countywide completeness unverified |
@@ -197,6 +197,7 @@ Availability and usefulness are different questions. `Access` and `Automation` a
 | Cameron | BULK_DOWNLOAD | AUTOMATED | HIGH | 99.5% | NO_AGGREGATE_PUBLISHED | EXCLUDED_NOT_ASSERTED | POSSIBLE | EZ-TAX 3.6 (CONFIRMED) |
 | Collin | BULK_DOWNLOAD | AUTOMATED | HIGH | 76.7% | PASSED | SOURCE_IS_DELINQUENT_ONLY | UNKNOWN | AM/AR receivable family (PROBABLE) |
 | Dallas | BULK_DOWNLOAD | AUTOMATED | HIGH | 71.5% | PASSED | INCLUDED_COUNTY_ASSERTS | CONFIRMED | Dallas TRW (county-built) (CONFIRMED) |
+| Denton | BULK_DOWNLOAD | BUILDABLE | MEDIUM | — | NOT_ATTEMPTED | SOURCE_IS_DELINQUENT_ONLY | UNKNOWN | AM/AR receivable family (PROBABLE) |
 | Ector | BULK_DOWNLOAD | AUTOMATED | HIGH | 95.7% | PASSED | INCLUDED_COUNTY_ASSERTS | CONFIRMED | ACT TRW unpaid-balance file (CONFIRMED) |
 | Midland | BULK_DOWNLOAD | AUTOMATED | HIGH | 92.2% | PASSED | SOURCE_IS_DELINQUENT_ONLY | CONFIRMED | Collection-system delinquent attorney export (export_dlqatty) (CONFIRMED) |
 | Sabine | BULK_DOWNLOAD | AUTOMATED | HIGH | 79.1% | PASSED | SOURCE_IS_DELINQUENT_ONLY | CONFIRMED | Collection-system delinquent attorney export (export_dlqatty) (CONFIRMED) |
@@ -204,7 +205,6 @@ Availability and usefulness are different questions. `Access` and `Automation` a
 | Taylor | BULK_DOWNLOAD | AUTOMATED | HIGH | 90.0% | PASSED | SOURCE_IS_DELINQUENT_ONLY | POSSIBLE | True Automation Collection Transfer File 8.0.50.x / 8_1_0_x (CONFIRMED) |
 | Travis | BULK_DOWNLOAD | AUTOMATED | LOW | 90.5% | NO_AGGREGATE_PUBLISHED | INCLUDED_COUNTY_ASSERTS | CONFIRMED | Travis delinquent open-data CSV (CONFIRMED) |
 | Williamson | BULK_DOWNLOAD | AUTOMATED | HIGH | 86.4% | PASSED | EXCLUDED_NOT_ASSERTED | UNKNOWN | Fixed-Width Data Export (WTAXSaaS / ATC-Orion family) layout 08.21.19 (CONFIRMED) |
-| Denton | BULK_DOWNLOAD | BUILDABLE | MEDIUM | — | NOT_ATTEMPTED | SOURCE_IS_DELINQUENT_ONLY | UNKNOWN | AM/AR receivable family (PROBABLE) |
 | Kendall | BULK_DOWNLOAD | BUILDABLE | HIGH | — | NOT_ATTEMPTED | INCLUDED_COUNTY_ASSERTS | NONE_IN_SOURCE | True Automation PACS condensed delinquent roll (CONFIRMED) |
 | Harris | PORTAL | NOT_POSSIBLE | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | — (UNKNOWN) |
 | Jefferson | PORTAL | NOT_POSSIBLE | UNKNOWN | — | NOT_ATTEMPTED | UNKNOWN | UNKNOWN | ACT (acttax.com) (CONFIRMED) |
@@ -514,7 +514,7 @@ Availability and usefulness are different questions. `Access` and `Automation` a
 | DeWitt | 48123 | Ashley Mraz | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Deaf Smith | 48117 | Gina Nunez | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Delta | 48119 | Dawn Moody | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
-| Denton | 48121 | Denton County Tax Assessor/Collector | bulk_download | yes | no | yes | CONFIRMED_DOWNLOAD | HIGH | WEEKLY | Source quality is HIGH and independent of the matching problem: a dedicated weekly delinquent roll with full per-year per-unit detail and th |
+| Denton | 48121 | Denton County Tax Assessor/Collector | bulk_download | yes | no | yes | CONFIRMED_AUTOMATED | HIGH | WEEKLY | Source quality is HIGH and independent of the matching problem: a dedicated weekly delinquent roll with full per-year per-unit detail and th |
 | Dickens | 48125 | Rhonda Brendle | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Dimmit | 48127 | Mary E. Sandoval | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Donley | 48129 | Kristy Christopher | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |

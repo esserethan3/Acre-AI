@@ -39,13 +39,13 @@ Freshness is a separate column from status: a county can be fully published and 
 
 | County | Acquired | Ingested | Reconciled | Linkage | In ACRE | Source date | Days old | Limit | Fresh | Last fetch | Waiting because |
 |---|---|---|---|---|---|---|---:|---:|---|---|---|
-| Angelina | yes | yes | no | yes | yes | — | — | — | — | 2026-09-11 | — |
+| Angelina | yes | yes | no | yes | yes | — | — | — | — | 2026-09-14 | — |
 | Bell | yes | yes | no | yes | yes | 2026-07-17 | 59 | 120 | yes | 2026-09-12 | — |
 | Cameron | yes | yes | no | yes | yes | — | — | — | — | 2026-09-11 | — |
-| Collin | yes | yes | no | yes | yes | — | — | — | — | 2026-09-11 | — |
-| Dallas | yes | yes | no | yes | yes | — | — | — | — | 2026-09-11 | — |
+| Collin | yes | yes | no | yes | yes | — | — | — | — | 2026-09-14 | — |
+| Dallas | yes | yes | no | yes | yes | — | — | — | — | 2026-09-14 | — |
 | Denton | yes | no | no | no | no: no delinquency artifact (platform/delinquency/cli.py update) | — | — | — | — | — | — |
-| Ector | yes | yes | no | yes | yes | 2026-08-20 | 25 | 60 | yes | 2026-09-12 | — |
+| Ector | yes | yes | no | yes | yes | 2026-08-20 | 25 | 60 | yes | 2026-09-14 | — |
 | Kendall | yes | no | no | no | no: no delinquency artifact (platform/delinquency/cli.py update) | 2026-08-31 | 14 | 120 | yes | — | — |
 | Midland | yes | yes | yes | yes | yes | 2025-12-31 | 257 | 400 | yes | 2026-09-12 | — |
 | Sabine | yes | yes | yes | yes | yes | 2026-07-27 | 49 | 400 | yes | 2026-09-12 | — |

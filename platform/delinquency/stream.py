@@ -282,6 +282,9 @@ def _flush(chunk, cfg, county, county_fips, source, keys, crosswalk, acc, report
     recs, rejects, excluded = A.rows_to_records(chunk, cfg, county=county, county_fips=county_fips, source=source)
     counters["rejects"] += len(rejects)
     counters["excluded"] = counters.get("excluded", 0) + len(excluded)
+    recs, not_real = M.split_by_master(recs, crosswalk, county)
+    counters["excluded"] += len(not_real)
+    counters["excluded_not_real_by_master"] = counters.get("excluded_not_real_by_master", 0) + len(not_real)
     for r in rejects:
         k = str(r.get("reason", "")).split("(")[0].strip()
         counters["reject_reasons"][k] = counters["reject_reasons"].get(k, 0) + 1

@@ -1425,6 +1425,38 @@ check(_xp.endswith("kendall_cad_account_crosswalk_request.txt") and "NOT SENT" i
       and "Geographic ID" in _xt and "1-0931-0284-0010" in _xt and "EXISTING RECORDS" in _xt and "Owner names" in _xt,
       "a crosswalk request asks the DISTRICT for its existing roll export's two identifiers, is marked NOT SENT, and asks for no owner data")
 
+
+# ------------------------------------------------- the master roll's denominator
+section("a county's master roll says which accounts could ever name a parcel")
+_xw = M.Crosswalk({"00000000001": "P1"}, "EXACT", real_accounts=["00000000001", "00000000002"])
+_r_map, _r_real, _r_min = (mk(source_account_number=a, tax_year=2022, taxing_unit_name="COUNTY", base_tax_due=Decimal("10"),
+                              total_due=Decimal("12"), delinquent_status=S.STATUS_DELINQUENT) for a in ("00000000001", "00000000002", "00000000003"))
+for _r in (_r_map, _r_real, _r_min):
+    _r.normalized_account_number = _r.source_account_number
+_keep, _out = M.split_by_master([_r_map, _r_real, _r_min], _xw, "Test")
+check([r.source_account_number for r in _keep] == ["00000000001", "00000000002"] and [r.source_account_number for r in _out] == ["00000000003"],
+      "an account in the map or on the real-property roll is kept; a mineral or personal account is EXCLUDED before matching, not left as unmatched")
+_keep2, _out2 = M.split_by_master([_r_map, _r_real, _r_min], M.Crosswalk({"00000000001": "P1"}), "Test")
+check(len(_keep2) == 3 and not _out2, "a crosswalk with no master roll keeps every record — nothing is excluded on a guess")
+_keep3, _out3 = M.split_by_master([_r_min], None, "Test")
+check(_keep3 == [_r_min] and not _out3, "...and no crosswalk at all keeps every record")
+_cd = tempfile.mkdtemp()
+json.dump({"county": "Zzz", "confidence": "EXACT", "map": {"00000000001": "P1"}, "real_accounts": ["00000000001", "00000000002"],
+           "stats": {}}, open(os.path.join(_cd, "Zzz.json"), "w"))
+_lx = M.load_crosswalk("Zzz", _cd)
+check(_lx.real_accounts == frozenset({"00000000001", "00000000002"}) and _lx["00000000001"] == "P1" and _lx.confidence == "EXACT",
+      "the crosswalk file carries the master roll's real accounts and the loader reads them")
+check(M.load_crosswalk("Zzy", _cd).real_accounts is None, "a crosswalk written without a master roll has none")
+# the collapse test compares rows READ: the run that first excludes 10 million non-parcel rows reads the same bytes
+_qa = V.check_run("Test", good, [], {"match_rate": 1.0, "attached": 1, "unmatched": 0, "ambiguous": 0, "excluded_not_real_by_master": 41999},
+                  previous={"parsed_record_count": 42000, "source_record_count": 42000, "sum_total_due": "120"})
+check(not any("collapsed" in f["message"] for f in _qa["findings"]) and _qa["excluded_not_real_by_master"] == 41999,
+      "42,000 rows read last week and 42,000 read this week is not a collapse, however many the master roll now excludes; the exclusion is on the report")
+_qa = V.check_run("Test", good, [], {"match_rate": 1.0, "attached": 1, "unmatched": 0, "ambiguous": 0},
+                  previous={"parsed_record_count": 42000, "source_record_count": 42000, "sum_total_due": "120"})
+check(not _qa["publishable"] and any("collapsed" in f["message"] for f in _qa["findings"]),
+      "...and one row read against 42,000 read last week still FAILS")
+
 # ------------------------------------------------------------ the seven counts
 section("seven counts, kept apart: no stage is inferred from the one before it")
 import tempfile as _tf

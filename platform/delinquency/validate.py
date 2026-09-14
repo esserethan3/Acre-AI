@@ -58,7 +58,9 @@ def check_run(county: str, records: list, rejects: list, match_report: dict, *,
     def warn(msg): findings.append({"severity": "WARN", "message": msg})
 
     n = len(records)
-    parsed_total = n + len(rejects)
+    # Rows READ: kept, rejected, and those the master roll excluded before
+    # matching (which the caller counted on the match report).
+    parsed_total = n + len(rejects) + int(match_report.get("excluded_not_real_by_master") or 0)
     qa = {
         "county": county,
         "county_fips": records[0].county_fips if records else None,
@@ -77,6 +79,7 @@ def check_run(county: str, records: list, rejects: list, match_report: dict, *,
         "unmatched": match_report.get("unmatched"),
         "ambiguous": match_report.get("ambiguous"),
         "by_match_confidence": match_report.get("by_confidence"),
+        "excluded_not_real_by_master": match_report.get("excluded_not_real_by_master", 0),
         "reconciliation": reconciliation,
         "min_tax_year": None, "max_tax_year": None,
         "sum_base_tax": None, "sum_total_due": None,
@@ -139,10 +142,13 @@ def check_run(county: str, records: list, rejects: list, match_report: dict, *,
 
     # -- against the previous run -----------------------------------------
     if previous:
-        pn = previous.get("parsed_record_count") or 0
-        if pn and n < pn * COLLAPSE_RATIO:
-            fail(f"record count collapsed from {pn:,} to {n:,} ({n / pn:.0%} of the last run) — a truncated download or a changed export")
-        elif pn and n > pn * 5:
+        # A truncated download is fewer rows READ. Compare rows read where both
+        # runs recorded them; a previous run that did not falls back to parsed.
+        pn = previous.get("source_record_count") or previous.get("parsed_record_count") or 0
+        n_read = qa["source_record_count"] if previous.get("source_record_count") else n
+        if pn and n_read < pn * COLLAPSE_RATIO:
+            fail(f"record count collapsed from {pn:,} to {n_read:,} ({n_read / pn:.0%} of the last run) — a truncated download or a changed export")
+        elif pn and n_read > pn * 5:
             warn(f"record count grew from {pn:,} to {n:,} — check the file is not a multi-year cumulative where a single year was expected")
         pt = previous.get("sum_total_due")
         if pt not in (None, "0"):

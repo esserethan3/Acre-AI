@@ -516,7 +516,8 @@ def read_pacs(zip_path: str, keys: set | None = None, legals: dict | None = None
 KEY_FORMS = {"raw": lambda v: v, "nozero": lambda v: v.lstrip("0") or v, "R": lambda v: "R" + v, "Rnozero": lambda v: "R" + (v.lstrip("0") or v),
              "nodots": lambda v: re.sub(r"[.\- ]", "", v), "R6": lambda v: "R" + (v.lstrip("0") or v).zfill(6),
              "last": lambda v: (v.split() or [v])[-1],                            # Grayson: "002 1069001" → 1069001
-             "dots": lambda v: v.replace("-", ".")}                               # Navarro: the roll writes O0025-00-00000-037-06-0, StratMap O0025.00.00000.037.06.0
+             "dots": lambda v: v.replace("-", "."),                               # Navarro: the roll writes O0025-00-00000-037-06-0, StratMap O0025.00.00000.037.06.0
+             "dashes": lambda v: v.replace(".", "-")}                             # the reverse, for a roll that dots what the county file dashes
 
 
 def enough(hits: int, n: int) -> bool:
@@ -1267,6 +1268,98 @@ def read_cert_csv(path: str, keys: set | None = None) -> tuple[dict, dict]:
             "exemptions_table": True, "exemptions_because": "derived from the roll's exemption amount columns and its Is_Exempt flag, not from codes"}
     return out, meta
 
+# ---------------------------------------------------------------- the Southwest Data Solutions collector export (Sabine)
+SWDS_HEAD = "collector_id|collector_yr|collector_geoid"
+# the homestead code: H homestead, S over-65 homestead, D disabled-person homestead, DV* the disabled-veteran
+# residence exemptions (11.131, 11.132, 11.133), FD the first-responder surviving spouse (11.134)
+SWDS_HS = {"H": ("HS",), "S": ("HS", "OV65"), "D": ("HS", "DP"), "DVH": ("HS", "DVHS"), "DVS": ("HS", "DVHS"), "DVD": ("HS", "DVHS"),
+           "DVF": ("HS", "DVHS"), "FD": ("HS", "OTH"), "SPRO": ("HS", "OTH")}
+
+
+def _swds_main(z: zipfile.ZipFile) -> str | None:
+    """The collector file among the export's members: the one whose header is
+    the collector layout (the _Entity, _Agent and _Mtg files beside it are its
+    side tables, the _matrix files describe them)."""
+    for n in z.namelist():
+        # _head decodes latin-1, so a UTF-8 byte-order mark arrives as three characters
+        if n.lower().endswith(".txt") and z.getinfo(n).file_size > 200 and re.sub(r"^(\ufeff|\u00ef\u00bb\u00bf|\u00cf\u00bb\u00bf)", "", _head(z, n)).upper().startswith(SWDS_HEAD.upper()):
+            return n
+    return None
+
+
+def read_swds(zip_path: str, keys: set | None = None) -> tuple[dict, dict]:
+    """The Southwest Data Solutions "collector" export (Sabine): one
+    pipe-delimited row per account under a column-name header, with a _matrix
+    file describing the layout. Values are the homestead / non-homestead land
+    and improvement splits, the productivity and timber values with their
+    markets, the homestead-cap loss; exemptions are the homestead code, the
+    disabled-veteran category (11.22), the total-exemption code and the
+    _Entity table's abatement and pollution-control amounts. Mineral rows
+    (geo id M…, class G) and personal-property rows (class L, J) are not
+    parcels and are skipped. Name, address and legal columns are never read."""
+    import csv, io
+    z = zipfile.ZipFile(zip_path)
+    main = _swds_main(z)
+    if not main:
+        raise SystemExit(f"{os.path.basename(zip_path)}: no collector file inside — not a Southwest Data Solutions export")
+    extra: dict = {}
+    ent = next((n for n in z.namelist() if re.search(r"_entity\.txt$", n, re.I)), None)
+    if ent:
+        with io.TextIOWrapper(z.open(ent), encoding="utf-8-sig", errors="replace", newline="") as fh:
+            for r in csv.DictReader(fh, delimiter="|"):
+                codes = set()
+                if _f(r.get("collectore_amtabt")) > 0:
+                    codes.add("ABT")
+                if _f(r.get("collectore_amtpol")) > 0:
+                    codes.add("PC")
+                if codes:
+                    extra.setdefault((r.get("collectore_id") or "").strip(), set()).update(codes)
+    with io.TextIOWrapper(z.open(main), encoding="utf-8-sig", errors="replace", newline="") as fh:
+        rows = list(csv.DictReader(fh, delimiter="|"))
+    if not rows or "collector_geoid" not in rows[0] or "collector_lndhs" not in rows[0]:
+        raise SystemExit(f"{os.path.basename(zip_path)}: {main} is not the collector layout (needs collector_geoid and the value columns)")
+    form = "raw"
+    if keys:
+        col, form, hits = choose_key([{"geo": (r.get("collector_geoid") or "").strip()} for r in rows], keys)
+        if not enough(hits, len(rows)):
+            form = "raw"
+    keyfn = KEY_FORMS[form]
+    roll = Roll()
+    yr = None
+    for r in rows:
+        g = lambda c: (r.get(c) or "").strip()
+        yr = yr or g("collector_yr")
+        cls = next((g(c).upper() for c in ("collector_ptdlnd", "collector_ptdimp", "collector_ptdprd", "collector_ptdper", "collector_ptdmin") if g(c)), "")
+        geo = g("collector_geoid")
+        if not geo:
+            roll.skip("no geo id"); continue
+        if geo[:1].upper() == "M" or cls[:1] in ("L", "J", "G") or (cls[:1] == "M" and not cls.startswith("M1")):
+            roll.skip("personal, utility or mineral class, not a parcel"); continue
+        agm = _f(g("collector_prdmkt")) + _f(g("collector_tmbmkt"))
+        land = _f(g("collector_lndhs")) + _f(g("collector_lndnonhs")) + agm
+        mkt = land + _f(g("collector_imphs")) + _f(g("collector_impnonhs"))
+        agu = _f(g("collector_prd")) + _f(g("collector_tmb"))
+        ag = agu > 0 or g("collector_ptdprd").upper().startswith("D1")
+        codes = set(SWDS_HS.get(g("collector_hscode").upper(), ("HS", "OTH") if g("collector_hscode") else ()))
+        if _f(g("collector_dvcode")) > 0:
+            codes.add("DV")
+        if cls[:1] == "X":
+            codes.add("TOT")                                     # the PTD X classes are the totally exempt property
+        elif g("collector_exempt"):
+            codes.add("OTH")
+        codes |= extra.get(g("collector_id"), set())
+        rec = _rec(cls, mkt, land, mkt - _f(g("collector_hscaploss")), agu, sorted(codes), ag_flag=ag, agm=agm if ag and agm > 0 else None)
+        roll.add(keyfn(geo), rec, g("collector_id"))
+    out, led = roll.finish()
+    m = re.search(r"(\d{1,2})\.(\d{1,2})\.(\d{2})\.txt$", os.path.basename(main))
+    asof = f"20{m.group(3)}-{int(m.group(1)):02d}-{int(m.group(2)):02d}" if m else date(*z.getinfo(main).date_time[:3]).isoformat()
+    z.close()
+    meta = {"district": "the district's Southwest Data Solutions collector export", "source": os.path.basename(zip_path),
+            "roll_year": yr if re.fullmatch(r"20[12]\d", yr or "") else None, "as_of": asof, "accounts": len(out), "ledger": led,
+            "key_column": f"collector_geoid ({form})", "exemptions_table": True,
+            "exemptions_because": "derived from the homestead code, the disabled-veteran category, the PTD exempt class and the entity table's abatement and pollution-control amounts, not from an exemption table"}
+    return out, meta
+
 
 def sniff_text(path: str) -> str:
     """Which flavour a bare text export is, from its first lines."""
@@ -1291,6 +1384,8 @@ def sniff(zip_path: str) -> str:
         for n in z.namelist():
             if n.lower().endswith(".csv") and z.getinfo(n).file_size > 200 and is_cert_csv_header(_head(z, n).split("\n")[0]):
                 return "cert_csv"
+        if _swds_main(z):
+            return "swds"
     if any(n.endswith("externalnal.tab") for n in names):
         return "pacs"
     if any(re.search(r"appraisal_info\.txt$|(^|/)prop\.txt$", n) for n in names):
@@ -1319,8 +1414,8 @@ def sniff(zip_path: str) -> str:
 
 READERS = {"hcad": read_hcad, "dcad": read_dcad, "wcad": read_wcad, "pacs": read_pacs, "pacs_fixed": read_pacs_fixed, "tad": read_tad,
            "webprop": read_webprop, "pde": read_pde, "dbf": read_dbf, "xlsx": read_xlsx, "orion": read_orion,
-           "pacs_report": read_pacs_report, "pacs_csv": read_pacs_csv, "cert_csv": read_cert_csv}
-KEYED = ("pacs", "pacs_fixed", "webprop", "pde", "dbf", "xlsx", "orion", "pacs_report", "pacs_csv", "cert_csv")   # readers that take the county's keys
+           "pacs_report": read_pacs_report, "pacs_csv": read_pacs_csv, "cert_csv": read_cert_csv, "swds": read_swds}
+KEYED = ("pacs", "pacs_fixed", "webprop", "pde", "dbf", "xlsx", "orion", "pacs_report", "pacs_csv", "cert_csv", "swds")   # readers that take the county's keys
 
 
 class Unreachable(SystemExit):

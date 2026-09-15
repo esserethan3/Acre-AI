@@ -56,7 +56,7 @@ Thank you for your assistance.
 
 ---
 NOTES FOR THE SENDER
-- the crawl saw 24 candidate file(s) on the site that the sweep did not adopt; read them before asking
+- the crawl's 24 candidate file(s) were reviewed on 2026-09-15 (read): Parcels.zip is the GIS parcel layer (31,736 records: geometry, acreage, prop_id, no values or exemptions); the other 23 are GIS layers (ESDs, flood, roads, precincts) — no roll export is published on the site
 - Confirm the district's public-information contact on its own site before sending.
 - Many districts sell the export for a set fee; the letter asks for the estimate first (552.2615).
 - The file, once received, goes under cad_local/src/taxroll/<County>/ and the registry entry gets

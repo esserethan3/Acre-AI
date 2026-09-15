@@ -536,6 +536,11 @@
     }
    ],
    "refused": null,
+   "review": {
+    "at": "2026-09-15",
+    "read": false,
+    "verdict": "the 2026 mineral notices (7z), not the roll"
+   },
    "site": "https://austincad.org/"
   },
   "Bailey": {
@@ -590,6 +595,11 @@
     }
    ],
    "refused": null,
+   "review": {
+    "at": "2026-09-15",
+    "read": false,
+    "verdict": "four taxing-unit zips named for the FM road, the city and the ISD (truth-in-taxation packets by pattern), not the roll"
+   },
    "site": "http://www.bailey-cad.org"
   },
   "Baylor": {
@@ -611,13 +621,13 @@
     {
      "page": "https://bcad.org/announcements/",
      "score": 9,
-     "text": "\u2013 Section 2 Medical and Dental Census 2027",
+     "text": "– Section 2 Medical and Dental Census 2027",
      "url": "https://bcad.org/wp-content/uploads/2026/08/Section-2-Medical-and-Dental-Census-2027.xlsx"
     },
     {
      "page": "https://bcad.org/announcements/",
      "score": 8,
-     "text": "\u2013 Addendum 2 \u2013 2026 Top Utilizers over $15,000 Tier III Updated",
+     "text": "– Addendum 2 – 2026 Top Utilizers over $15,000 Tier III Updated",
      "url": "https://bcad.org/wp-content/uploads/2026/08/Addendum2-2026-BCAD-Top-Utilizers-over-15000-377099-Tier-III-UPDATED.xlsx"
     }
    ],
@@ -830,6 +840,11 @@
     }
    ],
    "refused": null,
+   "review": {
+    "at": "2026-09-15",
+    "read": true,
+    "verdict": "GBL-Data.zip read: truth-in-taxation PDFs (certified totals, collection %, refunds); the CBL, CJC, GWD, ISD and ESD zips follow the same pattern; the 7z is the individual notices"
+   },
    "site": "https://blancocad.com/"
   },
   "Borden": {
@@ -837,13 +852,13 @@
     {
      "page": "https://bordencad.org/appraisal-rolls/",
      "score": 20,
-     "text": "2026 Borden CAD Certified Appraisal Roll \u2013 Real-Personal \u2013 Excel",
+     "text": "2026 Borden CAD Certified Appraisal Roll – Real-Personal – Excel",
      "url": "https://bordencad.org/wp-content/uploads/2026/07/2026-Borden-CAD-Certified-Appraisal-Roll-Real-Personal-Excel-20260716_101715.csv"
     },
     {
      "page": "https://bordencad.org/appraisal-rolls/",
      "score": 19,
-     "text": "2025 Certified Appraisal Roll \u2013 Real-Personal-Excel",
+     "text": "2025 Certified Appraisal Roll – Real-Personal-Excel",
      "url": "https://bordencad.org/wp-content/uploads/2025/09/2025-Borden-CAD-Certified-Appraisal-Roll-Real-Personal-Excel-20250714_094548.csv"
     },
     {
@@ -855,13 +870,13 @@
     {
      "page": "https://bordencad.org/appraisal-rolls/",
      "score": 10,
-     "text": "2026 Borden CAD Preliminary Mineral Appraisal Roll \u2013 Txt",
+     "text": "2026 Borden CAD Preliminary Mineral Appraisal Roll – Txt",
      "url": "https://bordencad.org/wp-content/uploads/2026/06/BORDEN-CAD-2026-PRELIM-MINERAL-APPRAISAL-ROLL-TXT.zip"
     },
     {
      "page": "https://bordencad.org/appraisal-rolls/",
      "score": 7,
-     "text": "2026 Borden CAD Preliminary Mineral Appraisal Roll \u2013 Excel",
+     "text": "2026 Borden CAD Preliminary Mineral Appraisal Roll – Excel",
      "url": "https://bordencad.org/wp-content/uploads/2026/06/BORDEN-CAD-2026-PRELIM-MINERAL-APPR-ROLL-EXCEL.zip"
     },
     {
@@ -1649,6 +1664,11 @@
     "url": "https://callahancad.org/wp-content/uploads/2026/06/2025-CALLAHAN-TAXROLL_TAXROLL_A03_1475.zip",
     "when": "2026-09-15",
     "why": "the importer reads no roll export inside (sweep 2026-09-15: unknown_format)"
+   },
+   "review": {
+    "at": "2026-09-15",
+    "read": true,
+    "verdict": "the 2025-CALLAHAN-TAXROLL zip read: four PDFs (the tax roll book by name and by account, and a summary), a report, not an export; the 2024 and 2020 zips are the same product"
    },
    "site": "http://www.callahancad.org/"
   },
@@ -2536,17 +2556,50 @@
    "site": "http://www.claycad.org/"
   },
   "Cochran": {
-   "candidates": [],
+   "candidates": [
+    {
+     "page": "https://cochrancad.com/file-downloads",
+     "score": 20,
+     "text": "2026 Certified Appraisal Roll (zip) Download",
+     "url": "https://img1.wsimg.com/blobby/go/4cfd87bf-60d0-4f6c-830c-ef5b90d76a19/downloads/0874a106-74dc-45c3-b64e-bfe8c29636b6/2026%20Certified%20Appraisal%20Roll.zip?ver=1785860004637"
+    },
+    {
+     "page": "https://cochrancad.com/file-downloads",
+     "score": 12,
+     "text": "2026 Certified Mineral Appraisal Roll (zip) Download",
+     "url": "https://img1.wsimg.com/blobby/go/4cfd87bf-60d0-4f6c-830c-ef5b90d76a19/downloads/6821a098-5832-4790-bfb6-25d2bc74183d/2026%20Certified%20Mineral%20Appraisal%20Roll.zip?ver=1785860004636"
+    }
+   ],
    "checked": "2026-09-15",
    "county": "Cochran",
    "pages": [
     {
-     "bytes": 114,
-     "status": 503,
+     "bytes": 125805,
+     "status": 200,
      "url": "http://www.cochrancad.com"
+    },
+    {
+     "bytes": 93470,
+     "status": 200,
+     "url": "https://cochrancad.com/appraisal-firm-links"
+    },
+    {
+     "bytes": 110820,
+     "status": 200,
+     "url": "https://cochrancad.com/file-downloads"
+    },
+    {
+     "bytes": 125805,
+     "status": 200,
+     "url": "https://cochrancad.com/"
     }
    ],
-   "refused": "HTTP 503 on the first request",
+   "refused": null,
+   "review": {
+    "at": "2026-09-15",
+    "read": true,
+    "verdict": "the site answered on 2026-09-15 and its '2026 Certified Appraisal Roll (zip)' holds one PDF, the certified totals report, not an export"
+   },
    "site": "http://www.cochrancad.com"
   },
   "Coke": {
@@ -2987,6 +3040,11 @@
     }
    ],
    "refused": null,
+   "review": {
+    "at": "2026-09-15",
+    "read": false,
+    "verdict": "two BPP depreciation tables, not the roll"
+   },
    "site": "http://www.coloradocad.org/"
   },
   "Comal": {
@@ -3247,6 +3305,11 @@
     "url": "https://coryellcad.org/wp-content/uploads/2026/07/2026-Certified-Roll-Report-conv-1-1.xls",
     "when": "2026-09-15",
     "why": "the importer reads no roll export inside (sweep 2026-09-15: unknown_format)"
+   },
+   "review": {
+    "at": "2026-09-15",
+    "read": true,
+    "verdict": "2026-Certified-Roll-Report-conv-1-1.xls (108 MB) is the certified roll report converted from the PDF beside it; Parcels.zip is the GIS layer (PROP_ID and geometry only); Appraisal-Export-File-Layout.zip is the PACS 8.0.33 layout of an export the site does not publish"
    },
    "site": "http://www.coryellcad.org/"
   },
@@ -4972,6 +5035,11 @@
     }
    ],
    "refused": null,
+   "review": {
+    "at": "2026-09-15",
+    "read": false,
+    "verdict": "a county treasurer utilities workbook, not the roll"
+   },
    "site": "https://www.co.edwards.tx.us"
   },
   "El Paso": {
@@ -5330,6 +5398,11 @@
     }
    ],
    "refused": null,
+   "review": {
+    "at": "2026-09-15",
+    "read": true,
+    "verdict": "sixteen taxing-unit zips of truth-in-taxation PDFs (Fayette-County.zip read: refunds, collection rates, certified totals); FayetteCadGISData2025.zip is the GIS layer whose Ownership.dbf carries land, improvement and market values and the geo id but no exemptions or productivity values"
+   },
    "site": "http://www.fayettecad.org/"
   },
   "Fisher": {
@@ -7415,6 +7488,11 @@
     }
    ],
    "refused": null,
+   "review": {
+    "at": "2026-09-15",
+    "read": false,
+    "verdict": "three HCAD utility data reports (2019, 2021, 2022 workbooks), not the roll"
+   },
    "site": "http://www.henderson-cad.org"
   },
   "Hill": {
@@ -7556,6 +7634,11 @@
     }
    ],
    "refused": null,
+   "review": {
+    "at": "2026-09-15",
+    "read": false,
+    "verdict": "the 2026 individual notices zip, not the roll"
+   },
    "site": "http://www.hockleycad.org/"
   },
   "Hopkins": {
@@ -8227,6 +8310,11 @@
     }
    ],
    "refused": null,
+   "review": {
+    "at": "2026-09-15",
+    "read": false,
+    "verdict": "an appeal-hearings CSV (Sep 2024), not the roll"
+   },
    "site": "https://jacksoncad.org/"
   },
   "Jasper": {
@@ -8445,6 +8533,11 @@
     }
    ],
    "refused": null,
+   "review": {
+    "at": "2026-09-15",
+    "read": false,
+    "verdict": "23 county utility (vendor payment) lists, not the roll"
+   },
    "site": "http://www.co.jasper.tx.us/"
   },
   "Jeff Davis": {
@@ -9133,6 +9226,11 @@
     }
    ],
    "refused": null,
+   "review": {
+    "at": "2026-09-15",
+    "read": true,
+    "verdict": "KENDALL-COUNTY-AS-OF-8-31-26.xlsx (125 KB) is a totals workbook, not 29,438 accounts; the other file is the BPP depreciation schedule"
+   },
    "site": "http://www.kendallad.org/"
   },
   "Kent": {
@@ -9322,7 +9420,7 @@
     {
      "page": "https://kerrcad.org/appraisal-exports/",
      "score": 12,
-     "text": "2026 Property Listing \u2013 CSV File",
+     "text": "2026 Property Listing – CSV File",
      "url": "https://kerrcad.org/wp-content/uploads/2026/08/propertylisting.csv"
     }
    ],
@@ -9401,6 +9499,11 @@
     }
    ],
    "refused": null,
+   "review": {
+    "at": "2026-09-15",
+    "read": true,
+    "verdict": "propertylisting.csv (Aug 2026) is a PACS query export keyed by prop_id with no geo id and no exemption or state-code columns; the county file keys on the geo id, so it cannot be attached — the request asks for the appraisal export with geo_id"
+   },
    "site": "http://www.kerrcad.org/"
   },
   "King": {
@@ -9789,6 +9892,11 @@
     }
    ],
    "refused": null,
+   "review": {
+    "at": "2026-09-15",
+    "read": true,
+    "verdict": "4.21.2026-lamar.zip is GIS shapefiles (allschool21 …); the Cityofblossom, CDP, CRE and City-of-Roxton zips are named for taxing units (truth-in-taxation packets by pattern); the 2024 partial-exemption list is a report"
+   },
    "site": "http://www.lamarcad.org/"
   },
   "Lamb": {
@@ -9840,18 +9948,18 @@
      "page": "https://lampasascad.com/open-records-downloads/",
      "score": 12,
      "text": "2018 LAMPASAS CAD CERTIFIED REAL & PERSONAL APPRAISAL ROLL (EXCEL)",
-     "url": "https://lampasascad.com/wp-content/uploads/2023/02/2018-LAMPASAS-CAD-CERTIFIED-REAL-PERSONAL-APPRAISAL-ROLL-\u2013-EXCEL-2018-07-17-1.xls"
+     "url": "https://lampasascad.com/wp-content/uploads/2023/02/2018-LAMPASAS-CAD-CERTIFIED-REAL-PERSONAL-APPRAISAL-ROLL-–-EXCEL-2018-07-17-1.xls"
     },
     {
      "page": "https://lampasascad.com/2026-truth-in-taxation-resource-data/",
      "score": -2,
-     "text": "2026 TNT Lampasas County\u200b\u200b Resource Data",
+     "text": "2026 TNT Lampasas County​​ Resource Data",
      "url": "https://lampasascad.com/wp-content/uploads/2026/08/2026-TNT-County-of-Lampasas-Resource-Data-1.zip"
     },
     {
      "page": "https://lampasascad.com/2026-truth-in-taxation-resource-data/",
      "score": -2,
-     "text": "2026 TNT City of Kempner\u200b\u200b Resource Data",
+     "text": "2026 TNT City of Kempner​​ Resource Data",
      "url": "https://lampasascad.com/wp-content/uploads/2026/08/2026-TNT-City-of-Kempner-Resource-Data-1.zip"
     },
     {
@@ -10351,6 +10459,11 @@
     }
    ],
    "refused": null,
+   "review": {
+    "at": "2026-09-15",
+    "read": false,
+    "verdict": "a county road zip, not the roll"
+   },
    "site": "http://www.liveoakappraisal.com/"
   },
   "Llano": {
@@ -10662,6 +10775,11 @@
     }
    ],
    "refused": null,
+   "review": {
+    "at": "2026-09-15",
+    "read": true,
+    "verdict": "2025.xlsx is the protest-hearing list (7,966 rows: QuickRefID, HearingDate, AppealStatus); ProtestDatabase11272024.xlsx is a protest database; neither is the roll export"
+   },
    "site": "http://www.lubbockcad.org/"
   },
   "Lynn": {
@@ -11219,6 +11337,11 @@
     }
    ],
    "refused": null,
+   "review": {
+    "at": "2026-09-15",
+    "read": false,
+    "verdict": "the 2026 depreciation rates workbook, not the roll"
+   },
    "site": "https://masoncad.org/"
   },
   "Matagorda": {
@@ -11538,6 +11661,11 @@
     }
    ],
    "refused": null,
+   "review": {
+    "at": "2026-09-15",
+    "read": false,
+    "verdict": "residential, mobile-home and open-space schedules, not the roll"
+   },
    "site": "http://www.mcmullencad.org"
   },
   "Medina": {
@@ -11837,6 +11965,11 @@
     }
    ],
    "refused": null,
+   "review": {
+    "at": "2026-09-15",
+    "read": false,
+    "verdict": "a utility report, a proposed budget and the 2025 partial-exemptions report (13 KB), not the roll"
+   },
    "site": "https://millscad.org/"
   },
   "Mitchell": {
@@ -13341,12 +13474,27 @@
    "county": "Polk",
    "pages": [
     {
-     "bytes": 114,
-     "status": 503,
+     "bytes": 180745,
+     "status": 200,
      "url": "http://www.polkcad.org/"
+    },
+    {
+     "bytes": 167623,
+     "status": 200,
+     "url": "https://polkcad.org/appraisal-notice"
+    },
+    {
+     "bytes": 234122,
+     "status": 200,
+     "url": "https://polkcad.org/open-records"
     }
    ],
-   "refused": "HTTP 503 on the first request",
+   "refused": null,
+   "review": {
+    "at": "2026-09-15",
+    "read": false,
+    "verdict": "the site answered on 2026-09-15: three pages read, no file links"
+   },
    "site": "http://www.polkcad.org/"
   },
   "Presidio": {
@@ -13488,6 +13636,11 @@
     }
    ],
    "refused": null,
+   "review": {
+    "at": "2026-09-15",
+    "read": true,
+    "verdict": "ANNUAL-REPORT-2024.xlsx is the annual report; PARCELS_BIS.zip (2023) is the GIS layer (PROP_ID, ACRES, OWNER, AG flag, no values)"
+   },
    "site": "http://www.rainscad.org/"
   },
   "Reagan": {
@@ -13974,6 +14127,11 @@
     "when": "2026-09-15",
     "why": "the importer reads no roll export inside (sweep 2026-09-15: unknown_format)"
    },
+   "review": {
+    "at": "2026-09-15",
+    "read": true,
+    "verdict": "Robertson-CAD-Certified-Appraisal-Roll.zip (2023) holds one PDF (VOGE-A198-RPA1100-0001.pdf): the roll book as a report, not an export"
+   },
    "site": "https://robertsoncad.com/"
   },
   "Runnels": {
@@ -14072,6 +14230,11 @@
     }
    ],
    "refused": null,
+   "review": {
+    "at": "2026-09-15",
+    "read": false,
+    "verdict": "tax-rate workbooks (2019, 2021, 2025), not the roll"
+   },
    "site": "http://www.runnelscad.org"
   },
   "Rusk": {
@@ -14760,6 +14923,11 @@
     }
    ],
    "refused": null,
+   "review": {
+    "at": "2026-09-15",
+    "read": false,
+    "verdict": "the partial-exemption reports workbook, not the roll"
+   },
    "site": "http://www.schleichercad.org/"
   },
   "Sherman": {
@@ -15036,6 +15204,11 @@
     }
    ],
    "refused": null,
+   "review": {
+    "at": "2026-09-15",
+    "read": true,
+    "verdict": "Starr.zip (2023) is GIS shapefiles (Abstracts and the like), not the roll"
+   },
    "site": "https://starrcad.org/"
   },
   "Stephens": {
@@ -15895,6 +16068,11 @@
     }
    ],
    "refused": null,
+   "review": {
+    "at": "2026-09-15",
+    "read": true,
+    "verdict": "Parcels.zip is the GIS parcel layer (31,736 records: geometry, acreage, prop_id, no values or exemptions); the other 23 are GIS layers (ESDs, flood, roads, precincts)"
+   },
    "site": "http://www.tylercad.net/"
   },
   "Upshur": {
@@ -16361,6 +16539,11 @@
     "url": "https://walkercad.org/wp-content/uploads/2026/08/Tax-Rate-Calculation-Hyperlink-Data.zip",
     "when": "2026-09-15",
     "why": "the importer reads no roll export inside (sweep 2026-09-15: unknown_format)"
+   },
+   "review": {
+    "at": "2026-09-15",
+    "read": false,
+    "verdict": "three tax-rate calculation supporting-data zips, not the roll"
    },
    "site": "http://www.walkercad.org"
   },
@@ -17293,7 +17476,7 @@
     {
      "page": "https://www.co.young.tx.us/page/young.Utility.Reports",
      "score": 3,
-     "text": "Jan \u2013 March",
+     "text": "Jan – March",
      "url": "https://www.co.young.tx.us/upload/page/2117/2021 Utilities/FY 21 Utilities Jan - March 2021.xlsx"
     },
     {
@@ -17384,6 +17567,11 @@
     }
    ],
    "refused": null,
+   "review": {
+    "at": "2026-09-15",
+    "read": false,
+    "verdict": "20 county utility (vendor payment) workbooks, not the roll"
+   },
    "site": "http://www.co.young.tx.us/"
   },
   "Zapata": {

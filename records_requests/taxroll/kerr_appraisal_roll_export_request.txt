@@ -56,7 +56,7 @@ Thank you for your assistance.
 
 ---
 NOTES FOR THE SENDER
-- the crawl saw 1 candidate file(s) on the site that the sweep did not adopt; read them before asking
+- the crawl's 1 candidate file(s) were reviewed on 2026-09-15 (read): propertylisting.csv (Aug 2026) is a PACS query export keyed by prop_id with no geo id and no exemption or state-code columns; the county file keys on the geo id, so it cannot be attached — the request asks for the appraisal export with geo_id — no roll export is published on the site
 - Confirm the district's public-information contact on its own site before sending.
 - Many districts sell the export for a set fee; the letter asks for the estimate first (552.2615).
 - The file, once received, goes under cad_local/src/taxroll/<County>/ and the registry entry gets

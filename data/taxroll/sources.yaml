@@ -500,6 +500,12 @@ counties:
       link text '2026 Certified Real and Personal Appraisal Roll - (Excel)', score 23); the importer sniffs the format and
       refuses what it cannot read
     url: http://www.ruskcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1784312975_2026+Rusk+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260715_200000.csv
+  Sabine:
+    district: auto
+    note: Southwest Data Solutions collector export (pipe-delimited under a column header, _matrix layout beside it); the
+      2026 file was not yet published on 2026-09-15 — the Appraisal Roll folder on webDownloads.aspx?dbkey=SABINECAD lists
+      the years
+    url: https://www.southwestdatasolution.com/downloads/SABINECAD/Appraisal%20Roll/2025_SABINE_COLLECTORS.zip
   San Augustine:
     district: auto
     note: discovered 2026-09-15 by taxroll_discover on https://sanaugustinecad.org/ (page https://sanaugustinecad.org/home/DataRecords,

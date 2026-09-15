@@ -56,7 +56,7 @@ Thank you for your assistance.
 
 ---
 NOTES FOR THE SENDER
-- a file was found but the sweep could not use it (unknown_format: no export this reads inside (externalnal.tab, APPRAISAL_INFO.TXT, export_webprop.txt, a Pr) — ask first for the export's layout, then for the file
+- the crawl's 11 candidate file(s) were reviewed on 2026-09-15 (judged by file name and size): three tax-rate calculation supporting-data zips, not the roll — no roll export is published on the site
 - Confirm the district's public-information contact on its own site before sending.
 - Many districts sell the export for a set fee; the letter asks for the estimate first (552.2615).
 - The file, once received, goes under cad_local/src/taxroll/<County>/ and the registry entry gets

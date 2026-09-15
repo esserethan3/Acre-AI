@@ -8303,6 +8303,41 @@ if os.path.exists(_dr.PATH):
     _dmm = _dr.meta()
     check(_dmm.get("counties", 0) == 254 and len(_dmm.get("maps", [])) >= 12, f"the committed file holds every county for a quarter of weekly maps ({_dmm.get('counties')}, {len(_dmm.get('maps', []))})")
 
+# ---------------------------------------------------------------- impaired waters: nearness to a listed segment, said as nearness
+print("build_impaired / impaired: TCEQ 303(d) segments simplified, nearest at render time")
+import build_impaired as _bi3                                        # noqa: E402
+import impaired as _im                                               # noqa: E402
+_IFEATS = [{"attributes": {"SEG_ID": "0304", "SEG_NAME": "Days Creek", "BASIN_NAME": "Sulphur River Basin", "IR_YEAR": 2026.0, "RETIRED_IND": "N", "IMPAIRED": "Y", "SIZE_": 5.017, "SIZE_UNIT": "Miles",
+                           "IMP_AQUATIC_LIFE": "N", "IMP_CONTACT_REC": "Y", "IMP_GENERAL": "N", "IMP_FISH_CONSUMPTION": "N", "IMP_PWS": "N", "IMP_OYSTER_WATERS": "N", "IMP_REC_BEACHES": "N"},
+            "geometry": {"paths": [[[-95.00, 33.00], [-95.001, 33.0005], [-94.99, 33.00]]]}},
+           {"attributes": {"SEG_ID": "0000", "SEG_NAME": "Collapsed", "IR_YEAR": "2026"}, "geometry": {"paths": [[[-95.5, 33.5]]]}}]
+_IPOLY = [{"attributes": {"SEG_ID": "0102", "SEG_NAME": "Lake Meredith", "BASIN_NAME": "Canadian River Basin", "IR_YEAR": "2026", "RETIRED_IND": "N", "IMPAIRED": "Y", "SIZE_": 16235.89, "SIZE_UNIT": "Acres",
+                          "IMP_GENERAL": "Y", "IMP_FISH_CONSUMPTION": "Y"},
+           "geometry": {"rings": [[[-101.60, 35.70], [-101.50, 35.70], [-101.50, 35.75], [-101.60, 35.75], [-101.60, 35.70]]]}}]
+_isegs = _bi3.normalize(_IFEATS, "stream") + _bi3.normalize(_IPOLY, "reservoir")
+check([e["seg_id"] for e in _isegs] == ["0304", "0102"] and _isegs[0]["uses"] == ["contact recreation"] and _isegs[0]["ir_year"] == 2026 and _isegs[1]["ir_year"] == 2026
+      and _isegs[1]["uses"] == ["general use", "fish consumption"] and _isegs[0]["geometry"]["type"] == "MultiLineString" and _isegs[1]["geometry"]["type"] == "Polygon",
+      f"flags become named uses, the year is an int either way, a one-vertex path is dropped ({[(e['seg_id'], e['uses']) for e in _isegs]})")
+_ITMP = tempfile.mkdtemp(); _ipath = os.path.join(_ITMP, "impaired.json")
+with open(_ipath, "w", encoding="utf-8") as fh:
+    json.dump({"meta": {"retrieved": "2026-09-15", "report_years": [2026]}, "segments": _isegs}, fh)
+_im_path = _im.PATH; _im.PATH = _ipath; _im.reload()
+_n1 = _im.nearest(33.01, -94.995)
+check(_n1 and _n1["segment"]["seg_id"] == "0304" and 1000 < _n1["m"] < 1300 and "geometry" not in _n1["segment"], f"the nearest stream segment by distance to the line ({_n1})")
+_n2 = _im.nearest(35.72, -101.55)
+check(_n2 and _n2["segment"]["seg_id"] == "0102" and _n2["m"] == 0.0, "a centroid inside a listed reservoir is at distance zero")
+check(_im.nearest(31.0, -98.0) is None and _im.nearest(None, None) is None, "beyond the radius or without coordinates is None")
+_i1 = _slg.LINES["impaired"]({"location.lat": 33.01, "location.lon": -94.995, "parcel.stream_name": "Days Creek"})
+check(_i1.startswith("nearest impaired water: Days Creek (stream segment 0304, Sulphur River Basin, 5 miles)") and "listed for contact recreation (TCEQ Integrated Report 2026, 303(d)" in _i1
+      and "the parcel's nearest mapped reach is Days Creek" in _i1 and "not a finding about this parcel's water, well or runoff" in _i1, f"the line names the segment, the use, the year and what nearness is not: {_i1}")
+_i2 = _slg.LINES["impaired"]({"location.lat": 35.72, "location.lon": -101.55})
+check("Lake Meredith (reservoir 0102" in _i2 and "the centroid is inside it" in _i2 and "listed for general use, fish consumption" in _i2, f"inside a listed reservoir is said as inside: {_i2}")
+check("no water body listed as impaired within 6 mi" in _slg.LINES["impaired"]({"location.lat": 31.0, "location.lon": -98.0}) and _slg.LINES["impaired"]({}) is None, "none within the radius is said; no coordinates is no line")
+_im.PATH = _im_path; _im.reload()
+if os.path.exists(_im.PATH):
+    _imm = _im.meta()
+    check(_imm.get("streams", 0) >= 450 and _imm.get("reservoirs", 0) >= 100 and 2026 in (_imm.get("report_years") or []), f"the committed file holds the current report's segments ({_imm.get('streams')}, {_imm.get('reservoirs')}, {_imm.get('report_years')})")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

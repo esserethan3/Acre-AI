@@ -284,6 +284,23 @@ The "over at least half" rule is the deepest category whose cumulative
 share is 50% or more. No score reads it; rerunning the builder is the
 weekly refresh.
 
+## Impaired waters (TCEQ Integrated Report, 303(d)) — nearest listed segment
+
+`build_impaired.py` pulls the stream segments and reservoirs TCEQ's current
+Integrated Report lists as impaired from TCEQ's Segments map services
+(2026 report: 503 stream segments, 118 reservoirs), each with its id, name,
+basin, size, report year and a flag per use it fails (aquatic life, contact
+recreation, general use, fish consumption, public water supply, oyster
+waters, recreational beaches), with geometry simplified to about 100 m,
+into `data/water/impaired.json`. The `impaired` site line finds the
+nearest listed segment within 6 mi of the centroid at render time (inside
+a listed reservoir is said as inside) and reads: "nearest impaired water:
+Days Creek (stream segment 0304, Sulphur River Basin, 5 miles) 1.2 mi,
+listed for contact recreation (TCEQ Integrated Report 2026, 303(d), read
+2026-09-15); the parcel's nearest mapped reach is … — a segment TCEQ lists
+as not meeting a use; nearness to it is not a finding about this parcel's
+water, well or runoff". No score reads it.
+
 ## Not yet built (in order)
 
 1. Utility capacity and service constraints tied to CCN identifiers
@@ -295,7 +312,7 @@ weekly refresh.
 3. The DFC statements themselves (per GMA, aquifer and district), once a
    reading per layout is written and checked; and GMA 5's MAG when TWDB
    publishes a readable summary.
-4. Springs, remaining district rules, watersheds, impaired waters, coastal and levee layers,
+4. Springs, remaining district rules, watersheds, coastal and levee layers,
    tariffs, State Water Plan shortages (release and vintage to be confirmed),
    wastewater utilization, SSURGO water table, rainfall, evaporation, drought,
    design storms, irrigation, disposal wells.

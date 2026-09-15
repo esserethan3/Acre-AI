@@ -69,7 +69,7 @@ CHUNK = 100_000
 # TEXT, where "10" sorts below "9" and a screen returns the wrong tracts
 # without erroring. This matches any radius.
 RADIUS = r"\d+(?:mi|km|m|ft)"
-NUMERIC_SUFFIX = re.compile(r"_(" + RADIUS + r"|m|pct|fraction|mw|kv|acres|ft|min|n|score|per_1k|years|since|retire|count|units|value|id_n|ac|deg|sqmi|vpd|mag|yr|m2|sqft|cm|af)$")
+NUMERIC_SUFFIX = re.compile(r"_(" + RADIUS + r"|m|pct|fraction|mw|kv|acres|ft|min|n|score|per_1k|years|since|retire|count|units|value|id_n|ac|deg|sqmi|vpd|mag|yr|m2|sqft|cm|af|mgl|ugl|pcil|gpm|ft_yr)$")
 
 # Identifiers and coded text that look numeric and must never be typed as one.
 # A census GEOID or a CCN number parses as a float and renders as digits, but
@@ -165,6 +165,7 @@ NUMERIC_NAMES = {"parcel.gross_acres", "parcel.land_value", "parcel.land_value_p
                  "parcel.county_pop_2024", "parcel.tract_jobs", "parcel.area_income",
                  "location.lon", "location.lat"}
 BOOL_NAMES = {"ownership.owner_is_entity", "ownership.owner_out_of_state", "parcel.roll_new", "parcel.roll_owner_changed",
+              "parcel.gw_level_same_aquifer", "parcel.gw_quality_same_aquifer", "parcel.gw_yield_at_least",   # the groundwater evidence pass
               "parcel.flood_zones_checked", "parcel.existing_well", "parcel.airport_customs", "parcel.orphan_well_near",
               "parcel.fiber_business", "parcel.lcra_wqz",
               "parcel.homestead", "parcel.tax_exempt",

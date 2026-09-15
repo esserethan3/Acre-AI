@@ -7565,7 +7565,7 @@ _td_page = ('<a href="/wp-content/uploads/2026/08/2026-Hill-CAD-Data-as-of-08272
             '<a href="/wp-content/uploads/2026/01/Board-Minutes.pdf">minutes</a>'
             '<a href="mailto:x@y">mail</a><a href="/data-downloads/">Data Downloads</a>')
 _td_links = _td.links("https://hillcad.org/", _td_page)
-check(len(_td_links) == 4 and _td_links[0][0] == "https://hillcad.org/wp-content/uploads/2026/08/2026-Hill-CAD-Data-as-of-082726.zip"
+check(len(_td_links) == 5 and not any(u.startswith("mailto:") for u, _ in _td_links) and _td_links[0][0] == "https://hillcad.org/wp-content/uploads/2026/08/2026-Hill-CAD-Data-as-of-082726.zip"
       and _td_links[0][1] == "2026 Hill CAD Appraisal Data Export",
       "links are resolved against the page and mailto links are dropped")
 _td_files = [(u, t, _td.score(u, t)) for u, t in _td_links if _td.FILE_RX.search(u)]

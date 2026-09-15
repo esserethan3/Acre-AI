@@ -7691,3 +7691,62 @@ _pick = _sw.pick_newest(_files, r"(?i)_BRAZORIA_COUNTY_CERTIFIED\.zip$")
 check(_pick and _pick["fileid"] == 2, "the newest file matching the pattern wins by the share's own modified time — the mineral roll and the pdf do not match")
 check(_sw.pick_newest(_files, r"NOTHING") is None, "no match is None, not the newest file of any name")
 check(_sw.pick_newest(_files, None)["fileid"] == 2, "without a pattern the default names a CERTIFIED zip")
+
+# a refresh that fails keeps the last good import in the ledger
+_TMP = tempfile.mkdtemp()
+_led_path = os.path.join(_TMP, "led", ".taxroll.json"); os.makedirs(os.path.dirname(_led_path), exist_ok=True)
+_L0, _sw.LEDGER = _sw.LEDGER, _led_path
+try:
+    _sw.record("Fakeco", {"status": "ok", "stamped": 5, "district": "wcad", "source": "https://x/"})
+    _sw.record("Fakeco", {"status": "download_failed", "why": "would not download"})
+    _e = _sw.ledger()["Fakeco"]
+    check(_e["status"] == "ok" and _e["stamped"] == 5 and _e["refresh_failed"]["status"] == "download_failed" and "would not" in _e["refresh_failed"]["why"],
+          "a failed refresh does not unimport the roll: the ok entry stays and the failure is recorded beside it")
+    _sw.record("Fakeco", {"status": "ok", "stamped": 6, "district": "wcad", "source": "https://x/"})
+    check(_sw.ledger()["Fakeco"]["stamped"] == 6 and "refresh_failed" not in _sw.ledger()["Fakeco"], "a good refresh replaces the entry and clears the failure")
+    _sw.record("Never", {"status": "download_failed", "why": "x"})
+    check(_sw.ledger()["Never"]["status"] == "download_failed", "a county never imported records its failure as before")
+finally:
+    _sw.LEDGER = _L0
+
+# ---------------------------------------------------------------- appraisal-roll export requests: written, queued, never sent
+print()
+print("taxroll_requests: the request to a district whose roll export is not published")
+import taxroll_requests as _trq
+_led = {"Imported": {"status": "ok"}, "Broken": {"status": "unknown_format", "why": "no export this reads inside"}}
+_dis = {"Imported": {"site": "https://a.org/", "vendor": "bis"}, "Broken": {"site": "https://b.org/", "vendor": "bis"},
+        "Portal": {"site": "https://c.org/", "vendor": "trueprodigy"}, "Dark": {"site": "https://d.org/", "vendor": "unreachable"},
+        "Quiet": {"site": "https://e.org/", "vendor": None}, "Seen": {"site": "https://f.org/", "vendor": None}, "Nowhere": {"site": None, "vendor": None}}
+_dsc = {"counties": {"Seen": {"candidates": [{"url": "https://f.org/x.xlsx"}]}, "Dark": {"refused": "HTTP 403"}}}
+_q = {c: _trq.classify(c, _led, _dis, _dsc, cad_dir=_TMP)[0] for c in _dis}
+check(_q["Imported"] is None and _q["Portal"] == "READY_TO_SEND" and _q["Quiet"] == "READY_TO_SEND"
+      and _q["Broken"] == "NEEDS_MORE_RESEARCH" and _q["Dark"] == "NEEDS_MORE_RESEARCH" and _q["Seen"] == "NEEDS_MORE_RESEARCH" and _q["Nowhere"] == "NEEDS_MORE_RESEARCH",
+      "an imported roll asks nothing; a script-only portal or a read site with no export is ready; an unread file, a dark site or an unknown office needs research first")
+with open(os.path.join(_TMP, "OnDisk.taxroll.json"), "w", encoding="utf-8") as fh:
+    fh.write("{}")
+check(_trq.classify("OnDisk", {"OnDisk": {"status": "download_failed", "why": "x"}}, {"OnDisk": {"site": "https://g.org/"}}, {}, cad_dir=_TMP)[0] is None,
+      "a roll file on disk is imported even where the ledger's last word is a failed refresh")
+_rq_dir = os.path.join(_TMP, "rq"); _rq_path = _trq.generate("Portal", "Portal County Appraisal District", contact_page="https://c.org/", why="because", directory=_rq_dir)
+_rq = open(_rq_path, encoding="utf-8").read()
+_rq = " ".join(_rq.split())                                   # the letter wraps at 78 columns; phrases are checked unwrapped
+check("NOT SENT" in _rq and "Portal County Appraisal District" in _rq and "552.2615" in _rq and "Owner names and mailing addresses are not needed" in _rq
+      and "existing native electronic format" in _rq and _rq_path.endswith("portal_appraisal_roll_export_request.txt"),
+      "the letter asks the district for its existing export in its own format, wants no owner fields, asks for the estimate first, and says it was not sent")
+check(_trq.slug("San Augustine") == "san_augustine" and _trq.slug("DeWitt") == "dewitt", "file names are lower-case slugs of the county")
+
+# ---------------------------------------------------------------- text exports: a CSV passes, a challenge page and a zip do not
+print()
+print("statewide_pull.fetch_text: the Socrata CSV the zip fetcher refused")
+_spl = _mod("statewide_pull")
+_csv_p = os.path.join(_TMP, "wcad_property.csv")
+with open(_csv_p, "w", encoding="utf-8") as fh:
+    fh.write("﻿QuickRefID,PropertyID,CurrMarketValue\n" + "".join(f"R{i},{i},{i * 1000}\n" for i in range(400)))
+_html_p = os.path.join(_TMP, "challenge.html")
+with open(_html_p, "w", encoding="utf-8") as fh:
+    fh.write("<html><body>" + "checking your browser " * 200 + "</body></html>")
+_got = os.path.join(_TMP, "got.csv")
+check(_spl.fetch_text("file://" + _csv_p, _got, tries=1, header_has="PropertyID") and os.path.getsize(_got) == os.path.getsize(_csv_p),
+      "a CSV export whose header names the column downloads whole, BOM and all")
+check(not _spl.fetch_text("file://" + _html_p, _got, tries=1, header_has="PropertyID"), "a challenge page is not a text export")
+check(not _spl.fetch_text("file://" + _csv_p, _got, tries=1, header_has="AccountNo"), "a CSV without the column the reader needs is refused")
+check(not _spl.fetch("file://" + _csv_p, _got, tries=1), "the zip fetcher still refuses that same CSV — the two checks are different files' checks")

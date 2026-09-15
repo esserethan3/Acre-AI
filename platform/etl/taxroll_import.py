@@ -1350,8 +1350,11 @@ def fetch_district(district: str, dest_dir: str, year: int) -> str:
             raise Unreachable("the DCAD product would not download")
         return p
     if district == "wcad":
+        # Socrata exports are CSV, not zip: fetch() would refuse every one
+        # of them as "not a zip" (it did, on the first refresh).
+        from statewide_pull import fetch_text
         for name, sid in WCAD_SETS.items():
-            if not fetch(WCAD_URL.format(id=sid), os.path.join(dest_dir, name)):
+            if not fetch_text(WCAD_URL.format(id=sid), os.path.join(dest_dir, name), header_has="PropertyID"):
                 raise Unreachable(f"{name} would not download")
         return dest_dir
     raise SystemExit(f"no fetcher for {district}")

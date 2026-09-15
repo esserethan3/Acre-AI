@@ -1959,6 +1959,60 @@ check(M.Crosswalk({"x": "y"}).defines_roll_reach is True, "a crosswalk that says
 _basis, _btxt = SLS.identifier_basis("Fixture", {}, _xw)
 check(_basis == "crosswalk" and "prop_id" in _btxt, "the sale list's identifier basis names the crosswalk's method")
 
+# The district's geo id in every spelling a sale list writes, and the apn's own
+# spellings where the apn IS the geo id. Fixture G-* are geo-id apns (Franklin,
+# Goliad style); P-* are prop_id apns whose export carries a geo id (DeWitt style).
+check(XW.looks_like_geo("1001-000044-005004") and XW.looks_like_geo("02512.00000.00006") and not XW.looks_like_geo("13014") and not XW.looks_like_geo(""),
+      "a dashed or dotted identifier is a geo id; a bare number is not")
+check(XW.geo_short_form("32500-00003-00020-000000") == ("32500-00003-00020", True)
+      and XW.geo_short_form("32500-00003-00020-000010") == ("32500-00003-00020", False)
+      and XW.geo_short_form("1001-000044-005004") == (None, False) and XW.geo_short_form("13014") == (None, False),
+      "the short form drops the final group and names the parcel only where that group is all zeros")
+_trp2 = os.path.join(_TMP, "Fixture2.taxroll.json")
+with open(_trp2, "w", encoding="utf-8") as fh:
+    json.dump({"_meta": {"source": "2026-CERTIFIED.csv", "as_of": "2026-08-05", "licence": "public record"},
+               "parcels": {"1001-000044-005004": {"acct": "1"},                        # Goliad: apn is the geo id
+                           "02512-00000-00006-000000": {"acct": "2"},                 # Franklin: parent tract, alone
+                           "02512-00000-00007-000000": {"acct": "3"},                 # a parent WITH a child under it
+                           "02512-00000-00007-000010": {"acct": "4"},                 # the child: blocks the short form
+                           "02512-00000-00008-000020": {"acct": "5"},                 # a lone non-zero suffix: no short form
+                           "10": {"acct": "10", "geo_id": "00150-00055-00100-000000"},  # DeWitt: prop_id apn, geo id beside it
+                           "11": {"acct": "11", "geo_id": "00150-00055-00100-000030"}}}, fh)
+_m2, _st2, _ex2 = XW.build_from_taxroll("Fixture2", {"1001-000044-005004", "02512-00000-00006-000000", "02512-00000-00007-000000",
+                                                     "02512-00000-00007-000010", "02512-00000-00008-000020", "10", "11"}, path=_trp2)
+check(_m2.get("1001000044005004") == "1001-000044-005004" and _m2.get("1001.000044.005004") == "1001-000044-005004"
+      and "1001-000044-005004" not in _m2,
+      "a geo-id apn is reached without its dashes and with dots, and is not mapped to itself")
+check(_m2.get("02512-00000-00006") == "02512-00000-00006-000000" and _m2.get("025120000000006") == "02512-00000-00006-000000",
+      "a parent tract alone under its prefix is reached by the three-group form, dashed or not")
+check("02512-00000-00007" not in _m2 and "025120000000007" not in _m2,
+      "a prefix shared by a parent and its child reaches neither — ambiguous, not the parent by default")
+check("02512-00000-00008" not in _m2 and _m2.get("025120000000008000020") == "02512-00000-00008-000020",
+      "a lone non-zero suffix has no short form; its full geo id still answers")
+check(_m2.get("00150-00055-00100-000000") == "10" and _m2.get("001500005500100000000") == "10" and _m2.get("1500005500100000000") == "10"
+      and _m2.get("00150-00055-00100-000030") == "11" and _m2.get("001500005500100000030") == "11"
+      and "00150-00055-00100" not in _m2 and "001500005500100" not in _m2,
+      "a prop_id apn with a geo id beside it answers to the geo id's spellings; the short form its child shares reaches neither")
+check(_st2.get("short_form_keys") == 3 and _st2["with_geo_id"] == 2 and "final group" in _ex2["keys"],
+      "the accounting counts the short forms (three parents) and the geo ids (two), and the key text says the rule")
+
+# The listing's side: a number padded with zeros is the same number.
+check(M.account_forms("0019082") == ["0019082", "19082"] and M.account_forms("R00123") == ["R00123", "R123"]
+      and M.account_forms("01112-00000-00043") == ["01112-00000-00043"] and M.account_forms(None) == [],
+      "a listing account answers as printed and without its leading zeros; a dashed id only as printed")
+check(M.crosswalk_hit({"19082": "G-1"}, "0019082") == ("19082", "G-1") and M.crosswalk_hit({"0019082": "G-1"}, "0019082") == ("0019082", "G-1")
+      and M.crosswalk_hit({"0019082": "G-1", "19082": "G-2"}, "0019082") == (None, None) and M.crosswalk_hit({"x": "y"}, "") == (None, None),
+      "the crosswalk answers either spelling, and two spellings naming different parcels is no answer")
+_mk = M.ParcelKeys("Marion"); _mk.by_account = {"00001-00001-00000-000000": "00001-00001-00000-000000"}; _mk.parcel_count = 1
+_mxw = M.Crosswalk({"19082": "00001-00001-00000-000000"}, "EXACT", defines_roll_reach=False, method=XW.TAXROLL_METHOD,
+                   confidence_by_key={"19082": "HIGH"})
+_mrec = S.DelinquentRecord(county="Marion", county_fips="48315", source_account_number="0019082",
+                            normalized_account_number=N.normalize_account("0019082", "Marion"), source_property_id=None)
+_mrep = M.match_records([_mrec], _mk, crosswalk=_mxw)
+check(_mrep["attached"] == 1 and _mrec.parcel_id == "00001-00001-00000-000000" and _mrec.match_method == "crosswalk"
+      and _mrec.match_confidence == "HIGH",
+      "a zero-padded listing reaches the parcel through the crosswalk, at the strength the crosswalk states for the key it hit")
+
 # --------------------------------- a second publisher's sheets, under their own kind
 section("MVBA's bid sheets: read, verified, matched on the district's crosswalk, never a balance")
 import mvba as MV                          # noqa: E402

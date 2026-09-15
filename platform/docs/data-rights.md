@@ -66,6 +66,7 @@ exception and has its own page (`docs/data-licensing.md`).
 | TCEQ Integrated Report impaired segments (303(d) stream segments and reservoirs with the uses they fail, from TCEQ's Segments map services) | TCEQ | public records; TCEQ asks for attribution; presented as nearness to a listed segment, never as a finding about a parcel | "TCEQ Texas Integrated Report" |
 | TWDB precipitation normals (NRCS/PRISM 1981–2010 annual normals in one-inch bands) and regional water planning areas (TWDB RWPA shapefile) | TWDB | public domain; a normal is presented as a 30-year band average, never as a measurement at a parcel | "TWDB; NRCS/PRISM 1981–2010 normals" |
 | USGS NWIS registered springs (site type SP: site number, name, coordinates, local aquifer code) | USGS | public domain; presented as a registered point at its recorded coordinates, never as a flowing spring or as water under a parcel | "USGS National Water Information System" |
+| USGS Watershed Boundary Dataset 8-digit subbasins (TWDB's copy) | USGS / TWDB | public domain; presented as the drainage unit a point lies in, never a permit boundary | "USGS WBD via TWDB" |
 | TCEQ registries, water rights, Edwards zones, CCNs (via PUC) | TCEQ / PUC | public records; TCEQ asks for attribution | "TCEQ" / "PUC of Texas" |
 | Railroad Commission pipelines, wells | RRC | public records; the public viewer's terms allow use with attribution | "RRC" |
 | Comptroller property tax rates | Texas Comptroller | public record | "Texas Comptroller" |

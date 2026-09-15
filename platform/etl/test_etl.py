@@ -8394,6 +8394,21 @@ _sp.PATH = _sp_path; _sp.reload()
 if os.path.exists(_sp.PATH):
     check(_sp.meta().get("springs", 0) >= 2000, f"the committed file holds the state's registered springs ({_sp.meta().get('springs')})")
 
+# ---------------------------------------------------------------- watershed: the subbasin, said as a drainage unit
+print("rainfall.subbasin / watershed line")
+with open(os.path.join(_RTMP2, "huc8.geojson"), "w", encoding="utf-8") as fh:
+    json.dump({"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"HUC_8": "12090205", "SUBBASIN": "Austin-Travis Lakes", "BASIN": "Middle Colorado-Llano", "REGION": "Texas-Gulf Region"},
+                                                          "geometry": _sqr(-98.0, 30.0, -97.0, 30.5), "bbox": [-98.0, 30.0, -97.0, 30.5]}]}, fh)
+_rf._ov = _ft.lru_cache(maxsize=1)(lambda: _OVC(_RTMP2))
+check(_rf.subbasin(30.25, -97.75) == {"huc8": "12090205", "name": "Austin-Travis Lakes", "basin": "Middle Colorado-Llano", "region": "Texas-Gulf Region"} and _rf.subbasin(31.0, -97.75) is None,
+      "the subbasin comes from the point; outside every polygon is None")
+_w1 = _slg.LINES["watershed"]({"location.lat": 30.25, "location.lon": -97.75, "parcel.stream_name": "Bull Creek"})
+check(_w1.startswith("watershed: Austin-Travis Lakes (HUC8 12090205) in the Middle Colorado-Llano basin; the nearest mapped reach is Bull Creek") and "not a permit or planning boundary" in _w1
+      and _slg.LINES["watershed"]({"location.lat": 31.0, "location.lon": -97.75}) is None and _slg.LINES["watershed"]({}) is None, f"the line names the unit and what it is not: {_w1}")
+_rf._ov = _rf_ov
+if os.path.exists(os.path.join(os.path.dirname(BULK), "..", "data", "overlays", "huc8.geojson")):
+    check((_rf.subbasin(29.76, -95.37) or {}).get("name") == "Buffalo-San Jacinto", "the committed layer puts downtown Houston in Buffalo-San Jacinto")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

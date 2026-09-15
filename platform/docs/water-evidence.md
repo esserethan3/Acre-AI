@@ -328,6 +328,18 @@ that a registered point at its recorded coordinates is not a statement
 that the spring flows today and nothing about water under the parcel.
 No score reads it.
 
+## Watersheds (USGS WBD subbasins via TWDB) — the drainage unit
+
+`build_overlays.py` converts TWDB's copy of the USGS Watershed Boundary
+Dataset's 8-digit subbasins (208 in and around Texas) into
+`data/overlays/huc8.geojson`; `rainfall.py` looks the centroid up in it,
+and the `watershed` site line reads "watershed: Austin-Travis Lakes (HUC8
+12090205) in the Middle Colorado-Llano basin; the nearest mapped reach is …
+(USGS Watershed Boundary Dataset via TWDB) — the drainage unit the centroid
+lies in, a hydrologic boundary and not a permit or planning boundary". The
+12-digit units (8,161 in TCEQ's copy) are not carried: their geometry is
+too large to commit for a name. No score reads it.
+
 ## Not yet built (in order)
 
 1. Utility capacity and service constraints tied to CCN identifiers
@@ -341,7 +353,7 @@ No score reads it.
    publishes a readable summary.
 4. Remaining district rules, the state water plan's needs by
    county (TWDB's projections live in a script-driven application; no bulk
-   file found on 2026-09-15), watersheds, coastal and levee layers,
+   file found on 2026-09-15), coastal and levee layers,
    tariffs, State Water Plan shortages (release and vintage to be confirmed),
    wastewater utilization, SSURGO water table, rainfall, evaporation, drought,
    design storms, irrigation, disposal wells.

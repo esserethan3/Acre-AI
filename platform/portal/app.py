@@ -585,7 +585,7 @@ def target_from(ws: dict, params: dict) -> dict:
 
 SECTION_LINES = {
     "power": ("power", "fiber", "utilities"),
-    "water": ("groundwater", "groundwater_evidence", "groundwater_planning", "water_rights", "ccn_release", "streams", "gauge", "reservoir", "springs", "drought", "rainfall", "impaired", "wetlands"),
+    "water": ("groundwater", "groundwater_evidence", "groundwater_planning", "water_rights", "ccn_release", "streams", "watershed", "gauge", "reservoir", "springs", "drought", "rainfall", "impaired", "wetlands"),
     "development": ("floodzones", "terrain", "soil", "geology", "landcover", "wildfire", "protected", "habitat", "environment", "air", "zoning"),
     "transportation": ("road", "highway", "traffic", "rail", "airport"),
     "commercial": ("growth", "project", "incentives", "tax", "city", "schools", "services"),

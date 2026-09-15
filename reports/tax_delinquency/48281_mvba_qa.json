@@ -1,8 +1,9 @@
 {
  "ambiguous": 0,
- "attached": 0,
+ "attached": 1,
  "by_match_confidence": {
-  "UNMATCHED": 8
+  "EXACT": 1,
+  "UNMATCHED": 7
  },
  "by_sale_type": {
   "RESALE": 1,
@@ -11,7 +12,7 @@
  "by_status": {
   "Scheduled for Auction": 8
  },
- "checked_at": "2026-09-14",
+ "checked_at": "2026-09-15",
  "county": "Lampasas",
  "county_fips": "48281",
  "deferred_records": 0,
@@ -21,7 +22,11 @@
  "excluded_not_real_by_master": 0,
  "findings": [
   {
-   "message": "none of the 8 live listings matched a parcel \u2014 the account identifier does not line up with this county's apn (or the crosswalk does not reach it); nothing is published",
+   "message": "the source file is byte-identical to the last run \u2014 the county has not republished",
+   "severity": "WARN"
+  },
+  {
+   "message": "only 12.5% of records matched a parcel and no listing carries a point to check the matches against \u2014 the identifier is not established; nothing is published",
    "severity": "FAIL"
   }
  ],
@@ -31,19 +36,19 @@
   "conflicts": 0,
   "means": "proximity corroboration: `agrees` counts matched listings whose geocoded point lies within 2,000 m of the matched parcel's centroid; it corroborates a match made on the identifier and never makes one, and it does not place the point on the parcel",
   "tolerance_m": 2000.0,
-  "unverifiable": 0
+  "unverifiable": 1
  },
- "identifier_basis": "default",
- "identifier_basis_text": "verbatim equality of the listing's account and ACRE's apn \u2014 no county rule, crosswalk or registry statement; the namespace is established only by the listings corroborated here",
+ "identifier_basis": "crosswalk",
+ "identifier_basis_text": "a crosswalk from the collector's account to the parcel (EXACT, 14,134 keys: the appraisal district's certified roll export prints its account (prop_id) beside the parcel's geo_id in the same row; the geo_id is ACRE's apn) \u2014 data/tax_delinquency/crosswalks or cad_local/crosswalks",
  "invalid_record_count": 0,
  "kind": "sale_list",
  "listings": 8,
  "live_listings": 8,
- "match_rate": 0.0,
+ "match_rate": 0.125,
  "max_tax_year": null,
  "means": "a tax-sale list names properties in the foreclosure process; a parcel absent from it is not thereby current, and this county's count is kept apart from the seven",
  "min_tax_year": null,
- "parcels_named": 0,
+ "parcels_named": 1,
  "parsed_record_count": 8,
  "parser": "tx_mvba_bid_sheets_v1",
  "partial_signal": true,
@@ -54,15 +59,15 @@
  "reject_reasons": [],
  "sha256": "f2867f7b9f4f8d219d52fb6bdf63e07d12d021e80b1102c5b6933dc0e19235f5",
  "snapshot": {
-  "manifest": "cad_local/raw/tax_delinquency/mvba/2026-09-14/manifest.20260914T190208.json",
+  "manifest": "cad_local/raw/tax_delinquency/mvba/2026-09-15/manifest.20260915T145304.json",
   "replayed_at": null,
-  "retrieved_at": "2026-09-14T19:02:08+00:00"
+  "retrieved_at": "2026-09-15T14:53:04+00:00"
  },
- "source_date": "2026-09-14",
+ "source_date": "2026-09-15",
  "source_record_count": 8,
  "source_url": "https://mvbalaw.com/wp-content/TaxUploads/1026_Lampasas.pdf",
  "sum_base_tax": "0",
  "sum_total_due": "0",
  "unknown_status_records": 0,
- "unmatched": 8
+ "unmatched": 7
 }

@@ -20,6 +20,7 @@ import json, os, re, sys
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
 import landtax                                                             # noqa: E402
 import mag                                                                 # noqa: E402
+import waterrights                                                         # noqa: E402
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "bulk"))
 try:
     from roads_bulk import ROAD_SYS                                        # noqa: E402
@@ -1524,6 +1525,49 @@ def groundwater_planning_line(r: dict) -> str | None:
     return head + ": " + " · ".join(bits) + tail
 
 
+def surface_rights_line(r: dict) -> str | None:
+    """The nearest mapped point of a surface-water right (environment_bulk,
+    from TCEQ's Water Rights Viewer) and the right's terms from TCEQ's
+    water-rights workbook, read at render time (waterrights.py): instrument,
+    issue date, the authorized diversion as the sum of its authorization
+    lines, uses, priority date or Rio Grande class, basin, watermaster area.
+    A neighbour's right: it confers nothing on this parcel, and the line
+    says so every time."""
+    m, rid = _num(r.get("parcel.water_right_m")), r.get("parcel.water_right_id")
+    if m is None:
+        return None
+    head = f"surface-water right {rid} has a mapped point {_dist(m)}" if rid else f"a surface-water right's mapped point {_dist(m)}"
+    d = waterrights.describe(rid) if rid else {"found": False, "vintage": waterrights.meta().get("vintage")}
+    if not d["found"]:
+        vint = f" of {d['vintage']}" if d.get("vintage") else ""
+        return head + f" (TCEQ Water Rights Viewer) — not in TCEQ's active or inactive water-rights workbook{vint}, so its terms are unread; a diversion permitted nearby, not this parcel's"
+    e = d["entry"]
+    bits = [waterrights.type_words(e.get("types")) + (f" issued {e['issued']}" if e.get("issued") else "")]
+    if e.get("status") == "inactive":
+        bits.insert(0, f"listed INACTIVE ({e.get('sub_status') or 'inactive'}" + (f", {e['cancelled']}" if e.get("cancelled") else "") + ")")
+    af = lambda v: f"{v:,.0f}" if float(v) == int(float(v)) else f"{v:,.1f}"     # 368.5 stays 368.5, never a rounded 368
+    if e.get("divert_af") is not None:
+        bits.append(f"authorized diversion {af(e['divert_af'])} acre-ft/yr" + (f" over {e['lines']} authorization lines" if (e.get("lines") or 0) > 1 else ""))
+    else:
+        bits.append("no diversion amount on its lines")
+    if e.get("consumptive_af") is not None:
+        bits.append(f"consumptive {af(e['consumptive_af'])} acre-ft/yr")
+    if e.get("storage_af") is not None:
+        bits.append(f"storage {af(e['storage_af'])} acre-ft")
+    if e.get("uses"):
+        bits.append("for " + ", ".join(u.lower() for u in e["uses"][:4]) + (" and more" if len(e["uses"]) > 4 else ""))
+    if e.get("priority"):
+        bits.append(f"priority {e['priority']}" + (f" to {e['priority_latest']}" if e.get("priority_latest") and e["priority_latest"] != e["priority"] else ""))
+    elif e.get("prio_class"):
+        bits.append(waterrights.PRIO_CLASS.get(e["prio_class"], f"priority class {e['prio_class']}"))
+    if e.get("basin"):
+        bits.append(f"{e['basin']} basin")
+    if e.get("wm_area"):
+        bits.append("not in a watermaster area" if "NOT IN" in str(e["wm_area"]).upper() else f"{str(e['wm_area']).title()} watermaster area")
+    return (head + ": " + ", ".join(bits) + f" (TCEQ water-rights database, {d.get('vintage') or 'undated'}) — a right held by its holder at its own point; "
+            "it confers nothing on this parcel, and whether water is available to appropriate or a right is for sale is a TCEQ and Water Availability Model question")
+
+
 LINES = {
     "utilities": utilities_line,
     "road": road_line,
@@ -1549,6 +1593,7 @@ LINES = {
     "groundwater": groundwater_line,
     "groundwater_evidence": groundwater_evidence_line,
     "groundwater_planning": groundwater_planning_line,
+    "water_rights": surface_rights_line,
     "streams": streams_line,
     "habitat": habitat_line,
     "power": power_line,

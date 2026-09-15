@@ -8100,6 +8100,61 @@ if os.path.exists(_mg.CSV_PATH):
     check(_mm.get("rows", 0) >= 980 and _mm.get("counties", 0) >= 225 and all(not e.get("unparsed") for n, e in _mm["gmas"].items() if n not in ("7", "10")),
           f"the committed build is whole: {_mm.get('rows')} rows, {_mm.get('counties')} counties, only GMA 7's and GMA 10's totals-block fragments unparsed")
 
+# ---------------------------------------------------------------- water rights: the workbook joined by number, the owner never read, a neighbour's right said as one
+print("build_water_rights / waterrights: TCEQ's water-rights terms beside the stamped diversion point")
+import build_water_rights as _bwr                                    # noqa: E402
+import waterrights as _wr                                            # noqa: E402
+import openpyxl as _ox                                               # noqa: E402
+import datetime as _wdt                                              # noqa: E402
+_WTMP = tempfile.mkdtemp()
+_wb = _ox.Workbook(); _ws = _wb.active; _ws.title = "WR Active"
+_ws.append(["WR No", "WR Typ", "Seq", "App No", "WR Issue Date", "Amend", "Owners", "Divert Amt", "Use", "Prio Dt", "Prio Class", "Consumptive Amt", "Stor Amt", "Basin", "WM Area"])
+_ws.append([4288, "WRPERM", "1.0", "4288", _wdt.datetime(1964, 10, 5), None, "SOMEONE, PRIVATE", 300, "MUNICIPAL/DOMESTIC", "10/05/1964", None, None, None, "Trinity", "NOT IN WM AREA"])
+_ws.append([4288, "ADJ", "2.0", "4288A", _wdt.datetime(1970, 1, 1), "A", "SOMEONE, PRIVATE", 68.5, "AGRICULTURE - IRRIGATION\nRECREATION", "01/01/1970", None, 40, 12, "Trinity", "NOT IN WM AREA"])
+_ws.append([7, "ADJ", "1.0", "7", _wdt.datetime(1971, 9, 7), None, "A FAMILY", 242.5, "AGRICULTURE - IRRIGATION", None, "B", None, None, "Rio Grande", "RIO GRANDE"])
+_wb.save(os.path.join(_WTMP, "wractive.xlsx"))
+_wb2 = _ox.Workbook(); _ws2 = _wb2.active; _ws2.title = "WR Inactive"
+_ws2.append(["WR No", "WR Typ", "Seq", "App No", "WR Issue Dt", "Amend", "Status", "Owners", "Divert Amt", "Use", "Prio Dt", "Prio Class", "Date Cancelled", "Consumptive Amt", "Stor Amt", "Basin", "WM Area"])
+_ws2.append([21, "WSC", "1.0", "21", _wdt.datetime(1965, 9, 15), None, "EXPIRED", "A DISTRICT", 2000, "MUNICIPAL/DOMESTIC", None, None, _wdt.datetime(2006, 1, 1), None, None, "Trinity", "NOT IN WM AREA"])
+_ws2.append([4288, "WSC", "1.0", "4288", _wdt.datetime(1960, 1, 1), None, "CANCELED", "SOMEONE ELSE", 1, "MINING", None, None, _wdt.datetime(1999, 1, 1), None, None, "Trinity", "NOT IN WM AREA"])
+_wb2.save(os.path.join(_WTMP, "wrinactive.xlsx"))
+_wout = os.path.join(_WTMP, "water_rights.json")
+_wmeta = _bwr.build(raw_dir=_WTMP, out_path=_wout, do_download=False)
+_wdoc = json.load(open(_wout, encoding="utf-8")); _wraw = open(_wout, encoding="utf-8").read().lower()
+check("owner" not in _wraw and "someone" not in _wraw and "family" not in _wraw, "no owner name and no owner column reaches the file")
+_e = _wdoc["rights"]["4288"]
+check(_e["status"] == "active" and _e["lines"] == 2 and sorted(_e["types"]) == ["ADJ", "WRPERM"] and _e["issued"] == "1964-10-05" and _e["divert_af"] == 368.5
+      and _e["consumptive_af"] == 40 and _e["storage_af"] == 12 and _e["uses"] == ["MUNICIPAL/DOMESTIC", "AGRICULTURE - IRRIGATION", "RECREATION"]
+      and _e["priority"] == "1964-10-05" and _e["priority_latest"] == "1970-01-01" and _e["basin"] == "Trinity",
+      f"a right's lines sum to its diversion, its uses split on the cell's newlines, its priority text becomes ISO, and the active workbook wins over the inactive one ({_e})")
+check(_wdoc["rights"]["7"]["prio_class"] == "B" and "priority" not in _wdoc["rights"]["7"] and _wdoc["rights"]["21"]["status"] == "inactive"
+      and _wdoc["rights"]["21"]["sub_status"] == "EXPIRED" and _wdoc["rights"]["21"]["cancelled"] == "2006-01-01" and _wmeta["rights"] == 3,
+      "a Rio Grande right carries its class and no date; an inactive right carries its status and cancellation")
+_wr_path = _wr.PATH; _wr.PATH = _wout; _wr.reload()
+check(_wr.number("P4288") == "4288" and _wr.number("C03795") == "3795" and _wr.number("p13234") == "13234" and _wr.number("4288") == "4288" and _wr.number("") is None and _wr.number("Diversion") is None,
+      "the viewer's id joins by its number whatever the letter or the zero padding")
+_l1 = _slg.LINES["water_rights"]({"parcel.water_right_m": 1900.0, "parcel.water_right_id": "P4288"})
+check("surface-water right P4288 has a mapped point 1.2 mi" in _l1 and "permit and certificate of adjudication issued 1964-10-05" in _l1 and "authorized diversion 368.5 acre-ft/yr over 2 authorization lines" in _l1
+      and "consumptive 40 acre-ft/yr" in _l1 and "storage 12 acre-ft" in _l1 and "for municipal/domestic, agriculture - irrigation, recreation" in _l1 and "priority 1964-10-05 to 1970-01-01" in _l1
+      and "Trinity basin, not in a watermaster area" in _l1 and "confers nothing on this parcel" in _l1 and "Water Availability Model question" in _l1, f"the line says the right's terms and what they are not: {_l1}")
+_l2 = _slg.LINES["water_rights"]({"parcel.water_right_m": 50.0, "parcel.water_right_id": "C7"})
+check("priority class B (Rio Grande below Amistad)" in _l2 and "Rio Grande basin, Rio Grande watermaster area" in _l2, f"a Rio Grande right is placed by class: {_l2}")
+_l3 = _slg.LINES["water_rights"]({"parcel.water_right_m": 300.0, "parcel.water_right_id": "C21"})
+check(_l3.startswith("surface-water right C21 has a mapped point 300 m: listed INACTIVE (EXPIRED, 2006-01-01), water supply contract issued 1965-09-15"), f"an inactive right leads with that: {_l3}")
+_l4 = _slg.LINES["water_rights"]({"parcel.water_right_m": 120.0, "parcel.water_right_id": "P99999"})
+check("not in TCEQ's active or inactive water-rights workbook" in _l4 and "terms are unread" in _l4 and "not this parcel's" in _l4 and _slg.LINES["water_rights"]({}) is None,
+      "an id the workbook lacks is said as unread, and no point is no line")
+check(all(k not in (_l1 + _l2 + _l3 + _l4).lower() for k in ("this parcel's right", "entitles", "the parcel may divert", "allocated to")), "no rendering makes the neighbour's right the parcel's")
+_wr.PATH = _wr_path; _wr.reload()
+if os.path.exists(_wr.PATH):
+    _wm = _wr.meta()
+    check(_wm.get("rights", 0) >= 6000 and _wm.get("vintage") and "owner" not in open(_wr.PATH, encoding="utf-8").read().lower(),
+          f"the committed table holds the state's rights ({_wm.get('rights')}, {_wm.get('vintage')}) and no owner")
+    _ids = {str(f["properties"].get("NAME")) for f in json.load(open(os.path.join(os.path.dirname(BULK), "..", "data", "facilities", "tceq_water_rights.geojson"), encoding="utf-8"))["features"]} if os.path.exists(os.path.join(os.path.dirname(BULK), "..", "data", "facilities", "tceq_water_rights.geojson")) else set()
+    if _ids:
+        _hit = sum(1 for i in _ids if _wr.lookup(i))
+        check(_hit / len(_ids) >= 0.99, f"the stamped points' ids join the workbook: {_hit:,} of {len(_ids):,}")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

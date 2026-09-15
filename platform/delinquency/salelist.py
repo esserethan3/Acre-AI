@@ -426,6 +426,12 @@ def identifier_basis(county: str, cfg: dict, crosswalk) -> tuple[str, str]:
     normalize.py; the registry's research statement of the collector's
     account; and, failing all three, verbatim equality of the two strings —
     a basis the listings themselves must establish (MIN_CORROBORATED_DEFAULT_BASIS)."""
+    form = ((cfg or {}).get("sale_list") or {}).get("mvba_account_form") or {}
+    if form.get("prop_id_then_digits"):
+        return "rule", (f"a measured rule in the registry (sale_list.mvba_account_form): the sheet's account is the district "
+                        f"prop_id followed by {form['prop_id_then_digits']} digits"
+                        + (f" — {form['measured']}" if form.get("measured") else "")
+                        + (f"; a crosswalk of {len(crosswalk):,} keys answers the rest" if crosswalk else ""))
     if crosswalk:
         how = f": {crosswalk.method}" if getattr(crosswalk, "method", None) else ""
         return "crosswalk", (f"a crosswalk from the collector's account to the parcel ({crosswalk.confidence}, "
@@ -513,7 +519,7 @@ def run_county(county: str, cfg: dict, rows: list, source: dict, *, dry: bool = 
     fips = str(cfg["county_fips"])
     ing = cfg.get("ingestion") or {}
     kind, tag = provider.kind, provider.tag
-    records, rejects, excluded, points = provider.records_for(county, fips, rows, source)
+    records, rejects, excluded, points = provider.records_for(county, fips, rows, dict(source, registry_cfg=cfg))
     records, dupes = M.dedupe(records)
     keys = M.ParcelKeys.from_index(county, index_dir)
     crosswalk = M.load_crosswalk(county)

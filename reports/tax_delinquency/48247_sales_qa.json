@@ -1,8 +1,9 @@
 {
  "ambiguous": 0,
- "attached": 0,
+ "attached": 5,
  "by_match_confidence": {
-  "UNMATCHED": 7
+  "EXACT": 5,
+  "UNMATCHED": 2
  },
  "by_sale_type": {
   "STRUCK OFF": 7
@@ -20,29 +21,33 @@
  "excluded_not_real_by_master": 0,
  "findings": [
   {
-   "message": "none of the 7 live listings matched a parcel \u2014 the account identifier does not line up with this county's apn (or the crosswalk does not reach it); nothing is published",
+   "message": "only 71% of the attached listings are corroborated by proximity (point within 2,000 m of the matched parcel's centroid) \u2014 the account identifier is not this county's apn; nothing is published",
    "severity": "FAIL"
+  },
+  {
+   "message": "2 listing(s) matched an account whose parcel centroid lies more than 2,000 m from the listing's geocoded point and were detached as probable coincidences",
+   "severity": "WARN"
   }
  ],
  "geo": {
-  "agreement": null,
-  "agrees": 0,
-  "conflicts": 0,
+  "agreement": 0.7143,
+  "agrees": 5,
+  "conflicts": 2,
   "means": "proximity corroboration: `agrees` counts matched listings whose geocoded point lies within 2,000 m of the matched parcel's centroid; it corroborates a match made on the identifier and never makes one, and it does not place the point on the parcel",
   "tolerance_m": 2000.0,
   "unverifiable": 0
  },
  "identifier_basis": "crosswalk",
- "identifier_basis_text": "a crosswalk from the collector's account to the parcel (EXACT, 3,514 keys: the appraisal district's certified roll export prints its account (prop_id) beside the parcel's geo_id in the same row; the geo_id is ACRE's apn) \u2014 data/tax_delinquency/crosswalks or cad_local/crosswalks",
+ "identifier_basis_text": "a crosswalk from the collector's account to the parcel (EXACT, 21,082 keys: the appraisal district's certified roll export prints its account (prop_id) beside the parcel's geo_id in the same row; the geo_id is ACRE's apn) \u2014 data/tax_delinquency/crosswalks or cad_local/crosswalks",
  "invalid_record_count": 0,
  "kind": "sale_list",
  "listings": 7,
  "live_listings": 7,
- "match_rate": 0.0,
+ "match_rate": 0.7143,
  "max_tax_year": null,
  "means": "a tax-sale list names properties in the foreclosure process; a parcel absent from it is not thereby current, and this county's count is kept apart from the seven",
  "min_tax_year": null,
- "parcels_named": 0,
+ "parcels_named": 5,
  "parsed_record_count": 7,
  "parser": "tx_lgbs_tax_sales_v1",
  "partial_signal": true,
@@ -51,11 +56,11 @@
  "publishable": false,
  "reconciliation": null,
  "reject_reasons": [],
- "sha256": "62e8fdc32960b3003f3e0d0e30395c37c5c93ac4b0cc248b48cbfa495d6176f4",
+ "sha256": "a01094510fbf98d5f59845c5f6ae7f10c5b7074f70b8ea38b7fa728ae3b7b674",
  "snapshot": {
-  "manifest": "cad_local/raw/tax_delinquency/lgbs/2026-09-15/manifest.20260915T145030.json",
-  "replayed_at": null,
-  "retrieved_at": "2026-09-15T14:50:30+00:00"
+  "manifest": "cad_local/raw/tax_delinquency/lgbs/2026-09-15/manifest.20260915T151103.json",
+  "replayed_at": "2026-09-15T15:19:50+00:00",
+  "retrieved_at": "2026-09-15T15:11:03+00:00"
  },
  "source_date": "2026-09-15",
  "source_record_count": 7,
@@ -63,5 +68,5 @@
  "sum_base_tax": "0",
  "sum_total_due": "0",
  "unknown_status_records": 0,
- "unmatched": 7
+ "unmatched": 2
 }

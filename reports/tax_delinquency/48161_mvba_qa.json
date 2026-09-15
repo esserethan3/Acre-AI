@@ -1,8 +1,10 @@
 {
  "ambiguous": 0,
- "attached": 0,
+ "attached": 23,
  "by_match_confidence": {
-  "UNMATCHED": 29
+  "EXACT": 1,
+  "HIGH": 22,
+  "UNMATCHED": 6
  },
  "by_sale_type": {
   "RESALE": 8,
@@ -23,10 +25,6 @@
   {
    "message": "the source file is byte-identical to the last run \u2014 the county has not republished",
    "severity": "WARN"
-  },
-  {
-   "message": "none of the 29 live listings matched a parcel \u2014 the account identifier does not line up with this county's apn (or the crosswalk does not reach it); nothing is published",
-   "severity": "FAIL"
   }
  ],
  "geo": {
@@ -35,32 +33,32 @@
   "conflicts": 0,
   "means": "proximity corroboration: `agrees` counts matched listings whose geocoded point lies within 2,000 m of the matched parcel's centroid; it corroborates a match made on the identifier and never makes one, and it does not place the point on the parcel",
   "tolerance_m": 2000.0,
-  "unverifiable": 0
+  "unverifiable": 23
  },
- "identifier_basis": "crosswalk",
- "identifier_basis_text": "a crosswalk from the collector's account to the parcel (EXACT, 23,543 keys: the appraisal district's certified roll export prints its account (prop_id) beside the parcel's geo_id in the same row; the geo_id is ACRE's apn) \u2014 data/tax_delinquency/crosswalks or cad_local/crosswalks",
+ "identifier_basis": "rule",
+ "identifier_basis_text": "a measured rule in the registry (sale_list.mvba_account_form): the sheet's account is the district prop_id followed by 6 digits \u2014 on MVBA's 2026-10-06 Freestone sheet, 23 of 23 all-digit accounts (10 or 11 digits) carry a prefix that is a prop_id on Freestone CAD's 2026 certified roll once the last six digits are cut (000001 on 20, 000002 on 2, 000004 on 1); cutting five digits leaves 5 of 23 and cutting seven leaves 11 of 23, and no account is a dashless geo id; a crosswalk of 133,668 keys answers the rest",
  "invalid_record_count": 0,
  "kind": "sale_list",
  "listings": 29,
  "live_listings": 29,
- "match_rate": 0.0,
+ "match_rate": 0.7931,
  "max_tax_year": null,
  "means": "a tax-sale list names properties in the foreclosure process; a parcel absent from it is not thereby current, and this county's count is kept apart from the seven",
  "min_tax_year": null,
- "parcels_named": 0,
+ "parcels_named": 20,
  "parsed_record_count": 29,
  "parser": "tx_mvba_bid_sheets_v1",
  "partial_signal": true,
  "provider": "McCreary, Veselka, Bragg & Allen, P.C.",
  "provider_key": "mvba",
- "publishable": false,
+ "publishable": true,
  "reconciliation": null,
  "reject_reasons": [],
  "sha256": "a3677cd3ad5fee685bcec7b82fc169fdb2f4425d21bc6665ad7a19e30fd3d560",
  "snapshot": {
-  "manifest": "cad_local/raw/tax_delinquency/mvba/2026-09-15/manifest.20260915T144200.json",
-  "replayed_at": null,
-  "retrieved_at": "2026-09-15T14:42:00+00:00"
+  "manifest": "cad_local/raw/tax_delinquency/mvba/2026-09-15/manifest.20260915T150835.json",
+  "replayed_at": "2026-09-15T15:31:37+00:00",
+  "retrieved_at": "2026-09-15T15:08:35+00:00"
  },
  "source_date": "2026-09-15",
  "source_record_count": 29,
@@ -68,5 +66,5 @@
  "sum_base_tax": "0",
  "sum_total_due": "0",
  "unknown_status_records": 0,
- "unmatched": 29
+ "unmatched": 6
 }

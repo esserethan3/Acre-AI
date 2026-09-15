@@ -126,6 +126,7 @@ class DelinquentRecord:
     source_account_number: str                  # verbatim, never rewritten
     normalized_account_number: str | None = None
     source_property_id: str | None = None       # a second id where the county keeps two
+    property_id_rule: str | None = None         # the measured county rule that read source_property_id out of the account, where one did
     tax_year: int | None = None
     taxing_unit_name: str | None = None
     taxing_unit_type: str = "unknown"

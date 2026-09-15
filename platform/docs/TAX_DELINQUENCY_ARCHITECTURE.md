@@ -94,6 +94,7 @@ product or an answer.
 |---|---|---|---|
 | 1 | normalised account == parcel apn | EXACT | yes |
 | 2 | county crosswalk | EXACT, or HIGH where the crosswalk says so per key (Denton's completed keys) | yes |
+| 2b | the district prop_id read out of the collector's account by a measured registry rule (`sale_list.mvba_account_form`: Freestone's MVBA sheet writes 46729000001 for prop_id 46729) | HIGH — `account_rule`, a rule the county did not state | yes |
 | 3 | legal description, unique in county | HIGH | yes |
 | 4 | situs address, unique in county | MEDIUM | **no** |
 | 5 | owner name AND a property key | LOW | **never** |
@@ -870,6 +871,29 @@ what it is:
   (the record carries no address). Under the verbatim basis nothing but the
   listings themselves establishes the namespace, so at least five
   proximity-corroborated matches are required before the county publishes.
+  The crosswalk maps EVERY spelling the district's identifier has, because
+  the lists do not agree on one: the prop_id as printed, zero-stripped and
+  R-prefixed (Houston and Wood write R12659; Navarro R09281); the geo id as
+  printed, dashless (Jim Hogg), dashless and zero-stripped (Leon), dotted
+  (Navarro's StratMap form); and, where the apn is itself the geo id
+  (Franklin, Goliad, Marion, Wood, Lampasas), the apn's own other spellings.
+  A four-group geo id also answers to its three-group short form
+  (DeWitt's and Franklin's lists write 32500-00003-00020 for
+  32500-00003-00020-000000) — but only where the dropped group is all
+  zeros and no sibling parcel shares the prefix: a child with a non-zero
+  suffix registers the same short form as a blocker, so the prefix attaches
+  to nothing rather than to the parent by default (`crosswalk.geo_short_form`,
+  the rule Denton's master roll is read by). On the listing's side a number
+  is looked up as printed and without its leading zeros (`match.account_forms`),
+  and two spellings naming different parcels is no answer. The certified-roll
+  importer keeps the export's geo id beside the prop_id (`geo_id`) so the
+  crosswalk can say both. On 2026-09-15 that published Aransas, DeWitt,
+  Franklin, Goliad, Gonzales, Houston, Leon, Morris, Navarro, Pecos, Rusk,
+  San Augustine and Wood for Linebarger's list and Freestone and Lampasas
+  for MVBA's; Jim Hogg (2 of 7 beyond 2 km), Marion (a third of the parcels
+  its padded number reaches lie beyond 2 km — it is not shown to be the
+  prop_id) and Panola (the one parcel is not in ACRE's county file) stay out,
+  with the reason in each QA file and the registry note.
 - **Every match is corroborated by proximity, never made by it.** A match
   whose parcel centroid lies more than 2,000 m from the listing's geocoded
   point is detached as a probable coincidence of digits, and a county whose
@@ -950,9 +974,16 @@ with a `Provider` naming the firm and the artifact kind. What differs:
   coordinates, so proximity cannot corroborate a verbatim match; every county
   measured writes the district's prop_id (Hill 58 of 58, Bandera 10 of 10,
   Brown 24 of 24, Midland 17 of 19 named in the district's export), and the
-  taxroll crosswalk above is what attaches them. Mason, Freestone, Lampasas
-  and Runnels have no export on hand and no basis; the gate refuses them and
-  their QA files say why.
+  taxroll crosswalk above is what attaches them. Lampasas's sheet pads the
+  prop_id to twelve digits and attaches 5 of 8 through the zero-stripped
+  lookup. Freestone's sheet writes the prop_id followed by a six-digit
+  sequence (46729000001): the registry records that as a measured rule
+  (`sale_list.mvba_account_form`, 23 of 23 prefixes on the certified roll
+  when six digits are cut, 5 of 23 at five and 11 of 23 at seven),
+  `mvba.records_for` reads the prop_id out under it, and the match is HIGH
+  under `account_rule` — a rule, not a county statement, so never EXACT.
+  Nothing is cut without that registry statement. Mason and Runnels have no
+  export on hand and no basis; the gate refuses them and their QA files say why.
 - **The tax line says it in the list's terms**: *delinquent property taxes —
   scheduled for tax sale on 2026-10-06 (Linebarger … tax-sale list … read
   2026-09-14)*, or *… a tax suit is on the account; in the delinquent-tax

@@ -33,7 +33,7 @@
   "unverifiable": 0
  },
  "identifier_basis": "crosswalk",
- "identifier_basis_text": "a crosswalk from the collector's account to the parcel (EXACT, 15,400 keys: the appraisal district's certified roll export prints its account (prop_id) beside the parcel's geo_id in the same row; the geo_id is ACRE's apn) \u2014 data/tax_delinquency/crosswalks or cad_local/crosswalks",
+ "identifier_basis_text": "a crosswalk from the collector's account to the parcel (EXACT, 92,400 keys: the appraisal district's certified roll export prints its account (prop_id) beside the parcel's geo_id in the same row; the geo_id is ACRE's apn) \u2014 data/tax_delinquency/crosswalks or cad_local/crosswalks",
  "invalid_record_count": 0,
  "kind": "sale_list",
  "listings": 1,
@@ -51,11 +51,11 @@
  "publishable": false,
  "reconciliation": null,
  "reject_reasons": [],
- "sha256": "b9a2f23550d3f180871228b7cf7cbe3c8d10131f99a8d9923f5e5d0d009ac67e",
+ "sha256": "a01094510fbf98d5f59845c5f6ae7f10c5b7074f70b8ea38b7fa728ae3b7b674",
  "snapshot": {
-  "manifest": "cad_local/raw/tax_delinquency/lgbs/2026-09-15/manifest.20260915T150135.json",
-  "replayed_at": null,
-  "retrieved_at": "2026-09-15T15:01:35+00:00"
+  "manifest": "cad_local/raw/tax_delinquency/lgbs/2026-09-15/manifest.20260915T151103.json",
+  "replayed_at": "2026-09-15T15:19:57+00:00",
+  "retrieved_at": "2026-09-15T15:11:03+00:00"
  },
  "source_date": "2026-09-15",
  "source_record_count": 1,

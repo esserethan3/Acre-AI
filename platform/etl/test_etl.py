@@ -7807,11 +7807,6 @@ check(_trq.classify("Broken", _led, _dis, {"counties": {"Broken": {"review": {"a
 check(_trq.classify("Broken", _led, _dis, {"counties": {"Broken": {"review": {"at": "2026-09-15", "read": False, "verdict": "x"}}}}, cad_dir=_TMP)[1].startswith("the crawl's 0 candidate file(s) were reviewed on 2026-09-15 (judged by file name and size)"),
       "a review by name and size says so")
 
-# ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
-if _fails:
-    print(f"{len(_fails)} FAILED")
-    sys.exit(1)
-print("all ETL transform tests passed, to the end of the file")
 
 # ---------------------------------------------------------------- groundwater evidence: TWDB observation wells near a parcel
 print()
@@ -8000,3 +7995,113 @@ check("on the aquifer's outcrop (Trinity: outcrop)" in _gl3 and "minor aquifer C
       and "brackish water in the Trinity somewhere within this extent" in _gl3 and "not this" in _gl3, f"the groundwater line carries the setting with its caveats: {_gl3}")
 _gl4 = _slg.LINES["groundwater"]({"parcel.gcd": "NONE", "parcel.major_aquifer": "Trinity", **_ac["P2"]})
 check("downdip (Trinity: downdip) — buried" in _gl4 and "minor aquifer" not in _gl4 and "brackish" not in _gl4, "a downdip parcel is told what that means, and NONE fields add nothing")
+
+
+# ---------------------------------------------------------------- MAG: TWDB's planning quantity, read as a county table and said as one
+print("build_mag / mag: modeled available groundwater by county and aquifer, never an allocation")
+import build_mag as _bm                                              # noqa: E402
+import mag as _mg                                                    # noqa: E402
+import csv                                                           # noqa: E402
+_MAGTXT = """
+                                Groundwater Management Area (GMA) 99
+                      Modeled Available Groundwater for Relevant Aquifers by County
+                                          2021 Joint Planning
+
+                                                  Modeled Available Groundwater (acre-feet per year)
+                             Regional
+                              Water         River
+      Aquifer        County  Planning       Basin        2030      2040      2050      2060      2070      2080
+                               Area
+
+      Trinity (Paluxy)          Bell      G     Brazos          275       275       275       275       275       275
+      Trinity (Hosston)         Bell      G     Brazos        7,900     7,900     7,900     7,900     7,900     7,900
+      Edwards Group of the      Bandera   J     Guadalupe        81        81        81        81        81        81
+      Edwards-Trinity (Plateau)
+      Trinity (Twin Mountains -
+      outcrop)                  Hood      G     Brazos            5         5         5         5         5       n/a
+      Ogallala and Edwards-                                  19,391    17,897    16,937    16,260    15,764    15,378
+                                Andrews   F     Colorado
+      Trinity (High Plains)
+      Yegua-Jackson             Fayette*  K     Lavaca        1,613     1,613     1,613     1,613     1,613     1,613
+      GMA 99 Totals
+                                        Trinity Aquifer      8,180     8,180     8,180     8,180     8,180     8,175
+                             GMA 99 Total for All Aquifers  29,260    26,766    25,806    25,129    24,633    24,242
+* Note: Fayette County GCD Values are for all of Fayette County.
+
+Values from GAM Run 21-099 MAG: Modeled Available Groundwater for the Aquifers in Groundwater Management Area 99.
+                                                                                     Page 1 of 1
+"""
+_pm = _bm.parse_mag_text(_MAGTXT, 99, "fixture.pdf")
+_pr = {(r["aquifer"], r["county"], r["basin"]): r for r in _pm["rows"]}
+check(len(_pm["rows"]) == 6 and _pm["decades"] == ["2030", "2040", "2050", "2060", "2070", "2080"] and _pm["gam_run"] == "21-099",
+      f"six county rows, six decades and the GAM Run come out of the fixture ({len(_pm['rows'])} rows, {_pm['decades']}, {_pm['gam_run']!r})")
+check(("Edwards Group of the Edwards-Trinity (Plateau)", "Bandera", "Guadalupe") in _pr, "a suffix line joins the row above it (GMA 9's shape)")
+check(("Trinity (Twin Mountains - outcrop)", "Hood", "Brazos") in _pr, "a prefix line ending in '-' joins the row below it (GMA 8's shape)")
+check(("Ogallala and Edwards-Trinity (High Plains)", "Andrews", "Colorado") in _pr and _pr[("Ogallala and Edwards-Trinity (High Plains)", "Andrews", "Colorado")]["y2030"] == 19391,
+      "a split row takes its county from the next line and its aquifer's tail from the third, joined across the hyphen (GMA 2's shape)")
+check(_pr[("Trinity (Twin Mountains - outcrop)", "Hood", "Brazos")]["y2080"] is None and _pr[("Trinity (Twin Mountains - outcrop)", "Hood", "Brazos")]["y2070"] == 5,
+      "n/a is an empty decade, not a zero")
+check(_pr[("Yegua-Jackson", "Fayette", "Lavaca")]["note"] == "*" and _pm["notes"] == ["* Note: Fayette County GCD Values are for all of Fayette County."],
+      "a starred county keeps the star as a note and the footnote is kept with the file")
+check(all(r["aquifer_group"] == "Trinity" for r in _pm["rows"] if r["aquifer"].startswith("Trinity")) and _pr[("Trinity (Paluxy)", "Bell", "Brazos")]["subunit"] == "Paluxy"
+      and _pr[("Edwards Group of the Edwards-Trinity (Plateau)", "Bandera", "Guadalupe")]["aquifer_group"] == "Edwards-Trinity (Plateau)",
+      "subunits fold into their aquifer; an identity parenthetical (Plateau) stays")
+_tc = _bm.totals_check(_pm)
+check(_tc["by_aquifer"]["Trinity"]["delta"] == 0 and _tc["delta"] == 5 and not _pm["unparsed"],
+      f"the file's own per-aquifer total is reproduced, the grand total's disagreement is recorded, nothing is left unparsed ({_tc}, {_pm['unparsed']})")
+check(_bm.aquifer_group("Edwards (BFZ)") == ("Edwards (Balcones Fault Zone)", "") and _bm.aquifer_group("Gulf Coast Aquifer System (Chicot and Evangeline)") == ("Gulf Coast", "Chicot and Evangeline")
+      and _bm.aquifer_group("Seymour (Pod 7)") == ("Seymour", "Pod 7") and _bm.aquifer_group("Ellenberger-San Saba") == ("Ellenburger-San Saba", ""),
+      "TWDB's abbreviations, systems, pods and the one misspelling normalise")
+check(_bm.dfc_dates("adopted 8/26/2021 and 11/4/2021 and again 8/26/2021") == ["2021-08-26", "2021-11-04"], "DFC adoption dates are unique, ISO and sorted")
+# the lookup, on a table of its own
+_MTMP = tempfile.mkdtemp()
+_MCSV, _MMETA = os.path.join(_MTMP, "mag.csv"), os.path.join(_MTMP, "mag.meta.json")
+with open(_MCSV, "w", encoding="utf-8", newline="") as fh:
+    _w = csv.DictWriter(fh, fieldnames=_bm.COLUMNS); _w.writeheader()
+    for r in _pm["rows"]:
+        r["gam_run"] = "21-099"
+        _w.writerow({k: ("" if r.get(k) is None else r.get(k)) for k in _bm.COLUMNS})
+    _w.writerow({"gma": 98, "gam_run": "21-098", "aquifer": "Trinity (Glen Rose)", "aquifer_group": "Trinity", "subunit": "Glen Rose", "county": "Bell", "note": "", "rwpa": "G", "basin": "Brazos",
+                 "y2030": 100, "y2040": 90, "y2050": 80, "y2060": 70, "y2070": 60, "y2080": 50, "source": "x"})
+with open(_MMETA, "w", encoding="utf-8") as fh:
+    json.dump({"missing": [5], "gmas": {"99": {"dfc_adopted": ["2021-08-26"], "notes": ["* Note: Fayette County GCD Values are for all of Fayette County."]}, "98": {"dfc_adopted": ["2021-01-01"]}}}, fh)
+_mg_paths = (_mg.CSV_PATH, _mg.META_PATH)
+_mg.CSV_PATH, _mg.META_PATH = _MCSV, _MMETA; _mg.reload()
+_sm = _mg.summary("Bell", "99")
+check(_sm and _sm["gmas"] == ["99"] and [a["group"] for a in _sm["aquifers"]] == ["Trinity"] and _sm["aquifers"][0]["first_af"] == 8175 and _sm["aquifers"][0]["constant"]
+      and _sm["aquifers"][0]["rows"] == 2 and _sm["dfc_adopted"] == ["2021-08-26"], f"Bell's two Trinity subunits sum to one constant figure in GMA 99 ({_sm})")
+_sm2 = _mg.summary("Bell County")
+check(_sm2 and _sm2["gmas"] == ["98", "99"] and _sm2["aquifers"][0]["first_af"] == 8275 and not _sm2["aquifers"][0]["constant"] and _sm2["aquifers"][0]["last_af"] == 8225,
+      "without a GMA the county's rows in every GMA are summed and a changing figure is not called constant")
+_sm3 = _mg.summary("Hood", "42")
+check(_sm3 and _sm3["gma_fallback"] and _sm3["gmas"] == ["99"] and _sm3["aquifers"][0]["last_year"] == "2070", "a GMA without a row for the county falls back to the county's rows and says so; n/a decades are not counted")
+check(_mg.summary("Nowhere") is None and _mg.county_rows("bell", 99) and not _mg.county_rows("Bell", 97), "no rows is None, and the county key is case-blind")
+_pl = _slg.LINES["groundwater_planning"]({"parcel.county": "Bell", "parcel.gma": "99", "parcel.major_aquifer": "TRINITY"})
+check("Trinity 8,175 acre-ft/yr (2030–2080)" in _pl and "GAM Run 21-099" in _pl and "not an allocation to this parcel" in _pl and "not a permit ceiling" in _pl and "not a measurement" in _pl
+      and "adopted 2021-08-26" in _pl, f"the line names the figure, the run, the adoption and what the figure is not: {_pl}")
+_pl2 = _slg.LINES["groundwater_planning"]({"parcel.county": "Hood", "parcel.gma": "99", "parcel.major_aquifer": "NONE", "parcel.minor_aquifer": "Woodbine"})
+check("none of the county's planned aquifers is the one mapped under this parcel" in _pl2 and "other aquifers planned in the county: Trinity 5 acre-ft/yr" in _pl2,
+      f"an aquifer under the parcel that the table does not plan is said, and the county's planned ones are still listed: {_pl2}")
+_pl3 = _slg.LINES["groundwater_planning"]({"parcel.county": "Fayette", "parcel.gma": "99", "parcel.minor_aquifer": "YEGUA JACKSON"})
+check("Yegua-Jackson 1,613 acre-ft/yr" in _pl3 and "TWDB's note: Fayette County GCD Values are for all of Fayette County" in _pl3, f"the overlay's spelling meets the table's, and a starred row carries TWDB's note: {_pl3}")
+check(_slg.LINES["groundwater_planning"]({"parcel.county": "El Paso", "parcel.gma": "5"}).startswith("modeled available groundwater: TWDB's 2021 summary for Groundwater Management Area 5 is not published as a readable table")
+      and "carry no county row for Nowhere County" in _slg.LINES["groundwater_planning"]({"parcel.county": "Nowhere"}) and _slg.LINES["groundwater_planning"]({}) is None,
+      "a missing summary is a gap in the source, a county without rows is a statement about the tables, and no county is no line")
+check(all(k not in (_pl + _pl2 + _pl3).lower() for k in ("allocated", "entitled", "may pump", "can pump")), "no rendering turns the planning quantity into a right to pump")
+_mg.CSV_PATH, _mg.META_PATH = _mg_paths; _mg.reload()
+# the committed table itself, reconciled through the line
+check(all(_mg.keys(n) == {k.replace("-", "_") for k in _gw.aquifer_keys(n)} for n in ("TRINITY", "EDWARDS", "EDWARDS-TRINITY", "CARRIZO", "GULF_COAST", "HUECO_BOLSON", "OGALLALA", "PECOS VALLEY", "SEYMOUR")),
+      "the lookup's keys agree with the evidence pass's for every major-aquifer overlay name")
+if os.path.exists(_mg.CSV_PATH):
+    _bell = sum(int(r["y2030"]) for r in csv.DictReader(open(_mg.CSV_PATH, encoding="utf-8")) if r["gma"] == "8" and r["county"] == "Bell" and r["aquifer_group"] == "Trinity")
+    _plb = _slg.LINES["groundwater_planning"]({"parcel.county": "Bell", "parcel.gma": "8", "parcel.major_aquifer": "TRINITY"})
+    check(f"Trinity {_bell:,} acre-ft/yr" in _plb and "GAM Run 21-013" in _plb, f"the committed table's Bell/GMA 8 Trinity rows sum to what the line says ({_bell}): {_plb[:120]}")
+    _mm = _mg.meta()
+    check(_mm.get("rows", 0) >= 980 and _mm.get("counties", 0) >= 225 and all(not e.get("unparsed") for n, e in _mm["gmas"].items() if n not in ("7", "10")),
+          f"the committed build is whole: {_mm.get('rows')} rows, {_mm.get('counties')} counties, only GMA 7's and GMA 10's totals-block fragments unparsed")
+
+# ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
+if _fails:
+    print(f"{len(_fails)} FAILED")
+    sys.exit(1)
+print("all ETL transform tests passed, to the end of the file")

@@ -120,17 +120,50 @@ that covers the centroid — an extent, not a salinity; the salinity nearest
 the parcel is the evidence line's measured TDS. NONE is written where no
 polygon holds the centroid, so an absence is a statement, not a blank.
 
-**Modeled available groundwater and desired future conditions — research,
-not yet stamped.** The figures in force come from the 2021 joint-planning
-cycle's GAM Run MAG reports (GR21-007 to GR21-021, one per GMA, at
-twdb.texas.gov/groundwater/docs/GAMruns/), whose tables give MAG in
-acre-feet per year by decade (2020–2080) by groundwater conservation district
-and county, and by county, river basin and regional water planning area;
-the 2026 cycle's DFCs and MAGs are in preparation
-(twdb.texas.gov/groundwater/dfc/2026jointplanning.asp). Reading the PDF
-tables into a county × aquifer × GMA table is the next step; when stamped it
-will be labelled as the GMA's planning quantity for the county-aquifer,
-never as an allocation to a parcel or a legal ceiling on a well.
+**Modeled available groundwater (MAG) and desired future conditions (DFC)
+— read as a county table, said as one.** `build_mag.py` reads TWDB's 2021
+joint-planning summaries, one per Groundwater Management Area ("Modeled
+Available Groundwater for Relevant Aquifers by County",
+twdb.texas.gov/groundwater/dfc/docs/summary/GMA{n}_MAGsbyCounty_2021.pdf),
+into `data/mag/mag_2021.csv`: 986 rows over 229 counties and 30 aquifer
+groups, each row the MAG in acre-feet a year by decade for an aquifer (often
+a subunit — Trinity (Paluxy), Carrizo-Wilcox (Simsboro)), a county, a
+regional water planning area and a river basin, with the GAM Run it came
+from (21-007 to 21-021). The PDFs come in five row shapes (a name wrapped
+below its row, wrapped above it, split around its numbers, a starred county,
+an `n/a` decade) and the parser names each; every county name and row count
+was reconciled against the text independently of the parser, and each file's
+own per-aquifer totals are compared with the sum of its county rows and the
+deltas written into `mag.meta.json` — TWDB's totals do not always equal its
+county tables (GMA 3's Capitan Reef total 1,388 against three county rows
+summing to 381; GMA 12's Brazos River Alluvium 195,984 against two rows
+summing to 86,799), and the county row is what is reported for a county. GMA
+5's summary URL serves an HTML page, not a PDF; El Paso and Hudspeth get a
+"gap in the source" line, not a figure. The DFC summaries are kept with their
+adoption dates (the statements themselves are laid out differently in every
+GMA — county lists, drawdown grids by district, storage percentages — and
+are referenced, not parsed).
+
+Nothing is stamped on a parcel. A MAG belongs to a county-aquifer inside a
+GMA, so the `groundwater_planning` site line (`platform/etl/mag.py`) asks
+the table at render time with the parcel's county, its GMA (from the
+setting pass) and the aquifers mapped under it, sums the subunits, basins and
+planning areas per aquifer, and says: "modeled available groundwater, Bell
+County, GMA 8 (TWDB 2021 joint planning, GAM Run 21-013): for the aquifer
+mapped here — Trinity 18,275 acre-ft/yr (2030–2080) · other aquifers planned
+in the county: Edwards (Balcones Fault Zone) 6,469 acre-ft/yr — the
+districts' planning quantity for the county-aquifer under the desired future
+conditions, adopted 2021-11-04, 2022-07-26: not an allocation to this parcel,
+not a permit ceiling for a well here, and not a measurement; the next
+planning cycle can change it". A changing figure is given as a span (Harris
+County's Gulf Coast 290,584 in 2030 → 228,827 in 2080); a GMA whose table has
+no row for the county falls back to the county's rows elsewhere and says so;
+a county with no rows is told that its aquifers were not planned as relevant
+aquifers there. The line is in the portal's water section, the memo, the
+value-lead export and the map popup. No readiness score reads it. The 2026
+cycle's DFCs and MAGs are in preparation
+(twdb.texas.gov/groundwater/dfc/2026jointplanning.asp); re-running the
+builder against the 2026 summaries, once published, is the refresh.
 
 ## Research status of the next priorities (2026-09-15)
 
@@ -158,15 +191,16 @@ never as an allocation to a parcel or a legal ceiling on a well.
 
 ## Not yet built (in order)
 
-1. Modeled Available Groundwater and Desired Future Conditions per GMA,
-   county and aquifer, parsed from the GAM Run MAG reports (above).
-2. Utility capacity and service constraints tied to CCN identifiers
+1. Utility capacity and service constraints tied to CCN identifiers
    (reported capacity, available capacity, tap availability and a will-serve
    commitment kept distinct).
-3. CCN-release screening under Water Code §13.254 and §13.2541, statute
+2. CCN-release screening under Water Code §13.254 and §13.2541, statute
    verified before encoding, presented as screening.
-4. TCEQ water-rights detail and Water Availability Model availability, with
+3. TCEQ water-rights detail and Water Availability Model availability, with
    vintages and model assumptions.
+4. The DFC statements themselves (per GMA, aquifer and district), once a
+   reading per layout is written and checked; and GMA 5's MAG when TWDB
+   publishes a readable summary.
 5. Subsidence districts, EAA zones, springs, remaining district rules, USGS
    gauges, reservoirs, watersheds, impaired waters, coastal and levee layers,
    tariffs, State Water Plan shortages (release and vintage to be confirmed),

@@ -10171,6 +10171,483 @@
    ],
    "refused": null,
    "site": "https://leoncad.org/"
+  },
+  "Liberty": {
+   "candidates": [
+    {
+     "page": "https://libertycad.com/",
+     "score": 19,
+     "text": "",
+     "url": "https://libertycad.com/wp-content/uploads/2026/07/2026-CERTIFIED-APPRAISAL-ROLL-ALL-ENTITIES.zip"
+    }
+   ],
+   "checked": "2026-09-15",
+   "county": "Liberty",
+   "pages": [
+    {
+     "bytes": 169759,
+     "status": 200,
+     "url": "https://libertycad.com/"
+    },
+    {
+     "bytes": 163541,
+     "status": 200,
+     "url": "https://libertycad.com/welcome/"
+    },
+    {
+     "bytes": 131350,
+     "status": 200,
+     "url": "https://libertycad.com/welcome-to-the-liberty-county-central-appraisal-district/"
+    },
+    {
+     "bytes": 258619,
+     "status": 200,
+     "url": "https://libertycad.com/wp-content/uploads/2026/07/2026-CERTIFIED-TOTALS-1.pdf"
+    },
+    {
+     "bytes": 131749,
+     "status": 200,
+     "url": "https://libertycad.com/2017-utility-usage-report/"
+    },
+    {
+     "bytes": 531338,
+     "status": 200,
+     "url": "https://libertycad.com/wp-content/uploads/2023/07/sampleappraisalnotice2011.pdf"
+    },
+    {
+     "bytes": 261954,
+     "status": 200,
+     "url": "https://libertycad.com/wp-content/uploads/2025/06/ARB-APPLICATION.pdf"
+    },
+    {
+     "bytes": 1091440,
+     "status": 200,
+     "url": "https://libertycad.com/wp-content/uploads/2020/12/96-1710.pdf"
+    },
+    {
+     "bytes": 69152,
+     "status": 200,
+     "url": "https://libertycad.com/wp-content/uploads/2015/09/Liberty-GUIDE-TO-MASS-APPRAISAL.pdf"
+    },
+    {
+     "bytes": 121276,
+     "status": 404,
+     "url": "https://www.libertycad.com/Forms/sampleappraisalnotice2011.pdf"
+    }
+   ],
+   "refused": null,
+   "site": "https://libertycad.com/"
+  },
+  "Lipscomb": {
+   "candidates": [],
+   "checked": "2026-09-15",
+   "county": "Lipscomb",
+   "pages": [
+    {
+     "bytes": 295,
+     "status": 404,
+     "url": "http://www.lipscombcad.com"
+    }
+   ],
+   "refused": null,
+   "site": "http://www.lipscombcad.com"
+  },
+  "Live Oak": {
+   "candidates": [
+    {
+     "page": "http://www.liveoakappraisal.com/home/Custom?custurl=/home/TNTData/",
+     "score": 2,
+     "text": "Live Oak County",
+     "url": "http://www.liveoakappraisal.com/Forms/GetDocument?fileName=MiscellaneousFiles\\1786398577_Live+Oak+County_Co.+Road.zip"
+    }
+   ],
+   "checked": "2026-09-15",
+   "county": "Live Oak",
+   "pages": [
+    {
+     "bytes": 221072,
+     "status": 200,
+     "url": "http://www.liveoakappraisal.com/"
+    },
+    {
+     "bytes": 4287,
+     "status": 200,
+     "url": "http://www.liveoakappraisal.com/img/icon.ico"
+    },
+    {
+     "bytes": 45307,
+     "status": 200,
+     "url": "http://www.liveoakappraisal.com/home/Custom?custurl=/home/getintouch"
+    },
+    {
+     "bytes": 45307,
+     "status": 200,
+     "url": "http://www.liveoakappraisal.com/home/Custom?custurl=/home/PropertyAppraisal"
+    },
+    {
+     "bytes": 45307,
+     "status": 200,
+     "url": "http://www.liveoakappraisal.com/home/Custom?custurl=/home/privacypolicy"
+    },
+    {
+     "bytes": 45307,
+     "status": 200,
+     "url": "http://www.liveoakappraisal.com/home/Custom?custurl=/home/boardmembers/"
+    },
+    {
+     "bytes": 45307,
+     "status": 200,
+     "url": "http://www.liveoakappraisal.com/home/Custom?custurl=/home/faq"
+    },
+    {
+     "bytes": 45307,
+     "status": 200,
+     "url": "http://www.liveoakappraisal.com/home/Custom?custurl=/home/latestnews"
+    },
+    {
+     "bytes": 45307,
+     "status": 200,
+     "url": "http://www.liveoakappraisal.com/home/Custom?custurl=/home/UsefulLinks"
+    },
+    {
+     "bytes": 45307,
+     "status": 200,
+     "url": "http://www.liveoakappraisal.com/home/Custom?custurl=/home/DataRecords"
+    },
+    {
+     "bytes": 45307,
+     "status": 200,
+     "url": "http://www.liveoakappraisal.com/home/Custom?custurl=/home/SearchProtestHearing"
+    },
+    {
+     "bytes": 47135,
+     "status": 200,
+     "url": "http://www.liveoakappraisal.com/home/Custom?custurl=/home/TNTData/"
+    },
+    {
+     "bytes": 45307,
+     "status": 200,
+     "url": "http://www.liveoakappraisal.com/home/Custom?custurl=/home/map"
+    },
+    {
+     "bytes": 45307,
+     "status": 200,
+     "url": "http://www.liveoakappraisal.com/home/Custom?custurl=/Forms"
+    }
+   ],
+   "refused": null,
+   "site": "http://www.liveoakappraisal.com/"
+  },
+  "Llano": {
+   "candidates": [],
+   "checked": "2026-09-15",
+   "county": "Llano",
+   "pages": [
+    {
+     "bytes": 174866,
+     "status": 200,
+     "url": "https://llanocad.net/"
+    },
+    {
+     "bytes": 175294,
+     "status": 200,
+     "url": "https://llanocad.net/arb-members/"
+    },
+    {
+     "bytes": 812870,
+     "status": 200,
+     "url": "https://llanocad.net/wp-content/uploads/2026/05/2026-llano-appraisal-review-board-procedures-updated-5-12-2026.pdf"
+    },
+    {
+     "bytes": 326189,
+     "status": 200,
+     "url": "https://llanocad.net/wp-content/uploads/2024/11/2024-PARTIAL-EXEMPTIONS.pdf"
+    },
+    {
+     "bytes": 100868,
+     "status": 200,
+     "url": "https://llanocad.net/wp-content/uploads/2024/04/2023-PARTIAL-EXEMPTIONS-compressed.pdf"
+    },
+    {
+     "bytes": 0,
+     "status": 200,
+     "url": "https://llanocad.net/wp-content/uploads/2023/05/2022-PARTIAL-EXEMPTIONS.pdf"
+    },
+    {
+     "bytes": 121773,
+     "status": 200,
+     "url": "https://llanocad.net/wp-content/uploads/2022/10/Copy-of-FEES-PUBLIC-INFORMATION-CHARGES-2022-1.pdf"
+    },
+    {
+     "bytes": 1001207,
+     "status": 200,
+     "url": "https://llanocad.net/wp-content/uploads/2025/11/2025-annual-report-final.pdf"
+    },
+    {
+     "bytes": 288325,
+     "status": 200,
+     "url": "https://llanocad.net/wp-content/uploads/2024/10/2025-2026-Reappraisal-Plan.pdf"
+    },
+    {
+     "bytes": 583098,
+     "status": 200,
+     "url": "https://llanocad.net/wp-content/uploads/2025/11/2025-mass-appraisal-report.pdf"
+    },
+    {
+     "bytes": 433951,
+     "status": 200,
+     "url": "https://llanocad.net/wp-content/uploads/2025/11/2025-appraisal-manual-local-appraisal-procedures.pdf"
+    },
+    {
+     "bytes": 146172,
+     "status": 200,
+     "url": "https://llanocad.net/contact-the-llano-county-tax-office-to-obtain-information-and-pay-your-tax-bills-at-325-247-4165-or-https-iswdatacorp-azurewebsites-net/"
+    }
+   ],
+   "refused": null,
+   "site": "https://llanocad.net/"
+  },
+  "Loving": {
+   "candidates": [
+    {
+     "page": "https://lovingcad.org/home/DataRecords",
+     "score": 23,
+     "text": "2026 Certified Real and Personal Appraisal Roll (Excel)",
+     "url": "https://lovingcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1784635463_2026+Loving+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260720_112104.csv"
+    },
+    {
+     "page": "https://lovingcad.org/home/DataRecords",
+     "score": 22,
+     "text": "2025 Certified Real and Personal Appraisal Roll (Excel)",
+     "url": "https://lovingcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1752698468_2025+Loving+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20250710_115827.csv"
+    },
+    {
+     "page": "https://lovingcad.org/home/DataRecords",
+     "score": 21,
+     "text": "2024 Certified Real and Personal Appraisal Roll (Excel)",
+     "url": "https://lovingcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1720714504_2024+Loving+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20240710_092652.csv"
+    },
+    {
+     "page": "https://lovingcad.org/home/DataRecords",
+     "score": 20,
+     "text": "2023 Certified Real and Personal Appraisal Roll (Excel)",
+     "url": "https://lovingcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1689082141_2023+Loving+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20230710_170211.csv"
+    },
+    {
+     "page": "https://lovingcad.org/home/DataRecords",
+     "score": 19,
+     "text": "2022 Certified Appraisal Roll - Excel",
+     "url": "https://lovingcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1672929121_2022+Loving+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20220713_134345.csv"
+    },
+    {
+     "page": "https://lovingcad.org/home/DataRecords",
+     "score": 18,
+     "text": "2021 Certified Appraisal Roll - Excel",
+     "url": "https://lovingcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1672929929_2021+Loving+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20210714_131059.csv"
+    },
+    {
+     "page": "https://lovingcad.org/home/DataRecords",
+     "score": 17,
+     "text": "2020 Certified Appraisal Roll - Excel",
+     "url": "https://lovingcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1672932225_2020+Loving+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20200721_081656ReList_Landscape.csv"
+    },
+    {
+     "page": "https://lovingcad.org/home/DataRecords",
+     "score": 11,
+     "text": "2026 Certified Mineral Appraisal Roll (Zip)",
+     "url": "https://lovingcad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1785193258_LOVING+CAD+2026+CERTIFIED+MINERAL+OPEN+RECORDS.zip"
+    },
+    {
+     "page": "https://lovingcad.org/home/DataRecords",
+     "score": 10,
+     "text": "2025 Certified Mineral Appraisal Roll (Zip)",
+     "url": "https://lovingcad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1754396929_LOVING+CAD+2025+CERTIFIED+MINERAL+OPEN+RECORDS.zip"
+    },
+    {
+     "page": "https://lovingcad.org/home/DataRecords",
+     "score": 10,
+     "text": "2021 Certified Mineral Appraisal Roll (Zip)",
+     "url": "https://lovingcad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1672930035_LOVING+CAD+2021+CERTIFIED+OPEN+RECORDS+IN+CSV.ZIP"
+    },
+    {
+     "page": "https://lovingcad.org/home/DataRecords",
+     "score": 9,
+     "text": "2024 Certified Mineral Appraisal Roll (Zip)",
+     "url": "https://lovingcad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1722372100_LOVING+CAD+2024+CERTIFIED+MINERAL+OPEN+RECORDS.zip"
+    },
+    {
+     "page": "https://lovingcad.org/home/DataRecords",
+     "score": 8,
+     "text": "2023 Certified Mineral Appraisal Roll (Zip)",
+     "url": "https://lovingcad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1689600281_LOVING+CAD+2023+CERTIFIED+MINERAL+OPEN+RECORDS.zip"
+    },
+    {
+     "page": "https://lovingcad.org/home/DataRecords",
+     "score": 8,
+     "text": "2020 Certified Mineral Appraisal Roll (Zip)",
+     "url": "https://lovingcad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1672932630_2020+Loving+CAD+Certified+Mineral+Roll.zip"
+    },
+    {
+     "page": "https://lovingcad.org/home/DataRecords",
+     "score": 7,
+     "text": "2022 Certified Mineral Appraisal Roll (Zip)",
+     "url": "https://lovingcad.org/Forms/ZipFileDownload?subPath=Data Records&fileName=1672929601_LOVING+CAD+2022+CERTIFIED+MINERAL+OPEN+RECORDS.zip"
+    },
+    {
+     "page": "https://lovingcad.org/home/DataRecords",
+     "score": -7,
+     "text": "Location Code Jurisdiction Information",
+     "url": "https://lovingcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1690383062_1673275516_Loving+Location+Jurisdiction+Information.csv"
+    },
+    {
+     "page": "https://lovingcad.org/home/DataRecords",
+     "score": -7,
+     "text": "Location Code Jurisdiction Information",
+     "url": "https://lovingcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1673448726_Loving+Location+Jurisdiction+Information.csv"
+    },
+    {
+     "page": "https://lovingcad.org/home/DataRecords",
+     "score": -7,
+     "text": "Location Code Jurisdiction Information",
+     "url": "https://lovingcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1673275516_Loving+Location+Jurisdiction+Information.csv"
+    },
+    {
+     "page": "https://lovingcad.org/home/DataRecords",
+     "score": -7,
+     "text": "Location Code Jurisdiction Information",
+     "url": "https://lovingcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1673448754_Loving+Location+Jurisdiction+Information.csv"
+    },
+    {
+     "page": "https://lovingcad.org/home/DataRecords",
+     "score": -11,
+     "text": "Location Code Jurisdiction Information",
+     "url": "https://lovingcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1747068109_1715864408_Location+Code+Jurisdiction+Information.csv"
+    },
+    {
+     "page": "https://lovingcad.org/home/DataRecords",
+     "score": -11,
+     "text": "Location Code Jurisdiction Information",
+     "url": "https://lovingcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1715864408_Location+Code+Jurisdiction+Information.csv"
+    }
+   ],
+   "checked": "2026-09-15",
+   "county": "Loving",
+   "pages": [
+    {
+     "bytes": 271563,
+     "status": 200,
+     "url": "https://lovingcad.org/"
+    },
+    {
+     "bytes": 39677,
+     "status": 200,
+     "url": "https://lovingcad.org/home/Custom?custurl=/home/PropertyAppraisal"
+    },
+    {
+     "bytes": 39677,
+     "status": 200,
+     "url": "https://lovingcad.org/home/Custom?custurl=/home/DataRecords"
+    },
+    {
+     "bytes": 51728,
+     "status": 200,
+     "url": "https://lovingcad.org/account/register"
+    },
+    {
+     "bytes": 40827,
+     "status": 200,
+     "url": "https://lovingcad.org/home/PropertyAppraisal"
+    },
+    {
+     "bytes": 83708,
+     "status": 200,
+     "url": "https://lovingcad.org/home/DataRecords"
+    },
+    {
+     "bytes": 0,
+     "status": 0,
+     "url": "https://lovingcad.org/Forms/GetDocument?subPath=Data Records&fileName=1723129862_Electronic+Communications.pdf"
+    },
+    {
+     "bytes": 0,
+     "status": 0,
+     "url": "https://lovingcad.org/Forms/GetDocument?subPath=Data Records&fileName=1672858440_Property+Tax+Assessment+Cycle.pdf"
+    },
+    {
+     "bytes": 0,
+     "status": 0,
+     "url": "https://lovingcad.org/Forms/GetDocument?subPath=Data Records&fileName=1674148821_Loving+CAD+Appraisal+Brochure+2023.pdf"
+    },
+    {
+     "bytes": 0,
+     "status": 0,
+     "url": "https://lovingcad.org/Forms/GetDocument?subPath=Data Records&fileName=1672858498_Beekeeping.pdf"
+    },
+    {
+     "bytes": 0,
+     "status": 0,
+     "url": "https://lovingcad.org/Forms/GetDocument?subPath=Data Records&fileName=1672858568_Inherited+Property+Homstead+Exemption.pdf"
+    },
+    {
+     "bytes": 0,
+     "status": 0,
+     "url": "https://lovingcad.org/Forms/GetDocument?subPath=Data Records&fileName=1769618752_Combined+TaxPayer+Info+2026.pdf"
+    },
+    {
+     "bytes": 0,
+     "status": 0,
+     "url": "https://lovingcad.org/Forms/GetDocument?subPath=Data Records&fileName=1767732677_Reducing+Your+Property+Tax+2026.pdf"
+    },
+    {
+     "bytes": 0,
+     "status": 0,
+     "url": "https://lovingcad.org/Forms/GetDocument?subPath=Data Records&fileName=1714567825_50-195+Protest+%26+Appeal+Procedures+2024.pdf"
+    }
+   ],
+   "refused": null,
+   "site": "https://lovingcad.org/"
+  },
+  "Lubbock": {
+   "candidates": [
+    {
+     "page": "http://www.lubbockcad.org/Protest-Hearing-Database",
+     "score": 6,
+     "text": "Protest Hearing Database 2025",
+     "url": "http://www.lubbockcad.org/Portals/0/2025.xlsx"
+    },
+    {
+     "page": "http://www.lubbockcad.org/Protest-Hearing-Database",
+     "score": 4,
+     "text": "Protest Hearing Database 2024",
+     "url": "http://www.lubbockcad.org/Portals/0/ProtestDatabase11272024.xlsx"
+    }
+   ],
+   "checked": "2026-09-15",
+   "county": "Lubbock",
+   "pages": [
+    {
+     "bytes": 47493,
+     "status": 200,
+     "url": "http://www.lubbockcad.org/"
+    },
+    {
+     "bytes": 35358,
+     "status": 200,
+     "url": "http://www.lubbockcad.org/Reports"
+    },
+    {
+     "bytes": 36054,
+     "status": 200,
+     "url": "http://www.lubbockcad.org/Protest-Hearing-Database"
+    },
+    {
+     "bytes": 418558,
+     "status": 200,
+     "url": "http://www.lubbockcad.org/Portals/0/2025%20TNT%20Ad-Lubbock%20AJ.pdf"
+    }
+   ],
+   "refused": null,
+   "site": "http://www.lubbockcad.org/"
   }
  }
 }

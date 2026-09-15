@@ -8237,6 +8237,37 @@ if os.path.exists(_gg.PATH):
     _gm = _gg.meta()
     check(_gm.get("sites", 0) >= 700 and _gm.get("with_flow", 0) >= 500, f"the committed file holds the state's active gauges with flow records ({_gm.get('sites')}, {_gm.get('with_flow')})")
 
+# ---------------------------------------------------------------- reservoirs: the nearest one's day, said as the reservoir's and not the parcel's
+print("build_reservoirs / reservoirs: TWDB conditions normalised, nearest reservoir at render time")
+import build_reservoirs as _br                                       # noqa: E402
+import reservoirs as _rv                                             # noqa: E402
+_RDOC = {"Abilene": {"full_name": "Lake Abilene", "short_name": "Abilene", "timestamp": "2026-09-15", "flood_control_lake": None, "volume": 689.0, "elevation": 1992.11, "area": 144.2,
+                     "percent_full": 8.7, "conservation_capacity": 7900.0, "conservation_storage": 689.0, "gauge_location": {"type": "Point", "coordinates": [-99.88897705, 32.23457718]},
+                     "tags": ["climate_low_rolling_plains", "monitored", "municipal_abilene", "region_brazos_g", "water_supply", "texas", "major", "basin_brazos"]},
+         "Addicks": {"full_name": "Addicks Reservoir", "short_name": "Addicks", "timestamp": "2026-09-15", "flood_control_lake": "Y", "volume": None, "elevation": 76.41,
+                     "gauge_location": {"type": "Point", "coordinates": [-95.62355804, 29.79133987]}, "tags": ["monitored", "municipal_houston", "basin_san_jacinto", "flood_control"]},
+         "Nowhere": {"full_name": "No Gauge", "gauge_location": {"type": "Point", "coordinates": []}}}
+_rn = _br.normalize(_RDOC)
+check([e["key"] for e in _rn] == ["Abilene", "Addicks"] and _rn[0]["percent_full"] == 8.7 and _rn[0]["basin"] == "Brazos" and _rn[0]["region"] == "Brazos G" and _rn[0]["water_supply"]
+      and _rn[0]["supplies"] == ["Abilene"] and not _rn[0]["flood_control_lake"] and _rn[1]["flood_control_lake"] and _rn[1]["flood_control"] and "percent_full" not in _rn[1],
+      f"tags become basin, region, purpose and the supplied city; a reservoir without a gauge point is left out; a flood-control lake is flagged ({_rn})")
+_RTMP = tempfile.mkdtemp(); _rpath = os.path.join(_RTMP, "reservoirs.json")
+with open(_rpath, "w", encoding="utf-8") as fh:
+    json.dump({"meta": {"retrieved": "2026-09-15"}, "reservoirs": _rn}, fh)
+_rv_path = _rv.PATH; _rv.PATH = _rpath; _rv.reload()
+_h = _rv.nearest(32.30, -99.95)
+check(_h and _h["reservoir"]["key"] == "Abilene" and 8000 < _h["m"] < 10000 and "_lat" not in _h["reservoir"] and _rv.nearest(31.0, -104.0) is None, f"nearest by great-circle distance within the radius ({_h})")
+_r1 = _slg.LINES["reservoir"]({"location.lat": 32.30, "location.lon": -99.95, "parcel.waterbody_name": "Lake Abilene"})
+check(_r1.startswith("nearest monitored reservoir Lake Abilene") and "8.7% of conservation storage on 2026-09-15 (689 of 7,900 acre-ft)" in _r1 and "water supply for Abilene" in _r1 and "Brazos basin" in _r1
+      and "the parcel's nearest mapped waterbody is Lake Abilene" in _r1 and "not water available to this parcel" in _r1, f"the line reads the day's condition, the purpose and whose water it is not: {_r1}")
+_r2 = _slg.LINES["reservoir"]({"location.lat": 29.80, "location.lon": -95.60})
+check("Addicks Reservoir" in _r2 and "a flood-control lake, normally empty" in _r2 and "flood control" in _r2, f"a flood-control lake is said as one: {_r2}")
+check("no TWDB-monitored reservoir within 25 mi" in _slg.LINES["reservoir"]({"location.lat": 31.0, "location.lon": -104.0}) and _slg.LINES["reservoir"]({}) is None, "none within the radius is said; no coordinates is no line")
+_rv.PATH = _rv_path; _rv.reload()
+if os.path.exists(_rv.PATH):
+    _rm = _rv.meta()
+    check(_rm.get("reservoirs", 0) >= 100 and _rm.get("with_percent_full", 0) >= 80, f"the committed file holds the state's monitored reservoirs ({_rm.get('reservoirs')}, {_rm.get('with_percent_full')} with a reading)")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

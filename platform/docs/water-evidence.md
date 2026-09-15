@@ -251,6 +251,22 @@ streams line names that) and is already appropriated to the rights TCEQ
 lists; not water available to this parcel, and not a right to divert".
 No score reads it.
 
+## Reservoirs (TWDB Water Data for Texas) — nearest monitored reservoir and its day
+
+`build_reservoirs.py` reads TWDB's recent-conditions document (every
+monitored reservoir's gauge location, conservation capacity, the storage
+held on the reported day and the share full, pool elevations, area and the
+tags naming basin, region, purpose and the supplied city) into
+`data/water/reservoirs.json`. The `reservoir` site line finds the nearest
+gauge point to the centroid at render time (within 25 mi, else none) and
+reads: "nearest monitored reservoir Lake Abilene 12 mi: 8.7% of
+conservation storage on 2026-09-15 (689 of 7,900 acre-ft), water supply for
+Abilene, Brazos basin (TWDB Water Data for Texas, read 2026-09-15) — the
+reservoir's condition on that day, held under the operating authority's
+own rights; not water available to this parcel, and a supply contract is
+that authority's and TCEQ's to give". A flood-control lake is said as one. No score reads
+it; refreshing is rerunning the builder.
+
 ## Not yet built (in order)
 
 1. Utility capacity and service constraints tied to CCN identifiers
@@ -262,7 +278,7 @@ No score reads it.
 3. The DFC statements themselves (per GMA, aquifer and district), once a
    reading per layout is written and checked; and GMA 5's MAG when TWDB
    publishes a readable summary.
-4. Springs, remaining district rules, reservoirs, watersheds, impaired waters, coastal and levee layers,
+4. Springs, remaining district rules, watersheds, impaired waters, coastal and levee layers,
    tariffs, State Water Plan shortages (release and vintage to be confirmed),
    wastewater utilization, SSURGO water table, rainfall, evaporation, drought,
    design storms, irrigation, disposal wells.

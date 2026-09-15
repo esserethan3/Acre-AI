@@ -148,8 +148,16 @@ def one(county: str, src: dict, cad_dir: str = CAD, keep: bool = False,
             import urllib.parse as up
             url = up.quote(src["url"], safe=":/?=&%+,()")
             name = up.unquote(src["url"].split("/")[-1].split("?")[0]) or "export.zip"
+            # A download handler names the file in its query (Archer:
+            # /Forms/ExcelDownload?subPath=Data Records&fileName=…Roll….csv); the
+            # path's last segment is then the handler, not the file.
+            qs = up.parse_qs(up.urlsplit(src["url"]).query)
+            for k in ("fileName", "filename", "file", "name"):
+                v = (qs.get(k) or [""])[0].replace("+", " ").strip()
+                if v and "." in v and ("." not in name or name.lower().endswith((".ashx", ".aspx", ".asp", ".php"))):
+                    name = os.path.basename(v.replace("\\", "/")); break
             path = os.path.join(workdir, name.replace(" ", "_"))
-            if not path.lower().endswith((".zip", ".7z", ".txt", ".csv")):
+            if not path.lower().endswith((".zip", ".7z", ".txt", ".csv", ".xlsx", ".xls")):
                 path += ".zip"
             if not curl_download(url, path):
                 return {"status": "download_failed", "why": src["url"]}
@@ -160,7 +168,7 @@ def one(county: str, src: dict, cad_dir: str = CAD, keep: bool = False,
             if district == "nested":
                 path = ti.unnest(path, workdir); district = ti.sniff(path)
             if district in ("unknown", "nested"):
-                return {"status": "unknown_format", "why": "no export this reads inside (externalnal.tab, APPRAISAL_INFO.TXT, export_webprop.txt or a Property Data Export); an adapter is needed"}
+                return {"status": "unknown_format", "why": "no export this reads inside (externalnal.tab, APPRAISAL_INFO.TXT, export_webprop.txt, a Property Data Export or the certified-roll CSV); an adapter is needed"}
         fp = fingerprint(path)            # taken before the finally block deletes it
         kd = keys_dir or cad_dir
         keys = ti.county_keys(county, kd)

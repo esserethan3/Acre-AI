@@ -1,9 +1,26 @@
-_about: 'Where each appraisal district publishes its roll export and how it is read (taxroll_import.py). Public records; the district''s own file. Counties absent here: no export reachable on 2026-09-07
-  — see platform/docs/taxroll-sweep.md.'
+_about: 'Where each appraisal district publishes its roll export and how it is read (taxroll_import.py). Public records; the
+  district''s own file. Counties absent here: no export reachable on 2026-09-07 — see platform/docs/taxroll-sweep.md.'
 counties:
   Angelina:
     district: auto
     url: https://www.angelinacad.org/media-records/2026_Certified_Roll_Export.zip
+  Aransas:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on https://aransascad.org/ (page https://aransascad.org/, link text '2026
+      Certified Roll', score 18); the importer sniffs the format and refuses what it cannot read
+    url: https://aransascad.org/wp-content/uploads/2026/07/2026-07-20-Certified-Roll.zip
+  Archer:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on https://archercad.org/ (page https://archercad.org/home/DataRecords,
+      link text '2026 Certified Real and Personal Appraisal Roll (Excel)', score 23); the importer sniffs the format and refuses
+      what it cannot read
+    url: https://archercad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1783957027_2026+Archer+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260710_191448.csv
+  Armstrong:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on https://armstrongcad.org/ (page https://armstrongcad.org/home/DataRecords,
+      link text '2026 Certified Real and Personal Appraisal Roll (Excel)', score 23); the importer sniffs the format and refuses
+      what it cannot read
+    url: https://armstrongcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1784305783_2026+Armstrong+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260714_170824.csv
   Atascosa:
     district: auto
     url: https://atascosacad.com/wp-content/uploads/2026/07/2026-ATASCOSA-CERTIFIED-EXPORT.zip
@@ -18,43 +35,180 @@ counties:
     url: https://beecad.org/wp-content/uploads/2025/09/BEE-CAD-2025-CERTIFIED-APPRAISAL-ROLL-CSV.zip
   Bell:
     district: auto
-    url: https://bellcad.org/wp-content/uploads/2019/06/2026-Bell-County-Certified-Export-2.zip
     note: export carries no geo id; the county file is keyed by geo id — joins by legal description are the open question
+    url: https://bellcad.org/wp-content/uploads/2019/06/2026-Bell-County-Certified-Export-2.zip
+  Borden:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on https://bordencad.org/ (page https://bordencad.org/appraisal-rolls/,
+      link text '2026 Borden CAD Certified Appraisal Roll – Real-Personal – Excel', score 20); the importer sniffs the format
+      and refuses what it cannot read
+    url: https://bordencad.org/wp-content/uploads/2026/07/2026-Borden-CAD-Certified-Appraisal-Roll-Real-Personal-Excel-20260716_101715.csv
+  Brazoria:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on https://brazoriacad.org/ (page https://brazoriacad.org/reports/, link
+      text '2026 TIRZ Totals', score 17); the importer sniffs the format and refuses what it cannot read
+    url: https://brazoriacad.org/wp-content/uploads/2026/08/2026-Certified-Totals-TIRZ.zip
   Brazos:
     district: auto
     url: https://brazoscad.org/wp-content/uploads/2026/08/2026-CERTIFIED-ROLL-TOTALS-ALL-ENTITIES.zip
+  Briscoe:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on http://www.briscoecad.org (page http://www.briscoecad.org/home/DataRecords,
+      link text '2026 Certified Real and Personal Appraisal Roll (Excel)', score 23); the importer sniffs the format and refuses
+      what it cannot read
+    url: http://www.briscoecad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1784563062_2026+Briscoe+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260717_151239.csv
   Brown:
     district: auto
     url: https://brown-cad.org/wp-content/uploads/2026/07/Brown-CAD-2026-Certified-Export-All-properties.zip
   Caldwell:
     district: auto
     url: https://caldwellcad.org/wp-content/uploads/2025/07/2025-Caldwell-CAD-Certified-Export-FILES.zip
+  Callahan:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on http://www.callahancad.org/ (page http://www.callahancad.org/, link
+      text '2025 Tax Roll', score 16); the importer sniffs the format and refuses what it cannot read
+    url: https://callahancad.org/wp-content/uploads/2026/06/2025-CALLAHAN-TAXROLL_TAXROLL_A03_1475.zip
   Camp:
     district: auto
     url: https://campcad.org/wp-content/uploads/2026/07/2026-CAMP-CAD-AS-OF-CERTIFICATION.zip
+  Carson:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on https://www.carsoncad.org/ (page https://www.carsoncad.org/home/DataRecords,
+      link text '2026 Certified Real and Personal Appraisal Roll (Excel)', score 23); the importer sniffs the format and refuses
+      what it cannot read
+    url: https://www.carsoncad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1784551356_2026+Carson+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260716_140433.csv
+  Chambers:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on http://www.chamberscad.org/ (page http://www.chamberscad.org/home/DataRecords,
+      link text '2026 Certified Appraisal Roll - Excel', score 23); the importer sniffs the format and refuses what it cannot
+      read
+    url: http://www.chamberscad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1784564471_2026+Chambers+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260716_162804.csv
+  Childress:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on http://www.childresscad.org (page http://www.childresscad.org/home/DataRecords,
+      link text '2026 Certified Real and Personal Appraisal Roll (Excel)', score 23); the importer sniffs the format and refuses
+      what it cannot read
+    url: http://www.childresscad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1784722621_2026+Childress+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260721_154358.csv
+  Clay:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on http://www.claycad.org/ (page http://www.claycad.org/home/DataRecords,
+      link text '2026 Certified Real and Personal Appraisal Roll (Excel)', score 23); the importer sniffs the format and refuses
+      what it cannot read
+    url: http://www.claycad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1784655554_2026+Clay+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260720_083242.csv
+  Coke:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on https://cokecad.org/ (page https://cokecad.org/home/DataRecords, link
+      text '2026 Certified Real and Personal Appraisal Roll (Excel)', score 23); the importer sniffs the format and refuses
+      what it cannot read
+    url: https://cokecad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1787148046_2026+Coke+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260708_153136.csv
   Collin:
     district: auto
+    note: the parcel layer with the certified appraisal columns (open-data portal); the Access database beside it holds the
+      same
     url: https://link.collincad.org/public/folder/blc8m6dbs0glddi_ixn5-a/CurrentGIS/parcels_with_appraisal_data_R5.zip
-    note: the parcel layer with the certified appraisal columns (open-data portal); the Access database beside it holds the same
+  Collingsworth:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on http://www.collingsworthcad.org (page http://www.collingsworthcad.org/home/DataRecords,
+      link text '2026 Certified Real and Personal Appraisal Roll (Excel)', score 23); the importer sniffs the format and refuses
+      what it cannot read
+    url: http://www.collingsworthcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1784576976_2026+Collingsworth+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260720_111549.csv
   Comanche:
     district: auto
     url: https://comanchecad.org/wp-content/uploads/2026/07/REAL-CERT-ROLL.zip
+  Coryell:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on http://www.coryellcad.org/ (page https://coryellcad.org/data-portal/,
+      link text '2026 Certified Appraisal Roll in Excel Format', score 15); the importer sniffs the format and refuses what
+      it cannot read
+    url: https://coryellcad.org/wp-content/uploads/2026/07/2026-Certified-Roll-Report-conv-1-1.xls
+  Cottle:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on http://www.cottlecad.org/ (page http://www.cottlecad.org/home/DataRecords,
+      link text '2026 Certified Real and Personal Appraisal Roll (Excel)', score 23); the importer sniffs the format and refuses
+      what it cannot read
+    url: http://www.cottlecad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1784577276_2026+Cottle+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260720_104108.csv
+  Crane:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on http://www.cranecad.org (page http://www.cranecad.org/home/DataRecords,
+      link text '2026 Certified Real and Personal Appraisal Roll (Excel)', score 23); the importer sniffs the format and refuses
+      what it cannot read
+    url: http://www.cranecad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1784721768_2026+Crane+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260716_204247.csv
+  Crosby:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on http://www.crosbycentral.org (page http://www.crosbycentral.org/home/DataRecords,
+      link text '2026 Certified Real and Personal Appraisal Roll (Excel)', score 23); the importer sniffs the format and refuses
+      what it cannot read
+    url: http://www.crosbycentral.org/Forms/ExcelDownload?subPath=Data Records&fileName=1784555049_2026+Crosby+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260714_091028.csv
+  Culberson:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on http://www.culbersoncad.org (page http://www.culbersoncad.org/home/DataRecords,
+      link text '2026 Certified Real and Personal Appraisal Roll (Excel)', score 23); the importer sniffs the format and refuses
+      what it cannot read
+    url: http://www.culbersoncad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1784130610_2026+Culberson+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260710_092122.csv
   Dallas:
     district: dcad
-    url: https://www.dallascad.org/DataProducts.aspx
     note: DCAD<year>_CURRENT.ZIP; --fetch takes it
+    url: https://www.dallascad.org/DataProducts.aspx
+  Dawson:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on http://www.dawsoncad.org/ (page http://www.dawsoncad.org/home/DataRecords,
+      link text '2026 Certified Real and Personal Appraisal Roll (Excel)', score 23); the importer sniffs the format and refuses
+      what it cannot read
+    url: http://www.dawsoncad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1784897165_2026+Dawson+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260723_090147.csv
+  DeWitt:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on http://www.dewittcad.org/ (page http://www.dewittcad.org/home/DataRecords,
+      link text '2026 Certified Real and Personal Appraisal Roll (Excel)', score 23); the importer sniffs the format and refuses
+      what it cannot read
+    url: http://www.dewittcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1784752674_2026+DeWitt+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260721_083109.csv
   Delta:
     district: auto
     url: https://delta-cad.org/wp-content/uploads/2025/12/1733946367_2024-10-02_000533_APPRAISAL_ABSTRACT_SUBDV-2024-Certified-Tax-Roll.zip
   Dimmit:
     district: auto
     url: https://dimmit-cad.org/wp-content/uploads/2026/08/2026-REAL-MH-CERTIFIED-ROLL.zip
+  Donley:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on http://www.donleycad.org/ (page http://www.donleycad.org/home/DataRecords,
+      link text '2026 Certified Real and Personal Appraisal Roll (Excel)', score 23); the importer sniffs the format and refuses
+      what it cannot read
+    url: http://www.donleycad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1783523849_2026+Donley+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260706_141025.csv
+  Eastland:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on http://www.eastlandcad.org (page http://www.eastlandcad.org/home/DataRecords,
+      link text '2026 Certified Real and Personal Appraisal Roll - Excel', score 23); the importer sniffs the format and refuses
+      what it cannot read
+    url: http://www.eastlandcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1784311442_2026+Eastland+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260716_093414.csv
   Ector:
     district: auto
     url: https://www.ectorcad.org/downloads/car/2026_CERTIFIED_RE_APPRAISAL_ROLL-7222026.ZIP
+  Fisher:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on https://fishercad.org/ (page https://fishercad.org/home/DataRecords,
+      link text '2026 Certified Real and Personal Appraisal Roll (Excel)', score 23); the importer sniffs the format and refuses
+      what it cannot read
+    url: https://fishercad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1784054080_2026+Fisher+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260713_140708.csv
+  Foard:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on http://www.foardcad.org/ (page http://www.foardcad.org/home/DataRecords,
+      link text '2026 Certified Real and Personal Appraisal Roll (Excel)', score 23); the importer sniffs the format and refuses
+      what it cannot read
+    url: http://www.foardcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1784636111_2026+Foard+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260720_142126.csv
   Fort Bend:
     district: auto
     url: https://www.fbcad.org/wp-content/uploads/2026/07/PropertyData-Post2026Cert-Redacted.zip
+  Franklin:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on http://www.franklin-cad.org (page http://www.franklin-cad.org/home/DataRecords,
+      link text '2026 Certified Real and Personal Appraisal Roll (Excel)', score 23); the importer sniffs the format and refuses
+      what it cannot read
+    url: http://www.franklin-cad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1784216595_2026+Franklin+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260714_192155.csv
+  Freestone:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on http://www.freestonecad.org/ (page http://www.freestonecad.org/home/DataRecords,
+      link text '2026 Certified Real and Personal Appraisal Roll (Excel)', score 23); the importer sniffs the format and refuses
+      what it cannot read
+    url: http://www.freestonecad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1784568581_2026+Freestone+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260717_161508.csv
   Gaines:
     district: auto
     url: https://gainescad.org/wp-content/uploads/2026/07/2026-Certified-Appraisal-Roll-Real-Property-Data.zip
@@ -68,6 +222,29 @@ counties:
   Gillespie:
     district: auto
     url: https://gillespiecad.org/wp-content/uploads/2026/08/2026-Gillespie-Certified-Roll-Export.zip
+  Glasscock:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on https://glasscockcad.org/ (page https://glasscockcad.org/home/DataRecords,
+      link text '2026 Certified Real and Personal Appraisal Roll (Excel)', score 23); the importer sniffs the format and refuses
+      what it cannot read
+    url: https://glasscockcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1785175176_2026+Glasscock+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260715_085332.csv
+  Goliad:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on http://goliadcad.org/ (page http://goliadcad.org/home/DataRecords,
+      link text '2026 Certified Real and Personal Appraisal Roll (Excel)', score 23); the importer sniffs the format and refuses
+      what it cannot read
+    url: http://goliadcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1786389851_2026+GOLIAD+COUNTY++APPRAISAL++DIST+Real+Estate+Appraisal+Roll+-+Alpha+-+20260810_141551ReList_Landscape_2026.08.10.14.20.csv
+  Gonzales:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on http://www.gonzalescad.org/ (page http://www.gonzalescad.org/home/DataRecords,
+      link text '2026 Certified Real and Personal Appraisal Roll (Excel)', score 23); the importer sniffs the format and refuses
+      what it cannot read
+    url: http://www.gonzalescad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1784635233_2026+Gonzales+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260720_172215.csv
+  Gray:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on http://www.graycad.org/ (page https://graycad.org/general-info/, link
+      text '2026 Certified Roll', score 19); the importer sniffs the format and refuses what it cannot read
+    url: https://graycad.org/wp-content/uploads/2026/07/2026-Gray-CAD-Certified-Appraisal-Roll-Real-Personal-Excel-20260710_150316-1.csv
   Grayson:
     district: auto
     url: https://maps.graysonappraisal.org/ORR_Export/GCAD_Export.zip
@@ -81,64 +258,271 @@ counties:
   Guadalupe:
     district: auto
     url: https://guadalupead.org/wp-content/uploads/2026/07/2026-GCO-Certified-Appraisal-Roll-Supp-0.zip
+  Hall:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on http://www.hallcad.org (page http://www.hallcad.org/home/DataRecords,
+      link text '2026 Certified Real and Personal Appraisal Roll (Excel)', score 23); the importer sniffs the format and refuses
+      what it cannot read
+    url: http://www.hallcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1784569433_2026+Hall+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260720_091436.csv
+  Hansford:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on http://www.hansfordcad.org/ (page http://www.hansfordcad.org/home/DataRecords,
+      link text '2026 Certified Real and Personal Appraisal Roll (Excel)', score 23); the importer sniffs the format and refuses
+      what it cannot read
+    url: http://www.hansfordcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1784131794_2026+Hansford+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260713_090647.csv
+  Hardeman:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on https://hardemancad.org/ (page https://hardemancad.org/home/DataRecords,
+      link text '2026 Certified Real and Personal Appraisal Roll (Excel)', score 23); the importer sniffs the format and refuses
+      what it cannot read
+    url: https://hardemancad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1784815394_2026+Hardeman+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260722_152511.csv
   Hardin:
     district: auto
     url: https://hardin-cad.org/wp-content/uploads/2026/08/2026-Certified-Roll.zip
   Harris:
     district: hcad
-    url: https://download.hcad.org/data/CAMA/{year}/
     note: Real_acct_owner.zip and Real_jur_exempt.zip; --fetch takes them
+    url: https://download.hcad.org/data/CAMA/{year}/
+  Hemphill:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on https://www.hemphillcad.org (page https://www.hemphillcad.org/home/DataRecords,
+      link text '2026 Certified Real and Personal Appraisal Roll (Excel)', score 23); the importer sniffs the format and refuses
+      what it cannot read
+    url: https://www.hemphillcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1784215565_2026+Hemphill+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260714_121743.csv
   Hill:
     district: auto
     url: https://hillcad.org/wp-content/uploads/2026/08/2026-Hill-CAD-Data-as-of-082726.zip
   Hood:
     district: auto
     url: https://hoodcad.net/wp-content/uploads/2026/08/2026-CERTIFIED-WEB-FILE-TAXPAYER-COPY.zip
+  Houston:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on http://www.houstoncad.org/ (page http://www.houstoncad.org/home/DataRecords,
+      link text '2026 Certified Real and Personal Appraisal Roll (Excel)', score 23); the importer sniffs the format and refuses
+      what it cannot read
+    url: http://www.houstoncad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1784655257_2026+Houston+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260716_160514.csv
   Howard:
     district: auto
     url: https://howardcad.org/wp-content/uploads/2026/07/2026-REAL-MH-CERTIFIED-ROLL-1.zip
   Hudspeth:
     district: auto
     url: https://hudspethcad.org/wp-content/uploads/2023/08/2020-HUDSPETH-APPRAISAL-ROLL-EXPORT.zip
+  Hutchinson:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on http://www.hutchinsoncad.org (page http://www.hutchinsoncad.org/home/DataRecords,
+      link text '2026 Certified Appraisal Roll Real & Personal (Excel)', score 23); the importer sniffs the format and refuses
+      what it cannot read
+    url: http://www.hutchinsoncad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1784551011_2026+Hutchinson+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260717_114446.csv
+  Jack:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on http://www.jackcad.org/ (page http://www.jackcad.org/home/DataRecords,
+      link text '2026 Certified Real and Personal Appraisal Roll (Excel)', score 23); the importer sniffs the format and refuses
+      what it cannot read
+    url: http://www.jackcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1784131328_2026+Jack+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260710_160650.csv
+  Jeff Davis:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on https://jeffdaviscad.org/ (page https://jeffdaviscad.org/home/DataRecords,
+      link text '2026 Certified Real and Personal Appraisal Roll (Excel)', score 23); the importer sniffs the format and refuses
+      what it cannot read
+    url: https://jeffdaviscad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1784563338_2026+Jeff+Davis+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260717_131307.csv
   Jefferson:
     district: auto
     url: https://jcad.org/wp-content/uploads/2026/07/CERTIFIED-2026_0_PUBLIC.zip
+  Jim Hogg:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on https://jimhogg-cad.org/ (page https://jimhogg-cad.org/home/DataRecords,
+      link text '2026 Certified Real and Personal Appraisal Roll (Excel)', score 23); the importer sniffs the format and refuses
+      what it cannot read
+    url: https://jimhogg-cad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1784549887_2026+Jim+Hogg+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260713_083759.csv
   Johnson:
     district: auto
     url: https://johnsoncad.com/wp-content/uploads/2026/08/BATCH_896.all_.zip
+  Jones:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on http://www.jonescad.org/ (page http://www.jonescad.org/home/DataRecords,
+      link text '2026 Certified Real and Personal Appraisal Roll (Excel)', score 23); the importer sniffs the format and refuses
+      what it cannot read
+    url: http://www.jonescad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1785519213_2026+Jones+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260725_091842.csv
+  Karnes:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on http://www.karnescad.org (page http://www.karnescad.org/home/DataRecords,
+      link text '2026 Certified Real and Personal Appraisal Roll (Excel)', score 23); the importer sniffs the format and refuses
+      what it cannot read
+    url: http://www.karnescad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1785174447_2026+Karnes+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260722_183425.csv
   Kaufman:
     district: auto
     url: https://kaufman-cad.org/wp-content/uploads/2026/07/2026-Certified-Export-Files.zip
   Kenedy:
     district: auto
     url: https://kenedycad.org/wp-content/uploads/2026/07/Certified-Appraisal-Roll-Export-all-Properties.zip
+  Kent:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on http://www.kentcad.org/ (page http://www.kentcad.org/home/DataRecords,
+      link text '2026 Certified Real and Personal Appraisal Roll (Excel)', score 23); the importer sniffs the format and refuses
+      what it cannot read
+    url: http://www.kentcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1784219011_2026+Kent+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260716_080417.csv
   Kimble:
     district: auto
     url: https://kimblecad.org/wp-content/uploads/2025/09/2025-CERTIFIED-APPRAISAL-ROLL.zip
+  King:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on https://www.kingcad.org/ (page https://www.kingcad.org/home/DataRecords,
+      link text '2026 Certified Real and Personal Appraisal Roll (Excel)', score 23); the importer sniffs the format and refuses
+      what it cannot read
+    url: https://www.kingcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1784307307_2026+King+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260713_084848.csv
+  Lampasas:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on http://www.lampasascad.com/ (page https://lampasascad.com/open-records-downloads/,
+      link text '2022 LAMPASAS CAD CERTIFIED REAL & PERSONAL APPRAISAL ROLL (EXCEL)', score 16); the importer sniffs the format
+      and refuses what it cannot read
+    url: https://lampasascad.com/wp-content/uploads/2023/02/2022-LAMPASAS-CAD-Certified-Appraisal-Roll-Real-Personal-Excel-20220720_163709.csv
   Lavaca:
     district: auto
     url: https://lavacacad.com/wp-content/uploads/2026/07/2026-certified-roll-1-1.zip
+  Leon:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on https://leoncad.org/ (page https://leoncad.org/home/DataRecords, link
+      text '2026 Certified Real and Personal Appraisal Roll (Excel)', score 23); the importer sniffs the format and refuses
+      what it cannot read
+    url: https://leoncad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1784556352_2026+Leon+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260717_170639.csv
+  Liberty:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on https://libertycad.com/ (page https://libertycad.com/, link text '',
+      score 19); the importer sniffs the format and refuses what it cannot read
+    url: https://libertycad.com/wp-content/uploads/2026/07/2026-CERTIFIED-APPRAISAL-ROLL-ALL-ENTITIES.zip
+  Loving:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on https://lovingcad.org/ (page https://lovingcad.org/home/DataRecords,
+      link text '2026 Certified Real and Personal Appraisal Roll (Excel)', score 23); the importer sniffs the format and refuses
+      what it cannot read
+    url: https://lovingcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1784635463_2026+Loving+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260720_112104.csv
+  Lynn:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on http://www.lynncad.org/ (page http://www.lynncad.org/home/DataRecords,
+      link text '2026 Certified Real and Personal Appraisal Roll (Excel)', score 23); the importer sniffs the format and refuses
+      what it cannot read
+    url: http://www.lynncad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1784655786_2026+Lynn+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260720_130508.csv
+  Marion:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on http://www.marioncad.org/ (page http://www.marioncad.org/home/DataRecords,
+      link text '2026 Certified Real and Personal Appraisal Roll (Excel)', score 23); the importer sniffs the format and refuses
+      what it cannot read
+    url: http://www.marioncad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1784216220_2026+Marion+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260709_151634.csv
+  Martin:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on http://www.martincad.org/ (page http://www.martincad.org/home/DataRecords,
+      link text '2026 Certified Real and Personal Appraisal Roll (Excel)', score 23); the importer sniffs the format and refuses
+      what it cannot read
+    url: http://www.martincad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1785173811_2026+Martin+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260723_143126.csv
+  McCulloch:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on http://www.mccullochcad.org (page http://www.mccullochcad.org/home/DataRecords,
+      link text '2026 Certified Real and Personal Appraisal Roll (Excel)', score 23); the importer sniffs the format and refuses
+      what it cannot read
+    url: http://www.mccullochcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1784635827_2026+McCulloch+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260720_120504.csv
+  Menard:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on http://www.menardcad.org (page http://www.menardcad.org/home/DataRecords,
+      link text '2026 Certified Real and Personal Appraisal Roll (Excel)', score 23); the importer sniffs the format and refuses
+      what it cannot read
+    url: http://www.menardcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1784044369_2026+Menard+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260713_135313.csv
   Midland:
     district: auto
     url: https://midcad.org/wp-content/uploads/2026/08/2026-MIDLAND-CERTIFIED-WEB-3.zip
   Milam:
     district: auto
     url: https://milamad.org/wp-content/uploads/2026/07/2026-Certified-Appraisal-Roll-All-Property-Types.zip
+  Mitchell:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on http://www.mitchellcad.org/ (page http://www.mitchellcad.org/, link
+      text '2024 Certified Roll All properties', score 20); the importer sniffs the format and refuses what it cannot read
+    url: https://mitchellcad.org/wp-content/uploads/2024/08/2024-Certified-Roll-all-types-Properties.zip
+  Morris:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on http://www.morriscad.com/ (page http://www.morriscad.com/home/DataRecords,
+      link text '2026 Certified Real and Personal Appraisal Roll (Excel)', score 23); the importer sniffs the format and refuses
+      what it cannot read
+    url: http://www.morriscad.com/Forms/ExcelDownload?subPath=Data Records&fileName=1783524465_2026+Morris+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260707_163309.csv
+  Navarro:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on https://navarrocad.com/ (page https://navarrocad.com/home/DataRecords,
+      link text '2026 Certified Real and Personal Appraisal Roll (Excel)', score 23); the importer sniffs the format and refuses
+      what it cannot read
+    url: https://navarrocad.com/Forms/ExcelDownload?subPath=Data Records&fileName=1784751390_2026+Navarro+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260721_130536.csv
   Newton:
     district: auto
     url: https://newtoncad.org/wp-content/uploads/2026/09/2026-APP-ROLL-NEWTON-CAD.zip
+  Nolan:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on http://www.nolan-cad.org/ (page http://www.nolan-cad.org/home/DataRecords,
+      link text '2026 Certified Real and Personal Appraisal Roll (Excel)', score 23); the importer sniffs the format and refuses
+      what it cannot read
+    url: http://www.nolan-cad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1784127617_2026+Nolan+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260713_131447.csv
   Nueces:
     district: auto
     url: https://nuecescad.net/wp-content/uploads/2026/08/Certified-Public-Export-2026.zip
+  Ochiltree:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on http://www.ochiltreecad.org (page http://www.ochiltreecad.org/home/DataRecords,
+      link text '2026 Certified Real and Personal Appraisal Roll (Excel)', score 23); the importer sniffs the format and refuses
+      what it cannot read
+    url: http://www.ochiltreecad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1784309299_2026+Ochiltree+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260716_140153.csv
   Orange:
     district: auto
     url: https://orangecad.net/wp-content/uploads/2026/07/2026-Certified-Appraisal-Roll-Export-Files.zip
+  Panola:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on http://www.panolacad.org/ (page http://www.panolacad.org/home/DataRecords,
+      link text '2026 Certified Real and Personal Appraisal Roll (Excel)', score 23); the importer sniffs the format and refuses
+      what it cannot read
+    url: http://www.panolacad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1784656052_2026+Panola+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260720_111320.csv
+  Pecos:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on http://www.pecoscad.org/ (page http://www.pecoscad.org/home/DataRecords,
+      link text '2026 Certified Real and Personal Appraisal Roll (Excel)', score 23); the importer sniffs the format and refuses
+      what it cannot read
+    url: http://www.pecoscad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1784751972_2026+Pecos+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260715_120127.csv
+  Reagan:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on http://www.reagancad.org (page http://www.reagancad.org/home/DataRecords,
+      link text '2026 Certified Real and Personal Appraisal Roll (Excel)', score 23); the importer sniffs the format and refuses
+      what it cannot read
+    url: http://www.reagancad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1784550295_2026+Reagan+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260717_091505.csv
+  Refugio:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on http://www.refugiocad.org/ (page http://www.refugiocad.org/home/DataRecords,
+      link text '2026 Certified Real and Personal Appraisal Roll (Excel)', score 23); the importer sniffs the format and refuses
+      what it cannot read
+    url: http://www.refugiocad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1784913240_2026+Refugio+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260723_091108.csv
+  Robertson:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on https://robertsoncad.com/ (page https://robertsoncad.com/reports-plans/,
+      link text '2023 Certified Appraisal Roll', score 19); the importer sniffs the format and refuses what it cannot read
+    url: https://robertsoncad.com/wp-content/uploads/2023/08/Robertson-CAD-Certified-Appraisal-Roll.zip
+  Rusk:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on http://www.ruskcad.org/ (page http://www.ruskcad.org/home/DataRecords,
+      link text '2026 Certified Real and Personal Appraisal Roll - (Excel)', score 23); the importer sniffs the format and
+      refuses what it cannot read
+    url: http://www.ruskcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1784312975_2026+Rusk+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260715_200000.csv
+  San Augustine:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on https://sanaugustinecad.org/ (page https://sanaugustinecad.org/home/DataRecords,
+      link text '2026 Certified Real and Personal Appraisal Roll (Excel)', score 23); the importer sniffs the format and refuses
+      what it cannot read
+    url: https://sanaugustinecad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1784312481_2026+San+Augustine+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260715_160209.csv
   San Jacinto:
     district: auto
     url: https://sjcad.org/wp-content/uploads/2026/07/County.zip
   San Patricio:
     district: auto
     url: https://sanpatcad.org/wp-content/uploads/2026/08/ALL-ENTITIES.zip
+  San Saba:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on http://www.sansabacad.org (page http://www.sansabacad.org/home/DataRecords,
+      link text '2026 Certified Real and Personal Appraisal Roll (Excel)', score 23); the importer sniffs the format and refuses
+      what it cannot read
+    url: http://www.sansabacad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1784041957_2026+San+Saba+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260713_125650.csv
   Scurry:
     district: auto
     url: https://scurrytex.com/wp-content/uploads/2026/08/2026-08-12-CERTIFIED-COMPLETE-ROLL.zip
@@ -148,16 +532,40 @@ counties:
   Shelby:
     district: auto
     url: https://www.shelbycad.com/_files/archives/071ca3_fd398e437ecf447db391718121a6a721.zip?dn=2026-08-20_001098_2026%20CERTIFIED%20SUPP%201.zip
+  Sherman:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on http://www.shermancad.org/ (page http://www.shermancad.org/home/DataRecords,
+      link text '2026 Certified Real and Personal Appraisal Roll (Excel)', score 23); the importer sniffs the format and refuses
+      what it cannot read
+    url: http://www.shermancad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1784635016_2026+Sherman+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260717_194230.csv
   Smith:
     district: auto
     url: https://www.smithcad.org/data/2026/2026_Real_Property_Certifled_AppraisalRoll_cd.zip
+  Sterling:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on http://www.sterlingcad.org (page http://www.sterlingcad.org/home/DataRecords,
+      link text '2026 Certified Real and Personal Appraisal Roll (Excel)', score 23); the importer sniffs the format and refuses
+      what it cannot read
+    url: http://www.sterlingcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1784127257_2026+Sterling+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260714_081707.csv
+  Stonewall:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on https://www.stonewallcad.org/ (page https://www.stonewallcad.org/home/DataRecords,
+      link text '2026 Certified Real and Personal Appraisal Roll (Excel)', score 23); the importer sniffs the format and refuses
+      what it cannot read
+    url: https://www.stonewallcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1783707539_2026+Stonewall+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260708_130550.csv
   Tarrant:
     district: tad
-    url: https://www.tad.org/content/data-download/PropertyData_2025(Certified).ZIP
     exemptions_url: https://www.tad.org/content/data-download/PropertyData_Exemptions_2025(Certified).ZIP
+    url: https://www.tad.org/content/data-download/PropertyData_2025(Certified).ZIP
   Taylor:
     district: auto
     url: https://taylor-cad.org/wp-content/uploads/2026/08/TaylorCAD_2026_Certified_Adjusted_Appraisal_Roll_17Aug26.zip
+  Throckmorton:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on http://www.throckmortoncad.org (page http://www.throckmortoncad.org/home/DataRecords,
+      link text '2026 Certified Real and Personal Appraisal Roll (Excel)', score 23); the importer sniffs the format and refuses
+      what it cannot read
+    url: http://www.throckmortoncad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1784815998_2026+Throckmorton+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260722_125740.csv
   Titus:
     district: auto
     url: https://titus-cad.org/wp-content/uploads/2025/11/2025-CERTIFIED-ROLL.zip
@@ -167,22 +575,57 @@ counties:
   Trinity:
     district: auto
     url: https://trinitycad.net/wp-content/uploads/2026/07/2026-CERTIFIED-APPRAISAL-ROLL.zip
+  Upton:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on http://www.uptoncad.org/ (page http://www.uptoncad.org/home/DataRecords,
+      link text '2026 Certified Real and Personal Appraisal Roll (Excel)', score 23); the importer sniffs the format and refuses
+      what it cannot read
+    url: http://www.uptoncad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1784128040_2026+Upton+CAD+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260713_165738.csv
   Victoria:
     district: auto
     url: https://victoriacad.org/wp-content/uploads/2024/07/2024-CERTIFIED-ROLL.zip
+  Walker:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on http://www.walkercad.org (page https://walkercad.org/tnt-data/, link
+      text 'https://walkercad.org/wp-content/uploads/2026/08/Tax-Rate-Calculation-Hyperlink-Data.zip', score 14); the importer
+      sniffs the format and refuses what it cannot read
+    url: https://walkercad.org/wp-content/uploads/2026/08/Tax-Rate-Calculation-Hyperlink-Data.zip
+  Ward:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on http://www.wardcad.org (page http://www.wardcad.org/home/DataRecords,
+      link text '2026 Certified Real and Personal Appraisal Roll (Excel)', score 23); the importer sniffs the format and refuses
+      what it cannot read
+    url: http://www.wardcad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1784550584_2026+Ward+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260717_093123.csv
   Washington:
     district: auto
     url: https://washingtoncad.org/wp-content/uploads/2026/07/2026-Certified-Appraisal-Roll.zip
+  Wheeler:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on http://www.wheelercad.org/ (page http://www.wheelercad.org/home/DataRecords,
+      link text '2026 Certified Real and Personal Appraisal Roll (Excel)', score 23); the importer sniffs the format and refuses
+      what it cannot read
+    url: http://www.wheelercad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1784310191_2026+Wheeler+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260716_125833.csv
   Wichita:
     district: auto
     url: https://wadtx.com/wp-content/uploads/2026/07/2026-CERTIFIED-REAL-ROLL.zip
   Williamson:
     district: wcad
-    url: https://data.wcad.org/
     note: Property, Land and Exemptions exports; --fetch takes them
+    url: https://data.wcad.org/
   Wilson:
     district: auto
     url: https://wilson-cad.org/wp-content/uploads/2024/09/2024-WCAD-APPR-ROLL.zip
+  Winkler:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on http://www.winklercad.org (page http://www.winklercad.org/home/DataRecords,
+      link text '2026 Certified Real and Personal Appraisal Roll (Excel)', score 23); the importer sniffs the format and refuses
+      what it cannot read
+    url: http://www.winklercad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1784912778_2026+Winkler+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260723_151151.csv
+  Wood:
+    district: auto
+    note: discovered 2026-09-15 by taxroll_discover on http://www.woodcad.net/ (page https://www.woodcad.net/2026-records/,
+      link text '2026 Certified Roll all Entities', score 18); the importer sniffs the format and refuses what it cannot read
+    url: https://www.woodcad.net/wp-content/uploads/2026/07/2026-CERTIFIED-ROLL-ALL-ENTITIES.zip
   Yoakum:
     district: auto
     url: https://yoakumcad.org/wp-content/uploads/2024/08/CERTIFIED-ROLL-2024.zip

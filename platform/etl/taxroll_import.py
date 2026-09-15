@@ -1170,10 +1170,113 @@ def read_pacs_csv(path: str, keys: set | None = None) -> tuple[dict, dict]:
     return out, meta
 
 
+# ---------------------------------------------------------------- the certified appraisal roll as a CSV (the "Real-Personal - Excel" export)
+# Sixty-odd districts on one vendor's site platform (Archer, Freestone,
+# Navarro, Leon, Morris … the /Forms/ExcelDownload?subPath=Data Records sites)
+# and a run of BIS-built sites (Borden, Gray, Liberty, Aransas, Wood) post the
+# same 108-column file: one row per account and ownership sequence, the geo id
+# in Account, the district's own id in Parcel_ID, the state class in
+# Primary_Category_Code, Market_Value and Net_Taxable_Value, the productivity
+# values in Land_1d1 / Land_1d / Land_Timber with Land_Productivity_Market
+# beside them, and the exemptions as AMOUNTS by kind rather than codes.
+CERT_CSV_REQUIRED = ("Parcel_ID", "Account", "Primary_Category_Code", "Market_Value", "Net_Taxable_Value", "Land_1d1")
+CERT_CSV_AMOUNTS = (("State_Homestead", "HS"), ("Road_Homestead", "HS"), ("State_Mandated_Over65", "OV65"), ("Optional65", "OV65"),
+                    ("State_Mandated_Disabled", "DP"), ("Local_Disabled", "DP"), ("Disabled_Veteran", "DV"))
+CERT_CSV_FLAGS = (("Is_Exempt", "TOT"), ("Has_Abatement", "ABT"), ("Has_Miscellaneous_Exemption", "OTH"))
+
+
+def _cert_csv_rows(path: str):
+    """DictReader over a bare CSV or the one CSV inside a zip."""
+    if zipfile.is_zipfile(path):
+        with zipfile.ZipFile(path) as z:
+            name = next((n for n in z.namelist() if n.lower().endswith(".csv")), None)
+            if not name:
+                raise SystemExit(f"{os.path.basename(path)}: no CSV inside")
+            with io.TextIOWrapper(z.open(name), encoding="utf-8-sig", errors="replace", newline="") as fh:
+                yield from csv.DictReader(fh)
+        return
+    with open(path, encoding="utf-8-sig", errors="replace", newline="") as fh:
+        yield from csv.DictReader(fh)
+
+
+def is_cert_csv_header(line: str) -> bool:
+    cols = [c.strip().strip('"') for c in line.split(",")]
+    return all(c in cols for c in CERT_CSV_REQUIRED)
+
+
+def read_cert_csv(path: str, keys: set | None = None) -> tuple[dict, dict]:
+    """The certified appraisal roll CSV: exemptions from the amount columns
+    (an amount above zero is the exemption applied; Is_Exempt is a total
+    exemption), open-space from the D1 class and the productivity values,
+    the land value as homestead land + non-homestead land + productivity
+    market. Personal, utility and mineral classes are not parcels and are
+    skipped. Name, address and agent columns are never read."""
+    rows = []
+    for r in _cert_csv_rows(path):
+        rows.append(r)
+    if not rows or not all(c in rows[0] for c in CERT_CSV_REQUIRED):
+        raise SystemExit(f"{os.path.basename(path)}: not the certified appraisal roll CSV (needs {', '.join(CERT_CSV_REQUIRED)})")
+    keycol, form = "geo", "raw"
+    if keys:
+        col, form, hits = choose_key([{"geo": r["Account"].strip(), "pid": r["Parcel_ID"].strip()} for r in rows], keys)
+        if enough(hits, len(rows)):
+            keycol = col
+    keyfn = KEY_FORMS[form]
+    roll = Roll()
+    for r in rows:
+        cls = (r.get("Primary_Category_Code") or "").strip().upper()
+        if cls[:1] in ("L", "J", "G", "M") and not cls.startswith("M1"):
+            roll.skip("personal, utility or mineral class, not a parcel"); continue
+        raw = (r["Account"] if keycol == "geo" else r["Parcel_ID"]).strip()
+        if not raw:
+            roll.skip("no id in the export's key column"); continue
+        key = keyfn(raw)
+        codes = [code for col, code in CERT_CSV_AMOUNTS if _f(r.get(col)) > 0]
+        codes += [code for col, code in CERT_CSV_FLAGS if (r.get(col) or "").strip().lower() == "true"]
+        if (r.get("Homestead_Code") or "").strip().upper().startswith("H"):
+            codes.append("HS")
+        agu = _f(r.get("Land_1d1")) + _f(r.get("Land_1d")) + _f(r.get("Land_Timber"))
+        agm = _f(r.get("Land_Productivity_Market"))
+        land = _f(r.get("Land_Hs")) + _f(r.get("Land_Nhs")) + agm
+        ag = cls.startswith("D1") or agu > 0
+        roll.add(key, _rec(cls, _f(r.get("Market_Value")), land, _f(r.get("Net_Taxable_Value")), agu, sorted(set(codes)),
+                           ag_flag=ag, agm=agm if ag and agm > 0 else None), r["Parcel_ID"].strip())
+    out, led = roll.finish()
+    base = os.path.basename(path)
+    m = re.search(r"(20[12]\d)(\d{2})(\d{2})_\d{6}", base)
+    asof = f"{m.group(1)}-{m.group(2)}-{m.group(3)}" if m else date.fromtimestamp(os.path.getmtime(path)).isoformat()
+    yr = (rows[0].get("Year") or "").strip()
+    my = re.search(r"\b(20[12]\d)\b", base)
+    meta = {"district": "the district's certified appraisal roll (Real-Personal CSV, 108 columns)", "source": base,
+            "roll_year": yr if re.fullmatch(r"20[12]\d", yr) else (my.group(1) if my else None), "as_of": asof,
+            "accounts": len(out), "ledger": led, "key_column": f"{'Account' if keycol == 'geo' else 'Parcel_ID'} ({form})",
+            "exemptions_table": True, "exemptions_because": "derived from the roll's exemption amount columns and its Is_Exempt flag, not from codes"}
+    return out, meta
+
+
+def sniff_text(path: str) -> str:
+    """Which flavour a bare text export is, from its first lines."""
+    with open(path, encoding="utf-8-sig", errors="replace") as fh:
+        first = fh.readline()
+        second = fh.readline()
+    if is_cert_csv_header(first):
+        return "cert_csv"
+    if first.count(",") >= CSV262 - 2 and (second.count(",") >= CSV262 - 2 or not second):
+        return "pacs_csv"
+    if first.startswith("PID:") or second.startswith("PID:"):
+        return "pacs_report"
+    return "unknown"
+
+
 def sniff(zip_path: str) -> str:
-    """Which PACS flavour a zip holds."""
+    """Which PACS flavour a zip holds (or a bare CSV or text export is)."""
+    if not zipfile.is_zipfile(zip_path):
+        return sniff_text(zip_path) if os.path.isfile(zip_path) else "unknown"
     with zipfile.ZipFile(zip_path) as z:
         names = [n.lower() for n in z.namelist()]
+        for n in z.namelist():
+            if n.lower().endswith(".csv") and z.getinfo(n).file_size > 200 and is_cert_csv_header(_head(z, n).split("\n")[0]):
+                return "cert_csv"
     if any(n.endswith("externalnal.tab") for n in names):
         return "pacs"
     if any(re.search(r"appraisal_info\.txt$|(^|/)prop\.txt$", n) for n in names):
@@ -1202,8 +1305,8 @@ def sniff(zip_path: str) -> str:
 
 READERS = {"hcad": read_hcad, "dcad": read_dcad, "wcad": read_wcad, "pacs": read_pacs, "pacs_fixed": read_pacs_fixed, "tad": read_tad,
            "webprop": read_webprop, "pde": read_pde, "dbf": read_dbf, "xlsx": read_xlsx, "orion": read_orion,
-           "pacs_report": read_pacs_report, "pacs_csv": read_pacs_csv}
-KEYED = ("pacs", "pacs_fixed", "webprop", "pde", "dbf", "xlsx", "orion", "pacs_report", "pacs_csv")   # readers that take the county's keys
+           "pacs_report": read_pacs_report, "pacs_csv": read_pacs_csv, "cert_csv": read_cert_csv}
+KEYED = ("pacs", "pacs_fixed", "webprop", "pde", "dbf", "xlsx", "orion", "pacs_report", "pacs_csv", "cert_csv")   # readers that take the county's keys
 
 
 class Unreachable(SystemExit):

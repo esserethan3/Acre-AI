@@ -8197,6 +8197,46 @@ if _cr.table():
     check(_c8.startswith("CCN release: no bounded water or sewer certificate covers the centroid"), "no certificate is nothing to release from, whatever the acreage")
     check(all(k not in (_c1 + _c2 + _c3 + _c4 + _c5 + _c6 + _c7).lower() for k in ("is entitled", "will be released", "guaranteed")), "no rendering promises a release")
 
+# ---------------------------------------------------------------- stream gauges: the nearest station's record, said as the river's and not the parcel's
+print("build_gauges / gauges: USGS annual means summarised, nearest gauge at render time")
+import build_gauges as _bg                                           # noqa: E402
+import gauges as _gg                                                 # noqa: E402
+_RDB = """# comment
+agency_cd\tsite_no\tparameter_cd\tts_id\tloc_web_ds\tyear_nu\tmean_va\tcount_nu
+5s\t15s\t5s\t10n\t15s\t4s\t12n\t8n
+USGS\t08114000\t00060\t1\t\t2020\t5000.0\t366
+USGS\t08114000\t00060\t1\t\t2021\t9000.0\t365
+USGS\t08114000\t00060\t1\t\t2022\t1000.0\t120
+USGS\t08114000\t00060\t1\t\t2023\t7000.0\t365
+USGS\t08114000\t00065\t2\t\t2023\t3.2\t365
+USGS\t08999999\t00060\t3\t\t2023\t12.0\t200
+"""
+_rows = _bg.parse_rdb(_RDB)
+check(len(_rows) == 6 and _rows[0]["site_no"] == "08114000" and _rows[0]["mean_va"] == "5000.0", "the RDB reader skips comments and the format row and keys by the header")
+_sa = _bg.summarize_annual(_rows)
+check(_sa["08114000"] == {"years": 3, "from": 2020, "to": 2023, "median_cfs": 7000.0, "min_cfs": 5000.0, "max_cfs": 9000.0, "latest_year": 2023, "latest_cfs": 7000.0} and "08999999" not in _sa,
+      f"a year under 300 daily values is left out, another parameter is ignored, and a site with no complete year has no summary ({_sa})")
+_GTMP = tempfile.mkdtemp(); _gpath = os.path.join(_GTMP, "gauges.json")
+with open(_gpath, "w", encoding="utf-8") as fh:
+    json.dump({"meta": {"retrieved": "2026-09-15"}, "gauges": [
+        {"no": "08114000", "name": "Brazos Rv at Richmond, TX", "lat": 29.5825, "lon": -95.7578, "huc": "12070104", "flow": _sa["08114000"]},
+        {"no": "08999999", "name": "Dry Ck nr Nowhere, TX", "lat": 29.60, "lon": -95.70, "huc": "12070104"}]}, fh)
+_gg_path = _gg.PATH; _gg.PATH = _gpath; _gg.reload()
+_n = _gg.nearest(29.59, -95.75)
+check(_n and _n["gauge"]["no"] == "08114000" and 800 < _n["m"] < 1300 and "_lat" not in _n["gauge"], f"the nearest gauge by great-circle distance, without the cached radians ({_n})")
+check(_gg.nearest(31.5, -100.0) is None and _gg.nearest(None, 1) is None, "beyond the radius, or without coordinates, is None")
+_g1 = _slg.LINES["gauge"]({"location.lat": 29.59, "location.lon": -95.75})
+check(_g1.startswith("nearest USGS stream gauge 08114000 Brazos Rv at Richmond, TX") and "median annual mean flow 7,000 cfs over 3 complete water years (2020–2023; lowest 5,000, highest 9,000; 2023: 7,000)" in _g1
+      and "may not be the parcel's stream" in _g1 and "not water available to this parcel" in _g1, f"the line reads the record and says whose water it is not: {_g1}")
+_g2 = _slg.LINES["gauge"]({"location.lat": 29.601, "location.lon": -95.70})
+check("08999999 Dry Ck nr Nowhere, TX" in _g2 and "no complete water year of daily flow" in _g2, f"a station without a complete year says so instead of a number: {_g2}")
+check("no active USGS stream gauge within 25 mi" in _slg.LINES["gauge"]({"location.lat": 31.5, "location.lon": -100.0}) and _slg.LINES["gauge"]({}) is None,
+      "none within the radius is said as none; no coordinates is no line")
+_gg.PATH = _gg_path; _gg.reload()
+if os.path.exists(_gg.PATH):
+    _gm = _gg.meta()
+    check(_gm.get("sites", 0) >= 700 and _gm.get("with_flow", 0) >= 500, f"the committed file holds the state's active gauges with flow records ({_gm.get('sites')}, {_gm.get('with_flow')})")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

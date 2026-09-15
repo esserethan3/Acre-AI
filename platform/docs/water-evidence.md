@@ -232,6 +232,25 @@ builder against the 2026 summaries, once published, is the refresh.
   modelling exercise with its own assumptions, kept for a later step
   rather than approximated here.
 
+## Stream gauges (USGS NWIS) — nearest gauge and its record
+
+`build_gauges.py` reads the active USGS stream-gauging stations in Texas
+(NWIS site service: type ST, active, with instantaneous data) and, ten
+sites per call as the statistics service allows, each station's annual
+mean discharge by water year; a water year counts as complete with at
+least 300 daily values. `data/water/gauges.json` holds the station, its
+coordinates and HUC, and the summary of the complete years: their span
+and count, the median, lowest and highest annual mean, and the latest
+year's. The `gauge` site line finds the nearest station to the centroid
+at render time (within 25 mi, else it says none) and reads: "nearest USGS
+stream gauge 08114000 Brazos Rv at Richmond, TX 3.1 mi: median annual
+mean flow 7,410 cfs over 86 complete water years (1939–2025; lowest 1,100,
+highest 22,000; 2025: 5,300) (USGS NWIS, read 2026-09-15) — the river's
+measured flow at the gauge, which may not be the parcel's stream (the
+streams line names that) and is already appropriated to the rights TCEQ
+lists; not water available to this parcel, and not a right to divert".
+No score reads it.
+
 ## Not yet built (in order)
 
 1. Utility capacity and service constraints tied to CCN identifiers
@@ -243,8 +262,7 @@ builder against the 2026 summaries, once published, is the refresh.
 3. The DFC statements themselves (per GMA, aquifer and district), once a
    reading per layout is written and checked; and GMA 5's MAG when TWDB
    publishes a readable summary.
-4. Subsidence districts, EAA zones, springs, remaining district rules, USGS
-   gauges, reservoirs, watersheds, impaired waters, coastal and levee layers,
+4. Springs, remaining district rules, reservoirs, watersheds, impaired waters, coastal and levee layers,
    tariffs, State Water Plan shortages (release and vintage to be confirmed),
    wastewater utilization, SSURGO water table, rainfall, evaporation, drought,
    design storms, irrigation, disposal wells.

@@ -1240,8 +1240,15 @@ def read_cert_csv(path: str, keys: set | None = None) -> tuple[dict, dict]:
         agm = _f(r.get("Land_Productivity_Market"))
         land = _f(r.get("Land_Hs")) + _f(r.get("Land_Nhs")) + agm
         ag = cls.startswith("D1") or agu > 0
-        roll.add(key, _rec(cls, _f(r.get("Market_Value")), land, _f(r.get("Net_Taxable_Value")), agu, sorted(set(codes)),
-                           ag_flag=ag, agm=agm if ag and agm > 0 else None), r["Parcel_ID"].strip())
+        rec = _rec(cls, _f(r.get("Market_Value")), land, _f(r.get("Net_Taxable_Value")), agu, sorted(set(codes)),
+                   ag_flag=ag, agm=agm if ag and agm > 0 else None)
+        # BOTH IDS SURVIVE. Where the county file keys on the prop_id the geo
+        # id would otherwise be read past, and it is the geo id the
+        # delinquent-tax counsel's sale lists write in Gonzales, Leon, Rusk,
+        # Pecos and Jim Hogg. Kept on the record so the crosswalk can map it.
+        if keycol == "pid" and r["Account"].strip():
+            rec["geo_id"] = r["Account"].strip()
+        roll.add(key, rec, r["Parcel_ID"].strip())
     out, led = roll.finish()
     base = os.path.basename(path)
     m = re.search(r"(20[12]\d)(\d{2})(\d{2})_\d{6}", base)

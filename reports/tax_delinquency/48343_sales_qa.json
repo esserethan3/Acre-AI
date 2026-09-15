@@ -10,7 +10,7 @@
  "by_status": {
   "Available for Future Sale": 6
  },
- "checked_at": "2026-09-14",
+ "checked_at": "2026-09-15",
  "county": "Morris",
  "county_fips": "48343",
  "deferred_records": 0,
@@ -19,10 +19,6 @@
  "excluded": {},
  "excluded_not_real_by_master": 0,
  "findings": [
-  {
-   "message": "the source file is byte-identical to the last run \u2014 the county has not republished",
-   "severity": "WARN"
-  },
   {
    "message": "none of the 6 live listings matched a parcel \u2014 the account identifier does not line up with this county's apn (or the crosswalk does not reach it); nothing is published",
    "severity": "FAIL"
@@ -36,8 +32,8 @@
   "tolerance_m": 2000.0,
   "unverifiable": 0
  },
- "identifier_basis": "default",
- "identifier_basis_text": "verbatim equality of the listing's account and ACRE's apn \u2014 no county rule, crosswalk or registry statement; the namespace is established only by the listings corroborated here",
+ "identifier_basis": "crosswalk",
+ "identifier_basis_text": "a crosswalk from the collector's account to the parcel (EXACT, 10,538 keys: the appraisal district's certified roll export prints its account (prop_id) beside the parcel's geo_id in the same row; the geo_id is ACRE's apn) \u2014 data/tax_delinquency/crosswalks or cad_local/crosswalks",
  "invalid_record_count": 0,
  "kind": "sale_list",
  "listings": 6,
@@ -55,13 +51,13 @@
  "publishable": false,
  "reconciliation": null,
  "reject_reasons": [],
- "sha256": "fa7df9ec4ebb7d2ba703de907f8609647095ef5fec3190d0fcbb6d3d312fd71a",
+ "sha256": "b9a2f23550d3f180871228b7cf7cbe3c8d10131f99a8d9923f5e5d0d009ac67e",
  "snapshot": {
-  "manifest": "cad_local/raw/tax_delinquency/lgbs/2026-09-14/manifest.20260914T181317.json",
-  "replayed_at": "2026-09-14T18:59:35+00:00",
-  "retrieved_at": "2026-09-14T18:13:17+00:00"
+  "manifest": "cad_local/raw/tax_delinquency/lgbs/2026-09-15/manifest.20260915T145923.json",
+  "replayed_at": null,
+  "retrieved_at": "2026-09-15T14:59:23+00:00"
  },
- "source_date": "2026-09-14",
+ "source_date": "2026-09-15",
  "source_record_count": 6,
  "source_url": "https://taxsales.lgbs.com/api/property_sales/?area=TX",
  "sum_base_tax": "0",

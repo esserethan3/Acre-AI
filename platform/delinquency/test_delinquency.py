@@ -1929,6 +1929,12 @@ check(XW.taxroll_keys("000000138001") == ["000000138001", "138001"], "a padded a
 check(XW.taxroll_keys("R000042781") == ["R000042781", "R42781"], "a lettered prefix keeps its letter and loses its zeros")
 check(XW.taxroll_keys("15501-00004-0421") == ["15501-00004-0421"], "a dashed key is not a number and is left alone")
 check(XW.taxroll_keys("") == [] and XW.taxroll_keys(None) == [], "an empty account yields no key")
+check(XW.account_spellings("000012659") == ["000012659", "12659", "R000012659", "R12659"]
+      and XW.account_spellings("R000042781") == ["R000042781", "R42781"] and XW.account_spellings("15501-00004-0421") == ["15501-00004-0421"],
+      "an all-digit account also answers to its R-prefixed forms; a lettered or dashed one does not")
+check(XW.geo_spellings("00008-06000-00200-000000") == ["00008-06000-00200-000000", "000080600000200000000", "80600000200000000", "00008.06000.00200.000000"]
+      and XW.geo_spellings("") == [],
+      "a geo id answers as printed, without dashes, without dashes and leading zeros, and dotted")
 _trp = os.path.join(_TMP, "Fixture.taxroll.json")
 with open(_trp, "w", encoding="utf-8") as fh:
     json.dump({"_meta": {"source": "2026-CERTIFIED.zip", "as_of": "2026-08-05", "licence": "public record"},

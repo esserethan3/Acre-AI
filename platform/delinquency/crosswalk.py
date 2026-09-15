@@ -705,6 +705,36 @@ def taxroll_keys(acct) -> list:
     return out
 
 
+def account_spellings(acct) -> list:
+    """taxroll_keys plus the R-prefixed forms of an all-digit account: the
+    delinquent-tax counsel's lists write Houston's 12659 as R12659, Wood's
+    31338 as R31338 and Navarro's 9281 as R09281 — PACS's public convention of
+    marking a real-property account with an R. A spelling that lands on a
+    second parcel is dropped by the ambiguity guard like any other."""
+    out = taxroll_keys(acct)
+    if out and re.fullmatch(r"\d+", out[0]):
+        for k in list(out):
+            if "R" + k not in out:
+                out.append("R" + k)
+    return out
+
+
+def geo_spellings(geo) -> list:
+    """Every spelling of a district geo id a sale list might write: as
+    printed, without its dashes (Jim Hogg: 011080000600700000000), without
+    dashes and leading zeros (Leon: 81090253900000000000), and with dots for
+    dashes (Navarro's StratMap form)."""
+    s = str(geo or "").strip().upper()
+    if not s:
+        return []
+    out = [s]
+    flat = re.sub(r"[-.\s]", "", s)
+    for k in (flat, flat.lstrip("0") or flat, s.replace("-", ".")):
+        if k and k not in out:
+            out.append(k)
+    return out
+
+
 def taxroll_path(county: str) -> str:
     return os.path.join(ROOT, "cad_local", f"{county}.taxroll.json")
 
@@ -720,11 +750,17 @@ def build_from_taxroll(county: str, apns: set, *, path: str | None = None) -> tu
     stats = {"taxroll_parcels": len(parcels), "with_account": 0, "apn_not_an_acre_parcel": 0,
              "ambiguous_account": 0, "matched": 0, "distinct_parcels": 0}
     seen, out, dropped = {}, {}, set()
+    stats["with_geo_id"] = 0
+    accounts_mapped: set = set()
     for apn, row in parcels.items():
         acct = (row or {}).get("acct") if isinstance(row, dict) else None
-        if not acct:
+        geo = (row or {}).get("geo_id") if isinstance(row, dict) else None
+        if not acct and not geo:
             continue
-        stats["with_account"] += 1
+        if acct:
+            stats["with_account"] += 1
+        if geo:
+            stats["with_geo_id"] += 1
         apn = str(apn)
         if apn not in apns:
             stats["apn_not_an_acre_parcel"] += 1
@@ -732,8 +768,9 @@ def build_from_taxroll(county: str, apns: set, *, path: str | None = None) -> tu
         # A parcel the district lists under several accounts (a geo_id with
         # two prop_ids) is one parcel with several keys; each key must still
         # name only this parcel.
-        accts = list(acct) if isinstance(acct, (list, tuple)) else [acct]
-        for k in [k for a in accts for k in taxroll_keys(a)]:
+        accts = list(acct) if isinstance(acct, (list, tuple)) else ([acct] if acct else [])
+        spellings = [(a, k) for a in accts for k in account_spellings(a)] + [(geo, k) for k in geo_spellings(geo)]
+        for src, k in spellings:
             if k in dropped:
                 continue
             # ONE ACCOUNT NAMING TWO PARCELS IS NOT A JOIN (see build_ector).
@@ -744,13 +781,17 @@ def build_from_taxroll(county: str, apns: set, *, path: str | None = None) -> tu
                 continue
             seen[k] = apn
             out[k] = apn
-    stats["matched"] = len({k for k in out if not re.match(r"^[A-Z]*0+\d", k)}) or len(out)
+            accounts_mapped.add((src, apn))
+    stats["matched"] = len(accounts_mapped)
     stats["distinct_parcels"] = len(set(out.values()))
     extra = {"defines_roll_reach": False,
              "reach_because": ("keyed on the district's prop_id, which says nothing about which parcels a roll keyed "
                                "on the geo_id could have named; the stamping pass keeps its own reach"),
              "taxroll_source": meta.get("source"), "taxroll_as_of": meta.get("as_of"),
-             "taxroll_licence": meta.get("licence"), "keys": "the district's account as printed and with leading zeros removed"}
+             "taxroll_licence": meta.get("licence"),
+             "keys": ("the district's account as printed, with leading zeros removed, and with the R prefix PACS prints on a "
+                      "real-property account; where the export also carries the geo id, that id as printed, without dashes, "
+                      "without dashes and leading zeros, and with dots for dashes")}
     return out, stats, extra
 
 

@@ -315,6 +315,19 @@ not this year's rain (the drought line says this week)". The planning
 area's letter and name join the modeled-available-groundwater line's head
 ("regional water planning area K (Lower Colorado)"). No score reads either.
 
+## Springs (USGS NWIS) — nearest registered spring
+
+`build_springs.py` reads every Texas site of type SP the USGS has
+registered (2,149 on 2026-09-15) with its site number, name, coordinates,
+county and hydrologic-unit codes and the local aquifer code where one was
+assigned, into `data/water/springs.json`; USGS's aquifer-code reference
+serves only an HTML page here, so codes stay codes. The `springs` site
+line finds the nearest within 6 mi at render time, counts the others in
+that radius, sets the parcel's groundwater district beside it, and says
+that a registered point at its recorded coordinates is not a statement
+that the spring flows today and nothing about water under the parcel.
+No score reads it.
+
 ## Not yet built (in order)
 
 1. Utility capacity and service constraints tied to CCN identifiers
@@ -326,7 +339,7 @@ area's letter and name join the modeled-available-groundwater line's head
 3. The DFC statements themselves (per GMA, aquifer and district), once a
    reading per layout is written and checked; and GMA 5's MAG when TWDB
    publishes a readable summary.
-4. Springs, remaining district rules, the state water plan's needs by
+4. Remaining district rules, the state water plan's needs by
    county (TWDB's projections live in a script-driven application; no bulk
    file found on 2026-09-15), watersheds, coastal and levee layers,
    tariffs, State Water Plan shortages (release and vintage to be confirmed),

@@ -8367,6 +8367,33 @@ if os.path.exists(os.path.join(os.path.dirname(BULK), "..", "data", "overlays", 
     check(_rf.normal_inches(30.27, -97.74)["inches"] in range(30, 37) and _rf.normal_inches(31.76, -106.49)["inches"] < 12 and (_rf.planning_area(30.27, -97.74) or {}).get("letter") == "K",
           "the committed overlays put Austin in the low thirties, El Paso under twelve, and Austin in region K")
 
+# ---------------------------------------------------------------- springs: a registered point, said as one
+print("build_springs / springs: NWIS springs parsed, nearest at render time")
+import build_springs as _bs                                          # noqa: E402
+import springs as _sp                                                # noqa: E402
+_SRDB = ("# c\nagency_cd\tsite_no\tstation_nm\tsite_tp_cd\tdec_lat_va\tdec_long_va\tdec_coord_datum_cd\tcounty_cd\thuc_cd\taqfr_cd\talt_va\n"
+         "5s\t15s\t50s\t7s\t16s\t16s\t10s\t3s\t16s\t8s\t8s\n"
+         "USGS\t08103500\tHanna Spgs at Lampasas, TX\tSP\t31.06888889\t-98.1769444\tNAD83\t281\t12070203\t218GLRSU\t1010\n"
+         "USGS\t08103501\tNo Coords Spg\tSP\t\t\tNAD83\t281\t\t\t\n"
+         "USGS\t08103502\tSecond Spg nr Lampasas, TX\tSP\t31.08\t-98.18\tNAD83\t281\t\t\t\n")
+_ssp = _bs.springs(_SRDB, {"218GLRSU": "Glen Rose (upper)"})
+check([e["no"] for e in _ssp] == ["08103500", "08103502"] and _ssp[0]["aquifer_cd"] == "218GLRSU" and _ssp[0]["aquifer"] == "Glen Rose (upper)" and _ssp[0]["alt_ft"] == 1010.0 and "aquifer_cd" not in _ssp[1],
+      "springs parse with their aquifer code named when the reference knows it; a site without coordinates is dropped")
+check(_bs.aquifer_names("<!DOCTYPE html><html>not rdb</html>") == {}, "an HTML page in place of the code reference names nothing, and nothing breaks")
+_STMP = tempfile.mkdtemp(); _spath = os.path.join(_STMP, "springs.json")
+with open(_spath, "w", encoding="utf-8") as fh:
+    json.dump({"meta": {"retrieved": "2026-09-15"}, "springs": _ssp}, fh)
+_sp_path = _sp.PATH; _sp.PATH = _spath; _sp.reload()
+_sn = _sp.nearest(31.07, -98.17)
+check(_sn and _sn["spring"]["no"] == "08103500" and _sn["within"] == 2 and 500 < _sn["m"] < 800 and _sp.nearest(33.0, -98.0) is None, f"the nearest spring, the count within the radius ({_sn})")
+_s1 = _slg.LINES["springs"]({"location.lat": 31.07, "location.lon": -98.17, "parcel.gcd": "Saratoga UWCD"})
+check(_s1.startswith("nearest USGS-registered spring: Hanna Spgs at Lampasas, TX (site 08103500)") and "USGS local aquifer Glen Rose (upper) (218GLRSU)" in _s1 and "1 other registered spring within 6 mi" in _s1
+      and "the district here is Saratoga UWCD" in _s1 and "whether it flows today is unread" in _s1, f"the line names the spring, its aquifer code, the count and what it is not: {_s1}")
+check("no USGS-registered spring within 6 mi" in _slg.LINES["springs"]({"location.lat": 33.0, "location.lon": -98.0}) and _slg.LINES["springs"]({}) is None, "none within the radius is said; no coordinates is no line")
+_sp.PATH = _sp_path; _sp.reload()
+if os.path.exists(_sp.PATH):
+    check(_sp.meta().get("springs", 0) >= 2000, f"the committed file holds the state's registered springs ({_sp.meta().get('springs')})")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

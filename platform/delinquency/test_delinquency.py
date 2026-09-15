@@ -2042,6 +2042,29 @@ check([x["tract"] for x in _ls] == [1, 2] and _ls[0]["accounts"] == ["0000001380
       "tracts are numbered in order; a slash-joined pair is two accounts")
 check(_ls[0]["judgment_year"] == 2025 and _ls[1]["judgment_year"] == 2024 and _ls[0]["min_bid_stated"] and _ls[0]["suit"] == "TX-1",
       "the judgment year, the suit and the presence of a minimum bid are read")
+
+# A sheet whose account is the district prop_id followed by a fixed run of
+# digits (Freestone: 46729000001 for 46729) — cut only where the registry
+# says so, attached at HIGH under its own method name.
+check(MV.account_form({}) == (None, 0) and MV.account_form({"sale_list": {"mvba_account_form": {"prop_id_then_digits": "x"}}}) == (None, 0),
+      "without a registry statement no account is cut")
+_ff = {"sale_list": {"mvba_account_form": {"prop_id_then_digits": 6, "measured": "23 of 23 on the 2026-10-06 sheet"}}}
+_ftxt, _fd = MV.account_form(_ff)
+check(_fd == 6 and "prop_id followed by 6 digits" in _ftxt and "23 of 23" in _ftxt, "the rule names its digits and its measurement")
+_frows = [{"uid": "u1", "account_nbr": "46729000001"}, {"uid": "u2", "account_nbr": "8.16"}, {"uid": "u3", "account_nbr": "00616-00020-00000-000000"}]
+_frec, _frej, _fex, _fpts = MV.records_for("Freestone", "48161", _frows, {"registry_cfg": _ff, "source_date": "2026-09-14"})
+check(_frec[0].source_property_id == "46729" and _frec[0].property_id_rule and _frec[0].source_account_number == "46729000001"
+      and _frec[1].source_property_id is None and _frec[2].source_property_id is None,
+      "the prop_id is read out of a digit account longer than the run; a decimal or a geo id is left alone; the account itself is never rewritten")
+_frec2, *_ = MV.records_for("Freestone", "48161", _frows, {"source_date": "2026-09-14"})
+check(all(r.source_property_id is None for r in _frec2), "the same rows without the registry statement carry no property id")
+_fk = M.ParcelKeys("Freestone"); _fk.by_account = {"46729": "46729", "680": "680"}; _fk.parcel_count = 2
+_frep = M.match_records(_frec, _fk)
+check(_frep["attached"] == 1 and _frec[0].parcel_id == "46729" and _frec[0].match_method == "account_rule" and _frec[0].match_confidence == "HIGH"
+      and _frep["by_method"].get("account_rule") == 1,
+      "a rule-read prop_id attaches at HIGH under account_rule — never EXACT, which the county did not state")
+_fb, _fbt = SLS.identifier_basis("Freestone", _ff, None)
+check(_fb == "rule" and "prop_id followed by 6 digits" in _fbt and "23 of 23" in _fbt, "the identifier basis names the registry's rule and its measurement")
 _gap = _sheet.replace("   2    TX-2", "   3    TX-3")
 check("without a gap" in " ".join(MV.parse_document(_gap)[1]), "a sheet whose tracts skip a number is not accepted")
 _noacct = _sheet.replace("Account #138002/138003", "")

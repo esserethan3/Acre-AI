@@ -45,6 +45,11 @@ DERIVED_CROSSWALK_DIR = os.path.join(ROOT, "cad_local", "crosswalks")
 # What each method is worth. A method absent here cannot attach at all.
 METHOD_CONFIDENCE = {
     "account": S.MATCH_EXACT,
+    # The district's prop_id read out of the collector's account by a measured
+    # county rule (Freestone: MVBA writes 46729000001 for prop_id 46729). The
+    # rule is measured, not stated by the county, so HIGH — as Denton's
+    # completed keys are.
+    "account_rule": S.MATCH_HIGH,
     "crosswalk": S.MATCH_EXACT,
     "legal": S.MATCH_HIGH,
     "situs": S.MATCH_MEDIUM,
@@ -277,7 +282,7 @@ def match_records(records: list, keys: ParcelKeys, *, crosswalk: dict | None = N
         if apn is None and r.source_property_id and not crosswalk_only:
             pid = N.normalize_account(r.source_property_id, keys.county)
             if pid and pid in keys.by_account:
-                apn, method = keys.by_account[pid], "account"
+                apn, method = keys.by_account[pid], ("account_rule" if r.property_id_rule else "account")
         if apn is None and r.legal_description:
             k = N.normalize_text(r.legal_description)
             if k in keys.ambiguous["legal"]:

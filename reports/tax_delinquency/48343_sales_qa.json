@@ -1,8 +1,9 @@
 {
  "ambiguous": 0,
- "attached": 0,
+ "attached": 5,
  "by_match_confidence": {
-  "UNMATCHED": 6
+  "EXACT": 5,
+  "UNMATCHED": 1
  },
  "by_sale_type": {
   "STRUCK OFF": 6
@@ -18,44 +19,39 @@
  "duplicate_count": 0,
  "excluded": {},
  "excluded_not_real_by_master": 0,
- "findings": [
-  {
-   "message": "none of the 6 live listings matched a parcel \u2014 the account identifier does not line up with this county's apn (or the crosswalk does not reach it); nothing is published",
-   "severity": "FAIL"
-  }
- ],
+ "findings": [],
  "geo": {
-  "agreement": null,
-  "agrees": 0,
+  "agreement": 1.0,
+  "agrees": 5,
   "conflicts": 0,
   "means": "proximity corroboration: `agrees` counts matched listings whose geocoded point lies within 2,000 m of the matched parcel's centroid; it corroborates a match made on the identifier and never makes one, and it does not place the point on the parcel",
   "tolerance_m": 2000.0,
   "unverifiable": 0
  },
  "identifier_basis": "crosswalk",
- "identifier_basis_text": "a crosswalk from the collector's account to the parcel (EXACT, 10,538 keys: the appraisal district's certified roll export prints its account (prop_id) beside the parcel's geo_id in the same row; the geo_id is ACRE's apn) \u2014 data/tax_delinquency/crosswalks or cad_local/crosswalks",
+ "identifier_basis_text": "a crosswalk from the collector's account to the parcel (EXACT, 31,614 keys: the appraisal district's certified roll export prints its account (prop_id) beside the parcel's geo_id in the same row; the geo_id is ACRE's apn) \u2014 data/tax_delinquency/crosswalks or cad_local/crosswalks",
  "invalid_record_count": 0,
  "kind": "sale_list",
  "listings": 6,
  "live_listings": 6,
- "match_rate": 0.0,
+ "match_rate": 0.8333,
  "max_tax_year": null,
  "means": "a tax-sale list names properties in the foreclosure process; a parcel absent from it is not thereby current, and this county's count is kept apart from the seven",
  "min_tax_year": null,
- "parcels_named": 0,
+ "parcels_named": 5,
  "parsed_record_count": 6,
  "parser": "tx_lgbs_tax_sales_v1",
  "partial_signal": true,
  "provider": "Linebarger Goggan Blair & Sampson, LLP",
  "provider_key": "lgbs",
- "publishable": false,
+ "publishable": true,
  "reconciliation": null,
  "reject_reasons": [],
- "sha256": "b9a2f23550d3f180871228b7cf7cbe3c8d10131f99a8d9923f5e5d0d009ac67e",
+ "sha256": "a01094510fbf98d5f59845c5f6ae7f10c5b7074f70b8ea38b7fa728ae3b7b674",
  "snapshot": {
-  "manifest": "cad_local/raw/tax_delinquency/lgbs/2026-09-15/manifest.20260915T145923.json",
-  "replayed_at": null,
-  "retrieved_at": "2026-09-15T14:59:23+00:00"
+  "manifest": "cad_local/raw/tax_delinquency/lgbs/2026-09-15/manifest.20260915T151103.json",
+  "replayed_at": "2026-09-15T15:19:55+00:00",
+  "retrieved_at": "2026-09-15T15:11:03+00:00"
  },
  "source_date": "2026-09-15",
  "source_record_count": 6,
@@ -63,5 +59,5 @@
  "sum_base_tax": "0",
  "sum_total_due": "0",
  "unknown_status_records": 0,
- "unmatched": 6
+ "unmatched": 1
 }

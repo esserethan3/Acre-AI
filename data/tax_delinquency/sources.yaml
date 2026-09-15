@@ -398,7 +398,15 @@ counties:
       saw: 2 file(s) identified from the county's own published name as an appraisal district value roll
         — what property is worth, not what is owed (first four listed)
     last_verified: '2026-09-11'
-    notes: null
+    notes: 'SALE-LIST NAMESPACE (2026-09-15): Linebarger''s list names 6 Aransas properties under accounts
+      shaped 99999 (6) (digits as 9); ACRE''s Aransas apn is shaped 9999-999-999-999. The join runs through
+      the district crosswalk built from Aransas CAD''s certified roll export (crosswalk.py --from-taxroll;
+      keys: the prop_id as printed, zero-stripped and R-prefixed, and the geo id as printed, dashless,
+      zero-stripped, dotted and — for a parent tract alone under its prefix — without its final group).
+      Result: 6 of 6 attached, 6 corroborated by proximity, 0 detached as beyond 2,000 m. QA PASS — published
+      as a partial signal (cad_local/Aransas.delinquency.sales.json; reports/tax_delinquency/48007_sales_qa.json).
+      A sale list names property in suit and set for sale, not the delinquent roll; the PIA request for
+      the roll stands.'
     discovery:
       classification: DISCOVERY_MEDIUM
       checked: '2026-09-11'
@@ -4908,7 +4916,15 @@ counties:
         only a handful of these, so this is the same finding on much more of the county''s own publishing.
         No delinquent tax roll, unpaid-account file or collector export appears in it.'
     last_verified: '2026-09-11'
-    notes: null
+    notes: 'SALE-LIST NAMESPACE (2026-09-15): Linebarger''s list names 3 DeWitt properties under accounts
+      shaped 99999-99999-99999 (3) (digits as 9); ACRE''s DeWitt apn is shaped 99999. The join runs through
+      the district crosswalk built from DeWitt CAD''s certified roll export (crosswalk.py --from-taxroll;
+      keys: the prop_id as printed, zero-stripped and R-prefixed, and the geo id as printed, dashless,
+      zero-stripped, dotted and — for a parent tract alone under its prefix — without its final group).
+      Result: 3 of 3 attached, 3 corroborated by proximity, 0 detached as beyond 2,000 m. QA PASS — published
+      as a partial signal (cad_local/DeWitt.delinquency.sales.json; reports/tax_delinquency/48123_sales_qa.json).
+      A sale list names property in suit and set for sale, not the delinquent roll; the PIA request for
+      the roll stands.'
     discovery:
       classification: DISCOVERY_MEDIUM
       checked: '2026-09-11'
@@ -6769,7 +6785,15 @@ counties:
         on much more of the county''s own publishing. No delinquent tax roll, unpaid-account file or collector
         export appears in it.'
     last_verified: '2026-09-11'
-    notes: null
+    notes: 'SALE-LIST NAMESPACE (2026-09-15): Linebarger''s list names 2 Franklin properties under accounts
+      shaped 99999-99999-99999 (2) (digits as 9); ACRE''s Franklin apn is shaped 99999-99999-99999-999999.
+      The join runs through the district crosswalk built from Franklin CAD''s certified roll export (crosswalk.py
+      --from-taxroll; keys: the prop_id as printed, zero-stripped and R-prefixed, and the geo id as printed,
+      dashless, zero-stripped, dotted and — for a parent tract alone under its prefix — without its final
+      group). Result: 1 of 2 attached, 1 corroborated by proximity, 0 detached as beyond 2,000 m. QA PASS
+      — published as a partial signal (cad_local/Franklin.delinquency.sales.json; reports/tax_delinquency/48159_sales_qa.json).
+      A sale list names property in suit and set for sale, not the delinquent roll; the PIA request for
+      the roll stands.'
     discovery:
       classification: DISCOVERY_MEDIUM
       checked: '2026-09-11'
@@ -6836,7 +6860,19 @@ counties:
     notes: 'MVBA SALE LIST (2026-09-14): MVBA''s October 2026 bid sheet names 22 tracts under 29 accounts
       (46729000001, 00456-00039-04000-000000 …), none an ACRE apn; Freestone CAD''s export is not on hand,
       so there is no identifier basis and the gate refuses the county. Next action: import Freestone CAD''s
-      roll export and build the crosswalk.'
+      roll export and build the crosswalk.
+
+
+      SALE-LIST NAMESPACE (2026-09-15): MVBA''s monthly sheet names 29 Freestone properties under 10-
+      and 11-digit accounts (23 of them), one four-group geo id and two decimals the parser read out of
+      the sheet''s text; ACRE''s Freestone apn is the district prop_id (4 or 5 digits). The account is
+      the prop_id followed by a six-digit sequence — measured, not assumed: cutting six digits puts 23
+      of 23 prefixes on Freestone CAD''s 2026 certified roll, cutting five puts 5 and cutting seven puts
+      11, and none is a dashless geo id. The rule is recorded here as sale_list.mvba_account_form and
+      read by mvba.py; the match is HIGH under account_rule, never EXACT. Result: 23 of 29 attached, no
+      listing carries a point to corroborate against. QA PASS — published as a partial signal (cad_local/Freestone.delinquency.mvba.json;
+      reports/tax_delinquency/48161_mvba_qa.json). A sale list names property in suit and set for sale,
+      not the delinquent roll; the PIA request for the roll stands.'
     discovery:
       classification: NO_SIGNAL
       checked: '2026-09-11'
@@ -6854,6 +6890,16 @@ counties:
       name: null
       version: null
       proof: UNKNOWN
+    sale_list:
+      mvba_account_form:
+        prop_id_then_digits: 6
+        measured: on MVBA's 2026-10-06 Freestone sheet, 23 of 23 all-digit accounts (10 or 11 digits)
+          carry a prefix that is a prop_id on Freestone CAD's 2026 certified roll once the last six digits
+          are cut (000001 on 20, 000002 on 2, 000004 on 1); cutting five digits leaves 5 of 23 and cutting
+          seven leaves 11 of 23, and no account is a dashless geo id
+        measured_on: '2026-09-15'
+        because: the sheet writes the collector's account, which is the district prop_id with a six-digit
+          sequence appended; a rule, not a county statement, so the match is HIGH under account_rule
   Frio:
     county_name: Frio
     county_fips: '48163'
@@ -7337,7 +7383,15 @@ counties:
         is the same finding on much more of the county''s own publishing. No delinquent tax roll, unpaid-account
         file or collector export appears in it.'
     last_verified: '2026-09-11'
-    notes: null
+    notes: 'SALE-LIST NAMESPACE (2026-09-15): Linebarger''s list names 1 Goliad property under accounts
+      shaped 9999999999999999 (1) (digits as 9); ACRE''s Goliad apn is shaped 9999-999999-999999. The
+      join runs through the district crosswalk built from Goliad CAD''s certified roll export (crosswalk.py
+      --from-taxroll; keys: the prop_id as printed, zero-stripped and R-prefixed, and the geo id as printed,
+      dashless, zero-stripped, dotted and — for a parent tract alone under its prefix — without its final
+      group). Result: 1 of 1 attached, 1 corroborated by proximity, 0 detached as beyond 2,000 m. QA PASS
+      — published as a partial signal (cad_local/Goliad.delinquency.sales.json; reports/tax_delinquency/48175_sales_qa.json).
+      A sale list names property in suit and set for sale, not the delinquent roll; the PIA request for
+      the roll stands.'
     discovery:
       classification: DISCOVERY_MEDIUM
       checked: '2026-09-11'
@@ -7421,7 +7475,15 @@ counties:
         finding on much more of the county''s own publishing. No delinquent tax roll, unpaid-account file
         or collector export appears in it.'
     last_verified: '2026-09-11'
-    notes: null
+    notes: 'SALE-LIST NAMESPACE (2026-09-15): Linebarger''s list names 12 Gonzales properties under accounts
+      shaped 99999-99999-99999-999999 (13) (digits as 9); ACRE''s Gonzales apn is shaped 99999. The join
+      runs through the district crosswalk built from Gonzales CAD''s certified roll export (crosswalk.py
+      --from-taxroll; keys: the prop_id as printed, zero-stripped and R-prefixed, and the geo id as printed,
+      dashless, zero-stripped, dotted and — for a parent tract alone under its prefix — without its final
+      group). Result: 12 of 12 attached, 12 corroborated by proximity, 0 detached as beyond 2,000 m. QA
+      PASS — published as a partial signal (cad_local/Gonzales.delinquency.sales.json; reports/tax_delinquency/48177_sales_qa.json).
+      A sale list names property in suit and set for sale, not the delinquent roll; the PIA request for
+      the roll stands.'
     discovery:
       classification: DISCOVERY_MEDIUM
       checked: '2026-09-11'
@@ -9104,7 +9166,15 @@ counties:
         reached only a handful of these, so this is the same finding on much more of the county''s own
         publishing. No delinquent tax roll, unpaid-account file or collector export appears in it.'
     last_verified: '2026-09-11'
-    notes: null
+    notes: 'SALE-LIST NAMESPACE (2026-09-15): Linebarger''s list names 3 Houston properties under accounts
+      shaped R99999 (2) and R9999 (1) (digits as 9); ACRE''s Houston apn is shaped 99999. The join runs
+      through the district crosswalk built from Houston CAD''s certified roll export (crosswalk.py --from-taxroll;
+      keys: the prop_id as printed, zero-stripped and R-prefixed, and the geo id as printed, dashless,
+      zero-stripped, dotted and — for a parent tract alone under its prefix — without its final group).
+      Result: 3 of 3 attached, 3 corroborated by proximity, 0 detached as beyond 2,000 m. QA PASS — published
+      as a partial signal (cad_local/Houston.delinquency.sales.json; reports/tax_delinquency/48225_sales_qa.json).
+      A sale list names property in suit and set for sale, not the delinquent roll; the PIA request for
+      the roll stands.'
     discovery:
       classification: DISCOVERY_MEDIUM
       checked: '2026-09-11'
@@ -9940,7 +10010,17 @@ counties:
         a handful of these, so this is the same finding on much more of the county''s own publishing.
         No delinquent tax roll, unpaid-account file or collector export appears in it.'
     last_verified: '2026-09-11'
-    notes: null
+    notes: 'SALE-LIST NAMESPACE (2026-09-15): Linebarger''s list names 7 Jim Hogg properties under accounts
+      shaped 999999999999999999999 (7) (digits as 9); ACRE''s Jim Hogg apn is shaped 9999. The join runs
+      through the district crosswalk built from Jim Hogg CAD''s certified roll export (crosswalk.py --from-taxroll;
+      keys: the prop_id as printed, zero-stripped and R-prefixed, and the geo id as printed, dashless,
+      zero-stripped, dotted and — for a parent tract alone under its prefix — without its final group).
+      Result: 5 of 7 attached, 5 corroborated by proximity, 2 detached as beyond 2,000 m. QA FAIL: only
+      71% of the attached listings are corroborated by proximity (point within 2,000 m of the matched
+      parcel''s centroid) — the account identifier is not this county''s apn; nothing is published (reports/tax_delinquency/48247_sales_qa.json).
+      Next: with seven listings the gate cannot tell two coincidences from a wrong identifier; re-run
+      at the next snapshot (the crosswalk stands), and the PIA request for the roll remains the route
+      to coverage.'
     discovery:
       classification: DISCOVERY_MEDIUM
       checked: '2026-09-11'
@@ -11347,7 +11427,18 @@ counties:
     last_verified: '2026-09-11'
     notes: 'MVBA SALE LIST (2026-09-14): MVBA''s October 2026 bid sheet names 7 tracts under twelve-digit
       zero-padded accounts (000000000068 …), the district''s prop_id form; Lampasas CAD''s export is not
-      on hand, so no basis. Next action: import the export and build the crosswalk.'
+      on hand, so no basis. Next action: import the export and build the crosswalk.
+
+
+      SALE-LIST NAMESPACE (2026-09-15): MVBA''s monthly sheet names 8 Lampasas properties under accounts
+      shaped 999999999999 (7) and 99 (1) (digits as 9); ACRE''s Lampasas apn is shaped 99999-999-999-99.
+      The join runs through the district crosswalk built from Lampasas CAD''s certified roll export (crosswalk.py
+      --from-taxroll; keys: the prop_id as printed, zero-stripped and R-prefixed, and the geo id as printed,
+      dashless, zero-stripped, dotted and — for a parent tract alone under its prefix — without its final
+      group). Result: 5 of 8 attached, no listing carries a point to corroborate against. QA PASS — published
+      as a partial signal (cad_local/Lampasas.delinquency.mvba.json; reports/tax_delinquency/48281_mvba_qa.json).
+      A sale list names property in suit and set for sale, not the delinquent roll; the PIA request for
+      the roll stands.'
     discovery:
       classification: DISCOVERY_MEDIUM
       checked: '2026-09-11'
@@ -11556,7 +11647,15 @@ counties:
         only a handful of these, so this is the same finding on much more of the county''s own publishing.
         No delinquent tax roll, unpaid-account file or collector export appears in it.'
     last_verified: '2026-09-11'
-    notes: null
+    notes: 'SALE-LIST NAMESPACE (2026-09-15): Linebarger''s list names 84 Leon properties under accounts
+      shaped 99999999999999999999 (83) and 999999999999999999 (1) (digits as 9); ACRE''s Leon apn is shaped
+      999999. The join runs through the district crosswalk built from Leon CAD''s certified roll export
+      (crosswalk.py --from-taxroll; keys: the prop_id as printed, zero-stripped and R-prefixed, and the
+      geo id as printed, dashless, zero-stripped, dotted and — for a parent tract alone under its prefix
+      — without its final group). Result: 81 of 84 attached, 81 corroborated by proximity, 1 detached
+      as beyond 2,000 m. QA PASS — published as a partial signal (cad_local/Leon.delinquency.sales.json;
+      reports/tax_delinquency/48289_sales_qa.json). A sale list names property in suit and set for sale,
+      not the delinquent roll; the PIA request for the roll stands.'
     discovery:
       classification: DISCOVERY_MEDIUM
       checked: '2026-09-11'
@@ -12287,7 +12386,17 @@ counties:
       checked: '2026-09-11'
       saw: the pages actually read (22 of them, first six listed)
     last_verified: '2026-09-11'
-    notes: null
+    notes: 'SALE-LIST NAMESPACE (2026-09-15): Linebarger''s list names 22 Marion properties under accounts
+      shaped 9999999 (22) (digits as 9); ACRE''s Marion apn is shaped 99999-99999-99999-999999. The join
+      runs through the district crosswalk built from Marion CAD''s certified roll export (crosswalk.py
+      --from-taxroll; keys: the prop_id as printed, zero-stripped and R-prefixed, and the geo id as printed,
+      dashless, zero-stripped, dotted and — for a parent tract alone under its prefix — without its final
+      group). Result: 10 of 22 attached, 10 corroborated by proximity, 5 detached as beyond 2,000 m. QA
+      FAIL: only 67% of the attached listings are corroborated by proximity (point within 2,000 m of the
+      matched parcel''s centroid) — the account identifier is not this county''s apn; nothing is published
+      (reports/tax_delinquency/48315_sales_qa.json). Next: the seven-digit zero-padded number is not shown
+      to be the district prop_id — a third of the parcels it reaches lie beyond 2,000 m of the listing''s
+      point; the identifier stays unestablished and nothing is cut or loosened to change that.'
     discovery:
       classification: PORTAL_ONLY
       checked: '2026-09-11'
@@ -13568,7 +13677,15 @@ counties:
         No newer CSV has been published. The same CSV taken after 1 February WOULD be a delinquency file
         — the columns are all there — so the promotion action is a later capture, not a different source.'
     last_verified: '2026-09-11'
-    notes: null
+    notes: 'SALE-LIST NAMESPACE (2026-09-15): Linebarger''s list names 6 Morris properties under accounts
+      shaped 99999999999999 (6) (digits as 9); ACRE''s Morris apn is shaped 9999. The join runs through
+      the district crosswalk built from Morris CAD''s certified roll export (crosswalk.py --from-taxroll;
+      keys: the prop_id as printed, zero-stripped and R-prefixed, and the geo id as printed, dashless,
+      zero-stripped, dotted and — for a parent tract alone under its prefix — without its final group).
+      Result: 5 of 6 attached, 5 corroborated by proximity, 0 detached as beyond 2,000 m. QA PASS — published
+      as a partial signal (cad_local/Morris.delinquency.sales.json; reports/tax_delinquency/48343_sales_qa.json).
+      A sale list names property in suit and set for sale, not the delinquent roll; the PIA request for
+      the roll stands.'
     discovery:
       classification: DISCOVERY_MEDIUM
       checked: '2026-09-11'
@@ -13778,13 +13895,15 @@ counties:
         so this is the same finding on much more of the county''s own publishing. No delinquent tax roll,
         unpaid-account file or collector export appears in it.'
     last_verified: '2026-09-11'
-    notes: 'SALE-LIST NAMESPACE (2026-09-14): Linebarger''s list names 204 Navarro properties under five-digit
-      accounts; ACRE''s Navarro apn is a dotted map key, so no spelling rule joins them, no crosswalk
-      exists and no Navarro CAD roll export is on hand to build one from. Under the identifier gate nothing
-      is published (reports/tax_delinquency/48349_sales_qa.json). Next action: import Navarro CAD''s roll
-      export (cad_local/Navarro.taxroll.json) and run crosswalk.py --from-taxroll Navarro; the five-digit
-      account is most likely the district''s prop_id, as it proved to be in San Patricio, Atascosa and
-      Kaufman.'
+    notes: 'SALE-LIST NAMESPACE (2026-09-15): Linebarger''s list names 204 Navarro properties under accounts
+      shaped 99999 (196) and R99999 (8) (digits as 9); ACRE''s Navarro apn is shaped 99999.99.99999.999.99.9.
+      The join runs through the district crosswalk built from Navarro CAD''s certified roll export (crosswalk.py
+      --from-taxroll; keys: the prop_id as printed, zero-stripped and R-prefixed, and the geo id as printed,
+      dashless, zero-stripped, dotted and — for a parent tract alone under its prefix — without its final
+      group). Result: 188 of 204 attached, 188 corroborated by proximity, 7 detached as beyond 2,000 m.
+      QA PASS — published as a partial signal (cad_local/Navarro.delinquency.sales.json; reports/tax_delinquency/48349_sales_qa.json).
+      A sale list names property in suit and set for sale, not the delinquent roll; the PIA request for
+      the roll stands.'
     discovery:
       classification: DISCOVERY_MEDIUM
       checked: '2026-09-11'
@@ -14344,7 +14463,16 @@ counties:
       checked: '2026-09-11'
       saw: the pages actually read (5 of them, first six listed)
     last_verified: '2026-09-11'
-    notes: null
+    notes: 'SALE-LIST NAMESPACE (2026-09-15): Linebarger''s list names 1 Panola property under accounts
+      shaped 99999 (1) (digits as 9); ACRE''s Panola apn is shaped 99999. The join runs through the district
+      crosswalk built from Panola CAD''s certified roll export (crosswalk.py --from-taxroll; keys: the
+      prop_id as printed, zero-stripped and R-prefixed, and the geo id as printed, dashless, zero-stripped,
+      dotted and — for a parent tract alone under its prefix — without its final group). Result: 0 of
+      1 attached, no listing carries a point to corroborate against. QA FAIL: none of the 1 live listings
+      matched a parcel — the account identifier does not line up with this county''s apn (or the crosswalk
+      does not reach it); nothing is published (reports/tax_delinquency/48365_sales_qa.json). Next: the
+      one listing''s five-digit number is not among ACRE''s Panola parcels — the county file carries 18,769
+      of the roll''s 25,903 real accounts; nothing to attach until the parcel deficit is repaired.'
     discovery:
       classification: NO_SIGNAL
       checked: '2026-09-11'
@@ -14558,7 +14686,15 @@ counties:
         county''s own publishing. No delinquent tax roll, unpaid-account file or collector export appears
         in it.'
     last_verified: '2026-09-11'
-    notes: null
+    notes: 'SALE-LIST NAMESPACE (2026-09-15): Linebarger''s list names 1 Pecos property under accounts
+      shaped 99999-99999-99999-999999 (1) (digits as 9); ACRE''s Pecos apn is shaped 99999. The join runs
+      through the district crosswalk built from Pecos CAD''s certified roll export (crosswalk.py --from-taxroll;
+      keys: the prop_id as printed, zero-stripped and R-prefixed, and the geo id as printed, dashless,
+      zero-stripped, dotted and — for a parent tract alone under its prefix — without its final group).
+      Result: 1 of 1 attached, 1 corroborated by proximity, 0 detached as beyond 2,000 m. QA PASS — published
+      as a partial signal (cad_local/Pecos.delinquency.sales.json; reports/tax_delinquency/48371_sales_qa.json).
+      A sale list names property in suit and set for sale, not the delinquent roll; the PIA request for
+      the roll stands.'
     discovery:
       classification: DISCOVERY_MEDIUM
       checked: '2026-09-11'
@@ -15633,7 +15769,15 @@ counties:
         a handful of these, so this is the same finding on much more of the county''s own publishing.
         No delinquent tax roll, unpaid-account file or collector export appears in it.'
     last_verified: '2026-09-11'
-    notes: null
+    notes: 'SALE-LIST NAMESPACE (2026-09-15): Linebarger''s list names 1 Rusk property under accounts
+      shaped 99999-99999-99999-999999 (1) (digits as 9); ACRE''s Rusk apn is shaped 99999. The join runs
+      through the district crosswalk built from Rusk CAD''s certified roll export (crosswalk.py --from-taxroll;
+      keys: the prop_id as printed, zero-stripped and R-prefixed, and the geo id as printed, dashless,
+      zero-stripped, dotted and — for a parent tract alone under its prefix — without its final group).
+      Result: 1 of 1 attached, 1 corroborated by proximity, 0 detached as beyond 2,000 m. QA PASS — published
+      as a partial signal (cad_local/Rusk.delinquency.sales.json; reports/tax_delinquency/48401_sales_qa.json).
+      A sale list names property in suit and set for sale, not the delinquent roll; the PIA request for
+      the roll stands.'
     discovery:
       classification: DISCOVERY_MEDIUM
       checked: '2026-09-11'
@@ -15828,7 +15972,15 @@ counties:
         handful of these, so this is the same finding on much more of the county''s own publishing. No
         delinquent tax roll, unpaid-account file or collector export appears in it.'
     last_verified: '2026-09-11'
-    notes: null
+    notes: 'SALE-LIST NAMESPACE (2026-09-15): Linebarger''s list names 1 San Augustine property under
+      accounts shaped 99999-99999-99999-999999 (1) (digits as 9); ACRE''s San Augustine apn is shaped
+      99999. The join runs through the district crosswalk built from San Augustine CAD''s certified roll
+      export (crosswalk.py --from-taxroll; keys: the prop_id as printed, zero-stripped and R-prefixed,
+      and the geo id as printed, dashless, zero-stripped, dotted and — for a parent tract alone under
+      its prefix — without its final group). Result: 1 of 1 attached, 1 corroborated by proximity, 0 detached
+      as beyond 2,000 m. QA PASS — published as a partial signal (cad_local/San Augustine.delinquency.sales.json;
+      reports/tax_delinquency/48405_sales_qa.json). A sale list names property in suit and set for sale,
+      not the delinquent roll; the PIA request for the roll stands.'
     discovery:
       classification: DISCOVERY_MEDIUM
       checked: '2026-09-11'
@@ -19828,7 +19980,15 @@ counties:
       checked: '2026-09-11'
       saw: the pages actually read (22 of them, first six listed)
     last_verified: '2026-09-11'
-    notes: null
+    notes: 'SALE-LIST NAMESPACE (2026-09-15): Linebarger''s list names 17 Wood properties under accounts
+      shaped R99999 (16) and 99999 (1) (digits as 9); ACRE''s Wood apn is shaped 9999-9999-9999-99. The
+      join runs through the district crosswalk built from Wood CAD''s certified roll export (crosswalk.py
+      --from-taxroll; keys: the prop_id as printed, zero-stripped and R-prefixed, and the geo id as printed,
+      dashless, zero-stripped, dotted and — for a parent tract alone under its prefix — without its final
+      group). Result: 15 of 17 attached, 15 corroborated by proximity, 0 detached as beyond 2,000 m. QA
+      PASS — published as a partial signal (cad_local/Wood.delinquency.sales.json; reports/tax_delinquency/48499_sales_qa.json).
+      A sale list names property in suit and set for sale, not the delinquent roll; the PIA request for
+      the roll stands.'
     discovery:
       classification: PORTAL_ONLY
       checked: '2026-09-11'

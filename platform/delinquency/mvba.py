@@ -489,19 +489,42 @@ def rows_for(county: str, docs: dict) -> list:
     return rows
 
 
+def account_form(cfg: dict) -> tuple:
+    """What the registry says about how this county's MVBA sheet writes its
+    account, where a measurement established it: (rule text, digits) for a
+    sheet that writes the district prop_id followed by a fixed number of
+    digits (Freestone: 46729000001 for prop_id 46729, measured 23 of 23 on
+    the 2026-10-06 sheet); (None, 0) where the registry says nothing. A
+    number is never cut without that statement."""
+    form = ((cfg or {}).get("sale_list") or {}).get("mvba_account_form") or {}
+    try:
+        digits = int(form.get("prop_id_then_digits") or 0)
+    except (TypeError, ValueError):
+        digits = 0
+    if digits <= 0:
+        return None, 0
+    return (f"the district prop_id followed by {digits} digits — registry sale_list.mvba_account_form"
+            + (f" (measured: {form['measured']})" if form.get("measured") else "")), digits
+
+
 def records_for(county: str, fips: str, rows: list, source: dict) -> tuple[list, list, Counter, dict]:
     """DelinquentRecords for one county's listings. No point: the sheets are
     text, so `points` is empty and proximity cannot corroborate here."""
     records, rejects, excluded = [], [], Counter()
+    form, digits = account_form(source.get("registry_cfg") or {})
     for row in rows:
         acct = str(row.get("account_nbr") or "").strip()
         if not acct:
             rejects.append({"reason": "no account number on the listing", "uid": row.get("uid")})
             continue
         rid = row["uid"]
+        pid = rule = None
+        if digits and acct.isdigit() and len(acct) > digits:
+            pid, rule = acct[:-digits], form
         records.append(S.DelinquentRecord(
             county=county, county_fips=fips,
             source_account_number=acct, normalized_account_number=N.normalize_account(acct, county),
+            source_property_id=pid, property_id_rule=rule,
             tax_year=None, taxing_unit_name=None, taxing_unit_type="unknown",
             delinquent_status=S.STATUS_SALE, tax_suit_status=True, tax_suit_evidence=S.SUIT_CONFIRMED,
             foreclosure_status=True, tax_sale_status=True, tax_sale_stage=stage_text(row, row.get("sale_date")),

@@ -7557,6 +7557,58 @@ check(_undate(_gate_committed) == _undate(_gate_text),
       + ", ".join(f"{_k} {_v}" for _k, _v in sorted(_gate_total.items()))
       + ") — re-run it after editing a rule")
 
+# ---- taxroll_discover: a district site's file links are scored, never chosen
+import taxroll_discover as _td                                   # noqa: E402
+_td_page = ('<a href="/wp-content/uploads/2026/08/2026-Hill-CAD-Data-as-of-082726.zip">2026 Hill CAD Appraisal Data Export</a>'
+            '<a href="/wp-content/uploads/2026/07/2026-Hill-CAD-Certified-Mineral-Data.zip">Mineral Data Export</a>'
+            '<a href="/wp-content/uploads/2019/02/2019-Certified-Roll.xls">2019 certified roll</a>'
+            '<a href="/wp-content/uploads/2026/01/Board-Minutes.pdf">minutes</a>'
+            '<a href="mailto:x@y">mail</a><a href="/data-downloads/">Data Downloads</a>')
+_td_links = _td.links("https://hillcad.org/", _td_page)
+check(len(_td_links) == 4 and _td_links[0][0] == "https://hillcad.org/wp-content/uploads/2026/08/2026-Hill-CAD-Data-as-of-082726.zip"
+      and _td_links[0][1] == "2026 Hill CAD Appraisal Data Export",
+      "links are resolved against the page and mailto links are dropped")
+_td_files = [(u, t, _td.score(u, t)) for u, t in _td_links if _td.FILE_RX.search(u)]
+_td_best = max(_td_files, key=lambda x: x[2])
+check(_td_best[0].endswith("082726.zip") and _td.score(*_td_links[1][:2]) < _td_best[2]
+      and _td.score(*_td_links[2][:2]) < _td_best[2],
+      "the newest appraisal export outscores the mineral export and a 2019 roll; minutes are not a file candidate")
+check(_td.PAGE_RX.search("/data-downloads/ Data Downloads") and not _td.PAGE_RX.search("/about-us/ About"),
+      "only download, data, export, report and GIS pages are followed")
+
+# ---- deficit_repair: adds the keys the source yields that the enriched file lacks, touches nothing else
+import deficit_repair as _dr                                     # noqa: E402
+import tempfile as _drtmp, gzip as _drgz
+_dr_dir = _drtmp.mkdtemp()
+_dr_cty = os.path.join(_dr_dir, "Fakeville.json")
+with open(_dr_cty, "w", encoding="utf-8") as _fh:
+    json.dump({"A1": {"parcel.apn": "A1", "parcel.acres": 5.0, "parcel.flood_pct": 12.5},
+               "A2": {"parcel.apn": "A2", "parcel.acres": 1.0}}, _fh)
+_dr_scr = os.path.join(_dr_dir, "scratch.json")
+with open(_dr_scr, "w", encoding="utf-8") as _fh:
+    json.dump({"A1": {"parcel.apn": "A1", "parcel.acres": 5.0}, "A1#1": {"parcel.apn": "A1", "parcel.acres": 2.0},
+               "A3": {"parcel.apn": "A3", "parcel.acres": 9.0}}, _fh)
+_dr_out = _dr.merge("Fakeville", _dr_scr, "fake_48999_lp.zip", _dr_dir)
+_dr_after = json.load(open(_dr_cty, encoding="utf-8"))
+check(_dr_out["added"] == 2 and _dr_out["on_disk_before"] == 2 and _dr_out["on_disk_after"] == 4 and _dr_out["source_yields"] == 3
+      and _dr_out["not_in_source"] == 1,
+      "two recovered grounds are added; a parcel on disk that today's source lacks is counted, never removed")
+check(_dr_after["A1"] == {"parcel.apn": "A1", "parcel.acres": 5.0, "parcel.flood_pct": 12.5} and "A2" in _dr_after
+      and _dr_after["A1#1"]["parcel.acres"] == 2.0 and "deficit_repair" in _dr_after["A1#1"]["parcel.repair_note"]
+      and "parcel.flood_pct" not in _dr_after["A3"] and list(_dr_after) == ["A1", "A2", "A1#1", "A3"],
+      "the stamped record keeps every field, the recovered ones carry the note and no pass field, and order is stable")
+_dr_out2 = _dr.merge("Fakeville", _dr_scr, "fake_48999_lp.zip", _dr_dir)
+check(_dr_out2["added"] == 0 and json.load(open(_dr_cty, encoding="utf-8")) == _dr_after,
+      "a second repair adds nothing and rewrites nothing")
+_dr_gz = os.path.join(_dr_dir, "Gzipville.json")
+with _drgz.open(_dr_gz, "wt", encoding="utf-8") as _fh:
+    json.dump({"B1": {"parcel.apn": "B1"}}, _fh)
+with open(_dr_scr, "w", encoding="utf-8") as _fh:
+    json.dump({"B1": {"parcel.apn": "B1"}, "B2": {"parcel.apn": "B2"}}, _fh)
+_dr.merge("Gzipville", _dr_scr, "g.zip", _dr_dir)
+check(_cio.is_gzipped(_dr_gz) and set(_cio.load(_dr_gz)) == {"B1", "B2"},
+      "a county kept compressed stays compressed after a repair")
+
 if _fails:                                                      # the blocks after the mid-file gate count too
     print(f"{len(_fails)} FAILED")
     sys.exit(1)

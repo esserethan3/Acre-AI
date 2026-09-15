@@ -79,3 +79,4 @@ incoming/*
 .claude/settings.local.json
 data/gwdb/raw/
 data/gwdb/*.parquet
+data/gwdb/well_summary.json

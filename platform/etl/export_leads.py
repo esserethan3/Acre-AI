@@ -539,6 +539,7 @@ def feature(t: dict, rank: int, vet: dict | None = None,
             props["notes"] = "; ".join(notes)
         props["utilities"] = LINES["utilities"](site)
         props["groundwater"] = LINES["groundwater"](site)
+        props["groundwater_evidence"] = LINES["groundwater_evidence"](site)
         props["streams"] = LINES["streams"](site)
         props["road"] = LINES["road"](site)
         props["bridges"] = LINES["bridges"](site)

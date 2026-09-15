@@ -1,8 +1,8 @@
 {
  "ambiguous": 0,
- "attached": 0,
+ "attached": 6,
  "by_match_confidence": {
-  "UNMATCHED": 6
+  "EXACT": 6
  },
  "by_sale_type": {
   "STRUCK OFF": 6
@@ -10,7 +10,7 @@
  "by_status": {
   "Available for Future Sale": 6
  },
- "checked_at": "2026-09-14",
+ "checked_at": "2026-09-15",
  "county": "Aransas",
  "county_fips": "48007",
  "deferred_records": 0,
@@ -18,54 +18,45 @@
  "duplicate_count": 0,
  "excluded": {},
  "excluded_not_real_by_master": 0,
- "findings": [
-  {
-   "message": "the source file is byte-identical to the last run \u2014 the county has not republished",
-   "severity": "WARN"
-  },
-  {
-   "message": "none of the 6 live listings matched a parcel \u2014 the account identifier does not line up with this county's apn (or the crosswalk does not reach it); nothing is published",
-   "severity": "FAIL"
-  }
- ],
+ "findings": [],
  "geo": {
-  "agreement": null,
-  "agrees": 0,
+  "agreement": 1.0,
+  "agrees": 6,
   "conflicts": 0,
   "means": "proximity corroboration: `agrees` counts matched listings whose geocoded point lies within 2,000 m of the matched parcel's centroid; it corroborates a match made on the identifier and never makes one, and it does not place the point on the parcel",
   "tolerance_m": 2000.0,
   "unverifiable": 0
  },
- "identifier_basis": "default",
- "identifier_basis_text": "verbatim equality of the listing's account and ACRE's apn \u2014 no county rule, crosswalk or registry statement; the namespace is established only by the listings corroborated here",
+ "identifier_basis": "crosswalk",
+ "identifier_basis_text": "a crosswalk from the collector's account to the parcel (EXACT, 50,146 keys: the appraisal district's certified roll export prints its account (prop_id) beside the parcel's geo_id in the same row; the geo_id is ACRE's apn) \u2014 data/tax_delinquency/crosswalks or cad_local/crosswalks",
  "invalid_record_count": 0,
  "kind": "sale_list",
  "listings": 6,
  "live_listings": 6,
- "match_rate": 0.0,
+ "match_rate": 1.0,
  "max_tax_year": null,
  "means": "a tax-sale list names properties in the foreclosure process; a parcel absent from it is not thereby current, and this county's count is kept apart from the seven",
  "min_tax_year": null,
- "parcels_named": 0,
+ "parcels_named": 6,
  "parsed_record_count": 6,
  "parser": "tx_lgbs_tax_sales_v1",
  "partial_signal": true,
  "provider": "Linebarger Goggan Blair & Sampson, LLP",
  "provider_key": "lgbs",
- "publishable": false,
+ "publishable": true,
  "reconciliation": null,
  "reject_reasons": [],
- "sha256": "fa7df9ec4ebb7d2ba703de907f8609647095ef5fec3190d0fcbb6d3d312fd71a",
+ "sha256": "67bf5bcece0fe4021a5893182555b9fdb65f119840ab91f344c99e221d291a06",
  "snapshot": {
-  "manifest": "cad_local/raw/tax_delinquency/lgbs/2026-09-14/manifest.20260914T181317.json",
-  "replayed_at": "2026-09-14T18:59:35+00:00",
-  "retrieved_at": "2026-09-14T18:13:17+00:00"
+  "manifest": "cad_local/raw/tax_delinquency/lgbs/2026-09-15/manifest.20260915T143504.json",
+  "replayed_at": null,
+  "retrieved_at": "2026-09-15T14:35:04+00:00"
  },
- "source_date": "2026-09-14",
+ "source_date": "2026-09-15",
  "source_record_count": 6,
  "source_url": "https://taxsales.lgbs.com/api/property_sales/?area=TX",
  "sum_base_tax": "0",
  "sum_total_due": "0",
  "unknown_status_records": 0,
- "unmatched": 6
+ "unmatched": 0
 }

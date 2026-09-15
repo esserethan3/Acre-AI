@@ -4351,7 +4351,16 @@ check(_rs["disk_gb"] > 0 and (_rs["mem_gb"] is None or _rs["mem_gb"] > 0) and "G
 _ic.DISK_WARN_GB = 10 ** 6
 check(_ic.resources()["warn"] and "LOW" in _ic.resources_line(), "and shouts when either is under the line")
 _ic.DISK_WARN_GB = 3.0
-check(_ic.disk_fits(1.0) and not _ic.disk_fits(10 ** 9), "a county is admitted only when twice its plain size plus a margin is free on the disk")
+# The host's free disk is not a fixture — on a full container the real number
+# sat under the 3 GB margin and failed the rule's test for the disk's sake.
+# Pin it at 6 GB so what is tested is the rule.
+_svfs0 = _ic.os.statvfs
+_ic.os.statvfs = lambda p: type("SV", (), {"f_bavail": 6 * 10 ** 9 // 4096, "f_frsize": 4096})()
+try:
+    check(_ic.disk_fits(1.0) and not _ic.disk_fits(10 ** 9),
+          "a county is admitted only when twice its plain size plus a margin is free on the disk (free disk pinned at 6 GB)")
+finally:
+    _ic.os.statvfs = _svfs0
 
 print()
 print("driver: orphaned temp files are swept")

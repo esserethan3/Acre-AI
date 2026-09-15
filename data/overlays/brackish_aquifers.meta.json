@@ -1,0 +1,9 @@
+{
+ "source": "Texas Water Development Board \u2014 BRACS, Texas brackish aquifers (polygons)",
+ "source_url": "https://www.twdb.texas.gov/groundwater/bracs/doc/Texas_brackish_aquifers_polygons.zip",
+ "vintage": "Texas_brackish_aquifers_2024_nad83 (server Last-Modified 2024-08-20)",
+ "note": "TWDB_AQ names the aquifer the BRACS program maps as holding brackish (1,000\u201310,000 mg/L TDS) groundwater somewhere in the polygon; the salinity at a point is the nearest measured TDS (gwdb_bulk), not this extent. Feeds parcel.brackish_aquifer (gwcontext_bulk).",
+ "retrieved": "2026-09-15",
+ "features": 174,
+ "simplify_tolerance_m": 300
+}

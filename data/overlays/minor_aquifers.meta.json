@@ -1,0 +1,9 @@
+{
+ "source": "Texas Water Development Board \u2014 Minor Aquifers",
+ "source_url": "https://www.twdb.texas.gov/mapping/gisdata/doc/minor_aquifers.zip",
+ "vintage": "Minor_Aquifers_100417 (file dated 2017-10-04; server Last-Modified 2017-12-15)",
+ "note": "AQU_NAME is the minor aquifer; AQUIFER 1 = outcrop, 2 = subcrop (downdip), the coding the shipped Minor_Aquifers.lyr legend labels. Feeds parcel.minor_aquifer and parcel.minor_aquifer_zone (gwcontext_bulk).",
+ "retrieved": "2026-09-15",
+ "features": 453,
+ "simplify_tolerance_m": 200
+}

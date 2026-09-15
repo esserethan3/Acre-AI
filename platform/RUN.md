@@ -153,6 +153,8 @@ python3 platform/bulk/build_debt.py                 # Bond Review Board: what ea
 python3 platform/bulk/build_wells.py [--county X]   # TWDB driller's reports and plugging reports (wells.json gitignored; .meta.json committed)
 python3 platform/bulk/build_gwdb.py [--no-download]   # TWDB Groundwater Database: observation wells, water levels, chemistry, well tests (parquet gitignored; gwdb.meta.json committed)
 python3 platform/bulk/gwdb_bulk.py --summarize; python3 platform/bulk/gwdb_bulk.py --counties A,B [--redo]   # nearest-well water level, trend, chemistry and yield per parcel — nearby evidence, ledger cad_local/.gwdb_done.json
+python3 platform/bulk/build_overlays.py <dir of TWDB shapefiles>   # overlays incl. minor aquifers, GMAs, BRACS brackish extents (projected layers are reprojected)
+python3 platform/bulk/gwcontext_bulk.py --county X   # aquifer outcrop/downdip, minor aquifer, GMA, brackish extent per parcel (chain pass gwcontext)
 python3 platform/bulk/build_fiber.py                # FCC Form 477 fiber-to-the-premises by 2010 census block (fiber_bulk stamps it)
 python3 platform/bulk/roll_diff.py --county Llano [--vintage 2023]   # the roll against the earlier StratMap vintage: new, changed hands, turnover within a mile
 python3 platform/bulk/roll_diff.py --tenure --counties Llano,Burnet --skip-done   # the tenure bracket against the 2019 and 2022 vintages (ownership.tenure_min/max_years)

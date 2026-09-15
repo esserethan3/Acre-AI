@@ -97,12 +97,69 @@ water demand, and that rule does not exist yet.
 the intake chain is working on are stamped after the chain leaves them; the
 pass is registered in the chain's pass order for future runs.
 
+## Groundwater setting (`gwcontext_bulk`, fields `parcel.aquifer_zone`, `parcel.minor_aquifer`, `parcel.minor_aquifer_zone`, `parcel.gma`, `parcel.brackish_aquifer`, `parcel.gw_context_vintage`)
+
+**Sources.** TWDB's own boundary files, converted by `build_overlays.py`
+into `data/overlays/` with a meta sidecar each: the major aquifers the
+designations pass already reads (2007 file; polygons carry `AQUIFER` 1 =
+outcrop, 2 = subcrop, the coding the shipped `NEW_major_aquifers.lyr` legend
+labels; 30 of 139 polygons carry 0, written "unclassified"), the minor
+aquifers (Minor_Aquifers_100417, same coding), the Groundwater Management
+Areas (TWDB_GMAs_05212021) and the BRACS brackish-aquifer extents
+(Texas_brackish_aquifers_2024_nad83). The GMA and minor-aquifer files ship in
+TWDB's "GAM" Albers projection and are reprojected to lon/lat on conversion.
+
+**What a parcel gets.** For each mapped major aquifer under the centroid,
+whether the parcel is on its outcrop (at the surface, recharging where it
+rains) or its downdip (buried, confined, deeper to reach); the minor
+aquifer(s) there and their zone; the GMA number — the planning area whose
+districts adopt desired future conditions and receive modeled available
+groundwater, which says who plans, never how much this parcel may pump; and
+whether BRACS maps brackish water in an aquifer somewhere within an extent
+that covers the centroid — an extent, not a salinity; the salinity nearest
+the parcel is the evidence line's measured TDS. NONE is written where no
+polygon holds the centroid, so an absence is a statement, not a blank.
+
+**Modeled available groundwater and desired future conditions — research,
+not yet stamped.** The figures in force come from the 2021 joint-planning
+cycle's GAM Run MAG reports (GR21-007 to GR21-021, one per GMA, at
+twdb.texas.gov/groundwater/docs/GAMruns/), whose tables give MAG in
+acre-feet per year by decade (2020–2080) by groundwater conservation district
+and county, and by county, river basin and regional water planning area;
+the 2026 cycle's DFCs and MAGs are in preparation
+(twdb.texas.gov/groundwater/dfc/2026jointplanning.asp). Reading the PDF
+tables into a county × aquifer × GMA table is the next step; when stamped it
+will be labelled as the GMA's planning quantity for the county-aquifer,
+never as an allocation to a parcel or a legal ceiling on a well.
+
+## Research status of the next priorities (2026-09-15)
+
+- **Utility capacity and service constraints.** TCEQ's Drinking Water Watch
+  is decommissioned; its replacement, the Drinking Water Viewer
+  (dwv.tceq.texas.gov), is a script-only application with no bulk export
+  reachable from here. The PUC's Water Utility Database page has moved
+  (404). What is reachable and already integrated is EPA SDWIS
+  (`build_pws.py`): population served, connections, primary source and
+  violations per public water system — reported system size, which is not
+  capacity, not tap availability and not a will-serve commitment. Those
+  three stay with the water verification workflow's requests.
+- **CCN-release screening (Water Code §13.254, §13.2541).** The statute
+  site (statutes.capitol.texas.gov) serves a script-only shell to this
+  environment; the section text could not be read here, so nothing is
+  encoded. Verify the current text (the 2023 amendments changed the county
+  list and the acreage threshold) before any rule is written.
+- **Surface-water rights and WAM.** TCEQ's water-rights database is
+  published as `wractive.xlsx` / `wrinactive.xlsx` (verified 2026-09-14,
+  1.0 MB) with a data dictionary and water-use data workbooks; the points of
+  diversion the platform already stamps (`parcel.water_right_m`,
+  `parcel.water_right_id`) can be joined to it by water-right number for the
+  authorized amount, purpose and priority date. WAM Run 3 availability was
+  not yet located as a download.
+
 ## Not yet built (in order)
 
-1. Regional context: TWDB Modeled Available Groundwater and adopted Desired
-   Future Conditions per GMA, county and aquifer; minor aquifers; outcrop
-   versus downdip; BRACS salinity zones — as context with vintages, never as
-   a parcel's allocation.
+1. Modeled Available Groundwater and Desired Future Conditions per GMA,
+   county and aquifer, parsed from the GAM Run MAG reports (above).
 2. Utility capacity and service constraints tied to CCN identifiers
    (reported capacity, available capacity, tap availability and a will-serve
    commitment kept distinct).

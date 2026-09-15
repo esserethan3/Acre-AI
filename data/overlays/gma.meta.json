@@ -1,0 +1,9 @@
+{
+ "source": "Texas Water Development Board \u2014 Groundwater Management Areas",
+ "source_url": "https://www.twdb.texas.gov/mapping/gisdata/doc/gma.zip",
+ "vintage": "TWDB_GMAs_05212021 (2021-05-21)",
+ "note": "GMAnum 1\u201316. The GMA is the planning area whose districts adopt desired future conditions and receive modeled available groundwater; it is context for a parcel, never an allocation. Feeds parcel.gma (gwcontext_bulk).",
+ "retrieved": "2026-09-15",
+ "features": 16,
+ "simplify_tolerance_m": 200
+}

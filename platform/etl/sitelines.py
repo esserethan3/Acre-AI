@@ -777,6 +777,28 @@ def groundwater_line(r: dict) -> str | None:
         bits.append(f"{r['parcel.pgma']} — TCEQ priority groundwater management area")
     if r.get("parcel.lcra_wqz"):
         bits.append("LCRA Water Quality Zone — impervious cover past 10,000 sq ft needs an LCRA permit")
+    # the setting, from gwcontext_bulk: at the surface or buried, the minor
+    # aquifer beside it, who plans for it, and whether TWDB maps brackish
+    # water in the aquifer somewhere beneath
+    zone = r.get("parcel.aquifer_zone")
+    if zone and str(zone).upper() != "NONE":
+        z = str(zone)
+        if "downdip" in z and "outcrop" not in z:
+            bits.append(f"on the aquifer's downdip ({z}) — buried under younger rock, confined and deeper to reach")
+        elif "outcrop" in z and "downdip" not in z:
+            bits.append(f"on the aquifer's outcrop ({z}) — the aquifer at the surface, recharging where it rains")
+        else:
+            bits.append(f"aquifer zone {z}")
+    minor = r.get("parcel.minor_aquifer")
+    if minor and str(minor).upper() != "NONE":
+        mz = r.get("parcel.minor_aquifer_zone")
+        bits.append(f"minor aquifer {minor}" + (f" ({mz})" if mz and str(mz).upper() != "NONE" else ""))
+    gma = r.get("parcel.gma")
+    if gma and str(gma).upper() != "NONE":
+        bits.append(f"Groundwater Management Area {gma} plans the desired future conditions here")
+    brack = r.get("parcel.brackish_aquifer")
+    if brack and str(brack).upper() != "NONE":
+        bits.append(f"TWDB maps brackish water in the {brack} somewhere within this extent (BRACS) — the nearest measured TDS is the evidence line's, not this")
     return " · ".join(bits) + " — TWDB and TCEQ boundaries; yield is a driller's question"
 
 

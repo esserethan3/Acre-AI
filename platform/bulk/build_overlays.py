@@ -32,6 +32,21 @@ if not os.path.isdir(os.path.dirname(OUT)):
 
 # name -> (shapefile relpath under src_dir, tolerance_m, metadata)
 LAYERS = {
+    "minor_aquifers": ("minor_aquifers/Minor_Aquifers.shp", 200, {
+        "source": "Texas Water Development Board — Minor Aquifers",
+        "source_url": "https://www.twdb.texas.gov/mapping/gisdata/doc/minor_aquifers.zip",
+        "vintage": "Minor_Aquifers_100417 (file dated 2017-10-04; server Last-Modified 2017-12-15)",
+        "note": "AQU_NAME is the minor aquifer; AQUIFER 1 = outcrop, 2 = subcrop (downdip), the coding the shipped Minor_Aquifers.lyr legend labels. Feeds parcel.minor_aquifer and parcel.minor_aquifer_zone (gwcontext_bulk)."}),
+    "gma": ("gma/TWDB_GMAs_05212021.shp", 200, {
+        "source": "Texas Water Development Board — Groundwater Management Areas",
+        "source_url": "https://www.twdb.texas.gov/mapping/gisdata/doc/gma.zip",
+        "vintage": "TWDB_GMAs_05212021 (2021-05-21)",
+        "note": "GMAnum 1–16. The GMA is the planning area whose districts adopt desired future conditions and receive modeled available groundwater; it is context for a parcel, never an allocation. Feeds parcel.gma (gwcontext_bulk)."}),
+    "brackish_aquifers": ("brackish/Texas_brackish_aquifers_2024_nad83.shp", 300, {
+        "source": "Texas Water Development Board — BRACS, Texas brackish aquifers (polygons)",
+        "source_url": "https://www.twdb.texas.gov/groundwater/bracs/doc/Texas_brackish_aquifers_polygons.zip",
+        "vintage": "Texas_brackish_aquifers_2024_nad83 (server Last-Modified 2024-08-20)",
+        "note": "TWDB_AQ names the aquifer the BRACS program maps as holding brackish (1,000–10,000 mg/L TDS) groundwater somewhere in the polygon; the salinity at a point is the nearest measured TDS (gwdb_bulk), not this extent. Feeds parcel.brackish_aquifer (gwcontext_bulk)."}),
     "gcd": ("GCD_Shapefiles/TWDB_GCD_NOV2019.shp", 100, {
         "source": "Texas Water Development Board — Groundwater Conservation Districts",
         "source_url": "https://www.twdb.texas.gov/mapping/gisdata/doc/GCD_Shapefiles.zip",
@@ -63,6 +78,31 @@ LAYERS = {
 }
 
 
+def _to_lonlat(shp_path: str):
+    """A transformer to WGS84 lon/lat when the shapefile's .prj is a PROJECTED
+    system, else None. TWDB ships its GMA and minor-aquifer layers in its "GAM"
+    Albers projection (feet); the overlays are lon/lat, and a projected layer
+    written unconverted hits nothing — Comanche came back with no GMA."""
+    prj = os.path.splitext(shp_path)[0] + ".prj"
+    if not os.path.exists(prj):
+        return None
+    with open(prj, encoding="utf-8", errors="replace") as fh:
+        wkt = fh.read().strip()
+    if not wkt.upper().startswith("PROJCS"):
+        return None
+    from pyproj import CRS, Transformer
+    return Transformer.from_crs(CRS.from_wkt(wkt), "EPSG:4326", always_xy=True)
+
+
+def _reproject(geom: dict, tr) -> dict:
+    def conv(coords):
+        if coords and isinstance(coords[0], (int, float)):
+            x, y = tr.transform(coords[0], coords[1])
+            return [x, y]
+        return [conv(c) for c in coords]
+    return {"type": geom["type"], "coordinates": conv(geom["coordinates"])}
+
+
 def convert(src_dir: str) -> None:
     os.makedirs(OUT, exist_ok=True)
     for name, (rel, tol, meta) in LAYERS.items():
@@ -73,8 +113,11 @@ def convert(src_dir: str) -> None:
         r = shapefile.Reader(path)
         fields = [f[0] for f in r.fields[1:]]
         feats = []
+        to_dd = _to_lonlat(path)
         for sr in r.shapeRecords():
             geom = sr.shape.__geo_interface__
+            if to_dd is not None:
+                geom = _reproject(geom, to_dd)
             g = simplify_geometry(geom, tol, nd=5)
             if g is None:
                 continue

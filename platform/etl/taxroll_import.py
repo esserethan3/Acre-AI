@@ -102,6 +102,12 @@ def _rec(cls: str, mkt: float, land: float, assessed: float | None, agu: float, 
     if tot and "TOT" not in codes:
         codes.append("TOT"); codes.sort()
     out = {"ex": (None if unknown_ex else codes), "sa": sa, "mkt": round(mkt), "tot": tot, "cls": cls or None}
+    # THE LAND VALUE TRAVELS. StratMap's LAND_VALUE is empty for a third of the
+    # state (Tarrant, Travis, Williamson, El Paso, Cameron, Smith …), and the
+    # district's own roll prints it on every account; the tax-roll pass stamps
+    # it where the county file has none, so land_value_per_acre can be measured.
+    if land and land > 0:
+        out["land"] = round(land)
     if sa == "open-space":
         if agu > 0:
             out["agu"] = round(agu)                              # absent where the export carries no productivity value

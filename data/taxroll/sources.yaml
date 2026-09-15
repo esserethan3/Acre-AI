@@ -43,6 +43,16 @@ counties:
       link text '2026 Borden CAD Certified Appraisal Roll – Real-Personal – Excel', score 20); the importer sniffs the format
       and refuses what it cannot read
     url: https://bordencad.org/wp-content/uploads/2026/07/2026-Borden-CAD-Certified-Appraisal-Roll-Real-Personal-Excel-20260716_101715.csv
+  Brazoria:
+    district: auto
+    note: Brazoria CAD's 'Tax Roll and GIS Downloads' page (https://brazoriacad.org/public-gis-and-property-data-downloads/)
+      links '2026 Certified Roll Data' to a pCloud share holding (A) CURRENT CERTIFIED ROLL / <year>_CERTIFIED_ROLL / <date>_<year>_BRAZORIA_COUNTY_CERTIFIED.zip
+      — the PACS Appraisal Export Layout 8.0.34 (APPRAISAL_INFO.TXT, 2.4 GB inside a 200 MB zip); the sweep resolves the share
+      through pCloud's public-link API and takes the newest file the pick pattern names. The district also posts a ProTax
+      CAMA export (Protax_<date>.zip) which carries land and improvement detail but no exemptions and no geo id on most tables,
+      so it is not the roll read here. Found 2026-09-15.
+    pick: (?i)_BRAZORIA_COUNTY_CERTIFIED\.zip$
+    url: https://u.pcloud.link/publink/show?code=kZYMUV7ZD6GgiyP3moR0gLKHGc1l5Qd0c9xV
   Brazos:
     district: auto
     url: https://brazoscad.org/wp-content/uploads/2026/08/2026-CERTIFIED-ROLL-TOTALS-ALL-ENTITIES.zip
@@ -58,6 +68,12 @@ counties:
   Caldwell:
     district: auto
     url: https://caldwellcad.org/wp-content/uploads/2025/07/2025-Caldwell-CAD-Certified-Export-FILES.zip
+  Cameron:
+    district: auto
+    note: 'found 2026-09-15 on Cameron CAD''s own data page (https://www.cameroncad.org/Pages/Data): ''2026 Certified Appraisal
+      Export'', beside a JSON export (1.37 GB) and a GCC export; the district''s file, 201 MB, dated 2026-07-23; the importer
+      sniffs the format'
+    url: https://www.cameroncad.org/cad/exports/certified/2026/cameron-2026-certified-appraisal-export-20260723.zip
   Camp:
     district: auto
     url: https://campcad.org/wp-content/uploads/2026/07/2026-CAMP-CAD-AS-OF-CERTIFICATION.zip

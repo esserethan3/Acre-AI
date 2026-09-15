@@ -28,6 +28,12 @@ For every parcel whose account is in the district's export:
                                three years' difference plus 5% a year interest
                                (Tax Code 23.55 as amended by HB 1743, 2019),
                                at today's values and rate — an estimate
+    parcel.land_value          the roll's land value, ONLY where the county
+                               file carries none (StratMap prints no
+                               LAND_VALUE for a third of the state); a value
+                               the converter set is never overwritten
+    parcel.land_value_per_acre land value over gross acres, wherever both
+                               are known on a parcel the roll names
     parcel.taxroll_asof        the district, roll year and file date the
                                stamps came from
     parcel.taxroll_note        why something above is missing: the district's
@@ -104,6 +110,13 @@ def stamps_for(rec: dict, tr: dict, rate: float | None, asof: str) -> dict:
         out["parcel.taxroll_note"] = str(tr["note"])
     if ex is not None:                                           # None: the export names no exemptions at all — say nothing, not "none"
         out["parcel.exemptions"] = ",".join(ex); out["parcel.homestead"] = "HS" in ex
+    have_land = isinstance(rec.get("parcel.land_value"), (int, float)) and rec["parcel.land_value"] > 0
+    if not have_land and isinstance(tr.get("land"), (int, float)) and tr["land"] > 0:
+        out["parcel.land_value"] = float(tr["land"]); have_land = True
+    land_now = out.get("parcel.land_value", rec.get("parcel.land_value"))
+    acres = rec.get("parcel.gross_acres")
+    if have_land and isinstance(acres, (int, float)) and acres > 0:
+        out["parcel.land_value_per_acre"] = round(float(land_now) / float(acres))
     if out.get("parcel.special_appraisal") == "open-space":
         agu, agm = tr.get("agu"), tr.get("agm")
         if agu is not None:
@@ -127,8 +140,8 @@ def run(county: str, dry: bool = False, cad_dir: str = CAD) -> dict:
     meta = tax.pop("_meta", {})
     asof = source_line(meta)
     was_gz = cadio.is_gzipped(path)
-    data, st = cadio.read_lite(path, ("parcel.in_city", "parcel.school_district"))
-    updates, n_sa, n_tot, n_hs, n_roll, unmatched, n_amb = {}, 0, 0, 0, 0, 0, 0
+    data, st = cadio.read_lite(path, ("parcel.in_city", "parcel.school_district", "parcel.land_value", "parcel.gross_acres"))
+    updates, n_sa, n_tot, n_hs, n_roll, unmatched, n_amb, n_land = {}, 0, 0, 0, 0, 0, 0, 0
     rates = {}
     for apn, r in data.items():
         tr = tax.get(apn)
@@ -143,8 +156,9 @@ def run(county: str, dry: bool = False, cad_dir: str = CAD) -> dict:
         n_sa += u.get("parcel.special_appraisal") == "open-space"; n_tot += bool(u.get("parcel.tax_exempt")); n_hs += bool(u.get("parcel.homestead"))
         n_roll += "parcel.rollback_est" in u
         n_amb += "parcel.taxroll_note" in u
+        n_land += "parcel.land_value" in u
     summary = {"status": "ok", "parcels": len(data), "stamped": len(updates), "unmatched": unmatched, "open_space": n_sa,
-               "rollback_estimated": n_roll, "total_exempt": n_tot, "homestead": n_hs, "ambiguous": n_amb, "asof": asof}
+               "rollback_estimated": n_roll, "total_exempt": n_tot, "homestead": n_hs, "ambiguous": n_amb, "land_value_filled": n_land, "asof": asof}
     if not dry:
         cadio.stamp(path, updates, st, drop=FIELDS)
         if was_gz:
@@ -167,7 +181,7 @@ def main() -> None:
             print(f"{c:<14} taxroll {s['status']}  {s['why']}", flush=True); continue
         print(f"{c:<14} taxroll ok  {s['parcels']:>9,} parcels  stamped {s['stamped']:>9,}  not in the export {s['unmatched']:>7,}  "
               f"open-space {s['open_space']:>7,} (rollback estimated on {s['rollback_estimated']:,})  totally exempt {s['total_exempt']:>7,}  "
-              f"homestead {s['homestead']:>9,}  {s['asof']}  ({s['secs']}s)", flush=True)
+              f"homestead {s['homestead']:>9,}  land value filled {s.get('land_value_filled', 0):>7,}  {s['asof']}  ({s['secs']}s)", flush=True)
 
 
 if __name__ == "__main__":

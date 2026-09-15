@@ -422,8 +422,12 @@ def _status(passes: list[str]) -> None:
 
 
 def main() -> None:
+    global DISK_MARGIN_MB
     ap = argparse.ArgumentParser()
     ap.add_argument("--workers", type=int, default=3)
+    ap.add_argument("--disk-margin-mb", type=float, default=DISK_MARGIN_MB,
+                    help="free disk kept clear beyond twice the county's plain size before a county is admitted "
+                         f"(default {DISK_MARGIN_MB:.0f}); lower it only with one worker on a box whose whole allowance is smaller")
     ap.add_argument("--passes", default=",".join(ORDER))
     ap.add_argument("--counties", help="comma-separated; default every county on disk")
     ap.add_argument("--mark", metavar="PASS", help="record PASS as ok for --counties without running")
@@ -455,6 +459,7 @@ def main() -> None:
         print(f"marked {args.mark} ok on {len([c for c in (args.counties or '').split(',') if c])} counties")
         return
     counties = counties_on_disk()
+    DISK_MARGIN_MB = float(args.disk_margin_mb)
     if args.redo:
         with _lock:
             ledger = _load(LEDGER)

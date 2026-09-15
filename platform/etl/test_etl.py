@@ -5443,6 +5443,16 @@ check(_stamps["parcel.special_appraisal"] == "open-space" and _stamps["parcel.ex
       and abs(_tb.ROLLBACK_FACTOR - 3.3) < 1e-9,
       "the saving is the value difference at the rate, the rollback three years of it with 5%, 10% and 15% interest (Tax Code 23.55)")
 _s2 = _tb.stamps_for({}, _w["R005457"], None, "x")
+# the roll's land value fills a county file that has none, never one that has; per-acre where both are known
+_lr = _ti._rec("A1", 250000, 60000, 250000, 0, [])
+check(_lr.get("land") == 60000 and "land" not in _ti._rec("A1", 1000, 0, 1000, 0, []), "the record keeps the export's land value, and nothing where the export prints none")
+_ls = _tb.stamps_for({"parcel.gross_acres": 4.0}, _lr, None, "x")
+check(_ls["parcel.land_value"] == 60000.0 and _ls["parcel.land_value_per_acre"] == 15000, "a parcel without a land value takes the roll's, and per acre is measured")
+_ls2 = _tb.stamps_for({"parcel.land_value": 80000.0, "parcel.gross_acres": 4.0}, _lr, None, "x")
+check("parcel.land_value" not in _ls2 and _ls2["parcel.land_value_per_acre"] == 20000, "the converter's land value stands; per acre is measured from it")
+_ls3 = _tb.stamps_for({"parcel.land_value": 0, "parcel.gross_acres": 0}, _lr, None, "x")
+check(_ls3["parcel.land_value"] == 60000.0 and "parcel.land_value_per_acre" not in _ls3, "a zero land value is none; no acres, no per-acre figure")
+check("parcel.land_value" not in _tb.FIELDS, "the land value is not among the fields the pass drops before it stamps, so a re-run never erases the converter's")
 check(_s2["parcel.exemptions"] == "HS" and _s2["parcel.homestead"] is True and _s2["parcel.special_appraisal"] == "none" and "parcel.rollback_est" not in _s2,
       "a homestead with no special appraisal: no rollback field, the homestead flag set")
 check(_tb.run("Nowhere", cad_dir=_td)["status"] == "no_export", "a county without a district export is left as it is and the pass says so")
@@ -7659,3 +7669,25 @@ if _fails:                                                      # the blocks aft
     print(f"{len(_fails)} FAILED")
     sys.exit(1)
 print("all ETL transform tests passed")
+
+# ---------------------------------------------------------------- the sweep reads a pCloud share and a file already on disk
+print()
+print("taxroll_sweep: a district that keeps its roll on a pCloud share")
+import taxroll_sweep as _sw
+check(_sw.is_pcloud_share("https://u.pcloud.link/publink/show?code=kZYMUV7ZD6GgiyP3moR0gLKHGc1l5Qd0c9xV") and not _sw.is_pcloud_share("https://brazoriacad.org/x.zip"),
+      "a pCloud public link is recognised by its host and code; a plain file url is not")
+check(_sw.pcloud_code("https://u.pcloud.link/publink/show?code=abc123") == "abc123" and _sw.pcloud_code("https://u.pcloud.link/publink/show") is None,
+      "the share code is read from the link's query")
+_tree = {"isfolder": True, "name": "(A) CURRENT CERTIFIED ROLL", "contents": [
+    {"isfolder": True, "name": "2025_CERTIFIED_ROLL", "contents": [
+        {"fileid": 1, "name": "2025-07-25_2025_BRAZORIA_COUNTY_CERTIFIED.zip", "modified": "Fri, 25 Jul 2025 20:39:01 +0000"}]},
+    {"isfolder": True, "name": "2026_CERTIFIED_ROLL", "contents": [
+        {"fileid": 2, "name": "2026-07-23_2026_BRAZORIA_COUNTY_CERTIFIED.zip", "modified": "Thu, 23 Jul 2026 16:41:37 +0000"},
+        {"fileid": 3, "name": "2026_Certified_Mineral_Roll.zip", "modified": "Thu, 23 Jul 2026 14:48:42 +0000"}]},
+    {"fileid": 4, "name": "EXAMPLE OF DATA USAGE FOR GIS.pdf", "modified": "Thu, 13 Jun 2019 19:39:28 +0000"}]}
+_files = _sw.pcloud_files(_tree)
+check(sorted(f["fileid"] for f in _files) == [1, 2, 3, 4], "every file under the share's folders is listed, folders flattened")
+_pick = _sw.pick_newest(_files, r"(?i)_BRAZORIA_COUNTY_CERTIFIED\.zip$")
+check(_pick and _pick["fileid"] == 2, "the newest file matching the pattern wins by the share's own modified time — the mineral roll and the pdf do not match")
+check(_sw.pick_newest(_files, r"NOTHING") is None, "no match is None, not the newest file of any name")
+check(_sw.pick_newest(_files, None)["fileid"] == 2, "without a pattern the default names a CERTIFIED zip")

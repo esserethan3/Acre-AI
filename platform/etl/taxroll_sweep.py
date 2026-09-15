@@ -19,6 +19,7 @@ sys.path.insert(0, os.path.join(ROOT, "platform", "etl")); sys.path.insert(0, os
 import taxroll_import as ti                                          # noqa: E402
 import taxroll_bulk as tb                                            # noqa: E402
 
+CA = "/root/.ccr/ca-bundle.crt"
 CAD = os.path.join(ROOT, "cad_local")
 LEDGER = os.path.join(CAD, ".taxroll.json")
 SOURCES = os.path.join(ROOT, "data", "taxroll", "sources.yaml")
@@ -124,6 +125,72 @@ def fingerprint(path: str) -> dict:
             "source_bytes": sum(q["bytes"] for q in parts), "source_files": parts}
 
 
+PCLOUD_API = "https://api.pcloud.com"
+PCLOUD_PICK = r"(?i)CERTIFIED.*\.zip$"
+
+
+def is_pcloud_share(url: str) -> bool:
+    """A pCloud public-link page (u.pcloud.link/publink/show?code=…)."""
+    return "pcloud.link/publink" in (url or "") and "code=" in (url or "")
+
+
+def pcloud_code(url: str) -> str | None:
+    import urllib.parse as up
+    return (up.parse_qs(up.urlsplit(url).query).get("code") or [None])[0]
+
+
+def pcloud_files(meta: dict) -> list[dict]:
+    """Every file under a public link's folder tree, flattened."""
+    out = []
+    stack = [meta]
+    while stack:
+        m = stack.pop()
+        if m.get("isfolder"):
+            stack.extend(m.get("contents") or [])
+        elif m.get("fileid"):
+            out.append(m)
+    return out
+
+
+def pick_newest(files: list[dict], pattern: str | None) -> dict | None:
+    """The newest file whose name matches the pattern (by the share's own
+    modified time), or None. Nothing is guessed from a folder name."""
+    import re
+    from email.utils import parsedate_to_datetime
+    rx = re.compile(pattern or PCLOUD_PICK)
+    hits = [f for f in files if rx.search(f.get("name") or "")]
+    def when(f):
+        try:
+            return parsedate_to_datetime(f.get("modified") or "").timestamp()
+        except (TypeError, ValueError):
+            return 0.0
+    return max(hits, key=when) if hits else None
+
+
+def pcloud_resolve(share_url: str, pattern: str | None = None) -> tuple[str | None, str]:
+    """(direct download url, file name) for the newest matching file behind a
+    pCloud public link, through pCloud's documented public-link API
+    (showpublink, getpublinkdownload); (None, why) when nothing matches."""
+    import json as _json, ssl, urllib.request
+    code = pcloud_code(share_url)
+    if not code:
+        return None, "no code in the share link"
+    ctx = ssl.create_default_context(cafile=CA if os.path.exists(CA) else None)
+    def get(url):
+        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "acre-taxroll-sweep"}), context=ctx, timeout=60) as r:
+            return _json.load(r)
+    meta = get(f"{PCLOUD_API}/showpublink?code={code}")
+    if meta.get("result") != 0:
+        return None, f"pCloud says {meta.get('error') or meta.get('result')}"
+    f = pick_newest(pcloud_files(meta.get("metadata") or {}), pattern)
+    if not f:
+        return None, f"no file on the share matches {pattern or PCLOUD_PICK}"
+    d = get(f"{PCLOUD_API}/getpublinkdownload?code={code}&fileid={f['fileid']}")
+    if d.get("result") != 0 or not d.get("hosts"):
+        return None, f"pCloud gave no download for {f['name']}: {d.get('error') or d.get('result')}"
+    return "https://" + d["hosts"][0] + d["path"], f["name"]
+
+
 def one(county: str, src: dict, cad_dir: str = CAD, keep: bool = False,
         keys_dir: str | None = None, stamp: bool = True) -> dict:
     """cad_dir is where the artifact is WRITTEN; keys_dir is where the county's
@@ -144,10 +211,26 @@ def one(county: str, src: dict, cad_dir: str = CAD, keep: bool = False,
             for u in (src["url"], src.get("exemptions_url")):
                 if u and not fetch(u, os.path.join(workdir, u.split("/")[-1].replace("(", "_").replace(")", "_"))):
                     return {"status": "download_failed", "why": u}
+        elif src.get("file") and os.path.exists(src["file"]):
+            # A file already on disk (handed over by a measurement run, or
+            # fetched by hand from a share the crawler cannot follow): read
+            # it where it lies and leave it there.
+            path = os.path.abspath(src["file"]); keep = True
         else:
             import urllib.parse as up
-            url = up.quote(src["url"], safe=":/?=&%+,()")
-            name = up.unquote(src["url"].split("/")[-1].split("?")[0]) or "export.zip"
+            src_url = src["url"]
+            if is_pcloud_share(src_url):
+                # A district that keeps its roll on a pCloud share (Brazoria)
+                # publishes a folder, not a file: pCloud's public-link API
+                # lists it and hands out a direct download for the newest
+                # file the registry's `pick` pattern names.
+                src_url, picked = pcloud_resolve(src_url, src.get("pick"))
+                if not src_url:
+                    return {"status": "download_failed", "why": f"{src['url']} — {picked}"}
+            url = up.quote(src_url, safe=":/?=&%+,()")
+            name = up.unquote(src_url.split("/")[-1].split("?")[0]) or "export.zip"
+            if is_pcloud_share(src["url"]):
+                name = picked
             # A download handler names the file in its query (Archer:
             # /Forms/ExcelDownload?subPath=Data Records&fileName=…Roll….csv); the
             # path's last segment is then the handler, not the file.

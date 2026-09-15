@@ -215,6 +215,9 @@ python3 platform/etl/market_import.py listings.csv --county Llano --source "Brok
 python3 platform/etl/taxroll_import.py --district hcad --county Harris --fetch      # the district's own roll export → cad_local/Harris.taxroll.json (hcad, dcad, wcad adapters)
 python3 platform/bulk/taxroll_bulk.py --county Harris                               # exemptions, the open-space (1-d-1) appraisal, its saving and the rollback estimate on every parcel
 python3 platform/etl/taxroll_sweep.py --all                                        # every county in data/taxroll/sources.yaml: fetch the district's export, read it, stamp, drop the download; ledger cad_local/.taxroll.json
+
+python3 platform/etl/taxroll_discover.py [--only Hill,Bell] [--adopt --min-score 14]   # read each unimported district's own site for a roll export; data/taxroll/discovery.json is the evidence, --adopt writes the best candidate into sources.yaml (district auto; the importer refuses what it cannot read)
+python3 platform/bulk/deficit_repair.py --county Comanche | --all [--max-mb 150] | --status   # re-fetch a county's StratMap archive, convert to scratch with the counting converter, ADD only the parcels the enriched file lacks (never touching a stamped record); ledger cad_local/deficit_repair.json
 python3 platform/etl/taxroll_sweep.py --status; python3 platform/etl/taxroll_sweep.py --report   # what each county did; platform/docs/taxroll-sweep.md, county by county
 python3 platform/delinquency/cli.py update --county Williamson                     # the tax collector's delinquent file: fetch, reconcile, parse, match, QA → cad_local/Williamson.delinquency.json
 python3 platform/bulk/delinquency_bulk.py --county Williamson [--dry-run]          # stamp parcel.tax_delinquent / _status / _years / _base_due / _deferred / _suit / _checked from the artifact (last pass in the chain)

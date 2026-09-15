@@ -22,6 +22,7 @@ import landtax                                                             # noq
 import mag                                                                 # noqa: E402
 import waterrights                                                         # noqa: E402
 import ccnrelease                                                          # noqa: E402
+import gauges                                                              # noqa: E402
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "bulk"))
 try:
     from roads_bulk import ROAD_SYS                                        # noqa: E402
@@ -1594,6 +1595,37 @@ def ccn_release_line(r: dict) -> str | None:
     return head + " · " + " · ".join(bits) + tail
 
 
+def gauge_line(r: dict) -> str | None:
+    """The nearest active USGS stream gauge (gauges.py, read at render time
+    from the centroid: location.lat, location.lon) and its own flow record —
+    the median, lowest and highest annual mean discharge over its complete
+    water years. The river's measured flow at the gauge, which may not be
+    the parcel's stream and is already appropriated to the rights TCEQ
+    lists; never water available to this parcel."""
+    lat, lon = r.get("location.lat"), r.get("location.lon")
+    if lat is None or lon is None:
+        return None
+    hit = gauges.nearest(lat, lon)
+    vint = gauges.meta().get("retrieved") or "undated"
+    if hit is None:
+        if not gauges.meta():
+            return None
+        return f"no active USGS stream gauge within {gauges.RADIUS_M / 1609.344:,.0f} mi of the centroid (USGS NWIS, list read {vint}) — the nearest stream is the streams line's; no measured flow nearby"
+    g, m = hit["gauge"], hit["m"]
+    head = f"nearest USGS stream gauge {g['no']} {g['name']} {_dist(m)}"
+    fl = g.get("flow")
+    if fl:
+        span = f"{fl['from']}–{fl['to']}" if fl["from"] != fl["to"] else str(fl["from"])
+        body = (f": median annual mean flow {fl['median_cfs']:,.0f} cfs over {fl['years']} complete water year{'s' if fl['years'] != 1 else ''} ({span}; "
+                f"lowest {fl['min_cfs']:,.0f}, highest {fl['max_cfs']:,.0f}; {fl['latest_year']}: {fl['latest_cfs']:,.0f})")
+    else:
+        body = ": active, but no complete water year of daily flow in its record, so no flow figure"
+    near = r.get("parcel.stream_name")                      # the streams line's reach, so the reader can see whether the gauge sits on it
+    whose = f"which may not be the parcel's stream ({near} is the nearest mapped reach)" if _named(near) else "which may not be the parcel's stream (the streams line names that)"
+    return (head + body + f" (USGS NWIS, read {vint}) — the river's measured flow at the gauge, {whose} "
+            "and is already appropriated to the rights TCEQ lists; not water available to this parcel, and not a right to divert")
+
+
 LINES = {
     "utilities": utilities_line,
     "road": road_line,
@@ -1621,6 +1653,7 @@ LINES = {
     "groundwater_planning": groundwater_planning_line,
     "water_rights": surface_rights_line,
     "ccn_release": ccn_release_line,
+    "gauge": gauge_line,
     "streams": streams_line,
     "habitat": habitat_line,
     "power": power_line,

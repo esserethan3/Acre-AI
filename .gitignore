@@ -74,3 +74,6 @@ incoming/*
 
 # deploy/deploytest.py writes its throwaway state here (a portal store, reports, backups)
 .deploytest/
+
+# per-machine Claude Code permission settings, never shared
+.claude/settings.local.json

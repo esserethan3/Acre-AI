@@ -1,6 +1,6 @@
 # Texas property-tax delinquency: statewide coverage
 
-Generated 2026-09-14 from `data/tax_delinquency/sources.yaml` by `platform/delinquency/cli.py coverage`. Do not edit by hand.
+Generated 2026-09-15 from `data/tax_delinquency/sources.yaml` by `platform/delinquency/cli.py coverage`. Do not edit by hand.
 
 ## The milestone
 
@@ -8,9 +8,9 @@ Two measurements, and they are not the same measurement. A county that is portal
 
 | | Counties | Share | ACRE parcels | Share |
 |---|---:|---:|---:|---:|
-| **Researched** | 254 / 254 | 100.0% | 12,125,469 | 100.0% |
-| Machine-readable (download/API) | 14 | 5.5% | 3,436,747 | 28.3% |
-| Ingesting here today | 13 | 5.1% | 3,408,187 | 28.1% |
+| **Researched** | 254 / 254 | 100.0% | 12,461,694 | 100.0% |
+| Machine-readable (download/API) | 14 | 5.5% | 3,460,192 | 27.8% |
+| Ingesting here today | 13 | 5.1% | 3,431,445 | 27.5% |
 
 **NOT_RESEARCHED: 0** — the target is zero. Every Texas county is now in a defensible state.
 
@@ -22,14 +22,14 @@ Each row is measured from a different artifact, and a county may sit in several 
 
 | Stage | Counties | ACRE parcels | Means |
 |---|---:|---:|---|
-| Researched | 254 | 12,125,469 | research_status is not NOT_RESEARCHED: a person here fetched the county's official pages and wrote down what they saw |
-| Acquisition method verified | 17 | 4,209,451 | a route to the data was seen to work — a bulk file, an API or a per-account portal (CONFIRMED_* in the registry); a portal counts here and nowhere below |
-| Data acquired | 14 | 3,436,747 | bytes are on hand: a fetch succeeded in cad_local/.delinquency.json or a file is retained under cad_local/raw/tax_delinquency/<fips>/ |
-| Ingested | 13 | 3,408,187 | a QA report exists in reports/tax_delinquency/ with parsed records — the parser has run on the real file |
-| Reconciled to the county's own total | 9 | 1,999,650 | the QA report's reconciliation block says ok: our totals equal a figure the county itself states, to the cent |
-| Parcel linkage verified | 13 | 3,408,187 | the QA report is publishable — the match gate passed (reject rate and match rate) and records attached to parcels by a verified identifier |
-| Results available in ACRE | 13 | 3,408,187 | the index a customer's search reads carries the collector's stamps and is at least as new as the county file, which is at least as new as the artifact |
-| Awaiting records, blocked or needing refresh | 231 | 6,534,421 | awaiting records (RECORDS_REQUEST_REQUIRED), BLOCKED, the last fetch failed, or the source date is older than the county's max_age_days — overlaps with every other stage |
+| Researched | 254 | 12,461,694 | research_status is not NOT_RESEARCHED: a person here fetched the county's official pages and wrote down what they saw |
+| Acquisition method verified | 17 | 4,234,042 | a route to the data was seen to work — a bulk file, an API or a per-account portal (CONFIRMED_* in the registry); a portal counts here and nowhere below |
+| Data acquired | 14 | 3,460,192 | bytes are on hand: a fetch succeeded in cad_local/.delinquency.json or a file is retained under cad_local/raw/tax_delinquency/<fips>/ |
+| Ingested | 13 | 3,431,445 | a QA report exists in reports/tax_delinquency/ with parsed records — the parser has run on the real file |
+| Reconciled to the county's own total | 9 | 2,013,103 | the QA report's reconciliation block says ok: our totals equal a figure the county itself states, to the cent |
+| Parcel linkage verified | 13 | 3,431,445 | the QA report is publishable — the match gate passed (reject rate and match rate) and records attached to parcels by a verified identifier |
+| Results available in ACRE | 13 | 3,431,445 | the index a customer's search reads carries the collector's stamps and is at least as new as the county file, which is at least as new as the artifact |
+| Awaiting records, blocked or needing refresh | 231 | 6,839,496 | awaiting records (RECORDS_REQUEST_REQUIRED), BLOCKED, the last fetch failed, or the source date is older than the county's max_age_days — overlaps with every other stage |
 
 All 254 counties are accounted for: every county is in *Researched*, and the 237 that are not in *Acquisition method verified* are PARTIAL, RECORDS_REQUEST_REQUIRED or BLOCKED — the last two are the bulk of *Awaiting records*.
 
@@ -39,16 +39,16 @@ Two delinquent-tax counsel firms publish the properties they have in the foreclo
 
 | Signal | Counties | Parcels named | Means |
 |---|---:|---:|---|
-| Sale list names parcels, gate passed | 50 | 2,985 | the delinquent-tax counsel's tax-sale list names parcels here and the run's gate passed (reports/tax_delinquency/<fips>_sales_qa.json publishable, at least one listing attached to a parcel) — a partial signal about the parcels it names, not coverage of the county, and not one of the seven |
-| …and the stage is in the ACRE index | 50 | — | the index a customer's search reads carries parcel.tax_sale_stage on at least one parcel, and sales artifact → county file → index are in that order of age |
+| Sale list names parcels, gate passed | 66 | 3,330 | the delinquent-tax counsel's tax-sale list names parcels here and the run's gate passed (reports/tax_delinquency/<fips>_sales_qa.json publishable, at least one listing attached to a parcel) — a partial signal about the parcels it names, not coverage of the county, and not one of the seven |
+| …and the stage is in the ACRE index | 66 | — | the index a customer's search reads carries parcel.tax_sale_stage on at least one parcel, and sales artifact → county file → index are in that order of age |
 
-Linebarger: last complete read 2026-09-14, 45 counties, 2,835 parcels; MVBA: last complete read 2026-09-14, 5 counties, 150 parcels. A match is made on the county's identifier basis (crosswalk, measured rule, registry statement, or verbatim equality); the *Within 2 km* column is proximity corroboration — the listing's geocoded point against the matched parcel's centroid — which can only detach a match, never make one, and is blank where a publisher's list carries no point.
+Linebarger: last complete read 2026-09-15, 59 counties, 3,155 parcels; MVBA: last complete read 2026-09-15, 7 counties, 175 parcels. A match is made on the county's identifier basis (crosswalk, measured rule, registry statement, or verbatim equality); the *Within 2 km* column is proximity corroboration — the listing's geocoded point against the matched parcel's centroid — which can only detach a match, never make one, and is blank where a publisher's list carries no point.
 
 | County | Source | Listings | Attached | Parcels named | Basis | Within 2 km | Gate | In ACRE | Read |
 |---|---|---:|---:|---:|---|---:|---|---|---|
 | Anderson | Linebarger | 1 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
 | Angelina | Linebarger | 32 | 30 | 30 | crosswalk | 94% | passed | yes | 2026-09-14 |
-| Aransas | Linebarger | 6 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
+| Aransas | Linebarger | 6 | 6 | 6 | crosswalk | 100% | passed | yes | 2026-09-15 |
 | Atascosa | Linebarger | 64 | 58 | 58 | crosswalk | 94% | passed | yes | 2026-09-14 |
 | Bandera | MVBA | 28 | 28 | 28 | crosswalk | — | passed | yes | 2026-09-14 |
 | Bee | Linebarger | 4 | 3 | 3 | crosswalk | 100% | passed | yes | 2026-09-14 |
@@ -65,8 +65,8 @@ Linebarger: last complete read 2026-09-14, 45 counties, 2,835 parcels; MVBA: las
 | Collin | Linebarger | 1 | 1 | 1 | rule | 100% | passed | yes | 2026-09-14 |
 | Concho | Linebarger | 2 | 2 | 0 | — | — | not published | no: no sale-list signal | — |
 | Dallas | Linebarger | 536 | 511 | 511 | registry | 99% | passed | yes | 2026-09-14 |
-| DeWitt | Linebarger | 3 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
-| Delta | Linebarger | 2 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
+| DeWitt | Linebarger | 3 | 3 | 3 | crosswalk | 100% | passed | yes | 2026-09-15 |
+| Delta | Linebarger | 2 | 2 | 2 | crosswalk | 100% | passed | yes | 2026-09-15 |
 | Duval | Linebarger | 19 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
 | Ector | Linebarger | 48 | 46 | 46 | crosswalk | 98% | passed | yes | 2026-09-14 |
 | El Paso | Linebarger | 41 | 41 | 41 | default | 100% | passed | yes | 2026-09-14 |
@@ -74,13 +74,13 @@ Linebarger: last complete read 2026-09-14, 45 counties, 2,835 parcels; MVBA: las
 | Erath | Linebarger | 2 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
 | Falls | Linebarger | 11 | 10 | 10 | default | 91% | passed | yes | 2026-09-14 |
 | Fannin | Linebarger | 6 | 5 | 5 | default | 100% | passed | yes | 2026-09-14 |
-| Fort Bend | Linebarger | 11 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
-| Franklin | Linebarger | 2 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
-| Freestone | MVBA | 29 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
+| Fort Bend | Linebarger | 11 | 5 | 0 | — | — | not published | no: no sale-list signal | — |
+| Franklin | Linebarger | 2 | 1 | 1 | crosswalk | 100% | passed | yes | 2026-09-15 |
+| Freestone | MVBA | 29 | 23 | 20 | rule | — | passed | yes | 2026-09-15 |
 | Frio | Linebarger | 12 | 10 | 10 | default | 100% | passed | yes | 2026-09-14 |
 | Galveston | Linebarger | 173 | 163 | 163 | rule | 99% | passed | yes | 2026-09-14 |
-| Goliad | Linebarger | 1 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
-| Gonzales | Linebarger | 13 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
+| Goliad | Linebarger | 1 | 1 | 1 | crosswalk | 100% | passed | yes | 2026-09-15 |
+| Gonzales | Linebarger | 13 | 12 | 12 | crosswalk | 100% | passed | yes | 2026-09-15 |
 | Gregg | Linebarger | 35 | 1 | 0 | — | — | not published | no: no sale-list signal | — |
 | Hamilton | Linebarger | 7 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
 | Hardin | Linebarger | 9 | 1 | 0 | — | — | not published | no: no sale-list signal | — |
@@ -90,26 +90,26 @@ Linebarger: last complete read 2026-09-14, 45 counties, 2,835 parcels; MVBA: las
 | Hidalgo | Linebarger | 58 | 58 | 58 | default | 100% | passed | yes | 2026-09-14 |
 | Hill | MVBA | 58 | 58 | 58 | crosswalk | — | passed | yes | 2026-09-14 |
 | Hopkins | Linebarger | 1 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
-| Houston | Linebarger | 3 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
+| Houston | Linebarger | 3 | 3 | 3 | crosswalk | 100% | passed | yes | 2026-09-15 |
 | Hunt | Linebarger | 66 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
 | Jackson | Linebarger | 17 | 15 | 15 | default | 94% | passed | yes | 2026-09-14 |
 | Jasper | Linebarger | 143 | 142 | 142 | rule | 99% | passed | yes | 2026-09-14 |
 | Jefferson | Linebarger | 223 | 221 | 221 | default | 100% | passed | yes | 2026-09-14 |
-| Jim Hogg | Linebarger | 7 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
+| Jim Hogg | Linebarger | 7 | 5 | 0 | — | — | not published | no: no sale-list signal | — |
 | Jim Wells | Linebarger | 23 | 22 | 22 | default | 100% | passed | yes | 2026-09-14 |
 | Kaufman | Linebarger | 12 | 11 | 11 | crosswalk | 100% | passed | yes | 2026-09-14 |
 | Kerr | Linebarger | 9 | 7 | 7 | default | 100% | passed | yes | 2026-09-14 |
 | Kleberg | Linebarger | 7 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
 | La Salle | Linebarger | 8 | 5 | 5 | default | 100% | passed | yes | 2026-09-14 |
 | Lamar | Linebarger | 31 | 2 | 0 | — | — | not published | no: no sale-list signal | — |
-| Lampasas | MVBA | 8 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
-| Leon | Linebarger | 84 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
+| Lampasas | MVBA | 8 | 5 | 5 | crosswalk | — | passed | yes | 2026-09-15 |
+| Leon | Linebarger | 84 | 81 | 81 | crosswalk | 99% | passed | yes | 2026-09-15 |
 | Liberty | Linebarger | 113 | 82 | 82 | rule | 100% | passed | yes | 2026-09-14 |
 | Limestone | Linebarger | 6 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
 | Live Oak | Linebarger | 30 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
 | Llano | Linebarger | 18 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
 | Madison | Linebarger | 1 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
-| Marion | Linebarger | 22 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
+| Marion | Linebarger | 22 | 10 | 0 | — | — | not published | no: no sale-list signal | — |
 | Mason | MVBA | 7 | 4 | 0 | — | — | not published | no: no sale-list signal | — |
 | Matagorda | Linebarger | 36 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
 | Maverick | Linebarger | 14 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
@@ -117,23 +117,23 @@ Linebarger: last complete read 2026-09-14, 45 counties, 2,835 parcels; MVBA: las
 | Midland | MVBA | 19 | 18 | 18 | crosswalk | — | passed | yes | 2026-09-14 |
 | Montague | Linebarger | 7 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
 | Montgomery | Linebarger | 87 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
-| Morris | Linebarger | 6 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
-| Navarro | Linebarger | 204 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
+| Morris | Linebarger | 6 | 5 | 5 | crosswalk | 100% | passed | yes | 2026-09-15 |
+| Navarro | Linebarger | 204 | 188 | 188 | crosswalk | 96% | passed | yes | 2026-09-15 |
 | Newton | MVBA | 22 | 20 | 19 | crosswalk | — | passed | yes | 2026-09-14 |
 | Nueces | Linebarger | 48 | 47 | 47 | default | 100% | passed | yes | 2026-09-14 |
 | Orange | Linebarger | 223 | 220 | 220 | default | 100% | passed | yes | 2026-09-14 |
 | Panola | Linebarger | 1 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
 | Parker | Linebarger | 9 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
-| Pecos | Linebarger | 1 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
+| Pecos | Linebarger | 1 | 1 | 1 | crosswalk | 100% | passed | yes | 2026-09-15 |
 | Polk | Linebarger | 19 | 19 | 19 | default | 100% | passed | yes | 2026-09-14 |
 | Red River | Linebarger | 24 | 12 | 12 | default | 100% | passed | yes | 2026-09-14 |
 | Reeves | Linebarger | 2 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
 | Robertson | Linebarger | 15 | 15 | 15 | default | 100% | passed | yes | 2026-09-14 |
 | Rockwall | Linebarger | 1 | 1 | 0 | — | — | not published | no: no sale-list signal | — |
 | Runnels | MVBA | 1 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
-| Rusk | Linebarger | 1 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
+| Rusk | Linebarger | 1 | 1 | 1 | crosswalk | 100% | passed | yes | 2026-09-15 |
 | Sabine | Linebarger | 2 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
-| San Augustine | Linebarger | 1 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
+| San Augustine | Linebarger | 1 | 1 | 1 | crosswalk | 100% | passed | yes | 2026-09-15 |
 | San Patricio | Linebarger | 109 | 100 | 100 | crosswalk | 97% | passed | yes | 2026-09-14 |
 | Shelby | Linebarger | 13 | 12 | 12 | crosswalk | 100% | passed | yes | 2026-09-14 |
 | Smith | Linebarger | 27 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
@@ -148,7 +148,7 @@ Linebarger: last complete read 2026-09-14, 45 counties, 2,835 parcels; MVBA: las
 | Victoria | Linebarger | 55 | 45 | 45 | rule | 98% | passed | yes | 2026-09-14 |
 | Wilson | Linebarger | 4 | 3 | 0 | — | — | not published | no: no sale-list signal | — |
 | Wise | Linebarger | 15 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
-| Wood | Linebarger | 17 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
+| Wood | Linebarger | 17 | 15 | 15 | crosswalk | 100% | passed | yes | 2026-09-15 |
 | Zapata | Linebarger | 11 | 11 | 11 | default | 100% | passed | yes | 2026-09-14 |
 | Zavala | Linebarger | 15 | 14 | 14 | default | 100% | passed | yes | 2026-09-14 |
 
@@ -159,19 +159,19 @@ Freshness is a separate column from status: a county can be fully published and 
 | County | Acquired | Ingested | Reconciled | Linkage | In ACRE | Source date | Days old | Limit | Fresh | Last fetch | Waiting because |
 |---|---|---|---|---|---|---|---:|---:|---|---|---|
 | Angelina | yes | yes | yes | yes | yes | — | — | — | — | 2026-09-14 | — |
-| Bell | yes | yes | no | yes | yes | 2026-07-17 | 59 | 120 | yes | 2026-09-12 | — |
+| Bell | yes | yes | no | yes | yes | 2026-07-17 | 60 | 120 | yes | 2026-09-12 | — |
 | Cameron | yes | yes | no | yes | yes | — | — | — | — | 2026-09-11 | — |
 | Collin | yes | yes | yes | yes | yes | — | — | — | — | 2026-09-14 | — |
-| Dallas | yes | yes | yes | yes | yes | 2026-09-14 | 0 | — | — | 2026-09-14 | — |
-| Denton | yes | yes | yes | yes | yes | 2026-09-08 | 6 | — | — | 2026-09-14 | — |
-| Ector | yes | yes | yes | yes | yes | 2026-08-20 | 25 | 60 | yes | 2026-09-14 | — |
-| Kendall | yes | no | no | no | no: no delinquency artifact (platform/delinquency/cli.py update) | 2026-08-31 | 14 | 120 | yes | — | — |
-| Midland | yes | yes | yes | yes | yes | 2025-12-31 | 257 | 400 | yes | 2026-09-12 | — |
-| Sabine | yes | yes | yes | yes | yes | 2026-07-27 | 49 | 400 | yes | 2026-09-12 | — |
+| Dallas | yes | yes | yes | yes | yes | 2026-09-14 | 1 | — | — | 2026-09-14 | — |
+| Denton | yes | yes | yes | yes | yes | 2026-09-08 | 7 | — | — | 2026-09-14 | — |
+| Ector | yes | yes | yes | yes | yes | 2026-08-20 | 26 | 60 | yes | 2026-09-14 | — |
+| Kendall | yes | no | no | no | no: no delinquency artifact (platform/delinquency/cli.py update) | 2026-08-31 | 15 | 120 | yes | — | — |
+| Midland | yes | yes | yes | yes | yes | 2025-12-31 | 258 | 400 | yes | 2026-09-12 | — |
+| Sabine | yes | yes | yes | yes | yes | 2026-07-27 | 50 | 400 | yes | 2026-09-12 | — |
 | Tarrant | yes | yes | no | yes | yes | — | — | — | — | 2026-09-14 | — |
-| Taylor | yes | yes | yes | yes | yes | 2026-09-11 | 3 | — | — | 2026-09-12 | — |
+| Taylor | yes | yes | yes | yes | yes | 2026-09-11 | 4 | — | — | 2026-09-12 | — |
 | Travis | yes | yes | no | yes | yes | — | — | — | — | 2026-09-11 | — |
-| Williamson | yes | yes | yes | yes | yes | 2026-09-08 | 6 | 60 | yes | 2026-09-14 | — |
+| Williamson | yes | yes | yes | yes | yes | 2026-09-08 | 7 | 60 | yes | 2026-09-14 | — |
 
 | Status | Counties | Means |
 |---|---:|---|
@@ -456,7 +456,7 @@ Availability and usefulness are different questions. `Access` and `Automation` a
 | Anderson | 48001 | Tommy Cross | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Andrews | 48003 | — | — | — | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Angelina | 48005 | Angelina County Tax Assessor-Collector | bulk_download | yes | no | yes | CONFIRMED_AUTOMATED | HIGH | UNKNOWN | Discovered by the statewide sweep: the only DISCOVERY_HIGH in the first 63 counties probed |
-| Aransas | 48007 | Anna Marshall | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
+| Aransas | 48007 | Anna Marshall | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN | SALE-LIST NAMESPACE (2026-09-15): Linebarger's list names 6 Aransas properties under accounts shaped 99999 (6) (digits as 9); ACRE's Aransas |
 | Archer | 48009 | Dawn Vieth | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Armstrong | 48011 | Jamie Craig | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Atascosa | 48013 | Loretta Holley | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN | CROSSWALK FROM THE DISTRICT'S OWN EXPORT (2026-09-14): the sale list writes the district's prop_id (63 of 64 in the CAD's export); crosswalk |
@@ -511,11 +511,9 @@ Availability and usefulness are different questions. `Access` and `Automation` a
 | Dallam | 48111 | — | — | — | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Dallas | 48113 | Dallas County Tax Office (Tax Assessor/Collector) | bulk_download | yes | no | yes | CONFIRMED_AUTOMATED | HIGH | WEEKLY | Delinquency is established by the COUNTY'S OWN documented rule (DUE-DATE in the past with a remaining balance), not by inferring debt from a |
 | Dawson | 48115 | Yvonne Moreno | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
-| DeWitt | 48123 | Ashley Mraz | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
+| DeWitt | 48123 | Ashley Mraz | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN | SALE-LIST NAMESPACE (2026-09-15): Linebarger's list names 3 DeWitt properties under accounts shaped 99999-99999-99999 (3) (digits as 9); ACR |
 | Deaf Smith | 48117 | Gina Nunez | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
-| Delta | 48119 | Dawn Moody | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN | 
-
-SALE-LIST CROSSWALK (2026-09-14): 0 of 2 live listings matched through the district's export crosswalk (cad_local/crosswalks/Delta |
+| Delta | 48119 | Dawn Moody | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN | SALE-LIST CROSSWALK (2026-09-14): 0 of 2 live listings matched through the district's export crosswalk (cad_local/crosswalks/Delta |
 | Denton | 48121 | Denton County Tax Assessor/Collector | bulk_download | yes | no | yes | CONFIRMED_AUTOMATED | HIGH | WEEKLY | Source quality is HIGH and independent of the matching problem: a dedicated weekly delinquent roll with full per-year per-unit detail and th |
 | Dickens | 48125 | Rhonda Brendle | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Dimmit | 48127 | Mary E. Sandoval | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
@@ -534,7 +532,7 @@ SALE-LIST CROSSWALK (2026-09-14): 0 of 2 live listings matched through the distr
 | Floyd | 48153 | Priscilla De Hoyos | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Foard | 48155 | Perry Shaw | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Fort Bend | 48157 | Fort Bend County Tax Assessor-Collector | contracted_portal | no | no | partial | PARTIAL | LOW | UNKNOWN | PARTIAL — actweb |
-| Franklin | 48159 | Melissa McSwain Clawson | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
+| Franklin | 48159 | Melissa McSwain Clawson | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN | SALE-LIST NAMESPACE (2026-09-15): Linebarger's list names 2 Franklin properties under accounts shaped 99999-99999-99999 (2) (digits as 9); A |
 | Freestone | 48161 | Daniel Ralstin | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN | MVBA SALE LIST (2026-09-14): MVBA's October 2026 bid sheet names 22 tracts under 29 accounts (46729000001, 00456-00039-04000-000000 …), none |
 | Frio | 48163 | Anna Alaniz | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Gaines | 48165 | — | appraisal_roll_only | yes | no | no | RECORDS_REQUEST_REQUIRED | HIGH | UNKNOWN | Thirteen pages read, twelve of them about property tax |
@@ -542,8 +540,8 @@ SALE-LIST CROSSWALK (2026-09-14): 0 of 2 live listings matched through the distr
 | Garza | 48169 | Nancy Wallace | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Gillespie | 48171 | Carol Rode Durst | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Glasscock | 48173 | Tina Flores | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
-| Goliad | 48175 | Michelle Garcia | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
-| Gonzales | 48177 | Crystal Cedillo | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
+| Goliad | 48175 | Michelle Garcia | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN | SALE-LIST NAMESPACE (2026-09-15): Linebarger's list names 1 Goliad property under accounts shaped 9999999999999999 (1) (digits as 9); ACRE's |
+| Gonzales | 48177 | Crystal Cedillo | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN | SALE-LIST NAMESPACE (2026-09-15): Linebarger's list names 12 Gonzales properties under accounts shaped 99999-99999-99999-999999 (13) (digits |
 | Gray | 48179 | Christie Johnson | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Grayson | 48181 | — | — | — | no | no | BLOCKED | UNKNOWN | UNKNOWN |  |
 | Gregg | 48183 | Michelle Terry | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
@@ -569,7 +567,7 @@ SALE-LIST CROSSWALK (2026-09-14): 11 |
 | Hockley | 48219 | — | — | — | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Hood | 48221 | Andrea Ferguson | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Hopkins | 48223 | Chasity Campbell | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
-| Houston | 48225 | James Angerstein | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
+| Houston | 48225 | James Angerstein | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN | SALE-LIST NAMESPACE (2026-09-15): Linebarger's list names 3 Houston properties under accounts shaped R99999 (2) and R9999 (1) (digits as 9); |
 | Howard | 48227 | Tiffany Sayles | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Hudspeth | 48229 | Patricia Rose | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Hunt | 48231 | Randy Wineinger | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
@@ -580,7 +578,7 @@ SALE-LIST CROSSWALK (2026-09-14): 11 |
 | Jasper | 48241 | Joe Hawthorn | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Jeff Davis | 48243 | Sheriff Victor Lopez | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Jefferson | 48245 | Jefferson County Tax Assessor-Collector (Kate Carroll) | account_portal | no | no | yes | CONFIRMED_PORTAL | MEDIUM | UNKNOWN |  |
-| Jim Hogg | 48247 | Norma Liza S. Hinojosa | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
+| Jim Hogg | 48247 | Norma Liza S. Hinojosa | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN | SALE-LIST NAMESPACE (2026-09-15): Linebarger's list names 7 Jim Hogg properties under accounts shaped 999999999999999999999 (7) (digits as 9 |
 | Jim Wells | 48249 | Mary C. Lozano | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Johnson | 48251 | Johnson County Tax Assessor-Collector (Scott Porter) | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Jones | 48253 | Gloria Little | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
@@ -601,7 +599,7 @@ SALE-LIST CROSSWALK (2026-09-14): 11 |
 | Lampasas | 48281 | Betty Salinas | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN | MVBA SALE LIST (2026-09-14): MVBA's October 2026 bid sheet names 7 tracts under twelve-digit zero-padded accounts (000000000068 …), the dist |
 | Lavaca | 48285 | Deborah Sevcik | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Lee | 48287 | David Matthijetz, AAP | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
-| Leon | 48289 | Victoria Willis | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
+| Leon | 48289 | Victoria Willis | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN | SALE-LIST NAMESPACE (2026-09-15): Linebarger's list names 84 Leon properties under accounts shaped 99999999999999999999 (83) and 99999999999 |
 | Liberty | 48291 | — | — | — | no | no | BLOCKED | UNKNOWN | UNKNOWN |  |
 | Limestone | 48293 | Stacy Hall | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Lipscomb | 48295 | Raelene Copeland | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
@@ -611,7 +609,7 @@ SALE-LIST CROSSWALK (2026-09-14): 11 |
 | Lubbock | 48303 | Lubbock County Tax Assessor-Collector | — | — | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN | Paid aggregators advertise a Lubbock delinquent list; a paid vendor is not taken as a source for this layer |
 | Lynn | 48305 | Kathy Grant | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Madison | 48313 | Karen Lane | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
-| Marion | 48315 | Karen Jones | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
+| Marion | 48315 | Karen Jones | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN | SALE-LIST NAMESPACE (2026-09-15): Linebarger's list names 22 Marion properties under accounts shaped 9999999 (22) (digits as 9); ACRE's Mari |
 | Martin | 48317 | — | — | — | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Mason | 48319 | Sheriff Joe Lancaster | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN | MVBA SALE LIST (2026-09-14): MVBA's October 2026 bid sheet names 5 tracts under 7 accounts (2501, 10389, 1795 …); 4 of 7 equal an ACRE apn v |
 | Matagorda | 48321 | Becky Cook | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
@@ -628,10 +626,10 @@ SALE-LIST CROSSWALK (2026-09-14): 11 |
 | Montague | 48337 | — | printed_roll_pdf | yes | no | no | RECORDS_REQUEST_REQUIRED | HIGH | UNKNOWN | The same product Callahan publishes, from an unrelated county on an unrelated host — see the printed_taxroll_pdf vendor family |
 | Montgomery | 48339 | Montgomery County Tax Office | none_found | no | no | no | RECORDS_REQUEST_REQUIRED | LOW | UNKNOWN | No bulk delinquent roll found on the tax office site |
 | Moore | 48341 | Chris Rivera | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
-| Morris | 48343 | — | BULK_FILE | yes | no | partial | PARTIAL | HIGH | UNKNOWN |  |
+| Morris | 48343 | — | BULK_FILE | yes | no | partial | PARTIAL | HIGH | UNKNOWN | SALE-LIST NAMESPACE (2026-09-15): Linebarger's list names 6 Morris properties under accounts shaped 99999999999999 (6) (digits as 9); ACRE's |
 | Motley | 48345 | — | — | — | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Nacogdoches | 48347 | — | — | — | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
-| Navarro | 48349 | Mike Dowd | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN | SALE-LIST NAMESPACE (2026-09-14): Linebarger's list names 204 Navarro properties under five-digit accounts; ACRE's Navarro apn is a dotted m |
+| Navarro | 48349 | Mike Dowd | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN | SALE-LIST NAMESPACE (2026-09-15): Linebarger's list names 204 Navarro properties under accounts shaped 99999 (196) and R99999 (8) (digits as |
 | Newton | 48351 | Tracy M Noble | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN | CROSSWALK FROM THE DISTRICT'S OWN EXPORT (2026-09-14): MVBA's bid sheet writes the geo_id and the prop_id side by side (000565-001000/18953) |
 | Nolan | 48353 | — | — | — | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Nueces | 48355 | — | — | — | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
@@ -639,10 +637,10 @@ SALE-LIST CROSSWALK (2026-09-14): 11 |
 | Oldham | 48359 | Adriana Cano | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Orange | 48361 | Octavia Guzman | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Palo Pinto | 48363 | Margaret Griffith | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
-| Panola | 48365 | Holly Gibbs | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
+| Panola | 48365 | Holly Gibbs | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN | SALE-LIST NAMESPACE (2026-09-15): Linebarger's list names 1 Panola property under accounts shaped 99999 (1) (digits as 9); ACRE's Panola apn |
 | Parker | 48367 | Parker County Tax Assessor-Collector (Jenny Gentry) | — | no | no | no | RECORDS_REQUEST_REQUIRED | LOW | UNKNOWN |  |
 | Parmer | 48369 | Awyna Sanchez | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
-| Pecos | 48371 | Veronica Bernal | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
+| Pecos | 48371 | Veronica Bernal | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN | SALE-LIST NAMESPACE (2026-09-15): Linebarger's list names 1 Pecos property under accounts shaped 99999-99999-99999-999999 (1) (digits as 9); |
 | Polk | 48373 | Tatum White | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Potter | 48375 | Thomas Warren | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Presidio | 48377 | Nancy Valdez Arevalo | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
@@ -657,9 +655,9 @@ SALE-LIST CROSSWALK (2026-09-14): 11 |
 | Robertson | 48395 | Michael Brewer | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Rockwall | 48397 | Kim Sweet | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Runnels | 48399 | — | — | — | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN | MVBA SALE LIST (2026-09-14): MVBA's in-trust list names one struck-off property (struck off 2023-04-04) under an R-prefixed account; Runnels |
-| Rusk | 48401 | Nesha Partin | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
+| Rusk | 48401 | Nesha Partin | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN | SALE-LIST NAMESPACE (2026-09-15): Linebarger's list names 1 Rusk property under accounts shaped 99999-99999-99999-999999 (1) (digits as 9);  |
 | Sabine | 48403 | — | bulk_download | yes | no | yes | CONFIRMED_AUTOMATED | MEDIUM | UNKNOWN | The county publishes no layout and no totals, so column meanings rest on their headers |
-| San Augustine | 48405 | Regina Barthol | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
+| San Augustine | 48405 | Regina Barthol | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN | SALE-LIST NAMESPACE (2026-09-15): Linebarger's list names 1 San Augustine property under accounts shaped 99999-99999-99999-999999 (1) (digit |
 | San Jacinto | 48407 | Betty Davis | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | San Patricio | 48409 | Marcela Thormaehlen | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN | CROSSWALK FROM THE DISTRICT'S OWN EXPORT (2026-09-14): the sale list writes the district's prop_id (96 of 109 in the CAD's export; the five- |
 | San Saba | 48411 | Sheriff David Jenkins | — | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
@@ -708,7 +706,7 @@ SALE-LIST CROSSWALK (2026-09-14): 11 |
 SALE-LIST CROSSWALK (2026-09-14): Through the district's export crosswalk (27,325 prop_ids, 97 |
 | Winkler | 48495 | Minerva Soltero | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Wise | 48497 | Monte S. Shaw | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
-| Wood | 48499 | Angie Luman | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
+| Wood | 48499 | Angie Luman | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN | SALE-LIST NAMESPACE (2026-09-15): Linebarger's list names 17 Wood properties under accounts shaped R99999 (16) and 99999 (1) (digits as 9);  |
 | Yoakum | 48501 | Ann Saxon | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Young | 48503 | Christina Centers | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
 | Zapata | 48505 | Delia Mendoza | account_portal | no | no | no | RECORDS_REQUEST_REQUIRED | MEDIUM | UNKNOWN |  |
@@ -718,7 +716,7 @@ SALE-LIST CROSSWALK (2026-09-14): Through the district's export crosswalk (27,32
 
 0 of them hold ACRE parcels and are worked first. `cli.py next` gives the queue; the registry is the checkpoint, so a run resumes rather than restarting.
 
-Next twenty: Bexar, Fort Bend, Galveston, Comal, Morris, Kimble, El Paso, Hidalgo, Montgomery, Brazoria, Nueces, Lubbock, Smith, Hays, Johnson, Webb, Ellis, Guadalupe, Kaufman, Parker
+Next twenty: Bexar, Fort Bend, Galveston, Comal, Morris, Kimble, El Paso, Hidalgo, Montgomery, Brazoria, Nueces, Smith, Lubbock, Hays, Johnson, Henderson, Ellis, Webb, Kaufman, Parker
 
 <details><summary>All unresearched counties</summary>
 

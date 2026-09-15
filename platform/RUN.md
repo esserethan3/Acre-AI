@@ -160,6 +160,7 @@ python3 platform/bulk/build_water_rights.py [--no-download]   # TCEQ water-right
 python3 platform/bulk/build_ccn_release.py [--no-download]   # Water Code §13.254/§13.2541 CCN-release tests: 2020 census county and city counts (TIGERweb) + county adjacency → data/water/ccn_release.json; the ccn_release line screens a parcel at render time
 python3 platform/bulk/build_gauges.py [--no-download] [--limit N]   # USGS NWIS: active Texas stream gauges and each one's annual-mean flow record (ten sites per statistics call, batches cached) → data/water/gauges.json; the gauge line finds the nearest at render time
 python3 platform/bulk/build_reservoirs.py [--no-download]   # TWDB Water Data for Texas: monitored reservoirs, conservation storage and percent full on the reported day → data/water/reservoirs.json; the reservoir line finds the nearest at render time
+python3 platform/bulk/build_drought.py [--no-download] [--weeks N]   # US Drought Monitor county statistics for Texas, the latest 13 weekly maps → data/water/drought.json; the drought line reads the parcel's county at render time
 python3 platform/bulk/build_fiber.py                # FCC Form 477 fiber-to-the-premises by 2010 census block (fiber_bulk stamps it)
 python3 platform/bulk/roll_diff.py --county Llano [--vintage 2023]   # the roll against the earlier StratMap vintage: new, changed hands, turnover within a mile
 python3 platform/bulk/roll_diff.py --tenure --counties Llano,Burnet --skip-done   # the tenure bracket against the 2019 and 2022 vintages (ownership.tenure_min/max_years)

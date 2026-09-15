@@ -8268,6 +8268,41 @@ if os.path.exists(_rv.PATH):
     _rm = _rv.meta()
     check(_rm.get("reservoirs", 0) >= 100 and _rm.get("with_percent_full", 0) >= 80, f"the committed file holds the state's monitored reservoirs ({_rm.get('reservoirs')}, {_rm.get('with_percent_full')} with a reading)")
 
+# ---------------------------------------------------------------- drought: the county's weekly map, said as a map
+print("build_drought / drought: Drought Monitor county shares, worst-over-half rule, trend")
+import build_drought as _bd                                          # noqa: E402
+import drought as _dr                                                # noqa: E402
+_DCSV = ("MapDate,FIPS,County,State,None,D0,D1,D2,D3,D4,ValidStart,ValidEnd,StatisticFormatID\n"
+         "20260908,48453,Travis County,TX,0.00,100.00,78.31,35.17,0.00,0.00,2026-09-08,2026-09-14,1\n"
+         "20260616,48453,Travis County,TX,40.00,60.00,20.00,0.00,0.00,0.00,2026-06-16,2026-06-22,1\n"
+         "20260908,48001,Anderson County,TX,100.00,0.00,0.00,0.00,0.00,0.00,2026-09-08,2026-09-14,1\n"
+         "20260616,48001,Anderson County,TX,0.00,100.00,100.00,0.00,0.00,0.00,2026-06-16,2026-06-22,1\n")
+_drows = _bd.parse(_DCSV)
+check(len(_drows) == 4 and _drows[0]["county"] == "Travis" and _drows[0]["D2"] == 35.17, "the CSV parses with the county's suffix dropped and the shares as numbers")
+check(_bd.worst_level({"D0": 100, "D1": 78.31, "D2": 35.17, "D3": 0, "D4": 0}) == "D1" and _bd.worst_level({"D0": 49.9}) is None and _bd.worst_level({"D0": 100, "D1": 100, "D2": 50.0}) == "D2",
+      "the worst category over at least half the county, and none under half")
+_DTMP = tempfile.mkdtemp(); _draw = os.path.join(_DTMP, "raw"); os.makedirs(_draw)
+_d0 = _wdt.date(2026, 9, 15); _dstart = _d0 - _wdt.timedelta(days=7 * 13 + 6)
+for kind in (1, 2):
+    with open(os.path.join(_draw, f"tx_{kind}_{_dstart.isoformat()}_{_d0.isoformat()}.csv"), "w", encoding="utf-8") as fh:
+        fh.write(_DCSV.replace(",1\n", f",{kind}\n"))
+_dout = os.path.join(_DTMP, "drought.json")
+_dm = _bd.build(out_path=_dout, raw_dir=_draw, do_download=False, weeks=13, today=_d0)
+check(_dm["counties"] == 2 and _dm["maps"] == ["20260616", "20260908"] and _dm["latest_map"] == "20260908", f"two counties and two weekly maps come out of the cached files ({_dm})")
+_dr_path = _dr.PATH; _dr.PATH = _dout; _dr.reload()
+_st = _dr.status("Travis County")
+check(_st and _st["fips"] == "48453" and _st["worst"] == "D1" and _st["worst_earliest"] == "D0" and _st["weeks"] == 2 and _st["cumulative"]["D2"] == 35.17, f"Travis reads its latest week and its earliest ({_st})")
+_d1 = _slg.LINES["drought"]({"parcel.county": "Travis"})
+check(_d1.startswith("drought (week of 2026-09-08): D1 moderate drought over at least half of Travis County") and "D0 or worse 100%, D1 or worse 78%, D2 or worse 35%" in _d1
+      and "deepened since the map of 2026-06-16 (2 weekly maps)" in _d1 and "not a measurement at this parcel" in _d1, f"the line says the week, the level, the shares, the trend and what it is not: {_d1}")
+_d2 = _slg.LINES["drought"]({"parcel.county": "Anderson"})
+check("none of Anderson County is in drought or abnormally dry" in _d2 and "eased since" in _d2, f"a county out of drought is said so, with the easing: {_d2}")
+check(_slg.LINES["drought"]({"parcel.county": "Nowhere"}) is None and _slg.LINES["drought"]({}) is None, "an unknown county or no county is no line")
+_dr.PATH = _dr_path; _dr.reload()
+if os.path.exists(_dr.PATH):
+    _dmm = _dr.meta()
+    check(_dmm.get("counties", 0) == 254 and len(_dmm.get("maps", [])) >= 12, f"the committed file holds every county for a quarter of weekly maps ({_dmm.get('counties')}, {len(_dmm.get('maps', []))})")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

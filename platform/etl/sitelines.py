@@ -24,6 +24,7 @@ import waterrights                                                         # noq
 import ccnrelease                                                          # noqa: E402
 import gauges                                                              # noqa: E402
 import reservoirs                                                          # noqa: E402
+import drought                                                             # noqa: E402
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "bulk"))
 try:
     from roads_bulk import ROAD_SYS                                        # noqa: E402
@@ -1668,6 +1669,43 @@ def reservoir_line(r: dict) -> str | None:
             "the reservoir's condition on that day, held under the operating authority's own rights; not water available to this parcel, and a supply contract is that authority's and TCEQ's to give")
 
 
+def drought_line(r: dict) -> str | None:
+    """The county's US Drought Monitor status on the latest weekly map
+    (drought.py, read at render time by parcel.county): the deepest category
+    covering at least half the county, the share of the county at each
+    level, and whether it deepened or eased against the map thirteen weeks
+    earlier. County-scale and weekly — a map, not a measurement at this
+    parcel, and nothing about a well, a right or a reservoir."""
+    county = r.get("parcel.county")
+    if not county:
+        return None
+    st = drought.status(county)
+    if st is None:
+        if not drought.meta():
+            return None
+        return None
+    names = drought.meta().get("levels") or {}
+    cum = st["cumulative"]
+    cty = re.sub(r"\s+county$", "", str(county).strip(), flags=re.I)
+    week = f"week of {st['valid_start']}" if st.get("valid_start") else f"map {st['map']}"
+    if st["worst"]:
+        head = f"drought ({week}): {st['worst']} {names.get(st['worst'], '')} over at least half of {cty} County"
+    elif cum.get("D0", 0) > 0:
+        head = f"drought ({week}): dry conditions on part of {cty} County"
+    else:
+        head = f"drought ({week}): none of {cty} County is in drought or abnormally dry"
+    shares = ", ".join(f"{lv} or worse {cum[lv]:.0f}%" for lv in ("D0", "D1", "D2", "D3", "D4") if cum.get(lv, 0) > 0)
+    order = ["", "D0", "D1", "D2", "D3", "D4"]
+    a, b = order.index(st.get("worst_earliest") or ""), order.index(st.get("worst") or "")
+    if st["weeks"] > 1:
+        trend = ("deepened" if b > a else "eased" if b < a else "held") + f" since the map of {st['earliest_map'][:4]}-{st['earliest_map'][4:6]}-{st['earliest_map'][6:]} ({st['weeks']} weekly maps)"
+    else:
+        trend = "one weekly map held, no trend"
+    return (head + (f" — shares of the county's area: {shares}" if shares else "") + f" — {trend}"
+            f" (US Drought Monitor county statistics, read {drought.meta().get('retrieved') or 'undated'}) — a county-scale weekly map, not a measurement at this parcel; "
+            "it says nothing about a well, a right or a reservoir here")
+
+
 LINES = {
     "utilities": utilities_line,
     "road": road_line,
@@ -1697,6 +1735,7 @@ LINES = {
     "ccn_release": ccn_release_line,
     "gauge": gauge_line,
     "reservoir": reservoir_line,
+    "drought": drought_line,
     "streams": streams_line,
     "habitat": habitat_line,
     "power": power_line,

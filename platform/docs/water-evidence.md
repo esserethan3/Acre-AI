@@ -267,6 +267,23 @@ own rights; not water available to this parcel, and a supply contract is
 that authority's and TCEQ's to give". A flood-control lake is said as one. No score reads
 it; refreshing is rerunning the builder.
 
+## Drought (US Drought Monitor) — the county's week
+
+`build_drought.py` reads the Drought Monitor's county statistics for
+Texas — every county in one call per week, in the cumulative form (share
+of the county at D1 or worse, D2 or worse, …) and the categorical form —
+for the latest map and the twelve before it, into `data/water/drought.json`.
+The `drought` site line finds the parcel's county through the county
+layer's FIPS at render time and reads: "drought (week of 2026-09-08): D1
+moderate drought over at least half of Travis County — shares of the
+county's area: D0 or worse 100%, D1 or worse 78%, D2 or worse 35% — deepened
+since the map of 2026-06-16 (13 weekly maps) (US Drought Monitor county
+statistics, read 2026-09-15) — a county-scale weekly map, not a measurement
+at this parcel; it says nothing about a well, a right or a reservoir here".
+The "over at least half" rule is the deepest category whose cumulative
+share is 50% or more. No score reads it; rerunning the builder is the
+weekly refresh.
+
 ## Not yet built (in order)
 
 1. Utility capacity and service constraints tied to CCN identifiers

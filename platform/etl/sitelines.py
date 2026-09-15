@@ -27,6 +27,7 @@ import reservoirs                                                          # noq
 import drought                                                             # noqa: E402
 import impaired                                                            # noqa: E402
 import rainfall                                                            # noqa: E402
+import springs                                                             # noqa: E402
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "bulk"))
 try:
     from roads_bulk import ROAD_SYS                                        # noqa: E402
@@ -1759,6 +1760,32 @@ def rainfall_line(r: dict) -> str | None:
             "one-inch band, not a measurement at this parcel and not this year's rain (the drought line says this week)")
 
 
+def springs_line(r: dict) -> str | None:
+    """The nearest spring the USGS has registered (springs.py, read at render
+    time from location.lat, location.lon) — its name, site number, distance,
+    the USGS local aquifer code where one was assigned, and how many listed
+    springs lie within 6 mi — beside the parcel's own groundwater district
+    (parcel.gcd), because springs are where district rules bite hardest. A
+    registered point at its recorded coordinates: not a statement that it
+    flows today, and nothing about water under this parcel."""
+    lat, lon = r.get("location.lat"), r.get("location.lon")
+    if lat is None or lon is None:
+        return None
+    hit = springs.nearest(lat, lon)
+    m_ = springs.meta()
+    if hit is None:
+        if not m_:
+            return None
+        return f"no USGS-registered spring within {springs.RADIUS_M / 1609.344:,.0f} mi of the centroid (NWIS site list, read {m_.get('retrieved') or 'undated'}) — a statement about the register, not about water here"
+    sp, m, n = hit["spring"], hit["m"], hit["within"]
+    aq = f", USGS local aquifer {sp['aquifer']} ({sp['aquifer_cd']})" if sp.get("aquifer") else (f", USGS local aquifer code {sp['aquifer_cd']}" if sp.get("aquifer_cd") else "")
+    more = f"; {n - 1} other registered spring{'s' if n - 1 != 1 else ''} within {springs.RADIUS_M / 1609.344:,.0f} mi" if n > 1 else ""
+    gcd = r.get("parcel.gcd")
+    who = f" — the district here is {gcd}" if _named(gcd) else ""
+    return (f"nearest USGS-registered spring: {sp.get('name') or 'unnamed'} (site {sp.get('no')}) {_dist(m)}{aq}{more} (NWIS, read {m_.get('retrieved') or 'undated'}){who}"
+            " — a registered point at its recorded coordinates; whether it flows today is unread, and it says nothing about water under this parcel")
+
+
 LINES = {
     "utilities": utilities_line,
     "road": road_line,
@@ -1791,6 +1818,7 @@ LINES = {
     "drought": drought_line,
     "impaired": impaired_line,
     "rainfall": rainfall_line,
+    "springs": springs_line,
     "streams": streams_line,
     "habitat": habitat_line,
     "power": power_line,

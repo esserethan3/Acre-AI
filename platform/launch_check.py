@@ -197,16 +197,32 @@ def check_ingestion() -> None:
     # were converted by the old code, and what it deleted it did not record.
     # The deficit can only be measured where the source archive is still here,
     # and it can only be repaired by re-ingesting from source.
-    unledgered = [c for c in _counties_on_disk() if c not in led]
+    # deficit_repair.py re-fetches a county's archive, converts it with the
+    # converter that counts, and ADDS the keys the enriched file lacks; its
+    # ledger says, county by county, what the source yields today against what
+    # was on disk. A county it has measured is no longer an unmeasured deficit,
+    # whether or not anything was added.
+    rp = os.path.join(ROOT, "cad_local", "deficit_repair.json")
+    try:
+        with open(rp, encoding="utf-8") as fh:
+            repaired = {c: e for c, e in ((json.load(fh) or {}).get("counties") or {}).items() if e.get("status") == "ok"}
+    except (OSError, ValueError):
+        repaired = {}
+    unledgered = [c for c in _counties_on_disk() if c not in led and c not in repaired]
+    added = sum(e.get("added", 0) for e in repaired.values())
     if unledgered:
         report("every county on disk was converted by a converter that counts",
                ADVISORY, False,
-               f"{len(unledgered)} of {len(unledgered) + len(led)} counties were loaded before "
-               f"the converter kept books and carry an unmeasured parcel deficit. Measured where "
-               f"the source archive survives: Comanche 14,329 parcels against 17,173 the same file "
-               f"yields now (-16.5%, and 15% of the county's land), Bexar 703,258 against 708,864 "
-               f"(-0.8%). Re-ingest from source to close it; nothing in the index is wrong, there "
-               f"is less of it than the source holds")
+               f"{len(unledgered)} of {len(_counties_on_disk())} counties were loaded before the converter "
+               f"kept books and carry an unmeasured parcel deficit"
+               + (f"; {len(repaired)} have since been re-measured against their source by deficit_repair and "
+                  f"{added:,} parcel(s) the old converter dropped were added back" if repaired else "")
+               + ". python3 platform/bulk/deficit_repair.py --all measures and closes the rest (an archive larger "
+               f"than the free disk is skipped and named); nothing in the index is wrong, there is less of it "
+               f"than the source holds")
+    elif repaired:
+        report("every county on disk was converted by a converter that counts", ADVISORY, True,
+               f"{len(repaired)} counties re-measured against their source by deficit_repair, {added:,} parcel(s) added back")
 
 
 def check_taxroll_ingestion() -> None:

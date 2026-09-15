@@ -7812,3 +7812,139 @@ if _fails:
     print(f"{len(_fails)} FAILED")
     sys.exit(1)
 print("all ETL transform tests passed, to the end of the file")
+
+# ---------------------------------------------------------------- groundwater evidence: TWDB observation wells near a parcel
+print()
+print("gwdb_bulk: nearby observation-well evidence, kept nearby")
+import gwdb_bulk as _gw                                              # noqa: E402
+import build_index as _bi2                                           # noqa: E402
+_TMPG = tempfile.mkdtemp()
+# --- names on both sides land on one key
+check(_gw.aquifer_keys("Edwards (Balcones Fault Zone)") == {"edwards_bfz"} and _gw.aquifer_keys("EDWARDS") == {"edwards_bfz"}
+      and _gw.aquifer_keys("Edwards-Trinity Plateau") == {"edwards_trinity"} == _gw.aquifer_keys("EDWARDS-TRINITY")
+      and _gw.aquifer_keys("Carrizo-Wilcox/Queen City") == {"carrizo_wilcox", "queen_city"} and _gw.aquifer_keys("CARRIZO") == {"carrizo_wilcox"}
+      and _gw.aquifer_keys("Hueco-Mesilla Bolson") == {"hueco"} == _gw.aquifer_keys("HUECO_BOLSON") and _gw.aquifer_keys("NONE") == set()
+      and _gw.aquifer_keys("Trinity / Edwards") == {"trinity", "edwards_bfz"},
+      "the overlay's aquifer names and the GWDB's meet on one key, and Edwards BFZ is never confused with Edwards-Trinity")
+# --- the trend rule
+check(_gw.trend([2000, 2001, 2002, 2003], [10, 11, 12, 13]) is None, "four years is too few for a trend")
+check(_gw.trend([2000, 2002, 2004, 2006, 2008], [10, 11, 12, 13, 14]) is None, "five years spanning eight is too short")
+_t = _gw.trend([2000, 2003, 2006, 2009, 2012], [10, 13, 16, 19, 22])
+check(_t == {"ft_yr": 1.0, "n": 5, "years": 12, "from": 2000}, f"five annual medians over twelve years fit a slope in ft/yr, positive when the depth grows ({_t})")
+check(_gw.trend([2000, 2003, 2006, 2009, 2012], [22, 19, 16, 13, 10])["ft_yr"] == -1.0, "a shrinking depth to water is a negative trend — the water rising")
+# --- the store, from tiny tables, through summarize(): units, censoring, reliability, radium, the trend window
+import pyarrow as _pa, pyarrow.parquet as _pq
+def _tbl(rows, schema):
+    return _pa.table({k: [r.get(k) for r in rows] for k, _ in schema}, schema=_pa.schema(schema))
+_S, _F, _B = _pa.string(), _pa.float64(), _pa.bool_()
+_W = [("well", _S), ("county", _S), ("gma", _S), ("gcd", _S), ("aquifer", _S), ("aquifer_code", _S), ("classification", _S), ("lat", _F), ("lon", _F),
+      ("coordinate_source", _S), ("well_depth_ft", _F), ("land_elev_ft", _F), ("land_elev_method", _S), ("well_type", _S), ("well_use", _S),
+      ("water_level_obs", _S), ("current_level_well", _B), ("quality_available", _S), ("current_quality_well", _B), ("pws_id", _S), ("usgs_site", _S), ("drilled", _S)]
+_L = [("well", _S), ("table", _S), ("aquifer", _S), ("date", _S), ("depth_ft", _F), ("water_elev_ft", _F), ("land_elev_ft", _F), ("land_elev_method", _S),
+      ("publishable", _B), ("status", _S), ("method", _S), ("questionable", _B), ("agency", _S)]
+_Q = [("well", _S), ("table", _S), ("aquifer", _S), ("sampled_aquifer", _S), ("date", _S), ("sample_no", _S), ("reliability", _S), ("code", _S), ("unit", _S),
+      ("flag", _S), ("value", _F), ("plus_minus", _F)]
+_T = [("well", _S), ("aquifer", _S), ("date", _S), ("test_type", _S), ("yield_gpm", _F), ("yield_at_least", _B), ("drawdown_ft", _F), ("hours", _F)]
+_wells = [{"well": "A", "aquifer": "Trinity", "lat": 32.0, "lon": -98.5, "classification": "Major"},
+          {"well": "B", "aquifer": "Cross Timbers", "lat": 32.004, "lon": -98.5, "classification": "Minor"},
+          {"well": "C", "aquifer": "Trinity", "lat": 32.02, "lon": -98.5, "classification": "Major"},
+          {"well": "D", "aquifer": "Trinity", "lat": 40.0, "lon": -98.5, "classification": "Major"},     # outside Texas: dropped
+          {"well": "E", "aquifer": "Trinity", "lat": None, "lon": None}]
+_levels = ([{"well": "A", "table": "Major", "date": f"{y}-03-01", "depth_ft": 40 + (y - 2000) * 0.5, "publishable": True, "questionable": False, "method": "Steel Tape"} for y in range(2000, 2026)]
+           + [{"well": "A", "table": "Major", "date": "2025-06-01", "depth_ft": 200.0, "publishable": False, "status": "Questionable", "questionable": True}]   # not publishable: never the latest
+           + [{"well": "A", "table": "Major", "date": "2025-04-01", "depth_ft": 52.5, "publishable": True, "questionable": True, "method": "Steel Tape"}]      # publishable but annotated: latest yes, trend no
+           + [{"well": "B", "table": "Minor", "date": "1959-12-10", "depth_ft": 3.0, "publishable": True, "questionable": False, "method": "Steel Tape"}]
+           + [{"well": "C", "table": "Major", "date": "2024-01-01", "depth_ft": 60.0, "publishable": True, "questionable": False, "method": "Transducer"}])
+_quality = [{"well": "A", "date": "2003-05-02", "code": "71851", "unit": "MG/L AS NO3", "value": 31.0, "reliability": "Sampled in accordance with the TWDB Field Manual"},   # as NO3 → 7.0 as N
+            {"well": "A", "date": "2003-05-02", "code": "01000", "unit": "ug/L", "flag": "<", "value": 2.0, "reliability": "Sampled in accordance with the TWDB Field Manual"},
+            {"well": "A", "date": "2003-05-02", "code": "70301", "unit": "mg/L", "value": 861.0, "reliability": "Sampled in accordance with the TWDB Field Manual"},
+            {"well": "A", "date": "2010-01-01", "code": "70301", "unit": "mg/L", "value": 9999.0, "reliability": "Sample collected from well not sufficiently purged"},    # ignored
+            {"well": "A", "date": "1990-01-01", "code": "01002", "unit": "mg/L", "value": 0.015, "reliability": None},                                               # older; and in mg/L
+            {"well": "A", "date": "2003-05-02", "code": "09511", "unit": "PC/L", "value": 1.5, "reliability": None},
+            {"well": "A", "date": "2003-05-02", "code": "81366", "unit": "PC/L", "value": 2.0, "reliability": None},
+            {"well": "B", "date": "1946-07-01", "code": "70301", "unit": "mg/L", "value": 436.0, "reliability": None},
+            {"well": "B", "date": "1946-07-01", "code": "00950", "unit": "mg/L", "flag": "<", "value": 0.1, "reliability": None}]
+_tests = [{"well": "C", "date": "1998-05-05", "test_type": "Pump", "yield_gpm": 120.0, "yield_at_least": False, "drawdown_ft": 95.0, "hours": 4.0},
+          {"well": "A", "date": None, "test_type": "Bailer", "yield_gpm": 30.0, "yield_at_least": True}]
+for _name, _rows, _schema in (("wells", _wells, _W), ("levels", _levels, _L), ("quality", _quality, _Q), ("tests", _tests, _T)):
+    _pq.write_table(_tbl(_rows, _schema), os.path.join(_TMPG, _name + ".parquet"))
+with open(os.path.join(_TMPG, "gwdb.meta.json"), "w", encoding="utf-8") as fh:
+    json.dump({"zip_last_modified": "Tue, 15 Sep 2026 02:03:33 GMT", "transformation_version": "gwdb-1", "zip_sha256": "x"}, fh)
+_sum = _gw.summarize(_TMPG, os.path.join(_TMPG, "well_summary.json"))
+_A, _B_, _C = _sum["wells"]["A"], _sum["wells"]["B"], _sum["wells"]["C"]
+check(set(_sum["wells"]) == {"A", "B", "C"} and _sum["wells_located"] == 3, "a well outside Texas or without coordinates is not in the summary")
+check(_A["level"] == {"date": "2025-04-01", "ft": 52.5, "method": "Steel Tape"}, f"the latest PUBLISHABLE measurement is the level, whatever a questionable later one says ({_A['level']})")
+check(_A["trend"]["n"] == 26 and _A["trend"]["years"] == 25 and abs(_A["trend"]["ft_yr"] - 0.5) < 0.01, f"the trend is fitted on annual medians of publishable, unannotated readings — 0.5 ft/yr deepening ({_A.get('trend')})")
+check("trend" not in _B_ and "trend" not in _C, "one reading is no trend")
+_q = _A["q"]
+check(abs(_q["nitrate_n"]["v"] - 7.0016) < 0.01 and _q["nitrate_n"]["code"] == "71851", f"nitrate reported as NO3 arrives as nitrogen ({_q['nitrate_n']})")
+check(_q["arsenic"] == {"v": 2.0, "date": "2003-05-02", "lt": True, "code": "01000"}, f"the newer censored arsenic result wins and is marked less-than ({_q['arsenic']})")
+check(_q["tds"]["v"] == 861.0 and _q["tds"]["date"] == "2003-05-02", "a sample from an insufficiently purged well is never the latest")
+check(_q["radium"] == {"v": 3.5, "date": "2003-05-02", "lt": False, "basis": "226+228", "code": "09511+81366"}, f"radium 226 and 228 from one sample combine ({_q['radium']})")
+check("radium226" not in _q and "radium228" not in _q, "the isotopes do not linger beside the combined figure")
+check(_B_["q"]["fluoride"]["lt"] is True and _B_["q"]["fluoride"]["v"] == 0.1, "a less-than fluoride keeps its limit and its flag")
+check(_C["test"]["gpm"] == 120.0 and _A["test"]["at_least"] is True and _A["test"]["gpm"] == 30.0, "a yield written 30+ is 30 gpm at least")
+check(_sum["vintage"] == "2026-09-15", f"the summary carries the download's own Last-Modified date as a plain day ({_sum['vintage']})")
+# --- choosing the well: same aquifer before other, recent before old, nearest inside each tier
+_summary = _gw.load_summary(os.path.join(_TMPG, "well_summary.json"))
+_summary["vintage"] = "2026-09-15"
+_idx = _gw.WellIndex(_summary["wells"], 32.0)
+_cands = _idx.within(-98.5, 32.0005, _gw.RADIUS_M)
+check([c[1] for c in _cands] == ["A", "B", "C"], f"candidates come nearest first ({[c[1] for c in _cands]})")
+_ev = _gw.evidence_for({"parcel.major_aquifer": "Trinity"}, _cands, "2026-09-15")
+check(_ev["parcel.gw_level_well"] == "A" and _ev["parcel.gw_level_same_aquifer"] is True and _ev["parcel.gw_level_ft"] == 52.5
+      and _ev["parcel.gw_level_trend_ft_yr"] == 0.5 and _ev["parcel.gw_evidence"] == "levels+quality" and _ev["parcel.gw_checked_m"] == 3219.0,
+      "a Trinity parcel reads the nearest recent Trinity well, with its trend")
+check(_ev["parcel.gw_quality_censored"] == "arsenic" and _ev["parcel.gw_arsenic_ugl"] == 2.0 and abs(_ev["parcel.gw_nitrate_n_mgl"] - 7.0) < 0.01
+      and _ev["parcel.gw_radium_pcil"] == 3.5 and _ev["parcel.gw_radium_basis"] == "226+228" and _ev["parcel.gw_tds_date"] == "2003-05-02",
+      "chemistry arrives per analyte with its date, the censored one named")
+check(_ev["parcel.gw_yield_gpm"] == 30.0 and _ev["parcel.gw_yield_at_least"] is True and "parcel.gw_yield_date" in _ev and _ev["parcel.gw_yield_date"] is None
+      and abs(_ev["parcel.gw_yield_well_m"] - _ev["parcel.gw_level_well_m"]) < 0.01,
+      "the yield comes from the nearest tested well in the aquifer — A's undated bailer test, written as 30 gpm at least, its date left empty rather than invented")
+_ev2 = _gw.evidence_for({"parcel.major_aquifer": "Cross Timbers"}, _cands, "2026-09-15")
+check(_ev2["parcel.gw_level_well"] == "B" and _ev2["parcel.gw_level_same_aquifer"] is True and _ev2["parcel.gw_level_date"] == "1959-12-10"
+      and "parcel.gw_level_trend_ft_yr" not in _ev2, "a Cross Timbers parcel takes the Cross Timbers well even though its reading is from 1959 — with the date, and no trend")
+_ev3 = _gw.evidence_for({"parcel.major_aquifer": "Ogallala"}, _cands, "2026-09-15")
+check(_ev3["parcel.gw_level_well"] == "A" and _ev3["parcel.gw_level_same_aquifer"] is False, "with no well in the parcel's aquifer the nearest recent well serves, flagged as a different aquifer")
+_ev4 = _gw.evidence_for({"parcel.major_aquifer": "Trinity"}, [], "2026-09-15")
+check(_ev4 == {"parcel.gw_checked_m": 3219.0, "parcel.gw_source_vintage": "2026-09-15", "parcel.gw_evidence": "none"}, f"no well within the radius: the radius, the vintage and 'none' — nothing invented ({_ev4})")
+# recent before old: a recent Trinity well two miles out beats an old one next door
+_old = {"lat": 32.0001, "lon": -98.5, "aq": "Trinity", "level": {"date": "1965-07-09", "ft": 40.0, "method": "Steel Tape"}}
+_new = {"lat": 32.025, "lon": -98.5, "aq": "Trinity", "level": {"date": "2024-01-01", "ft": 60.0, "method": "Transducer"}}
+_c2 = [(11.0, "old", _old), (2700.0, "new", _new)]
+check(_gw.pick(_c2, "level", {"trinity"}, 2026) == ((2700.0, "new", _new), True), "a well read last year two miles off outranks one read in 1965 next door")
+check(_gw.pick(_c2, "level", {"trinity"}, 1975) == ((11.0, "old", _old), True), "…and in 1975 the 1965 reading was recent, so the nearer well wins")
+# --- end to end on a county file, twice: idempotent, and every field typed for the index
+_cad = os.path.join(_TMPG, "Fakeco.json")
+with open(_cad, "w", encoding="utf-8") as fh:
+    json.dump({"P1": {"location.lat": 32.0005, "location.lon": -98.5, "parcel.major_aquifer": "Trinity", "parcel.gross_acres": 10},
+               "P2": {"location.lat": 33.5, "location.lon": -98.5, "parcel.major_aquifer": "Trinity"},
+               "P3": {"parcel.major_aquifer": "Trinity"},
+               "_meta": "not a parcel"}, fh)
+_r1 = _gw.stamp(_cad, _summary); _r2 = _gw.stamp(_cad, _summary)
+_after = json.load(open(_cad, encoding="utf-8"))
+check(_r1["parcels"] == 2 and _r1["with_level"] == 1 and _r1["with_quality"] == 1 and _r1 == _r2, f"two parcels with coordinates, one with evidence; the second run repeats the first ({_r1})")
+check(_after["P1"]["parcel.gw_level_well"] == "A" and _after["P2"]["parcel.gw_evidence"] == "none" and "parcel.gw_checked_m" not in _after["P3"]
+      and _after["_meta"] == "not a parcel" and _after["P1"]["parcel.gross_acres"] == 10,
+      "the parcel far from every well says none, the one without coordinates is left alone, and nothing else in the file moves")
+_bad = {f: _bi2.kind(f) for f in _gw.FIELDS}
+_want = {"parcel.gw_level_same_aquifer": "bool", "parcel.gw_quality_same_aquifer": "bool", "parcel.gw_yield_at_least": "bool",
+         "parcel.gw_level_ft": "double", "parcel.gw_level_trend_ft_yr": "double", "parcel.gw_tds_mgl": "double", "parcel.gw_arsenic_ugl": "double",
+         "parcel.gw_radium_pcil": "double", "parcel.gw_yield_gpm": "double", "parcel.gw_level_trend_n": "double", "parcel.gw_checked_m": "double",
+         "parcel.gw_level_well": "string", "parcel.gw_level_date": "string", "parcel.gw_quality_censored": "string", "parcel.gw_evidence": "string",
+         "parcel.gw_level_trend_from": "string", "parcel.gw_source_vintage": "string"}
+_wrong = {f: (_bad[f], w) for f, w in _want.items() if _bad[f] != w}
+check(not _wrong, f"the index types the evidence fields as intended: units are numbers, flags are booleans, ids and dates are text ({_wrong})")
+check(all(f in set(_re.findall(r"`(parcel\.[a-z0-9_]+)`", open(os.path.join(os.path.dirname(BULK), "docs", "site-fields.md"), encoding="utf-8").read())) for f in _gw.FIELDS),
+      "every evidence field is in the field dictionary, so the index carries it")
+# --- the site line says nearby, dated, matched or not, and compares to EPA without declaring safety
+import sitelines as _slg                                             # noqa: E402  (_sl is rebound earlier in the file)
+_sl_ev = _slg.LINES["groundwater_evidence"]
+_line = _sl_ev(dict(_after["P1"]))
+check("52 ft below land surface on 2025-04-01" in _line and "same aquifer (Trinity)" in _line and "falling, 0.5 ft/yr over 2000–2025 (26 annual medians)" in _line
+      and "arsenic below the 2 µg/L reporting limit" in _line and "TDS above the EPA secondary standard 500 mg/L" in _line and "nearby wells, not this parcel" in _line
+      and "unsafe" not in _line and "safe" not in _line.replace("unsafe", ""), f"the evidence line: {_line}")
+check("no TWDB observation well within 2 mi" in _sl_ev(dict(_after["P2"])) and "not evidence about the water" in _sl_ev(dict(_after["P2"])), "no well: the absence is named as an absence of evidence")
+check(_sl_ev({}) is None and _sl_ev({"parcel.gw_checked_m": 3219.0, "parcel.gw_evidence": "levels", "parcel.gw_level_ft": 3.0, "parcel.gw_level_same_aquifer": False,
+                                    "parcel.gw_level_aquifer": "Cross Timbers", "parcel.gw_level_well_m": 876.0, "parcel.gw_level_date": "1959-12-10"}).count("DIFFERENT aquifer (Cross Timbers)") == 1,
+      "an unmeasured parcel has no line; a different-aquifer reading is called weaker evidence")

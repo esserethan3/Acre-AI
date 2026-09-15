@@ -1,0 +1,277 @@
+#!/usr/bin/env python3
+"""
+build_gwdb — the Texas Water Development Board's Groundwater Database (GWDB),
+the state's record of observation wells, measured water levels, water-quality
+samples and well tests, as compact local tables that a county pass can join.
+
+    python3 platform/bulk/build_gwdb.py               # download (or reuse) the nightly zip, write the tables
+    python3 platform/bulk/build_gwdb.py --no-download  # rebuild from the zip already under data/gwdb/raw
+
+    data/gwdb/raw/GWDBDownload.zip   the source as published (83 MB), kept — gitignored
+    data/gwdb/wells.parquet          one row per well: id, location, aquifer, depth, use — gitignored
+    data/gwdb/levels.parquet         one row per water-level measurement — gitignored
+    data/gwdb/quality.parquet        one row per analyte result — gitignored
+    data/gwdb/tests.parquet          one row per well test (yield, drawdown, hours) — gitignored
+    data/gwdb/gwdb.meta.json         provenance and counts — committed
+
+THE SOURCE. https://www.twdb.texas.gov/groundwater/data/gwdbrpt.asp publishes
+"Full GWDB Database Download": pipe-delimited text files of every data table,
+updated nightly, with a ReadMe folder holding GWDBDownloadColumnDescriptions.xlsx.
+Wells are keyed by StateWellNumber. Water levels come in four tables split by
+the well's aquifer classification (Major, Minor, Combination, OtherUnassigned),
+each row a measurement: MeasurementDate, DepthFromLSD (feet below land
+surface), WaterElevation (feet above sea level, from a land elevation whose
+method is stated), Status (the reliability of the measurement — "Publishable"
+or not), MethodOfMeasurement and Remarks explaining a questionable reading.
+Water quality comes in the same four splits, one row per analyte per sample:
+ParameterCode (USGS WATSTORE code), ParameterDescription, ParameterUnitOfMeasure,
+ParameterFlag (< > e, "not detected", "calculated" …), ParameterValue,
+ParameterValuePlusMinus (radiochemistry confidence), SampleDate, Reliability
+(how the sample was collected), SampledAquifer for multiple-completion wells.
+WellTest carries Yield in gallons per minute, Drawdown in feet and Hours.
+
+TWDB's own disclaimer, kept with the data: most well locations are not
+verified by state staff and may be inaccurate; users are responsible for
+checking accuracy, completeness and currency. LandSurfaceElevation and
+LandElevationMethod say how good a water elevation is — "Interpolated From
+Topo" is a map read, not a survey.
+
+WHAT IS KEPT AND WHAT IS NOT. Owner, Driller, OwnerWellNumber, OtherWellNumber
+and Remarks are never read past the parser: the owner is a person, and the
+well's identity for this platform is the StateWellNumber. Every value column
+is kept as published (units and flags beside it), so the pass that reads these
+tables normalises units with the code in hand and can say "reported as less
+than" rather than pretending a detection limit is a concentration.
+"""
+from __future__ import annotations
+import argparse, csv, datetime as dt, hashlib, io, json, os, sys, time, zipfile
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+OUT = os.path.join(ROOT, "data", "gwdb")
+RAW = os.path.join(OUT, "raw", "GWDBDownload.zip")
+URL = "https://www.twdb.texas.gov/groundwater/data/GWDBDownload.zip"
+PAGE = "https://www.twdb.texas.gov/groundwater/data/gwdbrpt.asp"
+VERSION = "gwdb-1"                      # bump when a column's meaning or a normalisation changes
+CHUNK = 200_000
+csv.field_size_limit(sys.maxsize)       # a Remarks field runs past the csv module's 128 KB default
+
+LEVEL_TABLES = ("WaterLevelsMajor", "WaterLevelsMinor", "WaterLevelsCombination", "WaterLevelsOtherUnassigned")
+QUALITY_TABLES = ("WaterQualityMajor", "WaterQualityMinor", "WaterQualityCombination", "WaterQualityOtherUnassigned")
+
+
+def _f(v):
+    try:
+        s = (v or "").strip()
+        return float(s) if s else None
+    except ValueError:
+        return None
+
+
+def _day(v):
+    """YYYY-MM-DD from the date column, or None where the source writes nothing."""
+    s = (v or "").strip()[:10]
+    if len(s) == 10 and s[4] == "-" and s[7] == "-":
+        return s
+    return None
+
+
+def _rows(z: zipfile.ZipFile, table: str):
+    with z.open(f"GWDBDownload/{table}.txt") as fh:
+        yield from csv.DictReader(io.TextIOWrapper(fh, encoding="latin-1", newline=""), delimiter="|")
+
+
+def download(dest: str = RAW) -> dict:
+    """Fetch the nightly zip with a browser signature; returns what was fetched."""
+    import urllib.request
+    os.makedirs(os.path.dirname(dest), exist_ok=True)
+    req = urllib.request.Request(URL, headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/128.0.0.0 Safari/537.36"})
+    with urllib.request.urlopen(req, timeout=600) as r, open(dest + ".tmp", "wb") as fh:
+        modified = r.headers.get("Last-Modified")
+        while chunk := r.read(1 << 20):
+            fh.write(chunk)
+    os.replace(dest + ".tmp", dest)
+    return {"last_modified": modified}
+
+
+def sha256(path: str) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        while chunk := fh.read(1 << 20):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+class Writer:
+    """Chunked parquet writer: rows accumulate as columns and flush every CHUNK."""
+
+    def __init__(self, path: str, schema):
+        import pyarrow.parquet as pq
+        self.pa_schema = schema
+        self.path = path
+        self.tmp = path + ".tmp"
+        self.w = pq.ParquetWriter(self.tmp, schema, compression="zstd")
+        self.cols = {f.name: [] for f in schema}
+        self.n = 0
+
+    def add(self, row: dict) -> None:
+        for k, col in self.cols.items():
+            col.append(row.get(k))
+        self.n += 1
+        if len(next(iter(self.cols.values()))) >= CHUNK:
+            self.flush()
+
+    def flush(self) -> None:
+        import pyarrow as pa
+        if not next(iter(self.cols.values())):
+            return
+        self.w.write_table(pa.table({k: pa.array(v, type=self.pa_schema.field(k).type) for k, v in self.cols.items()}, schema=self.pa_schema))
+        self.cols = {f.name: [] for f in self.pa_schema}
+
+    def close(self) -> int:
+        self.flush()
+        self.w.close()
+        os.replace(self.tmp, self.path)
+        return self.n
+
+
+def build(zip_path: str = RAW, out: str = OUT, fetched: dict | None = None) -> dict:
+    import pyarrow as pa
+    t0 = time.time()
+    z = zipfile.ZipFile(zip_path)
+    S, F, B = pa.string(), pa.float64(), pa.bool_()
+    meta: dict = {"source": "Texas Water Development Board — Groundwater Database (GWDB), Full GWDB Database Download",
+                  "source_url": URL, "source_page": PAGE, "update_cadence": "nightly (the page's own statement)",
+                  "retrieved": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
+                  "zip_last_modified": (fetched or {}).get("last_modified"),
+                  "zip_sha256": sha256(zip_path), "zip_bytes": os.path.getsize(zip_path),
+                  "transformation_version": VERSION,
+                  "disclaimer": "TWDB: most well locations are not verified by state staff and may be inaccurate; users are responsible for checking accuracy, completeness and currency.",
+                  "not_kept": ["Owner", "Driller", "OwnerWellNumber", "OtherWellNumber", "Remarks", "Comments"],
+                  "tables": {}}
+
+    # ---- wells --------------------------------------------------------------
+    wells = Writer(os.path.join(out, "wells.parquet"), pa.schema([
+        ("well", S), ("county", S), ("gma", S), ("gcd", S), ("aquifer", S), ("aquifer_code", S), ("classification", S),
+        ("lat", F), ("lon", F), ("coordinate_source", S), ("well_depth_ft", F), ("land_elev_ft", F), ("land_elev_method", S),
+        ("well_type", S), ("well_use", S), ("water_level_obs", S), ("current_level_well", B), ("quality_available", S),
+        ("current_quality_well", B), ("pws_id", S), ("usgs_site", S), ("drilled", S)]))
+    aquifers: dict = {}
+    for r in _rows(z, "WellMain"):
+        aq = (r.get("Aquifer") or "").strip()
+        aquifers[aq] = aquifers.get(aq, 0) + 1
+        wells.add({"well": r["StateWellNumber"].strip(), "county": r.get("County", "").strip(), "gma": r.get("GMA", "").strip() or None,
+                   "gcd": r.get("GCD", "").strip() or None, "aquifer": aq or None, "aquifer_code": r.get("AquiferCode", "").strip() or None,
+                   "classification": r.get("Classification", "").strip() or None,
+                   "lat": _f(r.get("LatitudeDD")), "lon": _f(r.get("LongitudeDD")), "coordinate_source": r.get("CoordinateSource", "").strip() or None,
+                   "well_depth_ft": _f(r.get("WellDepth")), "land_elev_ft": _f(r.get("LandSurfaceElevation")),
+                   "land_elev_method": r.get("LandSurfaceElevationMethod", "").strip() or None,
+                   "well_type": r.get("WellType", "").strip() or None, "well_use": r.get("WellUse", "").strip() or None,
+                   "water_level_obs": r.get("WaterLevelObs", "").strip() or None,
+                   "current_level_well": (r.get("CurrentWaterLevelWell", "").strip().upper() in ("Y", "YES", "TRUE", "1")),
+                   "quality_available": r.get("WaterQualityAvailable", "").strip() or None,
+                   "current_quality_well": (r.get("CurrentWaterQualityWell", "").strip().upper() in ("Y", "YES", "TRUE", "1")),
+                   "pws_id": r.get("TCEQSourceId", "").strip() or None, "usgs_site": r.get("USGSSiteNumber", "").strip() or None,
+                   "drilled": _day(r.get("DrillingEndDate"))})
+    meta["tables"]["wells"] = {"rows": wells.close(), "aquifers": dict(sorted(aquifers.items(), key=lambda kv: -kv[1]))}
+    print(f"  wells   {meta['tables']['wells']['rows']:,}  ({time.time()-t0:.0f}s)", flush=True)
+
+    # ---- water levels -------------------------------------------------------
+    levels = Writer(os.path.join(out, "levels.parquet"), pa.schema([
+        ("well", S), ("table", S), ("aquifer", S), ("date", S), ("depth_ft", F), ("water_elev_ft", F), ("land_elev_ft", F),
+        ("land_elev_method", S), ("publishable", B), ("status", S), ("method", S), ("questionable", B), ("agency", S)]))
+    lo = hi = None; statuses: dict = {}
+    for table in LEVEL_TABLES:
+        for r in _rows(z, table):
+            d = _day(r.get("MeasurementDate"))
+            if d is None:
+                y, m, dd = r.get("MeasurementYear", "").strip(), r.get("MeasurementMonth", "").strip(), r.get("MeasurmentDay", r.get("MeasurementDay", "")).strip()
+                if y.isdigit() and m.isdigit() and dd.isdigit() and int(m) and int(dd):
+                    d = f"{int(y):04d}-{int(m):02d}-{int(dd):02d}"
+            st = (r.get("Status") or "").strip()
+            statuses[st] = statuses.get(st, 0) + 1
+            if d:
+                lo = d if lo is None or d < lo else lo; hi = d if hi is None or d > hi else hi
+            levels.add({"well": r["StateWellNumber"].strip(), "table": table[len("WaterLevels"):], "aquifer": (r.get("Aquifer") or "").strip() or None,
+                        "date": d, "depth_ft": _f(r.get("DepthFromLSD")), "water_elev_ft": _f(r.get("WaterElevation")),
+                        "land_elev_ft": _f(r.get("LandElevation")), "land_elev_method": (r.get("LandElevationMethod") or "").strip() or None,
+                        "publishable": st.lower() == "publishable", "status": st or None,
+                        "method": (r.get("MethodOfMeasurement") or "").strip() or None,
+                        "questionable": bool((r.get("Remarks") or "").strip()), "agency": (r.get("MeasuringAgency") or "").strip() or None})
+    meta["tables"]["levels"] = {"rows": levels.close(), "date_min": lo, "date_max": hi, "status": statuses,
+                                "depth_reference": "DepthFromLSD: feet below land surface; WaterElevation: feet above sea level from LandElevation (method stated per row)",
+                                "questionable": "true where the source's Remarks column explains a reading that may not be the static level"}
+    print(f"  levels  {meta['tables']['levels']['rows']:,}  ({time.time()-t0:.0f}s)", flush=True)
+
+    # ---- water quality ------------------------------------------------------
+    quality = Writer(os.path.join(out, "quality.parquet"), pa.schema([
+        ("well", S), ("table", S), ("aquifer", S), ("sampled_aquifer", S), ("date", S), ("sample_no", S), ("reliability", S),
+        ("code", S), ("unit", S), ("flag", S), ("value", F), ("plus_minus", F)]))
+    params: dict = {}; lo = hi = None; flags: dict = {}
+    for table in QUALITY_TABLES:
+        for r in _rows(z, table):
+            d = _day(r.get("SampleDate"))
+            if d is None:
+                y, m, dd = r.get("SampleYear", "").strip(), r.get("SampleMonth", "").strip(), r.get("SampleDay", "").strip()
+                if y.isdigit() and m.isdigit() and dd.isdigit() and int(m) and int(dd):
+                    d = f"{int(y):04d}-{int(m):02d}-{int(dd):02d}"
+            code = (r.get("ParameterCode") or "").strip()
+            p = params.setdefault(code, {"description": (r.get("ParameterDescription") or "").strip(), "units": {}, "rows": 0})
+            p["rows"] += 1
+            u = (r.get("ParameterUnitOfMeasure") or "").strip()
+            p["units"][u] = p["units"].get(u, 0) + 1
+            fl = (r.get("ParameterFlag") or "").strip()
+            if fl:
+                flags[fl] = flags.get(fl, 0) + 1
+            if d:
+                lo = d if lo is None or d < lo else lo; hi = d if hi is None or d > hi else hi
+            quality.add({"well": r["StateWellNumber"].strip(), "table": table[len("WaterQuality"):], "aquifer": (r.get("Aquifer") or "").strip() or None,
+                         "sampled_aquifer": (r.get("SampledAquifer") or "").strip() or None, "date": d,
+                         "sample_no": (r.get("SampleNumber") or "").strip() or None, "reliability": (r.get("Reliability") or "").strip()[:60] or None,
+                         "code": code, "unit": u or None, "flag": fl or None, "value": _f(r.get("ParameterValue")),
+                         "plus_minus": _f(r.get("ParameterValuePlusMinus"))})
+    meta["tables"]["quality"] = {"rows": quality.close(), "date_min": lo, "date_max": hi, "parameters": len(params), "flags": flags,
+                                 "flag_meaning": "as published: < less than the value (a detection limit, not a concentration), > greater than, estimated, not detected, calculated"}
+    with open(os.path.join(out, "parameters.json"), "w", encoding="utf-8") as fh:
+        json.dump(dict(sorted(params.items(), key=lambda kv: -kv[1]["rows"])), fh, indent=1)
+    print(f"  quality {meta['tables']['quality']['rows']:,}  ({time.time()-t0:.0f}s)", flush=True)
+
+    # ---- well tests ---------------------------------------------------------
+    tests = Writer(os.path.join(out, "tests.parquet"), pa.schema([
+        ("well", S), ("aquifer", S), ("date", S), ("test_type", S), ("yield_gpm", F), ("yield_at_least", B), ("drawdown_ft", F), ("hours", F)]))
+    for r in _rows(z, "WellTest"):
+        d = _day(r.get("WellTestDate"))
+        if d is None:
+            y, m, dd = r.get("WellTestYear", "").strip(), r.get("WellTestMonth", "").strip(), r.get("WellTestDay", "").strip()
+            if y.isdigit() and m.isdigit() and dd.isdigit() and int(y) and int(m) and int(dd):
+                d = f"{int(y):04d}-{int(m):02d}-{int(dd):02d}"
+        raw = (r.get("Yield") or "").strip()
+        tests.add({"well": r["StateWellNumber"].strip(), "aquifer": (r.get("Aquifer") or "").strip() or None, "date": d,
+                   "test_type": (r.get("TestType") or "").strip() or None,
+                   "yield_gpm": _f(raw.rstrip("+")), "yield_at_least": raw.endswith("+"),
+                   "drawdown_ft": _f(r.get("Drawdown")), "hours": _f(r.get("Hours"))})
+    meta["tables"]["tests"] = {"rows": tests.close(), "yield_units": "gallons per minute as reported; a trailing + in the source becomes yield_at_least"}
+    print(f"  tests   {meta['tables']['tests']['rows']:,}  ({time.time()-t0:.0f}s)", flush=True)
+    meta["seconds"] = round(time.time() - t0)
+    with open(os.path.join(out, "gwdb.meta.json"), "w", encoding="utf-8") as fh:
+        json.dump(meta, fh, indent=1)
+    return meta
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description="TWDB Groundwater Database → local parquet tables")
+    ap.add_argument("--no-download", action="store_true", help="rebuild from the zip already on disk")
+    ap.add_argument("--zip", default=RAW)
+    ap.add_argument("--out", default=OUT)
+    a = ap.parse_args()
+    os.makedirs(a.out, exist_ok=True)
+    fetched = None
+    if not a.no_download or not os.path.exists(a.zip):
+        print("downloading", URL, flush=True)
+        fetched = download(a.zip)
+    meta = build(a.zip, a.out, fetched)
+    print(f"done in {meta['seconds']}s — wells {meta['tables']['wells']['rows']:,}, levels {meta['tables']['levels']['rows']:,}, "
+          f"quality {meta['tables']['quality']['rows']:,}, tests {meta['tables']['tests']['rows']:,}")
+
+
+if __name__ == "__main__":
+    main()

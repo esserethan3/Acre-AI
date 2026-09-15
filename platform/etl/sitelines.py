@@ -780,6 +780,99 @@ def groundwater_line(r: dict) -> str | None:
     return " · ".join(bits) + " — TWDB and TCEQ boundaries; yield is a driller's question"
 
 
+# EPA drinking-water standards the evidence line compares against, read from
+# epa.gov (NPDWR and the secondary standards page) on 2026-09-15; Texas adopts
+# them at 30 TAC §290.104–.105 and §290.118. A primary MCL is enforceable for
+# public systems; a secondary standard is a taste, odour or staining guide.
+# Neither applies to a private well by law, which is why the line says
+# "above" and never "unsafe".
+GW_STANDARDS = {
+    "parcel.gw_arsenic_ugl": (10.0, "EPA MCL 10 µg/L"), "parcel.gw_nitrate_n_mgl": (10.0, "EPA MCL 10 mg/L as N"),
+    "parcel.gw_fluoride_mgl": (4.0, "EPA MCL 4.0 mg/L"), "parcel.gw_uranium_ugl": (30.0, "EPA MCL 30 µg/L"),
+    "parcel.gw_radium_pcil": (5.0, "EPA MCL 5 pCi/L"),
+    "parcel.gw_tds_mgl": (500.0, "EPA secondary standard 500 mg/L"), "parcel.gw_chloride_mgl": (250.0, "EPA secondary standard 250 mg/L"),
+}
+GW_ANALYTES = (("parcel.gw_tds_mgl", "parcel.gw_tds_date", "TDS", "mg/L", "tds"),
+               ("parcel.gw_chloride_mgl", "parcel.gw_chloride_date", "chloride", "mg/L", "chloride"),
+               ("parcel.gw_nitrate_n_mgl", "parcel.gw_nitrate_date", "nitrate", "mg/L as N", "nitrate_n"),
+               ("parcel.gw_arsenic_ugl", "parcel.gw_arsenic_date", "arsenic", "µg/L", "arsenic"),
+               ("parcel.gw_fluoride_mgl", "parcel.gw_fluoride_date", "fluoride", "mg/L", "fluoride"),
+               ("parcel.gw_uranium_ugl", "parcel.gw_uranium_date", "uranium", "µg/L", "uranium"),
+               ("parcel.gw_radium_pcil", "parcel.gw_radium_date", "radium", "pCi/L", "radium"))
+
+
+def _gw_num(v, digits=1) -> str:
+    v = float(v)
+    return f"{v:,.0f}" if v >= 100 else f"{v:,.{digits}f}".rstrip("0").rstrip(".")
+
+
+def groundwater_evidence_line(r: dict) -> str | None:
+    """What the nearest TWDB observation wells measured (gwdb_bulk): depth to
+    water and its trend, one sample's chemistry against EPA's standards, a
+    pump test's yield. Every clause names the distance, the aquifer match and
+    the date, because the evidence is nearby, dated and not this parcel's."""
+    if r.get("parcel.gw_checked_m") is None:
+        return None
+    vintage = r.get("parcel.gw_source_vintage") or ""
+    if r.get("parcel.gw_evidence") in (None, "none") and r.get("parcel.gw_yield_gpm") is None:
+        return ("no TWDB observation well within 2 mi — no public water-level or chemistry evidence here, which is not evidence "
+                f"about the water (TWDB GWDB{' ' + vintage if vintage else ''})")
+    bits = []
+    lv = r.get("parcel.gw_level_ft")
+    if lv is not None:
+        same = r.get("parcel.gw_level_same_aquifer")
+        aq = r.get("parcel.gw_level_aquifer") or "aquifer not assigned"
+        where = f"{_dist(float(r.get('parcel.gw_level_well_m') or 0))} away, " + (f"same aquifer ({aq})" if same else f"a DIFFERENT aquifer ({aq}) — weaker evidence")
+        s = f"water stood {_gw_num(lv, 0)} ft below land surface on {r.get('parcel.gw_level_date') or 'an unstated date'}"
+        if r.get("parcel.gw_level_method"):
+            s += f" ({str(r['parcel.gw_level_method']).lower()})"
+        s += f" in the nearest measured well {where}"
+        tr = r.get("parcel.gw_level_trend_ft_yr")
+        if tr is not None:
+            n, yrs, frm = r.get("parcel.gw_level_trend_n"), r.get("parcel.gw_level_trend_years"), r.get("parcel.gw_level_trend_from")
+            way = "falling" if float(tr) > 0.05 else "rising" if float(tr) < -0.05 else "about level"
+            s += f"; there the water level has been {way}, {abs(float(tr)):.1f} ft/yr over {int(frm)}–{int(frm) + int(yrs)} ({int(n)} annual medians)"
+        else:
+            s += "; too few years of readings there for a trend"
+        bits.append(s)
+    if r.get("parcel.gw_quality_well") is not None:
+        same = r.get("parcel.gw_quality_same_aquifer")
+        aq = r.get("parcel.gw_quality_aquifer") or "aquifer not assigned"
+        censored = set((r.get("parcel.gw_quality_censored") or "").split(","))
+        parts, dates, flags = [], set(), []
+        for fv, fd, name, unit, key in GW_ANALYTES:
+            v = r.get(fv)
+            if v is None:
+                continue
+            dates.add(str(r.get(fd) or "")[:4])
+            if key in censored:
+                parts.append(f"{name} below the {_gw_num(v, 3)} {unit} reporting limit")
+                continue
+            parts.append(f"{name} {_gw_num(v)} {unit}" + (f" ({r['parcel.gw_radium_basis']})" if key == "radium" and r.get("parcel.gw_radium_basis") not in (None, "226+228") else ""))
+            lim = GW_STANDARDS.get(fv)
+            if lim and float(v) > lim[0]:
+                flags.append(f"{name} above the {lim[1]}")
+        if parts:
+            when = ", ".join(sorted(d for d in dates if d))
+            s = (f"a sample from the nearest sampled well {_dist(float(r.get('parcel.gw_quality_well_m') or 0))} away, "
+                 + (f"same aquifer ({aq})" if same else f"a DIFFERENT aquifer ({aq})") + f" held {'; '.join(parts)} (sampled {when})")
+            if flags:
+                s += " — " + "; ".join(flags)
+            bits.append(s)
+    y = r.get("parcel.gw_yield_gpm")
+    if y is not None:
+        s = f"a pump test {_dist(float(r.get('parcel.gw_yield_well_m') or 0))} away yielded {_gw_num(y, 0)}{'+' if r.get('parcel.gw_yield_at_least') else ''} gpm"
+        if r.get("parcel.gw_yield_date"):
+            s += f" ({str(r['parcel.gw_yield_date'])[:4]})"
+        if r.get("parcel.gw_yield_drawdown_ft") is not None:
+            s += f", {_gw_num(r['parcel.gw_yield_drawdown_ft'], 0)} ft drawdown"
+        bits.append(s)
+    if not bits:
+        return None
+    return " · ".join(bits) + (f" — nearby wells, not this parcel; TWDB GWDB {vintage}, well locations unverified by TWDB; "
+                               "standards are EPA's for public systems, none applies to a private well by law")
+
+
 def protected_line(r: dict) -> str | None:
     """PAD-US over the parcel (designations_bulk): inside public land, under a
     conservation easement, inside a proclamation boundary, or next to a park."""
@@ -1376,6 +1469,7 @@ LINES = {
     "air": air_line,
     "protected": protected_line,
     "groundwater": groundwater_line,
+    "groundwater_evidence": groundwater_evidence_line,
     "streams": streams_line,
     "habitat": habitat_line,
     "power": power_line,

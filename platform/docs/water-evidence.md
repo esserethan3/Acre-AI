@@ -176,11 +176,34 @@ builder against the 2026 summaries, once published, is the refresh.
   violations per public water system — reported system size, which is not
   capacity, not tap availability and not a will-serve commitment. Those
   three stay with the water verification workflow's requests.
-- **CCN-release screening (Water Code §13.254, §13.2541).** The statute
-  site (statutes.capitol.texas.gov) serves a script-only shell to this
-  environment; the section text could not be read here, so nothing is
-  encoded. Verify the current text (the 2023 amendments changed the county
-  list and the acreage threshold) before any rule is written.
+- **CCN-release screening (Water Code §13.254, §13.2541) — screened.**
+  statutes.capitol.texas.gov serves only a script shell here, so the text
+  was read from texas.public.law's mirror (its copy accessed 2025-05-26,
+  with the amendment history through the 88th Legislature's H.B. 2442 and
+  H.B. 4559, 2023): §13.254(a-1) lets the owner of a tract of at least 50
+  acres not in a platted subdivision actually receiving service petition
+  for expedited release after a written service request the holder refuses,
+  cannot meet or conditions improperly; §13.254(a-2) bars a petition inside
+  a city of more than 500,000 or its ETJ when the city or its utility holds
+  the certificate; §13.2541(b) entitles the owner of a tract of at least 25
+  acres not receiving service to streamlined release in a county of at
+  least 1.2 million, a county adjacent to one, or a county of more than
+  200,000 and less than 233,500 without a 40,000-enrolment university, and
+  not in a county of more than 50,500 and less than 52,000. "Population" is
+  the 2020 decennial census (Government Code §311.005(3)); read from the
+  Census Bureau's TIGERweb Census 2020 layers, the tests reach Harris,
+  Dallas, Tarrant, Bexar and Travis, their 28 neighbours less Medina (the
+  excluded bracket holds Medina alone), and Smith (the middle bracket holds
+  Smith alone) — 33 counties; the six cities over 500,000 are Houston, San Antonio,
+  Dallas, Austin, Fort Worth and El Paso. `build_ccn_release.py` writes the
+  county table with each county's reason (`data/water/ccn_release.json`);
+  `ccnrelease.py` screens a parcel at render time from the stamped water
+  and sewer CCNs, the roll's acreage, the county and the city or ETJ, and
+  the `ccn_release` site line says which tests the tract meets, which bar
+  applies, and what the screen cannot see — whether the tract is receiving
+  service or sits in a platted subdivision that is, and the holder's
+  compensation. Every rendering ends "a screening … not an entitlement".
+  Verify the statute at statutes.capitol.texas.gov before reliance.
 - **Surface-water rights — joined; WAM — research.** TCEQ's water-rights
   database (`wractive.xlsx`, 1.0 MB, and `wrinactive.xlsx`; TCEQ's
   Last-Modified 2026-09-14) is read by `build_water_rights.py` into
@@ -199,24 +222,28 @@ builder against the 2026 summaries, once published, is the refresh.
   as "terms unread"). The `water_rights` site line reads the join at render
   time and words every rendering as a neighbour's right that confers nothing
   on the parcel; availability to appropriate or buy is left to TCEQ and the
-  Water Availability Models. WAM Run 3 availability per control point was
-  not located as a bulk download (TCEQ publishes the WRAP model input and
-  output files per basin; reading unappropriated flows out of a WRAP run
-  is its own project and is not attempted here).
+  Water Availability Models. WAM availability per control point is not
+  read: TCEQ publishes each basin's WRAP model as a zip of input and
+  output files (twenty-two basins at
+  tceq.texas.gov/downloads/permitting/water-rights/wams/<basin>/<basin>-full.zip,
+  with a model-status PDF dated September 2023 and a resolved-issues note
+  of 2019-08-05; page read 2026-09-15), and turning a WRAP run's outputs
+  into "unappropriated flow at the control point nearest this parcel" is a
+  modelling exercise with its own assumptions, kept for a later step
+  rather than approximated here.
 
 ## Not yet built (in order)
 
 1. Utility capacity and service constraints tied to CCN identifiers
    (reported capacity, available capacity, tap availability and a will-serve
    commitment kept distinct).
-2. CCN-release screening under Water Code §13.254 and §13.2541, statute
-   verified before encoding, presented as screening.
-3. Water Availability Model availability per control point, with the run's
+2. Water Availability Model availability per control point from the
+   basin WRAP runs TCEQ publishes (URLs recorded above), with the run's
    vintage and assumptions (the water-rights terms themselves are joined).
-4. The DFC statements themselves (per GMA, aquifer and district), once a
+3. The DFC statements themselves (per GMA, aquifer and district), once a
    reading per layout is written and checked; and GMA 5's MAG when TWDB
    publishes a readable summary.
-5. Subsidence districts, EAA zones, springs, remaining district rules, USGS
+4. Subsidence districts, EAA zones, springs, remaining district rules, USGS
    gauges, reservoirs, watersheds, impaired waters, coastal and levee layers,
    tariffs, State Water Plan shortages (release and vintage to be confirmed),
    wastewater utilization, SSURGO water table, rainfall, evaporation, drought,

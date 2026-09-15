@@ -157,6 +157,7 @@ python3 platform/bulk/build_overlays.py <dir of TWDB shapefiles>   # overlays in
 python3 platform/bulk/gwcontext_bulk.py --county X   # aquifer outcrop/downdip, minor aquifer, GMA, brackish extent per parcel (chain pass gwcontext)
 python3 platform/bulk/build_mag.py [--no-download]   # TWDB 2021 MAG summaries (per GMA, by county and aquifer) → data/mag/mag_2021.csv + mag.meta.json; read at render time by the groundwater_planning line, never stamped on a parcel
 python3 platform/bulk/build_water_rights.py [--no-download]   # TCEQ water-rights workbooks (active + inactive, owner column dropped) → data/water/water_rights.json; the water_rights line joins the stamped diversion point's number to the right's terms at render time
+python3 platform/bulk/build_ccn_release.py [--no-download]   # Water Code §13.254/§13.2541 CCN-release tests: 2020 census county and city counts (TIGERweb) + county adjacency → data/water/ccn_release.json; the ccn_release line screens a parcel at render time
 python3 platform/bulk/build_fiber.py                # FCC Form 477 fiber-to-the-premises by 2010 census block (fiber_bulk stamps it)
 python3 platform/bulk/roll_diff.py --county Llano [--vintage 2023]   # the roll against the earlier StratMap vintage: new, changed hands, turnover within a mile
 python3 platform/bulk/roll_diff.py --tenure --counties Llano,Burnet --skip-done   # the tenure bracket against the 2019 and 2022 vintages (ownership.tenure_min/max_years)

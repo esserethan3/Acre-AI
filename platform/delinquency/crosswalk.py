@@ -735,6 +735,40 @@ def geo_spellings(geo) -> list:
     return out
 
 
+def looks_like_geo(value) -> bool:
+    """Is this identifier a district geo id rather than a bare number — a
+    dashed or dotted form with digits in it (Franklin's apn
+    02512-00000-00006-000000, Goliad's 1001-000044-005004)? An apn of this
+    shape is the district's own geo id, and a sale list may write it in
+    another spelling; a bare prop_id has no other spelling but its zeros."""
+    s = str(value or "").strip()
+    return bool(s) and any(ch in s for ch in "-.") and any(ch.isdigit() for ch in s)
+
+
+def geo_short_form(geo) -> tuple:
+    """The geo id without its final dash group, and whether that short form
+    NAMES this parcel.
+
+    DeWitt's and Franklin's sale lists write the tract as three groups —
+    32500-00003-00020 for the roll's 32500-00003-00020-000000 — the final
+    group being the district's sub-parcel suffix, zeros on the parent tract.
+    The short form therefore names the parcel only where the group it drops
+    is all zeros. A parcel with a non-zero suffix is a sibling under the same
+    prefix: its short form is registered as a BLOCKER, so a prefix shared by
+    a parent and its children becomes ambiguous and attaches to nothing,
+    instead of landing on the parent by default. The same rule Denton's
+    master roll is read by (denton_complete): complete to the base lot only
+    where the index holds exactly one parcel under the prefix.
+
+    Returns (short, names) — (None, False) for anything not a four-or-more
+    group all-digit geo id."""
+    s = str(geo or "").strip().upper()
+    parts = s.split("-")
+    if len(parts) < 4 or not all(p.isdigit() for p in parts):
+        return None, False
+    return "-".join(parts[:-1]), set(parts[-1]) == {"0"}
+
+
 def taxroll_path(county: str) -> str:
     return os.path.join(ROOT, "cad_local", f"{county}.taxroll.json")
 
@@ -769,8 +803,24 @@ def build_from_taxroll(county: str, apns: set, *, path: str | None = None) -> tu
         # two prop_ids) is one parcel with several keys; each key must still
         # name only this parcel.
         accts = list(acct) if isinstance(acct, (list, tuple)) else ([acct] if acct else [])
-        spellings = [(a, k) for a in accts for k in account_spellings(a)] + [(geo, k) for k in geo_spellings(geo)]
-        for src, k in spellings:
+        # (source identifier, spelling, names-this-parcel). A spelling that
+        # does not name the parcel is a blocker: it takes the key so that a
+        # sibling's claim to it becomes ambiguous (geo_short_form).
+        spellings = [(a, k, True) for a in accts for k in account_spellings(a)]
+        # The geo id the export carries, and the apn itself where the apn IS
+        # the district's geo id (Franklin, Goliad, Marion, Wood, Lampasas):
+        # a sale list writes either in its own spelling.
+        for g in ([geo] if geo else []) + ([apn] if looks_like_geo(apn) else []):
+            for k in geo_spellings(g):
+                if k != apn:
+                    spellings.append((g, k, True))
+            short, names = geo_short_form(g)
+            if short:
+                if names:
+                    stats["short_form_keys"] = stats.get("short_form_keys", 0) + 1
+                for k in (short, re.sub(r"[-.\s]", "", short)):
+                    spellings.append((g, k, names))
+        for src, k, names in spellings:
             if k in dropped:
                 continue
             # ONE ACCOUNT NAMING TWO PARCELS IS NOT A JOIN (see build_ector).
@@ -780,8 +830,9 @@ def build_from_taxroll(county: str, apns: set, *, path: str | None = None) -> tu
                 dropped.add(k)
                 continue
             seen[k] = apn
-            out[k] = apn
-            accounts_mapped.add((src, apn))
+            if names:
+                out[k] = apn
+                accounts_mapped.add((src, apn))
     stats["matched"] = len(accounts_mapped)
     stats["distinct_parcels"] = len(set(out.values()))
     extra = {"defines_roll_reach": False,
@@ -790,8 +841,9 @@ def build_from_taxroll(county: str, apns: set, *, path: str | None = None) -> tu
              "taxroll_source": meta.get("source"), "taxroll_as_of": meta.get("as_of"),
              "taxroll_licence": meta.get("licence"),
              "keys": ("the district's account as printed, with leading zeros removed, and with the R prefix PACS prints on a "
-                      "real-property account; where the export also carries the geo id, that id as printed, without dashes, "
-                      "without dashes and leading zeros, and with dots for dashes")}
+                      "real-property account; where the export carries the geo id, or the apn is itself the district's geo id, "
+                      "that id as printed, without dashes, without dashes and leading zeros, with dots for dashes, and without "
+                      "its final group where that group is all zeros and no sibling parcel shares the prefix")}
     return out, stats, extra
 
 

@@ -27,6 +27,7 @@ loop that shape invites is 12 billion comparisons.
 """
 from __future__ import annotations
 import os
+import re
 from collections import defaultdict
 
 import normalize as N
@@ -188,6 +189,40 @@ def split_by_master(records: list, crosswalk, county: str) -> tuple[list, list]:
     return keep, out
 
 
+def account_forms(acct) -> list:
+    """A listing's account as printed and, for a number, without its leading
+    zeros: Marion's sale list pads the prop_id to seven digits (0019082 for
+    the district's 19082). Nothing else — a dashed or dotted id is left as
+    written, and the crosswalk carries the district's other spellings."""
+    s = str(acct or "").strip().upper()
+    if not s:
+        return []
+    out = [s]
+    m = re.match(r"^([A-Z]*)0*(\d+)$", s)
+    if m:
+        short = f"{m.group(1)}{int(m.group(2))}"
+        if short != s:
+            out.append(short)
+    return out
+
+
+def crosswalk_hit(crosswalk, acct) -> tuple:
+    """(key, apn) for a listing account the crosswalk answers, trying the
+    account as printed and then without its leading zeros. Two spellings
+    naming DIFFERENT parcels is not an answer — (None, None), like a key the
+    crosswalk does not hold."""
+    if not acct or not crosswalk:
+        return None, None
+    hits = {}
+    for k in account_forms(acct):
+        if k in crosswalk:
+            hits.setdefault(crosswalk[k], k)
+    if len(hits) != 1:
+        return None, None
+    (apn, key), = hits.items()
+    return key, apn
+
+
 def match_records(records: list, keys: ParcelKeys, *, crosswalk: dict | None = None,
                   attach_below_high: bool = False, crosswalk_only: bool = False) -> dict:
     """Attach records to parcels. Mutates parcel_id / match_method /
@@ -224,17 +259,21 @@ def match_records(records: list, keys: ParcelKeys, *, crosswalk: dict | None = N
         # So a county may declare that identifier evidence comes only from its
         # crosswalk. It is a claim about the county's identifier systems, made
         # in its config with its measurement behind it, not a threshold.
+        cw_key = None
         if crosswalk_only:
-            if acct and acct in crosswalk:
-                cw = N.normalize_account(crosswalk[acct], keys.county)
+            cw_key, cw_apn = crosswalk_hit(crosswalk, acct)
+            if cw_key:
+                cw = N.normalize_account(cw_apn, keys.county)
                 if cw and cw in keys.by_account:
                     apn, method = keys.by_account[cw], "crosswalk"
         elif acct and acct in keys.by_account:
             apn, method = keys.by_account[acct], "account"
-        elif acct and acct in crosswalk:
-            cw = N.normalize_account(crosswalk[acct], keys.county)
-            if cw and cw in keys.by_account:
-                apn, method = keys.by_account[cw], "crosswalk"
+        else:
+            cw_key, cw_apn = crosswalk_hit(crosswalk, acct)
+            if cw_key:
+                cw = N.normalize_account(cw_apn, keys.county)
+                if cw and cw in keys.by_account:
+                    apn, method = keys.by_account[cw], "crosswalk"
         if apn is None and r.source_property_id and not crosswalk_only:
             pid = N.normalize_account(r.source_property_id, keys.county)
             if pid and pid in keys.by_account:
@@ -268,7 +307,7 @@ def match_records(records: list, keys: ParcelKeys, *, crosswalk: dict | None = N
         # A crosswalk carries its OWN declared strength; every other method's
         # strength is a property of the method.
         if method == "crosswalk":
-            conf = crosswalk.confidence_of(acct) if hasattr(crosswalk, "confidence_of") else cw_conf
+            conf = crosswalk.confidence_of(cw_key or acct) if hasattr(crosswalk, "confidence_of") else cw_conf
         else:
             conf = METHOD_CONFIDENCE[method]
         r.match_method, r.match_confidence = method, conf

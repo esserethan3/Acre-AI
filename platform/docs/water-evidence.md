@@ -181,13 +181,28 @@ builder against the 2026 summaries, once published, is the refresh.
   environment; the section text could not be read here, so nothing is
   encoded. Verify the current text (the 2023 amendments changed the county
   list and the acreage threshold) before any rule is written.
-- **Surface-water rights and WAM.** TCEQ's water-rights database is
-  published as `wractive.xlsx` / `wrinactive.xlsx` (verified 2026-09-14,
-  1.0 MB) with a data dictionary and water-use data workbooks; the points of
-  diversion the platform already stamps (`parcel.water_right_m`,
-  `parcel.water_right_id`) can be joined to it by water-right number for the
-  authorized amount, purpose and priority date. WAM Run 3 availability was
-  not yet located as a download.
+- **Surface-water rights — joined; WAM — research.** TCEQ's water-rights
+  database (`wractive.xlsx`, 1.0 MB, and `wrinactive.xlsx`; TCEQ's
+  Last-Modified 2026-09-14) is read by `build_water_rights.py` into
+  `data/water/water_rights.json`: one entry per water right number,
+  aggregated from its authorization lines per the data dictionary (Seq
+  numbers the lines; Divert Amt is the amount authorized for diversion per
+  year in acre-feet; priority is a date, or a class on the Rio Grande below
+  Amistad), with the instrument types, issue date, the sum of the lines'
+  diversion, consumptive and storage amounts, uses, earliest and latest
+  priority dates, basin, watermaster area and, for inactive rights, the
+  status and cancellation date. The owner column is never written. The
+  points the environment pass already stamps (`parcel.water_right_m`,
+  `parcel.water_right_id`, the viewer's WR_ID such as "P4288" or "C3795")
+  join by the number: of the 6,207 distinct ids on the 15,787 points, 6,199
+  are in the active workbook, 7 in the inactive one and 3 in neither (said
+  as "terms unread"). The `water_rights` site line reads the join at render
+  time and words every rendering as a neighbour's right that confers nothing
+  on the parcel; availability to appropriate or buy is left to TCEQ and the
+  Water Availability Models. WAM Run 3 availability per control point was
+  not located as a bulk download (TCEQ publishes the WRAP model input and
+  output files per basin; reading unappropriated flows out of a WRAP run
+  is its own project and is not attempted here).
 
 ## Not yet built (in order)
 
@@ -196,8 +211,8 @@ builder against the 2026 summaries, once published, is the refresh.
    commitment kept distinct).
 2. CCN-release screening under Water Code §13.254 and §13.2541, statute
    verified before encoding, presented as screening.
-3. TCEQ water-rights detail and Water Availability Model availability, with
-   vintages and model assumptions.
+3. Water Availability Model availability per control point, with the run's
+   vintage and assumptions (the water-rights terms themselves are joined).
 4. The DFC statements themselves (per GMA, aquifer and district), once a
    reading per layout is written and checked; and GMA 5's MAG when TWDB
    publishes a readable summary.

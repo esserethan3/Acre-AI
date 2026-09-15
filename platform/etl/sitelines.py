@@ -23,6 +23,7 @@ import mag                                                                 # noq
 import waterrights                                                         # noqa: E402
 import ccnrelease                                                          # noqa: E402
 import gauges                                                              # noqa: E402
+import reservoirs                                                          # noqa: E402
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "bulk"))
 try:
     from roads_bulk import ROAD_SYS                                        # noqa: E402
@@ -1626,6 +1627,47 @@ def gauge_line(r: dict) -> str | None:
             "and is already appropriated to the rights TCEQ lists; not water available to this parcel, and not a right to divert")
 
 
+def reservoir_line(r: dict) -> str | None:
+    """The nearest monitored reservoir (reservoirs.py, read at render time
+    from location.lat, location.lon; TWDB Water Data for Texas) and its
+    condition on the day TWDB reported: conservation storage against
+    capacity, the share full, its purpose and the city it supplies. Beside
+    it, the parcel's own nearest waterbody (parcel.waterbody_name) so the
+    reader can see whether they are the same water. The reservoir's
+    condition, never water available to this parcel."""
+    lat, lon = r.get("location.lat"), r.get("location.lon")
+    if lat is None or lon is None:
+        return None
+    hit = reservoirs.nearest(lat, lon)
+    if hit is None:
+        if not reservoirs.meta():
+            return None
+        return f"no TWDB-monitored reservoir within {reservoirs.RADIUS_M / 1609.344:,.0f} mi of the centroid (Water Data for Texas, read {reservoirs.meta().get('retrieved') or 'undated'})"
+    v, m = hit["reservoir"], hit["m"]
+    head = f"nearest monitored reservoir {v.get('full_name') or v.get('short_name') or v['key']} {_dist(m)}"
+    bits = []
+    pf, cs, cc, day = v.get("percent_full"), v.get("conservation_storage"), v.get("conservation_capacity"), v.get("timestamp")
+    if pf is not None and cc:
+        bits.append(f"{pf:g}% of conservation storage on {day or 'an undated day'} ({cs:,.0f} of {cc:,.0f} acre-ft)")
+    elif v.get("flood_control_lake"):
+        bits.append(f"a flood-control lake, normally empty — {v.get('volume', 0) or 0:,.0f} acre-ft held on {day or 'an undated day'}")
+    else:
+        bits.append(f"no percent-full reading on {day or 'an undated day'}")
+    purpose = []
+    if v.get("water_supply"):
+        purpose.append("water supply" + (f" for {', '.join(v['supplies'])}" if v.get("supplies") else ""))
+    if v.get("flood_control_lake") or v.get("flood_control"):
+        purpose.append("flood control")
+    if purpose:
+        bits.append(" and ".join(purpose))
+    if v.get("basin"):
+        bits.append(f"{v['basin']} basin")
+    near = r.get("parcel.waterbody_name")
+    same = f"; the parcel's nearest mapped waterbody is {near}" if _named(near) else ""
+    return (head + ": " + ", ".join(bits) + f" (TWDB Water Data for Texas, read {reservoirs.meta().get('retrieved') or 'undated'}){same} — "
+            "the reservoir's condition on that day, held under the operating authority's own rights; not water available to this parcel, and a supply contract is that authority's and TCEQ's to give")
+
+
 LINES = {
     "utilities": utilities_line,
     "road": road_line,
@@ -1654,6 +1696,7 @@ LINES = {
     "water_rights": surface_rights_line,
     "ccn_release": ccn_release_line,
     "gauge": gauge_line,
+    "reservoir": reservoir_line,
     "streams": streams_line,
     "habitat": habitat_line,
     "power": power_line,

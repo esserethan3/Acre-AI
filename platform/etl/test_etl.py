@@ -7609,6 +7609,39 @@ _dr.merge("Gzipville", _dr_scr, "g.zip", _dr_dir)
 check(_cio.is_gzipped(_dr_gz) and set(_cio.load(_dr_gz)) == {"B1", "B2"},
       "a county kept compressed stays compressed after a repair")
 
+# ---- taxroll_import: the certified appraisal roll CSV (the "Real-Personal - Excel" export)
+import taxroll_import as _tic                                    # noqa: E402
+_cc_dir = tempfile.mkdtemp()
+_cc_hdr = ["Year", "Jurisdiction", "Parcel_ID", "Account", "Name", "Street", "Primary_Category_Code", "Homestead_Code", "Acres",
+           "Land_Hs", "Land_Nhs", "Land_Productivity_Market", "Land_1d1", "Land_1d", "Land_Timber", "Market_Value", "Net_Taxable_Value",
+           "State_Homestead", "State_Mandated_Over65", "State_Mandated_Disabled", "Optional65", "Local_Disabled", "Road_Homestead",
+           "Disabled_Veteran", "Is_Exempt", "Has_Abatement", "Has_Miscellaneous_Exemption"]
+_cc_rows = [
+    ["2026", "CAD", "1002", "00001-00030-00027-000000", "SOMEONE", "PO BOX 1", "D1", "", "640.0", "0", "0", "326400", "21120", "0", "0", "326400", "21120", "0", "0", "0", "0", "0", "0", "0", "False", "False", "False"],
+    ["2026", "CAD", "1003", "00001-00030-00028-000000", "SOMEONE", "PO BOX 1", "A1", "H", "1.0", "20000", "0", "0", "0", "0", "0", "180000", "60000", "100000", "10000", "0", "0", "0", "0", "12000", "False", "False", "False"],
+    ["2026", "CAD", "1003", "00001-00030-00028-000000", "SOMEONE ELSE", "PO BOX 2", "A1", "H", "1.0", "20000", "0", "0", "0", "0", "0", "180000", "60000", "100000", "10000", "0", "0", "0", "0", "12000", "False", "False", "False"],
+    ["2026", "CAD", "1004", "00001-00030-00029-000000", "CHURCH", "PO BOX 3", "XV", "", "2.0", "0", "50000", "0", "0", "0", "0", "50000", "0", "0", "0", "0", "0", "0", "0", "0", "True", "False", "False"],
+    ["2026", "CAD", "9001", "", "A BUSINESS", "PO BOX 4", "L1", "", "0", "0", "0", "0", "0", "0", "0", "9000", "9000", "0", "0", "0", "0", "0", "0", "0", "False", "False", "False"],
+]
+_cc_path = os.path.join(_cc_dir, "2026 Fake CAD Certified Appraisal Roll - Real-Personal - Excel - 20260710_191448.csv")
+with open(_cc_path, "w", encoding="utf-8", newline="") as _fh:
+    import csv as _cc_csv
+    _w = _cc_csv.writer(_fh); _w.writerow(_cc_hdr); _w.writerows(_cc_rows)
+check(_tic.sniff(_cc_path) == "cert_csv" and _tic.is_cert_csv_header(",".join(_cc_hdr)) and not _tic.is_cert_csv_header("a,b,c"),
+      "a bare CSV with the roll's columns is recognised without a zip around it")
+_cc_recs, _cc_meta = _tic.read_cert_csv(_cc_path, {"00001-00030-00027-000000", "00001-00030-00028-000000", "00001-00030-00029-000000"})
+check(set(_cc_recs) == {"00001-00030-00027-000000", "00001-00030-00028-000000", "00001-00030-00029-000000"}
+      and _cc_meta["key_column"] == "Account (raw)" and _cc_meta["roll_year"] == "2026" and _cc_meta["as_of"] == "2026-07-10"
+      and _cc_meta["ledger"]["records"] == 3 and _cc_meta["ledger"]["rows_merged_into_a_record"] == 1,
+      "keyed on the geo id where the county file is; the personal-property row is skipped; a second ownership row folds into its account; the date is the file's own")
+_ag = _cc_recs["00001-00030-00027-000000"]; _hs = _cc_recs["00001-00030-00028-000000"]; _ch = _cc_recs["00001-00030-00029-000000"]
+check(_ag["sa"] == "open-space" and _ag["agu"] == 21120 and _ag["agm"] == 326400 and _ag["ex"] == ["AG"] and _ag["acct"] == "1002",
+      "a D1 tract carries its productivity and market values and the district's own id")
+check(_hs["ex"] == ["DV", "HS", "OV65"] and _hs["sa"] == "none" and _hs["mkt"] == 180000 and not _hs["tot"],
+      "exemptions come from the amount columns: homestead, over-65 and veteran amounts above zero, nothing from names or addresses")
+check(_ch["tot"] and "TOT" in _ch["ex"] and _ch["cls"] == "XV", "Is_Exempt is a total exemption, and an X class says the same")
+check("SOMEONE" not in json.dumps(_cc_recs) and "PO BOX" not in json.dumps(_cc_recs), "no owner name or address reaches a record")
+
 if _fails:                                                      # the blocks after the mid-file gate count too
     print(f"{len(_fails)} FAILED")
     sys.exit(1)

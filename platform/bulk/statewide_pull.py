@@ -104,6 +104,35 @@ def fetch(url: str, dest: str, tries: int = 3, expect: int | None = None) -> boo
     return False
 
 
+def fetch_text(url: str, dest: str, tries: int = 3, header_has: str = ",") -> bool:
+    """Download a CSV or text export, and VERIFY it is one before claiming success.
+
+    `fetch` insists on a zip: that is right for TxGIO and the district
+    archives, and wrong for a Socrata portal (Williamson's data.wcad.org),
+    whose exports are plain CSV — the sweep's first refresh of Williamson
+    failed three times with "not a zip" on a file that was fine. The check
+    here is the CSV's own: the first line carries the delimiter (or the
+    header text the caller names) and is not an HTML challenge page.
+    """
+    for attempt in range(tries):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, context=_ctx(), timeout=900) as r:
+                with open(dest, "wb") as fh:
+                    while chunk := r.read(1 << 20):
+                        fh.write(chunk)
+            with open(dest, "rb") as fh:
+                head = fh.read(4096).decode("utf-8", "replace")
+            first = head.split("\n", 1)[0].lstrip("\ufeff")
+            if head.lstrip()[:1] != "<" and header_has in first and os.path.getsize(dest) > 1000:
+                return True
+            print(f"    not a text export (attempt {attempt + 1}): {first[:80]!r}")
+        except Exception as e:
+            print(f"    download failed (attempt {attempt + 1}): {type(e).__name__} {e}")
+        time.sleep(2 * (attempt + 1))
+    return False
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--all", action="store_true")

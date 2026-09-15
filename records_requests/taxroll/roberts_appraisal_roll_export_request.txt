@@ -1,0 +1,63 @@
+PUBLIC INFORMATION ACT REQUEST — CERTIFIED APPRAISAL ROLL EXPORT
+County: Roberts County, Texas
+Office: Roberts County Appraisal District
+Contact page: https://robertscad.southwestdatasolutions.com/
+Prepared: 2026-09-15
+Prepared by ACRE AI for submission by a person. NOT SENT.
+
+---
+
+To the Public Information Officer, Roberts County Appraisal District:
+
+Under the Texas Public Information Act, Chapter 552 of the Government Code, I
+am requesting an electronic copy of the district's current certified
+appraisal roll export for real property, in the existing native electronic
+format your appraisal system already produces — for a PACS district the
+"Appraisal Export" file set (APPRAISAL_INFO and its companions, with the
+export layout document); for a TrueProdigy district the property roll export;
+for other systems the certified roll CSV, TXT, XLSX, DBF or database extract
+your office already writes for taxing units, agents and the public.
+
+I am requesting EXISTING RECORDS. I am not asking your office to create a new
+report, perform custom analysis, or answer questions about the data. If the
+export exists as several files, a copy of each is sufficient, and the layout
+or field list your system prints with it would be appreciated.
+
+The appraisal records the Tax Code requires the district to keep (Section
+25.02) and the roll it certifies to its taxing units (Section 26.01) are the
+records asked for; where your system keeps them, please include for each
+real-property account:
+
+  - the district's Property ID (account number) and the Geographic ID /
+    parcel number for the same account
+  - the state category (property class) code
+  - land, improvement, market and appraised values
+  - exemption codes and, where kept, exemption amounts
+  - productivity (agricultural, open-space, timber or wildlife) appraisal:
+    the productivity value and the market value of the land so appraised
+  - the residence-homestead indicator
+  - the taxing units the account is in
+
+Owner names and mailing addresses are not needed for this request; if
+omitting them is simpler or cheaper for your office, please omit them.
+
+If this export is already published as a bulk download or through a public
+data portal, please simply tell me where that file is; that would fully
+satisfy this request and cost your office nothing further.
+
+If any portion of the request is withheld, please cite the specific exception
+relied on. If responsive records exist only in a format that would require a
+programming or manipulation charge under Section 552.231, please tell me
+before incurring it, and describe what standard export formats are available
+instead. If charges will exceed $40, please provide an itemized estimate
+before proceeding, as provided by Section 552.2615.
+
+Thank you for your assistance.
+
+---
+NOTES FOR THE SENDER
+- the district's site was read and no roll export is published on it
+- Confirm the district's public-information contact on its own site before sending.
+- Many districts sell the export for a set fee; the letter asks for the estimate first (552.2615).
+- The file, once received, goes under cad_local/src/taxroll/<County>/ and the registry entry gets
+  `file:` pointing at it; python3 platform/etl/taxroll_sweep.py --only <County> --redo reads it.

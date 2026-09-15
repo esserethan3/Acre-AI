@@ -45,7 +45,18 @@ def record(county: str, entry: dict) -> None:
     os.makedirs(os.path.dirname(LEDGER), exist_ok=True)
     with open(LEDGER + ".lock", "w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        led = ledger(); led[county] = dict(entry, at=time.strftime("%Y-%m-%d %H:%M"))
+        led = ledger()
+        prev = led.get(county) or {}
+        if entry.get("status") != "ok" and prev.get("status") == "ok":
+            # A REFRESH THAT FAILS DOES NOT UNIMPORT THE ROLL. The county file
+            # still carries the stamps of the last good import and the roll
+            # file is still on disk; the ledger keeps that entry and records
+            # the failed attempt beside it, so the report says "imported
+            # 2026-09-07, refresh failed 2026-09-15" instead of "not imported".
+            led[county] = dict(prev, refresh_failed={"at": time.strftime("%Y-%m-%d %H:%M"), "status": entry.get("status"),
+                                                     "why": str(entry.get("why") or "")[:300]})
+        else:
+            led[county] = dict(entry, at=time.strftime("%Y-%m-%d %H:%M"))
         tmp = LEDGER + ".tmp"
         with open(tmp, "w", encoding="utf-8") as fh:
             json.dump(led, fh, indent=1, sort_keys=True)

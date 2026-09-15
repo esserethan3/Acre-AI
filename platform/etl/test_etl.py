@@ -7642,6 +7642,10 @@ check(_hs["ex"] == ["DV", "HS", "OV65"] and _hs["sa"] == "none" and _hs["mkt"] =
 check(_ch["tot"] and "TOT" in _ch["ex"] and _ch["cls"] == "XV", "Is_Exempt is a total exemption, and an X class says the same")
 check("SOMEONE" not in json.dumps(_cc_recs) and "PO BOX" not in json.dumps(_cc_recs), "no owner name or address reaches a record")
 
+_cc_nav = _tic.choose_key([{"geo": "O0025-00-00000-037-06-0", "pid": "10828"}, {"geo": "S0150-00-00000-090-03-0", "pid": "11121"}],
+                          {"O0025.00.00000.037.06.0", "S0150.00.00000.090.03.0"})
+check(_cc_nav == ("geo", "dots", 2), "a roll that dashes the id the county file dots is keyed by the dotted form, not left unmatched")
+
 if _fails:                                                      # the blocks after the mid-file gate count too
     print(f"{len(_fails)} FAILED")
     sys.exit(1)

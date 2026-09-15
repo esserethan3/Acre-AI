@@ -509,7 +509,8 @@ def read_pacs(zip_path: str, keys: set | None = None, legals: dict | None = None
 
 KEY_FORMS = {"raw": lambda v: v, "nozero": lambda v: v.lstrip("0") or v, "R": lambda v: "R" + v, "Rnozero": lambda v: "R" + (v.lstrip("0") or v),
              "nodots": lambda v: re.sub(r"[.\- ]", "", v), "R6": lambda v: "R" + (v.lstrip("0") or v).zfill(6),
-             "last": lambda v: (v.split() or [v])[-1]}                           # Grayson: "002 1069001" → 1069001
+             "last": lambda v: (v.split() or [v])[-1],                            # Grayson: "002 1069001" → 1069001
+             "dots": lambda v: v.replace("-", ".")}                               # Navarro: the roll writes O0025-00-00000-037-06-0, StratMap O0025.00.00000.037.06.0
 
 
 def enough(hits: int, n: int) -> bool:

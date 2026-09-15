@@ -1000,6 +1000,37 @@ key, Montgomery's thirteen against a dashed eleven, San Patricio's five
 against a dashed fifteen) — each a per-county identifier question, written
 down in its QA file, not a threshold to lower.
 
+### A third publisher, researched and not yet read: Perdue Brandon (PBFCM)
+
+Perdue, Brandon, Fielder, Collins & Mott posts at pbfcm.com/taxsale.html one
+PDF per county sale, named `docs/taxdocs/sales/MM-YYYY<county>taxsale.pdf`
+(the Harris and Fort Bend sales are one PDF per constable precinct). On
+2026-09-15 the page linked 147 files of which 21 answered (the rest are
+past sales the page still names): October 2026 sales for Bandera, Brazoria,
+Cass, Clay, Harris (six precincts), Hidalgo, Johnson, Kirbyville (Jasper),
+Mitchell, Smith, Waller, Whitney ISD (Hill) and Wichita. Nine of those
+counties — Brazoria, Clay, Hill, Jasper, Johnson, Mitchell, Smith, Waller
+and Wichita — have no sale-list artifact from either firm today.
+
+The lists are not read yet, and the reason is worth recording. Each PBFCM
+office lays its sheet out differently, and the text a PDF yields is the
+cells in reading order, not rows: the Rio Grande Valley and East Texas
+offices print a labelled table (Cause No / District Court / Judgment Date /
+Style / Legal Description / Adjudged Value / Estimated Minimum / Account #,
+where Hidalgo's account is the district geo id `L100000002001700`), the
+Houston office a numbered sale list with the account on the minimum-bid
+line (`R20034 $23,491.92`), the Whitney ISD sheet a four-column list with a
+six-digit account between the legal description and the bid, and the
+Johnson, Mitchell, Smith and Wichita files yield no labels at all (a
+scanned notice, or a notice without a list). Reading them means one
+account rule per county, measured against the county file before a match
+is published — the same `account_form` discipline as MVBA's Freestone
+rule, county by county — and the same wall: the style, the legal
+description and the address are read past, the minimum bid is never a
+balance. That is a `pbfcm.py` provider under `salelist.run_county`, with
+the per-county rules in the registry; until it exists these counties stay
+in the seventh count, and nothing is claimed from a sheet no rule has read.
+
 ## Commands
 
 ```bash

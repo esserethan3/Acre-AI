@@ -5061,12 +5061,18 @@ counties:
       saw: 9 file(s) identified from the county's own published name as an appraisal district value roll
         — what property is worth, not what is owed (first four listed)
     last_verified: '2026-09-11'
-    notes: '
+    notes: 'SALE-LIST CROSSWALK (2026-09-14): 0 of 2 live listings matched through the district''s export
+      crosswalk (cad_local/crosswalks/Delta.json, 5,999 prop_ids, 98.7% of parcels): the list''s account
+      is neither the apn nor the district''s prop_id in any spelling. Stays unpublished; identifier unknown.
 
 
-      SALE-LIST CROSSWALK (2026-09-14): 0 of 2 live listings matched through the district''s export crosswalk
-      (cad_local/crosswalks/Delta.json, 5,999 prop_ids, 98.7% of parcels): the list''s account is neither
-      the apn nor the district''s prop_id in any spelling. Stays unpublished; identifier unknown.'
+      SALE-LIST NAMESPACE (2026-09-15): Linebarger''s list names 2 Delta properties under 14-digit accounts;
+      ACRE''s Delta apn is the district''s 4-4-4-2 geo id, which is those 14 digits with dashes. The district
+      crosswalk built from Delta CAD''s roll export now maps the apn''s own dashless spelling (crosswalk.py
+      --from-taxroll Delta). Result: 2 of 2 attached, 2 corroborated by proximity, 0 beyond 2,000 m. QA
+      PASS — published as a partial signal (cad_local/Delta.delinquency.sales.json; reports/tax_delinquency/48119_sales_qa.json).
+      A sale list names property in suit and set for sale, not the delinquent roll; the PIA request for
+      the roll stands.'
     discovery:
       classification: DISCOVERY_MEDIUM
       checked: '2026-09-11'
@@ -6702,7 +6708,17 @@ counties:
 
       SALE-LIST CROSSWALK (2026-09-14): 0 of 11 live listings matched through the district''s export crosswalk
       (365,199 prop_ids, 99.5% of parcels): the list''s account is neither the apn nor the district''s
-      prop_id. Stays unpublished; identifier unknown.'
+      prop_id. Stays unpublished; identifier unknown.
+
+
+      SALE-LIST NAMESPACE (2026-09-15): Linebarger''s list names 11 Fort Bend properties under 16-digit
+      accounts; ACRE''s Fort Bend apn is the district''s 4-2-3-4-3 geo id, also 16 digits without its
+      dashes. Read that way through the district crosswalk (dashless apn spelling), 5 of 11 attach but
+      4 of the 5 lie beyond 2,000 m of the listing''s point — 56% corroborated against the 80% floor —
+      so the 16-digit number is NOT shown to be the geo id and nothing is published (reports/tax_delinquency/48157_sales_qa.json).
+      The number''s identity stays unestablished; nothing is cut or loosened to change that. Next: the
+      collector''s own statement of its account form (a records request for the roll carries it), not
+      another spelling.'
     quality:
       access_status: PORTAL
       automation_status: NOT_POSSIBLE

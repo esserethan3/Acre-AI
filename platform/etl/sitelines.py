@@ -21,6 +21,7 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..",
 import landtax                                                             # noqa: E402
 import mag                                                                 # noqa: E402
 import waterrights                                                         # noqa: E402
+import ccnrelease                                                          # noqa: E402
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "bulk"))
 try:
     from roads_bulk import ROAD_SYS                                        # noqa: E402
@@ -1568,6 +1569,31 @@ def surface_rights_line(r: dict) -> str | None:
             "it confers nothing on this parcel, and whether water is available to appropriate or a right is for sale is a TCEQ and Water Availability Model question")
 
 
+def ccn_release_line(r: dict) -> str | None:
+    """CCN-release screening (ccnrelease.py, read at render time): whether a
+    bounded water or sewer certificate covers the centroid, which acreage
+    test the tract meets — 50 acres under Water Code §13.254(a-1), 25 acres
+    under §13.2541 in the counties its 2020-census tests reach — and whether
+    the big-city bar of §13.254(a-2) applies. It cannot see whether the tract
+    is receiving service or sits in a platted subdivision that is, and says
+    so: a screening of the statute's tests, never an entitlement."""
+    # the fields the screen reads, named here so the marker audit can pair the row with its layers
+    fields = ("parcel.water_ccn", "parcel.sewer_ccn", "parcel.gross_acres", "parcel.county", "parcel.in_city", "parcel.etj_of")
+    sc = ccnrelease.screen({f: r.get(f) for f in fields if f in r})
+    if sc is None or sc.get("status") == "no_table":
+        return None
+    if sc["status"] == "no_ccn":
+        return ("CCN release: no bounded water or sewer certificate covers the centroid (PUC CCN layers), so there is nothing to petition release from — "
+                "a provider would be found, not released; a facilities-only certificate would not show here")
+    head = "CCN release screening (Water Code §13.254, §13.2541, as amended through 2023): " + " and ".join(
+        f"{k} CCN {v}" for k, v in (("water", sc["water"]), ("sewer", sc["sewer"])) if v)
+    # a standing bar controls: the acreage tests are not reached while it does
+    bits = list(sc["bars"]) + (["the acreage tests are not reached while that bar stands"] if sc["bars"] else list(sc["paths"]))
+    tail = (" — unread here: " + "; ".join(sc["unread"]) +
+            " — a screening of the statute's tests against the roll and the maps, not an entitlement; the petition, its clock and any compensation are the PUC's")
+    return head + " · " + " · ".join(bits) + tail
+
+
 LINES = {
     "utilities": utilities_line,
     "road": road_line,
@@ -1594,6 +1620,7 @@ LINES = {
     "groundwater_evidence": groundwater_evidence_line,
     "groundwater_planning": groundwater_planning_line,
     "water_rights": surface_rights_line,
+    "ccn_release": ccn_release_line,
     "streams": streams_line,
     "habitat": habitat_line,
     "power": power_line,

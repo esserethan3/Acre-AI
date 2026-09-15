@@ -8155,6 +8155,48 @@ if os.path.exists(_wr.PATH):
         _hit = sum(1 for i in _ids if _wr.lookup(i))
         check(_hit / len(_ids) >= 0.99, f"the stamped points' ids join the workbook: {_hit:,} of {len(_ids):,}")
 
+# ---------------------------------------------------------------- CCN release: the statute's tests screened, never an entitlement
+print("build_ccn_release / ccnrelease: Water Code §13.254 and §13.2541 as a screening")
+import build_ccn_release as _bcr                                     # noqa: E402
+import ccnrelease as _cr                                             # noqa: E402
+_pop = {"Harris": 4731145, "Montgomery": 620443, "Smith": 233479, "Brazos": 233849, "Medina": 50748, "Bexar": 2009324, "Lubbock": 310639, "Campus": 210000}
+_adj = {"Harris": ["Montgomery"], "Montgomery": ["Harris"], "Smith": [], "Brazos": [], "Medina": ["Bexar"], "Bexar": ["Medina"], "Lubbock": [], "Campus": []}
+_el = _bcr.eligible_counties(_pop, _adj, campuses={"Campus": "Big University"})
+check(_el["Harris"]["streamlined"] and _el["Montgomery"]["streamlined"] and "adjacent to Harris" in _el["Montgomery"]["why"],
+      "a 1.2-million county and its neighbour meet §13.2541(b)")
+check(_el["Smith"]["streamlined"] and "less than 233,500" in _el["Smith"]["why"] and not _el["Brazos"]["streamlined"] and not _el["Campus"]["streamlined"] and "bracket fails" in _el["Campus"]["why"],
+      "the 200,000–233,500 bracket holds Smith, misses Brazos by 349 people, and fails where a 40,000-enrolment campus sits")
+check(not _el["Medina"]["streamlined"] and "excludes" in _el["Medina"]["why"] and "adjacent to Bexar" in _el["Medina"]["why"] and not _el["Lubbock"]["streamlined"],
+      "Medina is adjacent to Bexar and still excluded by the 50,500–52,000 bracket; Lubbock meets no test")
+check(_cr.screen({}) is None and _cr.screen({"parcel.water_ccn": "NONE", "parcel.sewer_ccn": "NONE"})["status"] == "no_ccn",
+      "no CCN pass is no screen; NONE on both is nothing to release from")
+if _cr.table():
+    _t = _cr.table()
+    check(set(c for c, e in _t["counties"].items() if e["streamlined"]) >= {"Harris", "Dallas", "Tarrant", "Bexar", "Travis", "Comal", "Hays", "Montgomery", "Fort Bend", "Collin", "Denton", "Smith"}
+          and not _t["counties"]["Medina"]["streamlined"] and not _t["counties"]["Lubbock"]["streamlined"] and not _t["counties"]["Brazos"]["streamlined"]
+          and set(_t["big_cities"]) == {"Houston", "San Antonio", "Dallas", "Austin", "Fort Worth", "El Paso"},
+          "the committed table reaches the five big counties, their neighbours, Smith, and the six 500,000+ cities, and not Medina, Lubbock or Brazos")
+    _c1 = _slg.LINES["ccn_release"]({"parcel.water_ccn": "Green Valley SUD", "parcel.sewer_ccn": "NONE", "parcel.gross_acres": 120.0, "parcel.county": "Comal", "parcel.in_city": "NONE", "parcel.etj_of": "NONE"})
+    check("water CCN Green Valley SUD" in _c1 and "§13.2541 streamlined expedited release: 120.0 acres meets the 25-acre test and Comal County qualifies (adjacent to Bexar" in _c1
+          and "§13.254(a-1) expedited release: 120.0 acres meets the 50-acre test" in _c1 and "unread here: whether the tract is actually receiving water or sewer service" in _c1
+          and "not an entitlement" in _c1, f"a 120-acre Comal tract under a CCN screens into both paths with the unread elements named: {_c1}")
+    _c2 = _slg.LINES["ccn_release"]({"parcel.water_ccn": "Lubbock Water", "parcel.sewer_ccn": "NONE", "parcel.gross_acres": 30.0, "parcel.county": "Lubbock County"})
+    check("§13.2541 does not reach Lubbock County" in _c2 and "30.0 acres is under the 50-acre test of §13.254(a-1)" in _c2, f"30 acres in Lubbock: no streamlined county, under the 50-acre test: {_c2}")
+    _c3 = _slg.LINES["ccn_release"]({"parcel.water_ccn": "Some WSC", "parcel.sewer_ccn": "NONE", "parcel.gross_acres": 12.0, "parcel.county": "Comal"})
+    check("12.0 acres is under both the 25-acre (§13.2541) and 50-acre (§13.254(a-1)) tests" in _c3 and "holder's consent or by PUC decertification" in _c3, f"12 acres is under both tests: {_c3}")
+    _c4 = _slg.LINES["ccn_release"]({"parcel.water_ccn": "City of Houston", "parcel.sewer_ccn": "City of Houston", "parcel.gross_acres": 60.0, "parcel.county": "Harris", "parcel.in_city": "NONE", "parcel.etj_of": "Houston"})
+    check("in the ETJ of Houston (population 2,304,580) with the certificate held by the city or its utility — §13.254(a-2) bars a petition" in _c4 and "acreage tests are not reached while that bar stands" in _c4 and "meets the 50-acre test" not in _c4,
+          f"Houston's ETJ with Houston's certificate is barred, and the bar controls: {_c4}")
+    _c5 = _slg.LINES["ccn_release"]({"parcel.water_ccn": "San Antonio Water System", "parcel.sewer_ccn": "NONE", "parcel.gross_acres": 60.0, "parcel.county": "Bexar", "parcel.in_city": "San Antonio", "parcel.etj_of": "NONE"})
+    check("inside San Antonio" in _c5 and "§13.254(a-2) bars" in _c5, "SAWS is the city's utility for the bar")
+    _c6 = _slg.LINES["ccn_release"]({"parcel.water_ccn": "Aqua Texas", "parcel.sewer_ccn": "NONE", "parcel.gross_acres": 60.0, "parcel.county": "Harris", "parcel.in_city": "Houston"})
+    check("§13.254(a-2)" not in _c6 and "§13.2541 streamlined" in _c6, "inside Houston under another holder's certificate the bar does not apply")
+    _c7 = _slg.LINES["ccn_release"]({"parcel.water_ccn": "Some WSC", "parcel.sewer_ccn": "NONE", "parcel.county": "Comal"})
+    check("the roll carries no acreage, so the 25- and 50-acre tests are unread" in _c7 and "acres meets" not in _c7, "no acreage is unread, not a pass")
+    _c8 = _slg.LINES["ccn_release"]({"parcel.water_ccn": "NONE", "parcel.sewer_ccn": "NONE", "parcel.gross_acres": 500.0, "parcel.county": "Harris"})
+    check(_c8.startswith("CCN release: no bounded water or sewer certificate covers the centroid"), "no certificate is nothing to release from, whatever the acreage")
+    check(all(k not in (_c1 + _c2 + _c3 + _c4 + _c5 + _c6 + _c7).lower() for k in ("is entitled", "will be released", "guaranteed")), "no rendering promises a release")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

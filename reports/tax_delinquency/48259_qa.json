@@ -1,0 +1,42 @@
+{
+ "ambiguous": 0,
+ "attached": 134,
+ "by_match_confidence": {
+  "HIGH": 134,
+  "UNMATCHED": 186
+ },
+ "checked_at": "2026-09-15",
+ "county": "Kendall",
+ "county_fips": "48259",
+ "current_balance_records": 0,
+ "deferred_records": 0,
+ "delinquent_records": 320,
+ "duplicate_count": 0,
+ "excluded_not_real_by_master": 0,
+ "excluded_not_real_property": 570,
+ "findings": [
+  {
+   "message": "only 41.9% of records matched a parcel \u2014 the account identifier does not line up with this county's apn; publishing would attach a few accidental matches and silently drop the rest",
+   "severity": "FAIL"
+  }
+ ],
+ "invalid_record_count": 0,
+ "match_rate": 0.4188,
+ "max_tax_year": 2024,
+ "min_tax_year": 2006,
+ "paid_records": 0,
+ "parcels_with_delinquency_or_deferral": 134,
+ "parsed_record_count": 320,
+ "parser": "tx_kendall_excel_v1",
+ "publishable": false,
+ "reconciliation": null,
+ "reject_reasons": [],
+ "sha256": "81b243e015093748d9f2edf437444540068c781ce1b7351d31132981770b56ba",
+ "source_date": "2026-08-31",
+ "source_record_count": 890,
+ "source_url": "https://kendallad.org/wp-content/uploads/2026/09/KENDALL-COUNTY-AS-OF-8-31-26.xlsx",
+ "sum_base_tax": "741208.22",
+ "sum_total_due": "1159663.02",
+ "unknown_status_records": 0,
+ "unmatched": 186
+}

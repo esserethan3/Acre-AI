@@ -55,7 +55,7 @@ exception and has its own page (`docs/data-licensing.md`).
 | HIFLD electric territories, transmission, substations | DHS HIFLD Open (mirrored by NBAM for territories) | HIFLD Open layers are public; the territory layer's licence is the contributor's (open); AEP Texas absent | "HIFLD Open" |
 | TxDOT Roadway Inventory, city boundaries, AADT, projects, airports, military | TxDOT Open Data Portal | TxDOT open data, free use with attribution | "TxDOT" |
 | Geologic Atlas of Texas | BEG / TxGIO | public domain | "BEG Geologic Atlas of Texas, TxGIO" |
-| TWDB aquifers, GCDs, PGMAs, wells, reservoirs | TWDB | public domain | "TWDB" |
+| TWDB aquifers (major and minor, with outcrop/subcrop coding), GCDs, GMAs, PGMAs, BRACS brackish-aquifer extents, wells, reservoirs | TWDB | public domain | "TWDB" |
 | TWDB Groundwater Database (observation wells, water levels, water quality, well tests; nightly download) | TWDB | public domain; TWDB disclaims accuracy and says most well locations are unverified — the platform repeats that on every line it writes; owner and driller columns are never read | "TWDB Groundwater Database" |
 | TCEQ registries, water rights, Edwards zones, CCNs (via PUC) | TCEQ / PUC | public records; TCEQ asks for attribution | "TCEQ" / "PUC of Texas" |
 | Railroad Commission pipelines, wells | RRC | public records; the public viewer's terms allow use with attribution | "RRC" |

@@ -7948,3 +7948,55 @@ check("no TWDB observation well within 2 mi" in _sl_ev(dict(_after["P2"])) and "
 check(_sl_ev({}) is None and _sl_ev({"parcel.gw_checked_m": 3219.0, "parcel.gw_evidence": "levels", "parcel.gw_level_ft": 3.0, "parcel.gw_level_same_aquifer": False,
                                     "parcel.gw_level_aquifer": "Cross Timbers", "parcel.gw_level_well_m": 876.0, "parcel.gw_level_date": "1959-12-10"}).count("DIFFERENT aquifer (Cross Timbers)") == 1,
       "an unmeasured parcel has no line; a different-aquifer reading is called weaker evidence")
+
+# ---------------------------------------------------------------- groundwater context: zone, minor aquifer, GMA, brackish extent
+print()
+print("gwcontext_bulk: the setting from TWDB's boundaries, coded as TWDB codes it")
+import gwcontext_bulk as _gc                                          # noqa: E402
+from landoverlay import Overlays as _OVC                              # noqa: E402
+check(_gc.pretty("EDWARDS-TRINITY") == "Edwards-Trinity" and _gc.pretty("HUECO_BOLSON") == "Hueco Bolson" and _gc.pretty("CROSS TIMBERS") == "Cross Timbers"
+      and _gc.pretty(None) == "", "layer names read the way the designations pass writes them")
+check(_gc.zones([{"AQ_NAME": "TRINITY", "AQUIFER": 1}], "AQ_NAME") == ("Trinity", "Trinity: outcrop")
+      and _gc.zones([{"AQ_NAME": "TRINITY", "AQUIFER": 2}, {"AQ_NAME": "EDWARDS", "AQUIFER": 1}], "AQ_NAME") == ("Edwards / Trinity", "Edwards: outcrop / Trinity: downdip")
+      and _gc.zones([{"AQ_NAME": "SEYMOUR", "AQUIFER": 0}], "AQ_NAME") == ("Seymour", "Seymour: unclassified")
+      and _gc.zones([{"AQ_NAME": "TRINITY", "AQUIFER": 1}, {"AQ_NAME": "TRINITY", "AQUIFER": 2}], "AQ_NAME") == ("Trinity", "Trinity: downdip and outcrop")
+      and _gc.zones([], "AQ_NAME") == ("NONE", "NONE"),
+      "AQUIFER 1 is outcrop, 2 downdip, 0 unclassified — never guessed; overlapping aquifers are listed each with its own zone")
+_TMPC = tempfile.mkdtemp()
+def _sq(x0, y0, x1, y1, props):
+    return {"type": "Feature", "properties": props, "bbox": [x0, y0, x1, y1],
+            "geometry": {"type": "Polygon", "coordinates": [[[x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]]]}}
+_layers = {"aquifers": [_sq(-99.0, 31.0, -98.0, 32.0, {"AQ_NAME": "TRINITY", "AQUIFER": 1}), _sq(-98.0, 31.0, -97.0, 32.0, {"AQ_NAME": "TRINITY", "AQUIFER": 2})],
+           "minor_aquifers": [_sq(-99.0, 31.0, -98.5, 32.0, {"AQU_NAME": "CROSS TIMBERS", "AQUIFER": 1})],
+           "gma": [_sq(-99.0, 31.0, -97.0, 32.0, {"GMAnum": 8})],
+           "brackish_aquifers": [_sq(-99.0, 31.0, -98.0, 32.0, {"TWDB_AQ": "TRINITY"})]}
+for _n, _fs in _layers.items():
+    with open(os.path.join(_TMPC, _n + ".geojson"), "w", encoding="utf-8") as fh:
+        json.dump({"type": "FeatureCollection", "features": _fs}, fh)
+    with open(os.path.join(_TMPC, _n + ".meta.json"), "w", encoding="utf-8") as fh:
+        json.dump({"source": "test"}, fh)
+_cadc = os.path.join(_TMPC, "Fakeco.json")
+with open(_cadc, "w", encoding="utf-8") as fh:
+    json.dump({"P1": {"location.lat": 31.5, "location.lon": -98.8, "parcel.gross_acres": 5},
+               "P2": {"location.lat": 31.5, "location.lon": -97.5},
+               "P3": {"location.lat": 30.0, "location.lon": -98.8},
+               "P4": {"parcel.gross_acres": 1}}, fh)
+_rc = _gc.run(_cadc, _OVC(_TMPC)); _rc2 = _gc.run(_cadc, _OVC(_TMPC))
+_ac = json.load(open(_cadc, encoding="utf-8"))
+check(_rc == _rc2 and _rc["parcels"] == 3 and _rc["on_outcrop"] == 1 and _rc["on_downdip"] == 1 and _rc["minor_aquifer"] == 1 and _rc["brackish_extent"] == 1,
+      f"three parcels with coordinates counted once each way, and the second run repeats the first ({_rc})")
+check(_ac["P1"]["parcel.aquifer_zone"] == "Trinity: outcrop" and _ac["P1"]["parcel.minor_aquifer"] == "Cross Timbers" and _ac["P1"]["parcel.minor_aquifer_zone"] == "Cross Timbers: outcrop"
+      and _ac["P1"]["parcel.gma"] == "8" and _ac["P1"]["parcel.brackish_aquifer"] == "Trinity" and _ac["P1"]["parcel.gw_context_vintage"] == _gc.VINTAGE and _ac["P1"]["parcel.gross_acres"] == 5,
+      "a parcel on the outcrop over the minor aquifer in GMA 8 under a mapped brackish extent reads all four, and keeps its other fields")
+check(_ac["P2"]["parcel.aquifer_zone"] == "Trinity: downdip" and _ac["P2"]["parcel.minor_aquifer"] == "NONE" and _ac["P2"]["parcel.brackish_aquifer"] == "NONE" and _ac["P2"]["parcel.gma"] == "8",
+      "the downdip parcel outside the minor aquifer and the brackish extent says NONE for those, not nothing")
+check(all(_ac["P3"][f] == "NONE" for f in ("parcel.aquifer_zone", "parcel.minor_aquifer", "parcel.gma", "parcel.brackish_aquifer")) and "parcel.gma" not in _ac["P4"],
+      "outside every polygon is NONE on every field; a parcel without coordinates is left alone")
+check(all(_bi2.kind(f) == "string" for f in _gc.FIELDS), "every context field indexes as text — a GMA number is a label, not a quantity")
+check(all(f in set(_re.findall(r"`(parcel\.[a-z0-9_]+)`", open(os.path.join(os.path.dirname(BULK), "docs", "site-fields.md"), encoding="utf-8").read())) for f in _gc.FIELDS),
+      "every context field is in the field dictionary")
+_gl3 = _slg.LINES["groundwater"]({"parcel.gcd": "NONE", "parcel.major_aquifer": "Trinity", **_ac["P1"]})
+check("on the aquifer's outcrop (Trinity: outcrop)" in _gl3 and "minor aquifer Cross Timbers (Cross Timbers: outcrop)" in _gl3 and "Groundwater Management Area 8" in _gl3
+      and "brackish water in the Trinity somewhere within this extent" in _gl3 and "not this" in _gl3, f"the groundwater line carries the setting with its caveats: {_gl3}")
+_gl4 = _slg.LINES["groundwater"]({"parcel.gcd": "NONE", "parcel.major_aquifer": "Trinity", **_ac["P2"]})
+check("downdip (Trinity: downdip) — buried" in _gl4 and "minor aquifer" not in _gl4 and "brackish" not in _gl4, "a downdip parcel is told what that means, and NONE fields add nothing")

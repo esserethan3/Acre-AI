@@ -1,0 +1,9 @@
+{
+ "source": "Texas Water Development Board \u2014 USGS Watershed Boundary Dataset, 8-digit hydrologic units (subbasins)",
+ "source_url": "https://www.twdb.texas.gov/mapping/gisdata/doc/USGS_HUC_8_Shapefile.zip",
+ "vintage": "USGS_HUC_8_Subbasin as TWDB serves it (read 2026-09-15)",
+ "note": "HUC_8 is the subbasin code, SUBBASIN its name, BASIN and REGION the units above it. The drainage unit a point lies in \u2014 never a permit boundary. Read at render time by rainfall.py for the watershed line.",
+ "retrieved": "2026-09-15",
+ "features": 208,
+ "simplify_tolerance_m": 300
+}

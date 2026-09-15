@@ -52,6 +52,11 @@ LAYERS = {
         "source_url": "https://www.twdb.texas.gov/mapping/gisdata/doc/RWPA_Shapefile.zip",
         "vintage": "TWDB_RWPAs_2014 (projected; reprojected to lon/lat on conversion)",
         "note": "LETTER (A–P) and REG_NAME are the regional water planning area whose group plans the state water plan's supplies and needs. Read at render time by rainfall.py for the planning line."}),
+    "huc8": ("huc8/USGS_HUC_8_Subbasin.shp", 300, {
+        "source": "Texas Water Development Board — USGS Watershed Boundary Dataset, 8-digit hydrologic units (subbasins)",
+        "source_url": "https://www.twdb.texas.gov/mapping/gisdata/doc/USGS_HUC_8_Shapefile.zip",
+        "vintage": "USGS_HUC_8_Subbasin as TWDB serves it (read 2026-09-15)",
+        "note": "HUC_8 is the subbasin code, SUBBASIN its name, BASIN and REGION the units above it. The drainage unit a point lies in — never a permit boundary. Read at render time by rainfall.py for the watershed line."}),
     "brackish_aquifers": ("brackish/Texas_brackish_aquifers_2024_nad83.shp", 300, {
         "source": "Texas Water Development Board — BRACS, Texas brackish aquifers (polygons)",
         "source_url": "https://www.twdb.texas.gov/groundwater/bracs/doc/Texas_brackish_aquifers_polygons.zip",

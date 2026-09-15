@@ -1786,6 +1786,25 @@ def springs_line(r: dict) -> str | None:
             " — a registered point at its recorded coordinates; whether it flows today is unread, and it says nothing about water under this parcel")
 
 
+def watershed_line(r: dict) -> str | None:
+    """The 8-digit hydrologic unit (USGS Watershed Boundary Dataset as TWDB
+    serves it; rainfall.py, read at render time from location.lat,
+    location.lon) the centroid drains within — its name, code and the basin
+    above it — beside the parcel's own nearest mapped reach
+    (parcel.stream_name). A drainage unit, never a permit boundary."""
+    lat, lon = r.get("location.lat"), r.get("location.lon")
+    if lat is None or lon is None:
+        return None
+    sb = rainfall.subbasin(lat, lon)
+    if sb is None:
+        return None
+    near = r.get("parcel.stream_name")
+    reach = f"; the nearest mapped reach is {near}" if _named(near) else ""
+    up = f" in the {sb['basin']} basin" if sb.get("basin") else ""
+    return (f"watershed: {sb['name'] or 'unnamed subbasin'} (HUC8 {sb['huc8']}){up}{reach} (USGS Watershed Boundary Dataset via TWDB) — "
+            "the drainage unit the centroid lies in, a hydrologic boundary and not a permit or planning boundary")
+
+
 LINES = {
     "utilities": utilities_line,
     "road": road_line,
@@ -1819,6 +1838,7 @@ LINES = {
     "impaired": impaired_line,
     "rainfall": rainfall_line,
     "springs": springs_line,
+    "watershed": watershed_line,
     "streams": streams_line,
     "habitat": habitat_line,
     "power": power_line,

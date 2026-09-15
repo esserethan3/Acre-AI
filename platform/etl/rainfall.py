@@ -18,6 +18,7 @@ import landoverlay  # noqa: E402
 
 PRECIP = "precip_normals"
 RWPA = "rwpa"
+HUC8 = "huc8"
 
 
 @functools.lru_cache(maxsize=1)
@@ -64,4 +65,19 @@ def planning_area(lat, lon) -> dict | None:
     for h in hits:
         if h.get("LETTER"):
             return {"letter": str(h["LETTER"]).strip(), "name": str(h.get("REG_NAME") or "").strip()}
+    return None
+
+
+def subbasin(lat, lon) -> dict | None:
+    """{"huc8": "12090205", "name": "Austin-Travis Lakes", "basin": "Middle Colorado-Llano", "region": "..."} or None."""
+    if not _has(HUC8):
+        return None
+    try:
+        hits = _ov().hits(float(lat), float(lon), HUC8)
+    except (TypeError, ValueError):
+        return None
+    for h in hits:
+        if h.get("HUC_8"):
+            return {"huc8": str(h["HUC_8"]).strip(), "name": str(h.get("SUBBASIN") or "").strip(),
+                    "basin": str(h.get("BASIN") or "").strip(), "region": str(h.get("REGION") or "").strip()}
     return None

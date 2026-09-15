@@ -19,6 +19,7 @@ from __future__ import annotations
 import json, os, re, sys
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
 import landtax                                                             # noqa: E402
+import mag                                                                 # noqa: E402
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "bulk"))
 try:
     from roads_bulk import ROAD_SYS                                        # noqa: E402
@@ -1468,6 +1469,61 @@ def site_fields(rec: dict) -> dict:
     return {k: rec[k] for k in SITE_FIELDS if rec.get(k) is not None}
 
 
+def groundwater_planning_line(r: dict) -> str | None:
+    """The modeled available groundwater for this county and the aquifers
+    mapped under the parcel (TWDB's 2021 joint-planning summaries, read at
+    render time from data/mag by platform/etl/mag.py): the pumping, in
+    acre-feet a year by decade, that the Groundwater Management Area's
+    districts planned for the county-aquifer so the adopted desired future
+    condition holds. Every rendering says what it is not — an allocation to
+    the parcel, a permit ceiling for a well, a measurement — because a
+    county planning figure beside a tract reads like one if it does not."""
+    county = r.get("parcel.county")
+    if not county:
+        return None
+    gma = r.get("parcel.gma")
+    gma = None if gma in (None, "") or str(gma).upper() == "NONE" else str(gma)
+    s = mag.summary(county, gma)
+    cty = re.sub(r"\s+county$", "", str(county).strip(), flags=re.I)
+    if s is None:
+        if gma and gma in [str(x) for x in (mag.meta().get("missing") or [])]:
+            return (f"modeled available groundwater: TWDB's 2021 summary for Groundwater Management Area {gma} is not published as a readable table, "
+                    f"so no planning quantity is read for {cty} County — a gap in the source, not a statement about water here")
+        return (f"modeled available groundwater: TWDB's 2021 joint-planning summaries carry no county row for {cty} County — "
+                "no aquifer there was planned as a relevant aquifer with a desired future condition, or the county lies in a GMA whose "
+                "summary is unavailable — a statement about the planning tables, not evidence about water under this parcel")
+    mine = mag.keys(r.get("parcel.major_aquifer")) | mag.keys(r.get("parcel.minor_aquifer"))
+    matched = [a for a in s["aquifers"] if a["keys"] & mine]
+    others = [a for a in s["aquifers"] if not (a["keys"] & mine)]
+
+    def fmt(a, full=True):
+        first = f"{a['first_af']:,.0f}"
+        if a["constant"] or not full:
+            span = f" ({a['first_year']}–{a['last_year']})" if full else ""
+            return f"{a['group']} {first} acre-ft/yr{span}"
+        return f"{a['group']} {first} acre-ft/yr in {a['first_year']} → {a['last_af']:,.0f} in {a['last_year']}"
+
+    head = f"modeled available groundwater, {cty} County, GMA {'/'.join(s['gmas'])} (TWDB 2021 joint planning, GAM Run {', '.join(s['gam_runs']) or 'n/a'})"
+    bits = []
+    if s["gma_fallback"]:
+        bits.append(f"GMA {gma}'s table has no row for {cty} County; its rows sit in GMA {'/'.join(s['gmas'])}")
+    if matched:
+        bits.append("for the aquifer mapped here — " + "; ".join(fmt(a) for a in matched))
+    elif mine:
+        bits.append("none of the county's planned aquifers is the one mapped under this parcel")
+    if others:
+        shown = ", ".join(fmt(a, full=False) for a in others[:5])
+        more = f" and {len(others) - 5} more" if len(others) > 5 else ""
+        bits.append(("other aquifers planned in the county: " if matched or mine else "planned aquifers in the county: ") + shown + more)
+    noted = sorted({g for a in matched for g in a["noted_gmas"]}, key=int)
+    if noted and s["notes"]:
+        bits.append("TWDB's note: " + " ".join(n.lstrip("* ").replace("Note: ", "").rstrip(".") for n in s["notes"]))
+    adopted = f", adopted {', '.join(s['dfc_adopted'])}" if s["dfc_adopted"] else ""
+    tail = (f" — the districts' planning quantity for the county-aquifer under the desired future conditions{adopted}: "
+            "not an allocation to this parcel, not a permit ceiling for a well here, and not a measurement; the next planning cycle can change it")
+    return head + ": " + " · ".join(bits) + tail
+
+
 LINES = {
     "utilities": utilities_line,
     "road": road_line,
@@ -1492,6 +1548,7 @@ LINES = {
     "protected": protected_line,
     "groundwater": groundwater_line,
     "groundwater_evidence": groundwater_evidence_line,
+    "groundwater_planning": groundwater_planning_line,
     "streams": streams_line,
     "habitat": habitat_line,
     "power": power_line,

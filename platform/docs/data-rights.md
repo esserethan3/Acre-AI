@@ -57,6 +57,7 @@ exception and has its own page (`docs/data-licensing.md`).
 | Geologic Atlas of Texas | BEG / TxGIO | public domain | "BEG Geologic Atlas of Texas, TxGIO" |
 | TWDB aquifers (major and minor, with outcrop/subcrop coding), GCDs, GMAs, PGMAs, BRACS brackish-aquifer extents, wells, reservoirs | TWDB | public domain | "TWDB" |
 | TWDB Groundwater Database (observation wells, water levels, water quality, well tests; nightly download) | TWDB | public domain; TWDB disclaims accuracy and says most well locations are unverified — the platform repeats that on every line it writes; owner and driller columns are never read | "TWDB Groundwater Database" |
+| TWDB modeled available groundwater and desired future conditions (2021 joint-planning summaries per GMA: MAG by county and aquifer, DFC adoption dates) | TWDB | public domain; a planning quantity for a county-aquifer, presented as such and never as an allocation or a permit ceiling; GMA 5's summary is not published as a readable PDF | "TWDB, 2021 joint planning (GAM Run 21-0nn MAG)" |
 | TCEQ registries, water rights, Edwards zones, CCNs (via PUC) | TCEQ / PUC | public records; TCEQ asks for attribution | "TCEQ" / "PUC of Texas" |
 | Railroad Commission pipelines, wells | RRC | public records; the public viewer's terms allow use with attribution | "RRC" |
 | Comptroller property tax rates | Texas Comptroller | public record | "Texas Comptroller" |

@@ -80,3 +80,4 @@ incoming/*
 data/gwdb/raw/
 data/gwdb/*.parquet
 data/gwdb/well_summary.json
+data/mag/raw/

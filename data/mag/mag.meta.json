@@ -1,0 +1,877 @@
+{
+ "aquifer_groups": [
+  "Austin Chalk",
+  "Blaine",
+  "Bone Spring-Victorio Peak",
+  "Brazos River Alluvium",
+  "Buda Limestone",
+  "Capitan Reef Complex",
+  "Carrizo-Wilcox",
+  "Dockum",
+  "Edwards (Balcones Fault Zone)",
+  "Edwards-Trinity (Plateau)",
+  "Edwards-Trinity (Plateau) and Pecos Valley",
+  "Edwards-Trinity (Plateau), Pecos Valley, and Trinity",
+  "Ellenburger-San Saba",
+  "Gulf Coast",
+  "Hickory",
+  "Igneous",
+  "Leona Gravel",
+  "Marathon",
+  "Marble Falls",
+  "Ogallala",
+  "Ogallala and Edwards-Trinity (High Plains)",
+  "Queen City",
+  "Rustler",
+  "Saline Edwards (Balcones Fault Zone)",
+  "Seymour",
+  "Sparta",
+  "Trinity",
+  "West Texas Bolsons",
+  "Woodbine",
+  "Yegua-Jackson"
+ ],
+ "columns": [
+  "gma",
+  "gam_run",
+  "aquifer",
+  "aquifer_group",
+  "subunit",
+  "county",
+  "note",
+  "rwpa",
+  "basin",
+  "y2020",
+  "y2030",
+  "y2040",
+  "y2050",
+  "y2060",
+  "y2070",
+  "y2080",
+  "source"
+ ],
+ "counties": 229,
+ "cycle": "2021 joint planning",
+ "gmas": {
+  "1": {
+   "aquifers": [
+    "Dockum",
+    "Ogallala"
+   ],
+   "counties": 18,
+   "decades": [
+    "2030",
+    "2040",
+    "2050",
+    "2060",
+    "2070",
+    "2080"
+   ],
+   "dfc_adopted": [
+    "2021-08-26"
+   ],
+   "dfc_file": "GMA1_DFC_2021.pdf",
+   "dfc_sha256": "2a8547744234e4985efb4c5d22289ed27daa2ff572b636eba5e33d9a7d302275",
+   "gam_run": "21-007",
+   "mag_file": "GMA1_MAGsbyCounty_2021.pdf",
+   "mag_sha256": "f17ddcfb1f550b3a787b084042b75ff964de8f90faeb2dc27fa3db276f8492ea",
+   "notes": [
+    "* The Ogallala Aquifer in Dallam and Hartley counties also include the Rita Blanca Aquifer where they are both spatially coincident."
+   ],
+   "rows": 36,
+   "status": "processed",
+   "totals_check": {
+    "by_aquifer": {
+     "Dockum": {
+      "delta": 0,
+      "rows_sum": 326541,
+      "total_line": 326541
+     },
+     "Ogallala": {
+      "delta": 0,
+      "rows_sum": 3148015,
+      "total_line": 3148015
+     }
+    },
+    "decade": "2030",
+    "delta": 0,
+    "rows_sum": 3474556,
+    "total_line": 3474556
+   },
+   "unparsed": []
+  },
+  "10": {
+   "aquifers": [
+    "Austin Chalk",
+    "Buda Limestone",
+    "Edwards (Balcones Fault Zone)",
+    "Leona Gravel",
+    "Saline Edwards (Balcones Fault Zone)",
+    "Trinity"
+   ],
+   "counties": 8,
+   "decades": [
+    "2030",
+    "2040",
+    "2050",
+    "2060",
+    "2070",
+    "2080"
+   ],
+   "dfc_adopted": [
+    "2022-10-26"
+   ],
+   "dfc_file": "GMA10_DFC_2021.pdf",
+   "dfc_sha256": "58f79014bbb592e0cff9e1a207f1817b1fd8dbbd200f41748d8cf982d10e9859",
+   "gam_run": "21-015",
+   "mag_file": "GMA10_MAGsbyCounty_2021.pdf",
+   "mag_sha256": "87ec293db6cb7eefdee6b7ee60207f12da374ca8c3d9a2bcfbfb1d23ee6d9cef",
+   "notes": [],
+   "rows": 29,
+   "status": "processed",
+   "totals_check": {
+    "by_aquifer": {
+     "Austin Chalk": {
+      "delta": 0,
+      "rows_sum": 2935,
+      "total_line": 2935
+     },
+     "Buda Limestone": {
+      "delta": 0,
+      "rows_sum": 758,
+      "total_line": 758
+     },
+     "Leona Gravel": {
+      "delta": 0,
+      "rows_sum": 9385,
+      "total_line": 9385
+     },
+     "Saline Edwards (Balcones Fault Zone)": {
+      "delta": 0,
+      "rows_sum": 8672,
+      "total_line": 8672
+     },
+     "Trinity": {
+      "delta": 0,
+      "rows_sum": 46403,
+      "total_line": 46403
+     }
+    },
+    "decade": "2030"
+   },
+   "unparsed": [
+    "Edwards (BFZ) Aquifer          10,086 to       10,086 to        10,086 to    10,086 to       n/a          n/a",
+    "78,239 to       78,239 to        78,239 to    78,239 to       n/a          n/a",
+    "86,031           86,031         86,031       86,031"
+   ]
+  },
+  "11": {
+   "aquifers": [
+    "Carrizo-Wilcox",
+    "Queen City",
+    "Sparta"
+   ],
+   "counties": 27,
+   "decades": [
+    "2020",
+    "2030",
+    "2040",
+    "2050",
+    "2060",
+    "2070",
+    "2080"
+   ],
+   "dfc_adopted": [
+    "2021-08-11"
+   ],
+   "dfc_file": "GMA11_DFC_2021.pdf",
+   "dfc_sha256": "426b2ebdd7552d0335f481886b505a1a96829094ca87203552a8fa25fc99e7b6",
+   "gam_run": "21-016",
+   "mag_file": "GMA11_MAGsbyCounty_2021.pdf",
+   "mag_sha256": "0bc74ba669948221cffaaed2aab390d49e5ffd318a871e4ac773f3c50b6ebca1",
+   "notes": [],
+   "rows": 104,
+   "status": "processed",
+   "totals_check": {
+    "by_aquifer": {
+     "Carrizo-Wilcox": {
+      "delta": -5,
+      "rows_sum": 251212,
+      "total_line": 251217
+     },
+     "Queen City": {
+      "delta": 0,
+      "rows_sum": 130854,
+      "total_line": 130854
+     },
+     "Sparta": {
+      "delta": 1,
+      "rows_sum": 3260,
+      "total_line": 3259
+     }
+    },
+    "decade": "2020",
+    "delta": -3,
+    "rows_sum": 385326,
+    "total_line": 385329
+   },
+   "unparsed": []
+  },
+  "12": {
+   "aquifers": [
+    "Brazos River Alluvium",
+    "Carrizo-Wilcox",
+    "Queen City",
+    "Sparta",
+    "Yegua-Jackson"
+   ],
+   "counties": 12,
+   "decades": [
+    "2030",
+    "2040",
+    "2050",
+    "2060",
+    "2070"
+   ],
+   "dfc_adopted": [
+    "2021-11-30",
+    "2022-05-06"
+   ],
+   "dfc_file": "GMA12_DFC_2021.pdf",
+   "dfc_sha256": "b74a7bba310b8770390c65403071298a49771565d8cd47c0d15731aa6e33731b",
+   "gam_run": "21-017",
+   "mag_file": "GMA12_MAGsbyCounty_2021.pdf",
+   "mag_sha256": "75b2507374be04b1972c72d995339e8fc81626b2afcc0c86e1268f1dc96c3b27",
+   "notes": [
+    "* Note: Fayette County GCD Values are for all of Fayette County."
+   ],
+   "rows": 88,
+   "status": "processed",
+   "totals_check": {
+    "by_aquifer": {
+     "Brazos River Alluvium": {
+      "delta": -109185,
+      "rows_sum": 86799,
+      "total_line": 195984
+     },
+     "Carrizo-Wilcox": {
+      "delta": -107628,
+      "rows_sum": 172562,
+      "total_line": 280190
+     },
+     "Queen City": {
+      "delta": -764,
+      "rows_sum": 9257,
+      "total_line": 10021
+     },
+     "Sparta": {
+      "delta": -6451,
+      "rows_sum": 8914,
+      "total_line": 15365
+     },
+     "Yegua-Jackson": {
+      "delta": -6270,
+      "rows_sum": 16421,
+      "total_line": 22691
+     }
+    },
+    "decade": "2030",
+    "delta": -230298,
+    "rows_sum": 293953,
+    "total_line": 524251
+   },
+   "unparsed": []
+  },
+  "13": {
+   "aquifers": [
+    "Carrizo-Wilcox",
+    "Queen City",
+    "Sparta",
+    "Yegua-Jackson"
+   ],
+   "counties": 16,
+   "decades": [
+    "2020",
+    "2030",
+    "2040",
+    "2050",
+    "2060",
+    "2070",
+    "2080"
+   ],
+   "dfc_adopted": [
+    "2021-11-19"
+   ],
+   "dfc_file": "GMA13_DFC_2021.pdf",
+   "dfc_sha256": "24d9a0e2096e0c8df4ceebcc796877d5f2004c2a75667e5a37f935d5c48a6596",
+   "gam_run": "21-018",
+   "mag_file": "GMA13_MAGsbyCounty_2021.pdf",
+   "mag_sha256": "ca1ce1255e9778fb15af1dbe92b86eb32b16aded4f5a31a60487376a1b721713",
+   "notes": [],
+   "rows": 52,
+   "status": "processed",
+   "totals_check": {
+    "by_aquifer": {
+     "Carrizo-Wilcox": {
+      "delta": 0,
+      "rows_sum": 470283,
+      "total_line": 470283
+     },
+     "Queen City": {
+      "delta": 0,
+      "rows_sum": 23222,
+      "total_line": 23222
+     },
+     "Sparta": {
+      "delta": 0,
+      "rows_sum": 5974,
+      "total_line": 5974
+     },
+     "Yegua-Jackson": {
+      "delta": 0,
+      "rows_sum": 6741,
+      "total_line": 6741
+     }
+    },
+    "decade": "2020",
+    "delta": 0,
+    "rows_sum": 506220,
+    "total_line": 506220
+   },
+   "unparsed": []
+  },
+  "14": {
+   "aquifers": [
+    "Gulf Coast"
+   ],
+   "counties": 20,
+   "decades": [
+    "2030",
+    "2040",
+    "2050",
+    "2060",
+    "2070",
+    "2080"
+   ],
+   "dfc_adopted": [
+    "2022-01-05"
+   ],
+   "dfc_file": "GMA14_DFC_2021.pdf",
+   "dfc_sha256": "fbc8f9a9715a24530b7f514264cf961adde9ae9a7686c9cef7d1d74990de22ce",
+   "gam_run": "21-019",
+   "mag_file": "GMA14_MAGsbyCounty_2021.pdf",
+   "mag_sha256": "e9e35f29714a645832491173d7859908b836ffe6776b4568db3906f2c322e28e",
+   "notes": [],
+   "rows": 49,
+   "status": "processed",
+   "totals_check": {
+    "by_aquifer": {},
+    "decade": "2030"
+   },
+   "unparsed": []
+  },
+  "15": {
+   "aquifers": [
+    "Gulf Coast"
+   ],
+   "counties": 14,
+   "decades": [
+    "2030",
+    "2040",
+    "2050",
+    "2060",
+    "2070",
+    "2080"
+   ],
+   "dfc_adopted": [
+    "2021-10-14"
+   ],
+   "dfc_file": "GMA15_DFC_2021.pdf",
+   "dfc_sha256": "e4c8bce98e86c9c97c58c2124ad594e5f615d1dab31704fdf3bb59db0bdd1f0e",
+   "gam_run": "21-020",
+   "mag_file": "GMA15_MAGsbyCounty_2021.pdf",
+   "mag_sha256": "11f2e1ef38ca7cb06cfa0bbbc36c4ed0ca526a3e281077a85115e49f3c9b9291",
+   "notes": [],
+   "rows": 58,
+   "status": "processed",
+   "totals_check": {
+    "by_aquifer": {},
+    "decade": "2030"
+   },
+   "unparsed": []
+  },
+  "16": {
+   "aquifers": [
+    "Gulf Coast"
+   ],
+   "counties": 16,
+   "decades": [
+    "2030",
+    "2040",
+    "2050",
+    "2060",
+    "2070",
+    "2080"
+   ],
+   "dfc_adopted": [
+    "2021-11-23",
+    "2022-06-28"
+   ],
+   "dfc_file": "GMA16_DFC_2021.pdf",
+   "dfc_sha256": "8c9952ba05635a4e0ce5dba0c97d220693e05b100050809f81417df88d613b21",
+   "gam_run": "21-021",
+   "mag_file": "GMA16_MAGsbyCounty_2021.pdf",
+   "mag_sha256": "8ba227a68096e281f531dfe3a47aa35aba57a9b1fa599acbdd87953db06957ac",
+   "notes": [],
+   "rows": 28,
+   "status": "processed",
+   "totals_check": {
+    "by_aquifer": {},
+    "decade": "2030"
+   },
+   "unparsed": []
+  },
+  "2": {
+   "aquifers": [
+    "Dockum",
+    "Ogallala and Edwards-Trinity (High Plains)"
+   ],
+   "counties": 23,
+   "decades": [
+    "2030",
+    "2040",
+    "2050",
+    "2060",
+    "2070",
+    "2080"
+   ],
+   "dfc_adopted": [
+    "2021-08-17"
+   ],
+   "dfc_file": "GMA2_DFC_2021.pdf",
+   "dfc_sha256": "9da5fe6a0f59aaa7342db68b29554aae777b1512be5b27f4a3e5ae8e401deccb",
+   "gam_run": "21-008",
+   "mag_file": "GMA2_MAGsbyCounty_2021.pdf",
+   "mag_sha256": "a92aead99a789786d1c565ad412faa6c114e67110cc0a99b46b462ad977d340b",
+   "notes": [],
+   "rows": 76,
+   "status": "processed",
+   "totals_check": {
+    "by_aquifer": {
+     "Dockum": {
+      "delta": 0,
+      "rows_sum": 52735,
+      "total_line": 52735
+     },
+     "Ogallala": {
+      "delta": -2041501,
+      "rows_sum": 0,
+      "total_line": 2041501
+     }
+    },
+    "decade": "2030",
+    "delta": 0,
+    "rows_sum": 2094236,
+    "total_line": 2094236
+   },
+   "unparsed": []
+  },
+  "3": {
+   "aquifers": [
+    "Capitan Reef Complex",
+    "Dockum",
+    "Edwards-Trinity (Plateau) and Pecos Valley",
+    "Rustler"
+   ],
+   "counties": 6,
+   "decades": [
+    "2020",
+    "2030",
+    "2040",
+    "2050",
+    "2060",
+    "2070"
+   ],
+   "dfc_adopted": [
+    "2021-02-17"
+   ],
+   "dfc_file": "GMA3_DFC_2021.pdf",
+   "dfc_sha256": "a6f6ddb891b161ff1dbf2a16e0949232511f68c4cef67b95d8dfda1decde230b",
+   "gam_run": "21-009",
+   "mag_file": "GMA3_MAGsbyCounty_2021.pdf",
+   "mag_sha256": "8cda0398cd2cab02ed8b77469cd8e5a6964d0eb5c84aeb8b72362676b6d44d29",
+   "notes": [],
+   "rows": 21,
+   "status": "processed",
+   "totals_check": {
+    "by_aquifer": {
+     "Capitan Reef Complex": {
+      "delta": -1007,
+      "rows_sum": 381,
+      "total_line": 1388
+     },
+     "Dockum": {
+      "delta": 0,
+      "rows_sum": 17378,
+      "total_line": 17378
+     },
+     "Edwards-Trinity (Plateau) and Pecos Valley": {
+      "delta": 0,
+      "rows_sum": 420541,
+      "total_line": 420541
+     },
+     "Rustler": {
+      "delta": -1000,
+      "rows_sum": 2590,
+      "total_line": 3590
+     }
+    },
+    "decade": "2020",
+    "delta": -2347,
+    "rows_sum": 440890,
+    "total_line": 443237
+   },
+   "unparsed": []
+  },
+  "4": {
+   "aquifers": [
+    "Bone Spring-Victorio Peak",
+    "Capitan Reef Complex",
+    "Edwards-Trinity (Plateau)",
+    "Igneous",
+    "Marathon",
+    "West Texas Bolsons"
+   ],
+   "counties": 5,
+   "decades": [
+    "2020",
+    "2030",
+    "2040",
+    "2050",
+    "2060"
+   ],
+   "dfc_adopted": [
+    "2021-08-16"
+   ],
+   "dfc_file": "GMA4_DFC_2021.pdf",
+   "dfc_sha256": "424fc245fc9df9dbc834e9a693cb888a632bfb9bb9e26c44ae33ce895293531e",
+   "gam_run": "21-010",
+   "mag_file": "GMA4_MAGsbyCounty_2021.pdf",
+   "mag_sha256": "7b386d5ae0740491b6d627879bcafd322050df6a46c9e249679143b3152379c5",
+   "notes": [],
+   "rows": 13,
+   "status": "processed",
+   "totals_check": {
+    "by_aquifer": {
+     "Bone Spring-Victorio Peak": {
+      "delta": 0,
+      "rows_sum": 101400,
+      "total_line": 101400
+     },
+     "Capitan Reef Complex": {
+      "delta": 0,
+      "rows_sum": 8163,
+      "total_line": 8163
+     },
+     "Edwards-Trinity (Plateau)": {
+      "delta": 0,
+      "rows_sum": 1394,
+      "total_line": 1394
+     },
+     "Igneous": {
+      "delta": 0,
+      "rows_sum": 11336,
+      "total_line": 11336
+     },
+     "Marathon": {
+      "delta": 0,
+      "rows_sum": 7327,
+      "total_line": 7327
+     },
+     "West Texas Bolsons": {
+      "delta": 0,
+      "rows_sum": 58580,
+      "total_line": 58580
+     }
+    },
+    "decade": "2020",
+    "delta": -590,
+    "rows_sum": 188200,
+    "total_line": 188790
+   },
+   "unparsed": []
+  },
+  "5": {
+   "dfc_file": null,
+   "mag_file": null,
+   "status": "source unavailable: the summary URL did not return a PDF"
+  },
+  "6": {
+   "aquifers": [
+    "Blaine",
+    "Dockum",
+    "Ogallala",
+    "Seymour"
+   ],
+   "counties": 12,
+   "decades": [
+    "2030",
+    "2040",
+    "2050",
+    "2060",
+    "2070",
+    "2080"
+   ],
+   "dfc_adopted": [
+    "2021-11-18"
+   ],
+   "dfc_file": "GMA6_DFC_2021.pdf",
+   "dfc_sha256": "a211c37672e55a543104bce8935f69c44dc208a02b1ba8fa2ab777fc05bc3b6e",
+   "gam_run": "21-011",
+   "mag_file": "GMA6_MAGsbyCounty_2021.pdf",
+   "mag_sha256": "a3c6eb079eceb9e679f04722653d66b3ec98fe6ce7482afb729a96261de5ab06",
+   "notes": [],
+   "rows": 28,
+   "status": "processed",
+   "totals_check": {
+    "by_aquifer": {
+     "Blaine": {
+      "delta": 0,
+      "rows_sum": 70924,
+      "total_line": 70924
+     },
+     "Dockum": {
+      "delta": 0,
+      "rows_sum": 172,
+      "total_line": 172
+     },
+     "Ogallala": {
+      "delta": 0,
+      "rows_sum": 409,
+      "total_line": 409
+     },
+     "Seymour": {
+      "delta": 0,
+      "rows_sum": 157895,
+      "total_line": 157895
+     }
+    },
+    "decade": "2030",
+    "delta": 0,
+    "rows_sum": 229400,
+    "total_line": 229400
+   },
+   "unparsed": []
+  },
+  "7": {
+   "aquifers": [
+    "Capitan Reef Complex",
+    "Dockum",
+    "Edwards-Trinity (Plateau), Pecos Valley, and Trinity",
+    "Ellenburger-San Saba",
+    "Hickory",
+    "Ogallala",
+    "Rustler"
+   ],
+   "counties": 26,
+   "decades": [
+    "2030",
+    "2040",
+    "2050",
+    "2060",
+    "2070"
+   ],
+   "dfc_adopted": [
+    "2021-08-19"
+   ],
+   "dfc_file": "GMA7_DFC_2021.pdf",
+   "dfc_sha256": "593e961beb28b726bc6016871e1d23d95d07800cbcf38a46e0c50f0bfb36a27a",
+   "gam_run": "21-012",
+   "mag_file": "GMA7_MAGsbyCounty_2021.pdf",
+   "mag_sha256": "15ff87c57086f3acf3f1865e42eddb80f4b9868a3b48cbb6c8b0493302ad9c3f",
+   "notes": [],
+   "rows": 54,
+   "status": "processed",
+   "totals_check": {
+    "by_aquifer": {
+     "Capitan Reef Complex": {
+      "delta": 0,
+      "rows_sum": 26164,
+      "total_line": 26164
+     },
+     "Dockum": {
+      "delta": 0,
+      "rows_sum": 2324,
+      "total_line": 2324
+     },
+     "Edwards-Trinity (Plateau), Pecos Valley, and Trinity": {
+      "delta": 0,
+      "rows_sum": 474948,
+      "total_line": 474948
+     },
+     "Ellenburger-San Saba": {
+      "delta": -1,
+      "rows_sum": 22615,
+      "total_line": 22616
+     },
+     "Hickory": {
+      "delta": 1,
+      "rows_sum": 49937,
+      "total_line": 49936
+     },
+     "Ogallala": {
+      "delta": 0,
+      "rows_sum": 7673,
+      "total_line": 7673
+     },
+     "Rustler": {
+      "delta": 0,
+      "rows_sum": 7040,
+      "total_line": 7040
+     }
+    },
+    "decade": "2030",
+    "delta": 0,
+    "rows_sum": 590701,
+    "total_line": 590701
+   },
+   "unparsed": [
+    "orphan fragment: District."
+   ]
+  },
+  "8": {
+   "aquifers": [
+    "Edwards (Balcones Fault Zone)",
+    "Ellenburger-San Saba",
+    "Hickory",
+    "Marble Falls",
+    "Trinity",
+    "Woodbine"
+   ],
+   "counties": 41,
+   "decades": [
+    "2030",
+    "2040",
+    "2050",
+    "2060",
+    "2070",
+    "2080"
+   ],
+   "dfc_adopted": [
+    "2021-11-04",
+    "2022-07-26"
+   ],
+   "dfc_file": "GMA8_DFC_2021.pdf",
+   "dfc_sha256": "73b89a6757c5f0b2317569e80b215440b11c75b3f593f27f4a29815c7cd45328",
+   "gam_run": "21-013",
+   "mag_file": "GMA8_MAGsbyCounty_2021.pdf",
+   "mag_sha256": "07f2935fd65a9c308ffc57530f5d5176d22f1727b7ecfa89e61eef1d064641f5",
+   "notes": [],
+   "rows": 321,
+   "status": "processed",
+   "totals_check": {
+    "by_aquifer": {
+     "Edwards (Balcones Fault Zone)": {
+      "delta": 0,
+      "rows_sum": 15168,
+      "total_line": 15168
+     },
+     "Ellenburger-San Saba": {
+      "delta": 0,
+      "rows_sum": 14060,
+      "total_line": 14060
+     },
+     "Hickory": {
+      "delta": 0,
+      "rows_sum": 3576,
+      "total_line": 3576
+     },
+     "Marble Falls": {
+      "delta": 0,
+      "rows_sum": 5627,
+      "total_line": 5627
+     },
+     "Trinity": {
+      "delta": 0,
+      "rows_sum": 353955,
+      "total_line": 353955
+     },
+     "Woodbine": {
+      "delta": 0,
+      "rows_sum": 30574,
+      "total_line": 30574
+     }
+    },
+    "decade": "2030",
+    "delta": 0,
+    "rows_sum": 422960,
+    "total_line": 422960
+   },
+   "unparsed": []
+  },
+  "9": {
+   "aquifers": [
+    "Edwards-Trinity (Plateau)",
+    "Ellenburger-San Saba",
+    "Hickory",
+    "Trinity"
+   ],
+   "counties": 9,
+   "decades": [
+    "2030",
+    "2040",
+    "2050",
+    "2060",
+    "2070",
+    "2080"
+   ],
+   "dfc_adopted": [
+    "2021-11-15"
+   ],
+   "dfc_file": "GMA9_DFC_2021.pdf",
+   "dfc_sha256": "f743c91a842dc7f146a90de0f82fcc2103b8d6afea2f46b099a3b3730833b08a",
+   "gam_run": "21-014",
+   "mag_file": "GMA9_MAGsbyCounty_2021.pdf",
+   "mag_sha256": "00488eba7089d6de5d790b993a243297de3498f8d312bb5068466b76868a1d13",
+   "notes": [],
+   "rows": 29,
+   "status": "processed",
+   "totals_check": {
+    "by_aquifer": {
+     "Edwards-Trinity (Plateau)": {
+      "delta": 0,
+      "rows_sum": 2208,
+      "total_line": 2208
+     },
+     "Ellenburger-San Saba": {
+      "delta": 0,
+      "rows_sum": 62,
+      "total_line": 62
+     },
+     "Hickory": {
+      "delta": 0,
+      "rows_sum": 140,
+      "total_line": 140
+     },
+     "Trinity": {
+      "delta": 0,
+      "rows_sum": 90171,
+      "total_line": 90171
+     }
+    },
+    "decade": "2030",
+    "delta": 0,
+    "rows_sum": 92581,
+    "total_line": 92581
+   },
+   "unparsed": []
+  }
+ },
+ "missing": [
+  5
+ ],
+ "retrieved": "2026-09-15",
+ "rows": 986,
+ "source_base": "https://www.twdb.texas.gov/groundwater/dfc/docs/summary/",
+ "version": "mag-1"
+}

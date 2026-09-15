@@ -43,11 +43,6 @@ counties:
       link text '2026 Borden CAD Certified Appraisal Roll – Real-Personal – Excel', score 20); the importer sniffs the format
       and refuses what it cannot read
     url: https://bordencad.org/wp-content/uploads/2026/07/2026-Borden-CAD-Certified-Appraisal-Roll-Real-Personal-Excel-20260716_101715.csv
-  Brazoria:
-    district: auto
-    note: discovered 2026-09-15 by taxroll_discover on https://brazoriacad.org/ (page https://brazoriacad.org/reports/, link
-      text '2026 TIRZ Totals', score 17); the importer sniffs the format and refuses what it cannot read
-    url: https://brazoriacad.org/wp-content/uploads/2026/08/2026-Certified-Totals-TIRZ.zip
   Brazos:
     district: auto
     url: https://brazoscad.org/wp-content/uploads/2026/08/2026-CERTIFIED-ROLL-TOTALS-ALL-ENTITIES.zip
@@ -63,11 +58,6 @@ counties:
   Caldwell:
     district: auto
     url: https://caldwellcad.org/wp-content/uploads/2025/07/2025-Caldwell-CAD-Certified-Export-FILES.zip
-  Callahan:
-    district: auto
-    note: discovered 2026-09-15 by taxroll_discover on http://www.callahancad.org/ (page http://www.callahancad.org/, link
-      text '2025 Tax Roll', score 16); the importer sniffs the format and refuses what it cannot read
-    url: https://callahancad.org/wp-content/uploads/2026/06/2025-CALLAHAN-TAXROLL_TAXROLL_A03_1475.zip
   Camp:
     district: auto
     url: https://campcad.org/wp-content/uploads/2026/07/2026-CAMP-CAD-AS-OF-CERTIFICATION.zip
@@ -115,12 +105,6 @@ counties:
   Comanche:
     district: auto
     url: https://comanchecad.org/wp-content/uploads/2026/07/REAL-CERT-ROLL.zip
-  Coryell:
-    district: auto
-    note: discovered 2026-09-15 by taxroll_discover on http://www.coryellcad.org/ (page https://coryellcad.org/data-portal/,
-      link text '2026 Certified Appraisal Roll in Excel Format', score 15); the importer sniffs the format and refuses what
-      it cannot read
-    url: https://coryellcad.org/wp-content/uploads/2026/07/2026-Certified-Roll-Report-conv-1-1.xls
   Cottle:
     district: auto
     note: discovered 2026-09-15 by taxroll_discover on http://www.cottlecad.org/ (page http://www.cottlecad.org/home/DataRecords,
@@ -494,11 +478,6 @@ counties:
       link text '2026 Certified Real and Personal Appraisal Roll (Excel)', score 23); the importer sniffs the format and refuses
       what it cannot read
     url: http://www.refugiocad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1784913240_2026+Refugio+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260723_091108.csv
-  Robertson:
-    district: auto
-    note: discovered 2026-09-15 by taxroll_discover on https://robertsoncad.com/ (page https://robertsoncad.com/reports-plans/,
-      link text '2023 Certified Appraisal Roll', score 19); the importer sniffs the format and refuses what it cannot read
-    url: https://robertsoncad.com/wp-content/uploads/2023/08/Robertson-CAD-Certified-Appraisal-Roll.zip
   Rusk:
     district: auto
     note: discovered 2026-09-15 by taxroll_discover on http://www.ruskcad.org/ (page http://www.ruskcad.org/home/DataRecords,
@@ -584,12 +563,6 @@ counties:
   Victoria:
     district: auto
     url: https://victoriacad.org/wp-content/uploads/2024/07/2024-CERTIFIED-ROLL.zip
-  Walker:
-    district: auto
-    note: discovered 2026-09-15 by taxroll_discover on http://www.walkercad.org (page https://walkercad.org/tnt-data/, link
-      text 'https://walkercad.org/wp-content/uploads/2026/08/Tax-Rate-Calculation-Hyperlink-Data.zip', score 14); the importer
-      sniffs the format and refuses what it cannot read
-    url: https://walkercad.org/wp-content/uploads/2026/08/Tax-Rate-Calculation-Hyperlink-Data.zip
   Ward:
     district: auto
     note: discovered 2026-09-15 by taxroll_discover on http://www.wardcad.org (page http://www.wardcad.org/home/DataRecords,

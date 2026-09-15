@@ -1165,6 +1165,11 @@
     }
    ],
    "refused": null,
+   "rejected": {
+    "url": "https://brazoriacad.org/wp-content/uploads/2026/08/2026-Certified-Totals-TIRZ.zip",
+    "when": "2026-09-15",
+    "why": "the importer reads no roll export inside (sweep 2026-09-15: unknown_format)"
+   },
    "site": "https://brazoriacad.org/"
   },
   "Brewster": {
@@ -1640,6 +1645,11 @@
     }
    ],
    "refused": null,
+   "rejected": {
+    "url": "https://callahancad.org/wp-content/uploads/2026/06/2025-CALLAHAN-TAXROLL_TAXROLL_A03_1475.zip",
+    "when": "2026-09-15",
+    "why": "the importer reads no roll export inside (sweep 2026-09-15: unknown_format)"
+   },
    "site": "http://www.callahancad.org/"
   },
   "Cameron": {
@@ -3233,6 +3243,11 @@
     }
    ],
    "refused": null,
+   "rejected": {
+    "url": "https://coryellcad.org/wp-content/uploads/2026/07/2026-Certified-Roll-Report-conv-1-1.xls",
+    "when": "2026-09-15",
+    "why": "the importer reads no roll export inside (sweep 2026-09-15: unknown_format)"
+   },
    "site": "http://www.coryellcad.org/"
   },
   "Cottle": {
@@ -13954,6 +13969,11 @@
     }
    ],
    "refused": null,
+   "rejected": {
+    "url": "https://robertsoncad.com/wp-content/uploads/2023/08/Robertson-CAD-Certified-Appraisal-Roll.zip",
+    "when": "2026-09-15",
+    "why": "the importer reads no roll export inside (sweep 2026-09-15: unknown_format)"
+   },
    "site": "https://robertsoncad.com/"
   },
   "Runnels": {
@@ -16337,6 +16357,11 @@
     }
    ],
    "refused": null,
+   "rejected": {
+    "url": "https://walkercad.org/wp-content/uploads/2026/08/Tax-Rate-Calculation-Hyperlink-Data.zip",
+    "when": "2026-09-15",
+    "why": "the importer reads no roll export inside (sweep 2026-09-15: unknown_format)"
+   },
    "site": "http://www.walkercad.org"
   },
   "Waller": {

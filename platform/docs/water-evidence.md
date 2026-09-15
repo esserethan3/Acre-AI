@@ -301,6 +301,20 @@ listed for contact recreation (TCEQ Integrated Report 2026, 303(d), read
 as not meeting a use; nearness to it is not a finding about this parcel's
 water, well or runoff". No score reads it.
 
+## Rainfall normals and planning areas (TWDB overlays) — read at render time
+
+`build_overlays.py` now also converts TWDB's precipitation shapefile (the
+NRCS/PRISM 1981–2010 annual normals in one-inch bands, 54 polygons, file of
+2014-10-29) and the regional water planning areas (16 regions, A–P) into
+`data/overlays/precip_normals.geojson` and `rwpa.geojson`; `rainfall.py`
+looks both up by point through `landoverlay.Overlays`. The `rainfall` site
+line reads "mean annual precipitation about 33 in — the 1981–2010 normal
+(NRCS/PRISM, …) for the band the centroid falls in in Travis County; a
+30-year average for a one-inch band, not a measurement at this parcel and
+not this year's rain (the drought line says this week)". The planning
+area's letter and name join the modeled-available-groundwater line's head
+("regional water planning area K (Lower Colorado)"). No score reads either.
+
 ## Not yet built (in order)
 
 1. Utility capacity and service constraints tied to CCN identifiers
@@ -312,7 +326,9 @@ water, well or runoff". No score reads it.
 3. The DFC statements themselves (per GMA, aquifer and district), once a
    reading per layout is written and checked; and GMA 5's MAG when TWDB
    publishes a readable summary.
-4. Springs, remaining district rules, watersheds, coastal and levee layers,
+4. Springs, remaining district rules, the state water plan's needs by
+   county (TWDB's projections live in a script-driven application; no bulk
+   file found on 2026-09-15), watersheds, coastal and levee layers,
    tariffs, State Water Plan shortages (release and vintage to be confirmed),
    wastewater utilization, SSURGO water table, rainfall, evaporation, drought,
    design storms, irrigation, disposal wells.

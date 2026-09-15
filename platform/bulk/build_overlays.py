@@ -42,6 +42,16 @@ LAYERS = {
         "source_url": "https://www.twdb.texas.gov/mapping/gisdata/doc/gma.zip",
         "vintage": "TWDB_GMAs_05212021 (2021-05-21)",
         "note": "GMAnum 1–16. The GMA is the planning area whose districts adopt desired future conditions and receive modeled available groundwater; it is context for a parcel, never an allocation. Feeds parcel.gma (gwcontext_bulk)."}),
+    "precip_normals": ("precip/TX_Precip_1981_2010_NRCS.shp", 500, {
+        "source": "Texas Water Development Board — Precipitation (NRCS/PRISM 1981–2010 annual normals, one-inch bands)",
+        "source_url": "https://www.twdb.texas.gov/mapping/gisdata/doc/Precipitation_Shapefile.zip",
+        "vintage": "TX_Precip_1981_2010_NRCS (file dated 2014-10-29; server Last-Modified 2014-10-29)",
+        "note": "PrecipInch is the band's mean annual precipitation in whole inches (8 to 61) for the 1981–2010 normal period. A 30-year normal for the band the point falls in, never a measurement at a parcel. Read at render time by rainfall.py."}),
+    "rwpa": ("rwpa/TWDB_RWPAs_2014.shp", 300, {
+        "source": "Texas Water Development Board — Regional Water Planning Areas",
+        "source_url": "https://www.twdb.texas.gov/mapping/gisdata/doc/RWPA_Shapefile.zip",
+        "vintage": "TWDB_RWPAs_2014 (projected; reprojected to lon/lat on conversion)",
+        "note": "LETTER (A–P) and REG_NAME are the regional water planning area whose group plans the state water plan's supplies and needs. Read at render time by rainfall.py for the planning line."}),
     "brackish_aquifers": ("brackish/Texas_brackish_aquifers_2024_nad83.shp", 300, {
         "source": "Texas Water Development Board — BRACS, Texas brackish aquifers (polygons)",
         "source_url": "https://www.twdb.texas.gov/groundwater/bracs/doc/Texas_brackish_aquifers_polygons.zip",

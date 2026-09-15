@@ -8338,6 +8338,35 @@ if os.path.exists(_im.PATH):
     _imm = _im.meta()
     check(_imm.get("streams", 0) >= 450 and _imm.get("reservoirs", 0) >= 100 and 2026 in (_imm.get("report_years") or []), f"the committed file holds the current report's segments ({_imm.get('streams')}, {_imm.get('reservoirs')}, {_imm.get('report_years')})")
 
+# ---------------------------------------------------------------- rainfall normals and planning areas: a band average, said as one
+print("rainfall: precipitation normal band and planning area at render time")
+import rainfall as _rf                                               # noqa: E402
+_RTMP2 = tempfile.mkdtemp()
+_sqr = lambda x0, y0, x1, y1: {"type": "Polygon", "coordinates": [[[x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]]]}
+with open(os.path.join(_RTMP2, "precip_normals.geojson"), "w", encoding="utf-8") as fh:
+    json.dump({"type": "FeatureCollection", "features": [
+        {"type": "Feature", "properties": {"PrecipInch": 33.0}, "geometry": _sqr(-98.0, 30.0, -97.5, 30.5), "bbox": [-98.0, 30.0, -97.5, 30.5]},
+        {"type": "Feature", "properties": {"PrecipInch": 34.0}, "geometry": _sqr(-97.5, 30.0, -97.0, 30.5), "bbox": [-97.5, 30.0, -97.0, 30.5]}]}, fh)
+with open(os.path.join(_RTMP2, "precip_normals.meta.json"), "w", encoding="utf-8") as fh:
+    json.dump({"vintage": "test normals"}, fh)
+with open(os.path.join(_RTMP2, "rwpa.geojson"), "w", encoding="utf-8") as fh:
+    json.dump({"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"LETTER": "K", "REG_NAME": "Lower Colorado"}, "geometry": _sqr(-98.0, 30.0, -97.0, 30.5), "bbox": [-98.0, 30.0, -97.0, 30.5]}]}, fh)
+import functools as _ft                                              # noqa: E402
+_rf_ov = _rf._ov
+_rf._ov = _ft.lru_cache(maxsize=1)(lambda: _OVC(_RTMP2))
+check(_rf.normal_inches(30.25, -97.75) == {"inches": 33, "meta": {"vintage": "test normals"}} and _rf.normal_inches(30.25, -97.25)["inches"] == 34 and _rf.normal_inches(31.0, -97.75) is None
+      and _rf.planning_area(30.25, -97.75) == {"letter": "K", "name": "Lower Colorado"} and _rf.planning_area(31.0, -97.75) is None and _rf.normal_inches(None, None) is None,
+      "the band's inches and the planning area come from the point; outside every polygon is None")
+_rl = _slg.LINES["rainfall"]({"location.lat": 30.25, "location.lon": -97.75, "parcel.county": "Travis"})
+check(_rl.startswith("mean annual precipitation about 33 in — the 1981–2010 normal (NRCS/PRISM, test normals) for the band the centroid falls in in Travis County") and "not a measurement at this parcel" in _rl
+      and _slg.LINES["rainfall"]({"location.lat": 31.0, "location.lon": -97.75}) is None and _slg.LINES["rainfall"]({}) is None, f"the line says the band's normal and what it is not; outside the bands is no line: {_rl}")
+_plk = _slg.LINES["groundwater_planning"]({"parcel.county": "Bell", "parcel.gma": "8", "parcel.major_aquifer": "TRINITY", "location.lat": 30.25, "location.lon": -97.75})
+check(", regional water planning area K (Lower Colorado) (TWDB 2021 joint planning" in _plk or "GMA 8, regional water planning area K (Lower Colorado)" in _plk, f"the planning line carries the planning area when the point has one: {_plk[:160]}")
+_rf._ov = _rf_ov
+if os.path.exists(os.path.join(os.path.dirname(BULK), "..", "data", "overlays", "precip_normals.geojson")):
+    check(_rf.normal_inches(30.27, -97.74)["inches"] in range(30, 37) and _rf.normal_inches(31.76, -106.49)["inches"] < 12 and (_rf.planning_area(30.27, -97.74) or {}).get("letter") == "K",
+          "the committed overlays put Austin in the low thirties, El Paso under twelve, and Austin in region K")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

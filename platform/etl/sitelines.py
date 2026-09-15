@@ -26,6 +26,7 @@ import gauges                                                              # noq
 import reservoirs                                                          # noqa: E402
 import drought                                                             # noqa: E402
 import impaired                                                            # noqa: E402
+import rainfall                                                            # noqa: E402
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "bulk"))
 try:
     from roads_bulk import ROAD_SYS                                        # noqa: E402
@@ -1509,7 +1510,9 @@ def groundwater_planning_line(r: dict) -> str | None:
             return f"{a['group']} {first} acre-ft/yr{span}"
         return f"{a['group']} {first} acre-ft/yr in {a['first_year']} → {a['last_af']:,.0f} in {a['last_year']}"
 
-    head = f"modeled available groundwater, {cty} County, GMA {'/'.join(s['gmas'])} (TWDB 2021 joint planning, GAM Run {', '.join(s['gam_runs']) or 'n/a'})"
+    pa = rainfall.planning_area(r.get("location.lat"), r.get("location.lon")) if r.get("location.lat") is not None else None
+    region = f", regional water planning area {pa['letter']} ({pa['name']})" if pa else ""
+    head = f"modeled available groundwater, {cty} County, GMA {'/'.join(s['gmas'])}{region} (TWDB 2021 joint planning, GAM Run {', '.join(s['gam_runs']) or 'n/a'})"
     bits = []
     if s["gma_fallback"]:
         bits.append(f"GMA {gma}'s table has no row for {cty} County; its rows sit in GMA {'/'.join(s['gmas'])}")
@@ -1736,6 +1739,26 @@ def impaired_line(r: dict) -> str | None:
             "a segment TCEQ lists as not meeting a use; nearness to it is not a finding about this parcel's water, well or runoff")
 
 
+def rainfall_line(r: dict) -> str | None:
+    """The 1981–2010 annual precipitation normal for the one-inch band the
+    centroid falls in (rainfall.py over TWDB's NRCS/PRISM shapefile, read at
+    render time from location.lat, location.lon), beside the county's
+    drought week (parcel.county through the drought line) for the reader
+    who wants both. A 30-year normal for a band, never a measurement at
+    this parcel."""
+    lat, lon = r.get("location.lat"), r.get("location.lon")
+    if lat is None or lon is None:
+        return None
+    n = rainfall.normal_inches(lat, lon)
+    if n is None:
+        return None
+    vint = (n.get("meta") or {}).get("vintage") or "TWDB shapefile"
+    cty = r.get("parcel.county")
+    where = f" for the band the centroid falls in{' in ' + str(cty) + ' County' if _named(cty) else ''}"
+    return (f"mean annual precipitation about {n['inches']} in — the 1981–2010 normal (NRCS/PRISM, {vint}){where}; a 30-year average for a "
+            "one-inch band, not a measurement at this parcel and not this year's rain (the drought line says this week)")
+
+
 LINES = {
     "utilities": utilities_line,
     "road": road_line,
@@ -1767,6 +1790,7 @@ LINES = {
     "reservoir": reservoir_line,
     "drought": drought_line,
     "impaired": impaired_line,
+    "rainfall": rainfall_line,
     "streams": streams_line,
     "habitat": habitat_line,
     "power": power_line,

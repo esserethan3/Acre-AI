@@ -28,6 +28,8 @@ ready to be asked.
   READY_TO_SEND        the district's own site was read (taxroll_discover and
                        the sweep) and no roll export was found on it, or the
                        site is a script-only portal that publishes none.
+  READY_TO_SEND        (also) the crawl's candidate files were reviewed — discovery.json
+                       carries a `review` {at, read, verdict} — and none is an export
   NEEDS_MORE_RESEARCH  a file was found but could not be read (unknown_format,
                        keys_do_not_match, download_failed) — the right first
                        question is the file's layout, not a fresh copy — or
@@ -173,6 +175,14 @@ def classify(county: str, ledger: dict, districts: dict, discovery: dict, cad_di
     disc = (discovery.get("counties") or discovery).get(county) or {} if isinstance(discovery, dict) else {}
     cands = disc.get("candidates") or []
     status = led.get("status")
+    rv = disc.get("review")
+    if rv and (cands or status == "unknown_format"):
+        # The candidate files were opened (or, where the name and size leave
+        # no doubt, judged by them) and none is the roll export: the
+        # district publishes no export, and the request can go.
+        how = "read" if rv.get("read") else "judged by file name and size"
+        return "READY_TO_SEND", (f"the crawl's {len(cands)} candidate file(s) were reviewed on {rv.get('at')} ({how}): {rv.get('verdict')}"
+                                 " — no roll export is published on the site")
     if status in ("unknown_format", "keys_do_not_match", "download_failed", "failed"):
         return "NEEDS_MORE_RESEARCH", (f"a file was found but the sweep could not use it ({status}: {str(led.get('why') or '')[:90]}) — "
                                        "ask first for the export's layout, then for the file")

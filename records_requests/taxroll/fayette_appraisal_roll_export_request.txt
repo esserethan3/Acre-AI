@@ -56,7 +56,7 @@ Thank you for your assistance.
 
 ---
 NOTES FOR THE SENDER
-- the crawl saw 17 candidate file(s) on the site that the sweep did not adopt; read them before asking
+- the crawl's 17 candidate file(s) were reviewed on 2026-09-15 (read): sixteen taxing-unit zips of truth-in-taxation PDFs (Fayette-County.zip read: refunds, collection rates, certified totals); FayetteCadGISData2025.zip is the GIS layer whose Ownership.dbf carries land, improvement and market values and the geo id but no exemptions or productivity values — no roll export is published on the site
 - Confirm the district's public-information contact on its own site before sending.
 - Many districts sell the export for a set fee; the letter asks for the estimate first (552.2615).
 - The file, once received, goes under cad_local/src/taxroll/<County>/ and the registry entry gets

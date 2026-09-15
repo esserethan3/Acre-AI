@@ -7750,3 +7750,65 @@ check(_spl.fetch_text("file://" + _csv_p, _got, tries=1, header_has="PropertyID"
 check(not _spl.fetch_text("file://" + _html_p, _got, tries=1, header_has="PropertyID"), "a challenge page is not a text export")
 check(not _spl.fetch_text("file://" + _csv_p, _got, tries=1, header_has="AccountNo"), "a CSV without the column the reader needs is refused")
 check(not _spl.fetch("file://" + _csv_p, _got, tries=1), "the zip fetcher still refuses that same CSV — the two checks are different files' checks")
+
+# ---------------------------------------------------------------- the Southwest Data Solutions collector export (Sabine)
+print()
+print("taxroll_import.read_swds: the collector export, keyed on the geo id the county file dashes")
+import zipfile as _zf
+import taxroll_import as _ti
+_sw_zip = os.path.join(_TMP, "2025_FAKE_COLLECTORS.zip")
+_sw_cols = ["collector_id", "collector_yr", "collector_geoid", "collector_lndhs", "collector_lndnonhs", "collector_imphs", "collector_impnonhs",
+            "collector_prd", "collector_prdmkt", "collector_tmb", "collector_tmbmkt", "collector_per", "collector_min", "collector_hscaploss",
+            "collector_ptdlnd", "collector_ptdimp", "collector_ptdprd", "collector_ptdper", "collector_ptdmin", "collector_hscode",
+            "collector_dvcode", "collector_exempt", "collector_name", "collector_addr1"]
+def _sw_row(**kw):
+    d = {c: "" for c in _sw_cols}; d.update({"collector_yr": "2025", "collector_dvcode": "0", "collector_name": "NOT READ", "collector_addr1": "NOT READ"}); d.update(kw)
+    return "|".join(d[c] for c in _sw_cols)
+_sw_rows = [
+    _sw_row(collector_id="P1", collector_geoid="10000-00010-00000-000000", collector_lndhs="20000", collector_imphs="80000", collector_ptdlnd="A1", collector_ptdimp="A1", collector_hscode="S", collector_hscaploss="5000"),
+    _sw_row(collector_id="P2", collector_geoid="10000-00020-00000-000000", collector_prd="1200", collector_prdmkt="90000", collector_ptdlnd="D1", collector_ptdprd="D1"),
+    _sw_row(collector_id="P3", collector_geoid="M1234.567.8901.2", collector_min="50000", collector_ptdmin="G1"),
+    _sw_row(collector_id="P4", collector_geoid="10000-00040-00000-000000", collector_per="5000", collector_ptdper="L1"),
+    _sw_row(collector_id="P5", collector_geoid="10000-00050-00000-000000", collector_lndnonhs="10000", collector_ptdlnd="XV", collector_exempt="X"),
+    _sw_row(collector_id="P6", collector_geoid="10000-00060-00000-000000", collector_lndnonhs="15000", collector_ptdlnd="C1", collector_dvcode="2"),
+    _sw_row(collector_id="P7", collector_geoid="", collector_lndnonhs="1", collector_ptdlnd="C1"),
+    _sw_row(collector_id="P8", collector_geoid="10000-00080-00000-000000", collector_imphs="30000", collector_ptdimp="M1", collector_hscode="H"),
+]
+_sw_ent = ["collectore_id|collectore_yr|collectore_code|collectore_amtabt|collectore_amtpol", "P6|2025|01|3548660|0", "P1|2025|01|0|0"]
+with _zf.ZipFile(_sw_zip, "w") as _z:
+    _z.writestr("2025 FAKE COLLECTORS 7.28.25.txt", "﻿" + "|".join(_sw_cols) + "\n" + "\n".join(_sw_rows) + "\n")
+    _z.writestr("2025 FAKE COLLECTORS 7.28.25_Entity.txt", "\n".join(_sw_ent) + "\n")
+    _z.writestr("2025 FAKE COLLECTORS 7.28.25_matrix.txt", "Summary Report\nDelimiter = |\n")
+check(_ti.sniff(_sw_zip) == "swds", "a zip whose text member opens with the collector header is the Southwest Data Solutions export")
+_sw_keys = {"10000-00010-00000-000000", "10000-00020-00000-000000", "10000-00050-00000-000000", "10000-00060-00000-000000", "10000-00080-00000-000000", "10000-99999-00000-000000"}
+_sw_out, _sw_meta = _ti.read_swds(_sw_zip, _sw_keys)
+check(set(_sw_out) == {"10000-00010-00000-000000", "10000-00020-00000-000000", "10000-00050-00000-000000", "10000-00060-00000-000000", "10000-00080-00000-000000"},
+      "the mineral row (geo id M…, class G1), the personal-property row (L1) and the row without a geo id are not parcels; the mobile home (M1) is")
+_r1 = _sw_out["10000-00010-00000-000000"]
+check(_r1["mkt"] == 100000 and _r1["land"] == 20000 and _r1["ex"] == ["HS", "OV65"] and _r1["sa"] == "none" and not _r1["tot"],
+      "homestead land + improvement is the market; homestead code S is the over-65 homestead")
+_r2 = _sw_out["10000-00020-00000-000000"]
+check(_r2["sa"] == "open-space" and _r2["land"] == 90000 and _r2.get("agu") == 1200 and _r2.get("agm") == 90000 and "AG" in _r2["ex"],
+      "productivity value and its market make the open-space record: land at market, the ag use value and ag market kept")
+check(_sw_out["10000-00050-00000-000000"]["tot"] and "TOT" in _sw_out["10000-00050-00000-000000"]["ex"], "the PTD X class is the totally exempt property")
+_r6 = _sw_out["10000-00060-00000-000000"]
+check("DV" in _r6["ex"] and "ABT" in _r6["ex"], "the disabled-veteran category is DV; the entity table's abatement amount adds ABT")
+check(_sw_out["10000-00080-00000-000000"]["ex"] == ["HS"] and _sw_out["10000-00080-00000-000000"]["cls"] == "M1", "homestead code H is the plain homestead; the class is the improvement's where the land has none")
+check(_sw_meta["as_of"] == "2025-07-28" and _sw_meta["roll_year"] == "2025" and _sw_meta["key_column"] == "collector_geoid (raw)" and _sw_meta["accounts"] == 5
+      and _sw_meta["ledger"]["why_not_keyed"] == {"no geo id": 1, "personal, utility or mineral class, not a parcel": 2},
+      "the as-of date is the file's own, the year the roll's, the key the geo id as written, and the ledger says what was left out and why")
+check(_ti.KEY_FORMS["dashes"]("10000.00010.00000.000000") == "10000-00010-00000-000000", "the dashes form turns a dotted id into the county file's dashed one")
+check(all("collector_name" not in r and "name" not in r for r in _sw_out.values()), "no name or address column reaches the record")
+check(_trq.classify("Seen", _led, _dis, {"counties": {"Seen": {"candidates": [{"url": "https://f.org/x.xlsx"}], "review": {"at": "2026-09-15", "read": True, "verdict": "a totals workbook"}}}}, cad_dir=_TMP)
+      == ("READY_TO_SEND", "the crawl's 1 candidate file(s) were reviewed on 2026-09-15 (read): a totals workbook — no roll export is published on the site"),
+      "a reviewed candidate set that holds no export makes the request ready, and says what was read")
+check(_trq.classify("Broken", _led, _dis, {"counties": {"Broken": {"review": {"at": "2026-09-15", "read": True, "verdict": "one PDF"}}}}, cad_dir=_TMP)[0] == "READY_TO_SEND",
+      "a file the sweep could not read is no longer research once it was opened and found to be a report")
+check(_trq.classify("Broken", _led, _dis, {"counties": {"Broken": {"review": {"at": "2026-09-15", "read": False, "verdict": "x"}}}}, cad_dir=_TMP)[1].startswith("the crawl's 0 candidate file(s) were reviewed on 2026-09-15 (judged by file name and size)"),
+      "a review by name and size says so")
+
+# ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
+if _fails:
+    print(f"{len(_fails)} FAILED")
+    sys.exit(1)
+print("all ETL transform tests passed, to the end of the file")

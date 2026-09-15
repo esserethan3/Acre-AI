@@ -25,6 +25,7 @@ import ccnrelease                                                          # noq
 import gauges                                                              # noqa: E402
 import reservoirs                                                          # noqa: E402
 import drought                                                             # noqa: E402
+import impaired                                                            # noqa: E402
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "bulk"))
 try:
     from roads_bulk import ROAD_SYS                                        # noqa: E402
@@ -1706,6 +1707,35 @@ def drought_line(r: dict) -> str | None:
             "it says nothing about a well, a right or a reservoir here")
 
 
+def impaired_line(r: dict) -> str | None:
+    """The nearest water body TCEQ's current Integrated Report lists as
+    impaired (impaired.py, read at render time from location.lat,
+    location.lon): the segment, its basin, the uses it fails, the report
+    year and the distance — with the parcel's own nearest mapped reach
+    (parcel.stream_name) beside it. Nearness to a listed segment, nothing
+    more: not a finding about this parcel's water, well or runoff."""
+    lat, lon = r.get("location.lat"), r.get("location.lon")
+    if lat is None or lon is None:
+        return None
+    hit = impaired.nearest(lat, lon)
+    m_ = impaired.meta()
+    if hit is None:
+        if not m_:
+            return None
+        yrs = "/".join(str(y) for y in (m_.get("report_years") or [])) or "current"
+        return f"no water body listed as impaired within {impaired.RADIUS_M / 1609.344:,.0f} mi of the centroid (TCEQ Integrated Report {yrs}, read {m_.get('retrieved') or 'undated'}) — a statement about TCEQ's list, not about water here"
+    sg, m = hit["segment"], hit["m"]
+    kind = "reservoir" if sg.get("kind") == "reservoir" else "stream segment"
+    where = "the centroid is inside it" if m == 0 else _dist(m)
+    size = f", {sg['size']:,.0f} {sg['size_unit'].lower()}" if sg.get("size") and sg.get("size_unit") else ""
+    uses = ", ".join(sg.get("uses") or []) or "a use the list does not name"
+    near = r.get("parcel.stream_name")
+    reach = f"; the parcel's nearest mapped reach is {near}" if _named(near) else ""
+    return (f"nearest impaired water: {sg.get('name') or 'unnamed'} ({kind} {sg.get('seg_id')}, {sg.get('basin') or 'basin unstated'}{size}) {where}, "
+            f"listed for {uses} (TCEQ Integrated Report {sg.get('ir_year') or 'current'}, 303(d), read {m_.get('retrieved') or 'undated'}){reach} — "
+            "a segment TCEQ lists as not meeting a use; nearness to it is not a finding about this parcel's water, well or runoff")
+
+
 LINES = {
     "utilities": utilities_line,
     "road": road_line,
@@ -1736,6 +1766,7 @@ LINES = {
     "gauge": gauge_line,
     "reservoir": reservoir_line,
     "drought": drought_line,
+    "impaired": impaired_line,
     "streams": streams_line,
     "habitat": habitat_line,
     "power": power_line,

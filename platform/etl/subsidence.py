@@ -33,6 +33,10 @@ STATION_RADIUS_M = 10 * pointgrid.MILE_M
 # line says the boundary is close and names the district, without picking
 # an area the published polygon does not place the point in.
 EDGE_M = 2000.0
+# Neighbouring areas were digitised separately and share edges; the build
+# measures the deepest reach of one into another at 17 m. Inside this band
+# of another area's edge the assignment is not settled and the line says so.
+SHARED_EDGE_M = 25.0
 SOURCE = ("published by the subsidence districts on their own map services")
 
 
@@ -129,6 +133,20 @@ def edge_distance(lat, lon, limit_m: float = EDGE_M) -> tuple | None:
     return best if best and best[1] <= limit_m else None
 
 
+def boundary_note(lat, lon, mine: dict) -> str:
+    """Is the centroid close enough to another area's edge that the published
+    boundaries do not settle which area it is in? The build measures the
+    areas' shared edges reaching at most 17 m into one another, so inside
+    this band the answer is genuinely two-sided."""
+    near = edge_distance(lat, lon, SHARED_EDGE_M)
+    if not near or near[0].get("key") == (mine or {}).get("key"):
+        return ""
+    other, m = near
+    return (f"; the centroid sits {m:,.0f} m from the mapped edge of {other.get('district_short')} "
+            f"{other.get('area')}, and at that distance the two published boundaries do not settle which area "
+            "governs — ask the district")
+
+
 def nearest_station(lat, lon, radius_m: float = STATION_RADIUS_M) -> tuple | None:
     """(station, metres) for the closest GNSS monument inside the radius."""
     _, _, st, g, _ = _load()
@@ -173,17 +191,24 @@ def station_clause(s: dict, m: float) -> str:
     win = (md.get("units") or {}).get("rate_cm_yr") or ""
     win = "2021–2025" if "2021-2025" in win else "the published window"
     rate = s.get("rate_cm_yr")
-    dirn = "sinking" if (rate or 0) > 0 else ("rising" if (rate or 0) < 0 else "not moving measurably")
     bits = [f"The nearest monitored point is GNSS station {s.get('name')}, {_mi(m)} away"]
     if rate is not None:
-        bits.append(f"measured at {abs(rate):.2f} cm/yr ({dirn}) over {win}, referenced to GOM25")
+        # The service names the field an annual subsidence rate and gives its
+        # unit, window and reference frame, but documents no sign convention.
+        # The direction is therefore a reading of the field's own name, and
+        # the clause says which it is rather than asserting a measurement.
+        sense = ("downward on the reading below" if rate > 0
+                 else "upward on the reading below" if rate < 0 else "not measurably")
+        bits.append(f"measured at {abs(rate):.2f} cm/yr, moving {sense}, over {win} and referenced to GOM25")
     d, yrs = s.get("total_displacement_cm"), s.get("years")
     if d is not None and yrs:
         bits.append(f"{abs(d):,.1f} cm of vertical movement across {yrs:,.1f} years of record")
     op = s.get("operator")
     if op:
         bits.append(f"operated by {op}")
-    return ("; ".join(bits) + " — that is the movement of one surveyed monument over a stated window, not this "
+    return ("; ".join(bits) + " — the service calls this field an annual subsidence rate but does not document its "
+            "sign convention, so the direction is read from the field's own name and not from a statement by the "
+            "district. Either way it is the movement of one surveyed monument over a stated window, not this "
             "parcel's settlement, not a foundation assessment and not a forecast")
 
 
@@ -210,7 +235,7 @@ def line(lat, lon, county: str | None = None) -> str | None:
     a = area_at(lat, lon)
     near = nearest_station(lat, lon)
     if a:
-        body = area_clause(a)
+        body = area_clause(a) + boundary_note(lat, lon, a)
         body += ". " + (station_clause(*near) if near else
                         f"No GNSS monument lies within {STATION_RADIUS_M / pointgrid.MILE_M:,.0f} mi of the "
                         "centroid — a statement about the monitoring network, not about movement here")

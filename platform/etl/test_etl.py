@@ -9780,14 +9780,19 @@ check("HGSD Area 1" in _subl and "regulates groundwater withdrawal here" in _sub
       f"inside an area the line names the rule and refuses the inference that the tract is sinking: {_subl[:120]}")
 check("27.9 MGD" in _subl and "across the whole of Area 1 in 2025" in _subl and "never this tract's supply or entitlement" in _subl,
       "the area's reported withdrawal is given as an area total and explicitly not as the tract's supply")
-check("GNSS station AAAA" in _subl and "1.20 cm/yr (sinking)" in _subl and "30.0 cm of vertical movement across 26.0 years" in _subl
+check("GNSS station AAAA" in _subl and "1.20 cm/yr, moving downward on the reading below" in _subl
+      and "30.0 cm of vertical movement across 26.0 years" in _subl
       and "not this parcel's settlement" in _subl and "not a forecast" in _subl,
-      f"the monument's rate is given as that monument's movement over a stated window: {_subl[-260:]}")
+      f"the monument's rate is given as that monument's movement over a stated window: {_subl[-300:]}")
 check("cm/yr" in _subl and "GOM25" in _subl, "the rate carries its unit and its reference frame")
 
 # a rising monument is not reported as sinking
 _subl2 = _sub.line(29.5, -94.2)
-check("0.30 cm/yr (rising)" in _subl2, f"a negative rate is read as uplift, not as subsidence with the sign dropped: {_subl2[-200:]}")
+check("0.30 cm/yr, moving upward on the reading below" in _subl2
+      and "does not document its sign convention" in _subl2
+      and "read from the field's own name and not from a statement by the district" in _subl2,
+      f"a negative rate keeps its magnitude and its direction is attributed to the reading, not to the district: "
+      f"{_subl2[-260:]}")
 
 # outside every area but near a mapped edge
 _subl3 = _sub.line(29.21, -94.75)
@@ -9824,16 +9829,48 @@ else:
 
 # the build's own measured checks, run over the fixture's own stations
 _subsign = _bsu.check_sign(_SUB_FIX["stations"])
-check(_subsign["opposite_sign"] == 3 and _subsign["same_sign"] == 0 and "positive rate is subsidence" in _subsign["reading"],
-      f"the sign convention is measured from the table's own two fields rather than assumed: {_subsign}")
-check(_bsu.check_sign([{"total_displacement_cm": -0.2, "rate_cm_yr": 0.02}])["reading"].startswith("unresolved"),
+check(_subsign["documented_by_the_agency"] is False,
+      "the store records outright that the agency does not document the sign convention")
+check(_subsign["opposite_sign"] == 3 and _subsign["same_sign"] == 0
+      and _subsign["reading"].startswith("UNRESOLVED"),
+      f"three monuments all disagreeing is still too thin to claim a reading, and the store says UNRESOLVED rather "
+      f"than generalising from them: {_subsign['reading'][:110]}")
+_subsign_many = _bsu.check_sign([{"total_displacement_cm": -30.0, "rate_cm_yr": 1.0}] * 30)
+check("SIGN CONVENTION ITSELF IS NOT DOCUMENTED" in _subsign_many["reading"]
+      and "internal evidence only" in _subsign_many["reading"],
+      "and with enough monuments the reading is stated as internal evidence, never as the agency's own word")
+check(_bsu.check_sign([{"total_displacement_cm": -0.2, "rate_cm_yr": 0.02}])["reading"].startswith("UNRESOLVED"),
       "movement too small to carry a sign leaves the convention unresolved rather than guessed")
-_subring = _bsu.check_rings(_SUB_FIX["areas"], step=0.02)
-check(_subring["hgsd-1"]["rings"] == 2 and _subring["hgsd-1"]["max_rings_at_a_point"] == 1
-      and "separate pieces of land and not holes" in _subring["reading"],
-      f"separate published parts are proved separate before even-odd casting is trusted: {_subring['hgsd-1']}")
-check(_bsu.check_overlap(_SUB_FIX["areas"], step=0.05)["max_areas_at_a_point"] == 1,
-      "no sampled point falls in two regulatory areas, so an assignment is never ambiguous")
+_subcls = _bsu.check_classes(_SUB_FIX["stations"])
+check(_subcls["documented_by_the_agency"] is False
+      and "does not document" in _subcls["reading"],
+      f"and the letter classes record that the service does not document them: {_subcls['reading'][:110]}")
+# Geometry is decided by geometry, not by a sampled grid: a 210 x 180 m hole
+# sits inside Area 1 and a 0.005-degree grid never landed in it.
+_subring = _bsu.check_rings(_SUB_FIX["areas"])
+check(_subring["hgsd-1"]["rings"] == 2 and not _subring["hgsd-1"]["ring_pairs_whose_edges_cross"]
+      and "every nested ring winds against its parent" in _subring["reading"],
+      f"two separate parts are proved separate by edge-crossing and containment tests: {_subring['hgsd-1']}")
+# a ring nested inside a parent it winds WITH would break even-odd casting
+_SUB_BAD = [{"key": "x", "bbox": [0, 0, 10, 10],
+             "rings": [[[0, 0], [10, 0], [10, 10], [0, 10]],
+                       [[2, 2], [8, 2], [8, 8], [2, 8]]]}]
+_bad = _bsu.check_rings(_SUB_BAD)
+check(_bad["x"]["rings_nested_in_another"] and "winds against its parent" not in _bad["reading"],
+      f"a ring nested inside a parent it winds with is caught and named as breaking the lookup: {_bad['reading'][:110]}")
+_SUB_HOLE = [{"key": "y", "bbox": [0, 0, 10, 10],
+              "rings": [[[0, 0], [10, 0], [10, 10], [0, 10]],
+                        [[2, 2], [2, 8], [8, 8], [8, 2]]]}]
+_hole = _bsu.check_rings(_SUB_HOLE)
+check(_hole["y"]["holes"] == [[1, 0]] and "are holes" in _hole["reading"],
+      f"and a counter-winding nested ring is named as the hole it is: {_hole['y']['holes']}")
+_subov = _bsu.check_overlap(_SUB_FIX["areas"])
+check(not _subov["overlapping_pairs"] and "do not meet at all" in _subov["reading"].replace("no two regulatory areas meet at all", "do not meet at all"),
+      f"areas that do not touch are reported as not touching: {_subov['reading'][:90]}")
+check(_bsu._edge_m(0.0, 0.0, {"rings": [[[0.0, 0.0], [0.001, 0.0], [0.001, 0.001], [0.0, 0.001]]]}) == 0.0,
+      "a point on an edge is zero metres from it")
+_em = _bsu._edge_m(0.0005, 0.0005, {"rings": [[[0.0, 0.0], [0.001, 0.0], [0.001, 0.001], [0.0, 0.001]]]})
+check(50 < _em < 60, f"and a point in the middle of a ~111 m square is about 55 m from the nearest edge ({_em:.0f} m)")
 
 _sub.PATH = _sub_path0
 _sub.reload()
@@ -9843,11 +9880,20 @@ if os.path.exists(_sub.PATH):
     _subm = _subd["meta"]
     check(len(_subd["areas"]) == 5 and {a["key"] for a in _subd["areas"]} == {"hgsd-1", "hgsd-2", "hgsd-3", "fbsd-a", "fbsd-b"},
           f"the committed store holds the five published regulatory areas: {sorted(a['key'] for a in _subd['areas'])}")
-    check(_subm["overlap_check"]["max_areas_at_a_point"] == 1
-          and all(v["max_rings_at_a_point"] == 1 for k, v in _subm["ring_check"].items() if k != "reading"),
-          "the committed store's own checks say the areas do not overlap and every area's parts are separable")
-    check(_subm["sign_check"]["opposite_sign"] > _subm["sign_check"]["same_sign"] * 5,
-          f"the committed store's sign reading is decisive, not marginal: {_subm['sign_check']}")
+    check(not any(v["ring_pairs_whose_edges_cross"] for k, v in _subm["ring_check"].items() if k != "reading")
+          and "every nested ring winds against its parent" in _subm["ring_check"]["reading"],
+          "the committed store proves by geometry that no rings cross and every nested ring is a hole")
+    check(any(v.get("holes") for k, v in _subm["ring_check"].items() if k != "reading"),
+          "and it records the hole a sampled grid never found")
+    _subov2 = _subm["overlap_check"]
+    check(_subov2["deepest_overlap_metres"] <= _subov2["shared_boundary_tolerance_m"]
+          and "SHARED BOUNDARY, not an overlapping region" in _subov2["reading"],
+          f"the areas' apparent overlaps are measured as shared boundaries, deepest "
+          f"{_subov2['deepest_overlap_metres']} m")
+    check(_subm["sign_check"]["documented_by_the_agency"] is False
+          and _subm["class_check"]["documented_by_the_agency"] is False
+          and len(_subm["documentation_gaps"]) >= 3,
+          "and the store names what the agency does not document rather than papering over it")
     _subst = _subd["stations"]
     check(all(s.get("lat") is not None and s.get("lon") is not None and s.get("rate_cm_yr") is not None for s in _subst),
           "every kept monument has a coordinate and a rate — rows missing either were dropped, not defaulted")

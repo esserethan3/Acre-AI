@@ -50,7 +50,21 @@ MAX_MB = 60.0
 
 # What each question looks like in rules prose. These find candidates; they
 # never decide one.
+# A per-acre quantity is the single most consequential thing in these
+# documents, and districts write it four different ways: "0.7
+# acre-feet/acre/year", "1 acre-foot per Contiguous Controlled Acre", "1/2
+# acre-foot per surface acre", "80,000 gallons per acre per year". A pattern
+# that wants the number touching the word "acre" finds a third of them: the
+# first scan here reported 6 documents with a per-acre figure where 20 have
+# one, because a fraction, a spelled-out number, or an adjective between
+# "per" and "acre" all defeated it.
+_NUM = r"(?:\d[\d,]*(?:\.\d+)?(?:\s*/\s*\d+)?|one|two|three|half|one-half|one-quarter|quarter)"
+_UNIT = r"(?:acre[-\s]?(?:feet|foot)|gallons?|af)\b"
+PER_ACRE = re.compile(_NUM + r"\s*" + _UNIT + r"(?:[^.\n]{0,25}?(?:per|/|each)\s+(?:\w+[-\s]+){0,3}acre"
+                      r"|\s*/\s*acre)", re.I)
+
 TOPICS: dict[str, re.Pattern] = {
+    "per_acre_quantity": PER_ACRE,
     "production_limit": re.compile(
         r"(acre[- ]?feet?\s+per\s+(contiguous\s+)?acre|acre[- ]?foot\s*/\s*acre|gallons\s+per\s+"
         r"(surface\s+|contiguous\s+)?acre|allowable\s+production|maximum\s+(annual\s+)?production|"
@@ -190,7 +204,8 @@ def passages(text: str, per_topic: int = 4, width: int = 320) -> dict:
     return out
 
 
-def build(limit: int | None = None, pause: float = PAUSE_S, out_path: str = OUT) -> dict:
+def build(limit: int | None = None, pause: float = PAUSE_S, out_path: str = OUT,
+          rescan: bool = False) -> dict:
     with open(DOCS, encoding="utf-8") as fh:
         docs = json.load(fh)["districts"]
     held = {}
@@ -201,10 +216,10 @@ def build(limit: int | None = None, pause: float = PAUSE_S, out_path: str = OUT)
     todo = []
     for name, rec in sorted(docs.items()):
         best = next((d for d in (rec.get("documents") or []) if d["names_itself_rules"]), None)
-        if best and name not in held:
+        if best and (rescan or name not in held):
             todo.append((name, rec, best))
-    print(f"{len(todo)} districts with a rules-named document still to read "
-          f"({len(held)} already read)", flush=True)
+    print(f"{len(todo)} districts with a rules-named document to "
+          f"{'re-scan' if rescan else 'read'} ({len(held)} already read)", flush=True)
 
     n = 0
     for name, rec, doc in todo:
@@ -243,6 +258,12 @@ def _write(held: dict, out_path: str) -> dict:
         "index": "data/water/district_rule_docs.json",
         "documents_read": len(read), "districts": len(held),
         "with_a_production_passage": len(withcap),
+        "with_a_per_acre_quantity": len([k for k in read
+                                         if "per_acre_quantity" in (held[k].get("passages") or {})]),
+        "a_per_acre_quantity_is_not_a_cap": (
+            "the count above is of documents that state some quantity per acre anywhere in the text. Several of "
+            "those are not production caps: an application threshold, a historic-use allocation, an irrigation "
+            "entitlement attached to existing rights. Which one a district's figure is has to be read."),
         "unreadable": {k: (v.get("reason") or v.get("download")) for k, v in held.items()
                        if not v.get("readable")},
         "method": ("one download at a time with a pause, into data/water/raw/district_rules/ which is not in "
@@ -268,11 +289,13 @@ def main(argv=None) -> int:
     ap.add_argument("--build", action="store_true")
     ap.add_argument("--limit", type=int)
     ap.add_argument("--pause", type=float, default=PAUSE_S)
+    ap.add_argument("--rescan", action="store_true",
+                    help="re-read the documents already on disk and redo their passages; downloads nothing new")
     a = ap.parse_args(argv)
     if not a.build:
         ap.print_help()
         return 0
-    build(a.limit, a.pause)
+    build(a.limit, a.pause, rescan=a.rescan)
     return 0
 
 

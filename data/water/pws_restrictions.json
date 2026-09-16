@@ -1,0 +1,1686 @@
+{
+"meta": {
+"version": "pws-restrictions-1",
+"retrieved": "2026-09-16",
+"source_url": "https://www.tceq.texas.gov/drinkingwater/trot/droughtw.html",
+"stage_dictionary_url": "https://www.tceq.texas.gov/drinkingwater/trot/droughtdic.html",
+"columns_as_printed": [
+"PWS ID",
+"PWS Name",
+"County",
+"Date Notified",
+"TCEQ Stage",
+"Priority",
+"Population"
+],
+"systems": 165,
+"since": "self-reported since 2025-01-01 (the page's own statement)",
+"stages": [
+"M1",
+"M2",
+"M3",
+"V"
+],
+"priorities": [
+"Greater than 180-day supply",
+"Less than 180-day supply",
+"Less than 45-day supply",
+"Less than 90-day supply",
+"Less than a 90-day supply",
+"Outage"
+],
+"note": "a system's own report that it is limiting water use, with TCEQ's stage code and supply outlook as printed; not a capacity finding and not a statement about any parcel; absence from the list is not a finding of no restriction"
+},
+"systems": [
+{
+"sdwis_id": "TX0040002",
+"name": "City of Rockport",
+"county": "Aransas",
+"notified": "2024-12-30",
+"notified_as_printed": "12/30/2024",
+"stage": "M3",
+"priority": "Greater than 180-day supply",
+"population": 11186
+},
+{
+"sdwis_id": "TX2050011",
+"name": "San Patricio MWD",
+"county": "San Patricio",
+"notified": "2025-01-02",
+"notified_as_printed": "1/2/2025",
+"stage": "M3",
+"priority": "Greater than 180-day supply",
+"population": 88300
+},
+{
+"sdwis_id": "TX1080033",
+"name": "Sharyland WSC",
+"county": "Hidalgo",
+"notified": "2025-01-08",
+"notified_as_printed": "1/8/2025",
+"stage": "M1",
+"priority": "Greater than 180-day supply",
+"population": 61500
+},
+{
+"sdwis_id": "TX2050015",
+"name": "City of Aransas Pass",
+"county": "San Patricio",
+"notified": "2025-01-13",
+"notified_as_printed": "1/13/2025",
+"stage": "M3",
+"priority": "Greater than 180-day supply",
+"population": 8088
+},
+{
+"sdwis_id": "TX1050075",
+"name": "Radiance WSC",
+"county": "Hays",
+"notified": "2025-01-31",
+"notified_as_printed": "1/31/2025",
+"stage": "M3",
+"priority": "Outage",
+"population": 120
+},
+{
+"sdwis_id": "TX1300060",
+"name": "Miralomas MUD",
+"county": "Kendall",
+"notified": "2025-01-31",
+"notified_as_printed": "1/31/2025",
+"stage": "M1",
+"priority": "Greater than 180-day supply",
+"population": 90
+},
+{
+"sdwis_id": "TX0160002",
+"name": "City of Blanco",
+"county": "Blanco",
+"notified": "2025-02-03",
+"notified_as_printed": "2/3/2025",
+"stage": "M3",
+"priority": "Greater than 180-day supply",
+"population": 3192
+},
+{
+"sdwis_id": "TX0150018",
+"name": "San Antonio Water System",
+"county": "Bexar",
+"notified": "2025-02-14",
+"notified_as_printed": "2/14/2025",
+"stage": "M1",
+"priority": "Greater than 180-day supply",
+"population": 2004163
+},
+{
+"sdwis_id": "TX1300082",
+"name": "Kendall County WCID 3A",
+"county": "Kendall",
+"notified": "2025-02-17",
+"notified_as_printed": "2/17/2025",
+"stage": "M1",
+"priority": "Greater than 180-day supply",
+"population": 45
+},
+{
+"sdwis_id": "TX1280002",
+"name": "City of Kenedy",
+"county": "Karnes",
+"notified": "2025-02-21",
+"notified_as_printed": "2/21/2025",
+"stage": "M1",
+"priority": "Greater than 180-day supply",
+"population": 6454
+},
+{
+"sdwis_id": "TX2270316",
+"name": "Senna Hills",
+"county": "Travis",
+"notified": "2025-02-26",
+"notified_as_printed": "2/26/2025",
+"stage": "V",
+"priority": "Greater than 180-day supply",
+"population": 1215
+},
+{
+"sdwis_id": "TX0270124",
+"name": "Whitewater Springs Water Supply Corporation",
+"county": "Burnet",
+"notified": "2025-02-27",
+"notified_as_printed": "2/27/2025",
+"stage": "M3",
+"priority": "Greater than 180-day supply",
+"population": 450
+},
+{
+"sdwis_id": "TX2460013",
+"name": "City of Liberty Hill",
+"county": "Williamson",
+"notified": "2025-03-06",
+"notified_as_printed": "3/6/2025",
+"stage": "M1",
+"priority": "Less than 180-day supply",
+"population": 8777
+},
+{
+"sdwis_id": "TX2270038",
+"name": "Travis County WCID Point Venture",
+"county": "Travis",
+"notified": "2025-03-10",
+"notified_as_printed": "3/10/2025",
+"stage": "M1",
+"priority": "Greater than 180-day supply",
+"population": 2835
+},
+{
+"sdwis_id": "TX2060002",
+"name": "City of Richland Springs",
+"county": "San Saba",
+"notified": "2025-03-14",
+"notified_as_printed": "3/14/2025",
+"stage": "V",
+"priority": "Greater than 180-day supply",
+"population": 325
+},
+{
+"sdwis_id": "TX1050019",
+"name": "Goforth Special Utility District",
+"county": "Hays, Travis, Caldwell",
+"notified": "2025-03-18",
+"notified_as_printed": "3/18/2025",
+"stage": "M1",
+"priority": "Greater than 180-day supply",
+"population": 34893
+},
+{
+"sdwis_id": "TX2280001",
+"name": "City of Groveton",
+"county": "Trinity",
+"notified": "2025-03-23",
+"notified_as_printed": "3/23/2025",
+"stage": "M3",
+"priority": "Outage",
+"population": 918
+},
+{
+"sdwis_id": "TX0130001",
+"name": "City of Beeville Water System",
+"county": "Bee",
+"notified": "2025-03-24",
+"notified_as_printed": "3/24/2025",
+"stage": "M3",
+"priority": "Less than 180-day supply",
+"population": 13664
+},
+{
+"sdwis_id": "TX0380014",
+"name": "Childress Northeast",
+"county": "Childress",
+"notified": "2025-03-27",
+"notified_as_printed": "3/27/2025",
+"stage": "M3",
+"priority": "Greater than 180-day supply",
+"population": 316
+},
+{
+"sdwis_id": "TX0830012",
+"name": "City of Seminole",
+"county": "Gaines",
+"notified": "2025-03-31",
+"notified_as_printed": "3/31/2025",
+"stage": "V",
+"priority": "Greater than 180-day supply",
+"population": 8917
+},
+{
+"sdwis_id": "TX1780006",
+"name": "Nueces County WCID 4",
+"county": "Nueces",
+"notified": "2025-04-11",
+"notified_as_printed": "4/11/2025",
+"stage": "M3",
+"priority": "Greater than 180-day supply",
+"population": 14880
+},
+{
+"sdwis_id": "TX0270017",
+"name": "Skyline Terrace Subdivision",
+"county": "Burnet",
+"notified": "2025-04-14",
+"notified_as_printed": "4/14/2025",
+"stage": "M2",
+"priority": "Greater than 180-day supply",
+"population": 153
+},
+{
+"sdwis_id": "TX0270113",
+"name": "High Sierra Water System",
+"county": "Burnet",
+"notified": "2025-04-14",
+"notified_as_printed": "4/14/2025",
+"stage": "M3",
+"priority": "Greater than 180-day supply",
+"population": 108
+},
+{
+"sdwis_id": "TX0270114",
+"name": "Bertram Woods Subdivision",
+"county": "Burnet",
+"notified": "2025-04-14",
+"notified_as_printed": "4/14/2025",
+"stage": "M3",
+"priority": "Greater than 180-day supply",
+"population": 54
+},
+{
+"sdwis_id": "TX0270118",
+"name": "Spicewood Estates",
+"county": "Burnet",
+"notified": "2025-04-25",
+"notified_as_printed": "4/25/2025",
+"stage": "M1",
+"priority": "Greater than 180-day supply",
+"population": 372
+},
+{
+"sdwis_id": "TX0580001",
+"name": "City of Lamesa",
+"county": "Dawson",
+"notified": "2025-04-25",
+"notified_as_printed": "4/25/2025",
+"stage": "M1",
+"priority": "Less than 45-day supply",
+"population": 9442
+},
+{
+"sdwis_id": "TX1050157",
+"name": "Mid-Tex Utilities",
+"county": "Travis",
+"notified": "2025-04-30",
+"notified_as_printed": "4/30/2025",
+"stage": "M3",
+"priority": "Greater than 180-day supply",
+"population": 1569
+},
+{
+"sdwis_id": "TX1820061",
+"name": "The Cliffs",
+"county": "Palo Pinto",
+"notified": "2025-04-30",
+"notified_as_printed": "4/30/2025",
+"stage": "M2",
+"priority": "Greater than 180-day supply",
+"population": 922
+},
+{
+"sdwis_id": "TX2270102",
+"name": "Inverness Point Water System",
+"county": "Travis",
+"notified": "2025-04-30",
+"notified_as_printed": "4/30/2025",
+"stage": "M3",
+"priority": "Greater than 180-day supply",
+"population": 435
+},
+{
+"sdwis_id": "TX2050003",
+"name": "City of Mathis",
+"county": "San Patricio",
+"notified": "2025-05-09",
+"notified_as_printed": "5/9/2025",
+"stage": "M3",
+"priority": "Less than 180-day supply",
+"population": 5001
+},
+{
+"sdwis_id": "TX0100076",
+"name": "Bear Springs Trails Subdivision",
+"county": "Bandera",
+"notified": "2025-05-20",
+"notified_as_printed": "5/20/2025",
+"stage": "M3",
+"priority": "Greater than 180-day supply",
+"population": 120
+},
+{
+"sdwis_id": "TX0460095",
+"name": "TBM Resident WSC",
+"county": "Comal",
+"notified": "2025-05-29",
+"notified_as_printed": "5/29/2025",
+"stage": "M1",
+"priority": "Greater than 180-day supply",
+"population": 324
+},
+{
+"sdwis_id": "TX2460001",
+"name": "City of Georgetown",
+"county": "Williamson",
+"notified": "2025-06-04",
+"notified_as_printed": "6/4/2025",
+"stage": "M1",
+"priority": "Greater than 180-day supply",
+"population": 133743
+},
+{
+"sdwis_id": "TX1700001",
+"name": "City of Conroe",
+"county": "Montgomery",
+"notified": "2025-06-09",
+"notified_as_printed": "6/9/2025",
+"stage": "V",
+"priority": "Greater than 180-day supply",
+"population": 89956
+},
+{
+"sdwis_id": "TX0430003",
+"name": "City of Celina",
+"county": "Collin/Denton",
+"notified": "2025-06-10",
+"notified_as_printed": "6/10/2025",
+"stage": "M1",
+"priority": "Greater than 180-day supply",
+"population": 25241
+},
+{
+"sdwis_id": "TX0610261",
+"name": "Elm Ridge WCID",
+"county": "Denton",
+"notified": "2025-06-19",
+"notified_as_printed": "6/19/2025",
+"stage": "M1",
+"priority": "Greater than 180-day supply",
+"population": 5061
+},
+{
+"sdwis_id": "TX1700763",
+"name": "Sonoma Ridge-McCall Sound",
+"county": "Montgomery",
+"notified": "2025-06-26",
+"notified_as_printed": "6/26/2025",
+"stage": "M2",
+"priority": "Greater than 180-day supply",
+"population": 294
+},
+{
+"sdwis_id": "TX2490098",
+"name": "Rolling V Ranch WCID 3 of Wise County",
+"county": "Wise",
+"notified": "2025-06-30",
+"notified_as_printed": "6/30/2025",
+"stage": "M3",
+"priority": "Greater than 180-day supply",
+"population": 576
+},
+{
+"sdwis_id": "TX2490007",
+"name": "City of Rhome",
+"county": "Wise",
+"notified": "2025-07-03",
+"notified_as_printed": "7/3/2025",
+"stage": "M1",
+"priority": "Greater than 180-day supply",
+"population": 1690
+},
+{
+"sdwis_id": "TX2490095",
+"name": "Rolling V Ranch WCID 3 of Wise County",
+"county": "Wise",
+"notified": "2025-07-03",
+"notified_as_printed": "7/3/2025",
+"stage": "M1",
+"priority": "Greater than 180-day supply",
+"population": 114
+},
+{
+"sdwis_id": "TX1700131",
+"name": "Allenwood",
+"county": "Montgomery Co",
+"notified": "2025-07-22",
+"notified_as_printed": "7/22/2025",
+"stage": "M2",
+"priority": "Outage",
+"population": 360
+},
+{
+"sdwis_id": "TX1840008",
+"name": "Walnut Creek SUD",
+"county": "Parker",
+"notified": "2025-07-25",
+"notified_as_printed": "7/25/2025",
+"stage": "M3",
+"priority": "Greater than 180-day supply",
+"population": 30364
+},
+{
+"sdwis_id": "TX2490108",
+"name": "Rolling V Ranch WCID 2",
+"county": "Wise",
+"notified": "2025-07-25",
+"notified_as_printed": "7/25/2025",
+"stage": "M2",
+"priority": "Greater than 180-day supply",
+"population": 24
+},
+{
+"sdwis_id": "TX2490109",
+"name": "Rolling V Ranch WCID 1 of Wise County",
+"county": "Wise",
+"notified": "2025-07-25",
+"notified_as_printed": "7/25/2025",
+"stage": "M2",
+"priority": "Greater than 180-day supply",
+"population": 24
+},
+{
+"sdwis_id": "TX1330001",
+"name": "City of Kerrville",
+"county": "Kerr",
+"notified": "2025-07-29",
+"notified_as_printed": "7/29/2025",
+"stage": "M2",
+"priority": "Greater than 180-day supply",
+"population": 23766
+},
+{
+"sdwis_id": "TX0500001",
+"name": "City of Copperas Cove",
+"county": "Coryell",
+"notified": "2025-08-07",
+"notified_as_printed": "8/7/2025",
+"stage": "M3",
+"priority": "Less than 45-day supply",
+"population": 39025
+},
+{
+"sdwis_id": "TX0460208",
+"name": "GBRA-Lomas/Comal Trace",
+"county": "Comal",
+"notified": "2025-08-08",
+"notified_as_printed": "8/8/2025",
+"stage": "M1",
+"priority": "Greater than 180-day supply",
+"population": 780
+},
+{
+"sdwis_id": "TX0460239",
+"name": "GBRA-Western Canyon",
+"county": "Comal",
+"notified": "2025-08-08",
+"notified_as_printed": "8/8/2025",
+"stage": "M1",
+"priority": "Greater than 180-day supply",
+"population": 25
+},
+{
+"sdwis_id": "TX0460265",
+"name": "GBRA-Johnson Ranch",
+"county": "Comal",
+"notified": "2025-08-08",
+"notified_as_printed": "8/8/2025",
+"stage": "M1",
+"priority": "Greater than 180-day supply",
+"population": 2322
+},
+{
+"sdwis_id": "TX1300048",
+"name": "GBRA-Cordillera Ranch",
+"county": "Kendall",
+"notified": "2025-08-08",
+"notified_as_printed": "8/8/2025",
+"stage": "M1",
+"priority": "Greater than 180-day supply",
+"population": 1446
+},
+{
+"sdwis_id": "TX0410002",
+"name": "City of Robert Lee",
+"county": "Coke",
+"notified": "2025-08-11",
+"notified_as_printed": "8/11/2025",
+"stage": "M3",
+"priority": "Greater than 180-day supply",
+"population": 1548
+},
+{
+"sdwis_id": "TX2460007",
+"name": "City of Hutto",
+"county": "Williamson",
+"notified": "2025-08-11",
+"notified_as_printed": "8/11/2025",
+"stage": "M1",
+"priority": "Greater than 180-day supply",
+"population": 16638
+},
+{
+"sdwis_id": "TX0160030",
+"name": "Rockin J Ranch /Rancho De Lago Inc.",
+"county": "Blanco",
+"notified": "2025-09-02",
+"notified_as_printed": "9/2/2025",
+"stage": "M1",
+"priority": "Greater than 180-day supply",
+"population": 1836
+},
+{
+"sdwis_id": "TX2320013",
+"name": "Fort Inge Mobile Home Park",
+"county": "Uvalde",
+"notified": "2025-09-03",
+"notified_as_printed": "9/3/2025",
+"stage": "M3",
+"priority": "Greater than 180-day supply",
+"population": 42
+},
+{
+"sdwis_id": "TX1460004",
+"name": "City of Daisetta",
+"county": "Liberty",
+"notified": "2025-09-09",
+"notified_as_printed": "9/9/2025",
+"stage": "M1",
+"priority": "Greater than 180-day supply",
+"population": 1141
+},
+{
+"sdwis_id": "TX0410001",
+"name": "City of Bronte",
+"county": "Coke",
+"notified": "2025-09-19",
+"notified_as_printed": "9/19/2025",
+"stage": "M2",
+"priority": "Greater than 180-day supply",
+"population": 2588
+},
+{
+"sdwis_id": "TX1460012",
+"name": "Liberty County FWSD 1 Hull",
+"county": "Liberty",
+"notified": "2025-09-19",
+"notified_as_printed": "9/19/2025",
+"stage": "M3",
+"priority": "Less than a 90-day supply",
+"population": 642
+},
+{
+"sdwis_id": "TX2370004",
+"name": "Brookshire MWD",
+"county": "Waller",
+"notified": "2025-09-29",
+"notified_as_printed": "9/29/2025",
+"stage": "M2",
+"priority": "Greater than 180-day supply",
+"population": 5364
+},
+{
+"sdwis_id": "TX0610036",
+"name": "Mustang Special Utility District",
+"county": "Denton, Collin and Grayson",
+"notified": "2025-10-01",
+"notified_as_printed": "10/1/2025",
+"stage": "M1",
+"priority": "Greater than 180-day supply",
+"population": 82605
+},
+{
+"sdwis_id": "TX0910012",
+"name": "City of Gunter",
+"county": "Grayson",
+"notified": "2025-10-01",
+"notified_as_printed": "10/1/2025",
+"stage": "M1",
+"priority": "Greater than 180-day supply",
+"population": 2772
+},
+{
+"sdwis_id": "TX0910055",
+"name": "Marilee Elmont",
+"county": "Grayson",
+"notified": "2025-10-01",
+"notified_as_printed": "10/1/2025",
+"stage": "M1",
+"priority": "Greater than 180-day supply",
+"population": 2448
+},
+{
+"sdwis_id": "TX2270241",
+"name": "Travis County MUD #2",
+"county": "Travis County",
+"notified": "2025-10-02",
+"notified_as_printed": "10/2/2025",
+"stage": "M1",
+"priority": "Greater than 180-day supply",
+"population": 3294
+},
+{
+"sdwis_id": "TX2270377",
+"name": "Cottonwood Creek MUD #1",
+"county": "Travis County",
+"notified": "2025-10-02",
+"notified_as_printed": "10/2/2025",
+"stage": "M1",
+"priority": "Greater than 180-day supply",
+"population": 3459
+},
+{
+"sdwis_id": "TX2270380",
+"name": "Wilbarger Creek MUD #1",
+"county": "Travis County",
+"notified": "2025-10-02",
+"notified_as_printed": "10/2/2025",
+"stage": "M1",
+"priority": "Greater than 180-day supply",
+"population": 3459
+},
+{
+"sdwis_id": "TX2050002",
+"name": "City of Ingleside",
+"county": "San Patricio",
+"notified": "2025-10-07",
+"notified_as_printed": "10/7/2025",
+"stage": "M2",
+"priority": "Greater than 180-day supply",
+"population": 10106
+},
+{
+"sdwis_id": "TX2040024",
+"name": "PB&SC Water Supply",
+"county": "San Jacinto",
+"notified": "2025-10-10",
+"notified_as_printed": "10/10/2025",
+"stage": "V",
+"priority": "Greater than 180-day supply",
+"population": 2163
+},
+{
+"sdwis_id": "TX2320070",
+"name": "Tellus Equipment Solutions",
+"county": "Uvalde",
+"notified": "2025-10-10",
+"notified_as_printed": "10/10/2025",
+"stage": "M3",
+"priority": "Less than 45-day supply",
+"population": 25
+},
+{
+"sdwis_id": "TX1050154",
+"name": "South Buda WCID 1",
+"county": "Hays",
+"notified": "2025-10-13",
+"notified_as_printed": "10/13/2025",
+"stage": "M3",
+"priority": "Greater than 180-day supply",
+"population": 813
+},
+{
+"sdwis_id": "TX0790451",
+"name": "Fort Bend County MUD 141",
+"county": "Fort Bend",
+"notified": "2025-10-23",
+"notified_as_printed": "10/23/2025",
+"stage": "V",
+"priority": "Greater than 180-day supply",
+"population": 2790
+},
+{
+"sdwis_id": "TX2490007",
+"name": "City of Rhome",
+"county": "Wise",
+"notified": "2025-11-04",
+"notified_as_printed": "11/4/2025",
+"stage": "M1",
+"priority": "Greater than 180-day supply",
+"population": 1690
+},
+{
+"sdwis_id": "TX1050019",
+"name": "Goforth Special Utility District",
+"county": "Hays",
+"notified": "2025-11-13",
+"notified_as_printed": "11/13/2025",
+"stage": "V",
+"priority": "Greater than 180-day supply",
+"population": 34893
+},
+{
+"sdwis_id": "TX1700133",
+"name": "Spring Creek Utility District",
+"county": "Montgomery",
+"notified": "2025-12-04",
+"notified_as_printed": "12/4/2025",
+"stage": "M2",
+"priority": "Greater than 180-day supply",
+"population": 11733
+},
+{
+"sdwis_id": "TX1700717",
+"name": "Montgomery County MUD 89",
+"county": "Montgomery",
+"notified": "2025-12-04",
+"notified_as_printed": "12/4/2025",
+"stage": "M2",
+"priority": "Greater than 180-day supply",
+"population": 4899
+},
+{
+"sdwis_id": "TX1700776",
+"name": "Montgomery County MUD 88",
+"county": "Montgomery",
+"notified": "2025-12-04",
+"notified_as_printed": "12/4/2025",
+"stage": "M2",
+"priority": "Greater than 180-day supply",
+"population": 3276
+},
+{
+"sdwis_id": "TX1700717",
+"name": "Montgomery County MUD 89",
+"county": "Montgomery",
+"notified": "2025-12-05",
+"notified_as_printed": "12/5/2025",
+"stage": "M1",
+"priority": "Greater than 180-day supply",
+"population": 4761
+},
+{
+"sdwis_id": "TX1700776",
+"name": "Montgomery County MUD 88",
+"county": "Montgomery",
+"notified": "2025-12-05",
+"notified_as_printed": "12/5/2025",
+"stage": "M2",
+"priority": "Greater than 180-day supply",
+"population": 3183
+},
+{
+"sdwis_id": "TX0720012",
+"name": "Morgan Mill Water Supply Corporation",
+"county": "Erath",
+"notified": "2026-01-06",
+"notified_as_printed": "1/6/2026",
+"stage": "M3",
+"priority": "Greater than 180-day supply",
+"population": 522
+},
+{
+"sdwis_id": "TX1410001",
+"name": "City of Lampasas",
+"county": "Lampasas",
+"notified": "2026-01-12",
+"notified_as_printed": "1/12/2026",
+"stage": "M3",
+"priority": "Greater than 180-day supply",
+"population": 7291
+},
+{
+"sdwis_id": "TX0700081",
+"name": "Ellis County FWSD 1",
+"county": "Ellis",
+"notified": "2026-01-22",
+"notified_as_printed": "1/22/2026",
+"stage": "M3",
+"priority": "Greater than 180-day supply",
+"population": 1812
+},
+{
+"sdwis_id": "TX2370004",
+"name": "Brookshire MWD",
+"county": "Waller",
+"notified": "2026-02-09",
+"notified_as_printed": "2/9/2026",
+"stage": "M3",
+"priority": "Greater than 180-day supply",
+"population": 5364
+},
+{
+"sdwis_id": "TX2270352",
+"name": "Cypress Ranch WCID 1",
+"county": "Travis",
+"notified": "2026-02-26",
+"notified_as_printed": "2/26/2026",
+"stage": "M2",
+"priority": "Greater than 180-day supply",
+"population": 1785
+},
+{
+"sdwis_id": "TX2270014",
+"name": "City of Pflugerville",
+"county": "Travis",
+"notified": "2026-03-04",
+"notified_as_printed": "3/4/2026",
+"stage": "M3",
+"priority": "Less than 90-day supply",
+"population": 63464
+},
+{
+"sdwis_id": "TX1050137",
+"name": "Hays County WCID 1",
+"county": "Hays County",
+"notified": "2026-03-27",
+"notified_as_printed": "3/27/2026",
+"stage": "M2",
+"priority": "Greater than 180-day supply",
+"population": 2850
+},
+{
+"sdwis_id": "TX1050148",
+"name": "Hays County WCID 2",
+"county": "Hays County",
+"notified": "2026-03-27",
+"notified_as_printed": "3/27/2026",
+"stage": "M2",
+"priority": "Greater than 180-day supply",
+"population": 3381
+},
+{
+"sdwis_id": "TX1050175",
+"name": "Reunion Ranch WCID",
+"county": "Hays County",
+"notified": "2026-03-27",
+"notified_as_printed": "3/27/2026",
+"stage": "M2",
+"priority": "Greater than 180-day supply",
+"population": 1326
+},
+{
+"sdwis_id": "TX1550010",
+"name": "City of Robinson",
+"county": "McLennan",
+"notified": "2026-03-27",
+"notified_as_printed": "3/27/2026",
+"stage": "V",
+"priority": "Less than 180-day supply",
+"population": 11900
+},
+{
+"sdwis_id": "TX0140002",
+"name": "City of Belton",
+"county": "Bell",
+"notified": "2026-03-31",
+"notified_as_printed": "3/31/2026",
+"stage": "V",
+"priority": "Greater than 180-day supply",
+"population": 23054
+},
+{
+"sdwis_id": "TX1550036",
+"name": "City of Lorena",
+"county": "McLennan",
+"notified": "2026-03-31",
+"notified_as_printed": "3/31/2026",
+"stage": "V",
+"priority": "Greater than 180-day supply",
+"population": 1776
+},
+{
+"sdwis_id": "TX0610005",
+"name": "City of Pilot Point",
+"county": "Denton",
+"notified": "2026-04-01",
+"notified_as_printed": "4/1/2026",
+"stage": "V",
+"priority": "Greater than 180-day supply",
+"population": 7836
+},
+{
+"sdwis_id": "TX0830012",
+"name": "City of Seminole",
+"county": "Gaines",
+"notified": "2026-04-01",
+"notified_as_printed": "4/1/2026",
+"stage": "V",
+"priority": "Greater than 180-day supply",
+"population": 7386
+},
+{
+"sdwis_id": "TX1490002",
+"name": "City of Three Rivers",
+"county": "Live Oak",
+"notified": "2026-04-01",
+"notified_as_printed": "4/1/2026",
+"stage": "M3",
+"priority": "Less than 180-day supply",
+"population": 1297
+},
+{
+"sdwis_id": "TX2460011",
+"name": "Jarrell Schwertner WSC",
+"county": "Williamson",
+"notified": "2026-04-10",
+"notified_as_printed": "4/10/2026",
+"stage": "V",
+"priority": "Greater than 180-day supply",
+"population": 9681
+},
+{
+"sdwis_id": "TX0220001",
+"name": "City of Alpine",
+"county": "Brewster",
+"notified": "2026-04-28",
+"notified_as_printed": "4/28/2026",
+"stage": "M3",
+"priority": "Less than 45-day supply",
+"population": 6000
+},
+{
+"sdwis_id": "TX0710019",
+"name": "El Paso County Tornillo Water Improvement District",
+"county": "El Paso",
+"notified": "2026-05-01",
+"notified_as_printed": "5/1/2026",
+"stage": "M1",
+"priority": "Greater than 180-day supply",
+"population": 3600
+},
+{
+"sdwis_id": "TX0790451",
+"name": "Fort Bend County MUD 141",
+"county": "Fort Bend",
+"notified": "2026-05-11",
+"notified_as_printed": "5/11/2026",
+"stage": "M2",
+"priority": "Greater than 180-day supply",
+"population": 2790
+},
+{
+"sdwis_id": "TX0790451",
+"name": "Fort Bend County MUD 141",
+"county": "Fort Bend",
+"notified": "2026-05-11",
+"notified_as_printed": "5/11/2026",
+"stage": "M2",
+"priority": "Greater than 180-day supply",
+"population": 2790
+},
+{
+"sdwis_id": "TX0040002",
+"name": "City of Rockport",
+"county": "Aransas",
+"notified": "2026-05-13",
+"notified_as_printed": "5/13/2026",
+"stage": "M3",
+"priority": "Greater than 180-day supply",
+"population": 11186
+},
+{
+"sdwis_id": "TX0790422",
+"name": "Cinco MUD 14",
+"county": "Fort Bend",
+"notified": "2026-06-01",
+"notified_as_printed": "6/1/2026",
+"stage": "M1",
+"priority": "Greater than 180-day supply",
+"population": 6192
+},
+{
+"sdwis_id": "TX0150047",
+"name": "City of Converse",
+"county": "Bexar",
+"notified": "2026-06-17",
+"notified_as_printed": "6/17/2026",
+"stage": "M1",
+"priority": "Greater than 180-day supply",
+"population": 29709
+},
+{
+"sdwis_id": "TX1840221",
+"name": "Eagle Ridge MUD",
+"county": "Parker",
+"notified": "2026-06-17",
+"notified_as_printed": "6/17/2026",
+"stage": "V",
+"priority": "Greater than 180-day supply",
+"population": 57
+},
+{
+"sdwis_id": "TX0270026",
+"name": "City of Marble Falls",
+"county": "Burnet",
+"notified": "2026-06-18",
+"notified_as_printed": "6/18/2026",
+"stage": "M1",
+"priority": "Greater than 180-day supply",
+"population": 8059
+},
+{
+"sdwis_id": "TX0430003",
+"name": "City of Celina",
+"county": "Collin",
+"notified": "2026-07-02",
+"notified_as_printed": "7/2/2026",
+"stage": "M1",
+"priority": "Greater than 180-day supply",
+"population": 52701
+},
+{
+"sdwis_id": "TX1710001",
+"name": "City of Dumas",
+"county": "Moore",
+"notified": "2026-07-08",
+"notified_as_printed": "7/8/2026",
+"stage": "M1",
+"priority": "Less than 45-day supply",
+"population": 14935
+},
+{
+"sdwis_id": "TX1700717",
+"name": "Montgomery County MUD 89",
+"county": "Montgomery",
+"notified": "2026-07-10",
+"notified_as_printed": "7/10/2026",
+"stage": "M1",
+"priority": "Greater than 180-day supply",
+"population": 1587
+},
+{
+"sdwis_id": "TX1700776",
+"name": "Montgomery County MUD 88",
+"county": "Montgomery",
+"notified": "2026-07-10",
+"notified_as_printed": "7/10/2026",
+"stage": "M2",
+"priority": "Greater than 180-day supply",
+"population": 1061
+},
+{
+"sdwis_id": "TX2490007",
+"name": "City of Rhome",
+"county": "Wise",
+"notified": "2026-07-11",
+"notified_as_printed": "7/11/2026",
+"stage": "M3",
+"priority": "Greater than 180-day supply",
+"population": 1680
+},
+{
+"sdwis_id": "TX0780013",
+"name": "Thalia Water Supply Corporation",
+"county": "Foard",
+"notified": "2026-07-14",
+"notified_as_printed": "7/14/2026",
+"stage": "M3",
+"priority": "Greater than 180-day supply",
+"population": 125
+},
+{
+"sdwis_id": "TX1840008",
+"name": "Walnut Creek SUD",
+"county": "Parker",
+"notified": "2026-07-14",
+"notified_as_printed": "7/14/2026",
+"stage": "M1",
+"priority": "Greater than 180-day supply",
+"population": 30364
+},
+{
+"sdwis_id": "TX1050184",
+"name": "Headwaters at Barton Creek",
+"county": "Hays",
+"notified": "2026-07-22",
+"notified_as_printed": "7/22/2026",
+"stage": "M3",
+"priority": "Greater than 180-day supply",
+"population": 2315
+},
+{
+"sdwis_id": "TX2270246",
+"name": "Crystal Mountain",
+"county": "Travis",
+"notified": "2026-07-22",
+"notified_as_printed": "7/22/2026",
+"stage": "M3",
+"priority": "Greater than 180-day supply",
+"population": 156
+},
+{
+"sdwis_id": "TX2270374",
+"name": "Lazy 9 1A",
+"county": "Travis",
+"notified": "2026-07-22",
+"notified_as_printed": "7/22/2026",
+"stage": "M3",
+"priority": "Greater than 180-day supply",
+"population": 25
+},
+{
+"sdwis_id": "TX2270379",
+"name": "Travis CO Mud 11",
+"county": "Travis",
+"notified": "2026-07-22",
+"notified_as_printed": "7/22/2026",
+"stage": "M3",
+"priority": "Greater than 180-day supply",
+"population": 1437
+},
+{
+"sdwis_id": "TX2270388",
+"name": "Travis CO Mud 13",
+"county": "Travis",
+"notified": "2026-07-22",
+"notified_as_printed": "7/22/2026",
+"stage": "M3",
+"priority": "Greater than 180-day supply",
+"population": 1644
+},
+{
+"sdwis_id": "TX2270398",
+"name": "Travis CO Mud 12",
+"county": "Travis",
+"notified": "2026-07-22",
+"notified_as_printed": "7/22/2026",
+"stage": "M3",
+"priority": "Greater than 180-day supply",
+"population": 1644
+},
+{
+"sdwis_id": "TX2270403",
+"name": "Travis CO Mud 18",
+"county": "Travis",
+"notified": "2026-07-22",
+"notified_as_printed": "7/22/2026",
+"stage": "M3",
+"priority": "Greater than 180-day supply",
+"population": 1491
+},
+{
+"sdwis_id": "TX2270417",
+"name": "Lazy 9 1B",
+"county": "Travis",
+"notified": "2026-07-22",
+"notified_as_printed": "7/22/2026",
+"stage": "M3",
+"priority": "Greater than 180-day supply",
+"population": 4669
+},
+{
+"sdwis_id": "TX0460001",
+"name": "New Braunfels Utilities",
+"county": "Comal",
+"notified": "2026-07-28",
+"notified_as_printed": "7/28/2026",
+"stage": "M1",
+"priority": "Greater than 180-day supply",
+"population": 116477
+},
+{
+"sdwis_id": "TX0610036",
+"name": "Mustang Special Utility District",
+"county": "Denton",
+"notified": "2026-07-30",
+"notified_as_printed": "7/30/2026",
+"stage": "M1",
+"priority": "Greater than 180-day supply",
+"population": 110826
+},
+{
+"sdwis_id": "TX0610252",
+"name": "Denton County FWSD 8B",
+"county": "Denton",
+"notified": "2026-07-30",
+"notified_as_printed": "7/30/2026",
+"stage": "M1",
+"priority": "Greater than 180-day supply",
+"population": 3090
+},
+{
+"sdwis_id": "TX0610256",
+"name": "Denton County FWSD 11B",
+"county": "Denton",
+"notified": "2026-07-30",
+"notified_as_printed": "7/30/2026",
+"stage": "M1",
+"priority": "Greater than 180-day supply",
+"population": 0
+},
+{
+"sdwis_id": "TX0610258",
+"name": "Denton County FWSD 8A",
+"county": "Denton",
+"notified": "2026-07-30",
+"notified_as_printed": "7/30/2026",
+"stage": "M1",
+"priority": "Greater than 180-day supply",
+"population": 2955
+},
+{
+"sdwis_id": "TX0610259",
+"name": "Denton County FWSD 11A",
+"county": "Denton",
+"notified": "2026-07-30",
+"notified_as_printed": "7/30/2026",
+"stage": "M1",
+"priority": "Greater than 180-day supply",
+"population": 0
+},
+{
+"sdwis_id": "TX0610272",
+"name": "Denton County FWSD 11C",
+"county": "Denton",
+"notified": "2026-07-30",
+"notified_as_printed": "7/30/2026",
+"stage": "M1",
+"priority": "Greater than 180-day supply",
+"population": 0
+},
+{
+"sdwis_id": "TX0910012",
+"name": "City of Gunter",
+"county": "Grayson",
+"notified": "2026-07-30",
+"notified_as_printed": "7/30/2026",
+"stage": "M1",
+"priority": "Greater than 180-day supply",
+"population": 2883
+},
+{
+"sdwis_id": "TX0910055",
+"name": "Marilee Elmont",
+"county": "Grayson",
+"notified": "2026-07-30",
+"notified_as_printed": "7/30/2026",
+"stage": "M1",
+"priority": "Greater than 180-day supply",
+"population": 3021
+},
+{
+"sdwis_id": "TX0150216",
+"name": "Fair Oaks Ranch Utilities",
+"county": "Bexar",
+"notified": "2026-07-31",
+"notified_as_printed": "7/31/2026",
+"stage": "M1",
+"priority": "Greater than 180-day supply",
+"population": 9768
+},
+{
+"sdwis_id": "TX0150018",
+"name": "San Antonio Water System",
+"county": "Bexar",
+"notified": "2026-08-04",
+"notified_as_printed": "8/4/2026",
+"stage": "M1",
+"priority": "Greater than 180-day supply",
+"population": 2643729
+},
+{
+"sdwis_id": "TX1010026",
+"name": "City of Tomball",
+"county": "Harris",
+"notified": "2026-08-04",
+"notified_as_printed": "8/4/2026",
+"stage": "M1",
+"priority": "Greater than 180-day supply",
+"population": 17532
+},
+{
+"sdwis_id": "TX2040024",
+"name": "PB&SC Water Supply",
+"county": "San Jacinto",
+"notified": "2026-08-04",
+"notified_as_printed": "8/4/2026",
+"stage": "V",
+"priority": "Greater than 180-day supply",
+"population": 2163
+},
+{
+"sdwis_id": "TX2200029",
+"name": "Benbrook Water Authority",
+"county": "Tarrant",
+"notified": "2026-08-04",
+"notified_as_printed": "8/4/2026",
+"stage": "V",
+"priority": "Greater than 180-day supply",
+"population": 25616
+},
+{
+"sdwis_id": "TX0040002",
+"name": "City of Rockport",
+"county": "Aransas",
+"notified": "2026-08-05",
+"notified_as_printed": "8/5/2026",
+"stage": "M1",
+"priority": "Greater than 180-day supply",
+"population": 11186
+},
+{
+"sdwis_id": "TX1010887",
+"name": "Brandywine Pines",
+"county": "Harris",
+"notified": "2026-08-06",
+"notified_as_printed": "8/6/2026",
+"stage": "M1",
+"priority": "Greater than 180-day supply",
+"population": 135
+},
+{
+"sdwis_id": "TX1012795",
+"name": "New Kentucky",
+"county": "Harris",
+"notified": "2026-08-06",
+"notified_as_printed": "8/6/2026",
+"stage": "M1",
+"priority": "Greater than 180-day supply",
+"population": 459
+},
+{
+"sdwis_id": "TX1012877",
+"name": "Rolling Creek UD",
+"county": "Harris",
+"notified": "2026-08-06",
+"notified_as_printed": "8/6/2026",
+"stage": "V",
+"priority": "Greater than 180-day supply",
+"population": 5388
+},
+{
+"sdwis_id": "TX1013734",
+"name": "Oakwood",
+"county": "Harris",
+"notified": "2026-08-06",
+"notified_as_printed": "8/6/2026",
+"stage": "M1",
+"priority": "Greater than 180-day supply",
+"population": 204
+},
+{
+"sdwis_id": "TX1700245",
+"name": "Pleasant Forest",
+"county": "Montgomery",
+"notified": "2026-08-06",
+"notified_as_printed": "8/6/2026",
+"stage": "M1",
+"priority": "Greater than 180-day supply",
+"population": 558
+},
+{
+"sdwis_id": "TX1850002",
+"name": "City of Farwell",
+"county": "Parmer",
+"notified": "2026-08-06",
+"notified_as_printed": "8/6/2026",
+"stage": "M3",
+"priority": "Less than 45-day supply",
+"population": 1360
+},
+{
+"sdwis_id": "TX1070190",
+"name": "West Cedar Creek MUD",
+"county": "Henderson",
+"notified": "2026-08-10",
+"notified_as_printed": "8/10/2026",
+"stage": "M1",
+"priority": "Greater than 180-day supply",
+"population": 24414
+},
+{
+"sdwis_id": "TX1840005",
+"name": "City of Weatherford",
+"county": "Parker",
+"notified": "2026-08-10",
+"notified_as_printed": "8/10/2026",
+"stage": "M1",
+"priority": "Greater than 180-day supply",
+"population": 35903
+},
+{
+"sdwis_id": "TX0500001",
+"name": "City of Copperas Cove",
+"county": "Coryell",
+"notified": "2026-08-17",
+"notified_as_printed": "8/17/2026",
+"stage": "M3",
+"priority": "Less than 45-day supply",
+"population": 675
+},
+{
+"sdwis_id": "TX1010916",
+"name": "HMW-SUD",
+"county": "Harris",
+"notified": "2026-08-17",
+"notified_as_printed": "8/17/2026",
+"stage": "M2",
+"priority": "Greater than 180-day supply",
+"population": 159
+},
+{
+"sdwis_id": "TX1700669",
+"name": "Mostyn Manor",
+"county": "Magnolia",
+"notified": "2026-08-17",
+"notified_as_printed": "8/17/2026",
+"stage": "M1",
+"priority": "Greater than 180-day supply",
+"population": 4761
+},
+{
+"sdwis_id": "TX1700864",
+"name": "Magnolia Reserve",
+"county": "Magnolia",
+"notified": "2026-08-17",
+"notified_as_printed": "8/17/2026",
+"stage": "M1",
+"priority": "Greater than 180-day supply",
+"population": 2058
+},
+{
+"sdwis_id": "TX1700717",
+"name": "Montgomery County MUD 89",
+"county": "Montgomery County",
+"notified": "2026-08-18",
+"notified_as_printed": "8/18/2026",
+"stage": "M1",
+"priority": "Greater than 180-day supply",
+"population": 41669
+},
+{
+"sdwis_id": "TX0610049",
+"name": "Bolivar WSC",
+"county": "Denton",
+"notified": "2026-08-20",
+"notified_as_printed": "8/20/2026",
+"stage": "M1",
+"priority": "Greater than 180-day supply",
+"population": 11901
+},
+{
+"sdwis_id": "TX1840232",
+"name": "Aledo Heights Water",
+"county": "Parker",
+"notified": "2026-08-20",
+"notified_as_printed": "8/20/2026",
+"stage": "M2",
+"priority": "Less than 180-day supply",
+"population": 63
+},
+{
+"sdwis_id": "TX2500008",
+"name": "New Hope SUD",
+"county": "Wood",
+"notified": "2026-08-20",
+"notified_as_printed": "8/20/2026",
+"stage": "V",
+"priority": "Greater than 180-day supply",
+"population": 2772
+},
+{
+"sdwis_id": "TX0210005",
+"name": "Wickson Creek Special Utility District",
+"county": "Brazos",
+"notified": "2026-08-21",
+"notified_as_printed": "8/21/2026",
+"stage": "M1",
+"priority": "Greater than 180-day supply",
+"population": 15000
+},
+{
+"sdwis_id": "TX0500001",
+"name": "City of Copperas Cove",
+"county": "Coryell",
+"notified": "2026-08-21",
+"notified_as_printed": "8/21/2026",
+"stage": "V",
+"priority": "Greater than 180-day supply",
+"population": 41669
+},
+{
+"sdwis_id": "TX0930003",
+"name": "Wickson Creek Special Utility District",
+"county": "Grimes",
+"notified": "2026-08-21",
+"notified_as_printed": "8/21/2026",
+"stage": "M1",
+"priority": "Greater than 180-day supply",
+"population": 4843
+},
+{
+"sdwis_id": "TX1980010",
+"name": "Wickson Creek Special Utility District",
+"county": "Robertson",
+"notified": "2026-08-21",
+"notified_as_printed": "8/21/2026",
+"stage": "M1",
+"priority": "Greater than 180-day supply",
+"population": 499
+},
+{
+"sdwis_id": "TX2370170",
+"name": "Waller County MUD 34A",
+"county": "Waller",
+"notified": "2026-08-24",
+"notified_as_printed": "8/24/2026",
+"stage": "M3",
+"priority": "Greater than 180-day supply",
+"population": 24
+},
+{
+"sdwis_id": "TX1050137",
+"name": "Hays County WCID 1",
+"county": "Hays County",
+"notified": "2026-08-25",
+"notified_as_printed": "8/25/2026",
+"stage": "M3",
+"priority": "Greater than 180-day supply",
+"population": 2850
+},
+{
+"sdwis_id": "TX1050175",
+"name": "Reunion Ranch WCID",
+"county": "Hays County",
+"notified": "2026-08-25",
+"notified_as_printed": "8/25/2026",
+"stage": "M3",
+"priority": "Greater than 180-day supply",
+"population": 1326
+},
+{
+"sdwis_id": "TX1870149",
+"name": "Spring Creek Pure",
+"county": "Polk",
+"notified": "2026-08-25",
+"notified_as_printed": "8/25/2026",
+"stage": "M1",
+"priority": "Less than 45-day supply",
+"population": 498
+},
+{
+"sdwis_id": "TX2270060",
+"name": "Greenshores on Lake Austin",
+"county": "Travis",
+"notified": "2026-08-25",
+"notified_as_printed": "8/25/2026",
+"stage": "M1",
+"priority": "Greater than 180-day supply",
+"population": 696
+},
+{
+"sdwis_id": "TX1050148",
+"name": "Hays County WCID 2",
+"county": "Hays County",
+"notified": "2026-08-26",
+"notified_as_printed": "8/26/2026",
+"stage": "M3",
+"priority": "Greater than 180-day supply",
+"population": 3381
+},
+{
+"sdwis_id": "TX2270235",
+"name": "West Travis County Public Utility Agency",
+"county": "Travis",
+"notified": "2026-08-26",
+"notified_as_printed": "8/26/2026",
+"stage": "M1",
+"priority": "Greater than 180-day supply",
+"population": 35664
+},
+{
+"sdwis_id": "TX1690001",
+"name": "City of Bowie",
+"county": "Montague",
+"notified": "2026-08-27",
+"notified_as_printed": "8/27/2026",
+"stage": "V",
+"priority": "Greater than 180-day supply",
+"population": 5534
+},
+{
+"sdwis_id": "TX1700020",
+"name": "Magnolia",
+"county": "Montgomery",
+"notified": "2026-08-27",
+"notified_as_printed": "8/27/2026",
+"stage": "V",
+"priority": "Greater than 180-day supply",
+"population": 7107
+},
+{
+"sdwis_id": "TX1260016",
+"name": "Bethany Special Utility District",
+"county": "Johnson",
+"notified": "2026-08-28",
+"notified_as_printed": "8/28/2026",
+"stage": "V",
+"priority": "Greater than 180-day supply",
+"population": 4503
+},
+{
+"sdwis_id": "TX1260018",
+"name": "JCSUD",
+"county": "Johnson",
+"notified": "2026-08-28",
+"notified_as_printed": "8/28/2026",
+"stage": "M1",
+"priority": "Greater than 180-day supply",
+"population": 65517
+},
+{
+"sdwis_id": "TX0790133",
+"name": "City of Fulshear",
+"county": "Fort Bend",
+"notified": "2026-08-31",
+"notified_as_printed": "8/31/2026",
+"stage": "V",
+"priority": "Greater than 180-day supply",
+"population": 34000
+},
+{
+"sdwis_id": "TX1840232",
+"name": "Aledo Heights Water",
+"county": "Parker",
+"notified": "2026-08-31",
+"notified_as_printed": "8/31/2026",
+"stage": "M1",
+"priority": "Greater than 180-day supply",
+"population": 63
+},
+{
+"sdwis_id": "TX2370170",
+"name": "WALLER COUNTY MUD 34A",
+"county": "Waller",
+"notified": "2026-08-31",
+"notified_as_printed": "8/31/2026",
+"stage": "M1",
+"priority": "Greater than 180-day supply",
+"population": 24
+}
+]
+}

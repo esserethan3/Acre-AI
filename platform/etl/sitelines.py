@@ -37,9 +37,11 @@ import swqm                                                                # noq
 import dfc                                                                 # noqa: E402
 import gwcontam
 import outfalls
+import npdes                                                               # noqa: E402
 import pwssources
 import evaporation                                                          # noqa: E402
 import pwsarea                                                              # noqa: E402
+import pwsrestrict                                                          # noqa: E402
 import waterplan                                                            # noqa: E402
 import watermaster                                                          # noqa: E402
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "bulk"))
@@ -2054,12 +2056,14 @@ def water_system_line(r: dict) -> str | None:
         facts = pwsarea.describe_system(s)
         when = f", boundary updated {a['updated']}" if a.get("updated") else ""
         flag = "" if a["active"] else " (TWDB flags the boundary inactive)"
-        parts.append(f"{a['pwsid']} {a['name']}{flag}{when}" + (f" — SDWIS: {facts}" if facts else " — no SDWIS inventory record read"))
+        parts.append(f"{a['pwsid']} {a['name']}{flag}{when}" + (f" — SDWIS: {facts}" if facts else " — no SDWIS inventory record read") + pwsrestrict.clause(a["pwsid"]))
     more = f"; {len(areas) - 2} more overlapping area{'s' if len(areas) > 3 else ''} not listed" if len(areas) > 2 else ""
     sv = pwsarea.systems_meta().get("retrieved")
     return (f"water system: the centroid lies inside the mapped service area of {'; and of '.join(parts)}{more} "
             f"(TWDB water service boundaries, provisional, read {vint}{'; SDWIS read ' + sv if sv else ''}) — where the utility reports serving on the date it drew "
-            f"the boundary: not a will-serve commitment, not an available-capacity figure and not a tap; the system's own capacity statement is the record to request{ccn_note}")
+            f"the boundary: not a will-serve commitment, not an available-capacity figure and not a tap; the system's own capacity statement is the record to request{ccn_note}"
+            + ("" if any(pwsrestrict.restriction(a["pwsid"]) for a in areas[:2]) else
+               ("; the system is not on TCEQ's list of systems reporting water-use restrictions — a list systems report themselves onto, so not a finding that none is in force" if pwsrestrict.meta() else "")))
 
 
 def water_plan_line(r: dict) -> str | None:
@@ -2259,8 +2263,9 @@ def outfalls_line(r: dict) -> str | None:
     vint = outfalls.meta().get("retrieved") or "undated"
     cty = r.get("parcel.county")
     where = f" of the centroid{' in ' + str(cty) + ' County' if _named(cty) else ''}"
-    tail = (f"(TCEQ outfalls viewer, read {vint}) — where a permit lets a discharge enter a water body; the layer carries no permitted flow, "
-            "reported discharge or plant capacity (the permit and discharge monitoring reports do), and nearness is not a sewer connection")
+    tail = (f"(TCEQ outfalls viewer, read {vint}) — where a permit lets a discharge enter a water body; the layer itself carries no flow, "
+            "reported discharge or plant capacity (the permit's design flow joins from EPA's ICIS-NPDES where the id matches; discharge monitoring "
+            "reports are not read), and nearness is not a sewer connection")
     if not hit["nearest"]:
         return f"wastewater outfalls: no TCEQ-mapped permitted outfall within {hit['searched_m'] / 1609.344:,.0f} mi{where} {tail}"
     o, m = hit["nearest"]["outfall"], hit["nearest"]["m"]
@@ -2271,7 +2276,7 @@ def outfalls_line(r: dict) -> str | None:
         bits.append(f"status {o['status']}")
     if o.get("segment"):
         bits.append(f"to segment {o['segment']}")
-    return (f"wastewater outfalls: nearest TCEQ-mapped permitted outfall {_dist(m)}{where} is {who}'s ({'; '.join(bits)}); "
+    return (f"wastewater outfalls: nearest TCEQ-mapped permitted outfall {_dist(m)}{where} is {who}'s ({'; '.join(bits)}){npdes.clause(o.get('npdes'))}; "
             f"{hit['within_1mi']} within 1 mi, {hit['within']} under {hit['permits']} permit{'s' if hit['permits'] != 1 else ''} within {hit['searched_m'] / 1609.344:,.0f} mi {tail}")
 
 

@@ -30,7 +30,7 @@ counties the pass has run on; *county table* — one row per county.
 
 | Dataset | Source (copy read) | Resolution | Records | Vintage · retrieved | Status | Reaches a parcel through |
 |---|---|---|---|---|---|---|
-| Groundwater Database (GWDB): wells, water levels, quality, pump tests | TWDB full download (nightly) | statewide store `data/gwdb/*.parquet` + parcel pass `gwdb_bulk` | wells 143,246; levels 2,244,098 (1895–2026); quality 2,908,930 rows, 688 parameters (1896–2026); tests 7,860 | nightly · 2026-09-15 | integrated; parcel pass **partial** (103 of 254 counties stamped by the rollout at the time of writing; the rollout waits on the intake chain) | `groundwater_evidence` line, `parcel.gw_*` fields, index |
+| Groundwater Database (GWDB): wells, water levels, quality, pump tests | TWDB full download (nightly) | statewide store `data/gwdb/*.parquet` + parcel pass `gwdb_bulk` | wells 143,246; levels 2,244,098 (1895–2026); quality 2,908,930 rows, 688 parameters (1896–2026); tests 7,860 | nightly · 2026-09-15 | integrated; parcel pass **partial** (105 of 254 counties stamped by the rollout at the time of writing; the rollout takes counties as the intake chain releases them) | `groundwater_evidence` line, `parcel.gw_*` fields, index |
 | Driller reports (SDR) well points | TDLR via TWDB WellReports service | statewide store `data/wells/wells.json` + parcel pass `twdb_wells_bulk` | 804,780 wells (680,660 dated, 124,120 undated) | 2026-09-09 | integrated; pass on leads and priority counties (partial) | `groundwater` line, well status row |
 | Plugging reports | TWDB PluggingReports service | parcel pass | see `twdb_wells_bulk` | 2026-09 | partial (with the well pass) | well status row |
 | Major aquifers (outcrop/subcrop) | TWDB shapefile | overlay `aquifers` | 134 polygons | undated file · 2026-08-26 | integrated | `parcel.major_aquifer`, `parcel.aquifer_zone` |
@@ -64,7 +64,7 @@ counties the pass has run on; *county table* — one row per county.
 | CCN release screening (§13.254, §13.2541) | statute + Census 2020 | county table `data/water/ccn_release.json` | 254 counties | 2026-09-15 | integrated | `ccn_release` line |
 | Water districts (MUD/WCID/…) | TCEQ WaterDistricts | overlay `districts` | 2,800 | 2026-09-09 | integrated | district row |
 | Wastewater outfalls | TCEQ outfalls viewer | `data/water/outfalls.json` | 4,626 outfalls, 3,631 permits | 2026-09-16 | integrated (permit, outfall, type code; **no permitted flow**) | `outfalls` line |
-| Wastewater permitted flows, design capacity, DMR discharges | TCEQ permits; EPA ICIS-NPDES/ECHO DMR | — | — | — | researched (route: ECHO DMR bulk by NPDES id joined to the outfall layer's NPDES number) | — |
+| Wastewater permitted flows (design and actual average flow on the permit, status, POTW, dates, receiving water) | EPA ECHO ICIS-NPDES (Texas rows of npdes_downloads.zip) | `data/water/npdes_permits.json` | 6,428 individual permits (3,316 with a design flow); 3,595 of the outfall layer's 3,622 ids join | weekly · 2026-09-16 | integrated (DMR discharge reports not read; per-state DMR zips available) | `outfalls` line |
 | Reuse volumes | TWDB water reuse survey | — | — | — | researched | — |
 | Utility capacity, spare capacity, tap availability, will-serve | the utility | — | — | — | **request-only** (the verification workflow prepares the ask) | water readiness (needs-confirmation tier) |
 
@@ -80,11 +80,11 @@ counties the pass has run on; *county table* — one row per county.
 | Stream gauges, annual mean flow | USGS NWIS | `data/water/gauges.json` | 804 sites (549 with flow) | 2026-09-15 | integrated | `gauge` line |
 | Flood categories and crests | NWS NWPS | `data/water/flood_stages.json` | 722 gauges | 2026-09-16 | integrated | `gauge` line |
 | Reservoirs (current conditions) | TWDB Water Data for Texas | `data/water/reservoirs.json` | 122 (120 with % full) | 2026-09-15 (day read) | integrated; **stale by design** (a day's reading; rebuild refreshes) | `reservoir` line |
-| Reservoir storage history (daily series) | TWDB WDFT | — | — | — | researched (per-reservoir CSV route) | — |
+| Reservoir storage history (daily series) | TWDB Water Data for Texas | — | 122 reservoirs | daily | researched: `https://www.waterdatafortexas.org/reservoirs/individual/<key>.csv` answers a dated daily series with TWDB's disclaimer header (verified 2026-09-16 for `travis`); the keys are the ones `data/water/reservoirs.json` already carries | — |
 | Reservoir bands | TWDB Existing_Reservoirs | overlay `lake_bands` | 7 | 2026-09-02 | integrated | lake line |
 | Springs | USGS NWIS sites (SP) | `data/water/springs.json` | 2,149 (1,315 with an aquifer code) | 2026-09-15 | integrated | `springs` line |
 | Drought (weekly county) | US Drought Monitor | `data/water/drought.json` | 254 counties | map 2026-09-08 | integrated; refresh weekly | `drought` line |
-| Drought contingency and water-use restrictions in force | TCEQ restrictions list | — | — | — | researched | — |
+| Water-use restrictions reported by systems | TCEQ list of PWSs limiting water use | `data/water/pws_restrictions.json` | 165 systems | self-reported since 2025-01-01 · 2026-09-16 | integrated (joined by SDWIS id; absence is not a finding) | `water_system` line |
 | Impaired waters (303(d)) | TCEQ Integrated Report | `data/water/impaired.json` | 621 segments | 2026-09-15 | integrated | `impaired` line |
 | SWQM monitoring stations | TCEQ Public/Surface_Water layer 0 | `data/water/swqm_stations.json` | 10,291 stations (2,860 active) | 2026-09-16 | integrated (no results, station inventory only) | `water_quality_monitoring` line |
 | Precipitation normals | TWDB (NRCS/PRISM 1981–2010) | overlay `precip_normals` | 54 bands | 2014 file | integrated | `rainfall` line |
@@ -135,19 +135,22 @@ counties the pass has run on; *county table* — one row per county.
    watersheds for surface intakes, layer 18, remain).
 2. ~~SWQM stations~~ — done 2026-09-16 (station inventory; results remain
    in TCEQ's SWQM data by station id).
-3. BRACS: the well layer carries no salinity; the TDS route is the BRACS
-   database downloads per aquifer study (research which file carries the
-   per-well TDS before pulling).
+3. BRACS: the well layer carries no salinity; the TDS sits in TWDB's public
+   BRACS database (`groundwater/bracs/doc/dbBracs_Public_01272025.zip`,
+   121 MB, Last-Modified 2026-01-27, an Access database with the 6th-edition
+   data dictionary PDF; verified 2026-09-16). This environment has no Access
+   reader (mdbtools, pyodbc and access_parser absent), so reading it needs
+   one installed or a person exporting the well and TDS tables to CSV.
 4. ~~GCD boundary refresh~~ — checked 2026-09-16: TWDB's file is still the
    2019-12 release and TCEQ's layer holds the same 101 districts; nothing
    newer to pull.
 5. ~~TERS storage by aquifer and county~~ — done 2026-09-16.
-6. Wastewater permitted flows from EPA ECHO/ICIS DMR by NPDES id, joined to
-   the outfall layer (research first: which download carries design flow).
-7. Reservoir daily storage series (WDFT per-reservoir CSV) → percent-full
-   history on the reservoir line.
-8. Drought contingency restrictions in force (TCEQ list) → the water-system
-   line.
+6. ~~Wastewater permitted flows~~ — done 2026-09-16 (design flows from
+   ICIS_PERMITS; the per-state DMR zips remain for reported discharges).
+7. Reservoir daily storage series → percent-full history on the reservoir
+   line (route verified: one CSV per reservoir key, 122 files).
+8. ~~Drought contingency restrictions~~ — done 2026-09-16 (TCEQ's
+   self-reported list on the water-system line).
 9. Soil water-table depth and drainage class once the soil pass retains the
    map-unit key (after the chain is idle).
 10. DFC explanatory reports (district-level and outcrop/subcrop conditions)

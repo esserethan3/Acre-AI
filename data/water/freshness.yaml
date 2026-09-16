@@ -196,6 +196,12 @@ stores:
     builder: "python3 platform/bulk/build_ucmr.py"
 
   # ---- registries and boundaries
+  district_rule_docs.json:
+    source: each groundwater authority's own website
+    source_cadence: "a district republishes its rules when its board amends them, on no common schedule"
+    basis: observed
+    recheck_days: 180
+    builder: "python3 platform/bulk/build_district_rule_docs.py --build"
   gam_models.json:
     source: TWDB GAM Downloads page
     source_cadence: "edited as a model is revised or a new one is published; several rows carry their own last-updated date"

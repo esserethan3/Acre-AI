@@ -12,23 +12,23 @@ Between them their mapped boundaries cover **225 of the 254 counties**. The rest
 
 | Rules status | Authorities | What it means |
 |---|---|---|
-| VERIFIED | 22 | the district's own rule text was read and the value is quoted with its rule |
+| VERIFIED | 23 | the district's own rule text was read and the value is quoted with its rule |
 | PARTIAL | 1 | the rules were read and set a per-acre cap, but the figure sits in a table not yet extracted |
 | NO_CAP | 10 | the rules were read and set no per-acre production cap — **not** "production is unlimited" |
 | REPORTED | 4 | a secondary source or the district's summary states it; the rule text has not been read here |
-| NOT_RESEARCHED | 64 | nobody here has read this district's rules |
+| NOT_RESEARCHED | 63 | nobody here has read this district's rules |
 
 Topic coverage across all 101 authorities — a blank is a rule nobody here has read, never a rule the district does not have:
 
 | Rule topic | Held | Open |
 |---|---:|---:|
-| production limit | 25 | 76 |
+| production limit | 26 | 75 |
 | spacing / tract size | 3 | 98 |
-| permit threshold | 36 | 65 |
+| permit threshold | 37 | 64 |
 | curtailment / moratorium | 1 | 100 |
-| export | 37 | 64 |
+| export | 38 | 63 |
 | management zones | 0 | 101 |
-| adopted / amended | 36 | 65 |
+| adopted / amended | 37 | 64 |
 
 ## The backlog, by authority
 
@@ -52,6 +52,7 @@ Topic coverage across all 101 authorities — a blank is a rule nobody here has 
 | North Plains Groundwater Conservation District | 10 | VERIFIED | production limit, permit threshold, export, adopted / amended | [North Plains GCD District Rules, adopted 13 August 2025, eff](https://northplainsgcd.org/aquifer-management-rules/district-rules/) | read the remaining topics | [district site](http://www.northplainsgcd.org/) |
 | Panhandle Groundwater Conservation District | 14 | VERIFIED | production limit, permit threshold, export, adopted / amended | [Panhandle GCD Rules (current as of 9 July 2026)](https://www.pgcd.us/rules) | read the remaining topics | [district site](http://www.pgcd.us) |
 | Prairielands Groundwater Conservation District | 10 | VERIFIED | production limit, spacing / tract size, permit threshold, export, adopted / amended | [Prairielands GCD Rules as amended and effective 1 January 20](https://www.prairielandsgcd.org/wp-content/uploads/2023/01/Prairielands-GCD-Rules-as-Amended-and-Effective-January-1-2023.pdf) | read the remaining topics | [district site](http://www.prairielandsgcd.org/) |
+| Reeves County Groundwater Conservation District | 5 | VERIFIED | production limit, permit threshold, export, adopted / amended | [Reeves County GCD Rules, amended August 20, 2026, effective ](https://reevescountygcd.org/wp-content/uploads/2026/08/Reeves-County-GCD-Rules-August-2026-1.pdf) | read the remaining topics | [district site](http://www.reevescountygcd.org) |
 | Refugio Groundwater Conservation District | 5 | VERIFIED | production limit, permit threshold, export, adopted / amended | [Refugio Groundwater Conservation District Rules of the Distr](https://www.rgcd.org/files/665f25f8c/RGCD+-+Rules+of+the+District+-+Adopted+20241021.pdf) | read the remaining topics | [district site](http://www.rgcd.org) |
 | South Plains Underground Water Conservation District | 3 | VERIFIED | production limit, permit threshold, export, adopted / amended | [South Plains UWCD Rules, amended 1 September 2009, effective](https://spuwcd.org/) | read the remaining topics | [district site](http://www.spuwcd.org/) |
 | Sutton County Underground Water Conservation District | 4 | VERIFIED | production limit, permit threshold, export, adopted / amended | [Sutton County UWCD Amended District Rules, approved November](https://suttoncountyuwcd.org/) | read the remaining topics | [district site](http://suttoncountyuwcd.org/) |
@@ -122,7 +123,6 @@ Topic coverage across all 101 authorities — a blank is a rule nobody here has 
 | Real-Edwards Conservation and Reclamation District | 7 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](http://www.recrd.org/) |
 | Red River Groundwater Conservation District | 6 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](http://redrivergcd.org/) |
 | Red Sands Groundwater Conservation District | 1 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](https://rsgcd.org/) |
-| Reeves County Groundwater Conservation District | 5 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](http://www.reevescountygcd.org) |
 | Rolling Plains Groundwater Conservation District | 6 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](http://www.rpgcd.org/) |
 | Rusk County Groundwater Conservation District | 5 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](http://www.rcgcd.org/) |
 | San Patricio County Groundwater Conservation District | 4 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](http://www.spcgcd.org/) |

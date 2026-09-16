@@ -41,13 +41,13 @@ import storeio                                                      # noqa: E402
 
 DIRECTORY = os.path.join(ROOT, "data", "water", "gcd_directory.json")
 OUT = os.path.join(ROOT, "data", "water", "district_rule_docs.json")
-VERSION = "district-rule-docs-1"
+VERSION = "district-rule-docs-2"
 PAUSE_S = 1.0
 TIMEOUT = 45
 UA = "acre-ai water research (python-requests; groundwater district rules discovery)"
 # Link text or href that a district uses for the page holding its rules.
-RULES_PAGE = re.compile(r"\b(rules?|regulations?|governing|ordinance|by[- ]?laws?|management[- ]plan|"
-                        r"district[- ]rules|permitting|policies)\b", re.I)
+RULES_PAGE = re.compile(r"\b(rules?|regulat\w*|govern\w*|ordinance\w*|by[- ]?laws?|management[- ]plan|"
+                        r"district[- ]rules|permit\w*|polic\w*|legal|documents?)\b", re.I)
 # A candidate document: the district's own file, not a form or an agenda.
 DOC_EXT = re.compile(r"\.(pdf|docx?|rtf)(\?|$)", re.I)
 SKIP_TEXT = re.compile(r"\b(agenda|minutes|notice|newsletter|budget|audit|application|form|"
@@ -95,7 +95,23 @@ def _head(s, url: str) -> dict:
         return {"status": 0, "error": f"{type(exc).__name__}: {str(exc)[:100]}"}
 
 
-def discover(site: str, pause: float = PAUSE_S, max_pages: int = 4) -> dict:
+NEAR_RULES = re.compile(r"\b(regulat\w*|govern\w*|ordinance\w*|by[- ]?laws?|management[- ]plan)\b", re.I)
+
+
+def _page_rank(url: str, label: str) -> int:
+    """Rank a candidate page: 0 says "rules", 1 is rules-adjacent, 2 is generic.
+
+    The crawl follows only a handful of pages per site, so this decides which
+    ones. It orders candidates; it never invents or rejects one.
+    """
+    if STRONG.search(label) or STRONG.search(url):
+        return 0
+    if NEAR_RULES.search(label) or NEAR_RULES.search(url):
+        return 1
+    return 2
+
+
+def discover(site: str, pause: float = PAUSE_S, max_pages: int = 6) -> dict:
     """Candidate rule documents on one district's site, with where each was found."""
     import requests
     s = requests.Session()
@@ -124,9 +140,23 @@ def discover(site: str, pause: float = PAUSE_S, max_pages: int = 4) -> dict:
 
     harvest(final, text)
     # Follow the site's own rules-ish navigation, same site only, shallow.
-    todo = [u for u, label in _links(text, final)
+    cand = [(u, label) for u, label in _links(text, final)
             if _same_site(u, final) and u not in seen_pages and not DOC_EXT.search(u)
             and (RULES_PAGE.search(label) or RULES_PAGE.search(u))]
+    # The page budget is small and a site's nav is wide, so spend it on the
+    # strongest names first: a link that says "rules" outranks one that says
+    # "documents". Ties keep the page's own order.
+    ranked = sorted(enumerate(cand), key=lambda e: (_page_rank(e[1][0], e[1][1]), e[0]))
+    # A site links the same page from its menu, its sidebar and its footer. Left
+    # as three candidates they would spend three of the few pages this crawl may
+    # fetch on one URL, so the first (best-ranked) mention of a URL is the only
+    # one kept.
+    todo, seen_todo = [], set()
+    for _, (url, _label) in ranked:
+        if url in seen_todo:
+            continue
+        seen_todo.add(url)
+        todo.append(url)
     for u in todo[: max_pages - 1]:
         time.sleep(pause)
         st2, fin2, t2 = _get(s, u)
@@ -194,9 +224,15 @@ def _write(held: dict, out_path: str) -> dict:
         "with_no_candidate": len(held) - len(with_any),
         "unreachable": unreachable,
         "documents": sum(len(v.get("documents") or []) for v in vals),
-        "method": ("home page plus up to three pages the district's own navigation labels rules, regulations, "
-                   "governing documents or management plan; same site only; one request at a time with a pause; "
-                   "HTTP HEAD for each candidate's size. NOTHING IS DOWNLOADED and no rule is extracted."),
+        "method": ("home page plus up to five pages the district's own navigation labels rules, regulations or "
+                   "regulatory, governing or government documents, ordinances, bylaws, a management plan, "
+                   "permitting, policies, legal or documents; the pages a link calls rules are followed first, "
+                   "then the rules-adjacent ones, then the generic; same site only; one request at a time with "
+                   "a pause; HTTP HEAD for each candidate's size. NOTHING IS DOWNLOADED and no rule is "
+                   "extracted."),
+        "with_no_candidate_means": ("no document this crawl could see from those pages, not that the district "
+                                    "publishes no rules; a district that posts its rules behind a search form, "
+                                    "a viewer or a login is counted here"),
         "access": ("a site that refuses is recorded with its status and left alone. No challenge is solved, no "
                    "login is attempted, no refusal is retried past."),
         "what_a_candidate_is_not": ("a candidate is a document the district's own page links under a rules-ish "

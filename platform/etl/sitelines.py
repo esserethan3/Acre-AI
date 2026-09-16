@@ -2424,7 +2424,8 @@ def outfalls_line(r: dict) -> str | None:
     parcel.county): the nearest permitted outfall with its permit,
     permittee, status and discharge type, and how many lie within a mile
     and within five; then the permit's design flow (npdes.py) and the
-    outfall's reported discharge for the fiscal year read (dmrflow.py).
+    outfall's reported discharge for the newest closed fiscal year, and what
+    each other year held reported (dmrflow.py).
     Where a permit lets a discharge enter a water body; no plant capacity,
     no spare capacity and no sewer connection for this parcel is implied."""
     lat, lon = r.get("location.lat"), r.get("location.lon")
@@ -2449,7 +2450,7 @@ def outfalls_line(r: dict) -> str | None:
         bits.append(f"status {o['status']}")
     if o.get("segment"):
         bits.append(f"to segment {o['segment']}")
-    return (f"wastewater outfalls: nearest TCEQ-mapped permitted outfall {_dist(m)}{where} is {who}'s ({'; '.join(bits)}){npdes.clause(o.get('npdes'))}{dmrflow.clause(o.get('npdes'), o.get('outfall'))}; "
+    return (f"wastewater outfalls: nearest TCEQ-mapped permitted outfall {_dist(m)}{where} is {who}'s ({'; '.join(bits)}){npdes.clause(o.get('npdes'))}{dmrflow.clause(o.get('npdes'), o.get('outfall'))}{dmrflow.history_clause(o.get('npdes'), o.get('outfall'))}; "
             f"{hit['within_1mi']} within 1 mi, {hit['within']} under {hit['permits']} permit{'s' if hit['permits'] != 1 else ''} within {hit['searched_m'] / 1609.344:,.0f} mi {tail}")
 
 

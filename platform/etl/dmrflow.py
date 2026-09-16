@@ -1,8 +1,13 @@
 """Reported discharge at a permitted outfall, looked up at render time from
 data/water/dmr_flows.json (build_dmr_flows.py, EPA ECHO discharge
-monitoring reports for one federal fiscal year): the mean, range and
+monitoring reports, one or more federal fiscal years): the mean, range and
 count of the permittee's reported average-type flows, the highest
 maximum-type reading, and the stated limit on the average base.
+
+The headline figures come from the newest CLOSED fiscal year, so they cover
+a whole year of reporting; every year held is offered beside them, with a
+year still running named as such — it holds fewer monitoring periods, so
+its mean is not the same kind of number.
 
 A reported flow is what the permittee told its regulator for that period:
 not plant capacity, not spare capacity, not a will-serve and not a stream
@@ -49,6 +54,42 @@ def flows(number, outfall) -> dict | None:
 
 def _mgd(v) -> str:
     return f"{v:,.3g} MGD" if v < 10 else f"{v:,.1f} MGD"
+
+
+def history(number, outfall) -> dict:
+    """{fiscal year (int): that year's summary} for a permit and outfall."""
+    s = flows(number, outfall) or {}
+    return {int(y): v for y, v in (s.get("years") or {}).items()}
+
+
+def history_clause(number, outfall) -> str:
+    """', and in the other years held: FY2024 averaged 3.44 MGD over 11 periods,
+    FY2026 1.72 MGD over 11 (a fiscal year still running)', or '' when only the
+    headline year is held.
+
+    Years are reported, never differenced into a trend here: a year still
+    running and a closed year are not comparable, and even two closed years
+    can differ because a permittee reported more periods, not because it
+    discharged more.
+    """
+    h = history(number, outfall)
+    m = meta()
+    head = m.get("headline_fiscal_year")
+    open_years = set(m.get("open_fiscal_years") or [])
+    others = sorted(y for y in h if y != head)
+    if not others:
+        return ""
+    bits = []
+    for y in others:
+        a = (h[y] or {}).get("avg")
+        if not a:
+            continue
+        bits.append(f"FY{y} averaged {_mgd(a['mean_mgd'])} over {a['periods']} period{'s' if a['periods'] != 1 else ''}"
+                    + (" (a fiscal year still running)" if y in open_years else ""))
+    if not bits:
+        return ""
+    return (", and in the other years held: " + ", ".join(bits)
+            + " — each year is what was reported in it, not a trend")
 
 
 def clause(number, outfall) -> str:

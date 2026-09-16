@@ -10662,6 +10662,118 @@ if os.path.exists(_subp):
         check("are not a surface" in _cum["note"] and "nothing parcel-facing" in _cum["note"],
               "and the store says open contours are not a surface and nothing parcel-facing reads them")
 
+# ---- the districts' own rules documents: what the crawler found, and the
+# ---- limits of what "found nothing" is allowed to mean
+#
+# This store locates documents; it does not read them. The distinction that
+# matters is between "this district publishes no rules we could see" and "our
+# crawler could not see them". The first version of this crawler wanted the
+# word "regulation" and so walked past Coastal Plains GCD's "Regulatory Info"
+# page, which carries its rules — and recorded the district as having no
+# candidate. The tests below pin the vocabulary that mistake cost, and pin the
+# store to saying what a silence means.
+import build_district_rule_docs as _drd                           # noqa: E402
+for _lbl in ("Regulatory Info", "Governing Documents", "Permitting", "Policies",
+             "District Rules", "Legal Notices", "Bylaws", "Management Plan"):
+    check(bool(_drd.RULES_PAGE.search(_lbl)),
+          f"a page a district labels {_lbl!r} is one the crawl follows")
+for _lbl in ("Board of Directors", "Contact Us", "Water Levels", "Newsletter"):
+    check(not _drd.RULES_PAGE.search(_lbl),
+          f"while {_lbl!r} is not")
+for _lbl in ("Agenda", "Board Minutes", "2024 Budget", "Permit Application"):
+    check(bool(_drd.SKIP_TEXT.search(_lbl)),
+          f"and a document called {_lbl!r} is not a rules candidate")
+check(not _drd.SKIP_TEXT.search("CPGCD Rules and Bylaws"),
+      "while the document that exposed the defect still passes the skip list")
+# the few pages a crawl may fetch go to the strongest names first
+check(_drd._page_rank("/district-rules/", "District Rules") == 0
+      < _drd._page_rank("/regulatory-info/", "Regulatory Info")
+      < _drd._page_rank("/documents/", "Documents"),
+      "a page that says rules outranks a rules-adjacent one, which outranks a generic one")
+
+_drdp = os.path.join(_REPO, "data", "water", "district_rule_docs.json")
+if os.path.exists(_drdp):
+    with open(_drdp, encoding="utf-8") as _fh:
+        _drds = json.load(_fh)
+    _dmeta, _dd = _drds["meta"], _drds["districts"]
+    check(_dmeta["authorities_looked_at"] == len(_dd) > 0,
+          f"every authority looked at is in the store ({len(_dd)})")
+    check("NOTHING IS DOWNLOADED" in _dmeta["method"] and "no rule is extracted" in _dmeta["method"],
+          "the store says plainly that it downloaded nothing and extracted no rule")
+    check("not that the district publishes no rules" in _dmeta["with_no_candidate_means"],
+          "and that finding no candidate is a fact about this crawl, not about the district")
+    _docs = [d for r in _dd.values() for d in (r.get("documents") or [])]
+    check(_docs and all(d.get("found_on") and d["url"].startswith("http") for d in _docs),
+          f"every candidate keeps the page it was found on ({len(_docs)} candidates)")
+    check(all("link_text" in d and "names_itself_rules" in d for d in _docs),
+          "and the district's own link text beside the claim that it is rules")
+    # a district the crawl could not reach is recorded with its reason, never
+    # as a district without rules
+    _unreach = [r for r in _dd.values() if not r.get("reachable")]
+    check(all(r.get("reason") for r in _unreach),
+          f"each unreachable site says why ({len(_unreach)} of {len(_dd)})")
+    check(len(_unreach) == len(_dmeta["unreachable"]),
+          "and the summary counts exactly those")
+    # the regression itself, against the district that exposed it
+    _cp = _dd.get("Coastal Plains Groundwater Conservation District")
+    if _cp and _cp.get("reachable"):
+        _named = [d for d in _cp["documents"] if d["names_itself_rules"]]
+        check(any("CPGCD-Rules.pdf" in d["url"] for d in _named),
+              "Coastal Plains' own rules document is found, from the page its menu calls Regulatory Info")
+        check(len({p["url"] for p in _cp["pages"]}) == len(_cp["pages"]),
+              "and no page is fetched twice because three menus link to it")
+
+# ---- reported wastewater discharge across fiscal years
+#
+# Three federal fiscal years are held. The headline is the newest CLOSED one,
+# because a year still running holds fewer monitoring periods and its mean is
+# a different kind of number. The years are listed and never differenced: in
+# this data a year can show a higher mean because the permittee reported two
+# periods instead of twelve, which is not a change in discharge.
+_dmrp = os.path.join(_REPO, "data", "water", "dmr_flows.json")
+if os.path.exists(_dmrp):
+    with open(_dmrp, encoding="utf-8") as _fh:
+        _dmrs = json.load(_fh)
+    _dme, _dmo = _dmrs["meta"], _dmrs["outfalls"]
+    import build_dmr_flows as _bdmr                                # noqa: E402
+    import datetime as _dtm                                        # noqa: E402
+    check(_bdmr.closed(2025, _dtm.date(2026, 9, 16)) and not _bdmr.closed(2026, _dtm.date(2026, 9, 16)),
+          "a fiscal year is closed once its last monitoring period has passed, and FY2026 has not on 2026-09-16")
+    check(_bdmr.closed(2026, _dtm.date(2026, 10, 1)),
+          "and is closed the day after it ends")
+    check("not a final one" in _dme["what_closed_means"],
+          "the store says a closed year is still not a final one — ECHO refreshes it weekly")
+    check(_dme["headline_fiscal_year"] in _dme["closed_fiscal_years"],
+          f"the headline year is a closed one (FY{_dme['headline_fiscal_year']})")
+    check(_dme["headline_fiscal_year"] == max(_dme["closed_fiscal_years"]),
+          "and the newest closed one")
+    check(set(_dme["closed_fiscal_years"]) | set(_dme["open_fiscal_years"]) == set(_dme["fiscal_years"]),
+          f"every year held is one or the other ({_dme['fiscal_years']})")
+    _multi = [s for s in _dmo.values() if len(s.get("years") or {}) > 1]
+    check(len(_multi) > 100, f"most outfalls report in more than one year ({len(_multi)} of {len(_dmo)})")
+    check(_dme["outfalls_any_year"] == len(_dmo) >= _dme["outfalls"],
+          f"the store holds every outfall seen in any year ({_dme['outfalls_any_year']}), "
+          f"not only the headline year's ({_dme['outfalls']})")
+    # the headline summary is that year's, not a blend of years
+    _hy = str(_dme["headline_fiscal_year"])
+    _blend = [k for k, s in _dmo.items()
+              if _hy in (s.get("years") or {}) and s.get("avg") != s["years"][_hy].get("avg")]
+    check(not _blend,
+          f"an outfall's headline figures are exactly its headline year's, never averaged across years ({len(_blend)})")
+    import dmrflow as _dmf                                         # noqa: E402
+    _dmf.reload()
+    _k = next((k for k, s in _dmo.items() if len(s.get("years") or {}) > 1 and s.get("avg")), None)
+    if _k:
+        _pid, _of = _k.split("/")
+        _hc = _dmf.history_clause(_pid, _of)
+        check("not a trend" in _hc, "the line offers the other years without calling them a trend")
+        check(f"FY{_hy}" not in _hc, "and does not repeat the headline year it already said")
+        if _dme["open_fiscal_years"]:
+            _open = _dme["open_fiscal_years"][0]
+            if str(_open) in _dmo[_k]["years"]:
+                check("still running" in _hc,
+                      f"a fiscal year still running is named as one (FY{_open})")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

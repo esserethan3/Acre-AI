@@ -9223,6 +9223,23 @@ if os.path.exists(_bc.PATH):
           and _bcm.get("release") == "2025-01-27" and "owner" not in json.dumps(json.load(open(_bc.PATH, encoding="utf-8"))["wells"]).lower(),
           f"the committed store holds the state's BRACS salinity records without owner fields ({ {k: _bcm.get(k) for k in ('wells', 'with_samples', 'with_zones', 'with_gc_zones', 'with_log_tds')} })")
 
+# ---------------------------------------------------------------- water coverage by county: counts of records held, said as counts
+print("build_water_county_coverage: county keys, point-in-county, the committed matrix")
+import build_water_county_coverage as _bwc                           # noqa: E402
+check(_bwc.key("De Witt") == "dewitt" and _bwc.key("El Paso ") == "elpaso" and _bwc.key(None) == "", "county keys drop case, spaces and punctuation")
+check(_bwc.county_names("Collin/Denton") == ["Collin", "Denton"] and _bwc.county_names("Hays County") == ["Hays"] and _bwc.county_names("Denton, Collin and Grayson") == ["Denton", "Collin", "Grayson"]
+      and _bwc.county_names("Montgomery Co") == ["Montgomery"] and _bwc.county_names("") == [], "TCEQ's county spellings split into county names")
+if os.path.exists(_bwc.COUNTIES):
+    _cs = _bwc.Counties()
+    check(len(_cs.names) == 254 and _cs.at(30.2672, -97.7431) == "Travis" and _cs.at(29.7604, -95.3698) == "Harris" and _cs.at(35.0, -110.0) is None and _cs.named("de witt") == "DeWitt"
+          and _cs.by_code["453"] == "Travis" and _cs.at(None, 1) is None, "the Census boundaries place Austin in Travis and Houston in Harris, name lookups ignore spelling, a point outside Texas finds nothing")
+if os.path.exists(_bwc.OUT_JSON):
+    _cc = json.load(open(_bwc.OUT_JSON, encoding="utf-8"))
+    _pd = _cc["meta"]["per_dataset"]
+    check(len(_cc["counties"]) == 254 and _pd["gwdb_wells"]["counties"] == 254 and _pd["ters"]["counties"] >= 240 and _cc["counties"]["Travis"]["gwdb_wells"] > 0
+          and all("datasets_with_records" in v for v in _cc["counties"].values()) and "never a finding" in _cc["meta"]["note"],
+          f"the committed matrix covers 254 counties and says a zero is not a finding ({ {k: v['counties'] for k, v in _pd.items()} })")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

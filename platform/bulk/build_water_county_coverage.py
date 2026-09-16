@@ -1,0 +1,258 @@
+#!/usr/bin/env python3
+"""Which water datasets hold records in which county → data/water/county_coverage.json
+and platform/docs/water-county-coverage.md.
+
+What. Every water store ACRE reads at render time is counted per county: by
+the county field the store carries, by the county polygon a point falls
+in (data/boundaries/tx_counties.geojson, Census TIGER), or by the county
+keys a planning record names. The result is a 254-row matrix (counts per
+dataset per county), a per-dataset tally of counties with at least one
+record, and the counties with the fewest datasets — the acquisition gaps.
+
+What it is not. A count is records held, not water: a county with no
+BRACS well has no BRACS study, not fresh water; a county with no gauge
+has no gauge. Statewide stores that cover every county by construction
+(the state water plan, the drought map, design storms, CCN release) are
+listed as such and not counted as evidence of anything.
+
+Usage:
+  python3 platform/bulk/build_water_county_coverage.py
+"""
+from __future__ import annotations
+
+import datetime as _dt
+import json
+import os
+import re
+import sys
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+W = os.path.join(ROOT, "data", "water")
+OUT_JSON = os.path.join(W, "county_coverage.json")
+OUT_MD = os.path.join(ROOT, "platform", "docs", "water-county-coverage.md")
+COUNTIES = os.path.join(ROOT, "data", "boundaries", "tx_counties.geojson")
+GWDB_WELLS = os.path.join(ROOT, "data", "gwdb", "wells.parquet")
+STATEWIDE = ("State water plan 2022 and 2027 (county tables)", "Drought Monitor (county shares, weekly)", "NOAA Atlas 14 design storms (grid)",
+             "CCN release screening (county rules)", "Rainfall normals, evaporation quads, planning areas (overlays)")
+DATASETS = (   # key, label, store file, how the county is found
+    ("gwdb_wells", "GWDB observation wells", "gwdb/wells.parquet", "county field"),
+    ("gwdb_quality", "GWDB wells with chemistry", "gwdb/wells.parquet", "county field"),
+    ("bracs_wells", "BRACS salinity records", "bracs.json", "county field, else point"),
+    ("pws_sources", "PWS source wells and intakes", "pws_sources.json", "point"),
+    ("pws_restrictions", "systems reporting restrictions", "pws_restrictions.json", "county field"),
+    ("capture_systems", "systems with a capture zone", "overlays/capture_zones.geojson", "zone bbox centre"),
+    ("outfalls", "TCEQ outfalls", "outfalls.json", "county field"),
+    ("dmr_outfalls", "outfalls with FY reported flow", "dmr_flows.json via outfalls", "county field"),
+    ("permit_flow_outfalls", "outfalls with a design flow", "npdes_permits.json via outfalls", "county field"),
+    ("gauges", "USGS stream gauges", "gauges.json", "point"),
+    ("flood_gauges", "NWS flood-stage gauges", "flood_stages.json", "county field"),
+    ("springs", "USGS springs", "springs.json", "county code"),
+    ("swqm", "TCEQ SWQM stations", "swqm_stations.json", "county field"),
+    ("reservoirs", "monitored reservoirs", "reservoirs.json", "point"),
+    ("gw_contamination", "groundwater contamination cases", "gw_contamination.json", "county field"),
+    ("disposal_wells", "RRC disposal wells", "disposal_wells.json", "point"),
+    ("dfc", "adopted DFC records naming the county", "dfc_2021.json", "county keys"),
+    ("ters", "TERS county rows", "ters.json", "county key"),
+)
+
+
+def key(name) -> str:
+    return re.sub(r"[^a-z0-9]", "", str(name or "").lower())
+
+
+def county_names(text) -> list[str]:
+    """['Collin', 'Denton'] from 'Collin/Denton', 'Hays County', 'Denton, Collin and Grayson', 'Montgomery Co'."""
+    out = []
+    for part in re.split(r"\s*(?:/|,|\band\b|&)\s*", str(text or "")):
+        part = re.sub(r"\s+(?:county|co\.?)$", "", part.strip(), flags=re.I).strip()
+        if part:
+            out.append(part)
+    return out
+
+
+def _load(name):
+    p = os.path.join(W, name)
+    if not os.path.exists(p):
+        return None
+    with open(p, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+class Counties:
+    """County polygons with a point test and the name/FIPS maps."""
+
+    def __init__(self, path: str = COUNTIES):
+        from shapely.geometry import shape
+        from shapely.strtree import STRtree
+        with open(path, encoding="utf-8") as fh:
+            feats = json.load(fh)["features"]
+        self.names = [f["properties"]["name"] for f in feats]
+        self.fips = {f["properties"]["name"]: f["properties"]["fips"] for f in feats}
+        self.by_key = {key(n): n for n in self.names}
+        self.by_code = {f["properties"]["fips"][-3:]: f["properties"]["name"] for f in feats}
+        self._geoms = [shape(f["geometry"]) for f in feats]
+        self._tree = STRtree(self._geoms)
+
+    def at(self, lat, lon) -> str | None:
+        from shapely.geometry import Point
+        try:
+            p = Point(float(lon), float(lat))
+        except (TypeError, ValueError):
+            return None
+        for i in self._tree.query(p):
+            if self._geoms[i].covers(p):
+                return self.names[i]
+        return None
+
+    def named(self, name) -> str | None:
+        return self.by_key.get(key(name))
+
+
+def count(cs: Counties) -> tuple[dict, dict]:
+    """{county: {dataset: n}} and {dataset: note}."""
+    tally = {n: {k: 0 for k, *_ in DATASETS} for n in cs.names}
+    notes = {}
+
+    def add(ds, county, n=1):
+        if county in tally:
+            tally[county][ds] += n
+
+    # GWDB
+    if os.path.exists(GWDB_WELLS):
+        import pyarrow.parquet as pq
+        t = pq.read_table(GWDB_WELLS, columns=["county", "quality_available"])
+        for c, q in zip(t.column("county").to_pylist(), t.column("quality_available").to_pylist()):
+            n = cs.named(c)
+            if n:
+                add("gwdb_wells", n)
+                if str(q).lower().startswith("y"):
+                    add("gwdb_quality", n)
+    else:
+        notes["gwdb_wells"] = "store absent"
+    d = _load("bracs.json")
+    for w in (d or {}).get("wells", []):
+        n = cs.named(w.get("county")) or cs.at(w.get("lat"), w.get("lon"))
+        add("bracs_wells", n)
+    d = _load("pws_sources.json")
+    for w in (d or {}).get("wells", []) + (d or {}).get("intakes", []):
+        add("pws_sources", cs.at(w.get("lat"), w.get("lon")))
+    d = _load("pws_restrictions.json")
+    for s in (d or {}).get("systems", []):
+        for c in county_names(s.get("county")):                 # TCEQ's list writes "Hays County", "Collin/Denton", "Denton, Collin and Grayson"
+            add("pws_restrictions", cs.named(c))
+    cz = os.path.join(ROOT, "data", "overlays", "capture_zones.geojson")
+    if os.path.exists(cz):
+        with open(cz, encoding="utf-8") as fh:
+            feats = json.load(fh)["features"]
+        seen = set()
+        for f in feats:
+            pws, b = f["properties"].get("PWS_ID"), f.get("bbox")
+            if not pws or not b or pws in seen:
+                continue
+            seen.add(pws)
+            add("capture_systems", cs.at((b[1] + b[3]) / 2, (b[0] + b[2]) / 2))
+    d = _load("outfalls.json")
+    dmr = (_load("dmr_flows.json") or {}).get("outfalls", {})
+    permits = (_load("npdes_permits.json") or {}).get("permits", {})
+    for o in (d or {}).get("outfalls", []):
+        n = cs.named(o.get("county")) or cs.at(o.get("lat"), o.get("lon"))
+        add("outfalls", n)
+        pid = ("TX" + o["npdes"]) if o.get("npdes") and not str(o["npdes"]).startswith("TX") else o.get("npdes")
+        if pid and f"{pid}/{o.get('outfall')}" in dmr:
+            add("dmr_outfalls", n)
+        if pid and (permits.get(pid) or {}).get("design_flow_mgd") is not None:
+            add("permit_flow_outfalls", n)
+    d = _load("gauges.json")
+    for g in (d or {}).get("gauges", []):
+        add("gauges", cs.at(g.get("lat"), g.get("lon")))
+    d = _load("flood_stages.json")
+    for g in (d or {}).get("gauges", []):
+        add("flood_gauges", cs.named(g.get("county")) or cs.at(g.get("lat"), g.get("lon")))
+    d = _load("springs.json")
+    for s in (d or {}).get("springs", []):
+        add("springs", cs.by_code.get(str(s.get("county_cd") or "").zfill(3)) or cs.at(s.get("lat"), s.get("lon")))
+    d = _load("swqm_stations.json")
+    st = (d or {}).get("stations", [])
+    for s in (st if isinstance(st, list) else st.values()):
+        add("swqm", cs.named(s.get("county")) or cs.at(s.get("lat"), s.get("lon")))
+    d = _load("reservoirs.json")
+    for r in (d or {}).get("reservoirs", []):
+        add("reservoirs", cs.at(r.get("lat"), r.get("lon")))
+    d = _load("gw_contamination.json")
+    for c in (d or {}).get("cases", []):
+        add("gw_contamination", cs.named(c.get("county")) or cs.at(c.get("lat"), c.get("lon")))
+    d = _load("disposal_wells.json")
+    for w in (d or {}).get("wells", []):
+        add("disposal_wells", cs.at(w.get("lat"), w.get("lon")))
+    d = _load("dfc_2021.json")
+    for r in (d or {}).get("records", []):
+        if r.get("non_relevant"):
+            continue
+        for k in r.get("county_keys") or []:
+            add("dfc", cs.named(k))
+    d = _load("ters.json")
+    for r in (d or {}).get("records", []):
+        if r.get("county_key"):
+            add("ters", cs.named(r["county_key"]))
+    return tally, notes
+
+
+def build(out_json: str = OUT_JSON, out_md: str = OUT_MD) -> dict:
+    cs = Counties()
+    tally, notes = count(cs)
+    keys = [k for k, *_ in DATASETS]
+    per_ds = {k: {"counties": sum(1 for n in cs.names if tally[n][k] > 0), "records": sum(tally[n][k] for n in cs.names)} for k in keys}
+    covered = {n: sum(1 for k in keys if tally[n][k] > 0) for n in cs.names}
+    today = _dt.date.today().isoformat()
+    meta = {"version": "county-coverage-1", "built": today, "counties": len(cs.names), "datasets": [{"key": k, "label": l, "store": s, "county_by": h} for k, l, s, h in DATASETS],
+            "statewide_by_construction": list(STATEWIDE), "per_dataset": per_ds, "notes": notes,
+            "note": "records held per county, attributed by the store's county field, the county polygon a point falls in, or the county keys a planning record names; "
+                    "a zero is an absence of records, never a finding about water. Water rights carry no location in the store and impaired segments are basin-scoped, so neither is counted."}
+    doc = {"meta": meta, "counties": {n: dict(tally[n], fips=cs.fips[n], datasets_with_records=covered[n]) for n in cs.names}}
+    with open(out_json + ".tmp", "w", encoding="utf-8") as fh:
+        json.dump(doc, fh, separators=(",", ":"))
+    os.replace(out_json + ".tmp", out_json)
+    # the markdown
+    lines = ["# Water data coverage by county", "",
+             f"Generated {today} by `platform/bulk/build_water_county_coverage.py` from the stores under `data/water/` (and the GWDB parquet). "
+             "Counts are records held per county — by the store's county field, the county polygon a point falls in (Census TIGER boundaries), "
+             "or the county keys a planning record names. A zero is an absence of records, never a finding about water. "
+             "Statewide stores that cover every county by construction are listed, not counted.", "",
+             "## Datasets", "", "| dataset | store | county by | counties with a record | records |", "|---|---|---|---|---|"]
+    for k, l, s, h in DATASETS:
+        lines.append(f"| {l} | `{s}` | {h} | {per_ds[k]['counties']} of 254 | {per_ds[k]['records']:,} |")
+    lines += ["", "Statewide by construction: " + "; ".join(STATEWIDE) + ".", "",
+              "Not counted: water rights (no location in the store; joined by basin and watermaster area at render time), impaired segments (basin-scoped geometry), "
+              "capture-zone and service-area polygons beyond the system count above.", "",
+              "## Reading the gaps", "",
+              "The counties with the fewest datasets are largely High Plains and Trans-Pecos counties with no gauged perennial stream, no monitored "
+              "reservoir and few permitted dischargers: an absence of records that mostly reflects an absence of the thing recorded, not a gap "
+              "in acquisition. The DFC column counts only statements that name the county; district-scoped and GMA-wide statements reach every "
+              "county in the district or area at render time through `dfc.for_parcel`, so a dash there is not an absent DFC. Restrictions are a "
+              "self-reported list. The acquisition queue in `water-coverage.md` is what remains to pull; this page is where a pull would land.", "",
+              "## Counties with the fewest datasets", ""]
+    order = sorted(cs.names, key=lambda n: (covered[n], n))
+    lines += ["| county | datasets with a record (of %d) | missing |" % len(keys), "|---|---|---|"]
+    labels = {k: l for k, l, *_ in DATASETS}
+    for n in order[:25]:
+        missing = [labels[k] for k in keys if tally[n][k] == 0]
+        lines.append(f"| {n} | {covered[n]} | {', '.join(missing)} |")
+    lines += ["", "## Matrix (254 counties)", "", "| county | " + " | ".join(labels[k] for k in keys) + " | datasets |", "|---|" + "---|" * (len(keys) + 1)]
+    for n in cs.names:
+        lines.append(f"| {n} | " + " | ".join(f"{tally[n][k]:,}" if tally[n][k] else "—" for k in keys) + f" | {covered[n]} |")
+    with open(out_md + ".tmp", "w", encoding="utf-8") as fh:
+        fh.write("\n".join(lines) + "\n")
+    os.replace(out_md + ".tmp", out_md)
+    return meta
+
+
+def main(argv=None) -> int:
+    m = build()
+    p = m["per_dataset"]
+    print("; ".join(f"{k} {v['counties']}/254 ({v['records']:,})" for k, v in p.items()))
+    print(f"→ {OUT_JSON}, {OUT_MD}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

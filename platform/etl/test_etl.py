@@ -8595,7 +8595,10 @@ check(_paa1 == [{"pwsid": "TX0220001", "name": "CITY OF ALPINE", "active": True,
       f"the area comes from the point; outside every area is an empty list; no coordinates is None: {_paa1}")
 check(_pa.describe_system(_pa.system("tx0220001")) == "community system, groundwater, 6,035 served, 2,911 connections" and _pa.system("TX9999999") is None and _pa.describe_system(None) == "",
       "the system's facts read in order by id, case-insensitively; an unknown id is None")
+import pwsrestrict as _pwr0                                              # noqa: E402
+_pwr0_path = _pwr0.PATH; _pwr0.PATH = os.path.join(os.path.dirname(_pwr0_path), "no-such-restrictions.json"); _pwr0.reload()   # the fixture's system may sit on TCEQ's live list
 _pwl1 = _slg.LINES["water_system"]({"location.lat": 30.1, "location.lon": -97.9, "parcel.water_ccn": "10001"})
+_pwr0.PATH = _pwr0_path; _pwr0.reload()
 check(_pwl1.startswith("water system: the centroid lies inside the mapped service area of TX0220001 CITY OF ALPINE, boundary updated 2025-08-18 — SDWIS: community system, groundwater, 6,035 served, 2,911 connections (TWDB water service boundaries, provisional, read 2026-09-16; SDWIS read 2026-09-16) — where the utility reports serving")
       and "not a will-serve commitment, not an available-capacity figure and not a tap" in _pwl1 and "water CCN (10001) is the right to serve" in _pwl1 and "owner" not in _pwl1.lower(),
       f"the line names the system, its inventory, the dates and what the map is not: {_pwl1}")
@@ -8709,7 +8712,7 @@ with open(os.path.join(_wtmp, "outfalls.json"), "w", encoding="utf-8") as fh:
 _ofl_path = _ofl.PATH; _ofl.PATH = os.path.join(_wtmp, "outfalls.json"); _ofl.reload()
 _ol = _slg.LINES["outfalls"]({"location.lat": 29.7604, "location.lon": -95.3698, "parcel.county": "Harris"})
 check(_ol.startswith("wastewater outfalls: nearest TCEQ-mapped permitted outfall 623 m of the centroid in Harris County is CITY OF FIXTURE's (permit 10495-090 outfall 002; wastewater; status C; to segment 1007); 1 within 1 mi, 1 under 1 permit within 5 mi")
-      and "no permitted flow" in _ol and "not a sewer connection" in _ol, f"the outfall line names the permit and says what the layer lacks: {_ol}")
+      and "carries no flow" in _ol and "not a sewer connection" in _ol and "the permit (NPDES" not in _ol, f"the outfall line names the permit and says what the layer lacks; an id the permit store lacks adds nothing: {_ol}")
 check(_slg.LINES["outfalls"]({"location.lat": 31.0, "location.lon": -100.0}).startswith("wastewater outfalls: no TCEQ-mapped permitted outfall within 5 mi of the centroid") and _ofl.dtype_name("W") == "wastewater" and _ofl.dtype_name("ZZ") == "discharge type code ZZ" and _ofl.dtype_name("") == "discharge type not coded",
       "none within the radius is said so; an unknown code stays the code")
 _ofl.PATH = _ofl_path; _ofl.reload()
@@ -8992,6 +8995,56 @@ check(_slg.LINES["water_quality_monitoring"]({"location.lat": 31.0, "location.lo
 _swq.PATH = _swq_path; _swq.reload()
 if os.path.exists(_swq_path):
     check(_swq.meta().get("stations", 0) >= 10000 and (_swq.nearby(29.7604, -95.3698) or {}).get("within", 0) >= 50, "the committed store holds the stations and finds them in Houston")
+
+
+# ---------------------------------------------------------------- restrictions and permitted flows: a system's own report; a permit's design flow, never spare capacity
+print("build_pws_restrictions / pwsrestrict · build_npdes_permits / npdes: joins by SDWIS id and NPDES id")
+import build_pws_restrictions as _bpr                                    # noqa: E402
+import pwsrestrict as _pwr                                               # noqa: E402
+import build_npdes_permits as _bnp                                       # noqa: E402
+import npdes as _npd                                                     # noqa: E402
+_rhtml = ('<table id="tblDocuments"><thead><th>PWS ID</th><th>PWS Name</th><th>County</th><th>Date Notified</th><th>TCEQ Stage</th><th>Priority</th><th>Population</th></thead><tbody>'
+          '<tr><td>TX0040002</td><td>City of Rockport</td><td>Aransas</td><td align="right">12/30/2024</td><td>M3</td><td>Greater than 180-day supply</td><td>11186</td></tr>'
+          '<tr><td>TX1050075</td><td>Radiance WSC</td><td>Hays</td><td>1/31/2025</td><td>M3</td><td>Outage</td><td>120</td></tr>'
+          '<tr><td colspan="7">not a row</td></tr></tbody></table>')
+_rcols, _rrows = _bpr.parse(_rhtml)
+check(_rcols == ["PWS ID", "PWS Name", "County", "Date Notified", "TCEQ Stage", "Priority", "Population"] and len(_rrows) == 2 and _rrows[0]["sdwis_id"] == "TX0040002"
+      and _rrows[0]["notified"] == "2024-12-30" and _rrows[0]["stage"] == "M3" and _rrows[0]["priority"] == "Greater than 180-day supply" and _rrows[0]["population"] == 11186 and _rrows[1]["priority"] == "Outage",
+      f"the page's table reads as printed, dated as ISO, a non-row skipped: {_rrows}")
+_pwr_path = _pwr.PATH
+with open(os.path.join(_wtmp, "pws_restrictions.json"), "w", encoding="utf-8") as fh:
+    _jw.dump({"meta": {"retrieved": "2026-09-16", "since": "self-reported since 2025-01-01"}, "systems": _rrows}, fh)
+_pwr.PATH = os.path.join(_wtmp, "pws_restrictions.json"); _pwr.reload()
+check(_pwr.clause("TX0040002") == "; reported water-use restrictions: TCEQ stage M3, Greater than 180-day supply, notified 2024-12-30 (TCEQ's list of systems limiting water use, self-reported since 2025-01-01, read 2026-09-16) — the system's own report, not a capacity finding"
+      and _pwr.clause("tx0040002") != "" and _pwr.clause("TX9999999") == "" and _pwr.clause(None) == "" and _pwr.restriction("TX1050075")["priority"] == "Outage",
+      "a listed system's clause names stage, outlook and date as the system's own report; an unlisted id adds nothing")
+_pwr.PATH = _pwr_path; _pwr.reload()
+if os.path.exists(_pwr_path):
+    check(_pwr.meta().get("systems", 0) >= 100 and "not a capacity finding" in _pwr.clause("TX0040002"), "the committed list holds the systems and names Rockport's report")
+_nraw = os.path.join(_wtmp, "ICIS_PERMITS_TX.csv")
+with open(_nraw, "w", encoding="utf-8", newline="") as fh:
+    fh.write("ACTIVITY_ID,EXTERNAL_PERMIT_NMBR,VERSION_NMBR,FACILITY_TYPE_INDICATOR,PERMIT_TYPE_CODE,MAJOR_MINOR_STATUS_FLAG,PERMIT_STATUS_CODE,TOTAL_DESIGN_FLOW_NMBR,ACTUAL_AVERAGE_FLOW_NMBR,STATE_WATER_BODY,STATE_WATER_BODY_NAME,PERMIT_NAME,AGENCY_TYPE_CODE,ORIGINAL_ISSUE_DATE,ISSUE_DATE,ISSUING_AGENCY,EFFECTIVE_DATE,EXPIRATION_DATE\n"
+             "1,TX0027243,4,POTW,NPD,M,EXP,2.0,1.9,1803,Guadalupe River,\"GONZALES, CITY OF\",,,03/18/2015,,04/01/2015,03/18/2020\n"
+             "2,TX0027243,5,POTW,NPD,M,ADC,2.25,2.25,1803,Guadalupe River Below San Marcos River,\"GONZALES, CITY OF\",,,03/18/2020,,04/01/2020,03/18/2025\n"
+             "3,TXR150001,1,NON-POTW,GPC,N,EFF,,,,,STORMWATER SITE,,,,,,\n"
+             "4,TX0099999,1,NON-POTW,NPD,N,ZZZ,,,,,NO FLOW PLANT,,,,,,\n"
+             "5,OK0000001,1,POTW,NPD,M,EFF,1.0,,,,NOT TEXAS,,,,,,\n")
+_np = _bnp.read(_nraw)
+check(set(_np) == {"TX0027243", "TX0099999"} and _np["TX0027243"]["version"] == 5 and _np["TX0027243"]["design_flow_mgd"] == 2.25 and _np["TX0027243"]["status_name"] == "administratively continued"
+      and _np["TX0027243"]["potw"] is True and _np["TX0027243"]["issued"] == "2020-03-18" and _np["TX0027243"]["expires"] == "2025-03-18" and _np["TX0099999"]["status_name"] == "ZZZ" and _np["TX0099999"]["design_flow_mgd"] is None,
+      f"the latest version wins, a stormwater coverage and another state's permit are left out, an unknown status stays its code: {_np}")
+_npd_path = _npd.PATH
+with open(os.path.join(_wtmp, "npdes_permits.json"), "w", encoding="utf-8") as fh:
+    _jw.dump({"meta": {"retrieved": "2026-09-16"}, "permits": _np}, fh)
+_npd.PATH = os.path.join(_wtmp, "npdes_permits.json"); _npd.reload()
+check(_npd.npdes_id("0027243") == "TX0027243" and _npd.npdes_id("TX0027243") == "TX0027243" and _npd.npdes_id("") == "" and _npd.permit("0027243")["name"] == "GONZALES, CITY OF"
+      and _npd.clause("0027243") == "; the permit (NPDES TX0027243, individual NPDES permit, administratively continued, POTW, major): design flow 2.25 MGD; actual average 2.25 MGD as recorded on the permit (issued 2020-03-18, expires 2025-03-18), to Guadalupe River Below San Marcos River (EPA ECHO ICIS-NPDES, read 2026-09-16) — the flow the facility was permitted for, not spare capacity and not a will-serve"
+      and "no design flow recorded" in _npd.clause("TX0099999") and _npd.clause("0000001") == "",
+      f"the outfall layer's seven digits become the NPDES id; the clause reads the design flow as a permitted figure: {_npd.clause('0027243')}")
+_npd.PATH = _npd_path; _npd.reload()
+if os.path.exists(_npd_path):
+    _nm = _npd.meta()
+    check(_nm.get("permits", 0) >= 6000 and _nm.get("with_design_flow", 0) >= 3000 and (_npd.permit("0027243") or {}).get("design_flow_mgd") is not None, f"the committed store holds the Texas permits with their flows: {_nm.get('permits')}")
 
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates

@@ -464,6 +464,22 @@ by id in `pws_areas.meta.json` (`without_geometry`, with the reason: no
 rings at the service, at full precision too); no boundary is drawn for
 them and `pwsarea.py` says nothing about them.
 
+## Water-use restrictions (TCEQ list) — systems reporting limits
+
+`build_pws_restrictions.py` reads TCEQ's "List of Texas PWSs Limiting Water
+Use to Avoid Shortages" (165 systems on 2026-09-16; self-reported since
+2025-01-01; PWS id, name, county, date notified, TCEQ stage code M1/M2/M3/V,
+supply-outlook priority, population) into `data/water/pws_restrictions.json`.
+`pwsrestrict.py` joins it by SDWIS id and the `water_system` line adds, for
+a system on the list, "; reported water-use restrictions: TCEQ stage M3,
+Greater than 180-day supply, notified 2024-12-30 (TCEQ's list of systems
+limiting water use, self-reported since 2025-01-01, read 2026-09-16) — the
+system's own report, not a capacity finding", and for one that is not,
+that the list is one systems report themselves onto, so absence is not a
+finding that no restriction is in force. TCEQ's stage dictionary page
+(`/drinkingwater/trot/droughtdic.html`) explains the codes; they stay as
+codes here. No score reads it.
+
 ## Public water system sources (TCEQ SWAP layer) — where systems draw water
 
 `build_pws_sources.py` reads TCEQ's public GIS layer of public water
@@ -513,6 +529,24 @@ and basin (read 2026-09-16) into `data/water/outfalls.json`. The
 mile and five, and says what the layer lacks: no permitted flow, no
 reported discharge, no plant capacity, and nearness is not a sewer
 connection. Codes stay as codes where TCEQ publishes no legend.
+
+**Permitted flows (added 2026-09-16).** `build_npdes_permits.py` reads the
+Texas rows of EPA ECHO's ICIS-NPDES permit table (cut from the weekly
+`npdes_downloads.zip` into `data/water/raw/echo/ICIS_PERMITS_TX.csv`) into
+`data/water/npdes_permits.json`: the latest version of 6,428 Texas
+individual permits (3,316 with a design flow, 1,798 POTW), keyed by NPDES
+id. The outfall layer's NPDES number is the seven digits after "TX", so
+3,595 of its 3,622 permit ids join and 2,916 carry a design flow. The line
+adds "; the permit (NPDES TX0027243, individual NPDES permit,
+administratively continued, POTW, major): design flow 2.25 MGD; actual
+average 2.25 MGD as recorded on the permit (issued 2020-03-18, expires
+2025-03-18), to Guadalupe River Below San Marcos River (EPA ECHO
+ICIS-NPDES, read 2026-09-16) — the flow the facility was permitted for,
+not spare capacity and not a will-serve". Status codes are EPA's (ADC
+administratively continued, EFF effective, EXP expired, TRM terminated,
+PND pending…) and stay beside their documented words. Discharge
+monitoring reports (the per-state `TX_FY20nn_NPDES_DMRS_LIMITS.zip` files
+ECHO also publishes) are not read.
 
 ## Groundwater contamination cases (Texas Groundwater Protection Committee) — files near the parcel
 

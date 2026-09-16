@@ -446,6 +446,118 @@ by id in `pws_areas.meta.json` (`without_geometry`, with the reason: no
 rings at the service, at full precision too); no boundary is drawn for
 them and `pwsarea.py` says nothing about them.
 
+## Public water system sources (TCEQ SWAP layer) — where systems draw water
+
+`build_pws_sources.py` reads TCEQ's public GIS layer of public water
+system sources (developed for the Source Water Assessment and Protection
+program): 18,595 wells with the system id and name, the aquifer code TCEQ
+assigns, the depth and who reported it, the drill date and the operating
+status, and 527 surface intakes with their water body, for 6,207 systems
+(read 2026-09-16) into `data/water/pws_sources.json`. `pwssources.py`
+finds the nearest source at render time and the `pws_sources` site line
+reads "public water sources: nearest TCEQ-mapped source 615 m of the
+centroid in Harris County is a well of 1010013 CITY OF HOUSTON (aquifer
+121EVGL, 2,025 ft deep, drilled 1970, status P); 11 sources of 1 system
+within 1 mi; 70 of 5 within 5 mi (TCEQ SWAP source layer, read
+2026-09-16) — where a system draws water as TCEQ recorded it; not a
+yield, not spare capacity to serve anyone, and not a statement about
+water under this parcel". Codes are TCEQ's own (aquifer and status) and
+stay as codes where the agency publishes no legend. No score reads it.
+
+## Wastewater outfalls (TCEQ outfalls viewer) — where permits discharge
+
+`build_outfalls.py` reads TCEQ's mapped TPDES outfalls: 4,626 points under
+3,631 permits with the permit, outfall and NPDES numbers, the permittee,
+the status and discharge-type codes, the county and the receiving segment
+and basin (read 2026-09-16) into `data/water/outfalls.json`. The
+`outfalls` site line names the nearest outfall and the counts within a
+mile and five, and says what the layer lacks: no permitted flow, no
+reported discharge, no plant capacity, and nearness is not a sewer
+connection. Codes stay as codes where TCEQ publishes no legend.
+
+## Groundwater contamination cases (Texas Groundwater Protection Committee) — files near the parcel
+
+`build_gw_contamination.py` reads TCEQ's Groundwater Contamination Viewer:
+the Committee's active cases as of 2023 (2,869 points after duplicates)
+and its inactive cases (1,850), each with the reporting agency (TCEQ, RRC,
+TAGD…), county, site or file name, file number, a description of the
+contamination, the case date and status codes (read 2026-09-16) into
+`data/water/gw_contamination.json`; the operator field is not carried.
+The `gw_contamination` site line names the nearest active case and the
+counts of active and inactive cases within a mile and two, and says that
+a case is an agency file about a site on a date, not a measurement under
+the parcel, and that inactive means closed or no longer reported, not
+shown clean. No score reads it.
+
+## Groundwater availability model areas (TWDB) — which regional model exists here
+
+`build_gam_boundaries.py` reads TWDB's 15 major-aquifer groundwater
+availability model boundaries (read 2026-09-16) into
+`data/overlays/gam_boundaries.geojson`; the `groundwater_model` site line
+says which model area holds the centroid — the model the desired future
+conditions and modeled available groundwater come from — and that a model
+cell is miles across, so nothing parcel-scale is read from it.
+
+## Desired future conditions (TWDB 2021 joint planning) — what the districts adopted, verbatim
+
+**Source.** TWDB's per-GMA summaries of the 2021 joint-planning cycle
+(`https://www.twdb.texas.gov/groundwater/dfc/docs/summary/GMA{n}_DFC_2021.pdf`,
+linked from `groundwater/dfc/2021jointplanning.asp`, read 2026-09-16), the same
+files `build_mag.py` fetched into `data/mag/raw/`. `build_dfc.py` turns them into
+`data/water/dfc_2021.json`: 348 records — 282 adopted conditions (245 rows of
+statement tables, 117 cells of county- or district-by-aquifer matrices, GMA 15's
+GMA-wide statement) and 66 non-relevant declarations — across 15 GMAs. GMA 5
+(El Paso and Hudspeth) has no groundwater conservation district and so no joint
+planning and no DFC; the store says *not applicable*, not *missing*.
+
+**How the tables are read.** `pdftotext -layout` keeps the columns; the
+printed headers are centred over them, so the builder cuts columns at the
+widest run of blank characters between one header label and the next across
+the table's data lines, splits rows on blank lines (or on dated lines where a
+table prints none, GMA 8's Edwards table), and joins a cell's lines. The
+layouts it handles: county × aquifer × statement × date (GMAs 1, 3, 6, 7),
+aquifer × statement × date (2, 9, 10, 13, 14), district × aquifer × statement
+(4), GCD-or-county × statement (16), a county × aquifer matrix of drawdown
+figures (11, GMA 8's Llano Uplift), a district × aquifer matrix (12), a
+single-aquifer district matrix (12 Yegua-Jackson), GMA-wide aquifer statements
+with a period in the heading (8 Trinity formations), and a GMA-wide statement
+above county rows (15). Footnotes a row points to (`*`) travel with the record
+(`note`: Brazos Valley GCD's 2000–2070 period, Fayette County GCD's two GMAs);
+a `*` on a `--` cell that declares an aquifer non-relevant becomes a
+non-relevant record (Williamson County's Calvert Bluff, 5/6/2022). The notes
+that GMA 8 revised its conditions on 7/26/2022 and GMA 16 on 6/28/2022 are kept
+as `revised` beside `adopted`. Every record carries the file and page.
+
+**What is structured, what stays in words.** `statement` is the summary's
+text as printed (a matrix cell is written out — "134 feet of average drawdown
+from 2011 through 2070, Carrizo, Lost Pines GCD" — and marked `derived_from`
+the heading). `parsed` holds only what the wording states outright: one figure
+of drawdown or recovery in feet (`feet`, `feet_kind`, a `qualifier` such as
+"not to exceed", a `tolerance_feet` where the statement gives ±), a share
+remaining (`percent_remaining`, `percent_of`), the target and baseline years,
+and where the period comes from the table heading rather than the statement,
+`period_source`. A statement with two figures (GMA 13's Yegua-Jackson: 3 feet
+for Gonzales, 1 foot for Karnes) is not reduced to a number; springflow
+conditions, a well's elevation floor, acre-feet per month and subsidence stay
+in words. GMA-wide rows whose statement names counties in its own words ("In
+Uvalde County: …", "in Kendall and Bandera counties") carry
+`statement_counties` and reach those counties only.
+
+**On a parcel.** The `desired_future_conditions` site line (`platform/etl/dfc.py`)
+takes the parcel's county, `parcel.gcd` and `parcel.gma` (or, before the
+groundwater-setting pass has stamped the GMA, the GMAs whose rows name the
+county, and says so), leads with the conditions for the aquifer mapped under
+the parcel — a formation carries its aquifer, so a Trinity parcel in GMA 8 meets
+the Antlers, Glen Rose, Hensell… rows and a Carrizo parcel in GMA 12 meets
+Simsboro and Calvert Bluff — then the county's or district's other conditions,
+the GMA-wide ones, and the aquifers declared non-relevant where the parcel is.
+Every rendering ends by saying what a DFC is not: the districts' planning target
+for the aquifer across the county or district, not a measurement at any well,
+not a permit and not a limit on this parcel's pumping. The explanatory reports
+(`GMA{n}_DFCExpRep_2021.pdf`, on disk in `data/mag/raw/`) hold the
+district-by-district and outcrop/subcrop detail the summaries point to; they are
+not yet read.
+
 ## State water plan (TWDB 2022) — the county's projected demand and need
 
 `build_water_plan.py` reads the 2022 State Water Plan viewer's statewide
@@ -467,6 +579,31 @@ identified need is said as one whose groups project supply to meet
 demand under the plan's drought-of-record assumptions. The 2027 plan's
 draft tables sit beside these on the viewer and are not carried until
 adopted. No score reads it.
+
+## State water plan cycles (TWDB data summary workbooks) — 2027 beside 2022
+
+`build_swp_workbook.py --cycle 2027` reads TWDB's 2027 State Water Plan
+Data Summary Workbook (v1, "based on the 2026 Board-adopted Regional Water
+Plans" in its own version sheet; the 2027 state plan itself is adopted
+after the regional plans) and `--cycle 2022` the 2022 workbook (v4, the
+plan as amended) into `data/water/swp_<cycle>.json`, one document per
+cycle so a cycle is never mistaken for another: per county, population
+and demand by decade (2030–2080) and use type, existing supply, need and
+surplus, recommended strategy supply by decade and strategy type (the
+alternatives kept apart), the largest strategies, the recommended
+projects serving groups in the county with their capital cost and online
+decade (a project serving several counties is listed under each without
+splitting its cost), and the sources sited in the county with their
+availability. Volumes are acre-feet per year and costs dollars, as the
+workbook's column descriptions state and the meta records. `waterplan.py`
+serves the cycle at render time and the `water_plan` line adds a 2027
+clause after its 2022 sentence: "2027 cycle (workbook v1, First version…
+based on the 2026 Board-adopted Regional Water Plans.): demand 314,373
+acre-ft/yr in 2030 and 556,427 in 2080, identified need 5,133 and
+163,755; recommended strategies would supply 51,328 in 2030 and 316,310
+in 2080, led by Municipal conservation (92,702 in 2080)…; 73 recommended
+projects serve groups in the county, capital cost $18,015,666,000,
+largest … — the plan's estimates, not commitments". No score reads it.
 
 ## Watermaster areas (TCEQ) — how diversions are administered here
 

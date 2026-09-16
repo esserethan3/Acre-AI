@@ -488,8 +488,11 @@ score reads it.
    basin WRAP runs TCEQ publishes (URLs recorded above), with the run's
    vintage and assumptions (the water-rights terms themselves are joined).
 3. The DFC statements themselves (per GMA, aquifer and district), once a
-   reading per layout is written and checked; and GMA 5's MAG when TWDB
-   publishes a readable summary.
+   reading per layout is written and checked; TWDB's DFC pages
+   (groundwater/dfc, read 2026-09-16) link no structured table, only the
+   process documents, so the statements live in each GMA's resolution and
+   explanatory report as prose; and GMA 5's MAG when TWDB publishes a
+   readable summary (its GMA page lists none).
 4. Remaining district rules, coastal and levee layers, tariffs,
    wastewater utilization, SSURGO water table (the map-unit key is not
    stamped, so the water-table depth, flooding and ponding frequencies in

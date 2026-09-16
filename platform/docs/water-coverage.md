@@ -91,6 +91,7 @@ The per-county view — which of these stores hold records in each of the
 | Watermaster areas, final-determination watersheds | TCEQ Water Rights Viewer | overlays `watermaster` (4), `fd_watersheds` (56) | — | 2026-09-16 | integrated | `watermaster` line |
 | Water Availability Models (unappropriated flow) | TCEQ WRAP zips per basin | — | 22 basins | 2023-09 status | researched (modelling step, not approximated) | — |
 | Streams and waterbodies | USGS NHD | parcel pass `streams_bulk` | statewide | — | integrated | `streams` line |
+| Land subsidence — regulatory areas, measured GNSS rates, reported area use | Harris-Galveston and Fort Bend subsidence districts | `data/water/subsidence.json` | 5 regulatory areas, 184 GNSS monuments, 150 area-years of reported use | 2021–2025 rates · 2026-09-16 | integrated | `subsidence` line |
 | Subbasins (HUC8) | USGS via TWDB | overlay `huc8` | 208 | 2026-09-15 | integrated | `watershed` line |
 | Stream gauges, annual mean flow | USGS NWIS | `data/water/gauges.json` | 804 sites (549 with flow) | 2026-09-15 | integrated | `gauge` line |
 | Flood categories and crests | NWS NWPS | `data/water/flood_stages.json` | 722 gauges | 2026-09-16 | integrated | `gauge` line |

@@ -43,6 +43,7 @@ DATASETS = (   # key, label, store file, how the county is found
     ("wqp_stations", "Water Quality Portal stations with results", "wqp_stations.json", "county field"),
     ("wqp_measured", "portal stations with a screened measurement", "wqp_results.json via wqp_stations", "county field"),
     ("flow_sites", "gauges and springs with flow statistics", "flow_stats.json", "point"),
+    ("subsidence_gnss", "GNSS monuments with a measured subsidence rate", "subsidence.json", "point"),
     ("bracs_wells", "BRACS salinity records", "bracs.json", "county field, else point"),
     ("pws_sources", "PWS source wells and intakes", "pws_sources.json", "point"),
     ("pws_restrictions", "systems reporting restrictions", "pws_restrictions.json", "county field"),
@@ -156,6 +157,9 @@ def count(cs: Counties) -> tuple[dict, dict]:
     d = _load("flow_stats.json")
     for site in ((d or {}).get("sites") or {}).values():
         add("flow_sites", cs.at(site.get("lat"), site.get("lon")))
+    d = _load("subsidence.json")
+    for st in (d or {}).get("stations") or []:
+        add("subsidence_gnss", cs.at(st.get("lat"), st.get("lon")))
     d = _load("bracs.json")
     for w in (d or {}).get("wells", []):
         n = cs.named(w.get("county")) or cs.at(w.get("lat"), w.get("lon"))

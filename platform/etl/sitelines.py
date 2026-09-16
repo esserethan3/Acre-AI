@@ -55,6 +55,7 @@ import usgsgw                                                             # noqa
 import wqp                                                                # noqa: E402
 import flowstats                                                          # noqa: E402
 import wqpresults                                                         # noqa: E402
+import subsidence                                                         # noqa: E402
 import waterplan                                                            # noqa: E402
 import watermaster                                                          # noqa: E402
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "bulk"))
@@ -2529,6 +2530,22 @@ def evaporation_line(r: dict) -> str | None:
             "not a measurement at this parcel or of any pond on it")
 
 
+def subsidence_line(r: dict) -> str | None:
+    """Land subsidence on the upper Texas coast (subsidence.py, read at
+    render time from location.lat, location.lon): the Harris-Galveston or
+    Fort Bend regulatory area the centroid falls in, that area's own
+    reported groundwater withdrawal, and the nearest GNSS monument's
+    measured movement. A regulatory area is a rule about pumping, an area
+    total is not a tract's supply, and a monument's rate is that
+    monument's, not this parcel's settlement. Silent where no district and
+    no monument is near."""
+    lat, lon = r.get("location.lat"), r.get("location.lon")
+    if lat is None or lon is None:
+        return None
+    body = subsidence.line(lat, lon, r.get("parcel.county"))
+    return f"subsidence: {body}" if body else None
+
+
 def watershed_line(r: dict) -> str | None:
     """The 8-digit hydrologic unit (USGS Watershed Boundary Dataset as TWDB
     serves it; rainfall.py, read at render time from location.lat,
@@ -2591,6 +2608,7 @@ LINES = {
     "rainfall": rainfall_line,
     "springs": springs_line,
     "watershed": watershed_line,
+    "subsidence": subsidence_line,
     "design_storm": design_storm_line,
     "evaporation": evaporation_line,
     "disposal_wells": disposal_wells_line,

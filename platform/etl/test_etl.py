@@ -9705,6 +9705,161 @@ if os.path.exists(_wu.SOURCES_PATH):
           and "reuse" in (_wu.source_clause("Lubbock") or "") and "not a new supply" in (_wu.source_clause("Harris") or ""),
           f"the committed source store covers 254 counties from 2000 and reconciles against the state's own totals ({_wsmm.get('counties')}, {_wsmm.get('years', [None])[:1]})")
 
+# ---------------------------------------------------------------- subsidence: the regulatory area is a rule, the monument's rate is a measurement, the area total is neither
+print("build_subsidence / subsidence.line: area containment over multi-ring polygons, the nearest monument, the area's reported use, and what the line refuses to say")
+import build_subsidence as _bsu                                      # noqa: E402
+import subsidence as _sub                                            # noqa: E402
+
+# Two squares that share no ground, the first published in two separate
+# parts the way Area 1 is, so even-odd casting over the parts is exercised.
+_SUB_FIX = {
+    "meta": {"version": "test", "built": "2026-09-16",
+             "units": {"rate_cm_yr": "centimetres per year, 2021-2025, referenced to GOM25"},
+             "counts": {"areas": 2, "stations": 3}},
+    "areas": [
+        {"key": "hgsd-1", "district": "Harris-Galveston Subsidence District", "district_short": "HGSD",
+         "area": "Area 1", "layer": "t/0", "vertices": 8, "bbox": [-95.0, 29.0, -94.0, 29.6],
+         "rings": [[[-95.0, 29.0], [-94.5, 29.0], [-94.5, 29.2], [-95.0, 29.2]],
+                   [[-94.4, 29.4], [-94.0, 29.4], [-94.0, 29.6], [-94.4, 29.6]]]},
+        {"key": "fbsd-a", "district": "Fort Bend Subsidence District", "district_short": "FBSD",
+         "area": "Area A", "layer": "t/1", "vertices": 4, "bbox": [-96.0, 29.0, -95.6, 29.4],
+         "rings": [[[-96.0, 29.0], [-95.6, 29.0], [-95.6, 29.4], [-96.0, 29.4]]]},
+    ],
+    "stations": [
+        {"name": "AAAA", "lat": 29.10, "lon": -94.75, "start_year": 2000.0, "end_year": 2026.0, "years": 26.0,
+         "total_displacement_cm": -30.0, "rate_cm_yr": 1.20, "rate_class": "C", "operator": "Test District",
+         "plot_url": "https://example.invalid/a.png"},
+        {"name": "BBBB", "lat": 29.50, "lon": -94.20, "start_year": 2010.0, "end_year": 2026.0, "years": 16.0,
+         "total_displacement_cm": 2.0, "rate_cm_yr": -0.30, "rate_class": "E", "operator": "Test University",
+         "plot_url": None},
+        {"name": "CCCC", "lat": 31.00, "lon": -97.00, "start_year": 2015.0, "end_year": 2026.0, "years": 11.0,
+         "total_displacement_cm": -5.0, "rate_cm_yr": 0.40, "rate_class": "E", "operator": "Test DOT",
+         "plot_url": None},
+    ],
+    "groundwater_use_mgd": {"Area 1": {"1976": 155.92, "2024": 30.10, "2025": 27.90}},
+}
+_SUBTMP = tempfile.mkdtemp()
+_sub_path0 = _sub.PATH
+_sub.PATH = os.path.join(_SUBTMP, "subsidence.json")
+with open(_sub.PATH, "w", encoding="utf-8") as fh:
+    _jw.dump(_SUB_FIX, fh)
+_sub.reload()
+
+# containment, including the second part of a two-part area
+check((_sub.area_at(29.1, -94.75) or {}).get("key") == "hgsd-1" and (_sub.area_at(29.5, -94.2) or {}).get("key") == "hgsd-1"
+      and (_sub.area_at(29.2, -95.8) or {}).get("key") == "fbsd-a",
+      "a point in either published part of a multi-part area resolves to that area, and the other district's area to its own")
+check(_sub.area_at(29.3, -94.7) is None and _sub.area_at(31.0, -97.0) is None and _sub.area_at(None, -94.7) is None,
+      "ground between the parts, ground far outside, and a missing coordinate all resolve to no area — the gap is not filled in")
+
+# just outside a mapped edge: the distance is reported, the area is not assigned
+_sube = _sub.edge_distance(29.21, -94.75)
+check(_sube is not None and _sube[0]["key"] == "hgsd-1" and 1000 < _sube[1] < 1300,
+      f"a centroid 0.01 degrees north of the mapped edge is measured against it, not placed inside it: {_sube and round(_sube[1])} m")
+check(_sub.edge_distance(29.4, -94.7) is None, "a point well clear of every mapped edge gets no edge reading at all")
+
+# the nearest monument, and the radius holding
+_subn = _sub.nearest_station(29.11, -94.75)
+check(_subn is not None and _subn[0]["name"] == "AAAA" and _subn[1] < 1500, "the nearest monument is the nearest monument, with its distance")
+check(_sub.nearest_station(29.11, -94.75, 100.0) is None, "a monument outside the radius is not reported as if it were inside it")
+
+# the area's own reported withdrawal: the latest year, never a total of years
+check(_sub.use_latest("Area 1") == (2025, 27.9) and _sub.use_latest("Area A") is None and _sub.use_latest(None) is None,
+      "the latest reported year is used; an area the district publishes no series for gets nothing rather than a zero")
+
+# inside an area: the rule, the area total and the monument, each labelled
+_subl = _sub.line(29.1, -94.75)
+check("HGSD Area 1" in _subl and "regulates groundwater withdrawal here" in _subl
+      and "says nothing about whether this tract is sinking" in _subl,
+      f"inside an area the line names the rule and refuses the inference that the tract is sinking: {_subl[:120]}")
+check("27.9 MGD" in _subl and "across the whole of Area 1 in 2025" in _subl and "never this tract's supply or entitlement" in _subl,
+      "the area's reported withdrawal is given as an area total and explicitly not as the tract's supply")
+check("GNSS station AAAA" in _subl and "1.20 cm/yr (sinking)" in _subl and "30.0 cm of vertical movement across 26.0 years" in _subl
+      and "not this parcel's settlement" in _subl and "not a forecast" in _subl,
+      f"the monument's rate is given as that monument's movement over a stated window: {_subl[-260:]}")
+check("cm/yr" in _subl and "GOM25" in _subl, "the rate carries its unit and its reference frame")
+
+# a rising monument is not reported as sinking
+_subl2 = _sub.line(29.5, -94.2)
+check("0.30 cm/yr (rising)" in _subl2, f"a negative rate is read as uplift, not as subsidence with the sign dropped: {_subl2[-200:]}")
+
+# outside every area but near a mapped edge
+_subl3 = _sub.line(29.21, -94.75)
+check("falls in no published regulatory area" in _subl3 and "outside the mapped edge of HGSD Area 1" in _subl3
+      and "ask the district" in _subl3 and "regulates groundwater withdrawal here" not in _subl3,
+      f"just outside the boundary the line reports the distance and sends the question to the district instead of assigning an area: {_subl3[:200]}")
+
+# far outside the districts, but a monument is near
+_subl4 = _sub.line(31.0, -97.0)
+check("falls in no published regulatory area" in _subl4 and "GNSS station CCCC" in _subl4
+      and "no district permit rule on withdrawal follows from this layer" in _subl4,
+      f"beyond the districts the monument still speaks, and the line says plainly that no permit rule follows: {_subl4[:150]}")
+check(_sub.line(35.0, -101.0) is None, "with neither an area nor a monument near, the line says nothing rather than saying nothing is there")
+
+# the county is context, never an assignment: it can name the district that
+# covers the county, and it cannot put the centroid inside an area.
+check(_sub.line(29.21, -94.75, "Galveston") == _subl3, "the fixture publishes no county coverage, so a county name adds nothing it cannot back")
+_subm_c0 = _sub._load()[0].get("county_coverage")
+_sub._load()[0]["county_coverage"] = {"Galveston": {"districts": {"HGSD": "Harris-Galveston Subsidence District"}}}
+check(_sub.district_for_county("Galveston") == ("HGSD", "Harris-Galveston Subsidence District")
+      and _sub.district_for_county("Galveston County") == ("HGSD", "Harris-Galveston Subsidence District")
+      and _sub.district_for_county("Harris") is None and _sub.district_for_county(None) is None,
+      "a county is matched to its district only where the build measured that district's areas covering it")
+_subl5 = _sub.line(29.21, -94.75, "Galveston")
+check("the tract's county (Galveston) is one the Harris-Galveston Subsidence District covers" in _subl5
+      and "does not settle which area, if any, governs a well here" in _subl5
+      and "regulates groundwater withdrawal here" not in _subl5,
+      f"the county names the district without putting the centroid in an area: {_subl5[:220]}")
+check((_sub.area_at(29.21, -94.75) or {}) == {}, "and the county has not changed what the polygon says")
+if _subm_c0 is None:
+    _sub._load()[0].pop("county_coverage", None)
+else:
+    _sub._load()[0]["county_coverage"] = _subm_c0
+
+# the build's own measured checks, run over the fixture's own stations
+_subsign = _bsu.check_sign(_SUB_FIX["stations"])
+check(_subsign["opposite_sign"] == 3 and _subsign["same_sign"] == 0 and "positive rate is subsidence" in _subsign["reading"],
+      f"the sign convention is measured from the table's own two fields rather than assumed: {_subsign}")
+check(_bsu.check_sign([{"total_displacement_cm": -0.2, "rate_cm_yr": 0.02}])["reading"].startswith("unresolved"),
+      "movement too small to carry a sign leaves the convention unresolved rather than guessed")
+_subring = _bsu.check_rings(_SUB_FIX["areas"], step=0.02)
+check(_subring["hgsd-1"]["rings"] == 2 and _subring["hgsd-1"]["max_rings_at_a_point"] == 1
+      and "separate pieces of land and not holes" in _subring["reading"],
+      f"separate published parts are proved separate before even-odd casting is trusted: {_subring['hgsd-1']}")
+check(_bsu.check_overlap(_SUB_FIX["areas"], step=0.05)["max_areas_at_a_point"] == 1,
+      "no sampled point falls in two regulatory areas, so an assignment is never ambiguous")
+
+_sub.PATH = _sub_path0
+_sub.reload()
+if os.path.exists(_sub.PATH):
+    with open(_sub.PATH, encoding="utf-8") as fh:
+        _subd = _jw.load(fh)
+    _subm = _subd["meta"]
+    check(len(_subd["areas"]) == 5 and {a["key"] for a in _subd["areas"]} == {"hgsd-1", "hgsd-2", "hgsd-3", "fbsd-a", "fbsd-b"},
+          f"the committed store holds the five published regulatory areas: {sorted(a['key'] for a in _subd['areas'])}")
+    check(_subm["overlap_check"]["max_areas_at_a_point"] == 1
+          and all(v["max_rings_at_a_point"] == 1 for k, v in _subm["ring_check"].items() if k != "reading"),
+          "the committed store's own checks say the areas do not overlap and every area's parts are separable")
+    check(_subm["sign_check"]["opposite_sign"] > _subm["sign_check"]["same_sign"] * 5,
+          f"the committed store's sign reading is decisive, not marginal: {_subm['sign_check']}")
+    _subst = _subd["stations"]
+    check(all(s.get("lat") is not None and s.get("lon") is not None and s.get("rate_cm_yr") is not None for s in _subst),
+          "every kept monument has a coordinate and a rate — rows missing either were dropped, not defaulted")
+    check(all(25.0 < s["lat"] < 34.0 and -107.0 < s["lon"] < -93.0 for s in _subst),
+          "every monument sits in Texas")
+    check(all(abs(s["rate_cm_yr"]) < 20.0 for s in _subst) and all((s.get("years") or 1) > 0 for s in _subst),
+          "no monument carries an impossible rate or a non-positive record length")
+    check(len({s["name"] for s in _subst}) == len(_subst), "no monument is counted twice")
+    _subu = _subd["groundwater_use_mgd"]
+    check(len(_subu) == 3 and all(len(v) > 40 for v in _subu.values())
+          and all(float(y) > 1900 and v >= 0 for rows in _subu.values() for y, v in rows.items()),
+          f"each HGSD area carries a long reported-use series with plausible years and no negative volumes: "
+          f"{ {k: len(v) for k, v in _subu.items()} }")
+    for _suba in _subd["areas"]:
+        check(_suba["vertices"] == sum(len(r) for r in _suba["rings"]) and len(_suba["bbox"]) == 4
+              and _suba["bbox"][0] < _suba["bbox"][2] and _suba["bbox"][1] < _suba["bbox"][3],
+              f"{_suba['key']}: the stored vertex count and bounding box match the rings they describe")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

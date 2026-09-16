@@ -10787,8 +10787,13 @@ with open(_rulp, encoding="utf-8") as _fh:
     _ruls = (_yrul.safe_load(_fh) or {}).get("districts") or {}
 check(len(_ruls) >= 20, f"{len(_ruls)} districts have their rules encoded")
 _ver = {k: v for k, v in _ruls.items() if v.get("status") == "VERIFIED"}
-check(all(v.get("source_title") and v.get("as_of") for v in _ver.values()),
-      f"every VERIFIED value names the document it was read from and that document's date ({len(_ver)})")
+check(all(v.get("source_title") and (v.get("as_of") or v.get("undated")) for v in _ver.values()),
+      f"every VERIFIED value names its document and either that document's date or why it has none ({len(_ver)})")
+# One rules document carries no year at all. Saying so beats inventing a date
+# or quietly dropping the district.
+_und = {k: v for k, v in _ver.items() if not v.get("as_of")}
+check(all("re-checked" in (v.get("undated") or "") for v in _und.values()),
+      f"an undated document says its vintage is unknown and asks to be re-checked ({len(_und)})")
 # A rule number in the basis is the standard for what this pass encodes. It is
 # not universal: two earlier entries were read from a rules PDF and from a
 # district's own drought page and cite the document without a rule number,
@@ -10894,6 +10899,35 @@ if _su:
           "Sutton's one acre-foot per acre is the upper of two bounds, the other being the well test")
     check("not something a new applicant may ask for" in _su["historical_use_exception"],
           "and its historical-use exception is marked as an existing-use allowance")
+
+# A rate per acre and a volume per acre are different units, and whether they
+# say the same thing is arithmetic, not assumption.
+_GAL_AF, _MIN_YR = 325851.0, 525600.0
+for _k in ("Llano Estacado Underground Water Conservation District",
+           "South Plains Underground Water Conservation District"):
+    _r = _ruls.get(_k)
+    if _r:
+        _eq = _r["rate_limit_gpm_per_acre"] * _MIN_YR / _GAL_AF
+        _vol = _r["production_limit_afy_per_acre"]
+        check(_vol <= _eq + 0.01,
+              f"{_k.split(' Underground')[0]}'s volume limit does not exceed its own rate limit run flat out "
+              f"({_vol} vs {_eq:.2f} af/ac)")
+_le = _ruls.get("Llano Estacado Underground Water Conservation District")
+if _le:
+    check(abs(_le["production_limit_afy_per_acre"] - 10.0 * _MIN_YR / _GAL_AF) < 0.01,
+          "Llano Estacado's 16.13 af/ac is exactly its 10 gpm/ac run continuously — one limit in two units")
+    check("neither is a second, looser ceiling" in _le["rate_and_volume_are_one_limit"],
+          "and the store says so, so the pair is not read as two separate allowances")
+_sp = _ruls.get("South Plains Underground Water Conservation District")
+if _sp:
+    check(_sp["production_limit_afy_per_acre"] < 5.0 * _MIN_YR / _GAL_AF / 1.5,
+          "South Plains' volume limit binds well below its rate limit's annual equivalent")
+    check("would double what may actually be produced" in _sp["volume_binds_below_the_rate"],
+          "and the store warns that sizing from the rate alone overstates it")
+_fa = _ruls.get("Fayette County Groundwater Conservation District")
+if _fa:
+    check(_fa["status"] == "REPORTED" and "not the adopted rules text" in _fa["why_not_verified"],
+          "a figure read from the district's own summary is REPORTED, not VERIFIED, and says why")
 
 import fetch_district_rules as _fdr                                # noqa: E402
 check(bool(_fdr.TOC.search("3-4.8. APPLICABILITY ................ 116")),

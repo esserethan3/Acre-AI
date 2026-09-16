@@ -1695,7 +1695,33 @@ among them. An empty flag is not proof of adoption; it means nothing in the
 title or the link says otherwise. Nothing flagged is encoded, and a test
 holds that invariant against the whole store.
 
-The store holds 29 of the 101 authorities and the statewide backlog stands
-at 72 — 15 VERIFIED, 10 NO_CAP, 1 PARTIAL, 3 REPORTED. Seven of the
+The four unflagged documents left in that queue then added two more
+distinctions. Llano Estacado UWCD and South Plains UWCD each set a pumping
+RATE per acre and a VOLUME per acre, and whether those say the same thing is
+arithmetic. Llano Estacado's Rule 7.1 caps a well at 10 gallons per minute
+per contiguous acre and its year at 16.13 acre-feet per acre — and 10 gpm
+run continuously is 16.13 acre-feet a year exactly, so the two subsections
+are one constraint in two units rather than a ceiling and a looser one.
+South Plains' Rule 7.1 caps the rate at 5 gallons per minute per acre, whose
+annual equivalent would be 8.07 acre-feet, but caps the year at 4. There the
+volume binds first, at about half the pump-rate equivalent: sizing a well
+from the rate alone would double what may actually be produced. Both are
+recorded with `rate_limit_gpm_per_acre` beside the volume, and a test
+recomputes the conversion rather than trusting the note.
+
+Llano Estacado's document also carries no date at all — not one four-digit
+year anywhere in its text. `undated` says so and asks for the value to be
+re-checked against the district, which is better than inventing a date or
+dropping the district for lacking one.
+
+Fayette County GCD is recorded as REPORTED rather than VERIFIED. The
+document its site links is the district's own four-page "Approved Rules
+Summary for Well Drillers", which quotes a two acre-feet per contiguous acre
+limit but is a summary written for drillers, not the adopted rules, and
+carries no rule number for that provision. The figure is the district's own,
+so it is held; the tier says what was read.
+
+The store now holds 33 of the 101 authorities and the statewide backlog
+stands at 68 — 18 VERIFIED, 10 NO_CAP, 4 REPORTED, 1 PARTIAL. Seven of the
 remaining documents are drafts and need an adopted version located before
 anything in them can be read as a rule.

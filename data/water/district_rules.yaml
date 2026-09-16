@@ -37,6 +37,20 @@
 #   not_unlimited                  where the rules state no limit today but
 #                                  reserve one, so that null does not read as
 #                                  "as much as you like"
+#   rate_limit_gpm_per_acre        a pumping RATE per acre. Not a volume: a
+#                                  rate becomes a yearly quantity only at an
+#                                  assumed duty cycle. Llano Estacado's 10
+#                                  gpm/acre and 16.13 af/acre are the same
+#                                  limit twice (10 x 525,600 / 325,851 =
+#                                  16.13); South Plains' 5 gpm/acre would be
+#                                  8.07 af/acre but its rules cap the year at
+#                                  4, so there the volume binds first
+#   undated                        the document states no adoption, amendment
+#                                  or effective date, so the value's vintage
+#                                  is unknown; better said than invented
+#   why_not_verified               why a value read from the district's own
+#                                  summary rather than its rules text is
+#                                  REPORTED
 #   conditions_threshold_afy_per_acre
 #                                  a per-acre figure above which a permit must
 #                                  carry monitoring and performance criteria.
@@ -387,3 +401,51 @@ districts:
     source_url: "https://pecanvalleygcd.org/"
     as_of: "2023-11-21"
     status: NO_CAP
+  "Llano Estacado Underground Water Conservation District":
+    production_limit_afy_per_acre: 16.13
+    basis: "Rule 7.1 MAXIMUM ALLOWABLE PRODUCTION: '(a) A well or well system may only be permitted to be drilled and/or equipped for the production of a cumulative total of 10 gallons per minute per contiguous acre owned. (b) In no event may a well or well system be operated such that the total annual production exceeds 16.13 acre-feet of water per contiguous acre owned.'"
+    rate_limit_gpm_per_acre: 10.0
+    rate_and_volume_are_one_limit: "16.13 acre-feet per acre per year is exactly 10 gallons per minute per acre run continuously (10 x 525,600 minutes / 325,851 gallons = 16.13). The two subsections state one constraint in two units; neither is a second, looser ceiling"
+    applies_to: "a well or well system, on contiguous acres owned"
+    exempt_gpd: 25000
+    export: "not read in this pass"
+    source_title: "Rules of the Llano Estacado UWCD"
+    source_url: "https://llanoestacadounderground.org/"
+    as_of: null
+    undated: "the rules document carries no adoption, amendment or effective date anywhere in its text — not one four-digit year — so the vintage of this value is unknown and it should be re-checked against the district before use"
+    status: VERIFIED
+  "South Plains Underground Water Conservation District":
+    production_limit_afy_per_acre: 4.00
+    basis: "Rule 7.1: '(a) Maximum allowable production for permitted/grandfathered wells is 5 gallons per minute per contiguous acre owned ... (b) In no event may a well or wells be operated such that the total annual production exceeds 4 acre-feet of water per contiguous acre owned.'"
+    rate_limit_gpm_per_acre: 5.0
+    volume_binds_below_the_rate: "5 gallons per minute per acre run continuously would be 8.07 acre-feet per acre per year; the rules cap the year at 4. The volume limit binds first, at about half the pump-rate equivalent, so sizing a well from the rate alone would double what may actually be produced"
+    applies_to: "permitted and grandfathered wells, on the contiguous tract where the wells are permitted"
+    exempt_gpd: 25000
+    export: "not read in this pass"
+    source_title: "South Plains UWCD Rules, amended 1 September 2009, effective 6 October 2009"
+    source_url: "https://spuwcd.org/"
+    as_of: "2009-10-06"
+    status: VERIFIED
+  "Mid-East Texas Groundwater Conservation District":
+    production_limit_afy_per_acre: 3.00
+    basis: "Rule 6.3 Setting Production Limits, C: 'In no event may the annual production amount exceed three acre feet per year per acre of surface area designated in the application as production area for the well.' The designated production area 'must be owned by the applicant or must be area in which the applicant has acquired groundwater' rights"
+    not_an_entitlement: "Rule 6.3.B: the production limit for a well requiring an operating permit 'shall be set at an annual amount that the District determines does not unreasonably affect existing groundwater and surface water resources or existing permit holders' — three acre-feet per acre is the ceiling on that determination, not the amount granted"
+    applies_to: "wells requiring an operating permit, against the production area designated in the application"
+    exempt_gpd: 25000
+    export: "not read in this pass"
+    source_title: "Mid-East Texas GCD Rules, effective October 24, 2023"
+    source_url: "https://metgcd.org/"
+    as_of: "2023-10-24"
+    status: VERIFIED
+  "Fayette County Groundwater Conservation District":
+    production_limit_afy_per_acre: 2.00
+    basis: "the district's own approved rules SUMMARY, not the rules: 'Excluding wells operated pursuant to a valid Existing and Historic Use Permit, in no event may a well or well system be operated such that the total annual production exceeds two acre-feet of water per contiguous acre owned or operated, or and for which a person can show ownership or possession of groundwater rights, per year. Specific production limitations will be set as a condition of the granted well operating permit.'"
+    applies_to: "wells other than those under an Existing and Historic Use Permit"
+    not_an_entitlement: "the summary says production limits 'will be set as a condition of the granted well operating permit', and that the Board 'reserves the right to establish any production limits necessary on new or existing permits'"
+    why_not_verified: "the document read is the district's four-page 'APPROVED RULES SUMMARY FOR WELL DRILLERS', which quotes the limit but is a summary the district wrote for drillers, not the adopted rules text, and carries no rule number for this provision. The figure is the district's own, so it is recorded; the tier is REPORTED until the rules themselves are read"
+    exempt_gpd: 25000
+    export: "not read in this pass"
+    source_title: "Fayette County Groundwater District, May 4 2026 Approved Rules Summary for Well Drillers"
+    source_url: "https://fayettecountygroundwater.com/"
+    as_of: "2026-05-04"
+    status: REPORTED

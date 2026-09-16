@@ -39,6 +39,7 @@ DATASETS = (   # key, label, store file, how the county is found
     ("gwdb_quality", "GWDB wells with chemistry", "gwdb/wells.parquet", "county field"),
     ("gwdb_construction", "GWDB wells with a construction record", "gwdb_construction.json", "county field"),
     ("gwdb_lithology", "GWDB wells with a driller's log", "gwdb_lithology.json", "county field"),
+    ("gwdb_welltest", "GWDB wells with a recorded well test", "gwdb_welltest.json", "county field"),
     ("usgs_gw_sites", "USGS-measured groundwater sites", "usgs_gwlevels.json", "county field"),
     ("wqp_stations", "Water Quality Portal stations with results", "wqp_stations.json", "county field"),
     ("wqp_measured", "portal stations with a screened measurement", "wqp_results.json via wqp_stations", "county field"),
@@ -143,6 +144,9 @@ def count(cs: Counties) -> tuple[dict, dict]:
     d = _load("gwdb_lithology.json")
     for w in ((d or {}).get("wells") or {}).values():
         add("gwdb_lithology", cs.named(w.get("county")))
+    d = _load("gwdb_welltest.json")
+    for cty in ((d or {}).get("well_county") or {}).values():
+        add("gwdb_welltest", cs.named(cty))
     d = _load("usgs_gwlevels.json")
     for w in (d or {}).get("sites", []):
         add("usgs_gw_sites", cs.named(w.get("county")) or cs.at(w.get("lat"), w.get("lon")))

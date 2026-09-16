@@ -10774,6 +10774,77 @@ if os.path.exists(_dmrp):
                 check("still running" in _hc,
                       f"a fiscal year still running is named as one (FY{_open})")
 
+# ---- the districts' rules, read and encoded
+#
+# The danger this block guards is one mistake: a per-acre number lifted out of
+# a rules PDF and stored as a production cap when the district says it is not
+# one. Sterling County's rules state a 3 acre-feet-per-acre figure and then say
+# in terms that it "is not intended to be considered an indicator of the amount
+# of water to be authorized or permitted" — a regex would have encoded it.
+import yaml as _yrul                                               # noqa: E402
+_rulp = os.path.join(_REPO, "data", "water", "district_rules.yaml")
+with open(_rulp, encoding="utf-8") as _fh:
+    _ruls = (_yrul.safe_load(_fh) or {}).get("districts") or {}
+check(len(_ruls) >= 20, f"{len(_ruls)} districts have their rules encoded")
+_ver = {k: v for k, v in _ruls.items() if v.get("status") == "VERIFIED"}
+check(all(v.get("source_title") and v.get("as_of") for v in _ver.values()),
+      f"every VERIFIED value names the document it was read from and that document's date ({len(_ver)})")
+# A rule number in the basis is the standard for what this pass encodes. It is
+# not universal: two earlier entries were read from a rules PDF and from a
+# district's own drought page and cite the document without a rule number,
+# which the schema's own definition of VERIFIED allows.
+_numbered = [k for k, v in _ver.items()
+             if _re.search(r"(Rule|Section|Definitions|\u00a7)\s*[\d(]", v.get("basis") or "")]
+check(len(_numbered) >= 9, f"{len(_numbered)} of the {len(_ver)} VERIFIED values quote a numbered rule")
+for _k in ("Headwaters Groundwater Conservation District", "Cow Creek Groundwater Conservation District",
+           "Duval County Groundwater Conservation District", "Trinity Glen Rose Groundwater Conservation District"):
+    if _k in _ruls:
+        check(_k in _numbered, f"{_k.split(' Groundwater')[0]}'s value quotes the rule number it came from")
+# a cap is a ceiling, never a grant
+_cap = {k: v for k, v in _ruls.items() if v.get("production_limit_afy_per_acre")}
+check(all(v.get("production_limit_afy_per_acre") > 0 for v in _cap.values()),
+      f"{len(_cap)} districts state a per-acre ceiling, all positive")
+# the figure that is not a cap
+_st = _ruls.get("Sterling County Underground Water Conservation District")
+if _st:
+    check(_st["production_limit_afy_per_acre"] is None and _st["status"] == "NO_CAP",
+          "Sterling County's rules set no per-acre cap, so none is recorded")
+    check(_st.get("permit_threshold_afy_per_acre") == 3.0,
+          "its 3 af/ac figure is kept as a permit threshold instead of being dropped")
+    check("not intended to be considered an indicator" in _st["basis"],
+          "quoting the district's own sentence that the figure is not what will be permitted")
+    check("not a cap" in (_st.get("permit_threshold_means") or ""),
+          "and the field says plainly that a threshold is not a cap")
+# a gallons-per-acre rule converted to acre-feet keeps its arithmetic honest
+_hw = _ruls.get("Headwaters Groundwater Conservation District")
+if _hw:
+    check(abs(_hw["production_limit_afy_per_acre"] - 80000.0 / 325851.0) < 0.001,
+          f"Headwaters' 80,000 gallons per acre per year is {_hw['production_limit_afy_per_acre']} af/ac, "
+          "the conversion the basis shows")
+    check("80,000 gallons per acre per year" in _hw["basis"],
+          "with the district's own figure and unit kept beside the converted one")
+    check("do not automatically receive the maximum" in (_hw.get("not_an_entitlement") or ""),
+          "and the district's own words that a permit does not automatically get the cap")
+
+import fetch_district_rules as _fdr                                # noqa: E402
+check(bool(_fdr.TOC.search("3-4.8. APPLICABILITY ................ 116")),
+      "a contents line is recognised as one")
+check(not _fdr.TOC.search("the total maximum production limit is 0.7 acre-feet/acre/year"),
+      "while a rule is not")
+check(bool(_fdr.DEFN.search("“Maximum Production Capacity” - the maximum production capacity")),
+      "a defined term is recognised, because a topic word often falls inside the term itself")
+check(_fdr._rank("production_limit", "x ....... 12", "")[0]
+      > _fdr._rank("production_limit", "shall not exceed 0.7 acre-feet/acre/year", "")[0],
+      "so a contents line ranks below a rule that states a figure")
+_pasp = os.path.join(_REPO, "data", "water", "district_rule_passages.json")
+if os.path.exists(_pasp):
+    with open(_pasp, encoding="utf-8") as _fh:
+        _pas = json.load(_fh)
+    check("No value moves from this file to that one automatically" in _pas["meta"]["nothing_is_encoded_here"],
+          "the passage store says no value reaches the rules file automatically")
+    check("lead, not a citation" in _pas["meta"]["what_a_passage_is_not"],
+          "and that the rule number beside a passage is a lead, not a citation")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

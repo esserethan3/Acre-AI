@@ -3,14 +3,14 @@
   "built":"2026-09-16",
   "by_status":{
    "DERIVED":1,
-   "FRESH":27,
+   "FRESH":28,
    "NO_DATE":2,
    "ONE_OFF":5,
    "UNDECLARED":11
   },
   "declarations":"data/water/freshness.yaml",
   "note":"published, retrieved and refreshed are three different dates and are never merged. A recheck interval is this platform's decision, not the source's promise.",
-  "stores":46
+  "stores":47
  },
  "stores":[
   {
@@ -326,7 +326,7 @@
    "basis":"observed",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_district_rule_docs.py --build",
-   "bytes":23416,
+   "bytes":172993,
    "derived":false,
    "failures":{},
    "note":"",
@@ -341,14 +341,36 @@
    "status":"FRESH",
    "store":"district_rule_docs.json",
    "superseded_by":"",
-   "version":"district-rule-docs-1"
+   "version":"district-rule-docs-2"
+  },
+  {
+   "age_days":0,
+   "basis":"observed",
+   "basis_note":"",
+   "builder":"python3 platform/bulk/fetch_district_rules.py --build",
+   "bytes":341324,
+   "derived":false,
+   "failures":{},
+   "note":"",
+   "one_off":false,
+   "present":true,
+   "published":"",
+   "recheck_days":180,
+   "refreshed":"2026-09-16",
+   "retrieved":"2026-09-16",
+   "source":"each district's own rules document, at the URL its own site links",
+   "source_cadence":"a district republishes its rules when its board amends them, on no common schedule",
+   "status":"FRESH",
+   "store":"district_rule_passages.json",
+   "superseded_by":"",
+   "version":"district-rule-passages-1"
   },
   {
    "age_days":0,
    "basis":"source states",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_dmr_flows.py --fy <year>",
-   "bytes":952937,
+   "bytes":3858108,
    "derived":false,
    "failures":{},
    "note":"",
@@ -363,7 +385,7 @@
    "status":"FRESH",
    "store":"dmr_flows.json",
    "superseded_by":"",
-   "version":"dmr-flows-1"
+   "version":"dmr-flows-2"
   },
   {
    "age_days":1,
@@ -524,7 +546,7 @@
    "basis":"observed",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_gcd_directory.py --build",
-   "bytes":268205,
+   "bytes":268412,
    "derived":false,
    "failures":{},
    "note":"",

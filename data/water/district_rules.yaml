@@ -15,9 +15,21 @@
 #                   sits in a table this pass did not extract
 #         NO_CAP    the rules were read and set no per-acre production cap
 #                   (permits are set by need, spacing and historic use)
+# Two optional fields keep a ceiling from reading as an entitlement:
+#   not_an_entitlement             the district's own words saying a permit
+#                                  does not automatically get the cap, or that
+#                                  the figure may be reduced
+#   permit_threshold_afy_per_acre  a per-acre figure that only decides when an
+#                                  application needs more evidence. It is NOT a
+#                                  cap: Sterling County's rules say in terms
+#                                  that theirs "is not intended to be considered
+#                                  an indicator of the amount of water to be
+#                                  authorized or permitted", so it is recorded
+#                                  here and production_limit_afy_per_acre is
+#                                  left null.
 # Nothing here is a permit. A district's board decides every operating
 # permit; a value below is the ceiling its own rules state.
-as_of: "2026-09-06"
+as_of: "2026-09-16"
 districts:
   "High Plains UWCD No.1":
     production_limit_afy_per_acre: 1.50
@@ -181,3 +193,58 @@ districts:
     source_url: "https://haysgroundwater.com/drought-management/"
     as_of: "2026-07-21"
     status: VERIFIED
+  "Headwaters Groundwater Conservation District":
+    production_limit_afy_per_acre: 0.245
+    basis: "Rule 7.A.3: 'The Production Cap for all of Kerr County outside the East Kerr Management Zone is up to a maximum of 80,000 gallons per acre per year' (80,000 / 325,851 = 0.245 acre-feet per acre per year). Rule 7.A.1: inside the East Kerr Management Zone the cap is 65,000 gallons per acre per year (0.199 af/ac) for new wells and for tracts subdivided or partitioned after June 15, 2022; Rule 7.A.2: 80,000 gallons per acre per year for East Kerr permits issued before that date"
+    applies_to: "all Operating Permits, non-exempt (permit) wells or aggregates of wells — public retail water supply, agriculture and commercial"
+    not_an_entitlement: "Rule 7.A.4: 'Operating Permits do not automatically receive the maximum allowed by the Production Cap per acre per year.' Rule 7.B lets the Board adjust the cap at any time"
+    exempt_gpd: 25000
+    export: "the rules carry transport-of-groundwater provisions; the permit and fee terms were not read here"
+    source_title: "Headwaters GCD Rules, adopted by the HGCD Board of Directors May 14, 2025"
+    source_url: "https://headwatersgcd.org/"
+    as_of: "2025-05-14"
+    status: VERIFIED
+  "Cow Creek Groundwater Conservation District":
+    production_limit_afy_per_acre: 0.70
+    basis: "Rule 10.2.C: for an application administratively complete after May 16, 2022, 'the total maximum production limit is 0.7 acre-feet/acre/year for contiguous groundwater rights owned or controlled for all aquifers combined, regardless of type or location of use'. Subject to that total, the per-aquifer ceilings are 0.1 af/ac/yr in the Edwards Trinity (Plateau), 0.25 in the Upper Trinity, 0.7 in the Middle Trinity and 0.25 in the Lower Trinity"
+    applies_to: "operating permits, on contiguous groundwater rights owned or controlled; the binding figure for a tract is the lower of the 0.7 combined total and the aquifer the well is completed in"
+    not_an_entitlement: "each per-aquifer limit 'may be less than that amount based on the considerations of 10.2.A. and 10.2.B'"
+    exempt_gpd: 25000
+    export: "the rules carry export provisions; the permit and fee terms were not read here"
+    source_title: "Rules of the Cow Creek Groundwater Conservation District, as amended, effective July 13, 2026"
+    source_url: "https://ccgcd.org/"
+    as_of: "2026-07-13"
+    status: VERIFIED
+  "Duval County Groundwater Conservation District":
+    production_limit_afy_per_acre: 2.00
+    basis: "Rule 11.2.C: 'The Production Limits for New Non-Exempt Wells, other than those for Retail Water Utility Wells, shall be 2 acre-feet/acre/year, effective October 25, 2016'"
+    applies_to: "new non-exempt wells other than retail water utility wells; Rule 11.2.B: the limits in effect when the application is deemed administratively complete are the ones that apply"
+    exempt_gpd: 25000
+    export: "the rules carry export and transport-of-groundwater provisions; the permit and fee terms were not read here"
+    source_title: "Duval County GCD Rules, February 28, 2018 (production limit adopted October 25, 2016 by Board Order)"
+    source_url: "https://duvalcountygcd.org/"
+    as_of: "2018-02-28"
+    status: VERIFIED
+  "Trinity Glen Rose Groundwater Conservation District":
+    production_limit_afy_per_acre: 1.00
+    basis: "Rule 6.5(a): for an application administratively complete after December 14, 2023, 'the maximum groundwater production limit from the Trinity Aquifer shall not exceed 1.0 acre-feet/acre/year for contiguous groundwater rights owned or controlled'"
+    applies_to: "new non-exempt wells and amendments increasing use of an existing non-exempt well, Trinity Aquifer"
+    not_an_entitlement: "Rule 6.5(a)(1): the permit states an authorised rate of production, a maximum gpm not to exceed the permitted annual volume"
+    exempt_gpd: 25000
+    export: "the rules carry export and transport-of-groundwater provisions; the permit and fee terms were not read here"
+    source_title: "Trinity Glen Rose GCD District Rules, as adopted October 16, 2025"
+    source_url: "https://trinityglenrose.com/"
+    as_of: "2025-10-16"
+    status: VERIFIED
+  "Sterling County Underground Water Conservation District":
+    production_limit_afy_per_acre: null
+    basis: "the rules were read and set no per-acre production cap. Rule 3.204(c) uses a per-acre figure only to decide when an application needs more evidence: 'Permit applications or amendments requesting greater than 3 acre-feet of water per year per contiguous acreage owned or served will require additional information. This 3 acre-feet per contiguous acre owned or served metric is solely used for triggering the provision of additional scientific data and is not intended to be considered an indicator of the amount of water to be authorized or permitted. The District does not approve permits solely based on contiguous acreage owned or served.'"
+    permit_threshold_afy_per_acre: 3.0
+    permit_threshold_means: "above this an application must add a hydrogeological report; it is not a cap and not an entitlement. The district says in terms that it is not an indicator of the amount that will be permitted"
+    applies_to: "operating permit applications and amendments"
+    exempt_gpd: 25000
+    export: "the rules carry export provisions; the permit and fee terms were not read here"
+    source_title: "Rules of the Sterling County UWCD, adopted March 09, 2026"
+    source_url: "https://sterlingcountyuwcd.org/"
+    as_of: "2026-03-09"
+    status: NO_CAP

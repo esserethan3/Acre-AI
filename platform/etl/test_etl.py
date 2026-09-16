@@ -9443,6 +9443,30 @@ if os.path.exists(_gp.PATH):
           and all(all(len(v) == 6 and all(isinstance(x, int) and x >= 0 for x in v) for v in a.values()) for c in list(_gp._load()[0]["counties"].values())[:40] for a in c.values()),
           f"the committed store covers the 254 counties from 1980 with six non-negative integer categories per row ({_gpmm.get('counties')}, {_gpmm.get('years', [None])[:1]}, {_gpmm.get('years', [None])[-1:]})")
 
+# ---------------------------------------------------------------- GWDB lithology: the driller's log at the cited well, verbatim and capped
+print("build_gwdb_lithology / gwdbwell.log_clause: intervals in filed order, six shown, the rest counted")
+_gwlx = {"meta": {"version": "test"}, "wells": {"0140301": {"county": "Dallam", "aquifer": "Ogallala", "log": [[0, 60, "Top Soil, Caliche and Sand"], [60, 85, "Clay"], [85, 145, "Medium Sand"], [145, 165, "Clay"], [165, 290, "Fine to Medium Hard Sand - Tk"], [290, 300, "Clay"], [300, 400, "Sand"], [400, 470, "Red Bed"]]},
+                                                 "0200101": {"county": "Bexar", "aquifer": "Edwards", "log": [[0, 20, "Soil"]]}}}
+_gwl_path0 = _gwc.LITHO_PATH
+with open(os.path.join(_wtmp, "gwdb_lithology.json"), "w", encoding="utf-8") as fh:
+    _jw.dump(_gwlx, fh)
+_gwc.LITHO_PATH = os.path.join(_wtmp, "gwdb_lithology.json"); _gwc.reload_litho()
+check(_gwc.log("140301") == _gwlx["wells"]["0140301"]["log"] and _gwc.log("9999999") is None and _gwc.log(None) is None, "logs are found by state well number, zero-padded")
+check(_gwc.log_clause("0140301") == "; the driller's log at that well: 0–60 ft Top Soil, Caliche and Sand; 60–85 ft Clay; 85–145 ft Medium Sand; 145–165 ft Clay; 165–290 ft Fine to Medium Hard Sand - Tk; 290–300 ft Clay; and 2 more intervals to 470 ft (GWDB lithology record) — one driller's description of one hole, not the aquifer's extent or what lies under this parcel"
+      and _gwc.log_clause("0200101", "the well") == "; the driller's log at the well: 0–20 ft Soil (GWDB lithology record) — one driller's description of one hole, not the aquifer's extent or what lies under this parcel"
+      and _gwc.log_clause("9999999") == "",
+      "the log clause shows six intervals, counts the rest to the log's bottom, and is silent without a record")
+_gwc.PATH = os.path.join(_wtmp, "gwdb_construction.json"); _gwc.reload()
+_gwll = _slg.LINES["groundwater_evidence"]({"parcel.gw_checked_m": 3218.0, "parcel.gw_evidence": "level", "parcel.gw_level_ft": 210.4, "parcel.gw_level_date": "2025-03-04", "parcel.gw_level_well_m": 900.0, "parcel.gw_level_well": "0140301", "parcel.gw_level_aquifer": "Ogallala", "parcel.gw_level_same_aquifer": True})
+check("(GWDB construction record)" in _gwll and "; the driller's log at that well: 0–60 ft Top Soil" in _gwll and _gwll.index("construction record") < _gwll.index("driller's log"),
+      "the evidence line puts the driller's log after the construction clause of the measured well")
+_gwc.PATH = _gwc_path; _gwc.reload(); _gwc.LITHO_PATH = _gwl_path0; _gwc.reload_litho()
+if os.path.exists(_gwc.LITHO_PATH):
+    _gwlm = _gwc.litho_meta()
+    check(_gwlm.get("version") == "gwdb-lithology-1" and int(_gwlm.get("wells") or 0) >= 7000 and int(_gwlm.get("intervals") or 0) >= 90000 and _gwlm.get("zip_sha256")
+          and all(a <= b for w in list(_gwc._load_litho()["wells"].values())[:3000] for a, b, _ in w["log"]) and all(len(d) <= 61 for w in list(_gwc._load_litho()["wells"].values())[:3000] for _, _, d in w["log"]),
+          "the committed lithology store names its zip, holds ordered intervals and trimmed descriptions")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

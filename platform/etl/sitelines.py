@@ -865,8 +865,9 @@ def _gw_num(v, digits=1) -> str:
 def groundwater_evidence_line(r: dict) -> str | None:
     """What the nearest TWDB observation wells measured (gwdb_bulk): depth to
     water and its trend, one sample's chemistry against EPA's standards, a
-    pump test's yield, and how each cited well was built (screened or open
-    intervals, blank casing, diameter — gwdbwell.py). Every clause names the
+    pump test's yield, how each cited well was built (screened or open
+    intervals, blank casing, diameter — gwdbwell.py) and the driller's log
+    at the measured well. Every clause names the
     distance, the aquifer match and the date, because the evidence is nearby,
     dated and not this parcel's."""
     if r.get("parcel.gw_checked_m") is None:
@@ -893,6 +894,7 @@ def groundwater_evidence_line(r: dict) -> str | None:
         else:
             s += "; too few years of readings there for a trend"
         s += gwdbwell.clause(r.get("parcel.gw_level_well"), "that well")
+        s += gwdbwell.log_clause(r.get("parcel.gw_level_well"), "that well")
         bits.append(s)
     if r.get("parcel.gw_quality_well") is not None:
         same = r.get("parcel.gw_quality_same_aquifer")

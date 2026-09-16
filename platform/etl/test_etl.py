@@ -10826,6 +10826,44 @@ if _hw:
     check("do not automatically receive the maximum" in (_hw.get("not_an_entitlement") or ""),
           "and the district's own words that a permit does not automatically get the cap")
 
+# A per-acre figure in a rules document can be four different things, and the
+# store keeps them apart by field rather than by hoping the reader notices.
+_cc = _ruls.get("Colorado County Groundwater Conservation District")
+if _cc:
+    check(_cc["production_limit_afy_per_acre"] == 1.0
+          and _cc.get("grandfathered_ceiling_afy_per_acre") == 10.5,
+          "Colorado County's operating-permit limit is 1.0 af/ac and its grandfathered ceiling 10.5, kept apart")
+    check("not a quantity a new applicant may ask for" in _cc["grandfathered_ceiling_means"],
+          "and the larger figure says it is not available to a new applicant")
+_bw = _ruls.get("Brewster County Groundwater Conservation District")
+if _bw:
+    check(_bw["production_limit_afy_per_acre"] is None and _bw["status"] == "NO_CAP",
+          "Brewster caps production in aggregate against the DFC, so no per-acre value is recorded")
+    check("cannot be divided by acreage" in _bw["aggregate_not_per_acre"],
+          "and the store says an aggregate ceiling cannot be divided by acreage to size a well")
+_bz = _ruls.get("Brazoria County Groundwater Conservation District")
+if _bz:
+    check("not limited" in _bz["basis"] and _bz["production_limit_afy_per_acre"] is None,
+          "Brazoria's own rule says aggregate production is not limited")
+    check("not a guarantee of one tomorrow" in _bz["not_unlimited"],
+          "and null is stopped from reading as unlimited: the Board reserves the limit for later")
+_eaa = _ruls.get("Edwards Aquifer Authority")
+if _eaa:
+    check(_eaa["production_limit_afy_per_acre"] is None,
+          "the EAA's per-acre figures are not recorded as a production cap")
+    check("rebuttably presumed to constitute beneficial use" in _eaa["basis"],
+          "because one is a beneficial-use presumption")
+    check("acquiring existing permitted rights" in _eaa["not_a_district_cap"],
+          "and the other distributes rights that already exist in a capped, transferable regime")
+_ctx = _ruls.get("Central Texas Groundwater Conservation District")
+if _ctx:
+    _by = _ctx["production_limit_by_aquifer_afy_per_acre"]
+    check(_ctx["production_limit_afy_per_acre"] == _by["any other aquifer"] == 0.5
+          and _by["Ellenburger-San Saba"] == 1.0,
+          "Central Texas sets a different ceiling per aquifer; the scalar is the one that applies most widely")
+    check("LESSER" in _ctx["basis"],
+          "and the rule makes it the lesser of two amounts, not the amount granted")
+
 import fetch_district_rules as _fdr                                # noqa: E402
 check(bool(_fdr.TOC.search("3-4.8. APPLICABILITY ................ 116")),
       "a contents line is recognised as one")

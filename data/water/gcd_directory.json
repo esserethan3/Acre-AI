@@ -524,8 +524,8 @@
     "square_miles":1481.3,
     "tceq_registry":"http://www15.tceq.texas.gov/crpub/index.cfm?fuseaction=iwr.viewAddnDetail&addn_id=219825822002024&rn=RN101376614"
    },
-   "rules_key":"",
-   "rules_status":"NOT_RESEARCHED",
+   "rules_key":"Brazoria County Groundwater Conservation District",
+   "rules_status":"NO_CAP",
    "twdb_page":"https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo1.asp",
    "twdb_page_group":"A-G",
    "website":"https://www.bcgroundwater.org/"
@@ -681,8 +681,8 @@
     "square_miles":6170.9,
     "tceq_registry":"http://www15.tceq.texas.gov/crpub/index.cfm?fuseaction=iwr.viewAddnDetail&addn_id=696299852002008&rn=RN101248680"
    },
-   "rules_key":"",
-   "rules_status":"NOT_RESEARCHED",
+   "rules_key":"Brewster County Groundwater Conservation District",
+   "rules_status":"NO_CAP",
    "twdb_page":"https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo1.asp",
    "twdb_page_group":"A-G",
    "website":"http://www.westtexasgroundwater.com/"
@@ -918,8 +918,8 @@
     "square_miles":1015.3,
     "tceq_registry":"http://www15.tceq.texas.gov/crpub/index.cfm?fuseaction=iwr.viewAddnDetail&addn_id=981580462005214&rn=RN104710215"
    },
-   "rules_key":"",
-   "rules_status":"NOT_RESEARCHED",
+   "rules_key":"Central Texas Groundwater Conservation District",
+   "rules_status":"VERIFIED",
    "twdb_page":"https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo1.asp",
    "twdb_page_group":"A-G",
    "website":"https://www.centraltexasgcd.org/"
@@ -1462,8 +1462,8 @@
     "square_miles":970.2,
     "tceq_registry":"http://www15.tceq.texas.gov/crpub/index.cfm?fuseaction=iwr.viewAddnDetail&addn_id=903324072007318&rn=RN105371686"
    },
-   "rules_key":"",
-   "rules_status":"NOT_RESEARCHED",
+   "rules_key":"Colorado County Groundwater Conservation District",
+   "rules_status":"VERIFIED",
    "twdb_page":"https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo1.asp",
    "twdb_page_group":"A-G",
    "website":"http://www.ccgcd.net/"
@@ -8462,8 +8462,8 @@
     "square_miles":5154.3,
     "tceq_registry":"http://www15.tceq.texas.gov/crpub/index.cfm?fuseaction=iwr.viewAddnDetail&addn_id=639520302002009&rn=RN108731910"
    },
-   "rules_key":"",
-   "rules_status":"NOT_RESEARCHED",
+   "rules_key":"Edwards Aquifer Authority",
+   "rules_status":"NO_CAP",
    "twdb_page":"https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo3.asp",
    "twdb_page_group":"O-Z and Subsidence Districts",
    "website":"https://www.edwardsaquifer.org/"
@@ -8601,16 +8601,16 @@
   "counties_note":"`overlay.counties` is the set of counties the district's own mapped boundary covers by polygon intersection, slivers under about a tenth of a square mile listed separately. It is a boundary fact, not a statement about where the district's rules apply.",
   "districts":101,
   "fetched":{
-   "A-G":"2026-09-16T20:39Z",
-   "H-N":"2026-09-16T20:39Z",
-   "O-Z and Subsidence Districts":"2026-09-16T20:39Z"
+   "A-G":"2026-09-16T21:05Z",
+   "H-N":"2026-09-16T21:05Z",
+   "O-Z and Subsidence Districts":"2026-09-16T21:05Z"
   },
   "matched_to_overlay":101,
   "note":"A directory, not a rules compilation. Websites, enabling acts and management plans only; no production limit, spacing distance, permit threshold or fee is stated here. A management plan is not a district's rules.",
   "other_authorities":3,
   "overlay_features":101,
   "overlay_unmatched":[],
-  "rules_held":20,
+  "rules_held":25,
   "source":"Texas Water Development Board \u2014 Groundwater Conservation District Information",
   "source_urls":{
    "A-G":"https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo1.asp",

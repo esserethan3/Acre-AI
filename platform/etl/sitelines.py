@@ -46,6 +46,8 @@ import pwssources
 import evaporation                                                          # noqa: E402
 import pwsarea                                                              # noqa: E402
 import pwsrestrict                                                          # noqa: E402
+import waterloss                                                            # noqa: E402
+import wateruse                                                           # noqa: E402
 import waterplan                                                            # noqa: E402
 import watermaster                                                          # noqa: E402
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "bulk"))
@@ -2063,7 +2065,7 @@ def water_system_line(r: dict) -> str | None:
         facts = pwsarea.describe_system(s)
         when = f", boundary updated {a['updated']}" if a.get("updated") else ""
         flag = "" if a["active"] else " (TWDB flags the boundary inactive)"
-        parts.append(f"{a['pwsid']} {a['name']}{flag}{when}" + (f" — SDWIS: {facts}" if facts else " — no SDWIS inventory record read") + pwsrestrict.clause(a["pwsid"]))
+        parts.append(f"{a['pwsid']} {a['name']}{flag}{when}" + (f" — SDWIS: {facts}" if facts else " — no SDWIS inventory record read") + pwsrestrict.clause(a["pwsid"]) + waterloss.clause(a["pwsid"]))
     more = f"; {len(areas) - 2} more overlapping area{'s' if len(areas) > 3 else ''} not listed" if len(areas) > 2 else ""
     sv = pwsarea.systems_meta().get("retrieved")
     return (f"water system: the centroid lies inside the mapped service area of {'; and of '.join(parts)}{more} "
@@ -2071,6 +2073,19 @@ def water_system_line(r: dict) -> str | None:
             f"the boundary: not a will-serve commitment, not an available-capacity figure and not a tap; the system's own capacity statement is the record to request{ccn_note}"
             + ("" if any(pwsrestrict.restriction(a["pwsid"]) for a in areas[:2]) else
                ("; the system is not on TCEQ's list of systems reporting water-use restrictions — a list systems report themselves onto, so not a finding that none is in force" if pwsrestrict.meta() else "")))
+
+
+def water_use_line(r: dict) -> str | None:
+    """The county's TWDB water use estimates (wateruse.py over
+    data/water/water_use.json, read at render time from parcel.county):
+    the latest year's total by category, the change since 2000, and the
+    adopted 2026 regional plan's demand projections. County totals of
+    surveyed and estimated use — never a permit, a supply available to this
+    parcel, or a finding about it."""
+    cty = r.get("parcel.county")
+    if not _named(cty):
+        return None
+    return wateruse.line(str(cty))
 
 
 def water_plan_line(r: dict) -> str | None:
@@ -2515,6 +2530,7 @@ LINES = {
     "watermaster": watermaster_line,
     "ccn_release": ccn_release_line,
     "water_system": water_system_line,
+    "water_use": water_use_line,
     "water_plan": water_plan_line,
     "gauge": gauge_line,
     "reservoir": reservoir_line,

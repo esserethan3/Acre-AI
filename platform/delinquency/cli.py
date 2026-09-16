@@ -621,10 +621,15 @@ def cmd_sales(args) -> int:
     """A tax-sale list, statewide, as a partial signal per county it names.
     Never a records request, never a roll: see salelist.py's docstring.
     --provider mvba reads the second publisher's monthly bid sheets and
-    in-trust lists (mvba.py) under their own artifact kind."""
+    in-trust lists (mvba.py) under their own artifact kind; --provider pbfcm
+    reads the third publisher's county sale sheets (pbfcm.py) under theirs."""
     if getattr(args, "provider", "lgbs") == "mvba":
         import mvba as MV
         res = MV.run_all(args.county or None, dry=args.dry_run, from_manifest=args.from_manifest)
+        return 0 if res.get("ok") else 1
+    if getattr(args, "provider", "lgbs") == "pbfcm":
+        import pbfcm as PB
+        res = PB.run_all(args.county or None, dry=args.dry_run, from_manifest=args.from_manifest)
         return 0 if res.get("ok") else 1
     import salelist as SL
     res = SL.run_all(args.county or None, dry=args.dry_run, from_file=args.from_file, from_manifest=args.from_manifest)
@@ -669,7 +674,7 @@ def main() -> int:
     s = sub.add_parser("sales", help="the delinquent-tax counsel's tax-sale list, as a partial signal per county")
     s.add_argument("--county", action="append"); s.add_argument("--dry-run", action="store_true")
     s.add_argument("--from-file"); s.add_argument("--from-manifest")
-    s.add_argument("--provider", default="lgbs", choices=["lgbs", "mvba"], help="which publisher's list: lgbs (taxsales.lgbs.com) or mvba (mvbalaw.com)")
+    s.add_argument("--provider", default="lgbs", choices=["lgbs", "mvba", "pbfcm"], help="which publisher's list: lgbs (taxsales.lgbs.com), mvba (mvbalaw.com) or pbfcm (pbfcm.com)")
     s.set_defaults(fn=cmd_sales)
     s = sub.add_parser("directory"); s.add_argument("counties", nargs="*"); s.set_defaults(fn=cmd_directory)
     s = sub.add_parser("discover"); s.add_argument("counties", nargs="*")

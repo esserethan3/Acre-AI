@@ -796,6 +796,15 @@ counties:
     county_name: Bandera
     county_fips: '48019'
     research_status: RECORDS_REQUEST_REQUIRED
+    sale_list:
+      pbfcm_account_form:
+        form: prop_id_crosswalk
+        regex: '\s(\d{6})\s*$'
+        measured: on PBFCM's 2026-10-06 Bandera sheet, 3 of 3 six-digit accounts at the row's end are prop_ids in
+          the Bandera crosswalk built from the district's certified roll (63,276 keys), and all 3 apns are in
+          ACRE's Bandera index
+        measured_on: '2026-09-16'
+        because: the sheet's Account column is the district prop_id; the county's crosswalk joins it to the apn
     primary_collector:
       name: Andrea Jankoski
       type: county_tax_office
@@ -1571,6 +1580,14 @@ counties:
     county_name: Brazoria
     county_fips: '48039'
     research_status: RECORDS_REQUEST_REQUIRED
+    sale_list:
+      pbfcm_account_form:
+        form: property_id
+        regex: '\b\d{4}-\d{4}-\d{3}\b'
+        measured: on PBFCM's 2026-10-06 Brazoria sheet, 16 of 16 property-id tokens (9999-9999-999) are apns in
+          ACRE's Brazoria index (171,222 parcels on 2026-09-16)
+        measured_on: '2026-09-16'
+        because: the sheet's Property ID column is the district property id ACRE holds as the apn
     primary_collector:
       name: Brazoria County Tax Assessor-Collector
       type: county_tax_office
@@ -8306,6 +8323,16 @@ counties:
     county_name: Harris
     county_fips: '48201'
     research_status: CONFIRMED_PORTAL
+    sale_list:
+      pbfcm_account_form:
+        form: hcad13
+        regex: '\b\d{13}\b'
+        measured: on PBFCM's 2026-10-06 Harris sheets (constable precincts 1, 2, 3, 4, 5 and 8), 38 distinct
+          13-digit tokens, 21 of them apns in ACRE's Harris index (536,511 accounts held on 2026-09-16); the
+          13-digit HCAD account IS ACRE's Harris apn, so a token found is an exact key and one not found is a
+          parcel the index does not hold, never a guess
+        measured_on: '2026-09-16'
+        because: the Houston office prints the HCAD account beside each tract; the same key taxroll_import uses
     primary_collector:
       name: Harris County Tax Assessor-Collector
       type: county_tax_office
@@ -8778,6 +8805,17 @@ counties:
     county_name: Hidalgo
     county_fips: '48215'
     research_status: RECORDS_REQUEST_REQUIRED
+    sale_list:
+      pbfcm_account_form:
+        form: geo_id_dashless
+        regex: '\b[A-Z]\d{15}\b'
+        dashes: [5, 7, 10, 14]
+        measured: on PBFCM's 2026-10-06 Hidalgo sheet, 8 of 8 sixteen-character tokens are Hidalgo CAD geo ids
+          once dashes are restored at the fifth, seventh, tenth and fourteenth characters (L100000002001700
+          becomes L1000-00-002-0017-00); the index's 327,151 apns give 327,151 distinct dashless keys, so the
+          restoration is one-to-one
+        measured_on: '2026-09-16'
+        because: the Rio Grande Valley office prints the district geo id without its dashes; ACRE's Hidalgo apn is the dashed geo id
     primary_collector:
       name: Hidalgo County Tax Assessor-Collector
       type: county_tax_office

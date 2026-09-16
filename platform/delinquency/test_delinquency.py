@@ -2161,6 +2161,100 @@ finally:
     C.RAW, C.LEDGER = _C2RAW, _C2LED
 check(C.HOST_INTERVAL_S.get("mvbalaw.com") == 10.0, "the firm's stated crawl delay of ten seconds is honoured")
 
+# ------------------------------------------- the third publisher: PBFCM's county sale sheets under measured rules
+section("PBFCM's county sale sheets: a third provider, read only under a county's measured account rule")
+import pbfcm as PB                         # noqa: E402
+from datetime import date as _pbdate       # noqa: E402
+# A Houston-office sheet in the layout the firm prints: the notice, then the
+# labelled table with the 13-digit account at the row's end. Names and legals
+# here are invented; the amounts are not balances.
+_pbsheet = """
+                 FIXTURE COUNTY PCT 1 TAX SALE OCTOBER 6TH, 2026
+                        LOCATION: Fixture City Hall
+1) Tax foreclosure sales are conducted by the Sheriff or Constable of the county.
+        Cause No:                              LEGAL DESCRIPTION
+      District Court:     Style of Suit:          (AS APPRAISAL DISTRICT):   Adjudged     Estimated    HCAD Account #
+     Judgment Date:                                                            Value:      Minimum:
+        202476163
+ 1.                Nobody v Fixture           LT 14 BLK 12 NOWHERE ADDN      $811,250.00   $60,791.28      0551790000014
+    133RD DISTRICT COURT
+        202476164
+ 2.                Nobody Else v Fixture      LT 2 BLK 3 SOMEWHERE ADDN      $101,000.00    $9,100.00      0551790000015
+"""
+_rule13 = {"form": "hcad13", "regex": r"\b\d{13}\b", "measured": "2 of 2 on the fixture"}
+_pbl, _pbp, _pbh = PB.parse_document(_pbsheet, _rule13)
+check(_pbp == [] and _pbh["sale_date"] == "2026-10-06" and _pbh["min_bids"] == 4 and [x["accounts"] for x in _pbl] == [["0551790000014"], ["0551790000015"]],
+      f"a labelled sheet yields its accounts in order, its title date and its minimum-bid count: {_pbp} {_pbh}")
+check(PB.parse_document(_pbsheet, None)[1] == ["no measured account rule for this county's sheet in the registry (sale_list.pbfcm_account_form)"],
+      "without a measured rule nothing is read and the reason is stated")
+check("no account token under the county's rule" in " ".join(PB.parse_document(_pbsheet, {"form": "x", "regex": r"\bZZZ\d{3}\b", "measured": "m"})[1]),
+      "a rule that finds nothing is a problem, not an empty acceptance")
+_notice = "FIXTURE COUNTY TAX SALE OCTOBER 6, 2026\n1) Terms only. Cause No: none listed 0551790000014\n"
+check("a notice without a list" in " ".join(PB.parse_document(_notice, _rule13)[1]), "a notice with no minimum-bid amounts is not a list")
+check(PB.parse_document("Terms of sale\nnothing dated", _rule13)[1][0] == "the sheet states no sale date in its title", "an undated sheet is a problem")
+check(PB.restore_dashes("L100000002001700", (5, 7, 10, 14)) == "L1000-00-002-0017-00" and PB.restore_dashes("X", ()) == "X", "dashes are restored where the rule says")
+# The page: in-window sales only, precinct and district names resolved, unknown names reported once.
+_reg_pb = {"Fixture": {"county_fips": "48999", "sale_list": {"pbfcm_account_form": _rule13}},
+           "Jasper": {"county_fips": "48241"}, "Fort Bend": {"county_fips": "48157"}, "Broken": {"county_fips": "48998"}}
+_pbpage = ('<a href="docs/taxdocs/sales/10-2026fixturepct1taxsale.pdf">Fixture Pct 1</a>'
+           '<a href="docs/taxdocs/sales/10-2026kirbyvilletaxsale.pdf">Kirbyville</a>'
+           '<a href="docs/taxdocs/sales/11-2026fortbendtaxsale.pdf">Fort Bend</a>'
+           '<a href="docs/taxdocs/sales/01-2024fixturetaxsale.pdf">old</a>'
+           '<a href="docs/taxdocs/sales/10-2026brokentaxsale.pdf">Broken</a>'
+           '<a href="docs/taxdocs/sales/10-2026nowheretaxsale.pdf">Nowhere</a>'
+           '<a href="docs/taxdocs/sales/03-17-2025lulingmanufacturedhomesale.pdf">Luling</a>')
+_pblinks, _pbprob = PB.page_links(_pbpage, _reg_pb, today=_pbdate(2026, 9, 16))
+check([(l["county"], l["name"], l["year"], l["month"]) for l in _pblinks] == [("Broken", "broken", 2026, 10), ("Fixture", "fixturepct1", 2026, 10), ("Fort Bend", "fortbend", 2026, 11), ("Jasper", "kirbyville", 2026, 10)]
+      and _pbprob == ["the page links 'nowhere' for 10-2026, which is not a Texas county this registry knows"],
+      f"the page yields in-window tax sales with their counties resolved; a past sale and a manufactured-home sale are skipped; an unknown name is a problem: {_pblinks} {_pbprob}")
+# Records: no money, no year, suit confirmed, the stage in words, no point, no PII; Hidalgo's dashes restored as a property id.
+_pbrows = PB.rows_for("Fixture", {"Fixture|fixturepct1": {"accepted": True, "name": "fixturepct1", "sale_date": "2026-10-06", "url": "u", "sha256": "s", "path": "p", "min_bids": 4, "listings": _pbl}})
+check(len(_pbrows) == 2 and {r["account_nbr"] for r in _pbrows} == {"0551790000014", "0551790000015"}, "one row per document and account")
+_pbrecs, _pbrej, _pbexc, _pbpts = PB.records_for("Fixture", "48999", _pbrows, {"source_date": "2026-09-16", "retrieved_at": "2026-09-16T00:00:00+00:00", "registry_cfg": _reg_pb["Fixture"]})
+check(len(_pbrecs) == 2 and all(r.total_due is None and r.tax_year is None and r.source_property_id is None for r in _pbrecs), "a minimum bid is never a balance; no year is asserted")
+check(all(r.delinquent_status == S.STATUS_SALE and r.tax_suit_evidence == S.SUIT_CONFIRMED and r.tax_sale_status for r in _pbrecs)
+      and _pbrecs[0].tax_sale_stage == "scheduled for tax sale on 2026-10-06", "every record is a scheduled sale under a confirmed suit")
+check(_pbpts == {} and all(getattr(r, f, None) in (None, "", [], {}) for r in _pbrecs for f in S.PII_FIELDS), "no point, and no name, legal or address reaches a record")
+_hidcfg = {"county_fips": "48215", "sale_list": {"pbfcm_account_form": {"form": "geo_id_dashless", "regex": r"\b[A-Z]\d{15}\b", "dashes": [5, 7, 10, 14], "measured": "8 of 8"}}}
+_hidrec = PB.records_for("Hidalgo", "48215", [{"uid": "u", "account_nbr": "L100000002001700", "sale_date": "2026-10-06"}], {"registry_cfg": _hidcfg})[0][0]
+check(_hidrec.source_property_id == "L1000-00-002-0017-00" and "geo_id_dashless" in (_hidrec.property_id_rule or ""), "a dashless geo id is carried restored, under the rule's name")
+check(PB.records_for("Broken", "48998", _pbrows, {"registry_cfg": {}})[1][0]["reason"] == "no measured PBFCM account rule for this county in the registry", "no rule, no record")
+# The read: a county without a rule is fetched and not accepted; a read with one unaccepted document is not complete; a replay keeps its date.
+_pbraw = os.path.join(_TMP, "pbfcm_raw"); os.makedirs(_pbraw, exist_ok=True)
+_pbdocs = {"https://www.pbfcm.com/docs/taxdocs/sales/10-2026fixturepct1taxsale.pdf": _pbsheet,
+           "https://www.pbfcm.com/docs/taxdocs/sales/10-2026brokentaxsale.pdf": _pbsheet.replace("FIXTURE COUNTY PCT 1", "BROKEN COUNTY")}
+_pbpage2 = ('<a href="docs/taxdocs/sales/10-2026fixturepct1taxsale.pdf">Fixture Pct 1</a>'                       # the read: only counties the fixture registry knows
+            '<a href="docs/taxdocs/sales/10-2026brokentaxsale.pdf">Broken</a>'
+            '<a href="docs/taxdocs/sales/01-2024fixturetaxsale.pdf">old</a>')
+def _pbfetch(url, key, *, filename=None, expect=None):
+    body = _pbpage2 if url == PB.PAGE else _pbdocs.get(url)
+    if body is None:
+        return {"ok": False, "error": "HTTP 404"}
+    pth = os.path.join(_pbraw, filename or "x")
+    with open(pth, "w", encoding="utf-8") as fh:
+        fh.write(body)
+    return {"ok": True, "path": pth, "sha256": hashlib.sha256(body.encode()).hexdigest(), "bytes": len(body)}
+_reg_pb2 = {"Fixture": _reg_pb["Fixture"], "Broken": _reg_pb["Broken"]}
+_C3RAW, _C3LED = C.RAW, C.LEDGER
+C.RAW, C.LEDGER = _pbraw, os.path.join(_pbraw, "ledger.json")
+try:
+    _pbsnap = PB.fetch_statewide(fetch=_pbfetch, text_of=lambda p: open(p, encoding="utf-8").read(), registry=_reg_pb2, today=_pbdate(2026, 9, 16))
+    check(_pbsnap["ok"] and _pbsnap["complete"] is False and _pbsnap["docs"]["Fixture|fixturepct1"]["accepted"]
+          and not _pbsnap["docs"]["Broken|broken"]["accepted"] and "no measured account rule" in _pbsnap["docs"]["Broken|broken"]["problems"][0],
+          "the county with a measured rule is accepted; the county without one is fetched, retained and not accepted; the read is not complete")
+    check(os.path.exists(_pbsnap["manifest"]) and "Broken|broken" in json.load(open(_pbsnap["manifest"]))["docs"], "the manifest records the unaccepted document")
+    _reg_pb2["Broken"] = {"county_fips": "48998", "sale_list": {"pbfcm_account_form": _rule13}}
+    _pbsnap2 = PB.fetch_statewide(fetch=_pbfetch, text_of=lambda p: open(p, encoding="utf-8").read(), registry=_reg_pb2, today=_pbdate(2026, 9, 16))
+    check(_pbsnap2["complete"] is True and _pbsnap2["fresh"], "every in-window document accepted makes the read complete")
+    _pbrep = PB.fetch_statewide(from_manifest=_pbsnap2["manifest"], text_of=lambda p: open(p, encoding="utf-8").read(), registry=_reg_pb2)
+    check(_pbrep["fresh"] is False and _pbrep["retrieved_at"] == _pbsnap2["retrieved_at"] and len(_pbrep["docs"]["Fixture|fixturepct1"]["listings"]) == 2,
+          "a replay keeps the original read's date and re-reads the retained documents")
+    _pbbad = PB.fetch_statewide(fetch=lambda url, key, *, filename=None, expect=None: {"ok": False, "error": "HTTP 503"}, registry=_reg_pb2)
+    check(not _pbbad["ok"] and not _pbbad["complete"], "the page not fetching is a read nobody may act on")
+finally:
+    C.RAW, C.LEDGER = _C3RAW, _C3LED
+check(C.HOST_INTERVAL_S.get("pbfcm.com") == 10.0, "the firm's host is read at ten-second intervals")
+
 # ------------------------------------------- the county's own control totals, three more vendors
 section("three more counties' own control totals: ACT's TRW summary, Tarrant's Stats.txt, Collin's AS member")
 import reconcile as RC2, zipfile as _zf

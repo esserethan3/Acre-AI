@@ -420,12 +420,21 @@ LINEBARGER = Provider(key=RAW_KEY, kind=KIND, name=PROVIDER, site="taxsales.lgbs
 
 # ---------------------------------------------------------------- geometry
 
-def identifier_basis(county: str, cfg: dict, crosswalk) -> tuple[str, str]:
+def identifier_basis(county: str, cfg: dict, crosswalk, kind: str | None = None) -> tuple[str, str]:
     """What says the listing's account number names an ACRE parcel at all.
-    In order of strength: the county's crosswalk; a measured account rule in
-    normalize.py; the registry's research statement of the collector's
-    account; and, failing all three, verbatim equality of the two strings —
-    a basis the listings themselves must establish (MIN_CORROBORATED_DEFAULT_BASIS)."""
+    In order of strength: a rule measured for this provider's sheet in the
+    registry (sale_list.pbfcm_account_form for the PBFCM sheets, which each
+    office writes differently; sale_list.mvba_account_form otherwise); the
+    county's crosswalk; a measured account rule in normalize.py; the
+    registry's research statement of the collector's account; and, failing
+    all of those, verbatim equality of the two strings — a basis the listings
+    themselves must establish (MIN_CORROBORATED_DEFAULT_BASIS)."""
+    if kind == "pbfcm":
+        pform = ((cfg or {}).get("sale_list") or {}).get("pbfcm_account_form") or {}
+        if pform.get("regex") and pform.get("measured"):
+            return "rule", (f"a measured rule in the registry (sale_list.pbfcm_account_form, {pform.get('form', 'rule')}): "
+                            f"{pform['measured']}"
+                            + (f"; a crosswalk of {len(crosswalk):,} keys answers the rest" if crosswalk else ""))
     form = ((cfg or {}).get("sale_list") or {}).get("mvba_account_form") or {}
     if form.get("prop_id_then_digits"):
         return "rule", (f"a measured rule in the registry (sale_list.mvba_account_form): the sheet's account is the district "
@@ -523,7 +532,7 @@ def run_county(county: str, cfg: dict, rows: list, source: dict, *, dry: bool = 
     records, dupes = M.dedupe(records)
     keys = M.ParcelKeys.from_index(county, index_dir)
     crosswalk = M.load_crosswalk(county)
-    basis, basis_text = identifier_basis(county, cfg, crosswalk)
+    basis, basis_text = identifier_basis(county, cfg, crosswalk, kind=provider.kind)
     records, not_real = M.split_by_master(records, crosswalk, county)
     report = M.match_records(records, keys, crosswalk=crosswalk, crosswalk_only=bool(ing.get("crosswalk_only")))
     report["duplicates"] = dupes

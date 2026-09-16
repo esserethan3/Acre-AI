@@ -440,7 +440,8 @@ SALE_INDEX_COLUMN = "parcel.tax_sale_stage"
 # <fips>_<kind>_qa.json, and the statewide read's ledger key. A county named
 # by both is one county in the signal; its parcels are the union.
 SALE_KINDS = {"sales": {"provider": "Linebarger", "ledger": "Linebarger:TX", "command": "cli.py sales"},
-              "mvba": {"provider": "MVBA", "ledger": "MVBA:TX", "command": "cli.py sales --provider mvba"}}
+              "mvba": {"provider": "MVBA", "ledger": "MVBA:TX", "command": "cli.py sales --provider mvba"},
+              "pbfcm": {"provider": "PBFCM", "ledger": "PBFCM:TX", "command": "cli.py sales --provider pbfcm"}}
 SALE_MEANS = {
     SALE_STAGE: "the delinquent-tax counsel's tax-sale list names parcels here and the run's gate passed "
                 "(reports/tax_delinquency/<fips>_sales_qa.json publishable, at least one listing attached to a parcel) — "

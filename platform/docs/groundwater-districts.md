@@ -14,9 +14,9 @@ Between them their mapped boundaries cover **225 of the 254 counties**. The rest
 |---|---|---|
 | VERIFIED | 26 | the district's own rule text was read and the value is quoted with its rule |
 | PARTIAL | 1 | the rules were read and set a per-acre cap, but the figure sits in a table not yet extracted |
-| NO_CAP | 14 | the rules were read and set no per-acre production cap — **not** "production is unlimited" |
+| NO_CAP | 15 | the rules were read and set no per-acre production cap — **not** "production is unlimited" |
 | REPORTED | 4 | a secondary source or the district's summary states it; the rule text has not been read here |
-| NOT_RESEARCHED | 56 | nobody here has read this district's rules |
+| NOT_RESEARCHED | 55 | nobody here has read this district's rules |
 
 Topic coverage across all 101 authorities — a blank is a rule nobody here has read, never a rule the district does not have:
 
@@ -24,11 +24,11 @@ Topic coverage across all 101 authorities — a blank is a rule nobody here has 
 |---|---:|---:|
 | production limit | 29 | 72 |
 | spacing / tract size | 3 | 98 |
-| permit threshold | 44 | 57 |
+| permit threshold | 45 | 56 |
 | curtailment / moratorium | 1 | 100 |
-| export | 45 | 56 |
+| export | 46 | 55 |
 | management zones | 0 | 101 |
-| adopted / amended | 44 | 57 |
+| adopted / amended | 45 | 56 |
 
 ## The backlog, by authority
 
@@ -63,6 +63,7 @@ Topic coverage across all 101 authorities — a blank is a rule nobody here has 
 | Victoria County Groundwater Conservation District | 6 | VERIFIED | production limit, permit threshold, export, adopted / amended | [Victoria County Groundwater Conservation District Rules of t](https://www.vcgcd.org/files/877fb8ed0/VCGCD+-+Rules+of+the+District+-+Adopted+20241018.pdf) | read the remaining topics | [district site](https://www.vcgcd.org/) |
 | Wintergarden Groundwater Conservation District | 6 | VERIFIED | production limit, permit threshold, export, adopted / amended | [Wintergarden GCD Official District Rules and Regulations, ad](https://wgcd.net/wp-content/uploads/2026/05/Rules-5-13-2026.pdf) | read the remaining topics | [district site](https://wgcd.net/) |
 | Upper Trinity Groundwater Conservation District | 12 | PARTIAL | production limit, spacing / tract size, permit threshold, export, adopted / amended | [Upper Trinity GCD District Rules, as adopted 22 February 202](https://uppertrinitygcd.com/rules/) | extract the figure from the rules table | [district site](https://uppertrinitygcd.com/) |
+| Barton Springs/Edwards Aquifer Conservation District | 3 | NO_CAP | permit threshold, export, adopted / amended | [Barton Springs/Edwards Aquifer Conservation District Rules &](https://bseacd.org/uploads/Rules-and-Bylaws-Volume-1-08.14.2025_FINAL-1.pdf) | read the remaining topics | [district site](http://www.bseacd.org) |
 | Bluebonnet Groundwater Conservation District | 11 | NO_CAP | permit threshold, export, adopted / amended | [Rules of the Bluebonnet GCD, approved 13 April 2023](https://www.bluebonnetgroundwater.org/regulations/) | read the remaining topics | [district site](http://www.bluebonnetgroundwater.org) |
 | Brazoria County Groundwater Conservation District | 4 | NO_CAP | permit threshold, export, adopted / amended | [Brazoria County GCD Rules, last amended December 14, 2023](https://bcgcd.org/) | read the remaining topics | [district site](https://www.bcgroundwater.org/) |
 | Brazos Valley Groundwater Conservation District | 8 | NO_CAP | permit threshold, export, adopted / amended | [Rules of the Brazos Valley GCD, adopted 14 August 2014 (as a](https://brazosvalleygcd.org/) | read the remaining topics | [district site](https://www.brazosvalleygcd.org) |
@@ -82,7 +83,6 @@ Topic coverage across all 101 authorities — a blank is a rule nobody here has 
 | Lost Pines Groundwater Conservation District | 6 | REPORTED | production limit, permit threshold, export, adopted / amended | [Lost Pines GCD Rules Guide (6 August 2024)](https://lostpineswater.org/) | read the district's own rule text | [district site](http://www.lostpineswater.org/) |
 | Post Oak Savannah Groundwater Conservation District | 8 | REPORTED | production limit, permit threshold, export, adopted / amended | [Post Oak Savannah GCD, Summary of Rules and Management Strat](https://posgcd.org/wp-content/uploads/2024/02/Summary-of-Rules-and-Mgmt-Strategies.pdf) | read the district's own rule text | [district site](http://www.posgcd.org/) |
 | Bandera County River Authority and Groundwater District | 3 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](http://www.bcragd.org/) |
-| Barton Springs/Edwards Aquifer Conservation District | 3 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](http://www.bseacd.org) |
 | Bee Groundwater Conservation District | 3 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](https://www.beegcd.com/) |
 | Blanco-Pedernales Groundwater Conservation District | 6 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](https://bpgcd.org/) |
 | Brush Country Groundwater Conservation District | 6 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](https://brushcountrygcd.com/) |

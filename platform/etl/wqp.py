@@ -64,8 +64,8 @@ def _dist(m: float) -> str:
     return f"{m / pointgrid.MILE_M:.1f} mi" if m >= 400 else f"{m:,.0f} m"
 
 
-def clause(lat, lon) -> str:
-    """'; the Water Quality Portal holds 67,483 results 1973–2024 for the nearest station with results, 0.8 mi away (TCEQMAIN-12302, LAKE TRAVIS NEAR DAM, a lake or reservoir station of TCEQ SWQM): physical 41,808, major ions and non-metals 21,866, nutrients 2,398 …; last result submitted 2025-02-02; 6 such stations within 3 mi — what has been sampled there and when, not a result or the water's condition' or ''."""
+def clause(lat, lon, results=None) -> str:
+    """'; the Water Quality Portal holds 67,483 results 1973–2024 for the nearest station with results, 0.8 mi away (…): physical 41,808 …; 6 such stations within 3 mi' plus, where `results` is given, what those samples found; '' without a store."""
     hit = nearest(lat, lon)
     if hit is None:
         return ""
@@ -79,6 +79,9 @@ def clause(lat, lon) -> str:
     more = len(s.get("types") or {}) - len(kinds)
     typ = (s.get("type") or "station").lower().replace("lake, reservoir, impoundment", "lake or reservoir")
     yrs = f"{s['first_year']}–{s['last_year']}" if s.get("first_year") and s.get("last_year") else "years unstated"
+    found = results(s["id"]) if results else ""                 # what those samples found, where the results store has it
     return (f"; the Water Quality Portal holds {s['results']:,} results {yrs} for the nearest station with results, {_dist(hit['m'])} away ({s['id']}, {s.get('name') or 'unnamed'}, a {typ} station of {ORG_WORDS.get(s.get('org'), s.get('org'))}): "
-            f"{kind_txt}{f' and {more} more types' if more > 0 else ''}; last result submitted {s.get('last_submitted') or 'date unstated'}; {hit['within']} such station{'s' if hit['within'] != 1 else ''} within 3 mi{src} — "
-            "what has been sampled there and when, not a result, not a standard and not the water's condition; the results stay at the portal by station id")
+            f"{kind_txt}{f' and {more} more types' if more > 0 else ''}; last result submitted {s.get('last_submitted') or 'date unstated'}; {hit['within']} such station{'s' if hit['within'] != 1 else ''} within 3 mi{src}"
+            + found + " — what has been sampled there and when"
+            + (" and what the screened characteristics found" if found else ", not a result, not a standard and not the water's condition")
+            + "; the rest of the results stay at the portal by station id")

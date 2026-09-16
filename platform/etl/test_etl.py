@@ -10309,6 +10309,65 @@ if os.path.exists(_ucm.PATH):
     check(all(p.upper().startswith("TX") for p in list(_ucmcy["UCMR5"])[:200]),
           "and every system in the store is a Texas PWSID")
 
+# ---- the groundwater-district directory and the rules backlog it feeds
+#
+# Two things go wrong here silently. The directory can start carrying a rule —
+# TWDB's pages link management plans, and a plan is not a district's rules — and
+# the backlog table can drift from the stores it is generated from, which is how
+# a corrected count goes stale again. Both are checked against the committed
+# files, and the count itself is asserted: the overlay calls all 101 features
+# GCDs and three of them are not.
+_gcddir = os.path.join(_REPO, "data", "water", "gcd_directory.json")
+if os.path.exists(_gcddir):
+    with open(_gcddir, encoding="utf-8") as _fh:
+        _gd = json.load(_fh)
+    _dm, _ds = _gd["meta"], _gd["districts"]
+    check(_dm["districts"] == len(_ds) == 101,
+          f"gcd_directory: 101 groundwater authorities ({_dm['districts']})")
+    check(_dm["conservation_districts"] == 98 and _dm["other_authorities"] == 3,
+          f"and 98 of them are conservation districts, 3 are not "
+          f"({_dm['conservation_districts']}/{_dm['other_authorities']})")
+    _other = sorted(d["name"] for d in _ds if d["kind"] != "groundwater conservation district")
+    check(_other == ["Edwards Aquifer Authority", "Fort Bend Subsidence District",
+                     "Harris-Galveston Subsidence District"],
+          f"and the three are the aquifer authority and the two subsidence districts ({_other})")
+    check(_dm["matched_to_overlay"] == _dm["overlay_features"] == 101 and not _dm["overlay_unmatched"],
+          f"every mapped boundary is matched to a TWDB entry ({_dm['matched_to_overlay']}/"
+          f"{_dm['overlay_features']}, unmatched {_dm['overlay_unmatched']})")
+    _ruleish = {"production_limit_afy_per_acre", "exempt_gpd", "spacing", "min_tract_acres",
+                "moratorium", "export", "by_aquifer_afy_per_acre"}
+    check(not [d["name"] for d in _ds if _ruleish & set(d)],
+          "and the directory states no rule — websites, legislation and plans only")
+    _plans = [d for d in _ds if d["management_plans"]]
+    check(len(_plans) > 90, f"nearly every authority has a management-plan history ({len(_plans)})")
+    check(all(pl["year"] is None or 1990 <= pl["year"] <= 2040 for d in _ds for pl in d["management_plans"]),
+          "and every plan year parsed into a plausible year")
+    _sites = [d for d in _ds if d["website"]]
+    check(all(d["website"].startswith("http") for d in _sites) and len(_sites) >= 90,
+          f"{len(_sites)} carry a district website, every one an absolute URL")
+    _cov = sorted({c for d in _ds for c in (d["overlay"] or {}).get("counties", [])})
+    check(150 < len(_cov) < 254,
+          f"the mapped boundaries cover {len(_cov)} counties — neither none nor all of Texas")
+
+    import district_table as _dtab                               # noqa: E402
+    _drows, _dmeta = _dtab.rows()
+    _dtext = _dtab.render(_drows, _dmeta)
+    with open(os.path.join(_REPO, "platform", "docs", "groundwater-districts.md"), encoding="utf-8") as _fh:
+        _dcommitted = _fh.read()
+    _unday = lambda _t: _re.sub(r"on \d{4}-\d{2}-\d{2} from", "on <date> from", _t)
+    check(_unday(_dcommitted) == _unday(_dtext),
+          "platform/docs/groundwater-districts.md is what district_table.py would write from today's "
+          f"directory and district_rules.yaml ({len(_drows)} authorities) — re-run it after reading a district")
+    # a district whose rules were read must say where, and NO_CAP must never
+    # read as a number: "the rules set no per-acre ceiling" is not "unlimited".
+    _read = [r for r in _drows if r["status"] in ("VERIFIED", "PARTIAL", "NO_CAP")]
+    check(all(r["source_url"].startswith("http") for r in _read),
+          f"every district whose rules were read cites a source URL ({len(_read)} read)")
+    check("never as \"production is unlimited\"" in _dcommitted or "not** \"production is unlimited\"" in _dcommitted,
+          "and the table says in words that NO_CAP is not unlimited production")
+    check("a rule ceiling is not an approved pumping entitlement" in _dcommitted.lower(),
+          "and that a ceiling is not an entitlement")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

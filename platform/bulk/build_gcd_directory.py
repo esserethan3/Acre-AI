@@ -1,0 +1,284 @@
+"""The directory of Texas groundwater authorities, from TWDB's own district
+pages — every district's website, its enabling and amending legislation, and
+every management plan TWDB holds, with the approval dates TWDB records.
+
+Source: the three "Groundwater Conservation District Information" pages the
+TWDB publishes at /groundwater/conservation_districts/gcdinfo1-3.asp (A-G,
+H-N, O-Z and Subsidence Districts). Each district is one accordion block
+carrying a District Website link, a Legislation list and a Management Plans
+list. The last page also carries an "Other Districts" heading for the three
+authorities that are not groundwater conservation districts — the Edwards
+Aquifer Authority and the two subsidence districts.
+
+What this is for: rules research has to start at the district's own site, and
+nothing in the parcel data holds one — the GCD overlay's GCD_HOME_1 column is
+empty for all 101 features. This store supplies the entry point, the enabling
+act and the management-plan history so the rules backlog can name a document
+to read for every authority in the state.
+
+What this is NOT: a rule. Nothing here states a production limit, a spacing
+distance, a permit threshold or a fee. A management plan is not the district's
+rules, and TWDB's page is a directory, not a rules compilation. Values enter
+data/water/district_rules.yaml only after the district's own rule text is read.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as _dt
+import html
+import json
+import os
+import re
+import sys
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+OUT = os.path.join(ROOT, "data", "water", "gcd_directory.json")
+OVERLAY = os.path.join(ROOT, "data", "overlays", "gcd.geojson")
+COUNTIES = os.path.join(ROOT, "data", "boundaries", "tx_counties.geojson")
+BASE = "https://www.twdb.texas.gov"
+PAGES = {"A-G": "/groundwater/conservation_districts/gcdinfo1.asp",
+         "H-N": "/groundwater/conservation_districts/gcdinfo2.asp",
+         "O-Z and Subsidence Districts": "/groundwater/conservation_districts/gcdinfo3.asp"}
+VERSION = "gcd-directory-1"
+OTHER = "Other Districts"
+
+
+def _text(frag: str) -> str:
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", frag))).strip()
+
+
+def _abs(u: str) -> str:
+    u = html.unescape(u.strip())
+    return BASE + u if u.startswith("/") else u
+
+
+def _links(frag: str) -> list[tuple[str, str]]:
+    return [(_abs(u), _text(n)) for u, n in re.findall(r'<a[^>]*href="([^"]+)"[^>]*>(.*?)</a>', frag, re.S)]
+
+
+def _sub_group(content: str, label: str) -> str:
+    """The <ul> that follows a `class="sub-group"` item whose text starts with label."""
+    for m in re.finditer(r'<li class="sub-group">\s*([^<]*)<ul>(.*?)</ul>', content, re.S):
+        if m.group(1).strip().lower().startswith(label.lower()):
+            return m.group(2)
+    return ""
+
+
+def _items(frag: str) -> list[str]:
+    return re.findall(r"<li[^>]*>(.*?)</li>", frag, re.S)
+
+
+def parse_page(text: str, page: str) -> list[dict]:
+    """One dict per accordion block, in page order, `other` set after the heading."""
+    out, other = [], False
+    for m in re.finditer(r'<h2[^>]*>(.*?)</h2>|<div class="accordion--title">(.*?)</div>\s*'
+                         r'<div class="accordion--content">(.*?)</div>', text, re.S):
+        if m.group(1) is not None:
+            if _text(m.group(1)).lower().startswith(OTHER.lower()):
+                other = True
+            continue
+        name, content = _text(m.group(2)), m.group(3)
+        site = [u for u, n in _links(content) if n.lower().startswith("district website")]
+        contact = [u for u, n in _links(content) if n.lower().startswith("contact information")]
+        fm = re.search(r"\(\s*formerly\s+([^)]+)\)", _text(content), re.I)
+        formerly = [fm.group(1).strip()] if fm else []
+        laws = []
+        for li in _items(_sub_group(content, "Legislation")):
+            t = _text(li)
+            if not t:
+                continue
+            ls = _links(li)
+            laws.append({"citation": t, "url": ls[0][0] if ls else ""})
+        plans = []
+        for li in _items(_sub_group(content, "Management Plan")):
+            t = _text(li)
+            if not t:
+                continue
+            ls = _links(li)
+            y = re.match(r"(\d{4})\s*Plan", t)
+            d = re.search(r"Date (Approved|Due):\s*([\d/]+)", t)
+            plans.append({"year": int(y.group(1)) if y else None,
+                          "state": (d.group(1).lower() if d else "unstated"),
+                          "date": d.group(2) if d else "",
+                          "url": ls[0][0] if ls else "",
+                          "text": t})
+        out.append({"name": name, "formerly": formerly[0].strip("()") if formerly else "",
+                    "website": site[0] if site else "", "contact_list": contact[0] if contact else "",
+                    "kind": "other groundwater authority" if other else "groundwater conservation district",
+                    "legislation": laws, "management_plans": plans,
+                    "twdb_page": BASE + PAGES[page], "twdb_page_group": page})
+    return out
+
+
+def _norm(s: str) -> str:
+    s = re.sub(r"[^a-z0-9 ]", " ", (s or "").lower())
+    s = re.sub(r"\bground water\b", "groundwater", s)
+    for long, short in (("underground water conservation district", "uwcd"),
+                        ("groundwater conservation district", "gcd"),
+                        ("water conservation district", "wcd"),
+                        ("conservation district", "cd"),
+                        ("subsidence district", "sd"),
+                        ("groundwater district", "gwd"),
+                        ("authority", "auth"), ("county", "co"), ("number", "no"),
+                        ("and", ""), ("the", "")):
+        s = s.replace(long, short)
+    return re.sub(r"\s+", "", s)
+
+
+def _tokens(s: str) -> frozenset:
+    drop = {"county", "conservation", "district", "the", "and", "of", "no", "number", "water"}
+    return frozenset(t for t in re.sub(r"[^a-z0-9]", " ", (s or "").lower()).split() if t and t not in drop)
+
+
+def _subset_match(name: str, candidates: dict) -> dict | None:
+    """One candidate whose distinctive words nest inside this name's, or the reverse.
+
+    TWDB writes "Harris-Galveston Subsidence District" where the boundary file
+    writes "Harris-Galveston Coastal Subsidence District". A nesting of the
+    distinctive words with a single candidate is a defensible identification;
+    two candidates nesting equally well is not, and is left unmatched.
+    """
+    mine = _tokens(name)
+    if len(mine) < 2:
+        return None
+    hits = [v for k, v in candidates.items() if mine and (_tokens(k) <= mine or mine <= _tokens(k)) and len(_tokens(k)) >= 2]
+    uniq = {id(h): h for h in hits}
+    return next(iter(uniq.values())) if len(uniq) == 1 else None
+
+
+def _overlay() -> list[dict]:
+    if not os.path.exists(OVERLAY):
+        return []
+    with open(OVERLAY, encoding="utf-8") as fh:
+        return json.load(fh)["features"]
+
+
+def _counties_by_polygon(feats: list[dict]) -> dict:
+    """district short name → the counties its mapped boundary actually covers.
+
+    A boundary intersection says which counties a district's own mapped area
+    reaches. It says nothing about the district's rules, and a sliver where two
+    published boundaries disagree is not a county the district governs, so an
+    overlap under a tenth of a square mile is reported separately rather than
+    counted.
+    """
+    try:
+        from shapely.geometry import shape
+        from shapely.strtree import STRtree
+    except ImportError:
+        return {}
+    if not os.path.exists(COUNTIES):
+        return {}
+    with open(COUNTIES, encoding="utf-8") as fh:
+        cf = json.load(fh)["features"]
+    names = [f["properties"].get("name") or f["properties"].get("NAME") or f["properties"].get("CNTY_NM") for f in cf]
+    geoms = [shape(f["geometry"]).buffer(0) for f in cf]
+    tree = STRtree(geoms)
+    sliver = 0.1 / 3961.0                                           # ~0.1 sq mi in square degrees at 31°N, near enough for a floor
+    out = {}
+    for f in feats:
+        g = shape(f["geometry"]).buffer(0)
+        hit, thin = [], []
+        for i in tree.query(g):
+            inter = g.intersection(geoms[i])
+            if inter.is_empty:
+                continue
+            (hit if inter.area >= sliver else thin).append(names[i])
+        out[f["properties"]["SHORTNAM"]] = {"counties": sorted(hit), "boundary_slivers": sorted(thin)}
+    return out
+
+
+def build(pages: dict | None = None, out_path: str = OUT) -> dict:
+    import requests
+    s = requests.Session()
+    s.headers["User-Agent"] = "acre-ai water research (python-requests)"
+    districts: list[dict] = []
+    fetched = {}
+    for group, path in (pages or PAGES).items():
+        r = s.get(BASE + path, timeout=90)
+        r.raise_for_status()
+        fetched[group] = _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
+        got = parse_page(r.text, group)
+        if not got:
+            raise RuntimeError(f"{path}: no district blocks parsed — the page's markup has moved")
+        districts += got
+        print(f"  {group}: {len(got)} districts", flush=True)
+
+    feats = _overlay()
+    by_norm, by_name = {}, {}
+    for f in feats:
+        p = f["properties"]
+        for k in (p.get("SHORTNAM"), p.get("DISTNAME")):
+            if k:
+                by_norm.setdefault(_norm(k), p)
+                by_name.setdefault(k, p)
+    cover = _counties_by_polygon(feats)
+    matched = set()
+    for d in districts:
+        p = (by_norm.get(_norm(d["name"])) or by_norm.get(_norm(d["formerly"]))
+             or _subset_match(d["name"], by_name) or _subset_match(d["formerly"], by_name))
+        if p:
+            matched.add(p["SHORTNAM"])
+            c = cover.get(p["SHORTNAM"]) or {}
+            d["overlay"] = {"short_name": p["SHORTNAM"], "legal_name": p.get("DISTNAME"),
+                            "gwpacode": p.get("GWPACODE"), "district_number": p.get("DIST_NUM"),
+                            "tceq_registry": p.get("TCEQ_REGIS"), "enabling_act": p.get("ENABLACT"),
+                            "established": p.get("EST_DATE"), "square_miles": round(p.get("SQMILES") or 0, 1),
+                            "counties": c.get("counties", []), "boundary_slivers": c.get("boundary_slivers", [])}
+        else:
+            d["overlay"] = None
+    unmapped = sorted({f["properties"]["SHORTNAM"] for f in feats} - matched)
+
+    rules_path = os.path.join(ROOT, "data", "water", "district_rules.yaml")
+    rules: dict = {}
+    if os.path.exists(rules_path):
+        import yaml
+        rules = (yaml.safe_load(open(rules_path, encoding="utf-8")) or {}).get("districts") or {}
+    rule_norm = {_norm(k): k for k in rules}
+    for d in districts:
+        key = rule_norm.get(_norm(d["name"])) or rule_norm.get(_norm((d.get("overlay") or {}).get("short_name") or ""))
+        d["rules_status"] = (rules[key].get("status") if key else "NOT_RESEARCHED")
+        d["rules_key"] = key or ""
+
+    districts.sort(key=lambda d: (d["kind"] != "groundwater conservation district", d["name"]))
+    meta = {"version": VERSION, "built": _dt.date.today().isoformat(),
+            "source": "Texas Water Development Board — Groundwater Conservation District Information",
+            "source_urls": {g: BASE + p for g, p in (pages or PAGES).items()}, "fetched": fetched,
+            "districts": len(districts),
+            "conservation_districts": sum(1 for d in districts if d["kind"] == "groundwater conservation district"),
+            "other_authorities": sum(1 for d in districts if d["kind"] != "groundwater conservation district"),
+            "with_website": sum(1 for d in districts if d["website"]),
+            "matched_to_overlay": len(matched),
+            "overlay_features": len(feats),
+            "overlay_unmatched": unmapped,
+            "rules_held": sum(1 for d in districts if d["rules_status"] != "NOT_RESEARCHED"),
+            "counties_note": ("`overlay.counties` is the set of counties the district's own mapped boundary covers by "
+                              "polygon intersection, slivers under about a tenth of a square mile listed separately. It is "
+                              "a boundary fact, not a statement about where the district's rules apply."),
+            "note": ("A directory, not a rules compilation. Websites, enabling acts and management plans only; no "
+                     "production limit, spacing distance, permit threshold or fee is stated here. A management plan is "
+                     "not a district's rules.")}
+    with open(out_path, "w", encoding="utf-8") as fh:
+        json.dump({"meta": meta, "districts": districts}, fh, indent=1, sort_keys=True)
+    print(f"→ {out_path}: {meta['districts']} authorities "
+          f"({meta['conservation_districts']} GCDs + {meta['other_authorities']} other), "
+          f"{meta['with_website']} with a website, {meta['matched_to_overlay']}/{meta['overlay_features']} matched to the "
+          f"boundary overlay, rules held for {meta['rules_held']}")
+    if unmapped:
+        print(f"  overlay features with no TWDB page entry: {', '.join(unmapped)}")
+    return meta
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--build", action="store_true")
+    a = ap.parse_args(argv)
+    if a.build:
+        build()
+    else:
+        ap.print_help()
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

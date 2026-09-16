@@ -110,13 +110,17 @@ The per-county view — which of these stores hold records in each of the
 | 2022 plan data summary workbook (v4, as amended) | TWDB rwp-database | `data/water/swp_2022.json` | 254 counties | v4 · 2026-09-16 | integrated (kept as its own cycle) | `waterplan.cycle("2022")` |
 | 2027 plan data summary workbook (v1, from the 2026 adopted regional plans) | TWDB rwp-database | `data/water/swp_2027.json` | 254 counties; demand, supply, need, strategies, projects, sources | v1 · 2026-09-16 | integrated | `water_plan` line's 2027 clause |
 | Regional water planning areas | TWDB | overlay `rwpa` | 16 | 2014 file | integrated | `rainfall.planning_area` |
-| Historical water use estimates (county/WUG, 2000–2024, with reuse; pre-2000 series; pumpage) | TWDB water-use survey reports | — | — | annual | **manual** (reachable 2026-09-16: the reports are a Microsoft ReportViewer WebForms control whose year selection and CSV export run as ASP.NET postbacks, a form this project does not operate); manual download steps below | — |
-| Water loss audits, conservation reports | TWDB | — | — | annual | researched | — |
+| Historical water use estimates by county and category (2000–2024) with the adopted 2026 regional plan demand projections (2030–2080) | TWDB planning-data dashboard workbook `HistoricalUseAndProjections.xlsx` (TWDB data of 2026-09-01) | `data/water/water_use.json` | 254 counties × 6 categories, 71,850 WUS rows and 7,524 projection rows summed over region splits | annual · 2026-09-16 | integrated (county and category totals; the per-entity/WUG detail, reuse split and pre-2000 series remain in the WU_REP ReportViewer, manual) | `water_use` line |
+| Water loss audits (utility water balance: system input, purchased and wholesale volumes, connections, population, main miles, apparent and real losses, ILI, GPCD, costs, validity score) | TWDB historical water-loss audit workbook (2015–2024, a sheet per year) | `data/water/water_loss.json` | 2,706 systems, 9,744 audits; every PWS id joins SDWIS | 2026-09-16 (annual; TWDB re-posts the workbook) | integrated | `water_system` line |
+| Water conservation annual reports | TWDB | — | — | annual | researched (the conservation dashboard's sources are per-report PDFs; no bulk table found 2026-09-16) | — |
 | Interconnections between systems, expansion plans | TCEQ/TWDB | — | — | — | researched (no bulk source located) | — |
 
 ## 2. Manual downloads and requests for the user (nothing has been sent)
 
-1. **Historical water use, county reports 2000–2024.** Open
+1. **Historical water use, entity-level detail.** The county-by-category
+   totals 2000–2024 now come from the dashboard workbook (row above); what
+   remains manual is the per-entity/WUG detail, the reuse split and the
+   pre-2000 series. Open
    `https://www3.twdb.texas.gov/apps/reports/WU_REP/SumFinal_CountyReportWithReuse`
    (the page frames TWDB's SSRS viewer). For each Year 2000 through 2024:
    choose the year in the *Year* box, press *View Report*, then the export

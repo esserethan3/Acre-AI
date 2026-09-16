@@ -488,6 +488,29 @@ by id in `pws_areas.meta.json` (`without_geometry`, with the reason: no
 rings at the service, at full precision too); no boundary is drawn for
 them and `pwsarea.py` says nothing about them.
 
+## Water loss audits (TWDB) — the utility's own water balance
+
+`build_water_loss.py` reads TWDB's historical water-loss audit workbook
+(one sheet per audit year, 2015–2024; the utilities that must file
+annually hold TWDB financial assistance or serve more than 3,300
+connections, the rest file every five years) into
+`data/water/water_loss.json`: 2,706 systems, 9,744 audits keyed by PWS id,
+volumes converted from the unit each audit filed in to million gallons,
+and the total system input divided by the report period into an average
+daily volume. The `water_system` line appends the latest audit after the
+SDWIS facts and any restriction: "; TWDB water loss audit for 2024: total
+system input 316.2 MGD on average (115,718 million gallons over 366 days,
+86.54% surface water); 1,052,949 retail connections, 2,230,617 people
+served, 7,221 miles of main; 61,333 million gallons sold wholesale; water
+losses 19.7% of input, real losses 59.17 gallons per connection per day,
+142 gallons per capita per day input; TWDB data-validity score 77 of 100
+(10 audits filed 2015–2024; TWDB water loss audit data, read 2026-09-16) —
+the utility's own water balance for that year, not a capacity, not spare
+capacity and not a will-serve". Total system input includes purchased
+water and excludes wholesale sales; a loss figure is a balance term, not
+a leak map; the validity score is TWDB's grading of the audit's data, not
+of the system. Nothing scores it.
+
 ## Water-use restrictions (TCEQ list) — systems reporting limits
 
 `build_pws_restrictions.py` reads TCEQ's "List of Texas PWSs Limiting Water
@@ -786,6 +809,33 @@ well yield, not water available to this parcel, ignoring — as TWDB's
 reports say — water levels falling below wells, water quality, subsidence
 and stream effects; the modeled available groundwater line carries the
 planning quantity. No score reads it.
+
+## County water use (TWDB water use survey estimates) — what each category used
+
+`build_water_use.py` reads the workbook TWDB's planning-data dashboard
+publishes (`HistoricalUseAndProjections.xlsx`, sheet `wateruse`; TWDB
+data of 2026-09-01): a row per year, planning region, county and
+category with the Water Use Survey estimate of use (source WUS,
+2000–2024) or the demand the adopted 2026 regional water plans project
+(source 2026_RWP_Adopted, 2030–2080), in acre-feet per year. Counties
+split across regions appear once per region; the builder sums the splits
+to county totals per year and category, keeps history and projections
+apart, canonicalises county spellings to the boundary file's and drops
+the workbook's out-of-state rows. `data/water/water_use.json` holds the
+254 counties. The `water_use` line reads: "county water use: 2024 use
+228,721 acre-ft — municipal 209,045 acre-ft (91%), manufacturing 15,409
+acre-ft (7%), steam-electric 1,909 acre-ft (1%), irrigation 1,758 acre-ft
+(1%), the rest 600 acre-ft; 2000 use 188,980 acre-ft (up 21% to 2024);
+adopted 2026 regional plan demand 2030: 314,373 acre-ft, 2050: 419,133
+acre-ft, 2070: 509,391 acre-ft (municipal 470,613 acre-ft in 2070) (TWDB
+water use survey estimates and adopted regional plan projections, TWDB
+data of 2026-09-01, read 2026-09-16) — county totals of what TWDB
+estimates each category used, survey responses and TWDB's estimates for
+non-respondents together, and planning demand for the decades ahead;
+never a permit, a supply, or this parcel's use". The workbook does not
+separate surveyed from estimated volumes, so the line says both are in
+the figure. Nothing scores it; the water plan line beside it carries the
+state plan's need and strategies.
 
 ## State water plan (TWDB 2022) — the county's projected demand and need
 

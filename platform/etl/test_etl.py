@@ -8597,8 +8597,10 @@ check(_pa.describe_system(_pa.system("tx0220001")) == "community system, groundw
       "the system's facts read in order by id, case-insensitively; an unknown id is None")
 import pwsrestrict as _pwr0                                              # noqa: E402
 _pwr0_path = _pwr0.PATH; _pwr0.PATH = os.path.join(os.path.dirname(_pwr0_path), "no-such-restrictions.json"); _pwr0.reload()   # the fixture's system may sit on TCEQ's live list
+import waterloss as _wl0                                              # noqa: E402
+_wl0_path = _wl0.PATH; _wl0.PATH = os.path.join(os.path.dirname(_wl0_path), "no-such-audits.json"); _wl0.reload()               # and may have filed a water loss audit
 _pwl1 = _slg.LINES["water_system"]({"location.lat": 30.1, "location.lon": -97.9, "parcel.water_ccn": "10001"})
-_pwr0.PATH = _pwr0_path; _pwr0.reload()
+_pwr0.PATH = _pwr0_path; _pwr0.reload(); _wl0.PATH = _wl0_path; _wl0.reload()
 check(_pwl1.startswith("water system: the centroid lies inside the mapped service area of TX0220001 CITY OF ALPINE, boundary updated 2025-08-18 — SDWIS: community system, groundwater, 6,035 served, 2,911 connections (TWDB water service boundaries, provisional, read 2026-09-16; SDWIS read 2026-09-16) — where the utility reports serving")
       and "not a will-serve commitment, not an available-capacity figure and not a tap" in _pwl1 and "water CCN (10001) is the right to serve" in _pwl1 and "owner" not in _pwl1.lower(),
       f"the line names the system, its inventory, the dates and what the map is not: {_pwl1}")
@@ -9239,6 +9241,69 @@ if os.path.exists(_bwc.OUT_JSON):
     check(len(_cc["counties"]) == 254 and _pd["gwdb_wells"]["counties"] == 254 and _pd["ters"]["counties"] >= 240 and _cc["counties"]["Travis"]["gwdb_wells"] > 0
           and all("datasets_with_records" in v for v in _cc["counties"].values()) and "never a finding" in _cc["meta"]["note"],
           f"the committed matrix covers 254 counties and says a zero is not a finding ({ {k: v['counties'] for k, v in _pd.items()} })")
+
+# ---------------------------------------------------------------- water loss audits: the utility's own balance, said as its own and not a capacity
+print("build_water_loss / waterloss: TWDB audits keyed by PWS id, clause on the water-system line")
+import build_water_loss as _bwl                                      # noqa: E402
+import waterloss as _wl                                              # noqa: E402
+_WLH = ["Audit Year", "Included in Historical Reports", "Submitted", "PWS Name", "PWS Code", "Required Type", "Region Letter", "County Name", "Basin Name", "Report Period Start", "Report Period End",
+        "Surface Water Percentage Utilization", "Ground Water Percentage Utilization", "Retail Population Served", "Wholesale Population Served", "Length of Main Lines (miles)",
+        "Retail Connections Served", "Volume Units of Measure", "Total System Input Volume", "Water Losses", "Total Real Losses", "Infrastructure Leakage Index \n(3000 or more connections)",
+        "Real Loss per Connection per Day", "GPCD Input", "Total Assessment Score", "Data Issue (primary)", "Total Treated Wholesale Water Sales"]
+_wla = _bwl.row_to_audit(_WLH, (2024, "Yes", "Yes", "City of Palestine", "TX0010001", "Loan and Connection", "I", "ANDERSON", "NECHES", "1/1/2024 12:00:00 AM", "12/31/2024 12:00:00 AM",
+                                100, 0, 31272, 1413, 275.56, 6882, "G", 921000000, 205000000, 200000000, 3.1, 79.84, 81, 74, "None", 8000000))
+check(_wla and _wla["pwsid"] == "TX0010001" and _wla["year"] == 2024 and _wla["county"] == "Anderson" and _wla["period_start"] == "2024-01-01" and _wla["period_days"] == 366
+      and _wla["system_input_mg"] == 921.0 and _wla["system_input_mgd"] == 2.516 and _wla["water_losses_mg"] == 205.0 and _wla["ili_3000"] == 3.1 and _wla["wholesale_sales_mg"] == 8.0
+      and _wla["retail_connections"] == 6882 and _wla["assessment_score"] == 74.0,
+      f"a workbook row becomes an audit: gallons to million gallons, the period to days, an average daily input, the county in title case ({_wla})")
+_wlb = _bwl.row_to_audit(_WLH, (2019, "Yes", "Yes", "X", "TX0010001", "", "I", "ANDERSON", "NECHES", "2019-01-01 00:00:00", "2019-12-31 00:00:00", 0, 100, 100, 0, 1, 10, "AF", 100, "N/A", 0, 0, 0, 0, 50, "None", 0))
+check(_wlb["system_input_mg"] == 32.585 and _wlb["water_losses_mg"] is None and _wlb["period_days"] == 365 and _bwl.row_to_audit(_WLH, (2019,) + ("",) * (len(_WLH) - 1)) is None
+      and _bwl.row_to_audit(_WLH, (2019, "Yes", "Yes", "X", "NOTAPWS", "", "I", "", "", "", "", 0, 0, 0, 0, 0, 0, "G", 1, 1, 1, 0, 0, 0, 0, "", 0)) is None,
+      f"acre-feet convert, N/A is no value, a row without a valid PWS id or year is dropped ({_wlb['system_input_mg']}, {_wlb['water_losses_mg']})")
+_WLTMP = tempfile.mkdtemp(); _wlpath = os.path.join(_WLTMP, "wl.json")
+with open(_wlpath, "w", encoding="utf-8") as fh:
+    json.dump({"meta": {"retrieved": "2026-09-16"}, "systems": {"TX0010001": {"name": "City of Palestine", "county": "Anderson",
+               "audits": [{k: v for k, v in _wlb.items() if k not in ("pwsid", "name")}, {k: v for k, v in _wla.items() if k not in ("pwsid", "name")}]}}}, fh)
+_wl_path0 = _wl.PATH; _wl.PATH = _wlpath; _wl.reload()
+_wlc = _wl.clause("TX0010001")
+check(_wlc.startswith("; TWDB water loss audit for 2024: total system input 2.52 MGD on average (921 million gallons over 366 days, 100% surface water); 6,882 retail connections, 31,272 people served, 276 miles of main; 8 million gallons sold wholesale; water losses 22.3% of input, real losses 79.84 gallons per connection per day, 81 gallons per capita per day input; TWDB data-validity score 74 of 100 (2 audits filed 2019–2024; TWDB water loss audit data, read 2026-09-16)")
+      and _wlc.endswith("not a capacity, not spare capacity and not a will-serve") and _wl.clause("TX0000000") == "" and _wl.clause(None) == "" and _wl.latest("tx0010001")["year"] == 2024,
+      f"the clause reads the latest audit, the balance terms and the filing span, and says what it is not: {_wlc}")
+_wl.PATH = _wl_path0; _wl.reload()
+if os.path.exists(_wl.PATH):
+    _wlm = _wl.meta()
+    check(_wlm.get("systems", 0) >= 2000 and _wlm.get("audits", 0) >= 8000 and 2024 in (_wlm.get("years") or []) and "not spare capacity" in _wl.clause("TX1010013"),
+          f"the committed store holds the state's audits and Houston's reads ({_wlm.get('systems')} systems, {_wlm.get('audits')} audits, {_wlm.get('years')})")
+
+# ---------------------------------------------------------------- county water use: TWDB's estimates and projections, said as county totals
+print("build_water_use / wateruse: region splits summed, history and projections apart, the county line")
+import build_water_use as _bwu                                       # noqa: E402
+import wateruse as _wu                                               # noqa: E402
+_WUR = [("2000", "K", "TRAVIS", "Municipal", "160579", "WUS"), ("2000", "K", "TRAVIS", "Municipal", "219", "WUS"), ("2000", "K", "TRAVIS", "Irrigation", "2000", "WUS"),
+        ("2024", "K", "TRAVIS", "Municipal", "209045", "WUS"), ("2024", "K", "TRAVIS", "Manufacturing", "15409", "WUS"), ("2024", "K", "TRAVIS", "Mining", "133", "WUS"),
+        ("2030", "K", "TRAVIS", "Municipal", "285882", "2026_RWP_Adopted"), ("2070", "K", "TRAVIS", "Municipal", "470613", "2026_RWP_Adopted"),
+        ("2024", "L", "DE WITT", "Mining", "8212", "WUS"), ("2024", "L", "County Name - Oklahoma", "Municipal", "5", "WUS"), ("2024", "L", "TRAVIS", "Unknown", "5", "WUS"), ("x", "K", "TRAVIS", "Municipal", "1", "WUS")]
+_wuc, _wun = _bwu.aggregate(_WUR)
+check(set(_wuc) == {"Travis", "DeWitt"} and _wuc["Travis"]["history"]["2000"] == {"Municipal": 160798, "Irrigation": 2000, "total": 162798}
+      and _wuc["Travis"]["history"]["2024"]["total"] == 224587 and _wuc["Travis"]["projections"] == {"2030": {"Municipal": 285882, "total": 285882}, "2070": {"Municipal": 470613, "total": 470613}}
+      and _wuc["Travis"]["regions"] == ["K"] and _wun == {"read": 12, "dropped": 3, "sources": {"WUS": 7, "2026_RWP_Adopted": 2}},
+      f"region splits sum, WUS and projections stay apart, out-of-state rows, unknown categories and bad years drop, 'DE WITT' becomes DeWitt ({_wuc.get('Travis')}, {_wun})")
+_WUTMP = tempfile.mkdtemp(); _wupath = os.path.join(_WUTMP, "wu.json")
+with open(_wupath, "w", encoding="utf-8") as fh:
+    json.dump({"meta": {"retrieved": "2026-09-16", "twdb_updated": "2026-09-01"}, "counties": _wuc}, fh)
+_wu_path0 = _wu.PATH; _wu.PATH = _wupath; _wu.reload()
+_wul = _slg.LINES["water_use"]({"parcel.county": "Travis"})
+check(_wul.startswith("county water use: 2024 use 224,587 acre-ft — municipal 209,045 acre-ft (93%), manufacturing 15,409 acre-ft (7%), mining 133 acre-ft (0%); 2000 use 162,798 acre-ft (up 38% to 2024); "
+                      "adopted 2026 regional plan demand 2030: 285,882 acre-ft, 2070: 470,613 acre-ft (municipal 470,613 acre-ft in 2070) (TWDB water use survey estimates and adopted regional plan projections, TWDB data of 2026-09-01, read 2026-09-16)")
+      and _wul.endswith("never a permit, a supply, or this parcel's use") and _wu.county("de witt county")["history"]["2024"]["total"] == 8212
+      and _slg.LINES["water_use"]({"parcel.county": "Nowhere"}) is None and _slg.LINES["water_use"]({}) is None,
+      f"the county line reads the latest year's split, the change since the first year and the adopted projections; any county spelling finds its row: {_wul}")
+_wu.PATH = _wu_path0; _wu.reload()
+if os.path.exists(_wu.PATH):
+    _wum = _wu.meta()
+    check(_wum.get("counties") == 254 and _wum.get("history_years", [None])[0] == "2000" and "2070" in (_wum.get("projection_years") or []) and _wum.get("twdb_updated")
+          and "never a permit" in (_slg.LINES["water_use"]({"parcel.county": "Harris"}) or ""),
+          f"the committed store covers the 254 counties from 2000 with the adopted projections ({_wum.get('counties')}, {_wum.get('history_years')}, {_wum.get('twdb_updated')})")
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

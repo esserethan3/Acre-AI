@@ -32,7 +32,7 @@ OUT_JSON = os.path.join(W, "county_coverage.json")
 OUT_MD = os.path.join(ROOT, "platform", "docs", "water-county-coverage.md")
 COUNTIES = os.path.join(ROOT, "data", "boundaries", "tx_counties.geojson")
 GWDB_WELLS = os.path.join(ROOT, "data", "gwdb", "wells.parquet")
-STATEWIDE = ("State water plan 2022 and 2027 (county tables)", "Drought Monitor (county shares, weekly)", "NOAA Atlas 14 design storms (grid)",
+STATEWIDE = ("State water plan 2022 and 2027 (county tables)", "Water use survey estimates by county and category (2000 onward)", "Drought Monitor (county shares, weekly)", "NOAA Atlas 14 design storms (grid)",
              "CCN release screening (county rules)", "Rainfall normals, evaporation quads, planning areas (overlays)")
 DATASETS = (   # key, label, store file, how the county is found
     ("gwdb_wells", "GWDB observation wells", "gwdb/wells.parquet", "county field"),
@@ -40,6 +40,7 @@ DATASETS = (   # key, label, store file, how the county is found
     ("bracs_wells", "BRACS salinity records", "bracs.json", "county field, else point"),
     ("pws_sources", "PWS source wells and intakes", "pws_sources.json", "point"),
     ("pws_restrictions", "systems reporting restrictions", "pws_restrictions.json", "county field"),
+    ("water_loss", "systems with a water loss audit", "water_loss.json", "county field (latest audit)"),
     ("capture_systems", "systems with a capture zone", "overlays/capture_zones.geojson", "zone bbox centre"),
     ("outfalls", "TCEQ outfalls", "outfalls.json", "county field"),
     ("dmr_outfalls", "outfalls with FY reported flow", "dmr_flows.json via outfalls", "county field"),
@@ -140,6 +141,9 @@ def count(cs: Counties) -> tuple[dict, dict]:
     for s in (d or {}).get("systems", []):
         for c in county_names(s.get("county")):                 # TCEQ's list writes "Hays County", "Collin/Denton", "Denton, Collin and Grayson"
             add("pws_restrictions", cs.named(c))
+    d = _load("water_loss.json")
+    for pws, sy in ((d or {}).get("systems") or {}).items():
+        add("water_loss", cs.named(sy.get("county")))
     cz = os.path.join(ROOT, "data", "overlays", "capture_zones.geojson")
     if os.path.exists(cz):
         with open(cz, encoding="utf-8") as fh:

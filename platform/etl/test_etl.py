@@ -11127,6 +11127,24 @@ check(_eq3 > 30 * _mm["production_limit_afy_per_acre"],
       f"its 10 gpm/acre drilling limit ({_eq3:.2f} af/ac run flat out) is far above the annual half acre-foot, "
       f"so the volume binds and the rate sizes the pump")
 
+# ---- Kenedy County: the district's unit is not this file's unit
+_kd = _ruls.get("Kenedy County Groundwater Conservation District") or {}
+check(abs((_kd.get("production_limit_afy_per_acre") or 0) - 0.6 / 12.0) < 1e-9,
+      "Kenedy County's 0.6 acre-INCH per acre is stored as 0.05 acre-feet, the conversion recomputed here")
+check("twelvefold" in _kd.get("unit_as_written", "") and "acre-inch" in _kd.get("unit_as_written", "").lower(),
+      "and the store keeps the district's own unit beside it, naming the error the conversion prevents")
+check(abs((_kd.get("interim_limit_afy_per_acre") or 0) - 0.75 / 12.0) < 1e-9,
+      "its superseded interim limit is converted the same way")
+check("superseded" in _kd.get("interim_limit_means", ""),
+      "and marked superseded rather than offered as an alternative reading")
+check("re-checked against the district" in _kd.get("recalculated_from_the_mag", ""),
+      "the figure derived from the Modeled Available Groundwater says it has a shelf life")
+# Every per-acre value in the file is acre-feet. A district writing another unit
+# must convert; this catches a raw figure carried across in the district's unit.
+_units = [n for n, r in _ruls.items() if r.get("unit_as_written") and r.get("production_limit_afy_per_acre")]
+check(all("acre-feet" in _ruls[n]["unit_as_written"] for n in _units),
+      f"every district stating its limit in another unit records the conversion to acre-feet ({len(_units)})")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

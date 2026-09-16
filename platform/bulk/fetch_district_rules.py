@@ -29,6 +29,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as _dt
+import hashlib
 import json
 import os
 import re
@@ -39,7 +40,7 @@ import time
 
 import storeio
 
-VERSION = "district-rule-passages-1"
+VERSION = "district-rule-passages-2"
 UA = "Mozilla/5.0 (ACRE AI; reading the district's published rules)"
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 DOCS = os.path.join(ROOT, "data", "water", "district_rule_docs.json")
@@ -127,8 +128,113 @@ def draft_marks(text: str, link_text: str, url: str, limit: int = 6) -> list[str
     return seen
 
 
+# Saying a document is current is not the same as being named rules; both are
+# only the title's claim, and the title is all there is to go on before the
+# download. These rank candidates, they do not certify one.
+ADOPTED = re.compile(r"\b(adopted|as\s+amended|amended|final|effective|currently\s+in\s+effect|stamped)\b", re.I)
+# A document ABOUT the rules is not the rules. Four districts share a
+# consultant who posts, beside the rules themselves, a clause-by-clause
+# comparison of the adopted set to a proposed one, a question-and-answer
+# sheet and a stakeholder slide deck — all of them named "rules", none of
+# them the operative text, and the comparison carries both versions in one
+# file where no regex can tell which column it is reading.
+ABOUT_THE_RULES = re.compile(r"\b(comparison|compared\s+to|q\s*&\s*a|questions?\s+and\s+answers?|"
+                             r"presentation|slide|summary\s+of\s+(the\s+)?(proposed\s+)?(rule|change))\b", re.I)
+# A district adopts more than one rulebook. Its driller rules, its hearing
+# procedure and its bylaws are real and adopted; none of them holds a
+# production limit, so they lose to the rules of the district when both exist.
+COMPANION = re.compile(r"\b(driller|hearing\s+(rules|procedures?)|investment\s+policy|"
+                       r"records?\s+(management|retention)|purchasing|personnel)\b", re.I)
+# Bylaws only count as a companion when they are the whole document. Coastal
+# Plains publishes one file called "Rules and Bylaws", and demoting it for the
+# second half of its own title lost the rulebook.
+BYLAWS = re.compile(r"\bby[- ]?laws?\b", re.I)
+RULES_HEAD = re.compile(r"\b(district\s+rules|rules\s+of\s+the\s+district|rules\s+and\b)", re.I)
+# An amendment is a change to the rules, not the rules: it carries the
+# sections that moved and not the ones that did not. Kenedy County posts both
+# its revised rulebook and the amendments that produced it, and only the
+# rulebook can be read for a production limit. "Amended rules" and "rules as
+# amended" are the consolidated text and are not demoted here.
+AMENDMENTS = re.compile(r"\bamendments?\b", re.I)
+
+
+_SEP = re.compile(r"[^0-9A-Za-z&]+")
+
+
+def doc_rank(doc: dict) -> int:
+    """Lower sorts first. Title and URL only — this runs before the download."""
+    # Underscores and plus signs are word characters, so a filename like
+    # NTVGCD_Proposed_Rule_Amendments.pdf defeats every \b in the patterns
+    # below until the separators are spaces.
+    hay = _SEP.sub(" ", f"{doc.get('link_text') or ''} {doc.get('url') or ''}")
+    score = 0
+    if DRAFT.search(hay):
+        score += 100                    # a proposal, however it is named
+    if ABOUT_THE_RULES.search(hay):
+        score += 50                     # a document about the rules
+    if COMPANION.search(hay) or (BYLAWS.search(hay) and not RULES_HEAD.search(hay)):
+        score += 20                     # adopted, but not the production rules
+    if AMENDMENTS.search(hay):
+        score += 15                     # the sections that changed, not the rulebook
+    if ADOPTED.search(hay):
+        score -= 5                      # the title says this one is in force
+    return score
+
+
+# A county website files its groundwater district's rules beside the
+# commissioners court's rules of decorum, a pet ordinance and the guidelines
+# for the county website — all of them named rules, none of them about water.
+# A title cannot separate those, so the text is checked once it is read.
+GROUNDWATER = re.compile(r"groundwater|ground\s+water", re.I)
+# Below this many characters a multi-page PDF has no text layer worth the
+# name. Red Sands GCD's 62-page rules extract to 61 characters: it is a scan,
+# and the distinction matters — that document may well BE the district's
+# rules, and "we cannot read it" is a different finding from "this is not
+# about groundwater". Saying the second about the first would send someone
+# looking for a document that is already in front of them.
+TEXT_FLOOR = 500
+
+
+def about_groundwater(text: str, pages: int = 1, floor: int = 5) -> tuple[bool, str]:
+    """Whether what was read is a groundwater district's rulebook at all.
+
+    Returns (usable, why). A scan and an off-topic document both fail, and are
+    reported differently, because the remedy for each is different: one needs
+    OCR or a call to the district, the other needs a different document.
+    """
+    body = (text or "").strip()
+    if len(body) < TEXT_FLOOR and pages > 1:
+        return False, (f"no text layer: {len(body)} characters extracted from {pages} pages, so the PDF is "
+                       f"a scan — this may still be the rules, but they cannot be read here")
+    n = len(GROUNDWATER.findall(body))
+    if n < floor:
+        return False, f"not about groundwater: says groundwater {n} time{'' if n == 1 else 's'} in {len(body):,} characters"
+    return True, f"says groundwater {n:,} times"
+
+
 def slug(name: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")[:70]
+
+
+# How many of a site's rules-named documents to open before giving up. Ranking
+# puts the likeliest first; this is the allowance for a county site that files
+# a pet ordinance and a rules-of-decorum sheet in the same folder.
+TRIES = 3
+
+
+def raw_path(name: str, url: str) -> str:
+    """Where this document's download lives — named for the document, not the district.
+
+    The name has to carry the URL. One district has a dozen candidates, the
+    download is skipped whenever the file already exists, and the extracted
+    text is cached beside it; a name that carried only the district would hand
+    the second candidate the first one's bytes. That is not hypothetical — an
+    earlier version of this function reused an un-suffixed name whenever the
+    store recorded the same URL, and after the ranking changed which document
+    was chosen, three districts silently re-read the document they had just
+    stopped choosing.
+    """
+    return os.path.join(RAW_DIR, f"{slug(name)}--{hashlib.sha1(url.encode()).hexdigest()[:8]}.pdf")
 
 
 def fetch(url: str, path: str, pause: float) -> tuple[bool, str]:
@@ -248,38 +354,64 @@ def build(limit: int | None = None, pause: float = PAUSE_S, out_path: str = OUT,
 
     todo = []
     for name, rec in sorted(docs.items()):
-        best = next((d for d in (rec.get("documents") or []) if d["names_itself_rules"]), None)
-        if best and (rescan or name not in held):
-            todo.append((name, rec, best))
+        named = [d for d in (rec.get("documents") or []) if d["names_itself_rules"]]
+        # Stable within a rank, so a site that posts one rules document is
+        # read exactly as before; ranking only decides between several.
+        ranked = [d for _, _, d in sorted(((doc_rank(d), i, d) for i, d in enumerate(named)),
+                                          key=lambda t: t[:2])]
+        if ranked and (rescan or name not in held):
+            todo.append((name, rec, ranked))
     print(f"{len(todo)} districts with a rules-named document to "
           f"{'re-scan' if rescan else 'read'} ({len(held)} already read)", flush=True)
 
     n = 0
-    for name, rec, doc in todo:
+    for name, rec, ranked in todo:
         if limit is not None and n >= limit:
             break
         n += 1
-        path = os.path.join(RAW_DIR, f"{slug(name)}.pdf")
-        got, note = fetch(doc["url"], path, pause)
-        entry = {"document_url": doc["url"], "link_text": doc.get("link_text"),
-                 "found_on": doc.get("found_on"), "counties": rec.get("counties") or [],
-                 "read_on": _dt.date.today().isoformat(), "download": note}
-        if not got:
-            entry.update({"readable": False, "passages": {}})
-        else:
-            text, why = to_text(path)
-            if text is None:
-                entry.update({"readable": False, "reason": why, "passages": {}})
+        entry, passed_over = None, []
+        for doc in ranked[:TRIES]:
+            path = raw_path(name, doc["url"])
+            got, note = fetch(doc["url"], path, pause)
+            cand = {"document_url": doc["url"], "link_text": doc.get("link_text"),
+                    "found_on": doc.get("found_on"), "counties": rec.get("counties") or [],
+                    "read_on": _dt.date.today().isoformat(), "download": note}
+            if not got:
+                cand.update({"readable": False, "passages": {}})
             else:
-                marks = draft_marks(text, doc.get("link_text") or "", doc["url"])
-                entry.update({"readable": True, "characters": len(text),
-                              "pages": text.count("\f") + 1, "passages": passages(text),
-                              "looks_like_a_draft": bool(marks), "draft_marks": marks})
+                text, why = to_text(path)
+                if text is None:
+                    cand.update({"readable": False, "reason": why, "passages": {}})
+                else:
+                    ok, why_water = about_groundwater(text, text.count("\f") + 1)
+                    if not ok:
+                        passed_over.append({"link_text": doc.get("link_text"), "url": doc["url"],
+                                            "why": why_water})
+                        continue
+                    marks = draft_marks(text, doc.get("link_text") or "", doc["url"])
+                    cand.update({"readable": True, "characters": len(text),
+                                 "pages": text.count("\f") + 1, "passages": passages(text),
+                                 "about_groundwater": why_water,
+                                 "looks_like_a_draft": bool(marks), "draft_marks": marks})
+            entry = cand
+            break
+        if entry is None:                       # every candidate tried was off-topic
+            entry = {"counties": rec.get("counties") or [], "readable": False, "passages": {},
+                     "reason": "; ".join(f"{o['link_text']}: {o['why']}" for o in passed_over)
+                               or "no candidate document on this site could be read as the district's rules",
+                     "read_on": _dt.date.today().isoformat()}
+        if passed_over:
+            entry["passed_over"] = passed_over
+        others = [{"link_text": d.get("link_text"), "url": d["url"]}
+                  for d in ranked if d["url"] != entry.get("document_url")]
+        if others:
+            entry["other_documents_named_rules"] = others[:12]
         held[name] = entry
         p = entry.get("passages") or {}
         print(f"  {name[:50]:52} {'ok ' if entry.get('readable') else 'no '}"
               f"{entry.get('pages', 0):4} pages, topics: {','.join(sorted(p)) or '-'}"
-              + ("" if entry.get("readable") else f" — {entry.get('reason') or note}"[:70]), flush=True)
+              + ("" if entry.get("readable") else f" — {entry.get('reason') or entry.get('download')}"[:70]),
+              flush=True)
         _write(held, out_path)
     return _write(held, out_path)
 
@@ -301,6 +433,18 @@ def _write(held: dict, out_path: str) -> dict:
             "proposed rules carrying an outside commenter's redlines; its per-acre figures are a suggestion, "
             "not law. Any district flagged here is excluded from encoding until an adopted version is read. "
             "An empty flag is not proof of adoption — it means nothing in what was read says otherwise."),
+        "how_the_document_is_chosen": (
+            "a site can post a dozen documents that all name themselves rules. They are ranked by title and "
+            "URL before anything is downloaded: a proposal sorts last, then a document ABOUT the rules (a "
+            "clause-by-clause comparison, a question-and-answer sheet, a stakeholder deck), then an "
+            "amendment, which carries the sections that changed and not the ones that did not; a title "
+            "saying the document is adopted, amended or in effect sorts first. Ties keep the order the site "
+            "listed. What is read is then checked for the word groundwater, because a county website files "
+            "its district's rules beside a rules-of-decorum sheet and a pet ordinance; a document that fails "
+            "that check is recorded under passed_over and the next candidate is opened."),
+        "other_documents_named_rules": (
+            "the rules-named documents on the same site that were not read, in rank order after the one that "
+            "was. A district that later adopts the proposal listed there will need this file re-run."),
         "a_per_acre_quantity_is_not_a_cap": (
             "the count above is of documents that state some quantity per acre anywhere in the text. Several of "
             "those are not production caps: an application threshold, a historic-use allocation, an irrigation "

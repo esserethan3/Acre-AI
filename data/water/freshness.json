@@ -3,14 +3,14 @@
   "built":"2026-09-16",
   "by_status":{
    "DERIVED":1,
-   "FRESH":26,
+   "FRESH":27,
    "NO_DATE":2,
    "ONE_OFF":5,
    "UNDECLARED":11
   },
   "declarations":"data/water/freshness.yaml",
   "note":"published, retrieved and refreshed are three different dates and are never merged. A recheck interval is this platform's decision, not the source's promise.",
-  "stores":45
+  "stores":46
  },
  "stores":[
   {
@@ -320,6 +320,28 @@
    "store":"bracs.json",
    "superseded_by":"",
    "version":"bracs-1"
+  },
+  {
+   "age_days":0,
+   "basis":"observed",
+   "basis_note":"",
+   "builder":"python3 platform/bulk/build_district_rule_docs.py --build",
+   "bytes":23416,
+   "derived":false,
+   "failures":{},
+   "note":"",
+   "one_off":false,
+   "present":true,
+   "published":"",
+   "recheck_days":180,
+   "refreshed":"2026-09-16",
+   "retrieved":"2026-09-16",
+   "source":"each groundwater authority's own website",
+   "source_cadence":"a district republishes its rules when its board amends them, on no common schedule",
+   "status":"FRESH",
+   "store":"district_rule_docs.json",
+   "superseded_by":"",
+   "version":"district-rule-docs-1"
   },
   {
    "age_days":0,

@@ -14,7 +14,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 |---|---:|---|
 | NO_DATE | 2 | the store records no date to measure from |
 | UNDECLARED | 11 | no cadence established for the source yet — the interval is a default, not a finding |
-| FRESH | 26 | rechecked inside its interval |
+| FRESH | 27 | rechecked inside its interval |
 | ONE_OFF | 5 | a closed archive; never stale, only superseded |
 | DERIVED | 1 | built here from the other stores |
 
@@ -36,6 +36,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `ters.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-16 | 0 | 365 |
 | `water_rights.json` | UNDECLARED | undeclared | undeclared | 2026-09-14 | 2026-09-15 | 1 | 180 |
 | `bracs.json` | FRESH | study by study, as BRACS completes an aquifer | source states | — | 2026-09-16 | 0 | 365 |
+| `district_rule_docs.json` | FRESH | a district republishes its rules when its board amends them, on no common schedule | observed | — | 2026-09-16 | 0 | 180 |
 | `dmr_flows.json` | FRESH | a new fiscal-year file each year; the current year's file is revised as reports arrive | source states | — | 2026-09-16 | 0 | 90 |
 | `drought.json` | FRESH | weekly | source states | — | 2026-09-15 | 1 | 7 |
 | `entity_pumpage.json` | FRESH | annual | observed | 2026-09-16 | 2026-09-16 | 0 | 90 |
@@ -78,7 +79,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 
 ## Cadences still to establish
 
-12 of 45. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
+12 of 46. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
 
 - `ccn_release.json` — PUC certificate of convenience and necessity releases
 - `disposal_wells.json` — Railroad Commission injection and disposal wells
@@ -117,6 +118,7 @@ A store can be current and still incomplete. These are the parts the fetcher cou
 | `ters.json` | `python3 platform/bulk/build_ters.py` |
 | `water_rights.json` | `python3 platform/bulk/build_water_rights.py` |
 | `bracs.json` | `python3 platform/bulk/build_bracs.py` |
+| `district_rule_docs.json` | `python3 platform/bulk/build_district_rule_docs.py --build` |
 | `dmr_flows.json` | `python3 platform/bulk/build_dmr_flows.py --fy <year>` |
 | `drought.json` | `python3 platform/bulk/build_drought.py` |
 | `entity_pumpage.json` | `python3 platform/bulk/build_entity_pumpage.py --fetch --build --check` |

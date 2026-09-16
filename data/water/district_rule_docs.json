@@ -1,0 +1,1022 @@
+{
+ "districts":{
+  "Bandera County River Authority and Groundwater District":{
+   "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=1",
+   "counties":[
+    "Bandera",
+    "Kendall",
+    "Kerr"
+   ],
+   "documents":[],
+   "kind":"groundwater conservation district",
+   "looked_at":"2026-09-16",
+   "pages":[],
+   "reachable":false,
+   "reason":"the site answered HTTP 403 without a readable page",
+   "rules_status":"NOT_RESEARCHED",
+   "status":403,
+   "website":"http://www.bcragd.org/"
+  },
+  "Barton Springs/Edwards Aquifer Conservation District":{
+   "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=1",
+   "counties":[
+    "Caldwell",
+    "Hays",
+    "Travis"
+   ],
+   "documents":[
+    {
+     "bytes":1812786,
+     "content_type":"application/pdf",
+     "found_on":"https://bseacd.org/governingdocuments/",
+     "last_modified":"Tue, 26 Aug 2025 15:50:14 GMT",
+     "link_text":"View Document >>",
+     "names_itself_rules":true,
+     "status":200,
+     "url":"https://bseacd.org/uploads/Rules-and-Bylaws-Volume-1-08.14.2025_FINAL-1.pdf"
+    },
+    {
+     "bytes":1778764,
+     "content_type":"application/pdf",
+     "found_on":"https://bseacd.org/governingdocuments/",
+     "last_modified":"Tue, 19 Dec 2023 21:34:49 GMT",
+     "link_text":"View Document >>",
+     "names_itself_rules":true,
+     "status":200,
+     "url":"https://bseacd.org/uploads/Rules-and-Bylaws-Volume-2-Rule-5-Well-Construction-Standards.pdf"
+    },
+    {
+     "bytes":6363485,
+     "content_type":"application/pdf",
+     "found_on":"https://bseacd.org/governingdocuments/",
+     "last_modified":"Fri, 11 Oct 2024 19:45:07 GMT",
+     "link_text":"View Management Plan>>",
+     "names_itself_rules":false,
+     "status":200,
+     "url":"https://bseacd.org/uploads/bseacd_mgmt_plan2022_amended_081524b.pdf"
+    }
+   ],
+   "kind":"groundwater conservation district",
+   "looked_at":"2026-09-16",
+   "pages":[
+    {
+     "role":"home",
+     "status":200,
+     "url":"https://bseacd.org/"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://bseacd.org/governingdocuments/"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://bseacd.org/governingdocuments/"
+    }
+   ],
+   "reachable":true,
+   "rules_status":"NOT_RESEARCHED",
+   "status":200,
+   "website":"http://www.bseacd.org"
+  },
+  "Bee Groundwater Conservation District":{
+   "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=1",
+   "counties":[
+    "Bee",
+    "Goliad",
+    "Live Oak"
+   ],
+   "documents":[
+    {
+     "bytes":78002,
+     "content_type":"application/pdf",
+     "found_on":"https://beegcd.com/approved-rules",
+     "last_modified":"Tue, 23 Jun 2020 22:22:37 GMT",
+     "link_text":"2012 Bee Rules (FINAL) (pdf) Download",
+     "names_itself_rules":true,
+     "status":200,
+     "url":"https://img1.wsimg.com/blobby/go/8c1282f0-d3f2-4a9a-ad1d-dd66af68e1f4/downloads/2012%20Bee%20Rules%20(FINAL).pdf?ver=1785771259703"
+    }
+   ],
+   "kind":"groundwater conservation district",
+   "looked_at":"2026-09-16",
+   "pages":[
+    {
+     "role":"home",
+     "status":200,
+     "url":"https://beegcd.com/"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://beegcd.com/approved-rules"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://beegcd.com/approved-management-plan"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://beegcd.com/approved-rules"
+    }
+   ],
+   "reachable":true,
+   "rules_status":"NOT_RESEARCHED",
+   "status":200,
+   "website":"https://www.beegcd.com/"
+  },
+  "Blanco-Pedernales Groundwater Conservation District":{
+   "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=1",
+   "counties":[
+    "Blanco",
+    "Burnet",
+    "Gillespie",
+    "Hays",
+    "Kendall",
+    "Llano"
+   ],
+   "documents":[
+    {
+     "bytes":527611,
+     "content_type":"application/pdf",
+     "found_on":"https://www.blancogroundwatertx.gov/rules",
+     "last_modified":"Thu, 03 Sep 2026 19:39:09 GMT",
+     "link_text":"PROPOSED RULE CHANGE 4.3.B.pdf",
+     "names_itself_rules":true,
+     "status":200,
+     "url":"https://www.blancogroundwatertx.gov/files/5b35cdad0/PROPOSED+RULE+CHANGE+4.3.B.pdf"
+    },
+    {
+     "bytes":63513,
+     "content_type":"application/pdf",
+     "found_on":"https://www.blancogroundwatertx.gov/rules",
+     "last_modified":"Thu, 23 Jul 2026 21:54:37 GMT",
+     "link_text":"PROPOSED RULE AMENDMENTS 20260716.pdf",
+     "names_itself_rules":true,
+     "status":200,
+     "url":"https://www.blancogroundwatertx.gov/files/7a797bb78/PROPOSED+RULE+AMENDMENTS+20260716.pdf"
+    }
+   ],
+   "kind":"groundwater conservation district",
+   "looked_at":"2026-09-16",
+   "pages":[
+    {
+     "role":"home",
+     "status":200,
+     "url":"https://www.blancogroundwatertx.gov/"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://www.blancogroundwatertx.gov/rules"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://www.blancogroundwatertx.gov/rules"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://www.blancogroundwatertx.gov/rules"
+    }
+   ],
+   "reachable":true,
+   "rules_status":"NOT_RESEARCHED",
+   "status":200,
+   "website":"https://bpgcd.org/"
+  },
+  "Brazoria County Groundwater Conservation District":{
+   "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=1",
+   "counties":[
+    "Brazoria",
+    "Fort Bend",
+    "Harris",
+    "Matagorda"
+   ],
+   "documents":[
+    {
+     "bytes":495087,
+     "content_type":"application/pdf",
+     "found_on":"https://www.bcgroundwater.org/bcg/Rules_and_Fees.asp",
+     "last_modified":"Wed, 07 Aug 2024 14:43:22 GMT",
+     "link_text":"BC Groundwater Conservation District Rules",
+     "names_itself_rules":true,
+     "status":200,
+     "url":"https://www.bcgroundwater.org/images/bcg/documents/2024/2023-BCGCD-Rules.pdf"
+    },
+    {
+     "bytes":103404,
+     "content_type":"application/pdf",
+     "found_on":"https://www.bcgroundwater.org/bcg/Rules_and_Fees.asp",
+     "last_modified":"Mon, 16 Oct 2023 14:28:54 GMT",
+     "link_text":"Amendments to BC Groundwater Conservation District Rules",
+     "names_itself_rules":true,
+     "status":200,
+     "url":"https://www.bcgroundwater.org/images/bcg/documents/2023/BCGCD-Legislative-Rule-Amendments-PROPOSED.pdf"
+    },
+    {
+     "bytes":6671794,
+     "content_type":"application/pdf",
+     "found_on":"https://www.bcgroundwater.org/bcg/default.asp",
+     "last_modified":"Mon, 25 Aug 2025 16:12:27 GMT",
+     "link_text":"District Ground Water Management Plan",
+     "names_itself_rules":false,
+     "status":200,
+     "url":"https://www.bcgroundwater.org/images/bcg/documents/2025/BCGCD_GMP_202505.pdf"
+    }
+   ],
+   "kind":"groundwater conservation district",
+   "looked_at":"2026-09-16",
+   "pages":[
+    {
+     "role":"home",
+     "status":200,
+     "url":"https://www.bcgroundwater.org/bcg/default.asp"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://www.bcgroundwater.org/bcg/Rules_and_Fees.asp"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://www.bcgroundwater.org/bcg/Exemptions-From-Permitting.asp"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://www.bcgroundwater.org/bcg/Rules_and_Fees.asp"
+    }
+   ],
+   "reachable":true,
+   "rules_status":"NOT_RESEARCHED",
+   "status":200,
+   "website":"https://www.bcgroundwater.org/"
+  },
+  "Brewster County Groundwater Conservation District":{
+   "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=2",
+   "counties":[
+    "Brewster",
+    "Jeff Davis",
+    "Pecos",
+    "Presidio",
+    "Terrell"
+   ],
+   "documents":[
+    {
+     "bytes":610574,
+     "content_type":"application/pdf",
+     "found_on":"https://www.brewstercountygcd.com/",
+     "last_modified":null,
+     "link_text":"Rules",
+     "names_itself_rules":true,
+     "status":200,
+     "url":"https://www.brewstercountygcd.com/s/District-Rules-Dec-2025-final.pdf"
+    },
+    {
+     "bytes":9400440,
+     "content_type":"application/pdf",
+     "found_on":"https://www.brewstercountygcd.com/managementplan",
+     "last_modified":null,
+     "link_text":"BCGCD Management Plan (Adopted November 18, 2021",
+     "names_itself_rules":false,
+     "status":200,
+     "url":"https://www.brewstercountygcd.com/s/BCGCD_GWMGMTPlan_2021_Adopted_111821_complete-c8mk.pdf"
+    },
+    {
+     "bytes":402071,
+     "content_type":"application/pdf",
+     "found_on":"https://www.brewstercountygcd.com/rulesfeescheduleandbylaws",
+     "last_modified":null,
+     "link_text":"Bylaws (Adopted June 19, 2025)",
+     "names_itself_rules":false,
+     "status":200,
+     "url":"https://www.brewstercountygcd.com/s/Bylaws-June-19-2025.pdf"
+    }
+   ],
+   "kind":"groundwater conservation district",
+   "looked_at":"2026-09-16",
+   "pages":[
+    {
+     "role":"home",
+     "status":200,
+     "url":"https://www.brewstercountygcd.com/"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://www.brewstercountygcd.com/rulesfeescheduleandbylaws"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://www.brewstercountygcd.com/managementplan"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://www.brewstercountygcd.com/rulesfeescheduleandbylaws"
+    }
+   ],
+   "reachable":true,
+   "rules_status":"NOT_RESEARCHED",
+   "status":200,
+   "website":"http://www.westtexasgroundwater.com/"
+  },
+  "Brush Country Groundwater Conservation District":{
+   "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=2",
+   "counties":[
+    "Brooks",
+    "Hidalgo",
+    "Jim Hogg",
+    "Jim Wells",
+    "Nueces",
+    "San Patricio"
+   ],
+   "documents":[],
+   "kind":"groundwater conservation district",
+   "looked_at":"2026-09-16",
+   "pages":[],
+   "reachable":false,
+   "reason":"the site answered HTTP 406 without a readable page",
+   "rules_status":"NOT_RESEARCHED",
+   "status":406,
+   "website":"https://brushcountrygcd.com/"
+  },
+  "Calhoun County Groundwater Conservation District":{
+   "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=2",
+   "counties":[
+    "Calhoun",
+    "Matagorda",
+    "Refugio",
+    "Victoria"
+   ],
+   "documents":[
+    {
+     "bytes":577575,
+     "content_type":"application/pdf",
+     "found_on":"https://www.calhouncountygcd.org/permitting-forms",
+     "last_modified":"Fri, 14 Mar 2025 19:14:47 GMT",
+     "link_text":"Affidavit regarding Evidence of Historic Use of a Well Field ( AVHUWF Affidavit )",
+     "names_itself_rules":true,
+     "status":200,
+     "url":"https://www.calhouncountygcd.org/files/ebe2f1412/AVHUWF+AFFIDAVIT+-+2023+Rules.pdf"
+    },
+    {
+     "bytes":396121,
+     "content_type":"application/pdf",
+     "found_on":"https://www.calhouncountygcd.org/permitting-forms",
+     "last_modified":"Fri, 14 Mar 2025 19:16:38 GMT",
+     "link_text":"Affidavit regarding Evidence of Historic Use of a Well System ( AVHUWS Affidavit )",
+     "names_itself_rules":true,
+     "status":200,
+     "url":"https://www.calhouncountygcd.org/files/2525d3051/AVHUWS+AFFIDAVIT+-+2023+Rules.pdf"
+    },
+    {
+     "bytes":395913,
+     "content_type":"application/pdf",
+     "found_on":"https://www.calhouncountygcd.org/permitting-forms",
+     "last_modified":"Fri, 14 Mar 2025 19:11:39 GMT",
+     "link_text":"Affidavit regarding Evidence of Historic Use ( AVHUW Affidavit )",
+     "names_itself_rules":true,
+     "status":200,
+     "url":"https://www.calhouncountygcd.org/files/2f79955c9/AVHUW+AFFIDAVIT+-++2023+Rules.pdf"
+    },
+    {
+     "bytes":93670,
+     "content_type":"application/pdf",
+     "found_on":"https://www.calhouncountygcd.org/permitting-forms",
+     "last_modified":"Fri, 14 Mar 2025 19:27:31 GMT",
+     "link_text":"Groundwater Production Report ( GPR )",
+     "names_itself_rules":true,
+     "status":200,
+     "url":"https://www.calhouncountygcd.org/files/312137643/GPR+-+2023+Rules%2C+Rule+4.2.7+-+Version+20241216.pdf"
+    }
+   ],
+   "kind":"groundwater conservation district",
+   "looked_at":"2026-09-16",
+   "pages":[
+    {
+     "role":"home",
+     "status":200,
+     "url":"https://www.calhouncountygcd.org/"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://www.calhouncountygcd.org/permitting-notices"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://www.calhouncountygcd.org/groundwater-production-permitting"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://www.calhouncountygcd.org/permitting-forms"
+    }
+   ],
+   "reachable":true,
+   "rules_status":"NOT_RESEARCHED",
+   "status":200,
+   "website":"https://calhouncountygcd.org/"
+  },
+  "Central Texas Groundwater Conservation District":{
+   "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=2",
+   "counties":[
+    "Burnet",
+    "Lampasas",
+    "Llano",
+    "Travis"
+   ],
+   "documents":[
+    {
+     "bytes":878475,
+     "content_type":"application/pdf",
+     "found_on":"https://centraltexasgcd.org/about/district-rules/",
+     "last_modified":"Thu, 27 Aug 2026 14:08:02 GMT",
+     "link_text":"Open in new tab",
+     "names_itself_rules":true,
+     "status":200,
+     "url":"https://bunny-wp-pullzone-r1n9s3hmuv.b-cdn.net/wp-content/uploads/2026/08/CURRENT-CTGCD-Rules-Adopted-8-25-2026-Final.pdf"
+    }
+   ],
+   "kind":"groundwater conservation district",
+   "looked_at":"2026-09-16",
+   "pages":[
+    {
+     "role":"home",
+     "status":200,
+     "url":"https://centraltexasgcd.org/"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://centraltexasgcd.org/about/district-rules/"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://centraltexasgcd.org/about/district-rules/"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://centraltexasgcd.org/groundwater-management/2023-rule-revisions-stakeholder-committee-report/"
+    }
+   ],
+   "reachable":true,
+   "rules_status":"NOT_RESEARCHED",
+   "status":200,
+   "website":"https://www.centraltexasgcd.org/"
+  },
+  "Clear Fork Groundwater Conservation District":{
+   "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=2",
+   "counties":[
+    "Fisher",
+    "Jones",
+    "Kent",
+    "Nolan",
+    "Scurry"
+   ],
+   "documents":[],
+   "kind":"groundwater conservation district",
+   "looked_at":"2026-09-16",
+   "pages":[],
+   "reachable":false,
+   "reason":"TWDB's directory lists no website for this authority",
+   "rules_status":"NOT_RESEARCHED",
+   "website":""
+  },
+  "Coastal Bend Groundwater Conservation District":{
+   "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=3",
+   "counties":[
+    "Austin",
+    "Colorado",
+    "Fort Bend",
+    "Wharton"
+   ],
+   "documents":[
+    {
+     "bytes":643647,
+     "content_type":"application/pdf",
+     "found_on":"https://cbgcd.com/rulesmanagement-plan/",
+     "last_modified":"Tue, 26 Mar 2024 16:18:27 GMT",
+     "link_text":"View the PDF rules here",
+     "names_itself_rules":true,
+     "status":200,
+     "url":"https://cbgcd.com/wp-content/uploads/pdf/Rules-1.pdf"
+    },
+    {
+     "bytes":9370443,
+     "content_type":"application/pdf",
+     "found_on":"https://cbgcd.com/management-plan/",
+     "last_modified":"Thu, 15 May 2025 17:48:23 GMT",
+     "link_text":"View the PDF management plan here",
+     "names_itself_rules":false,
+     "status":200,
+     "url":"https://cbgcd.com/wp-content/uploads/2025/05/CBGCD-Management-Plan.pdf"
+    },
+    {
+     "bytes":6595846,
+     "content_type":"application/pdf",
+     "found_on":"https://cbgcd.com/management-plan/",
+     "last_modified":"Wed, 10 Apr 2019 18:57:45 GMT",
+     "link_text":"View the PDF management plan here",
+     "names_itself_rules":false,
+     "status":200,
+     "url":"https://cbgcd.com/wp-content/uploads/pdf/DOC052.pdf"
+    },
+    {
+     "bytes":1225783,
+     "content_type":"application/pdf",
+     "found_on":"https://cbgcd.com/management-plan/",
+     "last_modified":"Wed, 11 Mar 2020 14:53:50 GMT",
+     "link_text":"View the PDF management plan here",
+     "names_itself_rules":false,
+     "status":200,
+     "url":"https://cbgcd.com/wp-content/uploads/pdf/2019-CBGCD-Management-Plan-Approved.pdf"
+    }
+   ],
+   "kind":"groundwater conservation district",
+   "looked_at":"2026-09-16",
+   "pages":[
+    {
+     "role":"home",
+     "status":200,
+     "url":"https://cbgcd.com/"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://cbgcd.com/rulesmanagement-plan/"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://cbgcd.com/management-plan/"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://cbgcd.com/rulesmanagement-plan/"
+    }
+   ],
+   "reachable":true,
+   "rules_status":"NOT_RESEARCHED",
+   "status":200,
+   "website":"https://www.cbgcd.com/"
+  },
+  "Coastal Plains Groundwater Conservation District":{
+   "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=3",
+   "counties":[
+    "Brazoria",
+    "Jackson",
+    "Matagorda"
+   ],
+   "documents":[],
+   "kind":"groundwater conservation district",
+   "looked_at":"2026-09-16",
+   "pages":[
+    {
+     "role":"home",
+     "status":200,
+     "url":"https://coastalplainsgcd.com/"
+    }
+   ],
+   "reachable":true,
+   "rules_status":"NOT_RESEARCHED",
+   "status":200,
+   "website":"https://coastalplainsgcd.com/"
+  },
+  "Coke County Underground Water Conservation District":{
+   "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=3",
+   "counties":[
+    "Coke",
+    "Nolan",
+    "Runnels",
+    "Sterling",
+    "Tom Green"
+   ],
+   "documents":[],
+   "kind":"groundwater conservation district",
+   "looked_at":"2026-09-16",
+   "pages":[],
+   "reachable":false,
+   "reason":"TWDB's directory lists no website for this authority",
+   "rules_status":"NOT_RESEARCHED",
+   "website":""
+  },
+  "Colorado County Groundwater Conservation District":{
+   "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=3",
+   "counties":[
+    "Austin",
+    "Colorado",
+    "Wharton"
+   ],
+   "documents":[],
+   "kind":"groundwater conservation district",
+   "looked_at":"2026-09-16",
+   "pages":[
+    {
+     "role":"home",
+     "status":200,
+     "url":"https://www.ccgcd.net/"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://www.ccgcd.net/well-permitting"
+    }
+   ],
+   "reachable":true,
+   "rules_status":"NOT_RESEARCHED",
+   "status":200,
+   "website":"http://www.ccgcd.net/"
+  },
+  "Comal Trinity Groundwater Conservation District":{
+   "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=3",
+   "counties":[
+    "Bexar",
+    "Comal",
+    "Guadalupe",
+    "Kendall"
+   ],
+   "documents":[
+    {
+     "bytes":202717,
+     "content_type":"application/pdf",
+     "found_on":"https://www.comaltrinitygcd.com/rules-f4x40",
+     "last_modified":"Mon, 04 Jan 2016 20:16:42 GMT",
+     "link_text":"Chapter 1 Authority of District, Purpose of Rules",
+     "names_itself_rules":true,
+     "status":200,
+     "url":"https://www.comaltrinitygcd.com/_files/ugd/e62693_cbda1ee2968d4c02ad033bc3e6632518.pdf"
+    },
+    {
+     "bytes":111871,
+     "content_type":"application/pdf",
+     "found_on":"https://www.comaltrinitygcd.com/rules-f4x40",
+     "last_modified":"Tue, 05 Jun 2018 21:04:55 GMT",
+     "link_text":"Chapter 8. Procedural Rules",
+     "names_itself_rules":true,
+     "status":200,
+     "url":"https://www.comaltrinitygcd.com/_files/ugd/e62693_1f4d43ad2e0c448da1da946eafd18ce5.pdf"
+    },
+    {
+     "bytes":20229688,
+     "content_type":"application/pdf",
+     "found_on":"https://www.comaltrinitygcd.com/management-plan",
+     "last_modified":"Mon, 14 Aug 2023 15:33:54 GMT",
+     "link_text":"CTGCD Management Plan (TWDB Approval May 5, 2023)",
+     "names_itself_rules":false,
+     "status":200,
+     "url":"https://www.comaltrinitygcd.com/_files/ugd/e62693_f1874ee9bfd0449ea18f331f5e1f4110.pdf"
+    }
+   ],
+   "kind":"groundwater conservation district",
+   "looked_at":"2026-09-16",
+   "pages":[
+    {
+     "role":"home",
+     "status":200,
+     "url":"https://www.comaltrinitygcd.com/"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://www.comaltrinitygcd.com/management-plan"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://www.comaltrinitygcd.com/rules-f4x40"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://www.comaltrinitygcd.com/rules-f4x40"
+    }
+   ],
+   "reachable":true,
+   "rules_status":"NOT_RESEARCHED",
+   "status":200,
+   "website":"https://www.comaltrinitygcd.com/"
+  },
+  "Corpus Christi Aquifer Storage and Recovery Conservation District":{
+   "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=3",
+   "counties":[
+    "Aransas",
+    "Kleberg",
+    "Nueces",
+    "San Patricio"
+   ],
+   "documents":[],
+   "kind":"groundwater conservation district",
+   "looked_at":"2026-09-16",
+   "pages":[
+    {
+     "role":"home",
+     "status":200,
+     "url":"https://www.corpuschristitx.gov/department-directory/parks-and-recreation/"
+    }
+   ],
+   "reachable":true,
+   "rules_status":"NOT_RESEARCHED",
+   "status":200,
+   "website":"http://www.ccparkandrec.com/government/water/general-info-water-qualitysupply/supply-and-planning/cc-aquiferstorage-and-recovery/index"
+  },
+  "Cow Creek Groundwater Conservation District":{
+   "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=3",
+   "counties":[
+    "Bexar",
+    "Gillespie",
+    "Kendall"
+   ],
+   "documents":[],
+   "kind":"groundwater conservation district",
+   "looked_at":"2026-09-16",
+   "pages":[],
+   "reachable":false,
+   "reason":"the site answered HTTP 307 without a readable page",
+   "rules_status":"NOT_RESEARCHED",
+   "status":307,
+   "website":"https://ccgcd.org/"
+  },
+  "Crockett County Groundwater Conservation District":{
+   "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=4",
+   "counties":[
+    "Crockett",
+    "Pecos",
+    "Schleicher",
+    "Sutton",
+    "Terrell",
+    "Val Verde"
+   ],
+   "documents":[],
+   "kind":"groundwater conservation district",
+   "looked_at":"2026-09-16",
+   "pages":[],
+   "reachable":false,
+   "reason":"TWDB's directory lists no website for this authority",
+   "rules_status":"NOT_RESEARCHED",
+   "website":""
+  },
+  "Culberson County Groundwater Conservation District":{
+   "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=4",
+   "counties":[
+    "Culberson",
+    "Hudspeth",
+    "Jeff Davis"
+   ],
+   "documents":[],
+   "kind":"groundwater conservation district",
+   "looked_at":"2026-09-16",
+   "pages":[
+    {
+     "role":"home",
+     "status":200,
+     "url":"https://www.co.culberson.tx.us/default.aspx?Culberson_County/GroundWaterConservationDistrict"
+    }
+   ],
+   "reachable":true,
+   "rules_status":"NOT_RESEARCHED",
+   "status":200,
+   "website":"http://www.co.culberson.tx.us/default.aspx?Culberson_County/GroundWaterConservationDistrict"
+  },
+  "Duval County Groundwater Conservation District":{
+   "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=4",
+   "counties":[
+    "Duval",
+    "Jim Hogg",
+    "Jim Wells",
+    "McMullen",
+    "Webb"
+   ],
+   "documents":[
+    {
+     "bytes":517634,
+     "content_type":"application/pdf",
+     "found_on":"http://www.duvalgcd.com/",
+     "last_modified":"Fri, 15 Jun 2018 06:00:00 GMT",
+     "link_text":"2018 District Rules here",
+     "names_itself_rules":true,
+     "status":200,
+     "url":"http://www.duvalgcd.com/docs/2018rules.pdf"
+    },
+    {
+     "bytes":316913,
+     "content_type":"application/pdf",
+     "found_on":"http://www.duvalgcd.com/",
+     "last_modified":"Thu, 08 Feb 2018 06:00:00 GMT",
+     "link_text":"2018 Texas Water Development Board Approval Letter for Management Plan",
+     "names_itself_rules":false,
+     "status":200,
+     "url":"http://www.duvalgcd.com/docs/2018 management plan approval letter.pdf"
+    }
+   ],
+   "kind":"groundwater conservation district",
+   "looked_at":"2026-09-16",
+   "pages":[
+    {
+     "role":"home",
+     "status":200,
+     "url":"http://www.duvalgcd.com/"
+    }
+   ],
+   "reachable":true,
+   "rules_status":"NOT_RESEARCHED",
+   "status":200,
+   "website":"http://www.duvalgcd.com/"
+  },
+  "Fayette County Groundwater Conservation District":{
+   "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=4",
+   "counties":[
+    "Austin",
+    "Bastrop",
+    "Colorado",
+    "Fayette",
+    "Lavaca"
+   ],
+   "documents":[
+    {
+     "bytes":130030,
+     "content_type":"application/pdf",
+     "found_on":"https://www.fayettecountygroundwater.com/district-rules",
+     "last_modified":"Thu, 07 May 2026 13:49:41 GMT",
+     "link_text":"SUMMARY OF DISTRICT RULES REVISIONS APPROVED ON MAY 4, 2026",
+     "names_itself_rules":true,
+     "status":200,
+     "url":"https://www.fayettecountygroundwater.com/_files/ugd/3eb0e2_ac212fd2e220488d8e9687d5a740ad66.pdf"
+    },
+    {
+     "bytes":18286566,
+     "content_type":"application/pdf",
+     "found_on":"https://www.fayettecountygroundwater.com/district-rules",
+     "last_modified":"Tue, 06 Feb 2024 18:53:34 GMT",
+     "link_text":"FCGCD Management Plan",
+     "names_itself_rules":false,
+     "status":200,
+     "url":"https://www.fayettecountygroundwater.com/_files/ugd/3eb0e2_d440114b8a1c4357964b346ff2975b7a.pdf"
+    },
+    {
+     "bytes":271586,
+     "content_type":"application/pdf",
+     "found_on":"https://www.fayettecountygroundwater.com/district-rules",
+     "last_modified":"Fri, 17 Jul 2026 13:43:02 GMT",
+     "link_text":"District By-Laws - Adopted by the District on November 5, 2002 and amended on June 7, 2004, May 2, 2005, June 6, 2005 and March 5, 2012.",
+     "names_itself_rules":false,
+     "status":200,
+     "url":"https://www.fayettecountygroundwater.com/_files/ugd/3eb0e2_d06f714f79044eb0bef2327a3ad4c462.pdf"
+    }
+   ],
+   "kind":"groundwater conservation district",
+   "looked_at":"2026-09-16",
+   "pages":[
+    {
+     "role":"home",
+     "status":200,
+     "url":"https://www.fayettecountygroundwater.com/"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://www.fayettecountygroundwater.com/district-rules"
+    }
+   ],
+   "reachable":true,
+   "rules_status":"NOT_RESEARCHED",
+   "status":200,
+   "website":"http://www.fayettecountygroundwater.com/"
+  },
+  "Garza County Underground Water Conservation District":{
+   "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=5",
+   "counties":[
+    "Borden",
+    "Crosby",
+    "Garza",
+    "Kent",
+    "Lynn",
+    "Scurry"
+   ],
+   "documents":[],
+   "kind":"groundwater conservation district",
+   "looked_at":"2026-09-16",
+   "pages":[
+    {
+     "role":"home",
+     "status":200,
+     "url":"https://www.garzacounty.gov"
+    }
+   ],
+   "reachable":true,
+   "rules_status":"NOT_RESEARCHED",
+   "status":200,
+   "website":"https://www.garzacounty.net/"
+  },
+  "Gateway Groundwater Conservation District":{
+   "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=5",
+   "counties":[
+    "Baylor",
+    "Childress",
+    "Collingsworth",
+    "Cottle",
+    "Dickens",
+    "Foard",
+    "Hall",
+    "Hardeman",
+    "King",
+    "Knox",
+    "Motley",
+    "Stonewall",
+    "Wilbarger"
+   ],
+   "documents":[],
+   "kind":"groundwater conservation district",
+   "looked_at":"2026-09-16",
+   "pages":[],
+   "reachable":false,
+   "reason":"the site answered HTTP 503 without a readable page",
+   "rules_status":"NOT_RESEARCHED",
+   "status":503,
+   "website":"http://gatewaygroundwater.com/"
+  },
+  "Glasscock Groundwater Conservation District":{
+   "contact_list":"https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=5",
+   "counties":[
+    "Glasscock",
+    "Reagan",
+    "Sterling"
+   ],
+   "documents":[
+    {
+     "bytes":271820,
+     "content_type":"application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+     "found_on":"https://www.glasscock-groundwater.org/rules-by-laws",
+     "last_modified":"Tue, 09 Jan 2024 21:16:22 GMT",
+     "link_text":"DOWNLOAD RULES & BY-LAWS",
+     "names_itself_rules":true,
+     "status":200,
+     "url":"https://www.glasscock-groundwater.org/storage/UserFileFolder/Rules_&_ByLaws_Adopted_11-19-2023.docx"
+    }
+   ],
+   "kind":"groundwater conservation district",
+   "looked_at":"2026-09-16",
+   "pages":[
+    {
+     "role":"home",
+     "status":200,
+     "url":"https://www.glasscock-groundwater.org/"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://www.glasscock-groundwater.org/rules-by-laws"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://www.glasscock-groundwater.org/management-plan"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://www.glasscock-groundwater.org/rules-by-laws"
+    }
+   ],
+   "reachable":true,
+   "rules_status":"NOT_RESEARCHED",
+   "status":200,
+   "website":"http://glasscock-groundwater.org/"
+  }
+ },
+ "meta":{
+  "access":"a site that refuses is recorded with its status and left alone. No challenge is solved, no login is attempted, no refusal is retried past.",
+  "authorities_looked_at":24,
+  "built":"2026-09-16",
+  "directory":"data/water/gcd_directory.json",
+  "documents":30,
+  "method":"home page plus up to three pages the district's own navigation labels rules, regulations, governing documents or management plan; same site only; one request at a time with a pause; HTTP HEAD for each candidate's size. NOTHING IS DOWNLOADED and no rule is extracted.",
+  "source":"each groundwater authority's own website, entered from the URL TWDB publishes for it",
+  "unreachable":{
+   "Bandera County River Authority and Groundwater District":"the site answered HTTP 403 without a readable page",
+   "Brush Country Groundwater Conservation District":"the site answered HTTP 406 without a readable page",
+   "Clear Fork Groundwater Conservation District":"TWDB's directory lists no website for this authority",
+   "Coke County Underground Water Conservation District":"TWDB's directory lists no website for this authority",
+   "Cow Creek Groundwater Conservation District":"the site answered HTTP 307 without a readable page",
+   "Crockett County Groundwater Conservation District":"TWDB's directory lists no website for this authority",
+   "Gateway Groundwater Conservation District":"the site answered HTTP 503 without a readable page"
+  },
+  "version":"district-rule-docs-1",
+  "what_a_candidate_is_not":"a candidate is a document the district's own page links under a rules-ish label. That is a lead, not a verified rule source: the file may be an old vintage, a summary, or a management plan rather than the adopted rules. Nothing enters data/water/district_rules.yaml until the text is read and the value is quoted with its rule number.",
+  "with_a_document_naming_itself_rules":12,
+  "with_any_candidate":12,
+  "with_no_candidate":12
+ }
+}

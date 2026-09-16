@@ -1,0 +1,229 @@
+"""Find, for every groundwater authority, the document its own site publishes
+as its rules — so that "86 districts unresearched" becomes 86 named documents
+to read, or a recorded reason why there is none to name.
+
+What this does and does not do
+------------------------------
+It fetches each district's home page and the pages its own navigation labels
+as rules, regulations, governing documents or management plan; it collects the
+candidate documents linked from those pages; and it asks each candidate's host
+how big it is (HTTP HEAD, Content-Length only). It downloads no document and
+extracts no rule. Reading a district's rules and quoting a limit with its rule
+number is the next step and a different standard of proof; this one only makes
+the queue real.
+
+Politeness and access
+---------------------
+One request at a time with a pause, an identifying user agent, two pages deep
+at most, and same-site links only. A site that refuses — a 403, a challenge
+page, a login — is recorded as refused with its status and left alone. Nothing
+here bypasses an access control, solves a challenge, or retries past a refusal.
+
+Every candidate keeps the page it was found on and the link text that named
+it, because "this PDF is the district's rules" is a claim that has to be
+checkable, and the link the district wrote is the evidence for it.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as _dt
+import html
+import json
+import os
+import re
+import sys
+import time
+import urllib.parse as _up
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import storeio                                                      # noqa: E402
+
+DIRECTORY = os.path.join(ROOT, "data", "water", "gcd_directory.json")
+OUT = os.path.join(ROOT, "data", "water", "district_rule_docs.json")
+VERSION = "district-rule-docs-1"
+PAUSE_S = 1.0
+TIMEOUT = 45
+UA = "acre-ai water research (python-requests; groundwater district rules discovery)"
+# Link text or href that a district uses for the page holding its rules.
+RULES_PAGE = re.compile(r"\b(rules?|regulations?|governing|ordinance|by[- ]?laws?|management[- ]plan|"
+                        r"district[- ]rules|permitting|policies)\b", re.I)
+# A candidate document: the district's own file, not a form or an agenda.
+DOC_EXT = re.compile(r"\.(pdf|docx?|rtf)(\?|$)", re.I)
+SKIP_TEXT = re.compile(r"\b(agenda|minutes|notice|newsletter|budget|audit|application|form|"
+                       r"invoice|calendar|map|brochure)\b", re.I)
+# Strongest signal first: what the link actually calls the document.
+STRONG = re.compile(r"\b(district )?rules?\b|\bregulations?\b", re.I)
+
+
+def _abs(base: str, href: str) -> str:
+    return _up.urljoin(base, html.unescape((href or "").strip()))
+
+
+def _same_site(a: str, b: str) -> bool:
+    ha, hb = _up.urlparse(a).netloc.lower(), _up.urlparse(b).netloc.lower()
+    ha, hb = ha[4:] if ha.startswith("www.") else ha, hb[4:] if hb.startswith("www.") else hb
+    return ha == hb and bool(ha)
+
+
+def _links(text: str, base: str) -> list[tuple[str, str]]:
+    out = []
+    for m in re.finditer(r'<a[^>]*href="([^"#][^"]*)"[^>]*>(.*?)</a>', text, re.S | re.I):
+        label = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", m.group(2)))).strip()
+        out.append((_abs(base, m.group(1)), label))
+    return out
+
+
+def _get(s, url: str) -> tuple[int, str, str]:
+    """(status, final url, text). A refusal is a status, never an exception."""
+    try:
+        r = s.get(url, timeout=TIMEOUT, allow_redirects=True)
+        ct = (r.headers.get("content-type") or "").lower()
+        return r.status_code, r.url, (r.text if "html" in ct and r.status_code == 200 else "")
+    except Exception as exc:                                        # noqa: BLE001
+        return 0, url, f"__error__{type(exc).__name__}: {str(exc)[:120]}"
+
+
+def _head(s, url: str) -> dict:
+    try:
+        r = s.head(url, timeout=TIMEOUT, allow_redirects=True)
+        n = r.headers.get("Content-Length")
+        return {"status": r.status_code, "bytes": int(n) if n and n.isdigit() else None,
+                "content_type": (r.headers.get("content-type") or "").split(";")[0] or None,
+                "last_modified": r.headers.get("Last-Modified")}
+    except Exception as exc:                                        # noqa: BLE001
+        return {"status": 0, "error": f"{type(exc).__name__}: {str(exc)[:100]}"}
+
+
+def discover(site: str, pause: float = PAUSE_S, max_pages: int = 4) -> dict:
+    """Candidate rule documents on one district's site, with where each was found."""
+    import requests
+    s = requests.Session()
+    s.headers["User-Agent"] = UA
+    status, final, text = _get(s, site)
+    if text.startswith("__error__"):
+        return {"reachable": False, "reason": text[len("__error__"):], "status": status, "pages": [], "documents": []}
+    if status != 200 or not text:
+        return {"reachable": False, "reason": f"the site answered HTTP {status} without a readable page",
+                "status": status, "pages": [], "documents": []}
+
+    pages = [{"url": final, "status": status, "role": "home"}]
+    seen_pages, docs, seen_docs = {final}, [], set()
+
+    def harvest(page_url: str, page_text: str) -> None:
+        for url, label in _links(page_text, page_url):
+            if not DOC_EXT.search(url) or url in seen_docs:
+                continue
+            if SKIP_TEXT.search(label) or SKIP_TEXT.search(url.rsplit("/", 1)[-1]):
+                continue
+            if not (STRONG.search(label) or STRONG.search(url) or RULES_PAGE.search(label)):
+                continue
+            seen_docs.add(url)
+            docs.append({"url": url, "link_text": label or None, "found_on": page_url,
+                         "names_itself_rules": bool(STRONG.search(label) or STRONG.search(url))})
+
+    harvest(final, text)
+    # Follow the site's own rules-ish navigation, same site only, shallow.
+    todo = [u for u, label in _links(text, final)
+            if _same_site(u, final) and u not in seen_pages and not DOC_EXT.search(u)
+            and (RULES_PAGE.search(label) or RULES_PAGE.search(u))]
+    for u in todo[: max_pages - 1]:
+        time.sleep(pause)
+        st2, fin2, t2 = _get(s, u)
+        pages.append({"url": fin2, "status": st2, "role": "rules-page"})
+        if t2 and not t2.startswith("__error__"):
+            seen_pages.add(fin2)
+            harvest(fin2, t2)
+    for d in docs:
+        time.sleep(pause)
+        d.update(_head(s, d["url"]))
+    docs.sort(key=lambda d: (not d["names_itself_rules"], -(d.get("bytes") or 0)))
+    return {"reachable": True, "status": status, "pages": pages, "documents": docs}
+
+
+def build(limit: int | None = None, pause: float = PAUSE_S, out_path: str = OUT,
+          only_unresearched: bool = True) -> dict:
+    with open(DIRECTORY, encoding="utf-8") as fh:
+        directory = json.load(fh)["districts"]
+    held = {}
+    if os.path.exists(out_path):
+        with open(out_path, encoding="utf-8") as fh:
+            held = (json.load(fh).get("districts") or {})
+
+    want = [d for d in directory
+            if (not only_unresearched or d["rules_status"] == "NOT_RESEARCHED")]
+    todo = [d for d in want if d["name"] not in held]
+    print(f"{len(want)} authorities in scope, {len(held)} already looked at, {len(todo)} to go", flush=True)
+    n = 0
+    for d in todo:
+        if limit is not None and n >= limit:
+            break
+        rec = {"kind": d["kind"], "rules_status": d["rules_status"], "website": d["website"],
+               "contact_list": d["contact_list"],
+               "counties": (d.get("overlay") or {}).get("counties") or [],
+               "looked_at": _dt.date.today().isoformat()}
+        if not d["website"]:
+            rec.update({"reachable": False, "reason": "TWDB's directory lists no website for this authority",
+                        "pages": [], "documents": []})
+        else:
+            rec.update(discover(d["website"], pause))
+        held[d["name"]] = rec
+        n += 1
+        docs = rec.get("documents") or []
+        named = sum(1 for x in docs if x.get("names_itself_rules"))
+        print(f"  {d['name'][:52]:54} {'ok ' if rec.get('reachable') else 'no '}"
+              f"{len(docs):2} candidate(s), {named} calling itself rules"
+              + ("" if rec.get("reachable") else f" — {rec.get('reason', '')[:60]}"), flush=True)
+        _write(held, out_path)
+        time.sleep(pause)
+    return _write(held, out_path)
+
+
+def _write(held: dict, out_path: str) -> dict:
+    vals = list(held.values())
+    with_named = [k for k, v in held.items() if any(d.get("names_itself_rules") for d in (v.get("documents") or []))]
+    with_any = [k for k, v in held.items() if (v.get("documents") or [])]
+    unreachable = {k: v.get("reason") for k, v in held.items() if not v.get("reachable")}
+    meta = {
+        "version": VERSION, "built": _dt.date.today().isoformat(),
+        "source": "each groundwater authority's own website, entered from the URL TWDB publishes for it",
+        "directory": "data/water/gcd_directory.json",
+        "authorities_looked_at": len(held),
+        "with_a_document_naming_itself_rules": len(with_named),
+        "with_any_candidate": len(with_any),
+        "with_no_candidate": len(held) - len(with_any),
+        "unreachable": unreachable,
+        "documents": sum(len(v.get("documents") or []) for v in vals),
+        "method": ("home page plus up to three pages the district's own navigation labels rules, regulations, "
+                   "governing documents or management plan; same site only; one request at a time with a pause; "
+                   "HTTP HEAD for each candidate's size. NOTHING IS DOWNLOADED and no rule is extracted."),
+        "access": ("a site that refuses is recorded with its status and left alone. No challenge is solved, no "
+                   "login is attempted, no refusal is retried past."),
+        "what_a_candidate_is_not": ("a candidate is a document the district's own page links under a rules-ish "
+                                    "label. That is a lead, not a verified rule source: the file may be an old "
+                                    "vintage, a summary, or a management plan rather than the adopted rules. "
+                                    "Nothing enters data/water/district_rules.yaml until the text is read and the "
+                                    "value is quoted with its rule number."),
+    }
+    storeio.write_json(out_path, {"meta": meta, "districts": held}, indent=1, sort_keys=True)
+    print(f"→ {out_path}: {len(held)} authorities, {meta['documents']} candidate documents, "
+          f"{len(with_named)} with one that calls itself rules, {len(unreachable)} unreachable")
+    return meta
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--build", action="store_true")
+    ap.add_argument("--limit", type=int, help="stop after N authorities this run")
+    ap.add_argument("--pause", type=float, default=PAUSE_S)
+    ap.add_argument("--all", action="store_true", help="include authorities whose rules are already read")
+    a = ap.parse_args(argv)
+    if a.build:
+        build(a.limit, a.pause, only_unresearched=not a.all)
+    else:
+        ap.print_help()
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

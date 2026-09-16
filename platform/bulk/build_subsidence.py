@@ -38,6 +38,7 @@ import argparse
 import datetime as _dt
 import json
 import math
+import re
 import os
 import sys
 
@@ -66,6 +67,40 @@ AREAS = [
 RATES = "AGOL_SubsRate21_25_view/FeatureServer/0"
 RATE_FIELD = "Rate2025"
 RATE_WINDOW = "2021-2025"
+# Earlier rate windows the districts still publish, and Fort Bend's own
+# monuments, which the 2021-2025 HGSD layer does not carry.
+#
+# THE WINDOW IS IN THE FIELD NAME, NOT IN THE DATA. Every one of these layers
+# carries StartYr, EndYr and History, and they are the MONUMENT'S PERIOD OF
+# RECORD — ADKS reads StartYr 1993.5, EndYr 2022.0 in the layer whose rate
+# field is `Rate1721`. Reading those two columns as the rate's window would
+# put a five-year rate across twenty-eight years. The window below is taken
+# from the district's own field and layer names and from nowhere else.
+#
+# The windows OVERLAP by design: 2016-2020, 2017-2021, 2018-2022 and so on are
+# sliding five-year fits over one continuing series, not five independent
+# measurements. Four of them moving the same way is one observation seen four
+# times, and the store says so.
+RATE_HISTORY = [
+    ("2016-2020", "HGSD", "Subsrate1620/FeatureServer/0", "F5Y_Rate", ("Site_Name", "Site", "Name")),
+    ("2017-2021", "HGSD", "SubsidenceRate_1721/FeatureServer/0", "Rate1721", ("Site", "Site_Name", "Name")),
+    # NOTE: the 2018-2022 layer's rate column is named Rate1721, a leftover
+    # from the previous vintage. The layer name and the column name disagree
+    # about which five years this is, and _window_dispute below catches that
+    # and records both rather than choosing.
+    ("2018-2022", "HGSD", "AGOL_SubsRate18_22_view/FeatureServer/0", "Rate1721", ("Site", "Site_Name", "Name")),
+    ("2019-2023", "HGSD", "AGOL_SubsRate19_23_view/FeatureServer/0", "Rate1923", ("Site", "Site_Name", "Name")),
+    ("2020-2024", "HGSD", "AGOL_SubsRate20_24_view/FeatureServer/0", "Rate2024", ("Site", "Site_Name", "Name")),
+    ("2020-2024", "FBSD", "FBSD_SubsRate_20_24_view/FeatureServer/0", "Rate2024", ("Name", "Site", "Site_Name")),
+    ("2021-2025", "FBSD", "FBSD_SubsRate_21_25_view/FeatureServer/0", "Rate2025", ("Name", "Site", "Site_Name")),
+]
+# Regional water authorities inside the Harris-Galveston district. The layer
+# names the authority and nothing else: there is no fee, rate or charge column
+# in it, so it answers WHICH authority covers a place and not what it charges.
+AUTHORITIES = "WaterAuthorities/FeatureServer/0"
+# Cumulative subsidence contours, published as open polylines with a CONTOUR
+# value and NO UNIT COLUMN anywhere in the layer.
+CUMULATIVE = ("Sub_06_2k/FeatureServer/0", "CONTOUR")
 # Reported groundwater use per HGSD regulatory area, MGD, by calendar year.
 USE = [("Area 3", "HGSD_Reg_Area_GW_Use_view/FeatureServer/0"),
        ("Area 2", "HGSD_Reg_Area_GW_Use_view/FeatureServer/1"),
@@ -134,6 +169,175 @@ def stations(do_download: bool) -> tuple[list[dict], dict]:
                     "plot_url": (a.get("POR_URL") or "").strip() or None})
     out.sort(key=lambda s: s["name"])
     return out, drop
+
+
+# Any four-digit run in this band is read as one calendar year, not as two
+# two-digit years run together: `Rate2025` names the window's end year, while
+# `Rate1721` names its two ends.
+PLAUSIBLE_YEAR = range(1990, 2036)
+
+
+def _years_in(text: str) -> str | None:
+    """The five-year window a name implies, or None when it implies only one year.
+
+    `AGOL_SubsRate18_22` -> `2018-2022` (separated, unambiguous).
+    `Rate1721` -> `2017-2021` (1721 is no calendar year in this data).
+    `Rate2025` -> None: 2025 is a plausible year and names the window's END,
+    not a 2020-2025 span. Reading it as a span was a bug that raised a false
+    disagreement against the layer's own 2021-2025.
+    """
+    m = re.search(r"(?<!\d)(\d{2})([_-])(\d{2})(?!\d)", text or "")
+    if m:
+        a, b = int(m.group(1)), int(m.group(3))
+    else:
+        m = re.search(r"(?<!\d)(\d{4})(?!\d)", text or "")
+        if not m or int(m.group(1)) in PLAUSIBLE_YEAR:
+            return None
+        a, b = int(m.group(1)[:2]), int(m.group(1)[2:])
+    if b <= a or b - a > 9:
+        return None
+    return f"20{a:02d}-20{b:02d}"
+
+
+def _window_dispute(window: str, layer: str, field: str) -> dict | None:
+    """Does the layer's own name agree with its rate column's name?
+
+    They do not always. The 2018-2022 layer's rate column is called Rate1721.
+    Where the two disagree neither is treated as authoritative: both are
+    recorded, the reading is marked disputed, and no window is asserted.
+    """
+    from_layer = _years_in(layer.split("/")[0])
+    from_field = _years_in(field)
+    if from_layer and from_field and from_layer != from_field:
+        return {"window_used": window, "implied_by_layer_name": from_layer,
+                "implied_by_column_name": from_field, "layer": layer, "rate_column": field,
+                "reading": ("the layer's name and its rate column's name imply different five-year windows. "
+                            "Neither is documented elsewhere, so the window recorded on these readings is the "
+                            "layer's and is marked disputed; the column's implied window is kept beside it and "
+                            "nothing here resolves which the district meant.")}
+    return None
+
+
+def _name(a: dict, fields) -> str:
+    for k in fields:
+        v = (a.get(k) or "").strip() if isinstance(a.get(k), str) else a.get(k)
+        if v:
+            return str(v).strip()
+    return ""
+
+
+def rate_history(do_download: bool) -> tuple[dict, list[dict]]:
+    """{monument: [{window, rate, ...}]} across every published rate window.
+
+    Each window is a separate reading of the same monument over a stated
+    five-year span. They are kept apart and never averaged: overlapping fits
+    over one series are not independent samples, and the sign convention is no
+    better documented for the earlier windows than for the current one.
+    """
+    by_site: dict = {}
+    layers, disputes = [], []
+    for window, operator_district, layer, field, name_fields in RATE_HISTORY:
+        dispute = _window_dispute(window, layer, field)
+        if dispute:
+            disputes.append(dict(dispute, district=operator_district))
+        key = layer.split("/")[0].lower()
+        try:
+            feats = arcgis_pull.pull(f"{BASE}/{layer}", os.path.join(RAW, key), do_download, geometry=False)
+        except Exception as exc:                                    # noqa: BLE001 — a retired layer is a finding
+            layers.append({"window": window, "district": operator_district, "layer": layer,
+                           "rate_field": field, "stations": 0,
+                           "error": f"{type(exc).__name__}: {str(exc)[:120]}"})
+            continue
+        n = 0
+        for f in feats:
+            a = f.get("attributes") or {}
+            nm = _name(a, name_fields)
+            rate = _f(a.get(field))
+            if not nm or rate is None:
+                continue
+            by_site.setdefault(nm, []).append({
+                "window": window, "district": operator_district, "rate_cm_yr": rate,
+                "rate_class": (str(a.get("RateLabel") or "").strip() or None),
+                "total_displacement_cm": _f(a.get("TotDisp") if "TotDisp" in a else a.get("Total_Dis")),
+                "record_start_year": _f(a.get("StartYr")), "record_end_year": _f(a.get("EndYr")),
+                "record_years": _f(a.get("History")), "rate_field": field, "layer": layer,
+                "window_disputed": bool(dispute)})
+            n += 1
+        layers.append({"window": window, "district": operator_district, "layer": layer,
+                       "rate_field": field, "stations": n, "window_disputed": bool(dispute)})
+    for v in by_site.values():
+        v.sort(key=lambda r: (r["window"], r["district"]))
+    return by_site, {"layers": layers, "window_disputes": disputes}
+
+
+def authorities(do_download: bool) -> tuple[list[dict], dict]:
+    """The regional water authorities the district maps, by name.
+
+    The layer publishes one row per polygon part, so several rows carry the
+    same authority; they are grouped by the authority's own name. ACRE is zero
+    on every row in the layer as published and is not reported as an area.
+    """
+    feats = arcgis_pull.pull(f"{BASE}/{AUTHORITIES}", os.path.join(RAW, "authorities"), do_download, precision=5)
+    by_name: dict = {}
+    acre_all_zero = True
+    for f in feats:
+        a = f.get("attributes") or {}
+        nm = (a.get("Authority") or "").strip()
+        if not nm:
+            continue
+        if _f(a.get("ACRE")):
+            acre_all_zero = False
+        rec = by_name.setdefault(nm, {"authority": nm, "abbreviation": (a.get("NAME") or "").strip() or None,
+                                      "parts": 0, "rings": []})
+        rings = (f.get("geometry") or {}).get("rings") or []
+        if rings:
+            rec["parts"] += 1
+            rec["rings"] += [[[round(p[0], 5), round(p[1], 5)] for p in r] for r in rings]
+    out = sorted(by_name.values(), key=lambda r: r["authority"])
+    for r in out:
+        xs = [p[0] for ring in r["rings"] for p in ring]
+        ys = [p[1] for ring in r["rings"] for p in ring]
+        r["bbox"] = [min(xs), min(ys), max(xs), max(ys)] if xs else None
+    return out, {"rows": len(feats), "authorities": len(out), "acre_is_zero_on_every_row": acre_all_zero,
+                 "fee_in_the_layer": False,
+                 "note": ("the layer carries Authority, NAME and ACRE and no fee, rate or charge column. It says "
+                          "which authority covers a place. What that authority charges to pump is in its own "
+                          "published rate order, which is not this layer and has not been read here.")}
+
+
+def cumulative(do_download: bool) -> tuple[list[dict], dict]:
+    """Cumulative-subsidence contours, with the unit left unresolved.
+
+    The layer is called Sub_06_2k and carries a CONTOUR number per polyline.
+    There is no unit column, no layer description and no legend the build can
+    read, so the value is stored as the source's own number and is NOT called
+    feet or centimetres here. Nor is it a surface: these are open contour
+    lines, and a band containing a point cannot be derived from them without
+    the surface they were drawn from. Nothing parcel-facing reads this.
+    """
+    layer, field = CUMULATIVE
+    feats = arcgis_pull.pull(f"{BASE}/{layer}", os.path.join(RAW, "cumulative"), do_download, precision=5)
+    out, closed = [], 0
+    for f in feats:
+        a = f.get("attributes") or {}
+        v = _f(a.get(field))
+        paths = (f.get("geometry") or {}).get("paths") or []
+        if v is None or not paths:
+            continue
+        pts = sum(len(p) for p in paths)
+        shut = all(p and p[0] == p[-1] for p in paths)
+        closed += 1 if shut else 0
+        out.append({"contour_value": v, "parts": len(paths), "vertices": pts, "closed": shut})
+    vals = sorted({r["contour_value"] for r in out})
+    return out, {"lines": len(out), "closed_lines": closed, "contour_values": vals,
+                 "unit": None, "unit_stated_by_the_source": False,
+                 "note": ("cumulative subsidence contours from the layer the district names Sub_06_2k. The CONTOUR "
+                          "column carries a bare number and the layer states no unit, no period and no datum "
+                          "anywhere the build can read, so the values are stored exactly as published and are not "
+                          "named feet or centimetres here. A rate and a cumulative total are different quantities "
+                          "and are never mixed. Open contour lines are not a surface: which band holds a point "
+                          "cannot be read off them, so nothing parcel-facing uses this and no geometry is kept "
+                          "beyond the count of parts and vertices.")}
 
 
 def check_sign(st: list[dict]) -> dict:
@@ -457,6 +661,9 @@ def build(do_download: bool = True) -> dict:
     st, drop = stations(do_download)
     gw, n2 = use(do_download)
     notes += n2
+    hist, hist_meta = rate_history(do_download)
+    auth, auth_n = authorities(do_download)
+    cum, cum_n = cumulative(do_download)
     doc = {
         "meta": {
             "version": VERSION,
@@ -464,7 +671,9 @@ def build(do_download: bool = True) -> dict:
             "source": "Harris-Galveston Subsidence District ArcGIS Online feature services",
             "service": BASE,
             "layers": {"areas": [a["layer"] for a in ar], "rates": RATES,
-                       "groundwater_use": [layer for _, layer in USE]},
+                       "groundwater_use": [layer for _, layer in USE],
+                       "rate_history": [layer for _, _, layer, _, _ in RATE_HISTORY],
+                       "authorities": AUTHORITIES, "cumulative_contours": CUMULATIVE[0]},
             "units": {
                 "rate_cm_yr": f"annual subsidence rate, centimetres per year, {RATE_WINDOW}, referenced to GOM25, "
                               "estimated from three or more years of GPS data at an active station — unit, window "
@@ -477,7 +686,30 @@ def build(do_download: bool = True) -> dict:
                               "late reports change the figure in the following year's report",
             },
             "counts": {"areas": len(ar), "stations": len(st),
-                       "use_areas": len(gw), "use_years": sum(len(v) for v in gw.values())},
+                       "use_areas": len(gw), "use_years": sum(len(v) for v in gw.values()),
+                       "rate_history_monuments": len(hist),
+                       "rate_history_readings": sum(len(v) for v in hist.values()),
+                       "authorities": len(auth), "cumulative_contour_lines": len(cum)},
+            "rate_history": {
+                "layers": hist_meta["layers"],
+                "window_disputes": hist_meta["window_disputes"],
+                "windows": sorted({w for w, _, _, _, _ in RATE_HISTORY}),
+                "window_source": ("the district's own field and layer names (Rate1721, Rate2024, F5Y_Rate, "
+                                  "Subsrate1620). NOT StartYr/EndYr, which are the monument's period of record: "
+                                  "the 2017-2021 layer gives ADKS StartYr 1993.5 and EndYr 2022.0, a span of "
+                                  "twenty-eight years, for a five-year rate."),
+                "independence": ("the windows slide by one year and overlap by four, so they are repeated fits over "
+                                 "one continuing series and not independent measurements. Several windows agreeing "
+                                 "is one observation seen several times. They are never averaged here."),
+                "sign_convention": ("undocumented for these windows exactly as for the current one — see "
+                                    "sign_check. Rates of both signs appear in every window and the raw values are "
+                                    "kept as published."),
+                "field_types_vary": ("StartYr and TotDisp arrive as strings in the 2017-2021 layer and as numbers "
+                                     "in the others; both are coerced to numbers and a value that will not coerce "
+                                     "becomes null rather than zero."),
+            },
+            "authorities_check": auth_n,
+            "cumulative_check": cum_n,
             "dropped": drop,
             "ring_check": check_rings(ar),
             "overlap_check": check_overlap(ar),
@@ -510,6 +742,9 @@ def build(do_download: bool = True) -> dict:
         "areas": ar,
         "stations": st,
         "groundwater_use_mgd": gw,
+        "rate_history": hist,
+        "water_authorities": auth,
+        "cumulative_contours": cum,
     }
     return doc
 

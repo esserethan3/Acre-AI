@@ -10595,6 +10595,73 @@ if os.path.exists(_gamp):
               "and still says nothing parcel-scale is read from the model")
         check("a model cell is miles across" in _gl, "and that a cell is miles across")
 
+# ---- subsidence rate history: overlapping windows, and a source that
+# ---- disagrees with itself about which years one of them covers
+#
+# Three traps here. The window is in the layer's name, not in StartYr/EndYr,
+# which are the monument's period of record. The windows overlap by four years
+# so they are not independent readings. And the 2018-2022 layer's rate column
+# is called Rate1721 — the source contradicts itself and neither name is
+# treated as authoritative.
+_subp = os.path.join(_REPO, "data", "water", "subsidence.json")
+if os.path.exists(_subp):
+    with open(_subp, encoding="utf-8") as _fh:
+        _sub = json.load(_fh)
+    _sm = _sub["meta"]
+    _rh = _sm.get("rate_history") or {}
+    if _rh:
+        _hist = _sub["rate_history"]
+        check(_sm["counts"]["rate_history_monuments"] == len(_hist) > 200,
+              f"earlier rate windows for {len(_hist)} monuments")
+        _reads = [r for v in _hist.values() for r in v]
+        check(len(_reads) == _sm["counts"]["rate_history_readings"] > 1000,
+              f"and {len(_reads):,} readings across them")
+        check(len({(l['window'], l['district']) for l in _rh['layers']}) >= 6,
+              "from six or more published windows")
+        check("NOT StartYr/EndYr" in _rh["window_source"],
+              "the window comes from the layer's name, never from StartYr/EndYr")
+        _spans = [r for r in _reads if r.get("record_years") and r["record_years"] > 6]
+        check(_spans, "record_years is the monument's period of record and runs well past five years "
+                      f"({len(_spans)} readings over six years), which is why it is not the window")
+        check("overlap" in _rh["independence"] and "not independent" in _rh["independence"],
+              "and the store says the windows overlap and are not independent")
+        _dis = _rh["window_disputes"]
+        check(len(_dis) == 1 and _dis[0]["implied_by_layer_name"] != _dis[0]["implied_by_column_name"],
+              f"one window where the layer's name and its rate column's name disagree ({len(_dis)})")
+        check(_dis[0]["implied_by_layer_name"] == "2018-2022" and _dis[0]["rate_column"] == "Rate1721",
+              "the 2018-2022 layer whose rate column is called Rate1721")
+        _flagged = {r["window"] for r in _reads if r.get("window_disputed")}
+        check(_flagged == {"2018-2022"},
+              f"and only that window's readings carry the flag ({sorted(_flagged)})")
+        # Rate2025 names an end year, not a 2020-2025 span — the fix for a
+        # false disagreement this check itself raised on the first run.
+        import build_subsidence as _bs                            # noqa: E402
+        check(_bs._years_in("Rate2025") is None and _bs._years_in("Rate2024") is None,
+              "a four-digit plausible year names one year, not a two-year span")
+        check(_bs._years_in("Rate1721") == "2017-2021" and _bs._years_in("AGOL_SubsRate18_22") == "2018-2022",
+              "while 1721 and 18_22 do name spans")
+        _sdc = _slgw.LINES["subsidence"]({"location.lat": 29.7604, "location.lon": -95.3698,
+                                          "parcel.county": "Harris"}) if "subsidence" in _slgw.LINES else None
+        if _sdc and "earlier windows" in _sdc:
+            check("not separate measurements" in _sdc,
+                  "the line says the earlier windows are not separate measurements")
+            check("disagree about which years" in _sdc,
+                  "and names the window whose two labels disagree")
+    _auth = _sm.get("authorities_check") or {}
+    if _auth:
+        check(_auth["fee_in_the_layer"] is False and len(_sub["water_authorities"]) == _auth["authorities"],
+              f"{_auth['authorities']} regional water authorities, and the layer carries no fee column")
+        check("has not been read here" in _auth["note"],
+              "so what an authority charges to pump is recorded as unread, not guessed")
+    _cum = _sm.get("cumulative_check") or {}
+    if _cum:
+        check(_cum["unit"] is None and _cum["unit_stated_by_the_source"] is False,
+              "the cumulative-subsidence contours carry no unit and none is invented")
+        check(_cum["lines"] == len(_sub["cumulative_contours"]) > 0,
+              f"{_cum['lines']} contour lines stored")
+        check("are not a surface" in _cum["note"] and "nothing parcel-facing" in _cum["note"],
+              "and the store says open contours are not a surface and nothing parcel-facing reads them")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

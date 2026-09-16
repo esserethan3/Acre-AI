@@ -42,14 +42,14 @@ SOURCE = ("published by the subsidence districts on their own map services")
 
 @functools.lru_cache(maxsize=1)
 def _load():
-    """(meta, areas, stations, station grid, groundwater use)."""
+    """(meta, areas, stations, station grid, groundwater use, rate history)."""
     if not os.path.exists(PATH):
-        return {}, [], [], {}, {}
+        return {}, [], [], {}, {}, {}
     with open(PATH, encoding="utf-8") as fh:
         d = json.load(fh)
     st = d.get("stations") or []
     return (d.get("meta") or {}, d.get("areas") or [], st, pointgrid.grid(st),
-            d.get("groundwater_use_mgd") or {})
+            d.get("groundwater_use_mgd") or {}, d.get("rate_history") or {})
 
 
 def reload() -> None:
@@ -149,7 +149,7 @@ def boundary_note(lat, lon, mine: dict) -> str:
 
 def nearest_station(lat, lon, radius_m: float = STATION_RADIUS_M) -> tuple | None:
     """(station, metres) for the closest GNSS monument inside the radius."""
-    _, _, st, g, _ = _load()
+    _, _, st, g = _load()[:4]
     hits = pointgrid.within(st, g, lat, lon, radius_m)
     if not hits:
         return None
@@ -185,6 +185,42 @@ def _mi(m: float) -> str:
     return f"{m:,.0f} m" if m < 1609 else f"{mi:,.1f} mi"
 
 
+def history(name: str | None) -> list[dict]:
+    """The earlier published rate windows for one monument, oldest first."""
+    if not name:
+        return []
+    return list((_load()[5] or {}).get(str(name).strip()) or [])
+
+
+def history_clause(name: str | None, current_window: str = "2021-2025") -> str:
+    """What the same monument read in the districts' earlier windows.
+
+    The windows slide by a year and overlap by four, so they are repeated fits
+    over one continuing series rather than independent measurements. The clause
+    says that in words, because four windows moving together looks like four
+    confirmations and is one observation seen four times.
+    """
+    rs = [r for r in history(name) if r.get("rate_cm_yr") is not None and r.get("window") != current_window]
+    if not rs:
+        return ""
+    seen, ordered = set(), []
+    for r in sorted(rs, key=lambda r: r["window"]):
+        if r["window"] in seen:
+            continue
+        seen.add(r["window"])
+        ordered.append(r)
+    bits = []
+    for r in ordered:
+        w = r["window"].replace("-", "\u2013")
+        note = " (the district's layer and its own rate column disagree about which years this is)" \
+            if r.get("window_disputed") else ""
+        bits.append(f"{r['rate_cm_yr']:+.2f} over {w}{note}")
+    return ("; the district publishes earlier windows for the same monument — " + ", ".join(bits)
+            + " — which slide by a year and overlap by four, so they are repeated fits over one continuing "
+              "series and not separate measurements, and they are signed as published under a convention the "
+              "district does not document")
+
+
 def station_clause(s: dict, m: float) -> str:
     """What one monument has measured, said as a measurement at that point."""
     md = meta()
@@ -209,7 +245,8 @@ def station_clause(s: dict, m: float) -> str:
     return ("; ".join(bits) + " — the service calls this field an annual subsidence rate but does not document its "
             "sign convention, so the direction is read from the field's own name and not from a statement by the "
             "district. Either way it is the movement of one surveyed monument over a stated window, not this "
-            "parcel's settlement, not a foundation assessment and not a forecast")
+            "parcel's settlement, not a foundation assessment and not a forecast"
+            + history_clause(s.get("name")))
 
 
 def area_clause(a: dict) -> str:

@@ -9026,11 +9026,13 @@ with open(_nraw, "w", encoding="utf-8", newline="") as fh:
     fh.write("ACTIVITY_ID,EXTERNAL_PERMIT_NMBR,VERSION_NMBR,FACILITY_TYPE_INDICATOR,PERMIT_TYPE_CODE,MAJOR_MINOR_STATUS_FLAG,PERMIT_STATUS_CODE,TOTAL_DESIGN_FLOW_NMBR,ACTUAL_AVERAGE_FLOW_NMBR,STATE_WATER_BODY,STATE_WATER_BODY_NAME,PERMIT_NAME,AGENCY_TYPE_CODE,ORIGINAL_ISSUE_DATE,ISSUE_DATE,ISSUING_AGENCY,EFFECTIVE_DATE,EXPIRATION_DATE\n"
              "1,TX0027243,4,POTW,NPD,M,EXP,2.0,1.9,1803,Guadalupe River,\"GONZALES, CITY OF\",,,03/18/2015,,04/01/2015,03/18/2020\n"
              "2,TX0027243,5,POTW,NPD,M,ADC,2.25,2.25,1803,Guadalupe River Below San Marcos River,\"GONZALES, CITY OF\",,,03/18/2020,,04/01/2020,03/18/2025\n"
+             "3,TX0011111,0,POTW,NPD,N,EFF,1.0,0.8,1803,Some Creek,\"SOME CITY\",,,01/01/2026,,02/01/2026,01/31/2031\n"
+             "4,TX0011111,3,POTW,NPD,N,ADC,0.9,0.8,1803,Some Creek,\"SOME CITY\",,,01/01/2021,,02/01/2021,01/31/2026\n"
              "3,TXR150001,1,NON-POTW,GPC,N,EFF,,,,,STORMWATER SITE,,,,,,\n"
              "4,TX0099999,1,NON-POTW,NPD,N,ZZZ,,,,,NO FLOW PLANT,,,,,,\n"
              "5,OK0000001,1,POTW,NPD,M,EFF,1.0,,,,NOT TEXAS,,,,,,\n")
 _np = _bnp.read(_nraw)
-check(set(_np) == {"TX0027243", "TX0099999"} and _np["TX0027243"]["version"] == 5 and _np["TX0027243"]["design_flow_mgd"] == 2.25 and _np["TX0027243"]["status_name"] == "administratively continued"
+check(set(_np) == {"TX0027243", "TX0099999", "TX0011111"} and _np["TX0027243"]["version"] == 5 and _np["TX0011111"]["version"] == 0 and _np["TX0011111"]["design_flow_mgd"] == 1.0 and _np["TX0027243"]["design_flow_mgd"] == 2.25 and _np["TX0027243"]["status_name"] == "administratively continued"
       and _np["TX0027243"]["potw"] is True and _np["TX0027243"]["issued"] == "2020-03-18" and _np["TX0027243"]["expires"] == "2025-03-18" and _np["TX0099999"]["status_name"] == "ZZZ" and _np["TX0099999"]["design_flow_mgd"] is None,
       f"the latest version wins, a stormwater coverage and another state's permit are left out, an unknown status stays its code: {_np}")
 _npd_path = _npd.PATH
@@ -9046,6 +9048,103 @@ if os.path.exists(_npd_path):
     _nm = _npd.meta()
     check(_nm.get("permits", 0) >= 6000 and _nm.get("with_design_flow", 0) >= 3000 and (_npd.permit("0027243") or {}).get("design_flow_mgd") is not None, f"the committed store holds the Texas permits with their flows: {_nm.get('permits')}")
 
+
+# ---------------------------------------------------------------- reservoir history: the lake's record, said as a record and not a supply
+print("build_reservoir_history / reservoirhist: daily series summarised, history clause on the reservoir line")
+import build_reservoir_history as _brh                              # noqa: E402
+import reservoirhist as _rh                                          # noqa: E402
+check(_brh.match_slugs(["BoisDArc", "BASteinhagen", "Abilene", "Unknown"], ["bois-darc", "b-a-steinhagen", "abilene"]) == {"BoisDArc": "bois-darc", "BASteinhagen": "b-a-steinhagen", "Abilene": "abilene"},
+      "a store key finds its slug by letters alone; an unmatched key is left out")
+_RHTMP = tempfile.mkdtemp(); _rhcsv = os.path.join(_RHTMP, "x.csv")
+with open(_rhcsv, "w", encoding="utf-8") as fh:
+    fh.write("# disclaimer\n# more\ndate,water_level,surface_area,reservoir_storage,conservation_storage,percent_full,conservation_capacity,dead_pool_capacity\n"
+             "2010-06-01,100,10,1000,1000,100.0,1000,0\n2011-06-01,90,9,300,300,30.0,1000,0\n2014-08-12,80,8,31,31,3.1,1000,0\n"
+             "2020-01-01,95,9,450,450,45.0,1000,0\n2026-09-15,96,9,520,520,52.0,1000,0\n2026-09-16,,,,,,1000,0\n")
+_rhrows = _brh.read_series(_rhcsv)
+_rhs = _brh.summarize(_rhrows)
+check(len(_rhrows) == 6 and _rhs["readings"] == 6 and _rhs["readings_with_percent"] == 5 and _rhs["first"] == "2010-06-01" and _rhs["last"] == "2026-09-16"
+      and _rhs["record_low"] == {"percent_full": 3.1, "date": "2014-08-12"} and _rhs["record_high"] == {"percent_full": 100.0, "date": "2010-06-01"}
+      and _rhs["median_percent_full"] == 45.0 and _rhs["recent"]["readings"] == 2 and _rhs["recent"]["share_below_50"] == 0.5 and _rhs["recent"]["share_below_25"] == 0.0
+      and _rhs["recent"]["low"]["date"] == "2020-01-01" and _rhs["years"][0] == [2010, 1, 100.0, 100.0, 100.0] and _rhs["capacity_first"] == 1000 and _brh.summarize([]) is None,
+      f"the disclaimer header is skipped, a blank percent counts as a reading without one, extremes carry their dates, the recent window is the last ten years ({_rhs})")
+_rhpath = os.path.join(_RHTMP, "hist.json")
+with open(_rhpath, "w", encoding="utf-8") as fh:
+    json.dump({"meta": {"retrieved": "2026-09-16", "recent_years": 10}, "reservoirs": {"Abilene": dict(_rhs, slug="abilene", capacity_last=1200)}}, fh)
+_rh_path0 = _rh.PATH; _rh.PATH = _rhpath; _rh.reload()
+_rhc = _rh.clause("Abilene")
+check(_rhc.startswith("; over 16 years of record (2010-06-01 to 2026-09-16, 6 readings) its conservation storage ranged from 3.1% full (2014-08-12) to 100% (2010-06-01), median 45%")
+      and "in the 10 years to 2026-09-16 it read below half full on 50% of readings and below a quarter on 0%, lowest 45% (2020-01-01)" in _rhc
+      and "restated over the record (1,000 to 1,200 acre-ft)" in _rhc and _rhc.endswith("not a supply figure or a forecast") and _rh.clause("Nowhere") == "" and _rh.clause(None) == "",
+      f"the clause reads the record, the recent window and the restated capacity, and says what it is not: {_rhc}")
+_rv_path1 = _rv.PATH; _rv.PATH = _rpath; _rv.reload()
+_r3 = _slg.LINES["reservoir"]({"location.lat": 32.30, "location.lon": -99.95})
+check("8.7% of conservation storage on 2026-09-15" in _r3 and "; over 16 years of record" in _r3 and _r3.index("over 16 years") > _r3.index("read 2026-09-15")
+      and _r3.endswith("TCEQ's to give"), f"the reservoir line carries the day first, then the history, then whose water it is not: {_r3}")
+_rv.PATH = _rv_path1; _rv.reload(); _rh.PATH = _rh_path0; _rh.reload()
+if os.path.exists(_rh.PATH):
+    _rhm = _rh.meta()
+    check(_rhm.get("reservoirs", 0) >= 100 and _rhm.get("with_percent", 0) >= 90 and _rhm.get("readings", 0) > 1_000_000 and not _rhm.get("missing_series"),
+          f"the committed store holds every monitored reservoir's series ({_rhm.get('reservoirs')} reservoirs, {_rhm.get('readings')} readings, missing {_rhm.get('missing_series')})")
+
+# ---------------------------------------------------------------- SWAP watersheds: whose surface source a parcel drains toward, said as planning geography
+print("build_swap_watersheds / swapwatershed: TCEQ truncated watersheds and areas of primary influence, reservoir names by id")
+import build_swap_watersheds as _bsw                                 # noqa: E402
+import swapwatershed as _sw                                          # noqa: E402
+_SWF = [{"attributes": {"WSHD_ID": 120}, "geometry": {"rings": [[[-98.0, 30.3], [-98.0, 30.5], [-97.8, 30.5], [-97.8, 30.3], [-98.0, 30.3]]]}},   # Esri: outer rings clockwise
+        {"attributes": {"WSHD_ID": 0}, "geometry": {"rings": [[[-98.0, 30.3], [-98.0, 30.5], [-97.8, 30.5], [-97.8, 30.3], [-98.0, 30.3]]]}},
+        {"attributes": {"WSHD_ID": 7}, "geometry": {}}]
+_swn = _bsw.normalize(_SWF, "truncated watershed")
+check(len(_swn) == 1 and _swn[0]["properties"] == {"KIND": "truncated watershed", "WSHD_ID": 120} and "bbox" in _swn[0],
+      f"a polygon keeps its id and kind; the id-0 bucket and a feature without rings are dropped ({[f['properties'] for f in _swn]})")
+_swr = _bsw.reservoir_names([{"attributes": {"WSHD_ID": 120, "WATERBODY": "LAKE AUSTIN"}}, {"attributes": {"WSHD_ID": 120, "WATERBODY": "LAKE AUSTIN"}},
+                             {"attributes": {"WSHD_ID": 0, "WATERBODY": "MUD LAKE"}}, {"attributes": {"WSHD_ID": 5, "WATERBODY": "BACHMAN LAKE"}}])
+check(_swr == {"5": ["Bachman Lake"], "120": ["Lake Austin"]}, f"reservoir names dedupe by watershed id and skip id 0 ({_swr})")
+if _sw.available():
+    _sw1 = _sw.watersheds_at(30.39, -97.91)
+    check(_sw1 and _sw1[0]["wshd_id"] == 120 and "Lake Austin" in _sw1[0]["reservoirs"] and _sw1[0]["primary_influence"] is True and _sw.watersheds_at(31.0, -104.0) == []
+          and _sw.watersheds_at(None, 1) is None, f"a point above Lake Austin finds its watershed, the reservoir name and the influence area; the desert finds none ({_sw1})")
+    _sw2 = _slg.LINES["source_water_protection"]({"location.lat": 30.39, "location.lon": -97.91, "parcel.county": "Travis"})
+    check("source-water assessment watershed 120 draining to Lake Austin, inside its area of primary influence" in _sw2 and "not a restriction on this parcel, a finding about its runoff" in _sw2,
+          f"the protection line names the watershed, its reservoir and what it is not: {_sw2[-300:]}")
+    _sw3 = _slg.LINES["source_water_protection"]({"location.lat": 31.0, "location.lon": -104.0})
+    check("outside every watershed TCEQ delineated upstream" in _sw3, f"outside every watershed is said as measured: {_sw3[-200:]}")
+    _swm = _sw.meta()
+    check(_swm.get("by_kind", {}).get("truncated watershed", 0) >= 350 and _swm.get("watersheds_named", 0) >= 200 and "0" not in (_swm.get("reservoir_names") or {}),
+          f"the committed overlay holds the state's watersheds with names by id ({_swm.get('by_kind')}, {_swm.get('watersheds_named')} named)")
+
+# ---------------------------------------------------------------- DMR flows: what the permittee reported, said as a report and not a capacity
+print("build_dmr_flows / dmrflow: ECHO discharge monitoring reports aggregated per outfall, clause on the outfalls line")
+import build_dmr_flows as _bdf                                       # noqa: E402
+import dmrflow as _dmf                                               # noqa: E402
+_DMR = [dict(EXTERNAL_PERMIT_NMBR="TX0027243", PERM_FEATURE_NMBR="001", PERM_FEATURE_TYPE_CODE="EXO", MONITORING_LOCATION_CODE="1", PARAMETER_CODE="50050",
+             STATISTICAL_BASE_CODE="DB", STATISTICAL_BASE_TYPE_CODE="AVG", LIMIT_VALUE_STANDARD_UNITS="2.25", LIMIT_VALUE_QUALIFIER_CODE="<=", STANDARD_UNIT_DESC="MGD",
+             MONITORING_PERIOD_END_DATE="10/31/2024", NMBR_OF_REPORT="1", DMR_VALUE_STANDARD_UNITS="1.2", DMR_VALUE_QUALIFIER_CODE="=", NODI_CODE="")]
+_DMR.append(dict(_DMR[0], MONITORING_PERIOD_END_DATE="11/30/2024", DMR_VALUE_STANDARD_UNITS="1.6", DMR_VALUE_QUALIFIER_CODE="E"))
+_DMR.append(dict(_DMR[0], STATISTICAL_BASE_CODE="DD", STATISTICAL_BASE_TYPE_CODE="MAX", LIMIT_VALUE_STANDARD_UNITS="", LIMIT_VALUE_QUALIFIER_CODE="", DMR_VALUE_STANDARD_UNITS="3.4", MONITORING_PERIOD_END_DATE="01/31/2025"))
+_DMR.append(dict(_DMR[0], MONITORING_LOCATION_CODE="G", DMR_VALUE_STANDARD_UNITS="9.9"))            # raw sewage influent: not a discharge
+_DMR.append(dict(_DMR[0], PERM_FEATURE_TYPE_CODE="INO", DMR_VALUE_STANDARD_UNITS="9.9"))            # internal outfall
+_DMR.append(dict(_DMR[0], DMR_VALUE_STANDARD_UNITS="", NODI_CODE="C"))                              # no discharge reported
+_DMR.append(dict(_DMR[0], EXTERNAL_PERMIT_NMBR="TX0099999", STATISTICAL_BASE_CODE="AD", STATISTICAL_BASE_TYPE_CODE="TTL"))   # annual total: neither class
+_agg, _drop = _bdf.aggregate(_DMR)
+check(list(_agg) == ["TX0027243/001"] and _agg["TX0027243/001"]["avg"] == {"periods": 2, "mean_mgd": 1.4, "low_mgd": 1.2, "high_mgd": 1.6, "first_period_end": "2024-10-31", "last_period_end": "2024-11-30", "bases": ["daily average"], "limit_mgd": 2.25}
+      and _agg["TX0027243/001"]["max"] == {"readings": 1, "highest_mgd": 3.4, "period_end": "2025-01-31"} and _agg["TX0027243/001"]["qualified_values"] == 1
+      and _drop == {"not_external_outfall": 1, "not_effluent_gross": 1, "no_value": 1, "not_mgd": 0, "other_base": 1},
+      f"only effluent-gross flow at an external outfall with a value counts; averages and maxima are kept apart; the limit is kept when single; the estimated value is counted ({_agg}, {_drop})")
+_DTMP = tempfile.mkdtemp(); _dpath = os.path.join(_DTMP, "dmr.json")
+with open(_dpath, "w", encoding="utf-8") as fh:
+    json.dump({"meta": {"retrieved": "2026-09-16", "fiscal_year": 2025, "period": "2024-10-01 to 2025-09-30 (federal fiscal year)"}, "outfalls": _agg}, fh)
+_dmf_path0 = _dmf.PATH; _dmf.PATH = _dpath; _dmf.reload()
+_dc = _dmf.clause("0027243", "001")
+check(_dc == ("; reported discharge at outfall 001 in federal FY2025 (2024-10-01 to 2025-09-30): daily average flow averaged 1.4 MGD over 2 monitoring periods (1.2 MGD to 1.6 MGD, "
+              "last period ending 2024-11-30), the permit's limit on that base 2.25 MGD, highest maximum-type reading 3.4 MGD (period ending 2025-01-31), 1 value qualified by the "
+              "permittee (estimated or less-than) (EPA ECHO discharge monitoring reports, read 2026-09-16) — what the permittee reported to its regulator, not plant capacity, "
+              "not spare capacity and not a will-serve") and _dmf.clause("0027243", "002") == "" and _dmf.clause("", "001") == "" and _dmf.flows("TX0027243", "001")["avg"]["periods"] == 2,
+      f"the clause reads the fiscal year, the averages, the limit, the maximum and the qualification, and says what it is not: {_dc}")
+_dmf.PATH = _dmf_path0; _dmf.reload()
+if os.path.exists(_dmf.PATH):
+    _dmm = _dmf.meta()
+    check(_dmm.get("outfalls", 0) >= 3000 and _dmm.get("permits", 0) >= 2000 and _dmm.get("fiscal_year") and "not spare capacity" in _dmf.clause("0027243", "001"),
+          f"the committed store holds the state's reported flows for FY{_dmm.get('fiscal_year')} ({_dmm.get('outfalls')} outfalls of {_dmm.get('permits')} permits)")
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

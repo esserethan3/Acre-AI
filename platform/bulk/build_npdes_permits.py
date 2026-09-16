@@ -8,7 +8,8 @@ version, the permit's type (NPD individual, GPC general-permit coverage…),
 its status code, whether the facility is a POTW, the total design flow and
 the actual average flow recorded on the permit (million gallons per day,
 MGD), issue, effective and expiration dates, and the receiving water body.
-This builder keeps the latest version of every Texas individual permit
+This builder keeps the current version (ECHO's VERSION_NMBR 0; the newest
+historical version where no 0 exists) of every Texas individual permit
 (type NPD) and of any other permit that records a design flow, keyed by
 the NPDES id (TX + seven digits) that TCEQ's outfall layer carries as its
 NPDES number. Stormwater general-permit coverages (144,000 rows with no
@@ -61,6 +62,11 @@ def _d(v):
         return None
 
 
+def _rank(v: int) -> tuple:
+    """Version 0 (the current permit) outranks every historical version; among those, the newest wins."""
+    return (v == 0, v)
+
+
 def read(path: str = RAW_PATH) -> dict:
     latest: dict[str, tuple[int, dict]] = {}
     with open(path, encoding="utf-8", newline="") as fh:
@@ -74,7 +80,9 @@ def read(path: str = RAW_PATH) -> dict:
                 v = int(r.get("VERSION_NMBR") or 0)
             except ValueError:
                 v = 0
-            if k not in latest or v > latest[k][0]:
+            # ECHO's DMR summary page (read 2026-09-16): VERSION_NMBR 0 is the current permit; 1 is the oldest
+            # version and higher numbers are later ones. Keep version 0 where the file has it, else the newest.
+            if k not in latest or _rank(v) > _rank(latest[k][0]):
                 latest[k] = (v, r)
     out = {}
     for k, (v, r) in latest.items():
@@ -94,7 +102,7 @@ def build(out_path: str = OUT_PATH, raw_path: str = RAW_PATH) -> dict:
             "with_design_flow": sum(1 for p in permits.values() if p["design_flow_mgd"] is not None), "potw": sum(1 for p in permits.values() if p["potw"]),
             "status_counts": {k: sum(1 for p in permits.values() if p["status"] == k) for k in sorted({p["status"] for p in permits.values()})},
             "status_words": STATUS_WORDS, "units": "million gallons per day (MGD)",
-            "note": ("the latest ICIS-NPDES version of every Texas individual permit and of any permit recording a design flow, keyed by NPDES id; "
+            "note": ("the current ICIS-NPDES version (VERSION_NMBR 0, else the newest historical) of every Texas individual permit and of any permit recording a design flow, keyed by NPDES id; "
                      "a design flow is what the facility was permitted for — not spare capacity, not a will-serve, not a measurement; the actual "
                      "average flow is the figure recorded on the permit when written, not a current discharge report")}
     os.makedirs(os.path.dirname(out_path), exist_ok=True)

@@ -283,6 +283,30 @@ own rights; not water available to this parcel, and a supply contract is
 that authority's and TCEQ's to give". A flood-control lake is said as one. No score reads
 it; refreshing is rerunning the builder.
 
+### Storage history on the reservoir line
+
+`build_reservoir_history.py` downloads each monitored reservoir's daily
+series from Water Data for Texas (the slug from the statewide page, one
+CSV per reservoir, kept under `data/water/raw/wdft_reservoirs/` and never
+committed) and writes `data/water/reservoir_history.json`: per reservoir
+the period of record and readings, the record low and high share full with
+their dates, the long-term median, the last ten years' share of readings
+below half and below a quarter full with the lowest reading, one row per
+year (readings, minimum, median, maximum), and the conservation capacity
+at the first and last reading. The `reservoir` line appends
+`reservoirhist.clause`: "; over 27 years of record (1999-03-05 to
+2026-09-15, 9,597 readings) its conservation storage ranged from 3.1% full
+(2014-08-12) to 100% (2007-07-01), median 41.2%; in the 10 years to
+2026-09-15 it read below half full on 62% of readings and below a quarter
+on 18%, lowest 5.2% (2022-09-30) (TWDB daily series, read 2026-09-16) —
+TWDB's estimates from measured elevation against the capacity in effect on
+each date, the lake's own record and not a supply figure or a forecast".
+Where TWDB restated the conservation capacity over the record (a
+volumetric survey), the clause says so with both figures, because a share
+from 1965 and one from 2025 then rest on different surveys. Readings are
+daily in recent decades and monthly or sparser in the early record, so the
+shares are of readings, and the clause says "readings". Nothing scores it.
+
 ## Drought (US Drought Monitor) — the county's week
 
 `build_drought.py` reads the Drought Monitor's county statistics for
@@ -519,6 +543,26 @@ it, not service, and nothing about a private well". Outside every zone
 the line says so and that the layer maps zones around public water system
 wells only. No score reads it.
 
+### Surface-water watersheds on the same line
+
+`build_swap_watersheds.py` reads the same TCEQ service's Truncated
+Watersheds (374: the drainage area upstream of a public water system's
+surface-water source, cut to the reach TCEQ assesses) and Areas of Primary
+Influence (370: the part of each TCEQ treats as most sensitive) into
+`data/overlays/swap_watersheds.geojson`, simplified to about 100 m, and
+keeps in the metadata the reservoir names TCEQ's PWS Reservoir layer files
+under each watershed id (216 of the 374 watersheds have one; the service's
+id 0 gathers reservoirs assigned to no watershed and is left out). The
+`source_water_protection` line appends "; the centroid lies in TCEQ's
+source-water assessment watershed 120 draining to Lake Austin, inside its
+area of primary influence (TCEQ SWAP truncated watersheds, read
+2026-09-16) — the drainage area TCEQ delineated upstream of a public
+system's surface-water source for protection planning, not a restriction
+on this parcel, a finding about its runoff, or a statement about that
+reservoir's supply", or that the centroid is outside every delineated
+watershed. Drainage-area and storage figures the service publishes without
+units are not read. Nothing scores it.
+
 ## Wastewater outfalls (TCEQ outfalls viewer) — where permits discharge
 
 `build_outfalls.py` reads TCEQ's mapped TPDES outfalls: 4,626 points under
@@ -533,8 +577,10 @@ connection. Codes stay as codes where TCEQ publishes no legend.
 **Permitted flows (added 2026-09-16).** `build_npdes_permits.py` reads the
 Texas rows of EPA ECHO's ICIS-NPDES permit table (cut from the weekly
 `npdes_downloads.zip` into `data/water/raw/echo/ICIS_PERMITS_TX.csv`) into
-`data/water/npdes_permits.json`: the latest version of 6,428 Texas
-individual permits (3,316 with a design flow, 1,798 POTW), keyed by NPDES
+`data/water/npdes_permits.json`: the current version (ECHO's VERSION_NMBR 0,
+which its DMR summary page defines as the current permit; the newest
+historical version where no 0 exists) of 6,428 Texas individual permits
+(3,603 with a design flow, 1,885 POTW), keyed by NPDES
 id. The outfall layer's NPDES number is the seven digits after "TX", so
 3,595 of its 3,622 permit ids join and 2,916 carry a design flow. The line
 adds "; the permit (NPDES TX0027243, individual NPDES permit,
@@ -544,9 +590,34 @@ average 2.25 MGD as recorded on the permit (issued 2020-03-18, expires
 ICIS-NPDES, read 2026-09-16) — the flow the facility was permitted for,
 not spare capacity and not a will-serve". Status codes are EPA's (ADC
 administratively continued, EFF effective, EXP expired, TRM terminated,
-PND pending…) and stay beside their documented words. Discharge
-monitoring reports (the per-state `TX_FY20nn_NPDES_DMRS_LIMITS.zip` files
-ECHO also publishes) are not read.
+PND pending…) and stay beside their documented words.
+
+### Reported discharges on the same line
+
+`build_dmr_flows.py` streams one federal fiscal year of Texas discharge
+monitoring reports (ECHO's per-state `TX_FY20nn_NPDES_DMRS_LIMITS.zip`,
+374 MB unzipped, read without extracting; the flow rows are kept beside it
+under `data/water/raw/echo/`, never in git) and keeps the flow parameter
+(ICIS 50050, MGD) reported at an external outfall (feature type EXO) at
+the effluent-gross monitoring location (codes 1 and EG, from ECHO's DMR
+summary page) with a numeric value and no no-data indicator. Per permit
+and outfall `data/water/dmr_flows.json` holds the average-type readings
+(statistical bases ECHO's reference table flags as monthly-average class:
+daily average, monthly average, 30-day average) as a count of monitoring
+periods, mean, low, high and last period end, the permit's limit on that
+base where the file states one value, the highest maximum-type reading
+(daily maximum, 2-hour peak), and how many values the permittee qualified
+(estimated, less-than). FY2025 holds 3,641 outfalls of 2,810 permits;
+3,005 of the outfall layer's 4,606 permit-and-outfall pairs join. The
+`outfalls` line appends `dmrflow.clause`: "; reported discharge at outfall
+001 in federal FY2025 (2024-10-01 to 2025-09-30): daily average flow
+averaged 1.47 MGD over 12 monitoring periods (1.11 MGD to 1.68 MGD, last
+period ending 2025-09-30), highest maximum-type reading 2.64 MGD (period
+ending 2025-01-31) (EPA ECHO discharge monitoring reports, read
+2026-09-16) — what the permittee reported to its regulator, not plant
+capacity, not spare capacity and not a will-serve". Influent, internal
+outfalls, process-stage locations and no-discharge periods are dropped
+and counted in the store's metadata. Nothing scores it.
 
 ## Groundwater contamination cases (Texas Groundwater Protection Committee) — files near the parcel
 

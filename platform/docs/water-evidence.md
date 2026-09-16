@@ -633,6 +633,53 @@ a case is an agency file about a site on a date, not a measurement under
 the parcel, and that inactive means closed or no longer reported, not
 shown clean. No score reads it.
 
+## Brackish groundwater evidence (TWDB BRACS database) — salinity records at wells
+
+`build_bracs.py` reads TWDB's public BRACS database — an Access file,
+721 MB inside the 127 MB `dbBracs_Public_01272025.zip` under
+`data/water/raw/bracs/`, never committed — in memory with the pure-Python
+`access_parser` package (its sdist's setup.py trips on newer setuptools,
+so the package directory is vendored and `ACRE_ACCESS_PARSER` names its
+parent; no Access, no ODBC), writes the tables it needs as CSVs beside the
+zip (so an Access user can export the same tables by name and run
+`--no-extract`), and builds `data/water/bracs.json`: every Texas well with
+a salinity record — 8,269 wells in 182 counties, release
+2025-01-27. Four kinds are kept apart: **samples** TWDB gathered beyond
+its Groundwater Database (2,554 wells, 3,610 samples; measured
+TDS in mg/L, date as precise as given, sampled interval, the source TWDB
+cites; 1,435 of the wells are also GWDB wells and the line says so),
+**salinity zones by depth** from TWDB's hydrochemical picks
+(3,037 wells: fresh, slightly saline, moderately saline, very saline,
+brine by depth interval, consecutive same-class intervals merged, open
+bottoms kept open), the **Gulf Coast study's zone determinations**
+(2,893 wells: each zone's top and bottom depth, keyed by state well
+number where the study assigned no BRACS id), and **log-interpreted TDS**
+(77 wells: a figure estimated from a geophysical log by a stated
+method). TWDB's TDS classes (0–999 fresh, 1,000–2,999 slightly saline,
+3,000–9,999 moderately saline, 10,000–34,999 very saline, 35,000+ brine)
+are kept in the store and read from it. Owner names, addresses, directions
+to the site, remarks and initials are not extracted; coordinates are
+rounded to four decimals.
+
+The `brackish_evidence` line (render time, from the centroid) reads:
+"brackish groundwater evidence: 4 BRACS wells with a salinity record
+within 5 mi of the centroid in Dallas County; nearest sampled well 2.0 mi
+(well depth 1,590 ft, irrigation): TDS 708 mg/L on 2013-05-22 — fresh
+(0–999 mg/L) by TWDB's classes, sampled 1,512–1,574 ft, from INTERA NTGAM;
+2 samples at the well; the well is also in TWDB's Groundwater Database
+(TWDB BRACS database, public release 2025-01-27, read 2026-09-16) — TWDB's
+records and interpretations at those wells, not water under this parcel;
+salinity changes with depth and place, and a brackish supply is a test
+well's and a treatment design's question". A depth ladder reads "fresh
+0–997 ft (Chicot Aquifer), slightly saline 997–1,626 ft (Chicot Aquifer),
+moderately saline 1,626–2,292 ft (Evangeline Aquifer)…"; a ladder longer
+than six rungs reads its first four, then how many more there are, how
+deep they go and which classes alternate. No well within five miles reads
+as "no record here is not a finding about the water", because BRACS
+studies the mapped brackish aquifers, not the state. Nothing scores it;
+the groundwater setting line's "TWDB maps brackish water in the …" clause
+is the extent, this line the evidence.
+
 ## Groundwater availability model areas (TWDB) — which regional model exists here
 
 `build_gam_boundaries.py` reads TWDB's 15 major-aquifer groundwater

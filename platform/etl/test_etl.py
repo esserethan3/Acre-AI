@@ -9146,6 +9146,83 @@ if os.path.exists(_dmf.PATH):
     check(_dmm.get("outfalls", 0) >= 3000 and _dmm.get("permits", 0) >= 2000 and _dmm.get("fiscal_year") and "not spare capacity" in _dmf.clause("0027243", "001"),
           f"the committed store holds the state's reported flows for FY{_dmm.get('fiscal_year')} ({_dmm.get('outfalls')} outfalls of {_dmm.get('permits')} permits)")
 
+# ---------------------------------------------------------------- BRACS: TWDB's salinity records at wells, said as that well's and not the parcel's
+print("build_bracs / bracs: samples, zones by depth, Gulf Coast determinations and log-interpreted TDS; brackish_evidence line")
+import build_bracs as _bb                                            # noqa: E402
+import bracs as _bc                                                  # noqa: E402
+_BTMP = tempfile.mkdtemp()
+def _bcsv(name, header, rows):
+    with open(os.path.join(_BTMP, name + ".csv"), "w", encoding="utf-8", newline="") as fh:
+        w = csv.writer(fh); w.writerow(header); w.writerows(rows)
+_bcsv("tblLkTDS_Range", ["TDS_LOW", "TDS_HIGH", "TDS_RNG_NUM", "SALINITY_TERM", "BRACKISH_TERM", "TDS_RANGE"],
+      [[0, 999, 1, "Fresh", "Fresh", "0 - 999"], [1000, 2999, 2, "Slightly Saline", "Brackish", "1000 - 2999"], [3000, 9999, 3, "Moderately Saline", "Brackish", ""],
+       [10000, 34999, 4, "Very Saline", "Saline", ""], [35000, 100000, 5, "Brine", "Brine", ""], [-99999, -99999, -99999, "Unknown", "Unknown", ""]])
+_bcsv("tblLkSourceWellData", ["SOURCE_WELL_DATA", "AGENCY", "DESCRIPTION", "WEB_ADDRESS", "Reference"], [["TWDB Groundwater Database", "TWDB", "", "", ""]])
+_bcsv("tblWell_Location", ["WELL_ID", "LATDD", "LONGDD", "STATE_NAME", "COUNTY_NAME", "DEPTH_WELL", "DEPTH_TOTAL", "WELL_TYPE", "WELL_USE", "SOURCE_WELL_DATA", "AGENCY", "DRILL_DATE", "LOCATION_METHOD"],
+      [[1, 31.5, -101.5, "Texas", "REAGAN", 600, -99999, "Withdrawal of Water           ", "Irrigation", "TWDB Groundwater Database", "TWDB", "", ""],
+       [2, 31.52, -101.52, "TEXAS", "Reagan", -99999, 4200, "Oil or Gas", "Resource production", "RRC GAU Q Paper/Digital Geophysical Logs", "RRC", "", ""],
+       [3, 32.55, -103.73, "New Mexico", "Lea", 5200, -99999, "", "Unknown", "DBSA", "DBSA", "", ""],
+       [4, 31.6, -101.6, "Texas", "Reagan", 300, -99999, "Withdrawal of Water", "Domestic", "TDLR Digital Water Well Reports", "TDLR", "", ""]])
+_bcsv("tblBracsWaterQuality", ["WELL_ID", "yy_date", "mm_date", "dd_date", "sample_number", "STATE_WELL_NUMBER", "top_s_interval", "bottom_s_interval", "q70300_tds", "q00940_chloride_mg", "SOURCE_DATA", "collecting_agency", "reliability_rem"],
+      [[1, 1957, 1, 25, 1, 4623602, "", "", 1985, "740.00000", "TWDB Report 125 Table 8", "", ""],
+       [1, 2011, 6, "", 2, 4623602, 500, 600, 2310, "", "INTERA NTGAM", "", ""],
+       [1, 2011, 6, "", 2, 4623602, 500, 600, 2310, "", "INTERA NTGAM", "", ""],
+       [3, 1990, 1, 1, 1, 0, "", "", 5000, "", "x", "", ""], [4, 2000, 1, 1, 1, 0, "", "", -99999, "", "x", "", ""]])
+_bcsv("tblWell_Geology", ["WELL_ID", "RECORD_NUMBER", "DEPTH_TOP", "DEPTH_BOTTOM", "GEOLOGIC_PICK", "HYDROCHEMICAL_TDS_ZONE", "GT", "STRATIGRAPHIC_NAME", "HYDROGEOLOGIC_NAME", "SOURCE_GEOLOGIC_DATA"],
+      [[2, 1, 0, 300, "Hydrochemical", "Fresh", "", "", "Chicot Aquifer", ""], [2, 2, 300, 800, "Hydrochemical", "Slightly Saline", "", "", "", ""],
+       [2, 3, 800, 1200, "Hydrochemical", "Moderately Saline", "", "", "Evangeline Aquifer", ""], [2, 4, 1200, 1500, "Hydrochemical", "Moderately Saline", "", "", "", ""],
+       [2, 5, 1500, "", "Hydrochemical", "Very Saline", ">", "", "", ""], [2, 6, 100, 200, "Hydrochemical", "Unknown", "", "", "", ""]])
+_bcsv("tblSalinityZoneDetermination_GulfCoast", ["INS_ID", "WELL_ID", "STATE_WELL_NUMBER", "SS_S1_T_D", "SS_S1_B_D", "SS_D_T_D", "SS_D_B_D", "MS_D_T_D", "MS_D_B_D", "VS_D_T_D", "VS_D_B_D", "BR_D_T_D", "LATDD", "LONGDD", "ELEVATION", "DEPTH_WELL", "SALINITY_ZONE"],
+      [[5288, 0, 8710901, -99999, -99999, 0, 322, 322, 738, 738, 1969, 1969, 26.78417, -98.77083, 545, 250, "B"]])
+_bcsv("tblGeophysicalLog_WQ", ["WELL_ID", "GL_NUMBER", "DF", "TDS_INTERPRETED", "LITHOLOGIC_UNIT_THICKNESS", "CON_TDS_METHOD", "STRATIGRAPHIC_NAME"],
+      [[4, 9, 870.0, 1250.0, 40, "SP Method", "Carrizo Sand"]])
+with open(os.path.join(_BTMP, "extract.json"), "w", encoding="utf-8") as fh:
+    json.dump({"zip": "dbBracs_Public_01272025.zip", "extracted": "2026-09-16"}, fh)
+_bpath = os.path.join(_BTMP, "bracs.json")
+_bm = _bb.build(_BTMP, _bpath)
+_bd = json.load(open(_bpath, encoding="utf-8")); _bw = {w["id"]: w for w in _bd["wells"]}
+check(_bm["release"] == "2025-01-27" and _bm["wells"] == 4 and set(_bw) == {1, 2, 4, -1} and 3 not in _bw and _bw[1]["county"] == "Reagan" and _bw[1]["depth_ft"] == 600
+      and _bw[2]["depth_ft"] == 4200 and _bw[1]["type"] == "Withdrawal of Water" and _bw[1]["agency"] == "TWDB" and "owner" not in json.dumps(_bd["wells"]).lower(),
+      f"Texas wells only; -99999 is no data; the trailing-space type is trimmed; the New Mexico well is left out; no owner field survives ({_bm})")
+check(_bw[1]["samples"] == [{"date": "1957-01-25", "tds_mgl": 1985, "class": "Slightly Saline", "source": "TWDB Report 125 Table 8", "chloride_mgl": 740},
+                             {"date": "2011-06", "tds_mgl": 2310, "class": "Slightly Saline", "source": "INTERA NTGAM", "interval_ft": [500, 600]}]
+      and _bw[1]["state_well"] == "4623602" and "samples" not in _bw[4],
+      f"samples keep the date as precise as given, the TDS class from TWDB's table, the interval and the source; duplicates collapse; a -99999 TDS is no sample ({_bw[1].get('samples')})")
+check(_bw[2]["zones"] == [[0, 300, "Fresh", "Chicot Aquifer"], [300, 800, "Slightly Saline", None], [800, 1500, "Moderately Saline", "Evangeline Aquifer"], [1500, None, "Very Saline", None]],
+      f"hydrochemical picks become depth zones, consecutive same-class intervals merge, an open bottom stays open, Unknown is dropped ({_bw[2].get('zones')})")
+check(_bw[-1]["gc_zones"] == [[0, 322, "Slightly Saline"], [322, 738, "Moderately Saline"], [738, 1969, "Very Saline"], [1969, None, "Brine"]] and _bw[-1]["state_well"] == "8710901"
+      and _bw[-1]["lat"] == 26.7842 and _bw[-1]["gc_zone_at_screen"] == "B",
+      f"a Gulf Coast determination without a BRACS well id becomes its own point with zone tops and bottoms ({_bw[-1]})")
+check(_bw[4]["log_tds"] == [{"depth_ft": 870, "thickness_ft": 40, "tds_mgl": 1250, "class": "Slightly Saline", "method": "SP Method", "unit": "Carrizo Sand"}],
+      f"a log-interpreted TDS keeps its depth, thickness, method and unit ({_bw[4].get('log_tds')})")
+_bc_path0 = _bc.PATH; _bc.PATH = _bpath; _bc.reload()
+_bh = _bc.nearby(31.505, -101.505)
+check(_bh and [h["well"]["id"] for h in _bh] == [1, 2] and _bh[0]["m"] < 2000 and _bc.nearby(26.78, -98.77)[0]["well"]["id"] == -1 and _bc.nearby(35.0, -101.0) == []
+      and _bc.class_bounds("Slightly Saline") == "1,000–2,999 mg/L" and _bc.class_bounds("Brine") == "35,000–100,000 mg/L" and _bc.class_bounds("x") == ""
+      and _bc.zones_text([[0, 300, "Fresh", "Chicot Aquifer"], [1500, None, "Very Saline", None]]) == "fresh 0–300 ft (Chicot Aquifer), very saline below 1,500 ft"
+      and _bc.zones_text([[0, 100, "Fresh", None], [100, 200, "Slightly Saline", None], [200, 300, "Fresh", None], [300, 400, "Slightly Saline", None], [400, 500, "Moderately Saline", None], [500, 600, "Slightly Saline", None], [600, 700, "Moderately Saline", None]])
+      == "fresh 0–100 ft, slightly saline 100–200 ft, fresh 200–300 ft, slightly saline 300–400 ft, then 3 more intervals to 700 ft alternating slightly saline and moderately saline",
+      f"nearest first within 5 mi; the class bounds read from the store; zones read as a depth ladder ({[(h['well']['id'], h['m']) for h in (_bh or [])]})")
+_bl = _slg.LINES["brackish_evidence"]({"location.lat": 31.505, "location.lon": -101.505, "parcel.county": "Reagan"})
+check(_bl.startswith("brackish groundwater evidence: 2 BRACS wells with a salinity record within 5 mi of the centroid in Reagan County; nearest sampled well ")
+      and "(well depth 600 ft, irrigation): TDS 2,310 mg/L on 2011-06 — slightly saline (1,000–2,999 mg/L) by TWDB's classes, sampled 500–600 ft, from INTERA NTGAM; 2 samples at the well" in _bl
+      and "nearest well with TWDB's salinity zones by depth" in _bl and "fresh 0–300 ft (Chicot Aquifer), slightly saline 300–800 ft, moderately saline 800–1,500 ft (Evangeline Aquifer), very saline below 1,500 ft" in _bl
+      and "public release 2025-01-27" in _bl and _bl.endswith("a test well's and a treatment design's question") and "Gulf Coast" not in _bl,
+      f"the line reads the latest sample with TWDB's class, the depth ladder, the release, and what it is not: {_bl}")
+_bl2 = _slg.LINES["brackish_evidence"]({"location.lat": 26.78, "location.lon": -98.77})
+check("Gulf Coast study zone determination at a well" in _bl2 and "slightly saline 0–322 ft, moderately saline 322–738 ft, very saline 738–1,969 ft, brine below 1,969 ft" in _bl2, f"the Gulf Coast ladder reads: {_bl2}")
+_bl3 = _slg.LINES["brackish_evidence"]({"location.lat": 35.0, "location.lon": -101.0})
+check(_bl3.startswith("brackish groundwater evidence: no BRACS well with a salinity record within 5 mi") and "not a finding about the water" in _bl3 and _slg.LINES["brackish_evidence"]({}) is None,
+      f"none within the radius is said as not a finding; no coordinates is no line: {_bl3}")
+_bl4 = _slg.LINES["brackish_evidence"]({"location.lat": 31.61, "location.lon": -101.61})
+check("log-interpreted TDS at a well" in _bl4 and "1,250 mg/L at 870 ft" in _bl4, f"a log-interpreted figure reads with its depth: {_bl4}")
+_bc.PATH = _bc_path0; _bc.reload()
+if os.path.exists(_bc.PATH):
+    _bcm = _bc.meta()
+    check(_bcm.get("wells", 0) >= 5000 and _bcm.get("with_samples", 0) >= 2000 and _bcm.get("with_zones", 0) >= 2500 and _bcm.get("with_gc_zones", 0) >= 2500
+          and _bcm.get("release") == "2025-01-27" and "owner" not in json.dumps(json.load(open(_bc.PATH, encoding="utf-8"))["wells"]).lower(),
+          f"the committed store holds the state's BRACS salinity records without owner fields ({ {k: _bcm.get(k) for k in ('wells', 'with_samples', 'with_zones', 'with_gc_zones', 'with_log_tds')} })")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

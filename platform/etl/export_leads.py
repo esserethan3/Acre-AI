@@ -543,6 +543,7 @@ def feature(t: dict, rank: int, vet: dict | None = None,
         props["groundwater_planning"] = LINES["groundwater_planning"](site)
         props["desired_future_conditions"] = LINES["desired_future_conditions"](site)
         props["recoverable_storage"] = LINES["recoverable_storage"](site)
+        props["brackish_evidence"] = LINES["brackish_evidence"](site)
         props["water_rights"] = LINES["water_rights"](site)
         props["watermaster"] = LINES["watermaster"](site)
         props["ccn_release"] = LINES["ccn_release"](site)

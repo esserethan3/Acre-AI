@@ -37,6 +37,7 @@ counties the pass has run on; *county table* — one row per county.
 | Minor aquifers | TWDB shapefile Minor_Aquifers_100417 | overlay `minor_aquifers` | 453 polygons | 2017-10 · 2026-09-15 | integrated | `parcel.minor_aquifer`, zone |
 | Brackish aquifer extents (BRACS polygons) | TWDB BRACS | overlay `brackish_aquifers` | 174 polygons | 2024-08 · 2026-09-15 | integrated | `parcel.brackish_aquifer` |
 | BRACS well inventory points (well id, depths, type, water-source code; no TDS in the layer) | TWDB BrackishGroundwater FeatureServer | — | 89,051 wells (service count) | live | researched (fields verified 2026-09-16: an inventory of logged wells, not salinity; the BRACS database downloads carry the TDS) | — |
+| BRACS salinity records (samples beyond the GWDB, salinity zones by depth, Gulf Coast zone determinations, log-interpreted TDS) | TWDB BRACS public Access database | `data/water/bracs.json` (raw zip and extracted tables under `data/water/raw/bracs/`, not committed) | 8,269 wells in 182 counties: 2,554 sampled (3,610 samples), 3,037 with zones by depth, 2,893 Gulf Coast determinations, 77 log-interpreted | release 2025-01-27 · read 2026-09-16 | integrated (read in memory with the vendored pure-Python access_parser; no owner fields) | `brackish_evidence` line |
 | Groundwater Management Areas | TWDB TWDB_GMAs_05212021 | overlay `gma` | 16 | 2021-05 · 2026-09-15 | integrated | `parcel.gma` (gwcontext pass, partial) |
 | Groundwater conservation districts | TWDB GCD_Shapefiles | overlay `gcd` | 101 | 2019-12 (TWDB's current file, Last-Modified 2019-12-09; TCEQ's GCD layer also holds 101) · 2026-08-26 | integrated, current at the source | `parcel.gcd` |
 | Priority groundwater management areas | TCEQ via TWDB | overlay `pgma` | 7 | 2009 | integrated | `parcel.pgma` |
@@ -142,12 +143,12 @@ counties the pass has run on; *county table* — one row per county.
    the well whose 5-year zone holds the point.
 2. ~~SWQM stations~~ — done 2026-09-16 (station inventory; results remain
    in TCEQ's SWQM data by station id).
-3. BRACS: the well layer carries no salinity; the TDS sits in TWDB's public
-   BRACS database (`groundwater/bracs/doc/dbBracs_Public_01272025.zip`,
-   121 MB, Last-Modified 2026-01-27, an Access database with the 6th-edition
-   data dictionary PDF; verified 2026-09-16). This environment has no Access
-   reader (mdbtools, pyodbc and access_parser absent), so reading it needs
-   one installed or a person exporting the well and TDS tables to CSV.
+3. ~~BRACS salinity~~ — done 2026-09-16: the public Access database
+   (`dbBracs_Public_01272025.zip`, 127 MB, 721 MB unzipped) parses in
+   memory with the pure-Python access_parser (vendored; its setup fails on
+   this setuptools), so no Access seat or CSV export was needed;
+   `data/water/bracs.json` holds the salinity records and the
+   `brackish_evidence` line reads them.
 4. ~~GCD boundary refresh~~ — checked 2026-09-16: TWDB's file is still the
    2019-12 release and TCEQ's layer holds the same 101 districts; nothing
    newer to pull.

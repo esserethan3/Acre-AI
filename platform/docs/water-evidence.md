@@ -138,6 +138,44 @@ water demand, and that rule does not exist yet.
 the intake chain is working on are stamped after the chain leaves them; the
 pass is registered in the chain's pass order for future runs.
 
+## USGS groundwater levels (USGS Water Data API) — the nearest USGS-measured well
+
+**Source.** The USGS Water Data OGC API
+(`https://api.waterdata.usgs.gov/ogcapi/v0`): `monitoring-locations`
+filtered to Texas groundwater sites of agency USGS, and
+`field-measurements` for parameter 72019 (depth to water, feet below land
+surface), pulled county by county by `build_usgs_gwlevels.py --fetch` and
+summarised per site into `data/water/raw/usgs_gw/<fips>.json` (fetch time,
+rows seen, rows skipped). Rows TWDB submitted to USGS (agency TX001) are
+skipped: they are TWDB's own measurements and already live in the GWDB
+store. `--build` writes `data/water/usgs_gwlevels.json`: per site the
+coordinates, USGS national and local aquifer codes, constructed depth,
+count of readings, first and last dates, the latest reading and annual
+medians; a site whose USGS local name carries a Texas state well number
+(YD-58-50-301 → 5850301) is flagged `in_gwdb` when the GWDB wells table
+holds that number.
+
+**What a parcel gets.** The `usgs_groundwater` line, read at render time
+from the parcel's coordinates: "USGS groundwater: the nearest
+USGS-measured site 0.4 mi away (USGS-301237097464801, the same hole the
+GWDB store holds as state well 5850301, USGS aquifer code S500EDRTRN,
+constructed depth 388 ft) has 643 depth-to-water readings 1949–2026,
+latest 196 ft below land surface on 2026-09-01; annual medians 1949–2026
+(78 years with readings): 209 ft then 199 ft, shallower; deepest annual
+median 231 ft (2011), shallowest 178 ft (1992); 4 such sites within 2 mi
+(USGS Water Data API, readings through 2026-09-01, read 2026-09-16) —
+field readings at a USGS well, not this parcel's water, not today's
+level, not a yield or a supply". Without a site within 2 mi the line says
+the network is sparse there and that this is not evidence about the water.
+
+**What it is not.** A reading is one field measurement on one date; an
+annual median is the median of that year's readings, not a level for the
+year. The same hole can appear in both this store and the GWDB
+(cross-referenced, never summed); when the site is the very well the
+groundwater evidence line cites (`parcel.gw_level_well`), the line says
+so. Nothing here is a yield, a supply, a
+permit or a statement about water under the parcel. Nothing scores it.
+
 ## Groundwater setting (`gwcontext_bulk`, fields `parcel.aquifer_zone`, `parcel.minor_aquifer`, `parcel.minor_aquifer_zone`, `parcel.gma`, `parcel.brackish_aquifer`, `parcel.gw_context_vintage`)
 
 **Sources.** TWDB's own boundary files, converted by `build_overlays.py`
@@ -409,6 +447,14 @@ that a registered point at its recorded coordinates is not a statement
 that the spring flows today and nothing about water under the parcel.
 No score reads it.
 
+
+**Aquifer names.** The legacy code reference the builder read answers HTML
+now, so the committed springs store carries codes without names; the
+springs lookup names a code at render time from
+`data/water/usgs_aquifer_codes.json` (`build_usgs_aquifer_codes.py`, the
+USGS API's `aquifer-codes` collection, 8,856 codes), which names all 130
+codes on the store. A name for a code, nothing about the spring's flow.
+
 ## Surface water quality monitoring stations (TCEQ SWQM) — where samples are taken
 
 `build_swqm_stations.py` reads TCEQ's SWQM station layer (10,291 stations
@@ -426,6 +472,25 @@ stations, read 2026-09-16) — a place TCEQ samples, keyed by the station id
 its results are published under; no result is carried here, so this says
 nothing about the water's quality — the impaired-waters line reads TCEQ's
 assessment — and nothing about water under this parcel". No score reads it.
+
+
+**The portal's record for the nearest station.** The Water Quality Portal
+(EPA, USGS and NWQMC; https://www.waterqualitydata.us) summarises, per
+station, year and characteristic, how many results each organisation has
+submitted and when the last arrived. `build_wqp_stations.py --fetch`
+pulls that summary county by county (`dataProfile=periodOfRecord`) and
+keeps per station the organisation, name, type, coordinates, first and
+last year, results by characteristic type with their last years, and the
+last submission date (`data/water/wqp_stations.json`). The monitoring
+line appends: "; the Water Quality Portal holds 67,483 results 1973–2024
+for the nearest station with results, 0.8 mi away (TCEQMAIN-12302, LAKE
+TRAVIS NEAR DAM, a lake or reservoir station of TCEQ SWQM): physical
+41,808, major ions and non-metals 21,866, nutrients 2,398, field notes
+484 and 9 more types; last result submitted 2025-02-02; 6 such stations
+within 3 mi (Water Quality Portal summaries read 2026-09-16) — what has
+been sampled there and when, not a result, not a standard and not the
+water's condition; the results stay at the portal by station id". No
+value is carried: a count of nutrient results is not a nutrient level.
 
 ## Watersheds (USGS WBD subbasins via TWDB) — the drainage unit
 

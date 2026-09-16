@@ -39,6 +39,8 @@ DATASETS = (   # key, label, store file, how the county is found
     ("gwdb_quality", "GWDB wells with chemistry", "gwdb/wells.parquet", "county field"),
     ("gwdb_construction", "GWDB wells with a construction record", "gwdb_construction.json", "county field"),
     ("gwdb_lithology", "GWDB wells with a driller's log", "gwdb_lithology.json", "county field"),
+    ("usgs_gw_sites", "USGS-measured groundwater sites", "usgs_gwlevels.json", "county field"),
+    ("wqp_stations", "Water Quality Portal stations with results", "wqp_stations.json", "county field"),
     ("bracs_wells", "BRACS salinity records", "bracs.json", "county field, else point"),
     ("pws_sources", "PWS source wells and intakes", "pws_sources.json", "point"),
     ("pws_restrictions", "systems reporting restrictions", "pws_restrictions.json", "county field"),
@@ -138,6 +140,13 @@ def count(cs: Counties) -> tuple[dict, dict]:
     d = _load("gwdb_lithology.json")
     for w in ((d or {}).get("wells") or {}).values():
         add("gwdb_lithology", cs.named(w.get("county")))
+    d = _load("usgs_gwlevels.json")
+    for w in (d or {}).get("sites", []):
+        add("usgs_gw_sites", cs.named(w.get("county")) or cs.at(w.get("lat"), w.get("lon")))
+    d = _load("wqp_stations.json")
+    for w in (d or {}).get("stations", []):
+        if (w.get("results") or 0) > 0:
+            add("wqp_stations", cs.named(w.get("county")) or cs.at(w.get("lat"), w.get("lon")))
     d = _load("bracs.json")
     for w in (d or {}).get("wells", []):
         n = cs.named(w.get("county")) or cs.at(w.get("lat"), w.get("lon"))

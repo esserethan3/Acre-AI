@@ -8900,6 +8900,100 @@ if _czn.available():
           f"the committed overlay holds every zone with its counts: {_czm.get('by_zone')}")
 
 
+# ---------------------------------------------------------------- recoverable storage: TWDB's TERS tables read across their layouts, a volume said as a volume
+print("build_ters / ters: total estimated recoverable storage by county and district per aquifer")
+import build_ters as _bts                                               # noqa: E402
+import ters as _ters                                                    # noqa: E402
+_tt = ["TABLE 2. TOTAL ESTIMATED RECOVERABLE STORAGE BY GROUNDWATER CONSERVATION DISTRICT3",
+       "          FOR THE HICKORY AQUIFER WITHIN GROUNDWATER MANAGEMENT AREA 9. GROUNDWATER",
+       "          CONSERVATION DISTRICT TOTAL ESTIMATES ARE ROUNDED TO TWO SIGNIFICANT FIGURES.",
+       "",
+       "Groundwater                                     25 percent of         75 percent of Total",
+       "Conservation             Total Storage",
+       "                                                Total Storage               Storage",
+       "District (GCD)            (acre-feet)",
+       "                                                 (acre-feet)              (acre-feet)",
+       "",
+       "    No District                      24,000                  6,000                    18,000",
+       "    Blanco-Pedernales             4,700,000              1,175,000                 3,525,000",
+       "    GCD",
+       "                                  2,100,000                525,000                 1,575,000",
+       "    Cow Creek GCD",
+       "                                     58,000                 14,500                    43,500",
+       "    Hays Trinity GCD",
+       "    Headwaters GCD                4,700,000              1,175,000                 3,525,000",
+       "                                 11,582,000              2,895,500                 8,686,500",
+       "Total", "", "", "3", "  The total estimated recoverable storage values by groundwater conservation district and county for an"]
+_ttl, _tj = _bts._title(_tt, 0)
+check(_bts.kind_of(_ttl) == "district" and _bts.aquifer_of(_ttl) == "Hickory" and _bts.gma_of(_ttl) == 9 and _bts.rounding_of(_ttl) == "two significant figures", f"the title carries kind, aquifer, GMA and rounding: {_ttl}")
+_trows, _ = _bts.read_rows(_tt, _tj)
+check([(r["name"], r["total_af"]) for r in _trows] == [("No District", 24000), ("Blanco-Pedernales GCD", 4700000), ("Cow Creek GCD", 2100000), ("Hays Trinity GCD", 58000), ("Headwaters GCD", 4700000), ("Total", 11582000)]
+      and _trows[1]["p25_af"] == 1175000 and _trows[1]["p75_af"] == 3525000 and sum(r["total_af"] for r in _trows[:-1]) == _trows[-1]["total_af"],
+      f"figures printed above their label meet it, a wrapped 'GCD' rejoins its district, and the rows sum to the Total: {_trows}")
+_tc = ["TABLE 1. TOTAL ESTIMATED RECOVERABLE STORAGE BY COUNTY FOR THE NAVASOTA RIVER", "          ALLUVIUM DETERMINED AS RELEVANT WITHIN GROUNDWATER MANAGEMENT AREA 14.", "",
+       "                                              25 percent of        75 percent of Total", "County                  Total Storage", "                                              Total Storage              Storage",
+       "                         (acre-feet)", "                                               (acre-feet)             (acre-feet)", "   Grimes                            14,500,000                 3,625,000                 10,875,000", "",
+       "   Kinney20                        4,400,000                1,100,000                 3,300,000", "20", "  Total storage values for Kinney County are based on the alternative model by Hutchison and others (2011), the",
+       "GAM Task 13-030: Total Estimated Recoverable Storage for Aquifers in Groundwater Management Area 7", "October 2, 2013", "Page 36 of 53",
+       "County                   Total Storage", "                          (acre-feet)", "   Walker                             5,040,000                 1,260,000                   3,780,000",
+       "   Total                             23,940,000                 5,985,000                 17,955,000"]
+_ttl2, _tj2 = _bts._title(_tc, 0)
+_trows2, _ = _bts.read_rows(_tc, _tj2)
+check(_bts.aquifer_of(_ttl2) == "Navasota River Alluvium" and [(r["name"], r["total_af"]) for r in _trows2] == [("Grimes", 14500000), ("Kinney", 4400000), ("Walker", 5040000), ("Total", 23940000)],
+      f"a footnote marker, its prose, the page footer and a repeated header inside a table are stepped over; a glued footnote digit leaves the county name: {_trows2}")
+check(_bts._clean_name("Jeff Davis Co. UWCD 7") == "Jeff Davis Co. UWCD" and _bts._clean_name("Deep East Texas GCD10") == "Deep East Texas GCD" and _bts._clean_name("High Plains UWCD No.1") == "High Plains UWCD No.1",
+      "a footnote digit set off from or glued to a district name goes; a numbered district keeps its number")
+check(_ters.aquifer_keys("Capitan") == {"capitan", "capitan_reef_complex"} and _ters.aquifer_keys("Trinty River Alluvium") == {"trinty_river_alluvium", "trinity_river_alluvium"} and _ters.aquifer_keys("Simsboro") == {"simsboro", "carrizo_wilcox"}
+      and _ters.fmt_af(1175000) == "1.2 million" and _ters.fmt_af(58000) == "58,000" and _ters.fmt_af(380000000) == "380 million" and _ters.norm_gcd("Barton Springs/Edwards Aquifer Conservation District") == _ters.norm_gcd("Barton Springs/Edwards Aquifer CD"),
+      "the reports' aquifer spellings meet the parcel's; figures read in the report's rounding; district spellings meet the overlay's")
+_ters_path = _ters.PATH
+_tfx = {"meta": {"version": "test", "reports": []}, "records": [
+    {"gma": 8, "aquifer": "Trinity", "kind": "county", "name": "Dallas", "county_key": "dallas", "total_af": 77000000, "p25_af": 19250000, "p75_af": 57750000, "rounding": "two significant figures", "report": "GMA08_TERS", "report_date": "2014-01-15", "file": "f", "table": 7, "page": 19},
+    {"gma": 8, "aquifer": "Woodbine", "kind": "county", "name": "Dallas", "county_key": "dallas", "total_af": 30000000, "p25_af": 7500000, "p75_af": 22500000, "rounding": None, "report": "GMA08_TERS", "report_date": "2014-01-15", "file": "f", "table": 11, "page": 25},
+    {"gma": 8, "aquifer": "Nacatoch", "kind": "county", "name": "Dallas", "county_key": "dallas", "total_af": 12000, "p25_af": 3000, "p75_af": 9000, "rounding": None, "report": "GMA08_TERS", "report_date": "2014-01-15", "file": "f", "table": 13, "page": 27},
+    {"gma": 8, "aquifer": "Trinity", "kind": "district", "name": "Northern Trinity GCD", "total_af": 220000000, "p25_af": 55000000, "p75_af": 165000000, "rounding": None, "report": "GMA08_TERS", "report_date": "2014-01-15", "file": "f", "table": 8, "page": 21}]}
+with open(os.path.join(_wtmp, "ters.json"), "w", encoding="utf-8") as fh:
+    _jw.dump(_tfx, fh)
+_ters.PATH = os.path.join(_wtmp, "ters.json"); _ters.reload()
+_tl = _slg.LINES["recoverable_storage"]({"parcel.county": "Dallas", "parcel.gma": "8", "parcel.gcd": "NONE", "parcel.major_aquifer": "Trinity", "parcel.minor_aquifer": "NONE"})
+check(_tl.startswith("recoverable storage, Dallas County (TWDB total estimated recoverable storage, reports dated 2014-01-15; acre-feet as the tables round them): for the aquifer mapped here — Trinity 77 million acre-ft in the county's part, recoverable range 19.2 million–57.8 million (GMA 8) · other tabled aquifers: Woodbine 30 million acre-ft in the county's part (GMA 8); Nacatoch 12,000 acre-ft in the county's part (GMA 8) — a volume in storage at a point in time")
+      and "not an annual supply, not a well yield, not water available to this parcel" in _tl and "owner" not in _tl.lower(), f"the county's aquifers lead with the mapped one, said as a volume in storage: {_tl}")
+_tl2 = _slg.LINES["recoverable_storage"]({"parcel.county": "Tarrant", "parcel.gma": "8", "parcel.gcd": "Northern Trinity GCD", "parcel.major_aquifer": "Trinity"})
+check(_tl2.startswith("recoverable storage: TWDB's total-estimated-recoverable-storage reports table no row for Tarrant County — a fact about the reports, not about water under this parcel"),
+      f"a county without a row is said as the reports' gap: {_tl2}")
+_tl3 = _slg.LINES["recoverable_storage"]({"parcel.county": "Dallas", "parcel.gma": "8", "parcel.gcd": "Northern Trinity GCD", "parcel.major_aquifer": "Trinity"})
+check("Northern Trinity GCD's part of the Trinity: 220 million acre-ft, recoverable range 55 million–165 million" in _tl3 and _slg.LINES["recoverable_storage"]({}) is None, f"the district's row for the mapped aquifer joins: {_tl3}")
+_ters.PATH = _ters_path; _ters.reload()
+if os.path.exists(_ters_path):
+    _tm = _ters.meta()
+    check(_tm.get("county_rows", 0) >= 700 and _tm.get("counties", 0) >= 245 and len(_tm.get("reports", [])) == 17 and all(r["status"] == "read" for r in _tm["reports"])
+          and sum(1 for p in _tm.get("problems", []) if "rows sum" in p) <= 1,
+          f"the committed store reads every report with county rows for most counties and at most TWDB's own one inconsistent Total: {_tm.get('county_rows')} rows, {_tm.get('counties')} counties")
+    check("El Paso" in _slg.LINES["recoverable_storage"]({"parcel.county": "El Paso", "parcel.gma": "5"}) and "GMA 5 has no districts and no report" in _slg.LINES["recoverable_storage"]({"parcel.county": "El Paso", "parcel.gma": "5"}), "GMA 5's absence is said as not applicable")
+
+# ---------------------------------------------------------------- SWQM stations: a place TCEQ samples, never a quality finding
+print("build_swqm_stations / swqm: nearest TCEQ monitoring station, said as a sampling place")
+import build_swqm_stations as _bsq                                      # noqa: E402
+import swqm as _swq                                                     # noqa: E402
+_sq = _bsq.normalize([{"attributes": {"STATION_ID": 11348.0, "SHORT_DESC": "BUFFALO BAYOU AT IH 35 ", "EPA_TYPE1": "TDLSTR", "EPA_TYPE2": "AMBNT", "USGS_GAUGE": None, "SEG_ID": "1013", "ON_SEG_FLG": "Y", "BASIN_ID": "10", "CNTY_NME": "Harris", "ACTIVE_IND": "N"}, "geometry": {"x": -95.37223, "y": 29.76112}},
+                     {"attributes": {"STATION_ID": 11348.0, "SHORT_DESC": "DUPLICATE"}, "geometry": {"x": -95.37223, "y": 29.76112}},
+                     {"attributes": {"STATION_ID": 99, "SHORT_DESC": "NO GEOMETRY"}},
+                     {"attributes": {"STATION_ID": 12461, "SHORT_DESC": "COLORADO RI NEAR WATER RD", "EPA_TYPE1": "STREAM", "EPA_TYPE2": "AMBNT", "USGS_GAUGE": "8159200", "SEG_ID": "1434", "ON_SEG_FLG": "Y", "BASIN_ID": "14", "CNTY_NME": "Bastrop", "ACTIVE_IND": "Y"}, "geometry": {"x": -97.31, "y": 30.11}}])
+check([e["station"] for e in _sq] == ["11348", "12461"] and _sq[0]["kind_name"] == "tidal stream" and _sq[0]["active"] is False and _sq[0]["desc"] == "Buffalo Bayou At Ih 35" and _sq[1]["usgs_gauge"] == "8159200",
+      f"a station keeps its id, words, type and status; a duplicate id and a point without geometry are dropped: {_sq}")
+with open(os.path.join(_wtmp, "swqm_stations.json"), "w", encoding="utf-8") as fh:
+    _jw.dump({"meta": {"retrieved": "2026-09-16"}, "stations": _sq}, fh)
+_swq_path = _swq.PATH; _swq.PATH = os.path.join(_wtmp, "swqm_stations.json"); _swq.reload()
+_ql = _slg.LINES["water_quality_monitoring"]({"location.lat": 29.7604, "location.lon": -95.3698, "parcel.county": "Harris"})
+check(_ql.startswith("water quality monitoring: nearest TCEQ SWQM station 248 m from the centroid in Harris County is 11348 Buffalo Bayou At Ih 35 (tidal stream; ambient monitoring; not active; on segment 1013); 1 station within 5 mi, 0 active")
+      and "no result is carried here, so this says nothing about the water's quality" in _ql and "nothing about water under this parcel" in _ql, f"the line names the station and says what it is not: {_ql}")
+check(_slg.LINES["water_quality_monitoring"]({"location.lat": 31.0, "location.lon": -100.0}).startswith("water quality monitoring: no TCEQ SWQM station within 5 mi of the centroid") and _slg.LINES["water_quality_monitoring"]({}) is None,
+      "none within the radius is said so; no coordinates is no line")
+_swq.PATH = _swq_path; _swq.reload()
+if os.path.exists(_swq_path):
+    check(_swq.meta().get("stations", 0) >= 10000 and (_swq.nearby(29.7604, -95.3698) or {}).get("within", 0) >= 50, "the committed store holds the stations and finds them in Houston")
+
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

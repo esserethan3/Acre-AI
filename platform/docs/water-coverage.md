@@ -36,9 +36,9 @@ counties the pass has run on; *county table* — one row per county.
 | Major aquifers (outcrop/subcrop) | TWDB shapefile | overlay `aquifers` | 134 polygons | undated file · 2026-08-26 | integrated | `parcel.major_aquifer`, `parcel.aquifer_zone` |
 | Minor aquifers | TWDB shapefile Minor_Aquifers_100417 | overlay `minor_aquifers` | 453 polygons | 2017-10 · 2026-09-15 | integrated | `parcel.minor_aquifer`, zone |
 | Brackish aquifer extents (BRACS polygons) | TWDB BRACS | overlay `brackish_aquifers` | 174 polygons | 2024-08 · 2026-09-15 | integrated | `parcel.brackish_aquifer` |
-| BRACS well/sample points (TDS, depth) | TWDB BrackishGroundwater FeatureServer | — | 89,051 wells (service count) | live | **researched** (service verified 2026-09-16; not pulled) | — |
+| BRACS well inventory points (well id, depths, type, water-source code; no TDS in the layer) | TWDB BrackishGroundwater FeatureServer | — | 89,051 wells (service count) | live | researched (fields verified 2026-09-16: an inventory of logged wells, not salinity; the BRACS database downloads carry the TDS) | — |
 | Groundwater Management Areas | TWDB TWDB_GMAs_05212021 | overlay `gma` | 16 | 2021-05 · 2026-09-15 | integrated | `parcel.gma` (gwcontext pass, partial) |
-| Groundwater conservation districts | TWDB GCD_Shapefiles | overlay `gcd` | 101 | **2019-11** · 2026-08-26 | integrated, **stale** (districts created or merged since 2019 are not in it; TWDB's current file is the refresh route) | `parcel.gcd` |
+| Groundwater conservation districts | TWDB GCD_Shapefiles | overlay `gcd` | 101 | 2019-12 (TWDB's current file, Last-Modified 2019-12-09; TCEQ's GCD layer also holds 101) · 2026-08-26 | integrated, current at the source | `parcel.gcd` |
 | Priority groundwater management areas | TCEQ via TWDB | overlay `pgma` | 7 | 2009 | integrated | `parcel.pgma` |
 | Edwards Aquifer zones | TCEQ EdwardsViewer | overlay `edwards_zones` | 24 | live · 2026-08-26 | integrated | `parcel.edwards_zone` |
 | District production rules (per-acre limits, spacing, permit thresholds, moratoria) | district rules read one by one | `data/water/district_rules.yaml` | 20+ districts | as cited per rule | partial (by district) | water readiness, groundwater line |
@@ -46,7 +46,7 @@ counties the pass has run on; *county table* — one row per county.
 | Desired future conditions 2021 | TWDB per-GMA summaries | `data/water/dfc_2021.json` | 348 records: 282 adopted conditions, 66 non-relevant declarations, 15 GMAs | 2021 cycle (revisions 2022) · 2026-09-16 | integrated (GMA 5 not applicable) | `desired_future_conditions` line |
 | GAM model areas | TWDB MajorGAMSBoundaries | overlay `gam_boundaries` | 15 | live · 2026-09-16 | integrated | `groundwater_model` line |
 | GAM model files, runs, Hueco Bolson model (GMA 5) | TWDB gw-models S3 | — | per model | various | researched (download URLs recorded in `water-evidence.md`) | — |
-| Total estimated recoverable storage (TERS) by aquifer and county | TWDB PDF reports | — | — | 2016 report | researched (PDF route) | — |
+| Total estimated recoverable storage (TERS) by county and district per aquifer | TWDB per-GMA reports (17 PDFs) | county table `data/water/ters.json` | 1,144 rows: 731 county rows (251 counties), 413 district rows | 2013–2016 · 2026-09-16 | integrated (county rows clean; 36 district names imperfect, listed in meta) | `recoverable_storage` line |
 | Groundwater contamination cases | TGPC joint report via TCEQ GW_Contam_Viewer | `data/water/gw_contamination.json` | 2,869 active + 1,850 inactive (as of 2023) | 2023 · 2026-09-16 | integrated | `gw_contamination` line |
 | Disposal wells (Class II) | RRC public viewer | `data/water/disposal_wells.json` | 48,790 | 2026-09-16 | integrated (location only) | `disposal_wells` line |
 | USGS aquifer-code names | USGS reference | — | — | — | blocked (endpoint answers HTML); names now from TWDB's own GWDB majority | springs, PWS sources |
@@ -86,7 +86,7 @@ counties the pass has run on; *county table* — one row per county.
 | Drought (weekly county) | US Drought Monitor | `data/water/drought.json` | 254 counties | map 2026-09-08 | integrated; refresh weekly | `drought` line |
 | Drought contingency and water-use restrictions in force | TCEQ restrictions list | — | — | — | researched | — |
 | Impaired waters (303(d)) | TCEQ Integrated Report | `data/water/impaired.json` | 621 segments | 2026-09-15 | integrated | `impaired` line |
-| SWQM monitoring stations | TCEQ Surface_Water service | — | 10,293 (service count) | live | researched (verified 2026-09-16) | — |
+| SWQM monitoring stations | TCEQ Public/Surface_Water layer 0 | `data/water/swqm_stations.json` | 10,291 stations (2,860 active) | 2026-09-16 | integrated (no results, station inventory only) | `water_quality_monitoring` line |
 | Precipitation normals | TWDB (NRCS/PRISM 1981–2010) | overlay `precip_normals` | 54 bands | 2014 file | integrated | `rainfall` line |
 | Design storms (24-hour, 5 return periods) | NOAA Atlas 14 vol. 11 | `data/water/designstorm.npz` | 30-arc-second grid | 2018 · 2026-09-16 | integrated | `design_storm` line |
 | Lake evaporation and rainfall by quad | TWDB | `data/water/evaporation.json` | 91 quads, through 2025-12 | 2026-09-16 | integrated | `evaporation` line |
@@ -133,13 +133,15 @@ counties the pass has run on; *county table* — one row per county.
 1. ~~SWAPV source-water capture zones~~ — done 2026-09-16 (2-year, 5-year,
    half-mile; the 10-year layer is empty at the service; the truncated
    watersheds for surface intakes, layer 18, remain).
-2. SWQM stations (10,293) → nearest monitoring station and its parameters
-   sampled; TCEQ Surface_Water service.
-3. BRACS well points (89,051) with TDS and depth → brackish evidence beside
-   the GWDB quality rows; TWDB BrackishGroundwater FeatureServer.
-4. GCD boundary refresh from TWDB's current shapefile (held 2019-11) and a
-   diff of district names against `district_rules.yaml`.
-5. TERS storage by aquifer and county (TWDB PDF) → a county line beside MAG.
+2. ~~SWQM stations~~ — done 2026-09-16 (station inventory; results remain
+   in TCEQ's SWQM data by station id).
+3. BRACS: the well layer carries no salinity; the TDS route is the BRACS
+   database downloads per aquifer study (research which file carries the
+   per-well TDS before pulling).
+4. ~~GCD boundary refresh~~ — checked 2026-09-16: TWDB's file is still the
+   2019-12 release and TCEQ's layer holds the same 101 districts; nothing
+   newer to pull.
+5. ~~TERS storage by aquifer and county~~ — done 2026-09-16.
 6. Wastewater permitted flows from EPA ECHO/ICIS DMR by NPDES id, joined to
    the outfall layer (research first: which download carries design flow).
 7. Reservoir daily storage series (WDFT per-reservoir CSV) → percent-full

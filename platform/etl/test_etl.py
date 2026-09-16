@@ -8867,6 +8867,39 @@ if os.path.exists(_dfc_path):
     check("GMA-wide for the aquifer mapped here — Antlers: “Total average drawdown of 193 feet” (2010 through 2080 per the table heading)" in _dlr and "revised 2022-07-26" in _dlr, f"Dallas reads GMA 8's Trinity formations: {_dlr}")
 
 
+# ---------------------------------------------------------------- source-water capture zones: a delineation around a public supply well, never a restriction
+print("build_capture_zones / capturezones: whose well's 2-year, 5-year or half-mile zone holds the centroid")
+import build_capture_zones as _bcz                                      # noqa: E402
+import capturezones as _czn                                             # noqa: E402
+_czf = _bcz.normalize([{"attributes": {"PWS_ID": "1010013", "SOURCE_ID": "G1010013A"}, "geometry": {"rings": [[[-95.372, 29.758], [-95.372, 29.763], [-95.367, 29.763], [-95.367, 29.758], [-95.372, 29.758]]]}},
+                       {"attributes": {"PWS_ID": "1010013", "SOURCE_ID": ""}, "geometry": {"rings": []}}], "2-year time of travel")
+check(len(_czf) == 1 and _czf[0]["properties"] == {"ZONE": "2-year time of travel", "PWS_ID": "1010013", "SOURCE_ID": "G1010013A"} and _czf[0]["bbox"] == [-95.372, 29.758, -95.367, 29.763]
+      and _czf[0]["geometry"]["type"] == "Polygon" and all(len(str(c).split(".")[-1]) <= 4 for ring in _czf[0]["geometry"]["coordinates"] for pt in ring for c in pt),
+      f"a zone keeps its system and source ids, a bbox and 4-decimal coordinates; a ringless feature is dropped: {_czf}")
+import functools as _fct                                                # noqa: E402
+_czdir = _tfw.mkdtemp()
+with open(os.path.join(_czdir, "capture_zones.geojson"), "w", encoding="utf-8") as fh:
+    _jw.dump({"type": "FeatureCollection", "features": _czf + _bcz.normalize([{"attributes": {"PWS_ID": "1010013", "SOURCE_ID": "G1010013A"}, "geometry": {"rings": [[[-95.38, 29.75], [-95.38, 29.77], [-95.36, 29.77], [-95.36, 29.75], [-95.38, 29.75]]]}}], "5-year time of travel")}, fh)
+with open(os.path.join(_czdir, "capture_zones.meta.json"), "w", encoding="utf-8") as fh:
+    _jw.dump({"retrieved": "2026-09-16", "simplify_tolerance_m": 50}, fh)
+import landoverlay as _lov                                              # noqa: E402
+_czn._ov.cache_clear(); _czn._ov = _fct.lru_cache(maxsize=1)(lambda: _lov.Overlays(_czdir))
+_z = _czn.zones_at(29.7604, -95.3698)
+check([x["zone"] for x in _z] == ["2-year time of travel", "5-year time of travel"] and _z[0]["sdwis_id"] == "TX1010013" and _z[0]["source_id"] == "G1010013A" and _czn.zones_at(29.7604, -95.35) == [] and _czn.zones_at(None, 1) is None,
+      f"zones come innermost first with the SDWIS id; outside is an empty list; no coordinates is None: {_z}")
+_cl = _slg.LINES["source_water_protection"]({"location.lat": 29.7604, "location.lon": -95.3698, "parcel.county": "Harris"})
+check(_cl.startswith("source-water protection: the centroid in Harris County lies in the 2-year time of travel and 5-year time of travel zones of well G1010013A of TX1010013")
+      and "(TCEQ Source Water Assessment capture zones, read 2026-09-16; boundaries simplified to about 50 m)" in _cl and "not a restriction on this parcel, not a finding about water under it, not service, and nothing about a private well" in _cl and "owner" not in _cl.lower(),
+      f"the line names the well and system and says what a zone is not: {_cl}")
+check(_slg.LINES["source_water_protection"]({"location.lat": 29.7604, "location.lon": -95.35}).startswith("source-water protection: no TCEQ-delineated capture zone (2-year or 5-year time of travel to a public supply well, or a half-mile fixed radius) contains the centroid")
+      and _slg.LINES["source_water_protection"]({}) is None, "outside every zone is said so, with what the layer maps; no coordinates is no line")
+_czn._ov = _fct.lru_cache(maxsize=1)(lambda: _lov.Overlays()); _czn.reload()
+if _czn.available():
+    _czm = _czn.meta()
+    check(_czm.get("features", 0) >= 23000 and _czm["by_zone"]["2-year time of travel"] >= 10900 and _czm["by_zone"]["half-mile fixed radius"] >= 1600 and _czm["simplify_tolerance_m"] == 50,
+          f"the committed overlay holds every zone with its counts: {_czm.get('by_zone')}")
+
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

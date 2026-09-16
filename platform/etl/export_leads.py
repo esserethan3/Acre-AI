@@ -558,6 +558,7 @@ def feature(t: dict, rank: int, vet: dict | None = None,
         props["evaporation"] = LINES["evaporation"](site)
         props["disposal_wells"] = LINES["disposal_wells"](site)
         props["pws_sources"] = LINES["pws_sources"](site)
+        props["source_water_protection"] = LINES["source_water_protection"](site)
         props["outfalls"] = LINES["outfalls"](site)
         props["gw_contamination"] = LINES["gw_contamination"](site)
         props["groundwater_model"] = LINES["groundwater_model"](site)

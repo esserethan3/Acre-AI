@@ -59,7 +59,17 @@ MAX_MB = 60.0
 # first scan here reported 6 documents with a per-acre figure where 20 have
 # one, because a fraction, a spelled-out number, or an adjective between
 # "per" and "acre" all defeated it.
-_NUM = r"(?:\d[\d,]*(?:\.\d+)?(?:\s*/\s*\d+)?|one|two|three|half|one-half|one-quarter|quarter)"
+# A third sweep, a third shape the pattern did not have. Wintergarden writes
+# "2½ acre feet per contiguous acre" with a typographic fraction, and McMullen
+# writes "one/half (1/2) acre foot of water per acre" — a spelled-out fraction
+# with a slash in it. Both were invisible to a pattern wanting a digit or one
+# of a short list of words, and both are real production caps.
+_FRAC = "\u00bc\u00bd\u00be\u2153\u2154\u215b-\u215e"
+_WORDS = (r"one|two|three|four|five|six|seven|eight|nine|ten|half|quarter|"
+          r"one-half|one/half|one-quarter|three-quarters|three-fourths")
+_NUM = (r"(?:\d[\d,]*(?:\.\d+)?(?:\s*[" + _FRAC + r"])?(?:\s*/\s*\d+)?"
+        r"|[" + _FRAC + r"]"
+        r"|(?:" + _WORDS + r")(?:\s*\(\s*\d+\s*/\s*\d+\s*\))?)")
 _UNIT = r"(?:acre[-\s]?(?:feet|foot)|gallons?|af)\b"
 PER_ACRE = re.compile(_NUM + r"\s*" + _UNIT + r"(?:[^.\n]{0,25}?(?:per|/|each)\s+(?:\w+[-\s]+){0,3}acre"
                       r"|\s*/\s*acre)", re.I)

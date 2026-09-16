@@ -755,9 +755,9 @@
      {
       "in_contents":false,
       "in_definitions":false,
-      "matched":"3/4 acre-foot) per year per contiguous acre",
+      "matched":"three-quarters acre-foot (3/4 acre-foot) per year per contiguous acre",
       "page":49,
-      "passage":"mount of each well within a non-exempt-use well system production permit for non-historic use to an amount that does not exceed three-quarters acre-foot (3/4 acre-foot) per year per contiguous acre owned or controlled by the owners of groundwater resources of the subject tracts of contiguous ownership of gr",
+      "passage":"d groundwater production amount of each well within a non-exempt-use well system production permit for non-historic use to an amount that does not exceed three-quarters acre-foot (3/4 acre-foot) per year per contiguous acre owned or controlled by the owners of groundwater resources of the subject tracts of",
       "rule_number_above":"4"
      }
     ],
@@ -3653,6 +3653,16 @@
       "rule_number_above":"20"
      }
     ],
+    "per_acre_quantity":[
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"one/half (1/2) acre foot of water per acre",
+      "page":16,
+      "passage":"inute per contiguous acre owned or operated. (b) In no event may a well or well system be operated such that the total annual production exceeds one/half (1/2) acre foot of water per acre owned or operated per aquifer layer. 16 A well(s) may als",
+      "rule_number_above":"11"
+     }
+    ],
     "production_limit":[
      {
       "in_contents":false,
@@ -4913,10 +4923,34 @@
      {
       "in_contents":false,
       "in_definitions":false,
+      "matched":"one-half (1/2) acre-foot per contiguous surface acre",
+      "page":31,
+      "passage":"groundwater production specified in the operating permit for a non-exempt well or well field, issued under these rules, shall not exceed one-half (1/2) acre-foot per contiguous surface acre owned or controlled by the applicant. An applicant shall qualify for increased production",
+      "rule_number_above":"3"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"one-half (1/2) acre foot per contiguous surface acre",
+      "page":32,
+      "passage":"per liter Pecan Valley GCD Rules Page 31 of 54 4. The water from wells permitted with maximum groundwater production in excess of one-half (1/2) acre foot per contiguous surface acre shall be tested on an annual basis and the results of the lab test submitted to the District of",
+      "rule_number_above":"4"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
       "matched":"one-half acre-foot per surface acre",
       "page":32,
       "passage":"d may, if good cause is shown, authorize increased groundwater production amounts. Operating permits authorizing amounts of production in excess of one-half acre-foot per surface acre per annum shall contain specific monitoring and performance criteria, and the operating permit, appr",
       "rule_number_above":"7"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"\u00bd acre-foot for each acre",
+      "page":44,
+      "passage":"uant to Rule 15.5(1), and the requested rate of production does not exceed 250 gallons per minute and the annual rate of production does not exceed \u00bd acre-foot for each acre owned or controlled by the applicant, the General Manager may issue the permit without board action provided that: 1) the Genera",
+      "rule_number_above":"15.4"
      }
     ],
     "production_limit":[
@@ -5773,9 +5807,9 @@
      {
       "in_contents":false,
       "in_definitions":false,
-      "matched":"3/4 acre-foot) per year per contiguous acre",
+      "matched":"three-quarters acre-foot (3/4 acre-foot) per year per contiguous acre",
       "page":49,
-      "passage":"mount of each well within a non-exempt-use well system production permit for non-historic use to an amount that does not exceed three-quarters acre-foot (3/4 acre-foot) per year per contiguous acre owned or controlled by the owners of groundwater resources of the subject tracts of contiguous ownership of gr",
+      "passage":"d groundwater production amount of each well within a non-exempt-use well system production permit for non-historic use to an amount that does not exceed three-quarters acre-foot (3/4 acre-foot) per year per contiguous acre owned or controlled by the owners of groundwater resources of the subject tracts of",
       "rule_number_above":"4"
      }
     ],
@@ -7344,9 +7378,9 @@
      {
       "in_contents":false,
       "in_definitions":false,
-      "matched":"3/4 acre-foot) per year per contiguous acre",
+      "matched":"three-quarters acre-foot (3/4 acre-foot) per year per contiguous acre",
       "page":49,
-      "passage":"mount of each well within a non-exempt-use well system production permit for non-historic use to an amount that does not exceed three-quarters acre-foot (3/4 acre-foot) per year per contiguous acre owned or controlled by the owners of groundwater resources of the subject tracts of contiguous ownership of gr",
+      "passage":"d groundwater production amount of each well within a non-exempt-use well system production permit for non-historic use to an amount that does not exceed three-quarters acre-foot (3/4 acre-foot) per year per contiguous acre owned or controlled by the owners of groundwater resources of the subject tracts of",
       "rule_number_above":"4"
      }
     ],
@@ -7736,9 +7770,9 @@
      {
       "in_contents":false,
       "in_definitions":false,
-      "matched":"3/4 acre-foot) per year per contiguous acre",
+      "matched":"three-quarters acre-foot (3/4 acre-foot) per year per contiguous acre",
       "page":49,
-      "passage":"mount of each well within a non-exempt-use well system production permit for non-historic use to an amount that does not exceed three-quarters acre-foot (3/4 acre-foot) per year per contiguous acre owned or controlled by the owners of groundwater resources of the subject tracts of contiguous ownership of gr",
+      "passage":"d groundwater production amount of each well within a non-exempt-use well system production permit for non-historic use to an amount that does not exceed three-quarters acre-foot (3/4 acre-foot) per year per contiguous acre owned or controlled by the owners of groundwater resources of the subject tracts of",
       "rule_number_above":"4"
      }
     ],
@@ -8082,6 +8116,40 @@
       "rule_number_above":"10.1"
      }
     ],
+    "per_acre_quantity":[
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"2\u00bd acre feet per contiguous acre",
+      "page":20,
+      "passage":"icultural use may be permitted to withdraw groundwater, individually or as part of a Well Group, in an amount not to exceed a cumulative maximum of 2\u00bd acre feet per contiguous acre per year. (c) Surface Reservoir or Tank. A well or well system used to supply a surface reservoir, stock tank, lake, o",
+      "rule_number_above":"7.2"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"2\u00bd acre feet per contiguous acre",
+      "page":20,
+      "passage":"r agriculture may be permitted to withdraw groundwater, individually or as part of a Well Group, in an amount not to exceed a cumulative maximum of 2\u00bd acre feet per contiguous acre per year. A well or well system used to supply a reservoir, stock tank, lake, or other confinement used for an industrial",
+      "rule_number_above":"7.2"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"2\u00bd acre feet per year per contiguous acre",
+      "page":20,
+      "passage":"s economically necessary, when reasonable intelligence and reasonable diligence are used to apply the groundwater to a lawful purpose, up to a maximum of 2\u00bd acre feet per year per contiguous acre. (d) Public Water System Use. (1) A well or well system for public water system use shall be drille",
+      "rule_number_above":"7.2"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"2\u00bd acre feet per year per contiguous acre",
+      "page":20,
+      "passage":"economically necessary, when reasonable intelligence and reasonable diligence are used to apply the groundwater to a lawful purpose, up to a maximum of 2\u00bd acre feet per year per contiguous acre. (f) Cumulative Annual Production Limit. The total production from all wells subject to the production",
+      "rule_number_above":"7.2"
+     }
+    ],
     "production_limit":[
      {
       "in_contents":false,
@@ -8174,7 +8242,7 @@
   },
   "version":"district-rule-passages-2",
   "what_a_passage_is_not":"a candidate for a person to read, not a district's rule. One page can carry a definition, a superseded limit, an exception and the operative cap, and a regex cannot tell them apart. The rule number beside a passage is the nearest numbered heading above it in the extracted text \u2014 a lead, not a citation, and wrong wherever a table or a two-column page breaks the order.",
-  "with_a_per_acre_quantity":21,
+  "with_a_per_acre_quantity":23,
   "with_a_production_passage":46
  }
 }

@@ -12,23 +12,23 @@ Between them their mapped boundaries cover **225 of the 254 counties**. The rest
 
 | Rules status | Authorities | What it means |
 |---|---|---|
-| VERIFIED | 23 | the district's own rule text was read and the value is quoted with its rule |
+| VERIFIED | 25 | the district's own rule text was read and the value is quoted with its rule |
 | PARTIAL | 1 | the rules were read and set a per-acre cap, but the figure sits in a table not yet extracted |
 | NO_CAP | 10 | the rules were read and set no per-acre production cap — **not** "production is unlimited" |
 | REPORTED | 4 | a secondary source or the district's summary states it; the rule text has not been read here |
-| NOT_RESEARCHED | 63 | nobody here has read this district's rules |
+| NOT_RESEARCHED | 61 | nobody here has read this district's rules |
 
 Topic coverage across all 101 authorities — a blank is a rule nobody here has read, never a rule the district does not have:
 
 | Rule topic | Held | Open |
 |---|---:|---:|
-| production limit | 26 | 75 |
+| production limit | 28 | 73 |
 | spacing / tract size | 3 | 98 |
-| permit threshold | 37 | 64 |
+| permit threshold | 39 | 62 |
 | curtailment / moratorium | 1 | 100 |
-| export | 38 | 63 |
+| export | 40 | 61 |
 | management zones | 0 | 101 |
-| adopted / amended | 37 | 64 |
+| adopted / amended | 39 | 62 |
 
 ## The backlog, by authority
 
@@ -46,6 +46,7 @@ Topic coverage across all 101 authorities — a blank is a rule nobody here has 
 | Headwaters Groundwater Conservation District | 3 | VERIFIED | production limit, permit threshold, export, adopted / amended | [Headwaters GCD Rules, adopted by the HGCD Board of Directors](https://headwatersgcd.org/) | read the remaining topics | [district site](https://hgcd.org/) |
 | High Plains Underground Water Conservation District No. 1 | 21 | VERIFIED | production limit, permit threshold, export, adopted / amended | [Rules of the High Plains Water District, adopted 14 November](https://www.hpwd.org/rules) | read the remaining topics | [district site](http://www.hpwd.org/) |
 | Llano Estacado Underground Water Conservation District | 5 | VERIFIED | production limit, permit threshold, export | [Rules of the Llano Estacado UWCD](https://llanoestacadounderground.org/) | read the remaining topics | [district site](http://www.llanoestacadouwcd.org/index.html) |
+| McMullen Groundwater Conservation District | 3 | VERIFIED | production limit, permit threshold, export, adopted / amended | [McMullen GCD approved rules, effective September 26, 2012](https://img1.wsimg.com/blobby/go/482775b2-b714-4a6b-8a43-392bbbd0e8b8/downloads/McMullen%20GCD%20approved%20rules%209_26_2012.pdf) | read the remaining topics | [district site](https://www.mcmullengcd.org/) |
 | Medina County Groundwater Conservation District | 4 | VERIFIED | production limit, permit threshold, export, adopted / amended | [Medina County GCD Rules, including amendments adopted throug](https://www.medinagcd.org/) | read the remaining topics | [district site](https://medinagwcd.org/) |
 | Mid-East Texas Groundwater Conservation District | 9 | VERIFIED | production limit, permit threshold, export, adopted / amended | [Mid-East Texas GCD Rules, effective October 24, 2023](https://metgcd.org/) | read the remaining topics | [district site](http://www.metgcd.org) |
 | Middle Trinity Groundwater Conservation District | 15 | VERIFIED | production limit, permit threshold, export, adopted / amended | [Middle Trinity GCD Rules, amended 13 November 2025](https://www.middletrinitygcd.org/rules) | read the remaining topics | [district site](https://www.middletrinitygcd.org/) |
@@ -59,6 +60,7 @@ Topic coverage across all 101 authorities — a blank is a rule nobody here has 
 | Texana Groundwater Conservation District | 5 | VERIFIED | production limit, permit threshold, export, adopted / amended | [Texana Groundwater Conservation District Rules of the Distri](https://www.texanagcd.org/files/a291276f5/TGCD+-+Rules+of+the+District+-+Adopted+20241017.pdf) | read the remaining topics | [district site](http://www.texanagcd.org/) |
 | Trinity Glen Rose Groundwater Conservation District | 4 | VERIFIED | production limit, permit threshold, export, adopted / amended | [Trinity Glen Rose GCD District Rules, as adopted October 16,](https://trinityglenrose.com/) | read the remaining topics | [district site](https://www.trinityglenrose.com/) |
 | Victoria County Groundwater Conservation District | 6 | VERIFIED | production limit, permit threshold, export, adopted / amended | [Victoria County Groundwater Conservation District Rules of t](https://www.vcgcd.org/files/877fb8ed0/VCGCD+-+Rules+of+the+District+-+Adopted+20241018.pdf) | read the remaining topics | [district site](https://www.vcgcd.org/) |
+| Wintergarden Groundwater Conservation District | 6 | VERIFIED | production limit, permit threshold, export, adopted / amended | [Wintergarden GCD Official District Rules and Regulations, ad](https://wgcd.net/wp-content/uploads/2026/05/Rules-5-13-2026.pdf) | read the remaining topics | [district site](https://wgcd.net/) |
 | Upper Trinity Groundwater Conservation District | 12 | PARTIAL | production limit, spacing / tract size, permit threshold, export, adopted / amended | [Upper Trinity GCD District Rules, as adopted 22 February 202](https://uppertrinitygcd.com/rules/) | extract the figure from the rules table | [district site](https://uppertrinitygcd.com/) |
 | Bluebonnet Groundwater Conservation District | 11 | NO_CAP | permit threshold, export, adopted / amended | [Rules of the Bluebonnet GCD, approved 13 April 2023](https://www.bluebonnetgroundwater.org/regulations/) | read the remaining topics | [district site](http://www.bluebonnetgroundwater.org) |
 | Brazoria County Groundwater Conservation District | 4 | NO_CAP | permit threshold, export, adopted / amended | [Brazoria County GCD Rules, last amended December 14, 2023](https://bcgcd.org/) | read the remaining topics | [district site](https://www.bcgroundwater.org/) |
@@ -106,7 +108,6 @@ Topic coverage across all 101 authorities — a blank is a rule nobody here has 
 | Live Oak Underground Water Conservation District | 5 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](http://louwcd.org/) |
 | Lone Wolf Groundwater Conservation District | 6 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](http://www.lonewolfgwcd.org/) |
 | Lower Trinity Groundwater Conservation District | 8 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](https://www.waterwells.info/) |
-| McMullen Groundwater Conservation District | 3 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](https://www.mcmullengcd.org/) |
 | Menard County Underground Water District | 2 | NOT_RESEARCHED | — | — | locate and read the district's rules | [TCEQ contact list](https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=9) |
 | Mesa Underground Water Conservation District | 3 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](https://www.mesauwcd.org/) |
 | Mesquite Groundwater Conservation District | 7 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](http://mesquitegcd.org/) |
@@ -136,7 +137,6 @@ Topic coverage across all 101 authorities — a blank is a rule nobody here has 
 | Terrell County Groundwater Conservation District | 4 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](http://www.co.terrell.tx.us/) |
 | Uvalde County Underground Water Conservation District | 3 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](http://www.uvaldecountyuwcd.org/) |
 | Wes-Tex Groundwater Conservation District | 2 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](http://www.westexgcd.org/) |
-| Wintergarden Groundwater Conservation District | 6 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](https://wgcd.net/) |
 
 ## Authorities with no website on TWDB's page
 

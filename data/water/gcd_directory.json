@@ -4400,8 +4400,8 @@
     "square_miles":1158.7,
     "tceq_registry":"http://www15.tceq.texas.gov/crpub/index.cfm?fuseaction=iwr.viewAddnDetail&addn_id=576719482002007&rn=RN101240299"
    },
-   "rules_key":"",
-   "rules_status":"NOT_RESEARCHED",
+   "rules_key":"McMullen Groundwater Conservation District",
+   "rules_status":"VERIFIED",
    "twdb_page":"https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo2.asp",
    "twdb_page_group":"H-N",
    "website":"https://www.mcmullengcd.org/"
@@ -8369,8 +8369,8 @@
     "square_miles":4114.0,
     "tceq_registry":"http://www15.tceq.texas.gov/crpub/index.cfm?fuseaction=iwr.viewAddnDetail&addn_id=900438222003122&rn=RN103129029"
    },
-   "rules_key":"",
-   "rules_status":"NOT_RESEARCHED",
+   "rules_key":"Wintergarden Groundwater Conservation District",
+   "rules_status":"VERIFIED",
    "twdb_page":"https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo3.asp",
    "twdb_page_group":"O-Z and Subsidence Districts",
    "website":"https://wgcd.net/"
@@ -8610,7 +8610,7 @@
   "other_authorities":3,
   "overlay_features":101,
   "overlay_unmatched":[],
-  "rules_held":38,
+  "rules_held":40,
   "rules_matching_no_authority":[],
   "rules_restamped":"2026-09-16",
   "source":"Texas Water Development Board \u2014 Groundwater Conservation District Information",

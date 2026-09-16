@@ -90,6 +90,21 @@
 #                                  unchanged at adoption; noted so a later
 #                                  reader does not discard an adopted rulebook
 #                                  on the strength of it
+#   production_limit_by_use_afy_per_acre
+#                                  where a district sets the ceiling per USE
+#                                  rather than per aquifer — Wintergarden caps
+#                                  agricultural, reservoir, industrial and
+#                                  commercial use at the same figure but permits
+#                                  a public water system on demonstrated need
+#                                  instead, so a null there means "not set by
+#                                  acreage", not "nothing allowed"
+#   per_aquifer_layer              where the per-acre figure is counted SEPARATELY
+#                                  for each aquifer layer under the tract, so a
+#                                  tract drawing from two layers may be permitted
+#                                  it twice (McMullen Rule 11(b)). The scalar is
+#                                  one layer's worth: read as the whole tract's
+#                                  ceiling it understates the district, read as
+#                                  unlimited it overstates it
 #   permit_threshold_afy_per_acre  a per-acre figure that only decides when an
 #                                  application needs more evidence. It is NOT a
 #                                  cap: Sterling County's rules say in terms
@@ -572,4 +587,37 @@ districts:
     source_title: "Reeves County GCD Rules, amended August 20, 2026, effective September 1, 2026"
     source_url: "https://reevescountygcd.org/wp-content/uploads/2026/08/Reeves-County-GCD-Rules-August-2026-1.pdf"
     as_of: "2026-09-01"
+    status: VERIFIED
+  "Wintergarden Groundwater Conservation District":
+    production_limit_afy_per_acre: 2.50
+    basis: "Rule 7.2(f): 'The total production from all wells subject to the production limits set forth in subsections (b) - (e) of this Rule 7.2 shall not exceed a cumulative annual production rate of 2½ acre feet per year per contiguous acre.'"
+    applies_to: "cumulatively, all wells on the contiguous tract that are subject to Rule 7.2(b)-(e) — agricultural, reservoir or tank, industrial, commercial and any other permitted use"
+    production_limit_by_use_afy_per_acre:
+      agricultural: 2.50
+      surface_reservoir_or_tank: 2.50
+      industrial_commercial_or_other: 2.50
+      public_water_system: null
+    by_use_means: "Rule 7.2 sets a limit per USE, not per aquifer. Agricultural use (b) and a well supplying a reservoir or stock tank (c) are capped at 2½ acre-feet per contiguous acre per year outright; industrial, commercial and any other use (e) is capped at the same figure but granted only in 'the amount of water that is economically necessary, when reasonable intelligence and reasonable diligence are used to apply the groundwater to a lawful purpose', so the figure is a ceiling on a case the applicant has to make. Rule 7.2(h) puts a well that changes use under the new use's limit"
+    public_water_system_is_not_per_acre: "Rule 7.2(d) permits a public water system on demonstrated need rather than acreage, and allocates 350 gallons per day per connection for which need is shown unless the applicant demonstrates otherwise. Acreage does not set that permit, so the per-acre figure above does not describe a municipal supply"
+    not_an_entitlement: "the industrial and other-use limit in 7.2(e) is 'not to exceed the amount of water that is economically necessary ... up to a maximum of 2½ acre feet per year per contiguous acre' — the maximum is reached only if the need is shown"
+    exempt_from_the_limit: "Rule 7.2(g): a well exempt from permitting under Sections 8 and 9 is exempt from these production limits"
+    exempt_gpd: 25000
+    export: "not read in this pass"
+    source_title: "Wintergarden GCD Official District Rules and Regulations, adopted May 13, 2026"
+    source_url: "https://wgcd.net/wp-content/uploads/2026/05/Rules-5-13-2026.pdf"
+    as_of: "2026-05-13"
+    status: VERIFIED
+  "McMullen Groundwater Conservation District":
+    production_limit_afy_per_acre: 0.50
+    basis: "Rule 11(b): 'In no event may a well or well system be operated such that the total annual production exceeds one/half (1/2) acre foot of water per acre owned or operated per aquifer layer.'"
+    applies_to: "a well or well system, against the acreage owned or operated — and counted separately for each aquifer layer"
+    per_aquifer_layer: "the half acre-foot is per AQUIFER LAYER, not per tract. Rule 11(b) continues that a well 'may also be applied for to be operated such that the total annual production exceeds one/half (1/2) acre foot of water per acre owned or operated in a different aquifer layer underneath the land', so a tract drawing from two layers may be permitted the figure twice. Reading 0.5 as the whole tract's ceiling understates what this district may allow; reading it as unlimited overstates it. A well may not screen more than one aquifer (16 TAC 76.1000), so each layer needs its own well"
+    rate_limit_gpm_per_acre: 10.0
+    rate_is_a_drilling_and_equipping_limit: "Rule 11(a) limits what a well may be DRILLED AND EQUIPPED for — 'a cumulative total of ten (10) gallons per minute per contiguous acre owned or operated' — while 11(b) limits what may be produced in a year. Ten gallons a minute per acre run continuously would be 16.13 acre-feet per acre, some thirty-two times the annual limit, so the volume binds and the rate governs the pump, not the year"
+    not_an_entitlement: "Rule 11(c): 'All production permits are issued subject to future changes in the Desired Future Conditions of GMA 16 and the Modeled Available Groundwater determined by the Texas Water Development Board'"
+    exempt_gpd: 25000
+    export: "not read in this pass"
+    source_title: "McMullen GCD approved rules, effective September 26, 2012"
+    source_url: "https://img1.wsimg.com/blobby/go/482775b2-b714-4a6b-8a43-392bbbd0e8b8/downloads/McMullen%20GCD%20approved%20rules%209_26_2012.pdf"
+    as_of: "2012-09-26"
     status: VERIFIED

@@ -69,7 +69,10 @@ def block() -> str:
     return "\n".join([
         START,
         f"Intake ledger, {date.today().isoformat()} — counties of {len(all_c)} on disk "
-        f"(`python3 platform/bulk/plan_coverage.py` rewrites this block; `intake_chain.py --status` prints it live):",
+        f"(`python3 platform/bulk/plan_coverage.py` rewrites this block; `intake_chain.py --status` prints it live).",
+        "The ledger was reset on 2026-09-15 for the parcel-repair chain, so a county still to run keeps the stamps the",
+        "last statewide run gave the parcels it had then and none on the parcels the repair added: \"to run\" is the",
+        "repair re-run, not a county never measured; a failed pass names its reason and is retried by rerunning the chain.",
         "",
         "| pass | stamps | ok | failed | to run | |",
         "|---|---|---:|---:|---:|---|",

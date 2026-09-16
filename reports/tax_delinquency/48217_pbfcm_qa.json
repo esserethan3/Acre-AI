@@ -1,0 +1,71 @@
+{
+ "ambiguous": 0,
+ "attached": 0,
+ "by_match_confidence": {
+  "UNMATCHED": 29
+ },
+ "by_sale_type": {
+  "SALE": 29
+ },
+ "by_status": {
+  "Scheduled for Auction": 29
+ },
+ "checked_at": "2026-09-16",
+ "county": "Hill",
+ "county_fips": "48217",
+ "deferred_records": 0,
+ "delinquent_records": 29,
+ "duplicate_count": 0,
+ "excluded": {},
+ "excluded_not_real_by_master": 0,
+ "findings": [
+  {
+   "message": "the source file is byte-identical to the last run \u2014 the county has not republished",
+   "severity": "WARN"
+  },
+  {
+   "message": "this county has no parcel index yet (platform/bulk/build_index.py --county Hill), so none of the 29 live listings could attach; the identifier is not measured here; nothing is published",
+   "severity": "FAIL"
+  }
+ ],
+ "geo": {
+  "agreement": null,
+  "agrees": 0,
+  "conflicts": 0,
+  "means": "proximity corroboration: `agrees` counts matched listings whose geocoded point lies within 2,000 m of the matched parcel's centroid; it corroborates a match made on the identifier and never makes one, and it does not place the point on the parcel",
+  "tolerance_m": 2000.0,
+  "unverifiable": 0
+ },
+ "identifier_basis": "rule",
+ "identifier_basis_text": "a measured rule in the registry (sale_list.pbfcm_account_form, prop_id_crosswalk): on PBFCM's 2026-10-06 Whitney ISD (Hill County) sheet, 29 of 29 six-digit tokens are prop_ids in the Hill crosswalk built from the district's own roll export (cad_local/crosswalks/Hill.json, EXACT, 38,203 parcels, 97.9% of the file), and all 29 apns are in ACRE's Hill parcel file (39,027 apns); a crosswalk of 257,442 keys answers the rest",
+ "invalid_record_count": 0,
+ "kind": "sale_list",
+ "listings": 29,
+ "live_listings": 29,
+ "match_rate": 0.0,
+ "max_tax_year": null,
+ "means": "a tax-sale list names properties in the foreclosure process; a parcel absent from it is not thereby current, and this county's count is kept apart from the seven",
+ "min_tax_year": null,
+ "parcels_named": 0,
+ "parsed_record_count": 29,
+ "parser": "tx_pbfcm_sale_sheets_v1",
+ "partial_signal": true,
+ "provider": "Perdue, Brandon, Fielder, Collins & Mott, L.L.P.",
+ "provider_key": "pbfcm",
+ "publishable": false,
+ "reconciliation": null,
+ "reject_reasons": [],
+ "sha256": "20c72804b25f54384d7c0c4a3faaa7e4f7d20ceec80d206a8fa3ca54b2dd3675",
+ "snapshot": {
+  "manifest": "cad_local/raw/tax_delinquency/pbfcm/2026-09-16/manifest.20260916T004630.json",
+  "replayed_at": "2026-09-16T01:56:59+00:00",
+  "retrieved_at": "2026-09-16T00:46:30+00:00"
+ },
+ "source_date": "2026-09-16",
+ "source_record_count": 29,
+ "source_url": "https://www.pbfcm.com/docs/taxdocs/sales/10-2026whitneyisdtaxsale.pdf",
+ "sum_base_tax": "0",
+ "sum_total_due": "0",
+ "unknown_status_records": 0,
+ "unmatched": 29
+}

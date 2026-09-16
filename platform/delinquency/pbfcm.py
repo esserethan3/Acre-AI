@@ -267,7 +267,12 @@ def fetch_statewide(*, from_manifest: str | None = None, fetch=None, text_of=Non
         for key, d in (man.get("docs") or {}).items():
             docs[key] = dict(d)
             county = key.split("|")[0]
-            if d.get("accepted") and d.get("path") and os.path.exists(d["path"]):
+            # Every retained sheet is parsed again under the county's rule as
+            # it stands now, not as it stood when the sheet was fetched: a
+            # county that gained a measured rule after a read is served by
+            # the retained file, and a sheet rejected then for having no rule
+            # is not rejected again for it.
+            if d.get("path") and os.path.exists(d["path"]):
                 text = (text_of or pdf_text)(d["path"])
                 listings, problems, header = parse_document(text, sheet_rule(registry.get(county) or {}))
                 docs[key].update({"listings": listings, "accepted": not problems, "problems": problems})

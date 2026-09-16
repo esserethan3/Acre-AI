@@ -2235,6 +2235,36 @@ _rulej = {"form": "geo_id_dashed_for_dotted", "regex": r"\b(\d{3})-(\d{4})-(\d{5
 check([x["accounts"] for x in PB.parse_document("FIXTURE COUNTY TAX SALE OCTOBER 6TH, 2026\nCause No.\n 1  T202100351  LOT 1  126-2800-11140  $1,000.00\n", _rulej)[0]] == [["126.2800.11140"]],
       "a rule's join_with puts the district's own separator between the groups")
 
+# A replay parses a retained sheet under the county's CURRENT rule: a sheet
+# fetched before its county had a rule (not accepted then) is read now.
+with _tempfile.TemporaryDirectory() as _rd:
+    _rp = os.path.join(_rd, "10-2026fixturetaxsale.pdf")
+    with open(_rp, "w", encoding="utf-8") as _fh:
+        _fh.write(_pbsheet)
+    _rman = os.path.join(_rd, "manifest.json")
+    with open(_rman, "w", encoding="utf-8") as _fh:
+        json.dump({"complete": True, "retrieved_at": "2026-09-16T00:46:30+00:00", "source_date": "2026-09-16", "sha256": "x", "pages": {},
+                   "docs": {"Fixture|fixture": {"accepted": False, "path": _rp, "county": "Fixture", "name": "fixture", "file_month": "2026-10",
+                                                "problems": ["no measured account rule for this county's sheet in the registry (sale_list.pbfcm_account_form)"]}}}, _fh)
+    _rs = PB.fetch_statewide(from_manifest=_rman, text_of=lambda p: open(p, encoding="utf-8").read(),
+                             registry={"Fixture": {"county_fips": "48999", "sale_list": {"pbfcm_account_form": _rule13}}})
+    _rdoc = _rs["docs"]["Fixture|fixture"]
+    check(_rdoc["accepted"] is True and _rdoc["problems"] == [] and [x["accounts"] for x in _rdoc["listings"]] == [["0551790000014"], ["0551790000015"]],
+          f"a replay reads a retained sheet under the rule the county has now, not the one it had when fetched: {_rdoc.get('problems')}")
+
+# A county with a rule but no parcel index fails the gate for THAT reason,
+# not for an identifier that "does not line up": nothing could attach.
+with _tempfile.TemporaryDirectory() as _nd:
+    _nrows = PB.rows_for("Fixture", {"Fixture|fixturepct1": {"accepted": True, "name": "fixturepct1", "sale_date": "2026-10-06", "url": "u", "sha256": "s", "path": "p",
+                                                             "min_bids": 4, "listings": [{"n": 1, "accounts": ["0551790000014"]}, {"n": 2, "accounts": ["0551790000015"]}]}})
+    _nres = SLS.run_county("Fixture", {"county_fips": "48999", "sale_list": {"pbfcm_account_form": _rule13}}, _nrows,
+                          {"source_date": "2026-09-16", "retrieved_at": "2026-09-16T00:00:00+00:00", "manifest": None},
+                          index_dir=os.path.join(_nd, "index"), cad_dir=_nd, reports_dir=os.path.join(_nd, "reports"), ledger=False, provider=PB.PBFCM)
+    _nqa = json.load(open(os.path.join(_nd, "reports", "48999_pbfcm_qa.json"), encoding="utf-8")) if os.path.exists(os.path.join(_nd, "reports", "48999_pbfcm_qa.json")) else (_nres.get("qa") or _nres)
+    _nmsg = " ".join(f.get("message", "") for f in (_nqa.get("findings") or []))
+    check("no parcel index yet" in _nmsg and "does not line up" not in _nmsg and not _nqa.get("publishable"),
+          f"a county without an index fails the gate for the missing index, not for its identifier: {_nmsg[:160]}")
+
 # Every PBFCM rule the real registry carries is well formed: the regex
 # compiles, the measurement that established it is dated and reasoned, dash
 # positions are integers and a join separator is a string. A rule that fails

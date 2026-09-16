@@ -901,19 +901,21 @@ if _ARROW:
         return {n: t.column(n).to_pylist() for n in names}
 
     def _built(county, records):
-        """Build a one-county index from records and read the acreage back."""
-        d = _tf3.mkdtemp()
-        src = os.path.join(d, county + ".json")
-        with open(src, "w", encoding="utf-8") as fh:
-            json.dump(records, fh)
-        meta = _bi.build_county(src, _FIELDS, out_dir=d)
-        t = _pq.read_table(os.path.join(d, county + ".parquet"))
-        apns = [str(x) for x in t.column("apn").to_pylist()]
-        rows = {a: {} for a in apns}
-        for f in _FIELDS:
-            for a, v in zip(apns, t.column(f).to_pylist()):
-                rows[a][f] = v
-        return meta, {a: r["parcel.gross_acres"] for a, r in rows.items()}, rows
+        """Build a one-county index from records and read the acreage back.
+        The directory goes with the function: this suite ends in os._exit, so
+        nothing at exit would remove it, and six were left in /tmp per run."""
+        with _tf3.TemporaryDirectory() as d:
+            src = os.path.join(d, county + ".json")
+            with open(src, "w", encoding="utf-8") as fh:
+                json.dump(records, fh)
+            meta = _bi.build_county(src, _FIELDS, out_dir=d)
+            t = _pq.read_table(os.path.join(d, county + ".parquet"))
+            apns = [str(x) for x in t.column("apn").to_pylist()]
+            rows = {a: {} for a in apns}
+            for f in _FIELDS:
+                for a, v in zip(apns, t.column(f).to_pylist()):
+                    rows[a][f] = v
+            return meta, {a: r["parcel.gross_acres"] for a, r in rows.items()}, rows
 
     # The windowed fields are given real values on every parcel, so "cleared"
     # and "never stamped" cannot be confused with one another.

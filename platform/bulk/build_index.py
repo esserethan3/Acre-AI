@@ -69,7 +69,7 @@ CHUNK = 100_000
 # TEXT, where "10" sorts below "9" and a screen returns the wrong tracts
 # without erroring. This matches any radius.
 RADIUS = r"\d+(?:mi|km|m|ft)"
-NUMERIC_SUFFIX = re.compile(r"_(" + RADIUS + r"|m|pct|fraction|mw|kv|acres|ft|min|n|score|per_1k|years|since|retire|count|units|value|id_n|ac|deg|sqmi|vpd|mag|yr|m2|sqft|cm|af|mgl|ugl|pcil|gpm|ft_yr)$")
+NUMERIC_SUFFIX = re.compile(r"_(" + RADIUS + r"|m|pct|fraction|mw|kv|acres|ft|min|n|score|per_1k|years|since|retire|count|units|value|id_n|ac|deg|sqmi|vpd|mag|yr|m2|sqft|cm|af|mgl|ugl|pcil|gpm|ft_yr|hours)$")   # _hours: the groundwater evidence pass's test duration (gw_yield_hours)
 
 # Identifiers and coded text that look numeric and must never be typed as one.
 # A census GEOID or a CCN number parses as a float and renders as digits, but

@@ -32,7 +32,7 @@ OUT_JSON = os.path.join(W, "county_coverage.json")
 OUT_MD = os.path.join(ROOT, "platform", "docs", "water-county-coverage.md")
 COUNTIES = os.path.join(ROOT, "data", "boundaries", "tx_counties.geojson")
 GWDB_WELLS = os.path.join(ROOT, "data", "gwdb", "wells.parquet")
-STATEWIDE = ("State water plan 2022 and 2027 (county tables)", "Water use survey estimates by county and category (2000 onward)", "Drought Monitor (county shares, weekly)", "NOAA Atlas 14 design storms (grid)",
+STATEWIDE = ("State water plan 2022 and 2027 (county tables)", "Water use survey estimates by county and category (2000 onward)", "Groundwater pumpage estimates by county, aquifer and category (1980 onward)", "Drought Monitor (county shares, weekly)", "NOAA Atlas 14 design storms (grid)",
              "CCN release screening (county rules)", "Rainfall normals, evaporation quads, planning areas (overlays)")
 DATASETS = (   # key, label, store file, how the county is found
     ("gwdb_wells", "GWDB observation wells", "gwdb/wells.parquet", "county field"),

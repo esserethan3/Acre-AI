@@ -9392,6 +9392,57 @@ if os.path.exists(_gwc.PATH):
           "the committed store carries intervals and no owner or driller fields")
     check(all(all(x[0] <= x[1] for x in w.get("open", [])) for w in list(_gwc._load()["wells"].values())[:5000]), "open intervals are top-before-bottom")
 
+# ---------------------------------------------------------------- groundwater pumpage: TWDB's where-pumped estimates by county, aquifer and category
+print("build_gw_pumpage / gwpumpage: CSV parse, county build, the county line with the mapped aquifer's split and history")
+import build_gw_pumpage as _bgp                                      # noqa: E402
+import gwpumpage as _gp                                               # noqa: E402
+_GPC = ("﻿ReportExecutionTime,ReportingYear,County,Aquifer,Municipal,Manufacturing,Mining,SteamElectricPower,Irrigation,Livestock\r\n"
+        "9/16/2026 7:01:24 AM,2024,BASTROP,CARRIZO-WILCOX AQUIFER,\"7,454\",\"1,283\",0,0,55,43\r\n"
+        "9/16/2026 7:01:24 AM,2024,BASTROP,OTHER AQUIFER,0,0,0,0,0,0\r\n"
+        "9/16/2026 7:01:24 AM,2024,BASTROP,SPARTA AQUIFER,52,0,0,0,0,0\r\n"
+        "9/16/2026 7:01:24 AM,2024,MCMULLEN,GULF COAST AQUIFER,10,0,\"1,200\",0,0,5\r\n"
+        "9/16/2026 7:01:24 AM,2024,DE WITT,GULF COAST AQUIFER,10,0,0,0,0,5\r\n").encode("utf-8")
+_gpr = _bgp.parse_csv(_GPC)
+check(len(_gpr) == 5 and _gpr[0]["County"] == "BASTROP" and _bgp._num(_gpr[0]["Municipal"]) == 7454 and _bgp._num("-") == 0, "the export's BOM, quoted thousands and dashes parse")
+_GPTMP = tempfile.mkdtemp()
+_gp_raw0, _gp_man0 = _bgp.RAW, _bgp.MANIFEST
+_bgp.RAW = _GPTMP; _bgp.MANIFEST = os.path.join(_GPTMP, "manifest.json")
+_GPC2 = _GPC.replace(b"2024", b"2000").replace(b"\"7,454\"", b"\"9,000\"").replace(b"55,43", b"2000,43")
+for _y, _b in (("2024", _GPC), ("2000", _GPC2)):
+    with open(os.path.join(_GPTMP, f"{_y}.csv"), "wb") as fh:
+        fh.write(_b)
+_bgp._save_manifest({"report": "r", "page": "p", "years": {"2024": {"sha256": _bgp._sha(_GPC), "fetched": "2026-09-16T12:00Z", "report_executed": "9/16/2026 7:01:24 AM"},
+                                                            "2000": {"sha256": _bgp._sha(_GPC2), "fetched": "2026-09-16T12:01Z", "report_executed": "9/16/2026 7:01:24 AM"}}})
+_gpout = os.path.join(_GPTMP, "gw_pumpage.json")
+_gpm = _bgp.build(_gpout)
+with open(_gpout, encoding="utf-8") as fh:
+    _gpd = json.load(fh)
+check(_gpm["counties"] == 3 and _gpm["years"] == [2000, 2024] and _gpd["counties"]["Bastrop"]["CARRIZO-WILCOX"]["2024"] == [7454, 1283, 0, 0, 55, 43]
+      and "OTHER" not in _gpd["counties"]["Bastrop"] and "McMullen" in _gpd["counties"] and "DeWitt" in _gpd["counties"] and _gpm["units"] == "acre-feet per year",
+      f"the store keys county → aquifer → year → six categories, drops all-zero rows, and spells McMullen and DeWitt as the boundary file does ({_gpm['counties']}, {list(_gpd['counties'])})")
+_bgp.RAW, _bgp.MANIFEST = _gp_raw0, _gp_man0
+_gp_path0 = _gp.PATH; _gp.PATH = _gpout; _gp.reload()
+check(_gp.aquifer_keys("Carrizo / Trinity") == {"carrizowilcox", "trinity"} and _gp.aquifer_keys("Edwards") == {"edwardsbfz"} and _gp.aquifer_keys("Pecos Valley") == {"pecos"}
+      and _gp.aquifer_keys("Edwards-Trinity") == {"edwardstrinityplateau"} and _gp.aquifer_keys("NONE") == set() and _gp.title("EDWARDS-BFZ") == "Edwards-BFZ" and _gp.title("GULF COAST") == "Gulf Coast",
+      "the parcel's aquifer spellings meet the report's")
+_gpl = _slg.LINES["groundwater_pumpage"]({"parcel.county": "Bastrop", "parcel.major_aquifer": "Carrizo / Trinity"})
+check(_gpl == ("groundwater pumpage, Bastrop County: TWDB estimates 2024 pumping at 8,887 acre-ft from 2 aquifers — Carrizo-Wilcox 8,835 acre-ft (municipal 7,454 acre-ft (84%), manufacturing 1,283 acre-ft (15%), the rest 98 acre-ft) [mapped here]; Sparta 52 acre-ft"
+              " · the Carrizo-Wilcox row peaked at 12,326 acre-ft in 2000; 2000: 12,326 acre-ft (TWDB water use survey groundwater pumpage estimates 2000–2024, report run 9/16/2026, read " + _gpm["built"] + ")"
+              " — TWDB's estimate of where groundwater was pumped in the county that year, refreshed periodically; not where it was used, not a permit, not what remains in the aquifer, and not this parcel's entitlement"),
+      f"the county line names the year's total, the aquifers with the mapped one's split, that aquifer's peak and first year, the report run and what it is not: {_gpl}")
+_gpl2 = _slg.LINES["groundwater_pumpage"]({"parcel.county": "McMullen County"})
+check(_gpl2.startswith("groundwater pumpage, McMullen County: TWDB estimates 2024 pumping at 1,215 acre-ft from 1 aquifer — Gulf Coast 1,215 acre-ft (mining 1,200 acre-ft (99%), the rest 15 acre-ft) (TWDB")
+      and "[mapped here]" not in _gpl2,
+      f"a county spelled with 'County' is found once and a lone aquifer gets its split without the mapped tag: {_gpl2}")
+check(_slg.LINES["groundwater_pumpage"]({"parcel.county": "Nowhere"}) is None and _slg.LINES["groundwater_pumpage"]({}) is None, "no county, no line")
+_gp.PATH = _gp_path0; _gp.reload()
+if os.path.exists(_gp.PATH):
+    _gpmm = _gp.meta()
+    check(_gpmm.get("version") == "gw-pumpage-1" and _gpmm.get("counties") == 254 and _gpmm.get("years", [None])[0] == 1980 and _gpmm.get("years", [None])[-1] >= 2024
+          and "not this parcel's entitlement" in (_slg.LINES["groundwater_pumpage"]({"parcel.county": "Bastrop", "parcel.major_aquifer": "Carrizo"}) or "")
+          and all(all(len(v) == 6 and all(isinstance(x, int) and x >= 0 for x in v) for v in a.values()) for c in list(_gp._load()[0]["counties"].values())[:40] for a in c.values()),
+          f"the committed store covers the 254 counties from 1980 with six non-negative integer categories per row ({_gpmm.get('counties')}, {_gpmm.get('years', [None])[:1]}, {_gpmm.get('years', [None])[-1:]})")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

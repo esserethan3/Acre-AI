@@ -27,7 +27,7 @@ Generated 2026-09-16 by `platform/bulk/build_water_county_coverage.py` from the 
 | adopted DFC records naming the county | `dfc_2021.json` | county keys | 125 of 254 | 241 |
 | TERS county rows | `ters.json` | county key | 251 of 254 | 731 |
 
-Statewide by construction: State water plan 2022 and 2027 (county tables); Water use survey estimates by county and category (2000 onward); Drought Monitor (county shares, weekly); NOAA Atlas 14 design storms (grid); CCN release screening (county rules); Rainfall normals, evaporation quads, planning areas (overlays).
+Statewide by construction: State water plan 2022 and 2027 (county tables); Water use survey estimates by county and category (2000 onward); Groundwater pumpage estimates by county, aquifer and category (1980 onward); Drought Monitor (county shares, weekly); NOAA Atlas 14 design storms (grid); CCN release screening (county rules); Rainfall normals, evaporation quads, planning areas (overlays).
 
 Not counted: water rights (no location in the store; joined by basin and watermaster area at render time), impaired segments (basin-scoped geometry), capture-zone and service-area polygons beyond the system count above.
 

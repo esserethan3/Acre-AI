@@ -50,6 +50,7 @@ import pwsarea                                                              # no
 import pwsrestrict                                                          # noqa: E402
 import waterloss                                                            # noqa: E402
 import wateruse                                                           # noqa: E402
+import gwpumpage                                                          # noqa: E402
 import waterplan                                                            # noqa: E402
 import watermaster                                                          # noqa: E402
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "bulk"))
@@ -2095,6 +2096,20 @@ def water_use_line(r: dict) -> str | None:
     return wateruse.line(str(cty))
 
 
+def groundwater_pumpage_line(r: dict) -> str | None:
+    """The county's TWDB groundwater pumpage estimates (gwpumpage.py over
+    data/water/gw_pumpage.json, read at render time from parcel.county and
+    the parcel's aquifer names): the latest year's pumping by aquifer and
+    category, the mapped aquifer's category split and history. Where TWDB
+    estimates groundwater was pumped — not where it was used, not a permit,
+    not what remains, not this parcel's entitlement."""
+    cty = r.get("parcel.county")
+    if not _named(cty):
+        return None
+    aqs = " / ".join(str(r.get(k) or "") for k in ("parcel.major_aquifer", "parcel.minor_aquifer") if r.get(k))
+    return gwpumpage.line(str(cty), aqs)
+
+
 def water_plan_line(r: dict) -> str | None:
     """The county's 2022 State Water Plan projections (waterplan.py, read at
     render time from parcel.county): total demand and identified need in
@@ -2538,6 +2553,7 @@ LINES = {
     "ccn_release": ccn_release_line,
     "water_system": water_system_line,
     "water_use": water_use_line,
+    "groundwater_pumpage": groundwater_pumpage_line,
     "water_plan": water_plan_line,
     "gauge": gauge_line,
     "reservoir": reservoir_line,

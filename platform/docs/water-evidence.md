@@ -1619,10 +1619,42 @@ A per-acre ceiling is not an entitlement, and where a district says so the
 Production Cap per acre per year"; Cow Creek's per-aquifer limits, each of
 which "may be less than that amount".
 
-The Edwards Aquifer Authority was read and deliberately left unencoded. Its
-rules state 1.0 and 2.0 acre-feet/acre/annum figures, but those govern how
-existing unrestricted irrigation groundwater is allocated across
-historically irrigated land inside a permit — not a per-acre quantity a new
-applicant may produce. Encoding them in the same field as a district
-production cap would put two different things under one name, so the EAA
-stays in the backlog until its permit system is read properly.
+A second batch of five followed, and between them they show that a per-acre
+figure in a rules document can be at least four different things. Central
+Texas GCD sets a different ceiling per aquifer — Rule 5.02(c)(2): 1
+acre-foot per Contiguous Controlled Acre in the Ellenburger-San Saba, 1/2
+elsewhere, 1/4 in the Northeast Burnet County Trinity management zone — and
+makes it the LESSER of that figure and the Board's own determination, so
+`production_limit_by_aquifer_afy_per_acre` carries the set while the scalar
+records the case that applies most widely. Colorado County GCD has two
+figures that are not comparable: Rule 3.5.7(b) caps an operating permit in
+Management Zone 2 at one acre-foot per acre, while Rule 3.5.7(a) caps an
+existing-and-historic-use permit in Management Zone 1 at a three-year
+rolling average of 10.5 — ten times larger, and not a quantity a new
+applicant may ask for, so it sits in `grandfathered_ceiling_afy_per_acre`
+with that said. Brewster County GCD caps nothing per acre at all: § 5.102
+holds aggregate production per aquifer to "the amount necessary to achieve
+the DFC", which `aggregate_not_per_acre` records cannot be divided by
+acreage to size a well. And Brazoria County GCD's § 6.11 says in terms that
+"aggregate production within the district is not limited, except to the
+extent necessary to ensure that the groundwater is put to a beneficial,
+non-wasteful use" — with `not_unlimited` carrying the rest of that rule, that
+the Board reserves the right to impose limits later and that all permits are
+issued subject to them, so a null does not read as "as much as you like".
+
+The Edwards Aquifer Authority is now encoded too, as the case it actually is
+rather than the case its numbers resemble. Its rules state 1.0 and 2.0
+acre-feet per acre, but neither is a production cap. § 711.94 says
+"Irrigation use of groundwater from the Aquifer in the volume of two
+acre-feet per irrigated acre is rebuttably presumed to constitute beneficial
+use without waste" — a presumption about beneficial use. The 1.0 figure
+allocates unrestricted irrigation groundwater across historically irrigated
+land, distributing rights that already exist. And the EAA is not a Chapter 36
+district with a per-acre permitting rule at all: it administers a statutorily
+capped aquifer where new production is obtained by acquiring existing
+permitted rights. So `production_limit_afy_per_acre` is null,
+`not_a_district_cap` says why, and nothing is stated about how much a new
+user could obtain, because that permit system has not been read here.
+
+The store now holds 25 of the 101 authorities and the statewide backlog
+stands at 76 — 13 VERIFIED, 8 NO_CAP, 1 PARTIAL, 3 REPORTED.

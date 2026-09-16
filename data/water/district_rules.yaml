@@ -19,6 +19,24 @@
 #   not_an_entitlement             the district's own words saying a permit
 #                                  does not automatically get the cap, or that
 #                                  the figure may be reduced
+#   production_limit_by_aquifer_afy_per_acre
+#                                  where one district sets different per-acre
+#                                  ceilings by aquifer or management zone; the
+#                                  scalar above is the case that applies most
+#                                  widely and the map carries the rest
+#   grandfathered_ceiling_afy_per_acre
+#                                  a ceiling on use already established under an
+#                                  existing-and-historic-use permit. NOT a
+#                                  quantity a new applicant may ask for, and
+#                                  usually much larger than the operating-permit
+#                                  limit — Colorado County's is 10.5 against an
+#                                  operating-permit 1.0
+#   aggregate_not_per_acre         where the district caps production in
+#                                  aggregate against a desired future condition;
+#                                  such a ceiling cannot be divided by acreage
+#   not_unlimited                  where the rules state no limit today but
+#                                  reserve one, so that null does not read as
+#                                  "as much as you like"
 #   permit_threshold_afy_per_acre  a per-acre figure that only decides when an
 #                                  application needs more evidence. It is NOT a
 #                                  cap: Sterling County's rules say in terms
@@ -247,4 +265,66 @@ districts:
     source_title: "Rules of the Sterling County UWCD, adopted March 09, 2026"
     source_url: "https://sterlingcountyuwcd.org/"
     as_of: "2026-03-09"
+    status: NO_CAP
+  "Central Texas Groundwater Conservation District":
+    production_limit_afy_per_acre: 0.50
+    basis: "Rule 5.02(c): no operating permit may authorize production exceeding the LESSER of the Board's determination under Section 3.22 and Chapters 3-4, or (c)(2) 'an annual amount of groundwater equal to: (i) 1 acre-foot per Contiguous Controlled Acre for wells completed in the Ellenburger-San Saba Aquifer, (ii) 1/2 acre-foot per Contiguous Controlled Acre for wells completed in any aquifer other than the Ellenburger-San Saba Aquifer, or (iii) 1/4 acre-foot per Contiguous Controlled Acre for wells completed in the Trinity Aquifer within the Northeast Burnet County Trinity Aquifer Management Zone'"
+    production_limit_by_aquifer_afy_per_acre:
+      "Ellenburger-San Saba": 1.00
+      "any other aquifer": 0.50
+      "Trinity, Northeast Burnet County management zone": 0.25
+    applies_to: "operating permits for new wells, on Contiguous Controlled Acres; the value recorded is the (ii) case, which is the one that applies outside the Ellenburger-San Saba"
+    not_an_entitlement: "Rule 5.02(c) makes the per-acre figure a ceiling on the lesser of two amounts, not the amount granted; Rule 5.02(a): the District 'shall establish production limitations for all permits and may amend such limitations'"
+    exempt_gpd: 25000
+    export: "not read in this pass"
+    source_title: "CTGCD Rules as Revised August 25, 2026"
+    source_url: "https://centraltexasgcd.org/"
+    as_of: "2026-08-25"
+    status: VERIFIED
+  "Colorado County Groundwater Conservation District":
+    production_limit_afy_per_acre: 1.00
+    basis: "Rule 3.5.7(b): 'Maximum Allowable Withdrawal in Management Zone 2 - A well or well system with an approved operating permit in MZ 2 shall not be operated such that the total annual production exceeds one acre-foot per acre owned or operated, or for which a person can show ownership or possession of groundwater rights.'"
+    applies_to: "operating permits in Management Zone 2. Management Zone 1's per-acre figure is a different thing and is recorded separately"
+    grandfathered_ceiling_afy_per_acre: 10.5
+    grandfathered_ceiling_means: "Rule 3.5.7(a) caps an EXISTING AND HISTORIC USE permit in Management Zone 1 at a three-year rolling average of 10.5 acre-feet per contiguous acre. That is a ceiling on grandfathered use already established, not a quantity a new applicant may ask for, and it is not the district's operating-permit limit"
+    not_an_entitlement: "Rule 3.5.7(c): in issuing permits the District manages total production on a long-term basis to achieve the applicable desired future condition, considering the modeled available groundwater and other factors"
+    exempt_gpd: 25000
+    export: "not read in this pass"
+    source_title: "Colorado County GCD Rules & Regulations, originally adopted 15 September 2010, amended 18 June 2025"
+    source_url: "https://ccgcd.net/"
+    as_of: "2025-06-18"
+    status: VERIFIED
+  "Brewster County Groundwater Conservation District":
+    production_limit_afy_per_acre: null
+    basis: "the rules were read and set no per-acre production cap. Production is capped in aggregate per aquifer against the desired future condition: § 5.102(a) the aggregate annual volume from the Capitan Reef, Edwards-Trinity, Igneous and Marathon Aquifers, from exempt wells and from non-exempt wells under production permits, 'shall be no greater than the amount necessary to achieve the DFC for each of the aquifers'; § 5.102(d) the volume for non-exempt wells 'shall not exceed the volume necessary to achieve the DFC for each aquifer less the estimated volume of groundwater from each aquifer allotted for production from exempt wells'"
+    aggregate_not_per_acre: "an aggregate district-wide ceiling tied to the DFC is not a per-acre entitlement and cannot be divided by acreage to size a well; what any one permit may produce is the Board's decision under Subchapter C"
+    applies_to: "non-exempt wells under groundwater production permits"
+    exempt_gpd: 25000
+    export: "a groundwater exportation permit is required (Subchapter D, § 5.302); the fee terms were not read here"
+    source_title: "Brewster County GCD Rules, December 11, 2025"
+    source_url: "https://www.brewstercountygcd.org/"
+    as_of: "2025-12-11"
+    status: NO_CAP
+  "Brazoria County Groundwater Conservation District":
+    production_limit_afy_per_acre: null
+    basis: "the rules were read and set no production cap at all, and say so: § 6.11 'Pending collection of additional hydrogeologic and other scientific data, aggregate production within the district is not limited, except to the extent necessary to ensure that the groundwater is put to a beneficial, non-wasteful use.'"
+    not_unlimited: "the same rule reserves the limit for later and binds existing permits to it: the Board 'reserves the right to amend this section in the future to establish any production limits necessary on new or existing permits. All permits are issued subject to any future production limits adopted by the District', and existing permits may be amended to achieve the desired future condition. No production limit today is not a guarantee of one tomorrow, and it is not a statement that water is available at any particular volume"
+    applies_to: "aggregate production within the district"
+    exempt_gpd: 25000
+    export: "the rules carry export and transport provisions; the permit and fee terms were not read here"
+    source_title: "Brazoria County GCD Rules, last amended December 14, 2023"
+    source_url: "https://bcgcd.org/"
+    as_of: "2023-12-14"
+    status: NO_CAP
+  "Edwards Aquifer Authority":
+    production_limit_afy_per_acre: null
+    basis: "the rules were read and set no per-acre production cap for a new applicant. The two per-acre figures in them are different things: § 711.94 'Irrigation use of groundwater from the Aquifer in the volume of two acre-feet per irrigated acre is rebuttably presumed to constitute beneficial use without waste' — a presumption about beneficial use, not an amount that may be produced; and the allocation of unrestricted irrigation groundwater to historically irrigated land 'in an amount not to exceed 1.0 acre-feet/acre/annum' on a pro rata basis, which distributes rights that already exist"
+    not_a_district_cap: "the EAA is not a groundwater conservation district with a per-acre permitting rule. It administers a statutorily capped aquifer in which production rights are held, transferred and amended; new production is obtained by acquiring existing permitted rights, not by applying for a per-acre allocation. That permit system has not been read in full here, so nothing about how much a new user could obtain is stated"
+    applies_to: "the Edwards Aquifer within the Authority's boundaries"
+    exempt_gpd: null
+    exempt_note: "the statutory 25,000 gallons-a-day domestic and livestock exemption is a Water Code Chapter 36 term; the EAA is not a Chapter 36 district and its exemptions were not read here"
+    export: "not read in this pass"
+    source_title: "Edwards Aquifer Authority Rules, effective September 22, 2023"
+    source_url: "https://www.edwardsaquifer.org/"
+    as_of: "2023-09-22"
     status: NO_CAP

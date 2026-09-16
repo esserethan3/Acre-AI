@@ -1122,6 +1122,74 @@ not a statement that the same source is available to this parcel. Reuse
 in particular is water used again after treatment: counting it as new
 supply would double-count the water it came from. Nothing scores it.
 
+## Land subsidence — the rule, the monument and the area's own pumping
+
+The upper Texas coast sinks where groundwater is withdrawn, and two
+districts regulate withdrawal because of it. Their layers answer three
+different questions, and the store keeps the three apart.
+
+**Source.** The Harris-Galveston Subsidence District's own ArcGIS Online
+feature services, which also carry the Fort Bend district's layers.
+Public, no key, no login. `build_subsidence.py` pulls five
+regulatory-area polygons (HGSD Areas 1, 2 and 3; FBSD Areas A and B),
+184 continuous GNSS monuments with an annual
+subsidence rate for 2021–2025 in centimetres per year referenced to
+GOM25, and HGSD's reported groundwater use per area in million gallons
+per day, 1976 through 2025, into `data/water/subsidence.json`.
+
+**What the build measures rather than assumes.** Four properties of the
+published data decide whether the store can be read at all, so each is
+sampled and recorded in the store's own meta:
+
+* *The rate's sign.* The table carries both a signed total displacement
+  (down is negative) and a rate. On 141 of
+  the 150
+  monuments that have moved measurably the two disagree in sign, against
+  9 that agree — so a positive rate is
+  subsidence, and the store says so as a measured reading.
+* *The letter classes.* The service publishes a letter per monument and
+  documents nothing about it. Measured against the signed rate, the
+  letters are non-overlapping 0.5 cm/yr bands, so a letter restates the
+  rate and the site line uses the number instead.
+* *Ring separability.* Area 1 is published in 46 separate rings. Sampled
+  across each area's box, no point falls inside two rings of one area, so
+  the parts are separate pieces of land and not holes, and even-odd ray
+  casting gives the area's true extent.
+* *Area overlap.* Sampled across the union of the area boxes, no point
+  falls in two regulatory areas, so an assignment is never ambiguous.
+
+**Coverage.** Sampled on a 0.01-degree grid inside each county
+boundary, 4286 of
+4294 Harris points
+and 2129 of
+2133 Fort Bend
+points fall in a published area. Galveston's share is lower
+(976 of
+2104) because
+Area 1 follows land and the county boundary encloses Galveston Bay and
+West Bay — water, not a gap in the rules.
+
+**What a parcel gets.** A `subsidence` site line. Inside an area it
+names the area as a rule about withdrawing groundwater, adds that area's
+latest reported withdrawal as an area total, and then the nearest
+monument's measured movement. Outside every area but within 2 km of one,
+it says the centroid falls in no published area and how far it sits from
+the nearest mapped edge, and refers the boundary question to the
+district rather than guessing an area. Outside the districts entirely it
+falls silent unless a monument lies within 10 miles, in which case it
+reports the monument and says plainly that no district permit rule on
+withdrawal follows from this layer.
+
+**What it is not.** A regulatory area is a rule about pumping, never a
+finding that the ground under a tract is sinking. A rate is one surveyed
+monument's movement over a stated window — not this parcel's settlement,
+not a foundation assessment and not a forecast. Reported use is what
+permittees reported for a whole area by a deadline, which the district
+revises as late reports arrive; it is never a tract's supply or
+entitlement. Only three counties have a subsidence district, and silence
+elsewhere is a statement about the districts, not about the ground.
+Nothing scores it.
+
 ## State water plan (TWDB 2022) — the county's projected demand and need
 
 `build_water_plan.py` reads the 2022 State Water Plan viewer's statewide

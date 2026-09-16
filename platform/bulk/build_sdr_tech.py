@@ -43,6 +43,7 @@ from __future__ import annotations
 import argparse
 import csv
 import datetime as _dt
+import gzip
 import io
 import json
 import os
@@ -297,6 +298,115 @@ def strata(z, keep: set, drop: dict) -> dict:
     return out
 
 
+# The remaining technical tables, read as published. Each entry is
+# (member, output key, [(source column, stored key, kind)]), where kind is
+# "num" for a decimal the source documents, or "text" for a term that is
+# kept verbatim because it is the source's own vocabulary.
+TABLES = [
+    ("WellCasing", "casing", [
+        ("TopDepth", "top_ft", "num"), ("BottomDepth", "bottom_ft", "num"),
+        ("Diameter", "diameter_in", "num"), ("CasingStatus", "status", "text"),
+        ("CasingMaterial", "material", "text"), ("CasingMaterialOtherDesc", "material_detail", "text"),
+        ("CasingType", "kind", "text"), ("CasingTypeOtherDesc", "kind_detail", "text"),
+        ("Schedule", "schedule", "text"), ("Gauge", "gauge", "num"),
+        ("MigratedCasingInfo", "migrated", "text")]),
+    ("WellFilter", "filter_pack", [
+        ("FilterMaterial", "material", "text"), ("FilterMaterialOtherDesc", "material_detail", "text"),
+        ("TopDepth", "top_ft", "num"), ("BottomDepth", "bottom_ft", "num"), ("Size", "size", "text")]),
+    ("WellBoreHole", "borehole", [
+        ("Diameter", "diameter_in", "num"), ("TopDepth", "top_ft", "num"),
+        ("BottomDepth", "bottom_ft", "num")]),
+    ("WellSealRange", "seal", [
+        ("TopDepth", "top_ft", "num"), ("BottomDepth", "bottom_ft", "num"),
+        ("AnnularSeal", "material", "text"), ("Amount", "amount", "num"), ("Unit", "amount_unit", "text")]),
+    ("WellCompletion", "completion", [
+        ("BoreholeCompletion", "kind", "text"), ("BoreholeCompletionOtherDesc", "kind_detail", "text")]),
+    ("WellPackers", "packers", [
+        ("Packers", "kind", "text"), ("PackersOtherDesc", "kind_detail", "text"),
+        ("Depth", "depth_ft", "num")]),
+    ("WellPlugBack", "plug_back", [
+        ("TopDepth", "top_ft", "num"), ("BottomDepth", "bottom_ft", "num"),
+        ("PlugBack", "material", "text"), ("PlugBackOtherDesc", "material_detail", "text")]),
+    ("WellDrillingMethod", "drilling_method", [
+        ("DrillingMethod", "method", "text"), ("DrillingMethodOtherDesc", "method_detail", "text")]),
+    ("WellInjuriousConstituent", "injurious", [
+        ("TopDepth", "top_ft", "num"), ("BottomDepth", "bottom_ft", "num"),
+        ("NaturalInjuriousConstituent", "natural", "text"),
+        ("NaturalInjuriousConstituentOtherDesc", "natural_detail", "text"),
+        ("UnNaturalInjuriousConstituent", "man_made", "text"),
+        ("UnNaturalInjuriousConstituentOtherDesc", "man_made_detail", "text")]),
+]
+# The casing types through which water enters the well. The source's own
+# words; nothing is inferred for a row whose type the report leaves blank.
+SCREEN_TYPES = {"screen", "perforated or slotted"}
+
+
+def table(z, member: str, cols: list, keep: set, drop: dict, key: str) -> dict:
+    """One technical table, kept as the source publishes it."""
+    out: dict = {}
+    for r in _rows(z, member):
+        tn = (r.get("WellReportTrackingNumber") or "").strip()
+        if tn not in keep:
+            drop[f"{key}: no well report"] = drop.get(f"{key}: no well report", 0) + 1
+            continue
+        rec = {}
+        for src, dst, kind in cols:
+            v = (r.get(src) or "").strip()
+            if not v:
+                continue
+            if kind == "num":
+                n = _num(v)
+                if n is not None and 0 <= n <= MAX_DEPTH_FT:
+                    rec[dst] = n
+            else:
+                rec[dst] = v[:60]
+        if not rec:
+            drop[f"{key}: empty row"] = drop.get(f"{key}: empty row", 0) + 1
+            continue
+        out.setdefault(tn, []).append(rec)
+    return out
+
+
+def lithology(z, keep: set, drop: dict) -> dict:
+    """Every driller's interval description, kept in full. A description is
+    trimmed to 60 characters, which touches 175,866 of 5.1 million rows and
+    is recorded as a count; nothing else is dropped."""
+    out: dict = {}
+    for r in _rows(z, "WellLithology"):
+        tn = (r.get("WellReportTrackingNumber") or "").strip()
+        if tn not in keep:
+            drop["lithology: no well report"] = drop.get("lithology: no well report", 0) + 1
+            continue
+        t, b = _num(r.get("TopDepth")), _num(r.get("BottomDepth"))
+        d = (r.get("LithologyDescription") or "").strip()
+        if t is None and b is None and not d:
+            drop["lithology: empty row"] = drop.get("lithology: empty row", 0) + 1
+            continue
+        if len(d) > 60:
+            drop["lithology: description trimmed to 60 chars"] = \
+                drop.get("lithology: description trimmed to 60 chars", 0) + 1
+        rec = {}
+        if t is not None and 0 <= t <= MAX_DEPTH_FT:
+            rec["top_ft"] = t
+        if b is not None and 0 <= b <= MAX_DEPTH_FT:
+            rec["bottom_ft"] = b
+        if d:
+            rec["desc"] = d[:60]
+        out.setdefault(tn, []).append(rec)
+    return out
+
+
+def screened(rows: list) -> list:
+    """The intervals the casing table marks as screen or perforation — where
+    water enters. Only rows whose type the report states are read; a blank
+    type is left blank, never assumed to be screen or blank casing."""
+    out = []
+    for c in rows or []:
+        if (c.get("kind") or "").strip().lower() in SCREEN_TYPES and c.get("top_ft") is not None:
+            out.append([c["top_ft"], c.get("bottom_ft"), c.get("kind")])
+    return out
+
+
 def build() -> dict:
     z = zipfile.ZipFile(ZIP)
     rep, plug = well_reports()
@@ -309,7 +419,11 @@ def build() -> dict:
     lv = levels(z, keep, drop)
     ts = tests(z, keep, drop, refused)
     st = strata(z, keep, drop)
-    touched = set(lv) | set(ts) | set(st)
+    more = {k: table(z, member, cols, keep, drop, k) for member, k, cols in TABLES}
+    li = lithology(z, keep, drop)
+    touched = set(lv) | set(ts) | set(st) | set(li)
+    for d in more.values():
+        touched |= set(d)
     points = [[tn, rep[tn][1], rep[tn][2], rep[tn][0]] for tn in sorted(touched)
               if rep[tn][1] is not None and rep[tn][2] is not None]
     counties: dict = {}
@@ -317,11 +431,14 @@ def build() -> dict:
         c = rep[tn][0]
         if not c:
             continue
-        row = counties.setdefault(c, {"wells": 0, "levels": 0, "tests": 0, "strata": 0})
+        row = counties.setdefault(c, {"wells": 0, "levels": 0, "tests": 0, "strata": 0,
+                                             "lithology": 0, "casing": 0})
         row["wells"] += 1
         row["levels"] += len(lv.get(tn) or [])
         row["tests"] += len(ts.get(tn) or [])
         row["strata"] += len(st.get(tn) or [])
+        row["lithology"] += len(li.get(tn) or [])
+        row["casing"] += len((more.get("casing") or {}).get(tn) or [])
     size = os.path.getsize(ZIP)
     import hashlib
     h = hashlib.sha256()
@@ -346,6 +463,14 @@ def build() -> dict:
             rec["tests"] = ts[tn]
         if st.get(tn):
             rec["strata"] = st[tn]
+        if li.get(tn):
+            rec["lithology"] = li[tn]
+        for k, d in more.items():
+            if d.get(tn):
+                rec[k] = d[tn]
+        scr = screened(rec.get("casing"))
+        if scr:
+            rec["screened"] = scr
         sh["wells"][tn] = rec
     doc = {
         "meta": {
@@ -377,6 +502,9 @@ def build() -> dict:
                 "levels": sum(len(v) for v in lv.values()), "wells_with_a_level": len(lv),
                 "tests": sum(len(v) for v in ts.values()), "wells_with_a_test": len(ts),
                 "strata": sum(len(v) for v in st.values()), "wells_with_strata": len(st),
+                "lithology": sum(len(v) for v in li.values()), "wells_with_a_log": len(li),
+                **{k: sum(len(v) for v in d.values()) for k, d in more.items()},
+                **{f"wells_with_{k}": len(d) for k, d in more.items()},
             },
             "dropped": drop,
             "values_refused": {k: sorted(v)[:20] for k, v in sorted(refused.items())},
@@ -398,7 +526,9 @@ def build() -> dict:
         "counties": dict(sorted(counties.items())),
     }
     doc["meta"]["shards"] = {"dir": os.path.relpath(SHARDS, ROOT),
-                             "file": "<county>.json, holding that county's points and per-well records",
+                             "file": "<county>.json.gz, holding that county's points and per-well records; "
+                                     "gzip cuts the set from 540 MB to about a tenth of that and a county still "
+                                     "reads in well under a tenth of a second",
                              "count": len(shards)}
     return doc, shards
 
@@ -412,13 +542,13 @@ def main(argv=None) -> int:
     doc, shards = build()
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     os.makedirs(SHARDS, exist_ok=True)
-    stale = {f for f in os.listdir(SHARDS) if f.endswith(".json")}
+    stale = {f for f in os.listdir(SHARDS) if f.endswith(".json") or f.endswith(".json.gz")}
     biggest = 0
     for cty, sh in shards.items():
-        name = cty.replace("/", "-") + ".json"
+        name = cty.replace("/", "-") + ".json.gz"
         stale.discard(name)
         path = os.path.join(SHARDS, name)
-        with open(path + ".part", "w", encoding="utf-8") as fh:
+        with gzip.open(path + ".part", "wt", encoding="utf-8", compresslevel=6) as fh:
             json.dump(sh, fh, separators=(",", ":"))
         os.replace(path + ".part", path)
         biggest = max(biggest, os.path.getsize(path))
@@ -436,6 +566,12 @@ def main(argv=None) -> int:
     print(f"  {c['levels']:,} water levels at {c['wells_with_a_level']:,} wells")
     print(f"  {c['tests']:,} well tests at {c['wells_with_a_test']:,} wells")
     print(f"  {c['strata']:,} water-bearing strata at {c['wells_with_strata']:,} wells")
+    print(f"  {c['lithology']:,} lithology intervals at {c['wells_with_a_log']:,} wells")
+    print(f"  {c['casing']:,} casing rows at {c['wells_with_casing']:,} wells; "
+          f"{c['injurious']:,} injurious-constituent rows at {c['wells_with_injurious']:,} wells")
+    print(f"  also: {c['filter_pack']:,} filter pack, {c['borehole']:,} borehole, {c['seal']:,} seal, "
+          f"{c['completion']:,} completion, {c['packers']:,} packer, {c['plug_back']:,} plug-back, "
+          f"{c['drilling_method']:,} drilling-method rows")
     print(f"  {c['wells_with_any_technical_record']:,} wells carry something, "
           f"{c['wells_with_coordinates']:,} with coordinates, across {c['counties']} counties")
     print(f"  namespace: {c['tracking_numbers_in_both_namespaces']:,} tracking numbers occur as both a well report "

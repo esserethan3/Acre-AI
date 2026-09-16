@@ -10036,7 +10036,7 @@ if os.path.exists(_bsd.WELLS):
           "well_reports returns county and coordinates per well report")
 
 _SDR_FIX = {
-    "points": [["111", 30.0, -96.0], ["222", 30.02, -96.0]],
+    "points": [["111", 30.0, -96.0], ["222", 30.02, -96.0], ["333", 30.04, -96.0]],
     "wells": {
         "111": {"levels": [{"ft": 170.0, "artesian_gpm": 15.0, "date": "2006-07-03", "method": "Steel Tape"},
                            {"ft": 160.0, "date": "2001-01-01"}],
@@ -10045,18 +10045,30 @@ _SDR_FIX = {
                            "specific_capacity_gpm_ft": 2.0}],
                 "strata": [{"top_ft": 120.0, "bottom_ft": 180.0, "water": "Fresh"},
                            {"water": "Trinity"}]},
-        "222": {"tests": [{"type": "Jetted", "form": "reported zero", "gpm": 0.0}]},
+        "222": {"tests": [{"type": "Jetted", "form": "reported zero", "gpm": 0.0}],
+                "casing": [{"top_ft": 0.0, "bottom_ft": 100.0, "kind": "Blank", "material": "Plastic (PVC)"},
+                           {"top_ft": 100.0, "bottom_ft": 140.0, "kind": "Screen"}],
+                "screened": [[100.0, 140.0, "Screen"]],
+                "lithology": [{"top_ft": 0.0, "bottom_ft": 30.0, "desc": "Sandy clay"},
+                              {"top_ft": 30.0, "bottom_ft": 140.0, "desc": "Sand and gravel"}],
+                "injurious": [{"top_ft": 40.0, "bottom_ft": 60.0,
+                               "man_made": "Hydrocarbon Contamination (gasoline, diesel, etc.)"}]},
+        "333": {"casing": [{"top_ft": 0.0, "bottom_ft": 80.0, "material": "Steel"}],
+                "lithology": [{"desc": "0-8 light gray sandy clay"}, {"desc": "8-14 sand"},
+                              {"desc": "14-30 clay"}, {"desc": "30-57 sand"}, {"desc": "57-90 shale"},
+                              {"desc": "90-120 rock"}, {"desc": "120-140 sand"}]},
     },
 }
 _SDRTMP = tempfile.mkdtemp()
 _sdr_path0, _sdr_sh0 = _sdr.PATH, _sdr.SHARDS
 _sdr.SHARDS = os.path.join(_SDRTMP, "sdr_tech")
 os.makedirs(_sdr.SHARDS, exist_ok=True)
-with open(os.path.join(_sdr.SHARDS, "Testland.json"), "w", encoding="utf-8") as fh:
+import gzip as _gzsdr                                                  # noqa: E402
+with _gzsdr.open(os.path.join(_sdr.SHARDS, "Testland.json.gz"), "wt", encoding="utf-8") as fh:
     _jw.dump(_SDR_FIX, fh)
 _sdr.PATH = os.path.join(_SDRTMP, "sdr_tech.json")
 with open(_sdr.PATH, "w", encoding="utf-8") as fh:
-    _jw.dump({"meta": {"built": "2026-09-16"}, "counties": {"Testland": {"wells": 2, "levels": 2, "tests": 3, "strata": 2}}}, fh)
+    _jw.dump({"meta": {"built": "2026-09-16"}, "counties": {"Testland": {"wells": 3, "levels": 2, "tests": 3, "strata": 2}}}, fh)
 _sdr.reload()
 
 _sdn = _sdr.nearest(30.0, -96.0, "Testland")
@@ -10087,10 +10099,28 @@ check("0 gpm, which is what the report states" in _sdz and "recorded as Jetted" 
 
 _sdnone = _sdr.clause(35.0, -101.0, "Testland")
 check(_sdnone is not None and "no driller's report with a technical record within" in _sdnone
-      and "2 reported wells in the county carry one" in _sdnone
+      and "3 reported wells in the county carry one" in _sdnone
       and "a statement about the reports on file, not about water here" in _sdnone,
       f"measured absence names the county's count and refuses to become a finding about the water: {_sdnone}")
 check(_sdr.clause(30.0, -96.0, "Nowhere") is None, "a county with no records at all says nothing")
+
+# where water enters, and what the report refuses to say when the type is blank
+check("water enters through 100–140 ft (screen)" in _sdz,
+      f"the casing runs the report marks as screen are named as where water enters: {_sdz[:240]}")
+_sd3 = _sdr.clause(30.04, -96.0, "Testland")
+check("states no casing type on any run, so where water enters is not recorded" in _sd3,
+      f"a casing run with no stated type is not guessed into screen or blank: {_sd3[:200]}")
+
+check("Hydrocarbon Contamination" in _sdz and "man-made" in _sdz and "between 40 and 60 ft" in _sdz
+      and "never a measured concentration and never a finding about this parcel" in _sdz,
+      f"an injurious constituent is reported with its depth and its source, and claimed as neither a measurement "
+      f"nor a parcel finding: {_sdz[-300:]}")
+
+check("the driller logged 0–30 ft Sandy clay; 30–140 ft Sand and gravel" in _sdz
+      and "not the aquifer's extent or what lies under this parcel" in _sdz,
+      "the driller's log is quoted interval by interval and refuses to become the aquifer")
+check("6 more intervals" not in _sd3 and "1 more interval" in _sd3 and "1 more interval to" not in _sd3,
+      f"a log whose depths live inside the description text is counted without inventing a bottom depth: {_sd3[-220:]}")
 
 _sdr.PATH, _sdr.SHARDS = _sdr_path0, _sdr_sh0
 _sdr.reload()
@@ -10101,7 +10131,7 @@ if os.path.exists(_sdr.PATH) and os.path.isdir(_sdr.SHARDS):
     check(_sdcnt["tracking_numbers_in_both_namespaces"] > 0
           and "not a gwdb statewellnumber" in _sdm["key"].lower(),
           "the committed store records the namespace overlap and refuses to equate SDR and GWDB identifiers")
-    _sdfiles = [f for f in os.listdir(_sdr.SHARDS) if f.endswith(".json")]
+    _sdfiles = [f for f in os.listdir(_sdr.SHARDS) if f.endswith(".json.gz")]
     check(_sdm["shards"]["count"] == len(_sdfiles),
           f"every county shard on disk is one the index counts ({_sdm['shards']['count']} vs {len(_sdfiles)} files)")
     check(_sdm["shards"]["largest_bytes"] < 20_000_000,
@@ -10122,6 +10152,19 @@ if os.path.exists(_sdr.PATH) and os.path.isdir(_sdr.SHARDS):
     _sdlv = [r for rec in list(_sdw.values())[:4000] for r in (rec.get("levels") or []) if "ft" in r]
     check(_sdlv and all(-500.0 <= r["ft"] <= 20000.0 for r in _sdlv),
           "every kept water level is inside the range the build screens for")
+    _sdrecs = list(_sdw.values())[:4000]
+    _sdscr = [t for rec in _sdrecs for t in (rec.get("screened") or [])]
+    check(_sdscr and all(len(t) == 3 and t[0] is not None and (t[2] or "").lower() in ("screen", "perforated or slotted")
+                         for t in _sdscr),
+          f"every stored screened run came from a casing row the report typed as screen or perforation ({len(_sdscr):,})")
+    _sdlog = [r for rec in _sdrecs for r in (rec.get("lithology") or [])]
+    check(_sdlog and all(len(r.get("desc", "")) <= 60 for r in _sdlog),
+          "no lithology description exceeds the 60 characters the build records as its trim")
+    check(all(r.get("top_ft") is None or 0 <= r["top_ft"] <= 20000.0 for r in _sdlog),
+          "and every lithology depth is inside the screened range")
+    check(_sdm["counts"]["lithology"] > 4_000_000 and _sdm["counts"]["casing"] > 1_000_000,
+          f"the committed store carries the bulk tables, not a sample "
+          f"({_sdm['counts']['lithology']:,} lithology, {_sdm['counts']['casing']:,} casing)")
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

@@ -344,6 +344,24 @@ that a registered point at its recorded coordinates is not a statement
 that the spring flows today and nothing about water under the parcel.
 No score reads it.
 
+## Surface water quality monitoring stations (TCEQ SWQM) — where samples are taken
+
+`build_swqm_stations.py` reads TCEQ's SWQM station layer (10,291 stations
+with a location; 2,860 active; 1,136 with a co-located USGS gauge; read
+2026-09-16) into `data/water/swqm_stations.json` with the station id its
+results are published under, the water body and place in words, the type
+(stream, reservoir, estuary, tidal stream, canal, pipe or outfall, spring…),
+whether it is ambient monitoring, the classified segment and whether the
+station sits on it, basin, county and status. `swqm.py` finds the nearest
+at render time and the `water_quality_monitoring` line reads "water quality
+monitoring: nearest TCEQ SWQM station 248 m from the centroid in Harris
+County is 11348 Buffalo Bayou At Ih 35 (tidal stream; ambient monitoring;
+not active; on segment 1013); 90 stations within 5 mi, 32 active (TCEQ SWQM
+stations, read 2026-09-16) — a place TCEQ samples, keyed by the station id
+its results are published under; no result is carried here, so this says
+nothing about the water's quality — the impaired-waters line reads TCEQ's
+assessment — and nothing about water under this parcel". No score reads it.
+
 ## Watersheds (USGS WBD subbasins via TWDB) — the drainage unit
 
 `build_overlays.py` converts TWDB's copy of the USGS Watershed Boundary
@@ -578,6 +596,44 @@ not a permit and not a limit on this parcel's pumping. The explanatory reports
 (`GMA{n}_DFCExpRep_2021.pdf`, on disk in `data/mag/raw/`) hold the
 district-by-district and outcrop/subcrop detail the summaries point to; they are
 not yet read.
+
+## Total estimated recoverable storage (TWDB per-GMA reports) — the volume in storage, by county and aquifer
+
+**Source.** Water Code §36.108(d) has TWDB give each GMA the total estimated
+recoverable storage of every aquifer before its districts adopt desired
+future conditions; 30 TAC §356.10 defines it as the 25–75 percent range of
+the porosity-adjusted aquifer volume. TWDB's reports (GAM Tasks 13-025 to
+13-038, GAM Run 12-025, GAM Task 15-006 superseding GMA 1's 2013 report, and
+Aquifer Assessments 14-01 and 16-01; dated 2013-03-28 to 2016-12-09; linked
+from `groundwater/management_areas/TERS.asp`, read 2026-09-16) table, for
+each aquifer in each GMA, the total storage in each county's and each
+district's part of the aquifer and its 25 and 75 percent, in acre-feet,
+rounded as each table says. `build_ters.py` reads the 17 PDFs with
+`pdftotext -layout` into `data/water/ters.json`: 1,144 rows — 731 county
+rows over 251 counties and 413 district rows — each with report, date,
+table, page and rounding note; the per-table sum check against the printed
+Total passes everywhere except GMA 7's Marble Falls district table, whose
+own Total omits its "No District" row (kept as TWDB printed it and listed
+under `meta.problems`). A row's figures sometimes print on the line above
+their label and a long district name wraps around them, so 36 district
+names read imperfectly and are listed in `meta.problems`; county names are
+clean. GMA 5 has no districts and no report; the High Plains UWCD
+by-county report is a subset and is not read.
+
+**On a parcel.** The `recoverable_storage` site line (`platform/etl/ters.py`)
+reads the county from `parcel.county`, orders the county's aquifers with the
+parcel's GMA first and the aquifer mapped under the parcel first, adds the
+parcel's district's row for that aquifer, and reads "recoverable storage,
+Dallas County (TWDB total estimated recoverable storage, reports dated
+2014-01-15; acre-feet as the tables round them): for the aquifer mapped
+here — Trinity 77 million acre-ft in the county's part, recoverable range
+19.2 million–57.8 million (GMA 8); Woodbine 30 million acre-ft …" and ends
+every time with what the figure is not: a volume in storage at a point in
+time from aquifer geometry and specific yield, not an annual supply, not a
+well yield, not water available to this parcel, ignoring — as TWDB's
+reports say — water levels falling below wells, water quality, subsidence
+and stream effects; the modeled available groundwater line carries the
+planning quantity. No score reads it.
 
 ## State water plan (TWDB 2022) — the county's projected demand and need
 

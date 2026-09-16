@@ -32,6 +32,8 @@ import designstorm                                                          # no
 import floodstages                                                          # noqa: E402
 import disposal                                                             # noqa: E402
 import capturezones                                                        # noqa: E402
+import ters                                                                # noqa: E402
+import swqm                                                                # noqa: E402
 import dfc                                                                 # noqa: E402
 import gwcontam
 import outfalls
@@ -1627,6 +1629,95 @@ def desired_future_conditions_line(r: dict) -> str | None:
     return head + ": " + " · ".join(bits) + tail
 
 
+def recoverable_storage_line(r: dict) -> str | None:
+    """TWDB's total estimated recoverable storage for the county named from
+    parcel.county (ters.py, read at render time from data/water/ters.json;
+    the parcel's GMA from parcel.gma orders the rows, its district from
+    parcel.gcd adds the district's row): the storage volume in the county's
+    part of each aquifer TWDB tabled and the 25–75 percent recoverable range
+    the rule defines, the aquifer mapped under the parcel first. A volume
+    in storage at a point in time — not an annual supply, not a well yield,
+    not water available to this parcel; TWDB's own reports say the estimate
+    ignores water levels dropping below wells, quality, subsidence and
+    streams."""
+    county = r.get("parcel.county")
+    if not county:
+        return None
+    rows = ters.for_county(county, r.get("parcel.gma"))
+    cty = re.sub(r"\s+county$", "", str(county).strip(), flags=re.I)
+    if not rows:
+        if not ters.meta():
+            return None
+        gmas = dfc.gmas_of(r.get("parcel.gma"))
+        why = " (GMA 5 has no districts and no report)" if "5" in gmas else ""
+        return (f"recoverable storage: TWDB's total-estimated-recoverable-storage reports table no row for {cty} County{why} — a fact about the reports, "
+                "not about water under this parcel (TWDB GAM Tasks 13-025 to 13-038, 2013–2016)")
+    mine = mag.keys(r.get("parcel.major_aquifer")) | mag.keys(r.get("parcel.minor_aquifer"))
+
+    def phrase(x, full=True):
+        core = f"{x['aquifer']} {ters.fmt_af(x['total_af'])} acre-ft in the county's part"
+        if full:
+            core += f", recoverable range {ters.fmt_af(x['p25_af'])}–{ters.fmt_af(x['p75_af'])}"
+        return core + (f" (GMA {x['gma']})" if x.get("gma") else "")
+
+    first = [x for x in rows if ters.aquifer_keys(x["aquifer"]) & mine]
+    rest = [x for x in rows if x not in first]
+    dates = sorted({x["report_date"] for x in rows})
+    head = f"recoverable storage, {cty} County (TWDB total estimated recoverable storage, reports dated {', '.join(dates)}; acre-feet as the tables round them)"
+    bits = []
+    if first:
+        more = f" and {len(first) - 3} more" if len(first) > 3 else ""
+        bits.append("for the aquifer mapped here — " + "; ".join(phrase(x) for x in first[:3]) + more)
+    elif mine:
+        bits.append("no tabled aquifer is the one mapped under this parcel")
+    if rest:
+        more = f" and {len(rest) - 4} more" if len(rest) > 4 else ""
+        bits.append("other tabled aquifers: " + "; ".join(phrase(x, full=False) for x in rest[:4]) + more)
+    d = [x for x in ters.for_district(r.get("parcel.gcd")) if ters.aquifer_keys(x["aquifer"]) & mine] if mine else []
+    if d and first:                                              # the district's row for the aquifer that led
+        lead = ters.aquifer_keys(first[0]["aquifer"])
+        d.sort(key=lambda x: 0 if ters.aquifer_keys(x["aquifer"]) & lead else 1)
+    if d:
+        x = d[0]
+        bits.append(f"{x['name']}'s part of the {x['aquifer']}: {ters.fmt_af(x['total_af'])} acre-ft, recoverable range {ters.fmt_af(x['p25_af'])}–{ters.fmt_af(x['p75_af'])}")
+    tail = (" — a volume in storage at a point in time from aquifer geometry and specific yield: not an annual supply, not a well yield, not water "
+            "available to this parcel; TWDB's reports say the estimate ignores water levels falling below wells, water quality, subsidence and stream effects; "
+            "the modeled available groundwater line carries the planning quantity")
+    return head + ": " + " · ".join(bits) + tail
+
+
+def water_quality_monitoring_line(r: dict) -> str | None:
+    """TCEQ surface water quality monitoring stations near the centroid
+    (swqm.py, read at render time from location.lat, location.lon; the
+    county named from parcel.county): the nearest station with its id,
+    water body, type and status, and the count within five miles. A place
+    where samples are taken; no result is carried, so nothing here says
+    the water is clean or impaired — the impaired-waters line reads
+    TCEQ's assessment — and nothing about water under this parcel."""
+    lat, lon = r.get("location.lat"), r.get("location.lon")
+    if lat is None or lon is None:
+        return None
+    hit = swqm.nearby(lat, lon)
+    if hit is None:
+        return None
+    vint = swqm.meta().get("retrieved") or "undated"
+    cty = r.get("parcel.county")
+    where = f"the centroid{' in ' + str(cty) + ' County' if _named(cty) else ''}"
+    tail = (f" (TCEQ SWQM stations, read {vint}) — a place TCEQ samples, keyed by the station id its results are published under; no result is "
+            "carried here, so this says nothing about the water's quality — the impaired-waters line reads TCEQ's assessment — and nothing about water under this parcel")
+    if not hit["nearest"]:
+        return (f"water quality monitoring: no TCEQ SWQM station within {hit['searched_m'] / 1609.344:,.0f} mi of {where} (TCEQ SWQM stations, read {vint}) — "
+                "the layer maps where TCEQ samples; its absence says nothing about the water's quality or about water under this parcel")
+    st, m = hit["nearest"]["station"], hit["nearest"]["m"]
+    bits = [st.get("kind_name") or "water body not typed", "ambient monitoring" if st.get("ambient") else "not ambient monitoring", "active" if st.get("active") else "not active"]
+    if st.get("segment"):
+        bits.append(f"{'on' if st.get('on_segment') else 'near'} segment {st['segment']}")
+    if st.get("usgs_gauge"):
+        bits.append(f"co-located USGS gauge {st['usgs_gauge']}")
+    return (f"water quality monitoring: nearest TCEQ SWQM station {_dist(m)} from {where} is {st['station']} {st.get('desc') or ''} ({'; '.join(bits)}); "
+            f"{hit['within']} station{'s' if hit['within'] != 1 else ''} within 5 mi, {hit['active_within']} active" + tail)
+
+
 def surface_rights_line(r: dict) -> str | None:
     """The nearest mapped point of a surface-water right (environment_bulk,
     from TCEQ's Water Rights Viewer) and the right's terms from TCEQ's
@@ -2331,6 +2422,7 @@ LINES = {
     "groundwater_evidence": groundwater_evidence_line,
     "groundwater_planning": groundwater_planning_line,
     "desired_future_conditions": desired_future_conditions_line,
+    "recoverable_storage": recoverable_storage_line,
     "water_rights": surface_rights_line,
     "watermaster": watermaster_line,
     "ccn_release": ccn_release_line,
@@ -2348,6 +2440,7 @@ LINES = {
     "disposal_wells": disposal_wells_line,
     "pws_sources": pws_sources_line,
     "source_water_protection": source_water_protection_line,
+    "water_quality_monitoring": water_quality_monitoring_line,
     "outfalls": outfalls_line,
     "gw_contamination": gw_contamination_line,
     "groundwater_model": gam_line,

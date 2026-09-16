@@ -9554,6 +9554,47 @@ if os.path.exists(_wq.PATH):
           and all(x.get("lat") is not None and x.get("results", 0) >= 0 and (x.get("first_year") or 0) <= (x.get("last_year") or 0) for x in _wq._load()[0]["stations"][:5000]),
           f"the committed portal store holds stations with coordinates, counts and ordered years ({_wqm.get('stations')} stations, {_wqm.get('counties_fetched')} counties)")
 
+# ---------------------------------------------------------------- flow statistics: USGS day-of-year percentiles, said as a climatology and never as today's flow
+print("build_flow_stats / flowstats: rdb parse, per-site summary, the gauge and spring clauses")
+import build_flow_stats as _bfs                                      # noqa: E402
+import flowstats as _fs                                               # noqa: E402
+_FSR = ("# a comment line\nagency_cd\tsite_no\tparameter_cd\tts_id\tloc_web_ds\tmonth_nu\tday_nu\tbegin_yr\tend_yr\tcount_nu\tmax_va_yr\tmax_va\tmin_va_yr\tmin_va\tp05_va\tp10_va\tp50_va\tp90_va\n"
+        "5s\t15s\t5s\t10n\t15s\t3n\t3n\t6n\t6n\t8n\t5n\t12s\t5n\t12s\t12s\t12s\t12s\t12s\n"
+        "USGS\t08158000\t00060\t1\t\t1\t1\t1899\t2026\t128\t1992\t30200\t1991\t24.0\t68\t106\t357\t900\n"
+        "USGS\t08158000\t00060\t1\t\t8\t15\t1899\t2026\t126\t1980\t900\t1956\t0.0\t0\t0\t41\t200\n"
+        "USGS\t08158000\t00065\t9\t\t8\t15\t1899\t2026\t126\t1980\t9\t1956\t1\t1\t1\t1\t1\n"
+        "USGS\t08168000\t00060\t2\t\t3\t1\t2003\t2026\t24\t2007\t400\t2014\t5.0\t9\t12\t120\t200\n"
+        "USGS\t08158000\t00060\t7\t\t5\t1\t1960\t1975\t15\t1965\t50\t1970\t2.0\t3\t4\t9\t20\n")
+_fsr = _bfs.rdb(_FSR)
+check(len(_fsr) == 5 and _fsr[0]["site_no"] == "08158000" and _fsr[0]["p50_va"] == "357", "the rdb reader drops comments and the format line and keys by the header")
+_fss = _bfs.summarise(_fsr)
+check(set(_fss) == {"08158000", "08168000"} and _fss["08158000"]["days"] == 2 and _fss["08158000"]["p50_low_cfs"] == 41.0 and _fss["08158000"]["p50_low_when"] == "08-15"
+      and _fss["08158000"]["p50_high_cfs"] == 357.0 and _fss["08158000"]["p10_zero_days"] == 1 and _fss["08158000"]["p50_zero_days"] == 0
+      and _fss["08158000"]["record_min_cfs"] == 0.0 and _fss["08158000"]["record_min_year"] == 1956 and _fss["08158000"]["from"] == 1899 and _fss["08158000"]["to"] == 2026
+      and _fss["08168000"]["years_typical"] == 24 and _fss["08158000"]["series_at_site"] == 2 and _fss["08158000"]["series_kept"] == "1" and _fss["08168000"]["series_at_site"] == 1,
+      f"summaries take the lowest and highest day-of-year median with their days, count the zero-percentile days, keep the record minimum with its year, ignore other parameters and keep ONE series per site rather than merging two: {_fss['08158000']}")
+_fs_path0 = _fs.PATH
+with open(os.path.join(_wtmp, "flow_stats.json"), "w", encoding="utf-8") as fh:
+    _jw.dump({"meta": {"version": "test", "built": "2026-09-16"},
+              "sites": {"08158000": dict(_fss["08158000"], kind="stream", name="Colorado Rv at Austin, TX", lat=30.24, lon=-97.69),
+                        "08168000": dict(_fss["08168000"], kind="spring", name="Comal Spgs at New Braunfels, TX", lat=29.71, lon=-98.13),
+                        "09999999": {"kind": "stream", "name": "no stats", "days": 0, "p50_low_cfs": None}}}, fh)
+_fs.PATH = os.path.join(_wtmp, "flow_stats.json"); _fs.reload()
+_fsc = _fs.clause("08158000", "the gauge")
+check(_fsc == ("; over 1899–2026, 127 years behind a typical day USGS's day-of-year discharge statistics for the gauge say a normal year runs from a median of 41 cfs around August 15 to 357 cfs around January 1; "
+               "a dry year's typical day is 53 cfs (the median of the day-by-day tenth percentiles); on 1 day of the year the tenth percentile is zero, so a dry year can leave it dry; "
+               "the lowest daily flow on record is no flow (1956) — a climatology over the record, not a forecast, not today's flow and not water available to this parcel"),
+      f"the gauge clause reads the normal-year span with its days, the dry-year typical day, the dry days and the record low: {_fsc}")
+check(_fs.clause("09999999") == "" and _fs.clause("00000000") == "" and _fs.clause(None) == "", "a site without statistics, or none at all, gets no clause")
+_fsg = _slg.LINES["gauge"]({"location.lat": 30.24, "location.lon": -97.69})
+check(_fsg is None or "day-of-year discharge statistics" in _fsg or "no active USGS stream gauge" in _fsg, "the gauge line carries the clause when the cited gauge has statistics")
+_fs.PATH = _fs_path0; _fs.reload()
+if os.path.exists(_fs.PATH):
+    _fsm = _fs.meta()
+    check(_fsm.get("version") == "flow-stats-1" and _fsm.get("sites", 0) >= 100 and _fsm.get("unit") == "cubic feet per second"
+          and all((x.get("p50_low_cfs") is None or x["p50_low_cfs"] <= x["p50_high_cfs"]) and (x.get("p10_zero_days") or 0) <= 366 and (x.get("days") or 0) <= 366 for x in list(_fs._load()["sites"].values())[:2000]),
+          f"the committed flow-statistics store holds day-of-year lows at or below highs and sane zero-day counts ({_fsm.get('sites')} sites, {_fsm.get('by_kind')})")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

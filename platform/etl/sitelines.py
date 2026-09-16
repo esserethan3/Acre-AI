@@ -53,6 +53,7 @@ import wateruse                                                           # noqa
 import gwpumpage                                                          # noqa: E402
 import usgsgw                                                             # noqa: E402
 import wqp                                                                # noqa: E402
+import flowstats                                                          # noqa: E402
 import waterplan                                                            # noqa: E402
 import watermaster                                                          # noqa: E402
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "bulk"))
@@ -1840,7 +1841,8 @@ def gauge_line(r: dict) -> str | None:
     """The nearest active USGS stream gauge (gauges.py, read at render time
     from the centroid: location.lat, location.lon) and its own flow record —
     the median, lowest and highest annual mean discharge over its complete
-    water years. The river's measured flow at the gauge, which may not be
+    water years, and USGS's day-of-year statistics for normal and dry years
+    (flowstats.py). The river's measured flow at the gauge, which may not be
     the parcel's stream and is already appropriated to the rights TCEQ
     lists; never water available to this parcel."""
     lat, lon = r.get("location.lat"), r.get("location.lon")
@@ -1859,6 +1861,7 @@ def gauge_line(r: dict) -> str | None:
         span = f"{fl['from']}–{fl['to']}" if fl["from"] != fl["to"] else str(fl["from"])
         body = (f": median annual mean flow {fl['median_cfs']:,.0f} cfs over {fl['years']} complete water year{'s' if fl['years'] != 1 else ''} ({span}; "
                 f"lowest {fl['min_cfs']:,.0f}, highest {fl['max_cfs']:,.0f}; {fl['latest_year']}: {fl['latest_cfs']:,.0f})")
+        body += flowstats.clause(g.get("no"), "the gauge")
     else:
         body = ": active, but no complete water year of daily flow in its record, so no flow figure"
     near = r.get("parcel.stream_name")                      # the streams line's reach, so the reader can see whether the gauge sits on it
@@ -2025,8 +2028,10 @@ def springs_line(r: dict) -> str | None:
     more = f"; {n - 1} other registered spring{'s' if n - 1 != 1 else ''} within {springs.RADIUS_M / 1609.344:,.0f} mi" if n > 1 else ""
     gcd = r.get("parcel.gcd")
     who = f" — the district here is {gcd}" if _named(gcd) else ""
+    flow = flowstats.clause(sp.get("no"), "this spring")
     return (f"nearest USGS-registered spring: {sp.get('name') or 'unnamed'} (site {sp.get('no')}) {_dist(m)}{aq}{more} (NWIS, read {m_.get('retrieved') or 'undated'}){who}"
-            " — a registered point at its recorded coordinates; whether it flows today is unread, and it says nothing about water under this parcel")
+            + flow + " — a registered point at its recorded coordinates; whether it flows today is unread"
+            + (", though the record above says what it has done" if flow else "") + ", and it says nothing about water under this parcel")
 
 
 def design_storm_line(r: dict) -> str | None:

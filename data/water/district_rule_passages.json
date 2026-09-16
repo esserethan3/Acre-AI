@@ -9,8 +9,10 @@
    ],
    "document_url":"https://bseacd.org/uploads/Rules-and-Bylaws-Volume-1-08.14.2025_FINAL-1.pdf",
    "download":"already on disk",
+   "draft_marks":[],
    "found_on":"https://bseacd.org/governingdocuments/",
    "link_text":"View Document >>",
+   "looks_like_a_draft":false,
    "pages":178,
    "passages":{
     "adopted":[
@@ -175,8 +177,12 @@
    ],
    "document_url":"https://www.blancogroundwatertx.gov/files/5b35cdad0/PROPOSED+RULE+CHANGE+4.3.B.pdf",
    "download":"already on disk",
+   "draft_marks":[
+    "proposed rule"
+   ],
    "found_on":"https://www.blancogroundwatertx.gov/rules",
    "link_text":"PROPOSED RULE CHANGE 4.3.B.pdf",
+   "looks_like_a_draft":true,
    "pages":3,
    "passages":{},
    "read_on":"2026-09-16",
@@ -192,8 +198,10 @@
    ],
    "document_url":"https://www.bcgroundwater.org/images/bcg/documents/2024/2023-BCGCD-Rules.pdf",
    "download":"already on disk",
+   "draft_marks":[],
    "found_on":"https://www.bcgroundwater.org/bcg/Rules_and_Fees.asp",
    "link_text":"BC Groundwater Conservation District Rules",
+   "looks_like_a_draft":false,
    "pages":68,
    "passages":{
     "exempt_well":[
@@ -339,8 +347,10 @@
    ],
    "document_url":"https://www.brewstercountygcd.com/s/District-Rules-Dec-2025-final.pdf",
    "download":"already on disk",
+   "draft_marks":[],
    "found_on":"https://www.brewstercountygcd.com/",
    "link_text":"Rules",
+   "looks_like_a_draft":false,
    "pages":85,
    "passages":{
     "exempt_well":[
@@ -493,8 +503,13 @@
    ],
    "document_url":"https://www.calhouncountygcd.org/files/64621a838/CCGCD+-+2026+Proposed+Rules+of+the+District+-+M+McCabe+Suggested+Revisions+-+20260827.pdf",
    "download":"already on disk",
+   "draft_marks":[
+    "proposed rules",
+    "comments and recommendations"
+   ],
    "found_on":"https://www.calhouncountygcd.org/2026-rule-revisions-proposed-and-recommended",
    "link_text":"2026 Proposed Rules for the District - Comments and Recommendations - M McCabe - 20260827",
+   "looks_like_a_draft":true,
    "pages":116,
    "passages":{
     "adopted":[
@@ -657,8 +672,10 @@
    ],
    "document_url":"https://bunny-wp-pullzone-r1n9s3hmuv.b-cdn.net/wp-content/uploads/2026/08/CURRENT-CTGCD-Rules-Adopted-8-25-2026-Final.pdf",
    "download":"already on disk",
+   "draft_marks":[],
    "found_on":"https://centraltexasgcd.org/about/district-rules/",
    "link_text":"Open in new tab",
+   "looks_like_a_draft":false,
    "pages":107,
    "passages":{
     "adopted":[
@@ -847,8 +864,10 @@
    ],
    "document_url":"https://cbgcd.com/wp-content/uploads/pdf/Rules-1.pdf",
    "download":"already on disk",
+   "draft_marks":[],
    "found_on":"https://cbgcd.com/rulesmanagement-plan/",
    "link_text":"View the PDF rules here",
+   "looks_like_a_draft":false,
    "pages":79,
    "passages":{
     "exempt_well":[
@@ -1000,8 +1019,10 @@
    ],
    "document_url":"https://coastalplainsgcd.com/wp-content/uploads/2025/04/CPGCD-Rules.pdf",
    "download":"already on disk",
+   "draft_marks":[],
    "found_on":"https://coastalplainsgcd.com/regulatory-info/",
    "link_text":"CPGCD Rules and Bylaws",
+   "looks_like_a_draft":false,
    "pages":59,
    "passages":{
     "exempt_well":[
@@ -1153,8 +1174,10 @@
    ],
    "document_url":"https://ccgcd.net/documents/1278/District_Rules___Regulations_-_Amended_3-18-2026.pdf",
    "download":"already on disk",
+   "draft_marks":[],
    "found_on":"https://www.ccgcd.net/regulatory",
    "link_text":"CCGCD Rules & Regulations",
+   "looks_like_a_draft":false,
    "pages":76,
    "passages":{
     "exempt_well":[
@@ -1325,8 +1348,10 @@
    ],
    "document_url":"https://www.comaltrinitygcd.com/_files/ugd/e62693_cbda1ee2968d4c02ad033bc3e6632518.pdf",
    "download":"already on disk",
+   "draft_marks":[],
    "found_on":"https://www.comaltrinitygcd.com/rules-f4x40",
    "link_text":"Chapter 1 Authority of District, Purpose of Rules",
+   "looks_like_a_draft":false,
    "pages":4,
    "passages":{
     "adopted":[
@@ -1352,8 +1377,10 @@
    ],
    "document_url":"https://ccgcd.org/wp-content/uploads/2026/08/CCGCD_Rules_2026-07-13-FINAL.pdf",
    "download":"already on disk",
+   "draft_marks":[],
    "found_on":"https://ccgcd.org/rules/",
    "link_text":"CCGCD RULES effective July 13, 2026",
+   "looks_like_a_draft":false,
    "pages":103,
    "passages":{
     "adopted":[
@@ -1575,8 +1602,10 @@
    ],
    "document_url":"http://www.duvalgcd.com/docs/2018rules.pdf",
    "download":"already on disk",
+   "draft_marks":[],
    "found_on":"http://www.duvalgcd.com/",
    "link_text":"2018 District Rules here",
+   "looks_like_a_draft":false,
    "pages":102,
    "passages":{
     "adopted":[
@@ -1781,8 +1810,10 @@
    ],
    "document_url":"https://www.edwardsaquifer.org/wp-content/uploads/2024/07/EAA-Rules.pdf",
    "download":"already on disk",
+   "draft_marks":[],
    "found_on":"https://www.edwardsaquifer.org/aquifer-protection/management-of-regulated-substance-storage/",
    "link_text":"EAA-Rules",
+   "looks_like_a_draft":false,
    "pages":240,
    "passages":{
     "adopted":[
@@ -1912,8 +1943,10 @@
    ],
    "document_url":"https://www.fayettecountygroundwater.com/_files/ugd/3eb0e2_ac212fd2e220488d8e9687d5a740ad66.pdf",
    "download":"already on disk",
+   "draft_marks":[],
    "found_on":"https://www.fayettecountygroundwater.com/district-rules",
    "link_text":"SUMMARY OF DISTRICT RULES REVISIONS APPROVED ON MAY 4, 2026",
+   "looks_like_a_draft":false,
    "pages":4,
    "passages":{
     "exempt_well":[
@@ -2016,8 +2049,10 @@
    ],
    "document_url":"https://www.hgcd.org/_files/ugd/dadc16_7a41978d4d01494180ea96f83f4995e0.pdf",
    "download":"already on disk",
+   "draft_marks":[],
    "found_on":"https://www.hgcd.org/rules-plans-reports",
    "link_text":"HGCD District Rules - Revised May 14, 2025",
+   "looks_like_a_draft":false,
    "pages":62,
    "passages":{
     "adopted":[
@@ -2205,8 +2240,10 @@
    ],
    "document_url":"https://www.hemphilluwcd.org/wp-content/uploads/2025/12/MASTER-RULES-FINAL-DECEMBER-2025.pdf",
    "download":"already on disk",
+   "draft_marks":[],
    "found_on":"https://www.hemphilluwcd.org/documents/rules/",
    "link_text":"Hemphill Co UWCD Rules- December 2025",
+   "looks_like_a_draft":false,
    "pages":146,
    "passages":{
     "exempt_well":[
@@ -2339,8 +2376,10 @@
    ],
    "document_url":"https://www.hickoryuwcd.org/files/3fa4fcdb4/Final+Rules+Adopted+March+26+2026.pdf",
    "download":"already on disk",
+   "draft_marks":[],
    "found_on":"https://www.hickoryuwcd.org/district-rules-adopted-march-26-2026",
    "link_text":"Final Rules Adopted March 26 2026.pdf",
+   "looks_like_a_draft":false,
    "pages":49,
    "passages":{
     "exempt_well":[
@@ -2496,8 +2535,10 @@
    ],
    "document_url":"http://www.kenedygcd.com/forms/2025RevisedDistrictRules.pdf",
    "download":"already on disk",
+   "draft_marks":[],
    "found_on":"http://www.kenedygcd.com/forms-rules.aspx",
    "link_text":"Revised District Rules",
+   "looks_like_a_draft":false,
    "pages":14,
    "passages":{},
    "read_on":"2026-09-16",
@@ -2511,8 +2552,10 @@
    ],
    "document_url":"https://kimblecountygcd.org/wp-content/uploads/2025/08/08.04.2025_adopted-rules-and-regulations-kcgcd-2.pdf",
    "download":"already on disk",
+   "draft_marks":[],
    "found_on":"https://kimblecountygcd.org/",
    "link_text":"08.04.2025_Adopted Rules and Regulations KCGCD",
+   "looks_like_a_draft":false,
    "pages":67,
    "passages":{
     "exempt_well":[
@@ -2699,8 +2742,10 @@
    ],
    "document_url":"https://www.kinneycountygcd.org/files/a7170d699/KCGCD+Rules+12.16.2025.pdf",
    "download":"already on disk",
+   "draft_marks":[],
    "found_on":"https://www.kinneycountygcd.org/documents-forms",
    "link_text":"KCGCD Rules 12.16.2025.pdf",
+   "looks_like_a_draft":false,
    "pages":66,
    "passages":{
     "adopted":[
@@ -2858,8 +2903,10 @@
    ],
    "document_url":"https://lipan-kickapoo.org/Adopted_Management_Plan_Mar_7_2018_with_all_Appendices_A,B,C-link to Rules,D,E,F.pdf",
    "download":"already on disk",
+   "draft_marks":[],
    "found_on":"https://lipan-kickapoo.org/district-management-plan.html",
    "link_text":"Management Plan 2018-2023",
+   "looks_like_a_draft":false,
    "pages":74,
    "passages":{
     "adopted":[
@@ -2951,8 +2998,10 @@
    ],
    "document_url":"http://www.llanoestacadouwcd.org/LEUWCD Rules.pdf",
    "download":"already on disk",
+   "draft_marks":[],
    "found_on":"http://www.llanoestacadouwcd.org/rules.html",
    "link_text":"Click Here to View the LEUWCD Rules",
+   "looks_like_a_draft":false,
    "pages":34,
    "passages":{
     "exempt_well":[
@@ -3045,8 +3094,10 @@
    ],
    "document_url":"https://www.waterwells.info/_files/ugd/125bf6_6a31891c74354edc9688b0c1b614f33d.pdf",
    "download":"already on disk",
+   "draft_marks":[],
    "found_on":"https://www.waterwells.info/copy-of-rules-bylaws",
    "link_text":"District Rules and Regulations",
+   "looks_like_a_draft":false,
    "pages":28,
    "passages":{
     "exempt_well":[
@@ -3158,8 +3209,10 @@
    ],
    "document_url":"https://img1.wsimg.com/blobby/go/482775b2-b714-4a6b-8a43-392bbbd0e8b8/downloads/McMullen%20GCD%20approved%20rules%209_26_2012.pdf?ver=1781279586369",
    "download":"already on disk",
+   "draft_marks":[],
    "found_on":"https://mcmullengcd.org/rules",
    "link_text":"Approved Rules (pdf) Download",
+   "looks_like_a_draft":false,
    "pages":48,
    "passages":{
     "exempt_well":[
@@ -3312,8 +3365,10 @@
    ],
    "document_url":"http://www.mcgcd.org/documents_storage/MedinaCountyGCDDistrictRules20250716.pdf",
    "download":"already on disk",
+   "draft_marks":[],
    "found_on":"https://mcgcd.org/documents/",
    "link_text":"Rules",
+   "looks_like_a_draft":false,
    "pages":122,
    "passages":{
     "exempt_well":[
@@ -3489,8 +3544,10 @@
    ],
    "document_url":"https://www.metgcd.org/files/247b72a86/2023-10-24+METGCD+Rules.pdf",
    "download":"already on disk",
+   "draft_marks":[],
    "found_on":"https://www.metgcd.org/rules",
    "link_text":"Previous District Rules (Effective 10-24-2023)",
+   "looks_like_a_draft":false,
    "pages":76,
    "passages":{
     "adopted":[
@@ -3689,8 +3746,10 @@
    ],
    "document_url":"https://www.middlepecosgcd.org/pdf/forms/MPGCD%20Rules%20-%20November%202025.pdf?_t=1765222018",
    "download":"already on disk",
+   "draft_marks":[],
    "found_on":"https://www.middlepecosgcd.org/",
    "link_text":"MPGCD Rules \u2013 November 2025",
+   "looks_like_a_draft":false,
    "pages":85,
    "passages":{
     "adopted":[
@@ -3877,8 +3936,12 @@
    ],
    "document_url":"https://ntvgcd.org/documents/1966/NTVGCD_Proposed_Rule_Amendments_June_2026.pdf",
    "download":"already on disk",
+   "draft_marks":[
+    "proposed rules"
+   ],
    "found_on":"https://www.ntvgcd.org/",
    "link_text":"2026 Proposed District Rules",
+   "looks_like_a_draft":true,
    "pages":98,
    "passages":{
     "adopted":[
@@ -4039,8 +4102,10 @@
    ],
    "document_url":"https://ntgcd.com/wp-content/uploads/2025/11/NTGCD-Rules-Amended-November-19-2025-web.pdf",
    "download":"already on disk",
+   "draft_marks":[],
    "found_on":"https://ntgcd.com/forms-documents/",
    "link_text":"VIEW RULES",
+   "looks_like_a_draft":false,
    "pages":77,
    "passages":{
     "adopted":[
@@ -4201,8 +4266,10 @@
    ],
    "document_url":"https://www.pcgcd.org/uploads/cms/nav-12-6a70939c7f2af.pdf",
    "download":"already on disk",
+   "draft_marks":[],
    "found_on":"https://www.pcgcd.org/documents/",
    "link_text":"Panola County GCD Rules - Approved July 28, 2026",
+   "looks_like_a_draft":false,
    "pages":77,
    "passages":{
     "adopted":[
@@ -4373,8 +4440,10 @@
    ],
    "document_url":"https://www.pvgcd.org/pdfs/Rules (rev 11.21.23).pdf",
    "download":"already on disk",
+   "draft_marks":[],
    "found_on":"https://www.pvgcd.org/",
    "link_text":"\u2756 PVGCD Rules",
+   "looks_like_a_draft":false,
    "pages":55,
    "passages":{
     "adopted":[
@@ -4546,8 +4615,10 @@
    ],
    "document_url":"https://www.pbuwcd.com/files/a57b9a588/2025+PBUWCD+Rules.pdf",
    "download":"already on disk",
+   "draft_marks":[],
    "found_on":"https://www.pbuwcd.com/rules-management-plan",
    "link_text":"2025 PBUWCD Rules.pdf",
+   "looks_like_a_draft":false,
    "pages":35,
    "passages":{
     "adopted":[
@@ -4677,8 +4748,10 @@
    ],
    "document_url":"https://www.plateauuwcsd.com/storage/UserFileFolder/plateaurules2016_(1).pdf",
    "download":"already on disk",
+   "draft_marks":[],
    "found_on":"https://www.plateauuwcsd.com/rules",
    "link_text":"2025 Rules",
+   "looks_like_a_draft":false,
    "pages":27,
    "passages":{
     "exempt_well":[
@@ -4790,8 +4863,10 @@
    ],
    "document_url":"https://pcuwcd.org/s/District-Rules-as-Amended-October-2025.pdf",
    "download":"already on disk",
+   "draft_marks":[],
    "found_on":"https://pcuwcd.org/district-documents",
    "link_text":"District Rules",
+   "looks_like_a_draft":false,
    "pages":54,
    "passages":{
     "adopted":[
@@ -4967,8 +5042,10 @@
    ],
    "document_url":"https://rsgcd.org/wp-content/uploads/2020/08/District-Rules-rules-plan-page.pdf",
    "download":"already on disk",
+   "draft_marks":[],
    "found_on":"https://rsgcd.org/rules-plan/",
    "link_text":"View District Rules",
+   "looks_like_a_draft":false,
    "pages":62,
    "passages":{},
    "read_on":"2026-09-16",
@@ -4985,8 +5062,10 @@
    ],
    "document_url":"https://reevescountygcd.org/wp-content/uploads/2024/08/RCGCD-Rules-Sept-1-2024.pdf",
    "download":"already on disk",
+   "draft_marks":[],
    "found_on":"https://reevescountygcd.org/",
    "link_text":"UPDATE: Historical Use Permits NEW deadline is",
+   "looks_like_a_draft":false,
    "pages":60,
    "passages":{},
    "read_on":"2026-09-16",
@@ -5003,8 +5082,12 @@
    ],
    "document_url":"https://www.rgcd.org/files/3704f5066/RGCD+-+Rule+Comparison+2024+Adopted+to+2026+GM+Proposed+Rev+20260827.pdf",
    "download":"already on disk",
+   "draft_marks":[
+    "proposed rules"
+   ],
    "found_on":"https://www.rgcd.org/2026-rule-revisions-proposed-and-recommended",
    "link_text":"Comparison of 2024 Adopted Rules to 2026 Proposed Rules - Management Recommended Revisions - Version 20260827",
+   "looks_like_a_draft":true,
    "pages":119,
    "passages":{
     "adopted":[
@@ -5168,8 +5251,10 @@
    ],
    "document_url":"https://www.rcgcd.org/uploads/cms/nav-12-699349616bdfe.pdf",
    "download":"already on disk",
+   "draft_marks":[],
    "found_on":"https://www.rcgcd.org/documents/",
    "link_text":"RCGCD Rules Adopted 12-8-25",
+   "looks_like_a_draft":false,
    "pages":72,
    "passages":{
     "adopted":[
@@ -5349,8 +5434,10 @@
    ],
    "document_url":"https://www.santaritauwcd.org/files/1a02fd570/Santa+Rita+UWCD+Rules+as+of+November+28%2C+2023.pdf",
    "download":"already on disk",
+   "draft_marks":[],
    "found_on":"https://www.santaritauwcd.org/",
    "link_text":"District Rules",
+   "looks_like_a_draft":false,
    "pages":58,
    "passages":{
     "adopted":[
@@ -5488,8 +5575,10 @@
    ],
    "document_url":"https://www.saratogauwcd.org/uploads/1/3/5/1/135199797/20241114_suwcd_rules_revised.pdf",
    "download":"already on disk",
+   "draft_marks":[],
    "found_on":"https://www.saratogauwcd.org/rules--meetings.html",
    "link_text":"SUWCD RULES",
+   "looks_like_a_draft":false,
    "pages":42,
    "passages":{
     "adopted":[
@@ -5675,8 +5764,10 @@
    ],
    "document_url":"https://spuwcd.org/wp-content/uploads/2018/10/2009_Rules.pdf",
    "download":"already on disk",
+   "draft_marks":[],
    "found_on":"https://spuwcd.org/rules/",
    "link_text":"South Plains UWCD Rules",
+   "looks_like_a_draft":false,
    "pages":34,
    "passages":{
     "exempt_well":[
@@ -5841,8 +5932,10 @@
    ],
    "document_url":"https://setgcd.org/wp-content/uploads/2023/11/District-Rules-Amended-11-9-2023.pdf",
    "download":"already on disk",
+   "draft_marks":[],
    "found_on":"https://setgcd.org/rules/",
    "link_text":"District Rules",
+   "looks_like_a_draft":false,
    "pages":25,
    "passages":{
     "exempt_well":[
@@ -5970,8 +6063,10 @@
    ],
    "document_url":"https://www.sterlinguwcd.org/storage/UserFileFolder/SC_Final_Rules_03.2026.pdf",
    "download":"already on disk",
+   "draft_marks":[],
    "found_on":"https://www.sterlinguwcd.org/rules",
    "link_text":"Read the Entire Rules",
+   "looks_like_a_draft":false,
    "pages":54,
    "passages":{
     "adopted":[
@@ -6152,8 +6247,10 @@
    ],
    "document_url":"https://www.suttoncountyuwcd.org/storage/UserFileFolder/2023_District_Rules_-_Amended_11.14.2023.pdf",
    "download":"already on disk",
+   "draft_marks":[],
    "found_on":"https://www.suttoncountyuwcd.org/sutton-county-uwcd-rules",
    "link_text":"SUTUWCD RULES",
+   "looks_like_a_draft":false,
    "pages":65,
    "passages":{
     "exempt_well":[
@@ -6316,8 +6413,12 @@
    ],
    "document_url":"https://newtools.cira.state.tx.us/upload/page/6319/Terrell%20County%20Commissioners%20Court%20Proposed%20Rules%20of%20Decorum%207.18.2024.pdf",
    "download":"already on disk",
+   "draft_marks":[
+    "proposed rules"
+   ],
    "found_on":"https://www.co.terrell.tx.us/",
    "link_text":"Terrell County Commissioners Court Proposed Rules of Decorum 7.18.2024.pdf",
+   "looks_like_a_draft":true,
    "pages":5,
    "passages":{},
    "read_on":"2026-09-16",
@@ -6334,8 +6435,12 @@
    ],
    "document_url":"https://www.texanagcd.org/files/fc68826f4/TGCD+-+Rule+Comparison+2024+Adopted+to+2026+GM+Proposed+Rev+20260827.pdf",
    "download":"already on disk",
+   "draft_marks":[
+    "proposed rules"
+   ],
    "found_on":"https://www.texanagcd.org/2026-rule-revisions-proposed-and-recommended",
    "link_text":"Comparison of 2024 Adopted Rules to 2026 Proposed Rules - Management Recommended Revisions - Version 20260827",
+   "looks_like_a_draft":true,
    "pages":119,
    "passages":{
     "adopted":[
@@ -6498,8 +6603,10 @@
    ],
    "document_url":"https://www.trinityglenrose.com/_files/ugd/4383d6_84840c2a64c046e2854005e3182fbc14.pdf",
    "download":"already on disk",
+   "draft_marks":[],
    "found_on":"https://www.trinityglenrose.com/rulesandforms",
    "link_text":"District Rules (adopted October 16, 2025)",
+   "looks_like_a_draft":false,
    "pages":70,
    "passages":{
     "adopted":[
@@ -6682,8 +6789,12 @@
    ],
    "document_url":"https://www.vcgcd.org/files/c38d6a99b/VCGCD+-+Rule+Comparison+2024+Adopted+to+2026+Proposed.pdf",
    "download":"already on disk",
+   "draft_marks":[
+    "proposed rules"
+   ],
    "found_on":"https://www.vcgcd.org/2026-rule-revisions-proposed-and-recommended",
    "link_text":"Comparison of 2024 Adopted Rules to 2026 Proposed Rules",
+   "looks_like_a_draft":true,
    "pages":120,
    "passages":{
     "adopted":[
@@ -6844,8 +6955,10 @@
    ],
    "document_url":"https://westexgcd.org/wp-content/uploads/wtgcdrules3.pdf",
    "download":"already on disk",
+   "draft_marks":[],
    "found_on":"https://westexgcd.org/rules-of-the-district/",
    "link_text":"Revised Rules 2019 of the District",
+   "looks_like_a_draft":false,
    "pages":46,
    "passages":{
     "adopted":[
@@ -7010,8 +7123,10 @@
    ],
    "document_url":"https://wgcd.net/wp-content/uploads/2026/05/Rules-5-13-2026.pdf",
    "download":"already on disk",
+   "draft_marks":[],
    "found_on":"https://wgcd.net/forms-documents/",
    "link_text":"View Official District Rules and Regulations",
+   "looks_like_a_draft":false,
    "pages":55,
    "passages":{
     "adopted":[
@@ -7166,11 +7281,21 @@
   }
  },
  "meta":{
+  "a_draft_is_not_a_rule":"a document can call itself rules and still be a proposal. One district's site posts a set of proposed rules carrying an outside commenter's redlines; its per-acre figures are a suggestion, not law. Any district flagged here is excluded from encoding until an adopted version is read. An empty flag is not proof of adoption \u2014 it means nothing in what was read says otherwise.",
   "a_per_acre_quantity_is_not_a_cap":"the count above is of documents that state some quantity per acre anywhere in the text. Several of those are not production caps: an application threshold, a historic-use allocation, an irrigation entitlement attached to existing rights. Which one a district's figure is has to be read.",
   "built":"2026-09-16",
   "districts":51,
   "documents_read":50,
   "index":"data/water/district_rule_docs.json",
+  "looks_like_a_draft":[
+   "Blanco-Pedernales Groundwater Conservation District",
+   "Calhoun County Groundwater Conservation District",
+   "Neches and Trinity Valleys Groundwater Conservation District",
+   "Refugio Groundwater Conservation District",
+   "Terrell County Groundwater Conservation District",
+   "Texana Groundwater Conservation District",
+   "Victoria County Groundwater Conservation District"
+  ],
   "method":"one download at a time with a pause, into data/water/raw/district_rules/ which is not in git; pdftotext -layout; then a regex per question collects up to four candidate passages with the page and the nearest numbered heading above them.",
   "nothing_is_encoded_here":"data/water/district_rules.yaml takes a value only with its quoted rule number, chosen by someone who read around it. No value moves from this file to that one automatically.",
   "source":"each district's own rules document, at the URL its own site links",

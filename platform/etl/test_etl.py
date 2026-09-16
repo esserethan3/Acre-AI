@@ -10923,6 +10923,22 @@ if os.path.exists(_pasp):
         check(bool(_fdr.PER_ACRE.search(_t)), f"a district writing {_t!r} is found")
     check(not _fdr.PER_ACRE.search("a well within 100 feet of the acreage"),
           "while ordinary prose about acreage is not a per-acre quantity")
+    # A document can call itself rules and be a proposal. The invariant that
+    # matters: nothing encoded may rest on one.
+    _flagged = set(_pas["meta"]["looks_like_a_draft"])
+    check(not (set(_ruls) & _flagged),
+          f"no encoded district rests on a document flagged as a draft ({len(_flagged)} flagged)")
+    check("a suggestion, not law" in _pas["meta"]["a_draft_is_not_a_rule"],
+          "and the store says a proposal carrying an outside commenter's redlines is not law")
+    check("not proof of adoption" in _pas["meta"]["a_draft_is_not_a_rule"],
+          "while an unflagged document is not thereby proved adopted")
+    check(bool(_fdr.DRAFT.search("2026 Proposed Rules of the District")),
+          "a title saying Proposed Rules is recognised")
+    # the body of an adopted rulebook describes how rules get proposed, so the
+    # check reads the title and the link, never the body
+    check(not _fdr.draft_marks("\f".join(["RULES OF THE DISTRICT\nAdopted May 2025",
+                                          "notice of proposed rules shall be published"]), "District Rules", "/rules.pdf"),
+          "while an adopted rulebook whose body explains proposing rules is not flagged")
     check(_pas["meta"]["with_a_per_acre_quantity"] >= 20,
           f"{_pas['meta']['with_a_per_acre_quantity']} of the read documents state a quantity per acre")
     check("not production caps" in _pas["meta"]["a_per_acre_quantity_is_not_a_cap"],

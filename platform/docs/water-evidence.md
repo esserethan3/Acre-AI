@@ -1674,5 +1674,28 @@ of the well's tested capability and one acre-foot per acre, with a
 historical-use exception that is an existing-use allowance rather than
 something a new applicant may ask for.
 
-The store now holds 29 of the 101 authorities and the statewide backlog
-stands at 72 — 15 VERIFIED, 10 NO_CAP, 1 PARTIAL, 3 REPORTED.
+Reading the next four stopped at the first one, because Calhoun County GCD's
+document is not the district's rules. Its site posts "2026 Proposed Rules of
+the District — Suggested Revisions", and its first page is an email carrying
+one commenter's redlines on that draft. The per-acre figures inside it — one
+half acre-foot per contiguous acre for a non-historic-use well system, among
+others — are a proposal, and one outside party's edits to a proposal at that.
+Encoding any of them would have recorded a suggestion as the district's law.
+The crawler had marked the document `names_itself_rules` because "Proposed
+Rules" contains the word.
+
+So `looks_like_a_draft` and `draft_marks` now record the claim, read from the
+document's title, its URL and the link that named it. Not from its body: the
+first version of this check searched the whole text and flagged 42 of the 50
+documents, because an adopted rulebook routinely describes the procedure for
+proposing rules — notice of proposed rules, hearings on them. Restricted to
+the title and the link it flags 7, and three of the four districts queued
+behind Calhoun (Refugio, Texana and Victoria, which share its wording) are
+among them. An empty flag is not proof of adoption; it means nothing in the
+title or the link says otherwise. Nothing flagged is encoded, and a test
+holds that invariant against the whole store.
+
+The store holds 29 of the 101 authorities and the statewide backlog stands
+at 72 — 15 VERIFIED, 10 NO_CAP, 1 PARTIAL, 3 REPORTED. Seven of the
+remaining documents are drafts and need an adopted version located before
+anything in them can be read as a rule.

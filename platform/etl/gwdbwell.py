@@ -33,6 +33,49 @@ def meta() -> dict:
     return _load().get("meta") or {}
 
 
+LITHO_PATH = os.path.join(ROOT, "data", "water", "gwdb_lithology.json")
+LOG_SHOWN = 6
+
+
+@functools.lru_cache(maxsize=1)
+def _load_litho() -> dict:
+    if not os.path.exists(LITHO_PATH):
+        return {"meta": {}, "wells": {}}
+    with open(LITHO_PATH, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def reload_litho() -> None:
+    _load_litho.cache_clear()
+
+
+def litho_meta() -> dict:
+    return _load_litho().get("meta") or {}
+
+
+def log(well) -> list | None:
+    """[[top, bottom, description], …] in filed order for a state well number, or None."""
+    w = str(well or "").strip()
+    if not w:
+        return None
+    wells = _load_litho().get("wells") or {}
+    rec = wells.get(w) or wells.get(w.zfill(7))
+    return rec.get("log") if rec else None
+
+
+def log_clause(well, what: str = "that well") -> str:
+    """'; the driller's log at that well: 0–60 ft Top Soil, Caliche and Sand; 60–85 ft Clay; … and 3 more intervals to 400 ft (GWDB lithology record) — one driller's description of one hole, not the aquifer's extent or what lies under this parcel'; '' without a record."""
+    lg = log(well)
+    if not lg:
+        return ""
+    shown = lg[:LOG_SHOWN]
+    bits = "; ".join(f"{a:,}–{b:,} ft {d}" for a, b, d in shown)
+    more = len(lg) - len(shown)
+    tail = f"; and {more} more interval{'s' if more != 1 else ''} to {max(x[1] for x in lg):,} ft" if more else ""
+    return (f"; the driller's log at {what}: {bits}{tail} (GWDB lithology record) — one driller's description of one hole, "
+            "not the aquifer's extent or what lies under this parcel")
+
+
 def construction(well) -> dict | None:
     w = str(well or "").strip()
     if not w:

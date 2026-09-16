@@ -115,6 +115,19 @@ water clause with its own date), not the productive zone under the parcel
 and not a specification for a new well. A well with only a bore depth had
 no casing rows filed, which says nothing about how it was completed.
 
+**The driller's log.** The same zip's WellLithology table
+(`build_gwdb_lithology.py` → `data/water/gwdb_lithology.json`; 7,159
+wells, 95,964 intervals) holds the driller's own description of each
+depth interval, kept verbatim (trimmed to 60 characters) and in filed
+order. The evidence line shows the measured well's log after its
+construction clause — "; the driller's log at that well: 0–60 ft Top
+Soil, Caliche and Sand; 60–85 ft Clay; 85–145 ft Medium Sand; … and 3
+more intervals to 470 ft (GWDB lithology record) — one driller's
+description of one hole, not the aquifer's extent or what lies under
+this parcel". Six intervals are shown and the rest counted. No word in a
+log is classified or summed: "sand" is what the driller wrote, not a
+water-bearing thickness.
+
 **Scoring.** Nothing in the readiness or persona scores reads these fields.
 A populated field is not a better site; a rule that uses this evidence has to
 say what a falling level or a censored arsenic result means for a stated

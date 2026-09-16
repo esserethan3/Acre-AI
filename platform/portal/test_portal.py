@@ -22,6 +22,10 @@ except (ImportError, RuntimeError) as e:          # starlette's client needs htt
     sys.exit(0)
 
 TMP = tempfile.mkdtemp(prefix="acre-portal-")
+# Removed when the process ends: every run of this suite left its root in
+# /tmp (453 of them, 1.2 GB, on 2026-09-16) and the disk stalled the chain.
+import atexit                                                                 # noqa: E402
+atexit.register(shutil.rmtree, TMP, ignore_errors=True)
 os.environ["ACRE_PORTAL_DB"] = os.path.join(TMP, "portal.sqlite")
 os.environ["ACRE_REPORTS"] = os.path.join(TMP, "reports")
 os.environ["ACRE_INDEX"] = os.path.join(TMP, "index")

@@ -92,7 +92,7 @@ def main() -> None:
     env = dict(os.environ, ACRE_HOOK_ALLOW_LOCAL="1")
     log = open(os.path.join(os.environ["ACRE_REPORTS"] + "-smoke.log"), "w+")
     server = subprocess.Popen([sys.executable, os.path.join(HERE, "app.py"), "--port", str(port)], cwd=HERE, env=env, stdout=log, stderr=subprocess.STDOUT)
-    chrome = None; js_path = None
+    chrome = None; js_path = None; prof = None
     try:
         api = Api(base); up = False
         for _ in range(120):
@@ -385,6 +385,8 @@ def main() -> None:
                 os.unlink(js_path)
             except OSError:
                 pass
+        if prof:
+            shutil.rmtree(prof, ignore_errors=True)        # the browser profile: 11-13 MB a run, left behind before
         log.close()
     print("portal smoke passed" if not _fails else f"{_fails} portal smoke check(s) failed")
     sys.exit(1 if _fails else 0)

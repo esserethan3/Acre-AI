@@ -1091,6 +1091,37 @@ time). A county's pumping is not a permit, not the aquifer's remaining
 storage, not a district's cap, and not what a parcel may pump. Nothing
 scores it.
 
+### Where that water came from
+
+**Source.** The Water Use Survey's county report with reuse
+(`SumFinal_CountyReportWithReuse`), pulled a year at a time through the
+same report viewer as the pumpage series — a Year dropdown, View Report,
+the viewer's own Export → CSV, no login or CAPTCHA.
+`build_water_use_sources.py` caches each year and writes
+`data/water/water_use_sources.json`: per county and year the population
+the survey counted, and each category's total split into groundwater,
+surface water and reuse, 2000 through 2024.
+
+**Reconciliation.** The report repeats the statewide totals on every row
+(the columns suffixed "1"). Those are never read as county values; the
+build sums the 254 counties and compares. Every year and every category
+reconciles exactly, and the population difference is reported rather
+than hidden, so a future refresh that drifts will show it.
+
+**What a parcel gets.** A clause on the county water-use line: "; in
+2024 that water came 20% groundwater, 79% surface water, 1% reuse (8,174
+acre-ft) — municipal mostly surface water; manufacturing mostly surface
+water; the survey counted 5,009,302 people in the county (TWDB water use
+survey county report with reuse) — where the water came from, not a
+permit, and reuse is water used again after treatment, not a new supply".
+
+**What it is not.** A source split is where a county's reported water
+came from in a year, survey responses and TWDB's estimates for
+non-respondents together. It is not a permit, not an entitlement, and
+not a statement that the same source is available to this parcel. Reuse
+in particular is water used again after treatment: counting it as new
+supply would double-count the water it came from. Nothing scores it.
+
 ## State water plan (TWDB 2022) — the county's projected demand and need
 
 `build_water_plan.py` reads the 2022 State Water Plan viewer's statewide

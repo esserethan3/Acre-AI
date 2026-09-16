@@ -9309,13 +9309,15 @@ _WUTMP = tempfile.mkdtemp(); _wupath = os.path.join(_WUTMP, "wu.json")
 with open(_wupath, "w", encoding="utf-8") as fh:
     json.dump({"meta": {"retrieved": "2026-09-16", "twdb_updated": "2026-09-01"}, "counties": _wuc}, fh)
 _wu_path0 = _wu.PATH; _wu.PATH = _wupath; _wu.reload()
+_wu_src_path0 = _wu.SOURCES_PATH                                     # the source split has its own committed store; this line's expectation is the fixture's alone
+_wu.SOURCES_PATH = os.path.join(_WUTMP, "no-such-sources.json"); _wu.reload_sources()
 _wul = _slg.LINES["water_use"]({"parcel.county": "Travis"})
 check(_wul.startswith("county water use: 2024 use 224,587 acre-ft — municipal 209,045 acre-ft (93%), manufacturing 15,409 acre-ft (7%), mining 133 acre-ft (0%); 2000 use 162,798 acre-ft (up 38% to 2024); "
                       "adopted 2026 regional plan demand 2030: 285,882 acre-ft, 2070: 470,613 acre-ft (municipal 470,613 acre-ft in 2070) (TWDB water use survey estimates and adopted regional plan projections, TWDB data of 2026-09-01, read 2026-09-16)")
       and _wul.endswith("never a permit, a supply, or this parcel's use") and _wu.county("de witt county")["history"]["2024"]["total"] == 8212
       and _slg.LINES["water_use"]({"parcel.county": "Nowhere"}) is None and _slg.LINES["water_use"]({}) is None,
       f"the county line reads the latest year's split, the change since the first year and the adopted projections; any county spelling finds its row: {_wul}")
-_wu.PATH = _wu_path0; _wu.reload()
+_wu.PATH = _wu_path0; _wu.reload(); _wu.SOURCES_PATH = _wu_src_path0; _wu.reload_sources()
 if os.path.exists(_wu.PATH):
     _wum = _wu.meta()
     check(_wum.get("counties") == 254 and _wum.get("history_years", [None])[0] == "2000" and "2070" in (_wum.get("projection_years") or []) and _wum.get("twdb_updated")
@@ -9656,6 +9658,52 @@ if os.path.exists(_wr.PATH):
     check(_wrm.get("version") == "wqp-results-1" and _wrm.get("stations", 0) >= 1000 and _wrm.get("results_kept", 0) >= 1000
           and all(all((v.get("min") is None or v["min"] <= v["median"] <= v["max"]) and v.get("n", 0) >= 0 for v in st.values()) for st in list(_wr._load()["stations"].values())[:3000]),
           f"the committed results store keeps min ≤ median ≤ max at every station ({_wrm.get('stations')} stations, {_wrm.get('results_kept')} results)")
+
+# ---------------------------------------------------------------- water use by source: groundwater, surface water and reuse, reconciled against the report's own state totals
+print("build_water_use_sources / wateruse.source_clause: the split parsed, the county line's clause, the state footer used only to reconcile")
+import build_water_use_sources as _bws                               # noqa: E402
+_WSC = ("RWP27DraftDataTimestamp,Year,CountyName,Population,Municipal,Manufacturing,Mining,Power,Irrigation,LiveStock,"
+        "Muni_GW,Muni_SW,Muni_RU,MFG_Gw,MFG_SW,MFG_RU,Mining_GW,Mining_SW,Mining_RU,Power_GW,Power_SW,Power_RU,Irrig_GW,Irrig_SW,Irrig_RU,Livestock_GW,Livestock_SW,Livestock_RU,"
+        "Year1,Population1,Municipal1,Manufacturing1,Mining1,Power1,Irrigation1,LiveStock1\r\n"
+        "run stamp,2024,BASTROP,\"114,931\",\"10,000\",0,0,\"2,000\",500,100,"
+        "\"8,000\",\"2,000\",0,0,0,0,0,0,0,0,\"1,500\",500,400,100,0,100,0,0,"
+        "2024,\"31,290,831\",\"10,010\",0,0,\"2,000\",500,110\r\n"
+        "run stamp,2024,DE WITT,\"20,000\",10,0,0,0,0,10,"
+        "10,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10,0,0,"
+        "2024,\"31,290,831\",\"10,010\",0,0,\"2,000\",500,110\r\n").encode("utf-8")
+_wsr = _bws.parse_csv(_WSC)
+check(len(_wsr) == 2 and _wsr[0]["CountyName"] == "BASTROP" and _bws._num(_wsr[0]["Population"]) == 114931 and _bws._num("") == 0, "the report's quoted thousands and blanks parse")
+_WSTMP = tempfile.mkdtemp()
+_ws_raw0, _ws_man0, _ws_out0 = _bws.RAW, _bws.MANIFEST, _bws.OUT
+_bws.RAW = _WSTMP; _bws.MANIFEST = os.path.join(_WSTMP, "manifest.json")
+with open(os.path.join(_WSTMP, "2024.csv"), "wb") as fh:
+    fh.write(_WSC)
+_bws._save_manifest({"report": "r", "page": "p", "years": {"2024": {"sha256": _bws._sha(_WSC), "fetched": "2026-09-16T14:00Z", "report_stamp": "run stamp"}}})
+_wsm = _bws.build(os.path.join(_WSTMP, "water_use_sources.json"))
+with open(os.path.join(_WSTMP, "water_use_sources.json"), encoding="utf-8") as fh:
+    _wsd = _jw.load(fh)
+check(_wsm["counties"] == 2 and "DeWitt" in _wsd["counties"] and _wsd["counties"]["Bastrop"]["2024"]["municipal"] == [10000, 8000, 2000, 0]
+      and _wsd["counties"]["Bastrop"]["2024"]["steam-electric"] == [2000, 0, 1500, 500] and _wsd["counties"]["Bastrop"]["2024"]["population"] == 114931
+      and "mining" not in _wsd["counties"]["Bastrop"]["2024"] and "manufacturing" not in _wsd["counties"]["Bastrop"]["2024"],
+      f"the split is kept per category as [total, groundwater, surface water, reuse], an all-zero category is dropped, and county spellings meet the boundary file's: {_wsd['counties']['Bastrop']['2024']}")
+check(_wsm["reconciliation"]["years_off"] == "none — every year and category reconciles exactly" and _wsm["reconciliation"]["population"]["2024"] == 114931 + 20000 - 31290831,
+      f"the state footer is read only to reconcile — the counties sum to it exactly, and the population difference is reported rather than hidden: {_wsm['reconciliation']['years_off']}")
+_bws.RAW, _bws.MANIFEST, _bws.OUT = _ws_raw0, _ws_man0, _ws_out0
+_wu_src0 = _wu.SOURCES_PATH
+_wu.SOURCES_PATH = os.path.join(_WSTMP, "water_use_sources.json"); _wu.reload_sources()
+_wsc = _wu.source_clause("bastrop county")
+check(_wsc == ("; in 2024 that water came 67% groundwater, 29% surface water, 4% reuse (500 acre-ft) — municipal mostly groundwater; steam-electric mostly surface water; "
+               "the survey counted 114,931 people in the county (TWDB water use survey county report with reuse) — where the water came from, not a permit, and reuse is water used "
+               "again after treatment, not a new supply"),
+      f"the clause gives the county's split, names which categories lean where, and says reuse is not a new supply: {_wsc}")
+check(_wu.source_clause("Nowhere") == "" and _wu.source_clause(None) == "", "a county with no source record gets no clause")
+_wu.SOURCES_PATH = _wu_src0; _wu.reload_sources()
+if os.path.exists(_wu.SOURCES_PATH):
+    _wsmm = _wu.sources_meta()
+    check(_wsmm.get("version") == "water-use-sources-1" and _wsmm.get("counties") == 254 and _wsmm.get("years", [None])[0] == 2000
+          and _wsmm.get("reconciliation", {}).get("years_off") == "none — every year and category reconciles exactly"
+          and "reuse" in (_wu.source_clause("Lubbock") or "") and "not a new supply" in (_wu.source_clause("Harris") or ""),
+          f"the committed source store covers 254 counties from 2000 and reconciles against the state's own totals ({_wsmm.get('counties')}, {_wsmm.get('years', [None])[:1]})")
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

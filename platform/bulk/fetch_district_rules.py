@@ -92,6 +92,39 @@ TOC = re.compile(r"\.{5,}")
 # flagged and ranked down, never dropped.
 DEFN = re.compile("[\u201c\"][^\u201d\"]{2,60}[\u201d\"]\\s*[-\u2013\u2014]\\s")
 NUMBER = re.compile(r"\d")
+# A document can call itself rules and still not be the district's rules.
+# Calhoun County GCD's site posts "2026 Proposed Rules of the District —
+# Suggested Revisions", whose first page is one commenter's redlines on a
+# draft. Its per-acre figures are a proposal, not a rule, and encoding one
+# would record an outside suggestion as the district's law. Nothing flagged
+# here may be encoded.
+DRAFT = re.compile(r"\b(proposed\s+rules?|draft\s+rules?|redline|suggested\s+revisions?|"
+                   r"for\s+discussion|not\s+yet\s+adopted|comments?\s+and\s+recommendations?)\b", re.I)
+
+
+def draft_marks(text: str, link_text: str, url: str, limit: int = 6) -> list[str]:
+    """Distinct phrases saying this document is a draft.
+
+    Only the link that named it, its URL and its first page are searched. An
+    adopted set of rules routinely describes the PROCEDURE for proposing rules
+    — notice of proposed rules, hearings on them — so scanning the body flags
+    almost everything and says nothing: the first version of this check
+    flagged 42 of 50 documents. What marked Calhoun County's was its own
+    title and the link to it, and that is where the claim lives.
+
+    An empty list is not proof of adoption. It means nothing in the title or
+    the link says otherwise.
+    """
+    first_page = text.split("\f")[0] if text else ""
+    seen: list[str] = []
+    for hay in (link_text or "", url or "", first_page):
+        for m in DRAFT.finditer(hay):
+            v = WS.sub(" ", m.group(0)).strip().lower()
+            if v not in seen:
+                seen.append(v)
+            if len(seen) >= limit:
+                return seen
+    return seen
 
 
 def slug(name: str) -> str:
@@ -238,8 +271,10 @@ def build(limit: int | None = None, pause: float = PAUSE_S, out_path: str = OUT,
             if text is None:
                 entry.update({"readable": False, "reason": why, "passages": {}})
             else:
+                marks = draft_marks(text, doc.get("link_text") or "", doc["url"])
                 entry.update({"readable": True, "characters": len(text),
-                              "pages": text.count("\f") + 1, "passages": passages(text)})
+                              "pages": text.count("\f") + 1, "passages": passages(text),
+                              "looks_like_a_draft": bool(marks), "draft_marks": marks})
         held[name] = entry
         p = entry.get("passages") or {}
         print(f"  {name[:50]:52} {'ok ' if entry.get('readable') else 'no '}"
@@ -260,6 +295,12 @@ def _write(held: dict, out_path: str) -> dict:
         "with_a_production_passage": len(withcap),
         "with_a_per_acre_quantity": len([k for k in read
                                          if "per_acre_quantity" in (held[k].get("passages") or {})]),
+        "looks_like_a_draft": sorted(k for k in read if held[k].get("looks_like_a_draft")),
+        "a_draft_is_not_a_rule": (
+            "a document can call itself rules and still be a proposal. One district's site posts a set of "
+            "proposed rules carrying an outside commenter's redlines; its per-acre figures are a suggestion, "
+            "not law. Any district flagged here is excluded from encoding until an adopted version is read. "
+            "An empty flag is not proof of adoption — it means nothing in what was read says otherwise."),
         "a_per_acre_quantity_is_not_a_cap": (
             "the count above is of documents that state some quantity per acre anywhere in the text. Several of "
             "those are not production caps: an application threshold, a historic-use allocation, an irrigation "

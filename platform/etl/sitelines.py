@@ -59,6 +59,7 @@ import subsidence                                                         # noqa
 import gwdbtest                                                          # noqa: E402
 import sdrwell                                                           # noqa: E402
 import ucmrresults                                                       # noqa: E402
+import gammodel                                                           # noqa: E402
 import waterplan                                                            # noqa: E402
 import watermaster                                                          # noqa: E402
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "bulk"))
@@ -2524,9 +2525,18 @@ def gam_line(r: dict) -> str | None:
     if not names:
         return (f"groundwater model: the centroid{where} lies in no major-aquifer groundwater availability model area TWDB maps (read {vint}) — "
                 "TWDB models the major aquifers; a minor aquifer here may have its own model or none, and no parcel-scale number follows either way")
+    # What TWDB actually publishes for the model, named from the register and
+    # keyed on the boundary's own code. Only the first area that resolves is
+    # described: two overlapping areas would need two sets of files listed and
+    # the line would stop being readable long before it stopped being true.
+    pub = ""
+    for h in hits:
+        pub = gammodel.clause(h.get("GAM_CODE") or "")
+        if pub:
+            break
     return (f"groundwater model: the centroid{where} lies in TWDB's {' and '.join(names)} groundwater availability model area{'s' if len(names) > 1 else ''} "
             f"(TWDB GAM boundaries, read {vint}) — a calibrated regional model of that aquifer exists, which the desired future conditions and modeled "
-            "available groundwater come from; a model cell is miles across and nothing parcel-scale is read from it")
+            f"available groundwater come from; a model cell is miles across and nothing parcel-scale is read from it{pub}")
 
 
 def evaporation_line(r: dict) -> str | None:

@@ -10508,6 +10508,93 @@ if os.path.exists(_ep):
     check(not _consumers,
           f"and nothing parcel-facing reads it while the linkage is unresolved ({_consumers})")
 
+# ---- the GAM register: published model evidence, and nothing read out of it
+#
+# The danger with model data is not that it is wrong, it is that a regional
+# number becomes a parcel promise. So: the register must hold no model output
+# at all, every boundary join must name the documented rule that made it, and
+# the site line must carry TWDB's own regional-scale-only words wherever it
+# names a model.
+_gamp = os.path.join(_REPO, "data", "water", "gam_models.json")
+if os.path.exists(_gamp):
+    with open(_gamp, encoding="utf-8") as _fh:
+        _gam = json.load(_fh)
+    _gm, _gmods = _gam["meta"], _gam["models"]
+    check(_gm["models"] == len(_gmods) >= 30, f"the GAM register holds every published model ({_gm['models']})")
+    _garts = [a for m in _gmods for a in m["artifacts"]]
+    check(len(_garts) == _gm["artifacts"] > 150, f"and every artifact TWDB lists ({len(_garts)})")
+    check(all(a["url"].startswith("http") for a in _garts), "each with an absolute URL")
+    # sizes are the source's, and one missing is null rather than derived
+    _both = [a for a in _garts if a["zipped_bytes"] and a["unzipped_bytes"]]
+    _ratios = [a["unzipped_bytes"] / a["zipped_bytes"] for a in _both]
+    check(len(_both) > 80 and max(_ratios) > 100,
+          f"compression ratios across the table span {min(_ratios):.1f}x to {max(_ratios):,.0f}x — which is why a "
+          "missing size is never derived from the other")
+    check(all((a["zipped_bytes"] is None) or a["size_as_published"] for a in _garts),
+          "and every size keeps the source's own wording beside it")
+    # TWDB's table states two artifacts uncompressing to less than they
+    # compress to, which no archive does. Both figures stay as published and
+    # the pair is flagged rather than swapped or dropped.
+    _imp = _gm["sizes_that_cannot_both_be_right"]
+    _found = [a for a in _garts if a["zipped_bytes"] and a["unzipped_bytes"]
+              and a["unzipped_bytes"] < a["zipped_bytes"]]
+    check(len(_imp) == len(_found) == 2,
+          f"the two self-contradicting sizes in TWDB's table are flagged, not repaired ({len(_imp)})")
+    check(all(i["size_as_published"] and i["why"] for i in _imp),
+          "each keeping the source's wording and saying what is wrong with it")
+    # The page's size and the file's size are different claims. Every artifact
+    # was asked (HEAD, Content-Length, nothing downloaded), and where the two
+    # disagree the register keeps both — planning a download off the page's
+    # numbers would be wrong by gigabytes in both directions.
+    _srv = _gm.get("server_sizes") or {}
+    if _srv:
+        _measured = [a for a in _garts if a.get("server_bytes")]
+        check(len(_measured) == _srv["measured"] == len(_garts),
+              f"every artifact's served size was measured ({len(_measured)} of {len(_garts)})")
+        check("nothing downloaded" in _srv["method"], "by HEAD alone, with nothing downloaded")
+        check(all(a.get("server_checked") for a in _measured), "each stamped with the day it was asked")
+        _off = _srv["published_size_disagrees_by_more_than_a_tenth"]
+        check(_off and all(o["published_zipped_bytes"] and o["server_bytes"] and o["ratio"] for o in _off),
+              f"{len(_off)} artifacts whose page size is out by more than a tenth, each with both figures")
+        check(max(o["ratio"] for o in _off) > 10 and min(o["ratio"] for o in _off) < 0.5,
+              "the page is wrong in both directions — understated and overstated")
+        check(_srv["total_server_bytes"] != _gm["total_zipped_bytes"],
+              "so the served total and the published total are kept as separate numbers")
+    # no model output anywhere in the register
+    _outputish = ("head", "drawdown", "hydraulic_conductivity", "storativity", "transmissivity",
+                  "recharge", "aquifer_top", "aquifer_bottom", "yield")
+    _leak = [k for m in _gmods for k in m if k in _outputish]
+    check(not _leak, f"the register states no model output — no head, drawdown or property ({_leak})")
+    check("regional scale use only" in _gm["scale_disclaimer"],
+          "and carries TWDB's regional-scale-only disclaimer verbatim")
+    # every join names the rule that made it; none is a name match
+    _joins = [b for m in _gmods for b in (m.get("boundaries") or [])]
+    check(_joins and all(b.get("matched_by") for b in _joins),
+          f"every boundary join records the documented rule that made it ({len(_joins)} joins)")
+    check(all("GAM_CODE" in b["matched_by"] or "TWDB_URL" in b["matched_by"] for b in _joins),
+          "and both rules are TWDB's own code or TWDB's own link, never a name")
+    check(len(_joins) == _gm["boundary_polygons_joined"] < _gm["boundary_polygons"],
+          f"{_gm['boundary_polygons_joined']} of {_gm['boundary_polygons']} polygons join; the rest are listed unjoined")
+    check(all(u.get("reason") for u in _gm["boundaries_with_no_download_row"]),
+          "and each unjoined boundary says why rather than being quietly dropped")
+
+    import gammodel as _gmod                                      # noqa: E402
+    _gmod.reload()
+    check(len(_gmod.by_code()) == _gm["boundary_polygons_joined"],
+          "the render-time reader is keyed by the boundary codes that joined")
+    _unj = [u["boundary_code"] for u in _gm["boundaries_with_no_download_row"]]
+    check(all(_gmod.clause(c) == "" for c in _unj),
+          f"an unjoined boundary gets no clause rather than a near-enough model's ({_unj})")
+    check(_gmod.clause("nonesuch") == "", "and an unknown code gets nothing")
+    _gl = _slgw.LINES["groundwater_model"]({"location.lat": 29.7604, "location.lon": -95.3698,
+                                            "parcel.county": "Harris"})
+    if _gl and "lies in TWDB" in _gl:
+        check("regional scale use only" in _gl,
+              "the groundwater_model line quotes TWDB's disclaimer wherever it names a model")
+        check("nothing parcel-scale is read from it" in _gl,
+              "and still says nothing parcel-scale is read from the model")
+        check("a model cell is miles across" in _gl, "and that a cell is miles across")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

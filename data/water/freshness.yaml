@@ -196,6 +196,12 @@ stores:
     builder: "python3 platform/bulk/build_ucmr.py"
 
   # ---- registries and boundaries
+  gam_models.json:
+    source: TWDB GAM Downloads page
+    source_cadence: "edited as a model is revised or a new one is published; several rows carry their own last-updated date"
+    basis: observed
+    recheck_days: 180
+    builder: "python3 platform/bulk/build_gam_registry.py --build"
   gcd_directory.json:
     source: TWDB groundwater conservation district information pages
     source_cadence: "edited as districts change websites, adopt plans or are created"

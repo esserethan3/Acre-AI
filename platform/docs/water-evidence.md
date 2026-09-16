@@ -889,6 +889,72 @@ says which model area holds the centroid — the model the desired future
 conditions and modeled available groundwater come from — and that a model
 cell is miles across, so nothing parcel-scale is read from it.
 
+**What TWDB publishes for that model.** `build_gam_registry.py` reads
+TWDB's GAM Downloads table into `data/water/gam_models.json`: all 32
+published groundwater availability models with every artifact TWDB
+distributes — model file sets, geodatabases, model grids, reports and
+other data, 180 in all — each carrying the compressed and uncompressed
+size TWDB itself states. The totals are the point: **65.6 GB compressed,
+278 GB uncompressed**. That is what "acquire the modelled heads" actually
+costs, and it turns a wish into a plan with numbers in it.
+
+The register is joined to the boundary layer on TWDB's own model code,
+and where the boundary layer writes a code the download table does not
+have (`qcsp_c_czwx` against the table's `czwx_c`), on the model page the
+boundary layer's own `TWDB_URL` field names. Each join records which of
+the two rules made it. Thirteen of the fifteen mapped polygons join; the
+two that do not — the central and southern Gulf Coast, whose pages the
+table no longer lists separately because it now publishes them as one
+combined model — are recorded unjoined with that reason, and the
+render-time reader returns nothing for them rather than reaching for the
+combined model.
+
+**The register holds no model output.** No head, no drawdown, no
+hydraulic conductivity, no storativity, no recharge, no aquifer top or
+bottom. It says which model covers a place and what evidence TWDB
+publishes for it. TWDB's own disclaimer travels with every mention,
+verbatim on the site line: the modelling data "were developed for
+regional scale use only, and should not be used for local scale or
+individual site locations." A model cell is square miles. Reading a
+number out of one of these files for a single tract is a different act,
+and one this platform has not performed.
+
+Sizes stay exactly as TWDB states them. Where TWDB gives only the
+compressed figure the uncompressed one is null, never derived: the ratio
+between the two across this table runs from under 2× to over 3,000×, and
+is not something to interpolate with. Two rows state an uncompressed size
+*smaller* than the compressed one — the Edwards-Trinity (Plateau) and the
+northern Trinity/Woodbine GAM Properties archives — which no archive does.
+Both figures are kept as published and the pair is listed under
+`sizes_that_cannot_both_be_right`, because swapping them would invent a
+fact and dropping one would hide that TWDB's own table disagrees with
+itself there.
+
+**The page's sizes and the files' sizes are different claims.** Every one
+of the 180 artifacts was asked directly — one HTTP HEAD, `Content-Length`
+only, nothing downloaded. All 180 answered. They come to **87.7 GB as
+served against 65.6 GB as published**, and on eleven the page is out by
+more than a tenth, in both directions: the Rustler model's page says
+17 MB and the bucket serves 1.27 GB (75×), the Lower Rio Grande transport
+model's page says 5 GB and the bucket serves 284 MB (0.06×), the Brazos
+River Alluvium model's page says 63 MB and the bucket serves 3.7 GB
+(59×). Planning a download off the published numbers would be wrong by
+gigabytes each way. Both figures are kept in separate fields with the day
+the server was asked; neither is corrected, because a page that misstates
+its own file is a fact about the source and recording it is the register's
+job.
+
+**Where the next acquisition goes.** The register makes the backlog
+arithmetic rather than aspirational. Of the 109 artifacts TWDB gives a
+compressed size for, 54 are 100 MB or less and 93 are 1 GB or less; the
+single largest is 14 GB. The 24 **GAM Properties** archives — TWDB's own
+per-model property datasets, the likeliest home of hydraulic conductivity,
+storativity and layer structure — come to 10.6 GB compressed and 25.6 GB
+uncompressed between them, and 14 of the 24 are 200 MB or less. That is
+the first tranche worth taking, and it is bounded. Nothing has been
+downloaded: this session's disk allowance had under 3 GB free, and an
+artifact is not a dataset until it has been read, parsed and reconciled.
+
 ## Desired future conditions (TWDB 2021 joint planning) — what the districts adopted, verbatim
 
 **Source.** TWDB's per-GMA summaries of the 2021 joint-planning cycle

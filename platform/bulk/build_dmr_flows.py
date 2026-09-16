@@ -47,7 +47,9 @@ import sys
 import urllib.request
 import zipfile
 
-VERSION = "dmr-flows-1"
+import storeio
+
+VERSION = "dmr-flows-2"
 UA = "Mozilla/5.0 (ACRE AI; discharge monitoring)"
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 OUT_PATH = os.path.join(ROOT, "data", "water", "dmr_flows.json")
@@ -165,36 +167,90 @@ def aggregate(rows) -> tuple[dict, dict]:
     return dict(sorted(out.items())), drop
 
 
-def build(fy: int, out_path: str = OUT_PATH, raw_dir: str = RAW_DIR, do_download: bool = True) -> dict:
-    rows_path = extract(fy, raw_dir, do_download)
-    if rows_path is None:
-        raise SystemExit(f"no DMR file for FY{fy} under {raw_dir} and downloading is off")
-    with open(rows_path, encoding="utf-8", newline="") as fh:
-        outfalls, drop = aggregate(csv.DictReader(fh))
+def closed(fy: int, today: _dt.date | None = None) -> bool:
+    """Has federal fiscal year `fy` (October to September) ended?
+
+    A closed year is not a final one: ECHO refreshes every state-year file
+    weekly, and late reports land in years long closed. This answers only
+    whether the year's last monitoring period has passed, which is what
+    makes one year's mean comparable with another's.
+    """
+    return (today or _dt.date.today()) > _dt.date(fy, 9, 30)
+
+
+def build(fy, out_path: str = OUT_PATH, raw_dir: str = RAW_DIR, do_download: bool = True) -> dict:
+    """One store over one or more fiscal years.
+
+    `outfalls` carries the headline summary from the newest CLOSED year, so
+    the figure a site line quotes is a whole year's reporting. Every year
+    asked for, closed or not, is kept under that outfall's `years` — a year
+    still running has fewer monitoring periods in it, and its mean is not
+    the same kind of number as a closed year's.
+    """
+    fys = sorted({fy} if isinstance(fy, int) else set(fy))
+    by_year, drops, rows_seen = {}, {}, {}
+    for y in fys:
+        rows_path = extract(y, raw_dir, do_download)
+        if rows_path is None:
+            raise SystemExit(f"no DMR file for FY{y} under {raw_dir} and downloading is off")
+        with open(rows_path, encoding="utf-8", newline="") as fh:
+            by_year[y], drops[y] = aggregate(csv.DictReader(fh))
+        rows_seen[y] = len(by_year[y])
+
+    shut = [y for y in fys if closed(y)]
+    head_y = max(shut) if shut else max(fys)
+
+    outfalls: dict[str, dict] = {}
+    for key in sorted({k for y in fys for k in by_year[y]}):
+        rec = dict(by_year[head_y].get(key) or {})
+        rec["years"] = {str(y): by_year[y][key] for y in fys if key in by_year[y]}
+        rec["headline_fiscal_year"] = head_y if key in by_year[head_y] else None
+        outfalls[key] = rec
+
     today = _dt.date.today().isoformat()
-    meta = {"version": VERSION, "retrieved": today, "fiscal_year": fy, "period": f"{fy - 1}-10-01 to {fy}-09-30 (federal fiscal year; the file grows weekly until the year closes)",
-            "source_url": ZIP_URL.format(fy=fy), "definitions": "https://echo.epa.gov/tools/data-downloads/icis-npdes-dmr-summary",
+    head = by_year[head_y]
+    meta = {"version": VERSION, "retrieved": today,
+            "fiscal_years": fys, "headline_fiscal_year": head_y,
+            "closed_fiscal_years": shut,
+            "open_fiscal_years": [y for y in fys if y not in shut],
+            "fiscal_year": head_y,
+            "period": f"{head_y - 1}-10-01 to {head_y}-09-30 (federal fiscal year)",
+            "what_closed_means": ("a closed fiscal year is one whose last monitoring period has passed. It is not a final "
+                                  "one: ECHO refreshes every state-year file weekly and late reports land in years long "
+                                  "closed. A year still running holds fewer monitoring periods, so its mean is not "
+                                  "comparable with a closed year's and is never the headline."),
+            "source_urls": {str(y): ZIP_URL.format(fy=y) for y in fys},
+            "source_url": ZIP_URL.format(fy=head_y),
+            "definitions": "https://echo.epa.gov/tools/data-downloads/icis-npdes-dmr-summary",
             "parameter": "50050 Flow, in conduit or thru treatment plant", "units": "million gallons per day (MGD)",
-            "filters": {"feature_type": EXTERNAL_OUTFALL, "monitoring_location": sorted(EFFLUENT_GROSS), "average_bases": AVG_BASES, "maximum_bases": MAX_BASES},
-            "outfalls": len(outfalls), "permits": len({k.split("/")[0] for k in outfalls}), "with_average": sum(1 for s in outfalls.values() if "avg" in s),
-            "with_maximum": sum(1 for s in outfalls.values() if "max" in s), "dropped_rows": drop,
+            "filters": {"feature_type": EXTERNAL_OUTFALL, "monitoring_location": sorted(EFFLUENT_GROSS),
+                        "average_bases": AVG_BASES, "maximum_bases": MAX_BASES},
+            "outfalls": len(head), "permits": len({k.split("/")[0] for k in head}),
+            "with_average": sum(1 for s in head.values() if "avg" in s),
+            "with_maximum": sum(1 for s in head.values() if "max" in s),
+            "outfalls_any_year": len(outfalls),
+            "outfalls_by_year": {str(y): rows_seen[y] for y in fys},
+            "dropped_rows": drops[head_y],
+            "dropped_rows_by_year": {str(y): drops[y] for y in fys},
             "note": ("what each permittee reported to its regulator for the monitoring periods in the fiscal year: a mean of the reported average-type "
                      "flows, their range, the highest maximum-type reading and the stated limit on the average base. Not plant capacity, not spare "
                      "capacity, not a will-serve, not a stream measurement. Read at render time by the outfalls line through dmrflow.py.")}
-    os.makedirs(os.path.dirname(out_path), exist_ok=True)
-    with open(out_path + ".tmp", "w", encoding="utf-8") as fh:
-        json.dump({"meta": meta, "outfalls": outfalls}, fh, separators=(",", ":"))
-    os.replace(out_path + ".tmp", out_path)
+    storeio.write_json(out_path, {"meta": meta, "outfalls": outfalls})
     return meta
 
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("--fy", type=int, default=2025)
+    ap.add_argument("--fy", default="2024,2025,2026",
+                    help="one fiscal year or a comma-separated list; the newest CLOSED one becomes the headline")
     ap.add_argument("--no-download", action="store_true")
     a = ap.parse_args(argv)
-    m = build(a.fy, do_download=not a.no_download)
-    print(f"FY{m['fiscal_year']}: {m['outfalls']} outfalls of {m['permits']} permits ({m['with_average']} with average flows, {m['with_maximum']} with maxima); dropped {m['dropped_rows']} → {OUT_PATH}")
+    m = build([int(y) for y in str(a.fy).split(",") if y.strip()], do_download=not a.no_download)
+    print(f"FY{m['fiscal_years']}, headline FY{m['headline_fiscal_year']}"
+          + (f" (FY{m['open_fiscal_years']} still open)" if m["open_fiscal_years"] else "")
+          + f": {m['outfalls']} outfalls of {m['permits']} permits in the headline year "
+            f"({m['with_average']} with average flows, {m['with_maximum']} with maxima), "
+            f"{m['outfalls_any_year']} across all years; dropped {m['dropped_rows']} → {OUT_PATH}")
     return 0
 
 

@@ -794,7 +794,7 @@ PND pending…) and stay beside their documented words.
 
 ### Reported discharges on the same line
 
-`build_dmr_flows.py` streams one federal fiscal year of Texas discharge
+`build_dmr_flows.py` streams one or more federal fiscal years of Texas discharge
 monitoring reports (ECHO's per-state `TX_FY20nn_NPDES_DMRS_LIMITS.zip`,
 374 MB unzipped, read without extracting; the flow rows are kept beside it
 under `data/water/raw/echo/`, never in git) and keeps the flow parameter
@@ -818,6 +818,23 @@ ending 2025-01-31) (EPA ECHO discharge monitoring reports, read
 capacity, not spare capacity and not a will-serve". Influent, internal
 outfalls, process-stage locations and no-discharge periods are dropped
 and counted in the store's metadata. Nothing scores it.
+
+Three fiscal years are held — FY2024, FY2025, FY2026 — and which one the headline quotes
+is a decision, not a default. A federal fiscal year runs October to
+September, so on 2026-09-16 FY2026 has not closed; the store's headline
+figures come from FY2025, the newest year whose last monitoring period
+has passed, and every year asked for sits under that outfall's `years`.
+Closed is not the same as final: ECHO refreshes every state-year file
+weekly and late reports land in years long closed, so the store says
+"closed" and never "final". Across the three years 3,998 outfalls appear
+at least once against 3,641 in the headline year alone. After the
+headline clause the `outfalls` line appends `dmrflow.history_clause`: ",
+and in the other years held: FY2024 averaged 3.44 MGD over 11 periods,
+FY2026 averaged 1.72 MGD over 11 periods (a fiscal year still running) —
+each year is what was reported in it, not a trend". The years are listed
+and never differenced, because in this data a year can show a higher mean
+for having two reported monitoring periods instead of twelve, which is a
+fact about reporting and not about discharge.
 
 ## Groundwater contamination cases (Texas Groundwater Protection Committee) — files near the parcel
 

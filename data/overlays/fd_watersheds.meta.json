@@ -1,0 +1,9 @@
+{
+ "source": "Texas Commission on Environmental Quality \u2014 Water Rights Viewer",
+ "source_url": "https://gisweb.tceq.texas.gov/arcgis/rest/services/WaterRights/WaterRightsViewer/MapServer/5",
+ "vintage": "TCEQ map service as read 2026-09-16",
+ "retrieved": "2026-09-16",
+ "features": 56,
+ "simplify_tolerance_m": 100,
+ "note": "TCEQ final-determination watersheds of the surface-water rights adjudication. FDWS_LABEL is the watershed's name. The proceeding that settled the basin's rights, never a right or water for a parcel. Read at render time by the water-rights line."
+}

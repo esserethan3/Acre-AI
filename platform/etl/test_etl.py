@@ -8584,6 +8584,66 @@ if _pa.has_layer() and os.path.exists(_pa_sys):
     check(_pa.meta().get("features", 0) >= 4000 and any(a["pwsid"] == "TX2270001" for a in _paau) and (_pa.system("TX2270001") or {}).get("type") == "CWS",
           f"the committed layer puts downtown Austin in TX2270001's area and SDWIS knows it as a community system: {[a['pwsid'] for a in _paau]}")
 
+# ---------------------------------------------------------------- state water plan: the county's projections, said as projections
+print("waterplan.county / water-plan line")
+import tempfile as _tfwp, json as _jwp                                  # noqa: E402
+import build_water_plan as _bwp                                         # noqa: E402
+import waterplan as _wp                                                 # noqa: E402
+_wprow = lambda name, typ, cty, pre, vals: {"EntityId": "1", "EntityName": name, "WugType": typ, "WugRegion": "K", "WugCounty": cty, "EntityIsSplit": "N", **{f"{pre}{d}": str(v) for d, v in zip(_bwp.DECADES, vals)}}
+_wps = _bwp.summarize(needs=[_wprow("AUSTIN", "MUNICIPAL", "TRAVIS", "N", [0, 100, 200, 300, 400, 500]), _wprow("FARM A", "IRRIGATION", "TRAVIS", "N", [0, 0, 0, 0, 0, 0]), _wprow("X", "MUNICIPAL", "LOVING", "N", [0] * 6)],
+                      demands=[_wprow("AUSTIN", "MUNICIPAL", "TRAVIS", "D", [1000, 1100, 1200, 1300, 1400, 1500]), _wprow("FARM A", "IRRIGATION", "TRAVIS", "D", [50] * 6), _wprow("X", "MUNICIPAL", "LOVING", "D", [10] * 6)],
+                      existing=[{**_wprow("AUSTIN", "MUNICIPAL", "TRAVIS", "WS", [600] * 6), "SourceName": "LAKE"}, {**_wprow("AUSTIN", "MUNICIPAL", "TRAVIS", "WS", [400, 400, 400, 400, 400, 400]), "SourceName": "WELLS"},
+                                {**_wprow("FARM A", "IRRIGATION", "TRAVIS", "WS", [50] * 6), "SourceName": "RIVER"}, {**_wprow("X", "MUNICIPAL", "LOVING", "WS", [20] * 6), "SourceName": "WELLS"}],
+                      population=[_wprow("AUSTIN", "MUNICIPAL", "TRAVIS", "P", [1000, 1100, 1200, 1300, 1400, 1500]), _wprow("X", "MUNICIPAL", "LOVING", "P", [10] * 6)])
+_wpt = _wps["Travis"]
+check(set(_wps) == {"Travis", "Loving"} and _wpt["demand"]["TOTAL"]["2030"] == 1150.0 and _wpt["need"]["TOTAL"]["2070"] == 500.0 and _wpt["supply"]["TOTAL"]["2030"] == 1050.0
+      and _wpt["population"]["2070"] == 1500 and _wpt["top_needs"]["2070"] == [{"name": "AUSTIN", "type": "MUNICIPAL", "af": 500.0}] and "2030" in _wpt["top_needs"] and _wps["Loving"]["need"]["TOTAL"]["2070"] == 0.0,
+      f"rows sum by county and type with supply summed over sources; the largest needs are kept by group: {_wpt['demand']['TOTAL']}")
+_wptmp = _tfwp.mkdtemp()
+with open(os.path.join(_wptmp, "water_plan.json"), "w", encoding="utf-8") as fh:
+    _jwp.dump({"meta": {"plan": "2022 State Water Plan", "retrieved": "2026-09-16"}, "counties": _wps}, fh)
+_wp_path = _wp.PATH; _wp.PATH = os.path.join(_wptmp, "water_plan.json"); _wp.reload()
+check((_wp.county("travis") or {}).get("population", {}).get("2030") == 1100 and _wp.county("Travis County") is _wp.county("TRAVIS") and _wp.county("Nowhere") is None and _wp.county(None) is None
+      and _wp.leading_need_types(_wp.county("Travis"), 2070) == [("municipal", 500.0)], "the county reads by any spelling; the leading need types are positive only")
+_wpl1 = _slg.LINES["water_plan"]({"parcel.county": "Travis"})
+check(_wpl1.startswith("state water plan: Travis County's water user groups project demand of 1,150 acre-ft/yr in 2030 and 1,550 in 2070 against existing supply of 1,050 in 2030; identified needs — the demand of groups short of their own existing supply — of 100 acre-ft/yr in 2030 (municipal 100) and 500 in 2070 (municipal 500); the largest 2070 needs by group: AUSTIN (municipal, 500) (TWDB 2022 State Water Plan, read 2026-09-16)")
+      and "not a permit, not supply available to this parcel and not a finding about it" in _wpl1 and "owner" not in _wpl1.lower(), f"the line says the county's demand, supply, needs and who leads them, and what it is not: {_wpl1}")
+_wpl2 = _slg.LINES["water_plan"]({"parcel.county": "Loving"})
+check("no identified need in any decade — every group projects its existing supply to meet its demand" in _wpl2 and _slg.LINES["water_plan"]({"parcel.county": "Nowhere"}) is None and _slg.LINES["water_plan"]({}) is None,
+      f"no need is said as none under the plan's assumptions; an unknown county or none is no line: {_wpl2}")
+_wp.PATH = _wp_path; _wp.reload()
+if os.path.exists(_wp_path):
+    _wpc = _wp.county("Travis") or {}
+    check(_wp.meta().get("counties") == 254 and _wpc.get("population", {}).get("2030", 0) > 1_000_000 and _wpc.get("need", {}).get("TOTAL", {}).get("2070", 0) > 0,
+          "the committed plan carries all 254 counties and Travis's projections")
+
+# ---------------------------------------------------------------- watermaster: how diversions are administered, said as administration
+print("watermaster.area_at / watermaster line")
+import tempfile as _tfwm, json as _jwm                                  # noqa: E402
+import watermaster as _wm                                               # noqa: E402
+_wmtmp = _tfwm.mkdtemp()
+with open(os.path.join(_wmtmp, "watermaster.geojson"), "w", encoding="utf-8") as fh:
+    _jwm.dump({"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"WM_AREA": "Brazos"}, "geometry": _sqr(-98.0, 30.0, -97.0, 30.5), "bbox": [-98.0, 30.0, -97.0, 30.5]}]}, fh)
+with open(os.path.join(_wmtmp, "fd_watersheds.geojson"), "w", encoding="utf-8") as fh:
+    _jwm.dump({"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"FDWS_LABEL": "Brazos III", "FD_WS": "BRAZOS_III"}, "geometry": _sqr(-99.0, 29.0, -96.0, 31.0), "bbox": [-99.0, 29.0, -96.0, 31.0]}]}, fh)
+with open(os.path.join(_wmtmp, "watermaster.meta.json"), "w", encoding="utf-8") as fh:
+    _jwm.dump({"retrieved": "2026-09-16", "features": 1}, fh)
+_wm_ov = _wm._ov
+_wm._ov = _ft.lru_cache(maxsize=1)(lambda: _OVC(_wmtmp))
+check(_wm.area_at(30.25, -97.5) == "Brazos" and _wm.area_at(30.75, -97.5) == "" and _wm.fd_watershed_at(30.75, -97.5) == "Brazos III" and _wm.fd_watershed_at(35.0, -97.5) == ""
+      and _wm.area_at(None, 1) is None, "inside is the area's name, outside is empty, no coordinates is None")
+_wml1 = _slg.LINES["watermaster"]({"location.lat": 30.25, "location.lon": -97.5, "parcel.county": "McLennan"})
+check(_wml1.startswith("surface-water administration: the centroid in McLennan County lies in the Brazos Watermaster area, where TCEQ's watermaster allocates, monitors and enforces diversions under the existing rights; adjudication watershed Brazos III (TCEQ Water Rights Viewer, read 2026-09-16)")
+      and "not a right, a permit or water attached to this parcel" in _wml1 and "owner" not in _wml1.lower(), f"inside an area the line names it and what it is not: {_wml1}")
+_wml2 = _slg.LINES["watermaster"]({"location.lat": 30.75, "location.lon": -97.5})
+check(_wml2.startswith("surface-water administration: the centroid lies in none of TCEQ's four watermaster areas (Rio Grande, South Texas, Concho, Brazos); diversions here are administered through TCEQ's water-rights permitting without a watermaster; adjudication watershed Brazos III")
+      and "outside every final-determination watershed" in _slg.LINES["watermaster"]({"location.lat": 35.0, "location.lon": -97.5}) and _slg.LINES["watermaster"]({}) is None,
+      f"outside the areas is said as administered without a watermaster: {_wml2}")
+_wm._ov = _wm_ov
+if os.path.exists(os.path.join(os.path.dirname(BULK), "..", "data", "overlays", "watermaster.geojson")):
+    check(_wm.area_at(31.55, -97.15) == "Brazos" and _wm.fd_watershed_at(31.55, -97.15) == "Brazos III" and _wm.area_at(30.27, -97.74) == "" and _wm.fd_watershed_at(30.27, -97.74) == "Lower Colorado",
+          "the committed layers put Waco in the Brazos area and Brazos III, and Austin in no area and the Lower Colorado")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

@@ -33,6 +33,8 @@ import floodstages                                                          # no
 import disposal                                                             # noqa: E402
 import evaporation                                                          # noqa: E402
 import pwsarea                                                              # noqa: E402
+import waterplan                                                            # noqa: E402
+import watermaster                                                          # noqa: E402
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "bulk"))
 try:
     from roads_bulk import ROAD_SYS                                        # noqa: E402
@@ -1582,6 +1584,33 @@ def surface_rights_line(r: dict) -> str | None:
             "it confers nothing on this parcel, and whether water is available to appropriate or a right is for sale is a TCEQ and Water Availability Model question")
 
 
+def watermaster_line(r: dict) -> str | None:
+    """Whether the centroid lies in one of TCEQ's four watermaster areas and
+    which adjudication watershed holds it (watermaster.py, read at render
+    time from location.lat, location.lon; the county named from
+    parcel.county). How surface-water diversions are administered here —
+    never a right, a permit or water attached to this parcel."""
+    lat, lon = r.get("location.lat"), r.get("location.lon")
+    if lat is None or lon is None:
+        return None
+    wm = watermaster.area_at(lat, lon)
+    if wm is None:
+        return None
+    fd = watermaster.fd_watershed_at(lat, lon)
+    vint = watermaster.meta().get("retrieved") or "undated"
+    cty = r.get("parcel.county")
+    where = f" in {cty} County" if _named(cty) else ""
+    if wm:
+        head = (f"surface-water administration: the centroid{where} lies in the {wm} Watermaster area, where TCEQ's watermaster allocates, "
+                "monitors and enforces diversions under the existing rights")
+    else:
+        head = (f"surface-water administration: the centroid{where} lies in none of TCEQ's four watermaster areas (Rio Grande, South Texas, Concho, Brazos); "
+                "diversions here are administered through TCEQ's water-rights permitting without a watermaster")
+    fdp = f"; adjudication watershed {fd}" if fd else ("; outside every final-determination watershed TCEQ maps" if fd == "" else "")
+    return (head + fdp + f" (TCEQ Water Rights Viewer, read {vint}) — how diversions are administered, not a right, a permit or water attached to this parcel; "
+            "the water-rights line names the nearest mapped right and the rights line's terms are that holder's")
+
+
 def ccn_release_line(r: dict) -> str | None:
     """CCN-release screening (ccnrelease.py, read at render time): whether a
     bounded water or sewer certificate covers the centroid, which acreage
@@ -1856,6 +1885,41 @@ def water_system_line(r: dict) -> str | None:
             f"the boundary: not a will-serve commitment, not an available-capacity figure and not a tap; the system's own capacity statement is the record to request{ccn_note}")
 
 
+def water_plan_line(r: dict) -> str | None:
+    """The county's 2022 State Water Plan projections (waterplan.py, read at
+    render time from parcel.county): total demand and identified need in
+    2030 and 2070, the need types that lead, and the largest water user
+    group needs. Planning projections summed by county — never a permit,
+    a supply available to this parcel, or a finding about it."""
+    cty = r.get("parcel.county")
+    if not _named(cty):
+        return None
+    c = waterplan.county(cty)
+    if not c:
+        return None
+    m = waterplan.meta()
+    plan, vint = m.get("plan") or "State Water Plan", m.get("retrieved") or "undated"
+    dem, need, sup = (c.get("demand") or {}).get("TOTAL") or {}, (c.get("need") or {}).get("TOTAL") or {}, (c.get("supply") or {}).get("TOTAL") or {}
+    d30, d70 = dem.get("2030", 0.0), dem.get("2070", 0.0)
+    n30, n70 = need.get("2030", 0.0), need.get("2070", 0.0)
+    s30 = sup.get("2030", 0.0)
+    lead30 = waterplan.leading_need_types(c, 2030)
+    lead70 = waterplan.leading_need_types(c, 2070)
+    top = (c.get("top_needs") or {}).get("2070") or []
+    head = (f"state water plan: {cty} County's water user groups project demand of {d30:,.0f} acre-ft/yr in 2030 and {d70:,.0f} in 2070 "
+            f"against existing supply of {s30:,.0f} in 2030")
+    if n30 > 0 or n70 > 0:
+        who30 = f" ({', '.join(f'{t} {v:,.0f}' for t, v in lead30)})" if lead30 else ""
+        who70 = f" ({', '.join(f'{t} {v:,.0f}' for t, v in lead70)})" if lead70 else ""
+        body = f"; identified needs — the demand of groups short of their own existing supply — of {n30:,.0f} acre-ft/yr in 2030{who30} and {n70:,.0f} in 2070{who70}"
+        if top:
+            body += "; the largest 2070 needs by group: " + ", ".join(f"{e['name']} ({waterplan.type_word(e['type'])}, {e['af']:,.0f})" for e in top)   # the plan's own spelling
+    else:
+        body = "; no identified need in any decade — every group projects its existing supply to meet its demand under the plan's drought-of-record assumptions"
+    return (head + body + f" (TWDB {plan}, read {vint}) — regional planning projections for water user groups summed by county, "
+            "not a permit, not supply available to this parcel and not a finding about it; the water-system and CCN lines say who serves here")
+
+
 def disposal_wells_line(r: dict) -> str | None:
     """RRC-mapped injection and disposal well points near the centroid
     (disposal.py, read at render time from location.lat, location.lon; the
@@ -1958,8 +2022,10 @@ LINES = {
     "groundwater_evidence": groundwater_evidence_line,
     "groundwater_planning": groundwater_planning_line,
     "water_rights": surface_rights_line,
+    "watermaster": watermaster_line,
     "ccn_release": ccn_release_line,
     "water_system": water_system_line,
+    "water_plan": water_plan_line,
     "gauge": gauge_line,
     "reservoir": reservoir_line,
     "drought": drought_line,

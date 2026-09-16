@@ -432,6 +432,49 @@ area the line says so and says it is not evidence that none could serve.
 A boundary is the utility's own drawing on a date; the CCN is the legal
 right; neither is capacity. No score reads it.
 
+## State water plan (TWDB 2022) — the county's projected demand and need
+
+`build_water_plan.py` reads the 2022 State Water Plan viewer's statewide
+CSVs (3,340 water user group rows: demand, identified need, existing
+supply by source and population for 2020–2070, each row already split by
+county and region where a group spans them), sums them by county and
+water-use type, keeps each county's three largest 2030 and 2070 needs by
+group, and writes `data/water/water_plan.json`. `waterplan.py` reads the
+parcel's county at render time and the `water_plan` site line reads
+"state water plan: Travis County's water user groups project demand of …
+acre-ft/yr in 2030 and … in 2070 against existing supply of … in 2030;
+identified needs — demand beyond existing supply — of … in 2030
+(municipal …) and … in 2070 (…); the largest 2070 needs by group: …
+(TWDB 2022 State Water Plan, read 2026-09-16) — regional planning
+projections for water user groups summed by county, not a permit, not
+supply available to this parcel and not a finding about it; the
+water-system and CCN lines say who serves here". A county with no
+identified need is said as one whose groups project supply to meet
+demand under the plan's drought-of-record assumptions. The 2027 plan's
+draft tables sit beside these on the viewer and are not carried until
+adopted. No score reads it.
+
+## Watermaster areas (TCEQ) — how diversions are administered here
+
+`build_watermaster.py` reads the Water Rights Viewer's four watermaster
+areas (Rio Grande, South Texas, Concho, Brazos) and 56 final-determination
+watersheds into `data/overlays/watermaster.geojson` and
+`fd_watersheds.geojson` (simplified at the service to about 100 m).
+`watermaster.py` looks the centroid up at render time and the
+`watermaster` site line reads "surface-water administration: the centroid
+in McLennan County lies in the Brazos Watermaster area, where TCEQ's
+watermaster allocates, monitors and enforces diversions under the
+existing rights; adjudication watershed Brazos III (TCEQ Water Rights
+Viewer, read 2026-09-16) — how diversions are administered, not a right, a
+permit or water attached to this parcel; the water-rights line names the
+nearest mapped right and the rights line's terms are that holder's".
+Outside the four areas the line says diversions are administered through
+TCEQ's permitting without a watermaster. TCEQ maps the Rio Grande area as
+a corridor along the river and its reservoirs (about a tenth of its
+bounding box), so a parcel in a border county a few miles from the river
+reads as outside it; the layer's answer is reported as the layer's. No
+score reads it.
+
 ## Not yet built (in order)
 
 1. Utility capacity figures (reported capacity, available capacity, tap
@@ -447,10 +490,7 @@ right; neither is capacity. No score reads it.
 3. The DFC statements themselves (per GMA, aquifer and district), once a
    reading per layout is written and checked; and GMA 5's MAG when TWDB
    publishes a readable summary.
-4. Remaining district rules, the state water plan's needs by
-   county (TWDB's projections live in a script-driven application; no bulk
-   file found on 2026-09-15), coastal and levee layers,
-   tariffs, State Water Plan shortages (release and vintage to be confirmed),
+4. Remaining district rules, coastal and levee layers, tariffs,
    wastewater utilization, SSURGO water table (the map-unit key is not
    stamped, so the water-table depth, flooding and ponding frequencies in
    NRCS's `muaggatt` table wait for a soil-pass change once the chain is

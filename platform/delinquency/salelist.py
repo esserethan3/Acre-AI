@@ -564,7 +564,14 @@ def run_county(county: str, cfg: dict, rows: list, source: dict, *, dry: bool = 
     # minimum count stand in.
     if records:
         verified, mr = geo["agrees"], report["match_rate"]
-        if report["attached"] == 0:
+        if keys.parcel_count == 0:
+            # No index means nothing could attach; that is not a finding
+            # about the identifier, and saying so keeps a measured rule from
+            # reading as a wrong one until build_index reaches the county.
+            qa["findings"].append({"severity": "FAIL", "message":
+                f"this county has no parcel index yet (platform/bulk/build_index.py --county {county}), so none of the "
+                f"{len(records)} live listings could attach; the identifier is not measured here; nothing is published"})
+        elif report["attached"] == 0:
             qa["findings"].append({"severity": "FAIL", "message":
                 f"none of the {len(records)} live listings matched a parcel — the account identifier does not line up with "
                 f"this county's apn (or the crosswalk does not reach it); nothing is published"})

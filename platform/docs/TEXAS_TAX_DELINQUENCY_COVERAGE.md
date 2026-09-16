@@ -39,10 +39,10 @@ Three delinquent-tax counsel firms publish the properties they have in the forec
 
 | Signal | Counties | Parcels named | Means |
 |---|---:|---:|---|
-| Sale list names parcels, gate passed | 67 | 3,375 | the delinquent-tax counsel's tax-sale list names parcels here and the run's gate passed (reports/tax_delinquency/<fips>_sales_qa.json publishable, at least one listing attached to a parcel) — a partial signal about the parcels it names, not coverage of the county, and not one of the seven |
-| …and the stage is in the ACRE index | 19 | — | the index a customer's search reads carries parcel.tax_sale_stage on at least one parcel, and sales artifact → county file → index are in that order of age |
+| Sale list names parcels, gate passed | 69 | 3,392 | the delinquent-tax counsel's tax-sale list names parcels here and the run's gate passed (reports/tax_delinquency/<fips>_sales_qa.json publishable, at least one listing attached to a parcel) — a partial signal about the parcels it names, not coverage of the county, and not one of the seven |
+| …and the stage is in the ACRE index | 21 | — | the index a customer's search reads carries parcel.tax_sale_stage on at least one parcel, and sales artifact → county file → index are in that order of age |
 
-Linebarger: last complete read 2026-09-15, 59 counties, 3,155 parcels; MVBA: last complete read 2026-09-15, 7 counties, 175 parcels; PBFCM: last complete read —, 3 counties, 45 parcels — **the last attempt (2026-09-16) failed and published nothing:** a county document was not accepted; every county's signal stands on its previous read. A match is made on the county's identifier basis (crosswalk, measured rule, registry statement, or verbatim equality); the *Within 2 km* column is proximity corroboration — the listing's geocoded point against the matched parcel's centroid — which can only detach a match, never make one, and is blank where a publisher's list carries no point.
+Linebarger: last complete read 2026-09-15, 59 counties, 3,155 parcels; MVBA: last complete read 2026-09-15, 7 counties, 175 parcels; PBFCM: last complete read —, 5 counties, 62 parcels — **the last attempt (2026-09-16) failed and published nothing:** a county document was not accepted; every county's signal stands on its previous read. A match is made on the county's identifier basis (crosswalk, measured rule, registry statement, or verbatim equality); the *Within 2 km* column is proximity corroboration — the listing's geocoded point against the matched parcel's centroid — which can only detach a match, never make one, and is blank where a publisher's list carries no point.
 
 | County | Source | Listings | Attached | Parcels named | Basis | Within 2 km | Gate | In ACRE | Read |
 |---|---|---:|---:|---:|---|---:|---|---|---|
@@ -60,8 +60,9 @@ Linebarger: last complete read 2026-09-15, 59 counties, 3,155 parcels; MVBA: las
 | Caldwell | Linebarger | 4 | 2 | 2 | crosswalk | 100% | passed | no: no index for this county | 2026-09-14 |
 | Cameron | Linebarger | 79 | 76 | 76 | rule | 100% | passed | yes | 2026-09-14 |
 | Camp | Linebarger | 1 | 1 | 1 | crosswalk | 100% | passed | no: no index for this county | 2026-09-14 |
-| Cass | Linebarger | 43 | 42 | 42 | rule | 100% | passed | yes | 2026-09-14 |
+| Cass | Linebarger | 45 | 44 | 42 | rule | 100% | passed | yes | 2026-09-14 |
 | Cherokee | Linebarger | 10 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
+| Clay | PBFCM | 8 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
 | Coleman | Linebarger | 8 | 8 | 8 | default | 100% | passed | no: no index for this county | 2026-09-14 |
 | Collin | Linebarger | 1 | 1 | 1 | rule | 100% | passed | yes | 2026-09-14 |
 | Concho | Linebarger | 2 | 2 | 0 | — | — | not published | no: no sale-list signal | — |
@@ -89,7 +90,7 @@ Linebarger: last complete read 2026-09-15, 59 counties, 3,155 parcels; MVBA: las
 | Hays | Linebarger | 10 | 6 | 6 | default | 100% | passed | yes | 2026-09-14 |
 | Henderson | Linebarger | 13 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
 | Hidalgo | Linebarger, PBFCM | 66 | 66 | 66 | default; rule | 100% | passed | yes | 2026-09-16 |
-| Hill | MVBA | 58 | 58 | 58 | crosswalk | — | passed | no: no index for this county | 2026-09-14 |
+| Hill | MVBA | 87 | 58 | 58 | crosswalk | — | passed | no: no index for this county | 2026-09-14 |
 | Hopkins | Linebarger | 1 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
 | Houston | Linebarger | 3 | 3 | 3 | crosswalk | 100% | passed | no: no index for this county | 2026-09-15 |
 | Hunt | Linebarger | 66 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
@@ -98,6 +99,7 @@ Linebarger: last complete read 2026-09-15, 59 counties, 3,155 parcels; MVBA: las
 | Jefferson | Linebarger | 223 | 221 | 221 | default | 100% | passed | no: no index for this county | 2026-09-14 |
 | Jim Hogg | Linebarger | 7 | 5 | 0 | — | — | not published | no: no sale-list signal | — |
 | Jim Wells | Linebarger | 23 | 22 | 22 | default | 100% | passed | no: no index for this county | 2026-09-14 |
+| Johnson | PBFCM | 4 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
 | Kaufman | Linebarger | 12 | 11 | 11 | crosswalk | 100% | passed | no: no index for this county | 2026-09-14 |
 | Kerr | Linebarger | 9 | 7 | 7 | default | 100% | passed | no: no index for this county | 2026-09-14 |
 | Kleberg | Linebarger | 7 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
@@ -116,6 +118,7 @@ Linebarger: last complete read 2026-09-15, 59 counties, 3,155 parcels; MVBA: las
 | Maverick | Linebarger | 14 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
 | McLennan | Linebarger | 48 | 41 | 41 | default | 87% | passed | no: no index for this county | 2026-09-14 |
 | Midland | MVBA | 19 | 18 | 18 | crosswalk | — | passed | yes | 2026-09-14 |
+| Mitchell | PBFCM | 11 | 11 | 11 | rule | — | passed | yes | 2026-09-16 |
 | Montague | Linebarger | 7 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
 | Montgomery | Linebarger | 87 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
 | Morris | Linebarger | 6 | 5 | 5 | crosswalk | 100% | passed | no: no index for this county | 2026-09-15 |
@@ -147,6 +150,7 @@ Linebarger: last complete read 2026-09-15, 59 counties, 3,155 parcels; MVBA: las
 | Val Verde | Linebarger | 33 | 31 | 31 | rule | 100% | passed | no: no index for this county | 2026-09-14 |
 | Van Zandt | Linebarger | 4 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
 | Victoria | Linebarger | 55 | 45 | 45 | rule | 98% | passed | no: no index for this county | 2026-09-14 |
+| Waller | PBFCM | 6 | 6 | 6 | rule | — | passed | yes | 2026-09-16 |
 | Wilson | Linebarger | 4 | 3 | 0 | — | — | not published | no: no sale-list signal | — |
 | Wise | Linebarger | 15 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
 | Wood | Linebarger | 17 | 15 | 15 | crosswalk | 100% | passed | no: no index for this county | 2026-09-15 |

@@ -1122,6 +1122,63 @@ not a statement that the same source is available to this parcel. Reuse
 in particular is water used again after treatment: counting it as new
 supply would double-count the water it came from. Nothing scores it.
 
+## Well tests — what one well produced, and what kind of test said so
+
+**Source.** `WellTest`, the one table in the TWDB Groundwater Database
+that records production: test type, yield in gallons per minute,
+drawdown in decimal feet below the static level and duration in decimal
+hours, per TWDB's own column descriptions.
+`build_gwdb_welltest.py` keeps every row into
+`data/water/gwdb_welltest.json` — 7,749 tests at 7,291
+wells.
+
+**The defect this closed.** `gwdb_bulk` already stamped the nearest
+tested well's latest yield on every parcel, and the site line rendered it
+as "a pump test … yielded". The table says otherwise: only
+2,270 of the rows are recorded as `Pump`. 1,227 are
+`Jetted` and 266 `Bailer` — figures taken while the hole was
+being made — 845 are `Estimated`, which are not
+measurements at all, and 2,593 are `Unknown`. Calling all of
+them pump tests overstated every one. The line now names the recorded
+type, matching the four values the stamp carries — date, yield, drawdown
+and duration — back to their own row in the same table. Where two rows
+share all four and disagree on type, the type is left unsaid rather than
+picked.
+
+**The reported form.** The Yield column is free text. Most rows are a
+plain number, 221 are written "30+", which is a
+lower bound, 3 are written "170+-", which is
+approximate, and 127 are bands like "15-20". Each is
+kept as what it is and none becomes a midpoint presented as a
+measurement. 11 rows whose yield is a
+fraction, a slash or a word are dropped with their raw values recorded
+('1/2', '1/4', '30/50', '95/100', '?', 'APP 100', 'CAVE', 'CAVE ?', 'N/A', 'undterm', 'unknown') rather than guessed
+at, and 20 rows the source repeats exactly
+are counted once.
+
+**Specific capacity.** Yield divided by drawdown, gallons per minute per
+foot, computed only where a `Pump` test reports both an exact yield and
+a positive drawdown — 1,715 tests. The ratio
+means nothing for a bailed hole or an estimate, so it is not computed
+there. It is a single-point ratio from one test, not a transmissivity
+and not a well efficiency.
+
+**County distributions.** Pump tests with an exact yield only, published
+per county and aquifer where at least five such tests exist;
+94 counties qualify. The line uses one
+only where no tested well was stamped near the parcel, so it is context
+in the absence of evidence rather than an addition to it.
+
+**What a parcel gets.** On the groundwater-evidence line: every test
+recorded at the well the water-level evidence already cites, and the
+stamped nearby yield with its recorded type named.
+
+**What it is not.** A test yield is what one well produced during one
+test of a stated type and length on a date. It is not a sustained rate,
+not the aquifer's capacity, and not what a new well on another tract
+would make. A county distribution is the spread of past test
+observations, not a yield this tract would get. Nothing scores it.
+
 ## Land subsidence — the rule, the monument and the area's own pumping
 
 The upper Texas coast sinks where groundwater is withdrawn, and two

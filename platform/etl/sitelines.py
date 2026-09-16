@@ -56,6 +56,7 @@ import wqp                                                                # noqa
 import flowstats                                                          # noqa: E402
 import wqpresults                                                         # noqa: E402
 import subsidence                                                         # noqa: E402
+import gwdbtest                                                          # noqa: E402
 import waterplan                                                            # noqa: E402
 import watermaster                                                          # noqa: E402
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "bulk"))
@@ -863,8 +864,14 @@ GW_ANALYTES = (("parcel.gw_tds_mgl", "parcel.gw_tds_date", "TDS", "mg/L", "tds")
 
 
 def _gw_num(v, digits=1) -> str:
+    """A groundwater number with its trailing zeros trimmed — but only the
+    ones after a decimal point. Stripping "0" off a whole number printed at
+    zero digits turned 30 ft into 3 ft and 0 ft into nothing at all, and
+    7.9% of the GWDB's stored water levels round to a multiple of ten, so
+    that was one site line in twelve stating a depth ten times too shallow."""
     v = float(v)
-    return f"{v:,.0f}" if v >= 100 else f"{v:,.{digits}f}".rstrip("0").rstrip(".")
+    s = f"{v:,.0f}" if v >= 100 else f"{v:,.{digits}f}"
+    return s.rstrip("0").rstrip(".") if "." in s else s
 
 
 def groundwater_evidence_line(r: dict) -> str | None:
@@ -900,6 +907,7 @@ def groundwater_evidence_line(r: dict) -> str | None:
             s += "; too few years of readings there for a trend"
         s += gwdbwell.clause(r.get("parcel.gw_level_well"), "that well")
         s += gwdbwell.log_clause(r.get("parcel.gw_level_well"), "that well")
+        s += gwdbtest.clause(r.get("parcel.gw_level_well"), "that well")
         bits.append(s)
     if r.get("parcel.gw_quality_well") is not None:
         same = r.get("parcel.gw_quality_same_aquifer")
@@ -929,12 +937,26 @@ def groundwater_evidence_line(r: dict) -> str | None:
             bits.append(s)
     y = r.get("parcel.gw_yield_gpm")
     if y is not None:
-        s = f"a pump test {_dist(float(r.get('parcel.gw_yield_well_m') or 0))} away yielded {_gw_num(y, 0)}{'+' if r.get('parcel.gw_yield_at_least') else ''} gpm"
+        # Not every GWDB well test is a pumping test: most are jetted, bailed
+        # or estimated figures, and calling them all pump tests overstates
+        # each one. The stamped values are matched back to their own row for
+        # the recorded type (gwdbtest.py); where they do not pin one type the
+        # line says so instead of picking one.
+        dd, hrs = r.get("parcel.gw_yield_drawdown_ft"), r.get("parcel.gw_yield_hours")
+        s = (f"a well test {_dist(float(r.get('parcel.gw_yield_well_m') or 0))} away reported "
+             f"{'at least ' if r.get('parcel.gw_yield_at_least') else ''}{_gw_num(y, 0)} gpm")
         if r.get("parcel.gw_yield_date"):
             s += f" ({str(r['parcel.gw_yield_date'])[:4]})"
-        if r.get("parcel.gw_yield_drawdown_ft") is not None:
-            s += f", {_gw_num(r['parcel.gw_yield_drawdown_ft'], 0)} ft drawdown"
+        if dd is not None:
+            s += f", {_gw_num(dd, 0)} ft drawdown"
+        if hrs is not None:
+            s += f" over {_gw_num(hrs, 1)} h"
+        s += gwdbtest.stamped_clause(gwdbtest.type_of(r.get("parcel.gw_yield_date"), y, dd, hrs))
         bits.append(s)
+    elif bits:
+        cc = gwdbtest.county_clause(r.get("parcel.county"), r.get("parcel.gw_level_aquifer") or r.get("parcel.major_aquifer"))
+        if cc:
+            bits.append(cc.lstrip("; "))
     if not bits:
         return None
     return " · ".join(bits) + (f" — nearby wells, not this parcel; TWDB GWDB {vintage}, well locations unverified by TWDB; "

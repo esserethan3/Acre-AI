@@ -9860,6 +9860,139 @@ if os.path.exists(_sub.PATH):
               and _suba["bbox"][0] < _suba["bbox"][2] and _suba["bbox"][1] < _suba["bbox"][3],
               f"{_suba['key']}: the stored vertex count and bounding box match the rings they describe")
 
+# ---------------------------------------------------------------- well tests: the number is only as good as the kind of test behind it
+print("build_gwdb_welltest / gwdbtest: the test type kept, the reported form kept apart, specific capacity only where it means something")
+import build_gwdb_welltest as _bwt                                   # noqa: E402
+import gwdbtest as _wt                                              # noqa: E402
+
+# the Yield column is free text; only unambiguous spellings are read
+check([_bwt._yield(v) for v in ("500", "7,500", ".5")] == [(500.0, "number", None, None), (7500.0, "number", None, None), (0.5, "number", None, None)],
+      "a plain number, a thousands separator and a leading-dot decimal are all read as exact yields")
+check(_bwt._yield("30+") == (30.0, "at least", None, None) and _bwt._yield("170+-") == (170.0, "approximate", None, None)
+      and _bwt._yield("~10") == (10.0, "approximate", None, None),
+      "an at-least and an approximate keep their own form rather than passing as measured values")
+check(_bwt._yield("15-20") == (None, "range", 15.0, 20.0),
+      "a band is kept as a band — it is never averaged into a midpoint")
+check(all(_bwt._yield(v) == (None, "", None, None) for v in ("1/2", "30/50", "CAVE", "?", "N/A", "APP 100", "", "0")),
+      "a fraction, a slash, a word, a bare question mark and a zero are refused rather than guessed at")
+
+# a two-digit year is refused rather than given a century
+check(_bwt._date({"WellTestDate": "2006-06-13"})[0] == "2006-06-13", "the date column is used when it is a date")
+check(_bwt._date({"WellTestYear": "72", "WellTestMonth": "3", "WellTestDay": "1"}) == (None, "year out of range"),
+      "a two-digit year is refused — no century is invented for it")
+check(_bwt._date({"WellTestYear": "1968", "WellTestMonth": "0", "WellTestDay": "0"})[0] == "1968",
+      "a year without a month or day is kept as a year rather than dropped or given a January the first")
+check(_bwt._date({"WellTestYear": "1968", "WellTestMonth": "2", "WellTestDay": "31"})[1].startswith("day out of range"),
+      "an impossible day is reported and the year kept, not silently rolled into March")
+
+# quartiles over a known series
+check(_bwt._quartiles([10, 20, 30, 40, 50]) == {"n": 5, "min": 10.0, "p25": 20.0, "p50": 30.0, "p75": 40.0, "max": 50.0},
+      "the county quartiles are the quartiles")
+
+_WT_FIX = {
+    "meta": {"version": "test", "built": "2026-09-16", "gwdb_vintage": "2026-09-15",
+             "counts": {"tests": 5, "wells": 3}},
+    "wells": {
+        "AAA": [{"type": "Pump", "date": "2006-06-13", "form": "number", "gpm": 150.0,
+                 "drawdown_ft": 41.0, "hours": 24.0, "specific_capacity_gpm_ft": 3.659},
+                {"type": "Pump", "date": "2010-01-02", "form": "number", "gpm": 120.0,
+                 "drawdown_ft": 40.0, "hours": 24.0, "specific_capacity_gpm_ft": 3.0}],
+        "BBB": [{"type": "Bailer", "date": "2010-03-09", "form": "at least", "gpm": 30.0, "hours": 1.5}],
+        "CCC": [{"type": "Estimated", "date": "1967-04-20", "form": "range", "gpm_low": 2.0, "gpm_high": 3.0}],
+    },
+    "well_county": {"AAA": "Collingsworth", "BBB": "Dallam", "CCC": "Hardeman"},
+    "counties": {"Anderson": {"Carrizo-Wilcox": {"n": 22, "min": 75.0, "p25": 107.5, "p50": 154.0, "p75": 272.5, "max": 725.0},
+                              "Queen City": {"n": 6, "min": 10.0, "p25": 12.0, "p50": 20.0, "p75": 30.0, "max": 44.0}}},
+    "fingerprints": {"2010-03-09|30.0||1.5": "Bailer", "2006-06-13|150.0|41.0|24.0": "Pump"},
+}
+_WTTMP = tempfile.mkdtemp()
+_wt_path0 = _wt.PATH
+_wt.PATH = os.path.join(_WTTMP, "gwdb_welltest.json")
+with open(_wt.PATH, "w", encoding="utf-8") as fh:
+    _jw.dump(_WT_FIX, fh)
+_wt.reload()
+
+_wtc = _wt.clause("AAA", "that well")
+check("that well has 2 recorded tests" in _wtc and "120 gpm (2010)" in _wtc and "150 gpm (2006)" in _wtc
+      and _wtc.index("120 gpm") < _wtc.index("150 gpm"),
+      f"every test at the well is given, newest first: {_wtc[:160]}")
+check("3.00 gpm per foot of drawdown at that one test" in _wtc and "recorded as Pump" in _wtc,
+      "a pump test carries its specific capacity, named as a single test's ratio")
+check("not a sustained rate and not what a new well would make" in _wtc,
+      "and the clause refuses the inference the number invites")
+
+_wtb = _wt.clause("BBB", "that well")
+check("at least 30 gpm" in _wtb and "recorded as Bailer, a figure taken by bailing the hole, not a pumping test" in _wtb
+      and "gpm per foot" not in _wtb,
+      f"a bailed figure is named as one, keeps its at-least, and gets no specific capacity: {_wtb[:170]}")
+_wtcc = _wt.clause("CCC", "that well")
+check("2–3 gpm (reported as a band)" in _wtcc and "recorded as Estimated, an estimate, not a measurement" in _wtcc,
+      f"a band stays a band and an estimate is named as an estimate: {_wtcc[:170]}")
+check(_wt.clause("ZZZ") == "" and _wt.clause(None) == "", "a well with no test on record gets no clause at all")
+check(_wt.county_of("AAA") == "Collingsworth" and _wt.county_of("ZZZ") is None, "a tested well's county comes from the source")
+
+# matching a stamped yield back to its own row
+check(_wt.type_of("2010-03-09", 30.0, None, 1.5) == "Bailer" and _wt.type_of("2006-06-13", 150.0, 41.0, 24.0) == "Pump",
+      "the four values another pass stamps pin the test type in the source")
+check(_wt.type_of("2010-03-09", 30.0, None, None) is None and _wt.type_of("1999-01-01", 30.0, None, 1.5) is None,
+      "a value that differs anywhere does not match — the type is left unsaid rather than approximated")
+check(_wt.stamped_clause(None).endswith("the kind of test is left unsaid"),
+      "and the line says so outright instead of implying a pump test")
+check(_wt.stamped_clause("Pump") == " — recorded as a Pump test"
+      and "an estimate, not a measurement" in _wt.stamped_clause("Estimated"),
+      "the stamped type is named, and a non-pump type says what it is")
+
+# the county fallback picks by aquifer, then by weight of evidence
+check("22 recorded Pump tests in the Carrizo-Wilcox" in _wt.county_clause("Anderson")
+      and "6 recorded Pump tests in the Queen City" in _wt.county_clause("Anderson", "Queen City")
+      and "22 recorded Pump tests" in _wt.county_clause("Anderson County", "an aquifer with no tests"),
+      "the named aquifer is used where the county has it, otherwise the best-evidenced one, and 'County' in the name does not break the match")
+check("not a yield this tract would get" in _wt.county_clause("Anderson")
+      and "not the aquifer's capacity" in _wt.county_clause("Anderson"),
+      "the distribution refuses to be read as this tract's yield")
+check(_wt.county_clause("Nowhere") == "" and _wt.county_clause(None) == "", "a county with no distribution gets no clause")
+
+_wt.PATH = _wt_path0
+_wt.reload()
+
+# the formatter that renders every groundwater number
+import sitelines as _slgw                                            # noqa: E402
+check([_slgw._gw_num(v, 0) for v in (30.0, 40.0, 0.0, 70.0, 100.0, 30.5)] == ["30", "40", "0", "70", "100", "30"],
+      "a whole number printed at zero digits keeps its trailing zero — stripping it turned 30 ft into 3 ft on one "
+      "site line in twelve, and 0 ft into nothing at all")
+check([_slgw._gw_num(v) for v in (10.0, 12.5, 0.5)] == ["10", "12.5", "0.5"] and _slgw._gw_num(0.010, 3) == "0.01",
+      "and trailing zeros after a decimal point are still trimmed, which is what the trimming was for")
+
+if os.path.exists(_wt.PATH):
+    with open(_wt.PATH, encoding="utf-8") as fh:
+        _wtd = _jw.load(fh)
+    _wtm = _wtd["meta"]
+    _all = [t for v in _wtd["wells"].values() for t in v]
+    check(len(_all) == _wtm["counts"]["tests"] and len(_wtd["wells"]) == _wtm["counts"]["wells"],
+          "the committed store's counts are the store's own contents")
+    check(all(t.get("form") in ("number", "at least", "approximate", "range") for t in _all),
+          "every kept test carries one of the four reported forms")
+    check(all(("gpm" in t) != (t["form"] == "range") for t in _all),
+          "a band carries a low and a high and no single value; every other form carries a value")
+    check(all(t.get("gpm", 1) > 0 and t.get("gpm_low", 1) > 0 for t in _all), "no kept yield is zero or negative")
+    check(all(t["type"] == "Pump" and t["form"] == "number" and t.get("drawdown_ft", 0) > 0
+              for t in _all if "specific_capacity_gpm_ft" in t),
+          "specific capacity exists only where a Pump test reports an exact yield and a positive drawdown")
+    check(all(abs(t["specific_capacity_gpm_ft"] - t["gpm"] / t["drawdown_ft"]) < 0.002
+              for t in _all if "specific_capacity_gpm_ft" in t),
+          "and it is the ratio of the two numbers beside it")
+    check(all(len(str(t["date"])) in (4, 10) for t in _all if t.get("date")),
+          "a date is a full day or a bare year, never a partial string")
+    check(all(1850 <= int(str(t["date"])[:4]) <= 2100 for t in _all if t.get("date")),
+          "and every kept year is a plausible one")
+    _dist = [(cty, aq, q) for cty, aqs in _wtd["counties"].items() for aq, q in aqs.items()]
+    check(_dist and all(q["n"] >= 5 for _, _, q in _dist),
+          f"no county distribution is published on fewer than five tests ({len(_dist)} published)")
+    check(all(q["min"] <= q["p25"] <= q["p50"] <= q["p75"] <= q["max"] for _, _, q in _dist),
+          "every published distribution is ordered")
+    check(len(_wtd["fingerprints"]) <= len(_all),
+          "no fingerprint is invented — an ambiguous one is dropped, never duplicated")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

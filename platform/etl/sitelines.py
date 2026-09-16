@@ -24,6 +24,7 @@ import waterrights                                                         # noq
 import ccnrelease                                                          # noqa: E402
 import gauges                                                              # noqa: E402
 import reservoirs                                                          # noqa: E402
+import reservoirhist                                                       # noqa: E402
 import drought                                                             # noqa: E402
 import impaired                                                            # noqa: E402
 import rainfall                                                            # noqa: E402
@@ -31,13 +32,15 @@ import springs                                                             # noq
 import designstorm                                                          # noqa: E402
 import floodstages                                                          # noqa: E402
 import disposal                                                             # noqa: E402
-import capturezones                                                        # noqa: E402
+import capturezones
+import swapwatershed                                                        # noqa: E402
 import ters                                                                # noqa: E402
 import swqm                                                                # noqa: E402
 import dfc                                                                 # noqa: E402
 import gwcontam
 import outfalls
 import npdes                                                               # noqa: E402
+import dmrflow                                                             # noqa: E402
 import pwssources
 import evaporation                                                          # noqa: E402
 import pwsarea                                                              # noqa: E402
@@ -1856,7 +1859,9 @@ def reservoir_line(r: dict) -> str | None:
     """The nearest monitored reservoir (reservoirs.py, read at render time
     from location.lat, location.lon; TWDB Water Data for Texas) and its
     condition on the day TWDB reported: conservation storage against
-    capacity, the share full, its purpose and the city it supplies. Beside
+    capacity, the share full, its purpose and the city it supplies, then
+    the lake's storage history (reservoirhist.py: period of record, record
+    low and high, the last ten years' share of readings below half). Beside
     it, the parcel's own nearest waterbody (parcel.waterbody_name) so the
     reader can see whether they are the same water. The reservoir's
     condition, never water available to this parcel."""
@@ -1889,7 +1894,8 @@ def reservoir_line(r: dict) -> str | None:
         bits.append(f"{v['basin']} basin")
     near = r.get("parcel.waterbody_name")
     same = f"; the parcel's nearest mapped waterbody is {near}" if _named(near) else ""
-    return (head + ": " + ", ".join(bits) + f" (TWDB Water Data for Texas, read {reservoirs.meta().get('retrieved') or 'undated'}){same} — "
+    hist = reservoirhist.clause(v.get("key"))
+    return (head + ": " + ", ".join(bits) + f" (TWDB Water Data for Texas, read {reservoirs.meta().get('retrieved') or 'undated'}){hist}{same} — "
             "the reservoir's condition on that day, held under the operating authority's own rights; not water available to this parcel, and a supply contract is that authority's and TCEQ's to give")
 
 
@@ -2212,10 +2218,13 @@ def source_water_protection_line(r: dict) -> str | None:
     (capturezones.py over data/overlays/capture_zones.geojson, read at
     render time from location.lat, location.lon; the county named from
     parcel.county): which public supply well's 2-year, 5-year or half-mile
-    zone the point lies in, the system named from SDWIS. A delineation TCEQ
-    uses to plan protection of a system's source — never a restriction on
-    the parcel, a finding about its water, service, or anything about a
-    private well."""
+    zone the point lies in, the system named from SDWIS; then the TCEQ
+    surface-water assessment watershed (swapwatershed.py over
+    data/overlays/swap_watersheds.geojson) the centroid drains within, the
+    reservoir it drains to and whether it sits in the area of primary
+    influence. Delineations TCEQ uses to plan protection of a system's
+    source — never a restriction on the parcel, a finding about its water
+    or runoff, service, or anything about a private well."""
     lat, lon = r.get("location.lat"), r.get("location.lon")
     if lat is None or lon is None:
         return None
@@ -2228,9 +2237,25 @@ def source_water_protection_line(r: dict) -> str | None:
     tail = (f" (TCEQ Source Water Assessment capture zones, read {vint}; boundaries simplified to about 50 m) — TCEQ's delineation for planning "
             "protection of a system's source: not a restriction on this parcel, not a finding about water under it, not service, and nothing "
             "about a private well")
+    ws = swapwatershed.watersheds_at(lat, lon)
+    wtail = ""
+    if ws is not None:
+        wv = swapwatershed.meta().get("retrieved") or "undated"
+        if not ws:
+            wtail = (f"; the centroid is outside every watershed TCEQ delineated upstream of a public system's surface-water source (TCEQ SWAP truncated "
+                     f"watersheds, read {wv})")
+        else:
+            wbits = []
+            for w in ws[:3]:
+                lakes = ", ".join(w["reservoirs"][:3]) + (f" and {len(w['reservoirs']) - 3} more" if len(w["reservoirs"]) > 3 else "")
+                wbits.append(f"watershed {w['wshd_id']}" + (f" draining to {lakes}" if lakes else " (no reservoir named)")
+                            + (", inside its area of primary influence" if w["primary_influence"] else ""))
+            wtail = (f"; the centroid lies in TCEQ's source-water assessment {'; '.join(wbits)} (TCEQ SWAP truncated watersheds, read {wv}) — the "
+                     "drainage area TCEQ delineated upstream of a public system's surface-water source for protection planning, not a restriction on "
+                     "this parcel, a finding about its runoff, or a statement about that reservoir's supply")
     if not zones:
         return (f"source-water protection: no TCEQ-delineated capture zone (2-year or 5-year time of travel to a public supply well, or a half-mile "
-                f"fixed radius) contains {where}{tail}; the layer maps zones around public water system wells only")
+                f"fixed radius) contains {where}{tail}; the layer maps zones around public water system wells only{wtail}")
     by_src: dict[str, list[str]] = {}
     names: dict[str, str] = {}
     for z in zones:
@@ -2243,7 +2268,7 @@ def source_water_protection_line(r: dict) -> str | None:
         label = key + (f" ({names[key]})" if key in names else "")
         parts.append(f"the {' and '.join(zs)} zone{'s' if len(zs) > 1 else ''} of well {label}")
     more = f" and {len(by_src) - 4} more sources" if len(by_src) > 4 else ""
-    return f"source-water protection: {where} lies in " + "; ".join(parts) + more + tail
+    return f"source-water protection: {where} lies in " + "; ".join(parts) + more + tail + wtail
 
 
 def outfalls_line(r: dict) -> str | None:
@@ -2251,9 +2276,10 @@ def outfalls_line(r: dict) -> str | None:
     at render time from location.lat, location.lon; the county named from
     parcel.county): the nearest permitted outfall with its permit,
     permittee, status and discharge type, and how many lie within a mile
-    and within five. Where a permit lets a discharge enter a water body;
-    no permitted flow, no reported discharge, no plant capacity, and no
-    sewer connection for this parcel is implied."""
+    and within five; then the permit's design flow (npdes.py) and the
+    outfall's reported discharge for the fiscal year read (dmrflow.py).
+    Where a permit lets a discharge enter a water body; no plant capacity,
+    no spare capacity and no sewer connection for this parcel is implied."""
     lat, lon = r.get("location.lat"), r.get("location.lon")
     if lat is None or lon is None:
         return None
@@ -2264,8 +2290,8 @@ def outfalls_line(r: dict) -> str | None:
     cty = r.get("parcel.county")
     where = f" of the centroid{' in ' + str(cty) + ' County' if _named(cty) else ''}"
     tail = (f"(TCEQ outfalls viewer, read {vint}) — where a permit lets a discharge enter a water body; the layer itself carries no flow, "
-            "reported discharge or plant capacity (the permit's design flow joins from EPA's ICIS-NPDES where the id matches; discharge monitoring "
-            "reports are not read), and nearness is not a sewer connection")
+            "reported discharge or plant capacity (the permit's design flow joins from EPA's ICIS-NPDES and the outfall's reported discharge from "
+            "EPA's discharge monitoring reports where the ids match), and nearness is not a sewer connection")
     if not hit["nearest"]:
         return f"wastewater outfalls: no TCEQ-mapped permitted outfall within {hit['searched_m'] / 1609.344:,.0f} mi{where} {tail}"
     o, m = hit["nearest"]["outfall"], hit["nearest"]["m"]
@@ -2276,7 +2302,7 @@ def outfalls_line(r: dict) -> str | None:
         bits.append(f"status {o['status']}")
     if o.get("segment"):
         bits.append(f"to segment {o['segment']}")
-    return (f"wastewater outfalls: nearest TCEQ-mapped permitted outfall {_dist(m)}{where} is {who}'s ({'; '.join(bits)}){npdes.clause(o.get('npdes'))}; "
+    return (f"wastewater outfalls: nearest TCEQ-mapped permitted outfall {_dist(m)}{where} is {who}'s ({'; '.join(bits)}){npdes.clause(o.get('npdes'))}{dmrflow.clause(o.get('npdes'), o.get('outfall'))}; "
             f"{hit['within_1mi']} within 1 mi, {hit['within']} under {hit['permits']} permit{'s' if hit['permits'] != 1 else ''} within {hit['searched_m'] / 1609.344:,.0f} mi {tail}")
 
 

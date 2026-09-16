@@ -31,6 +31,10 @@ import springs                                                             # noq
 import designstorm                                                          # noqa: E402
 import floodstages                                                          # noqa: E402
 import disposal                                                             # noqa: E402
+import dfc                                                                 # noqa: E402
+import gwcontam
+import outfalls
+import pwssources
 import evaporation                                                          # noqa: E402
 import pwsarea                                                              # noqa: E402
 import waterplan                                                            # noqa: E402
@@ -1541,6 +1545,87 @@ def groundwater_planning_line(r: dict) -> str | None:
     return head + ": " + " · ".join(bits) + tail
 
 
+def desired_future_conditions_line(r: dict) -> str | None:
+    """The adopted desired future conditions (TWDB's 2021 joint-planning
+    summaries, read at render time from data/water/dfc_2021.json by
+    platform/etl/dfc.py) that name the county from parcel.county, the
+    district from parcel.gcd or the whole area from parcel.gma — the
+    condition for the aquifer mapped under the parcel first, each statement
+    as the summary prints it. Every rendering says what a DFC is not: the
+    districts' planning target for an aquifer across a county or district,
+    not a measurement at a well, not a permit and not a limit on this
+    parcel's pumping."""
+    county = r.get("parcel.county")
+    if not county:
+        return None
+    gma = r.get("parcel.gma")
+    gmas, inferred = dfc.gmas_of(gma), False
+    if not gmas and gma in (None, ""):                         # not yet stamped: the GMAs whose rows name the county or its district
+        gmas, inferred = dfc.gmas_for_county(county, r.get("parcel.gcd")), True
+        gma = " / ".join(gmas)
+    if not gmas:
+        return None
+    cty = re.sub(r"\s+county$", "", str(county).strip(), flags=re.I)
+    d = dfc.for_parcel(county, gma, r.get("parcel.gcd"))
+    tail = (" — the districts' planning target for the aquifer across the county or district, not a measurement at any well, "
+            "not a permit and not a limit on this parcel's pumping; the explanatory report and the district's rules govern")
+    if d is None:
+        info = dfc.meta().get("gmas", {}).get(gmas[0]) or {}
+        if info.get("status") == "not applicable":
+            return (f"desired future conditions: none adopted for GMA {gmas[0]} — {info['why'].split('.')[0]} — "
+                    f"a fact about the planning process for {cty} County, not a statement about water under this parcel")
+        return None
+    mine = mag.keys(r.get("parcel.major_aquifer")) | mag.keys(r.get("parcel.minor_aquifer"))
+
+    def matches(rec):
+        return bool(dfc.aquifer_key(rec.get("aquifer")) & mine)
+
+    def short(rec):
+        p = rec.get("parsed") or {}
+        if p.get("feet") is not None and p.get("feet_kind"):
+            span = f" by {p['target_year']}" if p.get("target_year") else ""
+            return f"{rec['aquifer']} ({p['feet']:g} ft {p['feet_kind']}{span})"
+        if p.get("percent_remaining") is not None:
+            return f"{rec['aquifer']} ({p['percent_remaining']:g}% of {p['percent_of']} remaining)"
+        return f"{rec['aquifer']} (statement kept whole)"
+
+    scoped = d["county"] + d["district"]
+    first = [x for x in scoped if matches(x)]
+    first_wide = [x for x in d["gma_wide"] if matches(x)]
+    adopted = ", ".join(d["adopted"]) or "date not read"
+    revised = f", revised {', '.join(d['revised'])}" if d["revised"] else ""
+    src = " — GMA read from the summaries' rows naming the county, not yet stamped on the parcel" if inferred else ""
+    head = f"desired future conditions, GMA {'/'.join(gmas)} (TWDB 2021 joint planning, adopted {adopted}{revised}{src})"
+    tag = (lambda x: f"GMA {x['gma']} ") if len(gmas) > 1 else (lambda x: "")
+    bits = []
+    if first:
+        more = f" and {len(first) - 3} more" if len(first) > 3 else ""
+        bits.append("for the aquifer mapped here — " + " · ".join(tag(x) + dfc.phrase(x) for x in first[:3]) + more)
+    if first_wide:
+        more = f" and {len(first_wide) - 3} more" if len(first_wide) > 3 else ""
+        bits.append("GMA-wide for the aquifer mapped here — " + " · ".join(tag(x) + dfc.phrase(x) for x in first_wide[:3]) + more)
+    if mine and not first and not first_wide and (scoped or d["gma_wide"]):
+        bits.append(f"none of the adopted conditions reaching {cty} County is for the aquifer mapped under this parcel")
+    rest = [x for x in scoped if x not in first]
+    if rest:
+        more = f" and {len(rest) - 4} more" if len(rest) > 4 else ""
+        bits.append(f"other conditions naming {cty} County or its district: " + "; ".join(tag(x) + short(x) for x in rest[:4]) + more)
+    wide = [x for x in d["gma_wide"] if x not in first_wide]
+    if wide:
+        names = []
+        for x in wide:
+            if x.get("aquifer") and x["aquifer"] not in names:
+                names.append(x["aquifer"])
+        more = f" and {len(names) - 4} more" if len(names) > 4 else ""
+        bits.append(f"{len(wide)} other GMA-wide condition{'s' if len(wide) != 1 else ''} for " + "; ".join(names[:4]) + more)
+    nonrel = [x for x in d["non_relevant"] if re.search(re.escape(cty), x.get("location") or "", re.I) or str(x.get("location") or "").startswith("All counties")]
+    if nonrel:
+        bits.append("declared non-relevant for planning here: " + ", ".join(dict.fromkeys(x["aquifer"] for x in nonrel)))
+    if not bits:
+        bits.append(f"no adopted condition names {cty} County or its district")
+    return head + ": " + " · ".join(bits) + tail
+
+
 def surface_rights_line(r: dict) -> str | None:
     """The nearest mapped point of a surface-water right (environment_bulk,
     from TCEQ's Water Rights Viewer) and the right's terms from TCEQ's
@@ -1916,8 +2001,40 @@ def water_plan_line(r: dict) -> str | None:
             body += "; the largest 2070 needs by group: " + ", ".join(f"{e['name']} ({waterplan.type_word(e['type'])}, {e['af']:,.0f})" for e in top)   # the plan's own spelling
     else:
         body = "; no identified need in any decade — every group projects its existing supply to meet its demand under the plan's drought-of-record assumptions"
-    return (head + body + f" (TWDB {plan}, read {vint}) — regional planning projections for water user groups summed by county, "
+    line = (head + body + f" (TWDB {plan}, read {vint}) — regional planning projections for water user groups summed by county, "
             "not a permit, not supply available to this parcel and not a finding about it; the water-system and CCN lines say who serves here")
+    return line + (_plan_cycle_clause(cty, "2027") or "")
+
+
+def _project_text(p: dict) -> str:
+    return f"{p.get('name')} (${float(p.get('capital_cost') or 0):,.0f}, online {p.get('online') or 'undated'})"
+
+
+def _plan_cycle_clause(cty, cyc: str) -> str | None:
+    """The next cycle's workbook roll-up for the county — demand and need,
+    what the recommended strategies would supply and which types lead, the
+    projects serving groups in the county and their capital cost — said
+    with the workbook's own version statement so the cycle is never
+    mistaken for the adopted plan it precedes."""
+    c = waterplan.cycle(cty, cyc)
+    if not c:
+        return None
+    m = waterplan.cycle_meta(cyc)
+    dem, need, ss = c.get("demand") or {}, c.get("need") or {}, c.get("strategy_supply") or {}
+    d30, d80, n30, n80 = dem.get("2030", 0.0), dem.get("2080", 0.0), need.get("2030", 0.0), need.get("2080", 0.0)
+    lead = waterplan.leading_strategy_types(c, 2080)
+    pj = c.get("projects") or {}
+    big = (pj.get("largest") or [])[:2]
+    parts = [f"{cyc} cycle (workbook v{m.get('workbook_version') or '?'}, {m.get('workbook_version_statement') or 'version unstated'}): "
+             f"demand {d30:,.0f} acre-ft/yr in 2030 and {d80:,.0f} in 2080, identified need {n30:,.0f} and {n80:,.0f}"]
+    if ss:
+        parts.append(f"recommended strategies would supply {ss.get('2030', 0.0):,.0f} in 2030 and {ss.get('2080', 0.0):,.0f} in 2080"
+                     + (f", led by {', '.join(f'{t} ({v:,.0f} in 2080)' for t, v in lead)}" if lead else ""))
+    if pj.get("count"):
+        parts.append(f"{pj['count']} recommended project{'s' if pj['count'] != 1 else ''} serve groups in the county, capital cost ${pj.get('capital_cost', 0.0):,.0f}"
+                     + (", largest " + "; ".join(_project_text(p) for p in big) if big else "")
+                     + " — a project serving several counties is counted in each without splitting its cost")
+    return "; " + "; ".join(parts) + " — the plan's estimates, not commitments"
 
 
 def disposal_wells_line(r: dict) -> str | None:
@@ -1950,6 +2067,158 @@ def disposal_wells_line(r: dict) -> str | None:
     return (f"disposal wells: nearest RRC-mapped {kind} point {_dist(m)}{where} (API {disposal.api_text(w.get('api'))}; {counts}){extra} "
             f"(RRC public viewer, read {vint}) — the Commission's map carries the API number and location only, not status, interval or volumes; "
             "the UIC permit record says those, and nearness is not a finding about the parcel's groundwater")
+
+
+def pws_sources_line(r: dict) -> str | None:
+    """TCEQ-mapped public water system sources near the centroid
+    (pwssources.py, read at render time from location.lat, location.lon;
+    the county named from parcel.county): the nearest source — a well with
+    its system, aquifer, depth and status, or a surface intake with its
+    water body — and how many sources and systems lie within a mile and
+    within five. Where a system draws water, as TCEQ recorded it; never a
+    yield, never spare capacity, never water under this parcel."""
+    lat, lon = r.get("location.lat"), r.get("location.lon")
+    if lat is None or lon is None:
+        return None
+    hit = pwssources.nearby(lat, lon)
+    if hit is None:
+        return None
+    vint = pwssources.meta().get("retrieved") or "undated"
+    cty = r.get("parcel.county")
+    where = f" of the centroid{' in ' + str(cty) + ' County' if _named(cty) else ''}"
+    tail = (f"(TCEQ SWAP source layer, read {vint}) — where a system draws water as TCEQ recorded it; not a yield, not spare capacity "
+            "to serve anyone, and not a statement about water under this parcel")
+    if not hit["nearest"]:
+        return (f"public water sources: no TCEQ-mapped public water system well or intake within {hit['searched_m'] / 1609.344:,.0f} mi{where} "
+                f"{tail}; a system may still serve the area from sources farther away")
+    src, m = hit["nearest"]["source"], hit["nearest"]["m"]
+    sysname = f"{src.get('pws_id')} {src.get('system')}".strip()
+    if src.get("kind") == "intake":
+        what = f"surface intake of {sysname}" + (f" on {src['waterbody']}" if src.get("waterbody") else "") + (f", status {src['status']}" if src.get("status") else "")
+    else:
+        bits = []
+        if src.get("aquifer"):
+            bits.append(f"aquifer {src['aquifer']}" + (f" ({src['aquifer_name']})" if src.get("aquifer_name") else ""))
+        if src.get("depth_ft"):
+            bits.append(f"{src['depth_ft']:,.0f} ft deep")
+        if src.get("drilled"):
+            bits.append(f"drilled {src['drilled'][:4]}")
+        if src.get("status"):
+            bits.append(f"status {src['status']}")
+        what = f"well of {sysname}" + (f" ({', '.join(bits)})" if bits else "")
+    counts = (f"{hit['within_1mi']} source{'s' if hit['within_1mi'] != 1 else ''} of {hit['systems_1mi']} system{'s' if hit['systems_1mi'] != 1 else ''} within 1 mi; "
+              f"{hit['within']} of {hit['systems']} within {hit['searched_m'] / 1609.344:,.0f} mi")
+    return f"public water sources: nearest TCEQ-mapped source {_dist(m)}{where} is a {what}; {counts} {tail}"
+
+
+def outfalls_line(r: dict) -> str | None:
+    """TCEQ-mapped wastewater outfalls near the centroid (outfalls.py, read
+    at render time from location.lat, location.lon; the county named from
+    parcel.county): the nearest permitted outfall with its permit,
+    permittee, status and discharge type, and how many lie within a mile
+    and within five. Where a permit lets a discharge enter a water body;
+    no permitted flow, no reported discharge, no plant capacity, and no
+    sewer connection for this parcel is implied."""
+    lat, lon = r.get("location.lat"), r.get("location.lon")
+    if lat is None or lon is None:
+        return None
+    hit = outfalls.nearby(lat, lon)
+    if hit is None:
+        return None
+    vint = outfalls.meta().get("retrieved") or "undated"
+    cty = r.get("parcel.county")
+    where = f" of the centroid{' in ' + str(cty) + ' County' if _named(cty) else ''}"
+    tail = (f"(TCEQ outfalls viewer, read {vint}) — where a permit lets a discharge enter a water body; the layer carries no permitted flow, "
+            "reported discharge or plant capacity (the permit and discharge monitoring reports do), and nearness is not a sewer connection")
+    if not hit["nearest"]:
+        return f"wastewater outfalls: no TCEQ-mapped permitted outfall within {hit['searched_m'] / 1609.344:,.0f} mi{where} {tail}"
+    o, m = hit["nearest"]["outfall"], hit["nearest"]["m"]
+    who = o.get("permittee") or "permittee not named"
+    bits = [f"permit {o['permit']}" + (f" outfall {o['outfall']}" if o.get("outfall") else "")] if o.get("permit") else []
+    bits.append(outfalls.dtype_name(o.get("dtype")))
+    if o.get("status"):
+        bits.append(f"status {o['status']}")
+    if o.get("segment"):
+        bits.append(f"to segment {o['segment']}")
+    return (f"wastewater outfalls: nearest TCEQ-mapped permitted outfall {_dist(m)}{where} is {who}'s ({'; '.join(bits)}); "
+            f"{hit['within_1mi']} within 1 mi, {hit['within']} under {hit['permits']} permit{'s' if hit['permits'] != 1 else ''} within {hit['searched_m'] / 1609.344:,.0f} mi {tail}")
+
+
+def gw_contamination_line(r: dict) -> str | None:
+    """Groundwater contamination cases near the centroid (gwcontam.py, read
+    at render time from location.lat, location.lon; the county named from
+    parcel.county): the nearest active case in the Texas Groundwater
+    Protection Committee's report as TCEQ maps it — agency, site, what was
+    found, status, date — and the counts of active and inactive cases
+    within a mile and within two. A case is an agency file about a site on
+    a date, not a measurement under this parcel; inactive is closed or no
+    longer reported, not shown clean."""
+    lat, lon = r.get("location.lat"), r.get("location.lon")
+    if lat is None or lon is None:
+        return None
+    hit = gwcontam.nearby(lat, lon)
+    if hit is None:
+        return None
+    m0 = gwcontam.meta()
+    asof = m0.get("active_as_of") or "the latest report"
+    vint = m0.get("retrieved") or "undated"
+    cty = r.get("parcel.county")
+    where = f" of the centroid{' in ' + str(cty) + ' County' if _named(cty) else ''}"
+    tail = (f"(Texas Groundwater Protection Committee cases as of {asof}, TCEQ viewer read {vint}) — an agency file about a site on a date, "
+            "not a measurement under this parcel; an inactive case is closed or no longer reported, not shown clean")
+    radius = hit["searched_m"] / 1609.344
+    if not hit["nearest_active"]:
+        ina = hit["nearest_inactive"]
+        if ina:
+            c = ina["case"]
+            return (f"groundwater contamination: no active case within {radius:,.0f} mi{where}; nearest inactive case {_dist(ina['m'])} "
+                    f"({c.get('agency') or 'agency not named'} file{' ' + c['file_no'] if c.get('file_no') else ''}"
+                    f"{', ' + c['contamination'] if c.get('contamination') else ''}); {hit['inactive']} inactive within {radius:,.0f} mi {tail}")
+        return f"groundwater contamination: no active or inactive case within {radius:,.0f} mi{where} {tail}"
+    c, m = hit["nearest_active"]["case"], hit["nearest_active"]["m"]
+    bits = [c.get("agency") or "agency not named"]
+    if c.get("file_no"):
+        bits[-1] += f" file {c['file_no']}"
+    if c.get("site"):
+        bits.append(c["site"])
+    if c.get("contamination"):
+        bits.append(c["contamination"])
+    if c.get("date"):
+        bits.append(f"case dated {c['date']}")
+    if c.get("activity"):
+        bits.append(c["activity"])
+    return (f"groundwater contamination: nearest active case {_dist(m)}{where} ({'; '.join(bits)}); "
+            f"{hit['active_1mi']} active and {hit['inactive_1mi']} inactive within 1 mi, {hit['active']} active and {hit['inactive']} inactive within {radius:,.0f} mi {tail}")
+
+
+def gam_line(r: dict) -> str | None:
+    """TWDB's groundwater availability model area holding the centroid
+    (data/overlays/gam_boundaries, read at render time from location.lat,
+    location.lon; the county named from parcel.county): which calibrated
+    model, if any, TWDB maintains for the aquifer here. That a model
+    exists says nothing parcel-scale — a model cell is miles across — and
+    inside no model area the aquifers may still be covered by a
+    minor-aquifer or older model."""
+    lat, lon = r.get("location.lat"), r.get("location.lon")
+    if lat is None or lon is None:
+        return None
+    cty = r.get("parcel.county")
+    where = f" in {cty} County" if _named(cty) else ""
+    try:
+        hits = rainfall._ov().hits(float(lat), float(lon), "gam_boundaries")
+    except (TypeError, ValueError, FileNotFoundError, OSError):
+        return None
+    if not rainfall._has("gam_boundaries"):
+        return None
+    m0 = rainfall._ov().meta("gam_boundaries") or {}
+    vint = m0.get("retrieved") or "undated"
+    names = sorted({str(h.get("GAM_NAME") or "").strip() for h in hits if h.get("GAM_NAME")})
+    if not names:
+        return (f"groundwater model: the centroid{where} lies in no major-aquifer groundwater availability model area TWDB maps (read {vint}) — "
+                "TWDB models the major aquifers; a minor aquifer here may have its own model or none, and no parcel-scale number follows either way")
+    return (f"groundwater model: the centroid{where} lies in TWDB's {' and '.join(names)} groundwater availability model area{'s' if len(names) > 1 else ''} "
+            f"(TWDB GAM boundaries, read {vint}) — a calibrated regional model of that aquifer exists, which the desired future conditions and modeled "
+            "available groundwater come from; a model cell is miles across and nothing parcel-scale is read from it")
 
 
 def evaporation_line(r: dict) -> str | None:
@@ -2021,6 +2290,7 @@ LINES = {
     "groundwater": groundwater_line,
     "groundwater_evidence": groundwater_evidence_line,
     "groundwater_planning": groundwater_planning_line,
+    "desired_future_conditions": desired_future_conditions_line,
     "water_rights": surface_rights_line,
     "watermaster": watermaster_line,
     "ccn_release": ccn_release_line,
@@ -2036,6 +2306,10 @@ LINES = {
     "design_storm": design_storm_line,
     "evaporation": evaporation_line,
     "disposal_wells": disposal_wells_line,
+    "pws_sources": pws_sources_line,
+    "outfalls": outfalls_line,
+    "gw_contamination": gw_contamination_line,
+    "groundwater_model": gam_line,
     "streams": streams_line,
     "habitat": habitat_line,
     "power": power_line,

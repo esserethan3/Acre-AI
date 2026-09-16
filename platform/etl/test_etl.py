@@ -8668,6 +8668,205 @@ if os.path.exists(os.path.join(os.path.dirname(BULK), "..", "data", "overlays", 
     check(_wm.area_at(31.55, -97.15) == "Brazos" and _wm.fd_watershed_at(31.55, -97.15) == "Brazos III" and _wm.area_at(30.27, -97.74) == "" and _wm.fd_watershed_at(30.27, -97.74) == "Lower Colorado",
           "the committed layers put Waco in the Brazos area and Brazos III, and Austin in no area and the Lower Colorado")
 
+
+# ---------------------------------------------------------------- TCEQ water layers: public water sources, wastewater outfalls, groundwater contamination cases, GAM areas
+print("pwssources / outfalls / gwcontam lookups and their lines; the GAM overlay line")
+import tempfile as _tfw, json as _jw                                    # noqa: E402
+import build_pws_sources as _bps                                        # noqa: E402
+import build_outfalls as _bof                                           # noqa: E402
+import build_gw_contamination as _bgc                                   # noqa: E402
+import pwssources as _pws                                               # noqa: E402
+import outfalls as _ofl                                                 # noqa: E402
+import gwcontam as _gwc                                                 # noqa: E402
+_wr = _bps.normalize_wells([{"attributes": {"OBJECTID": 1, "PWS_ID": "TX1010013", "SYS_NAME": "CITY OF FIXTURE", "AQUIFER": "121EVGL", "WELL_DEPTH": 2025, "DRILL_DATE": 0, "OPSTAT": "A", "ST_WELL_NO": "6512345"}, "geometry": {"x": -95.3698, "y": 29.7660}},
+                           {"attributes": {"OBJECTID": 2, "PWS_ID": "TX1010013", "SYS_NAME": "CITY OF FIXTURE", "AQUIFER": "121EVGL", "WELL_DEPTH": 2025, "DRILL_DATE": 0, "OPSTAT": "A", "ST_WELL_NO": "6512345"}, "geometry": {"x": -95.3698, "y": 29.7660}},
+                           {"attributes": {"OBJECTID": 3, "PWS_ID": "", "SYS_NAME": "NOBODY"}, "geometry": {"x": -95.0, "y": 29.0}},
+                           {"attributes": {"OBJECTID": 4, "PWS_ID": "TX0000001", "SYS_NAME": "OUT OF STATE"}, "geometry": {"x": -80.0, "y": 29.0}}])
+check(len(_wr) == 1 and _wr[0]["pws_id"] == "TX1010013" and _wr[0]["depth_ft"] == 2025.0 and _wr[0]["drilled"] == "1970-01-01" and _wr[0]["kind"] == "well",
+      f"duplicate points, blank system ids and out-of-state points are dropped; the epoch drill date reads as a date: {_wr}")
+_ir = _bps.normalize_intakes([{"attributes": {"PWS_ID": "TX1010013", "SYS_NAME": "CITY OF FIXTURE", "WATERBODY": "LAKE FIXTURE", "OPSTAT": "A"}, "geometry": {"x": -95.5, "y": 29.9}}])
+check(_ir == [{"pws_id": "TX1010013", "system": "CITY OF FIXTURE", "kind": "intake", "waterbody": "LAKE FIXTURE", "status": "A", "lat": 29.9, "lon": -95.5}], f"an intake keeps its water body and status: {_ir}")
+_wtmp = _tfw.mkdtemp()
+with open(os.path.join(_wtmp, "pws_sources.json"), "w", encoding="utf-8") as fh:
+    _jw.dump({"meta": {"retrieved": "2026-09-16"}, "wells": _wr, "intakes": _ir}, fh)
+_pws_path = _pws.PATH; _pws.PATH = os.path.join(_wtmp, "pws_sources.json"); _pws.reload()
+_ph = _pws.nearby(29.7604, -95.3698)
+check(_ph["nearest"]["source"]["pws_id"] == "TX1010013" and 600 < _ph["nearest"]["m"] < 650 and _ph["within_1mi"] == 1 and _ph["systems"] == 1 and _ph["within"] == 1,
+      f"the nearest source, its distance and the counts: {_ph}")
+_pl = _slg.LINES["pws_sources"]({"location.lat": 29.7604, "location.lon": -95.3698, "parcel.county": "Harris"})
+check(_pl.startswith("public water sources: nearest TCEQ-mapped source 623 m of the centroid in Harris County is a well of TX1010013 CITY OF FIXTURE (aquifer 121EVGL, 2,025 ft deep, drilled 1970, status A); 1 source of 1 system within 1 mi; 1 of 1 within 5 mi")
+      and "not a yield, not spare capacity" in _pl and "not a statement about water under this parcel" in _pl and "owner" not in _pl.lower(), f"the line names the system's well and says what it is not: {_pl}")
+check(_slg.LINES["pws_sources"]({"location.lat": 31.0, "location.lon": -100.0}).startswith("public water sources: no TCEQ-mapped public water system well or intake within 5 mi of the centroid (TCEQ SWAP source layer, read 2026-09-16)")
+      and _slg.LINES["pws_sources"]({}) is None and _pws.nearby(None, 1) is None, "none within the radius is said so; no coordinates is no line")
+_pws.PATH = _pws_path; _pws.reload()
+if os.path.exists(_pws_path):
+    check(_pws.meta().get("wells", 0) >= 18000 and (_pws.nearby(29.7604, -95.3698) or {}).get("within_1mi", 0) >= 1, "the committed store carries the mapped sources and finds them in Houston")
+_or = _bof.normalize([{"attributes": {"PERMIT_NUM": "10495-090", "OUTFALL": "002", "NPDES_NUM": "TX0021", "PERMITTEE": "CITY OF FIXTURE", "STATUS": "C", "DTYPE": "W", "COUNTY": "HARRIS", "SEGMENT": "1007", "BASIN": "10"}, "geometry": {"x": -95.3698, "y": 29.7660}},
+                      {"attributes": {"PERMIT_NUM": "10495-090", "OUTFALL": "002", "PERMITTEE": "CITY OF FIXTURE", "STATUS": "C", "DTYPE": "W", "COUNTY": "HARRIS"}, "geometry": {"x": -95.3698, "y": 29.7660}}])
+check(len(_or) == 1 and _or[0]["county"] == "Harris" and _or[0]["permit"] == "10495-090", f"an outfall keeps its permit and county; a duplicate point is one: {_or}")
+with open(os.path.join(_wtmp, "outfalls.json"), "w", encoding="utf-8") as fh:
+    _jw.dump({"meta": {"retrieved": "2026-09-16", "dtype_names": {"W": "wastewater"}}, "outfalls": _or}, fh)
+_ofl_path = _ofl.PATH; _ofl.PATH = os.path.join(_wtmp, "outfalls.json"); _ofl.reload()
+_ol = _slg.LINES["outfalls"]({"location.lat": 29.7604, "location.lon": -95.3698, "parcel.county": "Harris"})
+check(_ol.startswith("wastewater outfalls: nearest TCEQ-mapped permitted outfall 623 m of the centroid in Harris County is CITY OF FIXTURE's (permit 10495-090 outfall 002; wastewater; status C; to segment 1007); 1 within 1 mi, 1 under 1 permit within 5 mi")
+      and "no permitted flow" in _ol and "not a sewer connection" in _ol, f"the outfall line names the permit and says what the layer lacks: {_ol}")
+check(_slg.LINES["outfalls"]({"location.lat": 31.0, "location.lon": -100.0}).startswith("wastewater outfalls: no TCEQ-mapped permitted outfall within 5 mi of the centroid") and _ofl.dtype_name("W") == "wastewater" and _ofl.dtype_name("ZZ") == "discharge type code ZZ" and _ofl.dtype_name("") == "discharge type not coded",
+      "none within the radius is said so; an unknown code stays the code")
+_ofl.PATH = _ofl_path; _ofl.reload()
+_cr = _bgc.normalize([{"attributes": {"AGENCY": "TCEQ", "COUNTY": "HARRIS", "FILE_OR_SITE_NAME": "FIXTURE FACILITY", "FILE_NUMBER": "221", "CONTAMINATION_DESCRIPTION": "VOCS", "DATE_": "06/15/1996", "ENFORCEMENT_STATUS": "3", "ACTIVITY_STATUS": "5", "GEO_ACC_CONF_LVL": "High"}, "geometry": {"x": -95.3698, "y": 29.7660}}], True) + \
+      _bgc.normalize([{"attributes": {"AGENCY": "RRC", "COUNTY": "HARRIS", "FILE_NAME": "OLD FIXTURE", "FILE_NUMBER": "9", "CONTAMINANTS": "CRUDE", "YEAR_DELETED": "2019"}, "geometry": {"x": -95.40, "y": 29.7660}}], False)
+check(len(_cr) == 2 and _cr[0]["active"] is True and _cr[0]["date"] == "1996-06-15" and _cr[1]["active"] is False and _cr[1]["year_deleted"] == "2019" and "operator" not in _cr[0],
+      f"active and inactive cases keep agency, file, description and status, a text date reads as a date, and no operator field is carried: {_cr}")
+with open(os.path.join(_wtmp, "gw_contamination.json"), "w", encoding="utf-8") as fh:
+    _jw.dump({"meta": {"retrieved": "2026-09-16", "active_as_of": 2023}, "cases": _cr}, fh)
+_gwc_path = _gwc.PATH; _gwc.PATH = os.path.join(_wtmp, "gw_contamination.json"); _gwc.reload()
+_gl = _slg.LINES["gw_contamination"]({"location.lat": 29.7604, "location.lon": -95.3698, "parcel.county": "Harris"})
+check(_gl.startswith("groundwater contamination: nearest active case 623 m of the centroid in Harris County (TCEQ file 221; FIXTURE FACILITY; VOCS; case dated 1996-06-15") and "1 active and 0 inactive within 1 mi, 1 active and 1 inactive within 2 mi" in _gl
+      and "not shown clean" in _gl and "not a measurement under this parcel" in _gl, f"the contamination line names the file and says what a case is not: {_gl}")
+_gl2 = _slg.LINES["gw_contamination"]({"location.lat": 29.7604, "location.lon": -95.42})
+check(_gl2.startswith("groundwater contamination: no active case within 2 mi of the centroid; nearest inactive case ") and "(RRC file 9, CRUDE)" in _gl2, f"with only an inactive case near, the line says so: {_gl2}")
+check(_slg.LINES["gw_contamination"]({"location.lat": 31.0, "location.lon": -100.0}).startswith("groundwater contamination: no active or inactive case within 2 mi of the centroid"), "nothing near is said as nothing near")
+_gwc.PATH = _gwc_path; _gwc.reload()
+_gm = _slg.LINES["groundwater_model"]({"location.lat": 29.7604, "location.lon": -95.3698})
+if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "data", "overlays", "gam_boundaries.geojson")):
+    check(_gm is not None and _gm.startswith("groundwater model: the centroid lies in TWDB's Northern Portion of the Gulf Coast Aquifer System groundwater availability model area") and "nothing parcel-scale is read from it" in _gm,
+          f"downtown Houston lies in the northern Gulf Coast model area: {_gm}")
+    check(_slg.LINES["groundwater_model"]({"location.lat": 31.9, "location.lon": -102.3}) is not None and _slg.LINES["groundwater_model"]({}) is None, "a point is answered; no coordinates is no line")
+
+
+# ---------------------------------------------------------------- state water plan cycles: the 2027 workbook roll-up beside the 2022 plan, said as a cycle
+print("build_swp_workbook.summarize / waterplan.cycle / the 2027 clause of the water-plan line")
+import tempfile as _tfsw, json as _jsw                                  # noqa: E402
+import build_swp_workbook as _bsw                                       # noqa: E402
+import waterplan as _wpl                                                # noqa: E402
+_swdata = {"WUGPopulation&Demand": ([], [{"WUG Split County": "Fixture", "WUG Type": "Municipal", "Projected Population 2030": 100, "Projected Water Demand 2030": 50, "Projected Water Demand 2080": 90},
+                                         {"WUG Split County": "Fixture", "WUG Type": "Irrigation", "Projected Water Demand 2030": 200, "Projected Water Demand 2080": 180},
+                                         {"WUG Split County": "None", "WUG Type": "Municipal", "Projected Water Demand 2030": 999}]),
+           "WUGSurplus&Need": ([], [{"WUG Split County": "Fixture", "Existing WUG Supply Total 2030": 40, "Water Supply Need Only 2030": 10, "Water Supply Need Only 2080": 50, "Water Supply Need (-)/Surplus (+) 2030": -10, "WUG has a water supply need in at least one planning decade?": "Yes"},
+                                    {"WUG Split County": "Fixture", "Existing WUG Supply Total 2030": 210, "Water Supply Need Only 2030": 0, "Water Supply Need (-)/Surplus (+) 2030": 10, "WUG has a water supply need in at least one planning decade?": "No"}]),
+           "WMSSupply": ([], [{"WUG Split County": "Fixture", "WMS Recommendation Type": "Recommended", "State Water Plan WMS Type": "Municipal conservation", "State Water Plan WMS Name": "Conserve", "WMS Sponsor/Seller Name": "City", "Strategy Supply 2030": 5, "Strategy Supply 2080": 30},
+                              {"WUG Split County": "Fixture", "WMS Recommendation Type": "Alternative", "State Water Plan WMS Type": "New major reservoir", "State Water Plan WMS Name": "Big Lake", "WMS Sponsor/Seller Name": "Authority", "Strategy Supply 2030": 0, "Strategy Supply 2080": 500}]),
+           "WMSInfrastructureProjects": ([], [{"WMS Project Id": "1", "Project Name": "Pipeline", "List of Project Sponsors": " City,", "Capital Cost": 1000, "Online Decade": 2030, "Project Recommendation Type": "Recommended", "Project Sponsor Region": "K"},
+                                              {"WMS Project Id": "2", "Project Name": "Alt Dam", "List of Project Sponsors": "Authority", "Capital Cost": 5000, "Online Decade": 2050, "Project Recommendation Type": "Alternative", "Project Sponsor Region": "K"}]),
+           "WMSSupply&ProjectRelationships": ([], [{"WMS Project Id": "1", "WUG Split County": "Fixture"}, {"WMS Project Id": "1", "WUG Split County": "Fixture"}, {"WMS Project Id": "2", "WUG Split County": "Fixture"}, {"WMS Project Id": "1", "WUG Split County": "Other"}]),
+           "ExistingSourceTotalAvailability": ([], [{"Source County": "Fixture", "Source Name": "Fixture Aquifer", "Source Type": "Groundwater", "Source Subtype": "Groundwater", "Salinity Type": "Fresh", "Source Total Availability 2030": 300, "Methodology Used to Determine Availability Volumes": "MAG"},
+                                                   {"Source County": "Reservoir", "Source Name": "Big Lake", "Source Type": "Surface Water", "Salinity Type": "Fresh", "Source Total Availability 2030": 9000}])}
+_sw = _bsw.summarize(_swdata)
+check(list(_sw) == ["Fixture"] and _sw["Fixture"]["demand"] == {"2030": 250.0, "2080": 270.0} and _sw["Fixture"]["demand_by_type"]["Irrigation"]["2030"] == 200.0 and _sw["Fixture"]["population"] == {"2030": 100.0}
+      and _sw["Fixture"]["existing_supply"] == {"2030": 250.0} and _sw["Fixture"]["need"] == {"2030": 10.0, "2080": 50.0} and _sw["Fixture"]["surplus"] == {"2030": 10.0} and _sw["Fixture"]["wugs"] == 2 and _sw["Fixture"]["wugs_with_need"] == 1,
+      f"county rows sum; a None county is skipped; need and surplus are kept apart: {_sw}")
+check(_sw["Fixture"]["strategy_supply"] == {"2030": 5.0, "2080": 30.0} and _sw["Fixture"]["strategy_supply_alternative"] == {"2030": 0.0, "2080": 500.0} and _sw["Fixture"]["strategies"][0]["strategy"] == "Conserve",
+      f"recommended and alternative strategy supply are kept apart: {_sw['Fixture']['strategy_supply']}")
+check(_sw["Fixture"]["projects"]["count"] == 1 and _sw["Fixture"]["projects"]["capital_cost"] == 1000.0 and _sw["Fixture"]["projects"]["alternative_count"] == 1 and _sw["Fixture"]["projects"]["largest"][0]["sponsors"] == "City",
+      f"a project serving two of the county's groups is counted once; an alternative project is counted apart: {_sw['Fixture']['projects']}")
+check(_sw["Fixture"]["sources"][0]["source"] == "Fixture Aquifer" and "Groundwater · Fresh" in _sw["Fixture"]["source_availability"] and "Reservoir" not in _sw,
+      f"a source is filed under the county it is sited in; 'Reservoir' is not a county: {list(_sw)}")
+_swtmp = _tfsw.mkdtemp()
+_swroot = _wpl.ROOT; _wpl.ROOT = _swtmp; _wpl.reload()
+os.makedirs(os.path.join(_swtmp, "data", "water"), exist_ok=True)
+with open(os.path.join(_swtmp, "data", "water", "swp_2027.json"), "w", encoding="utf-8") as fh:
+    _jsw.dump({"meta": {"cycle": "2027", "workbook_version": 1, "workbook_version_statement": "First version; based on the 2026 Board-adopted Regional Water Plans."}, "counties": _sw}, fh)
+_wc = _wpl.cycle("Fixture County", "2027")
+check(_wc and _wc["demand"]["2080"] == 270.0 and _wpl.cycle("Nowhere", "2027") is None and _wpl.leading_strategy_types(_wc, 2080) == [("Municipal conservation", 30.0)],
+      f"the cycle store answers by county name and ranks the strategy types: {_wpl.leading_strategy_types(_wc, 2080)}")
+_wcl = _slg._plan_cycle_clause("Fixture", "2027")
+check(_wcl.startswith("; 2027 cycle (workbook v1, First version; based on the 2026 Board-adopted Regional Water Plans.): demand 250 acre-ft/yr in 2030 and 270 in 2080, identified need 10 and 50; recommended strategies would supply 5 in 2030 and 30 in 2080, led by Municipal conservation (30 in 2080); 1 recommended project serve groups in the county, capital cost $1,000, largest Pipeline ($1,000, online 2030)")
+      and _wcl.endswith("without splitting its cost — the plan's estimates, not commitments") and _slg._plan_cycle_clause("Nowhere", "2027") is None,
+      f"the cycle clause names the workbook version and says what the figures are: {_wcl}")
+_wpl.ROOT = _swroot; _wpl.reload()
+if os.path.exists(os.path.join(_swroot, "data", "water", "swp_2027.json")):
+    _wt = _wpl.cycle("Travis", "2027")
+    check(_wt and _wt["demand"]["2030"] > 300000 and _wt["projects"]["count"] > 50 and _wpl.cycle_meta("2027").get("workbook_version") == 1
+          and "2026 Board-adopted Regional Water Plans" in _wpl.cycle_meta("2027").get("workbook_version_statement", ""),
+          "the committed 2027 store carries Travis County's roll-up and the workbook's own version statement")
+
+# ---------------------------------------------------------------- desired future conditions: TWDB's per-GMA summaries read by their gutters, kept verbatim, parsed only where plain
+print("build_dfc / dfc: adopted desired future conditions per GMA, county, district and aquifer")
+import build_dfc as _bdf                                                # noqa: E402
+import dfc as _dfc                                                      # noqa: E402
+_tbl = ["          County                       Aquifer                                Desired Future Condition (DFC)                       Date DFC Adopted",
+        "",
+        "Pecos                        Capitan Reef Complex          Total net drawdown not to exceed 4 feet in Pecos County (Middle Pecos   2/17/2021",
+        "                                                           GCD) in 2070 as compared with aquifer levels in 2006",
+        "",
+        "Ward & Winkler               Capitan Reef Complex          Total net drawdowns in Ward and Winkler Counties not to exceed 2 feet   2/17/2021",
+        "                                                           in 2070 as compared with 2006 aquifer levels",
+        ""]
+_dr, _dfoot, _dprob = _bdf.read_table(3, "Adopted Desired Future Conditions for Relevant Aquifers", _tbl, 1, "GMA3_DFC_2021.pdf")
+check(len(_dr) == 2 and not _dprob and _dr[0]["counties"] == ["Pecos"] and _dr[0]["aquifer"] == "Capitan Reef Complex" and _dr[0]["adopted"] == "2021-02-17"
+      and _dr[0]["statement"] == "Total net drawdown not to exceed 4 feet in Pecos County (Middle Pecos GCD) in 2070 as compared with aquifer levels in 2006"
+      and _dr[0]["parsed"] == {"feet": 4.0, "feet_kind": "drawdown", "qualifier": "not to exceed", "target_year": 2070, "baseline_year": 2006}
+      and _dr[1]["counties"] == ["Ward", "Winkler"] and _dr[1]["county_keys"] == ["ward", "winkler"] and _dr[1]["parsed"]["feet"] == 2.0,
+      f"columns are cut at the blank runs between cells, not at the centred header labels; a two-line statement is joined; counties split: {_dr}")
+_mtx = ["                               Desired Future Condition (DFC)",
+        "        County      2013 to 2080 Average Drawdown (ft) by Aquifer        Date DFC Adopted",
+        "                       Sparta            Queen City     Carrizo-Wilcox",
+        "Anderson                 30                  44                 155      8/11/2021",
+        "Bowie                    --                 --                 12       8/11/2021",
+        "", "“--\" indicates an aquifer is not present or was declared non-relevant for the purposes of joint planning"]
+_mr, _mfoot, _mprob = _bdf.read_table(11, "Adopted Desired Future Conditions for Relevant Aquifers", _mtx, 1, "GMA11_DFC_2021.pdf")
+check(len(_mr) == 4 and not _mprob and [(r["aquifer"], r["counties"], r["parsed"]["feet"]) for r in _mr] == [("Sparta", ["Anderson"], 30.0), ("Queen City", ["Anderson"], 44.0), ("Carrizo-Wilcox", ["Anderson"], 155.0), ("Carrizo-Wilcox", ["Bowie"], 12.0)]
+      and _mr[0]["statement"] == "30 feet of average drawdown from 2013 through 2080, Sparta, Anderson County" and _mr[0]["derived_from"].startswith("Desired Future Condition (DFC) 2013 to 2080 Average Drawdown")
+      and _mr[0]["parsed"]["baseline_year"] == 2013 and _mr[0]["parsed"]["target_year"] == 2080 and _mr[0]["adopted"] == "2021-08-11" and _mfoot[0].startswith("“--"),
+      f"a county-by-aquifer matrix yields one derived record per figure, '--' cells none, the period from the heading: {_mr}")
+_pn = _bdf.parse_numbers
+check(_pn("3-ft drawdown for the period from 2010-2060") == {"feet": 3.0, "feet_kind": "drawdown", "target_year": 2060, "baseline_year": 2010}
+      and _pn("4 feet of recovery of the Chicot Aquifer")["feet_kind"] == "recovery" and _pn("At least 40 percent of volume in storage remaining for each 50-year period between 2018 and 2080 in Dallam County") == {"percent_remaining": 40.0, "percent_of": "volume in storage", "target_year": 2080, "baseline_year": 2018}
+      and _pn("No net increase in average drawdown in Kendall and Bandera counties through 2080 [no average water level decline in 2080, as compared to 1997 water levels]") == {"feet": 0.0, "feet_kind": "drawdown", "qualifier": "no drawdown", "target_year": 2080, "baseline_year": 1997}
+      and _pn("Average drawdown of 49 feet (+/- 5 feet) for all of GMA 13 calculated from the end of 2012 conditions through the year 2080")["tolerance_feet"] == 5.0
+      and "feet" not in _pn("For Gonzales County, the average drawdown from the end of 2010 through 2080 is 3 feet (+/- 1 foot). For Karnes County, the average drawdown from the end of 2010 through 2080 is 1 foot (+/- 1 foot).")
+      and "feet" not in _pn("Maintain at least 100 acre-feet per month of stream/spring flow in Salado Creek during a repeat of the drought of record", (2010, 2080)) and _pn("Maintain at least 100 acre-feet per month", (2010, 2080))["period_source"] == "table header"
+      and "feet" not in _pn("The water level in well 70-38-902 shall not fall below 1,184 ft mean sea level") and "feet" not in _pn("Springflow at Barton Springs shall be no less than 49.7 cubic feet per second (cfs)")
+      and _pn("In each county in GMA 14, no less than 70 percent median available drawdown remaining in 2080 or no more than an average of 1.0 additional foot of subsidence between 2009 and 2080.")["percent_remaining"] == 70.0,
+      "numbers are parsed only where the wording states one figure: hyphenated feet, recovery, a share remaining, no-net-increase as zero, a tolerance; two figures, acre-feet, cubic feet, an elevation and subsidence stay in words")
+check(_bdf.who("Falls County (no district)") == {"counties": ["Falls"], "gcd": None, "marker": None} and _bdf.who("Pecos (Middle Pecos GCD)") == {"counties": ["Pecos"], "gcd": "Middle Pecos GCD", "marker": None}
+      and _bdf.who("Brazos Valley GCD *") == {"counties": [], "gcd": "Brazos Valley GCD", "marker": "*"} and _bdf.who("Hudspeth County UWCD No. 1")["gcd"] == "Hudspeth County UWCD No. 1"
+      and _bdf.who("Brazos Valley GCD (Brazos and Robertson counties)") == {"counties": ["Brazos", "Robertson"], "gcd": "Brazos Valley GCD", "marker": None} and _bdf.who(["Childress, Foard,", "Hardeman"])["counties"] == ["Childress", "Foard", "Hardeman"]
+      and _bdf.county_keys(["Armstrong (partial)", "Childress - N of Red River"]) == ["armstrong", "childress"] and _bdf.statement_counties("In Uvalde County: No (zero) regional well drawdown") == ["Uvalde"]
+      and _bdf.statement_counties("No net increase in average drawdown in Kendall and Bandera counties through 2080") == ["Kendall", "Bandera"] and _bdf.statement_counties("In each county in Groundwater Management Area 14, no less than 70 percent") == []
+      and _bdf.title_aquifer("Adopted Desired Future Conditions (DFCs) for the Gulf Coast Aquifer System") == "Gulf Coast Aquifer System" and _bdf.title_aquifer("Adopted Desired Future Conditions for Relevant Aquifers (Yegua-Jackson Aquifer)") == "Yegua-Jackson Aquifer"
+      and _bdf.statement_aquifer("0 feet of drawdown of the Gulf Coast Aquifer System") == "Gulf Coast Aquifer System" and _bdf.statement_aquifer("shall not exceed an average drawdown of 13 feet for the Gulf Coast Aquifer System at December 2080") == "Gulf Coast Aquifer System",
+      "who a row names — county, district, both, a footnote marker — and which counties a statement names in its own words are read as printed")
+check(_dfc.aquifer_key("Antlers") == {"antlers", "trinity"} and _dfc.aquifer_key("Simsboro") == {"simsboro", "carrizo_wilcox"} and _dfc.aquifer_key("Chicot and Evangeline Aquifers") == {"chicot", "evangeline", "gulf_coast"}
+      and _dfc.aquifer_key("Edwards Group of the Edwards-Trinity (Plateau)") == {"edwards_trinity"} and _dfc.aquifer_key("Freshwater Edwards, Northern Subdivision") == {"freshwater_edwards", "edwards_bfz"}
+      and _dfc.aquifer_key("Ellenburger-San Saba Aquifer") == {"ellenburger_san_saba"} and _dfc.norm_county("Kleburg") == "kleberg" and _dfc.norm_county("De Witt County") == "dewitt" and _dfc.norm_gcd("LOST PINES GROUNDWATER CONSERVATION DISTRICT") == _dfc.norm_gcd("Lost Pines GCD")
+      and _dfc.gmas_of("8 / 10") == ["8", "10"] and _dfc.gmas_of("NONE") == [] and _dfc.gmas_of(12) == ["12"],
+      "a formation carries its aquifer's key; the summaries' county and district spellings meet the parcel's")
+_dfc_path = _dfc.PATH
+_dfx = {"meta": {"version": "test", "gmas": {"12": {"status": "read", "adopted_dates": ["2021-11-30"]}, "5": {"status": "not applicable", "why": "no groundwater conservation district lies in GMA 5 (El Paso and Hudspeth counties; Hueco–Mesilla Bolson), so there is no joint planning. More."}}},
+        "records": [{"gma": 12, "table": "matrix", "title": "t", "aquifer": "Simsboro", "counties": [], "county_keys": [], "gcd": "Lost Pines GCD", "statement": "240 feet of average drawdown from 2011 through 2070, Simsboro, Lost Pines GCD", "derived_from": "d", "adopted": "2021-11-30", "page": 1, "file": "f", "parsed": {"feet": 240.0, "feet_kind": "drawdown", "baseline_year": 2011, "target_year": 2070, "period_source": "table header"}},
+                    {"gma": 12, "table": "matrix", "title": "t", "aquifer": "Sparta", "counties": [], "county_keys": [], "gcd": "Lost Pines GCD", "statement": "22 feet of average drawdown from 2011 through 2070, Sparta, Lost Pines GCD", "derived_from": "d", "adopted": "2021-11-30", "page": 1, "file": "f", "parsed": {"feet": 22.0, "feet_kind": "drawdown", "baseline_year": 2011, "target_year": 2070}},
+                    {"gma": 12, "table": "matrix", "title": "t", "aquifer": "Carrizo", "counties": [], "county_keys": [], "gcd": "Brazos Valley GCD", "statement": "84 feet …", "derived_from": "d", "adopted": "2021-11-30", "page": 1, "file": "f", "parsed": {"feet": 84.0, "feet_kind": "drawdown"}, "note": "DFCs are average drawdown from 2000 through 2070 for Brazos Valley GCD"},
+                    {"gma": 12, "table": "relevant", "title": "t", "aquifer": "Brazos River Alluvium Aquifer", "counties": ["Burleson"], "county_keys": ["burleson"], "gcd": "Post Oak Savannah GCD", "statement": "A decrease of 6 feet in the average saturated thickness from 2010 to 2069", "adopted": "2021-11-30", "page": 2, "file": "f", "parsed": {"feet": 6.0, "feet_kind": "saturated thickness decrease", "target_year": 2069, "baseline_year": 2010}},
+                    {"gma": 12, "table": "relevant", "title": "t", "aquifer": "Trinity", "counties": [], "county_keys": ["williamson"], "gcd": None, "statement": "In Williamson County: no drawdown", "statement_counties": ["Williamson"], "adopted": "2021-11-30", "page": 2, "file": "f", "parsed": {"feet": 0.0, "feet_kind": "drawdown", "qualifier": "no drawdown"}},
+                    {"gma": 12, "table": "non_relevant", "title": "Non-Relevant Aquifers *", "aquifer": "Yegua-Jackson", "location": "Bastrop and Lee counties (Lost Pines GCD)", "justification": "Very low use", "page": 3, "file": "f"}]}
+with open(os.path.join(_wtmp, "dfc_2021.json"), "w", encoding="utf-8") as fh:
+    _jw.dump(_dfx, fh, ensure_ascii=False)
+_dfc.PATH = os.path.join(_wtmp, "dfc_2021.json"); _dfc.reload()
+_dl = _slg.LINES["desired_future_conditions"]({"parcel.county": "Bastrop", "parcel.gma": "12", "parcel.gcd": "Lost Pines GCD", "parcel.major_aquifer": "Carrizo / Trinity"})
+check(_dl.startswith("desired future conditions, GMA 12 (TWDB 2021 joint planning, adopted 2021-11-30): for the aquifer mapped here — Simsboro: 240 ft of average drawdown from 2011 through 2070 (a figure from the summary's table) · other conditions naming Bastrop County or its district: Sparta (22 ft drawdown by 2070) · declared non-relevant for planning here: Yegua-Jackson — the districts' planning target")
+      and "not a measurement at any well, not a permit and not a limit on this parcel's pumping" in _dl and "owner" not in _dl.lower() and "Williamson" not in _dl and "Brazos Valley" not in _dl,
+      f"the district's rows for the mapped aquifer lead, the county's others follow, another district's and another county's statements stay out: {_dl}")
+_dl2 = _slg.LINES["desired_future_conditions"]({"parcel.county": "Burleson", "parcel.gcd": "Post Oak Savannah GCD", "parcel.major_aquifer": "NONE", "parcel.minor_aquifer": "Brazos River Alluvium"})
+check(_dl2.startswith("desired future conditions, GMA 12 (TWDB 2021 joint planning, adopted 2021-11-30 — GMA read from the summaries' rows naming the county, not yet stamped on the parcel): for the aquifer mapped here — Brazos River Alluvium Aquifer: “A decrease of 6 feet in the average saturated thickness from 2010 to 2069”"),
+      f"without parcel.gma the GMA comes from the rows naming the county and the line says so; a statement is quoted as printed: {_dl2}")
+_dl3 = _slg.LINES["desired_future_conditions"]({"parcel.county": "Williamson", "parcel.gma": "12", "parcel.gcd": "NONE", "parcel.major_aquifer": "Trinity"})
+check("for the aquifer mapped here — Trinity: “In Williamson County: no drawdown”" in _dl3 and "Simsboro" not in _dl3, f"a GMA-wide table's statement that names the county in its words reaches that county only: {_dl3}")
+_dl4 = _slg.LINES["desired_future_conditions"]({"parcel.county": "Brazos", "parcel.gma": "12", "parcel.gcd": "Brazos Valley GCD", "parcel.major_aquifer": "Carrizo"})
+check("Carrizo: 84 ft of average drawdown (a figure from the summary's table) — TWDB's footnote: DFCs are average drawdown from 2000 through 2070 for Brazos Valley GCD" in _dl4, f"a footnote the row points to travels with it: {_dl4}")
+check(_slg.LINES["desired_future_conditions"]({"parcel.county": "El Paso", "parcel.gma": "5"}).startswith("desired future conditions: none adopted for GMA 5 — no groundwater conservation district lies in GMA 5 (El Paso and Hudspeth counties; Hueco–Mesilla Bolson), so there is no joint planning — a fact about the planning process for El Paso County, not a statement about water under this parcel")
+      and _slg.LINES["desired_future_conditions"]({"parcel.county": "Nowhere", "parcel.gma": "NONE"}) is None and _slg.LINES["desired_future_conditions"]({"parcel.county": "Nowhere"}) is None and _slg.LINES["desired_future_conditions"]({}) is None,
+      "GMA 5's absence is said as not applicable; no GMA and no row is no line")
+_dfc.PATH = _dfc_path; _dfc.reload()
+if os.path.exists(_dfc_path):
+    _dm = _dfc.meta()
+    check(_dm.get("records", 0) >= 340 and _dm["gmas"]["5"]["status"] == "not applicable" and _dm["gmas"]["8"]["revised"] == "2022-07-26" and _dm["gmas"]["16"]["revised"] == "2022-06-28" and _dm["gmas"]["11"]["matrix"] == 64
+          and _dm["gmas"]["15"]["gma_wide"] == 1 and _dm["gmas"]["10"]["adopted_dates"] == ["2022-10-26"] and not _dm.get("problems"),
+          f"the committed store holds every GMA's tables with the counts the PDFs print: {{g: (v.get('records'), v.get('status')) for g, v in _dm['gmas'].items()}}")
+    _dlr = _slg.LINES["desired_future_conditions"]({"parcel.county": "Dallas", "parcel.gma": "8", "parcel.gcd": "NONE", "parcel.major_aquifer": "Trinity", "parcel.minor_aquifer": "Woodbine"})
+    check("GMA-wide for the aquifer mapped here — Antlers: “Total average drawdown of 193 feet” (2010 through 2080 per the table heading)" in _dlr and "revised 2022-07-26" in _dlr, f"Dallas reads GMA 8's Trinity formations: {_dlr}")
+
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

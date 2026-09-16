@@ -9542,7 +9542,7 @@ with open(os.path.join(_wtmp, "wqp_stations.json"), "w", encoding="utf-8") as fh
 _wq.PATH = os.path.join(_wtmp, "wqp_stations.json"); _wq.reload()
 _wqc = _wq.clause(30.39, -97.90)
 check(_wqc == ("; the Water Quality Portal holds 9 results 1973–2024 for the nearest station with results, 0.3 mi away (TCEQMAIN-12302, LAKE TRAVIS NEAR DAM, a lake or reservoir station of TCEQ SWQM): physical 6, nutrients 3 (to 2019); "
-               "last result submitted 2025-02-02; 1 such station within 3 mi (Water Quality Portal summaries read 2026-09-16) — what has been sampled there and when, not a result, not a standard and not the water's condition; the results stay at the portal by station id"),
+               "last result submitted 2025-02-02; 1 such station within 3 mi (Water Quality Portal summaries read 2026-09-16) — what has been sampled there and when, not a result, not a standard and not the water's condition; the rest of the results stay at the portal by station id"),
       f"the clause names the station, its organisation and type, the sampled types with their last years, the submission date and the count within 3 mi: {_wqc}")
 check(_wq.clause(31.0, -100.0).startswith("; the Water Quality Portal lists no station with results within 3 mi") and _wq.clause(None, None) == "", "no station is said as no record of sampling; no coordinates, no clause")
 _wql = _slg.LINES["water_quality_monitoring"]({"location.lat": 30.39, "location.lon": -97.90, "parcel.county": "Travis"})
@@ -9594,6 +9594,68 @@ if os.path.exists(_fs.PATH):
     check(_fsm.get("version") == "flow-stats-1" and _fsm.get("sites", 0) >= 100 and _fsm.get("unit") == "cubic feet per second"
           and all((x.get("p50_low_cfs") is None or x["p50_low_cfs"] <= x["p50_high_cfs"]) and (x.get("p10_zero_days") or 0) <= 366 and (x.get("days") or 0) <= 366 for x in list(_fs._load()["sites"].values())[:2000]),
           f"the committed flow-statistics store holds day-of-year lows at or below highs and sane zero-day counts ({_fsm.get('sites')} sites, {_fsm.get('by_kind')})")
+
+# ---------------------------------------------------------------- Water Quality Portal results: what the samples found, with units on an allowlist and non-detects kept apart
+print("build_wqp_results / wqpresults: unit allowlist, non-detects, per-station summary, the results clause")
+import build_wqp_results as _bwr                                     # noqa: E402
+import wqpresults as _wr                                              # noqa: E402
+_WRR = [{"MonitoringLocationIdentifier": "TCEQMAIN-12302", "ActivityStartDate": "1990-05-02", "CharacteristicName": "Chloride", "ResultSampleFractionText": "Dissolved",
+         "ResultMeasureValue": "54.0", "ResultMeasure/MeasureUnitCode": "mg/l", "ResultDetectionConditionText": "", "MethodSpecificationName": ""},
+        {"MonitoringLocationIdentifier": "TCEQMAIN-12302", "ActivityStartDate": "2019-06-04", "CharacteristicName": "Chloride", "ResultSampleFractionText": "Total",
+         "ResultMeasureValue": "62000", "ResultMeasure/MeasureUnitCode": "ug/L", "ResultDetectionConditionText": "", "MethodSpecificationName": ""},
+        {"MonitoringLocationIdentifier": "TCEQMAIN-12302", "ActivityStartDate": "2005-01-01", "CharacteristicName": "Chloride", "ResultSampleFractionText": "Total",
+         "ResultMeasureValue": "", "ResultMeasure/MeasureUnitCode": "mg/l", "ResultDetectionConditionText": "Not Detected", "MethodSpecificationName": ""},
+        {"MonitoringLocationIdentifier": "TCEQMAIN-12302", "ActivityStartDate": "2006-01-01", "CharacteristicName": "Chloride", "ResultSampleFractionText": "Bed Sediment",
+         "ResultMeasureValue": "300", "ResultMeasure/MeasureUnitCode": "mg/kg", "ResultDetectionConditionText": "", "MethodSpecificationName": ""},
+        {"MonitoringLocationIdentifier": "TCEQMAIN-12302", "ActivityStartDate": "2007-01-01", "CharacteristicName": "Chloride", "ResultSampleFractionText": "Total",
+         "ResultMeasureValue": "not a number", "ResultMeasure/MeasureUnitCode": "mg/l", "ResultDetectionConditionText": "", "MethodSpecificationName": ""},
+        {"MonitoringLocationIdentifier": "USGS-1", "ActivityStartDate": "2001-01-01", "CharacteristicName": "Chloride", "ResultSampleFractionText": "Dissolved",
+         "ResultMeasureValue": "10", "ResultMeasure/MeasureUnitCode": "mg/l", "ResultDetectionConditionText": "", "MethodSpecificationName": ""}]
+_wrs, _wrc = _bwr.summarise(_WRR, "Chloride")
+check(_wrc == {"rows": 6, "kept": 3, "censored": 1, "dropped_unit": 1, "dropped_basis": 0, "dropped_value": 1, "stations": 2}
+      and _wrs["TCEQMAIN-12302"]["n"] == 2 and _wrs["TCEQMAIN-12302"]["censored"] == 1 and _wrs["TCEQMAIN-12302"]["latest"] == 62.0
+      and _wrs["TCEQMAIN-12302"]["latest_date"] == "2019-06-04" and _wrs["TCEQMAIN-12302"]["latest_fraction"] == "Total" and _wrs["TCEQMAIN-12302"]["unit"] == "mg/L"
+      and _wrs["TCEQMAIN-12302"]["median"] == 58.0 and _wrs["TCEQMAIN-12302"]["first"] == "1990-05-02",
+      f"micrograms convert to milligrams, a non-detect is counted and never valued, a per-mass row and an unreadable value are dropped and counted: {_wrc}")
+check(_bwr.summarise([dict(_WRR[0], CharacteristicName="Nitrate", **{"ResultMeasure/MeasureUnitCode": "mg/l as NO3"})], "Nitrate")[1]["dropped_unit"] == 1
+      and _bwr.summarise([dict(_WRR[0], CharacteristicName="Nitrate", MethodSpecificationName="", **{"ResultMeasure/MeasureUnitCode": "mg/L"})], "Nitrate")[1]["dropped_basis"] == 1
+      and _bwr.summarise([dict(_WRR[0], CharacteristicName="Nitrate", MethodSpecificationName="as N", **{"ResultMeasure/MeasureUnitCode": "mg/L"})], "Nitrate")[1]["kept"] == 1
+      and _bwr.summarise([dict(_WRR[0], CharacteristicName="Nitrate", MethodSpecificationName="", **{"ResultMeasure/MeasureUnitCode": "mg/l as N"})], "Nitrate")[1]["kept"] == 1,
+      "nitrate is kept only where a basis says as nitrogen: the nitrate-ion row and the row with no basis stated are both left out, in the unit and in the method specification alike")
+check(_bwr.norm_unit("uS/cm @25C") == "us/cm" and _bwr.norm_unit(" MG/L ") == "mg/l" and _bwr.norm_unit("mg/L as N") == "mg/l as n"
+      and _bwr.summarise([dict(_WRR[0], CharacteristicName="Total dissolved solids", **{"ResultMeasureValue": "2", "ResultMeasure/MeasureUnitCode": "tons/ac ft"})], "Total dissolved solids")[0]["TCEQMAIN-12302"]["latest"] == 1471.0
+      and _bwr.summarise([dict(_WRR[0], CharacteristicName="Total dissolved solids", **{"ResultMeasureValue": "2", "ResultMeasure/MeasureUnitCode": "tons/day"})], "Total dissolved solids")[1]["dropped_unit"] == 1,
+      "a reference temperature is read off the unit, a ton per acre-foot converts to 735.5 mg/L, and a ton per day is a load and is dropped")
+_wr_path0 = _wr.PATH
+with open(os.path.join(_wtmp, "wqp_results.json"), "w", encoding="utf-8") as fh:
+    _jw.dump({"meta": {"version": "test", "built": "2026-09-16"},
+              "stations": {"TCEQMAIN-12302": {"Chloride": _wrs["TCEQMAIN-12302"],
+                                              "Total dissolved solids": {"n": 84, "censored": 0, "unit": "mg/L", "first": "1969-03-01", "last": "2019-06-04",
+                                                                          "latest": 412.0, "latest_date": "2019-06-04", "latest_fraction": "Dissolved", "median": 388.0, "min": 120.0, "max": 900.0},
+                                              "Arsenic": {"n": 0, "censored": 6, "unit": "ug/L"}},
+                           "TCEQMAIN-nodata": {"Arsenic": {"n": 0, "censored": 3, "unit": "ug/L"}}}}, fh)
+_wr.PATH = os.path.join(_wtmp, "wqp_results.json"); _wr.reload()
+_wrl = _wr.clause("TCEQMAIN-12302")
+check(_wrl == ("; samples there found TDS 412 mg/L on 2019-06-04 (Dissolved; 84 results 1969–2019, median 388) · chloride 62 mg/L on 2019-06-04 (Total; 2 results 1990–2019, median 58, 1 non-detect) "
+               "(Water Quality Portal results, read 2026-09-16) — what one sample found on one day at that station, not the water's condition today, not a standard (no drinking-water limit applies to raw surface water) and not this parcel's water"),
+      f"the results clause names the latest value with its fraction and date, the count, span, median and non-detects: {_wrl}")
+check(_wr.clause("TCEQMAIN-nodata").startswith("; every result there for arsenic was reported as a non-detect, which is a reporting limit, not a zero")
+      and _wr.clause("nope") == "" and _wr.clause(None) == "", "a station with only non-detects says so; an unknown station gets nothing")
+_wq_path1 = _wq.PATH
+with open(os.path.join(_wtmp, "wqp_stations2.json"), "w", encoding="utf-8") as fh:
+    _jw.dump({"meta": {"version": "test", "built": "2026-09-16"},
+              "stations": [{"id": "TCEQMAIN-12302", "org": "TCEQMAIN", "name": "LAKE TRAVIS NEAR DAM", "type": "Lake, Reservoir, Impoundment", "lat": 30.392, "lon": -97.905,
+                            "results": 9, "first_year": 1973, "last_year": 2024, "last_submitted": "2025-02-02", "types": {"Physical": {"results": 6, "last_year": 2024, "characteristics": 2}}, "county": "Travis"}]}, fh)
+_wq.PATH = os.path.join(_wtmp, "wqp_stations2.json"); _wq.reload()
+_wql2 = _slg.LINES["water_quality_monitoring"]({"location.lat": 30.39, "location.lon": -97.90, "parcel.county": "Travis"})
+check("; samples there found TDS 412 mg/L" in _wql2 and "what has been sampled there and when and what the screened characteristics found" in _wql2,
+      f"the monitoring line carries the station's sampling record and then what those samples found: {(_wql2 or '')[-260:]}")
+_wq.PATH = _wq_path1; _wq.reload(); _wr.PATH = _wr_path0; _wr.reload()
+if os.path.exists(_wr.PATH):
+    _wrm = _wr.meta()
+    check(_wrm.get("version") == "wqp-results-1" and _wrm.get("stations", 0) >= 1000 and _wrm.get("results_kept", 0) >= 1000
+          and all(all((v.get("min") is None or v["min"] <= v["median"] <= v["max"]) and v.get("n", 0) >= 0 for v in st.values()) for st in list(_wr._load()["stations"].values())[:3000]),
+          f"the committed results store keeps min ≤ median ≤ max at every station ({_wrm.get('stations')} stations, {_wrm.get('results_kept')} results)")
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

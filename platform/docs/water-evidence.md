@@ -529,6 +529,40 @@ been sampled there and when, not a result, not a standard and not the
 water's condition; the results stay at the portal by station id". No
 value is carried: a count of nutrient results is not a nutrient level.
 
+**What those samples found.** `build_wqp_results.py` pulls the portal's
+own results for six characteristics a water screen actually turns on —
+total dissolved solids, chloride, sulfate, nitrate as nitrogen, specific
+conductance and arsenic — statewide, one characteristic at a time. Each
+zipped archive is streamed, summarised per station and deleted; the
+manifest keeps its bytes, sha256 and row counts, so the pull is
+traceable and resumable. `data/water/wqp_results.json` holds 18,925
+stations and 2,585,799 kept results: per station and characteristic the
+count, the non-detects, the first and last sample dates, the latest
+value with its date and sample fraction, and the median, lowest and
+highest.
+
+Three rules protect the numbers. Units are converted only from an
+explicit allowlist per characteristic, so a per-mass figure (mg/kg,
+µg/g — sediment or fish tissue) is dropped rather than read as a
+concentration in water, and a load (tons per day) is dropped rather than
+read as one; a ton per acre-foot is a concentration and is converted at
+735.5 mg/L. A reference temperature is a condition, not a unit, so
+"µS/cm @25C" is read as µS/cm. Nitrate is kept only where the unit or
+the method specification says the result is as nitrogen: a
+nitrate-ion figure, and one with no basis stated at all, are both left
+out rather than silently treated as nitrogen. Non-detects are counted
+separately and never valued at zero — a reporting limit is not a
+measurement of nothing.
+
+The monitoring line carries them after the station's sampling record:
+"; samples there found TDS 292 mg/L on 2024-08-28 (unstated; 1,085
+results 1982–2024, median 269) · chloride 56.7 mg/L on 2024-08-28
+(Total; 686 results 1973–2024, median 53) · …". A station whose every
+result for a characteristic was a non-detect says that instead. What a
+sample found at a station on a day is not the water's condition today,
+not a standard — no drinking-water limit applies to raw surface water —
+and not this parcel's water. Nothing scores it.
+
 ## Watersheds (USGS WBD subbasins via TWDB) — the drainage unit
 
 `build_overlays.py` converts TWDB's copy of the USGS Watershed Boundary

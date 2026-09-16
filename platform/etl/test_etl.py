@@ -11184,6 +11184,28 @@ check("not knowable from the rules alone" in _hm.get("decline_rate_bound", ""),
 check(_hm.get("exempt_gpd") == 50000 and "whichever is LESS" in _hm.get("exempt_note", ""),
       "its 50,000 gpd exemption is above the statutory floor and is a ceiling, not an allowance")
 
+# ---- Barton Springs: an aggregate ceiling that is already spent
+_bs = _ruls.get("Barton Springs/Edwards Aquifer Conservation District") or {}
+check(_bs.get("production_limit_afy_per_acre") is None and "16.0 cfs" in _bs.get("basis", ""),
+      "Barton Springs is capped in aggregate against the modelled available groundwater, not per acre")
+# The district states 2.0 cfs as 471,778,000 gallons a year. Recompute rather
+# than repeat it: a cfs figure carried across as acre-feet would be nonsense.
+_gal = 2.0 * 86400 * 365 * 7.4805
+check(abs(_gal - 471_778_000) / 471_778_000 < 0.001,
+      f"its own 2.0 cfs = 471,778,000 gal/yr checks out against the arithmetic ({_gal:,.0f})")
+check("cannot be divided by acreage" in _bs.get("aggregate_not_per_acre", ""),
+      "and the store says an aggregate ceiling cannot be divided by acreage to size a well")
+check("not headroom available to a new applicant" in _bs.get("aggregate_is_already_allocated", ""),
+      "the 14 cfs tier is marked as counting existing permits and exempt use, not spare capacity")
+check("Aquifer Storage and Recovery" in _bs.get("aggregate_is_already_allocated", ""),
+      "and the 2 cfs reservation says what narrow purpose it is held for")
+check("Rules 1-4 only" in _bs.get("read_only_volume_one", ""),
+      "the record says it covers one volume of the rules, not the whole set")
+# A part must never be presented as the whole: anything scoped that way says so.
+_partial_reads = [n for n, r in _ruls.items() if r.get("read_only_volume_one")]
+check(all("was not read" in _ruls[n]["read_only_volume_one"] for n in _partial_reads),
+      f"every partially-read rule set names what was not read ({len(_partial_reads)})")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

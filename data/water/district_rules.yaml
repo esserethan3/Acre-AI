@@ -135,6 +135,14 @@
 #                                  What a tract may produce then depends on
 #                                  local saturated thickness and cannot be read
 #                                  off the rules at all
+#   aggregate_is_already_allocated where a district's aggregate ceiling counts
+#                                  production already permitted and estimated
+#                                  exempt use, so the headline number is not
+#                                  headroom a new applicant can draw on
+#   read_only_volume_one           where the document read is one volume of a
+#                                  multi-volume rule set. The record covers what
+#                                  was read and says so, rather than presenting
+#                                  a part as the whole
 #   permit_threshold_afy_per_acre  a per-acre figure that only decides when an
 #                                  application needs more evidence. It is NOT a
 #                                  cap: Sterling County's rules say in terms
@@ -724,4 +732,17 @@ districts:
     source_title: "Hemphill County UWCD Master Rules, including amendments adopted through December 9, 2025"
     source_url: "https://www.hemphilluwcd.org/wp-content/uploads/2025/12/MASTER-RULES-FINAL-DECEMBER-2025.pdf"
     as_of: "2025-12-09"
+    status: NO_CAP
+  "Barton Springs/Edwards Aquifer Conservation District":
+    production_limit_afy_per_acre: null
+    basis: "the rules set no per-acre figure. Production in the Freshwater Edwards Management Zones is capped in AGGREGATE against the modeled available groundwater: 'aggregating estimated exempt use and all production under both Historical Production Permits and Conditional Production Permits shall, to the maximum extent practicable, not exceed the applicable All-Conditions MAG, which is 16.0 cfs. Under the All-Conditions MAG, total annual actual production under Historical Production Permits and Class A, B, and C Conditional Production Permits including estimated exempt well production, shall not exceed 14.0 cfs, reserving 2.0 cfs for Class D Conditional Production Permits.' An individual permit is set from the District's analysis of an aquifer test and a Hydrogeologic Report, by management zone"
+    aggregate_not_per_acre: "16.0 cubic feet per second is about 11,583 acre-feet a year, the 14.0 cfs tier about 10,136, and the 2.0 cfs Class D reservation about 1,448 (the rules give that last as 471,778,000 gallons a year, which matches the arithmetic). These are ceilings on the WHOLE district's production including exempt wells, not quantities attached to land, and cannot be divided by acreage to size a well"
+    aggregate_is_already_allocated: "the 14.0 cfs tier counts existing Historical Production Permits, existing Class A, B and C Conditional Permits and estimated exempt production, so it is not headroom available to a new applicant. The 2.0 cfs Class D reservation is narrower still: it is reserved for groundwater associated with Aquifer Storage and Recovery projects where stored water is recovered to supplement Freshwater Edwards supplies during District-declared drought"
+    not_unlimited: "the District may set spacing and production limits on wells in each management zone based on its analysis of the approved aquifer test and Hydrogeologic Report, and may require greater spacing or limits in some zones. Nothing here says what a given tract could obtain"
+    read_only_volume_one: "the document read is 'Rules & Bylaws Volume 1: Rules 1-4', effective August 14, 2025. Whatever sits in later volumes was not read, so this record covers Rules 1-4 only and should not be treated as the district's complete rule set"
+    exempt_gpd: 25000
+    export: "not read in this pass"
+    source_title: "Barton Springs/Edwards Aquifer Conservation District Rules & Bylaws Volume 1: Rules 1-4, effective August 14, 2025"
+    source_url: "https://bseacd.org/uploads/Rules-and-Bylaws-Volume-1-08.14.2025_FINAL-1.pdf"
+    as_of: "2025-08-14"
     status: NO_CAP

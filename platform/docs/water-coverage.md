@@ -36,6 +36,7 @@ The per-county view — which of these stores hold records in each of the
 | Dataset | Source (copy read) | Resolution | Records | Vintage · retrieved | Status | Reaches a parcel through |
 |---|---|---|---|---|---|---|
 | Groundwater Database (GWDB): wells, water levels, quality, pump tests | TWDB full download (nightly) | statewide store `data/gwdb/*.parquet` + parcel pass `gwdb_bulk` | wells 143,246; levels 2,244,098 (1895–2026); quality 2,908,930 rows, 688 parameters (1896–2026); tests 7,860 | nightly · 2026-09-15 | integrated; parcel pass **partial** (105 of 254 counties stamped by the rollout at the time of writing; the rollout takes counties as the intake chain releases them) | `groundwater_evidence` line, `parcel.gw_*` fields, index |
+| GWDB well construction (casing strings by type, gravel pack, bore depth) | TWDB full download (same zip) | `data/water/gwdb_construction.json` | 45,365 wells with a construction record: 37,531 with a screened, perforated or open-hole interval, 1,840 with a gravel pack; 18,043 casing rows without depths dropped | nightly · zip of 2026-09-15 | integrated (read at render time; keyed by state well number; no owner or driller fields) | `groundwater_evidence` line (construction clause after each cited well) |
 | Driller reports (SDR) well points | TDLR via TWDB WellReports service | statewide store `data/wells/wells.json` + parcel pass `twdb_wells_bulk` | 804,780 wells (680,660 dated, 124,120 undated) | 2026-09-09 | integrated; pass on leads and priority counties (partial) | `groundwater` line, well status row |
 | Plugging reports | TWDB PluggingReports service | parcel pass | see `twdb_wells_bulk` | 2026-09 | partial (with the well pass) | well status row |
 | Major aquifers (outcrop/subcrop) | TWDB shapefile | overlay `aquifers` | 134 polygons | undated file · 2026-08-26 | integrated | `parcel.major_aquifer`, `parcel.aquifer_zone` |
@@ -50,6 +51,7 @@ The per-county view — which of these stores hold records in each of the
 | District production rules (per-acre limits, spacing, permit thresholds, moratoria) | district rules read one by one | `data/water/district_rules.yaml` | 20+ districts | as cited per rule | partial (by district) | water readiness, groundwater line |
 | Modeled available groundwater (MAG) 2021 | TWDB per-GMA summaries | county × aquifer table `data/mag/mag_2021.csv` | 986 rows, 229 counties | 2021 cycle · 2026-09-15 | integrated (GMA 5 not applicable) | `groundwater_planning` line |
 | Desired future conditions 2021 | TWDB per-GMA summaries | `data/water/dfc_2021.json` | 348 records: 282 adopted conditions, 66 non-relevant declarations, 15 GMAs | 2021 cycle (revisions 2022) · 2026-09-16 | integrated (GMA 5 not applicable) | `desired_future_conditions` line |
+| DFC explanatory reports, resolutions, non-relevant documentation, technical memos (2021 joint planning) | TWDB joint-planning page (per-GMA PDFs) | `data/water/dfc_reports.json` (texts and manifest under `data/water/raw/dfc_reports/`, not committed) | 41 documents across GMAs 1–16: 1,311 verbatim DFC statements, 206 quantified rows, 617 table captions, 304 adoption-date mentions, every item with its page | TWDB postings 2021–2024 · read 2026-09-16 | integrated (structured only where the line states feet of drawdown, feet below baseline or percent of storage; 8 appendices/zip bundles listed, not fetched) | `desired_future_conditions` line (report clause) |
 | GAM model areas | TWDB MajorGAMSBoundaries | overlay `gam_boundaries` | 15 | live · 2026-09-16 | integrated | `groundwater_model` line |
 | GAM model files, runs, Hueco Bolson model (GMA 5) | TWDB gw-models S3 | — | per model | various | researched (download URLs recorded in `water-evidence.md`) | — |
 | Total estimated recoverable storage (TERS) by county and district per aquifer | TWDB per-GMA reports (17 PDFs) | county table `data/water/ters.json` | 1,144 rows: 731 county rows (251 counties), 413 district rows | 2013–2016 · 2026-09-16 | integrated (county rows clean; 36 district names imperfect, listed in meta) | `recoverable_storage` line |
@@ -135,6 +137,11 @@ The per-county view — which of these stores hold records in each of the
    PWS id (the water-system line prints it) → *Export to Excel*. Save as
    `incoming/dwv/<PWSID>.xlsx`. Fields to keep: facilities (wells, plants,
    storage) with capacities, sample-point schedules, compliance.
+   Verified 2026-09-16: the viewer is an Angular app keyed to reCAPTCHA; its
+   own endpoints (`sdwis/DashMain`, `sdwis/FacilityList`,
+   `api/Export/GetFromSDWIS/<page>`) answer 500 or 400 to direct requests
+   without the app's token, and no bulk export is published. Nothing was
+   bypassed; the per-system Excel export stays a person's step.
 3. **SARA** (system-level water use and survey answers) requires a TWDB
    login; not public.
 4. **Utility capacity and will-serve** stay requests to the utility (the
@@ -171,7 +178,8 @@ The per-county view — which of these stores hold records in each of the
    self-reported list on the water-system line).
 9. Soil water-table depth and drainage class once the soil pass retains the
    map-unit key (after the chain is idle).
-10. DFC explanatory reports (district-level and outcrop/subcrop conditions)
+10. ~~DFC explanatory reports~~ — done 2026-09-16 (41 documents to text with
+    pages; statements, quantified rows, adoption dates; `data/water/dfc_reports.json`).
     from the PDFs already on disk.
 11. Water Availability Model outputs (unappropriated flow at control points)
     — a modelling step with its own assumptions; last.

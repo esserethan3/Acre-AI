@@ -37,6 +37,7 @@ STATEWIDE = ("State water plan 2022 and 2027 (county tables)", "Water use survey
 DATASETS = (   # key, label, store file, how the county is found
     ("gwdb_wells", "GWDB observation wells", "gwdb/wells.parquet", "county field"),
     ("gwdb_quality", "GWDB wells with chemistry", "gwdb/wells.parquet", "county field"),
+    ("gwdb_construction", "GWDB wells with a construction record", "gwdb_construction.json", "county field"),
     ("bracs_wells", "BRACS salinity records", "bracs.json", "county field, else point"),
     ("pws_sources", "PWS source wells and intakes", "pws_sources.json", "point"),
     ("pws_restrictions", "systems reporting restrictions", "pws_restrictions.json", "county field"),
@@ -130,6 +131,9 @@ def count(cs: Counties) -> tuple[dict, dict]:
                     add("gwdb_quality", n)
     else:
         notes["gwdb_wells"] = "store absent"
+    d = _load("gwdb_construction.json")
+    for w in ((d or {}).get("wells") or {}).values():
+        add("gwdb_construction", cs.named(w.get("county")))
     d = _load("bracs.json")
     for w in (d or {}).get("wells", []):
         n = cs.named(w.get("county")) or cs.at(w.get("lat"), w.get("lon"))

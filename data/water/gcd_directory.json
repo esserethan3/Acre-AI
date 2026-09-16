@@ -3680,8 +3680,8 @@
     "square_miles":1358.7,
     "tceq_registry":"http://www15.tceq.texas.gov/crpub/index.cfm?fuseaction=iwr.viewAddnDetail&addn_id=63717802002260&rn=RN102880663"
    },
-   "rules_key":"",
-   "rules_status":"NOT_RESEARCHED",
+   "rules_key":"Kinney County Groundwater Conservation District",
+   "rules_status":"NO_CAP",
    "twdb_page":"https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo2.asp",
    "twdb_page_group":"H-N",
    "website":"https://www.kinneycountygcd.org/"
@@ -8610,7 +8610,7 @@
   "other_authorities":3,
   "overlay_features":101,
   "overlay_unmatched":[],
-  "rules_held":41,
+  "rules_held":42,
   "rules_matching_no_authority":[],
   "rules_restamped":"2026-09-16",
   "source":"Texas Water Development Board \u2014 Groundwater Conservation District Information",

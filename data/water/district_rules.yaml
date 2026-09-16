@@ -651,3 +651,14 @@ districts:
     source_url: "http://www.kenedygcd.com/forms/RULES_011409.pdf"
     as_of: "2012-07-25"
     status: VERIFIED
+  "Kinney County Groundwater Conservation District":
+    production_limit_afy_per_acre: null
+    basis: "the rules were read end to end and state no per-acre and no absolute annual production figure. Rule 4.03(B) 'Aquifer-Based Production Limits' is an enabling clause, not a limit: 'Using the best available hydrogeologic and geographic data, the District will continue to study and accumulate data on the various aquifers located within the boundaries of the District and their subdivisions, and may amend from time to time the limit on total annual production either throughout the District or for a particular aquifer or its subdivision, as set forth under these Rules.'"
+    not_unlimited: "the District reserves the power to set a limit district-wide or for a particular aquifer, and Rule 4.03 also lets it limit production where Water Code 36.122(f) warrants or where the Drought Contingency Plan's Production Limit Triggers are reached. A null here means no figure is stated in the rules — it does not mean a permit may produce without limit, and the amount a well is authorised is set permit by permit"
+    where_the_figure_would_live: "because the rules delegate the figure to board amendment rather than fixing it, any current limit would be in a board order or the permit itself, neither of which was read here"
+    exempt_gpd: 25000
+    export: "not read in this pass"
+    source_title: "Kinney County GCD Rules, adopted December 16, 2025"
+    source_url: "https://www.kinneycountygcd.org/files/a7170d699/KCGCD+Rules+12.16.2025.pdf"
+    as_of: "2025-12-16"
+    status: NO_CAP

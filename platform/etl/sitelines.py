@@ -57,6 +57,7 @@ import flowstats                                                          # noqa
 import wqpresults                                                         # noqa: E402
 import subsidence                                                         # noqa: E402
 import gwdbtest                                                          # noqa: E402
+import sdrwell                                                           # noqa: E402
 import waterplan                                                            # noqa: E402
 import watermaster                                                          # noqa: E402
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "bulk"))
@@ -2552,6 +2553,24 @@ def evaporation_line(r: dict) -> str | None:
             "not a measurement at this parcel or of any pond on it")
 
 
+def drillers_report_line(r: dict) -> str | None:
+    """The nearest driller's report in the parcel's county that carries a
+    technical record (sdrwell.py, read at render time from location.lat,
+    location.lon and parcel.county): the depth to water taken while the
+    well was being made, the yield and the kind of test behind it, and the
+    water-bearing strata in the driller's own words.
+
+    This is the SDR, keyed by report tracking number — a different
+    identifier system from the GWDB state well numbers the groundwater
+    evidence line cites, and never equated with them. Silent where the
+    county has no reported well within the radius and no record at all."""
+    lat, lon = r.get("location.lat"), r.get("location.lon")
+    if lat is None or lon is None:
+        return None
+    body = sdrwell.clause(lat, lon, r.get("parcel.county"))
+    return f"drillers' reports: {body}" if body else None
+
+
 def subsidence_line(r: dict) -> str | None:
     """Land subsidence on the upper Texas coast (subsidence.py, read at
     render time from location.lat, location.lon): the Harris-Galveston or
@@ -2631,6 +2650,7 @@ LINES = {
     "springs": springs_line,
     "watershed": watershed_line,
     "subsidence": subsidence_line,
+    "drillers_reports": drillers_report_line,
     "design_storm": design_storm_line,
     "evaporation": evaporation_line,
     "disposal_wells": disposal_wells_line,

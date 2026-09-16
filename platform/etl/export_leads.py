@@ -560,6 +560,7 @@ def feature(t: dict, rank: int, vet: dict | None = None,
         props["springs"] = LINES["springs"](site)
         props["watershed"] = LINES["watershed"](site)
         props["subsidence"] = LINES["subsidence"](site)
+        props["drillers_reports"] = LINES["drillers_reports"](site)
         props["design_storm"] = LINES["design_storm"](site)
         props["evaporation"] = LINES["evaporation"](site)
         props["disposal_wells"] = LINES["disposal_wells"](site)

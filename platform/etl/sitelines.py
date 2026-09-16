@@ -31,6 +31,7 @@ import springs                                                             # noq
 import designstorm                                                          # noqa: E402
 import floodstages                                                          # noqa: E402
 import disposal                                                             # noqa: E402
+import capturezones                                                        # noqa: E402
 import dfc                                                                 # noqa: E402
 import gwcontam
 import outfalls
@@ -2111,6 +2112,45 @@ def pws_sources_line(r: dict) -> str | None:
     return f"public water sources: nearest TCEQ-mapped source {_dist(m)}{where} is a {what}; {counts} {tail}"
 
 
+def source_water_protection_line(r: dict) -> str | None:
+    """TCEQ's source-water capture zones containing the centroid
+    (capturezones.py over data/overlays/capture_zones.geojson, read at
+    render time from location.lat, location.lon; the county named from
+    parcel.county): which public supply well's 2-year, 5-year or half-mile
+    zone the point lies in, the system named from SDWIS. A delineation TCEQ
+    uses to plan protection of a system's source — never a restriction on
+    the parcel, a finding about its water, service, or anything about a
+    private well."""
+    lat, lon = r.get("location.lat"), r.get("location.lon")
+    if lat is None or lon is None:
+        return None
+    zones = capturezones.zones_at(lat, lon)
+    if zones is None:
+        return None
+    vint = capturezones.meta().get("retrieved") or "undated"
+    cty = r.get("parcel.county")
+    where = f"the centroid{' in ' + str(cty) + ' County' if _named(cty) else ''}"
+    tail = (f" (TCEQ Source Water Assessment capture zones, read {vint}; boundaries simplified to about 50 m) — TCEQ's delineation for planning "
+            "protection of a system's source: not a restriction on this parcel, not a finding about water under it, not service, and nothing "
+            "about a private well")
+    if not zones:
+        return (f"source-water protection: no TCEQ-delineated capture zone (2-year or 5-year time of travel to a public supply well, or a half-mile "
+                f"fixed radius) contains {where}{tail}; the layer maps zones around public water system wells only")
+    by_src: dict[str, list[str]] = {}
+    names: dict[str, str] = {}
+    for z in zones:
+        key = f"{z['source_id'] or 'a source'} of {z['sdwis_id'] or 'an unnamed system'}"
+        by_src.setdefault(key, []).append(z["zone"])
+        if z.get("system"):
+            names[key] = z["system"]
+    parts = []
+    for key, zs in list(by_src.items())[:4]:
+        label = key + (f" ({names[key]})" if key in names else "")
+        parts.append(f"the {' and '.join(zs)} zone{'s' if len(zs) > 1 else ''} of well {label}")
+    more = f" and {len(by_src) - 4} more sources" if len(by_src) > 4 else ""
+    return f"source-water protection: {where} lies in " + "; ".join(parts) + more + tail
+
+
 def outfalls_line(r: dict) -> str | None:
     """TCEQ-mapped wastewater outfalls near the centroid (outfalls.py, read
     at render time from location.lat, location.lon; the county named from
@@ -2307,6 +2347,7 @@ LINES = {
     "evaporation": evaporation_line,
     "disposal_wells": disposal_wells_line,
     "pws_sources": pws_sources_line,
+    "source_water_protection": source_water_protection_line,
     "outfalls": outfalls_line,
     "gw_contamination": gw_contamination_line,
     "groundwater_model": gam_line,

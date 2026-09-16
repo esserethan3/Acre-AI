@@ -58,6 +58,7 @@ counties the pass has run on; *county table* — one row per county.
 | Public water systems (inventory, population, connections, source, violations) | EPA SDWIS (federal copy of TCEQ's) | `data/pws/pws.json`, `data/pws/systems.json` | 16,594 systems | 2026-09-16 | integrated | `water_system` line |
 | Water service boundaries | TWDB PWS service areas (provisional) | overlay `pws_areas` | 4,590 polygons; 31 served systems without geometry listed in the meta | 2026-09-16 | integrated (31 without geometry documented) | `water_system` line |
 | PWS sources: wells and surface intakes | TCEQ SWAP/PWS service | `data/water/pws_sources.json` | 18,595 wells (17,932 with depth; 18,426 with a named aquifer), 527 intakes, 6,207 systems | 2026-09-16 | integrated | `pws_sources` line |
+| Source-water capture zones (2-year, 5-year, half-mile fixed radius) | TCEQ SWAP viewer | overlay `capture_zones` | 23,450 polygons, 5,728 systems (10-year layer published empty) | 2026-09-16 | integrated (50 m simplification) | `source_water_protection` line |
 | Drinking Water Viewer per-system detail (facilities, sample points, capacity, compliance schedules) | TCEQ DWV | — | — | — | **blocked** (API answers 500 unauthenticated; reCAPTCHA-gated app); manual per-system Excel export documented below | — |
 | Water and sewer CCNs | PUC | overlays `ccn_water` (3,993), `ccn_sewer` (1,474) + parcel pass | statewide | 2026-09-02 | integrated (100% of parcels stamped) | `parcel.ccn_*`, CCN lines |
 | CCN release screening (§13.254, §13.2541) | statute + Census 2020 | county table `data/water/ccn_release.json` | 254 counties | 2026-09-15 | integrated | `ccn_release` line |
@@ -129,9 +130,9 @@ counties the pass has run on; *county table* — one row per county.
 
 ## 3. Acquisition queue (next, in order; all public routes verified reachable unless marked)
 
-1. SWAPV source-water capture zones (2-year zone, 10,915 polygons; also
-   5- and 10-year and truncated watersheds) — "does a parcel lie in a public
-   supply well's capture zone" — TCEQ SourceWaterAssessment_PRD layers 10–18.
+1. ~~SWAPV source-water capture zones~~ — done 2026-09-16 (2-year, 5-year,
+   half-mile; the 10-year layer is empty at the service; the truncated
+   watersheds for surface intakes, layer 18, remain).
 2. SWQM stations (10,293) → nearest monitoring station and its parameters
    sampled; TCEQ Surface_Water service.
 3. BRACS well points (89,051) with TDS and depth → brackish evidence beside

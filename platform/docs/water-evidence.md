@@ -464,6 +464,27 @@ yield, not spare capacity to serve anyone, and not a statement about
 water under this parcel". Codes are TCEQ's own (aquifer and status) and
 stay as codes where the agency publishes no legend. No score reads it.
 
+## Source-water capture zones (TCEQ SWAP) — whose well's zone a parcel sits in
+
+`build_capture_zones.py` reads the Source Water Assessment viewer's capture
+zones — for each public water system well the area from which groundwater
+reaches the well within 2 years (10,915 polygons) and 5 years (10,914), and
+a half-mile fixed-radius circle where no travel-time zone is delineated
+(1,621); the 10-year layer is published with no features — into
+`data/overlays/capture_zones.geojson` (23,450 polygons of 5,728 systems,
+simplified to about 50 m, read 2026-09-16), each with TCEQ's PWS id and
+the well's source id. `capturezones.py` looks the centroid up at render
+time, names the system from SDWIS, and the `source_water_protection` site
+line reads "source-water protection: the centroid in Bastrop County lies in
+the 2-year time of travel and 5-year time of travel zones of well
+G0110004B of TX0110004 (AQUA WATER SUPPLY CORP) (TCEQ Source Water
+Assessment capture zones, read 2026-09-16; boundaries simplified to about
+50 m) — TCEQ's delineation for planning protection of that system's
+source: not a restriction on this parcel, not a finding about water under
+it, not service, and nothing about a private well". Outside every zone
+the line says so and that the layer maps zones around public water system
+wells only. No score reads it.
+
 ## Wastewater outfalls (TCEQ outfalls viewer) — where permits discharge
 
 `build_outfalls.py` reads TCEQ's mapped TPDES outfalls: 4,626 points under

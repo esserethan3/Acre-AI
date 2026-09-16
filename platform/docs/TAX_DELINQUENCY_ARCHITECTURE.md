@@ -1000,36 +1000,64 @@ key, Montgomery's thirteen against a dashed eleven, San Patricio's five
 against a dashed fifteen) — each a per-county identifier question, written
 down in its QA file, not a threshold to lower.
 
-### A third publisher, researched and not yet read: Perdue Brandon (PBFCM)
+### A third publisher, read under measured rules: Perdue Brandon (PBFCM)
 
 Perdue, Brandon, Fielder, Collins & Mott posts at pbfcm.com/taxsale.html one
 PDF per county sale, named `docs/taxdocs/sales/MM-YYYY<county>taxsale.pdf`
-(the Harris and Fort Bend sales are one PDF per constable precinct). On
-2026-09-15 the page linked 147 files of which 21 answered (the rest are
-past sales the page still names): October 2026 sales for Bandera, Brazoria,
-Cass, Clay, Harris (six precincts), Hidalgo, Johnson, Kirbyville (Jasper),
-Mitchell, Smith, Waller, Whitney ISD (Hill) and Wichita. Nine of those
-counties — Brazoria, Clay, Hill, Jasper, Johnson, Mitchell, Smith, Waller
-and Wichita — have no sale-list artifact from either firm today.
+(the Harris and Fort Bend sales are one PDF per constable precinct;
+Kirbyville is Jasper County's sale, Whitney ISD is Hill County's). The page
+keeps naming past sales whose files no longer answer, so `pbfcm.py` reads
+only the files whose name carries this month or one of the next four, and
+resolves the file name to the registry's county (a precinct suffix and a
+handful of district and city names mapped by hand; a name no county
+resolves is a page problem on the manifest).
 
-The lists are not read yet, and the reason is worth recording. Each PBFCM
-office lays its sheet out differently, and the text a PDF yields is the
-cells in reading order, not rows: the Rio Grande Valley and East Texas
-offices print a labelled table (Cause No / District Court / Judgment Date /
-Style / Legal Description / Adjudged Value / Estimated Minimum / Account #,
-where Hidalgo's account is the district geo id `L100000002001700`), the
-Houston office a numbered sale list with the account on the minimum-bid
-line (`R20034 $23,491.92`), the Whitney ISD sheet a four-column list with a
-six-digit account between the legal description and the bid, and the
-Johnson, Mitchell, Smith and Wichita files yield no labels at all (a
-scanned notice, or a notice without a list). Reading them means one
-account rule per county, measured against the county file before a match
-is published — the same `account_form` discipline as MVBA's Freestone
-rule, county by county — and the same wall: the style, the legal
-description and the address are read past, the minimum bid is never a
-balance. That is a `pbfcm.py` provider under `salelist.run_county`, with
-the per-county rules in the registry; until it exists these counties stay
-in the seventh count, and nothing is claimed from a sheet no rule has read.
+Each office lays its sheet out differently, and the text a PDF yields is
+the cells in reading order, not rows, so the sheet is read by ONE rule per
+county recorded in the registry as `sale_list.pbfcm_account_form` — the
+token pattern, how it reaches the parcel key, and the measurement that
+established it — and a county without a measured rule is fetched, retained
+and NOT ACCEPTED, with that reason on the manifest. Measured on the
+October 2026 sheets (2026-09-16):
+
+- Harris (six precinct sheets): the 13-digit HCAD account at the row's end,
+  which is ACRE's own Harris apn; 38 distinct tokens, 21 of them in the
+  Harris index (536,511 accounts held). A token not found is a parcel the
+  index does not hold, never a guess.
+- Hidalgo: the district geo id printed without its dashes; restored at the
+  fifth, seventh, tenth and fourteenth characters, 8 of 8 are index apns,
+  and the index's 327,151 apns give 327,151 distinct dashless keys.
+- Brazoria: the Property ID column (9999-9999-999) is the apn as ACRE
+  holds it; 16 of 16.
+- Bandera: the six-digit Account column is the district prop_id, joined by
+  the county's crosswalk (63,276 keys); 3 of 3 — and three tracts without a
+  point are below the gate's floor, so Bandera reads clean and publishes
+  nothing until a month's sheet is long enough to corroborate itself.
+
+Every other county the page names in the window (Cass, Clay, Hill, Jasper,
+Johnson, Mitchell, Smith, Waller, Wichita and the rest) has a sheet the
+reader fetches and does not accept: their identifier forms are observed
+(Cass a seven-digit account and a dashless geo id, Jasper five digits,
+Johnson 999-9999-99999, Hill six digits, Mitchell a 99999-99999-99999-999999
+geo id, Smith an 18-digit geo id inside the legal description, Waller an
+R-number with the geo id in parentheses, Wichita a notice with no list) but
+none is measured until the county's index exists — the intake chain is
+still building those counties — and a rule is never written from a guess.
+
+What a sheet establishes is what the other firms' sheets establish: a
+tract scheduled for a tax sale on the sheet's date under a named suit,
+DELINQUENT_TAX_SALE with the suit CONFIRMED, MEDIUM confidence, no point.
+The tract's own cause number is not carried: the offices print it in a
+column the extraction does not keep beside its account, and a suit number
+attached to the wrong tract is worse than none. The style, the legal
+description and the address are read past under the wall; the minimum bid
+is never a balance; the adjudged value is the court's figure for the sale
+and is not kept. The identifier basis the gate reads for this provider is
+the measured rule itself (`identifier_basis(..., kind="pbfcm")`), so a
+county with a rule passes on its match rate and a county without one never
+reaches the gate.
+
+    python3 platform/delinquency/cli.py sales --provider pbfcm [--county Harris] [--dry-run] [--from-manifest PATH]
 
 ## Commands
 

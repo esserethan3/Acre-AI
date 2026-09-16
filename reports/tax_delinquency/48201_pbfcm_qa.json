@@ -1,0 +1,63 @@
+{
+ "ambiguous": 0,
+ "attached": 21,
+ "by_match_confidence": {
+  "EXACT": 21,
+  "UNMATCHED": 17
+ },
+ "by_sale_type": {
+  "SALE": 38
+ },
+ "by_status": {
+  "Scheduled for Auction": 38
+ },
+ "checked_at": "2026-09-16",
+ "county": "Harris",
+ "county_fips": "48201",
+ "deferred_records": 0,
+ "delinquent_records": 38,
+ "duplicate_count": 0,
+ "excluded": {},
+ "excluded_not_real_by_master": 0,
+ "findings": [],
+ "geo": {
+  "agreement": null,
+  "agrees": 0,
+  "conflicts": 0,
+  "means": "proximity corroboration: `agrees` counts matched listings whose geocoded point lies within 2,000 m of the matched parcel's centroid; it corroborates a match made on the identifier and never makes one, and it does not place the point on the parcel",
+  "tolerance_m": 2000.0,
+  "unverifiable": 21
+ },
+ "identifier_basis": "rule",
+ "identifier_basis_text": "a measured rule in the registry (sale_list.pbfcm_account_form, hcad13): on PBFCM's 2026-10-06 Harris sheets (constable precincts 1, 2, 3, 4, 5 and 8), 38 distinct 13-digit tokens, 21 of them apns in ACRE's Harris index (536,511 accounts held on 2026-09-16); the 13-digit HCAD account IS ACRE's Harris apn, so a token found is an exact key and one not found is a parcel the index does not hold, never a guess",
+ "invalid_record_count": 0,
+ "kind": "sale_list",
+ "listings": 38,
+ "live_listings": 38,
+ "match_rate": 0.5526,
+ "max_tax_year": null,
+ "means": "a tax-sale list names properties in the foreclosure process; a parcel absent from it is not thereby current, and this county's count is kept apart from the seven",
+ "min_tax_year": null,
+ "parcels_named": 21,
+ "parsed_record_count": 38,
+ "parser": "tx_pbfcm_sale_sheets_v1",
+ "partial_signal": true,
+ "provider": "Perdue, Brandon, Fielder, Collins & Mott, L.L.P.",
+ "provider_key": "pbfcm",
+ "publishable": true,
+ "reconciliation": null,
+ "reject_reasons": [],
+ "sha256": "b21597fe849ce368c85984c49cd54dfdd073978f9e0a8e510cb7370f2eaee76c",
+ "snapshot": {
+  "manifest": "cad_local/raw/tax_delinquency/pbfcm/2026-09-16/manifest.20260916T004630.json",
+  "replayed_at": null,
+  "retrieved_at": "2026-09-16T00:46:30+00:00"
+ },
+ "source_date": "2026-09-16",
+ "source_record_count": 38,
+ "source_url": "https://www.pbfcm.com/docs/taxdocs/sales/10-2026harrispct1taxsale.pdf",
+ "sum_base_tax": "0",
+ "sum_total_due": "0",
+ "unknown_status_records": 0,
+ "unmatched": 17
+}

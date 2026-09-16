@@ -1,6 +1,6 @@
 # Texas property-tax delinquency: statewide coverage
 
-Generated 2026-09-15 from `data/tax_delinquency/sources.yaml` by `platform/delinquency/cli.py coverage`. Do not edit by hand.
+Generated 2026-09-16 from `data/tax_delinquency/sources.yaml` by `platform/delinquency/cli.py coverage`. Do not edit by hand.
 
 ## The milestone
 
@@ -8,13 +8,13 @@ Two measurements, and they are not the same measurement. A county that is portal
 
 | | Counties | Share | ACRE parcels | Share |
 |---|---:|---:|---:|---:|
-| **Researched** | 254 / 254 | 100.0% | 12,461,694 | 100.0% |
-| Machine-readable (download/API) | 14 | 5.5% | 3,460,192 | 27.8% |
-| Ingesting here today | 13 | 5.1% | 3,431,445 | 27.5% |
+| **Researched** | 254 / 254 | 100.0% | 6,986,464 | 100.0% |
+| Machine-readable (download/API) | 14 | 5.5% | 3,192,539 | 45.7% |
+| Ingesting here today | 13 | 5.1% | 3,192,539 | 45.7% |
 
 **NOT_RESEARCHED: 0** — the target is zero. Every Texas county is now in a defensible state.
 
-ACRE holds parcels in 253 counties.
+ACRE holds parcels in 31 counties.
 
 ## Seven counts, kept apart
 
@@ -22,27 +22,27 @@ Each row is measured from a different artifact, and a county may sit in several 
 
 | Stage | Counties | ACRE parcels | Means |
 |---|---:|---:|---|
-| Researched | 254 | 12,461,694 | research_status is not NOT_RESEARCHED: a person here fetched the county's official pages and wrote down what they saw |
-| Acquisition method verified | 17 | 4,234,042 | a route to the data was seen to work — a bulk file, an API or a per-account portal (CONFIRMED_* in the registry); a portal counts here and nowhere below |
-| Data acquired | 14 | 3,460,192 | bytes are on hand: a fetch succeeded in cad_local/.delinquency.json or a file is retained under cad_local/raw/tax_delinquency/<fips>/ |
-| Ingested | 13 | 3,431,445 | a QA report exists in reports/tax_delinquency/ with parsed records — the parser has run on the real file |
-| Reconciled to the county's own total | 9 | 2,013,103 | the QA report's reconciliation block says ok: our totals equal a figure the county itself states, to the cent |
-| Parcel linkage verified | 13 | 3,431,445 | the QA report is publishable — the match gate passed (reject rate and match rate) and records attached to parcels by a verified identifier |
-| Results available in ACRE | 13 | 3,431,445 | the index a customer's search reads carries the collector's stamps and is at least as new as the county file, which is at least as new as the artifact |
-| Awaiting records, blocked or needing refresh | 231 | 6,839,496 | awaiting records (RECORDS_REQUEST_REQUIRED), BLOCKED, the last fetch failed, or the source date is older than the county's max_age_days — overlaps with every other stage |
+| Researched | 254 | 6,986,464 | research_status is not NOT_RESEARCHED: a person here fetched the county's official pages and wrote down what they saw |
+| Acquisition method verified | 17 | 3,729,050 | a route to the data was seen to work — a bulk file, an API or a per-account portal (CONFIRMED_* in the registry); a portal counts here and nowhere below |
+| Data acquired | 14 | 3,192,539 | bytes are on hand: a fetch succeeded in cad_local/.delinquency.json or a file is retained under cad_local/raw/tax_delinquency/<fips>/ |
+| Ingested | 14 | 3,192,539 | a QA report exists in reports/tax_delinquency/ with parsed records — the parser has run on the real file |
+| Reconciled to the county's own total | 9 | 1,774,197 | the QA report's reconciliation block says ok: our totals equal a figure the county itself states, to the cent |
+| Parcel linkage verified | 13 | 3,192,539 | the QA report is publishable — the match gate passed (reject rate and match rate) and records attached to parcels by a verified identifier |
+| Results available in ACRE | 9 | 3,192,539 | the index a customer's search reads carries the collector's stamps and is at least as new as the county file, which is at least as new as the artifact |
+| Awaiting records, blocked or needing refresh | 232 | 1,993,380 | awaiting records (RECORDS_REQUEST_REQUIRED), BLOCKED, the last fetch failed, or the source date is older than the county's max_age_days — overlaps with every other stage |
 
 All 254 counties are accounted for: every county is in *Researched*, and the 237 that are not in *Acquisition method verified* are PARTIAL, RECORDS_REQUEST_REQUIRED or BLOCKED — the last two are the bulk of *Awaiting records*.
 
 ### The sale-list signal, kept apart from the seven
 
-Two delinquent-tax counsel firms publish the properties they have in the foreclosure process. Linebarger Goggan Blair & Sampson lists statewide at taxsales.lgbs.com (scheduled for a tax sale or resale, struck off and held for resale, or listed for a future sale); `cli.py sales` reads it and, for each county it names, matches the listings to parcels and checks every match against the listing's own point. McCreary, Veselka, Bragg & Allen (MVBA) posts a PDF bid sheet per county sold in person each month and an in-trust list per county holding struck-off land at mvbalaw.com; `cli.py sales --provider mvba` reads those, matching on the district's own prop_id crosswalk (the sheets carry no point). Either is the *tail* of delinquency: a parcel absent from a list is not thereby current, no county is counted as ingested or checked because of it, a minimum bid is never a balance, and neither carries a tax year. A parcel on both lists is one parcel here.
+Three delinquent-tax counsel firms publish the properties they have in the foreclosure process. Linebarger Goggan Blair & Sampson lists statewide at taxsales.lgbs.com (scheduled for a tax sale or resale, struck off and held for resale, or listed for a future sale); `cli.py sales` reads it and, for each county it names, matches the listings to parcels and checks every match against the listing's own point. McCreary, Veselka, Bragg & Allen (MVBA) posts a PDF bid sheet per county sold in person each month and an in-trust list per county holding struck-off land at mvbalaw.com; `cli.py sales --provider mvba` reads those, matching on the district's own prop_id crosswalk (the sheets carry no point). Perdue, Brandon, Fielder, Collins & Mott (PBFCM) posts a PDF sale sheet per county sale at pbfcm.com/taxsale.html, each office in its own layout; `cli.py sales --provider pbfcm` reads a county's sheet only under the account rule measured for it in the registry, and a county without one is fetched and not accepted. Each is the *tail* of delinquency: a parcel absent from a list is not thereby current, no county is counted as ingested or checked because of it, a minimum bid is never a balance, and none carries a tax year. A parcel on more than one list is one parcel here.
 
 | Signal | Counties | Parcels named | Means |
 |---|---:|---:|---|
-| Sale list names parcels, gate passed | 66 | 3,330 | the delinquent-tax counsel's tax-sale list names parcels here and the run's gate passed (reports/tax_delinquency/<fips>_sales_qa.json publishable, at least one listing attached to a parcel) — a partial signal about the parcels it names, not coverage of the county, and not one of the seven |
-| …and the stage is in the ACRE index | 66 | — | the index a customer's search reads carries parcel.tax_sale_stage on at least one parcel, and sales artifact → county file → index are in that order of age |
+| Sale list names parcels, gate passed | 67 | 3,375 | the delinquent-tax counsel's tax-sale list names parcels here and the run's gate passed (reports/tax_delinquency/<fips>_sales_qa.json publishable, at least one listing attached to a parcel) — a partial signal about the parcels it names, not coverage of the county, and not one of the seven |
+| …and the stage is in the ACRE index | 10 | — | the index a customer's search reads carries parcel.tax_sale_stage on at least one parcel, and sales artifact → county file → index are in that order of age |
 
-Linebarger: last complete read 2026-09-15, 59 counties, 3,155 parcels; MVBA: last complete read 2026-09-15, 7 counties, 175 parcels. A match is made on the county's identifier basis (crosswalk, measured rule, registry statement, or verbatim equality); the *Within 2 km* column is proximity corroboration — the listing's geocoded point against the matched parcel's centroid — which can only detach a match, never make one, and is blank where a publisher's list carries no point.
+Linebarger: last complete read 2026-09-15, 59 counties, 3,155 parcels; MVBA: last complete read 2026-09-15, 7 counties, 175 parcels; PBFCM: last complete read —, 3 counties, 45 parcels — **the last attempt (2026-09-16) failed and published nothing:** a county document was not accepted; every county's signal stands on its previous read. A match is made on the county's identifier basis (crosswalk, measured rule, registry statement, or verbatim equality); the *Within 2 km* column is proximity corroboration — the listing's geocoded point against the matched parcel's centroid — which can only detach a match, never make one, and is blank where a publisher's list carries no point.
 
 | County | Source | Listings | Attached | Parcels named | Basis | Within 2 km | Gate | In ACRE | Read |
 |---|---|---:|---:|---:|---|---:|---|---|---|
@@ -50,61 +50,62 @@ Linebarger: last complete read 2026-09-15, 59 counties, 3,155 parcels; MVBA: las
 | Angelina | Linebarger | 32 | 30 | 30 | crosswalk | 94% | passed | yes | 2026-09-14 |
 | Aransas | Linebarger | 6 | 6 | 6 | crosswalk | 100% | passed | yes | 2026-09-15 |
 | Atascosa | Linebarger | 64 | 58 | 58 | crosswalk | 94% | passed | yes | 2026-09-14 |
-| Bandera | MVBA | 28 | 28 | 28 | crosswalk | — | passed | yes | 2026-09-14 |
-| Bee | Linebarger | 4 | 3 | 3 | crosswalk | 100% | passed | yes | 2026-09-14 |
+| Bandera | MVBA | 31 | 31 | 28 | crosswalk | — | passed | no: index predates the county file: a search answers from before the stamp (build_index.py --stale) | 2026-09-14 |
+| Bee | Linebarger | 4 | 3 | 3 | crosswalk | 100% | passed | no: no index for this county | 2026-09-14 |
 | Bexar | Linebarger | 70 | 69 | 69 | rule | 100% | passed | yes | 2026-09-14 |
-| Bosque | Linebarger | 18 | 15 | 15 | default | 94% | passed | yes | 2026-09-14 |
+| Bosque | Linebarger | 18 | 15 | 15 | default | 94% | passed | no: no index for this county | 2026-09-14 |
+| Brazoria | PBFCM | 16 | 16 | 16 | rule | — | passed | no: county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-16 |
 | Brooks | Linebarger | 6 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
-| Brown | MVBA | 27 | 27 | 27 | crosswalk | — | passed | yes | 2026-09-14 |
-| Caldwell | Linebarger | 4 | 2 | 2 | crosswalk | 100% | passed | yes | 2026-09-14 |
+| Brown | MVBA | 27 | 27 | 27 | crosswalk | — | passed | no: no index for this county | 2026-09-14 |
+| Caldwell | Linebarger | 4 | 2 | 2 | crosswalk | 100% | passed | no: no index for this county | 2026-09-14 |
 | Cameron | Linebarger | 79 | 76 | 76 | rule | 100% | passed | yes | 2026-09-14 |
-| Camp | Linebarger | 1 | 1 | 1 | crosswalk | 100% | passed | yes | 2026-09-14 |
-| Cass | Linebarger | 43 | 42 | 42 | rule | 100% | passed | yes | 2026-09-14 |
+| Camp | Linebarger | 1 | 1 | 1 | crosswalk | 100% | passed | no: no index for this county | 2026-09-14 |
+| Cass | Linebarger | 43 | 42 | 42 | rule | 100% | passed | no: no index for this county | 2026-09-14 |
 | Cherokee | Linebarger | 10 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
-| Coleman | Linebarger | 8 | 8 | 8 | default | 100% | passed | yes | 2026-09-14 |
+| Coleman | Linebarger | 8 | 8 | 8 | default | 100% | passed | no: no index for this county | 2026-09-14 |
 | Collin | Linebarger | 1 | 1 | 1 | rule | 100% | passed | yes | 2026-09-14 |
 | Concho | Linebarger | 2 | 2 | 0 | — | — | not published | no: no sale-list signal | — |
 | Dallas | Linebarger | 536 | 511 | 511 | registry | 99% | passed | yes | 2026-09-14 |
-| DeWitt | Linebarger | 3 | 3 | 3 | crosswalk | 100% | passed | yes | 2026-09-15 |
-| Delta | Linebarger | 2 | 2 | 2 | crosswalk | 100% | passed | yes | 2026-09-15 |
+| DeWitt | Linebarger | 3 | 3 | 3 | crosswalk | 100% | passed | no: no index for this county | 2026-09-15 |
+| Delta | Linebarger | 2 | 2 | 2 | crosswalk | 100% | passed | no: no index for this county | 2026-09-15 |
 | Duval | Linebarger | 19 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
-| Ector | Linebarger | 48 | 46 | 46 | crosswalk | 98% | passed | yes | 2026-09-14 |
+| Ector | Linebarger | 48 | 46 | 46 | crosswalk | 98% | passed | no: no index for this county | 2026-09-14 |
 | El Paso | Linebarger | 41 | 41 | 41 | default | 100% | passed | yes | 2026-09-14 |
 | Ellis | Linebarger | 9 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
 | Erath | Linebarger | 2 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
-| Falls | Linebarger | 11 | 10 | 10 | default | 91% | passed | yes | 2026-09-14 |
-| Fannin | Linebarger | 6 | 5 | 5 | default | 100% | passed | yes | 2026-09-14 |
+| Falls | Linebarger | 11 | 10 | 10 | default | 91% | passed | no: no index for this county | 2026-09-14 |
+| Fannin | Linebarger | 6 | 5 | 5 | default | 100% | passed | no: no index for this county | 2026-09-14 |
 | Fort Bend | Linebarger | 11 | 5 | 0 | — | — | not published | no: no sale-list signal | — |
-| Franklin | Linebarger | 2 | 1 | 1 | crosswalk | 100% | passed | yes | 2026-09-15 |
-| Freestone | MVBA | 29 | 23 | 20 | rule | — | passed | yes | 2026-09-15 |
-| Frio | Linebarger | 12 | 10 | 10 | default | 100% | passed | yes | 2026-09-14 |
-| Galveston | Linebarger | 173 | 163 | 163 | rule | 99% | passed | yes | 2026-09-14 |
-| Goliad | Linebarger | 1 | 1 | 1 | crosswalk | 100% | passed | yes | 2026-09-15 |
-| Gonzales | Linebarger | 13 | 12 | 12 | crosswalk | 100% | passed | yes | 2026-09-15 |
+| Franklin | Linebarger | 2 | 1 | 1 | crosswalk | 100% | passed | no: no index for this county | 2026-09-15 |
+| Freestone | MVBA | 29 | 23 | 20 | rule | — | passed | no: no index for this county | 2026-09-15 |
+| Frio | Linebarger | 12 | 10 | 10 | default | 100% | passed | no: no index for this county | 2026-09-14 |
+| Galveston | Linebarger | 173 | 163 | 163 | rule | 99% | passed | no: index predates the county file: a search answers from before the stamp (build_index.py --stale) | 2026-09-14 |
+| Goliad | Linebarger | 1 | 1 | 1 | crosswalk | 100% | passed | no: no index for this county | 2026-09-15 |
+| Gonzales | Linebarger | 13 | 12 | 12 | crosswalk | 100% | passed | no: no index for this county | 2026-09-15 |
 | Gregg | Linebarger | 35 | 1 | 0 | — | — | not published | no: no sale-list signal | — |
 | Hamilton | Linebarger | 7 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
 | Hardin | Linebarger | 9 | 1 | 0 | — | — | not published | no: no sale-list signal | — |
-| Harris | Linebarger | 392 | 184 | 184 | registry | 99% | passed | yes | 2026-09-14 |
+| Harris | Linebarger, PBFCM | 430 | 205 | 205 | registry; rule | 99% | passed | no: index predates the county file: a search answers from before the stamp (build_index.py --stale); county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-16 |
 | Hays | Linebarger | 10 | 6 | 6 | default | 100% | passed | yes | 2026-09-14 |
 | Henderson | Linebarger | 13 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
-| Hidalgo | Linebarger | 58 | 58 | 58 | default | 100% | passed | yes | 2026-09-14 |
-| Hill | MVBA | 58 | 58 | 58 | crosswalk | — | passed | yes | 2026-09-14 |
+| Hidalgo | Linebarger, PBFCM | 66 | 66 | 66 | default; rule | 100% | passed | no: index predates the county file: a search answers from before the stamp (build_index.py --stale); county file predates the artifact: the pass has not stamped it (platform/bulk/delinquency_bulk.py) | 2026-09-16 |
+| Hill | MVBA | 58 | 58 | 58 | crosswalk | — | passed | no: no index for this county | 2026-09-14 |
 | Hopkins | Linebarger | 1 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
-| Houston | Linebarger | 3 | 3 | 3 | crosswalk | 100% | passed | yes | 2026-09-15 |
+| Houston | Linebarger | 3 | 3 | 3 | crosswalk | 100% | passed | no: no index for this county | 2026-09-15 |
 | Hunt | Linebarger | 66 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
-| Jackson | Linebarger | 17 | 15 | 15 | default | 94% | passed | yes | 2026-09-14 |
-| Jasper | Linebarger | 143 | 142 | 142 | rule | 99% | passed | yes | 2026-09-14 |
-| Jefferson | Linebarger | 223 | 221 | 221 | default | 100% | passed | yes | 2026-09-14 |
+| Jackson | Linebarger | 17 | 15 | 15 | default | 94% | passed | no: no index for this county | 2026-09-14 |
+| Jasper | Linebarger | 143 | 142 | 142 | rule | 99% | passed | no: no index for this county | 2026-09-14 |
+| Jefferson | Linebarger | 223 | 221 | 221 | default | 100% | passed | no: no index for this county | 2026-09-14 |
 | Jim Hogg | Linebarger | 7 | 5 | 0 | — | — | not published | no: no sale-list signal | — |
-| Jim Wells | Linebarger | 23 | 22 | 22 | default | 100% | passed | yes | 2026-09-14 |
-| Kaufman | Linebarger | 12 | 11 | 11 | crosswalk | 100% | passed | yes | 2026-09-14 |
-| Kerr | Linebarger | 9 | 7 | 7 | default | 100% | passed | yes | 2026-09-14 |
+| Jim Wells | Linebarger | 23 | 22 | 22 | default | 100% | passed | no: no index for this county | 2026-09-14 |
+| Kaufman | Linebarger | 12 | 11 | 11 | crosswalk | 100% | passed | no: no index for this county | 2026-09-14 |
+| Kerr | Linebarger | 9 | 7 | 7 | default | 100% | passed | no: no index for this county | 2026-09-14 |
 | Kleberg | Linebarger | 7 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
-| La Salle | Linebarger | 8 | 5 | 5 | default | 100% | passed | yes | 2026-09-14 |
+| La Salle | Linebarger | 8 | 5 | 5 | default | 100% | passed | no: no index for this county | 2026-09-14 |
 | Lamar | Linebarger | 31 | 2 | 0 | — | — | not published | no: no sale-list signal | — |
-| Lampasas | MVBA | 8 | 5 | 5 | crosswalk | — | passed | yes | 2026-09-15 |
-| Leon | Linebarger | 84 | 81 | 81 | crosswalk | 99% | passed | yes | 2026-09-15 |
-| Liberty | Linebarger | 113 | 82 | 82 | rule | 100% | passed | yes | 2026-09-14 |
+| Lampasas | MVBA | 8 | 5 | 5 | crosswalk | — | passed | no: no index for this county | 2026-09-15 |
+| Leon | Linebarger | 84 | 81 | 81 | crosswalk | 99% | passed | no: no index for this county | 2026-09-15 |
+| Liberty | Linebarger | 113 | 82 | 82 | rule | 100% | passed | no: no index for this county | 2026-09-14 |
 | Limestone | Linebarger | 6 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
 | Live Oak | Linebarger | 30 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
 | Llano | Linebarger | 18 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
@@ -113,44 +114,44 @@ Linebarger: last complete read 2026-09-15, 59 counties, 3,155 parcels; MVBA: las
 | Mason | MVBA | 7 | 4 | 0 | — | — | not published | no: no sale-list signal | — |
 | Matagorda | Linebarger | 36 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
 | Maverick | Linebarger | 14 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
-| McLennan | Linebarger | 48 | 41 | 41 | default | 87% | passed | yes | 2026-09-14 |
-| Midland | MVBA | 19 | 18 | 18 | crosswalk | — | passed | yes | 2026-09-14 |
+| McLennan | Linebarger | 48 | 41 | 41 | default | 87% | passed | no: no index for this county | 2026-09-14 |
+| Midland | MVBA | 19 | 18 | 18 | crosswalk | — | passed | no: no index for this county | 2026-09-14 |
 | Montague | Linebarger | 7 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
 | Montgomery | Linebarger | 87 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
-| Morris | Linebarger | 6 | 5 | 5 | crosswalk | 100% | passed | yes | 2026-09-15 |
-| Navarro | Linebarger | 204 | 188 | 188 | crosswalk | 96% | passed | yes | 2026-09-15 |
-| Newton | MVBA | 22 | 20 | 19 | crosswalk | — | passed | yes | 2026-09-14 |
-| Nueces | Linebarger | 48 | 47 | 47 | default | 100% | passed | yes | 2026-09-14 |
-| Orange | Linebarger | 223 | 220 | 220 | default | 100% | passed | yes | 2026-09-14 |
+| Morris | Linebarger | 6 | 5 | 5 | crosswalk | 100% | passed | no: no index for this county | 2026-09-15 |
+| Navarro | Linebarger | 204 | 188 | 188 | crosswalk | 96% | passed | no: no index for this county | 2026-09-15 |
+| Newton | MVBA | 22 | 20 | 19 | crosswalk | — | passed | no: no index for this county | 2026-09-14 |
+| Nueces | Linebarger | 48 | 47 | 47 | default | 100% | passed | no: index predates the county file: a search answers from before the stamp (build_index.py --stale) | 2026-09-14 |
+| Orange | Linebarger | 223 | 220 | 220 | default | 100% | passed | no: no index for this county | 2026-09-14 |
 | Panola | Linebarger | 1 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
 | Parker | Linebarger | 9 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
-| Pecos | Linebarger | 1 | 1 | 1 | crosswalk | 100% | passed | yes | 2026-09-15 |
-| Polk | Linebarger | 19 | 19 | 19 | default | 100% | passed | yes | 2026-09-14 |
-| Red River | Linebarger | 24 | 12 | 12 | default | 100% | passed | yes | 2026-09-14 |
+| Pecos | Linebarger | 1 | 1 | 1 | crosswalk | 100% | passed | no: no index for this county | 2026-09-15 |
+| Polk | Linebarger | 19 | 19 | 19 | default | 100% | passed | no: no index for this county | 2026-09-14 |
+| Red River | Linebarger | 24 | 12 | 12 | default | 100% | passed | no: no index for this county | 2026-09-14 |
 | Reeves | Linebarger | 2 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
-| Robertson | Linebarger | 15 | 15 | 15 | default | 100% | passed | yes | 2026-09-14 |
+| Robertson | Linebarger | 15 | 15 | 15 | default | 100% | passed | no: no index for this county | 2026-09-14 |
 | Rockwall | Linebarger | 1 | 1 | 0 | — | — | not published | no: no sale-list signal | — |
 | Runnels | MVBA | 1 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
-| Rusk | Linebarger | 1 | 1 | 1 | crosswalk | 100% | passed | yes | 2026-09-15 |
+| Rusk | Linebarger | 1 | 1 | 1 | crosswalk | 100% | passed | no: no index for this county | 2026-09-15 |
 | Sabine | Linebarger | 2 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
-| San Augustine | Linebarger | 1 | 1 | 1 | crosswalk | 100% | passed | yes | 2026-09-15 |
-| San Patricio | Linebarger | 109 | 100 | 100 | crosswalk | 97% | passed | yes | 2026-09-14 |
-| Shelby | Linebarger | 13 | 12 | 12 | crosswalk | 100% | passed | yes | 2026-09-14 |
+| San Augustine | Linebarger | 1 | 1 | 1 | crosswalk | 100% | passed | no: no index for this county | 2026-09-15 |
+| San Patricio | Linebarger | 109 | 100 | 100 | crosswalk | 97% | passed | no: no index for this county | 2026-09-14 |
+| Shelby | Linebarger | 13 | 12 | 12 | crosswalk | 100% | passed | no: no index for this county | 2026-09-14 |
 | Smith | Linebarger | 27 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
 | Starr | Linebarger | 44 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
 | Tarrant | Linebarger | 407 | 389 | 387 | crosswalk | 100% | passed | yes | 2026-09-14 |
-| Titus | Linebarger | 4 | 4 | 4 | crosswalk | 100% | passed | yes | 2026-09-14 |
-| Tom Green | Linebarger | 5 | 5 | 5 | default | 100% | passed | yes | 2026-09-14 |
-| Tyler | Linebarger | 30 | 28 | 28 | default | 93% | passed | yes | 2026-09-14 |
+| Titus | Linebarger | 4 | 4 | 4 | crosswalk | 100% | passed | no: no index for this county | 2026-09-14 |
+| Tom Green | Linebarger | 5 | 5 | 5 | default | 100% | passed | no: no index for this county | 2026-09-14 |
+| Tyler | Linebarger | 30 | 28 | 28 | default | 93% | passed | no: no index for this county | 2026-09-14 |
 | Upshur | Linebarger | 16 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
-| Val Verde | Linebarger | 33 | 31 | 31 | rule | 100% | passed | yes | 2026-09-14 |
+| Val Verde | Linebarger | 33 | 31 | 31 | rule | 100% | passed | no: no index for this county | 2026-09-14 |
 | Van Zandt | Linebarger | 4 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
-| Victoria | Linebarger | 55 | 45 | 45 | rule | 98% | passed | yes | 2026-09-14 |
+| Victoria | Linebarger | 55 | 45 | 45 | rule | 98% | passed | no: no index for this county | 2026-09-14 |
 | Wilson | Linebarger | 4 | 3 | 0 | — | — | not published | no: no sale-list signal | — |
 | Wise | Linebarger | 15 | 0 | 0 | — | — | not published | no: no sale-list signal | — |
-| Wood | Linebarger | 17 | 15 | 15 | crosswalk | 100% | passed | yes | 2026-09-15 |
-| Zapata | Linebarger | 11 | 11 | 11 | default | 100% | passed | yes | 2026-09-14 |
-| Zavala | Linebarger | 15 | 14 | 14 | default | 100% | passed | yes | 2026-09-14 |
+| Wood | Linebarger | 17 | 15 | 15 | crosswalk | 100% | passed | no: no index for this county | 2026-09-15 |
+| Zapata | Linebarger | 11 | 11 | 11 | default | 100% | passed | no: no index for this county | 2026-09-14 |
+| Zavala | Linebarger | 15 | 14 | 14 | default | 100% | passed | no: no index for this county | 2026-09-14 |
 
 ### Where each county with data on hand stands
 
@@ -159,19 +160,19 @@ Freshness is a separate column from status: a county can be fully published and 
 | County | Acquired | Ingested | Reconciled | Linkage | In ACRE | Source date | Days old | Limit | Fresh | Last fetch | Waiting because |
 |---|---|---|---|---|---|---|---:|---:|---|---|---|
 | Angelina | yes | yes | yes | yes | yes | — | — | — | — | 2026-09-14 | — |
-| Bell | yes | yes | no | yes | yes | 2026-07-17 | 60 | 120 | yes | 2026-09-12 | — |
+| Bell | yes | yes | no | yes | yes | 2026-07-17 | 61 | 120 | yes | 2026-09-12 | — |
 | Cameron | yes | yes | no | yes | yes | — | — | — | — | 2026-09-11 | — |
 | Collin | yes | yes | yes | yes | yes | — | — | — | — | 2026-09-14 | — |
-| Dallas | yes | yes | yes | yes | yes | 2026-09-14 | 1 | — | — | 2026-09-14 | — |
-| Denton | yes | yes | yes | yes | yes | 2026-09-08 | 7 | — | — | 2026-09-14 | — |
-| Ector | yes | yes | yes | yes | yes | 2026-08-20 | 26 | 60 | yes | 2026-09-14 | — |
-| Kendall | yes | no | no | no | no: no delinquency artifact (platform/delinquency/cli.py update) | 2026-08-31 | 15 | 120 | yes | — | — |
-| Midland | yes | yes | yes | yes | yes | 2025-12-31 | 258 | 400 | yes | 2026-09-12 | — |
-| Sabine | yes | yes | yes | yes | yes | 2026-07-27 | 50 | 400 | yes | 2026-09-12 | — |
+| Dallas | yes | yes | yes | yes | yes | 2026-09-14 | 2 | — | — | 2026-09-14 | — |
+| Denton | yes | yes | yes | yes | yes | 2026-09-08 | 8 | — | — | 2026-09-14 | — |
+| Ector | yes | yes | yes | yes | no: no index for this county | 2026-08-20 | 27 | 60 | yes | 2026-09-14 | — |
+| Kendall | yes | yes | no | no | no: no delinquency artifact (platform/delinquency/cli.py update) | 2026-08-31 | 16 | 120 | yes | — | the last fetch failed: qa failed |
+| Midland | yes | yes | yes | yes | no: no index for this county | 2025-12-31 | 259 | 400 | yes | 2026-09-12 | — |
+| Sabine | yes | yes | yes | yes | no: no index for this county | 2026-07-27 | 51 | 400 | yes | 2026-09-12 | — |
 | Tarrant | yes | yes | no | yes | yes | — | — | — | — | 2026-09-14 | — |
-| Taylor | yes | yes | yes | yes | yes | 2026-09-11 | 4 | — | — | 2026-09-12 | — |
+| Taylor | yes | yes | yes | yes | no: no index for this county | 2026-09-11 | 5 | — | — | 2026-09-12 | — |
 | Travis | yes | yes | no | yes | yes | — | — | — | — | 2026-09-11 | — |
-| Williamson | yes | yes | yes | yes | yes | 2026-09-08 | 7 | 60 | yes | 2026-09-14 | — |
+| Williamson | yes | yes | yes | yes | yes | 2026-09-08 | 8 | 60 | yes | 2026-09-14 | — |
 
 | Status | Counties | Means |
 |---|---:|---|
@@ -716,7 +717,7 @@ SALE-LIST CROSSWALK (2026-09-14): Through the district's export crosswalk (27,32
 
 0 of them hold ACRE parcels and are worked first. `cli.py next` gives the queue; the registry is the checkpoint, so a run resumes rather than restarting.
 
-Next twenty: Bexar, Fort Bend, Galveston, Comal, Morris, Kimble, El Paso, Hidalgo, Montgomery, Brazoria, Nueces, Smith, Lubbock, Hays, Johnson, Henderson, Ellis, Webb, Kaufman, Parker
+Next twenty: Bexar, Fort Bend, Galveston, El Paso, Hidalgo, Montgomery, Brazoria, Nueces, Lubbock, Hays, Ellis, Parker, Anderson, Atascosa, Bandera, Aransas, Comanche, Andrews, Archer, Bailey
 
 <details><summary>All unresearched counties</summary>
 

@@ -81,15 +81,18 @@ def write(counties: dict, path: str = OUT) -> str:
     # and its parcels are not thereby checked.
     sl = pc["sale_list"]
     L.append("### The sale-list signal, kept apart from the seven\n")
-    L.append("Two delinquent-tax counsel firms publish the properties they have in the foreclosure process. Linebarger "
+    L.append("Three delinquent-tax counsel firms publish the properties they have in the foreclosure process. Linebarger "
              "Goggan Blair & Sampson lists statewide at taxsales.lgbs.com (scheduled for a tax sale or resale, struck off "
              "and held for resale, or listed for a future sale); `cli.py sales` reads it and, for each county it names, "
              "matches the listings to parcels and checks every match against the listing's own point. McCreary, Veselka, "
              "Bragg & Allen (MVBA) posts a PDF bid sheet per county sold in person each month and an in-trust list per "
              "county holding struck-off land at mvbalaw.com; `cli.py sales --provider mvba` reads those, matching on the "
-             "district's own prop_id crosswalk (the sheets carry no point). Either is the *tail* of delinquency: a parcel "
-             "absent from a list is not thereby current, no county is counted as ingested or checked because of it, a "
-             "minimum bid is never a balance, and neither carries a tax year. A parcel on both lists is one parcel here.\n")
+             "district's own prop_id crosswalk (the sheets carry no point). Perdue, Brandon, Fielder, Collins & Mott (PBFCM) "
+             "posts a PDF sale sheet per county sale at pbfcm.com/taxsale.html, each office in its own layout; `cli.py sales "
+             "--provider pbfcm` reads a county's sheet only under the account rule measured for it in the registry, and a "
+             "county without one is fetched and not accepted. Each is the *tail* of delinquency: a parcel absent from a "
+             "list is not thereby current, no county is counted as ingested or checked because of it, a minimum bid is "
+             "never a balance, and none carries a tax year. A parcel on more than one list is one parcel here.\n")
     L.append("| Signal | Counties | Parcels named | Means |")
     L.append("|---|---:|---:|---|")
     L.append(f"| Sale list names parcels, gate passed | {sl['counties']} | {sl['parcels_named']:,} | {sl['means'][R.SALE_STAGE]} |")

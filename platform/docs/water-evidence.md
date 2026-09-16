@@ -408,11 +408,39 @@ surfaces: what a lake there tends to lose to the air beyond what rain
 returns, not a measurement at this parcel or of any pond on it". No
 score reads it.
 
+## Water system (TWDB service boundaries + SDWIS) — who reports serving here
+
+`build_pws_areas.py` pages TWDB's Water Service Boundary Viewer layer of
+public water system service areas (4,621 provisional polygons submitted
+by the systems, with the TCEQ PWS id, name, active flag, who drew the
+boundary and when; geometry simplified at the service to about 50 m)
+into `data/overlays/pws_areas.geojson`, and reads EPA SDWIS's
+WATER_SYSTEM table for Texas through `build_pws`'s projected pull (type,
+activity, source, population served, service connections, wholesaler
+flag; the contact columns are never read) into `data/pws/systems.json`.
+`pwsarea.py` finds the area(s) holding the centroid at render time and
+the `water_system` site line reads "water system: the centroid lies
+inside the mapped service area of TX0220001 CITY OF ALPINE, boundary
+updated 2025-08-18 — SDWIS: community system, groundwater, 6,035 served,
+2,911 connections (TWDB water service boundaries, provisional, read
+2026-09-16; SDWIS read 2026-09-16) — where the utility reports serving on
+the date it drew the boundary: not a will-serve commitment, not an
+available-capacity figure and not a tap; the system's own capacity
+statement is the record to request; the utilities line's water CCN (…)
+is the right to serve, which this map does not settle". Outside every
+area the line says so and says it is not evidence that none could serve.
+A boundary is the utility's own drawing on a date; the CCN is the legal
+right; neither is capacity. No score reads it.
+
 ## Not yet built (in order)
 
-1. Utility capacity and service constraints tied to CCN identifiers
-   (reported capacity, available capacity, tap availability and a will-serve
-   commitment kept distinct).
+1. Utility capacity figures (reported capacity, available capacity, tap
+   availability and a will-serve commitment kept distinct). The water-system
+   line now names the system whose mapped service area holds the centroid
+   and its SDWIS inventory; TCEQ's per-system capacity fields (well or plant
+   capacity, storage, maximum daily demand) sit in Drinking Water Watch one
+   system at a time, with no bulk file found on 2026-09-16, so the utility's
+   own statement remains the record to request.
 2. Water Availability Model availability per control point from the
    basin WRAP runs TCEQ publishes (URLs recorded above), with the run's
    vintage and assumptions (the water-rights terms themselves are joined).

@@ -1,0 +1,13 @@
+{
+ "source": "Texas Water Development Board \u2014 Water Service Boundary Viewer, public water system service areas (provisional, as submitted by the systems)",
+ "source_url": "https://services.twdb.texas.gov/arcgis/rest/services/PWS/Public_Water_Service_Areas/MapServer/0",
+ "vintage": "TWDB map service as read 2026-09-16",
+ "retrieved": "2026-09-16",
+ "features": 4590,
+ "active": 4590,
+ "simplify_tolerance_m": 50,
+ "served": 4621,
+ "reread_at_full_precision": 31,
+ "dropped_without_geometry": 31,
+ "note": "PWSID is the TCEQ public water system id, NAME the system's name, ACTIVE TWDB's flag, SOURCE who drew the boundary, UPDATED when. Where a utility reports serving \u2014 never a will-serve, a capacity figure or a tap. Read at render time by pwsarea.py for the water-system line."
+}

@@ -57,6 +57,11 @@ def _cached(path: str, url: str, do_download: bool) -> str:
     except (OSError, ValueError) as exc:
         print(f"  {url[:60]}…: download failed ({exc})", file=sys.stderr)
         return ""
+    if text.lstrip().startswith("<"):
+        # USGS answered with a web page, not the RDB table (the aquifer-code
+        # query did so on 2026-09-16): not cached, and the codes stay codes.
+        print(f"  {url[:60]}…: answered HTML, not RDB; not cached", file=sys.stderr)
+        return ""
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path + ".part", "w", encoding="utf-8") as fh:
         fh.write(text)

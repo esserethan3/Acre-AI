@@ -105,6 +105,21 @@
 #                                  one layer's worth: read as the whole tract's
 #                                  ceiling it understates the district, read as
 #                                  unlimited it overstates it
+#   unit_as_written                where the district states its limit in a unit
+#                                  other than acre-feet per acre. Kenedy County
+#                                  writes 0.6 ACRE-INCH per acre per year, which
+#                                  is 0.05 acre-feet: carrying the number across
+#                                  without the unit overstates it twelvefold.
+#                                  production_limit_afy_per_acre is always
+#                                  acre-feet, and this field holds the district's
+#                                  own words and the conversion
+#   interim_limit_afy_per_acre     a figure the district set only until it
+#                                  established the real one, and which its own
+#                                  rules supersede. Not an alternative reading
+#   recalculated_from_the_mag      where the per-acre figure is derived from the
+#                                  Modeled Available Groundwater by formula and
+#                                  must be re-established when TWDB issues a new
+#                                  one — the value has a shelf life
 #   permit_threshold_afy_per_acre  a per-acre figure that only decides when an
 #                                  application needs more evidence. It is NOT a
 #                                  cap: Sterling County's rules say in terms
@@ -620,4 +635,19 @@ districts:
     source_title: "McMullen GCD approved rules, effective September 26, 2012"
     source_url: "https://img1.wsimg.com/blobby/go/482775b2-b714-4a6b-8a43-392bbbd0e8b8/downloads/McMullen%20GCD%20approved%20rules%209_26_2012.pdf"
     as_of: "2012-09-26"
+    status: VERIFIED
+  "Kenedy County Groundwater Conservation District":
+    production_limit_afy_per_acre: 0.05
+    basis: "Rule 11.3.G: 'Based on the Managed Available Groundwater amount calculated by the Texas Water Development Board to achieve the Desired Future Condition adopted by GMA-16 on August 30, 2010, and calculated using the formula required by Rule 11.3.D, Production Limits for New Non-Exempt Well permits shall be 0.6 acre-inch/acre/year for applications submitted to the District after July 25, 2012.'"
+    unit_as_written: "0.6 ACRE-INCH per acre per year. An acre-inch is a twelfth of an acre-foot, so the district's figure is 0.05 acre-feet per acre per year — the smallest per-acre ceiling encoded here by an order of magnitude. Carrying 0.6 across as acre-feet would overstate what may be produced twelvefold"
+    applies_to: "New Non-Exempt Well permits, on applications submitted after July 25, 2012, against the acreage associated with the permit under Rule 11.2"
+    interim_limit_afy_per_acre: 0.0625
+    interim_limit_means: "Rule 11.3.B set an interim 0.75 acre-inch/acre/year (0.0625 acre-feet) for New Non-Exempt Well permits until the District established limits under 11.3.D. Rule 11.3.C makes a permit issued on the interim figure subject to Involuntary Amendment to comply with the established one, so the interim number is superseded, not an alternative"
+    recalculated_from_the_mag: "Rule 11.3.D derives the limit arithmetically: the most current Managed or Modeled Available Groundwater from TWDB, minus the District's set-asides for exempt wells and for existing non-exempt wells, divided by the number of acres in the District, rounded to the nearest tenth of an acre-inch. The District must re-establish it within 180 days of a new TWDB amount and within 60 days of annexing territory, so this value moves when the MAG moves and should be re-checked against the district before it is relied on"
+    not_an_entitlement: "Rule 11.3.A fixes the limit as of the date an application is deemed administratively complete, and Rule 11.4 lets the District reduce production limits on declaring emergency drought conditions"
+    exempt_gpd: 25000
+    export: "not read in this pass"
+    source_title: "Kenedy County GCD Rules, adopted October 8, 2008, amended and effective July 25, 2012"
+    source_url: "http://www.kenedygcd.com/forms/RULES_011409.pdf"
+    as_of: "2012-07-25"
     status: VERIFIED

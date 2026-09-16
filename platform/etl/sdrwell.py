@@ -21,6 +21,7 @@ Nothing is stamped from here.
 from __future__ import annotations
 
 import functools
+import gzip
 import json
 import os
 import sys
@@ -60,10 +61,10 @@ def _shard(county: str):
     name = str(county or "").strip().replace(" County", "").strip()
     if not name:
         return [], {}, {}
-    path = os.path.join(SHARDS, name.replace("/", "-") + ".json")
+    path = os.path.join(SHARDS, name.replace("/", "-") + ".json.gz")
     if not os.path.exists(path):
         return [], {}, {}
-    with open(path, encoding="utf-8") as fh:
+    with gzip.open(path, "rt", encoding="utf-8") as fh:
         d = json.load(fh)
     pts = [{"tn": p[0], "lat": p[1], "lon": p[2]} for p in d.get("points") or []]
     return pts, pointgrid.grid(pts), d.get("wells") or {}
@@ -193,6 +194,75 @@ def strata_clause(rec: dict) -> str:
             + " — the driller's own words on the form, not a measured concentration and not a formation call")
 
 
+def screen_clause(rec: dict) -> str:
+    """The intervals the casing table marks as screen or perforation — where
+    water enters the well. A casing row whose type the report leaves blank
+    is not counted either way."""
+    scr = rec.get("screened") or []
+    if not scr:
+        cas = rec.get("casing") or []
+        typed = [c for c in cas if (c.get("kind") or "").strip()]
+        if cas and not typed:
+            return ("the report gives casing but states no casing type on any run, so where water enters is not "
+                    "recorded")
+        return ""
+    spans = []
+    for top, bot, kind in scr[:3]:
+        spans.append(f"{_n(top)}–{_n(bot)} ft" if bot is not None else f"from {_n(top)} ft")
+    more = len(scr) - len(spans)
+    return ("water enters through " + ", ".join(spans) + (f" and {more} more run{'s' if more != 1 else ''}" if more else "")
+            + f" ({scr[0][2].lower()})")
+
+
+def log_clause(rec: dict) -> str:
+    """The driller's own interval descriptions."""
+    rows = [r for r in (rec.get("lithology") or []) if r.get("desc")]
+    if not rows:
+        return ""
+    shown = rows[:6]
+    depths = [r["bottom_ft"] for r in rows if r.get("bottom_ft") is not None]
+    depths += [r["top_ft"] for r in rows if r.get("top_ft") is not None]
+    deepest = max(depths) if depths else None
+    bits = []
+    for r in shown:
+        if r.get("top_ft") is not None and r.get("bottom_ft") is not None:
+            bits.append(f"{_n(r['top_ft'])}–{_n(r['bottom_ft'])} ft {r['desc']}")
+        else:
+            bits.append(r["desc"])
+    more = len(rows) - len(shown)
+    # Many logs carry the depths inside the description text and leave the
+    # depth columns blank; then there is no bottom to name and none is
+    # invented.
+    tail = ""
+    if more:
+        tail = f"; {more} more interval{'s' if more != 1 else ''}"
+        if deepest:
+            tail += f" to {_n(deepest)} ft"
+    return ("the driller logged " + "; ".join(bits) + tail
+            + " — one driller's description of one hole, not the aquifer's extent or what lies under this parcel")
+
+
+def injurious_clause(rec: dict) -> str:
+    """What the report flags as harmful in the water, natural or man-made."""
+    rows = rec.get("injurious") or []
+    if not rows:
+        return ""
+    bits = []
+    for r in rows[:3]:
+        what = r.get("man_made") or r.get("natural") or ""
+        detail = r.get("man_made_detail") or r.get("natural_detail") or ""
+        src = "man-made" if r.get("man_made") else "naturally occurring"
+        where = ""
+        if r.get("top_ft") is not None and r.get("bottom_ft") is not None:
+            where = f" between {_n(r['top_ft'])} and {_n(r['bottom_ft'])} ft"
+        elif r.get("top_ft") is not None:
+            where = f" from {_n(r['top_ft'])} ft"
+        bits.append(f"{what}{' (' + detail + ')' if detail and what.lower() == 'other' else ''}, {src}{where}")
+    return ("the driller flagged injurious water: " + "; ".join(bits)
+            + " — what one report recorded at that well, on the form's own list, never a measured concentration and "
+              "never a finding about this parcel")
+
+
 def clause(lat, lon, county) -> str | None:
     """The site line, or None where the county has no reported well within
     the radius."""
@@ -209,7 +279,8 @@ def clause(lat, lon, county) -> str | None:
                 f"(TWDB Submitted Drillers Reports, read {md.get('built') or 'undated'}) — a statement about the "
                 "reports on file, not about water here")
     tn, m, rec = hit
-    parts = [p for p in (level_clause(rec), test_clause(rec), strata_clause(rec)) if p]
+    parts = [p for p in (level_clause(rec), test_clause(rec), screen_clause(rec), strata_clause(rec),
+                         injurious_clause(rec), log_clause(rec)) if p]
     if not parts:
         return None
     head = (f"the nearest reported well in the county is {_mi(m)} away (SDR report {tn}); there ")

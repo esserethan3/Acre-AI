@@ -8409,6 +8409,41 @@ _rf._ov = _rf_ov
 if os.path.exists(os.path.join(os.path.dirname(BULK), "..", "data", "overlays", "huc8.geojson")):
     check((_rf.subbasin(29.76, -95.37) or {}).get("name") == "Buffalo-San Jacinto", "the committed layer puts downtown Houston in Buffalo-San Jacinto")
 
+# ---------------------------------------------------------------- design storms: a cell's depths, said as an estimate for the cell
+print("designstorm.depths / design-storm line")
+import tempfile as _tfds, json as _jds                                  # noqa: E402
+if BULK not in sys.path:
+    sys.path.insert(0, BULK)
+import build_designstorm as _bds                                        # noqa: E402
+import designstorm as _ds                                               # noqa: E402
+_dh, _da = _bds.parse_asc("ncols 3\nnrows 2\nxllcorner -98.0\nyllcorner 30.0\ncellsize 0.5\nNODATA_value -9\n1000 2500 -9\n3210 -9 17001\n")
+check(_dh["ncols"] == 3 and _dh["nodata_value"] == -9 and _da.tolist() == [[1000, 2500, -9], [3210, -9, 17001]] and _bds.pack(_da).tolist() == [[100, 250, -1], [321, -1, 1700]],
+      "the ASCII grid parses with its header, and packing keeps hundredths with -1 where NOAA left -9")
+_dtmp = _tfds.mkdtemp()
+_bds.write_store({100: _bds.pack(_da), 2: _bds.pack(_da // 3)}, _dh, os.path.join(_dtmp, "ds.npz"), os.path.join(_dtmp, "ds.meta.json"))
+_ds_path, _ds_meta = _ds.PATH, _ds.META
+_ds.PATH, _ds.META = os.path.join(_dtmp, "ds.npz"), os.path.join(_dtmp, "ds.meta.json")
+_ds.reload()
+_d1 = _ds.depths(30.75, -97.75)                                        # row 0 (north half), column 0
+_d2 = _ds.depths(30.25, -97.25)                                        # row 1, column 1: missing in both grids
+_d3 = _ds.depths(30.25, -96.75)                                        # row 1, column 2
+check(_d1 and _d1["100yr"] == 1.0 and _d1["2yr"] == 0.33 and _d1["duration"] == "24-hour" and _d2 is None and _d3 and _d3["100yr"] == 17.0
+      and _ds.depths(29.0, -97.75) is None and _ds.depths(None, -97.75) is None and _ds.depths("x", 1) is None,
+      f"the cell's depths come back in inches per return period; a missing cell, a point off the grid and bad input give None: {_d1} {_d3}")
+_dl = _slg.LINES["design_storm"]({"location.lat": 30.75, "location.lon": -97.75, "parcel.county": "Travis"})
+check(_dl.startswith("design storm: 24-hour rainfall of 2-year 0.3 in, 100-year 1.0 in at the 30-arc-second grid cell the centroid falls in in Travis County (NOAA Atlas 14 Volume 11, 2018)")
+      and "not a drainage design and not a flood finding" in _dl and "owner" not in _dl.lower()
+      and _slg.LINES["design_storm"]({"location.lat": 30.25, "location.lon": -97.25}) is None and _slg.LINES["design_storm"]({}) is None,
+      f"the line lists the periods it has, names the cell and what it is not; a missing cell is no line: {_dl}")
+_ds.PATH, _ds.META = _ds_path, _ds_meta
+_ds.reload()
+if os.path.exists(_ds_path) and os.path.exists(_ds_meta):
+    _dh_ = _ds.depths(29.76, -95.37) or {}
+    check(16.5 <= _dh_.get("100yr", 0) <= 17.5 and _dh_.get("2yr", 0) < _dh_.get("10yr", 0) < _dh_.get("25yr", 0) < _dh_.get("100yr", 0) < _dh_.get("500yr", 0)
+          and _ds.depths(27.0, -94.0) is None, f"the committed grids put downtown Houston's 100-year 24-hour depth near 17 in, ordered by return period, and the Gulf is missing: {_dh_}")
+    check(sorted(_ds.meta().get("return_periods_years") or []) == [2, 10, 25, 100, 500] and "partial duration" in _ds.meta().get("series", ""),
+          "the committed meta names the five return periods and the series NOAA gridded")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

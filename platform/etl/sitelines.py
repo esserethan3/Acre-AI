@@ -28,6 +28,7 @@ import drought                                                             # noq
 import impaired                                                            # noqa: E402
 import rainfall                                                            # noqa: E402
 import springs                                                             # noqa: E402
+import designstorm                                                          # noqa: E402
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "bulk"))
 try:
     from roads_bulk import ROAD_SYS                                        # noqa: E402
@@ -1786,6 +1787,29 @@ def springs_line(r: dict) -> str | None:
             " — a registered point at its recorded coordinates; whether it flows today is unread, and it says nothing about water under this parcel")
 
 
+def design_storm_line(r: dict) -> str | None:
+    """NOAA Atlas 14's 24-hour rainfall depths for the 2-, 10-, 25-, 100- and
+    500-year return periods at the 30-arc-second cell the centroid falls in
+    (designstorm.py, read at render time from location.lat, location.lon),
+    named beside the county (parcel.county). A precipitation-frequency
+    estimate for a grid cell, never a drainage design or a flood finding:
+    the county's or city's drainage criteria name the storm a plan carries."""
+    lat, lon = r.get("location.lat"), r.get("location.lon")
+    if lat is None or lon is None:
+        return None
+    d = designstorm.depths(lat, lon)
+    if d is None:
+        return None
+    parts = [f"{ari}-year {d[f'{ari}yr']:.1f} in" for ari in (2, 10, 25, 100, 500) if d.get(f"{ari}yr") is not None]
+    if not parts:
+        return None
+    cty = r.get("parcel.county")
+    where = f" at the 30-arc-second grid cell the centroid falls in{' in ' + str(cty) + ' County' if _named(cty) else ''}"
+    return (f"design storm: {d.get('duration', '24-hour')} rainfall of {', '.join(parts)}{where} (NOAA Atlas 14 Volume 11, 2018) — "
+            "precipitation-frequency estimates for a cell about 800 m across, with NOAA's 90% confidence limits published separately; "
+            "not a drainage design and not a flood finding: the county's or city's drainage criteria name the storm a plan must carry")
+
+
 def watershed_line(r: dict) -> str | None:
     """The 8-digit hydrologic unit (USGS Watershed Boundary Dataset as TWDB
     serves it; rainfall.py, read at render time from location.lat,
@@ -1839,6 +1863,7 @@ LINES = {
     "rainfall": rainfall_line,
     "springs": springs_line,
     "watershed": watershed_line,
+    "design_storm": design_storm_line,
     "streams": streams_line,
     "habitat": habitat_line,
     "power": power_line,

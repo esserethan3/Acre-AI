@@ -340,6 +340,26 @@ lies in, a hydrologic boundary and not a permit or planning boundary". The
 12-digit units (8,161 in TCEQ's copy) are not carried: their geometry is
 too large to commit for a name. No score reads it.
 
+## Design storms (NOAA Atlas 14 Volume 11) — the cell's rainfall depths
+
+`build_designstorm.py` pulls NOAA's Texas precipitation-frequency grids
+(30 arc-seconds, NAD83, published 2018-09-26) for the 24-hour duration at
+the 2-, 10-, 25-, 100- and 500-year return periods and packs them as
+hundredths of an inch into `data/water/designstorm.npz` (about 1.8 MB, the
+header beside it in `designstorm.meta.json`). `designstorm.py` reads the
+centroid's cell at render time, and the `design_storm` site line reads
+"design storm: 24-hour rainfall of 2-year 5.1 in, 10-year 8.0 in, 25-year
+9.9 in, 100-year 13.9 in, 500-year 18.6 in at the 30-arc-second grid cell
+the centroid falls in in Travis County (NOAA Atlas 14 Volume 11, 2018) —
+precipitation-frequency estimates for a cell about 800 m across, with
+NOAA's 90% confidence limits published separately; not a drainage design
+and not a flood finding: the county's or city's drainage criteria name the
+storm a plan must carry". The estimates are the partial-duration-series
+values NOAA gridded; the confidence-limit grids, the other durations (5
+minutes to 60 days) and the annual-maximum series are not carried. Cells
+NOAA left missing (the Gulf and beyond the state's buffer) give no line.
+No score reads it.
+
 ## Not yet built (in order)
 
 1. Utility capacity and service constraints tied to CCN identifiers
@@ -355,5 +375,9 @@ too large to commit for a name. No score reads it.
    county (TWDB's projections live in a script-driven application; no bulk
    file found on 2026-09-15), coastal and levee layers,
    tariffs, State Water Plan shortages (release and vintage to be confirmed),
-   wastewater utilization, SSURGO water table, rainfall, evaporation, drought,
-   design storms, irrigation, disposal wells.
+   wastewater utilization, SSURGO water table (the map-unit key is not
+   stamped, so the water-table depth, flooding and ponding frequencies in
+   NRCS's `muaggatt` table wait for a soil-pass change once the chain is
+   idle), evaporation, irrigation and county water use (TWDB's water-use
+   survey reports are a script-driven application; no bulk file found on
+   2026-09-15), disposal wells (RRC's map service resets connections).

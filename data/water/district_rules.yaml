@@ -662,3 +662,26 @@ districts:
     source_url: "https://www.kinneycountygcd.org/files/a7170d699/KCGCD+Rules+12.16.2025.pdf"
     as_of: "2025-12-16"
     status: NO_CAP
+  "Coastal Plains Groundwater Conservation District":
+    production_limit_afy_per_acre: null
+    basis: "§6.11 MODELED AVAILABLE GROUNDWATER PRODUCTION LIMITS: 'Pending collection of additional hydrogeologic and other scientific data, production is not limited, except to the extent necessary to ensure that the groundwater is put to a beneficial, non-wasteful use.' §6.10 sets the permit allocation at the amount authorized in the permit, not by acreage"
+    not_unlimited: "the same section reserves the opposite: 'the Board reserves the right to amend this section in the future to establish any production limits necessary on new or existing permits. All permits are issued subject to any future production limits adopted by the District.' It also says that once TWDB issues the managed available groundwater amount the Board will deduct estimated aggregate exempt uses and issue permits up to the remaining MAG, and may amend existing permits to achieve the desired future condition. Production is unlimited only until the District decides otherwise, and a permit already issued is not safe from that"
+    where_the_figure_would_live: "in a future amendment to §6.11 or in the permit itself; neither was read here"
+    toc_disagrees_with_the_body: "the rules' own table of contents numbers these sections §6.20 PERMIT ALLOCATION and §6.21 PRODUCTION LIMITS while the body numbers them §6.10 and §6.11. The body's numbering is what is cited above"
+    exempt_gpd: 25000
+    export: "not read in this pass"
+    source_title: "Coastal Plains GCD Rules, adopted May 25 2004, amended 9-15-2022, document dated 4/8/2025"
+    source_url: "https://coastalplainsgcd.com/wp-content/uploads/2025/04/CPGCD-Rules.pdf"
+    as_of: "2025-04-08"
+    status: NO_CAP
+  "Coastal Bend Groundwater Conservation District":
+    production_limit_afy_per_acre: null
+    basis: "§6.10 PERMIT ALLOCATION: 'The maximum quantity of water that may be withdrawn during the permit term from a permitted well within the District shall be the amount authorized in the permit. The permit allocation shall be based on the amount of groundwater the Board determines can be reasonably put to a beneficial, non-wasteful use by the permittee.' No per-acre figure is set anywhere in the rules; the allocation is a per-permit determination"
+    not_unlimited: "§6.11 gives the District the power it has not yet exercised: 'The District may establish production limits on new regular permits or existing permits. All permits are issued subject to any future production limits adopted by the District.' After TWDB issues the modeled available groundwater amounts the Board will decide whether limits are necessary, weighing the MAG, estimated exempt production, groundwater already authorised under permits, and a reasonable estimate of actual production"
+    where_the_figure_would_live: "in a future board action under §6.11, or in the permit's own authorised amount; neither was read here"
+    exempt_gpd: 25000
+    export: "not read in this pass"
+    source_title: "Coastal Bend GCD Rules, adopted April 13 2004, effective May 15 2004, last amended November 14 2023"
+    source_url: "https://cbgcd.com/wp-content/uploads/pdf/Rules-1.pdf"
+    as_of: "2023-11-14"
+    status: NO_CAP

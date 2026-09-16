@@ -14,9 +14,9 @@ Between them their mapped boundaries cover **225 of the 254 counties**. The rest
 |---|---|---|
 | VERIFIED | 26 | the district's own rule text was read and the value is quoted with its rule |
 | PARTIAL | 1 | the rules were read and set a per-acre cap, but the figure sits in a table not yet extracted |
-| NO_CAP | 11 | the rules were read and set no per-acre production cap — **not** "production is unlimited" |
+| NO_CAP | 13 | the rules were read and set no per-acre production cap — **not** "production is unlimited" |
 | REPORTED | 4 | a secondary source or the district's summary states it; the rule text has not been read here |
-| NOT_RESEARCHED | 59 | nobody here has read this district's rules |
+| NOT_RESEARCHED | 57 | nobody here has read this district's rules |
 
 Topic coverage across all 101 authorities — a blank is a rule nobody here has read, never a rule the district does not have:
 
@@ -24,11 +24,11 @@ Topic coverage across all 101 authorities — a blank is a rule nobody here has 
 |---|---:|---:|
 | production limit | 29 | 72 |
 | spacing / tract size | 3 | 98 |
-| permit threshold | 41 | 60 |
+| permit threshold | 43 | 58 |
 | curtailment / moratorium | 1 | 100 |
-| export | 42 | 59 |
+| export | 44 | 57 |
 | management zones | 0 | 101 |
-| adopted / amended | 41 | 60 |
+| adopted / amended | 43 | 58 |
 
 ## The backlog, by authority
 
@@ -68,6 +68,8 @@ Topic coverage across all 101 authorities — a blank is a rule nobody here has 
 | Brazos Valley Groundwater Conservation District | 8 | NO_CAP | permit threshold, export, adopted / amended | [Rules of the Brazos Valley GCD, adopted 14 August 2014 (as a](https://brazosvalleygcd.org/) | read the remaining topics | [district site](https://www.brazosvalleygcd.org) |
 | Brewster County Groundwater Conservation District | 5 | NO_CAP | permit threshold, export, adopted / amended | [Brewster County GCD Rules, December 11, 2025](https://www.brewstercountygcd.org/) | read the remaining topics | [district site](http://www.westtexasgroundwater.com/) |
 | Clearwater Underground Water Conservation District | 3 | NO_CAP | spacing / tract size, permit threshold, export, adopted / amended | [Clearwater UWCD Rules, approved 26 August 2026](https://cuwcd.org/about/governing-documents/) | read the remaining topics | [district site](http://www.cuwcd.org/) |
+| Coastal Bend Groundwater Conservation District | 4 | NO_CAP | permit threshold, export, adopted / amended | [Coastal Bend GCD Rules, adopted April 13 2004, effective May](https://cbgcd.com/wp-content/uploads/pdf/Rules-1.pdf) | read the remaining topics | [district site](https://www.cbgcd.com/) |
+| Coastal Plains Groundwater Conservation District | 3 | NO_CAP | permit threshold, export, adopted / amended | [Coastal Plains GCD Rules, adopted May 25 2004, amended 9-15-](https://coastalplainsgcd.com/wp-content/uploads/2025/04/CPGCD-Rules.pdf) | read the remaining topics | [district site](https://coastalplainsgcd.com/) |
 | Edwards Aquifer Authority | 12 | NO_CAP | export, adopted / amended | [Edwards Aquifer Authority Rules, effective September 22, 202](https://www.edwardsaquifer.org/) | read the remaining topics | [district site](https://www.edwardsaquifer.org/) |
 | Gonzales County Underground Water Conservation District | 5 | NO_CAP | permit threshold, export, adopted / amended | [GCUWCD Rules, Revision 13.0, adopted 11 November 2025](https://gcuwcd.org/rules-regulation-and-contracts) | read the remaining topics | [district site](http://www.gcuwcd.org/) |
 | Kimble County Groundwater Conservation District | 2 | NO_CAP | permit threshold, export, adopted / amended | [Kimble County GCD Rules and Regulations, adopted 6 June 2022](https://kimblecountygcd.org/) | read the remaining topics | [district site](http://www.kimblecountygcd.org/) |
@@ -84,8 +86,6 @@ Topic coverage across all 101 authorities — a blank is a rule nobody here has 
 | Blanco-Pedernales Groundwater Conservation District | 6 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](https://bpgcd.org/) |
 | Brush Country Groundwater Conservation District | 6 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](https://brushcountrygcd.com/) |
 | Clear Fork Groundwater Conservation District | 5 | NOT_RESEARCHED | — | — | locate and read the district's rules | [TCEQ contact list](https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=2) |
-| Coastal Bend Groundwater Conservation District | 4 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](https://www.cbgcd.com/) |
-| Coastal Plains Groundwater Conservation District | 3 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](https://coastalplainsgcd.com/) |
 | Coke County Underground Water Conservation District | 5 | NOT_RESEARCHED | — | — | locate and read the district's rules | [TCEQ contact list](https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=3) |
 | Comal Trinity Groundwater Conservation District | 4 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](https://www.comaltrinitygcd.com/) |
 | Corpus Christi Aquifer Storage and Recovery Conservation District | 4 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](http://www.ccparkandrec.com/government/water/general-info-water-qualitysupply/supply-and-planning/cc-aquiferstorage-and-recovery/index) |

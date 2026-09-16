@@ -541,6 +541,40 @@
       "rule_number_above":"1.2"
      }
     ],
+    "per_acre_quantity":[
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"0.5 acre-feet) per year per contiguous acre",
+      "page":50,
+      "passage":"non-exempt-use well, excluding production permit for deep-saline non-historic use, to an amount that does not exceed one-half acre-feet (1/2 acre-feet or 0.5 acre-feet) per year per contiguous acre owned or controlled by the owners of groundwater resources of the subject tracts of contiguous ownership of gr",
+      "rule_number_above":"2"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"0.5 acre-feet) per year per contiguous acre",
+      "page":51,
+      "passage":"empt-use well field, excluding production permit for deep-saline non-historic use, to an amount that does not exceed one-half acre-feet (1/2 acre-feet or 0.5 acre-feet) per year per contiguous acre owned or controlled by the owners of groundwater resources of the subject tracts of contiguous ownership of gr",
+      "rule_number_above":"2"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"0.5 acre-feet) per year per contiguous acre",
+      "page":52,
+      "passage":"amount of a production permit for non-historic use of a non-exempt-use well system to an amount that does not exceed one-half acre-feet (1/2 acre-feet or 0.5 acre-feet) per year per contiguous acre owned or controlled by the owners of groundwater resources of the subject tracts of contiguous ownership of gr",
+      "rule_number_above":"2"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"3/4 acre-feet) per year per contiguous acre",
+      "page":52,
+      "passage":"mount of each well within a non-exempt-use well system production permit for non-historic use to an amount that does not exceed three-quarters acre-feet (3/4 acre-feet) per year per contiguous acre owned or controlled by the owners of groundwater resources of the subject tracts of contiguous ownership of gr",
+      "rule_number_above":"4"
+     }
+    ],
     "production_limit":[
      {
       "in_contents":false,
@@ -711,6 +745,24 @@
       "page":87,
       "passage":"ed August 25, 2026 Page 77 (g) Trucks hauling bulk water produced within the District under an Operating or Grandfathered Use Permit for use outside the District are exempt from the requirement to pay a Groundwater Transport Fee or report annual amounts of groundwater transported out of",
       "rule_number_above":"30"
+     }
+    ],
+    "per_acre_quantity":[
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"1 acre-foot per Contiguous Controlled Acre",
+      "page":55,
+      "passage":"d for in Subsection (i), an annual amount of groundwater equal to: CTGCD Rules as Revised August 25, 2026 Page 45 (i) 1 acre-foot per Contiguous Controlled Acre for wells completed in the Ellenburger-San Saba Aquifer, (ii) 1/2 acre-foot per Con",
+      "rule_number_above":"3"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"one acre-foot of groundwater per surface acre",
+      "page":57,
+      "passage":"ed future conditions for each aquifer, which results in an acre-foot per surface acre allocation that is only a small fraction of one acre-foot of groundwater per surface acre per year, even in areas of land overlying more than one aquifer, which fraction is so",
+      "rule_number_above":"3"
      }
     ],
     "production_limit":[
@@ -1173,6 +1225,40 @@
       "rule_number_above":"1"
      }
     ],
+    "per_acre_quantity":[
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"10.5 acre-feet of water per contiguous acre",
+      "page":22,
+      "passage":"ne 1 \u2013 A well or well system with an approved operating permit may not be operated such that the average total production exceeds, over a three-year period, 10.5 acre-feet of water per contiguous acres owned or operated, or for which a person can show ownership or possession of groundwater rights. The maximum",
+      "rule_number_above":"3.4.7"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"one acre-foot per acre",
+      "page":22,
+      "passage":"nt Zone 2 \u2013 A well or well system with an approved operating permit in Management Zone 2 shall not be operated such that the total annual production exceeds one acre-foot per acre owned or operated, or for which a person can show ownership or possession of groundwater rights. c) Restrictions on Permit Conditio",
+      "rule_number_above":"3.4.7"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"10.5 acre-feet of water per contiguous acre",
+      "page":30,
+      "passage":"l system with an approved existing and historic use permit may not be operated such that the average total production exceeds, over a three- year period, 10.5 acre-feet of water per contiguous acres owned or operated, or for which a person can show ownership or possession of groundwater rights. The maximum pro",
+      "rule_number_above":"3.5.7"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"one acre-foot per acre",
+      "page":30,
+      "passage":"l in Management Zone 2 \u2013 A well or well system with an approved operating permit in MZ 2 shall not be operated such that the total annual production exceeds one acre-foot per acre owned or operated, or for which a person can show ownership or possession of groundwater rights. c) Restrictions on Permit Conditions",
+      "rule_number_above":"3.5.7"
+     }
+    ],
     "production_limit":[
      {
       "in_contents":false,
@@ -1372,6 +1458,40 @@
       "rule_number_above":"42"
      }
     ],
+    "per_acre_quantity":[
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"0.7 acre-feet/acre",
+      "page":90,
+      "passage":"it amendment application to increase use of a permitted well is submitted to the District after May 16, 2022, the total maximum production limit is 0.7 acre-feet/acre/year for contiguous groundwater rights owned or controlled for all aquifers combined, regardless of type or location of use. The",
+      "rule_number_above":"89"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"0.1 acre-feet/acre",
+      "page":90,
+      "passage":"r wells completed in the Edwards Trinity (Plateau) Aquifer a maximum production limit on a well in an operating permit shall not exceed 0.1 acre-feet/acre/year for contiguous groundwater rights owned or controlled, but may be less than that amount based on the considerati",
+      "rule_number_above":"89"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"25 acre-feet/acre",
+      "page":90,
+      "passage":"(2) for wells completed in the Upper Trinity Aquifer a maximum production limit on a well in an operating permit shall not exceed 0. 25 acre-feet/acre/year for contiguous groundwater rights owned or controlled but may be less than that amount based on the consideration",
+      "rule_number_above":"89"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"0.7 acre-feet/acre",
+      "page":90,
+      "passage":".B; and (3) for wells completed in the Middle Trinity Aquifer a maximum production limit on a well in an operating permit shall not exceed 0.7 acre-feet/acre/year for contiguous groundwater rights owned or controlled but may be less than that amount based on the",
+      "rule_number_above":"25"
+     }
+    ],
     "production_limit":[
      {
       "in_contents":false,
@@ -1561,6 +1681,16 @@
       "rule_number_above":"22"
      }
     ],
+    "per_acre_quantity":[
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"2 acre-feet/acre",
+      "page":85,
+      "passage":"he applicable Production Limits for the permit. C. The Production Limits for New Non-Exempt Wells, other than those for Retail Water Utility Wells, shall be 2 acre-feet/acre/year, effective October 25, 2016. (1) For an Operating Permit with a Production Limit based on a number of contiguous ac",
+      "rule_number_above":"11.2"
+     }
+    ],
     "production_limit":[
      {
       "in_contents":false,
@@ -1732,6 +1862,40 @@
       "passage":"................ 711-36 Subchapter I. General Prohibitions .......................................................................... 711-37 \u00a7 711.220 Exportation Prohibited ....................................................................... 711-37 \u00a7 711.222 Withdrawals from New Wells ...............",
       "rule_number_above":null
      }
+    ],
+    "per_acre_quantity":[
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"two acre-feet times each acre",
+      "page":26,
+      "passage":"ion of pastures and commercial crops, including orchards. (102) Irrigator minimum - The amount determined for an applicant for irrigation use, equal to two acre-feet times each acre of land the applicant, or his contract user, prior user, or former existing user actually irrigated in any one calendar year durin",
+      "rule_number_above":null
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"two acre-feet per irrigated acre",
+      "page":111,
+      "passage":"only be claimed by a prior user or existing user in support of a declaration. (d) Irrigation use of groundwater from the Aquifer in the volume of two acre-feet per irrigated acre is rebuttably presumed to constitute beneficial use without waste. (e) The irrigation of multiple or successive cr",
+      "rule_number_above":"31"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"1.0 acre-feet/acre",
+      "page":112,
+      "passage":"711-20 unrestricted irrigation groundwater is allocated to the historically irrigated land on a pro rata basis in an amount not to exceed 1.0 acre-feet/acre/annum. However, unrestricted irrigation groundwater may be allocated to the historically irrigated lands on a non-pro rata basis, or in amoun",
+      "rule_number_above":"31"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"2.0 acre-feet/acre",
+      "page":113,
+      "passage":"termines that the groundwater withdrawal amount for an initial regular permit, when divided by the number of acres of historically irrigated land, is less than 2.0 acre-feet/acre/annum. \u00a7 711.96 Non-Aquifer Groundwater (a) The Authority may not issue a groundwater withdrawal permit to withdraw groundw",
+      "rule_number_above":"31"
+     }
     ]
    },
    "read_on":"2026-09-16",
@@ -1794,6 +1958,16 @@
       "page":2,
       "passage":"the determination of the BSWL the average static level in all monitoring wells falls 50 feet below the BSWL for three (3) consecutive months, the District may temporarily suspend a pumping permit or reduce the permitted production amount until such time that the water level rises back to or above the BSWL. If at any",
       "rule_number_above":"8.2"
+     }
+    ],
+    "per_acre_quantity":[
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"two acre-feet of water per contiguous acre",
+      "page":1,
+      "passage":"operated pursuant to a valid Existing and Historic Use Permit, in no event may a well or well system be operated such that the total annual production exceeds two acre-feet of water per contiguous acre owned or operated, or and for which a person can show ownership or possession of groundwater rights, per year. Specif",
+      "rule_number_above":"8.1"
      }
     ],
     "production_limit":[
@@ -1916,6 +2090,40 @@
       "rule_number_above":"5"
      }
     ],
+    "per_acre_quantity":[
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"65,000 gallons per acre",
+      "page":26,
+      "passage":"riculture, and Commercial Permits: 1) As of June 15, 2002 The East Kerr Management Zone Production Cap is up to a maximum of 65,000 gallons per acre per year for new Wells that require a new Operating Permit, or tracts of land subdivided, or partitioned after June",
+      "rule_number_above":"1"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"80,000 gallons per acre",
+      "page":27,
+      "passage":"dments, is up to a Adopted by the HGCD Board of Directors May 14, 2025 Page 26 of 61 maximum of 80,000 gallons per acre per year. 3) The Production Cap for all of Kerr County outside the East Kerr Management Zone is up to",
+      "rule_number_above":"2"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"80,000 gallons per year per Permit Acre",
+      "page":28,
+      "passage":", and Planned Unit Developments as applicable will require the following LMS, not to exceed a total production amount of; a) 80,000 gallons per year per Permit Acre of the Service Area outside the East Kerr Management Zone. b) Tracts of land subdivi",
+      "rule_number_above":"1"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"80,000 gallons per year per acre",
+      "page":28,
+      "passage":"sts who pay rent, fees, or other consideration for temporary lodging or temporary care, shall be regulated by the Production Cap, not to exceed 80,000 gallons per year per acre, or 65,000 per year per acre in the East Kerr Management Zone. Transient Lodging will include t",
+      "rule_number_above":"4"
+     }
+    ],
     "production_limit":[
      {
       "in_contents":false,
@@ -1996,7 +2204,7 @@
     "Wheeler"
    ],
    "document_url":"https://www.hemphilluwcd.org/wp-content/uploads/2025/12/MASTER-RULES-FINAL-DECEMBER-2025.pdf",
-   "download":"585,957 bytes",
+   "download":"already on disk",
    "found_on":"https://www.hemphilluwcd.org/documents/rules/",
    "link_text":"Hemphill Co UWCD Rules- December 2025",
    "pages":146,
@@ -2130,7 +2338,7 @@
     "San Saba"
    ],
    "document_url":"https://www.hickoryuwcd.org/files/3fa4fcdb4/Final+Rules+Adopted+March+26+2026.pdf",
-   "download":"317,332 bytes",
+   "download":"already on disk",
    "found_on":"https://www.hickoryuwcd.org/district-rules-adopted-march-26-2026",
    "link_text":"Final Rules Adopted March 26 2026.pdf",
    "pages":49,
@@ -2287,7 +2495,7 @@
     "Willacy"
    ],
    "document_url":"http://www.kenedygcd.com/forms/2025RevisedDistrictRules.pdf",
-   "download":"622,060 bytes",
+   "download":"already on disk",
    "found_on":"http://www.kenedygcd.com/forms-rules.aspx",
    "link_text":"Revised District Rules",
    "pages":14,
@@ -2302,7 +2510,7 @@
     "Menard"
    ],
    "document_url":"https://kimblecountygcd.org/wp-content/uploads/2025/08/08.04.2025_adopted-rules-and-regulations-kcgcd-2.pdf",
-   "download":"623,501 bytes",
+   "download":"already on disk",
    "found_on":"https://kimblecountygcd.org/",
    "link_text":"08.04.2025_Adopted Rules and Regulations KCGCD",
    "pages":67,
@@ -2373,6 +2581,40 @@
       "page":29,
       "passage":"SUBSECTION 2. PERMITS RULE 3.201 PERMIT REQUIRED (a) A permit from the District is required prior to drilling equipping, completing, operating, producing or exporting groundwater from any non-exempt well within the District. (b) The owner, or operator/lessee, of a well to be drilled or altered shall file a permit ap",
       "rule_number_above":"10"
+     }
+    ],
+    "per_acre_quantity":[
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"two acre-feet per acre",
+      "page":32,
+      "passage":"ermit or operating permit amendment applications proposing to produce groundwater for irrigation use and to produce a volume of groundwater greater than two acre-feet per acre of total irrigated acreage, as defined by Rule 101(71), shall be accompanied by a hydrogeological report. 2. Operating p",
+      "rule_number_above":"1"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"two acre-feet per acre",
+      "page":32,
+      "passage":"rmit amendment applications proposing to produce groundwater for retail water utility service and to produce a volume of groundwater greater than two acre-feet per acre of total service area, as defined by Rule 101(73), shall be accompanied by a hydrogeological report. 3. Operating permit or ope",
+      "rule_number_above":"2"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"two acre-feet per acre",
+      "page":32,
+      "passage":"t amendment applications proposing to produce groundwater to fill and/or maintain a reservoir and to produce a volume of groundwater greater than two acre-feet per acre of total reservoir surface acreage, as defined by Rule 101(72), shall be accompanied by a hydrogeological report. 4. Operating",
+      "rule_number_above":"3"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"25 acre-feet per year or two acre",
+      "page":32,
+      "passage":"geological report. 5. Any other operating permit or operating permit amendment applications proposing to produce a volume of groundwater greater than 25 acre-feet per year or two acre-feet per contiguous acreage as defined by Rule 1.101(20), whichever is the lesser, shall be accompanied by a hyd",
+      "rule_number_above":"5"
      }
     ],
     "production_limit":[
@@ -2456,7 +2698,7 @@
     "Val Verde"
    ],
    "document_url":"https://www.kinneycountygcd.org/files/a7170d699/KCGCD+Rules+12.16.2025.pdf",
-   "download":"564,767 bytes",
+   "download":"already on disk",
    "found_on":"https://www.kinneycountygcd.org/documents-forms",
    "link_text":"KCGCD Rules 12.16.2025.pdf",
    "pages":66,
@@ -2615,7 +2857,7 @@
     "Tom Green"
    ],
    "document_url":"https://lipan-kickapoo.org/Adopted_Management_Plan_Mar_7_2018_with_all_Appendices_A,B,C-link to Rules,D,E,F.pdf",
-   "download":"9,660,722 bytes",
+   "download":"already on disk",
    "found_on":"https://lipan-kickapoo.org/district-management-plan.html",
    "link_text":"Management Plan 2018-2023",
    "pages":74,
@@ -2708,7 +2950,7 @@
     "Yoakum"
    ],
    "document_url":"http://www.llanoestacadouwcd.org/LEUWCD Rules.pdf",
-   "download":"131,378 bytes",
+   "download":"already on disk",
    "found_on":"http://www.llanoestacadouwcd.org/rules.html",
    "link_text":"Click Here to View the LEUWCD Rules",
    "pages":34,
@@ -2729,6 +2971,16 @@
       "page":2,
       "passage":"ater well is located, either by contract, lease, easement or any other estate in the land. (x) \u201cPermitted Well\u201d \u2013 shall mean a well capable of producing 25,000 gallons per day or more that was drilled prior to November 1, 1999 and is registered with the District or was drilled after November 1, 1999",
       "rule_number_above":"1"
+     }
+    ],
+    "per_acre_quantity":[
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"10 gallons per minute per contiguous acre",
+      "page":10,
+      "passage":"PRODUCTION: (a) A well or well system may only be permitted to be drilled and/or equipped for the production of a cumulative total of 10 gallons per minute per contiguous acre owned. (b) In no event may a well or well system be operated such that the total annual",
+      "rule_number_above":"7.1"
      }
     ],
     "production_limit":[
@@ -2792,7 +3044,7 @@
     "Walker"
    ],
    "document_url":"https://www.waterwells.info/_files/ugd/125bf6_6a31891c74354edc9688b0c1b614f33d.pdf",
-   "download":"983,125 bytes",
+   "download":"already on disk",
    "found_on":"https://www.waterwells.info/copy-of-rules-bylaws",
    "link_text":"District Rules and Regulations",
    "pages":28,
@@ -2905,7 +3157,7 @@
     "McMullen"
    ],
    "document_url":"https://img1.wsimg.com/blobby/go/482775b2-b714-4a6b-8a43-392bbbd0e8b8/downloads/McMullen%20GCD%20approved%20rules%209_26_2012.pdf?ver=1781279586369",
-   "download":"450,186 bytes",
+   "download":"already on disk",
    "found_on":"https://mcmullengcd.org/rules",
    "link_text":"Approved Rules (pdf) Download",
    "pages":48,
@@ -3059,7 +3311,7 @@
     "Uvalde"
    ],
    "document_url":"http://www.mcgcd.org/documents_storage/MedinaCountyGCDDistrictRules20250716.pdf",
-   "download":"730,361 bytes",
+   "download":"already on disk",
    "found_on":"https://mcgcd.org/documents/",
    "link_text":"Rules",
    "pages":122,
@@ -3130,6 +3382,24 @@
       "page":31,
       "passage":"to transfers and amendments of permits; (n) the duty to pay and be current in the payment of all applicable fees; (o) the duty not to export groundwater from a well within the District\u2019s boundaries to a place of use outside the District\u2019s boundaries without a groundwater exportation permit iss",
       "rule_number_above":"5.11"
+     }
+    ],
+    "per_acre_quantity":[
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"two acre-feet per acre",
+      "page":25,
+      "passage":", be as follows: (1) for a well that is capable of producing groundwater solely from the Carrizo-Wilcox Aquifer, the water allocation shall be two acre-feet per acre; (2) for a well that is capable of producing groundwater from the Trinity Aquifer, the water allocation shall be one a",
+      "rule_number_above":"5.11"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"two acre-feet per acre",
+      "page":56,
+      "passage":"limited to the amount that may be beneficially used without waste at the place of use indicated on the application, which for irrigation use, shall not exceed two acre-feet per acre irrigated for wells capable of withdrawing water from the Carrizo Wilcox Aquifer, one and a half acre-feet per acre irrigated for wells c",
+      "rule_number_above":"6.39"
      }
     ],
     "production_limit":[
@@ -3218,7 +3488,7 @@
     "Walker"
    ],
    "document_url":"https://www.metgcd.org/files/247b72a86/2023-10-24+METGCD+Rules.pdf",
-   "download":"847,627 bytes",
+   "download":"already on disk",
    "found_on":"https://www.metgcd.org/rules",
    "link_text":"Previous District Rules (Effective 10-24-2023)",
    "pages":76,
@@ -3325,6 +3595,16 @@
       "rule_number_above":"4.2"
      }
     ],
+    "per_acre_quantity":[
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"three acre feet per year per acre",
+      "page":24,
+      "passage":"groundwater and surface water resources or existing permit holders. C. In no event may the annual production amount exceed three acre feet per year per acre of surface area designated in the application as production area for the well. (1)",
+      "rule_number_above":"16"
+     }
+    ],
     "production_limit":[
      {
       "in_contents":false,
@@ -3408,7 +3688,7 @@
     "Ward"
    ],
    "document_url":"https://www.middlepecosgcd.org/pdf/forms/MPGCD%20Rules%20-%20November%202025.pdf?_t=1765222018",
-   "download":"2,493,179 bytes",
+   "download":"already on disk",
    "found_on":"https://www.middlepecosgcd.org/",
    "link_text":"MPGCD Rules \u2013 November 2025",
    "pages":85,
@@ -3596,7 +3876,7 @@
     "Van Zandt"
    ],
    "document_url":"https://ntvgcd.org/documents/1966/NTVGCD_Proposed_Rule_Amendments_June_2026.pdf",
-   "download":"648,949 bytes",
+   "download":"already on disk",
    "found_on":"https://www.ntvgcd.org/",
    "link_text":"2026 Proposed District Rules",
    "pages":98,
@@ -3758,7 +4038,7 @@
     "Tarrant"
    ],
    "document_url":"https://ntgcd.com/wp-content/uploads/2025/11/NTGCD-Rules-Amended-November-19-2025-web.pdf",
-   "download":"550,635 bytes",
+   "download":"already on disk",
    "found_on":"https://ntgcd.com/forms-documents/",
    "link_text":"VIEW RULES",
    "pages":77,
@@ -3920,7 +4200,7 @@
     "Panola"
    ],
    "document_url":"https://www.pcgcd.org/uploads/cms/nav-12-6a70939c7f2af.pdf",
-   "download":"682,807 bytes",
+   "download":"already on disk",
    "found_on":"https://www.pcgcd.org/documents/",
    "link_text":"Panola County GCD Rules - Approved July 28, 2026",
    "pages":77,
@@ -4092,7 +4372,7 @@
     "Victoria"
    ],
    "document_url":"https://www.pvgcd.org/pdfs/Rules (rev 11.21.23).pdf",
-   "download":"462,782 bytes",
+   "download":"already on disk",
    "found_on":"https://www.pvgcd.org/",
    "link_text":"\u2756 PVGCD Rules",
    "pages":55,
@@ -4175,6 +4455,16 @@
       "rule_number_above":"14.2"
      }
     ],
+    "per_acre_quantity":[
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"one-half acre-foot per surface acre",
+      "page":32,
+      "passage":"d may, if good cause is shown, authorize increased groundwater production amounts. Operating permits authorizing amounts of production in excess of one-half acre-foot per surface acre per annum shall contain specific monitoring and performance criteria, and the operating permit, appr",
+      "rule_number_above":"7"
+     }
+    ],
     "production_limit":[
      {
       "in_contents":false,
@@ -4255,7 +4545,7 @@
     "Mitchell"
    ],
    "document_url":"https://www.pbuwcd.com/files/a57b9a588/2025+PBUWCD+Rules.pdf",
-   "download":"454,399 bytes",
+   "download":"already on disk",
    "found_on":"https://www.pbuwcd.com/rules-management-plan",
    "link_text":"2025 PBUWCD Rules.pdf",
    "pages":35,
@@ -4386,7 +4676,7 @@
     "Schleicher"
    ],
    "document_url":"https://www.plateauuwcsd.com/storage/UserFileFolder/plateaurules2016_(1).pdf",
-   "download":"20,744,739 bytes",
+   "download":"already on disk",
    "found_on":"https://www.plateauuwcsd.com/rules",
    "link_text":"2025 Rules",
    "pages":27,
@@ -4499,7 +4789,7 @@
     "Presidio"
    ],
    "document_url":"https://pcuwcd.org/s/District-Rules-as-Amended-October-2025.pdf",
-   "download":"323,278 bytes",
+   "download":"already on disk",
    "found_on":"https://pcuwcd.org/district-documents",
    "link_text":"District Rules",
    "pages":54,
@@ -4676,7 +4966,7 @@
     "Hidalgo"
    ],
    "document_url":"https://rsgcd.org/wp-content/uploads/2020/08/District-Rules-rules-plan-page.pdf",
-   "download":"25,959,733 bytes",
+   "download":"already on disk",
    "found_on":"https://rsgcd.org/rules-plan/",
    "link_text":"View District Rules",
    "pages":62,
@@ -4694,7 +4984,7 @@
     "Ward"
    ],
    "document_url":"https://reevescountygcd.org/wp-content/uploads/2024/08/RCGCD-Rules-Sept-1-2024.pdf",
-   "download":"2,078,869 bytes",
+   "download":"already on disk",
    "found_on":"https://reevescountygcd.org/",
    "link_text":"UPDATE: Historical Use Permits NEW deadline is",
    "pages":60,
@@ -4712,7 +5002,7 @@
     "Victoria"
    ],
    "document_url":"https://www.rgcd.org/files/3704f5066/RGCD+-+Rule+Comparison+2024+Adopted+to+2026+GM+Proposed+Rev+20260827.pdf",
-   "download":"9,138,907 bytes",
+   "download":"already on disk",
    "found_on":"https://www.rgcd.org/2026-rule-revisions-proposed-and-recommended",
    "link_text":"Comparison of 2024 Adopted Rules to 2026 Proposed Rules - Management Recommended Revisions - Version 20260827",
    "pages":119,
@@ -4759,6 +5049,40 @@
       "page":23,
       "passage":"S OF EVIDENCE means the civil procedure and evidence rules as amended and in effect at the time of the action or proceeding. TRANSFER OF GROUNDWATER means the transporting of groundwater out of the district. TRANSFER PERMIT means an authorization issued by the district allowing the transfer of groundwater produced un",
       "rule_number_above":"1.2"
+     }
+    ],
+    "per_acre_quantity":[
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"0.5 acre-feet) per year per contiguous acre",
+      "page":51,
+      "passage":"pt-use well, excluding production permit for deep-saline non-historic use, to an amount that does not exceed one-half acre-footfeet (1/2 acre-footfeet or 0.5 acre-feet) per year per contiguous acre owned or controlled by the owners of groundwater resources of the subject tracts of contiguous ownership of gr",
+      "rule_number_above":"2"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"0.5 acre-feet) per year per contiguous acre",
+      "page":52,
+      "passage":"well field, excluding production permit for deep-saline non-historic use, to an amount that does not exceed one-half acre-footfeet (1/2 acre-footfeet or 0.5 acre-feet) per year per contiguous acre owned or controlled by the owners of groundwater resources of the subject tracts of contiguous ownership of gr",
+      "rule_number_above":"2"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"0.5 acre-feet) per year per contiguous acre",
+      "page":53,
+      "passage":"f a production permit for non-historic use of a non-exempt-use well system to an amount that does not exceed one-half acre-footfeet (1/2 acre-footfeet or 0.5 acre-feet) per year per contiguous acre owned or controlled by the owners of groundwater resources of the subject tracts of contiguous ownership of gr",
+      "rule_number_above":"2"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"4 acre-feet) per year per acre",
+      "page":70,
+      "passage":"storic use completed in the slightly saline groundwater zone to a volume of groundwater of a low transmissivity zone that does not exceed four acre-feet (4 acre-feet) per year per acre of the subject tracts of contiguous ownership of groundwater resources associated with the production permit for deep- sali",
+      "rule_number_above":"2"
      }
     ],
     "production_limit":[
@@ -4843,7 +5167,7 @@
     "Smith"
    ],
    "document_url":"https://www.rcgcd.org/uploads/cms/nav-12-699349616bdfe.pdf",
-   "download":"509,961 bytes",
+   "download":"already on disk",
    "found_on":"https://www.rcgcd.org/documents/",
    "link_text":"RCGCD Rules Adopted 12-8-25",
    "pages":72,
@@ -5024,7 +5348,7 @@
     "Reagan"
    ],
    "document_url":"https://www.santaritauwcd.org/files/1a02fd570/Santa+Rita+UWCD+Rules+as+of+November+28%2C+2023.pdf",
-   "download":"527,453 bytes",
+   "download":"already on disk",
    "found_on":"https://www.santaritauwcd.org/",
    "link_text":"District Rules",
    "pages":58,
@@ -5163,7 +5487,7 @@
     "San Saba"
    ],
    "document_url":"https://www.saratogauwcd.org/uploads/1/3/5/1/135199797/20241114_suwcd_rules_revised.pdf",
-   "download":"466,458 bytes",
+   "download":"already on disk",
    "found_on":"https://www.saratogauwcd.org/rules--meetings.html",
    "link_text":"SUWCD RULES",
    "pages":42,
@@ -5350,7 +5674,7 @@
     "Terry"
    ],
    "document_url":"https://spuwcd.org/wp-content/uploads/2018/10/2009_Rules.pdf",
-   "download":"130,835 bytes",
+   "download":"already on disk",
    "found_on":"https://spuwcd.org/rules/",
    "link_text":"South Plains UWCD Rules",
    "pages":34,
@@ -5413,6 +5737,24 @@
       "page":29,
       "passage":"regular business hours, Monday \u2013 Friday of each week except District holidays. (c) At the Board\u2019s discretion, hearings may be held outside the District\u2019s regular business hours Monday \u2013 Friday to accommodate special circumstances. (d) Hearings will be held at the",
       "rule_number_above":"22"
+     }
+    ],
+    "per_acre_quantity":[
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"5 gallons per minute per contiguous acre",
+      "page":16,
+      "passage":"SECTION 6. PRODUCTION LIMITATIONS RULE 6.1 MAXIMUM ALLOWABLE PRODUCTION: (a) Maximum allowable production for permitted/grandfathered wells is 5 gallons per minute per contiguous acre owned. Determination of maximum allowable production will always and only be for the cont",
+      "rule_number_above":"6.1"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"4 acre-feet of water per contiguous acre",
+      "page":16,
+      "passage":"wells will be permitted. (b) In no event may a well or wells be operated such that the total annual production exceeds 4 acre-feet of water per contiguous acre owned. (c) In the event an existing well or wells is/are located on property where a permit to drill",
+      "rule_number_above":"6.1"
      }
     ],
     "production_limit":[
@@ -5498,7 +5840,7 @@
     "Tyler"
    ],
    "document_url":"https://setgcd.org/wp-content/uploads/2023/11/District-Rules-Amended-11-9-2023.pdf",
-   "download":"397,606 bytes",
+   "download":"already on disk",
    "found_on":"https://setgcd.org/rules/",
    "link_text":"District Rules",
    "pages":25,
@@ -5627,7 +5969,7 @@
     "Tom Green"
    ],
    "document_url":"https://www.sterlinguwcd.org/storage/UserFileFolder/SC_Final_Rules_03.2026.pdf",
-   "download":"754,876 bytes",
+   "download":"already on disk",
    "found_on":"https://www.sterlinguwcd.org/rules",
    "link_text":"Read the Entire Rules",
    "pages":54,
@@ -5718,6 +6060,16 @@
       "rule_number_above":"2"
      }
     ],
+    "per_acre_quantity":[
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"3 acre-feet of water per year per contiguous acre",
+      "page":29,
+      "passage":"uired by law to have a drought contingency plan. 22 (c) Permit applications or amendments requesting greater than 3 acre-feet of water per year per contiguous acreage owned or served will require additional information. This 3 acre-feet per contiguous acre owned or served m",
+      "rule_number_above":"22"
+     }
+    ],
     "production_limit":[
      {
       "in_contents":false,
@@ -5799,7 +6151,7 @@
     "Sutton"
    ],
    "document_url":"https://www.suttoncountyuwcd.org/storage/UserFileFolder/2023_District_Rules_-_Amended_11.14.2023.pdf",
-   "download":"437,834 bytes",
+   "download":"already on disk",
    "found_on":"https://www.suttoncountyuwcd.org/sutton-county-uwcd-rules",
    "link_text":"SUTUWCD RULES",
    "pages":65,
@@ -5870,6 +6222,16 @@
       "page":43,
       "passage":"exas Water Code Section 36.122. RULE 11.1: PERMIT REQUIRED 1. A Transport and Transportation Facility Permit (\u201cTransport Permit\u201d) is required to transport groundwater beyond the boundaries of the District. A person desiring a Transport Permit must file a Transport and Transportation Facility Perm",
       "rule_number_above":"1"
+     }
+    ],
+    "per_acre_quantity":[
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"one acre foot per year per acre",
+      "page":36,
+      "passage":"at require a permit amendment The Board may issue a permit for an amount the well is capable of producing based on the well test results, not to exceed one acre foot per year per acre of contiguous land owned by the same landowner. The District will only issue permits for beneficial use without",
+      "rule_number_above":"2"
      }
     ],
     "production_limit":[
@@ -5953,7 +6315,7 @@
     "Val Verde"
    ],
    "document_url":"https://newtools.cira.state.tx.us/upload/page/6319/Terrell%20County%20Commissioners%20Court%20Proposed%20Rules%20of%20Decorum%207.18.2024.pdf",
-   "download":"1,621,674 bytes",
+   "download":"already on disk",
    "found_on":"https://www.co.terrell.tx.us/",
    "link_text":"Terrell County Commissioners Court Proposed Rules of Decorum 7.18.2024.pdf",
    "pages":5,
@@ -5971,7 +6333,7 @@
     "Wharton"
    ],
    "document_url":"https://www.texanagcd.org/files/fc68826f4/TGCD+-+Rule+Comparison+2024+Adopted+to+2026+GM+Proposed+Rev+20260827.pdf",
-   "download":"8,957,089 bytes",
+   "download":"already on disk",
    "found_on":"https://www.texanagcd.org/2026-rule-revisions-proposed-and-recommended",
    "link_text":"Comparison of 2024 Adopted Rules to 2026 Proposed Rules - Management Recommended Revisions - Version 20260827",
    "pages":119,
@@ -6018,6 +6380,40 @@
       "page":23,
       "passage":"S OF EVIDENCE means the civil procedure and evidence rules as amended and in effect at the time of the action or proceeding. TRANSFER OF GROUNDWATER means the transporting of groundwater out of the district. TRANSFER PERMIT means an authorization issued by the district allowing the transfer of groundwater produced un",
       "rule_number_above":"1.2"
+     }
+    ],
+    "per_acre_quantity":[
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"0.5 acre-feet) per year per contiguous acre",
+      "page":51,
+      "passage":"pt-use well, excluding production permit for deep-saline non-historic use, to an amount that does not exceed one-half acre-footfeet (1/2 acre-footfeet or 0.5 acre-feet) per year per contiguous acre owned or controlled by the owners of groundwater resources of the subject tracts of contiguous ownership of gr",
+      "rule_number_above":"2"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"0.5 acre-feet) per year per contiguous acre",
+      "page":52,
+      "passage":"well field, excluding production permit for deep-saline non-historic use, to an amount that does not exceed one-half acre-footfeet (1/2 acre-footfeet or 0.5 acre-feet) per year per contiguous acre owned or controlled by the owners of groundwater resources of the subject tracts of contiguous ownership of gr",
+      "rule_number_above":"2"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"0.5 acre-feet) per year per contiguous acre",
+      "page":53,
+      "passage":"f a production permit for non-historic use of a non-exempt-use well system to an amount that does not exceed one-half acre-footfeet (1/2 acre-footfeet or 0.5 acre-feet) per year per contiguous acre owned or controlled by the owners of groundwater resources of the subject tracts of contiguous ownership of gr",
+      "rule_number_above":"2"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"4 acre-feet) per year per acre",
+      "page":70,
+      "passage":"storic use completed in the slightly saline groundwater zone to a volume of groundwater of a low transmissivity zone that does not exceed four acre-feet (4 acre-feet) per year per acre of the subject tracts of contiguous ownership of groundwater resources associated with the production permit for deep- sali",
+      "rule_number_above":"2"
      }
     ],
     "production_limit":[
@@ -6101,7 +6497,7 @@
     "Medina"
    ],
    "document_url":"https://www.trinityglenrose.com/_files/ugd/4383d6_84840c2a64c046e2854005e3182fbc14.pdf",
-   "download":"639,021 bytes",
+   "download":"already on disk",
    "found_on":"https://www.trinityglenrose.com/rulesandforms",
    "link_text":"District Rules (adopted October 16, 2025)",
    "pages":70,
@@ -6192,6 +6588,16 @@
       "rule_number_above":"17"
      }
     ],
+    "per_acre_quantity":[
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"1.0 acre-feet/acre",
+      "page":35,
+      "passage":"xempt well is submitted to the District after December 14, 2023, the maximum groundwater production limit from the Trinity Aquifer shall not exceed 1.0 acre-feet/acre/year for contiguous groundwater rights owned or controlled. (1) The authorized withdrawal amount of groundwater is stated i",
+      "rule_number_above":"6.5"
+     }
+    ],
     "production_limit":[
      {
       "in_contents":false,
@@ -6275,7 +6681,7 @@
     "Victoria"
    ],
    "document_url":"https://www.vcgcd.org/files/c38d6a99b/VCGCD+-+Rule+Comparison+2024+Adopted+to+2026+Proposed.pdf",
-   "download":"10,571,702 bytes",
+   "download":"already on disk",
    "found_on":"https://www.vcgcd.org/2026-rule-revisions-proposed-and-recommended",
    "link_text":"Comparison of 2024 Adopted Rules to 2026 Proposed Rules",
    "pages":120,
@@ -6322,6 +6728,40 @@
       "page":23,
       "passage":"S OF EVIDENCE means the civil procedure and evidence rules as amended and in effect at the time of the action or proceeding. TRANSFER OF GROUNDWATER means the transporting of groundwater out of the district. TRANSFER PERMIT means an authorization issued by the district allowing the transfer of groundwater produced un",
       "rule_number_above":"1.2"
+     }
+    ],
+    "per_acre_quantity":[
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"0.5 acre-feet) per year per contiguous acre",
+      "page":51,
+      "passage":"pt-use well, excluding production permit for deep-saline non-historic use, to an amount that does not exceed one-half acre-footfeet (1/2 acre-footfeet or 0.5 acre-feet) per year per contiguous acre owned or controlled by the owners of groundwater resources of the subject tracts of contiguous ownership of gr",
+      "rule_number_above":"2"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"0.5 acre-feet) per year per contiguous acre",
+      "page":52,
+      "passage":"well field, excluding production permit for deep-saline non-historic use, to an amount that does not exceed one-half acre-footfeet (1/2 acre-footfeet or 0.5 acre-feet) per year per contiguous acre owned or controlled by the owners of groundwater resources of the subject tracts of contiguous ownership of gr",
+      "rule_number_above":"2"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"0.5 acre-feet) per year per contiguous acre",
+      "page":53,
+      "passage":"f a production permit for non-historic use of a non-exempt-use well system to an amount that does not exceed one-half acre-footfeet (1/2 acre-footfeet or 0.5 acre-feet) per year per contiguous acre owned or controlled by the owners of groundwater resources of the subject tracts of contiguous ownership of gr",
+      "rule_number_above":"2"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"6 acre-feet) per year per acre",
+      "page":69,
+      "passage":"use completed in the slightly saline groundwater zone to a volume of groundwater of a moderate transmissivity zone that does not exceed six acre-feet (6 acre-feet) per year per acre of the subject tracts of contiguous ownership of groundwater resources associated with the production permit for deep-sal",
+      "rule_number_above":"2.3"
      }
     ],
     "production_limit":[
@@ -6403,7 +6843,7 @@
     "Taylor"
    ],
    "document_url":"https://westexgcd.org/wp-content/uploads/wtgcdrules3.pdf",
-   "download":"473,581 bytes",
+   "download":"already on disk",
    "found_on":"https://westexgcd.org/rules-of-the-district/",
    "link_text":"Revised Rules 2019 of the District",
    "pages":46,
@@ -6569,7 +7009,7 @@
     "Zavala"
    ],
    "document_url":"https://wgcd.net/wp-content/uploads/2026/05/Rules-5-13-2026.pdf",
-   "download":"1,144,013 bytes",
+   "download":"already on disk",
    "found_on":"https://wgcd.net/forms-documents/",
    "link_text":"View Official District Rules and Regulations",
    "pages":55,
@@ -6726,6 +7166,7 @@
   }
  },
  "meta":{
+  "a_per_acre_quantity_is_not_a_cap":"the count above is of documents that state some quantity per acre anywhere in the text. Several of those are not production caps: an application threshold, a historic-use allocation, an irrigation entitlement attached to existing rights. Which one a district's figure is has to be read.",
   "built":"2026-09-16",
   "districts":51,
   "documents_read":50,
@@ -6738,6 +7179,7 @@
   },
   "version":"district-rule-passages-1",
   "what_a_passage_is_not":"a candidate for a person to read, not a district's rule. One page can carry a definition, a superseded limit, an exception and the operative cap, and a regex cannot tell them apart. The rule number beside a passage is the nearest numbered heading above it in the extracted text \u2014 a lead, not a citation, and wrong wherever a table or a two-column page breaks the order.",
+  "with_a_per_acre_quantity":20,
   "with_a_production_passage":42
  }
 }

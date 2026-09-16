@@ -1589,6 +1589,20 @@ instead is `production_limit_afy_per_acre: null`, status `NO_CAP`, and the
 figure kept in `permit_threshold_afy_per_acre` with the district's own
 sentence quoted beside it.
 
+A per-acre quantity is the most consequential thing in these documents and
+the easiest to miss. Districts write it at least four ways — "0.7
+acre-feet/acre/year", "1 acre-foot per Contiguous Controlled Acre", "1/2
+acre-foot per surface acre", "80,000 gallons per acre per year" — and the
+first detector here, which wanted the figure touching the word "acre",
+reported 6 documents with one where 20 have one. A fraction, a spelled-out
+number, or an adjective between "per" and "acre" each defeated it. The
+`per_acre_quantity` topic now matches all four shapes, and the count is in
+the store. It is a count of documents that state some quantity per acre, not
+of production caps: several of those figures are an application threshold, a
+historic-use allocation or an irrigation entitlement attached to existing
+rights, and which one a district's figure is has to be read. 15 of the 20
+are not yet encoded.
+
 Five authorities were encoded from this batch: Headwaters GCD (Rule 7.A.3,
 80,000 gallons per acre per year outside the East Kerr Management Zone —
 0.245 af/ac; 65,000 gal/ac inside it for wells and tracts dated after

@@ -10844,6 +10844,20 @@ if os.path.exists(_pasp):
           "the passage store says no value reaches the rules file automatically")
     check("lead, not a citation" in _pas["meta"]["what_a_passage_is_not"],
           "and that the rule number beside a passage is a lead, not a citation")
+    # The per-acre detector, and the four shapes that defeated the first one.
+    # It found 6 documents where 20 state a quantity per acre, because a
+    # fraction, a spelled-out number, or an adjective between "per" and "acre"
+    # all slipped past a pattern that wanted the figure touching the word.
+    for _t in ("0.7 acre-feet/acre/year", "1 acre-foot per Contiguous Controlled Acre",
+               "1/2 acre-foot per surface acre", "80,000 gallons per acre per year",
+               "two acre-feet of water per contiguous acre"):
+        check(bool(_fdr.PER_ACRE.search(_t)), f"a district writing {_t!r} is found")
+    check(not _fdr.PER_ACRE.search("a well within 100 feet of the acreage"),
+          "while ordinary prose about acreage is not a per-acre quantity")
+    check(_pas["meta"]["with_a_per_acre_quantity"] >= 20,
+          f"{_pas['meta']['with_a_per_acre_quantity']} of the read documents state a quantity per acre")
+    check("not production caps" in _pas["meta"]["a_per_acre_quantity_is_not_a_cap"],
+          "and the store says several of those figures are not caps at all")
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

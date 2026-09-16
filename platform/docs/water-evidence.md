@@ -346,6 +346,43 @@ nearest USGS gauge is the same station. A gauge without an NWS record, or
 an NWS gauge that is not a USGS station, adds nothing; nothing is inferred
 from a different gauge nearby. Stages are gauge datum feet, not elevations.
 
+
+### What a normal and a dry year look like there
+
+**Source.** The USGS statistics service
+(`https://waterservices.usgs.gov/nwis/stat/`, `statReportType=daily`,
+parameter 00060) publishes, for each site and each day of the year, the
+percentiles of daily mean discharge over the site's whole period of
+record, plus the record minimum and maximum with their years and how
+many years went into that day. `build_flow_stats.py` pulls them ten
+sites at a time (the service's own cap), for every gauge carrying a flow
+record and every Texas spring site the NWIS site service lists as
+holding data, and summarises each site into `data/water/flow_stats.json`:
+the period of record, the lowest and highest day-of-year median with the
+days they fall on, the median across days of the tenth percentile, how
+many days of the year have a zero tenth percentile or a zero median, and
+the record minimum with its year.
+
+**What a parcel gets.** The gauge line gains, at the Colorado River at
+Austin gauge: "over 1898–2026, 128 years behind a typical day USGS's
+day-of-year discharge statistics for the gauge say a normal year runs
+from a median of 304 cfs around November 23 to 2,130 cfs around June 11;
+a dry year's typical day is 184 cfs (the median of the day-by-day tenth
+percentiles); no day of the year has a zero tenth percentile; the lowest
+daily flow on record is no flow (1914) — a climatology over the record,
+not a forecast, not today's flow and not water available to this
+parcel". The springs line gains the same clause for a spring site that
+has discharge statistics, which is the one thing that line could not say
+before.
+
+**What it is not.** A day-of-year percentile is a summary of what
+happened on that calendar day across the years of record, not a
+prediction for any future day and not the flow now. The record's length
+differs site to site, and the count of years behind a typical day is
+printed for that reason. A flow at a gauge is the river's, already
+appropriated to the rights TCEQ lists; it is not a yield and not water
+available to any parcel. Nothing scores it.
+
 ## Reservoirs (TWDB Water Data for Texas) — nearest monitored reservoir and its day
 
 `build_reservoirs.py` reads TWDB's recent-conditions document (every

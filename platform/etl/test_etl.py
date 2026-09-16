@@ -8613,11 +8613,17 @@ import pwsrestrict as _pwr0                                              # noqa:
 _pwr0_path = _pwr0.PATH; _pwr0.PATH = os.path.join(os.path.dirname(_pwr0_path), "no-such-restrictions.json"); _pwr0.reload()   # the fixture's system may sit on TCEQ's live list
 import waterloss as _wl0                                              # noqa: E402
 _wl0_path = _wl0.PATH; _wl0.PATH = os.path.join(os.path.dirname(_wl0_path), "no-such-audits.json"); _wl0.reload()               # and may have filed a water loss audit
+import ucmrresults as _uc0                                            # noqa: E402
+_uc0_path = _uc0.PATH; _uc0.PATH = os.path.join(os.path.dirname(_uc0_path), "no-such-ucmr.json"); _uc0.reload()                 # and may have monitored under UCMR
 _pwl1 = _slg.LINES["water_system"]({"location.lat": 30.1, "location.lon": -97.9, "parcel.water_ccn": "10001"})
-_pwr0.PATH = _pwr0_path; _pwr0.reload(); _wl0.PATH = _wl0_path; _wl0.reload()
+_pwr0.PATH = _pwr0_path; _pwr0.reload(); _wl0.PATH = _wl0_path; _wl0.reload(); _uc0.PATH = _uc0_path; _uc0.reload()
 check(_pwl1.startswith("water system: the centroid lies inside the mapped service area of TX0220001 CITY OF ALPINE, boundary updated 2025-08-18 — SDWIS: community system, groundwater, 6,035 served, 2,911 connections (TWDB water service boundaries, provisional, read 2026-09-16; SDWIS read 2026-09-16) — where the utility reports serving")
       and "not a will-serve commitment, not an available-capacity figure and not a tap" in _pwl1 and "water CCN (10001) is the right to serve" in _pwl1 and "owner" not in _pwl1.lower(),
       f"the line names the system, its inventory, the dates and what the map is not: {_pwl1}")
+_pwl1u = _slg.LINES["water_system"]({"location.lat": 30.1, "location.lon": -97.9, "parcel.water_ccn": "10001"})
+if _uc0.system("TX0220001"):
+    check("under UCMR" in _pwl1u and "sampled at the system's own points, never at this parcel" in _pwl1u,
+          "with the real store in place the system's UCMR monitoring reaches the same line")
 _pwl2 = _slg.LINES["water_system"]({"location.lat": 31.0, "location.lon": -97.5})
 check(_pwl2.startswith("water system: the centroid lies outside every mapped public water system service area TWDB holds (1 provisional boundary, read 2026-09-16)") and "not evidence that none could" in _pwl2
       and "whether any water CCN covers the centroid" in _pwl2 and _slg.LINES["water_system"]({}) is None, f"outside every area is said as outside, never as unserved: {_pwl2}")
@@ -10165,6 +10171,97 @@ if os.path.exists(_sdr.PATH) and os.path.isdir(_sdr.SHARDS):
     check(_sdm["counts"]["lithology"] > 4_000_000 and _sdm["counts"]["casing"] > 1_000_000,
           f"the committed store carries the bulk tables, not a sample "
           f"({_sdm['counts']['lithology']:,} lithology, {_sdm['counts']['casing']:,} casing)")
+
+# ---------------------------------------------------------------- UCMR: a non-detect is not a zero, and an untested system is not a clean one
+print("build_ucmr / ucmrresults: detections and non-detections counted apart, cycles kept apart, absence kept honest")
+import build_ucmr as _buc                                            # noqa: E402
+import ucmrresults as _ucm                                           # noqa: E402
+
+check(_buc._date("2/21/2024") == "2024-02-21" and _buc._date("2024-02-21") == "2024-02-21"
+      and _buc._date("not a date") is None and _buc._date("") is None,
+      "the archive's M/D/YYYY dates are read, and an unreadable one is left out rather than guessed")
+check(_buc._f("0.0221") == 0.0221 and _buc._f("") is None and _buc._f("nd") is None,
+      "a result value parses or is left out")
+check(_buc.DETECT == "=" and _buc.NON_DETECT == "<",
+      "the sign column's two meanings are named, not inferred from the value")
+
+_UCM_FIX = {
+    "meta": {"built": "2026-09-16", "state": "TX"},
+    "cycles": {
+        "UCMR5": {
+            "TX0000001": {
+                "lithium": {"n": 6, "detects": 3, "non_detects": 3, "max": 11.0, "median_detected": 10.0,
+                            "mrl_min": 9.0, "mrl_max": 9.0, "units": ["\u00b5g/L"], "last": "2025-10-06"},
+                "PFOA": {"n": 6, "detects": 0, "non_detects": 6, "mrl_min": 0.004, "mrl_max": 0.004,
+                         "units": ["\u00b5g/L"], "last": "2025-10-06"},
+            },
+            "TX0000002": {
+                "PFOS": {"n": 4, "detects": 0, "non_detects": 4, "mrl_min": 0.004, "mrl_max": 0.004,
+                         "units": ["\u00b5g/L"], "last": "2024-05-01"},
+            },
+        },
+        "UCMR3": {
+            "TX0000003": {"chromium-6": {"n": 8, "detects": 8, "non_detects": 0, "max": 0.9,
+                                         "median_detected": 0.5, "units": ["\u00b5g/L"], "last": "2014-08-01"}},
+        },
+    },
+}
+_UCMTMP = tempfile.mkdtemp()
+_ucm_path0 = _ucm.PATH
+_ucm.PATH = os.path.join(_UCMTMP, "ucmr.json")
+with open(_ucm.PATH, "w", encoding="utf-8") as fh:
+    _jw.dump(_UCM_FIX, fh)
+_ucm.reload()
+
+check(_ucm.system("TX0000001")[0] == "UCMR5" and _ucm.system("TX0000003")[0] == "UCMR3"
+      and _ucm.system("TX9999999") is None and _ucm.system(None) is None,
+      "a system resolves to its newest cycle, and one in no cycle resolves to nothing at all")
+check(_ucm.system("TX0000001", "UCMR3") is None,
+      "asking for a cycle the system is not in returns nothing rather than falling back to another cycle")
+
+_uc1 = _ucm.clause("TX0000001")
+check("12 results across 2 unregulated analytes" in _uc1 and "through 2025-10-06" in _uc1,
+      f"the clause counts the cycle's own results and analytes: {_uc1[:130]}")
+check("1 analyte was detected: lithium in 3 of 6, highest 11 µg/L" in _uc1,
+      f"a detection names the analyte, how often, and the highest measured value with its unit: {_uc1[:230]}")
+check("a detection is not a violation and usually has no standard to compare with" in _uc1
+      and "sampled at the system's own points, never at this parcel" in _uc1,
+      "and refuses to be read as a violation or as this parcel's water")
+check("0" not in _uc1.split("detected:")[1].split("highest")[0],
+      "the six non-detects for the other analyte are not averaged into the detected figure")
+
+_uc2 = _ucm.clause("TX0000002")
+check("every one below the laboratory's minimum reporting level" in _uc2
+      and "not the same as the water being free of them" in _uc2 and "detected" not in _uc2,
+      f"an all-non-detect system says what a non-detect means and never reports a zero: {_uc2}")
+check(_ucm.clause("TX9999999") == "" and _ucm.clause(None) == "",
+      "a system in no cycle gets no clause — silence, not a clean bill of health")
+check("UCMR 3" in _ucm.clause("TX0000003"),
+      "an older cycle is labelled as that cycle, so counts are never read across cycles")
+
+_ucm.PATH = _ucm_path0
+_ucm.reload()
+
+if os.path.exists(_ucm.PATH):
+    _ucmm = _ucm.meta()
+    _ucmc = _ucmm["cycles"]
+    check(set(_ucmc) >= {"UCMR5", "UCMR4", "UCMR3"} and all(v.get("status") == "read" for v in _ucmc.values()),
+          f"the committed store carries all three downloaded cycles: { {k: v.get('status') for k, v in _ucmc.items()} }")
+    check(_ucmc["UCMR5"]["signs"].get("<", 0) > _ucmc["UCMR5"]["signs"].get("=", 0) * 10,
+          f"UCMR 5 is overwhelmingly non-detect, which is why they are counted apart: {_ucmc['UCMR5']['signs']}")
+    _, _ucmcy = _ucm._load()
+    for name, rows in _ucmcy.items():
+        _bad = [(p, a) for p, v in list(rows.items())[:400] for a, r in v.items()
+                if r["n"] != r["detects"] + r["non_detects"]]
+        check(not _bad, f"{name}: every sample is either a detection or a non-detection, none lost ({_bad[:2]})")
+        _neg = [(p, a) for p, v in list(rows.items())[:400] for a, r in v.items()
+                if r.get("max") is not None and r["max"] < 0]
+        check(not _neg, f"{name}: no detected value is negative")
+        _nod = [(p, a) for p, v in list(rows.items())[:400] for a, r in v.items()
+                if r["detects"] == 0 and r.get("max") is not None]
+        check(not _nod, f"{name}: an analyte with no detection carries no maximum ({_nod[:2]})")
+    check(all(p.upper().startswith("TX") for p in list(_ucmcy["UCMR5"])[:200]),
+          "and every system in the store is a Texas PWSID")
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

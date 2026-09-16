@@ -8444,6 +8444,101 @@ if os.path.exists(_ds_path) and os.path.exists(_ds_meta):
     check(sorted(_ds.meta().get("return_periods_years") or []) == [2, 10, 25, 100, 500] and "partial duration" in _ds.meta().get("series", ""),
           "the committed meta names the five return periods and the series NOAA gridded")
 
+# ---------------------------------------------------------------- flood stages: the same gauge's NWS categories, said beside its flow
+print("floodstages.for_usgs / the gauge line's NWS clause")
+import tempfile as _tffs, json as _jfs                                  # noqa: E402
+import build_floodstages as _bfs                                        # noqa: E402
+import floodstages as _fs                                               # noqa: E402
+_frec = _bfs.normalize({"lid": "AAIT2", "usgsId": "08114000", "name": "Williamson Creek at Manchaca Road at Austin", "county": "Travis", "latitude": 30.2211, "longitude": -97.7933,
+                        "inService": {"enabled": True, "message": ""}, "inundation": {"enabled": False},
+                        "flood": {"stageUnits": "ft", "categories": {"major": {"stage": 18, "flow": -9999}, "moderate": {"stage": 14, "flow": -9999}, "minor": {"stage": 13, "flow": -9999}, "action": {"stage": -9999, "flow": -9999}},
+                                  "crests": {"historic": [{"occurredTime": "2015-10-30T16:12:00Z", "stage": 16.1, "flow": 11293, "preliminary": "O"},
+                                                          {"occurredTime": "2019-05-04T03:10:00Z", "stage": 14.94, "flow": 8402, "preliminary": "O"},
+                                                          {"occurredTime": "0001-01-01T00:00:00Z", "stage": 99}]}}})
+check(_frec["usgs"] == "08114000" and _frec["categories"] == {"minor": {"stage_ft": 13.0}, "moderate": {"stage_ft": 14.0}, "major": {"stage_ft": 18.0}}
+      and _frec["crests"][0] == {"stage_ft": 16.1, "date": "2015-10-30", "flow_cfs": 11293.0} and len(_frec["crests"]) == 2 and _frec["in_service"] is True and "fim" not in _frec,
+      f"the API record normalizes: -9999 dropped, the undated crest dropped, crests by stage, the service flag read from its object: {_frec}")
+check(_bfs.normalize({"lid": "X", "latitude": None, "longitude": -97.0}) is None, "a record without a location is dropped")
+_fstmp = _tffs.mkdtemp()
+with open(os.path.join(_fstmp, "flood_stages.json"), "w", encoding="utf-8") as fh:
+    _jfs.dump({"meta": {"retrieved": "2026-09-16", "read": 1}, "gauges": [_frec, {"lid": "NOUSGS", "name": "x", "lat": 1.0, "lon": 1.0, "in_service": False, "stage_unit": "ft", "categories": {"minor": {"stage_ft": 5.0}}}]}, fh)
+_fs_path = _fs.PATH; _fs.PATH = os.path.join(_fstmp, "flood_stages.json"); _fs.reload()
+check(_fs.describe(_fs.for_usgs("08114000")) == "NWS flood stages minor 13, moderate 14, major 18 ft; record crest 16.1 ft on 2015-10-30"
+      and _fs.for_usgs("00000000") is None and _fs.for_usgs(None) is None and _fs.describe(None) is None
+      and _fs.describe(_fs._load()["by_lid"]["NOUSGS"]) == "NWS flood stages minor 5 ft; gauge listed out of service",
+      "the record is found by USGS site number and described in order; out of service is said; no record is None")
+if os.path.exists(_gpath):
+    _gg.PATH = _gpath; _gg.reload()
+    _gf1 = _slg.LINES["gauge"]({"location.lat": 29.59, "location.lon": -95.75})
+    check("; NWS flood stages minor 13, moderate 14, major 18 ft; record crest 16.1 ft on 2015-10-30 (NWS National Water Prediction Service, read 2026-09-16) — impact stages the forecast office set for that gauge, in gauge-datum feet, not a finding about this parcel" in _gf1
+          and _gf1.startswith("nearest USGS stream gauge 08114000 Brazos Rv at Richmond, TX"), f"the gauge line appends the same station's NWS categories after its own record: {_gf1}")
+    _gf2 = _slg.LINES["gauge"]({"location.lat": 29.601, "location.lon": -95.70})
+    check("NWS flood stages" not in _gf2 and "08999999" in _gf2, "a gauge with no NWS record gets no clause, and no other gauge's is borrowed")
+    _gg.PATH = _gg_path; _gg.reload()
+_fs.PATH = _fs_path; _fs.reload()
+if os.path.exists(_fs_path):
+    _fsm = _fs.meta()
+    check(_fsm.get("read", 0) >= 600 and _fsm.get("with_categories", 0) >= 300 and (_fs.for_usgs("08158930") or {}).get("lid") == "AAIT2",
+          f"the committed store carries the Texas gauges and finds Williamson Creek at Manchaca Road by its USGS number: {_fsm}")
+
+# ---------------------------------------------------------------- disposal wells: RRC's mapped points, said by API number and distance
+print("disposal.nearby / disposal-wells line")
+import tempfile as _tfdp, json as _jdp                                  # noqa: E402
+import build_disposal as _bd                                            # noqa: E402
+import disposal as _dp                                                  # noqa: E402
+_drecs = _bd.normalize([{"attributes": {"OBJECTID": 1, "API": "35720148"}, "geometry": {"x": -100.75249, "y": 36.42253}},
+                        {"attributes": {"OBJECTID": 2, "API": "35720148"}, "geometry": {"x": -100.75249, "y": 36.42253}},
+                        {"attributes": {"OBJECTID": 3, "API": "12345678"}, "geometry": {"x": -80.0, "y": 36.0}},
+                        {"attributes": {"OBJECTID": 4, "API": ""}, "geometry": {"x": -100.0, "y": 36.0}}], "injection")
+check(_drecs == [{"api": "35720148", "kind": "injection", "lat": 36.42253, "lon": -100.75249}], f"duplicates, out-of-state points and blank API numbers are dropped: {_drecs}")
+_dptmp = _tfdp.mkdtemp()
+with open(os.path.join(_dptmp, "disposal_wells.json"), "w", encoding="utf-8") as fh:
+    _jdp.dump({"meta": {"retrieved": "2026-09-16"}, "wells": [{"api": "35720148", "kind": "injection", "lat": 36.4225, "lon": -100.7525},
+                                                             {"api": "35720149", "kind": "injection", "lat": 36.43, "lon": -100.7525},
+                                                             {"api": "29500029", "kind": "commercial", "lat": 36.46, "lon": -100.7525}]}, fh)
+_dp_path = _dp.PATH; _dp.PATH = os.path.join(_dptmp, "disposal_wells.json"); _dp.reload()
+_dh = _dp.nearby(36.42, -100.7525)
+check(_dh["nearest"]["well"]["api"] == "35720148" and 250 < _dh["nearest"]["m"] < 310 and _dh["within_1mi"] == 2 and _dh["within_2mi"] == 2
+      and _dh["commercial"]["well"]["api"] == "29500029" and 4300 < _dh["commercial"]["m"] < 4600, f"the nearest point, the counts within a mile and two, and the nearest commercial point: {_dh}")
+check(_dp.nearby(31.0, -100.0)["nearest"] is None and _dp.nearby(31.0, -100.0)["within_2mi"] == 0 and _dp.nearby(None, 1) is None and _dp.nearby("x", "y") is None,
+      "nothing within the radius is counts at zero; no coordinates is None")
+check(_dp.api_text("35720148") == "42-357-20148" and _dp.api_text("x") == "x" and _dp.api_text(None) == "", "the API number reads as state-county-unique")
+_dl1 = _slg.LINES["disposal_wells"]({"location.lat": 36.42, "location.lon": -100.7525, "parcel.county": "Ochiltree"})
+check(_dl1.startswith("disposal wells: nearest RRC-mapped injection/disposal well point ") and "of the centroid in Ochiltree County (API 42-357-20148; 2 within 1 mi, 2 within 2 mi); nearest commercial disposal facility point " in _dl1
+      and "not status, interval or volumes" in _dl1 and "not a finding about the parcel's groundwater" in _dl1 and "owner" not in _dl1.lower(), f"the line names the point by API number, the counts, the commercial point and what the map is not: {_dl1}")
+_dl2 = _slg.LINES["disposal_wells"]({"location.lat": 31.0, "location.lon": -100.0})
+check(_dl2.startswith("disposal wells: no RRC-mapped injection or disposal well point within 5 mi of the centroid (RRC public viewer, read 2026-09-16)") and _slg.LINES["disposal_wells"]({}) is None,
+      f"none within the radius is said as none within it; no coordinates is no line: {_dl2}")
+_dp.PATH = _dp_path; _dp.reload()
+if os.path.exists(_dp_path):
+    check(_dp.meta().get("wells", 0) >= 40000 and (_dp.nearby(31.42, -103.49) or {}).get("nearest") and _dp.nearby(31.42, -103.49)["within_2mi"] >= 1,
+          "the committed store carries the mapped points and finds them near Pecos")
+
+# ---------------------------------------------------------------- lake evaporation: the quad's balance, said as a quad average
+print("evaporation.quad_at / evaporation line")
+import tempfile as _tfev, json as _jev                                  # noqa: E402
+import build_evaporation as _be                                         # noqa: E402
+import evaporation as _ev                                               # noqa: E402
+_es = _be.summarize([{"period": "1954-01-01T06:00:00.000", "gross_evaporation": 60.0, "precipitation": 20.0, "net_evaporation": 40.0},
+                     {"period": "1955-01-01T06:00:00.000", "gross_evaporation": 70.0, "precipitation": 10.0, "net_evaporation": 60.0},
+                     {"period": "1940-01-01T06:00:00.000", "gross_evaporation": None, "precipitation": 13.65, "net_evaporation": None}])
+check(_es == {"years": 2, "from": 1954, "to": 1955, "mean": {"gross_evaporation": 65.0, "precipitation": 15.0, "net_evaporation": 50.0},
+              "latest": {"year": 1955, "gross_evaporation": 70.0, "precipitation": 10.0, "net_evaporation": 60.0}} and _be.summarize([]) == {},
+      f"yearly rows summarize over the complete years the three series share: {_es}")
+_evtmp = _tfev.mkdtemp()
+with open(os.path.join(_evtmp, "evaporation.json"), "w", encoding="utf-8") as fh:
+    _jev.dump({"meta": {"data_through": "December 2025"}, "quads": [{"quad": "104", "geometry": {"type": "Polygon", "coordinates": [[[-104, 36], [-103, 36], [-103, 37], [-104, 37], [-104, 36]]]}, **_es}]}, fh)
+_ev_path = _ev.PATH; _ev.PATH = os.path.join(_evtmp, "evaporation.json"); _ev.reload()
+check((_ev.quad_at(36.5, -103.5) or {}).get("quad") == "104" and "geometry" not in (_ev.quad_at(36.5, -103.5) or {}) and _ev.quad_at(30.0, -97.0) is None and _ev.quad_at(None, 1) is None,
+      "the quad comes from the point; outside every quad or without coordinates is None")
+_el = _slg.LINES["evaporation"]({"location.lat": 36.5, "location.lon": -103.5, "parcel.county": "Dallam"})
+check(_el.startswith("lake evaporation: TWDB quad 104 (Dallam County) averages 65 in/yr gross lake-surface evaporation against 15 in/yr precipitation, net 50 in/yr (1954–1955, 2 complete years; 1955: gross 70, precipitation 10, net 60; TWDB Water Data for Texas, data through December 2025)")
+      and "not a measurement at this parcel or of any pond on it" in _el and "owner" not in _el.lower()
+      and _slg.LINES["evaporation"]({"location.lat": 30.0, "location.lon": -97.0}) is None and _slg.LINES["evaporation"]({}) is None, f"the line says the quad's balance and what it is not: {_el}")
+_ev.PATH = _ev_path; _ev.reload()
+if os.path.exists(_ev_path):
+    check(_ev.meta().get("quads_written") == 91 and (_ev.quad_at(30.27, -97.74) or {}).get("quad") == "710", "the committed store carries 91 quads and puts downtown Austin in quad 710")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

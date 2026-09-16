@@ -29,6 +29,9 @@ import impaired                                                            # noq
 import rainfall                                                            # noqa: E402
 import springs                                                             # noqa: E402
 import designstorm                                                          # noqa: E402
+import floodstages                                                          # noqa: E402
+import disposal                                                             # noqa: E402
+import evaporation                                                          # noqa: E402
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "bulk"))
 try:
     from roads_bulk import ROAD_SYS                                        # noqa: E402
@@ -1630,8 +1633,14 @@ def gauge_line(r: dict) -> str | None:
         body = ": active, but no complete water year of daily flow in its record, so no flow figure"
     near = r.get("parcel.stream_name")                      # the streams line's reach, so the reader can see whether the gauge sits on it
     whose = f"which may not be the parcel's stream ({near} is the nearest mapped reach)" if _named(near) else "which may not be the parcel's stream (the streams line names that)"
-    return (head + body + f" (USGS NWIS, read {vint}) — the river's measured flow at the gauge, {whose} "
-            "and is already appropriated to the rights TCEQ lists; not water available to this parcel, and not a right to divert")
+    out = (head + body + f" (USGS NWIS, read {vint}) — the river's measured flow at the gauge, {whose} "
+           "and is already appropriated to the rights TCEQ lists; not water available to this parcel, and not a right to divert")
+    nws = floodstages.describe(floodstages.for_usgs(g.get("no")))
+    if nws:
+        fv = floodstages.meta().get("retrieved") or "undated"
+        out += (f"; {nws} (NWS National Water Prediction Service, read {fv}) — impact stages the forecast office set for that gauge, "
+                "in gauge-datum feet, not a finding about this parcel")
+    return out
 
 
 def reservoir_line(r: dict) -> str | None:
@@ -1810,6 +1819,63 @@ def design_storm_line(r: dict) -> str | None:
             "not a drainage design and not a flood finding: the county's or city's drainage criteria name the storm a plan must carry")
 
 
+def disposal_wells_line(r: dict) -> str | None:
+    """RRC-mapped injection and disposal well points near the centroid
+    (disposal.py, read at render time from location.lat, location.lon; the
+    county named from parcel.county): the nearest point and its API number,
+    how many lie within a mile and two, and the nearest commercial disposal
+    point. The Commission's map carries the API number and location only;
+    nearness is never a finding about the parcel's groundwater."""
+    lat, lon = r.get("location.lat"), r.get("location.lon")
+    if lat is None or lon is None:
+        return None
+    hit = disposal.nearby(lat, lon)
+    if hit is None:
+        return None
+    vint = disposal.meta().get("retrieved") or "undated"
+    cty = r.get("parcel.county")
+    where = f" of the centroid{' in ' + str(cty) + ' County' if _named(cty) else ''}"
+    if not hit["nearest"]:
+        return (f"disposal wells: no RRC-mapped injection or disposal well point within {hit['searched_m'] / 1609.344:,.0f} mi{where} "
+                f"(RRC public viewer, read {vint}) — the Commission's map of permitted injection and disposal wells, by API number and location only")
+    w, m = hit["nearest"]["well"], hit["nearest"]["m"]
+    kind = "commercial disposal facility" if w.get("kind") == "commercial" else "injection/disposal well"
+    n1, n2 = hit["within_1mi"], hit["within_2mi"]
+    counts = f"{n1} within 1 mi, {n2} within 2 mi" if n1 else (f"{n2} within 2 mi, none within 1 mi" if n2 else "none within 2 mi")
+    com = hit.get("commercial")
+    extra = ""
+    if com and com["well"] is not w:
+        extra = f"; nearest commercial disposal facility point {_dist(com['m'])}"
+    return (f"disposal wells: nearest RRC-mapped {kind} point {_dist(m)}{where} (API {disposal.api_text(w.get('api'))}; {counts}){extra} "
+            f"(RRC public viewer, read {vint}) — the Commission's map carries the API number and location only, not status, interval or volumes; "
+            "the UIC permit record says those, and nearness is not a finding about the parcel's groundwater")
+
+
+def evaporation_line(r: dict) -> str | None:
+    """TWDB's one-degree evaporation quadrangle containing the centroid
+    (evaporation.py, read at render time from location.lat, location.lon;
+    named beside parcel.county): the quad's mean annual gross lake-surface
+    evaporation, precipitation and net evaporation, and the latest complete
+    year. A quad average for open water, never a measurement at this parcel
+    or of a pond on it."""
+    lat, lon = r.get("location.lat"), r.get("location.lon")
+    if lat is None or lon is None:
+        return None
+    q = evaporation.quad_at(lat, lon)
+    if not q:
+        return None
+    mean, latest = q.get("mean") or {}, q.get("latest") or {}
+    cty = r.get("parcel.county")
+    where = f"{' (' + str(cty) + ' County)' if _named(cty) else ''}"
+    through = evaporation.meta().get("data_through") or f"{q.get('to')}"
+    return (f"lake evaporation: TWDB quad {q['quad']}{where} averages {mean.get('gross_evaporation', 0):.0f} in/yr gross lake-surface evaporation "
+            f"against {mean.get('precipitation', 0):.0f} in/yr precipitation, net {mean.get('net_evaporation', 0):.0f} in/yr "
+            f"({q.get('from')}–{q.get('to')}, {q.get('years')} complete years; {latest.get('year')}: gross {latest.get('gross_evaporation', 0):.0f}, "
+            f"precipitation {latest.get('precipitation', 0):.0f}, net {latest.get('net_evaporation', 0):.0f}; TWDB Water Data for Texas, data through {through}) — "
+            "a one-degree quad average for open water surfaces: what a lake there tends to lose to the air beyond what rain returns, "
+            "not a measurement at this parcel or of any pond on it")
+
+
 def watershed_line(r: dict) -> str | None:
     """The 8-digit hydrologic unit (USGS Watershed Boundary Dataset as TWDB
     serves it; rainfall.py, read at render time from location.lat,
@@ -1864,6 +1930,8 @@ LINES = {
     "springs": springs_line,
     "watershed": watershed_line,
     "design_storm": design_storm_line,
+    "evaporation": evaporation_line,
+    "disposal_wells": disposal_wells_line,
     "streams": streams_line,
     "habitat": habitat_line,
     "power": power_line,

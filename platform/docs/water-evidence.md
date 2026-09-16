@@ -251,6 +251,22 @@ streams line names that) and is already appropriated to the rights TCEQ
 lists; not water available to this parcel, and not a right to divert".
 No score reads it.
 
+### NWS flood categories and crests on the gauge line
+
+`build_floodstages.py` reads the National Water Prediction Service's gauge
+list, keeps the Texas gauges (722 on 2026-09-15) and reads each gauge's
+record: the USGS site number where the gauge is a USGS station, the
+forecast office's flood categories (action, minor, moderate and major
+stages in feet; about 455 gauges carry them), the historic crests on
+record and the service status, into `data/water/flood_stages.json`.
+`floodstages.py` joins them by USGS site number at render time, and the
+gauge line appends "NWS flood stages minor 13, moderate 14, major 18 ft;
+record crest 16.1 ft on 2015-10-30 (NWPS) — impact stages the forecast
+office set for that gauge, not a finding about this parcel" only when the
+nearest USGS gauge is the same station. A gauge without an NWS record, or
+an NWS gauge that is not a USGS station, adds nothing; nothing is inferred
+from a different gauge nearby. Stages are gauge datum feet, not elevations.
+
 ## Reservoirs (TWDB Water Data for Texas) — nearest monitored reservoir and its day
 
 `build_reservoirs.py` reads TWDB's recent-conditions document (every
@@ -360,6 +376,38 @@ minutes to 60 days) and the annual-maximum series are not carried. Cells
 NOAA left missing (the Gulf and beyond the state's buffer) give no line.
 No score reads it.
 
+## Disposal wells (RRC public viewer) — nearest mapped permitted point
+
+`build_disposal.py` pages the Railroad Commission's "Injection/Disposal"
+(47,075 points) and "Commercial Disposal" (1,920) layers into
+`data/water/disposal_wells.json`; each point carries the API number and
+mapped location only. `disposal.py` finds the nearest point within 5 mi
+at render time, with counts within 1 and 2 mi and the nearest commercial
+disposal point, and the `disposal_wells` site line reads "disposal wells:
+nearest RRC-mapped injection/disposal well point 1.2 mi of the centroid in
+Reeves County (API 42-389-33012; 3 within 1 mi, 11 within 2 mi); nearest
+commercial disposal facility point 4.0 mi (RRC public viewer, read
+2026-09-16) — the Commission's map carries the API number and location
+only, not status, interval or volumes; the UIC permit record says those,
+and nearness is not a finding about the parcel's groundwater". No point
+within 5 mi is said as none within the searched radius. No score reads it.
+
+## Lake evaporation (TWDB) — the quad's balance for open water
+
+`build_evaporation.py` reads TWDB's Water Data for Texas routes for the
+91 one-degree quadrangles: the quad polygons and each quad's yearly
+gross lake-surface evaporation, precipitation and net evaporation (1954
+to the latest complete year; data through December 2025 on the
+2026-04-23 update), into `data/water/evaporation.json` (33 KB).
+`evaporation.py` finds the centroid's quad at render time, and the
+`evaporation` site line reads "lake evaporation: TWDB quad 811 (Travis
+County) averages 50 in/yr gross lake-surface evaporation against 42 in/yr
+precipitation, net 8 in/yr (1954–2025, 72 complete years; 2025: gross 52,
+precipitation 33, net 19; …) — a one-degree quad average for open water
+surfaces: what a lake there tends to lose to the air beyond what rain
+returns, not a measurement at this parcel or of any pond on it". No
+score reads it.
+
 ## Not yet built (in order)
 
 1. Utility capacity and service constraints tied to CCN identifiers
@@ -378,6 +426,9 @@ No score reads it.
    wastewater utilization, SSURGO water table (the map-unit key is not
    stamped, so the water-table depth, flooding and ponding frequencies in
    NRCS's `muaggatt` table wait for a soil-pass change once the chain is
-   idle), evaporation, irrigation and county water use (TWDB's water-use
+   idle; Soil Data Access answered the tabular query on 2026-09-16:
+   13,187 Texas map units, 2,352 with an annual minimum water-table depth,
+   12,607 with a flooding-frequency class, all with a hydric share — a
+   1 MB table to join by `mukey` once the pass writes the key), irrigation and county water use (TWDB's water-use
    survey reports are a script-driven application; no bulk file found on
-   2026-09-15), disposal wells (RRC's map service resets connections).
+   2026-09-15).

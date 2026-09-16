@@ -1559,3 +1559,56 @@ score reads it.
    1 MB table to join by `mukey` once the pass writes the key), irrigation and county water use (TWDB's water-use
    survey reports are a script-driven application; no bulk file found on
    2026-09-15).
+
+## The districts' own rules: located, read, and encoded one at a time
+
+`build_district_rule_docs.py` sweeps every groundwater authority TWDB lists
+and records the document each district's own site calls its rules —
+discovery only, nothing downloaded. `fetch_district_rules.py` then reads
+those documents: one download at a time with a pause into
+`data/water/raw/district_rules/` (gitignored), `pdftotext -layout`, and a
+regex per question that returns up to four candidate passages with the page
+and the nearest numbered heading above them. Contents lines and defined
+terms rank last rather than being dropped, because a definition is
+sometimes exactly where a district states its cap — Panhandle GCD's
+per-acre limit lives in one.
+
+Encoding into `data/water/district_rules.yaml` is done by hand, a value at a
+time, because the difference between a cap and a number that merely looks
+like one is not something a pattern can see. Sterling County UWCD is the
+case that proves it. Its rules state "greater than 3 acre-feet of water per
+year per contiguous acreage owned or served will require additional
+information", and then say, in the same paragraph, that "This 3 acre-feet
+per contiguous acre owned or served metric is solely used for triggering the
+provision of additional scientific data and is not intended to be considered
+an indicator of the amount of water to be authorized or permitted. The
+District does not approve permits solely based on contiguous acreage owned
+or served." Any extractor keying on "3 acre-feet per contiguous acre" would
+have recorded a 3 af/ac production cap for the district. What is recorded
+instead is `production_limit_afy_per_acre: null`, status `NO_CAP`, and the
+figure kept in `permit_threshold_afy_per_acre` with the district's own
+sentence quoted beside it.
+
+Five authorities were encoded from this batch: Headwaters GCD (Rule 7.A.3,
+80,000 gallons per acre per year outside the East Kerr Management Zone —
+0.245 af/ac; 65,000 gal/ac inside it for wells and tracts dated after
+15 June 2022), Cow Creek GCD (Rule 10.2.C, 0.7 af/ac/yr for all aquifers
+combined, with lower per-aquifer ceilings of 0.1 to 0.7), Duval County GCD
+(Rule 11.2.C, 2 af/ac/yr), Trinity Glen Rose GCD (Rule 6.5(a), 1.0 af/ac/yr
+from the Trinity), and Sterling County UWCD as the `NO_CAP` case above. That
+takes the store from 15 authorities to 20, and the statewide backlog in
+`platform/docs/groundwater-districts.md` from 86 unresearched to 81.
+
+A per-acre ceiling is not an entitlement, and where a district says so the
+`not_an_entitlement` field carries its words: Headwaters' Rule 7.A.4,
+"Operating Permits do not automatically receive the maximum allowed by the
+Production Cap per acre per year"; Cow Creek's per-aquifer limits, each of
+which "may be less than that amount".
+
+The Edwards Aquifer Authority was read and deliberately left unencoded. Its
+rules state 1.0 and 2.0 acre-feet/acre/annum figures, but those govern how
+existing unrestricted irrigation groundwater is allocated across
+historically irrigated land inside a permit — not a per-acre quantity a new
+applicant may produce. Encoding them in the same field as a district
+production cap would put two different things under one name, so the EAA
+stays in the backlog until its permit system is read properly.

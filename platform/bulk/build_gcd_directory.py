@@ -31,6 +31,9 @@ import os
 import re
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import storeio
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 OUT = os.path.join(ROOT, "data", "water", "gcd_directory.json")
 OVERLAY = os.path.join(ROOT, "data", "overlays", "gcd.geojson")
@@ -258,8 +261,7 @@ def build(pages: dict | None = None, out_path: str = OUT) -> dict:
             "note": ("A directory, not a rules compilation. Websites, enabling acts and management plans only; no "
                      "production limit, spacing distance, permit threshold or fee is stated here. A management plan is "
                      "not a district's rules.")}
-    with open(out_path, "w", encoding="utf-8") as fh:
-        json.dump({"meta": meta, "districts": districts}, fh, indent=1, sort_keys=True)
+    storeio.write_json(out_path, {"meta": meta, "districts": districts}, indent=1, sort_keys=True)
     print(f"→ {out_path}: {meta['districts']} authorities "
           f"({meta['conservation_districts']} GCDs + {meta['other_authorities']} other), "
           f"{meta['with_website']} with a website, {meta['matched_to_overlay']}/{meta['overlay_features']} matched to the "

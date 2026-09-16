@@ -56,6 +56,7 @@ import sys
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import storeio
 import build_gw_pumpage as _pump                                    # the same report viewer
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -69,6 +70,10 @@ VERSION = "entity-pumpage-1"
 PAUSE_S = 2.0
 GAL_PER_AF = 325851.0
 NON_SURVEYED = "0000000"
+# the two reports name the same category differently; "Power" here is the county
+# report's "SteamElectricPower". Mapped for the reconciliation only — the store
+# keeps the source's own spelling.
+COUNTY_CATEGORY = {"power": "steam-electric"}
 COLS = ("ReportingYear", "Entity", "SurveyNo", "PumpingType", "Category", "IntakeType",
         "County", "SourceBasin", "AquiferName", "SellerName", "NumberOfWells", "Pumpage")
 # the dropdown also offers out-of-state and reservoir placeholders; they are not Texas counties
@@ -88,8 +93,7 @@ def _manifest() -> dict:
 
 def _save_manifest(m: dict) -> None:
     os.makedirs(RAW, exist_ok=True)
-    with open(MANIFEST, "w", encoding="utf-8") as fh:
-        json.dump(m, fh, indent=1, sort_keys=True)
+    storeio.write_json(MANIFEST, m, indent=1, sort_keys=True)
 
 
 def _county_options(text: str) -> dict[str, str]:
@@ -334,9 +338,8 @@ def build(out_path: str = OUT) -> dict:
                  "pumped, not where it was used or sold. It is not a permit, not a right, not what remains in the aquifer, "
                  "and never a parcel's entitlement."),
     }
-    with open(out_path, "w", encoding="utf-8") as fh:
-        json.dump({"meta": meta, "codes": codes.lists, "entities": entities, "counties": counties}, fh,
-                  separators=(",", ":"), sort_keys=True)
+    storeio.write_json(out_path, {"meta": meta, "codes": codes.lists, "entities": entities,
+                                  "counties": counties}, sort_keys=True)
     print(f"→ {out_path}: {len(counties)} counties, {rows_n:,} rows, {len(entities):,} surveyed entities, "
           f"{non_surveyed:,} non-surveyed-estimate rows, {min(years) if years else '-'}–{max(years) if years else '-'}")
     return meta
@@ -356,7 +359,8 @@ def check(path: str = OUT) -> int:
     f = st["meta"]["row_fields"]
     iy, ipt, ica, iaq, igal = f.index("year"), f.index("pumping_type"), f.index("category"), f.index("aquifer"), f.index("gallons")
     ptype, cat, aq = st["codes"]["pumping_type"], st["codes"]["category"], st["codes"]["aquifer"]
-    agree = differ = absent = 0
+    agree = differ = 0
+    absent: dict = {}
     worst = []
     for county, rows in st["counties"].items():
         mine: dict = {}
@@ -364,28 +368,49 @@ def check(path: str = OUT) -> int:
             if cat[r[ica]].strip().lower() != "groundwater" or r[igal] is None:
                 continue
             a = re.sub(r"\s+AQUIFER$", "", aq[r[iaq]].strip().upper())
-            k = (a, str(r[iy]), ptype[r[ipt]].strip().lower().replace("steamelectricpower", "steam-electric"))
+            k = (a, str(r[iy]), COUNTY_CATEGORY.get(ptype[r[ipt]].strip().lower(), ptype[r[ipt]].strip().lower()))
             mine[k] = mine.get(k, 0) + r[igal]
         theirs = cp["counties"].get(county) or {}
         for (a, y, pt), gal in sorted(mine.items()):
-            col = cats.get(pt if pt in cats else {"steam-electric power": "steam-electric"}.get(pt, pt))
+            col = cats.get(pt)
             cell = (theirs.get(a) or {}).get(y)
-            if col is None or cell is None:
-                absent += 1
-                continue
             af = gal / GAL_PER_AF
+            if col is None:
+                absent["the county report has no such category"] = absent.get("the county report has no such category", 0) + 1
+                continue
+            if cell is None:
+                why = ("rounds to nothing in acre-feet, and the county store drops all-zero rows"
+                       if af < 0.5 else "the county store holds no row for this county, aquifer and year")
+                absent[why] = absent.get(why, 0) + 1
+                continue
             if abs(af - cell[col]) <= max(1.0, cell[col] * 0.001):
                 agree += 1
             else:
                 differ += 1
                 worst.append((abs(af - cell[col]), county, a, y, pt, round(af, 1), cell[col]))
     worst.sort(reverse=True)
-    print(f"reconciliation against data/water/gw_pumpage.json (325,851 gal = 1 acre-foot)")
+    print("reconciliation against data/water/gw_pumpage.json (325,851 gal = 1 acre-foot)")
     print(f"  agree within 1 acre-foot or 0.1%: {agree:,}")
     print(f"  differ:                           {differ:,}")
-    print(f"  no matching county-store cell:    {absent:,}")
+    print(f"  no matching county-store cell:    {sum(absent.values()):,}")
+    for why, n in sorted(absent.items(), key=lambda kv: -kv[1]):
+        print(f"      {n:>6,}  {why}")
     for d, c, a, y, pt, af, theirs_af in worst[:8]:
         print(f"    {c} {y} {a} {pt}: entity sum {af:,.1f} AF vs county store {theirs_af:,} AF")
+    rec = {"against": "data/water/gw_pumpage.json", "gallons_per_acre_foot": GAL_PER_AF,
+           "cells_compared": agree + differ, "agree": agree, "differ": differ,
+           "tolerance": "the larger of 1 acre-foot and 0.1%",
+           "no_matching_cell": {k: v for k, v in sorted(absent.items())},
+           "differences": [{"county": c, "aquifer": a, "year": y, "category": pt,
+                            "entity_sum_af": round(af, 1), "county_store_af": th}
+                           for _, c, a, y, pt, af, th in worst],
+           "reading": ("agreement to the acre-foot on the overwhelming majority of cells is what establishes that "
+                       "Pumpage is reported in gallons. Where the two disagree they are TWDB's own two reports "
+                       "disagreeing, and neither is adjusted here."),
+           "checked": _dt.date.today().isoformat()}
+    st["meta"]["reconciliation"] = rec
+    storeio.write_json(path, st, sort_keys=True)
+    print(f"  recorded in {path}")
     return differ
 
 

@@ -34,6 +34,7 @@ import sys
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import storeio
 import build_gw_pumpage as _pump                                    # the same report viewer
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -75,8 +76,7 @@ def _manifest() -> dict:
 
 def _save_manifest(m: dict) -> None:
     os.makedirs(RAW, exist_ok=True)
-    with open(MANIFEST, "w", encoding="utf-8") as fh:
-        json.dump(m, fh, indent=1, sort_keys=True)
+    storeio.write_json(MANIFEST, m, indent=1, sort_keys=True)
 
 
 class Viewer(_pump.Viewer):

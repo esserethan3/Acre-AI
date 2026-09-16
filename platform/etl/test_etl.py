@@ -10368,6 +10368,146 @@ if os.path.exists(_gcddir):
     check("a rule ceiling is not an approved pumping entitlement" in _dcommitted.lower(),
           "and that a ceiling is not an entitlement")
 
+# ---- storeio: a failed update must not destroy the last good dataset
+#
+# open(path, "w") empties the file before the first byte of the new content
+# arrives. Every store publication goes through a .part file and os.replace so
+# that a build which dies halfway leaves yesterday's data where it was.
+import storeio as _sio                                            # noqa: E402
+import tempfile as _tf5, glob as _glob5, yaml as _yml5            # noqa: E402
+_sd = _tf5.mkdtemp()
+_sp = os.path.join(_sd, "store.json")
+_sio.write_json(_sp, {"a": 1, "b": [2, 3]}, sort_keys=True)
+with open(_sp, encoding="utf-8") as _fh:
+    check(_fh.read() == '{"a":1,"b":[2,3]}', "storeio writes compact JSON by default")
+check(not os.path.exists(_sp + ".part"), "and leaves no .part behind")
+try:
+    _sio.write_json(_sp, {"bad": object()})
+    _raised = False
+except TypeError:
+    _raised = True
+check(_raised, "an object json cannot encode raises")
+with open(_sp, encoding="utf-8") as _fh:
+    check(_fh.read() == '{"a":1,"b":[2,3]}', "and the previous store is still there, byte for byte")
+check(not os.path.exists(_sp + ".part"), "with no half-written .part left in its place")
+_sio.write_text(os.path.join(_sd, "deep", "x.md"), "hi\n")
+check(open(os.path.join(_sd, "deep", "x.md"), encoding="utf-8").read() == "hi\n",
+      "write_text creates the directory it needs")
+# the builders that used to truncate their own manifests now go through it
+for _b in ("build_entity_pumpage", "build_gw_pumpage", "build_water_use_sources",
+           "build_wqp_results", "build_gcd_directory", "build_pws_restrictions", "build_water_rights"):
+    _src = open(os.path.join(_REPO, "platform", "bulk", _b + ".py"), encoding="utf-8").read()
+    check("import storeio" in _src, f"{_b} imports storeio")
+    _direct = _re.findall(r'open\(\s*(MANIFEST|out_path|RAW_PATH|side)\s*,\s*"w"', _src)
+    check(not _direct, f"and no longer opens its store or manifest for truncating write ({_direct})")
+
+# ---- water freshness: published, retrieved and refreshed are three dates
+#
+# The trap this guards is a store that was pulled today but holds data ending
+# two years ago being reported as current. The three dates are kept in separate
+# columns, and an `as_of` — which is the source's vintage — must never be read
+# as a retrieval.
+_fresh_decl = os.path.join(_REPO, "data", "water", "freshness.yaml")
+if os.path.exists(_fresh_decl):
+    import water_freshness as _wf                                 # noqa: E402
+    check("as_of" not in _wf.DATE_KEYS and "as_of" in _wf.PUB_KEYS,
+          "a source's as_of counts as its publication date, never as our retrieval")
+    _frs, _fmeta = _wf.rows()
+    _decl = set(_yml5.safe_load(open(_fresh_decl, encoding="utf-8"))["stores"])
+    _on_disk = {os.path.basename(_p) for _p in _glob5.glob(os.path.join(_REPO, "data", "water", "*.json"))}
+    _on_disk -= {"freshness.json"}
+    check(not (_on_disk - _decl),
+          f"every water store on disk has a freshness declaration (undeclared: {sorted(_on_disk - _decl)})")
+    check(all(r["status"] != "MISSING" or not r["present"] for r in _frs),
+          "and a declaration with no file is reported MISSING rather than assumed fresh")
+    _oneoff = [r for r in _frs if r["one_off"]]
+    check(_oneoff and all(r["status"] == "ONE_OFF" and r["recheck_days"] is None for r in _oneoff),
+          f"a closed archive is never stale, only superseded ({len(_oneoff)} of them)")
+    check(all(r["superseded_by"] for r in _oneoff),
+          "and every one names what would supersede it")
+    _undec = [r for r in _frs if r["basis"] == "undeclared"]
+    # NO_DATE and MISSING are the more specific findings and win over the
+    # cadence label; FRESH is the one an undeclared source must never be.
+    check(all(r["status"] in ("UNDECLARED", "NO_DATE", "MISSING") for r in _undec),
+          f"a source whose cadence nobody established is never labelled FRESH "
+          f"({len(_undec)} undeclared: {sorted({r['status'] for r in _undec})})")
+    _doc = os.path.join(_REPO, "platform", "docs", "water-freshness.md")
+    if os.path.exists(_doc):
+        with open(_doc, encoding="utf-8") as _fh:
+            _fcomm = _fh.read()
+        _unst = lambda _t: _re.sub(r"on \d{4}-\d{2}-\d{2} from", "on <date> from", _t)
+        check(_unst(_fcomm) == _unst(_wf.render(_frs, _fmeta)),
+              f"platform/docs/water-freshness.md is what water_freshness.py would write today "
+              f"({len(_frs)} stores) — re-run it after refreshing a store")
+        check("not a promise by the source" in _fcomm,
+              "and the doc says a recheck interval is ours, not the source's promise")
+
+# ---- entity pumpage: acquired under the source's own identifier, attached to nothing
+#
+# The whole point of this store is that it is NOT joined. A SurveyNo is the
+# Water Use Survey's identifier, a PWS id is TCEQ's, and no authoritative
+# crosswalk between them is in hand — so the two must never end up in the same
+# key, and the store must not grow a parcel- or system-facing consumer by
+# accident. The unit is the other thing worth pinning: Pumpage is in gallons,
+# established by reconciliation against the county pumpage store, not assumed.
+_ep = os.path.join(_REPO, "data", "water", "entity_pumpage.json")
+if os.path.exists(_ep):
+    with open(_ep, encoding="utf-8") as _fh:
+        _epd = json.load(_fh)
+    _epm, _epc, _epcodes = _epd["meta"], _epd["counties"], _epd["codes"]
+    check(_epm["pws_linkage"] == "unresolved",
+          f"entity_pumpage records its PWS linkage as unresolved ({_epm['pws_linkage']})")
+    check("NOT a TCEQ public water system number" in _epm["identifier"],
+          "and says in words that a SurveyNo is not a PWS number")
+    check(_epm["units"] == "gallons per year" and "reconciliation" in _epm["units_evidence"],
+          f"the unit is gallons, established by reconciliation ({_epm['units']})")
+    check(len(_epc) == 254, f"all 254 counties are present ({len(_epc)})")
+    _f = _epm["row_fields"]
+    _isn, _iy, _iw, _ig = _f.index("survey_no"), _f.index("year"), _f.index("wells"), _f.index("gallons")
+    _rows = sum(len(v) for v in _epc.values())
+    check(_rows == _epm["rows"] == 185261, f"and every row the exports held is stored ({_rows:,})")
+    check(all(len(r) == len(_f) for v in list(_epc.values())[:20] for r in v[:200]),
+          "every row has exactly the declared fields")
+    _yrs = {r[_iy] for v in list(_epc.values())[:40] for r in v}
+    check(_yrs and min(_yrs) >= 2000 and max(_yrs) <= _dt.date.today().year,
+          f"years fall in the report's range ({min(_yrs)}-{max(_yrs)})")
+    # a blank well count is null, never zero: the source's own zero means something
+    _wv = {type(r[_iw]).__name__ for v in list(_epc.values())[:40] for r in v}
+    check(_wv <= {"int", "NoneType"}, f"well counts are integers or null, never coerced ({_wv})")
+    check("never as zero" in _epm["wells_note"], "and the store says a blank is not a zero")
+    # the non-surveyed sentinel is kept and flagged, not dropped and not counted
+    _ns = sum(1 for v in _epc.values() for r in v if r[_isn] == "0000000")
+    check(_ns == _epm["non_surveyed_rows"] > 0,
+          f"the source's NON-SURVEYED ESTIMATE rows are kept and counted separately ({_ns:,})")
+    check("0000000" not in _epd["entities"],
+          "and the sentinel is never listed as a surveyed entity")
+    check(len(_epd["entities"]) == _epm["entities"],
+          f"{_epm['entities']:,} surveyed entities, each with the names the source used for it")
+    _multi = [k for k, v in list(_epd["entities"].items())[:2000] if len(v["names"]) > 1]
+    check(_multi, f"an entity that the source renamed keeps every name it was given ({len(_multi)} of the first 2,000)")
+    # no invented unique key, and the grain says so
+    check("do not uniquely identify a row" in _epm["grain"] and "No unique key is invented" in _epm["grain"],
+          "the store states that the exported columns do not identify a row uniquely")
+    # the reconciliation that established the unit
+    _rec = _epm.get("reconciliation") or {}
+    check(_rec.get("agree", 0) > 50000 and _rec["agree"] / max(1, _rec["cells_compared"]) > 0.99,
+          f"entity gallons reproduce the county store's acre-feet on "
+          f"{_rec.get('agree', 0):,} of {_rec.get('cells_compared', 0):,} cells")
+    check(_rec.get("differ") == len(_rec.get("differences") or []),
+          "and every disagreement is listed rather than summarised away")
+    check("neither is adjusted here" in _rec.get("reading", ""),
+          "and neither report is adjusted to make them agree")
+    # nothing renders from it: no site line, no portal section, no lead property
+    _consumers = []
+    for _d, _pats in ((os.path.join(_REPO, "platform", "etl"), ("sitelines.py", "export_leads.py")),
+                      (os.path.join(_REPO, "platform", "portal"), ("app.py",))):
+        for _n in _pats:
+            _fp = os.path.join(_d, _n)
+            if os.path.exists(_fp) and "entity_pumpage" in open(_fp, encoding="utf-8").read():
+                _consumers.append(_n)
+    check(not _consumers,
+          f"and nothing parcel-facing reads it while the linkage is unresolved ({_consumers})")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

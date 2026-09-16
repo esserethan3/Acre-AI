@@ -1194,26 +1194,41 @@ subsidence rate for 2021–2025 in centimetres per year referenced to
 GOM25, and HGSD's reported groundwater use per area in million gallons
 per day, 1976 through 2025, into `data/water/subsidence.json`.
 
-**What the build measures rather than assumes.** Four properties of the
-published data decide whether the store can be read at all, so each is
-sampled and recorded in the store's own meta:
+**What the build measures rather than assumes, and what it cannot.**
+Four properties of the published data decide whether the store can be read
+at all. Two are settled by geometry and two are not settled at all:
 
-* *The rate's sign.* The table carries both a signed total displacement
-  (down is negative) and a rate. On 141 of
-  the 150
-  monuments that have moved measurably the two disagree in sign, against
-  9 that agree — so a positive rate is
-  subsidence, and the store says so as a measured reading.
-* *The letter classes.* The service publishes a letter per monument and
-  documents nothing about it. Measured against the signed rate, the
-  letters are non-overlapping 0.5 cm/yr bands, so a letter restates the
-  rate and the site line uses the number instead.
-* *Ring separability.* Area 1 is published in 46 separate rings. Sampled
-  across each area's box, no point falls inside two rings of one area, so
-  the parts are separate pieces of land and not holes, and even-odd ray
-  casting gives the area's true extent.
-* *Area overlap.* Sampled across the union of the area boxes, no point
-  falls in two regulatory areas, so an assignment is never ambiguous.
+* *Ring structure — settled.* Area 1 is published in 46 rings. Testing
+  every pair for edge crossings and for containment shows no crossings and
+  one ring nested inside another, winding against its parent: a hole of
+  about 210 by 180 metres. Even-odd ray casting excludes a hole and unions
+  the parts, so it returns exactly the published extent. An earlier
+  version of this check sampled a 0.005-degree grid and concluded there
+  were no holes; the grid is about 550 metres across and never landed in
+  a 210-metre hole. Sampling cannot prove a negative about geometry.
+* *Area overlap — settled, and it is a shared boundary.* Pairs of areas do
+  flag: their edges cross and each holds a few of the other's vertices.
+  Measuring how far inside shows the deepest reach is 17 metres, which is
+  digitising difference along an edge the two areas share, not an
+  overlapping region. Within about 25 metres of such an edge the
+  assignment is genuinely two-sided, and the line says so rather than
+  picking a side.
+* *The rate's sign — NOT documented.* The service's item description
+  gives the unit (centimetres per year), the window (2021–2025) and the
+  reference frame (GOM25), and calls the field an annual subsidence rate.
+  It does not state a sign convention, and neither the layer metadata, the
+  renderer nor the district's public subsidence pages do. On
+  141 of the 150 monuments that have moved measurably the rate and the
+  signed total displacement disagree in sign, against 9 that agree,
+  which is consistent with a positive rate meaning downward movement. That
+  is internal evidence, not the agency's statement, and the site line
+  attributes the direction to the field's own name rather than to the
+  district.
+* *The letter classes — NOT documented.* In this snapshot the letters fall
+  on non-overlapping bands of the signed rate at half-centimetre steps.
+  The service documents nothing about them, so that is an observation
+  about the values on hand and not a class definition. No site line uses
+  the letter.
 
 **Coverage.** Sampled on a 0.01-degree grid inside each county
 boundary, 4286 of

@@ -37,6 +37,7 @@ from __future__ import annotations
 import argparse
 import datetime as _dt
 import json
+import math
 import os
 import sys
 
@@ -71,6 +72,10 @@ USE = [("Area 3", "HGSD_Reg_Area_GW_Use_view/FeatureServer/0"),
        ("Area 1", "HGSD_Reg_Area_GW_Use_view/FeatureServer/2")]
 # The rate table's own letter classes, checked against the rates below.
 RATE_CLASS_STEP = 0.5
+# Neighbouring regulatory areas were digitised separately, so a shared edge
+# shows up as each reaching a few metres into the other. Measured at 17 m at
+# worst; within this band of a shared edge an assignment is not settled.
+SHARED_EDGE_M = 25.0
 
 
 def _f(v):
@@ -145,9 +150,20 @@ def check_sign(st: list[dict]) -> dict:
             opp += 1
         else:
             same += 1
+    strong = opp > same * 5 and opp >= 20
     return {"opposite_sign": opp, "same_sign": same,
-            "reading": ("a positive rate is subsidence: it opposes the signed downward displacement"
-                        if opp > same else "unresolved — the store keeps both fields as published")}
+            "documented_by_the_agency": False,
+            "reading": ("The service's own item description calls this field an annual subsidence rate in "
+                        "centimetres per year, so a positive value is read as downward movement. The SIGN "
+                        "CONVENTION ITSELF IS NOT DOCUMENTED anywhere the build could find — not in the layer "
+                        "metadata, not in the renderer, not on the district's public pages. What supports the "
+                        f"reading is internal evidence only: on {opp} of the {opp + same} monuments that have moved "
+                        f"measurably the rate and the signed total displacement disagree in sign, against {same} "
+                        "that agree. That is consistent with the reading and is not the agency stating it."
+                        if strong else
+                        "UNRESOLVED: the sign convention is not documented and the two fields do not disagree often "
+                        "enough to support a reading. The raw values are kept as published and no direction is "
+                        "claimed.")}
 
 
 def check_classes(st: list[dict]) -> dict:
@@ -170,11 +186,14 @@ def check_classes(st: list[dict]) -> dict:
     bounds = [(edges[i][1] + edges[i + 1][0]) / 2.0 for i in range(len(edges) - 1)]
     step = bool(bounds) and all(abs(b - RATE_CLASS_STEP * round(b / RATE_CLASS_STEP)) < 0.05 for b in bounds)
     return {"bands": rows, "boundaries": [round(b, 3) for b in bounds],
-            "reading": (f"the letters are bands of the signed rate on {RATE_CLASS_STEP} cm/yr steps and do not "
-                        "overlap, so a letter restates the rate and adds nothing to it"
+            "documented_by_the_agency": False,
+            "reading": (f"IN THIS SNAPSHOT the letters fall on non-overlapping bands of the signed rate at "
+                        f"{RATE_CLASS_STEP} cm/yr steps. The service does not document what the letters mean, so "
+                        "this is an observation about the values on hand and not a class definition. The letter is "
+                        "stored as published and no site line uses it."
                         if tidy and step else
-                        "the letters do not fall on clean non-overlapping bands of the rate; they are kept as "
-                        "published, unexplained")}
+                        "The letters do not fall on clean non-overlapping bands of the rate in this snapshot, and "
+                        "the service does not document them. They are kept as published and unused.")}
 
 
 def use(do_download: bool) -> tuple[dict, list[str]]:
@@ -210,54 +229,164 @@ def _ring_area(r) -> float:
     return a / 2.0
 
 
-def check_rings(ar: list[dict], step: float = 0.005) -> dict:
+def _edge_m(x: float, y: float, area: dict) -> float:
+    """Metres from a point to the nearest edge of an area — how far inside it
+    really is, which is what separates a shared boundary from an overlap."""
+    ky = 111_320.0
+    kx = ky * math.cos(math.radians(y))
+    best = float("inf")
+    for r in area["rings"]:
+        for i in range(len(r)):
+            x1, y1 = r[i]
+            x2, y2 = r[(i + 1) % len(r)]
+            ax, ay = (x1 - x) * kx, (y1 - y) * ky
+            bx, by = (x2 - x) * kx, (y2 - y) * ky
+            dx, dy = bx - ax, by - ay
+            d2 = dx * dx + dy * dy
+            if d2 <= 0:
+                m = math.hypot(ax, ay)
+            else:
+                t = max(0.0, min(1.0, -(ax * dx + ay * dy) / d2))
+                m = math.hypot(ax + t * dx, ay + t * dy)
+            if m < best:
+                best = m
+    return best
+
+
+def _bbox(r):
+    xs = [p[0] for p in r]
+    ys = [p[1] for p in r]
+    return min(xs), min(ys), max(xs), max(ys)
+
+
+def _boxes_touch(a, b) -> bool:
+    return not (a[2] < b[0] or b[2] < a[0] or a[3] < b[1] or b[3] < a[1])
+
+
+def _orient(ax, ay, bx, by, cx, cy) -> int:
+    v = (by - ay) * (cx - bx) - (bx - ax) * (cy - by)
+    return 0 if v == 0 else (1 if v > 0 else -1)
+
+
+def _segments_cross(p1, p2, p3, p4) -> bool:
+    """Do two segments properly cross? Shared endpoints and collinear touching
+    do not count: adjacent rings legitimately share a boundary."""
+    o1 = _orient(*p1, *p2, *p3)
+    o2 = _orient(*p1, *p2, *p4)
+    o3 = _orient(*p3, *p4, *p1)
+    o4 = _orient(*p3, *p4, *p2)
+    return o1 != o2 and o3 != o4 and o1 != 0 and o2 != 0 and o3 != 0 and o4 != 0
+
+
+def _ring_crossings(a, b, cap: int = 1) -> int:
+    """How many proper crossings between two rings, up to cap."""
+    hits = 0
+    for i in range(len(a)):
+        s1, s2 = a[i], a[(i + 1) % len(a)]
+        box = (min(s1[0], s2[0]), min(s1[1], s2[1]), max(s1[0], s2[0]), max(s1[1], s2[1]))
+        for j in range(len(b)):
+            t1, t2 = b[j], b[(j + 1) % len(b)]
+            tb = (min(t1[0], t2[0]), min(t1[1], t2[1]), max(t1[0], t2[0]), max(t1[1], t2[1]))
+            if not _boxes_touch(box, tb):
+                continue
+            if _segments_cross(s1, s2, t1, t2):
+                hits += 1
+                if hits >= cap:
+                    return hits
+    return hits
+
+
+def _ring_inside(inner, outer) -> bool:
+    """Is every vertex of one ring inside another? That is what a hole looks
+    like, and it is decided by containment, not by a sampled grid."""
+    return all(_ring_hit(x, y, outer) for x, y in inner)
+
+
+def check_rings(ar: list[dict]) -> dict:
     """Are the published multi-part polygons safe to read with even-odd ray
-    casting? They are only if no point falls inside two rings of the same
-    area — otherwise a separate part would be read as a hole and real land
-    would return no area. Sampled, not assumed."""
+    casting? Decided by geometry, not by sampling: for every pair of rings
+    in an area, do their edges properly cross, and does either lie wholly
+    inside the other? Even-odd equals the union exactly when no ring nests
+    inside another and no edges cross."""
     out = {}
+    worst_nested = worst_crossing = 0
+    for a in ar:
+        rings = a["rings"]
+        sg = [_ring_area(r) for r in rings]
+        boxes = [_bbox(r) for r in rings]
+        nested = []
+        crossing = []
+        for i in range(len(rings)):
+            for j in range(len(rings)):
+                if i == j or not _boxes_touch(boxes[i], boxes[j]):
+                    continue
+                if j > i and _ring_crossings(rings[i], rings[j]):
+                    crossing.append([i, j])
+                if _ring_inside(rings[i], rings[j]):
+                    nested.append([i, j])
+        worst_nested += len(nested)
+        worst_crossing += len(crossing)
+        out[a["key"]] = {"rings": len(rings),
+                         "clockwise": sum(1 for v in sg if v < 0),
+                         "counter_clockwise": sum(1 for v in sg if v > 0),
+                         "degenerate_rings": sum(1 for v in sg if v == 0),
+                         "rings_nested_in_another": nested[:6],
+                         "ring_pairs_whose_edges_cross": crossing[:6]}
+    # A ring nested inside another is a HOLE when it winds the other way —
+    # that is Esri's convention — and even-odd ray casting excludes a hole
+    # correctly. What would break the lookup is a nested ring winding the
+    # SAME way as its parent, or edges that cross.
+    bad_nest = 0
     for a in ar:
         sg = [_ring_area(r) for r in a["rings"]]
-        b = a["bbox"]
-        worst = 0
-        y = b[1]
-        while y <= b[3]:
-            x = b[0]
-            while x <= b[2]:
-                n = sum(1 for r in a["rings"] if _ring_hit(x, y, r))
-                worst = max(worst, n)
-                x += step
-            y += step
-        out[a["key"]] = {"rings": len(a["rings"]), "clockwise": sum(1 for v in sg if v < 0),
-                         "counter_clockwise": sum(1 for v in sg if v > 0),
-                         "max_rings_at_a_point": worst, "step_deg": step}
-    ok = all(v["max_rings_at_a_point"] <= 1 for v in out.values())
-    out["reading"] = ("every sampled point falls inside at most one ring of its area, so the parts are separate "
-                      "pieces of land and not holes" if ok else
-                      "some point falls inside two rings of one area; the parts are not independent and the "
-                      "lookup would be wrong")
+        for i, j in out[a["key"]]["rings_nested_in_another"]:
+            if (sg[i] < 0) == (sg[j] < 0):
+                bad_nest += 1
+        out[a["key"]]["holes"] = [[i, j] for i, j in out[a["key"]]["rings_nested_in_another"]
+                                  if (sg[i] < 0) != (sg[j] < 0)]
+    holes = sum(len(v.get("holes") or []) for k, v in out.items() if k != "reading")
+    ok = bad_nest == 0 and worst_crossing == 0
+    out["reading"] = (f"no two rings' edges cross and every nested ring winds against its parent, so the {holes} "
+                      "nested ring(s) are holes and the rest are separate pieces of ground. Even-odd ray casting "
+                      "excludes a hole and unions the parts, which is exactly the published extent."
+                      if ok else
+                      f"{bad_nest} ring(s) nested inside a parent they wind WITH, and {worst_crossing} crossing "
+                      "pair(s): even-odd casting would not return the published extent")
     return out
 
 
-def check_overlap(ar: list[dict], step: float = 0.01) -> dict:
-    """No tract should fall in two regulatory areas at once. Sampled over the
-    union of the area boxes."""
-    xs = [a["bbox"][0] for a in ar] + [a["bbox"][2] for a in ar]
-    ys = [a["bbox"][1] for a in ar] + [a["bbox"][3] for a in ar]
-    worst, pts = 0, 0
-    y = min(ys)
-    while y <= max(ys):
-        x = min(xs)
-        while x <= max(xs):
-            n = sum(1 for a in ar if _area_hit(x, y, a))
-            if n:
-                pts += 1
-            worst = max(worst, n)
-            x += step
-        y += step
-    return {"sampled_points_in_an_area": pts, "max_areas_at_a_point": worst, "step_deg": step,
-            "reading": ("no sampled point falls in two regulatory areas" if worst <= 1 else
-                        "regulatory areas overlap; an assignment would be ambiguous")}
+def check_overlap(ar: list[dict]) -> dict:
+    """Can one tract fall in two regulatory areas? Decided by geometry: do any
+    two areas' edges cross, and does either area contain a vertex of the
+    other? Shared boundaries between neighbouring areas are expected and do
+    not count as overlap."""
+    pairs = []
+    for i in range(len(ar)):
+        for j in range(i + 1, len(ar)):
+            a, b = ar[i], ar[j]
+            if not _boxes_touch(a["bbox"], b["bbox"]):
+                continue
+            cross = sum(_ring_crossings(ra, rb) for ra in a["rings"] for rb in b["rings"]
+                        if _boxes_touch(_bbox(ra), _bbox(rb)))
+            inside = sum(1 for r in b["rings"] for (x, y) in r[::7] if _area_hit(x, y, a))
+            inside += sum(1 for r in a["rings"] for (x, y) in r[::7] if _area_hit(x, y, b))
+            if cross or inside:
+                deep = [_edge_m(x, y, a) for r in b["rings"] for (x, y) in r[::7] if _area_hit(x, y, a)]
+                deep += [_edge_m(x, y, b) for r in a["rings"] for (x, y) in r[::7] if _area_hit(x, y, b)]
+                pairs.append({"a": a["key"], "b": b["key"], "edge_crossings": cross,
+                              "vertices_of_one_inside_the_other": inside,
+                              "deepest_metres_inside": round(max(deep), 1) if deep else 0.0})
+    worst = max((p["deepest_metres_inside"] for p in pairs), default=0.0)
+    return {"overlapping_pairs": pairs, "deepest_overlap_metres": worst,
+            "shared_boundary_tolerance_m": SHARED_EDGE_M,
+            "reading": ("no two regulatory areas meet at all" if not pairs else
+                        f"every flagged pair is a SHARED BOUNDARY, not an overlapping region: the deepest any area "
+                        f"reaches into its neighbour is {worst:,.0f} m, which is digitising difference along an edge "
+                        f"the two areas share. Within about {SHARED_EDGE_M:.0f} m of such an edge the assignment is "
+                        "genuinely unsettled, and the lookup says so rather than picking a side."
+                        if worst <= SHARED_EDGE_M else
+                        f"areas overlap by up to {worst:,.0f} m, which is more than a shared edge can explain; an "
+                        "assignment in that band would be ambiguous")}
 
 
 def tiling(ar: list[dict]) -> dict:
@@ -338,7 +467,9 @@ def build(do_download: bool = True) -> dict:
                        "groundwater_use": [layer for _, layer in USE]},
             "units": {
                 "rate_cm_yr": f"annual subsidence rate, centimetres per year, {RATE_WINDOW}, referenced to GOM25, "
-                              "estimated from three or more years of GPS data at an active station",
+                              "estimated from three or more years of GPS data at an active station — unit, window "
+                              "and reference frame are the service's own words in its item description; the sign "
+                              "convention is NOT documented (see sign_check)",
                 "total_displacement_cm": "total vertical displacement over the station's own period of record, "
                                          "centimetres, as published (downward is negative)",
                 "gw_use_mgd": "total groundwater reported by permittees for the whole regulatory area, million "
@@ -354,6 +485,14 @@ def build(do_download: bool = True) -> dict:
             "class_check": check_classes(st),
             "county_coverage": tiling(ar),
             "notes": notes,
+            "documentation_gaps": [
+                "The sign convention of rate_cm_yr is not documented by the district. The store's reading rests on "
+                "the field's own name and on internal evidence; it is not the agency's statement.",
+                "The meaning of the RateLabel letters is not documented. Their banding is an observation about this "
+                "snapshot, and no site line uses them.",
+                "The district's public subsidence pages describe the phenomenon but state neither the sign "
+                "convention nor the class definitions; both were checked and neither was found.",
+            ],
             "limitations": [
                 "A regulatory area is a rule about withdrawing groundwater, not a finding that the ground under a "
                 "tract is sinking; the districts regulate because subsidence follows withdrawal.",

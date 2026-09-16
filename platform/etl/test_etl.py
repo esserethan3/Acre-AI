@@ -8539,6 +8539,51 @@ _ev.PATH = _ev_path; _ev.reload()
 if os.path.exists(_ev_path):
     check(_ev.meta().get("quads_written") == 91 and (_ev.quad_at(30.27, -97.74) or {}).get("quad") == "710", "the committed store carries 91 quads and puts downtown Austin in quad 710")
 
+# ---------------------------------------------------------------- water system: the mapped service area, said as where a utility reports serving
+print("pwsarea.areas_at / water-system line")
+import tempfile as _tfpa, json as _jpa                                  # noqa: E402
+import build_pws_areas as _bpa                                          # noqa: E402
+import pwsarea as _pa                                                   # noqa: E402
+_pasq = [[-98.0, 30.0], [-98.0, 30.5], [-97.0, 30.5], [-97.0, 30.0], [-98.0, 30.0]]          # clockwise: an Esri outer ring
+_pahole = [[-97.6, 30.2], [-97.4, 30.2], [-97.4, 30.3], [-97.6, 30.3], [-97.6, 30.2]]       # counter-clockwise: a hole
+_pag = _bpa.rings_to_geometry([_pasq, _pahole])
+check(_pag["type"] == "Polygon" and len(_pag["coordinates"]) == 2 and _bpa.rings_to_geometry([]) is None and _bpa.rings_to_geometry([[[0, 0], [0, 1]]]) is None,
+      f"Esri rings become a polygon with its hole; nothing or a degenerate ring is None: {_pag['type'] if _pag else _pag}")
+_pafeats = _bpa.normalize([{"attributes": {"PWSId": "tx0220001", "PWSName": "CITY OF ALPINE", "Source": "System", "Active": 1, "LUpDateTime": 1755524360000, "SubmitDateTime": 1605798289000}, "geometry": {"rings": [_pasq, _pahole]}},
+                           {"attributes": {"PWSId": "", "PWSName": "x"}, "geometry": {"rings": [_pasq]}}])
+check(len(_pafeats) == 1 and _pafeats[0]["properties"] == {"PWSID": "TX0220001", "NAME": "CITY OF ALPINE", "ACTIVE": 1, "SOURCE": "System", "UPDATED": "2025-08-18", "SUBMITTED": "2020-11-19"}
+      and _pafeats[0]["bbox"] == [-98.0, 30.0, -97.0, 30.5], f"the feature carries the id upper-cased, the flags and the dates, with a bbox; a blank id is dropped: {_pafeats[0]['properties'] if _pafeats else _pafeats}")
+_pasys = _bpa.systems([{"pwsid": "TX0220001", "pws_name": "CITY OF ALPINE", "pws_type_code": "CWS", "pws_activity_code": "A", "gw_sw_code": "GW", "owner_type_code": "L",
+                        "population_served_count": "6035", "service_connections_count": "2911", "is_wholesaler_ind": "N", "primary_source_code": "GW"}, {"pwsid": ""}])
+check(_pasys == {"TX0220001": {"name": "CITY OF ALPINE", "type": "CWS", "activity": "A", "gw_sw": "GW", "owner_type": "L", "population": 6035, "connections": 2911, "wholesaler": False, "primary_source": "GW"}},
+      f"SDWIS rows become one fact record per id, counts as integers: {_pasys}")
+_patmp = _tfpa.mkdtemp()
+with open(os.path.join(_patmp, "pws_areas.geojson"), "w", encoding="utf-8") as fh:
+    _jpa.dump({"type": "FeatureCollection", "features": _pafeats}, fh)
+with open(os.path.join(_patmp, "pws_areas.meta.json"), "w", encoding="utf-8") as fh:
+    _jpa.dump({"retrieved": "2026-09-16", "features": 1}, fh)
+with open(os.path.join(_patmp, "systems.json"), "w", encoding="utf-8") as fh:
+    _jpa.dump({"meta": {"retrieved": "2026-09-16"}, "systems": _pasys}, fh)
+_pa_ov, _pa_sys = _pa._ov, _pa.SYSTEMS
+_pa._ov = _ft.lru_cache(maxsize=1)(lambda: _OVC(_patmp)); _pa.SYSTEMS = os.path.join(_patmp, "systems.json"); _pa._systems.cache_clear()
+_paa1, _paa3 = _pa.areas_at(30.1, -97.9), _pa.areas_at(31.0, -97.5)
+check(_paa1 == [{"pwsid": "TX0220001", "name": "CITY OF ALPINE", "active": True, "source": "System", "updated": "2025-08-18"}] and _paa3 == [] and _pa.areas_at(None, 1) is None,
+      f"the area comes from the point; outside every area is an empty list; no coordinates is None: {_paa1}")
+check(_pa.describe_system(_pa.system("tx0220001")) == "community system, groundwater, 6,035 served, 2,911 connections" and _pa.system("TX9999999") is None and _pa.describe_system(None) == "",
+      "the system's facts read in order by id, case-insensitively; an unknown id is None")
+_pwl1 = _slg.LINES["water_system"]({"location.lat": 30.1, "location.lon": -97.9, "parcel.water_ccn": "10001"})
+check(_pwl1.startswith("water system: the centroid lies inside the mapped service area of TX0220001 CITY OF ALPINE, boundary updated 2025-08-18 — SDWIS: community system, groundwater, 6,035 served, 2,911 connections (TWDB water service boundaries, provisional, read 2026-09-16; SDWIS read 2026-09-16) — where the utility reports serving")
+      and "not a will-serve commitment, not an available-capacity figure and not a tap" in _pwl1 and "water CCN (10001) is the right to serve" in _pwl1 and "owner" not in _pwl1.lower(),
+      f"the line names the system, its inventory, the dates and what the map is not: {_pwl1}")
+_pwl2 = _slg.LINES["water_system"]({"location.lat": 31.0, "location.lon": -97.5})
+check(_pwl2.startswith("water system: the centroid lies outside every mapped public water system service area TWDB holds (1 provisional boundary, read 2026-09-16)") and "not evidence that none could" in _pwl2
+      and "whether any water CCN covers the centroid" in _pwl2 and _slg.LINES["water_system"]({}) is None, f"outside every area is said as outside, never as unserved: {_pwl2}")
+_pa._ov = _pa_ov; _pa.SYSTEMS = _pa_sys; _pa._systems.cache_clear(); _pa._ov.cache_clear() if hasattr(_pa._ov, "cache_clear") else None
+if _pa.has_layer() and os.path.exists(_pa_sys):
+    _paau = _pa.areas_at(30.27, -97.74) or []
+    check(_pa.meta().get("features", 0) >= 4000 and any(a["pwsid"] == "TX2270001" for a in _paau) and (_pa.system("TX2270001") or {}).get("type") == "CWS",
+          f"the committed layer puts downtown Austin in TX2270001's area and SDWIS knows it as a community system: {[a['pwsid'] for a in _paau]}")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

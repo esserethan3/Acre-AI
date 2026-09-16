@@ -33,6 +33,7 @@ import designstorm                                                          # no
 import floodstages                                                          # noqa: E402
 import disposal                                                             # noqa: E402
 import capturezones
+import bracs
 import swapwatershed                                                        # noqa: E402
 import ters                                                                # noqa: E402
 import swqm                                                                # noqa: E402
@@ -2271,6 +2272,61 @@ def source_water_protection_line(r: dict) -> str | None:
     return f"source-water protection: {where} lies in " + "; ".join(parts) + more + tail + wtail
 
 
+def brackish_evidence_line(r: dict) -> str | None:
+    """TWDB's BRACS salinity records near the centroid (bracs.py over
+    data/water/bracs.json, read at render time from location.lat,
+    location.lon; the county named from parcel.county): the nearest sampled
+    well's measured TDS and TWDB's class for it, the nearest well with TWDB's
+    salinity zones by depth, the nearest Gulf Coast zone determination, and
+    a log-interpreted TDS where one exists. Evidence and interpretation at
+    those wells — never water under this parcel, never a yield or a supply;
+    salinity changes with depth and place."""
+    lat, lon = r.get("location.lat"), r.get("location.lon")
+    if lat is None or lon is None:
+        return None
+    hits = bracs.nearby(lat, lon)
+    if hits is None:
+        return None
+    m = bracs.meta()
+    src = f"TWDB BRACS database, public release {m.get('release') or 'undated'}, read {m.get('retrieved') or 'undated'}"
+    cty = r.get("parcel.county")
+    where = f"the centroid{' in ' + str(cty) + ' County' if _named(cty) else ''}"
+    if not hits:
+        return (f"brackish groundwater evidence: no BRACS well with a salinity record within {bracs.RADIUS_M / 1609.344:,.0f} mi of {where} ({src}) — "
+                "BRACS studies the mapped brackish aquifers, so no record here is not a finding about the water")
+    kinds = {"samples": 0, "zones": 0, "gc_zones": 0, "log_tds": 0}
+    for h in hits:
+        for k in kinds:
+            if h["well"].get(k):
+                kinds[k] += 1
+    parts = [f"{len(hits)} BRACS well{'s' if len(hits) != 1 else ''} with a salinity record within {bracs.RADIUS_M / 1609.344:,.0f} mi of {where}"]
+    hs = next((h for h in hits if h["well"].get("samples")), None)
+    if hs:
+        w = hs["well"]; s = w["samples"][-1]
+        cls = f" — {s['class'].lower()} ({bracs.class_bounds(s['class'])}) by TWDB's classes" if s.get("class") else ""
+        use = (w.get("use") or "").strip().lower()
+        desc = ", ".join(x for x in [f"well depth {w['depth_ft']:,} ft" if w.get("depth_ft") else None, use if use and use != "unknown" else None] if x)
+        parts.append(f"nearest sampled well {_dist(hs['m'])}" + (f" ({desc})" if desc else "") + f": TDS {s['tds_mgl']:,} mg/L"
+                     + (f" on {s['date']}" if s.get("date") else " (undated)") + cls
+                     + (f", sampled {s['interval_ft'][0]:,}–{s['interval_ft'][1]:,} ft" if s.get("interval_ft") and None not in s["interval_ft"] else "")
+                     + (f", from {s['source']}" if s.get("source") else "")
+                     + (f"; {len(w['samples'])} samples at the well" if len(w["samples"]) > 1 else "")
+                     + ("; the well is also in TWDB's Groundwater Database" if w.get("in_gwdb") else ""))
+    hz = next((h for h in hits if h["well"].get("zones")), None)
+    if hz:
+        parts.append(f"nearest well with TWDB's salinity zones by depth {_dist(hz['m'])}: {bracs.zones_text(hz['well']['zones'])}")
+    hg = next((h for h in hits if h["well"].get("gc_zones")), None)
+    if hg:
+        parts.append(f"Gulf Coast study zone determination at a well {_dist(hg['m'])}: {bracs.zones_text(hg['well']['gc_zones'])}")
+    hl = next((h for h in hits if h["well"].get("log_tds")), None)
+    if hl:
+        t = hl["well"]["log_tds"][0]
+        parts.append(f"log-interpreted TDS at a well {_dist(hl['m'])}: {t['tds_mgl']:,} mg/L at {t['depth_ft']:,} ft" if t.get("depth_ft") is not None
+                     else f"log-interpreted TDS at a well {_dist(hl['m'])}: {t['tds_mgl']:,} mg/L" + (f" ({t['method']})" if t.get("method") else ""))
+    return ("brackish groundwater evidence: " + "; ".join(parts) + f" ({src}) — TWDB's records and interpretations at those wells, not water under this "
+            "parcel; salinity changes with depth and place, and a brackish supply is a test well's and a treatment design's question")
+
+
 def outfalls_line(r: dict) -> str | None:
     """TCEQ-mapped wastewater outfalls near the centroid (outfalls.py, read
     at render time from location.lat, location.lon; the county named from
@@ -2452,6 +2508,7 @@ LINES = {
     "groundwater": groundwater_line,
     "groundwater_evidence": groundwater_evidence_line,
     "groundwater_planning": groundwater_planning_line,
+    "brackish_evidence": brackish_evidence_line,
     "desired_future_conditions": desired_future_conditions_line,
     "recoverable_storage": recoverable_storage_line,
     "water_rights": surface_rights_line,

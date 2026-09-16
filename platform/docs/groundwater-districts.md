@@ -14,9 +14,9 @@ Between them their mapped boundaries cover **225 of the 254 counties**. The rest
 |---|---|---|
 | VERIFIED | 26 | the district's own rule text was read and the value is quoted with its rule |
 | PARTIAL | 1 | the rules were read and set a per-acre cap, but the figure sits in a table not yet extracted |
-| NO_CAP | 10 | the rules were read and set no per-acre production cap — **not** "production is unlimited" |
+| NO_CAP | 11 | the rules were read and set no per-acre production cap — **not** "production is unlimited" |
 | REPORTED | 4 | a secondary source or the district's summary states it; the rule text has not been read here |
-| NOT_RESEARCHED | 60 | nobody here has read this district's rules |
+| NOT_RESEARCHED | 59 | nobody here has read this district's rules |
 
 Topic coverage across all 101 authorities — a blank is a rule nobody here has read, never a rule the district does not have:
 
@@ -24,11 +24,11 @@ Topic coverage across all 101 authorities — a blank is a rule nobody here has 
 |---|---:|---:|
 | production limit | 29 | 72 |
 | spacing / tract size | 3 | 98 |
-| permit threshold | 40 | 61 |
+| permit threshold | 41 | 60 |
 | curtailment / moratorium | 1 | 100 |
-| export | 41 | 60 |
+| export | 42 | 59 |
 | management zones | 0 | 101 |
-| adopted / amended | 40 | 61 |
+| adopted / amended | 41 | 60 |
 
 ## The backlog, by authority
 
@@ -71,6 +71,7 @@ Topic coverage across all 101 authorities — a blank is a rule nobody here has 
 | Edwards Aquifer Authority | 12 | NO_CAP | export, adopted / amended | [Edwards Aquifer Authority Rules, effective September 22, 202](https://www.edwardsaquifer.org/) | read the remaining topics | [district site](https://www.edwardsaquifer.org/) |
 | Gonzales County Underground Water Conservation District | 5 | NO_CAP | permit threshold, export, adopted / amended | [GCUWCD Rules, Revision 13.0, adopted 11 November 2025](https://gcuwcd.org/rules-regulation-and-contracts) | read the remaining topics | [district site](http://www.gcuwcd.org/) |
 | Kimble County Groundwater Conservation District | 2 | NO_CAP | permit threshold, export, adopted / amended | [Kimble County GCD Rules and Regulations, adopted 6 June 2022](https://kimblecountygcd.org/) | read the remaining topics | [district site](http://www.kimblecountygcd.org/) |
+| Kinney County Groundwater Conservation District | 4 | NO_CAP | permit threshold, export, adopted / amended | [Kinney County GCD Rules, adopted December 16, 2025](https://www.kinneycountygcd.org/files/a7170d699/KCGCD+Rules+12.16.2025.pdf) | read the remaining topics | [district site](https://www.kinneycountygcd.org/) |
 | Pecan Valley Groundwater Conservation District | 4 | NO_CAP | permit threshold, export, adopted / amended | [Rules of the Pecan Valley GCD, first adopted 16 February 200](https://pecanvalleygcd.org/) | read the remaining topics | [district site](https://www.pvgcd.org/) |
 | Sterling County Underground Water Conservation District | 3 | NO_CAP | permit threshold, export, adopted / amended | [Rules of the Sterling County UWCD, adopted March 09, 2026](https://sterlingcountyuwcd.org/) | read the remaining topics | [district site](http://www.sterlinguwcd.org/) |
 | Fayette County Groundwater Conservation District | 5 | REPORTED | production limit, permit threshold, export, adopted / amended | [Fayette County Groundwater District, May 4 2026 Approved Rul](https://fayettecountygroundwater.com/) | read the district's own rule text | [district site](http://www.fayettecountygroundwater.com/) |
@@ -103,7 +104,6 @@ Topic coverage across all 101 authorities — a blank is a rule nobody here has 
 | Hudspeth County Underground Water Conservation District No. 1 | 1 | NOT_RESEARCHED | — | — | locate and read the district's rules | [TCEQ contact list](https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=6) |
 | Irion County Water Conservation District | 3 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](http://www.irionwcd.org/) |
 | Jeff Davis County Underground Water Conservation District | 6 | NOT_RESEARCHED | — | — | locate and read the district's rules | [TCEQ contact list](https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=7) |
-| Kinney County Groundwater Conservation District | 4 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](https://www.kinneycountygcd.org/) |
 | Lipan-Kickapoo Water Conservation District | 7 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](http://lipan-kickapoo.org/) |
 | Live Oak Underground Water Conservation District | 5 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](http://louwcd.org/) |
 | Lone Wolf Groundwater Conservation District | 6 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](http://www.lonewolfgwcd.org/) |

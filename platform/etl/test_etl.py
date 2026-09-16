@@ -11145,6 +11145,24 @@ _units = [n for n, r in _ruls.items() if r.get("unit_as_written") and r.get("pro
 check(all("acre-feet" in _ruls[n]["unit_as_written"] for n in _units),
       f"every district stating its limit in another unit records the conversion to acre-feet ({len(_units)})")
 
+# ---- a NO_CAP that was read, not inferred
+#
+# Every district recorded NO_CAP must say what was read and why null is not
+# "unlimited". The danger in this tier is silence: a district whose rules were
+# never opened looks identical to one whose rules genuinely set no figure.
+_nocap = {n: r for n, r in _ruls.items() if r.get("status") == "NO_CAP"}
+check(all(r.get("basis") for r in _nocap.values()),
+      f"every NO_CAP district says what was read to reach it ({len(_nocap)})")
+check(all(r.get("production_limit_afy_per_acre") is None for r in _nocap.values()),
+      "and none of them carries a per-acre figure in the field a cap would use")
+_kn = _ruls.get("Kinney County Groundwater Conservation District") or {}
+check("may amend from time to time the limit on total annual production" in _kn.get("basis", ""),
+      "Kinney County's aquifer-based clause is quoted as the enabling power it is, not as a limit")
+check("does not mean a permit may produce without limit" in _kn.get("not_unlimited", ""),
+      "and its null is stopped from reading as unlimited")
+check("neither of which was read here" in _kn.get("where_the_figure_would_live", ""),
+      "with the store saying where a current figure would live and that it was not read")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

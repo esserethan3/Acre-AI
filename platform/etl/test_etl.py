@@ -8848,6 +8848,8 @@ _dfx = {"meta": {"version": "test", "gmas": {"12": {"status": "read", "adopted_d
 with open(os.path.join(_wtmp, "dfc_2021.json"), "w", encoding="utf-8") as fh:
     _jw.dump(_dfx, fh, ensure_ascii=False)
 _dfc.PATH = os.path.join(_wtmp, "dfc_2021.json"); _dfc.reload()
+import dfcreports as _dr0                                            # noqa: E402
+_dr0_path = _dr0.PATH; _dr0.PATH = os.path.join(os.path.dirname(_dr0_path), "no-such-reports.json"); _dr0.reload()   # the fixture's GMA has real reports in the committed store
 _dl = _slg.LINES["desired_future_conditions"]({"parcel.county": "Bastrop", "parcel.gma": "12", "parcel.gcd": "Lost Pines GCD", "parcel.major_aquifer": "Carrizo / Trinity"})
 check(_dl.startswith("desired future conditions, GMA 12 (TWDB 2021 joint planning, adopted 2021-11-30): for the aquifer mapped here — Simsboro: 240 ft of average drawdown from 2011 through 2070 (a figure from the summary's table) · other conditions naming Bastrop County or its district: Sparta (22 ft drawdown by 2070) · declared non-relevant for planning here: Yegua-Jackson — the districts' planning target")
       and "not a measurement at any well, not a permit and not a limit on this parcel's pumping" in _dl and "owner" not in _dl.lower() and "Williamson" not in _dl and "Brazos Valley" not in _dl,
@@ -8863,6 +8865,7 @@ check(_slg.LINES["desired_future_conditions"]({"parcel.county": "El Paso", "parc
       and _slg.LINES["desired_future_conditions"]({"parcel.county": "Nowhere", "parcel.gma": "NONE"}) is None and _slg.LINES["desired_future_conditions"]({"parcel.county": "Nowhere"}) is None and _slg.LINES["desired_future_conditions"]({}) is None,
       "GMA 5's absence is said as not applicable; no GMA and no row is no line")
 _dfc.PATH = _dfc_path; _dfc.reload()
+_dr0.PATH = _dr0_path; _dr0.reload()
 if os.path.exists(_dfc_path):
     _dm = _dfc.meta()
     check(_dm.get("records", 0) >= 340 and _dm["gmas"]["5"]["status"] == "not applicable" and _dm["gmas"]["8"]["revised"] == "2022-07-26" and _dm["gmas"]["16"]["revised"] == "2022-06-28" and _dm["gmas"]["11"]["matrix"] == 64
@@ -9304,6 +9307,90 @@ if os.path.exists(_wu.PATH):
     check(_wum.get("counties") == 254 and _wum.get("history_years", [None])[0] == "2000" and "2070" in (_wum.get("projection_years") or []) and _wum.get("twdb_updated")
           and "never a permit" in (_slg.LINES["water_use"]({"parcel.county": "Harris"}) or ""),
           f"the committed store covers the 254 counties from 2000 with the adopted projections ({_wum.get('counties')}, {_wum.get('history_years')}, {_wum.get('twdb_updated')})")
+
+# ---------------------------------------------------------------- DFC explanatory reports: text with pages, structured only where the line is explicit
+print("build_dfc_reports / dfcreports: document list, statements, quantified rows, dates, the report clause")
+import build_dfc_reports as _bdr                                     # noqa: E402
+import build_dfc_reports_parse as _bdp                               # noqa: E402
+import dfcreports as _dr                                             # noqa: E402
+_DRH = ('<a href="/groundwater/dfc/docs/summary/GMA6_DFC_2021.pdf">Adopted</a> <a href="/groundwater/dfc/docs/2021/GMA6_DFCExpRep_2021.pdf">Explanatory Report</a>'
+        '<a href="/groundwater/dfc/docs/2021/GMA6_DFCResolution_2021.pdf">DFC Resolutions</a><a href="/groundwater/dfc/docs/2021/GMA14_DFCExpRep_Appendices_2021.zip">Appendices</a>'
+        '<a href="/groundwater/dfc/docs/2021/GMA3_DFCExpRep_Capitan_2021.pdf">Explanatory Report (Capitan)</a><a href="/groundwater/dfc/docs/2021/GMA8_DFCExpRep_TechMemo1_2021.pdf">Memo</a>')
+_drd = _bdr.documents(_DRH)
+check([(d["file"], d["gma"], d["kind"], d["skipped"]) for d in _drd] == [("GMA6_DFCExpRep_2021.pdf", 6, "explanatory report", False), ("GMA6_DFCResolution_2021.pdf", 6, "resolution", False),
+      ("GMA14_DFCExpRep_Appendices_2021.zip", 14, "other", True), ("GMA3_DFCExpRep_Capitan_2021.pdf", 3, "explanatory report", False), ("GMA8_DFCExpRep_TechMemo1_2021.pdf", 8, "technical memo", False)]
+      and _bdp.scope_of("GMA3_DFCExpRep_Pecos-ETP_2021.pdf") == "Pecos ETP" and _bdp.scope_of("GMA10_DFCExpRep_FreshEdwardsNorthern_2021.pdf") == "Fresh Edwards Northern" and _bdp.scope_of("GMA6_DFCExpRep_2021.pdf") is None,
+      f"the joint-planning page's documents are typed by file name and the summaries are not listed; appendices and zips are marked skipped ({[(d['file'], d['kind'], d['skipped']) for d in _drd]})")
+_DRP = ["Section 1\nThe table following shows the Desired Future conditions.\nAQUIFER      POD   COUNTY / COUNTIES        Adopted DFC\nBLAINE             Childress - N of Red River   9 ft decline from 2010 - 2080\n"
+        "                   Collingsworth                9 ft decline from 2010 - 2080\n                   Cottle                       2 ft decline from 2010 - 2080\n                   Stonewall                    Not Relevant\nSEYMOUR      1     Childress, Collingsworth     33 ft decline from 2010 - 2080\n\n"
+        "The desired future condition was adopted on October 14, 2021 by the districts.\nTable 1. Adopted desired future conditions by county\n",
+        "Table 1 ........ 5\nGMA 3 adopted a desired future condition for the Rustler Aquifer on August 9, 2010 as follows:\nTotal net decline at the end of the fifty-year period in 2060 shall not exceed two hundred (200) feet below water levels in 2010.\n\n"
+        "The DFC for the High Plains was 50 percent of storage remaining after 50 years."]
+_drc = _bdp._county_names(); _drv = _bdp._aquifer_vocab()
+_drq = _bdp.quantified(_DRP, _drc, _drv)
+check([(q["page"], q["value"], q["kind"], q["counties"], q["aquifers"][:1], q.get("aquifer_inherited", False), q["period"]) for q in _drq]
+      == [(1, 9.0, "feet of drawdown", ["Childress"], ["Blaine"], False, [2010, 2080]), (1, 9.0, "feet of drawdown", ["Collingsworth"], ["Blaine"], False, [2010, 2080]),
+          (1, 2.0, "feet of drawdown", ["Cottle"], ["Blaine"], True, [2010, 2080]), (1, 33.0, "feet of drawdown", ["Childress", "Collingsworth"], ["Seymour"], False, [2010, 2080]),
+          (2, 200.0, "feet below baseline water levels", [], ["Rustler"], False, None), (2, 50.0, "percent of storage remaining", [], [], False, None)],
+      f"feet of decline, feet below and percent of storage are read with the counties and aquifers on the line; the aquifer label carries down the table; 'N of Red River' is not Red River County ({[(q['value'], q['counties'], q['aquifers'], q.get('aquifer_inherited')) for q in _drq]})")
+_drs = _bdp.statements(_DRP); _drdt = _bdp.dates(_DRP); _drcap = _bdp.captions(_DRP)
+check(len(_drs) == 4 and _drs[0]["page"] == 1 and "adopted on October 14, 2021" in _drs[1]["text"] and _drs[3]["page"] == 2 and [(x["date"], x["page"]) for x in _drdt] == [("2021-10-14", 1), ("2010-08-09", 2)]
+      and _drcap == [{"table": "Table 1", "caption": "Adopted desired future conditions by county", "page": 1}] and _bdp.horizons(_drq, _drs) == [[2010, 2080]],
+      f"statements keep the page, adoption dates read beside adoption words, a TOC line is not a caption, horizons collect ({_drs[0]['text'][:60]} | {_drdt} | {_drcap})")
+_DRTMP = tempfile.mkdtemp(); _drpath = os.path.join(_DRTMP, "reports.json")
+with open(_drpath, "w", encoding="utf-8") as fh:
+    json.dump({"meta": {"retrieved": "2026-09-16"}, "documents": [{"file": "GMA6_DFCExpRep_2021.pdf", "gma": 6, "kind": "explanatory report", "scope": None, "pages": 27, "last_modified": "Mon, 18 Apr 2022 08:39:53 GMT",
+               "quantified": _drq[:4], "dates": _drdt[:1], "statements": _drs, "captions": _drcap}, {"file": "GMA6_DFCResolution_2021.pdf", "gma": 6, "kind": "resolution", "pages": 4, "last_modified": None, "quantified": [], "dates": [{"date": "2021-11-18", "page": 1, "text": "adopted"}]}]}, fh)
+_dr_path0 = _dr.PATH; _dr.PATH = _drpath; _dr.reload()
+_drl = _dr.clause(6, "Collingsworth")
+check(_drl == ("; the GMA 6 explanatory report (GMA6_DFCExpRep_2021.pdf; 27 pages; TWDB posting Mon, 18 Apr 2022; adoption dates named 2021-11-18, 2021-10-14) states for Collingsworth County: "
+               "Blaine: 9 ft of drawdown 2010–2080 (p. 1); Seymour: 33 ft of drawdown 2010–2080 (p. 1) — the districts' own report of their planning targets and "
+               "model results for the management area, read from the page cited; not a measurement at this parcel, not a permit and not a limit on a well")
+      and "Blaine (label carried from the table's first row): 2 ft of drawdown 2010–2080 (p. 1)" in _dr.clause(6, "Cottle")
+      and _dr.clause(6, "Stonewall").endswith("no line in it states a quantity beside Stonewall County") and _dr.clause(9, "Travis") == "" and [d["kind"] for d in _dr.documents("6")] == ["explanatory report", "resolution"],
+      f"the clause names the documents, postings, adoption dates and the rows naming the county with pages, and says what it is not: {_drl}")
+_dr.PATH = _dr_path0; _dr.reload()
+if os.path.exists(_dr.PATH):
+    _drm = _dr.meta()
+    check(_drm.get("documents", 0) >= 40 and _drm.get("quantified", 0) >= 150 and _drm.get("statements", 0) >= 1000 and 16 in (_drm.get("gmas") or []) and 5 not in (_drm.get("gmas") or [])
+          and "GMA 6 explanatory report" in _dr.clause(6, "Collingsworth") and "(p. 8)" in _dr.clause(6, "Collingsworth"),
+          f"the committed store holds the GMAs' documents (no GMA 5, which has no joint planning) and Collingsworth reads its page ({ {k: _drm.get(k) for k in ('documents', 'statements', 'quantified', 'dates')} })")
+
+# ---------------------------------------------------------------- GWDB well construction: screened and open intervals, blank casing, diameter, gravel pack, keyed by state well number
+import gwdbwell as _gwc                                               # noqa: E402
+_gwc_path = _gwc.PATH
+_gwx = {"meta": {"version": "test", "wells": 3},
+        "wells": {"0140301": {"county": "Dallam", "aquifer": "Ogallala", "open": [[125, 470, "screen"]], "blank_to": 125, "diameter_in": 16.0, "material": "steel"},
+                  "0200101": {"county": "Bexar", "aquifer": "Edwards", "open": [[245, 285, "screen"], [300, 305, "open hole"]], "blank_to": 245, "diameter_in": 6.0, "filter": [[240, 290]]},
+                  "0300101": {"county": "Bee", "aquifer": "Gulf Coast", "bore_to": 400}}}
+with open(os.path.join(_wtmp, "gwdb_construction.json"), "w", encoding="utf-8") as fh:
+    _jw.dump(_gwx, fh)
+_gwc.PATH = os.path.join(_wtmp, "gwdb_construction.json"); _gwc.reload()
+check(_gwc.construction("140301") == _gwx["wells"]["0140301"] and _gwc.construction(None) is None and _gwc.construction("9999999") is None,
+      "construction records are found by state well number, zero-padded when the caller dropped the leading zero")
+check(_gwc.clause("0140301") == "; that well is screened 125–470 ft, blank casing to 125 ft, 16-in steel (GWDB construction record) — how the well was built, not the aquifer's thickness or where water stands"
+      and _gwc.clause("0200101", "the sampled well") == "; the sampled well is screened or open 245–285 ft, 300–305 ft (open hole), blank casing to 245 ft, 6-in, gravel pack 240–290 ft (GWDB construction record) — how the well was built, not the aquifer's thickness or where water stands"
+      and _gwc.clause("0300101") == "; that well is bore to 400 ft (GWDB construction record) — how the well was built, not the aquifer's thickness or where water stands"
+      and _gwc.clause("9999999") == "" and _gwc.clause(None) == "",
+      "the construction clause reads intervals by kind, names the record and what it is not, and is silent without a record")
+_gwl = _slg.LINES["groundwater_evidence"]({"parcel.gw_checked_m": 3218.0, "parcel.gw_evidence": "level", "parcel.gw_source_vintage": "2026-09-15",
+                                            "parcel.gw_level_ft": 210.4, "parcel.gw_level_date": "2025-03-04", "parcel.gw_level_well_m": 900.0, "parcel.gw_level_well": "0140301", "parcel.gw_level_aquifer": "Ogallala", "parcel.gw_level_same_aquifer": True,
+                                            "parcel.gw_quality_well": "0200101", "parcel.gw_quality_well_m": 1500.0, "parcel.gw_quality_aquifer": "Edwards", "parcel.gw_quality_same_aquifer": False, "parcel.gw_nitrate_n_mgl": 2.1, "parcel.gw_nitrate_date": "2019-06-01"})
+check(_gwl is not None and "; that well is screened 125–470 ft, blank casing to 125 ft, 16-in steel (GWDB construction record)" in _gwl
+      and "; the sampled well is screened or open 245–285 ft, 300–305 ft (open hole)" in _gwl and _gwl.index("that well is screened") < _gwl.index("a sample from") < _gwl.index("the sampled well is"),
+      "the groundwater evidence line appends each cited well's construction after its own clause, the sampled well only when it differs")
+_gwl2 = _slg.LINES["groundwater_evidence"]({"parcel.gw_checked_m": 3218.0, "parcel.gw_evidence": "level", "parcel.gw_level_ft": 50.0, "parcel.gw_level_date": "2020-01-01", "parcel.gw_level_well_m": 100.0, "parcel.gw_level_well": "0300101", "parcel.gw_level_aquifer": "Gulf Coast", "parcel.gw_level_same_aquifer": True,
+                                             "parcel.gw_quality_well": "0300101", "parcel.gw_quality_well_m": 100.0, "parcel.gw_quality_aquifer": "Gulf Coast", "parcel.gw_quality_same_aquifer": True, "parcel.gw_nitrate_n_mgl": 1.0, "parcel.gw_nitrate_date": "2019-06-01"})
+check(_gwl2.count("(GWDB construction record)") == 1 and "bore to 400 ft" in _gwl2, "the same well cited twice gets one construction clause")
+_gwc.PATH = _gwc_path; _gwc.reload()
+if os.path.exists(_gwc.PATH):
+    _gwm = _gwc.meta()
+    check(_gwm.get("version") == "gwdb-construction-1" and int(_gwm.get("wells") or 0) >= 40000 and int(_gwm.get("with_open_interval") or 0) >= 30000 and _gwm.get("zip_sha256") and _gwm.get("zip_retrieved"),
+          "the committed construction store names its zip, retrieval time and counts")
+    _gwd = _gwc.construction("0140301")
+    check(_gwd is not None and _gwd.get("open") == [[125, 470, "screen"]] and _gwd.get("blank_to") == 125 and not any(k in _gwd for k in ("owner", "address", "driller")),
+          "the committed store carries intervals and no owner or driller fields")
+    check(all(all(x[0] <= x[1] for x in w.get("open", [])) for w in list(_gwc._load()["wells"].values())[:5000]), "open intervals are top-before-bottom")
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

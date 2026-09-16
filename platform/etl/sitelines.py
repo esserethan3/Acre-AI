@@ -38,6 +38,8 @@ import swapwatershed                                                        # no
 import ters                                                                # noqa: E402
 import swqm                                                                # noqa: E402
 import dfc                                                                 # noqa: E402
+import dfcreports                                                          # noqa: E402
+import gwdbwell                                                            # noqa: E402
 import gwcontam
 import outfalls
 import npdes                                                               # noqa: E402
@@ -862,8 +864,10 @@ def _gw_num(v, digits=1) -> str:
 def groundwater_evidence_line(r: dict) -> str | None:
     """What the nearest TWDB observation wells measured (gwdb_bulk): depth to
     water and its trend, one sample's chemistry against EPA's standards, a
-    pump test's yield. Every clause names the distance, the aquifer match and
-    the date, because the evidence is nearby, dated and not this parcel's."""
+    pump test's yield, and how each cited well was built (screened or open
+    intervals, blank casing, diameter — gwdbwell.py). Every clause names the
+    distance, the aquifer match and the date, because the evidence is nearby,
+    dated and not this parcel's."""
     if r.get("parcel.gw_checked_m") is None:
         return None
     vintage = r.get("parcel.gw_source_vintage") or ""
@@ -887,6 +891,7 @@ def groundwater_evidence_line(r: dict) -> str | None:
             s += f"; there the water level has been {way}, {abs(float(tr)):.1f} ft/yr over {int(frm)}–{int(frm) + int(yrs)} ({int(n)} annual medians)"
         else:
             s += "; too few years of readings there for a trend"
+        s += gwdbwell.clause(r.get("parcel.gw_level_well"), "that well")
         bits.append(s)
     if r.get("parcel.gw_quality_well") is not None:
         same = r.get("parcel.gw_quality_same_aquifer")
@@ -911,6 +916,8 @@ def groundwater_evidence_line(r: dict) -> str | None:
                  + (f"same aquifer ({aq})" if same else f"a DIFFERENT aquifer ({aq})") + f" held {'; '.join(parts)} (sampled {when})")
             if flags:
                 s += " — " + "; ".join(flags)
+            if r.get("parcel.gw_quality_well") != r.get("parcel.gw_level_well"):
+                s += gwdbwell.clause(r.get("parcel.gw_quality_well"), "the sampled well")
             bits.append(s)
     y = r.get("parcel.gw_yield_gpm")
     if y is not None:
@@ -1634,7 +1641,7 @@ def desired_future_conditions_line(r: dict) -> str | None:
         bits.append("declared non-relevant for planning here: " + ", ".join(dict.fromkeys(x["aquifer"] for x in nonrel)))
     if not bits:
         bits.append(f"no adopted condition names {cty} County or its district")
-    return head + ": " + " · ".join(bits) + tail
+    return head + ": " + " · ".join(bits) + dfcreports.clause(gmas[0], cty) + tail
 
 
 def recoverable_storage_line(r: dict) -> str | None:

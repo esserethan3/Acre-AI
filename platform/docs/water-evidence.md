@@ -87,6 +87,34 @@ on 2026-09-15. Texas adopts them for public systems at 30 TAC §290.104–.105
 and §290.118. None applies to a private well by law; the line says "above"
 and never "unsafe".
 
+### How the cited wells are built
+
+**Source.** The same GWDB zip's WellCasing, WellFilter and WellBoreHole
+tables (`build_gwdb_construction.py` → `data/water/gwdb_construction.json`,
+keyed by state well number; the meta records the zip's sha256 and retrieval
+time). Casing rows are kept by type: screen, perforated or slotted and open
+hole become open intervals with their top and bottom in feet below land
+surface; the deepest blank-casing bottom becomes `blank_to`; the first
+diameter and material are kept; WellFilter rows become gravel-pack
+intervals; the deepest WellBoreHole bottom becomes `bore_to`. Rows without
+both depths are dropped and counted in the meta (18,043 casing rows). Owner
+and driller columns are never read past the parser.
+
+**What a parcel gets.** Nothing new in the fields. The groundwater evidence
+line, which already names the state well number of the nearest measured
+well and of the nearest sampled well, appends each one's construction:
+"; that well is screened 125–470 ft, blank casing to 125 ft, 16-in steel
+(GWDB construction record) — how the well was built, not the aquifer's
+thickness or where water stands". A sampled well that is the same well as
+the measured one gets one clause; a well without a record gets none.
+
+**What it is not.** A screened interval is where one driller placed screen
+in one hole, as reported to TWDB, on the date it was built. It is not the
+aquifer's thickness, not the water level (that is the separate depth-to-
+water clause with its own date), not the productive zone under the parcel
+and not a specification for a new well. A well with only a bore depth had
+no casing rows filed, which says nothing about how it was completed.
+
 **Scoring.** Nothing in the readiness or persona scores reads these fields.
 A populated field is not a better site; a rule that uses this evidence has to
 say what a falling level or a censored arsenic result means for a stated
@@ -771,6 +799,40 @@ not a permit and not a limit on this parcel's pumping. The explanatory reports
 (`GMA{n}_DFCExpRep_2021.pdf`, on disk in `data/mag/raw/`) hold the
 district-by-district and outcrop/subcrop detail the summaries point to; they are
 not yet read.
+
+### The explanatory reports behind the conditions
+
+`build_dfc_reports.py --fetch` lists every document TWDB posts on its 2021
+joint-planning page per GMA — explanatory reports (27, one per GMA or per
+aquifer where a GMA filed several), resolutions (6), non-relevant-aquifer
+documentation (5) and technical memos (3) — streams each PDF to disk,
+converts it to text with `pdftotext -layout` so page breaks survive,
+records URL, bytes, SHA-256, Last-Modified and page count in a manifest,
+and deletes the PDF; the 8 appendices and zip bundles (model files, up to
+1.7 GB) are listed and not fetched. The fetch is resumable through the
+manifest. `--build` (`build_dfc_reports_parse.py`) keeps per document:
+table captions with pages; every paragraph that speaks of a desired
+future condition and carries a number or an adoption word, verbatim; every
+line stating a quantity in the DFC vocabulary — "9 ft decline from 2010 -
+2080", "50 percent of storage remaining", "two hundred (200) feet below
+water levels" — with the counties and aquifers the line names (an aquifer
+label at the head of a table is carried down its rows and flagged as
+carried; "N of Red River" is a river, not the county), the period named,
+and the page; dates named beside an adoption word; planning horizons; and
+the aquifers named. `data/water/dfc_reports.json` holds 41 documents,
+1,311 statements, 206 quantified rows and 304 date mentions.
+
+The `desired_future_conditions` line appends, from `dfcreports.py`: "; the
+GMA 6 explanatory report (GMA6_DFCExpRep_2021.pdf; 27 pages; TWDB posting
+Mon, 18 Apr 2022; adoption dates named …) state for Collingsworth County:
+Blaine (label carried from the table's first row): 9 ft of drawdown
+2010–2080 (p. 8); Seymour: 33 ft of drawdown 2010–2080 (p. 8) — the
+districts' own report of their planning targets and model results for the
+management area, read from the page cited; not a measurement at this
+parcel, not a permit and not a limit on a well", or that the reports hold
+the justification and no line states a quantity beside the county. The
+verbatim statements and captions stay in the store for a detail view; the
+line reads only rows naming the county. Nothing scores it.
 
 ## Total estimated recoverable storage (TWDB per-GMA reports) — the volume in storage, by county and aquifer
 

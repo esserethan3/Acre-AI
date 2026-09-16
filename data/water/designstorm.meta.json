@@ -1,0 +1,34 @@
+{
+ "acknowledgement": "NOAA/National Weather Service, Office of Water Prediction, Hydrometeorological Design Studies Center (HDSC)",
+ "atlas": "NOAA Atlas 14 Volume 11 (Texas), published 2018-09-26",
+ "cells_with_values": {
+  "10": 957338,
+  "100": 957338,
+  "2": 957338,
+  "25": 957338,
+  "500": 957338
+ },
+ "crs": "NAD83 geographic (EPSG:4269), cells 30 arc-seconds, row 0 at the north edge",
+ "duration": "24-hour",
+ "header": {
+  "cellsize": 0.008333333,
+  "ncols": 1579.0,
+  "nrows": 1282.0,
+  "xllcorner": -106.654166667,
+  "yllcorner": 25.829166667
+ },
+ "nodata": -1,
+ "note": "a depth for a grid cell about 800 m across, not a drainage design and not a flood finding",
+ "retrieved": "2026-09-16",
+ "return_periods_years": [
+  2,
+  10,
+  25,
+  100,
+  500
+ ],
+ "series": "partial duration series estimates (per NOAA's grid metadata); 90% confidence limits not carried",
+ "source": "https://hdsc.nws.noaa.gov/pub/hdsc/data/tx/tx{ari}yr24ha.zip",
+ "units": "hundredths of an inch (NOAA's thousandths rounded); -1 where NOAA's grid is missing",
+ "version": "designstorm-1"
+}

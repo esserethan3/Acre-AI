@@ -163,6 +163,7 @@ python3 platform/bulk/build_reservoirs.py [--no-download]   # TWDB Water Data fo
 python3 platform/bulk/build_drought.py [--no-download] [--weeks N]   # US Drought Monitor county statistics for Texas, the latest 13 weekly maps → data/water/drought.json; the drought line reads the parcel's county at render time
 python3 platform/bulk/build_impaired.py [--no-download]   # TCEQ Integrated Report impaired stream segments and reservoirs (303(d)) with simplified geometry → data/water/impaired.json; the impaired line finds the nearest at render time
 python3 platform/bulk/build_springs.py [--no-download]   # USGS NWIS: every registered Texas spring with coordinates and local aquifer code → data/water/springs.json; the springs line finds the nearest at render time
+python3 platform/bulk/build_designstorm.py [--no-download]   # NOAA Atlas 14 Vol. 11: 24-hour rainfall grids for the 2/10/25/100/500-year return periods → data/water/designstorm.npz; the design-storm line reads the centroid's cell at render time
 python3 platform/bulk/build_fiber.py                # FCC Form 477 fiber-to-the-premises by 2010 census block (fiber_bulk stamps it)
 python3 platform/bulk/roll_diff.py --county Llano [--vintage 2023]   # the roll against the earlier StratMap vintage: new, changed hands, turnover within a mile
 python3 platform/bulk/roll_diff.py --tenure --counties Llano,Burnet --skip-done   # the tenure bracket against the 2019 and 2022 vintages (ownership.tenure_min/max_years)

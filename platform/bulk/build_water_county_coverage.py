@@ -32,7 +32,7 @@ OUT_JSON = os.path.join(W, "county_coverage.json")
 OUT_MD = os.path.join(ROOT, "platform", "docs", "water-county-coverage.md")
 COUNTIES = os.path.join(ROOT, "data", "boundaries", "tx_counties.geojson")
 GWDB_WELLS = os.path.join(ROOT, "data", "gwdb", "wells.parquet")
-STATEWIDE = ("State water plan 2022 and 2027 (county tables)", "Water use survey estimates by county and category (2000 onward)", "Groundwater pumpage estimates by county, aquifer and category (1980 onward)", "Drought Monitor (county shares, weekly)", "NOAA Atlas 14 design storms (grid)",
+STATEWIDE = ("State water plan 2022 and 2027 (county tables)", "Water use survey estimates by county and category (2000 onward)", "Groundwater pumpage estimates by county, aquifer and category (1980 onward)", "Water use by source — groundwater, surface water and reuse (2000 onward)", "Drought Monitor (county shares, weekly)", "NOAA Atlas 14 design storms (grid)",
              "CCN release screening (county rules)", "Rainfall normals, evaporation quads, planning areas (overlays)")
 DATASETS = (   # key, label, store file, how the county is found
     ("gwdb_wells", "GWDB observation wells", "gwdb/wells.parquet", "county field"),
@@ -41,6 +41,8 @@ DATASETS = (   # key, label, store file, how the county is found
     ("gwdb_lithology", "GWDB wells with a driller's log", "gwdb_lithology.json", "county field"),
     ("usgs_gw_sites", "USGS-measured groundwater sites", "usgs_gwlevels.json", "county field"),
     ("wqp_stations", "Water Quality Portal stations with results", "wqp_stations.json", "county field"),
+    ("wqp_measured", "portal stations with a screened measurement", "wqp_results.json via wqp_stations", "county field"),
+    ("flow_sites", "gauges and springs with flow statistics", "flow_stats.json", "point"),
     ("bracs_wells", "BRACS salinity records", "bracs.json", "county field, else point"),
     ("pws_sources", "PWS source wells and intakes", "pws_sources.json", "point"),
     ("pws_restrictions", "systems reporting restrictions", "pws_restrictions.json", "county field"),
@@ -144,9 +146,16 @@ def count(cs: Counties) -> tuple[dict, dict]:
     for w in (d or {}).get("sites", []):
         add("usgs_gw_sites", cs.named(w.get("county")) or cs.at(w.get("lat"), w.get("lon")))
     d = _load("wqp_stations.json")
+    measured = set(((_load("wqp_results.json") or {}).get("stations") or {}))
     for w in (d or {}).get("stations", []):
         if (w.get("results") or 0) > 0:
-            add("wqp_stations", cs.named(w.get("county")) or cs.at(w.get("lat"), w.get("lon")))
+            n = cs.named(w.get("county")) or cs.at(w.get("lat"), w.get("lon"))
+            add("wqp_stations", n)
+            if w.get("id") in measured:                          # the station's own results for a screened characteristic
+                add("wqp_measured", n)
+    d = _load("flow_stats.json")
+    for site in ((d or {}).get("sites") or {}).values():
+        add("flow_sites", cs.at(site.get("lat"), site.get("lon")))
     d = _load("bracs.json")
     for w in (d or {}).get("wells", []):
         n = cs.named(w.get("county")) or cs.at(w.get("lat"), w.get("lon"))

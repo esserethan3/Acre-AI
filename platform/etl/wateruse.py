@@ -79,4 +79,58 @@ def line(name) -> str | None:
     upd = m.get("twdb_updated") or "undated"
     return (f"county water use: {'; '.join(parts)} (TWDB water use survey estimates and adopted regional plan projections, TWDB data of {upd}, "
             f"read {m.get('retrieved') or 'undated'}) — county totals of what TWDB estimates each category used, survey responses and TWDB's estimates for "
-            "non-respondents together, and planning demand for the decades ahead; never a permit, a supply, or this parcel's use")
+            "non-respondents together, and planning demand for the decades ahead; never a permit, a supply, or this parcel's use") + source_clause(name)
+
+
+# ---- where that water came from (build_water_use_sources.py) ---------------
+SOURCES_PATH = os.path.join(ROOT, "data", "water", "water_use_sources.json")
+SRC_ORDER = ("municipal", "manufacturing", "mining", "steam-electric", "irrigation", "livestock")
+
+
+@functools.lru_cache(maxsize=1)
+def _sources() -> tuple[dict, dict]:
+    if not os.path.exists(SOURCES_PATH):
+        return {"meta": {}, "counties": {}}, {}
+    with open(SOURCES_PATH, encoding="utf-8") as fh:
+        d = json.load(fh)
+    return d, {re.sub(r"[^a-z0-9]", "", k.lower()): k for k in d.get("counties") or {}}
+
+
+def reload_sources() -> None:
+    _sources.cache_clear()
+
+
+def sources_meta() -> dict:
+    return _sources()[0].get("meta") or {}
+
+
+def sources(name) -> dict | None:
+    """{year: {"population": n, category: [total, groundwater, surface water, reuse]}} for a county, or None."""
+    d, keys = _sources()
+    k = re.sub(r"[^a-z0-9]", "", str(name or "").lower().replace("county", ""))
+    n = keys.get(k)
+    return (d.get("counties") or {}).get(n) if n else None
+
+
+def source_clause(name) -> str:
+    """'; in 2024 that water came 62% from groundwater, 38% from surface water …' or ''."""
+    c = sources(name)
+    if not c:
+        return ""
+    year = max(c)
+    rec = c[year]
+    gw = sum(v[1] for k, v in rec.items() if k != "population")
+    sw = sum(v[2] for k, v in rec.items() if k != "population")
+    ru = sum(v[3] for k, v in rec.items() if k != "population")
+    tot = gw + sw + ru
+    if tot <= 0:
+        return ""
+    bits = [f"{gw / tot:.0%} groundwater", f"{sw / tot:.0%} surface water"]
+    if ru:
+        bits.append(f"{ru / tot:.0%} reuse ({af(ru)})")
+    lead = [f"{k} {'mostly groundwater' if v[1] > v[2] and v[1] > v[3] else 'mostly surface water' if v[2] > v[1] and v[2] > v[3] else 'mostly reuse' if v[3] > v[1] and v[3] > v[2] else 'split evenly'}"
+            for k, v in sorted(((k, v) for k, v in rec.items() if k != "population" and sum(v[1:]) > 0), key=lambda kv: -kv[1][0])[:2]]
+    pop = rec.get("population")
+    return (f"; in {year} that water came {', '.join(bits)}" + (f" — {'; '.join(lead)}" if lead else "")
+            + (f"; the survey counted {pop:,} people in the county" if pop else "")
+            + " (TWDB water use survey county report with reuse) — where the water came from, not a permit, and reuse is water used again after treatment, not a new supply")

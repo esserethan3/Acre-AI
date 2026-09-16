@@ -118,6 +118,7 @@ The per-county view — which of these stores hold records in each of the
 | 2027 plan data summary workbook (v1, from the 2026 adopted regional plans) | TWDB rwp-database | `data/water/swp_2027.json` | 254 counties; demand, supply, need, strategies, projects, sources | v1 · 2026-09-16 | integrated | `water_plan` line's 2027 clause |
 | Regional water planning areas | TWDB | overlay `rwpa` | 16 | 2014 file | integrated | `rainfall.planning_area` |
 | Historical water use estimates by county and category (2000–2024) with the adopted 2026 regional plan demand projections (2030–2080) | TWDB planning-data dashboard workbook `HistoricalUseAndProjections.xlsx` (TWDB data of 2026-09-01) | `data/water/water_use.json` | 254 counties × 6 categories, 71,850 WUS rows and 7,524 projection rows summed over region splits | annual · 2026-09-16 | integrated (county and category totals; the per-entity/WUG detail, reuse split and pre-2000 series remain in the WU_REP ReportViewer, manual) | `water_use` line |
+| Water use by SOURCE — groundwater, surface water and reuse per county, category and year | TWDB Water Use Survey report `SumFinal_CountyReportWithReuse` (same report viewer, year dropdown) | `data/water/water_use_sources.json` (per-year CSVs under `data/water/raw/water_use_sources/`, not committed) | 254 counties × 6 categories × 25 years (2000–2024), with the population the survey counted; every year, category and the population reconcile exactly against the statewide totals the report repeats on each row | periodic refresh · read 2026-09-16 | integrated (source split clause on the water_use line) | `water_use` line |
 | Historical groundwater pumpage estimates by county, aquifer and category (1980 onward) | TWDB Water Use Survey report `SumFinal_Groundwater_Pumpage` (Microsoft ReportViewer; the viewer's own Export → CSV, one request per year) | `data/water/gw_pumpage.json` (yearly CSVs and manifest under `data/water/raw/gw_pumpage/`, not committed) | 254 counties, 33 aquifer names, 42 years (the report holds no rows for 1981–1983; recorded in the manifest); a county-aquifer-year row per non-zero estimate | periodic refresh · report run 2026-09-16 | integrated (county line with the mapped aquifer's split and history; where pumped, kept apart from where used) | `groundwater_pumpage` line |
 | Water loss audits (utility water balance: system input, purchased and wholesale volumes, connections, population, main miles, apparent and real losses, ILI, GPCD, costs, validity score) | TWDB historical water-loss audit workbook (2015–2024, a sheet per year) | `data/water/water_loss.json` | 2,706 systems, 9,744 audits; every PWS id joins SDWIS | 2026-09-16 (annual; TWDB re-posts the workbook) | integrated | `water_system` line |
 | Water conservation annual reports | TWDB | — | — | annual | researched (the conservation dashboard's sources are per-report PDFs; no bulk table found 2026-09-16) | — |
@@ -142,6 +143,13 @@ The per-county view — which of these stores hold records in each of the
    `build_gw_pumpage.py` now fetches the groundwater pumpage report this
    way; the same route is open for the county-with-reuse and pre-2000
    reports (not yet fetched).
+   Update 2026-09-16: the county-with-reuse report (2000–2024) is now
+   fetched this way by `build_water_use_sources.py`. `Pre2000_County`
+   (1974–1999) is NOT: it takes no parameters, so the viewer renders it
+   through an asynchronous callback and a plain form post never yields
+   an export link — the page returns with no `ExportUrlBase`. Driving
+   that callback is the remaining blocker for the pre-2000 series;
+   nothing was bypassed and no request was sent.
    `build_water_use.py` will read them (not yet written; the file layout is
    read from the first file the user drops in `incoming/water_use/`).
 2. **Drinking Water Viewer per-system detail** for any system whose

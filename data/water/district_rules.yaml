@@ -557,3 +557,19 @@ districts:
     source_url: "https://www.texanagcd.org/files/a291276f5/TGCD+-+Rules+of+the+District+-+Adopted+20241017.pdf"
     as_of: "2024-10-17"
     status: VERIFIED
+  "Reeves County Groundwater Conservation District":
+    production_limit_afy_per_acre: 6.00
+    basis: "Rule 11.A: 'Unless a smaller amount is requested, the amount of annual maximum production specified in the Historic Use or Operating Permit from all aquifers shall not exceed in any calendar year 6 acre feet per contiguous acres of land from all non-exempt wells owned or operated by the applicant as designated in the permit application.'"
+    applies_to: "all non-exempt wells owned or operated by the applicant, aggregated against the contiguous acreage designated in the permit application — a per-applicant ceiling, not a per-well one"
+    bounded_by_the_well: "Rule 11.A continues: 'Notwithstanding the 6 acre-feet per acre per year maximum allowable production, the maximum annual quantity of groundwater that may be withdrawn ... shall be no greater than the amount the well(s) subject to the permit are capable of producing.' The permit is the LESSER of the per-acre figure and what the wells can actually yield, so acreage alone does not establish the volume"
+    grandfathered_above_the_cap: "Rule 11.A.1 lets a Historic Use Well be permitted for MORE than 6 AF/acre, up to the maximum beneficially used without waste in any 12-month period before the rules took effect, proved by meter, energy records, nozzle packages, cropping, FSA records or a metered Verification Period beginning no later than September 1, 2028. That is a ceiling on use already established and is not available to a new applicant, so no number is recorded for it here"
+    utility_basis_may_not_be_acreage: "for a retail public water utility Rule 11.A says the District 'will consider the service needs and service area within Reeves County ... in addition to or in lieu of surface area owned or operated'. Where it is in lieu, the per-acre figure is not the basis of that permit at all"
+    permit_threshold_afy_per_acre: 6.00
+    permit_threshold_means: "the same 6 AF/acre is also the point at which an application must carry more evidence — Rule 10 requires applications for volumes greater than 6 AF/acre to include the material in Rule 11.A.1 or 11.A.2. Here the threshold and the cap are the same figure, which is not true of every district"
+    not_an_entitlement: "the rule caps what may be SPECIFIED in a permit 'unless a smaller amount is requested', and binds it to demonstrated well capability; it does not grant six acre-feet per acre to anyone holding land"
+    exempt_gpd: 25000
+    export: "not read in this pass"
+    source_title: "Reeves County GCD Rules, amended August 20, 2026, effective September 1, 2026"
+    source_url: "https://reevescountygcd.org/wp-content/uploads/2026/08/Reeves-County-GCD-Rules-August-2026-1.pdf"
+    as_of: "2026-09-01"
+    status: VERIFIED

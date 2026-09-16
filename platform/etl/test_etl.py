@@ -11079,6 +11079,26 @@ check(_dir["meta"]["rules_held"] == sum(1 for _a in _dir["districts"]
                                         if _a["rules_status"] != "NOT_RESEARCHED"),
       f"and the headline count is the number of authorities actually held ({_dir['meta']['rules_held']})")
 
+# ---- Reeves County: a cap bounded by the well, and a larger historic figure with no number
+_rv = _ruls.get("Reeves County Groundwater Conservation District") or {}
+check(_rv.get("production_limit_afy_per_acre") == 6.00 and _rv.get("status") == "VERIFIED",
+      "Reeves County's Rule 11.A cap is six acre-feet per contiguous acre, read from the rules")
+check("no greater than the amount the well(s) subject to the permit are capable of producing"
+      in _rv.get("bounded_by_the_well", ""),
+      "and the rule's own sentence binding it to what the wells can actually yield is quoted")
+# The historic-use allowance goes ABOVE the cap but has no stated figure. Inventing
+# one, or leaving the cap looking like the ceiling for everyone, are both wrong.
+check("not available to a new applicant" in _rv.get("grandfathered_above_the_cap", ""),
+      "the historic-use allowance above the cap is marked as unavailable to a new applicant")
+check(not any(k.startswith("grandfathered_ceiling") for k in _rv),
+      "and carries no invented number, because the rules state none — it is whatever was historically used")
+# Threshold and cap coincide here; elsewhere they do not, so the store says so.
+check(_rv.get("permit_threshold_afy_per_acre") == _rv.get("production_limit_afy_per_acre")
+      and "not true of every district" in _rv.get("permit_threshold_means", ""),
+      "its evidence threshold and its cap are the same figure, and the store says that is not the general case")
+check("in lieu" in _rv.get("utility_basis_may_not_be_acreage", ""),
+      "and a retail public water utility may be permitted on service area instead of acreage")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

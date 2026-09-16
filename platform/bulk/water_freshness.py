@@ -113,12 +113,35 @@ def _failures() -> dict:
     return out
 
 
+def _failures_last_recorded() -> dict:
+    """The failures this file recorded the last time it was built.
+
+    The fetchers' manifests live under data/water/raw/, which is not in git, so
+    a fresh checkout — CI's, or anyone else's — cannot see them and would
+    render a document with the failures silently dropped. freshness.json is
+    committed and already carries each store's failures, so they are carried
+    forward from there. Dropping a record of an incomplete retrieval because
+    the machine reading it never ran the fetcher would turn a known gap into
+    no gap at all.
+    """
+    try:
+        with open(OUT, encoding="utf-8") as fh:
+            prev = json.load(fh)
+    except (OSError, ValueError):
+        return {}
+    out = {}
+    for r in prev.get("stores") or []:
+        if isinstance(r, dict) and r.get("failures"):
+            out[str(r.get("store", "")).replace(".json", "").replace(".meta", "")] = r["failures"]
+    return out
+
+
 def rows(today: _dt.date | None = None) -> tuple[list[dict], dict]:
     today = today or _dt.date.today()
     with open(DECL, encoding="utf-8") as fh:
         decl = yaml.safe_load(fh)
     default_days = (decl.get("defaults") or {}).get("recheck_days", 180)
-    fails = _failures()
+    fails = _failures() or _failures_last_recorded()
     out = []
     for name, d in sorted(decl["stores"].items()):
         path = os.path.join(WATER, name)
@@ -165,6 +188,10 @@ def rows(today: _dt.date | None = None) -> tuple[list[dict], dict]:
     out.sort(key=lambda r: (ORDER.index(r["status"]) if r["status"] in ORDER else 0, r["store"]))
     meta = {"built": today.isoformat(), "declarations": DECL.replace(ROOT + os.sep, ""),
             "stores": len(out), "by_status": dict(Counter(r["status"] for r in out)),
+            "failures_read_from": (
+                "the fetchers' own manifests under data/water/raw/, which are not in git; where they are "
+                "absent the failures recorded in this file at the last build are carried forward, so a "
+                "checkout that never ran the fetchers reports the known gaps rather than none"),
             "note": ("published, retrieved and refreshed are three different dates and are never merged. "
                      "A recheck interval is this platform's decision, not the source's promise.")}
     return out, meta
@@ -237,6 +264,10 @@ def render(rs: list[dict], meta: dict) -> str:
         A("A store can be current and still incomplete. These are the parts the fetcher could not get, "
           "recorded by its own manifest. The last valid dataset was kept in every case — every store here "
           "is published by atomic replace, so a failed build leaves the previous file untouched.")
+        A("")
+        A("The manifests these come from are not in git. Where they are absent — a fresh checkout, CI — the "
+          "failures recorded in `data/water/freshness.json` at the last build are carried forward, so this "
+          "section never shrinks to nothing merely because the machine reading it never ran the fetcher.")
         A("")
         for r in bad:
             f = r["failures"]

@@ -10441,6 +10441,29 @@ if os.path.exists(_fresh_decl):
               f"({len(_frs)} stores) — re-run it after refreshing a store")
         check("not a promise by the source" in _fcomm,
               "and the doc says a recheck interval is ours, not the source's promise")
+        # The doc is checked against a re-render on every push, and CI checks
+        # out a tree without data/water/raw/, which is gitignored. The failure
+        # section used to be built only from the manifests in there, so the
+        # committed doc was unreproducible anywhere but the machine that ran
+        # the fetchers: CI rendered the section away and the equality above
+        # failed on every commit for reasons that had nothing to do with the
+        # commit. Re-render with that directory absent and hold the two
+        # outcomes that matter — the doc still matches, and the known gaps are
+        # still named.
+        _real_raw = _wf.RAW
+        try:
+            _wf.RAW = os.path.join(_REPO, "data", "water", "raw-absent-on-a-fresh-checkout")
+            _rs_ci, _meta_ci = _wf.rows()
+            _doc_ci = _wf.render(_rs_ci, _meta_ci)
+        finally:
+            _wf.RAW = _real_raw
+        check(_unst(_doc_ci) == _unst(_fcomm),
+              "and it renders the same on a checkout without data/water/raw/, which is gitignored — "
+              "CI must be able to reproduce the doc it is asked to verify")
+        _bad = [r for r in _frs if r.get("failures")]
+        check(not _bad or "## Retrievals that failed" in _doc_ci,
+              f"a retrieval that failed is still named there, carried forward from freshness.json "
+              f"({len(_bad)} store(s)) — an unreadable manifest must not turn a known gap into none")
 
 # ---- entity pumpage: acquired under the source's own identifier, attached to nothing
 #

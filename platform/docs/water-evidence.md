@@ -1656,5 +1656,23 @@ permitted rights. So `production_limit_afy_per_acre` is null,
 `not_a_district_cap` says why, and nothing is stated about how much a new
 user could obtain, because that permit system has not been read here.
 
-The store now holds 25 of the 101 authorities and the statewide backlog
-stands at 76 — 13 VERIFIED, 8 NO_CAP, 1 PARTIAL, 3 REPORTED.
+A third batch of four added a fifth kind. Kimble County GCD's Rule 3.204
+makes two acre-feet per acre the point at which an application "shall be
+accompanied by a hydrogeological report" — the same shape as Sterling's, and
+recorded the same way. Pecan Valley GCD's Rule 8.1 is different again: above
+one-half acre-foot per surface acre a permit "shall contain specific
+monitoring and performance criteria", and the Board "may, if good cause is
+shown, authorize increased groundwater production amounts". That is neither
+a cap nor a quantity granted but the point at which conditions attach, so it
+has its own field, `conditions_threshold_afy_per_acre`. Medina County GCD
+allocates by aquifer under § 5.9 — two acre-feet per acre from the
+Carrizo-Wilcox, one from the Trinity, one-half where none of the three named
+aquifers is the source — and for the Leona Gravel sets no per-acre figure at
+all, which `leona_gravel_note` says rather than borrowing one from a
+neighbouring clause. Sutton County UWCD's Rule 7.2 caps a permit at the lower
+of the well's tested capability and one acre-foot per acre, with a
+historical-use exception that is an existing-use allowance rather than
+something a new applicant may ask for.
+
+The store now holds 29 of the 101 authorities and the statewide backlog
+stands at 72 — 15 VERIFIED, 10 NO_CAP, 1 PARTIAL, 3 REPORTED.

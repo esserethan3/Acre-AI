@@ -37,6 +37,13 @@
 #   not_unlimited                  where the rules state no limit today but
 #                                  reserve one, so that null does not read as
 #                                  "as much as you like"
+#   conditions_threshold_afy_per_acre
+#                                  a per-acre figure above which a permit must
+#                                  carry monitoring and performance criteria.
+#                                  The Board may still authorise more, so it is
+#                                  neither a cap nor a quantity granted — it is
+#                                  the point at which conditions attach
+#                                  (Pecan Valley Rule 8.1)
 #   permit_threshold_afy_per_acre  a per-acre figure that only decides when an
 #                                  application needs more evidence. It is NOT a
 #                                  cap: Sterling County's rules say in terms
@@ -327,4 +334,56 @@ districts:
     source_title: "Edwards Aquifer Authority Rules, effective September 22, 2023"
     source_url: "https://www.edwardsaquifer.org/"
     as_of: "2023-09-22"
+    status: NO_CAP
+  "Sutton County Underground Water Conservation District":
+    production_limit_afy_per_acre: 1.00
+    basis: "Rule 7.2: for new wells and wells requiring a permit amendment, 'The Board may issue a permit for an amount the well is capable of producing based on the well test results, not to exceed one acre foot per year per acre of contiguous land owned by the same landowner'; and 'The maximum amount of any permit will be one acre foot of groundwater per acre of land per year unless historical use as described in Rule 7.2.1 requires otherwise'"
+    applies_to: "all non-exempt wells; the permitted amount is also bounded by what the well test shows the well can produce"
+    not_an_entitlement: "the rule caps the permit at the LOWER of the well's tested capability and one acre-foot per acre, and the District 'will only issue permits for beneficial use without waste'"
+    historical_use_exception: "Rule 7.2.1 can carry a permit above one acre-foot per acre where historical use requires it; that is an existing-use allowance, not something a new applicant may ask for"
+    exempt_gpd: 25000
+    export: "not read in this pass"
+    source_title: "Sutton County UWCD Amended District Rules, approved November 14, 2023"
+    source_url: "https://suttoncountyuwcd.org/"
+    as_of: "2023-11-14"
+    status: VERIFIED
+  "Medina County Groundwater Conservation District":
+    production_limit_afy_per_acre: 0.50
+    basis: "§ 5.9(b)(5): 'for wells capable of withdrawing water from aquifers other than the Carrizo-Wilcox, Trinity, or Leona Gravel, the maximum annual quantity of groundwater that may be withdrawn shall be no greater than one-half acre-foot multiplied by the number of contiguous acres of land within the District upon which the well is located that are owned or controlled by the well owner and that are assigned to the well.' § 5.9(c) sets a separate water allocation by aquifer: '(1) for a well that is capable of producing groundwater solely from the Carrizo-Wilcox Aquifer, the water allocation shall be two acre-feet per acre; (2) for a well that is capable of producing groundwater from the Trinity Aquifer, the water allocation shall be one acre-foot per acre, regardless of whether the well is also capable of producing groundwater from a source or sources other than the Trinity Aquifer.'"
+    production_limit_by_aquifer_afy_per_acre:
+      "Carrizo-Wilcox": 2.00
+      "Trinity": 1.00
+      "any aquifer other than Carrizo-Wilcox, Trinity or Leona Gravel": 0.50
+    applies_to: "operating permits; the scalar recorded is the residual case in § 5.9(b)(5), which is what applies where none of the three named aquifers is the source"
+    leona_gravel_note: "§ 5.9(b)(4): for the Leona Gravel Aquifer and uses other than irrigation the rules set no per-acre figure at all — the maximum is 'the amount of water necessary for beneficial use without waste for the applied-for purpose of use, and not to exceed the maximum demonstrated production capability of the well', decided by the board"
+    irrigation_note: "§ 5.9(b)(3): for a Carrizo-Wilcox irrigation permit applied for on or after 19 September 2012 the maximum is one and a half acre-feet multiplied by the acres irrigated — a different measure from the per-acre allocation in (c)"
+    exempt_gpd: 25000
+    export: "not read in this pass"
+    source_title: "Medina County GCD Rules, including amendments adopted through July 16, 2025"
+    source_url: "https://www.medinagcd.org/"
+    as_of: "2025-07-16"
+    status: VERIFIED
+  "Kimble County Groundwater Conservation District":
+    production_limit_afy_per_acre: null
+    basis: "the rules were read and set no per-acre production cap. Rule 3.204 uses a per-acre figure only to decide when an application must carry more evidence: an operating permit application 'proposing to produce groundwater for irrigation use and to produce a volume of groundwater greater than two acre-feet per acre of total irrigated acreage, as defined by Rule 101(71), shall be accompanied by a hydrogeological report', with the same two acre-feet per acre trigger for retail water utility service (per acre of total service area) and for filling a reservoir (per acre of reservoir surface), and a 25 acre-feet per year trigger for commercial or industrial use"
+    permit_threshold_afy_per_acre: 2.0
+    permit_threshold_means: "above this an application must include a hydrogeological report; it is not a cap and not an entitlement, and the rules read here state no ceiling on what the Board may permit"
+    applies_to: "operating permit and permit amendment applications"
+    exempt_gpd: 25000
+    export: "not read in this pass"
+    source_title: "Kimble County GCD Rules and Regulations, adopted 6 June 2022, re-adopted 16 October 2023"
+    source_url: "https://kimblecountygcd.org/"
+    as_of: "2023-10-16"
+    status: NO_CAP
+  "Pecan Valley Groundwater Conservation District":
+    production_limit_afy_per_acre: null
+    basis: "the rules were read and set no per-acre ceiling. Rule 8.1 makes one-half acre-foot per surface acre the level above which a permit carries conditions, not a limit: 'The Board may, if good cause is shown, authorize increased groundwater production amounts. Operating permits authorizing amounts of production in excess of one-half acre-foot per surface acre per annum shall contain specific monitoring and performance criteria ... appropriate to demonstrating that such well or well field can be operated so as not to (1) cause well interference on adjoining properties; (2) impact the usability of the groundwater; or (3) otherwise have a negative impact on groundwater availability and use outside the applicant's' property"
+    conditions_threshold_afy_per_acre: 0.5
+    conditions_threshold_means: "above this the Board may still authorise production, but the permit must carry monitoring and performance criteria. It is neither a cap nor a quantity granted: it is the point at which conditions attach"
+    applies_to: "operating permits"
+    exempt_gpd: 25000
+    export: "not read in this pass"
+    source_title: "Rules of the Pecan Valley GCD, first adopted 16 February 2004, revision adopted and effective 21 November 2023"
+    source_url: "https://pecanvalleygcd.org/"
+    as_of: "2023-11-21"
     status: NO_CAP

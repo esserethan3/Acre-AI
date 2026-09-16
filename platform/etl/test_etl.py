@@ -11099,6 +11099,34 @@ check(_rv.get("permit_threshold_afy_per_acre") == _rv.get("production_limit_afy_
 check("in lieu" in _rv.get("utility_basis_may_not_be_acreage", ""),
       "and a retail public water utility may be permitted on service area instead of acreage")
 
+# ---- a limit per use, and a limit per aquifer layer
+_wg = _ruls.get("Wintergarden Groundwater Conservation District") or {}
+check(_wg.get("production_limit_afy_per_acre") == 2.50,
+      "Wintergarden's cumulative Rule 7.2(f) ceiling is two and a half acre-feet per contiguous acre")
+_byuse = _wg.get("production_limit_by_use_afy_per_acre") or {}
+check("public_water_system" in _byuse and _byuse["public_water_system"] is None,
+      "and a public water system is present with a null, because Rule 7.2(d) permits it on demonstrated "
+      "need — a null that says 'not set by acreage', not a missing key")
+check("350 gallons per day per connection" in _wg.get("public_water_system_is_not_per_acre", ""),
+      "the allocation that replaces acreage for a municipal supply is quoted")
+check(all(v == 2.50 for k, v in _byuse.items() if v is not None),
+      f"and every use that IS set by acreage carries the same figure ({sorted(_byuse)})")
+check("economically necessary" in _wg.get("not_an_entitlement", ""),
+      "with the district's words that an industrial permit gets what is economically necessary, up to that maximum")
+
+_mm = _ruls.get("McMullen Groundwater Conservation District") or {}
+check(_mm.get("production_limit_afy_per_acre") == 0.50,
+      "McMullen's Rule 11(b) limit is half an acre-foot per acre")
+check("per AQUIFER LAYER" in _mm.get("per_aquifer_layer", ""),
+      "and the store says that figure is counted per aquifer layer, not per tract")
+check("understates" in _mm.get("per_aquifer_layer", "") and "overstates" in _mm.get("per_aquifer_layer", ""),
+      "naming both ways of getting it wrong, because a stackable limit fails in either direction")
+# 10 gpm/acre governs the pump; the year is capped 32x lower. Recomputed, not asserted.
+_eq3 = _mm["rate_limit_gpm_per_acre"] * 525600.0 / 325851.0
+check(_eq3 > 30 * _mm["production_limit_afy_per_acre"],
+      f"its 10 gpm/acre drilling limit ({_eq3:.2f} af/ac run flat out) is far above the annual half acre-foot, "
+      f"so the volume binds and the rate sizes the pump")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

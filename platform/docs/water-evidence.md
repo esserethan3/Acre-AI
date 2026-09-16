@@ -899,6 +899,49 @@ separate surveyed from estimated volumes, so the line says both are in
 the figure. Nothing scores it; the water plan line beside it carries the
 state plan's need and strategies.
 
+## Groundwater pumpage (TWDB water use survey estimates) — where groundwater was pumped
+
+**Source.** TWDB's "Historical Groundwater Pumpage" report
+(`SumFinal_Groundwater_Pumpage`, 1980 onward), a Microsoft ReportViewer
+form with a Year dropdown and an export menu, no login or CAPTCHA.
+`build_gw_pumpage.py --fetch` does per year what a browser does — opens
+the report, selects the year, presses View Report and follows the viewer's
+own Export → CSV link — pausing between years, and caches each CSV with a
+manifest (bytes, sha256, rows, fetch time, the report's own execution
+time). `--build` writes `data/water/gw_pumpage.json`: county → aquifer →
+year → [municipal, manufacturing, mining, steam-electric, irrigation,
+livestock] in acre-feet, all-zero rows dropped, county spellings
+canonicalised to the boundary file's. A year whose export holds
+no rows twice (1981, 1982 and 1983 at the report on 2026-09-16) is
+recorded in the manifest as empty at the source, not stored as zero.
+
+**What a parcel gets.** The `groundwater_pumpage` line, read at render
+time from the county and the parcel's aquifer names: "groundwater
+pumpage, Bastrop County: TWDB estimates 2024 pumping at … acre-ft from 4
+aquifers — Carrizo-Wilcox … acre-ft (municipal …, irrigation …) [mapped
+here]; Sparta …; Queen City …; … · the Carrizo-Wilcox row peaked at …
+acre-ft in 2011; 1980: … acre-ft, 2000: … acre-ft (TWDB water use survey
+groundwater pumpage estimates 1980–2024, report run 2026-09-16, read
+2026-09-16) — TWDB's estimate of where groundwater was pumped in the
+county that year, refreshed periodically; not where it was used, not a
+permit, not what remains in the aquifer, and not this parcel's
+entitlement". The mapped aquifer's row gets its category split and its
+history; other aquifers get their totals. The parcel's aquifer names
+(`Carrizo`, `Edwards`, `Edwards-Trinity`, `Hueco Bolson`, `Pecos Valley`)
+are matched to the report's (`CARRIZO-WILCOX`, `EDWARDS-BFZ`,
+`EDWARDS-TRINITY-PLATEAU`, `HUECO-MESILLA BOLSON`, `PECOS`) by an explicit
+alias table; no other match is attempted.
+
+**What it is not.** Pumpage is located where TWDB estimates water was
+pumped from the aquifer; the water-use line beside it is located where
+water was used, and the two differ wherever water is moved or sold. The
+figures are survey responses plus TWDB's estimates for irrigation,
+livestock, mining and non-respondents, refreshed periodically, so a
+year's figure can change between report runs (the manifest keeps the run
+time). A county's pumping is not a permit, not the aquifer's remaining
+storage, not a district's cap, and not what a parcel may pump. Nothing
+scores it.
+
 ## State water plan (TWDB 2022) — the county's projected demand and need
 
 `build_water_plan.py` reads the 2022 State Water Plan viewer's statewide

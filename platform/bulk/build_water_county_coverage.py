@@ -41,6 +41,8 @@ DATASETS = (   # key, label, store file, how the county is found
     ("gwdb_lithology", "GWDB wells with a driller's log", "gwdb_lithology.json", "county field"),
     ("gwdb_welltest", "GWDB wells with a recorded well test", "gwdb_welltest.json", "county field"),
     ("sdr_tech_wells", "driller-report wells with a level, test or strata record", "sdr_tech.json", "county field"),
+    ("pumpage_entities", "entities the water use survey records pumping groundwater here",
+     "entity_pumpage.json", "county field"),
     ("usgs_gw_sites", "USGS-measured groundwater sites", "usgs_gwlevels.json", "county field"),
     ("wqp_stations", "Water Quality Portal stations with results", "wqp_stations.json", "county field"),
     ("wqp_measured", "portal stations with a screened measurement", "wqp_results.json via wqp_stations", "county field"),
@@ -151,6 +153,17 @@ def count(cs: Counties) -> tuple[dict, dict]:
     d = _load("sdr_tech.json")
     for cty, row in ((d or {}).get("counties") or {}).items():
         add("sdr_tech_wells", cs.named(cty), row.get("wells") or 0)
+    d = _load("entity_pumpage.json")
+    # counted as surveyed entities, not rows: the store holds one row per reported
+    # source record and the same entity recurs every year it reported. Rows carrying
+    # the source's own NON-SURVEYED ESTIMATE are not an entity and are left out.
+    _epf = ((d or {}).get("meta") or {}).get("row_fields") or []
+    if _epf:
+        _isn, _iyr = _epf.index("survey_no"), _epf.index("year")
+        for cty, rows in ((d or {}).get("counties") or {}).items():
+            n = len({r[_isn] for r in rows} - {"0000000"})
+            if n:
+                add("pumpage_entities", cs.named(cty), n)
     d = _load("usgs_gwlevels.json")
     for w in (d or {}).get("sites", []):
         add("usgs_gw_sites", cs.named(w.get("county")) or cs.at(w.get("lat"), w.get("lon")))

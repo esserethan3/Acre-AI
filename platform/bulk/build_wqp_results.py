@@ -42,6 +42,9 @@ import sys
 import time
 import zipfile
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import storeio
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 RAW = os.path.join(ROOT, "data", "water", "raw", "wqp_results")
 MANIFEST = os.path.join(RAW, "manifest.json")
@@ -96,8 +99,7 @@ def _manifest() -> dict:
 
 def _save_manifest(m: dict) -> None:
     os.makedirs(RAW, exist_ok=True)
-    with open(MANIFEST, "w", encoding="utf-8") as fh:
-        json.dump(m, fh, indent=1, sort_keys=True)
+    storeio.write_json(MANIFEST, m, indent=1, sort_keys=True)
 
 
 def download(char: str, path: str, tries: int = 4) -> None:

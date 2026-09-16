@@ -36,6 +36,9 @@ import re
 import sys
 import time
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import storeio
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 RAW = os.path.join(ROOT, "data", "water", "raw", "gw_pumpage")
 MANIFEST = os.path.join(RAW, "manifest.json")
@@ -63,8 +66,7 @@ def _manifest() -> dict:
 
 def _save_manifest(m: dict) -> None:
     os.makedirs(RAW, exist_ok=True)
-    with open(MANIFEST, "w", encoding="utf-8") as fh:
-        json.dump(m, fh, indent=1, sort_keys=True)
+    storeio.write_json(MANIFEST, m, indent=1, sort_keys=True)
 
 
 def _hidden(text: str) -> dict:
@@ -215,8 +217,7 @@ def build(out_path: str = OUT) -> dict:
             "note": ("TWDB's estimate of groundwater pumped from each aquifer in each county, by category, produced from the annual Water Use Survey and the irrigation, livestock and mining estimates and refreshed periodically "
                      "(TWDB's page). Pumpage is located where water was pumped; water-use estimates are located where it was used, and the two differ where water is moved or sold. "
                      "Rows whose six categories are all zero are dropped. Not a permit, not what remains in the aquifer, not a parcel's entitlement.")}
-    with open(out_path, "w", encoding="utf-8") as fh:
-        json.dump({"meta": meta, "counties": counties}, fh, separators=(",", ":"), sort_keys=True)
+    storeio.write_json(out_path, {"meta": meta, "counties": counties}, sort_keys=True)
     print(f"→ {out_path}: {len(counties)} counties, {len(aquifers)} aquifers, {rows_n} county-aquifer-years over {years[0] if years else '-'}–{years[-1] if years else '-'}")
     return meta
 

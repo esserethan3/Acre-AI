@@ -1122,6 +1122,59 @@ not a statement that the same source is available to this parcel. Reuse
 in particular is water used again after treatment: counting it as new
 supply would double-count the water it came from. Nothing scores it.
 
+## Per-entity pumpage — acquired in full, attached to nothing
+
+**Source.** TWDB Water Use Survey report `SumFinal_CountyPumpage`, one
+county at a time through the same public report viewer as the county
+pumpage report, exported as the viewer's own CSV. 254 of 254 counties,
+185,261 rows, 2000 through 2024, in `data/water/entity_pumpage.json`.
+Each row is an entity's reported groundwater pumping in a county in a
+year: the aquifer, whether it was self-supplied or purchased, the seller
+where one is named, the well count where one is given, and the volume.
+
+**Why nothing on a parcel reads it.** Rows are keyed by TWDB's
+`SurveyNo`, the Water Use Survey's own identifier for a surveyed entity.
+A SurveyNo is not a TCEQ public water system number — different agency,
+different registry — and no authoritative crosswalk between the two is in
+hand. Thirty-four of them were tested against the PWS ids already held,
+with and without the `TX` prefix: none matched. Attaching these volumes
+to a water system by entity name would be a name match, and a name match
+is not a join. So the store carries `pws_linkage: unresolved`, and a
+test asserts that no site line, lead export or portal section reads it
+while that is true. The dataset is worth having under its own identifier
+now; the link is a separate piece of work with a separate standard of
+proof.
+
+**What established the unit.** The report labels the column `Pumpage` and
+states no unit anywhere on the page or in the export. Summing the entity
+gallons by county, year, aquifer and category and dividing by 325,851
+gallons per acre-foot reproduces the county pumpage store's published
+acre-feet on 53,541 of 53,628 comparable cells, to the acre-foot. That is
+what the unit rests on — a measurement, not a guess — and `--check` runs
+it again on demand and writes the result into the store.
+
+**What the 87 disagreements are.** Every one is irrigation; every one has
+the county report higher than the sum of the entities; they cluster in
+Jeff Davis, Madison, Gonzales, Presidio, Upton, Dallas and El Paso. That
+is TWDB's own two reports disagreeing about irrigation in those counties,
+and neither is adjusted here to make them agree. All 87 are listed in the
+store.
+
+**What a row does not say.** 60,372 rows carry SurveyNo `0000000`, which
+the source itself names `NON-SURVEYED ESTIMATE` — TWDB's estimate for
+pumping it did not survey. They are kept, flagged, and never counted as a
+surveyed entity. A well count of zero is the source's own zero, not a
+finding that there are no wells, and a blank is stored as null rather
+than as zero. Pumpage is located where the water was pumped, not where it
+was used or sold. It is not a permit, not a right, not what remains in
+the aquifer, and never a parcel's entitlement.
+
+**What the grain is.** One row as the report exports it, in source order.
+The exported columns do not uniquely identify a row: rows sharing all
+eight dimension values while reporting different volumes occur in the
+source, so the report is summarising a finer record it does not export.
+No unique key is invented here to paper over that.
+
 ## Well tests — what one well produced, and what kind of test said so
 
 **Source.** `WellTest`, the one table in the TWDB Groundwater Database

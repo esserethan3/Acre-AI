@@ -46,6 +46,9 @@ import sys
 import urllib.request
 import warnings
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import storeio
+
 VERSION = "wr-1"
 UA = "Mozilla/5.0 (ACRE AI; surface-water rights)"
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -189,8 +192,7 @@ def download(raw_dir: str, do_download: bool) -> dict:
                     stamp = _plain_day(resp.headers.get("Last-Modified"))
                 os.replace(path + ".part", path)
                 if stamp:
-                    with open(side, "w", encoding="utf-8") as fh:
-                        fh.write(stamp)
+                    storeio.write_text(side, stamp)
             except (OSError, ValueError) as exc:
                 print(f"  {name}: download failed ({exc}); using the copy on disk if any", file=sys.stderr)
         if stamp is None and os.path.exists(side):

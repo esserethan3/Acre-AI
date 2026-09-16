@@ -1,0 +1,305 @@
+# How often each water store's source republishes, and how often this platform
+# rechecks it.
+#
+# Two different facts live in every entry and must not be confused:
+#
+#   source_cadence  what the SOURCE does. `basis` says where that came from —
+#                   `source states` (the agency's own page or metadata says so,
+#                   quoted in `basis_note`), `observed` (read off the data, e.g.
+#                   the survey has gained exactly one year each autumn), or
+#                   `undeclared` (nobody here has established it, and the entry
+#                   carries no cadence at all rather than a guess).
+#   recheck_days    how often WE look. That is our decision, never the source's
+#                   promise, and it is deliberately shorter than the cadence for
+#                   sources that publish without announcing it.
+#
+# `one_off: true` marks an archive that will not be republished — a closed UCMR
+# monitoring cycle, a completed joint-planning round. A one-off store is never
+# stale; it is finished. It goes out of date only when a NEW cycle appears, and
+# `superseded_by` names what to watch for.
+#
+# An undeclared entry is a research task, not a failure. It says the recheck
+# interval has no established basis yet, and water_freshness.py lists them.
+as_of: "2026-09-16"
+defaults:
+  recheck_days: 180
+stores:
+  # ---- TWDB Water Use Survey: one further survey year is published each cycle
+  gw_pumpage.json:
+    source: TWDB Water Use Survey — historical groundwater pumpage
+    source_cadence: annual
+    basis: observed
+    basis_note: "the report's year dropdown has gained one further reporting year per cycle; TWDB states the estimates are refreshed periodically without naming a month"
+    recheck_days: 90
+    builder: "python3 platform/bulk/build_gw_pumpage.py --fetch --build"
+  water_use.json:
+    source: TWDB Water Use Survey — historical water use estimates
+    source_cadence: annual
+    basis: observed
+    recheck_days: 90
+    builder: "python3 platform/bulk/build_water_use.py"
+  water_use_sources.json:
+    source: TWDB Water Use Survey — county report with reuse
+    source_cadence: annual
+    basis: observed
+    recheck_days: 90
+    builder: "python3 platform/bulk/build_water_use_sources.py --fetch --build"
+  entity_pumpage.json:
+    source: TWDB Water Use Survey — per-entity county pumpage
+    source_cadence: annual
+    basis: observed
+    basis_note: "same survey and the same report viewer as gw_pumpage; the two reconcile to the acre-foot"
+    recheck_days: 90
+    builder: "python3 platform/bulk/build_entity_pumpage.py --fetch --build --check"
+
+  # ---- TWDB well databases
+  sdr_tech.json:
+    source: TWDB Submitted Drillers Reports, full database download
+    source_cadence: nightly
+    basis: source states
+    basis_note: "TWDB's drillers-database page states the download is refreshed nightly"
+    recheck_days: 90
+    builder: "curl the SDRDownload.zip, then python3 platform/bulk/build_sdr_tech.py"
+    note: "nightly at the source does not mean nightly here — a 0.82 GB rebuild for a day's new reports is not worth it; the recheck interval is ours"
+  gwdb_construction.json:
+    source: TWDB Groundwater Database, full download
+    source_cadence: undeclared
+    basis: undeclared
+    recheck_days: 180
+    builder: "python3 platform/bulk/build_gwdb_construction.py"
+  gwdb_lithology.json:
+    source: TWDB Groundwater Database, full download
+    source_cadence: undeclared
+    basis: undeclared
+    recheck_days: 180
+    builder: "python3 platform/bulk/build_gwdb_lithology.py"
+  gwdb_welltest.json:
+    source: TWDB Groundwater Database, WellTest table
+    source_cadence: undeclared
+    basis: undeclared
+    recheck_days: 180
+    builder: "python3 platform/bulk/build_gwdb_welltest.py"
+
+  # ---- planning cycles: five-yearly, and a completed round is finished
+  dfc_2021.json:
+    source: TWDB adopted desired future conditions, 2021 joint planning round
+    one_off: true
+    superseded_by: "the next joint-planning round's adopted DFCs (statute puts the cycle at five years)"
+    basis: source states
+    builder: "python3 platform/bulk/build_dfc.py"
+  dfc_reports.json:
+    source: TWDB explanatory reports, 2021 joint planning round
+    one_off: true
+    superseded_by: "the next round's explanatory reports"
+    basis: source states
+    builder: "python3 platform/bulk/build_dfc_reports.py && python3 platform/bulk/build_dfc_reports_parse.py"
+  swp_2022.json:
+    source: 2022 State Water Plan workbook
+    one_off: true
+    superseded_by: "already superseded as the current plan by the 2027 cycle; kept because the two cycles are not interchangeable"
+    basis: source states
+    builder: "python3 platform/bulk/build_swp_workbook.py --cycle 2022"
+  swp_2027.json:
+    source: 2027 State Water Plan workbook
+    source_cadence: "five-year planning cycle, revised within the cycle as regional plans are adopted"
+    basis: source states
+    recheck_days: 120
+    builder: "python3 platform/bulk/build_swp_workbook.py --cycle 2027"
+  water_plan.json:
+    source: 2022 State Water Plan statewide tables
+    one_off: true
+    superseded_by: "the 2027 cycle's statewide tables"
+    basis: source states
+    builder: "python3 platform/bulk/build_water_plan.py"
+
+  # ---- daily and near-real-time conditions
+  reservoirs.json:
+    source: Water Data for Texas — recent reservoir conditions
+    source_cadence: daily
+    basis: source states
+    recheck_days: 7
+    builder: "python3 platform/bulk/build_reservoirs.py"
+  reservoir_history.json:
+    source: Water Data for Texas — per-reservoir daily series
+    source_cadence: daily
+    basis: source states
+    recheck_days: 30
+    builder: "python3 platform/bulk/build_reservoir_history.py"
+  drought.json:
+    source: U.S. Drought Monitor county statistics
+    source_cadence: weekly
+    basis: source states
+    basis_note: "the Drought Monitor publishes each Thursday"
+    recheck_days: 7
+    builder: "python3 platform/bulk/build_drought.py"
+  flood_stages.json:
+    source: NWS flood categories for Texas gauges
+    source_cadence: "changed when a gauge's categories are revised, not on a schedule"
+    basis: observed
+    recheck_days: 180
+    builder: "python3 platform/bulk/build_floodstages.py"
+  pws_restrictions.json:
+    source: TCEQ public water system drought restrictions
+    source_cadence: "as systems enter and leave restrictions"
+    basis: observed
+    recheck_days: 14
+    builder: "python3 platform/bulk/build_pws_restrictions.py"
+
+  # ---- monitoring archives that grow continuously
+  wqp_results.json:
+    source: Water Quality Portal — results
+    source_cadence: "continuous; agencies submit on their own schedules"
+    basis: source states
+    recheck_days: 180
+    builder: "python3 platform/bulk/build_wqp_results.py"
+  wqp_stations.json:
+    source: Water Quality Portal — station period-of-record summaries
+    source_cadence: "continuous"
+    basis: source states
+    recheck_days: 180
+    builder: "python3 platform/bulk/build_wqp_stations.py"
+  usgs_gwlevels.json:
+    source: USGS Water Data OGC API — groundwater levels
+    source_cadence: "continuous for recorder sites, per visit for field measurements"
+    basis: source states
+    recheck_days: 90
+    builder: "python3 platform/bulk/build_usgs_gwlevels.py"
+  flow_stats.json:
+    source: USGS daily statistics service
+    source_cadence: "recomputed as the period of record grows"
+    basis: observed
+    recheck_days: 365
+    builder: "python3 platform/bulk/build_flow_stats.py"
+  usgs_aquifer_codes.json:
+    source: USGS Water Data OGC API — aquifer codes
+    source_cadence: "a code list; changes rarely"
+    basis: observed
+    recheck_days: 365
+    builder: "python3 platform/bulk/build_usgs_aquifer_codes.py"
+  dmr_flows.json:
+    source: EPA ECHO discharge monitoring reports, per fiscal year
+    source_cadence: "a new fiscal-year file each year; the current year's file is revised as reports arrive"
+    basis: source states
+    recheck_days: 90
+    builder: "python3 platform/bulk/build_dmr_flows.py --fy <year>"
+  npdes_permits.json:
+    source: EPA ECHO ICIS-NPDES permit extract
+    source_cadence: "the downloads are rebuilt on EPA's own schedule"
+    basis: undeclared
+    recheck_days: 180
+    builder: "python3 platform/bulk/build_npdes_permits.py"
+  ucmr.json:
+    source: EPA Unregulated Contaminant Monitoring Rule occurrence data
+    one_off: true
+    superseded_by: "UCMR 6, when EPA publishes its occurrence data; a closed cycle's archive is not revised"
+    basis: source states
+    builder: "python3 platform/bulk/build_ucmr.py"
+
+  # ---- registries and boundaries
+  gcd_directory.json:
+    source: TWDB groundwater conservation district information pages
+    source_cadence: "edited as districts change websites, adopt plans or are created"
+    basis: observed
+    recheck_days: 180
+    builder: "python3 platform/bulk/build_gcd_directory.py --build"
+  outfalls.json:
+    source: TCEQ outfalls viewer
+    source_cadence: undeclared
+    basis: undeclared
+    recheck_days: 180
+    builder: "python3 platform/bulk/build_outfalls.py"
+  gw_contamination.json:
+    source: TCEQ groundwater contamination viewer
+    source_cadence: "the Groundwater Protection Committee reports annually"
+    basis: source states
+    recheck_days: 180
+    builder: "python3 platform/bulk/build_gw_contamination.py"
+  pws_sources.json:
+    source: TCEQ public water system source wells and intakes
+    source_cadence: undeclared
+    basis: undeclared
+    recheck_days: 180
+    builder: "python3 platform/bulk/build_pws_sources.py"
+  water_rights.json:
+    source: TCEQ water rights database
+    source_cadence: undeclared
+    basis: undeclared
+    recheck_days: 180
+    builder: "python3 platform/bulk/build_water_rights.py"
+  water_loss.json:
+    source: TWDB water loss audits
+    source_cadence: "audits are filed on a statutory cycle; the published set grows each year"
+    basis: source states
+    recheck_days: 180
+    builder: "python3 platform/bulk/build_water_loss.py"
+  disposal_wells.json:
+    source: Railroad Commission injection and disposal wells
+    source_cadence: undeclared
+    basis: undeclared
+    recheck_days: 180
+    builder: "python3 platform/bulk/build_disposal.py"
+  impaired.json:
+    source: TCEQ Texas Integrated Report — impaired water bodies
+    source_cadence: "the Integrated Report is prepared every two years"
+    basis: source states
+    recheck_days: 365
+    builder: "python3 platform/bulk/build_impaired.py"
+  swqm_stations.json:
+    source: TCEQ surface water quality monitoring stations
+    source_cadence: undeclared
+    basis: undeclared
+    recheck_days: 180
+    builder: "python3 platform/bulk/build_swqm_stations.py"
+  springs.json:
+    source: TWDB and USGS spring inventory
+    source_cadence: undeclared
+    basis: undeclared
+    recheck_days: 365
+    builder: "python3 platform/bulk/build_springs.py"
+  gauges.json:
+    source: USGS stream gauges in Texas
+    source_cadence: "sites are added and discontinued continuously"
+    basis: observed
+    recheck_days: 180
+    builder: "python3 platform/bulk/build_gauges.py"
+  ters.json:
+    source: TWDB Texas Environmental Resource Stewards storage data
+    source_cadence: undeclared
+    basis: undeclared
+    recheck_days: 365
+    builder: "python3 platform/bulk/build_ters.py"
+  bracs.json:
+    source: TWDB Brackish Resources Aquifer Characterization System
+    source_cadence: "study by study, as BRACS completes an aquifer"
+    basis: source states
+    recheck_days: 365
+    builder: "python3 platform/bulk/build_bracs.py"
+  evaporation.json:
+    source: TWDB quadrangle lake evaporation and precipitation
+    source_cadence: monthly
+    basis: source states
+    recheck_days: 90
+    builder: "python3 platform/bulk/build_evaporation.py"
+  subsidence.json:
+    source: Harris-Galveston and Fort Bend subsidence districts' feature services
+    source_cadence: "the GNSS rate layer is republished as each measurement period closes; the regulatory areas change by district order"
+    basis: observed
+    recheck_days: 180
+    builder: "python3 platform/bulk/build_subsidence.py"
+  ccn_release.json:
+    source: PUC certificate of convenience and necessity releases
+    source_cadence: undeclared
+    basis: undeclared
+    recheck_days: 180
+    builder: "see platform/RUN.md"
+  county_coverage.json:
+    source: derived here from the other water stores
+    derived: true
+    basis: "not a source — rebuild it whenever any store above is refreshed"
+    builder: "python3 platform/bulk/build_water_county_coverage.py"
+  designstorm.meta.json:
+    source: NOAA Atlas 14 design storm depths
+    source_cadence: "republished when NOAA revises an Atlas 14 volume"
+    basis: source states
+    recheck_days: 365
+    builder: "python3 platform/bulk/build_designstorm.py"

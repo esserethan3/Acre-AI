@@ -34,6 +34,9 @@ import re
 import sys
 import urllib.request
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import storeio
+
 VERSION = "pws-restrictions-1"
 UA = "Mozilla/5.0 (ACRE AI; water-use restrictions)"
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -49,8 +52,7 @@ def fetch(do_download: bool) -> str:
         with urllib.request.urlopen(req, timeout=120) as resp:
             text = resp.read().decode("utf-8", "replace")
         os.makedirs(os.path.dirname(RAW_PATH), exist_ok=True)
-        with open(RAW_PATH, "w", encoding="utf-8") as fh:
-            fh.write(text)
+        storeio.write_text(RAW_PATH, text)
         return text
     with open(RAW_PATH, encoding="utf-8") as fh:
         return fh.read()

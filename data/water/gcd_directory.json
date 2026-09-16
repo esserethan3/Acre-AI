@@ -3592,8 +3592,8 @@
     "square_miles":1213.1,
     "tceq_registry":"http://www15.tceq.texas.gov/crpub/index.cfm?fuseaction=iwr.viewAddnDetail&addn_id=434626812002260&rn=RN102874591"
    },
-   "rules_key":"",
-   "rules_status":"NOT_RESEARCHED",
+   "rules_key":"Kimble County Groundwater Conservation District",
+   "rules_status":"NO_CAP",
    "twdb_page":"https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo2.asp",
    "twdb_page_group":"H-N",
    "website":"http://www.kimblecountygcd.org/"
@@ -4481,8 +4481,8 @@
     "square_miles":1335.7,
     "tceq_registry":"http://www15.tceq.texas.gov/crpub/index.cfm?fuseaction=iwr.viewAddnDetail&addn_id=714300522002008&rn=RN101248698"
    },
-   "rules_key":"",
-   "rules_status":"NOT_RESEARCHED",
+   "rules_key":"Medina County Groundwater Conservation District",
+   "rules_status":"VERIFIED",
    "twdb_page":"https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo2.asp",
    "twdb_page_group":"H-N",
    "website":"https://medinagwcd.org/"
@@ -5655,8 +5655,8 @@
     "square_miles":907.7,
     "tceq_registry":"http://www15.tceq.texas.gov/crpub/index.cfm?fuseaction=iwr.viewAddnDetail&addn_id=507699502002260&rn=RN102879475"
    },
-   "rules_key":"",
-   "rules_status":"NOT_RESEARCHED",
+   "rules_key":"Pecan Valley Groundwater Conservation District",
+   "rules_status":"NO_CAP",
    "twdb_page":"https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo3.asp",
    "twdb_page_group":"O-Z and Subsidence Districts",
    "website":"https://www.pvgcd.org/"
@@ -7709,8 +7709,8 @@
     "square_miles":1448.1,
     "tceq_registry":""
    },
-   "rules_key":"",
-   "rules_status":"NOT_RESEARCHED",
+   "rules_key":"Sutton County Underground Water Conservation District",
+   "rules_status":"VERIFIED",
    "twdb_page":"https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo3.asp",
    "twdb_page_group":"O-Z and Subsidence Districts",
    "website":"http://suttoncountyuwcd.org/"
@@ -8601,16 +8601,16 @@
   "counties_note":"`overlay.counties` is the set of counties the district's own mapped boundary covers by polygon intersection, slivers under about a tenth of a square mile listed separately. It is a boundary fact, not a statement about where the district's rules apply.",
   "districts":101,
   "fetched":{
-   "A-G":"2026-09-16T21:05Z",
-   "H-N":"2026-09-16T21:05Z",
-   "O-Z and Subsidence Districts":"2026-09-16T21:05Z"
+   "A-G":"2026-09-16T21:13Z",
+   "H-N":"2026-09-16T21:13Z",
+   "O-Z and Subsidence Districts":"2026-09-16T21:13Z"
   },
   "matched_to_overlay":101,
   "note":"A directory, not a rules compilation. Websites, enabling acts and management plans only; no production limit, spacing distance, permit threshold or fee is stated here. A management plan is not a district's rules.",
   "other_authorities":3,
   "overlay_features":101,
   "overlay_unmatched":[],
-  "rules_held":25,
+  "rules_held":29,
   "source":"Texas Water Development Board \u2014 Groundwater Conservation District Information",
   "source_urls":{
    "A-G":"https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo1.asp",

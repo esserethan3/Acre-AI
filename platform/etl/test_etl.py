@@ -10864,6 +10864,37 @@ if _ctx:
     check("LESSER" in _ctx["basis"],
           "and the rule makes it the lesser of two amounts, not the amount granted")
 
+# Five kinds of per-acre figure now, and each district's is the kind its own
+# rules make it. Kimble's 2.0 triggers a hydrogeological report; Pecan Valley's
+# 0.5 attaches monitoring conditions above which the Board may still authorise
+# more. Neither is a ceiling, and neither is recorded as one.
+for _k, _f in (("Kimble County Groundwater Conservation District", "permit_threshold_afy_per_acre"),
+               ("Pecan Valley Groundwater Conservation District", "conditions_threshold_afy_per_acre")):
+    _r = _ruls.get(_k)
+    if _r:
+        check(_r["production_limit_afy_per_acre"] is None and _r["status"] == "NO_CAP",
+              f"{_k.split(' County')[0]}'s per-acre figure is not recorded as a production cap")
+        check(_r.get(_f) is not None, f"and is kept in {_f} instead of being dropped")
+_pv = _ruls.get("Pecan Valley Groundwater Conservation District")
+if _pv:
+    check("neither a cap nor a quantity granted" in _pv["conditions_threshold_means"],
+          "Pecan Valley's threshold says it is the point at which conditions attach")
+_md = _ruls.get("Medina County Groundwater Conservation District")
+if _md:
+    _mb = _md["production_limit_by_aquifer_afy_per_acre"]
+    check(_mb["Carrizo-Wilcox"] == 2.0 and _mb["Trinity"] == 1.0
+          and _md["production_limit_afy_per_acre"] == 0.5,
+          "Medina's allocation differs by aquifer, and the scalar is the residual case")
+    check("no per-acre figure at all" in _md["leona_gravel_note"],
+          "and the Leona Gravel case, which sets no per-acre figure, says so rather than borrowing one")
+_su = _ruls.get("Sutton County Underground Water Conservation District")
+if _su:
+    check(_su["production_limit_afy_per_acre"] == 1.0
+          and "LOWER of the well's tested capability" in _su["not_an_entitlement"],
+          "Sutton's one acre-foot per acre is the upper of two bounds, the other being the well test")
+    check("not something a new applicant may ask for" in _su["historical_use_exception"],
+          "and its historical-use exception is marked as an existing-use allowance")
+
 import fetch_district_rules as _fdr                                # noqa: E402
 check(bool(_fdr.TOC.search("3-4.8. APPLICABILITY ................ 116")),
       "a contents line is recognised as one")

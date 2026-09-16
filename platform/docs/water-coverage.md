@@ -26,6 +26,11 @@ counties the pass has run on; *county table* — one row per county.
 
 ## 1. Inventory
 
+The per-county view — which of these stores hold records in each of the
+254 counties, and which counties have the fewest — is generated into
+`platform/docs/water-county-coverage.md` by `build_water_county_coverage.py`
+(counts, not findings: a zero is an absence of records).
+
 ### Groundwater — observations, wells, aquifers
 
 | Dataset | Source (copy read) | Resolution | Records | Vintage · retrieved | Status | Reaches a parcel through |
@@ -65,7 +70,7 @@ counties the pass has run on; *county table* — one row per county.
 | Water and sewer CCNs | PUC | overlays `ccn_water` (3,993), `ccn_sewer` (1,474) + parcel pass | statewide | 2026-09-02 | integrated (100% of parcels stamped) | `parcel.ccn_*`, CCN lines |
 | CCN release screening (§13.254, §13.2541) | statute + Census 2020 | county table `data/water/ccn_release.json` | 254 counties | 2026-09-15 | integrated | `ccn_release` line |
 | Water districts (MUD/WCID/…) | TCEQ WaterDistricts | overlay `districts` | 2,800 | 2026-09-09 | integrated | district row |
-| Wastewater outfalls | TCEQ outfalls viewer | `data/water/outfalls.json` | 4,626 outfalls, 3,631 permits | 2026-09-16 | integrated (permit, outfall, type code; **no permitted flow**) | `outfalls` line |
+| Wastewater outfalls | TCEQ outfalls viewer | `data/water/outfalls.json` | 4,626 outfalls, 3,631 permits | 2026-09-16 | integrated (permit, outfall, type code; the permit's design flow and FY2025 reported discharge join by id, rows below) | `outfalls` line |
 | Wastewater permitted flows (design and actual average flow on the permit, status, POTW, dates, receiving water) | EPA ECHO ICIS-NPDES (Texas rows of npdes_downloads.zip) | `data/water/npdes_permits.json` | 6,428 individual permits, current version (3,603 with a design flow); 3,596 of the outfall layer's 3,622 ids join, 3,127 with a flow | weekly · 2026-09-16 | integrated | `outfalls` line |
 | Wastewater reported discharges (DMR flow per permit and outfall: average-type mean/range/periods, limit, highest maximum, qualified values) | EPA ECHO ICIS-NPDES per-state fiscal-year DMR file | `data/water/dmr_flows.json` | FY2025: 3,641 outfalls of 2,810 permits; 3,005 of the outfall layer's 4,606 permit-outfall pairs join | weekly · 2026-09-16 | integrated (one fiscal year; earlier years are the same route with `--fy`) | `outfalls` line |
 | Reuse volumes | TWDB water reuse survey | — | — | — | researched | — |
@@ -105,7 +110,7 @@ counties the pass has run on; *county table* — one row per county.
 | 2022 plan data summary workbook (v4, as amended) | TWDB rwp-database | `data/water/swp_2022.json` | 254 counties | v4 · 2026-09-16 | integrated (kept as its own cycle) | `waterplan.cycle("2022")` |
 | 2027 plan data summary workbook (v1, from the 2026 adopted regional plans) | TWDB rwp-database | `data/water/swp_2027.json` | 254 counties; demand, supply, need, strategies, projects, sources | v1 · 2026-09-16 | integrated | `water_plan` line's 2027 clause |
 | Regional water planning areas | TWDB | overlay `rwpa` | 16 | 2014 file | integrated | `rainfall.planning_area` |
-| Historical water use estimates (county/WUG, 2000–2024, with reuse; pre-2000 series; pumpage) | TWDB water-use survey reports | — | — | annual | **blocked from here** (SSRS report server unreachable through the proxy; export needs the viewer's async postback); manual download steps below | — |
+| Historical water use estimates (county/WUG, 2000–2024, with reuse; pre-2000 series; pumpage) | TWDB water-use survey reports | — | — | annual | **manual** (reachable 2026-09-16: the reports are a Microsoft ReportViewer WebForms control whose year selection and CSV export run as ASP.NET postbacks, a form this project does not operate); manual download steps below | — |
 | Water loss audits, conservation reports | TWDB | — | — | annual | researched | — |
 | Interconnections between systems, expansion plans | TCEQ/TWDB | — | — | — | researched (no bulk source located) | — |
 

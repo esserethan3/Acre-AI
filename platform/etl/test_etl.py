@@ -8414,7 +8414,21 @@ _s1 = _slg.LINES["springs"]({"location.lat": 31.07, "location.lon": -98.17, "par
 check(_s1.startswith("nearest USGS-registered spring: Hanna Spgs at Lampasas, TX (site 08103500)") and "USGS local aquifer Glen Rose (upper) (218GLRSU)" in _s1 and "1 other registered spring within 6 mi" in _s1
       and "the district here is Saratoga UWCD" in _s1 and "whether it flows today is unread" in _s1, f"the line names the spring, its aquifer code, the count and what it is not: {_s1}")
 check("no USGS-registered spring within 6 mi" in _slg.LINES["springs"]({"location.lat": 33.0, "location.lon": -98.0}) and _slg.LINES["springs"]({}) is None, "none within the radius is said; no coordinates is no line")
+_ssp2 = _bs.springs(_SRDB, {})                                      # the reference named nothing at build time
+with open(_spath, "w", encoding="utf-8") as fh:
+    json.dump({"meta": {"retrieved": "2026-09-15"}, "springs": _ssp2}, fh)
+_sp_codes0 = _sp.CODES_PATH; _sp.CODES_PATH = os.path.join(_STMP, "codes.json")
+with open(_sp.CODES_PATH, "w", encoding="utf-8") as fh:
+    json.dump({"meta": {"version": "test"}, "names": {"218GLRSU": "Glen Rose Limestone, Upper Member"}}, fh)
+_sp.reload()
+check("USGS local aquifer Glen Rose Limestone, Upper Member (218GLRSU)" in _slg.LINES["springs"]({"location.lat": 31.07, "location.lon": -98.17}),
+      "a code the build left unnamed is named at render time from the USGS aquifer-code store")
+_sp.CODES_PATH = _sp_codes0
 _sp.PATH = _sp_path; _sp.reload()
+if os.path.exists(_sp.PATH) and os.path.exists(_sp.CODES_PATH):
+    _snc = _sp.nearest(31.07, -98.17)
+    check(_snc and _snc["spring"].get("aquifer") and _sp._codes().get("218EDRDA") == "Edwards and Associated Limestones",
+          f"the committed springs store's codes are named through the committed code table ({(_snc or {}).get('spring', {}).get('aquifer')})")
 if os.path.exists(_sp.PATH):
     check(_sp.meta().get("springs", 0) >= 2000, f"the committed file holds the state's registered springs ({_sp.meta().get('springs')})")
 
@@ -9466,6 +9480,79 @@ if os.path.exists(_gwc.LITHO_PATH):
     check(_gwlm.get("version") == "gwdb-lithology-1" and int(_gwlm.get("wells") or 0) >= 7000 and int(_gwlm.get("intervals") or 0) >= 90000 and _gwlm.get("zip_sha256")
           and all(a <= b for w in list(_gwc._load_litho()["wells"].values())[:3000] for a, b, _ in w["log"]) and all(len(d) <= 61 for w in list(_gwc._load_litho()["wells"].values())[:3000] for _, _, d in w["log"]),
           "the committed lithology store names its zip, holds ordered intervals and trimmed descriptions")
+
+# ---------------------------------------------------------------- USGS groundwater levels: USGS-measured sites summarised, TX001 rows left to the GWDB, the nearest-site line
+print("build_usgs_gwlevels / usgsgw: state well numbers from names, per-site summaries, the nearest-site line")
+import build_usgs_gwlevels as _bug                                   # noqa: E402
+import usgsgw as _ug                                                  # noqa: E402
+check(_bug.swn_of("YD-58-58-301") == "5858301" and _bug.swn_of("YD-58-50-301 (Lovelady)") == "5850301" and _bug.swn_of("YD-58-58-3011") is None and _bug.swn_of("Well 3") is None and _bug.swn_of(None) is None,
+      "a USGS local name carrying a Texas state well number yields the seven digits, with or without a suffix")
+_ugs = [{"type": "Feature", "geometry": {"type": "Point", "coordinates": [-97.78, 30.21]}, "properties": {"id": "USGS-301237097464801", "monitoring_location_name": "YD-58-50-301 (Lovelady)", "national_aquifer_code": "S500EDRTRN", "aquifer_code": "218EDRDA", "well_constructed_depth": 388.0}},
+        {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-97.70, 30.30]}, "properties": {"id": "USGS-300000097420001", "monitoring_location_name": "Well 3"}},
+        {"type": "Feature", "geometry": None, "properties": {"id": "USGS-nogeom", "monitoring_location_name": "x"}}]
+_ugm = [{"properties": {"monitoring_location_id": "USGS-301237097464801", "value": "209.01", "unit_of_measure": "ft", "time": "1949-07-20T12:00:00+00:00", "approval_status": "Approved"}},
+        {"properties": {"monitoring_location_id": "USGS-301237097464801", "value": "199.11", "unit_of_measure": "ft", "time": "2026-03-01T12:00:00+00:00", "approval_status": "Approved"}},
+        {"properties": {"monitoring_location_id": "USGS-301237097464801", "value": "196.18", "unit_of_measure": "ft", "time": "2026-09-01T12:00:00+00:00", "approval_status": "Provisional"}},
+        {"properties": {"monitoring_location_id": "USGS-301237097464801", "value": "n/a", "unit_of_measure": "ft", "time": "2020-01-01T00:00:00+00:00"}},
+        {"properties": {"monitoring_location_id": "TX001-301237097464801", "value": "150", "unit_of_measure": "ft", "time": "2020-01-01T00:00:00+00:00"}},
+        {"properties": {"monitoring_location_id": "USGS-nogeom", "value": "10", "unit_of_measure": "ft", "time": "2020-01-01T00:00:00+00:00"}}]
+_ugsum = _bug.summarise(_ugs, _ugm)
+check(len(_ugsum) == 1 and _ugsum[0]["id"] == "USGS-301237097464801" and _ugsum[0]["swn"] == "5850301" and _ugsum[0]["n"] == 3 and _ugsum[0]["first"] == "1949-07-20" and _ugsum[0]["last"] == "2026-09-01"
+      and _ugsum[0]["latest_ft"] == 196.18 and _ugsum[0]["approved"] == 2 and _ugsum[0]["medians"] == {"1949": 209.01, "2026": 197.65} and _ugsum[0]["depth_ft"] == 388.0 and _ugsum[0]["aquifer_code"] == "S500EDRTRN",
+      f"per-site summaries keep USGS rows with numbers and coordinates, skip TX001 rows, non-numeric values and sites without geometry, and take annual medians: {_ugsum}")
+_ug_path0 = _ug.PATH
+with open(os.path.join(_wtmp, "usgs_gwlevels.json"), "w", encoding="utf-8") as fh:
+    _jw.dump({"meta": {"version": "test", "latest_reading": "2026-09-01", "built": "2026-09-16"}, "sites": [dict(_ugsum[0], county="Travis", in_gwdb=True),
+              {"id": "USGS-2", "name": "Well 3", "swn": None, "lat": 30.215, "lon": -97.79, "aquifer_code": None, "local_aquifer_code": None, "depth_ft": None, "n": 1, "first": "1991-05-17", "last": "1991-05-17", "latest_ft": 42.0, "latest_date": "1991-05-17", "approved": 1, "medians": {"1991": 42.0}, "county": "Travis", "in_gwdb": False}]}, fh)
+_ug.PATH = os.path.join(_wtmp, "usgs_gwlevels.json"); _ug.reload()
+_ugl = _slg.LINES["usgs_groundwater"]({"location.lat": 30.2105, "location.lon": -97.7812})
+_ugl_c = _slg.LINES["usgs_groundwater"]({"location.lat": 30.2105, "location.lon": -97.7812, "parcel.gw_level_well": "5850301"})
+check(", the well the groundwater evidence line cites (state well 5850301)," in _ugl_c and "the same hole" not in _ugl_c, "when the GWDB evidence line cites the same state well number, the line says so instead of counting a second witness")
+check(_ugl == ("USGS groundwater: the nearest USGS-measured site 128 m away (USGS-301237097464801, the same hole the GWDB store holds as state well 5850301, USGS aquifer code S500EDRTRN, constructed depth 388 ft) has 3 depth-to-water readings 1949–2026, "
+               "latest 196 ft below land surface on 2026-09-01; annual medians 1949–2026 (2 years with readings): 209 ft then 198 ft, shallower; 2 such sites within 2 mi (USGS Water Data API, readings through 2026-09-01, read 2026-09-16) — "
+               "field readings at a USGS well, not this parcel's water, not today's level, not a yield or a supply"),
+      f"the line names the nearest site, its GWDB cross-reference, record, latest reading, median change and the count within 2 mi: {_ugl}")
+_ugl2 = _slg.LINES["usgs_groundwater"]({"location.lat": 31.0, "location.lon": -100.0})
+check(_ugl2.startswith("USGS groundwater: no USGS-measured groundwater site within 2 mi — the USGS network is sparse and this is not evidence about the water here")
+      and _slg.LINES["usgs_groundwater"]({}) is None, "absence is said as absence of a site, never as evidence about the water; no coordinates, no line")
+_ug.PATH = _ug_path0; _ug.reload()
+if os.path.exists(_ug.PATH):
+    _ugmm = _ug.meta()
+    check(_ugmm.get("version") == "usgs-gwlevels-1" and _ugmm.get("sites", 0) >= 1 and _ugmm.get("measurements", 0) >= _ugmm.get("sites", 0) and _ugmm.get("latest_reading")
+          and all(s.get("lat") is not None and s.get("n", 0) >= 1 and s["first"] <= s["last"] and not s["id"].startswith("TX001") for s in _ug._load()[0]["sites"][:5000]),
+          f"the committed store holds USGS-agency sites with coordinates, counts and ordered dates ({_ugmm.get('sites')} sites, {_ugmm.get('counties_fetched')} counties)")
+
+# ---------------------------------------------------------------- Water Quality Portal summaries: what was sampled where and when, never a result
+print("build_wqp_stations / wqp: period-of-record CSV summarised per station, the nearest-station clause")
+import build_wqp_stations as _bwq                                    # noqa: E402
+import wqp as _wq                                                     # noqa: E402
+_WQC = ("Provider,MonitoringLocationIdentifier,YearSummarized,CharacteristicType,CharacteristicName,ActivityCount,ResultCount,LastResultSubmittedDate,OrganizationIdentifier,OrganizationFormalName,MonitoringLocationName,MonitoringLocationTypeName,ResolvedMonitoringLocationTypeName,HUCEightDigitCode,MonitoringLocationUrl,CountyName,StateName,MonitoringLocationLatitude,MonitoringLocationLongitude\n"
+        "STORET,TCEQMAIN-12302,1973,Physical,\"Temperature, water\",4,4,2025-02-02,TCEQMAIN,Texas Commission on Environmental Quality,LAKE TRAVIS NEAR DAM,Reservoir,\"Lake, Reservoir, Impoundment\",12090205,u,Travis County,Texas,30.392,-97.905\n"
+        "STORET,TCEQMAIN-12302,2024,Physical,pH,2,2,2025-02-02,TCEQMAIN,Texas Commission on Environmental Quality,LAKE TRAVIS NEAR DAM,Reservoir,\"Lake, Reservoir, Impoundment\",12090205,u,Travis County,Texas,30.392,-97.905\n"
+        "STORET,TCEQMAIN-12302,2019,Nutrient,Nitrate,1,3,2020-01-05,TCEQMAIN,Texas Commission on Environmental Quality,LAKE TRAVIS NEAR DAM,Reservoir,\"Lake, Reservoir, Impoundment\",12090205,u,Travis County,Texas,30.392,-97.905\n"
+        "NWIS,USGS-08154700,2001,Physical,Discharge,1,1,2002-03-03,USGS-TX,USGS Texas Water Science Center,Bull Creek at Loop 360,Stream,Stream,12090205,u,Travis County,Texas,30.372,-97.784\n"
+        "NWIS,USGS-nocoords,2001,Physical,Discharge,1,1,2002-03-03,USGS-TX,USGS Texas Water Science Center,x,Stream,Stream,12090205,u,Travis County,Texas,,\n")
+_wqs = _bwq.summarise(_WQC)
+check([x["id"] for x in _wqs] == ["TCEQMAIN-12302", "USGS-08154700"] and _wqs[0]["results"] == 9 and _wqs[0]["first_year"] == 1973 and _wqs[0]["last_year"] == 2024 and _wqs[0]["last_submitted"] == "2025-02-02"
+      and _wqs[0]["types"] == {"Physical": {"results": 6, "last_year": 2024, "characteristics": 2}, "Nutrient": {"results": 3, "last_year": 2019, "characteristics": 1}} and _wqs[0]["type"] == "Lake, Reservoir, Impoundment",
+      f"per-station summaries sum results, span years, order types by results and drop rows without coordinates: {_wqs}")
+_wq_path0 = _wq.PATH
+with open(os.path.join(_wtmp, "wqp_stations.json"), "w", encoding="utf-8") as fh:
+    _jw.dump({"meta": {"version": "test", "built": "2026-09-16"}, "stations": [dict(x, county="Travis") for x in _wqs]}, fh)
+_wq.PATH = os.path.join(_wtmp, "wqp_stations.json"); _wq.reload()
+_wqc = _wq.clause(30.39, -97.90)
+check(_wqc == ("; the Water Quality Portal holds 9 results 1973–2024 for the nearest station with results, 0.3 mi away (TCEQMAIN-12302, LAKE TRAVIS NEAR DAM, a lake or reservoir station of TCEQ SWQM): physical 6, nutrients 3 (to 2019); "
+               "last result submitted 2025-02-02; 1 such station within 3 mi (Water Quality Portal summaries read 2026-09-16) — what has been sampled there and when, not a result, not a standard and not the water's condition; the results stay at the portal by station id"),
+      f"the clause names the station, its organisation and type, the sampled types with their last years, the submission date and the count within 3 mi: {_wqc}")
+check(_wq.clause(31.0, -100.0).startswith("; the Water Quality Portal lists no station with results within 3 mi") and _wq.clause(None, None) == "", "no station is said as no record of sampling; no coordinates, no clause")
+_wql = _slg.LINES["water_quality_monitoring"]({"location.lat": 30.39, "location.lon": -97.90, "parcel.county": "Travis"})
+check(_wql is not None and "; the Water Quality Portal holds 9 results 1973–2024" in _wql and _wql.startswith("water quality monitoring:"), "the monitoring line carries the portal clause after TCEQ's station inventory")
+_wq.PATH = _wq_path0; _wq.reload()
+if os.path.exists(_wq.PATH):
+    _wqm = _wq.meta()
+    check(_wqm.get("version") == "wqp-stations-1" and _wqm.get("stations", 0) >= 1 and _wqm.get("results_on_record", 0) >= _wqm.get("stations", 0) and _wqm.get("latest_submission")
+          and all(x.get("lat") is not None and x.get("results", 0) >= 0 and (x.get("first_year") or 0) <= (x.get("last_year") or 0) for x in _wq._load()[0]["stations"][:5000]),
+          f"the committed portal store holds stations with coordinates, counts and ordered years ({_wqm.get('stations')} stations, {_wqm.get('counties_fetched')} counties)")
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

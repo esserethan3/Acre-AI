@@ -51,6 +51,8 @@ import pwsrestrict                                                          # no
 import waterloss                                                            # noqa: E402
 import wateruse                                                           # noqa: E402
 import gwpumpage                                                          # noqa: E402
+import usgsgw                                                             # noqa: E402
+import wqp                                                                # noqa: E402
 import waterplan                                                            # noqa: E402
 import watermaster                                                          # noqa: E402
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "bulk"))
@@ -1711,7 +1713,10 @@ def water_quality_monitoring_line(r: dict) -> str | None:
     water body, type and status, and the count within five miles. A place
     where samples are taken; no result is carried, so nothing here says
     the water is clean or impaired — the impaired-waters line reads
-    TCEQ's assessment — and nothing about water under this parcel."""
+    TCEQ's assessment — and nothing about water under this parcel. The
+    Water Quality Portal's record for the nearest station with results
+    (wqp.py: what has been sampled there, by type and years, and when the
+    last result was submitted) follows as a clause."""
     lat, lon = r.get("location.lat"), r.get("location.lon")
     if lat is None or lon is None:
         return None
@@ -1725,7 +1730,7 @@ def water_quality_monitoring_line(r: dict) -> str | None:
             "carried here, so this says nothing about the water's quality — the impaired-waters line reads TCEQ's assessment — and nothing about water under this parcel")
     if not hit["nearest"]:
         return (f"water quality monitoring: no TCEQ SWQM station within {hit['searched_m'] / 1609.344:,.0f} mi of {where} (TCEQ SWQM stations, read {vint}) — "
-                "the layer maps where TCEQ samples; its absence says nothing about the water's quality or about water under this parcel")
+                "the layer maps where TCEQ samples; its absence says nothing about the water's quality or about water under this parcel" + wqp.clause(lat, lon))
     st, m = hit["nearest"]["station"], hit["nearest"]["m"]
     bits = [st.get("kind_name") or "water body not typed", "ambient monitoring" if st.get("ambient") else "not ambient monitoring", "active" if st.get("active") else "not active"]
     if st.get("segment"):
@@ -1733,7 +1738,7 @@ def water_quality_monitoring_line(r: dict) -> str | None:
     if st.get("usgs_gauge"):
         bits.append(f"co-located USGS gauge {st['usgs_gauge']}")
     return (f"water quality monitoring: nearest TCEQ SWQM station {_dist(m)} from {where} is {st['station']} {st.get('desc') or ''} ({'; '.join(bits)}); "
-            f"{hit['within']} station{'s' if hit['within'] != 1 else ''} within 5 mi, {hit['active_within']} active" + tail)
+            f"{hit['within']} station{'s' if hit['within'] != 1 else ''} within 5 mi, {hit['active_within']} active" + tail + wqp.clause(lat, lon))
 
 
 def surface_rights_line(r: dict) -> str | None:
@@ -2096,6 +2101,20 @@ def water_use_line(r: dict) -> str | None:
     if not _named(cty):
         return None
     return wateruse.line(str(cty))
+
+
+def usgs_groundwater_line(r: dict) -> str | None:
+    """The nearest USGS-measured groundwater site (usgsgw.py over
+    data/water/usgs_gwlevels.json, read at render time from location.lat,
+    location.lon): its depth-to-water record, latest reading and annual
+    medians, and whether it is the hole the GWDB evidence line cites
+    (parcel.gw_level_well) or one the GWDB also holds. Field readings
+    at a USGS well — not this parcel's water, not today's level, not a
+    yield or a supply."""
+    lat, lon = r.get("location.lat"), r.get("location.lon")
+    if lat is None or lon is None:
+        return None
+    return usgsgw.line(lat, lon, cited=r.get("parcel.gw_level_well"))
 
 
 def groundwater_pumpage_line(r: dict) -> str | None:
@@ -2556,6 +2575,7 @@ LINES = {
     "water_system": water_system_line,
     "water_use": water_use_line,
     "groundwater_pumpage": groundwater_pumpage_line,
+    "usgs_groundwater": usgs_groundwater_line,
     "water_plan": water_plan_line,
     "gauge": gauge_line,
     "reservoir": reservoir_line,

@@ -27,8 +27,21 @@ def _load() -> dict:
     return d
 
 
+CODES_PATH = os.path.join(ROOT, "data", "water", "usgs_aquifer_codes.json")
+
+
+@functools.lru_cache(maxsize=1)
+def _codes() -> dict:
+    """USGS local aquifer code → name (build_usgs_aquifer_codes.py), empty without the store."""
+    if not os.path.exists(CODES_PATH):
+        return {}
+    with open(CODES_PATH, encoding="utf-8") as fh:
+        return json.load(fh).get("names") or {}
+
+
 def reload() -> None:
     _load.cache_clear()
+    _codes.cache_clear()
 
 
 def meta() -> dict:
@@ -58,4 +71,7 @@ def nearest(lat, lon, radius_m: float = RADIUS_M) -> dict | None:
             best, best_m = s, d
     if best is None:
         return None
-    return {"spring": {k: v for k, v in best.items() if not k.startswith("_")}, "m": round(best_m, 1), "within": within}
+    sp = {k: v for k, v in best.items() if not k.startswith("_")}
+    if not sp.get("aquifer") and sp.get("aquifer_cd") and _codes().get(sp["aquifer_cd"]):
+        sp["aquifer"] = _codes()[sp["aquifer_cd"]]                 # named at render time from the USGS code table
+    return {"spring": sp, "m": round(best_m, 1), "within": within}

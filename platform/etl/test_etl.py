@@ -9993,6 +9993,136 @@ if os.path.exists(_wt.PATH):
     check(len(_wtd["fingerprints"]) <= len(_all),
           "no fingerprint is invented — an ambiguous one is dropped, never duplicated")
 
+# ---------------------------------------------------------------- drillers' reports: the SDR technical tables, and the namespace that would have crossed them
+print("build_sdr_tech / sdrwell: free-text quantities parsed per column, a reported zero kept as one, and the join restricted to well reports")
+import build_sdr_tech as _bsd                                        # noqa: E402
+import sdrwell as _sdr                                               # noqa: E402
+
+# Quantity columns are free text. Each is read with its own column's unit.
+check([_bsd._amount(v)[:2] for v in ("500", "7,500", ".5")] == [(500.0, "number"), (7500.0, "number"), (0.5, "number")],
+      "a plain number, a thousands separator and a leading-dot decimal are exact yields")
+check(_bsd._amount("30+")[:2] == (30.0, "at least")
+      and _bsd._amount("170+-")[:2] == (170.0, "approximate")
+      and _bsd._amount("+- 40")[:2] == (40.0, "approximate")
+      and _bsd._amount("+/- 6")[:2] == (6.0, "approximate")
+      and _bsd._amount("~10")[:2] == (10.0, "approximate"),
+      "a lower bound and an approximate written either way round keep their own form")
+check(_bsd._amount("15-20") == (None, "range", 15.0, 20.0) and _bsd._amount("1/2")[:2] == (0.5, "number"),
+      "a band stays a band; a fraction is arithmetic, not a guess")
+check(_bsd._amount("0")[:2] == (0.0, "reported zero") and _bsd._amount("0.0")[:2] == (0.0, "reported zero"),
+      "a zero is a REPORTED zero with its own form — the source wrote the figure, and it is not a missing value")
+check(_bsd._amount("-5") == (None, "", None, None), "a negative quantity is refused")
+check(all(_bsd._amount(v) == (None, "", None, None) for v in ("CAVE", "?", "N/A", "-", "---", "+/- 6-7", "")),
+      "a word, a dash run and a compound approximation are refused rather than guessed at")
+
+# A unit suffix is only read when it is that column's documented unit.
+check(_bsd._amount("1 FT", "drawdown")[:2] == (1.0, "number") and _bsd._amount("1 FT", "hours") == (None, "", None, None),
+      "'1 FT' is a drawdown in feet and is NOT read as one hour — the unit must be the column's own")
+check(_bsd._amount(".5 hr", "hours")[:2] == (0.5, "number") and _bsd._amount(".5 hr", "yield") == (None, "", None, None),
+      "'.5 hr' is half an hour and is not a yield")
+check(_bsd._amount("15 gpm", "yield")[:2] == (15.0, "number"), "and a yield may carry its own gpm suffix")
+
+check(_bsd._date("2013-01-22") == "2013-01-22" and _bsd._date("1400-01-01") is None
+      and _bsd._date("2013-02-31") is None and _bsd._date("") is None,
+      "a date is read only when it is a real date inside a plausible range")
+
+# the namespace that would have crossed two different documents
+if os.path.exists(_bsd.WELLS):
+    _rep, _plug = _bsd.well_reports()
+    _both = set(_plug) & set(_rep)
+    check(len(_both) > 0,
+          f"the point store really does reuse tracking numbers across well reports and plugging reports ({len(_both):,})")
+    check(all(isinstance(v, tuple) and len(v) == 3 for v in list(_rep.values())[:50]),
+          "well_reports returns county and coordinates per well report")
+
+_SDR_FIX = {
+    "points": [["111", 30.0, -96.0], ["222", 30.02, -96.0]],
+    "wells": {
+        "111": {"levels": [{"ft": 170.0, "artesian_gpm": 15.0, "date": "2006-07-03", "method": "Steel Tape"},
+                           {"ft": 160.0, "date": "2001-01-01"}],
+                "tests": [{"type": "Bailer", "form": "number", "gpm": 15.0, "drawdown_ft": 20.0, "hours": 1.0},
+                          {"type": "Pump", "form": "number", "gpm": 100.0, "drawdown_ft": 50.0,
+                           "specific_capacity_gpm_ft": 2.0}],
+                "strata": [{"top_ft": 120.0, "bottom_ft": 180.0, "water": "Fresh"},
+                           {"water": "Trinity"}]},
+        "222": {"tests": [{"type": "Jetted", "form": "reported zero", "gpm": 0.0}]},
+    },
+}
+_SDRTMP = tempfile.mkdtemp()
+_sdr_path0, _sdr_sh0 = _sdr.PATH, _sdr.SHARDS
+_sdr.SHARDS = os.path.join(_SDRTMP, "sdr_tech")
+os.makedirs(_sdr.SHARDS, exist_ok=True)
+with open(os.path.join(_sdr.SHARDS, "Testland.json"), "w", encoding="utf-8") as fh:
+    _jw.dump(_SDR_FIX, fh)
+_sdr.PATH = os.path.join(_SDRTMP, "sdr_tech.json")
+with open(_sdr.PATH, "w", encoding="utf-8") as fh:
+    _jw.dump({"meta": {"built": "2026-09-16"}, "counties": {"Testland": {"wells": 2, "levels": 2, "tests": 3, "strata": 2}}}, fh)
+_sdr.reload()
+
+_sdn = _sdr.nearest(30.0, -96.0, "Testland")
+check(_sdn is not None and _sdn[0] == "111" and _sdn[1] < 50, "the nearest reported well in the county is found with its distance")
+check(_sdr.nearest(30.0, -96.0, "Nowhere") is None and _sdr.nearest(30.0, -96.0, None) is None,
+      "a county with no shard returns nothing rather than reaching into another county's file")
+check(_sdr.nearest(35.0, -101.0, "Testland") is None, "and a centroid outside the radius finds nothing")
+
+_sdc = _sdr.clause(30.0, -96.0, "Testland")
+check("the report records a water level of 170 ft below land surface and an artesian flow of 15 gpm, dated 2006-07-03" in _sdc,
+      f"a level and an artesian flow on one row are reported as two figures the form records, not reconciled: {_sdc[:180]}")
+check("taken while the well was being made, not today's level and not the aquifer's" in _sdc,
+      "and the level refuses to be read as the level today")
+check("1 other level reading on the same report" in _sdc, "older readings on the same report are counted, not hidden")
+check("recorded as Bailer, a figure taken by bailing the hole, not a pumping test" in _sdc
+      and "2.00 gpm per foot of drawdown at that one test" in _sdc,
+      f"every test carries its kind, and only the pump test carries a specific capacity: {_sdc[180:420]}")
+check("not a sustained rate and not what a new well would make" in _sdc, "the yield refuses the inference it invites")
+check('120–180 ft, the driller wrote "Fresh"' in _sdc and 'the driller wrote "Trinity"' in _sdc
+      and "the driller's own words on the form, not a measured concentration and not a formation call" in _sdc,
+      f"the water word is quoted, whether it is a judgement or an aquifer name, and claimed as neither: {_sdc[-260:]}")
+check("the search covers the parcel's own county" in _sdc,
+      "and the clause says the search is county-bounded rather than implying a statewide one")
+
+_sdz = _sdr.clause(30.02, -96.0, "Testland")
+check("0 gpm, which is what the report states" in _sdz and "recorded as Jetted" in _sdz,
+      f"a reported zero is said to be what the report states, not that the ground is dry: {_sdz[:200]}")
+
+_sdnone = _sdr.clause(35.0, -101.0, "Testland")
+check(_sdnone is not None and "no driller's report with a technical record within" in _sdnone
+      and "2 reported wells in the county carry one" in _sdnone
+      and "a statement about the reports on file, not about water here" in _sdnone,
+      f"measured absence names the county's count and refuses to become a finding about the water: {_sdnone}")
+check(_sdr.clause(30.0, -96.0, "Nowhere") is None, "a county with no records at all says nothing")
+
+_sdr.PATH, _sdr.SHARDS = _sdr_path0, _sdr_sh0
+_sdr.reload()
+
+if os.path.exists(_sdr.PATH) and os.path.isdir(_sdr.SHARDS):
+    _sdm = _sdr.meta()
+    _sdcnt = _sdm["counts"]
+    check(_sdcnt["tracking_numbers_in_both_namespaces"] > 0
+          and "not a gwdb statewellnumber" in _sdm["key"].lower(),
+          "the committed store records the namespace overlap and refuses to equate SDR and GWDB identifiers")
+    _sdfiles = [f for f in os.listdir(_sdr.SHARDS) if f.endswith(".json")]
+    check(_sdm["shards"]["count"] == len(_sdfiles),
+          f"every county shard on disk is one the index counts ({_sdm['shards']['count']} vs {len(_sdfiles)} files)")
+    check(_sdm["shards"]["largest_bytes"] < 20_000_000,
+          f"no single county shard is large enough to make a render-time read expensive "
+          f"({_sdm['shards']['largest_bytes'] / 1e6:.1f} MB)")
+    # a real county, read the way a site line reads it
+    _sdp, _sdg, _sdw = _sdr._shard("Harris")
+    check(len(_sdp) > 1000 and all(isinstance(p["tn"], str) for p in _sdp[:20]),
+          f"a real shard loads points keyed by tracking number ({len(_sdp):,} in Harris)")
+    check(all(-107.0 < p["lon"] < -93.0 and 25.0 < p["lat"] < 37.0 for p in _sdp[:500]),
+          "and every point sits in Texas")
+    _sdall = [t for rec in list(_sdw.values())[:4000] for t in (rec.get("tests") or [])]
+    check(_sdall and all(t.get("form") in ("number", "at least", "approximate", "range", "reported zero") for t in _sdall),
+          "every kept test carries one of the five reported forms")
+    check(all(t.get("gpm", 1) >= 0 for t in _sdall), "no kept yield is negative")
+    check(all(t["type"] == "Pump" and t.get("gpm") for t in _sdall if "specific_capacity_gpm_ft" in t),
+          "specific capacity exists only on a pump test with a yield above zero")
+    _sdlv = [r for rec in list(_sdw.values())[:4000] for r in (rec.get("levels") or []) if "ft" in r]
+    check(_sdlv and all(-500.0 <= r["ft"] <= 20000.0 for r in _sdlv),
+          "every kept water level is inside the range the build screens for")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

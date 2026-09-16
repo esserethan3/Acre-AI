@@ -120,6 +120,21 @@
 #                                  Modeled Available Groundwater by formula and
 #                                  must be re-established when TWDB issues a new
 #                                  one — the value has a shelf life
+#   irrigation_water_duty_afy_per_acre
+#                                  acre-feet per acre per year BY CROP, which
+#                                  bind an irrigator and nobody else. Hemphill
+#                                  County's range from 0.5 for sunflowers to 3
+#                                  for alfalfa; none of them is available to an
+#                                  industrial or municipal user, and the largest
+#                                  is not the district's per-acre limit
+#   rate_limit_gpm_per_well        a rate ceiling on a single well irrespective
+#                                  of acreage — it does not scale with the tract
+#                                  and cannot be turned into a per-acre figure
+#   decline_rate_bound             where production is capped by an allowed rate
+#                                  of aquifer decline rather than by a quantity.
+#                                  What a tract may produce then depends on
+#                                  local saturated thickness and cannot be read
+#                                  off the rules at all
 #   permit_threshold_afy_per_acre  a per-acre figure that only decides when an
 #                                  application needs more evidence. It is NOT a
 #                                  cap: Sterling County's rules say in terms
@@ -684,4 +699,29 @@ districts:
     source_title: "Coastal Bend GCD Rules, adopted April 13 2004, effective May 15 2004, last amended November 14 2023"
     source_url: "https://cbgcd.com/wp-content/uploads/pdf/Rules-1.pdf"
     as_of: "2023-11-14"
+    status: NO_CAP
+  "Hemphill County Underground Water Conservation District":
+    production_limit_afy_per_acre: null
+    basis: "§5.107(a) sets a permit at the LESSER of five bounds, none of which is a general per-acre cap: (1) the amount beneficially usable without waste for the permitted purpose — and for irrigators, the crop water duty in Table 1; (2) what the spacing requirements in §5.407 allow; (3) a maximum production allowance of 2,000 gpm for a well; (4) production such that the aquifer's water level does not decline more than 1% per calendar year of the saturated thickness where the well penetrates it; (5) any Sub-Critical Decline Area production allowance in effect. §5.107(c) applies (1) and (3)-(5) to an existing well"
+    irrigation_water_duty_afy_per_acre:
+      alfalfa: 3.0
+      corn: 2.0
+      cotton: 1.0
+      haygrazer: 1.0
+      peanuts: 2.0
+      sorghum: 1.0
+      soybean: 1.0
+      sunflowers: 0.5
+      wheat: 1.0
+    a_water_duty_is_not_a_production_cap: "Table 1's figures are acre-feet per acre per annum but they are IRRIGATION water duties by crop type, on developed acres, and reach a permit only through §5.107(a)(1)(B) for an irrigator. A non-irrigation user — industrial, commercial, municipal — is bound by beneficial use, spacing, the 2,000 gpm ceiling and the decline rate instead, and cannot claim any of these figures. Carrying the largest of them across as the district's per-acre limit would state an irrigator's alfalfa allowance as a general entitlement"
+    rate_limit_gpm_per_well: 2000.0
+    rate_is_per_well_not_per_acre: "§5.107(a)(3)'s 2,000 gallons per minute is a ceiling on ONE WELL regardless of acreage, so it cannot be converted to a per-acre figure and does not scale with the tract"
+    decline_rate_bound: "§5.107(a)(4) caps production at whatever keeps the aquifer's annual decline within 1% of the saturated thickness at the well, measured against District maps re-established every five years. That is a physical bound that differs by location and by year, so what a given tract may produce is not knowable from the rules alone"
+    not_an_entitlement: "the permit is the least of the five bounds, so satisfying one says nothing about the others"
+    exempt_gpd: 50000
+    exempt_note: "Table 2 exempts domestic and livestock wells at the amount beneficially usable without waste or 50,000 gpd (35 gpm), whichever is LESS — higher than the 25,000 gpd statutory floor used elsewhere in this file, and a ceiling rather than an allowance"
+    export: "not read in this pass"
+    source_title: "Hemphill County UWCD Master Rules, including amendments adopted through December 9, 2025"
+    source_url: "https://www.hemphilluwcd.org/wp-content/uploads/2025/12/MASTER-RULES-FINAL-DECEMBER-2025.pdf"
+    as_of: "2025-12-09"
     status: NO_CAP

@@ -11163,6 +11163,27 @@ check("does not mean a permit may produce without limit" in _kn.get("not_unlimit
 check("neither of which was read here" in _kn.get("where_the_figure_would_live", ""),
       "with the store saying where a current figure would live and that it was not read")
 
+# ---- Hemphill County: per-acre figures that bind an irrigator and nobody else
+_hm = _ruls.get("Hemphill County Underground Water Conservation District") or {}
+_duty = _hm.get("irrigation_water_duty_afy_per_acre") or {}
+check(_hm.get("production_limit_afy_per_acre") is None and len(_duty) >= 9,
+      f"Hemphill's crop water duties are held ({len(_duty)}) without any of them becoming a production cap")
+check(max(_duty.values()) == 3.0 and min(_duty.values()) == 0.5,
+      "the duties span alfalfa's 3 acre-feet per acre down to sunflowers' half")
+check("cannot claim any of these figures" in _hm.get("a_water_duty_is_not_a_production_cap", ""),
+      "and the store says a non-irrigation user cannot claim them")
+check("alfalfa allowance as a general entitlement" in _hm.get("a_water_duty_is_not_a_production_cap", ""),
+      "naming the specific error — the largest duty read as the district's limit")
+# A permit is the LEAST of five bounds; two of them cannot be expressed per acre
+# at all, and one cannot be known from the rules.
+check(_hm.get("rate_limit_gpm_per_well") == 2000.0
+      and "does not scale with the tract" in _hm.get("rate_is_per_well_not_per_acre", ""),
+      "its 2,000 gpm ceiling is recorded as per-well, not per-acre")
+check("not knowable from the rules alone" in _hm.get("decline_rate_bound", ""),
+      "and the 1%-of-saturated-thickness bound says what a tract may produce cannot be read off the rules")
+check(_hm.get("exempt_gpd") == 50000 and "whichever is LESS" in _hm.get("exempt_note", ""),
+      "its 50,000 gpd exemption is above the statutory floor and is a ceiling, not an allowance")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

@@ -99,6 +99,8 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 
 A store can be current and still incomplete. These are the parts the fetcher could not get, recorded by its own manifest. The last valid dataset was kept in every case — every store here is published by atomic replace, so a failed build leaves the previous file untouched.
 
+The manifests these come from are not in git. Where they are absent — a fresh checkout, CI — the failures recorded in `data/water/freshness.json` at the last build are carried forward, so this section never shrinks to nothing merely because the machine reading it never ran the fetcher.
+
 - `gw_pumpage.json` — 3 empty (empty: 1981, 1982, 1983)
 
 ## Refreshing

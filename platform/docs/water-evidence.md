@@ -1188,6 +1188,66 @@ not a statement that the same source is available to this parcel. Reuse
 in particular is water used again after treatment: counting it as new
 supply would double-count the water it came from. Nothing scores it.
 
+## Subsidence rate history — the same monument, five-year windows that overlap
+
+**What was added.** The two districts publish more than the current
+window. `build_subsidence.py` now takes 2016–2020, 2017–2021, 2018–2022,
+2019–2023 and 2020–2024 for Harris-Galveston, and 2020–2024 and
+2021–2025 for Fort Bend — whose monuments the HGSD layer does not carry
+at all. **250 monuments, 1,157 readings.** The subsidence line reports
+them after the current rate.
+
+**Three things the source makes easy to get wrong, and what was done.**
+
+*The window is not in the data.* Every one of these layers carries
+`StartYr`, `EndYr` and `History`, and they are the **monument's period of
+record**: the 2017–2021 layer gives ADKS `StartYr` 1993.5 and `EndYr`
+2022.0, twenty-eight years, for a five-year rate. 994 of the 1,157
+readings carry a record longer than six years. The window is taken from
+the district's own layer and column names and from nowhere else, and a
+test pins that.
+
+*The windows are not independent.* They slide by one year and overlap by
+four — repeated fits over one continuing series. Five of them trending
+together is one observation seen five times, not five confirmations. The
+line says so and they are never averaged.
+
+*The source disagrees with itself about one window.* The layer named
+`AGOL_SubsRate18_22` has its rate in a column called `Rate1721`. Neither
+name is documented elsewhere, so neither is treated as authoritative:
+the reading carries the layer's window marked **disputed**, the column's
+implied window is recorded beside it, and the site line says in words
+that the district's layer and its own column disagree about which years
+those are. The check that found it is automatic and compares the two
+names on every window, so a future vintage carrying the same slip is
+caught too. It also produced a false positive on its first run — it read
+`Rate2025` as a 2020–2025 span when 2025 is the window's end year — and
+the rule now treats a plausible four-digit calendar year as one year
+rather than two.
+
+The sign convention is no better documented for these windows than for
+the current one, and rates of both signs appear in every window. The raw
+values are kept as published.
+
+## Regional water authorities, and cumulative contours
+
+**Water authorities.** The district maps seven regional water
+authorities (45 polygon parts). The layer carries `Authority`, `NAME` and
+an `ACRE` column that is zero on every row as published. **There is no
+fee, rate or charge column in it.** So it answers which authority covers
+a place and not what that authority charges to pump; the charge is in the
+authority's own rate order, which is a different document and has not
+been read here.
+
+**Cumulative contours.** The layer the district calls `Sub_06_2k` holds
+21 contour lines with a bare `CONTOUR` number from 1 to 10 and **no unit
+column, no period and no datum** anywhere the build can read. The values
+are stored exactly as published and are not called feet or centimetres
+here. A rate and a cumulative total are different quantities and are
+never mixed. And open contour lines are not a surface: which band holds a
+point cannot be read off them, so nothing parcel-facing uses this and no
+geometry is kept beyond the count of parts and vertices.
+
 ## Per-entity pumpage — acquired in full, attached to nothing
 
 **Source.** TWDB Water Use Survey report `SumFinal_CountyPumpage`, one

@@ -1,0 +1,2732 @@
+{
+ "meta":{
+  "artifacts":180,
+  "artifacts_by_column":{
+   "geodatabase":27,
+   "model_files":32,
+   "model_grid":51,
+   "other_data":13,
+   "report":57
+  },
+  "artifacts_with_a_published_size":109,
+  "boundaries_with_no_download_row":[
+   {
+    "boundary_code":"glfc_c",
+    "boundary_name":"Central Portion of the Gulf Coast Aquifer System",
+    "page_code":"glfc_c",
+    "reason":"TWDB's download page has no row for this model page",
+    "scene":"http://twdb.maps.arcgis.com/apps/CEWebViewer/viewer.html?3dWebScene=3662784771844337a930bb3b7e777e59",
+    "summary":"The Texas Water Development Board (TWDB) contracted with Waterstone Environmental Hydrology and Engineering, Inc. (who was teamed with Intera, Inc., Parsons Engineering Science, Inc., and several individual experts) to develop a model of the central part of the Gulf Coast Aquifer in Texas.\r\n\r\n<br/><",
+    "twdb_page":"http://www.twdb.texas.gov/groundwater/models/gam/glfc_c/glfc_c.asp"
+   },
+   {
+    "boundary_code":"glfc_s",
+    "boundary_name":"Southern Portion of the Gulf Coast Aquifer System",
+    "page_code":"glfc_s",
+    "reason":"TWDB's download page has no row for this model page",
+    "scene":"http://twdb.maps.arcgis.com/apps/CEWebViewer/viewer.html?3dWebScene=12d4f4e0e2644a27895fe4ca1360ef46",
+    "summary":"The Texas Water Development Board (TWDB) has developed a model of the Gulf Coast Aquifer System in the Lower Rio Grande Valley of Texas. The model was completed in 2003.<br/><br/>\r\n\r\nIn 2007, TWDB completed an update to the original model for the southern portion of the Gulf Coast Aquifer System. Th",
+    "twdb_page":"http://www.twdb.texas.gov/groundwater/models/gam/glfc_s/glfc_s.asp"
+   }
+  ],
+  "boundary_layer":"data/overlays/gam_boundaries.geojson",
+  "boundary_polygons":15,
+  "boundary_polygons_joined":13,
+  "built":"2026-09-16",
+  "join":"TWDB's own model code: the boundary layer's GAM_CODE where the download table has that row, else the code in the URL the boundary layer itself gives for that model. Each joined boundary records which of the two rules matched. No model is joined to a boundary by name or by resemblance, and where neither rule matches the boundary is listed unjoined rather than guessed at.",
+  "largest_zipped_bytes":15032385536,
+  "model_index":"https://www.twdb.texas.gov/groundwater/models/gam/index.asp",
+  "models":32,
+  "models_with_a_mapped_boundary":12,
+  "note":"A register of published model evidence and where to get it. It holds no model output \u2014 no head, no drawdown, no hydraulic property, no aquifer top or bottom. Reading those out of the files listed here is separate work, and a regional model's cell is not a tract.",
+  "scale_disclaimer":"TWDB, on this page: \"All groundwater availability modeling data were developed for regional scale use only, and should not be used for local scale or individual site locations.\" Quoted because it governs every number any of these files contains.",
+  "server_sizes":{
+   "checked":"2026-09-16",
+   "measured":180,
+   "method":"HTTP HEAD, Content-Length only \u2014 nothing downloaded",
+   "note":"the served size is what a download actually costs; the published size is what TWDB's page claims. Both are kept. Where they disagree neither is corrected \u2014 a page that misstates its own file is a fact about the source, and the register's job is to record it.",
+   "published_size_disagrees_by_more_than_a_tenth":[
+    {
+     "label":"Model",
+     "model":"Brazos River Alluvium Aquifer GAM",
+     "published_zipped_bytes":66060288,
+     "ratio":59.3,
+     "server_bytes":3917478924,
+     "size_as_published":"63MB zipped, 354MB unzipped",
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/bzrv/BRAA101_01_Model_Report.zipx"
+    },
+    {
+     "label":"Model",
+     "model":"Capitan Reef Complex Aquifer GAM",
+     "published_zipped_bytes":1181116006,
+     "ratio":0.21,
+     "server_bytes":252672742,
+     "size_as_published":"1.1GB zipped, 3.9GB unzipped",
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/crcx/Capitan_Reef_Complex_Aquifer_GAM_Model_Report.zipx"
+    },
+    {
+     "label":"Model grid",
+     "model":"Carrizo-Wilcox Aquifer (central portion) GAM (version 3.02)",
+     "published_zipped_bytes":36385587,
+     "ratio":1.58,
+     "server_bytes":57516604,
+     "size_as_published":"last updated: 10/12/2023; 34.7MB zipped, 165.0MB unzipped",
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/czwx_c/czwx_v3_02_MFUSG_ModelGrid.zip"
+    },
+    {
+     "label":"GAM Properties",
+     "model":"Edwards-Trinity (Plateau) and Pecos Valley aquifers GAM",
+     "published_zipped_bytes":128974848,
+     "ratio":0.16,
+     "server_bytes":21150938,
+     "size_as_published":"123MB zipped, 13MB unzipped",
+     "url":"https://gw-models.s3.amazonaws.com/GAM_Properties/eddt_p_v101.7z"
+    },
+    {
+     "label":"Model grid",
+     "model":"Gulf Coast Aquifer System (northern portion) GAM (version 4.1)",
+     "published_zipped_bytes":47185920,
+     "ratio":1.46,
+     "server_bytes":69064562,
+     "size_as_published":"last updated: 1/23/2026; 45MB zipped, 1GB unzipped",
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/glfc_n/glfc_n_v4.1/glfc_n_v410_grid.7z"
+    },
+    {
+     "label":"Model",
+     "model":"Lower Rio Grande Valley transport model",
+     "published_zipped_bytes":5368709120,
+     "ratio":0.06,
+     "server_bytes":298274282,
+     "size_as_published":"5GB zipped, 26.3GB unzipped",
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/lrgv/lrgv1.01_model_files.zipx"
+    },
+    {
+     "label":"Model grid",
+     "model":"Nacatoch Aquifer GAM",
+     "published_zipped_bytes":1572864,
+     "ratio":9.73,
+     "server_bytes":15303772,
+     "size_as_published":"last updated: 10/12/2023; 1.5MB zipped, 155.0MB unzipped",
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/nctc/nctc_grid.zip"
+    },
+    {
+     "label":"Model",
+     "model":"Rustler Aquifer GAM",
+     "published_zipped_bytes":17825792,
+     "ratio":74.93,
+     "server_bytes":1335720153,
+     "size_as_published":"17MB zipped, 1.3GB unzipped",
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/rslr/rslr_model.zip"
+    },
+    {
+     "label":"GAM Properties",
+     "model":"Trinity (northern portion) and Woodbine aquifers GAM (version 3.01)",
+     "published_zipped_bytes":6335076761,
+     "ratio":0.74,
+     "server_bytes":4717199528,
+     "size_as_published":"5.9GB zipped, 3.5GB unzipped",
+     "url":"https://gw-models.s3.amazonaws.com/GAM_Properties/trnt_n_v301.7z"
+    },
+    {
+     "label":"Model grid",
+     "model":"West Texas Bolsons (Red Light, Green River, and Eagle Flat) Aquifer GAM",
+     "published_zipped_bytes":524288,
+     "ratio":0.88,
+     "server_bytes":463167,
+     "size_as_published":"last updated: 10/12/2023; 0.5MB zipped, 5.3MB unzipped",
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/wtbl/wtbl_grid.zip"
+    },
+    {
+     "label":"Model grid",
+     "model":"Yegua-Jackson Aquifer GAM",
+     "published_zipped_bytes":6186598,
+     "ratio":1.1,
+     "server_bytes":6826222,
+     "size_as_published":"last updated: 10/12/2023; 5.9MB zipped, 36.4MB unzipped",
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/ygjk/ygjk_grid.zip"
+    }
+   ],
+   "total_server_bytes":94138467864,
+   "unreachable":0
+  },
+  "sizes_note":"as TWDB publishes them, compressed and uncompressed, converted to bytes at 1024. Where TWDB states only one the other is null: the ratio between them runs from under 2 to over 3,000 across this table and is not something to interpolate. Two rows state an uncompressed size smaller than the compressed one, which no archive does; both figures are kept as published and the pair is listed under sizes_that_cannot_both_be_right rather than repaired.",
+  "sizes_that_cannot_both_be_right":[
+   {
+    "label":"GAM Properties",
+    "model":"Edwards-Trinity (Plateau) and Pecos Valley aquifers GAM",
+    "size_as_published":"123MB zipped, 13MB unzipped",
+    "url":"https://gw-models.s3.amazonaws.com/GAM_Properties/eddt_p_v101.7z",
+    "why":"the stated uncompressed size is smaller than the stated compressed size"
+   },
+   {
+    "label":"GAM Properties",
+    "model":"Trinity (northern portion) and Woodbine aquifers GAM (version 3.01)",
+    "size_as_published":"5.9GB zipped, 3.5GB unzipped",
+    "url":"https://gw-models.s3.amazonaws.com/GAM_Properties/trnt_n_v301.7z",
+    "why":"the stated uncompressed size is smaller than the stated compressed size"
+   }
+  ],
+  "smallest_zipped_bytes":524288,
+  "source":"Texas Water Development Board \u2014 GAM Downloads",
+  "source_url":"https://www.twdb.texas.gov/groundwater/models/download.asp",
+  "total_unzipped_bytes":298523903891,
+  "total_zipped_bytes":70460637169,
+  "twdb_notes":{
+   "informed":[
+    "General Use Disclaimer: Although the data have been subjected to standard TWDB review protocols and are substantially complete, the TWDB reserves the right to revise the data pursuant to further analysis and review. All groundwater availability modeling data were developed for regional scale use only, and should not be used for local scale or individual site locations. Furthermore, the data are released on condition that neither the TWDB nor the State of Texas shall be held liable for any damages resulting from their authorized or unauthorized use.",
+    "GIS Users: Many of our GAM databases contain features that are not compatible with ArcGIS Pro. We are currently in the process of converting these databases and will update the website accordingly. In the meantime, please contact us if you require ArcGIS Pro-compatible files so that we can prioritize the conversion of those datasets."
+   ],
+   "warning":[
+    "Most of the model and data files linked on this page are very large (up to 25 gigabytes when uncompressed), and may take a long time to download. Your requested data may often be compressed into 7-Zip format for efficient downloading. The TWDB uses 7-Zip 21.07 to compress data files and should be compatible with most zip file format utility software. You may also use Google to search for other free alternative zip file format utility software. Please note that any use of trade, firm, or product names is for descriptive purposes only and does not imply endorsement by the TWDB nor the State of Texas."
+   ]
+  },
+  "version":"gam-models-1"
+ },
+ "models":[
+  {
+   "artifacts":[
+    {
+     "column":"model_files",
+     "format":"zipx",
+     "label":"Model",
+     "note":"",
+     "server_bytes":3917478924,
+     "server_checked":"2026-09-16",
+     "size_as_published":"63MB zipped, 354MB unzipped",
+     "unzipped_bytes":371195904,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/bzrv/BRAA101_01_Model_Report.zipx",
+     "zipped_bytes":66060288
+    },
+    {
+     "column":"geodatabase",
+     "format":"zipx",
+     "label":"Geodatabase",
+     "note":"",
+     "server_bytes":4384024208,
+     "server_checked":"2026-09-16",
+     "size_as_published":"4.1GB zipped, 4.7GB unzipped",
+     "unzipped_bytes":5046586572,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/bzrv/BRAA101_02_Geodatabase.zipx",
+     "zipped_bytes":4402341478
+    },
+    {
+     "column":"model_grid",
+     "format":"zip",
+     "label":"Model grid",
+     "note":"last updated: 10/12/2023",
+     "server_bytes":11443776,
+     "server_checked":"2026-09-16",
+     "size_as_published":"last updated: 10/12/2023; 10.9MB zipped, 76.5MB unzipped",
+     "unzipped_bytes":80216064,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/bzrv/bra_grid.zip",
+     "zipped_bytes":11429478
+    },
+    {
+     "column":"model_grid",
+     "format":"7z",
+     "label":"GAM Properties",
+     "note":"",
+     "server_bytes":715016174,
+     "server_checked":"2026-09-16",
+     "size_as_published":"682MB zipped, 4.8GB unzipped",
+     "unzipped_bytes":5153960755,
+     "url":"https://gw-models.s3.amazonaws.com/GAM_Properties/bra_v101.7z",
+     "zipped_bytes":715128832
+    },
+    {
+     "column":"report",
+     "format":"pdf",
+     "label":"Conceptual Report",
+     "note":"",
+     "server_bytes":29899942,
+     "server_checked":"2026-09-16",
+     "size_as_published":"",
+     "unzipped_bytes":null,
+     "url":"https://www.twdb.texas.gov/groundwater/models/gam/bzrv/BRAA_AQUIFER_GAM_REPORT_ALL.PDF",
+     "zipped_bytes":null
+    },
+    {
+     "column":"report",
+     "format":"pdf",
+     "label":"Numerical Report",
+     "note":"",
+     "server_bytes":31633259,
+     "server_checked":"2026-09-16",
+     "size_as_published":"",
+     "unzipped_bytes":null,
+     "url":"https://www.twdb.texas.gov/groundwater/models/gam/bzrv/BRAA_NM_REPORT_FINAL.pdf",
+     "zipped_bytes":null
+    },
+    {
+     "column":"other_data",
+     "format":"zipx",
+     "label":"Predictive Flux Tool",
+     "note":"",
+     "server_bytes":899028440,
+     "server_checked":"2026-09-16",
+     "size_as_published":"",
+     "unzipped_bytes":null,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/bzrv/BRAA101_03_Layer3_Predictive_Tool.zipx",
+     "zipped_bytes":null
+    },
+    {
+     "column":"other_data",
+     "format":"zip",
+     "label":"Structure",
+     "note":"",
+     "server_bytes":66004205,
+     "server_checked":"2026-09-16",
+     "size_as_published":"",
+     "unzipped_bytes":null,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/bzrv/Brazos_River_Alluvium_Structure.zip",
+     "zipped_bytes":null
+    }
+   ],
+   "boundaries":[],
+   "model_code":"bzrv",
+   "name":"Brazos River Alluvium Aquifer GAM",
+   "page":"https://www.twdb.texas.gov/groundwater/models/gam/bzrv/bzrv.asp"
+  },
+  {
+   "artifacts":[
+    {
+     "column":"model_files",
+     "format":"7z",
+     "label":"Model",
+     "note":"",
+     "server_bytes":24393392,
+     "server_checked":"2026-09-16",
+     "size_as_published":"23MB zipped, 345MB unzipped",
+     "unzipped_bytes":361758720,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/blsm/blsm_model_v1.01.7z",
+     "zipped_bytes":24117248
+    },
+    {
+     "column":"geodatabase",
+     "format":"7z",
+     "label":"Geodatabase",
+     "note":"",
+     "server_bytes":139003096,
+     "server_checked":"2026-09-16",
+     "size_as_published":"132MB zipped, 185MB unzipped",
+     "unzipped_bytes":193986560,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/blsm/blsm_geodatabase.7z",
+     "zipped_bytes":138412032
+    },
+    {
+     "column":"model_grid",
+     "format":"zip",
+     "label":"Model grid",
+     "note":"last updated: 10/12/2023",
+     "server_bytes":1853254,
+     "server_checked":"2026-09-16",
+     "size_as_published":"last updated: 10/12/2023; 1.7MB zipped, 10.5MB unzipped",
+     "unzipped_bytes":11010048,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/blsm/blsm_grid.zip",
+     "zipped_bytes":1782579
+    },
+    {
+     "column":"model_grid",
+     "format":"7z",
+     "label":"GAM Properties",
+     "note":"",
+     "server_bytes":10309837,
+     "server_checked":"2026-09-16",
+     "size_as_published":"10MB zipped, 62MB unzipped",
+     "unzipped_bytes":65011712,
+     "url":"https://gw-models.s3.amazonaws.com/GAM_Properties/blsm_v101.7z",
+     "zipped_bytes":10485760
+    },
+    {
+     "column":"other_data",
+     "format":"pdf",
+     "label":"Conceptual Report",
+     "note":"",
+     "server_bytes":28319307,
+     "server_checked":"2026-09-16",
+     "size_as_published":"",
+     "unzipped_bytes":null,
+     "url":"https://www.twdb.texas.gov/groundwater/models/gam/blsm/Blossom_ConceptualModel_Final_012422.pdf",
+     "zipped_bytes":null
+    },
+    {
+     "column":"other_data",
+     "format":"pdf",
+     "label":"Numerical Report",
+     "note":"",
+     "server_bytes":5235999,
+     "server_checked":"2026-09-16",
+     "size_as_published":"",
+     "unzipped_bytes":null,
+     "url":"https://www.twdb.texas.gov/groundwater/models/gam/blsm/BlossomModelReport_Final_012422.pdf",
+     "zipped_bytes":null
+    }
+   ],
+   "boundaries":[],
+   "model_code":"blsm",
+   "name":"Blossom Aquifer GAM",
+   "page":"https://www.twdb.texas.gov/groundwater/models/gam/blsm/blsm.asp"
+  },
+  {
+   "artifacts":[
+    {
+     "column":"model_files",
+     "format":"zip",
+     "label":"Model",
+     "note":"",
+     "server_bytes":64640893,
+     "server_checked":"2026-09-16",
+     "size_as_published":"61.6MB zipped, 350MB unzipped",
+     "unzipped_bytes":367001600,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/bsvp/bsvp_model_report.zip",
+     "zipped_bytes":64592281
+    },
+    {
+     "column":"model_grid",
+     "format":"zip",
+     "label":"Model grid",
+     "note":"last updated: 10/12/2023",
+     "server_bytes":5325412,
+     "server_checked":"2026-09-16",
+     "size_as_published":"last updated: 10/12/2023; 5.0MB zipped, 20.2MB unzipped",
+     "unzipped_bytes":21181235,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/bsvp/bsvp_grid.zip",
+     "zipped_bytes":5242880
+    },
+    {
+     "column":"model_grid",
+     "format":"7z",
+     "label":"GAM Properties",
+     "note":"",
+     "server_bytes":4426187,
+     "server_checked":"2026-09-16",
+     "size_as_published":"4MB zipped, 63MB unzipped",
+     "unzipped_bytes":66060288,
+     "url":"https://gw-models.s3.amazonaws.com/GAM_Properties/bsvp_v101.7z",
+     "zipped_bytes":4194304
+    },
+    {
+     "column":"report",
+     "format":"pdf",
+     "label":"Report",
+     "note":"",
+     "server_bytes":16382374,
+     "server_checked":"2026-09-16",
+     "size_as_published":"",
+     "unzipped_bytes":null,
+     "url":"https://www.twdb.texas.gov/groundwater/models/gam/bsvp/bsvp_report.pdf",
+     "zipped_bytes":null
+    }
+   ],
+   "boundaries":[],
+   "model_code":"bsvp",
+   "name":"Bone Spring-Victorio Peak Aquifer GAM",
+   "page":"https://www.twdb.texas.gov/groundwater/models/gam/bsvp/bsvp.asp"
+  },
+  {
+   "artifacts":[
+    {
+     "column":"model_files",
+     "format":"zipx",
+     "label":"Model",
+     "note":"",
+     "server_bytes":252672742,
+     "server_checked":"2026-09-16",
+     "size_as_published":"1.1GB zipped, 3.9GB unzipped",
+     "unzipped_bytes":4187593113,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/crcx/Capitan_Reef_Complex_Aquifer_GAM_Model_Report.zipx",
+     "zipped_bytes":1181116006
+    },
+    {
+     "column":"geodatabase",
+     "format":"zipx",
+     "label":"Geodatabase",
+     "note":"",
+     "server_bytes":918614620,
+     "server_checked":"2026-09-16",
+     "size_as_published":"876MB zipped, 1.2GB unzipped",
+     "unzipped_bytes":1288490188,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/crcx/Capitan_Reef_Complex_Aquifer_Geodatabase.zipx",
+     "zipped_bytes":918552576
+    },
+    {
+     "column":"model_grid",
+     "format":"zip",
+     "label":"Model grid",
+     "note":"last updated: 10/12/2023",
+     "server_bytes":11758950,
+     "server_checked":"2026-09-16",
+     "size_as_published":"last updated: 10/12/2023; 11.2MB zipped, 71.5MB unzipped",
+     "unzipped_bytes":74973184,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/crcx/crcx_grid.zip",
+     "zipped_bytes":11744051
+    },
+    {
+     "column":"model_grid",
+     "format":"7z",
+     "label":"GAM Properties",
+     "note":"",
+     "server_bytes":64369111,
+     "server_checked":"2026-09-16",
+     "size_as_published":"61MB zipped, 503MB unzipped",
+     "unzipped_bytes":527433728,
+     "url":"https://gw-models.s3.amazonaws.com/GAM_Properties/crcx_v101.7z",
+     "zipped_bytes":63963136
+    },
+    {
+     "column":"report",
+     "format":"pdf",
+     "label":"Conceptual Report",
+     "note":"",
+     "server_bytes":58257092,
+     "server_checked":"2026-09-16",
+     "size_as_published":"",
+     "unzipped_bytes":null,
+     "url":"https://www.twdb.texas.gov/groundwater/models/gam/crcx/ConceptualModelReport_Final.pdf",
+     "zipped_bytes":null
+    },
+    {
+     "column":"report",
+     "format":"pdf",
+     "label":"Numerical Report",
+     "note":"",
+     "server_bytes":27773207,
+     "server_checked":"2026-09-16",
+     "size_as_published":"",
+     "unzipped_bytes":null,
+     "url":"https://www.twdb.texas.gov/groundwater/models/gam/crcx/CapitanModelReportFinal.pdf",
+     "zipped_bytes":null
+    },
+    {
+     "column":"other_data",
+     "format":"zip",
+     "label":"Structure",
+     "note":"",
+     "server_bytes":1223759361,
+     "server_checked":"2026-09-16",
+     "size_as_published":"",
+     "unzipped_bytes":null,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/crcx/Capitan_Reef_Complex_Framework.zip",
+     "zipped_bytes":null
+    }
+   ],
+   "boundaries":[],
+   "model_code":"crcx",
+   "name":"Capitan Reef Complex Aquifer GAM",
+   "page":"https://www.twdb.texas.gov/groundwater/models/gam/crcx/crcx.asp"
+  },
+  {
+   "artifacts":[
+    {
+     "column":"model_files",
+     "format":"zip",
+     "label":"Model",
+     "note":"last updated 09/28/2020",
+     "server_bytes":746793907,
+     "server_checked":"2026-09-16",
+     "size_as_published":"last updated 09/28/2020: 712MB zipped, 3.16GB unzipped",
+     "unzipped_bytes":3393024163,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/czwx_c/czwx_c_qcsp_v3.02_model_files.zip",
+     "zipped_bytes":746586112
+    },
+    {
+     "column":"geodatabase",
+     "format":"7z",
+     "label":"Geodatabase",
+     "note":"last updated: 10/07/2020",
+     "server_bytes":2513816544,
+     "server_checked":"2026-09-16",
+     "size_as_published":"last updated: 10/07/2020; 2.34GB zipped, 2.70GB unzipped",
+     "unzipped_bytes":2899102924,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/czwx_c/GMA12_Mod_Geodatabase.7z",
+     "zipped_bytes":2512555868
+    },
+    {
+     "column":"model_grid",
+     "format":"zip",
+     "label":"Model grid",
+     "note":"last updated: 10/12/2023",
+     "server_bytes":57516604,
+     "server_checked":"2026-09-16",
+     "size_as_published":"last updated: 10/12/2023; 34.7MB zipped, 165.0MB unzipped",
+     "unzipped_bytes":173015040,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/czwx_c/czwx_v3_02_MFUSG_ModelGrid.zip",
+     "zipped_bytes":36385587
+    },
+    {
+     "column":"model_grid",
+     "format":"7z",
+     "label":"GAM Properties",
+     "note":"",
+     "server_bytes":149502122,
+     "server_checked":"2026-09-16",
+     "size_as_published":"143MB zipped, 635MB unzipped",
+     "unzipped_bytes":665845760,
+     "url":"https://gw-models.s3.amazonaws.com/GAM_Properties/czwx_c_qcsp_v302.7z",
+     "zipped_bytes":149946368
+    },
+    {
+     "column":"report",
+     "format":"pdf",
+     "label":"Report Volume I",
+     "note":"",
+     "server_bytes":48633772,
+     "server_checked":"2026-09-16",
+     "size_as_published":"",
+     "unzipped_bytes":null,
+     "url":"https://www.twdb.texas.gov/groundwater/models/gam/czwx_c/Updated_CWQCSP_GAM_vol1_all.pdf",
+     "zipped_bytes":null
+    },
+    {
+     "column":"report",
+     "format":"pdf",
+     "label":"Report Volume II",
+     "note":"",
+     "server_bytes":152386298,
+     "server_checked":"2026-09-16",
+     "size_as_published":"",
+     "unzipped_bytes":null,
+     "url":"https://www.twdb.texas.gov/groundwater/models/gam/czwx_c/Updated_CWQCSP_GAM_vol2_all.pdf",
+     "zipped_bytes":null
+    },
+    {
+     "column":"report",
+     "format":"pdf",
+     "label":"Report Memorandum",
+     "note":"",
+     "server_bytes":967428,
+     "server_checked":"2026-09-16",
+     "size_as_published":"",
+     "unzipped_bytes":null,
+     "url":"https://www.twdb.texas.gov/groundwater/models/gam/czwx_c/Memo_ComparisonAnalysisReport.pdf",
+     "zipped_bytes":null
+    },
+    {
+     "column":"report",
+     "format":"pdf",
+     "label":"Report GMA 12 Update",
+     "note":"",
+     "server_bytes":2346283,
+     "server_checked":"2026-09-16",
+     "size_as_published":"",
+     "unzipped_bytes":null,
+     "url":"https://www.twdb.texas.gov/groundwater/models/gam/czwx_c/PE_Report_GMA12_final_october_2020_merge.pdf",
+     "zipped_bytes":null
+    }
+   ],
+   "boundaries":[
+    {
+     "boundary_code":"qcsp_c_czwx",
+     "boundary_name":"Central Portion of the Carrizo-Wilcox Aquifer",
+     "matched_by":"the boundary layer's own TWDB_URL points at this model's page (/gam/czwx_c/)",
+     "page_code":"czwx_c",
+     "scene":"http://twdb.maps.arcgis.com/apps/CEWebViewer/viewer.html?3dWebScene=e37636a70ba245d1a9948a8c2ac35f41",
+     "summary":"In 2015 the Texas Water Development Board contracted with INTERA Inc. (teamed with RW Harden and Associates, GSI Environmental Inc., Alan Dutton, Tom Ewing, and John Doherty) to evaluate faults in the central portion of the Carrizo-Wilcox Aquifer and improve their representation in the groundwater a",
+     "twdb_page":"http://www.twdb.texas.gov/groundwater/models/gam/czwx_c/czwx_c.asp"
+    }
+   ],
+   "model_code":"czwx_c",
+   "name":"Carrizo-Wilcox Aquifer (central portion) GAM (version 3.02)",
+   "page":"https://www.twdb.texas.gov/groundwater/models/gam/czwx_c/czwx_c.asp"
+  },
+  {
+   "artifacts":[
+    {
+     "column":"model_files",
+     "format":"7z",
+     "label":"Model",
+     "note":"",
+     "server_bytes":186763054,
+     "server_checked":"2026-09-16",
+     "size_as_published":"178MB zipped, 7.6GB unzipped",
+     "unzipped_bytes":8160437862,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/czwx_n/czwx_n_qcsp_v3.01.7z",
+     "zipped_bytes":186646528
+    },
+    {
+     "column":"geodatabase",
+     "format":"7z",
+     "label":"Geodatabase",
+     "note":"",
+     "server_bytes":2034830421,
+     "server_checked":"2026-09-16",
+     "size_as_published":"1.9GB zipped, 9.4GB unzipped",
+     "unzipped_bytes":10093173145,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/czwx_n/czwx_n_qcsp_v3.01_data.7z",
+     "zipped_bytes":2040109465
+    },
+    {
+     "column":"model_grid",
+     "format":"zip",
+     "label":"Model grid",
+     "note":"last updated: 10/12/2023",
+     "server_bytes":53732583,
+     "server_checked":"2026-09-16",
+     "size_as_published":"last updated: 10/12/2023; 51.2MB zipped, 282MB unzipped",
+     "unzipped_bytes":295698432,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/czwx_n/czwx_n_qcsp_v3_01_grid.zip",
+     "zipped_bytes":53687091
+    },
+    {
+     "column":"model_grid",
+     "format":"7z",
+     "label":"GAM Properties",
+     "note":"",
+     "server_bytes":1497566169,
+     "server_checked":"2026-09-16",
+     "size_as_published":"1.3GB zipped, 4.0GB unzipped",
+     "unzipped_bytes":4294967296,
+     "url":"https://gw-models.s3.amazonaws.com/GAM_Properties/czwx_n_qcsp_v301.7z",
+     "zipped_bytes":1395864371
+    },
+    {
+     "column":"report",
+     "format":"pdf",
+     "label":"Conceptual Report",
+     "note":"",
+     "server_bytes":77130342,
+     "server_checked":"2026-09-16",
+     "size_as_published":"",
+     "unzipped_bytes":null,
+     "url":"https://www.twdb.texas.gov/groundwater/models/gam/czwx_n/North_QCSCW_GAM_Conceptual_Model_Report_FullRpt_Appendices.pdf",
+     "zipped_bytes":null
+    },
+    {
+     "column":"report",
+     "format":"pdf",
+     "label":"Numerical Report",
+     "note":"",
+     "server_bytes":10670220,
+     "server_checked":"2026-09-16",
+     "size_as_published":"",
+     "unzipped_bytes":null,
+     "url":"https://www.twdb.texas.gov/groundwater/models/gam/czwx_n/2020_12_08_Numerical_Model_Report_Accessible.pdf",
+     "zipped_bytes":null
+    },
+    {
+     "column":"report",
+     "format":"pdf",
+     "label":"Appendices A and B",
+     "note":"",
+     "server_bytes":28621468,
+     "server_checked":"2026-09-16",
+     "size_as_published":"",
+     "unzipped_bytes":null,
+     "url":"https://www.twdb.texas.gov/groundwater/models/gam/czwx_n/Appendices_A_and_B.pdf",
+     "zipped_bytes":null
+    },
+    {
+     "column":"report",
+     "format":"pdf",
+     "label":"Appendices C through H",
+     "note":"",
+     "server_bytes":19871313,
+     "server_checked":"2026-09-16",
+     "size_as_published":"",
+     "unzipped_bytes":null,
+     "url":"https://www.twdb.texas.gov/groundwater/models/gam/czwx_n/Appendices_C_to_H.pdf",
+     "zipped_bytes":null
+    },
+    {
+     "column":"other_data",
+     "format":"7z",
+     "label":"Leapfrog Files",
+     "note":"",
+     "server_bytes":15767246586,
+     "server_checked":"2026-09-16",
+     "size_as_published":"",
+     "unzipped_bytes":null,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/czwx_n/czwx_n_qcsp_v3.01_leapfrog.7z",
+     "zipped_bytes":null
+    }
+   ],
+   "boundaries":[
+    {
+     "boundary_code":"qcsp_n_czwx",
+     "boundary_name":"Northern Portion of the Carrizo-Wilcox Aquifer",
+     "matched_by":"the boundary layer's own TWDB_URL points at this model's page (/gam/czwx_n/)",
+     "page_code":"czwx_n",
+     "scene":"http://twdb.maps.arcgis.com/apps/CEWebViewer/viewer.html?3dWebScene=2f7e4c846afe4085b3fcab0d41589045",
+     "summary":"The Texas Water Development Board (TWDB) contracted with Intera, Inc. (who teamed with Parsons Engineering Science, Inc., Waterstone Environmental Hydrology and Engineering, Inc., and several individual experts) to develop a model of the northern portion of the Carrizo-Wilcox Aquifer in Texas. A fin",
+     "twdb_page":"http://www.twdb.texas.gov/groundwater/models/gam/czwx_n/czwx_n.asp"
+    }
+   ],
+   "model_code":"czwx_n",
+   "name":"Carrizo-Wilcox Aquifer (northern portion) GAM (version 3.01)",
+   "page":"https://www.twdb.texas.gov/groundwater/models/gam/czwx_n/czwx_n.asp"
+  },
+  {
+   "artifacts":[
+    {
+     "column":"model_files",
+     "format":"7z",
+     "label":"Model",
+     "note":"",
+     "server_bytes":1108579678,
+     "server_checked":"2026-09-16",
+     "size_as_published":"1.0GB zipped, 4.5GB unzipped",
+     "unzipped_bytes":4831838208,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/czwx_s/czwx_s_qcsp_v3.1/czwx_s_qcsp_v3.1_calibrated_model_files.7z",
+     "zipped_bytes":1073741824
+    },
+    {
+     "column":"geodatabase",
+     "format":"7z",
+     "label":"Geodatabase",
+     "note":"",
+     "server_bytes":14300400837,
+     "server_checked":"2026-09-16",
+     "size_as_published":"14GB zipped, 15.1GB unzipped",
+     "unzipped_bytes":16213501542,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/czwx_s/crwx_s_qcsp_v3.01_Geodatabases.7z",
+     "zipped_bytes":15032385536
+    },
+    {
+     "column":"model_grid",
+     "format":"zip",
+     "label":"Model grid",
+     "note":"last updated: 10/12/2023",
+     "server_bytes":33203717,
+     "server_checked":"2026-09-16",
+     "size_as_published":"last updated: 10/12/2023; 31.6MB zipped, 193MB unzipped",
+     "unzipped_bytes":202375168,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/czwx_s/czwx_s_qcsp_v3_01_grid.zip",
+     "zipped_bytes":33135001
+    },
+    {
+     "column":"model_grid",
+     "format":"7z",
+     "label":"GAM Properties",
+     "note":"",
+     "server_bytes":237714679,
+     "server_checked":"2026-09-16",
+     "size_as_published":"",
+     "unzipped_bytes":null,
+     "url":"https://gw-models.s3.amazonaws.com/GAM_Properties/czwx_s_qcsp_v310.7z",
+     "zipped_bytes":null
+    },
+    {
+     "column":"report",
+     "format":"pdf",
+     "label":"Conceptual Report",
+     "note":"",
+     "server_bytes":91456241,
+     "server_checked":"2026-09-16",
+     "size_as_published":"",
+     "unzipped_bytes":null,
+     "url":"https://www.twdb.texas.gov/groundwater/models/gam/czwx_s/South QCSCW ConceptualModelRpt_Final.pdf",
+     "zipped_bytes":null
+    },
+    {
+     "column":"report",
+     "format":"pdf",
+     "label":"Numerical Report",
+     "note":"",
+     "server_bytes":6889040,
+     "server_checked":"2026-09-16",
+     "size_as_published":"",
+     "unzipped_bytes":null,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/czwx_s/czwx_s_qcsp_v3.1/Southern%20Carrizo-Wilcox%20v3.1%20Final%20Report.pdf",
+     "zipped_bytes":null
+    },
+    {
+     "column":"other_data",
+     "format":"7z",
+     "label":"Ancillary Data",
+     "note":"",
+     "server_bytes":18634897,
+     "server_checked":"2026-09-16",
+     "size_as_published":"",
+     "unzipped_bytes":null,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/czwx_s/czwx_s_qcsp_v3.1/czwx_s_qcsp_v3.1_ancillary_data.7z",
+     "zipped_bytes":null
+    }
+   ],
+   "boundaries":[
+    {
+     "boundary_code":"qcsp_s_czwx",
+     "boundary_name":"Southern Portion of the Carrizo-Wilcox Aquifer",
+     "matched_by":"the boundary layer's own TWDB_URL points at this model's page (/gam/czwx_s/)",
+     "page_code":"czwx_s",
+     "scene":"http://twdb.maps.arcgis.com/apps/CEWebViewer/viewer.html?3dWebScene=2079277bb91747e0946961368b0c78e0",
+     "summary":"The Texas Water Development Board (TWDB) contracted with Intera, Inc., formerly Duke Engineering and Services (who was teamed with Parsons Engineering Science, Inc., Waterstone Environmental Hydrology and Engineering, Inc., Freese and Nichols, Inc., and several individual experts) to develop a model",
+     "twdb_page":"http://www.twdb.texas.gov/groundwater/models/gam/czwx_s/czwx_s.asp"
+    }
+   ],
+   "model_code":"czwx_s",
+   "name":"Carrizo-Wilcox Aquifer (southern portion) GAM (version 3.1)",
+   "page":"https://www.twdb.texas.gov/groundwater/models/gam/czwx_s/czwx_s.asp"
+  },
+  {
+   "artifacts":[
+    {
+     "column":"model_files",
+     "format":"zip",
+     "label":"Model and source data",
+     "note":"",
+     "server_bytes":15366999,
+     "server_checked":"2026-09-16",
+     "size_as_published":"14.7MB zipped, 1.1GB unzipped",
+     "unzipped_bytes":1181116006,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/ebfz_b/Edwards_BFZ_Barton_Springs.zip",
+     "zipped_bytes":15414067
+    },
+    {
+     "column":"model_grid",
+     "format":"zip",
+     "label":"Model grid",
+     "note":"last updated: 10/12/2023",
+     "server_bytes":1263351,
+     "server_checked":"2026-09-16",
+     "size_as_published":"last updated: 10/12/2023; 1.2MB zipped, 8.3MB unzipped",
+     "unzipped_bytes":8703180,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/ebfz_b/ebfz_b_grid.zip",
+     "zipped_bytes":1258291
+    },
+    {
+     "column":"model_grid",
+     "format":"7z",
+     "label":"GAM Properties",
+     "note":"",
+     "server_bytes":6946730,
+     "server_checked":"2026-09-16",
+     "size_as_published":"6.6MB zipped, 45MB unzipped",
+     "unzipped_bytes":47185920,
+     "url":"https://gw-models.s3.amazonaws.com/GAM_Properties/ebfz_b_v101.7z",
+     "zipped_bytes":6920601
+    },
+    {
+     "column":"report",
+     "format":"pdf",
+     "label":"Report",
+     "note":"",
+     "server_bytes":7397928,
+     "server_checked":"2026-09-16",
+     "size_as_published":"",
+     "unzipped_bytes":null,
+     "url":"https://www.twdb.texas.gov/groundwater/models/gam/ebfz_b/EBFZ_B_Model_Report.pdf",
+     "zipped_bytes":null
+    }
+   ],
+   "boundaries":[
+    {
+     "boundary_code":"ebfz_b",
+     "boundary_name":"Barton Springs Segment Edwards (Balcones Fault Zone) Aquifer",
+     "matched_by":"the boundary layer's GAM_CODE is the model page's own code",
+     "page_code":"ebfz_b",
+     "scene":"http://twdb.maps.arcgis.com/apps/CEWebViewer/viewer.html?3dWebScene=f5acf346fb7c457190d434e2adbeaccd",
+     "summary":"In 2008, the Texas Water Development Board (TWDB), in collaboration with the Barton Springs/Edwards Aquifer Conservation District, contracted with Southwest Research Institute\u00ae to develop a groundwater flow model for the Barton Springs segment of the Edwards Aquifer utilizing the MODFLOW-DCM code. T",
+     "twdb_page":"http://www.twdb.texas.gov/groundwater/models/gam/ebfz_b/ebfz_b.asp"
+    }
+   ],
+   "model_code":"ebfz_b",
+   "name":"Edwards (BFZ) Aquifer (Barton Springs Segment) GAM",
+   "page":"https://www.twdb.texas.gov/groundwater/models/gam/ebfz_b/ebfz_b.asp"
+  },
+  {
+   "artifacts":[
+    {
+     "column":"model_files",
+     "format":"7z",
+     "label":"Model",
+     "note":"",
+     "server_bytes":23627905,
+     "server_checked":"2026-09-16",
+     "size_as_published":"22.5MB zipped, 2.5GB unzipped",
+     "unzipped_bytes":2684354560,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/ebfz_n/ebfz_n_v2.1/ebfz_n_v2.1_ModelFiles.7z",
+     "zipped_bytes":23592960
+    },
+    {
+     "column":"geodatabase",
+     "format":"7z",
+     "label":"Geodatabase",
+     "note":"",
+     "server_bytes":431104756,
+     "server_checked":"2026-09-16",
+     "size_as_published":"411MB zipped, 1.7GB unzipped",
+     "unzipped_bytes":1825361100,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/ebfz_n/ebfz_n_v2.1/ebfz_n_v2.1_geodatabase.gdb.7z",
+     "zipped_bytes":430964736
+    },
+    {
+     "column":"model_grid",
+     "format":"zip",
+     "label":"Model grid",
+     "note":"last updated: 12/19/2023",
+     "server_bytes":13421458,
+     "server_checked":"2026-09-16",
+     "size_as_published":"last updated: 12/19/2023; 12.7MB zipped, 62.1MB unzipped",
+     "unzipped_bytes":65116569,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/ebfz_n/ebfz_n_grid_v2_01.zip",
+     "zipped_bytes":13316915
+    },
+    {
+     "column":"model_grid",
+     "format":"7z",
+     "label":"GAM Properties",
+     "note":"",
+     "server_bytes":124788650,
+     "server_checked":"2026-09-16",
+     "size_as_published":"",
+     "unzipped_bytes":null,
+     "url":"https://gw-models.s3.amazonaws.com/GAM_Properties/ebfz_n_v201.7z",
+     "zipped_bytes":null
+    },
+    {
+     "column":"report",
+     "format":"pdf",
+     "label":"Report",
+     "note":"",
+     "server_bytes":38829048,
+     "server_checked":"2026-09-16",
+     "size_as_published":"",
+     "unzipped_bytes":null,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/ebfz_n/ebfz_n_v2.1/N%20Edwards%20%28BFZ%29%20v2.1%20Report.pdf",
+     "zipped_bytes":null
+    }
+   ],
+   "boundaries":[
+    {
+     "boundary_code":"ebfz_n",
+     "boundary_name":"Northern Segment Edwards (Balcones Fault Zone) Aquifer",
+     "matched_by":"the boundary layer's GAM_CODE is the model page's own code",
+     "page_code":"ebfz_n",
+     "scene":"http://twdb.maps.arcgis.com/apps/CEWebViewer/viewer.html?3dWebScene=2760d91dfe5d4ca3957389148d647ffd",
+     "summary":"The Texas Water Development Board has developed a model of the northern segment of the Edwards (Balcones Fault Zone) Aquifer. The model was completed in 2003.",
+     "twdb_page":"http://www.twdb.texas.gov/groundwater/models/gam/ebfz_n/ebfz_n.asp"
+    }
+   ],
+   "model_code":"ebfz_n",
+   "name":"Edwards (BFZ) Aquifer (Northern Segment) GAM",
+   "page":"https://www.twdb.texas.gov/groundwater/models/gam/ebfz_n/ebfz_n.asp"
+  },
+  {
+   "artifacts":[
+    {
+     "column":"model_files",
+     "format":"zip",
+     "label":"Model",
+     "note":"",
+     "server_bytes":740825,
+     "server_checked":"2026-09-16",
+     "size_as_published":"0.7MB zipped, 13.6MB unzipped",
+     "unzipped_bytes":14260633,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/ebfz_s/Edwards_BFZ_San_Antonio_GWSIM.zip",
+     "zipped_bytes":734003
+    },
+    {
+     "column":"model_grid",
+     "format":"zip",
+     "label":"Model grid",
+     "note":"last updated: 10/12/2023",
+     "server_bytes":22409769,
+     "server_checked":"2026-09-16",
+     "size_as_published":"last updated: 10/12/2023; 21.3MB zipped, 131.0MB unzipped",
+     "unzipped_bytes":137363456,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/ebfz_s/ebfz_s_grid.zip",
+     "zipped_bytes":22334668
+    },
+    {
+     "column":"report",
+     "format":"pdf",
+     "label":"Conceptual Report",
+     "note":"",
+     "server_bytes":8017667,
+     "server_checked":"2026-09-16",
+     "size_as_published":"",
+     "unzipped_bytes":null,
+     "url":"https://www.twdb.texas.gov/groundwater/models/gam/ebfz_s/USGS_SIR2004-5277.pdf",
+     "zipped_bytes":null
+    },
+    {
+     "column":"report",
+     "format":"pdf",
+     "label":"Plates 1 to 3",
+     "note":"",
+     "server_bytes":7619024,
+     "server_checked":"2026-09-16",
+     "size_as_published":"",
+     "unzipped_bytes":null,
+     "url":"https://www.twdb.texas.gov/groundwater/models/gam/ebfz_s/USGS_SIR2004-5277plates_1_3.pdf",
+     "zipped_bytes":null
+    },
+    {
+     "column":"report",
+     "format":"pdf",
+     "label":"Plates 4 to 7",
+     "note":"",
+     "server_bytes":7608245,
+     "server_checked":"2026-09-16",
+     "size_as_published":"",
+     "unzipped_bytes":null,
+     "url":"https://www.twdb.texas.gov/groundwater/models/gam/ebfz_s/USGS_SIR2004-5277plates_4_7.pdf",
+     "zipped_bytes":null
+    },
+    {
+     "column":"report",
+     "format":"pdf",
+     "label":"Supplement I",
+     "note":"",
+     "server_bytes":11229354,
+     "server_checked":"2026-09-16",
+     "size_as_published":"",
+     "unzipped_bytes":null,
+     "url":"https://www.twdb.texas.gov/groundwater/models/gam/ebfz_s/R340.pdf",
+     "zipped_bytes":null
+    },
+    {
+     "column":"report",
+     "format":"pdf",
+     "label":"Supplement II",
+     "note":"",
+     "server_bytes":901204,
+     "server_checked":"2026-09-16",
+     "size_as_published":"",
+     "unzipped_bytes":null,
+     "url":"https://www.twdb.texas.gov/groundwater/models/gam/ebfz_s/CPM-GWSIM.pdf",
+     "zipped_bytes":null
+    }
+   ],
+   "boundaries":[
+    {
+     "boundary_code":"ebfz_s",
+     "boundary_name":"Southern Segment Edwards (Balcones Fault Zone) Aquifer",
+     "matched_by":"the boundary layer's GAM_CODE is the model page's own code",
+     "page_code":"ebfz_s",
+     "scene":"http://twdb.maps.arcgis.com/apps/CEWebViewer/viewer.html?3dWebScene=b5f343ea83c84a8eb7f17e11c59469e7",
+     "summary":"The U.S. Geological Survey in cooperation with the U.S. Department of Defense and the Edwards Aquifer Authority (EAA) have developed a GAM for the San Antonio segment of the Edwards Aquifer. However, the Texas Water Development Board will continue to maintain GWSIM as a model with an alternative hyd",
+     "twdb_page":"http://www.twdb.texas.gov/groundwater/models/gam/ebfz_s/ebfz_s.asp"
+    }
+   ],
+   "model_code":"ebfz_s",
+   "name":"Edwards (BFZ) Aquifer (San Antonio Segment) GAM",
+   "page":"https://www.twdb.texas.gov/groundwater/models/gam/ebfz_s/ebfz_s.asp"
+  },
+  {
+   "artifacts":[
+    {
+     "column":"model_files",
+     "format":"zip",
+     "label":"Model",
+     "note":"",
+     "server_bytes":159290841,
+     "server_checked":"2026-09-16",
+     "size_as_published":"152MB zipped, 4.6GB unzipped",
+     "unzipped_bytes":4939212390,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/eddt_r/Edwards_Trinity_Plateau_Model_Only.zip",
+     "zipped_bytes":159383552
+    },
+    {
+     "column":"geodatabase",
+     "format":"7z",
+     "label":"Geodatabase",
+     "note":"",
+     "server_bytes":148438818,
+     "server_checked":"2026-09-16",
+     "size_as_published":"141MB zipped, 403MB unzipped",
+     "unzipped_bytes":422576128,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/eddt_r/eddt_p_source_data.gdb.7z",
+     "zipped_bytes":147849216
+    },
+    {
+     "column":"model_grid",
+     "format":"zip",
+     "label":"Model grid",
+     "note":"last updated: 10/12/2023",
+     "server_bytes":12575785,
+     "server_checked":"2026-09-16",
+     "size_as_published":"last updated: 10/12/2023; 11.9MB zipped, 62.2MB unzipped",
+     "unzipped_bytes":65221427,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/eddt_r/eddt_p_grid.zip",
+     "zipped_bytes":12478054
+    },
+    {
+     "column":"model_grid",
+     "format":"7z",
+     "label":"GAM Properties",
+     "note":"",
+     "server_bytes":21150938,
+     "server_checked":"2026-09-16",
+     "size_as_published":"123MB zipped, 13MB unzipped",
+     "unzipped_bytes":13631488,
+     "url":"https://gw-models.s3.amazonaws.com/GAM_Properties/eddt_p_v101.7z",
+     "zipped_bytes":128974848
+    },
+    {
+     "column":"report",
+     "format":"pdf",
+     "label":"Report",
+     "note":"",
+     "server_bytes":81743208,
+     "server_checked":"2026-09-16",
+     "size_as_published":"",
+     "unzipped_bytes":null,
+     "url":"https://www.twdb.texas.gov/groundwater/models/gam/eddt_p/ET-Plateau_Full.pdf",
+     "zipped_bytes":null
+    }
+   ],
+   "boundaries":[
+    {
+     "boundary_code":"eddt_p",
+     "boundary_name":"Edwards-Trinity (Plateau)",
+     "matched_by":"the boundary layer's GAM_CODE is the model page's own code",
+     "page_code":"eddt_p",
+     "scene":"http://twdb.maps.arcgis.com/apps/CEWebViewer/viewer.html?3dWebScene=6a63e27b645343a796632375f5a5f908",
+     "summary":"The Texas Water Development Board has developed a model of the Edwards-Trinity (Plateau) Aquifer that includes the Pecos Valley Aquifer. The model was completed in 2004.\r\n\r\n<br/><br/>The Texas Water Development Board contracted with URS Corporation in 2008 to determine the feasibility of the groundw",
+     "twdb_page":"http://www.twdb.texas.gov/groundwater/models/gam/eddt_p/eddt_p.asp"
+    },
+    {
+     "boundary_code":"pcva",
+     "boundary_name":"Pecos Valley",
+     "matched_by":"the boundary layer's own TWDB_URL points at this model's page (/gam/eddt_p/)",
+     "page_code":"eddt_p",
+     "scene":"http://twdb.maps.arcgis.com/apps/CEWebViewer/viewer.html?3dWebScene=eb9b54dddd214c888ba49f762eb7f340",
+     "summary":"The Texas Water Development Board has developed a model of the Edwards-Trinity (Plateau) Aquifer that includes the Pecos Valley Aquifer. The model was completed in 2004.\r\n\r\n<br/><br/>The Texas Water Development Board contracted with URS Corporation in 2008 to determine the feasibility of the groundw",
+     "twdb_page":"http://www.twdb.texas.gov/groundwater/models/gam/eddt_p/eddt_p.asp"
+    }
+   ],
+   "model_code":"eddt_p",
+   "name":"Edwards-Trinity (Plateau) and Pecos Valley aquifers GAM",
+   "page":"https://www.twdb.texas.gov/groundwater/models/gam/eddt_p/eddt_r.asp"
+  },
+  {
+   "artifacts":[
+    {
+     "column":"model_files",
+     "format":"zip",
+     "label":"Model",
+     "note":"",
+     "server_bytes":18161957,
+     "server_checked":"2026-09-16",
+     "size_as_published":"17MB zipped, 209MB unzipped",
+     "unzipped_bytes":219152384,
+     "url":"https://gw-models.s3.amazonaws.com/Alternative_Models/gma16/GMA16_Draft_Model.zip",
+     "zipped_bytes":17825792
+    },
+    {
+     "column":"geodatabase",
+     "format":"zipx",
+     "label":"Geodatabase",
+     "note":"",
+     "server_bytes":2485426412,
+     "server_checked":"2026-09-16",
+     "size_as_published":"2.3GB zipped, 7.6GB unzipped",
+     "unzipped_bytes":8160437862,
+     "url":"https://gw-models.s3.amazonaws.com/Alternative_Models/gma16/glfc_gma16_ancillary_data.zipx",
+     "zipped_bytes":2469606195
+    },
+    {
+     "column":"model_grid",
+     "format":"zip",
+     "label":"Model grid",
+     "note":"last updated: 09/20/2023",
+     "server_bytes":4827386,
+     "server_checked":"2026-09-16",
+     "size_as_published":"last updated: 09/20/2023; 4.7MB zipped, 32.9MB unzipped",
+     "unzipped_bytes":34498150,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/gma16/gma16_grid.zip",
+     "zipped_bytes":4928307
+    },
+    {
+     "column":"report",
+     "format":"pdf",
+     "label":"GMA 16 Report",
+     "note":"",
+     "server_bytes":17873180,
+     "server_checked":"2026-09-16",
+     "size_as_published":"",
+     "unzipped_bytes":null,
+     "url":"https://www.twdb.texas.gov/groundwater/models/alt/gma16/GMA16_Model_Report_DRAFT.pdf",
+     "zipped_bytes":null
+    }
+   ],
+   "boundaries":[],
+   "model_code":"",
+   "name":"GMA 16 groundwater flow model",
+   "page":"https://www.twdb.texas.gov/groundwater/models/alt/gma16/gma16.asp"
+  },
+  {
+   "artifacts":[
+    {
+     "column":"model_files",
+     "format":"7z",
+     "label":"Model",
+     "note":"",
+     "server_bytes":1206912391,
+     "server_checked":"2026-09-16",
+     "size_as_published":"1.2GB zipped, 4.3GB unzipped",
+     "unzipped_bytes":4617089843,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/glfc_c_s/July19_glfc_c_s_ModelFiles.7z",
+     "zipped_bytes":1288490188
+    },
+    {
+     "column":"geodatabase",
+     "format":"7z",
+     "label":"Geodatabase",
+     "note":"",
+     "server_bytes":269599548,
+     "server_checked":"2026-09-16",
+     "size_as_published":"263MB zipped, 819MB unzipped",
+     "unzipped_bytes":858783744,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/glfc_c_s/glfc_c_s_Numerical_Model.gdb.7z",
+     "zipped_bytes":275775488
+    },
+    {
+     "column":"model_grid",
+     "format":"zip",
+     "label":"Model grid",
+     "note":"last updated: 10/12/2023",
+     "server_bytes":80510628,
+     "server_checked":"2026-09-16",
+     "size_as_published":"last updated: 10/12/2023; 76.7MB zipped, 468.0MB unzipped",
+     "unzipped_bytes":490733568,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/glfc_c_s/glfc_c_s_grid.zip",
+     "zipped_bytes":80425779
+    },
+    {
+     "column":"model_grid",
+     "format":"7z",
+     "label":"GAM Properties",
+     "note":"",
+     "server_bytes":328061863,
+     "server_checked":"2026-09-16",
+     "size_as_published":"313MB zipped, 1.4GB unzipped",
+     "unzipped_bytes":1503238553,
+     "url":"https://gw-models.s3.amazonaws.com/GAM_Properties/glfc_c_s_v101.7z",
+     "zipped_bytes":328204288
+    },
+    {
+     "column":"report",
+     "format":"pdf",
+     "label":"Conceptual Report",
+     "note":"",
+     "server_bytes":23690201,
+     "server_checked":"2026-09-16",
+     "size_as_published":"",
+     "unzipped_bytes":null,
+     "url":"https://www.twdb.texas.gov/groundwater/models/gam/glfc_c_s/Central_Southern_Gulf_Coast_Aquifer_System_Conceptual_Model_Report_Final.pdf",
+     "zipped_bytes":null
+    },
+    {
+     "column":"report",
+     "format":"pdf",
+     "label":"Numerical Report",
+     "note":"",
+     "server_bytes":20197399,
+     "server_checked":"2026-09-16",
+     "size_as_published":"",
+     "unzipped_bytes":null,
+     "url":"https://www.twdb.texas.gov/groundwater/models/gam/glfc_c_s/Central_Southern_Gulf_Coast_Aquifer_System_Numerical_Model_Report.pdf",
+     "zipped_bytes":null
+    }
+   ],
+   "boundaries":[],
+   "model_code":"glfc_c_s",
+   "name":"Gulf Coast Aquifer System (central and southern portions) GAM",
+   "page":"https://www.twdb.texas.gov/groundwater/models/gam/glfc_c_s/glfc_c_s.asp"
+  },
+  {
+   "artifacts":[
+    {
+     "column":"model_files",
+     "format":"zip",
+     "label":"Model",
+     "note":"",
+     "server_bytes":46100320,
+     "server_checked":"2026-09-16",
+     "size_as_published":"43.9MB zipped, 500MB unzipped",
+     "unzipped_bytes":524288000,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/glfc_n/glfc_n_v4.1/glfc_n_v4.1_model_files.zip",
+     "zipped_bytes":46032486
+    },
+    {
+     "column":"geodatabase",
+     "format":"7z",
+     "label":"Geodatabase v4.1",
+     "note":"",
+     "server_bytes":176590671,
+     "server_checked":"2026-09-16",
+     "size_as_published":"168MB zipped, 1.2GB unzipped",
+     "unzipped_bytes":1288490188,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/glfc_n/glfc_n_v4.1/glfc_n_v4.1_geodatabase.7z",
+     "zipped_bytes":176160768
+    },
+    {
+     "column":"geodatabase",
+     "format":"zip",
+     "label":"Geodatabase v4.01",
+     "note":"",
+     "server_bytes":316122497,
+     "server_checked":"2026-09-16",
+     "size_as_published":"301MB zipped, 1.2GB unzipped",
+     "unzipped_bytes":1288490188,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/glfc_n/glfc_n_v4.01/GULF_geodatabase.zip",
+     "zipped_bytes":315621376
+    },
+    {
+     "column":"model_grid",
+     "format":"7z",
+     "label":"Model grid",
+     "note":"last updated: 1/23/2026",
+     "server_bytes":69064562,
+     "server_checked":"2026-09-16",
+     "size_as_published":"last updated: 1/23/2026; 45MB zipped, 1GB unzipped",
+     "unzipped_bytes":1073741824,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/glfc_n/glfc_n_v4.1/glfc_n_v410_grid.7z",
+     "zipped_bytes":47185920
+    },
+    {
+     "column":"model_grid",
+     "format":"7z",
+     "label":"GAM Properties",
+     "note":"",
+     "server_bytes":358754017,
+     "server_checked":"2026-09-16",
+     "size_as_published":"342MB zipped, 934MB unzipped",
+     "unzipped_bytes":979369984,
+     "url":"https://gw-models.s3.amazonaws.com/GAM_Properties/glfc_n_v410.7z",
+     "zipped_bytes":358612992
+    },
+    {
+     "column":"report",
+     "format":"pdf",
+     "label":"Report",
+     "note":"",
+     "server_bytes":429899622,
+     "server_checked":"2026-09-16",
+     "size_as_published":"",
+     "unzipped_bytes":null,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/glfc_n/glfc_n_v4.1/Northern%20Gulf%20Coast%20v4.1%20Final%20Report.pdf",
+     "zipped_bytes":null
+    }
+   ],
+   "boundaries":[
+    {
+     "boundary_code":"glfc_n",
+     "boundary_name":"Northern Portion of the Gulf Coast Aquifer System",
+     "matched_by":"the boundary layer's GAM_CODE is the model page's own code",
+     "page_code":"glfc_n",
+     "scene":"http://twdb.maps.arcgis.com/apps/CEWebViewer/viewer.html?3dWebScene=28ff6e43b87144b4b90b12f3922e7770",
+     "summary":"The US Geological Survey in cooperation with the Harris-Galveston Coastal Subsidence District, the Fort Bend Subsidence District, and the Lone Star Groundwater Conservation District has updated the model for the northern portion of the Gulf Coast Aquifer System. The final report and model were relea",
+     "twdb_page":"http://www.twdb.texas.gov/groundwater/models/gam/glfc_n/glfc_n.asp"
+    }
+   ],
+   "model_code":"glfc_n",
+   "name":"Gulf Coast Aquifer System (northern portion) GAM (version 4.1)",
+   "page":"https://www.twdb.texas.gov/groundwater/models/gam/glfc_n/glfc_n.asp"
+  },
+  {
+   "artifacts":[
+    {
+     "column":"model_files",
+     "format":"7z",
+     "label":"Model",
+     "note":"",
+     "server_bytes":28082143,
+     "server_checked":"2026-09-16",
+     "size_as_published":"26.7MB zipped, 287MB unzipped",
+     "unzipped_bytes":300941312,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/cstb/cstb_v1.01/cstb_v1.01_model_files.7z",
+     "zipped_bytes":27996979
+    },
+    {
+     "column":"geodatabase",
+     "format":"7z",
+     "label":"Geodatabase",
+     "note":"",
+     "server_bytes":245401025,
+     "server_checked":"2026-09-16",
+     "size_as_published":"234MB zipped, 392MB unzipped",
+     "unzipped_bytes":411041792,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/cstb/cstb_v1.01/cstb_v1.01_geodatabase.7z",
+     "zipped_bytes":245366784
+    },
+    {
+     "column":"model_grid",
+     "format":"7z",
+     "label":"Model grid",
+     "note":"last updated: 11/19/2025",
+     "server_bytes":77655806,
+     "server_checked":"2026-09-16",
+     "size_as_published":"last updated: 11/19/2025; 74MB zipped, 223MB unzipped",
+     "unzipped_bytes":233832448,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/cstb/cstb_v1.01/crtm_v101_model_grid.7z",
+     "zipped_bytes":77594624
+    },
+    {
+     "column":"model_grid",
+     "format":"7z",
+     "label":"GAM Properties",
+     "note":"",
+     "server_bytes":119067508,
+     "server_checked":"2026-09-16",
+     "size_as_published":"114MB zipped, 397MB unzipped",
+     "unzipped_bytes":416284672,
+     "url":"https://gw-models.s3.amazonaws.com/GAM_Properties/crtm_v101.7z",
+     "zipped_bytes":119537664
+    },
+    {
+     "column":"report",
+     "format":"pdf",
+     "label":"Conceptual Report",
+     "note":"",
+     "server_bytes":20140678,
+     "server_checked":"2026-09-16",
+     "size_as_published":"",
+     "unzipped_bytes":null,
+     "url":"https://www.twdb.texas.gov/publications/reports/contracted_reports/doc/1948312322.pdf",
+     "zipped_bytes":null
+    },
+    {
+     "column":"report",
+     "format":"pdf",
+     "label":"Numerical Report",
+     "note":"",
+     "server_bytes":53547125,
+     "server_checked":"2026-09-16",
+     "size_as_published":"",
+     "unzipped_bytes":null,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/cstb/cstb_v1.01/Cross%20Timbers%20GAM%20Final%20Report.pdf",
+     "zipped_bytes":null
+    },
+    {
+     "column":"other_data",
+     "format":"7z",
+     "label":"Leapfrog Geo Model",
+     "note":"",
+     "server_bytes":279273083,
+     "server_checked":"2026-09-16",
+     "size_as_published":"",
+     "unzipped_bytes":null,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/cstb/CrossTimbers_Leapfrog.7z",
+     "zipped_bytes":null
+    },
+    {
+     "column":"other_data",
+     "format":"7z",
+     "label":"Appendices",
+     "note":"",
+     "server_bytes":93602935,
+     "server_checked":"2026-09-16",
+     "size_as_published":"",
+     "unzipped_bytes":null,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/cstb/cstb_v1.01/cstb_v1.01_appendices.7z",
+     "zipped_bytes":null
+    }
+   ],
+   "boundaries":[],
+   "model_code":"cstb",
+   "name":"Cross Timbers Aquifer GAM",
+   "page":"https://www.twdb.texas.gov/groundwater/models/gam/cstb/cstb.asp"
+  },
+  {
+   "artifacts":[
+    {
+     "column":"model_files",
+     "format":"zip",
+     "label":"Model",
+     "note":"",
+     "server_bytes":425442673,
+     "server_checked":"2026-09-16",
+     "size_as_published":"406MB zipped, 2.5GB unzipped",
+     "unzipped_bytes":2684354560,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/hpas/hpas_ext_model_05_2025.zip",
+     "zipped_bytes":425721856
+    },
+    {
+     "column":"geodatabase",
+     "format":"zip",
+     "label":"Geodatabase",
+     "note":"",
+     "server_bytes":253785047,
+     "server_checked":"2026-09-16",
+     "size_as_published":"242MB zipped, 667MB unzipped",
+     "unzipped_bytes":699400192,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/hpas/hpas_ext_geodatabase_05_2025.zip",
+     "zipped_bytes":253755392
+    },
+    {
+     "column":"model_grid",
+     "format":"zip",
+     "label":"Model grid",
+     "note":"last updated: 12/27/2024",
+     "server_bytes":26698086,
+     "server_checked":"2026-09-16",
+     "size_as_published":"last updated: 12/27/2024; 25.4MB zipped, 310MB unzipped",
+     "unzipped_bytes":325058560,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/hpas/hpas_grid.zip",
+     "zipped_bytes":26633830
+    },
+    {
+     "column":"model_grid",
+     "format":"7z",
+     "label":"GAM Properties",
+     "note":"",
+     "server_bytes":411620402,
+     "server_checked":"2026-09-16",
+     "size_as_published":"393MB zipped, 2.9GB unzipped",
+     "unzipped_bytes":3113851289,
+     "url":"https://gw-models.s3.amazonaws.com/GAM_Properties/hpas_v102.7z",
+     "zipped_bytes":412090368
+    },
+    {
+     "column":"report",
+     "format":"pdf",
+     "label":"Numerical Extension Report (v1.02)",
+     "note":"",
+     "server_bytes":53777234,
+     "server_checked":"2026-09-16",
+     "size_as_published":"",
+     "unzipped_bytes":null,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/hpas/hpas_report_final_June2025.pdf",
+     "zipped_bytes":null
+    },
+    {
+     "column":"report",
+     "format":"pdf",
+     "label":"Appendix F: Hydrographs",
+     "note":"",
+     "server_bytes":40231898,
+     "server_checked":"2026-09-16",
+     "size_as_published":"",
+     "unzipped_bytes":null,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/hpas/hpas_ext_report_appendixF.pdf",
+     "zipped_bytes":null
+    },
+    {
+     "column":"report",
+     "format":"pdf",
+     "label":"Conceptual Report",
+     "note":"",
+     "server_bytes":54701379,
+     "server_checked":"2026-09-16",
+     "size_as_published":"",
+     "unzipped_bytes":null,
+     "url":"https://www.twdb.texas.gov/groundwater/models/gam/hpas/HPAS_GAM_Conceptual_Report.pdf",
+     "zipped_bytes":null
+    },
+    {
+     "column":"report",
+     "format":"pdf",
+     "label":"Numerical Report",
+     "note":"",
+     "server_bytes":70993541,
+     "server_checked":"2026-09-16",
+     "size_as_published":"",
+     "unzipped_bytes":null,
+     "url":"https://www.twdb.texas.gov/groundwater/models/gam/hpas/HPAS_GAM_Numerical_Report.pdf",
+     "zipped_bytes":null
+    }
+   ],
+   "boundaries":[
+    {
+     "boundary_code":"hpas",
+     "boundary_name":"High Plains Aquifer System",
+     "matched_by":"the boundary layer's GAM_CODE is the model page's own code",
+     "page_code":"hpas",
+     "scene":"http://twdb.maps.arcgis.com/apps/CEWebViewer/viewer.html?3dWebScene=37976021da0d42999cc7386578c96cff",
+     "summary":"In July 2012, the Texas Water Development Board (TWDB) contracted with INTERA, Inc. to develop a groundwater availability model (GAM) for the High Plains Aquifer System (Ogallala Aquifer, Dockum Aquifer, Edwards-Trinity (High Plains) Aquifer, and Rita Blanca Aquifer). The project was completed and d",
+     "twdb_page":"http://www.twdb.texas.gov/groundwater/models/gam/hpas/hpas.asp"
+    }
+   ],
+   "model_code":"hpas",
+   "name":"High Plains Aquifer System GAM",
+   "page":"https://www.twdb.texas.gov/groundwater/models/gam/hpas/hpas.asp"
+  },
+  {
+   "artifacts":[
+    {
+     "column":"model_files",
+     "format":"zip",
+     "label":"Model",
+     "note":"",
+     "server_bytes":130693521,
+     "server_checked":"2026-09-16",
+     "size_as_published":"125MB zipped, 918MB unzipped",
+     "unzipped_bytes":962592768,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/hmbl/Hueco_Bolson_Model_Only.zip",
+     "zipped_bytes":131072000
+    },
+    {
+     "column":"report",
+     "format":"pdf",
+     "label":"Report",
+     "note":"",
+     "server_bytes":5613291,
+     "server_checked":"2026-09-16",
+     "size_as_published":"",
+     "unzipped_bytes":null,
+     "url":"https://www.twdb.texas.gov/groundwater/models/gam/hmbl/WRIR02-4108.pdf",
+     "zipped_bytes":null
+    },
+    {
+     "column":"report",
+     "format":"pdf",
+     "label":"Documentation",
+     "note":"",
+     "server_bytes":4331412,
+     "server_checked":"2026-09-16",
+     "size_as_published":"",
+     "unzipped_bytes":null,
+     "url":"https://www.twdb.texas.gov/groundwater/models/gam/hmbl/HMBL_Hueco_Documentation.pdf",
+     "zipped_bytes":null
+    }
+   ],
+   "boundaries":[],
+   "model_code":"hmbl",
+   "name":"Hueco Bolsons Aquifer GAM",
+   "page":"https://www.twdb.texas.gov/groundwater/models/gam/hmbl/hmbl.asp"
+  },
+  {
+   "artifacts":[
+    {
+     "column":"model_files",
+     "format":"zip",
+     "label":"Model",
+     "note":"",
+     "server_bytes":3628637,
+     "server_checked":"2026-09-16",
+     "size_as_published":"3.5MB zipped, 12.5GB unzipped",
+     "unzipped_bytes":13421772800,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/hmbl/Mesilla_Bolson_Model_Only.zip",
+     "zipped_bytes":3670016
+    },
+    {
+     "column":"report",
+     "format":"pdf",
+     "label":"Report",
+     "note":"",
+     "server_bytes":11417620,
+     "server_checked":"2026-09-16",
+     "size_as_published":"",
+     "unzipped_bytes":null,
+     "url":"https://www.twdb.texas.gov/groundwater/models/gam/hmbl/HMBL_Mesilla_Model_Report.pdf",
+     "zipped_bytes":null
+    },
+    {
+     "column":"report",
+     "format":"pdf",
+     "label":"Documentation",
+     "note":"",
+     "server_bytes":3578790,
+     "server_checked":"2026-09-16",
+     "size_as_published":"",
+     "unzipped_bytes":null,
+     "url":"https://www.twdb.texas.gov/groundwater/models/gam/hmbl/HMBL_Mesilla_Documentation.pdf",
+     "zipped_bytes":null
+    }
+   ],
+   "boundaries":[],
+   "model_code":"hmbl",
+   "name":"Mesilla Bolsons Aquifer GAM",
+   "page":"https://www.twdb.texas.gov/groundwater/models/gam/hmbl/hmbl.asp"
+  },
+  {
+   "artifacts":[
+    {
+     "column":"model_files",
+     "format":"zip",
+     "label":"Model",
+     "note":"",
+     "server_bytes":98550081,
+     "server_checked":"2026-09-16",
+     "size_as_published":"94MB zipped, 2.8GB unzipped",
+     "unzipped_bytes":3006477107,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/igbl/Igneous_WTBL_Model_Only.zip",
+     "zipped_bytes":98566144
+    },
+    {
+     "column":"geodatabase",
+     "format":"zip",
+     "label":"Geodatabase",
+     "note":"",
+     "server_bytes":381033889,
+     "server_checked":"2026-09-16",
+     "size_as_published":"363MB zipped, 4.1GB unzipped",
+     "unzipped_bytes":4402341478,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/igbl/Igneous_WTBL.zip",
+     "zipped_bytes":380633088
+    },
+    {
+     "column":"model_grid",
+     "format":"zip",
+     "label":"Model grid",
+     "note":"last updated: 10/12/2023",
+     "server_bytes":4121151,
+     "server_checked":"2026-09-16",
+     "size_as_published":"last updated: 10/12/2023; 3.94MB zipped, 24.6MB unzipped",
+     "unzipped_bytes":25794969,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/igbl/igbl_grid.zip",
+     "zipped_bytes":4131389
+    },
+    {
+     "column":"report",
+     "format":"pdf",
+     "label":"Report",
+     "note":"",
+     "server_bytes":46061291,
+     "server_checked":"2026-09-16",
+     "size_as_published":"",
+     "unzipped_bytes":null,
+     "url":"https://www.twdb.texas.gov/groundwater/models/gam/igbl/IGBL_Model_Report.pdf",
+     "zipped_bytes":null
+    },
+    {
+     "column":"report",
+     "format":"pdf",
+     "label":"Quick Reference",
+     "note":"",
+     "server_bytes":1680331,
+     "server_checked":"2026-09-16",
+     "size_as_published":"",
+     "unzipped_bytes":null,
+     "url":"https://www.twdb.texas.gov/groundwater/models/gam/igbl/IGBL_Quick_Reference.pdf",
+     "zipped_bytes":null
+    }
+   ],
+   "boundaries":[],
+   "model_code":"igbl",
+   "name":"Igneous and West Texas Bolsons (Wild Horse Flat, Michigan Flat, Ryan Flat, and Lobo Flat) aquifers GAM",
+   "page":"https://www.twdb.texas.gov/groundwater/models/gam/igbl/igbl.asp"
+  },
+  {
+   "artifacts":[
+    {
+     "column":"model_files",
+     "format":"zip",
+     "label":"Model",
+     "note":"",
+     "server_bytes":15159636,
+     "server_checked":"2026-09-16",
+     "size_as_published":"15MB zipped, 880MB unzipped",
+     "unzipped_bytes":922746880,
+     "url":"https://gw-models.s3.amazonaws.com/Alternative_Models/knny/Kinney_County_Model.zip",
+     "zipped_bytes":15728640
+    },
+    {
+     "column":"model_grid",
+     "format":"7z",
+     "label":"GAM Properties",
+     "note":"",
+     "server_bytes":68417273,
+     "server_checked":"2026-09-16",
+     "size_as_published":"65MB zipped, 459MB unzipped",
+     "unzipped_bytes":481296384,
+     "url":"https://gw-models.s3.amazonaws.com/GAM_Properties/kinney_v101_alt.7z",
+     "zipped_bytes":68157440
+    },
+    {
+     "column":"report",
+     "format":"pdf",
+     "label":"Report",
+     "note":"",
+     "server_bytes":11901068,
+     "server_checked":"2026-09-16",
+     "size_as_published":"",
+     "unzipped_bytes":null,
+     "url":"https://www.twdb.texas.gov/groundwater/models/alt/knny/Kinney_County_Model_Report.pdf",
+     "zipped_bytes":null
+    }
+   ],
+   "boundaries":[],
+   "model_code":"",
+   "name":"Kinney County model",
+   "page":"https://www.twdb.texas.gov/groundwater/models/alt/knny/knny.asp"
+  },
+  {
+   "artifacts":[
+    {
+     "column":"model_files",
+     "format":"zip",
+     "label":"Model",
+     "note":"",
+     "server_bytes":96141539,
+     "server_checked":"2026-09-16",
+     "size_as_published":"92MB zipped, 880MB unzipped",
+     "unzipped_bytes":922746880,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/lipn/Lipan_Model_Only.zip",
+     "zipped_bytes":96468992
+    },
+    {
+     "column":"geodatabase",
+     "format":"zip",
+     "label":"Geodatabase",
+     "note":"",
+     "server_bytes":353026573,
+     "server_checked":"2026-09-16",
+     "size_as_published":"337MB zipped, 2.8GB unzipped",
+     "unzipped_bytes":3006477107,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/lipn/Lipan.zip",
+     "zipped_bytes":353370112
+    },
+    {
+     "column":"model_grid",
+     "format":"zip",
+     "label":"Model grid",
+     "note":"last updated: 10/12/2023",
+     "server_bytes":508600,
+     "server_checked":"2026-09-16",
+     "size_as_published":"last updated: 10/12/2023; 0.5MB zipped, 5.8MB unzipped",
+     "unzipped_bytes":6081740,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/lipn/lipn_grid.zip",
+     "zipped_bytes":524288
+    },
+    {
+     "column":"model_grid",
+     "format":"7z",
+     "label":"GAM Properties",
+     "note":"",
+     "server_bytes":2847979,
+     "server_checked":"2026-09-16",
+     "size_as_published":"3MB zipped, 28MB unzipped",
+     "unzipped_bytes":29360128,
+     "url":"https://gw-models.s3.amazonaws.com/GAM_Properties/lipn_v101.7z",
+     "zipped_bytes":3145728
+    },
+    {
+     "column":"report",
+     "format":"pdf",
+     "label":"Report",
+     "note":"",
+     "server_bytes":86667807,
+     "server_checked":"2026-09-16",
+     "size_as_published":"",
+     "unzipped_bytes":null,
+     "url":"https://www.twdb.texas.gov/groundwater/models/gam/lipn/LIPN_Model_Report.pdf",
+     "zipped_bytes":null
+    },
+    {
+     "column":"report",
+     "format":"pdf",
+     "label":"Quick Reference",
+     "note":"",
+     "server_bytes":877027,
+     "server_checked":"2026-09-16",
+     "size_as_published":"",
+     "unzipped_bytes":null,
+     "url":"https://www.twdb.texas.gov/groundwater/models/gam/lipn/LIPN_Quick_Reference_091809.pdf",
+     "zipped_bytes":null
+    }
+   ],
+   "boundaries":[],
+   "model_code":"lipn",
+   "name":"Lipan Aquifer GAM",
+   "page":"https://www.twdb.texas.gov/groundwater/models/gam/lipn/lipn.asp"
+  },
+  {
+   "artifacts":[
+    {
+     "column":"model_files",
+     "format":"zip",
+     "label":"Model",
+     "note":"",
+     "server_bytes":1939060583,
+     "server_checked":"2026-09-16",
+     "size_as_published":"1.8GB zipped, 6GB unzipped",
+     "unzipped_bytes":6442450944,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/llano/Llano_v1.01_model_reports.zip",
+     "zipped_bytes":1932735283
+    },
+    {
+     "column":"geodatabase",
+     "format":"zip",
+     "label":"Geodatabase",
+     "note":"",
+     "server_bytes":853921098,
+     "server_checked":"2026-09-16",
+     "size_as_published":"814MB zipped, 1.5GB unzipped",
+     "unzipped_bytes":1610612736,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/llano/lnup_source_data.gdb.zip",
+     "zipped_bytes":853540864
+    },
+    {
+     "column":"model_grid",
+     "format":"zip",
+     "label":"Model grid",
+     "note":"last updated: 10/12/2023",
+     "server_bytes":31477986,
+     "server_checked":"2026-09-16",
+     "size_as_published":"last updated: 10/12/2023; 30.0MB zipped, 194.0MB unzipped",
+     "unzipped_bytes":203423744,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/llano/lnup_grid.zip",
+     "zipped_bytes":31457280
+    },
+    {
+     "column":"model_grid",
+     "format":"7z",
+     "label":"GAM Properties",
+     "note":"",
+     "server_bytes":364031857,
+     "server_checked":"2026-09-16",
+     "size_as_published":"347MB zipped, 2.0GB unzipped",
+     "unzipped_bytes":2147483648,
+     "url":"https://gw-models.s3.amazonaws.com/GAM_Properties/lnup_v101.7z",
+     "zipped_bytes":363855872
+    },
+    {
+     "column":"report",
+     "format":"pdf",
+     "label":"Conceptual Report",
+     "note":"",
+     "server_bytes":52160987,
+     "server_checked":"2026-09-16",
+     "size_as_published":"",
+     "unzipped_bytes":null,
+     "url":"https://www.twdb.texas.gov/groundwater/models/gam/llano/Llano_Uplift_Conceptual_Model_Report_Final.pdf",
+     "zipped_bytes":null
+    },
+    {
+     "column":"report",
+     "format":"pdf",
+     "label":"Numerical Report",
+     "note":"",
+     "server_bytes":12087638,
+     "server_checked":"2026-09-16",
+     "size_as_published":"",
+     "unzipped_bytes":null,
+     "url":"https://www.twdb.texas.gov/groundwater/models/gam/llano/Llano_Uplift_Numerical_Model_Report_Final.pdf",
+     "zipped_bytes":null
+    },
+    {
+     "column":"other_data",
+     "format":"pdf",
+     "label":"Structure and Stratigraphy",
+     "note":"",
+     "server_bytes":25815090,
+     "server_checked":"2026-09-16",
+     "size_as_published":"",
+     "unzipped_bytes":null,
+     "url":"https://www.twdb.texas.gov/publications/reports/contracted_reports/doc/0604830614_LlanoUpliftAquifers.pdf",
+     "zipped_bytes":null
+    }
+   ],
+   "boundaries":[],
+   "model_code":"llano",
+   "name":"Llano Uplift Aquifer System GAM",
+   "page":"https://www.twdb.texas.gov/groundwater/models/gam/llano/llano.asp"
+  },
+  {
+   "artifacts":[
+    {
+     "column":"model_files",
+     "format":"zipx",
+     "label":"Model",
+     "note":"",
+     "server_bytes":298274282,
+     "server_checked":"2026-09-16",
+     "size_as_published":"5GB zipped, 26.3GB unzipped",
+     "unzipped_bytes":28239409971,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/lrgv/lrgv1.01_model_files.zipx",
+     "zipped_bytes":5368709120
+    },
+    {
+     "column":"geodatabase",
+     "format":"zipx",
+     "label":"Geodatabase",
+     "note":"",
+     "server_bytes":3099461758,
+     "server_checked":"2026-09-16",
+     "size_as_published":"2.9GB zipped, 3.1GB unzipped",
+     "unzipped_bytes":3328599654,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/lrgv/lrgv1.01_source_data_files.zipx",
+     "zipped_bytes":3113851289
+    },
+    {
+     "column":"report",
+     "format":"pdf",
+     "label":"Numerical Report",
+     "note":"",
+     "server_bytes":81441199,
+     "server_checked":"2026-09-16",
+     "size_as_published":"",
+     "unzipped_bytes":null,
+     "url":"https://www.twdb.texas.gov/groundwater/models/research/lrgv_t/LRGV_NumericalReport.pdf",
+     "zipped_bytes":null
+    },
+    {
+     "column":"report",
+     "format":"pdf",
+     "label":"Predictive Report",
+     "note":"",
+     "server_bytes":2740307,
+     "server_checked":"2026-09-16",
+     "size_as_published":"",
+     "unzipped_bytes":null,
+     "url":"https://www.twdb.texas.gov/groundwater/models/research/lrgv_t/LRGV_PredictiveReport.pdf",
+     "zipped_bytes":null
+    },
+    {
+     "column":"other_data",
+     "format":"zipx",
+     "label":"Predictive Model",
+     "note":"",
+     "server_bytes":5412671363,
+     "server_checked":"2026-09-16",
+     "size_as_published":"",
+     "unzipped_bytes":null,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/lrgv/lrgv1.01_predictive_files.zipx",
+     "zipped_bytes":null
+    }
+   ],
+   "boundaries":[],
+   "model_code":"",
+   "name":"Lower Rio Grande Valley transport model",
+   "page":"https://www.twdb.texas.gov/groundwater/models/research/lrgv_t/lrgv_t.asp"
+  },
+  {
+   "artifacts":[
+    {
+     "column":"model_files",
+     "format":"zip",
+     "label":"Model",
+     "note":"",
+     "server_bytes":79723019,
+     "server_checked":"2026-09-16",
+     "size_as_published":"76MB zipped, 3.3GB unzipped",
+     "unzipped_bytes":3543348019,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/nctc/Nacatoch_Model_Only.zip",
+     "zipped_bytes":79691776
+    },
+    {
+     "column":"geodatabase",
+     "format":"zip",
+     "label":"Geodatabase",
+     "note":"",
+     "server_bytes":526299503,
+     "server_checked":"2026-09-16",
+     "size_as_published":"502MB zipped, 9.7GB unzipped",
+     "unzipped_bytes":10415295692,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/nctc/Nacatoch.zip",
+     "zipped_bytes":526385152
+    },
+    {
+     "column":"model_grid",
+     "format":"zip",
+     "label":"Model grid",
+     "note":"last updated: 10/12/2023",
+     "server_bytes":15303772,
+     "server_checked":"2026-09-16",
+     "size_as_published":"last updated: 10/12/2023; 1.5MB zipped, 155.0MB unzipped",
+     "unzipped_bytes":162529280,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/nctc/nctc_grid.zip",
+     "zipped_bytes":1572864
+    },
+    {
+     "column":"model_grid",
+     "format":"7z",
+     "label":"GAM Properties",
+     "note":"",
+     "server_bytes":16888891,
+     "server_checked":"2026-09-16",
+     "size_as_published":"16MB zipped, 144MB unzipped",
+     "unzipped_bytes":150994944,
+     "url":"https://gw-models.s3.amazonaws.com/GAM_Properties/nctc_v101.7z",
+     "zipped_bytes":16777216
+    },
+    {
+     "column":"report",
+     "format":"pdf",
+     "label":"Report",
+     "note":"",
+     "server_bytes":16563841,
+     "server_checked":"2026-09-16",
+     "size_as_published":"",
+     "unzipped_bytes":null,
+     "url":"https://www.twdb.texas.gov/groundwater/models/gam/nctc/NCTC_Model_Report.pdf",
+     "zipped_bytes":null
+    }
+   ],
+   "boundaries":[],
+   "model_code":"nctc",
+   "name":"Nacatoch Aquifer GAM",
+   "page":"https://www.twdb.texas.gov/groundwater/models/gam/nctc/nctc.asp"
+  },
+  {
+   "artifacts":[
+    {
+     "column":"model_files",
+     "format":"zip",
+     "label":"Model",
+     "note":"",
+     "server_bytes":1335720153,
+     "server_checked":"2026-09-16",
+     "size_as_published":"17MB zipped, 1.3GB unzipped",
+     "unzipped_bytes":1395864371,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/rslr/rslr_model.zip",
+     "zipped_bytes":17825792
+    },
+    {
+     "column":"geodatabase",
+     "format":"zip",
+     "label":"Geodatabase",
+     "note":"",
+     "server_bytes":527831829,
+     "server_checked":"2026-09-16",
+     "size_as_published":"503MB zipped, 4.4GB unzipped",
+     "unzipped_bytes":4724464025,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/rslr/rslr_geodatabases.zip",
+     "zipped_bytes":527433728
+    },
+    {
+     "column":"model_grid",
+     "format":"zip",
+     "label":"Model grid",
+     "note":"last updated: 10/12/2023",
+     "server_bytes":9999588,
+     "server_checked":"2026-09-16",
+     "size_as_published":"last updated: 10/12/2023; 9.5MB zipped, 98.9MB unzipped",
+     "unzipped_bytes":103704166,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/rslr/rslr_grid.zip",
+     "zipped_bytes":9961472
+    },
+    {
+     "column":"model_grid",
+     "format":"7z",
+     "label":"GAM Properties",
+     "note":"",
+     "server_bytes":157778843,
+     "server_checked":"2026-09-16",
+     "size_as_published":"150MB zipped, 1.2GB unzipped",
+     "unzipped_bytes":1288490188,
+     "url":"https://gw-models.s3.amazonaws.com/GAM_Properties/rslr_v101.7z",
+     "zipped_bytes":157286400
+    },
+    {
+     "column":"report",
+     "format":"pdf",
+     "label":"Report",
+     "note":"",
+     "server_bytes":18874726,
+     "server_checked":"2026-09-16",
+     "size_as_published":"",
+     "unzipped_bytes":null,
+     "url":"https://www.twdb.texas.gov/groundwater/models/gam/rslr/RSLR_GAM_Report.pdf",
+     "zipped_bytes":null
+    }
+   ],
+   "boundaries":[],
+   "model_code":"rslr",
+   "name":"Rustler Aquifer GAM",
+   "page":"https://www.twdb.texas.gov/groundwater/models/gam/rslr/rslr.asp"
+  },
+  {
+   "artifacts":[
+    {
+     "column":"model_files",
+     "format":"zip",
+     "label":"Model",
+     "note":"",
+     "server_bytes":481172816,
+     "server_checked":"2026-09-16",
+     "size_as_published":"459MB zipped, 16.3GB unzipped",
+     "unzipped_bytes":17501991731,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/symr/Seymour_Model_Only.zip",
+     "zipped_bytes":481296384
+    },
+    {
+     "column":"geodatabase",
+     "format":"zip",
+     "label":"Geodatabase",
+     "note":"",
+     "server_bytes":734906002,
+     "server_checked":"2026-09-16",
+     "size_as_published":"701MB zipped, 17.9GB unzipped",
+     "unzipped_bytes":19219978649,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/symr/Seymour.zip",
+     "zipped_bytes":735051776
+    },
+    {
+     "column":"model_grid",
+     "format":"zip",
+     "label":"Model grid",
+     "note":"last updated: 10/12/2023",
+     "server_bytes":1728711,
+     "server_checked":"2026-09-16",
+     "size_as_published":"last updated: 10/12/2023; 1.6MB zipped, 16.1MB unzipped",
+     "unzipped_bytes":16882073,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/symr/symr_grid.zip",
+     "zipped_bytes":1677721
+    },
+    {
+     "column":"model_grid",
+     "format":"7z",
+     "label":"GAM Properties",
+     "note":"",
+     "server_bytes":66538321,
+     "server_checked":"2026-09-16",
+     "size_as_published":"63MB zipped, 579MB unzipped",
+     "unzipped_bytes":607125504,
+     "url":"https://gw-models.s3.amazonaws.com/GAM_Properties/symr_v101.7z",
+     "zipped_bytes":66060288
+    },
+    {
+     "column":"report",
+     "format":"pdf",
+     "label":"Report",
+     "note":"",
+     "server_bytes":24863201,
+     "server_checked":"2026-09-16",
+     "size_as_published":"",
+     "unzipped_bytes":null,
+     "url":"https://www.twdb.texas.gov/groundwater/models/gam/symr/SYMR_Model_Report.pdf",
+     "zipped_bytes":null
+    }
+   ],
+   "boundaries":[
+    {
+     "boundary_code":"symr",
+     "boundary_name":"Seymour",
+     "matched_by":"the boundary layer's GAM_CODE is the model page's own code",
+     "page_code":"symr",
+     "scene":"http://twdb.maps.arcgis.com/apps/CEWebViewer/viewer.html?3dWebScene=60d53eda11464c098b62945f928ca37f",
+     "summary":"The Texas Water Development Board (TWDB) contracted with Intera, Inc. (who was teamed with Water Prospecting and Resource Consulting LLC, Parsons Engineering Science Inc., Enprotec Inc., and several individual experts) to develop a model of the Seymour Aquifer in Texas. The model includes the Blaine",
+     "twdb_page":"http://www.twdb.texas.gov/groundwater/models/gam/symr/symr.asp"
+    }
+   ],
+   "model_code":"symr",
+   "name":"Seymour and Blaine Aquifers GAM",
+   "page":"https://www.twdb.texas.gov/groundwater/models/gam/symr/symr.asp"
+  },
+  {
+   "artifacts":[
+    {
+     "column":"model_files",
+     "format":"zip",
+     "label":"Model",
+     "note":"",
+     "server_bytes":24446572,
+     "server_checked":"2026-09-16",
+     "size_as_published":"23MB zipped, 1.4GB unzipped",
+     "unzipped_bytes":1503238553,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/symr_hkb/symr_hkb.zip",
+     "zipped_bytes":24117248
+    },
+    {
+     "column":"geodatabase",
+     "format":"zip",
+     "label":"Geodatabase",
+     "note":"",
+     "server_bytes":192785136,
+     "server_checked":"2026-09-16",
+     "size_as_published":"183MB zipped, 1.81GB unzipped",
+     "unzipped_bytes":1943472701,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/symr_hkb/symr_hkb_data_2023.zip",
+     "zipped_bytes":191889408
+    },
+    {
+     "column":"model_grid",
+     "format":"zip",
+     "label":"Model grid",
+     "note":"last updated: 10/12/2023",
+     "server_bytes":10348267,
+     "server_checked":"2026-09-16",
+     "size_as_published":"last updated: 10/12/2023; 9.8MB zipped, 51.0MB unzipped",
+     "unzipped_bytes":53477376,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/symr_hkb/symr_hkb_grid.zip",
+     "zipped_bytes":10276044
+    },
+    {
+     "column":"model_grid",
+     "format":"7z",
+     "label":"GAM Properties",
+     "note":"",
+     "server_bytes":100720746,
+     "server_checked":"2026-09-16",
+     "size_as_published":"96MB zipped, 1GB unzipped",
+     "unzipped_bytes":1073741824,
+     "url":"https://gw-models.s3.amazonaws.com/GAM_Properties/symr_hkb_v101.7z",
+     "zipped_bytes":100663296
+    },
+    {
+     "column":"report",
+     "format":"pdf",
+     "label":"Conceptual Report",
+     "note":"",
+     "server_bytes":20206235,
+     "server_checked":"2026-09-16",
+     "size_as_published":"",
+     "unzipped_bytes":null,
+     "url":"https://www.twdb.texas.gov/groundwater/models/gam/symr_hkb/SYMR_HKB_Conceptual_Model_Report.pdf",
+     "zipped_bytes":null
+    },
+    {
+     "column":"report",
+     "format":"pdf",
+     "label":"Numerical Report",
+     "note":"",
+     "server_bytes":7800880,
+     "server_checked":"2026-09-16",
+     "size_as_published":"",
+     "unzipped_bytes":null,
+     "url":"https://www.twdb.texas.gov/groundwater/models/gam/symr_hkb/Seymour_HKB_GAM_Report_Sealed_021414.pdf",
+     "zipped_bytes":null
+    }
+   ],
+   "boundaries":[],
+   "model_code":"symr_hkb",
+   "name":"Seymour Aquifer in Haskell, Knox, and Baylor counties GAM",
+   "page":"https://www.twdb.texas.gov/groundwater/models/gam/symr_hkb/symr_hkb.asp"
+  },
+  {
+   "artifacts":[
+    {
+     "column":"model_files",
+     "format":"7z",
+     "label":"Model",
+     "note":"",
+     "server_bytes":279905374,
+     "server_checked":"2026-09-16",
+     "size_as_published":"267MB zipped, 4.5GB unzipped",
+     "unzipped_bytes":4831838208,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/trnt_n/trnt_n_v301/NTGAM_Final_model_2025.7z",
+     "zipped_bytes":279969792
+    },
+    {
+     "column":"geodatabase",
+     "format":"7z",
+     "label":"Geodatabase",
+     "note":"",
+     "server_bytes":2512602651,
+     "server_checked":"2026-09-16",
+     "size_as_published":"2.2GB zipped, 12.2GB unzipped",
+     "unzipped_bytes":13099650252,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/trnt_n/trnt_n_v301/NTGAM_Geodatabase.7z",
+     "zipped_bytes":2362232012
+    },
+    {
+     "column":"model_grid",
+     "format":"zip",
+     "label":"Model grid",
+     "note":"last updated: 2/24/2026",
+     "server_bytes":286856447,
+     "server_checked":"2026-09-16",
+     "size_as_published":"last updated: 2/24/2026; 274MB zipped, 1.8GB unzipped",
+     "unzipped_bytes":1932735283,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/trnt_n/trnt_n_v301/trnt_n_v301_grid_clipped.zip",
+     "zipped_bytes":287309824
+    },
+    {
+     "column":"model_grid",
+     "format":"7z",
+     "label":"GAM Properties",
+     "note":"",
+     "server_bytes":4717199528,
+     "server_checked":"2026-09-16",
+     "size_as_published":"5.9GB zipped, 3.5GB unzipped",
+     "unzipped_bytes":3758096384,
+     "url":"https://gw-models.s3.amazonaws.com/GAM_Properties/trnt_n_v301.7z",
+     "zipped_bytes":6335076761
+    },
+    {
+     "column":"report",
+     "format":"pdf",
+     "label":"Report",
+     "note":"",
+     "server_bytes":75799818,
+     "server_checked":"2026-09-16",
+     "size_as_published":"",
+     "unzipped_bytes":null,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/trnt_n/trnt_n_v301/NTGAM_Final_Report.pdf",
+     "zipped_bytes":null
+    }
+   ],
+   "boundaries":[
+    {
+     "boundary_code":"trnt_n",
+     "boundary_name":"Northern portion of Trinity Aquifer System",
+     "matched_by":"the boundary layer's GAM_CODE is the model page's own code",
+     "page_code":"trnt_n",
+     "scene":"http://twdb.maps.arcgis.com/apps/CEWebViewer/viewer.html?3dWebScene=b3744062864040a29bd789e343d5e2b7",
+     "summary":"The North Texas, Northern Trinity, Prairielands, and Upper Trinity Groundwater Conservation Districts contracted Intera, Inc. to develop a new numerical model for the Trinity Aquifer and Woodbine Aquifer located within Groundwater Management Area 8. The final report and model were released in 2015.",
+     "twdb_page":"http://www.twdb.texas.gov/groundwater/models/gam/trnt_n/trnt_n.asp"
+    }
+   ],
+   "model_code":"trnt_n",
+   "name":"Trinity (northern portion) and Woodbine aquifers GAM (version 3.01)",
+   "page":"https://www.twdb.texas.gov/groundwater/models/gam/trnt_n/trnt_n.asp"
+  },
+  {
+   "artifacts":[
+    {
+     "column":"model_files",
+     "format":"7z",
+     "label":"Model",
+     "note":"",
+     "server_bytes":159288779,
+     "server_checked":"2026-09-16",
+     "size_as_published":"152MB zipped, 1.5GB unzipped",
+     "unzipped_bytes":1610612736,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/trnt_h/trnt_h_v3.01/Final/trnt_h_v3.01_Model_Files.7z",
+     "zipped_bytes":159383552
+    },
+    {
+     "column":"geodatabase",
+     "format":"7z",
+     "label":"Geodatabase",
+     "note":"",
+     "server_bytes":2589898018,
+     "server_checked":"2026-09-16",
+     "size_as_published":"2.4GB zipped, 8.7GB unzipped",
+     "unzipped_bytes":9341553868,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/trnt_h/trnt_h_v3.01/Final/trnt_h_v3.01_Geodatabase.7z",
+     "zipped_bytes":2576980377
+    },
+    {
+     "column":"model_grid",
+     "format":"7z",
+     "label":"GAM Properties",
+     "note":"",
+     "server_bytes":265772312,
+     "server_checked":"2026-09-16",
+     "size_as_published":"253MB zipped, 748MB unzipped",
+     "unzipped_bytes":784334848,
+     "url":"https://gw-models.s3.amazonaws.com/GAM_Properties/trnt_s_v301.7z",
+     "zipped_bytes":265289728
+    },
+    {
+     "column":"report",
+     "format":"pdf",
+     "label":"Report",
+     "note":"",
+     "server_bytes":30190895,
+     "server_checked":"2026-09-16",
+     "size_as_published":"",
+     "unzipped_bytes":null,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/trnt_h/trnt_h_v3.01/Final/Groundwater%20Availability%20Model%20for%20the%20Southern%20Portion%20of%20the%20Trinity%20Aquifer%20%28version%203.01%29.pdf",
+     "zipped_bytes":null
+    },
+    {
+     "column":"other_data",
+     "format":"7z",
+     "label":"Supplemental Data",
+     "note":"",
+     "server_bytes":280716661,
+     "server_checked":"2026-09-16",
+     "size_as_published":"268MB zipped, 476MB unzipped",
+     "unzipped_bytes":499122176,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/trnt_h/trnt_h_v3.01/Final/trnt_h_v3.01_Supplemental_Data.7z",
+     "zipped_bytes":281018368
+    }
+   ],
+   "boundaries":[
+    {
+     "boundary_code":"trnt_h",
+     "boundary_name":"Hill Country portion of the Trinity Aquifer",
+     "matched_by":"the boundary layer's GAM_CODE is the model page's own code",
+     "page_code":"trnt_h",
+     "scene":"http://twdb.maps.arcgis.com/apps/CEWebViewer/viewer.html?3dWebScene=509e13e6179e4640afa4e84a1f5753c6",
+     "summary":"The Texas Water Development Board completed this model in 2000 in cooperation with the Trinity Aquifer Advisory Committee which includes members of local groundwater districts, river authorities, county governments, regional water planning groups, and concerned citizens.\r\n\r\n<br/><br/>In 2009, the Te",
+     "twdb_page":"http://www.twdb.texas.gov/groundwater/models/gam/trnt_h/trnt_h.asp"
+    }
+   ],
+   "model_code":"trnt_h",
+   "name":"Trinity Aquifer (southern portion) GAM (version 3.01)",
+   "page":"https://www.twdb.texas.gov/groundwater/models/gam/trnt_h/trnt_h.asp"
+  },
+  {
+   "artifacts":[
+    {
+     "column":"model_files",
+     "format":"zip",
+     "label":"Model",
+     "note":"",
+     "server_bytes":4886482,
+     "server_checked":"2026-09-16",
+     "size_as_published":"5MB zipped, 45MB unzipped",
+     "unzipped_bytes":47185920,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/wtbl/West_Texas_Bolsons_Model_Only.zip",
+     "zipped_bytes":5242880
+    },
+    {
+     "column":"geodatabase",
+     "format":"zip",
+     "label":"Geodatabase",
+     "note":"",
+     "server_bytes":581904217,
+     "server_checked":"2026-09-16",
+     "size_as_published":"555MB zipped, 2.2GB unzipped",
+     "unzipped_bytes":2362232012,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/wtbl/West_Texas_Bolsons.zip",
+     "zipped_bytes":581959680
+    },
+    {
+     "column":"model_grid",
+     "format":"zip",
+     "label":"Model grid",
+     "note":"last updated: 10/12/2023",
+     "server_bytes":463167,
+     "server_checked":"2026-09-16",
+     "size_as_published":"last updated: 10/12/2023; 0.5MB zipped, 5.3MB unzipped",
+     "unzipped_bytes":5557452,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/wtbl/wtbl_grid.zip",
+     "zipped_bytes":524288
+    },
+    {
+     "column":"report",
+     "format":"pdf",
+     "label":"Report",
+     "note":"",
+     "server_bytes":10451551,
+     "server_checked":"2026-09-16",
+     "size_as_published":"",
+     "unzipped_bytes":null,
+     "url":"https://www.twdb.texas.gov/groundwater/models/gam/wtbl/WTBL_Model_Report.pdf",
+     "zipped_bytes":null
+    }
+   ],
+   "boundaries":[],
+   "model_code":"wtbl",
+   "name":"West Texas Bolsons (Red Light, Green River, and Eagle Flat) Aquifer GAM",
+   "page":"https://www.twdb.texas.gov/groundwater/models/gam/wtbl/wtbl.asp"
+  },
+  {
+   "artifacts":[
+    {
+     "column":"model_files",
+     "format":"zip",
+     "label":"Model",
+     "note":"",
+     "server_bytes":84967750,
+     "server_checked":"2026-09-16",
+     "size_as_published":"81MB zipped, 92MB unzipped",
+     "unzipped_bytes":96468992,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/prbl/West_Texas_Bolsons_Presidio_Redford_Model_only.zip",
+     "zipped_bytes":84934656
+    },
+    {
+     "column":"geodatabase",
+     "format":"zip",
+     "label":"Geodatabase",
+     "note":"",
+     "server_bytes":589830067,
+     "server_checked":"2026-09-16",
+     "size_as_published":"563MB zipped, 590MB unzipped",
+     "unzipped_bytes":618659840,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/prbl/West_Texas_Bolsons_Presidio_Redford_Data_only.zip",
+     "zipped_bytes":590348288
+    },
+    {
+     "column":"model_grid",
+     "format":"zip",
+     "label":"Model grid",
+     "note":"last updated: 10/12/2023",
+     "server_bytes":4759345,
+     "server_checked":"2026-09-16",
+     "size_as_published":"last updated: 10/12/2023; 4.5MB zipped, 29.8MB unzipped",
+     "unzipped_bytes":31247564,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/prbl/prbl_grid.zip",
+     "zipped_bytes":4718592
+    },
+    {
+     "column":"report",
+     "format":"pdf",
+     "label":"Conceptual Report",
+     "note":"",
+     "server_bytes":23464823,
+     "server_checked":"2026-09-16",
+     "size_as_published":"",
+     "unzipped_bytes":null,
+     "url":"https://www.twdb.texas.gov/groundwater/models/gam/prbl/PRBL_Conceptual_Model_Report.pdf",
+     "zipped_bytes":null
+    },
+    {
+     "column":"report",
+     "format":"pdf",
+     "label":"Numerical Report",
+     "note":"",
+     "server_bytes":3831176,
+     "server_checked":"2026-09-16",
+     "size_as_published":"",
+     "unzipped_bytes":null,
+     "url":"https://www.twdb.texas.gov/groundwater/models/gam/prbl/PRBL_ModelFinalReport.pdf",
+     "zipped_bytes":null
+    }
+   ],
+   "boundaries":[],
+   "model_code":"prbl",
+   "name":"West Texas Bolsons (Presidio and Redford Bolsons) Aquifer GAM",
+   "page":"https://www.twdb.texas.gov/groundwater/models/gam/prbl/prbl.asp"
+  },
+  {
+   "artifacts":[
+    {
+     "column":"model_files",
+     "format":"zip",
+     "label":"Model",
+     "note":"",
+     "server_bytes":156551266,
+     "server_checked":"2026-09-16",
+     "size_as_published":"149MB zipped, 1.8GB unzipped",
+     "unzipped_bytes":1932735283,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/ygjk/Yegua_Jackson_Model_Only.zip",
+     "zipped_bytes":156237824
+    },
+    {
+     "column":"geodatabase",
+     "format":"zip",
+     "label":"Geodatabase",
+     "note":"",
+     "server_bytes":1874224545,
+     "server_checked":"2026-09-16",
+     "size_as_published":"1.7GB zipped, 13.7GB unzipped",
+     "unzipped_bytes":14710262988,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/ygjk/Yegua_Jackson.zip",
+     "zipped_bytes":1825361100
+    },
+    {
+     "column":"model_grid",
+     "format":"zip",
+     "label":"Model grid",
+     "note":"last updated: 10/12/2023",
+     "server_bytes":6826222,
+     "server_checked":"2026-09-16",
+     "size_as_published":"last updated: 10/12/2023; 5.9MB zipped, 36.4MB unzipped",
+     "unzipped_bytes":38168166,
+     "url":"https://gw-models.s3.amazonaws.com/Download_GAMs/ygjk/ygjk_grid.zip",
+     "zipped_bytes":6186598
+    },
+    {
+     "column":"model_grid",
+     "format":"7z",
+     "label":"GAM Properties",
+     "note":"",
+     "server_bytes":49029501,
+     "server_checked":"2026-09-16",
+     "size_as_published":"47MB zipped, 279MB unzipped",
+     "unzipped_bytes":292552704,
+     "url":"https://gw-models.s3.amazonaws.com/GAM_Properties/ygjk_v101.7z",
+     "zipped_bytes":49283072
+    },
+    {
+     "column":"report",
+     "format":"pdf",
+     "label":"Report",
+     "note":"",
+     "server_bytes":66106435,
+     "server_checked":"2026-09-16",
+     "size_as_published":"",
+     "unzipped_bytes":null,
+     "url":"https://www.twdb.texas.gov/groundwater/models/gam/ygjk/YGJK_Model_Report.pdf",
+     "zipped_bytes":null
+    },
+    {
+     "column":"other_data",
+     "format":"zip",
+     "label":"Structure",
+     "note":"",
+     "server_bytes":305854433,
+     "server_checked":"2026-09-16",
+     "size_as_published":"",
+     "unzipped_bytes":null,
+     "url":"https://s3.amazonaws.com/gw-models/Yegua_Jackson_Structure_Study.zip",
+     "zipped_bytes":null
+    }
+   ],
+   "boundaries":[],
+   "model_code":"ygjk",
+   "name":"Yegua-Jackson Aquifer GAM",
+   "page":"https://www.twdb.texas.gov/groundwater/models/gam/ygjk/ygjk.asp"
+  }
+ ]
+}

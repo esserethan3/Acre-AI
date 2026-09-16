@@ -14,7 +14,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 |---|---:|---|
 | NO_DATE | 2 | the store records no date to measure from |
 | UNDECLARED | 11 | no cadence established for the source yet — the interval is a default, not a finding |
-| FRESH | 25 | rechecked inside its interval |
+| FRESH | 26 | rechecked inside its interval |
 | ONE_OFF | 5 | a closed archive; never stale, only superseded |
 | DERIVED | 1 | built here from the other stores |
 
@@ -42,6 +42,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `evaporation.json` | FRESH | monthly | source states | — | 2026-09-16 | 0 | 90 |
 | `flood_stages.json` | FRESH | changed when a gauge's categories are revised, not on a schedule | observed | — | 2026-09-16 | 0 | 180 |
 | `flow_stats.json` | FRESH | recomputed as the period of record grows | observed | — | 2026-09-16 | 0 | 365 |
+| `gam_models.json` | FRESH | edited as a model is revised or a new one is published; several rows carry their own last-updated date | observed | — | 2026-09-16 | 0 | 180 |
 | `gauges.json` | FRESH | sites are added and discontinued continuously | observed | — | 2026-09-15 | 1 | 180 |
 | `gcd_directory.json` | FRESH | edited as districts change websites, adopt plans or are created | observed | — | 2026-09-16 | 0 | 180 |
 | `gw_contamination.json` | FRESH | the Groundwater Protection Committee reports annually | source states | — | 2026-09-16 | 0 | 180 |
@@ -77,7 +78,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 
 ## Cadences still to establish
 
-12 of 44. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
+12 of 45. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
 
 - `ccn_release.json` — PUC certificate of convenience and necessity releases
 - `disposal_wells.json` — Railroad Commission injection and disposal wells
@@ -122,6 +123,7 @@ A store can be current and still incomplete. These are the parts the fetcher cou
 | `evaporation.json` | `python3 platform/bulk/build_evaporation.py` |
 | `flood_stages.json` | `python3 platform/bulk/build_floodstages.py` |
 | `flow_stats.json` | `python3 platform/bulk/build_flow_stats.py` |
+| `gam_models.json` | `python3 platform/bulk/build_gam_registry.py --build` |
 | `gauges.json` | `python3 platform/bulk/build_gauges.py` |
 | `gcd_directory.json` | `python3 platform/bulk/build_gcd_directory.py --build` |
 | `gw_contamination.json` | `python3 platform/bulk/build_gw_contamination.py` |

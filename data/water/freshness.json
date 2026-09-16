@@ -3,14 +3,14 @@
   "built":"2026-09-16",
   "by_status":{
    "DERIVED":1,
-   "FRESH":25,
+   "FRESH":26,
    "NO_DATE":2,
    "ONE_OFF":5,
    "UNDECLARED":11
   },
   "declarations":"data/water/freshness.yaml",
   "note":"published, retrieved and refreshed are three different dates and are never merged. A recheck interval is this platform's decision, not the source's promise.",
-  "stores":44
+  "stores":45
  },
  "stores":[
   {
@@ -452,6 +452,28 @@
    "store":"flow_stats.json",
    "superseded_by":"",
    "version":"flow-stats-1"
+  },
+  {
+   "age_days":0,
+   "basis":"observed",
+   "basis_note":"",
+   "builder":"python3 platform/bulk/build_gam_registry.py --build",
+   "bytes":78162,
+   "derived":false,
+   "failures":{},
+   "note":"",
+   "one_off":false,
+   "present":true,
+   "published":"",
+   "recheck_days":180,
+   "refreshed":"2026-09-16",
+   "retrieved":"2026-09-16",
+   "source":"TWDB GAM Downloads page",
+   "source_cadence":"edited as a model is revised or a new one is published; several rows carry their own last-updated date",
+   "status":"FRESH",
+   "store":"gam_models.json",
+   "superseded_by":"",
+   "version":"gam-models-1"
   },
   {
    "age_days":1,

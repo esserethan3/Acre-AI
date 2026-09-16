@@ -23,6 +23,23 @@ import requests_gen as RQ     # noqa: E402
 import csv as _csv               # noqa: E402
 import tempfile as _tempfile     # noqa: E402
 
+# Every directory tempfile.mkdtemp makes in this process is removed when it
+# ends: the suite makes dozens per run and each was left in /tmp, and a
+# session that runs the suites often filled the disk with them.
+import atexit as _atexit, shutil as _shutil, tempfile as _tempfile_tracked   # noqa: E402
+_TMP_DIRS: list = []
+_mkdtemp_untracked = _tempfile_tracked.mkdtemp
+
+
+def _mkdtemp_tracked(*a, **k):
+    d = _mkdtemp_untracked(*a, **k)
+    _TMP_DIRS.append(d)
+    return d
+
+
+_tempfile_tracked.mkdtemp = _mkdtemp_tracked
+_atexit.register(lambda: [_shutil.rmtree(d, ignore_errors=True) for d in _TMP_DIRS])
+
 _TMP = _tempfile.mkdtemp(prefix="acre-delinq-test-")
 
 
@@ -2182,6 +2199,61 @@ _pbsheet = """
  2.                Nobody Else v Fixture      LT 2 BLK 3 SOMEWHERE ADDN      $101,000.00    $9,100.00      0551790000015
 """
 _rule13 = {"form": "hcad13", "regex": r"\b\d{13}\b", "measured": "2 of 2 on the fixture"}
+
+# Waller prints the geo id without its dashes in parentheses under the legal
+# description; Mitchell breaks the geo id over two lines in one column. A
+# rule with one group takes that group; a rule with several takes them joined.
+_pbwaller = """
+              FIXTURE COUNTY TAX SALE OCTOBER 6TH, 2026, AT 10:00 A.M.
+  1) All sales are without warranty of any kind.
+  2) Taxes may be due beyond what is listed in the minimum bid amounts.
+                                                                     Minimum
+ 1       2023-06-9429      LOT 1, BLOCK 2, FIXTURE ADDITION          R20034         $23,491.92
+         (Volume 1, Page 2)   (712300005009000)
+ 2       2023-08-9443      LOT 9, FIXTURE ADDITION                   R25658         $6,514.59
+                            (455200000244000)
+"""
+_rulew = {"form": "geo_id_dashless", "regex": r"(?<=\()\d{15}(?=\))", "dashes": [6, 9, 12], "measured": "2 of 2 on the fixture"}
+_pwl, _pwp, _pwh = PB.parse_document(_pbwaller, _rulew)
+check(_pwp == [] and [x["accounts"] for x in _pwl] == [["712300005009000"], ["455200000244000"]] and _pwh["min_bids"] == 2,
+      f"a parenthesised dashless geo id is the token, the R-number beside it is not: {_pwp} {_pwl}")
+check(PB.restore_dashes("712300005009000", _rulew["dashes"]) == "712300-005-009-000", "the Waller dashes come back at 6, 9 and 12")
+_pbmitch = """
+                         FIXTURE COUNTY TAX SALE OCTOBER 6TH, 2026
+  1) Tax foreclosure sales are conducted by the Sheriff.
+  Cause No.    Legal Description                  Minimum Bid    Account No.
+  18102/       LOT 2 BLOCK 1380, FIXTURE,          $18,700.00     00326-00010-          (Bidder
+  16912        ADDN 10                                            00090-000000          note)
+  18154        LOT 5 BLOCK 134, FIXTURE ADDN       $10,700.00     01000-00134-
+               VOL 842 PG 738                                     00005-000000
+"""
+_rulem = {"form": "geo_id_two_lines", "regex": r"(\d{5}-\d{5}-)[^\n]*\n[^\n]*?(\d{5}-\d{6})", "measured": "2 of 2 on the fixture"}
+_pml, _pmp, _pmh = PB.parse_document(_pbmitch, _rulem)
+check(_pmp == [] and [x["accounts"] for x in _pml] == [["00326-00010-00090-000000"], ["01000-00134-00005-000000"]],
+      f"a geo id broken over two lines is read back as one key: {_pmp} {_pml}")
+_rulej = {"form": "geo_id_dashed_for_dotted", "regex": r"\b(\d{3})-(\d{4})-(\d{5})\b", "join_with": ".", "measured": "1 of 1 on the fixture"}
+check([x["accounts"] for x in PB.parse_document("FIXTURE COUNTY TAX SALE OCTOBER 6TH, 2026\nCause No.\n 1  T202100351  LOT 1  126-2800-11140  $1,000.00\n", _rulej)[0]] == [["126.2800.11140"]],
+      "a rule's join_with puts the district's own separator between the groups")
+
+# Every PBFCM rule the real registry carries is well formed: the regex
+# compiles, the measurement that established it is dated and reasoned, dash
+# positions are integers and a join separator is a string. A rule that fails
+# here would silently make sheet_rule() return None and the county read as
+# "no rule" on the next real run.
+_live_pb = {c: e for c, e in R.load().items() if ((e.get("sale_list") or {}).get("pbfcm_account_form"))}
+_pb_bad = []
+for _c, _e in sorted(_live_pb.items()):
+    _f = _e["sale_list"]["pbfcm_account_form"]
+    if PB.sheet_rule(_e) is None:
+        _pb_bad.append(f"{_c}: sheet_rule refuses it")
+    for _k in ("form", "regex", "measured", "measured_on", "because"):
+        if not str(_f.get(_k) or "").strip():
+            _pb_bad.append(f"{_c}: no {_k}")
+    if any(not isinstance(x, int) for x in (_f.get("dashes") or [])):
+        _pb_bad.append(f"{_c}: dashes are not integers")
+    if "join_with" in _f and not isinstance(_f["join_with"], str):
+        _pb_bad.append(f"{_c}: join_with is not a string")
+check(len(_live_pb) >= 10 and not _pb_bad, f"every registry PBFCM rule ({len(_live_pb)} counties) compiles and carries its measurement: {_pb_bad}")
 _pbl, _pbp, _pbh = PB.parse_document(_pbsheet, _rule13)
 check(_pbp == [] and _pbh["sale_date"] == "2026-10-06" and _pbh["min_bids"] == 4 and [x["accounts"] for x in _pbl] == [["0551790000014"], ["0551790000015"]],
       f"a labelled sheet yields its accounts in order, its title date and its minimum-bid count: {_pbp} {_pbh}")

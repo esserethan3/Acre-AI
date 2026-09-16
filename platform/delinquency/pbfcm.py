@@ -220,7 +220,12 @@ def parse_document(text: str, rule: dict | None) -> tuple[list, list, dict]:
     pat = re.compile(rule["regex"], re.M)
     found, seen = [], set()
     for m in pat.finditer(body):
-        tok = (m.group(1) if m.groups() else m.group(0)).strip()
+        # A rule with groups yields their concatenation: an office that breaks
+        # the geo id over two lines (Mitchell: "00326-00010-" then
+        # "00090-000000" in the same column) is read back as one key.
+        # `join_with` puts the county's own separator between the groups
+        # (Johnson prints 126-2800-11140 for the district's 126.2800.11140).
+        tok = (str(rule.get("join_with", "")).join(g for g in m.groups() if g) if m.groups() else m.group(0)).strip()
         if tok and tok not in seen:
             seen.add(tok); found.append(tok)
     header["accounts"] = len(found)

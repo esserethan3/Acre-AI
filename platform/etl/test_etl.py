@@ -20,6 +20,23 @@ allowed to redistribute. See docs/data-licensing.md.
 from __future__ import annotations
 import os, sys, json
 
+# Every directory tempfile.mkdtemp makes in this process is removed when it
+# ends: the suite makes dozens per run and each was left in /tmp, and a
+# session that runs the suites often filled the disk with them.
+import atexit as _atexit, shutil as _shutil, tempfile as _tempfile_tracked   # noqa: E402
+_TMP_DIRS: list = []
+_mkdtemp_untracked = _tempfile_tracked.mkdtemp
+
+
+def _mkdtemp_tracked(*a, **k):
+    d = _mkdtemp_untracked(*a, **k)
+    _TMP_DIRS.append(d)
+    return d
+
+
+_tempfile_tracked.mkdtemp = _mkdtemp_tracked
+_atexit.register(lambda: [_shutil.rmtree(d, ignore_errors=True) for d in _TMP_DIRS])
+
 sys.path.insert(0, os.path.dirname(__file__))
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
 
@@ -1563,11 +1580,18 @@ check(_sa("Travis", None) is None,
 _tv = os.path.abspath(os.path.join(os.path.dirname(__file__),
                                    "..", "..", "cad_local", "Travis.json"))
 if os.path.exists(_tv):
-    _hdr = lcl._cad_load(_tv)              # gzipped at rest once its passes finish
-    check(bool(_hdr.get("_area_unit_corrected")),
+    # Streamed, never loaded whole: Travis is 380,000 records and loading it
+    # as one dict took this suite to 10 GB, where the memory cgroup killed
+    # it on 2026-09-16 while the intake chain was running beside it.
+    _corrected, _acres = False, []
+    for _k, _r in lcl._cadio().iter_records(_tv):     # gzipped at rest once its passes finish; cadio sniffs
+        if _k == "_area_unit_corrected":
+            _corrected = bool(_r)
+        elif isinstance(_r, dict) and _r.get("parcel.gross_acres"):
+            _acres.append(_r["parcel.gross_acres"])
+    check(_corrected,
           "the stored Travis file records that it was corrected, so a re-run cannot double-apply")
-    _acres = sorted(r["parcel.gross_acres"] for r in _hdr.values()
-                    if isinstance(r, dict) and r.get("parcel.gross_acres"))
+    _acres.sort()
     _med = _acres[len(_acres) // 2]
     check(_med < 0.5,
           f"Travis, the most urban county in the set, has a sub-half-acre median "

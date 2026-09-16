@@ -55,41 +55,44 @@
 Per-parcel connectors also exist for OSRM drive time, TEA school rating, broadband and Census ACS, but they run one parcel at a time and nothing has stamped them county-wide. The six new passes above were built and started on 2026-09-02; the CCN pass has finished and the rest are running in one chain (see section 4).
 
 <!-- coverage:start -->
-Intake ledger, 2026-09-08 — counties of 253 on disk (`python3 platform/bulk/plan_coverage.py` rewrites this block; `intake_chain.py --status` prints it live):
+Intake ledger, 2026-09-16 — counties of 253 on disk (`python3 platform/bulk/plan_coverage.py` rewrites this block; `intake_chain.py --status` prints it live):
 
 | pass | stamps | ok | failed | to run | |
 |---|---|---:|---:|---:|---|
-| `highway` | state highway / interstate / freeway exit distance | 253 | 0 | 0 |  |
-| `roads` | nearest mapped public road | 253 | 0 | 0 |  |
-| `traffic` | TxDOT count station | 253 | 0 | 0 |  |
-| `city` | city limits / ETJ, nearest 50k+ city | 253 | 0 | 0 |  |
-| `fiber` | FCC 477 fiber block: provider, speeds, distance to the nearest served block | 253 | 0 | 0 |  |
-| `designations` | Opportunity Zone, nonattainment, electric utility | 253 | 0 | 0 |  |
-| `wetlands` | NWI nearest vegetated wetland | 253 | 0 | 0 |  |
-| `landcover` | NLCD 2021 class mix | 253 | 0 | 0 |  |
-| `slope` | 3DEP elevation, slope, relief | 253 | 0 | 0 |  |
-| `fuels` | LANDFIRE fuel model, burnable share | 253 | 0 | 0 |  |
-| `buildings` | Overture footprints in a parcel-sized circle | 253 | 0 | 0 |  |
-| `zoning` | city zoning (where published) | 253 | 0 | 0 |  |
-| `schools` | school district + TEA rating | 253 | 0 | 0 |  |
-| `projects` | funded TxDOT project | 253 | 0 | 0 |  |
-| `growth` | county growth, tract jobs, permits per 1k | 253 | 0 | 0 |  |
-| `activity` | platted lots within a mile, tenure-guarded sales | 253 | 0 | 0 |  |
-| `facilities` | rail, airport, military | 253 | 0 | 0 |  |
-| `services` | hospital, fire station, school, cemetery, dam, wind, solar, quakes, freight terminals | 253 | 0 | 0 |  |
-| `drivetime` | minutes by road to the freeway exit, hospital and town (OSM graph) | 253 | 0 | 0 |  |
-| `environment` | TCEQ registries | 253 | 0 | 0 |  |
-| `wells` | TWDB drillers' reports | 253 | 0 | 0 |  |
-| `grid` | transmission and substations | 253 | 0 | 0 |  |
-| `energy` | ERCOT queue for the county; nearest EIA-860 plant, operating and proposed; nearest planned transmission project (ERCOT TPIT) | 253 | 0 | 0 |  |
-| `soil` | SSURGO map unit, septic, slope, dwellings | 253 | 0 | 0 |  |
-| `geology` | Geologic Atlas formation, lithology, faults | 253 | 0 | 0 |  |
-| `pipelines` | RRC pipelines, gas line, disposal wells | 253 | 0 | 0 |  |
-| `streams` | NHD nearest reach, perennial water, pond or lake | 253 | 0 | 0 |  |
-| `flood` | FEMA SFHA share | 253 | 0 | 0 |  |
-| `floodzones` | NFHL floodway and 0.2% shares, NFIP claims, disasters | 253 | 0 | 0 |  |
-| `roll` | new on the roll, changed hands, new accounts and turnover within a mile since the earlier StratMap vintage | 253 | 0 | 0 |  |
-| `taxroll` | the district's exemptions, homestead, total exemption, open-space appraisal and rollback estimate (its own roll export) | 59 | 1 | 193 | no reachable export: 193 districts (manual downloads; see taxroll-sweep.md); unread: Robertson |
+| `highway` | state highway / interstate / freeway exit distance | 142 | 0 | 111 |  |
+| `roads` | nearest mapped public road | 142 | 0 | 111 |  |
+| `traffic` | TxDOT count station | 142 | 0 | 111 |  |
+| `city` | city limits / ETJ, nearest 50k+ city | 142 | 0 | 111 |  |
+| `fiber` | FCC 477 fiber block: provider, speeds, distance to the nearest served block | 142 | 0 | 111 |  |
+| `designations` | Opportunity Zone, nonattainment, electric utility | 142 | 0 | 111 |  |
+| `wetlands` | NWI nearest vegetated wetland | 142 | 0 | 111 |  |
+| `landcover` | NLCD 2021 class mix | 142 | 0 | 111 |  |
+| `slope` | 3DEP elevation, slope, relief | 142 | 0 | 111 |  |
+| `fuels` | LANDFIRE fuel model, burnable share | 142 | 0 | 111 |  |
+| `buildings` | Overture footprints in a parcel-sized circle | 142 | 0 | 111 |  |
+| `zoning` | city zoning (where published) | 142 | 0 | 111 |  |
+| `schools` | school district + TEA rating | 142 | 0 | 111 |  |
+| `projects` | funded TxDOT project | 142 | 0 | 111 |  |
+| `growth` | county growth, tract jobs, permits per 1k | 142 | 0 | 111 |  |
+| `activity` | platted lots within a mile, tenure-guarded sales | 142 | 0 | 111 |  |
+| `facilities` | rail, airport, military | 142 | 0 | 111 |  |
+| `services` | hospital, fire station, school, cemetery, dam, wind, solar, quakes, freight terminals | 142 | 0 | 111 |  |
+| `drivetime` | minutes by road to the freeway exit, hospital and town (OSM graph) | 142 | 0 | 111 |  |
+| `environment` | TCEQ registries | 142 | 0 | 111 |  |
+| `wells` | TWDB drillers' reports | 142 | 0 | 111 |  |
+| `grid` | transmission and substations | 194 | 0 | 59 |  |
+| `energy` | ERCOT queue for the county; nearest EIA-860 plant, operating and proposed; nearest planned transmission project (ERCOT TPIT) | 142 | 0 | 111 |  |
+| `soil` | SSURGO map unit, septic, slope, dwellings | 140 | 0 | 113 |  |
+| `geology` | Geologic Atlas formation, lithology, faults | 140 | 0 | 113 |  |
+| `pipelines` | RRC pipelines, gas line, disposal wells | 140 | 0 | 113 |  |
+| `streams` | NHD nearest reach, perennial water, pond or lake | 140 | 0 | 113 |  |
+| `flood` | FEMA SFHA share | 140 | 0 | 113 |  |
+| `floodzones` | NFHL floodway and 0.2% shares, NFIP claims, disasters | 140 | 0 | 113 |  |
+| `gwcontext` | gwcontext | 0 | 0 | 253 |  |
+| `gwdb` | gwdb | 0 | 0 | 253 |  |
+| `roll` | new on the roll, changed hands, new accounts and turnover within a mile since the earlier StratMap vintage | 140 | 0 | 113 |  |
+| `taxroll` | the district's exemptions, homestead, total exemption, open-space appraisal and rollback estimate (its own roll export) | 131 | 5 | 117 | no reachable export: 117 districts (manual downloads; see taxroll-sweep.md); unread: Callahan, Cochran, Coryell, Robertson |
+| `delinquency` | delinquency | 115 | 0 | 138 |  |
 <!-- coverage:end -->
 
 ## 2. The eighteen categories

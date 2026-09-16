@@ -432,6 +432,20 @@ area the line says so and says it is not evidence that none could serve.
 A boundary is the utility's own drawing on a date; the CCN is the legal
 right; neither is capacity. No score reads it.
 
+Checked against SDWIS's own rows on 2026-09-16, for the county roll-up in
+`data/pws/pws.json` (`build_pws.py`): 16,594 Texas systems, 7,410 active;
+the GEOGRAPHIC_AREA table carries exactly one county row for each of the
+16,497 systems it names, no active system names more than one county and
+none names a county twice, so the sum of the counties' `systems` (7,410)
+equals the active systems and nothing is double-counted; every active
+system has a county row, so none is left out of the roll-up. "A system
+serving several counties is counted in each" in the file's note is the
+rule the builder applies; SDWIS's Texas table gives it nothing to apply
+it to today. The 31 systems TWDB lists without a drawn boundary are kept
+by id in `pws_areas.meta.json` (`without_geometry`, with the reason: no
+rings at the service, at full precision too); no boundary is drawn for
+them and `pwsarea.py` says nothing about them.
+
 ## State water plan (TWDB 2022) — the county's projected demand and need
 
 `build_water_plan.py` reads the 2022 State Water Plan viewer's statewide
@@ -494,10 +508,15 @@ score reads it.
    explanatory report as prose; and GMA 5's MAG when TWDB publishes a
    readable summary (its GMA page lists none).
 4. Remaining district rules, coastal and levee layers, tariffs,
-   wastewater utilization, SSURGO water table (the map-unit key is not
-   stamped, so the water-table depth, flooding and ponding frequencies in
-   NRCS's `muaggatt` table wait for a soil-pass change once the chain is
-   idle; Soil Data Access answered the tabular query on 2026-09-16:
+   wastewater utilization, SSURGO water table (the soil pass drops the
+   map-unit key on purpose — `soil_bulk.py` pops `parcel.soil_mukey` after
+   the lookup because a 13-character key on 12 million records is 800 MB
+   of disk for a column nothing read — so the water-table depth, flooding
+   and ponding frequencies in NRCS's `muaggatt` table cannot be joined at
+   render time; the change is for the pass to stamp those derived fields
+   itself, which re-pulls every county's ratings cache (RATING_FIELDS) and
+   so waits for the chain to be idle rather than being edited under it;
+   Soil Data Access answered the tabular query on 2026-09-16:
    13,187 Texas map units, 2,352 with an annual minimum water-table depth,
    12,607 with a flooding-frequency class, all with a hydric share — a
    1 MB table to join by `mukey` once the pass writes the key), irrigation and county water use (TWDB's water-use

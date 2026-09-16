@@ -49,7 +49,8 @@ A SECOND ARTIFACT, MERGED KNOWING WHAT IT IS. cad_local/<County>.delinquency.sal
 (platform/delinquency/salelist.py) is the tax-sale list the taxing units'
 delinquent-tax counsel publishes — the TAIL of delinquency, never the roll —
 and cad_local/<County>.delinquency.mvba.json (platform/delinquency/mvba.py)
-is a second publisher's list of the same kind; a parcel on both keeps both
+and .delinquency.pbfcm.json (platform/delinquency/pbfcm.py) are other
+publishers' lists of the same kind; a parcel on several keeps each
 stages and both reads, the same stage said once. Where a parcel is on one:
     parcel.tax_sale_stage      the listing's stage in the source's own terms:
                                scheduled for tax sale on a date, struck off
@@ -150,7 +151,7 @@ def stamps_for(p: dict, asof: str) -> dict:
 
 # The sale-list artifacts a county may carry, one per publisher; each is
 # merged knowing whose it is, and a parcel on both lists keeps both.
-SALE_KINDS = ("sales", "mvba")
+SALE_KINDS = ("sales", "mvba", "pbfcm")
 
 
 def sale_source_line(county: str, meta: dict) -> str:

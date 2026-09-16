@@ -250,11 +250,21 @@ def build(out_path: str = OUT_PATH, meta_path: str = META_PATH, systems_path: st
     fixes = {str((f.get("attributes") or {}).get("PWSId") or "").strip(): f for f in pull_fixes(raw, raw_dir, do_download)}
     raw = [fixes.get(str((f.get("attributes") or {}).get("PWSId") or "").strip(), f) if not ((f.get("geometry") or {}).get("rings")) else f for f in raw]
     feats = normalize(raw)
+    # The systems the service lists without a drawn boundary, kept by id with
+    # the reason, so the omission is auditable and nobody draws one for them.
+    held = {f["properties"]["PWSID"] for f in feats}
+    without = sorted(({"pwsid": str((f.get("attributes") or {}).get("PWSId") or "").strip(),
+                       "name": str((f.get("attributes") or {}).get("Name") or "").strip(),
+                       "why": "no rings at the service, at full precision too" if str((f.get("attributes") or {}).get("PWSId") or "").strip() in fixes
+                              else "no rings at the service"}
+                      for f in raw if str((f.get("attributes") or {}).get("PWSId") or "").strip() not in held),
+                     key=lambda r: r["pwsid"])
     today = _dt.date.today().isoformat()
     meta = {"source": "Texas Water Development Board — Water Service Boundary Viewer, public water system service areas (provisional, as submitted by the systems)",
             "source_url": LAYER, "vintage": f"TWDB map service as read {today}", "retrieved": today, "features": len(feats),
             "active": sum(1 for f in feats if f["properties"]["ACTIVE"]), "simplify_tolerance_m": 50, "served": len(raw),
             "reread_at_full_precision": len(fixes), "dropped_without_geometry": len(raw) - len(feats),
+            "without_geometry": without,
             "note": "PWSID is the TCEQ public water system id, NAME the system's name, ACTIVE TWDB's flag, SOURCE who drew the boundary, UPDATED when. Where a utility reports serving — never a will-serve, a capacity figure or a tap. Read at render time by pwsarea.py for the water-system line."}
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     with open(out_path + ".tmp", "w", encoding="utf-8") as fh:

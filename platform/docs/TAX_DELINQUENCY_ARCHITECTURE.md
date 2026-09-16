@@ -923,7 +923,8 @@ what it is:
   signal only on a fresh, complete read that no longer names it.
 - **Its own files.** `cad_local/<County>.delinquency.sales.json` and
   `reports/tax_delinquency/<fips>_sales_qa.json`, never the roll's. The
-  stamping pass merges the two knowing which is which: the status becomes
+  stamping pass merges each publisher's list knowing whose it is (its
+  `SALE_KINDS`: sales, mvba, pbfcm): the status becomes
   the worse of the roll's standing and the listing's, the roll's money and
   years stand, and `parcel.tax_sale_stage` / `parcel.tax_sale_asof` carry
   the listing's stage and provenance. A parcel only the list names gets the
@@ -1058,6 +1059,47 @@ county with a rule passes on its match rate and a county without one never
 reaches the gate.
 
     python3 platform/delinquency/cli.py sales --provider pbfcm [--county Harris] [--dry-run] [--from-manifest PATH]
+
+Carried to the parcel. The stamping pass (`platform/bulk/delinquency_bulk.py`)
+lists `pbfcm` among its `SALE_KINDS` since 2026-09-16, so a county's
+`.delinquency.pbfcm.json` reaches `parcel.tax_sale_stage` / `_asof` beside
+the other publishers' and the index after it. What the first real read
+measured, so the numbers are not read as a rule defect:
+
+- Harris: 38 distinct 13-digit tokens on the six October sheets, 21 held by
+  the index. Of the 17 the index does not hold, 16 are real-property
+  accounts in HCAD's own roll export (state classes A1/A2/A3, C1/C3, F1,
+  Z4, 1D1; 1,601,940 accounts on hand) that ACRE's Harris parcel file
+  (536,512 parcels) does not carry — the parcel layer's deficit, which the
+  missing-data work tracks, not a mismatch of identifiers — and 1 (precinct
+  3 sheet) is in neither the roll nor the file, so it is not a current HCAD
+  account as printed. None is a personal-property or mobile-home account.
+- Links the page carries that answer 404 are recorded, each with what was
+  observed and what happens next, in
+  `reports/tax_delinquency/pbfcm_links_unresolved_<date>.json` (23 on
+  2026-09-16: 22 September sheets for a sale already held, one October
+  Harris precinct not yet posted). A sale that has passed is not a current
+  listing, so nothing is recovered for those; the archive probe answered
+  429 that day and was not retried.
+- The nine counties read without a rule on 2026-09-16 were measured against
+  their parcel files the same day (their indexes follow the chain). Six
+  now carry a rule: Waller (the geo id printed dashless in parentheses,
+  6 of 6), Mitchell (the geo id broken over two lines and joined by a
+  two-group rule, 11 of 12; the twelfth prints a short group and stays
+  unmatched), Johnson (dashes where the district writes dots, joined with
+  `join_with`, 4 of 4), Hill (the PACS prop_id through the district's own
+  roll-export crosswalk, 29 of 29), Clay (the prop_id closing each money
+  line, which is the county's own apn, 8 of 8, anchored after the two
+  amounts because bare four-digit tokens include years that are also Clay
+  apns) and Cass (a GEO- id printed for 2 of 5 tracts; the other three
+  print only a prop_id nothing bridges). Three stay without a rule:
+  Smith's sheet prints an eighteen-digit geo id the district's roll export
+  does not carry (its accounts are R-numbers, which the sheet omits);
+  Jasper's (Kirbyville) prints a five-digit prop_id with no roll export to
+  bridge it; Wichita's file is a 2025 notice with no list. A rule's
+  measurement is repeated against the index by the gate when the county
+  is indexed, and a county the gate's floor turns away (Bandera, Cass) is
+  read and not published.
 
 ## Commands
 

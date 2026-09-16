@@ -11001,6 +11001,84 @@ if os.path.exists(_pasp):
     check("not production caps" in _pas["meta"]["a_per_acre_quantity_is_not_a_cap"],
           "and the store says several of those figures are not caps at all")
 
+# ---- the Coastal Bend four: one figure per rule, and the bigger one is not the limit
+#
+# Victoria, Calhoun, Refugio and Texana share a consultant and share a rulebook
+# almost word for word. Two things in it are easy to get wrong and expensive to
+# get wrong, so they are held here rather than trusted to a note.
+_cb = ["Victoria County Groundwater Conservation District",
+       "Calhoun County Groundwater Conservation District",
+       "Refugio Groundwater Conservation District",
+       "Texana Groundwater Conservation District"]
+_have = [n for n in _cb if n in _ruls]
+check(len(_have) == 4, f"the four Coastal Bend districts are encoded ({len(_have)} of 4)")
+for _n in _have:
+    _r = _ruls[_n]
+    check(_r.get("production_limit_afy_per_acre") == 0.50,
+          f"{_n.split()[0]}'s ceiling is the half acre-foot its Rule 6.1.x(2) sets, not the larger figure")
+    # 6.1.3(4) allows 0.75 per WELL against the acreage surrounding that well.
+    # It is the larger number and the wrong one to size a project on.
+    check(_r.get("per_well_within_a_system_afy_per_acre") == 0.75,
+          "and the per-well sub-allocation is kept in its own field")
+    check(_r["per_well_within_a_system_afy_per_acre"] > _r["production_limit_afy_per_acre"],
+          "which is larger than the system ceiling, which is exactly why it is not the system ceiling")
+    check("not a higher entitlement" in _r.get("per_well_figure_is_not_the_system_ceiling", ""),
+          "and the store says in terms that the larger figure is not an entitlement")
+    check("deep-saline" in _r.get("excluded_from_the_cap", "").lower(),
+          "the deep-saline exclusion in the rule's own words is recorded")
+    check("not read" in _r.get("excluded_from_the_cap", ""),
+          "and nothing is claimed about what a deep-saline permit may produce")
+    check(_r.get("status") == "VERIFIED" and _r.get("as_of", "").startswith("2024-10"),
+          f"{_n.split()[0]} is VERIFIED against a rulebook adopted in October 2024")
+# A rate per foot of separation is not a rate per acre, and must not be
+# converted into one: it depends on where the well is placed.
+_sep = [n for n in _have if _ruls[n].get("rate_limit_gpm_per_foot_of_separation")]
+check(len(_sep) == 4, "each records the one gallon per minute per foot of boundary separation")
+check(all("cannot be converted to a per-acre figure" in _ruls[n]["a_setback_rate_is_not_a_per_acre_rate"]
+          for n in _sep),
+      "and says that a setback-driven rate cannot be turned into a per-acre one")
+# The 100 gpm/acre clause is real but never binds; the arithmetic is recomputed
+# here rather than taken from the note.
+_GAL_AF2, _MIN_YR2 = 325851.0, 525600.0
+for _n in _have:
+    _eq = _ruls[_n]["rate_limit_gpm_per_acre"] * _MIN_YR2 / _GAL_AF2
+    check(_eq > 100 * _ruls[_n]["production_limit_afy_per_acre"],
+          f"{_n.split()[0]}'s 100 gpm/acre clause ({_eq:,.0f} af/ac a year run flat out) is orders above "
+          f"its {_ruls[_n]['production_limit_afy_per_acre']} af/ac volume cap, so the volume is what binds")
+# An adopted rulebook whose footer still says "proposed" is recorded as adopted,
+# with the discrepancy named — the cover page and prologue carry the adoption.
+check(all("ADOPTED" in _ruls[n].get("footer_says_proposed", "") for n in _have),
+      "and each names the footer that still calls the adopted rulebook a proposed revision")
+
+# ---- the directory's rules status agrees with the rules file
+#
+# gcd_directory.json stores each authority's rules_status, stamped when it was
+# built. The build fetches TWDB, so encoding a district's rules does not refresh
+# it, and for four districts this file reported NOT_RESEARCHED after their rules
+# had been read and quoted. Every document generated from the directory carried
+# that number. --restamp fixes it offline; this holds the two in agreement so a
+# stale count is a failure rather than a quiet understatement.
+with open(os.path.join(_REPO, "data", "water", "gcd_directory.json"), encoding="utf-8") as _fh:
+    _dir = json.load(_fh)
+_dnorm = lambda _t: _re.sub(r"[^a-z0-9]+", "", (_t or "").lower())
+_rule_by_norm = {_dnorm(_k): _k for _k in _ruls}
+_stale = []
+for _a in _dir["districts"]:
+    _k = (_rule_by_norm.get(_dnorm(_a["name"]))
+          or _rule_by_norm.get(_dnorm((_a.get("overlay") or {}).get("short_name") or "")))
+    _want = _ruls[_k].get("status") if _k else "NOT_RESEARCHED"
+    if _a.get("rules_status") != _want:
+        _stale.append(f"{_a['name']}: directory says {_a.get('rules_status')}, rules file says {_want}")
+check(not _stale,
+      f"every authority's rules_status matches data/water/district_rules.yaml "
+      f"({len(_stale)} stale: {_stale[:3]}) — re-run build_gcd_directory.py --restamp")
+check(not _dir["meta"].get("rules_matching_no_authority"),
+      f"and no encoded district matches a name the directory does not carry "
+      f"({_dir['meta'].get('rules_matching_no_authority')}) — a rule held by nobody reaches no parcel")
+check(_dir["meta"]["rules_held"] == sum(1 for _a in _dir["districts"]
+                                        if _a["rules_status"] != "NOT_RESEARCHED"),
+      f"and the headline count is the number of authorities actually held ({_dir['meta']['rules_held']})")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

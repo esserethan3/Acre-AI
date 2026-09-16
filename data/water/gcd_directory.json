@@ -825,8 +825,8 @@
     "square_miles":923.5,
     "tceq_registry":"http://www15.tceq.texas.gov/crpub/index.cfm?fuseaction=iwr.viewAddnDetail&addn_id=209302732014192&rn=RN107523714"
    },
-   "rules_key":"",
-   "rules_status":"NOT_RESEARCHED",
+   "rules_key":"Calhoun County Groundwater Conservation District",
+   "rules_status":"VERIFIED",
    "twdb_page":"https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo1.asp",
    "twdb_page_group":"A-G",
    "website":"https://calhouncountygcd.org/"
@@ -6680,8 +6680,8 @@
     "square_miles":804.8,
     "tceq_registry":"http://www15.tceq.texas.gov/crpub/index.cfm?fuseaction=iwr.viewAddnDetail&addn_id=339652072002005&rn=RN101175040"
    },
-   "rules_key":"",
-   "rules_status":"NOT_RESEARCHED",
+   "rules_key":"Refugio Groundwater Conservation District",
+   "rules_status":"VERIFIED",
    "twdb_page":"https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo3.asp",
    "twdb_page_group":"O-Z and Subsidence Districts",
    "website":"http://www.rgcd.org"
@@ -7868,8 +7868,8 @@
     "square_miles":854.7,
     "tceq_registry":"http://www15.tceq.texas.gov/crpub/index.cfm?fuseaction=iwr.viewAddnDetail&addn_id=19433402002025&rn=RN101377588"
    },
-   "rules_key":"",
-   "rules_status":"NOT_RESEARCHED",
+   "rules_key":"Texana Groundwater Conservation District",
+   "rules_status":"VERIFIED",
    "twdb_page":"https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo3.asp",
    "twdb_page_group":"O-Z and Subsidence Districts",
    "website":"http://www.texanagcd.org/"
@@ -8205,8 +8205,8 @@
     "square_miles":886.4,
     "tceq_registry":"http://www15.tceq.texas.gov/crpub/index.cfm?fuseaction=iwr.viewAddnDetail&addn_id=691409102007044&rn=RN105161251"
    },
-   "rules_key":"",
-   "rules_status":"NOT_RESEARCHED",
+   "rules_key":"Victoria County Groundwater Conservation District",
+   "rules_status":"VERIFIED",
    "twdb_page":"https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo3.asp",
    "twdb_page_group":"O-Z and Subsidence Districts",
    "website":"https://www.vcgcd.org/"
@@ -8610,7 +8610,9 @@
   "other_authorities":3,
   "overlay_features":101,
   "overlay_unmatched":[],
-  "rules_held":33,
+  "rules_held":37,
+  "rules_matching_no_authority":[],
+  "rules_restamped":"2026-09-16",
   "source":"Texas Water Development Board \u2014 Groundwater Conservation District Information",
   "source_urls":{
    "A-G":"https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo1.asp",

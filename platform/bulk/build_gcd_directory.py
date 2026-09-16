@@ -271,12 +271,59 @@ def build(pages: dict | None = None, out_path: str = OUT) -> dict:
     return meta
 
 
+def restamp(out_path: str = OUT) -> dict:
+    """Re-read district_rules.yaml and refresh only rules_status / rules_key.
+
+    The full build fetches TWDB's own pages. Encoding a district's rules changes
+    nothing on TWDB's side, so rebuilding over the network to pick up a status
+    is wasted traffic — and skipping it leaves the directory, and every document
+    generated from it, reporting a district as NOT_RESEARCHED after its rules
+    have been read. That silent staleness is what this exists to remove: it
+    touches the two rules fields and the count derived from them, and leaves
+    every fetched fact exactly as the last build left it.
+    """
+    import yaml
+    with open(out_path, encoding="utf-8") as fh:
+        doc = json.load(fh)
+    rules = (yaml.safe_load(open(os.path.join(ROOT, "data", "water", "district_rules.yaml"),
+                                 encoding="utf-8")) or {}).get("districts") or {}
+    rule_norm = {_norm(k): k for k in rules}
+    moved = []
+    for d in doc["districts"]:
+        key = (rule_norm.get(_norm(d["name"]))
+               or rule_norm.get(_norm((d.get("overlay") or {}).get("short_name") or "")))
+        was = d.get("rules_status")
+        now = rules[key].get("status") if key else "NOT_RESEARCHED"
+        if now != was:
+            moved.append(f"{d['name']}: {was} → {now}")
+        d["rules_status"], d["rules_key"] = now, key or ""
+    doc["meta"]["rules_held"] = sum(1 for d in doc["districts"] if d["rules_status"] != "NOT_RESEARCHED")
+    doc["meta"]["rules_restamped"] = _dt.date.today().isoformat()
+    # A rule encoded under a name the directory does not carry would otherwise
+    # be silently held by nobody.
+    used = {d["rules_key"] for d in doc["districts"] if d["rules_key"]}
+    orphans = sorted(set(rules) - used)
+    doc["meta"]["rules_matching_no_authority"] = orphans
+    storeio.write_json(out_path, doc, indent=1, sort_keys=True)
+    print(f"→ {out_path}: rules held for {doc['meta']['rules_held']} of {len(doc['districts'])} authorities"
+          + (f", {len(moved)} changed" if moved else ", none changed"))
+    for m in moved:
+        print(f"    {m}")
+    if orphans:
+        print(f"  encoded under a name no authority carries: {', '.join(orphans)}")
+    return doc["meta"]
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--build", action="store_true")
+    ap.add_argument("--restamp", action="store_true",
+                    help="refresh rules_status from district_rules.yaml without fetching anything")
     a = ap.parse_args(argv)
     if a.build:
         build()
+    elif a.restamp:
+        restamp()
     else:
         ap.print_help()
     return 0

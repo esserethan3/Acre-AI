@@ -14876,6 +14876,83 @@ check(_gmod.pick_dataset([("a/readme.txt", 3, False)])[0] == "",
 check(_gmod.SEVENZIP_BUDGET_MB > 0 and _gmod.FREE_FLOOR_MB > 0,
       "and the 7-zip path has both a budget and a free-disk floor to refuse against")
 
+# THE FIRST PROPERTIES PASS SHIPPED EMPTY NUMBERS for sixteen of twenty models,
+# because it read MODFLOW-96's BCF column names and most of these files are
+# LPF/UPW or MODFLOW 6. These fixtures pin each vocabulary and the distinctions
+# that must survive it, and they run without data/water/raw.
+_gp_spec = _ilu4.spec_from_file_location(
+    "_gam_props_mod", os.path.join(_REPO, "platform", "bulk", "build_gam_properties.py"))
+_gpmod = _ilu4.module_from_spec(_gp_spec)
+_gp_spec.loader.exec_module(_gpmod)
+
+check(_gpmod.package_family(["cellid", "lay", "top", "bot", "hy", "sf1", "sf2", "vcont"])
+      .startswith("MODFLOW-96 BCF"), "BCF column names are recognised as BCF")
+check(_gpmod.package_family(["cellid", "lay", "top", "botm", "hk", "vka", "ss", "sy"])
+      .startswith("MODFLOW LPF/UPW"), "  LPF/UPW names as LPF/UPW")
+check(_gpmod.package_family(["node", "lay", "top", "botm", "k", "k33", "ss", "sy", "idomain"])
+      .startswith("MODFLOW 6"), "  and MODFLOW 6 names as MODFLOW 6")
+check("unrecognised" in _gpmod.package_family(["a", "b", "c"]),
+      "  and a vocabulary it does not know says so rather than guessing")
+
+import tempfile as _tf_gp                                        # noqa: E402
+_gp_dir = _tf_gp.mkdtemp()
+_gp_csv = os.path.join(_gp_dir, "lpf.csv")
+with open(_gp_csv, "w", encoding="utf-8") as _fh:
+    _fh.write("cellid,lay,row,col,ibound,top,botm,shead,hk,vka,ss,sy\n"
+              "1,1,1,1,1,100,60,80,5.0,0.5,1e-5,0.15\n"
+              "2,1,1,2,1,100,50,81,7.0,0.7,1e-5,0.15\n"
+              "3,2,1,1,1,50,10,40,,0.2,2e-5,\n")
+_gp = _gpmod.reduce_props(_gp_csv)
+check(_gp["active_cells"] == 3, "every row is an active cell and all of them are counted")
+check(_gp["columns_used"]["horizontal_conductivity"] == "hk",
+      "hk is taken as the horizontal conductivity when the file is LPF")
+check(_gp["layers"]["1"]["horizontal_hydraulic_conductivity_ft_per_day"]["max"] == 7.0,
+      "  and its spread is the values in the file, not a default")
+check(_gp["layers"]["1"]["cell_thickness_ft"]["median"] in (40.0, 50.0)
+      and _gp["layers"]["1"]["cell_thickness_from"] == "top - botm",
+      "cell thickness comes from top - botm and says so")
+check(not _gp["layers"]["2"]["horizontal_hydraulic_conductivity_ft_per_day"],
+      "a layer whose conductivity column is blank reports NO spread rather than a zero")
+check(_gp["layers"]["2"]["cells_with_no_value"].get("hk") == 1,
+      "  and counts the blank, so an empty number is visible instead of silent")
+check("specific_storage_per_ft" in _gp["layers"]["1"]
+      and "storage_coefficient_primary" not in _gp["layers"]["1"],
+      "specific storage (per foot) is not filed as a storage coefficient (dimensionless)")
+
+_gp_bcf = os.path.join(_gp_dir, "bcf.csv")
+with open(_gp_bcf, "w", encoding="utf-8") as _fh:
+    _fh.write("cellid,lay,row,col,ibound,top,bot,shead,hy,sf1,sf2,vcont\n"
+              "1,1,1,1,1,2399,1999,2100,11.0,0.005,,0.001\n")
+_gb = _gpmod.reduce_props(_gp_bcf)
+check(_gb["columns_used"]["horizontal_conductivity"] == "hy",
+      "hy is taken as the horizontal conductivity when the file is BCF")
+check("vertical_leakance_per_day" in _gb["layers"]["1"]
+      and "vertical_hydraulic_conductivity_ft_per_day" not in _gb["layers"]["1"],
+      "vertical LEAKANCE is never filed as a vertical CONDUCTIVITY — they are different quantities")
+
+_gp_path = os.path.join(_REPO, "data", "water", "gam_properties.json")
+if os.path.exists(_gp_path):
+    _gpj = json.load(open(_gp_path, encoding="utf-8"))
+    _gpm, _gpr = _gpj["meta"], _gpj["models"]
+    _n = _gpm["note"].lower()
+    check("not a measurement" in _n and "not a permitted volume" in _n,
+          "the properties store says in its own metadata that these are model inputs, not "
+          "measurements and not permitted volumes")
+    check(all(v.get("why") for v in _gpr.values() if not v.get("read")),
+          "every properties archive that was not read says why")
+    check(all(v.get("archive_retained") is False for v in _gpr.values() if v.get("fetched")),
+          "and no properties archive is kept after it has been reduced")
+    for _k, _v in _gpr.items():
+        if not _v.get("read"):
+            continue
+        check(_v.get("package_family") and "unrecognised" not in _v["package_family"],
+              f"{_k} names the MODFLOW package its columns come from")
+        for _lay, _one in _v["layers"].items():
+            check(_one["active_cells"] > 0, f"  {_k} layer {_lay} has active cells")
+            check(bool(_one.get("horizontal_hydraulic_conductivity_ft_per_day")),
+                  f"  {_k} layer {_lay} carries a horizontal conductivity — this is the check "
+                  "the first pass would have failed for sixteen models")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

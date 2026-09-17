@@ -56,7 +56,7 @@ import re
 import shutil
 import subprocess
 import sys
-from urllib.parse import urlparse as _urlparse
+from urllib.parse import urljoin as _urljoin, urlparse as _urlparse
 
 import storeio
 
@@ -168,6 +168,60 @@ def who_answered(url: str) -> str:
     if host.endswith("twdb.texas.gov"):
         return "TWDB"
     return host or "the server"
+
+
+_PDF_LINK = re.compile(r"""href\s*=\s*["']([^"']+?\.pdf[^"']*)["']""", re.I)
+_PLAN_WORDS = ("management", "mgmt", "plan")
+
+
+def looks_like_pdf(body: bytes) -> bool:
+    """Whether these bytes are a PDF, by the file's own magic rather than a header.
+
+    A content-type is what a server SAYS; %PDF is what the file IS. This matters
+    because TWDB sometimes lists a district's landing PAGE where the other rows
+    list a file, and a page saved under a .pdf name reads as a PDF with zero
+    pages — which the reader then explained as "a scan that needs OCR", sending
+    an OCR job after a document that was never an image. Santa Rita and
+    Southwestern Travis sat in that state until the bytes were looked at.
+    """
+    return body[:1024].lstrip()[:5].startswith(b"%PDF")
+
+
+def plan_pdf_on_page(body: bytes, base_url: str) -> str:
+    """The plan PDF a landing page links, or "" when the page links none.
+
+    Only ONE hop is taken and only to a .pdf on that page, so this follows a
+    link the publisher put there rather than searching a site. A link whose text
+    or filename names a management plan wins; otherwise, when the page offers
+    exactly one PDF, that one is taken. Where a page offers several and none
+    names a plan, nothing is taken and the row says so — guessing between a
+    district's rules, its fee schedule and its plan would be worse than stopping.
+    """
+    try:
+        html = body.decode("utf-8", errors="replace")
+    except (UnicodeDecodeError, AttributeError):
+        return ""
+    hrefs = [h for h in _PLAN_LINKS(html)]
+    if not hrefs:
+        return ""
+    named = [h for h in hrefs if all_words_in(h, _PLAN_WORDS[:1]) or all_words_in(h, ("plan",))]
+    pick = named[0] if named else (hrefs[0] if len(hrefs) == 1 else "")
+    return _urljoin(base_url, pick) if pick else ""
+
+
+def _PLAN_LINKS(html: str) -> list:
+    seen, out = set(), []
+    for m in _PDF_LINK.finditer(html):
+        h = m.group(1).strip()
+        if h and h not in seen:
+            seen.add(h)
+            out.append(h)
+    return out
+
+
+def all_words_in(href: str, words) -> bool:
+    low = href.lower()
+    return all(w in low for w in words)
 
 
 def read_pdf(path: str) -> tuple[str, int]:
@@ -374,9 +428,30 @@ def build(limit: int, pause: float, refetch: bool, only: str,
                 f"TWDB lists a {newest.get('year')} plan at {newest['url']} that could not be "
                 f"fetched; what was read here is the {plan.get('year')} plan. The newer one exists "
                 "and is not held")
-        mb = len(r.content) / 1e6
-        row.update({"fetched": True, "bytes": len(r.content),
-                    "sha256": hashlib.sha256(r.content).hexdigest(),
+        body = r.content
+        # WHAT ARRIVED IS NOT ALWAYS A PDF. TWDB lists some districts' landing
+        # PAGE where it lists others' file. One hop is taken to the plan PDF
+        # that page links; if the page links none, the row says the body was
+        # HTML rather than inventing a scan that needs OCR.
+        if not looks_like_pdf(body):
+            row["the_url_returned_html_not_a_pdf"] = plan["url"]
+            nxt = plan_pdf_on_page(body, plan["url"])
+            if nxt:
+                try:
+                    r2 = requests.get(nxt, headers={"User-Agent": UA}, timeout=300)
+                    if r2.status_code == 200 and looks_like_pdf(r2.content):
+                        row["followed_one_link_from_that_page_to"] = nxt
+                        r, body = r2, r2.content
+                    else:
+                        row["following_that_link_did_not_yield_a_pdf"] = (
+                            f"{nxt} answered HTTP {r2.status_code}")
+                except requests.RequestException as e:                # noqa: BLE001 - recorded
+                    row["following_that_link_failed"] = f"{type(e).__name__}: {e}"[:200]
+            else:
+                row["that_page_links_no_plan_pdf_this_reader_could_identify"] = True
+        mb = len(body) / 1e6
+        row.update({"fetched": True, "bytes": len(body),
+                    "sha256": hashlib.sha256(body).hexdigest(),
                     "content_type": (r.headers.get("content-type") or "").split(";")[0]})
         if mb > max_mb:
             row["read"] = False
@@ -388,7 +463,7 @@ def build(limit: int, pause: float, refetch: bool, only: str,
 
         pdf = os.path.join(RAW_DIR, f"{_slug(name)}--{row['sha256'][:8]}.pdf")
         with open(pdf, "wb") as fh:
-            fh.write(r.content)
+            fh.write(body)
         text, pages = read_pdf(pdf)
         row["pages"] = pages
         row["text_chars"] = len(text)
@@ -396,8 +471,15 @@ def build(limit: int, pause: float, refetch: bool, only: str,
         if row["read"]:
             row["text"] = os.path.relpath(pdf + ".txt", ROOT)
         if not row["read"]:
-            row["why"] = ("the plan arrived and yielded no text layer — a scan; it needs OCR "
-                          "before anything can be read out of it")
+            # A SCAN AND A NON-PDF ARE DIFFERENT OUTCOMES. Saying "scan, needs
+            # OCR" about an HTML page sends an OCR job after a document that is
+            # not an image, and it did — twice.
+            row["why"] = (("what the url returned is not a PDF at all — the first bytes are not "
+                           "%PDF — so there is nothing to OCR and nothing to extract; the row "
+                           "records the address and whether a plan PDF could be followed from it")
+                          if not looks_like_pdf(body) else
+                          ("the plan arrived and yielded no text layer — a scan; it needs OCR "
+                           "before anything can be read out of it"))
         else:
             row.update(find_embedded_rules(text))
         # Keep the PDF while the budget and the free floor both allow it. The

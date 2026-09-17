@@ -11722,10 +11722,26 @@ check(max(_setbacks.values()) == 660,
 check("restates Water Code 36.117 rather than exercising a district choice" in _sr.get("exempt_note", "")
       and "written in the third person" in _sr["exempt_note"],
       "Santa Rita's exemption is recorded as the statute quoted, not a local variation")
-# Absent export rule: an absence in the document, not a licence.
-check("That is an absence in the document read, not evidence that groundwater may be exported "
-      "without charge" in _sr.get("export", ""),
-      "the missing transport rule is recorded as an absence, with 36.122 still governing")
+# THE EXPORT FIELD WAS WRONG AND A SECOND READING CORRECTED IT. It used to say
+# no export rule appears in this rulebook. Two do — Rule 1B(k) subjects an
+# exempt well's exported water to production and export fees under Water Code
+# 36.122 and 36.205, and Rule 1E(b) lets the Operating Permit carry export
+# provisions. What remains absent is a RATE, and the distinction between "no
+# rule" and "a rule with no figure" is the whole point of this check.
+_sr_exp = _sr.get("export", "")
+check("CORRECTED ON A SECOND READING" in _sr_exp,
+      "Santa Rita's export field says it was corrected rather than quietly changing")
+check("36.122" in _sr_exp and "36.205" in _sr_exp and "1E(b)" in _sr_exp,
+      "  and names the two rules that do govern export here")
+check("no export RATE" in _sr_exp,
+      "  while still saying what is genuinely absent — a figure, not a rule")
+check(not any(k.endswith("_export_rate") or k == "export_fee" for k in _sr),
+      "  and no export rate is recorded, because the rulebook states none")
+for _k2, _r2 in _ruls.items():
+    _e2 = _r2.get("export")
+    if isinstance(_e2, str) and "no transport or export rule appears" in _e2:
+        check(False, f"{_k2} still carries the pre-correction wording that a rulebook has no "
+                     "export rule; re-read it before trusting that")
 # Two dates in one document, neither silently preferred.
 _2d = _sr.get("two_dates_in_one_document", "")
 check("May 24, 2016" in _2d and "November 28, 2023" in _2d and _sr.get("as_of") == "2023-11-28",
@@ -15112,6 +15128,66 @@ if os.path.exists(_gcp_path):
               and _gcm.get("models_that_publish_a_grid_but_no_properties_archive"),
               "  and an empty county is explained by what TWDB publishes, so an absence at the "
               "source is not reported as a file this pass failed to read")
+
+# ============================================================================
+# A SCAN AND A WEB PAGE ARE DIFFERENT OUTCOMES, AND SAYING THE FIRST ABOUT THE
+# SECOND SENT AN OCR JOB AFTER A DOCUMENT THAT WAS NEVER AN IMAGE. TWDB lists
+# some districts' management plan as a FILE and others' as the district's own
+# landing PAGE. The fetcher saved the page under a .pdf name, the reader saw
+# zero pages, and the only explanation it had was "a scan; it needs OCR" — so
+# Santa Rita and Southwestern Travis each sat in that state with a rulebook one
+# link away. These fixtures pin the two functions that fix it, without a
+# request and without data/water/raw.
+_fp_spec = _ilu4.spec_from_file_location(
+    "_fetch_plans_mod", os.path.join(_REPO, "platform", "bulk",
+                                     "fetch_district_mgmt_plans.py"))
+_fpmod = _ilu4.module_from_spec(_fp_spec)
+_fp_spec.loader.exec_module(_fpmod)
+
+check(_fpmod.looks_like_pdf(b"%PDF-1.7\n1 0 obj"),
+      "a PDF is recognised by its own magic bytes")
+check(_fpmod.looks_like_pdf(b"   \n\r%PDF-1.4"),
+      "  including one that arrives with leading whitespace")
+check(not _fpmod.looks_like_pdf(b"<!DOCTYPE html>\n<html lang=\"en\">"),
+      "and an HTML page is NOT a PDF however it was named or what content-type came with it")
+check(not _fpmod.looks_like_pdf(b""),
+      "  an empty body is not a PDF either")
+
+_page = (b'<html><body>'
+         b'<a href="/files/abc/SRUWCD+Mangement+Plan+25-30.pdf">2025-2030 Plan</a>'
+         b'<a href="/files/def/District+Rules+2023.pdf">Rules</a>'
+         b'</body></html>')
+check(_fpmod.plan_pdf_on_page(_page, "https://example.org/mgmt-plan")
+      == "https://example.org/files/abc/SRUWCD+Mangement+Plan+25-30.pdf",
+      "the link whose filename names a PLAN is the one followed, not the rulebook beside it "
+      "— and it is found through the publisher's own typo, Mangement")
+check(_fpmod.plan_pdf_on_page(b'<a href="x.pdf">only one</a>', "https://example.org/p")
+      == "https://example.org/x.pdf",
+      "a page offering exactly one PDF has that one taken")
+check(_fpmod.plan_pdf_on_page(
+    b'<a href="fees.pdf">Fees</a><a href="bylaws.pdf">Bylaws</a>', "https://example.org/p") == "",
+      "a page offering several PDFs and naming no plan yields NOTHING — guessing between a "
+      "district's rules, its fee schedule and its plan would be worse than stopping")
+check(_fpmod.plan_pdf_on_page(b"<html><p>no links here</p></html>", "https://example.org/p") == "",
+      "and a page with no PDF at all yields nothing rather than raising")
+
+_mp_path = os.path.join(_REPO, "data", "water", "district_mgmt_plans.json")
+if os.path.exists(_mp_path):
+    _mpj = json.load(open(_mp_path, encoding="utf-8"))["districts"]
+    for _k, _v in _mpj.items():
+        if not _v.get("the_url_returned_html_not_a_pdf"):
+            continue
+        check(_v.get("followed_one_link_from_that_page_to")
+              or _v.get("that_page_links_no_plan_pdf_this_reader_could_identify")
+              or _v.get("following_that_link_did_not_yield_a_pdf")
+              or _v.get("following_that_link_failed"),
+              f"{_k} returned HTML where a plan was listed, and the row says what happened next "
+              "instead of leaving the address unexplained")
+    for _k, _v in _mpj.items():
+        if _v.get("fetched") and not _v.get("read"):
+            check("scan" in (_v.get("why") or "") or "not a PDF" in (_v.get("why") or ""),
+                  f"{_k} was fetched and not read, and its reason distinguishes a scan from a "
+                  "body that is not a PDF at all")
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

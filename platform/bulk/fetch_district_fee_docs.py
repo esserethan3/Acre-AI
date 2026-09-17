@@ -183,13 +183,16 @@ def targets() -> list[tuple[str, str | None, list]]:
         docs = json.load(fh)["districts"]
     out = []
     for n, r in sorted(fees.items()):
-        # FEE_ADDRESSED_AMOUNT_UNCLASSIFIED belongs here too: the rules show a
-        # charge by volume that the reading could not settle as an adopted rate
-        # or a ceiling, and a figure nobody has classified is not a rate anyone
-        # knows. Those districts are as worth searching as the ones that print
-        # no figure at all.
-        if r["finding"] not in ("CEILING_ONLY", "FEE_ADDRESSED_NO_AMOUNT",
-                                "FEE_ADDRESSED_AMOUNT_UNCLASSIFIED"):
+        # ASK THE QUESTION THE CRAWL IS FOR. This used to list the findings
+        # worth searching, and a list has to be revisited every time the
+        # vocabulary grows — it already missed one new finding once. The
+        # question is single: do this district's rules settle its PRODUCTION
+        # rate? One field answers it, and it is false for every case a list
+        # would have had to enumerate: a ceiling, no figure at all, a figure
+        # nobody classified, a figure the district merely MAY assess, a rate
+        # that turns out to be charged on exported water, and a rate that
+        # covers only one use class.
+        if r.get("settles_a_production_rate"):
             continue
         out.append((n, (docs.get(n) or {}).get("website"), r.get("counties") or []))
     return out
@@ -238,6 +241,16 @@ def build(limit: int | None = None, pause: float = PAUSE_S, out_path: str = OUT,
             prior = json.load(fh).get("districts") or {}
     held = {} if refresh else dict(prior)
     todo = targets()
+    # A DISTRICT THAT NO LONGER NEEDS SEARCHING LEAVES. Guadalupe was crawled
+    # while its rate was unclassified; the rate has since been read out of its
+    # own rules, so the question this store answers no longer arises for it.
+    # Keeping the record would leave the store describing a search it would not
+    # now perform, and the count of districts searched would drift from the
+    # rule that produces them.
+    wanted = {n for n, _, _ in todo}
+    dropped = sorted(n for n in held if n not in wanted)
+    for n in dropped:
+        del held[n]
     done = 0
     for name, site, counties in todo:
         if name in held and held[name].get("finding") not in (None, "SITE_REFUSED", "SITE_UNREACHABLE"):
@@ -285,6 +298,7 @@ def build(limit: int | None = None, pause: float = PAUSE_S, out_path: str = OUT,
         "why": ("asked before any records request is drafted: a district that publishes its fee schedule should not be "
                 "asked for it. Only what is genuinely not published becomes a request"),
         "districts_targeted": len(todo), "districts_looked_at": len(held),
+        "dropped_because_their_rules_now_settle_the_rate": dropped,
         "unreachable_retried_once": retried,
         "by_finding": dict(sorted(by.items(), key=lambda kv: -kv[1])),
         "finding_meanings": {

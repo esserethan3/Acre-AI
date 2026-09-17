@@ -57,6 +57,44 @@ ASK = [
     "The date that instrument was adopted, and the date the rate took or takes effect, where these differ.",
     "Whether any rate is scheduled to change, and on what date.",
 ]
+
+
+def _ask_for(finding: str, f: dict) -> list[str]:
+    """The questions for one district, led by what its rules already settle.
+
+    Every one of these leads is a thing the rules THEMSELVES say, so the office
+    is asked to confirm or complete rather than to repeat. Where the rules
+    settle nothing, the standard questions stand on their own.
+    """
+    basis = f.get("charged_on")
+    partial = f.get("rate_covers_only_some_use_classes")
+    if partial:
+        return [("The rules state a rate for one class of user only — " + str(partial) + ". Please give the rate "
+                 "currently in force for every OTHER class, on the terms below.")] + list(ASK)
+    if finding == "ADOPTED_IN_RULES" and basis == "EXPORT_OR_TRANSPORT":
+        return [("The rules state a rate charged on water transported out of the district. That is an export fee, "
+                 "and it is not the production fee. Please confirm the export rate is still in force, and give the "
+                 "PRODUCTION fee separately — or confirm the district assesses none.")] + list(ASK)
+    if finding == "DISCRETIONARY_RATE_IN_RULES":
+        return [("The rules print a figure the district MAY assess rather than one it states it assesses. Please "
+                 "say whether that figure is in force today, at what rate, and from what date.")] + list(ASK)
+    if finding == "NOT_ADDRESSED":
+        # NEVER PRESUPPOSE THE FEE. These rules say nothing about a production
+        # fee, which is not evidence that the district assesses none — the rate
+        # may sit in a board order the rules never mention. But asking "what is
+        # your rate" of a district that may have none puts words in its mouth,
+        # so the question is whether it assesses one, and "we do not" is
+        # explicitly a complete answer.
+        return [("The district's rules, as held here, do not provide for a production or export fee at all. Please "
+                 "confirm whether the district assesses either. If it does not, saying so is a complete answer and "
+                 "the questions below do not arise.")] + list(ASK)
+    if finding == "FEE_ADDRESSED_AMOUNT_UNCLASSIFIED":
+        return [("The rules appear to state a charge by volume that this reading could not classify as an adopted "
+                 "rate or a ceiling. Please confirm whether it is the rate currently in force, and say which it "
+                 "is.")] + list(ASK)
+    return list(ASK)
+
+
 DO_NOT_ASK = ("the district's rules document — it is already held and read here, and asking for it again "
               "would waste the office's time")
 
@@ -100,6 +138,12 @@ def build(out_path: str = OUT) -> dict:
             "why_the_rate_is_not_already_known": {
                 "rules_finding": finding,
                 "figure_in_the_rules_unclassified": finding == "FEE_ADDRESSED_AMOUNT_UNCLASSIFIED",
+                # WHAT THE RULES DO SETTLE CHANGES WHAT IS WORTH ASKING. A
+                # district whose rules state an EXPORT rate has answered half
+                # the question already, and one whose rules state a rate for a
+                # single use class has answered it for that class only.
+                "rules_charge_figures_on": f.get("charged_on"),
+                "rate_covers_only_some_use_classes": f.get("rate_covers_only_some_use_classes"),
                 "rules_say": f.get("why"),
                 "rules_document": f.get("source_url"),
                 "site_finding": d["finding"],
@@ -110,11 +154,10 @@ def build(out_path: str = OUT) -> dict:
             # A district whose rules DO show a per-volume figure gets a different
             # first question. Asking "what is your rate" when the rulebook
             # already prints one wastes the office's time and invites a
-            # contradiction; asking it to confirm what is printed does not.
-            "ask": ([("The rules appear to state a charge by volume that this reading could not classify as an "
-                      "adopted rate or a ceiling. Please confirm whether it is the rate currently in force, and "
-                      "say which it is.")] + list(ASK)
-                    if finding == "FEE_ADDRESSED_AMOUNT_UNCLASSIFIED" else list(ASK)),
+            # contradiction; asking it to confirm what is printed does not. What
+            # it is asked to confirm depends on what its rules actually settled,
+            # so the four shapes are asked four different things.
+            "ask": _ask_for(finding, f),
             "do_not_ask_for": DO_NOT_ASK,
             "what_an_answer_would_settle": (
                 "it would move this district from 'the rules provide for a fee and the amount is set "

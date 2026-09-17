@@ -85,7 +85,9 @@ DATASETS = (   # key, label, store file, how the county is found
      "every county PUC records the utility serving"),
     ("district_fee_finding", "districts whose own rules were read for a production fee", "district_fees.json",
      "the counties the district directory records for the district"),
-    ("district_fee_rate_in_rules", "of those, whose rules state the rate themselves", "district_fees.json",
+    ("district_fee_rate_in_rules", "of those, whose rules settle a PRODUCTION rate", "district_fees.json",
+     "the counties the district directory records for the district"),
+    ("district_export_rate_in_rules", "of those, whose stated rate is on EXPORTED water instead", "district_fees.json",
      "the counties the district directory records for the district"),
     ("sso_reported", "counties with a sanitary sewer overflow reported to TCEQ", "sso.json",
      "the county TCEQ recorded on the incident"),
@@ -343,9 +345,13 @@ def count(cs: Counties) -> tuple[dict, dict]:
                 add("puc_rate_regulated_utilities", n)
     if not pu:
         notes["puc_rate_regulated_utilities"] = "store absent"
-    # District fee findings. Counted once per district per county; the second
-    # column counts ONLY the districts whose rules state the rate themselves,
-    # because a ceiling is not a fee and neither is a fee the rules do not name.
+    # District fee findings. Counted once per district per county. The second
+    # column counts ONLY the districts whose rules settle a PRODUCTION rate,
+    # because a ceiling is not a fee, a fee the rules do not name is not a fee,
+    # and — the distinction that split this column in two — a rate charged on
+    # water TRANSPORTED OUT of the district is a different fee entirely. Three
+    # districts state one of those, and a county whose only fee evidence is an
+    # export rate knows nothing about what producing water there costs.
     df = _load("district_fees.json")
     for r in ((df or {}).get("districts") or {}).values():
         for c in (r.get("counties") or []):
@@ -353,8 +359,11 @@ def count(cs: Counties) -> tuple[dict, dict]:
             if not n:
                 continue
             add("district_fee_finding", n)
-            if r.get("finding") == "ADOPTED_IN_RULES":
+            if r.get("settles_a_production_rate"):
                 add("district_fee_rate_in_rules", n)
+            elif (r.get("finding") in ("ADOPTED_IN_RULES", "DISCRETIONARY_RATE_IN_RULES")
+                  and r.get("charged_on") == "EXPORT_OR_TRANSPORT"):
+                add("district_export_rate_in_rules", n)
     if not df:
         notes["district_fee_finding"] = "store absent"
     # Sanitary sewer overflows. The second column counts only counties with a

@@ -15006,6 +15006,113 @@ if os.path.exists(_gcp_path):
           "putting a county name on a model parameter does not make it a measurement, and the "
           "store says so in its own metadata")
 
+# ============================================================================
+# READING A PUBLISHED ARCHIVE WHERE IT LIVES, AND THE GRID THAT PUTS THE LAYER
+# IN THE COLUMN NAME. Two GAM Properties archives had been written off as too
+# large for this machine's disk. They were not: a 7-zip archive can be opened
+# over HTTP range requests and only the members wanted have to be unpacked, so
+# the 1,498 MB northern Carrizo-Wilcox archive gave up its flow properties in
+# 17 requests and 117 MB. Reading the second one then exposed a worse bug —
+# the northern Trinity grid is WIDE, one row per vertical stack with k_1 ...
+# k_8 across the row, and reading it the long way reported ONE layer, NO
+# recognised columns, and 602,501 "cells" that are stacks. Both are pinned here
+# with fixtures, so CI exercises them without data/water/raw and without a
+# single request.
+_hf_spec = _ilu4.spec_from_file_location(
+    "_httpfile_mod", os.path.join(_REPO, "platform", "bulk", "httpfile.py"))
+_hfmod = _ilu4.module_from_spec(_hf_spec)
+_hf_spec.loader.exec_module(_hfmod)
+
+_reqs, _peak = _hfmod.plan(1497566169)
+check(_reqs == 179 and abs(_peak - 8.388608) < 1e-6,
+      "a sequential pass over the northern Carrizo-Wilcox archive is 179 block reads, and the "
+      "memory it needs is the window, not the archive")
+check(_hfmod.plan(0)[0] == 0 and _hfmod.plan(-5)[0] == 0,
+      "  an empty or nonsensical size costs no requests rather than raising")
+check(_hfmod.plan(1, block=8)[0] == 1 and _hfmod.plan(9, block=8)[0] == 2,
+      "  and a partial last block is still a block")
+check(issubclass(_hfmod.RangesNotSupported, Exception),
+      "a server that will not serve ranges is refused by name, not worked around")
+
+check(_gpmod.column_plan(["cellid", "lay", "row", "col", "hk", "vka"])[0] == "long",
+      "a file with a lay column is read the long way")
+check(_gpmod.column_plan(["vstack", "row", "col", "k_1", "k_2", "top1", "top2"])[0] == "wide",
+      "  and a file that puts the layer in the column name is read the wide way")
+check(_gpmod.column_plan(["cellid", "lay", "hy", "sf1", "sf2", "vcont"])[0] == "long",
+      "sf1 and sf2 are a PRIMARY and a SECONDARY storage coefficient, not layers 1 and 2")
+check(_gpmod.column_plan(["vstack", "k33", "k", "ss"])[0] == "long",
+      "  and k33 is a vertical conductivity, not layer 33")
+
+_gp_wide = os.path.join(_gp_dir, "wide.csv")
+with open(_gp_wide, "w", encoding="utf-8") as _fh:
+    _fh.write("vstack,row,col,idomain1,top1,bot1,k_1,k33_1,ss1,sy1,"
+              "idomain2,top2,bot2,k_2,k33_2,ss2,sy2,idomain3,top3,bot3,k_3,k33_3,ss3,sy3\n"
+              "1,1,1,1,500,400,10,1,1e-6,0.2,1,400,300,5,0.5,2e-6,0.1,1,300,100,2,0.2,3e-6,.05\n"
+              "2,1,2,1,520,420,12,1.2,1e-6,0.2,1,420,320,6,0.6,2e-6,0.1,0,0,0,,,,\n")
+_gw = _gpmod.reduce_props(_gp_wide)
+check(sorted(_gw["layers"]) == ["1", "2", "3"],
+      "the wide grid reports the layers its column names carry, not one")
+check(_gw["rows_are_vertical_stacks_not_cells"] == 2 and _gw["active_cells"] == 5,
+      "two stacks three layers deep, one of them only two deep, is FIVE cells — a stack is not "
+      "a cell and rows x layers is not the count")
+check(_gw["layers"]["3"]["active_cells"] == 1,
+      "  and the layer that is absent under the second stack has one cell, not two")
+check(_gw["layers"]["2"]["horizontal_conductivity_from_column"] == "k_2",
+      "each layer records the column its conductivity actually came from")
+check(_gw["package_family"].startswith("MODFLOW 6"),
+      "the package is recognised from the STEMS, so k_1 ... k_8 is still MODFLOW 6's k")
+check(_gw["layers"]["1"]["cell_thickness_ft"]["median"] == 100.0,
+      "  and thickness is that layer's own top - bot")
+for _lay, _one in _gw["layers"].items():
+    check(_one.get("horizontal_hydraulic_conductivity_ft_per_day"),
+          f"wide layer {_lay} carries a horizontal conductivity — the check the first read failed")
+
+_gcp_spec2 = _ilu4.spec_from_file_location(
+    "_gam_cprops_mod2", os.path.join(_REPO, "platform", "bulk",
+                                     "build_gam_county_properties.py"))
+_gcp2 = _ilu4.module_from_spec(_gcp_spec2)
+_gcp_spec2.loader.exec_module(_gcp2)
+check("column_" in _gcp2._COL_COLS,
+      "the northern Trinity grid spells its column field `column_`, and a grid whose column "
+      "field is not recognised joins nothing at all")
+_wide_counties, _wide_acc = _gcp2.join_props(_gp_wide, {1 * 1_000_000 + 1: "Bosque",
+                                                        1 * 1_000_000 + 2: "Bosque"})
+check(_wide_acc["layout"] == "wide" and _wide_acc["rows"] == 2,
+      "the county join reads the wide file the same way the properties store does")
+check(_wide_acc["cells_folded"] == 5 and _wide_counties["Bosque"]["active_cells"] == 5,
+      "  and folds five CELLS into the county, not two stacks")
+check(sorted(_wide_counties["Bosque"]["layers"]) == ["1", "2", "3"],
+      "  keeping the three layers apart under that county")
+
+if os.path.exists(_gp_path):
+    _gpj2 = json.load(open(_gp_path, encoding="utf-8"))
+    _read2 = [v for v in _gpj2["models"].values() if v.get("read")]
+    check(len(_read2) == _gpj2["meta"]["archives_read"],
+          "the properties store's own count of what it read matches its rows")
+    for _k, _v in _gpj2["models"].items():
+        if not _v.get("read_in_place"):
+            continue
+        check(_v.get("sha256") is None and _v.get("why_no_sha256"),
+              f"{_k} was read where it is published, so it carries no local checksum and says why "
+              "instead of leaving a field that looks verified")
+        check((_v.get("http_requests") or 0) > 0,
+              f"  and {_k} records how many ranged reads it took")
+
+if os.path.exists(_gcp_path):
+    _gcj = json.load(open(_gcp_path, encoding="utf-8"))
+    _gcm = _gcj["meta"]
+    _miss = _gcm.get("texas_counties_without_modelled_flow_properties")
+    check(isinstance(_miss, list),
+          "the county join names the Texas counties it has nothing for")
+    check(len(_miss) + _gcm["texas_counties_with_modelled_properties"]
+          == _gcm["texas_counties_total"],
+          "  and the named gaps plus the covered counties are the whole 254")
+    if _miss:
+        check(_gcm.get("why_those_counties_are_empty")
+              and _gcm.get("models_that_publish_a_grid_but_no_properties_archive"),
+              "  and an empty county is explained by what TWDB publishes, so an absence at the "
+              "source is not reported as a file this pass failed to read")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

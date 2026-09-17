@@ -32,12 +32,14 @@ import hashlib
 import io
 import json
 import os
+import re as _re
 import shutil as _shutil
 import sys
 
+import httpfile
 import storeio
 
-VERSION = "gam-properties-2"
+VERSION = "gam-properties-5"
 UA = "acre-ai water research (python-requests; TWDB groundwater availability model properties)"
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 MODELS = os.path.join(ROOT, "data", "water", "gam_models.json")
@@ -47,7 +49,22 @@ RAW_DIR = os.path.join(ROOT, "data", "water", "raw", "gam_properties")
 PROPS_HOST_PATH = "/GAM_Properties/"
 FREE_FLOOR_MB = 500.0    # below this much free disk the pass stops rather than fills it
 DEFAULT_MAX_MB = 400.0   # a single archive larger than this is left for a pass that says so
-EXTRACT_BUDGET_MB = 300.0  # the most one archive's extracted members may put on disk
+EXTRACT_BUDGET_MB = 600.0  # the most one archive's extracted members may put on disk
+# 300 MB while the whole archive had to be written here as well; 600 now that it
+# does not, which is what let the northern Trinity grid through at 418 MB. The
+# ceiling is a stated intention, not the safety: the free-disk floor below is
+# checked against the actual free space immediately before anything is unpacked.
+
+
+# THE ARCHIVE NEVER LANDS ON THIS DISK. Every archive in this family is read in
+# place over HTTP range requests (httpfile.HttpFile) and only the flow-properties
+# members are unpacked, so what the machine has to hold is the CSV, not the 7-zip
+# around it. That is what retired the two "too large" rows: the northern
+# Carrizo-Wilcox archive is 1,498 MB and reading its flow properties out of it
+# cost 17 requests and 117 MB, because the packed streams for one folder are the
+# only ones a reader has to pull. The size ceiling below now applies ONLY to
+# --download, the escape hatch that still writes the whole archive first.
+READ_IN_PLACE = True
 
 
 def _free_mb(path: str = ROOT) -> float:
@@ -166,9 +183,20 @@ def _first_present(cols: list[str], names: tuple[str, ...]) -> str:
     return ""
 
 
-def package_family(cols: list[str]) -> str:
-    """Which MODFLOW flow package these column names come from."""
-    low = {c.strip().lower() for c in cols}
+_ACTIVE = ("idomain", "ibound")
+_KNOWN_STEMS = set(_K_H) | set(_K_V) | set(_BOT) | set(_THICK) | set(_ACTIVE) | {"top"} | {
+    n for names in _SINGLE.values() for n in names}
+_LAYERED = _re.compile(r"^(.*?)_?(\d{1,2})$")
+
+
+def package_family(cols) -> str:
+    """Which MODFLOW flow package these column names come from.
+
+    Takes the file's columns, or — for a wide file — the STEMS its per-layer
+    columns were built from, because `k_1 ... k_8` is the same MODFLOW 6 `k`
+    that a long file writes once.
+    """
+    low = {str(c).strip().lower() for c in cols}
     if "hy" in low and "vcont" in low:
         return "MODFLOW-96 BCF (hy, sf1, sf2, vcont)"
     if "k33" in low or "idomain" in low:
@@ -176,6 +204,110 @@ def package_family(cols: list[str]) -> str:
     if "hk" in low:
         return "MODFLOW LPF/UPW (hk, vka, ss, sy)"
     return "unrecognised — the columns are recorded as found and nothing is assumed"
+
+
+def column_plan(cols: list[str]) -> tuple[str, dict, set]:
+    """How to read this file: ("long"|"wide", {layer key: roles}, stems seen).
+
+    MOST OF THESE GRIDS ARE LONG — one row per model cell, with a `lay` column
+    saying which layer the cell is in. THE NORTHERN TRINITY GRID IS WIDE: one
+    row per vertical STACK of cells, with every layer's values in their own
+    columns (k_1 ... k_8, top1 ... top8, idomain1 ... idomain8). Read as if it
+    were long, that file reported ONE layer, NO recognised columns and 602,501
+    "active cells" — and those 602,501 rows are stacks, not cells. The layout is
+    decided from the column names, and a file that says `lay` is always read the
+    long way.
+
+    A column whose whole name is already a known quantity (sf1, sf2, k33) is
+    never mistaken for a layered one; only the remainder is tested for a stem
+    plus a layer number.
+    """
+    clean = [str(c).strip() for c in cols]
+    low = {c.lower(): c for c in clean}
+    if "lay" in low or "layer" in low:
+        return ("long", {}, {c.lower() for c in clean})
+
+    per_layer: dict[int, dict[str, str]] = {}
+    stems: set = set()
+    for c in clean:
+        cl = c.lower()
+        if cl in _KNOWN_STEMS:
+            continue                      # a plain column, not `stem` + layer
+        m = _LAYERED.match(cl)
+        if not m:
+            continue
+        stem, num = m.group(1), int(m.group(2))
+        if stem not in _KNOWN_STEMS or num < 1:
+            continue
+        per_layer.setdefault(num, {})[stem] = c
+        stems.add(stem)
+
+    quantities = {s for s in stems if s not in _ACTIVE}
+    if len(per_layer) >= 2 and quantities:
+        return ("wide", per_layer, stems)
+    return ("long", {}, {c.lower() for c in clean})
+
+
+def _roles(pick) -> dict:
+    """The reading roles — which column is the conductivity, the top, and so on.
+
+    `pick` answers one question: given candidate names, which column carries it.
+    Long and wide files differ only in how that question is answered, so the
+    role map is built once and the row loop never learns which layout it is in.
+    """
+    r = {"kh": pick(_K_H), "kv": pick(_K_V), "bot": pick(_BOT),
+         "thick": pick(_THICK), "top": pick(("top",)), "active": pick(_ACTIVE)}
+    r["singles"] = {k: c for k, c in ((k, pick(n)) for k, n in _SINGLE.items()) if c}
+    return r
+
+
+def _blank_layer(roles: dict) -> dict:
+    return {"cells": 0, "kh": [], "kv": [], "thick": [], "missing": {},
+            "single": {k: [] for k in roles["singles"]}}
+
+
+def _take(row: dict, roles: dict, d: dict) -> None:
+    """Accumulate one cell's values into one layer's lists."""
+    d["cells"] += 1
+    for key, col in (("kh", roles["kh"]), ("kv", roles["kv"])):
+        if not col:
+            continue
+        v = _num(row.get(col))
+        if v is not None:
+            d[key].append(v)
+        else:
+            d["missing"][col] = d["missing"].get(col, 0) + 1
+    t = None
+    if roles["thick"]:
+        t = _num(row.get(roles["thick"]))
+    elif roles["top"] and roles["bot"]:
+        a, b = _num(row.get(roles["top"])), _num(row.get(roles["bot"]))
+        t = None if (a is None or b is None) else a - b
+    if t is not None:
+        d["thick"].append(t)
+    else:
+        d["missing"]["cell_thickness"] = d["missing"].get("cell_thickness", 0) + 1
+    for k, col in roles["singles"].items():
+        v = _num(row.get(col))
+        if v is not None:
+            d["single"][k].append(v)
+
+
+def _is_active(row: dict, roles: dict) -> bool:
+    """Whether this layer of this stack is a cell the model computes in.
+
+    Only in a WIDE file is this a question: a stack that is eight layers deep in
+    one place may be four deep in another, and the shallower stack still carries
+    eight sets of columns with the unused ones blank or zeroed. TWDB's own
+    readme says only active cells are published, so in a long file every row is
+    a cell and this is not asked.
+    """
+    col = roles["active"]
+    if col:
+        v = _num(row.get(col))
+        return v is not None and v > 0
+    return any(_num(row.get(c)) is not None
+               for c in (roles["kh"], roles["top"], roles["bot"]) if c)
 
 
 def reduce_props(path: str) -> dict:
@@ -188,83 +320,96 @@ def reduce_props(path: str) -> dict:
     does not use one, and writing 0.0 there would be a fabrication.
     """
     with open(path, encoding="utf-8", errors="replace", newline="") as fh:
-        head = _csv.DictReader(fh)
-        cols = [c.strip() for c in (head.fieldnames or [])]
+        cols = [c.strip() for c in (_csv.DictReader(fh).fieldnames or [])]
 
-    kh = _first_present(cols, _K_H)
-    kv = _first_present(cols, _K_V)
-    bot = _first_present(cols, _BOT)
-    thick = _first_present(cols, _THICK)
-    top = _first_present(cols, ("top",))
-    singles = {k: _first_present(cols, names) for k, names in _SINGLE.items()}
-    singles = {k: c for k, c in singles.items() if c}
+    layout, per_layer, stems = column_plan(cols)
+    if layout == "wide":
+        plans = {str(n): _roles(lambda names, m=per_layer[n]: next(
+            (m[x] for x in names if x in m), "")) for n in sorted(per_layer)}
+        family_from = sorted(stems)
+    else:
+        plans = {}
+        family_from = cols
 
+    def long_roles() -> dict:
+        low = {c.strip().lower(): c for c in cols}
+        return _roles(lambda names: next((low[n] for n in names if n in low), ""))
+
+    base = long_roles() if layout == "long" else None
     by_lay: dict[str, dict] = {}
+    rows = 0
     total = 0
     with open(path, encoding="utf-8", errors="replace", newline="") as fh:
         for row in _csv.DictReader(fh):
-            total += 1
-            lay = (row.get("lay") or "").strip() or "?"
-            d = by_lay.setdefault(lay, {"cells": 0, "kh": [], "kv": [], "thick": [],
-                                        "missing": {}, "single": {k: [] for k in singles}})
-            d["cells"] += 1
-            if kh:
-                v = _num(row.get(kh))
-                (d["kh"].append(v) if v is not None
-                 else d["missing"].__setitem__(kh, d["missing"].get(kh, 0) + 1))
-            if kv:
-                v = _num(row.get(kv))
-                (d["kv"].append(v) if v is not None
-                 else d["missing"].__setitem__(kv, d["missing"].get(kv, 0) + 1))
-            t = None
-            if thick:
-                t = _num(row.get(thick))
-            elif top and bot:
-                a, b = _num(row.get(top)), _num(row.get(bot))
-                t = None if (a is None or b is None) else a - b
-            (d["thick"].append(t) if t is not None
-             else d["missing"].__setitem__("cell_thickness", d["missing"].get("cell_thickness", 0) + 1))
-            for k, c in singles.items():
-                v = _num(row.get(c))
-                if v is not None:
-                    d["single"][k].append(v)
+            rows += 1
+            if layout == "long":
+                lay = (row.get("lay") or row.get("layer") or "").strip() or "?"
+                d = by_lay.get(lay) or by_lay.setdefault(lay, _blank_layer(base))
+                _take(row, base, d)
+                total += 1
+            else:
+                for lay, roles in plans.items():
+                    if not _is_active(row, roles):
+                        continue
+                    d = by_lay.get(lay) or by_lay.setdefault(lay, _blank_layer(roles))
+                    _take(row, roles, d)
+                    total += 1
 
     layers = {}
-    for lay, d in sorted(by_lay.items(), key=lambda kv2: kv2[0]):
+    for lay, d in sorted(by_lay.items(), key=lambda kv2: (len(kv2[0]), kv2[0])):
+        roles = plans[lay] if layout == "wide" else base
         one = {"active_cells": d["cells"]}
-        if kh:
+        if roles["kh"]:
             one["horizontal_hydraulic_conductivity_ft_per_day"] = _spread(d["kh"])
-            one["horizontal_conductivity_from_column"] = kh
-        if kv:
+            one["horizontal_conductivity_from_column"] = roles["kh"]
+        if roles["kv"]:
             one["vertical_hydraulic_conductivity_ft_per_day"] = _spread(d["kv"])
-            one["vertical_conductivity_from_column"] = kv
+            one["vertical_conductivity_from_column"] = roles["kv"]
         one["cell_thickness_ft"] = _spread(d["thick"])
-        one["cell_thickness_from"] = (thick if thick else
-                                      (f"{top} - {bot}" if top and bot else "not derivable"))
+        one["cell_thickness_from"] = (roles["thick"] if roles["thick"] else
+                                      (f"{roles['top']} - {roles['bot']}"
+                                       if roles["top"] and roles["bot"] else "not derivable"))
         for k, vals in d["single"].items():
             sp = _spread(vals)
             if sp:
                 one[k] = sp
-                one[k + "_from_column"] = singles[k]
+                one[k + "_from_column"] = roles["singles"][k]
         if d["missing"]:
             one["cells_with_no_value"] = dict(sorted(d["missing"].items()))
         layers[lay] = one
 
-    return {"active_cells": total, "layers": layers, "columns": cols,
-            "package_family": package_family(cols),
-            "columns_used": {"horizontal_conductivity": kh, "vertical_conductivity": kv,
-                             "top": top, "bottom": bot, "thickness": thick, **singles},
-            "cell_thickness_is_derived": "top - bot (or top - botm) in feet on the model's own "
-                                         "datum unless the file carries a thickness column. It is "
-                                         "the MODEL CELL's thickness, not a measured saturated "
-                                         "thickness and not a well's screened interval",
-            "these_are_not_all_the_same_quantity": "vertical LEAKANCE (vcont) is a conductivity "
-                                                   "divided by the distance to the layer below and "
-                                                   "is per day; a vertical CONDUCTIVITY (vka, vk, "
-                                                   "k33) is feet per day. A storage COEFFICIENT "
-                                                   "(sf1, sf2) is dimensionless; a SPECIFIC "
-                                                   "storage (ss) is per foot. They are kept in "
-                                                   "separate fields and never pooled"}
+    used = ({"layout": "wide, one row per vertical stack with the layer in the column name",
+             "per_layer_columns": {n: plans[n] and {k: v for k, v in plans[n].items()
+                                                    if k != "singles" and v}
+                                   for n in plans}}
+            if layout == "wide" else
+            {"layout": "long, one row per cell",
+             "horizontal_conductivity": base["kh"], "vertical_conductivity": base["kv"],
+             "top": base["top"], "bottom": base["bot"], "thickness": base["thick"],
+             **base["singles"]})
+
+    out = {"active_cells": total, "layers": layers, "columns": cols,
+           "package_family": package_family(family_from),
+           "columns_used": used,
+           "cell_thickness_is_derived": "top - bot (or top - botm) in feet on the model's own "
+                                        "datum unless the file carries a thickness column. It is "
+                                        "the MODEL CELL's thickness, not a measured saturated "
+                                        "thickness and not a well's screened interval",
+           "these_are_not_all_the_same_quantity": "vertical LEAKANCE (vcont) is a conductivity "
+                                                  "divided by the distance to the layer below and "
+                                                  "is per day; a vertical CONDUCTIVITY (vka, vk, "
+                                                  "k33) is feet per day. A storage COEFFICIENT "
+                                                  "(sf1, sf2) is dimensionless; a SPECIFIC "
+                                                  "storage (ss) is per foot. They are kept in "
+                                                  "separate fields and never pooled"}
+    if layout == "wide":
+        out["rows_are_vertical_stacks_not_cells"] = rows
+        out["how_active_cells_were_counted"] = (
+            "a stack carries a full set of columns for every layer the model has, including the "
+            "layers that are not present under it. A layer of a stack counts as a cell only where "
+            "its own idomain says the model computes there, so the cell total is not "
+            "rows x layers")
+    return out
 
 
 def read_text(path: str, limit: int = 8000) -> str:
@@ -275,7 +420,9 @@ def read_text(path: str, limit: int = 8000) -> str:
         return ""
 
 
-def build(limit: int, only: str, refetch: bool, max_mb: float) -> dict:
+def build(limit: int, only: str, refetch: bool, max_mb: float,
+          in_place: bool = READ_IN_PLACE,
+          extract_mb: float = EXTRACT_BUDGET_MB) -> dict:
     import py7zr
     import requests
 
@@ -299,19 +446,21 @@ def build(limit: int, only: str, refetch: bool, max_mb: float) -> dict:
             break
         mb = (a["zipped_bytes"] or 0) / 1e6
         today = _dt.date.today().isoformat()
-        if mb > max_mb:
+        if in_place:
+            pass  # no ceiling: the archive is never written here
+        elif mb > max_mb:
             out[key] = dict(a, read=False, checked_on=today,
                             why=f"the archive is {mb:.0f} MB compressed, above this pass's "
                                 f"{max_mb:.0f} MB ceiling — a 7-zip archive must be decompressed "
                                 "through to reach a member, so its size is a time and memory cost "
                                 "and not only a disk one; raise --max-mb to take it")
             continue
-        if _free_mb() - mb < FREE_FLOOR_MB:
+        if not in_place and _free_mb() - mb < FREE_FLOOR_MB:
             out[key] = dict(a, read=False, checked_on=today,
                             why=f"stopped with {_free_mb():.0f} MB free; taking this {mb:.0f} MB "
                                 f"archive would cross the {FREE_FLOOR_MB:.0f} MB floor")
             break
-        if not a["zipped_bytes"]:
+        if not in_place and not a["zipped_bytes"]:
             # THE REGISTRY DOES NOT ALWAYS KNOW THE SIZE. Two of these archives
             # are registered at zero bytes, and a zero would sail past the
             # ceiling above; the server is asked before anything is streamed.
@@ -339,62 +488,81 @@ def build(limit: int, only: str, refetch: bool, max_mb: float) -> dict:
         zp = os.path.join(RAW_DIR, key)
         work = zp + ".d"
         row = dict(a, checked_on=today)
+        remote = None
         try:
-            h = hashlib.sha256()
-            got = 0
-            with requests.get(a["url"], headers={"User-Agent": UA}, timeout=900, stream=True) as r:
-                if r.status_code != 200:
-                    raise RuntimeError(f"the server answered HTTP {r.status_code}")
-                with open(zp, "wb") as fh:
-                    for buf in r.iter_content(1 << 20):
-                        fh.write(buf); h.update(buf); got += len(buf)
-            row.update({"fetched": True, "bytes": got, "sha256": h.hexdigest()})
-
-            with py7zr.SevenZipFile(zp, "r") as z:
-                infos = z.list()
-            names = [i.filename.replace("\\", "/") for i in infos]
-            sizes = {i.filename.replace("\\", "/"): int(i.uncompressed or 0) for i in infos}
-            row["members"] = len(names)
-            row["unpacked_mb_whole_archive"] = round(sum(sizes.values()) / 1e6, 1)
-            rel, targets, folder = pick_members(names)
-            if not rel:
-                row.update({"read": False,
-                            "why": "no *_flow_props.csv inside — this archive does not carry a "
-                                   "flow properties grid"})
+            if in_place:
+                remote = httpfile.HttpFile(a["url"], user_agent=UA)
+                row.update({"fetched": True, "read_in_place": True,
+                            "bytes": remote.size, "sha256": None,
+                            "why_no_sha256": "the archive is read where it is published and never "
+                                             "written here in full, so there is no local copy to "
+                                             "checksum; the url and the byte count the server "
+                                             "reports are what identify it"})
+                if a.get("zipped_bytes") and int(a["zipped_bytes"]) != remote.size:
+                    row["registry_byte_count_disagrees_with_the_server"] = {
+                        "registry": int(a["zipped_bytes"]), "server": remote.size}
+                opened = py7zr.SevenZipFile(remote)
             else:
-                take_mb = sum(sizes.get(t, 0) for t in targets) / 1e6
-                if take_mb > EXTRACT_BUDGET_MB:
+                h = hashlib.sha256()
+                got = 0
+                with requests.get(a["url"], headers={"User-Agent": UA}, timeout=900,
+                                  stream=True) as r:
+                    if r.status_code != 200:
+                        raise RuntimeError(f"the server answered HTTP {r.status_code}")
+                    with open(zp, "wb") as fh:
+                        for buf in r.iter_content(1 << 20):
+                            fh.write(buf); h.update(buf); got += len(buf)
+                row.update({"fetched": True, "read_in_place": False,
+                            "bytes": got, "sha256": h.hexdigest()})
+                opened = py7zr.SevenZipFile(zp, "r")
+
+            with opened as z:
+                infos = z.list()
+                names = [i.filename.replace("\\", "/") for i in infos]
+                sizes = {i.filename.replace("\\", "/"): int(i.uncompressed or 0) for i in infos}
+                row["members"] = len(names)
+                row["unpacked_mb_whole_archive"] = round(sum(sizes.values()) / 1e6, 1)
+                rel, targets, folder = pick_members(names)
+                if not rel:
                     row.update({"read": False,
-                                "why": f"the flow properties members are {take_mb:.0f} MB unpacked, "
-                                       f"above this pass's {EXTRACT_BUDGET_MB:.0f} MB extraction "
-                                       "budget"})
-                elif _free_mb() - take_mb < FREE_FLOOR_MB:
-                    row.update({"read": False,
-                                "why": f"{_free_mb():.0f} MB free; unpacking the {take_mb:.0f} MB "
-                                       f"flow properties members would cross the "
-                                       f"{FREE_FLOOR_MB:.0f} MB floor"})
+                                "why": "no *_flow_props.csv inside — this archive does not carry "
+                                       "a flow properties grid"})
                 else:
-                    os.makedirs(work, exist_ok=True)
-                    with py7zr.SevenZipFile(zp, "r") as z:
+                    take_mb = sum(sizes.get(t, 0) for t in targets) / 1e6
+                    if take_mb > extract_mb:
+                        row.update({"read": False,
+                                    "why": f"the flow properties members are {take_mb:.0f} MB "
+                                           f"unpacked, above this pass's "
+                                           f"{extract_mb:.0f} MB extraction budget"})
+                    elif _free_mb() - take_mb < FREE_FLOOR_MB:
+                        row.update({"read": False,
+                                    "why": f"{_free_mb():.0f} MB free; unpacking the "
+                                           f"{take_mb:.0f} MB flow properties members would cross "
+                                           f"the {FREE_FLOOR_MB:.0f} MB floor"})
+                    else:
+                        os.makedirs(work, exist_ok=True)
                         z.extract(path=work, targets=targets)
-                    csv_path = os.path.join(work, rel)
-                    if not os.path.exists(csv_path):
-                        raise RuntimeError(f"extracted {rel} but it is not on disk")
-                    row["source_in_archive"] = rel
-                    row["unpacked_mb_taken"] = round(take_mb, 2)
-                    row["members_taken"] = len(targets)
-                    row.update(reduce_props(csv_path))
-                    d = os.path.join(work, folder) if folder else work
-                    for t in sorted(targets):
-                        base = t.rsplit("/", 1)[-1]
-                        if base.lower() == "readme.txt":
-                            row["readme"] = read_text(os.path.join(work, t))
-                        elif base.lower().endswith("_fp_flags.txt"):
-                            row["layer_type_flags"] = read_text(os.path.join(work, t))
-                    row["read"] = True
+                        csv_path = os.path.join(work, rel)
+                        if not os.path.exists(csv_path):
+                            raise RuntimeError(f"extracted {rel} but it is not on disk")
+                        row["source_in_archive"] = rel
+                        row["unpacked_mb_taken"] = round(take_mb, 2)
+                        row["members_taken"] = len(targets)
+                        row.update(reduce_props(csv_path))
+                        for t in sorted(targets):
+                            base = t.rsplit("/", 1)[-1]
+                            if base.lower() == "readme.txt":
+                                row["readme"] = read_text(os.path.join(work, t))
+                            elif base.lower().endswith("_fp_flags.txt"):
+                                row["layer_type_flags"] = read_text(os.path.join(work, t))
+                        row["read"] = True
         except Exception as e:                                   # noqa: BLE001 - recorded, not swallowed
             row.update({"read": False, "why": f"{type(e).__name__}: {e}"[:300]})
         finally:
+            if remote is not None:
+                row["http_requests"] = remote.requests_made
+                row["http_mb_fetched"] = round(remote.bytes_fetched / 1e6, 1)
+                remote.close()
             if os.path.exists(zp):
                 os.remove(zp)
             _shutil.rmtree(work, ignore_errors=True)
@@ -440,12 +608,19 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--only", default="")
     ap.add_argument("--refetch", action="store_true")
-    ap.add_argument("--max-mb", type=float, default=DEFAULT_MAX_MB)
+    ap.add_argument("--max-mb", type=float, default=DEFAULT_MAX_MB,
+                    help="ceiling for --download only; reading in place has none")
+    ap.add_argument("--extract-mb", type=float, default=EXTRACT_BUDGET_MB,
+                    help="ceiling on what one archive's members may unpack to")
+    ap.add_argument("--download", action="store_true",
+                    help="write the whole archive to disk first instead of reading it "
+                         "where it is published")
     a = ap.parse_args(argv)
     if not a.build:
         ap.print_help()
         return 2
-    build(a.limit, a.only, a.refetch, a.max_mb)
+    build(a.limit, a.only, a.refetch, a.max_mb, in_place=not a.download,
+          extract_mb=a.extract_mb)
     return 0
 
 

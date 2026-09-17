@@ -183,8 +183,31 @@ def discover(site: str, pause: float = PAUSE_S, max_pages: int = 6) -> dict:
     return {"reachable": True, "status": status, "pages": pages, "documents": docs}
 
 
+def recrawl_needed(rec: dict | None) -> bool:
+    """True when a held record is worth crawling again.
+
+    A ranking or filtering fix in this module is INERT without this, because
+    build() skips any district already in the store — the same trap the
+    doc_rank correction hit in fetch_district_rules.py, which needed --repick
+    for the same reason. The test is per-district and needs no version
+    bookkeeping: re-crawl only where the last crawl produced no document that
+    names itself rules, which is exactly the population a page-filter fix can
+    help. A district whose crawl already found a rules-named document is left
+    alone, so a good record is never traded for a fresh one.
+
+    A site that was unreachable stays in scope: a 503 may have been transient.
+    An unreachable site with no website listed is not — there is nothing to
+    crawl and re-asking changes nothing.
+    """
+    if rec is None:
+        return True
+    if not rec.get("website"):
+        return False
+    return not any(d.get("names_itself_rules") for d in (rec.get("documents") or []))
+
+
 def build(limit: int | None = None, pause: float = PAUSE_S, out_path: str = OUT,
-          only_unresearched: bool = True) -> dict:
+          only_unresearched: bool = True, recrawl: bool = False) -> dict:
     with open(DIRECTORY, encoding="utf-8") as fh:
         directory = json.load(fh)["districts"]
     held = {}
@@ -195,7 +218,13 @@ def build(limit: int | None = None, pause: float = PAUSE_S, out_path: str = OUT,
     want = [d for d in directory
             if (not only_unresearched or d["rules_status"] == "NOT_RESEARCHED")]
     todo = [d for d in want if d["name"] not in held]
-    print(f"{len(want)} authorities in scope, {len(held)} already looked at, {len(todo)} to go", flush=True)
+    again = []
+    if recrawl:
+        again = [d for d in want if d["name"] in held and recrawl_needed(held[d["name"]])]
+        todo = todo + again
+    print(f"{len(want)} authorities in scope, {len(held)} already looked at, {len(todo)} to go"
+          + (f" ({len(again)} of them a re-crawl of a record that found no rules-named document)"
+             if again else ""), flush=True)
     n = 0
     for d in todo:
         if limit is not None and n >= limit:
@@ -265,9 +294,12 @@ def main(argv=None) -> int:
     ap.add_argument("--limit", type=int, help="stop after N authorities this run")
     ap.add_argument("--pause", type=float, default=PAUSE_S)
     ap.add_argument("--all", action="store_true", help="include authorities whose rules are already read")
+    ap.add_argument("--recrawl", action="store_true",
+                    help="also crawl again any authority already in the store whose last crawl found "
+                         "no document naming itself rules — what makes a page-filter fix reach the store")
     a = ap.parse_args(argv)
     if a.build:
-        build(a.limit, a.pause, only_unresearched=not a.all)
+        build(a.limit, a.pause, only_unresearched=not a.all, recrawl=a.recrawl)
     else:
         ap.print_help()
     return 0

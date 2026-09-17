@@ -12157,6 +12157,35 @@ check(bool(_brd.RULES_PAGE.search("https://example.org/about/policies"))
 check(bool(_brd.SKIP_PAGE.search("Sign Up for our Newsletter"))
       and not _brd.SKIP_PAGE.search("District Rules and Regulations"),
       "the veto reads link text too, and leaves a rules link alone")
+# A filter fix in the crawler is inert without a way to re-crawl, because
+# build() skips any district already in the store — the same trap the doc_rank
+# correction hit in fetch_district_rules.py. recrawl_needed decides who goes
+# round again, and it must not trade a good record for a fresh one.
+check(_brd.recrawl_needed(None) is True, "a district never crawled is always in scope")
+check(_brd.recrawl_needed({"website": "", "documents": []}) is False,
+      "a district TWDB lists no website for is not re-crawled — there is nothing to ask")
+check(_brd.recrawl_needed({"website": "https://x.example", "documents": []}) is True,
+      "a reachable district whose crawl found nothing is re-crawled")
+check(_brd.recrawl_needed({"website": "https://x.example",
+                           "documents": [{"names_itself_rules": False}]}) is True,
+      "and so is one that found only documents that do not name themselves rules")
+check(_brd.recrawl_needed({"website": "https://x.example",
+                           "documents": [{"names_itself_rules": True}]}) is False,
+      "but a district that already found a rules-named document is left alone")
+# Against the real store: the districts left alone must be the ones with a
+# document in hand or no site at all, never a district still waiting on one.
+_brd_docs = json.load(open(os.path.join(_REPO, "data", "water", "district_rule_docs.json"), encoding="utf-8"))["districts"]
+_brd_dir = json.load(open(os.path.join(_REPO, "data", "water", "gcd_directory.json"), encoding="utf-8"))["districts"]
+_unread = [x["name"] for x in _brd_dir if x["rules_status"] == "NOT_RESEARCHED"]
+_left = [n for n in _unread if n in _brd_docs and not _brd.recrawl_needed(_brd_docs[n])]
+check(all((not _brd_docs[n].get("website"))
+          or any(d.get("names_itself_rules") for d in (_brd_docs[n].get("documents") or []))
+          for n in _left),
+      f"every one of the {len(_left)} unread districts a re-crawl skips either has no website or already "
+      "holds a rules-named document")
+check(len([n for n in _unread if n not in _brd_docs or _brd.recrawl_needed(_brd_docs[n])]) > 0,
+      f"{len([n for n in _unread if n not in _brd_docs or _brd.recrawl_needed(_brd_docs[n])])} of "
+      f"{len(_unread)} unread districts are in scope for a re-crawl")
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

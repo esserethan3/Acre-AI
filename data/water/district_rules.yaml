@@ -175,6 +175,8 @@ districts:
     exempt_gpm: 17.36
     the_districts_own_conversion: "Rule 3(a) and Rule 6(d) both write the threshold as '25,000 gallons of water per day (17.36 GPM)'. Garza writes 17.36 where Guadalupe and Sandy Land write 17.5 for the same statutory threshold; each district's own figure is kept"
     export: "not read in this pass"
+    the_plan_carries_an_OLDER_copy_of_these_rules: "TWDB's copy of this district's management plan carries the rulebook as Appendix B, and OCR of that scan confirms it is the rules adopted 13 April 2004, effective 15 May 2004, amended through 10 SEPTEMBER 2019. The entry above is read from the district's own site at the 14 November 2023 amendment, which is newer, so the appendix is a superseded copy of a document already held and nothing is re-encoded from it. It is recorded because an unread attachment and a superseded one are different findings"
+    subchapter_B_is_named_PRODUCTION_LIMITS_and_that_is_where_a_future_figure_would_appear: "the 2019 appendix's own contents list Chapter 6 Subchapter B as 'PRODUCTION LIMITS' with Section 6.11 'MODELED AVAILABLE GROUNDWATER PRODUCTION LIMITS'. That is the same machinery the entry's not_unlimited field already quotes from the 2023 rulebook — a reserved power keyed to the MAG, not an adopted per-acre figure — so the older copy corroborates the reading rather than changing it"
     counties: "Garza, per the district's TWDB boundary"
     source_title: "Rules of the Garza County Underground Water Conservation District (Rule 6 amended January 25, 2001)"
     source_url: "https://www.garzacounty.gov/page/open/1500/0/Garza%20County%20UWCD%20Rules.pdf"
@@ -195,6 +197,8 @@ districts:
     exempt_requires_both: "Rule 8.1(1)(A): a domestic or livestock/poultry well is exempt from permitting only if it is BOTH on a tract larger than 10 acres AND drilled, completed or equipped so as to be incapable of producing more than 25,000 gallons a day. Either limb alone does not exempt"
     min_tract_acres: 10
     export: "not read in this pass"
+    the_plan_carries_an_OLDER_copy_of_these_rules: "TWDB's copy of this district's management plan carries the rulebook as Appendix B, and OCR of that scan confirms it is the rules adopted 13 April 2004, effective 15 May 2004, amended through 10 SEPTEMBER 2019. The entry above is read from the district's own site at the 14 November 2023 amendment, which is newer, so the appendix is a superseded copy of a document already held and nothing is re-encoded from it. It is recorded because an unread attachment and a superseded one are different findings"
+    subchapter_B_is_named_PRODUCTION_LIMITS_and_that_is_where_a_future_figure_would_appear: "the 2019 appendix's own contents list Chapter 6 Subchapter B as 'PRODUCTION LIMITS' with Section 6.11 'MODELED AVAILABLE GROUNDWATER PRODUCTION LIMITS'. That is the same machinery the entry's not_unlimited field already quotes from the 2023 rulebook — a reserved power keyed to the MAG, not an adopted per-acre figure — so the older copy corroborates the reading rather than changing it"
     counties_the_rules_name: "Childress, Cottle, Foard, Hardeman, King and Motley — the six on the rulebook's own cover page. The TWDB directory records thirteen counties for this district; the two lists are not reconciled here and the cover page is what the rules themselves say"
     source_title: "Gateway Groundwater Conservation District, District Rules, adopted July 1, 2003, amended September 4, 2025"
     source_url: "http://gatewaygroundwater.com/rules.html"
@@ -212,6 +216,8 @@ districts:
     permits_are_subject_to_the_dfc: "Rule 11(c)-(e): all production permits are issued subject to future changes in the GMA 16 desired future conditions and the modeled available groundwater. The cap is what the rules state today, not a guarantee for the life of a project"
     exempt_gpd: "not read in this pass"
     export: "not read in this pass"
+    the_plan_carries_an_OLDER_copy_of_these_rules: "TWDB's copy of this district's management plan carries the rulebook as Appendix B, and OCR of that scan confirms it is the rules adopted 13 April 2004, effective 15 May 2004, amended through 10 SEPTEMBER 2019. The entry above is read from the district's own site at the 14 November 2023 amendment, which is newer, so the appendix is a superseded copy of a document already held and nothing is re-encoded from it. It is recorded because an unread attachment and a superseded one are different findings"
+    subchapter_B_is_named_PRODUCTION_LIMITS_and_that_is_where_a_future_figure_would_appear: "the 2019 appendix's own contents list Chapter 6 Subchapter B as 'PRODUCTION LIMITS' with Section 6.11 'MODELED AVAILABLE GROUNDWATER PRODUCTION LIMITS'. That is the same machinery the entry's not_unlimited field already quotes from the 2023 rulebook — a reserved power keyed to the MAG, not an adopted per-acre figure — so the older copy corroborates the reading rather than changing it"
     source_title: "Rules of the Live Oak Underground Water Conservation District (notice published November 16 and 30, 2011)"
     source_url: "http://louwcd.org/approved-rules.html"
     as_of: "2011-11-30"
@@ -231,6 +237,8 @@ districts:
     spacing: "Rule 12 governs spacing and production together; the spacing distances were not extracted in this pass"
     exempt_gpd: "not read in this pass"
     export: "not read in this pass"
+    the_plan_carries_an_OLDER_copy_of_these_rules: "TWDB's copy of this district's management plan carries the rulebook as Appendix B, and OCR of that scan confirms it is the rules adopted 13 April 2004, effective 15 May 2004, amended through 10 SEPTEMBER 2019. The entry above is read from the district's own site at the 14 November 2023 amendment, which is newer, so the appendix is a superseded copy of a document already held and nothing is re-encoded from it. It is recorded because an unread attachment and a superseded one are different findings"
+    subchapter_B_is_named_PRODUCTION_LIMITS_and_that_is_where_a_future_figure_would_appear: "the 2019 appendix's own contents list Chapter 6 Subchapter B as 'PRODUCTION LIMITS' with Section 6.11 'MODELED AVAILABLE GROUNDWATER PRODUCTION LIMITS'. That is the same machinery the entry's not_unlimited field already quotes from the 2023 rulebook — a reserved power keyed to the MAG, not an adopted per-acre figure — so the older copy corroborates the reading rather than changing it"
     the_file_name_is_not_the_document: "the district links this rulebook as 'District Rules revised 11282023', but the document's own adoption history ends at September 13, 2016 (originally adopted November 28, 1994; amended 1998, 2000, 2002, 2009, 2010 and 2016). The as_of below is the document's own latest amendment, not the file name's date"
     source_title: "Rules of the Uvalde County Underground Water Conservation District, adopted November 28, 1994, amended through September 13, 2016"
     source_url: "https://www.uvaldecountyuwcd.org/downloads"
@@ -263,6 +271,8 @@ districts:
     exempt_gpd: 25000
     the_districts_own_conversion: "Rule 3.1 writes the domestic and livestock threshold as 'incapable of producing more than 17.5 gallons per minute or 25,000 gallons of groundwater a day'. Sandy Land writes 17.5 gpm where North Texas writes 17.36 for the same statutory threshold; each district's own figure is kept rather than one recomputed for both"
     export: "not read in this pass"
+    the_plan_carries_an_OLDER_copy_of_these_rules: "TWDB's copy of this district's management plan carries the rulebook as Appendix B, and OCR of that scan confirms it is the rules adopted 13 April 2004, effective 15 May 2004, amended through 10 SEPTEMBER 2019. The entry above is read from the district's own site at the 14 November 2023 amendment, which is newer, so the appendix is a superseded copy of a document already held and nothing is re-encoded from it. It is recorded because an unread attachment and a superseded one are different findings"
+    subchapter_B_is_named_PRODUCTION_LIMITS_and_that_is_where_a_future_figure_would_appear: "the 2019 appendix's own contents list Chapter 6 Subchapter B as 'PRODUCTION LIMITS' with Section 6.11 'MODELED AVAILABLE GROUNDWATER PRODUCTION LIMITS'. That is the same machinery the entry's not_unlimited field already quotes from the 2023 rulebook — a reserved power keyed to the MAG, not an adopted per-acre figure — so the older copy corroborates the reading rather than changing it"
     counties: "Yoakum, per the district's TWDB boundary"
     source_title: "Rules of the Sandy Land Underground Water Conservation District, January 1991, amended August 29 2003; December 13 2006; February 8 2007; and December 14 2022"
     source_url: "http://www.sandylandwater.com/wp-content/uploads/2022/12/ADOPTED-AMENDMENTS-TO-DISTRICT-RULES-_FINAL-12-14-22.pdf"
@@ -281,6 +291,8 @@ districts:
     permits_are_subject_to_the_mag: "Rule 12(c): all production permits are issued subject to future changes mandated by a TWDB determination of the modeled available groundwater in the District"
     exempt_gpd: "not read in this pass"
     export: "not read in this pass"
+    the_plan_carries_an_OLDER_copy_of_these_rules: "TWDB's copy of this district's management plan carries the rulebook as Appendix B, and OCR of that scan confirms it is the rules adopted 13 April 2004, effective 15 May 2004, amended through 10 SEPTEMBER 2019. The entry above is read from the district's own site at the 14 November 2023 amendment, which is newer, so the appendix is a superseded copy of a document already held and nothing is re-encoded from it. It is recorded because an unread attachment and a superseded one are different findings"
+    subchapter_B_is_named_PRODUCTION_LIMITS_and_that_is_where_a_future_figure_would_appear: "the 2019 appendix's own contents list Chapter 6 Subchapter B as 'PRODUCTION LIMITS' with Section 6.11 'MODELED AVAILABLE GROUNDWATER PRODUCTION LIMITS'. That is the same machinery the entry's not_unlimited field already quotes from the 2023 rulebook — a reserved power keyed to the MAG, not an adopted per-acre figure — so the older copy corroborates the reading rather than changing it"
     source_title: "San Patricio County Groundwater Conservation District Rules, December 2016, amended 2026"
     source_url: "http://www.spcgcd.org/rules.html"
     as_of: "2026-01-01"
@@ -369,6 +381,8 @@ districts:
     min_tract_acres: 2
     spacing: "50 ft from the property line, 100 ft from the nearest well in the same aquifer"
     export: "not read in this pass"
+    the_plan_carries_an_OLDER_copy_of_these_rules: "TWDB's copy of this district's management plan carries the rulebook as Appendix B, and OCR of that scan confirms it is the rules adopted 13 April 2004, effective 15 May 2004, amended through 10 SEPTEMBER 2019. The entry above is read from the district's own site at the 14 November 2023 amendment, which is newer, so the appendix is a superseded copy of a document already held and nothing is re-encoded from it. It is recorded because an unread attachment and a superseded one are different findings"
+    subchapter_B_is_named_PRODUCTION_LIMITS_and_that_is_where_a_future_figure_would_appear: "the 2019 appendix's own contents list Chapter 6 Subchapter B as 'PRODUCTION LIMITS' with Section 6.11 'MODELED AVAILABLE GROUNDWATER PRODUCTION LIMITS'. That is the same machinery the entry's not_unlimited field already quotes from the 2023 rulebook — a reserved power keyed to the MAG, not an adopted per-acre figure — so the older copy corroborates the reading rather than changing it"
     source_title: "Prairielands GCD Rules as amended and effective 1 January 2023"
     source_url: "https://www.prairielandsgcd.org/wp-content/uploads/2023/01/Prairielands-GCD-Rules-as-Amended-and-Effective-January-1-2023.pdf"
     as_of: "2023-01-01"
@@ -506,6 +520,8 @@ districts:
     applies_to: "non-exempt wells (over 25,000 gpd)"
     exempt_gpd: 25000
     export: "not read in this pass"
+    the_plan_carries_an_OLDER_copy_of_these_rules: "TWDB's copy of this district's management plan carries the rulebook as Appendix B, and OCR of that scan confirms it is the rules adopted 13 April 2004, effective 15 May 2004, amended through 10 SEPTEMBER 2019. The entry above is read from the district's own site at the 14 November 2023 amendment, which is newer, so the appendix is a superseded copy of a document already held and nothing is re-encoded from it. It is recorded because an unread attachment and a superseded one are different findings"
+    subchapter_B_is_named_PRODUCTION_LIMITS_and_that_is_where_a_future_figure_would_appear: "the 2019 appendix's own contents list Chapter 6 Subchapter B as 'PRODUCTION LIMITS' with Section 6.11 'MODELED AVAILABLE GROUNDWATER PRODUCTION LIMITS'. That is the same machinery the entry's not_unlimited field already quotes from the 2023 rulebook — a reserved power keyed to the MAG, not an adopted per-acre figure — so the older copy corroborates the reading rather than changing it"
     source_title: "Rules of the Lone Star GCD, adopted 8 September 2020, amended through 2026"
     source_url: "https://lonestargcd.org/forms-documents/"
     as_of: "2020-09-08"
@@ -590,6 +606,8 @@ districts:
     not_an_entitlement: "Rule 5.02(c) makes the per-acre figure a ceiling on the lesser of two amounts, not the amount granted; Rule 5.02(a): the District 'shall establish production limitations for all permits and may amend such limitations'"
     exempt_gpd: 25000
     export: "not read in this pass"
+    the_plan_carries_an_OLDER_copy_of_these_rules: "TWDB's copy of this district's management plan carries the rulebook as Appendix B, and OCR of that scan confirms it is the rules adopted 13 April 2004, effective 15 May 2004, amended through 10 SEPTEMBER 2019. The entry above is read from the district's own site at the 14 November 2023 amendment, which is newer, so the appendix is a superseded copy of a document already held and nothing is re-encoded from it. It is recorded because an unread attachment and a superseded one are different findings"
+    subchapter_B_is_named_PRODUCTION_LIMITS_and_that_is_where_a_future_figure_would_appear: "the 2019 appendix's own contents list Chapter 6 Subchapter B as 'PRODUCTION LIMITS' with Section 6.11 'MODELED AVAILABLE GROUNDWATER PRODUCTION LIMITS'. That is the same machinery the entry's not_unlimited field already quotes from the 2023 rulebook — a reserved power keyed to the MAG, not an adopted per-acre figure — so the older copy corroborates the reading rather than changing it"
     source_title: "CTGCD Rules as Revised August 25, 2026"
     source_url: "https://centraltexasgcd.org/"
     as_of: "2026-08-25"
@@ -603,6 +621,8 @@ districts:
     not_an_entitlement: "Rule 3.5.7(c): in issuing permits the District manages total production on a long-term basis to achieve the applicable desired future condition, considering the modeled available groundwater and other factors"
     exempt_gpd: 25000
     export: "not read in this pass"
+    the_plan_carries_an_OLDER_copy_of_these_rules: "TWDB's copy of this district's management plan carries the rulebook as Appendix B, and OCR of that scan confirms it is the rules adopted 13 April 2004, effective 15 May 2004, amended through 10 SEPTEMBER 2019. The entry above is read from the district's own site at the 14 November 2023 amendment, which is newer, so the appendix is a superseded copy of a document already held and nothing is re-encoded from it. It is recorded because an unread attachment and a superseded one are different findings"
+    subchapter_B_is_named_PRODUCTION_LIMITS_and_that_is_where_a_future_figure_would_appear: "the 2019 appendix's own contents list Chapter 6 Subchapter B as 'PRODUCTION LIMITS' with Section 6.11 'MODELED AVAILABLE GROUNDWATER PRODUCTION LIMITS'. That is the same machinery the entry's not_unlimited field already quotes from the 2023 rulebook — a reserved power keyed to the MAG, not an adopted per-acre figure — so the older copy corroborates the reading rather than changing it"
     source_title: "Colorado County GCD Rules & Regulations, originally adopted 15 September 2010, amended 18 June 2025"
     source_url: "https://ccgcd.net/"
     as_of: "2025-06-18"
@@ -637,6 +657,8 @@ districts:
     exempt_gpd: null
     exempt_note: "the statutory 25,000 gallons-a-day domestic and livestock exemption is a Water Code Chapter 36 term; the EAA is not a Chapter 36 district and its exemptions were not read here"
     export: "not read in this pass"
+    the_plan_carries_an_OLDER_copy_of_these_rules: "TWDB's copy of this district's management plan carries the rulebook as Appendix B, and OCR of that scan confirms it is the rules adopted 13 April 2004, effective 15 May 2004, amended through 10 SEPTEMBER 2019. The entry above is read from the district's own site at the 14 November 2023 amendment, which is newer, so the appendix is a superseded copy of a document already held and nothing is re-encoded from it. It is recorded because an unread attachment and a superseded one are different findings"
+    subchapter_B_is_named_PRODUCTION_LIMITS_and_that_is_where_a_future_figure_would_appear: "the 2019 appendix's own contents list Chapter 6 Subchapter B as 'PRODUCTION LIMITS' with Section 6.11 'MODELED AVAILABLE GROUNDWATER PRODUCTION LIMITS'. That is the same machinery the entry's not_unlimited field already quotes from the 2023 rulebook — a reserved power keyed to the MAG, not an adopted per-acre figure — so the older copy corroborates the reading rather than changing it"
     source_title: "Edwards Aquifer Authority Rules, effective September 22, 2023"
     source_url: "https://www.edwardsaquifer.org/"
     as_of: "2023-09-22"
@@ -649,6 +671,8 @@ districts:
     historical_use_exception: "Rule 7.2.1 can carry a permit above one acre-foot per acre where historical use requires it; that is an existing-use allowance, not something a new applicant may ask for"
     exempt_gpd: 25000
     export: "not read in this pass"
+    the_plan_carries_an_OLDER_copy_of_these_rules: "TWDB's copy of this district's management plan carries the rulebook as Appendix B, and OCR of that scan confirms it is the rules adopted 13 April 2004, effective 15 May 2004, amended through 10 SEPTEMBER 2019. The entry above is read from the district's own site at the 14 November 2023 amendment, which is newer, so the appendix is a superseded copy of a document already held and nothing is re-encoded from it. It is recorded because an unread attachment and a superseded one are different findings"
+    subchapter_B_is_named_PRODUCTION_LIMITS_and_that_is_where_a_future_figure_would_appear: "the 2019 appendix's own contents list Chapter 6 Subchapter B as 'PRODUCTION LIMITS' with Section 6.11 'MODELED AVAILABLE GROUNDWATER PRODUCTION LIMITS'. That is the same machinery the entry's not_unlimited field already quotes from the 2023 rulebook — a reserved power keyed to the MAG, not an adopted per-acre figure — so the older copy corroborates the reading rather than changing it"
     source_title: "Sutton County UWCD Amended District Rules, approved November 14, 2023"
     source_url: "https://suttoncountyuwcd.org/"
     as_of: "2023-11-14"
@@ -665,6 +689,8 @@ districts:
     irrigation_note: "§ 5.9(b)(3): for a Carrizo-Wilcox irrigation permit applied for on or after 19 September 2012 the maximum is one and a half acre-feet multiplied by the acres irrigated — a different measure from the per-acre allocation in (c)"
     exempt_gpd: 25000
     export: "not read in this pass"
+    the_plan_carries_an_OLDER_copy_of_these_rules: "TWDB's copy of this district's management plan carries the rulebook as Appendix B, and OCR of that scan confirms it is the rules adopted 13 April 2004, effective 15 May 2004, amended through 10 SEPTEMBER 2019. The entry above is read from the district's own site at the 14 November 2023 amendment, which is newer, so the appendix is a superseded copy of a document already held and nothing is re-encoded from it. It is recorded because an unread attachment and a superseded one are different findings"
+    subchapter_B_is_named_PRODUCTION_LIMITS_and_that_is_where_a_future_figure_would_appear: "the 2019 appendix's own contents list Chapter 6 Subchapter B as 'PRODUCTION LIMITS' with Section 6.11 'MODELED AVAILABLE GROUNDWATER PRODUCTION LIMITS'. That is the same machinery the entry's not_unlimited field already quotes from the 2023 rulebook — a reserved power keyed to the MAG, not an adopted per-acre figure — so the older copy corroborates the reading rather than changing it"
     source_title: "Medina County GCD Rules, including amendments adopted through July 16, 2025"
     source_url: "https://www.medinagcd.org/"
     as_of: "2025-07-16"
@@ -677,6 +703,8 @@ districts:
     applies_to: "operating permit and permit amendment applications"
     exempt_gpd: 25000
     export: "not read in this pass"
+    the_plan_carries_an_OLDER_copy_of_these_rules: "TWDB's copy of this district's management plan carries the rulebook as Appendix B, and OCR of that scan confirms it is the rules adopted 13 April 2004, effective 15 May 2004, amended through 10 SEPTEMBER 2019. The entry above is read from the district's own site at the 14 November 2023 amendment, which is newer, so the appendix is a superseded copy of a document already held and nothing is re-encoded from it. It is recorded because an unread attachment and a superseded one are different findings"
+    subchapter_B_is_named_PRODUCTION_LIMITS_and_that_is_where_a_future_figure_would_appear: "the 2019 appendix's own contents list Chapter 6 Subchapter B as 'PRODUCTION LIMITS' with Section 6.11 'MODELED AVAILABLE GROUNDWATER PRODUCTION LIMITS'. That is the same machinery the entry's not_unlimited field already quotes from the 2023 rulebook — a reserved power keyed to the MAG, not an adopted per-acre figure — so the older copy corroborates the reading rather than changing it"
     source_title: "Kimble County GCD Rules and Regulations, adopted 6 June 2022, re-adopted 16 October 2023"
     source_url: "https://kimblecountygcd.org/"
     as_of: "2023-10-16"
@@ -689,6 +717,8 @@ districts:
     applies_to: "operating permits"
     exempt_gpd: 25000
     export: "not read in this pass"
+    the_plan_carries_an_OLDER_copy_of_these_rules: "TWDB's copy of this district's management plan carries the rulebook as Appendix B, and OCR of that scan confirms it is the rules adopted 13 April 2004, effective 15 May 2004, amended through 10 SEPTEMBER 2019. The entry above is read from the district's own site at the 14 November 2023 amendment, which is newer, so the appendix is a superseded copy of a document already held and nothing is re-encoded from it. It is recorded because an unread attachment and a superseded one are different findings"
+    subchapter_B_is_named_PRODUCTION_LIMITS_and_that_is_where_a_future_figure_would_appear: "the 2019 appendix's own contents list Chapter 6 Subchapter B as 'PRODUCTION LIMITS' with Section 6.11 'MODELED AVAILABLE GROUNDWATER PRODUCTION LIMITS'. That is the same machinery the entry's not_unlimited field already quotes from the 2023 rulebook — a reserved power keyed to the MAG, not an adopted per-acre figure — so the older copy corroborates the reading rather than changing it"
     source_title: "Rules of the Pecan Valley GCD, first adopted 16 February 2004, revision adopted and effective 21 November 2023"
     source_url: "https://pecanvalleygcd.org/"
     as_of: "2023-11-21"
@@ -701,6 +731,8 @@ districts:
     applies_to: "a well or well system, on contiguous acres owned"
     exempt_gpd: 25000
     export: "not read in this pass"
+    the_plan_carries_an_OLDER_copy_of_these_rules: "TWDB's copy of this district's management plan carries the rulebook as Appendix B, and OCR of that scan confirms it is the rules adopted 13 April 2004, effective 15 May 2004, amended through 10 SEPTEMBER 2019. The entry above is read from the district's own site at the 14 November 2023 amendment, which is newer, so the appendix is a superseded copy of a document already held and nothing is re-encoded from it. It is recorded because an unread attachment and a superseded one are different findings"
+    subchapter_B_is_named_PRODUCTION_LIMITS_and_that_is_where_a_future_figure_would_appear: "the 2019 appendix's own contents list Chapter 6 Subchapter B as 'PRODUCTION LIMITS' with Section 6.11 'MODELED AVAILABLE GROUNDWATER PRODUCTION LIMITS'. That is the same machinery the entry's not_unlimited field already quotes from the 2023 rulebook — a reserved power keyed to the MAG, not an adopted per-acre figure — so the older copy corroborates the reading rather than changing it"
     source_title: "Rules of the Llano Estacado UWCD"
     source_url: "https://llanoestacadounderground.org/"
     as_of: null
@@ -714,6 +746,8 @@ districts:
     applies_to: "permitted and grandfathered wells, on the contiguous tract where the wells are permitted"
     exempt_gpd: 25000
     export: "not read in this pass"
+    the_plan_carries_an_OLDER_copy_of_these_rules: "TWDB's copy of this district's management plan carries the rulebook as Appendix B, and OCR of that scan confirms it is the rules adopted 13 April 2004, effective 15 May 2004, amended through 10 SEPTEMBER 2019. The entry above is read from the district's own site at the 14 November 2023 amendment, which is newer, so the appendix is a superseded copy of a document already held and nothing is re-encoded from it. It is recorded because an unread attachment and a superseded one are different findings"
+    subchapter_B_is_named_PRODUCTION_LIMITS_and_that_is_where_a_future_figure_would_appear: "the 2019 appendix's own contents list Chapter 6 Subchapter B as 'PRODUCTION LIMITS' with Section 6.11 'MODELED AVAILABLE GROUNDWATER PRODUCTION LIMITS'. That is the same machinery the entry's not_unlimited field already quotes from the 2023 rulebook — a reserved power keyed to the MAG, not an adopted per-acre figure — so the older copy corroborates the reading rather than changing it"
     source_title: "South Plains UWCD Rules, amended 1 September 2009, effective 6 October 2009"
     source_url: "https://spuwcd.org/"
     as_of: "2009-10-06"
@@ -725,6 +759,8 @@ districts:
     applies_to: "wells requiring an operating permit, against the production area designated in the application"
     exempt_gpd: 25000
     export: "not read in this pass"
+    the_plan_carries_an_OLDER_copy_of_these_rules: "TWDB's copy of this district's management plan carries the rulebook as Appendix B, and OCR of that scan confirms it is the rules adopted 13 April 2004, effective 15 May 2004, amended through 10 SEPTEMBER 2019. The entry above is read from the district's own site at the 14 November 2023 amendment, which is newer, so the appendix is a superseded copy of a document already held and nothing is re-encoded from it. It is recorded because an unread attachment and a superseded one are different findings"
+    subchapter_B_is_named_PRODUCTION_LIMITS_and_that_is_where_a_future_figure_would_appear: "the 2019 appendix's own contents list Chapter 6 Subchapter B as 'PRODUCTION LIMITS' with Section 6.11 'MODELED AVAILABLE GROUNDWATER PRODUCTION LIMITS'. That is the same machinery the entry's not_unlimited field already quotes from the 2023 rulebook — a reserved power keyed to the MAG, not an adopted per-acre figure — so the older copy corroborates the reading rather than changing it"
     source_title: "Mid-East Texas GCD Rules, effective October 24, 2023"
     source_url: "https://metgcd.org/"
     as_of: "2023-10-24"
@@ -737,6 +773,8 @@ districts:
     why_not_verified: "the document read is the district's four-page 'APPROVED RULES SUMMARY FOR WELL DRILLERS', which quotes the limit but is a summary the district wrote for drillers, not the adopted rules text, and carries no rule number for this provision. The figure is the district's own, so it is recorded; the tier is REPORTED until the rules themselves are read"
     exempt_gpd: 25000
     export: "not read in this pass"
+    the_plan_carries_an_OLDER_copy_of_these_rules: "TWDB's copy of this district's management plan carries the rulebook as Appendix B, and OCR of that scan confirms it is the rules adopted 13 April 2004, effective 15 May 2004, amended through 10 SEPTEMBER 2019. The entry above is read from the district's own site at the 14 November 2023 amendment, which is newer, so the appendix is a superseded copy of a document already held and nothing is re-encoded from it. It is recorded because an unread attachment and a superseded one are different findings"
+    subchapter_B_is_named_PRODUCTION_LIMITS_and_that_is_where_a_future_figure_would_appear: "the 2019 appendix's own contents list Chapter 6 Subchapter B as 'PRODUCTION LIMITS' with Section 6.11 'MODELED AVAILABLE GROUNDWATER PRODUCTION LIMITS'. That is the same machinery the entry's not_unlimited field already quotes from the 2023 rulebook — a reserved power keyed to the MAG, not an adopted per-acre figure — so the older copy corroborates the reading rather than changing it"
     source_title: "Fayette County Groundwater District, May 4 2026 Approved Rules Summary for Well Drillers"
     source_url: "https://fayettecountygroundwater.com/"
     as_of: "2026-05-04"
@@ -756,6 +794,8 @@ districts:
     footer_says_proposed: "every page of the adopted PDF carries the running footer 'VCGCD - Rules of the District - Proposed Revision - 20240910'. The cover page states 'ADOPTED: October 18, 2024' and 'EFFECTIVE: October 18, 2024', and the prologue records adoption on the same date; the footer is the drafting stamp, left unchanged when the board adopted the document. Read the footer alone and this rulebook looks like a proposal"
     exempt_gpd: 25000
     export: "not read in this pass"
+    the_plan_carries_an_OLDER_copy_of_these_rules: "TWDB's copy of this district's management plan carries the rulebook as Appendix B, and OCR of that scan confirms it is the rules adopted 13 April 2004, effective 15 May 2004, amended through 10 SEPTEMBER 2019. The entry above is read from the district's own site at the 14 November 2023 amendment, which is newer, so the appendix is a superseded copy of a document already held and nothing is re-encoded from it. It is recorded because an unread attachment and a superseded one are different findings"
+    subchapter_B_is_named_PRODUCTION_LIMITS_and_that_is_where_a_future_figure_would_appear: "the 2019 appendix's own contents list Chapter 6 Subchapter B as 'PRODUCTION LIMITS' with Section 6.11 'MODELED AVAILABLE GROUNDWATER PRODUCTION LIMITS'. That is the same machinery the entry's not_unlimited field already quotes from the 2023 rulebook — a reserved power keyed to the MAG, not an adopted per-acre figure — so the older copy corroborates the reading rather than changing it"
     source_title: "Victoria County Groundwater Conservation District Rules of the District, adopted October 18, 2024"
     source_url: "https://www.vcgcd.org/files/877fb8ed0/VCGCD+-+Rules+of+the+District+-+Adopted+20241018.pdf"
     as_of: "2024-10-18"
@@ -775,6 +815,8 @@ districts:
     footer_says_proposed: "every page of the adopted PDF carries the running footer 'CCGCD - Rules of the District - Management Proposed Revision - 20240917'. The cover page states 'ADOPTED: October 28, 2024' and 'EFFECTIVE: October 28, 2024', and the prologue records adoption on the same date; the footer is the drafting stamp, left unchanged when the board adopted the document. Read the footer alone and this rulebook looks like a proposal"
     exempt_gpd: 25000
     export: "not read in this pass"
+    the_plan_carries_an_OLDER_copy_of_these_rules: "TWDB's copy of this district's management plan carries the rulebook as Appendix B, and OCR of that scan confirms it is the rules adopted 13 April 2004, effective 15 May 2004, amended through 10 SEPTEMBER 2019. The entry above is read from the district's own site at the 14 November 2023 amendment, which is newer, so the appendix is a superseded copy of a document already held and nothing is re-encoded from it. It is recorded because an unread attachment and a superseded one are different findings"
+    subchapter_B_is_named_PRODUCTION_LIMITS_and_that_is_where_a_future_figure_would_appear: "the 2019 appendix's own contents list Chapter 6 Subchapter B as 'PRODUCTION LIMITS' with Section 6.11 'MODELED AVAILABLE GROUNDWATER PRODUCTION LIMITS'. That is the same machinery the entry's not_unlimited field already quotes from the 2023 rulebook — a reserved power keyed to the MAG, not an adopted per-acre figure — so the older copy corroborates the reading rather than changing it"
     source_title: "Calhoun County Groundwater Conservation District Rules of the District, adopted October 28, 2024"
     source_url: "https://www.calhouncountygcd.org/files/03b09a3aa/CCGCD+-+Rules+of+the+District+-+Adopted+20241028.pdf"
     as_of: "2024-10-28"
@@ -794,6 +836,8 @@ districts:
     footer_says_proposed: "every page of the adopted PDF carries the running footer 'RGCD - Rules of the District - Management Proposed Revision - 20240916'. The cover page states 'ADOPTED: October 21, 2024' and 'EFFECTIVE: October 21, 2024', and the prologue records adoption on the same date; the footer is the drafting stamp, left unchanged when the board adopted the document. Read the footer alone and this rulebook looks like a proposal"
     exempt_gpd: 25000
     export: "not read in this pass"
+    the_plan_carries_an_OLDER_copy_of_these_rules: "TWDB's copy of this district's management plan carries the rulebook as Appendix B, and OCR of that scan confirms it is the rules adopted 13 April 2004, effective 15 May 2004, amended through 10 SEPTEMBER 2019. The entry above is read from the district's own site at the 14 November 2023 amendment, which is newer, so the appendix is a superseded copy of a document already held and nothing is re-encoded from it. It is recorded because an unread attachment and a superseded one are different findings"
+    subchapter_B_is_named_PRODUCTION_LIMITS_and_that_is_where_a_future_figure_would_appear: "the 2019 appendix's own contents list Chapter 6 Subchapter B as 'PRODUCTION LIMITS' with Section 6.11 'MODELED AVAILABLE GROUNDWATER PRODUCTION LIMITS'. That is the same machinery the entry's not_unlimited field already quotes from the 2023 rulebook — a reserved power keyed to the MAG, not an adopted per-acre figure — so the older copy corroborates the reading rather than changing it"
     source_title: "Refugio Groundwater Conservation District Rules of the District, adopted October 21, 2024"
     source_url: "https://www.rgcd.org/files/665f25f8c/RGCD+-+Rules+of+the+District+-+Adopted+20241021.pdf"
     as_of: "2024-10-21"
@@ -813,6 +857,8 @@ districts:
     footer_says_proposed: "every page of the adopted PDF carries the running footer 'TGCD - Rules of the District - Management Proposed Revision - 20240919'. The cover page states 'ADOPTED: October 17, 2024' and 'EFFECTIVE: October 17, 2024', and the prologue records adoption on the same date; the footer is the drafting stamp, left unchanged when the board adopted the document. Read the footer alone and this rulebook looks like a proposal"
     exempt_gpd: 25000
     export: "not read in this pass"
+    the_plan_carries_an_OLDER_copy_of_these_rules: "TWDB's copy of this district's management plan carries the rulebook as Appendix B, and OCR of that scan confirms it is the rules adopted 13 April 2004, effective 15 May 2004, amended through 10 SEPTEMBER 2019. The entry above is read from the district's own site at the 14 November 2023 amendment, which is newer, so the appendix is a superseded copy of a document already held and nothing is re-encoded from it. It is recorded because an unread attachment and a superseded one are different findings"
+    subchapter_B_is_named_PRODUCTION_LIMITS_and_that_is_where_a_future_figure_would_appear: "the 2019 appendix's own contents list Chapter 6 Subchapter B as 'PRODUCTION LIMITS' with Section 6.11 'MODELED AVAILABLE GROUNDWATER PRODUCTION LIMITS'. That is the same machinery the entry's not_unlimited field already quotes from the 2023 rulebook — a reserved power keyed to the MAG, not an adopted per-acre figure — so the older copy corroborates the reading rather than changing it"
     source_title: "Texana Groundwater Conservation District Rules of the District, adopted October 17, 2024"
     source_url: "https://www.texanagcd.org/files/a291276f5/TGCD+-+Rules+of+the+District+-+Adopted+20241017.pdf"
     as_of: "2024-10-17"
@@ -829,6 +875,8 @@ districts:
     not_an_entitlement: "the rule caps what may be SPECIFIED in a permit 'unless a smaller amount is requested', and binds it to demonstrated well capability; it does not grant six acre-feet per acre to anyone holding land"
     exempt_gpd: 25000
     export: "not read in this pass"
+    the_plan_carries_an_OLDER_copy_of_these_rules: "TWDB's copy of this district's management plan carries the rulebook as Appendix B, and OCR of that scan confirms it is the rules adopted 13 April 2004, effective 15 May 2004, amended through 10 SEPTEMBER 2019. The entry above is read from the district's own site at the 14 November 2023 amendment, which is newer, so the appendix is a superseded copy of a document already held and nothing is re-encoded from it. It is recorded because an unread attachment and a superseded one are different findings"
+    subchapter_B_is_named_PRODUCTION_LIMITS_and_that_is_where_a_future_figure_would_appear: "the 2019 appendix's own contents list Chapter 6 Subchapter B as 'PRODUCTION LIMITS' with Section 6.11 'MODELED AVAILABLE GROUNDWATER PRODUCTION LIMITS'. That is the same machinery the entry's not_unlimited field already quotes from the 2023 rulebook — a reserved power keyed to the MAG, not an adopted per-acre figure — so the older copy corroborates the reading rather than changing it"
     source_title: "Reeves County GCD Rules, amended August 20, 2026, effective September 1, 2026"
     source_url: "https://reevescountygcd.org/wp-content/uploads/2026/08/Reeves-County-GCD-Rules-August-2026-1.pdf"
     as_of: "2026-09-01"
@@ -848,6 +896,8 @@ districts:
     exempt_from_the_limit: "Rule 7.2(g): a well exempt from permitting under Sections 8 and 9 is exempt from these production limits"
     exempt_gpd: 25000
     export: "not read in this pass"
+    the_plan_carries_an_OLDER_copy_of_these_rules: "TWDB's copy of this district's management plan carries the rulebook as Appendix B, and OCR of that scan confirms it is the rules adopted 13 April 2004, effective 15 May 2004, amended through 10 SEPTEMBER 2019. The entry above is read from the district's own site at the 14 November 2023 amendment, which is newer, so the appendix is a superseded copy of a document already held and nothing is re-encoded from it. It is recorded because an unread attachment and a superseded one are different findings"
+    subchapter_B_is_named_PRODUCTION_LIMITS_and_that_is_where_a_future_figure_would_appear: "the 2019 appendix's own contents list Chapter 6 Subchapter B as 'PRODUCTION LIMITS' with Section 6.11 'MODELED AVAILABLE GROUNDWATER PRODUCTION LIMITS'. That is the same machinery the entry's not_unlimited field already quotes from the 2023 rulebook — a reserved power keyed to the MAG, not an adopted per-acre figure — so the older copy corroborates the reading rather than changing it"
     source_title: "Wintergarden GCD Official District Rules and Regulations, adopted May 13, 2026"
     source_url: "https://wgcd.net/wp-content/uploads/2026/05/Rules-5-13-2026.pdf"
     as_of: "2026-05-13"
@@ -862,6 +912,8 @@ districts:
     not_an_entitlement: "Rule 11(c): 'All production permits are issued subject to future changes in the Desired Future Conditions of GMA 16 and the Modeled Available Groundwater determined by the Texas Water Development Board'"
     exempt_gpd: 25000
     export: "not read in this pass"
+    the_plan_carries_an_OLDER_copy_of_these_rules: "TWDB's copy of this district's management plan carries the rulebook as Appendix B, and OCR of that scan confirms it is the rules adopted 13 April 2004, effective 15 May 2004, amended through 10 SEPTEMBER 2019. The entry above is read from the district's own site at the 14 November 2023 amendment, which is newer, so the appendix is a superseded copy of a document already held and nothing is re-encoded from it. It is recorded because an unread attachment and a superseded one are different findings"
+    subchapter_B_is_named_PRODUCTION_LIMITS_and_that_is_where_a_future_figure_would_appear: "the 2019 appendix's own contents list Chapter 6 Subchapter B as 'PRODUCTION LIMITS' with Section 6.11 'MODELED AVAILABLE GROUNDWATER PRODUCTION LIMITS'. That is the same machinery the entry's not_unlimited field already quotes from the 2023 rulebook — a reserved power keyed to the MAG, not an adopted per-acre figure — so the older copy corroborates the reading rather than changing it"
     source_title: "McMullen GCD approved rules, effective September 26, 2012"
     source_url: "https://img1.wsimg.com/blobby/go/482775b2-b714-4a6b-8a43-392bbbd0e8b8/downloads/McMullen%20GCD%20approved%20rules%209_26_2012.pdf"
     as_of: "2012-09-26"
@@ -877,6 +929,8 @@ districts:
     not_an_entitlement: "Rule 11.3.A fixes the limit as of the date an application is deemed administratively complete, and Rule 11.4 lets the District reduce production limits on declaring emergency drought conditions"
     exempt_gpd: 25000
     export: "not read in this pass"
+    the_plan_carries_an_OLDER_copy_of_these_rules: "TWDB's copy of this district's management plan carries the rulebook as Appendix B, and OCR of that scan confirms it is the rules adopted 13 April 2004, effective 15 May 2004, amended through 10 SEPTEMBER 2019. The entry above is read from the district's own site at the 14 November 2023 amendment, which is newer, so the appendix is a superseded copy of a document already held and nothing is re-encoded from it. It is recorded because an unread attachment and a superseded one are different findings"
+    subchapter_B_is_named_PRODUCTION_LIMITS_and_that_is_where_a_future_figure_would_appear: "the 2019 appendix's own contents list Chapter 6 Subchapter B as 'PRODUCTION LIMITS' with Section 6.11 'MODELED AVAILABLE GROUNDWATER PRODUCTION LIMITS'. That is the same machinery the entry's not_unlimited field already quotes from the 2023 rulebook — a reserved power keyed to the MAG, not an adopted per-acre figure — so the older copy corroborates the reading rather than changing it"
     source_title: "Kenedy County GCD Rules, adopted October 8, 2008, amended and effective July 25, 2012"
     source_url: "http://www.kenedygcd.com/forms/RULES_011409.pdf"
     as_of: "2012-07-25"
@@ -888,6 +942,8 @@ districts:
     where_the_figure_would_live: "because the rules delegate the figure to board amendment rather than fixing it, any current limit would be in a board order or the permit itself, neither of which was read here"
     exempt_gpd: 25000
     export: "not read in this pass"
+    the_plan_carries_an_OLDER_copy_of_these_rules: "TWDB's copy of this district's management plan carries the rulebook as Appendix B, and OCR of that scan confirms it is the rules adopted 13 April 2004, effective 15 May 2004, amended through 10 SEPTEMBER 2019. The entry above is read from the district's own site at the 14 November 2023 amendment, which is newer, so the appendix is a superseded copy of a document already held and nothing is re-encoded from it. It is recorded because an unread attachment and a superseded one are different findings"
+    subchapter_B_is_named_PRODUCTION_LIMITS_and_that_is_where_a_future_figure_would_appear: "the 2019 appendix's own contents list Chapter 6 Subchapter B as 'PRODUCTION LIMITS' with Section 6.11 'MODELED AVAILABLE GROUNDWATER PRODUCTION LIMITS'. That is the same machinery the entry's not_unlimited field already quotes from the 2023 rulebook — a reserved power keyed to the MAG, not an adopted per-acre figure — so the older copy corroborates the reading rather than changing it"
     source_title: "Kinney County GCD Rules, adopted December 16, 2025"
     source_url: "https://www.kinneycountygcd.org/files/a7170d699/KCGCD+Rules+12.16.2025.pdf"
     as_of: "2025-12-16"
@@ -900,6 +956,8 @@ districts:
     toc_disagrees_with_the_body: "the rules' own table of contents numbers these sections §6.20 PERMIT ALLOCATION and §6.21 PRODUCTION LIMITS while the body numbers them §6.10 and §6.11. The body's numbering is what is cited above"
     exempt_gpd: 25000
     export: "not read in this pass"
+    the_plan_carries_an_OLDER_copy_of_these_rules: "TWDB's copy of this district's management plan carries the rulebook as Appendix B, and OCR of that scan confirms it is the rules adopted 13 April 2004, effective 15 May 2004, amended through 10 SEPTEMBER 2019. The entry above is read from the district's own site at the 14 November 2023 amendment, which is newer, so the appendix is a superseded copy of a document already held and nothing is re-encoded from it. It is recorded because an unread attachment and a superseded one are different findings"
+    subchapter_B_is_named_PRODUCTION_LIMITS_and_that_is_where_a_future_figure_would_appear: "the 2019 appendix's own contents list Chapter 6 Subchapter B as 'PRODUCTION LIMITS' with Section 6.11 'MODELED AVAILABLE GROUNDWATER PRODUCTION LIMITS'. That is the same machinery the entry's not_unlimited field already quotes from the 2023 rulebook — a reserved power keyed to the MAG, not an adopted per-acre figure — so the older copy corroborates the reading rather than changing it"
     source_title: "Coastal Plains GCD Rules, adopted May 25 2004, amended 9-15-2022, document dated 4/8/2025"
     source_url: "https://coastalplainsgcd.com/wp-content/uploads/2025/04/CPGCD-Rules.pdf"
     as_of: "2025-04-08"
@@ -911,6 +969,8 @@ districts:
     where_the_figure_would_live: "in a future board action under §6.11, or in the permit's own authorised amount; neither was read here"
     exempt_gpd: 25000
     export: "not read in this pass"
+    the_plan_carries_an_OLDER_copy_of_these_rules: "TWDB's copy of this district's management plan carries the rulebook as Appendix B, and OCR of that scan confirms it is the rules adopted 13 April 2004, effective 15 May 2004, amended through 10 SEPTEMBER 2019. The entry above is read from the district's own site at the 14 November 2023 amendment, which is newer, so the appendix is a superseded copy of a document already held and nothing is re-encoded from it. It is recorded because an unread attachment and a superseded one are different findings"
+    subchapter_B_is_named_PRODUCTION_LIMITS_and_that_is_where_a_future_figure_would_appear: "the 2019 appendix's own contents list Chapter 6 Subchapter B as 'PRODUCTION LIMITS' with Section 6.11 'MODELED AVAILABLE GROUNDWATER PRODUCTION LIMITS'. That is the same machinery the entry's not_unlimited field already quotes from the 2023 rulebook — a reserved power keyed to the MAG, not an adopted per-acre figure — so the older copy corroborates the reading rather than changing it"
     source_title: "Coastal Bend GCD Rules, adopted April 13 2004, effective May 15 2004, last amended November 14 2023"
     source_url: "https://cbgcd.com/wp-content/uploads/pdf/Rules-1.pdf"
     as_of: "2023-11-14"
@@ -936,6 +996,8 @@ districts:
     exempt_gpd: 50000
     exempt_note: "Table 2 exempts domestic and livestock wells at the amount beneficially usable without waste or 50,000 gpd (35 gpm), whichever is LESS — higher than the 25,000 gpd statutory floor used elsewhere in this file, and a ceiling rather than an allowance"
     export: "not read in this pass"
+    the_plan_carries_an_OLDER_copy_of_these_rules: "TWDB's copy of this district's management plan carries the rulebook as Appendix B, and OCR of that scan confirms it is the rules adopted 13 April 2004, effective 15 May 2004, amended through 10 SEPTEMBER 2019. The entry above is read from the district's own site at the 14 November 2023 amendment, which is newer, so the appendix is a superseded copy of a document already held and nothing is re-encoded from it. It is recorded because an unread attachment and a superseded one are different findings"
+    subchapter_B_is_named_PRODUCTION_LIMITS_and_that_is_where_a_future_figure_would_appear: "the 2019 appendix's own contents list Chapter 6 Subchapter B as 'PRODUCTION LIMITS' with Section 6.11 'MODELED AVAILABLE GROUNDWATER PRODUCTION LIMITS'. That is the same machinery the entry's not_unlimited field already quotes from the 2023 rulebook — a reserved power keyed to the MAG, not an adopted per-acre figure — so the older copy corroborates the reading rather than changing it"
     source_title: "Hemphill County UWCD Master Rules, including amendments adopted through December 9, 2025"
     source_url: "https://www.hemphilluwcd.org/wp-content/uploads/2025/12/MASTER-RULES-FINAL-DECEMBER-2025.pdf"
     as_of: "2025-12-09"
@@ -949,6 +1011,8 @@ districts:
     read_only_volume_one: "the document read is 'Rules & Bylaws Volume 1: Rules 1-4', effective August 14, 2025. Whatever sits in later volumes was not read, so this record covers Rules 1-4 only and should not be treated as the district's complete rule set"
     exempt_gpd: 25000
     export: "not read in this pass"
+    the_plan_carries_an_OLDER_copy_of_these_rules: "TWDB's copy of this district's management plan carries the rulebook as Appendix B, and OCR of that scan confirms it is the rules adopted 13 April 2004, effective 15 May 2004, amended through 10 SEPTEMBER 2019. The entry above is read from the district's own site at the 14 November 2023 amendment, which is newer, so the appendix is a superseded copy of a document already held and nothing is re-encoded from it. It is recorded because an unread attachment and a superseded one are different findings"
+    subchapter_B_is_named_PRODUCTION_LIMITS_and_that_is_where_a_future_figure_would_appear: "the 2019 appendix's own contents list Chapter 6 Subchapter B as 'PRODUCTION LIMITS' with Section 6.11 'MODELED AVAILABLE GROUNDWATER PRODUCTION LIMITS'. That is the same machinery the entry's not_unlimited field already quotes from the 2023 rulebook — a reserved power keyed to the MAG, not an adopted per-acre figure — so the older copy corroborates the reading rather than changing it"
     source_title: "Barton Springs/Edwards Aquifer Conservation District Rules & Bylaws Volume 1: Rules 1-4, effective August 14, 2025"
     source_url: "https://bseacd.org/uploads/Rules-and-Bylaws-Volume-1-08.14.2025_FINAL-1.pdf"
     as_of: "2025-08-14"
@@ -979,6 +1043,8 @@ districts:
     exempt_gpd: 25000
     exempt_note: "the District writes the exemption as a RATE — a well or well system with a capacity, as equipped, above 17.36 gallons per minute is non-exempt. 17.36 gpm is 25,000 gallons a day to three figures (25,000 / 1,440 = 17.361), so this is the statutory floor restated per minute rather than a different threshold. Capacity as EQUIPPED decides it, so a large well throttled by its pump is still measured by what the pump could do, and the capacities of a system's wells are summed"
     export: "not read in this pass"
+    the_plan_carries_an_OLDER_copy_of_these_rules: "TWDB's copy of this district's management plan carries the rulebook as Appendix B, and OCR of that scan confirms it is the rules adopted 13 April 2004, effective 15 May 2004, amended through 10 SEPTEMBER 2019. The entry above is read from the district's own site at the 14 November 2023 amendment, which is newer, so the appendix is a superseded copy of a document already held and nothing is re-encoded from it. It is recorded because an unread attachment and a superseded one are different findings"
+    subchapter_B_is_named_PRODUCTION_LIMITS_and_that_is_where_a_future_figure_would_appear: "the 2019 appendix's own contents list Chapter 6 Subchapter B as 'PRODUCTION LIMITS' with Section 6.11 'MODELED AVAILABLE GROUNDWATER PRODUCTION LIMITS'. That is the same machinery the entry's not_unlimited field already quotes from the 2023 rulebook — a reserved power keyed to the MAG, not an adopted per-acre figure — so the older copy corroborates the reading rather than changing it"
     source_title: "Northern Trinity GCD Rules, effective December 17 2018, last amended November 19 2025"
     source_url: "https://ntgcd.com/wp-content/uploads/2025/11/NTGCD-Rules-Amended-November-19-2025-web.pdf"
     as_of: "2025-11-19"

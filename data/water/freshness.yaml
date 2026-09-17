@@ -244,6 +244,12 @@ stores:
     basis: undeclared
     recheck_days: 180
     builder: "python3 platform/bulk/build_water_districts.py"
+  puc_water_utilities.json:
+    source: PUC of Texas water and sewer investor-owned utilities register (Texas open data portal)
+    source_cadence: undeclared
+    basis: undeclared
+    recheck_days: 180
+    builder: "python3 platform/bulk/build_puc_water_utilities.py"
   desal_plants.json:
     source: TWDB desalination plants (Operational map service)
     source_cadence: undeclared

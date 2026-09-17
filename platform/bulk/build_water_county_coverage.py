@@ -81,6 +81,8 @@ DATASETS = (   # key, label, store file, how the county is found
      "the county TWDB recorded on the plant"),
     ("desal_plants_operating", "of those, TWDB status Operating", "desal_plants.json",
      "the county TWDB recorded on the plant"),
+    ("puc_rate_regulated_utilities", "water/sewer utilities the PUC rate-regulates", "puc_water_utilities.json",
+     "every county PUC records the utility serving"),
 )
 
 
@@ -321,6 +323,18 @@ def count(cs: Counties) -> tuple[dict, dict]:
             add("desal_plants_operating", n)
     if not dp:
         notes["desal_plants"] = "store absent"
+    # PUC-rate-regulated utilities, counted against every county PUC records the
+    # utility serving. A utility is counted once per county, never once per row.
+    pu = _load("puc_water_utilities.json")
+    for r in ((pu or {}).get("utilities") or {}).values():
+        seen = set()
+        for c in (r.get("counties") or []) + ([r["primary_county"]] if r.get("primary_county") else []):
+            n = cs.named(c)
+            if n and n not in seen:
+                seen.add(n)
+                add("puc_rate_regulated_utilities", n)
+    if not pu:
+        notes["puc_rate_regulated_utilities"] = "store absent"
     return tally, notes
 
 

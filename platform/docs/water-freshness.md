@@ -13,7 +13,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | Status | Stores | Meaning |
 |---|---:|---|
 | NO_DATE | 2 | the store records no date to measure from |
-| UNDECLARED | 15 | no cadence established for the source yet — the interval is a default, not a finding |
+| UNDECLARED | 16 | no cadence established for the source yet — the interval is a default, not a finding |
 | FRESH | 28 | rechecked inside its interval |
 | ONE_OFF | 5 | a closed archive; never stale, only superseded |
 | DERIVED | 1 | built here from the other stores |
@@ -31,6 +31,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `gwdb_welltest.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-16 | 1 | 180 |
 | `npdes_permits.json` | UNDECLARED | the downloads are rebuilt on EPA's own schedule | undeclared | — | 2026-09-16 | 1 | 180 |
 | `outfalls.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-16 | 1 | 180 |
+| `puc_water_utilities.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-17 | 0 | 180 |
 | `pws_sources.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-16 | 1 | 180 |
 | `springs.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-15 | 2 | 365 |
 | `swqm_stations.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-16 | 1 | 180 |
@@ -84,7 +85,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 
 ## Cadences still to establish
 
-16 of 51. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
+17 of 52. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
 
 - `ccn_release.json` — PUC certificate of convenience and necessity releases
 - `desal_plants.json` — TWDB desalination plants (Operational map service)
@@ -94,6 +95,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 - `gwdb_welltest.json` — TWDB Groundwater Database, WellTest table
 - `npdes_permits.json` — EPA ECHO ICIS-NPDES permit extract
 - `outfalls.json` — TCEQ outfalls viewer
+- `puc_water_utilities.json` — PUC of Texas water and sewer investor-owned utilities register (Texas open data portal)
 - `pws_sources.json` — TCEQ public water system source wells and intakes
 - `springs.json` — TWDB and USGS spring inventory
 - `swqm_stations.json` — TCEQ surface water quality monitoring stations
@@ -124,6 +126,7 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 | `gwdb_welltest.json` | `python3 platform/bulk/build_gwdb_welltest.py` |
 | `npdes_permits.json` | `python3 platform/bulk/build_npdes_permits.py` |
 | `outfalls.json` | `python3 platform/bulk/build_outfalls.py` |
+| `puc_water_utilities.json` | `python3 platform/bulk/build_puc_water_utilities.py` |
 | `pws_sources.json` | `python3 platform/bulk/build_pws_sources.py` |
 | `springs.json` | `python3 platform/bulk/build_springs.py` |
 | `swqm_stations.json` | `python3 platform/bulk/build_swqm_stations.py` |

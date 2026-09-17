@@ -12533,22 +12533,38 @@ for _l in _md.splitlines():
     _c = [x.strip() for x in _l.strip().strip("|").split("|")]
     if len(_c) == 7 and _c[2] == "NOT_RESEARCHED":
         _unread_rows[_c[0]] = _c[5]
-check(len(_unread_rows) >= 30, f"the table carries {len(_unread_rows)} unread authorities")
+# Derived from the live table, never pinned: the unread count falls as
+# districts are read, and a pinned number would turn progress into a failure.
+_dir_now = json.load(open(os.path.join(_REPO, "data", "water", "gcd_directory.json"),
+                          encoding="utf-8"))["districts"]
+_unread_in_dir = sum(1 for _x in _dir_now if _x["rules_status"] == "NOT_RESEARCHED")
+check(len(_unread_rows) == _unread_in_dir,
+      f"the table's unread rows match the directory ({len(_unread_rows)})")
 _generic = [n for n, s in _unread_rows.items() if s == _dtm.NEXT["NOT_RESEARCHED"]]
 check(not _generic,
       f"none of them still says only 'locate and read the district's rules' ({len(_generic)} would)")
-for _n in ("Red River Groundwater Conservation District", "Red Sands Groundwater Conservation District"):
-    check("downloaded but unreadable" in _unread_rows.get(_n, ""),
-          f"{_n.split(' Groundwater')[0]}'s row says its rules are downloaded but unreadable")
-# The categories have to stay distinct — a blocked site is not a missing website.
+# The categories have to stay distinct — a blocked site is not a missing
+# website, and neither is a scan nobody has OCR'd. A category may now be EMPTY:
+# Red River and Red Sands were the only two "downloaded but unreadable" rows
+# and both have since been read by OCR and encoded. What must hold is that
+# every unread row lands in exactly one category, not that all four are used.
 _kinds = {"unreadable": 0, "TCEQ contact list": 0, "blocked at source": 0, "look by hand": 0}
 for _s in _unread_rows.values():
     for _k in _kinds:
         if _k in _s:
             _kinds[_k] += 1
-check(sum(_kinds.values()) == len(_unread_rows)
-      and all(v > 0 for v in _kinds.values()),
-      "every unread row falls in exactly one of the four categories: " + ", ".join(f"{k}={v}" for k, v in _kinds.items()))
+check(sum(_kinds.values()) == len(_unread_rows),
+      "every unread row falls in exactly one category: " + ", ".join(f"{k}={v}" for k, v in _kinds.items()))
+# The two scans are no longer unread, and the table must not still say they are.
+for _n in ("Red River Groundwater Conservation District", "Red Sands Groundwater Conservation District"):
+    check(_n not in _unread_rows,
+          f"{_n.split(' Groundwater')[0]} is no longer an unread row — it was OCR'd and encoded")
+    check(_n in _ruls, f"  and it carries a district_rules.yaml entry")
+    check("OCR" in json.dumps(_ruls[_n]),
+          f"  whose entry records that it was read by OCR rather than from a text layer")
+    check("checked against the rendered page image" in json.dumps(_ruls[_n])
+          or "checked against the rendered image" in json.dumps(_ruls[_n]),
+          f"  and that the figures were checked against the page image, because OCR confuses digits")
 
 # ---------------------------------------------------------------- Mesa UWCD
 # Mesa is the first district in this store reached through an EMBED rather than
@@ -12813,6 +12829,77 @@ for _d in _wdd.values():
         check(_d["acres"] is None,
               "a district whose features disagree on acreage carries no single acreage")
         break
+
+# ------------------------------ Red River and Red Sands, read by OCR
+# Both publish their rules as scans with no text layer. Every figure below was
+# checked against the rendered page image, not taken from the OCR text.
+_rr = _ruls["Red River Groundwater Conservation District"]
+_rs = _ruls["Red Sands Groundwater Conservation District"]
+
+check(_rr["status"] == "NO_CAP" and _rr["production_limit_afy_per_acre"] is None,
+      "Red River sets no per-acre production figure")
+check("designate the maximum quantity" in _rr["basis"],
+      "  because Rule 6.1 has the District designate a maximum per PERMIT instead")
+check("not that production is unlimited" in _rr["what_no_cap_means_here"],
+      "  and NO_CAP is spelled out as not meaning unlimited")
+# The drought rule moves the limit UP. Reading it as a curtailment inverts it.
+check("UP_not_down" in "".join(_rr.keys()),
+      "Red River's drought provision is flagged as raising the limit, not cutting it")
+check("adjusted UPWARD by fifteen percent (15%)" in _rr["the_drought_provision_moves_the_limit_UP_not_down"],
+      "  quoting the 15 percent Drought Buffer")
+check("VOLUNTARY conservation strategies" in _rr["the_drought_provision_moves_the_limit_UP_not_down"],
+      "  and recording the contingency plan's strategies as voluntary, not mandatory")
+check("no mandatory curtailment ladder" in _rr["moratorium"],
+      "  so the moratorium field does not report a curtailment the district does not have")
+# Two different gpm thresholds that must not be conflated.
+check(_rr["exempt_gpm"] == 17.36 and _rr["exempt_gpd"] == 25000,
+      "Red River's permit exemption is 17.36 gpm / 25,000 gallons a day")
+check("GRANDFATHERING threshold" in _rr["a_second_and_different_threshold_exists"],
+      "  and the 27.7 gpm / 40,000 gpd figure is marked as grandfathering, not the general exemption")
+check(abs(17.36 * 1440 - 25000) < 20,
+      f"17.36 gpm x 1440 minutes is {17.36 * 1440:.0f} gallons a day — the district's pairing checks out")
+check(abs(27.7 * 1440 - 40000) < 120,
+      f"27.7 gpm x 1440 is {27.7 * 1440:.0f} — close to the stated 40,000, and the entry quotes both as given")
+# The spacing formula, recomputed rather than repeated.
+check("889 feet plus 2.5 multiplied by" in _rr["spacing"],
+      "Red River's spacing formula is quoted as the rule writes it")
+check(abs((889 + 2.5 * 17.36) - 932.4) < 0.1,
+      f"just above the threshold the formula gives {889 + 2.5 * 17.36:.1f} feet")
+check("nine times as far" in _rr["the_spacing_formula_has_a_cliff_at_the_threshold"],
+      "  and the step from 100 feet to that is recorded as a cliff, not a gradient")
+check(_rr["as_of"] == "2022-10-20" and "footers were not restamped" in
+      _rr["the_cover_and_the_page_footers_disagree"],
+      "the as_of follows the cover over the stale page footers, and says so")
+
+check(_rs["status"] == "VERIFIED" and _rs["production_limit_afy_per_acre"] == 2,
+      "Red Sands caps production at two acre-feet per contiguous acre per year")
+check("two acre-feet of water per" in _rs["basis"],
+      "  quoting Rule 7.1(5) as written")
+check("CEILING_not_an_allocation" in "".join(_rs.keys()),
+      "  and the two acre-feet is recorded as a ceiling, not an entitlement")
+check("well below the ceiling" in _rs["the_two_acre_feet_is_a_CEILING_not_an_allocation"],
+      "  because the permit figure is set on distance and hydrology and can be lower")
+check("Excluding wells operated pursuant to a valid Existing and Historic Use Permit"
+      in _rs["basis"], "the historic-use exclusion is carried in the basis, not dropped")
+check("not a district-wide rule" in _rs["the_ceiling_does_not_bind_historic_use_wells"],
+      "  and is spelled out: the ceiling binds NEW production, not grandfathered wells")
+check(_rs["min_tract_acres"] == 5 and "stated in the exception rule" in
+      _rs["the_minimum_tract_is_stated_through_its_waiver"],
+      "Red Sands' five-acre minimum is recorded with the odd place the rule states it")
+check("one-half (1/2) foot per" in _rs["spacing"],
+      "its spacing formula is quoted through the thousand-gallon break")
+check("rate of increase HALVES" in _rs["spacing"],
+      "  and the halving above 1,000 gpm is called out")
+check("discretionary board power" in _rs["moratorium"],
+      "Red Sands' drought power is recorded as discretionary, not a stage ladder")
+# Provenance: the source URL must be the document actually read.
+_pass = json.load(open(os.path.join(_REPO, "data", "water", "district_rule_passages.json"),
+                       encoding="utf-8"))["districts"]
+for _n, _e in (("Red River Groundwater Conservation District", _rr),
+               ("Red Sands Groundwater Conservation District", _rs)):
+    _urls = [d["url"] for d in (_pass[_n].get("passed_over") or [])]
+    check(_e["source_url"] in _urls,
+          f"{_n.split(' Ground')[0]}'s source_url is the document the crawl actually held")
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

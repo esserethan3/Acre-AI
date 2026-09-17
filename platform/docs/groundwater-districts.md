@@ -14,10 +14,10 @@ Between them their mapped boundaries cover **225 of the 254 counties**. The rest
 |---|---|---|
 | VERIFIED | 28 | the district's own rule text was read and the value is quoted with its rule |
 | PARTIAL | 1 | the rules were read and set a per-acre cap, but the figure sits in a table not yet extracted |
-| NO_CAP | 28 | the rules were read and set no per-acre production cap — **not** "production is unlimited" |
+| NO_CAP | 29 | the rules were read and set no per-acre production cap — **not** "production is unlimited" |
 | REPORTED | 4 | a secondary source or the district's summary states it; the rule text has not been read here |
 | SOURCE_INCOMPLETE | 1 | what was located is only part of the rule set — read, but it cannot answer the production question, and that is not the same as no cap |
-| NOT_RESEARCHED | 39 | nobody here has read this district's rules |
+| NOT_RESEARCHED | 38 | nobody here has read this district's rules |
 
 Topic coverage across all 101 authorities — a blank is a rule nobody here has read, never a rule the district does not have:
 
@@ -25,11 +25,11 @@ Topic coverage across all 101 authorities — a blank is a rule nobody here has 
 |---|---:|---:|
 | production limit | 31 | 70 |
 | spacing / tract size | 13 | 88 |
-| permit threshold | 60 | 41 |
-| curtailment / moratorium | 15 | 86 |
-| export | 61 | 40 |
+| permit threshold | 61 | 40 |
+| curtailment / moratorium | 16 | 85 |
+| export | 62 | 39 |
 | management zones | 1 | 100 |
-| adopted / amended | 60 | 41 |
+| adopted / amended | 61 | 40 |
 
 ## The backlog, by authority
 
@@ -67,6 +67,7 @@ Topic coverage across all 101 authorities — a blank is a rule nobody here has 
 | Wintergarden Groundwater Conservation District | 6 | VERIFIED | production limit, permit threshold, export, adopted / amended | [Wintergarden GCD Official District Rules and Regulations, ad](https://wgcd.net/wp-content/uploads/2026/05/Rules-5-13-2026.pdf) | read the remaining topics | [district site](https://wgcd.net/) |
 | Upper Trinity Groundwater Conservation District | 12 | PARTIAL | production limit, spacing / tract size, permit threshold, export, adopted / amended | [Upper Trinity GCD District Rules, as adopted 22 February 202](https://uppertrinitygcd.com/rules/) | extract the figure from the rules table | [district site](https://uppertrinitygcd.com/) |
 | Barton Springs/Edwards Aquifer Conservation District | 3 | NO_CAP | permit threshold, export, adopted / amended | [Barton Springs/Edwards Aquifer Conservation District Rules &](https://bseacd.org/uploads/Rules-and-Bylaws-Volume-1-08.14.2025_FINAL-1.pdf) | read the remaining topics | [district site](http://www.bseacd.org) |
+| Blanco-Pedernales Groundwater Conservation District | 6 | NO_CAP | permit threshold, curtailment / moratorium, export, adopted / amended | [Rules of the Blanco-Pedernales Groundwater Conservation Dist](https://www.blancogroundwatertx.gov/files/47f5c9703/BPGCD-Rules-Adopted-01.18.2024.pdf) | read the remaining topics | [district site](https://bpgcd.org/) |
 | Bluebonnet Groundwater Conservation District | 11 | NO_CAP | permit threshold, export, adopted / amended | [Rules of the Bluebonnet GCD, approved 13 April 2023](https://www.bluebonnetgroundwater.org/regulations/) | read the remaining topics | [district site](http://www.bluebonnetgroundwater.org) |
 | Brazoria County Groundwater Conservation District | 4 | NO_CAP | permit threshold, export, adopted / amended | [Brazoria County GCD Rules, last amended December 14, 2023](https://bcgcd.org/) | read the remaining topics | [district site](https://www.bcgroundwater.org/) |
 | Brazos Valley Groundwater Conservation District | 8 | NO_CAP | permit threshold, export, adopted / amended | [Rules of the Brazos Valley GCD, adopted 14 August 2014 (as a](https://brazosvalleygcd.org/) | read the remaining topics | [district site](https://www.brazosvalleygcd.org) |
@@ -101,7 +102,6 @@ Topic coverage across all 101 authorities — a blank is a rule nobody here has 
 | Comal Trinity Groundwater Conservation District | 4 | SOURCE_INCOMPLETE | export | [Comal Trinity GCD Rules, Chapter 1: Authority of District, P](https://www.comaltrinitygcd.com/_files/ugd/e62693_cbda1ee2968d4c02ad033bc3e6632518.pdf) | locate the remaining parts of the district's rules | [district site](https://www.comaltrinitygcd.com/) |
 | Bandera County River Authority and Groundwater District | 3 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](http://www.bcragd.org/) |
 | Bee Groundwater Conservation District | 3 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](https://www.beegcd.com/) |
-| Blanco-Pedernales Groundwater Conservation District | 6 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](https://bpgcd.org/) |
 | Brush Country Groundwater Conservation District | 6 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](https://brushcountrygcd.com/) |
 | Clear Fork Groundwater Conservation District | 5 | NOT_RESEARCHED | — | — | locate and read the district's rules | [TCEQ contact list](https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=2) |
 | Coke County Underground Water Conservation District | 5 | NOT_RESEARCHED | — | — | locate and read the district's rules | [TCEQ contact list](https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=3) |

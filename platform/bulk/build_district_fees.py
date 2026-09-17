@@ -81,20 +81,22 @@ AMOUNT_MARKERS = ("amount of production fee", "amount of fees", "amount of the f
                   "adopts a production fee of", "adopt a production fee of", "assess a production fee of",
                   "assesses a production fee of", "production fee of $", "water use fee of $",
                   "export fee of $", "fee of $")
-# A KNOWN GAP, recorded rather than papered over. This vocabulary decides which
-# stretches of a rulebook are about a PRODUCTION or EXPORT fee. Guadalupe County
-# heads its Rule 10.1 "PERMIT FEES" and assesses, on "the annual authorized
-# withdrawal under a permit", one dollar per acre-foot for agricultural use and
-# ten cents per thousand gallons for everything else — substantively a
-# production fee, charged by volume withdrawn, under a label this tuple does not
-# contain. So the district reads as FEE_ADDRESSED_NO_AMOUNT although its rules
-# state a rate, and the rate is carried in district_rules.yaml instead, where it
-# was read by hand against page 63 of the document.
-# Widening this tuple to "permit fee" is NOT the fix: a permit fee is usually a
-# flat application charge (Guadalupe's own Rule 10.2 is a flat $500), and
-# admitting it would put application fees into a store about the price of water.
-# What the case needs is a test of what the figure is charged ON, not what the
-# rule is called, and that is a change worth making deliberately.
+# WHAT A FIGURE IS CHARGED ON, NOT WHAT THE RULE IS CALLED. FEE_TOPIC below
+# still answers "do these rules mention a production or export fee at all",
+# which is the NOT_ADDRESSED question. It used to do a second job it was bad at:
+# deciding which stretches of text could carry a rate. Guadalupe County heads
+# its Rule 10.1 "PERMIT FEES" and assesses, on "the annual authorized withdrawal
+# under a permit", one dollar per acre-foot for agricultural use and ten cents
+# per thousand gallons for everything else. That is the price of water under a
+# label this tuple does not contain, and the district read as stating no figure
+# while its rules stated two.
+# The test that replaces it is CHARGE_ON_VOLUME: a passage may carry a rate when
+# it talks about a charge AND the figure itself is priced by volume. The second
+# half is already guaranteed by MONEY, which only matches a figure followed by
+# per acre-foot, per thousand gallons, per gallon or af — so a flat application
+# fee can never reach here however it is labelled. Guadalupe's own Rule 10.2
+# ($500 on application) is the case that proves it.
+CHARGE_ON_VOLUME = ("fee", "charge", "surcharge", "assess")
 FEE_TOPIC = ("production fee", "water use fee", "export fee", "pumpage fee", "groundwater production fee")
 # Who sets the rate when the rules do not.
 SET_ELSEWHERE = ("by resolution", "by order of the board", "established by the board", "set by the board",
@@ -169,7 +171,7 @@ def passages(flat: str, window: int = 420) -> list[dict]:
             continue
         chunk = flat[a:b].strip()
         cl = chunk.lower()
-        if not any(t in cl for t in FEE_TOPIC):
+        if not any(w in cl for w in CHARGE_ON_VOLUME):
             continue
         seen.add(key)
         lead = flat[max(0, m.start() - DECIDE_BEFORE):m.start()].lower()

@@ -244,6 +244,12 @@ stores:
     basis: undeclared
     recheck_days: 180
     builder: "python3 platform/bulk/build_water_districts.py"
+  desal_plants.json:
+    source: TWDB desalination plants (Operational map service)
+    source_cadence: undeclared
+    basis: undeclared
+    recheck_days: 180
+    builder: "python3 platform/bulk/build_desal_plants.py"
   water_conservation.json:
     source: TWDB conservation information dashboard source workbooks (WCP annual reports, water use survey, reporting requirements)
     source_cadence: undeclared

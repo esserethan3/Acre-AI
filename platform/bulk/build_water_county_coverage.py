@@ -77,6 +77,10 @@ DATASETS = (   # key, label, store file, how the county is found
      "water_conservation.json", "the county TWDB recorded on the system"),
     ("conservation_gpcd_reported", "of those, with a total GPCD reported in a WCP annual report",
      "water_conservation.json", "the county TWDB recorded on the system"),
+    ("desal_plants", "TWDB-mapped desalination plants", "desal_plants.json",
+     "the county TWDB recorded on the plant"),
+    ("desal_plants_operating", "of those, TWDB status Operating", "desal_plants.json",
+     "the county TWDB recorded on the plant"),
 )
 
 
@@ -305,6 +309,18 @@ def count(cs: Counties) -> tuple[dict, dict]:
             add("conservation_gpcd_reported", n)
     if not c:
         notes["conservation_reporting"] = "store absent"
+    # Desalination plants. Counted against TWDB's own county for the plant, and
+    # a plant's figure is its own capacity — never the county's spare water.
+    dp = _load("desal_plants.json")
+    for r in ((dp or {}).get("plants") or []):
+        n = cs.named(r.get("county"))
+        if not n:
+            continue
+        add("desal_plants", n)
+        if r.get("status") == "Operating":
+            add("desal_plants_operating", n)
+    if not dp:
+        notes["desal_plants"] = "store absent"
     return tally, notes
 
 

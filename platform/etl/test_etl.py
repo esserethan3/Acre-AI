@@ -11268,6 +11268,66 @@ check("as EQUIPPED" in _nt.get("exempt_note", ""),
       "with the district's test — capacity as equipped, not as operated — kept, because a throttled well "
       "is still measured by what its pump could do")
 
+# Middle Pecos: "PRODUCTION LIMITATIONS" is a section heading, not a limit. What binds a new
+# applicant here is not a ceiling on the tract but a queue: exempt use, then historic use, then
+# existing production permits, and only then anything new. A NO_CAP read that stopped at the
+# absent number would sell a residue as an entitlement.
+_mp = _ruls.get("Middle Pecos Groundwater Conservation District") or {}
+check(_mp.get("status") == "NO_CAP" and _mp.get("production_limit_afy_per_acre") is None,
+      "Middle Pecos sets no per-acre production figure in its rules")
+check("MAY limit" in _mp.get("basis", "") or "may limit" in _mp.get("basis", ""),
+      "and the record says Rule 10.3 grants a power to limit rather than stating a limit")
+_q = _mp.get("new_production_is_last_in_the_queue", "")
+check(all(w in _q for w in ("exempt use", "Historic and Existing Use Permits", "existing Production Permits")),
+      "the allocation queue is recorded in order: exempt use, historic use, existing production")
+check("No groundwater shall be authorized for production under Production Permits if there is "
+      "insufficient water availability" in _q,
+      "quoting the rule that stops new production before it starts when the water is already spoken for")
+check("residue" in _q,
+      "and naming what is left for a new applicant a residue, not an availability the tract holds")
+# 10.4(e) is the only per-acre hook in the rules, and it cuts against a newcomer rather than for one.
+_w = _mp.get("where_the_figure_would_live", "")
+check("may allocate to each surface acre a designated amount of groundwater" in _w,
+      "the one place a per-acre figure could appear is quoted from Rule 10.4(e)")
+check("more water to surface acreage recognized under existing Production Permits" in _w,
+      "including that the Board may set it higher for an incumbent than for a new applicant on the same acre")
+# The benchmarks are drawdown, and the numbers are in an image. Neither may be read as a volume.
+check("drawdown" in _mp.get("management_zone_benchmarks", "").lower(),
+      "Middle Pecos's management-zone benchmarks are recorded as drawdown thresholds")
+check("no text layer" in _mp.get("benchmarks_not_extracted", ""),
+      "with the threshold values themselves marked unread because the rules print them as an image")
+check("GAM Task Report 10-033" in _mp.get("benchmarks_not_extracted", ""),
+      "and the unread note names the report that would close it rather than guessing a figure")
+check(not any(_f.startswith("drawdown_") or _f.endswith("_feet_of_drawdown") for _f in _mp),
+      "no drawdown number was invented into a field while the table stays unread")
+check("cannot be divided by acreage" in _mp.get("a_drawdown_threshold_is_not_a_volume", ""),
+      "a drawdown threshold is recorded as not convertible to a per-acre volume")
+# Three zones, all inside Pecos County, named from Rule 10.5(a).
+_mz = _mp.get("management_zones", "")
+check(all(z in _mz for z in ("Leon-Belding", "Bakersfield", "Coyanosa")),
+      "all three management zones are named: Leon-Belding, Bakersfield, Coyanosa")
+# The export ceiling is a ceiling on a fee the District may set, not a fee it charges.
+_ex = _mp.get("export", "")
+check("not to exceed 20 (twenty) cents for each thousand gallons" in _ex,
+      "the export fee is recorded as the rule's ceiling")
+check("A rate ceiling is not a rate in force" in _ex,
+      "and explicitly not as the rate the District charges today")
+# The 1,000 af/yr and 250 af thresholds are filing triggers. Recompute nothing to trust: assert the
+# record says what they are and are not.
+check(_mp.get("hydrogeological_report_threshold_afy") == 1000
+      and "not entitlements" in _mp.get("report_and_test_thresholds", ""),
+      "the 1,000 af/yr hydrogeological-report trigger is recorded as a filing requirement, not an entitlement")
+# Rule 11.3(a)(1) restates the statutory floor; check the field matches the quoted text.
+check(_mp.get("exempt_gpd") == 25000
+      and "incapable of producing more than 25,000 gallons of groundwater a day" in _mp.get("exempt_note", ""),
+      "and the 25,000 gpd exemption field matches the rule text quoted beside it")
+check("larger than 10 acres" in _mp.get("exempt_note", ""),
+      "including the tract-size condition the statutory floor carries here")
+# The recharge credit is a percentage of an irrigation history, not of a new ask.
+check(_mp.get("eligible_recharge_credit_pct") == 30
+      and "previously put to irrigation use" in _mp.get("eligible_recharge_credit_note", ""),
+      "the 30 percent Eligible Recharge Credit is tied to prior irrigation use, not to acreage")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

@@ -14066,6 +14066,53 @@ for _n in _RECOVERED:
     check(_dtm.blocked_on(_n, _live_docs, _pas_t) == "read the document already located",
           "  and its next step says the document is located and not yet read FROM")
 
+# ------------------ the three recovered rulebooks, read and now encoded
+# Locating was the last commit; this is the reading. Every figure was checked
+# against the rendered page image before it was written.
+_ENC = {"Gateway GCD": 2.00, "Live Oak UWCD": 2.00, "San Patricio County GCD": 1.25}
+for _k, _v in _ENC.items():
+    _e = _ruls.get(_k)
+    check(_e, f"{_k} is encoded")
+    check(_e and _e["status"] == "VERIFIED", f"  as VERIFIED, from the district's own rule text")
+    check(_e and _e["production_limit_afy_per_acre"] == _v,
+          f"  with its per-acre cap ({_e['production_limit_afy_per_acre'] if _e else None} af/ac)")
+    check(_e and "Rule" in _e["basis"], "  quoted with the rule number it came from")
+    check(_e and _e.get("source_url"), "  and the district's own page as its source")
+
+# A SHARED TEMPLATE IS NOT A SHARED NUMBER. Live Oak and San Patricio publish
+# the same rules structure, the same spacing table and the same wording, and
+# cap annual production at different figures. Reading one off the other would
+# have been wrong by 60%.
+check(_ruls["Live Oak UWCD"]["production_limit_afy_per_acre"]
+      != _ruls["San Patricio County GCD"]["production_limit_afy_per_acre"],
+      "the two districts sharing a rules template do not share a per-acre figure")
+check("A shared template is not a shared number"
+      in _ruls["San Patricio County GCD"]["the_same_template_is_not_the_same_figure"],
+      "  and the entry says so, naming the district it would have been copied from")
+
+# A RATE IS NOT A VOLUME — except where the district's own arithmetic makes it
+# one. Llano Estacado's 10 gpm/acre IS its 16.13 af/ac; Live Oak's and San
+# Patricio's are far above their volume caps, so both limits bind separately.
+check("rate_and_volume_are_one_limit" in _ruls["Llano Estacado Underground Water Conservation District"],
+      "where a rate and a volume are one constraint, the entry says so")
+for _k in ("Live Oak UWCD", "San Patricio County GCD"):
+    check(_ruls[_k]["rate_limit_gpm_per_acre"] == 10.0, f"{_k} states 10 gallons/minute/acre as well")
+    check("separate constraints" in _ruls[_k]["rate_and_volume_are_two_limits"]
+          or "bind independently" in _ruls[_k]["rate_and_volume_are_two_limits"],
+          "  and its entry says that here the two bind separately, unlike Llano Estacado")
+check(abs(10.0 * 525600 / 325851 - 16.13) < 0.01,
+      "  which is arithmetic, not opinion: 10 gpm/acre run all year is 16.13 acre-feet per acre")
+
+# THE DENOMINATOR IS PART OF THE FIGURE.
+check("NOT contiguous to that tract are excluded" in _ruls["Gateway GCD"]["acreage_basis"],
+      "Gateway's cap counts only the contiguous tract the well is permitted on")
+check("three-year rolling average" in _ruls["Gateway GCD"]["compliance_is_a_three_year_rolling_average"],
+      "  and its density-exception compliance is a three-year rolling average, not a yearly entitlement")
+check("service area" in _ruls["San Patricio County GCD"]["acreage_basis"],
+      "San Patricio's denominator may be a Retail Public Utility's service area, not only ownership")
+check("BOTH" in _ruls["Gateway GCD"]["exempt_requires_both"],
+      "Gateway's exemption needs the tract size AND the capacity limb, not either")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

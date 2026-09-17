@@ -41,7 +41,7 @@ import storeio                                                      # noqa: E402
 
 DIRECTORY = os.path.join(ROOT, "data", "water", "gcd_directory.json")
 OUT = os.path.join(ROOT, "data", "water", "district_rule_docs.json")
-VERSION = "district-rule-docs-2"
+VERSION = "district-rule-docs-3"
 PAUSE_S = 1.0
 TIMEOUT = 45
 UA = "acre-ai water research (python-requests; groundwater district rules discovery)"
@@ -54,6 +54,17 @@ SKIP_TEXT = re.compile(r"\b(agenda|minutes|notice|newsletter|budget|audit|applic
                        r"invoice|calendar|map|brochure)\b", re.I)
 # Strongest signal first: what the link actually calls the document.
 STRONG = re.compile(r"\b(district )?rules?\b|\bregulations?\b", re.I)
+# Pages that RULES_PAGE matches but that never hold a rulebook. The crawl may
+# follow only a handful of pages per site, so one of these spends a slot that a
+# real rules page needed. Two live examples: "polic\w*" in RULES_PAGE matches
+# "privacy policy" and "police", which is how Uvalde's crawl spent its budget on
+# /privacy-policy and the Corpus Christi ASR crawl ended up harvesting a police
+# academy roster. This vetoes those without narrowing "Policies", which some
+# districts do use as the nav name for their rules.
+SKIP_PAGE = re.compile(r"(?:\bpolice\b|\bprivacy\b|\bmailing[- ]?list\b|\bsign[- ]?up\b|"
+                       r"\bsubscribe\b|\bnewsletter\b|\baccessibility\b|\bsitemap\b|"
+                       r"\blog[- ]?in\b|\bemployment\b|\bcareers?\b|\bjob[- ]openings?\b|"
+                       r"\bstaff\b|\bboard[- ]members?\b|\bcontact[- ]us\b)", re.I)
 
 
 def _abs(base: str, href: str) -> str:
@@ -142,7 +153,8 @@ def discover(site: str, pause: float = PAUSE_S, max_pages: int = 6) -> dict:
     # Follow the site's own rules-ish navigation, same site only, shallow.
     cand = [(u, label) for u, label in _links(text, final)
             if _same_site(u, final) and u not in seen_pages and not DOC_EXT.search(u)
-            and (RULES_PAGE.search(label) or RULES_PAGE.search(u))]
+            and (RULES_PAGE.search(label) or RULES_PAGE.search(u))
+            and not (SKIP_PAGE.search(label) or SKIP_PAGE.search(u))]
     # The page budget is small and a site's nav is wide, so spend it on the
     # strongest names first: a link that says "rules" outranks one that says
     # "documents". Ties keep the page's own order.

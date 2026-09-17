@@ -12124,6 +12124,40 @@ check("Neches and Trinity Valleys Groundwater Conservation District" in _above,
       f"{len(_above)} district(s) in the store set a permit threshold above 25,000 gal/day: "
       + ", ".join(f"{n.split(' Groundwater')[0]} at {int(v):,}" for n, v in sorted(_above.items())))
 
+# ---------------------------------------------------------------- the rules crawler must not spend its page budget on privacy policies and police departments
+# build_district_rule_docs.py may follow only a handful of pages per district
+# site. RULES_PAGE carries "polic\w*" so that a district naming its rules page
+# "Policies" is still found — and that same token matches "privacy policy" and
+# "police". Two crawls were caught doing it: Uvalde's budget went to
+# /privacy-policy, and the Corpus Christi ASR crawl followed a dead TWDB URL
+# into the city's site and came back with a police academy roster. SKIP_PAGE
+# vetoes those without narrowing the true positive.
+import importlib.util as _ilu2                             # noqa: E402
+_brd_path = os.path.join(os.path.dirname(__file__), "..", "bulk", "build_district_rule_docs.py")
+_brd_spec = _ilu2.spec_from_file_location("build_district_rule_docs", _brd_path)
+_brd = _ilu2.module_from_spec(_brd_spec)
+_brd_spec.loader.exec_module(_brd)
+check(_brd.VERSION == "district-rule-docs-3",
+      f"the rules-document crawler is at {_brd.VERSION}")
+# The two false positives that were actually observed, by name.
+for _u, _why in (("https://www.uvaldecountyuwcd.org/privacy-policy", "a privacy policy"),
+                 ("https://www.corpuschristitx.gov/department-directory/police-department/",
+                  "a police department page"),
+                 ("http://www.northtexasgcd.org/mailing-list-signup.html", "a mailing-list signup")):
+    check(bool(_brd.SKIP_PAGE.search(_u)), f"the crawler vetoes {_why} as a rules-page candidate")
+# And the veto must not eat the reason polic\w* is in RULES_PAGE at all.
+for _u, _why in (("https://example.org/about/policies", "a district's 'Policies' nav page"),
+                 ("https://www.gcgcd.org/forms/permit-application-info", "a permit-information page"),
+                 ("https://example.org/district-rules", "a page that says district rules")):
+    check(not _brd.SKIP_PAGE.search(_u), f"and still follows {_why}")
+check(bool(_brd.RULES_PAGE.search("https://example.org/about/policies"))
+      and _brd._page_rank("https://example.org/district-rules", "") == 0,
+      "RULES_PAGE still matches 'policies' and a page naming rules still ranks first")
+# The veto reads the link text as well as the href — some navs hide the giveaway in one or the other.
+check(bool(_brd.SKIP_PAGE.search("Sign Up for our Newsletter"))
+      and not _brd.SKIP_PAGE.search("District Rules and Regulations"),
+      "the veto reads link text too, and leaves a rules link alone")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

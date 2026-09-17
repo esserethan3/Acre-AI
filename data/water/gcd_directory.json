@@ -4923,8 +4923,8 @@
     "square_miles":4743.0,
     "tceq_registry":"http://www15.tceq.texas.gov/crpub/index.cfm?fuseaction=iwr.viewAddnDetail&addn_id=420464692002025&rn=RN101377695"
    },
-   "rules_key":"",
-   "rules_status":"NOT_RESEARCHED",
+   "rules_key":"Middle Pecos Groundwater Conservation District",
+   "rules_status":"NO_CAP",
    "twdb_page":"https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo2.asp",
    "twdb_page_group":"H-N",
    "website":"https://www.middlepecosgcd.org/"
@@ -8610,7 +8610,7 @@
   "other_authorities":3,
   "overlay_features":101,
   "overlay_unmatched":[],
-  "rules_held":47,
+  "rules_held":48,
   "rules_matching_no_authority":[],
   "rules_restamped":"2026-09-17",
   "rules_source_incomplete":1,

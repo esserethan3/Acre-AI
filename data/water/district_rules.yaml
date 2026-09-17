@@ -220,6 +220,25 @@ districts:
     as_of: "2026-01-01"
     as_of_is_the_year_only: "the rulebook's cover says 'DECEMBER 2016 AMENDED 2026' and gives no month or day for the amendment, so this date is the year with a placeholder month and day, not a stated effective date"
     status: VERIFIED
+  "North Texas GCD":
+    production_limit_afy_per_acre: null
+    basis: "Rule 6.1: 'The District shall designate the maximum quantity of groundwater authorized to be produced on an annual basis under each Historic Use Permit and Production Permit issued by the District' under the District Act, Chapter 36, and the Desired Future Conditions established by GMA 8. The quantity is designated PER PERMIT; the rules state no formula from acreage"
+    not_per_acre: "the 68-page rulebook uses the words 'acre foot' exactly once, in its definitions ('approximately 325,851 U.S. gallons'). There is no per-acre quantity in it. A scalar written here would have been invented, not read"
+    what_binds_instead: "Rule 6.3 lets the Board create management zones and authorize total production within them; Rule 6.4 lets it impose proportional adjustment reductions to reach the desired future conditions"
+    priority_order_under_a_proportional_adjustment: "Rule 6.4(b)-(c): the Board sets aside an estimate of total EXEMPT use for the aquifer first, then allocates to HISTORIC USE permits, then to PRODUCTION permits. A new production permit is last in that order, which is what a new large user would hold"
+    new_permits_where_adjustments_are_in_force: "Rule 6.5: in a management zone where proportional adjustment is already established, a new Production Permit may issue ONLY if groundwater remains available after every adjustment to existing permits. Availability for a new user is a residual, not an allocation"
+    drought_buffer_raises_the_cap_it_does_not_cut_it: "Rule 6.2(b): on a Drought-Extreme or Drought-Exceptional declaration, affected permits' Rule 6.1 limits are 'adjusted UPWARD by fifteen percent (15%) of the maximum quantity of groundwater authorized under the permit'. This is the opposite of a drought curtailment and must not be read as one; the district's own Drought Contingency Plan conservation strategies are separately described as VOLUNTARY"
+    spacing: "Rule 4.2(b): 50 feet from the property line for all new wells in all aquifers. From an existing registered well completed in the same aquifer: 100 feet where the new well's maximum production capacity is 17.36 gpm or less; otherwise 1.2 x capacity in gpm PLUS an aquifer-specific constant — 1,175 ft Trinity (Twin Mountains), 1,700 ft Trinity (Antlers), 2,500 ft Trinity (Paluxy), 5,000 ft Woodbine. Aquifer boundaries follow the Northern Trinity and Woodbine Groundwater Availability Model"
+    spacing_is_aquifer_specific: "the constant differs by more than fourfold between Twin Mountains and Woodbine, so a spacing distance quoted without naming the aquifer is meaningless here"
+    exempt_gpm: 17.36
+    the_districts_own_conversion: "these rules equate 17.36 gpm with 25,000 gallons per day (25,000 / 1,440 minutes = 17.36). Guadalupe's rules write the same threshold as 17.5 gpm. The district's own figure is kept, not a recomputed one"
+    export: "Rule 9.3 provides for groundwater transport fees; the rate was not read in this pass"
+    counties: "Collin, Cooke and Denton, per the rulebook's own title page"
+    source_title: "North Texas Groundwater Conservation District, Rules for Water Wells in Collin, Cooke, and Denton Counties, Texas, as amended July 14, 2026 (initially adopted October 19, 2010)"
+    source_url: "http://northtexasgcd.org/"
+    adopted: "2010-10-19"
+    as_of: "2026-07-14"
+    status: NO_CAP
   "North Plains GCD":
     production_limit_afy_per_acre: 1.50
     basis: "Rule 8.3: the Allowable Annual Production limit is 1.5 acre-feet per acre per year per Groundwater Production Unit (a GPU of up to 1,600 acres); Rule 6.3 lets a reserve add up to 0.50 af/ac"

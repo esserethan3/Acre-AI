@@ -14113,6 +14113,43 @@ check("service area" in _ruls["San Patricio County GCD"]["acreage_basis"],
 check("BOTH" in _ruls["Gateway GCD"]["exempt_requires_both"],
       "Gateway's exemption needs the tract size AND the capacity limb, not either")
 
+# -------------------- North Texas: read, and NOT given a per-acre figure
+# The fourth recovered rulebook. Its limits are not attached to an acre, so it
+# is NO_CAP with the mechanism recorded rather than a scalar invented for it.
+_nt_r = _ruls.get("North Texas GCD")
+check(_nt_r and _nt_r["status"] == "NO_CAP",
+      f"North Texas is encoded as setting no per-acre cap ({_nt_r['status'] if _nt_r else 'missing'})")
+check(_nt_r and _nt_r["production_limit_afy_per_acre"] is None,
+      "  with no per-acre figure at all")
+check(_nt_r and "exactly once, in its definitions" in _nt_r["not_per_acre"],
+      "  and the entry says how it knows: the rulebook uses 'acre foot' once, defining it")
+check(_nt_r and "designate the maximum quantity" in _nt_r["basis"],
+      "what binds instead is a quantity the District designates PER PERMIT")
+
+# A DROUGHT BUFFER THAT RAISES THE CAP IS NOT A CURTAILMENT. Rule 6.2 adjusts
+# permits UPWARD by 15% in the worst drought stages. Reading it as a cut would
+# invert the district's own rule.
+check(_nt_r and "adjusted UPWARD" in _nt_r["drought_buffer_raises_the_cap_it_does_not_cut_it"],
+      "North Texas's drought buffer raises the permitted quantity by 15%, and the entry says so")
+check(_nt_r and "must not be read as one" in _nt_r["drought_buffer_raises_the_cap_it_does_not_cut_it"],
+      "  and warns against reading it as a drought curtailment")
+check(_nt_r and "VOLUNTARY" in _nt_r["drought_buffer_raises_the_cap_it_does_not_cut_it"],
+      "  keeping the district's voluntary conservation strategies apart from it")
+
+# WHERE A NEW USER SITS IN THE QUEUE.
+check(_nt_r and "last in that order" in _nt_r["priority_order_under_a_proportional_adjustment"],
+      "a new production permit is last in the proportional-adjustment order, after exempt use and historic use")
+check(_nt_r and "residual, not an allocation" in _nt_r["new_permits_where_adjustments_are_in_force"],
+      "  and in an adjusted management zone a new permit is only what is left over")
+
+# SPACING THAT MEANS NOTHING WITHOUT AN AQUIFER NAME.
+for _aq in ("1,175", "1,700", "2,500", "5,000"):
+    check(_nt_r and _aq in _nt_r["spacing"], f"  the {_aq} ft aquifer constant is carried")
+check(_nt_r and "fourfold" in _nt_r["spacing_is_aquifer_specific"],
+      "and the entry says a spacing distance quoted without its aquifer is meaningless here")
+check(_nt_r and _nt_r["exempt_gpm"] == 17.36 and "25,000 / 1,440" in _nt_r["the_districts_own_conversion"],
+      "the district's own 17.36 gpm conversion is kept rather than a recomputed one")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

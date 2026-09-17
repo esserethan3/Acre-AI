@@ -12495,6 +12495,61 @@ check(_gl.get("as_of") == "2023-11-21"
       and "follows the document over the filename" in _gl.get("two_dates_for_the_same_adoption", ""),
       "and the as_of follows the document's 21 November 2023 over the filename's 11-19-2023")
 
+# ---------------------------------------------------------------- an unread district's next step has to say WHY it is unread
+# Every NOT_RESEARCHED row used to read "locate and read the district's rules".
+# For Red River and Red Sands that is not merely vague, it is wrong: their
+# rules are downloaded and on disk, and only the scan defeats them. Sending
+# someone to locate a file already in front of them is the failure this guards.
+import importlib.util as _ilu4                             # noqa: E402
+_dt_path = os.path.join(os.path.dirname(__file__), "..", "bulk", "district_table.py")
+_dt_spec = _ilu4.spec_from_file_location("district_table", _dt_path)
+_dtm = _ilu4.module_from_spec(_dt_spec)
+_dt_spec.loader.exec_module(_dtm)
+
+_DOCS_T = {"held": {"website": "https://x", "documents": [{"names_itself_rules": True}]},
+           "nosite": {"website": "", "documents": []},
+           "refused": {"website": "https://x", "reachable": False, "reason": "the site answered HTTP 403", "documents": []},
+           "quiet": {"website": "https://x", "reachable": True, "documents": []}}
+check("unreadable" in _dtm.blocked_on("held", _DOCS_T, {"held": {"pages": None}}),
+      "a district whose document is held but unreadable is told so, not told to go and locate it")
+check("read the document already located" == _dtm.blocked_on("held", _DOCS_T, {"held": {"pages": 40}}),
+      "one whose document is held and readable is told to read it")
+check("TCEQ contact list" in _dtm.blocked_on("nosite", _DOCS_T, {}),
+      "one TWDB lists no website for is routed to the TCEQ contact list")
+check("blocked at source" in _dtm.blocked_on("refused", _DOCS_T, {}),
+      "one whose server refused is recorded as blocked at source, with the code")
+check("needs a look by hand" in _dtm.blocked_on("quiet", _DOCS_T, {}),
+      "and one whose site answers but links nothing is flagged for a manual look")
+check(_dtm.blocked_on("unknown-name", {}, {}) == _dtm.NEXT["NOT_RESEARCHED"],
+      "a district the crawl never saw keeps the generic wording, which is all that is true of it")
+
+# Against the generated table: no unread row may still carry the generic line
+# when the store knows better, and the two scans must be named as scans.
+_md = open(os.path.join(_REPO, "platform", "docs", "groundwater-districts.md"), encoding="utf-8").read()
+_unread_rows = {}
+for _l in _md.splitlines():
+    if not _l.startswith("| "):
+        continue
+    _c = [x.strip() for x in _l.strip().strip("|").split("|")]
+    if len(_c) == 7 and _c[2] == "NOT_RESEARCHED":
+        _unread_rows[_c[0]] = _c[5]
+check(len(_unread_rows) >= 30, f"the table carries {len(_unread_rows)} unread authorities")
+_generic = [n for n, s in _unread_rows.items() if s == _dtm.NEXT["NOT_RESEARCHED"]]
+check(not _generic,
+      f"none of them still says only 'locate and read the district's rules' ({len(_generic)} would)")
+for _n in ("Red River Groundwater Conservation District", "Red Sands Groundwater Conservation District"):
+    check("downloaded but unreadable" in _unread_rows.get(_n, ""),
+          f"{_n.split(' Groundwater')[0]}'s row says its rules are downloaded but unreadable")
+# The categories have to stay distinct — a blocked site is not a missing website.
+_kinds = {"unreadable": 0, "TCEQ contact list": 0, "blocked at source": 0, "look by hand": 0}
+for _s in _unread_rows.values():
+    for _k in _kinds:
+        if _k in _s:
+            _kinds[_k] += 1
+check(sum(_kinds.values()) == len(_unread_rows)
+      and all(v > 0 for v in _kinds.values()),
+      "every unread row falls in exactly one of the four categories: " + ", ".join(f"{k}={v}" for k, v in _kinds.items()))
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

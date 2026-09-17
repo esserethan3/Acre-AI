@@ -10,15 +10,15 @@ Between them their mapped boundaries cover **225 of the 254 counties**. The rest
 
 ## Where the reading stands
 
-**72 of 101 authorities are encoded** — they have an entry in `data/water/district_rules.yaml`. Of those, **71 count as rules held**: the entry answers whether the district sets a per-acre production limit. The remaining 1 is SOURCE_INCOMPLETE — encoded, read, and still unable to answer that question, which is not the same as having no limit. **32 are VERIFIED**, meaning the district's own rule text was read here and the value is quoted with its rule number; the others rest on a secondary source, an unextracted table, or a reading that found no cap. 71 held + 29 not researched + 1 incomplete = 101.
+**72 of 101 authorities are encoded** — they have an entry in `data/water/district_rules.yaml`. Of those, **72 count as rules held**: the entry answers whether the district sets a per-acre production limit. No entry currently sits in SOURCE_INCOMPLETE, the status for an authority whose rule set was partly located and read and whose located part still cannot say whether a production limit exists; that status is not the same as having no limit, and an entry can return to it. **32 are VERIFIED**, meaning the district's own rule text was read here and the value is quoted with its rule number; the others rest on a secondary source, an unextracted table, or a reading that found no cap. 72 held + 29 not researched + 0 incomplete = 101.
 
 | Rules status | Authorities | What it means |
 |---|---|---|
 | VERIFIED | 32 | the district's own rule text was read and the value is quoted with its rule |
 | PARTIAL | 1 | the rules were read and set a per-acre cap, but the figure sits in a table not yet extracted |
-| NO_CAP | 34 | the rules were read and set no per-acre production cap — **not** "production is unlimited" |
+| NO_CAP | 35 | the rules were read and set no per-acre production cap — **not** "production is unlimited" |
 | REPORTED | 4 | a secondary source or the district's summary states it; the rule text has not been read here |
-| SOURCE_INCOMPLETE | 1 | what was located is only part of the rule set — read, but it cannot answer the production question, and that is not the same as no cap |
+| SOURCE_INCOMPLETE | 0 | what was located is only part of the rule set — read, but it cannot answer the production question, and that is not the same as no cap |
 | NOT_RESEARCHED | 29 | nobody here has read this district's rules |
 
 Topic coverage across all 101 authorities — a blank is a rule nobody here has read, never a rule the district does not have:
@@ -27,11 +27,11 @@ Topic coverage across all 101 authorities — a blank is a rule nobody here has 
 |---|---:|---:|
 | production limit | 35 | 66 |
 | spacing / tract size | 19 | 82 |
-| permit threshold | 68 | 33 |
-| curtailment / moratorium | 25 | 76 |
-| export | 67 | 34 |
+| permit threshold | 69 | 32 |
+| curtailment / moratorium | 26 | 75 |
+| export | 66 | 35 |
 | management zones | 3 | 98 |
-| adopted / amended | 70 | 31 |
+| adopted / amended | 71 | 30 |
 
 ## The backlog, by authority
 
@@ -81,6 +81,7 @@ Topic coverage across all 101 authorities — a blank is a rule nobody here has 
 | Clearwater Underground Water Conservation District | 3 | NO_CAP | spacing / tract size, permit threshold, export, adopted / amended | [Clearwater UWCD Rules, approved 26 August 2026](https://cuwcd.org/about/governing-documents/) | read the remaining topics | [district site](http://www.cuwcd.org/) |
 | Coastal Bend Groundwater Conservation District | 4 | NO_CAP | permit threshold, export, adopted / amended | [Coastal Bend GCD Rules, adopted April 13 2004, effective May](https://cbgcd.com/wp-content/uploads/pdf/Rules-1.pdf) | read the remaining topics | [district site](https://www.cbgcd.com/) |
 | Coastal Plains Groundwater Conservation District | 3 | NO_CAP | permit threshold, export, adopted / amended | [Coastal Plains GCD Rules, adopted May 25 2004, amended 9-15-](https://coastalplainsgcd.com/wp-content/uploads/2025/04/CPGCD-Rules.pdf) | read the remaining topics | [district site](https://coastalplainsgcd.com/) |
+| Comal Trinity Groundwater Conservation District | 4 | NO_CAP | permit threshold, curtailment / moratorium, adopted / amended | [District Rules, Comal Trinity Groundwater Conservation Distr](https://www.comaltrinitygcd.com/rules-f4x40) | read the remaining topics | [district site](https://www.comaltrinitygcd.com/) |
 | Edwards Aquifer Authority | 12 | NO_CAP | export, adopted / amended | [Edwards Aquifer Authority Rules, effective September 22, 202](https://www.edwardsaquifer.org/) | read the remaining topics | [district site](https://www.edwardsaquifer.org/) |
 | Glasscock Groundwater Conservation District | 3 | NO_CAP | spacing / tract size, permit threshold, curtailment / moratorium, export, adopted / amended | [Rules and By-Laws of the Glasscock Groundwater Conservation ](https://www.glasscock-groundwater.org/storage/UserFileFolder/Rules_&_ByLaws_Adopted_11-19-2023.docx) | read the remaining topics | [district site](http://glasscock-groundwater.org/) |
 | Gonzales County Underground Water Conservation District | 5 | NO_CAP | permit threshold, export, adopted / amended | [GCUWCD Rules, Revision 13.0, adopted 11 November 2025](https://gcuwcd.org/rules-regulation-and-contracts) | read the remaining topics | [district site](http://www.gcuwcd.org/) |
@@ -110,7 +111,6 @@ Topic coverage across all 101 authorities — a blank is a rule nobody here has 
 | Lone Star Groundwater Conservation District | 4 | REPORTED | permit threshold, export, adopted / amended | [Rules of the Lone Star GCD, adopted 8 September 2020, amende](https://lonestargcd.org/forms-documents/) | read the district's own rule text | [district site](https://www.lonestargcd.org/) |
 | Lost Pines Groundwater Conservation District | 6 | REPORTED | production limit, permit threshold, export, adopted / amended | [Lost Pines GCD Rules Guide (6 August 2024)](https://lostpineswater.org/) | read the district's own rule text | [district site](http://www.lostpineswater.org/) |
 | Post Oak Savannah Groundwater Conservation District | 8 | REPORTED | production limit, permit threshold, export, adopted / amended | [Post Oak Savannah GCD, Summary of Rules and Management Strat](https://posgcd.org/wp-content/uploads/2024/02/Summary-of-Rules-and-Mgmt-Strategies.pdf) | read the district's own rule text | [district site](http://www.posgcd.org/) |
-| Comal Trinity Groundwater Conservation District | 4 | SOURCE_INCOMPLETE | export | [Comal Trinity GCD Rules, Chapter 1: Authority of District, P](https://www.comaltrinitygcd.com/_files/ugd/e62693_cbda1ee2968d4c02ad033bc3e6632518.pdf) | locate the remaining parts of the district's rules | [district site](https://www.comaltrinitygcd.com/) |
 | Bandera County River Authority and Groundwater District | 3 | NOT_RESEARCHED | — | — | blocked at source: the site answered HTTP 403 without a readable page | [district site](http://www.bcragd.org/) |
 | Brush Country Groundwater Conservation District | 6 | NOT_RESEARCHED | — | — | blocked at source: the site answered HTTP 406 without a readable page | [district site](https://brushcountrygcd.com/) |
 | Clear Fork Groundwater Conservation District | 5 | NOT_RESEARCHED | — | — | TWDB lists no website — route is the TCEQ contact list | [TCEQ contact list](https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=2) |

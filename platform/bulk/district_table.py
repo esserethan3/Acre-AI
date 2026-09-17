@@ -173,9 +173,16 @@ def render(rs: list[dict], meta: dict) -> str:
     A(f"**{_encoded} of {n} authorities are encoded** — they have an entry in "
       f"`data/water/district_rules.yaml`. Of those, **{_held} count as rules held**: "
       f"the entry answers whether the district sets a per-acre production limit. "
-      f"The remaining {_incomplete} is SOURCE_INCOMPLETE — encoded, read, and still unable to "
-      f"answer that question, which is not the same as having no limit. "
-      f"**{by_status.get('VERIFIED', 0)} are VERIFIED**, meaning the district's own rule text was "
+      + (f"The remaining {_incomplete} "
+         + ("is" if _incomplete == 1 else "are")
+         + " SOURCE_INCOMPLETE — encoded, read, and still unable to "
+           "answer that question, which is not the same as having no limit. "
+         if _incomplete else
+         "No entry currently sits in SOURCE_INCOMPLETE, the status for an authority whose "
+         "rule set was partly located and read and whose located part still cannot say "
+         "whether a production limit exists; that status is not the same as having no limit, "
+         "and an entry can return to it. ")
+      + f"**{by_status.get('VERIFIED', 0)} are VERIFIED**, meaning the district's own rule text was "
       f"read here and the value is quoted with its rule number; the others rest on a "
       f"secondary source, an unextracted table, or a reading that found no cap. "
       f"{_held} held + {by_status.get('NOT_RESEARCHED', 0)} not researched + {_incomplete} "

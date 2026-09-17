@@ -11591,6 +11591,45 @@ check("2(X)%" in _nh and "December 8, 2025" in _nh,
 check("not yet an adopted formula" in _nh,
       "and the example is flagged as an illustration the Board has still to set")
 
+# Panola states the statutory exemption twice, in two units, and the two do not agree. Three
+# districts now write the same 25,000 gpd floor as 17, 17.36 and 17.4 gpm; only one is exact.
+_pn = _ruls.get("Panola County Groundwater Conservation District") or {}
+check(_pn.get("status") == "NO_CAP" and _pn.get("production_limit_afy_per_acre") is None,
+      "Panola sets no per-acre or absolute production figure")
+_GPM_EXACT = 25000 / 1440.0
+_PN_GPD_FROM_GPM = 17 * 1440
+check(_PN_GPD_FROM_GPM == 24480 and 25000 - _PN_GPD_FROM_GPM == 520,
+      f"17 gpm is {_PN_GPD_FROM_GPM:,} gallons a day — {25000 - _PN_GPD_FROM_GPM} short of the 25,000 "
+      f"the same sentence allows (exact conversion {_GPM_EXACT:.3f} gpm)")
+_dis = _pn.get("the_two_limbs_of_the_exemption_disagree", "")
+check("520 gallons a day BELOW" in _dis and "which governs was not resolved here" in _dis,
+      "and the record states the gap and declines to pick a limb it cannot resolve")
+check(_pn.get("exempt_gpd") == 25000 and "not as a separate threshold" in _dis,
+      "with exempt_gpd holding the statutory floor rather than the district's rounded gpm")
+# The three roundings, checked against each other now that all three are encoded.
+_ROUNDINGS = {"Northern Trinity Groundwater Conservation District": "17.36",
+              "Lipan-Kickapoo Water Conservation District": "17.4",
+              "Panola County Groundwater Conservation District": "17"}
+_seen = [n for n, g in _ROUNDINGS.items() if n in _ruls]
+check(len(_seen) == 3 and abs(17.36 - _GPM_EXACT) < abs(17.4 - _GPM_EXACT)
+      and abs(17.36 - _GPM_EXACT) < abs(17.0 - _GPM_EXACT),
+      "of the three districts writing the 25,000 gpd floor as a rate, 17.36 is nearest the exact "
+      f"{_GPM_EXACT:.3f}; 17.4 rounds up and 17 rounds down")
+# 10 ft per gpm is a distance, not an allowance, and the district's example checks out.
+check(_pn.get("rate_limit_ft_per_gpm_from_wells") == 10 and 60 * 10 == 600
+      and "must sit 600 feet" in _pn.get("spacing_scales_with_capacity", ""),
+      "Panola's 10 ft per gpm spacing reproduces its own 60 gpm / 600 ft example")
+check("never how much it may produce" in _pn.get("spacing_scales_with_capacity", "")
+      and "cannot be converted to acre-feet" in _pn["spacing_scales_with_capacity"],
+      "and is recorded as a placement rule, not a production allowance")
+# The frac-water carve-out is an exemption from permitting, not a statement about volume.
+check("an exemption from PERMITTING, not evidence that the water is unlimited"
+      in _pn.get("oil_and_gas_carve_out", ""),
+      "the hydraulic-fracturing carve-out is recorded as a permitting exemption only")
+# "Shall impose" is rarer than "may" and worth holding.
+check("SHALL impose" in _pn.get("export", "") and "was not read here" in _pn["export"],
+      "Panola's transport fee is recorded as mandatory in principle with its actual rate unread")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

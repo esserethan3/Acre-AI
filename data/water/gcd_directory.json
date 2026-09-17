@@ -1523,7 +1523,7 @@
     "tceq_registry":""
    },
    "rules_key":"Comal Trinity Groundwater Conservation District",
-   "rules_status":"SOURCE_INCOMPLETE",
+   "rules_status":"NO_CAP",
    "twdb_page":"https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo1.asp",
    "twdb_page_group":"A-G",
    "website":"https://www.comaltrinitygcd.com/"
@@ -8610,10 +8610,10 @@
   "other_authorities":3,
   "overlay_features":101,
   "overlay_unmatched":[],
-  "rules_held":71,
+  "rules_held":72,
   "rules_matching_no_authority":[],
   "rules_restamped":"2026-09-17",
-  "rules_source_incomplete":1,
+  "rules_source_incomplete":0,
   "source":"Texas Water Development Board \u2014 Groundwater Conservation District Information",
   "source_urls":{
    "A-G":"https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo1.asp",

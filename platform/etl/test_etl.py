@@ -11235,12 +11235,15 @@ check(all("was not read" in _ruls[n]["read_only_volume_one"] for n in _partial_r
 
 # ---- a part of a rule set is not a rule set
 #
-# Comal Trinity publishes its rules one chapter at a time and only two chapters
-# were found, neither carrying a production provision. That is not NO_CAP: no
-# document was read that could set a cap. SOURCE_INCOMPLETE says so, and the
-# headline coverage count must not absorb it.
+# Comal Trinity publishes its rules one chapter at a time. While only two
+# chapters had been found, neither carrying a production provision, the entry
+# was SOURCE_INCOMPLETE: that is not NO_CAP, because no document had been read
+# that could set a cap. The tier stays defined and enforced whether or not any
+# district currently sits in it — an entry can return to it — so these checks
+# are written against whatever occupies it rather than against a fixed name.
 _inc = {n: r for n, r in _ruls.items() if r.get("status") == "SOURCE_INCOMPLETE"}
-check(_inc, f"the incomplete-source tier exists and is used ({sorted(_inc)})")
+check("SOURCE_INCOMPLETE" in _dtab.STATUS_ORDER and _dtab.NEXT.get("SOURCE_INCOMPLETE"),
+      "the incomplete-source tier stays defined, and says what would close it, occupied or not")
 for _n, _r in _inc.items():
     check(_r.get("production_limit_afy_per_acre") is None and _r.get("why_not_researched"),
           f"{_n.split()[0]} carries no figure and says why its null is the absence of a document")
@@ -12900,6 +12903,75 @@ for _n, _e in (("Red River Groundwater Conservation District", _rr),
     _urls = [d["url"] for d in (_pass[_n].get("passed_over") or [])]
     check(_e["source_url"] in _urls,
           f"{_n.split(' Ground')[0]}'s source_url is the document the crawl actually held")
+
+# ------------------------------------------- Comal Trinity: the whole rule set
+# The entry that spent longest at SOURCE_INCOMPLETE. Two chapters had been
+# located; the district publishes each chapter as its own PDF behind a Wix page
+# served at a mangled path, so the crawl reached 1 and 8 and stopped. With all
+# eleven chapters read the answer is NO_CAP — and NO_CAP is the claim that most
+# needs its scope stated, because a district created out of a Priority
+# Groundwater Management Area designation setting no volume limit reads, wrongly,
+# as permission to pump.
+_ct = _ruls.get("Comal Trinity Groundwater Conservation District") or {}
+check(_ct.get("status") == "NO_CAP",
+      f"Comal Trinity's rules were read to the end and set no production limit ({_ct.get('status')})")
+check(_ct.get("production_limit_afy_per_acre") is None,
+      "  and NO_CAP carries no per-acre number, because no rule states one")
+# The reading is only worth the status if the set it read was complete. Eleven
+# chapters, numbered 1 to 11 with no gap, is what makes "none of them caps
+# production" a finding instead of the same partial read under a better name.
+_ct_basis = _ct.get("basis") or ""
+check("eleven chapters" in _ct_basis and "complete rule set" in _ct_basis,
+      "the basis says the complete set was read, not a sample of it")
+_ct_nums = [_i for _i in range(1, 12) if _re.search(rf"(?<!\d){_i} [A-Z]", _ct_basis)]
+check(len(_ct_nums) == 11,
+      f"and lists all eleven chapters by number with no gap ({len(_ct_nums)} found)")
+check("no production-limits chapter" in _ct_basis,
+      "  saying explicitly that the missing chapter is missing from the rules, not from the reading")
+# NO_CAP never means unlimited water. The entry must carry the constraints that
+# do bind, or the status is read as an entitlement.
+_ct_scope = _ct.get("what_no_cap_means_here") or ""
+check("not that production is unlimited" in _ct_scope,
+      "the entry states what NO_CAP does not mean before anything else")
+for _frag, _why in (("registered", "registration still binds"),
+                    ("spacing", "spacing still binds"),
+                    ("metered", "production is still metered"),
+                    ("fees", "and still charged")):
+    check(_frag in _ct_scope, f"  {_why}")
+check("7.2(1)" in _ct_scope and "drawdown goals" in _ct_scope,
+      "  and the Board's discretionary power to tighten spacing for drawdown is quoted with its rule number")
+# The 25,000 gpd line is a statutory exemption threshold that splits the
+# APPLICATION and the FEE. Reading it as a volume a well may produce would turn
+# a paperwork boundary into an entitlement.
+check(_ct.get("exempt_gpd") == 25000, "the statutory 25,000 gpd threshold is recorded")
+_ct_thr = _ct.get("the_threshold_splits_the_application_not_the_entitlement") or ""
+check("5.3" in _ct_thr and "5.4" in _ct_thr,
+      "  and is recorded as the line between Rules 5.3 and 5.4, which is what the rules use it for")
+check("$400" in _ct_thr and "$1,500" in _ct_thr,
+      "  with the two application fees it selects between")
+# An exemption's applicability is part of the exemption.
+_ct_fee = _ct.get("production_fee_exemptions") or ""
+check("regardless of lot land size" in _ct_fee,
+      "the domestic/livestock fee exemption keeps the district's own words on acreage, which set no minimum tract")
+check("11.3" in _ct_fee, "  and cites the rule it comes from")
+# Absence of a drought ladder is itself a finding, and must not be silence.
+check("no moratorium" in (_ct.get("moratorium") or "") and "eleven chapters" in (_ct.get("moratorium") or ""),
+      "the absence of any curtailment schedule is stated against the whole set, not left blank")
+# Where the documents came from, and why the earlier read fell short.
+_ct_how = _ct.get("how_the_full_set_was_located") or ""
+check("/rules-f4x40" in _ct_how and "SOURCE_INCOMPLETE" in _ct_how,
+      "the entry records the path the rules actually sit at and why the earlier crawl missed them")
+check(_ct.get("source_url", "").startswith("https://www.comaltrinitygcd.com/"),
+      "  and the source url is the district's own site")
+check(_ct.get("as_of") == "2020-10-19" and "October 19" in (_ct.get("the_adoption_date_comes_from_the_rules_page") or ""),
+      "the as_of is the adoption date the district states for the set, and says where that date comes from")
+# A status change must record its own evidence, so the move is auditable rather
+# than a coverage number going up.
+check("the status moved because the evidence did" in (_ct.get("what_changed_from_source_incomplete") or "").lower(),
+      "and the move out of SOURCE_INCOMPLETE says what changed")
+# The PGMA context is why the absence is worth stating at all.
+check("Priority Groundwater Management Area" in (_ct.get("district_context") or ""),
+      "the district's PGMA origin is recorded, which is what makes the absent cap a finding")
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

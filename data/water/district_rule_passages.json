@@ -2678,6 +2678,186 @@
    "read_on":"2026-09-17",
    "readable":true
   },
+  "Guadalupe County Groundwater Conservation District":{
+   "about_groundwater":"says groundwater 129 times",
+   "characters":190293,
+   "counties":[
+    "Bexar",
+    "Caldwell",
+    "Guadalupe"
+   ],
+   "document_url":"https://drive.google.com/uc?export=download&id=1yxJoq7XfXI_RAXHY7rLg6cdTAWVs6enc",
+   "download":"3,071,053 bytes",
+   "draft_marks":[],
+   "found_on":"https://www.gcgcd.org/",
+   "link_text":"GCGCD Rules",
+   "looks_like_a_draft":false,
+   "other_documents_named_rules":[
+    {
+     "link_text":"Proposed Rule Change",
+     "url":"https://drive.google.com/uc?export=download&id=1RKfsPHwIp-5ZsqcREYf0lXkgFSwnqX5s"
+    }
+   ],
+   "pages":72,
+   "passages":{
+    "adopted":[
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"Adopted June 12, 2025",
+      "page":1,
+      "passage":"RULES OF THE GUADALUPE COUNTY GROUNDWATER CONSERVATION DISTRICT Adopted June 12, 2025 Effective August 1, 2025 200 North Austin Street, Suite 301 Seguin, Texas 78155 P.O. Box 1221 Seguin, Texas",
+      "rule_number_above":null
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"Effective August 1, 2025",
+      "page":4,
+      "passage":"\u201cASR Recovery Well\u201d means a well used for the recovery of water from a geologic formation as part of an ASR Project. GUADALUPE COUNTY GCD RULES Effective August 1, 2025 Page 4 of 64 h. \u201cBeneficial Use\u201d or \u201cUse for a Beneficial Purpose\u201d shall mean use for: 1. agricultural, gardening,",
+      "rule_number_above":"6"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"Effective August 1, 2025",
+      "page":5,
+      "passage":"2011, 82nd Legislature, Regular Session, Ch. 70, and as codified in Texas Special Districts Local Laws Code Chapter 8833. GUADALUPE COUNTY GCD RULES Effective August 1, 2025 Page 5 of 64 q. \u201cDistrict office\u201d means the office and headquarters of the District. The location of the District offic",
+      "rule_number_above":"3"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"Effective August 1, 2025",
+      "page":6,
+      "passage":"strict for beneficial use in accordance with the Desired Future Condition of a particular aquifer and is a statutory term GUADALUPE COUNTY GCD RULES Effective August 1, 2025 Page 6 of 64 used in some literature but that was replaced by the term \u201cModeled Available Groundwater.\u201d aa.",
+      "rule_number_above":"3"
+     }
+    ],
+    "exempt_well":[
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"25,000 gallons",
+      "page":14,
+      "passage":"ater for livestock or poultry that is either drilled, completed, or equipped so that it is incapable of producing more than 25,000 gallons of groundwater a day; 2. the drilling of a water well used solely to supply water for a rig that",
+      "rule_number_above":"1"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"exempt well",
+      "page":25,
+      "passage":"i. Fees: See Section 10 below. RULE 5.4 SPACING AND PRODUCTION REQUIREMENTS: This rule establishes the spacing and production requirements for non-exempt wells and the amount of water rights that must be committed within a certain radius of each the well(s) associated with a production permit application.",
+      "rule_number_above":"5.4"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"25,000 gallons",
+      "page":29,
+      "passage":"any previous rate of production of such well, or change the intended use of a well, if the production from the well will be greater than 25,000 gallons per day or 17.5 gallons per minute, without first having made an application to the District and having been granted a perm",
+      "rule_number_above":"5.6"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"25,000 gallons",
+      "page":30,
+      "passage":"well maybe capped according to Rule 6.4 herein; or 3. properly equipped in such a manner that it cannot produce more than 25,000 gallons per day, or 17.5 gallons per minute. RULE 5.7 PERMIT AMENDMENTS: a. A permit amendment is required prior to any deviation from the per",
+      "rule_number_above":"3"
+     }
+    ],
+    "export":[
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"export",
+      "page":8,
+      "passage":"action, hearing, or proceeding. uu. \u201cTransportation Facility\u201d means any facility constructed for the purpose of exporting groundwater beyond the District\u2019s boundaries. vv. \u201cTWDB\u201d means the Texas Water Development Board. ww. \u201cWaste\u201d 1 as used",
+      "rule_number_above":"3"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"outside the District",
+      "page":17,
+      "passage":"pated effect of the proposed production on the quantity and quality of water available for future use both inside and outside the District; (xi) provide information showing the anticipated effect of the proposed production on the quantity an",
+      "rule_number_above":"4"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"export",
+      "page":37,
+      "passage":"mplies with the applicable requirements of the District as described by this rule. h. The District may not assess a production fee or export fee or surcharge for groundwater recovered from an ASR recovery well, except to the extent that the amount of groundwater rec",
+      "rule_number_above":"3"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"EXPORT",
+      "page":63,
+      "passage":"is rule exceed $500.00, the District may invoice the applicant for these additional costs, and the applicant shall pay the invoiced amount. RULE 10.3 FEES FOR EXPORT OF GROUNDWATER OUT OF THE DISTRICT: a. The District may impose a reasonable fee or surcharge for the export of groundwater out of th",
+      "rule_number_above":"10.3"
+     }
+    ],
+    "production_limit":[
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"maximum annual production",
+      "page":32,
+      "passage":"ring the historic use claim. A person that files a notice and application of historic use with the District may produce evidence of the maximum annual production during any consecutive 12-month period prior to August 11, 2004. Proof of production prior to November 6, 1978",
+      "rule_number_above":"5.9"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"maximum production",
+      "page":35,
+      "passage":"d the TCEQ. RULE 6.6 DRILLER\u2019S LOG, CASING AND PUMP DATA: Complete records must be kept and reports thereof made to the District concerning the drilling, maximum production potential, equipping and completion of all wells drilled in the District. Such records must include an accurate Driller\u2019s log, any mechanical",
+      "rule_number_above":"6.6"
+     }
+    ],
+    "spacing_and_tract":[
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"spacing",
+      "page":10,
+      "passage":"er, that Section 36.002 does not prohibit the District from limiting or prohibiting the drilling of a well for failure or inability to comply with minimum well spacing or tract size requirements adopted by the District; affect the ability of the District to regulate groundwater production as authorized under Section 36",
+      "rule_number_above":"5"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"SPACING",
+      "page":25,
+      "passage":"ced and shall make those records available for inspection by the District if requested. i. Fees: See Section 10 below. RULE 5.4 SPACING AND PRODUCTION REQUIREMENTS: This rule establishes the spacing and production requirements for non-exempt wells and the amount of water rights that must",
+      "rule_number_above":"6"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"Spacing",
+      "page":26,
+      "passage":"proved, may touch, but not overlap (see depiction #2). GUADALUPE COUNTY GCD RULES Effective August 1, 2025 Page 25 of 64 b. Wilcox Wells Spacing: Around any proposed or existing Wilcox well, a circle with a radius of four (4) lateral feet times the average projected productive g",
+      "rule_number_above":"5.4"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"spacing",
+      "page":27,
+      "passage":"ount of water rights and must also meet every other rule requirement of this District concerning well production, except for rules concerning spacing and setbacks. i. Permitted wells, regardless of the formation produced or of the stipulations of the relevant permit, shall never, in an",
+      "rule_number_above":"5.4"
+     }
+    ]
+   },
+   "read_on":"2026-09-17",
+   "readable":true
+  },
   "Headwaters Groundwater Conservation District":{
    "about_groundwater":"says groundwater 166 times",
    "characters":155490,
@@ -9273,8 +9453,8 @@
   "a_draft_is_not_a_rule":"a document can call itself rules and still be a proposal. One district's site posts a set of proposed rules carrying an outside commenter's redlines; its per-acre figures are a suggestion, not law. Any district flagged here is excluded from encoding until an adopted version is read. An empty flag is not proof of adoption \u2014 it means nothing in what was read says otherwise.",
   "a_per_acre_quantity_is_not_a_cap":"the count above is of documents that state some quantity per acre anywhere in the text. Several of those are not production caps: an application threshold, a historic-use allocation, an irrigation entitlement attached to existing rights. Which one a district's figure is has to be read.",
   "built":"2026-09-17",
-  "districts":57,
-  "documents_read":55,
+  "districts":58,
+  "documents_read":56,
   "how_the_document_is_chosen":"a site can post a dozen documents that all name themselves rules. They are ranked by title and URL before anything is downloaded: a proposal sorts last, then a document ABOUT the rules (a clause-by-clause comparison, a question-and-answer sheet, a stakeholder deck), then an amendment, which carries the sections that changed and not the ones that did not; a title saying the document is adopted, amended or in effect sorts first. Ties keep the order the site listed. What is read is then checked for the word groundwater, because a county website files its district's rules beside a rules-of-decorum sheet and a pet ordinance; a document that fails that check is recorded under passed_over and the next candidate is opened.",
   "index":"data/water/district_rule_docs.json",
   "looks_like_a_draft":[],
@@ -9289,6 +9469,6 @@
   "version":"district-rule-passages-4",
   "what_a_passage_is_not":"a candidate for a person to read, not a district's rule. One page can carry a definition, a superseded limit, an exception and the operative cap, and a regex cannot tell them apart. The rule number beside a passage is the nearest numbered heading above it in the extracted text \u2014 a lead, not a citation, and wrong wherever a table or a two-column page breaks the order.",
   "with_a_per_acre_quantity":25,
-  "with_a_production_passage":52
+  "with_a_production_passage":53
  }
 }

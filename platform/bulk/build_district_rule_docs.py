@@ -199,7 +199,18 @@ def discover(site: str, pause: float = PAUSE_S, max_pages: int = 6) -> dict:
         # all), so it is admitted on its label instead, which is the filename
         # the page gives a screen reader.
         for url, label in _links(page_text, page_url):
-            if not DOC_EXT.search(url) or url in seen_docs:
+            # A Drive viewer link carries no file extension, so requiring one
+            # here silently dropped a whole class of rulebook: Guadalupe County
+            # links "GCGCD Rules" — its adopted 71-page rules — as a plain
+            # anchor to drive.google.com/file/d/…/view, and the district read as
+            # publishing nothing. The embed branch below already resolved Drive
+            # links; a link is the same document reached the same public way.
+            drive = _drive_download(url)
+            if drive:
+                url = drive
+            elif not DOC_EXT.search(url):
+                continue
+            if url in seen_docs:
                 continue
             if SKIP_TEXT.search(label) or SKIP_TEXT.search(url.rsplit("/", 1)[-1]):
                 continue

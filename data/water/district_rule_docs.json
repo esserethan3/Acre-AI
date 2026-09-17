@@ -2462,17 +2462,17 @@
     {
      "role":"home",
      "status":200,
-     "url":"http://www.louwcd.org/"
+     "url":"http://louwcd.org/"
     },
     {
      "role":"rules-page",
      "status":200,
-     "url":"http://www.louwcd.org/approved-rules.html"
+     "url":"http://louwcd.org/approved-rules.html"
     },
     {
      "role":"rules-page",
      "status":200,
-     "url":"http://www.louwcd.org/district-management-plan.html"
+     "url":"http://louwcd.org/district-management-plan.html"
     }
    ],
    "reachable":true,
@@ -2797,7 +2797,19 @@
     "Dawson",
     "Gaines"
    ],
-   "documents":[],
+   "documents":[
+    {
+     "bytes":108844,
+     "content_type":"application/octet-stream",
+     "embedded":true,
+     "found_on":"https://www.mesauwcd.org/",
+     "last_modified":"Wed, 20 Nov 2024 03:44:01 GMT",
+     "link_text":"Drive, Microsoft Word - Mesa Rules 2014 (final).docx.pdf",
+     "names_itself_rules":true,
+     "status":200,
+     "url":"https://drive.google.com/uc?export=download&id=0B3GS55KDh1EDcmtCSTc5Ty02a2s&resourcekey=0-juqBr2cFjkppE0Z8zZfAMw"
+    }
+   ],
    "kind":"groundwater conservation district",
    "looked_at":"2026-09-17",
    "pages":[
@@ -5431,7 +5443,7 @@
   "authorities_looked_at":86,
   "built":"2026-09-17",
   "directory":"data/water/gcd_directory.json",
-  "documents":264,
+  "documents":265,
   "method":"home page plus up to five pages the district's own navigation labels rules, regulations or regulatory, governing or government documents, ordinances, bylaws, a management plan, permitting, policies, legal or documents; the pages a link calls rules are followed first, then the rules-adjacent ones, then the generic; same site only; one request at a time with a pause; HTTP HEAD for each candidate's size. NOTHING IS DOWNLOADED and no rule is extracted.",
   "source":"each groundwater authority's own website, entered from the URL TWDB publishes for it",
   "unreachable":{
@@ -5452,11 +5464,11 @@
    "Rolling Plains Groundwater Conservation District":"ConnectionError: HTTPConnectionPool(host='www.rpgcd.org', port=80): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTP",
    "Starr County Drainage and Groundwater Conservation District":"TWDB's directory lists no website for this authority"
   },
-  "version":"district-rule-docs-3",
+  "version":"district-rule-docs-4",
   "what_a_candidate_is_not":"a candidate is a document the district's own page links under a rules-ish label. That is a lead, not a verified rule source: the file may be an old vintage, a summary, or a management plan rather than the adopted rules. Nothing enters data/water/district_rules.yaml until the text is read and the value is quoted with its rule number.",
-  "with_a_document_naming_itself_rules":56,
-  "with_any_candidate":57,
-  "with_no_candidate":29,
+  "with_a_document_naming_itself_rules":57,
+  "with_any_candidate":58,
+  "with_no_candidate":28,
   "with_no_candidate_means":"no document this crawl could see from those pages, not that the district publishes no rules; a district that posts its rules behind a search form, a viewer or a login is counted here"
  }
 }

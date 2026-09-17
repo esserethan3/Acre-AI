@@ -12,24 +12,24 @@ Between them their mapped boundaries cover **225 of the 254 counties**. The rest
 
 | Rules status | Authorities | What it means |
 |---|---|---|
-| VERIFIED | 30 | the district's own rule text was read and the value is quoted with its rule |
+| VERIFIED | 31 | the district's own rule text was read and the value is quoted with its rule |
 | PARTIAL | 1 | the rules were read and set a per-acre cap, but the figure sits in a table not yet extracted |
 | NO_CAP | 33 | the rules were read and set no per-acre production cap — **not** "production is unlimited" |
 | REPORTED | 4 | a secondary source or the district's summary states it; the rule text has not been read here |
 | SOURCE_INCOMPLETE | 1 | what was located is only part of the rule set — read, but it cannot answer the production question, and that is not the same as no cap |
-| NOT_RESEARCHED | 32 | nobody here has read this district's rules |
+| NOT_RESEARCHED | 31 | nobody here has read this district's rules |
 
 Topic coverage across all 101 authorities — a blank is a rule nobody here has read, never a rule the district does not have:
 
 | Rule topic | Held | Open |
 |---|---:|---:|
-| production limit | 33 | 68 |
-| spacing / tract size | 16 | 85 |
+| production limit | 34 | 67 |
+| spacing / tract size | 17 | 84 |
 | permit threshold | 67 | 34 |
-| curtailment / moratorium | 22 | 79 |
-| export | 66 | 35 |
+| curtailment / moratorium | 23 | 78 |
+| export | 67 | 34 |
 | management zones | 2 | 99 |
-| adopted / amended | 67 | 34 |
+| adopted / amended | 68 | 33 |
 
 ## The backlog, by authority
 
@@ -52,6 +52,7 @@ Topic coverage across all 101 authorities — a blank is a rule nobody here has 
 | Llano Estacado Underground Water Conservation District | 5 | VERIFIED | production limit, permit threshold, export | [Rules of the Llano Estacado UWCD](https://llanoestacadounderground.org/) | read the remaining topics | [district site](http://www.llanoestacadouwcd.org/index.html) |
 | McMullen Groundwater Conservation District | 3 | VERIFIED | production limit, permit threshold, export, adopted / amended | [McMullen GCD approved rules, effective September 26, 2012](https://img1.wsimg.com/blobby/go/482775b2-b714-4a6b-8a43-392bbbd0e8b8/downloads/McMullen%20GCD%20approved%20rules%209_26_2012.pdf) | read the remaining topics | [district site](https://www.mcmullengcd.org/) |
 | Medina County Groundwater Conservation District | 4 | VERIFIED | production limit, permit threshold, export, adopted / amended | [Medina County GCD Rules, including amendments adopted throug](https://www.medinagcd.org/) | read the remaining topics | [district site](https://medinagwcd.org/) |
+| Mesa Underground Water Conservation District | 3 | VERIFIED | production limit, spacing / tract size, curtailment / moratorium, export, adopted / amended | [Rules of Mesa Underground Water Conservation District, amend](https://drive.google.com/file/d/0B3GS55KDh1EDcmtCSTc5Ty02a2s/preview?resourcekey=0-juqBr2cFjkppE0Z8zZfAMw) | read the remaining topics | [district site](https://www.mesauwcd.org/) |
 | Mid-East Texas Groundwater Conservation District | 9 | VERIFIED | production limit, permit threshold, export, adopted / amended | [Mid-East Texas GCD Rules, effective October 24, 2023](https://metgcd.org/) | read the remaining topics | [district site](http://www.metgcd.org) |
 | Middle Trinity Groundwater Conservation District | 15 | VERIFIED | production limit, permit threshold, export, adopted / amended | [Middle Trinity GCD Rules, amended 13 November 2025](https://www.middletrinitygcd.org/rules) | read the remaining topics | [district site](https://www.middletrinitygcd.org/) |
 | North Plains Groundwater Conservation District | 10 | VERIFIED | production limit, permit threshold, export, adopted / amended | [North Plains GCD District Rules, adopted 13 August 2025, eff](https://northplainsgcd.org/aquifer-management-rules/district-rules/) | read the remaining topics | [district site](http://www.northplainsgcd.org/) |
@@ -124,7 +125,6 @@ Topic coverage across all 101 authorities — a blank is a rule nobody here has 
 | Live Oak Underground Water Conservation District | 5 | NOT_RESEARCHED | — | — | site answers but links no rules document — needs a look by hand | [district site](http://louwcd.org/) |
 | Lone Wolf Groundwater Conservation District | 6 | NOT_RESEARCHED | — | — | site answers but links no rules document — needs a look by hand | [district site](http://www.lonewolfgwcd.org/) |
 | Menard County Underground Water District | 2 | NOT_RESEARCHED | — | — | TWDB lists no website — route is the TCEQ contact list | [TCEQ contact list](https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=9) |
-| Mesa Underground Water Conservation District | 3 | NOT_RESEARCHED | — | — | site answers but links no rules document — needs a look by hand | [district site](https://www.mesauwcd.org/) |
 | Mesquite Groundwater Conservation District | 7 | NOT_RESEARCHED | — | — | blocked at source: ConnectionError: HTTPConnectionPool(host='mesquitegcd.org', port=80):  | [district site](http://mesquitegcd.org/) |
 | North Texas Groundwater Conservation District | 7 | NOT_RESEARCHED | — | — | site answers but links no rules document — needs a look by hand | [district site](http://northtexasgcd.org/) |
 | Pineywoods Groundwater Conservation District | 9 | NOT_RESEARCHED | — | — | blocked at source: the site answered HTTP 403 without a readable page | [district site](http://www.pgcd.org/) |

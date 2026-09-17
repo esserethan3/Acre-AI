@@ -14,22 +14,22 @@ Between them their mapped boundaries cover **225 of the 254 counties**. The rest
 |---|---|---|
 | VERIFIED | 26 | the district's own rule text was read and the value is quoted with its rule |
 | PARTIAL | 1 | the rules were read and set a per-acre cap, but the figure sits in a table not yet extracted |
-| NO_CAP | 19 | the rules were read and set no per-acre production cap — **not** "production is unlimited" |
+| NO_CAP | 20 | the rules were read and set no per-acre production cap — **not** "production is unlimited" |
 | REPORTED | 4 | a secondary source or the district's summary states it; the rule text has not been read here |
 | SOURCE_INCOMPLETE | 1 | what was located is only part of the rule set — read, but it cannot answer the production question, and that is not the same as no cap |
-| NOT_RESEARCHED | 50 | nobody here has read this district's rules |
+| NOT_RESEARCHED | 49 | nobody here has read this district's rules |
 
 Topic coverage across all 101 authorities — a blank is a rule nobody here has read, never a rule the district does not have:
 
 | Rule topic | Held | Open |
 |---|---:|---:|
 | production limit | 29 | 72 |
-| spacing / tract size | 6 | 95 |
-| permit threshold | 49 | 52 |
-| curtailment / moratorium | 4 | 97 |
-| export | 51 | 50 |
+| spacing / tract size | 7 | 94 |
+| permit threshold | 50 | 51 |
+| curtailment / moratorium | 5 | 96 |
+| export | 52 | 49 |
 | management zones | 1 | 100 |
-| adopted / amended | 49 | 52 |
+| adopted / amended | 50 | 51 |
 
 ## The backlog, by authority
 
@@ -75,6 +75,7 @@ Topic coverage across all 101 authorities — a blank is a rule nobody here has 
 | Edwards Aquifer Authority | 12 | NO_CAP | export, adopted / amended | [Edwards Aquifer Authority Rules, effective September 22, 202](https://www.edwardsaquifer.org/) | read the remaining topics | [district site](https://www.edwardsaquifer.org/) |
 | Gonzales County Underground Water Conservation District | 5 | NO_CAP | permit threshold, export, adopted / amended | [GCUWCD Rules, Revision 13.0, adopted 11 November 2025](https://gcuwcd.org/rules-regulation-and-contracts) | read the remaining topics | [district site](http://www.gcuwcd.org/) |
 | Hemphill County Underground Water Conservation District | 3 | NO_CAP | permit threshold, export, adopted / amended | [Hemphill County UWCD Master Rules, including amendments adop](https://www.hemphilluwcd.org/wp-content/uploads/2025/12/MASTER-RULES-FINAL-DECEMBER-2025.pdf) | read the remaining topics | [district site](http://www.hemphilluwcd.org/) |
+| Hickory Underground Water Conservation District No. 1 | 8 | NO_CAP | spacing / tract size, permit threshold, curtailment / moratorium, export, adopted / amended | [Hickory Underground Water Conservation District No. 1, Amend](https://www.hickoryuwcd.org/files/3fa4fcdb4/Final+Rules+Adopted+March+26+2026.pdf) | read the remaining topics | [district site](https://hickoryuwcd.org) |
 | Kimble County Groundwater Conservation District | 2 | NO_CAP | permit threshold, export, adopted / amended | [Kimble County GCD Rules and Regulations, adopted 6 June 2022](https://kimblecountygcd.org/) | read the remaining topics | [district site](http://www.kimblecountygcd.org/) |
 | Kinney County Groundwater Conservation District | 4 | NO_CAP | permit threshold, export, adopted / amended | [Kinney County GCD Rules, adopted December 16, 2025](https://www.kinneycountygcd.org/files/a7170d699/KCGCD+Rules+12.16.2025.pdf) | read the remaining topics | [district site](https://www.kinneycountygcd.org/) |
 | Lower Trinity Groundwater Conservation District | 8 | NO_CAP | spacing / tract size, permit threshold, curtailment / moratorium, export, adopted / amended | [Lower Trinity Groundwater Conservation District, District Ru](https://www.waterwells.info/_files/ugd/125bf6_6a31891c74354edc9688b0c1b614f33d.pdf) | read the remaining topics | [district site](https://www.waterwells.info/) |
@@ -104,7 +105,6 @@ Topic coverage across all 101 authorities — a blank is a rule nobody here has 
 | Goliad County Groundwater Conservation District | 4 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](http://www.goliadcogcd.org) |
 | Guadalupe County Groundwater Conservation District | 3 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](http://gcgcd.org) |
 | Harris-Galveston Subsidence District | 7 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](https://hgsubsidence.org/) |
-| Hickory Underground Water Conservation District No. 1 | 8 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](https://hickoryuwcd.org) |
 | Hill Country Underground Water Conservation District | 5 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](https://www.hcuwcd.org/) |
 | Hudspeth County Underground Water Conservation District No. 1 | 1 | NOT_RESEARCHED | — | — | locate and read the district's rules | [TCEQ contact list](https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=6) |
 | Irion County Water Conservation District | 3 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](http://www.irionwcd.org/) |

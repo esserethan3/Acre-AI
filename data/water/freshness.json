@@ -6,12 +6,12 @@
    "FRESH":28,
    "NO_DATE":2,
    "ONE_OFF":5,
-   "UNDECLARED":16
+   "UNDECLARED":17
   },
   "declarations":"data/water/freshness.yaml",
   "failures_read_from":"the fetchers' own manifests under data/water/raw/, which are not in git; where they are absent the failures recorded in this file at the last build are carried forward, so a checkout that never ran the fetchers reports the known gaps rather than none",
   "note":"published, retrieved and refreshed are three different dates and are never merged. A recheck interval is this platform's decision, not the source's promise.",
-  "stores":52
+  "stores":53
  },
  "stores":[
   {
@@ -101,6 +101,28 @@
    "store":"disposal_wells.json",
    "superseded_by":"",
    "version":"disposal-1"
+  },
+  {
+   "age_days":0,
+   "basis":"undeclared",
+   "basis_note":"",
+   "builder":"python3 platform/bulk/build_district_fees.py",
+   "bytes":100813,
+   "derived":false,
+   "failures":{},
+   "note":"",
+   "one_off":false,
+   "present":true,
+   "published":"",
+   "recheck_days":180,
+   "refreshed":"2026-09-17",
+   "retrieved":"2026-09-17",
+   "source":"derived from the district rules documents already held (fetch_district_rules.py)",
+   "source_cadence":"undeclared",
+   "status":"UNDECLARED",
+   "store":"district_fees.json",
+   "superseded_by":"",
+   "version":"district-fees-1"
   },
   {
    "age_days":1,
@@ -1150,7 +1172,7 @@
    "basis":"not a source \u2014 rebuild it whenever any store above is refreshed",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_water_county_coverage.py",
-   "bytes":207445,
+   "bytes":222182,
    "derived":true,
    "failures":{},
    "note":"",

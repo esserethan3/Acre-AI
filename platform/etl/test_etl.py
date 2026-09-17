@@ -13387,6 +13387,109 @@ check(_pum["not_ingested"]["dataset"].endswith("iuez-sv34.json") and "not water 
 check("named ccn_no but PUC labels it a Registration Number" in _pum["not_ingested"]["why_not"],
       "  including that its key field is not the same identifier despite the column name")
 
+# --------------------------- what district rules say about production fees
+# The store most likely to publish a number that is not what it looks like. A
+# dollar figure in a rulebook is as often a statutory CEILING as an adopted
+# rate, and the two are written almost identically.
+_df = json.load(open(os.path.join(_REPO, "data", "water", "district_fees.json"), encoding="utf-8"))
+_dfm, _dff = _df["meta"], _df["districts"]
+check(_dfm["version"] == "district-fees-1", "the district fee store is built and versioned")
+check(len(_dff) > 40, f"it classifies every district whose rules are held and readable ({len(_dff)})")
+check(sum(_dfm["by_finding"].values()) == len(_dff), "and every district carries exactly one finding")
+check(set(_dfm["by_finding"]) <= set(_dfm["finding_meanings"]), "every finding used is a defined one")
+check(all(_r["finding"] in _dfm["finding_meanings"] for _r in _dff.values()),
+      "and no record carries a finding the store does not define")
+
+# A CEILING IS NOT A FEE. This is the whole point of the store.
+_flim = " ".join(_dfm["limitations"])
+check("A CEILING IS NOT A FEE" in _flim, "the store says so in its own limitations")
+check("It is not a price list" in _flim,
+      "  and that it is not a price list")
+check("unless that district's finding is ADOPTED_IN_RULES" in _flim,
+      "  naming the one finding whose figure is a rate the rules set")
+check(all("A ceiling is not a fee" in _r["what_this_finding_is_not"] for _r in _dff.values()),
+      "and every record repeats it beside its own passages")
+check("not a tax, not a limit on how much may be produced" in _flim,
+      "a production fee is told apart from a tax and from a production limit")
+check("paying it entitles no one to produce anything" in _flim,
+      "  and from an entitlement")
+
+# THE FINDING IS MADE FROM THE WORDS LEADING INTO THE FIGURE, NOT THE PARAGRAPH.
+check("from the language AROUND the figure, never from the figure" in _dfm["how_the_finding_is_made"],
+      "the method says the figure alone never decides")
+check("within a short window, not by the paragraph around it" in _flim,
+      "  and that the decision window is deliberately narrow")
+# Rusk is the case that forced it: an adopted rate followed by a cap on the
+# ESCALATION, which a paragraph-wide test read as a fee ceiling.
+_rusk = _dff.get("Rusk County Groundwater Conservation District")
+check(_rusk and _rusk["finding"] == "ADOPTED_IN_RULES",
+      f"Rusk County's adopted rate is found ({_rusk['finding'] if _rusk else 'missing'})")
+_rp = [p for p in (_rusk or {}).get("passages", []) if p["money"]]
+check(_rp and "assess a production fee of" in " ".join(_rp[0]["amount_words"]),
+      "  because the words leading into its figure set the fee")
+check(_rp and "not to exceed" in " ".join(_rp[0]["ceiling_words_anywhere_in_passage"])
+      and not _rp[0]["ceiling_words"],
+      "  while the 'not to exceed' elsewhere in the same paragraph is kept visible and does not decide the finding")
+check("a ceiling on the ESCALATION, not on the fee" in _flim,
+      "and the store explains what that phrase actually caps")
+
+# THE THREE ADOPTED FINDINGS, each read by hand.
+_adopted = {n: r for n, r in _dff.items() if r["finding"] == "ADOPTED_IN_RULES"}
+check(len(_adopted) >= 3, f"the districts whose rules state the rate are found ({sorted(_adopted)})")
+for _n in _adopted:
+    check(_dfm["hand_read_findings"].get(_n), f"{_n.split()[0]}: the finding was read by hand, not only classified")
+    _r = _adopted[_n]
+    check(any(p["money"] and p["amount_words"] for p in _r["passages"]),
+          f"  and its figure sits under wording that sets the fee")
+    check(not any(p["ceiling_words"] for p in _r["passages"] if p["money"]),
+          f"  with no ceiling wording leading into it")
+# THE CEILING FINDINGS, and what they are not.
+_ceil = {n: r for n, r in _dff.items() if r["finding"] == "CEILING_ONLY"}
+check(_ceil, f"and the districts that state only a maximum are kept apart ({sorted(_ceil)})")
+for _n, _r in _ceil.items():
+    check(any(p["ceiling_words"] for p in _r["passages"] if p["money"]),
+          f"{_n.split()[0]}: every figure it carries is led into by capping words")
+    check("set elsewhere" in _r["why"] or "resolution" in _r["why"] or "board" in _r["why"].lower(),
+          f"  and the finding says the rate itself is set somewhere this store does not hold")
+# Ceilings are not all the same, which is why none may be generalized.
+_amts = {n: sorted({m for p in r["passages"] for m in p["money"]}) for n, r in _ceil.items()}
+check(len({tuple(v) for v in _amts.values()}) > 1,
+      f"the ceilings differ between districts and cannot be treated as one statutory number ({_amts})")
+check("Kinney County's is stated 'Pursuant to the District Act'" in _flim,
+      "  with the store naming a district whose ceiling comes from its own enabling act")
+check("different figures AND different units for the two use classes" in _flim,
+      "  and one whose two use classes carry different units")
+
+# MORE THAN ONE DOCUMENT PER DISTRICT: reading only the first was a real defect.
+check("every rules document held for a district is read" in _dfm["how_more_than_one_document_is_handled"],
+      "every held document is read, not the first one found")
+_nt = _dff.get("Neches and Trinity Valleys Groundwater Conservation District")
+check(_nt and _nt["finding"] == "ADOPTED_IN_RULES" and _nt["documents_held_and_read"] > 1,
+      f"Neches and Trinity Valleys is found from the second of its documents "
+      f"({_nt['finding'] if _nt else 'missing'}, {_nt['documents_held_and_read'] if _nt else 0} read)")
+check("It is in the SECOND of two documents held for this district" in (_dfm["hand_read_findings"].get(
+      "Neches and Trinity Valleys Groundwater Conservation District") or ""),
+      "  and the record of that reading says where it was found")
+check(_dfm["districts_whose_documents_disagreed"],
+      "districts whose documents disagreed are listed rather than silently resolved")
+for _d in _dfm["districts_whose_documents_disagreed"]:
+    check(len(_d["findings"]) == _d["documents_read"] and _d["kept"] in _d["findings"].values(),
+          f"{_d['district'].split()[0]}: every document's finding is recorded and the kept one is among them")
+
+# Evidence is kept so any finding can be overturned.
+check(all(_r["passages"] for _r in _dff.values() if _r["finding"] != "NOT_ADDRESSED"),
+      "every district that says anything about fees keeps the passage it was read from")
+check(all(_r.get("source_url") and _r.get("document_sha1_8") for _r in _dff.values()),
+      "and every finding names the document it came from")
+check("Effective dates are not asserted" in _flim,
+      "no effective date is asserted for a fee, because the order that adopted it is not held")
+check("belongs to the DOCUMENT" in _flim,
+      "  and a rules document's own date is kept as the document's, not the fee's")
+# Nothing here is a per-parcel or per-acre entitlement.
+_fblob = json.dumps(_dff).lower()
+check("per acre owned" not in _fblob and "entitled to produce" not in _fblob,
+      "no fee record phrases itself as an entitlement to produce")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

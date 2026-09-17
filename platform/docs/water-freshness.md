@@ -14,7 +14,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 |---|---:|---|
 | NO_DATE | 2 | the store records no date to measure from |
 | UNDECLARED | 18 | no cadence established for the source yet — the interval is a default, not a finding |
-| FRESH | 28 | rechecked inside its interval |
+| FRESH | 29 | rechecked inside its interval |
 | ONE_OFF | 5 | a closed archive; never stale, only superseded |
 | DERIVED | 1 | built here from the other stores |
 
@@ -61,6 +61,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `reservoir_history.json` | FRESH | daily | source states | — | 2026-09-16 | 1 | 30 |
 | `reservoirs.json` | FRESH | daily | source states | — | 2026-09-15 | 2 | 7 |
 | `sdr_tech.json` | FRESH | nightly | source states | — | 2026-09-16 | 1 | 90 |
+| `sso.json` | FRESH | undeclared | incident start date | — | 2026-09-17 | 0 | 90 |
 | `subsidence.json` | FRESH | the GNSS rate layer is republished as each measurement period closes; the regulatory areas change by district order | observed | — | 2026-09-16 | 1 | 180 |
 | `swp_2027.json` | FRESH | five-year planning cycle, revised within the cycle as regional plans are adopted | source states | — | 2026-09-16 | 1 | 120 |
 | `usgs_aquifer_codes.json` | FRESH | a code list; changes rarely | observed | — | 2026-09-16 | 1 | 365 |
@@ -87,7 +88,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 
 ## Cadences still to establish
 
-19 of 54. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
+19 of 55. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
 
 - `ccn_release.json` — PUC certificate of convenience and necessity releases
 - `desal_plants.json` — TWDB desalination plants (Operational map service)
@@ -160,6 +161,7 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 | `reservoir_history.json` | `python3 platform/bulk/build_reservoir_history.py` |
 | `reservoirs.json` | `python3 platform/bulk/build_reservoirs.py` |
 | `sdr_tech.json` | `curl the SDRDownload.zip, then python3 platform/bulk/build_sdr_tech.py` |
+| `sso.json` | `python3 platform/bulk/build_sso.py` |
 | `subsidence.json` | `python3 platform/bulk/build_subsidence.py` |
 | `swp_2027.json` | `python3 platform/bulk/build_swp_workbook.py --cycle 2027` |
 | `usgs_aquifer_codes.json` | `python3 platform/bulk/build_usgs_aquifer_codes.py` |

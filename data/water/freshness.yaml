@@ -244,6 +244,12 @@ stores:
     basis: undeclared
     recheck_days: 180
     builder: "python3 platform/bulk/build_water_districts.py"
+  sso.json:
+    source: TCEQ sanitary sewer overflow reports, Texas open data portal (8kc5-95uk)
+    source_cadence: undeclared
+    basis: incident start date
+    recheck_days: 90
+    builder: "python3 platform/bulk/build_sso.py"
   district_fee_docs.json:
     source: the districts' own websites, searched for a published fee schedule or fee order
     source_cadence: undeclared

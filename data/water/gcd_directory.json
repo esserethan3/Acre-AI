@@ -6784,8 +6784,8 @@
     "square_miles":2660.0,
     "tceq_registry":"http://www15.tceq.texas.gov/crpub/index.cfm?fuseaction=iwr.viewAddnDetail&addn_id=753625852002142&rn=RN102316510"
    },
-   "rules_key":"",
-   "rules_status":"NOT_RESEARCHED",
+   "rules_key":"Rolling Plains GCD",
+   "rules_status":"VERIFIED",
    "twdb_page":"https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo3.asp",
    "twdb_page_group":"O-Z and Subsidence Districts",
    "website":"http://www.rpgcd.org/"
@@ -6894,21 +6894,21 @@
      "date":"05/8/2017",
      "state":"approved",
      "text":"2017 Plan - Date Approved: 05/8/2017",
-     "url":"../docs/GCD/spcgcd/spcgcd_mgmtplan_2017.pdf",
+     "url":"https://www.twdb.texas.gov/groundwater/docs/GCD/spcgcd/spcgcd_mgmtplan_2017.pdf",
      "year":2017
     },
     {
      "date":"04/9/2019",
      "state":"approved",
      "text":"2017 Amended Plan - Date Approved: 04/9/2019",
-     "url":"../docs/GCD/spcgcd/spcgcd_mgmtplan_2017amended.pdf",
+     "url":"https://www.twdb.texas.gov/groundwater/docs/GCD/spcgcd/spcgcd_mgmtplan_2017amended.pdf",
      "year":null
     },
     {
      "date":"08/17/2022",
      "state":"approved",
      "text":"2022 Plan - Date Approved: 08/17/2022",
-     "url":"../docs/GCD/spcgcd/spcgcd_mgmtplan_2022.pdf",
+     "url":"https://www.twdb.texas.gov/groundwater/docs/GCD/spcgcd/spcgcd_mgmtplan_2022.pdf",
      "year":2022
     },
     {
@@ -8596,21 +8596,21 @@
   }
  ],
  "meta":{
-  "built":"2026-09-16",
+  "built":"2026-09-17",
   "conservation_districts":98,
   "counties_note":"`overlay.counties` is the set of counties the district's own mapped boundary covers by polygon intersection, slivers under about a tenth of a square mile listed separately. It is a boundary fact, not a statement about where the district's rules apply.",
   "districts":101,
   "fetched":{
-   "A-G":"2026-09-16T21:26Z",
-   "H-N":"2026-09-16T21:26Z",
-   "O-Z and Subsidence Districts":"2026-09-16T21:26Z"
+   "A-G":"2026-09-17T18:15Z",
+   "H-N":"2026-09-17T18:15Z",
+   "O-Z and Subsidence Districts":"2026-09-17T18:15Z"
   },
   "matched_to_overlay":101,
   "note":"A directory, not a rules compilation. Websites, enabling acts and management plans only; no production limit, spacing distance, permit threshold or fee is stated here. A management plan is not a district's rules.",
   "other_authorities":3,
   "overlay_features":101,
   "overlay_unmatched":[],
-  "rules_held":84,
+  "rules_held":85,
   "rules_matching_no_authority":[],
   "rules_restamped":"2026-09-17",
   "rules_source_incomplete":0,

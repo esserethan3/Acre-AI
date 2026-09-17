@@ -55,7 +55,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `flow_stats.json` | FRESH | recomputed as the period of record grows | observed | — | 2026-09-16 | 1 | 365 |
 | `gam_models.json` | FRESH | edited as a model is revised or a new one is published; several rows carry their own last-updated date | observed | — | 2026-09-16 | 1 | 180 |
 | `gauges.json` | FRESH | sites are added and discontinued continuously | observed | — | 2026-09-15 | 2 | 180 |
-| `gcd_directory.json` | FRESH | edited as districts change websites, adopt plans or are created | observed | — | 2026-09-16 | 1 | 180 |
+| `gcd_directory.json` | FRESH | edited as districts change websites, adopt plans or are created | observed | — | 2026-09-17 | 0 | 180 |
 | `gw_contamination.json` | FRESH | the Groundwater Protection Committee reports annually | source states | — | 2026-09-16 | 1 | 180 |
 | `gw_pumpage.json` | FRESH | annual | observed | 2026-09-16 | 2026-09-16 | 1 | 90 |
 | `impaired.json` | FRESH | the Integrated Report is prepared every two years | source states | — | 2026-09-15 | 2 | 365 |

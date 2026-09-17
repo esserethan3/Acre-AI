@@ -29,6 +29,7 @@ import html
 import json
 import os
 import re
+from urllib.parse import urljoin as _urljoin
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -51,8 +52,20 @@ def _text(frag: str) -> str:
 
 
 def _abs(u: str) -> str:
+    """Absolutise a link from one of TWDB's district pages.
+
+    A leading slash is not the only relative form TWDB uses. San Patricio
+    County GCD's four newest management plans are linked as
+    "../docs/GCD/spcgcd/...", and storing that verbatim produced a URL nothing
+    could fetch — the plan reader raised MissingSchema on it and reported the
+    district as unfetchable when the file was there all along. The three
+    district pages share one directory, so joining against it resolves every
+    relative form TWDB writes, and an absolute URL passes through untouched.
+    """
     u = html.unescape(u.strip())
-    return BASE + u if u.startswith("/") else u
+    if not u or u.startswith(("http://", "https://", "mailto:", "#")):
+        return u
+    return _urljoin(BASE + PAGES["A-G"], u)
 
 
 def _links(frag: str) -> list[tuple[str, str]]:

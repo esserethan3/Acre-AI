@@ -10,28 +10,28 @@ Between them their mapped boundaries cover **225 of the 254 counties**. The rest
 
 ## Where the reading stands
 
-**76 of 101 authorities are encoded** — they have an entry in `data/water/district_rules.yaml`. Of those, **76 count as rules held**: the entry answers whether the district sets a per-acre production limit. No entry currently sits in SOURCE_INCOMPLETE, the status for an authority whose rule set was partly located and read and whose located part still cannot say whether a production limit exists; that status is not the same as having no limit, and an entry can return to it. **35 are VERIFIED**, meaning the district's own rule text was read here and the value is quoted with its rule number; the others rest on a secondary source, an unextracted table, or a reading that found no cap. 76 held + 25 not researched + 0 incomplete = 101.
+**77 of 101 authorities are encoded** — they have an entry in `data/water/district_rules.yaml`. Of those, **77 count as rules held**: the entry answers whether the district sets a per-acre production limit. No entry currently sits in SOURCE_INCOMPLETE, the status for an authority whose rule set was partly located and read and whose located part still cannot say whether a production limit exists; that status is not the same as having no limit, and an entry can return to it. **35 are VERIFIED**, meaning the district's own rule text was read here and the value is quoted with its rule number; the others rest on a secondary source, an unextracted table, or a reading that found no cap. 77 held + 24 not researched + 0 incomplete = 101.
 
 | Rules status | Authorities | What it means |
 |---|---|---|
 | VERIFIED | 35 | the district's own rule text was read and the value is quoted with its rule |
 | PARTIAL | 2 | the rules were read and set a per-acre cap, but the figure sits in a table not yet extracted |
-| NO_CAP | 35 | the rules were read and set no per-acre production cap — **not** "production is unlimited" |
+| NO_CAP | 36 | the rules were read and set no per-acre production cap — **not** "production is unlimited" |
 | REPORTED | 4 | a secondary source or the district's summary states it; the rule text has not been read here |
 | SOURCE_INCOMPLETE | 0 | what was located is only part of the rule set — read, but it cannot answer the production question, and that is not the same as no cap |
-| NOT_RESEARCHED | 25 | nobody here has read this district's rules |
+| NOT_RESEARCHED | 24 | nobody here has read this district's rules |
 
 Topic coverage across all 101 authorities — a blank is a rule nobody here has read, never a rule the district does not have:
 
 | Rule topic | Held | Open |
 |---|---:|---:|
 | production limit | 38 | 63 |
-| spacing / tract size | 23 | 78 |
+| spacing / tract size | 24 | 77 |
 | permit threshold | 73 | 28 |
 | curtailment / moratorium | 26 | 75 |
-| export | 70 | 31 |
+| export | 71 | 30 |
 | management zones | 3 | 98 |
-| adopted / amended | 75 | 26 |
+| adopted / amended | 76 | 25 |
 
 ## The backlog, by authority
 
@@ -98,6 +98,7 @@ Topic coverage across all 101 authorities — a blank is a rule nobody here has 
 | Lower Trinity Groundwater Conservation District | 8 | NO_CAP | spacing / tract size, permit threshold, curtailment / moratorium, export, adopted / amended | [Lower Trinity Groundwater Conservation District, District Ru](https://www.waterwells.info/_files/ugd/125bf6_6a31891c74354edc9688b0c1b614f33d.pdf) | read the remaining topics | [district site](https://www.waterwells.info/) |
 | Middle Pecos Groundwater Conservation District | 6 | NO_CAP | spacing / tract size, permit threshold, curtailment / moratorium, export, management zones, adopted / amended | [MPGCD Rules – November 2025 (the district site's own link te](https://www.middlepecosgcd.org/pdf/forms/MPGCD%20Rules%20-%20November%202025.pdf?_t=1765222018) | read the remaining topics | [district site](https://www.middlepecosgcd.org/) |
 | Neches and Trinity Valleys Groundwater Conservation District | 12 | NO_CAP | spacing / tract size, permit threshold, curtailment / moratorium, export, adopted / amended | [Rules of the Neches and Trinity Valleys Groundwater Conserva](https://www.ntvgcd.org/documents/1966/NTVGCD_RULES_7-18-24_FINAL.pdf) | read the remaining topics | [district site](https://www.ntvgcd.org/) |
+| North Texas Groundwater Conservation District | 7 | NO_CAP | spacing / tract size, export, adopted / amended | [North Texas Groundwater Conservation District, Rules for Wat](http://northtexasgcd.org/) | read the remaining topics | [district site](http://northtexasgcd.org/) |
 | Northern Trinity Groundwater Conservation District | 2 | NO_CAP | permit threshold, export, adopted / amended | [Northern Trinity GCD Rules, effective December 17 2018, last](https://ntgcd.com/wp-content/uploads/2025/11/NTGCD-Rules-Amended-November-19-2025-web.pdf) | read the remaining topics | [district site](http://www.ntgcd.com/) |
 | Panola County Groundwater Conservation District | 2 | NO_CAP | spacing / tract size, permit threshold, curtailment / moratorium, export, adopted / amended | [Panola County Groundwater Conservation District Rules, amend](https://www.pcgcd.org/uploads/cms/nav-12-6a70939c7f2af.pdf) | read the remaining topics | [district site](http://pcgcd.org/) |
 | Pecan Valley Groundwater Conservation District | 4 | NO_CAP | permit threshold, export, adopted / amended | [Rules of the Pecan Valley GCD, first adopted 16 February 200](https://pecanvalleygcd.org/) | read the remaining topics | [district site](https://www.pvgcd.org/) |
@@ -131,7 +132,6 @@ Topic coverage across all 101 authorities — a blank is a rule nobody here has 
 | Lone Wolf Groundwater Conservation District | 6 | NOT_RESEARCHED | — | — | site answers but links no rules document — needs a look by hand | [district site](http://www.lonewolfgwcd.org/) |
 | Menard County Underground Water District | 2 | NOT_RESEARCHED | — | — | TWDB lists no website — route is the TCEQ contact list | [TCEQ contact list](https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=9) |
 | Mesquite Groundwater Conservation District | 7 | NOT_RESEARCHED | — | — | blocked at source: ConnectionError: HTTPConnectionPool(host='mesquitegcd.org', port=80):  | [district site](http://mesquitegcd.org/) |
-| North Texas Groundwater Conservation District | 7 | NOT_RESEARCHED | — | — | read the document already located | [district site](http://northtexasgcd.org/) |
 | Pineywoods Groundwater Conservation District | 9 | NOT_RESEARCHED | — | — | blocked at source: the site answered HTTP 403 without a readable page | [district site](http://www.pgcd.org/) |
 | Plum Creek Conservation District | 2 | NOT_RESEARCHED | — | — | blocked at source: the site answered HTTP 406 without a readable page | [district site](http://www.pccd.org/) |
 | Real-Edwards Conservation and Reclamation District | 7 | NOT_RESEARCHED | — | — | site answers but links no rules document — needs a look by hand | [district site](http://www.recrd.org/) |

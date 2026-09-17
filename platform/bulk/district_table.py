@@ -40,6 +40,8 @@ except ImportError:
 
 DIRECTORY = os.path.join(ROOT, "data", "water", "gcd_directory.json")
 RULES = os.path.join(ROOT, "data", "water", "district_rules.yaml")
+DOCS = os.path.join(ROOT, "data", "water", "district_rule_docs.json")
+PASSAGES = os.path.join(ROOT, "data", "water", "district_rule_passages.json")
 DEST = os.path.join(ROOT, "platform", "docs", "groundwater-districts.md")
 
 # topic → the rule fields that would carry it
@@ -58,6 +60,42 @@ NEXT = {"VERIFIED": "read the remaining topics", "PARTIAL": "extract the figure 
         "NOT_RESEARCHED": "locate and read the district's rules"}
 
 
+def blocked_on(name: str, docs: dict, passages: dict) -> str:
+    """Why an unread district is unread, in the words of what actually happened.
+
+    Every NOT_RESEARCHED row used to say "locate and read the district's rules",
+    which is wrong for most of them and actively misleading for two. Red River
+    and Red Sands publish their rules as scans with no text layer: the document
+    is downloaded and sitting on disk, and telling someone to go and locate it
+    would send them after a file already in front of them. A district TWDB
+    lists no website for needs a different route entirely, and one whose server
+    refuses the request needs neither.
+
+    The four states, in the order they are decided:
+      - the document is held but cannot be read  (OCR, or ask the district)
+      - TWDB lists no website                    (TCEQ contact list)
+      - the site did not answer                  (blocked at source, with code)
+      - the site answered and linked no rules    (look by hand)
+    """
+    doc = docs.get(name) or {}
+    named = [d for d in (doc.get("documents") or []) if d.get("names_itself_rules")]
+    if named:
+        rec = passages.get(name) or {}
+        if not rec.get("pages"):
+            why = (rec.get("about_groundwater_why") or rec.get("note") or "").strip()
+            if "no text layer" in why or not rec.get("text_chars"):
+                return "the rules are downloaded but unreadable — a scan with no text layer; needs OCR or the district"
+            return f"the document is held but was not usable: {why[:80]}"
+        return "read the document already located"
+    if not doc:
+        return NEXT["NOT_RESEARCHED"]
+    if not doc.get("website"):
+        return "TWDB lists no website — route is the TCEQ contact list"
+    if not doc.get("reachable"):
+        return f"blocked at source: {(doc.get('reason') or 'the site did not answer')[:70]}"
+    return "site answers but links no rules document — needs a look by hand"
+
+
 def _held(rule: dict, fields: tuple) -> bool:
     return any(rule.get(f) not in (None, "", [], {}) for f in fields)
 
@@ -66,6 +104,13 @@ def rows() -> tuple[list[dict], dict]:
     with open(DIRECTORY, encoding="utf-8") as fh:
         d = json.load(fh)
     rules = (yaml.safe_load(open(RULES, encoding="utf-8")) or {}).get("districts") or {}
+    docs, passages = {}, {}
+    if os.path.exists(DOCS):
+        with open(DOCS, encoding="utf-8") as fh:
+            docs = json.load(fh).get("districts") or {}
+    if os.path.exists(PASSAGES):
+        with open(PASSAGES, encoding="utf-8") as fh:
+            passages = (json.load(fh).get("districts") or {})
     out = []
     for x in d["districts"]:
         r = rules.get(x["rules_key"]) or {}
@@ -77,7 +122,10 @@ def rows() -> tuple[list[dict], dict]:
                     "plans": x["management_plans"], "status": x["rules_status"], "rules_key": x["rules_key"],
                     "source_url": r.get("source_url", ""), "source_title": r.get("source_title", ""),
                     "as_of": r.get("as_of", ""),
-                    "topics": {t: _held(r, f) for t, f in TOPICS}})
+                    "topics": {t: _held(r, f) for t, f in TOPICS},
+                    "next": (blocked_on(x["name"], docs, passages)
+                             if x["rules_status"] == "NOT_RESEARCHED"
+                             else NEXT.get(x["rules_status"], ""))})
     out.sort(key=lambda r: (STATUS_ORDER.index(r["status"]) if r["status"] in STATUS_ORDER else 9, r["name"]))
     return out, d["meta"]
 
@@ -144,7 +192,7 @@ def render(rs: list[dict], meta: dict) -> str:
         src = f"[{r['source_title'][:60]}]({r['source_url']})" if r["source_url"] else "—"
         where = f"[district site]({r['website']})" if r["website"] else f"[TCEQ contact list]({r['contact_list']})"
         A(f"| {r['name']} | {len(r['counties'])} | {r['status']} | {held} | {src} | "
-          f"{NEXT.get(r['status'], '')} | {where} |")
+          f"{r['next']} | {where} |")
     A("")
     if no_site:
         A("## Authorities with no website on TWDB's page")

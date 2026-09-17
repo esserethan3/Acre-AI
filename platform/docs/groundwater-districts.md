@@ -106,38 +106,38 @@ Topic coverage across all 101 authorities — a blank is a rule nobody here has 
 | Lost Pines Groundwater Conservation District | 6 | REPORTED | production limit, permit threshold, export, adopted / amended | [Lost Pines GCD Rules Guide (6 August 2024)](https://lostpineswater.org/) | read the district's own rule text | [district site](http://www.lostpineswater.org/) |
 | Post Oak Savannah Groundwater Conservation District | 8 | REPORTED | production limit, permit threshold, export, adopted / amended | [Post Oak Savannah GCD, Summary of Rules and Management Strat](https://posgcd.org/wp-content/uploads/2024/02/Summary-of-Rules-and-Mgmt-Strategies.pdf) | read the district's own rule text | [district site](http://www.posgcd.org/) |
 | Comal Trinity Groundwater Conservation District | 4 | SOURCE_INCOMPLETE | export | [Comal Trinity GCD Rules, Chapter 1: Authority of District, P](https://www.comaltrinitygcd.com/_files/ugd/e62693_cbda1ee2968d4c02ad033bc3e6632518.pdf) | locate the remaining parts of the district's rules | [district site](https://www.comaltrinitygcd.com/) |
-| Bandera County River Authority and Groundwater District | 3 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](http://www.bcragd.org/) |
-| Brush Country Groundwater Conservation District | 6 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](https://brushcountrygcd.com/) |
-| Clear Fork Groundwater Conservation District | 5 | NOT_RESEARCHED | — | — | locate and read the district's rules | [TCEQ contact list](https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=2) |
-| Coke County Underground Water Conservation District | 5 | NOT_RESEARCHED | — | — | locate and read the district's rules | [TCEQ contact list](https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=3) |
-| Corpus Christi Aquifer Storage and Recovery Conservation District | 4 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](http://www.ccparkandrec.com/government/water/general-info-water-qualitysupply/supply-and-planning/cc-aquiferstorage-and-recovery/index) |
-| Crockett County Groundwater Conservation District | 6 | NOT_RESEARCHED | — | — | locate and read the district's rules | [TCEQ contact list](https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=4) |
-| Culberson County Groundwater Conservation District | 3 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](http://www.co.culberson.tx.us/default.aspx?Culberson_County/GroundWaterConservationDistrict) |
-| Fort Bend Subsidence District | 5 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](https://fbsubsidence.org/) |
-| Garza County Underground Water Conservation District | 6 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](https://www.garzacounty.net/) |
-| Gateway Groundwater Conservation District | 13 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](http://gatewaygroundwater.com/) |
-| Guadalupe County Groundwater Conservation District | 3 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](http://gcgcd.org) |
-| Harris-Galveston Subsidence District | 7 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](https://hgsubsidence.org/) |
-| Hill Country Underground Water Conservation District | 5 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](https://www.hcuwcd.org/) |
-| Hudspeth County Underground Water Conservation District No. 1 | 1 | NOT_RESEARCHED | — | — | locate and read the district's rules | [TCEQ contact list](https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=6) |
-| Jeff Davis County Underground Water Conservation District | 6 | NOT_RESEARCHED | — | — | locate and read the district's rules | [TCEQ contact list](https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=7) |
-| Live Oak Underground Water Conservation District | 5 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](http://louwcd.org/) |
-| Lone Wolf Groundwater Conservation District | 6 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](http://www.lonewolfgwcd.org/) |
-| Menard County Underground Water District | 2 | NOT_RESEARCHED | — | — | locate and read the district's rules | [TCEQ contact list](https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=9) |
-| Mesa Underground Water Conservation District | 3 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](https://www.mesauwcd.org/) |
-| Mesquite Groundwater Conservation District | 7 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](http://mesquitegcd.org/) |
-| North Texas Groundwater Conservation District | 7 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](http://northtexasgcd.org/) |
-| Pineywoods Groundwater Conservation District | 9 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](http://www.pgcd.org/) |
-| Plum Creek Conservation District | 2 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](http://www.pccd.org/) |
-| Real-Edwards Conservation and Reclamation District | 7 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](http://www.recrd.org/) |
-| Red River Groundwater Conservation District | 6 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](http://redrivergcd.org/) |
-| Red Sands Groundwater Conservation District | 1 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](https://rsgcd.org/) |
-| Rolling Plains Groundwater Conservation District | 6 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](http://www.rpgcd.org/) |
-| San Patricio County Groundwater Conservation District | 4 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](http://www.spcgcd.org/) |
-| Sandy Land Underground Water Conservation District | 1 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](http://www.sandylandwater.com/) |
-| Southern Trinity Groundwater Conservation District | 6 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](https://southerntrinitygcd.org/) |
-| Starr County Drainage and Groundwater Conservation District | 3 | NOT_RESEARCHED | — | — | locate and read the district's rules | [TCEQ contact list](https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=14) |
-| Uvalde County Underground Water Conservation District | 3 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](http://www.uvaldecountyuwcd.org/) |
+| Bandera County River Authority and Groundwater District | 3 | NOT_RESEARCHED | — | — | blocked at source: the site answered HTTP 403 without a readable page | [district site](http://www.bcragd.org/) |
+| Brush Country Groundwater Conservation District | 6 | NOT_RESEARCHED | — | — | blocked at source: the site answered HTTP 406 without a readable page | [district site](https://brushcountrygcd.com/) |
+| Clear Fork Groundwater Conservation District | 5 | NOT_RESEARCHED | — | — | TWDB lists no website — route is the TCEQ contact list | [TCEQ contact list](https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=2) |
+| Coke County Underground Water Conservation District | 5 | NOT_RESEARCHED | — | — | TWDB lists no website — route is the TCEQ contact list | [TCEQ contact list](https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=3) |
+| Corpus Christi Aquifer Storage and Recovery Conservation District | 4 | NOT_RESEARCHED | — | — | site answers but links no rules document — needs a look by hand | [district site](http://www.ccparkandrec.com/government/water/general-info-water-qualitysupply/supply-and-planning/cc-aquiferstorage-and-recovery/index) |
+| Crockett County Groundwater Conservation District | 6 | NOT_RESEARCHED | — | — | TWDB lists no website — route is the TCEQ contact list | [TCEQ contact list](https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=4) |
+| Culberson County Groundwater Conservation District | 3 | NOT_RESEARCHED | — | — | site answers but links no rules document — needs a look by hand | [district site](http://www.co.culberson.tx.us/default.aspx?Culberson_County/GroundWaterConservationDistrict) |
+| Fort Bend Subsidence District | 5 | NOT_RESEARCHED | — | — | blocked at source: the site answered HTTP 406 without a readable page | [district site](https://fbsubsidence.org/) |
+| Garza County Underground Water Conservation District | 6 | NOT_RESEARCHED | — | — | site answers but links no rules document — needs a look by hand | [district site](https://www.garzacounty.net/) |
+| Gateway Groundwater Conservation District | 13 | NOT_RESEARCHED | — | — | site answers but links no rules document — needs a look by hand | [district site](http://gatewaygroundwater.com/) |
+| Guadalupe County Groundwater Conservation District | 3 | NOT_RESEARCHED | — | — | site answers but links no rules document — needs a look by hand | [district site](http://gcgcd.org) |
+| Harris-Galveston Subsidence District | 7 | NOT_RESEARCHED | — | — | blocked at source: the site answered HTTP 406 without a readable page | [district site](https://hgsubsidence.org/) |
+| Hill Country Underground Water Conservation District | 5 | NOT_RESEARCHED | — | — | blocked at source: the site answered HTTP 406 without a readable page | [district site](https://www.hcuwcd.org/) |
+| Hudspeth County Underground Water Conservation District No. 1 | 1 | NOT_RESEARCHED | — | — | TWDB lists no website — route is the TCEQ contact list | [TCEQ contact list](https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=6) |
+| Jeff Davis County Underground Water Conservation District | 6 | NOT_RESEARCHED | — | — | TWDB lists no website — route is the TCEQ contact list | [TCEQ contact list](https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=7) |
+| Live Oak Underground Water Conservation District | 5 | NOT_RESEARCHED | — | — | site answers but links no rules document — needs a look by hand | [district site](http://louwcd.org/) |
+| Lone Wolf Groundwater Conservation District | 6 | NOT_RESEARCHED | — | — | site answers but links no rules document — needs a look by hand | [district site](http://www.lonewolfgwcd.org/) |
+| Menard County Underground Water District | 2 | NOT_RESEARCHED | — | — | TWDB lists no website — route is the TCEQ contact list | [TCEQ contact list](https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=9) |
+| Mesa Underground Water Conservation District | 3 | NOT_RESEARCHED | — | — | site answers but links no rules document — needs a look by hand | [district site](https://www.mesauwcd.org/) |
+| Mesquite Groundwater Conservation District | 7 | NOT_RESEARCHED | — | — | blocked at source: ConnectionError: HTTPConnectionPool(host='mesquitegcd.org', port=80):  | [district site](http://mesquitegcd.org/) |
+| North Texas Groundwater Conservation District | 7 | NOT_RESEARCHED | — | — | site answers but links no rules document — needs a look by hand | [district site](http://northtexasgcd.org/) |
+| Pineywoods Groundwater Conservation District | 9 | NOT_RESEARCHED | — | — | blocked at source: the site answered HTTP 403 without a readable page | [district site](http://www.pgcd.org/) |
+| Plum Creek Conservation District | 2 | NOT_RESEARCHED | — | — | blocked at source: the site answered HTTP 406 without a readable page | [district site](http://www.pccd.org/) |
+| Real-Edwards Conservation and Reclamation District | 7 | NOT_RESEARCHED | — | — | site answers but links no rules document — needs a look by hand | [district site](http://www.recrd.org/) |
+| Red River Groundwater Conservation District | 6 | NOT_RESEARCHED | — | — | the rules are downloaded but unreadable — a scan with no text layer; needs OCR or the district | [district site](http://redrivergcd.org/) |
+| Red Sands Groundwater Conservation District | 1 | NOT_RESEARCHED | — | — | the rules are downloaded but unreadable — a scan with no text layer; needs OCR or the district | [district site](https://rsgcd.org/) |
+| Rolling Plains Groundwater Conservation District | 6 | NOT_RESEARCHED | — | — | blocked at source: ConnectionError: HTTPConnectionPool(host='www.rpgcd.org', port=80): Ma | [district site](http://www.rpgcd.org/) |
+| San Patricio County Groundwater Conservation District | 4 | NOT_RESEARCHED | — | — | site answers but links no rules document — needs a look by hand | [district site](http://www.spcgcd.org/) |
+| Sandy Land Underground Water Conservation District | 1 | NOT_RESEARCHED | — | — | site answers but links no rules document — needs a look by hand | [district site](http://www.sandylandwater.com/) |
+| Southern Trinity Groundwater Conservation District | 6 | NOT_RESEARCHED | — | — | site answers but links no rules document — needs a look by hand | [district site](https://southerntrinitygcd.org/) |
+| Starr County Drainage and Groundwater Conservation District | 3 | NOT_RESEARCHED | — | — | TWDB lists no website — route is the TCEQ contact list | [TCEQ contact list](https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=14) |
+| Uvalde County Underground Water Conservation District | 3 | NOT_RESEARCHED | — | — | site answers but links no rules document — needs a look by hand | [district site](http://www.uvaldecountyuwcd.org/) |
 
 ## Authorities with no website on TWDB's page
 

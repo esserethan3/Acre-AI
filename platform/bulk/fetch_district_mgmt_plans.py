@@ -71,6 +71,16 @@ OUT = os.path.join(ROOT, "data", "water", "district_mgmt_plans.json")
 RAW_DIR = os.path.join(ROOT, "data", "water", "raw", "mgmt_plans")
 
 PAUSE_S = 1.0
+MIN_CHARS_PER_PAGE = 100.0
+# A TEXT LAYER THIS THIN IS A COVER SHEET ON A SCAN, NOT A DOCUMENT THAT WAS
+# READ. Measured across the 93 plans this pass called read, the density splits
+# cleanly: three sit at 6.9, 23.2 and 30.4 characters a page (Coastal Plains at
+# 153 pages and 1,058 characters, Starr at 112 and 2,593, Clear Fork at 149 and
+# 4,528) and the next thinnest is 246, with a median of 2,011. `read` used to
+# mean text.strip() was non-empty, so a 149-page scan whose only text is its
+# cover passed as read and its contents were never looked for. The threshold is
+# set inside that order-of-magnitude gap rather than at a figure chosen to move
+# any particular plan.
 MAX_MB = 60.0                 # default ceiling for one plan; --max-mb raises it
 MAX_ATTEMPTS = 4              # plans tried per district, newest first, before giving up
 KEEP_PDF_BUDGET_MB = 400.0    # total PDF bytes this pass will leave on disk
@@ -467,14 +477,26 @@ def build(limit: int, pause: float, refetch: bool, only: str,
         text, pages = read_pdf(pdf)
         row["pages"] = pages
         row["text_chars"] = len(text)
-        row["read"] = bool(text.strip())
+        dens = (len(text) / pages) if pages else None
+        if dens is not None:
+            row["text_chars_per_page"] = round(dens, 1)
+        row["read"] = bool(text.strip()) and (dens is None or dens >= MIN_CHARS_PER_PAGE)
+        if text.strip() and dens is not None and dens < MIN_CHARS_PER_PAGE:
+            row["a_thin_text_layer_is_not_a_read_document"] = (
+                f"{len(text):,} characters over {pages} pages is {dens:.1f} a page, under the "
+                f"{MIN_CHARS_PER_PAGE:.0f} this pass requires. That is a cover sheet on a scan: "
+                "the body is pixels, so nothing in it has been searched for rules and calling it "
+                "read would overstate what is held")
         if row["read"]:
             row["text"] = os.path.relpath(pdf + ".txt", ROOT)
         if not row["read"]:
             # A SCAN AND A NON-PDF ARE DIFFERENT OUTCOMES. Saying "scan, needs
             # OCR" about an HTML page sends an OCR job after a document that is
             # not an image, and it did — twice.
-            row["why"] = (("what the url returned is not a PDF at all — the first bytes are not "
+            row["why"] = ((row["a_thin_text_layer_is_not_a_read_document"]
+                           + " — it needs OCR like any other scan")
+                          if row.get("a_thin_text_layer_is_not_a_read_document") else
+                          ("what the url returned is not a PDF at all — the first bytes are not "
                            "%PDF — so there is nothing to OCR and nothing to extract; the row "
                            "records the address and whether a plan PDF could be followed from it")
                           if not looks_like_pdf(body) else

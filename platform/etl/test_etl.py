@@ -15234,6 +15234,46 @@ if os.path.exists(_mp_path):
                   f"{_k} was fetched and not read, and its reason distinguishes a scan from a "
                   "body that is not a PDF at all")
 
+def looks_like_pdf_row(row) -> bool:
+    """Whether this row's body was a PDF at all, from what the row itself records."""
+    return not row.get("the_url_returned_html_not_a_pdf")
+
+
+# A THIN TEXT LAYER IS A COVER SHEET ON A SCAN, NOT A DOCUMENT THAT WAS READ.
+# `read` used to mean text.strip() was non-empty, so a 149-page scan whose only
+# extractable text is its cover passed as read and its contents were never
+# searched for rules. Three plans were in that state — Coastal Plains at 6.9
+# characters a page, Starr at 23.2, Clear Fork at 30.4 — against a median of
+# 2,011 and a next-thinnest of 246. The threshold sits inside that
+# order-of-magnitude gap, and this pins both the constant and what the store
+# must say about any row it catches.
+check(0 < _fpmod.MIN_CHARS_PER_PAGE < 246,
+      "the density floor is above the three cover sheets and below the thinnest plan that is "
+      f"genuinely text ({_fpmod.MIN_CHARS_PER_PAGE:.0f} a page)")
+
+if os.path.exists(_mp_path):
+    _mpj2 = json.load(open(_mp_path, encoding="utf-8"))["districts"]
+    for _k, _v in _mpj2.items():
+        _d = _v.get("text_chars_per_page")
+        if _d is None:
+            continue
+        if _d < _fpmod.MIN_CHARS_PER_PAGE and (_v.get("text_chars") or 0) > 0:
+            check(not _v.get("read"),
+                  f"{_k} carries {_d} characters a page and is NOT counted as read")
+            check(_v.get("a_thin_text_layer_is_not_a_read_document"),
+                  f"  and says so in its own row, with the arithmetic that decided it")
+            check("OCR" in (_v.get("why") or ""),
+                  f"  and its reason sends it to OCR, which is what a scan needs")
+        elif _v.get("fetched") and _v.get("text_chars"):
+            check(_v.get("read") or not looks_like_pdf_row(_v),
+                  f"{_k} has a real text layer at {_d} a page and is counted as read")
+    _thin = [k for k, v in _mpj2.items()
+             if (v.get("text_chars_per_page") or 1e9) < _fpmod.MIN_CHARS_PER_PAGE
+             and (v.get("text_chars") or 0) > 0]
+    check(all(_mpj2[k].get("pdf_retained") for k in _thin),
+          "every plan reclassified as a scan keeps its PDF, because OCR needs the pixels and the "
+          f"text beside it is a cover sheet ({len(_thin)} plan(s))")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

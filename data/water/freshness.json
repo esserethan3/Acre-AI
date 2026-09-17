@@ -503,7 +503,7 @@
    "basis":"observed",
    "basis_note":"",
    "builder":"python3 platform/bulk/fetch_district_mgmt_plans.py --build",
-   "bytes":112922,
+   "bytes":113140,
    "derived":false,
    "failures":{},
    "note":"",

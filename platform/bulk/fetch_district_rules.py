@@ -30,6 +30,7 @@ from __future__ import annotations
 import argparse
 import datetime as _dt
 import hashlib
+import html as _html
 import json
 import os
 import re
@@ -40,7 +41,7 @@ import time
 
 import storeio
 
-VERSION = "district-rule-passages-3"
+VERSION = "district-rule-passages-4"
 UA = "Mozilla/5.0 (ACRE AI; reading the district's published rules)"
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 DOCS = os.path.join(ROOT, "data", "water", "district_rule_docs.json")
@@ -109,6 +110,9 @@ NUMBER = re.compile(r"\d")
 # draft. Its per-acre figures are a proposal, not a rule, and encoding one
 # would record an outside suggestion as the district's law. Nothing flagged
 # here may be encoded.
+# About a page of text. Only used where the document carries no form feed to
+# split on — a .docx, or any extractor that does not mark page breaks.
+FIRST_PAGE_CHARS = 4000
 DRAFT = re.compile(r"\b(proposed\s+rules?|draft\s+rules?|redline|suggested\s+revisions?|"
                    r"for\s+discussion|not\s+yet\s+adopted|comments?\s+and\s+recommendations?)\b", re.I)
 
@@ -125,8 +129,16 @@ def draft_marks(text: str, link_text: str, url: str, limit: int = 6) -> list[str
 
     An empty list is not proof of adoption. It means nothing in the title or
     the link says otherwise.
+
+    "First page" means up to the first form feed, which is how pdftotext marks
+    a page break. A .docx has no form feeds, so that split returns the WHOLE
+    document and the body scan this function exists to avoid comes back — with
+    exactly the result the docstring warns about. Glasscock GCD's adopted rules
+    were flagged a draft on the strength of Rule 19, Rulemaking, which
+    describes how a proposed rule is noticed and heard. Where no form feed is
+    found, a character budget stands in for the page.
     """
-    first_page = text.split("\f")[0] if text else ""
+    first_page = (text.split("\f")[0] if text else "")[:FIRST_PAGE_CHARS]
     seen: list[str] = []
     for hay in (link_text or "", url or "", first_page):
         for m in DRAFT.finditer(hay):
@@ -288,11 +300,62 @@ def fetch(url: str, path: str, pause: float) -> tuple[bool, str]:
     return True, f"{n:,} bytes"
 
 
+def docx_to_text(path: str) -> tuple[str | None, str]:
+    """Text out of a .docx, with no third-party dependency.
+
+    A district that publishes its rulebook as Word rather than PDF was
+    previously recorded as "the file downloaded is not a PDF", which is true
+    and useless — Glasscock GCD's rules sat unread behind it. A .docx is a zip
+    holding word/document.xml, so the text is reachable with the standard
+    library alone.
+
+    Structural tags are converted before the rest are stripped: a paragraph end
+    becomes a newline and a tab becomes a tab, so headings and the rule numbers
+    beside them survive. Stripping every tag first would run the whole document
+    into one line and rule_above() would have nothing to find.
+    """
+    import zipfile
+    try:
+        with zipfile.ZipFile(path) as z:
+            xml = z.read("word/document.xml").decode("utf-8", "replace")
+    except KeyError:
+        return None, "the .docx has no word/document.xml"
+    except zipfile.BadZipFile:
+        return None, "the file is not a readable .docx (bad zip)"
+    s = re.sub(r"<w:tab\b[^>]*/>", "\t", xml)
+    s = re.sub(r"<w:br\b[^>]*/>", "\n", s)
+    s = re.sub(r"</w:p\s*>", "\n", s)
+    s = re.sub(r"<[^>]+>", "", s)
+    body = _html.unescape(s)
+    body = re.sub(r"[ \t]+\n", "\n", body)
+    body = re.sub(r"\n{3,}", "\n\n", body)
+    return body, "read as .docx"
+
+
+# What a .docx starts with. Both are zips; the content type on the wire said
+# wordprocessingml, and the magic only tells us it is a zip of some kind.
+ZIP_MAGIC = (b"PK\x03\x04", b"PK\x05\x06", b"PK\x07\x08")
+
+
 def to_text(pdf: str) -> tuple[str | None, str]:
     with open(pdf, "rb") as fh:
         magic = fh.read(5)
+    if magic[:4] in ZIP_MAGIC:
+        # The cached path always ends .pdf — raw_path() names files by URL hash,
+        # not by what the server sent — so the extension proves nothing and the
+        # magic is what decides.
+        txt = pdf.rsplit(".", 1)[0] + ".txt"
+        if os.path.exists(txt):
+            with open(txt, encoding="utf-8", errors="replace") as fh:
+                return fh.read(), "read as .docx (cached)"
+        body, note = docx_to_text(pdf)
+        if body is None:
+            return None, note
+        with open(txt, "w", encoding="utf-8") as fh:
+            fh.write(body)
+        return body, note
     if magic != b"%PDF-":
-        return None, "the file downloaded is not a PDF"
+        return None, "the file downloaded is neither a PDF nor a .docx"
     if not shutil.which("pdftotext"):
         return None, "pdftotext is not installed"
     txt = pdf.rsplit(".", 1)[0] + ".txt"

@@ -349,7 +349,7 @@
    "basis":"observed",
    "basis_note":"",
    "builder":"python3 platform/bulk/fetch_district_rules.py --build",
-   "bytes":460653,
+   "bytes":466665,
    "derived":false,
    "failures":{},
    "note":"",
@@ -364,7 +364,7 @@
    "status":"FRESH",
    "store":"district_rule_passages.json",
    "superseded_by":"",
-   "version":"district-rule-passages-3"
+   "version":"district-rule-passages-4"
   },
   {
    "age_days":1,
@@ -547,7 +547,7 @@
    "basis":"observed",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_gcd_directory.py --build",
-   "bytes":270476,
+   "bytes":270511,
    "derived":false,
    "failures":{},
    "note":"",

@@ -169,7 +169,7 @@
      }
     ]
    },
-   "read_on":"2026-09-16",
+   "read_on":"2026-09-17",
    "readable":true
   },
   "Bee Groundwater Conservation District":{
@@ -181,7 +181,7 @@
     "Live Oak"
    ],
    "document_url":"https://img1.wsimg.com/blobby/go/8c1282f0-d3f2-4a9a-ad1d-dd66af68e1f4/downloads/2012%20Bee%20Rules%20(FINAL).pdf?ver=1785771259703",
-   "download":"98,259 bytes",
+   "download":"already on disk",
    "draft_marks":[],
    "found_on":"https://beegcd.com/approved-rules",
    "link_text":"2012 Bee Rules (FINAL) (pdf) Download",
@@ -436,7 +436,7 @@
      }
     ]
    },
-   "read_on":"2026-09-16",
+   "read_on":"2026-09-17",
    "readable":true
   },
   "Brazoria County Groundwater Conservation District":{
@@ -591,7 +591,7 @@
      }
     ]
    },
-   "read_on":"2026-09-16",
+   "read_on":"2026-09-17",
    "readable":true
   },
   "Brewster County Groundwater Conservation District":{
@@ -749,7 +749,7 @@
      }
     ]
    },
-   "read_on":"2026-09-16",
+   "read_on":"2026-09-17",
    "readable":true
   },
   "Calhoun County Groundwater Conservation District":{
@@ -962,7 +962,7 @@
      }
     ]
    },
-   "read_on":"2026-09-16",
+   "read_on":"2026-09-17",
    "readable":true
   },
   "Central Texas Groundwater Conservation District":{
@@ -1155,7 +1155,7 @@
      }
     ]
    },
-   "read_on":"2026-09-16",
+   "read_on":"2026-09-17",
    "readable":true
   },
   "Coastal Bend Groundwater Conservation District":{
@@ -1312,7 +1312,7 @@
      }
     ]
    },
-   "read_on":"2026-09-16",
+   "read_on":"2026-09-17",
    "readable":true
   },
   "Coastal Plains Groundwater Conservation District":{
@@ -1474,7 +1474,7 @@
      }
     ]
    },
-   "read_on":"2026-09-16",
+   "read_on":"2026-09-17",
    "readable":true
   },
   "Colorado County Groundwater Conservation District":{
@@ -1648,7 +1648,7 @@
      }
     ]
    },
-   "read_on":"2026-09-16",
+   "read_on":"2026-09-17",
    "readable":true
   },
   "Comal Trinity Groundwater Conservation District":{
@@ -1685,7 +1685,7 @@
      }
     ]
    },
-   "read_on":"2026-09-16",
+   "read_on":"2026-09-17",
    "readable":true
   },
   "Cow Creek Groundwater Conservation District":{
@@ -1909,7 +1909,7 @@
      }
     ]
    },
-   "read_on":"2026-09-16",
+   "read_on":"2026-09-17",
    "readable":true
   },
   "Duval County Groundwater Conservation District":{
@@ -2111,7 +2111,7 @@
      }
     ]
    },
-   "read_on":"2026-09-16",
+   "read_on":"2026-09-17",
    "readable":true
   },
   "Edwards Aquifer Authority":{
@@ -2252,7 +2252,7 @@
      }
     ]
    },
-   "read_on":"2026-09-16",
+   "read_on":"2026-09-17",
    "readable":true
   },
   "Fayette County Groundwater Conservation District":{
@@ -2346,10 +2346,12 @@
      }
     ]
    },
-   "read_on":"2026-09-16",
+   "read_on":"2026-09-17",
    "readable":true
   },
   "Glasscock Groundwater Conservation District":{
+   "about_groundwater":"says groundwater 93 times",
+   "characters":68485,
    "counties":[
     "Glasscock",
     "Reagan",
@@ -2357,12 +2359,121 @@
    ],
    "document_url":"https://www.glasscock-groundwater.org/storage/UserFileFolder/Rules_&_ByLaws_Adopted_11-19-2023.docx",
    "download":"already on disk",
+   "draft_marks":[],
    "found_on":"https://www.glasscock-groundwater.org/rules-by-laws",
    "link_text":"DOWNLOAD RULES & BY-LAWS",
-   "passages":{},
-   "read_on":"2026-09-16",
-   "readable":false,
-   "reason":"the file downloaded is not a PDF"
+   "looks_like_a_draft":false,
+   "pages":1,
+   "passages":{
+    "adopted":[
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"adopted on November 21, 2023",
+      "page":1,
+      "passage":"32 N. MAIN P.O. BOX 208 GARDEN CITY, TX 79739 PHONE: 432-354-2430 FAX: 432-354-2322 E-MAIL: glasscockgroundwater@yahoo.com center279400Amended and adopted on November 21, 2023 020000Amended and adopted on November 21, 2023 TABLE OF CONTENTS RULE 1 Definitions 4 RULE 2 Waste 6 RULE 3 Permit Requir",
+      "rule_number_above":null
+     }
+    ],
+    "exempt_well":[
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"Exempt Well",
+      "page":1,
+      "passage":"groundwater reservoir, not capped or covered as required by these rules, which is as at least ten (10) feet deep, nor more than six (6) feet in diameter. (j) \u201cExempt Well\u201d shall mean any well exempt from the requirement to obtain a permit from the District under Texas Water Code \u00a736.117. For all purposes herein, an ex",
+      "rule_number_above":"1"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"exempt well",
+      "page":1,
+      "passage":"om the surface of the ground. (d) No person shall commit waste as that term is defined in Rule 1(g). RULE 3 - PERMIT REQUIRED (a) No person shall drill a nonexempt well, including a test hole, or increase the size of such a well or associated pump without having first applied to and obtained from the Board a permit.",
+      "rule_number_above":"3"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"exempt well",
+      "page":1,
+      "passage":"g of wells exempt by \u00a736.117 of Chapter 36, Texas Water Code. (c) Wells exempted under this section shall be registered with the district before drilling. All exempt wells shall be equipped and maintained so as to conform to the district\u2019s rules requiring installation of casing, pipe and fittings to prevent the escape",
+      "rule_number_above":"3"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"exempt well",
+      "page":1,
+      "passage":"es and to transport such groundwater for use outside the District. (b) Scope. A groundwater transfer permit is required for production of any water from a non exempt well, all or part of which is regularly transported for beneficial use outside the District. A groundwater transfer permit shall be obtained prior to com",
+      "rule_number_above":"21"
+     }
+    ],
+    "export":[
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"outside the District",
+      "page":1,
+      "passage":". Actual rate of production may be a rate less than Maximum rate of production. RULE 2 - WASTE (a) Groundwater shall not be produced within or used within or outside the District, in such a manner or under such conditions as to constitute waste as defined in Rule 1(g). (b) Any person producing or using groundwater s",
+      "rule_number_above":"2"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"outside the District",
+      "page":1,
+      "passage":"(a) Purpose. A groundwater transfer permit is required to produce groundwater from within the District\u2019s boundaries and to transport such groundwater for use outside the District. (b) Scope. A groundwater transfer permit is required for production of any water from a non exempt well, all or part of which is regularl",
+      "rule_number_above":"21"
+     }
+    ],
+    "production_limit":[
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"gallons per acre",
+      "page":1,
+      "passage":"t apply to acreage drilled to density pursuant to these rules where the cumulative average of water production allowed per acre per minute is less than two (2) gallons per acre per minute. In this event the landowner shall be permitted to drill additional water wells on said lands until the two (2) gallons/acre/minute",
+      "rule_number_above":"7"
+     }
+    ],
+    "spacing_and_tract":[
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"Spacing",
+      "page":1,
+      "passage":"ULE 3 Permit Required 6 RULE 4 Deposits 7 RULE 5 Issuance of Permits 7 RULE 6 Requirements of Driller's Log, Casing, and Pump Data 9 RULE 7 Minimum Spacing of Wells 9 RULE 8 Exception to Spacing Rules 11 RULE 9 Place of Drilling Well 12 RULE 10 Reworking, Replacing or Increasing the Size of Well 12",
+      "rule_number_above":"7"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"spacing",
+      "page":1,
+      "passage":"RULE 5 - ISSUANCE OF PERMITS (a) The Board shall promptly consider and act on an administratively complete drilling permit application for a well meeting the spacing or exception to spacing requirements specified by the District. An administratively complete application shall be in writing on forms provided by the Di",
+      "rule_number_above":"5"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"spacing",
+      "page":1,
+      "passage":"icant and fee owner of the land upon which the well location is to be made. (d) All new wells drilled after January 1, 2023 must comply with the construction, spacing and location requirements set forth under the Texas Water Well Drillers and Pump Installers Administration Rules, Title 16, Part 4, Chapter 76, Texas Ad",
+      "rule_number_above":"5"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"SPACING",
+      "page":1,
+      "passage":"red on the forms furnished by the District. (d) No person shall be required to equip and produce any well to its maximum rate of production. RULE 7 - MINIMUM SPACING OF WELLS (a) Distance Requirements: (1) No well shall be drilled after April 15, 1986 nearer than six hundred sixty (660') feet from the nearest prope",
+      "rule_number_above":"7"
+     }
+    ]
+   },
+   "read_on":"2026-09-17",
+   "readable":true
   },
   "Goliad County Groundwater Conservation District":{
    "about_groundwater":"says groundwater 198 times",
@@ -2374,7 +2485,7 @@
     "Victoria"
    ],
    "document_url":"https://img1.wsimg.com/blobby/go/6876227c-c94e-44b7-917a-feceac4450d4/downloads/9d6812f6-1ff0-48f1-89e8-686fd2abeb46/Rules%20Revisions%20markup%202023%20v1%20FINAL.pdf?ver=1789593686450",
-   "download":"1,677,174 bytes",
+   "download":"already on disk",
    "draft_marks":[],
    "found_on":"https://goliadcogcd.org/rules-%26-management-plan",
    "link_text":"Download",
@@ -2756,7 +2867,7 @@
      }
     ]
    },
-   "read_on":"2026-09-16",
+   "read_on":"2026-09-17",
    "readable":true
   },
   "Hemphill County Underground Water Conservation District":{
@@ -2888,7 +2999,7 @@
      }
     ]
    },
-   "read_on":"2026-09-16",
+   "read_on":"2026-09-17",
    "readable":true
   },
   "Hickory Underground Water Conservation District No. 1":{
@@ -3049,7 +3160,7 @@
      }
     ]
    },
-   "read_on":"2026-09-16",
+   "read_on":"2026-09-17",
    "readable":true
   },
   "Irion County Water Conservation District":{
@@ -3061,7 +3172,7 @@
     "Tom Green"
    ],
    "document_url":"https://www.irionwcd.org/storage/UserFileFolder/IC_Rules_Final_03.2026.pdf",
-   "download":"786,282 bytes",
+   "download":"already on disk",
    "draft_marks":[],
    "found_on":"https://www.irionwcd.org/rules",
    "link_text":"Read the Complete Rules",
@@ -3410,7 +3521,7 @@
      "why":"no text layer: 0 characters extracted from 14 pages, so the PDF is a scan \u2014 this may still be the rules, but they cannot be read here"
     }
    ],
-   "read_on":"2026-09-16",
+   "read_on":"2026-09-17",
    "readable":true
   },
   "Kimble County Groundwater Conservation District":{
@@ -3599,7 +3710,7 @@
      }
     ]
    },
-   "read_on":"2026-09-16",
+   "read_on":"2026-09-17",
    "readable":true
   },
   "Kinney County Groundwater Conservation District":{
@@ -3758,7 +3869,7 @@
      }
     ]
    },
-   "read_on":"2026-09-16",
+   "read_on":"2026-09-17",
    "readable":true
   },
   "Lipan-Kickapoo Water Conservation District":{
@@ -3774,7 +3885,7 @@
     "Tom Green"
    ],
    "document_url":"http://lipan-kickapoo.org/FILES/Rules-Manual_of_Hearings/Final_Rules_Aug-04_Complete_with_Amendments_Nov-06_Sept-07_-Adopted_40_pgs_-_For_Printing_112007.pdf",
-   "download":"312,284 bytes",
+   "download":"already on disk",
    "draft_marks":[],
    "found_on":"https://lipan-kickapoo.org/rules.html",
    "link_text":"Rules - Full Text",
@@ -4018,7 +4129,7 @@
      }
     ]
    },
-   "read_on":"2026-09-16",
+   "read_on":"2026-09-17",
    "readable":true
   },
   "Lower Trinity Groundwater Conservation District":{
@@ -4139,7 +4250,7 @@
      }
     ]
    },
-   "read_on":"2026-09-16",
+   "read_on":"2026-09-17",
    "readable":true
   },
   "McMullen Groundwater Conservation District":{
@@ -4305,7 +4416,7 @@
      }
     ]
    },
-   "read_on":"2026-09-16",
+   "read_on":"2026-09-17",
    "readable":true
   },
   "Medina County Groundwater Conservation District":{
@@ -4480,7 +4591,7 @@
      }
     ]
    },
-   "read_on":"2026-09-16",
+   "read_on":"2026-09-17",
    "readable":true
   },
   "Mid-East Texas Groundwater Conservation District":{
@@ -4692,7 +4803,7 @@
      }
     ]
    },
-   "read_on":"2026-09-16",
+   "read_on":"2026-09-17",
    "readable":true
   },
   "Middle Pecos Groundwater Conservation District":{
@@ -4877,7 +4988,7 @@
      }
     ]
    },
-   "read_on":"2026-09-16",
+   "read_on":"2026-09-17",
    "readable":true
   },
   "Neches and Trinity Valleys Groundwater Conservation District":{
@@ -5050,7 +5161,7 @@
      }
     ]
    },
-   "read_on":"2026-09-16",
+   "read_on":"2026-09-17",
    "readable":true
   },
   "Northern Trinity Groundwater Conservation District":{
@@ -5215,7 +5326,7 @@
      }
     ]
    },
-   "read_on":"2026-09-16",
+   "read_on":"2026-09-17",
    "readable":true
   },
   "Panola County Groundwater Conservation District":{
@@ -5394,7 +5505,7 @@
      }
     ]
    },
-   "read_on":"2026-09-16",
+   "read_on":"2026-09-17",
    "readable":true
   },
   "Pecan Valley Groundwater Conservation District":{
@@ -5595,7 +5706,7 @@
      }
     ]
    },
-   "read_on":"2026-09-16",
+   "read_on":"2026-09-17",
    "readable":true
   },
   "Permian Basin Underground Water Conservation District":{
@@ -5729,7 +5840,7 @@
      }
     ]
    },
-   "read_on":"2026-09-16",
+   "read_on":"2026-09-17",
    "readable":true
   },
   "Plateau Underground Water Conservation and Supply District":{
@@ -5845,7 +5956,7 @@
      }
     ]
    },
-   "read_on":"2026-09-16",
+   "read_on":"2026-09-17",
    "readable":true
   },
   "Presidio County Underground Water Conservation District":{
@@ -6027,7 +6138,7 @@
      }
     ]
    },
-   "read_on":"2026-09-16",
+   "read_on":"2026-09-17",
    "readable":true
   },
   "Red River Groundwater Conservation District":{
@@ -6075,7 +6186,7 @@
      "why":"no text layer: 0 characters extracted from 62 pages, so the PDF is a scan \u2014 this may still be the rules, but they cannot be read here"
     }
    ],
-   "read_on":"2026-09-16",
+   "read_on":"2026-09-17",
    "readable":false,
    "reason":"View District Rules: no text layer: 0 characters extracted from 62 pages, so the PDF is a scan \u2014 this may still be the rules, but they cannot be read here"
   },
@@ -6284,7 +6395,7 @@
      }
     ]
    },
-   "read_on":"2026-09-16",
+   "read_on":"2026-09-17",
    "readable":true
   },
   "Refugio Groundwater Conservation District":{
@@ -6482,7 +6593,7 @@
      }
     ]
    },
-   "read_on":"2026-09-16",
+   "read_on":"2026-09-17",
    "readable":true
   },
   "Rusk County Groundwater Conservation District":{
@@ -6668,7 +6779,7 @@
      }
     ]
    },
-   "read_on":"2026-09-16",
+   "read_on":"2026-09-17",
    "readable":true
   },
   "Santa Rita Underground Water Conservation District":{
@@ -6816,7 +6927,7 @@
      }
     ]
    },
-   "read_on":"2026-09-16",
+   "read_on":"2026-09-17",
    "readable":true
   },
   "Saratoga Underground Water Conservation District":{
@@ -7012,7 +7123,7 @@
      }
     ]
    },
-   "read_on":"2026-09-16",
+   "read_on":"2026-09-17",
    "readable":true
   },
   "South Plains Underground Water Conservation District":{
@@ -7178,7 +7289,7 @@
      }
     ]
    },
-   "read_on":"2026-09-16",
+   "read_on":"2026-09-17",
    "readable":true
   },
   "Southeast Texas Groundwater Conservation District":{
@@ -7319,7 +7430,7 @@
      }
     ]
    },
-   "read_on":"2026-09-16",
+   "read_on":"2026-09-17",
    "readable":true
   },
   "Southwestern Travis County Groundwater Conservation District":{
@@ -7330,7 +7441,7 @@
     "Travis"
    ],
    "document_url":"https://img1.wsimg.com/blobby/go/d8f57d03-09f5-431d-8d73-0651791a659b/downloads/892e3531-13a0-4738-8a23-a1008d07bf8c/SWTCGCD-Rules-Amended-20250910.pdf?ver=1789144102000",
-   "download":"740,727 bytes",
+   "download":"already on disk",
    "draft_marks":[],
    "found_on":"https://swtcgcd.com/rules-%26-fee-schedule",
    "link_text":"SWTCGCD-Rules-Amended-20250910 (pdf) Download",
@@ -7682,7 +7793,7 @@
      }
     ]
    },
-   "read_on":"2026-09-16",
+   "read_on":"2026-09-17",
    "readable":true
   },
   "Sutton County Underground Water Conservation District":{
@@ -7849,7 +7960,7 @@
      }
     ]
    },
-   "read_on":"2026-09-16",
+   "read_on":"2026-09-17",
    "readable":true
   },
   "Terrell County Groundwater Conservation District":{
@@ -8030,7 +8141,7 @@
      }
     ]
    },
-   "read_on":"2026-09-16",
+   "read_on":"2026-09-17",
    "readable":true
   },
   "Texana Groundwater Conservation District":{
@@ -8232,7 +8343,7 @@
      }
     ]
    },
-   "read_on":"2026-09-16",
+   "read_on":"2026-09-17",
    "readable":true
   },
   "Trinity Glen Rose Groundwater Conservation District":{
@@ -8417,7 +8528,7 @@
      }
     ]
    },
-   "read_on":"2026-09-16",
+   "read_on":"2026-09-17",
    "readable":true
   },
   "Victoria County Groundwater Conservation District":{
@@ -8624,7 +8735,7 @@
      }
     ]
    },
-   "read_on":"2026-09-16",
+   "read_on":"2026-09-17",
    "readable":true
   },
   "Wes-Tex Groundwater Conservation District":{
@@ -8795,7 +8906,7 @@
      }
     ]
    },
-   "read_on":"2026-09-16",
+   "read_on":"2026-09-17",
    "readable":true
   },
   "Wintergarden Groundwater Conservation District":{
@@ -8998,7 +9109,7 @@
      }
     ]
    },
-   "read_on":"2026-09-16",
+   "read_on":"2026-09-17",
    "readable":true
   }
  },
@@ -9007,7 +9118,7 @@
   "a_per_acre_quantity_is_not_a_cap":"the count above is of documents that state some quantity per acre anywhere in the text. Several of those are not production caps: an application threshold, a historic-use allocation, an irrigation entitlement attached to existing rights. Which one a district's figure is has to be read.",
   "built":"2026-09-17",
   "districts":56,
-  "documents_read":53,
+  "documents_read":54,
   "how_the_document_is_chosen":"a site can post a dozen documents that all name themselves rules. They are ranked by title and URL before anything is downloaded: a proposal sorts last, then a document ABOUT the rules (a clause-by-clause comparison, a question-and-answer sheet, a stakeholder deck), then an amendment, which carries the sections that changed and not the ones that did not; a title saying the document is adopted, amended or in effect sorts first. Ties keep the order the site listed. What is read is then checked for the word groundwater, because a county website files its district's rules beside a rules-of-decorum sheet and a pet ordinance; a document that fails that check is recorded under passed_over and the next candidate is opened.",
   "index":"data/water/district_rule_docs.json",
   "looks_like_a_draft":[],
@@ -9016,13 +9127,12 @@
   "other_documents_named_rules":"the rules-named documents on the same site that were not read, in rank order after the one that was. A district that later adopts the proposal listed there will need this file re-run.",
   "source":"each district's own rules document, at the URL its own site links",
   "unreadable":{
-   "Glasscock Groundwater Conservation District":"the file downloaded is not a PDF",
    "Red River Groundwater Conservation District":"Download PDF: no text layer: 0 characters extracted from 66 pages, so the PDF is a scan \u2014 this may still be the rules, but they cannot be read here",
    "Red Sands Groundwater Conservation District":"View District Rules: no text layer: 0 characters extracted from 62 pages, so the PDF is a scan \u2014 this may still be the rules, but they cannot be read here"
   },
-  "version":"district-rule-passages-3",
+  "version":"district-rule-passages-4",
   "what_a_passage_is_not":"a candidate for a person to read, not a district's rule. One page can carry a definition, a superseded limit, an exception and the operative cap, and a regex cannot tell them apart. The rule number beside a passage is the nearest numbered heading above it in the extracted text \u2014 a lead, not a citation, and wrong wherever a table or a two-column page breaks the order.",
   "with_a_per_acre_quantity":25,
-  "with_a_production_passage":50
+  "with_a_production_passage":51
  }
 }

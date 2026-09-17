@@ -25,7 +25,7 @@ Topic coverage across all 101 authorities — a blank is a rule nobody here has 
 
 | Rule topic | Held | Open |
 |---|---:|---:|
-| production limit | 39 | 62 |
+| production limit | 38 | 63 |
 | spacing / tract size | 27 | 74 |
 | permit threshold | 76 | 25 |
 | curtailment / moratorium | 26 | 75 |
@@ -76,7 +76,7 @@ Topic coverage across all 101 authorities — a blank is a rule nobody here has 
 | Victoria County Groundwater Conservation District | 6 | VERIFIED | production limit, permit threshold, export, adopted / amended | [Victoria County Groundwater Conservation District Rules of t](https://www.vcgcd.org/files/877fb8ed0/VCGCD+-+Rules+of+the+District+-+Adopted+20241018.pdf) | read the remaining topics | [district site](https://www.vcgcd.org/) |
 | Wintergarden Groundwater Conservation District | 6 | VERIFIED | production limit, permit threshold, export, adopted / amended | [Wintergarden GCD Official District Rules and Regulations, ad](https://wgcd.net/wp-content/uploads/2026/05/Rules-5-13-2026.pdf) | read the remaining topics | [district site](https://wgcd.net/) |
 | Guadalupe County Groundwater Conservation District | 3 | PARTIAL | spacing / tract size, permit threshold, export, adopted / amended | [Rules of the Guadalupe County Groundwater Conservation Distr](https://drive.google.com/uc?export=download&id=1yxJoq7XfXI_RAXHY7rLg6cdTAWVs6enc) | ask the District for the Wilcox per-acre coefficient and the current Carrizo annual production cap — neither is a figure the rules state | [district site](http://gcgcd.org) |
-| Upper Trinity Groundwater Conservation District | 12 | PARTIAL | production limit, spacing / tract size, permit threshold, export, adopted / amended | [Upper Trinity GCD District Rules, as adopted 22 February 202](https://uppertrinitygcd.com/rules/) | extract the figure from the rules table | [district site](https://uppertrinitygcd.com/) |
+| Upper Trinity Groundwater Conservation District | 12 | PARTIAL | spacing / tract size, permit threshold, export, adopted / amended | [Upper Trinity Groundwater Conservation District Rules, 147 p](https://uppertrinitygcd.com/wp-content/uploads/2026/09/UTGCD-Rules.pdf) | extract the figure from the rules table | [district site](https://uppertrinitygcd.com/) |
 | Uvalde County Underground Water Conservation District | 3 | PARTIAL | spacing / tract size, permit threshold, export, adopted / amended | [Rules of the Uvalde County Underground Water Conservation Di](https://www.uvaldecountyuwcd.org/downloads) | extract the figure from the rules table | [district site](http://www.uvaldecountyuwcd.org/) |
 | Barton Springs/Edwards Aquifer Conservation District | 3 | NO_CAP | permit threshold, export, adopted / amended | [Barton Springs/Edwards Aquifer Conservation District Rules &](https://bseacd.org/uploads/Rules-and-Bylaws-Volume-1-08.14.2025_FINAL-1.pdf) | read the remaining topics | [district site](http://www.bseacd.org) |
 | Blanco-Pedernales Groundwater Conservation District | 6 | NO_CAP | permit threshold, curtailment / moratorium, export, adopted / amended | [Rules of the Blanco-Pedernales Groundwater Conservation Dist](https://www.blancogroundwatertx.gov/files/47f5c9703/BPGCD-Rules-Adopted-01.18.2024.pdf) | read the remaining topics | [district site](https://bpgcd.org/) |

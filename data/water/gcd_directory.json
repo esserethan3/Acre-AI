@@ -7775,8 +7775,8 @@
     "square_miles":2348.9,
     "tceq_registry":"http://www15.tceq.texas.gov/crpub/index.cfm?fuseaction=iwr.viewAddnDetail&addn_id=828493642014036&rn=RN107111643"
    },
-   "rules_key":"",
-   "rules_status":"NOT_RESEARCHED",
+   "rules_key":"Terrell County Groundwater Conservation District",
+   "rules_status":"NO_CAP",
    "twdb_page":"https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo3.asp",
    "twdb_page_group":"O-Z and Subsidence Districts",
    "website":"http://www.co.terrell.tx.us/"
@@ -8610,7 +8610,7 @@
   "other_authorities":3,
   "overlay_features":101,
   "overlay_unmatched":[],
-  "rules_held":54,
+  "rules_held":55,
   "rules_matching_no_authority":[],
   "rules_restamped":"2026-09-17",
   "rules_source_incomplete":1,

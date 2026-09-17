@@ -42,7 +42,7 @@ import storeio                                                      # noqa: E402
 
 DIRECTORY = os.path.join(ROOT, "data", "water", "gcd_directory.json")
 OUT = os.path.join(ROOT, "data", "water", "district_rule_docs.json")
-VERSION = "district-rule-docs-8"
+VERSION = "district-rule-docs-9"
 PAUSE_S = 1.0
 TIMEOUT = 45
 UA = "acre-ai water research (python-requests; groundwater district rules discovery)"
@@ -65,9 +65,19 @@ UA = "acre-ai water research (python-requests; groundwater district rules discov
 # this adds exactly one match — Culberson's own home page — so it costs the
 # six-page budget almost nothing, while "Conservation Tips", "Water Quality
 # Analysis" and "Water Level Monitoring" do not match it.
+#
+# A FIFTH, and the one that hid the last of the four reachable-but-unlinked
+# authorities. Real-Edwards CRD links its adopted rulebook — "2023 District
+# Rules.pdf" — from a page it calls "District Overview". Nothing above named
+# that page either, and the district read as publishing no rules for two
+# reasons at once: its site was recorded unreachable before the Brotli decoder
+# went in, and once readable, the only page carrying the link was one the
+# vocabulary had no word for. Measured the same way against the 278 page URLs
+# now held, "overview" adds exactly ZERO matches, so it costs the page budget
+# nothing at all on the present corpus.
 RULES_PAGE = re.compile(r"\b(rules?|regulat\w*|govern\w*|ordinance\w*|by[- ]?laws?|management[- ]plan|"
                         r"district[- ]rules|permit\w*|polic\w*|legal|documents?|downloads?|"
-                        r"district[- ]inform\w*|resources?)\b"
+                        r"district[- ]inform\w*|resources?|overview)\b"
                         r"|(?:under)?ground[- ]?water[- ]?conservation|\buwcd\b|\bgcd\b", re.I)
 # A candidate document: the district's own file, not a form or an agenda.
 DOC_EXT = re.compile(r"\.(pdf|docx?|rtf)(\?|$)", re.I)

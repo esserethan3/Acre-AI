@@ -238,6 +238,38 @@ def find_embedded_rules(text: str) -> dict:
             "why": why}
 
 
+def keep_this_pdf(mb: float, kept_mb: float, free_mb: float,
+                  budget_mb: float = KEEP_PDF_BUDGET_MB,
+                  floor_mb: float = FREE_FLOOR_MB) -> tuple[bool, str]:
+    """Keep this archive, or release it once its text is written?
+
+    Pulled out of the fetch loop so the decision can be TESTED rather than
+    inferred. The on-disk consequence of this choice cannot be checked on a
+    clean checkout — data/water/raw/ is gitignored, so the files are absent
+    there by design — and a check that skips itself proves nothing about the
+    rule. This function is the rule, it takes three numbers, and fixtures pin
+    every branch of it.
+
+    Two conditions, and BOTH must hold to keep: the pass's retention budget has
+    room for this archive, and taking it would leave more than the free-space
+    floor. The reason returned on a release says which one refused, because
+    "budget spent" and "disk nearly full" call for different answers from
+    whoever reads the store.
+    """
+    over_budget = kept_mb + mb > budget_mb
+    under_floor = free_mb - mb <= floor_mb
+    if not over_budget and not under_floor:
+        return True, ""
+    if over_budget and under_floor:
+        why = (f"this pass's {budget_mb:.0f} MB retention budget was spent AND keeping it would "
+               f"leave under {floor_mb:.0f} MB free")
+    elif over_budget:
+        why = f"this pass's {budget_mb:.0f} MB retention budget was spent"
+    else:
+        why = f"keeping it would have left under {floor_mb:.0f} MB of free disk"
+    return False, (why + "; the text extract is kept and the plan is still at the url recorded here")
+
+
 def build(limit: int, pause: float, refetch: bool, only: str) -> dict:
     import time
     import requests
@@ -357,17 +389,15 @@ def build(limit: int, pause: float, refetch: bool, only: str) -> dict:
             row.update(find_embedded_rules(text))
         # Keep the PDF while the budget and the free floor both allow it. The
         # text is already written beside it either way.
-        if kept_mb + mb <= KEEP_PDF_BUDGET_MB and _free_mb(ROOT) - mb > FREE_FLOOR_MB:
+        keep, why = keep_this_pdf(mb, kept_mb, _free_mb(ROOT))
+        if keep:
             kept_mb += mb
             row["pdf_retained"] = True
             row["pdf"] = os.path.relpath(pdf, ROOT)
         else:
             os.remove(pdf)
             row["pdf_retained"] = False
-            row["pdf_released_because"] = (
-                f"this pass's {KEEP_PDF_BUDGET_MB:.0f} MB retention budget was spent or free disk "
-                f"would have fallen under {FREE_FLOOR_MB:.0f} MB; the text extract is kept and the "
-                "plan is still at the TWDB url recorded here")
+            row["pdf_released_because"] = why
         out[name] = row
         time.sleep(pause)
 

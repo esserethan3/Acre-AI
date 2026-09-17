@@ -208,6 +208,12 @@ stores:
     basis: observed
     recheck_days: 180
     builder: "python3 platform/bulk/fetch_district_rules.py --build"
+  gam_grids.json:
+    source: TWDB groundwater availability model grid archives (gw-models S3), per model
+    source_cadence: "a model's grid changes only when TWDB publishes a new version of that model, which is years apart per aquifer; several archives carry their own last-updated date"
+    basis: observed
+    recheck_days: 365
+    builder: "python3 platform/bulk/build_gam_grids.py --build"
   district_mgmt_plans.json:
     source: TWDB's own copy of each district's approved groundwater management plan
     source_cadence: "Texas Water Code 36.1072 puts a district's plan on a five-year readoption cycle, so TWDB's copy turns over on roughly that period per district; the listing also marks a plan DUE before the new one arrives"

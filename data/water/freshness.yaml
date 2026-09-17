@@ -244,6 +244,12 @@ stores:
     basis: undeclared
     recheck_days: 180
     builder: "python3 platform/bulk/build_water_districts.py"
+  district_fee_docs.json:
+    source: the districts' own websites, searched for a published fee schedule or fee order
+    source_cadence: undeclared
+    basis: undeclared
+    recheck_days: 180
+    builder: "python3 platform/bulk/fetch_district_fee_docs.py"
   district_fees.json:
     source: derived from the district rules documents already held (fetch_district_rules.py)
     source_cadence: undeclared

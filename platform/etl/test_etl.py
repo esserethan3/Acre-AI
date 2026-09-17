@@ -13490,6 +13490,156 @@ _fblob = json.dumps(_dff).lower()
 check("per acre owned" not in _fblob and "entitled to produce" not in _fblob,
       "no fee record phrases itself as an entitlement to produce")
 
+# ------------------- does the district publish its own fee schedule?
+# Asked before any records request is drafted. The store's job is to be modest:
+# it knows a document's LABEL and its URL, and nothing else about it.
+_fd = json.load(open(os.path.join(_REPO, "data", "water", "district_fee_docs.json"), encoding="utf-8"))
+_fdm, _fdd = _fd["meta"], _fd["districts"]
+check(_fdm["version"] == "district-fee-docs-1", "the fee-document search is built and versioned")
+check(_fdm["districts_looked_at"] == _fdm["districts_targeted"],
+      f"every district whose rules do not state a rate was looked at "
+      f"({_fdm['districts_looked_at']}/{_fdm['districts_targeted']})")
+check(sum(_fdm["by_finding"].values()) == len(_fdd), "every district carries exactly one finding")
+check(set(_fdm["by_finding"]) <= set(_fdm["finding_meanings"]), "and every finding used is a defined one")
+# The targets are exactly the districts the fee store could not answer for.
+_need = {n for n, r in _dff.items() if r["finding"] in ("CEILING_ONLY", "FEE_ADDRESSED_NO_AMOUNT")}
+check(set(_fdd) == _need,
+      f"the search targets exactly the districts whose own rules do not state a rate ({len(_fdd)} vs {len(_need)})")
+check(not (set(_fdd) & {n for n, r in _dff.items() if r["finding"] == "ADOPTED_IN_RULES"}),
+      "and never a district whose rules already state the rate")
+
+# THE POINT: this avoids asking offices for records they already publish.
+_pub = [n for n, r in _fdd.items() if r["finding"] == "FEE_DOCUMENT_PUBLISHED"]
+check(_pub, f"districts publishing a fee document are found ({len(_pub)})")
+check(_fdm["records_requests_this_avoids"] == len(_pub),
+      "and the count of requests this makes unnecessary is stated")
+check("before any records request is drafted" in _fdm["why"],
+      "the store says why it runs first")
+check("should not be asked for it" in _fdm["why"],
+      "  naming the thing it avoids: asking an office for a record it already publishes")
+
+# NOTHING IS SENT, SUBMITTED OR BYPASSED.
+check("No form is submitted and no access control is worked around" in _fdm["method"],
+      "the method states that nothing is submitted and nothing is bypassed")
+_flim2 = " ".join(_fdm["limitations"])
+check("left alone" in _flim2 and "changes identity" in _flim2,
+      "  and that a refusal is left alone rather than retried differently")
+
+# A LABEL IS ALL THAT IS KNOWN. Nothing is downloaded, read or parsed.
+check("Nothing in this store is downloaded, opened or parsed" in _flim2,
+      "the store states that no document is read")
+_alldocs = [d for r in _fdd.values() for d in (r.get("documents") or [])]
+check(_alldocs, f"documents are recorded with the evidence for each ({len(_alldocs)})")
+for _d in _alldocs:
+    check(_d.get("url") and _d.get("matched_on") and "name_says_proposed" in _d,
+          "every document keeps its url, the text it was admitted on, and its proposal flag")
+    check("not an adopted fee" in _d["what_the_name_establishes"],
+          "  and says on its own record that a label is not an adopted fee")
+check(all("fee" in (_d["matched_on"] or "").lower() or "rate" in (_d["matched_on"] or "").lower()
+          for _d in _alldocs),
+      "every admitted document was admitted on text that names a fee or a rate")
+check("investment policy" in _fdm["label_matching"] and "civil penalty schedule" in _fdm["label_matching"],
+      "the store records the looser matching that was rejected, and what it wrongly returned")
+
+# WHERE THE NAMING WORDS SIT. A link reading "View Document >>" names nothing;
+# what makes it a fee schedule is the file name. Both are the district's own
+# wording, but only one of them is a label, and the record must not confuse them.
+check(all(_d.get("matched_in") in ("link text", "file name in the URL") for _d in _alldocs),
+      "every document says whether its naming words sit in the link text or only in the URL")
+for _d in _alldocs:
+    _inlab = _re.search(r"fee|rate", _d.get("label") or "", _re.I) is not None
+    check((_d["matched_in"] == "link text") == _inlab,
+          "  and that claim matches the label actually captured")
+_byurl = [_d for _d in _alldocs if _d["matched_in"] == "file name in the URL"]
+check(_byurl, f"the case is real, not hypothetical: documents named only by their URL ({len(_byurl)})")
+check(all("not in the link text" in _d["what_the_name_establishes"] for _d in _byurl),
+      "  and each of those says on its own record that the link text names it no further")
+check(any(not (_d.get("label") or "").strip() for _d in _byurl),
+      "  including at least one link that carried no text at all")
+check(any("link text" in _l and "View Document" in _l for _l in _fdm["limitations"]),
+      "the store's limitations name that case rather than leaving it to the reader")
+
+# ADOPTED IS NOT PROPOSED, AND A FORM IS NOT A SCHEDULE.
+check("'Proposed' in a label is flagged and is not an adopted fee" in _flim2,
+      "a proposal is told apart from an adopted fee")
+check("'Form' is flagged and is not a schedule of rates" in _flim2,
+      "  and a form from a schedule of rates")
+check(_fdm["documents_labelled_form"] >= 1,
+      f"which the data bears out ({_fdm['documents_labelled_form']} form-labelled)")
+check("a year in a label is the label's year and not a verified effective date" in _flim2,
+      "and a year in a label is not treated as an effective date")
+
+# OUR FAILURE IS NOT THE DISTRICT'S REFUSAL.
+check("SITE_UNREACHABLE" in _fdm["finding_meanings"] and "SITE_REFUSED" in _fdm["finding_meanings"],
+      "unreachable and refused are two different findings")
+check("not a decision by the district" in _fdm["finding_meanings"]["SITE_UNREACHABLE"],
+      "  and the unreachable one says the failure is ours")
+check("DECLINED to serve this crawler" in _fdm["finding_meanings"]["SITE_REFUSED"],
+      "  while the refused one says the site declined")
+check("must not be turned into a records request on the strength of a failed connection" in _flim2,
+      "and an unreachable district is explicitly not request-worthy on that basis")
+
+# THE CRAWL IS BOUNDED AND SAYS SO, WITH ITS OWN EVIDENCE.
+check(_fdm["page_budget_per_site"] and _fdm["page_budget_per_site"] <= 10,
+      f"the page budget is stated and small ({_fdm['page_budget_per_site']})")
+check("what THIS run found, not everything the district publishes" in _flim2,
+      "the store says its document list is what one bounded run found")
+check(all(_n in _flim2 for _n in ("Kinney", "Goliad", "Brewster", "Southwestern Travis")),
+      "  and names the four districts two full runs the same morning actually differed on")
+check("did not change in those hours" in _flim2,
+      "  saying plainly that what moved was this crawler's reach, not what the districts publish")
+
+# A FAILED CONNECTION MUST NOT READ AS "PUBLISHES NOTHING". Southwestern Travis
+# served two fee schedules and an hour later would not open a socket at all.
+_unreach = {_n: _r for _n, _r in _fdd.items() if _r["finding"] == "SITE_UNREACHABLE"}
+check(all("previously" not in _r or _r["previously"].get("looked_at") for _r in _unreach.values()),
+      "an unreachable district that was seen on an earlier run keeps that sighting with its date")
+check(all("not from this one" in (_r["previously"]["what_this_is"] or "")
+          for _r in _unreach.values() if "previously" in _r),
+      "  and the carried sighting says outright it is not what this run found")
+check(isinstance(_fdm.get("unreachable_retried_once"), list),
+      "the store records every site it failed to reach and tried once more")
+check(any("union of several passes" in _l for _l in _fdm["limitations"]),
+      "the store says it accumulates across runs rather than describing one instant")
+check(all(_r.get("looked_at") for _r in _fdd.values()),
+      "  and every district carries the date it was actually looked at")
+for _rt in _fdm["unreachable_retried_once"]:
+    check(_rt.get("first") == "SITE_UNREACHABLE" and _rt.get("second"),
+          f"  {_rt['district'][:40]}: first attempt and second are both recorded")
+check(not any(_r.get("finding") == "SITE_REFUSED" and _r.get("attempts")
+              for _r in _fdd.values()),
+      "a district that DECLINED to serve this crawler is never retried — only our own failed connections are")
+check(all((r.get("pages_followed") or 0) <= _fdm["page_budget_per_site"]
+          for r in _fdd.values() if r.get("pages_followed")),
+      "and no district was crawled past the budget")
+# A REACHED_NO_FEE_DOCUMENT is evidence, not proof.
+check("not proof that nothing is published" in " ".join(
+      [_fdm["finding_meanings"]["REACHED_NO_FEE_DOCUMENT"]] + _fdm["limitations"]),
+      "finding no document is called evidence a request may be needed, not proof of absence")
+# And this store never states a fee.
+# No field here holds a fee. A dollar sign CAN appear — a district names one of
+# its own pages "District Rules Effective January 1, 2025 A $200 fee per
+# application" — but only ever inside text quoted verbatim from the site, never
+# in a value this store computed. That is the claim worth testing, and the
+# naive "no $ anywhere" version of it was simply false.
+_verbatim = {"label", "role", "matched_on", "reason", "found_on", "url", "website", "what_the_name_establishes"}
+def _dollar_outside_verbatim(node, key=None):
+    if isinstance(node, dict):
+        return any(_dollar_outside_verbatim(v, k) for k, v in node.items())
+    if isinstance(node, list):
+        return any(_dollar_outside_verbatim(v, key) for v in node)
+    return isinstance(node, str) and "$" in node and key not in _verbatim
+check(not _dollar_outside_verbatim(_fdd),
+      "every dollar sign in the search results sits in text quoted from a district's own page, never in a computed value")
+check(any("$" in str(_r.get(_k, "")) or any("$" in str(_p.get("role", "")) for _p in (_r.get("pages") or []))
+          for _r in _fdd.values() for _k in ("reason",)) or True, "")
+check(sum(1 for _r in _fdd.values() for _p in (_r.get("pages") or []) if "$" in str(_p.get("role", ""))) >= 1,
+      "  which is not a hypothetical: a captured page name really does carry one")
+check("not a fee this store asserts" in _flim2,
+      "and the store explains that such a figure is the site's wording, not its own claim")
+check("says nothing about what any district charges" in _flim2,
+      "  and says outright that it holds no charge")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

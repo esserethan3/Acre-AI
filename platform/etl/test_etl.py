@@ -11328,6 +11328,44 @@ check(_mp.get("eligible_recharge_credit_pct") == 30
       and "previously put to irrigation use" in _mp.get("eligible_recharge_credit_note", ""),
       "the 30 percent Eligible Recharge Credit is tied to prior irrigation use, not to acreage")
 
+# Permian Basin: the one district so far whose rules genuinely contain no production provision at
+# all. What it does contain is two numbers that look like limits and are not — a 15%-of-saturated-
+# thickness interference test, and a 40 gpm condition attached to a setback reduction.
+_pb = _ruls.get("Permian Basin Underground Water Conservation District") or {}
+check(_pb.get("status") == "NO_CAP" and _pb.get("production_limit_afy_per_acre") is None,
+      "Permian Basin's rules carry no production figure and none was invented")
+check("no production limit of any kind" in _pb.get("basis", "")
+      and "The rules never test that amount against a standard" in _pb.get("basis", ""),
+      "the record says the rules set no standard against which a requested amount is measured")
+check("grants a maximum amount of groundwater production that is less than the amount requested"
+      in _pb.get("not_unlimited", ""),
+      "and quotes Rule 14(a) to show a permitted amount still exists and can be cut")
+check("15% of the total saturated thickness" in _pb.get("spacing_exception_standard", ""),
+      "the spacing-exception drawdown test is recorded with its own figure")
+check("not a ceiling on production" in _pb.get("an_interference_standard_is_not_a_production_limit", "")
+      and "cannot be converted to acre-feet" in _pb["an_interference_standard_is_not_a_production_limit"],
+      "and is kept apart from a production limit, with the reason it cannot be converted")
+# The 40 gpm setback condition sits above the exempt rate, which is why Rule 6(f) says "non-exempt".
+_EXEMPT_GPM = 25000 / 1440.0
+check(_pb.get("rate_limit_gpm_reduced_setback") == 40 > _EXEMPT_GPM,
+      f"40 gpm is above the {_EXEMPT_GPM:.2f} gpm the 25,000 gpd exemption allows, so Rule 6(f) "
+      "necessarily describes a permitted well — the rule's own word, recomputed rather than read")
+check("cannot be converted to a per-acre figure" in _pb.get("a_setback_rate_is_not_a_per_acre_rate", ""),
+      "and the 40 gpm is recorded as the price of a setback concession, not an allocation")
+check("ten acres or less" in _pb.get("a_setback_rate_is_not_a_per_acre_rate", "")
+      and "not available to a tract over ten acres" in _pb["a_setback_rate_is_not_a_per_acre_rate"],
+      "including that it reaches only small tracts and so cannot stand for anything statewide")
+# 3B(f) is the provision a residential read would otherwise miss entirely.
+check("Chapter 232, Local Government Code" in _pb.get("exemption_does_not_reach_a_subdivision", ""),
+      "the exemption's subdivision carve-out is recorded: a well serving a platted subdivision is permitted")
+# 3B(b) is stronger than the bare statutory floor and is worth holding verbatim.
+check("may not restrict the production of water from any well described by Subsection (a)(l)"
+      in _pb.get("exempt_note", ""),
+      "and the district's own bar on restricting an exempt domestic or livestock well is quoted")
+check("Sections 36.122 and 36.205" in _pb.get("export", "")
+      and "was not read here" in _pb["export"],
+      "the export record points at the statute the rules point at, and says the district's own fee was not read")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

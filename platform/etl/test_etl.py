@@ -13205,6 +13205,92 @@ check("Not Required" in _cl2 and "an answer TWDB published" in _cl2,
       "a system TWDB does not require to report says so, rather than going quiet")
 check(_cons.clause("TX9999999") == "", "a system the store does not hold adds nothing to the line")
 
+# ---------------------------------------- TWDB desalination plants
+# The store where the unit had to be earned. The map service publishes the
+# production figure as a bare string with no unit and no field description, so
+# a number taken at face value here could have been off by orders of magnitude.
+_dp = json.load(open(os.path.join(_REPO, "data", "water", "desal_plants.json"), encoding="utf-8"))
+_dpm, _dpl = _dp["meta"], _dp["plants"]
+check(_dpm["version"] == "desal-plants-1", "the desalination store is built and versioned")
+check(len(_dpl) == _dpm["plants"] == _dpm["features"],
+      f"every feature TWDB served became a plant ({len(_dpl)})")
+check(all(p["plant"] for p in _dpl), "every plant is named")
+# THE UNIT IS CORROBORATED, AND THE EVIDENCE IS IN THE STORE.
+_u = _dpm["unit_is_corroborated_not_assumed"]
+check(_dpm["unit"].startswith("million gallons per day"), "the unit is recorded")
+check("no unit and no field description" in _u["why_it_needed_checking"],
+      "  with the reason it could not simply be assumed")
+check("157 million gallons per day" in _u["twdb_states"]["total"]
+      and "65 million gallons per day" in _u["twdb_states"]["surface"],
+      "TWDB's own sentences are quoted rather than paraphrased")
+check(_u["twdb_states"]["source_url"].endswith("facts.asp"),
+      "  with the page they came from")
+_t = _u["layer_totals_read_against_it"]
+check(abs(_t["surface_water_plants"] - 65) < 10,
+      f"the layer's surface-water plants sum near TWDB's stated 65 MGD ({_t['surface_water_plants']})")
+check(_t["all_plants"] > 150 and _t["all_plants"] < 200,
+      f"and all plants sum at the scale of TWDB's stated 157 MGD ({_t['all_plants']})")
+check("NOT the same population" in _u["how_they_compare"],
+      "while the comparison says the two counts are not the same population")
+check("neither count is used to correct the other" in _u["how_they_compare"],
+      "  and that neither was used to correct the other")
+check("0.09%" in _u["twdb_own_conversion_checks_out"],
+      "TWDB's own MGD-to-acre-feet conversion is checked and the gap stated")
+check(abs(157e6 * 365 / 325851 - 175863) < 2,
+      "and that arithmetic is right: 157 MGD over a year is about 175,863 acre-feet")
+# CAPACITY IS NOT PRODUCTION, AND TWDB CALLS IT BOTH.
+_dlim = " ".join(_dpm["limitations"])
+check("Capacity is what a plant could treat and production is what it did treat" in _dlim,
+      "the two quantities are told apart in the store's own words")
+check("nothing here calls the number actual production or available headroom" in _dlim,
+      "  and the store refuses both readings")
+check(all("does not choose between TWDB's two labels" in p["what_that_number_is"] for p in _dpl),
+      "every plant record carries that refusal beside its own number")
+check(all("production_mgd_as_published" in p and "production_mgd_as_published_text" in p for p in _dpl),
+      "and keeps both the parsed figure and TWDB's own text")
+check("not spare capacity" in _dlim and "not water anyone is entitled to" in _dlim,
+      "a plant's capacity is ruled out as spare capacity or an entitlement")
+# AN IDLE PLANT IS NOT CAPACITY IN SERVICE.
+_idle = [p for p in _dpl if p["status"] == "Idle"]
+check(_idle, f"idle plants are kept rather than filtered out ({len(_idle)})")
+check("An idle plant's figure is not capacity in service" in _dlim,
+      "  and the store says an idle plant's figure is not capacity in service")
+check(_dpm["by_status"].get("Operating", 0) + len(_idle) == len(_dpl),
+      "operating and idle account for every plant")
+# TDS IS FREE TEXT AND A RANGE IS NOT AVERAGED INTO A NUMBER TWDB NEVER WROTE.
+_kinds = {p["raw_water_tds"]["kind"] for p in _dpl}
+check("range" in _kinds and "not reported" in _kinds and "single value" in _kinds,
+      f"the TDS field's three shapes are all recognized ({sorted(_kinds)})")
+for _p in _dpl:
+    _q = _p["raw_water_tds"]
+    if _q["kind"] == "range":
+        check(_q["value"] is None and _q["low"] is not None and _q["high"] > _q["low"],
+              f"{_p['plant'][:24]}: a TDS range keeps both ends and no single value")
+    if _q["kind"] == "not reported":
+        check(_q["value"] is None and _q["low"] is None,
+              f"{_p['plant'][:24]}: an unreported TDS is not a zero")
+check("is not published in the field and is not invented here" in _dlim,
+      "and the TDS unit TWDB does not publish is not invented")
+# THE ACRE-FOOT FIGURE IS A CONVERSION, NOT A SECOND MEASUREMENT.
+check("not a second measurement" in _dlim, "the acre-feet figure is labelled a conversion")
+for _p in _dpl[:6]:
+    if _p["production_mgd_as_published"]:
+        _exp = round(_p["production_mgd_as_published"] * 1e6 * 365 / 325851)
+        check(_p["production_af_yr_converted"] == _exp,
+              f"{_p['plant'][:24]}: {_p['production_mgd_as_published']} MGD converts to {_exp:,} af/yr")
+check(all((p["production_af_yr_converted"] is None) == (not p["production_mgd_as_published"]) for p in _dpl),
+      "and a plant with no MGD figure gets no acre-feet figure either")
+# Counties resolve to the roster and nothing is placed by name alone.
+check(not _dpm["county_unmatched"],
+      f"every county TWDB names on a plant resolves to the roster ({_dpm['county_unmatched'] or 'none unmatched'})")
+_canon3 = {f["properties"]["name"] for f in json.load(
+    open(os.path.join(_REPO, "data", "boundaries", "tx_counties.geojson"), encoding="utf-8"))["features"]}
+check({p["county"] for p in _dpl if p["county"]} <= _canon3, "and no plant carries a county Texas does not have")
+check(not _dpm["plants_without_coordinates"],
+      f"every plant has coordinates ({_dpm['plants_without_coordinates'] or 'none missing'})")
+check(all(25.5 <= p["lat"] <= 36.6 and -107.0 <= p["lon"] <= -93.4 for p in _dpl if p["lat"]),
+      "and every one of them falls inside Texas")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

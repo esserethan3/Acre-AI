@@ -12245,6 +12245,62 @@ _formula_districts = {n for n, r in _ruls.items() if r.get("formula")}
 check("Goliad County Groundwater Conservation District" in _formula_districts,
       f"{len(_formula_districts)} district(s) carry a per-acre rule as a formula rather than a flat figure")
 
+# ---------------------------------------------------------------- Irion County: the first export fee in this store that is a rate, not a ceiling
+_ir = _ruls.get("Irion County Water Conservation District") or {}
+check(_ir.get("status") == "NO_CAP" and _ir.get("production_limit_afy_per_acre") is None,
+      "Irion County is NO_CAP — availability is limited to effective recharge or safe yield as a principle, not a figure")
+check("All permits are issued subject to any future production limits" in _ir.get("the_limit_is_a_reserved_power_stated_twice", "")
+      and "the rules say so twice" in _ir["the_limit_is_a_reserved_power_stated_twice"],
+      "and a future limit is recorded as reaching existing permits, as the rules state twice")
+check("modify or amend existing permits within the area" in _ir.get("existing_permits_can_be_cut_by_area", ""),
+      "with a separate power to cut existing permits inside a declining sub-area")
+check("a power with criteria, not a schedule" in _ir.get("what_would_trigger_a_limit", ""),
+      "and the DFC trigger is kept as a power with criteria rather than a stated threshold")
+# The export fee is adopted, and it is the first one in the store that is.
+check(_ir.get("export_fee_cents_per_1000_gal") == 20.6
+      and "is a rate rather than a ceiling" in _ir.get("export_fee_is_adopted_and_in_force", ""),
+      "Irion's 20.6 cents per 1,000 gallons is recorded as an adopted rate in force, not a statutory ceiling")
+_ir_af = _ir["export_fee_cents_per_1000_gal"] / 100.0 * 325851.0 / 1000.0
+check(abs(_ir_af - 67.13) < 0.01,
+      f"which is ${_ir_af:.2f} per acre-foot at 325,851 gallons to the acre-foot")
+# 20.6 > 20 is only lawful because the statutory escalator is live; the entry must say why.
+check(_ir["export_fee_cents_per_1000_gal"] > 20.0
+      and "36.122(e-1)" in _ir.get("why_the_rate_exceeds_the_20_cent_figure", "")
+      and "escalator is live rather than theoretical" in _ir["why_the_rate_exceeds_the_20_cent_figure"],
+      "and the entry explains why an adopted 20.6 sits above its own rule's 20 cent wording")
+# No other district in the store should be claiming an adopted export rate without evidence.
+_rate_holders = {n for n, r in _ruls.items() if r.get("export_fee_cents_per_1000_gal") is not None}
+check(_rate_holders == {"Irion County Water Conservation District"},
+      f"exactly {len(_rate_holders)} district holds a recorded export rate — the rest record the ceiling and say the adopted rate was not read")
+# The ten-acre line runs the opposite way here, which is the cross-district trap.
+check("the opposite" in _ir.get("the_small_tract_exemption_runs_the_other_way_here", "")
+      and "must not be read across from another district's ten-acre rule"
+      in _ir["the_small_tract_exemption_runs_the_other_way_here"],
+      "Irion's ten-acre test is recorded as qualifying a well for exemption, not disqualifying it")
+check(_ir.get("exempt_gpd") == 25000 and "spacing rules" in _ir.get("exempt_note", ""),
+      "and its exempt wells still answer to registration, spacing, logs and reports")
+# Spacing: the deep aquifer's distances are exactly double the shallow one's.
+_sp = _ir.get("spacing_by_aquifer", "")
+for _a, _b in (("330 feet", "660 feet"), ("660 feet", "1,320 feet")):
+    check(_a in _sp and _b in _sp, f"the spacing record carries {_a} and {_b}")
+check(660 == 2 * 330 and 1320 == 2 * 660,
+      "Dockum's 660/1,320 is exactly double Edwards-Trinity and Lipan's 330/660")
+# Density per aquifer, not per section — the contrast with Plateau.
+_pl2 = _ruls.get("Plateau Underground Water Conservation and Supply District") or {}
+check(_pl2.get("well_density_wells_per_survey_section") == 4
+      and "per aquifer" in _ir.get("well_density_is_per_aquifer_not_per_section", ""),
+      "both districts allow four non-exempt wells per survey section, but Irion's four is per aquifer and Plateau's is flat")
+check("converts to no volume" in _ir.get("well_density_is_per_aquifer_not_per_section", ""),
+      "and neither count is convertible to a volume")
+check("a spacing concession can become a volume condition" in _ir.get("spacing_exception", ""),
+      "a spacing exception here is recorded as able to carry a production limit with it")
+# Monitoring is not curtailment.
+check(_ir.get("moratorium") and "Neither reduces anyone's production" in _ir["moratorium"],
+      "Irion's drought section is recorded as monitoring and coordination, not restriction")
+check("must not be counted as a drought curtailment regime" in _ir.get("a_notification_duty_is_not_a_curtailment", ""),
+      "and it is explicitly distinguished from the staged plans Blanco-Pedernales and Goliad carry")
+check(_ir.get("as_of") == "2026-03-09", "Irion is recorded at its 9 March 2026 adoption")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

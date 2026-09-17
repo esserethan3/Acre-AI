@@ -12,24 +12,24 @@ Between them their mapped boundaries cover **225 of the 254 counties**. The rest
 
 | Rules status | Authorities | What it means |
 |---|---|---|
-| VERIFIED | 28 | the district's own rule text was read and the value is quoted with its rule |
+| VERIFIED | 29 | the district's own rule text was read and the value is quoted with its rule |
 | PARTIAL | 1 | the rules were read and set a per-acre cap, but the figure sits in a table not yet extracted |
 | NO_CAP | 30 | the rules were read and set no per-acre production cap — **not** "production is unlimited" |
 | REPORTED | 4 | a secondary source or the district's summary states it; the rule text has not been read here |
 | SOURCE_INCOMPLETE | 1 | what was located is only part of the rule set — read, but it cannot answer the production question, and that is not the same as no cap |
-| NOT_RESEARCHED | 37 | nobody here has read this district's rules |
+| NOT_RESEARCHED | 36 | nobody here has read this district's rules |
 
 Topic coverage across all 101 authorities — a blank is a rule nobody here has read, never a rule the district does not have:
 
 | Rule topic | Held | Open |
 |---|---:|---:|
-| production limit | 31 | 70 |
+| production limit | 32 | 69 |
 | spacing / tract size | 14 | 87 |
-| permit threshold | 62 | 39 |
-| curtailment / moratorium | 17 | 84 |
-| export | 63 | 38 |
+| permit threshold | 63 | 38 |
+| curtailment / moratorium | 18 | 83 |
+| export | 64 | 37 |
 | management zones | 1 | 100 |
-| adopted / amended | 62 | 39 |
+| adopted / amended | 63 | 38 |
 
 ## The backlog, by authority
 
@@ -43,6 +43,7 @@ Topic coverage across all 101 authorities — a blank is a rule nobody here has 
 | Cow Creek Groundwater Conservation District | 3 | VERIFIED | production limit, permit threshold, export, adopted / amended | [Rules of the Cow Creek Groundwater Conservation District, as](https://ccgcd.org/) | read the remaining topics | [district site](https://ccgcd.org/) |
 | Duval County Groundwater Conservation District | 5 | VERIFIED | production limit, permit threshold, export, adopted / amended | [Duval County GCD Rules, February 28, 2018 (production limit ](https://duvalcountygcd.org/) | read the remaining topics | [district site](http://www.duvalgcd.com/) |
 | Evergreen Underground Water Conservation District | 9 | VERIFIED | production limit, permit threshold, export, adopted / amended | [Evergreen UWCD Adopted District Rules, last amended 25 April](https://evergreenuwcd.org/) | read the remaining topics | [district site](http://www.evergreenuwcd.org) |
+| Goliad County Groundwater Conservation District | 4 | VERIFIED | production limit, permit threshold, curtailment / moratorium, export, adopted / amended | [Rules of the Goliad County Groundwater Conservation District](https://img1.wsimg.com/blobby/go/6876227c-c94e-44b7-917a-feceac4450d4/downloads/9d6812f6-1ff0-48f1-89e8-686fd2abeb46/Rules%20Revisions%20markup%202023%20v1%20FINAL.pdf) | read the remaining topics | [district site](http://www.goliadcogcd.org) |
 | Hays Trinity Groundwater Conservation District | 1 | VERIFIED | permit threshold, curtailment / moratorium, export, adopted / amended | [Hays Trinity GCD drought management page](https://haysgroundwater.com/drought-management/) | read the remaining topics | [district site](https://haysgroundwater.com/) |
 | Headwaters Groundwater Conservation District | 3 | VERIFIED | production limit, permit threshold, export, adopted / amended | [Headwaters GCD Rules, adopted by the HGCD Board of Directors](https://headwatersgcd.org/) | read the remaining topics | [district site](https://hgcd.org/) |
 | High Plains Underground Water Conservation District No. 1 | 21 | VERIFIED | production limit, permit threshold, export, adopted / amended | [Rules of the High Plains Water District, adopted 14 November](https://www.hpwd.org/rules) | read the remaining topics | [district site](http://www.hpwd.org/) |
@@ -113,7 +114,6 @@ Topic coverage across all 101 authorities — a blank is a rule nobody here has 
 | Garza County Underground Water Conservation District | 6 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](https://www.garzacounty.net/) |
 | Gateway Groundwater Conservation District | 13 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](http://gatewaygroundwater.com/) |
 | Glasscock Groundwater Conservation District | 3 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](http://glasscock-groundwater.org/) |
-| Goliad County Groundwater Conservation District | 4 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](http://www.goliadcogcd.org) |
 | Guadalupe County Groundwater Conservation District | 3 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](http://gcgcd.org) |
 | Harris-Galveston Subsidence District | 7 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](https://hgsubsidence.org/) |
 | Hill Country Underground Water Conservation District | 5 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](https://www.hcuwcd.org/) |

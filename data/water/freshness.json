@@ -323,11 +323,11 @@
    "version":"bracs-1"
   },
   {
-   "age_days":1,
+   "age_days":0,
    "basis":"observed",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_district_rule_docs.py --build",
-   "bytes":172993,
+   "bytes":178529,
    "derived":false,
    "failures":{},
    "note":"",
@@ -335,14 +335,14 @@
    "present":true,
    "published":"",
    "recheck_days":180,
-   "refreshed":"2026-09-16",
-   "retrieved":"2026-09-16",
+   "refreshed":"2026-09-17",
+   "retrieved":"2026-09-17",
    "source":"each groundwater authority's own website",
    "source_cadence":"a district republishes its rules when its board amends them, on no common schedule",
    "status":"FRESH",
    "store":"district_rule_docs.json",
    "superseded_by":"",
-   "version":"district-rule-docs-2"
+   "version":"district-rule-docs-3"
   },
   {
    "age_days":0,

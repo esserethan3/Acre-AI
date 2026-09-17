@@ -10436,9 +10436,32 @@ if os.path.exists(_fresh_decl):
         with open(_doc, encoding="utf-8") as _fh:
             _fcomm = _fh.read()
         _unst = lambda _t: _re.sub(r"on \d{4}-\d{2}-\d{2} from", "on <date> from", _t)
-        check(_unst(_fcomm) == _unst(_wf.render(_frs, _fmeta)),
-              f"platform/docs/water-freshness.md is what water_freshness.py would write today "
-              f"({len(_frs)} stores) — re-run it after refreshing a store")
+        # Render AT THE DOC'S OWN BUILD DATE, not today.
+        #
+        # Every row carries age_days, and status is derived from it, so at
+        # midnight UTC the whole table shifts by one and a document that was
+        # correct when written no longer matches a re-render. That failed CI on
+        # a commit whose content had nothing to do with it. Rebuilding the doc
+        # daily to chase the clock would be worse: it is the same mistake as
+        # comparing against something the checker cannot reproduce, with the
+        # date as the irreproducible input.
+        #
+        # So this check asks the question drift actually means — was this
+        # document right about the data it was built from — and the age of the
+        # document itself is checked separately below.
+        _built = _re.search(r"on (\d{4}-\d{2}-\d{2}) from", _fcomm)
+        check(bool(_built), "the freshness doc records the date it was generated")
+        _asof = _wdt.date.fromisoformat(_built.group(1)) if _built else _wdt.date.today()
+        _frs_asof, _fmeta_asof = _wf.rows(today=_asof)
+        check(_unst(_fcomm) == _unst(_wf.render(_frs_asof, _fmeta_asof)),
+              f"platform/docs/water-freshness.md is what water_freshness.py would have written on the date it "
+              f"says it was generated, {_asof} ({len(_frs_asof)} stores) — re-run it after refreshing a store")
+        # The document going stale is a real finding, but it is a slow one, and
+        # it must not be a tripwire that fires the morning after every batch.
+        _doc_age = (_wdt.date.today() - _asof).days
+        check(_doc_age <= 45,
+              f"and the doc itself was generated {_doc_age} days ago, inside the 45-day window — "
+              f"past that the ages in it are misleading and water_freshness.py should be re-run")
         check("not a promise by the source" in _fcomm,
               "and the doc says a recheck interval is ours, not the source's promise")
         # The doc is checked against a re-render on every push, and CI checks
@@ -10453,7 +10476,7 @@ if os.path.exists(_fresh_decl):
         _real_raw = _wf.RAW
         try:
             _wf.RAW = os.path.join(_REPO, "data", "water", "raw-absent-on-a-fresh-checkout")
-            _rs_ci, _meta_ci = _wf.rows()
+            _rs_ci, _meta_ci = _wf.rows(today=_asof)
             _doc_ci = _wf.render(_rs_ci, _meta_ci)
         finally:
             _wf.RAW = _real_raw

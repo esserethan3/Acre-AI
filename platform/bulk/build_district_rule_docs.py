@@ -42,7 +42,7 @@ import storeio                                                      # noqa: E402
 
 DIRECTORY = os.path.join(ROOT, "data", "water", "gcd_directory.json")
 OUT = os.path.join(ROOT, "data", "water", "district_rule_docs.json")
-VERSION = "district-rule-docs-5"
+VERSION = "district-rule-docs-6"
 PAUSE_S = 1.0
 TIMEOUT = 45
 UA = "acre-ai water research (python-requests; groundwater district rules discovery)"
@@ -61,10 +61,20 @@ RULES_PAGE = re.compile(r"\b(rules?|regulat\w*|govern\w*|ordinance\w*|by[- ]?law
                         r"district[- ]inform\w*)\b", re.I)
 # A candidate document: the district's own file, not a form or an agenda.
 DOC_EXT = re.compile(r"\.(pdf|docx?|rtf)(\?|$)", re.I)
-SKIP_TEXT = re.compile(r"\b(agenda|minutes|notice|newsletter|budget|audit|application|form|"
-                       r"invoice|calendar|map|brochure)\b", re.I)
+# WHY NOT \b. A filename separates its words with underscores as readily as with
+# spaces or hyphens, and "_" is a word character, so \b never fires between "_"
+# and the next letter. Southern Trinity GCD publishes its adopted rules as
+# .../Southern_Trinity_..._Conservation_District_Rules.doc and read as publishing
+# nothing at all: \brules?\b cannot see "_Rules", so the link failed the label
+# gate and was never even fetched. The boundary that matters here is a LETTER on
+# either side, not a word character — "_Rules", "-Rules" and " Rules" are the
+# same word, while "overruled" is not. Both gates get it, because widening only
+# the admitting one would let "Board_Minutes" through the gate meant to stop it.
+_L, _R = r"(?<![A-Za-z])", r"(?![A-Za-z])"
+SKIP_TEXT = re.compile(_L + r"(agenda|minutes|notice|newsletter|budget|audit|application|form|"
+                       r"invoice|calendar|map|brochure)" + _R, re.I)
 # Strongest signal first: what the link actually calls the document.
-STRONG = re.compile(r"\b(district )?rules?\b|\bregulations?\b", re.I)
+STRONG = re.compile(_L + r"(district[ _-])?rules?" + _R + r"|" + _L + r"regulations?" + _R, re.I)
 # Pages that RULES_PAGE matches but that never hold a rulebook. The crawl may
 # follow only a handful of pages per site, so one of these spends a slot that a
 # real rules page needed. Two live examples: "polic\w*" in RULES_PAGE matches
@@ -336,12 +346,28 @@ def recrawl_needed(rec: dict | None) -> bool:
     A site that was unreachable stays in scope: a 503 may have been transient.
     An unreachable site with no website listed is not — there is nothing to
     crawl and re-asking changes nothing.
+
+    THE SECOND CLAUSE EXISTS BECAUSE A FILTER FIX CAN ALSO DEMOTE. "Found
+    nothing that names itself rules" is the right trigger for a fix that admits
+    MORE, and it is useless for one that admits less: a district whose held
+    record is wrong in the other direction passes the first test and is left
+    alone with its wrong record. Saratoga UWCD is the live case — its rules-named
+    document is agenda_rulemaking_notice_09282026.pdf, a notice of a hearing
+    ABOUT rules, which the skip gate now catches and did not before. So a held
+    document that names itself rules and would no longer survive SKIP_TEXT puts
+    the district back in scope. This reads only what is already stored; it costs
+    no request to decide.
     """
     if rec is None:
         return True
     if not rec.get("website"):
         return False
-    return not any(d.get("names_itself_rules") for d in (rec.get("documents") or []))
+    if not any(d.get("names_itself_rules") for d in (rec.get("documents") or [])):
+        return True
+    return any(d.get("names_itself_rules")
+               and (SKIP_TEXT.search(d.get("link_text") or "")
+                    or SKIP_TEXT.search((d.get("url") or "").rsplit("/", 1)[-1]))
+               for d in (rec.get("documents") or []))
 
 
 def build(limit: int | None = None, pause: float = PAUSE_S, out_path: str = OUT,

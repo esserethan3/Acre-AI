@@ -490,9 +490,15 @@ def build(limit: int | None = None, pause: float = PAUSE_S, out_path: str = OUT,
         for doc in ranked[:TRIES]:
             path = raw_path(name, doc["url"])
             got, note = fetch(doc["url"], path, pause)
+            # "download" is the note either way — "already on disk", a byte
+            # count, or why it failed — so it cannot be read as a verdict.
+            # "downloaded" is the verdict, and the difference matters
+            # downstream: a document that never arrived is not a document that
+            # arrived and could not be read, and only the second one needs OCR.
             cand = {"document_url": doc["url"], "link_text": doc.get("link_text"),
                     "found_on": doc.get("found_on"), "counties": rec.get("counties") or [],
-                    "read_on": _dt.date.today().isoformat(), "download": note}
+                    "read_on": _dt.date.today().isoformat(), "download": note,
+                    "downloaded": bool(got)}
             if not got:
                 cand.update({"readable": False, "passages": {}})
             else:

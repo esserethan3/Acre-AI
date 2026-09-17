@@ -71,7 +71,19 @@ def blocked_on(name: str, docs: dict, passages: dict) -> str:
     lists no website for needs a different route entirely, and one whose server
     refuses the request needs neither.
 
-    The four states, in the order they are decided:
+    LOCATED IS NOT DOWNLOADED, and conflating them sends someone after the wrong
+    thing. Southern Trinity GCD's permits page links its adopted rules plainly,
+    and that URL answers HTTP 404 from the district's own server: the link is
+    dead at source. Saying "downloaded but unreadable — a scan" of it would be
+    false twice over, and "needs OCR" is advice about a file nobody has. The
+    fetcher records "downloaded" as the verdict alongside "download" as the note,
+    because the note reads the same shape either way ("already on disk", a byte
+    count, or an HTTP status) and so cannot be tested as one. This branch tests
+    the verdict, so a document that DID arrive and yielded no pages is never
+    described as a dead link.
+
+    The five states, in the order they are decided:
+      - the document is named but never arrived  (the link is dead at source)
       - the document is held but cannot be read  (OCR, or ask the district)
       - TWDB lists no website                    (TCEQ contact list)
       - the site did not answer                  (blocked at source, with code)
@@ -82,6 +94,10 @@ def blocked_on(name: str, docs: dict, passages: dict) -> str:
     if named:
         rec = passages.get(name) or {}
         if not rec.get("pages"):
+            failed = (rec.get("download") or "").strip()
+            if rec.get("downloaded") is False and failed:
+                return ("the district links its rules and the link is dead at its own server — "
+                        f"{failed[:60]}; needs the current URL from the district")
             why = (rec.get("about_groundwater_why") or rec.get("note") or "").strip()
             if "no text layer" in why or not rec.get("text_chars"):
                 return "the rules are downloaded but unreadable — a scan with no text layer; needs OCR or the district"

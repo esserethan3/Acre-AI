@@ -11366,6 +11366,48 @@ check("Sections 36.122 and 36.205" in _pb.get("export", "")
       and "was not read here" in _pb["export"],
       "the export record points at the statute the rules point at, and says the district's own fee was not read")
 
+# Lower Trinity: two exemptions rather than one, and an annual figure that is not a second
+# constraint. Both are arithmetic, so both are recomputed here rather than taken from the note.
+_lt = _ruls.get("Lower Trinity Groundwater Conservation District") or {}
+check(_lt.get("status") == "NO_CAP" and _lt.get("production_limit_afy_per_acre") is None,
+      "Lower Trinity's rules set no production figure and none was invented")
+check("no management zones and no aquifer allocation" in _lt.get("basis", ""),
+      "and the record says what is absent, rather than leaving the silence to be read as a cap")
+# Rule 3.3(e): 5,000,000 gal/yr. The district prints "(15.34 acre feet)"; check it.
+_G_AF = 325851.0
+_lt_af = (_lt.get("second_exemption_by_annual_volume_gal") or 0) / _G_AF
+check(abs(_lt_af - 15.34) < 0.01,
+      f"the district's own parenthetical checks out: 5,000,000 gallons is {_lt_af:.2f} acre-feet a year")
+check("bounded by an annual VOLUME rather than a daily capacity"
+      in _lt.get("second_exemption_note", ""),
+      "and the second exemption is recorded as volume-bounded, not capacity-bounded like the 25,000 gpd floor")
+check("agricultural use and not only livestock and poultry" in _lt.get("second_exemption_note", ""),
+      "including that it reaches agricultural use, which the statutory floor does not")
+check("an exemption from permitting, not a grant" in _lt.get("second_exemption_note", ""),
+      "and that it is a ceiling under which a well escapes a permit, never a volume the tract is owed")
+# Rule 5.6(a): 250,000 gpd and 91,250,000 gal/yr are the same number, and neither is a cap.
+_gpd = _lt.get("general_manager_path_gpd")
+_gyr = _lt.get("general_manager_path_gal_per_year")
+check(_gpd and _gyr and _gpd * 365 == _gyr,
+      f"Lower Trinity's {_gyr:,} gallons a year is exactly {_gpd:,} gallons a day run for 365 days — "
+      "the pair is one threshold stated twice, not two")
+check("an administrative route, not a production tier" in _lt.get("general_manager_path_note", "")
+      and "it goes to the Board" in _lt["general_manager_path_note"],
+      "and it is recorded as the line between General Manager and Board issuance, with the permit still available above it")
+# The subdivision rule is the one a parcel-assembly read would otherwise miss.
+check("voluntary subdivision" in _lt.get("voluntary_subdivision_rule", "")
+      and "Splitting a tract does not multiply its wells here" in _lt["voluntary_subdivision_rule"],
+      "the voluntary-subdivision bar on spacing exceptions is recorded")
+# The filing trigger is a capacity, and it is not an entitlement.
+check("750,000 gallons per day, per site in aggregate" in _lt.get("hydrogeological_report_trigger", "")
+      and "not an entitlement" in _lt["hydrogeological_report_trigger"],
+      "the 750,000 gpd hydrogeological-report trigger is recorded as a filing requirement")
+# Two fee rates exist and neither was read; say so rather than implying none is charged.
+check("the rate is not in the rules and was not read here" in _lt.get("export", ""),
+      "the export fee is recorded as authorised but unread, not as absent")
+check("was not read here" in _lt.get("production_fee_note", ""),
+      "and so is the production fee, which has been payable since 2007 at a rate held in a separate schedule")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

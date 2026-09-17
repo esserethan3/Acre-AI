@@ -11408,6 +11408,49 @@ check("the rate is not in the rules and was not read here" in _lt.get("export", 
 check("was not read here" in _lt.get("production_fee_note", ""),
       "and so is the production fee, which has been payable since 2007 at a rate held in a separate schedule")
 
+# Hickory: the first district whose production rule is a DENIAL STANDARD rather than a limit, and
+# the first whose application form asks for acre-feet per acre while the rules set no such figure.
+_hk = _ruls.get("Hickory Underground Water Conservation District No. 1") or {}
+check(_hk.get("status") == "NO_CAP" and _hk.get("production_limit_afy_per_acre") is None,
+      "Hickory sets no per-acre or absolute production figure")
+check("the form takes a per-acre number, the rules never set one" in _hk.get("basis", ""),
+      "and the record keeps the application's acre-feet-per-acre field apart from a rule that sets one")
+check(_hk.get("drawdown_denial_feet") == 7 and _hk.get("drawdown_denial_years") == 3,
+      "the seven-feet-over-three-years denial standard is recorded with both of its numbers")
+_dd = _hk.get("a_drawdown_denial_standard_is_not_a_volume", "")
+check("cannot be divided by acreage" in _dd and "not an entitlement" in _dd,
+      "and is kept as a test an application must survive, not an allocation and not a guarantee")
+check("'May deny' is also discretionary" in _dd,
+      "including that the District may deny rather than must allow — the verb is recorded")
+# 500 af/yr is an obligation, not a permission. That distinction is the whole point of the field.
+check(_hk.get("monitoring_well_threshold_afy") == 500
+      and "not a ceiling and not a permission" in _hk.get("monitoring_well_note", ""),
+      "the 500 af/yr monitoring-well trigger is recorded as a cost attached to a large ask")
+check("a permit above 500 af/yr is not thereby available" in _hk.get("monitoring_well_note", ""),
+      "and explicitly not as evidence that such a permit can be had")
+# "Production allowances" is named in the rules and nowhere defined. Say so; do not infer one.
+_pa = _hk.get("production_allowances_referenced_but_never_set", "")
+check("No production allowance is defined or quantified anywhere in these rules" in _pa
+      and "would be inventing one" in _pa,
+      "the rules' reference to production allowances is recorded as a dangling phrase, not as a figure")
+# Two exemption oddities: the tract-size condition sits on one limb, and the district adds its own.
+check("Recorded as written rather than normalised" in _hk.get("exempt_note", ""),
+      "Hickory's exemption is recorded as the rule words it, not as the usual reading of 36.117(b)(1)")
+check("no more than four households" in _hk.get("district_added_exemption", "")
+      and "second degree by consanguinity or affinity" in _hk["district_added_exemption"],
+      "and the district's own extra exemption for a shared domestic well is captured")
+check("is a drafting slip in the document" in _hk.get("district_added_exemption", ""),
+      "with the rule's internal mislettering flagged so no citation is built on it")
+check("Chapter 232, Local Government Code" in _hk.get("exemption_does_not_reach_a_subdivision", ""),
+      "and the platted-subdivision carve-out is recorded")
+# The spacing rule binds subdividing, not only drilling — easy to miss on an assembly read.
+check("binds the act of subdividing, not only the act of drilling" in _hk.get("spacing", ""),
+      "Hickory's 50-foot rule on NEW property lines near existing wells is recorded as a constraint on the split")
+# The export fee defers to the statute rather than naming a rate; do not read that as free.
+check("The rules state no cents figure of their own" in _hk.get("export", "")
+      and "was not read here" in _hk["export"],
+      "the transport fee is recorded as deferring to the statutory ceiling, with the Board's own rate unread")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

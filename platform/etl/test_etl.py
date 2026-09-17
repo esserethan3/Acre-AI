@@ -14387,6 +14387,40 @@ check(not _dupes, f"no district name appears twice in district_rules.yaml — Py
 check(len(_rule_keys) == len(_ruls),
       f"and every key the file spells is a district the loader kept ({len(_rule_keys)} spelled, {len(_ruls)} loaded)")
 
+# ---------------------------------------------------------------- Middle Trinity: whose 3.00 it is, and whose 6.00
+_mt = _ruls["Middle Trinity GCD"]
+check(_mt["status"] == "VERIFIED" and _mt["production_limit_afy_per_acre"] == 3.00,
+      "Middle Trinity GCD is VERIFIED at 3.00 acre-feet per contiguous acre")
+check("Rule 3.2(a)(1)" in _mt["basis"] and "Rule 5.9" not in _mt["basis"],
+      "the basis cites Rule 3.2, where the production limits actually are — the entry previously cited Rule 5.9, "
+      "which is only the issuing procedure 3.2 points at")
+check("NOT a retail public utility" in _mt["who_the_3_00_is_for"],
+      "and says whose figure 3.00 is: every applicant that is NOT a retail public utility")
+# 6.00 IS A DIFFERENT USE CLASS BUYING IT WITH A SETBACK, not a higher cap
+# anyone can reach.
+_rpu = _mt["retail_public_utility_may_reach_6_00_by_meeting_a_second_spacing_standard"]
+check(_rpu["figure_afy_per_acre"] == 6.00 and "500-feet from all property lines" in _rpu["what_the_second_standard_is"],
+      "the 6.00 tier belongs to a retail public utility that also meets Rule 7.4(d)'s 500-ft property-line setback")
+check("HISTORICAL and expired" in _rpu["a_retail_public_utility_meeting_only_7_4_a_gets_3_00_today"],
+      "and the OTHER 6.00 figures in Rule 3.2(a)(2)(A) are marked expired — their windows closed in 2008, 2013 "
+      "and 2014 by county — so they are not read as a live allowance")
+check("bounds what a demonstrated need may be granted" in _mt["the_per_acre_figure_is_a_ceiling_on_top_of_a_need_test"],
+      "acreage alone entitles nobody to 3 acre-feet an acre: the figure caps a demonstrated beneficial-use need")
+check("Grandfather Permits and exempt use FIRST" in _mt["availability_can_close_the_door_entirely"]
+      and "last in that order" in _mt["availability_can_close_the_door_entirely"],
+      "and a new large user is last in the allocation order when groundwater is short, as at North Texas")
+# A CEILING IS NOT A FEE — and this one moves.
+check("NOT TO EXCEED 20 cents" in _mt["export_fee_is_an_escalating_ceiling_not_an_adopted_rate"]
+      and "three percent each calendar year" in _mt["export_fee_is_an_escalating_ceiling_not_an_adopted_rate"],
+      "Middle Trinity's export fee is a ceiling that escalates 3% a year from 1 January 2024, not an adopted rate")
+check("guess of either 21.2 or 20.6" in _mt["the_current_ceiling_is_not_computed_here"],
+      "and the compounded figure is NOT computed, because the rule does not say which year the first step falls in")
+check("requires none" in _mt["export_needs_no_separate_permit"],
+      "Middle Trinity needs no separate transport permit, where Lone Wolf requires one for any amount — the two "
+      "export regimes are not the same and are not recorded as though they were")
+check(_mt["exempt_gpd"] == 25000 and "LARGER THAN 10 acres AND" in _mt["exemption_needs_both_limbs"],
+      "its exemption needs both limbs too — over 10 acres and incapable of 25,000 gallons a day")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

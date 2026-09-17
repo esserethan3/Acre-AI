@@ -26,10 +26,10 @@ Topic coverage across all 101 authorities — a blank is a rule nobody here has 
 | Rule topic | Held | Open |
 |---|---:|---:|
 | production limit | 38 | 63 |
-| spacing / tract size | 27 | 74 |
+| spacing / tract size | 28 | 73 |
 | permit threshold | 76 | 25 |
 | curtailment / moratorium | 26 | 75 |
-| export | 74 | 27 |
+| export | 73 | 28 |
 | management zones | 3 | 98 |
 | adopted / amended | 79 | 22 |
 
@@ -58,7 +58,7 @@ Topic coverage across all 101 authorities — a blank is a rule nobody here has 
 | Medina County Groundwater Conservation District | 4 | VERIFIED | production limit, permit threshold, export, adopted / amended | [Medina County GCD Rules, including amendments adopted throug](https://www.medinagcd.org/) | read the remaining topics | [district site](https://medinagwcd.org/) |
 | Mesa Underground Water Conservation District | 3 | VERIFIED | production limit, spacing / tract size, curtailment / moratorium, export, adopted / amended | [Rules of Mesa Underground Water Conservation District, amend](https://drive.google.com/file/d/0B3GS55KDh1EDcmtCSTc5Ty02a2s/preview?resourcekey=0-juqBr2cFjkppE0Z8zZfAMw) | read the remaining topics | [district site](https://www.mesauwcd.org/) |
 | Mid-East Texas Groundwater Conservation District | 9 | VERIFIED | production limit, permit threshold, export, adopted / amended | [Mid-East Texas GCD Rules, effective October 24, 2023](https://metgcd.org/) | read the remaining topics | [district site](http://www.metgcd.org) |
-| Middle Trinity Groundwater Conservation District | 15 | VERIFIED | production limit, permit threshold, export, adopted / amended | [Middle Trinity GCD Rules, amended 13 November 2025](https://www.middletrinitygcd.org/rules) | read the remaining topics | [district site](https://www.middletrinitygcd.org/) |
+| Middle Trinity Groundwater Conservation District | 15 | VERIFIED | production limit, spacing / tract size, permit threshold, adopted / amended | [Middle Trinity Groundwater Conservation District Rules, amen](https://www.middletrinitygcd.org/s/Middle-Trinity-GCD-Rule-Amended_11132025.pdf) | read the remaining topics | [district site](https://www.middletrinitygcd.org/) |
 | North Plains Groundwater Conservation District | 10 | VERIFIED | production limit, permit threshold, export, adopted / amended | [North Plains GCD District Rules, adopted 13 August 2025, eff](https://northplainsgcd.org/aquifer-management-rules/district-rules/) | read the remaining topics | [district site](http://www.northplainsgcd.org/) |
 | Panhandle Groundwater Conservation District | 14 | VERIFIED | production limit, permit threshold, export, adopted / amended | [Panhandle GCD Rules (current as of 9 July 2026)](https://www.pgcd.us/rules) | read the remaining topics | [district site](http://www.pgcd.us) |
 | Plateau Underground Water Conservation and Supply District | 3 | VERIFIED | production limit, spacing / tract size, permit threshold, curtailment / moratorium, export, adopted / amended | [Rules of the Plateau Underground Water Conservation & Supply](https://www.plateauuwcsd.com/storage/UserFileFolder/plateaurules2016_(1).pdf) | read the remaining topics | [district site](http://plateauuwcsd.com/) |

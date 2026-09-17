@@ -11675,6 +11675,53 @@ check("casing" in _sp.lower() and "gallon per minute"
       "Terrell spaces on casing diameter where Panola spaces on pumping capacity — same template, "
       "different mechanism")
 
+# Santa Rita has no production rule at all — twenty-nine rules and not one states a quantity. What
+# binds a site there is a setback, and the arithmetic it forces is severe enough to be the answer.
+_sr = _ruls.get("Santa Rita Underground Water Conservation District") or {}
+check(_sr.get("status") == "NO_CAP" and _sr.get("production_limit_afy_per_acre") is None,
+      "Santa Rita states no production quantity anywhere in its rules")
+check("contains no rule on production limitations" in _sr.get("basis", ""),
+      "and the record says the rule is absent, not that the figure was missed")
+# 660 ft from EVERY line. A square tract needs twice that on a side before any point qualifies.
+_SR_SET = _sr.get("property_line_setback_ft")
+_min_side = 2 * _SR_SET
+_min_ac = _min_side ** 2 / 43560.0
+check(_SR_SET == 660 and _min_side == 1320 and abs(_min_ac - 40.0) < 0.01,
+      f"660 ft from every property line needs a square tract over {_min_side:,} ft a side — "
+      f"exactly {_min_ac:.0f} acres, which leaves one legal point at the centre")
+# And the usable area on larger squares, recomputed rather than repeated.
+_usable = {ac: max((ac * 43560) ** 0.5 - 2 * _SR_SET, 0) ** 2 / 43560.0 for ac in (40, 80, 160)}
+check(abs(_usable[40]) < 0.01 and abs(_usable[80] - 6.9) < 0.1 and abs(_usable[160] - 40.0) < 0.1,
+      f"a square 80-acre tract leaves {_usable[80]:.1f} acres of legal well sites and a 160-acre one "
+      f"{_usable[160]:.0f}; under 40 acres there is no legal site without a Board exception")
+_tb = _sr.get("the_setback_is_the_binding_rule", "")
+check("40.0 acres exactly" in _tb and "below 40 acres it leaves none" in _tb,
+      "the threshold and what lies below it are both recorded")
+check("Board may grant exceptions to prevent waste or confiscation" in _tb,
+      "along with the route a smaller tract has to take")
+check("not an allocation, not a per-acre yield" in _sr.get("a_setback_is_not_a_volume", ""),
+      "and the acreages are marked as siting geometry, never a yield")
+# Santa Rita's setback should be the largest held; if a later district beats it, this should be seen.
+_setbacks = {n: r.get("property_line_setback_ft") for n, r in _ruls.items()
+             if r.get("property_line_setback_ft")}
+check(max(_setbacks.values()) == 660,
+      f"660 ft is still the largest property-line setback encoded ({len(_setbacks)} district(s) carry "
+      "the field)")
+# The exemption here is the statute restated, not a district choice — worth saying so.
+check("restates Water Code 36.117 rather than exercising a district choice" in _sr.get("exempt_note", "")
+      and "written in the third person" in _sr["exempt_note"],
+      "Santa Rita's exemption is recorded as the statute quoted, not a local variation")
+# Absent export rule: an absence in the document, not a licence.
+check("That is an absence in the document read, not evidence that groundwater may be exported "
+      "without charge" in _sr.get("export", ""),
+      "the missing transport rule is recorded as an absence, with 36.122 still governing")
+# Two dates in one document, neither silently preferred.
+_2d = _sr.get("two_dates_in_one_document", "")
+check("May 24, 2016" in _2d and "November 28, 2023" in _2d and _sr.get("as_of") == "2023-11-28",
+      "both dates the document carries are recorded, with as_of taking the one the district prints on it")
+check("confirming which governs needs the District" in _2d,
+      "and the discrepancy is left open rather than resolved by assumption")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

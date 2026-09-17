@@ -12360,6 +12360,70 @@ check(_ladders == {"Southwestern Travis County Groundwater Conservation District
       f"{len(_ladders)} district holds a stated mandatory curtailment schedule — Blanco-Pedernales carries goals and "
       "Goliad an invitation, and neither may be read as this")
 
+# ---------------------------------------------------------------- Bee County: a per-acre cap whose per-well ceiling lands exactly on a survey section
+_be = _ruls.get("Bee Groundwater Conservation District") or {}
+check(_be.get("status") == "VERIFIED" and _be.get("production_limit_afy_per_acre") == 1,
+      "Bee GCD is VERIFIED at one acre-foot per acre owned or operated per year")
+check(_be.get("absolute_cap_afy_per_new_well") == 640,
+      "with an absolute ceiling of 640 acre-feet a year on any new well")
+_be_acres = _be["absolute_cap_afy_per_new_well"] / _be["production_limit_afy_per_acre"]
+check(_be_acres == 640.0 and "a full survey section" in _be.get("the_per_well_cap_is_exactly_one_section_of_allowance", ""),
+      f"the two meet at {_be_acres:.0f} acres — exactly a survey section, so more acreage needs more wells")
+# The two limbs are worded differently and the difference is left open, not resolved.
+check("CONTIGUOUS" in _be.get("the_volume_and_capacity_limbs_are_worded_differently", "")
+      and "this store does not decide it" in _be["the_volume_and_capacity_limbs_are_worded_differently"],
+      "and the contiguity asymmetry between the capacity and volume limbs is recorded, not resolved")
+# Third district with the identical 10 gpm/acre rule; the arithmetic must agree across all three.
+_be_cap_af = 10.0 * 525600.0 / 325851.0
+check(abs(_be_cap_af - 16.13) < 0.01
+      and abs(_be_cap_af / _be["production_limit_afy_per_acre"] - 16.13) < 0.01,
+      f"Bee's 10 gpm/acre is {_be_cap_af:.2f} af/ac run flat out — {_be_cap_af:.0f}x its own one acre-foot volume cap")
+check("Goliad and Llano Estacado, which carry the identical 10 gpm per acre rule"
+      in _be.get("a_capacity_allowance_is_not_a_volume_allowance", ""),
+      "and the entry names the two other districts carrying the same rule")
+# A district-wide MAG ceiling can refuse an application whose own arithmetic is fine.
+_mag = _be.get("permits_are_capped_by_the_modeled_available_groundwater", "")
+check("may the aggregate total of all production permits exceed the modeled available groundwater" in _mag
+      and "with the applicant's own per-acre arithmetic entirely satisfied" in _mag,
+      "the MAG ceiling is recorded as able to refuse a new permit and to reach existing ones")
+# The exemption is a RATE. The daily figure is this store's conversion and is flagged as such.
+check(_be.get("exempt_gpm") == 27.78, "Bee states its exemption as 27.78 gallons per minute")
+_be_gpd_exact = _be["exempt_gpm"] * 1440.0
+check(abs(_be_gpd_exact - 40003.2) < 0.1
+      and "a conversion made here" in _be.get("the_district_states_a_rate_not_a_daily_volume", "")
+      and "40,003 gal/day as written" in _be["the_district_states_a_rate_not_a_daily_volume"],
+      f"which is {_be_gpd_exact:,.1f} gal/day as written — recorded as this store's rounded conversion, not the district's figure")
+_stat_gpm2 = 25000 / 1440.0
+check(abs(_be["exempt_gpm"] / _stat_gpm2 - 1.6) < 0.01,
+      f"and {_be['exempt_gpm']} gpm is 1.6x the {_stat_gpm2:.2f} gpm that 25,000 gal/day works out to")
+# Now four districts sit above the statutory threshold; the entry claims three at the time of writing plus itself.
+_above2 = {n for n, r in _ruls.items()
+           if isinstance(r.get("exempt_gpd"), (int, float)) and r["exempt_gpd"] > 25000}
+check("Bee Groundwater Conservation District" in _above2 and len(_above2) >= 3,
+      f"{len(_above2)} districts now set a permit threshold above 25,000 gal/day: "
+      + ", ".join(sorted(n.split(" Groundwater")[0].split(" County Under")[0] for n in _above2)))
+# Bee's clean wording corroborates the reading chosen for Presidio — and is marked as corroboration only.
+_res = _be.get("bee_resolves_the_ambiguity_presidio_left", "")
+check("gpm + max(0, gpm - 1000)/2" in _res and "corroboration, not proof" in _res
+      and "Bee's rules do not govern Presidio" in _res,
+      "Bee's unambiguous spacing wording is recorded as corroborating Presidio's reading, explicitly not as proof")
+# The same arithmetic must reproduce Presidio's printed examples from Bee's words.
+_bee_rule = lambda g: g * 1.0 + max(0, g - 1000) * 0.5
+_PRES = {500: 500, 750: 750, 1000: 1000, 1250: 1375, 1500: 1750, 1750: 2125}
+check(all(_bee_rule(g) == ft for g, ft in _PRES.items()),
+      "and Bee's words, applied to Presidio's gpm figures, reproduce every one of Presidio's printed examples")
+check("a ceiling the Board may go above" in _be.get("production_exception", ""),
+      "Rule 12 is recorded as letting the Board except from the production limit, not only the spacing rule")
+check(_be.get("moratorium") and "a running arithmetic constraint rather than a declared stage" in _be["moratorium"],
+      "and the MAG ceiling is distinguished from a declared moratorium")
+# Vintage has to be loud on a fourteen-year-old rulebook carrying a real number.
+check(_be.get("as_of") == "2012-10-18"
+      and "current only as of that date" in _be.get("the_published_rules_are_fourteen_years_old", "")
+      and "confirmed with the District before they are relied on" in _be["the_published_rules_are_fourteen_years_old"],
+      "Bee's 2012 vintage is recorded prominently, with the figures flagged for confirmation before reliance")
+_be_age = _wdt.date.today().year - 2012
+check(_be_age >= 13, f"the published Bee rules are about {_be_age} years old as read")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

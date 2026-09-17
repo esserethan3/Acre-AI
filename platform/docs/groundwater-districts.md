@@ -12,24 +12,24 @@ Between them their mapped boundaries cover **225 of the 254 counties**. The rest
 
 | Rules status | Authorities | What it means |
 |---|---|---|
-| VERIFIED | 29 | the district's own rule text was read and the value is quoted with its rule |
+| VERIFIED | 30 | the district's own rule text was read and the value is quoted with its rule |
 | PARTIAL | 1 | the rules were read and set a per-acre cap, but the figure sits in a table not yet extracted |
 | NO_CAP | 32 | the rules were read and set no per-acre production cap — **not** "production is unlimited" |
 | REPORTED | 4 | a secondary source or the district's summary states it; the rule text has not been read here |
 | SOURCE_INCOMPLETE | 1 | what was located is only part of the rule set — read, but it cannot answer the production question, and that is not the same as no cap |
-| NOT_RESEARCHED | 34 | nobody here has read this district's rules |
+| NOT_RESEARCHED | 33 | nobody here has read this district's rules |
 
 Topic coverage across all 101 authorities — a blank is a rule nobody here has read, never a rule the district does not have:
 
 | Rule topic | Held | Open |
 |---|---:|---:|
-| production limit | 32 | 69 |
-| spacing / tract size | 14 | 87 |
-| permit threshold | 65 | 36 |
-| curtailment / moratorium | 20 | 81 |
+| production limit | 33 | 68 |
+| spacing / tract size | 15 | 86 |
+| permit threshold | 66 | 35 |
+| curtailment / moratorium | 21 | 80 |
 | export | 65 | 36 |
 | management zones | 2 | 99 |
-| adopted / amended | 65 | 36 |
+| adopted / amended | 66 | 35 |
 
 ## The backlog, by authority
 
@@ -37,6 +37,7 @@ Topic coverage across all 101 authorities — a blank is a rule nobody here has 
 
 | Authority | Counties | Rules status | Topics held | Source read | Next step | Where to read |
 |---|---:|---|---|---|---|---|
+| Bee Groundwater Conservation District | 3 | VERIFIED | production limit, spacing / tract size, permit threshold, curtailment / moratorium, adopted / amended | [Rules of the Bee Groundwater Conservation District, amended ](https://img1.wsimg.com/blobby/go/8c1282f0-d3f2-4a9a-ad1d-dd66af68e1f4/downloads/2012%20Bee%20Rules%20(FINAL).pdf) | read the remaining topics | [district site](https://www.beegcd.com/) |
 | Calhoun County Groundwater Conservation District | 4 | VERIFIED | production limit, permit threshold, export, adopted / amended | [Calhoun County Groundwater Conservation District Rules of th](https://www.calhouncountygcd.org/files/03b09a3aa/CCGCD+-+Rules+of+the+District+-+Adopted+20241028.pdf) | read the remaining topics | [district site](https://calhouncountygcd.org/) |
 | Central Texas Groundwater Conservation District | 4 | VERIFIED | production limit, permit threshold, export, adopted / amended | [CTGCD Rules as Revised August 25, 2026](https://centraltexasgcd.org/) | read the remaining topics | [district site](https://www.centraltexasgcd.org/) |
 | Colorado County Groundwater Conservation District | 3 | VERIFIED | production limit, permit threshold, export, adopted / amended | [Colorado County GCD Rules & Regulations, originally adopted ](https://ccgcd.net/) | read the remaining topics | [district site](http://www.ccgcd.net/) |
@@ -105,7 +106,6 @@ Topic coverage across all 101 authorities — a blank is a rule nobody here has 
 | Post Oak Savannah Groundwater Conservation District | 8 | REPORTED | production limit, permit threshold, export, adopted / amended | [Post Oak Savannah GCD, Summary of Rules and Management Strat](https://posgcd.org/wp-content/uploads/2024/02/Summary-of-Rules-and-Mgmt-Strategies.pdf) | read the district's own rule text | [district site](http://www.posgcd.org/) |
 | Comal Trinity Groundwater Conservation District | 4 | SOURCE_INCOMPLETE | export | [Comal Trinity GCD Rules, Chapter 1: Authority of District, P](https://www.comaltrinitygcd.com/_files/ugd/e62693_cbda1ee2968d4c02ad033bc3e6632518.pdf) | locate the remaining parts of the district's rules | [district site](https://www.comaltrinitygcd.com/) |
 | Bandera County River Authority and Groundwater District | 3 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](http://www.bcragd.org/) |
-| Bee Groundwater Conservation District | 3 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](https://www.beegcd.com/) |
 | Brush Country Groundwater Conservation District | 6 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](https://brushcountrygcd.com/) |
 | Clear Fork Groundwater Conservation District | 5 | NOT_RESEARCHED | — | — | locate and read the district's rules | [TCEQ contact list](https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=2) |
 | Coke County Underground Water Conservation District | 5 | NOT_RESEARCHED | — | — | locate and read the district's rules | [TCEQ contact list](https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=3) |

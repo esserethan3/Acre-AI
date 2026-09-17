@@ -162,6 +162,38 @@
 # permit; a value below is the ceiling its own rules state.
 as_of: "2026-09-16"
 districts:
+  "Gateway GCD":
+    production_limit_afy_per_acre: 2.00
+    basis: "Rule 7.1(2): 'The maximum allowable production for a permitted well shall not exceed two acre-feet/acre/year for contiguous acreage.' Read against the rendered page image (PDF page 15)"
+    acreage_basis: "Rule 7.1(1): the computation is 'always and only ... for the tract of land where the well or wells will be permitted'; other acres owned but NOT contiguous to that tract are excluded"
+    applies_to: "a permitted well; Rule 6.2(2) applies the same two acre-feet per acre to a well granted the density exception"
+    compliance_is_a_three_year_rolling_average: "Rule 6.2(2), for a holder of the density exception: 'Compliance with the production limit will be calculated on a three-year rolling average.' A single year above the cap is not automatically a breach for that holder, and the cap is not a year-by-year entitlement"
+    a_metering_duty_is_not_a_limit: "Rule 6.2(2) also requires flow meters capturing all flow on the property and an annual report by March 1. Those are duties, not quantities"
+    exempt_gpd: 25000
+    exempt_requires_both: "Rule 8.1(1)(A): a domestic or livestock/poultry well is exempt from permitting only if it is BOTH on a tract larger than 10 acres AND drilled, completed or equipped so as to be incapable of producing more than 25,000 gallons a day. Either limb alone does not exempt"
+    min_tract_acres: 10
+    export: "not read in this pass"
+    counties_the_rules_name: "Childress, Cottle, Foard, Hardeman, King and Motley — the six on the rulebook's own cover page. The TWDB directory records thirteen counties for this district; the two lists are not reconciled here and the cover page is what the rules themselves say"
+    source_title: "Gateway Groundwater Conservation District, District Rules, adopted July 1, 2003, amended September 4, 2025"
+    source_url: "http://gatewaygroundwater.com/rules.html"
+    adopted: "2003-07-01"
+    as_of: "2025-09-04"
+    status: VERIFIED
+  "Live Oak UWCD":
+    production_limit_afy_per_acre: 2.00
+    basis: "Rule 11(a): 'In no event may a new well or well system be operated such that the total annual production exceeds two (2) acre foot of water per contiguous surface acre owned or operated.' Read against the rendered page image (PDF page 15, printed page 13)"
+    rate_limit_gpm_per_acre: 10.0
+    rate_and_volume_are_two_limits: "Rule 11(b) caps instantaneous production at 10 gallons/minute/acre. Unlike Llano Estacado, where 10 gpm per acre run continuously IS the annual volume (16.13 af/ac), two acre-feet per acre is about an eighth of that, so the volume binds long before the rate does and the two are separate constraints. Neither may be read as the other"
+    applies_to: "a NEW well or well system, on contiguous surface acres owned or operated"
+    acreage_basis: "contiguous surface acre owned or operated"
+    spacing: "Rule 10(c): no well within 100 feet of a property line; at least one foot from any other existing well per gallon-per-minute of the new well's production capacity, plus an additional half a foot per gallon-per-minute above 1,000 gpm. The district prints its own examples (1,250 gpm = 1,375 feet; 1,750 gpm = 2,125 feet)"
+    permits_are_subject_to_the_dfc: "Rule 11(c)-(e): all production permits are issued subject to future changes in the GMA 16 desired future conditions and the modeled available groundwater. The cap is what the rules state today, not a guarantee for the life of a project"
+    exempt_gpd: "not read in this pass"
+    export: "not read in this pass"
+    source_title: "Rules of the Live Oak Underground Water Conservation District (notice published November 16 and 30, 2011)"
+    source_url: "http://louwcd.org/approved-rules.html"
+    as_of: "2011-11-30"
+    status: VERIFIED
   "High Plains UWCD No.1":
     production_limit_afy_per_acre: 1.50
     basis: "Rule 5.2(a): maximum Allowable Production Rate for Permitted Wells is 1.50 acre-feet per Contiguous Acre per year (from 1 January 2015)"
@@ -171,6 +203,22 @@ districts:
     source_title: "Rules of the High Plains Water District, adopted 14 November 2023"
     source_url: "https://www.hpwd.org/rules"
     as_of: "2023-11-14"
+    status: VERIFIED
+  "San Patricio County GCD":
+    production_limit_afy_per_acre: 1.25
+    basis: "Rule 12(b): 'In no event may a well or well system be operated such that the total annual production exceeds one and one fourth (1.25) acre foot of water per acre owned or operated based on ownership of continguous acres of the surface estate or the contiguous acres of the service area of a Retail Public Utility.' Read against the rendered page image (PDF page 11, printed page 10); the misspelling is the district's"
+    rate_limit_gpm_per_acre: 10.0
+    rate_and_volume_are_two_limits: "Rule 12(a) permits a well or well system to be drilled and equipped for a cumulative total of 10 gallons per minute per contiguous acre. That rate run continuously would be 16.13 acre-feet per acre a year, thirteen times the 1.25 the volume rule allows, so the two bind independently and (a) is a limit on EQUIPPING while (b) is a limit on OPERATING"
+    acreage_basis: "contiguous acres of the surface estate OR the contiguous acres of a Retail Public Utility's service area — a service area, not only ownership, can be the denominator here"
+    the_same_template_is_not_the_same_figure: "these rules share their structure, spacing table and wording with Live Oak UWCD, which caps annual production at 2.00 acre-feet per acre. San Patricio's figure is 1.25. A shared template is not a shared number"
+    spacing: "no well within 100 feet of a property line and one foot per gallon-per-minute of capacity from any existing well, plus half a foot per gallon-per-minute above 1,000 gpm, with the district's own examples; all wells in use before the Board approved these rules are exempt from the spacing requirements"
+    permits_are_subject_to_the_mag: "Rule 12(c): all production permits are issued subject to future changes mandated by a TWDB determination of the modeled available groundwater in the District"
+    exempt_gpd: "not read in this pass"
+    export: "not read in this pass"
+    source_title: "San Patricio County Groundwater Conservation District Rules, December 2016, amended 2026"
+    source_url: "http://www.spcgcd.org/rules.html"
+    as_of: "2026-01-01"
+    as_of_is_the_year_only: "the rulebook's cover says 'DECEMBER 2016 AMENDED 2026' and gives no month or day for the amendment, so this date is the year with a placeholder month and day, not a stated effective date"
     status: VERIFIED
   "North Plains GCD":
     production_limit_afy_per_acre: 1.50

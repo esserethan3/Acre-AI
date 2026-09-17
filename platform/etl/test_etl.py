@@ -13444,14 +13444,18 @@ check(_rp and "not to exceed" in " ".join(_rp[0]["ceiling_words_anywhere_in_pass
 check("a ceiling on the ESCALATION, not on the fee" in _flim,
       "and the store explains what that phrase actually caps")
 
-# THE THREE ADOPTED FINDINGS, each read by hand.
+# EVERY ADOPTED FINDING, each read by hand. There are two routes to one, and
+# each must leave its own evidence: the wording around the figure sets the fee,
+# or a person read the page and said which page. A record that shows neither
+# would be a rate asserted on nothing.
 _adopted = {n: r for n, r in _dff.items() if r["finding"] == "ADOPTED_IN_RULES"}
 check(len(_adopted) >= 3, f"the districts whose rules state the rate are found ({sorted(_adopted)})")
 for _n in _adopted:
-    check(_dfm["hand_read_findings"].get(_n), f"{_n.split()[0]}: the finding was read by hand, not only classified")
+    check((_dfm["hand_read_findings"].get(_n) or {}).get("note"),
+          f"{_n.split()[0]}: the finding was read by hand, not only classified")
     _r = _adopted[_n]
-    check(any(p["money"] and p["amount_words"] for p in _r["passages"]),
-          f"  and its figure sits under wording that sets the fee")
+    check(any(p["money"] and p["amount_words"] for p in _r["passages"]) or _r["hand_read_page"],
+          f"  and its figure either sits under wording that sets the fee or cites the page it was read from")
     check(not any(p["ceiling_words"] for p in _r["passages"] if p["money"]),
           f"  with no ceiling wording leading into it")
 # THE CEILING FINDINGS, and what they are not.
@@ -13460,7 +13464,8 @@ check(_ceil, f"and the districts that state only a maximum are kept apart ({sort
 for _n, _r in _ceil.items():
     check(any(p["ceiling_words"] for p in _r["passages"] if p["money"]),
           f"{_n.split()[0]}: every figure it carries is led into by capping words")
-    check("set elsewhere" in _r["why"] or "resolution" in _r["why"] or "board" in _r["why"].lower(),
+    _said = _r["why"] + " " + (_r["hand_read"] or "")
+    check("set elsewhere" in _said or "resolution" in _said or "board" in _said.lower(),
           f"  and the finding says the rate itself is set somewhere this store does not hold")
 # Ceilings are not all the same, which is why none may be generalized.
 _amts = {n: sorted({m for p in r["passages"] for m in p["money"]}) for n, r in _ceil.items()}
@@ -13478,8 +13483,8 @@ _nt = _dff.get("Neches and Trinity Valleys Groundwater Conservation District")
 check(_nt and _nt["finding"] == "ADOPTED_IN_RULES" and _nt["documents_held_and_read"] > 1,
       f"Neches and Trinity Valleys is found from the second of its documents "
       f"({_nt['finding'] if _nt else 'missing'}, {_nt['documents_held_and_read'] if _nt else 0} read)")
-check("It is in the SECOND of two documents held for this district" in (_dfm["hand_read_findings"].get(
-      "Neches and Trinity Valleys Groundwater Conservation District") or ""),
+check("It is in the SECOND of two documents held for this district" in ((_dfm["hand_read_findings"].get(
+      "Neches and Trinity Valleys Groundwater Conservation District") or {}).get("note") or ""),
       "  and the record of that reading says where it was found")
 check(_dfm["districts_whose_documents_disagreed"],
       "districts whose documents disagreed are listed rather than silently resolved")
@@ -13512,14 +13517,24 @@ check(_fdm["districts_looked_at"] == _fdm["districts_targeted"],
       f"({_fdm['districts_looked_at']}/{_fdm['districts_targeted']})")
 check(sum(_fdm["by_finding"].values()) == len(_fdd), "every district carries exactly one finding")
 check(set(_fdm["by_finding"]) <= set(_fdm["finding_meanings"]), "and every finding used is a defined one")
-# The targets are exactly the districts the fee store could not answer for.
-_need = {n for n, r in _dff.items()
-         if r["finding"] in ("CEILING_ONLY", "FEE_ADDRESSED_NO_AMOUNT", "FEE_ADDRESSED_AMOUNT_UNCLASSIFIED")}
+# The targets are exactly the districts the fee store could not answer for, and
+# the question it could not answer is about the PRODUCTION rate. A district
+# whose rules state a rate charged on exported water has not answered it.
+_need = {n for n, r in _dff.items() if not r["settles_a_production_rate"]}
 check(set(_fdd) == _need,
-      f"the search targets exactly the districts whose own rules do not settle a rate — none stated, a ceiling "
-      f"only, or a figure nobody has classified ({len(_fdd)} vs {len(_need)})")
-check(not (set(_fdd) & {n for n, r in _dff.items() if r["finding"] == "ADOPTED_IN_RULES"}),
-      "and never a district whose rules already state the rate")
+      f"the search targets exactly the districts whose own rules do not settle a PRODUCTION rate "
+      f"({len(_fdd)} vs {len(_need)})")
+check(not (set(_fdd) & {n for n, r in _dff.items() if r["settles_a_production_rate"]}),
+      "and never a district whose rules already settle that rate")
+check({n for n, r in _dff.items()
+       if r["finding"] == "ADOPTED_IN_RULES" and r["charged_on"] == "EXPORT_OR_TRANSPORT"} <= set(_fdd),
+      "a district whose stated rate turns out to be an EXPORT rate is still searched, because its production "
+      "rate remains unknown")
+check(isinstance(_fdm["dropped_because_their_rules_now_settle_the_rate"], list),
+      "the store names any district it dropped rather than leaving a stale record behind")
+check(all(_n not in _fdd and _n in _dff and _dff[_n]["settles_a_production_rate"]
+          for _n in _fdm["dropped_because_their_rules_now_settle_the_rate"]),
+      "  and each one is gone from it for the stated reason — its rules now settle the rate")
 
 # THE POINT: this avoids asking offices for records they already publish.
 _pub = [n for n, r in _fdd.items() if r["finding"] == "FEE_DOCUMENT_PUBLISHED"]
@@ -13776,21 +13791,41 @@ check(all(r["recipient"] is None for r in _rqp.values()),
 check(all(r["why_the_rate_is_not_already_known"]["site_finding"] == "REACHED_NO_FEE_DOCUMENT"
           for r in _rqp.values()),
       "every prepared request rests on a site that WAS read and showed no fee document")
-check(all(r["why_the_rate_is_not_already_known"]["rules_finding"]
-          in ("FEE_ADDRESSED_NO_AMOUNT", "CEILING_ONLY", "FEE_ADDRESSED_AMOUNT_UNCLASSIFIED")
-          for r in _rqp.values()),
-      "  and on rules that state no rate, state only a ceiling, or show a figure nobody has classified")
-_unclass = [r for r in _rqp.values()
-            if r["why_the_rate_is_not_already_known"]["figure_in_the_rules_unclassified"]]
-check(_unclass, f"the districts whose rules DO print a charge by volume are marked as such ({len(_unclass)})")
-check(all("confirm whether it is the rate currently in force" in r["ask"][0] for r in _unclass),
-      "  and are asked to CONFIRM what their rules already print, not to supply what they never withheld")
-check(all(not r["why_the_rate_is_not_already_known"]["figure_in_the_rules_unclassified"]
-          or len(r["ask"]) > len(_rqm and next(iter(
-              x for x in _rqp.values()
-              if not x["why_the_rate_is_not_already_known"]["figure_in_the_rules_unclassified"]))["ask"])
-          for r in _rqp.values()),
-      "  which is an extra question, not a replacement for the rest")
+check(all(not (_dff.get(_n) or {}).get("settles_a_production_rate") for _n in _rqp),
+      "  and on rules that do not settle the district's production rate")
+# WHAT THE RULES ALREADY SETTLE CHANGES THE FIRST QUESTION. Four shapes, four
+# leads, and every one of them asks an office to confirm or complete something
+# its own rules say rather than to repeat it.
+_ask_export = [r for r in _rqp.values()
+               if r["why_the_rate_is_not_already_known"]["rules_finding"] == "ADOPTED_IN_RULES"
+               and r["why_the_rate_is_not_already_known"]["rules_charge_figures_on"] == "EXPORT_OR_TRANSPORT"]
+check(_ask_export, f"a district whose stated rate is on exported water is still asked ({len(_ask_export)})")
+check(all("That is an export fee, and it is not the production fee" in r["ask"][0] for r in _ask_export),
+      "  and its first question says so, and asks for the production fee separately")
+_ask_may = [r for r in _rqp.values()
+            if r["why_the_rate_is_not_already_known"]["rules_finding"] == "DISCRETIONARY_RATE_IN_RULES"]
+check(all("MAY assess rather than one it states it assesses" in r["ask"][0] for r in _ask_may),
+      "a district whose rules print a figure it may assess is asked whether that figure is in force")
+_ask_part = [r for r in _rqp.values()
+             if r["why_the_rate_is_not_already_known"]["rate_covers_only_some_use_classes"]]
+check(_ask_part and all("state a rate for one class of user only" in r["ask"][0] for r in _ask_part),
+      "a district whose rate covers one use class is asked only for the classes it does not cover")
+# A DISTRICT WHOSE RULES SAY NOTHING IS NOT ASSUMED TO CHARGE NOTHING — nor to
+# charge something. Silence in the rules is not evidence either way, so it is
+# asked whether it assesses a fee, and "we do not" is allowed as an answer.
+_ask_silent = [r for r in _rqp.values()
+               if r["why_the_rate_is_not_already_known"]["rules_finding"] == "NOT_ADDRESSED"]
+check(_ask_silent, f"a district whose rules never mention a fee is still asked ({len(_ask_silent)})")
+check(all("do not provide for a production or export fee at all" in r["ask"][0] for r in _ask_silent),
+      "  and is told that is what the rules held here show, rather than being asked for a rate it may not have")
+check(all("saying so is a complete answer" in r["ask"][0] for r in _ask_silent),
+      "  with 'we assess none' allowed as a complete answer, so the question presupposes no fee")
+# The five standard questions are the tail of every list, whatever leads it.
+import district_fee_requests as _dfr  # noqa: E402
+check(all(r["ask"][-len(_dfr.ASK):] == list(_dfr.ASK) for r in _rqp.values()),
+      "  and every lead is an extra question, never a replacement for the rest")
+check(all(len(r["ask"]) == len(_dfr.ASK) + 1 for r in _ask_export + _ask_may + _ask_part + _ask_silent),
+      "  exactly one lead per district, never two")
 check(all(r["why_the_rate_is_not_already_known"]["site_pages_read"] for r in _rqp.values()),
       "  and each records the pages already checked, so no office is asked for what it publishes")
 check(not any(v["reason"] == "NOT_YET_ESTABLISHED_THAT_ASKING_IS_NEEDED" and _n in _rqp
@@ -13810,8 +13845,16 @@ check("was adopted" in _ask and "took or takes effect" in _ask and "where these 
       "  and for the adoption date and the date the rate takes effect, saying outright they can differ")
 check("a ceiling is not a fee" in _rqlim.lower() and _rqm["ceiling_only_districts"],
       f"a ceiling is never treated as a fee ({_rqm['ceiling_only_districts']})")
-check("$" not in _rqblob and "contains no rate for any district" in _rqlim,
+# THE PREPARED FILE HOLDS NO RATE. The guard used to be "no dollar sign
+# anywhere", which a marker NAME broke — the Edwards Aquifer Authority's finding
+# quotes the marker "fee of $", which is not a rate. So the guard is now two
+# stronger ones: no dollar figure at all, and not one of the actual figures the
+# fee store holds for any district.
+check(not _re.search(r"\$\s?\d", _rqblob) and "contains no rate for any district" in _rqlim,
       "and the prepared file holds no rate at all — it holds the question that would establish one")
+_all_money = {m for r in _dff.values() for p in r["passages"] for m in p["money"]}
+check(_all_money and not any(_m in _rqblob for _m in _all_money),
+      f"  and not one of the {len(_all_money)} figures the fee store holds appears in it")
 
 # ================================================================ Drive-linked rulebooks (build_district_rule_docs.py)
 # A Google Drive viewer link carries no file extension, so a crawler that
@@ -13888,6 +13931,93 @@ check(_bdf.MONEY.search("$0.0425 per 1000 gallons") and _bdf.MONEY.search("$1 pe
 check(not _bdf.MONEY.search("a $200 fee per application")
       and not _bdf.MONEY.search("$500.00 shall be paid by an applicant"),
       "  while a flat application fee is still not a price for water")
+
+# ------------------- which fee the figure is, and whether anyone adopted it
+# Four figures came out of hiding when the fee gate started asking what a
+# charge is levied ON. Reading them against their pages turned one question
+# into two, because they were not all the same kind of thing: three are
+# charged on water leaving the district and one on water withdrawn from it.
+check("DISCRETIONARY_RATE_IN_RULES" in _dfm["finding_meanings"],
+      "a figure the district MAY assess has a finding of its own")
+check("whether it is in force is not stated and must not be assumed"
+      in _dfm["finding_meanings"]["DISCRETIONARY_RATE_IN_RULES"],
+      "  which says plainly that an authorisation is not a rate")
+check(set(_dfm["by_charged_on"]) <= set(_dfm["what_charged_on_means"]),
+      "every charged_on value used is a defined one")
+check(all(_r["charged_on"] in _dfm["what_charged_on_means"] for _r in _dff.values()),
+      "  and every record carries one")
+check("must never be quoted as one" in _dfm["what_charged_on_means"]["EXPORT_OR_TRANSPORT"],
+      "an export rate is told, in the store's own words, not to be quoted as a production fee")
+
+# BEE AND McMULLEN: the same sentence in two rulebooks, and it is not about
+# producing water at all.
+for _n, _pg in (("Bee Groundwater Conservation District", 48),
+                ("McMullen Groundwater Conservation District", 39)):
+    _r = _dff.get(_n)
+    check(_r and _r["finding"] == "ADOPTED_IN_RULES",
+          f"{_n.split()[0]}'s rules state a rate themselves ({_r['finding'] if _r else 'missing'})")
+    check(_r and _r["charged_on"] == "EXPORT_OR_TRANSPORT",
+          "  and it is charged on water transported OUT of the district")
+    check(_r and not _r["settles_a_production_rate"],
+          "  so it does NOT settle what producing water there costs")
+    check(_r and _r["hand_read_page"] == _pg and "actually transported" in (_r["hand_read"] or ""),
+          f"  read against page {_pg}, quoting the sentence that decides it")
+    check(_r and _r["finding_from_language"] == "FEE_ADDRESSED_AMOUNT_UNCLASSIFIED",
+          "  and the classification it overturned is kept beside it")
+
+# LIPAN-KICKAPOO: the figure is one the district MAY assess.
+_lk = _dff.get("Lipan-Kickapoo Water Conservation District")
+check(_lk and _lk["finding"] == "DISCRETIONARY_RATE_IN_RULES",
+      f"Lipan-Kickapoo's figure is not promoted to an adopted rate ({_lk['finding'] if _lk else 'missing'})")
+check(_lk and "may be assessed" in (_lk["hand_read"] or "") and _lk["hand_read_page"] == 36,
+      "  because page 36 says the district may assess it, which is not a statement that it does")
+check(_lk and "after the figure" in (_lk["hand_read"] or ""),
+      "  and the record says why no lead-window test could have reached that verb")
+
+# GUADALUPE: the one of the four that IS a production fee, and the two stores
+# now agree about it.
+_gz = _dff.get("Guadalupe County Groundwater Conservation District")
+check(_gz and _gz["finding"] == "ADOPTED_IN_RULES" and _gz["settles_a_production_rate"],
+      "Guadalupe's rate is an adopted production fee in the fee store too")
+check(_gz and "district_rules.yaml" in (_gz["hand_read"] or ""),
+      "  and the record names the store it now agrees with")
+
+# THE EDWARDS AQUIFER AUTHORITY: found by asking the district-level question the
+# same way — a charge by the acre-foot under a name the vocabulary never carried.
+_eaa = _dff.get("Edwards Aquifer Authority")
+check(_eaa and _eaa["finding"] == "ADOPTED_IN_RULES",
+      f"the Edwards Aquifer Authority's stated rate is found ({_eaa['finding'] if _eaa else 'missing'})")
+check(_eaa and "never use the words production, pumpage, water use or export fee" in _eaa["why"],
+      "  and the record says the finding rests on the figure, not on the heading")
+check(_eaa and _eaa["rate_covers_only_some_use_classes"]
+      and "Block 2 agricultural" in _eaa["rate_covers_only_some_use_classes"],
+      "  that it covers agricultural users only")
+check(_eaa and not _eaa["settles_a_production_rate"],
+      "  and that a rate for one use class does not settle the district's production rate")
+
+# A PENALTY IS NOT A PRICE.
+check(_bdf.PENALTY_MARKERS and "penalty" in _bdf.PENALTY_MARKERS,
+      "a figure led into by penalty wording is marked")
+_ct = _dff.get("Central Texas Groundwater Conservation District")
+check(_ct and _ct["finding"] == "NOT_ADDRESSED",
+      f"Central Texas still reads as addressing no fee ({_ct['finding'] if _ct else 'missing'})")
+check(_ct and _ct["charged_on"] == "NO_FIGURE_TO_CHARGE",
+      "  even though its rules carry $10,000.00 per acre-foot")
+check(_ct and any(_p.get("penalty_words") and _p["money"] for _p in _ct["passages"]),
+      "  because that figure is a rules-violation penalty, kept in the passage and excluded from the finding")
+check(any("A PENALTY IS NOT A PRICE" in _l for _l in open(_bdf.__file__, encoding="utf-8").read().split("\n")),
+      "and the builder says why in its own words")
+
+# THE DEAD MARKERS. Six AMOUNT_MARKERS end in "$" and the lead window stopped
+# one character short of the dollar sign, so none of them could ever fire.
+check(any(_m.endswith("$") for _m in _bdf.AMOUNT_MARKERS),
+      "markers that end at the dollar sign exist")
+_lead_probe = _bdf.passages(_bdf._flat("Authority staff shall assess an aquifer management fee of $2.00 per "
+                                       "acre-foot of groundwater withdrawn in a calendar year."))
+check(_lead_probe and "fee of $" in _lead_probe[0]["amount_words"],
+      "  and they now match, because the figure is part of its own lead")
+check(_lead_probe and "$" not in (_lead_probe[0]["leads_into_the_figure"] or ""),
+      "  while what is REPORTED as leading into the figure still stops before it")
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

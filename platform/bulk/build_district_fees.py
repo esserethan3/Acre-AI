@@ -26,9 +26,30 @@ ways, and the three look nearly identical to a text search:
                           acre-foot for irrigation and $0.17 per thousand
                           gallons for anything else — a different number AND a
                           different unit for the two use classes.
+  DISCRETIONARY_RATE_IN_RULES
+                          the rules print the figure and say the district MAY
+                          assess it. Lipan-Kickapoo Rule 16.5(b): "fees of one
+                          dollar ($1.00) per acre foot for water used in
+                          agriculture, and seventeen cents ($0.17) per thousand
+                          (1,000) gallons for all other uses, may be assessed
+                          by the District". An authorisation at a figure is not
+                          a statement that the figure is in force, and reading
+                          it as one would publish a fee nobody has adopted.
   FEE_ADDRESSED_NO_AMOUNT the rules provide for a fee and name no figure at
                           all; the Board sets it by order or schedule.
   NOT_ADDRESSED           the rules do not provide for a production fee.
+
+AND WHICH FEE IT IS. A production fee and an export fee are different fees, and
+the same rulebook can state one and leave the other to a board order. Bee and
+McMullen state a rate that a text search reads as settled — "Each quarterly
+report shall be accompanied by a fee payment equal to two and one-half cents
+($0.025) per thousand (1000) gallons ACTUALLY TRANSPORTED during that quarter".
+That is the price of moving water out of the district, and it says nothing
+about the price of producing it. Every figure therefore carries charged_on:
+PRODUCTION_OR_WITHDRAWAL, EXPORT_OR_TRANSPORT, BOTH_APPEAR or
+NOT_CLEAR_FROM_THE_WORDING, read from the whole passage rather than the words
+leading in — the basis is often named a sentence away from the figure, and
+widening the lead window is what produced the Rusk defect described below.
 
 Three of those first four examples state a ceiling, one states a rate, and a
 regex for "$N per acre-foot" cannot tell them apart. So the classification is
@@ -97,6 +118,14 @@ AMOUNT_MARKERS = ("amount of production fee", "amount of fees", "amount of the f
 # fee can never reach here however it is labelled. Guadalupe's own Rule 10.2
 # ($500 on application) is the case that proves it.
 CHARGE_ON_VOLUME = ("fee", "charge", "surcharge", "assess")
+# A PENALTY IS NOT A PRICE. Central Texas GCD's rules carry "$10,000.00 per
+# acre-foot" — a "rules violation penalty fee ... a one-time, non-recurring
+# charge" on production above half of a grandfathered right. It is charged by
+# volume and it uses the word "fee", so every test in this file would admit it,
+# and a store about what water costs would then report the highest per-acre-foot
+# figure in Texas. Recorded, kept in the passage, and excluded from the figures
+# that decide the finding.
+PENALTY_MARKERS = ("penalty", "fine of", "violation")
 FEE_TOPIC = ("production fee", "water use fee", "export fee", "pumpage fee", "groundwater production fee")
 # Who sets the rate when the rules do not.
 SET_ELSEWHERE = ("by resolution", "by order of the board", "established by the board", "set by the board",
@@ -116,23 +145,107 @@ MONEY = re.compile(r"\$\s?\d+(?:[.,]\d+)*\s*\)?\s*(?:per|/)\s*"
 # rate. The words that decide what a figure is are the ones leading into it.
 DECIDE_BEFORE = 130
 
+# WHICH FEE THE FIGURE IS. Unlike the ceiling/amount test, this one reads the
+# WHOLE passage. Bee's basis is the word "transported" seven words after the
+# figure, and Guadalupe's is "the annual authorized withdrawal under a permit"
+# eighteen words before it; a lead-only window catches neither. That is safe
+# here in a way it is not for the ceiling test, because a ceiling and an amount
+# are two readings of the SAME figure and proximity decides between them, while
+# a passage that talks only about transporting water is about transporting
+# water wherever in the passage it says so. Where both vocabularies appear the
+# answer is BOTH_APPEAR, never a guess.
+EXPORT_BASIS = ("transport", "transported", "transporting", "export", "exported", "exporting",
+                "outside the district", "out of the district")
+PRODUCTION_BASIS = ("produced", "production", "withdraw", "withdrawal", "pumped", "pumpage")
+
 # Findings read by hand against the document before this store was written. The
 # point of naming them is that the rest are a classification by language and
-# these four are a reading.
+# these are a reading.
+#
+# A HAND READING MAY OVERTURN THE CLASSIFICATION, and when it does both are
+# kept: finding_from_language records what the words gave, finding records what
+# the page said, and the two sit side by side so the override can be checked
+# rather than trusted. An override carries the page it was read from. The
+# classifier is not edited to produce the answer by language — Lipan-Kickapoo
+# is why. Its permissive verb ("may be assessed") trails its figure by more
+# than a hundred characters, and the only way to catch it by lead window would
+# be to widen the window that the Rusk defect closed.
 HAND_READ = {
-    "Cow Creek Groundwater Conservation District": "Rule 4.4.B 'Amount of Production Fees' read; it states the rate",
-    "Rusk County Groundwater Conservation District": ("read; Rule 10.7 states an adopted production fee of $0.0425 per "
-                                                      "1000 gallons and then caps the annual INCREASE — the 'not to "
-                                                      "exceed' governs the escalation, not the fee"),
-    "Neches and Trinity Valleys Groundwater Conservation District": ("read; Rule 4 'the Board adopts a production Fee "
-                                                                    "of $0.03 per 1,000 gallons for all nonexempt "
-                                                                    "wells' except domestic and agricultural use, "
-                                                                    "under Special District Local Law Code ch. 8863 "
-                                                                    "and Water Code 36.205. It is in the SECOND of two "
-                                                                    "documents held for this district"),
-    "Brewster County Groundwater Conservation District": "read; states a ceiling and sends the rate to resolution and order on the budget",
-    "Kinney County Groundwater Conservation District": "read; states a ceiling 'Pursuant to the District Act'",
-    "Mid-East Texas Groundwater Conservation District": "read; states a ceiling in two different units for two use classes",
+    "Cow Creek Groundwater Conservation District": {
+        "note": "Rule 4.4.B 'Amount of Production Fees' read; it states the rate"},
+    "Rusk County Groundwater Conservation District": {
+        "note": ("read; Rule 10.7 states an adopted production fee of $0.0425 per 1000 gallons and then caps the "
+                 "annual INCREASE — the 'not to exceed' governs the escalation, not the fee")},
+    "Neches and Trinity Valleys Groundwater Conservation District": {
+        "note": ("read; Rule 4 'the Board adopts a production Fee of $0.03 per 1,000 gallons for all nonexempt "
+                 "wells' except domestic and agricultural use, under Special District Local Law Code ch. 8863 and "
+                 "Water Code 36.205. It is in the SECOND of two documents held for this district")},
+    "Brewster County Groundwater Conservation District": {
+        "note": "read; states a ceiling and sends the rate to resolution and order on the budget"},
+    "Kinney County Groundwater Conservation District": {
+        "note": ("read; states a ceiling 'Pursuant to the District Act'. The ceiling is on EXPORT, and the "
+                 "district's production fee is not settled by these rules")},
+    "Mid-East Texas Groundwater Conservation District": {
+        "finding": "CEILING_ONLY",
+        "charged_on": "BOTH_APPEAR",
+        "note": ("read; Rule B states a ceiling in two different units for two use classes ($0.25 per acre-foot "
+                 "for irrigation, $0.17 per thousand gallons for any other purpose) and sends the rate itself to "
+                 "the Board: 'The production fee rate shall be established by the Board.' Rule C is NOT a second, "
+                 "adopted rate — it offers two methods the District MAY impose for an export fee, 'a fee "
+                 "negotiated between the District and the exporter' OR 'a combined production and export fee of "
+                 "$0.17 per thousand gallons'. A figure offered as one of two options a district may choose is "
+                 "not a rate in force, and this finding is pinned here because the permissive verb sits about "
+                 "200 characters ahead of the figure, out of reach of any lead window this file can safely use")},
+    # The four the charge-basis test surfaced, read here against their pages.
+    # Three of them turned out to be the same fee, and not the one this store
+    # is named for.
+    "Bee Groundwater Conservation District": {
+        "page": 48,
+        "finding": "ADOPTED_IN_RULES",
+        "charged_on": "EXPORT_OR_TRANSPORT",
+        "note": ("read against page 48 (printed 44), the transportation-permit rule: 'Each quarterly report shall "
+                 "be accompanied by a fee payment equal to two and one-half cents ($0.025) per thousand (1000) "
+                 "gallons actually transported during that quarter.' The rules set that rate themselves and make "
+                 "it mandatory — but it is charged on water TRANSPORTED OUT of the district. It is not this "
+                 "district's production fee and must never be quoted as one")},
+    "McMullen Groundwater Conservation District": {
+        "page": 39,
+        "finding": "ADOPTED_IN_RULES",
+        "charged_on": "EXPORT_OR_TRANSPORT",
+        "note": ("read against page 39, Rule 16(l) of the transportation-permit rule — word for word the same "
+                 "sentence and the same $0.025 per thousand gallons as Bee, on water actually transported. An "
+                 "adopted EXPORT rate; the production fee is not in these rules")},
+    "Lipan-Kickapoo Water Conservation District": {
+        "page": 36,
+        "finding": "DISCRETIONARY_RATE_IN_RULES",
+        "charged_on": "EXPORT_OR_TRANSPORT",
+        "note": ("read against page 36, Rule 16.5(b), which opens 'The District MAY set and collect fees for the "
+                 "transport of water out of the District' and closes '... may be assessed by the District'. Both "
+                 "figures are export fees the district is authorised to charge, not fees it states it charges. "
+                 "The permissive verb sits after the figure, which is why no lead-window test could reach it")},
+    "Edwards Aquifer Authority": {
+        "page": 86,
+        "charged_on": "PRODUCTION_OR_WITHDRAWAL",
+        "rate_covers_only_some_use_classes": ("Block 2 agricultural users only. Block 1 non-agricultural rates are "
+                                              "adopted 'by resolution and order' of the Board on an annual budget "
+                                              "and are NOT in these rules"),
+        "note": ("read against pages 85-86, Rule 709.19(c)(3): 'For Block 2 agricultural users, Authority staff "
+                 "shall assess an aquifer management fee of $2.00 per acre-foot of groundwater withdrawn in a "
+                 "calendar year from the Aquifer.' Mandatory, charged on water withdrawn, stated by the rules. "
+                 "The authority calls it an aquifer management fee, which is why this store said for so long that "
+                 "its rules mention no fee at all. THE RATE IS NOT THE AUTHORITY'S WHOLE FEE: 709.19(c)(1) sends "
+                 "Block 1 non-agricultural rates to board resolution and order, so $2.00 per acre-foot is the "
+                 "agricultural rate and nothing may be inferred from it about any other user")},
+    "Guadalupe County Groundwater Conservation District": {
+        "page": 63,
+        "finding": "ADOPTED_IN_RULES",
+        "charged_on": "PRODUCTION_OR_WITHDRAWAL",
+        "note": ("read against page 63, Rule 10.1: 'The District SHALL assess fees for the annual authorized "
+                 "withdrawal under a permit issued by the District of one dollar ($1.00) per acre foot for water "
+                 "permitted for agricultural use, and ten cents ($0.10) per thousand (1,000) gallons for all "
+                 "other uses'. Mandatory, charged on authorised withdrawal, and stated by the rules themselves: "
+                 "an adopted production fee whose UNIT DIFFERS with the use class. The same reading is encoded "
+                 "in district_rules.yaml, and this entry is what makes the two stores agree")},
 }
 
 
@@ -174,8 +287,17 @@ def passages(flat: str, window: int = 420) -> list[dict]:
         if not any(w in cl for w in CHARGE_ON_VOLUME):
             continue
         seen.add(key)
-        lead = flat[max(0, m.start() - DECIDE_BEFORE):m.start()].lower()
+        # THE FIGURE IS PART OF ITS OWN LEAD. Six of the AMOUNT_MARKERS end in
+        # "$" — "fee of $", "rate of $", "export fee of $" — and the window
+        # stopped one character before the dollar sign, so not one of them
+        # could ever match. The Edwards Aquifer Authority is the case that
+        # exposed it: "an aquifer management fee of $2.00 per acre-foot" is a
+        # rate stated in the rules, and "fee of $" is exactly the marker written
+        # to catch it. The matched figure is appended so those markers can fire;
+        # no ceiling marker can occur inside a figure, so nothing else moves.
+        lead = (flat[max(0, m.start() - DECIDE_BEFORE):m.start()] + m.group(0)).lower()
         out.append({"quote": chunk, "money": sorted({_flat(x.group(0)) for x in MONEY.finditer(chunk)}),
+                    "penalty_words": [w for w in PENALTY_MARKERS if w in lead],
                     "leads_into_the_figure": _flat(flat[max(0, m.start() - DECIDE_BEFORE):m.start()]).strip(),
                     "ceiling_words": [w for w in CEILING_MARKERS if w in lead],
                     "amount_words": [w for w in AMOUNT_MARKERS if w in lead],
@@ -186,40 +308,78 @@ def passages(flat: str, window: int = 420) -> list[dict]:
             if i >= 0:
                 a, b = max(0, i - 200), min(len(flat), i + 600)
                 out.append({"quote": flat[a:b].strip(), "money": [], "leads_into_the_figure": None,
-                            "ceiling_words": [], "amount_words": [],
+                            "penalty_words": [], "ceiling_words": [], "amount_words": [],
                             "ceiling_words_anywhere_in_passage": [w for w in CEILING_MARKERS if w in low[a:b]]})
                 break
     return out[:6]
+
+
+def charged_on(ps: list[dict]) -> str:
+    """What the district's figures are charged on, across every passage that
+    carries one. A district with no figure gets NO_FIGURE_TO_CHARGE: the
+    question does not arise, and answering it anyway would invent a basis."""
+    with_money = [p for p in ps if p["money"] and not p["penalty_words"]]
+    if not with_money:
+        return "NO_FIGURE_TO_CHARGE"
+    kinds = set()
+    for p in with_money:
+        low = p["quote"].lower()
+        e = any(w in low for w in EXPORT_BASIS)
+        r = any(w in low for w in PRODUCTION_BASIS)
+        kinds.add("BOTH_APPEAR" if e and r else
+                  "EXPORT_OR_TRANSPORT" if e else
+                  "PRODUCTION_OR_WITHDRAWAL" if r else "NOT_CLEAR_FROM_THE_WORDING")
+    if len(kinds) == 1:
+        return kinds.pop()
+    # Passages that disagree are not averaged. Mid-East Texas caps production
+    # in one passage and export in another, and both are true of that district.
+    return "BOTH_APPEAR"
 
 
 def classify(flat: str) -> tuple[str, str]:
     """(finding, why). A ceiling beats an amount wherever both appear around
     the same figure — 'shall not exceed $10 per acre-foot' is a ceiling."""
     low = flat.lower()
-    if not any(t in low for t in FEE_TOPIC):
-        return "NOT_ADDRESSED", "the rules text never mentions a production, pumpage, water use or export fee"
     ps = passages(flat)
-    with_money = [p for p in ps if p["money"]]
+    with_money = [p for p in ps if p["money"] and not p["penalty_words"]]
+    # THE SAME QUESTION AT THE DISTRICT LEVEL. Until this line, NOT_ADDRESSED was
+    # decided purely by FEE_TOPIC — by what the rule is CALLED — which is the
+    # defect this file already fixed one level down, for which passage may carry
+    # a rate. It survived here, and the Edwards Aquifer Authority is what it
+    # cost: § 709.19(c)(3) reads "Authority staff shall assess an aquifer
+    # management fee of $2.00 per acre-foot of groundwater withdrawn in a
+    # calendar year", and this store said its rules "never mention a production,
+    # pumpage, water use or export fee". A district that charges by the
+    # acre-foot HAS addressed the fee, whatever it calls the charge.
+    named = any(t in low for t in FEE_TOPIC)
+    if not named and not with_money:
+        return "NOT_ADDRESSED", "the rules text never mentions a production, pumpage, water use or export fee"
+    # Where the words are absent and a figure is present, the figure decides and
+    # the why says so, so a reader is never left wondering why a district with
+    # no "production fee" in it carries a rate.
+    by_figure = ("" if named else
+                 "; these rules never use the words production, pumpage, water use or export fee — the finding "
+                 "rests on a charge stated by volume under another name")
     if not with_money:
         who = [w for w in SET_ELSEWHERE if w in low]
         return ("FEE_ADDRESSED_NO_AMOUNT",
                 "the rules provide for a fee and state no figure"
-                + (f"; the rate is set elsewhere ({', '.join(who[:3])})" if who else ""))
+                + (f"; the rate is set elsewhere ({', '.join(who[:3])})" if who else "") + by_figure)
     adopted = [p for p in with_money if p["amount_words"] and not p["ceiling_words"]]
     if adopted:
         return ("ADOPTED_IN_RULES",
                 "a figure appears under wording that states the fee itself ("
-                + ", ".join(sorted({w for p in adopted for w in p["amount_words"]})[:3]) + ")")
+                + ", ".join(sorted({w for p in adopted for w in p["amount_words"]})[:3]) + ")" + by_figure)
     ceil = [p for p in with_money if p["ceiling_words"]]
     if ceil:
         who = [w for w in SET_ELSEWHERE if w in low]
         return ("CEILING_ONLY",
                 "every figure sits under wording that caps the fee rather than setting it ("
                 + ", ".join(sorted({w for p in ceil for w in p["ceiling_words"]})[:3]) + ")"
-                + (f"; the rate itself is set elsewhere ({', '.join(who[:3])})" if who else ""))
+                + (f"; the rate itself is set elsewhere ({', '.join(who[:3])})" if who else "") + by_figure)
     return ("FEE_ADDRESSED_AMOUNT_UNCLASSIFIED",
             "a figure appears near fee language with neither a ceiling nor an amount marker around it — "
-            "it is not classified here and must be read before use")
+            "it is not classified here and must be read before use" + by_figure)
 
 
 def build(out_path: str = OUT_PATH) -> dict:
@@ -231,8 +391,8 @@ def build(out_path: str = OUT_PATH) -> dict:
     # one names no figure and the smaller one says "the Board adopts a
     # production Fee of $0.03 per 1,000 gallons". Reading only the first
     # reported that district as naming no amount, which was false.
-    RANK = {"ADOPTED_IN_RULES": 0, "CEILING_ONLY": 1, "FEE_ADDRESSED_AMOUNT_UNCLASSIFIED": 2,
-            "FEE_ADDRESSED_NO_AMOUNT": 3, "NOT_ADDRESSED": 4}
+    RANK = {"ADOPTED_IN_RULES": 0, "DISCRETIONARY_RATE_IN_RULES": 1, "CEILING_ONLY": 2,
+            "FEE_ADDRESSED_AMOUNT_UNCLASSIFIED": 3, "FEE_ADDRESSED_NO_AMOUNT": 4, "NOT_ADDRESSED": 5}
     for name, rec in sorted(docs.items()):
         read = []
         for d in (rec.get("documents") or []):
@@ -258,16 +418,50 @@ def build(out_path: str = OUT_PATH) -> dict:
                                        "and one silent on fees answers nothing about a district whose other document "
                                        "is not")})
         chosen, flat, finding, why = best["doc"], best["flat"], best["finding"], best["why"]
+        ps = passages(flat)
+        # A reading of the page beats a reading of the language, and both are
+        # kept. Nothing is silently replaced: where the two differ the record
+        # carries finding_from_language beside the finding it was overturned by.
+        hand = HAND_READ.get(name) or {}
+        from_language, basis_from_language = finding, charged_on(ps)
+        if hand.get("finding") and hand["finding"] != finding:
+            finding = hand["finding"]
+            why = ("read by hand against the document; this finding is the reading, not the classification "
+                   "(the language alone gave " + from_language + ")")
+        basis = hand.get("charged_on") or basis_from_language
         findings[name] = {
             "district": name, "finding": finding, "why": why,
+            "finding_from_language": from_language if from_language != finding else None,
+            # WHICH FEE. A district can state an export rate and leave its
+            # production rate to a board order — three of the four districts
+            # read by hand in this store do exactly that.
+            "charged_on": basis,
+            "charged_on_from_language": basis_from_language if basis_from_language != basis else None,
+            "charged_on_read_by_hand": bool(hand.get("charged_on")),
+            # A rate that covers one use class does NOT settle the district's
+            # production rate, and this field is what stops the fee-document
+            # search and the prepared requests dropping such a district. The
+            # Edwards Aquifer Authority states its agricultural rate and sends
+            # every other user to a board resolution: still a district with an
+            # open question.
+            "settles_a_production_rate": (finding == "ADOPTED_IN_RULES"
+                                          and basis == "PRODUCTION_OR_WITHDRAWAL"
+                                          and not hand.get("rate_covers_only_some_use_classes")),
             "counties": rec.get("counties") or [],
             "source_url": chosen["url"],
             "document_sha1_8": hashlib.sha1(chosen["url"].encode()).hexdigest()[:8],
             "document_bytes": chosen.get("bytes"),
             "documents_held_and_read": len(read),
             "other_documents_read": [{"url": r["doc"]["url"], "finding": r["finding"]} for r in read[1:]],
-            "passages": passages(flat),
-            "hand_read": HAND_READ.get(name),
+            "passages": ps,
+            "hand_read": hand.get("note"),
+            "hand_read_page": hand.get("page"),
+            # A rate that covers one use class is not the district's fee. The
+            # Edwards Aquifer Authority states $2.00 per acre-foot for
+            # agricultural users and sends every other user to a board
+            # resolution; reading the one figure as "the rate" would be wrong
+            # about most of the water the authority charges for.
+            "rate_covers_only_some_use_classes": hand.get("rate_covers_only_some_use_classes"),
             "what_this_finding_is_not": (
                 "the rules' own words about fees, not the district's current fee. Only an ADOPTED_IN_RULES finding "
                 "carries a rate the rules themselves set; for every other finding the amount lives in a board order, "
@@ -287,6 +481,8 @@ def build(out_path: str = OUT_PATH) -> dict:
         "by_finding": dict(sorted(by.items(), key=lambda kv: -kv[1])),
         "finding_meanings": {
             "ADOPTED_IN_RULES": "the rules state the rate themselves",
+            "DISCRETIONARY_RATE_IN_RULES": ("the rules print the figure and say the district MAY assess it; whether "
+                                            "it is in force is not stated and must not be assumed"),
             "CEILING_ONLY": "the rules state only a maximum; the rate is set by a board order or schedule not held here",
             "FEE_ADDRESSED_NO_AMOUNT": "the rules provide for a fee and name no figure",
             "FEE_ADDRESSED_AMOUNT_UNCLASSIFIED": "a figure sits near fee language under neither kind of wording; unread and unusable as a rate",
@@ -297,6 +493,25 @@ def build(out_path: str = OUT_PATH) -> dict:
             "because 'the fee shall not exceed $10 per acre-foot' contains both shapes and is a ceiling. Every "
             "finding keeps the passage it was made from so it can be re-read and overturned."),
         "hand_read_findings": HAND_READ,
+        "by_charged_on": dict(sorted(
+            {k: sum(1 for r in findings.values() if r["charged_on"] == k)
+             for k in {r["charged_on"] for r in findings.values()}}.items(), key=lambda kv: -kv[1])),
+        "districts_settling_a_production_rate": sorted(
+            r["district"] for r in findings.values() if r["settles_a_production_rate"]),
+        "districts_whose_stated_rate_is_on_export": sorted(
+            r["district"] for r in findings.values()
+            if r["finding"] in ("ADOPTED_IN_RULES", "DISCRETIONARY_RATE_IN_RULES")
+            and r["charged_on"] == "EXPORT_OR_TRANSPORT"),
+        "what_charged_on_means": {
+            "PRODUCTION_OR_WITHDRAWAL": "the passage carrying the figure is about water produced, withdrawn or pumped",
+            "EXPORT_OR_TRANSPORT": ("the passage carrying the figure is about water transported out of the district. "
+                                    "Such a rate is NOT a production fee and must never be quoted as one"),
+            "BOTH_APPEAR": "production and export language both appear around the figures; which fee is not settled here",
+            "NOT_CLEAR_FROM_THE_WORDING": "neither vocabulary appears around the figure",
+            "NO_FIGURE_TO_CHARGE": "the rules name no figure, so the question does not arise",
+        },
+        "findings_overturned_by_a_hand_reading": sorted(
+            r["district"] for r in findings.values() if r.get("finding_from_language")),
         "districts_whose_documents_disagreed": multi,
         "how_more_than_one_document_is_handled": (
             "every rules document held for a district is read and classified, and the one that says the most about "
@@ -306,8 +521,21 @@ def build(out_path: str = OUT_PATH) -> dict:
         "limitations": [
             "This is a classification of what each district's RULES say about fees. It is not a price list and no "
             "district's current fee should be quoted from it unless that district's finding is ADOPTED_IN_RULES.",
-            "A CEILING IS NOT A FEE. Three of the four districts read by hand state a maximum and set the actual rate "
-            "by separate board action; a fourth states the rate. The four look almost identical to a text search.",
+            "ADOPTED_IN_RULES ALONE DOES NOT SAY WHICH FEE. Read it with charged_on. Bee and McMullen state a rate "
+            "the rules make mandatory, and it is charged on water TRANSPORTED OUT of the district — an adopted "
+            "export fee, and no evidence at all about what either district charges for producing water. "
+            "settles_a_production_rate is the field that answers the production question, and it is true for four "
+            "of the 54 districts read.",
+            "A FIGURE THE DISTRICT MAY ASSESS IS NOT A FIGURE IT ASSESSES. Lipan-Kickapoo's rules print $1.00 per "
+            "acre-foot and $0.17 per thousand gallons and say they 'may be assessed'. That is DISCRETIONARY_RATE_IN_"
+            "RULES: an authorisation at a figure, which is neither an adopted rate nor a ceiling, and which no one "
+            "should quote as either.",
+            "charged_on is read from the WHOLE passage, not from the words leading into the figure. That is a wider "
+            "test than the one deciding ceiling against amount, deliberately: the basis is usually named a sentence "
+            "away. It cannot separate a district that charges both fees in one passage, which is why BOTH_APPEAR "
+            "exists and is not resolved by guessing.",
+            "A CEILING IS NOT A FEE. Three districts read by hand state a maximum and set the actual rate by separate "
+            "board action; the others state a rate. They look almost identical to a text search.",
             "Ceilings differ between districts and are not all the Water Code's: Kinney County's is stated 'Pursuant "
             "to the District Act' and Mid-East Texas's is $0.25 per acre-foot for irrigation against $0.17 per "
             "thousand gallons for other use — different figures AND different units for the two use classes.",

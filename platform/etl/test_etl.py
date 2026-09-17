@@ -12137,7 +12137,7 @@ _brd_path = os.path.join(os.path.dirname(__file__), "..", "bulk", "build_distric
 _brd_spec = _ilu2.spec_from_file_location("build_district_rule_docs", _brd_path)
 _brd = _ilu2.module_from_spec(_brd_spec)
 _brd_spec.loader.exec_module(_brd)
-check(_brd.VERSION == "district-rule-docs-4",
+check(_brd.VERSION == "district-rule-docs-5",
       f"the rules-document crawler is at {_brd.VERSION}")
 # The two false positives that were actually observed, by name.
 for _u, _why in (("https://www.uvaldecountyuwcd.org/privacy-policy", "a privacy policy"),
@@ -12641,8 +12641,50 @@ check(bool(_drd.DRIVE_DL.search(_rewritten)),
       "  so the admissibility test uses DRIVE_DL, which does match it")
 check(_drd._drive_download("https://example.org/rules.pdf") is None,
       "  and a plain URL is not mistaken for a Drive file")
-check(_drd.VERSION == "district-rule-docs-4",
+check(_drd.VERSION == "district-rule-docs-5",
       "the doc store records the version that reads embeds")
+
+# ------------------------------------------- a 200 is not proof of a page
+# Two real observations, both of which return a success status with a body
+# that is not the resource. Neither had contaminated a store when this was
+# written — every data/water store was scanned — but both are live traps.
+import fetchguard as _fg                                            # noqa: E402
+
+# 1. TWDB's soft 404, verbatim from the response.
+_soft = ('<html><head><title>404 Page Not Found | Texas Water Development Board'
+         '</title></head><body>Some navigation chrome.</body></html>')
+_why = _fg.error_page_reason(_soft, "text/html")
+check(_why is not None, "TWDB's 200-with-a-404-title is caught")
+check("404 Page Not Found" in (_why or ""), "  and the reason quotes the title the server sent")
+
+# 2. A proxy answering in place of the origin, verbatim from the response.
+_stub = ("upstream connect error or disconnect/reset before headers. retried and "
+         "the latest reset reason: connection timeout")
+_why2 = _fg.error_page_reason(_stub, "text/plain")
+check(_why2 is not None, "a proxy's error body under a success status is caught")
+check("proxy answered in place of the origin" in (_why2 or ""),
+      "  and is named as a proxy, not as the site refusing")
+
+# The false positives that would cost a real district its rules. A page is
+# judged on its TITLE, never its body, and a proxy body must be SHORT.
+check(_fg.error_page_reason(
+    '<html><head><title>District Rules</title></head><body>'
+    'If you get a Page Not Found, call the office. Error 404 means the link moved.'
+    '</body></html>', "text/html") is None,
+    "a real page that MENTIONS 404 in its body is not discarded")
+check(_fg.error_page_reason(
+    '<html><head><title>Rules and Regulations</title></head><body>'
+    + ("the district's rules. " * 400) +
+    "upstream connect error appears here as prose.</body></html>", "text/html") is None,
+    "  nor is a long document that happens to contain a proxy's phrase")
+check(_fg.error_page_reason("", "text/html") is None,
+      "  an empty body is not an error page — the caller already knows it is empty")
+check(_fg.error_page_reason("<html><title>Mesa UWCD Rules</title></html>", "text/html") is None,
+      "  and an ordinary title passes")
+# The guard is wired into the crawler, not merely available to it.
+check(hasattr(_drd, "fetchguard"), "the rules crawler imports the guard")
+check(_drd.VERSION == "district-rule-docs-5",
+      f"the crawler records the version that checks its bodies ({_drd.VERSION})")
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

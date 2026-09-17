@@ -11764,6 +11764,44 @@ check(isinstance((_ruls.get("Rusk County Groundwater Conservation District") or 
                  .get("curtailment_thresholds_pct_of_dfc"), list),
       "which holds only because Rusk's thresholds are encoded as numbers to contrast with")
 
+# Wes-Tex is the one district so far whose rules SAY production is not limited. Everywhere else a
+# null means no ceiling was stated; here one is stated to be absent — and stated provisionally, in a
+# sentence that also binds existing permits to whatever the Board adopts later.
+_wt = _ruls.get("Wes-Tex Groundwater Conservation District") or {}
+check(_wt.get("status") == "NO_CAP" and _wt.get("production_limit_afy_per_acre") is None,
+      "Wes-Tex holds no per-acre figure")
+check("production is not limited" in _wt.get("basis", "")
+      and "the rules affirmatively state there is none" in _wt["basis"],
+      "and the record distinguishes a stated absence of a limit from an unstated one")
+_prov = _wt.get("the_statement_is_expressly_provisional", "")
+check("must not be carried as a durable entitlement" in _prov,
+      "with the statement marked as not an entitlement")
+check("a future limit reaches EXISTING permits" in _prov
+      and "carries no protection against a limit adopted tomorrow" in _prov,
+      "and the reach of a future limit back onto existing permits spelled out")
+check("'pending'" in _prov or "pending" in _prov,
+      "including that the sentence is expressly pending further hydrogeologic data")
+# Two districts, two formulations, the same density. Recompute both rather than assert either.
+_WT_PER_WELL = _wt["well_density_quarter_section_acres"] / _wt["well_density_wells_per_quarter_section"]
+_lk3 = _ruls.get("Lipan-Kickapoo Water Conservation District") or {}
+_LK_PER_WELL = _lk3["well_density_section_acres"] / _lk3["well_density_wells_per_section"]
+check(_WT_PER_WELL == 40.0 and _LK_PER_WELL == 40.0 and _WT_PER_WELL == _LK_PER_WELL,
+      f"Wes-Tex's 4 wells per 160-acre quarter section and Lipan-Kickapoo's 16 per 640-acre section "
+      f"are the same density — one well per {_WT_PER_WELL:.0f} acres, computed from each")
+# The district states the formula itself; check it agrees with the density it also states.
+for _ac in (40, 79, 160, 640):
+    check(_ac // 40 == int(_ac / _WT_PER_WELL),
+          f"and its own A=[X/40] gives {_ac // 40} well(s) on {_ac} acres, which the 4-per-quarter-section "
+          "rule also gives")
+check("It cannot be multiplied into acre-feet" in _wt.get("same_density_as_lipan_kickapoo_by_other_words", ""),
+      "with both recorded as well counts, not volumes")
+# An exempt well is not outside the rules here, and not outside the export fee either.
+check("exemption here removes the permit and not the rules" in _wt.get("exempt_note", ""),
+      "Wes-Tex's construction and record rules are recorded as reaching exempt wells")
+check("permitted and unpermitted wells" in _wt.get("the_export_fee_reaches_exempt_wells", "")
+      and "not a free well where its water leaves the District" in _wt["the_export_fee_reaches_exempt_wells"],
+      "and so is its export fee, which most districts do not say")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

@@ -12559,13 +12559,23 @@ check(not _generic,
 # Red River and Red Sands were the only two "downloaded but unreadable" rows
 # and both have since been read by OCR and encoded. What must hold is that
 # every unread row lands in exactly one category, not that all four are used.
-_kinds = {"unreadable": 0, "TCEQ contact list": 0, "blocked at source": 0, "look by hand": 0}
+# "already located" is the fifth and best category, and it appeared the first
+# time a district moved from "no document found" to "document held and read".
+# Guadalupe County publishes its adopted rulebook as a Google Drive link, which
+# the crawler's link branch could not admit until it learned to resolve Drive
+# URLs; the district now has 72 pages read and is waiting only on hand
+# encoding. LOCATED AND READ IS NOT ENCODED — the row is still NOT_RESEARCHED,
+# and it must be, because no value has been taken from the document yet.
+_kinds = {"unreadable": 0, "TCEQ contact list": 0, "blocked at source": 0, "look by hand": 0,
+          "already located": 0}
 for _s in _unread_rows.values():
     for _k in _kinds:
         if _k in _s:
             _kinds[_k] += 1
 check(sum(_kinds.values()) == len(_unread_rows),
       "every unread row falls in exactly one category: " + ", ".join(f"{k}={v}" for k, v in _kinds.items()))
+check(_kinds["already located"] >= 1,
+      "  and at least one district's rules are now held and read, awaiting only hand encoding")
 # The two scans are no longer unread, and the table must not still say they are.
 for _n in ("Red River Groundwater Conservation District", "Red Sands Groundwater Conservation District"):
     check(_n not in _unread_rows,
@@ -13787,6 +13797,39 @@ check("a ceiling is not a fee" in _rqlim.lower() and _rqm["ceiling_only_district
       f"a ceiling is never treated as a fee ({_rqm['ceiling_only_districts']})")
 check("$" not in _rqblob and "contains no rate for any district" in _rqlim,
       "and the prepared file holds no rate at all — it holds the question that would establish one")
+
+# ================================================================ Drive-linked rulebooks (build_district_rule_docs.py)
+# A Google Drive viewer link carries no file extension, so a crawler that
+# admits documents by extension drops a whole class of rulebook on the floor.
+# Guadalupe County published its adopted 71-page rules that way and read as
+# publishing nothing at all.
+with open(os.path.join(_REPO, "data", "water", "district_rule_docs.json"), encoding="utf-8") as _fh:
+    _rd = json.load(_fh)["districts"]
+_drivedocs = [(n, x) for n, r in _rd.items() for x in (r.get("documents") or [])
+              if "drive.google.com" in (x.get("url") or "")]
+check(_drivedocs, f"documents published through Google Drive are admitted ({len(_drivedocs)})")
+check(all("uc?export=download" in x["url"] for _n, x in _drivedocs),
+      "  each resolved to the public download URL Google itself hands out, not a viewer page")
+check({_n for _n, _x in _drivedocs} >= {"Guadalupe County Groundwater Conservation District",
+                                        "Mesa Underground Water Conservation District"},
+      "  and they reach by LINK as well as by embed — Guadalupe links its rules, Mesa embeds them")
+
+_gu = _rd.get("Guadalupe County Groundwater Conservation District") or {}
+check(sum(1 for x in (_gu.get("documents") or []) if x.get("names_itself_rules")) >= 2,
+      "Guadalupe's site yields more than one document calling itself rules")
+with open(os.path.join(_REPO, "data", "water", "district_rule_passages.json"), encoding="utf-8") as _fh:
+    _gp = json.load(_fh)["districts"].get("Guadalupe County Groundwater Conservation District") or {}
+check(_gp and _gp.get("link_text") == "GCGCD Rules" and not _gp.get("looks_like_a_draft"),
+      "  and the one READ is the adopted rulebook, not a draft")
+check(any("Proposed" in (o.get("link_text") or "") for o in (_gp.get("other_documents_named_rules") or [])),
+      "  with the district's PROPOSED rule change kept beside it as a separate document, never read as adopted")
+check((_gp.get("pages") or 0) > 60 and _gp.get("readable"),
+      f"  and it is the whole rulebook, read to text ({_gp.get('pages')} pages)")
+check({"production_limit", "export", "spacing_and_tract"} <= set((_gp.get("passages") or {})),
+      "  carrying the production, export and spacing passages the encoding work needs")
+_pl = (_gp.get("passages") or {}).get("production_limit") or []
+check(_pl and all(x.get("page") for x in _pl),
+      "  each passage cited to the page it was read from, so a value can be checked against the document")
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

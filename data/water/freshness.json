@@ -503,7 +503,7 @@
    "basis":"observed",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_district_rule_docs.py --build",
-   "bytes":178977,
+   "bytes":180156,
    "derived":false,
    "failures":{},
    "note":"",
@@ -518,14 +518,14 @@
    "status":"FRESH",
    "store":"district_rule_docs.json",
    "superseded_by":"",
-   "version":"district-rule-docs-4"
+   "version":"district-rule-docs-5"
   },
   {
    "age_days":0,
    "basis":"observed",
    "basis_note":"",
    "builder":"python3 platform/bulk/fetch_district_rules.py --build",
-   "bytes":475242,
+   "bytes":484272,
    "derived":false,
    "failures":{},
    "note":"",

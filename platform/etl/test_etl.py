@@ -14453,6 +14453,232 @@ check("PDF pages 15-18 did not OCR here" in _gz["what_was_actually_read"]
       and "this limitation is stated rather than glossed" in _gz["what_was_actually_read"],
       "and the entry says which pages were read and which were not, rather than implying the whole document was")
 
+# ---------------------------------------------------------------- the production-limit topic: a curated field list, because a pattern would credit the denial
+# The published table credits a district with the "production limit" topic when
+# any field in PRODUCTION_LIMIT_FIELDS is populated. That list used to name
+# three fields, and the three districts holding the MOST detailed per-acre
+# allocations in the corpus were published as holding no production-limit
+# finding at all, because each of them carries the finding under a different
+# name: Uvalde under by_use, Upper Trinity under by_aquifer, Guadalupe under
+# production_limit_by_aquifer_afy_per_acre and why_no_scalar.
+_PLF = _dtm.PRODUCTION_LIMIT_FIELDS
+for _f in ("production_limit_afy_per_acre", "by_aquifer_afy_per_acre", "formula"):
+    check(_f in _PLF, f"the production-limit topic still credits {_f}, as it always did")
+for _f in ("production_limit_by_aquifer_afy_per_acre", "production_limit_by_use_afy_per_acre",
+           "by_aquifer", "by_use", "why_no_scalar"):
+    check(_f in _PLF,
+          f"  and now also {_f} — a district that holds its allocation under this name was "
+          "published as holding no production-limit finding")
+
+# The list is CURATED and must stay curated. Three field names in the corpus
+# read like production limits and each one asserts the ABSENCE of a limit:
+# matching on the substring "production_limit" would credit a limit exactly
+# where the entry denies one, which is worse than the bug it would fix.
+_PL_TRAPS = {
+    "an_interference_standard_is_not_a_production_limit":
+        "Permian Basin's 15% drawdown figure is a test a spacing exception must pass, not a ceiling",
+    "aquifer_based_production_limits_reserved":
+        "Presidio RESERVED an aquifer-wide power and set no such limit",
+    "spacing_by_aquifer":
+        "Irion's is a spacing rule wearing a production-limit-shaped name",
+}
+for _t, _why in _PL_TRAPS.items():
+    check(_t not in _PLF, f"{_t} is NOT a production-limit field — {_why}")
+    check(not _dtm._held({_t: "a long paragraph of real text"}, _PLF),
+          f"  and an entry holding only {_t} is credited with no production limit")
+# Not hypothetical: each trap is a field a real entry carries today. If one
+# disappears from the corpus this check says so rather than passing silently.
+for _t in _PL_TRAPS:
+    _carriers = [_n for _n, _r in _ruls.items() if isinstance(_r, dict) and _t in _r]
+    check(_carriers, f"{_t} is a field some district actually carries ({', '.join(_carriers) or 'none'})")
+    for _n in _carriers:
+        check(not _dtm._held({_t: _ruls[_n][_t]}, _PLF),
+              f"  {_n}: its {_t} text alone credits no production limit")
+
+# The three districts the bug hid. Each holds no scalar per-acre figure and
+# must still be credited, because the finding is real and sits elsewhere.
+# Guadalupe is the strongest case for why_no_scalar being on the list at all:
+# BOTH its numeric fields are null — the Wilcox figure has no stated
+# denominator and the Carrizo cap is not in the rules — so why_no_scalar is the
+# ONLY field carrying its production-limit reading. Drop it from the list and
+# Guadalupe goes back to being published as holding no finding.
+for _n, _where in (("Uvalde County UWCD", "by_use"), ("Upper Trinity GCD", "by_aquifer"),
+                   ("Guadalupe County Groundwater Conservation District", "why_no_scalar")):
+    _r = _ruls.get(_n) or {}
+    check(_r, f"{_n} is encoded")
+    check(_r.get("production_limit_afy_per_acre") in (None, "", [], {}),
+          f"  {_n} publishes NO single per-acre scalar — that is what makes it PARTIAL")
+    check(_r.get(_where) not in (None, "", [], {}),
+          f"  and it holds the limit under {_where} instead")
+    check(_r.get("why_no_scalar"), f"  and says in why_no_scalar why no one number is true")
+    check(_dtm._held(_r, _PLF), f"  so {_n} IS credited with a production-limit finding")
+    check(not _dtm._held(_r, ("production_limit_afy_per_acre", "by_aquifer_afy_per_acre", "formula")),
+          f"  and NONE of the three names the topic used to list is populated on {_n} — which is "
+          "exactly why it was published as holding no production-limit finding")
+
+# End to end, against the generated table: the traps must not have leaked a
+# credit into a district whose entry denies a limit, and the hidden three must
+# now appear. Column 4 is the held-topics list.
+_gwd = open(os.path.join(_REPO, "platform", "docs", "groundwater-districts.md"), encoding="utf-8").read()
+_topic_of = {}
+_next_of = {}
+for _l in _gwd.splitlines():
+    if not _l.startswith("| "):
+        continue
+    _c = [x.strip() for x in _l.strip().strip("|").split("|")]
+    if len(_c) == 7 and _c[2] in _dtm.STATUS_ORDER:
+        _topic_of[_c[0]] = _c[3]
+        _next_of[_c[0]] = _c[5]
+for _n, _credited in (("Permian Basin Underground Water Conservation District", False),
+                      ("Irion County Water Conservation District", False),
+                      ("Upper Trinity Groundwater Conservation District", True),
+                      ("Uvalde County Underground Water Conservation District", True),
+                      ("Guadalupe County Groundwater Conservation District", True)):
+    check(_n in _topic_of, f"{_n} has a row in the published table")
+    _has = "production limit" in (_topic_of.get(_n) or "")
+    check(_has == _credited,
+          f"  {_n}: published production-limit topic is {_has}, and it must be {_credited} "
+          + ("— the entry holds the finding under a non-scalar field"
+             if _credited else "— the entry's limit-shaped field DENIES a limit"))
+# The count on the topic-coverage line is the same credit, counted. Derived
+# from the live table, never pinned: encoding more districts must not fail it.
+_n_credited = sum(1 for _t in _topic_of.values() if "production limit" in _t)
+_cov = [l for l in _gwd.splitlines() if l.startswith("| production limit |")]
+check(len(_cov) == 1, "the topic-coverage table has exactly one production-limit line")
+check(_cov and _cov[0].split("|")[2].strip() == str(_n_credited),
+      f"  and it counts the rows that actually carry the topic ({_n_credited})")
+
+# The next step for a PARTIAL district. "Extract the figure from the rules
+# table" is advice about a figure in a table, and there is no such figure for
+# any district in this status — telling someone to go and extract one sends
+# them after something that does not exist.
+check("no single per-acre figure is true" in _dtm.NEXT["PARTIAL_NO_SINGLE_FIGURE"],
+      "the PARTIAL-with-no-scalar next step says no single per-acre figure is true here")
+for _n in ("Upper Trinity Groundwater Conservation District",
+           "Uvalde County Underground Water Conservation District"):
+    check(_next_of.get(_n) == _dtm.NEXT["PARTIAL_NO_SINGLE_FIGURE"],
+          f"  {_n} carries it instead of 'extract the figure from the rules table'")
+# An entry that says what is actually missing still wins over both.
+check("Wilcox" in (_next_of.get("Guadalupe County Groundwater Conservation District") or ""),
+      "  and Guadalupe's own next_step — the Wilcox coefficient and the Board's Carrizo cap — "
+      "still overrides the generic line, because it names the specific missing evidence")
+_stale = [_n for _n, _s in _next_of.items()
+          if _s == _dtm.NEXT["PARTIAL"] and (_ruls.get(
+              {r["name"]: r["rules_key"] for r in _dtm.rows()[0]}.get(_n, ""), {}) or {}).get("why_no_scalar")]
+check(not _stale,
+      f"no district that states why no single figure exists is still told to extract one ({_stale})")
+# The legend has to match. It described every PARTIAL district as holding a
+# figure in an unextracted table; none of them does.
+check("figure sits in a table not yet extracted" not in _gwd,
+      "the status legend no longer calls PARTIAL an unextracted table — it is not one for any "
+      "district in the status, and the legend is what a reader trusts over the row")
+check("no single per-acre figure is true for the district" in _gwd,
+      "  it says instead that the limit was found and varies by use class or aquifer")
+
+# ---------------------------------------------------------------- TWDB's copy of the plan: is the district's rulebook attached to it?
+# Texas Water Code 36.1071 makes every district file a management plan with
+# TWDB, and TWDB publishes the approved plan. That route does not depend on the
+# district having a working website — which is the whole point, because for
+# Corpus Christi ASR the website TWDB lists is the City of Corpus Christi's.
+_mps = _ilu4.spec_from_file_location(
+    "mgmt_plans", os.path.join(_REPO, "platform", "bulk", "fetch_district_mgmt_plans.py"))
+_mp = _ilu4.module_from_spec(_mps)
+_mps.loader.exec_module(_mp)
+
+check(_mp.UA.startswith("acre-ai water research"),
+      "the plan fetcher identifies itself as what it is")
+check("Mozilla" not in _mp.UA and "Chrome" not in _mp.UA and "Safari" not in _mp.UA,
+      "  and does NOT claim to be a browser — an agency that declines this request has declined, "
+      "and the answer is recorded rather than worked around")
+
+# latest_plan: TWDB lists a row with no URL when a plan is DUE. That row says
+# the district owes a plan; it is not a plan we can read, and treating it as
+# one would publish a document nobody holds.
+check(_mp.latest_plan({"management_plans": [{"year": 2019, "url": "u19", "state": "approved"},
+                                            {"year": 2024, "url": "", "state": "due"}]})["year"] == 2019,
+      "a DUE row with no file never outranks the newest plan TWDB actually publishes")
+check(_mp.latest_plan({"management_plans": [{"year": 2014, "url": "a"}, {"year": 2021, "url": "b"}]})["url"] == "b",
+      "  and among plans that do have files, the newest wins")
+check(_mp.latest_plan({"management_plans": [{"year": 2024, "url": "", "state": "due"}]}) is None,
+      "  a district whose only listed plan is overdue yields nothing to fetch, not an empty string")
+check(_mp.latest_plan({}) is None, "  and an authority with no plans listed at all yields nothing")
+
+# The detector. The first version of it keyed on the title alone and took the
+# LAST occurrence as the document — which landed on the running footer a
+# rulebook prints on every page, so it reported "a contents entry, not the
+# rulebook" about 77 rules it had just read past. These cases pin the fix.
+_MP_RULES = ("Appendix C: Corpus Christi ASR Conservation District Rules\n"
+             "Rules and Regulations of the Corpus Christi\n"
+             "Aquifer Storage and Recovery Conservation District\n"
+             + "".join(f"Rule {a}.{b} Something\nbody text\n" for a in range(1, 6) for b in range(1, 5))
+             + "Rules and Regulations of the CCASRCD Page 46\n")
+_mp_hit = _mp.find_embedded_rules(_MP_RULES)
+check(_mp_hit["rules_embedded"],
+      "a plan whose appendix names the rules and carries 20 numbered rules IS carrying them")
+check(_mp_hit["title"] == "Appendix C: Corpus Christi ASR Conservation District Rules",
+      "  and the title reported is the appendix line, not the running footer that repeats on "
+      f"every page (got {_mp_hit['title']!r})")
+check(_mp_hit["distinct_rule_numbers"] == 20 and _mp_hit["first_rule"] == "1.1"
+      and _mp_hit["last_rule"] == "5.4",
+      "  with the distinct rule count and the range it spans reported, not just a yes")
+
+# Prose that ends at the phrase is not a document announcing itself. Every
+# plan says things like this; none of them is an attached rulebook.
+_MP_PROSE = ("Objective: Each year, the District will review and evaluate District Rules and Regulations\n"
+             "and wells within the limits of the District as outlined in the District Rules and Regulations.\n"
+             "Performance Standard: Pursuant to District Rules, production is measured annually.\n")
+_mp_prose = _mp.find_embedded_rules(_MP_PROSE)
+check(not _mp_prose["rules_embedded"], "a plan that only TALKS about its rules is not carrying them")
+check(not _mp_prose["titles"],
+      f"  and none of those sentences is recorded as a title ({_mp_prose['titles']})")
+
+# A title with nothing numbered behind it is a contents entry, and the store
+# must say so rather than claim a rulebook.
+_mp_toc = _mp.find_embedded_rules("Appendix B: District Rules\nsee the district's website\nRule 1.1 Definitions\n")
+check(not _mp_toc["rules_embedded"],
+      "one numbered rule under a title is a reference, not a rulebook")
+check(str(_mp.MIN_DISTINCT_RULES) in _mp_toc["why"] and "contents entry" in _mp_toc["why"],
+      "  and the reason names the threshold it fell under, so the judgment can be argued with")
+check(_mp_toc["min_distinct_rules"] == _mp.MIN_DISTINCT_RULES,
+      "  which is also carried in the row itself, not only in the prose")
+
+# Numbered rules with no title are unnamed rule text — real, but not yet
+# attributable to this district without a person reading it.
+_mp_unnamed = _mp.find_embedded_rules(
+    "".join(f"Rule {a}.{b} Heading\n" for a in range(1, 6) for b in range(1, 5)))
+check(not _mp_unnamed["rules_embedded"] and _mp_unnamed["distinct_rule_numbers"] == 20,
+      "twenty numbered rules under no title are counted and still not called this district's rules")
+check("no line names a rules document" in _mp_unnamed["why"],
+      "  and the store says which half of the evidence is missing")
+
+# The disk guard is the reason this pass can run at all here, and it must not
+# be able to claim a file is on disk that it released.
+check(_mp.STOP_FLOOR_MB < _mp.FREE_FLOOR_MB,
+      "the pass stops at a tighter floor than the one at which it stops KEEPING pdfs — it gives "
+      "up retention before it gives up fetching")
+check(_mp.KEEP_PDF_BUDGET_MB > 0 and _mp.MAX_MB > 0,
+      "a retention budget and a single-file ceiling both exist")
+_mp_store = os.path.join(_REPO, "data", "water", "district_mgmt_plans.json")
+if os.path.exists(_mp_store):
+    _mpd = json.load(open(_mp_store, encoding="utf-8"))
+    _lying = [n for n, r in _mpd["districts"].items()
+              if r.get("pdf_retained") and not os.path.exists(os.path.join(_REPO, r.get("pdf", "x")))]
+    check(not _lying,
+          f"every plan the store says is retained is actually on disk ({len(_lying)} would not be)")
+    _released = [n for n, r in _mpd["districts"].items()
+                 if r.get("pdf_retained") is False and not r.get("pdf_released_because")]
+    check(not _released,
+          f"and every released one says why it was released ({len(_released)} would not)")
+    # LISTED is not FETCHED is not READ is not RULES_EMBEDDED. Each stage can
+    # only shrink, and a store where more plans are read than were fetched is
+    # counting something other than what it says.
+    _m = _mpd["meta"]
+    check(_m["plan_listed"] >= _m["plan_fetched"] >= _m["plan_read"] >= _m["rules_embedded"],
+          "the four stages nest: listed >= fetched >= read >= rules embedded "
+          f"({_m['plan_listed']} >= {_m['plan_fetched']} >= {_m['plan_read']} >= {_m['rules_embedded']})")
+    check(_m["rules_embedded"] == sum(1 for r in _mpd["districts"].values() if r.get("rules_embedded")),
+          "  and the headline count is the rows, recounted, not a number carried forward")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

@@ -89,6 +89,10 @@ DATASETS = (   # key, label, store file, how the county is found
      "the counties the district directory records for the district"),
     ("district_export_rate_in_rules", "of those, whose stated rate is on EXPORTED water instead", "district_fees.json",
      "the counties the district directory records for the district"),
+    ("district_mgmt_plan_held", "counties under a district whose TWDB-approved management plan is held here",
+     "district_mgmt_plans.json", "the counties the district directory records for the district"),
+    ("district_rules_inside_the_plan", "of those, where the plan carries the district's own adopted rules",
+     "district_mgmt_plans.json", "the counties the district directory records for the district"),
     ("sso_reported", "counties with a sanitary sewer overflow reported to TCEQ", "sso.json",
      "the county TCEQ recorded on the incident"),
     ("sso_capacity_related", "of those, with at least one from infiltration and inflow", "sso.json",
@@ -366,6 +370,34 @@ def count(cs: Counties) -> tuple[dict, dict]:
                 add("district_export_rate_in_rules", n)
     if not df:
         notes["district_fee_finding"] = "store absent"
+    # TWDB's own copy of each district's management plan. The counties come
+    # from the district directory's mapped boundary, not from the plan, because
+    # the plan is a document about the district and the boundary is what says
+    # where the district is.
+    #
+    # HELD is not READ and READ is not RULES. The first column counts a plan
+    # whose text this platform actually has; the second counts only the plans
+    # that carry the district's adopted rules as an attachment, which is a much
+    # smaller thing and the reason the store exists. A county under a district
+    # with no plan held is blank, and blank means nobody here has the document —
+    # never that the district failed to file one.
+    mp = _load("district_mgmt_plans.json")
+    if mp:
+        dirn = _load("gcd_directory.json") or {}
+        counties_of = {d["name"]: ((d.get("overlay") or {}).get("counties") or [])
+                       for d in (dirn.get("districts") or [])}
+        for name, r in (mp.get("districts") or {}).items():
+            if not r.get("read"):
+                continue
+            for c in counties_of.get(name, []):
+                n = cs.named(c)
+                if not n:
+                    continue
+                add("district_mgmt_plan_held", n)
+                if r.get("rules_embedded"):
+                    add("district_rules_inside_the_plan", n)
+    else:
+        notes["district_mgmt_plan_held"] = "store absent"
     # Sanitary sewer overflows. The second column counts only counties with a
     # wet-weather (infiltration and inflow) overflow, because that is the only
     # cause here that is about capacity; a county full of grease blockages must

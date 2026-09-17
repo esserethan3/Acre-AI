@@ -44,8 +44,33 @@ DOCS = os.path.join(ROOT, "data", "water", "district_rule_docs.json")
 PASSAGES = os.path.join(ROOT, "data", "water", "district_rule_passages.json")
 DEST = os.path.join(ROOT, "platform", "docs", "groundwater-districts.md")
 
-# topic → the rule fields that would carry it
-TOPICS = (("production limit", ("production_limit_afy_per_acre", "by_aquifer_afy_per_acre", "formula")),
+# topic → the rule fields that would carry it.
+#
+# THE PRODUCTION-LIMIT LIST IS CURATED, NOT PATTERN-MATCHED, and it has to be.
+# Field names drifted as districts were encoded: an entry may hold its finding
+# under by_use (Uvalde), by_aquifer (Upper Trinity),
+# production_limit_by_aquifer_afy_per_acre (Central Texas, Medina) or
+# production_limit_by_use_afy_per_acre (Wintergarden) instead of the scalar.
+# Only three names were listed here, so the three PARTIAL districts — which hold
+# the most detailed per-use and per-aquifer allocations in the corpus — were
+# published as holding NO production-limit finding at all.
+#
+# why_no_scalar earns its place because it exists ONLY where a production-limit
+# reading was made and deliberately refused a single number.
+#
+# Matching on "production_limit" in the name instead would be worse than the
+# bug: two fields are named like limits and assert the absence of one.
+# Permian Basin's an_interference_standard_is_not_a_production_limit says the
+# 15% drawdown figure "is a test a spacing exception must pass, not a ceiling on
+# production", and Presidio's aquifer_based_production_limits_reserved describes
+# a power the district RESERVED rather than one it set. Either would credit a
+# limit precisely where the entry denies one, and Irion's spacing_by_aquifer is
+# a spacing rule wearing a similar name.
+PRODUCTION_LIMIT_FIELDS = ("production_limit_afy_per_acre", "by_aquifer_afy_per_acre",
+                           "production_limit_by_aquifer_afy_per_acre",
+                           "production_limit_by_use_afy_per_acre",
+                           "by_aquifer", "by_use", "formula", "why_no_scalar")
+TOPICS = (("production limit", PRODUCTION_LIMIT_FIELDS),
           ("spacing / tract size", ("spacing", "min_tract_acres")),
           ("permit threshold", ("exempt_gpd",)),
           ("curtailment / moratorium", ("moratorium",)),
@@ -55,6 +80,9 @@ TOPICS = (("production limit", ("production_limit_afy_per_acre", "by_aquifer_afy
 STATUS_ORDER = ("VERIFIED", "PARTIAL", "NO_CAP", "REPORTED", "SOURCE_INCOMPLETE", "NOT_RESEARCHED")
 # what has to happen next for a district in each state
 NEXT = {"VERIFIED": "read the remaining topics", "PARTIAL": "extract the figure from the rules table",
+        # overridden below where the entry says why no single figure is true
+        "PARTIAL_NO_SINGLE_FIGURE": ("read and held by use class or aquifer — no single per-acre figure is true "
+                                     "here; see why_no_scalar for what is missing or conditional"),
         "NO_CAP": "read the remaining topics", "REPORTED": "read the district's own rule text",
         "SOURCE_INCOMPLETE": "locate the remaining parts of the district's rules",
         "NOT_RESEARCHED": "locate and read the district's rules"}
@@ -145,10 +173,17 @@ def rows() -> tuple[list[dict], dict]:
                     # figure has no stated denominator and whose Carrizo cap the
                     # Board sets outside the rules. Where the encoded entry says
                     # what is actually missing, the entry wins.
+                    # And where the entry states WHY no single figure is true,
+                    # "extract the figure from the rules table" is wrong in the
+                    # same way: there is no figure in a table to extract. Uvalde
+                    # caps by three denominators and Upper Trinity by a formula
+                    # on aquifer thickness.
                     "next": (blocked_on(x["name"], docs, passages)
                              if x["rules_status"] == "NOT_RESEARCHED"
                              else (r.get("next_step")
-                                   or NEXT.get(x["rules_status"], "")))})
+                                   or (NEXT["PARTIAL_NO_SINGLE_FIGURE"]
+                                       if x["rules_status"] == "PARTIAL" and r.get("why_no_scalar")
+                                       else NEXT.get(x["rules_status"], ""))))})
     out.sort(key=lambda r: (STATUS_ORDER.index(r["status"]) if r["status"] in STATUS_ORDER else 9, r["name"]))
     return out, d["meta"]
 
@@ -207,14 +242,23 @@ def render(rs: list[dict], meta: dict) -> str:
          "and an entry can return to it. ")
       + f"**{by_status.get('VERIFIED', 0)} are VERIFIED**, meaning the district's own rule text was "
       f"read here and the value is quoted with its rule number; the others rest on a "
-      f"secondary source, an unextracted table, or a reading that found no cap. "
+      f"secondary source, a limit the rules state without one per-acre figure, or a reading "
+      f"that found no cap. "
       f"{_held} held + {by_status.get('NOT_RESEARCHED', 0)} not researched + {_incomplete} "
       f"incomplete = {n}.")
     A("")
     A("| Rules status | Authorities | What it means |")
     A("|---|---|---|")
     meanings = {"VERIFIED": "the district's own rule text was read and the value is quoted with its rule",
-                "PARTIAL": "the rules were read and set a per-acre cap, but the figure sits in a table not yet extracted",
+                # Not "a figure in a table nobody extracted" — that was true of no
+                # district still in this status. Uvalde caps by use class on three
+                # different denominators, Upper Trinity by a formula on aquifer
+                # thickness, and Guadalupe quotes a half acre-foot whose denominator
+                # the rules never state. The finding is held; the single number is
+                # what does not exist, and each entry says why in why_no_scalar.
+                "PARTIAL": "the rules were read and a per-acre limit was found, but no single per-acre "
+                           "figure is true for the district — it varies by use class or aquifer, or the "
+                           "source states no denominator; each entry says which",
                 "NO_CAP": "the rules were read and set no per-acre production cap — **not** \"production is unlimited\"",
                 "REPORTED": "a secondary source or the district's summary states it; the rule text has not been read here",
                 "SOURCE_INCOMPLETE": "what was located is only part of the rule set — read, but it cannot "

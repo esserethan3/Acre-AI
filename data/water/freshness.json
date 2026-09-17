@@ -3,7 +3,7 @@
   "built":"2026-09-17",
   "by_status":{
    "DERIVED":1,
-   "FRESH":29,
+   "FRESH":30,
    "NO_DATE":3,
    "ONE_OFF":5,
    "UNDECLARED":18
@@ -11,7 +11,7 @@
   "declarations":"data/water/freshness.yaml",
   "failures_read_from":"the fetchers' own manifests under data/water/raw/, which are not in git; where they are absent the failures recorded in this file at the last build are carried forward, so a checkout that never ran the fetchers reports the known gaps rather than none",
   "note":"published, retrieved and refreshed are three different dates and are never merged. A recheck interval is this platform's decision, not the source's promise.",
-  "stores":56
+  "stores":57
  },
  "stores":[
   {
@@ -502,6 +502,28 @@
    "age_days":0,
    "basis":"observed",
    "basis_note":"",
+   "builder":"python3 platform/bulk/fetch_district_mgmt_plans.py --build",
+   "bytes":96845,
+   "derived":false,
+   "failures":{},
+   "note":"",
+   "one_off":false,
+   "present":true,
+   "published":"",
+   "recheck_days":180,
+   "refreshed":"2026-09-17",
+   "retrieved":"2026-09-17",
+   "source":"TWDB's own copy of each district's approved groundwater management plan",
+   "source_cadence":"Texas Water Code 36.1072 puts a district's plan on a five-year readoption cycle, so TWDB's copy turns over on roughly that period per district; the listing also marks a plan DUE before the new one arrives",
+   "status":"FRESH",
+   "store":"district_mgmt_plans.json",
+   "superseded_by":"",
+   "version":"district-mgmt-plans-1"
+  },
+  {
+   "age_days":0,
+   "basis":"observed",
+   "basis_note":"",
    "builder":"python3 platform/bulk/build_district_rule_docs.py --build",
    "bytes":246523,
    "derived":false,
@@ -723,7 +745,7 @@
    "basis":"observed",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_gcd_directory.py --build",
-   "bytes":270723,
+   "bytes":270762,
    "derived":false,
    "failures":{},
    "note":"",
@@ -1238,7 +1260,7 @@
    "basis":"not a source \u2014 rebuild it whenever any store above is refreshed",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_water_county_coverage.py",
-   "bytes":242191,
+   "bytes":258768,
    "derived":true,
    "failures":{},
    "note":"",

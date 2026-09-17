@@ -225,6 +225,29 @@ districts:
     source_url: "https://www.hpwd.org/rules"
     as_of: "2023-11-14"
     status: VERIFIED
+  "Sandy Land UWCD":
+    production_limit_afy_per_acre: 4.00
+    basis: "Rule 6.0(c): 'no well shall be operated such that the total annual production exceeds the following, which are all equivalent: (1) four (4) acre-feet of water per year per contiguous acre owned; (2) 31,033 barrels of water per year per contiguous acre owned; or (3) 1,303,404 gallons of water per year per contiguous acre owned'"
+    the_districts_three_units_check_out: "4 x 325,851 = 1,303,404 gallons exactly, so the acre-foot and gallon lines agree to the gallon. The barrel line rounds: 31,033 x 42 = 1,303,386, eighteen gallons short. All three are kept as the district wrote them rather than normalised to one"
+    aquifer_layer_exception: "Rule 6.0(c) exempts a well 'drilled and completed SOLELY in the Dockum aquifer' from the annual cap entirely — 'The District does not presently restrict total production from wells completed solely in the Dockum aquifer, so long as the water is applied to a beneficial use without waste.' The 4.00 figure is therefore NOT district-wide: it binds the Ogallala and every other aquifer here, and a Dockum-only completion has no annual volume limit in these rules"
+    the_dockum_exception_is_not_unlimited_water: "the instantaneous 5 gpm per contiguous acre of Rule 6.0(b) has no aquifer exception and still binds a Dockum well, as do beneficial use and waste. 'Not presently restricted' is also the district's own word for a position it can change under Rule 6.0(e)"
+    rate_limit_gpm_per_acre: 5.0
+    rate_and_volume_are_two_limits: "Rule 6.0(b) caps permitted INSTANTANEOUS production at a cumulative five (5) gpm per contiguous acre owned, across all wells on the tract and regardless of whether they predate these rules. Run continuously that is 8.065 acre-feet per acre per year, about twice the 4.00 annual cap, so the volume binds first and the two are separate constraints. Neither may be read as the other"
+    acreage_basis: "contiguous acre owned, and Rule 6.0(a) is explicit that the computation is 'always and only for the tract of land where the well or wells will be permitted. Other acres owned but not contiguous to the tract where a well or wells are being permitted will not be included'. Land held elsewhere in the district adds nothing"
+    severed_minerals_share_the_same_cap: "Rule 6.0(f): where the mineral estate has been severed, the landowner's annual production and the mineral owner's annual production TOGETHER may not exceed the limit applicable to the landowner alone. A mineral lease does not add an allocation, and the rules say they do not themselves create any right to produce groundwater"
+    permits_are_subject_to_the_dfc: "Rule 6.0(e): after notice and hearing the Board shall amend the annual or instantaneous limits, under this rule or under any existing or future permit, as needed to achieve the adopted Desired Future Conditions in the District Management Plan. The cap is what the rules state today, not a guarantee for the life of a project"
+    spacing: "Rule 9.0(a), for permit applications submitted on or after January 1, 2023: 200 yards between the landowner's own wells and 100 yards from the nearest property line. Rule 9.0(b) allows a reduced 40 yards / 20 yards where the well's production capacity is 17.5 gpm or less — at most three such wells per tract, and only on tracts whose size prevents siting a well 100 yards from all property lines"
+    exempt_gpm: 17.5
+    exempt_gpd: 25000
+    the_districts_own_conversion: "Rule 3.1 writes the domestic and livestock threshold as 'incapable of producing more than 17.5 gallons per minute or 25,000 gallons of groundwater a day'. Sandy Land writes 17.5 gpm where North Texas writes 17.36 for the same statutory threshold; each district's own figure is kept rather than one recomputed for both"
+    export: "not read in this pass"
+    counties: "Yoakum, per the district's TWDB boundary"
+    source_title: "Rules of the Sandy Land Underground Water Conservation District, January 1991, amended August 29 2003; December 13 2006; February 8 2007; and December 14 2022"
+    source_url: "http://www.sandylandwater.com/wp-content/uploads/2022/12/ADOPTED-AMENDMENTS-TO-DISTRICT-RULES-_FINAL-12-14-22.pdf"
+    found_on: "http://www.sandylandwater.com/resources/"
+    adopted: "1991-01-01"
+    as_of: "2022-12-14"
+    status: VERIFIED
   "San Patricio County GCD":
     production_limit_afy_per_acre: 1.25
     basis: "Rule 12(b): 'In no event may a well or well system be operated such that the total annual production exceeds one and one fourth (1.25) acre foot of water per acre owned or operated based on ownership of continguous acres of the surface estate or the contiguous acres of the service area of a Retail Public Utility.' Read against the rendered page image (PDF page 11, printed page 10); the misspelling is the district's"

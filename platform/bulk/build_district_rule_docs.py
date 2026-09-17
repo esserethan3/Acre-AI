@@ -42,7 +42,7 @@ import storeio                                                      # noqa: E402
 
 DIRECTORY = os.path.join(ROOT, "data", "water", "gcd_directory.json")
 OUT = os.path.join(ROOT, "data", "water", "district_rule_docs.json")
-VERSION = "district-rule-docs-6"
+VERSION = "district-rule-docs-7"
 PAUSE_S = 1.0
 TIMEOUT = 45
 UA = "acre-ai water research (python-requests; groundwater district rules discovery)"
@@ -58,7 +58,7 @@ UA = "acre-ai water research (python-requests; groundwater district rules discov
 # crowd one out of the page budget.
 RULES_PAGE = re.compile(r"\b(rules?|regulat\w*|govern\w*|ordinance\w*|by[- ]?laws?|management[- ]plan|"
                         r"district[- ]rules|permit\w*|polic\w*|legal|documents?|downloads?|"
-                        r"district[- ]inform\w*)\b", re.I)
+                        r"district[- ]inform\w*|resources?)\b", re.I)
 # A candidate document: the district's own file, not a form or an agenda.
 DOC_EXT = re.compile(r"\.(pdf|docx?|rtf)(\?|$)", re.I)
 # WHY NOT \b. A filename separates its words with underscores as readily as with
@@ -154,11 +154,39 @@ def _embeds(text: str, base: str) -> list[tuple[str, str]]:
     return out
 
 
+def _looks_undecoded(body: str) -> bool:
+    """True when a text/html 200 came back as something that is not markup.
+
+    THE HEADER CANNOT ANSWER THIS. urllib3 leaves content-encoding in place
+    whether or not it decoded the body, so `content-encoding: br` is present on
+    a page that decoded perfectly and on one that did not. The body is the only
+    honest witness: real markup has tags, and an undecoded Brotli stream has
+    essentially none.
+
+    The live case is Real-Edwards CRD, whose Sucuri proxy answers
+    `content-encoding: br` whether or not the client advertises it. With no
+    Brotli decoder installed the body is mojibake, the page parses to ZERO
+    LINKS, and that reads exactly like a client-rendered site — which is how it
+    was recorded. It is neither that nor a refusal. Naming a MISSING DECODER,
+    which is this crawler's limitation and fixable here, keeps it apart from a
+    district that declines to serve this crawler, which is the district's
+    decision and is not ours to defeat.
+    """
+    head = body[:4000]
+    return bool(head) and head.count("<") < 5
+
+
 def _get(s, url: str) -> tuple[int, str, str]:
     """(status, final url, text). A refusal is a status, never an exception."""
     try:
         r = s.get(url, timeout=TIMEOUT, allow_redirects=True)
         ct = (r.headers.get("content-type") or "").lower()
+        if r.status_code == 200 and "html" in ct and _looks_undecoded(r.text):
+            enc = (r.headers.get("content-encoding") or "an unknown coding").strip().lower()
+            return r.status_code, r.url, (
+                f"__error__the server answered 200 text/html but the body is not markup; it declares "
+                f"content-encoding: {enc}, and nothing here decoded it — install that decoder (see "
+                "requirements-optional.txt). A missing codec on this side, NOT a refusal by the district")
         body = r.text if "html" in ct and r.status_code == 200 else ""
         # A 200 is not proof of a page. TWDB serves its "404 Page Not Found"
         # under a success status, and a proxy in front of a district may answer

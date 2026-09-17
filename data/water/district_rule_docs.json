@@ -1759,6 +1759,18 @@
      "bytes":null,
      "content_type":"application/pdf",
      "found_on":"https://www.corpuschristitx.gov/department-directory/development-services/applications-permits-and-guidance/",
+     "last_modified":"Mon, 17 Aug 2026 06:49:12 GMT",
+     "link_text":"North Beach Development Plan Overview (2011)",
+     "names_itself_rules":false,
+     "served_content_type":null,
+     "status":200,
+     "url":"https://www.corpuschristitx.gov/media/xolacvre/north-beach-development-project-overview.pdf"
+    },
+    {
+     "admitted_by":"the file extension in the URL",
+     "bytes":null,
+     "content_type":"application/pdf",
+     "found_on":"https://www.corpuschristitx.gov/department-directory/development-services/applications-permits-and-guidance/",
      "last_modified":"Mon, 17 Aug 2026 06:48:54 GMT",
      "link_text":"Annexation Ordinance History",
      "names_itself_rules":false,
@@ -1802,7 +1814,7 @@
     }
    ],
    "reachable":true,
-   "rules_status":"NOT_RESEARCHED",
+   "rules_status":"VERIFIED",
    "status":200,
    "website":"http://www.ccparkandrec.com/government/water/general-info-water-qualitysupply/supply-and-planning/cc-aquiferstorage-and-recovery/index"
   },
@@ -7352,7 +7364,7 @@
   "authorities_looked_at":101,
   "built":"2026-09-17",
   "directory":"data/water/gcd_directory.json",
-  "documents":370,
+  "documents":371,
   "method":"home page plus up to five pages the district's own navigation labels rules, regulations or regulatory, governing or government documents, ordinances, bylaws, a management plan, permitting, policies, legal or documents; the pages a link calls rules are followed first, then the rules-adjacent ones, then the generic; same site only; one request at a time with a pause; HTTP HEAD for each candidate's size. NOTHING IS DOWNLOADED and no rule is extracted.",
   "source":"each groundwater authority's own website, entered from the URL TWDB publishes for it",
   "unreachable":{
@@ -7377,7 +7389,7 @@
    "Rolling Plains Groundwater Conservation District":"ConnectionError: HTTPConnectionPool(host='www.rpgcd.org', port=80): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTP",
    "Starr County Drainage and Groundwater Conservation District":"TWDB's directory lists no website for this authority"
   },
-  "version":"district-rule-docs-8",
+  "version":"district-rule-docs-9",
   "what_a_candidate_is_not":"a candidate is a document the district's own page links under a rules-ish label. That is a lead, not a verified rule source: the file may be an old vintage, a summary, or a management plan rather than the adopted rules. Nothing enters data/water/district_rules.yaml until the text is read and the value is quoted with its rule number.",
   "with_a_document_naming_itself_rules":79,
   "with_any_candidate":80,

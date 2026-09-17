@@ -89,6 +89,10 @@ DATASETS = (   # key, label, store file, how the county is found
      "the counties the district directory records for the district"),
     ("district_export_rate_in_rules", "of those, whose stated rate is on EXPORTED water instead", "district_fees.json",
      "the counties the district directory records for the district"),
+    ("gam_grid_cells", "counties a TWDB groundwater availability model's GRID computes over",
+     "gam_grids.json", "the county TWDB stamps on each model cell, or the county the cell's centre falls in"),
+    ("gam_models_covering", "of those, covered by more than one model", "gam_grids.json",
+     "the county TWDB stamps on each model cell, or the county the cell's centre falls in"),
     ("district_mgmt_plan_held", "counties under a district whose TWDB-approved management plan is held here",
      "district_mgmt_plans.json", "the counties the district directory records for the district"),
     ("district_rules_inside_the_plan", "of those, where the plan carries the district's own adopted rules",
@@ -370,6 +374,30 @@ def count(cs: Counties) -> tuple[dict, dict]:
                 add("district_export_rate_in_rules", n)
     if not df:
         notes["district_fee_finding"] = "store absent"
+    # Groundwater availability model grids. A county counts when a model's GRID
+    # has cells in it — where the model actually computes, which the smooth
+    # aquifer-boundary polygons are not. THIS IS NOT A MEASUREMENT and not a
+    # statement that water is available: it says a regional-scale model covers
+    # the county, and TWDB's own regional-scale disclaimer travels with it. The
+    # second column counts only counties more than one model reaches, because a
+    # county sitting under two models has two different modelled answers and
+    # that is a fact worth seeing.
+    gg = _load("gam_grids.json")
+    if gg:
+        per = {}
+        for r in (gg.get("models") or {}).values():
+            if not r.get("read"):
+                continue
+            for c in (r.get("counties") or {}):
+                n = cs.named(c)
+                if n:
+                    per[n] = per.get(n, 0) + 1
+        for n, k in per.items():
+            add("gam_grid_cells", n)
+            if k > 1:
+                add("gam_models_covering", n)
+    else:
+        notes["gam_grid_cells"] = "store absent"
     # TWDB's own copy of each district's management plan. The counties come
     # from the district directory's mapped boundary, not from the plan, because
     # the plan is a document about the district and the boundary is what says

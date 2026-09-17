@@ -12148,7 +12148,7 @@ _brd_path = os.path.join(os.path.dirname(__file__), "..", "bulk", "build_distric
 _brd_spec = _ilu2.spec_from_file_location("build_district_rule_docs", _brd_path)
 _brd = _ilu2.module_from_spec(_brd_spec)
 _brd_spec.loader.exec_module(_brd)
-check(_brd.VERSION == "district-rule-docs-8",
+check(_brd.VERSION == "district-rule-docs-9",
       f"the rules-document crawler is at {_brd.VERSION}")
 # The two false positives that were actually observed, by name.
 for _u, _why in (("https://www.uvaldecountyuwcd.org/privacy-policy", "a privacy policy"),
@@ -12699,7 +12699,7 @@ check(bool(_drd.DRIVE_DL.search(_rewritten)),
       "  so the admissibility test uses DRIVE_DL, which does match it")
 check(_drd._drive_download("https://example.org/rules.pdf") is None,
       "  and a plain URL is not mistaken for a Drive file")
-check(_drd.VERSION == "district-rule-docs-8",
+check(_drd.VERSION == "district-rule-docs-9",
       "the doc store records the version that reads embeds and bounds its gates on letters")
 
 # ------------------------------------------- a 200 is not proof of a page
@@ -12741,7 +12741,7 @@ check(_fg.error_page_reason("<html><title>Mesa UWCD Rules</title></html>", "text
       "  and an ordinary title passes")
 # The guard is wired into the crawler, not merely available to it.
 check(hasattr(_drd, "fetchguard"), "the rules crawler imports the guard")
-check(_drd.VERSION == "district-rule-docs-8",
+check(_drd.VERSION == "district-rule-docs-9",
       f"the crawler records the version that checks its bodies ({_drd.VERSION})")
 
 # --------------------------------- encoded vs rules held vs verified
@@ -14711,6 +14711,39 @@ _unfetchable = [(d["name"], p["url"]) for d in _dir_now2
 check(not _unfetchable,
       f"and no management-plan url in the directory is one nothing could fetch ({_unfetchable[:2]})")
 
+# The retention rule itself, on fixtures, because the on-disk consequence
+# CANNOT be checked on a clean checkout — data/water/raw/ is gitignored, so the
+# archives are absent there by design, and a check that skips itself proves
+# nothing about the rule. keep_this_pdf takes three numbers and no filesystem,
+# so every branch of it runs everywhere, including in CI.
+_K = _mp.keep_this_pdf
+check(_K(10.0, 0.0, 5000.0, budget_mb=400.0, floor_mb=900.0) == (True, ""),
+      "a small file, an empty budget and plenty of disk: keep it, with nothing to explain")
+_k, _w = _K(10.0, 395.0, 5000.0, budget_mb=400.0, floor_mb=900.0)
+check(not _k and "retention budget was spent" in _w and "free disk" not in _w,
+      f"budget spent but disk fine: release, and the reason blames the BUDGET only ({_w[:60]})")
+_k, _w = _K(10.0, 0.0, 905.0, budget_mb=400.0, floor_mb=900.0)
+check(not _k and "under 900 MB of free disk" in _w and "budget" not in _w,
+      f"disk nearly full but budget fine: release, and the reason blames the DISK only ({_w[:60]})")
+_k, _w = _K(10.0, 395.0, 905.0, budget_mb=400.0, floor_mb=900.0)
+check(not _k and "budget was spent AND" in _w,
+      "both refused: the reason says both, because 'budget spent' and 'disk nearly full' call for "
+      f"different answers from whoever reads the store ({_w[:70]})")
+# The boundary, in both directions, at exactly the budget and exactly the floor.
+check(_K(5.0, 395.0, 5000.0, budget_mb=400.0, floor_mb=900.0)[0],
+      "a file that exactly fills the budget is still kept — the budget is a ceiling, not a gap")
+check(not _K(5.01, 395.0, 5000.0, budget_mb=400.0, floor_mb=900.0)[0],
+      "  and one hundredth of a megabyte over it is not")
+check(not _K(10.0, 0.0, 910.0, budget_mb=400.0, floor_mb=900.0)[0],
+      "landing exactly ON the floor releases: the floor is what must stay free, not what may be "
+      "reached")
+check(_K(10.0, 0.0, 910.01, budget_mb=400.0, floor_mb=900.0)[0],
+      "  and a hundredth above it keeps")
+check(all(_K(*a)[1] == "" or "text extract is kept" in _K(*a)[1]
+          for a in ((10.0, 395.0, 5000.0), (10.0, 0.0, 505.0), (10.0, 395.0, 505.0))),
+      "every release says the text extract survives and the plan is still fetchable — a released "
+      "archive is not a lost document")
+
 # The disk guard is the reason this pass can run at all here, and it must not
 # be able to claim a file is on disk that it released.
 check(_mp.STOP_FLOOR_MB < _mp.FREE_FLOOR_MB,
@@ -14751,6 +14784,54 @@ if os.path.exists(_mp_store):
           f"({_m['plan_listed']} >= {_m['plan_fetched']} >= {_m['plan_read']} >= {_m['rules_embedded']})")
     check(_m["rules_embedded"] == sum(1 for r in _mpd["districts"].values() if r.get("rules_embedded")),
           "  and the headline count is the rows, recounted, not a number carried forward")
+
+# ---------------------------------------------------------------- the GAM grids: a model computing somewhere is not water being there
+_gg_path = os.path.join(_REPO, "data", "water", "gam_grids.json")
+if os.path.exists(_gg_path):
+    _gg = json.load(open(_gg_path, encoding="utf-8"))
+    _ggm, _ggr = _gg["meta"], _gg["models"]
+    # THE COUNT THAT CANNOT BE TRUE. Counting every distinct name in the grids
+    # as a Texas county produced "262 of 254" — these grids do not stop at the
+    # state line. Texas counties are counted against the boundary file and
+    # everything else is kept separately.
+    check(_ggm["texas_counties_total"] == 254,
+          f"the Texas denominator is 254 ({_ggm['texas_counties_total']})")
+    check(_ggm["texas_counties_covered_by_at_least_one_grid"] <= 254,
+          "and no more Texas counties are covered than Texas has "
+          f"({_ggm['texas_counties_covered_by_at_least_one_grid']})")
+    check(all(p not in _ggm["named_places_outside_texas"] for p in ("Travis", "Harris", "Hays")),
+          "a real Texas county is never filed under the places outside Texas")
+    check(any(p in _ggm["named_places_outside_texas"] for p in ("Mexico", "NEW MEXICO", "OKLAHOMA")),
+          "and the places that ARE outside it are named rather than dropped — a model reaching "
+          f"across a border is a fact about the model ({_ggm['named_places_outside_texas'][:4]})")
+    # Every archive gets an outcome, and a refusal says which kind it was.
+    _unread = {k: v.get("why", "") for k, v in _ggr.items() if not v.get("read")}
+    check(all(w for w in _unread.values()),
+          f"every grid archive that was not read says why ({len(_unread)} unread)")
+    check(all(not w.startswith(("FileNotFoundError", "Path does not exist")) for w in _unread.values()),
+          "and none of those reasons is a raw path error — a 7-zip archive GDAL cannot open is "
+          f"named as that ({[w[:40] for w in _unread.values()]})")
+    # The archives are a means, not the product.
+    check(all(v.get("archive_retained") is False for v in _ggr.values() if v.get("fetched")),
+          "no grid archive is kept after it has been reduced")
+    check(all(v.get("sha256") and v.get("url") for v in _ggr.values() if v.get("fetched")),
+          "and every archive that was fetched records the url and sha256 that make it fetchable again")
+    # A read grid has to carry the evidence its county list rests on.
+    for _k, _v in _ggr.items():
+        if not _v.get("read"):
+            continue
+        check(_v.get("county_basis"), f"{_k} says how its counties were assigned")
+        check(_v.get("cells", 0) > 0 and _v.get("cells_read", 0) > 0,
+              f"  and has cells, and read them ({_v.get('cells_read')} of {_v.get('cells')})")
+        check(len(_v.get("bounds_4326") or []) == 4,
+              f"  and has bounds in 4326, so models built in different projections compare ({_k})")
+    # The disclaimer is the point of the store, not decoration on it.
+    _n = _ggm["note"].lower()
+    check("not a measurement" in _n and "not a permitted volume" in _n,
+          "the store says in its own metadata that a covered county is neither a measurement nor a "
+          "permitted volume")
+    check("regional-scale" in _n,
+          "  and carries TWDB's regional-scale qualification with it")
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

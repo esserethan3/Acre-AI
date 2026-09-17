@@ -10,28 +10,28 @@ Between them their mapped boundaries cover **225 of the 254 counties**. The rest
 
 ## Where the reading stands
 
-**85 of 101 authorities are encoded** — they have an entry in `data/water/district_rules.yaml`. Of those, **85 count as rules held**: the entry answers whether the district sets a per-acre production limit. No entry currently sits in SOURCE_INCOMPLETE, the status for an authority whose rule set was partly located and read and whose located part still cannot say whether a production limit exists; that status is not the same as having no limit, and an entry can return to it. **38 are VERIFIED**, meaning the district's own rule text was read here and the value is quoted with its rule number; the others rest on a secondary source, a limit the rules state without one per-acre figure, or a reading that found no cap. 85 held + 16 not researched + 0 incomplete = 101.
+**86 of 101 authorities are encoded** — they have an entry in `data/water/district_rules.yaml`. Of those, **86 count as rules held**: the entry answers whether the district sets a per-acre production limit. No entry currently sits in SOURCE_INCOMPLETE, the status for an authority whose rule set was partly located and read and whose located part still cannot say whether a production limit exists; that status is not the same as having no limit, and an entry can return to it. **39 are VERIFIED**, meaning the district's own rule text was read here and the value is quoted with its rule number; the others rest on a secondary source, a limit the rules state without one per-acre figure, or a reading that found no cap. 86 held + 15 not researched + 0 incomplete = 101.
 
 | Rules status | Authorities | What it means |
 |---|---|---|
-| VERIFIED | 38 | the district's own rule text was read and the value is quoted with its rule |
+| VERIFIED | 39 | the district's own rule text was read and the value is quoted with its rule |
 | PARTIAL | 5 | the rules were read and a per-acre limit was found, but no single per-acre figure is true for the district — it varies by use class or aquifer, or the source states no denominator; each entry says which |
 | NO_CAP | 38 | the rules were read and set no per-acre production cap — **not** "production is unlimited" |
 | REPORTED | 4 | a secondary source or the district's summary states it; the rule text has not been read here |
 | SOURCE_INCOMPLETE | 0 | what was located is only part of the rule set — read, but it cannot answer the production question, and that is not the same as no cap |
-| NOT_RESEARCHED | 16 | nobody here has read this district's rules |
+| NOT_RESEARCHED | 15 | nobody here has read this district's rules |
 
 Topic coverage across all 101 authorities — a blank is a rule nobody here has read, never a rule the district does not have:
 
 | Rule topic | Held | Open |
 |---|---:|---:|
-| production limit | 45 | 56 |
-| spacing / tract size | 33 | 68 |
-| permit threshold | 81 | 20 |
-| curtailment / moratorium | 29 | 72 |
-| export | 78 | 23 |
+| production limit | 46 | 55 |
+| spacing / tract size | 34 | 67 |
+| permit threshold | 82 | 19 |
+| curtailment / moratorium | 30 | 71 |
+| export | 79 | 22 |
 | management zones | 3 | 98 |
-| adopted / amended | 84 | 17 |
+| adopted / amended | 85 | 16 |
 
 ## The backlog, by authority
 
@@ -65,6 +65,7 @@ Topic coverage across all 101 authorities — a blank is a rule nobody here has 
 | Plateau Underground Water Conservation and Supply District | 3 | VERIFIED | production limit, spacing / tract size, permit threshold, curtailment / moratorium, export, adopted / amended | [Rules of the Plateau Underground Water Conservation & Supply](https://www.plateauuwcsd.com/storage/UserFileFolder/plateaurules2016_(1).pdf) | read the remaining topics | [district site](http://plateauuwcsd.com/) |
 | Prairielands Groundwater Conservation District | 10 | VERIFIED | production limit, spacing / tract size, permit threshold, export, adopted / amended | [Prairielands GCD Rules as amended and effective 1 January 20](https://www.prairielandsgcd.org/wp-content/uploads/2023/01/Prairielands-GCD-Rules-as-Amended-and-Effective-January-1-2023.pdf) | read the remaining topics | [district site](http://www.prairielandsgcd.org/) |
 | Presidio County Underground Water Conservation District | 3 | VERIFIED | production limit, permit threshold, curtailment / moratorium, export, adopted / amended | [Presidio County Underground Water Conservation District Rule](https://pcuwcd.org/s/District-Rules-as-Amended-October-2025.pdf) | read the remaining topics | [district site](https://pcuwcd.org/) |
+| Real-Edwards Conservation and Reclamation District | 7 | VERIFIED | production limit, spacing / tract size, permit threshold, curtailment / moratorium, export, adopted / amended | [Real-Edwards Conservation and Reclamation District Rules, ad](https://recrd.org/wp-content/uploads/2023/11/2023-District-Rules.pdf) | read the remaining topics | [district site](http://www.recrd.org/) |
 | Red Sands Groundwater Conservation District | 1 | VERIFIED | production limit, spacing / tract size, curtailment / moratorium, adopted / amended | [District Rules, Red Sands Groundwater Conservation District,](https://rsgcd.org/wp-content/uploads/2020/08/District-Rules-rules-plan-page.pdf) | read the remaining topics | [district site](https://rsgcd.org/) |
 | Reeves County Groundwater Conservation District | 5 | VERIFIED | production limit, permit threshold, export, adopted / amended | [Reeves County GCD Rules, amended August 20, 2026, effective ](https://reevescountygcd.org/wp-content/uploads/2026/08/Reeves-County-GCD-Rules-August-2026-1.pdf) | read the remaining topics | [district site](http://www.reevescountygcd.org) |
 | Refugio Groundwater Conservation District | 5 | VERIFIED | production limit, permit threshold, export, adopted / amended | [Refugio Groundwater Conservation District Rules of the Distr](https://www.rgcd.org/files/665f25f8c/RGCD+-+Rules+of+the+District+-+Adopted+20241021.pdf) | read the remaining topics | [district site](http://www.rgcd.org) |
@@ -137,7 +138,6 @@ Topic coverage across all 101 authorities — a blank is a rule nobody here has 
 | Mesquite Groundwater Conservation District | 7 | NOT_RESEARCHED | — | — | blocked at source: ConnectionError: HTTPConnectionPool(host='mesquitegcd.org', port=80):  | [district site](http://mesquitegcd.org/) |
 | Pineywoods Groundwater Conservation District | 9 | NOT_RESEARCHED | — | — | blocked at source: the site answered HTTP 403 without a readable page | [district site](http://www.pgcd.org/) |
 | Plum Creek Conservation District | 2 | NOT_RESEARCHED | — | — | blocked at source: the site answered HTTP 406 without a readable page | [district site](http://www.pccd.org/) |
-| Real-Edwards Conservation and Reclamation District | 7 | NOT_RESEARCHED | — | — | blocked at source: the site answered HTTP 307 without a readable page | [district site](http://www.recrd.org/) |
 | Southern Trinity Groundwater Conservation District | 6 | NOT_RESEARCHED | — | — | the district links its rules and the link is dead at its own server — the site answered HTTP 404; needs the current URL from the district | [district site](https://southerntrinitygcd.org/) |
 | Starr County Drainage and Groundwater Conservation District | 3 | NOT_RESEARCHED | — | — | TWDB lists no website — route is the TCEQ contact list | [TCEQ contact list](https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=14) |
 

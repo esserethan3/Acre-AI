@@ -1522,8 +1522,8 @@
     "square_miles":571.4,
     "tceq_registry":""
    },
-   "rules_key":"",
-   "rules_status":"NOT_RESEARCHED",
+   "rules_key":"Comal Trinity Groundwater Conservation District",
+   "rules_status":"SOURCE_INCOMPLETE",
    "twdb_page":"https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo1.asp",
    "twdb_page_group":"A-G",
    "website":"https://www.comaltrinitygcd.com/"
@@ -8612,7 +8612,8 @@
   "overlay_unmatched":[],
   "rules_held":46,
   "rules_matching_no_authority":[],
-  "rules_restamped":"2026-09-16",
+  "rules_restamped":"2026-09-17",
+  "rules_source_incomplete":1,
   "source":"Texas Water Development Board \u2014 Groundwater Conservation District Information",
   "source_urls":{
    "A-G":"https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo1.asp",

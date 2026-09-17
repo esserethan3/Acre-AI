@@ -254,7 +254,10 @@ def build(pages: dict | None = None, out_path: str = OUT) -> dict:
             "matched_to_overlay": len(matched),
             "overlay_features": len(feats),
             "overlay_unmatched": unmapped,
-            "rules_held": sum(1 for d in districts if d["rules_status"] != "NOT_RESEARCHED"),
+            "rules_held": sum(1 for d in districts
+                              if d["rules_status"] not in ("NOT_RESEARCHED", "SOURCE_INCOMPLETE")),
+            "rules_source_incomplete": sum(1 for d in districts
+                                           if d["rules_status"] == "SOURCE_INCOMPLETE"),
             "counties_note": ("`overlay.counties` is the set of counties the district's own mapped boundary covers by "
                               "polygon intersection, slivers under about a tenth of a square mile listed separately. It is "
                               "a boundary fact, not a statement about where the district's rules apply."),
@@ -297,7 +300,13 @@ def restamp(out_path: str = OUT) -> dict:
         if now != was:
             moved.append(f"{d['name']}: {was} → {now}")
         d["rules_status"], d["rules_key"] = now, key or ""
-    doc["meta"]["rules_held"] = sum(1 for d in doc["districts"] if d["rules_status"] != "NOT_RESEARCHED")
+    # SOURCE_INCOMPLETE means a document was read and could not answer the
+    # question. Counting it as held would inflate coverage with a district whose
+    # rules nobody has actually got hold of.
+    _open = {"NOT_RESEARCHED", "SOURCE_INCOMPLETE"}
+    doc["meta"]["rules_held"] = sum(1 for d in doc["districts"] if d["rules_status"] not in _open)
+    doc["meta"]["rules_source_incomplete"] = sum(1 for d in doc["districts"]
+                                                 if d["rules_status"] == "SOURCE_INCOMPLETE")
     doc["meta"]["rules_restamped"] = _dt.date.today().isoformat()
     # A rule encoded under a name the directory does not carry would otherwise
     # be silently held by nobody.
@@ -306,6 +315,8 @@ def restamp(out_path: str = OUT) -> dict:
     doc["meta"]["rules_matching_no_authority"] = orphans
     storeio.write_json(out_path, doc, indent=1, sort_keys=True)
     print(f"→ {out_path}: rules held for {doc['meta']['rules_held']} of {len(doc['districts'])} authorities"
+          + (f" ({doc['meta']['rules_source_incomplete']} read but incomplete)"
+             if doc["meta"]["rules_source_incomplete"] else "")
           + (f", {len(moved)} changed" if moved else ", none changed"))
     for m in moved:
         print(f"    {m}")

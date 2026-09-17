@@ -1,6 +1,6 @@
 {
  "meta":{
-  "built":"2026-09-16",
+  "built":"2026-09-17",
   "by_status":{
    "DERIVED":1,
    "FRESH":28,
@@ -59,7 +59,7 @@
    "version":""
   },
   {
-   "age_days":0,
+   "age_days":1,
    "basis":"undeclared",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_disposal.py",
@@ -81,7 +81,7 @@
    "version":"disposal-1"
   },
   {
-   "age_days":0,
+   "age_days":1,
    "basis":"undeclared",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_gwdb_construction.py",
@@ -103,7 +103,7 @@
    "version":"gwdb-construction-1"
   },
   {
-   "age_days":0,
+   "age_days":1,
    "basis":"undeclared",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_gwdb_lithology.py",
@@ -125,7 +125,7 @@
    "version":"gwdb-lithology-1"
   },
   {
-   "age_days":0,
+   "age_days":1,
    "basis":"undeclared",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_gwdb_welltest.py",
@@ -147,7 +147,7 @@
    "version":"gwdb-welltest-1"
   },
   {
-   "age_days":0,
+   "age_days":1,
    "basis":"undeclared",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_npdes_permits.py",
@@ -169,7 +169,7 @@
    "version":"npdes-permits-1"
   },
   {
-   "age_days":0,
+   "age_days":1,
    "basis":"undeclared",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_outfalls.py",
@@ -191,7 +191,7 @@
    "version":"outfalls-1"
   },
   {
-   "age_days":0,
+   "age_days":1,
    "basis":"undeclared",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_pws_sources.py",
@@ -213,7 +213,7 @@
    "version":"pws-sources-1"
   },
   {
-   "age_days":1,
+   "age_days":2,
    "basis":"undeclared",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_springs.py",
@@ -235,7 +235,7 @@
    "version":"springs-1"
   },
   {
-   "age_days":0,
+   "age_days":1,
    "basis":"undeclared",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_swqm_stations.py",
@@ -257,7 +257,7 @@
    "version":"swqm-stations-1"
   },
   {
-   "age_days":0,
+   "age_days":1,
    "basis":"undeclared",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_ters.py",
@@ -279,7 +279,7 @@
    "version":"ters-1"
   },
   {
-   "age_days":1,
+   "age_days":2,
    "basis":"undeclared",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_water_rights.py",
@@ -301,7 +301,7 @@
    "version":"wr-1"
   },
   {
-   "age_days":0,
+   "age_days":1,
    "basis":"source states",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_bracs.py",
@@ -323,7 +323,7 @@
    "version":"bracs-1"
   },
   {
-   "age_days":0,
+   "age_days":1,
    "basis":"observed",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_district_rule_docs.py --build",
@@ -345,7 +345,7 @@
    "version":"district-rule-docs-2"
   },
   {
-   "age_days":0,
+   "age_days":1,
    "basis":"observed",
    "basis_note":"",
    "builder":"python3 platform/bulk/fetch_district_rules.py --build",
@@ -367,7 +367,7 @@
    "version":"district-rule-passages-2"
   },
   {
-   "age_days":0,
+   "age_days":1,
    "basis":"source states",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_dmr_flows.py --fy <year>",
@@ -389,7 +389,7 @@
    "version":"dmr-flows-2"
   },
   {
-   "age_days":1,
+   "age_days":2,
    "basis":"source states",
    "basis_note":"the Drought Monitor publishes each Thursday",
    "builder":"python3 platform/bulk/build_drought.py",
@@ -411,7 +411,7 @@
    "version":"drought-1"
   },
   {
-   "age_days":0,
+   "age_days":1,
    "basis":"observed",
    "basis_note":"same survey and the same report viewer as gw_pumpage; the two reconcile to the acre-foot",
    "builder":"python3 platform/bulk/build_entity_pumpage.py --fetch --build --check",
@@ -433,7 +433,7 @@
    "version":"entity-pumpage-1"
   },
   {
-   "age_days":0,
+   "age_days":1,
    "basis":"source states",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_evaporation.py",
@@ -455,7 +455,7 @@
    "version":"evaporation-1"
   },
   {
-   "age_days":0,
+   "age_days":1,
    "basis":"observed",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_floodstages.py",
@@ -477,7 +477,7 @@
    "version":"floodstages-1"
   },
   {
-   "age_days":0,
+   "age_days":1,
    "basis":"observed",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_flow_stats.py",
@@ -499,7 +499,7 @@
    "version":"flow-stats-1"
   },
   {
-   "age_days":0,
+   "age_days":1,
    "basis":"observed",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_gam_registry.py --build",
@@ -521,7 +521,7 @@
    "version":"gam-models-1"
   },
   {
-   "age_days":1,
+   "age_days":2,
    "basis":"observed",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_gauges.py",
@@ -543,11 +543,11 @@
    "version":"gauges-1"
   },
   {
-   "age_days":0,
+   "age_days":1,
    "basis":"observed",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_gcd_directory.py --build",
-   "bytes":269528,
+   "bytes":269609,
    "derived":false,
    "failures":{},
    "note":"",
@@ -565,7 +565,7 @@
    "version":"gcd-directory-1"
   },
   {
-   "age_days":0,
+   "age_days":1,
    "basis":"source states",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_gw_contamination.py",
@@ -587,7 +587,7 @@
    "version":"gwcontam-1"
   },
   {
-   "age_days":0,
+   "age_days":1,
    "basis":"observed",
    "basis_note":"the report's year dropdown has gained one further reporting year per cycle; TWDB states the estimates are refreshed periodically without naming a month",
    "builder":"python3 platform/bulk/build_gw_pumpage.py --fetch --build",
@@ -618,7 +618,7 @@
    "version":"gw-pumpage-1"
   },
   {
-   "age_days":1,
+   "age_days":2,
    "basis":"source states",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_impaired.py",
@@ -640,7 +640,7 @@
    "version":"impaired-1"
   },
   {
-   "age_days":0,
+   "age_days":1,
    "basis":"observed",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_pws_restrictions.py",
@@ -662,7 +662,7 @@
    "version":"pws-restrictions-1"
   },
   {
-   "age_days":0,
+   "age_days":1,
    "basis":"source states",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_reservoir_history.py",
@@ -684,7 +684,7 @@
    "version":"reservoir-history-1"
   },
   {
-   "age_days":1,
+   "age_days":2,
    "basis":"source states",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_reservoirs.py",
@@ -706,7 +706,7 @@
    "version":"reservoirs-1"
   },
   {
-   "age_days":0,
+   "age_days":1,
    "basis":"source states",
    "basis_note":"TWDB's drillers-database page states the download is refreshed nightly",
    "builder":"curl the SDRDownload.zip, then python3 platform/bulk/build_sdr_tech.py",
@@ -728,7 +728,7 @@
    "version":"sdr-tech-1"
   },
   {
-   "age_days":0,
+   "age_days":1,
    "basis":"observed",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_subsidence.py",
@@ -750,7 +750,7 @@
    "version":"subsidence-1"
   },
   {
-   "age_days":0,
+   "age_days":1,
    "basis":"source states",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_swp_workbook.py --cycle 2027",
@@ -772,7 +772,7 @@
    "version":"swp-workbook-1"
   },
   {
-   "age_days":0,
+   "age_days":1,
    "basis":"observed",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_usgs_aquifer_codes.py",
@@ -794,7 +794,7 @@
    "version":"usgs-aquifer-codes-1"
   },
   {
-   "age_days":0,
+   "age_days":1,
    "basis":"source states",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_usgs_gwlevels.py",
@@ -816,7 +816,7 @@
    "version":"usgs-gwlevels-1"
   },
   {
-   "age_days":0,
+   "age_days":1,
    "basis":"source states",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_water_loss.py",
@@ -838,7 +838,7 @@
    "version":"water-loss-1"
   },
   {
-   "age_days":0,
+   "age_days":1,
    "basis":"observed",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_water_use.py",
@@ -860,7 +860,7 @@
    "version":"water-use-1"
   },
   {
-   "age_days":0,
+   "age_days":1,
    "basis":"observed",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_water_use_sources.py --fetch --build",
@@ -882,7 +882,7 @@
    "version":"water-use-sources-1"
   },
   {
-   "age_days":0,
+   "age_days":1,
    "basis":"source states",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_wqp_results.py",
@@ -904,7 +904,7 @@
    "version":"wqp-results-1"
   },
   {
-   "age_days":0,
+   "age_days":1,
    "basis":"source states",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_wqp_stations.py",
@@ -926,7 +926,7 @@
    "version":"wqp-stations-1"
   },
   {
-   "age_days":0,
+   "age_days":1,
    "basis":"source states",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_dfc.py",
@@ -948,7 +948,7 @@
    "version":"dfc-2021-2"
   },
   {
-   "age_days":0,
+   "age_days":1,
    "basis":"source states",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_dfc_reports.py && python3 platform/bulk/build_dfc_reports_parse.py",
@@ -970,7 +970,7 @@
    "version":"dfc-reports-1"
   },
   {
-   "age_days":0,
+   "age_days":1,
    "basis":"source states",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_swp_workbook.py --cycle 2022",
@@ -992,7 +992,7 @@
    "version":"swp-workbook-1"
   },
   {
-   "age_days":0,
+   "age_days":1,
    "basis":"source states",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_ucmr.py",
@@ -1014,7 +1014,7 @@
    "version":"ucmr-1"
   },
   {
-   "age_days":0,
+   "age_days":1,
    "basis":"source states",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_water_plan.py",
@@ -1036,7 +1036,7 @@
    "version":"water-plan-2022-1"
   },
   {
-   "age_days":0,
+   "age_days":1,
    "basis":"not a source \u2014 rebuild it whenever any store above is refreshed",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_water_county_coverage.py",

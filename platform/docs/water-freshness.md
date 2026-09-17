@@ -13,7 +13,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | Status | Stores | Meaning |
 |---|---:|---|
 | NO_DATE | 2 | the store records no date to measure from |
-| UNDECLARED | 17 | no cadence established for the source yet — the interval is a default, not a finding |
+| UNDECLARED | 18 | no cadence established for the source yet — the interval is a default, not a finding |
 | FRESH | 28 | rechecked inside its interval |
 | ONE_OFF | 5 | a closed archive; never stale, only superseded |
 | DERIVED | 1 | built here from the other stores |
@@ -26,6 +26,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `designstorm.meta.json` | NO_DATE | republished when NOAA revises an Atlas 14 volume | source states | — | — | — | 365 |
 | `desal_plants.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-17 | 0 | 180 |
 | `disposal_wells.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-16 | 1 | 180 |
+| `district_fee_docs.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-17 | 0 | 180 |
 | `district_fees.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-17 | 0 | 180 |
 | `gwdb_construction.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-16 | 1 | 180 |
 | `gwdb_lithology.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-16 | 1 | 180 |
@@ -86,11 +87,12 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 
 ## Cadences still to establish
 
-18 of 53. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
+19 of 54. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
 
 - `ccn_release.json` — PUC certificate of convenience and necessity releases
 - `desal_plants.json` — TWDB desalination plants (Operational map service)
 - `disposal_wells.json` — Railroad Commission injection and disposal wells
+- `district_fee_docs.json` — the districts' own websites, searched for a published fee schedule or fee order
 - `district_fees.json` — derived from the district rules documents already held (fetch_district_rules.py)
 - `gwdb_construction.json` — TWDB Groundwater Database, full download
 - `gwdb_lithology.json` — TWDB Groundwater Database, full download
@@ -123,6 +125,7 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 | `designstorm.meta.json` | `python3 platform/bulk/build_designstorm.py` |
 | `desal_plants.json` | `python3 platform/bulk/build_desal_plants.py` |
 | `disposal_wells.json` | `python3 platform/bulk/build_disposal.py` |
+| `district_fee_docs.json` | `python3 platform/bulk/fetch_district_fee_docs.py` |
 | `district_fees.json` | `python3 platform/bulk/build_district_fees.py` |
 | `gwdb_construction.json` | `python3 platform/bulk/build_gwdb_construction.py` |
 | `gwdb_lithology.json` | `python3 platform/bulk/build_gwdb_lithology.py` |

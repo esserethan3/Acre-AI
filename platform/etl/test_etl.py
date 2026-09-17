@@ -14651,6 +14651,66 @@ check(not _mp_unnamed["rules_embedded"] and _mp_unnamed["distinct_rule_numbers"]
 check("no line names a rules document" in _mp_unnamed["why"],
       "  and the store says which half of the evidence is missing")
 
+# Newest first, and the fallback that makes the pass worth running twice. TWDB
+# lists the DISTRICT'S OWN domain for the most recent cycle in several cases,
+# and those are the links that fail — so taking the newest and stopping lost
+# Rolling Plains, whose own site answers 406 while the state holds a copy of
+# the plan before it.
+_MP_REC = {"management_plans": [
+    {"year": 2020, "url": "https://www.twdb.texas.gov/groundwater/docs/GCD/rpgcd/p2020.pdf"},
+    {"year": 2025, "url": "https://rollingplainsgcd.gov/wp-content/uploads/p2025.pdf"},
+    {"year": 2030, "url": "", "state": "due"},
+    {"year": 2015, "url": "https://www.twdb.texas.gov/groundwater/docs/GCD/rpgcd/p2015.pdf"}]}
+_mp_order = _mp.plans_newest_first(_MP_REC)
+check([p["year"] for p in _mp_order] == [2025, 2020, 2015],
+      f"the plans come back newest first ({[p['year'] for p in _mp_order]})")
+check(all(p["url"] for p in _mp_order),
+      "and the DUE row with no file is not among them — a plan a district still owes is not a plan we hold")
+check(_mp.latest_plan(_MP_REC)["year"] == 2025,
+      "  the newest is still what the pass tries first")
+# Same year, two copies: the state's own is the one to prefer, because it is
+# the copy that does not depend on the district's site being up.
+_mp_tie = _mp.plans_newest_first({"management_plans": [
+    {"year": 2022, "url": "https://spcgcd.org/plan.pdf"},
+    {"year": 2022, "url": "https://www.twdb.texas.gov/groundwater/docs/GCD/spcgcd/plan.pdf"}]})
+check("twdb.texas.gov" in _mp_tie[0]["url"],
+      f"at equal years TWDB's own copy is tried first (got {_mp_tie[0]['url']})")
+check(_mp.MAX_ATTEMPTS >= 2,
+      "and more than one plan may be tried, or there is no fallback at all")
+
+# Who answered. Saying "TWDB answered 404" about a link on the district's own
+# domain accuses the wrong party and hides whose file is missing.
+check(_mp.who_answered("https://www.twdb.texas.gov/groundwater/docs/GCD/x/p.pdf") == "TWDB",
+      "a twdb.texas.gov url is attributed to TWDB")
+check(_mp.who_answered("https://rollingplainsgcd.gov/wp-content/uploads/p.pdf") == "rollingplainsgcd.gov",
+      "and a district's own domain is named, not folded into TWDB")
+check(_mp.who_answered("not a url") == "the server",
+      "  and something unparseable does not become an accusation")
+
+# The relative-link defect this pass found in the directory itself. TWDB writes
+# San Patricio's four newest plans as "../docs/GCD/spcgcd/...", and storing that
+# verbatim produced a url nothing could fetch — the reader raised MissingSchema
+# and reported the district as unfetchable when the file was there all along.
+_gcdb_spec = _ilu4.spec_from_file_location(
+    "gcd_dir", os.path.join(_REPO, "platform", "bulk", "build_gcd_directory.py"))
+_gcdb = _ilu4.module_from_spec(_gcdb_spec)
+_gcdb_spec.loader.exec_module(_gcdb)
+check(_gcdb._abs("../docs/GCD/spcgcd/spcgcd_mgmtplan_2022.pdf")
+      == "https://www.twdb.texas.gov/groundwater/docs/GCD/spcgcd/spcgcd_mgmtplan_2022.pdf",
+      "a ../ link on a TWDB district page resolves to the file it points at")
+check(_gcdb._abs("/groundwater/docs/x.pdf") == "https://www.twdb.texas.gov/groundwater/docs/x.pdf",
+      "  a rooted link still resolves as it always did")
+check(_gcdb._abs("https://example.org/a.pdf") == "https://example.org/a.pdf",
+      "  and an absolute url on another host passes through untouched")
+check(_gcdb._abs("") == "", "  an empty href stays empty rather than becoming the base page")
+_dir_now2 = json.load(open(os.path.join(_REPO, "data", "water", "gcd_directory.json"),
+                           encoding="utf-8"))["districts"]
+_unfetchable = [(d["name"], p["url"]) for d in _dir_now2
+                for p in (d.get("management_plans") or [])
+                if p.get("url") and not p["url"].startswith(("http://", "https://"))]
+check(not _unfetchable,
+      f"and no management-plan url in the directory is one nothing could fetch ({_unfetchable[:2]})")
+
 # The disk guard is the reason this pass can run at all here, and it must not
 # be able to claim a file is on disk that it released.
 check(_mp.STOP_FLOOR_MB < _mp.FREE_FLOOR_MB,
@@ -14661,14 +14721,27 @@ check(_mp.KEEP_PDF_BUDGET_MB > 0 and _mp.MAX_MB > 0,
 _mp_store = os.path.join(_REPO, "data", "water", "district_mgmt_plans.json")
 if os.path.exists(_mp_store):
     _mpd = json.load(open(_mp_store, encoding="utf-8"))
-    _lying = [n for n, r in _mpd["districts"].items()
-              if r.get("pdf_retained") and not os.path.exists(os.path.join(_REPO, r.get("pdf", "x")))]
-    check(not _lying,
-          f"every plan the store says is retained is actually on disk ({len(_lying)} would not be)")
+    # THE FIRST VERSION OF THIS CHECK FAILED IN CI AND WAS RIGHT TO. It asserted
+    # that every plan the store calls retained is on disk — a fact about the
+    # machine that ran the fetch, not about the repository. data/water/raw/ is
+    # gitignored, so on a clean checkout every retained plan is legitimately
+    # absent, and a green local run said nothing about that. The store-level
+    # invariants below hold everywhere; the on-disk one runs only where the
+    # directory the fetcher writes to actually exists.
+    _no_path = [n for n, r in _mpd["districts"].items()
+                if r.get("pdf_retained") and not (r.get("pdf") or "").startswith("data/water/raw/")]
+    check(not _no_path,
+          f"every plan the store calls retained names where it was kept ({len(_no_path)} would not)")
     _released = [n for n, r in _mpd["districts"].items()
                  if r.get("pdf_retained") is False and not r.get("pdf_released_because")]
     check(not _released,
           f"and every released one says why it was released ({len(_released)} would not)")
+    if os.path.isdir(os.path.join(_REPO, "data", "water", "raw", "mgmt_plans")):
+        _lying = [n for n, r in _mpd["districts"].items()
+                  if r.get("pdf_retained") and not os.path.exists(os.path.join(_REPO, r.get("pdf", "x")))]
+        check(not _lying,
+              "and where the fetcher's directory exists, every retained plan is in it "
+              f"({len(_lying)} would not be)")
     # LISTED is not FETCHED is not READ is not RULES_EMBEDDED. Each stage can
     # only shrink, and a store where more plans are read than were fetched is
     # counting something other than what it says.

@@ -503,7 +503,7 @@
    "basis":"observed",
    "basis_note":"",
    "builder":"python3 platform/bulk/fetch_district_mgmt_plans.py --build",
-   "bytes":96845,
+   "bytes":102036,
    "derived":false,
    "failures":{},
    "note":"",
@@ -518,7 +518,7 @@
    "status":"FRESH",
    "store":"district_mgmt_plans.json",
    "superseded_by":"",
-   "version":"district-mgmt-plans-1"
+   "version":"district-mgmt-plans-2"
   },
   {
    "age_days":0,
@@ -741,11 +741,11 @@
    "version":"gauges-1"
   },
   {
-   "age_days":1,
+   "age_days":0,
    "basis":"observed",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_gcd_directory.py --build",
-   "bytes":270762,
+   "bytes":270882,
    "derived":false,
    "failures":{},
    "note":"",
@@ -753,8 +753,8 @@
    "present":true,
    "published":"",
    "recheck_days":180,
-   "refreshed":"2026-09-16",
-   "retrieved":"2026-09-16",
+   "refreshed":"2026-09-17",
+   "retrieved":"2026-09-17",
    "source":"TWDB groundwater conservation district information pages",
    "source_cadence":"edited as districts change websites, adopt plans or are created",
    "status":"FRESH",

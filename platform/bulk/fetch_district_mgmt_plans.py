@@ -56,10 +56,11 @@ import re
 import shutil
 import subprocess
 import sys
+from urllib.parse import urlparse as _urlparse
 
 import storeio
 
-VERSION = "district-mgmt-plans-1"
+VERSION = "district-mgmt-plans-2"
 # The same honest identity the rules crawler uses. It says who is asking and
 # what for, and it is not a browser string. A district or agency that declines
 # to serve it has declined, and that answer is recorded, not worked around.
@@ -71,6 +72,7 @@ RAW_DIR = os.path.join(ROOT, "data", "water", "raw", "mgmt_plans")
 
 PAUSE_S = 1.0
 MAX_MB = 60.0                 # a single plan larger than this is not fetched
+MAX_ATTEMPTS = 4              # plans tried per district, newest first, before giving up
 KEEP_PDF_BUDGET_MB = 400.0    # total PDF bytes this pass will leave on disk
 FREE_FLOOR_MB = 900.0         # below this much free space, no PDF is retained
 STOP_FLOOR_MB = 500.0         # below this much free space, the pass stops
@@ -117,16 +119,44 @@ def _slug(name: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")[:70]
 
 
-def latest_plan(rec: dict) -> dict | None:
-    """The newest plan TWDB actually publishes a file for.
+def plans_newest_first(rec: dict) -> list[dict]:
+    """Every plan TWDB publishes a file for, newest first.
 
     A plan row with state "due" carries no URL: TWDB is recording that the
-    district owes one, not offering it. Those rows are skipped here and the
-    count of them is reported, because "the district's newest plan is overdue"
-    is a fact about the district worth keeping, not an error.
+    district owes one, not offering it. Those rows are skipped, and a district
+    whose only listed plan is overdue yields nothing to fetch.
+
+    The list is returned rather than just its head because the newest listed
+    plan is often NOT a TWDB copy. TWDB links a district's own site for the
+    most recent cycle in several cases, and those links are the ones that fail:
+    Rolling Plains' newest is on rollingplainsgcd.gov, which answers this
+    crawler 406, and Southwestern Travis's is a page rather than a file. When
+    the newest cannot be fetched, the state's own older copy still answers the
+    question this pass is asking — so the reader walks down the list and says
+    which one it read and what it could not get.
     """
-    have = [p for p in (rec.get("management_plans") or []) if p.get("url") and p.get("year")]
-    return max(have, key=lambda p: p["year"]) if have else None
+    have = [p for p in (rec.get("management_plans") or []) if p.get("url")]
+    return sorted(have, key=lambda p: (p.get("year") or 0,
+                                       "twdb.texas.gov" in (p.get("url") or "")), reverse=True)
+
+
+def latest_plan(rec: dict) -> dict | None:
+    """The newest plan TWDB actually publishes a file for."""
+    got = plans_newest_first(rec)
+    return got[0] if got else None
+
+
+def who_answered(url: str) -> str:
+    """The host that answered, for a failure message that blames the right one.
+
+    Saying "TWDB answered 404" about a link on the district's own domain is
+    wrong twice: it accuses the wrong party, and it hides that the district is
+    the one whose file is missing.
+    """
+    host = _urlparse(url).netloc.lower()
+    if host.endswith("twdb.texas.gov"):
+        return "TWDB"
+    return host or "the server"
 
 
 def read_pdf(path: str) -> tuple[str, int]:
@@ -236,7 +266,16 @@ def build(limit: int, pause: float, refetch: bool, only: str) -> dict:
                          "checked_on": _dt.date.today().isoformat()}
             continue
         prev = old.get(name) or {}
-        if prev.get("text_chars") and prev.get("plan_url") == plan["url"] and not refetch:
+        # Resumable, and it has to account for the fallback. A district whose
+        # newest listed plan could not be fetched holds an OLDER one, so
+        # comparing the held url to the newest would refetch it every run and
+        # spend the budget re-asking a host that already said no. The run is
+        # skipped when the held plan IS the newest, or when the last run
+        # already tried the newest and recorded what it answered. --refetch
+        # overrides, which is how a newly-published plan gets picked up.
+        _tried = {a.get("url") for a in (prev.get("attempts") or [])}
+        if (prev.get("text_chars") and not refetch
+                and (prev.get("plan_url") == plan["url"] or plan["url"] in _tried)):
             out[name] = prev
             continue
         if limit and n >= limit:
@@ -249,24 +288,48 @@ def build(limit: int, pause: float, refetch: bool, only: str) -> dict:
             out[name] = prev or {"listed": True, "plan_url": plan["url"], "why": stopped}
             break
 
-        row = {"listed": True, "plan_url": plan["url"], "plan_year": plan["year"],
-               "plan_state": plan.get("state", ""), "plan_approved": plan.get("date", ""),
-               "checked_on": _dt.date.today().isoformat()}
+        # Walk the candidates newest first. A plan that cannot be fetched is
+        # recorded as an attempt and the next one is tried, up to MAX_ATTEMPTS,
+        # so a district whose newest plan lives on its own unreachable site
+        # still yields the state's copy of the one before it. What was read and
+        # what could not be got are both in the row.
+        cands = plans_newest_first(rec)[:MAX_ATTEMPTS]
+        row = {"listed": True, "checked_on": _dt.date.today().isoformat(),
+               "plans_listed": len(rec.get("management_plans") or []), "attempts": []}
+        got = None
         n += 1
-        try:
-            r = requests.get(plan["url"], headers={"User-Agent": UA}, timeout=180)
-        except requests.RequestException as e:
+        for cand in cands:
+            try:
+                r = requests.get(cand["url"], headers={"User-Agent": UA}, timeout=180)
+            except requests.RequestException as e:
+                row["attempts"].append({"url": cand["url"], "year": cand.get("year"),
+                                        "why": f"the request to {who_answered(cand['url'])} did not "
+                                               f"complete: {type(e).__name__}"})
+                time.sleep(pause)
+                continue
+            if r.status_code != 200 or not r.content:
+                row["attempts"].append({"url": cand["url"], "year": cand.get("year"),
+                                        "why": f"{who_answered(cand['url'])} answered HTTP "
+                                               f"{r.status_code} for the plan TWDB lists"})
+                time.sleep(pause)
+                continue
+            got = (cand, r)
+            break
+        if got is None:
             row["fetched"] = False
-            row["why"] = f"the request did not complete: {type(e).__name__}"
+            row["why"] = ("none of the " + str(len(cands)) + " newest plans TWDB lists could be "
+                          "fetched; see attempts for what each host said")
             out[name] = row
-            time.sleep(pause)
             continue
-        if r.status_code != 200 or not r.content:
-            row["fetched"] = False
-            row["why"] = f"TWDB answered HTTP {r.status_code} for the plan it lists"
-            out[name] = row
-            time.sleep(pause)
-            continue
+        plan, r = got
+        row.update({"plan_url": plan["url"], "plan_year": plan.get("year"),
+                    "plan_state": plan.get("state", ""), "plan_approved": plan.get("date", "")})
+        newest = cands[0]
+        if newest["url"] != plan["url"]:
+            row["not_the_newest_listed"] = (
+                f"TWDB lists a {newest.get('year')} plan at {newest['url']} that could not be "
+                f"fetched; what was read here is the {plan.get('year')} plan. The newer one exists "
+                "and is not held")
         mb = len(r.content) / 1e6
         row.update({"fetched": True, "bytes": len(r.content),
                     "sha256": hashlib.sha256(r.content).hexdigest(),

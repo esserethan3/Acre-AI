@@ -10,28 +10,28 @@ Between them their mapped boundaries cover **225 of the 254 counties**. The rest
 
 ## Where the reading stands
 
-**80 of 101 authorities are encoded** — they have an entry in `data/water/district_rules.yaml`. Of those, **80 count as rules held**: the entry answers whether the district sets a per-acre production limit. No entry currently sits in SOURCE_INCOMPLETE, the status for an authority whose rule set was partly located and read and whose located part still cannot say whether a production limit exists; that status is not the same as having no limit, and an entry can return to it. **36 are VERIFIED**, meaning the district's own rule text was read here and the value is quoted with its rule number; the others rest on a secondary source, an unextracted table, or a reading that found no cap. 80 held + 21 not researched + 0 incomplete = 101.
+**81 of 101 authorities are encoded** — they have an entry in `data/water/district_rules.yaml`. Of those, **81 count as rules held**: the entry answers whether the district sets a per-acre production limit. No entry currently sits in SOURCE_INCOMPLETE, the status for an authority whose rule set was partly located and read and whose located part still cannot say whether a production limit exists; that status is not the same as having no limit, and an entry can return to it. **36 are VERIFIED**, meaning the district's own rule text was read here and the value is quoted with its rule number; the others rest on a secondary source, an unextracted table, or a reading that found no cap. 81 held + 20 not researched + 0 incomplete = 101.
 
 | Rules status | Authorities | What it means |
 |---|---|---|
 | VERIFIED | 36 | the district's own rule text was read and the value is quoted with its rule |
 | PARTIAL | 3 | the rules were read and set a per-acre cap, but the figure sits in a table not yet extracted |
-| NO_CAP | 37 | the rules were read and set no per-acre production cap — **not** "production is unlimited" |
+| NO_CAP | 38 | the rules were read and set no per-acre production cap — **not** "production is unlimited" |
 | REPORTED | 4 | a secondary source or the district's summary states it; the rule text has not been read here |
 | SOURCE_INCOMPLETE | 0 | what was located is only part of the rule set — read, but it cannot answer the production question, and that is not the same as no cap |
-| NOT_RESEARCHED | 21 | nobody here has read this district's rules |
+| NOT_RESEARCHED | 20 | nobody here has read this district's rules |
 
 Topic coverage across all 101 authorities — a blank is a rule nobody here has read, never a rule the district does not have:
 
 | Rule topic | Held | Open |
 |---|---:|---:|
 | production limit | 38 | 63 |
-| spacing / tract size | 28 | 73 |
-| permit threshold | 76 | 25 |
+| spacing / tract size | 29 | 72 |
+| permit threshold | 77 | 24 |
 | curtailment / moratorium | 26 | 75 |
-| export | 73 | 28 |
+| export | 74 | 27 |
 | management zones | 3 | 98 |
-| adopted / amended | 79 | 22 |
+| adopted / amended | 80 | 21 |
 
 ## The backlog, by authority
 
@@ -89,6 +89,7 @@ Topic coverage across all 101 authorities — a blank is a rule nobody here has 
 | Coastal Plains Groundwater Conservation District | 3 | NO_CAP | permit threshold, export, adopted / amended | [Coastal Plains GCD Rules, adopted May 25 2004, amended 9-15-](https://coastalplainsgcd.com/wp-content/uploads/2025/04/CPGCD-Rules.pdf) | read the remaining topics | [district site](https://coastalplainsgcd.com/) |
 | Comal Trinity Groundwater Conservation District | 4 | NO_CAP | permit threshold, curtailment / moratorium, adopted / amended | [District Rules, Comal Trinity Groundwater Conservation Distr](https://www.comaltrinitygcd.com/rules-f4x40) | read the remaining topics | [district site](https://www.comaltrinitygcd.com/) |
 | Edwards Aquifer Authority | 12 | NO_CAP | export, adopted / amended | [Edwards Aquifer Authority Rules, effective September 22, 202](https://www.edwardsaquifer.org/) | read the remaining topics | [district site](https://www.edwardsaquifer.org/) |
+| Garza County Underground Water Conservation District | 6 | NO_CAP | spacing / tract size, permit threshold, export, adopted / amended | [Rules of the Garza County Underground Water Conservation Dis](https://www.garzacounty.gov/page/open/1500/0/Garza%20County%20UWCD%20Rules.pdf) | read the remaining topics | [district site](https://www.garzacounty.net/) |
 | Glasscock Groundwater Conservation District | 3 | NO_CAP | spacing / tract size, permit threshold, curtailment / moratorium, export, adopted / amended | [Rules and By-Laws of the Glasscock Groundwater Conservation ](https://www.glasscock-groundwater.org/storage/UserFileFolder/Rules_&_ByLaws_Adopted_11-19-2023.docx) | read the remaining topics | [district site](http://glasscock-groundwater.org/) |
 | Gonzales County Underground Water Conservation District | 5 | NO_CAP | permit threshold, export, adopted / amended | [GCUWCD Rules, Revision 13.0, adopted 11 November 2025](https://gcuwcd.org/rules-regulation-and-contracts) | read the remaining topics | [district site](http://www.gcuwcd.org/) |
 | Hemphill County Underground Water Conservation District | 3 | NO_CAP | permit threshold, export, adopted / amended | [Hemphill County UWCD Master Rules, including amendments adop](https://www.hemphilluwcd.org/wp-content/uploads/2025/12/MASTER-RULES-FINAL-DECEMBER-2025.pdf) | read the remaining topics | [district site](http://www.hemphilluwcd.org/) |
@@ -127,7 +128,6 @@ Topic coverage across all 101 authorities — a blank is a rule nobody here has 
 | Crockett County Groundwater Conservation District | 6 | NOT_RESEARCHED | — | — | TWDB lists no website — route is the TCEQ contact list | [TCEQ contact list](https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=4) |
 | Culberson County Groundwater Conservation District | 3 | NOT_RESEARCHED | — | — | site answers but links no rules document — needs a look by hand | [district site](http://www.co.culberson.tx.us/default.aspx?Culberson_County/GroundWaterConservationDistrict) |
 | Fort Bend Subsidence District | 5 | NOT_RESEARCHED | — | — | blocked at source: the site answered HTTP 406 without a readable page | [district site](https://fbsubsidence.org/) |
-| Garza County Underground Water Conservation District | 6 | NOT_RESEARCHED | — | — | site answers but links no rules document — needs a look by hand | [district site](https://www.garzacounty.net/) |
 | Harris-Galveston Subsidence District | 7 | NOT_RESEARCHED | — | — | blocked at source: the site answered HTTP 406 without a readable page | [district site](https://hgsubsidence.org/) |
 | Hill Country Underground Water Conservation District | 5 | NOT_RESEARCHED | — | — | blocked at source: the site answered HTTP 406 without a readable page | [district site](https://www.hcuwcd.org/) |
 | Hudspeth County Underground Water Conservation District No. 1 | 1 | NOT_RESEARCHED | — | — | TWDB lists no website — route is the TCEQ contact list | [TCEQ contact list](https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=6) |
@@ -136,7 +136,7 @@ Topic coverage across all 101 authorities — a blank is a rule nobody here has 
 | Mesquite Groundwater Conservation District | 7 | NOT_RESEARCHED | — | — | blocked at source: ConnectionError: HTTPConnectionPool(host='mesquitegcd.org', port=80):  | [district site](http://mesquitegcd.org/) |
 | Pineywoods Groundwater Conservation District | 9 | NOT_RESEARCHED | — | — | blocked at source: the site answered HTTP 403 without a readable page | [district site](http://www.pgcd.org/) |
 | Plum Creek Conservation District | 2 | NOT_RESEARCHED | — | — | blocked at source: the site answered HTTP 406 without a readable page | [district site](http://www.pccd.org/) |
-| Real-Edwards Conservation and Reclamation District | 7 | NOT_RESEARCHED | — | — | site answers but links no rules document — needs a look by hand | [district site](http://www.recrd.org/) |
+| Real-Edwards Conservation and Reclamation District | 7 | NOT_RESEARCHED | — | — | blocked at source: the site answered HTTP 307 without a readable page | [district site](http://www.recrd.org/) |
 | Rolling Plains Groundwater Conservation District | 6 | NOT_RESEARCHED | — | — | blocked at source: ConnectionError: HTTPConnectionPool(host='www.rpgcd.org', port=80): Ma | [district site](http://www.rpgcd.org/) |
 | Southern Trinity Groundwater Conservation District | 6 | NOT_RESEARCHED | — | — | the district links its rules and the link is dead at its own server — the site answered HTTP 404; needs the current URL from the district | [district site](https://southerntrinitygcd.org/) |
 | Starr County Drainage and Groundwater Conservation District | 3 | NOT_RESEARCHED | — | — | TWDB lists no website — route is the TCEQ contact list | [TCEQ contact list](https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=14) |

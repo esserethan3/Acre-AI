@@ -42,7 +42,7 @@ import storeio                                                      # noqa: E402
 
 DIRECTORY = os.path.join(ROOT, "data", "water", "gcd_directory.json")
 OUT = os.path.join(ROOT, "data", "water", "district_rule_docs.json")
-VERSION = "district-rule-docs-7"
+VERSION = "district-rule-docs-8"
 PAUSE_S = 1.0
 TIMEOUT = 45
 UA = "acre-ai water research (python-requests; groundwater district rules discovery)"
@@ -56,9 +56,19 @@ UA = "acre-ai water research (python-requests; groundwater district rules discov
 # Only names demonstrated to hold a rulebook are added; both rank generic, so
 # they are followed after every rules-named and rules-adjacent page and cannot
 # crowd one out of the page budget.
+# A FOURTH KIND OF PAGE NAME: the district is a DEPARTMENT of a county
+# government, and the link to it is named after the district itself. Garza
+# County UWCD publishes "Garza County UWCD Rules.pdf" on a page the county calls
+# "UWCD/County Programs"; nothing in the vocabulary above names that page, so
+# the crawl never opened it. Culberson County GCD sits the same way under
+# "Ground Water Conservation". Measured against the 277 page URLs already held
+# this adds exactly one match — Culberson's own home page — so it costs the
+# six-page budget almost nothing, while "Conservation Tips", "Water Quality
+# Analysis" and "Water Level Monitoring" do not match it.
 RULES_PAGE = re.compile(r"\b(rules?|regulat\w*|govern\w*|ordinance\w*|by[- ]?laws?|management[- ]plan|"
                         r"district[- ]rules|permit\w*|polic\w*|legal|documents?|downloads?|"
-                        r"district[- ]inform\w*|resources?)\b", re.I)
+                        r"district[- ]inform\w*|resources?)\b"
+                        r"|(?:under)?ground[- ]?water[- ]?conservation|\buwcd\b|\bgcd\b", re.I)
 # A candidate document: the district's own file, not a form or an agenda.
 DOC_EXT = re.compile(r"\.(pdf|docx?|rtf)(\?|$)", re.I)
 # WHY NOT \b. A filename separates its words with underscores as readily as with

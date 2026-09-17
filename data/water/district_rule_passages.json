@@ -3185,6 +3185,33 @@
    "read_on":"2026-09-17",
    "readable":true
   },
+  "Garza County Underground Water Conservation District":{
+   "counties":[
+    "Borden",
+    "Crosby",
+    "Garza",
+    "Kent",
+    "Lynn",
+    "Scurry"
+   ],
+   "other_documents_named_rules":[
+    {
+     "link_text":"Garza County UWCD Rules.pdf",
+     "url":"https://www.garzacounty.gov/page/open/1500/0/Garza%20County%20UWCD%20Rules.pdf"
+    }
+   ],
+   "passages":{},
+   "passed_over":[
+    {
+     "link_text":"Garza County UWCD Rules.pdf",
+     "url":"https://www.garzacounty.gov/page/open/1500/0/Garza%20County%20UWCD%20Rules.pdf",
+     "why":"no text layer: 0 characters extracted from 19 pages, so the PDF is a scan \u2014 this may still be the rules, but they cannot be read here"
+    }
+   ],
+   "read_on":"2026-09-17",
+   "readable":false,
+   "reason":"Garza County UWCD Rules.pdf: no text layer: 0 characters extracted from 19 pages, so the PDF is a scan \u2014 this may still be the rules, but they cannot be read here"
+  },
   "Gateway Groundwater Conservation District":{
    "about_groundwater":"says groundwater 124 times",
    "characters":154909,
@@ -12940,7 +12967,7 @@
   "a_draft_is_not_a_rule":"a document can call itself rules and still be a proposal. One district's site posts a set of proposed rules carrying an outside commenter's redlines; its per-acre figures are a suggestion, not law. Any district flagged here is excluded from encoding until an adopted version is read. An empty flag is not proof of adoption \u2014 it means nothing in what was read says otherwise.",
   "a_per_acre_quantity_is_not_a_cap":"the count above is of documents that state some quantity per acre anywhere in the text. Several of those are not production caps: an application threshold, a historic-use allocation, an irrigation entitlement attached to existing rights. Which one a district's figure is has to be read.",
   "built":"2026-09-17",
-  "districts":78,
+  "districts":79,
   "documents_read":73,
   "how_the_document_is_chosen":"a site can post a dozen documents that all name themselves rules. They are ranked by title and URL before anything is downloaded: a proposal sorts last, then a document ABOUT the rules (a clause-by-clause comparison, a question-and-answer sheet, a stakeholder deck), then an amendment, which carries the sections that changed and not the ones that did not; a title saying the document is adopted, amended or in effect sorts first. Ties keep the order the site listed. What is read is then checked for the word groundwater, because a county website files its district's rules beside a rules-of-decorum sheet and a pet ordinance; a document that fails that check is recorded under passed_over and the next candidate is opened.",
   "index":"data/water/district_rule_docs.json",
@@ -12952,6 +12979,7 @@
   "other_documents_named_rules":"the rules-named documents on the same site that were not read, in rank order after the one that was. A district that later adopts the proposal listed there will need this file re-run.",
   "source":"each district's own rules document, at the URL its own site links",
   "unreadable":{
+   "Garza County Underground Water Conservation District":"Garza County UWCD Rules.pdf: no text layer: 0 characters extracted from 19 pages, so the PDF is a scan \u2014 this may still be the rules, but they cannot be read here",
    "Gonzales County Underground Water Conservation District":"the file downloaded is neither a PDF nor a .docx",
    "Lone Wolf Groundwater Conservation District":"District Rules: no text layer: 0 characters extracted from 37 pages, so the PDF is a scan \u2014 this may still be the rules, but they cannot be read here",
    "Red River Groundwater Conservation District":"Download PDF: no text layer: 0 characters extracted from 66 pages, so the PDF is a scan \u2014 this may still be the rules, but they cannot be read here",

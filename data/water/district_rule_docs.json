@@ -1968,6 +1968,11 @@
      "role":"home",
      "status":200,
      "url":"https://www.co.culberson.tx.us/default.aspx?Culberson_County/GroundWaterConservationDistrict"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://www.co.culberson.tx.us/page/GroundWaterConservationDistrict"
     }
    ],
    "reachable":true,
@@ -2278,7 +2283,32 @@
     "Lynn",
     "Scurry"
    ],
-   "documents":[],
+   "documents":[
+    {
+     "admitted_by":"the file extension in the URL",
+     "bytes":605333,
+     "content_type":"application/pdf",
+     "found_on":"https://www.garzacounty.gov/page/uwcd.county.programs",
+     "last_modified":null,
+     "link_text":"Garza County UWCD Rules.pdf",
+     "names_itself_rules":true,
+     "served_content_type":null,
+     "status":200,
+     "url":"https://www.garzacounty.gov/page/open/1500/0/Garza%20County%20UWCD%20Rules.pdf"
+    },
+    {
+     "admitted_by":"the file extension in the URL",
+     "bytes":29953637,
+     "content_type":"application/pdf",
+     "found_on":"https://www.garzacounty.gov/page/uwcd.county.programs",
+     "last_modified":null,
+     "link_text":"UWCD 5 Year Water Plan 24-29.pdf",
+     "names_itself_rules":false,
+     "served_content_type":null,
+     "status":200,
+     "url":"https://www.garzacounty.gov/page/open/1500/0/UWCD%205%20Year%20Water%20Plan%2024-29.pdf"
+    }
+   ],
    "kind":"groundwater conservation district",
    "looked_at":"2026-09-17",
    "pages":[
@@ -2291,6 +2321,11 @@
      "role":"rules-page",
      "status":200,
      "url":"https://www.garzacounty.gov/page/localgovcorp.home"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://www.garzacounty.gov/page/uwcd.county.programs"
     },
     {
      "role":"rules-page",
@@ -5314,16 +5349,11 @@
    "documents":[],
    "kind":"groundwater conservation district",
    "looked_at":"2026-09-17",
-   "pages":[
-    {
-     "role":"home",
-     "status":200,
-     "url":"https://recrd.org/"
-    }
-   ],
-   "reachable":true,
+   "pages":[],
+   "reachable":false,
+   "reason":"the site answered HTTP 307 without a readable page",
    "rules_status":"NOT_RESEARCHED",
-   "status":200,
+   "status":307,
    "website":"http://www.recrd.org/"
   },
   "Red River Groundwater Conservation District":{
@@ -7322,7 +7352,7 @@
   "authorities_looked_at":101,
   "built":"2026-09-17",
   "directory":"data/water/gcd_directory.json",
-  "documents":368,
+  "documents":370,
   "method":"home page plus up to five pages the district's own navigation labels rules, regulations or regulatory, governing or government documents, ordinances, bylaws, a management plan, permitting, policies, legal or documents; the pages a link calls rules are followed first, then the rules-adjacent ones, then the generic; same site only; one request at a time with a pause; HTTP HEAD for each candidate's size. NOTHING IS DOWNLOADED and no rule is extracted.",
   "source":"each groundwater authority's own website, entered from the URL TWDB publishes for it",
   "unreachable":{
@@ -7343,14 +7373,15 @@
    "Mesquite Groundwater Conservation District":"ConnectionError: HTTPConnectionPool(host='mesquitegcd.org', port=80): Max retries exceeded with url: / (Caused by NameResolutionError(\"HT",
    "Pineywoods Groundwater Conservation District":"the site answered HTTP 403 without a readable page",
    "Plum Creek Conservation District":"the site answered HTTP 406 without a readable page",
+   "Real-Edwards Conservation and Reclamation District":"the site answered HTTP 307 without a readable page",
    "Rolling Plains Groundwater Conservation District":"ConnectionError: HTTPConnectionPool(host='www.rpgcd.org', port=80): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTP",
    "Starr County Drainage and Groundwater Conservation District":"TWDB's directory lists no website for this authority"
   },
-  "version":"district-rule-docs-7",
+  "version":"district-rule-docs-8",
   "what_a_candidate_is_not":"a candidate is a document the district's own page links under a rules-ish label. That is a lead, not a verified rule source: the file may be an old vintage, a summary, or a management plan rather than the adopted rules. Nothing enters data/water/district_rules.yaml until the text is read and the value is quoted with its rule number.",
-  "with_a_document_naming_itself_rules":78,
-  "with_any_candidate":79,
-  "with_no_candidate":22,
+  "with_a_document_naming_itself_rules":79,
+  "with_any_candidate":80,
+  "with_no_candidate":21,
   "with_no_candidate_means":"no document this crawl could see from those pages, not that the district publishes no rules; a district that posts its rules behind a search form, a viewer or a login is counted here"
  }
 }

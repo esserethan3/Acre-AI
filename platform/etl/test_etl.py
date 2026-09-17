@@ -12148,7 +12148,7 @@ _brd_path = os.path.join(os.path.dirname(__file__), "..", "bulk", "build_distric
 _brd_spec = _ilu2.spec_from_file_location("build_district_rule_docs", _brd_path)
 _brd = _ilu2.module_from_spec(_brd_spec)
 _brd_spec.loader.exec_module(_brd)
-check(_brd.VERSION == "district-rule-docs-7",
+check(_brd.VERSION == "district-rule-docs-8",
       f"the rules-document crawler is at {_brd.VERSION}")
 # The two false positives that were actually observed, by name.
 for _u, _why in (("https://www.uvaldecountyuwcd.org/privacy-policy", "a privacy policy"),
@@ -12699,7 +12699,7 @@ check(bool(_drd.DRIVE_DL.search(_rewritten)),
       "  so the admissibility test uses DRIVE_DL, which does match it")
 check(_drd._drive_download("https://example.org/rules.pdf") is None,
       "  and a plain URL is not mistaken for a Drive file")
-check(_drd.VERSION == "district-rule-docs-7",
+check(_drd.VERSION == "district-rule-docs-8",
       "the doc store records the version that reads embeds and bounds its gates on letters")
 
 # ------------------------------------------- a 200 is not proof of a page
@@ -12741,7 +12741,7 @@ check(_fg.error_page_reason("<html><title>Mesa UWCD Rules</title></html>", "text
       "  and an ordinary title passes")
 # The guard is wired into the crawler, not merely available to it.
 check(hasattr(_drd, "fetchguard"), "the rules crawler imports the guard")
-check(_drd.VERSION == "district-rule-docs-7",
+check(_drd.VERSION == "district-rule-docs-8",
       f"the crawler records the version that checks its bodies ({_drd.VERSION})")
 
 # --------------------------------- encoded vs rules held vs verified
@@ -14420,6 +14420,38 @@ check("requires none" in _mt["export_needs_no_separate_permit"],
       "export regimes are not the same and are not recorded as though they were")
 check(_mt["exempt_gpd"] == 25000 and "LARGER THAN 10 acres AND" in _mt["exemption_needs_both_limbs"],
       "its exemption needs both limbs too — over 10 acres and incapable of 25,000 gallons a day")
+
+# ---------------------------------------------------------------- Garza: the second drilling-permit regime
+_gz = _ruls["Garza County UWCD"]
+check(_gz["status"] == "NO_CAP" and _gz["production_limit_afy_per_acre"] is None,
+      "Garza County UWCD is NO_CAP with no scalar — its rules contain no production-limit rule")
+check("drilling-permit regime, not a production-permit regime" in _gz["what_the_permit_actually_is"],
+      "and says why, in the same terms as Lone Wolf: the permit is to drill, so no volume is ever designated")
+# NO_CAP ON VOLUME IS NOT NO LIMIT AT ALL. The stated pumping RATE binds.
+check("may be enjoined by the board" in _gz["the_rate_represented_is_binding_even_though_the_volume_is_not"],
+      "producing above the rate represented in the application can be enjoined — the absence of a volume cap is "
+      "not an absence of every limit")
+check(_gz["exempt_gpd"] == 25000 and abs(_gz["exempt_gpm"] - 17.36) < 0.01,
+      "its permit threshold is 25,000 gallons a day, which the district itself writes as 17.36 GPM")
+check("Guadalupe and Sandy Land write 17.5" in _gz["the_districts_own_conversion"],
+      "and the entry keeps that beside the districts that write 17.5 for the same threshold rather than "
+      "normalising them to one number")
+# Spacing here is nominally by pump size, and the rules say the RATE overrides it.
+for _row in ("two-inch pump 100 yards", "three-inch 150", "four-inch 200", "five-inch 250",
+             "six-inch 300", "eight-inch 400", "larger than eight-inch 440 yards"):
+    check(_row in _gz["spacing"], f"Rule 6(a) carries {_row!r} exactly")
+check("at least 50 yards from the nearest well or authorized well site" in _gz["spacing"],
+      "and the 50-yard floor that applies to every permitted well whatever its pump")
+check("the actual rate at which the well is to be pumped shall be the determining factor"
+      in _gz["spacing_is_keyed_to_pump_size_but_rate_governs"],
+      "and where the pump is unusual the RATE decides the spacing, not the pump size — so the table is a proxy, "
+      "not the rule")
+check("is not a permit to drill" in _gz["an_authorized_well_site_is_not_a_permit"],
+      "an authorized well site occupies spacing without being a permit, and the entry keeps those apart")
+# The honest limit of this reading is stated, not glossed.
+check("PDF pages 15-18 did not OCR here" in _gz["what_was_actually_read"]
+      and "this limitation is stated rather than glossed" in _gz["what_was_actually_read"],
+      "and the entry says which pages were read and which were not, rather than implying the whole document was")
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

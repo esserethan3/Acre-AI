@@ -162,6 +162,28 @@
 # permit; a value below is the ceiling its own rules state.
 as_of: "2026-09-17"
 districts:
+  "Garza County UWCD":
+    production_limit_afy_per_acre: null
+    basis: "there is NO production-limit rule in this rulebook. Its own table of contents enumerates every rule it contains — definitions, waste, drilling permits, deposits, issuance of permits, well spacing, exception to spacing, place of drilling, reworking or replacing a well, how long a permit stays valid, changed conditions, right to inspect and test wells, capping open wells, final orders, rehearing, protests, procedure for hearings, general rules, amendments and a saving clause — and not one of them limits how much a permitted well may produce"
+    what_the_permit_actually_is: "Rule 3(a) requires a permit before drilling a well, increasing the size of a well, or increasing the pump in one, where it 'could reasonably be expected to produce, or a pump designed to produce, in excess of 25,000 gallons of water per day (17.36 GPM)'. Like Lone Wolf, this is a drilling-permit regime, not a production-permit regime: no permitted annual volume is ever designated, so there is no quantity for a per-acre rule to divide"
+    the_rate_represented_is_binding_even_though_the_volume_is_not: "Rule 6(c): willfully giving erroneous information in the application is 'a fraud upon the District and on the adjacent landowners', and if an operator 'willfully produces his well at a higher rate than represented in his application and or approved in his permit, such action may be enjoined by the board'. The pumping RATE an applicant states is enforceable; what is absent is any cap on annual volume"
+    spacing: "Rule 6(a), as amended January 25, 2001, by pump size — every permitted well at least 50 yards from the nearest well or authorized well site; two-inch pump 100 yards; three-inch 150; four-inch 200; five-inch 250; six-inch 300; eight-inch 400; larger than eight-inch 440 yards"
+    spacing_is_keyed_to_pump_size_but_rate_governs: "Rule 6(b) gives the ordinary pumping rate each pump size is taken to produce — 1.5 inch or smaller 40-70 GPM; 2-inch 70-90; 3-inch 90-120; 4-inch 120-265; 5-inch 265-390; 6-inch 390-560; 8-inch 560-1,000; larger than 8-inch more than 1,000 GPM — and says that where the pump is a different size or type, or is to be run at a different rate, 'the actual rate at which the well is to be pumped shall be the determining factor in the spacing for such well instead of the size of the pump'. A pump against an artificial head in a closed or semi-closed system is given special consideration"
+    an_authorized_well_site_is_not_a_permit: "Rule 6(a): an authorized well site is the location of a proposed well on a duly filed application until that application is denied, or on a valid permit — and the rules say outright that it 'is not a permit to drill'. It nonetheless occupies spacing against later applicants"
+    pre_district_wells_hold_spacing: "Rule 6(d): a well drilled and equipped to produce more than 25,000 gallons a day before the District was created, or before its area was annexed, is a legal well and holds spacing protection as if permitted, until an abandoned-well form is signed, the well is destroyed so a pump cannot be installed, and no evidence of it is visible at the surface"
+    exempt_gpd: 25000
+    exempt_gpm: 17.36
+    the_districts_own_conversion: "Rule 3(a) and Rule 6(d) both write the threshold as '25,000 gallons of water per day (17.36 GPM)'. Garza writes 17.36 where Guadalupe and Sandy Land write 17.5 for the same statutory threshold; each district's own figure is kept"
+    export: "not read in this pass"
+    counties: "Garza, per the district's TWDB boundary"
+    source_title: "Rules of the Garza County Underground Water Conservation District (Rule 6 amended January 25, 2001)"
+    source_url: "https://www.garzacounty.gov/page/open/1500/0/Garza%20County%20UWCD%20Rules.pdf"
+    found_on: "https://www.garzacounty.gov/page/uwcd.county.programs"
+    source_is_a_scan: "18 pages, no text layer, read by rendering each page at 300 dpi and running tesseract over it"
+    what_was_actually_read: "the complete table of contents and PDF pages 1-14, which carry Rules 1 through 7 — definitions, waste, drilling permits, deposits, issuance of permits, well spacing and the exception to it. PDF pages 15-18 did not OCR here; the contents page names them as final orders, rehearing, protests, procedure for hearings, general rules, amendments and the saving clause. The NO_CAP reading rests on the contents page enumerating every rule plus zero per-acre or production-limit language in the fourteen pages read, and this limitation is stated rather than glossed"
+    as_of: "2001-01-25"
+    read_on: "2026-09-17"
+    status: NO_CAP
   "Gateway GCD":
     production_limit_afy_per_acre: 2.00
     basis: "Rule 7.1(2): 'The maximum allowable production for a permitted well shall not exceed two acre-feet/acre/year for contiguous acreage.' Read against the rendered page image (PDF page 15)"

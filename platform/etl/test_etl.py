@@ -14953,6 +14953,59 @@ if os.path.exists(_gp_path):
                   f"  {_k} layer {_lay} carries a horizontal conductivity — this is the check "
                   "the first pass would have failed for sixteen models")
 
+# THE STATE OF COLORADO IS NOT COLORADO COUNTY. TWDB writes a Texas county the
+# way the boundary file writes it and an out-of-state place in ALL CAPS, and
+# case-folding the comparison filed the High Plains model's COLORADO — sitting
+# in its own list beside KANSAS and NEW MEXICO — as a Gulf Coast county.
+_gcp_path = os.path.join(_REPO, "data", "water", "gam_county_properties.json")
+if os.path.exists(_gcp_path):
+    _gcp = json.load(open(_gcp_path, encoding="utf-8"))
+    _gcm, _gcr = _gcp["meta"], _gcp["models"]
+    _bnd = os.path.join(_REPO, "data", "boundaries", "tx_counties.geojson")
+    _tx_named = {str(f["properties"]["name"]).strip()
+                 for f in json.load(open(_bnd, encoding="utf-8"))["features"]}
+    check(_gcm["texas_counties_total"] == len(_tx_named) == 254,
+          f"the Texas denominator is the boundary file's 254 ({_gcm['texas_counties_total']})")
+    check(_gcm["texas_counties_with_modelled_properties"] <= 254,
+          "and no more Texas counties carry modelled properties than Texas has "
+          f"({_gcm['texas_counties_with_modelled_properties']})")
+    check("COLORADO" in _gcm["named_places_outside_texas"],
+          "the High Plains model's COLORADO is filed OUTSIDE Texas — it is the state, not "
+          f"Colorado County ({_gcm['named_places_outside_texas']})")
+    check("Colorado" not in _gcm["named_places_outside_texas"],
+          "  while Colorado County, which five Gulf Coast and central models do reach, is not")
+    _seen = set()
+    for _k, _v in _gcr.items():
+        if not _v.get("joined"):
+            check(_v.get("why"), f"{_k} was not joined and says why")
+            continue
+        _j = _v["join"]
+        check(_j["rows"] > 0 and _j["matched"] > 0,
+              f"{_k} read properties rows and matched some of them ({_j})")
+        check(_j["matched"] + _j["not_in_grid"] + _j["no_row_col"] == _j["rows"],
+              f"  and every row it read is accounted for, matched or not ({_j})")
+        check(_v.get("archives_retained") is False,
+              f"  and {_k} keeps neither archive after the join")
+        for _c, _one in (_v.get("counties") or {}).items():
+            _seen.add(_c)
+            check(_one["active_cells"] > 0, f"  {_k} / {_c} has active cells")
+            check(sum(x["active_cells"] for x in _one["layers"].values()) == _one["active_cells"],
+                  f"  and its layers sum to its total ({_k} / {_c})")
+    # A NAME THAT IS ALL CAPITALS IS NEVER COUNTED AS A TEXAS COUNTY.
+    _caps_tx = sorted(c for c in _seen if c.isupper() and c in _tx_named)
+    check(not _caps_tx,
+          f"no all-capitals name is being read as a Texas county ({_caps_tx})")
+    # A pair that does not match cleanly is surfaced, not buried in its row.
+    for _k, _v in _gcr.items():
+        _j = _v.get("join") or {}
+        if _v.get("joined") and _j.get("rows") and _j["matched"] / _j["rows"] < 0.99:
+            check(_k in _gcm["pairs_whose_properties_rows_do_not_all_land_in_their_own_grid"],
+                  f"{_k} matched under 99% and the store's metadata says so")
+    _n = _gcm["note"].lower()
+    check("not a measurement" in _n and "not a permitted volume" in _n,
+          "putting a county name on a model parameter does not make it a measurement, and the "
+          "store says so in its own metadata")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

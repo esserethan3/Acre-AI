@@ -93,6 +93,10 @@ DATASETS = (   # key, label, store file, how the county is found
      "gam_grids.json", "the county TWDB stamps on each model cell, or the county the cell's centre falls in"),
     ("gam_models_covering", "of those, covered by more than one model", "gam_grids.json",
      "the county TWDB stamps on each model cell, or the county the cell's centre falls in"),
+    ("gam_modelled_flow_properties", "of those, where the model's own FLOW PROPERTIES are held for that county "
+     "(hydraulic conductivity, storage, cell thickness — MODEL INPUTS, never a measurement)",
+     "gam_county_properties.json",
+     "the county TWDB stamps on the model cell the properties row belongs to"),
     ("district_mgmt_plan_held", "counties under a district whose TWDB-approved management plan is held here",
      "district_mgmt_plans.json", "the counties the district directory records for the district"),
     ("district_rules_inside_the_plan", "of those, where the plan carries the district's own adopted rules",
@@ -398,6 +402,20 @@ def count(cs: Counties) -> tuple[dict, dict]:
                 add("gam_models_covering", n)
     else:
         notes["gam_grid_cells"] = "store absent"
+    # The same grids joined to each model's flow properties. A county appears
+    # here only when a model's PROPERTIES rows land on cells TWDB stamped with
+    # that county, which is a narrower thing than the grid computing there.
+    gcp = _load("gam_county_properties.json")
+    if gcp:
+        for r in (gcp.get("models") or {}).values():
+            if not r.get("joined"):
+                continue
+            for c in (r.get("counties") or {}):
+                n = cs.named(c)
+                if n:
+                    add("gam_modelled_flow_properties", n)
+    else:
+        notes["gam_modelled_flow_properties"] = "store absent"
     # TWDB's own copy of each district's management plan. The counties come
     # from the district directory's mapped boundary, not from the plan, because
     # the plan is a document about the district and the boundary is what says

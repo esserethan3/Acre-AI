@@ -194,6 +194,27 @@ districts:
     source_url: "http://louwcd.org/approved-rules.html"
     as_of: "2011-11-30"
     status: VERIFIED
+  "Uvalde County UWCD":
+    production_limit_afy_per_acre: null
+    why_no_scalar: "Rule 12.2 sets caps BY USE CLASS, on three different denominators, and none of them is a general per-acre cap a non-agricultural user could read. Writing 2.50 here would hand an industrial or data-centre user the IRRIGATION figure, measured on IRRIGATED acres. The figures are carried in by_use instead"
+    by_use:
+      irrigation: "Rule 12.2(a)(1): a well or well system used for irrigation may be permitted up to 10 gallons per minute per IRRIGATED acre contiguously owned or operated by the same person, 'not to exceed two and one half (2 1/2) acre feet per irrigated acre per year', unless the District grants an exception"
+      surface_reservoir_or_stock_tank: "Rule 12.2(b): a well supplying a reservoir, stock tank, lake or other confinement may be permitted what is economically necessary, 'not to exceed two and one half (2 1/2) acre feet per surface acre of the reservoir' — the reservoir's own surface area at maximum capacity, judged by the dam or berm, NOT the tract's acreage"
+      public_water_supply: "Rule 12.2(c): no per-acre cap at all. The well must meet TCEQ's minimum water system capacity rules (30 TAC 290.49) and may be permitted only what the supply demonstrates it needs for current demands within its certificated service area or city limits, not already met by an alternate supply, plus a reasonable amount for future growth"
+      public_water_supply_default: "Rule 12.2(c)(4): unless the supply demonstrates otherwise, the District allocates 150 gallons per capita per day — a PER CAPITA allocation, not a per-acre one, apportioned across the wells serving the supply"
+    the_denominator_changes_with_the_use: "irrigated acre, reservoir surface acre, and head of population are three different denominators inside one rule. A figure moved from one to another would be wrong by orders of magnitude"
+    an_irrigated_acre_is_not_an_owned_acre: "Rule 12.2(a)(1) measures against acres actually IRRIGATED, not acres owned. Land held but not irrigated adds nothing to the permitted amount"
+    contiguity_survives_a_road: "Rule 12.2(a)(1): 'A tract of land otherwise contiguously owned and operated may be divided by a road or highway or similar right of way.' A right of way does not break contiguity here, which it does in districts that do not say so"
+    rate_and_volume_are_two_limits: "10 gallons/minute/acre run continuously would be 16.13 acre-feet per acre a year, more than six times the 2.5 the same subsection allows, so the rate and the volume bind independently"
+    spacing: "Rule 12 governs spacing and production together; the spacing distances were not extracted in this pass"
+    exempt_gpd: "not read in this pass"
+    export: "not read in this pass"
+    the_file_name_is_not_the_document: "the district links this rulebook as 'District Rules revised 11282023', but the document's own adoption history ends at September 13, 2016 (originally adopted November 28, 1994; amended 1998, 2000, 2002, 2009, 2010 and 2016). The as_of below is the document's own latest amendment, not the file name's date"
+    source_title: "Rules of the Uvalde County Underground Water Conservation District, adopted November 28, 1994, amended through September 13, 2016"
+    source_url: "https://www.uvaldecountyuwcd.org/downloads"
+    adopted: "1994-11-28"
+    as_of: "2016-09-13"
+    status: PARTIAL
   "High Plains UWCD No.1":
     production_limit_afy_per_acre: 1.50
     basis: "Rule 5.2(a): maximum Allowable Production Rate for Permitted Wells is 1.50 acre-feet per Contiguous Acre per year (from 1 January 2015)"

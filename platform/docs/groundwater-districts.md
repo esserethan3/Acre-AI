@@ -10,28 +10,28 @@ Between them their mapped boundaries cover **225 of the 254 counties**. The rest
 
 ## Where the reading stands
 
-**77 of 101 authorities are encoded** — they have an entry in `data/water/district_rules.yaml`. Of those, **77 count as rules held**: the entry answers whether the district sets a per-acre production limit. No entry currently sits in SOURCE_INCOMPLETE, the status for an authority whose rule set was partly located and read and whose located part still cannot say whether a production limit exists; that status is not the same as having no limit, and an entry can return to it. **35 are VERIFIED**, meaning the district's own rule text was read here and the value is quoted with its rule number; the others rest on a secondary source, an unextracted table, or a reading that found no cap. 77 held + 24 not researched + 0 incomplete = 101.
+**78 of 101 authorities are encoded** — they have an entry in `data/water/district_rules.yaml`. Of those, **78 count as rules held**: the entry answers whether the district sets a per-acre production limit. No entry currently sits in SOURCE_INCOMPLETE, the status for an authority whose rule set was partly located and read and whose located part still cannot say whether a production limit exists; that status is not the same as having no limit, and an entry can return to it. **35 are VERIFIED**, meaning the district's own rule text was read here and the value is quoted with its rule number; the others rest on a secondary source, an unextracted table, or a reading that found no cap. 78 held + 23 not researched + 0 incomplete = 101.
 
 | Rules status | Authorities | What it means |
 |---|---|---|
 | VERIFIED | 35 | the district's own rule text was read and the value is quoted with its rule |
-| PARTIAL | 2 | the rules were read and set a per-acre cap, but the figure sits in a table not yet extracted |
+| PARTIAL | 3 | the rules were read and set a per-acre cap, but the figure sits in a table not yet extracted |
 | NO_CAP | 36 | the rules were read and set no per-acre production cap — **not** "production is unlimited" |
 | REPORTED | 4 | a secondary source or the district's summary states it; the rule text has not been read here |
 | SOURCE_INCOMPLETE | 0 | what was located is only part of the rule set — read, but it cannot answer the production question, and that is not the same as no cap |
-| NOT_RESEARCHED | 24 | nobody here has read this district's rules |
+| NOT_RESEARCHED | 23 | nobody here has read this district's rules |
 
 Topic coverage across all 101 authorities — a blank is a rule nobody here has read, never a rule the district does not have:
 
 | Rule topic | Held | Open |
 |---|---:|---:|
 | production limit | 38 | 63 |
-| spacing / tract size | 24 | 77 |
-| permit threshold | 73 | 28 |
+| spacing / tract size | 25 | 76 |
+| permit threshold | 74 | 27 |
 | curtailment / moratorium | 26 | 75 |
-| export | 71 | 30 |
+| export | 72 | 29 |
 | management zones | 3 | 98 |
-| adopted / amended | 76 | 25 |
+| adopted / amended | 77 | 24 |
 
 ## The backlog, by authority
 
@@ -76,6 +76,7 @@ Topic coverage across all 101 authorities — a blank is a rule nobody here has 
 | Wintergarden Groundwater Conservation District | 6 | VERIFIED | production limit, permit threshold, export, adopted / amended | [Wintergarden GCD Official District Rules and Regulations, ad](https://wgcd.net/wp-content/uploads/2026/05/Rules-5-13-2026.pdf) | read the remaining topics | [district site](https://wgcd.net/) |
 | Guadalupe County Groundwater Conservation District | 3 | PARTIAL | spacing / tract size, permit threshold, export, adopted / amended | [Rules of the Guadalupe County Groundwater Conservation Distr](https://drive.google.com/uc?export=download&id=1yxJoq7XfXI_RAXHY7rLg6cdTAWVs6enc) | ask the District for the Wilcox per-acre coefficient and the current Carrizo annual production cap — neither is a figure the rules state | [district site](http://gcgcd.org) |
 | Upper Trinity Groundwater Conservation District | 12 | PARTIAL | production limit, spacing / tract size, permit threshold, export, adopted / amended | [Upper Trinity GCD District Rules, as adopted 22 February 202](https://uppertrinitygcd.com/rules/) | extract the figure from the rules table | [district site](https://uppertrinitygcd.com/) |
+| Uvalde County Underground Water Conservation District | 3 | PARTIAL | spacing / tract size, permit threshold, export, adopted / amended | [Rules of the Uvalde County Underground Water Conservation Di](https://www.uvaldecountyuwcd.org/downloads) | extract the figure from the rules table | [district site](http://www.uvaldecountyuwcd.org/) |
 | Barton Springs/Edwards Aquifer Conservation District | 3 | NO_CAP | permit threshold, export, adopted / amended | [Barton Springs/Edwards Aquifer Conservation District Rules &](https://bseacd.org/uploads/Rules-and-Bylaws-Volume-1-08.14.2025_FINAL-1.pdf) | read the remaining topics | [district site](http://www.bseacd.org) |
 | Blanco-Pedernales Groundwater Conservation District | 6 | NO_CAP | permit threshold, curtailment / moratorium, export, adopted / amended | [Rules of the Blanco-Pedernales Groundwater Conservation Dist](https://www.blancogroundwatertx.gov/files/47f5c9703/BPGCD-Rules-Adopted-01.18.2024.pdf) | read the remaining topics | [district site](https://bpgcd.org/) |
 | Bluebonnet Groundwater Conservation District | 11 | NO_CAP | permit threshold, export, adopted / amended | [Rules of the Bluebonnet GCD, approved 13 April 2023](https://www.bluebonnetgroundwater.org/regulations/) | read the remaining topics | [district site](http://www.bluebonnetgroundwater.org) |
@@ -129,7 +130,7 @@ Topic coverage across all 101 authorities — a blank is a rule nobody here has 
 | Hill Country Underground Water Conservation District | 5 | NOT_RESEARCHED | — | — | blocked at source: the site answered HTTP 406 without a readable page | [district site](https://www.hcuwcd.org/) |
 | Hudspeth County Underground Water Conservation District No. 1 | 1 | NOT_RESEARCHED | — | — | TWDB lists no website — route is the TCEQ contact list | [TCEQ contact list](https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=6) |
 | Jeff Davis County Underground Water Conservation District | 6 | NOT_RESEARCHED | — | — | TWDB lists no website — route is the TCEQ contact list | [TCEQ contact list](https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=7) |
-| Lone Wolf Groundwater Conservation District | 6 | NOT_RESEARCHED | — | — | site answers but links no rules document — needs a look by hand | [district site](http://www.lonewolfgwcd.org/) |
+| Lone Wolf Groundwater Conservation District | 6 | NOT_RESEARCHED | — | — | the rules are downloaded but unreadable — a scan with no text layer; needs OCR or the district | [district site](http://www.lonewolfgwcd.org/) |
 | Menard County Underground Water District | 2 | NOT_RESEARCHED | — | — | TWDB lists no website — route is the TCEQ contact list | [TCEQ contact list](https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=9) |
 | Mesquite Groundwater Conservation District | 7 | NOT_RESEARCHED | — | — | blocked at source: ConnectionError: HTTPConnectionPool(host='mesquitegcd.org', port=80):  | [district site](http://mesquitegcd.org/) |
 | Pineywoods Groundwater Conservation District | 9 | NOT_RESEARCHED | — | — | blocked at source: the site answered HTTP 403 without a readable page | [district site](http://www.pgcd.org/) |
@@ -139,7 +140,6 @@ Topic coverage across all 101 authorities — a blank is a rule nobody here has 
 | Sandy Land Underground Water Conservation District | 1 | NOT_RESEARCHED | — | — | site answers but links no rules document — needs a look by hand | [district site](http://www.sandylandwater.com/) |
 | Southern Trinity Groundwater Conservation District | 6 | NOT_RESEARCHED | — | — | site answers but links no rules document — needs a look by hand | [district site](https://southerntrinitygcd.org/) |
 | Starr County Drainage and Groundwater Conservation District | 3 | NOT_RESEARCHED | — | — | TWDB lists no website — route is the TCEQ contact list | [TCEQ contact list](https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=14) |
-| Uvalde County Underground Water Conservation District | 3 | NOT_RESEARCHED | — | — | site answers but links no rules document — needs a look by hand | [district site](http://www.uvaldecountyuwcd.org/) |
 
 ## Authorities with no website on TWDB's page
 

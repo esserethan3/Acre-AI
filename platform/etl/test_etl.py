@@ -14150,6 +14150,38 @@ check(_nt_r and "fourfold" in _nt_r["spacing_is_aquifer_specific"],
 check(_nt_r and _nt_r["exempt_gpm"] == 17.36 and "25,000 / 1,440" in _nt_r["the_districts_own_conversion"],
       "the district's own 17.36 gpm conversion is kept rather than a recomputed one")
 
+# ------------- the page a district calls its documents page, and Uvalde
+# Two more rulebooks were a page NAME away. Both are ordinary .pdf links called
+# "District Rules"; the crawl never opened the page they sit on, because one
+# district calls it Downloads and the other District Information.
+check(_brd.RULES_PAGE.search("Downloads") and _brd.RULES_PAGE.search("District Information"),
+      "the page-name vocabulary admits the two names that hid a rulebook")
+for _neg in ("Contact", "Board", "Personnel", "Aquifers", "News & Events"):
+    check(not _brd.RULES_PAGE.search(_neg), f"  and still not '{_neg}'")
+check("Only names demonstrated to hold a rulebook are added" in _brdsrc,
+      "  with the rule that a name is added only once it has been shown to hold one")
+
+# UVALDE: read, and given NO scalar, because its rule has three denominators.
+_uv = _ruls.get("Uvalde County UWCD")
+check(_uv and _uv["status"] == "PARTIAL", f"Uvalde is encoded ({_uv['status'] if _uv else 'missing'})")
+check(_uv and _uv["production_limit_afy_per_acre"] is None,
+      "  with no per-acre scalar")
+check(_uv and "IRRIGATION figure" in _uv["why_no_scalar"],
+      "  because 2.50 is the irrigation cap and would mislead any other user")
+for _k in ("irrigation", "surface_reservoir_or_stock_tank", "public_water_supply",
+           "public_water_supply_default"):
+    check(_uv and _k in _uv["by_use"], f"  {_k} carried under by_use")
+check(_uv and "irrigated acre" in _uv["by_use"]["irrigation"]
+      and "surface acre of the reservoir" in _uv["by_use"]["surface_reservoir_or_stock_tank"]
+      and "per capita" in _uv["by_use"]["public_water_supply_default"],
+      "three different denominators — irrigated acre, reservoir surface acre, head of population")
+check(_uv and "not acres owned" in _uv["an_irrigated_acre_is_not_an_owned_acre"],
+      "an irrigated acre is not an owned acre, and the entry says so")
+check(_uv and "does not break contiguity" in _uv["contiguity_survives_a_road"],
+      "a right of way does not break contiguity here, which is district-specific")
+check(_uv and "2016" in _uv["as_of"] and "11282023" in _uv["the_file_name_is_not_the_document"],
+      "the as_of is the document's own amendment date, not the date in its file name")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

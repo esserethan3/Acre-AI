@@ -47,13 +47,14 @@ from __future__ import annotations
 import argparse
 import datetime as _dt
 import hashlib
+import shutil as _shutil
 import json
 import os
 import sys
 
 import storeio
 
-VERSION = "gam-grids-1"
+VERSION = "gam-grids-2"
 UA = "acre-ai water research (python-requests; TWDB groundwater availability model grids)"
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 MODELS = os.path.join(ROOT, "data", "water", "gam_models.json")
@@ -65,6 +66,7 @@ RAW_DIR = os.path.join(ROOT, "data", "water", "raw", "gam_grids")
 CHUNK = 20000          # cells read per batch — bounds memory, not correctness
 FREE_FLOOR_MB = 500.0  # below this much free disk the pass stops rather than fills it
 DEFAULT_MAX_MB = 400.0 # a single archive larger than this is left for a pass that says so
+SEVENZIP_BUDGET_MB = 450.0  # the most one 7-zip archive may put on disk to be read
 
 # The grid family lives under Download_GAMs/. The GAM_Properties/*.7z archives
 # are a DIFFERENT product — per-model aquifer properties — and are not grids;
@@ -120,16 +122,146 @@ def find_layer(zip_path: str):
     # the geodatabase is what TWDB publishes the attributes in.
     cands.sort(key=lambda p: (0 if p.lower().rstrip("/").endswith(".gdb") else 1, len(p)))
     for c in cands:
-        try:
-            layers = pyogrio.list_layers(c)
-        except Exception:
-            continue
-        for row in layers:
-            name, geom = str(row[0]), str(row[1])
-            if "Polygon" in geom:
-                return c, name
+        name = polygon_layer(c)
+        if name:
+            return c, name
     return "", ""
 
+
+def polygon_layers(source: str) -> list[tuple[str, int]]:
+    """Every polygon layer in a dataset with its feature count, largest first.
+
+    A geodatabase often ships more than one polygon layer, and the first one is
+    not the grid: the Cross Timbers geodatabase leads with a single-polygon
+    ACTIVE FOOTPRINT — the outline of where the model computes — and reading
+    that as the grid reports one cell in one county for a model that spans
+    several. The cell mesh is the layer with the features in it, so the layers
+    are counted and the largest is the grid.
+    """
+    import pyogrio
+    try:
+        layers = pyogrio.list_layers(source)
+    except Exception:                                    # noqa: BLE001 - a non-dataset candidate
+        return []
+    rows = []
+    for row in layers:
+        name, geom = str(row[0]), str(row[1])
+        if "Polygon" not in geom:
+            continue
+        try:
+            n = int(pyogrio.read_info(source, layer=name).get("features") or 0)
+        except Exception:                                # noqa: BLE001 - counted as unknown
+            n = 0
+        rows.append((name, n))
+    return rank_polygon_layers(rows)
+
+
+def rank_polygon_layers(rows: list[tuple[str, int]]) -> list[tuple[str, int]]:
+    """Polygon layers largest first, ties broken by name so the pick is stable."""
+    return sorted(rows, key=lambda t: (-t[1], t[0]))
+
+
+def polygon_layer(source: str) -> str:
+    """The grid layer in a dataset, or "" if it has none or cannot be opened."""
+    got = polygon_layers(source)
+    return got[0][0] if got else ""
+
+
+def sevenzip_dataset(path: str) -> tuple[str, list[str], float]:
+    """The grid dataset inside a 7-zip archive, and the members that make it up.
+
+    Returns the dataset's path relative to the archive root, the member names to
+    extract, and the megabytes those members occupy UNCOMPRESSED. A file
+    geodatabase is a directory, so its members are every entry beneath it; a
+    shapefile is its .shp plus the sidecars sharing its stem, which are not
+    optional — a .shp without its .dbf and .shx is not readable.
+
+    Only those members are named. These archives are mostly the model's own
+    input and output files: the northern Gulf Coast grid archive unpacks to a
+    gigabyte, of which the grid itself is a small part, and nothing here asks
+    the disk to hold the rest.
+    """
+    import py7zr
+    with py7zr.SevenZipFile(path, "r") as z:
+        infos = [(i.filename.replace("\\", "/"), int(i.uncompressed or 0), bool(i.is_directory))
+                 for i in z.list()]
+    return pick_dataset(infos)
+
+
+def pick_dataset(infos: list[tuple[str, int, bool]]) -> tuple[str, list[str], float]:
+    """The dataset to extract, given an archive listing of (name, size, is_directory).
+
+    Split out from the archive so the choice can be tested without an archive
+    and without the 7-zip reader installed.
+    """
+    files = [(n, s) for n, s, d in infos if not d]
+    gdbs = sorted({n[: n.lower().index(".gdb/") + 4] for n, _ in files if ".gdb/" in n.lower()},
+                  key=len)
+    shps = sorted((n for n, _ in files if n.lower().endswith(".shp")), key=len)
+    if gdbs:
+        root = gdbs[0]
+        want = [n for n, _ in files if n.lower().startswith(root.lower() + "/")]
+    elif shps:
+        root = shps[0]
+        stem = root[: -len(".shp")]
+        want = [n for n, _ in files if n[: len(stem)].lower() == stem.lower()
+                and "/" not in n[len(stem):]]
+    else:
+        return "", [], 0.0
+    mb = sum(s for n, s in files if n in set(want)) / 1e6
+    # py7zr matches targets by name, and a member under a directory needs that
+    # directory named too, so every ancestor path is added.
+    targets = set(want)
+    for n in want:
+        parts = n.split("/")
+        for i in range(1, len(parts)):
+            targets.add("/".join(parts[:i]))
+    have = {n for n, _s, _d in infos}
+    return root, sorted(targets & have), mb
+
+
+
+def read_sevenzip(path: str, counties, budget_mb: float = SEVENZIP_BUDGET_MB) -> dict:
+    """Read a grid published as 7-zip by extracting ONLY its dataset members.
+
+    GDAL reads zip in place through /vsizip/ and cannot do the same for 7-zip,
+    so this is the one family that has to touch disk. It touches it for the
+    geodatabase and nothing else, the extraction is refused out loud if even
+    that will not fit, and the extracted copy is deleted as soon as the grid
+    has been reduced.
+    """
+    import py7zr
+    rel, targets, mb = sevenzip_dataset(path)
+    if not rel:
+        return {"read": False,
+                "why": "no file geodatabase or shapefile was found inside the 7-zip archive"}
+    if mb > budget_mb:
+        return {"read": False,
+                "why": f"the grid dataset inside is {mb:.0f} MB unpacked, above this pass's "
+                       f"{budget_mb:.0f} MB extraction budget"}
+    if _free_mb() - mb < FREE_FLOOR_MB:
+        return {"read": False,
+                "why": f"{_free_mb():.0f} MB free; unpacking the {mb:.0f} MB grid dataset would "
+                       f"cross the {FREE_FLOOR_MB:.0f} MB floor"}
+    work = path + ".d"
+    try:
+        os.makedirs(work, exist_ok=True)
+        with py7zr.SevenZipFile(path, "r") as z:
+            z.extract(path=work, targets=targets)
+        src = os.path.join(work, rel)
+        if not os.path.exists(src):
+            return {"read": False, "why": f"extracted the archive's {rel} but it is not on disk"}
+        cands = polygon_layers(src)
+        if not cands:
+            return {"read": False, "why": f"{rel} holds no polygon layer"}
+        layer = cands[0][0]
+        row = {"source_in_archive": rel, "unpacked_mb": round(mb, 1),
+               "unpacked_members": len(targets), "read": True,
+               "polygon_layers_considered": [{"layer": n, "features": k} for n, k in cands]}
+        row.update(read_grid(src, layer, counties))
+        return row
+    finally:
+        _shutil.rmtree(work, ignore_errors=True)
 
 def read_grid(source: str, layer: str, counties) -> dict:
     """Reduce one grid to counts, bounds and the counties it covers.
@@ -251,7 +383,8 @@ def load_counties():
     return STRtree(geoms), names
 
 
-def build(limit: int, only: str, refetch: bool, max_mb: float) -> dict:
+def build(limit: int, only: str, refetch: bool, max_mb: float,
+          sevenzip_mb: float = SEVENZIP_BUDGET_MB) -> dict:
     import requests
     with open(MODELS, encoding="utf-8") as fh:
         models = json.load(fh)
@@ -283,16 +416,6 @@ def build(limit: int, only: str, refetch: bool, max_mb: float) -> dict:
                             why=f"stopped with {_free_mb():.0f} MB free; taking this {mb:.0f} MB "
                                 f"archive would cross the {FREE_FLOOR_MB:.0f} MB floor")
             break
-        if key.lower().endswith(".7z"):
-            # GDAL's /vsizip/ reads zip, not 7-zip, and nothing here shells out
-            # to un-7z an archive it would then have to hold uncompressed on a
-            # machine with a gigabyte spare. Two grid artifacts are published
-            # this way; they are NAMED rather than left as a path error, and the
-            # models behind them are still covered by their sibling zips.
-            out[key] = dict(a, read=False, checked_on=_dt.date.today().isoformat(),
-                            why="published as 7-zip, which GDAL's /vsizip/ cannot open; reading it "
-                                "would mean extracting the whole archive to disk first")
-            continue
         n += 1
         zp = os.path.join(RAW_DIR, key)
         row = dict(a, checked_on=_dt.date.today().isoformat())
@@ -306,13 +429,19 @@ def build(limit: int, only: str, refetch: bool, max_mb: float) -> dict:
                     for buf in r.iter_content(1 << 20):
                         fh.write(buf); h.update(buf); got += len(buf)
             row.update({"fetched": True, "bytes": got, "sha256": h.hexdigest()})
-            src, layer = find_layer(zp)
-            if not src:
-                row.update({"read": False, "why": "no polygon layer found inside the archive"})
+            if key.lower().endswith(".7z"):
+                row.update(read_sevenzip(zp, counties, sevenzip_mb))
             else:
-                row["source_in_archive"] = src.split(".zip/", 1)[-1] if ".zip/" in src else src
-                row.update(read_grid(src, layer, counties))
-                row["read"] = True
+                src, layer = find_layer(zp)
+                if not src:
+                    row.update({"read": False, "why": "no polygon layer found inside the archive"})
+                else:
+                    row["source_in_archive"] = (src.split(".zip/", 1)[-1] if ".zip/" in src
+                                                else src)
+                    row["polygon_layers_considered"] = [
+                        {"layer": n, "features": k} for n, k in polygon_layers(src)]
+                    row.update(read_grid(src, layer, counties))
+                    row["read"] = True
         except Exception as e:                                   # noqa: BLE001 - recorded, not swallowed
             row.update({"read": False, "why": f"{type(e).__name__}: {e}"[:200]})
         finally:
@@ -338,7 +467,17 @@ def build(limit: int, only: str, refetch: bool, max_mb: float) -> dict:
     _tree, _tx_names = counties
     tx = set(_tx_names)
     tx_covered = {c: k for c, k in covered.items() if c in tx}
-    outside = sorted(c for c in covered if c not in tx)
+    # The publishers' own spellings differ between models — the northern Gulf
+    # Coast grid writes "GULF OF MEXICO" where another writes "Gulf of Mexico" —
+    # and counting both would report one place twice. They are grouped
+    # case-insensitively and every spelling is kept beside the name.
+    _out: dict[str, set] = {}
+    for c in covered:
+        if c in tx:
+            continue
+        _out.setdefault(c.casefold(), set()).add(c)
+    outside = sorted(sorted(v)[0] for v in _out.values())
+    outside_spellings = {sorted(v)[0]: sorted(v) for v in _out.values() if len(v) > 1}
     meta = {"built": _dt.date.today().isoformat(), "version": VERSION,
             "source": "TWDB groundwater availability model grid archives, as registered in "
                       "data/water/gam_models.json",
@@ -347,6 +486,7 @@ def build(limit: int, only: str, refetch: bool, max_mb: float) -> dict:
             "texas_counties_covered_by_at_least_one_grid": len(tx_covered),
             "texas_counties_total": len(tx),
             "named_places_outside_texas": outside,
+            "outside_places_the_models_spell_more_than_one_way": outside_spellings,
             "cells_read": sum(r.get("cells_read") or 0 for r in read),
             "note": "A county listed under a model means that model's grid has cells whose "
                     "centres fall in it — the model computes there. It is NOT a measurement, "
@@ -373,11 +513,15 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--only", default="")
     ap.add_argument("--refetch", action="store_true")
     ap.add_argument("--max-mb", type=float, default=DEFAULT_MAX_MB)
+    ap.add_argument("--sevenzip-mb", type=float, default=SEVENZIP_BUDGET_MB,
+                    help="the most one 7-zip archive's dataset may put on disk to be "
+                         "read (default {:.0f}); the free-disk floor still applies"
+                         .format(SEVENZIP_BUDGET_MB))
     a = ap.parse_args(argv)
     if not a.build:
         ap.print_help()
         return 2
-    build(a.limit, a.only, a.refetch, a.max_mb)
+    build(a.limit, a.only, a.refetch, a.max_mb, a.sevenzip_mb)
     return 0
 
 

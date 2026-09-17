@@ -14825,6 +14825,8 @@ if os.path.exists(_gg_path):
               f"  and has cells, and read them ({_v.get('cells_read')} of {_v.get('cells')})")
         check(len(_v.get("bounds_4326") or []) == 4,
               f"  and has bounds in 4326, so models built in different projections compare ({_k})")
+        check(_v.get("cells", 0) >= 100,
+              f"  and has a grid's worth of cells, not a footprint outline's ({_v.get('cells')})")
     # The disclaimer is the point of the store, not decoration on it.
     _n = _ggm["note"].lower()
     check("not a measurement" in _n and "not a permitted volume" in _n,
@@ -14832,6 +14834,47 @@ if os.path.exists(_gg_path):
           "permitted volume")
     check("regional-scale" in _n,
           "  and carries TWDB's regional-scale qualification with it")
+
+# THE LAYER THAT IS NOT THE GRID. A geodatabase can ship more than one polygon
+# layer, and the first one is not always the mesh: the Cross Timbers grid leads
+# with a single-polygon ACTIVE FOOTPRINT, and reading that as the grid reported
+# one cell in one county for a model spanning several. These run against
+# fixtures, so they hold in CI where data/water/raw is not present.
+sys.path.insert(0, os.path.join(_REPO, "platform", "bulk"))
+_gg_spec = _ilu4.spec_from_file_location(
+    "_gam_grids_mod", os.path.join(_REPO, "platform", "bulk", "build_gam_grids.py"))
+_gmod = _ilu4.module_from_spec(_gg_spec)
+_gg_spec.loader.exec_module(_gmod)
+check(_gmod.rank_polygon_layers([("footprint", 1), ("grid", 8400)])[0][0] == "grid",
+      "the grid layer is the one with the features in it, not the first one listed")
+check([n for n, _ in _gmod.rank_polygon_layers([("b", 900), ("a", 900)])] == ["a", "b"],
+      "  and a tie is broken by name, so the same archive picks the same layer twice")
+
+# Only the dataset comes out of a 7-zip archive — the model's own inputs and
+# outputs stay in it. The northern Gulf Coast grid archive unpacks to a
+# gigabyte, of which the geodatabase is a small part.
+_rel, _tg, _mb = _gmod.pick_dataset([
+    ("crtm", 0, True),
+    ("crtm/crtm_grid.gdb", 0, True),
+    ("crtm/crtm_grid.gdb/a00000001.gdbtable", 5_000_000, False),
+    ("crtm/model/heads.hds", 900_000_000, False)])
+check(_rel == "crtm/crtm_grid.gdb", f"a file geodatabase is the dataset picked ({_rel})")
+check("crtm/model/heads.hds" not in _tg,
+      "  and the model's own output file is NOT extracted with it")
+check("crtm" in _tg and "crtm/crtm_grid.gdb" in _tg,
+      "  and every ancestor directory the archive lists is named, which py7zr needs")
+check(abs(_mb - 5.0) < 0.001,
+      f"  and the megabytes reported are the DATASET's, not the archive's ({_mb})")
+_rel2, _tg2, _ = _gmod.pick_dataset([
+    ("d/x.shp", 10, False), ("d/x.dbf", 20, False), ("d/x.shx", 5, False),
+    ("d/notes.txt", 9, False)])
+check(_rel2 == "d/x.shp" and set(_tg2) == {"d/x.shp", "d/x.dbf", "d/x.shx"},
+      "a shapefile brings its sidecars and nothing else — a .shp without its .dbf is not readable "
+      f"({sorted(_tg2)})")
+check(_gmod.pick_dataset([("a/readme.txt", 3, False)])[0] == "",
+      "an archive with no dataset in it returns nothing rather than guessing")
+check(_gmod.SEVENZIP_BUDGET_MB > 0 and _gmod.FREE_FLOOR_MB > 0,
+      "and the 7-zip path has both a budget and a free-disk floor to refuse against")
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

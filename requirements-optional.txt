@@ -26,3 +26,14 @@ tabulate==0.10.0
 # decoder, not a bypass: nothing about the request changes, and a site that
 # declines to serve this crawler still declines.
 brotli==1.2.0
+
+# py7zr, for the GAM grid reader only (build_gam_grids.py). TWDB publishes most
+# model grids as .zip, which GDAL's /vsizip/ reads in place with nothing written
+# to disk; two of them — the northern Gulf Coast v4.1 grid and the Cross Timbers
+# grid — are published as .7z, which /vsizip/ cannot open. That is a missing
+# DECODER on this side, exactly like the Brotli case above: the archives are the
+# same public downloads, fetched the same way, and nothing about the request or
+# any access control changes. With this reader the grid members are listed and
+# only the geodatabase is extracted, so the archive's full uncompressed size
+# (1 GB for the Gulf Coast grid) never has to land on disk.
+py7zr==1.1.3

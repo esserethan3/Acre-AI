@@ -14,22 +14,22 @@ Between them their mapped boundaries cover **225 of the 254 counties**. The rest
 |---|---|---|
 | VERIFIED | 26 | the district's own rule text was read and the value is quoted with its rule |
 | PARTIAL | 1 | the rules were read and set a per-acre cap, but the figure sits in a table not yet extracted |
-| NO_CAP | 21 | the rules were read and set no per-acre production cap — **not** "production is unlimited" |
+| NO_CAP | 22 | the rules were read and set no per-acre production cap — **not** "production is unlimited" |
 | REPORTED | 4 | a secondary source or the district's summary states it; the rule text has not been read here |
 | SOURCE_INCOMPLETE | 1 | what was located is only part of the rule set — read, but it cannot answer the production question, and that is not the same as no cap |
-| NOT_RESEARCHED | 48 | nobody here has read this district's rules |
+| NOT_RESEARCHED | 47 | nobody here has read this district's rules |
 
 Topic coverage across all 101 authorities — a blank is a rule nobody here has read, never a rule the district does not have:
 
 | Rule topic | Held | Open |
 |---|---:|---:|
 | production limit | 29 | 72 |
-| spacing / tract size | 8 | 93 |
-| permit threshold | 51 | 50 |
-| curtailment / moratorium | 6 | 95 |
+| spacing / tract size | 9 | 92 |
+| permit threshold | 52 | 49 |
+| curtailment / moratorium | 7 | 94 |
 | export | 53 | 48 |
 | management zones | 1 | 100 |
-| adopted / amended | 51 | 50 |
+| adopted / amended | 52 | 49 |
 
 ## The backlog, by authority
 
@@ -84,6 +84,7 @@ Topic coverage across all 101 authorities — a blank is a rule nobody here has 
 | Northern Trinity Groundwater Conservation District | 2 | NO_CAP | permit threshold, export, adopted / amended | [Northern Trinity GCD Rules, effective December 17 2018, last](https://ntgcd.com/wp-content/uploads/2025/11/NTGCD-Rules-Amended-November-19-2025-web.pdf) | read the remaining topics | [district site](http://www.ntgcd.com/) |
 | Pecan Valley Groundwater Conservation District | 4 | NO_CAP | permit threshold, export, adopted / amended | [Rules of the Pecan Valley GCD, first adopted 16 February 200](https://pecanvalleygcd.org/) | read the remaining topics | [district site](https://www.pvgcd.org/) |
 | Permian Basin Underground Water Conservation District | 3 | NO_CAP | spacing / tract size, permit threshold, curtailment / moratorium, export, adopted / amended | [Rules of The Permian Basin Underground Water Conservation Di](https://www.pbuwcd.com/files/a57b9a588/2025+PBUWCD+Rules.pdf) | read the remaining topics | [district site](http://www.pbuwcd.com/) |
+| Rusk County Groundwater Conservation District | 5 | NO_CAP | spacing / tract size, permit threshold, curtailment / moratorium, adopted / amended | [Rusk County Groundwater Conservation District Rules, adopted](https://www.rcgcd.org/uploads/cms/nav-12-699349616bdfe.pdf) | read the remaining topics | [district site](http://www.rcgcd.org/) |
 | Sterling County Underground Water Conservation District | 3 | NO_CAP | permit threshold, export, adopted / amended | [Rules of the Sterling County UWCD, adopted March 09, 2026](https://sterlingcountyuwcd.org/) | read the remaining topics | [district site](http://www.sterlinguwcd.org/) |
 | Fayette County Groundwater Conservation District | 5 | REPORTED | production limit, permit threshold, export, adopted / amended | [Fayette County Groundwater District, May 4 2026 Approved Rul](https://fayettecountygroundwater.com/) | read the district's own rule text | [district site](http://www.fayettecountygroundwater.com/) |
 | Lone Star Groundwater Conservation District | 4 | REPORTED | permit threshold, export, adopted / amended | [Rules of the Lone Star GCD, adopted 8 September 2020, amende](https://lonestargcd.org/forms-documents/) | read the district's own rule text | [district site](https://www.lonestargcd.org/) |
@@ -126,7 +127,6 @@ Topic coverage across all 101 authorities — a blank is a rule nobody here has 
 | Red River Groundwater Conservation District | 6 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](http://redrivergcd.org/) |
 | Red Sands Groundwater Conservation District | 1 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](https://rsgcd.org/) |
 | Rolling Plains Groundwater Conservation District | 6 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](http://www.rpgcd.org/) |
-| Rusk County Groundwater Conservation District | 5 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](http://www.rcgcd.org/) |
 | San Patricio County Groundwater Conservation District | 4 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](http://www.spcgcd.org/) |
 | Sandy Land Underground Water Conservation District | 1 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](http://www.sandylandwater.com/) |
 | Santa Rita Underground Water Conservation District | 3 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](http://www.santaritauwcd.org/) |

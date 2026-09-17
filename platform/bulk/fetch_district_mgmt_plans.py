@@ -1,0 +1,357 @@
+#!/usr/bin/env python3
+"""Read every groundwater authority's TWDB-approved groundwater management
+plan → data/water/district_mgmt_plans.json.
+
+What. Texas Water Code 36.1071 makes every groundwater conservation district
+adopt a management plan and submit it to the Texas Water Development Board,
+which reviews and approves it. TWDB then publishes the approved plan itself,
+under its own per-district path (/groundwater/docs/GCD/<slug>/). That is an
+official state-agency copy of a document the district wrote, and it does not
+depend on the district having a working website — which is why this exists.
+
+Why it matters for rules. A management plan is NOT a rules document, and this
+file never treats one as a substitute. But districts routinely attach their
+adopted rules to the plan they file, and where they do, TWDB is publishing the
+rules too. Corpus Christi ASR is the case that prompted this: TWDB lists a
+City of Corpus Christi parks URL as that district's website, so crawling it
+returned city documents and no rules, while TWDB's own copy of the district's
+2019 plan carries the full "Rules and Regulations of the Corpus Christi
+Aquifer Storage and Recovery Conservation District" as Appendix C.
+
+So this reads each plan and reports, per district, whether the plan carries an
+embedded rules document, with the evidence for saying so: the appendix or
+cover line that names it, and how many numbered "Rule N.N" headings follow.
+It decides nothing else. Nothing reaches data/water/district_rules.yaml from
+here automatically; that store takes a quoted rule number chosen by someone
+who read around it.
+
+Read the counts honestly. Four stages are kept apart and reported apart:
+LISTED (TWDB names a plan), FETCHED (its bytes arrived), READ (a text layer
+came out) and RULES_EMBEDDED (the text carries the district's own rules). A
+plan that is listed and never fetched is not a plan we hold.
+
+Disk. Plans run from a few hundred kilobytes to tens of megabytes and the full
+set is over a gigabyte, which does not fit here. Every PDF is fetched to
+data/water/raw/mgmt_plans/ (gitignored, never in git) and converted; the PDF is
+KEPT while the budget allows and otherwise released after its text is safely
+written, with `pdf_retained: false` and the reason recorded so the store never
+implies a file is on disk when it is not. The text extract is kept either way,
+and the plan itself stays retrievable at the TWDB URL recorded beside it.
+
+Source: TWDB, Groundwater Management Plans, as listed in
+data/water/gcd_directory.json (built by build_gcd_directory.py).
+
+Usage:
+  python3 platform/bulk/fetch_district_mgmt_plans.py --build [--limit N]
+                                   [--pause 1.0] [--refetch] [--only NAME]
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as _dt
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+
+import storeio
+
+VERSION = "district-mgmt-plans-1"
+# The same honest identity the rules crawler uses. It says who is asking and
+# what for, and it is not a browser string. A district or agency that declines
+# to serve it has declined, and that answer is recorded, not worked around.
+UA = "acre-ai water research (python-requests; groundwater district management plans)"
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+DIRECTORY = os.path.join(ROOT, "data", "water", "gcd_directory.json")
+OUT = os.path.join(ROOT, "data", "water", "district_mgmt_plans.json")
+RAW_DIR = os.path.join(ROOT, "data", "water", "raw", "mgmt_plans")
+
+PAUSE_S = 1.0
+MAX_MB = 60.0                 # a single plan larger than this is not fetched
+KEEP_PDF_BUDGET_MB = 400.0    # total PDF bytes this pass will leave on disk
+FREE_FLOOR_MB = 900.0         # below this much free space, no PDF is retained
+STOP_FLOOR_MB = 500.0         # below this much free space, the pass stops
+
+# A rules document announcing itself inside a plan, and the corroboration.
+#
+# The first attempt keyed on the title alone and took the LAST occurrence as the
+# document. That failed on the case this file was written for: a rulebook prints
+# its own name in a running footer on every page, so the last occurrence sat at
+# the END of the rules with nothing numbered after it, and the detector reported
+# "a contents entry, not the rulebook" about 77 rules it had just read past.
+#
+# So the title and the corroboration are measured separately and over the WHOLE
+# plan. A title must be a line that is ONLY the title — "in accordance with
+# District Rules and Regulations" is prose in nearly every plan and is not a
+# document announcing itself, and a full-line anchor is what tells them apart.
+# The corroboration is the count of DISTINCT numbered rule headings: one is a
+# cross-reference, a dozen is a rulebook. Both numbers are reported next to the
+# verdict, and the threshold is named in the store, so the judgment can be
+# argued with instead of being taken on faith.
+MIN_DISTINCT_RULES = 12
+_TITLE_LINE = re.compile(
+    r"^(?:appendix\s+[A-Z][\.\-\u2013\u2014:]?\s*)?"
+    r"(?:rules?\s+and\s+regulations\s+of\s+the\s+.{0,90}"
+    r"|.{0,60}\bdistrict\s+rules\b"
+    r"|.{0,90}\brules\s+and\s+regulations\b)$", re.I)
+# A line can end at the words "District Rules and Regulations" and still be the
+# middle of a sentence — "Objective: Each year, the District will review and
+# evaluate District Rules and Regulations" wrapped exactly there in one plan.
+# A document's own title does not conjugate a verb.
+_PROSE = re.compile(r"\b(will|shall|must|may|including|pursuant|accordance|these|outlined|"
+                    r"enforce|evaluate|adopted by)\b", re.I)
+_RULE_HEADING = re.compile(r"(?:^|\n)[ \t]*(?:RULE|Rule)\s+(\d+\.\d+)\b")
+_ADOPTED = re.compile(r"\b(?:original(?:ly)?|adopted|effective|amended|revised)\s*[:\-]?\s*"
+                      r"([A-Z][a-z]+ \d{1,2},? \d{4})", re.I)
+
+
+def _free_mb(path: str) -> float:
+    st = os.statvfs(path)
+    return st.f_bavail * st.f_frsize / 1e6
+
+
+def _slug(name: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")[:70]
+
+
+def latest_plan(rec: dict) -> dict | None:
+    """The newest plan TWDB actually publishes a file for.
+
+    A plan row with state "due" carries no URL: TWDB is recording that the
+    district owes one, not offering it. Those rows are skipped here and the
+    count of them is reported, because "the district's newest plan is overdue"
+    is a fact about the district worth keeping, not an error.
+    """
+    have = [p for p in (rec.get("management_plans") or []) if p.get("url") and p.get("year")]
+    return max(have, key=lambda p: p["year"]) if have else None
+
+
+def read_pdf(path: str) -> tuple[str, int]:
+    """Text and page count from a PDF. Empty text means no text layer."""
+    pages = 0
+    if shutil.which("pdfinfo"):
+        try:
+            info = subprocess.run(["pdfinfo", path], capture_output=True, text=True, timeout=120)
+            m = re.search(r"^Pages:\s+(\d+)", info.stdout, re.M)
+            pages = int(m.group(1)) if m else 0
+        except (subprocess.SubprocessError, OSError, ValueError):
+            pages = 0
+    if not shutil.which("pdftotext"):
+        return "", pages
+    txt = path + ".txt"
+    try:
+        subprocess.run(["pdftotext", "-layout", path, txt], capture_output=True, timeout=600)
+    except (subprocess.SubprocessError, OSError):
+        return "", pages
+    if not os.path.exists(txt):
+        return "", pages
+    with open(txt, encoding="utf-8", errors="replace") as fh:
+        return fh.read(), pages
+
+
+def find_embedded_rules(text: str) -> dict:
+    """Does this plan carry the district's own rules, and on what evidence?
+
+    Reports the title lines that name a rules document, how many distinct
+    numbered rules the plan carries, and the adoption dates printed near the
+    first title. A title with almost no numbered rules behind it is reported as
+    a title and not as a rulebook; numbered rules with no title are reported as
+    unnamed rule text, because a plan that cites its own rules by number is not
+    the same as a plan that attaches them.
+    """
+    titles, first_at = [], -1
+    pos = 0
+    for line in text.split("\n"):
+        stripped = " ".join(line.split())
+        if (6 <= len(stripped) <= 140 and _TITLE_LINE.match(stripped)
+                and not _PROSE.search(stripped)):
+            titles.append(stripped)
+            if first_at < 0:
+                first_at = pos
+        pos += len(line) + 1
+    headings = _RULE_HEADING.findall(text)
+    uniq = sorted(set(headings), key=lambda s: [int(x) for x in s.split(".")])
+    seen, named = [], []
+    for t in titles:
+        if t.lower() not in seen:
+            seen.append(t.lower())
+            named.append(t)
+    dates = []
+    if first_at >= 0:
+        dates = [" ".join(d.split()) for d in _ADOPTED.findall(text[first_at:first_at + 4000])]
+    enough = len(uniq) >= MIN_DISTINCT_RULES
+    if named and enough:
+        why = (f"the plan names a rules document and carries {len(uniq)} distinct numbered rules "
+               f"({uniq[0]} through {uniq[-1]})")
+    elif named:
+        why = (f"a line names a rules document but only {len(uniq)} distinct numbered rules follow "
+               f"anywhere in the plan, under the {MIN_DISTINCT_RULES} this pass calls a rulebook — "
+               "a contents entry or a reference, not the document")
+    elif enough:
+        why = (f"{len(uniq)} distinct numbered rules appear but no line names a rules document — "
+               "unnamed rule text, which needs a person before it is called this district's rules")
+    else:
+        why = "no line names a rules document and no body of numbered rules follows"
+    return {"rules_embedded": bool(named and enough),
+            "title": named[0] if named else "",
+            "titles": named[:6],
+            "rule_headings": len(headings),
+            "distinct_rule_numbers": len(uniq),
+            "min_distinct_rules": MIN_DISTINCT_RULES,
+            "first_rule": uniq[0] if uniq else "",
+            "last_rule": uniq[-1] if uniq else "",
+            "dates_near_the_first_title": dates[:6],
+            "title_starts_at_char": first_at,
+            "why": why}
+
+
+def build(limit: int, pause: float, refetch: bool, only: str) -> dict:
+    import time
+    import requests
+
+    with open(DIRECTORY, encoding="utf-8") as fh:
+        directory = json.load(fh)
+    old = {}
+    if os.path.exists(OUT):
+        with open(OUT, encoding="utf-8") as fh:
+            old = (json.load(fh).get("districts") or {})
+
+    os.makedirs(RAW_DIR, exist_ok=True)
+    out, kept_mb, n = {}, 0.0, 0
+    stopped = ""
+    for rec in directory["districts"]:
+        name = rec["name"]
+        if only and only.lower() not in name.lower():
+            continue
+        plan = latest_plan(rec)
+        if not plan:
+            due = [p for p in (rec.get("management_plans") or []) if not p.get("url")]
+            out[name] = {"listed": False,
+                         "why": ("TWDB lists a plan as DUE and publishes no file for it"
+                                 if due else "TWDB lists no management plan for this authority"),
+                         "plans_listed": len(rec.get("management_plans") or []),
+                         "checked_on": _dt.date.today().isoformat()}
+            continue
+        prev = old.get(name) or {}
+        if prev.get("text_chars") and prev.get("plan_url") == plan["url"] and not refetch:
+            out[name] = prev
+            continue
+        if limit and n >= limit:
+            out[name] = prev or {"listed": True, "plan_url": plan["url"],
+                                 "why": "not reached in this pass"}
+            continue
+        if _free_mb(ROOT) < STOP_FLOOR_MB:
+            stopped = (f"stopped with {_free_mb(ROOT):.0f} MB free, below the {STOP_FLOOR_MB:.0f} MB "
+                       "floor — the remaining districts are untouched, not empty")
+            out[name] = prev or {"listed": True, "plan_url": plan["url"], "why": stopped}
+            break
+
+        row = {"listed": True, "plan_url": plan["url"], "plan_year": plan["year"],
+               "plan_state": plan.get("state", ""), "plan_approved": plan.get("date", ""),
+               "checked_on": _dt.date.today().isoformat()}
+        n += 1
+        try:
+            r = requests.get(plan["url"], headers={"User-Agent": UA}, timeout=180)
+        except requests.RequestException as e:
+            row["fetched"] = False
+            row["why"] = f"the request did not complete: {type(e).__name__}"
+            out[name] = row
+            time.sleep(pause)
+            continue
+        if r.status_code != 200 or not r.content:
+            row["fetched"] = False
+            row["why"] = f"TWDB answered HTTP {r.status_code} for the plan it lists"
+            out[name] = row
+            time.sleep(pause)
+            continue
+        mb = len(r.content) / 1e6
+        row.update({"fetched": True, "bytes": len(r.content),
+                    "sha256": hashlib.sha256(r.content).hexdigest(),
+                    "content_type": (r.headers.get("content-type") or "").split(";")[0]})
+        if mb > MAX_MB:
+            row["read"] = False
+            row["why"] = f"the plan is {mb:.0f} MB, above this pass's {MAX_MB:.0f} MB ceiling"
+            out[name] = row
+            time.sleep(pause)
+            continue
+
+        pdf = os.path.join(RAW_DIR, f"{_slug(name)}--{row['sha256'][:8]}.pdf")
+        with open(pdf, "wb") as fh:
+            fh.write(r.content)
+        text, pages = read_pdf(pdf)
+        row["pages"] = pages
+        row["text_chars"] = len(text)
+        row["read"] = bool(text.strip())
+        if row["read"]:
+            row["text"] = os.path.relpath(pdf + ".txt", ROOT)
+        if not row["read"]:
+            row["why"] = ("the plan arrived and yielded no text layer — a scan; it needs OCR "
+                          "before anything can be read out of it")
+        else:
+            row.update(find_embedded_rules(text))
+        # Keep the PDF while the budget and the free floor both allow it. The
+        # text is already written beside it either way.
+        if kept_mb + mb <= KEEP_PDF_BUDGET_MB and _free_mb(ROOT) - mb > FREE_FLOOR_MB:
+            kept_mb += mb
+            row["pdf_retained"] = True
+            row["pdf"] = os.path.relpath(pdf, ROOT)
+        else:
+            os.remove(pdf)
+            row["pdf_retained"] = False
+            row["pdf_released_because"] = (
+                f"this pass's {KEEP_PDF_BUDGET_MB:.0f} MB retention budget was spent or free disk "
+                f"would have fallen under {FREE_FLOOR_MB:.0f} MB; the text extract is kept and the "
+                "plan is still at the TWDB url recorded here")
+        out[name] = row
+        time.sleep(pause)
+
+    listed = sum(1 for r in out.values() if r.get("listed"))
+    fetched = sum(1 for r in out.values() if r.get("fetched"))
+    read = sum(1 for r in out.values() if r.get("read"))
+    embedded = sum(1 for r in out.values() if r.get("rules_embedded"))
+    meta = {"built": _dt.date.today().isoformat(), "version": VERSION,
+            "source": "TWDB, approved groundwater management plans, as listed per district in "
+                      "data/water/gcd_directory.json",
+            "authorities": len(out), "plan_listed": listed, "plan_fetched": fetched,
+            "plan_read": read, "rules_embedded": embedded,
+            "note": "LISTED, FETCHED, READ and RULES_EMBEDDED are four different things and are "
+                    "counted separately. A management plan is not a rules document; where one "
+                    "carries the district's adopted rules as an attachment, TWDB is publishing "
+                    "those rules too, and that is what rules_embedded records. Nothing here "
+                    "encodes a rule: data/water/district_rules.yaml takes a quoted rule number "
+                    "read by a person.",
+            "pdfs_retained": sum(1 for r in out.values() if r.get("pdf_retained")),
+            "pdf_budget_mb": KEEP_PDF_BUDGET_MB, "free_mb_at_end": round(_free_mb(ROOT))}
+    if stopped:
+        meta["stopped"] = stopped
+    doc = {"meta": meta, "districts": out}
+    storeio.write_json(OUT, doc)
+    print(f"→ {OUT}: {listed} plans listed, {fetched} fetched, {read} read, "
+          f"{embedded} carry the district's own rules ({meta['pdfs_retained']} PDFs kept, "
+          f"{meta['free_mb_at_end']} MB free)")
+    if stopped:
+        print(f"  {stopped}")
+    return doc
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--build", action="store_true")
+    ap.add_argument("--limit", type=int, default=0, help="fetch at most N plans this pass")
+    ap.add_argument("--pause", type=float, default=PAUSE_S)
+    ap.add_argument("--refetch", action="store_true", help="re-read plans already held")
+    ap.add_argument("--only", default="", help="substring of one authority's name")
+    a = ap.parse_args(argv)
+    if not a.build:
+        ap.print_help()
+        return 2
+    build(a.limit, a.pause, a.refetch, a.only)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

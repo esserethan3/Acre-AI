@@ -3,7 +3,7 @@
   "built":"2026-09-17",
   "by_status":{
    "DERIVED":1,
-   "FRESH":32,
+   "FRESH":33,
    "NO_DATE":3,
    "ONE_OFF":5,
    "UNDECLARED":18
@@ -11,7 +11,7 @@
   "declarations":"data/water/freshness.yaml",
   "failures_read_from":"the fetchers' own manifests under data/water/raw/, which are not in git; where they are absent the failures recorded in this file at the last build are carried forward, so a checkout that never ran the fetchers reports the known gaps rather than none",
   "note":"published, retrieved and refreshed are three different dates and are never merged. A recheck interval is this platform's decision, not the source's promise.",
-  "stores":59
+  "stores":60
  },
  "stores":[
   {
@@ -503,7 +503,7 @@
    "basis":"observed",
    "basis_note":"",
    "builder":"python3 platform/bulk/fetch_district_mgmt_plans.py --build",
-   "bytes":103346,
+   "bytes":112040,
    "derived":false,
    "failures":{},
    "note":"",
@@ -695,6 +695,28 @@
    "store":"flow_stats.json",
    "superseded_by":"",
    "version":"flow-stats-1"
+  },
+  {
+   "age_days":0,
+   "basis":"observed",
+   "basis_note":"",
+   "builder":"python3 platform/bulk/build_gam_county_properties.py --build",
+   "bytes":762537,
+   "derived":false,
+   "failures":{},
+   "note":"",
+   "one_off":false,
+   "present":true,
+   "published":"",
+   "recheck_days":365,
+   "refreshed":"2026-09-17",
+   "retrieved":"2026-09-17",
+   "source":"data/water/gam_grids.json joined to data/water/gam_properties.json on each model's own grid",
+   "source_cadence":"derived from the two GAM stores, so it turns over when either of them does \u2014 that is, when TWDB publishes a new version of a model",
+   "status":"FRESH",
+   "store":"gam_county_properties.json",
+   "superseded_by":"",
+   "version":"gam-county-properties-4"
   },
   {
    "age_days":0,
@@ -1304,7 +1326,7 @@
    "basis":"not a source \u2014 rebuild it whenever any store above is refreshed",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_water_county_coverage.py",
-   "bytes":270221,
+   "bytes":279000,
    "derived":true,
    "failures":{},
    "note":"",

@@ -3243,8 +3243,8 @@
    "readable":true
   },
   "Lipan-Kickapoo Water Conservation District":{
-   "about_groundwater":"says groundwater 70 times",
-   "characters":97651,
+   "about_groundwater":"says groundwater 67 times",
+   "characters":116690,
    "counties":[
     "Coke",
     "Coleman",
@@ -3254,11 +3254,11 @@
     "Schleicher",
     "Tom Green"
    ],
-   "document_url":"https://lipan-kickapoo.org/Adopted_Management_Plan_Mar_7_2018_with_all_Appendices_A,B,C-link to Rules,D,E,F.pdf",
-   "download":"already on disk",
+   "document_url":"http://lipan-kickapoo.org/FILES/Rules-Manual_of_Hearings/Final_Rules_Aug-04_Complete_with_Amendments_Nov-06_Sept-07_-Adopted_40_pgs_-_For_Printing_112007.pdf",
+   "download":"312,284 bytes",
    "draft_marks":[],
-   "found_on":"https://lipan-kickapoo.org/district-management-plan.html",
-   "link_text":"Management Plan 2018-2023",
+   "found_on":"https://lipan-kickapoo.org/rules.html",
+   "link_text":"Rules - Full Text",
    "looks_like_a_draft":false,
    "other_documents_named_rules":[
     {
@@ -3270,88 +3270,142 @@
      "url":"http://lipan-kickapoo.org/FILES/Rules-Manual_of_Hearings/Septic_Rules_Diagram.pdf"
     },
     {
-     "link_text":"Rules - Full Text",
-     "url":"http://lipan-kickapoo.org/FILES/Rules-Manual_of_Hearings/Final_Rules_Aug-04_Complete_with_Amendments_Nov-06_Sept-07_-Adopted_40_pgs_-_For_Printing_112007.pdf"
+     "link_text":"Management Plan 2018-2023",
+     "url":"https://lipan-kickapoo.org/Adopted_Management_Plan_Mar_7_2018_with_all_Appendices_A,B,C-link to Rules,D,E,F.pdf"
     }
    ],
-   "pages":74,
+   "pages":41,
    "passages":{
     "adopted":[
      {
       "in_contents":false,
       "in_definitions":false,
-      "matched":"Adopted March 7, 2018",
+      "matched":"Adopted August 4, 2004",
       "page":1,
-      "passage":"LIPAN-KICKAPOO WATER CONSERVATION DISTRICT MANAGEMENT PLAN 2018-2023 Adopted March 7, 2018 P.O. Box 67 Vancourt, Texas 76955 Ph: 325-469-3988 Fax: 325-469-3989 Email: lkwcd",
+      "passage":"LIPAN-KICKAPOO WATER CONSERVATION DISTRICT >>> --- RULES --- <<< P.O. BOX 67 VANCOURT, TEXAS 76955 Adopted August 4, 2004 [Amended November 1, 2006] [Amended September 5, 2007] LIPAN -KICKAPO",
       "rule_number_above":null
      },
      {
       "in_contents":false,
       "in_definitions":false,
-      "matched":"effective September 1, 1995",
-      "page":5,
-      "passage":"ture, Regular Session, 1987. In 1995, by Acts of the 74th Legislature, Chapter 52 of the Water Code was repealed and replaced with Chapter 36 of the Water Code effective September 1, 1995. In 2009, by Acts of the 81st Legislature, the enabling legislation for the District was recodified in Texas Special District Local",
-      "rule_number_above":null
+      "matched":"Adopted August 4, 2004",
+      "page":2,
+      "passage":"nservation to extend the longevity of the groundwater resource will be priorities. 2 << Rules Adopted August 4, 2004 with Amendments Adopted - November 1, 2006 & September 5, 2007 >> TABLE OF CONTENT",
+      "rule_number_above":"2"
      },
      {
       "in_contents":false,
       "in_definitions":false,
-      "matched":"effective March 6, 1989",
-      "page":6,
-      "passage":"ve district on November 1, 1988. On January 2, 1989, the district adopted a 10-year Management Plan and in February 1989 adopted Rules and By-Laws which became effective March 6, 1989. In May 2001, in response to a petition submitted to the District to annex territory located outside the District in Runnels, Concho, an",
-      "rule_number_above":"1"
+      "matched":"Adopted August 4, 2004",
+      "page":3,
+      "passage":"AND DENSITY RULES. . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23 3 << Rules Adopted August 4, 2004 with Amendments Adopted - November 1, 2006 & September 5, 2007 >> SECTION 10. CAPPING AND PLUGGING OF WELLS. . . . . . . . . . . . . . .",
+      "rule_number_above":"3"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"Adopted August 4, 2004",
+      "page":4,
+      "passage":". . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 40 4 << Rules Adopted August 4, 2004 with Amendments Adopted - November 1, 2006 & September 5, 2007 >> RULES OF THE LIPAN -KICKAPOO",
+      "rule_number_above":"4"
      }
     ],
     "exempt_well":[
      {
       "in_contents":false,
       "in_definitions":false,
-      "matched":"domestic and livestock",
-      "page":10,
-      "passage":"ifer to include all of the alluvium along the rivers and creeks. Water from the aquifer is principally used for irrigation, with limited amounts used for rural domestic and livestock needs. The typical irrigation practice in the area is to pump water held in storage in the aquifer during the growing season with the exp",
-      "rule_number_above":"5"
+      "matched":"EXEMPT WELL",
+      "page":3,
+      "passage":"REGISTRATION. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16 RULE 7.2 - PREREGISTRATION REQUIRED FOR EXEMPT WELLS. . . . . . . . . . . . . . . . . . . . . . . . 17 SECTION 8. DRILLING PERMITS.. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .",
+      "rule_number_above":"7.2"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"EXEMPT WELL",
+      "page":3,
+      "passage":". . 18 RULE 8.1 - DRILLING PERMIT REQUIRED FOR NON-EXEMPT WELLS. . . . . . . . . . . . . . . . . . . . . 18 RULE 8.2 - ISSUANCE OF DRILLING PERMITS FOR NON-EXEMPT WELLS. . . . . . . . . . . . . . . . . 18 RULE 8.3 - PLACE OF DRILLING OF WELL. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .",
+      "rule_number_above":"8.2"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"25,000 gallons",
+      "page":20,
+      "passage":"erm itted well shall be either: (a) Abandoned and plugged; or (b) Properly equipped in such a m anner that it cannot produce m ore than 25,000 gallons of water a day and used solely for dom estic or livestock use; or 20",
+      "rule_number_above":"8.4"
      }
     ],
     "export":[
      {
       "in_contents":false,
       "in_definitions":false,
-      "matched":"transportation of groundwater",
-      "page":6,
-      "passage":"adequate groundwater supply underlying their land; \u25cf Promulgating rules for permitting and regulation of spacing, production, reporting, and transportation of groundwater resources in the District to protect the quantity and quality of the resource; \u25cf Declaring temporary moratorium",
-      "rule_number_above":"1"
+      "matched":"outside the boundaries of the District",
+      "page":11,
+      "passage":"any or all water which is produced from a well or wells located or to be located within the District, any or all of which is used or intended for use outside the boundaries of the District. (eee) \u201cTCEQ\u201d m eans the Texas Com m ission for Environm ental Quality, form erly, the Texas Natural Resource Conse",
+      "rule_number_above":"10"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"transport groundwater",
+      "page":31,
+      "passage":"dwater in the District, and to thereby insure the continuing health, welfare, and safety of the citizens of this District, all persons or entities desiring to transport groundwater outside of the boundaries of the District m ust m ake application and obtain perm its from the District before installing and/or operati",
+      "rule_number_above":"16.1"
      },
      {
       "in_contents":false,
       "in_definitions":false,
       "matched":"outside the District",
-      "page":6,
-      "passage":"989 adopted Rules and By-Laws which became effective March 6, 1989. In May 2001, in response to a petition submitted to the District to annex territory located outside the District in Runnels, Concho, and Tom Green counties, an election was held and the residents in this territory voted to join the District and to help",
-      "rule_number_above":"1"
-     }
-    ],
-    "moratorium":[
+      "page":32,
+      "passage":"to produce water to be transported; (3) the coordinates (latitude and longitude) of the well(s) from which water is to be produced for transport outside the District; (4) the nam es and addresses of the property owners within one-half (\u00bd) m ile of the location of the well(s) from",
+      "rule_number_above":"16.3"
+     },
      {
       "in_contents":false,
       "in_definitions":false,
-      "matched":"moratorium",
-      "page":6,
-      "passage":"transportation of groundwater resources in the District to protect the quantity and quality of the resource; \u25cf Declaring temporary moratoriums on the drilling of wells and limiting the production of wells during times of drought; \u25cf Educating the public and managing for th",
-      "rule_number_above":"1"
+      "matched":"transport of groundwater",
+      "page":35,
+      "passage":"whole or in part, shall require a m ajority vote of Directors present. (2) Pursuant to W ater Code \u00a736.122, before approving any perm it for transport of groundwater outside of the District boundaries, the District shall consider the following: (i) the availability of water",
+      "rule_number_above":"34"
      }
     ],
     "spacing_and_tract":[
      {
       "in_contents":false,
       "in_definitions":false,
+      "matched":"SPACING",
+      "page":3,
+      "passage":". . . . . . . . . . . . . . . . . . . . . . . . . 21 RULE 8.6 - REQUIREMENT OF DRILLER'S WELL REPORT, CASING AND PUMP DATA.. . . . . . . 21 SECTION 9. WELL SPACING AND WELL DENSITY. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21 RULE 9.1 - MINIMUM SPACING OF WELLS.. . . . . . . . .",
+      "rule_number_above":"9"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"SPACING",
+      "page":3,
+      "passage":"9.2 - WELL DENSITY. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 22 RULE 9.3 - EXCEPTION TO SPACING AND DENSITY RULES. . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23 3 <",
+      "rule_number_above":"9.3"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
       "matched":"spacing",
-      "page":6,
-      "passage":"that landowners continue to have an adequate groundwater supply underlying their land; \u25cf Promulgating rules for permitting and regulation of spacing, production, reporting, and transportation of groundwater resources in the District to protect the quantity and quality of the res",
-      "rule_number_above":"1"
+      "page":8,
+      "passage":"in, an exem pt well shall be exem pt from perm itting requirem ents, but shall not be exem pt from either preregistration or registration requirem ents or spacing rules created hereunder. [Definition amended by Board Action - November 1, 2006.] (aa) \u201cGroundw ater\u201d m eans water percolating below the eart",
+      "rule_number_above":"7"
+     },
+     {
+      "in_contents":false,
+      "in_definitions":false,
+      "matched":"Spacing",
+      "page":20,
+      "passage":"and having been granted a perm it by the Board to do so. In the event the application to change the status of an existing exem pt well m eets the Minim um Spacing of W ells (Rule 9.1), the District m ay grant a perm it without notice or hearing. (c) A drilling perm it m ust be applied for and granted by the",
+      "rule_number_above":"8.4"
      }
     ]
    },
-   "read_on":"2026-09-16",
+   "read_on":"2026-09-17",
    "readable":true
   },
   "Llano Estacado Underground Water Conservation District":{
@@ -8226,7 +8280,7 @@
  "meta":{
   "a_draft_is_not_a_rule":"a document can call itself rules and still be a proposal. One district's site posts a set of proposed rules carrying an outside commenter's redlines; its per-acre figures are a suggestion, not law. Any district flagged here is excluded from encoding until an adopted version is read. An empty flag is not proof of adoption \u2014 it means nothing in what was read says otherwise.",
   "a_per_acre_quantity_is_not_a_cap":"the count above is of documents that state some quantity per acre anywhere in the text. Several of those are not production caps: an application threshold, a historic-use allocation, an irrigation entitlement attached to existing rights. Which one a district's figure is has to be read.",
-  "built":"2026-09-16",
+  "built":"2026-09-17",
   "districts":51,
   "documents_read":49,
   "how_the_document_is_chosen":"a site can post a dozen documents that all name themselves rules. They are ranked by title and URL before anything is downloaded: a proposal sorts last, then a document ABOUT the rules (a clause-by-clause comparison, a question-and-answer sheet, a stakeholder deck), then an amendment, which carries the sections that changed and not the ones that did not; a title saying the document is adopted, amended or in effect sorts first. Ties keep the order the site listed. What is read is then checked for the word groundwater, because a county website files its district's rules beside a rules-of-decorum sheet and a pet ordinance; a document that fails that check is recorded under passed_over and the next candidate is opened.",
@@ -8240,7 +8294,7 @@
    "Glasscock Groundwater Conservation District":"the file downloaded is not a PDF",
    "Red Sands Groundwater Conservation District":"View District Rules: no text layer: 0 characters extracted from 62 pages, so the PDF is a scan \u2014 this may still be the rules, but they cannot be read here"
   },
-  "version":"district-rule-passages-2",
+  "version":"district-rule-passages-3",
   "what_a_passage_is_not":"a candidate for a person to read, not a district's rule. One page can carry a definition, a superseded limit, an exception and the operative cap, and a regex cannot tell them apart. The rule number beside a passage is the nearest numbered heading above it in the extracted text \u2014 a lead, not a citation, and wrong wherever a table or a two-column page breaks the order.",
   "with_a_per_acre_quantity":23,
   "with_a_production_passage":46

@@ -10,28 +10,28 @@ Between them their mapped boundaries cover **225 of the 254 counties**. The rest
 
 ## Where the reading stands
 
-**93 of 101 authorities are encoded** — they have an entry in `data/water/district_rules.yaml`. Of those, **93 count as rules held**: the entry answers whether the district sets a per-acre production limit. No entry currently sits in SOURCE_INCOMPLETE, the status for an authority whose rule set was partly located and read and whose located part still cannot say whether a production limit exists; that status is not the same as having no limit, and an entry can return to it. **41 are VERIFIED**, meaning the district's own rule text was read here and the value is quoted with its rule number; the others rest on a secondary source, a limit the rules state without one per-acre figure, or a reading that found no cap. 93 held + 8 not researched + 0 incomplete = 101.
+**94 of 101 authorities are encoded** — they have an entry in `data/water/district_rules.yaml`. Of those, **94 count as rules held**: the entry answers whether the district sets a per-acre production limit. No entry currently sits in SOURCE_INCOMPLETE, the status for an authority whose rule set was partly located and read and whose located part still cannot say whether a production limit exists; that status is not the same as having no limit, and an entry can return to it. **41 are VERIFIED**, meaning the district's own rule text was read here and the value is quoted with its rule number; the others rest on a secondary source, a limit the rules state without one per-acre figure, or a reading that found no cap. 94 held + 7 not researched + 0 incomplete = 101.
 
 | Rules status | Authorities | What it means |
 |---|---|---|
 | VERIFIED | 41 | the district's own rule text was read and the value is quoted with its rule |
 | PARTIAL | 7 | the rules were read and a per-acre limit was found, but no single per-acre figure is true for the district — it varies by use class or aquifer, or the source states no denominator; each entry says which |
-| NO_CAP | 41 | the rules were read and set no per-acre production cap — **not** "production is unlimited" |
+| NO_CAP | 42 | the rules were read and set no per-acre production cap — **not** "production is unlimited" |
 | REPORTED | 4 | a secondary source or the district's summary states it; the rule text has not been read here |
 | SOURCE_INCOMPLETE | 0 | what was located is only part of the rule set — read, but it cannot answer the production question, and that is not the same as no cap |
-| NOT_RESEARCHED | 8 | nobody here has read this district's rules |
+| NOT_RESEARCHED | 7 | nobody here has read this district's rules |
 
 Topic coverage across all 101 authorities — a blank is a rule nobody here has read, never a rule the district does not have:
 
 | Rule topic | Held | Open |
 |---|---:|---:|
 | production limit | 50 | 51 |
-| spacing / tract size | 42 | 59 |
-| permit threshold | 89 | 12 |
-| curtailment / moratorium | 32 | 69 |
-| export | 86 | 15 |
+| spacing / tract size | 43 | 58 |
+| permit threshold | 90 | 11 |
+| curtailment / moratorium | 33 | 68 |
+| export | 87 | 14 |
 | management zones | 3 | 98 |
-| adopted / amended | 92 | 9 |
+| adopted / amended | 93 | 8 |
 
 ## The backlog, by authority
 
@@ -125,6 +125,7 @@ Topic coverage across all 101 authorities — a blank is a rule nobody here has 
 | Saratoga Underground Water Conservation District | 3 | NO_CAP | permit threshold, curtailment / moratorium, export, adopted / amended | [Rules of the Saratoga Underground Water Conservation Distric](https://www.saratogauwcd.org/uploads/1/3/5/1/135199797/20241114_suwcd_rules_revised.pdf) | read the remaining topics | [district site](https://www.saratogauwcd.org/) |
 | Southeast Texas Groundwater Conservation District | 6 | NO_CAP | spacing / tract size, permit threshold, curtailment / moratorium, export, adopted / amended | [Rules of the Southeast Texas Groundwater Conservation Distri](https://setgcd.org/wp-content/uploads/2023/11/District-Rules-Amended-11-9-2023.pdf) | read the remaining topics | [district site](http://setgcd.org/) |
 | Southwestern Travis County Groundwater Conservation District | 2 | NO_CAP | spacing / tract size, permit threshold, curtailment / moratorium, export, management zones, adopted / amended | [Adopted Rules of the Southwestern Travis County Groundwater ](https://img1.wsimg.com/blobby/go/d8f57d03-09f5-431d-8d73-0651791a659b/downloads/892e3531-13a0-4738-8a23-a1008d07bf8c/SWTCGCD-Rules-Amended-20250910.pdf) | read the remaining topics | [district site](https://swtcgcd.com/) |
+| Starr County Drainage and Groundwater Conservation District | 3 | NO_CAP | spacing / tract size, permit threshold, curtailment / moratorium, export, adopted / amended | [Rules of the Starr County Groundwater Conservation District,](https://www.twdb.texas.gov/groundwater/docs/GCD/scgcd/scgcd_mgmt_plan2021.pdf) | read the remaining topics | [TCEQ contact list](https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=14) |
 | Sterling County Underground Water Conservation District | 3 | NO_CAP | permit threshold, export, adopted / amended | [Rules of the Sterling County UWCD, adopted March 09, 2026](https://sterlingcountyuwcd.org/) | read the remaining topics | [district site](http://www.sterlinguwcd.org/) |
 | Terrell County Groundwater Conservation District | 4 | NO_CAP | permit threshold, curtailment / moratorium, export, adopted / amended | [Terrell County Groundwater Conservation District Rules, effe](https://www.co.terrell.tx.us/upload/page/6319/TCGCD Rules as Amended September 3 2025 STAMPED.pdf) | read the remaining topics | [district site](http://www.co.terrell.tx.us/) |
 | Wes-Tex Groundwater Conservation District | 2 | NO_CAP | spacing / tract size, permit threshold, curtailment / moratorium, export, adopted / amended | [Rules of the Wes-Tex Groundwater Conservation District, revi](https://westexgcd.org/wp-content/uploads/wtgcdrules3.pdf) | read the remaining topics | [district site](http://www.westexgcd.org/) |
@@ -139,7 +140,6 @@ Topic coverage across all 101 authorities — a blank is a rule nobody here has 
 | Harris-Galveston Subsidence District | 7 | NOT_RESEARCHED | — | — | blocked at source: the site answered HTTP 406 without a readable page | [district site](https://hgsubsidence.org/) |
 | Hudspeth County Underground Water Conservation District No. 1 | 1 | NOT_RESEARCHED | — | — | TWDB lists no website — route is the TCEQ contact list | [TCEQ contact list](https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=6) |
 | Plum Creek Conservation District | 2 | NOT_RESEARCHED | — | — | blocked at source: the site answered HTTP 406 without a readable page | [district site](http://www.pccd.org/) |
-| Starr County Drainage and Groundwater Conservation District | 3 | NOT_RESEARCHED | — | — | TWDB lists no website — route is the TCEQ contact list | [TCEQ contact list](https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=14) |
 
 ## Authorities with no website on TWDB's page
 
@@ -150,8 +150,8 @@ Topic coverage across all 101 authorities — a blank is a rule nobody here has 
 - **Jeff Davis County Underground Water Conservation District** — Brewster, Culberson, Jeff Davis, Pecos, Presidio, Reeves; enabling act HB 2866; [contact list](https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=7)
 - **Coke County Underground Water Conservation District** — Coke, Nolan, Runnels, Sterling, Tom Green; enabling act HB 2418; [contact list](https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=3)
 - **Menard County Underground Water District** — Concho, Menard; enabling act SB 1465; [contact list](https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=9)
-- **Hudspeth County Underground Water Conservation District No. 1** — Hudspeth; enabling act HB 3442; [contact list](https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=6)
 - **Starr County Drainage and Groundwater Conservation District** — Hidalgo, Jim Hogg, Starr; enabling act SB 1848; [contact list](https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=14)
+- **Hudspeth County Underground Water Conservation District No. 1** — Hudspeth; enabling act HB 3442; [contact list](https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=6)
 
 ## What a row does not say
 

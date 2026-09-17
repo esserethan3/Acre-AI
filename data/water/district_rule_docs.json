@@ -1201,42 +1201,50 @@
    ],
    "documents":[
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":null,
      "content_type":"application/pdf",
      "found_on":"https://www.corpuschristitx.gov/our-government/agendas-and-minutes/electronic-bulletin-board/",
      "last_modified":"Mon, 17 Aug 2026 06:49:10 GMT",
      "link_text":"Draft Permit",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://www.corpuschristitx.gov/media/wenpnsoh/inner-harbor-desalination-plant-draft-permit.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":null,
      "content_type":"application/pdf",
      "found_on":"https://www.corpuschristitx.gov/our-government/agendas-and-minutes/electronic-bulletin-board/",
      "last_modified":"Mon, 17 Aug 2026 06:49:03 GMT",
      "link_text":"Draft Permit",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://www.corpuschristitx.gov/media/rovbazg0/inner-harbor-seawater-desalination-project-tpdes-draft-permit-wq000528900.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":null,
      "content_type":"application/pdf",
      "found_on":"https://www.corpuschristitx.gov/department-directory/development-services/applications-permits-and-guidance/",
      "last_modified":"Mon, 17 Aug 2026 06:48:57 GMT",
      "link_text":"Police Academy Roster - July 2026",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://www.corpuschristitx.gov/media/mzzhiysg/police-academy-roster.pdf"
     },
     {
+     "admitted_by":"the file extension in the URL",
      "bytes":null,
      "content_type":"application/pdf",
      "found_on":"https://www.corpuschristitx.gov/department-directory/development-services/applications-permits-and-guidance/",
      "last_modified":"Mon, 17 Aug 2026 06:48:54 GMT",
      "link_text":"Annexation Ordinance History",
      "names_itself_rules":false,
+     "served_content_type":null,
      "status":200,
      "url":"https://www.corpuschristitx.gov/media/jt5ks3cl/annexation-ordinance-history.pdf"
     }
@@ -1702,7 +1710,56 @@
     "Stonewall",
     "Wilbarger"
    ],
-   "documents":[],
+   "documents":[
+    {
+     "admitted_by":"the server answering application/pdf for a URL with no extension",
+     "bytes":716938,
+     "content_type":"application/pdf",
+     "found_on":"http://gatewaygroundwater.com/rules.html",
+     "last_modified":"Thu, 09 Apr 2026 20:37:53 GMT",
+     "link_text":"Rules (Adopted Sep 4, 2025)",
+     "names_itself_rules":true,
+     "served_content_type":"application/pdf",
+     "status":200,
+     "url":"https://nebula.wsimg.com/40409d88dea4e20bc376c8b139960e7f?AccessKeyId=3CC0CCD5536C3BB3F7C0&disposition=0&alloworigin=1"
+    },
+    {
+     "admitted_by":"the server answering application/pdf for a URL with no extension",
+     "bytes":4009434,
+     "content_type":"application/pdf",
+     "found_on":"http://gatewaygroundwater.com/rules.html",
+     "last_modified":"Tue, 23 Nov 2021 18:41:23 GMT",
+     "link_text":"Management Plan",
+     "names_itself_rules":false,
+     "served_content_type":"application/pdf",
+     "status":200,
+     "url":"https://nebula.wsimg.com/4ebdd9c9cb5a16081062535712f22248?AccessKeyId=3CC0CCD5536C3BB3F7C0&disposition=0&alloworigin=1"
+    },
+    {
+     "admitted_by":"the server answering application/pdf for a URL with no extension",
+     "bytes":79678,
+     "content_type":"application/pdf",
+     "found_on":"http://gatewaygroundwater.com/legal-documents.html",
+     "last_modified":"Fri, 11 Mar 2022 22:34:11 GMT",
+     "link_text":"Test Hole Permit",
+     "names_itself_rules":false,
+     "served_content_type":"application/pdf",
+     "status":200,
+     "url":"https://nebula.wsimg.com/a97e4a77cd93c0fa17079826d01dced3?AccessKeyId=3CC0CCD5536C3BB3F7C0&disposition=0&alloworigin=1"
+    },
+    {
+     "admitted_by":"the server answering application/pdf for a URL with no extension",
+     "bytes":76722,
+     "content_type":"application/pdf",
+     "found_on":"http://gatewaygroundwater.com/legal-documents.html",
+     "last_modified":"Wed, 05 Jan 2022 16:45:29 GMT",
+     "link_text":"Drilling Permit",
+     "names_itself_rules":false,
+     "served_content_type":"application/pdf",
+     "status":200,
+     "url":"https://nebula.wsimg.com/5ca31afd88b74938227416a5bab6bbb9?AccessKeyId=3CC0CCD5536C3BB3F7C0&disposition=0&alloworigin=1"
+    }
+   ],
    "kind":"groundwater conservation district",
    "looked_at":"2026-09-17",
    "pages":[
@@ -2486,7 +2543,68 @@
     "McMullen",
     "San Patricio"
    ],
-   "documents":[],
+   "documents":[
+    {
+     "admitted_by":"the server answering application/pdf for a URL with no extension",
+     "bytes":352027,
+     "content_type":"application/pdf",
+     "found_on":"http://louwcd.org/",
+     "last_modified":"Sat, 27 Apr 2019 22:01:35 GMT",
+     "link_text":"Approved Rules",
+     "names_itself_rules":true,
+     "served_content_type":"application/pdf",
+     "status":200,
+     "url":"https://nebula.wsimg.com/ccb777c53b2d0a1093bec5bac81754c8?AccessKeyId=07B02CAF3AF3528367D1&disposition=0&alloworigin=1"
+    },
+    {
+     "admitted_by":"the server answering application/pdf for a URL with no extension",
+     "bytes":90414,
+     "content_type":"application/pdf",
+     "found_on":"http://louwcd.org/",
+     "last_modified":"Tue, 12 Dec 2023 20:31:45 GMT",
+     "link_text":"Policy Statements",
+     "names_itself_rules":false,
+     "served_content_type":"application/pdf",
+     "status":200,
+     "url":"https://nebula.wsimg.com/67c92c30d55f916d7ab74fea04a11dbc?AccessKeyId=07B02CAF3AF3528367D1&disposition=0&alloworigin=1"
+    },
+    {
+     "admitted_by":"the server answering application/pdf for a URL with no extension",
+     "bytes":78046,
+     "content_type":"application/pdf",
+     "found_on":"http://louwcd.org/",
+     "last_modified":"Thu, 15 Dec 2022 19:00:01 GMT",
+     "link_text":"Production Permit",
+     "names_itself_rules":false,
+     "served_content_type":"application/pdf",
+     "status":200,
+     "url":"https://nebula.wsimg.com/20fe0b3fc4c240a0a8aa5ebacd0e9829?AccessKeyId=07B02CAF3AF3528367D1&disposition=0&alloworigin=1"
+    },
+    {
+     "admitted_by":"the server answering application/pdf for a URL with no extension",
+     "bytes":77395,
+     "content_type":"application/pdf",
+     "found_on":"http://louwcd.org/",
+     "last_modified":"Thu, 15 Dec 2022 19:00:20 GMT",
+     "link_text":"Drilling Permit",
+     "names_itself_rules":false,
+     "served_content_type":"application/pdf",
+     "status":200,
+     "url":"https://nebula.wsimg.com/24a1b092ddcd5bea0f8b0b8364f0433f?AccessKeyId=07B02CAF3AF3528367D1&disposition=0&alloworigin=1"
+    },
+    {
+     "admitted_by":"the server answering application/pdf for a URL with no extension",
+     "bytes":16751,
+     "content_type":"application/pdf",
+     "found_on":"http://louwcd.org/",
+     "last_modified":"Sat, 27 Apr 2019 22:01:33 GMT",
+     "link_text":"Transportation Permit",
+     "names_itself_rules":false,
+     "served_content_type":"application/pdf",
+     "status":200,
+     "url":"https://nebula.wsimg.com/7c898d7a00ad8ab85f5fc4b8a274bd9b?AccessKeyId=07B02CAF3AF3528367D1&disposition=0&alloworigin=1"
+    }
+   ],
    "kind":"groundwater conservation district",
    "looked_at":"2026-09-17",
    "pages":[
@@ -3234,14 +3352,51 @@
     "Rockwall",
     "Tarrant"
    ],
-   "documents":[],
+   "documents":[
+    {
+     "admitted_by":"the server answering application/pdf for a URL with no extension",
+     "bytes":1094667,
+     "content_type":"application/pdf",
+     "found_on":"http://northtexasgcd.org/",
+     "last_modified":"Wed, 15 Jul 2026 15:32:46 GMT",
+     "link_text":"\u200bRules Amendment- Updated 2026",
+     "names_itself_rules":true,
+     "served_content_type":"application/pdf",
+     "status":200,
+     "url":"https://nebula.wsimg.com/8b2aad400154b430374dd86bb66b9de2?AccessKeyId=888A1880E4023ABFC5AE&disposition=0&alloworigin=1"
+    },
+    {
+     "admitted_by":"the server answering application/pdf for a URL with no extension",
+     "bytes":7547031,
+     "content_type":"application/pdf",
+     "found_on":"http://northtexasgcd.org/",
+     "last_modified":"Wed, 07 Sep 2022 16:35:54 GMT",
+     "link_text":"Management Plan",
+     "names_itself_rules":false,
+     "served_content_type":"application/pdf",
+     "status":200,
+     "url":"https://nebula.wsimg.com/6b47bc799b1e87fb70add305789eb09d?AccessKeyId=888A1880E4023ABFC5AE&disposition=0&alloworigin=1"
+    },
+    {
+     "admitted_by":"the server answering application/pdf for a URL with no extension",
+     "bytes":846872,
+     "content_type":"application/pdf",
+     "found_on":"http://northtexasgcd.org/",
+     "last_modified":"Thu, 03 Sep 2026 19:39:19 GMT",
+     "link_text":"Permit Hearing",
+     "names_itself_rules":false,
+     "served_content_type":"application/pdf",
+     "status":200,
+     "url":"https://nebula.wsimg.com/840277623ac2f6a55518ce6dac4c60de?AccessKeyId=888A1880E4023ABFC5AE&disposition=0&alloworigin=1"
+    }
+   ],
    "kind":"groundwater conservation district",
    "looked_at":"2026-09-17",
    "pages":[
     {
      "role":"home",
      "status":200,
-     "url":"http://www.northtexasgcd.org/"
+     "url":"http://northtexasgcd.org/"
     }
    ],
    "reachable":true,
@@ -3744,11 +3899,16 @@
    "documents":[],
    "kind":"groundwater conservation district",
    "looked_at":"2026-09-17",
-   "pages":[],
-   "reachable":false,
-   "reason":"the site answered HTTP 307 without a readable page",
+   "pages":[
+    {
+     "role":"home",
+     "status":200,
+     "url":"https://recrd.org/"
+    }
+   ],
+   "reachable":true,
    "rules_status":"NOT_RESEARCHED",
-   "status":307,
+   "status":200,
    "website":"http://www.recrd.org/"
   },
   "Red River Groundwater Conservation District":{
@@ -4166,7 +4326,68 @@
     "Refugio",
     "San Patricio"
    ],
-   "documents":[],
+   "documents":[
+    {
+     "admitted_by":"the server answering application/pdf for a URL with no extension",
+     "bytes":294184,
+     "content_type":"application/pdf",
+     "found_on":"http://www.spcgcd.org/",
+     "last_modified":"Tue, 23 Jun 2026 16:18:44 GMT",
+     "link_text":"Approved Rules",
+     "names_itself_rules":true,
+     "served_content_type":"application/pdf",
+     "status":200,
+     "url":"https://nebula.wsimg.com/d7d4c9b5af710fc08526d42772ff2d08?AccessKeyId=D07219DB32F5D03F3385&disposition=0&alloworigin=1"
+    },
+    {
+     "admitted_by":"the server answering application/pdf for a URL with no extension",
+     "bytes":2071069,
+     "content_type":"application/pdf",
+     "found_on":"http://www.spcgcd.org/",
+     "last_modified":"Mon, 06 May 2019 20:04:36 GMT",
+     "link_text":"District Management Plan",
+     "names_itself_rules":false,
+     "served_content_type":"application/pdf",
+     "status":200,
+     "url":"https://nebula.wsimg.com/db58b43631eebd54aa27ef07755654e7?AccessKeyId=D07219DB32F5D03F3385&disposition=0&alloworigin=1"
+    },
+    {
+     "admitted_by":"the server answering application/pdf for a URL with no extension",
+     "bytes":88924,
+     "content_type":"application/pdf",
+     "found_on":"http://www.spcgcd.org/",
+     "last_modified":"Tue, 12 Dec 2023 19:14:27 GMT",
+     "link_text":"Policy Statements",
+     "names_itself_rules":false,
+     "served_content_type":"application/pdf",
+     "status":200,
+     "url":"https://nebula.wsimg.com/3704471bc9486fa974c88fa419cd8291?AccessKeyId=D07219DB32F5D03F3385&disposition=0&alloworigin=1"
+    },
+    {
+     "admitted_by":"the server answering application/pdf for a URL with no extension",
+     "bytes":87735,
+     "content_type":"application/pdf",
+     "found_on":"http://www.spcgcd.org/",
+     "last_modified":"Wed, 24 Jul 2019 15:38:00 GMT",
+     "link_text":"Production Permit",
+     "names_itself_rules":false,
+     "served_content_type":"application/pdf",
+     "status":200,
+     "url":"https://nebula.wsimg.com/0940a50470bef07594877e22139132da?AccessKeyId=D07219DB32F5D03F3385&disposition=0&alloworigin=1"
+    },
+    {
+     "admitted_by":"the server answering application/pdf for a URL with no extension",
+     "bytes":72305,
+     "content_type":"application/pdf",
+     "found_on":"http://www.spcgcd.org/",
+     "last_modified":"Wed, 26 Nov 2025 18:44:23 GMT",
+     "link_text":"Drilling Permit",
+     "names_itself_rules":false,
+     "served_content_type":"application/pdf",
+     "status":200,
+     "url":"https://nebula.wsimg.com/296bfecab9772b23e4cf8cb26ad33fbc?AccessKeyId=D07219DB32F5D03F3385&disposition=0&alloworigin=1"
+    }
+   ],
    "kind":"groundwater conservation district",
    "looked_at":"2026-09-17",
    "pages":[
@@ -5469,7 +5690,7 @@
   "authorities_looked_at":86,
   "built":"2026-09-17",
   "directory":"data/water/gcd_directory.json",
-  "documents":268,
+  "documents":285,
   "method":"home page plus up to five pages the district's own navigation labels rules, regulations or regulatory, governing or government documents, ordinances, bylaws, a management plan, permitting, policies, legal or documents; the pages a link calls rules are followed first, then the rules-adjacent ones, then the generic; same site only; one request at a time with a pause; HTTP HEAD for each candidate's size. NOTHING IS DOWNLOADED and no rule is extracted.",
   "source":"each groundwater authority's own website, entered from the URL TWDB publishes for it",
   "unreachable":{
@@ -5487,15 +5708,14 @@
    "Mesquite Groundwater Conservation District":"ConnectionError: HTTPConnectionPool(host='mesquitegcd.org', port=80): Max retries exceeded with url: / (Caused by NameResolutionError(\"HT",
    "Pineywoods Groundwater Conservation District":"the site answered HTTP 403 without a readable page",
    "Plum Creek Conservation District":"the site answered HTTP 406 without a readable page",
-   "Real-Edwards Conservation and Reclamation District":"the site answered HTTP 307 without a readable page",
    "Rolling Plains Groundwater Conservation District":"ConnectionError: HTTPConnectionPool(host='www.rpgcd.org', port=80): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTP",
    "Starr County Drainage and Groundwater Conservation District":"TWDB's directory lists no website for this authority"
   },
   "version":"district-rule-docs-5",
   "what_a_candidate_is_not":"a candidate is a document the district's own page links under a rules-ish label. That is a lead, not a verified rule source: the file may be an old vintage, a summary, or a management plan rather than the adopted rules. Nothing enters data/water/district_rules.yaml until the text is read and the value is quoted with its rule number.",
-  "with_a_document_naming_itself_rules":58,
-  "with_any_candidate":59,
-  "with_no_candidate":27,
+  "with_a_document_naming_itself_rules":62,
+  "with_any_candidate":63,
+  "with_no_candidate":23,
   "with_no_candidate_means":"no document this crawl could see from those pages, not that the district publishes no rules; a district that posts its rules behind a search form, a viewer or a login is counted here"
  }
 }

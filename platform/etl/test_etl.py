@@ -11722,6 +11722,48 @@ check("May 24, 2016" in _2d and "November 28, 2023" in _2d and _sr.get("as_of") 
 check("confirming which governs needs the District" in _2d,
       "and the discrepancy is left open rather than resolved by assumption")
 
+# Saratoga's production limits exist only inside a Critical Groundwater Depletion Area the Board
+# may or may not have declared, and inside one they are assigned from a well's own history — which
+# a new project does not have. Both facts are easy to lose and both change what a site can expect.
+_sa = _ruls.get("Saratoga Underground Water Conservation District") or {}
+check(_sa.get("status") == "NO_CAP" and _sa.get("production_limit_afy_per_acre") is None,
+      "Saratoga states no standing production limit")
+_cg = _sa.get("contingent_not_standing", "")
+check("MAY declare" in _cg and "Outside a declared CGDA the rules state no ceiling" in _sa.get("basis", ""),
+      "and its limits are recorded as contingent on a CGDA declaration, not as rules in force")
+check("Whether any CGDA has in fact been declared is not answerable from the rules" in _cg,
+      "with whether one exists left as a question for the District rather than assumed either way")
+_hist = _sa.get("limits_inside_a_cgda_come_from_history", "")
+check("historical production data obtained from District records" in _hist
+      and "a baseline a new project does not have" in _hist,
+      "the historical-production baseline is recorded, and so is who lacks one")
+check("the question to put to the District rather than a gap to fill with an assumption" in _hist,
+      "and what a well without a history receives is left open rather than invented")
+check("Recommended limits are not enforceable ceilings" in _sa.get("a_recommendation_is_not_a_limit", ""),
+      "the recommended limits on exempt wells are kept apart from enforceable ones")
+# The small-tract exemption door has already shut; a date in the past is easy to read as prospective.
+check("was drilled and completed prior to November 14, 2024" in _sa.get("exempt_note", "")
+      and "does not qualify, however modest it is" in _sa["exempt_note"],
+      "Saratoga's ten-acre exemption is recorded as already closed to wells drilled after 2024-11-14")
+# Aggregation is barred for transport — a consolidated permit cannot feed an export.
+check("Transport wells may not include aggregated wells" in _sa.get("aggregation", ""),
+      "the bar on aggregating wells for transport is recorded")
+# The fee runs the opposite way to every other district encoded: the greater, not the lesser.
+_ex = _sa.get("export", "")
+check("WHICHEVER IS GREATER" in _ex and "takes the higher of its own schedule and the statute" in _ex,
+      "and the export fee is recorded as the greater of the Board's schedule and the statutory figure, "
+      "not a ceiling")
+_capped = [n for n, r in _ruls.items()
+           if "not to exceed 20 cents" in (r.get("export") or "")]
+check(len(_capped) >= 2 and "Saratoga Underground Water Conservation District" not in _capped,
+      f"{len(_capped)} districts cap themselves at the statutory 20 cents; Saratoga is not among them")
+# The difference from Rusk is the shape of the trigger, and it matters for what a site can plan around.
+check("declared by resolution, not triggered by a stated threshold" in _sa.get("moratorium", ""),
+      "Saratoga's discretionary trigger is contrasted with Rusk's numbered ladder")
+check(isinstance((_ruls.get("Rusk County Groundwater Conservation District") or {})
+                 .get("curtailment_thresholds_pct_of_dfc"), list),
+      "which holds only because Rusk's thresholds are encoded as numbers to contrast with")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

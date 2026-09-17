@@ -12001,6 +12001,70 @@ check("the rules state no district spacing distances" in _st.get("spacing", "")
 check(_st.get("moratorium") and "no drought stage, curtailment schedule or moratorium" in _st["moratorium"],
       "and no curtailment schedule is claimed for it")
 
+# ---------------------------------------------------------------- Blanco-Pedernales: three aquifers closed to new permits
+_bp = _ruls.get("Blanco-Pedernales Groundwater Conservation District") or {}
+check(_bp.get("status") == "NO_CAP" and _bp.get("production_limit_afy_per_acre") is None,
+      "Blanco-Pedernales is NO_CAP — the rules set no per-acre figure and reach production through spacing instead")
+# The closure is the finding. It has to survive as a list, not as prose alone.
+_closed = _bp.get("closed_aquifers") or []
+check(len(_closed) == 3 and "Marble Falls" in _closed
+      and any("Edwards-Trinity" in a for a in _closed) and any("Upper Glen Rose" in a for a in _closed),
+      f"three aquifers are recorded as closed to new Operating Permits: {', '.join(_closed)}")
+check("will not issue an Operating Permit for a new well" in _bp.get("three_aquifers_are_closed_to_new_permits", "")
+      and "not a drought measure and not a discretionary denial" in _bp["three_aquifers_are_closed_to_new_permits"],
+      "and the closure is recorded as a standing prohibition, quoted from Rule 3.1.C")
+check("does not by its terms revoke existing permits" in _bp.get("what_the_closure_does_not_say", "")
+      and "this store does not answer from the rules" in _bp["what_the_closure_does_not_say"],
+      "with its reach bounded — new permits only, and the hydrogeologic question left open")
+# The spacing table: property line is exactly half the well separation in every band.
+_tab = _bp.get("spacing_table_gpm_to_feet") or {}
+check(len(_tab) == 5, f"the spacing table holds {len(_tab)} projected-pumping bands")
+_halves = {b: (v["between_wells_ft"], v["property_line_ft"]) for b, v in _tab.items()}
+check(all(w == 2 * p for w, p in _halves.values()),
+      "and in every band the property-line distance is exactly half the distance between wells")
+check(_tab.get("over 300.00", {}).get("between_wells_ft") == 1500
+      and _tab.get("17.36 or less", {}).get("between_wells_ft") == 100,
+      "the table runs from 100 feet at the exempt band to 1,500 feet above 300 gpm")
+check(abs(25000 / 1440.0 - 17.3611) < 1e-4
+      and "cut at the same number" in _bp.get("the_first_band_is_the_exemption_threshold", ""),
+      "and its lowest band ends at 17.36 gpm — the district's own conversion of its 25,000 gal/day permit threshold")
+# A CCN service area as a setback, not a service promise.
+_svc = _bp.get("a_service_area_creates_a_setback", "")
+check("fifty feet (50 feet) outside the service area" in _svc
+      and "not evidence that the utility will serve the site" in _svc,
+      "a retail utility service area is recorded as creating a 50-foot well setback, not a service guarantee")
+# Aggregation sits inside the exemption test itself.
+check("IN AGGREGATE" in _bp.get("exempt_note", "")
+      and "cannot reach a larger draw by drilling several nominally exempt wells" in _bp["exempt_note"],
+      "the 25,000 gal/day exemption is recorded as tested in aggregate across wells")
+check(_bp.get("exempt_gpd") == 25000, "with the threshold itself at 25,000 gal/day")
+# A permit with no expiry is not a settled volume.
+check("do not have an expiration date" in _bp.get("permits_do_not_expire_but_are_not_settled", "")
+      and "The absence of a term is not security of volume" in _bp["permits_do_not_expire_but_are_not_settled"],
+      "and an Operating Permit's lack of an expiry date is recorded as not conferring security of volume")
+check("not an increase in how much" in _bp.get("aggregate_withdrawal_permit", ""),
+      "the aggregate-withdrawal permit is recorded as flexibility in source, not in volume")
+# The drought goals are goals. This is the misreading the entry exists to prevent.
+_goals = _bp.get("drought_stage_conservation_goals_pct") or {}
+check(len(_goals) == 4 and _goals.get("Stage Four Critical") == "50+",
+      f"four drought stages carry stated conservation goals, topping out at {_goals.get('Stage Four Critical')} per cent")
+_notcut = _bp.get("a_conservation_goal_is_not_a_permitted_cut", "")
+check("CONSERVATION GOALS" in _notcut
+      and "must not be read as a fifty per cent curtailment of a permit" in _notcut
+      and "not the drought stage" in _notcut,
+      "and the goals are kept apart from permitted-volume curtailment, which the CGDA does instead")
+check("total annual production from all wells, both exempt and nonexempt" in _bp.get("moratorium", "")
+      and "not answerable from the rules" in _bp["moratorium"],
+      "the CGDA is recorded as the instrument that binds exempt and permitted wells alike, with its status unread")
+check("tract larger than ten acres AND incapable" in _bp.get("drought_rules_exclude_the_statutory_domestic_well", ""),
+      "and the drought carve-out is recorded as requiring both conditions, not either")
+# An absence found is different from a section not reached.
+check("no transport, export or out-of-district transfer provision" in _bp.get("export", "")
+      and "recorded as an absence found rather than a section not reached" in _bp["export"]
+      and "not a statement that groundwater may be moved out of the district freely" in _bp["export"],
+      "the missing export rule is recorded as an absence found, and not turned into permission")
+check(_bp.get("as_of") == "2024-01-18", "Blanco-Pedernales is recorded at the 18 January 2024 publication date")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

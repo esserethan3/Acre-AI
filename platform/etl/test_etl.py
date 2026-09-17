@@ -8615,8 +8615,11 @@ import waterloss as _wl0                                              # noqa: E4
 _wl0_path = _wl0.PATH; _wl0.PATH = os.path.join(os.path.dirname(_wl0_path), "no-such-audits.json"); _wl0.reload()               # and may have filed a water loss audit
 import ucmrresults as _uc0                                            # noqa: E402
 _uc0_path = _uc0.PATH; _uc0.PATH = os.path.join(os.path.dirname(_uc0_path), "no-such-ucmr.json"); _uc0.reload()                 # and may have monitored under UCMR
+import conservation as _cv0                                           # noqa: E402
+_cv0_path = _cv0.PATH; _cv0.PATH = os.path.join(os.path.dirname(_cv0_path), "no-such-conservation.json"); _cv0.reload()         # and may owe TWDB a conservation report
 _pwl1 = _slg.LINES["water_system"]({"location.lat": 30.1, "location.lon": -97.9, "parcel.water_ccn": "10001"})
 _pwr0.PATH = _pwr0_path; _pwr0.reload(); _wl0.PATH = _wl0_path; _wl0.reload(); _uc0.PATH = _uc0_path; _uc0.reload()
+_cv0.PATH = _cv0_path; _cv0.reload()
 check(_pwl1.startswith("water system: the centroid lies inside the mapped service area of TX0220001 CITY OF ALPINE, boundary updated 2025-08-18 — SDWIS: community system, groundwater, 6,035 served, 2,911 connections (TWDB water service boundaries, provisional, read 2026-09-16; SDWIS read 2026-09-16) — where the utility reports serving")
       and "not a will-serve commitment, not an available-capacity figure and not a tap" in _pwl1 and "water CCN (10001) is the right to serve" in _pwl1 and "owner" not in _pwl1.lower(),
       f"the line names the system, its inventory, the dates and what the map is not: {_pwl1}")
@@ -8624,6 +8627,11 @@ _pwl1u = _slg.LINES["water_system"]({"location.lat": 30.1, "location.lon": -97.9
 if _uc0.system("TX0220001"):
     check("under UCMR" in _pwl1u and "sampled at the system's own points, never at this parcel" in _pwl1u,
           "with the real store in place the system's UCMR monitoring reaches the same line")
+if _cv0.requirement("TX0220001") or _cv0.reported("TX0220001"):
+    check("conservation reporting:" in _pwl1u,
+          "and with the real store in place the system's TWDB conservation reporting reaches it too")
+    check("not a supply, not spare capacity" in _pwl1u and "new industrial load" in _pwl1u,
+          "  carrying the limit on what a per-capita figure can be read to mean")
 _pwl2 = _slg.LINES["water_system"]({"location.lat": 31.0, "location.lon": -97.5})
 check(_pwl2.startswith("water system: the centroid lies outside every mapped public water system service area TWDB holds (1 provisional boundary, read 2026-09-16)") and "not evidence that none could" in _pwl2
       and "whether any water CCN covers the centroid" in _pwl2 and _slg.LINES["water_system"]({}) is None, f"outside every area is said as outside, never as unserved: {_pwl2}")
@@ -13097,6 +13105,105 @@ check("no Clean Water Act §319 watershed protection plan covers the centroid" i
       "and where no plan covers the point the line says so")
 check("its absence is not a finding about this water either way" in _ln0,
       "  without turning the absence into a finding")
+
+# --------------------------------- TWDB conservation reporting
+# Four different per-capita quantities live in these workbooks and the whole
+# value of the store is that they stay four. A GPCD goal read as a limit, or a
+# planning GPCD averaged with a reported one, would be worse than not holding
+# the data at all.
+_wc = json.load(open(os.path.join(_REPO, "data", "water", "water_conservation.json"), encoding="utf-8"))
+_wcm = _wc["meta"]
+check(_wcm["version"] == "water-conservation-1", "the conservation store is built and versioned")
+check(_wcm["systems_with_a_reporting_requirement"] > 4000,
+      f"it holds every system TWDB lists a reporting requirement for ({_wcm['systems_with_a_reporting_requirement']:,})")
+check(_wcm["counties_named"] == 254 and _wcm["counties_total"] == 254,
+      f"and reaches all 254 counties ({_wcm['counties_named']})")
+# The four quantities are four named things, and TWDB's own definitions say why.
+for _k in ("total_gpcd_reported", "planning_gpcd", "entity_goal", "regional_goal"):
+    check(len(_wcm["definitions"].get(_k, "")) > 60, f"{_k} carries TWDB's own definition, not a paraphrase")
+check("total system input volume" in _wcm["definitions"]["total_gpcd_reported"],
+      "the reported figure's numerator is quoted: total system input volume")
+check("total net use (total intake minus total wholesales)" in _wcm["definitions"]["planning_gpcd"],
+      "  and planning GPCD's is a different one: net use")
+check("large industrial facilities are not included" in _wcm["definitions"]["planning_gpcd"],
+      "  with the exclusion that makes it useless as an industrial-supply signal stated")
+check(_wcm["definitions"]["total_gpcd_reported"] != _wcm["definitions"]["planning_gpcd"],
+      "  so the two definitions are not the same sentence twice")
+# Separate top-level sections, so nothing can average across them by accident.
+for _sec in ("total_gpcd_reported", "current_goals", "planning_gpcd", "regional_goals"):
+    check(_sec in _wc, f"{_sec} is its own section of the store")
+check(isinstance(_wc["planning_gpcd"], dict) and isinstance(_wc["regional_goals"], list),
+      "planning GPCD is keyed by WUG and the regional goals are a list under entity names — neither is keyed by PWS id")
+check(all("set_by" in _g for _v in _wc["current_goals"].values() for _g in _v),
+      "every utility goal records who set it")
+check(all(_r["set_by"].startswith("the regional water planning group") for _r in _wc["regional_goals"]),
+      "and every regional goal records that a planning group set it, not the utility")
+check(all(_g["set_by"].startswith("the utility") for _v in _wc["current_goals"].values() for _g in _v),
+      "  which is a different party from the one that set the utility's own goals")
+# A GOAL IS NOT A LIMIT. Said in the store and said again in the rendered clause.
+_wlim = " ".join(_wcm["limitations"]).lower()
+for _frag, _why in (("is not a limit", "a goal is not a limit"),
+                    ("not a permit condition", "not a permit condition"),
+                    ("not an entitlement", "not an entitlement"),
+                    ("never averaged together", "and the four are never averaged together"),
+                    ("self-reported", "the reported figure is the utility's own")):
+    check(_frag in _wlim, f"the limitations say {_why}")
+# 'Not Required' is an answer TWDB published.
+check("'not required' on a report is an answer" in _wlim,
+      "and that Not Required is an answer rather than a missing date")
+_nr = [_k for _k in _wcm["requirement_values"] if "Not Required" in _k]
+check(_nr, f"which is a state the data actually holds ({_nr[:2]})")
+_sample = next(iter(_wc["requirements"].values()))
+check("required" in (_sample["due"]["wcp"] or {}) and "as_published" in _sample["due"]["wcp"],
+      "every due date keeps both the parsed value and TWDB's own text")
+# County spellings: TWDB writes them in two cases, and that was resolved by case
+# alone against the roster — never by fuzzy matching.
+_cs = _wcm["county_spelling"]
+check(not _cs["unmatched"], f"every county TWDB names resolves to the roster ({_cs['unmatched'] or 'none unmatched'})")
+check(_cs["resolved_by_case"] > 0,
+      f"and the two-case inconsistency is measured, not hidden ({_cs['resolved_by_case']} resolved by case)")
+_canon2 = {f["properties"]["name"] for f in json.load(
+    open(os.path.join(_REPO, "data", "boundaries", "tx_counties.geojson"), encoding="utf-8"))["features"]}
+_bad_c = sorted({_r["county"] for _r in _wc["requirements"].values() if _r["county"]} - _canon2)
+check(not _bad_c, f"no system carries a county the roster does not know ({_bad_c or 'none'})")
+check(all(_r.get("county_as_published") is not None or _r.get("county") is None
+          for _r in _wc["requirements"].values()),
+      "and TWDB's published spelling is kept beside the resolved one")
+# The BMP workbook holds only implemented rows, and its own labels disagree with
+# its own data. Both are findings the store must carry rather than smooth over.
+check(set(_wcm["bmp_implemented_values"]) == {"Yes"},
+      f"every BMP row is an implemented one ({_wcm['bmp_implemented_values']})")
+check("does not mean the entity reported not doing it" in _wlim,
+      "  so the store says absence is not a reported 'no'")
+check("2016-2023" in _wcm["bmp_label_disagreement"] and "2024" in _wcm["bmp_label_disagreement"],
+      "the workbook's label and its data disagree about the last year, and the store says so")
+check(max(int(_y) for _y in _wcm["bmp_rows_by_reporting_year"]) == 2024,
+      "  with the year counts that show it")
+# The reported/required cross-check is reported, not reconciled away.
+check(_wcm["reported_systems_with_a_required_annual_report"] > _wcm["reported_systems_without_a_current_annual_report_requirement"],
+      f"most systems reporting a GPCD are ones TWDB currently requires to report "
+      f"({_wcm['reported_systems_with_a_required_annual_report']} vs "
+      f"{_wcm['reported_systems_without_a_current_annual_report_requirement']})")
+check(_wcm["reported_systems_without_a_current_annual_report_requirement"] > 0
+      and "a report filed under a plan that has since lapsed is still a report" in " ".join(_wcm["limitations"]),
+      "  and the ones that report without a current requirement are kept and explained")
+# The rendered clause. A reader must not be able to take a goal for a cap.
+import conservation as _cons                                 # noqa: E402
+_cons.reload()
+_cl = _cons.clause("TX1880001")
+check("total GPCD" in _cl and "annual report" in _cl, "the clause names the reported figure and where it came from")
+check("self-reported" in _cl, "  and that the utility reported it")
+check("set for ITSELF" in _cl, "the goals are attributed to the utility that set them")
+check("goals, not limits" in _cl and "no permit, no cap, no entitlement" in _cl,
+      "  and are ruled out as limits in the same breath")
+check("not a supply, not spare capacity" in _cl and "new industrial load" in _cl,
+      "the clause closes by ruling out the reading a site buyer would otherwise take")
+check("implemented practices only" in _cl,
+      "and the practice count says the list holds implemented practices only")
+_cl2 = _cons.clause("TX0010002")
+check("Not Required" in _cl2 and "an answer TWDB published" in _cl2,
+      "a system TWDB does not require to report says so, rather than going quiet")
+check(_cons.clause("TX9999999") == "", "a system the store does not hold adds nothing to the line")
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

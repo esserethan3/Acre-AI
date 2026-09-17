@@ -6,12 +6,12 @@
    "FRESH":28,
    "NO_DATE":2,
    "ONE_OFF":5,
-   "UNDECLARED":13
+   "UNDECLARED":14
   },
   "declarations":"data/water/freshness.yaml",
   "failures_read_from":"the fetchers' own manifests under data/water/raw/, which are not in git; where they are absent the failures recorded in this file at the last build are carried forward, so a checkout that never ran the fetchers reports the known gaps rather than none",
   "note":"published, retrieved and refreshed are three different dates and are never merged. A recheck interval is this platform's decision, not the source's promise.",
-  "stores":49
+  "stores":50
  },
  "stores":[
   {
@@ -277,6 +277,28 @@
    "store":"ters.json",
    "superseded_by":"",
    "version":"ters-1"
+  },
+  {
+   "age_days":0,
+   "basis":"undeclared",
+   "basis_note":"",
+   "builder":"python3 platform/bulk/build_water_conservation.py",
+   "bytes":11912860,
+   "derived":false,
+   "failures":{},
+   "note":"",
+   "one_off":false,
+   "present":true,
+   "published":"",
+   "recheck_days":180,
+   "refreshed":"2026-09-17",
+   "retrieved":"2026-09-17",
+   "source":"TWDB conservation information dashboard source workbooks (WCP annual reports, water use survey, reporting requirements)",
+   "source_cadence":"undeclared",
+   "status":"UNDECLARED",
+   "store":"water_conservation.json",
+   "superseded_by":"",
+   "version":"water-conservation-1"
   },
   {
    "age_days":0,
@@ -1084,7 +1106,7 @@
    "basis":"not a source \u2014 rebuild it whenever any store above is refreshed",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_water_county_coverage.py",
-   "bytes":171853,
+   "bytes":187210,
    "derived":true,
    "failures":{},
    "note":"",

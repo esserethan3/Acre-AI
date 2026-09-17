@@ -73,6 +73,10 @@ DATASETS = (   # key, label, store file, how the county is found
      "measured overlap of the plan's own polygon with the county boundary"),
     ("watershed_plans_accepted", "of those, EPA-accepted", "watershed_plans.json",
      "measured overlap of the plan's own polygon with the county boundary"),
+    ("conservation_reporting", "systems with a TWDB water-use/loss/conservation reporting requirement",
+     "water_conservation.json", "the county TWDB recorded on the system"),
+    ("conservation_gpcd_reported", "of those, with a total GPCD reported in a WCP annual report",
+     "water_conservation.json", "the county TWDB recorded on the system"),
 )
 
 
@@ -287,6 +291,20 @@ def count(cs: Counties) -> tuple[dict, dict]:
                 add("watershed_plans_accepted", n)
     if not w:
         notes["watershed_plans"] = "store absent"
+    # TWDB conservation reporting. The county is TWDB's own field on the
+    # requirements sheet, resolved to the roster's spelling by case alone in
+    # build_water_conservation.py; a system with no county there is not counted.
+    c = _load("water_conservation.json")
+    _rep = (c or {}).get("total_gpcd_reported") or {}
+    for pid, r in ((c or {}).get("requirements") or {}).items():
+        n = cs.named(r.get("county"))
+        if not n:
+            continue
+        add("conservation_reporting", n)
+        if pid in _rep:
+            add("conservation_gpcd_reported", n)
+    if not c:
+        notes["conservation_reporting"] = "store absent"
     return tally, notes
 
 

@@ -40,7 +40,7 @@ import time
 
 import storeio
 
-VERSION = "district-rule-passages-2"
+VERSION = "district-rule-passages-3"
 UA = "Mozilla/5.0 (ACRE AI; reading the district's published rules)"
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 DOCS = os.path.join(ROOT, "data", "water", "district_rule_docs.json")
@@ -149,7 +149,9 @@ ADOPTED = re.compile(r"\b(adopted|as\s+amended|amended|final|effective|currently
 # them the operative text, and the comparison carries both versions in one
 # file where no regex can tell which column it is reading.
 ABOUT_THE_RULES = re.compile(r"\b(comparison|compared\s+to|q\s*&\s*a|questions?\s+and\s+answers?|"
-                             r"presentation|slide|summary\s+of\s+(the\s+)?(proposed\s+)?(rule|change))\b", re.I)
+                             r"presentation|slide|diagram|"
+                             r"summary\s+of\s+(the\s+)?(proposed\s+)?(rule|change)|"
+                             r"rules?\s+summary)\b", re.I)
 # A district adopts more than one rulebook. Its driller rules, its hearing
 # procedure and its bylaws are real and adopted; none of them holds a
 # production limit, so they lose to the rules of the district when both exist.
@@ -166,6 +168,17 @@ RULES_HEAD = re.compile(r"\b(district\s+rules|rules\s+of\s+the\s+district|rules\
 # rulebook can be read for a production limit. "Amended rules" and "rules as
 # amended" are the consolidated text and are not demoted here.
 AMENDMENTS = re.compile(r"\bamendments?\b", re.I)
+# A management plan is a planning document a district files with TWDB. It is
+# not the rules, it never carries a production limit, and groundwater-districts.md
+# already says so in as many words. Lipan-Kickapoo's plan makes the point for
+# itself: its Appendix C, headed DISTRICT RULES, is a bare URL to the rules page.
+MGMT_PLAN = re.compile(r"\b(management|mgmt)\s+plan\b", re.I)
+# A rulebook that says it is the whole rulebook is not an amendment instrument,
+# however many amendments it has absorbed. Lipan-Kickapoo posts
+# "Final Rules Aug-04 Complete with Amendments Nov-06 Sept-07 Adopted": the
+# amendments penalty was pushing the only complete rulebook to last place.
+COMPLETE = re.compile(r"\b(complete|full\s+text|consolidated|compiled|"
+                      r"with\s+all\s+amendments)\b", re.I)
 
 
 _SEP = re.compile(r"[^0-9A-Za-z&]+")
@@ -184,7 +197,9 @@ def doc_rank(doc: dict) -> int:
         score += 50                     # a document about the rules
     if COMPANION.search(hay) or (BYLAWS.search(hay) and not RULES_HEAD.search(hay)):
         score += 20                     # adopted, but not the production rules
-    if AMENDMENTS.search(hay):
+    if MGMT_PLAN.search(hay):
+        score += 60                     # a plan about the district, not its rules
+    if AMENDMENTS.search(hay) and not COMPLETE.search(hay):
         score += 15                     # the sections that changed, not the rulebook
     if ADOPTED.search(hay):
         score -= 5                      # the title says this one is in force

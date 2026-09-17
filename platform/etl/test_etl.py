@@ -11451,6 +11451,46 @@ check("The rules state no cents figure of their own" in _hk.get("export", "")
       and "was not read here" in _hk["export"],
       "the transport fee is recorded as deferring to the statutory ceiling, with the Board's own rate unread")
 
+# The document picker, tested on the four documents that exposed it. Lipan-Kickapoo posts its
+# rulebook, a summary of it, a septic diagram and its 2018-2023 management plan on one page, and
+# the ranker chose the management plan — a planning document that cannot carry a production limit,
+# and whose own Appendix C headed DISTRICT RULES is a bare URL to the rules page. The rulebook
+# ranked LAST, because its title says "Complete with Amendments" and an amendments penalty meant
+# for change instruments fired on the only complete rulebook there.
+import fetch_district_rules as _fdr                                # noqa: E402
+_LK = [("Management Plan 2018-2023",
+        "http://lipan-kickapoo.org/Adopted_Management_Plan_Mar_7_2018_with_all_"
+        "Appendices_A,B,C-link to Rules,D,E,F.pdf"),
+       ("Rules", "http://lipan-kickapoo.org/FILES/Rules-Manual_of_Hearings/"
+                 "Rules_Summary_Website_Adopted_090507.pdf"),
+       ("Diagram on", "http://lipan-kickapoo.org/FILES/Rules-Manual_of_Hearings/Septic_Rules_Diagram.pdf"),
+       ("Rules - Full Text",
+        "http://lipan-kickapoo.org/FILES/Rules-Manual_of_Hearings/Final_Rules_Aug-04_Complete_"
+        "with_Amendments_Nov-06_Sept-07_-Adopted_40_pgs_-_For_Printing_112007.pdf")]
+_lkr = sorted((_fdr.doc_rank({"link_text": _t, "url": _u}), _t) for _t, _u in _LK)
+check(_lkr[0][1] == "Rules - Full Text",
+      f"the complete rulebook is picked over the plan, the summary and the diagram (order: "
+      f"{[t for _, t in _lkr]})")
+check(_lkr[-1][1] == "Management Plan 2018-2023",
+      "and the management plan ranks last of the four, not first")
+# Each penalty asserted on its own, so a future edit that removes one is caught by name.
+check(_fdr.doc_rank({"link_text": "Management Plan", "url": "x.pdf"}) > 0,
+      "a management plan is penalised on its own: it is a plan about the district, not its rules")
+check(_fdr.doc_rank({"link_text": "Rules Summary", "url": "x.pdf"}) > 0,
+      "so is a rules summary, which the old pattern missed by only matching 'summary of the rules'")
+check(_fdr.doc_rank({"link_text": "Rules Diagram", "url": "x.pdf"}) > 0,
+      "and a diagram about the rules")
+check(_fdr.doc_rank({"link_text": "Rules Complete with Amendments", "url": "x.pdf"})
+      < _fdr.doc_rank({"link_text": "Rule Amendments", "url": "x.pdf"}),
+      "a rulebook that says it is complete outranks a bare amendment instrument")
+# The earlier fixes this ranker already carries must survive the new penalties.
+check(_fdr.doc_rank({"link_text": "Proposed Rules", "url": "x.pdf"})
+      > _fdr.doc_rank({"link_text": "Rules as Amended", "url": "x.pdf"}),
+      "a proposal still ranks below an adopted rulebook")
+check(_fdr.doc_rank({"link_text": "Rules and Bylaws", "url": "x.pdf"})
+      < _fdr.doc_rank({"link_text": "Bylaws", "url": "x.pdf"}),
+      "and 'Rules and Bylaws' is still not demoted as a bylaws-only document")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

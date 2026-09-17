@@ -363,16 +363,40 @@ districts:
     status: VERIFIED
   "Upper Trinity GCD":
     production_limit_afy_per_acre: null
-    basis: "Rule 5.2(d): for the Trinity Aquifer Group the annual production allowable per contiguous controlled acre is the greater of 500 gallons per acre per foot of aquifer thickness at the well (or the property's average thickness, whichever is less) and 25,000 gallons per acre; 5.2(e): 25,000 gallons per acre (0.077 acre-ft) from the Cross Timbers or any other source; 5.4 lets the Board reduce it toward the desired future condition — the cap here depends on the Trinity's thickness under the tract (about 0.9 acre-ft per acre where it is 600 ft thick)"
-    formula: "max(500 gal/acre x Trinity thickness in feet, 25,000 gal/acre) per contiguous controlled acre per year"
+    why_no_scalar: "the per-acre allocation is a FORMULA ON AQUIFER THICKNESS, not a number. Rule 5.2(d)-(e) multiplies a gallons-per-acre-per-foot rate by a depth measured at the tract, then clamps the product between a floor AND a ceiling. Two identical tracts in the same aquifer get different allocations because the aquifer is thicker under one of them"
+    corrected_on_a_second_reading: "this entry previously described the Trinity allocation as 'the GREATER of 500 gallons per acre per foot and 25,000 gallons per acre' — a floor with no ceiling — and gave a worked example of 'about 0.9 acre-ft per acre where it is 600 ft thick'. Rule 5.2(d) states BOTH bounds: the allocation 'shall not exceed a maximum of 250,000 gallons per acre nor be less than a minimum of 25,000 gallons per acre'. 500 x 600 = 300,000 gallons per acre is above the ceiling, so the example overstated the allowable by 20% — the true figure at 600 feet is the capped 250,000 gal/ac, 0.767 af/ac. It also described the Cross Timbers allocation as a flat 25,000 gallons per acre; 25,000 is that subsection's FLOOR, and the allocation is 150 gallons per acre per foot of well depth, so a 600-foot well is allowed 90,000 gal/ac — over three times the figure carried here before"
+    by_aquifer:
+      trinity_aquifer_group:
+        rule: "Rule 5.2(d): 500 gallons per acre multiplied by THE LESSER OF the aquifer depth of the well or the average aquifer thickness on the property"
+        gallons_per_acre_per_foot: 500
+        floor_gallons_per_acre: 25000
+        ceiling_gallons_per_acre: 250000
+        range_afy_per_acre: "0.0767 to 0.7672 acre-feet per acre per year (25,000 to 250,000 gallons / 325,851)"
+        where_the_clamps_bind: "the ceiling binds once the governing thickness reaches 500 feet; the floor applies below 50 feet"
+      cross_timbers_and_every_other_non_trinity_source:
+        rule: "Rule 5.2(e): 150 gallons per acre multiplied by the aquifer depth of the well, for any layer of the Cross Timbers Aquifer or any other source of groundwater other than the Trinity Aquifer Group"
+        gallons_per_acre_per_foot: 150
+        floor_gallons_per_acre: 25000
+        ceiling_gallons_per_acre: 100000
+        range_afy_per_acre: "0.0767 to 0.3069 acre-feet per acre per year"
+        where_the_clamps_bind: "the ceiling binds once well depth reaches about 666 feet; the floor applies below about 167 feet"
+    the_two_aquifers_use_different_depths: "Trinity takes the LESSER of the well's aquifer depth and the average aquifer thickness on the property, so a deep well into a thin section is held to the thin section. Cross Timbers takes the well's aquifer depth alone. The inputs are not interchangeable and neither rate may be applied to the other aquifer"
+    the_floor_is_not_guaranteed: "both subsections qualify the 25,000-gallon minimum with 'unless there is a determination by the District of unreasonable impacts using the minimum allocation'. The floor can be taken away by a finding"
+    the_board_may_reduce_it_but_not_below_the_mag_share: "Rule 5.2(f): the Board may reduce the allowable per contiguous controlled acre, or restructure it by aquifer layer or management zone, to achieve the adopted desired future conditions. Rule 5.2(g) sets the bound it may not pass — the 'true annual production allowable', being the modeled available groundwater established by TWDB allocated proportionally across the surface acres overlying that aquifer, layer or zone inside the district. The floor on reductions is a MAG share, not a fixed volume"
+    permits_carry_the_quantity_not_the_rule: "Rule 5.1(a)-(c): from January 1, 2021 the maximum annual quantity is the amount AUTHORIZED IN THE PERMIT — the Operating Permit amount, the Historic Use Permit's Maximum Historic Use, or the sum of both where a well holds each, all subject to the pumping reductions of Rule 5.4. Rule 5.2 is what a new Operating Permit application is measured against; it is not itself the quantity an existing permit carries"
+    historic_use_acreage_cannot_be_counted_twice: "Rule 5.1(d): if contiguous controlled acreage associated with a Historic Use Permit is later used by someone else to produce groundwater, or by the holder under an Operating Permit, the District reduces the Historic Use authorisation by the Rule 5.2 allowable for each such acre. The same acre does not support two allocations"
+    a_historic_use_permit_can_block_new_production: "Rule 5.2(c): where a Historic Use Permit already authorises more than the Rule 5.2 allowable for the contiguous controlled acreage, the well is NOT eligible for additional production under an Operating Permit until the applicant secures enough further contiguous acres to qualify, or the Board authorises it under Rule 5.5"
+    acreage_basis: "contiguous controlled acre — acreage owned or leased for the right to produce groundwater"
     applies_to: "operating permits; retail public utilities under Rule 5.3"
     exempt_gpd: 25000
     min_tract_acres: 2
     spacing: "50 ft from the property line, 150 ft from any registered well; 5-acre minimum lots from 2027 where the Trinity thins to 60 ft or less (western Wise County)"
+    fields_not_re_read_in_this_pass: "applies_to, exempt_gpd, min_tract_acres, spacing and export are carried from the earlier reading of the 2021 rules and were not re-verified against the current document; only Rules 5.1 and 5.2 were re-read here"
     export: "groundwater transport fee (Rule 6.2); transportation out of the district under Section 7"
-    source_title: "Upper Trinity GCD District Rules, as adopted 22 February 2021 (with later amendments)"
-    source_url: "https://uppertrinitygcd.com/rules/"
-    as_of: "2021-02-22"
+    source_title: "Upper Trinity Groundwater Conservation District Rules, 147 pages as read here (the earlier reading used the rules as adopted 22 February 2021)"
+    source_url: "https://uppertrinitygcd.com/wp-content/uploads/2026/09/UTGCD-Rules.pdf"
+    as_of: "2026-09-17"
+    read_on: "2026-09-17"
     status: PARTIAL
   "Post Oak Savannah GCD":
     production_limit_afy_per_acre: 2.00

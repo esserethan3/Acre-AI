@@ -14339,6 +14339,54 @@ check("TOGETHER may not exceed" in _sl["severed_minerals_share_the_same_cap"],
 check(_sl["exempt_gpm"] == 17.5 and _sl["exempt_gpd"] == 25000,
       "Sandy Land writes the exempt threshold as 17.5 gpm or 25,000 gallons a day, in its own words")
 
+# ---------------------------------------------------------------- Upper Trinity: a formula with two clamps, not one
+_ut = _ruls["Upper Trinity GCD"]
+check(_ut["status"] == "PARTIAL" and _ut["production_limit_afy_per_acre"] is None,
+      "Upper Trinity GCD carries no scalar — its allocation is a formula on aquifer thickness")
+_utt = _ut["by_aquifer"]["trinity_aquifer_group"]
+_utc = _ut["by_aquifer"]["cross_timbers_and_every_other_non_trinity_source"]
+# THE CEILING WAS THE BUG. This entry once read "the GREATER of 500 gal/acre/ft
+# and 25,000" — a floor with no ceiling — and worked an example at 600 ft of
+# Trinity giving "about 0.9 acre-ft per acre". Rule 5.2(d) bounds it BOTH ways,
+# and 500 x 600 = 300,000 is above the 250,000 ceiling, so that example
+# overstated the allowable by 20%.
+check(_utt["ceiling_gallons_per_acre"] == 250000 and _utt["floor_gallons_per_acre"] == 25000,
+      "the Trinity allocation is clamped at BOTH ends — 25,000 floor and 250,000 ceiling per acre")
+check(500 * 600 > _utt["ceiling_gallons_per_acre"],
+      "500 gal/acre/ft x 600 ft of Trinity exceeds the ceiling, which is why a floor-only reading overstated it")
+check(abs(_utt["ceiling_gallons_per_acre"] / 325851 - 0.7672) < 0.001,
+      "the capped Trinity allowable is 0.767 acre-feet per acre, not the 0.9 a floor-only reading produced")
+# And the other half: 25,000 was recorded as the Cross Timbers FIGURE when it is
+# that subsection's floor.
+check(_utc["gallons_per_acre_per_foot"] == 150 and _utc["ceiling_gallons_per_acre"] == 100000,
+      "Cross Timbers is 150 gal/acre/ft up to a 100,000 ceiling — 25,000 is its floor, not its figure")
+check(150 * 600 > 3 * _utc["floor_gallons_per_acre"],
+      "a 600-foot Cross Timbers well is allowed over three times the floor, so reading the floor as the figure "
+      "understates it badly")
+check("overstated the allowable by 20%" in _ut["corrected_on_a_second_reading"]
+      and "FLOOR" in _ut["corrected_on_a_second_reading"],
+      "and the entry records what it used to say and why that was wrong, rather than quietly changing")
+check("unless there is a determination" in _ut["the_floor_is_not_guaranteed"],
+      "the 25,000 floor is conditional and the entry says so")
+check("modeled available groundwater" in _ut["the_board_may_reduce_it_but_not_below_the_mag_share"],
+      "the bound on Board reductions is a MAG share, not a fixed volume")
+check("not re-verified against the current document" in _ut["fields_not_re_read_in_this_pass"],
+      "and the fields carried over from the earlier reading are labelled as not re-read")
+
+# A DUPLICATE KEY IS SILENT. PyYAML keeps the last mapping entry and discards the
+# earlier one without a word, so a second "Upper Trinity GCD" block added by hand
+# simply vanished on load — the encoding looked done and no figure had moved.
+# Nothing else in this file would catch that, so it is checked directly against
+# the text rather than against the parsed mapping, which by then has lost the
+# evidence.
+_rule_keys = _re.findall(r'^  "([^"]+)":', open(
+    os.path.join(_REPO, "data", "water", "district_rules.yaml"), encoding="utf-8").read(), _re.M)
+_dupes = sorted({k for k in _rule_keys if _rule_keys.count(k) > 1})
+check(not _dupes, f"no district name appears twice in district_rules.yaml — PyYAML would keep only the last "
+                  f"and say nothing{('; found ' + ', '.join(_dupes)) if _dupes else ''}")
+check(len(_rule_keys) == len(_ruls),
+      f"and every key the file spells is a district the loader kept ({len(_rule_keys)} spelled, {len(_ruls)} loaded)")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

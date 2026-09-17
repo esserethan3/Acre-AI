@@ -47,8 +47,18 @@ PAUSE_S = 1.0
 TIMEOUT = 45
 UA = "acre-ai water research (python-requests; groundwater district rules discovery)"
 # Link text or href that a district uses for the page holding its rules.
+# WHAT A DISTRICT CALLS THE PAGE ITS DOCUMENTS SIT ON. This already admitted
+# "documents"; it did not admit the two other names for the same page, and two
+# districts were lost to that alone — both link an ordinary .pdf named
+# "District Rules", so nothing about the DOCUMENT filter was wrong. Uvalde
+# County UWCD keeps its rulebook on a page called "Downloads" and Lone Wolf
+# GWCD on one called "District Information", and the crawl never opened either.
+# Only names demonstrated to hold a rulebook are added; both rank generic, so
+# they are followed after every rules-named and rules-adjacent page and cannot
+# crowd one out of the page budget.
 RULES_PAGE = re.compile(r"\b(rules?|regulat\w*|govern\w*|ordinance\w*|by[- ]?laws?|management[- ]plan|"
-                        r"district[- ]rules|permit\w*|polic\w*|legal|documents?)\b", re.I)
+                        r"district[- ]rules|permit\w*|polic\w*|legal|documents?|downloads?|"
+                        r"district[- ]inform\w*)\b", re.I)
 # A candidate document: the district's own file, not a form or an agenda.
 DOC_EXT = re.compile(r"\.(pdf|docx?|rtf)(\?|$)", re.I)
 SKIP_TEXT = re.compile(r"\b(agenda|minutes|notice|newsletter|budget|audit|application|form|"

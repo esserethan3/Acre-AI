@@ -2684,7 +2684,32 @@
     "Scurry",
     "Sterling"
    ],
-   "documents":[],
+   "documents":[
+    {
+     "admitted_by":"the file extension in the URL",
+     "bytes":31653452,
+     "content_type":"application/pdf",
+     "found_on":"https://lonewolfgwcd.org/district-information/",
+     "last_modified":"Wed, 25 Oct 2023 15:51:20 GMT",
+     "link_text":"District Rules",
+     "names_itself_rules":true,
+     "served_content_type":null,
+     "status":200,
+     "url":"https://lonewolfgwcd.org/wp-content/uploads/2023/10/District-Rules.pdf"
+    },
+    {
+     "admitted_by":"the file extension in the URL",
+     "bytes":38792734,
+     "content_type":"application/pdf",
+     "found_on":"https://lonewolfgwcd.org/district-information/",
+     "last_modified":"Mon, 10 Nov 2025 19:52:11 GMT",
+     "link_text":"Management Plan",
+     "names_itself_rules":false,
+     "served_content_type":null,
+     "status":200,
+     "url":"https://lonewolfgwcd.org/wp-content/uploads/2025/11/LWGCD-Management-Plan-2025-2030-combined-2.pdf"
+    }
+   ],
    "kind":"groundwater conservation district",
    "looked_at":"2026-09-17",
    "pages":[
@@ -2692,6 +2717,11 @@
      "role":"home",
      "status":200,
      "url":"https://www.lonewolfgwcd.org/"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://lonewolfgwcd.org/district-information/"
     }
    ],
    "reachable":true,
@@ -5367,7 +5397,32 @@
     "Uvalde",
     "Zavala"
    ],
-   "documents":[],
+   "documents":[
+    {
+     "admitted_by":"the file extension in the URL",
+     "bytes":653992,
+     "content_type":"application/pdf",
+     "found_on":"https://www.uvaldecountyuwcd.org/downloads",
+     "last_modified":"Wed, 06 Dec 2023 19:55:57 GMT",
+     "link_text":"DISTRICT RULES",
+     "names_itself_rules":true,
+     "served_content_type":null,
+     "status":200,
+     "url":"https://www.uvaldecountyuwcd.org/files/4a6ce66f1/District+Rules+revised+11282023.pdf"
+    },
+    {
+     "admitted_by":"the file extension in the URL",
+     "bytes":1208703,
+     "content_type":"application/pdf",
+     "found_on":"https://www.uvaldecountyuwcd.org/downloads",
+     "last_modified":"Wed, 02 Aug 2023 17:26:38 GMT",
+     "link_text":"UCUWCD MANAGEMENT PLAN 2022-2027",
+     "names_itself_rules":false,
+     "served_content_type":null,
+     "status":200,
+     "url":"https://www.uvaldecountyuwcd.org/files/86e7afdd5/91922+Uvalde+Co.+UWCD+Management+Plan+2022-2027.pdf"
+    }
+   ],
    "kind":"groundwater conservation district",
    "looked_at":"2026-09-17",
    "pages":[
@@ -5375,6 +5430,11 @@
      "role":"home",
      "status":200,
      "url":"https://www.uvaldecountyuwcd.org/"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://www.uvaldecountyuwcd.org/downloads"
     }
    ],
    "reachable":true,
@@ -5690,7 +5750,7 @@
   "authorities_looked_at":86,
   "built":"2026-09-17",
   "directory":"data/water/gcd_directory.json",
-  "documents":285,
+  "documents":289,
   "method":"home page plus up to five pages the district's own navigation labels rules, regulations or regulatory, governing or government documents, ordinances, bylaws, a management plan, permitting, policies, legal or documents; the pages a link calls rules are followed first, then the rules-adjacent ones, then the generic; same site only; one request at a time with a pause; HTTP HEAD for each candidate's size. NOTHING IS DOWNLOADED and no rule is extracted.",
   "source":"each groundwater authority's own website, entered from the URL TWDB publishes for it",
   "unreachable":{
@@ -5713,9 +5773,9 @@
   },
   "version":"district-rule-docs-5",
   "what_a_candidate_is_not":"a candidate is a document the district's own page links under a rules-ish label. That is a lead, not a verified rule source: the file may be an old vintage, a summary, or a management plan rather than the adopted rules. Nothing enters data/water/district_rules.yaml until the text is read and the value is quoted with its rule number.",
-  "with_a_document_naming_itself_rules":62,
-  "with_any_candidate":63,
-  "with_no_candidate":23,
+  "with_a_document_naming_itself_rules":64,
+  "with_any_candidate":65,
+  "with_no_candidate":21,
   "with_no_candidate_means":"no document this crawl could see from those pages, not that the district publishes no rules; a district that posts its rules behind a search form, a viewer or a login is counted here"
  }
 }

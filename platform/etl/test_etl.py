@@ -12187,6 +12187,64 @@ check(len([n for n in _unread if n not in _brd_docs or _brd.recrawl_needed(_brd_
       f"{len([n for n in _unread if n not in _brd_docs or _brd.recrawl_needed(_brd_docs[n])])} of "
       f"{len(_unread)} unread districts are in scope for a re-crawl")
 
+# ---------------------------------------------------------------- Goliad County: the first per-acre cap in this store that is a function of well depth
+_go = _ruls.get("Goliad County Groundwater Conservation District") or {}
+check(_go.get("status") == "VERIFIED" and _go.get("production_limit_afy_per_acre") is None,
+      "Goliad County is VERIFIED with no single per-acre figure — the allowance depends on well depth")
+_gd = _go.get("by_well_depth_afy_per_acre") or {}
+check(len(_gd) == 4 and _gd.get("400 ft") == 0.375 and _gd.get("800 ft or below") == 1.0,
+      f"its depth table holds {len(_gd)} bands, from {_gd.get('400 ft')} af/ac shallow to {_gd.get('800 ft or below')} af/ac deep")
+# The fractions the district prints must survive as the fractions it printed.
+for _lbl, _num, _den in (("400 ft", 3, 8), ("400-600 ft", 1, 2), ("600-800 ft", 3, 4), ("800 ft or below", 1, 1)):
+    check(abs(_gd.get(_lbl, -1) - _num / _den) < 1e-12,
+          f"  {_lbl}: {_num}/{_den} acre-foot per acre per year, as printed")
+# The allowance must be monotonically increasing with depth — that is the whole point.
+_order = ["400 ft", "400-600 ft", "600-800 ft", "800 ft or below"]
+_vals = [_gd[k] for k in _order]
+check(all(a < b for a, b in zip(_vals, _vals[1:])),
+      "the allowance rises strictly with depth: " + " < ".join(str(v) for v in _vals))
+check("A shallow well is allowed LESS per acre, not more" in _go.get("the_allowance_rises_with_depth", "")
+      and "without its depth is meaningless" in _go["the_allowance_rises_with_depth"],
+      "and the entry says so plainly, because the intuitive reading is backwards")
+# Field placement, stated rather than silently chosen.
+check(_go.get("formula") and "step function of well depth" in _go["formula"],
+      "the rule is stored in formula, which is where a step function belongs")
+check("would overstate the allowance" in _go.get("why_the_figure_is_stored_as_a_formula", "")
+      and "would understate it" in _go["why_the_figure_is_stored_as_a_formula"],
+      "with the reason for not filing a single number given both ways")
+# Capacity against volume — the misreading this district invites most.
+_gpm_per_acre = 10.0
+_af_if_run_all_year = _gpm_per_acre * 525600.0 / 325851.0
+check(abs(_af_if_run_all_year - 16.13) < 0.01,
+      f"Goliad's 10 gpm per contiguous acre would be {_af_if_run_all_year:.2f} acre-feet per acre if run all year")
+check(_af_if_run_all_year / max(_vals) > 16.0
+      and "must never be read as the same permission" in _go.get("a_capacity_allowance_is_not_a_volume_allowance", ""),
+      f"— about {_af_if_run_all_year / max(_vals):.0f}x the largest volume allowance, and the entry keeps the two apart")
+# Timing flexibility is not extra water.
+check("borrows against the other two years and does not raise the three-year total"
+      in _go.get("three_year_permit_with_a_20_percent_single_year_flex", ""),
+      "the 20 per cent single-year flex is recorded as timing, not additional volume")
+# A permitted rate that a drawdown result can pull down is not a settled rate.
+check(_go.get("drawdown_limit_ft_at_permit_boundary") == 10
+      and "a ceiling that an interference result can pull down" in _go.get("drawdown_note", ""),
+      "the 10-foot boundary drawdown limit is recorded as able to curtail a permitted rate")
+check("outside the depth table and carries no stated figure" in _go.get("brackish_is_decided_case_by_case", ""),
+      "and brackish production is kept outside the table rather than given a borrowed number")
+# A contemplated moratorium is not a declared one.
+check("tells a reader such a thing can exist without saying whether one does" in _go.get("moratorium", ""),
+      "the moratorium is recorded as contemplated by the rules, with its existence unread")
+check("an invitation, not a curtailment" in _go.get("the_drought_plan_reaches_exempt_wells_only_by_invitation", ""),
+      "and the drought plan's reach over exempt wells is recorded as voluntary")
+# The source caveat has to be carried, not resolved away.
+check("reads like a redline" in _go.get("the_filename_says_markup_and_the_document_does_not", "")
+      and "Fifteenth Revision: February 19, 2024" in _go["the_filename_says_markup_and_the_document_does_not"],
+      "the 'markup' filename is recorded, with the evidence the document is the consolidated rules")
+check(_go.get("as_of") == "2024-02-19", "Goliad is recorded at its 19 February 2024 revision")
+# Two districts now express a per-acre limit as a formula rather than a flat number.
+_formula_districts = {n for n, r in _ruls.items() if r.get("formula")}
+check("Goliad County Groundwater Conservation District" in _formula_districts,
+      f"{len(_formula_districts)} district(s) carry a per-acre rule as a formula rather than a flat figure")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

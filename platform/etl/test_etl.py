@@ -13640,6 +13640,96 @@ check("not a fee this store asserts" in _flim2,
 check("says nothing about what any district charges" in _flim2,
       "  and says outright that it holds no charge")
 
+# ================================================================ TCEQ sanitary sewer overflows (build_sso.py)
+# The store exists to answer one narrow question honestly: has the collection
+# system in this county been overflowing, and was any of it about capacity?
+# Every check below defends the second half of that sentence.
+with open(os.path.join(_REPO, "data", "water", "sso.json"), encoding="utf-8") as _fh:
+    _sso_store = json.load(_fh)
+_ssm, _ssc, _sse = _sso_store["meta"], _sso_store["counties"], _sso_store["entities"]
+_sslim = " ".join(_ssm["limitations"])
+
+check(_ssm["incidents"] > 50000 and _sse and _ssc,
+      f"sanitary sewer overflows are held ({_ssm['incidents']:,} incidents, "
+      f"{len(_sse):,} entities, {len(_ssc)} counties)")
+check(sum(r["incidents"] for r in _ssc.values()) + _ssm["records_with_no_county"] == _ssm["incidents"],
+      "  and every incident lands in exactly one county or is counted as having none")
+check(sum(r["incidents"] for r in _sse.values()) == _ssm["incidents"],
+      "  and every incident lands under exactly one reporting entity")
+
+# ONLY INFILTRATION AND INFLOW IS ABOUT CAPACITY. This is the store's whole
+# reason to exist, so it is asserted from the data rather than from the prose.
+check(all(r["capacity_related_incidents"] == r["by_cause_class"].get("CAPACITY_WET_WEATHER", 0)
+          for r in list(_ssc.values()) + list(_sse.values())),
+      "the capacity-related count is exactly the wet-weather cause class, never a broader tally")
+check(all(r["capacity_related_incidents"] <= r["incidents"] for r in _ssc.values()),
+      "  and can never exceed the total")
+_cap_total = sum(r["capacity_related_incidents"] for r in _ssc.values())
+check(0 < _cap_total < sum(r["incidents"] for r in _ssc.values()) / 2,
+      f"  and is a minority of overflows, as the source bears out ({_cap_total:,}, "
+      f"{100 * _cap_total / _ssm['incidents']:.1f}%)")
+check("only one cause class is about capacity" in _sslim.lower()
+      and "grease blockage" in _sslim.lower(),
+      "the store says which causes are not about capacity, and names one")
+check("not a capacity figure" in _sslim.lower(),
+      "  and that an overflow is not a capacity figure at all")
+check("not a violation established" in _sslim.lower(),
+      "an incident is recorded as a report, not as a violation established against anyone")
+
+# UNITS ARE NOT CONVERTED, AND NOT EVERY REPORT IS A VOLUME.
+check(_ssm["incidents_reported_in_gallons"] + _ssm["incidents_not_reported_in_gallons"] == _ssm["incidents"],
+      "the gallons and non-gallons incidents account for every record")
+check(_ssm["incidents_not_reported_in_gallons"] > 0
+      and set(_ssm["reported_units"]) - {"GALLONS"},
+      f"  and some really are reported otherwise ({sorted(set(_ssm['reported_units']) - {'GALLONS'})})")
+check(all(k in _ssm["reported_units"] for k in ("POUNDS", "OPACITY")),
+      "  including units that are not volumes in any system")
+check("pounds and opacity are not volumes" in _sslim.lower() and "floor" in _sslim.lower(),
+      "  and the store says a gallons total is a floor, not a total of what spilled")
+check(all(r["incidents_reported_in_gallons"] + r["incidents_without_a_gallons_amount"] == r["incidents"]
+          for r in _ssc.values()),
+      "every county's gallons-reported and no-gallons counts add back to its incidents")
+
+# NO COORDINATES ANYWHERE. A county-level store that grew a latitude would be
+# a parcel claim waiting to happen.
+_ssblob = json.dumps(_sso_store)
+check(not _re.search(r'"(lat|lon|latitude|longitude|x|y)"\s*:', _ssblob),
+      "no coordinate field exists anywhere in the store")
+check("must not become a statement about any particular tract" in _sslim,
+      "  and the store says outright that it is not a tract finding")
+check("absence is not zero" in _sslim.lower() and len(_ssc) < _ssm["counties_in_texas"],
+      f"a county with nothing reported is absent rather than zero ({len(_ssc)} of {_ssm['counties_in_texas']})")
+
+# EVERY PUBLISHED CAUSE IS CLASSIFIED — an unclassified cause would silently
+# fall into the unstated bucket and could never be argued with.
+import build_sso as _bsso  # noqa: E402
+for _cause in _ssm["causes_as_published"]:
+    check(_cause == "(none given)" or _cause in _bsso.CAUSE_CLASS,
+          f"  cause {_cause[:38]!r} is classified by name, not swept into a default")
+check(set(_bsso.CAUSE_CLASS.values()) <= set(_ssm["cause_classes"]),
+      "every cause class the builder can assign has its meaning written down")
+
+# THE RENDERED CLAUSE.
+import sso as _ssomod  # noqa: E402
+_ssline = _ssomod.clause("Harris")
+check(_ssline and "county-wide" in _ssline,
+      "the clause says county-wide in so many words")
+check("not a capacity figure" in (_ssline or ""),
+      "  and refuses the capacity reading on the line itself")
+check(_ssomod.clause("Loving") is None and _ssomod.clause(None) is None,
+      "  and says nothing at all where nothing is reported, rather than printing a zero")
+
+# THE COUNTY MATRIX keeps the two questions apart.
+with open(os.path.join(_REPO, "data", "water", "county_coverage.json"), encoding="utf-8") as _fh:
+    _ccov = json.load(_fh)
+_ccnt = {k: sum(1 for c in _ccov["counties"].values() if (c.get(k) or 0) > 0)
+         for k in ("sso_reported", "sso_capacity_related")}
+check({d["key"] for d in _ccov["meta"]["datasets"]} >= {"sso_reported", "sso_capacity_related"},
+      "the county matrix carries both the reported and the capacity-related columns")
+check(0 < _ccnt["sso_capacity_related"] < _ccnt["sso_reported"],
+      f"  and the capacity column is the smaller one ({_ccnt['sso_capacity_related']} of "
+      f"{_ccnt['sso_reported']} counties)")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

@@ -87,6 +87,10 @@ DATASETS = (   # key, label, store file, how the county is found
      "the counties the district directory records for the district"),
     ("district_fee_rate_in_rules", "of those, whose rules state the rate themselves", "district_fees.json",
      "the counties the district directory records for the district"),
+    ("sso_reported", "counties with a sanitary sewer overflow reported to TCEQ", "sso.json",
+     "the county TCEQ recorded on the incident"),
+    ("sso_capacity_related", "of those, with at least one from infiltration and inflow", "sso.json",
+     "the county TCEQ recorded on the incident"),
 )
 
 
@@ -353,6 +357,20 @@ def count(cs: Counties) -> tuple[dict, dict]:
                 add("district_fee_rate_in_rules", n)
     if not df:
         notes["district_fee_finding"] = "store absent"
+    # Sanitary sewer overflows. The second column counts only counties with a
+    # wet-weather (infiltration and inflow) overflow, because that is the only
+    # cause here that is about capacity; a county full of grease blockages must
+    # not read as a county with a capacity problem.
+    so = _load("sso.json")
+    for name, r in ((so or {}).get("counties") or {}).items():
+        n = cs.named(name)
+        if not n or not r.get("incidents"):
+            continue
+        add("sso_reported", n)
+        if r.get("capacity_related_incidents"):
+            add("sso_capacity_related", n)
+    if not so:
+        notes["sso_reported"] = "store absent"
     return tally, notes
 
 

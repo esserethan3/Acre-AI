@@ -43,6 +43,7 @@ import dfcreports                                                          # noq
 import gwdbwell                                                            # noqa: E402
 import gwcontam
 import outfalls
+import sso as _sso
 import npdes                                                               # noqa: E402
 import dmrflow                                                             # noqa: E402
 import pwssources
@@ -113,6 +114,12 @@ def utilities_line(r: dict) -> str | None:
     tail = " — a CCN is an obligation to serve, not a main at the fence"
     if gas is not None:
         tail += "; a pipeline is a tap to negotiate, not a service line"
+    # The collection system's own record, at the only resolution it exists at.
+    # TCEQ's overflow reports carry a county and an operator and no coordinates,
+    # so this is said as county context or not at all.
+    spills = _sso.clause(r.get("parcel.county"))
+    if spills:
+        tail += f". {spills[0].upper()}{spills[1:]}"
     return " · ".join(bits) + tail
 
 

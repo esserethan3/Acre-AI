@@ -15039,6 +15039,51 @@ _hf_spec = _ilu4.spec_from_file_location(
 _hfmod = _ilu4.module_from_spec(_hf_spec)
 _hf_spec.loader.exec_module(_hfmod)
 
+# CI INSTALLS requirements.txt AND `requests` IS NOT IN IT. A module-level
+# `import requests` in httpfile made every builder that reads it unloadable on
+# the runner: nine green steps here and a red one there, for a dependency
+# nothing in the tested surface needs. Opening a remote file needs requests;
+# importing the module does not, and this proves it by loading these three
+# modules with `requests` BLOCKED — which is what the runner looks like.
+class _NoRequests:
+    """An import hook that makes `requests` unavailable, as CI's stack does."""
+
+    def find_module(self, name, path=None):                      # noqa: D102 - py<3.12 shim
+        return self if name == "requests" or name.startswith("requests.") else None
+
+    def find_spec(self, name, path=None, target=None):           # noqa: D102
+        if name == "requests" or name.startswith("requests."):
+            raise ImportError("no requests here, on purpose")
+        return None
+
+
+import importlib as _il_nr                                       # noqa: E402
+_blocked = _NoRequests()
+_saved_requests = {k: v for k, v in sys.modules.items()
+                   if k == "requests" or k.startswith("requests.")}
+for _k in list(_saved_requests):
+    del sys.modules[_k]
+sys.meta_path.insert(0, _blocked)
+try:
+    for _modname, _relpath in (("_nr_httpfile", "httpfile.py"),
+                               ("_nr_gam_props", "build_gam_properties.py"),
+                               ("_nr_gam_cprops", "build_gam_county_properties.py"),
+                               ("_nr_plans", "fetch_district_mgmt_plans.py")):
+        _s = _ilu4.spec_from_file_location(
+            _modname, os.path.join(_REPO, "platform", "bulk", _relpath))
+        _m = _ilu4.module_from_spec(_s)
+        try:
+            _s.loader.exec_module(_m)
+            check(True, f"{_relpath} imports with `requests` unavailable — the runner's stack")
+        except ImportError as _e:
+            check(False, f"{_relpath} needs `requests` at import time ({_e}); CI installs "
+                         "requirements.txt, which does not carry it, so this module cannot load "
+                         "there")
+finally:
+    sys.meta_path.remove(_blocked)
+    sys.modules.update(_saved_requests)
+    _il_nr.invalidate_caches()
+
 _reqs, _peak = _hfmod.plan(1497566169)
 check(_reqs == 179 and abs(_peak - 8.388608) < 1e-6,
       "a sequential pass over the northern Carrizo-Wilcox archive is 179 block reads, and the "

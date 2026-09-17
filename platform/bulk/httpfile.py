@@ -31,8 +31,6 @@ from __future__ import annotations
 import io
 import os
 
-import requests
-
 DEFAULT_BLOCK = 8 * 1024 * 1024      # bytes fetched per refill
 DEFAULT_TIMEOUT = 120
 RETRIES = 4
@@ -47,6 +45,13 @@ class HttpFile(io.RawIOBase):
 
     def __init__(self, url: str, session=None, user_agent: str = "",
                  block: int = DEFAULT_BLOCK, timeout: int = DEFAULT_TIMEOUT):
+        # REQUESTS IS IMPORTED HERE, NOT AT THE TOP. CI installs requirements.txt
+        # and requests is not in it, so a module-level import made every builder
+        # that reads this file unloadable on the runner — nine green steps here
+        # and a red one there, for a dependency nothing in the tested surface
+        # needs. Opening a remote file needs it; importing the module, and the
+        # pure arithmetic in plan(), do not.
+        import requests
         super().__init__()
         self.url = url
         self.block = int(block)

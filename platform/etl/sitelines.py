@@ -50,6 +50,7 @@ import evaporation                                                          # no
 import pwsarea                                                              # noqa: E402
 import pwsrestrict                                                          # noqa: E402
 import waterloss                                                            # noqa: E402
+import conservation                                                         # noqa: E402
 import wateruse                                                           # noqa: E402
 import gwpumpage                                                          # noqa: E402
 import usgsgw                                                             # noqa: E402
@@ -2091,8 +2092,13 @@ def water_system_line(r: dict) -> str | None:
     (pwsarea.py over TWDB's provisional water service boundaries, read at
     render time from location.lat, location.lon), with that system's own
     SDWIS inventory, said beside the CCN the utilities line carries
-    (parcel.water_ccn). A mapped area is where a utility reports serving —
-    never a will-serve, an available-capacity figure or a tap."""
+    (parcel.water_ccn), then that system's drought restrictions, TWDB water
+    loss audit, TWDB conservation reporting (conservation.py: the total GPCD
+    the system reported, the goals it set for itself, the practices it
+    reported implementing and which TWDB reports it must file) and UCMR
+    results. A mapped area is where a utility reports serving — never a
+    will-serve, an available-capacity figure or a tap; a reported GPCD is
+    municipal per-capita use and a GPCD goal is not a limit."""
     lat, lon = r.get("location.lat"), r.get("location.lon")
     if lat is None or lon is None:
         return None
@@ -2114,7 +2120,7 @@ def water_system_line(r: dict) -> str | None:
         facts = pwsarea.describe_system(s)
         when = f", boundary updated {a['updated']}" if a.get("updated") else ""
         flag = "" if a["active"] else " (TWDB flags the boundary inactive)"
-        parts.append(f"{a['pwsid']} {a['name']}{flag}{when}" + (f" — SDWIS: {facts}" if facts else " — no SDWIS inventory record read") + pwsrestrict.clause(a["pwsid"]) + waterloss.clause(a["pwsid"]) + ucmrresults.clause(a["pwsid"]))
+        parts.append(f"{a['pwsid']} {a['name']}{flag}{when}" + (f" — SDWIS: {facts}" if facts else " — no SDWIS inventory record read") + pwsrestrict.clause(a["pwsid"]) + waterloss.clause(a["pwsid"]) + conservation.clause(a["pwsid"]) + ucmrresults.clause(a["pwsid"]))
     more = f"; {len(areas) - 2} more overlapping area{'s' if len(areas) > 3 else ''} not listed" if len(areas) > 2 else ""
     sv = pwsarea.systems_meta().get("retrieved")
     return (f"water system: the centroid lies inside the mapped service area of {'; and of '.join(parts)}{more} "

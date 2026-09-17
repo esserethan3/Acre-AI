@@ -13291,6 +13291,102 @@ check(not _dpm["plants_without_coordinates"],
 check(all(25.5 <= p["lat"] <= 36.6 and -107.0 <= p["lon"] <= -93.4 for p in _dpl if p["lat"]),
       "and every one of them falls inside Texas")
 
+# ------------------------------- PUC-rate-regulated water and sewer utilities
+# Who has a filed tariff, keyed by the certificate number the CCN service-area
+# overlays already use. The danger this store has to avoid is the leap from
+# "a tariff exists" to "the tariff says X" or "the utility will serve you".
+_pu = json.load(open(os.path.join(_REPO, "data", "water", "puc_water_utilities.json"), encoding="utf-8"))
+_pum, _puu = _pu["meta"], _pu["utilities"]
+check(_pum["version"] == "puc-water-utilities-1", "the PUC utility register is built and versioned")
+check(len(_puu) > 400, f"it holds every investor-owned water and sewer utility PUC lists ({len(_puu)})")
+check(all(k == u["ccn_no"] and k for k, u in _puu.items()),
+      "every utility is keyed by PUC's own CCN number and carries it")
+check("Investor-Owned Utility" in _pum["puc_definition"],
+      "PUC's own definition of an IOU is quoted rather than paraphrased")
+
+# THE JOIN IS BY NUMBER AND WAS MEASURED, NOT ASSERTED.
+_j = _pum["ccn_join"]
+check("identifier match, never a name match" in _j["method"], "the join is stated as an identifier match")
+check(_j["either_layer"] + _j["neither_layer"] == len(_puu),
+      f"every utility either joins a held CCN layer or is counted as not joining "
+      f"({_j['either_layer']} + {_j['neither_layer']} = {len(_puu)})")
+check(_j["either_layer"] > len(_puu) * 0.9,
+      f"and the great majority join by number ({_j['either_layer']} of {len(_puu)})")
+check(_j["neither_layer"] == len(_j["unjoined_ccns"]),
+      "the ones that do not join are listed, not just counted")
+check("nothing here matches such a utility to a polygon by name" in _j["what_a_miss_means"],
+      "  and a miss is left as a miss rather than closed by a name match")
+# The join flags on the records must agree with the overlays that are actually held.
+_ccnw = {str(f["properties"].get("CCN_NO")).strip() for f in json.load(
+    open(os.path.join(_REPO, "data", "overlays", "ccn_water.geojson"), encoding="utf-8"))["features"]}
+_bad_join = [u["ccn_no"] for u in _puu.values()
+             if u["ccn_in_water_service_area_layer"] != (u["ccn_no"] in _ccnw)]
+check(not _bad_join, f"each record's water-layer flag matches the overlay actually on disk ({_bad_join[:3] or 'all agree'})")
+
+# A TARIFF EXISTS IS NOT WHAT THE TARIFF SAYS.
+_plim = " ".join(_pum["limitations"])
+check("carries no rate, no tariff sheet, no connection or impact fee and no capacity figure" in _plim,
+      "the store states that it holds no rate, fee or capacity figure")
+check("That a tariff is on file is not what the tariff says" in _plim,
+      "  and draws the line between a tariff existing and its contents")
+check("not a commitment to serve any project" in _plim and "not a statement that the utility has capacity" in _plim,
+      "and rules out the service and capacity readings")
+check(all("not a commitment to serve" in u["what_this_means"] for u in _puu.values()),
+      "every record repeats that on its own")
+_rate_words = ("rate", "tariff_amount", "gallons", "fee", "charge", "mgd", "gpd", "capacity")
+_leaked = sorted({k for u in _puu.values() for k in u if k in _rate_words})
+check(not _leaked, f"no record carries a field that would read as a rate or a capacity ({_leaked or 'none'})")
+
+# ABSENCE FROM THIS REGISTER IS AN ANSWER, NOT A GAP.
+check("A CCN held by a city, district or water supply corporation is NOT in this register" in _plim,
+      "a municipal or district CCN is absent by definition and the store says so")
+check("Absence from this file is therefore an answer about the kind of holder, not missing data" in _plim,
+      "  so absence is not read as missing data")
+check(len(_ccnw) > len(_puu),
+      f"which the numbers bear out: {len(_ccnw)} water CCN polygons against {len(_puu)} rate-regulated utilities")
+
+# NO CONTACT DETAILS. The exclusion is a stated rule and the values are gone.
+check(set(_pum["contact_fields_excluded"]) >= {"rp_individual", "email", "business_phone"},
+      "the contact fields PUC publishes are named as excluded")
+_blob = json.dumps(_puu)
+for _f in ("rp_individual", "email", "business_phone", "offical_address_1"):
+    check(f'"{_f}"' not in _blob, f"and no utility record carries a {_f} field")
+check(not _re.search(r"[\w.+-]+@[\w-]+\.[\w.]+", _blob), "no email address appears in any record")
+check(not _re.search(r"\b\d{3}[-.)\s]\d{3}[-.]\d{4}\b", _blob), "and no phone number does either")
+check("Some utility legal names ARE personal names" in _plim,
+      "the store explains why a person's name can still appear as a utility's legal name")
+check("no contact details accompany it" in _plim, "  and that nothing accompanies it")
+
+# ONE ROW PER TRADING NAME: a second row is another DBA, not a duplicate to drop.
+check("carries one row per trading name" in _plim,
+      "the register's one-row-per-DBA shape is recorded")
+check("discarding the later row would throw away a real trading name" in _plim,
+      "  with the reason the rows are merged rather than deduplicated")
+_multi = _pum["ccns_with_more_than_one_row"]
+check(_multi, f"CCNs with more than one row are reported ({len(_multi)})")
+for _m in _multi:
+    _u = _puu[_m["ccn_no"]]
+    check(len(_u["dba_names"]) > 1 and _u["dba_names"] == _m["dba_names_merged"],
+          f"CCN {_m['ccn_no']} keeps both trading names ({_u['dba_names']})")
+check(_pum["rows_in_feed"] - len(_puu) == sum(1 for _ in _multi),
+      f"the rows PUC served account for the utilities held plus the merged extras "
+      f"({_pum['rows_in_feed']} - {len(_puu)} = {len(_multi)})")
+
+# Counties resolve, and a county here is where PUC records the utility.
+check(not _pum["county_unmatched"],
+      f"every county PUC names resolves to the roster ({_pum['county_unmatched'] or 'none unmatched'})")
+_canon4 = {f["properties"]["name"] for f in json.load(
+    open(os.path.join(_REPO, "data", "boundaries", "tx_counties.geojson"), encoding="utf-8"))["features"]}
+check({c for u in _puu.values() for c in u["counties"]} <= _canon4,
+      "and no utility lists a county Texas does not have")
+check("not a measured service-area boundary" in _plim,
+      "a county in the register is not passed off as a measured service area")
+# The register that was deliberately not taken, and why.
+check(_pum["not_ingested"]["dataset"].endswith("iuez-sv34.json") and "not water supply" in _pum["not_ingested"]["why_not"],
+      "the submetering register is recorded as deliberately not ingested, with the reason")
+check("named ccn_no but PUC labels it a Registration Number" in _pum["not_ingested"]["why_not"],
+      "  including that its key field is not the same identifier despite the column name")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

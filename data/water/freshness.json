@@ -547,7 +547,7 @@
    "basis":"observed",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_gcd_directory.py --build",
-   "bytes":270083,
+   "bytes":270132,
    "derived":false,
    "failures":{},
    "note":"",

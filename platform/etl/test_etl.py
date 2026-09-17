@@ -11630,6 +11630,51 @@ check("an exemption from PERMITTING, not evidence that the water is unlimited"
 check("SHALL impose" in _pn.get("export", "") and "was not read here" in _pn["export"],
       "Panola's transport fee is recorded as mandatory in principle with its actual rate unread")
 
+# Terrell shares a drafting template with Panola — Rules 7.1 and 7.2 are word for word — which is
+# a reason to check where they differ, not to assume they match. They differ on the two things a
+# site read turns on: the exemption and the spacing mechanism.
+import math as _math2
+_tc = _ruls.get("Terrell County Groundwater Conservation District") or {}
+_pn2 = _ruls.get("Panola County Groundwater Conservation District") or {}
+check(_tc.get("status") == "NO_CAP" and _tc.get("production_limit_afy_per_acre") is None,
+      "Terrell sets no per-acre or absolute production figure")
+check("word for word Panola County's" in _tc.get("shares_a_template_with_panola", "")
+      and "check where they DIFFER" in _tc["shares_a_template_with_panola"],
+      "and the shared template is recorded as a reason to compare, not to copy")
+# The exemption: same 25,000 figure, attached to different limbs in the two districts.
+check(_tc.get("exempt_gpd") == 25000 and _pn2.get("exempt_gpd") == 25000,
+      "both districts carry a 25,000 gpd permit threshold")
+check(_tc.get("domestic_limb_has_no_capacity_condition") is True
+      and not _pn2.get("domestic_limb_has_no_capacity_condition"),
+      "but only Terrell's domestic limb is unconditional — Panola's caps domestic use at 17 gpm "
+      "or 25,000 gpd, and the flag keeps the two apart")
+check("null would have claimed this district has no permit threshold at all, which is false"
+      in _tc.get("which_limbs_the_25000_binds", ""),
+      "with the reason the field is not simply blanked written down")
+check("a commercial or utility use cannot reach this exemption however small the well"
+      in _tc.get("what_actually_bounds_the_domestic_exemption", "").lower()
+      or "commercial or utility use cannot reach this exemption"
+      in _tc.get("what_actually_bounds_the_domestic_exemption", ""),
+      "and what really bounds an unconditional exemption — the definition of domestic use — recorded")
+# Spacing by casing size, and the cliff between the first two bands.
+_sp = _tc.get("spacing_by_casing_size", "")
+check(all(_b in _sp for _b in ("150 feet", "1,200 feet", "1,800 feet", "2,400 feet")),
+      "all four of Terrell's casing-size spacing bands are recorded")
+check(1200 / 150 == 8.0 and "multiplies the well-to-well distance by eight"
+      in _tc.get("the_spacing_band_jump_is_eightfold", ""),
+      "and the 5-to-6-inch step is recomputed as the eightfold jump it is")
+_circle = _math2.pi * 2400 ** 2 / 43560
+check(abs(_circle - 415) < 1 and "about 415 acres" in _tc["the_spacing_band_jump_is_eightfold"],
+      f"the top band's 2,400 ft separation describes a {_circle:,.0f}-acre exclusion circle, recomputed")
+check("a siting constraint rather than a volume one" in _tc["the_spacing_band_jump_is_eightfold"]
+      and "not an allocation" in _tc["the_spacing_band_jump_is_eightfold"],
+      "kept as a siting constraint, with the acreage named as exclusion geometry and not an allocation")
+# The two districts regulate spacing by different quantities entirely.
+check("casing" in _sp.lower() and "gallon per minute"
+      in (_pn2.get("spacing_scales_with_capacity") or "").lower(),
+      "Terrell spaces on casing diameter where Panola spaces on pumping capacity — same template, "
+      "different mechanism")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

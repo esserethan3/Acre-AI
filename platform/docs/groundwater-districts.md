@@ -14,10 +14,10 @@ Between them their mapped boundaries cover **225 of the 254 counties**. The rest
 |---|---|---|
 | VERIFIED | 26 | the district's own rule text was read and the value is quoted with its rule |
 | PARTIAL | 1 | the rules were read and set a per-acre cap, but the figure sits in a table not yet extracted |
-| NO_CAP | 23 | the rules were read and set no per-acre production cap — **not** "production is unlimited" |
+| NO_CAP | 24 | the rules were read and set no per-acre production cap — **not** "production is unlimited" |
 | REPORTED | 4 | a secondary source or the district's summary states it; the rule text has not been read here |
 | SOURCE_INCOMPLETE | 1 | what was located is only part of the rule set — read, but it cannot answer the production question, and that is not the same as no cap |
-| NOT_RESEARCHED | 46 | nobody here has read this district's rules |
+| NOT_RESEARCHED | 45 | nobody here has read this district's rules |
 
 Topic coverage across all 101 authorities — a blank is a rule nobody here has read, never a rule the district does not have:
 
@@ -25,11 +25,11 @@ Topic coverage across all 101 authorities — a blank is a rule nobody here has 
 |---|---:|---:|
 | production limit | 29 | 72 |
 | spacing / tract size | 10 | 91 |
-| permit threshold | 53 | 48 |
-| curtailment / moratorium | 8 | 93 |
-| export | 54 | 47 |
+| permit threshold | 54 | 47 |
+| curtailment / moratorium | 9 | 92 |
+| export | 55 | 46 |
 | management zones | 1 | 100 |
-| adopted / amended | 53 | 48 |
+| adopted / amended | 54 | 47 |
 
 ## The backlog, by authority
 
@@ -87,6 +87,7 @@ Topic coverage across all 101 authorities — a blank is a rule nobody here has 
 | Permian Basin Underground Water Conservation District | 3 | NO_CAP | spacing / tract size, permit threshold, curtailment / moratorium, export, adopted / amended | [Rules of The Permian Basin Underground Water Conservation Di](https://www.pbuwcd.com/files/a57b9a588/2025+PBUWCD+Rules.pdf) | read the remaining topics | [district site](http://www.pbuwcd.com/) |
 | Rusk County Groundwater Conservation District | 5 | NO_CAP | spacing / tract size, permit threshold, curtailment / moratorium, adopted / amended | [Rusk County Groundwater Conservation District Rules, adopted](https://www.rcgcd.org/uploads/cms/nav-12-699349616bdfe.pdf) | read the remaining topics | [district site](http://www.rcgcd.org/) |
 | Sterling County Underground Water Conservation District | 3 | NO_CAP | permit threshold, export, adopted / amended | [Rules of the Sterling County UWCD, adopted March 09, 2026](https://sterlingcountyuwcd.org/) | read the remaining topics | [district site](http://www.sterlinguwcd.org/) |
+| Terrell County Groundwater Conservation District | 4 | NO_CAP | permit threshold, curtailment / moratorium, export, adopted / amended | [Terrell County Groundwater Conservation District Rules, effe](https://www.co.terrell.tx.us/upload/page/6319/TCGCD Rules as Amended September 3 2025 STAMPED.pdf) | read the remaining topics | [district site](http://www.co.terrell.tx.us/) |
 | Fayette County Groundwater Conservation District | 5 | REPORTED | production limit, permit threshold, export, adopted / amended | [Fayette County Groundwater District, May 4 2026 Approved Rul](https://fayettecountygroundwater.com/) | read the district's own rule text | [district site](http://www.fayettecountygroundwater.com/) |
 | Lone Star Groundwater Conservation District | 4 | REPORTED | permit threshold, export, adopted / amended | [Rules of the Lone Star GCD, adopted 8 September 2020, amende](https://lonestargcd.org/forms-documents/) | read the district's own rule text | [district site](https://www.lonestargcd.org/) |
 | Lost Pines Groundwater Conservation District | 6 | REPORTED | production limit, permit threshold, export, adopted / amended | [Lost Pines GCD Rules Guide (6 August 2024)](https://lostpineswater.org/) | read the district's own rule text | [district site](http://www.lostpineswater.org/) |
@@ -135,7 +136,6 @@ Topic coverage across all 101 authorities — a blank is a rule nobody here has 
 | Southern Trinity Groundwater Conservation District | 6 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](https://southerntrinitygcd.org/) |
 | Southwestern Travis County Groundwater Conservation District | 2 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](https://swtcgcd.com/) |
 | Starr County Drainage and Groundwater Conservation District | 3 | NOT_RESEARCHED | — | — | locate and read the district's rules | [TCEQ contact list](https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=14) |
-| Terrell County Groundwater Conservation District | 4 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](http://www.co.terrell.tx.us/) |
 | Uvalde County Underground Water Conservation District | 3 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](http://www.uvaldecountyuwcd.org/) |
 | Wes-Tex Groundwater Conservation District | 2 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](http://www.westexgcd.org/) |
 

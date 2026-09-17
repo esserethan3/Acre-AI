@@ -10,6 +10,8 @@ Between them their mapped boundaries cover **225 of the 254 counties**. The rest
 
 ## Where the reading stands
 
+**70 of 101 authorities are encoded** — they have an entry in `data/water/district_rules.yaml`. Of those, **69 count as rules held**: the entry answers whether the district sets a per-acre production limit. The remaining 1 is SOURCE_INCOMPLETE — encoded, read, and still unable to answer that question, which is not the same as having no limit. **31 are VERIFIED**, meaning the district's own rule text was read here and the value is quoted with its rule number; the others rest on a secondary source, an unextracted table, or a reading that found no cap. 69 held + 31 not researched + 1 incomplete = 101.
+
 | Rules status | Authorities | What it means |
 |---|---|---|
 | VERIFIED | 31 | the district's own rule text was read and the value is quoted with its rule |

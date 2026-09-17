@@ -160,6 +160,27 @@ def render(rs: list[dict], meta: dict) -> str:
     A("")
     A("## Where the reading stands")
     A("")
+    # Three counts that are routinely confused, so all three are stated and
+    # the arithmetic tying them together is shown. ENCODED is how many
+    # authorities have an entry in district_rules.yaml at all; RULES HELD is
+    # how many of those entries actually answer the production question;
+    # VERIFIED is how many had their own rule text read. A SOURCE_INCOMPLETE
+    # entry is encoded but NOT held: part of its rule set was located and read,
+    # and that part cannot say what the district's production limit is.
+    _encoded = n - by_status.get("NOT_RESEARCHED", 0)
+    _incomplete = by_status.get("SOURCE_INCOMPLETE", 0)
+    _held = _encoded - _incomplete
+    A(f"**{_encoded} of {n} authorities are encoded** — they have an entry in "
+      f"`data/water/district_rules.yaml`. Of those, **{_held} count as rules held**: "
+      f"the entry answers whether the district sets a per-acre production limit. "
+      f"The remaining {_incomplete} is SOURCE_INCOMPLETE — encoded, read, and still unable to "
+      f"answer that question, which is not the same as having no limit. "
+      f"**{by_status.get('VERIFIED', 0)} are VERIFIED**, meaning the district's own rule text was "
+      f"read here and the value is quoted with its rule number; the others rest on a "
+      f"secondary source, an unextracted table, or a reading that found no cap. "
+      f"{_held} held + {by_status.get('NOT_RESEARCHED', 0)} not researched + {_incomplete} "
+      f"incomplete = {n}.")
+    A("")
     A("| Rules status | Authorities | What it means |")
     A("|---|---|---|")
     meanings = {"VERIFIED": "the district's own rule text was read and the value is quoted with its rule",

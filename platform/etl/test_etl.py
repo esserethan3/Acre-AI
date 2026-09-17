@@ -12686,6 +12686,52 @@ check(hasattr(_drd, "fetchguard"), "the rules crawler imports the guard")
 check(_drd.VERSION == "district-rule-docs-5",
       f"the crawler records the version that checks its bodies ({_drd.VERSION})")
 
+# --------------------------------- encoded vs rules held vs verified
+# Three counts that get confused, including by a commit message in this
+# repository's own history which said "70 of 101 authorities now carry rules"
+# when 70 was the ENCODED count and 69 were held. They are asserted from live
+# data rather than pinned, so they stay true as coverage grows.
+_dir = json.load(open(os.path.join(_REPO, "data", "water", "gcd_directory.json"), encoding="utf-8"))
+_dstat = {}
+for _x in _dir["districts"]:
+    _dstat[_x["rules_status"]] = _dstat.get(_x["rules_status"], 0) + 1
+_n_auth = len(_dir["districts"])
+_n_encoded = _n_auth - _dstat.get("NOT_RESEARCHED", 0)
+_n_incomplete = _dstat.get("SOURCE_INCOMPLETE", 0)
+_n_held = _n_encoded - _n_incomplete
+check(len(_ruls) == _n_encoded,
+      f"every encoded authority has a district_rules.yaml entry ({len(_ruls)} == {_n_encoded})")
+check(_n_held + _dstat.get("NOT_RESEARCHED", 0) + _n_incomplete == _n_auth,
+      f"held + not researched + incomplete = {_n_auth}, the whole directory")
+check(_n_held <= _n_encoded,
+      "rules held is never more than encoded — SOURCE_INCOMPLETE is encoded but not held")
+check(_dstat.get("VERIFIED", 0) <= _n_held,
+      "verified is never more than held — every verified entry answers the question")
+# A SOURCE_INCOMPLETE entry must say WHY it cannot answer, or the status is
+# indistinguishable from NO_CAP, which would read as "no limit".
+for _nm, _r in _ruls.items():
+    if _r.get("status") != "SOURCE_INCOMPLETE":
+        continue
+    check(_r.get("production_limit_afy_per_acre") is None,
+          f"{_nm[:28]}: SOURCE_INCOMPLETE carries no per-acre figure")
+    check(len((_r.get("basis") or "")) > 80,
+          f"  and says at length why what was located cannot answer the question")
+# Both published pages must state all three counts, not just one.
+_gdoc = open(os.path.join(_REPO, "platform", "docs", "groundwater-districts.md"), encoding="utf-8").read()
+check(f"**{_n_encoded} of {_n_auth} authorities are encoded**" in _gdoc,
+      "the generated table states the encoded count")
+check(f"**{_n_held} count as rules held**" in _gdoc,
+      "  and the held count, which is the smaller one")
+check(f"**{_dstat.get('VERIFIED', 0)} are VERIFIED**" in _gdoc,
+      "  and the verified count, which is smaller again")
+check(f"{_n_held} held + {_dstat.get('NOT_RESEARCHED', 0)} not researched + {_n_incomplete} incomplete = {_n_auth}"
+      in _gdoc, "  and shows the arithmetic that ties them to the directory")
+_wcov = open(os.path.join(_REPO, "platform", "docs", "water-coverage.md"), encoding="utf-8").read()
+check("count as rules held" in _wcov and "are **encoded**" in _wcov,
+      "the hand-maintained coverage page keeps encoded and held apart too")
+check(f"{_n_held} held + {_dstat.get('NOT_RESEARCHED', 0)} unread + {_n_incomplete} incomplete = {_n_auth}"
+      in _wcov, "  and carries the same arithmetic, so drift between them shows up here")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

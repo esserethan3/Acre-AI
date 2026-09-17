@@ -15274,6 +15274,53 @@ if os.path.exists(_mp_path):
           "every plan reclassified as a scan keeps its PDF, because OCR needs the pixels and the "
           f"text beside it is a cover sheet ({len(_thin)} plan(s))")
 
+# ================================================================ Clear Fork: a district with no website at all
+# The first authority encoded here whose rules were recovered although TWDB's
+# directory lists NO website for it. Nothing could be crawled, so the entry sat
+# NOT_RESEARCHED — not because the rules were absent but because the district
+# publishes nothing itself. The rulebook is an attachment inside the management
+# plan TWDB hosts and approved, and these checks hold the encoding to what that
+# document actually says.
+_cf = _ruls.get("Clear Fork GCD") or {}
+check(bool(_cf), "Clear Fork GCD is encoded in district_rules.yaml")
+check(_cf.get("status") == "VERIFIED" and _cf.get("production_limit_afy_per_acre") == 3,
+      f"  VERIFIED at three acre-feet per contiguous surface acre (Rule 3.4), got "
+      f"{_cf.get('status')} / {_cf.get('production_limit_afy_per_acre')}")
+# THE SCOPE LIMIT IS THE POINT. Chapter 3 caps NON-EXEMPT wells; the exemption
+# has its own test. A reader who adds the two, or swaps one for the other,
+# overstates what an exempt domestic well may take or understates a permit.
+check("permit" in (_cf.get("the_cap_binds_PERMITTED_wells_not_every_well") or "").lower(),
+      "  and the entry says the cap binds permitted wells, not every well")
+# BOTH conditions, not either. A domestic well on ten acres or fewer is not
+# exempt here however small its pump.
+_ex = _cf.get("the_exemption_needs_BOTH_the_acreage_and_the_capacity") or ""
+check(_cf.get("exempt_gpd") == 25000 and _cf.get("min_tract_acres") == 10
+      and "Both conditions must hold" in _ex,
+      f"  the exemption needs a tract over 10 acres AND incapacity past 25,000 gpd, and the "
+      f"entry says both conditions must hold ({_cf.get('min_tract_acres')} ac / "
+      f"{_cf.get('exempt_gpd')} gpd)")
+# The consequence, spelled out, because this is the half a reader drops: a
+# small tract is not rescued by a small pump.
+check("ten acres or fewer is not exempt" in _ex,
+      "  and it names the case that follows — a domestic well on ten acres or fewer is not exempt here")
+# The spacing table is the figure set that two OCR passes lost. All four rows
+# must be present, or the entry is claiming a table it does not carry.
+_sp = _cf.get("spacing") or ""
+check(all(t in _sp for t in ("25 gpm", "350", "175-300", "500", "750")),
+      "  the spacing table carries all four rows, not just the headings OCR could read")
+# NO_CAP's rule in reverse: a fee is not a limit. Chapter 9 prices export and
+# caps nothing, and the entry must not let a charge read as a ceiling.
+check("not a limit" in (_cf.get("there_is_no_volumetric_export_CAP") or ""),
+      "  and the export fee is recorded as a charge, not a volumetric cap")
+# Two gaps stated rather than smoothed.
+check(_cf.get("an_internal_cross_reference_does_not_resolve") and
+      _cf.get("a_newer_version_may_exist_and_is_not_held"),
+      "  the dangling Rule 9.8 reference and the unknowable currency are both recorded")
+# Provenance: the plan this was read out of, by the hash the fetcher stored.
+check(_cf.get("source_sha256") == "3fecb4da5f3e6eefd336659d0baa3330a1e8914209bae7b1735e86a27e2cd455"
+      and "twdb.texas.gov" in (_cf.get("source_url") or ""),
+      "  and it names the state's copy of the plan it was read from, by hash")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

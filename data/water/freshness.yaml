@@ -244,6 +244,12 @@ stores:
     basis: undeclared
     recheck_days: 180
     builder: "python3 platform/bulk/build_water_districts.py"
+  watershed_plans.json:
+    source: TCEQ watershed protection plans (Clean Water Act 319 nonpoint source program)
+    source_cadence: undeclared
+    basis: undeclared
+    recheck_days: 180
+    builder: "python3 platform/bulk/build_watershed_plans.py"
   water_rights.json:
     source: TCEQ water rights database
     source_cadence: undeclared

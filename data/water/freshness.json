@@ -6,12 +6,12 @@
    "FRESH":28,
    "NO_DATE":2,
    "ONE_OFF":5,
-   "UNDECLARED":12
+   "UNDECLARED":13
   },
   "declarations":"data/water/freshness.yaml",
   "failures_read_from":"the fetchers' own manifests under data/water/raw/, which are not in git; where they are absent the failures recorded in this file at the last build are carried forward, so a checkout that never ran the fetchers reports the known gaps rather than none",
   "note":"published, retrieved and refreshed are three different dates and are never merged. A recheck interval is this platform's decision, not the source's promise.",
-  "stores":48
+  "stores":49
  },
  "stores":[
   {
@@ -321,6 +321,28 @@
    "store":"water_rights.json",
    "superseded_by":"",
    "version":"wr-1"
+  },
+  {
+   "age_days":0,
+   "basis":"undeclared",
+   "basis_note":"",
+   "builder":"python3 platform/bulk/build_watershed_plans.py",
+   "bytes":43255,
+   "derived":false,
+   "failures":{},
+   "note":"",
+   "one_off":false,
+   "present":true,
+   "published":"",
+   "recheck_days":180,
+   "refreshed":"2026-09-17",
+   "retrieved":"2026-09-17",
+   "source":"TCEQ watershed protection plans (Clean Water Act 319 nonpoint source program)",
+   "source_cadence":"undeclared",
+   "status":"UNDECLARED",
+   "store":"watershed_plans.json",
+   "superseded_by":"",
+   "version":"watershed-plans-1"
   },
   {
    "age_days":1,
@@ -1062,7 +1084,7 @@
    "basis":"not a source \u2014 rebuild it whenever any store above is refreshed",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_water_county_coverage.py",
-   "bytes":158918,
+   "bytes":171853,
    "derived":true,
    "failures":{},
    "note":"",

@@ -33,6 +33,7 @@ import designstorm                                                          # no
 import floodstages                                                          # noqa: E402
 import disposal                                                             # noqa: E402
 import capturezones
+import watershedplans
 import bracs
 import swapwatershed                                                        # noqa: E402
 import ters                                                                # noqa: E402
@@ -2314,9 +2315,13 @@ def source_water_protection_line(r: dict) -> str | None:
     surface-water assessment watershed (swapwatershed.py over
     data/overlays/swap_watersheds.geojson) the centroid drains within, the
     reservoir it drains to and whether it sits in the area of primary
-    influence. Delineations TCEQ uses to plan protection of a system's
-    source — never a restriction on the parcel, a finding about its water
-    or runoff, service, or anything about a private well."""
+    influence; then any Clean Water Act §319 watershed protection plan whose
+    project area contains the centroid (watershedplans.py over
+    data/overlays/watershed_plans.geojson), with its sponsor, local lead and
+    EPA acceptance date. Delineations TCEQ uses to plan protection of a
+    system's source, and a voluntary plan local partners wrote — never a
+    restriction on the parcel, a finding about its water or runoff, service,
+    or anything about a private well."""
     lat, lon = r.get("location.lat"), r.get("location.lon")
     if lat is None or lon is None:
         return None
@@ -2345,9 +2350,29 @@ def source_water_protection_line(r: dict) -> str | None:
             wtail = (f"; the centroid lies in TCEQ's source-water assessment {'; '.join(wbits)} (TCEQ SWAP truncated watersheds, read {wv}) — the "
                      "drainage area TCEQ delineated upstream of a public system's surface-water source for protection planning, not a restriction on "
                      "this parcel, a finding about its runoff, or a statement about that reservoir's supply")
+    ptail = ""
+    plans = watershedplans.plans_at(lat, lon)
+    if plans is not None:
+        pv = watershedplans.meta().get("retrieved") or "undated"
+        if not plans:
+            ptail = (f"; no Clean Water Act §319 watershed protection plan covers the centroid (TCEQ watershed protection plans, read {pv}) — a plan "
+                     "is voluntary, so its absence is not a finding about this water either way")
+        else:
+            pbits = []
+            for pl in plans[:3]:
+                when = (f"EPA-accepted {pl['epa_accepted']}" if pl["epa_accepted"]
+                        else "in development or with no acceptance date published")
+                lead = f", written by {pl['local_lead']}" if pl.get("local_lead") else ""
+                spon = f", sponsored by {pl['sponsor']}" if pl.get("sponsor") else ""
+                pbits.append(f"the {pl['watershed']} watershed protection plan ({when}{spon}{lead})")
+            ptail = ("; the centroid lies in " + "; ".join(pbits)
+                     + (f" and {len(plans) - 3} more" if len(plans) > 3 else "")
+                     + f" (TCEQ watershed protection plans, read {pv}) — a locally written, VOLUNTARY and NONREGULATORY plan for reducing nonpoint "
+                       "source pollution in that watershed: it does not restrict this parcel, does not say the water is impaired, does not entitle "
+                       "anyone to water, and the measures in it bind no landowner")
     if not zones:
         return (f"source-water protection: no TCEQ-delineated capture zone (2-year or 5-year time of travel to a public supply well, or a half-mile "
-                f"fixed radius) contains {where}{tail}; the layer maps zones around public water system wells only{wtail}")
+                f"fixed radius) contains {where}{tail}; the layer maps zones around public water system wells only{wtail}{ptail}")
     by_src: dict[str, list[str]] = {}
     names: dict[str, str] = {}
     for z in zones:
@@ -2360,7 +2385,7 @@ def source_water_protection_line(r: dict) -> str | None:
         label = key + (f" ({names[key]})" if key in names else "")
         parts.append(f"the {' and '.join(zs)} zone{'s' if len(zs) > 1 else ''} of well {label}")
     more = f" and {len(by_src) - 4} more sources" if len(by_src) > 4 else ""
-    return f"source-water protection: {where} lies in " + "; ".join(parts) + more + tail + wtail
+    return f"source-water protection: {where} lies in " + "; ".join(parts) + more + tail + wtail + ptail
 
 
 def brackish_evidence_line(r: dict) -> str | None:

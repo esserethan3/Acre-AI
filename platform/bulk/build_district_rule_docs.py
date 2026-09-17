@@ -178,6 +178,38 @@ def _page_rank(url: str, label: str) -> int:
     return 2
 
 
+DOC_TYPES = ("application/pdf", "application/msword", "application/rtf", "text/rtf",
+             "application/vnd.openxmlformats-officedocument.wordprocessingml.document")
+
+
+def _served_document(s, url: str, pause: float) -> str | None:
+    """The content type, when the server says this URL is a document.
+
+    A THIRD KIND OF INVISIBLE RULEBOOK. Requiring .pdf in the URL dropped Drive
+    links, which the last fix recovered by name. It also drops every district
+    on a website builder that serves files from an opaque path: Gateway, Live
+    Oak and San Patricio all link "Rules" and "Approved Rules" to
+    nebula.wsimg.com/<hash>?AccessKeyId=..., which has no extension and is a
+    716 KB, 352 KB and 294 KB application/pdf respectively. Naming the host
+    would fix those three and miss the fourth builder, so the question is asked
+    of the server instead: what do you serve here?
+
+    ON THAT AccessKeyId. It is part of the public URL the district's own page
+    prints, in the HTML, for every anonymous visitor; it is how that page's
+    own "Rules" link works. It is not a credential of ours, it opens no
+    account, and nothing is authenticated, paid for or bypassed to reach it —
+    the same standing as the Drive download URL Google itself hands out. It is
+    stored because it IS the document's address and provenance needs one.
+
+    Only called for a link that has already passed the label filters, so a site
+    costs a handful of HEAD requests, each after the same pause as a GET.
+    """
+    time.sleep(pause)
+    h = _head(s, url)
+    ct = (h.get("content_type") or "").lower()
+    return ct if any(ct.startswith(t) for t in DOC_TYPES) else None
+
+
 def discover(site: str, pause: float = PAUSE_S, max_pages: int = 6) -> dict:
     """Candidate rule documents on one district's site, with where each was found."""
     import requests
@@ -199,25 +231,39 @@ def discover(site: str, pause: float = PAUSE_S, max_pages: int = 6) -> dict:
         # all), so it is admitted on its label instead, which is the filename
         # the page gives a screen reader.
         for url, label in _links(page_text, page_url):
+            # THE CHEAP TESTS RUN FIRST, and that ordering is what makes the
+            # expensive one affordable. What the link CALLS the document costs
+            # nothing to read; asking the server what it serves costs a request.
+            if SKIP_TEXT.search(label) or SKIP_TEXT.search(url.rsplit("/", 1)[-1]):
+                continue
+            if not (STRONG.search(label) or STRONG.search(url) or RULES_PAGE.search(label)):
+                continue
             # A Drive viewer link carries no file extension, so requiring one
             # here silently dropped a whole class of rulebook: Guadalupe County
             # links "GCGCD Rules" — its adopted 71-page rules — as a plain
             # anchor to drive.google.com/file/d/…/view, and the district read as
             # publishing nothing. The embed branch below already resolved Drive
             # links; a link is the same document reached the same public way.
+            served = None
             drive = _drive_download(url)
             if drive:
                 url = drive
             elif not DOC_EXT.search(url):
-                continue
+                # No extension and not Drive: ask the server rather than assume.
+                # A navigation link answers text/html and is dropped here, which
+                # is the cost of finding the ones that answer application/pdf.
+                served = _served_document(s, url, pause)
+                if not served:
+                    continue
             if url in seen_docs:
-                continue
-            if SKIP_TEXT.search(label) or SKIP_TEXT.search(url.rsplit("/", 1)[-1]):
-                continue
-            if not (STRONG.search(label) or STRONG.search(url) or RULES_PAGE.search(label)):
                 continue
             seen_docs.add(url)
             docs.append({"url": url, "link_text": label or None, "found_on": page_url,
+                         # How this URL earned its place. An extension is the
+                         # page's claim; a content type is the server's.
+                         "admitted_by": ("the file extension in the URL" if not served else
+                                         f"the server answering {served} for a URL with no extension"),
+                         "served_content_type": served,
                          "names_itself_rules": bool(STRONG.search(label) or STRONG.search(url))})
         for url, label in _embeds(page_text, page_url):
             if url in seen_docs or not (DOC_EXT.search(url) or DRIVE_DL.search(url)):

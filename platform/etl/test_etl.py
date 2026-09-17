@@ -14019,6 +14019,53 @@ check(_lead_probe and "fee of $" in _lead_probe[0]["amount_words"],
 check(_lead_probe and "$" not in (_lead_probe[0]["leads_into_the_figure"] or ""),
       "  while what is REPORTED as leading into the figure still stops before it")
 
+# ------------ a rulebook served with no file extension is still a rulebook
+# The Drive fix recovered one class of invisible rulebook by NAME. A second
+# class is bigger and could not be fixed that way: three districts on one
+# website builder, and a fourth elsewhere, link their adopted rules to a URL
+# with no extension at all. Naming the host would have fixed those and missed
+# the next builder, so the crawler asks the server what it serves.
+import build_district_rule_docs as _brd  # noqa: E402
+_brdsrc = open(_brd.__file__, encoding="utf-8").read()
+check("A THIRD KIND OF INVISIBLE RULEBOOK" in _brdsrc,
+      "the crawler says why an extension is not the test")
+check(set(_brd.DOC_TYPES) >= {"application/pdf"},
+      "  and admits a URL the server calls a document")
+check("nebula.wsimg.com" not in _brdsrc.split("_served_document")[0].split("DOC_TYPES")[0],
+      "  without hardcoding the host that exposed it")
+# THE CHEAP TEST RUNS FIRST. Asking the server costs a request, so it is only
+# asked about a link the district's own words already call rules.
+_cheap = _brdsrc.index("THE CHEAP TESTS RUN FIRST")
+check(_brdsrc.index("SKIP_TEXT.search(label)", _cheap) < _brdsrc.index("_served_document(", _cheap),
+      "the label filters run before the request that costs something")
+check("It is not a credential of ours" in _brdsrc and "nothing is authenticated, paid for or bypassed" in _brdsrc,
+      "and the store says plainly what the key in those URLs is and is not")
+
+_RECOVERED = {"Gateway Groundwater Conservation District": "Rules (Adopted Sep 4, 2025)",
+              "Live Oak Underground Water Conservation District": "Approved Rules",
+              "North Texas Groundwater Conservation District": "Rules Amendment- Updated 2026",
+              "San Patricio County Groundwater Conservation District": "Approved Rules"}
+# The REAL store, not the blocked_on fixture named _DOCS_T further up.
+_live_docs = json.load(open(os.path.join(_REPO, "data", "water", "district_rule_docs.json"),
+                            encoding="utf-8"))["districts"]
+for _n in _RECOVERED:
+    _r = _live_docs.get(_n) or {}
+    _named = [d for d in (_r.get("documents") or []) if d.get("names_itself_rules")]
+    check(_named, f"{_n.split()[0]}: a document that calls itself rules is found ({len(_r.get('documents') or [])} candidates)")
+    check(all(d.get("admitted_by") for d in (_r.get("documents") or [])),
+          "  and every candidate records how it earned its place")
+    check(_named and _named[0]["served_content_type"] == "application/pdf",
+          "  the server having said it is a PDF, for a URL carrying no extension")
+
+# READ, NOT ENCODED. Locating and reading is not encoding, and all four rows
+# stay NOT_RESEARCHED until a value is taken from the text.
+_pas_t = json.load(open(os.path.join(_REPO, "data", "water", "district_rule_passages.json"), encoding="utf-8"))
+_pas_t = _pas_t.get("districts") or _pas_t
+for _n in _RECOVERED:
+    check(_n in _pas_t, f"{_n.split()[0]}'s document is read to text")
+    check(_dtm.blocked_on(_n, _live_docs, _pas_t) == "read the document already located",
+          "  and its next step says the document is located and not yet read FROM")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

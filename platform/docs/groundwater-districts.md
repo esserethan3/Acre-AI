@@ -14,22 +14,22 @@ Between them their mapped boundaries cover **225 of the 254 counties**. The rest
 |---|---|---|
 | VERIFIED | 30 | the district's own rule text was read and the value is quoted with its rule |
 | PARTIAL | 1 | the rules were read and set a per-acre cap, but the figure sits in a table not yet extracted |
-| NO_CAP | 32 | the rules were read and set no per-acre production cap — **not** "production is unlimited" |
+| NO_CAP | 33 | the rules were read and set no per-acre production cap — **not** "production is unlimited" |
 | REPORTED | 4 | a secondary source or the district's summary states it; the rule text has not been read here |
 | SOURCE_INCOMPLETE | 1 | what was located is only part of the rule set — read, but it cannot answer the production question, and that is not the same as no cap |
-| NOT_RESEARCHED | 33 | nobody here has read this district's rules |
+| NOT_RESEARCHED | 32 | nobody here has read this district's rules |
 
 Topic coverage across all 101 authorities — a blank is a rule nobody here has read, never a rule the district does not have:
 
 | Rule topic | Held | Open |
 |---|---:|---:|
 | production limit | 33 | 68 |
-| spacing / tract size | 15 | 86 |
-| permit threshold | 66 | 35 |
-| curtailment / moratorium | 21 | 80 |
-| export | 65 | 36 |
+| spacing / tract size | 16 | 85 |
+| permit threshold | 67 | 34 |
+| curtailment / moratorium | 22 | 79 |
+| export | 66 | 35 |
 | management zones | 2 | 99 |
-| adopted / amended | 66 | 35 |
+| adopted / amended | 67 | 34 |
 
 ## The backlog, by authority
 
@@ -78,6 +78,7 @@ Topic coverage across all 101 authorities — a blank is a rule nobody here has 
 | Coastal Bend Groundwater Conservation District | 4 | NO_CAP | permit threshold, export, adopted / amended | [Coastal Bend GCD Rules, adopted April 13 2004, effective May](https://cbgcd.com/wp-content/uploads/pdf/Rules-1.pdf) | read the remaining topics | [district site](https://www.cbgcd.com/) |
 | Coastal Plains Groundwater Conservation District | 3 | NO_CAP | permit threshold, export, adopted / amended | [Coastal Plains GCD Rules, adopted May 25 2004, amended 9-15-](https://coastalplainsgcd.com/wp-content/uploads/2025/04/CPGCD-Rules.pdf) | read the remaining topics | [district site](https://coastalplainsgcd.com/) |
 | Edwards Aquifer Authority | 12 | NO_CAP | export, adopted / amended | [Edwards Aquifer Authority Rules, effective September 22, 202](https://www.edwardsaquifer.org/) | read the remaining topics | [district site](https://www.edwardsaquifer.org/) |
+| Glasscock Groundwater Conservation District | 3 | NO_CAP | spacing / tract size, permit threshold, curtailment / moratorium, export, adopted / amended | [Rules and By-Laws of the Glasscock Groundwater Conservation ](https://www.glasscock-groundwater.org/storage/UserFileFolder/Rules_&_ByLaws_Adopted_11-19-2023.docx) | read the remaining topics | [district site](http://glasscock-groundwater.org/) |
 | Gonzales County Underground Water Conservation District | 5 | NO_CAP | permit threshold, export, adopted / amended | [GCUWCD Rules, Revision 13.0, adopted 11 November 2025](https://gcuwcd.org/rules-regulation-and-contracts) | read the remaining topics | [district site](http://www.gcuwcd.org/) |
 | Hemphill County Underground Water Conservation District | 3 | NO_CAP | permit threshold, export, adopted / amended | [Hemphill County UWCD Master Rules, including amendments adop](https://www.hemphilluwcd.org/wp-content/uploads/2025/12/MASTER-RULES-FINAL-DECEMBER-2025.pdf) | read the remaining topics | [district site](http://www.hemphilluwcd.org/) |
 | Hickory Underground Water Conservation District No. 1 | 8 | NO_CAP | spacing / tract size, permit threshold, curtailment / moratorium, export, adopted / amended | [Hickory Underground Water Conservation District No. 1, Amend](https://www.hickoryuwcd.org/files/3fa4fcdb4/Final+Rules+Adopted+March+26+2026.pdf) | read the remaining topics | [district site](https://hickoryuwcd.org) |
@@ -115,7 +116,6 @@ Topic coverage across all 101 authorities — a blank is a rule nobody here has 
 | Fort Bend Subsidence District | 5 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](https://fbsubsidence.org/) |
 | Garza County Underground Water Conservation District | 6 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](https://www.garzacounty.net/) |
 | Gateway Groundwater Conservation District | 13 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](http://gatewaygroundwater.com/) |
-| Glasscock Groundwater Conservation District | 3 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](http://glasscock-groundwater.org/) |
 | Guadalupe County Groundwater Conservation District | 3 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](http://gcgcd.org) |
 | Harris-Galveston Subsidence District | 7 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](https://hgsubsidence.org/) |
 | Hill Country Underground Water Conservation District | 5 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](https://www.hcuwcd.org/) |

@@ -12424,6 +12424,77 @@ check(_be.get("as_of") == "2012-10-18"
 _be_age = _wdt.date.today().year - 2012
 check(_be_age >= 13, f"the published Bee rules are about {_be_age} years old as read")
 
+# ---------------------------------------------------------------- the fetcher can read a .docx, and Glasscock's rules were behind that
+import importlib.util as _ilu3                             # noqa: E402
+_fdr_path = os.path.join(os.path.dirname(__file__), "..", "bulk", "fetch_district_rules.py")
+_fdr_spec = _ilu3.spec_from_file_location("fetch_district_rules", _fdr_path)
+_fdr = _ilu3.module_from_spec(_fdr_spec)
+_fdr_spec.loader.exec_module(_fdr)
+check(_fdr.VERSION == "district-rule-passages-4",
+      f"the rules-passage reader is at {_fdr.VERSION}")
+check(hasattr(_fdr, "docx_to_text") and b"PK\x03\x04" in _fdr.ZIP_MAGIC,
+      "it recognises a .docx by zip magic rather than by file extension")
+# The cached download is named .pdf whatever the server sent, so extension cannot be the test.
+_gl_raw = os.path.join(_REPO, "data", "water", "raw", "district_rules",
+                       "glasscock-groundwater-conservation-district--49787e09.pdf")
+if os.path.exists(_gl_raw):
+    _gl_txt, _gl_note = _fdr.to_text(_gl_raw)
+    check(_gl_txt is not None and len(_gl_txt) > 50000 and "docx" in _gl_note,
+          f"Glasscock's rules read out of a .docx named .pdf — {len(_gl_txt or ''):,} characters, note {_gl_note!r}")
+    check("<w:" not in (_gl_txt or ""), "and no Word markup leaks into the extracted text")
+    _ok, _why = _fdr.about_groundwater(_gl_txt, pages=1)
+    check(_ok, f"and it passes the groundwater check: {_why}")
+
+# ---------------------------------------------------------------- Glasscock County: a density rule that yields to a per-acre RATE
+_gl = _ruls.get("Glasscock Groundwater Conservation District") or {}
+check(_gl.get("status") == "NO_CAP" and _gl.get("production_limit_afy_per_acre") is None,
+      "Glasscock is NO_CAP — none of its twenty-one rules sets a production volume")
+check("Rule 19 records only the statutory POWER" in _gl.get("basis", ""),
+      "and the power to limit production by tract size or spacing is recorded as a power, not a rule in force")
+check(_gl.get("well_density_wells_per_section") == 16,
+      "its density rule allows sixteen wells per section")
+_gl_acres = 640 / _gl["well_density_wells_per_section"]
+check(_gl_acres == 40.0 and "Lipan-Kickapoo and Wes-Tex" in _gl.get("density_is_prorated_for_partial_sections", ""),
+      f"one well per {_gl_acres:.0f} acres — the same density Lipan-Kickapoo and Wes-Tex reach by other wording")
+check("proportionately reduced" in _gl.get("density_is_prorated_for_partial_sections", ""),
+      "and a partial section is recorded as pro-rated rather than rounded to the section")
+# The rate floor is the distinctive rule, and it is a rate.
+check(_gl.get("rate_floor_gpm_per_acre") == 2,
+      "the density rule yields where the cumulative average is under two gallons per acre per minute")
+check("keep drilling past it until that basis is reached" in _gl.get("the_density_rule_yields_to_a_per_acre_RATE", ""),
+      "so sixteen per section is recorded as not a hard ceiling")
+_gl_af_if_run = _gl["rate_floor_gpm_per_acre"] * 525600.0 / 325851.0
+check(abs(_gl_af_if_run - 3.23) < 0.01
+      and "3.23 acre-feet per acre" in _gl.get("two_gpm_per_acre_is_a_rate_not_a_volume", "")
+      and "would invent an allowance this district has never granted"
+      in _gl["two_gpm_per_acre_is_a_rate_not_a_volume"],
+      f"two gpm/acre run all year would be {_gl_af_if_run:.2f} af/ac, and the entry forbids reading it as an entitlement")
+check("permitted capacity as fixed at drilling, not on what the wells actually pump"
+      in _gl.get("the_basis_is_permitted_capacity_not_measured_pumping", ""),
+      "and the test is recorded as running on permitted maximum rate, not measured production")
+# A perpetual permit whose rate is the thing that is fixed.
+check("perpetual term until there is a change in the size or maximum rate of production"
+      in _gl.get("permits_are_perpetual_until_the_rate_changes", ""),
+      "Glasscock permits are recorded as perpetual until the rate changes")
+check("raising it reopens the whole notice-and-hearing process"
+      in _gl.get("permits_are_perpetual_until_the_rate_changes", ""),
+      "with the consequence of raising the rate stated")
+check("660') feet from the nearest property line" in _gl.get("spacing", "")
+      and "No well-to-well distance is set" in _gl["spacing"],
+      "its spacing is a 660-foot property-line setback with no well-to-well distance")
+check("forfeit the confiscation argument" in _gl.get("voluntary_subdivision_rule", ""),
+      "and the voluntary-subdivision rule is recorded alongside Lower Trinity's and NTVGCD's")
+check(_gl.get("exempt_gpd") == 25000 and "the statute's rather than the district's" in _gl.get("exempt_note", ""),
+      "the 25,000 gal/day figure is recorded as the statute's, since the district states none of its own")
+check(_gl.get("moratorium") and "a filing requirement and not a district curtailment regime" in _gl["moratorium"],
+      "and its drought contingency plan is an application item, not a curtailment regime")
+check("published as a .docx" in _gl.get("the_rules_are_published_as_a_word_document", "").replace("publishes its rulebook as a .docx", "published as a .docx")
+      or "the file downloaded is not a PDF" in _gl.get("the_rules_are_published_as_a_word_document", ""),
+      "the entry records that the Word format is why this district went unread")
+check(_gl.get("as_of") == "2023-11-21"
+      and "follows the document over the filename" in _gl.get("two_dates_for_the_same_adoption", ""),
+      "and the as_of follows the document's 21 November 2023 over the filename's 11-19-2023")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

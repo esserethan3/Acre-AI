@@ -6461,8 +6461,8 @@
     "square_miles":1874.9,
     "tceq_registry":"http://www15.tceq.texas.gov/crpub/index.cfm?fuseaction=iwr.viewAddnDetail&addn_id=314490452014036&rn=RN107111486"
    },
-   "rules_key":"",
-   "rules_status":"NOT_RESEARCHED",
+   "rules_key":"Red River Groundwater Conservation District",
+   "rules_status":"NO_CAP",
    "twdb_page":"https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo3.asp",
    "twdb_page_group":"O-Z and Subsidence Districts",
    "website":"http://redrivergcd.org/"
@@ -6532,8 +6532,8 @@
     "square_miles":114.0,
     "tceq_registry":"http://www15.tceq.texas.gov/crpub/index.cfm?fuseaction=iwr.viewAddnDetail&addn_id=847419282002009&rn=RN101275725"
    },
-   "rules_key":"",
-   "rules_status":"NOT_RESEARCHED",
+   "rules_key":"Red Sands Groundwater Conservation District",
+   "rules_status":"VERIFIED",
    "twdb_page":"https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo3.asp",
    "twdb_page_group":"O-Z and Subsidence Districts",
    "website":"https://rsgcd.org/"
@@ -8610,7 +8610,7 @@
   "other_authorities":3,
   "overlay_features":101,
   "overlay_unmatched":[],
-  "rules_held":69,
+  "rules_held":71,
   "rules_matching_no_authority":[],
   "rules_restamped":"2026-09-17",
   "rules_source_incomplete":1,

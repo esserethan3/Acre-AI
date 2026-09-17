@@ -11853,6 +11853,154 @@ _byaq = {n for n, r in _ruls.items() if r.get("by_aquifer_afy_per_acre")}
 check("Presidio County Underground Water Conservation District" in _byaq,
       f"{len(_byaq)} district(s) hold aquifer-specific per-acre ceilings")
 
+# ---------------------------------------------------------------- Plateau UWCSD: a real per-acre cap with a hard 250 af lid on top of it
+_pl = _ruls.get("Plateau Underground Water Conservation and Supply District") or {}
+check(_pl.get("status") == "VERIFIED" and _pl.get("production_limit_afy_per_acre") == 1,
+      "Plateau UWCSD is VERIFIED at one acre-foot per contiguous acre owned per year")
+check(_pl.get("absolute_cap_afy_per_permit") == 250,
+      "with a second, absolute ceiling of 250 acre-feet per year on the same permit")
+# The two limbs meet at a specific acreage, and that number is the point of the rule.
+_lid_at = _pl["absolute_cap_afy_per_permit"] / _pl["production_limit_afy_per_acre"]
+check(_lid_at == 250.0 and f"{int(_lid_at)} contiguous acres" in _pl.get("the_absolute_cap_binds_at_250_acres", ""),
+      f"the per-acre rate and the absolute cap meet at {int(_lid_at)} contiguous acres, past which acreage buys nothing")
+check("one acre foot per contiguous acre owned per year" in _pl.get("basis", "")
+      and "not to exceed 250 acre feet per year" in _pl["basis"],
+      "and both limbs are quoted from Rule 7(C) rather than paraphrased")
+# Need comes first; the acreage arithmetic only cuts it down.
+check("the SECOND of three limbs" in _pl.get("demonstrated_need_binds_below_the_acreage", "")
+      and "Acreage alone establishes nothing here" in _pl["demonstrated_need_binds_below_the_acreage"],
+      "demonstrated beneficial-use need is recorded as binding below the acreage figure")
+# A grandfathered volume is smaller than a new permit's, and does not survive a sale.
+check(_pl.get("grandfathered_max_afy") == 150 and _pl["grandfathered_max_afy"] < _pl["absolute_cap_afy_per_permit"],
+      f"grandfathered wells cap at {_pl.get('grandfathered_max_afy')} af/yr — below the "
+      f"{_pl['absolute_cap_afy_per_permit']} af/yr a new permit may reach")
+check("FORFEITS grandfather status" in _pl.get("grandfathered_note", "")
+      and "must never be carried into an underwriting as an inherited entitlement" in _pl["grandfathered_note"],
+      "and a change of ownership is recorded as forfeiting it, so it cannot be inherited by a buyer")
+# The district-wide gate can refuse an application whose own arithmetic is satisfied.
+check("no other permits will be issued" in _pl.get("district_wide_recharge_gate", "")
+      and "not answerable from the rules" in _pl["district_wide_recharge_gate"],
+      "the recharge gate is recorded as a district-wide refusal power, with its current state unread")
+check("revisable annually by design" in _pl.get("annual_review_of_allowances", ""),
+      "and permitted volume here is recorded as annually revisable, not a fixed term quantity")
+# 9,125,000 gallons a year is 25,000 gallons a day — the district converted its own test, it did not set a new one.
+check(_pl.get("exempt_gpd") == 25000
+      and _pl.get("exempt_annualized_gal_per_year") == _pl["exempt_gpd"] * 365 == 9125000,
+      f"Plateau's {_pl.get('exempt_annualized_gal_per_year'):,} gal/yr withdrawal trigger is exactly "
+      f"{_pl.get('exempt_gpd'):,} gal/day x 365")
+check("capable" not in _pl.get("a_capacity_test_measured_as_a_volume", "").split("INCAPABLE")[0].lower()
+      and "The two tests are not interchangeable" in _pl.get("a_capacity_test_measured_as_a_volume", ""),
+      "and the capability test and the measured-volume test are kept apart")
+check("NOT considered exempt" in _pl.get("ten_acre_condition", ""),
+      "a well on less than ten acres is recorded as needing a permit whatever its use")
+check("recorded rather than smoothed over" in _pl.get("an_internal_discrepancy_in_the_same_rule", ""),
+      "and the form's two-acre wording is recorded as an unresolved discrepancy, not reconciled away")
+# Density: the loosest read so far, and still not a volume.
+check(_pl.get("well_density_wells_per_survey_section") == 4
+      and _pl.get("well_density_survey_section_acres") == 640,
+      "Plateau's drilled-to-density rule is four wells per contiguously owned survey section")
+_pl_acres = _pl["well_density_survey_section_acres"] / _pl["well_density_wells_per_survey_section"]
+_wt = _ruls.get("Wes-Tex Groundwater Conservation District") or {}
+_wt_acres = _wt["well_density_quarter_section_acres"] / _wt["well_density_wells_per_quarter_section"]
+check(_pl_acres == 160.0 and _wt_acres == 40.0 and _pl_acres == 4 * _wt_acres,
+      f"one well per {_pl_acres:.0f} acres at Plateau against {_wt_acres:.0f} at Wes-Tex — four times looser")
+check("None of the three figures converts to acre-feet" in _pl.get("a_well_count_is_not_a_volume", ""),
+      "and the well count is kept out of the volume answer at all three districts")
+check("may be required by the Board to be plugged" in _pl.get("drilled_to_density", ""),
+      "a new well on a section already at density is recorded as bought by retiring an old one")
+# The 1,320-foot separation runs against the applicant's own wells, not a neighbour's.
+check("1320) feet from the nearest existing permitted well on the same contiguous owned acreage" in _pl.get("spacing", "")
+      and "not a setback from a neighbour's well" in _pl["spacing"],
+      "Plateau's 1,320-foot well separation is recorded as measured against the owner's own wells")
+check(_pl.get("moratorium") and "no drought stage or curtailment schedule" in _pl["moratorium"],
+      "and no drought curtailment schedule is claimed for it")
+# Export: a fee on the application, a volume on the grandfather, no rate stated.
+check("$500.00" in _pl.get("export", "") and "shall not be transferable" in _pl["export"]
+      and "No per-acre-foot export fee is stated" in _pl["export"],
+      "the export rule records the $500 application fee and states no volumetric export rate")
+check("three-year high-water mark" in _pl.get("export_grandfather", ""),
+      "and the export grandfather is recorded as a volume measured from a three-year high")
+# Two honesty flags this scan needs carried.
+check("OCR is poor" in _pl.get("source_quality", "")
+      and "are not recorded as read" in _pl["source_quality"],
+      "the poor scan quality is recorded, with unreadable passages excluded rather than guessed")
+check(_pl.get("as_of") == "2016-06-23" and "follows the document, not the link text"
+      in _pl.get("the_site_label_and_the_document_disagree", ""),
+      "and the as_of follows the document's own amendment history over the site's '2025 Rules' label")
+# One acre-foot per acre is the same rate Presidio sets over the West Texas Bolsons — check the units agree.
+_pres_wtb = (_ruls.get("Presidio County Underground Water Conservation District", {})
+             .get("by_aquifer_afy_per_acre", {}).get("West Texas Bolsons"))
+check(_pres_wtb == _pl["production_limit_afy_per_acre"] == 1,
+      "Plateau's rate equals Presidio's West Texas Bolsons rate — one acre-foot (325,851 gal) per acre per year")
+
+# ---------------------------------------------------------------- Southeast Texas GCD: two exemption thresholds in one rulebook
+_st = _ruls.get("Southeast Texas Groundwater Conservation District") or {}
+check(_st.get("status") == "NO_CAP" and _st.get("production_limit_afy_per_acre") is None,
+      "Southeast Texas GCD is NO_CAP — the rules set no per-acre figure, no absolute figure and no formula")
+check("desired future conditions" in _st.get("basis", "")
+      and "not a number a landowner can compute from acreage" in _st["basis"],
+      "and the amount is recorded as a DFC-managed aquifer budget, not an acreage entitlement")
+check("may limit the amount" in _st.get("permits_are_revisable", ""),
+      "with the five-year permit's volume recorded as revisable inside its term")
+# The two thresholds, and the reason the smaller one is the one filed.
+check(_st.get("exempt_gpd") == 25000 and _st.get("exempt_purpose_gpd") == 100000
+      and _st["exempt_purpose_gpd"] == 4 * _st["exempt_gpd"],
+      "SETGCD runs two exemption thresholds — 25,000 gal/day on capacity alone and 100,000 for named Exempt Purposes")
+_two = _st.get("the_district_has_two_exemption_thresholds", "")
+check("AGRICULTURE use" in _two and "Church" in _two and "local emergency management agency" in _two,
+      "the Exempt Purposes are recorded as named, including agriculture, churches and emergency management")
+check("including any industrial or commercial project — is back at 25,000" in _two,
+      "and a project well is recorded as falling under the lower threshold")
+check("four times what it is" in _st.get("why_25000_is_the_figure_recorded_in_exempt_gpd", ""),
+      "with the field-placement choice stated, and the cost of it named")
+# The district prints its own gpm conversion; compare the three roundings already held.
+_exact_gpm = 25000 / 1440.0
+check(abs(_exact_gpm - 17.3611) < 1e-4 and "17.36 gallons per minute" in _st.get("the_districts_own_gpm_conversion", ""),
+      f"25,000 gal/day is {_exact_gpm:.4f} gpm, and SETGCD prints 17.36 where others print 17.4 and 17")
+# 36,500,000 gal/yr is the exempt-purpose rate annualised — the same number twice.
+check(_st.get("application_waiver_gal_per_year") == 36500000
+      == _st["exempt_purpose_gpd"] * 365,
+      f"the {_st.get('application_waiver_gal_per_year'):,} gal/yr paperwork waiver is exactly "
+      f"{_st['exempt_purpose_gpd']:,} gal/day x 365 — the exempt-purpose rate, annualised")
+check("100-foot setback is the only distance figure the rules state themselves"
+      in _st.get("application_waiver_note", ""),
+      "and the 100-foot condition on that waiver is recorded as the district's only self-stated distance")
+# A filing trigger is not a ceiling, and the two amendment triggers disagree.
+check(_st.get("hydrogeologic_report_threshold_gpd") == 250000
+      and "requires a report, not a denial" in _st.get("hydrogeologic_report_note", ""),
+      "the 250,000 gal/day hydrogeologic-report trigger is recorded as a filing trigger, not a ceiling")
+_gpd_as_gpm = _st["amendment_trigger_gpd"] / 1440.0
+_gpm_as_gpd = _st["amendment_trigger_gpm"] * 1440.0
+check(abs(_gpd_as_gpm - 173.61) < 0.01 and _gpm_as_gpd == 252000
+      and "the lower of the two is what bites" in _st.get("the_two_amendment_triggers_are_not_the_same_number", ""),
+      f"and Rule 5.13's two limbs differ — 250,000 gal/day is {_gpd_as_gpm:.2f} gpm, 175 gpm is {int(_gpm_as_gpd):,} gal/day")
+# Aggregation: limb (a) has no volume or distance condition.
+check("carries no volume or distance condition at all" in _st.get("well_field_aggregation", "")
+      and "does not survive this definition" in _st["well_field_aggregation"],
+      "the Well Field definition is recorded as closing the split-the-draw route")
+check("not a status the well simply has" in _st.get("a_conditional_exemption_is_revocable", ""),
+      "and the exemption is recorded as a revocable claim rather than a standing status")
+check("this store does not decide it" in _st.get("an_internal_tension_left_unresolved", ""),
+      "with Rule 16.1's 'regardless of the capacity' left as an unresolved tension")
+# Export: the fee outlived the transfer rule, and 20c/1,000 gal is a ceiling.
+check("No Longer Applicable" in _st.get("export", "")
+      and "survives the repeal of the transfer-permit machinery" in _st["export"]
+      and "a statutory ceiling, not a rate in force" in _st["export"],
+      "the export fee is recorded as surviving the repealed transfer rule, and as a ceiling not a rate")
+_per_af = 0.20 * 325851.0 / 1000.0
+check(abs(_per_af - 65.17) < 0.01,
+      f"20 cents per 1,000 gallons would be ${_per_af:.2f} per acre-foot if the Board adopted the statutory maximum")
+check(_st.get("production_fee_floor_gal_per_year") == 1500000
+      and "still must report monthly production" in _st.get("production_fee_note", ""),
+      "the 1.5M gal/yr production-fee floor is recorded as relieving the fee but not the reporting")
+# No district spacing at all — that absence has to be stated, not left blank.
+check("the rules state no district spacing distances" in _st.get("spacing", "")
+      and "16 Texas Administrative Code Chapter 76" in _st["spacing"]
+      and "neither of which is a spacing rule" in _st["spacing"],
+      "SETGCD's spacing is recorded as deferred to the state driller standards, with its two other distances kept apart from it")
+check(_st.get("moratorium") and "no drought stage, curtailment schedule or moratorium" in _st["moratorium"],
+      "and no curtailment schedule is claimed for it")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

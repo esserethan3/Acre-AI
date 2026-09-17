@@ -214,6 +214,12 @@ stores:
     basis: observed
     recheck_days: 365
     builder: "python3 platform/bulk/build_gam_grids.py --build"
+  gam_properties.json:
+    source: TWDB GAM Properties archives (gw-models S3), the flow-properties grid per model
+    source_cadence: "these travel with the model itself — a model's properties change only when TWDB publishes a new version of that model, which is years apart per aquifer"
+    basis: observed
+    recheck_days: 365
+    builder: "python3 platform/bulk/build_gam_properties.py --build"
   district_mgmt_plans.json:
     source: TWDB's own copy of each district's approved groundwater management plan
     source_cadence: "Texas Water Code 36.1072 puts a district's plan on a five-year readoption cycle, so TWDB's copy turns over on roughly that period per district; the listing also marks a plan DUE before the new one arrives"

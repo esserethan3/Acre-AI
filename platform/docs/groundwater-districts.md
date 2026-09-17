@@ -14,22 +14,22 @@ Between them their mapped boundaries cover **225 of the 254 counties**. The rest
 |---|---|---|
 | VERIFIED | 26 | the district's own rule text was read and the value is quoted with its rule |
 | PARTIAL | 1 | the rules were read and set a per-acre cap, but the figure sits in a table not yet extracted |
-| NO_CAP | 20 | the rules were read and set no per-acre production cap — **not** "production is unlimited" |
+| NO_CAP | 21 | the rules were read and set no per-acre production cap — **not** "production is unlimited" |
 | REPORTED | 4 | a secondary source or the district's summary states it; the rule text has not been read here |
 | SOURCE_INCOMPLETE | 1 | what was located is only part of the rule set — read, but it cannot answer the production question, and that is not the same as no cap |
-| NOT_RESEARCHED | 49 | nobody here has read this district's rules |
+| NOT_RESEARCHED | 48 | nobody here has read this district's rules |
 
 Topic coverage across all 101 authorities — a blank is a rule nobody here has read, never a rule the district does not have:
 
 | Rule topic | Held | Open |
 |---|---:|---:|
 | production limit | 29 | 72 |
-| spacing / tract size | 7 | 94 |
-| permit threshold | 50 | 51 |
-| curtailment / moratorium | 5 | 96 |
-| export | 52 | 49 |
+| spacing / tract size | 8 | 93 |
+| permit threshold | 51 | 50 |
+| curtailment / moratorium | 6 | 95 |
+| export | 53 | 48 |
 | management zones | 1 | 100 |
-| adopted / amended | 50 | 51 |
+| adopted / amended | 51 | 50 |
 
 ## The backlog, by authority
 
@@ -78,6 +78,7 @@ Topic coverage across all 101 authorities — a blank is a rule nobody here has 
 | Hickory Underground Water Conservation District No. 1 | 8 | NO_CAP | spacing / tract size, permit threshold, curtailment / moratorium, export, adopted / amended | [Hickory Underground Water Conservation District No. 1, Amend](https://www.hickoryuwcd.org/files/3fa4fcdb4/Final+Rules+Adopted+March+26+2026.pdf) | read the remaining topics | [district site](https://hickoryuwcd.org) |
 | Kimble County Groundwater Conservation District | 2 | NO_CAP | permit threshold, export, adopted / amended | [Kimble County GCD Rules and Regulations, adopted 6 June 2022](https://kimblecountygcd.org/) | read the remaining topics | [district site](http://www.kimblecountygcd.org/) |
 | Kinney County Groundwater Conservation District | 4 | NO_CAP | permit threshold, export, adopted / amended | [Kinney County GCD Rules, adopted December 16, 2025](https://www.kinneycountygcd.org/files/a7170d699/KCGCD+Rules+12.16.2025.pdf) | read the remaining topics | [district site](https://www.kinneycountygcd.org/) |
+| Lipan-Kickapoo Water Conservation District | 7 | NO_CAP | spacing / tract size, permit threshold, curtailment / moratorium, export, adopted / amended | [Lipan-Kickapoo Water Conservation District Rules, adopted Au](http://lipan-kickapoo.org/FILES/Rules-Manual_of_Hearings/Final_Rules_Aug-04_Complete_with_Amendments_Nov-06_Sept-07_-Adopted_40_pgs_-_For_Printing_112007.pdf) | read the remaining topics | [district site](http://lipan-kickapoo.org/) |
 | Lower Trinity Groundwater Conservation District | 8 | NO_CAP | spacing / tract size, permit threshold, curtailment / moratorium, export, adopted / amended | [Lower Trinity Groundwater Conservation District, District Ru](https://www.waterwells.info/_files/ugd/125bf6_6a31891c74354edc9688b0c1b614f33d.pdf) | read the remaining topics | [district site](https://www.waterwells.info/) |
 | Middle Pecos Groundwater Conservation District | 6 | NO_CAP | spacing / tract size, permit threshold, curtailment / moratorium, export, management zones, adopted / amended | [MPGCD Rules – November 2025 (the district site's own link te](https://www.middlepecosgcd.org/pdf/forms/MPGCD%20Rules%20-%20November%202025.pdf?_t=1765222018) | read the remaining topics | [district site](https://www.middlepecosgcd.org/) |
 | Northern Trinity Groundwater Conservation District | 2 | NO_CAP | permit threshold, export, adopted / amended | [Northern Trinity GCD Rules, effective December 17 2018, last](https://ntgcd.com/wp-content/uploads/2025/11/NTGCD-Rules-Amended-November-19-2025-web.pdf) | read the remaining topics | [district site](http://www.ntgcd.com/) |
@@ -109,7 +110,6 @@ Topic coverage across all 101 authorities — a blank is a rule nobody here has 
 | Hudspeth County Underground Water Conservation District No. 1 | 1 | NOT_RESEARCHED | — | — | locate and read the district's rules | [TCEQ contact list](https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=6) |
 | Irion County Water Conservation District | 3 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](http://www.irionwcd.org/) |
 | Jeff Davis County Underground Water Conservation District | 6 | NOT_RESEARCHED | — | — | locate and read the district's rules | [TCEQ contact list](https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=7) |
-| Lipan-Kickapoo Water Conservation District | 7 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](http://lipan-kickapoo.org/) |
 | Live Oak Underground Water Conservation District | 5 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](http://louwcd.org/) |
 | Lone Wolf Groundwater Conservation District | 6 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](http://www.lonewolfgwcd.org/) |
 | Menard County Underground Water District | 2 | NOT_RESEARCHED | — | — | locate and read the district's rules | [TCEQ contact list](https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=9) |

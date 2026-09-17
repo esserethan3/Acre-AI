@@ -345,11 +345,11 @@
    "version":"district-rule-docs-2"
   },
   {
-   "age_days":1,
+   "age_days":0,
    "basis":"observed",
    "basis_note":"",
    "builder":"python3 platform/bulk/fetch_district_rules.py --build",
-   "bytes":420218,
+   "bytes":423158,
    "derived":false,
    "failures":{},
    "note":"",
@@ -357,14 +357,14 @@
    "present":true,
    "published":"",
    "recheck_days":180,
-   "refreshed":"2026-09-16",
-   "retrieved":"2026-09-16",
+   "refreshed":"2026-09-17",
+   "retrieved":"2026-09-17",
    "source":"each district's own rules document, at the URL its own site links",
    "source_cadence":"a district republishes its rules when its board amends them, on no common schedule",
    "status":"FRESH",
    "store":"district_rule_passages.json",
    "superseded_by":"",
-   "version":"district-rule-passages-2"
+   "version":"district-rule-passages-3"
   },
   {
    "age_days":1,
@@ -547,7 +547,7 @@
    "basis":"observed",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_gcd_directory.py --build",
-   "bytes":269818,
+   "bytes":269852,
    "derived":false,
    "failures":{},
    "note":"",

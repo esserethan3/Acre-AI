@@ -37,7 +37,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `water_rights.json` | UNDECLARED | undeclared | undeclared | 2026-09-14 | 2026-09-15 | 2 | 180 |
 | `bracs.json` | FRESH | study by study, as BRACS completes an aquifer | source states | — | 2026-09-16 | 1 | 365 |
 | `district_rule_docs.json` | FRESH | a district republishes its rules when its board amends them, on no common schedule | observed | — | 2026-09-16 | 1 | 180 |
-| `district_rule_passages.json` | FRESH | a district republishes its rules when its board amends them, on no common schedule | observed | — | 2026-09-16 | 1 | 180 |
+| `district_rule_passages.json` | FRESH | a district republishes its rules when its board amends them, on no common schedule | observed | — | 2026-09-17 | 0 | 180 |
 | `dmr_flows.json` | FRESH | a new fiscal-year file each year; the current year's file is revised as reports arrive | source states | — | 2026-09-16 | 1 | 90 |
 | `drought.json` | FRESH | weekly | source states | — | 2026-09-15 | 2 | 7 |
 | `entity_pumpage.json` | FRESH | annual | observed | 2026-09-16 | 2026-09-16 | 1 | 90 |

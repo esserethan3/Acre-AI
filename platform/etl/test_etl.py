@@ -11491,6 +11491,52 @@ check(_fdr.doc_rank({"link_text": "Rules and Bylaws", "url": "x.pdf"})
       < _fdr.doc_rank({"link_text": "Bylaws", "url": "x.pdf"}),
       "and 'Rules and Bylaws' is still not demoted as a bylaws-only document")
 
+# Lipan-Kickapoo regulates well COUNT, not volume — the first district here that does. The whole
+# risk is that a per-section well allowance reads like an allocation: it divides by acreage, it
+# produces a tidy per-acre number, and it says nothing whatever about how much water anyone gets.
+_lk2 = _ruls.get("Lipan-Kickapoo Water Conservation District") or {}
+check(_lk2.get("status") == "NO_CAP" and _lk2.get("production_limit_afy_per_acre") is None,
+      "Lipan-Kickapoo sets no production volume, and the well-density rule did not become one")
+_PER_WELL_AC = _lk2.get("well_density_section_acres", 0) / max(_lk2.get("well_density_wells_per_section", 0), 1)
+check(_lk2.get("well_density_wells_per_section") == 16
+      and _lk2.get("well_density_section_acres") == 640 and _PER_WELL_AC == 40.0,
+      f"16 non-exempt wells per 640-acre survey section is one well per {_PER_WELL_AC:.0f} acres, recomputed")
+_wc = _lk2.get("a_well_count_is_not_a_volume", "")
+check("cannot be multiplied into acre-feet" in _wc and "cannot be converted into a water quantity" in _wc,
+      "and the record says in terms that the density figure is not convertible to volume")
+check("Two tracts at the same density can produce entirely different volumes" in _wc,
+      "with the reason spelled out rather than left to the reader")
+# The district_table topic for "production limit" reads three field names. A density formula stored
+# under any of them would light that topic up and claim a limit this district does not have.
+_PROD_FIELDS = ("production_limit_afy_per_acre", "by_aquifer_afy_per_acre", "formula")
+check(all(_lk2.get(_f) in (None, "", [], {}) for _f in _PROD_FIELDS),
+      "and none of it is stored in a field the district table reads as a production limit "
+      f"({', '.join(_PROD_FIELDS)})")
+# The relief valve is a swap, not a bonus well, and its threshold is the statutory floor again.
+_dd2 = _lk2.get("drilled_to_density_relief", "")
+check("It is a swap, not an extra well" in _dd2,
+      "the drilled-to-density relief is recorded as a swap, with the weak well plugged")
+check(abs(25000 / 1440.0 - 17.361) < 0.001 and "17.361" in _dd2,
+      "and its 17.4 gpm is recorded as the 25,000 gpd floor rounded up, with the arithmetic shown")
+# 25 gpm on a sub-40-acre tract is a permit condition, not an allowance that scales.
+check("not an allocation and not a figure that scales with acreage" in _lk2.get("small_tract_permit", ""),
+      "the 25 gpm small-tract condition is kept apart from an allocation")
+# Two transport rates in different units. Converting them is the only way to see they differ 55-fold.
+_G_AF2 = 325851.0
+_per_af = 0.17 * _G_AF2 / 1000.0
+check(abs(_per_af - 55.39) < 0.02 and abs(_per_af / 1.00 - 55.4) < 0.1,
+      f"seventeen cents per thousand gallons is ${_per_af:.2f} an acre-foot, {_per_af:.0f} times the "
+      "dollar an acre-foot agriculture pays — recomputed, not repeated")
+check("55 times" in _lk2.get("export_fee_is_not_one_rate", "")
+      and "was not read here" in _lk2["export_fee_is_not_one_rate"],
+      "and the record carries both the multiple and the fact that the rate in force was not read")
+check("25 acre-feet a year" in _lk2.get("export", ""),
+      "the 25 af/yr transport exception is recorded as the threshold under which no permit is needed")
+# The exemption here is narrower than the bare statute, in the district's own words.
+check("on 10 acres or less are NOT exempt" in _lk2.get("exempt_note", "")
+      and "exempt from PERMITTING only" in _lk2["exempt_note"],
+      "Lipan-Kickapoo's exemption is recorded with its 10-acre exclusion and its preregistration duty")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

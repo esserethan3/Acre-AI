@@ -368,8 +368,30 @@ def passages(text: str, per_topic: int = 4, width: int = 320) -> dict:
     return out
 
 
+def repick_needed(held_rec: dict | None, ranked: list) -> bool:
+    """True when some document now outranks the one this district already holds.
+
+    A ranking fix is inert without this. build() skips any district already in
+    the store, so correcting doc_rank changes what a NEW district picks and
+    nothing else — the management-plan fix could not have moved Lipan-Kickapoo's
+    entry on its own, because Lipan-Kickapoo was already read.
+
+    A candidate the last run downloaded and rejected as off-topic does not count
+    as outranking: it was tried on its merits and failed, and re-fetching it
+    would only fail again.
+    """
+    pick = (held_rec or {}).get("document_url")
+    if not pick:
+        return False
+    rejected = {o.get("url") for o in (held_rec.get("passed_over") or [])}
+    ranks = {d["url"]: doc_rank(d) for d in ranked}
+    if pick not in ranks:
+        return False        # the site no longer lists what we hold; that is the crawler's question
+    return any(r < ranks[pick] and u not in rejected for u, r in ranks.items())
+
+
 def build(limit: int | None = None, pause: float = PAUSE_S, out_path: str = OUT,
-          rescan: bool = False) -> dict:
+          rescan: bool = False, repick: bool = False) -> dict:
     with open(DOCS, encoding="utf-8") as fh:
         docs = json.load(fh)["districts"]
     held = {}
@@ -377,17 +399,24 @@ def build(limit: int | None = None, pause: float = PAUSE_S, out_path: str = OUT,
         with open(out_path, encoding="utf-8") as fh:
             held = (json.load(fh).get("districts") or {})
 
-    todo = []
+    todo, repicked = [], []
     for name, rec in sorted(docs.items()):
         named = [d for d in (rec.get("documents") or []) if d["names_itself_rules"]]
         # Stable within a rank, so a site that posts one rules document is
         # read exactly as before; ranking only decides between several.
         ranked = [d for _, _, d in sorted(((doc_rank(d), i, d) for i, d in enumerate(named)),
                                           key=lambda t: t[:2])]
-        if ranked and (rescan or name not in held):
+        if not ranked:
+            continue
+        if rescan or name not in held:
             todo.append((name, rec, ranked))
+        elif repick and repick_needed(held.get(name), ranked):
+            todo.append((name, rec, ranked))
+            repicked.append(name)
     print(f"{len(todo)} districts with a rules-named document to "
           f"{'re-scan' if rescan else 'read'} ({len(held)} already read)", flush=True)
+    for name in repicked:
+        print(f"    re-picking {name}: a better-ranked document than the one held", flush=True)
 
     n = 0
     for name, rec, ranked in todo:
@@ -501,11 +530,14 @@ def main(argv=None) -> int:
     ap.add_argument("--pause", type=float, default=PAUSE_S)
     ap.add_argument("--rescan", action="store_true",
                     help="re-read the documents already on disk and redo their passages; downloads nothing new")
+    ap.add_argument("--repick", action="store_true",
+                    help="also redo a district already read when a better-ranked document now exists "
+                         "— what makes a doc_rank correction reach the store")
     a = ap.parse_args(argv)
     if not a.build:
         ap.print_help()
         return 0
-    build(a.limit, a.pause, rescan=a.rescan)
+    build(a.limit, a.pause, rescan=a.rescan, repick=a.repick)
     return 0
 
 

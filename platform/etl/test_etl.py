@@ -11802,6 +11802,57 @@ check("permitted and unpermitted wells" in _wt.get("the_export_fee_reaches_exemp
       and "not a free well where its water leaves the District" in _wt["the_export_fee_reaches_exempt_wells"],
       "and so is its export fee, which most districts do not say")
 
+# Presidio County states a real per-surface-acre ceiling, three of them, one per aquifer — and its
+# spacing rule's words disagree with its own worked examples above 1,000 gpm. Both get checked.
+_pr = _ruls.get("Presidio County Underground Water Conservation District") or {}
+check(_pr.get("status") == "VERIFIED" and _pr.get("source_title") and _pr.get("as_of"),
+      "Presidio is VERIFIED and names its document and date")
+_PR_AQ = _pr.get("by_aquifer_afy_per_acre") or {}
+check(set(_PR_AQ) == {"Igneous Aquifer", "West Texas Bolsons", "Presidio/Redford Bolson"},
+      "all three of Presidio's aquifer-specific ceilings are held")
+check(all(v > 0 for v in _PR_AQ.values()),
+      "and every one is a positive ceiling")
+# The district prints gallons and acre-feet side by side. Reconcile them rather than trust either.
+_G_AF3 = 325851.0
+for _name, _gal, _af in (("Igneous Aquifer", 651702, 2),
+                         ("West Texas Bolsons", 325851, 1),
+                         ("Presidio/Redford Bolson", 977553, 3)):
+    check(abs(_gal / _G_AF3 - _af) < 1e-9 and _PR_AQ.get(_name) == _af,
+          f"{_name}: the district's {_gal:,} gallons is exactly {_af} acre-feet per surface acre")
+check("the district's own, not a conversion made in this store" in _pr.get("unit_as_written", ""),
+      "and the acre-feet figures are marked as the district's own wording")
+# What the ceiling attaches to is the part a parcel-level read would get wrong.
+_own = _pr.get("the_cap_is_per_owner_over_contiguous_acreage", "")
+check("not per parcel and not per well" in _own,
+      "the ceiling is recorded as per owner, not per parcel")
+check("CONTIGUOUS" in _own and "ACCOMPANY" in _own and "OVERLIE" in _own,
+      "with all three conditions on the acreage — contiguous, rights accompanying, overlying the aquifer")
+check("does not entitle anyone to it" in _pr.get("a_ceiling_is_not_a_grant", "")
+      and "grant an exception ABOVE the limit" in _pr["a_ceiling_is_not_a_grant"],
+      "and the figure is kept as a ceiling the Board may not reach and may also exceed")
+check("net of other people's rights" in _pr.get("retail_public_utility_alternative", ""),
+      "the utility alternative is recorded as a service-area figure net of other permits and exempt use")
+# The spacing ambiguity, settled by the district's examples and asserted both ways.
+_strict = lambda g: min(g, 1000) * 1.0 + max(0, g - 1000) * 0.5
+_byex = lambda g: g * 1.0 + max(0, g - 1000) * 0.5
+_PRINTED = {500: 500, 750: 750, 1000: 1000, 1250: 1375, 1500: 1750, 1750: 2125}
+check(all(_byex(g) == ft for g, ft in _PRINTED.items()),
+      "Presidio's printed spacing examples all follow distance = gpm + half the excess over 1,000")
+_diverge = {g: ft - _strict(g) for g, ft in _PRINTED.items() if _strict(g) != ft}
+check(_diverge == {1250: 250, 1500: 500, 1750: 750},
+      f"and a strict reading of the rule's words understates them above 1,000 gpm — by {_diverge} feet")
+check("the examples are what this store follows and the ambiguity is recorded"
+      in _pr.get("spacing_rule_text_is_ambiguous_examples_govern", ""),
+      "with the conflict recorded rather than resolved silently")
+# An aquifer-wide power is not a second per-acre figure.
+check("a power over the aquifer total, not a second per-acre figure"
+      in _pr.get("aquifer_based_production_limits_reserved", ""),
+      "and the reserved aquifer-wide limit is kept apart from the per-acre ceiling")
+# Presidio should now be the only district holding by-aquifer ceilings; if another appears, look.
+_byaq = {n for n, r in _ruls.items() if r.get("by_aquifer_afy_per_acre")}
+check("Presidio County Underground Water Conservation District" in _byaq,
+      f"{len(_byaq)} district(s) hold aquifer-specific per-acre ceilings")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

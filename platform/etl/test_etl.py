@@ -15321,6 +15321,60 @@ check(_cf.get("source_sha256") == "3fecb4da5f3e6eefd336659d0baa3330a1e8914209bae
       and "twdb.texas.gov" in (_cf.get("source_url") or ""),
       "  and it names the state's copy of the plan it was read from, by hash")
 
+# ================================================================ Starr: the cover letter that listed the wrong contents
+# The board president's letter encloses "a copy of the adopted Groundwater
+# Management Plan" and an email, and mentions no rules. Pages 65-112 are a
+# thirteen-rule rulebook. These checks hold the encoding to what the body says,
+# and guard the two readings that would do real damage: treating the drawdown
+# limit as a volume, and applying one exemption acreage to both purposes.
+_st = _ruls.get("Starr County GCD") or {}
+check(bool(_st), "Starr County GCD is encoded in district_rules.yaml")
+check(_st.get("status") == "NO_CAP" and _st.get("production_limit_afy_per_acre") is None,
+      f"  NO_CAP with a null per-acre figure — Rule 10 sets volume at the permit hearing, not by acreage "
+      f"(got {_st.get('status')} / {_st.get('production_limit_afy_per_acre')})")
+# NO_CAP NEVER MEANS UNLIMITED, and here the rules say so themselves.
+_wn = _st.get("what_no_cap_means_here") or ""
+check("not that production is unlimited" in _wn and "curtail" in _wn.lower(),
+      "  and NO_CAP is spelled out as permitted-and-curtailable, not unlimited")
+# THE UNIT TRAP. Ten feet of boundary drawdown is not a quantity of water, and
+# an entry that let it read as one would be wrong without bound.
+_dd = _st.get("the_one_hard_NUMBER_is_a_DRAWDOWN_limit_not_a_volume") or ""
+check("10 feet" in _dd and "not the quantity pumped" in _dd,
+      "  the 10-foot limit is recorded as drawdown at the permit boundary, not as a production allowance")
+check("production_limit_afy_per_acre" not in _dd and _st.get("production_limit_afy_per_acre") != 10,
+      "  and the drawdown figure has not leaked into the per-acre field")
+# ONE NUMBER FOR TWO PURPOSES IS THE OTHER TRAP: domestic 1.7 acres, livestock 10.
+_ea = _st.get("the_exemption_acreage_is_NOT_ONE_NUMBER") or ""
+check(_st.get("min_tract_acres") == 1.7 and _st.get("exempt_gpd") == 25000
+      and "1.7" in _ea and "TEN" in _ea,
+      f"  the domestic minimum is 1.7 acres and the livestock minimum is ten, both stated "
+      f"(got {_st.get('min_tract_acres')} ac / {_st.get('exempt_gpd')} gpd)")
+check("livestock well on 1.7 acres is not exempt" in _ea,
+      "  and the entry names the mistake the single figure would cause")
+# The exclusion an industrial or energy buyer most needs to see.
+check("fracturing" in (_st.get("FRACTURING_AND_PRODUCTION_WATER_ARE_EXPRESSLY_NOT_EXEMPT") or ""),
+      "  frac and production water are recorded as permitted, not exempt")
+# An explicit statement of absence is a different finding from silence.
+check("No rules for drought management are adopted at this time" in (_st.get("moratorium") or ""),
+      "  the drought rule is quoted as an explicit absence rather than reported as silence")
+# Provenance and the two names.
+check(len(_st.get("source_sha256") or "") == 64 and "twdb.texas.gov" in (_st.get("source_url") or ""),
+      f"  and it names the state's copy by a full sha256, not a truncated one "
+      f"(len {len(_st.get('source_sha256') or '')})")
+check("Drainage" in (_st.get("the_district_is_named_two_ways") or ""),
+      "  the directory's name and the rulebook's name are both recorded")
+
+# Both districts recovered this batch had rules inside a plan TWDB holds, for
+# authorities whose own websites TWDB does not list. That pairing is the route,
+# and it is worth asserting as one rather than twice by accident.
+for _n in ("Clear Fork GCD", "Starr County GCD"):
+    _e = _ruls.get(_n) or {}
+    check("twdb.texas.gov" in (_e.get("source_url") or "")
+          and "plan" in (_e.get("source_title") or "").lower(),
+          f"  {_n}: rules read from the state's copy of the district's own management plan")
+    check("cannot be determined from this document" in (_e.get("a_newer_version_may_exist_and_is_not_held") or ""),
+          f"  {_n}: and currency is left open rather than claimed, there being no district site to check")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

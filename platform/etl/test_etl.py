@@ -12732,6 +12732,88 @@ check("count as rules held" in _wcov and "are **encoded**" in _wcov,
 check(f"{_n_held} held + {_dstat.get('NOT_RESEARCHED', 0)} unread + {_n_incomplete} incomplete = {_n_auth}"
       in _wcov, "  and carries the same arithmetic, so drift between them shows up here")
 
+# ------------------------------------------- TCEQ water districts registry
+# The entities that would actually serve a site, keyed by TCEQ's own district
+# number. The point of these checks is that the store keeps the source's
+# defects visible instead of laundering them.
+_wd = json.load(open(os.path.join(_REPO, "data", "water", "water_districts.json"), encoding="utf-8"))
+_wdm, _wdd = _wd["meta"], _wd["districts"]
+check(_wdm["version"] == "water-districts-1", "the water district registry is built and versioned")
+check(_wdd and len(_wdd) > 2500, f"it holds every district TCEQ maps ({len(_wdd)})")
+check(all(k.strip() for k in _wdd), "every district is keyed by a non-blank TCEQ DISTRICT_ID")
+check(all(d["district_id"] == k for k, d in _wdd.items()), "  and the key is the id it carries")
+# Features are not districts: the layer repeats some and splits others.
+check(_wdm["features"] > len(_wdd),
+      f"more features ({_wdm['features']}) than districts ({len(_wdd)}) — the layer repeats and splits")
+check(sum(d["features"] for d in _wdd.values()) + _wdm["unidentified_features"] == _wdm["features"],
+      "every feature is accounted for: districts' parts plus the ones with no id")
+# Two features carry no id and must not be given a made-up one.
+check(_wdm["unidentified_features"] == 2, "the two features with no DISTRICT_ID are held separately")
+check(len(_wd["unidentified"]) == 2, "  and listed, rather than dropped or keyed by name")
+
+# THE CENTRAL GUARANTEE: this store carries no capacity of any kind. Permitted
+# capacity, installed capacity, actual production, committed demand and
+# available headroom are five different quantities and a district boundary is
+# none of them.
+_cap_words = ("capacity", "gpd", "gpm", "mgd", "acre_feet", "af_yr", "headroom",
+              "production", "demand", "connections")
+for _d in list(_wdd.values())[:400]:
+    _bad = [k for k in _d if any(w in k.lower() for w in _cap_words)]
+    check(not _bad, f"no district record carries a capacity-shaped field ({_bad[:2]})")
+check(any("none of them is here" in _l for _l in _wdm["limitations"]),
+      "and the store says in its own limitations that no capacity figure is in it")
+check(any("not a service commitment" in _l for _l in _wdm["limitations"]),
+      "a district boundary is recorded as not being a service commitment")
+
+# Coded fields are normalised for whitespace and case but never reassigned.
+check(all(d["status"] == d["status"].strip().upper() for d in _wdd.values()),
+      "status codes are normalised — TCEQ ships 'I ', 'a' and 'i' for the same thing")
+check(set(_wdm["status_counts"]) <= {"A", "I", "U", "P"},
+      f"and collapse to the four TCEQ uses ({sorted(_wdm['status_counts'])})")
+# The type codes contain errors. They are reported, not corrected.
+_types = _wdm["type_codes"]
+check("NYD" in _types and _types["NYD"]["features"] == 1,
+      "the miscoded NYD record is still NYD — its only member is named MUD 8")
+check(any("MUD" in e for e in _types["NYD"]["examples"]),
+      "  and the store shows the contradicting name rather than silently recoding it")
+check("GCD" in _types and any("Subsidence" in e for e in _types["GCD"]["examples"]),
+      "TYPE=GCD's only member is a subsidence district, kept as the source coded it")
+check(_types["MUD"]["name_agrees"] is not None and 0.8 < _types["MUD"]["name_agrees"] <= 1.0,
+      f"name agreement is measured, not assumed ({_types['MUD']['name_agrees']})")
+# TCEQ's own renderer groups MD with MMD; that grouping is applied and attributed.
+check(_types.get("MD", {}).get("render_group") == "MMD/MD",
+      "MD is grouped with MMD because TCEQ's own renderer does")
+# No expansion is invented for codes TCEQ never expands. District NAMES do
+# legitimately spell the type out ("... Municipal Utility District ..."), so
+# the check is on the code legend, which is where an invented expansion would
+# actually mislead — not on names TCEQ itself wrote.
+for _code, _entry in _types.items():
+    check(set(_entry) <= {"features", "render_group", "name_agrees", "examples"},
+          f"type code {_code} carries only counts and evidence, no invented expansion")
+    check(not isinstance(_entry.get("render_group"), str) or " District" not in _entry["render_group"],
+          f"  and its render group stays a code ({_entry.get('render_group')!r})")
+
+# County spelling: corrected only on evidence inside the same record.
+_notes = _wdm["county_spelling"]["notes"]
+check(any("Hidalog" in n and "->" in n for n in _notes),
+      "a typo the district's own name corroborates is corrected, and the correction is shown")
+check(any("Guadalulpe" in n and "left unresolved" in n for n in _notes),
+      "a typo nothing corroborates is left unresolved rather than assigned to the nearest county")
+_CANON_COUNTIES = {f["properties"]["name"] for f in json.load(
+    open(os.path.join(_REPO, "data", "boundaries", "tx_counties.geojson"), encoding="utf-8"))["features"]}
+check(len(_CANON_COUNTIES) == 254, f"the canonical county list is all 254 ({len(_CANON_COUNTIES)})")
+check(all(c in _CANON_COUNTIES for d in _wdd.values() for c in d["counties_resolved"]),
+      "every resolved county is a real Texas county")
+check(_wdm["counties_with_a_district"] < 254,
+      f"{_wdm['counties_with_a_district']} of 254 counties have a district — the rest have none, "
+      "which is an answer and not missing data")
+# Acreage: where the layer's parts disagree, the store refuses to choose.
+for _d in _wdd.values():
+    if len(_d["acres_distinct"]) > 1:
+        check(_d["acres"] is None,
+              "a district whose features disagree on acreage carries no single acreage")
+        break
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

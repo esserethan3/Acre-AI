@@ -13,7 +13,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | Status | Stores | Meaning |
 |---|---:|---|
 | NO_DATE | 2 | the store records no date to measure from |
-| UNDECLARED | 11 | no cadence established for the source yet — the interval is a default, not a finding |
+| UNDECLARED | 12 | no cadence established for the source yet — the interval is a default, not a finding |
 | FRESH | 28 | rechecked inside its interval |
 | ONE_OFF | 5 | a closed archive; never stale, only superseded |
 | DERIVED | 1 | built here from the other stores |
@@ -34,6 +34,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `springs.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-15 | 2 | 365 |
 | `swqm_stations.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-16 | 1 | 180 |
 | `ters.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-16 | 1 | 365 |
+| `water_districts.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-17 | 0 | 180 |
 | `water_rights.json` | UNDECLARED | undeclared | undeclared | 2026-09-14 | 2026-09-15 | 2 | 180 |
 | `bracs.json` | FRESH | study by study, as BRACS completes an aquifer | source states | — | 2026-09-16 | 1 | 365 |
 | `district_rule_docs.json` | FRESH | a district republishes its rules when its board amends them, on no common schedule | observed | — | 2026-09-17 | 0 | 180 |
@@ -68,7 +69,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `swp_2022.json` | ONE_OFF | — | source states | — | 2026-09-16 | 1 | — |
 | `ucmr.json` | ONE_OFF | — | source states | — | 2026-09-16 | 1 | — |
 | `water_plan.json` | ONE_OFF | — | source states | — | 2026-09-16 | 1 | — |
-| `county_coverage.json` | DERIVED | — | not a source — rebuild it whenever any store above is refreshed | — | 2026-09-16 | 1 | — |
+| `county_coverage.json` | DERIVED | — | not a source — rebuild it whenever any store above is refreshed | — | 2026-09-17 | 0 | — |
 
 ## Closed archives, and what would supersede them
 
@@ -80,7 +81,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 
 ## Cadences still to establish
 
-12 of 47. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
+13 of 48. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
 
 - `ccn_release.json` — PUC certificate of convenience and necessity releases
 - `disposal_wells.json` — Railroad Commission injection and disposal wells
@@ -93,6 +94,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 - `springs.json` — TWDB and USGS spring inventory
 - `swqm_stations.json` — TCEQ surface water quality monitoring stations
 - `ters.json` — TWDB Texas Environmental Resource Stewards storage data
+- `water_districts.json` — TCEQ water districts (the Water Districts Viewer's own map service)
 - `water_rights.json` — TCEQ water rights database
 
 ## Retrievals that failed
@@ -119,6 +121,7 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 | `springs.json` | `python3 platform/bulk/build_springs.py` |
 | `swqm_stations.json` | `python3 platform/bulk/build_swqm_stations.py` |
 | `ters.json` | `python3 platform/bulk/build_ters.py` |
+| `water_districts.json` | `python3 platform/bulk/build_water_districts.py` |
 | `water_rights.json` | `python3 platform/bulk/build_water_rights.py` |
 | `bracs.json` | `python3 platform/bulk/build_bracs.py` |
 | `district_rule_docs.json` | `python3 platform/bulk/build_district_rule_docs.py --build` |

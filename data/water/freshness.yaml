@@ -238,6 +238,12 @@ stores:
     basis: undeclared
     recheck_days: 180
     builder: "python3 platform/bulk/build_pws_sources.py"
+  water_districts.json:
+    source: TCEQ water districts (the Water Districts Viewer's own map service)
+    source_cadence: undeclared
+    basis: undeclared
+    recheck_days: 180
+    builder: "python3 platform/bulk/build_water_districts.py"
   water_rights.json:
     source: TCEQ water rights database
     source_cadence: undeclared

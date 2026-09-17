@@ -9,7 +9,7 @@
    ],
    "documents":[],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-16",
+   "looked_at":"2026-09-17",
    "pages":[],
    "reachable":false,
    "reason":"the site answered HTTP 403 without a readable page",
@@ -162,14 +162,50 @@
     "Goliad",
     "Live Oak"
    ],
-   "documents":[],
+   "documents":[
+    {
+     "bytes":98259,
+     "content_type":"application/pdf",
+     "found_on":"https://beegcd.com/approved-rules",
+     "last_modified":"Tue, 23 Jun 2020 22:22:37 GMT",
+     "link_text":"2012 Bee Rules (FINAL) (pdf) Download",
+     "names_itself_rules":true,
+     "status":204,
+     "url":"https://img1.wsimg.com/blobby/go/8c1282f0-d3f2-4a9a-ad1d-dd66af68e1f4/downloads/2012%20Bee%20Rules%20(FINAL).pdf?ver=1785771259703"
+    },
+    {
+     "bytes":88634,
+     "content_type":"application/pdf",
+     "found_on":"https://beegcd.com/approved-rules",
+     "last_modified":"Tue, 12 Dec 2023 20:24:36 GMT",
+     "link_text":"Policy Statements (pdf) Download",
+     "names_itself_rules":false,
+     "status":204,
+     "url":"https://img1.wsimg.com/blobby/go/8c1282f0-d3f2-4a9a-ad1d-dd66af68e1f4/downloads/Policy%20Statements.pdf?ver=1785771259703"
+    }
+   ],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-16",
-   "pages":[],
-   "reachable":false,
-   "reason":"ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
+   "looked_at":"2026-09-17",
+   "pages":[
+    {
+     "role":"home",
+     "status":200,
+     "url":"https://beegcd.com/"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://beegcd.com/approved-rules"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://beegcd.com/approved-management-plan"
+    }
+   ],
+   "reachable":true,
    "rules_status":"NOT_RESEARCHED",
-   "status":0,
+   "status":200,
    "website":"https://www.beegcd.com/"
   },
   "Blanco-Pedernales Groundwater Conservation District":{
@@ -429,7 +465,7 @@
    ],
    "documents":[],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-16",
+   "looked_at":"2026-09-17",
    "pages":[],
    "reachable":false,
    "reason":"the site answered HTTP 406 without a readable page",
@@ -1187,16 +1223,26 @@
     {
      "bytes":null,
      "content_type":"application/pdf",
-     "found_on":"https://www.corpuschristitx.gov/department-directory/police-department/",
+     "found_on":"https://www.corpuschristitx.gov/department-directory/development-services/applications-permits-and-guidance/",
      "last_modified":"Mon, 17 Aug 2026 06:48:57 GMT",
-     "link_text":"86th Police Academy Roster - July 2026",
+     "link_text":"Police Academy Roster - July 2026",
      "names_itself_rules":false,
      "status":200,
      "url":"https://www.corpuschristitx.gov/media/mzzhiysg/police-academy-roster.pdf"
+    },
+    {
+     "bytes":null,
+     "content_type":"application/pdf",
+     "found_on":"https://www.corpuschristitx.gov/department-directory/development-services/applications-permits-and-guidance/",
+     "last_modified":"Mon, 17 Aug 2026 06:48:54 GMT",
+     "link_text":"Annexation Ordinance History",
+     "names_itself_rules":false,
+     "status":200,
+     "url":"https://www.corpuschristitx.gov/media/jt5ks3cl/annexation-ordinance-history.pdf"
     }
    ],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-16",
+   "looked_at":"2026-09-17",
    "pages":[
     {
      "role":"home",
@@ -1226,7 +1272,7 @@
     {
      "role":"rules-page",
      "status":200,
-     "url":"https://www.corpuschristitx.gov/department-directory/police-department/"
+     "url":"https://www.corpuschristitx.gov/department-directory/development-services/applications-permits-and-guidance/"
     }
    ],
    "reachable":true,
@@ -1390,7 +1436,7 @@
    ],
    "documents":[],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-16",
+   "looked_at":"2026-09-17",
    "pages":[
     {
      "role":"home",
@@ -1596,7 +1642,7 @@
    ],
    "documents":[],
    "kind":"other groundwater authority",
-   "looked_at":"2026-09-16",
+   "looked_at":"2026-09-17",
    "pages":[],
    "reachable":false,
    "reason":"the site answered HTTP 406 without a readable page",
@@ -1616,7 +1662,7 @@
    ],
    "documents":[],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-16",
+   "looked_at":"2026-09-17",
    "pages":[
     {
      "role":"home",
@@ -1658,12 +1704,27 @@
    ],
    "documents":[],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-16",
-   "pages":[],
-   "reachable":false,
-   "reason":"the site answered HTTP 503 without a readable page",
+   "looked_at":"2026-09-17",
+   "pages":[
+    {
+     "role":"home",
+     "status":200,
+     "url":"http://gatewaygroundwater.com/"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"http://gatewaygroundwater.com/rules.html"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"http://gatewaygroundwater.com/legal-documents.html"
+    }
+   ],
+   "reachable":true,
    "rules_status":"NOT_RESEARCHED",
-   "status":503,
+   "status":200,
    "website":"http://gatewaygroundwater.com/"
   },
   "Glasscock Groundwater Conservation District":{
@@ -1717,14 +1778,35 @@
     "Goliad",
     "Victoria"
    ],
-   "documents":[],
+   "documents":[
+    {
+     "bytes":1677174,
+     "content_type":"application/pdf",
+     "found_on":"https://goliadcogcd.org/rules-%26-management-plan",
+     "last_modified":"Thu, 07 May 2026 16:40:07 GMT",
+     "link_text":"Download",
+     "names_itself_rules":true,
+     "status":204,
+     "url":"https://img1.wsimg.com/blobby/go/6876227c-c94e-44b7-917a-feceac4450d4/downloads/9d6812f6-1ff0-48f1-89e8-686fd2abeb46/Rules%20Revisions%20markup%202023%20v1%20FINAL.pdf?ver=1789593686450"
+    }
+   ],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-16",
-   "pages":[],
-   "reachable":false,
-   "reason":"ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
+   "looked_at":"2026-09-17",
+   "pages":[
+    {
+     "role":"home",
+     "status":200,
+     "url":"https://goliadcogcd.org/"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://goliadcogcd.org/rules-%26-management-plan"
+    }
+   ],
+   "reachable":true,
    "rules_status":"NOT_RESEARCHED",
-   "status":0,
+   "status":200,
    "website":"http://www.goliadcogcd.org"
   },
   "Guadalupe County Groundwater Conservation District":{
@@ -1736,7 +1818,7 @@
    ],
    "documents":[],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-16",
+   "looked_at":"2026-09-17",
    "pages":[
     {
      "role":"home",
@@ -1767,7 +1849,7 @@
    ],
    "documents":[],
    "kind":"other groundwater authority",
-   "looked_at":"2026-09-16",
+   "looked_at":"2026-09-17",
    "pages":[],
    "reachable":false,
    "reason":"the site answered HTTP 406 without a readable page",
@@ -2010,7 +2092,7 @@
    ],
    "documents":[],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-16",
+   "looked_at":"2026-09-17",
    "pages":[],
    "reachable":false,
    "reason":"the site answered HTTP 406 without a readable page",
@@ -2039,14 +2121,50 @@
     "Reagan",
     "Tom Green"
    ],
-   "documents":[],
+   "documents":[
+    {
+     "bytes":null,
+     "content_type":"application/pdf",
+     "found_on":"https://www.irionwcd.org/rules",
+     "last_modified":"Fri, 22 May 2026 15:27:41 GMT",
+     "link_text":"Read the Complete Rules",
+     "names_itself_rules":true,
+     "status":200,
+     "url":"https://www.irionwcd.org/storage/UserFileFolder/IC_Rules_Final_03.2026.pdf"
+    },
+    {
+     "bytes":null,
+     "content_type":"application/pdf",
+     "found_on":"https://www.irionwcd.org/management-plan",
+     "last_modified":"Thu, 15 Jun 2023 20:23:40 GMT",
+     "link_text":"Read the Management Plan",
+     "names_itself_rules":false,
+     "status":200,
+     "url":"https://www.irionwcd.org/storage/UserFileFolder/FINAL_ICWCD_MP_2023-2028.pdf"
+    }
+   ],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-16",
-   "pages":[],
-   "reachable":false,
-   "reason":"the site answered HTTP 525 without a readable page",
+   "looked_at":"2026-09-17",
+   "pages":[
+    {
+     "role":"home",
+     "status":200,
+     "url":"https://www.irionwcd.org/"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://www.irionwcd.org/rules"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://www.irionwcd.org/management-plan"
+    }
+   ],
+   "reachable":true,
    "rules_status":"NOT_RESEARCHED",
-   "status":525,
+   "status":200,
    "website":"http://www.irionwcd.org/"
   },
   "Jeff Davis County Underground Water Conservation District":{
@@ -2339,12 +2457,27 @@
    ],
    "documents":[],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-16",
-   "pages":[],
-   "reachable":false,
-   "reason":"the site answered HTTP 503 without a readable page",
+   "looked_at":"2026-09-17",
+   "pages":[
+    {
+     "role":"home",
+     "status":200,
+     "url":"http://www.louwcd.org/"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"http://www.louwcd.org/approved-rules.html"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"http://www.louwcd.org/district-management-plan.html"
+    }
+   ],
+   "reachable":true,
    "rules_status":"NOT_RESEARCHED",
-   "status":503,
+   "status":200,
    "website":"http://louwcd.org/"
   },
   "Llano Estacado Underground Water Conservation District":{
@@ -2404,7 +2537,7 @@
    ],
    "documents":[],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-16",
+   "looked_at":"2026-09-17",
    "pages":[
     {
      "role":"home",
@@ -2666,7 +2799,7 @@
    ],
    "documents":[],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-16",
+   "looked_at":"2026-09-17",
    "pages":[
     {
      "role":"home",
@@ -2707,7 +2840,7 @@
    ],
    "documents":[],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-16",
+   "looked_at":"2026-09-17",
    "pages":[],
    "reachable":false,
    "reason":"ConnectionError: HTTPConnectionPool(host='mesquitegcd.org', port=80): Max retries exceeded with url: / (Caused by NameResolutionError(\"HT",
@@ -3060,17 +3193,12 @@
    ],
    "documents":[],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-16",
+   "looked_at":"2026-09-17",
    "pages":[
     {
      "role":"home",
      "status":200,
      "url":"http://northtexasgcd.org/"
-    },
-    {
-     "role":"rules-page",
-     "status":200,
-     "url":"http://www.northtexasgcd.org/mailing-list-signup.html"
     }
    ],
    "reachable":true,
@@ -3359,7 +3487,7 @@
    ],
    "documents":[],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-16",
+   "looked_at":"2026-09-17",
    "pages":[],
    "reachable":false,
    "reason":"the site answered HTTP 403 without a readable page",
@@ -3493,12 +3621,12 @@
    ],
    "documents":[],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-16",
+   "looked_at":"2026-09-17",
    "pages":[],
    "reachable":false,
-   "reason":"the site answered HTTP 503 without a readable page",
+   "reason":"the site answered HTTP 406 without a readable page",
    "rules_status":"NOT_RESEARCHED",
-   "status":503,
+   "status":406,
    "website":"http://www.pccd.org/"
   },
   "Presidio County Underground Water Conservation District":{
@@ -3572,12 +3700,17 @@
    ],
    "documents":[],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-16",
-   "pages":[],
-   "reachable":false,
-   "reason":"the site answered HTTP 307 without a readable page",
+   "looked_at":"2026-09-17",
+   "pages":[
+    {
+     "role":"home",
+     "status":200,
+     "url":"https://recrd.org/"
+    }
+   ],
+   "reachable":true,
    "rules_status":"NOT_RESEARCHED",
-   "status":307,
+   "status":200,
    "website":"http://www.recrd.org/"
   },
   "Red River Groundwater Conservation District":{
@@ -3590,14 +3723,50 @@
     "Hunt",
     "Lamar"
    ],
-   "documents":[],
+   "documents":[
+    {
+     "bytes":28149215,
+     "content_type":"application/pdf",
+     "found_on":"https://redrivergcd.org/district-rules",
+     "last_modified":"Tue, 28 Jan 2025 21:44:55 GMT",
+     "link_text":"Download PDF",
+     "names_itself_rules":true,
+     "status":204,
+     "url":"https://img1.wsimg.com/blobby/go/fbee1d66-691f-4b43-b797-a5747b73f26d/Rules.pdf"
+    }
+   ],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-16",
-   "pages":[],
-   "reachable":false,
-   "reason":"ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
+   "looked_at":"2026-09-17",
+   "pages":[
+    {
+     "role":"home",
+     "status":200,
+     "url":"https://redrivergcd.org/"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://redrivergcd.org/district-rules"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://redrivergcd.org/management-plan"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://redrivergcd.org/registration-%26-permiting"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://redrivergcd.org/permit-hearing-notices"
+    }
+   ],
+   "reachable":true,
    "rules_status":"NOT_RESEARCHED",
-   "status":0,
+   "status":200,
    "website":"http://redrivergcd.org/"
   },
   "Red Sands Groundwater Conservation District":{
@@ -3878,7 +4047,7 @@
    ],
    "documents":[],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-16",
+   "looked_at":"2026-09-17",
    "pages":[],
    "reachable":false,
    "reason":"ConnectionError: HTTPConnectionPool(host='www.rpgcd.org', port=80): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTP",
@@ -3961,12 +4130,22 @@
    ],
    "documents":[],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-16",
-   "pages":[],
-   "reachable":false,
-   "reason":"the site answered HTTP 503 without a readable page",
+   "looked_at":"2026-09-17",
+   "pages":[
+    {
+     "role":"home",
+     "status":200,
+     "url":"http://www.spcgcd.org/"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"http://www.spcgcd.org/rules.html"
+    }
+   ],
+   "reachable":true,
    "rules_status":"NOT_RESEARCHED",
-   "status":503,
+   "status":200,
    "website":"http://www.spcgcd.org/"
   },
   "Sandy Land Underground Water Conservation District":{
@@ -3976,7 +4155,7 @@
    ],
    "documents":[],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-16",
+   "looked_at":"2026-09-17",
    "pages":[
     {
      "role":"home",
@@ -4286,7 +4465,7 @@
    ],
    "documents":[],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-16",
+   "looked_at":"2026-09-17",
    "pages":[
     {
      "role":"home",
@@ -4310,14 +4489,75 @@
     "Hays",
     "Travis"
    ],
-   "documents":[],
+   "documents":[
+    {
+     "bytes":740727,
+     "content_type":"application/pdf",
+     "found_on":"https://swtcgcd.com/rules-%26-fee-schedule",
+     "last_modified":"Tue, 30 Sep 2025 20:11:22 GMT",
+     "link_text":"SWTCGCD-Rules-Amended-20250910 (pdf) Download",
+     "names_itself_rules":true,
+     "status":204,
+     "url":"https://img1.wsimg.com/blobby/go/d8f57d03-09f5-431d-8d73-0651791a659b/downloads/892e3531-13a0-4738-8a23-a1008d07bf8c/SWTCGCD-Rules-Amended-20250910.pdf?ver=1789144102000"
+    },
+    {
+     "bytes":740727,
+     "content_type":"application/pdf",
+     "found_on":"https://swtcgcd.com/governing-documents",
+     "last_modified":"Tue, 30 Sep 2025 20:18:08 GMT",
+     "link_text":"SWTCGCD-Rules-Amended-20250910 (pdf) Download",
+     "names_itself_rules":true,
+     "status":204,
+     "url":"https://img1.wsimg.com/blobby/go/d8f57d03-09f5-431d-8d73-0651791a659b/downloads/6f4c7fa6-74fc-4faa-aeed-340ce9cbe10e/SWTCGCD-Rules-Amended-20250910.pdf?ver=1789144101566"
+    },
+    {
+     "bytes":5779194,
+     "content_type":"application/pdf",
+     "found_on":"https://swtcgcd.com/pending-permits",
+     "last_modified":"Sat, 13 Jan 2024 05:26:13 GMT",
+     "link_text":"Proposed Operating Permit - Clancy Utility Holdings LLC (pdf) Download",
+     "names_itself_rules":false,
+     "status":204,
+     "url":"https://img1.wsimg.com/blobby/go/d8f57d03-09f5-431d-8d73-0651791a659b/downloads/Proposed%20Operating%20Permit%20-%20Clancy%20Utility%20Hol.pdf?ver=1789144103389"
+    },
+    {
+     "bytes":181092,
+     "content_type":"application/pdf",
+     "found_on":"https://swtcgcd.com/pending-permits",
+     "last_modified":"Fri, 04 Sep 2026 20:58:52 GMT",
+     "link_text":"Draft Operating Permit - Lake Travis Christian Academy (pdf) Download",
+     "names_itself_rules":false,
+     "status":204,
+     "url":"https://img1.wsimg.com/blobby/go/d8f57d03-09f5-431d-8d73-0651791a659b/downloads/b0d2fc0b-c1ce-4dc1-bb34-26c3aed42264/SWTCGCD_Permit_OP-MT-57482WM_DRAFT_20260917.pdf?ver=1789144103351"
+    }
+   ],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-16",
-   "pages":[],
-   "reachable":false,
-   "reason":"ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
+   "looked_at":"2026-09-17",
+   "pages":[
+    {
+     "role":"home",
+     "status":200,
+     "url":"https://swtcgcd.com/"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://swtcgcd.com/rules-%26-fee-schedule"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://swtcgcd.com/governing-documents"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://swtcgcd.com/pending-permits"
+    }
+   ],
+   "reachable":true,
    "rules_status":"NOT_RESEARCHED",
-   "status":0,
+   "status":200,
    "website":"https://swtcgcd.com/"
   },
   "Starr County Drainage and Groundwater Conservation District":{
@@ -4870,17 +5110,12 @@
    ],
    "documents":[],
    "kind":"groundwater conservation district",
-   "looked_at":"2026-09-16",
+   "looked_at":"2026-09-17",
    "pages":[
     {
      "role":"home",
      "status":200,
      "url":"https://www.uvaldecountyuwcd.org/"
-    },
-    {
-     "role":"rules-page",
-     "status":200,
-     "url":"https://www.uvaldecountyuwcd.org/privacy-policy"
     }
    ],
    "reachable":true,
@@ -5194,43 +5429,34 @@
  "meta":{
   "access":"a site that refuses is recorded with its status and left alone. No challenge is solved, no login is attempted, no refusal is retried past.",
   "authorities_looked_at":86,
-  "built":"2026-09-16",
+  "built":"2026-09-17",
   "directory":"data/water/gcd_directory.json",
-  "documents":253,
+  "documents":264,
   "method":"home page plus up to five pages the district's own navigation labels rules, regulations or regulatory, governing or government documents, ordinances, bylaws, a management plan, permitting, policies, legal or documents; the pages a link calls rules are followed first, then the rules-adjacent ones, then the generic; same site only; one request at a time with a pause; HTTP HEAD for each candidate's size. NOTHING IS DOWNLOADED and no rule is extracted.",
   "source":"each groundwater authority's own website, entered from the URL TWDB publishes for it",
   "unreachable":{
    "Bandera County River Authority and Groundwater District":"the site answered HTTP 403 without a readable page",
-   "Bee Groundwater Conservation District":"ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
    "Brush Country Groundwater Conservation District":"the site answered HTTP 406 without a readable page",
    "Clear Fork Groundwater Conservation District":"TWDB's directory lists no website for this authority",
    "Coke County Underground Water Conservation District":"TWDB's directory lists no website for this authority",
    "Crockett County Groundwater Conservation District":"TWDB's directory lists no website for this authority",
    "Fort Bend Subsidence District":"the site answered HTTP 406 without a readable page",
-   "Gateway Groundwater Conservation District":"the site answered HTTP 503 without a readable page",
-   "Goliad County Groundwater Conservation District":"ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
    "Harris-Galveston Subsidence District":"the site answered HTTP 406 without a readable page",
    "Hill Country Underground Water Conservation District":"the site answered HTTP 406 without a readable page",
    "Hudspeth County Underground Water Conservation District No. 1":"TWDB's directory lists no website for this authority",
-   "Irion County Water Conservation District":"the site answered HTTP 525 without a readable page",
    "Jeff Davis County Underground Water Conservation District":"TWDB's directory lists no website for this authority",
-   "Live Oak Underground Water Conservation District":"the site answered HTTP 503 without a readable page",
    "Menard County Underground Water District":"TWDB's directory lists no website for this authority",
    "Mesquite Groundwater Conservation District":"ConnectionError: HTTPConnectionPool(host='mesquitegcd.org', port=80): Max retries exceeded with url: / (Caused by NameResolutionError(\"HT",
    "Pineywoods Groundwater Conservation District":"the site answered HTTP 403 without a readable page",
-   "Plum Creek Conservation District":"the site answered HTTP 503 without a readable page",
-   "Real-Edwards Conservation and Reclamation District":"the site answered HTTP 307 without a readable page",
-   "Red River Groundwater Conservation District":"ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
+   "Plum Creek Conservation District":"the site answered HTTP 406 without a readable page",
    "Rolling Plains Groundwater Conservation District":"ConnectionError: HTTPConnectionPool(host='www.rpgcd.org', port=80): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTP",
-   "San Patricio County Groundwater Conservation District":"the site answered HTTP 503 without a readable page",
-   "Southwestern Travis County Groundwater Conservation District":"ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
    "Starr County Drainage and Groundwater Conservation District":"TWDB's directory lists no website for this authority"
   },
-  "version":"district-rule-docs-2",
+  "version":"district-rule-docs-3",
   "what_a_candidate_is_not":"a candidate is a document the district's own page links under a rules-ish label. That is a lead, not a verified rule source: the file may be an old vintage, a summary, or a management plan rather than the adopted rules. Nothing enters data/water/district_rules.yaml until the text is read and the value is quoted with its rule number.",
-  "with_a_document_naming_itself_rules":51,
-  "with_any_candidate":52,
-  "with_no_candidate":34,
+  "with_a_document_naming_itself_rules":56,
+  "with_any_candidate":57,
+  "with_no_candidate":29,
   "with_no_candidate_means":"no document this crawl could see from those pages, not that the district publishes no rules; a district that posts its rules behind a search form, a viewer or a login is counted here"
  }
 }

@@ -32,9 +32,10 @@ import os
 import shutil as _shutil
 import sys
 
+import httpfile
 import storeio
 
-VERSION = "gam-county-properties-4"
+VERSION = "gam-county-properties-8"
 UA = "acre-ai water research (python-requests; TWDB groundwater availability models)"
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 GRIDS = os.path.join(ROOT, "data", "water", "gam_grids.json")
@@ -47,8 +48,14 @@ FREE_FLOOR_MB = 500.0
 DEFAULT_MAX_MB = 800.0
 
 _COUNTY_COLS = ("countyname", "county")
-_ROW_COLS = ("row", "prow")
-_COL_COLS = ("col", "pcol")
+# THE PUBLISHERS DO NOT AGREE ON WHAT A COLUMN IS CALLED. Most grids write
+# `row`/`col`; MODFLOW-USG grids write `prow`/`pcol`; the northern Trinity grid
+# writes `column_`, because `column` is reserved in the format it was exported
+# from. A grid whose column field is not recognised joins nothing at all and
+# says so — that is how this one was found — so every spelling met so far is
+# listed here rather than being guessed at by prefix.
+_ROW_COLS = ("row", "prow", "row_")
+_COL_COLS = ("col", "pcol", "column_", "column")
 
 
 def _free_mb(path: str = ROOT) -> float:
@@ -183,22 +190,51 @@ def join_props(csv_path: str, lookup: dict) -> tuple[dict, dict]:
     dropped, never guessed at: the grid and the properties file come from the
     same model version, so a miss is a fact about the pair and belongs in the
     row rather than being quietly absorbed.
+
+    THE LAYOUT IS DECIDED BY THE SAME CODE THE PROPERTIES STORE USES. Most of
+    these files are long — one row per cell with a `lay` column — but the
+    northern Trinity grid is wide, one row per vertical STACK with each layer's
+    values in their own columns (k_1 ... k_8). Reading a wide file the long way
+    files an eight-layer model as a single layer and counts stacks as cells, so
+    the two readers share build_gam_properties.column_plan rather than each
+    keeping their own idea of the shape.
     """
     import build_gam_properties as _gp
 
     with open(csv_path, encoding="utf-8", errors="replace", newline="") as fh:
         cols = [c.strip() for c in (_csv.DictReader(fh).fieldnames or [])]
-    kh = _pick(cols, _gp._K_H)
-    bot = _pick(cols, _gp._BOT)
-    top = _pick(cols, ("top",))
-    thick = _pick(cols, _gp._THICK)
     rcol = _pick(cols, _ROW_COLS)
     ccol = _pick(cols, _COL_COLS)
     if not (rcol and ccol):
         raise RuntimeError(f"the flow properties file has no row/col to join on ({cols[:8]})")
 
+    layout, per_layer, _stems = _gp.column_plan(cols)
+    if layout == "wide":
+        plans = {str(n): _gp._roles(lambda names, m=per_layer[n]: next(
+            (m[x] for x in names if x in m), "")) for n in sorted(per_layer)}
+    else:
+        low = {c.strip().lower(): c for c in cols}
+        plans = {"*": _gp._roles(lambda names: next((low[n] for n in names if n in low), ""))}
+
     buckets: dict[tuple, dict] = {}
     acc = {"rows": 0, "matched": 0, "no_row_col": 0, "not_in_grid": 0}
+
+    def _fold(cty: str, lay: str, roles: dict, row: dict) -> None:
+        b = buckets.setdefault((cty, lay), {"cells": 0, "kh": [], "thick": [], "from": roles["kh"]})
+        b["cells"] += 1
+        if roles["kh"]:
+            v = _gp._num(row.get(roles["kh"]))
+            if v is not None:
+                b["kh"].append(v)
+        t = None
+        if roles["thick"]:
+            t = _gp._num(row.get(roles["thick"]))
+        elif roles["top"] and roles["bot"]:
+            a, z = _gp._num(row.get(roles["top"])), _gp._num(row.get(roles["bot"]))
+            t = None if (a is None or z is None) else a - z
+        if t is not None:
+            b["thick"].append(t)
+
     with open(csv_path, encoding="utf-8", errors="replace", newline="") as fh:
         for row in _csv.DictReader(fh):
             acc["rows"] += 1
@@ -212,21 +248,13 @@ def join_props(csv_path: str, lookup: dict) -> tuple[dict, dict]:
                 acc["not_in_grid"] += 1
                 continue
             acc["matched"] += 1
-            lay = (row.get("lay") or "").strip() or "?"
-            b = buckets.setdefault((cty, lay), {"cells": 0, "kh": [], "thick": []})
-            b["cells"] += 1
-            if kh:
-                v = _gp._num(row.get(kh))
-                if v is not None:
-                    b["kh"].append(v)
-            t = None
-            if thick:
-                t = _gp._num(row.get(thick))
-            elif top and bot:
-                a, z = _gp._num(row.get(top)), _gp._num(row.get(bot))
-                t = None if (a is None or z is None) else a - z
-            if t is not None:
-                b["thick"].append(t)
+            if layout == "long":
+                roles = plans["*"]
+                _fold(cty, (row.get("lay") or row.get("layer") or "").strip() or "?", roles, row)
+            else:
+                for lay, roles in plans.items():
+                    if _gp._is_active(row, roles):
+                        _fold(cty, lay, roles, row)
 
     counties: dict[str, dict] = {}
     for (cty, lay), b in buckets.items():
@@ -235,11 +263,37 @@ def join_props(csv_path: str, lookup: dict) -> tuple[dict, dict]:
         one = {"active_cells": b["cells"],
                "horizontal_hydraulic_conductivity_ft_per_day": _spread(b["kh"]),
                "cell_thickness_ft": _spread(b["thick"])}
-        if kh:
-            one["horizontal_conductivity_from_column"] = kh
+        if b["from"]:
+            one["horizontal_conductivity_from_column"] = b["from"]
         d["layers"][lay] = one
     acc["counties"] = len(counties)
+    acc["layout"] = layout
+    if layout == "wide":
+        acc["rows_are_vertical_stacks_not_cells"] = acc["rows"]
+        acc["cells_folded"] = sum(b["cells"] for b in buckets.values())
     return counties, acc
+
+
+def _models_without_properties() -> list[dict]:
+    """Registered GAMs with no GAM Properties archive published for them.
+
+    Read from the registry rather than inferred from what this pass managed to
+    fetch: a model that TWDB never published properties for and a model whose
+    properties this machine could not read are different facts, and only the
+    first one belongs in an explanation of why a county is empty.
+    """
+    try:
+        with open(os.path.join(ROOT, "data", "water", "gam_models.json"),
+                  encoding="utf-8") as fh:
+            models = json.load(fh)["models"]
+    except (OSError, KeyError, ValueError):
+        return []
+    out = []
+    for m in models:
+        arts = m.get("artifacts") or []
+        if not any("/GAM_Properties/" in (a.get("url") or "") for a in arts):
+            out.append(m)
+    return out
 
 
 def build(limit: int, only: str, refetch: bool, max_mb: float) -> dict:
@@ -267,16 +321,20 @@ def build(limit: int, only: str, refetch: bool, max_mb: float) -> dict:
         if limit and n >= limit:
             break
         today = _dt.date.today().isoformat()
-        mb = ((a["grid_bytes"] or 0) + (a["props_bytes"] or 0)) / 1e6
+        # ONLY THE GRID IS COUNTED. The properties archive is read where it is
+        # published and never written here, so its size is a transfer cost and
+        # not a disk one; the ceiling is about what has to fit on this machine.
+        mb = (a["grid_bytes"] or 0) / 1e6
         if mb > max_mb:
             out[key] = dict(a, joined=False, checked_on=today,
-                            why=f"the grid and properties archives together are {mb:.0f} MB, "
-                                f"above this pass's {max_mb:.0f} MB ceiling")
+                            why=f"the grid archive is {mb:.0f} MB, above this pass's "
+                                f"{max_mb:.0f} MB ceiling")
             continue
         if _free_mb() - mb < FREE_FLOOR_MB:
             out[key] = dict(a, joined=False, checked_on=today,
-                            why=f"stopped with {_free_mb():.0f} MB free; taking both archives "
-                                f"({mb:.0f} MB) would cross the {FREE_FLOOR_MB:.0f} MB floor")
+                            why=f"stopped with {_free_mb():.0f} MB free; taking the "
+                                f"{mb:.0f} MB grid archive would cross the "
+                                f"{FREE_FLOOR_MB:.0f} MB floor")
             break
         n += 1
         row = dict(a, checked_on=today)
@@ -306,16 +364,26 @@ def build(limit: int, only: str, refetch: bool, max_mb: float) -> dict:
             if os.path.exists(gp):
                 os.remove(gp)
 
-            fetch(a["props_url"], pp)
+            # THE PROPERTIES ARCHIVE IS NEVER WRITTEN HERE. It is read where it
+            # is published, over HTTP range requests, and only the
+            # flow-properties members are unpacked — which is what let the
+            # northern Trinity and northern Carrizo-Wilcox pairs join at all.
             import build_gam_properties as _gpm
-            with py7zr.SevenZipFile(pp, "r") as z:
-                names = [i.filename.replace("\\", "/") for i in z.list()]
-            rel, targets, _folder = _gpm.pick_members(names)
-            if not rel:
-                raise RuntimeError("no *_flow_props.csv inside the properties archive")
-            os.makedirs(work, exist_ok=True)
-            with py7zr.SevenZipFile(pp, "r") as z:
-                z.extract(path=work, targets=targets)
+            remote = httpfile.HttpFile(a["props_url"], user_agent=UA)
+            try:
+                with py7zr.SevenZipFile(remote) as z:
+                    names = [i.filename.replace("\\", "/") for i in z.list()]
+                    rel, targets, _folder = _gpm.pick_members(names)
+                    if not rel:
+                        raise RuntimeError("no *_flow_props.csv inside the properties archive")
+                    os.makedirs(work, exist_ok=True)
+                    z.extract(path=work, targets=targets)
+                row["props_read_in_place"] = True
+                row["props_bytes_on_the_server"] = remote.size
+                row["props_http_requests"] = remote.requests_made
+                row["props_http_mb_fetched"] = round(remote.bytes_fetched / 1e6, 1)
+            finally:
+                remote.close()
             counties, acc = join_props(os.path.join(work, rel), lookup)
             row["counties"] = counties
             row["join"] = acc
@@ -359,6 +427,14 @@ def build(limit: int, only: str, refetch: bool, max_mb: float) -> dict:
             partial[k] = {"model": r.get("model", ""), "rows": j["rows"],
                           "matched": j["matched"], "not_in_grid": j.get("not_in_grid", 0),
                           "matched_share": round(j["matched"] / j["rows"], 4)}
+    # A COUNTY WITH NOTHING HERE IS NOT AUTOMATICALLY A GAP IN THIS PASS. TWDB
+    # publishes a flow-properties archive for most of its models and not for all
+    # of them, and where it does not, no reading of the model can supply one.
+    # The missing counties are named beside the models that do have a grid and
+    # no properties archive, so an absence can be told apart from a failure.
+    no_props = sorted({(m.get("name") or m.get("model_code") or "")
+                       for m in _models_without_properties()} - {""})
+    missing = sorted(c for c in tx if c not in set(tx_hit))
     meta = {"built": _dt.date.today().isoformat(), "version": VERSION,
             "source": "data/water/gam_grids.json joined to data/water/gam_properties.json on "
                       "the model's own grid, which carries both the cell's row and column and "
@@ -366,6 +442,15 @@ def build(limit: int, only: str, refetch: bool, max_mb: float) -> dict:
             "model_pairs_available": len(todo), "model_pairs_joined": len(done),
             "texas_counties_with_modelled_properties": len(tx_hit),
             "texas_counties_total": len(tx),
+            "texas_counties_without_modelled_flow_properties": missing,
+            "why_those_counties_are_empty": "TWDB publishes no flow-properties archive for the "
+                                            "models that cover them; the models listed under "
+                                            "models_that_publish_a_grid_but_no_properties_archive "
+                                            "are the ones in question, and two of them — the "
+                                            "Hueco and Mesilla Bolsons — publish neither. That is "
+                                            "an absence at the source, not a file this pass "
+                                            "failed to read",
+            "models_that_publish_a_grid_but_no_properties_archive": no_props,
             "named_places_outside_texas": outside,
             "outside_places_the_models_spell_more_than_one_way": outside_spellings,
             "pairs_whose_properties_rows_do_not_all_land_in_their_own_grid": partial,

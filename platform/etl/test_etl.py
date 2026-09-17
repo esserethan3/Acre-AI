@@ -12148,7 +12148,7 @@ _brd_path = os.path.join(os.path.dirname(__file__), "..", "bulk", "build_distric
 _brd_spec = _ilu2.spec_from_file_location("build_district_rule_docs", _brd_path)
 _brd = _ilu2.module_from_spec(_brd_spec)
 _brd_spec.loader.exec_module(_brd)
-check(_brd.VERSION == "district-rule-docs-5",
+check(_brd.VERSION == "district-rule-docs-6",
       f"the rules-document crawler is at {_brd.VERSION}")
 # The two false positives that were actually observed, by name.
 for _u, _why in (("https://www.uvaldecountyuwcd.org/privacy-policy", "a privacy policy"),
@@ -12533,6 +12533,23 @@ check("needs a look by hand" in _dtm.blocked_on("quiet", _DOCS_T, {}),
       "and one whose site answers but links nothing is flagged for a manual look")
 check(_dtm.blocked_on("unknown-name", {}, {}) == _dtm.NEXT["NOT_RESEARCHED"],
       "a district the crawl never saw keeps the generic wording, which is all that is true of it")
+# LOCATED IS NOT DOWNLOADED. Southern Trinity GCD links its adopted rules from
+# its own permits page and that URL answers 404 from its own server. Calling
+# that "downloaded but unreadable — a scan; needs OCR" would be false twice and
+# would send someone after a file nobody has. The verdict is read from
+# "downloaded", never inferred from "download", whose note reads the same shape
+# whether the fetch succeeded ("already on disk", "206,850 bytes") or failed.
+check("link is dead at its own server" in _dtm.blocked_on(
+          "held", _DOCS_T, {"held": {"pages": None, "downloaded": False,
+                                     "download": "the site answered HTTP 404"}}),
+      "a district whose linked rulebook 404s at source is told the link is dead, not told to OCR it")
+check("404" in _dtm.blocked_on("held", _DOCS_T, {"held": {"pages": None, "downloaded": False,
+                                                          "download": "the site answered HTTP 404"}}),
+      "and the status the district's own server gave is carried into the next step")
+check("unreadable" in _dtm.blocked_on(
+          "held", _DOCS_T, {"held": {"pages": None, "downloaded": True, "download": "206,850 bytes"}}),
+      "while a document that DID arrive and yielded no pages is still the OCR case — a byte count in "
+      "'download' must never be read as a failure")
 
 # Against the generated table: no unread row may still carry the generic line
 # when the store knows better, and the two scans must be named as scans.
@@ -12566,8 +12583,11 @@ check(not _generic,
 # URLs; the district now has 72 pages read and is waiting only on hand
 # encoding. LOCATED AND READ IS NOT ENCODED — the row is still NOT_RESEARCHED,
 # and it must be, because no value has been taken from the document yet.
+# "dead at its own server" is the sixth, and it is the one that must never be
+# folded into "unreadable": Southern Trinity links its adopted rules and the
+# link 404s, so nothing was ever downloaded and OCR is not the remedy.
 _kinds = {"unreadable": 0, "TCEQ contact list": 0, "blocked at source": 0, "look by hand": 0,
-          "already located": 0}
+          "already located": 0, "dead at its own server": 0}
 for _s in _unread_rows.values():
     for _k in _kinds:
         if _k in _s:
@@ -12679,8 +12699,8 @@ check(bool(_drd.DRIVE_DL.search(_rewritten)),
       "  so the admissibility test uses DRIVE_DL, which does match it")
 check(_drd._drive_download("https://example.org/rules.pdf") is None,
       "  and a plain URL is not mistaken for a Drive file")
-check(_drd.VERSION == "district-rule-docs-5",
-      "the doc store records the version that reads embeds")
+check(_drd.VERSION == "district-rule-docs-6",
+      "the doc store records the version that reads embeds and bounds its gates on letters")
 
 # ------------------------------------------- a 200 is not proof of a page
 # Two real observations, both of which return a success status with a body
@@ -12721,7 +12741,7 @@ check(_fg.error_page_reason("<html><title>Mesa UWCD Rules</title></html>", "text
       "  and an ordinary title passes")
 # The guard is wired into the crawler, not merely available to it.
 check(hasattr(_drd, "fetchguard"), "the rules crawler imports the guard")
-check(_drd.VERSION == "district-rule-docs-5",
+check(_drd.VERSION == "district-rule-docs-6",
       f"the crawler records the version that checks its bodies ({_drd.VERSION})")
 
 # --------------------------------- encoded vs rules held vs verified
@@ -14181,6 +14201,85 @@ check(_uv and "does not break contiguity" in _uv["contiguity_survives_a_road"],
       "a right of way does not break contiguity here, which is district-specific")
 check(_uv and "2016" in _uv["as_of"] and "11282023" in _uv["the_file_name_is_not_the_document"],
       "the as_of is the document's own amendment date, not the date in its file name")
+
+# ---------------------------------------------------------------- the word boundary a filename does not have
+# Southern Trinity GCD publishes its adopted rules as
+# .../Southern_Trinity_..._Conservation_District_Rules.doc and read here as
+# publishing nothing at all. Nothing about the document filter was wrong: "_" is
+# a word character, so \b never fires between "_" and "R", and \brules?\b cannot
+# see "_Rules". The link failed the label gate and was never fetched. Both gates
+# now bound on a LETTER instead, and both, because widening only the admitting
+# one would let "Board_Minutes" past the gate meant to stop it.
+for _sep in ("_", "-", " "):
+    check(bool(_brd.STRONG.search(f"District{_sep}Rules.doc")),
+          f"a rulebook whose filename joins its words with {_sep!r} is seen as naming itself rules")
+    check(bool(_brd.SKIP_TEXT.search(f"Board{_sep}Minutes{_sep}2026.pdf")),
+          f"and an agenda or minutes file joined with {_sep!r} is still skipped")
+check(bool(_brd.STRONG.search(
+    "https://southerntrinitygcd.org/wp-content/uploads/2015/03/"
+    "KSELP-1002369-v7-Southern_Trinity_McLennan_County_Groundwater_Conservation_District_Rules.doc")),
+      "the live case that found this — Southern Trinity's .doc rulebook — is admitted")
+# The boundary is a letter on either side, not a word character, so the widened
+# gate must not start matching words that merely CONTAIN these ones.
+for _no in ("the board overruled the objection", "unruly", "deregulation of the market"):
+    check(not _brd.STRONG.search(_no), f"{_no!r} is still not read as naming a rulebook")
+for _no in ("performance", "informal", "platform", "the informant"):
+    check(not _brd.SKIP_TEXT.search(_no), f"{_no!r} is still not read as a form, a notice or a map")
+check(bool(_brd.STRONG.search("Rules")) and bool(_brd.STRONG.search("regulations")),
+      "while the bare words themselves still match")
+# A filter fix that can DEMOTE needs a trigger that "found nothing" cannot give.
+check(_brd.recrawl_needed({"website": "https://x.example",
+                           "documents": [{"names_itself_rules": True,
+                                          "url": "https://x.example/agenda_rulemaking_notice.pdf"}]}) is True,
+      "a district whose only rules-named document is a rulemaking AGENDA is back in scope — "
+      "'found nothing' cannot catch a record that is wrong in the other direction")
+check(_brd.recrawl_needed({"website": "https://x.example",
+                           "documents": [{"names_itself_rules": True,
+                                          "url": "https://x.example/district_rules_2026.pdf"}]}) is False,
+      "while one holding a real rulebook is still left alone")
+
+# ---------------------------------------------------------------- Lone Wolf: a spacing table is not a production cap
+_lw = _ruls["Lone Wolf GCD"]
+check(_lw["status"] == "NO_CAP" and _lw["production_limit_afy_per_acre"] is None,
+      "Lone Wolf GCD is NO_CAP with no scalar — its rules contain no production-limit rule at all")
+check("drilling-permit regime, not a production-permit regime" in _lw["what_the_permit_actually_is"],
+      "and the entry says WHY there is no cap: the permit it issues is to drill a well, so no volume is designated")
+# The trap this entry exists to refuse. Rule 7.2's column is headed "Maximum
+# Production Rate" and a keyword reader would take it for a ceiling. It is the
+# spacing class a well falls in, and its last row is unbounded.
+check("Over 200 GPM" in _lw["the_maximum_production_rate_column_is_not_a_cap"]
+      and "no upper bound" in _lw["the_maximum_production_rate_column_is_not_a_cap"],
+      "the 'Maximum Production Rate' column is recorded as a spacing class, and its unbounded last row is the proof")
+# Every row of Rule 7.2 as the page image shows it. The OCR returned the 100 GPM
+# row as "100GPM cndd4O00.GRbe" and shifted two spacing columns up a row, so
+# these are pinned exactly — a regression here means the table was re-read off
+# the text layer that does not exist.
+for _row in ("50 GPM or 72,000 GPD: 700 / 350", "75 GPM or 108,000 GPD: 850 / 425",
+             "100 GPM or 144,000 GPD: 900 / 450", "150 GPM or 216,000 GPD: 1,000 / 500",
+             "200 GPM or 288,000 GPD: 1,500 / 750",
+             "over 200 GPM or over 288,000 GPD: 2,000 / 1,000"):
+    check(_row in _lw["spacing"], f"Rule 7.2 carries the row {_row!r} exactly")
+check("up to 25 GPM or 36,000 GPD: 500 ft from other wells on the property, 250 ft from property lines"
+      in _lw["spacing"],
+      "and the first row spells out which column is which, so the bare pairs after it are unambiguous")
+for _gpm, _gpd in ((25, 36000), (50, 72000), (75, 108000), (100, 144000), (150, 216000), (200, 288000)):
+    check(_gpm * 1440 == _gpd,
+          f"{_gpm} gpm x 1,440 minutes = {_gpd:,} gpd — the table's two columns are one rate in two units, "
+          "not two separate thresholds")
+check("read off the rendered image of printed page 13" in _lw["spacing_figures_read_against_the_page"],
+      "and every spacing figure was read off the page image, because the OCR mangled that table")
+check(_lw["exempt_gpd"] == 25000 and "larger than 10 acres AND" in _lw["exemption_needs_both_limbs"],
+      "the exemption needs BOTH limbs — a tract over 10 acres and a well incapable of 25,000 gallons a day")
+check(abs(_lw["exempt_gpd_equivalent_gpm"] - 25000 / 1440) < 0.01,
+      "the gpm equivalent of the exempt threshold is the district's own arithmetic, 25,000 / 1,440")
+# A CEILING IS NOT A FEE, and Rule 16.2 states only a maximum.
+check("not to exceed" in _lw["export_fee_is_a_ceiling_not_an_adopted_rate"].lower()
+      and "must not be recorded as the fee charged" in _lw["export_fee_is_a_ceiling_not_an_adopted_rate"],
+      "Lone Wolf's 2.5 cents per thousand gallons is kept as a CEILING on export, never as an adopted rate")
+check("2.5 cents" not in (_lw.get("export") or ""),
+      "and the ceiling does not leak into the plain export field as though it were the rate")
+check("no text layer" in _lw["source_is_a_scan"] and "300 dpi" in _lw["source_is_a_scan"],
+      "the entry records that its source is a scan and how it was read")
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

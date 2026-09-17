@@ -160,7 +160,7 @@
 #                                  left null.
 # Nothing here is a permit. A district's board decides every operating
 # permit; a value below is the ceiling its own rules state.
-as_of: "2026-09-16"
+as_of: "2026-09-17"
 districts:
   "Gateway GCD":
     production_limit_afy_per_acre: 2.00
@@ -241,6 +241,32 @@ districts:
     as_of: "2026-01-01"
     as_of_is_the_year_only: "the rulebook's cover says 'DECEMBER 2016 AMENDED 2026' and gives no month or day for the amendment, so this date is the year with a placeholder month and day, not a stated effective date"
     status: VERIFIED
+  "Lone Wolf GCD":
+    production_limit_afy_per_acre: null
+    basis: "there is NO production-limit rule in this rulebook. Its sixteen sections run definitions, general rules, board, district, permit exemptions and registration, application fee, well spacing, permitting procedures, drilling records, completion/plugging, reworking, waste and beneficial use, driller registration, hearings, investigations and enforcement, and transfer out of district. None of them limits how much a permitted well may produce"
+    what_the_permit_actually_is: "Rule 8.1 requires a permit for all wells drilled after December 1, 1999 and Rule 8.3 issues 'sequentially numbered water well permits FOR THE PURPOSE OF DRILLING A WATER WELL'. This is a drilling-permit regime, not a production-permit regime: no permitted volume is designated, so there is no quantity for a per-acre rule to divide"
+    the_maximum_production_rate_column_is_not_a_cap: "Rule 7.2's table is headed 'Maximum Production Rate', and that phrase names the SPACING CLASS a well falls in — the rate it is capable of — not a ceiling the district imposes. Its last row is 'Over 200 GPM or Over 288,000 GPD', which has no upper bound at all. Reading that table as a production limit would invert it"
+    spacing: "Rule 7.2, by maximum production rate — up to 25 GPM or 36,000 GPD: 500 ft from other wells on the property, 250 ft from property lines; 50 GPM or 72,000 GPD: 700 / 350; 75 GPM or 108,000 GPD: 850 / 425; 100 GPM or 144,000 GPD: 900 / 450; 150 GPM or 216,000 GPD: 1,000 / 500; 200 GPM or 288,000 GPD: 1,500 / 750; over 200 GPM or over 288,000 GPD: 2,000 / 1,000"
+    spacing_figures_read_against_the_page: "the PDF is a scan with no text layer and the table's numeric columns OCR'd to garbage — the 100 GPM row came back as '100GPM cndd4O00.GRbe' and two spacing columns were shifted up a row. Every figure above was read off the rendered image of printed page 13, not off the OCR"
+    the_gpd_column_is_the_gpm_rate_run_continuously: "25 gpm x 1,440 minutes = 36,000 gpd, and every row holds to that. The two columns are one rate in two units, not two separate thresholds"
+    setback: "Rule 7.3: no well closer to a property line than half the Rule 7.2 spacing"
+    spacing_variance: "Rule 7.4: a new well's owner may apply for a variance of up to 25% of the spacing requirement; the Board may grant it to protect property rights, prevent waste or prevent confiscation"
+    spacing_does_not_reach_registered_wells: "Rule 7.1: wells registered under Section 5 are not subject to Section 7 spacing at all"
+    exempt_gpd: 25000
+    exemption_needs_both_limbs: "Rule 5.1(a) exempts a well used solely for domestic use or for livestock or poultry ONLY where the tract is larger than 10 acres AND the well is drilled, completed or equipped so that it is incapable of producing more than 25,000 gallons a day. A well meeting one limb is not exempt. Rule 5.2 still requires every exempt and grandfathered well to be REGISTERED"
+    exempt_gpd_equivalent_gpm: 17.36
+    other_exemptions: "Rule 5.1(b) a well supplying an actively drilling oil or gas rig on the same lease or field; Rule 5.1(c) a well authorized under a Railroad Commission Chapter 134 permit, for withdrawals required for mining. The district may require a permit once a 5.1(b) well stops serving an active rig"
+    export: "Rule 16.1: a permit is required to transfer ANY amount of groundwater out of the district, whether to increase transfer under a pre-existing arrangement or to start a new one. Rule 16.4 lets the district LIMIT such a permit on availability, alternatives, aquifer effects and the regional and district plans"
+    export_fee_is_a_ceiling_not_an_adopted_rate: "Rule 16.2 offers two methods: (a) a fee negotiated between the district and the transporter, or (b) 'a rate NOT TO EXCEED 2.5 cents per thousand gallons of water transported out of the District; or the equivalent of District's tax rate per $100 valuation, per thousand gallons of water, whichever is greater'. No adopted amount is stated. The 2.5 cents is a maximum and must not be recorded as the fee charged; the Board 'may annually review all fee rates'"
+    application_fee: "Rule 6.1 sets a permit application fee; Rule 6.2 returns $100 of it if the application is denied, or on final inspection with the driller's log delivered, or on surrender of the permit marked abandoned. This is an application fee, not a production or export fee"
+    counties: "Coke, Howard, Mitchell, Nolan, Scurry and Sterling, per the district's TWDB boundary"
+    source_title: "Lone Wolf Groundwater Conservation District Rules, adopted November 9, 1999, effective December 1, 1999, amended February 7 2000; June 5 2000; November 5 2001; May 5 2003; October 20 2006; April 1 2008; and February 5 2020"
+    source_url: "https://lonewolfgwcd.org/wp-content/uploads/2023/10/District-Rules.pdf"
+    source_is_a_scan: "36 pages, 30 MB, no text layer. Read here by rendering each page at 300 dpi and running tesseract over it, with every operative figure re-checked against the page image"
+    found_on: "https://lonewolfgwcd.org/district-information/"
+    adopted: "1999-11-09"
+    as_of: "2020-02-05"
+    status: NO_CAP
   "North Texas GCD":
     production_limit_afy_per_acre: null
     basis: "Rule 6.1: 'The District shall designate the maximum quantity of groundwater authorized to be produced on an annual basis under each Historic Use Permit and Production Permit issued by the District' under the District Act, Chapter 36, and the Desired Future Conditions established by GMA 8. The quantity is designated PER PERMIT; the rules state no formula from acreage"

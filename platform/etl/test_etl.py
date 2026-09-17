@@ -11537,6 +11537,60 @@ check("on 10 acres or less are NOT exempt" in _lk2.get("exempt_note", "")
       and "exempt from PERMITTING only" in _lk2["exempt_note"],
       "Lipan-Kickapoo's exemption is recorded with its 10-acre exclusion and its preregistration duty")
 
+# Rusk County runs the acreage relationship BACKWARDS from every other district here: acres are a
+# function of pump capacity, not water a function of acres. Inverting it into a yield is the exact
+# error this store exists to prevent, so the formula is recomputed against the district's own
+# worked example and kept out of the field that means a per-acre volume.
+import math as _math
+_rk = _ruls.get("Rusk County Groundwater Conservation District") or {}
+check(_rk.get("status") == "NO_CAP" and _rk.get("production_limit_afy_per_acre") is None,
+      "Rusk sets no per-acre production volume")
+_acres_900 = (900.0 * 1.0) ** 2 * _math.pi / 43560.0
+check(abs(_acres_900 - 58.42) < 0.01 and "= 58 acres" in _rk.get("basis", ""),
+      f"the district's worked example reproduces: a 900 gpm well needs {_acres_900:.2f} acres, "
+      "which it rounds to the 58 it prints")
+_cap = _rk.get("a_capacity_rule_is_not_a_volume", "")
+check("this is the inverse of a per-acre cap and must not be inverted into one" in _cap,
+      "and the record says outright that the relationship runs the other way")
+check("is not tied to the pump size" in _cap and "never a quantity" in _cap,
+      "quoting the district's own warning that capacity is not an authorisation to pump it")
+# The field-placement decision, asserted so a later edit cannot quietly undo it.
+_PROD_FIELDS2 = ("production_limit_afy_per_acre", "by_aquifer_afy_per_acre", "formula")
+check(all(_rk.get(_f) in (None, "", [], {}) for _f in _PROD_FIELDS2)
+      and _rk.get("production_based_acreage_formula"),
+      "the acreage formula is stored under its own key, not one the table reads as a production limit")
+_ut = _ruls.get("Upper Trinity GCD") or {}
+if _ut.get("formula"):
+    # It reads "max(500 gal/acre x Trinity thickness in feet, 25,000 gal/acre) per contiguous
+    # controlled acre per year" — gallons out per acre in, which is the opposite direction to Rusk's.
+    check("gal/acre" in _ut["formula"] and "per contiguous controlled acre" in _ut["formula"],
+          "because the one district that does use `formula` yields gallons PER ACRE, "
+          "the opposite direction to an acreage requirement")
+check("under-report chosen over a misreading" in _rk.get("not_stored_in_the_formula_field", ""),
+      "and the cost of that choice — a blank topic on a rule that was read — is written down")
+# The platted-tract table is stricter than the formula, and must not be reconciled with it.
+_pt = _rk.get("platted_tract_gpm_limits", "")
+check(all(_g in _pt for _g in ("15 gpm", "13 gpm", "10 gpm")),
+      "the platted-subdivision pump-capability table is recorded at all three acreage bands")
+_acres_15 = 15.0 ** 2 * _math.pi / 43560.0
+check(_acres_15 < 0.05 and "the two do not reconcile" in _pt,
+      f"and is marked as not derived from the formula, which would ask only {_acres_15:.3f} acres for 15 gpm")
+# The curtailment ladder: percentages of a DFC, not feet, and mandatory at the top.
+check(_rk.get("curtailment_thresholds_pct_of_dfc") == [65, 80, 90],
+      "Rusk's three DFC curtailment thresholds are recorded as 65, 80 and 90")
+check("percentages of an adopted DFC drawdown, not depths in feet"
+      in _rk.get("thresholds_are_relative_not_absolute", "")
+      and "None of these figures is a volume" in _rk["thresholds_are_relative_not_absolute"],
+      "as percentages of an adopted drawdown rather than absolute depths, and not as volumes")
+check("shall curtail" in _rk.get("level_3_curtailment", ""),
+      "and Level 3 is recorded as mandatory curtailment, not a discretionary power")
+# The asymmetry a new project would otherwise never see.
+_nh = _rk.get("new_production_is_cut_harder", "")
+check("2(X)%" in _nh and "December 8, 2025" in _nh,
+      "new production is recorded as facing the heavier pro rata cut, with the district's own 2X example")
+check("not yet an adopted formula" in _nh,
+      "and the example is flagged as an illustration the Board has still to set")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

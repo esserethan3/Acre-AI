@@ -11258,6 +11258,16 @@ check(_held == sum(1 for _a in _dir["districts"]
       f"the directory's rules_held excludes the incomplete sources ({_held} held, {_si} incomplete)")
 check(_si == len(_inc), f"and counts them separately ({_si})")
 
+# ---- an exemption restated in another unit is still the statutory floor
+_nt = _ruls.get("Northern Trinity Groundwater Conservation District") or {}
+check(_nt.get("exempt_gpd") == 25000 and "17.36" in _nt.get("exempt_note", ""),
+      "Northern Trinity's 17.36 gpm exemption is recorded as the 25,000 gpd floor it is")
+check(abs(25000 / 1440 - 17.361) < 0.001,
+      "and the conversion is arithmetic, not assumption: 25,000 gallons a day is 17.361 a minute")
+check("as EQUIPPED" in _nt.get("exempt_note", ""),
+      "with the district's test — capacity as equipped, not as operated — kept, because a throttled well "
+      "is still measured by what its pump could do")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

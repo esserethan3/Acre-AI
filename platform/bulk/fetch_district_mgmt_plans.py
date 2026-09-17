@@ -71,7 +71,7 @@ OUT = os.path.join(ROOT, "data", "water", "district_mgmt_plans.json")
 RAW_DIR = os.path.join(ROOT, "data", "water", "raw", "mgmt_plans")
 
 PAUSE_S = 1.0
-MAX_MB = 60.0                 # a single plan larger than this is not fetched
+MAX_MB = 60.0                 # default ceiling for one plan; --max-mb raises it
 MAX_ATTEMPTS = 4              # plans tried per district, newest first, before giving up
 KEEP_PDF_BUDGET_MB = 400.0    # total PDF bytes this pass will leave on disk
 FREE_FLOOR_MB = 900.0         # below this much free space, no PDF is retained
@@ -105,6 +105,17 @@ _TITLE_LINE = re.compile(
 # A document's own title does not conjugate a verb.
 _PROSE = re.compile(r"\b(will|shall|must|may|including|pursuant|accordance|these|outlined|"
                     r"enforce|evaluate|adopted by)\b", re.I)
+# THIS PATTERN IS DELIBERATELY NARROW and stays narrow. It requires the word
+# RULE before the number, which means a rulebook numbered as SECTIONS reads as
+# zero rules here: Menard County UWD files its complete adopted rulebook as
+# Appendix D to its plan, numbered 1.01 through 17.x, and this counted none of
+# them. Widening it to bare decimal headings was measured across all 92 plans
+# whose text is held and REJECTED: it flips 28 districts, and among them
+# Southern Trinity, whose "twenty rules" turn out to be its own appendix
+# contents list (10.1 Geological Cross Section, 10.2 TWDB GAM Run 19-016 ...
+# 10.12 Rules). That is precisely how a district with no reachable rulebook
+# would come to look as though it had one. A section-numbered rulebook inside a
+# plan is found by a person reading it, not by loosening this.
 _RULE_HEADING = re.compile(r"(?:^|\n)[ \t]*(?:RULE|Rule)\s+(\d+\.\d+)\b")
 _ADOPTED = re.compile(r"\b(?:original(?:ly)?|adopted|effective|amended|revised)\s*[:\-]?\s*"
                       r"([A-Z][a-z]+ \d{1,2},? \d{4})", re.I)
@@ -270,7 +281,8 @@ def keep_this_pdf(mb: float, kept_mb: float, free_mb: float,
     return False, (why + "; the text extract is kept and the plan is still at the url recorded here")
 
 
-def build(limit: int, pause: float, refetch: bool, only: str) -> dict:
+def build(limit: int, pause: float, refetch: bool, only: str,
+          max_mb: float = MAX_MB) -> dict:
     import time
     import requests
 
@@ -366,9 +378,10 @@ def build(limit: int, pause: float, refetch: bool, only: str) -> dict:
         row.update({"fetched": True, "bytes": len(r.content),
                     "sha256": hashlib.sha256(r.content).hexdigest(),
                     "content_type": (r.headers.get("content-type") or "").split(";")[0]})
-        if mb > MAX_MB:
+        if mb > max_mb:
             row["read"] = False
-            row["why"] = f"the plan is {mb:.0f} MB, above this pass's {MAX_MB:.0f} MB ceiling"
+            row["why"] = (f"the plan is {mb:.0f} MB, above this pass's {max_mb:.0f} MB ceiling — "
+                          "raise --max-mb once there is room for it")
             out[name] = row
             time.sleep(pause)
             continue
@@ -400,6 +413,21 @@ def build(limit: int, pause: float, refetch: bool, only: str) -> dict:
             row["pdf_released_because"] = why
         out[name] = row
         time.sleep(pause)
+
+    # NO PASS MAY SHRINK THE STORE. --only narrows what is FETCHED, and the
+    # free-disk floor stops the pass part way; neither is a statement that the
+    # districts they skipped have no plan. Before this, a `--only Medina` run
+    # rewrote 101 authorities down to the one it had been asked for and the
+    # other hundred rows — every recorded refusal, every read plan — were gone
+    # from the file. Every authority in the directory keeps its row.
+    for _rec in directory["districts"]:
+        _nm = _rec["name"]
+        if _nm in out:
+            continue
+        out[_nm] = old.get(_nm) or {
+            "listed": bool(latest_plan(_rec)),
+            "why": stopped or "not reached in this pass",
+            "checked_on": _dt.date.today().isoformat()}
 
     listed = sum(1 for r in out.values() if r.get("listed"))
     fetched = sum(1 for r in out.values() if r.get("fetched"))
@@ -438,11 +466,14 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--pause", type=float, default=PAUSE_S)
     ap.add_argument("--refetch", action="store_true", help="re-read plans already held")
     ap.add_argument("--only", default="", help="substring of one authority's name")
+    ap.add_argument("--max-mb", type=float, default=MAX_MB,
+                    help=f"ceiling for one plan in megabytes (default {MAX_MB:.0f}); the two "
+                         "scanned plans above it are Lower Trinity's and Medina's")
     a = ap.parse_args(argv)
     if not a.build:
         ap.print_help()
         return 2
-    build(a.limit, a.pause, a.refetch, a.only)
+    build(a.limit, a.pause, a.refetch, a.only, a.max_mb)
     return 0
 
 

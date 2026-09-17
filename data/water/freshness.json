@@ -503,7 +503,7 @@
    "basis":"observed",
    "basis_note":"",
    "builder":"python3 platform/bulk/fetch_district_mgmt_plans.py --build",
-   "bytes":102036,
+   "bytes":103346,
    "derived":false,
    "failures":{},
    "note":"",
@@ -701,7 +701,7 @@
    "basis":"observed",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_gam_grids.py --build",
-   "bytes":45173,
+   "bytes":50732,
    "derived":false,
    "failures":{},
    "note":"",
@@ -716,7 +716,7 @@
    "status":"FRESH",
    "store":"gam_grids.json",
    "superseded_by":"",
-   "version":"gam-grids-1"
+   "version":"gam-grids-2"
   },
   {
    "age_days":1,
@@ -767,7 +767,7 @@
    "basis":"observed",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_gcd_directory.py --build",
-   "bytes":270905,
+   "bytes":270969,
    "derived":false,
    "failures":{},
    "note":"",

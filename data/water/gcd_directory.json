@@ -4656,8 +4656,8 @@
     "square_miles":899.0,
     "tceq_registry":"http://www15.tceq.texas.gov/crpub/index.cfm?fuseaction=iwr.viewAddnDetail&addn_id=685738242002008&rn=RN101265205"
    },
-   "rules_key":"",
-   "rules_status":"NOT_RESEARCHED",
+   "rules_key":"Mesa Underground Water Conservation District",
+   "rules_status":"VERIFIED",
    "twdb_page":"https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo2.asp",
    "twdb_page_group":"H-N",
    "website":"https://www.mesauwcd.org/"
@@ -8610,7 +8610,7 @@
   "other_authorities":3,
   "overlay_features":101,
   "overlay_unmatched":[],
-  "rules_held":68,
+  "rules_held":69,
   "rules_matching_no_authority":[],
   "rules_restamped":"2026-09-17",
   "rules_source_incomplete":1,

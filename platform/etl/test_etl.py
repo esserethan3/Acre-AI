@@ -12137,7 +12137,7 @@ _brd_path = os.path.join(os.path.dirname(__file__), "..", "bulk", "build_distric
 _brd_spec = _ilu2.spec_from_file_location("build_district_rule_docs", _brd_path)
 _brd = _ilu2.module_from_spec(_brd_spec)
 _brd_spec.loader.exec_module(_brd)
-check(_brd.VERSION == "district-rule-docs-3",
+check(_brd.VERSION == "district-rule-docs-4",
       f"the rules-document crawler is at {_brd.VERSION}")
 # The two false positives that were actually observed, by name.
 for _u, _why in (("https://www.uvaldecountyuwcd.org/privacy-policy", "a privacy policy"),
@@ -12549,6 +12549,100 @@ for _s in _unread_rows.values():
 check(sum(_kinds.values()) == len(_unread_rows)
       and all(v > 0 for v in _kinds.values()),
       "every unread row falls in exactly one of the four categories: " + ", ".join(f"{k}={v}" for k, v in _kinds.items()))
+
+# ---------------------------------------------------------------- Mesa UWCD
+# Mesa is the first district in this store reached through an EMBED rather than
+# a link: it publishes its rulebook as a Google Drive viewer on its own rules
+# page. The rules carry the two-limb structure Bee, Goliad and Llano Estacado
+# also have — a rate cap on what a well may be EQUIPPED to produce and a
+# separate annual VOLUME cap — and only the second answers "how much water".
+_mesa = _ruls.get("Mesa Underground Water Conservation District") or {}
+check(bool(_mesa), "Mesa Underground Water Conservation District is encoded")
+check(_mesa.get("status") == "VERIFIED", "  from its own rule text, so VERIFIED")
+check(_mesa.get("production_limit_afy_per_acre") == 4,
+      "  Rule 7.1(B) caps annual production at four acre-feet per acre")
+check(_mesa.get("rate_cap_gpm_per_acre") == 5,
+      "  and Rule 7.1(A) separately caps equipment at five gallons a minute per acre")
+# The arithmetic tying the two limbs together, recomputed rather than repeated.
+_gal_af = 325851.0
+_mesa_rate_afy = 5 * 525600 / _gal_af
+check(abs(_mesa_rate_afy - 8.065) < 0.001,
+      f"  five gpm/acre run for a year is {_mesa_rate_afy:.3f} af/acre, about twice the volume cap")
+_mesa_days = 4 * _gal_af / 5 / 60 / 24
+check(abs(_mesa_days - 181.0) < 0.5,
+      f"  so a well at the permitted rate exhausts its year in {_mesa_days:.0f} days, not 365")
+check("capacity allowance is not a volume allowance" in
+      _mesa.get("the_two_limbs_are_a_rate_and_a_volume", ""),
+      "  and the entry says outright that a capacity allowance is not a volume allowance")
+# The district's own absolute ceilings agree with its per-acre rate on a section.
+check(_mesa.get("absolute_cap_afy_per_section") == 2560,
+      "  the section ceiling is 2,560 acre-feet")
+check(_mesa["absolute_cap_afy_per_section"] == 640 * _mesa["production_limit_afy_per_acre"],
+      "  which is exactly 640 acres at four acre-feet — the two agree")
+check(_mesa.get("absolute_cap_afy_per_four_contiguous_labor") == 2832,
+      "  and four contiguous Labor are capped at 2,832 acre-feet")
+# The trap: Labor and League are plat numbers here, not areas.
+check("not defined as areas" in _mesa.get("labor_and_league_are_plat_numbers_here_not_areas", ""),
+      "  Labor and League are defined by a plat book, not as areas, and the entry says so")
+check("INFERENCE" in _mesa.get("the_absolute_caps_are_the_per_acre_rate_times_the_survey_unit", ""),
+      "  so the 708 acres the 2,832 implies is marked an inference, not a stated figure")
+# No exempt threshold is invented where the district states none.
+check(_mesa.get("exempt_gpd") is None,
+      "  Mesa states no gallons-a-day exemption, so none is recorded")
+check("has not adopted" in _mesa.get("the_exemptions_are_use_based_with_no_volume_threshold", ""),
+      "  and the entry refuses to import the statutory 25,000 gallons the district never adopted")
+# A fee ceiling adopted by reference is not a fee in force.
+check("statutory CEILING adopted by reference" in
+      _mesa.get("export_fee_is_the_statutory_formula_not_an_adopted_rate", ""),
+      "  the export fee is the statute's ceiling by reference, not an adopted cents rate")
+check(_mesa.get("export_fee_cents_per_1000_gal") is None,
+      "  so no cents-per-thousand-gallons figure is stored for Mesa")
+_irion = _ruls.get("Irion County Water Conservation District") or {}
+check(_irion.get("export_fee_cents_per_1000_gal") == 20.6,
+      "  Irion remains the only district carrying an adopted numeric export rate")
+# A study/measurement area is not a curtailment ladder.
+check("not a curtailment ladder" in _mesa.get("moratorium", ""),
+      "  and the Extreme Decline Study Area is recorded as measurement, not curtailment")
+check(_mesa.get("as_of") == "2023-11-29",
+      "  the as_of follows the document's own last amendment")
+check("EFFECTIVE" in _mesa.get("the_cover_date_and_the_amendment_list_disagree", ""),
+      "  over the stale EFFECTIVE line on its cover, with the disagreement recorded")
+
+# ------------------------------------------------- the crawler reads embeds
+# A district that embeds its rules publishes them; a crawl that reads only
+# <a href> records it as having published nothing, which is a worse answer
+# than "not found yet". Mesa was the whole reason this exists.
+_embed_page = (
+    '<html><body>'
+    '<iframe aria-label="Drive, District Rules 2023.pdf" '
+    'data-src="https://drive.google.com/file/d/ID123/preview?resourcekey=0-abc"></iframe>'
+    '<iframe aria-label="Drive, Management Plan 2024.docx" '
+    'src="https://drive.google.com/file/d/ID456/preview"></iframe>'
+    '<iframe src="//www.youtube.com/embed/xyz"></iframe>'
+    '</body></html>')
+_emb = _drd._embeds(_embed_page, "https://example.org/rules")
+check(len(_emb) == 3, f"every embed on a page is seen, not only the first ({len(_emb)} of 3)")
+_emb_urls = [u for u, _l in _emb]
+check(any("uc?export=download&id=ID123" in u for u in _emb_urls),
+      "  a Drive viewer link is resolved to the file it is showing")
+check(any("resourcekey=0-abc" in u for u in _emb_urls),
+      "  carrying its resourcekey, without which the file does not serve")
+check(any("youtube.com" in u for u in _emb_urls),
+      "  a video embed is still returned — it is the admissibility test, not this, that drops it")
+# The bug this shipped with, and the reason the first run found nothing: the
+# URL is REWRITTEN before the test runs, so testing the viewer pattern against
+# it matches nothing at all. Both directions are asserted so it cannot return.
+_rewritten = _drd._drive_download("https://drive.google.com/file/d/ID123/preview")
+check(_rewritten is not None and "uc?export=download" in _rewritten,
+      "a viewer URL rewrites to a download URL")
+check(not _drd.DRIVE_FILE.search(_rewritten),
+      "  the /file/d/ pattern does NOT match the rewritten URL — testing it there finds nothing")
+check(bool(_drd.DRIVE_DL.search(_rewritten)),
+      "  so the admissibility test uses DRIVE_DL, which does match it")
+check(_drd._drive_download("https://example.org/rules.pdf") is None,
+      "  and a plain URL is not mistaken for a Drive file")
+check(_drd.VERSION == "district-rule-docs-4",
+      "the doc store records the version that reads embeds")
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

@@ -41,7 +41,7 @@ import storeio                                                      # noqa: E402
 
 DIRECTORY = os.path.join(ROOT, "data", "water", "gcd_directory.json")
 OUT = os.path.join(ROOT, "data", "water", "district_rule_docs.json")
-VERSION = "district-rule-docs-3"
+VERSION = "district-rule-docs-4"
 PAUSE_S = 1.0
 TIMEOUT = 45
 UA = "acre-ai water research (python-requests; groundwater district rules discovery)"
@@ -82,6 +82,54 @@ def _links(text: str, base: str) -> list[tuple[str, str]]:
     for m in re.finditer(r'<a[^>]*href="([^"#][^"]*)"[^>]*>(.*?)</a>', text, re.S | re.I):
         label = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", m.group(2)))).strip()
         out.append((_abs(base, m.group(1)), label))
+    return out
+
+
+# A document a district EMBEDS rather than links. Mesa publishes its rulebook as
+# a Google Drive viewer on its own rules page and links no file at all, so a
+# crawl that reads only <a href> records the district as having published
+# nothing — which is not true and is a worse answer than "not found yet".
+EMBED = re.compile(r"<(?:iframe|embed|object)\b[^>]*>", re.I)
+EMBED_SRC = re.compile(r'\b(?:data-src|src|data)="([^"#][^"]*)"', re.I)
+EMBED_LABEL = re.compile(r'\b(?:aria-label|title)="([^"]*)"', re.I)
+# Drive serves a file id behind a viewer path; the same id downloads from /uc.
+DRIVE_FILE = re.compile(r"drive\.google\.com/file/d/([A-Za-z0-9_-]+)", re.I)
+# What _drive_download REWRITES a viewer link into. The admissibility test in
+# harvest() runs on the rewritten URL, so it has to match this form and not the
+# /file/d/ one — testing the viewer pattern against an already-rewritten URL
+# matches nothing, which is how the first version of this silently found zero.
+DRIVE_DL = re.compile(r"drive\.google\.com/uc\?export=download", re.I)
+
+
+def _drive_download(url: str) -> str | None:
+    """The download URL for a Drive viewer link, or None if it is not one.
+
+    This is the public share URL Google itself hands out for a file anyone can
+    view; it opens nothing that the embed on the district's page does not
+    already open, and it carries no credential.
+    """
+    m = DRIVE_FILE.search(url)
+    if not m:
+        return None
+    out = f"https://drive.google.com/uc?export=download&id={m.group(1)}"
+    rk = re.search(r"[?&]resourcekey=([^&\"']+)", url)
+    return f"{out}&resourcekey={rk.group(1)}" if rk else out
+
+
+def _embeds(text: str, base: str) -> list[tuple[str, str]]:
+    """(url, label) for each embedded document, Drive links resolved to files."""
+    out = []
+    for tag in EMBED.findall(text or ""):
+        m = EMBED_SRC.search(tag)
+        if not m:
+            continue
+        url = _abs(base, m.group(1))
+        lab = EMBED_LABEL.search(tag)
+        label = re.sub(r"\s+", " ", html.unescape(lab.group(1))).strip() if lab else ""
+        # An embed's aria-label is how the page names the file to a screen
+        # reader, and on Drive it is the filename itself — the same evidence a
+        # link's text gives, from the same page.
+        out.append((_drive_download(url) or url, label))
     return out
 
 
@@ -138,6 +186,10 @@ def discover(site: str, pause: float = PAUSE_S, max_pages: int = 6) -> dict:
     seen_pages, docs, seen_docs = {final}, [], set()
 
     def harvest(page_url: str, page_text: str) -> None:
+        # Linked files first, then embedded ones. An embed carries no file
+        # extension in the page's own markup (a Drive viewer path has none at
+        # all), so it is admitted on its label instead, which is the filename
+        # the page gives a screen reader.
         for url, label in _links(page_text, page_url):
             if not DOC_EXT.search(url) or url in seen_docs:
                 continue
@@ -147,6 +199,17 @@ def discover(site: str, pause: float = PAUSE_S, max_pages: int = 6) -> dict:
                 continue
             seen_docs.add(url)
             docs.append({"url": url, "link_text": label or None, "found_on": page_url,
+                         "names_itself_rules": bool(STRONG.search(label) or STRONG.search(url))})
+        for url, label in _embeds(page_text, page_url):
+            if url in seen_docs or not (DOC_EXT.search(url) or DRIVE_DL.search(url)):
+                continue
+            if SKIP_TEXT.search(label) or SKIP_TEXT.search(url.rsplit("/", 1)[-1]):
+                continue
+            if not (STRONG.search(label) or STRONG.search(url) or RULES_PAGE.search(label)):
+                continue
+            seen_docs.add(url)
+            docs.append({"url": url, "link_text": label or None, "found_on": page_url,
+                         "embedded": True,
                          "names_itself_rules": bool(STRONG.search(label) or STRONG.search(url))})
 
     harvest(final, text)

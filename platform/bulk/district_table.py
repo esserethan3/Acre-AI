@@ -123,9 +123,16 @@ def rows() -> tuple[list[dict], dict]:
                     "source_url": r.get("source_url", ""), "source_title": r.get("source_title", ""),
                     "as_of": r.get("as_of", ""),
                     "topics": {t: _held(r, f) for t, f in TOPICS},
+                    # A generic next step can be a small untruth. "Extract the
+                    # figure from the rules table" is right for a district whose
+                    # cap sits in a table, and wrong for Guadalupe, whose Wilcox
+                    # figure has no stated denominator and whose Carrizo cap the
+                    # Board sets outside the rules. Where the encoded entry says
+                    # what is actually missing, the entry wins.
                     "next": (blocked_on(x["name"], docs, passages)
                              if x["rules_status"] == "NOT_RESEARCHED"
-                             else NEXT.get(x["rules_status"], ""))})
+                             else (r.get("next_step")
+                                   or NEXT.get(x["rules_status"], "")))})
     out.sort(key=lambda r: (STATUS_ORDER.index(r["status"]) if r["status"] in STATUS_ORDER else 9, r["name"]))
     return out, d["meta"]
 

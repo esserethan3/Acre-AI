@@ -81,13 +81,32 @@ AMOUNT_MARKERS = ("amount of production fee", "amount of fees", "amount of the f
                   "adopts a production fee of", "adopt a production fee of", "assess a production fee of",
                   "assesses a production fee of", "production fee of $", "water use fee of $",
                   "export fee of $", "fee of $")
+# A KNOWN GAP, recorded rather than papered over. This vocabulary decides which
+# stretches of a rulebook are about a PRODUCTION or EXPORT fee. Guadalupe County
+# heads its Rule 10.1 "PERMIT FEES" and assesses, on "the annual authorized
+# withdrawal under a permit", one dollar per acre-foot for agricultural use and
+# ten cents per thousand gallons for everything else — substantively a
+# production fee, charged by volume withdrawn, under a label this tuple does not
+# contain. So the district reads as FEE_ADDRESSED_NO_AMOUNT although its rules
+# state a rate, and the rate is carried in district_rules.yaml instead, where it
+# was read by hand against page 63 of the document.
+# Widening this tuple to "permit fee" is NOT the fix: a permit fee is usually a
+# flat application charge (Guadalupe's own Rule 10.2 is a flat $500), and
+# admitting it would put application fees into a store about the price of water.
+# What the case needs is a test of what the figure is charged ON, not what the
+# rule is called, and that is a change worth making deliberately.
 FEE_TOPIC = ("production fee", "water use fee", "export fee", "pumpage fee", "groundwater production fee")
 # Who sets the rate when the rules do not.
 SET_ELSEWHERE = ("by resolution", "by order of the board", "established by the board", "set by the board",
                  "adopted by the board", "fee schedule", "board of directors may set",
                  "as established by the board", "annual budget")
-MONEY = re.compile(r"\$\s?\d+(?:[.,]\d+)*\s*(?:per|/)\s*"
-                   r"(?:acre[-\s]?foot|acre[-\s]?feet|1,?000\s*gallons|thousand\s*gallons|gallon|af)", re.I)
+# Guadalupe writes its adopted rate as "one dollar ($1.00) per acre foot" and "ten
+# cents ($0.10) per thousand (1,000) gallons": a closing bracket sits between the
+# figure and "per", and a parenthetical sits inside the unit. Requiring them to be
+# adjacent read a rule that states a rate as a rule that states none.
+MONEY = re.compile(r"\$\s?\d+(?:[.,]\d+)*\s*\)?\s*(?:per|/)\s*"
+                   r"(?:acre[-\s]?foot|acre[-\s]?feet|1,?000\s*gallons|"
+                   r"thousand\s*(?:\(\s?1,?000\s?\)\s*)?gallons|gallon|af)", re.I)
 # How far back from the figure the deciding words must sit. A whole paragraph is
 # too wide: Rusk County's fee paragraph contains "not to exceed" 90 characters
 # AFTER its figure, qualifying the annual rate of INCREASE and not the fee, and

@@ -12574,8 +12574,9 @@ for _s in _unread_rows.values():
             _kinds[_k] += 1
 check(sum(_kinds.values()) == len(_unread_rows),
       "every unread row falls in exactly one category: " + ", ".join(f"{k}={v}" for k, v in _kinds.items()))
-check(_kinds["already located"] >= 1,
-      "  and at least one district's rules are now held and read, awaiting only hand encoding")
+check("already located" in _kinds,
+      "  and 'already located' is one of the categories a row can fall into — it emptied the moment "
+      f"Guadalupe was encoded, which is the category doing its job, not failing ({_kinds['already located']} in it now)")
 # The two scans are no longer unread, and the table must not still say they are.
 for _n in ("Red River Groundwater Conservation District", "Red Sands Groundwater Conservation District"):
     check(_n not in _unread_rows,
@@ -13830,6 +13831,47 @@ check({"production_limit", "export", "spacing_and_tract"} <= set((_gp.get("passa
 _pl = (_gp.get("passages") or {}).get("production_limit") or []
 check(_pl and all(x.get("page") for x in _pl),
       "  each passage cited to the page it was read from, so a value can be checked against the document")
+
+# ================================================================ Guadalupe encoded (district_rules.yaml)
+# The first district encoded from a rulebook the crawler could not see until it
+# learned Drive links. What matters is that reading it did NOT produce a number
+# the document does not state.
+_gu_r = _ruls.get("Guadalupe County Groundwater Conservation District") or {}
+check(_gu_r and _gu_r.get("status") == "PARTIAL",
+      "Guadalupe is encoded, and as PARTIAL — its rules were read and still yield no per-acre scalar")
+check(_gu_r.get("production_limit_afy_per_acre") is None
+      and _gu_r.get("production_limit_by_aquifer_afy_per_acre") is None,
+      "  no per-acre figure is asserted, by aquifer or otherwise")
+check("denominator is not stated" in (_gu_r.get("why_no_scalar") or "").lower(),
+      "  and the entry says why: the Wilcox figure has no stated denominator")
+check("one-half (1/2) acre-feet/year" in (_gu_r.get("basis") or ""),
+      "  quoting the district's own words for the Wilcox maximum")
+check("annual production cap" in (_gu_r.get("basis") or "")
+      and "not a quantity attached to an acre" in (_gu_r.get("aggregate_not_per_acre") or ""),
+      "the Carrizo share of a district-set aggregate cap is kept apart from anything per-acre")
+check(_gu_r.get("exempt_gpd") == 25000 and _gu_r.get("exempt_gpm") == 17.5,
+      "the permit threshold carries BOTH limbs — 25,000 gallons a day or 17.5 gallons a minute")
+check("$1.00" in (_gu_r.get("production_fee") or "") and "$0.10" in (_gu_r.get("production_fee") or "")
+      and "UNIT DIFFERS" in (_gu_r.get("production_fee") or ""),
+      "Rule 10.1's two rates are both carried, with the warning that their units differ by use class")
+check("CEILING, NOT THE ADOPTED EXPORT RATE" in (_gu_r.get("export") or ""),
+      "and the export figure is labelled a ceiling, not an adopted export rate")
+
+# THE FEE STORE DOES NOT SEE THAT RATE, and says so rather than pretending.
+import build_district_fees as _bdf  # noqa: E402
+_bdfsrc = open(_bdf.__file__, encoding="utf-8").read()
+check("A KNOWN GAP" in _bdfsrc and "PERMIT FEES" in _bdfsrc,
+      "the fee builder records the gap that leaves Guadalupe's stated rate out of its store")
+check("is NOT the fix" in _bdfsrc and "flat application charge" in _bdfsrc,
+      "  and why widening the vocabulary is not the fix")
+check(_bdf.MONEY.search("one dollar ($1.00) per acre foot")
+      and _bdf.MONEY.search("ten cents ($0.10) per thousand (1,000) gallons"),
+      "a rate written with the figure in brackets is now recognised as a rate")
+check(_bdf.MONEY.search("$0.0425 per 1000 gallons") and _bdf.MONEY.search("$1 per acre-foot"),
+      "  and every form that matched before still matches")
+check(not _bdf.MONEY.search("a $200 fee per application")
+      and not _bdf.MONEY.search("$500.00 shall be paid by an applicant"),
+      "  while a flat application fee is still not a price for water")
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

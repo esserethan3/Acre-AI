@@ -1148,6 +1148,26 @@ districts:
     source_url: "https://www.ntvgcd.org/documents/1966/NTVGCD_RULES_7-18-24_FINAL.pdf"
     as_of: "2024-07-18"
     status: NO_CAP
+  "Guadalupe County Groundwater Conservation District":
+    production_limit_afy_per_acre: null
+    basis: "the rules were read and DO tie production to acreage, but by two different mechanisms for two different aquifers, and neither yields a single per-acre figure. Rule 5.4(f) Wilcox Aquifer Water Rights: 'Wilcox water rights are linearly correlated to the surface acreage above the Wilcox aquifer, up to a maximum of one-half (1/2) acre-feet/year' (page 26). Rule 5.4(d) Carrizo Aquifer Water Rights: the District calculates the total volume of saturated Carrizo sand in the District and the relative percentage of it beneath every individual property, and sets 'the total amount of water that may be annually withdrawn from the Carrizo aquifer within the District (the annual production cap)'; a property's annual Carrizo water right is its percentage of saturated sand times that cap (page 26)"
+    production_limit_by_aquifer_afy_per_acre: null
+    why_no_scalar: "THE WILCOX FIGURE'S DENOMINATOR IS NOT STATED. 'Linearly correlated to the surface acreage ... up to a maximum of one-half (1/2) acre-feet/year' gives no coefficient, so whether the half acre-foot is the ceiling PER SURFACE ACRE or a ceiling on the whole right cannot be settled from this text. It was read against the page image and the wording is exactly as quoted. Encoding 0.5 as a per-acre cap would assert a reading the document does not make. THE CARRIZO FIGURE IS NOT IN THE RULES AT ALL: the annual production cap is set and 'continually adjust[ed]' by the Board, and the rules publish neither the cap nor any property's percentage"
+    aggregate_not_per_acre: "the Carrizo right is a share of a district-wide annual production cap the Board sets and adjusts. An aggregate cap apportioned by share of saturated sand is not a quantity attached to an acre and cannot be divided by acreage to size a well; a property's share depends on the sand beneath it, not on how much land it has"
+    applies_to: "non-exempt wells under production permits; water rights must be committed to the well and re-confirmed for the permit to remain in force"
+    exempt_gpd: 25000
+    exempt_gpm: 17.5
+    spacing: "Carrizo wells: an ellipse oriented to the beds (dip 140 degrees true, strike 050 degrees true) with a major radius of 3 lateral feet and a minor radius of 2 lateral feet times the well's average projected g.p.m. capacity; Wilcox wells: a circle of radius 4 lateral feet times that capacity. Adjacent 'areas of influence' may touch but not overlap unless both wells already existed when the rules were approved. Setback from any adjacent property line: 1/4 foot per g.p.m., never less than 100 ft — the rules' own example is a 1,000 g.p.m. well set back 250 ft (Rule 5.4(a)-(c), pages 25-26)"
+    water_rights_radius_miles: 4
+    production_fee: "Rule 10.1 assesses, on the annual authorized withdrawal under a permit, $1.00 per acre-foot for water permitted for agricultural use and $0.10 per 1,000 gallons for all other beneficial use. The rules give the district's own conversion: one acre-foot equals 325,851 gallons. THE UNIT DIFFERS WITH THE USE CLASS and the two rates are not the same quantity expressed twice"
+    export: "a transportation permit is required to move groundwater outside the District. Rule 10.3 export fee: either a fee negotiated with the exporter, or 'a rate not to exceed 20 (twenty) cents for each thousand gallons ... or a fifty percent export surcharge, in addition to the District's production fee'. THAT IS A CEILING, NOT THE ADOPTED EXPORT RATE, and from 1 January 2024 the maximum rises each calendar year under Water Code 36.122(e-1), valid only after a Board hearing"
+    drought_plan_threshold_afy: 200
+    source_title: "Rules of the Guadalupe County Groundwater Conservation District, adopted June 12, 2025, effective August 1, 2025"
+    source_url: "https://drive.google.com/uc?export=download&id=1yxJoq7XfXI_RAXHY7rLg6cdTAWVs6enc"
+    as_of: "2025-08-01"
+    adopted: "2025-06-12"
+    next_step: "ask the District for the Wilcox per-acre coefficient and the current Carrizo annual production cap — neither is a figure the rules state"
+    status: PARTIAL
   "Goliad County Groundwater Conservation District":
     production_limit_afy_per_acre: null
     formula: "allocation is a step function of well depth, not a single per-acre number: 3/8 acre-foot per acre per year for a well at 400 feet, 1/2 from 400 to 600 feet, 3/4 from 600 to 800 feet, and 1 acre-foot per acre per year at 800 feet or below"

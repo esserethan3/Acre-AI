@@ -65,6 +65,10 @@ DATASETS = (   # key, label, store file, how the county is found
     ("disposal_wells", "RRC disposal wells", "disposal_wells.json", "point"),
     ("dfc", "adopted DFC records naming the county", "dfc_2021.json", "county keys"),
     ("ters", "TERS county rows", "ters.json", "county key"),
+    ("water_districts", "TCEQ water districts recorded in the county", "water_districts.json",
+     "the county TCEQ recorded on the district"),
+    ("water_districts_active", "of those, TCEQ status A", "water_districts.json",
+     "the county TCEQ recorded on the district"),
 )
 
 
@@ -249,6 +253,20 @@ def count(cs: Counties) -> tuple[dict, dict]:
     for r in (d or {}).get("records", []):
         if r.get("county_key"):
             add("ters", cs.named(r["county_key"]))
+    # TCEQ water districts. Counted once per DISTRICT, not per feature, and only
+    # against the county TCEQ recorded on it — districts cross county lines, so
+    # this undercounts extent rather than guessing at it.
+    d = _load("water_districts.json")
+    for r in ((d or {}).get("districts") or {}).values():
+        for c in r.get("counties_resolved") or []:
+            n = cs.named(c)
+            if not n:
+                continue
+            add("water_districts", n)
+            if r.get("status") == "A":
+                add("water_districts_active", n)
+    if not d:
+        notes["water_districts"] = "store absent"
     return tally, notes
 
 

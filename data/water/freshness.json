@@ -6,12 +6,12 @@
    "FRESH":28,
    "NO_DATE":2,
    "ONE_OFF":5,
-   "UNDECLARED":11
+   "UNDECLARED":12
   },
   "declarations":"data/water/freshness.yaml",
   "failures_read_from":"the fetchers' own manifests under data/water/raw/, which are not in git; where they are absent the failures recorded in this file at the last build are carried forward, so a checkout that never ran the fetchers reports the known gaps rather than none",
   "note":"published, retrieved and refreshed are three different dates and are never merged. A recheck interval is this platform's decision, not the source's promise.",
-  "stores":47
+  "stores":48
  },
  "stores":[
   {
@@ -277,6 +277,28 @@
    "store":"ters.json",
    "superseded_by":"",
    "version":"ters-1"
+  },
+  {
+   "age_days":0,
+   "basis":"undeclared",
+   "basis_note":"",
+   "builder":"python3 platform/bulk/build_water_districts.py",
+   "bytes":1238619,
+   "derived":false,
+   "failures":{},
+   "note":"",
+   "one_off":false,
+   "present":true,
+   "published":"",
+   "recheck_days":180,
+   "refreshed":"2026-09-17",
+   "retrieved":"2026-09-17",
+   "source":"TCEQ water districts (the Water Districts Viewer's own map service)",
+   "source_cadence":"undeclared",
+   "status":"UNDECLARED",
+   "store":"water_districts.json",
+   "superseded_by":"",
+   "version":"water-districts-1"
   },
   {
    "age_days":2,
@@ -1036,11 +1058,11 @@
    "version":"water-plan-2022-1"
   },
   {
-   "age_days":1,
+   "age_days":0,
    "basis":"not a source \u2014 rebuild it whenever any store above is refreshed",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_water_county_coverage.py",
-   "bytes":146476,
+   "bytes":158918,
    "derived":true,
    "failures":{},
    "note":"",
@@ -1048,8 +1070,8 @@
    "present":true,
    "published":"",
    "recheck_days":null,
-   "refreshed":"2026-09-16",
-   "retrieved":"2026-09-16",
+   "refreshed":"2026-09-17",
+   "retrieved":"2026-09-17",
    "source":"derived here from the other water stores",
    "source_cadence":"",
    "status":"DERIVED",

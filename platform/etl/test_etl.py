@@ -13730,6 +13730,64 @@ check(0 < _ccnt["sso_capacity_related"] < _ccnt["sso_reported"],
       f"  and the capacity column is the smaller one ({_ccnt['sso_capacity_related']} of "
       f"{_ccnt['sso_reported']} counties)")
 
+# ================================================================ prepared fee requests (district_fee_requests.py)
+# The one thing that must never be true of this file is that it sent something,
+# or that it carries someone's contact details, or that it asks for a record the
+# district already publishes.
+with open(os.path.join(_REPO, "data", "water", "district_fee_requests.json"), encoding="utf-8") as _fh:
+    _req = json.load(_fh)
+_rqm, _rqp, _rqn = _req["meta"], _req["prepared"], _req["not_needed"]
+_rqlim = " ".join(_rqm["limitations"])
+_rqblob = json.dumps(_req)
+
+check(_rqp and _rqn, f"fee requests are prepared ({len(_rqp)} districts) and the rest accounted for ({len(_rqn)})")
+check(all(r["status"] == "PREPARED_NOT_SENT" for r in _rqp.values()),
+      "  every one of them is PREPARED_NOT_SENT, and nothing records a sending")
+check("no mailer, no address book and no transport" in _rqm["nothing_is_sent"],
+      "  and the store says it has no way to send at all")
+import district_fee_requests as _dfr  # noqa: E402
+check(not any(_w in open(_dfr.__file__, encoding="utf-8").read()
+              for _w in ("smtplib", "sendmail", "requests.post", "urllib.request.urlopen")),
+      "  which the module bears out: no mail library, no post, no fetch")
+
+# NO CONTACT DETAILS, asserted by pattern rather than by intention.
+check(not _re.search(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", _rqblob),
+      "no email address survives anywhere in the prepared requests")
+check(not _re.search(r"\(?\d{3}\)?[-. ]\d{3}[-. ]\d{4}", _rqblob),
+      "  nor a phone number")
+check(all(r["recipient"] is None for r in _rqp.values()),
+      "  and no recipient is named for any district")
+
+# ASKING IS EARNED. Only districts whose rules leave the rate elsewhere AND whose
+# own site did not show it.
+check(all(r["why_the_rate_is_not_already_known"]["site_finding"] == "REACHED_NO_FEE_DOCUMENT"
+          for r in _rqp.values()),
+      "every prepared request rests on a site that WAS read and showed no fee document")
+check(all(r["why_the_rate_is_not_already_known"]["rules_finding"] in ("FEE_ADDRESSED_NO_AMOUNT", "CEILING_ONLY")
+          for r in _rqp.values()),
+      "  and on rules that provide for a fee without stating the rate, or state only a ceiling")
+check(all(r["why_the_rate_is_not_already_known"]["site_pages_read"] for r in _rqp.values()),
+      "  and each records the pages already checked, so no office is asked for what it publishes")
+check(not any(v["reason"] == "NOT_YET_ESTABLISHED_THAT_ASKING_IS_NEEDED" and _n in _rqp
+              for _n, v in _rqn.items()),
+      "a district this crawler could not read is never also in the prepared set")
+check("must not become a records request on its own" in _rqlim
+      or "must not turn into a request" in _rqlim,
+      "  and the store says a failed fetch must not become a request")
+
+# THE QUESTION KEEPS THE QUANTITIES APART.
+_ask = " ".join(_rqm and next(iter(_rqp.values()))["ask"])
+check("export fee" in _ask and "separate fee" in _ask,
+      "the question treats the export fee as a separate fee from the production fee")
+check("unit exactly as adopted" in _ask and "use class" in _ask,
+      "  and asks for the unit as adopted and the use class it applies to")
+check("was adopted" in _ask and "took or takes effect" in _ask and "where these differ" in _ask,
+      "  and for the adoption date and the date the rate takes effect, saying outright they can differ")
+check("a ceiling is not a fee" in _rqlim.lower() and _rqm["ceiling_only_districts"],
+      f"a ceiling is never treated as a fee ({_rqm['ceiling_only_districts']})")
+check("$" not in _rqblob and "contains no rate for any district" in _rqlim,
+      "and the prepared file holds no rate at all — it holds the question that would establish one")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

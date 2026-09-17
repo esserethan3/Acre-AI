@@ -14,10 +14,10 @@ Between them their mapped boundaries cover **225 of the 254 counties**. The rest
 |---|---|---|
 | VERIFIED | 29 | the district's own rule text was read and the value is quoted with its rule |
 | PARTIAL | 1 | the rules were read and set a per-acre cap, but the figure sits in a table not yet extracted |
-| NO_CAP | 31 | the rules were read and set no per-acre production cap — **not** "production is unlimited" |
+| NO_CAP | 32 | the rules were read and set no per-acre production cap — **not** "production is unlimited" |
 | REPORTED | 4 | a secondary source or the district's summary states it; the rule text has not been read here |
 | SOURCE_INCOMPLETE | 1 | what was located is only part of the rule set — read, but it cannot answer the production question, and that is not the same as no cap |
-| NOT_RESEARCHED | 35 | nobody here has read this district's rules |
+| NOT_RESEARCHED | 34 | nobody here has read this district's rules |
 
 Topic coverage across all 101 authorities — a blank is a rule nobody here has read, never a rule the district does not have:
 
@@ -25,11 +25,11 @@ Topic coverage across all 101 authorities — a blank is a rule nobody here has 
 |---|---:|---:|
 | production limit | 32 | 69 |
 | spacing / tract size | 14 | 87 |
-| permit threshold | 64 | 37 |
-| curtailment / moratorium | 19 | 82 |
-| export | 64 | 37 |
-| management zones | 1 | 100 |
-| adopted / amended | 64 | 37 |
+| permit threshold | 65 | 36 |
+| curtailment / moratorium | 20 | 81 |
+| export | 65 | 36 |
+| management zones | 2 | 99 |
+| adopted / amended | 65 | 36 |
 
 ## The backlog, by authority
 
@@ -95,6 +95,7 @@ Topic coverage across all 101 authorities — a blank is a rule nobody here has 
 | Santa Rita Underground Water Conservation District | 3 | NO_CAP | permit threshold, curtailment / moratorium, export, adopted / amended | [Santa Rita Underground Water Conservation District Rules, co](https://www.santaritauwcd.org/files/1a02fd570/Santa+Rita+UWCD+Rules+as+of+November+28%2C+2023.pdf) | read the remaining topics | [district site](http://www.santaritauwcd.org/) |
 | Saratoga Underground Water Conservation District | 3 | NO_CAP | permit threshold, curtailment / moratorium, export, adopted / amended | [Rules of the Saratoga Underground Water Conservation Distric](https://www.saratogauwcd.org/uploads/1/3/5/1/135199797/20241114_suwcd_rules_revised.pdf) | read the remaining topics | [district site](https://www.saratogauwcd.org/) |
 | Southeast Texas Groundwater Conservation District | 6 | NO_CAP | spacing / tract size, permit threshold, curtailment / moratorium, export, adopted / amended | [Rules of the Southeast Texas Groundwater Conservation Distri](https://setgcd.org/wp-content/uploads/2023/11/District-Rules-Amended-11-9-2023.pdf) | read the remaining topics | [district site](http://setgcd.org/) |
+| Southwestern Travis County Groundwater Conservation District | 2 | NO_CAP | permit threshold, curtailment / moratorium, export, management zones, adopted / amended | [Adopted Rules of the Southwestern Travis County Groundwater ](https://img1.wsimg.com/blobby/go/d8f57d03-09f5-431d-8d73-0651791a659b/downloads/892e3531-13a0-4738-8a23-a1008d07bf8c/SWTCGCD-Rules-Amended-20250910.pdf) | read the remaining topics | [district site](https://swtcgcd.com/) |
 | Sterling County Underground Water Conservation District | 3 | NO_CAP | permit threshold, export, adopted / amended | [Rules of the Sterling County UWCD, adopted March 09, 2026](https://sterlingcountyuwcd.org/) | read the remaining topics | [district site](http://www.sterlinguwcd.org/) |
 | Terrell County Groundwater Conservation District | 4 | NO_CAP | permit threshold, curtailment / moratorium, export, adopted / amended | [Terrell County Groundwater Conservation District Rules, effe](https://www.co.terrell.tx.us/upload/page/6319/TCGCD Rules as Amended September 3 2025 STAMPED.pdf) | read the remaining topics | [district site](http://www.co.terrell.tx.us/) |
 | Wes-Tex Groundwater Conservation District | 2 | NO_CAP | spacing / tract size, permit threshold, curtailment / moratorium, export, adopted / amended | [Rules of the Wes-Tex Groundwater Conservation District, revi](https://westexgcd.org/wp-content/uploads/wtgcdrules3.pdf) | read the remaining topics | [district site](http://www.westexgcd.org/) |
@@ -135,7 +136,6 @@ Topic coverage across all 101 authorities — a blank is a rule nobody here has 
 | San Patricio County Groundwater Conservation District | 4 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](http://www.spcgcd.org/) |
 | Sandy Land Underground Water Conservation District | 1 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](http://www.sandylandwater.com/) |
 | Southern Trinity Groundwater Conservation District | 6 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](https://southerntrinitygcd.org/) |
-| Southwestern Travis County Groundwater Conservation District | 2 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](https://swtcgcd.com/) |
 | Starr County Drainage and Groundwater Conservation District | 3 | NOT_RESEARCHED | — | — | locate and read the district's rules | [TCEQ contact list](https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=14) |
 | Uvalde County Underground Water Conservation District | 3 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](http://www.uvaldecountyuwcd.org/) |
 

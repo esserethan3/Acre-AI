@@ -12301,6 +12301,65 @@ check("must not be counted as a drought curtailment regime" in _ir.get("a_notifi
       "and it is explicitly distinguished from the staged plans Blanco-Pedernales and Goliad carry")
 check(_ir.get("as_of") == "2026-03-09", "Irion is recorded at its 9 March 2026 adoption")
 
+# ---------------------------------------------------------------- Southwestern Travis: the first mandatory curtailment ladder in this store tied to a published index
+_sw = _ruls.get("Southwestern Travis County Groundwater Conservation District") or {}
+check(_sw.get("status") == "NO_CAP" and _sw.get("production_limit_afy_per_acre") is None,
+      "Southwestern Travis is NO_CAP — no per-acre figure; the volume question is answered per permit against the DFC")
+_cut = _sw.get("mandatory_curtailment_by_drought_stage_pct") or {}
+check(len(_cut) == 4 and _cut.get("D-1 Moderate") == 0,
+      f"its mandatory ladder has {len(_cut)} stages and D-1 requires no curtailment at all")
+check([_cut[k] for k in ("D-1 Moderate", "D-2 Severe", "D-3 Extreme", "D-4 Exceptional")] == [0, 20, 30, 40],
+      "and the required curtailments run 0 / 20 / 30 / 40 per cent")
+check("of quarterly permitted-use amount" in _sw.get("curtailment_is_of_the_quarterly_permitted_amount", "")
+      and "not of an annual allowance and not of actual use"
+      in _sw["curtailment_is_of_the_quarterly_permitted_amount"],
+      "the cut is recorded as against the QUARTERLY permitted amount, not an annual figure or actual use")
+# Two columns in one table; conflating them is the trap.
+_vc = _sw.get("voluntary_targets_are_a_different_column_from_mandatory_cuts", "")
+check("VOLUNTARY" in _vc and "would both be wrong" in _vc,
+      "and the voluntary conservation targets are kept distinct from the mandatory curtailments")
+check("bind Operating Permits" in _vc and "requested of everyone else" in _vc,
+      "with the population each reaches stated")
+# The index is necessary but not sufficient — that distinction must survive.
+_tr = _sw.get("what_actually_triggers_a_stage", "")
+check("US Drought Monitor" in _tr and "at least 50 per cent" in _tr
+      and "the index alone does not move the stage" in _tr,
+      "a stage needs both the Drought Monitor threshold over half the district and a Board determination")
+check("four-week period" in _tr, "and de-escalation additionally needs the lower reading held four weeks")
+check("necessary and not a sufficient condition" in _sw.get("the_trigger_is_an_external_published_index", ""),
+      "the published index is recorded as a necessary, not sufficient, condition")
+# D-4 is a real moratorium, and it reaches amendments.
+_mo = _sw.get("moratorium", "")
+check("No new wells may be drilled" in _mo and "will not accept applications for new operating permits" in _mo,
+      "D-4 is recorded as a genuine triggered moratorium on new wells and new operating permits")
+check("imminent threat to public health, safety, or welfare" in _mo,
+      "with the narrow public-health escape recorded")
+check("not insulated by holding the permit" in _sw.get("the_moratorium_reaches_amendments_not_just_new_permits", ""),
+      "and an existing permit holder is recorded as unable to apply for an increase during D-4")
+# A yearly request is not a restriction.
+check("It is a request in every year, not a restriction" in _sw.get("water_conservation_period", ""),
+      "the May-September Water Conservation Period is recorded as a standing request, not a restriction")
+# The rule's percentages are what a UDCP must carry; the UDCP is the enforceable document.
+check("which are then enforceable drought management provisions" in _sw.get("udcps_are_where_the_enforceable_text_lives", "")
+      and "was not read here" in _sw["udcps_are_where_the_enforceable_text_lives"],
+      "and the UDCP is recorded as the enforceable instrument, unread for any particular permit")
+check(_sw.get("management_zones") and "Hamilton Pool" in _sw["management_zones"],
+      "its aquifer management zones are recorded, since a parcel's answer depends on which it draws from")
+check(_sw.get("exempt_gpd") == 25000 and "flow restrictor" in _sw.get("exempt_note", ""),
+      "the 25,000 gal/day exemption is recorded, including qualifying by flow restrictor")
+check("still 'subject to any applicable District production and export fees'" in _sw.get("exempt_note", ""),
+      "and an exempt well is recorded as still liable for production and export fees")
+# Export: the ordinary case, and it must not be confused with Irion's published rate.
+check("the Board's adopted rate was not read here" in _sw.get("export", "")
+      and "Irion County is the exception that publishes its rate" in _sw["export"],
+      "its export record keeps the ceiling/rate distinction and points at the one district that differs")
+check(_sw.get("as_of") == "2025-09-10", "Southwestern Travis is recorded at its 10 September 2025 amendment")
+# Across the store: this is the only district holding a stated mandatory curtailment schedule.
+_ladders = {n for n, r in _ruls.items() if r.get("mandatory_curtailment_by_drought_stage_pct")}
+check(_ladders == {"Southwestern Travis County Groundwater Conservation District"},
+      f"{len(_ladders)} district holds a stated mandatory curtailment schedule — Blanco-Pedernales carries goals and "
+      "Goliad an invitation, and neither may be read as this")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

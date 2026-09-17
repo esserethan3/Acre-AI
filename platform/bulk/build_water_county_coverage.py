@@ -69,6 +69,10 @@ DATASETS = (   # key, label, store file, how the county is found
      "the county TCEQ recorded on the district"),
     ("water_districts_active", "of those, TCEQ status A", "water_districts.json",
      "the county TCEQ recorded on the district"),
+    ("watershed_plans", "§319 watershed protection plans over the county", "watershed_plans.json",
+     "measured overlap of the plan's own polygon with the county boundary"),
+    ("watershed_plans_accepted", "of those, EPA-accepted", "watershed_plans.json",
+     "measured overlap of the plan's own polygon with the county boundary"),
 )
 
 
@@ -267,6 +271,22 @@ def count(cs: Counties) -> tuple[dict, dict]:
                 add("water_districts_active", n)
     if not d:
         notes["water_districts"] = "store absent"
+    # Watershed protection plans. A plan spans counties, and TCEQ publishes no
+    # county field, so the counties come from build_watershed_plans.py's own
+    # measured overlap of the plan polygon with the county boundary — never a
+    # name match, and never a boundary touch: overlaps under the store's
+    # threshold are held in county_overlap_below_threshold and not counted here.
+    w = _load("watershed_plans.json")
+    for r in ((w or {}).get("plans") or {}).values():
+        for c in r.get("counties") or []:
+            n = cs.named(c)
+            if not n:
+                continue
+            add("watershed_plans", n)
+            if r.get("epa_accepted"):
+                add("watershed_plans_accepted", n)
+    if not w:
+        notes["watershed_plans"] = "store absent"
     return tally, notes
 
 

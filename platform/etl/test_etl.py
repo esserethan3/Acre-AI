@@ -12973,6 +12973,131 @@ check("the status moved because the evidence did" in (_ct.get("what_changed_from
 check("Priority Groundwater Management Area" in (_ct.get("district_context") or ""),
       "the district's PGMA origin is recorded, which is what makes the absent cap a finding")
 
+# -------------------------------------- TCEQ watershed protection plans
+# Clean Water Act §319 plans: locally written, EPA-accepted where accepted,
+# and VOLUNTARY throughout. The checks here are mostly about what the store
+# must refuse to imply — a plan over the land is not a restriction on it — and
+# about the county attachment, which is computed here rather than published by
+# TCEQ and so has to carry its own evidence.
+_wpp = json.load(open(os.path.join(_REPO, "data", "water", "watershed_plans.json"), encoding="utf-8"))
+_wm, _wp = _wpp["meta"], _wpp["plans"]
+check(_wm["version"] == "watershed-plans-1", "the watershed plan store is built and versioned")
+check(_wp and len(_wp) >= 50, f"it holds every plan TCEQ maps ({len(_wp)})")
+check(all(k and k == r["vision_id"] for k, r in _wp.items()),
+      "every plan is keyed by TCEQ's own VISION_ID and carries it")
+check(len({r["vision_id"] for r in _wp.values()}) == len(_wp), "and no id is reused")
+check(_wm["features"] == len(_wp) + len(_wm["features_without_a_plan_record"]),
+      "every feature TCEQ served became a plan or is listed as one that could not")
+check(not _wm["duplicate_vision_ids"], "no id arrived twice")
+
+# ACCEPTED AND WRITTEN ARE DIFFERENT STATES. A plan with no EPA acceptance date
+# is in development; counting it as accepted would overstate both the plan and
+# the funding that follows acceptance.
+_acc = [r for r in _wp.values() if r["epa_accepted"]]
+_una = [r for r in _wp.values() if not r["epa_accepted"]]
+check(len(_acc) + len(_una) == len(_wp) and _wm["epa_accepted"] == len(_acc) and _wm["not_accepted"] == len(_una),
+      f"accepted and not-accepted partition the plans ({len(_acc)} + {len(_una)} = {len(_wp)})")
+check(_una, "and the not-accepted tier is real, not an empty formality")
+check(all(_r["plan_stage"] and _r["plan_stage"] != "EPA accepted" and "accept" in _r["plan_stage"].lower()
+          for _r in _una),
+      "a plan with no acceptance date says so in its stage rather than reading as accepted")
+check(all(len(_r["epa_accepted"]) == 10 and _r["epa_accepted"][4] == "-" for _r in _acc),
+      "every acceptance date is an ISO date, not TCEQ's M/D/YYYY text")
+check(all(_r["epa_accepted_raw"] for _r in _acc),
+      "  and the text each was parsed from is kept beside it, so a misparse is visible")
+
+# NOT A RESTRICTION, NOT A WATER-QUALITY FINDING, NOT AN ENTITLEMENT. The store
+# has to say so itself, because "your parcel is in a protection plan" is exactly
+# the sentence a reader would otherwise invent.
+_lim = " ".join(_wm["limitations"]).lower()
+for _frag, _why in (("voluntary", "the plan is voluntary"),
+                    ("nonregulatory", "and nonregulatory"),
+                    ("not a permit", "not a permit"),
+                    ("not a restriction on any parcel", "not a restriction on a parcel"),
+                    ("grants no water", "and grants nobody water")):
+    check(_frag in _lim, f"the limitations say {_why}")
+check("not a water-quality finding" in _lim or "is not a water-quality finding" in _lim,
+      "and that a plan is not a finding about the water's quality")
+check("unplanned one may be impaired" in _lim,
+      "  including that the absence of a plan says nothing either")
+# No capacity, no volume, no entitlement anywhere in the records themselves.
+_bad = ("gpd", "gpm", "mgd", "acre_feet", "af_yr", "capacity", "entitle", "permit_limit")
+_vol = sorted({_k for _r in _wp.values() for _k in _r if _k in _bad})
+check(not _vol, f"no plan record carries a field that would read as a volume or an entitlement ({_vol or 'none'})")
+
+# COUNTIES ARE MEASURED, NOT NAMED. TCEQ publishes no county field, so every
+# attachment is an overlap this repo computed and must be able to show.
+check("intersected" in _wm["county_method"] and "overlap" in _wm["county_method"],
+      "the store states that counties are a measured spatial overlap it computed")
+check(_wm["min_overlap_acres"] >= 100,
+      f"and names the threshold an overlap must clear ({_wm['min_overlap_acres']} acres)")
+_canon = {f["properties"]["name"] for f in json.load(
+    open(os.path.join(_REPO, "data", "boundaries", "tx_counties.geojson"), encoding="utf-8"))["features"]}
+_unknown = sorted({_c for _r in _wp.values() for _c in _r["counties"]} - _canon)
+check(not _unknown, f"every county attached to a plan is a real Texas county ({_unknown or 'no strangers'})")
+check(all([_x["county"] for _x in _r["county_overlap"]] == _r["counties"] for _r in _wp.values()),
+      "and each plan's county list is exactly the overlaps that cleared the threshold, in the same order")
+_under = [(_r["vision_id"], _o) for _r in _wp.values() for _o in _r["county_overlap"]
+          if _o["overlap_acres"] < _wm["min_overlap_acres"]]
+check(not _under, f"no attached county is below the threshold it was supposed to clear ({_under[:2] or 'none'})")
+_leak = [(_r["vision_id"], _o["county"]) for _r in _wp.values()
+         for _o in _r["county_overlap_below_threshold"] if _o["county"] in _r["counties"]]
+check(not _leak, f"and nothing rejected as a sliver also appears as an attached county ({_leak[:2] or 'none'})")
+# The rejected slivers are kept rather than dropped, so the cut can be re-read.
+_below = [o for r in _wp.values() for o in r["county_overlap_below_threshold"]]
+check(_below, f"the overlaps that did not qualify are still on record ({len(_below)})")
+check(all(o["share_of_plan"] < 0.02 for o in _below),
+      "and every one of them is a sliver of its plan, not a real corner that was thrown away")
+
+# TCEQ'S OWN ACREAGE IS NOT REPLACED, IT IS RECONCILED AGAINST.
+_rec = _wm["reconciliation"]
+check(_rec["compared"] == len(_wp), f"every plan's area was checked against TCEQ's own figure ({_rec['compared']})")
+check(_rec["within_5_percent"] == _rec["compared"],
+      f"and all of them agree within 5% ({_rec['min_ratio']}-{_rec['max_ratio']}), which is what makes the geometry trustworthy")
+_missing_area = [_v for _v, _r in _wp.items() if not (_r["acreage_reported"] and _r["acreage_measured"])]
+check(not _missing_area,
+      f"every plan keeps both figures, TCEQ's and the one measured here ({_missing_area or 'none missing'})")
+
+# SOURCE SPELLINGS AND BOUNDARY PROVENANCE ARE KEPT AS PUBLISHED.
+check(any(r["boundary_source"] == "TMDL Catchment" for r in _wp.values()),
+      "the boundary's own source is carried, and for many plans it is a TMDL catchment rather than a delineation for the plan")
+check("TexasAgriLife" in json.dumps(_wm["limitations"]),
+      "TCEQ's own spellings are kept and the odd ones are named rather than corrected")
+check(sum(1 for r in _wp.values() if r["boundary_source"] == "TMDL Catchment") >= 20,
+      "  and that is true of a large share of them, not an exception")
+
+# The overlay and the attribute store must answer with the same plans.
+_wgj = json.load(open(os.path.join(_REPO, "data", "overlays", "watershed_plans.geojson"), encoding="utf-8"))
+_gids = [f["properties"]["VISION_ID"] for f in _wgj["features"]]
+check(len(_gids) == len(set(_gids)), "the overlay holds each plan once")
+check(set(_gids) <= set(_wp), "and every polygon in it is a plan the store knows")
+check(set(_gids) == {v for v, r in _wp.items() if r["has_boundary"]},
+      "  exactly the plans that have a boundary, so neither file claims a plan the other lacks")
+
+# The render module reads the two together and says the voluntary part out loud.
+import watershedplans as _wsp                                # noqa: E402
+_wsp.reload()
+check(_wsp.available(), "the render module finds the overlay")
+_in = _wsp.plans_at(32.4742, -97.7889)
+check(_in and _in[0]["watershed"] == "Lake Granbury",
+      f"a point in the Lake Granbury plan reads back as that plan ({[p['watershed'] for p in (_in or [])]})")
+check(_in[0]["epa_accepted"] == _wp[_in[0]["vision_id"]]["epa_accepted"],
+      "  with the acceptance date the attribute store holds, not one the overlay carries separately")
+check(_wsp.plans_at(31.5, -103.5) == [],
+      "a point in far west Texas is in no plan, and that reads as an empty list rather than as missing data")
+import sitelines as _slwpp                                    # noqa: E402
+_ln = _slwpp.source_water_protection_line({"location.lat": 32.4742, "location.lon": -97.7889, "parcel.county": "Hood"})
+check("Lake Granbury watershed protection plan" in _ln, "the site line names the plan")
+check("EPA-accepted 2011-04-27" in _ln, "  with its acceptance date")
+check("VOLUNTARY and NONREGULATORY" in _ln, "  and says the plan is voluntary and nonregulatory in the same breath")
+for _frag in ("does not restrict this parcel", "does not say the water is impaired", "does not entitle anyone to water"):
+    check(_frag in _ln, f"  and rules out '{_frag.split('does not ')[1]}'")
+_ln0 = _slwpp.source_water_protection_line({"location.lat": 31.5, "location.lon": -103.5, "parcel.county": "Reeves"})
+check("no Clean Water Act §319 watershed protection plan covers the centroid" in _ln0,
+      "and where no plan covers the point the line says so")
+check("its absence is not a finding about this water either way" in _ln0,
+      "  without turning the absence into a finding")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

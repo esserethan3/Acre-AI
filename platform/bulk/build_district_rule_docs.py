@@ -37,11 +37,12 @@ import urllib.parse as _up
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import fetchguard                                                   # noqa: E402
 import storeio                                                      # noqa: E402
 
 DIRECTORY = os.path.join(ROOT, "data", "water", "gcd_directory.json")
 OUT = os.path.join(ROOT, "data", "water", "district_rule_docs.json")
-VERSION = "district-rule-docs-4"
+VERSION = "district-rule-docs-5"
 PAUSE_S = 1.0
 TIMEOUT = 45
 UA = "acre-ai water research (python-requests; groundwater district rules discovery)"
@@ -138,7 +139,14 @@ def _get(s, url: str) -> tuple[int, str, str]:
     try:
         r = s.get(url, timeout=TIMEOUT, allow_redirects=True)
         ct = (r.headers.get("content-type") or "").lower()
-        return r.status_code, r.url, (r.text if "html" in ct and r.status_code == 200 else "")
+        body = r.text if "html" in ct and r.status_code == 200 else ""
+        # A 200 is not proof of a page. TWDB serves its "404 Page Not Found"
+        # under a success status, and a proxy in front of a district may answer
+        # with its own error; either would otherwise be crawled as content.
+        why = fetchguard.error_page_reason(body, ct) if body else None
+        if why:
+            return r.status_code, r.url, f"__error__{why}"
+        return r.status_code, r.url, body
     except Exception as exc:                                        # noqa: BLE001
         return 0, url, f"__error__{type(exc).__name__}: {str(exc)[:120]}"
 

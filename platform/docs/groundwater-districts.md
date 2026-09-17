@@ -14,22 +14,22 @@ Between them their mapped boundaries cover **225 of the 254 counties**. The rest
 |---|---|---|
 | VERIFIED | 28 | the district's own rule text was read and the value is quoted with its rule |
 | PARTIAL | 1 | the rules were read and set a per-acre cap, but the figure sits in a table not yet extracted |
-| NO_CAP | 29 | the rules were read and set no per-acre production cap — **not** "production is unlimited" |
+| NO_CAP | 30 | the rules were read and set no per-acre production cap — **not** "production is unlimited" |
 | REPORTED | 4 | a secondary source or the district's summary states it; the rule text has not been read here |
 | SOURCE_INCOMPLETE | 1 | what was located is only part of the rule set — read, but it cannot answer the production question, and that is not the same as no cap |
-| NOT_RESEARCHED | 38 | nobody here has read this district's rules |
+| NOT_RESEARCHED | 37 | nobody here has read this district's rules |
 
 Topic coverage across all 101 authorities — a blank is a rule nobody here has read, never a rule the district does not have:
 
 | Rule topic | Held | Open |
 |---|---:|---:|
 | production limit | 31 | 70 |
-| spacing / tract size | 13 | 88 |
-| permit threshold | 61 | 40 |
-| curtailment / moratorium | 16 | 85 |
-| export | 62 | 39 |
+| spacing / tract size | 14 | 87 |
+| permit threshold | 62 | 39 |
+| curtailment / moratorium | 17 | 84 |
+| export | 63 | 38 |
 | management zones | 1 | 100 |
-| adopted / amended | 61 | 40 |
+| adopted / amended | 62 | 39 |
 
 ## The backlog, by authority
 
@@ -84,6 +84,7 @@ Topic coverage across all 101 authorities — a blank is a rule nobody here has 
 | Lipan-Kickapoo Water Conservation District | 7 | NO_CAP | spacing / tract size, permit threshold, curtailment / moratorium, export, adopted / amended | [Lipan-Kickapoo Water Conservation District Rules, adopted Au](http://lipan-kickapoo.org/FILES/Rules-Manual_of_Hearings/Final_Rules_Aug-04_Complete_with_Amendments_Nov-06_Sept-07_-Adopted_40_pgs_-_For_Printing_112007.pdf) | read the remaining topics | [district site](http://lipan-kickapoo.org/) |
 | Lower Trinity Groundwater Conservation District | 8 | NO_CAP | spacing / tract size, permit threshold, curtailment / moratorium, export, adopted / amended | [Lower Trinity Groundwater Conservation District, District Ru](https://www.waterwells.info/_files/ugd/125bf6_6a31891c74354edc9688b0c1b614f33d.pdf) | read the remaining topics | [district site](https://www.waterwells.info/) |
 | Middle Pecos Groundwater Conservation District | 6 | NO_CAP | spacing / tract size, permit threshold, curtailment / moratorium, export, management zones, adopted / amended | [MPGCD Rules – November 2025 (the district site's own link te](https://www.middlepecosgcd.org/pdf/forms/MPGCD%20Rules%20-%20November%202025.pdf?_t=1765222018) | read the remaining topics | [district site](https://www.middlepecosgcd.org/) |
+| Neches and Trinity Valleys Groundwater Conservation District | 12 | NO_CAP | spacing / tract size, permit threshold, curtailment / moratorium, export, adopted / amended | [Rules of the Neches and Trinity Valleys Groundwater Conserva](https://www.ntvgcd.org/documents/1966/NTVGCD_RULES_7-18-24_FINAL.pdf) | read the remaining topics | [district site](https://www.ntvgcd.org/) |
 | Northern Trinity Groundwater Conservation District | 2 | NO_CAP | permit threshold, export, adopted / amended | [Northern Trinity GCD Rules, effective December 17 2018, last](https://ntgcd.com/wp-content/uploads/2025/11/NTGCD-Rules-Amended-November-19-2025-web.pdf) | read the remaining topics | [district site](http://www.ntgcd.com/) |
 | Panola County Groundwater Conservation District | 2 | NO_CAP | spacing / tract size, permit threshold, curtailment / moratorium, export, adopted / amended | [Panola County Groundwater Conservation District Rules, amend](https://www.pcgcd.org/uploads/cms/nav-12-6a70939c7f2af.pdf) | read the remaining topics | [district site](http://pcgcd.org/) |
 | Pecan Valley Groundwater Conservation District | 4 | NO_CAP | permit threshold, export, adopted / amended | [Rules of the Pecan Valley GCD, first adopted 16 February 200](https://pecanvalleygcd.org/) | read the remaining topics | [district site](https://www.pvgcd.org/) |
@@ -124,7 +125,6 @@ Topic coverage across all 101 authorities — a blank is a rule nobody here has 
 | Menard County Underground Water District | 2 | NOT_RESEARCHED | — | — | locate and read the district's rules | [TCEQ contact list](https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=9) |
 | Mesa Underground Water Conservation District | 3 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](https://www.mesauwcd.org/) |
 | Mesquite Groundwater Conservation District | 7 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](http://mesquitegcd.org/) |
-| Neches and Trinity Valleys Groundwater Conservation District | 12 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](https://www.ntvgcd.org/) |
 | North Texas Groundwater Conservation District | 7 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](http://northtexasgcd.org/) |
 | Pineywoods Groundwater Conservation District | 9 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](http://www.pgcd.org/) |
 | Plum Creek Conservation District | 2 | NOT_RESEARCHED | — | — | locate and read the district's rules | [district site](http://www.pccd.org/) |

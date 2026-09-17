@@ -3533,9 +3533,9 @@
    "looked_at":"2026-09-17",
    "pages":[],
    "reachable":false,
-   "reason":"the site answered HTTP 202 without a readable page",
+   "reason":"the site answered HTTP 403 without a readable page",
    "rules_status":"REPORTED",
-   "status":202,
+   "status":403,
    "website":"https://www.lonestargcd.org/"
   },
   "Lone Wolf Groundwater Conservation District":{
@@ -4132,14 +4132,124 @@
     "Mills",
     "Somervell"
    ],
-   "documents":[],
+   "documents":[
+    {
+     "admitted_by":"the file extension in the URL",
+     "bytes":1412803,
+     "content_type":"application/pdf",
+     "found_on":"https://www.middletrinitygcd.org/",
+     "last_modified":null,
+     "link_text":"TCEQ - Rules and Regulations for Public Water Systems",
+     "names_itself_rules":true,
+     "served_content_type":null,
+     "status":200,
+     "url":"https://www.middletrinitygcd.org/s/rules-regulations-public-water-systems-rg-195.pdf"
+    },
+    {
+     "admitted_by":"the file extension in the URL",
+     "bytes":808755,
+     "content_type":"application/pdf",
+     "found_on":"https://www.middletrinitygcd.org/",
+     "last_modified":null,
+     "link_text":"PROPOSED AMENDMENTS TO DISTRICT RULES AND ESTABLISHMENT OF MANAGEMENT ZONES IN BOSQUE AND CORYELL COUNTIES (RULES REDLINE)",
+     "names_itself_rules":true,
+     "served_content_type":null,
+     "status":200,
+     "url":"https://www.middletrinitygcd.org/s/Middle-Trinity-GCD-2026-Proposed-Rule-Changes-redline.pdf"
+    },
+    {
+     "admitted_by":"the file extension in the URL",
+     "bytes":510906,
+     "content_type":"application/pdf",
+     "found_on":"https://www.middletrinitygcd.org/rules",
+     "last_modified":null,
+     "link_text":"District Rules",
+     "names_itself_rules":true,
+     "served_content_type":null,
+     "status":200,
+     "url":"https://www.middletrinitygcd.org/s/Middle-Trinity-GCD-Rule-Amended_11132025.pdf"
+    },
+    {
+     "admitted_by":"the file extension in the URL",
+     "bytes":142161,
+     "content_type":"application/pdf",
+     "found_on":"https://www.middletrinitygcd.org/rules",
+     "last_modified":null,
+     "link_text":"Compliance Policy",
+     "names_itself_rules":true,
+     "served_content_type":null,
+     "status":200,
+     "url":"https://www.middletrinitygcd.org/s/MTGCD-Rules-Compliance-Policy-Civil-Penalty-Schedule-Revised-2025.pdf"
+    },
+    {
+     "admitted_by":"the file extension in the URL",
+     "bytes":14044814,
+     "content_type":"application/pdf",
+     "found_on":"https://www.middletrinitygcd.org/management-plan",
+     "last_modified":null,
+     "link_text":"MTGCD Management Plan 2022",
+     "names_itself_rules":false,
+     "served_content_type":null,
+     "status":200,
+     "url":"https://www.middletrinitygcd.org/s/MTGCD_Management_Plan_2022.pdf"
+    },
+    {
+     "admitted_by":"the file extension in the URL",
+     "bytes":10244012,
+     "content_type":"application/pdf",
+     "found_on":"https://www.middletrinitygcd.org/management-plan",
+     "last_modified":null,
+     "link_text":"MTGCD Management Plan",
+     "names_itself_rules":false,
+     "served_content_type":null,
+     "status":200,
+     "url":"https://www.middletrinitygcd.org/s/FINAL-2023MTGCDManagementPlanAmend-Complete.pdf"
+    },
+    {
+     "admitted_by":"the file extension in the URL",
+     "bytes":8023996,
+     "content_type":"application/pdf",
+     "found_on":"https://www.middletrinitygcd.org/management-plan",
+     "last_modified":null,
+     "link_text":"MTGCD Management Plan 2017",
+     "names_itself_rules":false,
+     "served_content_type":null,
+     "status":200,
+     "url":"https://www.middletrinitygcd.org/s/Re-Adopted-Management-Plan-10-04-18.pdf"
+    }
+   ],
    "kind":"groundwater conservation district",
    "looked_at":"2026-09-17",
-   "pages":[],
-   "reachable":false,
-   "reason":"ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
+   "pages":[
+    {
+     "role":"home",
+     "status":200,
+     "url":"https://www.middletrinitygcd.org/"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://www.middletrinitygcd.org/rules"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://www.middletrinitygcd.org/management-plan"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://www.middletrinitygcd.org/management-plan"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://www.middletrinitygcd.org/forms"
+    }
+   ],
+   "reachable":true,
    "rules_status":"VERIFIED",
-   "status":0,
+   "status":200,
    "website":"https://www.middletrinitygcd.org/"
   },
   "Neches and Trinity Valleys Groundwater Conservation District":{
@@ -5717,7 +5827,32 @@
    "counties":[
     "Yoakum"
    ],
-   "documents":[],
+   "documents":[
+    {
+     "admitted_by":"the file extension in the URL",
+     "bytes":418534,
+     "content_type":"application/pdf",
+     "found_on":"http://www.sandylandwater.com/resources/",
+     "last_modified":"Thu, 29 Dec 2022 16:33:48 GMT",
+     "link_text":"District Rules-effective January 1, 2023",
+     "names_itself_rules":true,
+     "served_content_type":null,
+     "status":200,
+     "url":"http://www.sandylandwater.com/wp-content/uploads/2022/12/ADOPTED-AMENDMENTS-TO-DISTRICT-RULES-_FINAL-12-14-22.pdf"
+    },
+    {
+     "admitted_by":"the file extension in the URL",
+     "bytes":3555968,
+     "content_type":"application/pdf",
+     "found_on":"http://www.sandylandwater.com/resources/",
+     "last_modified":"Wed, 28 Aug 2024 14:00:02 GMT",
+     "link_text":"2024 District Management Plan",
+     "names_itself_rules":false,
+     "served_content_type":null,
+     "status":200,
+     "url":"http://www.sandylandwater.com/wp-content/uploads/2024/08/2024-SLUWCD-Management-Plan-with-APP.pdf"
+    }
+   ],
    "kind":"groundwater conservation district",
    "looked_at":"2026-09-17",
    "pages":[
@@ -5725,6 +5860,16 @@
      "role":"home",
      "status":200,
      "url":"http://www.sandylandwater.com/"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"http://www.sandylandwater.com/resources/"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"http://www.sandylandwater.com/resources/"
     },
     {
      "role":"rules-page",
@@ -6702,14 +6847,119 @@
     "Tarrant",
     "Wise"
    ],
-   "documents":[],
+   "documents":[
+    {
+     "admitted_by":"the file extension in the URL",
+     "bytes":1976147,
+     "content_type":"application/pdf",
+     "found_on":"https://uppertrinitygcd.com/resources/",
+     "last_modified":"Tue, 04 Aug 2026 13:30:35 GMT",
+     "link_text":"Proposed UTGCD Rules Amendments for August 27 2026 Public Hearing",
+     "names_itself_rules":true,
+     "served_content_type":null,
+     "status":200,
+     "url":"https://uppertrinitygcd.com/wp-content/uploads/2026/08/Proposed-UTGCD-Rules-Amendments-for-August-27-2026-Public-Hearing.pdf"
+    },
+    {
+     "admitted_by":"the file extension in the URL",
+     "bytes":1799354,
+     "content_type":"application/pdf",
+     "found_on":"https://uppertrinitygcd.com/rules/",
+     "last_modified":"Tue, 08 Sep 2026 16:51:43 GMT",
+     "link_text":"District Rules for Water Wells in Hood, Montague, Parker and Wise Counties, Texas",
+     "names_itself_rules":true,
+     "served_content_type":null,
+     "status":200,
+     "url":"https://uppertrinitygcd.com/wp-content/uploads/2026/09/UTGCD-Rules.pdf"
+    },
+    {
+     "admitted_by":"the file extension in the URL",
+     "bytes":10167589,
+     "content_type":"application/pdf",
+     "found_on":"https://uppertrinitygcd.com/rules/",
+     "last_modified":"Thu, 01 May 2025 15:06:21 GMT",
+     "link_text":"District Management Plan Adopted 4-17-25",
+     "names_itself_rules":false,
+     "served_content_type":null,
+     "status":200,
+     "url":"https://uppertrinitygcd.com/wp-content/uploads/2025/05/2025-UTGCD-Management-Plan-update.pdf"
+    },
+    {
+     "admitted_by":"the file extension in the URL",
+     "bytes":470673,
+     "content_type":"application/pdf",
+     "found_on":"https://uppertrinitygcd.com/forms-documents/",
+     "last_modified":"Fri, 03 May 2019 05:54:12 GMT",
+     "link_text":"PGMA Document",
+     "names_itself_rules":false,
+     "served_content_type":null,
+     "status":200,
+     "url":"https://uppertrinitygcd.com/wp-content/uploads/2014/12/tgcd_tceq_pgma.pdf"
+    },
+    {
+     "admitted_by":"the file extension in the URL",
+     "bytes":283220,
+     "content_type":"application/pdf",
+     "found_on":"https://uppertrinitygcd.com/resources/",
+     "last_modified":"Thu, 18 Jan 2024 22:40:05 GMT",
+     "link_text":"Water Trust Loan Resource Document",
+     "names_itself_rules":false,
+     "served_content_type":null,
+     "status":200,
+     "url":"https://uppertrinitygcd.com/wp-content/uploads/2024/01/Water-Trust-Loan-Resource-Document.pdf"
+    },
+    {
+     "admitted_by":"the file extension in the URL",
+     "bytes":173977,
+     "content_type":"application/pdf",
+     "found_on":"https://uppertrinitygcd.com/rules/",
+     "last_modified":"Tue, 22 Oct 2019 18:57:44 GMT",
+     "link_text":"Bylaws",
+     "names_itself_rules":false,
+     "served_content_type":null,
+     "status":200,
+     "url":"https://uppertrinitygcd.com/wp-content/uploads/2019/10/UTGCD_Bylaws-191021-1.pdf"
+    },
+    {
+     "admitted_by":"the file extension in the URL",
+     "bytes":28992,
+     "content_type":"application/pdf",
+     "found_on":"https://uppertrinitygcd.com/forms-documents/",
+     "last_modified":"Mon, 07 Jun 2021 17:36:23 GMT",
+     "link_text":"Local Government Officer Conflicts Disclosure Statement",
+     "names_itself_rules":false,
+     "served_content_type":null,
+     "status":200,
+     "url":"https://uppertrinitygcd.com/wp-content/uploads/2021/06/2015-CIS-Conflicts-Disclosure-Statement.pdf"
+    }
+   ],
    "kind":"groundwater conservation district",
    "looked_at":"2026-09-17",
-   "pages":[],
-   "reachable":false,
-   "reason":"the site answered HTTP 307 without a readable page",
+   "pages":[
+    {
+     "role":"home",
+     "status":200,
+     "url":"https://uppertrinitygcd.com/"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://uppertrinitygcd.com/rules/"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://uppertrinitygcd.com/resources/"
+    },
+    {
+     "role":"rules-page",
+     "status":200,
+     "url":"https://uppertrinitygcd.com/forms-documents/"
+    }
+   ],
+   "reachable":true,
    "rules_status":"PARTIAL",
-   "status":307,
+   "status":200,
    "website":"https://uppertrinitygcd.com/"
   },
   "Uvalde County Underground Water Conservation District":{
@@ -7072,7 +7322,7 @@
   "authorities_looked_at":101,
   "built":"2026-09-17",
   "directory":"data/water/gcd_directory.json",
-  "documents":352,
+  "documents":368,
   "method":"home page plus up to five pages the district's own navigation labels rules, regulations or regulatory, governing or government documents, ordinances, bylaws, a management plan, permitting, policies, legal or documents; the pages a link calls rules are followed first, then the rules-adjacent ones, then the generic; same site only; one request at a time with a pause; HTTP HEAD for each candidate's size. NOTHING IS DOWNLOADED and no rule is extracted.",
   "source":"each groundwater authority's own website, entered from the URL TWDB publishes for it",
   "unreachable":{
@@ -7087,22 +7337,20 @@
    "Hill Country Underground Water Conservation District":"the site answered HTTP 406 without a readable page",
    "Hudspeth County Underground Water Conservation District No. 1":"TWDB's directory lists no website for this authority",
    "Jeff Davis County Underground Water Conservation District":"TWDB's directory lists no website for this authority",
-   "Lone Star Groundwater Conservation District":"the site answered HTTP 202 without a readable page",
+   "Lone Star Groundwater Conservation District":"the site answered HTTP 403 without a readable page",
    "Lost Pines Groundwater Conservation District":"the site answered HTTP 404 without a readable page",
    "Menard County Underground Water District":"TWDB's directory lists no website for this authority",
    "Mesquite Groundwater Conservation District":"ConnectionError: HTTPConnectionPool(host='mesquitegcd.org', port=80): Max retries exceeded with url: / (Caused by NameResolutionError(\"HT",
-   "Middle Trinity Groundwater Conservation District":"ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
    "Pineywoods Groundwater Conservation District":"the site answered HTTP 403 without a readable page",
    "Plum Creek Conservation District":"the site answered HTTP 406 without a readable page",
    "Rolling Plains Groundwater Conservation District":"ConnectionError: HTTPConnectionPool(host='www.rpgcd.org', port=80): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTP",
-   "Starr County Drainage and Groundwater Conservation District":"TWDB's directory lists no website for this authority",
-   "Upper Trinity Groundwater Conservation District":"the site answered HTTP 307 without a readable page"
+   "Starr County Drainage and Groundwater Conservation District":"TWDB's directory lists no website for this authority"
   },
-  "version":"district-rule-docs-6",
+  "version":"district-rule-docs-7",
   "what_a_candidate_is_not":"a candidate is a document the district's own page links under a rules-ish label. That is a lead, not a verified rule source: the file may be an old vintage, a summary, or a management plan rather than the adopted rules. Nothing enters data/water/district_rules.yaml until the text is read and the value is quoted with its rule number.",
-  "with_a_document_naming_itself_rules":75,
-  "with_any_candidate":76,
-  "with_no_candidate":25,
+  "with_a_document_naming_itself_rules":78,
+  "with_any_candidate":79,
+  "with_no_candidate":22,
   "with_no_candidate_means":"no document this crawl could see from those pages, not that the district publishes no rules; a district that posts its rules behind a search form, a viewer or a login is counted here"
  }
 }

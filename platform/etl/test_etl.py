@@ -12148,7 +12148,7 @@ _brd_path = os.path.join(os.path.dirname(__file__), "..", "bulk", "build_distric
 _brd_spec = _ilu2.spec_from_file_location("build_district_rule_docs", _brd_path)
 _brd = _ilu2.module_from_spec(_brd_spec)
 _brd_spec.loader.exec_module(_brd)
-check(_brd.VERSION == "district-rule-docs-6",
+check(_brd.VERSION == "district-rule-docs-7",
       f"the rules-document crawler is at {_brd.VERSION}")
 # The two false positives that were actually observed, by name.
 for _u, _why in (("https://www.uvaldecountyuwcd.org/privacy-policy", "a privacy policy"),
@@ -12699,7 +12699,7 @@ check(bool(_drd.DRIVE_DL.search(_rewritten)),
       "  so the admissibility test uses DRIVE_DL, which does match it")
 check(_drd._drive_download("https://example.org/rules.pdf") is None,
       "  and a plain URL is not mistaken for a Drive file")
-check(_drd.VERSION == "district-rule-docs-6",
+check(_drd.VERSION == "district-rule-docs-7",
       "the doc store records the version that reads embeds and bounds its gates on letters")
 
 # ------------------------------------------- a 200 is not proof of a page
@@ -12741,7 +12741,7 @@ check(_fg.error_page_reason("<html><title>Mesa UWCD Rules</title></html>", "text
       "  and an ordinary title passes")
 # The guard is wired into the crawler, not merely available to it.
 check(hasattr(_drd, "fetchguard"), "the rules crawler imports the guard")
-check(_drd.VERSION == "district-rule-docs-6",
+check(_drd.VERSION == "district-rule-docs-7",
       f"the crawler records the version that checks its bodies ({_drd.VERSION})")
 
 # --------------------------------- encoded vs rules held vs verified
@@ -14280,6 +14280,64 @@ check("2.5 cents" not in (_lw.get("export") or ""),
       "and the ceiling does not leak into the plain export field as though it were the rate")
 check("no text layer" in _lw["source_is_a_scan"] and "300 dpi" in _lw["source_is_a_scan"],
       "the entry records that its source is a scan and how it was read")
+
+# ---------------------------------------------------------------- a missing codec is not a refusal
+# Real-Edwards CRD read as a client-rendered site with ZERO LINKS for one
+# reason: its Sucuri proxy answers content-encoding: br whether or not the
+# client advertises it, and with no Brotli decoder the body is mojibake. The
+# header cannot tell the two apart — urllib3 leaves content-encoding in place
+# whether or not it decoded — so the BODY is the witness.
+check(_brd._looks_undecoded("\udcbf\udc9d\udcf0 stream bytes with no markup at all") is True,
+      "an undecoded body is recognised as not-markup")
+check(_brd._looks_undecoded("<html><head><title>x</title></head><body><a href='/r'>Rules</a>"
+                            "<p>y</p><div>z</div></body></html>") is False,
+      "and real markup is not mistaken for one")
+check(_brd._looks_undecoded("") is False,
+      "an empty body is not called undecoded — there is nothing to decode, and the caller knows it is empty")
+# The distinction this draws is the one that matters for the backlog: a codec
+# THIS side lacks is our limitation and is fixable here; a district that
+# declines to serve this crawler has made a decision that is not ours to
+# defeat. The crawler still identifies itself honestly as what it is.
+check("python-requests" in _brd.UA and "acre-ai" in _brd.UA.lower(),
+      "the rules crawler still identifies itself as an automated client, and does not impersonate a browser")
+# "Resources" earned its place in the page vocabulary the same way "Downloads"
+# and "District Information" did — a district was shown to keep its rulebook
+# there first. Sandy Land UWCD is that district.
+check(bool(_brd.RULES_PAGE.search("Resources")) and bool(_brd.RULES_PAGE.search("resource")),
+      "a page a district calls Resources is followed — Sandy Land keeps its rulebook on one")
+for _generic in ("Contact", "Board", "Personnel", "Aquifers", "News & Events"):
+    check(not _brd.RULES_PAGE.search(_generic),
+          f"while {_generic!r} still does not match — the vocabulary spends a six-page budget")
+
+# ---------------------------------------------------------------- Sandy Land: a cap with an aquifer carved out of it
+_sl = _ruls["Sandy Land UWCD"]
+check(_sl["status"] == "VERIFIED" and _sl["production_limit_afy_per_acre"] == 4.00,
+      "Sandy Land UWCD is VERIFIED at 4.00 acre-feet per contiguous acre (Rule 6.0(c))")
+# The district states one limit in three units and two of them are exact.
+check(4 * 325851 == 1303404, "4 acre-feet is 1,303,404 gallons exactly — the district's own two figures agree")
+check(31033 * 42 == 1303386,
+      "while its barrels line rounds to 1,303,386 — eighteen gallons short, and the entry says so rather than "
+      "silently picking one")
+check("eighteen gallons short" in _sl["the_districts_three_units_check_out"],
+      "and that rounding is recorded, not smoothed over")
+# NO_CAP FOR ONE AQUIFER IS NOT NO_CAP FOR THE DISTRICT, and it is not
+# unlimited water either.
+check("solely in the Dockum aquifer" in _sl["aquifer_layer_exception"]
+      and "NOT district-wide" in _sl["aquifer_layer_exception"],
+      "the Dockum carve-out is recorded: a well completed solely there has no annual volume limit, so 4.00 is "
+      "not a district-wide figure")
+check("5 gpm per contiguous acre" in _sl["the_dockum_exception_is_not_unlimited_water"],
+      "and the entry says what still binds a Dockum well — the instantaneous rate, beneficial use and waste")
+check(_sl["rate_limit_gpm_per_acre"] == 5.0, "the instantaneous limit is 5 gpm per contiguous acre")
+check(abs(5 * 525600 / 325851 - 8.065) < 0.01,
+      "5 gpm/acre run continuously is 8.065 acre-feet/acre/year — about twice the 4.00 annual cap, so the "
+      "volume binds first and rate and volume are separate constraints")
+check("not be included" in _sl["acreage_basis"],
+      "non-contiguous acres owned elsewhere are excluded from the computation, and the entry quotes the rule")
+check("TOGETHER may not exceed" in _sl["severed_minerals_share_the_same_cap"],
+      "a severed mineral estate shares the landowner's cap rather than adding one")
+check(_sl["exempt_gpm"] == 17.5 and _sl["exempt_gpd"] == 25000,
+      "Sandy Land writes the exempt threshold as 17.5 gpm or 25,000 gallons a day, in its own words")
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

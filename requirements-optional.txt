@@ -15,3 +15,14 @@ httpx2==2.12.0          # starlette's TestClient (platform/portal/test_portal.py
 # and point ACRE_ACCESS_PARSER at the parent, or pip install it where it builds. These two are its needs.
 construct==2.10.70
 tabulate==0.10.0
+
+# Brotli, for the district-rules crawler only. Some districts' fronting proxies
+# return content-encoding: br whether or not the client advertises it — Sucuri
+# in front of Real-Edwards CRD does, and Sandy Land UWCD's and Pineywoods GCD's
+# hosts do too. urllib3 has no Brotli decoder of its own, so requests hands back
+# bytes that decode to mojibake and the page parses to ZERO LINKS. That reads
+# exactly like a client-rendered site and was recorded as one; it is neither
+# that nor a refusal by the district, just a codec this client lacked. This is a
+# decoder, not a bypass: nothing about the request changes, and a site that
+# declines to serve this crawler still declines.
+brotli==1.2.0

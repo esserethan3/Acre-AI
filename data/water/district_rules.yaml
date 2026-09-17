@@ -352,14 +352,31 @@ districts:
     as_of: "2023-01-01"
     status: VERIFIED
   "Middle Trinity GCD":
+    corrected_on_a_second_reading: "this entry cited 'Rule 5.9 (operating permits)' as the basis. The production limits are in RULE 3.2; Rule 5.9 is the issuing procedure that 3.2 points at. The figures themselves were right and are unchanged — 3.00 for an applicant other than a retail public utility, 6.00 for a retail public utility meeting both spacing standards — so this is a citation correction, not a figure change. The export ceiling was also carried as a flat 20 cents; it escalates"
     production_limit_afy_per_acre: 3.00
-    basis: "Rule 5.9 (operating permits): for an applicant other than a retail public utility, not more than 3 acre-feet per contiguous acre of land per calendar year from all wells on the property; a retail public utility meeting the Rule 7.4(a) and (d) spacing may be permitted 6 acre-feet per contiguous acre"
-    applies_to: "operating permits; the quantity is also limited to the demonstrated beneficial-use need"
+    basis: "Rule 3.2(a)(1): 'for an applicant other than a retail public utility, the quantity shall not exceed in any calendar year 3 (three) acre-feet per contiguous acre of land from all wells on the property and owned or leased for the right to produce groundwater by the applicant as designated in the permit application'"
+    who_the_3_00_is_for: "every applicant that is NOT a retail public utility — which is what an industrial, data-centre or agricultural user is here. The 6.00 figure below belongs to a use class most projects are not in, and must not be read across to them"
+    retail_public_utility_may_reach_6_00_by_meeting_a_second_spacing_standard:
+      figure_afy_per_acre: 6.00
+      rule: "Rule 3.2(a)(2)(B): a retail public utility whose well complies with the spacing requirements of BOTH Rule 7.4(a) and Rule 7.4(d)"
+      what_the_second_standard_is: "Rule 7.4(d): the well 'shall be drilled at a minimum distance of 500-feet from all property lines on the property where the well is to be located' — in addition to the casing-diameter spacing of 7.4(a). The doubled allowance is bought with that setback; a retail public utility meeting only 7.4(a) does not get it"
+      a_retail_public_utility_meeting_only_7_4_a_gets_3_00_today: "Rule 3.2(a)(2)(A) allowed such a utility 6 acre-feet per acre only inside windows that have all closed — through calendar 2008 in Comanche and Erath, 2013 in Bosque, 2014 in Coryell — and 3 acre-feet per acre from 2009, 2014 and 2015 respectively, 'regardless of when the Operating Permit was issued or the well was drilled'. Those 6.00 figures are HISTORICAL and expired; only 3.2(a)(2)(B) still reaches 6.00"
+    the_per_acre_figure_is_a_ceiling_on_top_of_a_need_test: "Rule 3.2(a) limits production to 'the amount for which the applicant can demonstrate a need and ability to apply the groundwater produced to a beneficial use', and the per-acre figures are a cap on that amount. Acreage alone does not entitle anyone to 3 acre-feet per acre — it bounds what a demonstrated need may be granted"
+    availability_can_close_the_door_entirely: "Rule 3.2(a)(3) makes every Operating Permit subject to the District not having determined insufficient groundwater under 3.2(b). Under that subsection the Board satisfies Grandfather Permits and exempt use FIRST, then allocates among existing Operating Permits by their previously permitted amounts, cutting them on an equal percentage basis if need be, and may prohibit new Operating Permits outright where there is not enough to satisfy the existing ones. A new large user is last in that order"
+    spacing: "Rule 7.4(a), by well casing diameter, from existing registered or permitted wells and between proposed wells — up to 4 inches: 300 ft; over 4 up to 5: 400 ft; over 5 up to 6: 500 ft; over 6 up to 7: 600 ft; over 7 but less than 8: 700 ft; 8 but less than 10: 800 ft; 10 inches or greater: 1,000 ft. Rule 7.4(d) adds the 500-ft property-line setback for a retail public utility seeking the 6.00 allowance"
+    spacing_exceptions: "Rule 7.4(b): an exception may be sought where the proposed well produces from a different aquifer or subdivision than the nearer existing wells, granted by the Board only after notice to every owner of a permitted or registered well inside the minimum distance and a public hearing; or on written waivers from all such landowners and well owners, which the General Manager may act on with notice to the Board"
     exempt_gpd: 25000
-    export: "no separate permit; a transport fee or surcharge of up to 20 cents per thousand gallons may be set by the Board (Rule 12.1)"
-    source_title: "Middle Trinity GCD Rules, amended 13 November 2025"
-    source_url: "https://www.middletrinitygcd.org/rules"
+    exemption_needs_both_limbs: "Rule 5.4: a tract of land LARGER THAN 10 acres AND a well drilled, equipped or completed so that it is incapable of producing more than 25,000 gallons a day. A well meeting one limb is not exempt; an exempt well must still be registered"
+    export_needs_no_separate_permit: "Rule 12.1: 'No permit other than a Grandfather Permit or an Operating Permit is required to transport groundwater produced in the District for use outside of the District.' Unlike Lone Wolf, which requires a transfer permit for any amount, Middle Trinity requires none"
+    export_fee_is_an_escalating_ceiling_not_an_adopted_rate: "Rule 12.1: the District 'may impose a reasonable fee or surcharge ... in an amount NOT TO EXCEED 20 cents per thousand gallons', and 'Effective January 1, 2024, the maximum allowable rate the District may impose ... increases by three percent each calendar year'. No adopted amount is stated, and a fee or an increase 'is not valid unless it is approved by the Board after a public hearing'. What is recorded here is the base ceiling, its escalator and its start date"
+    the_current_ceiling_is_not_computed_here: "the rule does not say whether the first 3% step falls on January 1, 2024 or a year later, so 20 cents compounded to today would be a guess of either 21.2 or 20.6 cents per thousand gallons. The district's own adopted figure should be asked for rather than derived"
+    export_fee_proceeds_are_restricted: "funds from the escalation may be used only for costs related to assessing and addressing impacts associated with groundwater development, per Texas Water Code Section 36.207"
+    asr_recovery_is_carved_out_of_fees: "Rule 5.19(g): the District may not assess a production fee or a transportation or export fee or surcharge on groundwater recovered from an aquifer storage and recovery recovery well, except to the extent recovered water exceeds what was injected"
+    counties: "Bosque, Comanche, Coryell and Erath, per the county-specific dates the rules themselves recite"
+    source_title: "Middle Trinity Groundwater Conservation District Rules, amended November 13, 2025 (54 pages)"
+    source_url: "https://www.middletrinitygcd.org/s/Middle-Trinity-GCD-Rule-Amended_11132025.pdf"
     as_of: "2025-11-13"
+    read_on: "2026-09-17"
     status: VERIFIED
   "Upper Trinity GCD":
     production_limit_afy_per_acre: null

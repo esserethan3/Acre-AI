@@ -99,6 +99,7 @@ def build(out_path: str = OUT) -> dict:
                                "which this module does not do"),
             "why_the_rate_is_not_already_known": {
                 "rules_finding": finding,
+                "figure_in_the_rules_unclassified": finding == "FEE_ADDRESSED_AMOUNT_UNCLASSIFIED",
                 "rules_say": f.get("why"),
                 "rules_document": f.get("source_url"),
                 "site_finding": d["finding"],
@@ -106,7 +107,14 @@ def build(out_path: str = OUT) -> dict:
                 "site_page_budget": d.get("page_budget"),
                 "looked_at": d.get("looked_at"),
             },
-            "ask": list(ASK),
+            # A district whose rules DO show a per-volume figure gets a different
+            # first question. Asking "what is your rate" when the rulebook
+            # already prints one wastes the office's time and invites a
+            # contradiction; asking it to confirm what is printed does not.
+            "ask": ([("The rules appear to state a charge by volume that this reading could not classify as an "
+                      "adopted rate or a ceiling. Please confirm whether it is the rate currently in force, and "
+                      "say which it is.")] + list(ASK)
+                    if finding == "FEE_ADDRESSED_AMOUNT_UNCLASSIFIED" else list(ASK)),
             "do_not_ask_for": DO_NOT_ASK,
             "what_an_answer_would_settle": (
                 "it would move this district from 'the rules provide for a fee and the amount is set "
@@ -143,6 +151,10 @@ def build(out_path: str = OUT) -> dict:
             "website, which was already held.",
             "A CEILING IS NOT A FEE: where the rules state only a maximum, the prepared question asks for the "
             "adopted amount and does not treat the ceiling as one.",
+            "FOUR DISTRICTS' RULES DO SHOW A CHARGE BY VOLUME that this reading could not classify as an adopted "
+            "rate or a ceiling. They are still prepared, because an unclassified figure is not a known rate, but "
+            "their first question asks the district to CONFIRM what its rules already print rather than to supply "
+            "something it has not withheld.",
         ],
     }
     os.makedirs(os.path.dirname(out_path), exist_ok=True)

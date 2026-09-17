@@ -13513,9 +13513,11 @@ check(_fdm["districts_looked_at"] == _fdm["districts_targeted"],
 check(sum(_fdm["by_finding"].values()) == len(_fdd), "every district carries exactly one finding")
 check(set(_fdm["by_finding"]) <= set(_fdm["finding_meanings"]), "and every finding used is a defined one")
 # The targets are exactly the districts the fee store could not answer for.
-_need = {n for n, r in _dff.items() if r["finding"] in ("CEILING_ONLY", "FEE_ADDRESSED_NO_AMOUNT")}
+_need = {n for n, r in _dff.items()
+         if r["finding"] in ("CEILING_ONLY", "FEE_ADDRESSED_NO_AMOUNT", "FEE_ADDRESSED_AMOUNT_UNCLASSIFIED")}
 check(set(_fdd) == _need,
-      f"the search targets exactly the districts whose own rules do not state a rate ({len(_fdd)} vs {len(_need)})")
+      f"the search targets exactly the districts whose own rules do not settle a rate — none stated, a ceiling "
+      f"only, or a figure nobody has classified ({len(_fdd)} vs {len(_need)})")
 check(not (set(_fdd) & {n for n, r in _dff.items() if r["finding"] == "ADOPTED_IN_RULES"}),
       "and never a district whose rules already state the rate")
 
@@ -13774,9 +13776,21 @@ check(all(r["recipient"] is None for r in _rqp.values()),
 check(all(r["why_the_rate_is_not_already_known"]["site_finding"] == "REACHED_NO_FEE_DOCUMENT"
           for r in _rqp.values()),
       "every prepared request rests on a site that WAS read and showed no fee document")
-check(all(r["why_the_rate_is_not_already_known"]["rules_finding"] in ("FEE_ADDRESSED_NO_AMOUNT", "CEILING_ONLY")
+check(all(r["why_the_rate_is_not_already_known"]["rules_finding"]
+          in ("FEE_ADDRESSED_NO_AMOUNT", "CEILING_ONLY", "FEE_ADDRESSED_AMOUNT_UNCLASSIFIED")
           for r in _rqp.values()),
-      "  and on rules that provide for a fee without stating the rate, or state only a ceiling")
+      "  and on rules that state no rate, state only a ceiling, or show a figure nobody has classified")
+_unclass = [r for r in _rqp.values()
+            if r["why_the_rate_is_not_already_known"]["figure_in_the_rules_unclassified"]]
+check(_unclass, f"the districts whose rules DO print a charge by volume are marked as such ({len(_unclass)})")
+check(all("confirm whether it is the rate currently in force" in r["ask"][0] for r in _unclass),
+      "  and are asked to CONFIRM what their rules already print, not to supply what they never withheld")
+check(all(not r["why_the_rate_is_not_already_known"]["figure_in_the_rules_unclassified"]
+          or len(r["ask"]) > len(_rqm and next(iter(
+              x for x in _rqp.values()
+              if not x["why_the_rate_is_not_already_known"]["figure_in_the_rules_unclassified"]))["ask"])
+          for r in _rqp.values()),
+      "  which is an extra question, not a replacement for the rest")
 check(all(r["why_the_rate_is_not_already_known"]["site_pages_read"] for r in _rqp.values()),
       "  and each records the pages already checked, so no office is asked for what it publishes")
 check(not any(v["reason"] == "NOT_YET_ESTABLISHED_THAT_ASKING_IS_NEEDED" and _n in _rqp
@@ -13860,10 +13874,12 @@ check("CEILING, NOT THE ADOPTED EXPORT RATE" in (_gu_r.get("export") or ""),
 # THE FEE STORE DOES NOT SEE THAT RATE, and says so rather than pretending.
 import build_district_fees as _bdf  # noqa: E402
 _bdfsrc = open(_bdf.__file__, encoding="utf-8").read()
-check("A KNOWN GAP" in _bdfsrc and "PERMIT FEES" in _bdfsrc,
-      "the fee builder records the gap that leaves Guadalupe's stated rate out of its store")
-check("is NOT the fix" in _bdfsrc and "flat application charge" in _bdfsrc,
-      "  and why widening the vocabulary is not the fix")
+check("WHAT A FIGURE IS CHARGED ON, NOT WHAT THE RULE IS CALLED" in _bdfsrc,
+      "the fee builder decides a passage by what the figure is charged on, not by the rule's title")
+check(set(_bdf.CHARGE_ON_VOLUME) >= {"fee", "charge", "assess"},
+      "  admitting any charge wording, because a district may call its rule anything")
+check(not _bdf.MONEY.search("a fee of $500.00 shall be paid by an applicant"),
+      "  while a flat application fee still cannot reach a store about the price of water")
 check(_bdf.MONEY.search("one dollar ($1.00) per acre foot")
       and _bdf.MONEY.search("ten cents ($0.10) per thousand (1,000) gallons"),
       "a rate written with the figure in brackets is now recognised as a rate")

@@ -183,7 +183,13 @@ def targets() -> list[tuple[str, str | None, list]]:
         docs = json.load(fh)["districts"]
     out = []
     for n, r in sorted(fees.items()):
-        if r["finding"] not in ("CEILING_ONLY", "FEE_ADDRESSED_NO_AMOUNT"):
+        # FEE_ADDRESSED_AMOUNT_UNCLASSIFIED belongs here too: the rules show a
+        # charge by volume that the reading could not settle as an adopted rate
+        # or a ceiling, and a figure nobody has classified is not a rate anyone
+        # knows. Those districts are as worth searching as the ones that print
+        # no figure at all.
+        if r["finding"] not in ("CEILING_ONLY", "FEE_ADDRESSED_NO_AMOUNT",
+                                "FEE_ADDRESSED_AMOUNT_UNCLASSIFIED"):
             continue
         out.append((n, (docs.get(n) or {}).get("website"), r.get("counties") or []))
     return out

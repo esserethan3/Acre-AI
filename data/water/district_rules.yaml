@@ -15,6 +15,13 @@
 #                   sits in a table this pass did not extract
 #         NO_CAP    the rules were read and set no per-acre production cap
 #                   (permits are set by need, spacing and historic use)
+#         SOURCE_INCOMPLETE
+#                   a document was located and read, but it is only PART of the
+#                   district's rule set, so it cannot answer the production
+#                   question either way. Distinct from NOT_RESEARCHED, where
+#                   nobody looked, and from NO_CAP, where the rules were read
+#                   and set none. Comal Trinity publishes its rules chapter by
+#                   chapter and only two chapters were found
 # Two optional fields keep a ceiling from reading as an entitlement:
 #   not_an_entitlement             the district's own words saying a permit
 #                                  does not automatically get the cap, or that
@@ -746,3 +753,15 @@ districts:
     source_url: "https://bseacd.org/uploads/Rules-and-Bylaws-Volume-1-08.14.2025_FINAL-1.pdf"
     as_of: "2025-08-14"
     status: NO_CAP
+  "Comal Trinity Groundwater Conservation District":
+    production_limit_afy_per_acre: null
+    basis: "not established. The district publishes its rules one chapter at a time, and the crawl located only Chapter 1 (Authority of District, Purpose of Rules) and Chapter 8 (Procedural Rules). Chapter 1 is four pages of enabling authority and contains no production provision; the chapters that would carry spacing, permitting and production limits were not found"
+    why_not_researched: "a null here is the absence of a document, not the absence of a rule. Nothing in what was read says whether this district caps production per acre, and it must not be counted with the districts whose rules were read and set none"
+    what_would_close_it: "locate the remaining chapters on the district's site — the two found are served as separate PDFs under /_files/ugd/, so the others are almost certainly there under their own links"
+    district_context: "created in 2015 after TCEQ designated the Trinity Aquifer in western Comal County a Priority Groundwater Management Area, which is a reason to expect production rules rather than none"
+    exempt_gpd: null
+    export: "not read in this pass"
+    source_title: "Comal Trinity GCD Rules, Chapter 1: Authority of District, Purpose of Rules (partial rule set)"
+    source_url: "https://www.comaltrinitygcd.com/_files/ugd/e62693_cbda1ee2968d4c02ad033bc3e6632518.pdf"
+    as_of: ""
+    status: SOURCE_INCOMPLETE

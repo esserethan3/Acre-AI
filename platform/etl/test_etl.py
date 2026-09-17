@@ -11075,9 +11075,13 @@ check(not _stale,
 check(not _dir["meta"].get("rules_matching_no_authority"),
       f"and no encoded district matches a name the directory does not carry "
       f"({_dir['meta'].get('rules_matching_no_authority')}) — a rule held by nobody reaches no parcel")
+# rules_held counts authorities whose rules were actually got hold of. Both
+# NOT_RESEARCHED and SOURCE_INCOMPLETE are open: in the first nobody looked, in
+# the second what was found could not answer the question. Neither is coverage.
 check(_dir["meta"]["rules_held"] == sum(1 for _a in _dir["districts"]
-                                        if _a["rules_status"] != "NOT_RESEARCHED"),
-      f"and the headline count is the number of authorities actually held ({_dir['meta']['rules_held']})")
+                                        if _a["rules_status"] not in ("NOT_RESEARCHED", "SOURCE_INCOMPLETE")),
+      f"and the headline count is the number of authorities actually held ({_dir['meta']['rules_held']}), "
+      f"with a read-but-incomplete source counted as open rather than as coverage")
 
 # ---- Reeves County: a cap bounded by the well, and a larger historic figure with no number
 _rv = _ruls.get("Reeves County Groundwater Conservation District") or {}
@@ -11205,6 +11209,31 @@ check("Rules 1-4 only" in _bs.get("read_only_volume_one", ""),
 _partial_reads = [n for n, r in _ruls.items() if r.get("read_only_volume_one")]
 check(all("was not read" in _ruls[n]["read_only_volume_one"] for n in _partial_reads),
       f"every partially-read rule set names what was not read ({len(_partial_reads)})")
+
+# ---- a part of a rule set is not a rule set
+#
+# Comal Trinity publishes its rules one chapter at a time and only two chapters
+# were found, neither carrying a production provision. That is not NO_CAP: no
+# document was read that could set a cap. SOURCE_INCOMPLETE says so, and the
+# headline coverage count must not absorb it.
+_inc = {n: r for n, r in _ruls.items() if r.get("status") == "SOURCE_INCOMPLETE"}
+check(_inc, f"the incomplete-source tier exists and is used ({sorted(_inc)})")
+for _n, _r in _inc.items():
+    check(_r.get("production_limit_afy_per_acre") is None and _r.get("why_not_researched"),
+          f"{_n.split()[0]} carries no figure and says why its null is the absence of a document")
+    check("not the absence of a rule" in _r.get("why_not_researched", ""),
+          "distinguishing a missing document from a missing rule")
+    check(_r.get("what_would_close_it"),
+          "and says what would close it")
+check(all(r.get("status") != "NO_CAP" for r in _inc.values()),
+      "and none of them is filed as NO_CAP, which would claim the rules were read and set none")
+# Coverage must not count a district whose rules nobody got hold of.
+_held = _dir["meta"]["rules_held"]
+_si = _dir["meta"].get("rules_source_incomplete", 0)
+check(_held == sum(1 for _a in _dir["districts"]
+                   if _a["rules_status"] not in ("NOT_RESEARCHED", "SOURCE_INCOMPLETE")),
+      f"the directory's rules_held excludes the incomplete sources ({_held} held, {_si} incomplete)")
+check(_si == len(_inc), f"and counts them separately ({_si})")
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

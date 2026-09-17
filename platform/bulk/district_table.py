@@ -50,10 +50,11 @@ TOPICS = (("production limit", ("production_limit_afy_per_acre", "by_aquifer_afy
           ("export", ("export",)),
           ("management zones", ("management_zones",)),
           ("adopted / amended", ("as_of",)))
-STATUS_ORDER = ("VERIFIED", "PARTIAL", "NO_CAP", "REPORTED", "NOT_RESEARCHED")
+STATUS_ORDER = ("VERIFIED", "PARTIAL", "NO_CAP", "REPORTED", "SOURCE_INCOMPLETE", "NOT_RESEARCHED")
 # what has to happen next for a district in each state
 NEXT = {"VERIFIED": "read the remaining topics", "PARTIAL": "extract the figure from the rules table",
         "NO_CAP": "read the remaining topics", "REPORTED": "read the district's own rule text",
+        "SOURCE_INCOMPLETE": "locate the remaining parts of the district's rules",
         "NOT_RESEARCHED": "locate and read the district's rules"}
 
 
@@ -117,6 +118,8 @@ def render(rs: list[dict], meta: dict) -> str:
                 "PARTIAL": "the rules were read and set a per-acre cap, but the figure sits in a table not yet extracted",
                 "NO_CAP": "the rules were read and set no per-acre production cap — **not** \"production is unlimited\"",
                 "REPORTED": "a secondary source or the district's summary states it; the rule text has not been read here",
+                "SOURCE_INCOMPLETE": "what was located is only part of the rule set — read, but it cannot "
+                                     "answer the production question, and that is not the same as no cap",
                 "NOT_RESEARCHED": "nobody here has read this district's rules"}
     for s in STATUS_ORDER:
         A(f"| {s} | {by_status.get(s, 0)} | {meanings[s]} |")

@@ -190,6 +190,70 @@ stores:
     basis: observed
     recheck_days: 180
     builder: "python3 platform/bulk/build_floodstages.py"
+  gwdb/gwdb.meta.json:
+    source: "TWDB Groundwater Database, Full GWDB Database Download (GWDBDownload.zip)"
+    source_cadence: nightly
+    basis: source states
+    basis_note: >-
+      TWDB's own download page states the database is rebuilt nightly. That is the
+      source's cadence, not this project's: the zip is 83 MB and is re-pulled on
+      the recheck interval below, not nightly.
+    recheck_days: 90
+    builder: "python3 platform/bulk/build_gwdb.py"
+    also_files:
+      - gwdb/wells.parquet
+      - gwdb/levels.parquet
+      - gwdb/quality.parquet
+      - gwdb/tests.parquet
+      - gwdb/well_summary.json
+      - gwdb/parameters.json
+    note: >-
+      One acquisition in seven files. The parquet tables are the observation
+      database itself; parameters.json is the analyte dictionary the chemistry
+      stores read their units and detection limits through, and well_summary.json
+      is the per-well roll-up. Owner, driller and remark columns are never kept.
+  mag/mag.meta.json:
+    source: "TWDB modeled available groundwater by county (2021 joint planning summaries)"
+    one_off: true
+    superseded_by: >-
+      the next round of joint planning, which adopts new desired future conditions
+      and produces new MAG runs under new GAM run numbers; the 2021 cycle's figures
+      do not change retrospectively
+    basis: source states
+    builder: "python3 platform/bulk/build_mag.py"
+    also_files:
+      - mag/mag_2021.csv
+    note: >-
+      986 rows over 229 counties, each carrying the GAM run number that produced
+      it and decadal quantities to 2080. A planning quantity is not a parcel
+      entitlement, which the site line says rather than implies.
+  pws/pws.meta.json:
+    source: "EPA Envirofacts SDWIS — WATER_SYSTEM, VIOLATION and GEOGRAPHIC_AREA, primacy agency TX"
+    source_cadence: quarterly
+    basis: source states
+    recheck_days: 120
+    builder: "python3 platform/bulk/build_pws.py"
+    also_files:
+      - pws/pws.json
+      - pws/systems.json
+    note: >-
+      The county roll-up and the per-system inventory come from one pull.
+      Violations are counted since 2020 and health-based ones are never summed
+      with monitoring-and-reporting ones. No join to parcel.water_ccn exists,
+      deliberately: a PUC certificate holder and an EPA system id share no key.
+  wells/wells.meta.json:
+    source: "TWDB Submitted Driller's Reports — Public/WellReports and Public/PluggingReports"
+    source_cadence: continuous
+    basis: undeclared
+    recheck_days: 120
+    builder: "python3 platform/bulk/build_wells.py"
+    also_files:
+      - wells/wells.json
+    note: >-
+      688,047 reports, of which the digitised record effectively begins in 2000 —
+      229 reports predate it. The absence of a report is therefore NOT the absence
+      of a well, and a status is a status of the paper, not of the pump. Owner
+      names and addresses are carried by both services and are never requested.
   pws/facilities.json:
     source: "EPA SDWIS federal reporting via Envirofacts — WATER_SYSTEM_FACILITY, SERVICE_AREA and GEOGRAPHIC_AREA"
     source_cadence: quarterly

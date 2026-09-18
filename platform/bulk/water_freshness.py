@@ -89,12 +89,24 @@ def _day(v) -> str:
 
 
 def _meta(path: str) -> dict:
+    """The store's own metadata block, or the whole file where it IS one.
+
+    Most stores carry their provenance under a "meta" key. The four estate
+    directories -- data/gwdb/, data/mag/, data/pws/, data/wells/ -- instead put
+    it in a sibling `<name>.meta.json` whose top level is the metadata, and
+    reading those for a "meta" key found nothing and reported four acquisitions
+    as NO_DATE while their retrieval dates were sitting in the file.
+    """
     try:
         with open(path, encoding="utf-8") as fh:
             d = json.load(fh)
     except (OSError, ValueError):
         return {}
-    return d.get("meta") or {} if isinstance(d, dict) else {}
+    if not isinstance(d, dict):
+        return {}
+    if path.endswith(".meta.json"):
+        return d
+    return d.get("meta") or {}
 
 
 def _failures() -> dict:
@@ -134,6 +146,58 @@ def _failures_last_recorded() -> dict:
         if isinstance(r, dict) and r.get("failures"):
             out[str(r.get("store", "")).replace(".json", "").replace(".meta", "")] = r["failures"]
     return out
+
+
+# The estate is not one directory. data/water/ holds most of it; the observation
+# database is parquet under data/gwdb/, the modelled available groundwater a CSV
+# under data/mag/, the public water systems under data/pws/ and the driller's
+# reports under data/wells/. The gap inventory already reads the whole of it and
+# has done since it caught itself publishing "62 datasets" while the modelled
+# available groundwater appeared nowhere in the page.
+ESTATE_DIRS = ("gwdb", "mag", "pws", "wells")
+ESTATE_EXT = (".json", ".csv", ".parquet")
+# Written BY this page, so not a store it tracks.
+ITS_OWN = ("freshness.json",)
+
+
+def on_disk() -> list[str]:
+    """Every store file in the water estate, named as a declaration would name it."""
+    out = []
+    for dirpath, dirs, files in os.walk(WATER):
+        if "raw" in os.path.relpath(dirpath, WATER).split(os.sep):
+            continue
+        for f in files:
+            if f.endswith(ESTATE_EXT):
+                out.append(os.path.relpath(os.path.join(dirpath, f), WATER))
+    data = os.path.join(ROOT, "data")
+    for d in ESTATE_DIRS:
+        for dirpath, dirs, files in os.walk(os.path.join(data, d)):
+            for f in files:
+                if f.endswith(ESTATE_EXT):
+                    out.append(os.path.relpath(os.path.join(dirpath, f), data))
+    return sorted(set(out) - set(ITS_OWN))
+
+
+def undeclared(decl: dict) -> list[str]:
+    """Stores on disk that no declaration accounts for.
+
+    A declaration covers its own name and everything in its `also_files`: one
+    acquisition often lands as several files -- the GWDB download is seven --
+    and declaring each separately would say seven sources exist where one does.
+
+    This exists because "78 stores tracked" said nothing about how many were on
+    disk, and for a long time the two numbers differed by fifteen files in four
+    directories with nothing anywhere recording the difference. A count that
+    cannot be reconciled against the thing it counts is not a measurement.
+    """
+    covered = set()
+    for name, d in decl.items():
+        covered.add(name)
+        covered.add(os.path.basename(name))
+        for extra in (d or {}).get("also_files") or ():
+            covered.add(extra)
+            covered.add(os.path.basename(extra))
+    return [f for f in on_disk() if f not in covered and os.path.basename(f) not in covered]
 
 
 def rows(today: _dt.date | None = None) -> tuple[list[dict], dict]:
@@ -187,12 +251,22 @@ def rows(today: _dt.date | None = None) -> tuple[list[dict], dict]:
                     "published": published, "retrieved": retrieved, "refreshed": refreshed,
                     "age_days": days, "status": status, "builder": d.get("builder", ""),
                     "note": d.get("note", ""),
+                    "also_files": list(d.get("also_files") or ()),
                     "bytes": os.path.getsize(path) if present else 0,
                     "version": m.get("version", ""),
                     "failures": fails.get(key) or fails.get(key.replace("_", "")) or {}})
     out.sort(key=lambda r: (ORDER.index(r["status"]) if r["status"] in ORDER else 0, r["store"]))
+    files = on_disk()
     meta = {"built": today.isoformat(), "declarations": DECL.replace(ROOT + os.sep, ""),
-            "stores": len(out), "by_status": dict(Counter(r["status"] for r in out)),
+            "stores": len(out),
+            "store_files_on_disk": len(files),
+            "files_covered_by_a_declaration": len(files) - len(undeclared(decl["stores"])),
+            "why_the_two_counts_differ": (
+                "a declaration is an ACQUISITION and a file is a file. One pull often lands as "
+                "several: the GWDB download is seven files under data/gwdb/, and declaring each "
+                "would report seven sources where there is one. Every file is accounted for either "
+                "by its own declaration or by another declaration's also_files, and the builder "
+                "refuses to write this page while any file is not."), "by_status": dict(Counter(r["status"] for r in out)),
             "failures_read_from": (
                 "the fetchers' own manifests under data/water/raw/, which are not in git; where they are "
                 "absent the failures recorded in this file at the last build are carried forward, so a "
@@ -219,7 +293,11 @@ def render(rs: list[dict], meta: dict) -> str:
     A("")
     A("A store can be retrieved today and still hold data that ends in 2024. A recheck interval is this "
       "platform's decision about how often to look; it is not a promise by the source, and for several "
-      "sources it is deliberately far longer than the source's own cadence.")
+      "sources it is deliberately far longer than the source's own cadence.\n\n"
+      f"**Every store file on disk is accounted for.** {meta['store_files_on_disk']} files, "
+      f"{meta['files_covered_by_a_declaration']} covered by a declaration, {meta['stores']} declarations — "
+      f"{meta['why_the_two_counts_differ']} "
+      f"An undeclared file stops this page being written rather than being left out of it.")
     A("")
     A("| Status | Stores | Meaning |")
     A("|---|---:|---|")
@@ -295,6 +373,13 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--check", action="store_true", help="exit 1 if any store is STALE")
     a = ap.parse_args(argv)
+    with open(DECL, encoding="utf-8") as fh:
+        loose = undeclared((yaml.safe_load(fh) or {}).get("stores") or {})
+    if loose:
+        print("REFUSING to write the freshness page: these store files are on disk and no declaration "
+              "in data/water/freshness.yaml accounts for them, so nothing says when they were last "
+              "looked at — " + ", ".join(loose))
+        return 1
     rs, meta = rows()
     storeio.write_json(OUT, {"meta": meta, "stores": rs}, indent=1, sort_keys=True)
     storeio.write_text(DOC, render(rs, meta))

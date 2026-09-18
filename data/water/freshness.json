@@ -3,19 +3,23 @@
   "built":"2026-09-18",
   "by_status":{
    "DERIVED":1,
-   "FRESH":41,
-   "NO_DATE":3,
-   "ONE_OFF":6,
-   "UNDECLARED":23
+   "FRESH":44,
+   "NO_DATE":2,
+   "ONE_OFF":7,
+   "UNDECLARED":24
   },
   "declarations":"data/water/freshness.yaml",
   "failures_read_from":"the fetchers' own manifests under data/water/raw/, which are not in git; where they are absent the failures recorded in this file at the last build are carried forward, so a checkout that never ran the fetchers reports the known gaps rather than none",
+  "files_covered_by_a_declaration":88,
   "note":"published, retrieved and refreshed are three different dates and are never merged. A recheck interval is this platform's decision, not the source's promise.",
-  "stores":74
+  "store_files_on_disk":88,
+  "stores":78,
+  "why_the_two_counts_differ":"a declaration is an ACQUISITION and a file is a file. One pull often lands as several: the GWDB download is seven files under data/gwdb/, and declaring each would report seven sources where there is one. Every file is accounted for either by its own declaration or by another declaration's also_files, and the builder refuses to write this page while any file is not."
  },
  "stores":[
   {
    "age_days":null,
+   "also_files":[],
    "basis":"undeclared",
    "basis_note":"",
    "builder":"see platform/RUN.md",
@@ -38,28 +42,7 @@
   },
   {
    "age_days":null,
-   "basis":"source states",
-   "basis_note":"",
-   "builder":"python3 platform/bulk/build_designstorm.py",
-   "bytes":1077,
-   "derived":false,
-   "failures":{},
-   "note":"",
-   "one_off":false,
-   "present":true,
-   "published":"",
-   "recheck_days":365,
-   "refreshed":"",
-   "retrieved":"",
-   "source":"NOAA Atlas 14 design storm depths",
-   "source_cadence":"republished when NOAA revises an Atlas 14 volume",
-   "status":"NO_DATE",
-   "store":"designstorm.meta.json",
-   "superseded_by":"",
-   "version":""
-  },
-  {
-   "age_days":null,
+   "also_files":[],
    "basis":"undeclared",
    "basis_note":"",
    "builder":"python3 platform/bulk/district_fee_requests.py",
@@ -82,6 +65,7 @@
   },
   {
    "age_days":1,
+   "also_files":[],
    "basis":"undeclared",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_desal_plants.py",
@@ -104,6 +88,7 @@
   },
   {
    "age_days":2,
+   "also_files":[],
    "basis":"undeclared",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_disposal.py",
@@ -126,6 +111,7 @@
   },
   {
    "age_days":1,
+   "also_files":[],
    "basis":"undeclared",
    "basis_note":"",
    "builder":"python3 platform/bulk/fetch_district_fee_docs.py",
@@ -148,6 +134,7 @@
   },
   {
    "age_days":1,
+   "also_files":[],
    "basis":"undeclared",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_district_fees.py",
@@ -170,6 +157,7 @@
   },
   {
    "age_days":0,
+   "also_files":[],
    "basis":"undeclared",
    "basis_note":"",
    "builder":"python3 platform/bulk/read_eaa_permits.py --fetch",
@@ -192,6 +180,7 @@
   },
   {
    "age_days":0,
+   "also_files":[],
    "basis":"undeclared",
    "basis_note":"",
    "builder":"python3 platform/bulk/read_eaa_program.py",
@@ -214,6 +203,7 @@
   },
   {
    "age_days":0,
+   "also_files":[],
    "basis":"undeclared",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_gw_levels_county.py",
@@ -236,6 +226,7 @@
   },
   {
    "age_days":0,
+   "also_files":[],
    "basis":"undeclared",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_gwdb_chemistry.py",
@@ -258,6 +249,7 @@
   },
   {
    "age_days":2,
+   "also_files":[],
    "basis":"undeclared",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_gwdb_construction.py",
@@ -280,6 +272,7 @@
   },
   {
    "age_days":0,
+   "also_files":[],
    "basis":"undeclared",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_gwdb_lithology.py",
@@ -302,6 +295,7 @@
   },
   {
    "age_days":2,
+   "also_files":[],
    "basis":"undeclared",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_gwdb_welltest.py",
@@ -324,6 +318,7 @@
   },
   {
    "age_days":2,
+   "also_files":[],
    "basis":"undeclared",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_npdes_permits.py",
@@ -346,6 +341,7 @@
   },
   {
    "age_days":2,
+   "also_files":[],
    "basis":"undeclared",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_outfalls.py",
@@ -368,6 +364,7 @@
   },
   {
    "age_days":1,
+   "also_files":[],
    "basis":"undeclared",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_puc_water_utilities.py",
@@ -390,6 +387,7 @@
   },
   {
    "age_days":0,
+   "also_files":[],
    "basis":"undeclared",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_pws_sources.py",
@@ -412,6 +410,7 @@
   },
   {
    "age_days":0,
+   "also_files":[],
    "basis":"undeclared",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_soil_water.py",
@@ -434,6 +433,7 @@
   },
   {
    "age_days":3,
+   "also_files":[],
    "basis":"undeclared",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_springs.py",
@@ -456,6 +456,7 @@
   },
   {
    "age_days":2,
+   "also_files":[],
    "basis":"undeclared",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_swqm_stations.py",
@@ -478,6 +479,7 @@
   },
   {
    "age_days":2,
+   "also_files":[],
    "basis":"undeclared",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_ters.py",
@@ -500,6 +502,7 @@
   },
   {
    "age_days":1,
+   "also_files":[],
    "basis":"undeclared",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_water_conservation.py",
@@ -522,6 +525,7 @@
   },
   {
    "age_days":1,
+   "also_files":[],
    "basis":"undeclared",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_water_districts.py",
@@ -544,6 +548,7 @@
   },
   {
    "age_days":3,
+   "also_files":[],
    "basis":"undeclared",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_water_rights.py",
@@ -566,6 +571,7 @@
   },
   {
    "age_days":1,
+   "also_files":[],
    "basis":"undeclared",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_watershed_plans.py",
@@ -587,7 +593,33 @@
    "version":"watershed-plans-1"
   },
   {
+   "age_days":9,
+   "also_files":[
+    "wells/wells.json"
+   ],
+   "basis":"undeclared",
+   "basis_note":"",
+   "builder":"python3 platform/bulk/build_wells.py",
+   "bytes":1807,
+   "derived":false,
+   "failures":{},
+   "note":"688,047 reports, of which the digitised record effectively begins in 2000 \u2014 229 reports predate it. The absence of a report is therefore NOT the absence of a well, and a status is a status of the paper, not of the pump. Owner names and addresses are carried by both services and are never requested.",
+   "one_off":false,
+   "present":true,
+   "published":"",
+   "recheck_days":120,
+   "refreshed":"2026-09-09",
+   "retrieved":"2026-09-09",
+   "source":"TWDB Submitted Driller's Reports \u2014 Public/WellReports and Public/PluggingReports",
+   "source_cadence":"continuous",
+   "status":"UNDECLARED",
+   "store":"wells/wells.meta.json",
+   "superseded_by":"",
+   "version":""
+  },
+  {
    "age_days":2,
+   "also_files":[],
    "basis":"source states",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_bracs.py",
@@ -609,7 +641,31 @@
    "version":"bracs-1"
   },
   {
+   "age_days":2,
+   "also_files":[],
+   "basis":"source states",
+   "basis_note":"",
+   "builder":"python3 platform/bulk/build_designstorm.py",
+   "bytes":1077,
+   "derived":false,
+   "failures":{},
+   "note":"",
+   "one_off":false,
+   "present":true,
+   "published":"",
+   "recheck_days":365,
+   "refreshed":"2026-09-16",
+   "retrieved":"2026-09-16",
+   "source":"NOAA Atlas 14 design storm depths",
+   "source_cadence":"republished when NOAA revises an Atlas 14 volume",
+   "status":"FRESH",
+   "store":"designstorm.meta.json",
+   "superseded_by":"",
+   "version":"designstorm-1"
+  },
+  {
    "age_days":0,
+   "also_files":[],
    "basis":"source states",
    "basis_note":"",
    "builder":"python3 platform/bulk/read_district_fee_docs.py --build",
@@ -632,6 +688,7 @@
   },
   {
    "age_days":0,
+   "also_files":[],
    "basis":"observed",
    "basis_note":"",
    "builder":"python3 platform/bulk/fetch_district_mgmt_plans.py --build",
@@ -654,6 +711,7 @@
   },
   {
    "age_days":0,
+   "also_files":[],
    "basis":"source states",
    "basis_note":"",
    "builder":"hand-curated from the district's own document; see platform/docs/water-evidence.md",
@@ -676,6 +734,7 @@
   },
   {
    "age_days":0,
+   "also_files":[],
    "basis":"observed",
    "basis_note":"",
    "builder":"python3 platform/bulk/ocr_mgmt_plans.py --build",
@@ -698,6 +757,7 @@
   },
   {
    "age_days":1,
+   "also_files":[],
    "basis":"observed",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_district_rule_docs.py --build",
@@ -720,6 +780,7 @@
   },
   {
    "age_days":1,
+   "also_files":[],
    "basis":"observed",
    "basis_note":"",
    "builder":"python3 platform/bulk/fetch_district_rules.py --build",
@@ -742,6 +803,7 @@
   },
   {
    "age_days":2,
+   "also_files":[],
    "basis":"source states",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_dmr_flows.py --fy <year>",
@@ -764,6 +826,7 @@
   },
   {
    "age_days":3,
+   "also_files":[],
    "basis":"source states",
    "basis_note":"the Drought Monitor publishes each Thursday",
    "builder":"python3 platform/bulk/build_drought.py",
@@ -786,6 +849,7 @@
   },
   {
    "age_days":0,
+   "also_files":[],
    "basis":"source states",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_drought_history.py",
@@ -808,6 +872,7 @@
   },
   {
    "age_days":2,
+   "also_files":[],
    "basis":"observed",
    "basis_note":"same survey and the same report viewer as gw_pumpage; the two reconcile to the acre-foot",
    "builder":"python3 platform/bulk/build_entity_pumpage.py --fetch --build --check",
@@ -830,6 +895,7 @@
   },
   {
    "age_days":2,
+   "also_files":[],
    "basis":"source states",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_evaporation.py",
@@ -852,6 +918,7 @@
   },
   {
    "age_days":2,
+   "also_files":[],
    "basis":"observed",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_floodstages.py",
@@ -874,6 +941,7 @@
   },
   {
    "age_days":2,
+   "also_files":[],
    "basis":"observed",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_flow_stats.py",
@@ -896,6 +964,7 @@
   },
   {
    "age_days":1,
+   "also_files":[],
    "basis":"observed",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_gam_county_properties.py --build",
@@ -918,6 +987,7 @@
   },
   {
    "age_days":1,
+   "also_files":[],
    "basis":"observed",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_gam_grids.py --build",
@@ -940,6 +1010,7 @@
   },
   {
    "age_days":2,
+   "also_files":[],
    "basis":"observed",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_gam_registry.py --build",
@@ -962,6 +1033,7 @@
   },
   {
    "age_days":1,
+   "also_files":[],
    "basis":"observed",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_gam_properties.py --build",
@@ -984,6 +1056,7 @@
   },
   {
    "age_days":0,
+   "also_files":[],
    "basis":"derived",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_water_gaps.py",
@@ -1006,6 +1079,7 @@
   },
   {
    "age_days":0,
+   "also_files":[],
    "basis":"observed",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_gauges.py",
@@ -1028,6 +1102,7 @@
   },
   {
    "age_days":0,
+   "also_files":[],
    "basis":"derived",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_gcd_counties.py",
@@ -1050,6 +1125,7 @@
   },
   {
    "age_days":0,
+   "also_files":[],
    "basis":"observed",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_gcd_directory.py --build",
@@ -1072,6 +1148,7 @@
   },
   {
    "age_days":2,
+   "also_files":[],
    "basis":"source states",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_gw_contamination.py",
@@ -1094,6 +1171,7 @@
   },
   {
    "age_days":2,
+   "also_files":[],
    "basis":"observed",
    "basis_note":"the report's year dropdown has gained one further reporting year per cycle; TWDB states the estimates are refreshed periodically without naming a month",
    "builder":"python3 platform/bulk/build_gw_pumpage.py --fetch --build",
@@ -1125,6 +1203,37 @@
   },
   {
    "age_days":3,
+   "also_files":[
+    "gwdb/wells.parquet",
+    "gwdb/levels.parquet",
+    "gwdb/quality.parquet",
+    "gwdb/tests.parquet",
+    "gwdb/well_summary.json",
+    "gwdb/parameters.json"
+   ],
+   "basis":"source states",
+   "basis_note":"TWDB's own download page states the database is rebuilt nightly. That is the source's cadence, not this project's: the zip is 83 MB and is re-pulled on the recheck interval below, not nightly.",
+   "builder":"python3 platform/bulk/build_gwdb.py",
+   "bytes":4413,
+   "derived":false,
+   "failures":{},
+   "note":"One acquisition in seven files. The parquet tables are the observation database itself; parameters.json is the analyte dictionary the chemistry stores read their units and detection limits through, and well_summary.json is the per-well roll-up. Owner, driller and remark columns are never kept.",
+   "one_off":false,
+   "present":true,
+   "published":"",
+   "recheck_days":90,
+   "refreshed":"2026-09-15",
+   "retrieved":"2026-09-15",
+   "source":"TWDB Groundwater Database, Full GWDB Database Download (GWDBDownload.zip)",
+   "source_cadence":"nightly",
+   "status":"FRESH",
+   "store":"gwdb/gwdb.meta.json",
+   "superseded_by":"",
+   "version":""
+  },
+  {
+   "age_days":3,
+   "also_files":[],
    "basis":"source states",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_impaired.py",
@@ -1147,6 +1256,7 @@
   },
   {
    "age_days":0,
+   "also_files":[],
    "basis":"source states",
    "basis_note":"EPA refreshes the SDWIS federal reporting extract on a quarterly reporting cycle; the facility inventory changes as systems add and retire wells.",
    "builder":"python3 platform/bulk/build_pws_facilities.py --force",
@@ -1168,7 +1278,34 @@
    "version":"pws-facilities-1"
   },
   {
+   "age_days":9,
+   "also_files":[
+    "pws/pws.json",
+    "pws/systems.json"
+   ],
+   "basis":"source states",
+   "basis_note":"",
+   "builder":"python3 platform/bulk/build_pws.py",
+   "bytes":2107,
+   "derived":false,
+   "failures":{},
+   "note":"The county roll-up and the per-system inventory come from one pull. Violations are counted since 2020 and health-based ones are never summed with monitoring-and-reporting ones. No join to parcel.water_ccn exists, deliberately: a PUC certificate holder and an EPA system id share no key.",
+   "one_off":false,
+   "present":true,
+   "published":"",
+   "recheck_days":120,
+   "refreshed":"2026-09-09",
+   "retrieved":"2026-09-09",
+   "source":"EPA Envirofacts SDWIS \u2014 WATER_SYSTEM, VIOLATION and GEOGRAPHIC_AREA, primacy agency TX",
+   "source_cadence":"quarterly",
+   "status":"FRESH",
+   "store":"pws/pws.meta.json",
+   "superseded_by":"",
+   "version":""
+  },
+  {
    "age_days":2,
+   "also_files":[],
    "basis":"observed",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_pws_restrictions.py",
@@ -1191,6 +1328,7 @@
   },
   {
    "age_days":2,
+   "also_files":[],
    "basis":"source states",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_reservoir_history.py",
@@ -1213,6 +1351,7 @@
   },
   {
    "age_days":3,
+   "also_files":[],
    "basis":"source states",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_reservoirs.py",
@@ -1235,6 +1374,7 @@
   },
   {
    "age_days":2,
+   "also_files":[],
    "basis":"source states",
    "basis_note":"TWDB's drillers-database page states the download is refreshed nightly",
    "builder":"curl the SDRDownload.zip, then python3 platform/bulk/build_sdr_tech.py",
@@ -1257,6 +1397,7 @@
   },
   {
    "age_days":1,
+   "also_files":[],
    "basis":"incident start date",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_sso.py",
@@ -1279,6 +1420,7 @@
   },
   {
    "age_days":2,
+   "also_files":[],
    "basis":"observed",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_subsidence.py",
@@ -1301,6 +1443,7 @@
   },
   {
    "age_days":2,
+   "also_files":[],
    "basis":"source states",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_swp_workbook.py --cycle 2027",
@@ -1323,6 +1466,7 @@
   },
   {
    "age_days":2,
+   "also_files":[],
    "basis":"observed",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_usgs_aquifer_codes.py",
@@ -1345,6 +1489,7 @@
   },
   {
    "age_days":2,
+   "also_files":[],
    "basis":"source states",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_usgs_gwlevels.py",
@@ -1367,6 +1512,7 @@
   },
   {
    "age_days":0,
+   "also_files":[],
    "basis":"source states",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_wam.py",
@@ -1389,6 +1535,7 @@
   },
   {
    "age_days":2,
+   "also_files":[],
    "basis":"source states",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_water_loss.py",
@@ -1411,6 +1558,7 @@
   },
   {
    "age_days":2,
+   "also_files":[],
    "basis":"observed",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_water_use.py",
@@ -1433,6 +1581,7 @@
   },
   {
    "age_days":2,
+   "also_files":[],
    "basis":"observed",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_water_use_sources.py --fetch --build",
@@ -1455,6 +1604,7 @@
   },
   {
    "age_days":2,
+   "also_files":[],
    "basis":"source states",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_wqp_results.py",
@@ -1477,6 +1627,7 @@
   },
   {
    "age_days":2,
+   "also_files":[],
    "basis":"source states",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_wqp_stations.py",
@@ -1499,6 +1650,7 @@
   },
   {
    "age_days":2,
+   "also_files":[],
    "basis":"source states",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_dfc.py",
@@ -1521,6 +1673,7 @@
   },
   {
    "age_days":0,
+   "also_files":[],
    "basis":"source states",
    "basis_note":"",
    "builder":"python3 platform/bulk/read_dfc_county_tables.py",
@@ -1543,6 +1696,7 @@
   },
   {
    "age_days":2,
+   "also_files":[],
    "basis":"source states",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_dfc_reports.py && python3 platform/bulk/build_dfc_reports_parse.py",
@@ -1564,7 +1718,33 @@
    "version":"dfc-reports-1"
   },
   {
+   "age_days":3,
+   "also_files":[
+    "mag/mag_2021.csv"
+   ],
+   "basis":"source states",
+   "basis_note":"",
+   "builder":"python3 platform/bulk/build_mag.py",
+   "bytes":18363,
+   "derived":false,
+   "failures":{},
+   "note":"986 rows over 229 counties, each carrying the GAM run number that produced it and decadal quantities to 2080. A planning quantity is not a parcel entitlement, which the site line says rather than implies.",
+   "one_off":true,
+   "present":true,
+   "published":"",
+   "recheck_days":null,
+   "refreshed":"2026-09-15",
+   "retrieved":"2026-09-15",
+   "source":"TWDB modeled available groundwater by county (2021 joint planning summaries)",
+   "source_cadence":"",
+   "status":"ONE_OFF",
+   "store":"mag/mag.meta.json",
+   "superseded_by":"the next round of joint planning, which adopts new desired future conditions and produces new MAG runs under new GAM run numbers; the 2021 cycle's figures do not change retrospectively",
+   "version":"mag-1"
+  },
+  {
    "age_days":2,
+   "also_files":[],
    "basis":"source states",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_swp_workbook.py --cycle 2022",
@@ -1587,6 +1767,7 @@
   },
   {
    "age_days":2,
+   "also_files":[],
    "basis":"source states",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_ucmr.py",
@@ -1609,6 +1790,7 @@
   },
   {
    "age_days":2,
+   "also_files":[],
    "basis":"source states",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_water_plan.py",
@@ -1631,6 +1813,7 @@
   },
   {
    "age_days":0,
+   "also_files":[],
    "basis":"not a source \u2014 rebuild it whenever any store above is refreshed",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_water_county_coverage.py",

@@ -10,12 +10,14 @@ Three dates, kept apart:
 
 A store can be retrieved today and still hold data that ends in 2024. A recheck interval is this platform's decision about how often to look; it is not a promise by the source, and for several sources it is deliberately far longer than the source's own cadence.
 
+**Every store file on disk is accounted for.** 88 files, 88 covered by a declaration, 78 declarations — a declaration is an ACQUISITION and a file is a file. One pull often lands as several: the GWDB download is seven files under data/gwdb/, and declaring each would report seven sources where there is one. Every file is accounted for either by its own declaration or by another declaration's also_files, and the builder refuses to write this page while any file is not. An undeclared file stops this page being written rather than being left out of it.
+
 | Status | Stores | Meaning |
 |---|---:|---|
-| NO_DATE | 3 | the store records no date to measure from |
-| UNDECLARED | 23 | no cadence established for the source yet — the interval is a default, not a finding |
-| FRESH | 41 | rechecked inside its interval |
-| ONE_OFF | 6 | a closed archive; never stale, only superseded |
+| NO_DATE | 2 | the store records no date to measure from |
+| UNDECLARED | 24 | no cadence established for the source yet — the interval is a default, not a finding |
+| FRESH | 44 | rechecked inside its interval |
+| ONE_OFF | 7 | a closed archive; never stale, only superseded |
 | DERIVED | 1 | built here from the other stores |
 
 ## Every store
@@ -23,7 +25,6 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | Store | Status | Source cadence | Basis | Published | Retrieved | Age (d) | Recheck (d) |
 |---|---|---|---|---|---|---:|---:|
 | `ccn_release.json` | NO_DATE | undeclared | undeclared | — | — | — | 180 |
-| `designstorm.meta.json` | NO_DATE | republished when NOAA revises an Atlas 14 volume | source states | — | — | — | 365 |
 | `district_fee_requests.json` | NO_DATE | undeclared | undeclared | — | — | — | 180 |
 | `desal_plants.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-17 | 1 | 180 |
 | `disposal_wells.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-16 | 2 | 180 |
@@ -48,7 +49,9 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `water_districts.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-17 | 1 | 180 |
 | `water_rights.json` | UNDECLARED | undeclared | undeclared | 2026-09-14 | 2026-09-15 | 3 | 180 |
 | `watershed_plans.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-17 | 1 | 180 |
+| `wells/wells.meta.json` | UNDECLARED | continuous | undeclared | — | 2026-09-09 | 9 | 120 |
 | `bracs.json` | FRESH | study by study, as BRACS completes an aquifer | source states | — | 2026-09-16 | 2 | 365 |
+| `designstorm.meta.json` | FRESH | republished when NOAA revises an Atlas 14 volume | source states | — | 2026-09-16 | 2 | 365 |
 | `district_fee_schedules.json` | FRESH | a fee schedule is usually adopted for a fiscal year, so a district that publishes one replaces it annually; several of those held state their own effective and expiry dates, and one expires 2027-09-30 | source states | — | 2026-09-18 | 0 | 120 |
 | `district_mgmt_plans.json` | FRESH | Texas Water Code 36.1072 puts a district's plan on a five-year readoption cycle, so TWDB's copy turns over on roughly that period per district; the listing also marks a plan DUE before the new one arrives | observed | — | 2026-09-18 | 0 | 180 |
 | `district_orders.json` | FRESH | boards act between rulemakings; there is no feed and no schedule | source states | — | 2026-09-18 | 0 | 60 |
@@ -72,8 +75,10 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `gcd_directory.json` | FRESH | edited as districts change websites, adopt plans or are created | observed | — | 2026-09-18 | 0 | 180 |
 | `gw_contamination.json` | FRESH | the Groundwater Protection Committee reports annually | source states | — | 2026-09-16 | 2 | 180 |
 | `gw_pumpage.json` | FRESH | annual | observed | 2026-09-16 | 2026-09-16 | 2 | 90 |
+| `gwdb/gwdb.meta.json` | FRESH | nightly | source states | — | 2026-09-15 | 3 | 90 |
 | `impaired.json` | FRESH | the Integrated Report is prepared every two years | source states | — | 2026-09-15 | 3 | 365 |
 | `pws/facilities.json` | FRESH | quarterly | source states | — | 2026-09-18 | 0 | 120 |
+| `pws/pws.meta.json` | FRESH | quarterly | source states | — | 2026-09-09 | 9 | 120 |
 | `pws_restrictions.json` | FRESH | as systems enter and leave restrictions | observed | — | 2026-09-16 | 2 | 14 |
 | `reservoir_history.json` | FRESH | daily | source states | — | 2026-09-16 | 2 | 30 |
 | `reservoirs.json` | FRESH | daily | source states | — | 2026-09-15 | 3 | 7 |
@@ -92,6 +97,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `dfc_2021.json` | ONE_OFF | — | source states | — | 2026-09-16 | 2 | — |
 | `dfc_county_conditions.json` | ONE_OFF | — | source states | — | 2026-09-18 | 0 | — |
 | `dfc_reports.json` | ONE_OFF | — | source states | — | 2026-09-16 | 2 | — |
+| `mag/mag.meta.json` | ONE_OFF | — | source states | — | 2026-09-15 | 3 | — |
 | `swp_2022.json` | ONE_OFF | — | source states | — | 2026-09-16 | 2 | — |
 | `ucmr.json` | ONE_OFF | — | source states | — | 2026-09-16 | 2 | — |
 | `water_plan.json` | ONE_OFF | — | source states | — | 2026-09-16 | 2 | — |
@@ -102,13 +108,14 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 - `dfc_2021.json` — the next joint-planning round's adopted DFCs (statute puts the cycle at five years)
 - `dfc_county_conditions.json` — the next round's explanatory reports; this store is derived from dfc_reports.json's retained texts and goes stale with them
 - `dfc_reports.json` — the next round's explanatory reports
+- `mag/mag.meta.json` — the next round of joint planning, which adopts new desired future conditions and produces new MAG runs under new GAM run numbers; the 2021 cycle's figures do not change retrospectively
 - `swp_2022.json` — already superseded as the current plan by the 2027 cycle; kept because the two cycles are not interchangeable
 - `ucmr.json` — UCMR 6, when EPA publishes its occurrence data; a closed cycle's archive is not revised
 - `water_plan.json` — the 2027 cycle's statewide tables
 
 ## Cadences still to establish
 
-25 of 74. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
+26 of 78. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
 
 - `ccn_release.json` — PUC certificate of convenience and necessity releases
 - `district_fee_requests.json` — derived from district_fees.json and district_fee_docs.json; nothing is fetched or sent
@@ -135,6 +142,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 - `water_districts.json` — TCEQ water districts (the Water Districts Viewer's own map service)
 - `water_rights.json` — TCEQ water rights database
 - `watershed_plans.json` — TCEQ watershed protection plans (Clean Water Act 319 nonpoint source program)
+- `wells/wells.meta.json` — TWDB Submitted Driller's Reports — Public/WellReports and Public/PluggingReports
 
 ## Retrievals that failed
 
@@ -149,7 +157,6 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 | Store | Command |
 |---|---|
 | `ccn_release.json` | `see platform/RUN.md` |
-| `designstorm.meta.json` | `python3 platform/bulk/build_designstorm.py` |
 | `district_fee_requests.json` | `python3 platform/bulk/district_fee_requests.py` |
 | `desal_plants.json` | `python3 platform/bulk/build_desal_plants.py` |
 | `disposal_wells.json` | `python3 platform/bulk/build_disposal.py` |
@@ -174,7 +181,9 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 | `water_districts.json` | `python3 platform/bulk/build_water_districts.py` |
 | `water_rights.json` | `python3 platform/bulk/build_water_rights.py` |
 | `watershed_plans.json` | `python3 platform/bulk/build_watershed_plans.py` |
+| `wells/wells.meta.json` | `python3 platform/bulk/build_wells.py` |
 | `bracs.json` | `python3 platform/bulk/build_bracs.py` |
+| `designstorm.meta.json` | `python3 platform/bulk/build_designstorm.py` |
 | `district_fee_schedules.json` | `python3 platform/bulk/read_district_fee_docs.py --build` |
 | `district_mgmt_plans.json` | `python3 platform/bulk/fetch_district_mgmt_plans.py --build` |
 | `district_orders.json` | `hand-curated from the district's own document; see platform/docs/water-evidence.md` |
@@ -198,8 +207,10 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 | `gcd_directory.json` | `python3 platform/bulk/build_gcd_directory.py --build` |
 | `gw_contamination.json` | `python3 platform/bulk/build_gw_contamination.py` |
 | `gw_pumpage.json` | `python3 platform/bulk/build_gw_pumpage.py --fetch --build` |
+| `gwdb/gwdb.meta.json` | `python3 platform/bulk/build_gwdb.py` |
 | `impaired.json` | `python3 platform/bulk/build_impaired.py` |
 | `pws/facilities.json` | `python3 platform/bulk/build_pws_facilities.py --force` |
+| `pws/pws.meta.json` | `python3 platform/bulk/build_pws.py` |
 | `pws_restrictions.json` | `python3 platform/bulk/build_pws_restrictions.py` |
 | `reservoir_history.json` | `python3 platform/bulk/build_reservoir_history.py` |
 | `reservoirs.json` | `python3 platform/bulk/build_reservoirs.py` |
@@ -218,6 +229,7 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 | `dfc_2021.json` | `python3 platform/bulk/build_dfc.py` |
 | `dfc_county_conditions.json` | `python3 platform/bulk/read_dfc_county_tables.py` |
 | `dfc_reports.json` | `python3 platform/bulk/build_dfc_reports.py && python3 platform/bulk/build_dfc_reports_parse.py` |
+| `mag/mag.meta.json` | `python3 platform/bulk/build_mag.py` |
 | `swp_2022.json` | `python3 platform/bulk/build_swp_workbook.py --cycle 2022` |
 | `ucmr.json` | `python3 platform/bulk/build_ucmr.py` |
 | `water_plan.json` | `python3 platform/bulk/build_water_plan.py` |

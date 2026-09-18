@@ -16224,6 +16224,106 @@ if os.path.exists(_dry):
     check("091026-01" not in _drs,
           "the temporary order is NOT written into district_rules.yaml, which holds standing rules")
 
+# ================================================================ the water gap inventory: what a coverage number MEANS
+# The county matrix says 84 of 254 counties hold a reservoir row. Read cold that
+# is 170 counties of missing work; read correctly it is the complete answer,
+# because Texas has 119 major reservoirs and most counties contain none. The
+# difference is a judgement, and a judgement nobody wrote down gets re-made
+# differently by every reader. So every dataset declares what its own blank
+# cells mean and the builder refuses to publish if one does not.
+_gapj = json.load(open(os.path.join(_REPO, "data", "water", "gaps.json"), encoding="utf-8"))
+_gapm, _gapd = _gapj["meta"], _gapj["datasets"]
+_covm = json.load(open(os.path.join(_REPO, "data", "water", "county_coverage.json"), encoding="utf-8"))["meta"]
+
+check(_gapm["datasets"] == len(_covm["datasets"]) == len(_gapd),
+      f"every one of the {_gapm['datasets']} datasets in the county matrix is accounted for in the gap inventory")
+check({d["key"] for d in _gapd} == {r["key"] for r in _covm["datasets"]},
+      "  and the two agree on WHICH datasets, not merely on how many")
+
+_states = set(_gapm["what_a_state_means"])
+_gbad = [d["key"] for d in _gapd if d["state"] not in _states]
+check(not _gbad, f"  every dataset carries one of the declared states ({_gbad[:3]})")
+
+# A PARTIAL is a promise: it says work remains, so it has to say what work.
+_partial = [d for d in _gapd if d["state"] == "PARTIAL"]
+_mute = [d["key"] for d in _partial if not (d.get("next") or "").strip() or not d.get("gap")]
+check(_partial and not _mute,
+      f"all {len(_partial)} PARTIAL datasets name both a gap type and a next executable action ({_mute[:3]})")
+
+# THE DISTINCTION THIS DOCUMENT EXISTS FOR. A county with no reservoir is not a
+# county with missing reservoir data, and a statistical null is not a gap.
+_res = next(d for d in _gapd if d["key"] == "reservoirs")
+check(_res["state"] == "NOT_APPLICABLE" and "119" in (_res["why"] or ""),
+      "84 counties with a reservoir is NOT_APPLICABLE and says why — Texas has 119 major reservoirs")
+_det = next(d for d in _gapd if d["key"] == "gauges_trend_detectable")
+check(_det["state"] == "MEASURE",
+      "  17 counties with a detectable streamflow trend is a MEASURE — a null result, not missing data")
+check(next(d for d in _gapd if d["key"] == "gwdb_levels")["state"] == "COMPLETE",
+      "  and groundwater levels read COMPLETE at 254, which they only do since the reader was fixed")
+
+# REACHING A READER IS MEASURED, AND FIVE DATASETS DO NOT. This is the finding
+# the inventory was built to produce: layers acquired, parsed, counted in the
+# coverage matrix, and read by no render module at all — so the matrix credits
+# numbers nobody can see. Every one of them must be recorded as a PARTIAL
+# rendering gap, never quietly excused.
+_unreached = [d for d in _gapd if not d.get("reaches_a_reader")]
+_excused = [d["key"] for d in _unreached
+            if not (d["state"] == "PARTIAL" and d.get("gap") == "rendering")]
+check(not _excused,
+      f"every dataset that reaches no reader is recorded as a PARTIAL rendering gap ({_excused[:3]})")
+check(len(_unreached) >= 5,
+      f"  and there are {len(_unreached)} of them, which is the finding rather than a formality")
+_unreached_keys = {d["key"] for d in _unreached}
+check({"desal_plants", "puc_rate_regulated_utilities", "water_districts"} <= _unreached_keys,
+      "  desalination, rate-regulated utilities and the non-GCD water districts are among them")
+check(all((d.get("next") or "").strip() for d in _unreached),
+      "  and each names the clause that would put it in front of a reader")
+check("gwdb_wells" not in _unreached_keys,
+      "  ...while gwdb_wells is NOT among them: it is read by a bulk pass that stamps the parcel, "
+      "and the first cut of this scan called it unread, which is the error this page exists to prevent")
+check("filename appears in a module" in (_gapm.get("rendered_is_measured_not_claimed") or ""),
+      "  the inventory states that reaching a reader was measured rather than asserted")
+
+# The builder's refusals, exercised rather than described.
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "bulk")))
+import build_water_gaps as _bwg                                          # noqa: E402
+_declp = os.path.join(_REPO, "data", "water", "gaps.yaml")
+_orig = open(_declp, encoding="utf-8").read()
+_tmpmd = _tempfile_tracked.mkstemp(suffix=".md")[1]
+_tmpjs = _tempfile_tracked.mkstemp(suffix=".json")[1]
+
+_SULF_LINE = '  gwdb_sulfate:          {state: COMPLETE, why: "sulfate results in all 254"}' + chr(10)
+_NEXT_LINE = '    next: "pull the missing county' + chr(39) + 's survey areas from Soil Data Access"'
+
+
+def _gap_refuses(mutate) -> str:
+    """Mutate gaps.yaml, run the builder, restore, and return the refusal text."""
+    try:
+        open(_declp, "w", encoding="utf-8").write(mutate(_orig))
+        try:
+            _bwg.build(_tmpmd, _tmpjs)
+            return ""
+        except SystemExit as e:
+            return str(e)
+    finally:
+        open(_declp, "w", encoding="utf-8").write(_orig)
+
+
+check(_SULF_LINE in _orig and _NEXT_LINE in _orig,
+      "the two lines these refusal checks remove are really in gaps.yaml (a check that cannot mutate proves nothing)")
+_r1 = _gap_refuses(lambda t: t.replace(_SULF_LINE, ""))
+check("carry no declaration" in _r1 and "gwdb_sulfate" in _r1,
+      "  a dataset in the matrix with no declaration stops the build and is named")
+_r2 = _gap_refuses(lambda t: t.replace("datasets:" + chr(10),
+                                       "datasets:" + chr(10) + '  zz_ghost:  {state: COMPLETE, why: "gone"}' + chr(10), 1))
+check("no longer exist in the county matrix" in _r2 and "zz_ghost" in _r2,
+      "  a declaration for a dataset the matrix no longer has stops it too — the file cannot rot quietly")
+_r3 = _gap_refuses(lambda t: t.replace(_NEXT_LINE, '    next: ""'))
+check("next executable action" in _r3,
+      "  and a PARTIAL with no next action is refused: 'work remains' without 'what work' is not an inventory")
+check(open(_declp, encoding="utf-8").read() == _orig,
+      "  ...and the declarations file is byte-identical after all three, so the suite leaves no wreckage")
+
 # ================================================================ GWDB well chemistry: the panel the parcel pass never carried
 # Hardness and sulfate are the two most-measured parameters in the whole
 # Groundwater Database and neither had a parcel field. They are read at render

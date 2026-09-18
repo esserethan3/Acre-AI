@@ -73,6 +73,12 @@ stores:
     basis: undeclared
     recheck_days: 180
     builder: "python3 platform/bulk/build_gwdb_lithology.py"
+  gaps.json:
+    source: derived from the county coverage matrix and data/water/gaps.yaml
+    source_cadence: derived
+    basis: derived
+    recheck_days: 180
+    builder: "python3 platform/bulk/build_water_gaps.py"
   gwdb_chemistry.json:
     source: TWDB Groundwater Database, full download
     source_cadence: undeclared

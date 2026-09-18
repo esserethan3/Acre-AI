@@ -3,7 +3,7 @@
   "built":"2026-09-18",
   "by_status":{
    "DERIVED":1,
-   "FRESH":36,
+   "FRESH":37,
    "NO_DATE":3,
    "ONE_OFF":5,
    "UNDECLARED":21
@@ -11,7 +11,7 @@
   "declarations":"data/water/freshness.yaml",
   "failures_read_from":"the fetchers' own manifests under data/water/raw/, which are not in git; where they are absent the failures recorded in this file at the last build are carried forward, so a checkout that never ran the fetchers reports the known gaps rather than none",
   "note":"published, retrieved and refreshed are three different dates and are never merged. A recheck interval is this platform's decision, not the source's promise.",
-  "stores":66
+  "stores":67
  },
  "stores":[
   {
@@ -893,6 +893,28 @@
    "store":"gam_properties.json",
    "superseded_by":"",
    "version":"gam-properties-5"
+  },
+  {
+   "age_days":0,
+   "basis":"derived",
+   "basis_note":"",
+   "builder":"python3 platform/bulk/build_water_gaps.py",
+   "bytes":35445,
+   "derived":false,
+   "failures":{},
+   "note":"",
+   "one_off":false,
+   "present":true,
+   "published":"",
+   "recheck_days":180,
+   "refreshed":"2026-09-18",
+   "retrieved":"2026-09-18",
+   "source":"derived from the county coverage matrix and data/water/gaps.yaml",
+   "source_cadence":"derived",
+   "status":"FRESH",
+   "store":"gaps.json",
+   "superseded_by":"",
+   "version":"water-gaps-1"
   },
   {
    "age_days":0,

@@ -320,6 +320,16 @@ The per-county view — which of these stores hold records in each of the
     parse.** Only reconciling parsed rows against the source's physical line
     count found it, and that reconciliation is now a test.
 
+**What every coverage number in this document MEANS** is in
+`platform/docs/water-gaps.md`, generated rather than written: each of the 61
+datasets declares whether the counties it does not reach are COMPLETE,
+NOT_APPLICABLE, PARTIAL (with a gap type and a next action), MEASURE, BLOCKED or
+UNRESEARCHED, and the builder refuses to publish if one of them does not. Of the
+61: 34 NOT_APPLICABLE, 12 COMPLETE, 9 PARTIAL, 6 MEASURE. Whether a store is
+rendered at all is measured there too, by looking for its filename in the render
+modules — 66 of the 68 stores are read by one, and the two that are not are
+declared as deliberately so.
+
 Every acquisition follows the same pattern: a `build_*.py` that records
 source URL, retrieval date, publication vintage, units and counts in the
 store's `meta`; a lookup module in `platform/etl/`; a site line that says

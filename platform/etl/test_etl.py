@@ -16406,10 +16406,27 @@ check(open(_declp, encoding="utf-8").read() == _orig,
 # held here. The line answers the question rather than leaving it to be assumed.
 import wateruse as _wu                                                   # noqa: E402
 _rc = _wu.reclaimed_clause("Lubbock")
-check("Chapter 210" in _rc and "held by the provider" in _rc,
-      "the reclaimed clause names the instrument that would actually be needed")
-check("no register of those authorisations is held here" in _rc,
-      "  and says outright that we do not hold it, rather than being silent")
+check("Chapter 210" in _rc and "TCEQ-20427" in _rc,
+      "the reclaimed clause names the rule and the actual application form for municipal reuse")
+check("no published register of granted Chapter 210 authorisations was located" in _rc,
+      "  and says outright that no register was found, rather than being silent")
+# THE CASE THE FIRST DRAFT GOT WRONG. Saying reclaimed water always needs an
+# authorisation held by the provider is false for the one case an industrial
+# buyer is most likely to be in: Level I industrial water reused on its own
+# site needs no notification and no approval at all. TCEQ's own page says so.
+check("ON-SITE with no notification to or approval by TCEQ" in _rc,
+      "on-site Level I industrial reuse is named as needing no approval — the exception the first draft denied")
+check("TCEQ-20094" in _rc and "off-site" in _rc,
+      "  while off-site or Level II industrial reuse still names its form and its approval")
+# Reliability, not permission: this is why reclaimed water sits in drought plans.
+check("not subject to water-right restrictions or water-right calls" in _rc
+      and "never enters a state watercourse" in _rc,
+      "the clause carries the reliability fact — reclaimed water that never becomes state water escapes a call")
+check("Edwards Aquifer area" in _rc,
+      "  and flags the Edwards Aquifer area, where extra requirements apply")
+_rr = _wu.RECLAIMED_RULES
+check(_rr["source_url"].startswith("https://www.tceq.texas.gov/") and _rr["read"],
+      f"the rules carry their source and the date they were read ({_rr['read']})")
 check("not water available to this parcel" in _rc,
       "  and refuses to let somebody else's reported reuse read as this parcel's supply")
 check("23,292 acre-ft" in _rc or "acre-ft of reuse in" in _rc,

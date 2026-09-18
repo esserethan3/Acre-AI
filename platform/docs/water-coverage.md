@@ -213,13 +213,34 @@ flow says nothing on its own about whether its effluent could be contracted.
 The wastewater-outfalls line now says exactly that, and names the county's own
 reported reuse as the part that *is* known.
 
-Honest about the search: two TCEQ URLs were tried for the reuse programme page
-and both returned the agency's 404. **They were guesses at a path, not a
-search**, so nothing here establishes that no public register exists. The next
-executable step is to find TCEQ's reuse programme page from the agency's own
-index or site search, and only then record whether a bulk register is published,
-is viewer-only, or needs a records request — at which point the request can be
-prepared without being sent.
+The rules themselves were then read from TCEQ's own page (*Requirements for
+Reclaimed Water*, `/assistance/water/reclaimed_water.html`, read 2026-09-18),
+found from the agency's wastewater permitting index after two guessed URLs had
+returned 404s — a guess at a path is not a search, and the first version of this
+note said so. What the page establishes, and what the outfalls line now carries:
+
+| case | what Chapter 210 requires |
+|---|---|
+| **Municipal** reclaimed water supplied to another party | TCEQ written approval first; Form TCEQ-20427, with a water reuse **contract** and an O&M plan attached (subch. A–D) |
+| **Industrial Level I, used on-site** | **no notification and no approval at all** |
+| Industrial Level I **off-site**, or any Level II | written approval; Form TCEQ-20094 (subch. A, B, E) |
+
+That middle row corrected the clause: its first draft said reclaimed water
+always needs an authorisation held by the provider, which is false for the case
+an industrial or cooling load is most likely to be in — a site reusing its own
+process water on its own ground.
+
+One fact about **reliability** rather than permission came out of the same page
+and is now carried: reclaimed water that never enters a state watercourse does
+not become state water, so it is **not subject to water-right calls**. That is
+why reclaimed water appears in drought contingency plans, and it is a
+materially different risk profile from a surface diversion.
+
+Still not held: a **register of granted authorisations**. TCEQ's page sets out
+how to apply; it does not publish who has been approved. So the line never says
+whether a particular plant's effluent could be contracted. The next step is to
+establish whether that register exists as a public record at all — and if it
+does not, a records request can be prepared without being sent.
 
 1. ~~SWAPV source-water capture zones~~ — done 2026-09-16 (2-year, 5-year,
    half-mile; the 10-year layer is empty at the service); the truncated

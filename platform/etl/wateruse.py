@@ -136,25 +136,58 @@ def source_clause(name) -> str:
             + " (TWDB water use survey county report with reuse) — where the water came from, not a permit, and reuse is water used again after treatment, not a new supply")
 
 
+RECLAIMED_RULES = {
+    "source": "TCEQ, Requirements for Reclaimed Water (30 TAC Chapter 210)",
+    "source_url": "https://www.tceq.texas.gov/assistance/water/reclaimed_water.html",
+    "read": "2026-09-18",
+    "municipal": ("TCEQ must give written approval before a provider supplies Type I or Type II municipal "
+                  "reclaimed water to another party; the application is Form TCEQ-20427 and it requires a water "
+                  "reuse CONTRACT and an operation and maintenance plan as attachments (30 TAC 210 subch. A-D)"),
+    "industrial_onsite": ("a producer of LEVEL I industrial reclaimed water may use it ON-SITE with no "
+                          "notification to or approval by TCEQ at all"),
+    "industrial_offsite": ("written approval is required before Level I water is reused off-site, and before any "
+                           "Level II reuse; the application is Form TCEQ-20094 (30 TAC 210 subch. A, B, E)"),
+    "water_rights": ("reclaimed water that never enters a state watercourse does not become state water, so it is "
+                     "not subject to water-right restrictions or water-right calls"),
+    "edwards": "special requirements apply where reclaimed water is used in the Edwards Aquifer area",
+    "no_register_located": ("TCEQ's page describes how to APPLY; no published register of granted Chapter 210 "
+                            "authorisations was located on it"),
+}
+
+
 def reclaimed_clause(name) -> str:
     """What a nearby permitted discharge does and does not say about reclaimed water.
 
-    A site beside a treatment plant with a stated design flow invites an
-    obvious inference — that the effluent could be a supply — and the
-    inference does not hold on its own. In Texas, using reclaimed water
-    requires an authorisation under 30 TAC Chapter 210 held by the PROVIDER,
-    separate from the discharge permit entirely: a permit says where treated
-    effluent may enter a water body, not that anyone may take it. NO REGISTER
-    OF CHAPTER 210 AUTHORISATIONS IS HELD HERE, and none was found published
-    in bulk, so this clause never asserts that a reclaimed supply is or is not
-    available at a given plant.
+    A site beside a treatment plant with a stated design flow invites an obvious
+    inference -- that the effluent could be a supply -- and the inference does
+    not hold on its own. Reclaimed water in Texas is governed by 30 TAC Chapter
+    210, and the route depends on whose water it is:
 
-    What IS known is the county's own reported reuse, from the TWDB water use
-    survey already read for the water-use line: whether anybody in this county
-    reported using reclaimed water at all, and how much. A county reporting
-    none is not proof that none is possible, and a county reporting a lot is
-    not proof that any of it could be contracted here — it is somebody else's
-    arrangement, already counted.
+      * MUNICIPAL reclaimed water: TCEQ must approve before a provider supplies
+        it to another party, and the application needs a reuse CONTRACT. So the
+        plant next door cannot simply be treated as a supply -- somebody has to
+        agree to sell it and the agency has to approve the arrangement.
+      * INDUSTRIAL Level I used ON-SITE: no notification and no approval. This
+        is the case a first draft of this clause got wrong by saying reclaimed
+        water always needs an authorisation held by the provider. A site that
+        produces its own process wastewater and reuses it on its own ground is
+        outside that requirement entirely, which for an industrial or cooling
+        load is often the case that actually matters.
+      * INDUSTRIAL off-site, or any Level II: written approval, Form TCEQ-20094.
+
+    And one fact about RELIABILITY rather than permission, which is the reason
+    reclaimed water appears in drought contingency plans at all: reclaimed water
+    that never enters a state watercourse does not become state water, so it is
+    not subject to water-right calls. A senior call that curtails a surface
+    diversion does not reach it.
+
+    What is NOT held is a register of granted authorisations. TCEQ's page sets
+    out how to apply; it does not publish who has been approved, so this clause
+    never says whether a particular plant's effluent is available.
+
+    The county's own reported reuse, from the TWDB survey already read for the
+    water-use line, is the part that IS known -- and it is somebody else's
+    arrangement, already counted, not water available to this parcel.
     """
     c = sources(name)
     if not c:
@@ -171,8 +204,12 @@ def reclaimed_clause(name) -> str:
                 f"{', '.join(str(y) for y in ever[-3:])}")
     else:
         seen = f"{name} County has reported no reuse in any year of the survey"
-    return (f" — on reclaimed water: {seen}. A discharge permit is not a reclaimed-water supply: taking "
-            "reclaimed water in Texas needs a 30 TAC Chapter 210 authorisation held by the provider, which "
-            "is a separate instrument, and no register of those authorisations is held here, so nothing "
-            "above says whether this plant's effluent could be contracted. Reported reuse is water somebody "
-            "already used again, not water available to this parcel")
+    r = RECLAIMED_RULES
+    return (f" — on reclaimed water: {seen}, which is water somebody already used again and not water available "
+            f"to this parcel. A discharge permit is not a reclaimed-water supply. Under 30 TAC Chapter 210 the "
+            f"route depends on whose water it is: for MUNICIPAL reclaimed water {r['municipal']}, so a plant "
+            f"nearby is a counterparty to negotiate with rather than a source to assume; for INDUSTRIAL water "
+            f"{r['industrial_onsite']}, and {r['industrial_offsite']}. On reliability rather than permission, "
+            f"{r['water_rights']}, which is why it appears in drought contingency plans — and "
+            f"{r['edwards']}. {r['no_register_located']}, so nothing here says whether any particular plant's "
+            f"effluent could be contracted (TCEQ, read {r['read']})")

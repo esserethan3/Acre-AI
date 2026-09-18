@@ -7596,7 +7596,64 @@
      "url":"https://lrl.texas.gov/LASDOCS/70R/HB2587/HB2587_70R.pdf"
     }
    ],
-   "management_plans":[],
+   "management_plans":[
+    {
+     "date":"09/04/1998",
+     "state":"approved",
+     "text":"1998 Plan - Date Approved: 09/04/1998",
+     "url":"https://www.twdb.texas.gov/groundwater/docs/GCD/stcuwcd/stcuwcd_mgmt_plan1998.pdf",
+     "year":1998
+    },
+    {
+     "date":"12/22/2000",
+     "state":"approved",
+     "text":"2000 Plan - Date Approved: 12/22/2000",
+     "url":"https://www.twdb.texas.gov/groundwater/docs/GCD/stcuwcd/stcuwcd_mgmt_plan2000.pdf",
+     "year":2000
+    },
+    {
+     "date":"01/25/2006",
+     "state":"approved",
+     "text":"2006 Plan - Date Approved: 01/25/2006",
+     "url":"https://www.twdb.texas.gov/groundwater/docs/GCD/stcuwcd/stcuwcd_mgmt_plan2006.pdf",
+     "year":2006
+    },
+    {
+     "date":"01/20/2011",
+     "state":"approved",
+     "text":"2011 Plan - Date Approved: 01/20/2011",
+     "url":"https://www.twdb.texas.gov/groundwater/docs/GCD/stcuwcd/stcuwcd_mgmt_plan2011.pdf",
+     "year":2011
+    },
+    {
+     "date":"06/27/2018",
+     "state":"approved",
+     "text":"2018 Plan - Date Approved: 06/27/2018",
+     "url":"https://www.twdb.texas.gov/groundwater/docs/GCD/stcuwcd/stcuwcd_mgmt_plan2018.pdf",
+     "year":2018
+    },
+    {
+     "date":"01/02/2019",
+     "state":"approved",
+     "text":"2018 Amended Plan - Date Approved: 01/02/2019",
+     "url":"https://www.twdb.texas.gov/groundwater/docs/GCD/stcuwcd/stcuwcd_mgmt_plan2018_amended.pdf",
+     "year":null
+    },
+    {
+     "date":"08/07/2023",
+     "state":"approved",
+     "text":"2023 Plan - Date Approved: 08/07/2023",
+     "url":"https://www.twdb.texas.gov/groundwater/docs/GCD/stcuwcd/stcuwcd_mgmt_plan2023.pdf",
+     "year":2023
+    },
+    {
+     "date":"08/07/2028",
+     "state":"due",
+     "text":"2023 Plan - Date Due: 08/07/2028",
+     "url":"",
+     "year":2023
+    }
+   ],
    "name":"Sterling County Underground Water Conservation District",
    "overlay":{
     "boundary_slivers":[
@@ -8596,14 +8653,14 @@
   }
  ],
  "meta":{
-  "built":"2026-09-17",
+  "built":"2026-09-18",
   "conservation_districts":98,
   "counties_note":"`overlay.counties` is the set of counties the district's own mapped boundary covers by polygon intersection, slivers under about a tenth of a square mile listed separately. It is a boundary fact, not a statement about where the district's rules apply.",
   "districts":101,
   "fetched":{
-   "A-G":"2026-09-17T18:15Z",
-   "H-N":"2026-09-17T18:15Z",
-   "O-Z and Subsidence Districts":"2026-09-17T18:15Z"
+   "A-G":"2026-09-18T11:20Z",
+   "H-N":"2026-09-18T11:20Z",
+   "O-Z and Subsidence Districts":"2026-09-18T11:20Z"
   },
   "matched_to_overlay":101,
   "note":"A directory, not a rules compilation. Websites, enabling acts and management plans only; no production limit, spacing distance, permit threshold or fee is stated here. A management plan is not a district's rules.",
@@ -8611,8 +8668,6 @@
   "overlay_features":101,
   "overlay_unmatched":[],
   "rules_held":96,
-  "rules_matching_no_authority":[],
-  "rules_restamped":"2026-09-17",
   "rules_source_incomplete":0,
   "source":"Texas Water Development Board \u2014 Groundwater Conservation District Information",
   "source_urls":{

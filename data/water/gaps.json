@@ -2,14 +2,14 @@
  "meta": {
   "version": "water-gaps-2",
   "built": "2026-09-18",
-  "datasets": 90,
+  "datasets": 92,
   "by_state": {
    "NOT_APPLICABLE": 34,
-   "MEASURE": 29,
+   "MEASURE": 31,
    "COMPLETE": 21,
    "PARTIAL": 6
   },
-  "stores_on_disk": 91,
+  "stores_on_disk": 92,
   "stores_no_module_reads": [
    "county_coverage.json",
    "gam_grids.json",
@@ -1636,7 +1636,7 @@
    "state": "COMPLETE",
    "gap": null,
    "why": "254 counties, 6,342 ACTIVE public water systems with a violation record in SDWIS (8,694 systems counting the closed ones and those with only a milestone): 209,589 violations, periods beginning 1978\u20132026, each with EPA's category, health-based flag, contaminant, rule family, compliance status and return-to-compliance date, PER SYSTEM. The county store (pws.json) rolls the same table up per county since 2020; this is the first time the water-system line can say what THIS utility was cited for and whether the record shows it closed.\n",
-   "next": "Nothing to acquire for this column. Two follow-ups: (1) re-point build_pws.py's county vocabulary at the reference member so the county page names every code too; (2) ENFORCEMENT_ACTION and VIOLATION_ENF_ASSOC (2,246,037 Texas rows in Envirofacts; SDWA_VIOLATIONS_ENFORCEMENT.csv, 270 MB compressed, in the archive) would add what the state DID about each violation \u2014 still in the queue, still unpulled, and the return-to-compliance date already answers whether it was closed.\n",
+   "next": "Nothing to acquire for this column. Two follow-ups: (1) re-point build_pws.py's county vocabulary at the reference member so the county page names every code too; (2) ENFORCEMENT_ACTION and VIOLATION_ENF_ASSOC would add what the state DID about each violation. A CORRECTION: the first draft of this note gave ENFORCEMENT_ACTION as 2,246,037 Texas rows. That is the NATIONAL table \u2014 the table carries no primacy column, Envirofacts ignores a filter it cannot apply and answers with a 200, exactly the STATE_CODE trap the facilities builder documents. Filtered by pwsid prefix, Texas holds 307,708 rows: 3,574 formal state actions, 227 formal federal, 67,002 recorded outcomes and the rest informal notices (counted 2026-09-18). The formal actions and outcomes have their own store (pws_enforcement.json); the return-to-compliance date here already answers whether a violation closed.\n",
    "rendered_by": [
     "pwscompliance.py",
     "sitelines.py"
@@ -1683,6 +1683,44 @@
    "reaches_a_reader": true,
    "reaches_readers_through": null,
    "freshness": "FRESH"
+  },
+  {
+   "key": "pws_formal_action_since_2020",
+   "label": "ACTIVE systems with a FORMAL enforcement action recorded in SDWIS since 2020 \u2014 a formal notice of violation, an administrative order, a boil-water order, a hook-up ban or a court action; the state's dated response, never a measurement of the water, and informal notices never counted",
+   "store": "pws_enforcement.json",
+   "counties": 201,
+   "records": 829,
+   "state": "MEASURE",
+   "gap": "source_absence",
+   "why": "829 active public water systems with a FORMAL enforcement action recorded in SDWIS since 2020, in 201 counties; 1,286 active systems carry one at any date (2016\u20132026). The store holds 3,801 formal actions and 67,009 recorded outcomes on 6,696 systems, every type named from EPA's reference member (82 action types): formal notices of violation, administrative orders with and without a penalty, boil-water orders, hook-up or extension bans, court actions; compliance achieved, variances and waivers, unresolved.\n",
+   "next": "Nothing to acquire for this column. VIOLATION_ENF_ASSOC (993,124 Texas rows) would tie each action to its violations and is not pulled: the return-to-compliance date in pws_compliance.json already answers whether a violation closed, and the clause reads the two stores side by side.\n",
+   "rendered_by": [
+    "pwsenforcement.py",
+    "sitelines.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": null
+  },
+  {
+   "key": "pws_boil_water_order_since_2020",
+   "label": "of those, systems under a BOIL-WATER ORDER recorded by the state since 2020 \u2014 an order on a date, not a statement about the water today",
+   "store": "pws_enforcement.json",
+   "counties": 47,
+   "records": 74,
+   "state": "MEASURE",
+   "gap": "source_absence",
+   "why": "74 active systems with a boil-water order recorded by the state since 2020, in 47 counties; 93 active systems carry one at any date. No hook-up or extension ban (SF5) is recorded against any Texas system \u2014 the one action in the vocabulary that speaks to new connections, and the clause would print it in capitals if it were there.\n",
+   "next": "Nothing to acquire.\n",
+   "rendered_by": [
+    "pwsenforcement.py",
+    "sitelines.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": null
   },
   {
    "key": "sso_reported",

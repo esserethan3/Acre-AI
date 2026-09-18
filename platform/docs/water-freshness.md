@@ -10,13 +10,13 @@ Three dates, kept apart:
 
 A store can be retrieved today and still hold data that ends in 2024. A recheck interval is this platform's decision about how often to look; it is not a promise by the source, and for several sources it is deliberately far longer than the source's own cadence.
 
-**Every store file in the estate is accounted for.** 83 declarations naming 93 files — a declaration is an ACQUISITION and a file is a file. One pull often lands as several: the GWDB download is seven files under data/gwdb/, and declaring each would report seven sources where there is one. Every store file the estate holds is accounted for either by its own declaration or by another declaration's also_files, and the builder walks the disk and refuses to write this page while any file is not. How many of those files a given checkout actually has varies -- several are gitignored -- so this page counts what the declarations name, which does not. An undeclared file stops this page being written rather than being left out of it.
+**Every store file in the estate is accounted for.** 84 declarations naming 94 files — a declaration is an ACQUISITION and a file is a file. One pull often lands as several: the GWDB download is seven files under data/gwdb/, and declaring each would report seven sources where there is one. Every store file the estate holds is accounted for either by its own declaration or by another declaration's also_files, and the builder walks the disk and refuses to write this page while any file is not. How many of those files a given checkout actually has varies -- several are gitignored -- so this page counts what the declarations name, which does not. An undeclared file stops this page being written rather than being left out of it.
 
 | Status | Stores | Meaning |
 |---|---:|---|
 | NO_DATE | 2 | the store records no date to measure from |
 | UNDECLARED | 24 | no cadence established for the source yet — the interval is a default, not a finding |
-| FRESH | 49 | rechecked inside its interval |
+| FRESH | 50 | rechecked inside its interval |
 | ONE_OFF | 7 | a closed archive; never stale, only superseded |
 | DERIVED | 1 | built here from the other stores |
 
@@ -82,6 +82,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `pws/pws.meta.json` | FRESH | quarterly | source states | — | 2026-09-09 | 9 | 120 |
 | `pws_compliance.json` | FRESH | quarterly | source states | — | 2026-09-18 | 0 | 120 |
 | `pws_connections.json` | FRESH | annual | source states | — | 2026-09-18 | 0 | 180 |
+| `pws_enforcement.json` | FRESH | quarterly | source states | — | 2026-09-18 | 0 | 120 |
 | `pws_lcr.json` | FRESH | quarterly | source states | — | 2026-09-18 | 0 | 120 |
 | `pws_restrictions.json` | FRESH | as systems enter and leave restrictions | observed | — | 2026-09-16 | 2 | 14 |
 | `pws_site_visits.json` | FRESH | quarterly | source states | — | 2026-09-18 | 0 | 120 |
@@ -120,7 +121,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 
 ## Cadences still to establish
 
-26 of 83. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
+26 of 84. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
 
 - `ccn_release.json` — PUC certificate of convenience and necessity releases
 - `district_fee_requests.json` — derived from district_fees.json and district_fee_docs.json; nothing is fetched or sent
@@ -219,6 +220,7 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 | `pws/pws.meta.json` | `python3 platform/bulk/build_pws.py` |
 | `pws_compliance.json` | `python3 platform/bulk/build_pws_compliance.py --force` |
 | `pws_connections.json` | `python3 platform/bulk/build_pws_connections.py --force` |
+| `pws_enforcement.json` | `python3 platform/bulk/build_pws_enforcement.py --force` |
 | `pws_lcr.json` | `python3 platform/bulk/build_pws_lcr.py --force` |
 | `pws_restrictions.json` | `python3 platform/bulk/build_pws_restrictions.py` |
 | `pws_site_visits.json` | `python3 platform/bulk/build_pws_site_visits.py --force` |

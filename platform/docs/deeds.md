@@ -55,7 +55,8 @@ formats it reads:
 | PACS fixed width (49 counties, Travis among them) | 49 | deed_book_id, deed_book_page, deed_dt (MMDDYYYY), deed_num, legal_desc | sampled on Kenedy: 36% of the first 397 records carry a deed reference; cut at the positions of the layout version the export's own header names ("The PACS layouts" below) |
 | Property Data Export (Fort Bend) | 1 | Sales table: DeedDate, InstrumentNumber, Book, Page, PrevOwnerName, InstrumentType, DeedType | 918,380 references |
 | True Automation web export (Hood, Midland) | 2 | `export_websale.txt`: websale_dt, websale_deeddate, deedvol, deedpage, grantor, instrument | keyed by websale_id = webprop_id |
-| certified-roll CSV (65), DCAD, WCAD, DBF, XLSX, Orion, SWDS, PACS report/CSV | 72 | none read | the certified-roll CSV prints no deed column; DCAD's ACCOUNT_INFO.CSV (deed transfer date) needs a whole download (its host answers no range request); Orion's Sales table is not yet read |
+| Orion bundle (Orange) | 1 | the Property Data Export beside the Orion export: the same Sales table Fort Bend posts | the bundle wraps each table in its own zip, so the Sales table is found by the columns it carries rather than by a path ("The Orion bundle" below) |
+| certified-roll CSV (65), DCAD, WCAD, DBF, XLSX, SWDS, PACS report/CSV | 71 | none read | the certified-roll CSV prints no deed column; DCAD's ACCOUNT_INFO.CSV (deed transfer date) needs a whole download (its host answers no range request) |
 
 Party names the district printed on a sale row (grantor, grantee, previous
 owner) are kept under private keys in the gitignored `cad_local` files and
@@ -144,14 +145,36 @@ coverage page), all streamed, nothing on disk:
 | Wilson | 8.0.30 | 24,283 of 28,725 (85%) | 24,283 | 10,945 | 14,921 | 1901–2024 |
 | Yoakum | 8.0.30 | 2,555 of 7,288 (35%) | 2,555 | 4,154 | 41 | 1939–2024 |
 
-With them the CAD-reported references cover **58 counties, 6,089,239
-references on 4,057,902 of 4,948,975 parcels in those counties' files
-(82.0%)**. Yoakum's 35% and Hudspeth's 20% are the districts' own: most of Yoakum's
+With them the CAD-reported references cover **59 counties, 6,192,384
+references on 4,101,216 of 4,995,233 parcels in those counties' files
+(82.1%)**. Yoakum's 35% and Hudspeth's 20% are the districts' own: most of Yoakum's
 records carry a volume and page and no date, and Hudspeth's 2020 export
 reaches a fifth of today's parcel file. Gregg was read the same day from a
 re-discovered path — its 2025/07 URL answers 404 and the district serves the
 same file under `sites/24/2025/09/` — so **no PACS fixed-width export the
 registry names is now unread.**
+
+## The Orion bundle (2026-09-18)
+
+Orange's certified-roll bundle carries seven members, and the tax-roll sweep
+read its roll from the first — the vendor's Orion export. Six of the others
+are the same vendor's **Property Data Export**, one zip per table, and one of
+them is the Sales table whose columns Fort Bend's bundle already supplies:
+RecordType, PropertyID, QuickRefID, PropertyNumber, SaleDate, DeedDate,
+InstrumentNumber, Book, Page, PrevOwnerName, InstrumentType, DeedType.
+
+The reader had been looking for `Sales/PropertyDataExport<n>.txt`, the path
+Fort Bend files it under, so Orange's copy was never seen and the county was
+recorded as carrying no deed fields. It now looks for the table by the
+**columns it carries** — at the top level, then one zip down — and the bundle
+is not unnested first, because unnesting keeps one inner zip and the Sales
+table sits in a different one from the Orion export the roll came from. A
+bundle with no such table is refused by name rather than read as empty.
+
+Orange: **43,314 of 46,258 parcels (94%) carry a reference, 103,145 in all**,
+37,047 a volume and page, 66,699 an instrument number kept as printed and
+unverified, dated 1918–2026. The district's previous-owner name rides on the
+sale row under a private key and is never rendered, as Fort Bend's does.
 
 ## The county clerks (registry)
 
@@ -253,8 +276,8 @@ Nothing is sent by code.
    it (`pacs_layout.py --xlsx` / `--pdf`).
 2. DCAD's `ACCOUNT_INFO.CSV` deed-transfer date (Dallas, 693,556 accounts):
    a whole download, then the same extractor.
-3. The Orion bundle's Sales table (Orange) and the Collin DBF's deed columns,
-   if present.
+3. The Collin DBF's deed columns, if present. (The Orion bundle's Sales table
+   was read on 2026-09-18 — "The Orion bundle" above.)
 4. The Harris film-code path: lookups by Film Code for the 1.35 M older
    references, once two-reference verification shows what the field answers.
 5. Harris index enumeration by date range for parcels whose references the

@@ -244,6 +244,12 @@ stores:
     basis: observed
     recheck_days: 180
     builder: "python3 platform/bulk/fetch_district_mgmt_plans.py --build"
+  district_orders.json:
+    source: groundwater district board resolutions and temporary orders, read from each district's own site
+    source_cadence: "boards act between rulemakings; there is no feed and no schedule"
+    basis: source states
+    recheck_days: 60
+    builder: "hand-curated from the district's own document; see platform/docs/water-evidence.md"
   gam_models.json:
     source: TWDB GAM Downloads page
     source_cadence: "edited as a model is revised or a new one is published; several rows carry their own last-updated date"

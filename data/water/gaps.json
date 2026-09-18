@@ -2,14 +2,14 @@
  "meta": {
   "version": "water-gaps-2",
   "built": "2026-09-18",
-  "datasets": 80,
+  "datasets": 82,
   "by_state": {
    "NOT_APPLICABLE": 34,
-   "MEASURE": 23,
-   "COMPLETE": 17,
+   "MEASURE": 24,
+   "COMPLETE": 18,
    "PARTIAL": 6
   },
-  "stores_on_disk": 87,
+  "stores_on_disk": 88,
   "stores_no_module_reads": [
    "county_coverage.json",
    "gam_grids.json",
@@ -1473,7 +1473,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": null
+   "freshness": "FRESH"
   },
   {
    "key": "pws_meters_industrial",
@@ -1487,6 +1487,44 @@
    "next": "What a utility would agree to serve a NEW industrial customer is a will-serve letter, which is a request to that utility and not a dataset. The workflow for asking already exists in the portal; nothing here is sent.\n",
    "rendered_by": [
     "pwsconnections.py",
+    "sitelines.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "pws_monthly_intake_recent",
+   "label": "systems whose MONTHLY intake TWDB carries in a filing no more than two years behind its newest \u2014 the only monthly water figure in this project, and the one that says how hard a system's heaviest month is",
+   "store": "municipal_intake.json",
+   "counties": 253,
+   "records": 4111,
+   "state": "COMPLETE",
+   "gap": "acquisition",
+   "why": "253 counties and 4,111 systems whose MONTHLY intake TWDB carries in a filing no more than two years behind its newest \u2014 248,292 rows over the 16 planning regions, twelve figures per entity per year. Every other water-use figure in this project is annual. This is the only monthly one, and the ratio it makes is the number that decides whether a utility has room in the month it is tightest.\n",
+   "next": "The monthly figures are summed across an entity's source rows before any ratio is taken, so the store says how peaked the SYSTEM is and not how peaked its groundwater is separately from its surface water. Splitting the peak by source is available in the same rows and not done here.\n",
+   "rendered_by": [
+    "municipalintake.py",
+    "sitelines.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": null
+  },
+  {
+   "key": "pws_peaks_above_two",
+   "label": "of those, systems whose heaviest month is at least twice their average reporting month \u2014 the constraint a new load meets first, which an annual figure hides",
+   "store": "municipal_intake.json",
+   "counties": 99,
+   "records": 208,
+   "state": "MEASURE",
+   "gap": "source_absence",
+   "why": "99 counties holding 208 systems whose heaviest month is at least twice their average reporting month. For those utilities the annual figure hides the constraint entirely: a system at 2.4\u00d7 is doing in its peak month what its yearly average would suggest it does in two and a half.\n",
+   "next": "Whether a utility has headroom in its peak month is its own engineering question and the answer is a will-serve letter. Nothing here asks for one.\n",
+   "rendered_by": [
+    "municipalintake.py",
     "sitelines.py"
    ],
    "stamped_by": null,

@@ -195,6 +195,13 @@ DATASETS = (   # key, label, store file, how the county is found
     ("pws_meters_industrial", "of those, systems already metering INDUSTRIAL customers. Not a capacity "
      "and not a commitment, but a different starting point from a utility that has only served houses",
      "pws_connections.json", "SDWIS's own county_served on the joined system"),
+    ("pws_monthly_intake_recent", "systems whose MONTHLY intake TWDB carries in a filing no more than "
+     "two years behind its newest — the only monthly water figure in this project, and the one that says "
+     "how hard a system's heaviest month is", "municipal_intake.json",
+     "the county TWDB's own intake report records on the entity"),
+    ("pws_peaks_above_two", "of those, systems whose heaviest month is at least twice their average "
+     "reporting month — the constraint a new load meets first, which an annual figure hides",
+     "municipal_intake.json", "the county TWDB's own intake report records on the entity"),
     ("sso_reported", "counties with a sanitary sewer overflow reported to TCEQ", "sso.json",
      "the county TCEQ recorded on the incident"),
     ("sso_capacity_related", "of those, with at least one from infiltration and inflow", "sso.json",
@@ -736,6 +743,26 @@ def count(cs: Counties) -> tuple[dict, dict]:
                 add("pws_meters_industrial", n)
     else:
         for k in ("pws_categorical_report", "pws_meters_industrial"):
+            notes[k] = "store absent"
+    # HOW PEAKED EACH SYSTEM'S YEAR IS. Counted on the county the intake report
+    # itself records for the entity, not through the PWS join — the report is the
+    # only source for both the figure and the county, so they agree by
+    # construction. Stale filings are excluded from both columns.
+    mint = _load("municipal_intake.json")
+    if mint:
+        newest = max((r.get("year") or 0) for r in (mint.get("entities") or {}).values()) or None
+        for rec in (mint.get("entities") or {}).values():
+            behind = rec.get("years_behind_the_newest_report")
+            if behind is None or behind > 2:
+                continue
+            n2 = cs.named(rec.get("county"))
+            if not n2:
+                continue
+            add("pws_monthly_intake_recent", n2)
+            if (rec.get("peaking_factor") or 0) >= 2:
+                add("pws_peaks_above_two", n2)
+    else:
+        for k in ("pws_monthly_intake_recent", "pws_peaks_above_two"):
             notes[k] = "store absent"
     # Sanitary sewer overflows. The second column counts only counties with a
     # wet-weather (infiltration and inflow) overflow, because that is the only

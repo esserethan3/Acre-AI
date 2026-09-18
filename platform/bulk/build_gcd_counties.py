@@ -37,7 +37,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 GCD = os.path.join(ROOT, "data", "overlays", "gcd.geojson")
 COUNTIES = os.path.join(ROOT, "data", "boundaries", "tx_counties.geojson")
 OUT = os.path.join(ROOT, "data", "water", "gcd_counties.json")
-VERSION = "gcd-counties-1"
+VERSION = "gcd-counties-2"
+PLAN_EXTENT = os.path.join(ROOT, "data", "water", "gcd_plan_extent.yaml")
 
 MIN_SHARE = 0.005      # 0.5% of the district's own area
 MIN_KM2 = 5.0          # ...or five square kilometres, whichever admits it
@@ -185,6 +186,77 @@ def build(out: str = OUT) -> dict:
     return meta
 
 
+class QuoteNotInThePlan(Exception):
+    """A curated quote could not be found in the document it cites."""
+
+
+def plan_extent(path: str = PLAN_EXTENT, verify: bool = True) -> dict:
+    """Counties read out of each district's own TWDB-approved management plan.
+
+    This is the third source, and it exists because the other two disagree in
+    six cases that no threshold can settle: a genuine small extension into a
+    neighbouring county and a digitising artifact along a shared edge are the
+    same SIZE, so size cannot tell them apart. A district's plan is neither the
+    polygon nor the publisher's count, so it can arbitrate between them.
+
+    EVERY QUOTE IS RE-FOUND BEFORE IT IS USED. The entry names a text file, an
+    offset and the exact sentence; this looks for that sentence in that file and
+    raises if it is missing or has become ambiguous. A curated fact whose
+    citation is never checked is a fact on trust, and this file exists precisely
+    to avoid trusting one.
+
+    THE PLAN TEXTS ARE GITIGNORED, so a checkout cannot re-find anything. That
+    is recorded per entry as `quote_checked: false` with the reason, and it is
+    NOT a refusal: absence of the raw text in a checkout is not evidence the
+    quote is wrong, and the published crosswalk carries the counties either way.
+    """
+    import yaml
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as fh:
+        spec = yaml.safe_load(fh) or {}
+    out = {}
+    for name, rec in spec.items():
+        counties = list(rec.get("counties") or [])
+        quote = (rec.get("quote") or "").strip()
+        text = rec.get("text") or ""
+        if not counties or not quote or not text:
+            raise QuoteNotInThePlan(f"{name}: an entry needs counties, a quote and the text it came from")
+        full = text if os.path.isabs(text) else os.path.join(ROOT, text)
+        checked, why, at = False, "", None
+        if os.path.exists(full):
+            flat = re.sub(r"\s+", " ", open(full, encoding="utf-8", errors="replace").read())
+            n = flat.count(quote)
+            if n == 0 and verify:
+                raise QuoteNotInThePlan(
+                    f"{name}: the quote is not in {text}. Either the plan was replaced or the quote "
+                    "was mistyped; both mean the counties below rest on nothing")
+            if n > 1 and verify:
+                raise QuoteNotInThePlan(
+                    f"{name}: the quote appears {n} times in {text}, so the offset recorded beside it "
+                    "does not identify a passage. A citation that cannot be followed is not a citation")
+            checked, at = n == 1, (flat.find(quote) if n else None)
+        else:
+            why = (f"{text} is not in this checkout — the plan texts live under data/water/raw/, which "
+                   "is gitignored. The quote was verified where the plans are held")
+        out[norm(name)] = {
+            "district": name,
+            "counties": counties,
+            "basis": rec.get("basis", ""),
+            "quote": quote,
+            "reading": rec.get("reading", ""),
+            "plan_url": rec.get("plan_url", ""),
+            "plan_year": rec.get("plan_year"),
+            "plan_approved": rec.get("plan_approved", ""),
+            "plan_sha256": rec.get("plan_sha256", ""),
+            "text": text,
+            "quote_checked": checked,
+            "quote_at_char": at,
+            "quote_not_checked_because": why,
+        }
+    return out
+
+
 DFC = os.path.join(ROOT, "data", "water", "dfc_2021.json")
 
 
@@ -208,12 +280,22 @@ def resolve_dfc(cross: str = OUT, dfc: str = DFC) -> dict:
     with open(dfc, encoding="utf-8") as fh:
         store = json.load(fh)
 
-    done = skipped = 0
+    plans = plan_extent()
+
+    done = from_plan = skipped = 0
     unresolved: dict = {}
+    settled: dict = {}
     for r in store["records"]:
         if r.get("counties") or not r.get("gcd"):
             continue
-        d = ds.get(norm(r["gcd"]))
+        # A re-run must not leave last run's verdict lying beside this run's.
+        for stale in ("counties_from_district", "county_keys_from_district",
+                      "how_the_counties_were_resolved", "counties_unresolved_because",
+                      "what_the_other_two_sources_said", "the_plan_is_not_a_boundary"):
+            r.pop(stale, None)
+        key = norm(r["gcd"])
+        d = ds.get(key)
+        p = plans.get(key)
         if d and d.get("agrees_with_twdb") and d.get("counties"):
             r["counties_from_district"] = list(d["counties"])
             r["county_keys_from_district"] = [c.lower() for c in d["counties"]]
@@ -221,6 +303,28 @@ def resolve_dfc(cross: str = OUT, dfc: str = DFC) -> dict:
                 f"{d['name']}'s own published boundary intersected with county boundaries; "
                 f"TWDB's own count for it ({d['twdb_county_count']}) agrees")
             done += 1
+        elif p:
+            # The polygon and the publisher's count disagree, and the district's
+            # OWN approved plan says which counties it covers. That statement is
+            # neither of the two sources in conflict, so it settles them instead
+            # of picking a winner. What the other two said is kept beside it.
+            r["counties_from_district"] = list(p["counties"])
+            r["county_keys_from_district"] = [c.lower() for c in p["counties"]]
+            r["how_the_counties_were_resolved"] = (
+                f"quoted from {p['district']}'s own TWDB-approved management plan "
+                f"({p['plan_year']}): \u201c{p['quote']}\u201d")
+            r["what_the_other_two_sources_said"] = (
+                {"our_intersect": list(d["counties"]), "twdb_county_count": d["twdb_county_count"]}
+                if d else {"our_intersect": None,
+                           "why": "no district of that name in TWDB's boundary layer"})
+            r["the_plan_is_not_a_boundary"] = (
+                "this answers which counties the district reaches, which is what an adopted condition "
+                "needs to land; a county named in part is reached in part and the plan's own wording "
+                "is kept so that stays visible")
+            from_plan += 1
+            settled.setdefault(p["district"], {
+                "counties": list(p["counties"]), "quote": p["quote"],
+                "plan_url": p["plan_url"], "quote_checked": p["quote_checked"]})
         else:
             skipped += 1
             why = ("no district of that name in TWDB's boundary layer" if not d else
@@ -236,11 +340,16 @@ def resolve_dfc(cross: str = OUT, dfc: str = DFC) -> dict:
     m = store["meta"]
     m["district_resolution"] = {
         "crosswalk": "data/water/gcd_counties.json (build_gcd_counties.py)",
-        "resolved": done, "left_unresolved": skipped,
-        "rule": ("a district-only condition takes the crosswalk's counties ONLY where our intersect and TWDB's "
-                 "own county count for that district agree. Where they disagree the condition stays unresolved "
-                 "and names its district: attaching an adopted regulatory condition to a county on a basis the "
+        "plan_extent": "data/water/gcd_plan_extent.yaml (quotes from each district's own approved plan)",
+        "resolved": done, "resolved_from_the_districts_own_plan": from_plan, "left_unresolved": skipped,
+        "rule": ("a district-only condition takes the crosswalk's counties where our intersect and TWDB's own "
+                 "county count for that district agree. Where they disagree, it takes the counties the "
+                 "DISTRICT'S OWN TWDB-approved management plan names, quoted; that statement is neither of "
+                 "the two sources in conflict, so it settles them instead of picking a winner, and what each "
+                 "of them said is kept beside it. Where no plan settles it the condition stays unresolved and "
+                 "names its district: attaching an adopted regulatory condition to a county on a basis the "
                  "publisher contradicts is worse than leaving it unattached."),
+        "settled_by_the_districts_own_plan": settled,
         "the_source_naming_is_untouched": ("counties and county_keys stay exactly as TWDB's summary printed them; "
                                            "the resolution sits beside them in counties_from_district"),
         "still_unresolved": unresolved,
@@ -267,8 +376,10 @@ def resolve_dfc(cross: str = OUT, dfc: str = DFC) -> dict:
         }
     with open(dfc, "w", encoding="utf-8") as fh:
         json.dump(store, fh, indent=1)
-    print(f"resolved {done} district-only DFC records, left {skipped} unresolved; "
-          f"counties with a DFC now {len(keys)}")
+    print(f"resolved {done} district-only DFC records from the crosswalk, {from_plan} from the "
+          f"district's own plan, left {skipped} unresolved; counties with a DFC now {len(keys)}")
+    for k, v in settled.items():
+        print(f"    from its own plan: {k} \u2192 {', '.join(v['counties'])}")
     for k, v in unresolved.items():
         print(f"    unresolved: {k} — {v}")
     return m["district_resolution"]

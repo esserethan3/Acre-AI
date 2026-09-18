@@ -1,0 +1,34 @@
+# Hand-verified facts about county clerk recording offices — what a person or
+# this code actually saw. deeds_clerk.py --registry lays these over the
+# discovery evidence; a field stated here wins. Dates are the day it was seen.
+# Nothing here is a purchase, a login, a message sent, or a bypass of any control.
+counties:
+  Harris:
+    provider: "Harris County Clerk's own real-property search (cclerk.hctx.net, ASP.NET WebForms)"
+    search_url: https://www.cclerk.hctx.net/applications/websearch/RP.aspx
+    access: public_index_search
+    index_from: "the search offers file number, film code, grantor/grantee/trustee, subdivision or description, instrument type, volume/page and date range; the page states images available from 11/1/1960"
+    images: "online; the page notes information redacted from certain instruments and that the online database is not the official repository; copies are ordered through the site's copy-order/e-cart flow (not exercised here)"
+    fees: "copy fees are the clerk's own schedule (not read here); the index search itself asked for no fee and no login"
+    restrictions: "robots.txt (2026-09-18): Disallow /Forms/ only; 1–2 business days' lag after recording before a document shows in the search"
+    bulk: "no bulk index download is published on the search page; the clerk's data-sales route is an inquiry by email to the office — a message this code does not send"
+    last_verified: "2026-09-18"
+    last_successful_retrieval: "2026-09-18: a File Number lookup (RP-2019-264879) returned the index row — file date, type W/D, grantor, grantee, legal description fields, page count"
+    next_action: "index rows by instrument number for the parcels' CAD-referenced instruments (deeds_clerk --acquire Harris); the copy-order terms before any image"
+    evidence:
+      - {page: "https://www.cclerk.hctx.net/applications/websearch/RP.aspx", href: "https://www.cclerk.hctx.net/applications/websearch/RP.aspx", text: "search form: File Number, Film Code, Date (From/To), Grantor, Grantee, Trustee, Subdivision or Description, Instrument Type, Volume, Page …"}
+      - {page: "https://www.cclerk.hctx.net/applications/websearch/Codes.aspx?DTI=1", href: "https://www.cclerk.hctx.net/applications/websearch/Codes.aspx?DTI=1", text: "instrument type code table (167 codes; data/deeds/instrument_types.yaml)"}
+  Travis:
+    provider: "Travis County Clerk public records search (tccsearch.org)"
+    search_url: https://www.tccsearch.org/
+    access: browser_challenge
+    index_from: "the clerk's recording fee-information and search pages (read 2026-09-18) describe an online index from the mid-1980s with redacted images online and free watermarked online-printed copies; not confirmed from the search itself, which could not be opened from here"
+    images: "online (redacted), per the clerk's pages; not retrieved"
+    fees: "online-printed copies free (watermarked) per the clerk's fee-information page; certified copies at the clerk's schedule"
+    restrictions: "every request from here is answered 403 by a Cloudflare managed challenge ('Just a moment…', cf-mitigated: challenge) — a bot-management control this code does not bypass"
+    last_verified: "2026-09-18"
+    last_successful_retrieval: null
+    next_action: "a person's browser session, or the prepared records request for a bulk index extract (records_requests/deeds/travis_recording_index_request.txt)"
+    evidence:
+      - {page: "https://www.tccsearch.org/", href: "https://www.tccsearch.org/", text: "HTTP 403, cf-mitigated: challenge (2026-09-18)"}
+      - {page: "https://countyclerk.traviscountytx.gov/departments/recording/fee-information/", href: "https://countyclerk.traviscountytx.gov/departments/recording/fee-information/", text: "recording fee information (read 2026-09-18)"}

@@ -4661,7 +4661,7 @@ check("new account on the roll" in _sl.roll_clause({"parcel.roll_prev": "2024-02
       and _sl.roll_clause({}) is None,
       "a new account, a quiet neighbourhood and an unstamped parcel each read right")
 _ic3 = __import__("intake_chain")
-check("roll" in _ic3.PASSES and _ic3.ORDER[-3:] == ["roll", "taxroll", "delinquency"],
+check("roll" in _ic3.PASSES and _ic3.ORDER[-4:] == ["roll", "taxroll", "deeds", "delinquency"],
       "the roll pass is in the chain third from last — it downloads a county per run; the tax roll and then the collector's delinquent file read after it")
 # Panola's 2024 file pairs a different owner with almost every co-located
 # parcel: its attributes do not sit on its geometries. A county matched
@@ -18358,6 +18358,149 @@ if os.path.exists(_wru.PATH):
           "the surface-water-rights line carries the reported-use clause after the right's terms")
 else:
     print("  (data/water/water_rights_use.json absent — the reported-use checks need the built store)")
+
+# ---- deeds: the district's references labelled as such, the clerk's row matched by instrument number, a deed of trust never a transfer
+import deeds_refs as _dr, deeds_history as _dh, deeds_clerk as _dcl, deeds_coverage as _dcov
+import deeds_bulk as _dbk
+_dt = _tf.mkdtemp()
+# identifiers: the Harris rule reads the clerk's file number both ways round and a film code; leading zeros survive; a zero is none
+check(_dr.classify_id("Harris", "RP-2019-264879") == {"id_raw": "RP-2019-264879", "id_form": "AA-NNNN-NNNNNN", "id_kind": "instrument_number", "instrument": "RP-2019-264879"}
+      and _dr.classify_id("Harris", "2018-RP-276904")["instrument"] == "RP-2018-276904" and "reordered" in _dr.classify_id("Harris", "2018-RP-276904")["id_note"]
+      and _dr.classify_id("Harris", "0512340")["id_kind"] == "film_code" and _dr.classify_id("Harris", "0512340")["id_raw"] == "0512340"
+      and _dr.classify_id("Harris", "F758769")["id_kind"] == "film_code" and _dr.classify_id("Harris", "20080064645")["id_kind"] == "unverified"
+      and _dr.classify_id("Harris", "0") == {"id_kind": "none", "id_raw": "0"} and _dr.classify_id("Harris", "") == {"id_kind": "none"}
+      and _dr.classify_id("Bastrop", "202414157")["id_kind"] == "unverified" and "instrument" not in _dr.classify_id("Bastrop", "202414157")
+      and _dr.classify_id("Kenedy", "12478", "deed_number")["id_kind"] == "deed_number",
+      "deeds_refs: Harris file numbers and film codes read under the county rule with zeros kept; another county's id is unverified, never normalised")
+# dates: the district's forms, its placeholders and its typos
+check(_dr.iso_date("06/20/2018") == ("2018-06-20", None) and _dr.iso_date("6/7/2008 12:00:00 AM") == ("2008-06-07", None) and _dr.iso_date("04092025") == ("2025-04-09", None)
+      and _dr.iso_date("12-31-1900") == (None, "placeholder date") and _dr.iso_date("1900-01-01") == (None, "placeholder date") and _dr.iso_date("")[0] is None
+      and _dr.iso_date("01/01/8201")[0] is None and "implausible" in _dr.iso_date("01/01/8201")[1] and _dr.iso_date("13/45/2020") == (None, "unreadable date"),
+      "deeds_refs: every export's date form is read, a 1900 placeholder is not a date, a year after next year is flagged and kept raw")
+# a scratch Harris: two parcels in the county file, HCAD rows for three accounts (one not in the file), a tieback, legal context
+_hraw = os.path.join(_dt, "harris"); os.makedirs(_hraw)
+open(os.path.join(_hraw, "deeds.txt"), "w").write("acct\tdos\tclerk_yr\tclerk_id\tdeed_id\r\n0010020000016\t06/20/2018\t2018\t2018-RP-276904\t6\r\n0010020000016\t10/31/2012\t2012\t0512340\t1\r\n"
+                                                    "0010020000016\t10/31/2012\t2012\t0512340\t1\r\n0010020000001\t01/01/1900\t1900\t\t1\r\n9990000000001\t05/05/2020\t2020\tRP-2020-1\t1\r\n")
+open(os.path.join(_hraw, "parcel_tieback.txt"), "w").write("acct\ttp\tdscr\trelated_acct\tpct\r\n0010020000016            \tPA\tParent\t0010020000099            \t1.000000\r\n")
+open(os.path.join(_hraw, "real_acct_ctx.txt"), "w").write("acct\tyr\tstate_class\tsplt_dt\tdsc_cd\tnew_own_dt\tlgl_1\tlgl_2\tlgl_3\tlgl_4\n0010020000016\t2025\tA1\t\t\t06/25/2018\tLT 3 BLK 7\tS S B B ADDITION\t\t\n")
+_dr.cadio.write(os.path.join(_dt, "Harris.json"), {"0010020000016": {"parcel.gross_acres": 0.2}, "0010020000001": {"parcel.gross_acres": 0.1}}, None)
+_hrows = list(_dr.read_hcad(_hraw, "Harris"))
+_hrecs, _hc = _dr.assemble("Harris", _hrows, _dr.all_keys("Harris", _dt), fixed_key="acct")
+check(_hc["refs"] == 5 and _hc["refs_deduped"] == 1 and len(_hrecs["0010020000016"]["refs"]) == 2 and _hrecs["0010020000016"]["refs"][0]["id_kind"] == "film_code"
+      and _hrecs["0010020000016"]["refs"][1]["instrument"] == "RP-2018-276904" and _hrecs["0010020000016"]["refs"][1]["date_kind"] == "cad_sale_date"
+      and _hrecs["0010020000016"]["refs"][1]["seq"] == 6 and _hrecs["0010020000016"]["_legal"] == "LT 3 BLK 7 S S B B ADDITION" and _hrecs["0010020000016"]["owner_update_date"] == "2018-06-25"
+      and _hrecs["0010020000016"]["links"][0]["kind"] == "PA" and _hrecs["0010020000016"]["links"][0]["related"] == "0010020000099"
+      and _hrecs["0010020000001"]["refs"][0]["id_kind"] == "none" and _hrecs["0010020000001"]["refs"][0]["date_note"] == "placeholder date" and "date" not in _hrecs["0010020000001"]["refs"][0]
+      and "~9990000000001" in _hrecs and _hc["accounts_unmatched"] == 1 and _hc["parcels_with_refs"] == 2 and _hc["key_column"] == "acct (raw)",
+      "deeds_refs: a duplicate row folds, refs sort by date, the film code and file number are told apart, the legal text and owner-update date ride on the record, an account the county file lacks is kept under ~")
+_dr.write("Harris", _hrecs, dict(_hc, format="hcad", source="https://download.hcad.org/data/CAMA/2025/Real_acct_owner.zip", retrieved="2026-09-18T18:37:31Z", parcel_inventory=2), _dt)
+_hback, _ = _dr.cadio.read(os.path.join(_dt, "Harris.deeds.json"))
+check(_hback["_meta"]["status_word"].startswith("CAD-reported") and _dr.cadio.is_gzipped(os.path.join(_dt, "Harris.deeds.json")) and _hback["_meta"]["version"] == _dr.VERSION,
+      "deeds_refs: the artifact says CAD-reported in its own words and is written compressed")
+# a PACS tab export whose ids do not reach the county file joins by its legal lines, one to one, or not at all
+import zipfile as _zfd
+_pz = os.path.join(_dt, "bell.zip")
+with _zfd.ZipFile(_pz, "w") as _z:
+    _z.writestr("externalnal.tab", "PARCEL ID\tSTRAP\tRECD DATE\tINSTRUMENT NUM\tMKT VAL\tGEO ACCOUNT\n101\t0000000101\t03/21/2011\t2011-12345\t1\t\n102\t0000000102\t\t0\t1\t\n")
+    _z.writestr("externalsale.tab", "parcel_id\tstrap\tinstr_cd\tsale_date\tor_book\tor_page\tinstr_num\tprice\tvac_imp_cd\tqu_cd\ttrns_cd\tgrantee\tgrantor\n101\t0000000101\tSWD\t2011-03-21\t2057\t875\t0\t0\t\tU\t\tBUYER LLC\tSELLER TRUST\n102\t0000000102\tCONV\t1900-01-01\t\t\t0\t0\t\tU\t\tX\tY\n")
+    _z.writestr("externallegal.tab", "parcel_id\tlgl_dscr\n101\tA0001 SMITH, TRACT 5, ACRES 10.0\n102\tA0002 JONES, TRACT 1\n")
+_dr.cadio.write(os.path.join(_dt, "Bell.json"), {"K1": {"_legal": "A0001 SMITH, TRACT 5, ACRES 10.0"}, "K2": {"_legal": "SOMETHING ELSE"}}, None)
+_prows = list(_dr.read_pacs_tab(_pz, "Bell"))
+_precs, _pc = _dr.assemble("Bell", _prows, _dr.all_keys("Bell", _dt), cad_dir=_dt)
+check(_pc["key_column"].startswith("legal description") and _pc["joined_by_legal"] == 1 and "K1" in _precs and "~102" in _precs
+      and {r["src"] for r in _precs["K1"]["refs"]} == {"pacs_sale", "pacs_nal"} and any(r.get("_grantor") == "SELLER TRUST" and r["book"] == "2057" and r["type_raw"] == "SWD" for r in _precs["K1"]["refs"])
+      and any(r["src"] == "pacs_nal" and r["date_kind"] == "cad_recorded_date" and r["id_raw"] == "2011-12345" and r["id_kind"] == "unverified" for r in _precs["K1"]["refs"])
+      and _precs["~102"]["refs"][0].get("date_note") == "placeholder date",
+      "deeds_refs: a PACS export with no id in common joins by the one-to-one legal line and says so; the sale row's parties stay under private keys; the recorded date is the district's word")
+# the clerk's row: the Harris page parsed, a deed of trust classified, the legal fields corroborating
+_hhtml = ('<span id="ctl00_ContentPlaceHolder1_ListView1_ctrl0_lblFileNo">RP-2018-276904</span> <span id="ctl00_ContentPlaceHolder1_ListView1_ctrl0_lblFileDate">06/21/2018</span> '
+          '<a id="ctl00_ContentPlaceHolder1_ListView1_ctrl0_lnkdetailtest" href="#">W/D</a> <span id="ctl00_ContentPlaceHolder1_ListView1_ctrl0_lblVolNo"></span> <span id="ctl00_ContentPlaceHolder1_ListView1_ctrl0_lblPageNo"></span>'
+          '<table><tr><td><b>Grantor</b>: </td><td><span id="ctl00_ContentPlaceHolder1_ListView1_ctrl0_lvOR_ctrl0_lblNames">BLOCK 7 SSBB LP</span></td></tr>'
+          '<tr><td><b>Grantee</b>: </td><td><span id="ctl00_ContentPlaceHolder1_ListView1_ctrl0_lvOR_ctrl1_lblNames">LOFTUS DAVID</span></td></tr></table>'
+          '<span id="ctl00_ContentPlaceHolder1_ListView1_ctrl0_lvLegal_ctrl0_lblDesc">Desc:</span><span id="ctl00_ContentPlaceHolder1_ListView1_ctrl0_lvLegal_ctrl0_lblSubDivAdd">S S B B ADDITION</span>'
+          '<span id="ctl00_ContentPlaceHolder1_ListView1_ctrl0_lvLegal_ctrl0_lblLot">3</span><span id="ctl00_ContentPlaceHolder1_ListView1_ctrl0_lvLegal_ctrl0_lblBlock">7</span>'
+          '<span id="ctl00_ContentPlaceHolder1_ListView1_ctrl0_lblPgs">4</span>'
+          '<span id="ctl00_ContentPlaceHolder1_ListView1_ctrl1_lblFileNo">RP-2018-276905</span> <span id="ctl00_ContentPlaceHolder1_ListView1_ctrl1_lblFileDate">06/21/2018</span> '
+          '<a id="ctl00_ContentPlaceHolder1_ListView1_ctrl1_lnkdetailtest" href="#">D/T</a>')
+_prow = _dcl.parse_harris(_hhtml)
+check(len(_prow) == 2 and _prow[0]["file_no"] == "RP-2018-276904" and _prow[0]["type"] == "W/D" and _prow[0]["grantors"] == ["BLOCK 7 SSBB LP"] and _prow[0]["grantees"] == ["LOFTUS DAVID"]
+      and _prow[0]["legal"] == {"SubDivAdd": "S S B B ADDITION", "Lot": "3", "Block": "7"} and _prow[0]["pages"] == "4" and _prow[1]["type"] == "D/T" and _prow[1]["grantors"] == [],
+      "deeds_clerk: the clerk's result page parses row by row — file number, date, type, parties, legal fields, pages")
+check(_dh.classify_type("Harris", "W/D") == ("conveyance", "transfer") and _dh.classify_type("Harris", "D/T") == ("deed_of_trust", "encumbrance")
+      and _dh.classify_type("Harris", "DEED") == ("conveyance_unsure", "transfer_candidate") and _dh.classify_type("Harris", "REL") == ("release", "release")
+      and _dh.classify_type("Harris", "AFFT") == ("probate", "probate_claim") and _dh.classify_type("Harris", "ZZZ") == ("unlisted", "other") and _dh.classify_type("Nowhere", "W/D") == ("unlisted", "other"),
+      "deeds_history: a warranty deed is a transfer, a deed of trust an encumbrance, a bare DEED only a candidate, an unknown code never a transfer")
+check(_dh.corroborate("LT 3 BLK 7 S S B B ADDITION", {"SubDivAdd": "S S B B ADDITION", "Lot": "3", "Block": "7"})[0] == "legal:block+lot+subdivadd"
+      and _dh.corroborate("LT 3 BLK 7 S S B B ADDITION", {"SubDivAdd": "OTHER PLACE", "Block": "9"}) == ("legal:disagrees", ["block"])
+      and _dh.corroborate("", {"Block": "7"}) == ("legal:none-on-file", []) and _dh.corroborate("LT 3", None) == ("legal:row-has-none", []),
+      "deeds_history: the clerk's legal fields corroborate, disagree, or have nothing to compare — words, never a match on their own")
+# the instruments store and the history: the W/D links by instrument number, the D/T is on the record and not a transfer, an unlinked ref is counted
+_dr.cadio.write(os.path.join(_dt, "Harris.instruments.json"), {"RP-2018-276904": {"county": "Harris", "found": True, "file_no": "RP-2018-276904", "file_date_raw": "06/21/2018", "type_code": "W/D", "_grantors": ["ZQX GRANTOR LP"], "_grantees": ["ZQX GRANTEE"], "_legal": {"SubDivAdd": "S S B B ADDITION", "Lot": "3", "Block": "7"}, "source": "test"},
+                                                                 "_meta": {"county": "Harris", "records": 1, "found": 1}}, None)
+_hh = _dh.build("Harris", _dt)
+_hown, _ = _dr.cadio.read(os.path.join(_dt, "Harris.ownership.json"))
+_h16 = _hown["0010020000016"]
+check(_hh["status"] == "ok" and _hh["parcels_linked"] == 1 and _hh["parcels_with_transfer"] == 1 and _hh["parcels_with_multiple_transfers"] == 0
+      and _h16["conveyances"] == 1 and _h16["linked"][0]["match"] == "instrument_number" and _h16["linked"][0]["confidence"] == "high" and _h16["linked"][0]["parties"] == {"grantors": 1, "grantees": 1}
+      and _h16["events"][0]["kind"] == "transfer" and _h16["events"][0]["date"] == "2018-06-21" and _h16["unlinked"]["count"] == 1 and "0512340" in _h16["unlinked"]["ids"]
+      and "1 recorded conveyance supported (2018-06-21)" in _h16["history_note"] and "1 reference unchecked" in _h16["history_note"] and "a title opinion" in _h16["history_note"]
+      and "none yet checked" in _hown["0010020000001"]["history_note"] and "ZQX" not in json.dumps(_h16),
+      "deeds_history: the clerk's row links by the county-scoped instrument number with the legal description corroborating; the film-code reference stays unchecked; no party name is copied")
+_dr.cadio.write(os.path.join(_dt, "Harris.instruments.json"), {"RP-2018-276904": {"county": "Harris", "found": True, "file_no": "RP-2018-276904", "file_date_raw": "06/21/2018", "type_code": "D/T", "_grantors": ["ZQX GRANTOR LP"], "_grantees": ["ZQX GRANTEE"], "_legal": {"Block": "9"}, "source": "test"},
+                                                                 "_meta": {}}, None)
+_hh2 = _dh.build("Harris", _dt)
+_hown2, _ = _dr.cadio.read(os.path.join(_dt, "Harris.ownership.json"))
+check(_hh2["parcels_with_transfer"] == 0 and _hown2["0010020000016"]["conveyances"] == 0 and _hown2["0010020000016"]["events"][0]["kind"] == "encumbrance"
+      and _hown2["0010020000016"]["linked"][0]["confidence"] == "conflict" and _hown2["0010020000016"]["linked"][0]["disagrees_on"] == ["block"]
+      and "not a transfer" in _hown2["0010020000016"]["history_note"] and "DISAGREES" in _hown2["0010020000016"]["events"][0]["support"],
+      "deeds_history: a deed of trust on the same instrument number is an encumbrance, never a transfer, and a disagreeing legal description is kept as a conflict")
+# the stamp pass and the line
+_hh = _dh.build("Harris", _dt)
+_hown, _ = _dr.cadio.read(os.path.join(_dt, "Harris.ownership.json"))
+_dr.cadio.write(os.path.join(_dt, "Harris.instruments.json"), {"RP-2018-276904": {"county": "Harris", "found": True, "file_no": "RP-2018-276904", "file_date_raw": "06/21/2018", "type_code": "W/D", "_grantors": ["ZQX GRANTOR LP"], "_grantees": ["ZQX GRANTEE"], "_legal": {"SubDivAdd": "S S B B ADDITION"}, "source": "test"}, "_meta": {}}, None)
+_dh.build("Harris", _dt)
+_bk = _dbk.run("Harris", cad_dir=_dt)
+_hafter, _ = _dr.cadio.read(os.path.join(_dt, "Harris.json"))
+_s16 = _hafter["0010020000016"]
+check(_bk["status"] == "ok" and _bk["stamped"] == 2 and _bk["with_index_rows"] == 1 and _bk["with_transfers"] == 1
+      and _s16["parcel.deed_refs"] == 2 and _s16["parcel.deed_ref_latest"] == "2018-06-20" and _s16["parcel.deed_ref_latest_kind"] == "cad_sale_date"
+      and _s16["parcel.deed_ref_latest_id"] == "RP-2018-276904" and _s16["parcel.deed_ref_latest_id_kind"] == "instrument_number" and _s16["parcel.deed_index_rows"] == 1
+      and _s16["parcel.deed_transfers"] == 1 and _s16["parcel.deed_latest_transfer"] == "2018-06-21" and _s16["parcel.deed_ref_source"] == "HCAD deeds table"
+      and _s16["parcel.deed_asof"] == "Real_acct_owner.zip, retrieved 2026-09-18" and "a title opinion" in _s16["parcel.deed_history_note"]
+      and _hafter["0010020000001"]["parcel.deed_refs"] == 1 and "parcel.deed_ref_latest" not in _hafter["0010020000001"] and _hafter["0010020000001"]["parcel.deed_index_rows"] == 0
+      and "_legal" not in json.dumps(_s16) and "S S B B" not in json.dumps(_hafter),
+      "deeds_bulk: the stamps carry counts, the latest reference with the district's own date word, the clerk's file number, the linked rows and supported transfers, the as-of — and no legal text")
+_dl = _slines.LINES["deeds"](_s16)
+check(_dl.startswith("2 deed references on the appraisal district's record — latest 2018-06-20 (the district's date of sale, the clerk's file number RP-2018-276904)")
+      and "1 matched to the county clerk's index by instrument number; 1 recorded conveyance supported, the latest filed 2018-06-21" in _dl
+      and _dl.endswith("a district's reference, not a recorded instrument; no document read; not a title opinion or a statement of current ownership")
+      and "none checked against the county clerk's index" in _slines.LINES["deeds"](_hafter["0010020000001"])
+      and _slines.LINES["deeds"]({}) is None and _slines.LINES["deeds"]({"parcel.deed_refs": 0}) is None
+      and "deeds" in _slines.LINES and all(f in _slines.SITE_FIELDS for f in _dbk.FIELDS),
+      "sitelines: the deeds line names the district's reference as a reference, the clerk's row as the support, and never a title; its fields travel with the site document")
+_dl2 = _slines.LINES["deeds"]({"parcel.deed_refs": 1, "parcel.deed_ref_latest": "2011-03-21", "parcel.deed_ref_latest_kind": "cad_recorded_date", "parcel.deed_ref_latest_id": "2011-12345", "parcel.deed_ref_latest_id_kind": "unverified", "parcel.deed_index_rows": 2, "parcel.deed_transfers": 0})
+check("the district's recorded date, identifier 2011-12345 (form not verified against the clerk)" in _dl2 and "no conveyance among them — a deed of trust or other instrument is not a transfer" in _dl2,
+      "sitelines: an unverified identifier form says so, and linked rows without a conveyance say what they are not")
+# the registry: 254 counties, every access class a known word with a next action, the two verified leads as verified
+import yaml as _yaml_d
+_reg = _yaml_d.safe_load(open(os.path.join(_dr.ROOT, "data", "deeds", "clerks.yaml"), encoding="utf-8"))
+check(len(_reg["counties"]) == 254 and all(e["access"] in _dcl.NEXT for e in _reg["counties"].values()) and all(e.get("next_action") for e in _reg["counties"].values())
+      and _reg["counties"]["Harris"]["access"] == "public_index_search" and _reg["counties"]["Travis"]["access"] == "browser_challenge"
+      and _reg["counties"]["Bexar"]["access"] == "robots_disallow" and all(e.get("fips", "").startswith("48") for e in _reg["counties"].values()),
+      "deeds_clerk: the registry holds all 254 counties with a known access class and a next action; Harris verified open, Travis a challenge, the GovOS platform a robots rule")
+_it = _yaml_d.safe_load(open(os.path.join(_dr.ROOT, "data", "deeds", "instrument_types.yaml"), encoding="utf-8"))
+check(all(v["class"] in _dh.TRANSFER for v in _it["harris"].values()) and _it["harris"]["D/T"]["class"] == "deed_of_trust" and _it["harris"]["W/D"]["class"] == "conveyance"
+      and not any(v["class"] == "conveyance" for k, v in _it["harris"].items() if k in ("D/T", "REL", "ASSGN", "EASMT", "LEASE", "LIEN", "AFFT")),
+      "instrument_types: every Harris code carries a class the history builder knows, and no security, release, assignment, easement, lease, lien or affidavit is a conveyance")
+_cov = _dcov.render({"generated": "2026-09-18", "counties_in_registry": 254, "counties_researched": 125, "access_classes": {"unresearched": 129, "robots_disallow": 62}, "counties_ingested": 1,
+                     "counties_not_ingested": {"Bell": "keys_do_not_match"}, "parcels_in_local_index": 100, "counties_in_local_index": 1, "counties_with_a_county_file": 1,
+                     "rows": [{"county": "Harris", "format": "hcad", "parcel_inventory": 2, "parcels_with_refs": 2, "refs": 3, "id_kinds": {"film_code": 1}, "date_kinds": {"cad_sale_date": 2}, "years": {"first": "2012", "last": "2018"},
+                               "parcels_linked": 1, "linked_rows": 1, "parcels_with_transfer": 1, "parcels_multi": 0, "documents_retrieved": 1, "documents_looked_up": 1, "documents_read": 0, "retrieved": "2026-09-18"}],
+                     "totals": {"parcel_inventory_of_ingested": 2, "parcels_with_refs": 2, "refs": 3, "parcels_linked": 1, "linked_rows": 1, "parcels_with_transfer": 1, "parcels_multi": 0, "documents_retrieved": 1, "documents_looked_up": 1, "documents_read": 0}})
+check("| Documents read (image OCR with page evidence) | 0 | 1 retrieved — no image has been retrieved or read |" in _cov and "| Parcels with CAD deed references | 2 | 2 parcels" in _cov
+      and "100 parcels in this box's index, 1 counties (2.0%)" in _cov and "| Harris | hcad | 2 | 2 (100.0%) | 3 |" in _cov and "| Bell | keys_do_not_match |" in _cov,
+      "deeds_coverage: every count names its denominator, documents read is zero and says why, a county not written is listed with its reason")
+_shutil.rmtree(_dt, ignore_errors=True)
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

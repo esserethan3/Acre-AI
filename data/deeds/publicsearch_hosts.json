@@ -1,0 +1,272 @@
+{
+ "_about": "Which <county>.tx.publicsearch.us hosts resolve and answer 200 (GovOS Public Search). One HEAD-equivalent GET of the home page per county; robots.txt on the platform reads 'Allow: /$ / Disallow: /' (checked on bexar, dallas and tarrant hosts).",
+ "checked": "2026-09-18",
+ "hosts": {
+  "Anderson": {
+   "host": "anderson.tx.publicsearch.us",
+   "status": 200,
+   "title": ""
+  },
+  "Bee": {
+   "host": "bee.tx.publicsearch.us",
+   "status": 200,
+   "title": ""
+  },
+  "Bell": {
+   "host": "bell.tx.publicsearch.us",
+   "status": 200,
+   "title": ""
+  },
+  "Bexar": {
+   "host": "bexar.tx.publicsearch.us",
+   "status": 200,
+   "title": ""
+  },
+  "Blanco": {
+   "host": "blanco.tx.publicsearch.us",
+   "status": 200,
+   "title": ""
+  },
+  "Brazos": {
+   "host": "brazos.tx.publicsearch.us",
+   "status": 200,
+   "title": ""
+  },
+  "Brewster": {
+   "host": "brewster.tx.publicsearch.us",
+   "status": 200,
+   "title": ""
+  },
+  "Burleson": {
+   "host": "burleson.tx.publicsearch.us",
+   "status": 200,
+   "title": ""
+  },
+  "Cameron": {
+   "host": "cameron.tx.publicsearch.us",
+   "status": 200,
+   "title": ""
+  },
+  "Chambers": {
+   "host": "chambers.tx.publicsearch.us",
+   "status": 200,
+   "title": ""
+  },
+  "Cochran": {
+   "host": "cochran.tx.publicsearch.us",
+   "status": 200,
+   "title": ""
+  },
+  "Coleman": {
+   "host": "coleman.tx.publicsearch.us",
+   "status": 200,
+   "title": ""
+  },
+  "Collin": {
+   "host": "collin.tx.publicsearch.us",
+   "status": 200,
+   "title": ""
+  },
+  "Dallas": {
+   "host": "dallas.tx.publicsearch.us",
+   "status": 200,
+   "title": ""
+  },
+  "Denton": {
+   "host": "denton.tx.publicsearch.us",
+   "status": 200,
+   "title": ""
+  },
+  "Freestone": {
+   "host": "freestone.tx.publicsearch.us",
+   "status": 200,
+   "title": ""
+  },
+  "Gillespie": {
+   "host": "gillespie.tx.publicsearch.us",
+   "status": 200,
+   "title": ""
+  },
+  "Goliad": {
+   "host": "goliad.tx.publicsearch.us",
+   "status": 200,
+   "title": ""
+  },
+  "Grayson": {
+   "host": "grayson.tx.publicsearch.us",
+   "status": 200,
+   "title": ""
+  },
+  "Grimes": {
+   "host": "grimes.tx.publicsearch.us",
+   "status": 200,
+   "title": ""
+  },
+  "Hidalgo": {
+   "host": "hidalgo.tx.publicsearch.us",
+   "status": 200,
+   "title": ""
+  },
+  "Hockley": {
+   "host": "hockley.tx.publicsearch.us",
+   "status": 200,
+   "title": ""
+  },
+  "Jefferson": {
+   "host": "jefferson.tx.publicsearch.us",
+   "status": 200,
+   "title": ""
+  },
+  "Jim Hogg": {
+   "host": "jimhogg.tx.publicsearch.us",
+   "status": 200,
+   "title": ""
+  },
+  "Jim Wells": {
+   "host": "jimwells.tx.publicsearch.us",
+   "status": 200,
+   "title": ""
+  },
+  "Johnson": {
+   "host": "johnson.tx.publicsearch.us",
+   "status": 200,
+   "title": ""
+  },
+  "Kendall": {
+   "host": "kendall.tx.publicsearch.us",
+   "status": 200,
+   "title": ""
+  },
+  "Leon": {
+   "host": "leon.tx.publicsearch.us",
+   "status": 200,
+   "title": ""
+  },
+  "Live Oak": {
+   "host": "liveoak.tx.publicsearch.us",
+   "status": 200,
+   "title": ""
+  },
+  "Llano": {
+   "host": "llano.tx.publicsearch.us",
+   "status": 200,
+   "title": ""
+  },
+  "Madison": {
+   "host": "madison.tx.publicsearch.us",
+   "status": 200,
+   "title": ""
+  },
+  "Matagorda": {
+   "host": "matagorda.tx.publicsearch.us",
+   "status": 200,
+   "title": ""
+  },
+  "Medina": {
+   "host": "medina.tx.publicsearch.us",
+   "status": 200,
+   "title": ""
+  },
+  "Midland": {
+   "host": "midland.tx.publicsearch.us",
+   "status": 200,
+   "title": ""
+  },
+  "Milam": {
+   "host": "milam.tx.publicsearch.us",
+   "status": 200,
+   "title": ""
+  },
+  "Montgomery": {
+   "host": "montgomery.tx.publicsearch.us",
+   "status": 200,
+   "title": ""
+  },
+  "Nacogdoches": {
+   "host": "nacogdoches.tx.publicsearch.us",
+   "status": 200,
+   "title": ""
+  },
+  "Nueces": {
+   "host": "nueces.tx.publicsearch.us",
+   "status": 200,
+   "title": ""
+  },
+  "Potter": {
+   "host": "potter.tx.publicsearch.us",
+   "status": 200,
+   "title": ""
+  },
+  "Reagan": {
+   "host": "reagan.tx.publicsearch.us",
+   "status": 200,
+   "title": ""
+  },
+  "Red River": {
+   "host": "redriver.tx.publicsearch.us",
+   "status": 200,
+   "title": ""
+  },
+  "Reeves": {
+   "host": "reeves.tx.publicsearch.us",
+   "status": 200,
+   "title": ""
+  },
+  "Refugio": {
+   "host": "refugio.tx.publicsearch.us",
+   "status": 200,
+   "title": ""
+  },
+  "Rusk": {
+   "host": "rusk.tx.publicsearch.us",
+   "status": 200,
+   "title": ""
+  },
+  "San Patricio": {
+   "host": "sanpatricio.tx.publicsearch.us",
+   "status": 200,
+   "title": ""
+  },
+  "Smith": {
+   "host": "smith.tx.publicsearch.us",
+   "status": 200,
+   "title": ""
+  },
+  "Starr": {
+   "host": "starr.tx.publicsearch.us",
+   "status": 200,
+   "title": ""
+  },
+  "Tarrant": {
+   "host": "tarrant.tx.publicsearch.us",
+   "status": 200,
+   "title": ""
+  },
+  "Walker": {
+   "host": "walker.tx.publicsearch.us",
+   "status": 200,
+   "title": ""
+  },
+  "Williamson": {
+   "host": "williamson.tx.publicsearch.us",
+   "status": 200,
+   "title": ""
+  },
+  "Wilson": {
+   "host": "wilson.tx.publicsearch.us",
+   "status": 200,
+   "title": ""
+  },
+  "Young": {
+   "host": "young.tx.publicsearch.us",
+   "status": 200,
+   "title": ""
+  },
+  "Zapata": {
+   "host": "zapata.tx.publicsearch.us",
+   "status": 200,
+   "title": ""
+  }
+ },
+ "robots": "User-agent: *\nAllow: /$\nDisallow: /"
+}

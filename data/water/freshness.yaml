@@ -138,6 +138,12 @@ stores:
     basis_note: "the Drought Monitor publishes each Thursday"
     recheck_days: 7
     builder: "python3 platform/bulk/build_drought.py"
+  drought_history.json:
+    source: US Drought Monitor county statistics, the whole record from 2000
+    source_cadence: "one new map a week"
+    basis: source states
+    recheck_days: 90
+    builder: "python3 platform/bulk/build_drought_history.py"
   flood_stages.json:
     source: NWS flood categories for Texas gauges
     source_cadence: "changed when a gauge's categories are revised, not on a schedule"

@@ -26,6 +26,7 @@ import gauges                                                              # noq
 import reservoirs                                                          # noqa: E402
 import reservoirhist                                                       # noqa: E402
 import drought                                                             # noqa: E402
+import droughthistory                                                      # noqa: E402
 import impaired                                                            # noqa: E402
 import rainfall                                                            # noqa: E402
 import springs                                                             # noqa: E402
@@ -2018,9 +2019,14 @@ def drought_line(r: dict) -> str | None:
         trend = ("deepened" if b > a else "eased" if b < a else "held") + f" since the map of {st['earliest_map'][:4]}-{st['earliest_map'][4:6]}-{st['earliest_map'][6:]} ({st['weeks']} weekly maps)"
     else:
         trend = "one weekly map held, no trend"
+    # THE WEEK, THEN THE QUARTER-CENTURY. Everything above is this week's map and
+    # the quarter behind it, which is the wrong time-scale for someone deciding
+    # whether to hold a tract for twenty years. droughthistory adds how often it
+    # is dry here across the whole Drought Monitor record.
     return (head + (f" — shares of the county's area: {shares}" if shares else "") + f" — {trend}"
             f" (US Drought Monitor county statistics, read {drought.meta().get('retrieved') or 'undated'}) — a county-scale weekly map, not a measurement at this parcel; "
-            "it says nothing about a well, a right or a reservoir here")
+            "it says nothing about a well, a right or a reservoir here"
+            + droughthistory.clause(county))
 
 
 def impaired_line(r: dict) -> str | None:

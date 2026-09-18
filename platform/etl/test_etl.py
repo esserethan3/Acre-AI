@@ -15854,6 +15854,133 @@ if os.path.exists(_ccp):
     check(_lad == sorted(_lad, reverse=True) and _lad[0] > _lad[2],
           f"counties with a gauge >= with a fitted trend >= with a detectable one, and they differ ({_lad})")
 
+# ================================================================ drought history: how often it is dry here, not whether it is dry now
+# The drought line reported this week's map and the quarter behind it. That is
+# the wrong time-scale for a twenty-year hold, and the whole record was being
+# discarded a quarter at a time. The ways to overclaim from a 26-year record are
+# specific: presenting it as the worst drought (it starts in 2000, after the
+# 1950s drought of record), presenting a share of past weeks as a probability,
+# or reading two windows side by side as a trend.
+print("drought history")
+import importlib as _il_dh
+_dh = _il_dh.import_module("droughthistory")
+_dhm = _dh.meta()
+_dhp = os.path.join(_REPO, "data", "water", "drought_history.json")
+check(bool(_dhm), "the drought history store loads")
+
+if _dhm:
+    check(_dhm.get("counties") == 254, f"all 254 counties carry a record ({_dhm.get('counties')})")
+    check((_dhm.get("years_read") or [0])[0] == 2000,
+          f"the record starts at the Drought Monitor's own first year ({(_dhm.get('years_read') or [None])[0]})")
+    # THE CAVEAT THAT MATTERS MOST IN TEXAS.
+    check("1950s" in (_dhm.get("THE_RECORD_BEGINS_IN_2000") or ""),
+          "  and the store says outright that the 1950s drought of record is not in it")
+    check("not the chance of drought" in (_dhm.get("a_share_of_past_weeks_is_not_a_probability") or ""),
+          "  and that a share of past weeks is exposure, not a probability")
+    check("not an instrument reading" in (_dhm.get("what_the_drought_monitor_is") or ""),
+          "  and that the Monitor is an assessment, not an instrument")
+    # THE TWO RULES MUST AGREE IN BEHAVIOUR, not just in prose. The history and
+    # this week's status sit in one sentence on the same line; if they applied
+    # different thresholds the sentence would compare two incomparable numbers.
+    # So the check re-derives the current week's level from the raw shares using
+    # the history builder's own threshold and asks whether drought.status agrees
+    # on every county.
+    import importlib as _il_dr
+    _dr = _il_dr.import_module("drought")
+    _lv = ("D0", "D1", "D2", "D3", "D4")
+
+    def _worst_at(cum, floor):
+        out = None
+        for k in _lv:
+            if float(cum.get(k) or 0) >= floor:
+                out = k
+        return out
+
+    _dj = os.path.join(_REPO, "data", "water", "drought.json")
+    if os.path.exists(_dj):
+        with open(_dj, encoding="utf-8") as _fh:
+            _djd = json.load(_fh) or {}
+        _disagree = []
+        for _fips, _rec in (_djd.get("counties") or {}).items():
+            _wk = _rec.get("weeks") or {}
+            if not _wk:
+                continue
+            _last = max(_wk)
+            _st = _dr.status(_rec.get("county"))
+            if not _st:
+                continue
+            if _worst_at(_wk[_last].get("cumulative") or {}, 50.0) != _st.get("worst"):
+                _disagree.append(_rec.get("county"))
+        check(not _disagree,
+              f"the history's half-the-county threshold reproduces drought.status on every county "
+              f"({len(_disagree)} disagree: {_disagree[:4]})")
+    check("50%" in (_dhm.get("the_rule") or "") and "same rule drought.json uses" in (_dhm.get("the_rule") or ""),
+          "  and the history store records that the rule is deliberately the same one")
+
+with open(_dhp, encoding="utf-8") as _fh:
+    _dhd = json.load(_fh)
+_dhc = _dhd["counties"]
+
+# THE SHARES MUST NEST: at D0 or worse >= at D1 or worse >= ... A build that
+# broke that would be reporting more weeks in extreme drought than in any
+# drought at all.
+_bad = []
+for fips, r in _dhc.items():
+    sh = r["full"]["share_at_or_worse"]
+    seq = [sh[k] for k in ("D0", "D1", "D2", "D3", "D4")]
+    if seq != sorted(seq, reverse=True):
+        _bad.append((r["county"], seq))
+    if not all(0.0 <= v <= 1.0 for v in seq):
+        _bad.append((r["county"], "out of range"))
+    for k in ("longest_run_D2_plus", "longest_run_D3_plus"):
+        run = r.get(k)
+        if run and run["weeks"] > r["full"]["weeks"]:
+            _bad.append((r["county"], f"{k} longer than the record"))
+    if (r.get("longest_run_D3_plus") or {}).get("weeks", 0) > (r.get("longest_run_D2_plus") or {}).get("weeks", 10**9):
+        _bad.append((r["county"], "a D3+ spell longer than its own D2+ spell"))
+check(not _bad, f"every county's shares nest and its spells fit inside its record ({_bad[:4]})")
+
+# THE VALIDATION AGAINST WHAT TEXAS ACTUALLY DID. 2011 is the worst single-year
+# drought in the state's modern record, and it should dominate the "deepest
+# level first reached" dates. Presidio in the far west should carry far more
+# exposure than Harris on the coast.
+_y2011 = sum(1 for r in _dhc.values() if str(r.get("worst_level_first_reached") or "").startswith("2011"))
+check(_y2011 >= 80, f"2011 is where most counties first hit their deepest level ({_y2011} of 254)")
+_pres = next((r for r in _dhc.values() if r["county"] == "Presidio"), None)
+_harr = next((r for r in _dhc.values() if r["county"] == "Harris"), None)
+if _pres and _harr:
+    check(_pres["full"]["share_at_or_worse"]["D2"] > _harr["full"]["share_at_or_worse"]["D2"] * 2,
+          f"the Trans-Pecos carries far more severe-drought exposure than the upper coast "
+          f"({_pres['full']['share_at_or_worse']['D2']:.2f} vs {_harr['full']['share_at_or_worse']['D2']:.2f})")
+
+# THE CLAUSE.
+_dhcl = _dh.clause("Presidio")
+check("Drought Monitor record" in _dhcl and "severe or worse" in _dhcl,
+      "the clause gives the county's exposure over the whole record")
+check("THE RECORD BEGINS IN 2000" in _dhcl and "1950s drought of record" in _dhcl,
+      "  and repeats the 2000 start and the missing drought of record")
+check("exposure, not the probability" in _dhcl,
+      "  and refuses to let a past share read as a future probability")
+check("not a trend" in _dhcl,
+      "  and refuses to let the two windows read as a trend")
+check(_dh.clause("Nowhere") == "" and _dh.clause(None) == "",
+      "  no county, no clause")
+# AND IT REACHES THE SITE LINE.
+_dl = _slg.LINES["drought"]({"parcel.county": "Presidio"}) or ""
+check("Drought Monitor record" in _dl and "weekly maps" in _dl,
+      "the drought site line carries the history after this week's map")
+
+# RESEARCHED IS NOT FOUND. Every county has the record; far fewer have the
+# finding, and the matrix must keep those apart.
+if os.path.exists(_ccp):
+    with open(_ccp, encoding="utf-8") as _fh:
+        _cc2 = json.load(_fh)
+    _pd2 = (_cc2.get("meta") or {}).get("per_dataset") or {}
+    _held = (_pd2.get("drought_history_weeks") or {}).get("counties", 0)
+    _found = (_pd2.get("drought_D2_quarter_of_weeks") or {}).get("counties", 0)
+    check(_held == 254 and 0 < _found < _held,
+          f"every county holds the record ({_held}) and far fewer carry the finding ({_found})")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

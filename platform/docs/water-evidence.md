@@ -1318,6 +1318,60 @@ eight dimension values while reporting different volumes occur in the
 source, so the report is summarising a finer record it does not export.
 No unique key is invented here to paper over that.
 
+## Drought exposure — how often it is dry here, not whether it is dry now
+
+**Source.** The same US Drought Monitor county-statistics service that already
+backed the current-status line, requested a calendar year at a time and cached
+under `data/water/raw/usdm_history/` (~32 MB, not committed).
+254 counties x 1,394 weekly maps,
+2000–2026.
+
+**The gap this closed.** `drought.json` keeps the latest map and the twelve
+before it, which answers "is this county dry now and is it deepening". That is
+the wrong time-scale for someone deciding whether to hold a tract for twenty
+years, and the rest of a quarter-century of weekly maps was being discarded a
+quarter at a time.
+
+**The rule is deliberately the one already in use** — a county counts as being
+at a level on a week when that level *or worse* covers at least half its area,
+read off the service's cumulative statistics. A different rule here would put
+two incomparable numbers in one sentence on the same line. A test does not take
+that on trust from the prose: it re-derives the current-status store's answer
+from the raw shares using this builder's threshold and requires agreement on
+every one of the 254 counties.
+
+**The caveat that matters most in Texas.** The record begins in 2000. Texas
+water planning is built on the drought of record, which for most of the state
+is the 1950s, and no 1950s week is here. A county whose worst week in this
+store is 2011 has had its worst drought *since 2000* characterised, not its
+worst drought. And every Texas county reached D4 at some point in this period,
+so "has it ever been in exceptional drought" does not distinguish one county
+from another at all — the **share of weeks** does, which is why the clause leads
+with it.
+
+**A share of past weeks is not a probability.** The figures are exposure over a
+fixed past period. They are not the chance of drought next year and nothing here
+is a climate projection. The last ten years are reported beside the whole record
+so a reader can see the difference, and the clause says in so many words that
+two shares are not a trend and no significance is claimed for the gap.
+
+**Researched is not found**, and the county matrix keeps them apart: all
+254 counties hold the record;
+95 have actually spent a quarter of
+it or more at severe drought or worse.
+
+**Validation.** 130 of 254 counties first reached their deepest level in 2011,
+the worst single-year drought in the state's modern record; Travis first reached
+D4 in December 2008, the Central Texas drought of 2008–09. Presidio in the
+Trans-Pecos carries 34% of weeks at D2 or worse against Harris's 10% on the
+upper coast, and its longest unbroken severe spell is the 143 weeks running from
+August 2023. The signal is the state's actual drought history.
+
+**What it is not.** A weekly expert assessment of a county-sized area,
+synthesising precipitation, soil moisture, streamflow, reservoir and impact
+indicators. Not an instrument reading, not a measurement at any parcel, and it
+says nothing about a particular well, right or reservoir.
+
 ## Streamflow trend — whether the river is carrying less than it used to
 
 **Source.** The same USGS NWIS annual-statistics pull that already backed the

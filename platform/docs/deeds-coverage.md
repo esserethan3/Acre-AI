@@ -6,11 +6,11 @@ Generated 2026-09-18 by `platform/etl/deeds_coverage.py`. Every count names its 
 |---|---:|---|
 | Counties researched (clerk registry) | 125 | 254 counties in `data/deeds/clerks.yaml` |
 | Counties with CAD deed references ingested | 45 | 253 counties with a parcel file on this box (254 in Texas) |
-| Parcels with CAD deed references | 3,703,895 | 4,483,570 parcels in the ingested counties' files (82.6%); 8,281,170 parcels in this box's index, 87 counties (44.7%) |
-| Parcels linked to at least one clerk index row | 365 | 3,703,895 parcels with references (0.0%); 8,281,170 in this box's index (0.0%) |
+| Parcels with CAD deed references | 3,703,895 | 4,483,570 parcels in the ingested counties' files (82.6%); 12,461,694 parcels in this box's index, 253 counties (29.7%) |
+| Parcels linked to at least one clerk index row | 365 | 3,703,895 parcels with references (0.0%); 12,461,694 in this box's index (0.0%) |
 | Documents retrieved (clerk index rows, index only) | 300 | 301 instruments looked up; 5,734,795 CAD references held |
 | Documents read (image OCR with page evidence) | 0 | 300 retrieved — no image has been retrieved or read |
-| Parcels with two or more supported transfers | 4 | 365 linked parcels; 8,281,170 in this box's index |
+| Parcels with two or more supported transfers | 4 | 365 linked parcels; 12,461,694 in this box's index |
 
 Access classes across the registry: unresearched 129, robots_disallow 62, vendor_unverified 49, vendor_login 12, public_index_search 1, browser_challenge 1.
 

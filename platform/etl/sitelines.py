@@ -54,6 +54,7 @@ import waterloss                                                            # no
 import conservation                                                         # noqa: E402
 import wateruse                                                           # noqa: E402
 import gwpumpage                                                          # noqa: E402
+import entitypumpage                                                      # noqa: E402
 import usgsgw                                                             # noqa: E402
 import wqp                                                                # noqa: E402
 import flowstats                                                          # noqa: E402
@@ -2178,6 +2179,27 @@ def groundwater_pumpage_line(r: dict) -> str | None:
     return gwpumpage.line(str(cty), aqs)
 
 
+def entity_pumpage_line(r: dict) -> str | None:
+    """Who reported pumping the county's groundwater (entitypumpage.py over
+    data/water/entity_pumpage.json, read at render time from parcel.county and
+    the parcel's aquifer names): how many surveyed entities reported, the
+    volume they reported, the largest single reporter and its share, and the
+    part of the county's total that is TWDB's own non-surveyed estimate rather
+    than anybody's filing.
+
+    The pumpage line above says HOW MUCH came out of the aquifer. This says WHO
+    reported taking it and how concentrated they are — a different question for
+    a buyer, because it is who else already draws on the same water. A report of
+    withdrawal, never a permit, a right, modelled demand or available capacity,
+    and never joined to a public water system, because the survey's SurveyNo is
+    not a PWS number and no authoritative crosswalk is held."""
+    cty = r.get("parcel.county")
+    if not _named(cty):
+        return None
+    aqs = " / ".join(str(r.get(k) or "") for k in ("parcel.major_aquifer", "parcel.minor_aquifer") if r.get(k))
+    return entitypumpage.line(str(cty), aqs)
+
+
 def water_plan_line(r: dict) -> str | None:
     """The county's 2022 State Water Plan projections (waterplan.py, read at
     render time from parcel.county): total demand and identified need in
@@ -2690,6 +2712,7 @@ LINES = {
     "water_system": water_system_line,
     "water_use": water_use_line,
     "groundwater_pumpage": groundwater_pumpage_line,
+    "entity_pumpage": entity_pumpage_line,
     "usgs_groundwater": usgs_groundwater_line,
     "water_plan": water_plan_line,
     "gauge": gauge_line,

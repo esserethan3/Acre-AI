@@ -42,6 +42,7 @@ import swqm                                                                # noq
 import dfc                                                                 # noqa: E402
 import dfcreports                                                          # noqa: E402
 import gwdbwell                                                            # noqa: E402
+import gwdbchem                                                            # noqa: E402
 import soilwater                                                           # noqa: E402
 import districtorders                                                      # noqa: E402
 import aquifercondition                                                     # noqa: E402
@@ -964,6 +965,11 @@ def groundwater_evidence_line(r: dict) -> str | None:
                 s += " — " + "; ".join(flags)
             if r.get("parcel.gw_quality_well") != r.get("parcel.gw_level_well"):
                 s += gwdbwell.clause(r.get("parcel.gw_quality_well"), "the sampled well")
+            # HARDNESS AND SULFATE ARE THE TWO TWDB MEASURES MOST, and neither
+            # had a parcel field. They and the rest of the panel come from the
+            # store at render time (gwdbchem.py), off the well number already
+            # stamped, so no county file had to be rewritten to say them.
+            s += gwdbchem.clause(r.get("parcel.gw_quality_well"), "the sampled well")
             bits.append(s)
     y = r.get("parcel.gw_yield_gpm")
     if y is not None:

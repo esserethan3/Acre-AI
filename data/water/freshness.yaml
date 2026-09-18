@@ -73,6 +73,12 @@ stores:
     basis: undeclared
     recheck_days: 180
     builder: "python3 platform/bulk/build_gwdb_lithology.py"
+  gwdb_chemistry.json:
+    source: TWDB Groundwater Database, full download
+    source_cadence: undeclared
+    basis: undeclared
+    recheck_days: 180
+    builder: "python3 platform/bulk/build_gwdb_chemistry.py"
   gwdb_welltest.json:
     source: TWDB Groundwater Database, WellTest table
     source_cadence: undeclared

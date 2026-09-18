@@ -16224,6 +16224,76 @@ if os.path.exists(_dry):
     check("091026-01" not in _drs,
           "the temporary order is NOT written into district_rules.yaml, which holds standing rules")
 
+# ================================================================ GWDB well chemistry: the panel the parcel pass never carried
+# Hardness and sulfate are the two most-measured parameters in the whole
+# Groundwater Database and neither had a parcel field. They are read at render
+# time off the well number the parcel already cites, so nothing had to be
+# re-stamped. The checks that matter are the ones about what a NON-DETECT is,
+# because two thirds of everything GWDB holds on arsenic is one.
+import gwdbchem as _gc                                                   # noqa: E402
+_gcm = _gc.meta()
+_gcw = _gc._load().get("wells") or {}
+
+check(_gcm.get("wells", 0) >= 50_000 and len(_gcw) == _gcm["wells"],
+      f"the chemistry store holds a panel for {_gcm.get('wells', 0):,} wells")
+_hard = sum(1 for v in _gcw.values() if "hardness" in (v.get("a") or {}))
+_sulf = sum(1 for v in _gcw.values() if "sulfate" in (v.get("a") or {}))
+_tds = sum(1 for v in _gcw.values() if "tds" in (v.get("a") or {}))
+check(_hard > _tds and _sulf > _tds,
+      f"  hardness ({_hard:,}) and sulfate ({_sulf:,}) each reach MORE wells than TDS ({_tds:,}) — "
+      f"which is why their absence mattered")
+
+# A CENSORED RESULT IS NOT A MEASUREMENT. Structurally enforced: there is no
+# value key on one, so nothing downstream can read a number out of it at all.
+_bad_v = [(k, a) for k, v in _gcw.items() for a, r in (v.get("a") or {}).items() if r.get("lt") and "v" in r]
+check(not _bad_v, f"no censored result carries a value — a reporting limit cannot be read as a concentration ({_bad_v[:2]})")
+_bad_nd = [(k, a) for k, v in _gcw.items() for a, r in (v.get("a") or {}).items()
+           if r.get("nd") and ("v" in r or "limit" in r)]
+check(not _bad_nd, f"  a result reported absent with no limit carries neither a value nor a limit ({_bad_nd[:2]})")
+_zeros = [(k, a) for k, v in _gcw.items() for a, r in (v.get("a") or {}).items()
+          if (r.get("lt") or r.get("nd")) and r.get("v") == 0]
+check(not _zeros, f"  and none of them was written as zero, which would read as a clean result ({_zeros[:2]})")
+
+# The rendered wording, on real wells.
+_par = _gc.clause("1041604", "the sampled well")
+check("hardness 327 mg/L as CaCO3" in _par and "very hard" in _par,
+      "the clause prints hardness with its class")
+check("naming convention and not a standard" in _par,
+      "  and says the hardness class is a convention, not a standard anyone must meet")
+check("iron not found above a reporting limit of 30 µg/L" in _par,
+      "  a non-detect reads as a reporting limit, not as the number and not as zero")
+check(" 0 µg/L" not in _par and "iron 30" not in _par,
+      "  ...and the limit is never printed as though it were the measurement")
+
+# ONLY A MEASURED VALUE CAN EXCEED A STANDARD. Well 3213403's iron was not
+# found at a limit of 900 µg/L, which is three times the 300 µg/L secondary
+# standard. The laboratory could not have SEEN an exceedance at that limit, so
+# claiming one would invent a finding out of an insensitive test.
+_lim = _gc.clause("3213403")
+check("iron not found above a reporting limit of 900 µg/L" in _lim,
+      "a reporting limit three times a standard is still reported as a limit")
+check("iron is above" not in _lim,
+      "  and it never becomes an exceedance — an insensitive test is not a finding")
+
+# ...while a real measurement over a standard does say so, and says which kind.
+_ex = _gc.clause("3207201")
+check("sulfate is above the 250 secondary standard (taste and appliances, not health)" in _ex.lower()
+      or "sulfate is above the 250 secondary standard" in _ex,
+      f"a measured sulfate over the secondary standard is named, as a secondary standard")
+check("primary" not in _ex.lower(),
+      "  and a taste standard is never called a health limit")
+
+# The panel never repeats what the parcel already stamps, or the line would
+# print every reading twice and could disagree with itself.
+for _a in _gc.ALREADY_STAMPED:
+    check(_a not in [k for k, _ in _gc.SHOW],
+          f"  the panel does not repeat {_a}, which the parcel pass stamps")
+
+check(_gc.clause("no-such-well") == "" and _gc.clause(None) == "" and _gc.clause("") == "",
+      "  an unknown well adds nothing rather than raising")
+check("not a test of any parcel" in (_gcm.get("this_is_one_well_not_this_property") or ""),
+      "  and the store states that a panel belongs to a well, never to a property")
+
 # ================================================================ the GWDB reader: one physical line is one record
 # The defect this guards against destroyed 143,223 of 5,694,082 records without
 # raising anything: build_gwdb._rows read TWDB's pipe-delimited files with the

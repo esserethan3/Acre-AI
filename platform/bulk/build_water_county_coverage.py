@@ -48,6 +48,9 @@ DATASETS = (   # key, label, store file, how the county is found
      "gw_levels_county.json", "county field"),
     ("gwdb_construction", "GWDB wells with a construction record", "gwdb_construction.json", "county field"),
     ("gwdb_lithology", "GWDB wells with a driller's log", "gwdb_lithology.json", "county field"),
+    ("gwdb_chemistry", "GWDB wells with a chemistry panel", "gwdb_chemistry.json", "county field"),
+    ("gwdb_hardness", "GWDB wells with a hardness result", "gwdb_chemistry.json", "county field"),
+    ("gwdb_sulfate", "GWDB wells with a sulfate result", "gwdb_chemistry.json", "county field"),
     ("gwdb_welltest", "GWDB wells with a recorded well test", "gwdb_welltest.json", "county field"),
     ("sdr_tech_wells", "driller-report wells with a level, test or strata record", "sdr_tech.json", "county field"),
     ("pumpage_entities", "entities the water use survey records pumping groundwater here",
@@ -230,6 +233,18 @@ def count(cs: Counties) -> tuple[dict, dict]:
     d = _load("gwdb_lithology.json")
     for w in ((d or {}).get("wells") or {}).values():
         add("gwdb_lithology", cs.named(w.get("county")))
+    # Three rows off one store, because "the well has a panel" and "the well
+    # has the constituent you asked about" are different coverage questions and
+    # collapsing them would overstate both.
+    d = _load("gwdb_chemistry.json")
+    for w, rec in (d.get("wells") or {}).items():
+        cty = cs.named(rec.get("c"))
+        add("gwdb_chemistry", cty)
+        panel = rec.get("a") or {}
+        if "hardness" in panel:
+            add("gwdb_hardness", cty)
+        if "sulfate" in panel:
+            add("gwdb_sulfate", cty)
     d = _load("gwdb_welltest.json")
     for cty in ((d or {}).get("well_county") or {}).values():
         add("gwdb_welltest", cs.named(cty))

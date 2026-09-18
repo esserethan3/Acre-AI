@@ -10,13 +10,13 @@ Three dates, kept apart:
 
 A store can be retrieved today and still hold data that ends in 2024. A recheck interval is this platform's decision about how often to look; it is not a promise by the source, and for several sources it is deliberately far longer than the source's own cadence.
 
-**Every store file in the estate is accounted for.** 84 declarations naming 94 files — a declaration is an ACQUISITION and a file is a file. One pull often lands as several: the GWDB download is seven files under data/gwdb/, and declaring each would report seven sources where there is one. Every store file the estate holds is accounted for either by its own declaration or by another declaration's also_files, and the builder walks the disk and refuses to write this page while any file is not. How many of those files a given checkout actually has varies -- several are gitignored -- so this page counts what the declarations name, which does not. An undeclared file stops this page being written rather than being left out of it.
+**Every store file in the estate is accounted for.** 85 declarations naming 95 files — a declaration is an ACQUISITION and a file is a file. One pull often lands as several: the GWDB download is seven files under data/gwdb/, and declaring each would report seven sources where there is one. Every store file the estate holds is accounted for either by its own declaration or by another declaration's also_files, and the builder walks the disk and refuses to write this page while any file is not. How many of those files a given checkout actually has varies -- several are gitignored -- so this page counts what the declarations name, which does not. An undeclared file stops this page being written rather than being left out of it.
 
 | Status | Stores | Meaning |
 |---|---:|---|
 | NO_DATE | 2 | the store records no date to measure from |
 | UNDECLARED | 24 | no cadence established for the source yet — the interval is a default, not a finding |
-| FRESH | 50 | rechecked inside its interval |
+| FRESH | 51 | rechecked inside its interval |
 | ONE_OFF | 7 | a closed archive; never stale, only superseded |
 | DERIVED | 1 | built here from the other stores |
 
@@ -96,6 +96,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `usgs_gwlevels.json` | FRESH | continuous for recorder sites, per visit for field measurements | source states | — | 2026-09-16 | 2 | 90 |
 | `wam.json` | FRESH | irregular. Every deck held carries a run date of 10/1/2023, so the suite is restated together rather than basin by basin; several decks say in their own title lines that revisions are pending — Cypress states the period of record is being extended and a revised version will be posted, and two say they are subject to revision as new permits and amendments are added | source states | — | 2026-09-18 | 0 | 180 |
 | `water_loss.json` | FRESH | audits are filed on a statutory cycle; the published set grows each year | source states | — | 2026-09-16 | 2 | 180 |
+| `water_rights_use.json` | FRESH | closed | source states | — | 2026-09-18 | 0 | 365 |
 | `water_use.json` | FRESH | annual | observed | — | 2026-09-16 | 2 | 90 |
 | `water_use_sources.json` | FRESH | annual | observed | — | 2026-09-16 | 2 | 90 |
 | `wqp_results.json` | FRESH | continuous; agencies submit on their own schedules | source states | — | 2026-09-16 | 2 | 180 |
@@ -121,7 +122,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 
 ## Cadences still to establish
 
-26 of 84. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
+26 of 85. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
 
 - `ccn_release.json` — PUC certificate of convenience and necessity releases
 - `district_fee_requests.json` — derived from district_fees.json and district_fee_docs.json; nothing is fetched or sent
@@ -234,6 +235,7 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 | `usgs_gwlevels.json` | `python3 platform/bulk/build_usgs_gwlevels.py` |
 | `wam.json` | `python3 platform/bulk/build_wam.py` |
 | `water_loss.json` | `python3 platform/bulk/build_water_loss.py` |
+| `water_rights_use.json` | `python3 platform/bulk/build_water_rights_use.py` |
 | `water_use.json` | `python3 platform/bulk/build_water_use.py` |
 | `water_use_sources.json` | `python3 platform/bulk/build_water_use_sources.py --fetch --build` |
 | `wqp_results.json` | `python3 platform/bulk/build_wqp_results.py` |

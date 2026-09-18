@@ -21,6 +21,7 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..",
 import landtax                                                             # noqa: E402
 import mag                                                                 # noqa: E402
 import waterrights                                                         # noqa: E402
+import waterrightsuse                                                      # noqa: E402
 import ccnrelease                                                          # noqa: E402
 import gauges                                                              # noqa: E402
 import reservoirs                                                          # noqa: E402
@@ -1876,7 +1877,11 @@ def surface_rights_line(r: dict) -> str | None:
     issue date, the authorized diversion as the sum of its authorization
     lines, uses, priority date or Rio Grande class, basin, watermaster area.
     A neighbour's right: it confers nothing on this parcel, and the line
-    says so every time."""
+    says so every time. After the terms, what the holder REPORTED diverting
+    under the right (waterrightsuse.py over data/water/water_rights_use.json:
+    TCEQ's water use data files, the annual self-reported return, published
+    through 2014 — reported use beside authorized use, never a measurement,
+    and a year with no report never read as a year of no use)."""
     m, rid = _num(r.get("parcel.water_right_m")), r.get("parcel.water_right_id")
     if m is None:
         return None
@@ -1909,7 +1914,8 @@ def surface_rights_line(r: dict) -> str | None:
     if e.get("wm_area"):
         bits.append("not in a watermaster area" if "NOT IN" in str(e["wm_area"]).upper() else f"{str(e['wm_area']).title()} watermaster area")
     return (head + ": " + ", ".join(bits) + f" (TCEQ water-rights database, {d.get('vintage') or 'undated'}) — a right held by its holder at its own point; "
-            "it confers nothing on this parcel, and whether water is available to appropriate or a right is for sale is a TCEQ and Water Availability Model question")
+            "it confers nothing on this parcel, and whether water is available to appropriate or a right is for sale is a TCEQ and Water Availability Model question"
+            + waterrightsuse.clause(d.get("number")))
 
 
 def watermaster_line(r: dict) -> str | None:

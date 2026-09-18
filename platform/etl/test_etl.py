@@ -8155,6 +8155,8 @@ check(_wdoc["rights"]["7"]["prio_class"] == "B" and "priority" not in _wdoc["rig
       and _wdoc["rights"]["21"]["sub_status"] == "EXPIRED" and _wdoc["rights"]["21"]["cancelled"] == "2006-01-01" and _wmeta["rights"] == 3,
       "a Rio Grande right carries its class and no date; an inactive right carries its status and cancellation")
 _wr_path = _wr.PATH; _wr.PATH = _wout; _wr.reload()
+import waterrightsuse as _wru0                                          # noqa: E402
+_wru0_path = _wru0.PATH; _wru0.PATH = os.path.join(os.path.dirname(_wru0_path), "no-such-use.json"); _wru0.reload()   # the fixture rights are not the real ones, so their real reported use must not attach
 check(_wr.number("P4288") == "4288" and _wr.number("C03795") == "3795" and _wr.number("p13234") == "13234" and _wr.number("4288") == "4288" and _wr.number("") is None and _wr.number("Diversion") is None,
       "the viewer's id joins by its number whatever the letter or the zero padding")
 _l1 = _slg.LINES["water_rights"]({"parcel.water_right_m": 1900.0, "parcel.water_right_id": "P4288"})
@@ -8169,7 +8171,7 @@ _l4 = _slg.LINES["water_rights"]({"parcel.water_right_m": 120.0, "parcel.water_r
 check("not in TCEQ's active or inactive water-rights workbook" in _l4 and "terms are unread" in _l4 and "not this parcel's" in _l4 and _slg.LINES["water_rights"]({}) is None,
       "an id the workbook lacks is said as unread, and no point is no line")
 check(all(k not in (_l1 + _l2 + _l3 + _l4).lower() for k in ("this parcel's right", "entitles", "the parcel may divert", "allocated to")), "no rendering makes the neighbour's right the parcel's")
-_wr.PATH = _wr_path; _wr.reload()
+_wr.PATH = _wr_path; _wr.reload(); _wru0.PATH = _wru0_path; _wru0.reload()
 if os.path.exists(_wr.PATH):
     _wm = _wr.meta()
     check(_wm.get("rights", 0) >= 6000 and _wm.get("vintage") and "owner" not in open(_wr.PATH, encoding="utf-8").read().lower(),
@@ -18151,6 +18153,70 @@ if os.path.exists(_enm.PATH):
     check("comment" not in json.dumps(_ens).lower(), "no comment text reaches any system record")
 else:
     print("  (data/water/pws_enforcement.json absent — the enforcement checks need the built store)")
+
+print("build_water_rights_use / waterrightsuse: authorized is not used, a missing report is not zero, and no name comes along")
+import waterrightsuse as _wru                                         # noqa: E402
+if os.path.exists(_wru.PATH):
+    _wud = json.load(open(_wru.PATH, encoding="utf-8"))
+    _wuc, _wus = _wud["meta"]["counts"], _wud["rights"]
+    # A YEAR WITH NO REPORT IS NONE, NEVER ZERO, and the three counts agree on
+    # every right; the latest report is a year with a value; nothing is after 2014.
+    check(all(r["years_with_a_report"] + r["years_without_a_report"] == r["years_on_file"]
+              and r["years_with_a_report"] == sum(1 for v in r["annual_diverted_af"].values() if v is not None)
+              and r["years_without_a_report"] == sum(1 for v in r["annual_diverted_af"].values() if v is None)
+              for r in _wus.values()),
+          "on every right the years with and without a report sum to the years on file, and the series carries None for the latter")
+    check(all(r["annual_diverted_af"][str(r["latest_report"]["year"])] == r["latest_report"]["diverted_af"]
+              and r["latest_report"]["year"] <= 2014
+              for r in _wus.values() if r.get("latest_report"))
+          and _wuc["years_to"] <= 2014 and _wuc["rows_flagged_not_received_but_positive"] == 0,
+          "the latest report is the series' last value, nothing is later than 2014, and no 'not received' row carried an amount")
+    # THE COMPARISON WITH AUTHORIZED IS ON THE RECENT WINDOW ONLY, and a flag
+    # never scales a value.
+    check(all(("share_of_authorized" in r) == bool(r.get("authorized_af") and r.get("recent_reports"))
+              and (not r.get("share_of_authorized") or r["share_of_authorized"]["window_from"] == 2000)
+              for r in _wus.values()),
+          "a share of authorized exists exactly when the right is in the rights store with a report since 2000")
+    check(all(r["max_recent_report"]["diverted_af"] > 2.0 * r["authorized_af"]
+              for r in _wus.values() if r.get("reported_over_twice_authorized"))
+          and _wuc["rights_reporting_over_twice_authorized_since_recent"]
+          == sum(1 for r in _wus.values() if r.get("reported_over_twice_authorized")),
+          "the over-twice flag is exactly a recent report above twice the authorization, and the count is recomputed")
+    check(_wuc["rights_with_at_least_one_report"] == sum(1 for r in _wus.values() if r.get("latest_report"))
+          and _wuc["rights_in_the_rights_store"] == sum(1 for r in _wus.values() if r["in_rights_store"]),
+          "the headline counts are recomputed from the rights")
+    # THE UNIT IS FROM TCEQ'S OWN FORM, cited, not assumed.
+    check("(AF)" in _wud["meta"]["unit"] and "325,851" in _wud["meta"]["unit"] and len(_wud["meta"]["unit_sources"]) == 2,
+          "the unit cites the template's column headings and the filing instructions' gallons-to-acre-feet factor")
+    # THE CLAUSE, on real rights of each kind.
+    _wu1 = next(k for k, r in _wus.items() if r.get("share_of_authorized") and r["latest_report"]["diverted_af"] > 0
+                and not r.get("reported_over_twice_authorized"))
+    _wc1 = _wru.clause(_wu1)
+    check("with a report received" in _wc1 and "acre-ft authorized today" in _wc1 and "NOT A MEASUREMENT AND NOT AN ENTITLEMENT" in _wc1
+          and "a year with no report received is not a year of no use" in _wc1,
+          f"a reporting right is read beside its authorization with both refusals ({_wc1[:80]})")
+    _wu2 = next(k for k, r in _wus.items() if r.get("reported_over_twice_authorized"))
+    check("REPORTED MORE THAN TWICE THE AUTHORIZED DIVERSION" in _wru.clause(_wu2) and "not scaled" in _wru.clause(_wu2),
+          "a report above twice the authorization is flagged as the two things it could be and never scaled")
+    _wu3 = next((k for k, r in _wus.items() if not r.get("latest_report")), None)
+    check(_wu3 is None or "none with a report received" in _wru.clause(_wu3),
+          "a right on file with no report received says so and prints no amount")
+    check("no water use report row for this right" in _wru.clause("9999999") and "never a finding of no use" in _wru.clause("9999999")
+          and _wru.clause(None) == "" and _wru.clause("") == "",
+          "a right the files lack is an absence of a published report; no number is no clause")
+    # NO NAME COMES ALONG: the projection names the dropped columns and the
+    # published store carries no name, owner, facility or remark key.
+    _wraw = json.dumps(_wus).lower()
+    check(all(any(c in f["columns_never_read"] for c in ("OwnerName", "LastOrgName", "Last or Organization Name"))
+              for f in _wud["meta"]["files"])
+          and not any(k in _wraw for k in ('"name"', '"owner', '"facility', '"remark', '"app')),
+          "every workbook's name columns are recorded as never read and no name-shaped key reaches the store")
+    # THE LINE CARRIES IT: a real right's line ends with the reported-use clause.
+    _wrl = _slg.LINES["water_rights"]({"parcel.water_right_m": 400.0, "parcel.water_right_id": "P" + _wu1})
+    check("reported use (TCEQ water use reports" in _wrl and "confers nothing on this parcel" in _wrl,
+          "the surface-water-rights line carries the reported-use clause after the right's terms")
+else:
+    print("  (data/water/water_rights_use.json absent — the reported-use checks need the built store)")
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

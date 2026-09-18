@@ -2,10 +2,10 @@
  "meta": {
   "version": "water-gaps-2",
   "built": "2026-09-18",
-  "datasets": 70,
+  "datasets": 71,
   "by_state": {
    "NOT_APPLICABLE": 34,
-   "MEASURE": 18,
+   "MEASURE": 19,
    "COMPLETE": 12,
    "PARTIAL": 6
   },
@@ -779,7 +779,7 @@
    "state": "PARTIAL",
    "gap": "parsing",
    "why": "145 counties carry an adopted desired future condition. THIS WAS FILED AS A PARSING GAP AND THAT WAS WRONG: all 16 GMA summaries parse (GMA 5 correctly reads 'not applicable' \u2014 no groundwater conservation district lies in it), and the two statements in the earlier entry were both false. It is a LINKAGE gap, measured: of the 282 relevant records, 193 name counties directly; 53 NAMED A DISTRICT AND NO COUNTY \u2014 real, adopted, quantified conditions like 'Brewster County GCD, 3-ft drawdown 2010-2060' \u2014 and 27 name neither, being GMA- or aquifer-wide. ALL 53 ARE NOW RESOLVED. What remains is a different shortfall, measured on 2026-09-18: 73 counties lie inside a groundwater district and carry no record naming them, because their GMA's summary does not decompose to counties at all. Denton, Harris, Bexar, Hale and Erath were each checked one at a time and have zero records in the store. The earlier entry also pointed at data/water/dfc_reports/, which does not exist \u2014 the explanatory-report text is in data/water/raw/dfc_reports/ (42 files, gitignored) and its parse is data/water/dfc_reports.json.\n",
-   "next": "GMA 8's Table 8 carries three Edwards (BFZ) conditions in ACRE-FEET PER MONTH of spring and stream flow for Bell, Travis and Williamson; that is a different measure from drawdown and is deliberately not forced into the feet column. The four GMA 7 counties still need parcel.gma stamped, because their finding comes from the summary store rather than the report store, which is the one place the fallback does not reach. A MODELLED county drawdown in an explanatory report is still not the adopted condition and must not be published as one.\n",
+   "next": "The four GMA 7 counties still need parcel.gma stamped, because their finding comes from the summary store rather than the report store, which is the one place the fallback does not reach. A MODELLED county drawdown in an explanatory report is still not the adopted condition and must not be published as one.\n",
    "rendered_by": [
     "dfc.py",
     "sitelines.py"
@@ -1268,6 +1268,26 @@
    "state": "MEASURE",
    "gap": "source_absence",
    "why": "3 counties \u2014 Harris, Galveston and Fort Bend \u2014 that lie inside GMA 14 and are NOT bound by the condition GMA 14 adopted. The report says so outright: the Fort Bend and Harris-Galveston Subsidence Districts \"were created by the Texas Legislature specifically to end or prevent subsidence and are not bound by DFCs adopted in joint planning as are the five GCDs in GMA 14\". This is a finding, not a gap: reading GMA 14's condition onto a tract in those counties would assert a regulatory standard the report says does not apply there.\n",
+   "next": null,
+   "rendered_by": [
+    "dfccounty.py"
+   ],
+   "stamped_by": [
+    "read_dfc_county_tables.py"
+   ],
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": "ONE_OFF"
+  },
+  {
+   "key": "dfc_flow_condition_in_the_report",
+   "label": "of those, whose adopted condition is a FLOW in acre-feet per month of spring and stream discharge under a repeat of the drought of record \u2014 a different quantity from feet of drawdown and never summed with it",
+   "store": "dfc_county_conditions.json",
+   "counties": 3,
+   "records": 3,
+   "state": "MEASURE",
+   "gap": "source_absence",
+   "why": "3 counties \u2014 Bell, Travis and Williamson \u2014 whose adopted condition on the Edwards (Balcones Fault Zone) is a FLOW rather than a water level: at least 100, 42 and 60 acre-feet per month of spring and stream discharge under a repeat of the drought of record. Bell's is at a named feature, Salado Creek; the other two are aggregated across the county rather than at any one spring or reach, and the store records which. The count is 3 because GMA 8's Table 8 names three counties, not because the other 251 are missing anything: a management area adopts a flow condition where springflow is what limits pumping, and most do not.\n",
    "next": null,
    "rendered_by": [
     "dfccounty.py"

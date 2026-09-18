@@ -90,7 +90,15 @@ def county_scale(name) -> str:
     c = county(name)
     if not c or not c.get("county_scale"):
         return ""
-    rows = c["county_scale"]
+    # A FLOW IS NOT A DRAWDOWN, so the two never share a list. GMA 8 adopts
+    # conditions for Bell, Travis and Williamson in acre-feet per MONTH of
+    # spring and stream flow under a repeat of the drought of record; putting
+    # "100" beside "189 ft" would leave a reader no way to tell that one is a
+    # discharge rate and the other a water level. They render as their own
+    # sentence, from flow_conditions() below.
+    rows = [r for r in c["county_scale"] if r.get("units") != "acre-feet per month"]
+    if not rows:
+        return ""
     cty = re.sub(r"\s+county$", "", str(name).strip(), flags=re.I)
     said = [r for r in rows if r["how_the_source_wrote_it"] != "no_condition_adopted_for_this_formation"]
     silent = [r for r in rows if r["how_the_source_wrote_it"] == "no_condition_adopted_for_this_formation"]
@@ -167,6 +175,27 @@ def area_wide(name) -> str:
     return (f" \u2014 {lead}, {how}: " + " \u00b7 ".join(parts) + more + caveat)
 
 
+def flow_conditions(name) -> str:
+    """'…and a condition on FLOW rather than water level: at least 100 acre-feet …' or ''."""
+    c = county(name)
+    if not c:
+        return ""
+    rows = [r for r in (c.get("county_scale") or []) if r.get("units") == "acre-feet per month"]
+    if not rows:
+        return ""
+    cty = re.sub(r"\s+county$", "", str(name).strip(), flags=re.I)
+    r = rows[0]
+    where = (f"at {r['named_feature']}" if r.get("named_feature")
+             else "aggregated across the county rather than at any one spring or reach")
+    more = f" and {len(rows) - 1} more like it" if len(rows) > 1 else ""
+    return (f" \u2014 and a condition on FLOW rather than on water level, which is a different quantity "
+            f"and is not comparable with the drawdown figures above: GMA {r['gma']} adopted, for "
+            f"{cty} County on the {r['aquifer']}, \u201c{r['statement']}\u201d \u2014 {r['value']:,} "
+            f"{r['units']} {where}{more} ({r['table']} of the management area's explanatory report). It is "
+            f"a floor on how much the aquifer keeps discharging under the worst drought on record, which "
+            f"constrains pumping upgradient of it; it is not a volume of water available to anyone")
+
+
 def omitted_from_the_sheet(name) -> str:
     """'…and one half of it TWDB's summary sheet does not print …' or ''."""
     c = county(name)
@@ -224,8 +253,8 @@ def not_bound(name) -> str:
 
 def clause(name) -> str:
     """Everything the explanatory reports add for this county, or ''."""
-    return (county_scale(name) + area_wide(name) + omitted_from_the_sheet(name)
-            + not_bound(name) + non_relevant(name))
+    return (county_scale(name) + flow_conditions(name) + area_wide(name)
+            + omitted_from_the_sheet(name) + not_bound(name) + non_relevant(name))
 
 
 def line(name) -> str | None:

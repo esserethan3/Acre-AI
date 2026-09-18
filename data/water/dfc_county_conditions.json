@@ -4,7 +4,7 @@
   "built": "2026-09-18",
   "cycle": "2021 joint planning",
   "what_this_is": "adopted desired future conditions read out of the GMAs' own explanatory reports, for counties TWDB's per-GMA summary PDF did not name. The summary prints whatever scale each management area chose to summarise at; the report underneath it often prints a finer one.",
-  "county_scale_rows": 390,
+  "county_scale_rows": 393,
   "county_scale_counties": 59,
   "area_wide_rows": 125,
   "area_wide_counties": 65,
@@ -41,8 +41,17 @@
     "caption": "Adopted DFCs for each county in GMA 15 expressed as average drawdown from January 1, 2000 through December 31, 2080.",
     "file": "GMA15_DFCExpRep_2021.txt",
     "rows": 18
+   },
+   {
+    "key": "gma8_table8",
+    "gma": 8,
+    "table": "Table 8",
+    "caption": "GMA 8 DFCs in acre-feet per month spring/stream flow adopted for the Edwards (BFZ) Aquifer.",
+    "file": "GMA8_DFCExpRep_2021.txt",
+    "rows": 3
    }
   ],
+  "a_flow_is_not_a_drawdown": "GMA 8's Table 8 adopts conditions in ACRE-FEET PER MONTH of spring and stream flow under a repeat of the drought of record, for Bell, Travis and Williamson. Those rows carry units of acre-feet per month and are never summed with, ranked against or rendered beside the feet of drawdown the other tables give: a flow and a water level are different physical quantities and a reader seeing 100 beside 189 in one list could not tell. a volume of water available to anybody. It is a floor on how much the aquifer keeps discharging to a creek under the worst drought on record, and it constrains pumping upgradient rather than granting anything downstream.",
   "a_county_figure_and_an_area_figure_are_not_the_same_claim": "county_scale rows are figures a management area adopted FOR THAT COUNTY. area_wide rows are one figure adopted for a whole area, attached to each county the area reaches and NEVER divided among them. An area-wide average apportioned across counties would be a number this project invented, and a reader could not tell it from an adopted one.",
   "an_em_dash_is_not_a_zero": "GMA 8's county table writes an em dash where no condition was adopted for that formation in that county, 0 where one was adopted at zero, and a negative where the water level is adopted to RISE. Three different facts, kept apart: value is null for the first, 0 for the second, negative for the third, and how_the_source_wrote_it says which.",
   "what_an_adopted_condition_is_not": "a desired future condition is the aquifer state a management area's districts agreed to manage toward over decades, expressed as an average over an area. It is not a permit, not a yield, not a guarantee, and not a prediction for any one tract. An average drawdown of 189 feet in a county does not mean a well on a given parcel will see 189 feet, and a condition met area-wide can be missed badly in one place.",
@@ -622,6 +631,34 @@
      "caption": "GMA 8 DFCs adopted at a county scale for Northern Trinity and Woodbine aquifers (except for Upper Trinity GCD counties, see Table 7 below for these counties) based on total average drawdown in feet (both unconfined and confined drawdown).",
      "file": "GMA8_DFCExpRep_2021.txt",
      "line": "Bell \u2014 17 83 \u2014 333 145 375 \u2014",
+     "report": {
+      "pdf": "GMA8_DFCExpRep_2021.pdf",
+      "sha256": "7264742c9d2d0acccffcb12f2291c236e425c92d0f7210436731791578c9a63a",
+      "url": "https://www.twdb.texas.gov/groundwater/dfc/docs/2021/GMA8_DFCExpRep_2021.pdf",
+      "pages": 85,
+      "fetched": "2026-09-16"
+     }
+    },
+    {
+     "county": "Bell",
+     "part": null,
+     "aquifer": "Edwards (Balcones Fault Zone)",
+     "formation": null,
+     "value": 100,
+     "how_the_source_wrote_it": "adopted",
+     "units": "acre-feet per month",
+     "measure": "spring and stream flow under a repeat of the drought of record",
+     "statement": "Maintain at least 100 acre-feet per month of stream/spring flow in Salado Creek during a repeat of the drought of record",
+     "named_feature": "Salado Creek",
+     "aggregated_across_the_county": false,
+     "baseline_year": null,
+     "target_year": null,
+     "scale": "county",
+     "gma": 8,
+     "table": "Table 8",
+     "caption": "GMA 8 DFCs in acre-feet per month spring/stream flow adopted for the Edwards (BFZ) Aquifer.",
+     "file": "GMA8_DFCExpRep_2021.txt",
+     "line": "Maintain at least 100 acre-feet per month of stream/spring flow in Salado Creek during a repeat of the drought of record",
      "report": {
       "pdf": "GMA8_DFCExpRep_2021.pdf",
       "sha256": "7264742c9d2d0acccffcb12f2291c236e425c92d0f7210436731791578c9a63a",
@@ -9002,6 +9039,34 @@
       "pages": 85,
       "fetched": "2026-09-16"
      }
+    },
+    {
+     "county": "Travis",
+     "part": null,
+     "aquifer": "Edwards (Balcones Fault Zone)",
+     "formation": null,
+     "value": 42,
+     "how_the_source_wrote_it": "adopted",
+     "units": "acre-feet per month",
+     "measure": "spring and stream flow under a repeat of the drought of record",
+     "statement": "Maintain at least 42 acre-feet per month of aggregated stream/spring flow during a repeat of the drought of record",
+     "named_feature": null,
+     "aggregated_across_the_county": true,
+     "baseline_year": null,
+     "target_year": null,
+     "scale": "county",
+     "gma": 8,
+     "table": "Table 8",
+     "caption": "GMA 8 DFCs in acre-feet per month spring/stream flow adopted for the Edwards (BFZ) Aquifer.",
+     "file": "GMA8_DFCExpRep_2021.txt",
+     "line": "Maintain at least 42 acre-feet per month of aggregated stream/spring flow during a repeat of the drought of record",
+     "report": {
+      "pdf": "GMA8_DFCExpRep_2021.pdf",
+      "sha256": "7264742c9d2d0acccffcb12f2291c236e425c92d0f7210436731791578c9a63a",
+      "url": "https://www.twdb.texas.gov/groundwater/dfc/docs/2021/GMA8_DFCExpRep_2021.pdf",
+      "pages": 85,
+      "fetched": "2026-09-16"
+     }
     }
    ],
    "area_wide": [
@@ -9366,6 +9431,34 @@
      "caption": "GMA 8 DFCs adopted at a county scale for Northern Trinity and Woodbine aquifers (except for Upper Trinity GCD counties, see Table 7 below for these counties) based on total average drawdown in feet (both unconfined and confined drawdown).",
      "file": "GMA8_DFCExpRep_2021.txt",
      "line": "Williamson \u2014 \u2014 78 \u2014 220 89 225 \u2014",
+     "report": {
+      "pdf": "GMA8_DFCExpRep_2021.pdf",
+      "sha256": "7264742c9d2d0acccffcb12f2291c236e425c92d0f7210436731791578c9a63a",
+      "url": "https://www.twdb.texas.gov/groundwater/dfc/docs/2021/GMA8_DFCExpRep_2021.pdf",
+      "pages": 85,
+      "fetched": "2026-09-16"
+     }
+    },
+    {
+     "county": "Williamson",
+     "part": null,
+     "aquifer": "Edwards (Balcones Fault Zone)",
+     "formation": null,
+     "value": 60,
+     "how_the_source_wrote_it": "adopted",
+     "units": "acre-feet per month",
+     "measure": "spring and stream flow under a repeat of the drought of record",
+     "statement": "Maintain at least 60 acre-feet per month of aggregated stream/spring flow during a repeat of the drought of record",
+     "named_feature": null,
+     "aggregated_across_the_county": true,
+     "baseline_year": null,
+     "target_year": null,
+     "scale": "county",
+     "gma": 8,
+     "table": "Table 8",
+     "caption": "GMA 8 DFCs in acre-feet per month spring/stream flow adopted for the Edwards (BFZ) Aquifer.",
+     "file": "GMA8_DFCExpRep_2021.txt",
+     "line": "Maintain at least 60 acre-feet per month of aggregated stream/spring flow during a repeat of the drought of record",
      "report": {
       "pdf": "GMA8_DFCExpRep_2021.pdf",
       "sha256": "7264742c9d2d0acccffcb12f2291c236e425c92d0f7210436731791578c9a63a",

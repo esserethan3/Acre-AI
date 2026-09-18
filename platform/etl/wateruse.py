@@ -150,8 +150,22 @@ RECLAIMED_RULES = {
     "water_rights": ("reclaimed water that never enters a state watercourse does not become state water, so it is "
                      "not subject to water-right restrictions or water-right calls"),
     "edwards": "special requirements apply where reclaimed water is used in the Edwards Aquifer area",
-    "no_register_located": ("TCEQ's page describes how to APPLY; no published register of granted Chapter 210 "
-                            "authorisations was located on it"),
+    "no_register_located": ("TCEQ describes how to APPLY and publishes no register of granted Chapter 210 "
+                            "authorisations"),
+    # THE SENTENCE ABOVE IS A SEARCH, NOT AN IMPRESSION, and this is the search.
+    # It is kept out of the rendered clause because a site line should carry the
+    # finding rather than the method, but a claim that a public body publishes
+    # nothing has to say where it looked or it is just a failure to find.
+    "how_that_was_searched": (
+        "three TCEQ sources read 2026-09-18, each answering HTTP 200: the Requirements for Reclaimed "
+        "Water page, which describes the application and lists no authorisations; Look Up Data and "
+        "Records Online (/agency/data/lookup-data); and Download Raw Datasets "
+        "(/agency/data/lookup-data/download-data.html). Neither index carries a single link whose text or "
+        "address mentions reuse, reclaimed water, Chapter 210 or effluent, and the second is the index "
+        "that DOES list the Water Rights Database, Groundwater Conservation Districts and the Surface "
+        "Water Quality Monitoring system — fourteen water-related datasets, none of them a reuse "
+        "register. A records request is drafted in platform/docs/reclaimed-water-request.md and HAS NOT "
+        "BEEN SENT"),
 }
 
 

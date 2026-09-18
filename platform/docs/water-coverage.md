@@ -240,9 +240,26 @@ materially different risk profile from a surface diversion.
 
 Still not held: a **register of granted authorisations**. TCEQ's page sets out
 how to apply; it does not publish who has been approved. So the line never says
-whether a particular plant's effluent could be contracted. The next step is to
-establish whether that register exists as a public record at all — and if it
-does not, a records request can be prepared without being sent.
+whether a particular plant's effluent could be contracted.
+
+**Searched 2026-09-18, and the register is not published.** That is now a search
+rather than an impression. From TCEQ's own *Data and Records* page, both indexes
+it points to were read and both answered HTTP 200: **Look Up Data and Records
+Online** (`/agency/data/lookup-data`) and **Download Raw Datasets**
+(`/agency/data/lookup-data/download-data.html`). Neither carries a single link
+whose text or address mentions reuse, reclaimed water, Chapter 210 or effluent —
+and the second is the index that *does* list the Water Rights Database,
+Groundwater Conservation Districts and the Surface Water Quality Monitoring
+system. Fourteen water-related datasets; no reuse register among them.
+
+So a request is the remaining route, and it is **drafted and unsent**:
+`platform/docs/reclaimed-water-request.md`. It asks for the list of Chapter 210
+authorisations with provider, county, date, type or level and current status,
+asks whether the agency holds it as data rather than documents, and asks the
+cost first. It deliberately does **not** ask for the reuse contracts: a contract
+between a provider and a customer is commercial information, is not needed to
+answer whether a supply exists, and asking for it would turn a simple request
+into a contested one. Nothing has been sent.
 
 1. ~~SWAPV source-water capture zones~~ — done 2026-09-16 (2-year, 5-year,
    half-mile; the 10-year layer is empty at the service); the truncated

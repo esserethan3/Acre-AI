@@ -46,6 +46,7 @@ import gwdbchem                                                            # noq
 import waterinfra                                                          # noqa: E402
 import soilwater                                                           # noqa: E402
 import districtorders                                                      # noqa: E402
+import districtfees                                                        # noqa: E402
 import aquifercondition                                                     # noqa: E402
 import gwcontam
 import outfalls
@@ -837,6 +838,15 @@ def groundwater_line(r: dict) -> str | None:
         _ord = districtorders.clause(gcd)
         if _ord:
             bits.append(_ord)
+        # AND WHAT THE WATER COSTS once you may apply. The rulebook usually says
+        # only that a production fee exists and that the board sets it; the
+        # figure lives in a separately adopted fee schedule, and where the
+        # district publishes one it has been read. A rate is not a bill and a
+        # penalty for overproduction is not the price of permitted water; the
+        # clause keeps both distinctions.
+        _fee = districtfees.clause(gcd)
+        if _fee:
+            bits.append(_fee)
     elif gcd:
         bits.append("no groundwater district — wells under the rule of capture, no permit")
     if aq and str(aq).upper() != "NONE":

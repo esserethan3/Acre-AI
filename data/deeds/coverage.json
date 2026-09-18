@@ -9,7 +9,7 @@
  },
  "counties_in_local_index": 253,
  "counties_in_registry": 254,
- "counties_ingested": 59,
+ "counties_ingested": 60,
  "counties_not_ingested": {},
  "counties_researched": 125,
  "counties_with_a_county_file": 253,
@@ -408,6 +408,34 @@
     "first": "1969",
     "last": "2026",
     "refs_dated": 14635
+   }
+  },
+  {
+   "county": "Dallas",
+   "date_kinds": {
+    "cad_deed_date": 562229,
+    "cad_transfer_date": 125161
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "dcad",
+   "id_kinds": {
+    "none": 211939,
+    "unverified": 475666
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 693556,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 641811,
+   "parcels_with_transfer": 0,
+   "refs": 680636,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1877",
+    "last": "2027",
+    "refs_dated": 687390
    }
   },
   {
@@ -1673,11 +1701,11 @@
   "documents_read": 0,
   "documents_retrieved": 300,
   "linked_rows": 369,
-  "parcel_inventory_of_ingested": 4995233,
+  "parcel_inventory_of_ingested": 5688789,
   "parcels_linked": 365,
   "parcels_multi": 4,
-  "parcels_with_refs": 4101216,
+  "parcels_with_refs": 4743027,
   "parcels_with_transfer": 313,
-  "refs": 6192384
+  "refs": 6873020
  }
 }

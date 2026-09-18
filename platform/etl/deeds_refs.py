@@ -32,7 +32,9 @@ A ref keeps the district's raw values and says what each one is:
     date_raw   the date as printed; date its ISO form; date_kind what the
                district's column calls it: cad_sale_date (HCAD "dos", PACS
                sale_date), cad_deed_date (PACS deed_dt, TAD Deed_Date, PDE
-               DeedDate, websale_deeddate), cad_recorded_date (PACS RECD DATE).
+               DeedDate, websale_deeddate), cad_recorded_date (PACS RECD DATE), cad_transfer_date (DCAD's
+               DEED_TXFR_DATE, the district's own transfer date, read only
+               where the district printed no deed date).
                None of these is the clerk's recording date until checked.
     clerk_year HCAD's clerk_yr column; seq HCAD's deed_id, the district's own
                sequence number — MEASURED NOT TO BE A CHRONOLOGY (29% of
@@ -71,9 +73,8 @@ TAD_COLS = ["RP", "Appraisal_Year", "Account_Num", "Record_Type", "Sequence_No",
 # "orion" is a district whose roll the importer read from the Orion export in
 # its bundle; the same bundle carries the vendor's Property Data Export, whose
 # Sales table this reads (Orange).
-DEED_FORMATS = {"hcad": "hcad", "tad": "tad", "pacs": "pacs", "pacs_fixed": "pacs_fixed", "pde": "pde", "webprop": "webprop", "orion": "orion"}
-NO_DEED_FORMATS = {"cert_csv": "the certified-roll CSV prints no deed column", "dcad": "not yet read for deeds (ACCOUNT_INFO.CSV must be downloaded whole; dallascad.org answers no range request)",
-                   "wcad": "the open-data Property export prints no deed column this reads", "dbf": "the parcels-with-appraisal DBF carries no deed column this reads",
+DEED_FORMATS = {"hcad": "hcad", "tad": "tad", "pacs": "pacs", "pacs_fixed": "pacs_fixed", "pde": "pde", "webprop": "webprop", "orion": "orion", "dcad": "dcad"}
+NO_DEED_FORMATS = {"cert_csv": "the certified-roll CSV prints no deed column", "wcad": "the open-data Property export prints no deed column this reads", "dbf": "the parcels-with-appraisal DBF carries no deed column this reads",
                    "xlsx": "no deed column this reads", "swds": "no deed column this reads",
                    "pacs_report": "a printed report, no deed column", "pacs_csv": "no deed column this reads"}
 
@@ -528,6 +529,57 @@ def read_pde(zip_path: str, county: str):
     z.close()
 
 
+# ---------------------------------------------------------------- Dallas (DCAD's own ACCOUNT_INFO.CSV)
+# The district prints a deed-transfer date in its own column and, inside the
+# fourth legal line, the instrument number and deed date of the instrument it
+# read: "INT202000287606 DD10192020 CO-DC". Measured on the 2026 file's
+# 827,412 rows: the INT token is on 482,593 (58.3%) and 482,478 of those are in
+# LEGAL4; the DD token on 569,930 (68.9%); both on 473,444 (57.2%); 450,969
+# instrument numbers are twelve digits and 29,267 are eleven. The token is read
+# where it matches that shape and is kept UNVERIFIED: Dallas County's clerk
+# search has not been read here, so no county rule calls it a file number, and
+# the legal line it came out of stays private like every other district legal.
+DCAD_MEMBER = "ACCOUNT_INFO.CSV"
+DCAD_INT = re.compile(r"\bINT(\d{6,20})\b")
+DCAD_DD = re.compile(r"\bDD(\d{8})\b")
+DCAD_DIVISIONS = ("RES", "COM")          # BPP is business personal property, not a parcel
+
+
+def read_dcad(zip_path: str, county: str):
+    """DCAD<year>_CURRENT.zip's ACCOUNT_INFO.CSV, streamed from the zip — the
+    member is 337 MB and is never extracted. One record per account: the
+    instrument number and deed date the district printed in its legal lines,
+    with DEED_TXFR_DATE, the district's own transfer date, kept as a district
+    update date and never read as the deed's date."""
+    z = zipfile.ZipFile(zip_path)
+    name = next((n for n in z.namelist() if os.path.basename(n).upper() == DCAD_MEMBER), None)
+    if not name:
+        z.close()
+        raise SystemExit(f"{os.path.basename(zip_path)}: no {DCAD_MEMBER} inside — not a DCAD export")
+    with io.TextIOWrapper(z.open(name), encoding="latin-1", newline="") as fh:
+        for r in csv.DictReader(fh):
+            if (r.get("DIVISION_CD") or "").strip().upper() not in DCAD_DIVISIONS:
+                continue
+            acct = (r.get("ACCOUNT_NUM") or "").strip()
+            legals = [(r.get(f"LEGAL{i}") or "").strip() for i in range(1, 6)]
+            joined = " ".join(x for x in legals if x)
+            mi, md = DCAD_INT.search(joined), DCAD_DD.search(joined)
+            txfr = (r.get("DEED_TXFR_DATE") or "").strip()
+            ref = None
+            if mi or md or txfr:
+                ref = {"src": "dcad_account"}
+                ref.update(classify_id(county, mi.group(1) if mi else ""))
+                if md:
+                    dated(ref, md.group(1), "cad_deed_date")
+                elif txfr:
+                    # the district's own transfer date, which its samples run a day
+                    # or more after the deed date — never read as the deed's date
+                    dated(ref, txfr, "cad_transfer_date")
+            ctx = {"transfer_update_date": iso_date(txfr)[0]} if txfr else None
+            yield Row({"ACCOUNT_NUM": acct, "GIS_PARCEL_ID": (r.get("GIS_PARCEL_ID") or "").strip()}, acct, ref, joined or None, ctx)
+    z.close()
+
+
 def read_webprop(zip_path: str, county: str):
     z = zipfile.ZipFile(zip_path)
     sale = next((n for n in z.namelist() if os.path.basename(n).lower() == "export_websale.txt"), None)
@@ -561,7 +613,7 @@ def read_webprop(zip_path: str, county: str):
     z.close()
 
 
-READERS = {"pacs": read_pacs_tab, "pacs_fixed": read_pacs_fixed, "pde": read_pde, "webprop": read_webprop, "orion": read_pde}
+READERS = {"pacs": read_pacs_tab, "pacs_fixed": read_pacs_fixed, "pde": read_pde, "webprop": read_webprop, "orion": read_pde, "dcad": read_dcad}
 
 
 # ---------------------------------------------------------------- assembly: the county file's keys, the refs under them

@@ -186,25 +186,66 @@ datasets:
   district_mgmt_plan_held:
     state: PARTIAL
     gap: acquisition
-    why: "217 counties have a district whose management plan is held. Districts exist in 179 counties, so this counts counties reached by a held plan; the districts whose plan is not held are listed in the district registry."
-    next: "fetch the outstanding management plans from each district's own site"
+    why: >
+      Counted at district level rather than against 254: of the 101 authorities, 98 have a TWDB-approved
+      management plan listed, all 98 were fetched, and 90 were READ. The 217 counties in this column are
+      the ones those held plans reach. The outstanding work is therefore small and specific — 3 authorities
+      with no plan listed at all, and 8 whose plan was fetched but could not be read because the file is a
+      scan whose text layer is a cover sheet.
+    next: >
+      For the 8 fetched-but-unread plans the step is OCR, not another fetch: the PDFs are retained for
+      exactly that reason and each row already carries the characters-per-page arithmetic that classified
+      it as a scan. For the 3 with no plan listed, check whether TWDB lists one now before concluding the
+      district has none. Do not collapse the counts — the store keeps LISTED, FETCHED, READ and
+      RULES_EMBEDDED as four separate numbers so that treating a fetched plan as a read one is visible.
   district_rules_inside_the_plan:
-    state: PARTIAL
-    gap: acquisition
-    why: "only 38 counties' management plans contain the production rules themselves; most districts publish rules as a separate document."
-    next: "continue the per-district rules sweep — this is the same work as district_fee_rate_in_rules"
+    state: MEASURE
+    why: >
+      A MANAGEMENT PLAN IS NOT A RULES DOCUMENT, and this column measures the uncommon case where one
+      happens to carry the rules anyway. Of the 101 authorities, 98 have a plan listed, all 98 were fetched
+      and 90 were read; SEVEN of those 90 carry the district's own adopted rules as an attachment, and
+      those seven reach the 38 counties here. The other 83 publish their rules separately, which is
+      ordinary practice rather than an omission — the store says as much in its own note.
+    note: >
+      The earlier entry filed this as an acquisition gap whose next action was "continue the per-district
+      rules sweep". That sweep is separate and largely finished — 96 of the 101 authorities are encoded in
+      district_rules.yaml and the five unread are documented source refusals — so this row was pointing at
+      work that is not outstanding. Reading more plans would not move the number: it is a fact about how
+      districts publish, not about what has been collected.
   district_fee_rate_in_rules:
     state: PARTIAL
     gap: acquisition
-    why: "20 counties have a district whose OWN rules document states a production fee rate. The rest either charge none, state it in a separately adopted fee schedule, or their rules have not been located."
-    next: "locate the remaining districts' adopted fee schedules; five district sites refused and are recorded as blocked rather than re-probed"
+    why: >
+      THE DENOMINATOR IS NOT 254 AND THE GAP IS NOT THE RULES. Counted where the work is actually done —
+      districts, not counties — 71 of the 101 authorities have a readable rules document and all 71 were
+      read. Of those, only FOUR settle a production rate outright (Cow Creek, Guadalupe County, Neches and
+      Trinity Valleys, Rusk County). THIRTY-NINE provide for a fee and name no figure at all, because the
+      rate is set elsewhere by board resolution or order; SEVEN state only a ceiling; THIRTEEN do not
+      address a fee; four carry a figure under wording that classifies as neither and is deliberately left
+      unread. The 20 counties in this column are those reached by districts whose stated charge is on
+      production or withdrawal. Reading more rulebooks cannot raise it: for 46 of the 71 the figure is
+      genuinely not in the rules.
+    next: >
+      Fetch the separately adopted FEE SCHEDULES and BOARD ORDERS for the 46 districts whose rules provide
+      for a fee with no figure or state only a ceiling — that is where those rates live, and it is a
+      different document from the rulebook already read. Five district sites refused and are recorded as
+      blocked rather than re-probed. A ceiling is not a rate and must never be published as one, and a rate
+      read from a board order carries that order's date: a schedule adopted years ago is not evidence of
+      what is charged today.
   district_export_rate_in_rules:
-    state: PARTIAL
-    gap: acquisition
-    why: "13 counties have a district whose rules state an export fee or surcharge. Export provisions are the least consistently published district rule."
-    next: "same sweep; export provisions are read from the rules document when it is located, never inferred from a neighbouring district"
-
-# Stores that carry no row in the county matrix, and why that is right.
+    state: MEASURE
+    why: >
+      THIS IS THE OTHER BRANCH, NOT A SHORTFALL, and the earlier entry read it as one. The column is
+      defined as "of those, whose stated rate is on EXPORTED water INSTEAD", and the two sets are disjoint:
+      of the counties whose district's rules were read, 20 are reached by a district charging on production
+      or withdrawal and 13 by a district charging on export or transport, and the intersection is EMPTY. At
+      district level that is 10 charging on production, 5 on export, 4 where both kinds of language appear,
+      and 52 with no figure to charge on at all. A district charging on export instead of production has
+      not failed to publish something — it has made a different choice, and one that matters more to a
+      project intending to move water off the land than a production rate would.
+    note: >
+      Counting 13 as a deficiency against 254 would imply 241 districts are withholding an export rate. The
+      right reading is that 13 counties sit under a district whose fee attaches to taking water OUT.
 stores_without_a_coverage_row:
   county_coverage.json:
     state: NOT_APPLICABLE

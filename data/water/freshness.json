@@ -6,12 +6,12 @@
    "FRESH":34,
    "NO_DATE":3,
    "ONE_OFF":5,
-   "UNDECLARED":18
+   "UNDECLARED":19
   },
   "declarations":"data/water/freshness.yaml",
   "failures_read_from":"the fetchers' own manifests under data/water/raw/, which are not in git; where they are absent the failures recorded in this file at the last build are carried forward, so a checkout that never ran the fetchers reports the known gaps rather than none",
   "note":"published, retrieved and refreshed are three different dates and are never merged. A recheck interval is this platform's decision, not the source's promise.",
-  "stores":61
+  "stores":62
  },
  "stores":[
   {
@@ -167,6 +167,28 @@
    "store":"district_fees.json",
    "superseded_by":"",
    "version":"district-fees-1"
+  },
+  {
+   "age_days":0,
+   "basis":"undeclared",
+   "basis_note":"",
+   "builder":"python3 platform/bulk/build_gw_levels_county.py",
+   "bytes":552630,
+   "derived":false,
+   "failures":{},
+   "note":"",
+   "one_off":false,
+   "present":true,
+   "published":"",
+   "recheck_days":180,
+   "refreshed":"2026-09-18",
+   "retrieved":"2026-09-18",
+   "source":"TWDB Groundwater Database water levels, summarised per county and aquifer",
+   "source_cadence":"undeclared",
+   "status":"UNDECLARED",
+   "store":"gw_levels_county.json",
+   "superseded_by":"",
+   "version":"gw-levels-county-1"
   },
   {
    "age_days":2,
@@ -1344,11 +1366,11 @@
    "version":"water-plan-2022-1"
   },
   {
-   "age_days":1,
+   "age_days":0,
    "basis":"not a source \u2014 rebuild it whenever any store above is refreshed",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_water_county_coverage.py",
-   "bytes":279000,
+   "bytes":297218,
    "derived":true,
    "failures":{},
    "note":"",
@@ -1356,8 +1378,8 @@
    "present":true,
    "published":"",
    "recheck_days":null,
-   "refreshed":"2026-09-17",
-   "retrieved":"2026-09-17",
+   "refreshed":"2026-09-18",
+   "retrieved":"2026-09-18",
    "source":"derived here from the other water stores",
    "source_cadence":"",
    "status":"DERIVED",

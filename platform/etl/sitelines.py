@@ -41,6 +41,7 @@ import swqm                                                                # noq
 import dfc                                                                 # noqa: E402
 import dfcreports                                                          # noqa: E402
 import gwdbwell                                                            # noqa: E402
+import aquifercondition                                                     # noqa: E402
 import gwcontam
 import outfalls
 import sso as _sso
@@ -974,6 +975,29 @@ def groundwater_evidence_line(r: dict) -> str | None:
         return None
     return " · ".join(bits) + (f" — nearby wells, not this parcel; TWDB GWDB {vintage}, well locations unverified by TWDB; "
                                "standards are EPA's for public systems, none applies to a private well by law")
+
+
+def aquifer_condition_line(r: dict) -> str | None:
+    """What every fitted TWDB observation well in the county has measured the
+    water level doing (aquifercondition.py over data/water/gw_levels_county.json,
+    read at render time from parcel.county and the parcel's aquifer names).
+
+    A DIFFERENT SCALE FROM THE LINE ABOVE, which is why it is a separate line.
+    The evidence line reports the single nearest well within two miles. This one
+    reports the county's whole fitted population, in the aquifer mapped under
+    this parcel where one matches, and it still speaks where no well is within
+    two miles at all — the case where the evidence line has nothing to say and a
+    buyer still needs to know whether the aquifer here is going down.
+
+    The quantity is depth below land surface, so a growing number is a FALLING
+    level, and the line says the direction in words rather than leaving a reader
+    to infer it from a sign. Measured wells only: never a permitted amount, a
+    desired future condition, a modelled yield or a forecast for a new well."""
+    cty = r.get("parcel.county")
+    if not cty:
+        return None
+    aqs = " / ".join(str(r.get(k) or "") for k in ("parcel.major_aquifer", "parcel.minor_aquifer") if r.get(k))
+    return aquifercondition.line(str(cty), aqs)
 
 
 def protected_line(r: dict) -> str | None:
@@ -2702,6 +2726,7 @@ LINES = {
     "protected": protected_line,
     "groundwater": groundwater_line,
     "groundwater_evidence": groundwater_evidence_line,
+    "aquifer_condition": aquifer_condition_line,
     "groundwater_planning": groundwater_planning_line,
     "brackish_evidence": brackish_evidence_line,
     "desired_future_conditions": desired_future_conditions_line,

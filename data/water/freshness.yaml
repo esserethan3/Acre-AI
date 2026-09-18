@@ -79,6 +79,12 @@ stores:
     basis: undeclared
     recheck_days: 180
     builder: "python3 platform/bulk/build_gwdb_welltest.py"
+  gw_levels_county.json:
+    source: TWDB Groundwater Database water levels, summarised per county and aquifer
+    source_cadence: undeclared
+    basis: undeclared
+    recheck_days: 180
+    builder: "python3 platform/bulk/build_gw_levels_county.py"
 
   # ---- planning cycles: five-yearly, and a completed round is finished
   dfc_2021.json:

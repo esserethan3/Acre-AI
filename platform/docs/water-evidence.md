@@ -24,8 +24,8 @@ parcel's own water is present, absent, safe, unsafe or treatable.
 "Full GWDB Database Download" at
 https://www.twdb.texas.gov/groundwater/data/gwdbrpt.asp — pipe-delimited
 tables updated nightly, with a column-description workbook in the zip. The
-tables read: WellMain (143,246 wells), the four WaterLevels tables
-(2,244,098 measurements), the four WaterQuality tables (2,908,930 analyte
+tables read: WellMain (143,249 wells), the four WaterLevels tables
+(2,387,050 measurements), the four WaterQuality tables (2,908,930 analyte
 results) and WellTest (7,860 tests). `build_gwdb.py` turns them into
 compact parquet tables and a manifest (`data/gwdb/gwdb.meta.json`: the zip's
 sha256, size, Last-Modified, retrieval time, row counts, transformation
@@ -116,8 +116,8 @@ and not a specification for a new well. A well with only a bore depth had
 no casing rows filed, which says nothing about how it was completed.
 
 **The driller's log.** The same zip's WellLithology table
-(`build_gwdb_lithology.py` → `data/water/gwdb_lithology.json`; 7,159
-wells, 95,964 intervals) holds the driller's own description of each
+(`build_gwdb_lithology.py` → `data/water/gwdb_lithology.json`; 7,185
+wells, 96,232 intervals) holds the driller's own description of each
 depth interval, kept verbatim (trimmed to 60 characters) and in filed
 order. The evidence line shows the measured well's log after its
 construction clause — "; the driller's log at that well: 0–60 ft Top
@@ -1505,10 +1505,10 @@ Water Availability Model question this store does not answer.
 **Source.** The `WaterLevels` table of the TWDB Groundwater Database,
 joined to the well inventory for county and aquifer.
 `build_gw_levels_county.py` writes `data/water/gw_levels_county.json`:
-2,065,375 of the store's 2,244,098
+2,186,929 of the store's 2,387,050
 measurements are usable — TWDB marks the row Publishable, does not
 annotate it as questionable, and it carries both a depth and a date —
-and 8,283 wells earn a fitted slope over
+and 9,618 wells earn a fitted slope over
 1996–2026.
 
 **The gap this closed.** `gwdb_bulk` already fits a trend at the well
@@ -1518,13 +1518,32 @@ an answer almost everywhere: across everything TWDB measures here, is the
 level going down. The county coverage matrix made it worse by counting
 `gwdb_wells` at 254 of 254 and saying nothing about levels, which reads as
 complete statewide water-level coverage. It is not.
-253 counties hold a usable level —
-Parmer holds 412 inventoried wells and not one — 
-253 hold a well with enough history to
-fit a trend, and 243
+254 counties hold a usable level,
+254 hold a well with enough history to
+fit a trend, and 246
 hold the 3 wells a median is quoted
-from. Those are four different numbers and the matrix now carries them
-apart.
+from. The matrix carries them apart because the last of them is short of
+the first, and a published median only ever comes off that last rung.
+
+**A correction to what this section said before.** It reported 253 counties
+with a usable level and named Parmer as the county holding 412 inventoried
+wells and not one publishable measurement, calling that a real geographic
+gap in TWDB's record. That was our defect, not TWDB's gap. `build_gwdb`
+read the pipe-delimited download with the csv module's default quote
+character, so an inch mark in a driller's free text opened a phantom quoted
+field and the reader swallowed every following line until it met the next
+quote — 142,952 water levels destroyed silently, almost all of them
+Panhandle Ogallala, including every measurement Parmer had. The reader now
+passes `quoting=csv.QUOTE_NONE`, which is the correct read of a file in
+which all 5,694,082 lines split to exactly their header's field count, and
+it raises rather than continuing if a line ever splits wider. Parmer holds
+6,566 measurements on 256 wells back to 1953, 108 of them trendable, and
+its Ogallala is falling at a median 1.55 ft/yr with 97 of 108 wells
+agreeing. Twenty-five other counties were understated rather than emptied —
+Castro read 62 measurements and holds 8,471, Lipscomb read 38 and holds
+2,355. Five separate coverage measures did not catch this because all five
+were computed from the same truncated parse; only reconciling the parsed
+row count against the file's physical line count did.
 
 **The quantity is depth below land surface.** A positive median means the
 depth to water is growing, which means the level is falling, and the site

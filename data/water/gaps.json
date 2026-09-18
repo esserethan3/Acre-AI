@@ -766,9 +766,9 @@
    "counties": 125,
    "records": 241,
    "state": "PARTIAL",
-   "gap": "parsing",
-   "why": "125 counties carry an adopted desired future condition. DFCs are adopted per GMA and aquifer, so a county over an aquifer with no adopted DFC has none to carry; but the 2021 summaries were parsed with a table reader that does not read every GMA's layout.",
-   "next": "re-read the GMA summaries whose county tables did not parse, against the explanatory reports already fetched to text in data/water/dfc_reports/",
+   "gap": "linkage",
+   "why": "126 counties carry an adopted desired future condition. THIS WAS FILED AS A PARSING GAP AND THAT WAS WRONG: all 16 GMA summaries parse (GMA 5 correctly reads 'not applicable' \u2014 no groundwater conservation district lies in it), and the two statements in the earlier entry were both false. It is a LINKAGE gap, measured: of the 282 relevant records, 193 name counties directly and reach 126 counties; 53 NAME A DISTRICT AND NO COUNTY \u2014 real, adopted, quantified conditions like 'Brewster County GCD, 3-ft drawdown 2010-2060' that reach no county because nothing resolves district to counties; and 27 name neither, being GMA- or aquifer-wide. The earlier entry also pointed at data/water/dfc_reports/, which does not exist \u2014 the explanatory-report text is in data/water/raw/dfc_reports/ (42 files, gitignored) and its parse is data/water/dfc_reports.json.\n",
+   "next": "Resolve the 19 districts those 53 records name. 18 of the 19 already match TWDB's own GCD boundary layer (data/overlays/gcd.geojson, 101 districts) EXACTLY once names are normalised \u2014 only San Patricio County GCD does not, and it must stay unresolved rather than be matched loosely. What is missing is county polygons to intersect those boundaries against: none are held locally, and the parcel index covers 38 counties, so it can validate such a crosswalk but cannot be one. So: fetch county boundaries, intersect each matched district's own published polygon with them, and carry the result as the district's extent \u2014 never inferred from the district's NAME, which is what 'Brewster County GCD' would tempt.\n",
    "rendered_by": [
     "dfc.py",
     "sitelines.py"

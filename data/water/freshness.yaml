@@ -364,6 +364,12 @@ stores:
     basis: undeclared
     recheck_days: 365
     builder: "python3 platform/bulk/build_springs.py"
+  soil_water.json:
+    source: USDA-NRCS Soil Data Access, muaggatt map-unit water table and drainage
+    source_cadence: "SSURGO survey areas are refreshed on an annual NRCS cycle"
+    basis: undeclared
+    recheck_days: 365
+    builder: "python3 platform/bulk/build_soil_water.py"
   gauges.json:
     source: USGS stream gauges in Texas
     source_cadence: "sites are added and discontinued continuously"

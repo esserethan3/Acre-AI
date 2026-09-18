@@ -72,6 +72,16 @@ DATASETS = (   # key, label, store file, how the county is found
     ("drought_history_weeks", "weekly Drought Monitor maps held", "drought_history.json", "county FIPS"),
     ("drought_D2_quarter_of_weeks", "counties at severe drought or worse in >= 25% of weeks",
      "drought_history.json", "county FIPS"),
+    # MAPPED SOIL, NOT AQUIFER. Counted here because a seasonal water table
+    # governs septic and foundation feasibility, which is a water question about
+    # a tract; it is never a groundwater supply and the site clause says so.
+    # Two measures: map units held, and map units SSURGO gives a water-table
+    # depth for — most Texas map units have none, which is a finding.
+    ("soil_map_units", "SSURGO map units with water and drainage attributes", "soil_water.json", "county name"),
+    ("soil_units_with_water_table", "map units with a seasonal water-table depth",
+     "soil_water.json", "county name"),
+    ("soil_units_water_table_60cm", "map units with a water table within 60 cm",
+     "soil_water.json", "county name"),
     ("gauges", "USGS stream gauges", "gauges.json", "point"),
     # SEPARATE AGAIN, FOR THE SAME REASON AS THE WATER LEVELS. A county with a
     # gauge is not a county that knows what its river is doing: most gauges hold
@@ -299,6 +309,16 @@ def count(cs: Counties) -> tuple[dict, dict]:
             add("drought_D2_quarter_of_weeks", n)
     if not d:
         notes["drought_history_weeks"] = "store absent"
+    d = _load("soil_water.json")
+    for cty, row in ((d or {}).get("counties") or {}).items():
+        n = cs.named(cty)
+        us = (row.get("map_units") or {}).values()
+        add("soil_map_units", n, len(us))
+        add("soil_units_with_water_table", n, sum(1 for u in us if u.get("wt_min_cm") is not None))
+        add("soil_units_water_table_60cm", n,
+            sum(1 for u in us if u.get("wt_min_cm") is not None and u["wt_min_cm"] <= 60))
+    if not d:
+        notes["soil_map_units"] = "store absent"
     d = _load("gauges.json")
     for g in (d or {}).get("gauges", []):
         n = cs.at(g.get("lat"), g.get("lon"))

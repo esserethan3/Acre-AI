@@ -325,12 +325,20 @@ def run(path: str, cad_dir: str, dry: bool = False) -> dict:
                 rec.pop(k, None)
             continue
         hit += 1
-        # The map-unit key and the drainage class are not written: the key is
-        # looked up by nobody and the hydrologic group says what drainage
-        # says, and each costs its key name on 12 million records — 800 MB
-        # of disk for two columns the popup does not need.
-        rec.pop("parcel.soil_mukey", None)
+        # THE MAP-UNIT KEY IS NOW KEPT, and the reason it was dropped was a
+        # measurement taken on the wrong thing. The old note put the cost at
+        # 800 MB over twelve million records; that is the UNCOMPRESSED JSON
+        # figure, and county files are written gzipped. Measured on Bandera
+        # (33,200 stamped records, same serializer both ways) four extra
+        # fields cost 3.9 bytes per record gzipped — about 114 MB across the
+        # whole 19 GB of cad_local. The key is the authoritative join to
+        # SSURGO's own tables (build_soil_water.py reads muaggatt by mukey),
+        # and paying 114 MB to stop joining on a map-unit NAME is the right
+        # trade. The drainage class is still dropped here because the water
+        # store carries it per map unit alongside the wettest component, which
+        # is the figure a dominant-condition column hides.
         rec.pop("parcel.drainage_class", None)
+        rec["parcel.soil_mukey"] = str(mukey)
         r = ratings.get(mukey)
         if r:
             muname, rating, hydgrp, resdept, slope_r, drain, farmland, dwelling, limitation = (tuple(r) + (None,) * 5)[:RATING_FIELDS]

@@ -15981,6 +15981,127 @@ if os.path.exists(_ccp):
     check(_held == 254 and 0 < _found < _held,
           f"every county holds the record ({_held}) and far fewer carry the finding ({_found})")
 
+# ================================================================ soil water: a seasonal table is drainage, not supply
+# SSURGO's map-unit water table answers whether a slab and an absorption field
+# meet saturated ground. The single way this becomes a lie is a reader taking
+# "water table at 30 cm" as shallow groundwater worth drilling for, so the
+# clause has to refuse that in words on every parcel, and the store has to keep
+# a NULL depth as NULL rather than turning "no water table in the profile" into
+# a zero.
+print("soil water")
+import importlib as _il_sw
+_sw = _il_sw.import_module("soilwater")
+_swm = _sw.meta()
+check(bool(_swm), "the soil water store loads")
+
+_swp = os.path.join(_REPO, "data", "water", "soil_water.json")
+if os.path.exists(_swp) and _swm:
+    with open(_swp, encoding="utf-8") as _fh:
+        _swd = json.load(_fh)
+    _swc = _swd["counties"]
+    check(_swm["counties"] >= 250, f"the store covers the counties with a soils cache ({_swm['counties']})")
+    # THE JOIN INVARIANT. Rendering keys on (county, map-unit name) for parcels
+    # stamped before soil_bulk kept the mukey. That is only safe while names are
+    # unique inside a county, which was measured — this is the check that fails
+    # loudly if SSURGO ever stops being.
+    _dups = []
+    for _cty, _row in _swc.items():
+        _names = list((_row.get("map_units") or {}).keys())
+        _keys = [u["mukey"] for u in (_row.get("map_units") or {}).values()]
+        if len(set(_names)) != len(_names) or len(set(_keys)) != len(_keys):
+            _dups.append(_cty)
+    check(not _dups, f"no county repeats a map-unit name or key, so the name join is 1:1 ({_dups[:4]})")
+    check(_swm.get("counties_with_a_repeated_map_unit_name") == {},
+          "  and the builder recorded that it refused none for ambiguity")
+
+    # A NULL DEPTH IS NOT A ZERO. Bandera's Hill Country limestone has no
+    # seasonal water table in any map unit; a build that wrote 0 there would say
+    # the water stands at the surface across the county.
+    _ban = _swc.get("Bandera", {}).get("map_units") or {}
+    check(_ban and all(u["wt_min_cm"] is None for u in _ban.values()),
+          f"Bandera's limestone map units carry NO water-table depth, not a zero "
+          f"({sum(1 for u in _ban.values() if u['wt_min_cm'] == 0)} zeros)")
+    # ...and a genuine zero survives where the survey really does put water at
+    # the surface, or the store would be unable to say "tidal marsh" at all.
+    _jef = _swc.get("Jefferson", {}).get("map_units") or {}
+    check(any(u["wt_min_cm"] == 0 for u in _jef.values()),
+          "  and a real zero survives in Jefferson's tidal soils")
+    check("not zero" in (_swm.get("A_NULL_WATER_TABLE_IS_NOT_ZERO") or "").lower()
+          and "not 'unknown'" in (_swm.get("A_NULL_WATER_TABLE_IS_NOT_ZERO") or "").lower().replace('"', "'"),
+          "  and the store distinguishes a null depth from zero AND from unknown")
+
+    # UNITS AND RANGES. Depths are centimetres; a negative depth or a ponding
+    # share outside 0-100 is a parse fault, not a soil.
+    _bad = []
+    for _cty, _row in _swc.items():
+        for _n, _u in (_row.get("map_units") or {}).items():
+            for _k in ("wt_min_cm", "wt_aprjun_cm", "bedrock_min_cm"):
+                if _u.get(_k) is not None and _u[_k] < 0:
+                    _bad.append((_cty, _n, _k))
+            if _u.get("ponding_pct") is not None and not (0 <= _u["ponding_pct"] <= 100):
+                _bad.append((_cty, _n, "ponding_pct"))
+            if _u.get("dominant_component_pct") is not None and not (0 < _u["dominant_component_pct"] <= 100):
+                _bad.append((_cty, _n, "dominant_component_pct"))
+    check(not _bad, f"every depth is non-negative and every share sits in its range ({_bad[:4]})")
+    check("centimetres" in (_swm.get("units") or ""), "  and the store names centimetres as the depth unit")
+
+    # THE AGGREGATION IS NRCS'S OWN AND THE STORE SAYS WHICH RULE MADE EACH
+    # COLUMN — otherwise "drainage class" is a number with no method behind it.
+    _agg = _swm.get("aggregation") or {}
+    check("MINIMUM" in (_agg.get("wt_min_cm") or ""), "the water-table column records that it is a component MINIMUM")
+    check("DOMINANT CONDITION" in (_agg.get("drainage") or ""),
+          "  the drainage column records that it is the dominant condition")
+    check("WETTEST" in (_agg.get("drainage_wettest") or ""),
+          "  and the wettest-component column is carried beside it")
+
+# THE CLAUSE, AND THE REFUSAL IT EXISTS FOR.
+_jc = _sw.clause("Jefferson", "Allemands mucky peat, 0 to 0.5 percent slopes, tidal")
+check("seasonal high water table" in _jc and "0 cm" in _jc,
+      "the clause reports a tidal soil's water table at the surface")
+check("MAPPED SOIL DRAINAGE, not a groundwater supply" in _jc
+      and "never evidence that a well here would produce" in _jc,
+      "  and refuses, in words, to be read as a groundwater supply")
+check("CENTROID" in _jc, "  and says the parcel was located by one point, not sampled across the tract")
+_bc = _sw.clause("Bandera", "Pratley clay, 0 to 3 percent slopes")
+check("NO seasonal water table" in _bc and "not the same as no data" in _bc,
+      "a map unit with no water table says the survey found none, not that nothing is known")
+# A WETTEST COMPONENT THAT DISAGREES WITH THE DOMINANT ONE IS THE POINT.
+_cc = _sw.clause("Chambers", "Anahuac-Aris complex, 0 to 1 percent slopes")
+check("wettest component" in _cc and "a dominant-condition figure hides" in _cc,
+      "where the wettest component disagrees with the dominant one, both are reported")
+check(_sw.clause("Nowhere", "x") == "" and _sw.clause("Bandera", "not a map unit") == "",
+      "  an unknown county or map unit renders nothing rather than the nearest match")
+
+# THE KEY BEATS THE NAME, so a parcel stamped by a current soil_bulk run joins
+# on SSURGO's identifier and never consults the name at all.
+check(_sw.unit("Bandera", "deliberately wrong name", "362620") is not None
+      and _sw.unit("Bandera", "deliberately wrong name", "362620")["mukey"] == "362620",
+      "the map-unit KEY wins over the name when a parcel carries one")
+check(_sw.unit("Bandera", None, "999999999") is None,
+      "  and a key the store does not hold returns nothing rather than a fallback")
+
+# IT REACHES THE SITE LINE, appended to soil rather than sitting in the water
+# section where it would invite the supply misreading.
+_sl = _slg.LINES["soil"]({"parcel.county": "Jefferson", "parcel.hydrologic_group": "A/D",
+                          "parcel.soil_unit": "Allemands mucky peat, 0 to 0.5 percent slopes, tidal"}) or ""
+check("seasonal high water table" in _sl and "not a groundwater supply" in _sl,
+      "the soil site line carries the water-table clause")
+check("aquifer_condition" not in _slg.LINES or "seasonal high water table" not in
+      (_slg.LINES["aquifer_condition"]({"parcel.county": "Jefferson"}) or ""),
+      "  and the aquifer line does not carry it — a soil table is not an aquifer")
+
+# soil_bulk MUST WRITE THE KEY NOW. The pass used to pop it on the strength of
+# an 800 MB estimate taken on uncompressed JSON; measured gzipped it is 3.9
+# bytes a record. A regression that re-added the pop would silently return the
+# store to a name join.
+_sbp = os.path.join(_REPO, "platform", "bulk", "soil_bulk.py")
+with open(_sbp, encoding="utf-8") as _fh:
+    _sbs = _fh.read()
+check('rec["parcel.soil_mukey"] = str(mukey)' in _sbs,
+      "soil_bulk writes the map-unit key onto the parcel")
+check('rec.pop("parcel.soil_mukey", None)\n        rec.pop' not in _sbs,
+      "  and no longer discards it on the stamped path")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

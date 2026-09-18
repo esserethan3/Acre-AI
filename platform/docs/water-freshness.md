@@ -13,7 +13,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | Status | Stores | Meaning |
 |---|---:|---|
 | NO_DATE | 3 | the store records no date to measure from |
-| UNDECLARED | 19 | no cadence established for the source yet — the interval is a default, not a finding |
+| UNDECLARED | 20 | no cadence established for the source yet — the interval is a default, not a finding |
 | FRESH | 35 | rechecked inside its interval |
 | ONE_OFF | 5 | a closed archive; never stale, only superseded |
 | DERIVED | 1 | built here from the other stores |
@@ -37,6 +37,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `outfalls.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-16 | 2 | 180 |
 | `puc_water_utilities.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-17 | 1 | 180 |
 | `pws_sources.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-16 | 2 | 180 |
+| `soil_water.json` | UNDECLARED | SSURGO survey areas are refreshed on an annual NRCS cycle | undeclared | — | 2026-09-18 | 0 | 365 |
 | `springs.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-15 | 3 | 365 |
 | `swqm_stations.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-16 | 2 | 180 |
 | `ters.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-16 | 2 | 365 |
@@ -96,7 +97,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 
 ## Cadences still to establish
 
-21 of 63. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
+22 of 64. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
 
 - `ccn_release.json` — PUC certificate of convenience and necessity releases
 - `district_fee_requests.json` — derived from district_fees.json and district_fee_docs.json; nothing is fetched or sent
@@ -112,6 +113,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 - `outfalls.json` — TCEQ outfalls viewer
 - `puc_water_utilities.json` — PUC of Texas water and sewer investor-owned utilities register (Texas open data portal)
 - `pws_sources.json` — TCEQ public water system source wells and intakes
+- `soil_water.json` — USDA-NRCS Soil Data Access, muaggatt map-unit water table and drainage
 - `springs.json` — TWDB and USGS spring inventory
 - `swqm_stations.json` — TCEQ surface water quality monitoring stations
 - `ters.json` — TWDB Texas Environmental Resource Stewards storage data
@@ -147,6 +149,7 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 | `outfalls.json` | `python3 platform/bulk/build_outfalls.py` |
 | `puc_water_utilities.json` | `python3 platform/bulk/build_puc_water_utilities.py` |
 | `pws_sources.json` | `python3 platform/bulk/build_pws_sources.py` |
+| `soil_water.json` | `python3 platform/bulk/build_soil_water.py` |
 | `springs.json` | `python3 platform/bulk/build_springs.py` |
 | `swqm_stations.json` | `python3 platform/bulk/build_swqm_stations.py` |
 | `ters.json` | `python3 platform/bulk/build_ters.py` |

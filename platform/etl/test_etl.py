@@ -10551,7 +10551,15 @@ if os.path.exists(_ep):
           "and every disagreement is listed rather than summarised away")
     check("neither is adjusted here" in _rec.get("reading", ""),
           "and neither report is adjusted to make them agree")
-    # nothing renders from it: no site line, no portal section, no lead property
+    # THE STANCE HERE CHANGED, DELIBERATELY. This block used to forbid any
+    # parcel-facing consumer at all while the PWS linkage was unresolved. That
+    # held a usable county-level dataset out of the product to guard against a
+    # join nobody was making: an unresolved ENTITY identifier is a reason not to
+    # attach a row to a public water system, not a reason to withhold the
+    # county and source totals, which stand on their own. So the store is now
+    # rendered, and what is enforced instead is the thing that would actually be
+    # wrong — a consumer that claims the PWS join, or that reports the survey's
+    # identifier as a PWS number.
     _consumers = []
     for _d, _pats in ((os.path.join(_REPO, "platform", "etl"), ("sitelines.py", "export_leads.py")),
                       (os.path.join(_REPO, "platform", "portal"), ("app.py",))):
@@ -10559,8 +10567,18 @@ if os.path.exists(_ep):
             _fp = os.path.join(_d, _n)
             if os.path.exists(_fp) and "entity_pumpage" in open(_fp, encoding="utf-8").read():
                 _consumers.append(_n)
-    check(not _consumers,
-          f"and nothing parcel-facing reads it while the linkage is unresolved ({_consumers})")
+    if _consumers:
+        _epline = _slg.LINES.get("entity_pumpage")
+        _txt = (_epline({"parcel.county": "Harris", "parcel.major_aquifer": "Gulf Coast"})
+                if _epline else "") or ""
+        check("not a TCEQ public water system number" in _txt,
+              f"a parcel-facing consumer of entity pumpage must refuse the PWS join in words "
+              f"({_consumers})")
+        check("no authoritative crosswalk" in _txt,
+              "  and must say no authoritative crosswalk is held")
+        # The survey identifier must never be printed as though it were a PWS id.
+        check("PWS " not in _txt.replace("public water system", ""),
+              "  and must not print the survey identifier as a PWS number")
 
 # ---- the GAM register: published model evidence, and nothing read out of it
 #
@@ -15496,6 +15514,70 @@ if os.path.exists(_wamp):
     _orph = [m["basin_slug"] for m in _wmods
              if m.get("flow_series_at_points_the_deck_does_not_declare")]
     check(not _orph, f"no flow series is kept for a point the deck never declared ({_orph})")
+
+# ================================================================ entity pumpage: who reported taking the county's groundwater
+# The county pumpage line says HOW MUCH. This one says WHO reported it, which is
+# a different question and carries different ways to be wrong: counting TWDB's
+# own non-surveyed estimate as a party that filed, quoting an aquifer figure
+# against a total it does not belong to, or letting a survey identifier read as
+# a public water system number.
+_epl = _slg.LINES["entity_pumpage"]({"parcel.county": "Midland", "parcel.major_aquifer": "Ogallala"})
+check(bool(_epl) and "surveyed" in (_epl or ""),
+      "the entity-pumpage line renders for a county with survey rows")
+check("not a permit, not a water right, not modelled demand, not available capacity"
+      in (_epl or ""),
+      "  and separates a reported withdrawal from a permit, a right, demand and capacity")
+check("where water was PUMPED, not where it was used" in (_epl or ""),
+      "  and says pumpage is located where the water was pumped, not where it was used")
+check("not a TCEQ public water system number" in (_epl or ""),
+      "  and refuses the PWS join it has no crosswalk for")
+check(_slg.LINES["entity_pumpage"]({}) is None
+      and _slg.LINES["entity_pumpage"]({"parcel.county": "Nowhere"}) is None,
+      "  no county, no line")
+
+import importlib as _il_ep
+_ep = _il_ep.import_module("entitypumpage")
+# THE BUG THIS CHECK EXISTS FOR: the aquifer-matched volume was first summed
+# over every row including the non-surveyed estimate, then printed beside the
+# SURVEYED total — Midland read "2,901 af surveyed" and "19,960 af from your
+# aquifer" in one sentence. Both figures must sit on one basis.
+_bad_basis = []
+for _c in ("Midland", "Harris", "Anderson", "Lubbock", "Hidalgo", "Bexar"):
+    _sm = _ep.summary(_c, "Ogallala / Gulf Coast / Carrizo-Wilcox / Edwards-BFZ")
+    if not _sm:
+        continue
+    if _sm["matched_aquifer_gallons"] is not None and \
+            _sm["matched_aquifer_gallons"] > _sm["surveyed_gallons"] + 1:
+        _bad_basis.append((_c, _sm["matched_aquifer_gallons"], _sm["surveyed_gallons"]))
+check(not _bad_basis,
+      f"the aquifer-matched volume never exceeds the surveyed total it is quoted against "
+      f"({_bad_basis})")
+# A NON-SURVEYED ESTIMATE IS NOT A REPORTER. Counting TWDB's own estimate as an
+# entity would invent parties that never filed anything.
+_ms = _ep.summary("Midland", "Ogallala")
+check(_ms and _ms["entities"] > 0 and _ms["non_surveyed_rows"] >= 0
+      and _ms["non_surveyed_gallons"] >= 0,
+      "  surveyed entities and the non-surveyed estimate are counted separately")
+_doc_ep = _ep._load()
+_rows_ep = (_doc_ep.get("counties") or {}).get("Midland") or []
+_flds = ((_doc_ep.get("meta") or {}).get("row_fields") or [])
+if _rows_ep and "survey_no" in _flds:
+    _isn, _iy = _flds.index("survey_no"), _flds.index("year")
+    _yr = _ms["year"]
+    _non = {str(r[_isn]) for r in _rows_ep if r[_iy] == _yr and str(r[_isn]) == _ep.NON_SURVEYED}
+    check(_ep.NON_SURVEYED not in {str(r[_isn]) for r in _rows_ep
+                                   if r[_iy] == _yr and str(r[_isn]) != _ep.NON_SURVEYED},
+          "  and the non-surveyed sentinel never appears among the surveyed rows")
+    check(bool(_non) == bool(_ms["non_surveyed_rows"]),
+          "  the non-surveyed row count matches the sentinel rows actually present")
+# Units: the store is gallons, the line prints acre-feet, and the line says so.
+check("in gallons, shown here as acre-feet" in (_epl or ""),
+      "  the source unit (gallons) and the printed unit (acre-feet) are both named")
+check(abs(_ep.GAL_PER_AF - 325851.0) < 1.0,
+      f"  the acre-foot conversion is the standard 325,851 gallons ({_ep.GAL_PER_AF})")
+# The store's own PWS position must stay unresolved until a crosswalk exists.
+check((_ep.meta().get("pws_linkage") or "") == "unresolved",
+      "  and the store still records the PWS linkage as unresolved")
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

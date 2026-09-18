@@ -129,6 +129,7 @@ The per-county view — which of these stores hold records in each of the
 | Flood zones, floodway, 0.2% | FEMA NFHL | parcel pass | statewide | — | integrated | flood line |
 | Wetlands | USFWS NWI | parcel pass | statewide | — | integrated | wetlands line |
 | Soil water table, infiltration, drainage class | SSURGO component/horizon tables | parcel pass (needs the map-unit key) | — | — | **partial**: the soil pass keeps the interpretation, not `mukey`; the water-table depth join waits for a soil pass that retains the key (blocked only by the running chain, not by the source) | soil line (not yet) |
+| Water Availability Models (WRAP decks, 21 basins) | TCEQ WAM page | `data/water/wam.json` | **21 of 21 basin models read**: 15,280 control points, 10,570 water-right RECORDS and 486 naturalized flow series with a varying record. Each model carries its three title lines verbatim, its period of record from the JD job-control record, and the control point immediately downstream of each point. **THESE ARE MODEL INPUTS AND THE STORE HOLDS NO AVAILABILITY FIGURE.** Unappropriated flow — the number that answers whether a new right could be granted — is what WRAP computes from these decks, and computing it means running the simulation; this is a download, not a model run, and nothing here may be read as water available to a parcel. **Naturalized flow is not observed flow** either: it is a reconstruction of what the river would have carried with no reservoirs, diversions or return flows, so it describes the model's assumed hydrology, not what a stream carries today. Three things the decks themselves forced into the record. **The flow files state no unit** — WRAP convention is acre-feet per month but no deck says so, so the statistics are the files' own numbers with the unit left null rather than guessed. **The periods of record are not the same across basins**, running from 1934-1989 to 1940-2018, so ranking basins by median flow would compare a 56-year record against a 79-year one. And **a water-right record is not a water right**: 10,570 records here against 6,529 rights in `water_rights.json`, because one right is modelled as several records when it carries several lines of authorization. A fourth: only 486 of 15,280 control points carry a varying series, which is the model's design rather than missing data — WRAP distributes flow to the rest when it runs, and this store does not reproduce that. The reader that assumed the run date sits in the T3 line found none for five basins; searching all three lines found **10/1/2023 for all 21**, so TCEQ restated the whole suite on one date | TCEQ, public domain | 21 of 21 basins | not wired to a site line — see the caveats above |
 
 ### Planning
 
@@ -223,8 +224,15 @@ The per-county view — which of these stores hold records in each of the
 10. ~~DFC explanatory reports~~ — done 2026-09-16 (41 documents to text with
     pages; statements, quantified rows, adoption dates; `data/water/dfc_reports.json`).
     from the PDFs already on disk.
-11. Water Availability Model outputs (unappropriated flow at control points)
-    — a modelling step with its own assumptions; last.
+11. ~~Water Availability Models~~ — the 21 basin decks are **acquired and
+    parsed**, done 2026-09-18 (`data/water/wam.json`, raw zips ~90 MB under
+    `data/water/raw/wam/`). What was NOT done, and could not be by
+    downloading: **unappropriated flow at control points**. TCEQ publishes
+    WRAP model **inputs**, and unappropriated flow is what WRAP **computes**
+    from them — getting it means running the simulation, not reading a file.
+    The store holds no availability figure and says so in its own metadata.
+    That is the honest end state of this queue item: the data is acquired and
+    the modelling step is a separate piece of work, not a download.
 
 Every acquisition follows the same pattern: a `build_*.py` that records
 source URL, retrieval date, publication vintage, units and counts in the

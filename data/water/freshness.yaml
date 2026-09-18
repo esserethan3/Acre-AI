@@ -399,3 +399,9 @@ stores:
     basis: source states
     recheck_days: 365
     builder: "python3 platform/bulk/build_designstorm.py"
+  wam.json:
+    source: TCEQ Water Availability Models (WRAP input decks, one zip per basin per scenario)
+    source_cadence: "irregular. Every deck held carries a run date of 10/1/2023, so the suite is restated together rather than basin by basin; several decks say in their own title lines that revisions are pending — Cypress states the period of record is being extended and a revised version will be posted, and two say they are subject to revision as new permits and amendments are added"
+    basis: source states
+    recheck_days: 180
+    builder: "python3 platform/bulk/build_wam.py"

@@ -2554,7 +2554,10 @@ def outfalls_line(r: dict) -> str | None:
     outfall's reported discharge for the newest closed fiscal year, and what
     each other year held reported (dmrflow.py).
     Where a permit lets a discharge enter a water body; no plant capacity,
-    no spare capacity and no sewer connection for this parcel is implied."""
+    no spare capacity and no sewer connection for this parcel is implied.
+    Nor a reclaimed-water supply: the line closes by saying what the county
+    has actually REPORTED as reuse and that taking reclaimed water needs a
+    Chapter 210 authorisation held by the provider, which is not held here."""
     lat, lon = r.get("location.lat"), r.get("location.lon")
     if lat is None or lon is None:
         return None
@@ -2566,7 +2569,11 @@ def outfalls_line(r: dict) -> str | None:
     where = f" of the centroid{' in ' + str(cty) + ' County' if _named(cty) else ''}"
     tail = (f"(TCEQ outfalls viewer, read {vint}) — where a permit lets a discharge enter a water body; the layer itself carries no flow, "
             "reported discharge or plant capacity (the permit's design flow joins from EPA's ICIS-NPDES and the outfall's reported discharge from "
-            "EPA's discharge monitoring reports where the ids match), and nearness is not a sewer connection")
+            "EPA's discharge monitoring reports where the ids match), and nearness is not a sewer connection"
+            # A plant with a stated design flow next door invites the inference that its
+            # effluent could be a supply. It is a separate instrument and a separate
+            # question, so the line answers it rather than leaving it to be assumed.
+            + wateruse.reclaimed_clause(cty))
     if not hit["nearest"]:
         return f"wastewater outfalls: no TCEQ-mapped permitted outfall within {hit['searched_m'] / 1609.344:,.0f} mi{where} {tail}"
     o, m = hit["nearest"]["outfall"], hit["nearest"]["m"]

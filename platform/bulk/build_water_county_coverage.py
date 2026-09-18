@@ -206,6 +206,22 @@ DATASETS = (   # key, label, store file, how the county is found
      "alternative supply a utility is distributing today, which is a different thing from a permitted "
      "discharge and is not an available supply for anyone else", "pws_connections.json",
      "SDWIS's own county_served on the joined system"),
+    ("pws_lcr_record", "ACTIVE systems with a LEAD-AND-COPPER tap-sampling record in SDWIS — the 90th "
+     "percentile of lead across the homes sampled, per round since 1992, the one tap-water chemistry figure EPA "
+     "holds per system; a statistic over the sampled homes' plumbing, never a measurement at any property, and "
+     "a recorded zero read as a nondetect", "pws_lcr.json", "SDWIS's own county_served on the system"),
+    ("pws_lcr_latest_lead_at_al", "of those, systems whose LATEST completed round put the 90th-percentile "
+     "tap at or above the 0.015 mg/L lead action level — a trigger for the system to act on its corrosion "
+     "control, not a health-based maximum and not a source-water finding", "pws_lcr.json",
+     "SDWIS's own county_served on the system"),
+    ("pws_survey_on_record", "ACTIVE systems with a SANITARY SURVEY on record in SDWIS's site visits — the "
+     "state's inspection of the source, treatment, storage, pumps, distribution, management, compliance, "
+     "data, security and finances on EPA's seven-code scale; how the plant was FOUND, never the water",
+     "pws_site_visits.json", "SDWIS's own county_served on the system"),
+    ("pws_survey_significant_latest", "of those, systems whose LATEST survey found a SIGNIFICANT DEFICIENCY in "
+     "at least one category — the inspector's finding about the plant on the day of the visit, not a "
+     "measurement of the water and not a statement about supply", "pws_site_visits.json",
+     "SDWIS's own county_served on the system"),
     ("sso_reported", "counties with a sanitary sewer overflow reported to TCEQ", "sso.json",
      "the county TCEQ recorded on the incident"),
     ("sso_capacity_related", "of those, with at least one from infiltration and inflow", "sso.json",
@@ -749,6 +765,40 @@ def count(cs: Counties) -> tuple[dict, dict]:
                 add("pws_meters_reuse", n)
     else:
         for k in ("pws_categorical_report", "pws_meters_industrial", "pws_meters_reuse"):
+            notes[k] = "store absent"
+    # WHAT THE TAPS SHOWED. Counted on SDWIS's own county for the system; the
+    # second column is the LATEST completed round only, because a round that
+    # reached the action level in 2017 and has been under it since is a
+    # different fact from one that is over it now, and the systems dict keeps
+    # both.
+    plcr = _load("pws_lcr.json")
+    if plcr:
+        for county, rec in (plcr.get("by_county") or {}).items():
+            n = cs.named(county)
+            if not n:
+                continue
+            for _ in range(int(rec.get("systems_with_a_lead_record") or 0)):
+                add("pws_lcr_record", n)
+            for _ in range(int(rec.get("systems_whose_latest_lead_is_at_or_above_action_level") or 0)):
+                add("pws_lcr_latest_lead_at_al", n)
+    else:
+        for k in ("pws_lcr_record", "pws_lcr_latest_lead_at_al"):
+            notes[k] = "store absent"
+    # HOW THE PLANT WAS FOUND. Active systems only, on SDWIS's own county; the
+    # second column is the latest survey, because a deficiency found in 2015 and
+    # cleared since is a different fact from one standing now.
+    psv = _load("pws_site_visits.json")
+    if psv:
+        for county, rec in (psv.get("by_county") or {}).items():
+            n = cs.named(county)
+            if not n:
+                continue
+            for _ in range(int(rec.get("active_systems_with_a_survey") or 0)):
+                add("pws_survey_on_record", n)
+            for _ in range(int(rec.get("active_systems_whose_latest_survey_found_a_significant_deficiency") or 0)):
+                add("pws_survey_significant_latest", n)
+    else:
+        for k in ("pws_survey_on_record", "pws_survey_significant_latest"):
             notes[k] = "store absent"
     # HOW PEAKED EACH SYSTEM'S YEAR IS. Counted on the county the intake report
     # itself records for the entity, not through the PWS join — the report is the

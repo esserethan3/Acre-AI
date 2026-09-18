@@ -293,6 +293,35 @@ stores:
       Also the SurveyNo↔PWS crosswalk, because the report carries both identifiers
       on the same row. Metered connections and volume are what was billed, never a
       capacity and never a commitment to serve anyone new.
+  pws_lcr.json:
+    source: "EPA ECHO SDWA bulk archive, member SDWA_LCR_SAMPLES.csv (SDWIS lead-and-copper samples and results), Texas rows; cross-checked against Envirofacts LCR_SAMPLE + LCR_SAMPLE_RESULT"
+    source_cadence: quarterly
+    basis: source states
+    basis_note: >-
+      States report lead-and-copper results to SDWIS/FED quarterly; ECHO rebuilds
+      the archive from each quarterly snapshot and carries Texas rounds back to
+      1992, where Envirofacts serves only those ending 2016 onward.
+    recheck_days: 120
+    builder: "python3 platform/bulk/build_pws_lcr.py --force"
+    note: >-
+      The 90th percentile of lead, and of copper where the state reports it,
+      across tap samples at customer homes, per system per round. A statistic
+      over the sampled homes' plumbing, never a measurement at any property; a
+      recorded zero is a nondetect and is never read as a measured zero.
+  pws_site_visits.json:
+    source: "EPA ECHO SDWA bulk archive, member SDWA_SITE_VISITS.csv (SDWIS site visits), Texas rows"
+    source_cadence: quarterly
+    basis: source states
+    basis_note: >-
+      ECHO rebuilds the SDWA archive from each quarterly SDWIS/FED snapshot; the
+      member's SUBMISSIONYEARQUARTER column names the snapshot it came from.
+    recheck_days: 120
+    builder: "python3 platform/bulk/build_pws_site_visits.py --force"
+    note: >-
+      One member read out of the 424 MB archive by range request and filtered to
+      Texas while it streams; never the whole archive. The inspector's free-text
+      comments are dropped at the row, unread. A grade is a finding about the
+      plant on the day of the visit, never a measurement of the water.
   pws_restrictions.json:
     source: TCEQ public water system drought restrictions
     source_cadence: "as systems enter and leave restrictions"

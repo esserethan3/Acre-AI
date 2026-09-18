@@ -16,6 +16,8 @@ import functools
 import json
 import os
 
+import pwsconnections
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PATH = os.path.join(ROOT, "data", "water", "water_rights_use.json")
 
@@ -89,4 +91,11 @@ def clause(number) -> str:
         out += "; every report received was zero"
     elif z:
         out += f"; {z} of the reports were zero"
+    sn = rec.get("twdb_survey_no")
+    if sn:
+        pws = pwsconnections.pwsid_for_survey(sn)
+        out += f"; the holder files TWDB's water use survey as entity {sn} (TCEQ's own account column on the return)"
+        if pws:
+            out += (f", which TWDB's own SurveyNo↔PWS crosswalk ties to public water system {pws} — the utility "
+                    f"evidence for that system is evidence about this right's holder")
     return out + TAIL

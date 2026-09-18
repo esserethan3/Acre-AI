@@ -18211,6 +18211,19 @@ if os.path.exists(_wru.PATH):
               for f in _wud["meta"]["files"])
           and not any(k in _wraw for k in ('"name"', '"owner', '"facility', '"remark', '"app')),
           "every workbook's name columns are recorded as never read and no name-shaped key reaches the store")
+    # THE CROSSWALK IS TCEQ'S OWN COLUMN, restored to seven digits and measured,
+    # and the clause names the PWS only through TWDB's own crosswalk.
+    _wux = _wud["meta"]["crosswalk"]
+    check(all(len(r["twdb_survey_no"]) == 7 and r["twdb_survey_no"].isdigit() for r in _wus.values() if r.get("twdb_survey_no"))
+          and _wux["distinct_survey_numbers"] == len({r["twdb_survey_no"] for r in _wus.values() if r.get("twdb_survey_no")})
+          and (_wux["survey_numbers_in_the_survey_to_pws_crosswalk"] or 0) > 100,
+          f"every restored survey number is seven digits, the distinct count is recomputed, and TWDB's own crosswalk "
+          f"resolves {_wux['survey_numbers_in_the_survey_to_pws_crosswalk']} of them to a PWS")
+    import pwsconnections as _wupc                                    # noqa: E402
+    _wu5 = next((k for k, r in _wus.items() if r.get("twdb_survey_no") and _wupc.pwsid_for_survey(r["twdb_survey_no"])), None)
+    check(_wu5 is None or ("files TWDB's water use survey as entity" in _wru.clause(_wu5)
+                           and "TWDB's own SurveyNo↔PWS crosswalk ties to public water system TX" in _wru.clause(_wu5)),
+          "a right whose holder's survey number TWDB ties to a PWS says so, and names the join as TWDB's own")
     # THE LINE CARRIES IT: a real right's line ends with the reported-use clause.
     _wrl = _slg.LINES["water_rights"]({"parcel.water_right_m": 400.0, "parcel.water_right_id": "P" + _wu1})
     check("reported use (TCEQ water use reports" in _wrl and "confers nothing on this parcel" in _wrl,

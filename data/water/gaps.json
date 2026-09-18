@@ -4,30 +4,20 @@
   "built": "2026-09-18",
   "datasets": 61,
   "by_state": {
-   "NOT_APPLICABLE": 29,
-   "PARTIAL": 14,
+   "NOT_APPLICABLE": 34,
    "COMPLETE": 12,
+   "PARTIAL": 9,
    "MEASURE": 6
   },
   "stores_on_disk": 70,
   "stores_no_module_reads": [
    "county_coverage.json",
-   "desal_plants.json",
-   "gam_county_properties.json",
    "gam_grids.json",
    "gam_properties.json",
    "gaps.json",
-   "puc_water_utilities.json",
-   "wam.json",
-   "water_districts.json"
+   "wam.json"
   ],
-  "stores_unread_and_recorded_as_a_rendering_gap": [
-   "desal_plants.json",
-   "gam_county_properties.json",
-   "gam_grids.json",
-   "puc_water_utilities.json",
-   "water_districts.json"
-  ],
+  "stores_unread_and_recorded_as_a_rendering_gap": [],
   "what_a_state_means": {
    "COMPLETE": "every county that can have a record, has one",
    "NOT_APPLICABLE": "the counties without a record have nothing to record \u2014 the thing is not there",
@@ -37,16 +27,7 @@
    "UNRESEARCHED": "nobody has established what is available"
   },
   "rendered_is_measured_not_claimed": "A store reaches a reader when its filename appears in a module: under platform/etl or platform/portal it is read at RENDER time and put on a line; under platform/bulk it is read by a pass that STAMPS parcel fields the render modules then read, which is one step further back but still reaches a person. Only neither is a gap. 'We built it' and 'a reader can see it' are different claims and only the second puts a number in front of somebody. The first cut of this scanned the render directories alone and reported gwdb_wells \u2014 the spine of the groundwater layer \u2014 as read by nothing, which is the very error this page exists to prevent, made by this page's own builder.",
-  "datasets_reaching_no_reader": [
-   "desal_plants",
-   "desal_plants_operating",
-   "gam_grid_cells",
-   "gam_modelled_flow_properties",
-   "gam_models_covering",
-   "puc_rate_regulated_utilities",
-   "water_districts",
-   "water_districts_active"
-  ],
+  "datasets_reaching_no_reader": [],
   "the_builder_refuses": "This builder writes nothing if a dataset in the county matrix has no declaration, if a declaration names a dataset the matrix no longer has, if a PARTIAL lacks a gap type or a next action, or if a store on disk is read by no module and is not declared as deliberately so."
  },
  "datasets": [
@@ -65,6 +46,7 @@
     "gwdb_bulk.py"
    ],
    "reaches_a_reader": true,
+   "reaches_readers_through": null,
    "freshness": null
   },
   {
@@ -82,6 +64,7 @@
     "gwdb_bulk.py"
    ],
    "reaches_a_reader": true,
+   "reaches_readers_through": null,
    "freshness": null
   },
   {
@@ -100,6 +83,7 @@
    ],
    "stamped_by": null,
    "reaches_a_reader": true,
+   "reaches_readers_through": null,
    "freshness": "UNDECLARED"
   },
   {
@@ -118,6 +102,7 @@
    ],
    "stamped_by": null,
    "reaches_a_reader": true,
+   "reaches_readers_through": null,
    "freshness": "UNDECLARED"
   },
   {
@@ -136,6 +121,7 @@
    ],
    "stamped_by": null,
    "reaches_a_reader": true,
+   "reaches_readers_through": null,
    "freshness": "UNDECLARED"
   },
   {
@@ -153,6 +139,7 @@
    ],
    "stamped_by": null,
    "reaches_a_reader": true,
+   "reaches_readers_through": null,
    "freshness": "UNDECLARED"
   },
   {
@@ -170,6 +157,7 @@
    ],
    "stamped_by": null,
    "reaches_a_reader": true,
+   "reaches_readers_through": null,
    "freshness": "UNDECLARED"
   },
   {
@@ -187,6 +175,7 @@
    ],
    "stamped_by": null,
    "reaches_a_reader": true,
+   "reaches_readers_through": null,
    "freshness": "UNDECLARED"
   },
   {
@@ -204,6 +193,7 @@
    ],
    "stamped_by": null,
    "reaches_a_reader": true,
+   "reaches_readers_through": null,
    "freshness": "UNDECLARED"
   },
   {
@@ -221,6 +211,7 @@
    ],
    "stamped_by": null,
    "reaches_a_reader": true,
+   "reaches_readers_through": null,
    "freshness": "UNDECLARED"
   },
   {
@@ -238,6 +229,7 @@
    ],
    "stamped_by": null,
    "reaches_a_reader": true,
+   "reaches_readers_through": null,
    "freshness": "UNDECLARED"
   },
   {
@@ -255,6 +247,7 @@
    ],
    "stamped_by": null,
    "reaches_a_reader": true,
+   "reaches_readers_through": null,
    "freshness": "FRESH"
   },
   {
@@ -273,6 +266,7 @@
    ],
    "stamped_by": null,
    "reaches_a_reader": true,
+   "reaches_readers_through": null,
    "freshness": "FRESH"
   },
   {
@@ -291,6 +285,7 @@
    ],
    "stamped_by": null,
    "reaches_a_reader": true,
+   "reaches_readers_through": null,
    "freshness": "FRESH"
   },
   {
@@ -308,6 +303,7 @@
    ],
    "stamped_by": null,
    "reaches_a_reader": true,
+   "reaches_readers_through": null,
    "freshness": "FRESH"
   },
   {
@@ -325,6 +321,7 @@
    ],
    "stamped_by": null,
    "reaches_a_reader": true,
+   "reaches_readers_through": null,
    "freshness": "FRESH"
   },
   {
@@ -342,6 +339,7 @@
    ],
    "stamped_by": null,
    "reaches_a_reader": true,
+   "reaches_readers_through": null,
    "freshness": "FRESH"
   },
   {
@@ -359,6 +357,7 @@
    ],
    "stamped_by": null,
    "reaches_a_reader": true,
+   "reaches_readers_through": null,
    "freshness": "FRESH"
   },
   {
@@ -377,6 +376,7 @@
    ],
    "stamped_by": null,
    "reaches_a_reader": true,
+   "reaches_readers_through": null,
    "freshness": "FRESH"
   },
   {
@@ -394,6 +394,7 @@
    ],
    "stamped_by": null,
    "reaches_a_reader": true,
+   "reaches_readers_through": null,
    "freshness": "UNDECLARED"
   },
   {
@@ -411,6 +412,7 @@
    ],
    "stamped_by": null,
    "reaches_a_reader": true,
+   "reaches_readers_through": null,
    "freshness": "FRESH"
   },
   {
@@ -428,6 +430,7 @@
    ],
    "stamped_by": null,
    "reaches_a_reader": true,
+   "reaches_readers_through": null,
    "freshness": "FRESH"
   },
   {
@@ -446,6 +449,7 @@
    ],
    "stamped_by": null,
    "reaches_a_reader": true,
+   "reaches_readers_through": null,
    "freshness": null
   },
   {
@@ -463,6 +467,7 @@
    ],
    "stamped_by": null,
    "reaches_a_reader": true,
+   "reaches_readers_through": null,
    "freshness": "UNDECLARED"
   },
   {
@@ -480,6 +485,7 @@
    ],
    "stamped_by": null,
    "reaches_a_reader": true,
+   "reaches_readers_through": null,
    "freshness": "FRESH"
   },
   {
@@ -497,6 +503,7 @@
    ],
    "stamped_by": null,
    "reaches_a_reader": true,
+   "reaches_readers_through": null,
    "freshness": "UNDECLARED"
   },
   {
@@ -514,6 +521,7 @@
    ],
    "stamped_by": null,
    "reaches_a_reader": true,
+   "reaches_readers_through": null,
    "freshness": "FRESH"
   },
   {
@@ -531,6 +539,7 @@
    ],
    "stamped_by": null,
    "reaches_a_reader": true,
+   "reaches_readers_through": null,
    "freshness": "FRESH"
   },
   {
@@ -548,6 +557,7 @@
    ],
    "stamped_by": null,
    "reaches_a_reader": true,
+   "reaches_readers_through": null,
    "freshness": "UNDECLARED"
   },
   {
@@ -565,6 +575,7 @@
    ],
    "stamped_by": null,
    "reaches_a_reader": true,
+   "reaches_readers_through": null,
    "freshness": "UNDECLARED"
   },
   {
@@ -582,6 +593,7 @@
    ],
    "stamped_by": null,
    "reaches_a_reader": true,
+   "reaches_readers_through": null,
    "freshness": "UNDECLARED"
   },
   {
@@ -599,6 +611,7 @@
    ],
    "stamped_by": null,
    "reaches_a_reader": true,
+   "reaches_readers_through": null,
    "freshness": "FRESH"
   },
   {
@@ -616,6 +629,7 @@
    ],
    "stamped_by": null,
    "reaches_a_reader": true,
+   "reaches_readers_through": null,
    "freshness": "FRESH"
   },
   {
@@ -633,6 +647,7 @@
    ],
    "stamped_by": null,
    "reaches_a_reader": true,
+   "reaches_readers_through": null,
    "freshness": "FRESH"
   },
   {
@@ -650,6 +665,7 @@
    ],
    "stamped_by": null,
    "reaches_a_reader": true,
+   "reaches_readers_through": null,
    "freshness": "FRESH"
   },
   {
@@ -667,6 +683,7 @@
    ],
    "stamped_by": null,
    "reaches_a_reader": true,
+   "reaches_readers_through": null,
    "freshness": "UNDECLARED"
   },
   {
@@ -684,6 +701,7 @@
    ],
    "stamped_by": null,
    "reaches_a_reader": true,
+   "reaches_readers_through": null,
    "freshness": "UNDECLARED"
   },
   {
@@ -702,6 +720,7 @@
    ],
    "stamped_by": null,
    "reaches_a_reader": true,
+   "reaches_readers_through": null,
    "freshness": "FRESH"
   },
   {
@@ -719,6 +738,7 @@
    ],
    "stamped_by": null,
    "reaches_a_reader": true,
+   "reaches_readers_through": null,
    "freshness": "FRESH"
   },
   {
@@ -736,6 +756,7 @@
    ],
    "stamped_by": null,
    "reaches_a_reader": true,
+   "reaches_readers_through": null,
    "freshness": "UNDECLARED"
   },
   {
@@ -754,6 +775,7 @@
    ],
    "stamped_by": null,
    "reaches_a_reader": true,
+   "reaches_readers_through": null,
    "freshness": "ONE_OFF"
   },
   {
@@ -772,6 +794,7 @@
    ],
    "stamped_by": null,
    "reaches_a_reader": true,
+   "reaches_readers_through": null,
    "freshness": "UNDECLARED"
   },
   {
@@ -780,13 +803,16 @@
    "store": "water_districts.json",
    "counties": 179,
    "records": 2765,
-   "state": "PARTIAL",
-   "gap": "rendering",
-   "why": "2,765 districts across 179 counties are acquired and credited, and no render module reads water_districts.json. The groundwater line does name a GCD, but from a different store \u2014 this one holds the water-supply, MUD, WCID and irrigation districts alongside them, and none of those reaches a reader.",
-   "next": "read water_districts.json on the water-system line for the non-GCD districts, which is where a supply corporation or MUD that could actually serve a tract shows up",
-   "rendered_by": null,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "a district exists where one was created; 75 counties have created none. Rendered on the water-system line since 2026-09-18 as an AUTHORITY that may already have built infrastructure, never as a service commitment.",
+   "next": null,
+   "rendered_by": [
+    "waterinfra.py"
+   ],
    "stamped_by": null,
-   "reaches_a_reader": false,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
    "freshness": "UNDECLARED"
   },
   {
@@ -795,13 +821,16 @@
    "store": "water_districts.json",
    "counties": 162,
    "records": 1990,
-   "state": "PARTIAL",
-   "gap": "rendering",
-   "why": "same store; 1,990 active districts held and rendered nowhere",
-   "next": "same clause \u2014 and active status must be carried, because a dissolved district cannot serve anybody",
-   "rendered_by": null,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "1,990 of the 2,765 are active, and the clause carries the active count beside the total because a dissolved district cannot serve anybody",
+   "next": null,
+   "rendered_by": [
+    "waterinfra.py"
+   ],
    "stamped_by": null,
-   "reaches_a_reader": false,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
    "freshness": "UNDECLARED"
   },
   {
@@ -819,6 +848,7 @@
    ],
    "stamped_by": null,
    "reaches_a_reader": true,
+   "reaches_readers_through": null,
    "freshness": "UNDECLARED"
   },
   {
@@ -836,6 +866,7 @@
    ],
    "stamped_by": null,
    "reaches_a_reader": true,
+   "reaches_readers_through": null,
    "freshness": "UNDECLARED"
   },
   {
@@ -853,6 +884,7 @@
    ],
    "stamped_by": null,
    "reaches_a_reader": true,
+   "reaches_readers_through": null,
    "freshness": "UNDECLARED"
   },
   {
@@ -870,6 +902,7 @@
    ],
    "stamped_by": null,
    "reaches_a_reader": true,
+   "reaches_readers_through": null,
    "freshness": "UNDECLARED"
   },
   {
@@ -878,13 +911,16 @@
    "store": "desal_plants.json",
    "counties": 43,
    "records": 59,
-   "state": "PARTIAL",
-   "gap": "rendering",
-   "why": "59 plants are acquired and the matrix credits 43 counties, but NO render module reads desal_plants.json \u2014 the data reaches no report, popup or site line. Coverage counted something nobody can see.",
-   "next": "add an alternative-supply clause to the water section reading desal_plants.json: nearest plant, its source water, capacity and operating status, stated as a regional facility rather than a supply available to a parcel",
-   "rendered_by": null,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "59 plants exist in Texas and the other 211 counties have none. Rendered on the water-system line since 2026-09-18 (waterinfra.desal_clause), as a REGIONAL facility and never as a supply available to a parcel; it was found unrendered by this inventory's own measurement.",
+   "next": null,
+   "rendered_by": [
+    "waterinfra.py"
+   ],
    "stamped_by": null,
-   "reaches_a_reader": false,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
    "freshness": "UNDECLARED"
   },
   {
@@ -893,13 +929,16 @@
    "store": "desal_plants.json",
    "counties": 37,
    "records": 52,
-   "state": "PARTIAL",
-   "gap": "rendering",
-   "why": "same store, same problem: 52 operating plants are held and rendered nowhere",
-   "next": "same clause; operating status is the field that decides whether a plant is evidence of anything",
-   "rendered_by": null,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "52 of the 59 are operating; the rest are idle and the clause names the status, because it is what decides whether a plant is evidence of anything",
+   "next": null,
+   "rendered_by": [
+    "waterinfra.py"
+   ],
    "stamped_by": null,
-   "reaches_a_reader": false,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
    "freshness": "UNDECLARED"
   },
   {
@@ -908,13 +947,16 @@
    "store": "puc_water_utilities.json",
    "counties": 131,
    "records": 879,
-   "state": "PARTIAL",
-   "gap": "rendering",
-   "why": "879 rate-regulated utilities across 131 counties are acquired and credited, and no render module reads puc_water_utilities.json. The PUC rate-regulates investor-owned utilities only, so 131 is the right denominator \u2014 but none of it is shown.",
-   "next": "put the rate-regulated flag and the utility's identity on the water-system line, where it changes what a connection costs and who sets the tariff",
-   "rendered_by": null,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "the PUC rate-regulates investor-owned utilities only, so a county served entirely by municipal and district systems has none. Rendered on the water-system line since 2026-09-18, as who sets the TARIFF and never as who can serve.",
+   "next": null,
+   "rendered_by": [
+    "waterinfra.py"
+   ],
    "stamped_by": null,
-   "reaches_a_reader": false,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
    "freshness": "UNDECLARED"
   },
   {
@@ -933,6 +975,7 @@
     "fetch_district_fee_docs.py"
    ],
    "reaches_a_reader": true,
+   "reaches_readers_through": null,
    "freshness": "UNDECLARED"
   },
   {
@@ -951,6 +994,7 @@
     "fetch_district_fee_docs.py"
    ],
    "reaches_a_reader": true,
+   "reaches_readers_through": null,
    "freshness": "UNDECLARED"
   },
   {
@@ -969,6 +1013,7 @@
     "fetch_district_fee_docs.py"
    ],
    "reaches_a_reader": true,
+   "reaches_readers_through": null,
    "freshness": "UNDECLARED"
   },
   {
@@ -978,12 +1023,13 @@
    "counties": 253,
    "records": 253,
    "state": "PARTIAL",
-   "gap": "rendering",
-   "why": "253 of 254 counties sit on a downloaded GAM grid, but no render module reads gam_grids.json. gammodel.py renders gam_models.json \u2014 the model REGISTRY \u2014 so a reader learns a calibrated model exists and never sees a number out of it. The one uncovered county is the smaller problem.",
-   "next": "render the grid's own county figures on the groundwater line, labelled as MODELLED and separated from measured levels and from permitted quantities; then chase the one uncovered county",
+   "gap": "acquisition",
+   "why": "253 of 254 counties sit on a downloaded GAM grid. The grid's content now reaches readers through the county roll-up gam_county_properties.json, which the groundwater-model line renders; the grid file itself is an intermediate. One county sits on no downloaded grid.",
+   "next": "identify the uncovered county and check whether TWDB publishes a model that reaches it",
    "rendered_by": null,
    "stamped_by": null,
-   "reaches_a_reader": false,
+   "reaches_a_reader": true,
+   "reaches_readers_through": "gam_county_properties.json",
    "freshness": "FRESH"
   },
   {
@@ -993,12 +1039,13 @@
    "counties": 235,
    "records": 235,
    "state": "PARTIAL",
-   "gap": "rendering",
-   "why": "235 counties sit inside a model's active area and the same store is unread; 19 counties sit inside none, and for some a model exists that was not downloaded.",
-   "next": "same rendering work; then list the 19 and check each against TWDB's model catalogue before calling it a source absence",
+   "gap": "acquisition",
+   "why": "235 counties sit inside at least one model's active area; 19 sit inside none, and for some of those a model exists that was not downloaded.",
+   "next": "list the 19 and check each against TWDB's model catalogue before calling it a source absence",
    "rendered_by": null,
    "stamped_by": null,
-   "reaches_a_reader": false,
+   "reaches_a_reader": true,
+   "reaches_readers_through": "gam_county_properties.json",
    "freshness": "FRESH"
   },
   {
@@ -1008,12 +1055,15 @@
    "counties": 252,
    "records": 578,
    "state": "PARTIAL",
-   "gap": "rendering",
-   "why": "578 modelled hydraulic property records across 252 counties, and no render module reads gam_county_properties.json. Transmissivity and storativity are the numbers that say whether a well can yield anything, and none of them reaches a reader. Two counties' cells also did not yield a value.",
-   "next": "render transmissivity and storativity on the groundwater line as MODEL OUTPUT with the model and version named, never as a measurement of this parcel; then trace the two missing counties through the grid join",
-   "rendered_by": null,
+   "gap": "source_absence",
+   "why": "252 of 254 counties carry modelled hydraulic conductivity and thickness, rendered on the groundwater-model line since 2026-09-18 as MODEL INPUT. El Paso and Presidio carry none because TWDB publishes no flow-properties archive for the models covering them \u2014 a missing published file, not a gap in our work, and the line says so in those words rather than going silent.",
+   "next": "re-check TWDB's model downloads for a Hueco Bolsons or Igneous/West Texas Bolsons properties archive; until one is published there is nothing to fetch",
+   "rendered_by": [
+    "waterinfra.py"
+   ],
    "stamped_by": null,
-   "reaches_a_reader": false,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
    "freshness": "FRESH"
   },
   {
@@ -1031,6 +1081,7 @@
     "fetch_district_mgmt_plans.py"
    ],
    "reaches_a_reader": true,
+   "reaches_readers_through": null,
    "freshness": "FRESH"
   },
   {
@@ -1048,6 +1099,7 @@
     "fetch_district_mgmt_plans.py"
    ],
    "reaches_a_reader": true,
+   "reaches_readers_through": null,
    "freshness": "FRESH"
   },
   {
@@ -1065,6 +1117,7 @@
    ],
    "stamped_by": null,
    "reaches_a_reader": true,
+   "reaches_readers_through": null,
    "freshness": "FRESH"
   },
   {
@@ -1082,6 +1135,7 @@
    ],
    "stamped_by": null,
    "reaches_a_reader": true,
+   "reaches_readers_through": null,
    "freshness": "FRESH"
   }
  ],
@@ -1099,11 +1153,18 @@
    "note": "a documented refusal, kept so the next person does not re-probe it"
   },
   "gam_properties.json": {
-   "state": "PARTIAL",
-   "gap": "rendering",
-   "why": "the raw per-model property table behind gam_county_properties.json. It carries no coverage row of its own and nothing reads it.",
-   "next": "it is the source for the transmissivity and storativity clause; once that clause exists this store is either read through the county roll-up or deleted as an intermediate",
-   "rendered": false
+   "state": "NOT_APPLICABLE",
+   "reaches_readers_through": "gam_county_properties.json",
+   "why": "the raw per-model property table. Its content reaches readers through gam_county_properties.json, which the groundwater-model line renders; this is the intermediate the roll-up was built from and is kept so the join can be re-made without re-downloading 6 million cells.",
+   "rendered": false,
+   "note": "an intermediate, read through its roll-up"
+  },
+  "gam_grids.json": {
+   "state": "NOT_APPLICABLE",
+   "reaches_readers_through": "gam_county_properties.json",
+   "why": "the raw model grids, and the other half of that join. Same reason: the county roll-up is what a reader sees, and the grid is kept so the roll-up can be rebuilt.",
+   "rendered": false,
+   "note": "an intermediate, read through its roll-up"
   },
   "swp_2022.json": {
    "state": "NOT_APPLICABLE",

@@ -43,6 +43,7 @@ import dfc                                                                 # noq
 import dfcreports                                                          # noqa: E402
 import gwdbwell                                                            # noqa: E402
 import gwdbchem                                                            # noqa: E402
+import waterinfra                                                          # noqa: E402
 import soilwater                                                           # noqa: E402
 import districtorders                                                      # noqa: E402
 import aquifercondition                                                     # noqa: E402
@@ -2173,10 +2174,20 @@ def water_system_line(r: dict) -> str | None:
     ccn = r.get("parcel.water_ccn")
     ccn_note = (f"; the utilities line's water CCN ({ccn}) is the right to serve, which this map does not settle" if _named(ccn)
                 else "; the utilities line says whether any water CCN covers the centroid, which this map does not settle")
+    # WHO ELSE COULD BUILD OR PRICE A SUPPLY HERE. Districts, rate-regulated
+    # utilities and desalination plants are COUNTY facts, so they belong on this
+    # line whether or not the centroid falls inside a mapped service area — a
+    # tract outside every boundary is exactly the one whose reader needs to know
+    # a municipal utility district already operates in the county. Each store was
+    # acquired, counted in the coverage matrix and read by nothing until the gap
+    # inventory measured it (platform/docs/water-gaps.md).
+    _infra = (waterinfra.districts_clause(r.get("parcel.county"))
+              + waterinfra.puc_clause(r.get("parcel.county"))
+              + waterinfra.desal_clause(r.get("parcel.county"), lat, lon))
     if not areas:
         return (f"water system: the centroid lies outside every mapped public water system service area TWDB holds "
                 f"({m.get('features', 0):,} provisional boundar{'y' if m.get('features', 0) == 1 else 'ies'}, read {vint}) — no utility reports serving here on its own map; "
-                f"not evidence that none could{ccn_note}")
+                f"not evidence that none could{ccn_note}" + _infra)
     parts = []
     for a in areas[:2]:
         s = pwsarea.system(a["pwsid"])
@@ -2190,7 +2201,8 @@ def water_system_line(r: dict) -> str | None:
             f"(TWDB water service boundaries, provisional, read {vint}{'; SDWIS read ' + sv if sv else ''}) — where the utility reports serving on the date it drew "
             f"the boundary: not a will-serve commitment, not an available-capacity figure and not a tap; the system's own capacity statement is the record to request{ccn_note}"
             + ("" if any(pwsrestrict.restriction(a["pwsid"]) for a in areas[:2]) else
-               ("; the system is not on TCEQ's list of systems reporting water-use restrictions — a list systems report themselves onto, so not a finding that none is in force" if pwsrestrict.meta() else "")))
+               ("; the system is not on TCEQ's list of systems reporting water-use restrictions — a list systems report themselves onto, so not a finding that none is in force" if pwsrestrict.meta() else ""))
+            + _infra)
 
 
 def water_use_line(r: dict) -> str | None:
@@ -2640,7 +2652,8 @@ def gam_line(r: dict) -> str | None:
     names = sorted({str(h.get("GAM_NAME") or "").strip() for h in hits if h.get("GAM_NAME")})
     if not names:
         return (f"groundwater model: the centroid{where} lies in no major-aquifer groundwater availability model area TWDB maps (read {vint}) — "
-                "TWDB models the major aquifers; a minor aquifer here may have its own model or none, and no parcel-scale number follows either way")
+                "TWDB models the major aquifers; a minor aquifer here may have its own model or none, and no parcel-scale number follows either way"
+                + waterinfra.modelled_clause(cty))
     # What TWDB actually publishes for the model, named from the register and
     # keyed on the boundary's own code. Only the first area that resolves is
     # described: two overlapping areas would need two sets of files listed and
@@ -2652,7 +2665,11 @@ def gam_line(r: dict) -> str | None:
             break
     return (f"groundwater model: the centroid{where} lies in TWDB's {' and '.join(names)} groundwater availability model area{'s' if len(names) > 1 else ''} "
             f"(TWDB GAM boundaries, read {vint}) — a calibrated regional model of that aquifer exists, which the desired future conditions and modeled "
-            f"available groundwater come from; a model cell is miles across and nothing parcel-scale is read from it{pub}")
+            f"available groundwater come from; a model cell is miles across and nothing parcel-scale is read from it{pub}"
+            # ...and what the model was actually told the rock does. Until the
+            # gap inventory measured it, this line said a calibrated model
+            # EXISTS and never quoted a number out of one.
+            + waterinfra.modelled_clause(cty))
 
 
 def evaporation_line(r: dict) -> str | None:

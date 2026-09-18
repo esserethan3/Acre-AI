@@ -178,6 +178,7 @@ def build(out_md: str = OUT_MD, out_json: str = OUT_JSON) -> dict:
     # Every file the matrix points at, whatever its extension or directory, plus
     # every water store on disk. Looking only at data/water/*.json is what made
     # the first cut report gwdb_wells as unread.
+    declared_unread = decl.get("stores_without_a_coverage_row") or {}
     names = set(water_store_names())
     for r in rows:
         names.add((r.get("store") or "").split(" via ")[0].split("/")[-1])
@@ -192,6 +193,18 @@ def build(out_md: str = OUT_MD, out_json: str = OUT_JSON) -> dict:
         p = per.get(k, {})
         store = (r.get("store") or "").split(" via ")[0].split("/")[-1]
         rd = rend.get(store, {"render": [], "stamp": []})
+        # An INTERMEDIATE reaches readers through the store it was rolled up
+        # into. The declaration has to name that roll-up and the roll-up has to
+        # be read itself, so this is a verified link rather than a claim: a
+        # chain of intermediates pointing at each other cannot launder an
+        # unread store into a read one.
+        via = ((declared_unread.get(store) or {}).get("reaches_readers_through"))
+        via_ok = bool(via) and bool((rend.get(via) or {}).get("render")
+                                    or (rend.get(via) or {}).get("stamp"))
+        if via and not via_ok:
+            raise SystemExit(
+                f"REFUSING to write the gap inventory: {store} is declared as reaching readers through "
+                f"{via}, but {via} is itself read by no render or portal module, so the chain ends nowhere")
         out_rows.append({
             "key": k, "label": r.get("label"), "store": r.get("store"),
             "counties": p.get("counties", 0), "records": p.get("records", 0),
@@ -199,7 +212,8 @@ def build(out_md: str = OUT_MD, out_json: str = OUT_JSON) -> dict:
             "next": d.get("next"),
             "rendered_by": sorted(rd["render"]) or None,
             "stamped_by": sorted(rd["stamp"]) or None,
-            "reaches_a_reader": bool(rd["render"] or rd["stamp"]),
+            "reaches_a_reader": bool(rd["render"] or rd["stamp"] or via_ok),
+            "reaches_readers_through": via if via_ok else None,
             "freshness": fresh.get(store),
         })
         by_state[d["state"]] = by_state.get(d["state"], 0) + 1
@@ -207,7 +221,6 @@ def build(out_md: str = OUT_MD, out_json: str = OUT_JSON) -> dict:
     # A store under data/water/ that NOTHING reads, by either road.
     unread = {n: [] for n in water_store_names()
               if not (rend[n]["render"] or rend[n]["stamp"])}
-    declared_unread = decl.get("stores_without_a_coverage_row") or {}
     # A store nothing reads is explained one of two ways, and BOTH are explicit:
     # it is declared in stores_without_a_coverage_row (a report, a documented
     # refusal — something that should not be rendered), or every dataset the

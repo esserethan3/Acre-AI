@@ -1500,6 +1500,42 @@ clause rather than inside it. And what runs past a gauge is already
 appropriated to the rights TCEQ lists — what an applicant could divert is a
 Water Availability Model question this store does not answer.
 
+## The four layers that reached nobody
+
+**What happened.** The gap inventory measures which stores any render module
+actually opens, and found five layers acquired, parsed, counted in the county
+coverage matrix, and read by no reader at all: desalination plants, the
+rate-regulated utilities, the water districts, and the two GAM property stores.
+The matrix credited numbers nobody could see. `waterinfra.py` now reads four of
+them at render time; the fifth is the raw grid, which reaches readers through
+the county roll-up it was built into, and that link is declared and verified
+rather than assumed.
+
+**And each one is a different KIND of thing**, which is the whole difficulty —
+they all sound like "water infrastructure" and none of them means what the next
+one means:
+
+| layer | what it says | what it does NOT say |
+|---|---|---|
+| 2,765 water districts, 1,990 active (179 counties) | somebody may already have built water or wastewater infrastructure in this county — MUDs, WCIDs, supply corporations, irrigation districts, beside the GCDs the groundwater line names | that any of them serves this tract, or has capacity to. A boundary is not a service commitment |
+| 879 rate-regulated utilities (131 counties) | who sets and approves the tariff — the PUC rate-regulates investor-owned utilities | who can serve, or at what volume. A municipal or district system in the same county sets its own rates and is simply absent here, which is not "none" |
+| 59 desalination plants, 52 operating (43 counties) | brackish supply is being developed in this region, with the plant's source water, process, rating as published and raw-water TDS | that a drop of it is available to this parcel. It is somebody else's plant, treating somebody else's water, under somebody else's contract |
+| modelled hydraulic conductivity and thickness (252 counties) | which order of magnitude of well performance the region is in | anything about this parcel. It is a MODEL INPUT — the value TWDB's calibrated model was *given* so it would reproduce measured levels, over cells hundreds of metres across. Not a measurement, not a well's yield, not a specific capacity, not a permitted volume |
+
+**Where TWDB publishes no file, the line says so.** El Paso and Presidio carry
+no modelled properties because TWDB releases a grid for the models covering
+them and no properties archive. That is an absent published file, not a finding
+about the rock, and the clause says which of the two it is rather than going
+silent — a silence would read as "nothing here".
+
+**Two of the county lines now carry them**: the water-system line gains the
+districts, the rate-regulated utilities and the nearest plant *whether or not*
+the centroid falls inside a mapped service area, because a tract outside every
+boundary is exactly the one whose reader needs to know a municipal utility
+district already operates in the county. The groundwater-model line, which
+previously said only that a calibrated model *exists*, now quotes a number out
+of one.
+
 ## Well chemistry — the rest of the panel, including the two constituents most often measured
 
 **Source.** The `WaterQuality` tables of the TWDB Groundwater Database.

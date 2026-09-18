@@ -225,20 +225,70 @@
   "note": "Each adopted desired future condition as TWDB's summary prints it, with the aquifer, the counties or district it names, the adoption date (and the date of a later revision the summary notes) and the page; a matrix table's cell is written out as a statement and marked derived_from; a footnote a row points to is carried as note. parsed holds only what the wording states outright (one figure of drawdown or recovery in feet, a share of storage remaining, target and baseline years, the qualifier); a statement with several figures keeps them in words. A DFC is a planning target for an aquifer over a county or district \u2014 not a measurement at a well, a permit or a parcel's pumping.",
   "district_resolution": {
    "crosswalk": "data/water/gcd_counties.json (build_gcd_counties.py)",
+   "plan_extent": "data/water/gcd_plan_extent.yaml (quotes from each district's own approved plan)",
    "resolved": 38,
-   "left_unresolved": 15,
-   "rule": "a district-only condition takes the crosswalk's counties ONLY where our intersect and TWDB's own county count for that district agree. Where they disagree the condition stays unresolved and names its district: attaching an adopted regulatory condition to a county on a basis the publisher contradicts is worse than leaving it unattached.",
+   "resolved_from_the_districts_own_plan": 15,
+   "left_unresolved": 0,
+   "rule": "a district-only condition takes the crosswalk's counties where our intersect and TWDB's own county count for that district agree. Where they disagree, it takes the counties the DISTRICT'S OWN TWDB-approved management plan names, quoted; that statement is neither of the two sources in conflict, so it settles them instead of picking a winner, and what each of them said is kept beside it. Where no plan settles it the condition stays unresolved and names its district: attaching an adopted regulatory condition to a county on a basis the publisher contradicts is worse than leaving it unattached.",
+   "settled_by_the_districts_own_plan": {
+    "Culberson County Groundwater Conservation District": {
+     "counties": [
+      "Culberson"
+     ],
+     "quote": "Because the District comprises approximately 45% of the land area of Culberson County, the \u201ccounty total\u201d number provided by TWDB has been multiplied by 0.45 (reduced by 55%).",
+     "plan_url": "https://www.twdb.texas.gov/groundwater/docs/GCD/culbersoncgcd/culbersoncgcd_mgmt_plan2021.pdf",
+     "quote_checked": true
+    },
+    "Jeff Davis County Underground Water Conservation District": {
+     "counties": [
+      "Jeff Davis"
+     ],
+     "quote": "Jeff Davis County Underground Water Conservation District (JDCUWCD) covers all of Jeff Davis County.",
+     "plan_url": "https://www.twdb.texas.gov/groundwater/docs/GCD/jdcuwcd/jdcuwcd_mgmt_plan2024.pdf",
+     "quote_checked": true
+    },
+    "Mid-East Texas Groundwater Conservation District": {
+     "counties": [
+      "Freestone",
+      "Leon",
+      "Madison"
+     ],
+     "quote": "The District\u2019s boundaries are coextensive with the boundaries of Freestone, Leon and Madison Counties, Texas, and lands and other property within these boundaries will benefit from the works and projects that will be accomplished by the District.",
+     "plan_url": "https://www.twdb.texas.gov/groundwater/docs/GCD/metgcd/metgcd_mgmt_plan2019.pdf",
+     "quote_checked": true
+    },
+    "McMullen Groundwater Conservation District": {
+     "counties": [
+      "McMullen"
+     ],
+     "quote": "McMullen Groundwater Conservation District (MGCD) has the same aerial extent as that of McMullen County.",
+     "plan_url": "https://www.twdb.texas.gov/groundwater/docs/GCD/mcmgcd/mcmgcd_mgmt_plan2024.pdf",
+     "quote_checked": true
+    },
+    "Brush Country Groundwater Conservation District": {
+     "counties": [
+      "Jim Hogg",
+      "Jim Wells",
+      "Brooks",
+      "Hidalgo"
+     ],
+     "quote": "The District\u2019s boundaries consist of the entire territory within Jim Hogg County, the area within Jim Wells County that is not within the Kenedy County Groundwater Conservation District and outside the corporate limits of the City of Alice 2, the area of Brooks County not within the Kenedy County Groundwater Conservation District, and a portion of northern Hidalgo County.",
+     "plan_url": "https://www.twdb.texas.gov/groundwater/docs/GCD/brushgcd/brushgcd_mgmt_plan2022.pdf",
+     "quote_checked": true
+    },
+    "San Patricio County Groundwater Conservation District": {
+     "counties": [
+      "San Patricio"
+     ],
+     "quote": "The boundaries are the same as the political boundaries of San Patricio County, Texas.",
+     "plan_url": "https://www.twdb.texas.gov/groundwater/docs/GCD/spcgcd/spcgcd_mgmtplan_2022.pdf",
+     "quote_checked": true
+    }
+   },
    "the_source_naming_is_untouched": "counties and county_keys stay exactly as TWDB's summary printed them; the resolution sits beside them in counties_from_district",
-   "still_unresolved": {
-    "Culberson County GCD": "our intersect finds 2 counties and TWDB's own count says 1",
-    "Jeff Davis County UWCD": "our intersect finds 1 counties and TWDB's own count says 2",
-    "Mid-East Texas GCD": "our intersect finds 3 counties and TWDB's own count says 1",
-    "McMullen GCD": "our intersect finds 3 counties and TWDB's own count says 1",
-    "Brush Country GCD": "our intersect finds 4 counties and TWDB's own count says 2",
-    "San Patricio County GCD": "no district of that name in TWDB's boundary layer"
-   }
+   "still_unresolved": {}
   },
-  "counties_with_a_dfc": 138,
+  "counties_with_a_dfc": 146,
   "county_keys_that_are_not_texas_counties": {
    "keys": [
     "kleburg"
@@ -1134,7 +1184,21 @@
     "target_year": 2060,
     "baseline_year": 2010
    },
-   "counties_unresolved_because": "our intersect finds 2 counties and TWDB's own count says 1"
+   "counties_from_district": [
+    "Culberson"
+   ],
+   "county_keys_from_district": [
+    "culberson"
+   ],
+   "how_the_counties_were_resolved": "quoted from Culberson County Groundwater Conservation District's own TWDB-approved management plan (2021): \u201cBecause the District comprises approximately 45% of the land area of Culberson County, the \u201ccounty total\u201d number provided by TWDB has been multiplied by 0.45 (reduced by 55%).\u201d",
+   "what_the_other_two_sources_said": {
+    "our_intersect": [
+     "Culberson",
+     "Hudspeth"
+    ],
+    "twdb_county_count": 1
+   },
+   "the_plan_is_not_a_boundary": "this answers which counties the district reaches, which is what an adopted condition needs to land; a county named in part is reached in part and the plan's own wording is kept so that stays visible"
   },
   {
    "gma": 4,
@@ -1154,7 +1218,21 @@
     "target_year": 2060,
     "baseline_year": 2010
    },
-   "counties_unresolved_because": "our intersect finds 2 counties and TWDB's own count says 1"
+   "counties_from_district": [
+    "Culberson"
+   ],
+   "county_keys_from_district": [
+    "culberson"
+   ],
+   "how_the_counties_were_resolved": "quoted from Culberson County Groundwater Conservation District's own TWDB-approved management plan (2021): \u201cBecause the District comprises approximately 45% of the land area of Culberson County, the \u201ccounty total\u201d number provided by TWDB has been multiplied by 0.45 (reduced by 55%).\u201d",
+   "what_the_other_two_sources_said": {
+    "our_intersect": [
+     "Culberson",
+     "Hudspeth"
+    ],
+    "twdb_county_count": 1
+   },
+   "the_plan_is_not_a_boundary": "this answers which counties the district reaches, which is what an adopted condition needs to land; a county named in part is reached in part and the plan's own wording is kept so that stays visible"
   },
   {
    "gma": 4,
@@ -1174,7 +1252,21 @@
     "target_year": 2060,
     "baseline_year": 2010
    },
-   "counties_unresolved_because": "our intersect finds 2 counties and TWDB's own count says 1"
+   "counties_from_district": [
+    "Culberson"
+   ],
+   "county_keys_from_district": [
+    "culberson"
+   ],
+   "how_the_counties_were_resolved": "quoted from Culberson County Groundwater Conservation District's own TWDB-approved management plan (2021): \u201cBecause the District comprises approximately 45% of the land area of Culberson County, the \u201ccounty total\u201d number provided by TWDB has been multiplied by 0.45 (reduced by 55%).\u201d",
+   "what_the_other_two_sources_said": {
+    "our_intersect": [
+     "Culberson",
+     "Hudspeth"
+    ],
+    "twdb_county_count": 1
+   },
+   "the_plan_is_not_a_boundary": "this answers which counties the district reaches, which is what an adopted condition needs to land; a county named in part is reached in part and the plan's own wording is kept so that stays visible"
   },
   {
    "gma": 4,
@@ -1220,7 +1312,20 @@
     "target_year": 2060,
     "baseline_year": 2010
    },
-   "counties_unresolved_because": "our intersect finds 1 counties and TWDB's own count says 2"
+   "counties_from_district": [
+    "Jeff Davis"
+   ],
+   "county_keys_from_district": [
+    "jeff davis"
+   ],
+   "how_the_counties_were_resolved": "quoted from Jeff Davis County Underground Water Conservation District's own TWDB-approved management plan (2024): \u201cJeff Davis County Underground Water Conservation District (JDCUWCD) covers all of Jeff Davis County.\u201d",
+   "what_the_other_two_sources_said": {
+    "our_intersect": [
+     "Jeff Davis"
+    ],
+    "twdb_county_count": 2
+   },
+   "the_plan_is_not_a_boundary": "this answers which counties the district reaches, which is what an adopted condition needs to land; a county named in part is reached in part and the plan's own wording is kept so that stays visible"
   },
   {
    "gma": 4,
@@ -1240,7 +1345,20 @@
     "target_year": 2060,
     "baseline_year": 2010
    },
-   "counties_unresolved_because": "our intersect finds 1 counties and TWDB's own count says 2"
+   "counties_from_district": [
+    "Jeff Davis"
+   ],
+   "county_keys_from_district": [
+    "jeff davis"
+   ],
+   "how_the_counties_were_resolved": "quoted from Jeff Davis County Underground Water Conservation District's own TWDB-approved management plan (2024): \u201cJeff Davis County Underground Water Conservation District (JDCUWCD) covers all of Jeff Davis County.\u201d",
+   "what_the_other_two_sources_said": {
+    "our_intersect": [
+     "Jeff Davis"
+    ],
+    "twdb_county_count": 2
+   },
+   "the_plan_is_not_a_boundary": "this answers which counties the district reaches, which is what an adopted condition needs to land; a county named in part is reached in part and the plan's own wording is kept so that stays visible"
   },
   {
    "gma": 4,
@@ -6004,7 +6122,26 @@
     "target_year": 2070,
     "period_source": "table header"
    },
-   "counties_unresolved_because": "our intersect finds 3 counties and TWDB's own count says 1"
+   "counties_from_district": [
+    "Freestone",
+    "Leon",
+    "Madison"
+   ],
+   "county_keys_from_district": [
+    "freestone",
+    "leon",
+    "madison"
+   ],
+   "how_the_counties_were_resolved": "quoted from Mid-East Texas Groundwater Conservation District's own TWDB-approved management plan (2024): \u201cThe District\u2019s boundaries are coextensive with the boundaries of Freestone, Leon and Madison Counties, Texas, and lands and other property within these boundaries will benefit from the works and projects that will be accomplished by the District.\u201d",
+   "what_the_other_two_sources_said": {
+    "our_intersect": [
+     "Leon",
+     "Freestone",
+     "Madison"
+    ],
+    "twdb_county_count": 1
+   },
+   "the_plan_is_not_a_boundary": "this answers which counties the district reaches, which is what an adopted condition needs to land; a county named in part is reached in part and the plan's own wording is kept so that stays visible"
   },
   {
    "gma": 12,
@@ -6026,7 +6163,26 @@
     "target_year": 2070,
     "period_source": "table header"
    },
-   "counties_unresolved_because": "our intersect finds 3 counties and TWDB's own count says 1"
+   "counties_from_district": [
+    "Freestone",
+    "Leon",
+    "Madison"
+   ],
+   "county_keys_from_district": [
+    "freestone",
+    "leon",
+    "madison"
+   ],
+   "how_the_counties_were_resolved": "quoted from Mid-East Texas Groundwater Conservation District's own TWDB-approved management plan (2024): \u201cThe District\u2019s boundaries are coextensive with the boundaries of Freestone, Leon and Madison Counties, Texas, and lands and other property within these boundaries will benefit from the works and projects that will be accomplished by the District.\u201d",
+   "what_the_other_two_sources_said": {
+    "our_intersect": [
+     "Leon",
+     "Freestone",
+     "Madison"
+    ],
+    "twdb_county_count": 1
+   },
+   "the_plan_is_not_a_boundary": "this answers which counties the district reaches, which is what an adopted condition needs to land; a county named in part is reached in part and the plan's own wording is kept so that stays visible"
   },
   {
    "gma": 12,
@@ -6048,7 +6204,26 @@
     "target_year": 2070,
     "period_source": "table header"
    },
-   "counties_unresolved_because": "our intersect finds 3 counties and TWDB's own count says 1"
+   "counties_from_district": [
+    "Freestone",
+    "Leon",
+    "Madison"
+   ],
+   "county_keys_from_district": [
+    "freestone",
+    "leon",
+    "madison"
+   ],
+   "how_the_counties_were_resolved": "quoted from Mid-East Texas Groundwater Conservation District's own TWDB-approved management plan (2024): \u201cThe District\u2019s boundaries are coextensive with the boundaries of Freestone, Leon and Madison Counties, Texas, and lands and other property within these boundaries will benefit from the works and projects that will be accomplished by the District.\u201d",
+   "what_the_other_two_sources_said": {
+    "our_intersect": [
+     "Leon",
+     "Freestone",
+     "Madison"
+    ],
+    "twdb_county_count": 1
+   },
+   "the_plan_is_not_a_boundary": "this answers which counties the district reaches, which is what an adopted condition needs to land; a county named in part is reached in part and the plan's own wording is kept so that stays visible"
   },
   {
    "gma": 12,
@@ -6070,7 +6245,26 @@
     "target_year": 2070,
     "period_source": "table header"
    },
-   "counties_unresolved_because": "our intersect finds 3 counties and TWDB's own count says 1"
+   "counties_from_district": [
+    "Freestone",
+    "Leon",
+    "Madison"
+   ],
+   "county_keys_from_district": [
+    "freestone",
+    "leon",
+    "madison"
+   ],
+   "how_the_counties_were_resolved": "quoted from Mid-East Texas Groundwater Conservation District's own TWDB-approved management plan (2024): \u201cThe District\u2019s boundaries are coextensive with the boundaries of Freestone, Leon and Madison Counties, Texas, and lands and other property within these boundaries will benefit from the works and projects that will be accomplished by the District.\u201d",
+   "what_the_other_two_sources_said": {
+    "our_intersect": [
+     "Leon",
+     "Freestone",
+     "Madison"
+    ],
+    "twdb_county_count": 1
+   },
+   "the_plan_is_not_a_boundary": "this answers which counties the district reaches, which is what an adopted condition needs to land; a county named in part is reached in part and the plan's own wording is kept so that stays visible"
   },
   {
    "gma": 12,
@@ -6092,7 +6286,26 @@
     "target_year": 2070,
     "period_source": "table header"
    },
-   "counties_unresolved_because": "our intersect finds 3 counties and TWDB's own count says 1"
+   "counties_from_district": [
+    "Freestone",
+    "Leon",
+    "Madison"
+   ],
+   "county_keys_from_district": [
+    "freestone",
+    "leon",
+    "madison"
+   ],
+   "how_the_counties_were_resolved": "quoted from Mid-East Texas Groundwater Conservation District's own TWDB-approved management plan (2024): \u201cThe District\u2019s boundaries are coextensive with the boundaries of Freestone, Leon and Madison Counties, Texas, and lands and other property within these boundaries will benefit from the works and projects that will be accomplished by the District.\u201d",
+   "what_the_other_two_sources_said": {
+    "our_intersect": [
+     "Leon",
+     "Freestone",
+     "Madison"
+    ],
+    "twdb_county_count": 1
+   },
+   "the_plan_is_not_a_boundary": "this answers which counties the district reaches, which is what an adopted condition needs to land; a county named in part is reached in part and the plan's own wording is kept so that stays visible"
   },
   {
    "gma": 12,
@@ -6114,7 +6327,26 @@
     "target_year": 2070,
     "period_source": "table header"
    },
-   "counties_unresolved_because": "our intersect finds 3 counties and TWDB's own count says 1"
+   "counties_from_district": [
+    "Freestone",
+    "Leon",
+    "Madison"
+   ],
+   "county_keys_from_district": [
+    "freestone",
+    "leon",
+    "madison"
+   ],
+   "how_the_counties_were_resolved": "quoted from Mid-East Texas Groundwater Conservation District's own TWDB-approved management plan (2024): \u201cThe District\u2019s boundaries are coextensive with the boundaries of Freestone, Leon and Madison Counties, Texas, and lands and other property within these boundaries will benefit from the works and projects that will be accomplished by the District.\u201d",
+   "what_the_other_two_sources_said": {
+    "our_intersect": [
+     "Leon",
+     "Freestone",
+     "Madison"
+    ],
+    "twdb_county_count": 1
+   },
+   "the_plan_is_not_a_boundary": "this answers which counties the district reaches, which is what an adopted condition needs to land; a county named in part is reached in part and the plan's own wording is kept so that stays visible"
   },
   {
    "gma": 12,
@@ -6634,7 +6866,26 @@
     "target_year": 2069,
     "period_source": "table header"
    },
-   "counties_unresolved_because": "our intersect finds 3 counties and TWDB's own count says 1"
+   "counties_from_district": [
+    "Freestone",
+    "Leon",
+    "Madison"
+   ],
+   "county_keys_from_district": [
+    "freestone",
+    "leon",
+    "madison"
+   ],
+   "how_the_counties_were_resolved": "quoted from Mid-East Texas Groundwater Conservation District's own TWDB-approved management plan (2024): \u201cThe District\u2019s boundaries are coextensive with the boundaries of Freestone, Leon and Madison Counties, Texas, and lands and other property within these boundaries will benefit from the works and projects that will be accomplished by the District.\u201d",
+   "what_the_other_two_sources_said": {
+    "our_intersect": [
+     "Leon",
+     "Freestone",
+     "Madison"
+    ],
+    "twdb_county_count": 1
+   },
+   "the_plan_is_not_a_boundary": "this answers which counties the district reaches, which is what an adopted condition needs to land; a county named in part is reached in part and the plan's own wording is kept so that stays visible"
   },
   {
    "gma": 12,
@@ -7544,7 +7795,22 @@
     "feet_kind": "drawdown"
    },
    "revised": "2022-06-28",
-   "counties_unresolved_because": "our intersect finds 3 counties and TWDB's own count says 1"
+   "counties_from_district": [
+    "McMullen"
+   ],
+   "county_keys_from_district": [
+    "mcmullen"
+   ],
+   "how_the_counties_were_resolved": "quoted from McMullen Groundwater Conservation District's own TWDB-approved management plan (2024): \u201cMcMullen Groundwater Conservation District (MGCD) has the same aerial extent as that of McMullen County.\u201d",
+   "what_the_other_two_sources_said": {
+    "our_intersect": [
+     "McMullen",
+     "Atascosa",
+     "La Salle"
+    ],
+    "twdb_county_count": 1
+   },
+   "the_plan_is_not_a_boundary": "this answers which counties the district reaches, which is what an adopted condition needs to land; a county named in part is reached in part and the plan's own wording is kept so that stays visible"
   },
   {
    "gma": 16,
@@ -7625,7 +7891,29 @@
     "feet_kind": "drawdown"
    },
    "revised": "2022-06-28",
-   "counties_unresolved_because": "our intersect finds 4 counties and TWDB's own count says 2"
+   "counties_from_district": [
+    "Jim Hogg",
+    "Jim Wells",
+    "Brooks",
+    "Hidalgo"
+   ],
+   "county_keys_from_district": [
+    "jim hogg",
+    "jim wells",
+    "brooks",
+    "hidalgo"
+   ],
+   "how_the_counties_were_resolved": "quoted from Brush Country Groundwater Conservation District's own TWDB-approved management plan (2022): \u201cThe District\u2019s boundaries consist of the entire territory within Jim Hogg County, the area within Jim Wells County that is not within the Kenedy County Groundwater Conservation District and outside the corporate limits of the City of Alice 2, the area of Brooks County not within the Kenedy County Groundwater Conservation District, and a portion of northern Hidalgo County.\u201d",
+   "what_the_other_two_sources_said": {
+    "our_intersect": [
+     "Jim Hogg",
+     "Jim Wells",
+     "Brooks",
+     "Hidalgo"
+    ],
+    "twdb_county_count": 2
+   },
+   "the_plan_is_not_a_boundary": "this answers which counties the district reaches, which is what an adopted condition needs to land; a county named in part is reached in part and the plan's own wording is kept so that stays visible"
   },
   {
    "gma": 16,
@@ -7669,7 +7957,18 @@
     "feet_kind": "drawdown"
    },
    "revised": "2022-06-28",
-   "counties_unresolved_because": "no district of that name in TWDB's boundary layer"
+   "counties_from_district": [
+    "San Patricio"
+   ],
+   "county_keys_from_district": [
+    "san patricio"
+   ],
+   "how_the_counties_were_resolved": "quoted from San Patricio County Groundwater Conservation District's own TWDB-approved management plan (2022): \u201cThe boundaries are the same as the political boundaries of San Patricio County, Texas.\u201d",
+   "what_the_other_two_sources_said": {
+    "our_intersect": null,
+    "why": "no district of that name in TWDB's boundary layer"
+   },
+   "the_plan_is_not_a_boundary": "this answers which counties the district reaches, which is what an adopted condition needs to land; a county named in part is reached in part and the plan's own wording is kept so that stays visible"
   },
   {
    "gma": 16,

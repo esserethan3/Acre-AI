@@ -899,7 +899,7 @@
    "basis":"derived",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_water_gaps.py",
-   "bytes":55724,
+   "bytes":61679,
    "derived":false,
    "failures":{},
    "note":"",
@@ -958,7 +958,7 @@
    "status":"FRESH",
    "store":"gcd_counties.json",
    "superseded_by":"",
-   "version":"gcd-counties-1"
+   "version":"gcd-counties-2"
   },
   {
    "age_days":1,
@@ -1392,7 +1392,7 @@
    "basis":"source states",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_dfc.py",
-   "bytes":221582,
+   "bytes":236089,
    "derived":false,
    "failures":{},
    "note":"",

@@ -1,6 +1,6 @@
 {
  "meta": {
-  "version": "gcd-counties-1",
+  "version": "gcd-counties-2",
   "built": "2026-09-18",
   "districts": 101,
   "source_boundaries": "TWDB groundwater conservation district boundaries (data/overlays/gcd.geojson)",

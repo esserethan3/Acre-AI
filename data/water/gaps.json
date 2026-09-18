@@ -774,12 +774,12 @@
    "key": "dfc",
    "label": "adopted DFC records naming the county",
    "store": "dfc_2021.json",
-   "counties": 137,
-   "records": 305,
+   "counties": 145,
+   "records": 337,
    "state": "PARTIAL",
    "gap": "linkage",
-   "why": "126 counties carry an adopted desired future condition. THIS WAS FILED AS A PARSING GAP AND THAT WAS WRONG: all 16 GMA summaries parse (GMA 5 correctly reads 'not applicable' \u2014 no groundwater conservation district lies in it), and the two statements in the earlier entry were both false. It is a LINKAGE gap, measured: of the 282 relevant records, 193 name counties directly and reach 126 counties; 53 NAME A DISTRICT AND NO COUNTY \u2014 real, adopted, quantified conditions like 'Brewster County GCD, 3-ft drawdown 2010-2060' that reach no county because nothing resolves district to counties; and 27 name neither, being GMA- or aquifer-wide. The earlier entry also pointed at data/water/dfc_reports/, which does not exist \u2014 the explanatory-report text is in data/water/raw/dfc_reports/ (42 files, gitignored) and its parse is data/water/dfc_reports.json.\n",
-   "next": "Settle the 6 districts that still name no county, from each district's OWN enabling act or management plan. That is document work, NOT a threshold change. The 22 districts where our intersect disagrees with TWDB's CNTIESNUM were examined and the disagreements have two causes that no area threshold can separate: some extra counties are digitising artifacts along a shared edge (Hudspeth 0.21%, Atascosa 0.13%, Zavala 0.13%, Frio 0.11%, Eastland 0.07% of the district), while others are REAL multi-county districts whose CNTIESNUM understates them (Mid-East Texas covers Freestone at 36.5% and Madison at 19.2% against a published count of 1; Middle Trinity covers Bosque at 24.4% and Comanche at 23.1% against 2). In the other direction the 5 km2 / 0.5% floor rejected real extensions the publisher counts, such as Barton Springs/Edwards into Bastrop. A genuine small extension and a boundary artifact are the same SIZE, so size cannot tell them apart and moving MIN_SHARE only trades one error for the other. CNTIESNUM is not a reliable statement of extent either, which is why the resolution uses only the districts where the two independent sources agree. San Patricio County GCD additionally appears in no TWDB boundary layer, so it needs its own source before any crosswalk can reach it, and it must stay unresolved rather than be matched on name similarity \u2014 which is exactly what a district called 'Brewster County GCD' tempts.\n",
+   "why": "145 counties carry an adopted desired future condition. THIS WAS FILED AS A PARSING GAP AND THAT WAS WRONG: all 16 GMA summaries parse (GMA 5 correctly reads 'not applicable' \u2014 no groundwater conservation district lies in it), and the two statements in the earlier entry were both false. It is a LINKAGE gap, measured: of the 282 relevant records, 193 name counties directly; 53 NAMED A DISTRICT AND NO COUNTY \u2014 real, adopted, quantified conditions like 'Brewster County GCD, 3-ft drawdown 2010-2060' \u2014 and 27 name neither, being GMA- or aquifer-wide. ALL 53 ARE NOW RESOLVED. What remains is a different shortfall, measured on 2026-09-18: 73 counties lie inside a groundwater district and carry no record naming them, because their GMA's summary does not decompose to counties at all. Denton, Harris, Bexar, Hale and Erath were each checked one at a time and have zero records in the store. The earlier entry also pointed at data/water/dfc_reports/, which does not exist \u2014 the explanatory-report text is in data/water/raw/dfc_reports/ (42 files, gitignored) and its parse is data/water/dfc_reports.json.\n",
+   "next": "Find out why 73 district-covered counties have no record. The question is now about the SOURCE's shape, not about linkage: their GMAs publish adopted conditions the per-GMA summary table does not break out by county, so the counties to chase are concentrated \u2014 High Plains UWCD No. 1 covers 13 of them, the Edwards Aquifer Authority 9, Middle Trinity 5. The documents to read are already held: 41 explanatory reports, resolutions and technical memos in data/water/dfc_reports.json, whose quantified rows reach only 5 of these 73 today. Read the adopted condition out of those reports where it is stated per county, and where the adopted condition is genuinely area-wide, say so rather than apportioning it: a GMA-wide condition divided across its counties would be a number this project invented. A MODELLED county drawdown in an explanatory report is not the adopted condition and must not be published as one.\n",
    "rendered_by": [
     "dfc.py",
     "sitelines.py"
@@ -793,8 +793,8 @@
    "key": "dfc_via_district",
    "label": "counties reached only through the district crosswalk",
    "store": "dfc_2021.json",
-   "counties": 21,
-   "records": 64,
+   "counties": 29,
+   "records": 96,
    "state": "MEASURE",
    "gap": null,
    "why": "21 counties reach an adopted desired future condition ONLY through the district crosswalk \u2014 the condition names a groundwater district and no county, and the district's own published boundary put it there. It is a measure of how much the crosswalk earned, not a coverage deficiency: the other counties on the dfc row were named outright by TWDB's summary and needed no crosswalk at all.\n",
@@ -1108,7 +1108,8 @@
    "next": "For the 8 fetched-but-unread plans the step is OCR, not another fetch: the PDFs are retained for exactly that reason and each row already carries the characters-per-page arithmetic that classified it as a scan. For the 3 with no plan listed, check whether TWDB lists one now before concluding the district has none. Do not collapse the counts \u2014 the store keeps LISTED, FETCHED, READ and RULES_EMBEDDED as four separate numbers so that treating a fetched plan as a read one is visible.\n",
    "rendered_by": null,
    "stamped_by": [
-    "fetch_district_mgmt_plans.py"
+    "fetch_district_mgmt_plans.py",
+    "ocr_mgmt_plans.py"
    ],
    "reaches_a_reader": true,
    "reaches_readers_through": null,
@@ -1126,7 +1127,8 @@
    "next": null,
    "rendered_by": null,
    "stamped_by": [
-    "fetch_district_mgmt_plans.py"
+    "fetch_district_mgmt_plans.py",
+    "ocr_mgmt_plans.py"
    ],
    "reaches_a_reader": true,
    "reaches_readers_through": null,
@@ -1185,9 +1187,16 @@
   "gcd_counties.json": {
    "state": "NOT_APPLICABLE",
    "reaches_readers_through": "dfc_2021.json",
-   "why": "the district-to-county crosswalk, built by intersecting each district's own published boundary with county boundaries. Nothing renders it directly: its content reaches readers folded into dfc_2021.json, where the 38 district-only desired future conditions it resolved now carry their counties. It is kept so the resolution can be re-made and audited without redoing the geometry.",
+   "why": "the district-to-county crosswalk, built by intersecting each district's own published boundary with county boundaries. Nothing renders it directly: its content reaches readers folded into dfc_2021.json, where the 38 district-only desired future conditions it resolved carry their counties. The other 15 are resolved from gcd_plan_extent.yaml. It is kept so the resolution can be re-made and audited without redoing the geometry.",
    "rendered": false,
    "note": "a crosswalk, read through the store it resolves"
+  },
+  "gcd_plan_extent.yaml": {
+   "state": "NOT_APPLICABLE",
+   "reaches_readers_through": "dfc_2021.json",
+   "why": "what each of six districts' own TWDB-approved management plans says about the counties it covers, quoted. It exists because the polygon and TWDB's own county count disagree for those six and no area threshold can separate a real small extension from a digitising artifact \u2014 they are the same size. A plan is a third source and settles the two rather than picking a winner. Nothing renders it directly; its content reaches readers through the desired future conditions it resolves. build_gcd_counties.py re-finds every quote verbatim in the plan text before publishing, so a citation that cannot be followed stops the build.",
+   "rendered": false,
+   "note": "curated evidence, every entry a checked quote"
   },
   "gam_properties.json": {
    "state": "NOT_APPLICABLE",

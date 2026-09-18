@@ -16817,6 +16817,70 @@ check(_gm["tables"]["levels"]["rows"] == 2_387_050
       f"  levels {_gm['tables']['levels']['rows']:,} and wells {_gm['tables']['wells']['rows']:,} "
       f"match the source's physical line counts")
 
+# ---------------------------------------------------------------- a district's own plan settles what the polygon and the publisher's count disagree about
+# Six districts sat unresolved because our boundary intersect and TWDB's own
+# CNTIESNUM disagreed, and no threshold could separate a real small extension
+# from a digitising artifact: they are the same SIZE. The third source is each
+# district's own TWDB-approved management plan. What must hold is not that the
+# counties are right -- a test cannot know that -- but that the CITATION is
+# checkable and is actually checked, because a curated fact whose citation is
+# never verified is a fact on trust.
+import build_gcd_counties as _gcc                                        # noqa: E402
+import tempfile as _tf                                                   # noqa: E402
+
+_pe = _gcc.plan_extent()
+check(len(_pe) == 6, f"six districts take their counties from their own management plan ({len(_pe)})")
+check(all(v["counties"] and v["quote"] and v["plan_url"] for v in _pe.values()),
+      "  every entry carries counties, a verbatim quote and the plan's url")
+_tx = {f["properties"]["name"] for f in json.load(
+    open(os.path.join(_REPO, "data", "boundaries", "tx_counties.geojson"), encoding="utf-8"))["features"]}
+_bad = sorted(c for v in _pe.values() for c in v["counties"] if c not in _tx)
+check(not _bad, f"  every county named is a Texas county{(': ' + ', '.join(_bad)) if _bad else ''}")
+
+# The verification itself, driven on a document this test writes, so it holds
+# in a checkout where the plan texts (data/water/raw/, gitignored) are absent.
+def _spec(quote, body):
+    d = _tf.mkdtemp()
+    txt = os.path.join(d, "plan.txt")
+    open(txt, "w", encoding="utf-8").write(body)
+    spec = os.path.join(d, "spec.yaml")
+    import yaml as _y
+    _y.safe_dump({"Test GCD": {"counties": ["Llano"], "quote": quote, "text": txt,
+                               "plan_url": "http://example.invalid/p.pdf"}},
+                 open(spec, "w", encoding="utf-8"), allow_unicode=True)
+    return spec
+
+_ok = _gcc.plan_extent(_spec("covers all of Llano County",
+                             "The District\ncovers all of\nLlano County. And more."))
+check(_ok and list(_ok.values())[0]["quote_checked"],
+      "  a quote broken across lines by the PDF's text layer still verifies (whitespace is collapsed)")
+try:
+    _gcc.plan_extent(_spec("covers all of Llano County", "This plan says nothing of the sort."))
+    _r = ""
+except _gcc.QuoteNotInThePlan as _e:
+    _r = str(_e)
+check("not in" in _r, "  a quote that is NOT in the document it cites stops the build")
+try:
+    _gcc.plan_extent(_spec("covers all of Llano County",
+                           "covers all of Llano County ... covers all of Llano County"))
+    _r2 = ""
+except _gcc.QuoteNotInThePlan as _e:
+    _r2 = str(_e)
+check("appears 2 times" in _r2,
+      "  a quote that appears twice stops the build: an offset that identifies nothing is not a citation")
+
+# And what the resolution did to the store it feeds.
+_dfc = json.load(open(os.path.join(_REPO, "data", "water", "dfc_2021.json"), encoding="utf-8"))
+_left = [r for r in _dfc["records"] if r.get("counties_unresolved_because")]
+check(not _left, f"  no adopted condition is left naming a district and no county ({len(_left)})")
+_fromplan = [r for r in _dfc["records"]
+             if "management plan" in str(r.get("how_the_counties_were_resolved", ""))]
+check(len(_fromplan) == 15, f"  15 conditions resolved from a district's own plan ({len(_fromplan)})")
+check(all(r.get("what_the_other_two_sources_said") for r in _fromplan),
+      "  each of them keeps what the polygon and the publisher's count had said")
+check(all(not r.get("counties") for r in _fromplan),
+      "  and none of them overwrites the counties TWDB's own summary printed")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

@@ -16949,6 +16949,20 @@ check(_pub == 85 and _rate == 41,
       f"  85 counties under a district publishing a schedule, 41 where it states a rate ({_pub}, {_rate})")
 check(_rate <= _pub, "  and the second column is a subset of the first, as its wording says")
 
+# What a downloaded file IS, is decided by its own magic bytes.
+check(_rfd.kind_of(b"%PDF-1.7 xx") == "pdf", "  magic bytes name a PDF a PDF")
+check("office document" in _rfd.kind_of(b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1rest"),
+      "  and a Word 97 document an office document, whatever the address's extension says")
+check(_rfd.kind_of(b"<!DOCTYPE html><html>") == "html page",
+      "  and a page a page, which is how a 404 stops reading as a scan needing OCR")
+_fay = _fsd["Fayette County Groundwater Conservation District"]["documents"][0]
+check(_fay["finding"] == "NOT_CONVERTED" and "Writer component" in _fay["why"],
+      "  a Word schedule this environment cannot convert says WHY, measured, not that it is not a PDF")
+check("DEPOSITS AND FEE SCHEDULE" in _fay.get("the_document_describes_itself_as", ""),
+      "  and records what the document says about itself instead of recording nothing")
+check("Van Dresar" not in json.dumps(_fsd),
+      "  while the person who last saved it is dropped: a name is not evidence about water")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

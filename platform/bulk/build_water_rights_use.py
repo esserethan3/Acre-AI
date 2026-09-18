@@ -58,6 +58,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 RAW = os.path.join(ROOT, "data", "water", "raw", "water_rights_use")
 OUT = os.path.join(ROOT, "data", "water", "water_rights_use.json")
 RIGHTS = os.path.join(ROOT, "data", "water", "water_rights.json")
+PUMPAGE = os.path.join(ROOT, "data", "water", "entity_pumpage.json")
+CONNECTIONS = os.path.join(ROOT, "data", "water", "pws_connections.json")
 BASE = "https://www.tceq.texas.gov/downloads/permitting/water-rights/"
 PAGE = "https://www.tceq.texas.gov/permitting/water_rights/wr-permitting/wrwud"
 VERSION = "wr-use-1"
@@ -222,6 +224,12 @@ def build(out_path: str = OUT) -> dict:
             "authorized_af": auth,
             "wm_area": (e or {}).get("wm_area"),
             "twdb_account_no": twdb.get(no),
+            # TCEQ's own link to the TWDB water use survey entity. The workbook
+            # stored the account number as a number and dropped its leading
+            # zeros; TWDB survey numbers are seven digits, so the digits are
+            # restored and the match against TWDB's own tables is MEASURED in
+            # the meta rather than assumed. No name is matched anywhere.
+            "twdb_survey_no": (twdb[no].zfill(7) if twdb.get(no) and twdb[no].isdigit() and len(twdb[no]) <= 7 else None),
         }
         if reported:
             ly, lv = reported[-1]
@@ -246,6 +254,24 @@ def build(out_path: str = OUT) -> dict:
 
     n_rights = len(per)
     with_rep = [r for r in per.values() if r.get("latest_report")]
+    # THE CROSSWALK IS MEASURED against the two TWDB-keyed stores this project
+    # already holds; a survey number neither knows is kept as the identifier
+    # TCEQ recorded and joined to nothing.
+    surveys = {r["twdb_survey_no"] for r in per.values() if r.get("twdb_survey_no")}
+    pump_keys, xw_keys = set(), set()
+    if os.path.exists(PUMPAGE):
+        with open(PUMPAGE, encoding="utf-8") as fh:
+            pump_keys = set(map(str, (json.load(fh).get("entities") or {}).keys()))
+    if os.path.exists(CONNECTIONS):
+        with open(CONNECTIONS, encoding="utf-8") as fh:
+            xw_keys = set(((json.load(fh).get("crosswalk") or {}).get("survey_no_to_pwsid") or {}).keys())
+    crosswalk = {"rights_with_a_twdb_account_no": sum(1 for r in per.values() if r.get("twdb_account_no")),
+                 "distinct_survey_numbers": len(surveys),
+                 "survey_numbers_in_entity_pumpage": len(surveys & pump_keys) if pump_keys else None,
+                 "survey_numbers_in_the_survey_to_pws_crosswalk": len(surveys & xw_keys) if xw_keys else None,
+                 "note": "TWDBAcctNo is TCEQ's own column on the return, the TWDB water use survey account of the "
+                         "holder; the workbook's numeric column dropped leading zeros and the seven digits are restored. "
+                         "Matches are counted against TWDB's own tables, never made by name"}
     recent = [r for r in with_rep if r.get("recent_reports")]
     over = [r for r in recent if r.get("reported_over_twice_authorized")]
     shares = sorted(r["share_of_authorized"]["max_recent"] for r in recent if r.get("share_of_authorized"))
@@ -263,6 +289,7 @@ def build(out_path: str = OUT) -> dict:
             "unit_sources": [BASE + "forms/wur-all-uses-template.xlsx",
                              BASE + "forms/instructions-for-filling-out-wur-forms-online.pdf"],
             "use_codes": USE_CODES,
+            "crosswalk": crosswalk,
             "counts": {
                 "rows": len(allrows), "rights": n_rights,
                 "rights_in_the_rights_store": sum(1 for r in per.values() if r["in_rights_store"]),

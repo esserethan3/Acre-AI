@@ -1699,7 +1699,7 @@
    "basis":"source states",
    "basis_note":"TCEQ publishes the self-reported returns in three workbooks ending in 2014 and nothing later in bulk; the files have not changed since the page was captured by the state's own archive in March 2025.",
    "builder":"python3 platform/bulk/build_water_rights_use.py",
-   "bytes":9915448,
+   "bytes":10113944,
    "derived":false,
    "failures":{},
    "note":"Reported diversions per right per year beside today's authorized amount. A year with no report received is None, never zero; the holder's name columns, the facility, the application number and the remarks are dropped at the row and never read.",

@@ -18377,6 +18377,18 @@ check(_dr.iso_date("06/20/2018") == ("2018-06-20", None) and _dr.iso_date("6/7/2
       and _dr.iso_date("12-31-1900") == (None, "placeholder date") and _dr.iso_date("1900-01-01") == (None, "placeholder date") and _dr.iso_date("")[0] is None
       and _dr.iso_date("01/01/8201")[0] is None and "implausible" in _dr.iso_date("01/01/8201")[1] and _dr.iso_date("13/45/2020") == (None, "unreadable date"),
       "deeds_refs: every export's date form is read, a 1900 placeholder is not a date, a year after next year is flagged and kept raw")
+# eight digits with nothing between them: read both ways, and only one reading can land
+check(_dr.iso_date("20200419") == ("2020-04-19", None) and _dr.iso_date("04092025") == ("2025-04-09", None)
+      and _dr.iso_date("12312024") == ("2024-12-31", None) and _dr.iso_date("20241231") == ("2024-12-31", None)
+      and _dr.iso_date("19000101") == (None, "placeholder date") and _dr.iso_date("01011776") == (None, "placeholder date")
+      and _dr.iso_date("20261232") == (None, "unreadable date") and _dr.iso_date("00000000") == (None, "unreadable date")
+      and _dr._ymd("2024", "02", "31") == "2024-02-31" and _dr._ymd("2024", "13", "01") is None
+      and _dr.iso_date("18000101") == (None, "placeholder date") and _dr.iso_date("01011800") == (None, "placeholder date")
+      and not [v for v in (f"{_m:02d}{_d:02d}{_y:04d}" for _m in range(1, 13) for _d in (1, 15, 28, 31) for _y in (1801, 1999, 2026))
+               if _dr.iso_date(v)[0] != f"{int(v[4:]):04d}-{v[:2]}-{v[2:4]}"]
+      and not [v for v in (f"{_y:04d}{_m:02d}{_d:02d}" for _y in (1801, 1999, 2026) for _m in range(1, 13) for _d in (1, 15, 28, 31))
+               if _dr.iso_date(v)[0] != f"{v[:4]}-{v[4:6]}-{v[6:]}"],
+      "deeds_refs: an eight-digit date reads as MMDDYYYY or YYYYMMDD by which one lands on a real month and day from 1800 on — the two cannot both land, so neither order is preferred and a district that writes its year first is no longer unreadable")
 # a scratch Harris: two parcels in the county file, HCAD rows for three accounts (one not in the file), a tieback, legal context
 _hraw = os.path.join(_dt, "harris"); os.makedirs(_hraw)
 open(os.path.join(_hraw, "deeds.txt"), "w").write("acct\tdos\tclerk_yr\tclerk_id\tdeed_id\r\n0010020000016\t06/20/2018\t2018\t2018-RP-276904\t6\r\n0010020000016\t10/31/2012\t2012\t0512340\t1\r\n"
@@ -18585,6 +18597,100 @@ check(_dr.READERS["dcad"] is _dr.read_dcad and "dcad" in _dr.DEED_FORMATS and "d
       and set(_sldw.DEED_DATE_WORDS) >= {"cad_sale_date", "cad_deed_date", "cad_recorded_date", "cad_transfer_date"}
       and _sldw.DEED_DATE_WORDS["cad_transfer_date"] == "the district's deed-transfer date",
       "deeds_refs: Dallas is a deed format now, and the site line has the district's own word for every date kind a reader can write")
+# zipremote: the archive's length comes from the ranged GET's own Content-Range, never from HEAD
+import zipremote as _zr
+class _ZrR:
+    def __init__(self, status, headers, body=b""):
+        self.status, self.headers, self._b = status, headers, body
+    def __enter__(self): return self
+    def __exit__(self, *a): return False
+    def read(self, n=-1): return self._b[:n] if n and n > 0 else self._b
+_zrseen = []
+def _zrfake(req, timeout=None):
+    _zrseen.append((req.get_method(), req.headers.get("Range")))
+    if req.get_method() == "HEAD":
+        return _ZrR(200, {"Content-Length": "7256"})                # Collin's host answers HEAD with a 7 KB page
+    return _ZrR(206, {"Content-Range": "bytes 0-0/169484610"}, b"P")
+_zrorig = _zr.urllib.request.urlopen
+try:
+    _zr.urllib.request.urlopen = _zrfake
+    _zrn = _zr.size("https://example.invalid/parcels.zip")
+    _zrseen.clear()
+    _zr.urllib.request.urlopen = lambda req, timeout=None: _ZrR(206, {}, b"P")      # 206 with no total: HEAD is the fallback
+    try:
+        _zr.size("https://example.invalid/x"); _zrnohead = None
+    except Exception as e:
+        _zrnohead = type(e).__name__
+    _zr.urllib.request.urlopen = lambda req, timeout=None: _ZrR(200, {"Content-Length": "99"}, b"whole file")
+    try:
+        _zr.size("https://example.invalid/y"); _zrignored = None
+    except _zr.NoRanges as e:
+        _zrignored = str(e)
+finally:
+    _zr.urllib.request.urlopen = _zrorig
+check(_zrn == 169484610 and _zrseen == [] and _zrnohead == "NoRanges" and _zrignored and "answered 200" in _zrignored,
+      "zipremote: the archive's length is the total the ranged GET's own Content-Range states, so a host that answers HEAD with a different document (Collin's 7 KB page for a 169 MB zip) no longer truncates the archive and breaks the tail read; a server that ignores the range is caught on that first request")
+# Collin: the parcel layer's attribute table read as a DBF, from a zip and from a stream
+def _dbfmk(fields, rows):
+    """A DBF's bytes from (name, type, length) fields and rows of text — the
+    shape Collin's parcels_with_appraisal_data_R5.dbf has."""
+    import struct as _st
+    rlen = 1 + sum(ln for _, _, ln in fields)
+    hlen = 32 + 32 * len(fields) + 1
+    out = bytearray(b"\x03\x7e\x09\x12" + _st.pack("<IHH", len(rows), hlen, rlen) + b"\0" * 20)
+    for nm, ty, ln in fields:
+        out += nm.encode("latin-1")[:11].ljust(11, b"\0") + ty.encode() + b"\0" * 4 + bytes([ln, 0]) + b"\0" * 14
+    out += b"\x0d"
+    for r in rows:
+        out += b" " + b"".join(str(r.get(nm, "")).encode("latin-1")[:ln].ljust(ln, b" ") for nm, _, ln in fields)
+    return bytes(out)
+_cofields = [("PROP_ID", "N", 8), ("GEO_ID", "C", 18), ("addr_city", "C", 6), ("legal_desc", "C", 14), ("legal_de_1", "C", 9),
+             ("deed_book_", "C", 6), ("deed_book1", "C", 6), ("deed_num", "C", 17), ("deed_dt", "D", 8), ("deed_type_", "C", 6),
+             ("prop_type_", "C", 2)]
+_corows = [
+    {"PROP_ID": "2612309", "GEO_ID": "R-9183-00H-0270-1", "addr_city": "PLANO", "legal_desc": "ZQX ADDITION", "legal_de_1": "BLK H LOT",
+     "deed_num": "20070724001020630", "deed_dt": "20070716", "deed_type_": "SWD", "prop_type_": "R"},
+    {"PROP_ID": "1989000", "GEO_ID": "R-2670-00C-0120-1", "addr_city": "ALLEN", "legal_desc": "ZQX FARMS", "legal_de_1": "TRACT 4",
+     "deed_book_": "4219", "deed_book1": "2909", "deed_num": "0", "deed_dt": "19980727", "deed_type_": "WD", "prop_type_": "R"},
+    {"PROP_ID": "1000001", "GEO_ID": "R-0001-000-0010-1", "legal_desc": "ZQX NOTHING", "prop_type_": "R"},
+    {"PROP_ID": "9000009", "GEO_ID": "P-0009-000-0090-1", "deed_num": "2024000022126", "deed_dt": "20240226", "prop_type_": "P"},
+    {"PROP_ID": "1000002", "GEO_ID": "R-0002-000-0020-1", "deed_num": "2026000100140", "deed_dt": "19000101", "prop_type_": "R"},
+]
+_cobytes = _dbfmk(_cofields, _corows)
+_cozip = os.path.join(_dt, "parcels_with_appraisal_data_R5.zip")
+with _zfd.ZipFile(_cozip, "w") as _z:
+    _z.writestr("parcels_with_appraisal_data_R5/parcels_with_appraisal_data_R5.dbf", _cobytes)
+    _z.writestr("parcels_with_appraisal_data_R5/parcels_with_appraisal_data_R5.prj", "x" * 300)
+_coz = list(_dr.read_dbf(_cozip, "Collin"))
+_coby = {r.acct: r for r in _coz}
+check(len(_coz) == 4 and "9000009" not in _coby
+      and _coby["2612309"].ref == {"src": "dbf_parcel_layer", "id_raw": "20070724001020630", "id_form": "N" * 17, "id_kind": "deed_number",
+                                   "date_raw": "20070716", "date": "2007-07-16", "date_kind": "cad_deed_date", "type_raw": "SWD"}
+      and _coby["2612309"].ids == {"PROP_ID": "2612309", "GEO_ID": "R-9183-00H-0270-1"} and _coby["2612309"].legal == "ZQX ADDITION BLK H LOT"
+      and _coby["1989000"].ref["id_kind"] == "book_page" and _coby["1989000"].ref["book"] == "4219" and _coby["1989000"].ref["page"] == "2909"
+      and _coby["1989000"].ref["date"] == "1998-07-27" and _coby["1000001"].ref is None
+      and _coby["1000002"].ref["date_note"] == "placeholder date" and "date" not in _coby["1000002"].ref,
+      "deeds_refs: Collin's parcel-layer table gives the PACS deed number, book and page, the deed date and the district's deed type; a business-personal account is dropped, an account with no deed field carries no reference, and the systems' 1900 placeholder is recorded as one")
+check(not any("PLANO" in json.dumps(r.ids) or "ALLEN" in (r.legal or "") for r in _coz),
+      "deeds_refs: the DBF reader reads the deed and legal columns only — the owner's mailing city beside them is never taken")
+# the same table over a stream: zipremote's chunks, broken mid-record, read as a file
+_cochunks = iter([_cobytes[_i:_i + 7] for _i in range(0, len(_cobytes), 7)] + [(None, {"name": "parcels_with_appraisal_data_R5.dbf"})])
+_costream = io.BufferedReader(_dr._ChunkRaw(_cochunks), buffer_size=16)
+_cos = list(_dr.read_dbf(None, "Collin", fh=_costream))
+try:
+    _cobad = os.path.join(_dt, "no_dbf.zip")
+    with _zfd.ZipFile(_cobad, "w") as _z:
+        _z.writestr("parcels.shp", "x" * 300)
+    list(_dr.read_dbf(_cobad, "Collin")); _comsg = None
+except SystemExit as e:
+    _comsg = str(e)
+check([(r.acct, r.ref, r.legal) for r in _cos] == [(r.acct, r.ref, r.legal) for r in _coz] and _comsg and "no .dbf inside" in _comsg,
+      "deeds_refs: the table streamed from a web server in seven-byte pieces reads exactly as the one on disk, and a zip with no table inside is refused by name")
+import pacs_layout as _plco                                        # noqa: E402 — a fresh handle; _pl is rebound further up the suite
+check(_dr.READERS["dbf"] is _dr.read_dbf and "dbf" in _dr.DEED_FORMATS and "dbf" not in _dr.NO_DEED_FORMATS
+      and _dr.DBF_BOOK == "deed_book_" and _dr.DBF_PAGE == "deed_book1"
+      and [(_f["name"], _f["len"]) for _f in _plco.load("8.0.33")["fields"] if _f["name"].startswith("deed_book")] == [("deed_book_id", 20), ("deed_book_page", 20)],
+      "deeds_refs: the parcel-layer table is a deed format, and the book/page pair it names is the pair the vendor's own layout document puts in that order at that width")
 # the clerk's row: the Harris page parsed, a deed of trust classified, the legal fields corroborating
 _hhtml = ('<span id="ctl00_ContentPlaceHolder1_ListView1_ctrl0_lblFileNo">RP-2018-276904</span> <span id="ctl00_ContentPlaceHolder1_ListView1_ctrl0_lblFileDate">06/21/2018</span> '
           '<a id="ctl00_ContentPlaceHolder1_ListView1_ctrl0_lnkdetailtest" href="#">W/D</a> <span id="ctl00_ContentPlaceHolder1_ListView1_ctrl0_lblVolNo"></span> <span id="ctl00_ContentPlaceHolder1_ListView1_ctrl0_lblPageNo"></span>'

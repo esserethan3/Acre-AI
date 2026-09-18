@@ -5,10 +5,10 @@ Generated 2026-09-18 by `platform/etl/deeds_coverage.py`. Every count names its 
 | Count | Value | Denominator |
 |---|---:|---|
 | Counties researched (clerk registry) | 125 | 254 counties in `data/deeds/clerks.yaml` |
-| Counties with CAD deed references ingested | 60 | 253 counties with a parcel file on this box (254 in Texas) |
-| Parcels with CAD deed references | 4,743,027 | 5,688,789 parcels in the ingested counties' files (83.4%); 12,461,694 parcels in this box's index, 253 counties (38.1%) |
-| Parcels linked to at least one clerk index row | 365 | 4,743,027 parcels with references (0.0%); 12,461,694 in this box's index (0.0%) |
-| Documents retrieved (clerk index rows, index only) | 300 | 301 instruments looked up; 6,873,020 CAD references held |
+| Counties with CAD deed references ingested | 61 | 253 counties with a parcel file on this box (254 in Texas) |
+| Parcels with CAD deed references | 5,119,701 | 6,076,463 parcels in the ingested counties' files (84.3%); 12,461,694 parcels in this box's index, 253 counties (41.1%) |
+| Parcels linked to at least one clerk index row | 365 | 5,119,701 parcels with references (0.0%); 12,461,694 in this box's index (0.0%) |
+| Documents retrieved (clerk index rows, index only) | 300 | 301 instruments looked up; 7,249,694 CAD references held |
 | Documents read (image OCR with page evidence) | 0 | 300 retrieved — no image has been retrieved or read |
 | Parcels with two or more supported transfers | 4 | 365 linked parcels; 12,461,694 in this box's index |
 
@@ -20,6 +20,7 @@ Access classes across the registry: unresearched 129, robots_disallow 62, vendor
 |---|---|---:|---:|---:|---|---|---|---:|---:|---:|---:|---|
 | Tarrant | tad | 689,838 | 663,310 (96.2%) | 673,578 | none 585,375, book_page 93,903 | deed_date 677,149 | 1901–2026 | 0 | 0 | 0 | 0 | 2026-09-18 |
 | Dallas | dcad | 693,556 | 641,811 (92.5%) | 680,636 | unverified 475,666, none 211,939 | deed_date 562,229, transfer_date 125,161 | 1877–2027 | 0 | 0 | 0 | 0 | 2026-09-18 |
+| Collin | dbf | 387,674 | 376,674 (97.2%) | 376,674 | deed_number 398,908, book_page 24,900, none 4,265 | deed_date 427,845 | 1818–2026 | 0 | 0 | 0 | 0 | 2026-09-18 |
 | Travis | pacs_fixed | 380,876 | 364,452 (95.7%) | 374,095 | deed_number 382,934, none 40,584 | deed_date 423,502 | 1819–2026 | 0 | 0 | 0 | 0 | 2026-09-18 |
 | Harris | hcad | 536,512 | 362,743 (67.6%) | 816,761 | film_code 1,353,510, instrument_number 1,064,207, unverified 23,496, none 15 | sale_date 2,441,217 | 1818–2024 | 365 | 369 | 313 | 4 | 2026-09-18 |
 | Fort Bend | pde | 367,024 | 348,694 (95.0%) | 873,041 | unverified 813,148, book_page 69,832, none 28,954 | deed_date 724,425 | 1876–5018 | 0 | 0 | 0 | 0 | 2026-09-18 |

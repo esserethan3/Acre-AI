@@ -57,7 +57,8 @@ formats it reads:
 | True Automation web export (Hood, Midland) | 2 | `export_websale.txt`: websale_dt, websale_deeddate, deedvol, deedpage, grantor, instrument | keyed by websale_id = webprop_id |
 | Orion bundle (Orange) | 1 | the Property Data Export beside the Orion export: the same Sales table Fort Bend posts | the bundle wraps each table in its own zip, so the Sales table is found by the columns it carries rather than by a path ("The Orion bundle" below) |
 | DCAD's own export (Dallas) | 1 | ACCOUNT_INFO.CSV: DEED_TXFR_DATE, and the instrument number and deed date the district prints inside its legal lines | the host answers 200 to a range request, so the 198 MB zip is downloaded whole and its 337 MB member streamed out of it, never extracted ("Dallas" below) |
-| certified-roll CSV (65), WCAD, DBF, XLSX, SWDS, PACS report/CSV | 70 | none read | the certified-roll CSV prints no deed column |
+| parcel layer with appraisal columns, DBF (Collin) | 1 | `deed_book_`, `deed_book1`, `deed_num`, `deed_dt`, `deed_type_` per account | the PACS property table under ArcGIS's ten-character field names; 428,102 references over 436,614 accounts, read out of a 169 MB zip whose 1.5 GB table never lands on disk ("Collin" below) |
+| certified-roll CSV (65), WCAD, XLSX, SWDS, PACS report/CSV | 69 | none read | the certified-roll CSV prints no deed column |
 
 Party names the district printed on a sale row (grantor, grantee, previous
 owner) are kept under private keys in the gitignored `cad_local` files and
@@ -210,6 +211,86 @@ Dallas: **641,811 of 693,556 parcels (93%) carry a reference, 680,636 in all** �
 475,666 an instrument number kept as printed and unverified, 211,939 with no
 identifier at all, dated 1877–2027.
 
+## Collin (2026-09-18)
+
+Collin CAD publishes its roll as its **parcel layer's attribute table** —
+`parcels_with_appraisal_data_R5.zip`, 169 MB, whose `.dbf` is 1.5 GB
+uncompressed and holds 441,279 records. The tax-roll importer had read the
+appraisal columns off it since the statewide sweep; the deeds audit recorded
+it as carrying "no deed column this reads", and that was wrong. The table
+carries five.
+
+**The mapping is the vendor's layout document, not the spelling.** A
+shapefile's attribute names are cut to ten characters and a resulting
+collision is uniquified, so `deed_book_id` and `deed_book_page` both arrive
+as `deed_book_` and the second becomes `deed_book1`. Which of the two is the
+volume is not read off that spelling. It is read off
+`data/taxroll/pacs_appraisal_info_8.0.33.json` — the vendor's own layout,
+already held for the fixed-width exports — where `deed_book_id` char(20) and
+`deed_book_page` char(20) sit side by side in that order, `deed_num` is
+char(50) and `deed_dt` is a date. The table carries exactly that: two
+adjacent char(20) columns, the first keeping the plain truncation and the
+second carrying the uniquifier, then `deed_num` char(50), which survives the
+ten-character cut whole and so needs no inference at all, then the date and
+the type code. The first 20,000 records are consistent with it — where the
+pair is filled it reads `deed_book_ = 4219`, `deed_book1 = 2909`, a
+four-digit volume and a four-digit page.
+
+Neither of the pair is used as an identifier on its own: a reference built
+from them is `book_page`, and both values are kept exactly as the district
+wrote them, so the volume and the page travel together to whoever checks
+them against the clerk's books.
+
+**Nothing is downloaded.** `zipremote` reads the archive's central directory
+by range request and streams the member's bytes through zlib; a new
+`_ChunkRaw` adapter hands those chunks to the DBF parser as though it were a
+file open on disk, one record at a time. The disk, which had 420 MB free,
+was never asked for the 169 MB archive or the 1.5 GB table. That path also
+found a defect in `zipremote.size()`: it took the archive's length from a
+HEAD request, and Collin's file server answers HEAD with a 7,256-byte HTML
+page. The length now comes from a one-byte ranged GET's own `Content-Range`
+total, which is authoritative and proves in the same request that the host
+honours ranges.
+
+**The numbers are kept unverified.** They have the form of Collin County's
+instrument numbers — `20070724001020630` for the older date-prefixed style,
+`2024000022126` for the newer — but Collin's clerk search is the GovOS
+`publicsearch.us` platform, whose robots rule disallows everything, so no
+county rule here calls them file numbers. The district's word for the column
+is "deed number", and that is the word recorded.
+
+Collin: **376,674 of 387,674 parcels (97.2%) carry a reference, 428,102 in
+all** — 398,908 a deed number, 24,900 a volume and page, 4,265 with no
+identifier at all, 427,845 dated, 1818–2026. Read in 102 seconds.
+
+## The eight-digit date (2026-09-18)
+
+Collin writes its deed date as a DBF date field: eight digits, `20070716`,
+year first. `iso_date` claimed in its own docstring to read both `MMDDYYYY`
+and `YYYYMMDD`, and did not. The `MMDDYYYY` branch was tried first and
+matched any eight digits by shape, so `20070716` was cut as month 20, failed
+validation and returned "unreadable date" instead of falling through to the
+branch that would have read it. **Every date that opens with its year was
+unreadable**, in any export, and 19,471 of Collin's first 20,000 records
+carry one.
+
+**What it cost elsewhere was measured, not assumed.** Every county deeds file
+already written was scanned for the note the failure leaves: 35,246 references
+carry "unreadable date", and all but 49 are Bastrop's and Bell's literal
+string `NULL`, which is not a date under either reading. The 49 are Dallas's,
+eight digits each, and two of them read under the new parser (`19610110` →
+1961-01-10); the other 47 are the district's own bad typing — month 00, day
+92, day 38 — and stay unreadable, as they should. Dallas is not re-run for two
+dates in 680,636: its host answers 200 to a range request, so the 198 MB
+export would have to be downloaded whole against 387 MB of free disk. The next
+Dallas refresh picks them up.
+
+Both readings are now tried and the one that lands on a real month and day in
+a year from 1800 on is taken. Exactly one can: `MMDDYYYY` needs its first two
+digits to be a month, 12 at most, and `YYYYMMDD` needs them to open a year of
+1800 or more, so no order has to be preferred and nothing is guessed. The
+suite sweeps every month and day against both forms in three years.
+
 ## The county clerks (registry)
 
 `data/deeds/clerks.yaml` holds every county: the official source (the county
@@ -308,11 +389,20 @@ Nothing is sent by code.
    version — a spreadsheet inside some district's export zip, or a PDF
    another district posts, as Brazos CAD does for 8.0.22 — is what unblocks
    it (`pacs_layout.py --xlsx` / `--pdf`).
-2. Dallas County's clerk search, to check whether the instrument numbers the
-   district prints are its file numbers — 475,666 references are held
-   unverified for want of that one reading ("Dallas" above).
-3. The Collin DBF's deed columns, if present. (The Orion bundle's Sales table
-   was read on 2026-09-18 — "The Orion bundle" above.)
+2. **Blocked, not pending:** the Dallas and Collin instrument numbers cannot
+   be checked against their clerks from here. Both counties search through
+   the GovOS `publicsearch.us` platform, whose robots rule disallows every
+   path, so the registry classes them `robots_disallow` and 874,574
+   instrument numbers (475,666 Dallas, 398,908 Collin) stay CAD-reported and
+   unverified. What would unblock them is a route that platform permits —
+   its own bulk or API terms, or the county's own portal if one exists
+   beside it — not another attempt at the search page.
+3. Both of the export formats that were listed here as unread have now been
+   read: the Orion bundle's Sales table on 2026-09-18 ("The Orion bundle"
+   above) and Collin's parcel-layer DBF the same day ("Collin" above). Of the
+   formats the tax-roll sweep imports, only the certified-roll CSV, WCAD's
+   open-data Property export, XLSX, SWDS and the PACS report/CSV carry no
+   deed column, and that has been checked against each one's header.
 4. The Harris film-code path: lookups by Film Code for the 1.35 M older
    references, once two-reference verification shows what the field answers.
 5. Harris index enumeration by date range for parcels whose references the

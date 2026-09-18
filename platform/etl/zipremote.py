@@ -11,7 +11,9 @@ HCAD's exports (a 209 MB Real_acct_owner.zip whose deeds.txt is 23 MB inside).
     pull(url, pattern, dest)          -> (name, {compressed_bytes, bytes, lines, seconds})
     pull_columns(url, pattern, dest, delim, columns) -> meta   # a delimited member, chosen columns only
 A host that does not answer a range request (dallascad.org's ViewPDFs handler)
-raises NoRanges, and the caller downloads whole. Nothing here writes outside
+raises NoRanges, and the caller downloads whole. The archive's length comes
+from a ranged GET's Content-Range, never from HEAD, because a host may answer
+HEAD with a different document altogether. Nothing here writes outside
 `dest`.
 """
 from __future__ import annotations
@@ -34,12 +36,33 @@ def _get(url: str, rng: tuple | None = None, timeout: int = 180) -> tuple[bytes,
         return r.read(), r.status
 
 
+CONTENT_RANGE = re.compile(r"bytes\s+\d+-\d+/(\d+)", re.I)
+
+
 def size(url: str) -> int:
+    """The archive's length, taken from a one-byte ranged GET's Content-Range
+    rather than from HEAD. A host can answer HEAD with something else
+    entirely — Collin's file server returns a 7 KB HTML page to HEAD and the
+    zip to GET — and a length taken from that truncates the archive to the
+    wrong size, so the tail read lands inside the file and the zip reads as
+    "not a zip". The same request also proves the server honours a range, so
+    a host that ignores one is caught here rather than three requests later.
+    HEAD is the fallback for a server that answers 206 without saying the
+    total."""
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Range": "bytes=0-0"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        st, cr = r.status, r.headers.get("Content-Range")
+        r.read(1)
+    if st != 206:
+        raise NoRanges(f"{url}: range request answered {st}")
+    m = CONTENT_RANGE.search(cr or "")
+    if m:
+        return int(m.group(1))
     req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": UA})
     with urllib.request.urlopen(req, timeout=60) as r:
         n = r.headers.get("Content-Length")
     if not n:
-        raise NoRanges(f"{url}: no Content-Length on HEAD")
+        raise NoRanges(f"{url}: the server answered 206 without a Content-Range total and HEAD carries no Content-Length")
     return int(n)
 
 

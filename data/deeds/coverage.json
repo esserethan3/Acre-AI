@@ -9,7 +9,7 @@
  },
  "counties_in_local_index": 253,
  "counties_in_registry": 254,
- "counties_ingested": 60,
+ "counties_ingested": 61,
  "counties_not_ingested": {},
  "counties_researched": 125,
  "counties_with_a_county_file": 253,
@@ -380,6 +380,34 @@
     "first": "1907",
     "last": "2027",
     "refs_dated": 10218
+   }
+  },
+  {
+   "county": "Collin",
+   "date_kinds": {
+    "cad_deed_date": 427845
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "dbf",
+   "id_kinds": {
+    "book_page": 24900,
+    "deed_number": 398908,
+    "none": 4265
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 387674,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 376674,
+   "parcels_with_transfer": 0,
+   "refs": 376674,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1818",
+    "last": "2026",
+    "refs_dated": 427845
    }
   },
   {
@@ -1701,11 +1729,11 @@
   "documents_read": 0,
   "documents_retrieved": 300,
   "linked_rows": 369,
-  "parcel_inventory_of_ingested": 5688789,
+  "parcel_inventory_of_ingested": 6076463,
   "parcels_linked": 365,
   "parcels_multi": 4,
-  "parcels_with_refs": 4743027,
+  "parcels_with_refs": 5119701,
   "parcels_with_transfer": 313,
-  "refs": 6873020
+  "refs": 7249694
  }
 }

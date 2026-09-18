@@ -73,8 +73,8 @@ TAD_COLS = ["RP", "Appraisal_Year", "Account_Num", "Record_Type", "Sequence_No",
 # "orion" is a district whose roll the importer read from the Orion export in
 # its bundle; the same bundle carries the vendor's Property Data Export, whose
 # Sales table this reads (Orange).
-DEED_FORMATS = {"hcad": "hcad", "tad": "tad", "pacs": "pacs", "pacs_fixed": "pacs_fixed", "pde": "pde", "webprop": "webprop", "orion": "orion", "dcad": "dcad"}
-NO_DEED_FORMATS = {"cert_csv": "the certified-roll CSV prints no deed column", "wcad": "the open-data Property export prints no deed column this reads", "dbf": "the parcels-with-appraisal DBF carries no deed column this reads",
+DEED_FORMATS = {"hcad": "hcad", "tad": "tad", "pacs": "pacs", "pacs_fixed": "pacs_fixed", "pde": "pde", "webprop": "webprop", "orion": "orion", "dcad": "dcad", "dbf": "dbf"}
+NO_DEED_FORMATS = {"cert_csv": "the certified-roll CSV prints no deed column", "wcad": "the open-data Property export prints no deed column this reads",
                    "xlsx": "no deed column this reads", "swds": "no deed column this reads",
                    "pacs_report": "a printed report, no deed column", "pacs_csv": "no deed column this reads"}
 
@@ -134,40 +134,54 @@ def classify_id(county: str, raw: str, district_word: str | None = None) -> dict
 PLACEHOLDER_DATES = {"1900-01-01", "1900-12-31", "1899-12-31", "0001-01-01", "1800-01-01"}
 
 
+def _ymd(y: str, mo: str, d: str) -> str | None:
+    """The three digit runs as an ISO date, or None when the month or day is
+    out of range. Day 31 of a 30-day month passes: the export prints what the
+    district typed, and a day the calendar does not hold is that typing, not
+    a failure to read the field."""
+    if not (1 <= int(mo) <= 12 and 1 <= int(d) <= 31):
+        return None
+    return f"{int(y):04d}-{int(mo):02d}-{int(d):02d}"
+
+
 def iso_date(raw: str) -> tuple[str | None, str | None]:
     """(ISO date, why not) for the date forms the exports print: MM/DD/YYYY,
     M/D/YYYY 12:00:00 AM, MM-DD-YYYY, YYYY-MM-DD, MMDDYYYY, YYYYMMDD. A 1900
-    date is the systems' placeholder and is not a date."""
+    date is the systems' placeholder and is not a date.
+
+    Eight digits with nothing between them are read both ways, and the reading
+    that lands on a real month and day in a year from 1800 on is the one
+    taken. At most one can: MMDDYYYY opens with a month, 12 at most, while
+    YYYYMMDD opens with a year of 1800 or more, so the two readings cannot
+    both survive. Reading in a fixed order instead — which this did until the
+    districts that write YYYYMMDD were reached — makes every date that opens
+    with its year unreadable, because MMDDYYYY matches such a string by shape
+    and only then fails on the month. When neither reading carries a year of
+    1800 or more the digits are junk either way, and a pair that still reads
+    two ways is returned as such rather than guessed at."""
     v = (raw or "").strip()
     if not v:
         return None, None
     v = v.split(" ")[0]
+    iso = None
     m = re.fullmatch(r"(\d{1,2})[/-](\d{1,2})[/-](\d{4})", v)
     if m:
-        y, mo, d = m.group(3), m.group(1), m.group(2)
-    else:
-        m = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", v)
-        if m:
-            y, mo, d = m.groups()
-        else:
-            m = re.fullmatch(r"(\d{2})(\d{2})(\d{4})", v)
-            if m:
-                mo, d, y = m.groups()
-            else:
-                m = re.fullmatch(r"(\d{4})(\d{2})(\d{2})", v)
-                if m:
-                    y, mo, d = m.groups()
-                else:
-                    return None, "unreadable date"
-    try:
-        iso = f"{int(y):04d}-{int(mo):02d}-{int(d):02d}"
-        if not (1 <= int(mo) <= 12 and 1 <= int(d) <= 31):
-            return None, "unreadable date"
-    except ValueError:
+        iso = _ymd(m.group(3), m.group(1), m.group(2))
+    elif (m := re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", v)):
+        iso = _ymd(*m.groups())
+    elif re.fullmatch(r"\d{8}", v):
+        read = [x for x in (_ymd(v[4:], v[:2], v[2:4]), _ymd(v[:4], v[4:6], v[6:])) if x]
+        dated_read = [x for x in read if int(x[:4]) >= 1800]
+        pick = dated_read or read
+        if len(pick) > 1:
+            return None, "eight digits that read as a date two ways"
+        if pick:
+            iso = pick[0]
+    if iso is None:
         return None, "unreadable date"
-    if iso in PLACEHOLDER_DATES or int(y) < 1800:
+    if iso in PLACEHOLDER_DATES or int(iso[:4]) < 1800:
         return None, "placeholder date"
-    if int(y) > int(time.strftime("%Y")) + 1:
+    if int(iso[:4]) > int(time.strftime("%Y")) + 1:
         return None, "implausible year (after next year) — the district's typing, kept raw"
     return iso, None
 
@@ -426,6 +440,36 @@ def _no_layout(fmt: str, inventory: int, note: dict) -> dict:
                     f"the district's 'Appraisal Export Layout - {note['export_layout_version']}.xlsx' beside the file would unblock it (pacs_layout.py --xlsx)")}
 
 
+class _ChunkRaw(io.RawIOBase):
+    """zipremote's decompressed chunks as a readable stream, so a reader that
+    wants a file can be handed one. The caller wraps it in io.BufferedReader,
+    which does the buffering; this hands out what is left of the chunk in
+    hand. Forward only, which is all a DBF read front to back asks for."""
+
+    def __init__(self, chunks):
+        self._chunks, self._rest = chunks, b""
+
+    def readable(self) -> bool:
+        return True
+
+    def readinto(self, b) -> int:
+        while not self._rest:
+            piece = next(self._chunks, None)
+            if piece is None or isinstance(piece, tuple):     # stream() ends with (None, member)
+                return 0
+            self._rest = piece
+        n = min(len(b), len(self._rest))
+        b[:n] = self._rest[:n]
+        self._rest = self._rest[n:]
+        return n
+
+
+def _remote_file(url: str, pattern: str):
+    """One member of a zip on a web server as a buffered binary stream —
+    nothing lands on disk. zipremote.NoRanges where the host cannot."""
+    return io.BufferedReader(_ChunkRaw(zipremote.stream(url, pattern)), buffer_size=1 << 20)
+
+
 def read_pacs_fixed(zip_path: str, county: str, layout: dict | None = None, lines=None):
     """`lines` — an iterator of the export's records (from _remote_lines) —
     stands in for the zip on disk when the host streams. `layout` is the
@@ -580,6 +624,65 @@ def read_dcad(zip_path: str, county: str):
     z.close()
 
 
+# Collin posts its roll as its parcel layer's attribute table, and that table
+# is the PACS property table carrying ArcGIS's ten-character field names. The
+# vendor's own layout document (data/taxroll/pacs_appraisal_info_8.0.33.json)
+# names deed_book_id char(20), deed_book_page char(20) immediately after it,
+# then deed_dt and deed_num char(50); the table carries deed_book_ char(20),
+# deed_book1 char(20), deed_num char(50), deed_dt and deed_type_ in that same
+# order, which is what those names become when one longer than ten characters
+# is cut and the resulting collision is uniquified. The widths, the order and
+# the one name that survives whole are the evidence for the mapping; the
+# spelling on its own would not be.
+DBF_MEMBER = r"\.dbf$"
+DBF_BOOK, DBF_PAGE = "deed_book_", "deed_book1"
+DBF_WANT = {"PROP_ID", "GEO_ID", "prop_type_", "legal_desc", "legal_de_1", DBF_BOOK, DBF_PAGE, "deed_num", "deed_dt", "deed_type_"}
+DBF_TYPES = ("R", "MH", "M", "")                              # the account kinds taxroll_import's read_dbf keeps, so the two agree on the denominator
+
+
+def read_dbf(zip_path: str, county: str, fh=None):
+    """A district's parcel layer with the roll's appraisal columns on it
+    (Collin's parcels_with_appraisal_data_R5): one record per account with the
+    PACS deed book, page, number, date and type on it. `fh` — a binary stream
+    from _remote_file — stands in for the zip on disk when the host streams,
+    and neither the 169 MB archive nor the 1.5 GB table it holds is asked of
+    the disk. The date column is a DBF date field, eight digits written
+    YYYYMMDD, which is the district's own deed date and not a recording
+    date."""
+    z = None
+    if fh is None:
+        z = zipfile.ZipFile(zip_path)
+        name = next((n for n in z.namelist() if re.search(DBF_MEMBER, n, re.I)), None)
+        if not name:
+            raise SystemExit(f"{os.path.basename(zip_path)}: no .dbf inside — not a parcel-layer export")
+        fh = z.open(name)
+    try:
+        for r in ti.dbf_rows(fh, DBF_WANT):
+            if r.get("prop_type_", "") not in DBF_TYPES:
+                continue
+            book, page = r.get(DBF_BOOK, ""), r.get(DBF_PAGE, "")
+            num, dt, kind = r.get("deed_num", ""), r.get("deed_dt", ""), r.get("deed_type_", "")
+            ref = None
+            if not (blank_id(book) and blank_id(num) and not dt):
+                ref = {"src": "dbf_parcel_layer"}
+                ref.update(classify_id(county, num, "deed_number"))
+                if not blank_id(book):
+                    ref["book"] = book
+                    if ref["id_kind"] == "none":
+                        ref["id_kind"] = "book_page"
+                if not blank_id(page):
+                    ref["page"] = page
+                dated(ref, dt, "cad_deed_date")
+                if kind:
+                    ref["type_raw"] = kind
+            legal = " ".join(x for x in (r.get("legal_desc", ""), r.get("legal_de_1", "")) if x) or None
+            yield Row({"PROP_ID": r.get("PROP_ID", ""), "GEO_ID": r.get("GEO_ID", "")}, r.get("PROP_ID", ""), ref, legal, None)
+    finally:
+        if z is not None:
+            fh.close()
+            z.close()
+
+
 def read_webprop(zip_path: str, county: str):
     z = zipfile.ZipFile(zip_path)
     sale = next((n for n in z.namelist() if os.path.basename(n).lower() == "export_websale.txt"), None)
@@ -613,7 +716,7 @@ def read_webprop(zip_path: str, county: str):
     z.close()
 
 
-READERS = {"pacs": read_pacs_tab, "pacs_fixed": read_pacs_fixed, "pde": read_pde, "webprop": read_webprop, "orion": read_pde, "dcad": read_dcad}
+READERS = {"pacs": read_pacs_tab, "pacs_fixed": read_pacs_fixed, "pde": read_pde, "webprop": read_webprop, "orion": read_pde, "dcad": read_dcad, "dbf": read_dbf}
 
 
 # ---------------------------------------------------------------- assembly: the county file's keys, the refs under them
@@ -835,6 +938,20 @@ def one(county: str, fetch: bool = False, cad_dir: str = CAD, keep: bool = False
             if layout is None:
                 return _no_layout(fmt, inventory, note)
             recs, counts = assemble(county, read_pacs_fixed(None, county, layout=layout, lines=_remote_lines(url, PACS_FIXED_MEMBER)), keys)
+        elif fmt == "dbf" and src.get("url") and not src.get("file") and not zipremote_off():
+            # streamed: Collin's attribute table is 1.5 GB inside a 169 MB zip and the disk holds neither
+            url = src["url"]
+            try:
+                m = zipremote.find(url, DBF_MEMBER)
+            except zipremote.NoRanges:
+                m = None
+            except Exception as e:                                # noqa: BLE001 — a listing that fails falls back to the download
+                print(f"    remote listing failed ({type(e).__name__}); downloading whole", flush=True); m = None
+            if m is None:
+                return one_download(county, fmt, src, keys, inventory, meta, workdir, keep, t0)
+            meta.update(source=url, retrieved=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), source_bytes=m["archive_bytes"],
+                        member={"name": m["name"], "compressed_bytes": m["csize"], "bytes": m["usize"]}, streamed=True)
+            recs, counts = assemble(county, read_dbf(None, county, fh=_remote_file(url, DBF_MEMBER)), keys, cad_dir=cad_dir)
         else:
             return one_download(county, fmt, src, keys, inventory, meta, workdir, keep, t0)
         meta.update(counts)

@@ -913,24 +913,33 @@ def read_orion(zip_path: str, keys: set | None = None) -> tuple[dict, dict]:
     return out, meta
 
 
+def dbf_rows(fh, want: set):
+    """A DBF read forward from any binary stream — a member open on a zip, or
+    a member streamed from a web server — as {field: text} for the wanted
+    fields. Only `.read(n)` is used, and never more than one record at a time,
+    so a 1.5 GB table costs a record of memory. A date field (type D) carries
+    eight digits as YYYYMMDD and is handed on as the district wrote it."""
+    import struct
+    head = fh.read(32); nrec, hlen, rlen = struct.unpack("<xxxxIHH", head[:12])
+    buf = fh.read(hlen - 32); fields = []; p = 0
+    while p < len(buf) and buf[p] != 0x0D:
+        d = buf[p:p + 32]; fields.append((d[:11].split(b"\0")[0].decode("latin-1"), d[16])); p += 32
+    for _ in range(nrec):
+        r = fh.read(rlen)
+        if len(r) < rlen:
+            break
+        off, out = 1, {}
+        for fn, ln in fields:
+            if fn in want:
+                out[fn] = r[off:off + ln].decode("latin-1", "replace").strip()
+            off += ln
+        yield out
+
+
 def _dbf_records(z: zipfile.ZipFile, name: str, want: set):
     """Stream a DBF's records from a zip: {field: text} for the wanted fields."""
-    import struct
     with z.open(name) as fh:
-        head = fh.read(32); nrec, hlen, rlen = struct.unpack("<xxxxIHH", head[:12])
-        buf = fh.read(hlen - 32); fields = []; p = 0
-        while p < len(buf) and buf[p] != 0x0D:
-            d = buf[p:p + 32]; fields.append((d[:11].split(b"\0")[0].decode("latin-1"), d[16])); p += 32
-        for _ in range(nrec):
-            r = fh.read(rlen)
-            if len(r) < rlen:
-                break
-            off, out = 1, {}
-            for fn, ln in fields:
-                if fn in want:
-                    out[fn] = r[off:off + ln].decode("latin-1", "replace").strip()
-                off += ln
-            yield out
+        yield from dbf_rows(fh, want)
 
 
 def read_dbf(zip_path: str, keys: set | None = None) -> tuple[dict, dict]:

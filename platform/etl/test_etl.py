@@ -9386,6 +9386,151 @@ if os.path.exists(_dr.PATH):
           and "GMA 6 explanatory report" in _dr.clause(6, "Collingsworth") and "(p. 8)" in _dr.clause(6, "Collingsworth"),
           f"the committed store holds the GMAs' documents (no GMA 5, which has no joint planning) and Collingsworth reads its page ({ {k: _drm.get(k) for k in ('documents', 'statements', 'quantified', 'dates')} })")
 
+# ------------------------------------- the adopted conditions the summary sheets never printed (read_dfc_county_tables / dfccounty)
+print("read_dfc_county_tables / dfccounty: county-scale tables, area-wide statements, the em dash that is not a zero")
+import read_dfc_county_tables as _dct                                # noqa: E402
+import dfccounty as _dcc                                             # noqa: E402
+
+check(_dct.cell("\u2014") == (None, "no_condition_adopted_for_this_formation") and _dct.cell("0") == (0, "adopted_at_zero")
+      and _dct.cell("-57") == (-57, "adopted_as_a_rise_not_a_drawdown") and _dct.cell(" 189 ") == (189, "adopted"),
+      "an em dash is no condition, 0 is a condition adopted at zero and a negative is a rise \u2014 three different facts")
+_dct_bad = None
+try:
+    _dct.cell("n/a")
+except _dct.TableNotAsDeclared as e:
+    _dct_bad = str(e)
+check(_dct_bad and "neither a whole number nor an em dash" in _dct_bad,
+      f"a cell that is neither a number nor an em dash stops the run rather than being coerced ({_dct_bad})")
+
+# The leading-token rule. Keying a county by its letters alone is right for
+# "De Witt" against "DeWitt" and wrong the moment the run may swallow a cell:
+# "Bell \u2014" reduces to "bell" just as well as "Bell" does.
+_dct_known = {"bell": "Bell", "redriver": "Red River", "dewitt": "DeWitt"}
+check(_dct.split_row(["Bell", "\u2014", "17", "83"], _dct_known, False) == ("Bell", ["\u2014", "17", "83"])
+      and _dct.split_row(["Red", "River", "2", "24"], _dct_known, False) == ("Red River", ["2", "24"])
+      and _dct.split_row(["De", "Witt", "17"], _dct_known, False) == ("DeWitt", ["17"])
+      and _dct.split_row(["Hood", "-O", "\u2014", "6"], _dct_known | {"hood": "Hood"}, True) == ("Hood|O", ["\u2014", "6"]),
+      "a county name is taken only off leading tokens that are not themselves cells, and an outcrop/downdip suffix survives the split")
+
+# THE JASPER TRAP, on a document written here so the check does not depend on
+# anything on disk: the Gulf Coast Aquifer's hydrogeologic units are Chicot,
+# Evangeline, Burkeville and JASPER, and Jasper is also a Texas county 200 miles
+# east in a different management area. A row whose county name leaves no unit
+# behind it is a unit row, not a county row.
+_dctmp = tempfile.mkdtemp()
+with open(os.path.join(_dctmp, "T.txt"), "w", encoding="utf-8") as fh:
+    fh.write("Table 6.  Adopted DFCs for each county in GMA 15 expressed as average drawdown\n"
+             "          from January 1, 2000 through December 31, 2080.\n"
+             "              County              Aquifer              DFC\n"
+             "              Calhoun      Gulf Coast Aquifer System     5\n"
+             "                             Chicot & Evangeline        17\n"
+             "              Colorado\n"
+             "                                    Jasper              25\n"
+             "              De Witt      Gulf Coast Aquifer System    17\n"
+             "                                    Chicot             -4\n"
+             "              Goliad\n"
+             "                                  Burkeville             7\n"
+             "                                    Jasper              14\n"
+             "              Wharton        Chicot & Evangeline        15\n")
+_dct_raw0 = _dct.RAW
+_dct.RAW = _dctmp
+_dct_spec = dict(_dct.GMA15, file="T.txt", rows=8,
+                 counties=["Calhoun", "Colorado", "DeWitt", "Goliad", "Wharton"])
+_dct_rows = _dct.parse_gma15(_dct_spec, _dct.county_names())
+check([(r["county"], r["formation"], r["value"]) for r in _dct_rows]
+      == [("Calhoun", "Gulf Coast Aquifer System", 5), ("Colorado", "Chicot & Evangeline", 17), ("Colorado", "Jasper", 25),
+          ("DeWitt", "Gulf Coast Aquifer System", 17), ("Goliad", "Chicot", -4), ("Goliad", "Burkeville", 7),
+          ("Goliad", "Jasper", 14), ("Wharton", "Chicot & Evangeline", 15)],
+      f"a bare county label claims the unit rows either side of it, De Witt keys to DeWitt, and the Jasper UNIT never becomes "
+      f"Jasper COUNTY ({[(r['county'], r['formation']) for r in _dct_rows]})")
+_dct_names = None
+try:
+    _dct.parse_gma15(dict(_dct_spec, counties=_dct_spec["counties"] + ["Jasper"]), _dct.county_names())
+except _dct.TableNotAsDeclared as e:
+    _dct_names = str(e)
+check(_dct_names and "declared counties" in _dct_names,
+      "the counties are declared by NAME and a mismatch stops the run \u2014 counting rows is what let the Jasper join through")
+_dct.RAW = _dct_raw0
+
+# A curated area-wide quote is re-found in the report before it is used.
+_dcq = os.path.join(_dctmp, "aw.yaml")
+with open(_dcq, "w", encoding="utf-8") as fh:
+    fh.write('x:\n  gma: 15\n  aquifer: Test\n  extent: gma_wide\n  extent_wording: states_the_gma\n'
+             '  file: T.txt\n  quote: "a sentence that is not in the document"\n  counties_basis: gma_boundary_intersect\n')
+_dct.RAW = _dctmp
+_dcq_err = None
+try:
+    _dct.area_wide(_dcq)
+except _dct.QuoteNotInTheReport as e:
+    _dcq_err = str(e)
+check(_dcq_err and "not in T.txt" in _dcq_err,
+      f"a curated quote that is not in the report it cites refuses rather than publishing ({_dcq_err})")
+with open(_dcq, "w", encoding="utf-8") as fh:
+    fh.write('x:\n  gma: 15\n  aquifer: Test\n  extent: gma_wide\n  extent_wording: states_the_gma\n'
+             '  file: T.txt\n  quote: "Adopted DFCs for each county in GMA 15"\n  counties_basis: gma_boundary_intersect\n')
+_dcq_ok = _dct.area_wide(_dcq)
+check(len(_dcq_ok) == 1 and _dcq_ok[0]["quote_checked"] is True and _dcq_ok[0]["quote_occurrences"] == 1,
+      "a quote that IS in the report is published with the number of times it appears")
+_dct.RAW = _dct_raw0
+
+# What the site line says. Three renderings that must never collapse into one.
+_dcs = os.path.join(_dctmp, "cond.json")
+with open(_dcs, "w", encoding="utf-8") as fh:
+    json.dump({"meta": {"cycle": "2021 joint planning"}, "counties": {
+        "Testshire": {"county_scale": [
+            {"county": "Testshire", "part": None, "aquifer": "A", "formation": "Glen Rose", "value": 53,
+             "how_the_source_wrote_it": "adopted", "units": "feet", "measure": "total average drawdown",
+             "baseline_year": 2010, "target_year": 2080, "scale": "county", "gma": 8, "table": "Table 6",
+             "caption": "adopted at a county scale", "file": "x.txt", "line": "..."},
+            {"county": "Testshire", "part": None, "aquifer": "A", "formation": "Paluxy", "value": -57,
+             "how_the_source_wrote_it": "adopted_as_a_rise_not_a_drawdown", "units": "feet",
+             "measure": "total average drawdown", "baseline_year": 2010, "target_year": 2080, "scale": "county",
+             "gma": 8, "table": "Table 6", "caption": "adopted at a county scale", "file": "x.txt", "line": "..."},
+            {"county": "Testshire", "part": None, "aquifer": "A", "formation": "Woodbine", "value": None,
+             "how_the_source_wrote_it": "no_condition_adopted_for_this_formation", "units": "feet",
+             "measure": "total average drawdown", "baseline_year": 2010, "target_year": 2080, "scale": "county",
+             "gma": 8, "table": "Table 6", "caption": "adopted at a county scale", "file": "x.txt", "line": "..."}],
+            "area_wide": [], "not_bound": []},
+        "Wideshire": {"county_scale": [], "not_bound": [], "area_wide": [
+            {"county": "Wideshire", "share_of_county_in_the_gma": 0.42, "aquifer": "Ogallala", "formation": None,
+             "statement": "A GMA 2-wide average drawdown of 28 feet", "reading": None, "extent": "gma_wide",
+             "extent_wording": "states_the_gma", "scale": "area_wide", "gma": 2,
+             "counties_basis": "gma_boundary_intersect", "file": "x.txt"}]},
+        "Boundshire": {"county_scale": [], "area_wide": [], "not_bound": [
+            {"county": "Boundshire", "gma": 14, "aquifer": "Gulf Coast",
+             "not_bound_because": "Harris-Galveston Subsidence District", "quote": "\u2026", "reading": "\u2026"}]}}}, fh)
+_dcc_path0 = _dcc.PATH
+_dcc.PATH = _dcs; _dcc.reload()
+_dcl = _dcc.line("Testshire")
+check("Glen Rose 53 ft" in _dcl and "Paluxy 57 ft of RISE" in _dcl and "0 ft" not in _dcl
+      and "1 other formation with no adopted condition here" in _dcl,
+      f"a county figure names its formation, a negative renders as a RISE, and a formation with no condition is never a zero ({_dcl[:260]})")
+_dcw = _dcc.line("Wideshire")
+check("AREA-WIDE" in _dcw and "NOT divided among the area's counties" in _dcw and "only 42% of Wideshire County lies in GMA 2" in _dcw,
+      f"an area-wide condition says so, says it is not divided, and says how much of the county the area reaches ({_dcw[:220]})")
+_dcb = _dcc.line("Boundshire")
+check("is NOT bound by the condition GMA 14 adopted" in _dcb and "Harris-Galveston Subsidence District" in _dcb,
+      f"a county the area's condition does not bind says that outright ({_dcb[:220]})")
+check(_dcc.line("Nowhereshire") is None and _dcc.clause("Nowhereshire") == "",
+      "a county the reports say nothing about renders nothing rather than an empty heading")
+_dcc.PATH = _dcc_path0; _dcc.reload()
+
+if os.path.exists(_dcc.PATH):
+    _dcm = _dcc.meta()
+    _dcbo = _dcc.county("Bosque") or {}
+    _dcgr = {r["formation"]: (r["value"], r["how_the_source_wrote_it"]) for r in _dcbo.get("county_scale", [])}
+    _dcta = {r["formation"]: r["value"] for r in (_dcc.county("Taylor") or {}).get("county_scale", [])}
+    _dcjo = {r["formation"]: r["value"] for r in (_dcc.county("Johnson") or {}).get("county_scale", [])}
+    _dcja = [r for r in (_dcc.county("Jasper") or {}).get("county_scale", []) if r.get("gma") == 15]
+    check(_dcgr.get("Glen Rose") == (53, "adopted") and _dcgr.get("Travis Peak") == (189, "adopted")
+          and _dcgr.get("Woodbine") == (None, "no_condition_adopted_for_this_formation")
+          and _dcta.get("Antlers") == 0 and _dcjo.get("Paluxy") == -57 and not _dcja
+          and _dcm.get("county_scale_rows", 0) >= 390 and _dcm.get("area_wide_rows", 0) >= 100
+          and [n["county"] for n in _dcm.get("counties_an_area_wide_condition_does_not_reach") or []]
+              == ["Fort Bend", "Galveston", "Harris"],
+          f"the committed store carries GMA 8's county table as the document prints it, and no GMA 15 row landed on "
+          f"Jasper County ({ {k: _dcm.get(k) for k in ('county_scale_rows', 'county_scale_counties', 'area_wide_rows', 'area_wide_counties')} })")
+
 # ---------------------------------------------------------------- GWDB well construction: screened and open intervals, blank casing, diameter, gravel pack, keyed by state well number
 import gwdbwell as _gwc                                               # noqa: E402
 _gwc_path = _gwc.PATH

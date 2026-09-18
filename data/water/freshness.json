@@ -5,13 +5,13 @@
    "DERIVED":1,
    "FRESH":40,
    "NO_DATE":3,
-   "ONE_OFF":5,
+   "ONE_OFF":6,
    "UNDECLARED":21
   },
   "declarations":"data/water/freshness.yaml",
   "failures_read_from":"the fetchers' own manifests under data/water/raw/, which are not in git; where they are absent the failures recorded in this file at the last build are carried forward, so a checkout that never ran the fetchers reports the known gaps rather than none",
   "note":"published, retrieved and refreshed are three different dates and are never merged. A recheck interval is this platform's decision, not the source's promise.",
-  "stores":70
+  "stores":71
  },
  "stores":[
   {
@@ -1454,6 +1454,28 @@
    "version":"dfc-2021-2"
   },
   {
+   "age_days":0,
+   "basis":"source states",
+   "basis_note":"",
+   "builder":"python3 platform/bulk/read_dfc_county_tables.py",
+   "bytes":580086,
+   "derived":false,
+   "failures":{},
+   "note":"",
+   "one_off":true,
+   "present":true,
+   "published":"",
+   "recheck_days":null,
+   "refreshed":"2026-09-18",
+   "retrieved":"2026-09-18",
+   "source":"TWDB explanatory reports, 2021 joint planning round \u2014 the county-scale tables and area-wide statements inside them",
+   "source_cadence":"",
+   "status":"ONE_OFF",
+   "store":"dfc_county_conditions.json",
+   "superseded_by":"the next round's explanatory reports; this store is derived from dfc_reports.json's retained texts and goes stale with them",
+   "version":"dfc-county-conditions-1"
+  },
+  {
    "age_days":2,
    "basis":"source states",
    "basis_note":"",
@@ -1546,7 +1568,7 @@
    "basis":"not a source \u2014 rebuild it whenever any store above is refreshed",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_water_county_coverage.py",
-   "bytes":407442,
+   "bytes":437277,
    "derived":true,
    "failures":{},
    "note":"",

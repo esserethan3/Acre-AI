@@ -2,14 +2,14 @@
  "meta": {
   "version": "water-gaps-2",
   "built": "2026-09-18",
-  "datasets": 66,
+  "datasets": 69,
   "by_state": {
    "NOT_APPLICABLE": 34,
-   "MEASURE": 14,
+   "MEASURE": 17,
    "COMPLETE": 12,
    "PARTIAL": 6
   },
-  "stores_on_disk": 82,
+  "stores_on_disk": 83,
   "stores_no_module_reads": [
    "county_coverage.json",
    "gam_grids.json",
@@ -777,14 +777,16 @@
    "counties": 145,
    "records": 337,
    "state": "PARTIAL",
-   "gap": "linkage",
+   "gap": "parsing",
    "why": "145 counties carry an adopted desired future condition. THIS WAS FILED AS A PARSING GAP AND THAT WAS WRONG: all 16 GMA summaries parse (GMA 5 correctly reads 'not applicable' \u2014 no groundwater conservation district lies in it), and the two statements in the earlier entry were both false. It is a LINKAGE gap, measured: of the 282 relevant records, 193 name counties directly; 53 NAMED A DISTRICT AND NO COUNTY \u2014 real, adopted, quantified conditions like 'Brewster County GCD, 3-ft drawdown 2010-2060' \u2014 and 27 name neither, being GMA- or aquifer-wide. ALL 53 ARE NOW RESOLVED. What remains is a different shortfall, measured on 2026-09-18: 73 counties lie inside a groundwater district and carry no record naming them, because their GMA's summary does not decompose to counties at all. Denton, Harris, Bexar, Hale and Erath were each checked one at a time and have zero records in the store. The earlier entry also pointed at data/water/dfc_reports/, which does not exist \u2014 the explanatory-report text is in data/water/raw/dfc_reports/ (42 files, gitignored) and its parse is data/water/dfc_reports.json.\n",
-   "next": "Find out why 73 district-covered counties have no record. The question is now about the SOURCE's shape, not about linkage: their GMAs publish adopted conditions the per-GMA summary table does not break out by county, so the counties to chase are concentrated \u2014 High Plains UWCD No. 1 covers 13 of them, the Edwards Aquifer Authority 9, Middle Trinity 5. The documents to read are already held: 41 explanatory reports, resolutions and technical memos in data/water/dfc_reports.json, whose quantified rows reach only 5 of these 73 today. Read the adopted condition out of those reports where it is stated per county, and where the adopted condition is genuinely area-wide, say so rather than apportioning it: a GMA-wide condition divided across its counties would be a number this project invented. A MODELLED county drawdown in an explanatory report is not the adopted condition and must not be published as one.\n",
+   "next": "GMA 10's five per-aquifer reports state their conditions against named districts and counties in their own Table 1s, and the Edwards Aquifer Authority's nine counties are the reason to read them. GMA 8's Table 8 carries three Edwards (BFZ) conditions in ACRE-FEET PER MONTH of spring and stream flow for Bell, Travis and Williamson; that is a different measure from drawdown and is deliberately not forced into the feet column. And the line still needs parcel.gma stamped to reach the four GMA 7 counties, because their finding comes from the summary store rather than from the report store, which is the one place the fallback added here does not reach. A MODELLED county drawdown in an explanatory report is still not the adopted condition and must not be published as one.\n",
    "rendered_by": [
     "dfc.py",
     "sitelines.py"
    ],
-   "stamped_by": null,
+   "stamped_by": [
+    "read_dfc_county_tables.py"
+   ],
    "reaches_a_reader": true,
    "reaches_readers_through": null,
    "freshness": "ONE_OFF"
@@ -803,7 +805,9 @@
     "dfc.py",
     "sitelines.py"
    ],
-   "stamped_by": null,
+   "stamped_by": [
+    "read_dfc_county_tables.py"
+   ],
    "reaches_a_reader": true,
    "reaches_readers_through": null,
    "freshness": "ONE_OFF"
@@ -1214,6 +1218,66 @@
    "reaches_a_reader": true,
    "reaches_readers_through": null,
    "freshness": "FRESH"
+  },
+  {
+   "key": "dfc_county_scale_in_the_report",
+   "label": "counties whose management area adopted a desired future condition FOR THAT COUNTY in a table inside its own explanatory report (a scale TWDB's summary sheet does not print)",
+   "store": "dfc_county_conditions.json",
+   "counties": 59,
+   "records": 59,
+   "state": "MEASURE",
+   "gap": "parsing",
+   "why": "59 counties whose management area adopted a desired future condition FOR THAT COUNTY, in a table inside the area's own explanatory report rather than on TWDB's summary sheet. GMA 8's Table 6 is 41 counties over eight Northern Trinity and Woodbine formations, Table 7 is Upper Trinity's four counties split outcrop from downdip, Table 9 is the Llano Uplift's four, and GMA 15's Table 6 is 14 counties of the Gulf Coast Aquifer System. 390 county-formation rows in all, each carrying the line of the document it came from.\n",
+   "next": "GMA 8's Table 8 states Edwards (BFZ) conditions for Bell, Travis and Williamson as acre-feet per month of spring and stream flow. That is a different measure from drawdown and is deliberately not read into the feet column; it needs its own shape before it is published.\n",
+   "rendered_by": [
+    "dfccounty.py"
+   ],
+   "stamped_by": [
+    "read_dfc_county_tables.py"
+   ],
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": "ONE_OFF"
+  },
+  {
+   "key": "dfc_area_wide_reaching_the_county",
+   "label": "counties reached by an adopted condition whose extent is the whole management area \u2014 one figure, never divided among the area's counties",
+   "store": "dfc_county_conditions.json",
+   "counties": 64,
+   "records": 64,
+   "state": "MEASURE",
+   "gap": "source_absence",
+   "why": "64 counties reached by an adopted condition whose extent is a whole management area rather than a county \u2014 GMA 2's 28 feet across the area, GMA 9's Trinity \"throughout GMA 9\", GMA 13's 49 feet (+/- 5) \"for all of GMA 13\", GMA 14's threshold stated as applying \"in each county in GMA 14\". The county has an adopted condition; the condition is not a county number, and this counts the second case rather than pretending it is the first.\n",
+   "next": null,
+   "rendered_by": [
+    "dfccounty.py"
+   ],
+   "stamped_by": [
+    "read_dfc_county_tables.py"
+   ],
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": "ONE_OFF"
+  },
+  {
+   "key": "dfc_adopted_condition_does_not_bind",
+   "label": "counties inside a management area that its adopted condition does NOT bind, because a subsidence district created for another purpose regulates there",
+   "store": "dfc_county_conditions.json",
+   "counties": 3,
+   "records": 3,
+   "state": "MEASURE",
+   "gap": "source_absence",
+   "why": "3 counties \u2014 Harris, Galveston and Fort Bend \u2014 that lie inside GMA 14 and are NOT bound by the condition GMA 14 adopted. The report says so outright: the Fort Bend and Harris-Galveston Subsidence Districts \"were created by the Texas Legislature specifically to end or prevent subsidence and are not bound by DFCs adopted in joint planning as are the five GCDs in GMA 14\". This is a finding, not a gap: reading GMA 14's condition onto a tract in those counties would assert a regulatory standard the report says does not apply there.\n",
+   "next": null,
+   "rendered_by": [
+    "dfccounty.py"
+   ],
+   "stamped_by": [
+    "read_dfc_county_tables.py"
+   ],
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": "ONE_OFF"
   },
   {
    "key": "sso_reported",

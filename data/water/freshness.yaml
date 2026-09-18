@@ -117,6 +117,12 @@ stores:
     superseded_by: "the next round's explanatory reports"
     basis: source states
     builder: "python3 platform/bulk/build_dfc_reports.py && python3 platform/bulk/build_dfc_reports_parse.py"
+  dfc_county_conditions.json:
+    source: "TWDB explanatory reports, 2021 joint planning round — the county-scale tables and area-wide statements inside them"
+    one_off: true
+    superseded_by: "the next round's explanatory reports; this store is derived from dfc_reports.json's retained texts and goes stale with them"
+    basis: source states
+    builder: "python3 platform/bulk/read_dfc_county_tables.py"
   swp_2022.json:
     source: 2022 State Water Plan workbook
     one_off: true

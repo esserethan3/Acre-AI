@@ -18032,16 +18032,18 @@ if os.path.exists(_cpm.PATH):
             continue
         _v, _m = _r.get("violations") or {}, _r.get("milestones") or {}
         for _c in _r["counties"]:
-            _k = _cpr.setdefault(_c, [0, 0, 0, 0])
+            _k = _cpr.setdefault(_c, [0, 0, 0, 0, 0])
             if _v:
                 _k[0] += 1
                 _k[1] += bool(_v["health_based_since_recent"])
                 _k[2] += bool(_v["health_based_open_in_record"])
+                _k[4] += bool((_v.get("over_level") or {}).get("measured_since_recent"))
             _k[3] += bool(_m.get("deficiency_corrective_actions"))
     check(set(_cpr) == set(_cpb) and all(
         _cpb[c] == {"active_systems_with_a_violation_record": v[0],
                     "active_systems_with_a_health_based_violation_since_recent": v[1],
                     "active_systems_with_a_health_based_violation_open_in_record": v[2],
+                    "active_systems_with_a_measured_exceedance_since_recent": v[4],
                     "active_systems_with_a_deficiency_corrective_action": v[3]} for c, v in _cpr.items()),
           f"the county rollup is exactly the active systems rolled up ({len(_cpb)} counties)")
     check(_cpc["active_systems_with_a_health_based_violation_open_in_record"]
@@ -18080,6 +18082,70 @@ if os.path.exists(_cpm.PATH):
     check("corrective action for a significant deficiency or sanitary defect recorded" in _cpm.clause(_sdk)
           and "under the " in _cpm.clause(_sdk),
           "a corrective-action milestone is named as the record it is, with the rule it was recorded under")
+    # TWO EXTRACTS, ONE RECORD EACH: every violation names its source, the
+    # sources partition the total, and the archive-only rows — which the archive
+    # words Resolved or Archived — are never what makes a record "open".
+    check(all(sum((v.get("sources") or {}).values()) == v["total"]
+              and set(v.get("sources") or {}) <= {"both", "envirofacts", "archive"}
+              and ((v.get("archive_only") or {}).get("count", 0) == (v.get("sources") or {}).get("archive", 0))
+              for r in _cps.values() for v in [r.get("violations")] if v)
+          and sum(_cpc["violations_by_source"].values()) == _cpc["violations"]
+          and _cpc["violations_by_source"].get("both", 0) > _cpc["violations_by_source"].get("archive", 0) > _cpc["violations_by_source"].get("envirofacts", 0),
+          f"every violation names its extract and the three sources partition the {_cpc['violations']:,} violations")
+    check(all(not any(w in ("Unaddressed", "Addressed") for w in (v["archive_only"] or {}).get("status_words", {}))
+              for r in _cps.values() for v in [r.get("violations")] if v and v.get("archive_only")),
+          "no archive-only violation is worded open by the archive, so none is counted open in the record")
+    # THE MEASURE IS VERBATIM AND THE RATIO IS EARNED: measured never exceeds the
+    # exceedances, a ratio exists only when no reason against it is given, the
+    # units are the source's own, and the below-the-level and implausible cases
+    # are counted rather than corrected.
+    _ols = [v["over_level"] for r in _cps.values() for v in [r.get("violations")] if v and v.get("over_level")]
+    check(all(o["measured"] + o["unmeasured"] == o["violations"] and o["measured_since_recent"] <= o["measured"]
+              and (o["latest"] is None) == (o["measured"] == 0)
+              and (o["latest"] is None or (o["latest"]["times_the_level"] is None) == bool(o["latest"]["why_no_ratio"]))
+              for o in _ols)
+          and _cpc["over_level_measured"] <= _cpc["over_level_violations"]
+          and _cpc["over_level_ratio_computable"] + sum(_cpc["over_level_no_ratio_because"].values()) == _cpc["over_level_measured"]
+          and all(not _cpre.search(r"convert", k) or "not converted" in k for k in _cpc["over_level_no_ratio_because"]),
+          f"measured never exceeds the exceedances, a ratio exists iff no reason is given, and the reasons account for every "
+          f"unrated measure ({_cpc['over_level_measured']:,} measured, {_cpc['over_level_ratio_computable']:,} rated)")
+    check(isinstance(_cpc["over_level_measured_below_the_federal_level"], int) and isinstance(_cpc["over_level_implausible_ratio"], int)
+          and _cpc["over_level_measured_below_the_federal_level"] + _cpc["over_level_implausible_ratio"] <= _cpc["over_level_ratio_computable"]
+          and all(o["latest"]["times_the_level"] >= 0 for o in _ols if o["latest"] and o["latest"]["times_the_level"] is not None),
+          "measures below the federal level and implausible ratios are counted and published, never corrected away")
+    check(all((_ol := (r["violations"]["latest_health_based"] or {}).get("over_level")) is None
+              or (_ol["measure"] and (_ol["times_the_level"] is None or _ol["times_the_level"] >= 0))
+              for r in _cps.values() if r.get("violations")),
+          "a latest health-based violation's measure, when present, is a verbatim string with a non-negative ratio or none")
+    # THE CLAUSE on real systems: the measure with its unit and the level; a
+    # coliform count that is not a concentration; units that differ and are not
+    # converted; the archive-only history named as the archive's; an open record
+    # with EPA's calculated date beside it; an implausible ratio flagged.
+    def _cpfind(pred):
+        return next((k for k, r in _cps.items() if r["active"] and r.get("violations") and pred(r["violations"])), None)
+    _cpL = lambda v: (v.get("latest_health_based") or {})
+    _cpO = lambda v: (_cpL(v).get("over_level") or {})
+    _k1 = _cpfind(lambda v: _cpO(v).get("times_the_level") is not None and _cpO(v)["times_the_level"] < 50)
+    check(_k1 and "measured at " in _cpm.clause(_k1) and "× the level)" in _cpm.clause(_k1) and " against the " in _cpm.clause(_k1)
+          and "never at this parcel" in _cpm.clause(_k1),
+          "an exceedance with a measure prints the value, its unit, the level and the ratio, and refuses the parcel")
+    _k2 = _cpfind(lambda v: "% of samples" in (_cpO(v).get("why_no_ratio") or ""))
+    check(_k2 is None or ("a count under the coliform rule, not a concentration" in _cpm.clause(_k2) and "× the level" not in _cpm.clause(_k2).split("carry the measured value")[0]),
+          "a count-based coliform level is never printed as a ratio")
+    _k3 = _cpfind(lambda v: "units differ" in (_cpO(v).get("why_no_ratio") or ""))
+    check(_k3 is None or "not converted here" in _cpm.clause(_k3),
+          "a measure whose unit differs from the level's is printed as recorded and never converted")
+    _k4 = _cpfind(lambda v: v.get("archive_only") and _cpL(v).get("source") == "archive")
+    check(_k4 and "held only in EPA's archive" in _cpm.clause(_k4) and "OPEN IN THE RECORD" not in _cpm.clause(_k4).split("; the latest health-based")[1].split(";")[0],
+          "archive-only history is named as the archive's, worded as the archive words it, and never read as open")
+    _k5 = _cpfind(lambda v: _cpL(v).get("calculated_rtc") and not _cpL(v).get("returned_to_compliance") and _cpL(v).get("source") == "both" and _cpL(v).get("status") != "I")
+    check(_k5 is None or "EPA's archive calculates a return to compliance on" in _cpm.clause(_k5),
+          "an open record prints EPA's calculated return-to-compliance date beside the status word, without closing it")
+    _k6 = _cpfind(lambda v: ((v.get("over_level") or {}).get("highest_times_the_level") or {}).get("times_the_level", 0) >= 50)
+    check(_k6 is None or "more likely a unit slip in the source than a measurement" in _cpm.clause(_k6),
+          "a ratio of fifty or more is flagged as a probable unit slip, published as recorded")
+    check("measured value behind" in _cpm.county_clause(next(c for c in _cpb if _cpb[c]["active_systems_with_a_measured_exceedance_since_recent"])),
+          "the county clause carries the measured-exceedance count")
     check(_cpm.clause("TX9999999") == "" and _cpm.county_clause("Nowhere") == ""
           and "never measurements of the water" in _cpm.county_clause(next(iter(_cpb))),
           "unknown ids say nothing; the county clause carries the refusal")

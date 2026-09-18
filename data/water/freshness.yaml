@@ -324,7 +324,7 @@ stores:
       comments are dropped at the row, unread. A grade is a finding about the
       plant on the day of the visit, never a measurement of the water.
   pws_compliance.json:
-    source: "EPA Envirofacts SDWIS VIOLATION (primacy TX, projected columns) and EPA ECHO SDWA bulk archive member SDWA_EVENTS_MILESTONES.csv, Texas rows; vocabularies from SDWA_REF_CODE_VALUES.csv"
+    source: "EPA Envirofacts SDWIS VIOLATION (primacy TX, projected columns) united with EPA ECHO SDWA bulk archive member SDWA_VIOLATIONS_ENFORCEMENT.csv (Texas rows: the measure behind each exceedance, EPA's calculated return to compliance, the older violations the current table no longer serves) and SDWA_EVENTS_MILESTONES.csv, Texas rows; vocabularies from SDWA_REF_CODE_VALUES.csv"
     source_cadence: quarterly
     basis: source states
     basis_note: >-
@@ -334,7 +334,9 @@ stores:
     builder: "python3 platform/bulk/build_pws_compliance.py --force"
     note: >-
       Per-system violations with EPA's category, health-based flag, contaminant,
-      status and return-to-compliance date, and the milestones a system reached.
+      status and return-to-compliance date, each naming which extract holds it,
+      the measured value behind each MCL/MRDL exceedance verbatim with its unit
+      and the federal level, and the milestones a system reached.
       Records of what a system failed to do or exceeded, never measurements of
       the water; the milestone comments column is dropped at the row, unread.
   pws_enforcement.json:

@@ -62,15 +62,11 @@ GEO = os.path.join(_fac.RAW, "geographic_area_tx.jsonl")
 VERSION = "pws-enforcement-2"
 COLS = ("pwsid", "enforcement_id", "originator_code", "enforcement_date", "enforcement_action_type_code")
 DROPPED = ("enforcement_comment_text",)
-ASSOC_MEMBER = "SDWA_VIOLATIONS_ENFORCEMENT.csv"
-ASSOC_CACHE = os.path.join(_fac.RAW, "sdwa_violations_enforcement_tx.csv")
-# Everything the member carries that the link does not need. None of it names
-# a person; it is dropped for size (the national member inflates to 4.1 GB).
-ASSOC_DROPPED = ("SUBMISSIONYEARQUARTER", "FACILITY_ID", "COMPL_PER_END_DATE", "NON_COMPL_PER_BEGIN_DATE",
-                 "NON_COMPL_PER_END_DATE", "PWS_DEACTIVATION_DATE", "VIOLATION_CODE", "IS_MAJOR_VIOL_IND",
-                 "SEVERITY_IND_CNT", "PUBLIC_NOTIFICATION_TIER", "CALCULATED_PUB_NOTIF_TIER", "VIOL_ORIGINATOR_CODE",
-                 "SAMPLE_RESULT_ID", "CORRECTIVE_ACTION_ID", "RULE_CODE", "RULE_GROUP_CODE", "VIOL_FIRST_REPORTED_DATE",
-                 "VIOL_LAST_REPORTED_DATE", "ENF_FIRST_REPORTED_DATE", "ENF_LAST_REPORTED_DATE")
+# The archive member is read once for the whole SDWIS estate; the compliance
+# builder owns the fetch, the cache and the dropped-column list.
+ASSOC_MEMBER = _cmp.VE_MEMBER
+ASSOC_CACHE = _cmp.VE_CACHE
+ASSOC_DROPPED = _cmp.VE_DROPPED
 # how many named contaminants an action's `over` summary carries
 TOP_OVER = 3
 # The type-code prefixes pulled, each its own Envirofacts query so the count
@@ -131,7 +127,7 @@ def _pull_prefix(prefix: str, force: bool) -> list[dict]:
 
 def _pull_assoc(force: bool) -> dict:
     """The archive member's Texas rows -- violation x action -- to the cache; the acquisition record back."""
-    return _arc.fetch_texas_rows(ASSOC_MEMBER, ASSOC_CACHE, dropped=ASSOC_DROPPED, force=force)
+    return _cmp.pull_archive_violations(force)
 
 
 def _links() -> tuple[dict, dict, dict]:

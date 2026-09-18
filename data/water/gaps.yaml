@@ -673,11 +673,15 @@ datasets:
   pws_violation_record:
     state: COMPLETE
     why: >
-      254 counties, 6,342 ACTIVE public water systems with a violation record in SDWIS
-      (8,694 systems counting the closed ones and those with only a milestone): 209,589 violations,
+      254 counties, 6,553 ACTIVE public water systems with a violation record in SDWIS
+      (10,391 systems counting the closed ones and those with only a milestone): 300,755 dated violations,
       periods beginning 1978–2026, each with EPA's category, health-based flag, contaminant,
-      rule family, compliance status and return-to-compliance date, PER SYSTEM. The county store (pws.json) rolls
-      the same table up per county since 2020; this is the first time the water-system line can say what THIS
+      rule family, compliance status and return-to-compliance date, PER SYSTEM, and each naming which extract
+      holds it — 201,960 in both Envirofacts' current VIOLATION table and ECHO's archive member, 91,166 only in the
+      archive (older rows the current table no longer serves; 4,882 active systems' histories reach further back
+      because of them), 7,629 only in Envirofacts (newer than the archive's quarterly snapshot); 10,212 archive
+      rows with no period are dropped as undated. The county store (pws.json) rolls
+      the Envirofacts table up per county since 2020; this is the first time the water-system line can say what THIS
       utility was cited for and whether the record shows it closed.
     note: >
       A VIOLATION IS A RECORD OF WHAT THE SYSTEM FAILED TO DO OR EXCEEDED IN A PERIOD, NOT A MEASUREMENT OF
@@ -695,17 +699,20 @@ datasets:
       corrosion control and lead service line replacement, named from EPA's data dictionary; the codes it has
       not caught up with (PFAS initial monitoring, lead service line inventories) are published as codes.
       Every Texas milestone row carries a recorded date, so a milestone is the record that the thing happened.
-      The county rollup counts active systems only.
+      The county rollup counts active systems only. TWO EXTRACTS OF ONE DATABASE, KEPT APART BY NAME: the two
+      agree on category, health-based flag, contaminant and period on every violation both hold (checked on
+      every build, and the build stops if they ever differ); "open in the record" stays the absence of a
+      RECORDED return-to-compliance date in Envirofacts, with EPA's CALCULATED date from the archive printed
+      beside it where it exists (23,144 violations carry a calculated date and no recorded one), and a violation
+      only the archive holds — which the archive words Resolved or Archived — is never counted open.
     next: >
-      Nothing to acquire for this column. Two follow-ups: (1) re-point build_pws.py's county vocabulary at the
-      reference member so the county page names every code too; (2) ENFORCEMENT_ACTION and
-      VIOLATION_ENF_ASSOC would add what the state DID about each violation. A CORRECTION: the first
-      draft of this note gave ENFORCEMENT_ACTION as 2,246,037 Texas rows. That is the NATIONAL table — the
-      table carries no primacy column, Envirofacts ignores a filter it cannot apply and answers with a 200,
-      exactly the STATE_CODE trap the facilities builder documents. Filtered by pwsid prefix, Texas holds
-      307,708 rows: 3,574 formal state actions, 227 formal federal, 67,002 recorded outcomes and the rest
-      informal notices (counted 2026-09-18). The formal actions and outcomes have their own store
-      (pws_enforcement.json); the return-to-compliance date here already answers whether a violation closed.
+      Nothing to acquire for this column. One follow-up: re-point build_pws.py's county vocabulary at the
+      reference member so the county page names every code too. What the state DID about each violation, and
+      what each action was for, now has its own store (pws_enforcement.json, joined by id). A CORRECTION kept
+      for the record: the first draft of this note gave ENFORCEMENT_ACTION as 2,246,037 Texas rows. That is the
+      NATIONAL table — the table carries no primacy column, Envirofacts ignores a filter it cannot apply and
+      answers with a 200, exactly the STATE_CODE trap the facilities builder documents. Filtered by pwsid
+      prefix, Texas holds 307,708 rows.
   pws_health_violation_since_2020:
     state: MEASURE
     gap: source_absence
@@ -734,7 +741,33 @@ datasets:
       build_pws.py uses. A system's record being open says nothing about its water today and nothing about
       a tap on this parcel.
     next: >
-      Nothing to acquire; the enforcement tables in the queue would say what the state did about it.
+      Nothing to acquire; what the state did about it, and what for, is pws_enforcement.json.
+  pws_exceedance_measured_since_2020:
+    state: MEASURE
+    gap: source_absence
+    why: >
+      687 active systems in 185 counties with an MCL or MRDL violation since 2020 that carries the measured value
+      behind it; 1,830 active systems carry one at any date. Of 40,284 exceedances on record, 37,769 carry a
+      measure (verbatim, with its unit and the federal and state levels as the archive prints them); a ratio to
+      the federal level is computed for 33,627 of them, where the level parses as a number with a unit equal
+      to the measure's — median 1.35× the level, 95th percentile 3.6×; 39 measured BELOW the federal level
+      (a state level or a rule-specific compliance calculation, published as recorded, not corrected) and 18 at
+      fifty times the level or more (flagged as more likely a unit slip in the source than a measurement).
+      The rest carry the reason no ratio is given: 2,401 with no unit on the measure, 1,495 against a count-based
+      coliform level ("5% of samples"), 246 whose unit differs from the level's (mg/L against pCi/L, µg/L against
+      mg/L) and are not converted. Units seen on the measures: MG/L 28,213, PCI/L 4,926, none 3,896, UG/L 684, MFL 49,
+      MREMY 1.
+    note: >
+      THE MEASURE IS THE SYSTEM'S COMPLIANCE FIGURE FOR THAT PERIOD AT ITS OWN SAMPLING POINTS — a running annual
+      average for disinfection by-products, a sample result for most others — NEVER A MEASUREMENT AT A PARCEL.
+      It comes from ECHO's archive member SDWA_VIOLATIONS_ENFORCEMENT.csv (the same cache the enforcement store
+      reads; 20,365 of the measured exceedances are on violations Envirofacts also serves, 17,404 only in the
+      archive). Nothing is converted between units, a blank unit earns no ratio, and the clause prints "measured at
+      0.081 MG/L against the 0.080 mg/L level (1.01× the level)" only when the two units are the same, otherwise the
+      value as recorded with the reason.
+    next: >
+      Nothing to acquire. TCEQ's own sample results behind these figures are in the Drinking Water Viewer, which
+      sits behind a reCAPTCHA and is not worked around.
   pws_formal_action_since_2020:
     state: MEASURE
     gap: source_absence
@@ -786,9 +819,9 @@ datasets:
       not a join failure. A treatment-technique violation's "contaminant" is the rule it was under, in EPA's
       words, and the clause prints it so. An action is the state's dated response, never a measurement of the water.
     next: >
-      Nothing to acquire. The archive rows also carry VIOL_MEASURE, UNIT_OF_MEASURE and FEDERAL_MCL — the
-      measured value behind each MCL violation (e.g. arsenic 0.012 against 0.010 mg/L) — which pws_compliance
-      does not yet publish; that is the next chemistry the same cache can yield without another download.
+      Nothing to acquire. The archive rows' VIOL_MEASURE, UNIT_OF_MEASURE and FEDERAL_MCL — the measured value
+      behind each MCL violation — are published by pws_compliance.json from the same cache
+      (pws_exceedance_measured_since_2020).
   pws_boil_water_order_since_2020:
     state: MEASURE
     gap: source_absence

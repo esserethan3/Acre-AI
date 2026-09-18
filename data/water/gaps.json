@@ -2,10 +2,10 @@
  "meta": {
   "version": "water-gaps-2",
   "built": "2026-09-18",
-  "datasets": 93,
+  "datasets": 94,
   "by_state": {
    "NOT_APPLICABLE": 34,
-   "MEASURE": 32,
+   "MEASURE": 33,
    "COMPLETE": 21,
    "PARTIAL": 6
   },
@@ -1632,11 +1632,11 @@
    "label": "ACTIVE systems with a VIOLATION record in SDWIS \u2014 every violation with its category, health-based flag, contaminant, period and return-to-compliance date, per system back to 1978; a record of what the system failed to do or exceeded, never a measurement of the water",
    "store": "pws_compliance.json",
    "counties": 254,
-   "records": 6342,
+   "records": 6553,
    "state": "COMPLETE",
    "gap": null,
-   "why": "254 counties, 6,342 ACTIVE public water systems with a violation record in SDWIS (8,694 systems counting the closed ones and those with only a milestone): 209,589 violations, periods beginning 1978\u20132026, each with EPA's category, health-based flag, contaminant, rule family, compliance status and return-to-compliance date, PER SYSTEM. The county store (pws.json) rolls the same table up per county since 2020; this is the first time the water-system line can say what THIS utility was cited for and whether the record shows it closed.\n",
-   "next": "Nothing to acquire for this column. Two follow-ups: (1) re-point build_pws.py's county vocabulary at the reference member so the county page names every code too; (2) ENFORCEMENT_ACTION and VIOLATION_ENF_ASSOC would add what the state DID about each violation. A CORRECTION: the first draft of this note gave ENFORCEMENT_ACTION as 2,246,037 Texas rows. That is the NATIONAL table \u2014 the table carries no primacy column, Envirofacts ignores a filter it cannot apply and answers with a 200, exactly the STATE_CODE trap the facilities builder documents. Filtered by pwsid prefix, Texas holds 307,708 rows: 3,574 formal state actions, 227 formal federal, 67,002 recorded outcomes and the rest informal notices (counted 2026-09-18). The formal actions and outcomes have their own store (pws_enforcement.json); the return-to-compliance date here already answers whether a violation closed.\n",
+   "why": "254 counties, 6,553 ACTIVE public water systems with a violation record in SDWIS (10,391 systems counting the closed ones and those with only a milestone): 300,755 dated violations, periods beginning 1978\u20132026, each with EPA's category, health-based flag, contaminant, rule family, compliance status and return-to-compliance date, PER SYSTEM, and each naming which extract holds it \u2014 201,960 in both Envirofacts' current VIOLATION table and ECHO's archive member, 91,166 only in the archive (older rows the current table no longer serves; 4,882 active systems' histories reach further back because of them), 7,629 only in Envirofacts (newer than the archive's quarterly snapshot); 10,212 archive rows with no period are dropped as undated. The county store (pws.json) rolls the Envirofacts table up per county since 2020; this is the first time the water-system line can say what THIS utility was cited for and whether the record shows it closed.\n",
+   "next": "Nothing to acquire for this column. One follow-up: re-point build_pws.py's county vocabulary at the reference member so the county page names every code too. What the state DID about each violation, and what each action was for, now has its own store (pws_enforcement.json, joined by id). A CORRECTION kept for the record: the first draft of this note gave ENFORCEMENT_ACTION as 2,246,037 Texas rows. That is the NATIONAL table \u2014 the table carries no primacy column, Envirofacts ignores a filter it cannot apply and answers with a 200, exactly the STATE_CODE trap the facilities builder documents. Filtered by pwsid prefix, Texas holds 307,708 rows.\n",
    "rendered_by": [
     "pwscompliance.py",
     "sitelines.py"
@@ -1674,7 +1674,26 @@
    "state": "MEASURE",
    "gap": "source_absence",
    "why": "673 active systems with a health-based violation carrying no return-to-compliance date, in 183 counties; 773 active systems in 167 counties carry a recorded corrective action for a significant deficiency.\n",
-   "next": "Nothing to acquire; the enforcement tables in the queue would say what the state did about it.\n",
+   "next": "Nothing to acquire; what the state did about it, and what for, is pws_enforcement.json.\n",
+   "rendered_by": [
+    "pwscompliance.py",
+    "sitelines.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "pws_exceedance_measured_since_2020",
+   "label": "of those, systems with an MCL or MRDL violation since 2020 that carries the measured value behind it \u2014 the compliance figure SDWIS recorded for that period at the system's own sampling points, verbatim with its unit and the federal level; never a measurement at a parcel",
+   "store": "pws_compliance.json",
+   "counties": 185,
+   "records": 687,
+   "state": "MEASURE",
+   "gap": "source_absence",
+   "why": "687 active systems in 185 counties with an MCL or MRDL violation since 2020 that carries the measured value behind it; 1,830 active systems carry one at any date. Of 40,284 exceedances on record, 37,769 carry a measure (verbatim, with its unit and the federal and state levels as the archive prints them); a ratio to the federal level is computed for 33,627 of them, where the level parses as a number with a unit equal to the measure's \u2014 median 1.35\u00d7 the level, 95th percentile 3.6\u00d7; 39 measured BELOW the federal level (a state level or a rule-specific compliance calculation, published as recorded, not corrected) and 18 at fifty times the level or more (flagged as more likely a unit slip in the source than a measurement). The rest carry the reason no ratio is given: 2,401 with no unit on the measure, 1,495 against a count-based coliform level (\"5% of samples\"), 246 whose unit differs from the level's (mg/L against pCi/L, \u00b5g/L against mg/L) and are not converted. Units seen on the measures: MG/L 28,213, PCI/L 4,926, none 3,896, UG/L 684, MFL 49, MREMY 1.\n",
+   "next": "Nothing to acquire. TCEQ's own sample results behind these figures are in the Drinking Water Viewer, which sits behind a reCAPTCHA and is not worked around.\n",
    "rendered_by": [
     "pwscompliance.py",
     "sitelines.py"
@@ -1712,7 +1731,7 @@
    "state": "MEASURE",
    "gap": "source_absence",
    "why": "670 active systems in 187 counties whose formal action since 2020 was recorded against at least one HEALTH-BASED violation. Every one of the 3,801 formal actions in the store now carries `over`: the violations SDWIS itself associates with it (61,204 in all), how many are health-based and the named contaminants \u2014 2,477 actions over a health-based violation, 1,324 over monitoring, reporting or other violations only, 0 unlinked. The most-cited health-based subjects on formal actions are TTHM (396 systems), the Revised Total Coliform Rule (173), the Lead and Copper Rule (143 + 123 under the revisions), nitrate (123), HAA5 (118) and arsenic (98); of 99 active systems' last boil-water orders, 98 are recorded against a health-based violation (72 the Revised Total Coliform Rule, 22 the surface-water treatment rule, 3 coliform, 1 nitrate).\n",
-   "next": "Nothing to acquire. The archive rows also carry VIOL_MEASURE, UNIT_OF_MEASURE and FEDERAL_MCL \u2014 the measured value behind each MCL violation (e.g. arsenic 0.012 against 0.010 mg/L) \u2014 which pws_compliance does not yet publish; that is the next chemistry the same cache can yield without another download.\n",
+   "next": "Nothing to acquire. The archive rows' VIOL_MEASURE, UNIT_OF_MEASURE and FEDERAL_MCL \u2014 the measured value behind each MCL violation \u2014 are published by pws_compliance.json from the same cache (pws_exceedance_measured_since_2020).\n",
    "rendered_by": [
     "pwsenforcement.py",
     "sitelines.py"

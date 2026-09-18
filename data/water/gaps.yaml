@@ -300,12 +300,128 @@ datasets:
       words that "that permit system has not been read in full here, so nothing about how much a new user
       could obtain is stated", with export "not read in this pass" and the exemptions unread. So the
       programme has now been read, into data/water/eaa_program.json (eaa_program_governs, 8 counties).
+    corrected_again_2026_09_18: >
+      AND THEN THIS ENTRY'S OWN "next" ASSERTED SOMETHING IT HAD NOT SEARCHED FOR: that "no public register
+      of it has been located here". That was wrong. The Authority publishes the entire register as a Permit
+      Holders List at
+      https://www.edwardsaquifer.org/groundwater-users/transfer-sell-lease-water-rights/permit-holders-list/
+      with Excel, CSV and PDF exports beside it, and the CSV has now been read into
+      data/water/eaa_permits.json (eaa_permits_in_the_register, 7 counties). Twice in one entry a claim
+      about what a source does not publish turned out to be a claim about what had not been looked for; the
+      rule that follows is to run the search before writing the sentence.
     next: >
       Term and emergency permits sit OUTSIDE the 572,000 acre-feet under § 711.166 and § 711.168, so that
       figure is not the whole of what the Authority may authorise in a year and the amounts authorised under
-      those two kinds are not held. Nor is the Authority's permit register: how much of the pool is held by
-      whom, and what has changed hands, is the question a buyer actually needs and no public register of it
-      has been located here. Both are acquisition, not parsing.
+      those two kinds are not held — the Permit Holders List does not say which permit categories it lists,
+      and its total lands just under the initial-regular-permit cap. What has CHANGED HANDS is also not
+      held: the register is a snapshot of who holds what today, not a transfer history, and the transfer
+      approvals that would show the movement are board actions. Both are acquisition, not parsing.
+  eaa_permits_in_the_register:
+    state: COMPLETE
+    gap: acquisition
+    why: >
+      7 counties — Bexar, Medina, Uvalde, Comal, Hays, Atascosa and Guadalupe — that the Edwards Aquifer
+      Authority's own published Permit Holders List names on at least one permit. The register holds 1,988
+      permits totalling 571,599.5 acre-feet a year, which is 400.5 acre-feet short of the 572,000 § 711.164
+      fixes for initial regular permits. That is the finding: the pool is not a ceiling with room under it,
+      it is issued. New production in these counties is a purchase, not an application.
+    note: >
+      SEVEN, NOT EIGHT, AND THE EIGHTH IS THE POINT. The Authority's own management plan reaches Caldwell
+      County and the register names no permit there, so the two columns are kept apart rather than merged —
+      eaa_program_governs counts where the programme applies, this counts where the issued rights sit, and
+      folding them together would erase a real difference. A county with no listed permit is not a county
+      where the Edwards is unused; it is a county whose water, if any is bought, comes from rights held
+      elsewhere in the pool.
+      AGGREGATES ONLY, DELIBERATELY. The register is published with a holder name, permit number and entity
+      number on every row. None of those four columns is carried out of the parser: owner names, mailing
+      addresses, situs and legal descriptions do not appear in this project's memos, artifacts, indexes,
+      tiles, portal caches, exports or answers, so the store holds counts, sums and a size distribution and
+      the site clause names no one. Anyone needing a named holder should read the Authority's page, which is
+      the authoritative record anyway.
+      AND AN AUTHORISED VOLUME IS NOT A PRODUCED ONE. A critical-period stage cuts it by up to 44 percent
+      while in force; that rule lives in eaa_program.json and the two are never added together.
+    next: >
+      The place of use is not read and will not be: it is a legal description, so nothing here attaches a
+      permit to a tract. What would add most beyond this is the transfer record — how much moves, how often,
+      and at what price — which the register does not carry and which is board action and market data rather
+      than a published table.
+  eaa_base_irrigation_held:
+    state: MEASURE
+    gap: source_absence
+    why: >
+      6 counties — Bexar, Medina, Uvalde, Comal, Hays and Atascosa — holding base irrigation groundwater,
+      102,238.2 acre-feet a year of it, about 18 percent of the register. Rule 711.10(25) requires base
+      irrigation groundwater to "pass with transfer of the ownership of the historically irrigated lands
+      identified in the place of use of the permit"; the remaining 82 percent is unrestricted, and
+      § 711.95(a) lets that be made appurtenant to other land entirely with the Authority's approval. The
+      count is 6 rather than 254 because base irrigation groundwater exists only on an initial regular
+      permit for irrigation inside this one Authority.
+    note: >
+      WHY THIS IS A SEPARATE MEASURE AND NOT A DETAIL. On a tract with a history of irrigation the split
+      decides which question a buyer asks: water that travels with the land, or water that may have been
+      severed and sold years ago. The county shares differ enormously — 48 percent of Uvalde's total is
+      base, 9 percent of Bexar's, 1 percent of Comal's — so a single statewide figure would mislead in both
+      directions. Guadalupe County appears in the register with no base share at all, which is why this
+      column counts 6 where the register counts 7.
+      The parser asserts that no non-irrigation permit carries a base share, because rule 711.10(25) defines
+      the term only for irrigation; if that ever fails, the column does not mean what it says and the build
+      stops rather than publishing it.
+    next: >
+      Whether a particular tract's base share is intact is a title and Authority-record question, not a
+      register one. This store gives the shape of the split; it never answers it for one parcel, and the
+      site clause says so in those words.
+  pws_facility_systems:
+    state: COMPLETE
+    gap: acquisition
+    why: >
+      254 counties and 7,410 active public water systems for which EPA's SDWIS federal reporting holds a
+      facility inventory: 156,738 facility rows giving 16,712 active wells, 521 surface-water intakes and
+      the plants and storage beside them. This is the first thing this project has held that answers "what
+      does this utility actually operate", as against "where does it report serving". A service-area polygon
+      does not establish connection capacity, and until now the service-area polygon was all there was.
+    note: >
+      AN INVENTORY IS NOT A CAPACITY, AND THE CLAUSE SAYS SO IN THOSE WORDS. SDWIS carries no design flow —
+      no gallons per minute, no million gallons a day — so six wells is six wells and nothing here states
+      what a system could deliver. The design capacities sit in TCEQ's Drinking Water Viewer, which is a
+      reCAPTCHA-gated application with no bulk export; that blocker is recorded in
+      platform/docs/water-coverage.md and is NOT worked around. The system's own capacity statement remains
+      the record to request, and the site line says that rather than implying an answer.
+      ACTIVE AND INACTIVE ARE COUNTED SEPARATELY rather than the inactive ones being dropped, because a
+      system that has retired most of its wells is a finding of its own — Houston's record carries 692
+      inactive facilities beside its 107 active wells.
+      COUNTIES COME FROM SDWIS'S OWN county_served, never from matching utility names to anything, and the
+      rule is that a system serving several counties is counted in each. What that rule costs is MEASURED
+      rather than asserted: SDWIS today gives ZERO active Texas systems more than one county, so the column
+      does sum to the 7,410 state count. The builder records that figure and the site clause says which of
+      the two situations it is in, rather than warning about an overlap that is not there.
+      THE CODES ARE DECODED FROM EPA'S OWN REFERENCE TABLE, not from memory: SDWA_REF_CODE_VALUES.csv is
+      read for FACILITY_TYPE_CODE, WATER_TYPE_CODE and AVAILABILITY_CODE and the build fails if a code this
+      project relies on has gone. That table ships inside a 424 MB national download and is fetched with
+      three HTTP range requests against the archive's own central directory, because the disk here does not
+      have room for the archive and pulling it would not make the answer better.
+    next: >
+      SDWIS holds TREATMENT and LSL_INVENTORY beside these, neither read here. Design capacity remains
+      blocked at TCEQ. Nothing in this store attaches a system to a tract: the service-area polygon does
+      that, with its own stated limits.
+  pws_systems_that_only_buy:
+    state: MEASURE
+    gap: source_absence
+    why: >
+      149 counties holding 944 active systems that operate NO source of their own — every drop arrives
+      through a purchase connection from another system, and SDWIS names the seller. For a tract inside one
+      of those service areas the question "could this utility serve a new load" is not that utility's
+      question at all; it belongs to the system it buys from, and this is what redirects the enquiry.
+    note: >
+      THE COUNT IS A FINDING, NOT A COVERAGE DEFICIT. The other 105 counties are not missing data: every
+      system in them operates at least one source of its own, which is the ordinary case for a rural county
+      and the informative case for an urban one. Harris County holds 129 purchase-only systems among 1,312;
+      Loving County holds 2 among 3.
+      A purchase connection is counted only where SDWIS flags the facility active, and the seller is
+      recorded only where SDWIS carries a seller_pwsid — a system with a connection and no named seller is
+      counted as buying and not attributed to anyone.
+    next: >
+      What the seller has agreed to supply, and on what terms, is a contract between two utilities and is
+      not in SDWIS. That is a records request to the seller, not an acquisition.
   gam_grid_cells:
     state: PARTIAL
     gap: source_absence

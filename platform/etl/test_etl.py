@@ -8617,9 +8617,11 @@ import ucmrresults as _uc0                                            # noqa: E4
 _uc0_path = _uc0.PATH; _uc0.PATH = os.path.join(os.path.dirname(_uc0_path), "no-such-ucmr.json"); _uc0.reload()                 # and may have monitored under UCMR
 import conservation as _cv0                                           # noqa: E402
 _cv0_path = _cv0.PATH; _cv0.PATH = os.path.join(os.path.dirname(_cv0_path), "no-such-conservation.json"); _cv0.reload()         # and may owe TWDB a conservation report
+import pwsfacilities as _pf0                                          # noqa: E402
+_pf0_path = _pf0.PATH; _pf0.PATH = os.path.join(os.path.dirname(_pf0_path), "no-such-facilities.json"); _pf0.reload()           # and has a real SDWIS facility inventory
 _pwl1 = _slg.LINES["water_system"]({"location.lat": 30.1, "location.lon": -97.9, "parcel.water_ccn": "10001"})
 _pwr0.PATH = _pwr0_path; _pwr0.reload(); _wl0.PATH = _wl0_path; _wl0.reload(); _uc0.PATH = _uc0_path; _uc0.reload()
-_cv0.PATH = _cv0_path; _cv0.reload()
+_cv0.PATH = _cv0_path; _cv0.reload(); _pf0.PATH = _pf0_path; _pf0.reload()
 check(_pwl1.startswith("water system: the centroid lies inside the mapped service area of TX0220001 CITY OF ALPINE, boundary updated 2025-08-18 — SDWIS: community system, groundwater, 6,035 served, 2,911 connections (TWDB water service boundaries, provisional, read 2026-09-16; SDWIS read 2026-09-16) — where the utility reports serving")
       and "not a will-serve commitment, not an available-capacity figure and not a tap" in _pwl1 and "water CCN (10001) is the right to serve" in _pwl1 and "owner" not in _pwl1.lower(),
       f"the line names the system, its inventory, the dates and what the map is not: {_pwl1}")
@@ -9445,6 +9447,172 @@ if os.path.exists(_eac.PATH):
               {"parcel.county": "Dallam", "parcel.gcd": "High Plains UWCD No 1",
                "parcel.major_aquifer": "Ogallala"}) or ""),
           "the groundwater line carries it for an Authority county and not for a county outside")
+
+# ------------------------------------- what a utility OPERATES, not where it serves (build_pws_facilities / pwsfacilities)
+print("build_pws_facilities / pwsfacilities: an inventory that never becomes a capacity, and the purchaser case")
+import pwsfacilities as _pwf                                         # noqa: E402
+# A LOCAL BINDING. `re` is rebound later in this file, and a block appended near
+# the end cannot assume the module is still under that name.
+import re as _pwre                                                   # noqa: E402
+
+if os.path.exists(_pwf.PATH):
+    _pwd = json.load(open(_pwf.PATH, encoding="utf-8"))
+    _pwm = _pwd["meta"]
+    _pws_recs = _pwd["systems"]
+    # EVERY CODE THE STORE PRINTS IS ONE EPA DEFINES. The decodes come from
+    # SDWA_REF_CODE_VALUES.csv, so a facility type appearing in the store that
+    # the reference table does not carry means the two have drifted apart.
+    _pwtypes = {t for r in _pws_recs.values() for t in r["by_type_active"]}
+    check(_pwtypes and _pwtypes <= set(_pwm["codes"]["FACILITY_TYPE_CODE"]),
+          f"every facility type in the store is one EPA's own reference table defines "
+          f"({len(_pwtypes)} types)")
+    # THE ARITHMETIC THE STORE ASSERTS ABOUT ITSELF.
+    _pwbad = [k for k, r in _pws_recs.items()
+              if r["facilities_active"] != sum(r["by_type_active"].values())
+              or r["wells_active"] != r["by_type_active"].get("WL", 0)
+              or (r["buys_only"] and r["own_source_facilities_active"])
+              or (r["buys_only"] and not r["buys_water"])]
+    check(not _pwbad,
+          f"each system's named counts agree with its own type table, and buys_only never coexists with a "
+          f"source of its own ({len(_pwbad)} disagree)")
+    check(sum(1 for r in _pws_recs.values() if r["buys_only"]) > 0
+          and _pwm["counts"]["counties_with_a_system"] == 254,
+          f"the purchaser case is found and every county carries a system "
+          f"({_pwm['counts']['counties_with_a_system']}/254)")
+    # NO CAPACITY IS EVER CLAIMED. The clause is the place a reader would take
+    # "adequate supply" from, so the refusal is asserted on the rendered text
+    # rather than only on the store.
+    _pwbig = max(_pws_recs, key=lambda k: _pws_recs[k]["wells_active"])
+    _pwcl = _pwf.clause(_pwbig)
+    check("an inventory, never a capacity" in _pwcl
+          and "SDWIS carries no design flow" in _pwcl
+          # "the record to request" belongs to the site line, ONCE. It used to
+          # be here too, and the rendered line carried the same sentence twice.
+          and "record to request" not in _pwcl
+          and not _pwre.search(r"(?i)\badequate\b|gallons per minute|\bMGD\b", _pwcl),
+          f"the clause states the inventory, REFUSES the capacity sentence a reader wants, and leaves "
+          f"the records-request sentence to the line that already carries it ({_pwcl[:70]})")
+    _pwbuy = next((k for k, r in _pws_recs.items() if r["buys_only"] and r["sellers"]), None)
+    check(_pwbuy and "NO source of its own" in _pwf.clause(_pwbuy)
+          and "the SELLER's question" in _pwf.clause(_pwbuy)
+          and _pws_recs[_pwbuy]["sellers"][0] in _pwf.clause(_pwbuy),
+          "a purchase-only system's clause names the seller and moves the new-load question to it")
+    check(_pwf.clause("TX9999999") == "" and _pwf.county_clause("Nowhere") == "",
+          "an unknown system and an unknown county render nothing rather than a default")
+    _pwcc = _pwf.county_clause("Harris County")
+    check("public water system" in _pwcc and "producing none" in _pwcc and "not of water" in _pwcc,
+          f"the county clause counts systems and facilities and says it is not counting water "
+          f"({_pwcc[:60]})")
+    # THE RULE AND WHAT IT COSTS ARE DIFFERENT CLAIMS. A system serving several
+    # counties is counted in each, so the county sums are allowed to exceed the
+    # state count — but SDWIS gives no active Texas system more than one county
+    # today, so they must AGREE, exactly, by that measured figure. Asserting only
+    # ">=" would pass whether or not the rollup worked; this ties the two
+    # together, so a multi-county system appearing later changes the number the
+    # test compares rather than slipping through it.
+    _pwsum = sum(c["systems"] for c in _pwd["by_county"].values())
+    _pwmulti = _pwm["counts"]["active_systems_serving_more_than_one_county"]
+    _pwnone = _pwm["counts"]["active_systems_with_no_county_in_geographic_area"]
+    check(_pwsum >= _pwm["counts"]["systems_active_in_the_inventory"] - _pwnone
+          and (_pwmulti > 0
+               or _pwsum == _pwm["counts"]["systems_active_in_the_inventory"] - _pwnone),
+          f"the county rollup agrees with the state count given the measured overlap "
+          f"({_pwsum:,} against {_pwm['counts']['systems_active_in_the_inventory']:,}; "
+          f"{_pwmulti} multi-county, {_pwnone} with no county)")
+    _pwcc2 = _pwf.county_clause("Harris County")
+    check(("none is double-counted" in _pwcc2) == (_pwmulti == 0)
+          and ("counted in each, so these totals overlap" in _pwcc2) == (_pwmulti > 0),
+          "the clause says which of the two counting situations this data is actually in")
+
+# ------------------------------------- how much of that closed pool is issued (read_eaa_permits / eaaprogram)
+print("read_eaa_permits: the register's own arithmetic, the base/unrestricted split, and the names it does not carry")
+import read_eaa_permits as _eapm                                     # noqa: E402
+
+# THE EXPORT WRITES ITS NUMBERS AS EXCEL FORMULAS so a spreadsheet keeps the
+# trailing zeros. The quotes belong to the file, not to the value.
+check(_eapm._amount('="1,720.158"') == 1720.158 and _eapm._amount('="0.000"') == 0.0
+      and _eapm._amount("32.000") == 32.0,
+      "a volume cell is read through the export's Excel-formula wrapper and its thousands separator")
+try:
+    _eapm._amount("N/A")
+    _eapm_bad = False
+except _eapm.RegisterNotAsDeclared:
+    _eapm_bad = True
+check(_eapm_bad, "a volume cell that is not a number stops the build rather than becoming a zero")
+
+# THE THREE INVARIANTS, each stated against a row built to break it. A register
+# whose Auth Use stops being Base + Unrestrict means the columns have changed
+# meaning; a base share on a municipal permit means the column is not the one
+# rule 711.10(25) defines, which is the whole basis of the "passes with the
+# land" sentence downstream.
+def _eapm_rows(**over):
+    r = {"county": "Uvalde", "use": "Irrigation", "base": 10.0, "unrestrict": 5.0, "auth_use": 15.0}
+    r.update(over)
+    return [r]
+check(_eapm.check(_eapm_rows())["rows"] == 1, "a well-formed row passes every invariant")
+for _eapm_case, _eapm_why in ((_eapm_rows(auth_use=99.0), "Auth Use that is not Base + Unrestrict"),
+                              (_eapm_rows(use="Municipal", base=10.0), "base irrigation on a municipal permit"),
+                              (_eapm_rows(county="Travis"), "a county outside the Authority's eight"),
+                              (_eapm_rows(use="Recreation"), "a use category the register has never carried")):
+    try:
+        _eapm.check(_eapm_case)
+        _eapm_caught = False
+    except _eapm.RegisterNotAsDeclared:
+        _eapm_caught = True
+    check(_eapm_caught, f"the build stops on {_eapm_why}")
+
+if os.path.exists(_eapm.OUT):
+    _eapr = json.load(open(_eapm.OUT, encoding="utf-8"))
+    _eapt = _eapr["totals"]
+    # THE REGISTER'S OWN ARITHMETIC, not a figure this project computed: the
+    # county sums and the use sums each have to add back to the total.
+    check(round(sum(c["authorized_acre_feet_per_year"] for c in _eapr["by_county"].values()), 2)
+          == round(_eapt["authorized_acre_feet_per_year"], 2)
+          and round(sum(c["authorized_acre_feet_per_year"] for c in _eapr["by_use"].values()), 2)
+          == round(_eapt["authorized_acre_feet_per_year"], 2)
+          and sum(c["permits"] for c in _eapr["by_county"].values()) == _eapt["permits"]
+          and round(_eapt["base_irrigation_acre_feet_per_year"]
+                    + _eapt["unrestricted_acre_feet_per_year"], 2)
+          == round(_eapt["authorized_acre_feet_per_year"], 2),
+          f"the county totals, the use totals and the base/unrestricted split each add back to the "
+          f"register's total ({_eapt['authorized_acre_feet_per_year']:,.1f} acre-feet)")
+    check(sum(b["permits"] for b in _eapr["size_distribution"]) == _eapt["permits"],
+          "every permit falls in exactly one size band")
+    _eapc = _eapr["against_the_statutory_cap"]
+    check(_eapc["cap_acre_feet_per_year"] == 572000 and 0 <= _eapc["difference_acre_feet_per_year"] < 1000
+          and "does not establish that the remainder is available" in _eapc["what_the_comparison_establishes"]
+          and "does not say" in _eapc["what_the_register_does_not_say"],
+          f"the register sits {_eapc['difference_acre_feet_per_year']:,.1f} acre-feet under the statutory "
+          f"cap, and the store says what that comparison does NOT establish")
+    # SEVEN, NOT EIGHT. Caldwell is inside the Authority and holds no listed
+    # permit; folding the register column into the programme column would erase
+    # that, so the two are checked to disagree.
+    check(set(_eapr["meta"]["counties_in_the_register"]) < set(_eac.meta()["counties"])
+          and _eapr["meta"]["counties_in_the_authority_with_no_permits_listed"] == ["Caldwell"],
+          f"the register names seven of the Authority's eight counties, and names the eighth as holding "
+          f"none ({_eapr['meta']['counties_in_the_authority_with_no_permits_listed']})")
+    # NO HOLDER, ANYWHERE. The identifying columns are dropped at the row the
+    # parser reads them; this checks the published artifact carries no trace of
+    # the shapes those columns have.
+    _eapj = json.dumps(_eapr)
+    # A LOCAL BINDING, for the same reason `_eaasl` exists above: in a file this
+    # long the short names are reused, and a block appended at the end cannot
+    # assume `re` is still the module here.
+    import re as _eapre                                              # noqa: E402
+    check(not _eapre.search(r"\bP\d{3}-\d{3}\b", _eapj)
+          and not _eapre.search(r"\bE\d{3}-\d{3}\b", _eapj)
+          and "Entity Name" not in _eapj
+          and "owner names" in _eapr["meta"]["names_are_not_retained"].lower(),
+          "no permit number, entity number or holder appears in the published store")
+    _eapcl = _eac.register_clause("Uvalde")
+    check("issued, not waiting" in _eapcl
+          and "BASE irrigation groundwater" in _eapcl
+          and "pass with the ownership of the historically irrigated land" in _eapcl
+          and "no holder is named in this project" in _eapcl
+          and "The register lists NO permit in this county" in _eac.register_clause("Caldwell")
+          and _eac.register_clause("Travis") == "",
+          f"the clause says the pool is issued, gives the land-bound share, names no one, says so for the "
+          f"county with no listed permit, and is silent outside the Authority ({_eapcl[:70]})")
 
 # ------------------------------------- the adopted conditions the summary sheets never printed (read_dfc_county_tables / dfccounty)
 print("read_dfc_county_tables / dfccounty: county-scale tables, area-wide statements, the em dash that is not a zero")

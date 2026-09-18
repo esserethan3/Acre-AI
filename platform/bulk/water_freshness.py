@@ -144,7 +144,12 @@ def rows(today: _dt.date | None = None) -> tuple[list[dict], dict]:
     fails = _failures() or _failures_last_recorded()
     out = []
     for name, d in sorted(decl["stores"].items()):
-        path = os.path.join(WATER, name)
+        # A bare name is a data/water store; a name carrying a directory is
+        # resolved under data/, because the water estate is not one directory —
+        # the modelled available groundwater is under data/mag/, the observation
+        # database under data/gwdb/ and the public water systems under data/pws/.
+        path = (os.path.join(ROOT, "data", name) if "/" in name
+                else os.path.join(WATER, name))
         present = os.path.exists(path)
         m = _meta(path) if present else {}
         retrieved = max((_day(m.get(k)) for k in DATE_KEYS), default="") or ""

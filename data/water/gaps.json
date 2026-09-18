@@ -2,14 +2,14 @@
  "meta": {
   "version": "water-gaps-2",
   "built": "2026-09-18",
-  "datasets": 72,
+  "datasets": 76,
   "by_state": {
    "NOT_APPLICABLE": 34,
-   "MEASURE": 19,
-   "COMPLETE": 13,
+   "MEASURE": 21,
+   "COMPLETE": 15,
    "PARTIAL": 6
   },
-  "stores_on_disk": 84,
+  "stores_on_disk": 86,
   "stores_no_module_reads": [
    "county_coverage.json",
    "gam_grids.json",
@@ -29,7 +29,7 @@
   },
   "rendered_is_measured_not_claimed": "A store reaches a reader when its filename appears in a module: under platform/etl or platform/portal it is read at RENDER time and put on a line; under platform/bulk it is read by a pass that STAMPS parcel fields the render modules then read, which is one step further back but still reaches a person. Only neither is a gap. 'We built it' and 'a reader can see it' are different claims and only the second puts a number in front of somebody. The first cut of this scanned the render directories alone and reported gwdb_wells \u2014 the spine of the groundwater layer \u2014 as read by nothing, which is the very error this page exists to prevent, made by this page's own builder.",
   "datasets_reaching_no_reader": [],
-  "water_data_outside_data_water": 10,
+  "water_data_outside_data_water": 11,
   "declared_but_not_on_disk": {
    "stores": [],
    "overlays": []
@@ -1313,11 +1313,52 @@
     "eaaprogram.py"
    ],
    "stamped_by": [
+    "read_eaa_permits.py",
     "read_eaa_program.py"
    ],
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": null
+   "freshness": "UNDECLARED"
+  },
+  {
+   "key": "eaa_permits_in_the_register",
+   "label": "of those, counties the Authority's published Permit Holders List actually names on a permit \u2014 the pool is closed and essentially fully issued, so this counts where the issued rights sit, not where water is available",
+   "store": "eaa_permits.json",
+   "counties": 7,
+   "records": 7,
+   "state": "COMPLETE",
+   "gap": "acquisition",
+   "why": "7 counties \u2014 Bexar, Medina, Uvalde, Comal, Hays, Atascosa and Guadalupe \u2014 that the Edwards Aquifer Authority's own published Permit Holders List names on at least one permit. The register holds 1,988 permits totalling 571,599.5 acre-feet a year, which is 400.5 acre-feet short of the 572,000 \u00a7 711.164 fixes for initial regular permits. That is the finding: the pool is not a ceiling with room under it, it is issued. New production in these counties is a purchase, not an application.\n",
+   "next": "The place of use is not read and will not be: it is a legal description, so nothing here attaches a permit to a tract. What would add most beyond this is the transfer record \u2014 how much moves, how often, and at what price \u2014 which the register does not carry and which is board action and market data rather than a published table.\n",
+   "rendered_by": [
+    "eaaprogram.py"
+   ],
+   "stamped_by": [
+    "read_eaa_permits.py"
+   ],
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": "UNDECLARED"
+  },
+  {
+   "key": "eaa_base_irrigation_held",
+   "label": "of those, counties holding BASE irrigation groundwater, which must pass with the ownership of the historically irrigated land rather than being sold away from it",
+   "store": "eaa_permits.json",
+   "counties": 6,
+   "records": 6,
+   "state": "MEASURE",
+   "gap": "source_absence",
+   "why": "6 counties \u2014 Bexar, Medina, Uvalde, Comal, Hays and Atascosa \u2014 holding base irrigation groundwater, 102,238.2 acre-feet a year of it, about 18 percent of the register. Rule 711.10(25) requires base irrigation groundwater to \"pass with transfer of the ownership of the historically irrigated lands identified in the place of use of the permit\"; the remaining 82 percent is unrestricted, and \u00a7 711.95(a) lets that be made appurtenant to other land entirely with the Authority's approval. The count is 6 rather than 254 because base irrigation groundwater exists only on an initial regular permit for irrigation inside this one Authority.\n",
+   "next": "Whether a particular tract's base share is intact is a title and Authority-record question, not a register one. This store gives the shape of the split; it never answers it for one parcel, and the site clause says so in those words.\n",
+   "rendered_by": [
+    "eaaprogram.py"
+   ],
+   "stamped_by": [
+    "read_eaa_permits.py"
+   ],
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": "UNDECLARED"
   },
   {
    "key": "dfc_non_relevant_via_district",
@@ -1328,7 +1369,7 @@
    "state": "MEASURE",
    "gap": "linkage",
    "why": "10 counties where a management area declared an aquifer NON-RELEVANT for joint planning \u2014 so no desired future condition was required \u2014 through a designation whose Location names the AUTHORITY rather than the county. Nothing reached those counties before. GMA 10's Edwards (BFZ) designation names the Edwards Aquifer Authority and gives the reason: the Authority \"has a unique role in management of the Edwards (BFZ) Aquifer and legislative exemptions from the joint planning process and requirements of Texas Water Code Chapter 36\". For a tract over the Edwards in Bexar, Comal, Hays, Medina, Uvalde, Guadalupe, Caldwell or Atascosa County that is the answer: there is no adopted condition to comply with, because the authority regulating it is exempt from the process by statute. Plum Creek CD's Trinity designation reaches Caldwell and Hays the same way.\n",
-   "next": "Term and emergency permits sit OUTSIDE the 572,000 acre-feet under \u00a7 711.166 and \u00a7 711.168, so that figure is not the whole of what the Authority may authorise in a year and the amounts authorised under those two kinds are not held. Nor is the Authority's permit register: how much of the pool is held by whom, and what has changed hands, is the question a buyer actually needs and no public register of it has been located here. Both are acquisition, not parsing.\n",
+   "next": "Term and emergency permits sit OUTSIDE the 572,000 acre-feet under \u00a7 711.166 and \u00a7 711.168, so that figure is not the whole of what the Authority may authorise in a year and the amounts authorised under those two kinds are not held \u2014 the Permit Holders List does not say which permit categories it lists, and its total lands just under the initial-regular-permit cap. What has CHANGED HANDS is also not held: the register is a snapshot of who holds what today, not a transfer history, and the transfer approvals that would show the movement are board actions. Both are acquisition, not parsing.\n",
    "rendered_by": [
     "dfccounty.py"
    ],
@@ -1338,6 +1379,44 @@
    "reaches_a_reader": true,
    "reaches_readers_through": null,
    "freshness": "ONE_OFF"
+  },
+  {
+   "key": "pws_facility_systems",
+   "label": "active public water systems SDWIS holds a facility inventory for \u2014 how many wells, plants and storage each operates. An inventory, never a capacity: SDWIS carries no design flow",
+   "store": "pws/facilities.json",
+   "counties": 254,
+   "records": 7410,
+   "state": "COMPLETE",
+   "gap": "acquisition",
+   "why": "254 counties and 7,410 active public water systems for which EPA's SDWIS federal reporting holds a facility inventory: 156,738 facility rows giving 16,712 active wells, 521 surface-water intakes and the plants and storage beside them. This is the first thing this project has held that answers \"what does this utility actually operate\", as against \"where does it report serving\". A service-area polygon does not establish connection capacity, and until now the service-area polygon was all there was.\n",
+   "next": "SDWIS holds TREATMENT and LSL_INVENTORY beside these, neither read here. Design capacity remains blocked at TCEQ. Nothing in this store attaches a system to a tract: the service-area polygon does that, with its own stated limits.\n",
+   "rendered_by": [
+    "pwsfacilities.py",
+    "sitelines.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": null
+  },
+  {
+   "key": "pws_systems_that_only_buy",
+   "label": "of those, systems that operate NO source of their own and buy every drop through a connection from another system, so whether a new load could be served is the seller's question",
+   "store": "pws/facilities.json",
+   "counties": 149,
+   "records": 944,
+   "state": "MEASURE",
+   "gap": "source_absence",
+   "why": "149 counties holding 944 active systems that operate NO source of their own \u2014 every drop arrives through a purchase connection from another system, and SDWIS names the seller. For a tract inside one of those service areas the question \"could this utility serve a new load\" is not that utility's question at all; it belongs to the system it buys from, and this is what redirects the enquiry.\n",
+   "next": "What the seller has agreed to supply, and on what terms, is a contract between two utilities and is not in SDWIS. That is a records request to the seller, not an acquisition.\n",
+   "rendered_by": [
+    "pwsfacilities.py",
+    "sitelines.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": null
   },
   {
    "key": "sso_reported",
@@ -1518,6 +1597,23 @@
    "next": "For the 7 in-district counties, read that GMA's own DFC explanatory report (held in data/water/raw/dfc_reports/, already parsed to data/water/dfc_reports.json) for a modeled available groundwater statement the by-county summary omits, and record what is found per county \u2014 including \"the report does not state one\", which is a finding. Do not derive a county figure by apportioning a district or aquifer total: a planning quantity for one geography is not a planning quantity for another, and the whole point of this row is that the published table does not carry these counties.\n",
    "rendered_by": [
     "mag.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true
+  },
+  {
+   "path": "data/pws/facilities.json",
+   "in_the_county_matrix_as": [
+    "pws_facility_systems",
+    "pws_systems_that_only_buy"
+   ],
+   "state": "COMPLETE",
+   "gap": null,
+   "why": "254 counties and 7,410 active public water systems for which EPA's SDWIS federal reporting holds a facility inventory: 156,738 facility rows giving 16,712 active wells, 521 surface-water intakes and the plants and storage beside them. This is the first thing this project has held that answers \"what does this utility actually operate\", as against \"where does it report serving\". A service-area polygon does not establish connection capacity, and until now the service-area polygon was all there was.\n",
+   "next": null,
+   "rendered_by": [
+    "pwsfacilities.py",
+    "sitelines.py"
    ],
    "stamped_by": null,
    "reaches_a_reader": true

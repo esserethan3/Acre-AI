@@ -16408,8 +16408,14 @@ import wateruse as _wu                                                   # noqa:
 _rc = _wu.reclaimed_clause("Lubbock")
 check("Chapter 210" in _rc and "TCEQ-20427" in _rc,
       "the reclaimed clause names the rule and the actual application form for municipal reuse")
-check("no published register of granted Chapter 210 authorisations was located" in _rc,
-      "  and says outright that no register was found, rather than being silent")
+# REWORDED 2026-09-18, and the check moved with it. The clause used to say "no
+# published register ... was located", which is the language of a failure to
+# find. It now says TCEQ "publishes no register", because that became a search:
+# both of the agency's own data indexes were read and neither lists one. What
+# the assertion is for is unchanged -- the clause must say so outright rather
+# than be silent -- so only the string it looks for moved.
+check("publishes no register of granted Chapter 210 authorisations" in _rc,
+      "  and says outright that no register is published, rather than being silent")
 # THE CASE THE FIRST DRAFT GOT WRONG. Saying reclaimed water always needs an
 # authorisation held by the provider is false for the one case an industrial
 # buyer is most likely to be in: Level I industrial water reused on its own
@@ -17040,6 +17046,26 @@ _only = [c for c, v in _cov.items()
          if v.get("district_mgmt_plan_read_by_ocr") and not v.get("district_mgmt_plan_held")]
 check(sorted(_only) == ["Edwards", "Fisher", "Jones", "Real", "Starr", "Taylor"],
       f"  and six counties had no searchable plan from any district before this: {sorted(_only)}")
+
+# ---------------------------------------------------------------- "no register is published" is a search, not a failure to find
+import wateruse as _wu                                                   # noqa: E402
+_rr = _wu.RECLAIMED_RULES
+check("publishes no register" in _rr["no_register_located"],
+      "the reclaimed-water record states that TCEQ publishes no Chapter 210 register")
+for _src in ("lookup-data", "download-data.html", "Requirements for Reclaimed"):
+    check(_src in _rr["how_that_was_searched"], f"  and names where it looked: {_src}")
+check("HAS NOT BEEN SENT" in _rr["how_that_was_searched"],
+      "  and that the records request it points to has not been sent")
+_rc = _wu.reclaimed_clause("Travis")
+check("how_that_was_searched" not in _rc and "lookup-data" not in _rc,
+      "  the rendered clause carries the finding, not the method")
+check(os.path.exists(os.path.join(_REPO, "platform", "docs", "reclaimed-water-request.md")),
+      "  and the drafted request is on disk to be read before anyone decides to ask")
+_rq = open(os.path.join(_REPO, "platform", "docs", "reclaimed-water-request.md"), encoding="utf-8").read()
+check("Nothing here has been sent" in _rq and "no mailer" in _rq,
+      "  which says on its face that nothing was sent and there is no transport behind it")
+check("must NOT be asked for" in _rq and "reuse contracts" in _rq,
+      "  and names what must not be asked for: the reuse contracts themselves")
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

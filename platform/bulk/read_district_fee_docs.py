@@ -168,6 +168,67 @@ def fetch(session, url: str) -> dict:
     return {"ok": True, "status": 200, "body": body, "final_url": r.url}
 
 
+def describes_itself_as(path: str) -> str:
+    """What a document's own property stream says it is, via file(1).
+
+    A Word document carries its title, page count and word count inside it. When
+    the converter cannot open it, that is still the document telling us what it
+    is, and recording it is better than recording nothing: Fayette's says
+    "DEPOSITS AND FEE SCHEDULE", two pages, 378 words.
+    """
+    if not shutil.which("file"):
+        return ""
+    try:
+        r = subprocess.run(["file", "-b", path], capture_output=True, text=True, timeout=30)
+    except (subprocess.SubprocessError, OSError):
+        return ""
+    # A document's property stream can name the PERSON who last saved it. The
+    # district is the author worth recording; an individual's name is not
+    # evidence about water and is dropped rather than stored.
+    kept = [c for c in " ".join(r.stdout.split()).split(", ")
+            if not re.match(r"\s*(Last Saved By|Author)\s*:", c) or "District" in c]
+    return ", ".join(kept)[:400]
+
+
+def office_to_text(path: str, work: str) -> str:
+    """Text from a Word or Excel document, through LibreOffice.
+
+    Fayette County publishes its deposit-and-fee schedule as a Word 97 .doc, and
+    the first version of this pass stopped at "not a PDF" and recorded it as
+    unread. A .doc is a document, not an obstacle. THIS IS NOT OCR — the
+    characters come out of the file rather than out of a picture of it — so the
+    text carries the same confidence as a PDF's own text layer, and the store
+    says which converter produced it either way.
+
+    IT DOES NOT WORK IN THIS ENVIRONMENT AND THE REASON IS RECORDED RATHER THAN
+    GUESSED AT. soffice is on the PATH, but LibreOffice is installed without its
+    Writer component — /usr/lib/libreoffice/share/registry/ holds pdfimport.xcd
+    and no writer.xcd, and libreoffice-writer is not among the installed
+    packages — so it answers "source file could not be loaded" for a file that
+    file(1) reads as a valid Word 97 document. Nothing here scrapes the binary
+    instead: a garbled digit in a fee schedule is a wrong price for water, and a
+    document nobody could read is a better record than a number nobody can
+    trust.
+    """
+    if not shutil.which("soffice"):
+        return ""
+    out = os.path.join(work, "office")
+    os.makedirs(out, exist_ok=True)
+    env = dict(os.environ, HOME=work)
+    try:
+        subprocess.run(["soffice", "--headless", "--norestore", "--convert-to", "txt:Text",
+                        "--outdir", out, path],
+                       capture_output=True, timeout=240, env=env)
+    except (subprocess.SubprocessError, OSError):
+        return ""
+    stem = os.path.splitext(os.path.basename(path))[0]
+    made = os.path.join(out, stem + ".txt")
+    if not os.path.exists(made):
+        return ""
+    with open(made, encoding="utf-8", errors="replace") as fh:
+        return fh.read()
+
+
 def to_text(path: str) -> tuple[str, int]:
     """Text and page count from a PDF. Empty text means no text layer."""
     pages = 0
@@ -332,13 +393,18 @@ def read_one(session, district: str, doc: dict, pause: float, refetch: bool) -> 
         rec["bytes"] = len(body)
         rec["sha256"] = hashlib.sha256(body).hexdigest()
         rec["final_url"] = got.get("final_url", url)
-        if kind != "pdf":
-            # NOT GUESSED FROM THE EXTENSION. A .pdf link that answers an HTML
-            # page is a page, and reading it as a PDF is how a 404 becomes a
-            # document with no text that then reads as "a scan needing OCR".
-            rec.update({"finding": "NOT_A_PDF", "what_arrived": kind,
-                        "why": f"the bytes at this .pdf address are {kind}, read from the file's own magic "
-                               "bytes rather than from a header or the extension"})
+        # WHAT ARRIVED IS DECIDED BY THE FILE'S OWN MAGIC BYTES, never by the
+        # address's extension or by a content-type header. A .pdf link that
+        # answers an HTML page is a page, and reading it as a PDF is how a 404
+        # becomes a document with no text that then reads as "a scan needing
+        # OCR".
+        if "office document" in kind:
+            path = os.path.splitext(path)[0] + (".doc" if kind.startswith("legacy") else ".docx")
+        elif kind != "pdf":
+            rec.update({"finding": "NOT_A_DOCUMENT", "what_arrived": kind,
+                        "why": f"the bytes at {url.rsplit('/', 1)[-1][:60]} are {kind}, read from the "
+                               "file's own magic bytes rather than from a header or the address. There is "
+                               "nothing here to read as a fee schedule"})
             return rec
         with open(path, "wb") as fh:
             fh.write(body)
@@ -349,12 +415,33 @@ def read_one(session, district: str, doc: dict, pause: float, refetch: bool) -> 
         rec["from_cache"] = True
     rec["file"] = os.path.relpath(path, ROOT)
 
-    text, pages = to_text(path)
+    if path.lower().endswith((".doc", ".docx", ".xls", ".xlsx")):
+        work = os.path.join(RAW, "_convert")
+        os.makedirs(work, exist_ok=True)
+        text, pages = office_to_text(path, work), 0
+        rec["converted_by"] = "LibreOffice headless, txt:Text — the characters come out of the file"
+        if not text.strip():
+            rec.update({"finding": "NOT_CONVERTED",
+                        "the_document_describes_itself_as": describes_itself_as(path),
+                        "why": "LibreOffice is the converter for a Word or Excel document and it produced no "
+                               "text: it is installed here without its Writer component, so it cannot open "
+                               "one. The document itself is valid and is retained; what it says about itself "
+                               "is recorded beside this, and a person can read it. Nothing scrapes the binary "
+                               "instead — a garbled digit in a fee schedule is a wrong price for water"})
+            return rec
+    else:
+        text, pages = to_text(path)
+        rec["converted_by"] = "pdftotext -layout"
     rec["pages"] = pages
     rec["text_chars"] = len(text.strip())
     cpp = round(len(text.strip()) / pages, 1) if pages else None
     rec["text_chars_per_page"] = cpp
-    if not cpp or cpp < MIN_CHARS_PER_PAGE:
+    # A CONVERTED WORD DOCUMENT HAS NO PAGE COUNT, so the chars-per-page test
+    # that separates a scan from a document cannot be applied to it. There is
+    # nothing to separate: a .doc has no scanned body.
+    if pages == 0 and rec.get("converted_by", "").startswith("LibreOffice"):
+        pass
+    elif not cpp or cpp < MIN_CHARS_PER_PAGE:
         rec.update({"finding": "NEEDS_OCR",
                     "why": f"{rec['text_chars']} characters over {pages} pages is {cpp} a page, under the "
                            f"{MIN_CHARS_PER_PAGE:.0f} this pass requires — a scan, whose body is pixels. "
@@ -431,7 +518,7 @@ def read_one(session, district: str, doc: dict, pause: float, refetch: bool) -> 
 # win, whatever else the district publishes.
 RANK = {"SCHEDULE_STATES_RATES": 0, "CEILING_ONLY": 1, "ONLY_PENALTY_RATES": 2,
         "NO_VOLUME_PRICED_FIGURE": 3, "PROPOSED_NOT_ADOPTED": 4, "NEEDS_OCR": 5,
-        "NOT_A_PDF": 6, "NOT_FETCHED": 7}
+        "NOT_CONVERTED": 6, "NOT_A_DOCUMENT": 7, "NOT_FETCHED": 8}
 
 
 def build(limit: int, pause: float, only: str, refetch: bool) -> int:

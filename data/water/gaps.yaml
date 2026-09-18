@@ -280,10 +280,14 @@ datasets:
       Texana and Victoria — and the step for them is OCR, the same path ocr_mgmt_plans.py uses for the
       scanned management plans. A rate recovered that way must be published as OCR-derived and never as the
       district's adopted figure: tesseract misreading a decimal point would publish a wrong price for
-      water. Fayette County's fee-schedule address answers an HTML page rather than a PDF; the page needs
-      one hop to whatever document it links. Six more schedules carry no volume-priced figure at all, which
-      may be correct — a district can charge only flat permit fees — and needs a person to confirm rather
-      than a wider pattern.
+      water. Fayette County publishes its schedule as a WORD 97 DOCUMENT, and it is valid — file(1) reads
+      its own property stream as "DEPOSITS AND FEE SCHEDULE", two pages, 378 words — but LibreOffice is
+      installed in this environment without its Writer component (pdfimport.xcd and no writer.xcd in the
+      registry; libreoffice-writer not among the installed packages), so it cannot open one. The document
+      is retained and a person can read it; nothing scrapes the binary instead, because a garbled digit in
+      a fee schedule is a wrong price for water. Six more schedules carry no volume-priced figure at all,
+      which may be correct — a district can charge only flat permit fees — and needs a person to confirm
+      rather than a wider pattern.
 
 stores_without_a_coverage_row:
   county_coverage.json:

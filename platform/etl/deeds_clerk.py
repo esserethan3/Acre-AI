@@ -4,6 +4,7 @@ deeds_clerk — the county clerks' recording offices for all 254 counties: where
 each one's real-property index and images are, how they can be reached from
 here, what was actually retrieved, and what to do next.
     python3 platform/etl/deeds_clerk.py --discover                 # read each county's own site and its clerk page for a records search (data/deeds/discovery.json)
+    python3 platform/etl/deeds_clerk.py --discover --again         # read again only the counties still unresearched, trying the usual forms of a county's own site (data/deeds/discovery2.json)
     python3 platform/etl/deeds_clerk.py --registry                 # data/deeds/clerks.yaml from the discovery, the probes and data/deeds/clerks_verified.yaml
     python3 platform/etl/deeds_clerk.py --verify Harris            # one File Number lookup on the clerk's own search; records what came back
     python3 platform/etl/deeds_clerk.py --acquire Harris --limit 300 [--pause 1.5]   # index rows for CAD-referenced instruments, one lookup at a time
@@ -15,6 +16,7 @@ Access classes (clerks.yaml `access`):
     robots_disallow         the site's robots.txt forbids automated retrieval beyond its front page (GovOS Public Search; LGS) — a person's browser, or a request to the clerk
     vendor_login            the vendor's search sits behind a login or registration — not automated here
     vendor_unverified       a records-search link was found and not yet exercised
+    no_online_index         the clerk's own page was read and describes recording, and links no records search — the index is not online to be read
     unresearched            no records-search link found on the pages read; the clerk's own page is the next read
 What this never does: bypass a challenge, a login, a CAPTCHA or a robots rule;
 send a request; buy a copy; enumerate a whole index. An index row is fetched by
@@ -37,6 +39,7 @@ CAD = os.path.join(ROOT, "cad_local")
 RAW = os.path.join(CAD, "raw", "deeds")
 DATA = os.path.join(ROOT, "data", "deeds")
 DISCOVERY = os.path.join(DATA, "discovery.json")
+DISCOVERY2 = os.path.join(DATA, "discovery2.json")
 PROBE = os.path.join(DATA, "publicsearch_hosts.json")
 VERIFIED = os.path.join(DATA, "clerks_verified.yaml")
 REGISTRY = os.path.join(DATA, "clerks.yaml")
@@ -66,6 +69,8 @@ NEXT = {"public_index_search": "index rows by instrument number for the parcels'
         "robots_disallow": "the prepared records request for a bulk index extract; a person may use the site by hand",
         "vendor_login": "read the vendor's terms; register only with authorization; nothing automated",
         "vendor_unverified": "open the search by hand once, read its terms and its fields, then classify",
+        "no_online_index": ("the prepared records request, addressed to the clerk: this office publishes no online index, so there is nothing here to "
+                            "read and a person asking for a copy or an extract is the only route"),
         "unresearched": "read the county clerk's page on the county's own site"}
 
 
@@ -125,6 +130,7 @@ def _links(base: str, page: str) -> list:
 
 
 def vendor_of(href: str):
+    href = unwrap(href)
     for key, pat, label, access in VENDORS:
         if re.search(pat, href, re.I):
             return key
@@ -185,8 +191,159 @@ def discover(workers: int = 6) -> dict:
     return out
 
 
+# ---------------------------------------------------------------- second read (only the counties the first read left unresearched)
+# The first discovery starts from the county website the tax-collector
+# directory lists, which for many small counties is the tax office's own
+# domain and carries no link to the clerk at all. This pass tries the forms a
+# Texas county site usually takes, follows more than one clerk link, and — for
+# the clerks that publish no search — records what their page does say, so the
+# county can be classed on evidence instead of left blank.
+SLUG = re.compile(r"[^a-z]")
+# Many county sites list the clerk one page in, under a departments or elected-officials
+# index rather than on the front page, so one such page is opened when the front page
+# names no clerk.
+DEPARTMENTS = re.compile(r"department|elected official|county offices?|county government|directory|our county", re.I)
+RECORDING_WORDS = re.compile(r"record(?:s|ing)\b|deed|land records|real property|official public record", re.I)
+# "records" on its own is not enough to say a page describes real-property recording —
+# a clerk records births and marriages too. One of these words has to be there.
+RECORDING_STRONG = re.compile(r"recording|deed|land records|real property|official public record", re.I)
+# A county page whose links have been rewritten by an email-protection service
+# points at the wrapper, not at the clerk's vendor; the real target is the u= parameter.
+PROOFPOINT = re.compile(r"^https?://urldefense\.proofpoint\.com/v2/url\?u=([^&]+)", re.I)
+
+
+def unwrap(href: str) -> str:
+    """The real destination of a link a mail-protection service rewrote."""
+    m = PROOFPOINT.search(href or "")
+    if not m:
+        return href
+    raw = urllib.parse.unquote(m.group(1)).replace("-3A", ":").replace("_", "/").replace("-2D", "-").replace("-3F", "?").replace("-3D", "=").replace("-26", "&")
+    return raw if raw.startswith("http") else href
+REFUSALS = re.compile(r"HTTPError: HTTP Error (401|403|429)|cf-mitigated|challenge", re.I)
+
+
+def _clerk_links(ls: list) -> list:
+    """The county clerk's links among a page's links, with the district clerk's
+    (a different office, court papers not land records) put aside."""
+    clerk = [(h, t) for h, t in ls if CLERK.search(t) or re.search(r"clerk", h, re.I)]
+    kept = [(h, t) for h, t in clerk if not re.search(r"district clerk|district-clerk|districtclerk", t + h, re.I)]
+    return kept or clerk
+
+
+def alt_sites(county: str, already: str | None) -> list:
+    """The forms a Texas county's own website usually takes. Tried in order,
+    one request each, and only the ones not already read."""
+    g = SLUG.sub("", county.lower())
+    out = [f"https://www.co.{g}.tx.us", f"https://www.{g}county.org", f"https://www.{g}countytx.gov",
+           f"https://www.{g}countytexas.gov", f"https://www.{g}county.com"]
+    seen = {(already or "").rstrip("/")}
+    return [u for u in out if u.rstrip("/") not in seen]
+
+
+def discover_again_one(county: str, first: dict) -> dict:
+    """One county read a second time. A host that refused the first read is
+    not asked again — the refusal is carried forward as the record."""
+    rec = {"county": county, "fetched": time.strftime("%Y-%m-%d"), "candidates": [], "clerk_pages": [],
+           "tried": [], "second_pass": True, "error": None}
+    prior = first.get("error") or ""
+    if REFUSALS.search(prior):
+        rec["error"] = f"carried forward, not asked again: {prior}"
+        return rec
+    starts = []
+    if first.get("site_final") or first.get("site"):
+        starts.append(first.get("site_final") or first["site"])
+    starts += alt_sites(county, first.get("site_final") or first.get("site"))
+
+    def harvest(src, ls, depth):
+        for href, text in ls:
+            v = vendor_of(href)
+            if v or WORDS.search(text) or WORDS.search(href):
+                rec["candidates"].append({"page": src, "href": href, "text": text[:120], "vendor": v, "depth": depth})
+
+    for site in starts[:6]:
+        try:
+            base, st, page = _fetch(site)
+        except Exception as e:                                    # noqa: BLE001
+            rec["tried"].append({"url": site, "result": f"{type(e).__name__}: {str(e)[:80]}"}); continue
+        rec["tried"].append({"url": site, "result": st, "final": base})
+        rec.setdefault("site", site); rec.setdefault("site_final", base); rec.setdefault("site_status", st)
+        ls = _links(base, page)
+        harvest(base, ls, 0)
+        clerk = _clerk_links(ls)
+        if not clerk:
+            dept = next(((h, t) for h, t in ls if DEPARTMENTS.search(t)), None)
+            if dept:
+                time.sleep(0.5)
+                try:
+                    b3, st3, p3 = _fetch(dept[0])
+                    rec["tried"].append({"url": dept[0], "result": st3, "via": "departments page"})
+                    l3 = _links(b3, p3)
+                    harvest(b3, l3, 1)
+                    clerk = _clerk_links(l3)
+                except Exception as e:                            # noqa: BLE001
+                    rec["tried"].append({"url": dept[0], "result": f"{type(e).__name__}: {str(e)[:80]}", "via": "departments page"})
+        for h, t in clerk[:3]:
+            if any(cp["href"] == h for cp in rec["clerk_pages"]):
+                continue
+            time.sleep(0.6)
+            page2 = {"href": h, "text": t[:120], "status": None, "words": None}
+            try:
+                b2, st2, p2 = _fetch(h)
+                page2["status"], page2["final"] = st2, b2
+                body = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", p2))
+                page2["words"] = sorted({w.lower() for w in RECORDING_WORDS.findall(body)})[:8]
+                page2["names_recording"] = bool(RECORDING_WORDS.search(body))
+                harvest(b2, _links(b2, p2), 1)
+            except Exception as e:                                # noqa: BLE001
+                page2["status"] = f"{type(e).__name__}: {str(e)[:80]}"
+            rec["clerk_pages"].append(page2)
+        if rec["candidates"] or rec["clerk_pages"]:
+            break
+        time.sleep(0.4)
+    seen, out = set(), []
+    for c in rec["candidates"]:
+        if c["href"] not in seen:
+            seen.add(c["href"]); out.append(c)
+    rec["candidates"] = out[:40]
+    named = [cp for cp in rec["clerk_pages"] if cp.get("names_recording")]
+    rec["clerk_page"] = (named[0] if named else rec["clerk_pages"][0])["href"] if rec["clerk_pages"] else None
+    rec["clerk_page_final"] = (named[0] if named else rec["clerk_pages"][0]).get("final") if rec["clerk_pages"] else None
+    rec["clerk_page_status"] = (named[0] if named else rec["clerk_pages"][0]).get("status") if rec["clerk_pages"] else None
+    rec["clerk_names_recording"] = bool(named)
+    return rec
+
+
+def discover_again(only: list | None = None, workers: int = 6) -> dict:
+    """Every county the registry still classes `unresearched`, read again."""
+    import concurrent.futures
+    first = {}
+    try:
+        with open(DISCOVERY, encoding="utf-8") as fh:
+            first = {c["county"]: c for c in json.load(fh)["counties"]}
+    except (OSError, ValueError):
+        pass
+    reg = load_yaml(REGISTRY).get("counties", {})
+    want = only or [c for c, e in reg.items() if (e or {}).get("access") == "unresearched"]
+    t = time.time(); res = []
+    with concurrent.futures.ThreadPoolExecutor(workers) as ex:
+        for rec in ex.map(lambda c: discover_again_one(c, first.get(c, {})), want):
+            res.append(rec)
+            print(f"{rec['county']:16s} {str(rec.get('site_status')):5s} clerk_pages {len(rec['clerk_pages'])} candidates {len(rec['candidates'])}"
+                  f"{' REFUSED' if rec.get('error') else ''}", flush=True)
+    out = {"_about": ("Second read of the counties the first discovery left unresearched: the county website the tax-collector directory lists is "
+                      "often the tax office's own domain with no link to the clerk, so the usual forms of a Texas county's own site are tried too, "
+                      "more than one clerk link is followed, and each clerk page's own words are recorded. A host that refused the first read is "
+                      "carried forward, not asked again. Nothing was submitted, no account was created."),
+           "user_agent": UA, "generated": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "seconds": round(time.time() - t),
+           "counties": sorted(res, key=lambda r: r["county"])}
+    os.makedirs(DATA, exist_ok=True)
+    with open(DISCOVERY2, "w", encoding="utf-8") as fh:
+        json.dump(out, fh, indent=1, sort_keys=True)
+    return out
+
+
 # ---------------------------------------------------------------- the registry
-def classify(county: str, disc: dict | None, probe_hosts: dict, verified: dict) -> dict:
+def classify(county: str, disc: dict | None, probe_hosts: dict, verified: dict, again: dict | None = None) -> dict:
     """One county's registry entry from the evidence on hand. The verified
     file wins on every field it states; the rest is what the pages showed."""
     entry = {"provider": None, "search_url": None, "access": "unresearched", "evidence": []}
@@ -211,6 +368,53 @@ def classify(county: str, disc: dict | None, probe_hosts: dict, verified: dict) 
                 entry["provider"] = "county-published records search (provider not recognised)"
                 entry["access"] = "vendor_unverified"
             entry["search_url"] = pick["href"]
+    if again and entry["access"] == "unresearched":
+        # the second read: a clerk page that describes recording and links no search is a
+        # finding — the index is not online — and a host that refused is recorded as refusing
+        entry["county_site"] = again.get("site_final") or again.get("site") or entry.get("county_site")
+        entry["clerk_page"] = again.get("clerk_page_final") or again.get("clerk_page") or entry.get("clerk_page")
+        cands = [dict(c, vendor=vendor_of(c["href"])) for c in again.get("candidates", [])
+                 if not NOT_LAND.search(c["href"]) and not NOT_LAND.search(c.get("text") or "")]
+        land = [c for c in cands if c.get("vendor") or WORDS.search(c.get("text") or "") or WORDS.search(c["href"])]
+        land.sort(key=lambda c: (0 if c.get("vendor") and not HISTORICAL.search(c["href"]) else 1 if c.get("vendor") else 2, c.get("depth", 0)))
+        for c in land[:6]:
+            entry["evidence"].append({"page": c["page"], "href": c["href"], "text": c.get("text") or ""})
+        pick = next((c for c in land if c.get("vendor") and not HISTORICAL.search(c["href"])), None) or (land[0] if land else None)
+        if pick:
+            v = pick.get("vendor")
+            if v:
+                key, pat, label, access = next(x for x in VENDORS if x[0] == v)
+                entry["provider"], entry["access"] = label, access
+            else:
+                entry["provider"] = "county-published records search (provider not recognised)"
+                entry["access"] = "vendor_unverified"
+            entry["search_url"] = unwrap(pick["href"])
+        elif again.get("error"):
+            entry["site_note"] = again["error"]
+            entry["next_action"] = ("the county site refused this code and was not asked again; a person's browser, or the prepared records request "
+                                    "addressed to the clerk")
+        else:
+            strong = [cp for cp in again.get("clerk_pages", []) if RECORDING_STRONG.search(" ".join(cp.get("words") or []))]
+            if strong:
+                entry["access"] = "no_online_index"
+                page = strong[0]
+                aside = len(again.get("candidates", [])) - len(land)
+                entry["evidence"].append({"page": page.get("final") or page["href"], "href": page["href"],
+                                          "text": (f"clerk page read {again['fetched']}: names {', '.join(page.get('words') or [])}, and no link on the pages read "
+                                                   f"is a real-property records search"
+                                                   + (f" ({aside} set aside as court, judicial or public-information links)" if aside > 0 else ""))})
+            elif again.get("clerk_pages"):
+                cp = again["clerk_pages"][0]
+                entry["site_note"] = (f"second read {again['fetched']}: the clerk's page was read ({cp.get('final') or cp['href']}) and neither links a records "
+                                      f"search nor names real-property recording — it names only {', '.join(cp.get('words') or []) or 'none of the words looked for'}")
+                entry["next_action"] = ("open the clerk's page by hand: it was read twice by this code and says nothing about real-property recording, "
+                                        "which is more likely a page a person has to navigate than an office that does not record")
+            else:
+                tried = ", ".join(f"{t['url']} -> {t['result']}" for t in again.get("tried", [])[:5])
+                if tried:
+                    entry["site_note"] = f"second read {again['fetched']}: no clerk page found ({tried})"
+                    entry["next_action"] = ("find the county's own website by hand — the directory's address is the tax office's, and none of the usual forms "
+                                            "of a county domain carried a link to the clerk")
     if county in probe_hosts:
         h = probe_hosts[county]
         entry["provider"] = "GovOS Public Search"
@@ -241,16 +445,23 @@ def registry() -> dict:
             probe = json.load(fh).get("hosts", {})
     except (OSError, ValueError):
         pass
+    again = {}
+    try:
+        with open(DISCOVERY2, encoding="utf-8") as fh:
+            again = {c["county"]: c for c in json.load(fh)["counties"]}
+    except (OSError, ValueError):
+        pass
     verified = load_yaml(VERIFIED).get("counties", {})
     sites = county_sites()
     out = {"_about": ("Every Texas county's clerk recording office as reachable from here: the official source, the search portal or vendor, "
                       "how it can be accessed, what the index and images cover, fees and restrictions where read, the last successful "
                       "retrieval and the next action. Generated by platform/etl/deeds_clerk.py --registry from data/deeds/discovery.json, "
-                      "data/deeds/publicsearch_hosts.json and the hand-verified facts in data/deeds/clerks_verified.yaml; edit the verified "
+                      "data/deeds/discovery2.json (the second read of the counties the first left unresearched), data/deeds/publicsearch_hosts.json and the "
+                      "hand-verified facts in data/deeds/clerks_verified.yaml; edit the verified "
                       "file, not this one. Nothing here is a purchase, a login or a message sent."),
            "generated": time.strftime("%Y-%m-%d"), "access_classes": {k: v for k, v in NEXT.items()}, "counties": {}}
     for county, fips in counties():
-        e = classify(county, disc.get(county), probe, verified)
+        e = classify(county, disc.get(county), probe, verified, again.get(county))
         e = {"fips": fips, "official_source": f"{county} County Clerk (Local Government Code 192.001: the recorder of real-property instruments)",
              "county_site": e.pop("county_site", None) or sites.get(county) or None, **e}
         out["counties"][county] = e
@@ -523,14 +734,14 @@ def requests(dest_dir: str = REQUESTS) -> list:
     written = []
     today = time.strftime("%Y-%m-%d")
     for c, e in reg.get("counties", {}).items():
-        if e.get("access") not in ("browser_challenge", "robots_disallow", "vendor_login"):
+        if e.get("access") not in ("browser_challenge", "robots_disallow", "vendor_login", "no_online_index"):
             continue
         p = os.path.join(dest_dir, f"{c.lower().replace(' ', '_')}_recording_index_request.txt")
         with open(p, "w", encoding="utf-8") as fh:
             fh.write(REQUEST.format(county=c, site=e.get("county_site") or "—", search=e.get("search_url") or "—", access=e.get("access"), today=today))
         written.append((c, e.get("access"), p))
     man = [f"# Recording-index requests — dispatch manifest", "",
-           f"Generated {today} by `platform/etl/deeds_clerk.py --requests`. Nothing here has been sent; a person sends a request and records the reply in `data/deeds/clerks_verified.yaml`. A request is prepared only where the clerk's index cannot be retrieved from here by automated means the site permits: a bot challenge, a robots rule, or a vendor login.", "",
+           f"Generated {today} by `platform/etl/deeds_clerk.py --requests`. Nothing here has been sent; a person sends a request and records the reply in `data/deeds/clerks_verified.yaml`. A request is prepared only where the clerk's index cannot be retrieved from here by automated means the site permits: a bot challenge, a robots rule, a vendor login, or an office that publishes no online index at all.", "",
            "| County | Why | Request |", "|---|---|---|"]
     for c, a, p in written:
         man.append(f"| {c} | {a} | `{os.path.relpath(p, ROOT)}` |")
@@ -542,6 +753,8 @@ def requests(dest_dir: str = REQUESTS) -> list:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--discover", action="store_true")
+    ap.add_argument("--again", action="store_true", help="read again only the counties the registry still classes unresearched (data/deeds/discovery2.json)")
+    ap.add_argument("--only", help="comma-separated counties for --again")
     ap.add_argument("--registry", action="store_true")
     ap.add_argument("--verify")
     ap.add_argument("--acquire")
@@ -551,7 +764,14 @@ def main() -> None:
     ap.add_argument("--report", action="store_true")
     ap.add_argument("--requests", action="store_true")
     a = ap.parse_args()
-    if a.discover:
+    if a.again:
+        only = [c.strip() for c in a.only.split(",")] if a.only else None
+        d = discover_again(only)
+        print(len(d["counties"]), "counties read again;",
+              sum(1 for c in d["counties"] if c["candidates"]), "with a records-search link,",
+              sum(1 for c in d["counties"] if c.get("clerk_names_recording") and not c["candidates"]), "whose clerk page names recording and links none,",
+              sum(1 for c in d["counties"] if c.get("error")), "carried forward as refused")
+    elif a.discover:
         d = discover(); print(len(d["counties"]), "counties read")
     if a.registry:
         r = registry()

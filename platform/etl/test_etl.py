@@ -18767,6 +18767,42 @@ check(len(_reg["counties"]) == 254 and all(e["access"] in _dcl.NEXT for e in _re
       and _reg["counties"]["Harris"]["access"] == "public_index_search" and _reg["counties"]["Travis"]["access"] == "browser_challenge"
       and _reg["counties"]["Bexar"]["access"] == "robots_disallow" and all(e.get("fips", "").startswith("48") for e in _reg["counties"].values()),
       "deeds_clerk: the registry holds all 254 counties with a known access class and a next action; Harris verified open, Travis a challenge, the GovOS platform a robots rule")
+# the second read: alternate county entry points, more than one clerk link, and a clerk that publishes no index
+_alt = _dcl.alt_sites("Bosque", "https://www.bosquecountytaxoffice.com")
+_altsame = _dcl.alt_sites("San Patricio", "https://www.co.sanpatricio.tx.us/")
+check(_alt[:3] == ["https://www.co.bosque.tx.us", "https://www.bosquecounty.org", "https://www.bosquecountytx.gov"]
+      and "https://www.co.sanpatricio.tx.us" not in _altsame and len(_altsame) == len(_alt) - 1
+      and _dcl._clerk_links([("/a", "County Clerk"), ("/b", "District Clerk"), ("/c", "Sheriff")]) == [("/a", "County Clerk")]
+      and _dcl._clerk_links([("/b", "District Clerk")]) == [("/b", "District Clerk")]
+      and _dcl._clerk_links([("/c", "Sheriff")]) == []
+      and bool(_dcl.REFUSALS.search("HTTPError: HTTP Error 403: Forbidden")) and not _dcl.REFUSALS.search("URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>")
+      and _dcl.unwrap("https://urldefense.proofpoint.com/v2/url?u=https-3A__public.lgsonlinesolutions.com_ors.html&d=x") == "https://public.lgsonlinesolutions.com/ors.html"
+      and _dcl.unwrap("https://public.lgsonlinesolutions.com/ors.html") == "https://public.lgsonlinesolutions.com/ors.html"
+      and _dcl.vendor_of("https://urldefense.proofpoint.com/v2/url?u=https-3A__public.lgsonlinesolutions.com_ors.html") == "lgs",
+      "deeds_clerk: the second read tries the forms a Texas county's own site takes and skips the one already read, keeps the county clerk apart from the district clerk (a different office) unless that is all there is, and knows a refusal from a dead name")
+_againvend = {"county": "Burnet", "fetched": "2026-09-18", "site_final": "https://www.burnetcountytexas.org", "clerk_page": "https://www.burnetcountytexas.org/1387/County-Clerk",
+              "clerk_pages": [{"href": "https://www.burnetcountytexas.org/1387/County-Clerk", "status": 200, "names_recording": True, "words": ["records"]}],
+              "clerk_names_recording": True, "tried": [{"url": "https://www.burnetcountytexas.org", "result": 200}],
+              "candidates": [{"page": "https://www.burnetcountytexas.org/1387/County-Clerk", "href": "https://burnetcountytx-web.tylerhost.net/web/user/disclaimer",
+                              "text": "Official Public Records", "vendor": "tyler_eagleweb", "depth": 1}]}
+_againnone = {"county": "Armstrong", "fetched": "2026-09-18", "site_final": "https://www.co.armstrong.tx.us", "clerk_page": "https://www.co.armstrong.tx.us/page/armstrong.County.Clerk",
+              "clerk_pages": [{"href": "https://www.co.armstrong.tx.us/page/armstrong.County.Clerk", "status": 200, "names_recording": True, "words": ["recording", "records"]}],
+              "clerk_names_recording": True, "tried": [{"url": "https://www.co.armstrong.tx.us", "result": 200}], "candidates": []}
+_againref = {"county": "Brazoria", "fetched": "2026-09-18", "clerk_pages": [], "candidates": [], "tried": [],
+             "error": "carried forward, not asked again: HTTPError: HTTP Error 403: Forbidden"}
+_cv = _dcl.classify("Burnet", None, {}, {}, _againvend)
+_cn = _dcl.classify("Armstrong", None, {}, {}, _againnone)
+_cr = _dcl.classify("Brazoria", None, {}, {}, _againref)
+_cnone = _dcl.classify("Armstrong", None, {}, {}, None)
+check(_cv["access"] == "vendor_unverified" and _cv["provider"] == "Tyler Eagle web (tylerhost.net)" and _cv["search_url"].endswith("/web/user/disclaimer")
+      and _cn["access"] == "no_online_index" and "no link on the pages read is a real-property records search" in _cn["evidence"][-1]["text"] and _cn["search_url"] is None
+      and _cn["next_action"] == _dcl.NEXT["no_online_index"] and "publishes no online index" in _cn["next_action"]
+      and _cr["access"] == "unresearched" and "403" in _cr["site_note"] and "not asked again" in _cr["site_note"]
+      and _cnone["access"] == "unresearched",
+      "deeds_clerk: the second read classes a county by what it found — the vendor's own class where a search was linked, no_online_index where the clerk's page describes recording and links none, and a refusal left unresearched with the refusal recorded rather than retried")
+check("no_online_index" in _dcl.NEXT and _dcl.__doc__.count("no_online_index") == 1
+      and all(w in open(os.path.join(_dr.ROOT, "platform", "etl", "deeds_clerk.py"), encoding="utf-8").read().split("def requests")[1][:600] for w in ("no_online_index",)),
+      "deeds_clerk: a clerk with no online index is a class with its own next action, and its prepared records request is written like the other blocked classes")
 _it = _yaml_d.safe_load(open(os.path.join(_dr.ROOT, "data", "deeds", "instrument_types.yaml"), encoding="utf-8"))
 check(all(v["class"] in _dh.TRANSFER for v in _it["harris"].values()) and _it["harris"]["D/T"]["class"] == "deed_of_trust" and _it["harris"]["W/D"]["class"] == "conveyance"
       and not any(v["class"] == "conveyance" for k, v in _it["harris"].items() if k in ("D/T", "REL", "ASSGN", "EASMT", "LEASE", "LIEN", "AFFT")),

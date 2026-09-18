@@ -1500,6 +1500,70 @@ clause rather than inside it. And what runs past a gauge is already
 appropriated to the rights TCEQ lists — what an applicant could divert is a
 Water Availability Model question this store does not answer.
 
+## Well chemistry — the rest of the panel, including the two constituents most often measured
+
+**Source.** The `WaterQuality` tables of the TWDB Groundwater Database.
+`build_gwdb_chemistry.py` writes `data/water/gwdb_chemistry.json`: a
+chemistry panel for each of **58,042 wells**, keyed by state well number and
+read at render time by `gwdbchem.py` off `parcel.gw_quality_well`, the well
+the parcel pass already chose and stamped.
+
+**The gap this closed.** The parcel pass stamps seven analytes — TDS,
+chloride, nitrate, arsenic, fluoride, uranium, radium. Two of the
+constituents a buyer actually asks about were not among them, and they are
+the two TWDB measures **more than any other in the whole database**:
+
+| constituent | results | wells | why it matters |
+|---|---|---|---|
+| hardness | 110,437 | 54,660 | whether a supply needs softening before a cooling tower or boiler will take it |
+| sulfate | 83,622 | 56,358 | a 250 mg/L secondary standard; bitter taste and a laxative effect |
+
+Alongside them the panel now carries specific conductance (48,391 wells —
+TWDB records it more widely than TDS itself), sodium, the sodium adsorption
+ratio (50,986 wells, which is what decides whether water can be used on
+crops at all), boron, iron, pH and alkalinity.
+
+**A censored result is never printed as a number, and this is most of the
+evidence rather than an edge case.** 479,361 results in the store carry
+TWDB's `<` flag: the laboratory did not find the analyte and is reporting
+the smallest amount it could have found. Arsenic is the sharp case — 18,099
+of its 27,243 results are censored, so two thirds of everything GWDB knows
+about arsenic is "not above the reporting limit". Those are stored as
+`{"lt": true, "limit": N}` with **no value key at all**, so nothing
+downstream can average, rank or print them as measurements by accident, and
+the line reads "arsenic not found above a reporting limit of 2 µg/L". It is
+never written as 2, and it is never written as 0: a non-detect at a 10 µg/L
+limit is not the same evidence as a non-detect at 1 µg/L, and neither is a
+measured zero, which does not occur here. A third state exists for results
+reported absent with no limit stated at all (57 of them), and it is kept
+separate from both.
+
+**Only a measured value can exceed a standard.** A reporting limit sitting
+above a standard means the laboratory could not have seen an exceedance, not
+that there was one, so the exceedance test reads `v` and never `limit`.
+Primary MCLs (health-based, enforceable on a public system) and secondary
+standards (taste, odour, staining, appliances, not enforceable) are named
+apart wherever one is quoted, and hardness has neither — its classes are a
+USGS naming convention and the clause says so in those words. None of these
+applies to a private well by law in any case.
+
+**Why a store and not parcel fields.** `gwdb_bulk` had already chosen the
+nearest quality well and stamped its number. Fourteen more analytes across
+twelve million parcels would have cost hundreds of megabytes and a statewide
+re-stamp of the intake chain to deliver what a 25 MB lookup delivers for
+nothing. Written naively the store was 100 MB and almost all of it was
+repetition — most wells were sampled once, so every analyte repeated the
+same date and aquifer — so the well carries the date and aquifer its panel
+agrees on and an analyte states one only where it disagrees. The censored
+keys are never touched by that compaction, because compaction must not be
+able to turn a limit into a measurement.
+
+**And it is one well.** Every panel belongs to the numbered well TWDB
+sampled, on the dates given, in the aquifer named. It is not a test of any
+parcel, and a sample from a well down the road is evidence about the
+aquifer's character, never a result for the property being looked at. The
+line says so.
+
 ## Aquifer condition — what the county's observation wells measured the level doing
 
 **Source.** The `WaterLevels` table of the TWDB Groundwater Database,

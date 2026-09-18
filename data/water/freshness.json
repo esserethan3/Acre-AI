@@ -6,12 +6,12 @@
    "FRESH":36,
    "NO_DATE":3,
    "ONE_OFF":5,
-   "UNDECLARED":20
+   "UNDECLARED":21
   },
   "declarations":"data/water/freshness.yaml",
   "failures_read_from":"the fetchers' own manifests under data/water/raw/, which are not in git; where they are absent the failures recorded in this file at the last build are carried forward, so a checkout that never ran the fetchers reports the known gaps rather than none",
   "note":"published, retrieved and refreshed are three different dates and are never merged. A recheck interval is this platform's decision, not the source's promise.",
-  "stores":65
+  "stores":66
  },
  "stores":[
   {
@@ -189,6 +189,28 @@
    "store":"gw_levels_county.json",
    "superseded_by":"",
    "version":"gw-levels-county-1"
+  },
+  {
+   "age_days":0,
+   "basis":"undeclared",
+   "basis_note":"",
+   "builder":"python3 platform/bulk/build_gwdb_chemistry.py",
+   "bytes":25562482,
+   "derived":false,
+   "failures":{},
+   "note":"",
+   "one_off":false,
+   "present":true,
+   "published":"",
+   "recheck_days":180,
+   "refreshed":"2026-09-18",
+   "retrieved":"2026-09-18",
+   "source":"TWDB Groundwater Database, full download",
+   "source_cadence":"undeclared",
+   "status":"UNDECLARED",
+   "store":"gwdb_chemistry.json",
+   "superseded_by":"",
+   "version":"gwdb-chemistry-1"
   },
   {
    "age_days":2,
@@ -1436,7 +1458,7 @@
    "basis":"not a source \u2014 rebuild it whenever any store above is refreshed",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_water_county_coverage.py",
-   "bytes":348832,
+   "bytes":364425,
    "derived":true,
    "failures":{},
    "note":"",

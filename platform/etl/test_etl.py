@@ -18512,6 +18512,44 @@ check(_hl["version"] == "8.0.30" and _hn["layout_match"] == "exact" and _hn["exp
 _nr = _dr.finish("Bee", "pacs_fixed", {}, {"accounts": 0, "rows_without_an_id": 0}, {"layout": "8.0.33", "layout_record_length": 9659, "layout_match": "exact"}, 10, _dt, 0.0)
 check(_nr["status"] == "no_rows_read" and "9,659" in _nr["why"] and "8.0.33" in _nr["why"] and not os.path.exists(os.path.join(_dt, "Bee.deeds.json")),
       "deeds_refs: a county that reads no row says which layout's length no record reached, and writes nothing")
+# the Property Data Export's Sales table is found by the columns it carries, at the top level (Fort Bend) or one zip down (Orange's bundle of per-table zips)
+_pde_head = '"RecordType","PropertyID","QuickRefID","PropertyNumber","SaleDate","DeedDate","InstrumentNumber","Book","Page","PrevOwnerName","InstrumentType","DeedType"\n'
+_pde_rows = ('"6","1","R10000","000001-000101","","06/20/2018","2018-12345","00448","00591","ZQX HOLDINGS","WD","Warranty Deed"\n'
+             '"6","2","R10540","000001-000201","","","","00000","00000","","",""\n')
+def _pde_zip(path, inner=None):
+    with _zfd.ZipFile(path, "w") as _z:
+        if inner:
+            _b = io.BytesIO()
+            with _zfd.ZipFile(_b, "w") as _iz:
+                _iz.writestr("PropertyDataExport856473.txt", _pde_head + _pde_rows)
+            _z.writestr(inner, _b.getvalue())
+            _z.writestr("2026 Certified Export Vendor.zip", b"PK\x05\x06" + b"\0" * 18)   # the Orion export beside it, which unnest would have picked
+        else:
+            _z.writestr("Sales/PropertyDataExport856473.txt", _pde_head + _pde_rows)
+        _z.writestr("readme.txt", "x" * 300)
+    return path
+import io
+_flat = _pde_zip(os.path.join(_dt, "pde_flat.zip"))
+_nest = _pde_zip(os.path.join(_dt, "pde_nested.zip"), inner="Property Data Export - Sales.zip")
+_zf, _nm, _where = _dr._pde_sales(_flat); _zf.close()
+_zn, _nmn, _wheren = _dr._pde_sales(_nest); _zn.close()
+_rf = list(_dr.read_pde(_flat, "Fort Bend")); _rn = list(_dr.read_pde(_nest, "Orange"))
+try:
+    _bad = os.path.join(_dt, "pde_none.zip")
+    with _zfd.ZipFile(_bad, "w") as _z:
+        _z.writestr("Land/PropertyDataExport1.txt", '"PropertyID","LegalAcres"\n"1","2.476"\n' + "x" * 300)
+    list(_dr.read_pde(_bad, "Orange")); _nomsg = None
+except SystemExit as e:
+    _nomsg = str(e)
+check(_where == "the bundle" and _wheren == "the nested Property Data Export - Sales.zip" and _nm.endswith("PropertyDataExport856473.txt")
+      and len(_rf) == len(_rn) == 2 and _rf[0].ref["id_raw"] == "2018-12345" and _rf[0].ref["book"] == "00448" and _rf[0].ref["page"] == "00591"
+      and _rf[0].ref["date"] == "2018-06-20" and _rf[0].ref["date_kind"] == "cad_deed_date" and _rf[0].ref["type_raw"] == "WD / Warranty Deed"
+      and _rf[0].ref["_grantor"] == "ZQX HOLDINGS" and _rf[0].ids["QuickRefID"] == "R10000" and _rf[0].acct == "1"
+      and [r.ref for r in _rf] == [r.ref for r in _rn] and _rn[1].ref["id_kind"] == "none" and "book" not in _rn[1].ref
+      and _nomsg and "Sales columns" in _nomsg,
+      "deeds_refs: the Property Data Export's Sales table is found by its columns — in the bundle, or one zip down past the Orion export beside it — and a bundle with no such table is refused by name")
+check(_dr.READERS["orion"] is _dr.read_pde and "orion" in _dr.DEED_FORMATS and "orion" not in _dr.NO_DEED_FORMATS,
+      "deeds_refs: a district whose roll came from the Orion export reads its deeds from the Property Data Export in the same bundle")
 # the clerk's row: the Harris page parsed, a deed of trust classified, the legal fields corroborating
 _hhtml = ('<span id="ctl00_ContentPlaceHolder1_ListView1_ctrl0_lblFileNo">RP-2018-276904</span> <span id="ctl00_ContentPlaceHolder1_ListView1_ctrl0_lblFileDate">06/21/2018</span> '
           '<a id="ctl00_ContentPlaceHolder1_ListView1_ctrl0_lnkdetailtest" href="#">W/D</a> <span id="ctl00_ContentPlaceHolder1_ListView1_ctrl0_lblVolNo"></span> <span id="ctl00_ContentPlaceHolder1_ListView1_ctrl0_lblPageNo"></span>'

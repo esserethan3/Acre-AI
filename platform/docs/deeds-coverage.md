@@ -5,10 +5,10 @@ Generated 2026-09-18 by `platform/etl/deeds_coverage.py`. Every count names its 
 | Count | Value | Denominator |
 |---|---:|---|
 | Counties researched (clerk registry) | 125 | 254 counties in `data/deeds/clerks.yaml` |
-| Counties with CAD deed references ingested | 58 | 253 counties with a parcel file on this box (254 in Texas) |
-| Parcels with CAD deed references | 4,057,902 | 4,948,975 parcels in the ingested counties' files (82.0%); 12,461,694 parcels in this box's index, 253 counties (32.6%) |
-| Parcels linked to at least one clerk index row | 365 | 4,057,902 parcels with references (0.0%); 12,461,694 in this box's index (0.0%) |
-| Documents retrieved (clerk index rows, index only) | 300 | 301 instruments looked up; 6,089,239 CAD references held |
+| Counties with CAD deed references ingested | 59 | 253 counties with a parcel file on this box (254 in Texas) |
+| Parcels with CAD deed references | 4,101,216 | 4,995,233 parcels in the ingested counties' files (82.1%); 12,461,694 parcels in this box's index, 253 counties (32.9%) |
+| Parcels linked to at least one clerk index row | 365 | 4,101,216 parcels with references (0.0%); 12,461,694 in this box's index (0.0%) |
+| Documents retrieved (clerk index rows, index only) | 300 | 301 instruments looked up; 6,192,384 CAD references held |
 | Documents read (image OCR with page evidence) | 0 | 300 retrieved — no image has been retrieved or read |
 | Parcels with two or more supported transfers | 4 | 365 linked parcels; 12,461,694 in this box's index |
 
@@ -41,6 +41,7 @@ Access classes across the registry: unresearched 129, robots_disallow 62, vendor
 | Gregg | pacs_fixed | 76,067 | 49,738 (65.4%) | 49,924 | deed_number 45,985, book_page 4,960, none 8 | deed_date 50,902 | 1939–2025 | 0 | 0 | 0 | 0 | 2026-09-18 |
 | Hood | webprop | 51,251 | 48,286 (94.2%) | 212,459 | unverified 103,839, book_page 101,936, none 13,530 | deed_date 215,527 | 1894–2026 | 0 | 0 | 0 | 0 | 2026-09-18 |
 | Bastrop | pacs | 62,963 | 44,354 (70.4%) | 224,110 | book_page 147,857, none 93,846, unverified 48,371 | sale_date 159,080, recorded_date 59,202 | 1869–5025 | 0 | 0 | 0 | 0 | 2026-09-18 |
+| Orange | orion | 46,258 | 43,314 (93.6%) | 103,145 | unverified 66,699, book_page 37,047, none 3,606 | deed_date 66,964 | 1918–2026 | 0 | 0 | 0 | 0 | 2026-09-18 |
 | Wood | pacs_fixed | 44,086 | 38,718 (87.8%) | 38,800 | deed_number 25,697, book_page 15,237, none 34 | deed_date 40,016 | 1879–2027 | 0 | 0 | 0 | 0 | 2026-09-18 |
 | Victoria | pacs_fixed | 43,987 | 37,579 (85.4%) | 37,584 | deed_number 30,831, book_page 8,473, none 92 | deed_date 39,387 | 1918–2024 | 0 | 0 | 0 | 0 | 2026-09-18 |
 | Johnson | pacs | 100,660 | 37,009 (36.8%) | 37,009 | unverified 28,794, book_page 7,015, none 1,397 | sale_date 36,873 | 1880–2027 | 0 | 0 | 0 | 0 | 2026-09-18 |

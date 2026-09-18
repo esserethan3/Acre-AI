@@ -68,10 +68,13 @@ HCAD_CTX = ["acct", "yr", "state_class", "splt_dt", "dsc_cd", "new_own_dt", "lgl
 TAD_COLS = ["RP", "Appraisal_Year", "Account_Num", "Record_Type", "Sequence_No", "PIDN", "GIS_Link", "Property_Class", "State_Use_Code",
             "LegalDescription", "Deed_Date", "Deed_Book", "Deed_Page", "From_Accts"]
 # The export formats taxroll_import knows, and which of them print a deed reference at all.
-DEED_FORMATS = {"hcad": "hcad", "tad": "tad", "pacs": "pacs", "pacs_fixed": "pacs_fixed", "pde": "pde", "webprop": "webprop"}
+# "orion" is a district whose roll the importer read from the Orion export in
+# its bundle; the same bundle carries the vendor's Property Data Export, whose
+# Sales table this reads (Orange).
+DEED_FORMATS = {"hcad": "hcad", "tad": "tad", "pacs": "pacs", "pacs_fixed": "pacs_fixed", "pde": "pde", "webprop": "webprop", "orion": "orion"}
 NO_DEED_FORMATS = {"cert_csv": "the certified-roll CSV prints no deed column", "dcad": "not yet read for deeds (ACCOUNT_INFO.CSV must be downloaded whole; dallascad.org answers no range request)",
                    "wcad": "the open-data Property export prints no deed column this reads", "dbf": "the parcels-with-appraisal DBF carries no deed column this reads",
-                   "xlsx": "no deed column this reads", "orion": "the Orion bundle's Sales table is not yet read", "swds": "no deed column this reads",
+                   "xlsx": "no deed column this reads", "swds": "no deed column this reads",
                    "pacs_report": "a printed report, no deed column", "pacs_csv": "no deed column this reads"}
 
 
@@ -464,11 +467,47 @@ def read_pacs_fixed(zip_path: str, county: str, layout: dict | None = None, line
         z.close()
 
 
-def read_pde(zip_path: str, county: str):
+# The Property Data Export's Sales table, by the columns it carries rather
+# than by where the district filed it: Fort Bend posts it as
+# Sales/PropertyDataExport<n>.txt, Orange wraps each table in its own zip
+# inside the bundle ("Property Data Export - Sales.zip").
+PDE_SALES_COLUMNS = ("PROPERTYID", "INSTRUMENTNUMBER", "DEEDDATE")
+
+
+def _pde_sales(zip_path: str) -> tuple[zipfile.ZipFile, str, str]:
+    """The bundle's Sales table: the zip that holds it, the member's name, and
+    where it was found. Looks at the top level first, then one level down
+    into any zip the bundle carries — nothing is guessed from a file name,
+    the header has to carry the Sales columns."""
+    def sales_member(z: zipfile.ZipFile) -> str | None:
+        for n in z.namelist():
+            if not re.search(r"\.(txt|csv|tab)$", n, re.I) or z.getinfo(n).file_size < 200:
+                continue
+            head = next(_member_lines(z, n), "").upper()
+            if all(c in head for c in PDE_SALES_COLUMNS):
+                return n
+        return None
     z = zipfile.ZipFile(zip_path)
-    sales = next((n for n in z.namelist() if re.search(r"Sales/PropertyDataExport\d*\.txt$", n)), None)
-    if not sales:
-        raise SystemExit(f"{os.path.basename(zip_path)}: no Sales table in the Property Data Export bundle")
+    name = sales_member(z)
+    if name:
+        return z, name, "the bundle"
+    for n in z.namelist():                                       # one level down: a bundle of per-table zips
+        if not n.lower().endswith(".zip"):
+            continue
+        inner = zipfile.ZipFile(io.BytesIO(z.read(n)))
+        m = sales_member(inner)
+        if m:
+            z.close()
+            return inner, m, f"the nested {os.path.basename(n)}"
+        inner.close()
+    z.close()
+    raise SystemExit(f"{os.path.basename(zip_path)}: no table inside carries the Property Data Export Sales columns "
+                     f"({', '.join(PDE_SALES_COLUMNS)}) — at the top level or one zip down")
+
+
+def read_pde(zip_path: str, county: str):
+    z, sales, where = _pde_sales(zip_path)
+    print(f"    Sales table: {os.path.basename(sales)} in {where}", flush=True)
     for r in _dict_rows(z, sales):
         ids = {"PropertyID": (r.get("PropertyID") or "").strip(), "QuickRefID": (r.get("QuickRefID") or "").strip(), "PropertyNumber": (r.get("PropertyNumber") or "").strip()}
         ref = {"src": "pde_sales"}
@@ -522,7 +561,7 @@ def read_webprop(zip_path: str, county: str):
     z.close()
 
 
-READERS = {"pacs": read_pacs_tab, "pacs_fixed": read_pacs_fixed, "pde": read_pde, "webprop": read_webprop}
+READERS = {"pacs": read_pacs_tab, "pacs_fixed": read_pacs_fixed, "pde": read_pde, "webprop": read_webprop, "orion": read_pde}
 
 
 # ---------------------------------------------------------------- assembly: the county file's keys, the refs under them
@@ -811,7 +850,10 @@ def one_download(county: str, fmt: str, src: dict, keys: set, inventory: int, me
                     return {"status": "download_failed", "why": url}
                 if not zipfile.is_zipfile(path):
                     return {"status": "download_failed", "why": f"{url} — not a zip (a challenge page, or the file moved)"}
-        if ti.sniff(path) == "nested":
+        # A bundle of per-table zips is NOT unnested for the Property Data Export
+        # readers: unnest keeps one inner zip, and Orange's Sales table is in a
+        # different one from the Orion export the tax roll was read from.
+        if fmt not in ("pde", "orion") and ti.sniff(path) == "nested":
             path = ti.unnest(path, workdir)
         meta.update(source=url, retrieved=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), source_bytes=os.path.getsize(path))
         if fmt == "pacs_fixed":

@@ -9,7 +9,7 @@
  },
  "counties_in_local_index": 253,
  "counties_in_registry": 254,
- "counties_ingested": 58,
+ "counties_ingested": 59,
  "counties_not_ingested": {},
  "counties_researched": 125,
  "counties_with_a_county_file": 253,
@@ -1167,6 +1167,34 @@
    }
   },
   {
+   "county": "Orange",
+   "date_kinds": {
+    "cad_deed_date": 66964
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "orion",
+   "id_kinds": {
+    "book_page": 37047,
+    "none": 3606,
+    "unverified": 66699
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 46258,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 43314,
+   "parcels_with_transfer": 0,
+   "refs": 103145,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1918",
+    "last": "2026",
+    "refs_dated": 66964
+   }
+  },
+  {
    "county": "San Jacinto",
    "date_kinds": {
     "cad_deed_date": 31158
@@ -1645,11 +1673,11 @@
   "documents_read": 0,
   "documents_retrieved": 300,
   "linked_rows": 369,
-  "parcel_inventory_of_ingested": 4948975,
+  "parcel_inventory_of_ingested": 4995233,
   "parcels_linked": 365,
   "parcels_multi": 4,
-  "parcels_with_refs": 4057902,
+  "parcels_with_refs": 4101216,
   "parcels_with_transfer": 313,
-  "refs": 6089239
+  "refs": 6192384
  }
 }

@@ -250,8 +250,9 @@ stores:
     also_files:
       - wells/wells.json
     note: >-
-      688,047 reports, of which the digitised record effectively begins in 2000 —
-      229 reports predate it. The absence of a report is therefore NOT the absence
+      837,503 records (2026-09-18: 588,336 well reports with no plugging report,
+      122,093 with both, 127,074 plugging reports with no well report), of which
+      the digitised record effectively begins in 2000 — 232 reports predate it. The absence of a report is therefore NOT the absence
       of a well, and a status is a status of the paper, not of the pump. Owner
       names and addresses are carried by both services and are never requested.
   pws/facilities.json:
@@ -337,7 +338,7 @@ stores:
       Records of what a system failed to do or exceeded, never measurements of
       the water; the milestone comments column is dropped at the row, unread.
   pws_enforcement.json:
-    source: "EPA Envirofacts SDWIS ENFORCEMENT_ACTION, Texas rows by pwsid prefix (the table carries no primacy column), formal actions and outcomes only; action types from SDWA_REF_CODE_VALUES.csv"
+    source: "EPA Envirofacts SDWIS ENFORCEMENT_ACTION, Texas rows by pwsid prefix (the table carries no primacy column), formal actions and outcomes only, with VIOLATION_ENF_ASSOC for which violations each action was recorded against; action types and contaminants from SDWA_REF_CODE_VALUES.csv"
     source_cadence: quarterly
     basis: source states
     basis_note: >-
@@ -347,9 +348,11 @@ stores:
     builder: "python3 platform/bulk/build_pws_enforcement.py --force"
     note: >-
       Formal notices, administrative orders, boil-water orders, hook-up bans,
-      court actions and recorded outcomes per system. The state's dated
-      responses, never measurements of the water; the informal notices are not
-      pulled and the comment column is never requested.
+      court actions and recorded outcomes per system, each formal action
+      carrying the violations SDWIS records it against (how many, how many
+      health-based, which contaminants). The state's dated responses, never
+      measurements of the water; the informal notices are not pulled and the
+      comment column is never requested.
   pws_restrictions.json:
     source: TCEQ public water system drought restrictions
     source_cadence: "as systems enter and leave restrictions"

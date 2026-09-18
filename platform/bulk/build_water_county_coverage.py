@@ -236,6 +236,10 @@ DATASETS = (   # key, label, store file, how the county is found
      "— a formal notice of violation, an administrative order, a boil-water order, a hook-up ban or a court "
      "action; the state's dated response, never a measurement of the water, and informal notices never counted",
      "pws_enforcement.json", "SDWIS's own county_served on the system"),
+    ("pws_formal_action_over_health_based_since_2020", "of those, systems whose formal action since 2020 is "
+     "recorded against at least one HEALTH-BASED violation in SDWIS's own action-to-violation association — "
+     "as against actions over monitoring, reporting or other violations, or actions the record links to nothing",
+     "pws_enforcement.json", "SDWIS's own county_served on the system"),
     ("pws_boil_water_order_since_2020", "of those, systems under a BOIL-WATER ORDER recorded by the state since "
      "2020 — an order on a date, not a statement about the water today", "pws_enforcement.json",
      "SDWIS's own county_served on the system"),
@@ -846,10 +850,13 @@ def count(cs: Counties) -> tuple[dict, dict]:
                 continue
             for _ in range(int(rec.get("active_systems_with_a_formal_action_since_recent") or 0)):
                 add("pws_formal_action_since_2020", n)
+            for _ in range(int(rec.get("active_systems_with_a_formal_action_over_health_based_since_recent") or 0)):
+                add("pws_formal_action_over_health_based_since_2020", n)
             for _ in range(int(rec.get("active_systems_with_a_boil_water_order_since_recent") or 0)):
                 add("pws_boil_water_order_since_2020", n)
     else:
-        for k in ("pws_formal_action_since_2020", "pws_boil_water_order_since_2020"):
+        for k in ("pws_formal_action_since_2020", "pws_formal_action_over_health_based_since_2020",
+                  "pws_boil_water_order_since_2020"):
             notes[k] = "store absent"
     # HOW PEAKED EACH SYSTEM'S YEAR IS. Counted on the county the intake report
     # itself records for the entity, not through the PWS join — the report is the

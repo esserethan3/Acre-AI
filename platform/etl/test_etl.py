@@ -16514,6 +16514,95 @@ check("iron not found above a reporting limit of 30 µg/L" in _par,
 check(" 0 µg/L" not in _par and "iron 30" not in _par,
       "  ...and the limit is never printed as though it were the measurement")
 
+# ---------------------------------------------------------------- the second chemistry tier: the other constituents
+# The panel was fourteen analytes and the database holds 688 parameters. These
+# checks hold the second tier to the same discipline as the first, and hold the
+# two source oddities it exposed to being SAID rather than silently smoothed.
+_gcm2 = _gc.meta()
+_gcw2 = _gc._load().get("wells") or {}
+check(len(_gcm2.get("the_second_tier") or []) >= 15 and len(_gcm2.get("the_panel") or []) == 14,
+      f"the store names its two tiers: {len(_gcm2.get('the_panel') or [])} + {len(_gcm2.get('the_second_tier') or [])} analytes")
+check(set(_gcm2["units_of"]) >= set(_gcm2["the_panel"]) | set(_gcm2["the_second_tier"]),
+      "  every analyte in BOTH tiers has a unit — built from the first tier alone, the second rendered as bare numbers")
+for _a in ("calcium", "silica", "barium", "selenium", "lead", "manganese"):
+    check(_a in _gcm2["units_of"], f"    {_a} has a unit")
+
+# parameters.json is a CONTROL now, not decoration: it was read by nothing.
+_pub = _gcm2.get("published_by_the_source") or {}
+check(len(_pub) >= 30 and all(r.get("published_description") for r in _pub.values()),
+      f"every analyte carries the source's own published description ({len(_pub)} of them)")
+check("SILICA" in (_pub.get("silica", {}).get("published_description") or "").upper(),
+      "  and it is the agency's wording, not ours")
+_bad_code = [a for a, r in _pub.items() if not r.get("code")]
+check(not _bad_code, f"  each names the parameter code it came from ({_bad_code[:3]})")
+
+# A censored result stays censored in the second tier too — nothing about the
+# discipline was restated for it, because it runs the same code path.
+_b2 = [(k, a) for k, v in _gcw2.items() for a, r in (v.get("a") or {}).items()
+       if a in _gcm2["the_second_tier"] and r.get("lt") and "v" in r]
+check(not _b2, f"no second-tier censored result carries a value ({_b2[:2]})")
+
+# THE SOURCE DISAGREEING WITH ITSELF, flagged and not corrected.
+check(_gcm2.get("odd_results_flagged", 0) > 100,
+      f"{_gcm2.get('odd_results_flagged', 0)} results are flagged as far off their own well's other samples")
+_bar = (_gcw2.get("0764914") or {}).get("a", {}).get("barium") or {}
+check(_bar.get("v") == 0.4655 and _bar.get("odd") and _bar["odd"][0] > 300,
+      f"well 0764914's barium is stored EXACTLY as TWDB publishes it ({_bar.get('v')}) with that well's own "
+      f"median beside it ({(_bar.get('odd') or [None])[0]}) — not multiplied to the value it probably meant")
+_cl2 = _gc.clause("0764914", "the sampled well")
+check("far off this same well" in _cl2 and "neither is adjusted" in _cl2,
+      "  and the clause says the source disagrees with itself rather than showing one number quietly")
+
+# A flagged value is never called an exceedance.
+_fake = {"v": 999999.0, "odd": [1.0, 9], "d": "2020-01-01"}
+_ex, _ctx, _dt = [], [], set()
+_gc._group({"barium": _fake}, (("barium", "barium"),), _dt, _ex, _ctx)
+check(not _ex, "a value its own well contradicts is never reported as exceeding a standard, however large")
+_ex2, _ctx2 = [], []
+_gc._group({"barium": {"v": 999999.0, "d": "2020-01-01"}}, (("barium", "barium"),), set(), _ex2, _ctx2)
+check(any("primary MCL" in e for e in _ex2), "  ...while an unflagged value over the MCL still is")
+
+# AN ACTION LEVEL IS NOT AN MCL, and copper's secondary standard is not a primary one.
+_ex3, _ctx3 = [], []
+_gc._group({"lead": {"v": 50.0, "d": "2020-01-01"}}, (("lead", "lead"),), set(), _ex3, _ctx3)
+check(not _ex3 and _ctx3 and "ACTION LEVEL" in _ctx3[0],
+      "lead over 15 ug/L is context, not an exceedance: the action level is measured at a treated tap")
+check("not at a well" in _ctx3[0], "  and the wording says where that measurement is actually taken")
+_ex4, _ctx4 = [], []
+_gc._group({"copper": {"v": 1200.0, "d": "2020-01-01"}}, (("copper", "copper"),), set(), _ex4, _ctx4)
+check(any("secondary standard" in e for e in _ex4) and not any("primary" in e for e in _ex4),
+      "copper over 1,000 is named as the SECONDARY standard it is — the old code took the number from one "
+      "threshold and the wording from another, and would have called it a primary MCL")
+
+# THE FORMATTER MUST NOT TURN A TRACE VALUE INTO ZERO.
+check(_gc._num(0.0021) == "0.0021" and _gc._num(0.0004) == "0.0004",
+      "a trace value prints at its own precision — the old two-decimal rule printed both as '0'")
+check(_gc._num(0) == "0", "  and a real zero still prints as 0")
+check("reporting limit of 0.0004" in _cl2 or "reporting limit of 0.0021" in _cl2,
+      "  so a reporting limit reads as the limit it is, not as a limit of nothing")
+
+# A MEASURED ZERO IS NOT A NON-DETECT, and the store no longer claims none exist.
+_zeros = [(k, a) for k, v in _gcw2.items() for a, r in (v.get("a") or {}).items() if r.get("v") == 0]
+check(len(_zeros) > 1000, f"{len(_zeros):,} records carry a measured zero")
+# The old text ASSERTED that a measured zero does not occur. The new text quotes
+# that assertion in order to retract it, so the phrase is still present on
+# purpose -- the check is that it is no longer the claim, not that the words are
+# gone. Testing for the substring alone would force the correction to be silent.
+_zc = _gcm2["a_censored_result_is_not_a_measurement"]
+check("is the same as a measured zero, which does not occur here." not in _zc,
+      "  the store no longer asserts that a measured zero does not occur")
+check("that was wrong" in _zc and "54,955" in _zc,
+      "  ...it says so outright and gives the count, instead of quietly deleting the sentence")
+check("measured zero" in _gc._phrase("carbonate", "carbonate", {"v": 0.0}),
+      "  the clause marks one as measured, so it cannot be read as a laboratory finding nothing")
+
+# WHAT IS STILL NOT SHOWN, said rather than left to be assumed.
+check("other constituents at this well" in _cl2,
+      "the clause says how many constituents TWDB holds that it does not show")
+_with_o = sum(1 for v in _gcw2.values() if v.get("o"))
+check(_with_o > 50_000, f"  and {_with_o:,} wells carry that count")
+
+
 # ONLY A MEASURED VALUE CAN EXCEED A STANDARD. Well 3213403's iron was not
 # found at a limit of 900 µg/L, which is three times the 300 µg/L secondary
 # standard. The laboratory could not have SEEN an exceedance at that limit, so

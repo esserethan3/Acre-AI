@@ -147,15 +147,26 @@ datasets:
       condition at all, and 4 where every aquifer was declared non-relevant. What keeps this entry PARTIAL is
       not those counties but the rest of the state: 109 of 254 still have no record in dfc_2021.json, and 36
       of them lie under no groundwater district at all.
+    gma_10_read_2026_09_18: >
+      GMA 10's summary sheet prints eight conditions and, for seven of them, NO EXTENT AT ALL. Its five
+      per-aquifer explanatory reports carry the extent and are now read: Austin Chalk, Buda Limestone and
+      Leona Gravel within Uvalde County; the western fresh Edwards at one named well in Kinney County; the
+      northern fresh Edwards as springflow at Barton Springs across Hays and Travis; the northern saline
+      Edwards across Caldwell, Hays and Travis; and the Trinity. AND THE SHEET IS INCOMPLETE ON THE TRINITY.
+      Its Trinity row prints only "In Uvalde County: No (zero) regional well drawdown"; the report states the
+      sentence whole, and its first clause sets 25 feet of average regional well drawdown everywhere in GMA
+      10 OUTSIDE Uvalde and Bexar — the clause governing Medina, Comal, Guadalupe, Hays, Travis and Kinney,
+      for which this project published nothing. That was established rather than assumed: TWDB's
+      GMA10_DFC_2021.pdf was fetched again and read, and the omission is in the SOURCE's summary, not in this
+      project's parse. The sheet also dates every GMA 10 row 10/26/2022 where the report says the adoption
+      was 26 October 2021; both are recorded and neither corrected.
     next: >
-      GMA 10's five per-aquifer reports state their conditions against named districts and counties in their
-      own Table 1s, and the Edwards Aquifer Authority's nine counties are the reason to read them. GMA 8's
-      Table 8 carries three Edwards (BFZ) conditions in ACRE-FEET PER MONTH of spring and stream flow for
-      Bell, Travis and Williamson; that is a different measure from drawdown and is deliberately not forced
-      into the feet column. And the line still needs parcel.gma stamped to reach the four GMA 7 counties,
-      because their finding comes from the summary store rather than from the report store, which is the one
-      place the fallback added here does not reach. A MODELLED county drawdown in an explanatory report is
-      still not the adopted condition and must not be published as one.
+      GMA 8's Table 8 carries three Edwards (BFZ) conditions in ACRE-FEET PER MONTH of spring and stream flow
+      for Bell, Travis and Williamson; that is a different measure from drawdown and is deliberately not
+      forced into the feet column. The four GMA 7 counties still need parcel.gma stamped, because their
+      finding comes from the summary store rather than the report store, which is the one place the fallback
+      does not reach. A MODELLED county drawdown in an explanatory report is still not the adopted condition
+      and must not be published as one.
   dfc_county_scale_in_the_report:
     state: MEASURE
     gap: parsing
@@ -205,6 +216,34 @@ datasets:
     note: >
       What DOES apply in those three counties is the subsidence district's own regulatory programme, which
       this project holds separately in subsidence.json.
+  dfc_non_relevant_via_district:
+    state: MEASURE
+    gap: linkage
+    why: >
+      10 counties where a management area declared an aquifer NON-RELEVANT for joint planning — so no
+      desired future condition was required — through a designation whose Location names the AUTHORITY
+      rather than the county. Nothing reached those counties before. GMA 10's Edwards (BFZ) designation
+      names the Edwards Aquifer Authority and gives the reason: the Authority "has a unique role in
+      management of the Edwards (BFZ) Aquifer and legislative exemptions from the joint planning process
+      and requirements of Texas Water Code Chapter 36". For a tract over the Edwards in Bexar, Comal, Hays,
+      Medina, Uvalde, Guadalupe, Caldwell or Atascosa County that is the answer: there is no adopted
+      condition to comply with, because the authority regulating it is exempt from the process by statute.
+      Plum Creek CD's Trinity designation reaches Caldwell and Hays the same way.
+    note: >
+      THE RULE IS NARROW AND ONE CASE IS REFUSED OUTRIGHT. A Location is split on semicolons and a part is
+      taken only where the WHOLE part normalises to a district this project can already resolve — one whose
+      polygon intersect and TWDB's own county count agree, or whose own TWDB-approved management plan names
+      its counties. The Edwards Aquifer Authority and Plum Creek CD both needed the plan: the Authority's
+      says its jurisdiction covers "all of Bexar, Medina, Uvalde, and parts of Atascosa, Comal, Caldwell,
+      Hays, and Guadalupe counties", against a polygon intersect that also picks up Zavala and Frio and a
+      TWDB count of 7. And a Location beginning "Outside of" is REFUSED: there the named districts are
+      exactly where the designation does NOT apply, so resolving their counties would invert the fact rather
+      than blur it. Two GMA 7 designations were refused on that rule and both are named in the store.
+    next: >
+      No adopted condition is not the same as no rules. What governs the Edwards inside the Authority is the
+      Authority's own regulatory programme — its permit caps, its critical-period stages and the statutory
+      withdrawal limit — which this project holds separately in district_rules.yaml and district_orders.json,
+      and which the groundwater line renders from there.
   gam_grid_cells:
     state: PARTIAL
     gap: source_absence

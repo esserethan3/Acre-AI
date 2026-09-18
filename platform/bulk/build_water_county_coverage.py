@@ -155,6 +155,10 @@ DATASETS = (   # key, label, store file, how the county is found
     ("dfc_adopted_condition_does_not_bind", "counties inside a management area that its adopted condition does "
      "NOT bind, because a subsidence district created for another purpose regulates there",
      "dfc_county_conditions.json", "the counties the report names as not bound"),
+    ("dfc_non_relevant_via_district", "counties where an aquifer is declared NON-RELEVANT for joint "
+     "planning by a designation that names the AUTHORITY rather than the county, so no condition was "
+     "adopted for it", "dfc_county_conditions.json",
+     "the counties the named authority's own published extent covers"),
     ("sso_reported", "counties with a sanitary sewer overflow reported to TCEQ", "sso.json",
      "the county TCEQ recorded on the incident"),
     ("sso_capacity_related", "of those, with at least one from infiltration and inflow", "sso.json",
@@ -619,9 +623,11 @@ def count(cs: Counties) -> tuple[dict, dict]:
                 add("dfc_area_wide_reaching_the_county", n)
             if rec.get("not_bound"):
                 add("dfc_adopted_condition_does_not_bind", n)
+            if rec.get("non_relevant_via_district"):
+                add("dfc_non_relevant_via_district", n)
     else:
         for k in ("dfc_county_scale_in_the_report", "dfc_area_wide_reaching_the_county",
-                  "dfc_adopted_condition_does_not_bind"):
+                  "dfc_adopted_condition_does_not_bind", "dfc_non_relevant_via_district"):
             notes[k] = "store absent"
     # Sanitary sewer overflows. The second column counts only counties with a
     # wet-weather (infiltration and inflow) overflow, because that is the only

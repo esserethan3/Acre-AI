@@ -159,3 +159,190 @@ gma_14_gulf_coast:
     Galveston or Fort Bend would assert a regulatory standard the report says
     does not apply there. What DOES apply is the subsidence district's own
     regulatory programme, which this project holds separately.
+
+# ---------------------------------------------------------------------------
+# GMA 10, where the summary sheet prints a condition and NO EXTENT AT ALL.
+#
+# TWDB's GMA 10 summary sheet was re-fetched on 2026-09-18 and read directly, to
+# settle whether the extent was dropped by this project's parser or was never
+# printed: it prints eight conditions, and the ONLY one carrying any geography
+# is the Trinity's "In Uvalde County". The sheet is the source of the statement;
+# the management area's five per-aquifer explanatory reports are the source of
+# the extent, and each entry below quotes both.
+#
+# AND THE SHEET IS INCOMPLETE ON THE TRINITY. Its Trinity row prints only the
+# Uvalde half of a two-part condition. The report states the whole sentence, and
+# the half the sheet omits -- 25 feet outside Uvalde and Bexar -- is the half
+# that governs Medina, Comal, Guadalupe, Hays and Travis. It is published here
+# from the report, marked as not being in the sheet.
+
+gma_10_austin_chalk:
+  gma: 10
+  aquifer: Austin Chalk
+  extent: named_counties
+  extent_wording: names_the_counties_it_applies_to
+  file: GMA10_DFCExpRep_AustinChalk_2021.txt
+  statement_from_store: true
+  quote: "No drawdown (including exempt and non-exempt use)"
+  reading: >-
+    zero drawdown, exempt use included, in one county. A no-drawdown condition
+    is the strictest kind a management area adopts and it is a statement about
+    the aquifer, not a prohibition on drilling; what a district may permit is in
+    its rules.
+  counties_basis: named_in_the_report
+  counties_quote: "Table 1. DFCs for the Austin Chalk and Buda Limestone aquifers within Uvalde County in GMA 10."
+  counties: [Uvalde]
+
+gma_10_buda_limestone:
+  gma: 10
+  aquifer: Buda Limestone
+  extent: named_counties
+  extent_wording: names_the_counties_it_applies_to
+  file: GMA10_DFCExpRep_AustinChalk_2021.txt
+  statement_from_store: true
+  quote: "No drawdown (including exempt and non-exempt use)"
+  reading: "zero drawdown, exempt use included, in one county"
+  counties_basis: named_in_the_report
+  counties_quote: "Table 1. DFCs for the Austin Chalk and Buda Limestone aquifers within Uvalde County in GMA 10."
+  counties: [Uvalde]
+
+gma_10_leona_gravel:
+  gma: 10
+  aquifer: Leona Gravel
+  extent: named_counties
+  extent_wording: names_the_counties_it_applies_to
+  file: GMA10_DFCExpRep_LeonaGravel_2021.txt
+  statement_from_store: true
+  quote: "No drawdown (including exempt and non-exempt use)"
+  reading: "zero drawdown, exempt use included, in one county"
+  counties_basis: named_in_the_report
+  counties_quote: "Table 1. DFCs for the Leona Gravel Aquifer within Uvalde County in GMA 10"
+  counties: [Uvalde]
+
+gma_10_fresh_edwards_western:
+  gma: 10
+  aquifer: "Freshwater Edwards, Western Subdivision"
+  extent: named_counties
+  extent_wording: names_the_counties_it_applies_to
+  file: GMA10_DFCExpRep_FreshEdwardsWestern_2021.txt
+  statement_from_store: true
+  quote: "The water level in well 70-38-902 shall not fall below 1,184 ft mean sea level"
+  reading: >-
+    a condition expressed as the water level in ONE NAMED WELL, not as drawdown
+    across an area. Compliance is read off that well, so the condition says
+    nothing directly about any other point in the aquifer, and a tract's own
+    prospects cannot be read off it.
+  counties_basis: named_in_the_report
+  counties_quote: "Table 1. DFCs for the western fresh Edwards (Balcones Fault Zone) Aquifer in GMA 10"
+  counties: [Kinney]
+  counties_reading: >-
+    the report's Table 1 rows label the aquifer "Edwards (Kinney County)", and
+    the well the condition names sits there.
+
+gma_10_fresh_edwards_northern_average:
+  gma: 10
+  aquifer: "Freshwater Edwards, Northern Subdivision"
+  extent: named_counties
+  extent_wording: names_the_counties_it_applies_to
+  file: GMA10_DFCExpRep_FreshEdwardsNorthern_2021.txt
+  statement_from_store: true
+  quote: "Springflow at Barton Springs during average recharge conditions shall be no less than 49.7 cubic feet per second (cfs) averaged over an 84-month (7-year) period"
+  reading: >-
+    a SPRINGFLOW condition, in cubic feet per second at one named spring, over a
+    seven-year average. It is not a drawdown and not a volume of groundwater:
+    what it constrains is how much the aquifer keeps discharging at Barton
+    Springs, which is what limits pumping upgradient of it.
+  counties_basis: named_in_the_report
+  counties_quote: "Table 6. Total estimated recoverable storage for the Edwards (Balcones Fault Zone) Aquifer within Hays and Travis counties in Groundwater Management Area 10."
+  counties: [Hays, Travis]
+  counties_reading: >-
+    two counties, and NOT the three the district covers. The report's Table 8
+    gives BSEACD's own areal distribution as Travis, Hays and a small part of
+    Caldwell, but that is the DISTRICT's extent; the fresh Edwards in GMA 10 is
+    tabulated by county as Hays and Travis alone. Caldwell's Edwards in this
+    management area is the SALINE subdivision, which carries its own condition.
+
+gma_10_fresh_edwards_northern_drought:
+  gma: 10
+  aquifer: "Freshwater Edwards, Northern Subdivision"
+  extent: named_counties
+  extent_wording: names_the_counties_it_applies_to
+  file: GMA10_DFCExpRep_FreshEdwardsNorthern_2021.txt
+  statement_from_store: true
+  quote: "Springflow of Barton Springs during extreme drought conditions, including those as severe as a recurrence of the 1950s drought of record, shall be no less than 6.5 cfs average on a monthly basis"
+  reading: >-
+    the drought half of the same pair: a monthly-average floor of 6.5 cfs under a
+    repeat of the 1950s drought of record. Two conditions on one spring, one for
+    average recharge and one for the worst drought on record, and a district
+    manages to both.
+  counties_basis: named_in_the_report
+  counties_quote: "Table 6. Total estimated recoverable storage for the Edwards (Balcones Fault Zone) Aquifer within Hays and Travis counties in Groundwater Management Area 10."
+  counties: [Hays, Travis]
+
+gma_10_saline_edwards_northern:
+  gma: 10
+  aquifer: "Saline Edwards, Northern Subdivision"
+  extent: named_counties
+  extent_wording: names_the_counties_it_applies_to
+  file: GMA10_DFCExpRep_SalineEdwards_2021.txt
+  statement_from_store: true
+  quote: "No more than 75 feet of regional average potentiometric surface drawdown due to pumping when compared to pre-development conditions"
+  reading: >-
+    75 feet of REGIONAL AVERAGE drawdown, measured against pre-development
+    conditions rather than a recent year, and attributed to pumping. A baseline
+    of pre-development makes this figure much larger than a condition measured
+    from 2010 or 2012, and the two are not comparable.
+  counties_basis: named_in_the_report
+  counties_quote: "Table 5. TERS by county for the saline Edwards (Balcones Fault Zone) Aquifer within the northern subdivision of Groundwater Management Area 10."
+  counties: [Caldwell, Hays, Travis]
+  counties_reading: >-
+    the report tabulates this aquifer subdivision by county, and those three are
+    the counties it lists. The table is about storage rather than about the
+    condition's extent; what it establishes is which counties the northern
+    subdivision reaches, which is the question here.
+
+gma_10_trinity_uvalde:
+  gma: 10
+  aquifer: Trinity
+  extent: named_counties
+  extent_wording: names_the_counties_it_applies_to
+  file: GMA10_DFCExpRep_Trinity_2021.txt
+  statement_from_store: true
+  quote: "In Uvalde County: No (zero) regional well drawdown (including exempt and non-exempt use)"
+  reading: "zero regional well drawdown, exempt use included, in Uvalde County"
+  counties_basis: named_in_the_report
+  counties_quote: "Outside of Uvalde and Bexar Counties: Average regional well drawdown not exceeding 25 feet during average recharge conditions (including exempt and non-exempt use); within Uvalde County: No (zero) regional well drawdown (including exempt and non-exempt use)."
+  counties: [Uvalde]
+
+gma_10_trinity_outside_uvalde_and_bexar:
+  gma: 10
+  aquifer: Trinity
+  extent: gma_wide_except
+  extent_wording: states_the_gma_except_named_counties
+  file: GMA10_DFCExpRep_Trinity_2021.txt
+  quote: "Outside of Uvalde and Bexar Counties: Average regional well drawdown not exceeding 25 feet during average recharge conditions (including exempt and non-exempt use); within Uvalde County: No (zero) regional well drawdown (including exempt and non-exempt use)."
+  reading: >-
+    THE HALF TWDB'S SUMMARY SHEET DOES NOT PRINT. The sheet's Trinity row carries
+    only "In Uvalde County: No (zero) regional well drawdown"; the management
+    area's own report states the sentence whole, and its first clause sets 25
+    feet of average regional well drawdown under average recharge everywhere in
+    GMA 10 outside Uvalde and Bexar. That is the clause governing the Trinity in
+    Medina, Comal, Guadalupe, Hays and Travis, and this project published nothing
+    for it until the report was read.
+  not_in_the_summary_sheet: >-
+    established rather than assumed: TWDB's GMA10_DFC_2021.pdf summary sheet was
+    fetched again on 2026-09-18 and read, and its Trinity row prints the Uvalde
+    clause alone. So this is an omission in the SOURCE's summary, not a parsing
+    loss in this project.
+  counties_basis: gma_boundary_intersect_minus_named_exclusions
+  counties_excluded: [Uvalde, Bexar]
+  superseded: >-
+    the report says these conditions were "adopted on 6/26/2017" and that GMA 10
+    proposed to maintain the same ones in the third round, which were adopted at
+    the GMA 10 meeting on October 26, 2021. TWDB's summary sheet dates every GMA
+    10 row 10/26/2022. A year apart on the same adoption; both are recorded and
+    neither is corrected.
+  boundary_change: >-
+    the report notes one change between rounds: Hays-Trinity GCD "is no longer in
+    GMA 10". A district leaving a management area between cycles is a reason a
+    condition's extent can differ from the last round's.

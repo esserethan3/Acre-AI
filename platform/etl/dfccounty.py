@@ -126,7 +126,13 @@ def area_wide(name) -> str:
     c = county(name)
     if not c or not c.get("area_wide"):
         return ""
-    rows = c["area_wide"]
+    # THE MORE SPECIFIC EXTENT IS SHOWN FIRST. Uvalde carries four conditions
+    # whose own report names Uvalde County and two adopted for a whole
+    # management area it sits 7% inside; showing the management-area figures
+    # first and hiding the county-named ones behind "and 4 more" would bury the
+    # ones that actually describe the water under the tract.
+    order = {"named_counties": 0, "each_county_in_the_gma": 1, "gma_wide_except": 2}
+    rows = sorted(c["area_wide"], key=lambda r: order.get(r.get("extent"), 3))
     cty = re.sub(r"\s+county$", "", str(name).strip(), flags=re.I)
     parts = []
     for r in rows[:2]:
@@ -137,13 +143,69 @@ def area_wide(name) -> str:
         parts.append(f"{r['aquifer']} — “{r['statement']}”{inpart}")
     more = f"; and {len(rows) - 2} more area-wide condition{'s' if len(rows) - 2 != 1 else ''}" if len(rows) > 2 else ""
     wording = rows[0].get("extent_wording")
-    how = ("stated by the management area as applying to EACH COUNTY in it, so these thresholds are the "
-           "adopted condition here" if wording == "states_each_county_in_the_gma" else
-           "stated for the whole management area, so it is not broken out by county")
-    return (f" — the adopted condition reaching {cty} County is AREA-WIDE, {how}: "
-            + " · ".join(parts) + more
-            + ". It is published as the area's own figure and NOT divided among the area's counties: an "
-              "area average apportioned across them would be a number this project invented")
+    how = {
+        "states_each_county_in_the_gma":
+            ("stated by the management area as applying to EACH COUNTY in it, so these thresholds are "
+             "the adopted condition here"),
+        "names_the_counties_it_applies_to":
+            ("stated for an area the management area's own report NAMES THIS COUNTY in; TWDB's summary "
+             "sheet prints the condition with no geography at all"),
+        "states_the_gma_except_named_counties":
+            ("stated for the management area with named counties excluded, and this county is not one "
+             "of them"),
+    }.get(wording, "stated for the whole management area, so it is not broken out by county")
+    lead = ("the adopted condition reaching {c} County NAMES IT" if wording == "names_the_counties_it_applies_to"
+            else "the adopted condition reaching {c} County is AREA-WIDE").format(c=cty)
+    # The no-apportioning caveat belongs only where a figure really is one
+    # number for a whole area. A condition whose own report names this county is
+    # not at risk of being divided among counties, and saying so there would
+    # attach a warning to the case it does not describe.
+    spread = any(r.get("extent") not in ("named_counties",) for r in rows)
+    caveat = (". It is published as the area's own figure and NOT divided among the area's counties: an "
+              "area average apportioned across them would be a number this project invented"
+              if spread else "")
+    return (f" \u2014 {lead}, {how}: " + " \u00b7 ".join(parts) + more + caveat)
+
+
+def omitted_from_the_sheet(name) -> str:
+    """'…and one half of it TWDB's summary sheet does not print …' or ''."""
+    c = county(name)
+    if not c:
+        return ""
+    hit = [r for r in (c.get("area_wide") or []) if r.get("not_in_the_summary_sheet")]
+    if not hit:
+        return ""
+    return (" \u2014 and this is a condition TWDB's own per-GMA summary sheet does not carry: the sheet "
+            "prints a shorter version of the same sentence, and the clause that reaches this county is "
+            "only in the management area's explanatory report, read here")
+
+
+def non_relevant(name) -> str:
+    """'…the Edwards (BFZ) here is declared NON-RELEVANT for joint planning …' or ''.
+
+    No condition adopted is a different answer from no condition found, and for a
+    tract over the Edwards in Bexar County it is the answer that matters: there
+    is nothing to comply with under joint planning, because the Authority that
+    regulates it is exempt from that process by statute.
+    """
+    c = county(name)
+    if not c or not c.get("non_relevant_via_district"):
+        return ""
+    rows = c["non_relevant_via_district"]
+    cty = re.sub(r"\s+county$", "", str(name).strip(), flags=re.I)
+    parts = []
+    for r in rows[:2]:
+        why = (r.get("justification") or "").split(";")[0].strip()
+        parts.append(f"{r['aquifer']} under {r['authority']}"
+                     + (f" \u2014 {why}" if why else ""))
+    more = f"; and {len(rows) - 2} more" if len(rows) > 2 else ""
+    return (f" \u2014 and an aquifer here with NO adopted condition at all, on purpose: GMA "
+            f"{rows[0]['gma']} declared it NON-RELEVANT for joint planning, so none was required. "
+            + " \u00b7 ".join(parts) + more
+            + f". The designation names the authority rather than the county, which is why it reached "
+              f"{cty} County only through that authority's own published extent. No adopted condition "
+              f"is not the same as no condition found, and it does not mean the water is unregulated \u2014 "
+              f"the authority's own rules still govern")
 
 
 def not_bound(name) -> str:
@@ -162,7 +224,8 @@ def not_bound(name) -> str:
 
 def clause(name) -> str:
     """Everything the explanatory reports add for this county, or ''."""
-    return county_scale(name) + area_wide(name) + not_bound(name)
+    return (county_scale(name) + area_wide(name) + omitted_from_the_sheet(name)
+            + not_bound(name) + non_relevant(name))
 
 
 def line(name) -> str | None:

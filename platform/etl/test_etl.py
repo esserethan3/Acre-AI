@@ -9515,6 +9515,38 @@ check(_dcc.line("Nowhereshire") is None and _dcc.clause("Nowhereshire") == "",
       "a county the reports say nothing about renders nothing rather than an empty heading")
 _dcc.PATH = _dcc_path0; _dcc.reload()
 
+# A statement that claims to come from TWDB's adopted summary must be in it.
+_dcstmt = None
+with open(_dcq, "w", encoding="utf-8") as fh:
+    fh.write('x:\n  gma: 10\n  aquifer: Austin Chalk\n  extent: named_counties\n'
+             '  extent_wording: names_the_counties_it_applies_to\n  file: T.txt\n'
+             '  statement_from_store: true\n  quote: "a figure nobody adopted"\n'
+             '  counties_basis: named_in_the_report\n  counties: [Uvalde]\n'
+             '  counties_quote: "Adopted DFCs for each county in GMA 15"\n')
+_dct.RAW = _dctmp
+try:
+    _dct.area_wide(_dcq)
+except _dct.StatementNotInTheSummary as e:
+    _dcstmt = str(e)
+_dct.RAW = _dct_raw0
+check(_dcstmt and "does not print this statement" in _dcstmt,
+      f"a statement attributed to the adopted summary is checked against the summary, not the report, and "
+      f"refuses when the summary does not print it ({_dcstmt})")
+
+# A Location that says OUTSIDE of some districts must not hand those districts'
+# counties the finding — that inverts the fact rather than blurring it.
+_dcnr, _dcnrx = _dct.non_relevant_by_district()
+_dcout = lambda t: str(t or "").strip().lower().startswith("outside of")
+check(any(_dcout(r["location"]) for r in _dcnrx)
+      and not any(_dcout(r["location_as_printed"]) for r in _dcnr),
+      f"an 'Outside of ...' Location is refused and named, never resolved to the counties it excludes "
+      f"({len(_dcnrx)} refused, {len(_dcnr)} rows)")
+check({r["county"] for r in _dcnr if r["authority"] == "Edwards Aquifer Authority"}
+      == {"Bexar", "Medina", "Uvalde", "Atascosa", "Comal", "Caldwell", "Hays", "Guadalupe"},
+      f"GMA 10's Edwards (BFZ) non-relevant designation reaches the eight counties the Authority's own "
+      f"approved plan names — not the ten the polygon intersect finds, and not TWDB's count of seven "
+      f"({sorted({r['county'] for r in _dcnr if r['authority'] == 'Edwards Aquifer Authority'})})")
+
 if os.path.exists(_dcc.PATH):
     _dcm = _dcc.meta()
     _dcbo = _dcc.county("Bosque") or {}
@@ -9530,6 +9562,29 @@ if os.path.exists(_dcc.PATH):
               == ["Fort Bend", "Galveston", "Harris"],
           f"the committed store carries GMA 8's county table as the document prints it, and no GMA 15 row landed on "
           f"Jasper County ({ {k: _dcm.get(k) for k in ('county_scale_rows', 'county_scale_counties', 'area_wide_rows', 'area_wide_counties')} })")
+
+
+if os.path.exists(_dcc.PATH):
+    # GMA 10: the half of the Trinity condition TWDB's summary sheet does not print,
+    # and the exclusions the sentence itself states.
+    _dcmed = {r["aquifer"]: r for r in (_dcc.county("Medina") or {}).get("area_wide", [])}
+    _dctri = _dcmed.get("Trinity") or {}
+    _dcbex = [r for r in (_dcc.county("Bexar") or {}).get("area_wide", []) if r.get("gma") == 10]
+    _dcuv = {r["aquifer"] for r in (_dcc.county("Uvalde") or {}).get("area_wide", []) if r.get("gma") == 10}
+    check("Outside of Uvalde and Bexar Counties" in (_dctri.get("statement") or "")
+          and _dctri.get("counties_excluded") == ["Uvalde", "Bexar"]
+          and _dctri.get("not_in_the_summary_sheet")
+          and not any(r["aquifer"] == "Trinity" and "Outside of" in (r.get("statement") or "")
+                      for r in _dcbex)
+          and "Austin Chalk" in _dcuv and "Leona Gravel" in _dcuv,
+          f"the Trinity clause the summary omits reaches Medina and NOT Bexar, which the sentence excludes "
+          f"by name; Uvalde keeps the conditions its own report names it in "
+          f"({sorted(_dcmed)} | Bexar GMA 10 rows {[r['aquifer'] for r in _dcbex]})")
+    check("NON-RELEVANT for joint planning" in (_dcc.non_relevant("Bexar") or "")
+          and "Edwards Aquifer Authority" in (_dcc.non_relevant("Bexar") or "")
+          and _dcc.non_relevant("Dallam") == "",
+          "a county whose aquifer was declared non-relevant through an authority says so outright, and a "
+          "county with no such designation says nothing")
 
 # ---------------------------------------------------------------- GWDB well construction: screened and open intervals, blank casing, diameter, gravel pack, keyed by state well number
 import gwdbwell as _gwc                                               # noqa: E402
@@ -16980,7 +17035,21 @@ import build_gcd_counties as _gcc                                        # noqa:
 import tempfile as _tf                                                   # noqa: E402
 
 _pe = _gcc.plan_extent()
-check(len(_pe) == 6, f"six districts take their counties from their own management plan ({len(_pe)})")
+# NAMED, NOT COUNTED. This was `len(_pe) == 6` and it failed the moment two more
+# districts were curated, which is the least useful way for a test to fail: a
+# count says a number changed and nothing about whether the right districts are
+# in the file. The names say which.
+check(sorted(v["district"] for v in _pe.values()) == [
+          "Brush Country Groundwater Conservation District",
+          "Culberson County Groundwater Conservation District",
+          "Edwards Aquifer Authority",
+          "Jeff Davis County Underground Water Conservation District",
+          "McMullen Groundwater Conservation District",
+          "Mid-East Texas Groundwater Conservation District",
+          "Plum Creek Conservation District",
+          "San Patricio County Groundwater Conservation District"],
+      f"these districts take their counties from their own management plan "
+      f"({sorted(v['district'] for v in _pe.values())})")
 check(all(v["counties"] and v["quote"] and v["plan_url"] for v in _pe.values()),
       "  every entry carries counties, a verbatim quote and the plan's url")
 _tx = {f["properties"]["name"] for f in json.load(

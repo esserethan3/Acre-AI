@@ -80,6 +80,13 @@ class QuoteNotInTheReport(Exception):
     """A curated quote could not be found in the report it cites."""
 
 
+class StatementNotInTheSummary(Exception):
+    """A curated statement is not what TWDB's adopted summary sheet prints."""
+
+
+DFC = os.path.join(ROOT, "data", "water", "dfc_2021.json")
+
+
 # ---------------------------------------------------------------- declarations
 # Each entry names ONE table in ONE report and says exactly what it looks like.
 # `banner` is the literal line the table prints above its header, which is what
@@ -501,12 +508,38 @@ def area_wide(path: str = AREA_WIDE, verify: bool = True) -> list:
     import yaml
     with open(path, encoding="utf-8") as fh:
         spec = yaml.safe_load(fh) or {}
+
+    # THE STATEMENT AND THE EXTENT COME FROM DIFFERENT DOCUMENTS, so they are
+    # checked against different documents. Where an entry sets
+    # statement_from_store, its quote is what TWDB's ADOPTED SUMMARY SHEET
+    # prints, and it is verified against data/water/dfc_2021.json rather than
+    # against the report -- the reports wrap those sentences across lines and
+    # hyphenate them, so re-finding them in the report text would fail for a
+    # typesetting reason and say nothing about whether the statement is right.
+    # The extent quote is always checked against the report, because the extent
+    # is the claim the report is being cited for.
+    adopted = {}
+    if os.path.exists(DFC):
+        with open(DFC, encoding="utf-8") as fh:
+            for r in json.load(fh).get("records") or []:
+                if r.get("statement"):
+                    adopted.setdefault((r.get("gma"), norm_ws(r.get("aquifer"))), set()).add(
+                        norm_ws(r["statement"]))
+
     out, cache = [], {}
     for key, e in spec.items():
         rec = dict(e)
         rec["key"] = key
         rec["quote_checked"] = False
         rec["quote_occurrences"] = None
+        if e.get("statement_from_store"):
+            have = adopted.get((e["gma"], norm_ws(e["aquifer"])))
+            if adopted and (not have or norm_ws(e["quote"]) not in have):
+                raise StatementNotInTheSummary(
+                    f"{key}: TWDB's adopted summary for GMA {e['gma']} does not print this statement "
+                    f"for {e['aquifer']}. Either the sheet was reparsed or the statement was mistyped; "
+                    f"both mean the figure below rests on nothing")
+            rec["statement_checked_against"] = "TWDB's adopted per-GMA summary (data/water/dfc_2021.json)"
         f = os.path.join(RAW, e["file"])
         if verify and os.path.exists(f):
             if f not in cache:
@@ -514,7 +547,7 @@ def area_wide(path: str = AREA_WIDE, verify: bool = True) -> list:
             text = cache[f]
             for field in ("quote", "counties_quote", "not_reached_quote"):
                 q = e.get(field)
-                if not q:
+                if not q or (field == "quote" and e.get("statement_from_store")):
                     continue
                 n = text.count(norm_ws(q))
                 if n == 0:
@@ -529,6 +562,70 @@ def area_wide(path: str = AREA_WIDE, verify: bool = True) -> list:
                 f"CHECK, not a failed one.")
         out.append(rec)
     return out
+
+
+def non_relevant_by_district(cross: str = None) -> tuple:
+    """Non-relevant designations whose Location names a DISTRICT, given counties.
+
+    A management area may declare part of a relevant aquifer NON-RELEVANT for
+    joint planning, and then no desired future condition is adopted for it. That
+    is a real finding about a tract -- there is nothing to comply with, and the
+    reason is on the record -- but the site line only ever showed it when the
+    designation's Location named the COUNTY. GMA 10's says "Edwards Aquifer
+    Authority", and the answer it carries is the one a reader over the Edwards in
+    Bexar County most needs: the Authority "has a unique role in management of
+    the Edwards (BFZ) Aquifer and legislative exemptions from the joint planning
+    process".
+
+    THE RULE IS NARROW ON PURPOSE. A Location is split on semicolons and a part
+    is accepted only when the WHOLE part normalises to a district this project
+    can already resolve -- one whose polygon intersect and TWDB's own county
+    count agree, or whose own approved management plan names its counties. No
+    substring matching, because "Hill County UWCD" inside a longer phrase is not
+    a statement that the phrase is about that district.
+
+    AND A LOCATION THAT BEGINS "Outside of" IS REFUSED OUTRIGHT. There the named
+    districts are exactly where the designation does NOT apply, so resolving
+    their counties would attach the finding to the counties it excludes -- the
+    one error in this whole area that would invert a fact rather than blur it.
+    """
+    import build_gcd_counties as g
+    with open(g.OUT, encoding="utf-8") as fh:
+        ds = json.load(fh)["districts"]
+    plans = g.plan_extent()
+    with open(DFC, encoding="utf-8") as fh:
+        recs = json.load(fh)["records"]
+    rows, refused = [], []
+    for r in recs:
+        if r.get("table") != "non_relevant":
+            continue
+        loc = (r.get("location") or "").strip()
+        if not loc:
+            continue
+        if re.match(r"(?i)\s*outside\s+of\b", loc):
+            refused.append({"gma": r.get("gma"), "aquifer": r.get("aquifer"), "location": loc,
+                            "refused_because": ("the Location says OUTSIDE of these districts, so their "
+                                                "counties are where the designation does not apply")})
+            continue
+        for part in [p.strip() for p in loc.split(";")]:
+            key = g.norm(part)
+            d = ds.get(key)
+            p = plans.get(key)
+            if d and d.get("agrees_with_twdb") and d.get("counties"):
+                cs, how = d["counties"], (f"{d['name']}'s own published boundary intersected with county "
+                                          f"boundaries; TWDB's own count for it "
+                                          f"({d['twdb_county_count']}) agrees")
+            elif p:
+                cs, how = p["counties"], (f"quoted from {p['district']}'s own TWDB-approved management "
+                                          f"plan ({p['plan_year']}): \u201c{p['quote']}\u201d")
+            else:
+                continue
+            for c in cs:
+                rows.append({"county": c, "gma": r.get("gma"), "aquifer": r.get("aquifer"),
+                             "authority": part, "how_the_counties_were_resolved": how,
+                             "justification": r.get("justification"),
+                             "location_as_printed": loc, "page": r.get("page"), "file": r.get("file")})
+    return rows, refused
 
 
 def build(out: str = OUT) -> dict:
@@ -550,8 +647,23 @@ def build(out: str = OUT) -> dict:
     shares, narrow = gma_counties()
     area_rows = []
     for e in aw:
-        if e.get("counties_basis") == "named_in_the_report":
+        basis = e.get("counties_basis")
+        if basis == "named_in_the_report":
             cs = [{"county": c, "share_of_county": None} for c in e.get("counties") or []]
+        elif basis == "gma_boundary_intersect_minus_named_exclusions":
+            # The condition states its own exclusions -- "Outside of Uvalde and
+            # Bexar Counties" -- so the counties it reaches are the management
+            # area's, less the ones it names. The exclusions are taken from the
+            # sentence, never inferred, and a name that is not a county of that
+            # area stops the run rather than being dropped quietly.
+            drop = {ckey(c) for c in e.get("counties_excluded") or []}
+            have = {ckey(h["county"]) for h in shares.get(e["gma"]) or []}
+            missing = sorted(c for c in (e.get("counties_excluded") or []) if ckey(c) not in have)
+            if missing:
+                raise TableNotAsDeclared(
+                    f"{e['key']}: excludes {missing}, which the boundary intersect does not place in "
+                    f"GMA {e['gma']} at all")
+            cs = [h for h in (shares.get(e["gma"]) or []) if ckey(h["county"]) not in drop]
         else:
             cs = shares.get(e["gma"]) or []
         for c in cs:
@@ -568,6 +680,12 @@ def build(out: str = OUT) -> dict:
                 "superseded": e.get("superseded"),
                 "limitation_the_report_states": e.get("limitation_the_report_states"),
                 "adopted": e.get("adopted"),
+                "counties_quote": e.get("counties_quote"),
+                "counties_reading": e.get("counties_reading"),
+                "counties_excluded": e.get("counties_excluded"),
+                "not_in_the_summary_sheet": e.get("not_in_the_summary_sheet"),
+                "statement_checked_against": e.get("statement_checked_against"),
+                "boundary_change": e.get("boundary_change"),
             })
     not_reached = []
     for e in aw:
@@ -577,16 +695,22 @@ def build(out: str = OUT) -> dict:
                                 "quote": e.get("not_reached_quote"),
                                 "reading": e.get("not_reached_reading")})
 
+    nr_rows, nr_refused = non_relevant_by_district()
+
+    BLANK = {"county_scale": [], "area_wide": [], "not_bound": [], "non_relevant_via_district": []}
     counties: dict = {}
+
+    def slot(name: str) -> dict:
+        return counties.setdefault(name, {k: list(v) for k, v in BLANK.items()})
+
     for r in rows:
-        counties.setdefault(r["county"], {"county_scale": [], "area_wide": [], "not_bound": []})
-        counties[r["county"]]["county_scale"].append(r)
+        slot(r["county"])["county_scale"].append(r)
     for r in area_rows:
-        counties.setdefault(r["county"], {"county_scale": [], "area_wide": [], "not_bound": []})
-        counties[r["county"]]["area_wide"].append(r)
+        slot(r["county"])["area_wide"].append(r)
     for r in not_reached:
-        counties.setdefault(r["county"], {"county_scale": [], "area_wide": [], "not_bound": []})
-        counties[r["county"]]["not_bound"].append(r)
+        slot(r["county"])["not_bound"].append(r)
+    for r in nr_rows:
+        slot(r["county"])["non_relevant_via_district"].append(r)
 
     meta = {
         "version": VERSION,
@@ -631,6 +755,22 @@ def build(out: str = OUT) -> dict:
         "gma_15_gma_wide_ceiling": GMA15["gma_wide_beside_it"],
         "gma_15_evaluation_factors": GMA15["evaluation_factors"],
         "counties_an_area_wide_condition_does_not_reach": not_reached,
+        "non_relevant_designations_naming_a_district": {
+            "rows": len(nr_rows),
+            "counties": len({r["county"] for r in nr_rows}),
+            "what_this_is": (
+                "a management area may declare part of a relevant aquifer NON-RELEVANT for joint "
+                "planning, and then no desired future condition is adopted for it. Where the "
+                "designation's Location names a DISTRICT rather than a county, nothing reached the "
+                "county before. GMA 10's Edwards (BFZ) designation names the Edwards Aquifer "
+                "Authority, and its justification is the answer a reader over the Edwards in Bexar "
+                "County most needs."),
+            "a_location_that_says_outside_is_refused": (
+                "where a Location begins \u201cOutside of\u201d, the districts it names are exactly "
+                "where the designation does NOT apply. Resolving their counties would attach the "
+                "finding to the counties it excludes, which would invert a fact rather than blur it."),
+            "refused": nr_refused,
+        },
         "how_an_area_wide_conditions_counties_were_found": (
             f"from the report's own list of counties where it gives one, and otherwise by "
             f"intersecting TWDB's published management-area boundary with county boundaries, "

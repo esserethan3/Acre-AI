@@ -14945,6 +14945,44 @@ _unfetchable = [(d["name"], p["url"]) for d in _dir_now2
 check(not _unfetchable,
       f"and no management-plan url in the directory is one nothing could fetch ({_unfetchable[:2]})")
 
+# THE SECOND DEFECT IN THE SAME PARSE, found 2026-09-18 by checking TWDB's page
+# instead of trusting this project's reading of it. Every district nests its
+# plan items in an inner <ul> under the "Management Plans" sub-group heading --
+# except Sterling County UWCD, whose block omits that <ul> and writes the <li>
+# items directly. The rule required the <ul>, matched nothing, and reported a
+# district with SEVEN listed plans, the current one approved 08/07/2023, as
+# having none. Nothing raised; the count was just zero, which is how this kind
+# of defect hides. Both shapes are exercised here because a fix for one that
+# broke the other would be invisible in the same way.
+_gcd_nested = ('<li class="sub-group">Management Plans<ul>'
+               '<li><a href="/groundwater/docs/GCD/x/x2021.pdf">2021 Plan</a> - Date Approved: 08/17/2021</li>'
+               '<li>2026 Plan - Date Due: 08/17/2026</li></ul></li>')
+_gcd_flat = ('<li class="sub-group">Management Plans'
+             '<li><a href="/groundwater/docs/GCD/y/y2023.pdf">2023 Plan</a> - Date Approved: 08/07/2023</li>'
+             '<li>2023 Plan - Date Due: 08/07/2028</li></li>')
+_gcd_two = ('<li class="sub-group">Legislation<ul><li><a href="/a">House Bill 1</a> ; Chapter 2</li></ul></li>'
+            + _gcd_flat)
+check(len(_gcdb._items(_gcdb._sub_group(_gcd_nested, "Management Plan"))) == 2
+      and len(_gcdb._items(_gcdb._sub_group(_gcd_flat, "Management Plan"))) == 2
+      and len(_gcdb._items(_gcdb._sub_group(_gcd_two, "Management Plan"))) == 2
+      and len(_gcdb._items(_gcdb._sub_group(_gcd_two, "Legislation"))) == 1,
+      "a sub-group's items are read whether or not the source nested them in a <ul>, and a preceding "
+      "sub-group does not bleed into the one after it")
+_gcd_st = [d for d in _dir_now2 if d["name"].startswith("Sterling County Underground")]
+check(_gcd_st and len(_gcd_st[0]["management_plans"]) >= 7
+      and any(p.get("year") == 2023 and p.get("state") == "approved" and p.get("url")
+              for p in _gcd_st[0]["management_plans"]),
+      f"and the district that defect hid now carries its listed plans, the current one approved in 2023 "
+      f"({len(_gcd_st[0]['management_plans']) if _gcd_st else 'absent'})")
+# The two subsidence districts are the opposite case and must stay the opposite
+# case: a plan LISTED, approved, and published as no file at all. Counting that
+# as "no plan listed" was the other half of what this entry got wrong.
+_gcd_sub = {d["name"]: d for d in _dir_now2 if d.get("kind") != "groundwater conservation district"}
+check(all(d["management_plans"] and not any(p.get("url") for p in d["management_plans"])
+          for n, d in _gcd_sub.items() if "Subsidence" in n),
+      f"the subsidence districts list an approved plan with no file, which is not the same as listing none "
+      f"({ {n: [(p.get('year'), bool(p.get('url'))) for p in d['management_plans']] for n, d in _gcd_sub.items() if 'Subsidence' in n} })")
+
 # The retention rule itself, on fixtures, because the on-disk consequence
 # CANNOT be checked on a clean checkout — data/water/raw/ is gitignored, so the
 # archives are absent there by design, and a check that skips itself proves
@@ -17238,8 +17276,15 @@ check(all(r["chars_per_page"] >= _ocr["meta"]["dpi"] / 300 * 100 for r in _od.va
 # THE FIFTH COUNT IS SEPARATE. The fetcher's own store must be untouched by this.
 _mp = json.load(open(os.path.join(_REPO, "data", "water", "district_mgmt_plans.json"),
                      encoding="utf-8"))
-check(_mp["meta"]["plan_read"] == 90 and _mp["meta"]["plan_fetched"] == 98,
-      f"  the fetcher still counts 90 read of 98 fetched ({_mp['meta']['plan_read']})")
+# A RELATION, NOT TWO LITERALS. This read `plan_read == 90 and plan_fetched == 98`
+# and broke the moment a ninety-ninth plan was found, which says nothing about
+# whether OCR leaked into the read count. What must hold is that every plan the
+# fetcher FETCHED but could not READ is exactly one of the ones OCR covered --
+# so the gap between the two counts is the OCR set, no larger and no smaller.
+check(_mp["meta"]["plan_fetched"] - _mp["meta"]["plan_read"] == _om["read_by_ocr"],
+      f"  the plans the fetcher could not read are exactly the ones OCR covered "
+      f"({_mp['meta']['plan_fetched']} fetched, {_mp['meta']['plan_read']} read, "
+      f"{_om['read_by_ocr']} by OCR)")
 check(all(not _mp["districts"][n].get("read") for n in _od),
       "  and none of the eight has become `read` there: OCR is a fifth count, not a promotion")
 check("has not had its text layer read" in _om["read_by_ocr_is_a_fifth_count"],

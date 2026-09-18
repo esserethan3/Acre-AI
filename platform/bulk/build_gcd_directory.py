@@ -73,10 +73,28 @@ def _links(frag: str) -> list[tuple[str, str]]:
 
 
 def _sub_group(content: str, label: str) -> str:
-    """The <ul> that follows a `class="sub-group"` item whose text starts with label."""
-    for m in re.finditer(r'<li class="sub-group">\s*([^<]*)<ul>(.*?)</ul>', content, re.S):
-        if m.group(1).strip().lower().startswith(label.lower()):
-            return m.group(2)
+    """The items under a `class="sub-group"` heading whose text starts with label.
+
+    MOST BLOCKS NEST THEIR ITEMS IN A <ul>; STERLING'S DOES NOT. TWDB's own page
+    writes Sterling County UWCD's Management Plans as bare <li> items directly
+    under the sub-group heading, with no inner list at all, and an earlier
+    version of this function required the <ul>. It found nothing, and the
+    district came out with an empty plan list while TWDB was listing seven plans
+    including a 2023 one approved on 08/07/2023. A malformed block in the source
+    is not the same as an absent one, and the difference was invisible: nothing
+    failed, the count was simply zero.
+
+    So the span is taken from the heading to the NEXT sub-group heading or the
+    end of the block, and the inner <ul> is used when there is one. Both shapes
+    then read the same, and neither can silently return nothing.
+    """
+    for m in re.finditer(r'<li class="sub-group">\s*([^<]*)(.*?)'
+                         r'(?=<li class="sub-group">|\Z)', content, re.S):
+        if not m.group(1).strip().lower().startswith(label.lower()):
+            continue
+        span = m.group(2)
+        inner = re.search(r"<ul>(.*?)</ul>", span, re.S)
+        return inner.group(1) if inner else span
     return ""
 
 

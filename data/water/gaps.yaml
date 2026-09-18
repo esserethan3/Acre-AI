@@ -307,18 +307,37 @@ datasets:
     state: PARTIAL
     gap: source_absence
     why: >
-      Counted at district level rather than against 254: of the 101 authorities, 98 have a TWDB-approved
-      management plan listed, all 98 were fetched, and 90 were READ from the document's own text layer.
-      The 217 counties in this column are the ones those 90 plans reach. THE EIGHT THAT COULD NOT BE READ
-      NOW HAVE BEEN, by OCR, and they are counted in district_mgmt_plan_read_by_ocr rather than added here,
-      because text a machine read off a picture is not the document's own text. What is left is three
-      authorities with no plan listed at all.
+      Counted at district level rather than against 254: of the 101 authorities, 99 have a TWDB-approved
+      management plan listed, all 99 were fetched, and 91 were READ from the document's own text layer. The
+      counties in this column are the ones those plans reach. THE EIGHT THAT COULD NOT BE READ HAVE BEEN, by
+      OCR, and they are counted in district_mgmt_plan_read_by_ocr rather than added here, because text a
+      machine read off a picture is not the document's own text.
+    corrected_2026_09_18: >
+      THE ENTRY SAID "three authorities with no plan listed at all" AND THAT WAS WRONG ABOUT ALL THREE.
+      Checking TWDB's page rather than trusting this project's parse of it found two different facts.
+      STERLING COUNTY UWCD WAS A DEFECT HERE, not an absence: TWDB lists seven plans for it, the current one
+      approved 08/07/2023 with the next due 08/07/2028, and the directory parser returned none. The cause is
+      in the source's markup and the parser's dependence on it — every other district nests its plan items in
+      an inner <ul> under the "Management Plans" sub-group heading and Sterling's block omits that <ul>
+      entirely, so a rule that required it matched nothing. Nothing failed and no error was raised; the count
+      was simply zero, which is the way this kind of defect hides. The rule now takes the span from the
+      heading to the next sub-group and uses the inner list only when there is one, and the rebuild moved
+      exactly one field across all 101 authorities. Sterling's 2023 plan is now fetched and read: 118 pages,
+      245,096 characters, 2,077 a page.
+      THE OTHER TWO ARE NOT CONSERVATION DISTRICTS. The Fort Bend and Harris-Galveston Subsidence Districts
+      are classed by TWDB itself as "other groundwater authority", not as groundwater conservation districts,
+      and each DOES have a plan listed — a 1998 plan, approved 08/24/1998 and 08/14/1998 — printed with no
+      link and no file. So the fact is not "no plan listed" but "a plan listed, approved, and not published",
+      and there is nothing to fetch. It fits what GMA 14's explanatory report says about the same two
+      districts: they were created by the Legislature to end or prevent subsidence and are not bound by the
+      joint-planning process the Chapter 36 districts follow.
     next: >
-      For the 3 with no plan listed, check whether TWDB lists one now before concluding the district has
-      none — a plan a district still owes the Board is listed with no file and must never be counted as
-      held. Do not collapse the counts: the store keeps LISTED, FETCHED, READ and RULES_EMBEDDED as four
-      separate numbers and READ_BY_OCR as a fifth, so that treating a fetched plan as a read one, or an
-      OCR'd one as a read one, stays visible.
+      Nothing to acquire. The two subsidence districts' 1998 plans are listed without files and a records
+      request would be the only route to them; that is a question for a person, not a fetcher, and their own
+      regulatory programmes are already held in district_rules.yaml and district_orders.json, which is where
+      what governs pumping in Harris, Galveston and Fort Bend actually lives. Do not collapse the counts: the
+      store keeps LISTED, FETCHED, READ and RULES_EMBEDDED as four separate numbers and READ_BY_OCR as a
+      fifth, so that treating a fetched plan as a read one, or an OCR'd one as a read one, stays visible.
   district_mgmt_plan_read_by_ocr:
     state: MEASURE
     gap: source_absence

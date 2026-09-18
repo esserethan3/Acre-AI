@@ -267,20 +267,20 @@ stores_outside_data_water:
       well. An intermediate between the tables and the pass, kept so the stamp does not rebuild it.
     note: "an intermediate, read by the pass that stamps the parcel"
   gwdb/parameters.json:
-    state: PARTIAL
-    gap: rendering
+    state: COMPLETE
     why: >
-      The Groundwater Database's own parameter dictionary: 688 constituent codes, each with the
-      description TWDB publishes for it, the units its results are reported in, and how many results
-      exist. NOTHING READS IT. The chemistry panel renders 14 analytes built from 28 of these codes, so a
-      reader sees total dissolved solids, chloride, sulfate, hardness, arsenic, nitrate and eight others —
-      and cannot learn from anything on the page that the database holds results for 660 more constituents
-      at the same wells, or which.
-    next: >
-      Let the chemistry clause name what else was measured at the nearest well beyond the rendered panel,
-      taking each constituent's name and units from this dictionary rather than from a hand-written map,
-      and keeping the panel's existing discipline: a nondetect stays a nondetect, a detection limit is
-      never printed as a measurement, and the sample date and depth context travel with every value.
+      The Groundwater Database's own parameter dictionary: 688 constituent codes, each with the description
+      TWDB publishes for it, the units its results are reported in, and how many results exist. IT WAS READ
+      BY NOTHING, which this page recorded as a rendering gap on 2026-09-18 — the panel showed 14 analytes
+      built from 29 codes and no reader could learn that results existed for 659 more at the same wells.
+      It is now a CONTROL rather than a display: build_gwdb_chemistry.py refuses to build if a code it names
+      is absent from the dictionary (so a typo cannot select nothing and read as "never measured"), and
+      refuses if any unit string the parse carries for a code is one the dictionary does not publish for that
+      code — which checks the parse against the source's own summary of itself. The published description and
+      units travel into the store's published_by_the_source so a reader sees the agency's words. A second
+      tier of 19 analytes from 32 more codes now renders, and every well states how many constituents are
+      still not shown.
+    note: "read as a control on the parse, and as the source of the published names and units"
   pws/pws.json:
     state: NOT_APPLICABLE
     why: >

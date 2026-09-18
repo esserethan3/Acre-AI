@@ -1540,7 +1540,7 @@ of one.
 
 **Source.** The `WaterQuality` tables of the TWDB Groundwater Database.
 `build_gwdb_chemistry.py` writes `data/water/gwdb_chemistry.json`: a
-chemistry panel for each of **58,042 wells**, keyed by state well number and
+chemistry panel for each of **58,079 wells**, keyed by state well number and
 read at render time by `gwdbchem.py` off `parcel.gw_quality_well`, the well
 the parcel pass already chose and stamped.
 
@@ -1570,9 +1570,92 @@ downstream can average, rank or print them as measurements by accident, and
 the line reads "arsenic not found above a reporting limit of 2 µg/L". It is
 never written as 2, and it is never written as 0: a non-detect at a 10 µg/L
 limit is not the same evidence as a non-detect at 1 µg/L, and neither is a
-measured zero, which does not occur here. A third state exists for results
-reported absent with no limit stated at all (57 of them), and it is kept
-separate from both.
+measured zero. A third state exists for results reported absent with no limit
+stated at all, and it is kept separate from both.
+
+That paragraph used to end "neither is a measured zero, **which does not occur
+here**". That was wrong, and it was wrong when it was written: **54,955 records
+carry a measured value of exactly zero**. Most are carbonate (50,985), where
+zero is ordinary chemistry rather than an oddity — below about pH 8.3 the
+carbonate ion is essentially absent — but nitrate (1,939), sulfate (412), iron
+(332) and manganese (328) have them too. The store always distinguished the two
+by structure, since a measured zero is a `v` of 0 and a non-detect has no `v` at
+all; it was the prose that denied it. The clause now marks one explicitly, as
+"a measured zero, not a non-detect".
+
+### The second tier: the other constituents
+
+The panel above is fourteen analytes built from twenty-nine parameter codes.
+The database holds **688 parameters**, and 1,629,919 results across 659 of them
+at 57,627 wells reached no reader at all — nothing on the page let a reader
+learn that the well in front of them had also been sampled for selenium, or
+barium, or silica. Nineteen more analytes from thirty-two more codes are now
+carried, grouped by the question they answer:
+
+| group | analytes | what it decides |
+|---|---|---|
+| the rest of the major-ion analysis | calcium, magnesium, potassium, bicarbonate, carbonate | what the water *is*, and what will scale |
+| treatment and industrial use | silica, strontium, lithium, temperature | silica fouls reverse-osmosis membranes and concentrates in cooling towers, which is often the binding constraint on serving a cooling load |
+| health-based limits not already carried | barium, selenium, chromium, manganese, nitrite, ammonia, lead, copper, vanadium | most are non-detects at most wells, and *that* is the finding |
+| irrigation | percent sodium | beside the sodium adsorption ratio already carried |
+
+They run through the **same** aggregation and the **same** compaction as the
+first tier, so the censored-result discipline above applies to them without
+being restated. After both tiers each well still says how many *other*
+constituents TWDB holds for it, so the list cannot be mistaken for the sample.
+
+**Residual sodium carbonate is deliberately excluded** even though 98,438
+results on 51,745 wells make it one of the most-measured parameters in the
+database. All 98,913 of its rows carry an empty unit string and the parameter
+dictionary states no unit for it either. It is conventionally meq/L — but a
+convention is not the source, and an irrigation figure whose unit we supplied
+ourselves could not support a decision. It is counted among the other
+constituents instead, so the well still says it was measured.
+
+**`parameters.json` became a control rather than a display.** The database
+publishes its own dictionary of all 688 codes, with the description, the units
+and the row count for each; until now nothing read it, which the gap inventory
+recorded as a rendering gap. The build now **refuses** if a code it names is
+absent from that dictionary — so a typo in a parameter code cannot quietly
+select nothing and read as "the analyte was never measured" — and **refuses**
+if any unit string the parse carries for a code is one the dictionary does not
+publish for it, which checks the parse against the source's own summary of
+itself. The agency's description and units travel into the store beside our
+labels.
+
+**An action level is not an MCL.** Lead's 15 µg/L and copper's 1,300 µg/L come
+from the Lead and Copper Rule: they are measured at a consumer's tap, after
+treatment and after the water has stood in a building's own plumbing, and a
+system exceeds one when more than a tenth of its sampled taps are above it. A
+raw sample from a well in the ground is not that measurement and cannot exceed
+that level, so it is offered as context for treatment and never listed as an
+exceedance. Fixing this exposed a related defect: the exceedance code took the
+*threshold* from one standard and the *wording* from the analyte's kind, so
+copper — which has both a secondary standard of 1,000 and an action level —
+would have had its taste-and-staining threshold announced as a "primary MCL
+(health-based)". Threshold and description now travel together.
+
+**Where the source disagrees with itself, both numbers are printed.** Well
+0764914's barium runs 268–453 µg/L across fifteen samples and its most recent
+row — the one the "latest informative result" rule selects — reads 0.4655. That
+looks like milligrams recorded in a microgram column, since 0.4655 mg/L is
+465.5 µg/L and lands exactly where the series sits. But "looks like" is not a
+measurement, and multiplying somebody's published number by a thousand because
+it would then look right is inventing data. **379 records** carry the flag,
+concentrated in the trace metals where that slip is the obvious explanation
+(lithium, strontium, boron, iron, lead). The published value is kept exactly as
+TWDB gives it, the well's own median is printed beside it, and the clause says
+the two disagree. A flagged value is also never reported as exceeding a
+standard: "above the limit" asserted off a number the well's own other samples
+deny would be the worst kind of false finding.
+
+**Some published reporting limits are implausibly small** — 6,239 of the
+395,245 censored µg/L rows state a limit below 0.01 µg/L. They are printed as
+the limits they are, at full precision. The formatter used to round every value
+below 1 to two decimals, which turned a copper result of 0.0021 µg/L into "0"
+and a chromium reporting limit of 0.0004 into "a reporting limit of 0" — a
+trace measurement reading as an absolute absence, produced by the page's own
+formatter rather than by its data.
 
 **Only a measured value can exceed a standard.** A reporting limit sitting
 above a standard means the laboratory could not have seen an exceedance, not

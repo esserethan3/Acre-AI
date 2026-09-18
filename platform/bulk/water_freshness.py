@@ -256,17 +256,26 @@ def rows(today: _dt.date | None = None) -> tuple[list[dict], dict]:
                     "version": m.get("version", ""),
                     "failures": fails.get(key) or fails.get(key.replace("_", "")) or {}})
     out.sort(key=lambda r: (ORDER.index(r["status"]) if r["status"] in ORDER else 0, r["store"]))
-    files = on_disk()
+    # DETERMINISTIC NUMBERS ONLY IN THIS PAGE. An earlier version printed how
+    # many store files were on disk, and that is a property of the machine: six
+    # of the estate's files are gitignored, so CI counts 83 where this container
+    # counts 89, and the doc-drift check -- which exists precisely to stop a page
+    # CI cannot reproduce -- went red. What the declarations NAME is the same
+    # everywhere, because the declarations are committed. The disk is still
+    # walked, but only to refuse the build; it never reaches the page.
+    named = len({f for name, d in decl["stores"].items()
+                 for f in [name] + list((d or {}).get("also_files") or ())})
     meta = {"built": today.isoformat(), "declarations": DECL.replace(ROOT + os.sep, ""),
             "stores": len(out),
-            "store_files_on_disk": len(files),
-            "files_covered_by_a_declaration": len(files) - len(undeclared(decl["stores"])),
+            "files_the_declarations_name": named,
             "why_the_two_counts_differ": (
                 "a declaration is an ACQUISITION and a file is a file. One pull often lands as "
                 "several: the GWDB download is seven files under data/gwdb/, and declaring each "
-                "would report seven sources where there is one. Every file is accounted for either "
-                "by its own declaration or by another declaration's also_files, and the builder "
-                "refuses to write this page while any file is not."), "by_status": dict(Counter(r["status"] for r in out)),
+                "would report seven sources where there is one. Every store file the estate holds is "
+                "accounted for either by its own declaration or by another declaration's also_files, "
+                "and the builder walks the disk and refuses to write this page while any file is "
+                "not. How many of those files a given checkout actually has varies -- several are "
+                "gitignored -- so this page counts what the declarations name, which does not."), "by_status": dict(Counter(r["status"] for r in out)),
             "failures_read_from": (
                 "the fetchers' own manifests under data/water/raw/, which are not in git; where they are "
                 "absent the failures recorded in this file at the last build are carried forward, so a "
@@ -294,9 +303,8 @@ def render(rs: list[dict], meta: dict) -> str:
     A("A store can be retrieved today and still hold data that ends in 2024. A recheck interval is this "
       "platform's decision about how often to look; it is not a promise by the source, and for several "
       "sources it is deliberately far longer than the source's own cadence.\n\n"
-      f"**Every store file on disk is accounted for.** {meta['store_files_on_disk']} files, "
-      f"{meta['files_covered_by_a_declaration']} covered by a declaration, {meta['stores']} declarations — "
-      f"{meta['why_the_two_counts_differ']} "
+      f"**Every store file in the estate is accounted for.** {meta['stores']} declarations naming "
+      f"{meta['files_the_declarations_name']} files — {meta['why_the_two_counts_differ']} "
       f"An undeclared file stops this page being written rather than being left out of it.")
     A("")
     A("| Status | Stores | Meaning |")

@@ -16394,8 +16394,19 @@ check("data/mag/mag_2021.csv" in _erows,
 check(_erows["data/mag/mag_2021.csv"]["reaches_a_reader"] and
       "mag.py" in (_erows["data/mag/mag_2021.csv"]["rendered_by"] or []),
       "  and is recorded as reaching a reader through mag.py, measured rather than asserted")
-check(len(_erows) == len(_estate),
-      f"  every one of the {len(_estate)} files in the water directories outside data/water/ has a row")
+# SUBSET, NOT EQUALITY. gaps.json is committed from an environment where the
+# whole estate is on disk; a checkout without the data holds four of these ten
+# files, because the GWDB parquet and the 191 MB well register are gitignored on
+# purpose. Comparing the committed count against THIS machine's disk asserted
+# that every checkout carries every dataset, which is false by design and is
+# what turned this check red in CI while it was green here.
+_unrowed = [f for f in _estate if "data/" + f not in _erows
+            and f not in {(r.get("store") or "").split(" via ")[0] for r in _gj["datasets"]}]
+check(not _unrowed,
+      f"every water file present on this machine outside data/water/ has a row or is a matrix store ({_unrowed})")
+check(_gj["meta"]["declared_but_not_on_disk"]["stores"] == [],
+      "  and the committed inventory, built where the whole estate IS on disk, declares nothing that is missing "
+      "— which is the check that absence here would otherwise hide")
 check("data/gwdb/wells.parquet" in _erows and _erows["data/gwdb/wells.parquet"]["in_the_county_matrix_as"],
       "  a file that IS a matrix store is named as one rather than declared twice")
 
@@ -16419,8 +16430,11 @@ check("disposal.py" in _probe["disposal_wells.json"]["render"],
 _ovw = {o["layer"] for o in _gj["water_overlays"]}
 _ovn = set(_gj["overlays_that_are_not_water"])
 _ovdisk = set(_bwg.overlay_names())
-check(_ovw | _ovn == _ovdisk and not (_ovw & _ovn),
-      f"every one of the {len(_ovdisk)} overlays on disk is classified water or not-water, exactly once")
+check(_ovdisk <= (_ovw | _ovn) and not (_ovw & _ovn),
+      f"every one of the {len(_ovdisk)} overlays on THIS machine is classified water or not-water, exactly once")
+check(_gj["meta"]["declared_but_not_on_disk"]["overlays"] == [],
+      "  and the committed inventory classifies no overlay that is not there (zoning, districts and "
+      "protected_areas are gitignored, so a checkout legitimately has 30 of the 33)")
 check({"aquifers", "gcd", "gma", "pgma", "edwards_zones"} <= _ovw,
       "  the aquifer, district and management-area layers are among the water ones")
 check({"zoning", "school_districts", "military"} <= _ovn,
@@ -16429,19 +16443,37 @@ check(all("reaches_a_reader" not in o for o in _gj["water_overlays"]),
       "  no overlay claims a reader: where() reads every layer without naming it, so the column would be invented")
 
 # The two new refusals, exercised.
-_r4 = _gap_refuses(lambda t: t.replace(
-    "stores_outside_data_water:" + chr(10),
-    "stores_outside_data_water:" + chr(10) + '  zz/nothere.json: {state: COMPLETE, why: "gone"}' + chr(10), 1))
-check("not on disk" in _r4 and "zz/nothere.json" in _r4,
-      "a declaration for a file that is not on disk stops the build and names it")
-_r4b = _gap_refuses(lambda t: t.replace("  mag/mag_2021.csv:" + chr(10), "  mag/zz_gone.csv:" + chr(10), 1))
+# PRESENT AND UNDECLARED IS THE DIRECTION THAT CAN HIDE SOMETHING, and it is the
+# one that refuses. Both are exercised through a substituted disk listing rather
+# than through this machine's files: what the guard must do is the same
+# everywhere, while what is on disk is not, and the first version of these two
+# checks tested the latter.
+def _refuses_with(listing_name, listing, mutate=lambda t: t) -> str:
+    real = getattr(_bwg, listing_name)
+    setattr(_bwg, listing_name, lambda: listing)
+    try:
+        return _gap_refuses(mutate)
+    finally:
+        setattr(_bwg, listing_name, real)
+
+
+_r4 = _refuses_with("estate_files", _bwg.estate_files() + ["mag/zz_undeclared.csv"])
+check("nothing says what they are" in _r4 and "mag/zz_undeclared.csv" in _r4,
+      "a water file present outside data/water/ with no declaration stops the build and is named")
+_r4b = _refuses_with("estate_files", _bwg.estate_files(),
+                     lambda t: t.replace("  mag/mag_2021.csv:" + chr(10), "  mag/zz_gone.csv:" + chr(10), 1))
 check("nothing says what they are" in _r4b and "mag/mag_2021.csv" in _r4b,
-      "  and deleting a declaration cannot hide the file: the undeclared-estate refusal names it first")
-_r5 = _gap_refuses(lambda t: t.replace("    - zoning" + chr(10), "", 1))
-check("does not say whether they are water layers" in _r5 and "zoning" in _r5,
-      "an overlay on disk that is classified neither way stops the build, so a new water layer cannot go unrecorded")
+      "  and deleting a declaration cannot hide the file: the same refusal names it")
+_r5 = _refuses_with("overlay_names", _bwg.overlay_names() + ["zz_new_water_layer"])
+check("does not say whether they are water layers" in _r5 and "zz_new_water_layer" in _r5,
+      "an overlay present and classified neither way stops the build, so a new water layer cannot go unrecorded")
 check(open(_declp, encoding="utf-8").read() == _orig,
-      "  ...and gaps.yaml is byte-identical after both, as with the first three refusals")
+      "  ...and gaps.yaml is byte-identical after all three, as with the first three refusals")
+# DECLARED AND ABSENT DOES NOT REFUSE, because most of this estate is gitignored
+# and a checkout without it is normal rather than broken.
+_ok = _refuses_with("estate_files", [f for f in _bwg.estate_files() if f != "mag/mag_2021.csv"])
+check(_ok == "", "a declared file being absent does NOT stop the build — it is recorded, so a checkout "
+                 "without the data can still run this builder")
 
 # What the MAG row actually says about its 26 absent counties, which is the
 # difference between "we are missing 26 counties" and "the source has none".

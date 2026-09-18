@@ -243,12 +243,17 @@ def build(out_md: str = OUT_MD, out_json: str = OUT_JSON) -> dict:
             "data/water/ and nothing says what they are. Declare each under gaps.yaml's "
             "stores_outside_data_water, or point a county-matrix dataset at it — "
             f"{', '.join(undeclared_estate)}")
-    stale_estate = [k for k in estate if k not in set(on_disk)]
-    if stale_estate:
-        raise SystemExit(
-            "REFUSING to write the gap inventory: these are declared under "
-            "stores_outside_data_water but are not on disk, so the declaration describes "
-            f"something that is not there — {', '.join(stale_estate)}")
+    # DECLARED AND NOT PRESENT IS NOT A DEFECT, and making it one broke the
+    # build everywhere the data does not live. Most of this estate is gitignored
+    # on purpose -- the GWDB parquet, the 191 MB well register, three of the
+    # overlays -- so a fresh checkout legitimately has four of these ten files
+    # and thirty of the thirty-three overlays. Refusing on absence made this
+    # builder unrunnable in CI, and took three tests with it. The direction that
+    # actually protects anything is the other one: a file PRESENT and undeclared
+    # can be silently omitted, and that still refuses above. Absence is recorded
+    # instead, and the committed gaps.json -- built where the data does live --
+    # is what carries the empty list that proves nothing has rotted.
+    estate_absent = sorted(k for k in estate if k not in set(on_disk))
     for k, d in estate.items():
         if d.get("state") not in STATES:
             raise SystemExit(f"{k}: state {d.get('state')!r} is not one of {STATES}")
@@ -271,11 +276,7 @@ def build(out_md: str = OUT_MD, out_json: str = OUT_JSON) -> dict:
             "REFUSING to write the gap inventory: these overlays are on disk and gaps.yaml does "
             "not say whether they are water layers. Put each under overlays.water with a state, "
             f"or name it under overlays.not_water — {', '.join(unclassified)}")
-    ghost_ov = [n for n in list(ov_water) + list(ov_not) if n not in ov_disk]
-    if ghost_ov:
-        raise SystemExit(
-            "REFUSING to write the gap inventory: these overlays are classified in gaps.yaml but "
-            f"are not on disk — {', '.join(ghost_ov)}")
+    overlays_absent = sorted(n for n in list(ov_water) + list(ov_not) if n not in ov_disk)
     for k, d in ov_water.items():
         if d.get("state") not in STATES:
             raise SystemExit(f"overlay {k}: state {d.get('state')!r} is not one of {STATES}")
@@ -425,6 +426,16 @@ def build(out_md: str = OUT_MD, out_json: str = OUT_JSON) -> dict:
             "made by this page's own builder."),
         "datasets_reaching_no_reader": sorted(r["key"] for r in out_rows if not r["reaches_a_reader"]),
         "water_data_outside_data_water": len(estate_rows),
+        "declared_but_not_on_disk": {"stores": estate_absent, "overlays": overlays_absent},
+        "absence_here_is_not_rot": (
+            "Most of this estate is gitignored on purpose — the GWDB parquet, the 191 MB well register and "
+            "three of the overlays — so a checkout without the data legitimately holds four of the ten files "
+            "and thirty of the thirty-three overlays. A declaration whose file is not present is therefore "
+            "recorded rather than refused; refusing on it made this builder unrunnable wherever the data does "
+            "not live. What still refuses is the direction that can hide something: a file PRESENT with no "
+            "declaration, and an overlay PRESENT that is classified neither way. This list is empty in the "
+            "committed gaps.json, which is built where the whole estate is on disk, and that is what shows "
+            "nothing has rotted."),
         "water_overlays": len(overlay_rows),
         "overlays_not_water": len(ov_not),
         "the_scope_of_this_page": (

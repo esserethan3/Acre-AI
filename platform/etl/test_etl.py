@@ -9562,6 +9562,43 @@ if os.path.exists(_pwf.PATH):
           and ("counted in each, so these totals overlap" in _pwcc2) == (_pwmulti > 0),
           "the clause says which of the two counting situations this data is actually in")
 
+    # WHAT A UTILITY TREATS FOR is evidence about its own sources and about
+    # nothing else. The clause is the place a reader would take a statement
+    # about the tract from, so the refusal is asserted on the rendered text.
+    import build_pws_facilities as _pwb                               # noqa: E402
+    check(tuple(_pwb.RAW_WATER_OBJECTIVES) == tuple(_pwf.RAW_WATER_OBJECTIVES),
+          "the builder and the renderer agree on which objectives answer back to something in the water")
+    check(set(_pwf.RAW_WATER_OBJECTIVES) <= set(_pwm["codes"]["TREATMENT_OBJECTIVE_CODE"])
+          and not ({"D", "B", "C", "E", "Z"} & set(_pwf.RAW_WATER_OBJECTIVES)),
+          "every raw-water objective is one EPA defines, and disinfection, its by-products, "
+          "de-chlorination, corrosion control and 'other' are deliberately NOT among them — counting "
+          "them would turn the column into a count of water systems")
+    _pwtob = {o for r in _pws_recs.values() for o in r["treatment_objectives"]}
+    check(_pwtob and _pwtob <= set(_pwm["codes"]["TREATMENT_OBJECTIVE_CODE"]),
+          f"every treatment objective in the store is one EPA's reference table defines ({len(_pwtob)})")
+    check(all(r["treats_a_raw_water_constituent"]
+              == any(o in _pwf.RAW_WATER_OBJECTIVES for o in r["treatment_objectives"])
+              for r in _pws_recs.values()),
+          "the raw-water flag is exactly the presence of one of those objectives, per system")
+    _pwtr = next((k for k, r in _pws_recs.items() if r["treats_a_raw_water_constituent"]), None)
+    _pwtc = _pwf.treatment_clause(_pwtr)
+    check(_pwtr and "THE SOURCES THIS SYSTEM DRAWS" in _pwtc
+          and "not a measurement of the water under this tract" in _pwtc
+          and "would have to be sampled" in _pwtc,
+          f"the treatment clause names the utility's sources as its subject and refuses the reading a "
+          f"buyer would otherwise take ({_pwtc[:70]})")
+    _pwtn = next((k for k, r in _pws_recs.items()
+                  if r["treatment_objectives"] and not r["treats_a_raw_water_constituent"]), None)
+    check(_pwtn and "for nothing else SDWIS records" in _pwf.treatment_clause(_pwtn)
+          and _pwf.treatment_clause("TX9999999") == "",
+          "a system treating for nothing but disinfection says so; an unknown system says nothing")
+    # THE FILTER. TREATMENT has no primacy column and answers a primacy filter
+    # with national rows, so it is selected on a pwsid prefix — which is only
+    # exact if every Texas system id carries it.
+    check(all(str(k).startswith("TX") for k in _pws_recs),
+          "every system in the store has a pwsid beginning TX, which is what makes the prefix filter on "
+          "the treatment table exact rather than approximate")
+
 # ------------------------------------- how much of that closed pool is issued (read_eaa_permits / eaaprogram)
 print("read_eaa_permits: the register's own arithmetic, the base/unrestricted split, and the names it does not carry")
 import read_eaa_permits as _eapm                                     # noqa: E402

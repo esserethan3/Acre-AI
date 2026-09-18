@@ -422,6 +422,49 @@ datasets:
     next: >
       What the seller has agreed to supply, and on what terms, is a contract between two utilities and is
       not in SDWIS. That is a records request to the seller, not an acquisition.
+  pws_treatment_recorded:
+    state: COMPLETE
+    gap: acquisition
+    why: >
+      254 counties and 6,822 active systems for which SDWIS holds at least one treatment record —
+      35,190 records in all, each naming what the step is FOR (13 objectives) and what the step IS (71
+      processes), decoded from EPA's own reference table. A treatment record is the closest thing in any
+      public dataset to a utility's own statement about the water it draws.
+    note: >
+      IT IS A STATEMENT ABOUT THE UTILITY'S SOURCES, NOT ABOUT ANY TRACT, and the site clause says so in
+      those words. A system running iron removal is telling you about its wells; the water under a parcel
+      two miles away is a well that has not been drilled and a sample that has not been taken. This is the
+      same discipline the chemistry lines already apply to a nearby monitoring station.
+      THE FILTER IS A PWSID PREFIX, NOT A PRIMACY CODE, because the TREATMENT table carries no primacy
+      column and answers a PRIMACY_AGENCY_CODE filter with unfiltered national rows and a 200 — the same
+      trap that returned Alabama on a STATE_CODE probe. PWSID/BEGINNING/TX is exact here rather than
+      approximate, and the build checks it rather than trusting it: all 16,594 systems in the Texas
+      inventory have a pwsid beginning "TX", so the prefix selects the primacy set and nothing else.
+    next: >
+      The 71 process codes are stored per system but the clause names only the objectives; which
+      particular process a utility chose (packed-tower aeration against greensand filtration, say) is
+      held and unused. SDWIS also carries LSL_INVENTORY, not read here.
+  pws_treats_a_raw_water_constituent:
+    state: MEASURE
+    gap: source_absence
+    why: >
+      185 counties holding 1,304 active systems that treat for iron, manganese, hardness, inorganics,
+      organics, radionuclides or taste and odour — 915 for iron, 335 for manganese, 251 softening, 255 for
+      inorganics, 139 for organics, 42 for radionuclides. A utility does not install those steps for
+      nothing, so a county where many systems do is a county whose raw water gives them a reason.
+    note: >
+      THE SPLIT IS THE POINT. Disinfection, disinfection by-products control, de-chlorination and
+      corrosion control are run whatever the source — 12,630 systems disinfect — and counting them here
+      would turn the column into a count of water systems. The seven objectives above are the ones that
+      answer back to something in the water. EPA's "Other" objective is deliberately excluded: it names
+      nothing.
+      THE 69 COUNTIES NOT COUNTED ARE NOT MISSING DATA. Every county has systems and 254 of them have
+      treatment records; the 69 are counties where no active system treats for a raw-water constituent,
+      which is a finding about those utilities' sources and not a gap in this project.
+    next: >
+      What a utility treats for is a proxy, and the measurement it stands in for — a sample from a well on
+      the tract — is not a dataset anyone publishes. The nearest measured chemistry stays the evidence
+      line's, with its own distance stated.
   gam_grid_cells:
     state: PARTIAL
     gap: source_absence

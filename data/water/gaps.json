@@ -2,11 +2,11 @@
  "meta": {
   "version": "water-gaps-2",
   "built": "2026-09-18",
-  "datasets": 76,
+  "datasets": 78,
   "by_state": {
    "NOT_APPLICABLE": 34,
-   "MEASURE": 21,
-   "COMPLETE": 15,
+   "MEASURE": 22,
+   "COMPLETE": 16,
    "PARTIAL": 6
   },
   "stores_on_disk": 86,
@@ -1419,6 +1419,44 @@
    "freshness": null
   },
   {
+   "key": "pws_treatment_recorded",
+   "label": "of those, systems SDWIS holds a treatment record for \u2014 what the utility does to its own water, which is not a measurement of the water under any tract",
+   "store": "pws/facilities.json",
+   "counties": 254,
+   "records": 6822,
+   "state": "COMPLETE",
+   "gap": "acquisition",
+   "why": "254 counties and 6,822 active systems for which SDWIS holds at least one treatment record \u2014 35,190 records in all, each naming what the step is FOR (13 objectives) and what the step IS (71 processes), decoded from EPA's own reference table. A treatment record is the closest thing in any public dataset to a utility's own statement about the water it draws.\n",
+   "next": "The 71 process codes are stored per system but the clause names only the objectives; which particular process a utility chose (packed-tower aeration against greensand filtration, say) is held and unused. SDWIS also carries LSL_INVENTORY, not read here.\n",
+   "rendered_by": [
+    "pwsfacilities.py",
+    "sitelines.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": null
+  },
+  {
+   "key": "pws_treats_a_raw_water_constituent",
+   "label": "of those, systems treating for iron, manganese, hardness, inorganics, organics, radionuclides or taste and odour \u2014 steps a utility installs because something is in the water it draws, as against disinfection and corrosion control, which every system runs",
+   "store": "pws/facilities.json",
+   "counties": 185,
+   "records": 1304,
+   "state": "MEASURE",
+   "gap": "source_absence",
+   "why": "185 counties holding 1,304 active systems that treat for iron, manganese, hardness, inorganics, organics, radionuclides or taste and odour \u2014 915 for iron, 335 for manganese, 251 softening, 255 for inorganics, 139 for organics, 42 for radionuclides. A utility does not install those steps for nothing, so a county where many systems do is a county whose raw water gives them a reason.\n",
+   "next": "What a utility treats for is a proxy, and the measurement it stands in for \u2014 a sample from a well on the tract \u2014 is not a dataset anyone publishes. The nearest measured chemistry stays the evidence line's, with its own distance stated.\n",
+   "rendered_by": [
+    "pwsfacilities.py",
+    "sitelines.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": null
+  },
+  {
    "key": "sso_reported",
    "label": "counties with a sanitary sewer overflow reported to TCEQ",
    "store": "sso.json",
@@ -1605,7 +1643,9 @@
    "path": "data/pws/facilities.json",
    "in_the_county_matrix_as": [
     "pws_facility_systems",
-    "pws_systems_that_only_buy"
+    "pws_systems_that_only_buy",
+    "pws_treatment_recorded",
+    "pws_treats_a_raw_water_constituent"
    ],
    "state": "COMPLETE",
    "gap": null,

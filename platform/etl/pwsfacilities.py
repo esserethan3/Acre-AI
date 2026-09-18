@@ -94,7 +94,7 @@ def clause(pwsid) -> str:
                f"load here could be served is the SELLER's question and not this utility's")
         if counted:
             out += f" (it operates {counted} of its own)"
-        return out + _not_capacity()
+        return out + _not_capacity() + treatment_clause(pwsid)
 
     if not counted and not rec.get("own_source_facilities_active"):
         return ""
@@ -121,7 +121,42 @@ def clause(pwsid) -> str:
     if rec.get("facilities_inactive"):
         out += (f"; {rec['facilities_inactive']} further facilit"
                 f"{'y is' if rec['facilities_inactive'] == 1 else 'ies are'} recorded inactive")
-    return out + _not_capacity()
+    return out + _not_capacity() + treatment_clause(pwsid)
+
+
+# Objectives a utility installs because something is in the water, as against the
+# ones every system runs whatever its source. Kept in step with the builder's own
+# RAW_WATER_OBJECTIVES; a test asserts the two lists agree.
+RAW_WATER_OBJECTIVES = ("F", "M", "S", "I", "O", "R", "T")
+
+
+def treatment_clause(pwsid) -> str:
+    """What this utility treats its OWN water for.
+
+    A system running iron removal and softening is saying something real about
+    the sources it draws. It is saying nothing whatever about the water under a
+    particular tract, which is the reading a buyer would otherwise take, so the
+    clause names the utility as the subject and says what it is not.
+    """
+    rec = system(pwsid)
+    if not rec:
+        return ""
+    objs = rec.get("treatment_objectives") or {}
+    if not objs:
+        return ""
+    words = (meta().get("codes") or {}).get("TREATMENT_OBJECTIVE_CODE") or {}
+    raw = [words.get(o, o).lower() for o in sorted(objs) if o in RAW_WATER_OBJECTIVES]
+    other = [words.get(o, o).lower() for o in sorted(objs) if o not in RAW_WATER_OBJECTIVES]
+    if not raw:
+        return (f"; it treats for {', '.join(other)} and for nothing else SDWIS records — no iron, "
+                f"manganese, hardness, inorganics, organics, radionuclides or taste-and-odour step is "
+                f"on its record, which is a statement about this utility's own sources and not about "
+                f"the water under this tract")
+    return (f"; the utility treats its own water for {', '.join(raw)}"
+            + (f" (and for {', '.join(other)})" if other else "")
+            + " — a utility does not install those steps for nothing, so this is real evidence about "
+              "THE SOURCES THIS SYSTEM DRAWS. It is not a measurement of the water under this tract, "
+              "and a well here would have to be sampled to say anything about that")
 
 
 def _not_capacity() -> str:

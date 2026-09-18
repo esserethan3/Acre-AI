@@ -15515,6 +15515,61 @@ if os.path.exists(_wamp):
              if m.get("flow_series_at_points_the_deck_does_not_declare")]
     check(not _orph, f"no flow series is kept for a point the deck never declared ({_orph})")
 
+# ---- the simulation itself: a determination, not a result -------------------
+# The store holds no availability figure because WRAP was never run here. That
+# is a finding with an expiry date, so it is written down rather than left as an
+# absence: what a run needs, what blocks it, and what would unblock it. The
+# checks below keep that page honest, because the failure mode is a future
+# reader treating "we could not run it" as "it cannot be run" — or worse,
+# quietly publishing a number and calling it availability.
+_wsim = os.path.join(_REPO, "platform", "docs", "wam-simulation.md")
+check(os.path.exists(_wsim), "the WAM simulation feasibility determination is on disk")
+if os.path.exists(_wsim):
+    with open(_wsim, encoding="utf-8") as _fh:
+        _ws = _fh.read()
+    # The four files SIM actually needs, from the Fundamentals Manual's Table 1.2.
+    for _ext in (".DAT", ".FLO", ".EVA", ".DIS"):
+        check(_ext in _ws or _ext.lower() in _ws,
+              f"  it names {_ext} among the files a SIM run requires")
+    # THE OUTPUT RECORD, NAMED. 2NAT, 2REG and 2UNA answer three different
+    # questions and the wrong one would be an availability figure that is not one.
+    check("2UNA" in _ws and "2NAT" in _ws and "2REG" in _ws,
+          "  it names 2UNA as the unappropriated-flow record and distinguishes it from 2NAT and 2REG")
+    check(".MSS" in _ws and "warning" in _ws.lower(),
+          "  it requires the message file be read for warnings before a result is believed")
+    # The blocker must be specific enough to act on, and dated.
+    check("Windows" in _ws and "403" in _ws,
+          "  it records both blockers: a Windows-only executable and a refused download")
+    check("2026-09-18" in _ws, "  and the date the determination was made")
+    check("public domain" in _ws,
+          "  and does not misreport licensing as the obstacle, because it is not one")
+    # THE GUARD RESTATED WHERE THE NEXT PERSON WILL READ IT.
+    check("separate derived store" in _ws,
+          "  any future result goes in a separate derived store, not in wam.json")
+    check("scenario-dependent model result" in _ws
+          and "deliverable supply" in _ws,
+          "  and a modelled flow stays a scenario result, not a parcel's supply")
+    # The page claims all 21 decks hold the complete input set. Where the raw
+    # decks are on disk (they are gitignored, so usually only locally), prove it
+    # rather than take the page's word for it.
+    _rawwam = os.path.join(_REPO, "data", "water", "raw", "wam")
+    if os.path.isdir(_rawwam):
+        import zipfile as _zf
+        _incomplete = []
+        for _z in sorted(os.listdir(_rawwam)):
+            if not _z.endswith(".zip"):
+                continue
+            try:
+                _exts = {os.path.splitext(n)[1].lower()
+                         for n in _zf.ZipFile(os.path.join(_rawwam, _z)).namelist()}
+            except Exception:
+                _incomplete.append(_z)
+                continue
+            if not {".dat", ".flo", ".eva", ".dis"} <= _exts:
+                _incomplete.append(_z)
+        check(not _incomplete,
+              f"  and every deck on disk really does carry the full SIM input set ({_incomplete})")
+
 # ================================================================ entity pumpage: who reported taking the county's groundwater
 # The county pumpage line says HOW MUCH. This one says WHO reported it, which is
 # a different question and carries different ways to be wrong: counting TWDB's

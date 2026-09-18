@@ -33,6 +33,17 @@ these decks do not say so, so the series statistics below are recorded in THE
 FILE'S OWN NUMBERS with the unit left null rather than assumed. A figure whose
 unit is guessed is worse than a figure with the unit missing.
 
+Whether WRAP could be RUN here was settled on 2026-09-18: it cannot. Texas A&M
+maintains the engine and distributes it only as a Windows executable, with no
+source published; its download folder refuses unauthenticated requests; and this
+container has no Windows runtime. The determination, the exact SIM input and
+output file set, the TABLES record that carries unappropriated flow (2UNA), and
+the minimum requirements to unblock are in platform/docs/wam-simulation.md.
+That page also records the one thing the check settled in this builder's favour:
+all 21 decks carry the complete SIM input set, so nothing here needs
+re-acquiring — only the engine is missing. If a run ever happens, its results go
+in a SEPARATE derived store. This one stays an input inventory.
+
 Source (read 2026-09-18):
   https://www.tceq.texas.gov/permitting/water_rights/wr_technical-resources/wam.html
 

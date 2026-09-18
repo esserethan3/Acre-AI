@@ -2,14 +2,14 @@
  "meta": {
   "version": "water-gaps-2",
   "built": "2026-09-18",
-  "datasets": 87,
+  "datasets": 90,
   "by_state": {
    "NOT_APPLICABLE": 34,
-   "MEASURE": 27,
-   "COMPLETE": 20,
+   "MEASURE": 29,
+   "COMPLETE": 21,
    "PARTIAL": 6
   },
-  "stores_on_disk": 90,
+  "stores_on_disk": 91,
   "stores_no_module_reads": [
    "county_coverage.json",
    "gam_grids.json",
@@ -1620,6 +1620,63 @@
    "next": "Nothing to acquire. Whether a deficiency was corrected is a follow-up visit (SSVF, 82 on record) or an enforcement record, filed with the enforcement queue in water-coverage.md.\n",
    "rendered_by": [
     "pwssitevisits.py",
+    "sitelines.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "pws_violation_record",
+   "label": "ACTIVE systems with a VIOLATION record in SDWIS \u2014 every violation with its category, health-based flag, contaminant, period and return-to-compliance date, per system back to 1978; a record of what the system failed to do or exceeded, never a measurement of the water",
+   "store": "pws_compliance.json",
+   "counties": 254,
+   "records": 6342,
+   "state": "COMPLETE",
+   "gap": null,
+   "why": "254 counties, 6,342 ACTIVE public water systems with a violation record in SDWIS (8,694 systems counting the closed ones and those with only a milestone): 209,589 violations, periods beginning 1978\u20132026, each with EPA's category, health-based flag, contaminant, rule family, compliance status and return-to-compliance date, PER SYSTEM. The county store (pws.json) rolls the same table up per county since 2020; this is the first time the water-system line can say what THIS utility was cited for and whether the record shows it closed.\n",
+   "next": "Nothing to acquire for this column. Two follow-ups: (1) re-point build_pws.py's county vocabulary at the reference member so the county page names every code too; (2) ENFORCEMENT_ACTION and VIOLATION_ENF_ASSOC (2,246,037 Texas rows in Envirofacts; SDWA_VIOLATIONS_ENFORCEMENT.csv, 270 MB compressed, in the archive) would add what the state DID about each violation \u2014 still in the queue, still unpulled, and the return-to-compliance date already answers whether it was closed.\n",
+   "rendered_by": [
+    "pwscompliance.py",
+    "sitelines.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "pws_health_violation_since_2020",
+   "label": "of those, systems with a HEALTH-BASED violation (an MCL, MRDL or treatment-technique failure, as EPA classes it) in a period beginning 2020 or later \u2014 monitoring and reporting violations are never counted here",
+   "store": "pws_compliance.json",
+   "counties": 247,
+   "records": 2098,
+   "state": "MEASURE",
+   "gap": "source_absence",
+   "why": "2,098 active systems with a health-based violation in a period beginning 2020 or later, in 247 counties. Health-based is EPA's own flag (an MCL, MRDL or treatment-technique failure); the window is the county store's, so the two agree on what \"recent\" means.\n",
+   "next": "Nothing to acquire.\n",
+   "rendered_by": [
+    "pwscompliance.py",
+    "sitelines.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "pws_health_violation_open",
+   "label": "of those, systems with a health-based violation carrying NO return-to-compliance date \u2014 open in the record, which is a statement about the record and not about the tap",
+   "store": "pws_compliance.json",
+   "counties": 183,
+   "records": 673,
+   "state": "MEASURE",
+   "gap": "source_absence",
+   "why": "673 active systems with a health-based violation carrying no return-to-compliance date, in 183 counties; 773 active systems in 167 counties carry a recorded corrective action for a significant deficiency.\n",
+   "next": "Nothing to acquire; the enforcement tables in the queue would say what the state did about it.\n",
+   "rendered_by": [
+    "pwscompliance.py",
     "sitelines.py"
    ],
    "stamped_by": null,

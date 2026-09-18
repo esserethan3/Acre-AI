@@ -222,6 +222,16 @@ DATASETS = (   # key, label, store file, how the county is found
      "at least one category — the inspector's finding about the plant on the day of the visit, not a "
      "measurement of the water and not a statement about supply", "pws_site_visits.json",
      "SDWIS's own county_served on the system"),
+    ("pws_violation_record", "ACTIVE systems with a VIOLATION record in SDWIS — every violation with its category, "
+     "health-based flag, contaminant, period and return-to-compliance date, per system back to 1978; a record of "
+     "what the system failed to do or exceeded, never a measurement of the water", "pws_compliance.json",
+     "SDWIS's own county_served on the system"),
+    ("pws_health_violation_since_2020", "of those, systems with a HEALTH-BASED violation (an MCL, MRDL or treatment-"
+     "technique failure, as EPA classes it) in a period beginning 2020 or later — monitoring and reporting "
+     "violations are never counted here", "pws_compliance.json", "SDWIS's own county_served on the system"),
+    ("pws_health_violation_open", "of those, systems with a health-based violation carrying NO return-to-compliance "
+     "date — open in the record, which is a statement about the record and not about the tap",
+     "pws_compliance.json", "SDWIS's own county_served on the system"),
     ("sso_reported", "counties with a sanitary sewer overflow reported to TCEQ", "sso.json",
      "the county TCEQ recorded on the incident"),
     ("sso_capacity_related", "of those, with at least one from infiltration and inflow", "sso.json",
@@ -799,6 +809,24 @@ def count(cs: Counties) -> tuple[dict, dict]:
                 add("pws_survey_significant_latest", n)
     else:
         for k in ("pws_survey_on_record", "pws_survey_significant_latest"):
+            notes[k] = "store absent"
+    # WHAT THE SYSTEM WAS CITED FOR. Active systems only, on SDWIS's own county;
+    # health-based and monitoring violations are never summed, and "open" is
+    # the absence of a return-to-compliance date in the record.
+    pcmp = _load("pws_compliance.json")
+    if pcmp:
+        for county, rec in (pcmp.get("by_county") or {}).items():
+            n = cs.named(county)
+            if not n:
+                continue
+            for _ in range(int(rec.get("active_systems_with_a_violation_record") or 0)):
+                add("pws_violation_record", n)
+            for _ in range(int(rec.get("active_systems_with_a_health_based_violation_since_recent") or 0)):
+                add("pws_health_violation_since_2020", n)
+            for _ in range(int(rec.get("active_systems_with_a_health_based_violation_open_in_record") or 0)):
+                add("pws_health_violation_open", n)
+    else:
+        for k in ("pws_violation_record", "pws_health_violation_since_2020", "pws_health_violation_open"):
             notes[k] = "store absent"
     # HOW PEAKED EACH SYSTEM'S YEAR IS. Counted on the county the intake report
     # itself records for the entity, not through the PWS join — the report is the

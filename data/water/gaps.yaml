@@ -670,6 +670,67 @@ datasets:
     next: >
       Nothing to acquire. Whether a deficiency was corrected is a follow-up visit (SSVF, 82 on record) or
       an enforcement record, filed with the enforcement queue in water-coverage.md.
+  pws_violation_record:
+    state: COMPLETE
+    why: >
+      254 counties, 6,342 ACTIVE public water systems with a violation record in SDWIS
+      (8,694 systems counting the closed ones and those with only a milestone): 209,589 violations,
+      periods beginning 1978–2026, each with EPA's category, health-based flag, contaminant,
+      rule family, compliance status and return-to-compliance date, PER SYSTEM. The county store (pws.json) rolls
+      the same table up per county since 2020; this is the first time the water-system line can say what THIS
+      utility was cited for and whether the record shows it closed.
+    note: >
+      A VIOLATION IS A RECORD OF WHAT THE SYSTEM FAILED TO DO OR EXCEEDED IN A PERIOD, NOT A MEASUREMENT OF
+      TODAY'S WATER. Monitoring and reporting violations (209,589 rows are mostly these) mean a sample or a
+      report was missed, not that the water was unsafe, and they are never summed with an MCL exceedance. EVERY
+      CODE IS NAMED BY EPA OR PRINTED AS ITS CODE: the archive's reference member carries 871 contaminant
+      codes, the rule families, the categories and the four compliance statuses (Open, Known, Returned to
+      Compliance, System Inactive) — where build_pws.py, written when Envirofacts refused that table, named
+      fourteen contaminants and four families from evidence and left family 410 unnamed (it is the Public
+      Notice Rule). Beside the violations sit the MILESTONES from the archive's SDWA_EVENTS_MILESTONES.csv
+      (27,790 Texas rows, the inspector's comment column dropped unread): the corrective action for a
+      significant deficiency or sanitary defect (SDFF — found by a sanitary survey under the Ground Water Rule
+      or by a Level 2 assessment under the Revised Total Coliform Rule; the clause names the rule and does not
+      tie it to a survey grade), fecal-indicator actions, coliform assessment triggers,
+      corrosion control and lead service line replacement, named from EPA's data dictionary; the codes it has
+      not caught up with (PFAS initial monitoring, lead service line inventories) are published as codes.
+      Every Texas milestone row carries a recorded date, so a milestone is the record that the thing happened.
+      The county rollup counts active systems only.
+    next: >
+      Nothing to acquire for this column. Two follow-ups: (1) re-point build_pws.py's county vocabulary at the
+      reference member so the county page names every code too; (2) ENFORCEMENT_ACTION and
+      VIOLATION_ENF_ASSOC (2,246,037 Texas rows in Envirofacts; SDWA_VIOLATIONS_ENFORCEMENT.csv, 270 MB
+      compressed, in the archive) would add what the state DID about each violation — still in the queue,
+      still unpulled, and the return-to-compliance date already answers whether it was closed.
+  pws_health_violation_since_2020:
+    state: MEASURE
+    gap: source_absence
+    why: >
+      2,098 active systems with a health-based violation in a period beginning 2020 or later, in 247
+      counties. Health-based is EPA's own flag (an MCL, MRDL or treatment-technique failure); the window is
+      the county store's, so the two agree on what "recent" means.
+    note: >
+      A treatment-technique violation under the Revised Total Coliform Rule is the commonest kind here and
+      means an assessment or a corrective action was not done on time as much as it means anything about the
+      water. The clause names the latest one — its category, its contaminant or rule, its period — and whether
+      the record shows it returned to compliance.
+    next: >
+      Nothing to acquire.
+  pws_health_violation_open:
+    state: MEASURE
+    gap: source_absence
+    why: >
+      673 active systems with a health-based violation carrying no return-to-compliance date, in 183
+      counties; 773 active systems in 167 counties carry a recorded corrective action for a significant
+      deficiency.
+    note: >
+      "OPEN IN THE RECORD" IS A STATEMENT ABOUT THE RECORD. SDWIS's status codes are published in EPA's words
+      beside it — most such violations are "Known" (the state has acknowledged it) rather than "Open" — and
+      the test is the absence of a return-to-compliance date, which needs no vocabulary and is the one
+      build_pws.py uses. A system's record being open says nothing about its water today and nothing about
+      a tap on this parcel.
+    next: >
+      Nothing to acquire; the enforcement tables in the queue would say what the state did about it.
   gam_grid_cells:
     state: PARTIAL
     gap: source_absence

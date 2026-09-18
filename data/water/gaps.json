@@ -1122,7 +1122,7 @@
    "state": "PARTIAL",
    "gap": "source_absence",
    "why": "253 of 254 counties sit on a downloaded TWDB groundwater availability model grid. The grid's content reaches readers through the county roll-up gam_county_properties.json, which the groundwater-model line renders; the grid file itself is an intermediate. THE ONE COUNTY WITHOUT A GRID IS EL PASO, and the reason was measured rather than assumed: the two models that cover it \u2014 the Hueco Bolsons Aquifer GAM and the Mesilla Bolsons Aquifer GAM, which share TWDB's model code hmbl \u2014 publish only model_files and a report between them. Neither has a model_grid artifact of any kind, while all 27 other grids in the registry were read. This was previously filed as an acquisition gap, as though a grid existed and had not been fetched; it does not exist.\n",
-   "next": "A grid for El Paso can only come from the raw MODFLOW model files, by reading the models' own discretisation and stamping counties onto the cells. That is possible but not here: the Hueco model is 918 MB unzipped and the Mesilla model is 12.5 GB unzipped, against roughly 1.2 GB of writable disk in this environment. So the executable step is to ask TWDB whether a grid shapefile for hmbl exists unpublished before spending that, and otherwise to derive one where there is room to unpack 12.5 GB. Do NOT substitute a neighbouring model's grid: El Paso's aquifers are the bolsons, and a cell from the Edwards-Trinity or High Plains grid would describe different rock.\n",
+   "next": "A grid for El Paso can only come from the raw MODFLOW model files, by reading the models' own discretisation and stamping counties onto the cells. That is possible but not here: the Hueco model is 918 MB unzipped and the Mesilla model is 12.5 GB unzipped, against roughly 1.2 GB of writable disk in this environment. RE-CHECKED 2026-09-18 by listing the bucket prefix Download_GAMs/hmbl/ directly: it holds exactly the two model zips and nothing else, so no grid is published. So the executable step is to ask TWDB whether a grid shapefile for hmbl exists unpublished before spending that, and otherwise to derive one where there is room to unpack 12.5 GB. Do NOT substitute a neighbouring model's grid: El Paso's aquifers are the bolsons, and a cell from the Edwards-Trinity or High Plains grid would describe different rock.\n",
    "rendered_by": null,
    "stamped_by": null,
    "reaches_a_reader": true,
@@ -1154,7 +1154,7 @@
    "state": "PARTIAL",
    "gap": "source_absence",
    "why": "252 of 254 counties carry modelled hydraulic conductivity and thickness, rendered on the groundwater-model line since 2026-09-18 as MODEL INPUT. El Paso and Presidio carry none because TWDB publishes no flow-properties archive for the models covering them \u2014 a missing published file, not a gap in our work, and the line says so in those words rather than going silent.",
-   "next": "re-check TWDB's model downloads for a Hueco Bolsons or Igneous/West Texas Bolsons properties archive; until one is published there is nothing to fetch",
+   "next": "RE-CHECKED 2026-09-18 by listing the bucket itself (gw-models.s3.amazonaws.com, prefix GAM_Properties/, 30 keys, not truncated): no hmbl, igbl, wtbl or prbl properties archive exists, so El Paso and Presidio stay as they are. The listing also shows five archives the TWDB page does not link \u2014 czwx_s_qcsp_v310 beside the v301 the page links, eddt_p_v101_alt, gma16_v101_alt, kinney_v101_alt and symr_hkb_v101 \u2014 which are NOT read: a version or an alternative run the agency has not linked from its own page is not thereby the one it stands behind, and the registry follows the page. Re-list the prefix at the next refresh; until a West Texas archive appears there is nothing to fetch",
    "rendered_by": [
     "waterinfra.py"
    ],
@@ -1701,7 +1701,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": null
+   "freshness": "FRESH"
   },
   {
    "key": "pws_boil_water_order_since_2020",
@@ -1720,7 +1720,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": null
+   "freshness": "FRESH"
   },
   {
    "key": "sso_reported",

@@ -6,9 +6,9 @@
   "what_this_is": "adopted desired future conditions read out of the GMAs' own explanatory reports, for counties TWDB's per-GMA summary PDF did not name. The summary prints whatever scale each management area chose to summarise at; the report underneath it often prints a finer one.",
   "county_scale_rows": 390,
   "county_scale_counties": 59,
-  "area_wide_rows": 106,
-  "area_wide_counties": 64,
-  "counties": 124,
+  "area_wide_rows": 125,
+  "area_wide_counties": 65,
+  "counties": 127,
   "tables_read": [
    {
     "key": "gma8_table6",
@@ -76,6 +76,26 @@
     "reading": "three counties lie inside GMA 14 and are NOT bound by its adopted condition, because the subsidence districts that regulate them were created by statute for a different purpose. Reading the GMA 14 condition onto a tract in Harris, Galveston or Fort Bend would assert a regulatory standard the report says does not apply there. What DOES apply is the subsidence district's own regulatory programme, which this project holds separately."
    }
   ],
+  "non_relevant_designations_naming_a_district": {
+   "rows": 12,
+   "counties": 10,
+   "what_this_is": "a management area may declare part of a relevant aquifer NON-RELEVANT for joint planning, and then no desired future condition is adopted for it. Where the designation's Location names a DISTRICT rather than a county, nothing reached the county before. GMA 10's Edwards (BFZ) designation names the Edwards Aquifer Authority, and its justification is the answer a reader over the Edwards in Bexar County most needs.",
+   "a_location_that_says_outside_is_refused": "where a Location begins \u201cOutside of\u201d, the districts it names are exactly where the designation does NOT apply. Resolving their counties would attach the finding to the counties it excludes, which would invert a fact rather than blur it.",
+   "refused": [
+    {
+     "gma": 7,
+     "aquifer": "Ellenburger-San Saba",
+     "location": "Outside of Hickory UWCD, Hill County UWCD, Kimble County GCD, and Menard GCD (Coleman, Concho, and Mason counties)",
+     "refused_because": "the Location says OUTSIDE of these districts, so their counties are where the designation does not apply"
+    },
+    {
+     "gma": 7,
+     "aquifer": "Hickory",
+     "location": "Outside of Hickory UWCD, Hill County UWCD, Kimble County GCD, Menard GCD, and Llano County (Coleman and Llano counties)",
+     "refused_because": "the Location says OUTSIDE of these districts, so their counties are where the designation does not apply"
+    }
+   ]
+  },
   "how_an_area_wide_conditions_counties_were_found": "from the report's own list of counties where it gives one, and otherwise by intersecting TWDB's published management-area boundary with county boundaries, keeping a county where at least 1% of the COUNTY lies inside. GMA boundaries do not follow county lines -- 37 Texas counties sit in more than one management area -- so each pair carries the share and a county reached in part is a county reached in part.",
   "the_floor_is_bounded_by_the_data_not_chosen": "the 151 county-to-management-area pairs that the adopted summaries THEMSELVES assert are an independent control on this intersect, and all 151 survive the floor. They also bound it from above: Williamson is 3.46% inside GMA 12 and GMA 12's summary names Williamson, so a floor above 3.4% would drop a pair the publisher asserts. Below the floor sit the edge artifacts two differently-digitised polygons produce along a shared line, and the pairs between 0.1% and 1% are listed here rather than silently dropped.",
   "pairs_the_floor_rejected_narrowly": [
@@ -253,6 +273,157 @@
     "key": "gma_14_gulf_coast",
     "quote_checked": true,
     "quote_occurrences": 3
+   },
+   {
+    "gma": 10,
+    "aquifer": "Austin Chalk",
+    "extent": "named_counties",
+    "extent_wording": "names_the_counties_it_applies_to",
+    "file": "GMA10_DFCExpRep_AustinChalk_2021.txt",
+    "statement_from_store": true,
+    "quote": "No drawdown (including exempt and non-exempt use)",
+    "reading": "zero drawdown, exempt use included, in one county. A no-drawdown condition is the strictest kind a management area adopts and it is a statement about the aquifer, not a prohibition on drilling; what a district may permit is in its rules.",
+    "counties_basis": "named_in_the_report",
+    "counties_quote": "Table 1. DFCs for the Austin Chalk and Buda Limestone aquifers within Uvalde County in GMA 10.",
+    "key": "gma_10_austin_chalk",
+    "quote_checked": true,
+    "quote_occurrences": null,
+    "statement_checked_against": "TWDB's adopted per-GMA summary (data/water/dfc_2021.json)"
+   },
+   {
+    "gma": 10,
+    "aquifer": "Buda Limestone",
+    "extent": "named_counties",
+    "extent_wording": "names_the_counties_it_applies_to",
+    "file": "GMA10_DFCExpRep_AustinChalk_2021.txt",
+    "statement_from_store": true,
+    "quote": "No drawdown (including exempt and non-exempt use)",
+    "reading": "zero drawdown, exempt use included, in one county",
+    "counties_basis": "named_in_the_report",
+    "counties_quote": "Table 1. DFCs for the Austin Chalk and Buda Limestone aquifers within Uvalde County in GMA 10.",
+    "key": "gma_10_buda_limestone",
+    "quote_checked": true,
+    "quote_occurrences": null,
+    "statement_checked_against": "TWDB's adopted per-GMA summary (data/water/dfc_2021.json)"
+   },
+   {
+    "gma": 10,
+    "aquifer": "Leona Gravel",
+    "extent": "named_counties",
+    "extent_wording": "names_the_counties_it_applies_to",
+    "file": "GMA10_DFCExpRep_LeonaGravel_2021.txt",
+    "statement_from_store": true,
+    "quote": "No drawdown (including exempt and non-exempt use)",
+    "reading": "zero drawdown, exempt use included, in one county",
+    "counties_basis": "named_in_the_report",
+    "counties_quote": "Table 1. DFCs for the Leona Gravel Aquifer within Uvalde County in GMA 10",
+    "key": "gma_10_leona_gravel",
+    "quote_checked": true,
+    "quote_occurrences": null,
+    "statement_checked_against": "TWDB's adopted per-GMA summary (data/water/dfc_2021.json)"
+   },
+   {
+    "gma": 10,
+    "aquifer": "Freshwater Edwards, Western Subdivision",
+    "extent": "named_counties",
+    "extent_wording": "names_the_counties_it_applies_to",
+    "file": "GMA10_DFCExpRep_FreshEdwardsWestern_2021.txt",
+    "statement_from_store": true,
+    "quote": "The water level in well 70-38-902 shall not fall below 1,184 ft mean sea level",
+    "reading": "a condition expressed as the water level in ONE NAMED WELL, not as drawdown across an area. Compliance is read off that well, so the condition says nothing directly about any other point in the aquifer, and a tract's own prospects cannot be read off it.",
+    "counties_basis": "named_in_the_report",
+    "counties_quote": "Table 1. DFCs for the western fresh Edwards (Balcones Fault Zone) Aquifer in GMA 10",
+    "counties_reading": "the report's Table 1 rows label the aquifer \"Edwards (Kinney County)\", and the well the condition names sits there.",
+    "key": "gma_10_fresh_edwards_western",
+    "quote_checked": true,
+    "quote_occurrences": null,
+    "statement_checked_against": "TWDB's adopted per-GMA summary (data/water/dfc_2021.json)"
+   },
+   {
+    "gma": 10,
+    "aquifer": "Freshwater Edwards, Northern Subdivision",
+    "extent": "named_counties",
+    "extent_wording": "names_the_counties_it_applies_to",
+    "file": "GMA10_DFCExpRep_FreshEdwardsNorthern_2021.txt",
+    "statement_from_store": true,
+    "quote": "Springflow at Barton Springs during average recharge conditions shall be no less than 49.7 cubic feet per second (cfs) averaged over an 84-month (7-year) period",
+    "reading": "a SPRINGFLOW condition, in cubic feet per second at one named spring, over a seven-year average. It is not a drawdown and not a volume of groundwater: what it constrains is how much the aquifer keeps discharging at Barton Springs, which is what limits pumping upgradient of it.",
+    "counties_basis": "named_in_the_report",
+    "counties_quote": "Table 6. Total estimated recoverable storage for the Edwards (Balcones Fault Zone) Aquifer within Hays and Travis counties in Groundwater Management Area 10.",
+    "counties_reading": "two counties, and NOT the three the district covers. The report's Table 8 gives BSEACD's own areal distribution as Travis, Hays and a small part of Caldwell, but that is the DISTRICT's extent; the fresh Edwards in GMA 10 is tabulated by county as Hays and Travis alone. Caldwell's Edwards in this management area is the SALINE subdivision, which carries its own condition.",
+    "key": "gma_10_fresh_edwards_northern_average",
+    "quote_checked": true,
+    "quote_occurrences": null,
+    "statement_checked_against": "TWDB's adopted per-GMA summary (data/water/dfc_2021.json)"
+   },
+   {
+    "gma": 10,
+    "aquifer": "Freshwater Edwards, Northern Subdivision",
+    "extent": "named_counties",
+    "extent_wording": "names_the_counties_it_applies_to",
+    "file": "GMA10_DFCExpRep_FreshEdwardsNorthern_2021.txt",
+    "statement_from_store": true,
+    "quote": "Springflow of Barton Springs during extreme drought conditions, including those as severe as a recurrence of the 1950s drought of record, shall be no less than 6.5 cfs average on a monthly basis",
+    "reading": "the drought half of the same pair: a monthly-average floor of 6.5 cfs under a repeat of the 1950s drought of record. Two conditions on one spring, one for average recharge and one for the worst drought on record, and a district manages to both.",
+    "counties_basis": "named_in_the_report",
+    "counties_quote": "Table 6. Total estimated recoverable storage for the Edwards (Balcones Fault Zone) Aquifer within Hays and Travis counties in Groundwater Management Area 10.",
+    "key": "gma_10_fresh_edwards_northern_drought",
+    "quote_checked": true,
+    "quote_occurrences": null,
+    "statement_checked_against": "TWDB's adopted per-GMA summary (data/water/dfc_2021.json)"
+   },
+   {
+    "gma": 10,
+    "aquifer": "Saline Edwards, Northern Subdivision",
+    "extent": "named_counties",
+    "extent_wording": "names_the_counties_it_applies_to",
+    "file": "GMA10_DFCExpRep_SalineEdwards_2021.txt",
+    "statement_from_store": true,
+    "quote": "No more than 75 feet of regional average potentiometric surface drawdown due to pumping when compared to pre-development conditions",
+    "reading": "75 feet of REGIONAL AVERAGE drawdown, measured against pre-development conditions rather than a recent year, and attributed to pumping. A baseline of pre-development makes this figure much larger than a condition measured from 2010 or 2012, and the two are not comparable.",
+    "counties_basis": "named_in_the_report",
+    "counties_quote": "Table 5. TERS by county for the saline Edwards (Balcones Fault Zone) Aquifer within the northern subdivision of Groundwater Management Area 10.",
+    "counties_reading": "the report tabulates this aquifer subdivision by county, and those three are the counties it lists. The table is about storage rather than about the condition's extent; what it establishes is which counties the northern subdivision reaches, which is the question here.",
+    "key": "gma_10_saline_edwards_northern",
+    "quote_checked": true,
+    "quote_occurrences": null,
+    "statement_checked_against": "TWDB's adopted per-GMA summary (data/water/dfc_2021.json)"
+   },
+   {
+    "gma": 10,
+    "aquifer": "Trinity",
+    "extent": "named_counties",
+    "extent_wording": "names_the_counties_it_applies_to",
+    "file": "GMA10_DFCExpRep_Trinity_2021.txt",
+    "statement_from_store": true,
+    "quote": "In Uvalde County: No (zero) regional well drawdown (including exempt and non-exempt use)",
+    "reading": "zero regional well drawdown, exempt use included, in Uvalde County",
+    "counties_basis": "named_in_the_report",
+    "counties_quote": "Outside of Uvalde and Bexar Counties: Average regional well drawdown not exceeding 25 feet during average recharge conditions (including exempt and non-exempt use); within Uvalde County: No (zero) regional well drawdown (including exempt and non-exempt use).",
+    "key": "gma_10_trinity_uvalde",
+    "quote_checked": true,
+    "quote_occurrences": null,
+    "statement_checked_against": "TWDB's adopted per-GMA summary (data/water/dfc_2021.json)"
+   },
+   {
+    "gma": 10,
+    "aquifer": "Trinity",
+    "extent": "gma_wide_except",
+    "extent_wording": "states_the_gma_except_named_counties",
+    "file": "GMA10_DFCExpRep_Trinity_2021.txt",
+    "quote": "Outside of Uvalde and Bexar Counties: Average regional well drawdown not exceeding 25 feet during average recharge conditions (including exempt and non-exempt use); within Uvalde County: No (zero) regional well drawdown (including exempt and non-exempt use).",
+    "reading": "THE HALF TWDB'S SUMMARY SHEET DOES NOT PRINT. The sheet's Trinity row carries only \"In Uvalde County: No (zero) regional well drawdown\"; the management area's own report states the sentence whole, and its first clause sets 25 feet of average regional well drawdown under average recharge everywhere in GMA 10 outside Uvalde and Bexar. That is the clause governing the Trinity in Medina, Comal, Guadalupe, Hays and Travis, and this project published nothing for it until the report was read.",
+    "not_in_the_summary_sheet": "established rather than assumed: TWDB's GMA10_DFC_2021.pdf summary sheet was fetched again on 2026-09-18 and read, and its Trinity row prints the Uvalde clause alone. So this is an omission in the SOURCE's summary, not a parsing loss in this project.",
+    "counties_basis": "gma_boundary_intersect_minus_named_exclusions",
+    "counties_excluded": [
+     "Uvalde",
+     "Bexar"
+    ],
+    "superseded": "the report says these conditions were \"adopted on 6/26/2017\" and that GMA 10 proposed to maintain the same ones in the third round, which were adopted at the GMA 10 meeting on October 26, 2021. TWDB's summary sheet dates every GMA 10 row 10/26/2022. A year apart on the same adoption; both are recorded and neither is corrected.",
+    "boundary_change": "the report notes one change between rounds: Hays-Trinity GCD \"is no longer in GMA 10\". A district leaving a management area between cycles is a reason a condition's extent can differ from the last round's.",
+    "key": "gma_10_trinity_outside_uvalde_and_bexar",
+    "quote_checked": true,
+    "quote_occurrences": 1
    }
   ]
  },
@@ -461,7 +632,8 @@
     }
    ],
    "area_wide": [],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Bosque": {
    "county_scale": [
@@ -667,7 +839,8 @@
     }
    ],
    "area_wide": [],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Bowie": {
    "county_scale": [
@@ -873,7 +1046,8 @@
     }
    ],
    "area_wide": [],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Brown": {
    "county_scale": [
@@ -1154,7 +1328,8 @@
     }
    ],
    "area_wide": [],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Burnet": {
    "county_scale": [
@@ -1435,7 +1610,8 @@
     }
    ],
    "area_wide": [],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Callahan": {
    "county_scale": [
@@ -1641,7 +1817,8 @@
     }
    ],
    "area_wide": [],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Collin": {
    "county_scale": [
@@ -1847,7 +2024,8 @@
     }
    ],
    "area_wide": [],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Comanche": {
    "county_scale": [
@@ -2053,7 +2231,8 @@
     }
    ],
    "area_wide": [],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Cooke": {
    "county_scale": [
@@ -2259,7 +2438,8 @@
     }
    ],
    "area_wide": [],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Coryell": {
    "county_scale": [
@@ -2465,7 +2645,8 @@
     }
    ],
    "area_wide": [],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Dallas": {
    "county_scale": [
@@ -2671,7 +2852,8 @@
     }
    ],
    "area_wide": [],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Delta": {
    "county_scale": [
@@ -2877,7 +3059,8 @@
     }
    ],
    "area_wide": [],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Denton": {
    "county_scale": [
@@ -3083,7 +3266,8 @@
     }
    ],
    "area_wide": [],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Eastland": {
    "county_scale": [
@@ -3289,7 +3473,8 @@
     }
    ],
    "area_wide": [],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Ellis": {
    "county_scale": [
@@ -3495,7 +3680,8 @@
     }
    ],
    "area_wide": [],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Erath": {
    "county_scale": [
@@ -3701,7 +3887,8 @@
     }
    ],
    "area_wide": [],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Falls": {
    "county_scale": [
@@ -3907,7 +4094,8 @@
     }
    ],
    "area_wide": [],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Fannin": {
    "county_scale": [
@@ -4113,7 +4301,8 @@
     }
    ],
    "area_wide": [],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Franklin": {
    "county_scale": [
@@ -4319,7 +4508,8 @@
     }
    ],
    "area_wide": [],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Grayson": {
    "county_scale": [
@@ -4525,7 +4715,8 @@
     }
    ],
    "area_wide": [],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Hamilton": {
    "county_scale": [
@@ -4731,7 +4922,8 @@
     }
    ],
    "area_wide": [],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Hill": {
    "county_scale": [
@@ -4937,7 +5129,8 @@
     }
    ],
    "area_wide": [],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Hopkins": {
    "county_scale": [
@@ -5143,7 +5336,8 @@
     }
    ],
    "area_wide": [],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Hunt": {
    "county_scale": [
@@ -5349,7 +5543,8 @@
     }
    ],
    "area_wide": [],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Johnson": {
    "county_scale": [
@@ -5555,7 +5750,8 @@
     }
    ],
    "area_wide": [],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Kaufman": {
    "county_scale": [
@@ -5761,7 +5957,8 @@
     }
    ],
    "area_wide": [],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Lamar": {
    "county_scale": [
@@ -5967,7 +6164,8 @@
     }
    ],
    "area_wide": [],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Lampasas": {
    "county_scale": [
@@ -6248,7 +6446,8 @@
     }
    ],
    "area_wide": [],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Limestone": {
    "county_scale": [
@@ -6454,7 +6653,8 @@
     }
    ],
    "area_wide": [],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "McLennan": {
    "county_scale": [
@@ -6660,7 +6860,8 @@
     }
    ],
    "area_wide": [],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Milam": {
    "county_scale": [
@@ -6866,7 +7067,8 @@
     }
    ],
    "area_wide": [],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Mills": {
    "county_scale": [
@@ -7147,7 +7349,8 @@
     }
    ],
    "area_wide": [],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Navarro": {
    "county_scale": [
@@ -7353,7 +7556,8 @@
     }
    ],
    "area_wide": [],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Rains": {
    "county_scale": [
@@ -7559,7 +7763,8 @@
     }
    ],
    "area_wide": [],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Red River": {
    "county_scale": [
@@ -7765,7 +7970,8 @@
     }
    ],
    "area_wide": [],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Rockwall": {
    "county_scale": [
@@ -7971,7 +8177,8 @@
     }
    ],
    "area_wide": [],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Somervell": {
    "county_scale": [
@@ -8177,7 +8384,8 @@
     }
    ],
    "area_wide": [],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Tarrant": {
    "county_scale": [
@@ -8383,7 +8591,8 @@
     }
    ],
    "area_wide": [],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Taylor": {
    "county_scale": [
@@ -8589,7 +8798,8 @@
     }
    ],
    "area_wide": [],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Travis": {
    "county_scale": [
@@ -8819,10 +9029,148 @@
      },
      "superseded": "the same report prints the 2015 cycle's version of this statement in its Table 12 with the same 30 feet and the same 2060, so on this aquifer the two cycles agree; on Ellenburger-San Saba they do not, 2 feet in 2015 against 7 in 2021, which is why the cycle each figure came from is recorded.",
      "limitation_the_report_states": null,
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
+    },
+    {
+     "county": "Travis",
+     "share_of_county_in_the_gma": null,
+     "aquifer": "Freshwater Edwards, Northern Subdivision",
+     "formation": null,
+     "statement": "Springflow at Barton Springs during average recharge conditions shall be no less than 49.7 cubic feet per second (cfs) averaged over an 84-month (7-year) period",
+     "reading": "a SPRINGFLOW condition, in cubic feet per second at one named spring, over a seven-year average. It is not a drawdown and not a volume of groundwater: what it constrains is how much the aquifer keeps discharging at Barton Springs, which is what limits pumping upgradient of it.",
+     "extent": "named_counties",
+     "extent_wording": "names_the_counties_it_applies_to",
+     "scale": "area_wide",
+     "gma": 10,
+     "counties_basis": "named_in_the_report",
+     "quote_checked": true,
+     "quote_occurrences": null,
+     "file": "GMA10_DFCExpRep_FreshEdwardsNorthern_2021.txt",
+     "report": {
+      "pdf": "GMA10_DFCExpRep_FreshEdwardsNorthern_2021.pdf",
+      "sha256": "b058cef652f976258fffa61d7d6f6a540589a7625e71083aa76c82dfaa3a4ff7",
+      "url": "https://www.twdb.texas.gov/groundwater/dfc/docs/2021/GMA10_DFCExpRep_FreshEdwardsNorthern_2021.pdf",
+      "pages": 33,
+      "fetched": "2026-09-16"
+     },
+     "superseded": null,
+     "limitation_the_report_states": null,
+     "adopted": null,
+     "counties_quote": "Table 6. Total estimated recoverable storage for the Edwards (Balcones Fault Zone) Aquifer within Hays and Travis counties in Groundwater Management Area 10.",
+     "counties_reading": "two counties, and NOT the three the district covers. The report's Table 8 gives BSEACD's own areal distribution as Travis, Hays and a small part of Caldwell, but that is the DISTRICT's extent; the fresh Edwards in GMA 10 is tabulated by county as Hays and Travis alone. Caldwell's Edwards in this management area is the SALINE subdivision, which carries its own condition.",
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": "TWDB's adopted per-GMA summary (data/water/dfc_2021.json)",
+     "boundary_change": null
+    },
+    {
+     "county": "Travis",
+     "share_of_county_in_the_gma": null,
+     "aquifer": "Freshwater Edwards, Northern Subdivision",
+     "formation": null,
+     "statement": "Springflow of Barton Springs during extreme drought conditions, including those as severe as a recurrence of the 1950s drought of record, shall be no less than 6.5 cfs average on a monthly basis",
+     "reading": "the drought half of the same pair: a monthly-average floor of 6.5 cfs under a repeat of the 1950s drought of record. Two conditions on one spring, one for average recharge and one for the worst drought on record, and a district manages to both.",
+     "extent": "named_counties",
+     "extent_wording": "names_the_counties_it_applies_to",
+     "scale": "area_wide",
+     "gma": 10,
+     "counties_basis": "named_in_the_report",
+     "quote_checked": true,
+     "quote_occurrences": null,
+     "file": "GMA10_DFCExpRep_FreshEdwardsNorthern_2021.txt",
+     "report": {
+      "pdf": "GMA10_DFCExpRep_FreshEdwardsNorthern_2021.pdf",
+      "sha256": "b058cef652f976258fffa61d7d6f6a540589a7625e71083aa76c82dfaa3a4ff7",
+      "url": "https://www.twdb.texas.gov/groundwater/dfc/docs/2021/GMA10_DFCExpRep_FreshEdwardsNorthern_2021.pdf",
+      "pages": 33,
+      "fetched": "2026-09-16"
+     },
+     "superseded": null,
+     "limitation_the_report_states": null,
+     "adopted": null,
+     "counties_quote": "Table 6. Total estimated recoverable storage for the Edwards (Balcones Fault Zone) Aquifer within Hays and Travis counties in Groundwater Management Area 10.",
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": "TWDB's adopted per-GMA summary (data/water/dfc_2021.json)",
+     "boundary_change": null
+    },
+    {
+     "county": "Travis",
+     "share_of_county_in_the_gma": null,
+     "aquifer": "Saline Edwards, Northern Subdivision",
+     "formation": null,
+     "statement": "No more than 75 feet of regional average potentiometric surface drawdown due to pumping when compared to pre-development conditions",
+     "reading": "75 feet of REGIONAL AVERAGE drawdown, measured against pre-development conditions rather than a recent year, and attributed to pumping. A baseline of pre-development makes this figure much larger than a condition measured from 2010 or 2012, and the two are not comparable.",
+     "extent": "named_counties",
+     "extent_wording": "names_the_counties_it_applies_to",
+     "scale": "area_wide",
+     "gma": 10,
+     "counties_basis": "named_in_the_report",
+     "quote_checked": true,
+     "quote_occurrences": null,
+     "file": "GMA10_DFCExpRep_SalineEdwards_2021.txt",
+     "report": {
+      "pdf": "GMA10_DFCExpRep_SalineEdwards_2021.pdf",
+      "sha256": "cc0a7826e97870a175a016e7c4021efc8d3aeffaf50c54c5fe81c67968468629",
+      "url": "https://www.twdb.texas.gov/groundwater/dfc/docs/2021/GMA10_DFCExpRep_SalineEdwards_2021.pdf",
+      "pages": 84,
+      "fetched": "2026-09-16"
+     },
+     "superseded": null,
+     "limitation_the_report_states": null,
+     "adopted": null,
+     "counties_quote": "Table 5. TERS by county for the saline Edwards (Balcones Fault Zone) Aquifer within the northern subdivision of Groundwater Management Area 10.",
+     "counties_reading": "the report tabulates this aquifer subdivision by county, and those three are the counties it lists. The table is about storage rather than about the condition's extent; what it establishes is which counties the northern subdivision reaches, which is the question here.",
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": "TWDB's adopted per-GMA summary (data/water/dfc_2021.json)",
+     "boundary_change": null
+    },
+    {
+     "county": "Travis",
+     "share_of_county_in_the_gma": 0.2233,
+     "aquifer": "Trinity",
+     "formation": null,
+     "statement": "Outside of Uvalde and Bexar Counties: Average regional well drawdown not exceeding 25 feet during average recharge conditions (including exempt and non-exempt use); within Uvalde County: No (zero) regional well drawdown (including exempt and non-exempt use).",
+     "reading": "THE HALF TWDB'S SUMMARY SHEET DOES NOT PRINT. The sheet's Trinity row carries only \"In Uvalde County: No (zero) regional well drawdown\"; the management area's own report states the sentence whole, and its first clause sets 25 feet of average regional well drawdown under average recharge everywhere in GMA 10 outside Uvalde and Bexar. That is the clause governing the Trinity in Medina, Comal, Guadalupe, Hays and Travis, and this project published nothing for it until the report was read.",
+     "extent": "gma_wide_except",
+     "extent_wording": "states_the_gma_except_named_counties",
+     "scale": "area_wide",
+     "gma": 10,
+     "counties_basis": "gma_boundary_intersect_minus_named_exclusions",
+     "quote_checked": true,
+     "quote_occurrences": 1,
+     "file": "GMA10_DFCExpRep_Trinity_2021.txt",
+     "report": {
+      "pdf": "GMA10_DFCExpRep_Trinity_2021.pdf",
+      "sha256": "c4562cba04285da47339aa3bc12bd383f9d55256b4367952eff4306a4f0eb354",
+      "url": "https://www.twdb.texas.gov/groundwater/dfc/docs/2021/GMA10_DFCExpRep_Trinity_2021.pdf",
+      "pages": 27,
+      "fetched": "2026-09-16"
+     },
+     "superseded": "the report says these conditions were \"adopted on 6/26/2017\" and that GMA 10 proposed to maintain the same ones in the third round, which were adopted at the GMA 10 meeting on October 26, 2021. TWDB's summary sheet dates every GMA 10 row 10/26/2022. A year apart on the same adoption; both are recorded and neither is corrected.",
+     "limitation_the_report_states": null,
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": [
+      "Uvalde",
+      "Bexar"
+     ],
+     "not_in_the_summary_sheet": "established rather than assumed: TWDB's GMA10_DFC_2021.pdf summary sheet was fetched again on 2026-09-18 and read, and its Trinity row prints the Uvalde clause alone. So this is an omission in the SOURCE's summary, not a parsing loss in this project.",
+     "statement_checked_against": null,
+     "boundary_change": "the report notes one change between rounds: Hays-Trinity GCD \"is no longer in GMA 10\". A district leaving a management area between cycles is a reason a condition's extent can differ from the last round's."
     }
    ],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Williamson": {
    "county_scale": [
@@ -9028,7 +9376,8 @@
     }
    ],
    "area_wide": [],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Hood": {
    "county_scale": [
@@ -9234,7 +9583,8 @@
     }
    ],
    "area_wide": [],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Montague": {
    "county_scale": [
@@ -9440,7 +9790,8 @@
     }
    ],
    "area_wide": [],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Parker": {
    "county_scale": [
@@ -9646,7 +9997,8 @@
     }
    ],
    "area_wide": [],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Wise": {
    "county_scale": [
@@ -9852,7 +10204,8 @@
     }
    ],
    "area_wide": [],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Aransas": {
    "county_scale": [
@@ -9884,7 +10237,8 @@
     }
    ],
    "area_wide": [],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Bee": {
    "county_scale": [
@@ -9916,7 +10270,8 @@
     }
    ],
    "area_wide": [],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Calhoun": {
    "county_scale": [
@@ -9948,7 +10303,8 @@
     }
    ],
    "area_wide": [],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Colorado": {
    "county_scale": [
@@ -10006,7 +10362,8 @@
     }
    ],
    "area_wide": [],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "DeWitt": {
    "county_scale": [
@@ -10038,7 +10395,8 @@
     }
    ],
    "area_wide": [],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Fayette": {
    "county_scale": [
@@ -10070,7 +10428,8 @@
     }
    ],
    "area_wide": [],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Goliad": {
    "county_scale": [
@@ -10180,7 +10539,8 @@
     }
    ],
    "area_wide": [],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Jackson": {
    "county_scale": [
@@ -10212,7 +10572,8 @@
     }
    ],
    "area_wide": [],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Karnes": {
    "county_scale": [
@@ -10268,7 +10629,13 @@
      },
      "superseded": "the 2016 cycle's secondary condition, quoted in this same report's appendix material, is 48 feet to the year 2070. Different number, different horizon, nearly identical sentence \u2014 this is the entry the cycle check exists for.",
      "limitation_the_report_states": null,
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     },
     {
      "county": "Karnes",
@@ -10294,10 +10661,17 @@
      },
      "superseded": null,
      "limitation_the_report_states": "the report says outright that this condition cannot be simulated by the current groundwater availability model. An adopted condition that the state's own model cannot test is a fact about how much weight it can carry, and it is the report's own statement, not this project's judgement.",
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     }
    ],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Lavaca": {
    "county_scale": [
@@ -10329,7 +10703,8 @@
     }
    ],
    "area_wide": [],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Matagorda": {
    "county_scale": [
@@ -10361,7 +10736,8 @@
     }
    ],
    "area_wide": [],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Refugio": {
    "county_scale": [
@@ -10393,7 +10769,8 @@
     }
    ],
    "area_wide": [],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Victoria": {
    "county_scale": [
@@ -10425,7 +10802,8 @@
     }
    ],
    "area_wide": [],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Wharton": {
    "county_scale": [
@@ -10457,7 +10835,8 @@
     }
    ],
    "area_wide": [],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Borden": {
    "county_scale": [],
@@ -10486,7 +10865,13 @@
      },
      "superseded": null,
      "limitation_the_report_states": null,
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     },
     {
      "county": "Borden",
@@ -10512,10 +10897,17 @@
      },
      "superseded": null,
      "limitation_the_report_states": null,
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     }
    ],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Cochran": {
    "county_scale": [],
@@ -10544,7 +10936,13 @@
      },
      "superseded": null,
      "limitation_the_report_states": null,
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     },
     {
      "county": "Cochran",
@@ -10570,10 +10968,17 @@
      },
      "superseded": null,
      "limitation_the_report_states": null,
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     }
    ],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Dawson": {
    "county_scale": [],
@@ -10602,7 +11007,13 @@
      },
      "superseded": null,
      "limitation_the_report_states": null,
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     },
     {
      "county": "Dawson",
@@ -10628,10 +11039,17 @@
      },
      "superseded": null,
      "limitation_the_report_states": null,
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     }
    ],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Gaines": {
    "county_scale": [],
@@ -10660,7 +11078,13 @@
      },
      "superseded": null,
      "limitation_the_report_states": null,
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     },
     {
      "county": "Gaines",
@@ -10686,10 +11110,17 @@
      },
      "superseded": null,
      "limitation_the_report_states": null,
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     }
    ],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Hale": {
    "county_scale": [],
@@ -10718,7 +11149,13 @@
      },
      "superseded": null,
      "limitation_the_report_states": null,
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     },
     {
      "county": "Hale",
@@ -10744,10 +11181,17 @@
      },
      "superseded": null,
      "limitation_the_report_states": null,
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     }
    ],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Hockley": {
    "county_scale": [],
@@ -10776,7 +11220,13 @@
      },
      "superseded": null,
      "limitation_the_report_states": null,
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     },
     {
      "county": "Hockley",
@@ -10802,10 +11252,17 @@
      },
      "superseded": null,
      "limitation_the_report_states": null,
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     }
    ],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Lamb": {
    "county_scale": [],
@@ -10834,7 +11291,13 @@
      },
      "superseded": null,
      "limitation_the_report_states": null,
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     },
     {
      "county": "Lamb",
@@ -10860,10 +11323,17 @@
      },
      "superseded": null,
      "limitation_the_report_states": null,
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     }
    ],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Lubbock": {
    "county_scale": [],
@@ -10892,7 +11362,13 @@
      },
      "superseded": null,
      "limitation_the_report_states": null,
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     },
     {
      "county": "Lubbock",
@@ -10918,10 +11394,17 @@
      },
      "superseded": null,
      "limitation_the_report_states": null,
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     }
    ],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Lynn": {
    "county_scale": [],
@@ -10950,7 +11433,13 @@
      },
      "superseded": null,
      "limitation_the_report_states": null,
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     },
     {
      "county": "Lynn",
@@ -10976,10 +11465,17 @@
      },
      "superseded": null,
      "limitation_the_report_states": null,
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     }
    ],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Terry": {
    "county_scale": [],
@@ -11008,7 +11504,13 @@
      },
      "superseded": null,
      "limitation_the_report_states": null,
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     },
     {
      "county": "Terry",
@@ -11034,10 +11536,17 @@
      },
      "superseded": null,
      "limitation_the_report_states": null,
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     }
    ],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Yoakum": {
    "county_scale": [],
@@ -11066,7 +11575,13 @@
      },
      "superseded": null,
      "limitation_the_report_states": null,
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     },
     {
      "county": "Yoakum",
@@ -11092,10 +11607,17 @@
      },
      "superseded": null,
      "limitation_the_report_states": null,
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     }
    ],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Andrews": {
    "county_scale": [],
@@ -11124,7 +11646,13 @@
      },
      "superseded": null,
      "limitation_the_report_states": null,
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     },
     {
      "county": "Andrews",
@@ -11150,10 +11678,17 @@
      },
      "superseded": null,
      "limitation_the_report_states": null,
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     }
    ],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Castro": {
    "county_scale": [],
@@ -11182,7 +11717,13 @@
      },
      "superseded": null,
      "limitation_the_report_states": null,
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     },
     {
      "county": "Castro",
@@ -11208,10 +11749,17 @@
      },
      "superseded": null,
      "limitation_the_report_states": null,
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     }
    ],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Howard": {
    "county_scale": [],
@@ -11240,7 +11788,13 @@
      },
      "superseded": null,
      "limitation_the_report_states": null,
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     },
     {
      "county": "Howard",
@@ -11266,10 +11820,17 @@
      },
      "superseded": null,
      "limitation_the_report_states": null,
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     }
    ],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Martin": {
    "county_scale": [],
@@ -11298,7 +11859,13 @@
      },
      "superseded": null,
      "limitation_the_report_states": null,
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     },
     {
      "county": "Martin",
@@ -11324,10 +11891,17 @@
      },
      "superseded": null,
      "limitation_the_report_states": null,
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     }
    ],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Bailey": {
    "county_scale": [],
@@ -11356,7 +11930,13 @@
      },
      "superseded": null,
      "limitation_the_report_states": null,
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     },
     {
      "county": "Bailey",
@@ -11382,10 +11962,17 @@
      },
      "superseded": null,
      "limitation_the_report_states": null,
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     }
    ],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Swisher": {
    "county_scale": [],
@@ -11414,7 +12001,13 @@
      },
      "superseded": null,
      "limitation_the_report_states": null,
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     },
     {
      "county": "Swisher",
@@ -11440,10 +12033,17 @@
      },
      "superseded": null,
      "limitation_the_report_states": null,
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     }
    ],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Parmer": {
    "county_scale": [],
@@ -11472,7 +12072,13 @@
      },
      "superseded": null,
      "limitation_the_report_states": null,
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     },
     {
      "county": "Parmer",
@@ -11498,10 +12104,17 @@
      },
      "superseded": null,
      "limitation_the_report_states": null,
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     }
    ],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Crosby": {
    "county_scale": [],
@@ -11530,7 +12143,13 @@
      },
      "superseded": null,
      "limitation_the_report_states": null,
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     },
     {
      "county": "Crosby",
@@ -11556,10 +12175,17 @@
      },
      "superseded": null,
      "limitation_the_report_states": null,
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     }
    ],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Deaf Smith": {
    "county_scale": [],
@@ -11588,7 +12214,13 @@
      },
      "superseded": null,
      "limitation_the_report_states": null,
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     },
     {
      "county": "Deaf Smith",
@@ -11614,10 +12246,17 @@
      },
      "superseded": null,
      "limitation_the_report_states": null,
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     }
    ],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Garza": {
    "county_scale": [],
@@ -11646,7 +12285,13 @@
      },
      "superseded": null,
      "limitation_the_report_states": null,
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     },
     {
      "county": "Garza",
@@ -11672,10 +12317,17 @@
      },
      "superseded": null,
      "limitation_the_report_states": null,
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     }
    ],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Floyd": {
    "county_scale": [],
@@ -11704,7 +12356,13 @@
      },
      "superseded": null,
      "limitation_the_report_states": null,
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     },
     {
      "county": "Floyd",
@@ -11730,10 +12388,17 @@
      },
      "superseded": null,
      "limitation_the_report_states": null,
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     }
    ],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Briscoe": {
    "county_scale": [],
@@ -11762,7 +12427,13 @@
      },
      "superseded": null,
      "limitation_the_report_states": null,
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     },
     {
      "county": "Briscoe",
@@ -11788,10 +12459,17 @@
      },
      "superseded": null,
      "limitation_the_report_states": null,
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     }
    ],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Blanco": {
    "county_scale": [],
@@ -11820,10 +12498,17 @@
      },
      "superseded": "the same report prints the 2015 cycle's version of this statement in its Table 12 with the same 30 feet and the same 2060, so on this aquifer the two cycles agree; on Ellenburger-San Saba they do not, 2 feet in 2015 against 7 in 2021, which is why the cycle each figure came from is recorded.",
      "limitation_the_report_states": null,
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     }
    ],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Bandera": {
    "county_scale": [],
@@ -11852,10 +12537,17 @@
      },
      "superseded": "the same report prints the 2015 cycle's version of this statement in its Table 12 with the same 30 feet and the same 2060, so on this aquifer the two cycles agree; on Ellenburger-San Saba they do not, 2 feet in 2015 against 7 in 2021, which is why the cycle each figure came from is recorded.",
      "limitation_the_report_states": null,
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     }
    ],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Kerr": {
    "county_scale": [],
@@ -11884,10 +12576,17 @@
      },
      "superseded": "the same report prints the 2015 cycle's version of this statement in its Table 12 with the same 30 feet and the same 2060, so on this aquifer the two cycles agree; on Ellenburger-San Saba they do not, 2 feet in 2015 against 7 in 2021, which is why the cycle each figure came from is recorded.",
      "limitation_the_report_states": null,
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     }
    ],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Kendall": {
    "county_scale": [],
@@ -11916,10 +12615,17 @@
      },
      "superseded": "the same report prints the 2015 cycle's version of this statement in its Table 12 with the same 30 feet and the same 2060, so on this aquifer the two cycles agree; on Ellenburger-San Saba they do not, 2 feet in 2015 against 7 in 2021, which is why the cycle each figure came from is recorded.",
      "limitation_the_report_states": null,
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     }
    ],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Comal": {
    "county_scale": [],
@@ -11948,10 +12654,64 @@
      },
      "superseded": "the same report prints the 2015 cycle's version of this statement in its Table 12 with the same 30 feet and the same 2060, so on this aquifer the two cycles agree; on Ellenburger-San Saba they do not, 2 feet in 2015 against 7 in 2021, which is why the cycle each figure came from is recorded.",
      "limitation_the_report_states": null,
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
+    },
+    {
+     "county": "Comal",
+     "share_of_county_in_the_gma": 0.3855,
+     "aquifer": "Trinity",
+     "formation": null,
+     "statement": "Outside of Uvalde and Bexar Counties: Average regional well drawdown not exceeding 25 feet during average recharge conditions (including exempt and non-exempt use); within Uvalde County: No (zero) regional well drawdown (including exempt and non-exempt use).",
+     "reading": "THE HALF TWDB'S SUMMARY SHEET DOES NOT PRINT. The sheet's Trinity row carries only \"In Uvalde County: No (zero) regional well drawdown\"; the management area's own report states the sentence whole, and its first clause sets 25 feet of average regional well drawdown under average recharge everywhere in GMA 10 outside Uvalde and Bexar. That is the clause governing the Trinity in Medina, Comal, Guadalupe, Hays and Travis, and this project published nothing for it until the report was read.",
+     "extent": "gma_wide_except",
+     "extent_wording": "states_the_gma_except_named_counties",
+     "scale": "area_wide",
+     "gma": 10,
+     "counties_basis": "gma_boundary_intersect_minus_named_exclusions",
+     "quote_checked": true,
+     "quote_occurrences": 1,
+     "file": "GMA10_DFCExpRep_Trinity_2021.txt",
+     "report": {
+      "pdf": "GMA10_DFCExpRep_Trinity_2021.pdf",
+      "sha256": "c4562cba04285da47339aa3bc12bd383f9d55256b4367952eff4306a4f0eb354",
+      "url": "https://www.twdb.texas.gov/groundwater/dfc/docs/2021/GMA10_DFCExpRep_Trinity_2021.pdf",
+      "pages": 27,
+      "fetched": "2026-09-16"
+     },
+     "superseded": "the report says these conditions were \"adopted on 6/26/2017\" and that GMA 10 proposed to maintain the same ones in the third round, which were adopted at the GMA 10 meeting on October 26, 2021. TWDB's summary sheet dates every GMA 10 row 10/26/2022. A year apart on the same adoption; both are recorded and neither is corrected.",
+     "limitation_the_report_states": null,
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": [
+      "Uvalde",
+      "Bexar"
+     ],
+     "not_in_the_summary_sheet": "established rather than assumed: TWDB's GMA10_DFC_2021.pdf summary sheet was fetched again on 2026-09-18 and read, and its Trinity row prints the Uvalde clause alone. So this is an omission in the SOURCE's summary, not a parsing loss in this project.",
+     "statement_checked_against": null,
+     "boundary_change": "the report notes one change between rounds: Hays-Trinity GCD \"is no longer in GMA 10\". A district leaving a management area between cycles is a reason a condition's extent can differ from the last round's."
     }
    ],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": [
+    {
+     "county": "Comal",
+     "gma": 10,
+     "aquifer": "Edwards (BFZ)",
+     "authority": "Edwards Aquifer Authority",
+     "how_the_counties_were_resolved": "quoted from Edwards Aquifer Authority's own TWDB-approved management plan (2010): \u201cThe Authority's jurisdiction is limited to the Edwards Aquifer within an area that includes all of Bexar, Medina, Uvalde, and parts of Atascosa, Comal, Caldwell, Hays, and Guadalupe counties.\u201d",
+     "justification": "Edwards Aquifer Authority has a unique role in management of the Edwards (BFZ) Aquifer and legislative exemptions from the joint planning process and requirements of Texas Water Code Chapter 36",
+     "location_as_printed": "Edwards Aquifer Authority",
+     "page": 2,
+     "file": "GMA10_DFC_2021.pdf"
+    }
+   ]
   },
   "Hays": {
    "county_scale": [],
@@ -11980,10 +12740,171 @@
      },
      "superseded": "the same report prints the 2015 cycle's version of this statement in its Table 12 with the same 30 feet and the same 2060, so on this aquifer the two cycles agree; on Ellenburger-San Saba they do not, 2 feet in 2015 against 7 in 2021, which is why the cycle each figure came from is recorded.",
      "limitation_the_report_states": null,
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
+    },
+    {
+     "county": "Hays",
+     "share_of_county_in_the_gma": null,
+     "aquifer": "Freshwater Edwards, Northern Subdivision",
+     "formation": null,
+     "statement": "Springflow at Barton Springs during average recharge conditions shall be no less than 49.7 cubic feet per second (cfs) averaged over an 84-month (7-year) period",
+     "reading": "a SPRINGFLOW condition, in cubic feet per second at one named spring, over a seven-year average. It is not a drawdown and not a volume of groundwater: what it constrains is how much the aquifer keeps discharging at Barton Springs, which is what limits pumping upgradient of it.",
+     "extent": "named_counties",
+     "extent_wording": "names_the_counties_it_applies_to",
+     "scale": "area_wide",
+     "gma": 10,
+     "counties_basis": "named_in_the_report",
+     "quote_checked": true,
+     "quote_occurrences": null,
+     "file": "GMA10_DFCExpRep_FreshEdwardsNorthern_2021.txt",
+     "report": {
+      "pdf": "GMA10_DFCExpRep_FreshEdwardsNorthern_2021.pdf",
+      "sha256": "b058cef652f976258fffa61d7d6f6a540589a7625e71083aa76c82dfaa3a4ff7",
+      "url": "https://www.twdb.texas.gov/groundwater/dfc/docs/2021/GMA10_DFCExpRep_FreshEdwardsNorthern_2021.pdf",
+      "pages": 33,
+      "fetched": "2026-09-16"
+     },
+     "superseded": null,
+     "limitation_the_report_states": null,
+     "adopted": null,
+     "counties_quote": "Table 6. Total estimated recoverable storage for the Edwards (Balcones Fault Zone) Aquifer within Hays and Travis counties in Groundwater Management Area 10.",
+     "counties_reading": "two counties, and NOT the three the district covers. The report's Table 8 gives BSEACD's own areal distribution as Travis, Hays and a small part of Caldwell, but that is the DISTRICT's extent; the fresh Edwards in GMA 10 is tabulated by county as Hays and Travis alone. Caldwell's Edwards in this management area is the SALINE subdivision, which carries its own condition.",
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": "TWDB's adopted per-GMA summary (data/water/dfc_2021.json)",
+     "boundary_change": null
+    },
+    {
+     "county": "Hays",
+     "share_of_county_in_the_gma": null,
+     "aquifer": "Freshwater Edwards, Northern Subdivision",
+     "formation": null,
+     "statement": "Springflow of Barton Springs during extreme drought conditions, including those as severe as a recurrence of the 1950s drought of record, shall be no less than 6.5 cfs average on a monthly basis",
+     "reading": "the drought half of the same pair: a monthly-average floor of 6.5 cfs under a repeat of the 1950s drought of record. Two conditions on one spring, one for average recharge and one for the worst drought on record, and a district manages to both.",
+     "extent": "named_counties",
+     "extent_wording": "names_the_counties_it_applies_to",
+     "scale": "area_wide",
+     "gma": 10,
+     "counties_basis": "named_in_the_report",
+     "quote_checked": true,
+     "quote_occurrences": null,
+     "file": "GMA10_DFCExpRep_FreshEdwardsNorthern_2021.txt",
+     "report": {
+      "pdf": "GMA10_DFCExpRep_FreshEdwardsNorthern_2021.pdf",
+      "sha256": "b058cef652f976258fffa61d7d6f6a540589a7625e71083aa76c82dfaa3a4ff7",
+      "url": "https://www.twdb.texas.gov/groundwater/dfc/docs/2021/GMA10_DFCExpRep_FreshEdwardsNorthern_2021.pdf",
+      "pages": 33,
+      "fetched": "2026-09-16"
+     },
+     "superseded": null,
+     "limitation_the_report_states": null,
+     "adopted": null,
+     "counties_quote": "Table 6. Total estimated recoverable storage for the Edwards (Balcones Fault Zone) Aquifer within Hays and Travis counties in Groundwater Management Area 10.",
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": "TWDB's adopted per-GMA summary (data/water/dfc_2021.json)",
+     "boundary_change": null
+    },
+    {
+     "county": "Hays",
+     "share_of_county_in_the_gma": null,
+     "aquifer": "Saline Edwards, Northern Subdivision",
+     "formation": null,
+     "statement": "No more than 75 feet of regional average potentiometric surface drawdown due to pumping when compared to pre-development conditions",
+     "reading": "75 feet of REGIONAL AVERAGE drawdown, measured against pre-development conditions rather than a recent year, and attributed to pumping. A baseline of pre-development makes this figure much larger than a condition measured from 2010 or 2012, and the two are not comparable.",
+     "extent": "named_counties",
+     "extent_wording": "names_the_counties_it_applies_to",
+     "scale": "area_wide",
+     "gma": 10,
+     "counties_basis": "named_in_the_report",
+     "quote_checked": true,
+     "quote_occurrences": null,
+     "file": "GMA10_DFCExpRep_SalineEdwards_2021.txt",
+     "report": {
+      "pdf": "GMA10_DFCExpRep_SalineEdwards_2021.pdf",
+      "sha256": "cc0a7826e97870a175a016e7c4021efc8d3aeffaf50c54c5fe81c67968468629",
+      "url": "https://www.twdb.texas.gov/groundwater/dfc/docs/2021/GMA10_DFCExpRep_SalineEdwards_2021.pdf",
+      "pages": 84,
+      "fetched": "2026-09-16"
+     },
+     "superseded": null,
+     "limitation_the_report_states": null,
+     "adopted": null,
+     "counties_quote": "Table 5. TERS by county for the saline Edwards (Balcones Fault Zone) Aquifer within the northern subdivision of Groundwater Management Area 10.",
+     "counties_reading": "the report tabulates this aquifer subdivision by county, and those three are the counties it lists. The table is about storage rather than about the condition's extent; what it establishes is which counties the northern subdivision reaches, which is the question here.",
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": "TWDB's adopted per-GMA summary (data/water/dfc_2021.json)",
+     "boundary_change": null
+    },
+    {
+     "county": "Hays",
+     "share_of_county_in_the_gma": 0.449,
+     "aquifer": "Trinity",
+     "formation": null,
+     "statement": "Outside of Uvalde and Bexar Counties: Average regional well drawdown not exceeding 25 feet during average recharge conditions (including exempt and non-exempt use); within Uvalde County: No (zero) regional well drawdown (including exempt and non-exempt use).",
+     "reading": "THE HALF TWDB'S SUMMARY SHEET DOES NOT PRINT. The sheet's Trinity row carries only \"In Uvalde County: No (zero) regional well drawdown\"; the management area's own report states the sentence whole, and its first clause sets 25 feet of average regional well drawdown under average recharge everywhere in GMA 10 outside Uvalde and Bexar. That is the clause governing the Trinity in Medina, Comal, Guadalupe, Hays and Travis, and this project published nothing for it until the report was read.",
+     "extent": "gma_wide_except",
+     "extent_wording": "states_the_gma_except_named_counties",
+     "scale": "area_wide",
+     "gma": 10,
+     "counties_basis": "gma_boundary_intersect_minus_named_exclusions",
+     "quote_checked": true,
+     "quote_occurrences": 1,
+     "file": "GMA10_DFCExpRep_Trinity_2021.txt",
+     "report": {
+      "pdf": "GMA10_DFCExpRep_Trinity_2021.pdf",
+      "sha256": "c4562cba04285da47339aa3bc12bd383f9d55256b4367952eff4306a4f0eb354",
+      "url": "https://www.twdb.texas.gov/groundwater/dfc/docs/2021/GMA10_DFCExpRep_Trinity_2021.pdf",
+      "pages": 27,
+      "fetched": "2026-09-16"
+     },
+     "superseded": "the report says these conditions were \"adopted on 6/26/2017\" and that GMA 10 proposed to maintain the same ones in the third round, which were adopted at the GMA 10 meeting on October 26, 2021. TWDB's summary sheet dates every GMA 10 row 10/26/2022. A year apart on the same adoption; both are recorded and neither is corrected.",
+     "limitation_the_report_states": null,
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": [
+      "Uvalde",
+      "Bexar"
+     ],
+     "not_in_the_summary_sheet": "established rather than assumed: TWDB's GMA10_DFC_2021.pdf summary sheet was fetched again on 2026-09-18 and read, and its Trinity row prints the Uvalde clause alone. So this is an omission in the SOURCE's summary, not a parsing loss in this project.",
+     "statement_checked_against": null,
+     "boundary_change": "the report notes one change between rounds: Hays-Trinity GCD \"is no longer in GMA 10\". A district leaving a management area between cycles is a reason a condition's extent can differ from the last round's."
     }
    ],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": [
+    {
+     "county": "Hays",
+     "gma": 10,
+     "aquifer": "Trinity",
+     "authority": "Plum Creek CD",
+     "how_the_counties_were_resolved": "quoted from Plum Creek Conservation District's own TWDB-approved management plan (2023): \u201cThe District is situated within parts of Caldwell and Hays Counties, but the District\u2019s boundaries are not conterminous with those of either Caldwell or Hays Counties.\u201d",
+     "justification": "Bexar County: No known production; no known monitoring of Trinity Aquifer use; no issued permits; no GCD to regulate Trinity Aquifer withdrawals Plum Creek CD: Non-relevant designation will have no effect on users in other GCDs; no known production; no issued permits; no pending or anticipated water use",
+     "location_as_printed": "Bexar County; Plum Creek CD",
+     "page": 2,
+     "file": "GMA10_DFC_2021.pdf"
+    },
+    {
+     "county": "Hays",
+     "gma": 10,
+     "aquifer": "Edwards (BFZ)",
+     "authority": "Edwards Aquifer Authority",
+     "how_the_counties_were_resolved": "quoted from Edwards Aquifer Authority's own TWDB-approved management plan (2010): \u201cThe Authority's jurisdiction is limited to the Edwards Aquifer within an area that includes all of Bexar, Medina, Uvalde, and parts of Atascosa, Comal, Caldwell, Hays, and Guadalupe counties.\u201d",
+     "justification": "Edwards Aquifer Authority has a unique role in management of the Edwards (BFZ) Aquifer and legislative exemptions from the joint planning process and requirements of Texas Water Code Chapter 36",
+     "location_as_printed": "Edwards Aquifer Authority",
+     "page": 2,
+     "file": "GMA10_DFC_2021.pdf"
+    }
+   ]
   },
   "Bexar": {
    "county_scale": [],
@@ -12012,7 +12933,13 @@
      },
      "superseded": "the same report prints the 2015 cycle's version of this statement in its Table 12 with the same 30 feet and the same 2060, so on this aquifer the two cycles agree; on Ellenburger-San Saba they do not, 2 feet in 2015 against 7 in 2021, which is why the cycle each figure came from is recorded.",
      "limitation_the_report_states": null,
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     },
     {
      "county": "Bexar",
@@ -12038,7 +12965,13 @@
      },
      "superseded": "the 2016 cycle's secondary condition, quoted in this same report's appendix material, is 48 feet to the year 2070. Different number, different horizon, nearly identical sentence \u2014 this is the entry the cycle check exists for.",
      "limitation_the_report_states": null,
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     },
     {
      "county": "Bexar",
@@ -12064,10 +12997,29 @@
      },
      "superseded": null,
      "limitation_the_report_states": "the report says outright that this condition cannot be simulated by the current groundwater availability model. An adopted condition that the state's own model cannot test is a fact about how much weight it can carry, and it is the report's own statement, not this project's judgement.",
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     }
    ],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": [
+    {
+     "county": "Bexar",
+     "gma": 10,
+     "aquifer": "Edwards (BFZ)",
+     "authority": "Edwards Aquifer Authority",
+     "how_the_counties_were_resolved": "quoted from Edwards Aquifer Authority's own TWDB-approved management plan (2010): \u201cThe Authority's jurisdiction is limited to the Edwards Aquifer within an area that includes all of Bexar, Medina, Uvalde, and parts of Atascosa, Comal, Caldwell, Hays, and Guadalupe counties.\u201d",
+     "justification": "Edwards Aquifer Authority has a unique role in management of the Edwards (BFZ) Aquifer and legislative exemptions from the joint planning process and requirements of Texas Water Code Chapter 36",
+     "location_as_printed": "Edwards Aquifer Authority",
+     "page": 2,
+     "file": "GMA10_DFC_2021.pdf"
+    }
+   ]
   },
   "Medina": {
    "county_scale": [],
@@ -12096,7 +13048,13 @@
      },
      "superseded": "the same report prints the 2015 cycle's version of this statement in its Table 12 with the same 30 feet and the same 2060, so on this aquifer the two cycles agree; on Ellenburger-San Saba they do not, 2 feet in 2015 against 7 in 2021, which is why the cycle each figure came from is recorded.",
      "limitation_the_report_states": null,
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     },
     {
      "county": "Medina",
@@ -12122,7 +13080,13 @@
      },
      "superseded": "the 2016 cycle's secondary condition, quoted in this same report's appendix material, is 48 feet to the year 2070. Different number, different horizon, nearly identical sentence \u2014 this is the entry the cycle check exists for.",
      "limitation_the_report_states": null,
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     },
     {
      "county": "Medina",
@@ -12148,10 +13112,64 @@
      },
      "superseded": null,
      "limitation_the_report_states": "the report says outright that this condition cannot be simulated by the current groundwater availability model. An adopted condition that the state's own model cannot test is a fact about how much weight it can carry, and it is the report's own statement, not this project's judgement.",
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
+    },
+    {
+     "county": "Medina",
+     "share_of_county_in_the_gma": 0.6547,
+     "aquifer": "Trinity",
+     "formation": null,
+     "statement": "Outside of Uvalde and Bexar Counties: Average regional well drawdown not exceeding 25 feet during average recharge conditions (including exempt and non-exempt use); within Uvalde County: No (zero) regional well drawdown (including exempt and non-exempt use).",
+     "reading": "THE HALF TWDB'S SUMMARY SHEET DOES NOT PRINT. The sheet's Trinity row carries only \"In Uvalde County: No (zero) regional well drawdown\"; the management area's own report states the sentence whole, and its first clause sets 25 feet of average regional well drawdown under average recharge everywhere in GMA 10 outside Uvalde and Bexar. That is the clause governing the Trinity in Medina, Comal, Guadalupe, Hays and Travis, and this project published nothing for it until the report was read.",
+     "extent": "gma_wide_except",
+     "extent_wording": "states_the_gma_except_named_counties",
+     "scale": "area_wide",
+     "gma": 10,
+     "counties_basis": "gma_boundary_intersect_minus_named_exclusions",
+     "quote_checked": true,
+     "quote_occurrences": 1,
+     "file": "GMA10_DFCExpRep_Trinity_2021.txt",
+     "report": {
+      "pdf": "GMA10_DFCExpRep_Trinity_2021.pdf",
+      "sha256": "c4562cba04285da47339aa3bc12bd383f9d55256b4367952eff4306a4f0eb354",
+      "url": "https://www.twdb.texas.gov/groundwater/dfc/docs/2021/GMA10_DFCExpRep_Trinity_2021.pdf",
+      "pages": 27,
+      "fetched": "2026-09-16"
+     },
+     "superseded": "the report says these conditions were \"adopted on 6/26/2017\" and that GMA 10 proposed to maintain the same ones in the third round, which were adopted at the GMA 10 meeting on October 26, 2021. TWDB's summary sheet dates every GMA 10 row 10/26/2022. A year apart on the same adoption; both are recorded and neither is corrected.",
+     "limitation_the_report_states": null,
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": [
+      "Uvalde",
+      "Bexar"
+     ],
+     "not_in_the_summary_sheet": "established rather than assumed: TWDB's GMA10_DFC_2021.pdf summary sheet was fetched again on 2026-09-18 and read, and its Trinity row prints the Uvalde clause alone. So this is an omission in the SOURCE's summary, not a parsing loss in this project.",
+     "statement_checked_against": null,
+     "boundary_change": "the report notes one change between rounds: Hays-Trinity GCD \"is no longer in GMA 10\". A district leaving a management area between cycles is a reason a condition's extent can differ from the last round's."
     }
    ],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": [
+    {
+     "county": "Medina",
+     "gma": 10,
+     "aquifer": "Edwards (BFZ)",
+     "authority": "Edwards Aquifer Authority",
+     "how_the_counties_were_resolved": "quoted from Edwards Aquifer Authority's own TWDB-approved management plan (2010): \u201cThe Authority's jurisdiction is limited to the Edwards Aquifer within an area that includes all of Bexar, Medina, Uvalde, and parts of Atascosa, Comal, Caldwell, Hays, and Guadalupe counties.\u201d",
+     "justification": "Edwards Aquifer Authority has a unique role in management of the Edwards (BFZ) Aquifer and legislative exemptions from the joint planning process and requirements of Texas Water Code Chapter 36",
+     "location_as_printed": "Edwards Aquifer Authority",
+     "page": 2,
+     "file": "GMA10_DFC_2021.pdf"
+    }
+   ]
   },
   "Dimmit": {
    "county_scale": [],
@@ -12180,7 +13198,13 @@
      },
      "superseded": "the 2016 cycle's secondary condition, quoted in this same report's appendix material, is 48 feet to the year 2070. Different number, different horizon, nearly identical sentence \u2014 this is the entry the cycle check exists for.",
      "limitation_the_report_states": null,
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     },
     {
      "county": "Dimmit",
@@ -12206,10 +13230,17 @@
      },
      "superseded": null,
      "limitation_the_report_states": "the report says outright that this condition cannot be simulated by the current groundwater availability model. An adopted condition that the state's own model cannot test is a fact about how much weight it can carry, and it is the report's own statement, not this project's judgement.",
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     }
    ],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Frio": {
    "county_scale": [],
@@ -12238,7 +13269,13 @@
      },
      "superseded": "the 2016 cycle's secondary condition, quoted in this same report's appendix material, is 48 feet to the year 2070. Different number, different horizon, nearly identical sentence \u2014 this is the entry the cycle check exists for.",
      "limitation_the_report_states": null,
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     },
     {
      "county": "Frio",
@@ -12264,10 +13301,17 @@
      },
      "superseded": null,
      "limitation_the_report_states": "the report says outright that this condition cannot be simulated by the current groundwater availability model. An adopted condition that the state's own model cannot test is a fact about how much weight it can carry, and it is the report's own statement, not this project's judgement.",
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     }
    ],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "La Salle": {
    "county_scale": [],
@@ -12296,7 +13340,13 @@
      },
      "superseded": "the 2016 cycle's secondary condition, quoted in this same report's appendix material, is 48 feet to the year 2070. Different number, different horizon, nearly identical sentence \u2014 this is the entry the cycle check exists for.",
      "limitation_the_report_states": null,
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     },
     {
      "county": "La Salle",
@@ -12322,10 +13372,17 @@
      },
      "superseded": null,
      "limitation_the_report_states": "the report says outright that this condition cannot be simulated by the current groundwater availability model. An adopted condition that the state's own model cannot test is a fact about how much weight it can carry, and it is the report's own statement, not this project's judgement.",
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     }
    ],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Wilson": {
    "county_scale": [],
@@ -12354,7 +13411,13 @@
      },
      "superseded": "the 2016 cycle's secondary condition, quoted in this same report's appendix material, is 48 feet to the year 2070. Different number, different horizon, nearly identical sentence \u2014 this is the entry the cycle check exists for.",
      "limitation_the_report_states": null,
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     },
     {
      "county": "Wilson",
@@ -12380,10 +13443,17 @@
      },
      "superseded": null,
      "limitation_the_report_states": "the report says outright that this condition cannot be simulated by the current groundwater availability model. An adopted condition that the state's own model cannot test is a fact about how much weight it can carry, and it is the report's own statement, not this project's judgement.",
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     }
    ],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Atascosa": {
    "county_scale": [],
@@ -12412,7 +13482,13 @@
      },
      "superseded": "the 2016 cycle's secondary condition, quoted in this same report's appendix material, is 48 feet to the year 2070. Different number, different horizon, nearly identical sentence \u2014 this is the entry the cycle check exists for.",
      "limitation_the_report_states": null,
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     },
     {
      "county": "Atascosa",
@@ -12438,10 +13514,29 @@
      },
      "superseded": null,
      "limitation_the_report_states": "the report says outright that this condition cannot be simulated by the current groundwater availability model. An adopted condition that the state's own model cannot test is a fact about how much weight it can carry, and it is the report's own statement, not this project's judgement.",
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     }
    ],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": [
+    {
+     "county": "Atascosa",
+     "gma": 10,
+     "aquifer": "Edwards (BFZ)",
+     "authority": "Edwards Aquifer Authority",
+     "how_the_counties_were_resolved": "quoted from Edwards Aquifer Authority's own TWDB-approved management plan (2010): \u201cThe Authority's jurisdiction is limited to the Edwards Aquifer within an area that includes all of Bexar, Medina, Uvalde, and parts of Atascosa, Comal, Caldwell, Hays, and Guadalupe counties.\u201d",
+     "justification": "Edwards Aquifer Authority has a unique role in management of the Edwards (BFZ) Aquifer and legislative exemptions from the joint planning process and requirements of Texas Water Code Chapter 36",
+     "location_as_printed": "Edwards Aquifer Authority",
+     "page": 2,
+     "file": "GMA10_DFC_2021.pdf"
+    }
+   ]
   },
   "Zavala": {
    "county_scale": [],
@@ -12470,7 +13565,13 @@
      },
      "superseded": "the 2016 cycle's secondary condition, quoted in this same report's appendix material, is 48 feet to the year 2070. Different number, different horizon, nearly identical sentence \u2014 this is the entry the cycle check exists for.",
      "limitation_the_report_states": null,
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     },
     {
      "county": "Zavala",
@@ -12496,10 +13597,17 @@
      },
      "superseded": null,
      "limitation_the_report_states": "the report says outright that this condition cannot be simulated by the current groundwater availability model. An adopted condition that the state's own model cannot test is a fact about how much weight it can carry, and it is the report's own statement, not this project's judgement.",
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     }
    ],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Gonzales": {
    "county_scale": [],
@@ -12528,7 +13636,13 @@
      },
      "superseded": "the 2016 cycle's secondary condition, quoted in this same report's appendix material, is 48 feet to the year 2070. Different number, different horizon, nearly identical sentence \u2014 this is the entry the cycle check exists for.",
      "limitation_the_report_states": null,
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     },
     {
      "county": "Gonzales",
@@ -12554,10 +13668,17 @@
      },
      "superseded": null,
      "limitation_the_report_states": "the report says outright that this condition cannot be simulated by the current groundwater availability model. An adopted condition that the state's own model cannot test is a fact about how much weight it can carry, and it is the report's own statement, not this project's judgement.",
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     }
    ],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Zapata": {
    "county_scale": [],
@@ -12586,7 +13707,13 @@
      },
      "superseded": "the 2016 cycle's secondary condition, quoted in this same report's appendix material, is 48 feet to the year 2070. Different number, different horizon, nearly identical sentence \u2014 this is the entry the cycle check exists for.",
      "limitation_the_report_states": null,
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     },
     {
      "county": "Zapata",
@@ -12612,10 +13739,17 @@
      },
      "superseded": null,
      "limitation_the_report_states": "the report says outright that this condition cannot be simulated by the current groundwater availability model. An adopted condition that the state's own model cannot test is a fact about how much weight it can carry, and it is the report's own statement, not this project's judgement.",
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     }
    ],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Maverick": {
    "county_scale": [],
@@ -12644,7 +13778,13 @@
      },
      "superseded": "the 2016 cycle's secondary condition, quoted in this same report's appendix material, is 48 feet to the year 2070. Different number, different horizon, nearly identical sentence \u2014 this is the entry the cycle check exists for.",
      "limitation_the_report_states": null,
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     },
     {
      "county": "Maverick",
@@ -12670,10 +13810,17 @@
      },
      "superseded": null,
      "limitation_the_report_states": "the report says outright that this condition cannot be simulated by the current groundwater availability model. An adopted condition that the state's own model cannot test is a fact about how much weight it can carry, and it is the report's own statement, not this project's judgement.",
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     }
    ],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Webb": {
    "county_scale": [],
@@ -12702,7 +13849,13 @@
      },
      "superseded": "the 2016 cycle's secondary condition, quoted in this same report's appendix material, is 48 feet to the year 2070. Different number, different horizon, nearly identical sentence \u2014 this is the entry the cycle check exists for.",
      "limitation_the_report_states": null,
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     },
     {
      "county": "Webb",
@@ -12728,10 +13881,17 @@
      },
      "superseded": null,
      "limitation_the_report_states": "the report says outright that this condition cannot be simulated by the current groundwater availability model. An adopted condition that the state's own model cannot test is a fact about how much weight it can carry, and it is the report's own statement, not this project's judgement.",
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     }
    ],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "McMullen": {
    "county_scale": [],
@@ -12760,7 +13920,13 @@
      },
      "superseded": "the 2016 cycle's secondary condition, quoted in this same report's appendix material, is 48 feet to the year 2070. Different number, different horizon, nearly identical sentence \u2014 this is the entry the cycle check exists for.",
      "limitation_the_report_states": null,
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     },
     {
      "county": "McMullen",
@@ -12786,10 +13952,17 @@
      },
      "superseded": null,
      "limitation_the_report_states": "the report says outright that this condition cannot be simulated by the current groundwater availability model. An adopted condition that the state's own model cannot test is a fact about how much weight it can carry, and it is the report's own statement, not this project's judgement.",
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     }
    ],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Caldwell": {
    "county_scale": [],
@@ -12818,7 +13991,13 @@
      },
      "superseded": "the 2016 cycle's secondary condition, quoted in this same report's appendix material, is 48 feet to the year 2070. Different number, different horizon, nearly identical sentence \u2014 this is the entry the cycle check exists for.",
      "limitation_the_report_states": null,
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     },
     {
      "county": "Caldwell",
@@ -12844,10 +14023,107 @@
      },
      "superseded": null,
      "limitation_the_report_states": "the report says outright that this condition cannot be simulated by the current groundwater availability model. An adopted condition that the state's own model cannot test is a fact about how much weight it can carry, and it is the report's own statement, not this project's judgement.",
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
+    },
+    {
+     "county": "Caldwell",
+     "share_of_county_in_the_gma": null,
+     "aquifer": "Saline Edwards, Northern Subdivision",
+     "formation": null,
+     "statement": "No more than 75 feet of regional average potentiometric surface drawdown due to pumping when compared to pre-development conditions",
+     "reading": "75 feet of REGIONAL AVERAGE drawdown, measured against pre-development conditions rather than a recent year, and attributed to pumping. A baseline of pre-development makes this figure much larger than a condition measured from 2010 or 2012, and the two are not comparable.",
+     "extent": "named_counties",
+     "extent_wording": "names_the_counties_it_applies_to",
+     "scale": "area_wide",
+     "gma": 10,
+     "counties_basis": "named_in_the_report",
+     "quote_checked": true,
+     "quote_occurrences": null,
+     "file": "GMA10_DFCExpRep_SalineEdwards_2021.txt",
+     "report": {
+      "pdf": "GMA10_DFCExpRep_SalineEdwards_2021.pdf",
+      "sha256": "cc0a7826e97870a175a016e7c4021efc8d3aeffaf50c54c5fe81c67968468629",
+      "url": "https://www.twdb.texas.gov/groundwater/dfc/docs/2021/GMA10_DFCExpRep_SalineEdwards_2021.pdf",
+      "pages": 84,
+      "fetched": "2026-09-16"
+     },
+     "superseded": null,
+     "limitation_the_report_states": null,
+     "adopted": null,
+     "counties_quote": "Table 5. TERS by county for the saline Edwards (Balcones Fault Zone) Aquifer within the northern subdivision of Groundwater Management Area 10.",
+     "counties_reading": "the report tabulates this aquifer subdivision by county, and those three are the counties it lists. The table is about storage rather than about the condition's extent; what it establishes is which counties the northern subdivision reaches, which is the question here.",
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": "TWDB's adopted per-GMA summary (data/water/dfc_2021.json)",
+     "boundary_change": null
+    },
+    {
+     "county": "Caldwell",
+     "share_of_county_in_the_gma": 0.2899,
+     "aquifer": "Trinity",
+     "formation": null,
+     "statement": "Outside of Uvalde and Bexar Counties: Average regional well drawdown not exceeding 25 feet during average recharge conditions (including exempt and non-exempt use); within Uvalde County: No (zero) regional well drawdown (including exempt and non-exempt use).",
+     "reading": "THE HALF TWDB'S SUMMARY SHEET DOES NOT PRINT. The sheet's Trinity row carries only \"In Uvalde County: No (zero) regional well drawdown\"; the management area's own report states the sentence whole, and its first clause sets 25 feet of average regional well drawdown under average recharge everywhere in GMA 10 outside Uvalde and Bexar. That is the clause governing the Trinity in Medina, Comal, Guadalupe, Hays and Travis, and this project published nothing for it until the report was read.",
+     "extent": "gma_wide_except",
+     "extent_wording": "states_the_gma_except_named_counties",
+     "scale": "area_wide",
+     "gma": 10,
+     "counties_basis": "gma_boundary_intersect_minus_named_exclusions",
+     "quote_checked": true,
+     "quote_occurrences": 1,
+     "file": "GMA10_DFCExpRep_Trinity_2021.txt",
+     "report": {
+      "pdf": "GMA10_DFCExpRep_Trinity_2021.pdf",
+      "sha256": "c4562cba04285da47339aa3bc12bd383f9d55256b4367952eff4306a4f0eb354",
+      "url": "https://www.twdb.texas.gov/groundwater/dfc/docs/2021/GMA10_DFCExpRep_Trinity_2021.pdf",
+      "pages": 27,
+      "fetched": "2026-09-16"
+     },
+     "superseded": "the report says these conditions were \"adopted on 6/26/2017\" and that GMA 10 proposed to maintain the same ones in the third round, which were adopted at the GMA 10 meeting on October 26, 2021. TWDB's summary sheet dates every GMA 10 row 10/26/2022. A year apart on the same adoption; both are recorded and neither is corrected.",
+     "limitation_the_report_states": null,
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": [
+      "Uvalde",
+      "Bexar"
+     ],
+     "not_in_the_summary_sheet": "established rather than assumed: TWDB's GMA10_DFC_2021.pdf summary sheet was fetched again on 2026-09-18 and read, and its Trinity row prints the Uvalde clause alone. So this is an omission in the SOURCE's summary, not a parsing loss in this project.",
+     "statement_checked_against": null,
+     "boundary_change": "the report notes one change between rounds: Hays-Trinity GCD \"is no longer in GMA 10\". A district leaving a management area between cycles is a reason a condition's extent can differ from the last round's."
     }
    ],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": [
+    {
+     "county": "Caldwell",
+     "gma": 10,
+     "aquifer": "Trinity",
+     "authority": "Plum Creek CD",
+     "how_the_counties_were_resolved": "quoted from Plum Creek Conservation District's own TWDB-approved management plan (2023): \u201cThe District is situated within parts of Caldwell and Hays Counties, but the District\u2019s boundaries are not conterminous with those of either Caldwell or Hays Counties.\u201d",
+     "justification": "Bexar County: No known production; no known monitoring of Trinity Aquifer use; no issued permits; no GCD to regulate Trinity Aquifer withdrawals Plum Creek CD: Non-relevant designation will have no effect on users in other GCDs; no known production; no issued permits; no pending or anticipated water use",
+     "location_as_printed": "Bexar County; Plum Creek CD",
+     "page": 2,
+     "file": "GMA10_DFC_2021.pdf"
+    },
+    {
+     "county": "Caldwell",
+     "gma": 10,
+     "aquifer": "Edwards (BFZ)",
+     "authority": "Edwards Aquifer Authority",
+     "how_the_counties_were_resolved": "quoted from Edwards Aquifer Authority's own TWDB-approved management plan (2010): \u201cThe Authority's jurisdiction is limited to the Edwards Aquifer within an area that includes all of Bexar, Medina, Uvalde, and parts of Atascosa, Comal, Caldwell, Hays, and Guadalupe counties.\u201d",
+     "justification": "Edwards Aquifer Authority has a unique role in management of the Edwards (BFZ) Aquifer and legislative exemptions from the joint planning process and requirements of Texas Water Code Chapter 36",
+     "location_as_printed": "Edwards Aquifer Authority",
+     "page": 2,
+     "file": "GMA10_DFC_2021.pdf"
+    }
+   ]
   },
   "Guadalupe": {
    "county_scale": [],
@@ -12876,7 +14152,13 @@
      },
      "superseded": "the 2016 cycle's secondary condition, quoted in this same report's appendix material, is 48 feet to the year 2070. Different number, different horizon, nearly identical sentence \u2014 this is the entry the cycle check exists for.",
      "limitation_the_report_states": null,
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     },
     {
      "county": "Guadalupe",
@@ -12902,10 +14184,64 @@
      },
      "superseded": null,
      "limitation_the_report_states": "the report says outright that this condition cannot be simulated by the current groundwater availability model. An adopted condition that the state's own model cannot test is a fact about how much weight it can carry, and it is the report's own statement, not this project's judgement.",
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
+    },
+    {
+     "county": "Guadalupe",
+     "share_of_county_in_the_gma": 0.391,
+     "aquifer": "Trinity",
+     "formation": null,
+     "statement": "Outside of Uvalde and Bexar Counties: Average regional well drawdown not exceeding 25 feet during average recharge conditions (including exempt and non-exempt use); within Uvalde County: No (zero) regional well drawdown (including exempt and non-exempt use).",
+     "reading": "THE HALF TWDB'S SUMMARY SHEET DOES NOT PRINT. The sheet's Trinity row carries only \"In Uvalde County: No (zero) regional well drawdown\"; the management area's own report states the sentence whole, and its first clause sets 25 feet of average regional well drawdown under average recharge everywhere in GMA 10 outside Uvalde and Bexar. That is the clause governing the Trinity in Medina, Comal, Guadalupe, Hays and Travis, and this project published nothing for it until the report was read.",
+     "extent": "gma_wide_except",
+     "extent_wording": "states_the_gma_except_named_counties",
+     "scale": "area_wide",
+     "gma": 10,
+     "counties_basis": "gma_boundary_intersect_minus_named_exclusions",
+     "quote_checked": true,
+     "quote_occurrences": 1,
+     "file": "GMA10_DFCExpRep_Trinity_2021.txt",
+     "report": {
+      "pdf": "GMA10_DFCExpRep_Trinity_2021.pdf",
+      "sha256": "c4562cba04285da47339aa3bc12bd383f9d55256b4367952eff4306a4f0eb354",
+      "url": "https://www.twdb.texas.gov/groundwater/dfc/docs/2021/GMA10_DFCExpRep_Trinity_2021.pdf",
+      "pages": 27,
+      "fetched": "2026-09-16"
+     },
+     "superseded": "the report says these conditions were \"adopted on 6/26/2017\" and that GMA 10 proposed to maintain the same ones in the third round, which were adopted at the GMA 10 meeting on October 26, 2021. TWDB's summary sheet dates every GMA 10 row 10/26/2022. A year apart on the same adoption; both are recorded and neither is corrected.",
+     "limitation_the_report_states": null,
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": [
+      "Uvalde",
+      "Bexar"
+     ],
+     "not_in_the_summary_sheet": "established rather than assumed: TWDB's GMA10_DFC_2021.pdf summary sheet was fetched again on 2026-09-18 and read, and its Trinity row prints the Uvalde clause alone. So this is an omission in the SOURCE's summary, not a parsing loss in this project.",
+     "statement_checked_against": null,
+     "boundary_change": "the report notes one change between rounds: Hays-Trinity GCD \"is no longer in GMA 10\". A district leaving a management area between cycles is a reason a condition's extent can differ from the last round's."
     }
    ],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": [
+    {
+     "county": "Guadalupe",
+     "gma": 10,
+     "aquifer": "Edwards (BFZ)",
+     "authority": "Edwards Aquifer Authority",
+     "how_the_counties_were_resolved": "quoted from Edwards Aquifer Authority's own TWDB-approved management plan (2010): \u201cThe Authority's jurisdiction is limited to the Edwards Aquifer within an area that includes all of Bexar, Medina, Uvalde, and parts of Atascosa, Comal, Caldwell, Hays, and Guadalupe counties.\u201d",
+     "justification": "Edwards Aquifer Authority has a unique role in management of the Edwards (BFZ) Aquifer and legislative exemptions from the joint planning process and requirements of Texas Water Code Chapter 36",
+     "location_as_printed": "Edwards Aquifer Authority",
+     "page": 2,
+     "file": "GMA10_DFC_2021.pdf"
+    }
+   ]
   },
   "Uvalde": {
    "county_scale": [],
@@ -12934,7 +14270,13 @@
      },
      "superseded": "the 2016 cycle's secondary condition, quoted in this same report's appendix material, is 48 feet to the year 2070. Different number, different horizon, nearly identical sentence \u2014 this is the entry the cycle check exists for.",
      "limitation_the_report_states": null,
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     },
     {
      "county": "Uvalde",
@@ -12960,10 +14302,157 @@
      },
      "superseded": null,
      "limitation_the_report_states": "the report says outright that this condition cannot be simulated by the current groundwater availability model. An adopted condition that the state's own model cannot test is a fact about how much weight it can carry, and it is the report's own statement, not this project's judgement.",
-     "adopted": null
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
+    },
+    {
+     "county": "Uvalde",
+     "share_of_county_in_the_gma": null,
+     "aquifer": "Austin Chalk",
+     "formation": null,
+     "statement": "No drawdown (including exempt and non-exempt use)",
+     "reading": "zero drawdown, exempt use included, in one county. A no-drawdown condition is the strictest kind a management area adopts and it is a statement about the aquifer, not a prohibition on drilling; what a district may permit is in its rules.",
+     "extent": "named_counties",
+     "extent_wording": "names_the_counties_it_applies_to",
+     "scale": "area_wide",
+     "gma": 10,
+     "counties_basis": "named_in_the_report",
+     "quote_checked": true,
+     "quote_occurrences": null,
+     "file": "GMA10_DFCExpRep_AustinChalk_2021.txt",
+     "report": {
+      "pdf": "GMA10_DFCExpRep_AustinChalk_2021.pdf",
+      "sha256": "a8fe8c637ab13b1c2e37b266e467e00abc1ca08f63580777c21dd7145760d32e",
+      "url": "https://www.twdb.texas.gov/groundwater/dfc/docs/2021/GMA10_DFCExpRep_AustinChalk_2021.pdf",
+      "pages": 29,
+      "fetched": "2026-09-16"
+     },
+     "superseded": null,
+     "limitation_the_report_states": null,
+     "adopted": null,
+     "counties_quote": "Table 1. DFCs for the Austin Chalk and Buda Limestone aquifers within Uvalde County in GMA 10.",
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": "TWDB's adopted per-GMA summary (data/water/dfc_2021.json)",
+     "boundary_change": null
+    },
+    {
+     "county": "Uvalde",
+     "share_of_county_in_the_gma": null,
+     "aquifer": "Buda Limestone",
+     "formation": null,
+     "statement": "No drawdown (including exempt and non-exempt use)",
+     "reading": "zero drawdown, exempt use included, in one county",
+     "extent": "named_counties",
+     "extent_wording": "names_the_counties_it_applies_to",
+     "scale": "area_wide",
+     "gma": 10,
+     "counties_basis": "named_in_the_report",
+     "quote_checked": true,
+     "quote_occurrences": null,
+     "file": "GMA10_DFCExpRep_AustinChalk_2021.txt",
+     "report": {
+      "pdf": "GMA10_DFCExpRep_AustinChalk_2021.pdf",
+      "sha256": "a8fe8c637ab13b1c2e37b266e467e00abc1ca08f63580777c21dd7145760d32e",
+      "url": "https://www.twdb.texas.gov/groundwater/dfc/docs/2021/GMA10_DFCExpRep_AustinChalk_2021.pdf",
+      "pages": 29,
+      "fetched": "2026-09-16"
+     },
+     "superseded": null,
+     "limitation_the_report_states": null,
+     "adopted": null,
+     "counties_quote": "Table 1. DFCs for the Austin Chalk and Buda Limestone aquifers within Uvalde County in GMA 10.",
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": "TWDB's adopted per-GMA summary (data/water/dfc_2021.json)",
+     "boundary_change": null
+    },
+    {
+     "county": "Uvalde",
+     "share_of_county_in_the_gma": null,
+     "aquifer": "Leona Gravel",
+     "formation": null,
+     "statement": "No drawdown (including exempt and non-exempt use)",
+     "reading": "zero drawdown, exempt use included, in one county",
+     "extent": "named_counties",
+     "extent_wording": "names_the_counties_it_applies_to",
+     "scale": "area_wide",
+     "gma": 10,
+     "counties_basis": "named_in_the_report",
+     "quote_checked": true,
+     "quote_occurrences": null,
+     "file": "GMA10_DFCExpRep_LeonaGravel_2021.txt",
+     "report": {
+      "pdf": "GMA10_DFCExpRep_LeonaGravel_2021.pdf",
+      "sha256": "b2f216247038f9f9320ac90c4e5f6936513e0019e71bdf1f28335e32825d16f4",
+      "url": "https://www.twdb.texas.gov/groundwater/dfc/docs/2021/GMA10_DFCExpRep_LeonaGravel_2021.pdf",
+      "pages": 26,
+      "fetched": "2026-09-16"
+     },
+     "superseded": null,
+     "limitation_the_report_states": null,
+     "adopted": null,
+     "counties_quote": "Table 1. DFCs for the Leona Gravel Aquifer within Uvalde County in GMA 10",
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": "TWDB's adopted per-GMA summary (data/water/dfc_2021.json)",
+     "boundary_change": null
+    },
+    {
+     "county": "Uvalde",
+     "share_of_county_in_the_gma": null,
+     "aquifer": "Trinity",
+     "formation": null,
+     "statement": "In Uvalde County: No (zero) regional well drawdown (including exempt and non-exempt use)",
+     "reading": "zero regional well drawdown, exempt use included, in Uvalde County",
+     "extent": "named_counties",
+     "extent_wording": "names_the_counties_it_applies_to",
+     "scale": "area_wide",
+     "gma": 10,
+     "counties_basis": "named_in_the_report",
+     "quote_checked": true,
+     "quote_occurrences": null,
+     "file": "GMA10_DFCExpRep_Trinity_2021.txt",
+     "report": {
+      "pdf": "GMA10_DFCExpRep_Trinity_2021.pdf",
+      "sha256": "c4562cba04285da47339aa3bc12bd383f9d55256b4367952eff4306a4f0eb354",
+      "url": "https://www.twdb.texas.gov/groundwater/dfc/docs/2021/GMA10_DFCExpRep_Trinity_2021.pdf",
+      "pages": 27,
+      "fetched": "2026-09-16"
+     },
+     "superseded": null,
+     "limitation_the_report_states": null,
+     "adopted": null,
+     "counties_quote": "Outside of Uvalde and Bexar Counties: Average regional well drawdown not exceeding 25 feet during average recharge conditions (including exempt and non-exempt use); within Uvalde County: No (zero) regional well drawdown (including exempt and non-exempt use).",
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": "TWDB's adopted per-GMA summary (data/water/dfc_2021.json)",
+     "boundary_change": null
     }
    ],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": [
+    {
+     "county": "Uvalde",
+     "gma": 10,
+     "aquifer": "Edwards (BFZ)",
+     "authority": "Edwards Aquifer Authority",
+     "how_the_counties_were_resolved": "quoted from Edwards Aquifer Authority's own TWDB-approved management plan (2010): \u201cThe Authority's jurisdiction is limited to the Edwards Aquifer within an area that includes all of Bexar, Medina, Uvalde, and parts of Atascosa, Comal, Caldwell, Hays, and Guadalupe counties.\u201d",
+     "justification": "Edwards Aquifer Authority has a unique role in management of the Edwards (BFZ) Aquifer and legislative exemptions from the joint planning process and requirements of Texas Water Code Chapter 36",
+     "location_as_printed": "Edwards Aquifer Authority",
+     "page": 2,
+     "file": "GMA10_DFC_2021.pdf"
+    }
+   ]
   },
   "Austin": {
    "county_scale": [],
@@ -12992,10 +14481,17 @@
      },
      "superseded": null,
      "limitation_the_report_states": null,
-     "adopted": "2022-01-05"
+     "adopted": "2022-01-05",
+     "counties_quote": "the following DFCs for the Gulf Coast Aquifer within the bounds of Austin, Brazoria, Chambers, Grimes, Hardin, Jasper, Jefferson, Liberty, Montgomery, Newton, Orange, Polk, San Jacinto, Tyler, Walker, Waller, and Washington counties",
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     }
    ],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Brazoria": {
    "county_scale": [],
@@ -13024,10 +14520,17 @@
      },
      "superseded": null,
      "limitation_the_report_states": null,
-     "adopted": "2022-01-05"
+     "adopted": "2022-01-05",
+     "counties_quote": "the following DFCs for the Gulf Coast Aquifer within the bounds of Austin, Brazoria, Chambers, Grimes, Hardin, Jasper, Jefferson, Liberty, Montgomery, Newton, Orange, Polk, San Jacinto, Tyler, Walker, Waller, and Washington counties",
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     }
    ],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Chambers": {
    "county_scale": [],
@@ -13056,10 +14559,17 @@
      },
      "superseded": null,
      "limitation_the_report_states": null,
-     "adopted": "2022-01-05"
+     "adopted": "2022-01-05",
+     "counties_quote": "the following DFCs for the Gulf Coast Aquifer within the bounds of Austin, Brazoria, Chambers, Grimes, Hardin, Jasper, Jefferson, Liberty, Montgomery, Newton, Orange, Polk, San Jacinto, Tyler, Walker, Waller, and Washington counties",
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     }
    ],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Grimes": {
    "county_scale": [],
@@ -13088,10 +14598,17 @@
      },
      "superseded": null,
      "limitation_the_report_states": null,
-     "adopted": "2022-01-05"
+     "adopted": "2022-01-05",
+     "counties_quote": "the following DFCs for the Gulf Coast Aquifer within the bounds of Austin, Brazoria, Chambers, Grimes, Hardin, Jasper, Jefferson, Liberty, Montgomery, Newton, Orange, Polk, San Jacinto, Tyler, Walker, Waller, and Washington counties",
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     }
    ],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Hardin": {
    "county_scale": [],
@@ -13120,10 +14637,17 @@
      },
      "superseded": null,
      "limitation_the_report_states": null,
-     "adopted": "2022-01-05"
+     "adopted": "2022-01-05",
+     "counties_quote": "the following DFCs for the Gulf Coast Aquifer within the bounds of Austin, Brazoria, Chambers, Grimes, Hardin, Jasper, Jefferson, Liberty, Montgomery, Newton, Orange, Polk, San Jacinto, Tyler, Walker, Waller, and Washington counties",
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     }
    ],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Jasper": {
    "county_scale": [],
@@ -13152,10 +14676,17 @@
      },
      "superseded": null,
      "limitation_the_report_states": null,
-     "adopted": "2022-01-05"
+     "adopted": "2022-01-05",
+     "counties_quote": "the following DFCs for the Gulf Coast Aquifer within the bounds of Austin, Brazoria, Chambers, Grimes, Hardin, Jasper, Jefferson, Liberty, Montgomery, Newton, Orange, Polk, San Jacinto, Tyler, Walker, Waller, and Washington counties",
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     }
    ],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Jefferson": {
    "county_scale": [],
@@ -13184,10 +14715,17 @@
      },
      "superseded": null,
      "limitation_the_report_states": null,
-     "adopted": "2022-01-05"
+     "adopted": "2022-01-05",
+     "counties_quote": "the following DFCs for the Gulf Coast Aquifer within the bounds of Austin, Brazoria, Chambers, Grimes, Hardin, Jasper, Jefferson, Liberty, Montgomery, Newton, Orange, Polk, San Jacinto, Tyler, Walker, Waller, and Washington counties",
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     }
    ],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Liberty": {
    "county_scale": [],
@@ -13216,10 +14754,17 @@
      },
      "superseded": null,
      "limitation_the_report_states": null,
-     "adopted": "2022-01-05"
+     "adopted": "2022-01-05",
+     "counties_quote": "the following DFCs for the Gulf Coast Aquifer within the bounds of Austin, Brazoria, Chambers, Grimes, Hardin, Jasper, Jefferson, Liberty, Montgomery, Newton, Orange, Polk, San Jacinto, Tyler, Walker, Waller, and Washington counties",
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     }
    ],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Montgomery": {
    "county_scale": [],
@@ -13248,10 +14793,17 @@
      },
      "superseded": null,
      "limitation_the_report_states": null,
-     "adopted": "2022-01-05"
+     "adopted": "2022-01-05",
+     "counties_quote": "the following DFCs for the Gulf Coast Aquifer within the bounds of Austin, Brazoria, Chambers, Grimes, Hardin, Jasper, Jefferson, Liberty, Montgomery, Newton, Orange, Polk, San Jacinto, Tyler, Walker, Waller, and Washington counties",
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     }
    ],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Newton": {
    "county_scale": [],
@@ -13280,10 +14832,17 @@
      },
      "superseded": null,
      "limitation_the_report_states": null,
-     "adopted": "2022-01-05"
+     "adopted": "2022-01-05",
+     "counties_quote": "the following DFCs for the Gulf Coast Aquifer within the bounds of Austin, Brazoria, Chambers, Grimes, Hardin, Jasper, Jefferson, Liberty, Montgomery, Newton, Orange, Polk, San Jacinto, Tyler, Walker, Waller, and Washington counties",
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     }
    ],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Orange": {
    "county_scale": [],
@@ -13312,10 +14871,17 @@
      },
      "superseded": null,
      "limitation_the_report_states": null,
-     "adopted": "2022-01-05"
+     "adopted": "2022-01-05",
+     "counties_quote": "the following DFCs for the Gulf Coast Aquifer within the bounds of Austin, Brazoria, Chambers, Grimes, Hardin, Jasper, Jefferson, Liberty, Montgomery, Newton, Orange, Polk, San Jacinto, Tyler, Walker, Waller, and Washington counties",
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     }
    ],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Polk": {
    "county_scale": [],
@@ -13344,10 +14910,17 @@
      },
      "superseded": null,
      "limitation_the_report_states": null,
-     "adopted": "2022-01-05"
+     "adopted": "2022-01-05",
+     "counties_quote": "the following DFCs for the Gulf Coast Aquifer within the bounds of Austin, Brazoria, Chambers, Grimes, Hardin, Jasper, Jefferson, Liberty, Montgomery, Newton, Orange, Polk, San Jacinto, Tyler, Walker, Waller, and Washington counties",
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     }
    ],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "San Jacinto": {
    "county_scale": [],
@@ -13376,10 +14949,17 @@
      },
      "superseded": null,
      "limitation_the_report_states": null,
-     "adopted": "2022-01-05"
+     "adopted": "2022-01-05",
+     "counties_quote": "the following DFCs for the Gulf Coast Aquifer within the bounds of Austin, Brazoria, Chambers, Grimes, Hardin, Jasper, Jefferson, Liberty, Montgomery, Newton, Orange, Polk, San Jacinto, Tyler, Walker, Waller, and Washington counties",
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     }
    ],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Tyler": {
    "county_scale": [],
@@ -13408,10 +14988,17 @@
      },
      "superseded": null,
      "limitation_the_report_states": null,
-     "adopted": "2022-01-05"
+     "adopted": "2022-01-05",
+     "counties_quote": "the following DFCs for the Gulf Coast Aquifer within the bounds of Austin, Brazoria, Chambers, Grimes, Hardin, Jasper, Jefferson, Liberty, Montgomery, Newton, Orange, Polk, San Jacinto, Tyler, Walker, Waller, and Washington counties",
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     }
    ],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Walker": {
    "county_scale": [],
@@ -13440,10 +15027,17 @@
      },
      "superseded": null,
      "limitation_the_report_states": null,
-     "adopted": "2022-01-05"
+     "adopted": "2022-01-05",
+     "counties_quote": "the following DFCs for the Gulf Coast Aquifer within the bounds of Austin, Brazoria, Chambers, Grimes, Hardin, Jasper, Jefferson, Liberty, Montgomery, Newton, Orange, Polk, San Jacinto, Tyler, Walker, Waller, and Washington counties",
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     }
    ],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Waller": {
    "county_scale": [],
@@ -13472,10 +15066,17 @@
      },
      "superseded": null,
      "limitation_the_report_states": null,
-     "adopted": "2022-01-05"
+     "adopted": "2022-01-05",
+     "counties_quote": "the following DFCs for the Gulf Coast Aquifer within the bounds of Austin, Brazoria, Chambers, Grimes, Hardin, Jasper, Jefferson, Liberty, Montgomery, Newton, Orange, Polk, San Jacinto, Tyler, Walker, Waller, and Washington counties",
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     }
    ],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Washington": {
    "county_scale": [],
@@ -13504,10 +15105,91 @@
      },
      "superseded": null,
      "limitation_the_report_states": null,
-     "adopted": "2022-01-05"
+     "adopted": "2022-01-05",
+     "counties_quote": "the following DFCs for the Gulf Coast Aquifer within the bounds of Austin, Brazoria, Chambers, Grimes, Hardin, Jasper, Jefferson, Liberty, Montgomery, Newton, Orange, Polk, San Jacinto, Tyler, Walker, Waller, and Washington counties",
+     "counties_reading": null,
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": null,
+     "boundary_change": null
     }
    ],
-   "not_bound": []
+   "not_bound": [],
+   "non_relevant_via_district": []
+  },
+  "Kinney": {
+   "county_scale": [],
+   "area_wide": [
+    {
+     "county": "Kinney",
+     "share_of_county_in_the_gma": null,
+     "aquifer": "Freshwater Edwards, Western Subdivision",
+     "formation": null,
+     "statement": "The water level in well 70-38-902 shall not fall below 1,184 ft mean sea level",
+     "reading": "a condition expressed as the water level in ONE NAMED WELL, not as drawdown across an area. Compliance is read off that well, so the condition says nothing directly about any other point in the aquifer, and a tract's own prospects cannot be read off it.",
+     "extent": "named_counties",
+     "extent_wording": "names_the_counties_it_applies_to",
+     "scale": "area_wide",
+     "gma": 10,
+     "counties_basis": "named_in_the_report",
+     "quote_checked": true,
+     "quote_occurrences": null,
+     "file": "GMA10_DFCExpRep_FreshEdwardsWestern_2021.txt",
+     "report": {
+      "pdf": "GMA10_DFCExpRep_FreshEdwardsWestern_2021.pdf.pdf",
+      "sha256": "4910137852d4486b9235abf010f8653c78e64769c0998b95c7fe2759f8a0b55d",
+      "url": "https://www.twdb.texas.gov/groundwater/dfc/docs/2021/GMA10_DFCExpRep_FreshEdwardsWestern_2021.pdf.pdf",
+      "pages": 23,
+      "fetched": "2026-09-16"
+     },
+     "superseded": null,
+     "limitation_the_report_states": null,
+     "adopted": null,
+     "counties_quote": "Table 1. DFCs for the western fresh Edwards (Balcones Fault Zone) Aquifer in GMA 10",
+     "counties_reading": "the report's Table 1 rows label the aquifer \"Edwards (Kinney County)\", and the well the condition names sits there.",
+     "counties_excluded": null,
+     "not_in_the_summary_sheet": null,
+     "statement_checked_against": "TWDB's adopted per-GMA summary (data/water/dfc_2021.json)",
+     "boundary_change": null
+    },
+    {
+     "county": "Kinney",
+     "share_of_county_in_the_gma": 0.3342,
+     "aquifer": "Trinity",
+     "formation": null,
+     "statement": "Outside of Uvalde and Bexar Counties: Average regional well drawdown not exceeding 25 feet during average recharge conditions (including exempt and non-exempt use); within Uvalde County: No (zero) regional well drawdown (including exempt and non-exempt use).",
+     "reading": "THE HALF TWDB'S SUMMARY SHEET DOES NOT PRINT. The sheet's Trinity row carries only \"In Uvalde County: No (zero) regional well drawdown\"; the management area's own report states the sentence whole, and its first clause sets 25 feet of average regional well drawdown under average recharge everywhere in GMA 10 outside Uvalde and Bexar. That is the clause governing the Trinity in Medina, Comal, Guadalupe, Hays and Travis, and this project published nothing for it until the report was read.",
+     "extent": "gma_wide_except",
+     "extent_wording": "states_the_gma_except_named_counties",
+     "scale": "area_wide",
+     "gma": 10,
+     "counties_basis": "gma_boundary_intersect_minus_named_exclusions",
+     "quote_checked": true,
+     "quote_occurrences": 1,
+     "file": "GMA10_DFCExpRep_Trinity_2021.txt",
+     "report": {
+      "pdf": "GMA10_DFCExpRep_Trinity_2021.pdf",
+      "sha256": "c4562cba04285da47339aa3bc12bd383f9d55256b4367952eff4306a4f0eb354",
+      "url": "https://www.twdb.texas.gov/groundwater/dfc/docs/2021/GMA10_DFCExpRep_Trinity_2021.pdf",
+      "pages": 27,
+      "fetched": "2026-09-16"
+     },
+     "superseded": "the report says these conditions were \"adopted on 6/26/2017\" and that GMA 10 proposed to maintain the same ones in the third round, which were adopted at the GMA 10 meeting on October 26, 2021. TWDB's summary sheet dates every GMA 10 row 10/26/2022. A year apart on the same adoption; both are recorded and neither is corrected.",
+     "limitation_the_report_states": null,
+     "adopted": null,
+     "counties_quote": null,
+     "counties_reading": null,
+     "counties_excluded": [
+      "Uvalde",
+      "Bexar"
+     ],
+     "not_in_the_summary_sheet": "established rather than assumed: TWDB's GMA10_DFC_2021.pdf summary sheet was fetched again on 2026-09-18 and read, and its Trinity row prints the Uvalde clause alone. So this is an omission in the SOURCE's summary, not a parsing loss in this project.",
+     "statement_checked_against": null,
+     "boundary_change": "the report notes one change between rounds: Hays-Trinity GCD \"is no longer in GMA 10\". A district leaving a management area between cycles is a reason a condition's extent can differ from the last round's."
+    }
+   ],
+   "not_bound": [],
+   "non_relevant_via_district": []
   },
   "Fort Bend": {
    "county_scale": [],
@@ -13521,7 +15203,8 @@
      "quote": "The Fort Bend Subsidence District (Fort Bend County) and Harris-Galveston Subsidence District (Harris and Galveston counties) are also located within GMA 14 and have authority to regulate groundwater withdrawals. However, these districts were created by the Texas Legislature specifically to end or prevent subsidence and are not bound by DFCs adopted in joint planning as are the five GCDs in GMA 14 as dictated by Chapter 36.",
      "reading": "three counties lie inside GMA 14 and are NOT bound by its adopted condition, because the subsidence districts that regulate them were created by statute for a different purpose. Reading the GMA 14 condition onto a tract in Harris, Galveston or Fort Bend would assert a regulatory standard the report says does not apply there. What DOES apply is the subsidence district's own regulatory programme, which this project holds separately."
     }
-   ]
+   ],
+   "non_relevant_via_district": []
   },
   "Galveston": {
    "county_scale": [],
@@ -13535,7 +15218,8 @@
      "quote": "The Fort Bend Subsidence District (Fort Bend County) and Harris-Galveston Subsidence District (Harris and Galveston counties) are also located within GMA 14 and have authority to regulate groundwater withdrawals. However, these districts were created by the Texas Legislature specifically to end or prevent subsidence and are not bound by DFCs adopted in joint planning as are the five GCDs in GMA 14 as dictated by Chapter 36.",
      "reading": "three counties lie inside GMA 14 and are NOT bound by its adopted condition, because the subsidence districts that regulate them were created by statute for a different purpose. Reading the GMA 14 condition onto a tract in Harris, Galveston or Fort Bend would assert a regulatory standard the report says does not apply there. What DOES apply is the subsidence district's own regulatory programme, which this project holds separately."
     }
-   ]
+   ],
+   "non_relevant_via_district": []
   },
   "Harris": {
    "county_scale": [],
@@ -13548,6 +15232,43 @@
      "not_bound_because": "Harris-Galveston Subsidence District",
      "quote": "The Fort Bend Subsidence District (Fort Bend County) and Harris-Galveston Subsidence District (Harris and Galveston counties) are also located within GMA 14 and have authority to regulate groundwater withdrawals. However, these districts were created by the Texas Legislature specifically to end or prevent subsidence and are not bound by DFCs adopted in joint planning as are the five GCDs in GMA 14 as dictated by Chapter 36.",
      "reading": "three counties lie inside GMA 14 and are NOT bound by its adopted condition, because the subsidence districts that regulate them were created by statute for a different purpose. Reading the GMA 14 condition onto a tract in Harris, Galveston or Fort Bend would assert a regulatory standard the report says does not apply there. What DOES apply is the subsidence district's own regulatory programme, which this project holds separately."
+    }
+   ],
+   "non_relevant_via_district": []
+  },
+  "Jeff Davis": {
+   "county_scale": [],
+   "area_wide": [],
+   "not_bound": [],
+   "non_relevant_via_district": [
+    {
+     "county": "Jeff Davis",
+     "gma": 4,
+     "aquifer": "Pecos Valley",
+     "authority": "Jeff Davis County UWCD",
+     "how_the_counties_were_resolved": "quoted from Jeff Davis County Underground Water Conservation District's own TWDB-approved management plan (2024): \u201cJeff Davis County Underground Water Conservation District (JDCUWCD) covers all of Jeff Davis County.\u201d",
+     "justification": "Limited areal extent; lack of groundwater use",
+     "location_as_printed": "Jeff Davis County UWCD",
+     "page": 2,
+     "file": "GMA4_DFC_2021.pdf"
+    }
+   ]
+  },
+  "Culberson": {
+   "county_scale": [],
+   "area_wide": [],
+   "not_bound": [],
+   "non_relevant_via_district": [
+    {
+     "county": "Culberson",
+     "gma": 4,
+     "aquifer": "Upper Salt Basin",
+     "authority": "Culberson County GCD",
+     "how_the_counties_were_resolved": "quoted from Culberson County Groundwater Conservation District's own TWDB-approved management plan (2021): \u201cBecause the District comprises approximately 45% of the land area of Culberson County, the \u201ccounty total\u201d number provided by TWDB has been multiplied by 0.45 (reduced by 55%).\u201d",
+     "justification": "Limited areal extent; lack of groundwater use; isolation from other relevant aquifers",
+     "location_as_printed": "Culberson County GCD",
+     "page": 2,
+     "file": "GMA4_DFC_2021.pdf"
     }
    ]
   }

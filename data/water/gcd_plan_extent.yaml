@@ -132,3 +132,41 @@ San Patricio County Groundwater Conservation District:
   plan_sha256: 8920a5a61d3d9be042321ce380f843f2e19ff8bb4d54345de9ac5bd89f3890a8
   text: data/water/raw/mgmt_plans/san-patricio-county-groundwater-conservation-district--8920a5a6.pdf.txt
   at_char: 5526
+
+Edwards Aquifer Authority:
+  counties: [Bexar, Medina, Uvalde, Atascosa, Comal, Caldwell, Hays, Guadalupe]
+  basis: stated_extent
+  quote: "The Authority's jurisdiction is limited to the Edwards Aquifer within an area that includes all of Bexar, Medina, Uvalde, and parts of Atascosa, Comal, Caldwell, Hays, and Guadalupe counties."
+  reading: >-
+    Eight counties, three of them whole and five reached in part. This settles a
+    disagreement the crosswalk could not: TWDB's own CNTIESNUM for the Authority
+    is 7 and the polygon intersect finds 10, adding Zavala and Frio, which this
+    sentence does not name at all. The plan also states the limit that matters
+    more than the county list -- the Authority's powers apply to THE EDWARDS
+    AQUIFER within its boundaries and to nothing else. It has no regulatory
+    power over other groundwater in the same counties, so a tract over the
+    Trinity in Bexar County is not under the Authority for that water.
+  plan_url: "https://www.twdb.texas.gov/groundwater/docs/GCD/eaa/eaa_mgmt_plan2010.pdf"
+  plan_year: 2010
+  plan_approved: "01/05/2011"
+  plan_sha256: c16c90b79a09a51dcf6799ac4a1d810e9ec4087596e18cec9f9fc0482a5d8ee9
+  text: data/water/raw/mgmt_plans/edwards-aquifer-authority--c16c90b7.pdf.txt
+  at_char: 9919
+
+Plum Creek Conservation District:
+  counties: [Caldwell, Hays]
+  basis: stated_extent
+  quote: "The District is situated within parts of Caldwell and Hays Counties, but the District’s boundaries are not conterminous with those of either Caldwell or Hays Counties."
+  reading: >-
+    Two counties, both reached only in part, against TWDB's CNTIESNUM of 3 and a
+    polygon intersect that also finds two. The plan rules out the obvious
+    candidate for a third in the same section: "There is a small area of Travis
+    County that drains into Plum Creek, but that area is not within the
+    District's boundaries." A drainage area is not a district boundary, and the
+    plan says so itself.
+  plan_url: "https://www.twdb.texas.gov/groundwater/docs/GCD/pccd/pccd_mgmt_plan2023.PDF"
+  plan_year: 2023
+  plan_approved: "02/20/2023"
+  plan_sha256: a15636ae407813723efe0c73423e06ca982139e2d37c5d1db2d46d604d088717
+  text: data/water/raw/mgmt_plans/plum-creek-conservation-district--a15636ae.pdf.txt
+  at_char: 10499

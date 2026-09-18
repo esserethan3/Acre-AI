@@ -49,10 +49,36 @@ OUT_JSON = os.path.join(WATER, "gaps.json")
 # this whole document exists to prevent, made by the document's own builder.
 RENDER_DIRS = (os.path.join(ROOT, "platform", "etl"), os.path.join(ROOT, "platform", "portal"))
 STAMP_DIRS = (os.path.join(ROOT, "platform", "bulk"),)
-VERSION = "water-gaps-1"
+# WHAT COUNTS AS A WATER DATASET, and why the scope has to be enumerated rather
+# than assumed. The datasets below come from the county coverage matrix, whose
+# stores are data/water/*.json -- so scoping this page to the matrix scoped it to
+# one directory. Water data does not all live there. The modeled available
+# groundwater is a CSV under data/mag/, the GWDB observation store is parquet
+# under data/gwdb/, the well inventory and the public-water-system store have
+# directories of their own, and about twenty of the shared overlays are water
+# layers. The first version of this page published "62 datasets" while the
+# modeled available groundwater -- acquired, parsed, and rendered on the
+# groundwater-planning line since before this page existed -- appeared nowhere in
+# it, and nothing in the page disclosed that it could not see it. That is this
+# page's own defect, of the same kind it exists to catch, so the estate is read
+# off disk and every file in it has to be declared.
+ESTATE_DIRS = ("mag", "gwdb", "pws", "wells")
+OVERLAYS = os.path.join(ROOT, "data", "overlays")
+VERSION = "water-gaps-2"
 
 STATES = ("COMPLETE", "NOT_APPLICABLE", "PARTIAL", "MEASURE", "BLOCKED", "UNRESEARCHED")
 GAP_KINDS = ("acquisition", "parsing", "linkage", "rendering", "source_absence", "access_restriction")
+
+
+def _cell(s) -> str:
+    """Free text safe to put in a markdown table cell.
+
+    The declarations are YAML folded scalars, so most of them end in a newline
+    and several wrap. A newline inside a cell ends the ROW, which put the closing
+    pipe of fifteen rows on a line of its own and broke the table wherever the
+    prose was longest -- the rows that had the most to say were the ones that
+    rendered worst. A literal pipe would split a cell for the same reason."""
+    return re.sub(r"\s+", " ", str(s or "")).replace("|", "\\|").strip()
 
 
 def _load(path):
@@ -121,11 +147,19 @@ def readers_of(names) -> dict:
     out = {}
     for name in names:
         pats = _fstring_patterns(name)
+        # The name must START a filename, not sit inside a longer one. Plain
+        # substring matching says disposal.py reads data/wells/wells.json,
+        # because "wells.json" is inside "disposal_wells.json" -- a reader
+        # invented out of a shared suffix, which is the same mistake as joining
+        # two records because their names look alike. A left boundary of "not a
+        # word character and not a hyphen" fixes it without loosening anything:
+        # every real reference is preceded by a quote, a slash or a space.
+        lit = re.compile(r"(?<![\w-])" + re.escape(name))
 
         def hits(sources):
             found = []
             for path, text in sources:
-                if name in text or any(p.search(text) for p in pats):
+                if lit.search(text) or any(p.search(text) for p in pats):
                     found.append(os.path.basename(path))
             return found
 
@@ -135,6 +169,30 @@ def readers_of(names) -> dict:
 
 def water_store_names() -> list:
     return sorted(n for n in os.listdir(WATER) if n.endswith(".json"))
+
+
+def estate_files() -> list:
+    """Every data file in the water directories that are NOT data/water/.
+
+    raw/ is the download cache, not a store -- what is parsed out of it is the
+    store beside it. A *.meta.json is a store's provenance record rather than a
+    store, so it is enumerated with its sibling and not on its own."""
+    out = []
+    for d in ESTATE_DIRS:
+        base = os.path.join(ROOT, "data", d)
+        if not os.path.isdir(base):
+            continue
+        for n in sorted(os.listdir(base)):
+            if os.path.isdir(os.path.join(base, n)) or n.endswith(".meta.json"):
+                continue
+            out.append(f"{d}/{n}")
+    return out
+
+
+def overlay_names() -> list:
+    if not os.path.isdir(OVERLAYS):
+        return []
+    return sorted(n[:-len(".geojson")] for n in os.listdir(OVERLAYS) if n.endswith(".geojson"))
 
 
 def build(out_md: str = OUT_MD, out_json: str = OUT_JSON) -> dict:
@@ -169,6 +227,63 @@ def build(out_md: str = OUT_MD, out_json: str = OUT_JSON) -> dict:
             if not (d.get("next") or "").strip():
                 raise SystemExit(f"{k}: PARTIAL needs a next executable action")
 
+    # THE SECOND REFUSAL: the water estate outside data/water/. A file here is
+    # either already a store the matrix points at (gwdb/wells.parquet is), or it
+    # carries its own declaration. Nothing is allowed to sit in a water directory
+    # unaccounted for, because that is precisely how the modeled available
+    # groundwater came to be missing from a page that called itself the water gap
+    # inventory.
+    estate = decl.get("stores_outside_data_water") or {}
+    matrix_stores = {(r.get("store") or "").split(" via ")[0] for r in rows}
+    on_disk = estate_files()
+    undeclared_estate = [f for f in on_disk if f not in estate and f not in matrix_stores]
+    if undeclared_estate:
+        raise SystemExit(
+            "REFUSING to write the gap inventory: these files sit in a water directory outside "
+            "data/water/ and nothing says what they are. Declare each under gaps.yaml's "
+            "stores_outside_data_water, or point a county-matrix dataset at it — "
+            f"{', '.join(undeclared_estate)}")
+    stale_estate = [k for k in estate if k not in set(on_disk)]
+    if stale_estate:
+        raise SystemExit(
+            "REFUSING to write the gap inventory: these are declared under "
+            "stores_outside_data_water but are not on disk, so the declaration describes "
+            f"something that is not there — {', '.join(stale_estate)}")
+    for k, d in estate.items():
+        if d.get("state") not in STATES:
+            raise SystemExit(f"{k}: state {d.get('state')!r} is not one of {STATES}")
+        if d["state"] == "PARTIAL" and d.get("gap") not in GAP_KINDS:
+            raise SystemExit(f"{k}: PARTIAL needs a gap of {GAP_KINDS}, got {d.get('gap')!r}")
+        if d["state"] == "PARTIAL" and not (d.get("next") or "").strip():
+            raise SystemExit(f"{k}: PARTIAL needs a next executable action")
+
+    # THE THIRD REFUSAL: the shared overlay directory holds both water layers and
+    # layers that have nothing to do with water, and only a person can say which
+    # is which. Every overlay is classified, so adding one forces that decision
+    # instead of letting a new water layer disappear the way MAG did.
+    ov = decl.get("overlays") or {}
+    ov_water = ov.get("water") or {}
+    ov_not = ov.get("not_water") or []
+    ov_disk = overlay_names()
+    unclassified = [n for n in ov_disk if n not in ov_water and n not in ov_not]
+    if unclassified:
+        raise SystemExit(
+            "REFUSING to write the gap inventory: these overlays are on disk and gaps.yaml does "
+            "not say whether they are water layers. Put each under overlays.water with a state, "
+            f"or name it under overlays.not_water — {', '.join(unclassified)}")
+    ghost_ov = [n for n in list(ov_water) + list(ov_not) if n not in ov_disk]
+    if ghost_ov:
+        raise SystemExit(
+            "REFUSING to write the gap inventory: these overlays are classified in gaps.yaml but "
+            f"are not on disk — {', '.join(ghost_ov)}")
+    for k, d in ov_water.items():
+        if d.get("state") not in STATES:
+            raise SystemExit(f"overlay {k}: state {d.get('state')!r} is not one of {STATES}")
+        if d["state"] == "PARTIAL" and d.get("gap") not in GAP_KINDS:
+            raise SystemExit(f"overlay {k}: PARTIAL needs a gap of {GAP_KINDS}")
+        if d["state"] == "PARTIAL" and not (d.get("next") or "").strip():
+            raise SystemExit(f"overlay {k}: PARTIAL needs a next executable action")
+
     fresh = {}
     if os.path.exists(FRESHNESS):
         f = _load(FRESHNESS)
@@ -182,6 +297,8 @@ def build(out_md: str = OUT_MD, out_json: str = OUT_JSON) -> dict:
     names = set(water_store_names())
     for r in rows:
         names.add((r.get("store") or "").split(" via ")[0].split("/")[-1])
+    for f in on_disk:
+        names.add(f.split("/")[-1])              # modules name the file, not its directory
     names.discard("")
     rend = readers_of(sorted(names))
 
@@ -248,6 +365,39 @@ def build(out_md: str = OUT_MD, out_json: str = OUT_JSON) -> dict:
             "stores_without_a_coverage_row, or mark every dataset that points at it PARTIAL with "
             f"gap: rendering so the gap is recorded rather than excused — {', '.join(unexplained)}")
 
+    # The estate outside data/water/, measured the same way as everything else:
+    # reach by filename, state by declaration.
+    estate_rows = []
+    for f in sorted(set(on_disk)):
+        base = f.split("/")[-1]
+        rd = rend.get(base, {"render": [], "stamp": []})
+        d = estate.get(f)
+        pointed = sorted(r["key"] for r in rows
+                         if (r.get("store") or "").split(" via ")[0] == f)
+        estate_rows.append({
+            "path": "data/" + f,
+            "in_the_county_matrix_as": pointed or None,
+            "state": (d or {}).get("state") or (datasets[pointed[0]]["state"] if pointed else None),
+            "gap": (d or {}).get("gap"),
+            "why": (d or {}).get("why") or (datasets[pointed[0]]["why"] if pointed else None),
+            "next": (d or {}).get("next"),
+            "rendered_by": sorted(rd["render"]) or None,
+            "stamped_by": sorted(rd["stamp"]) or None,
+            "reaches_a_reader": bool(rd["render"] or rd["stamp"]),
+        })
+
+    # The overlays. Reach is NOT measured here and the reason is not a shrug:
+    # Overlays.where(lat, lon) returns a hit from EVERY layer in the directory
+    # without naming one, so a module can read a layer whose name appears nowhere
+    # in its source; and the layer names are ordinary words -- "aquifers",
+    # "districts", "cities" -- so scanning for the name produces matches that are
+    # not reads. Either error would be manufactured, so the column is absent
+    # rather than wrong.
+    overlay_rows = [{
+        "layer": n, "state": ov_water[n]["state"], "gap": ov_water[n].get("gap"),
+        "why": ov_water[n].get("why"), "next": ov_water[n].get("next"),
+    } for n in sorted(ov_water)]
+
     m = {
         "version": VERSION,
         "built": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d"),
@@ -274,6 +424,25 @@ def build(out_md: str = OUT_MD, out_json: str = OUT_JSON) -> dict:
             "groundwater layer — as read by nothing, which is the very error this page exists to prevent, "
             "made by this page's own builder."),
         "datasets_reaching_no_reader": sorted(r["key"] for r in out_rows if not r["reaches_a_reader"]),
+        "water_data_outside_data_water": len(estate_rows),
+        "water_overlays": len(overlay_rows),
+        "overlays_not_water": len(ov_not),
+        "the_scope_of_this_page": (
+            "Every water dataset held, wherever it lives. The datasets table is the county coverage "
+            "matrix, whose stores are data/water/*.json. Water data also sits in data/mag/ (the modeled "
+            "available groundwater, a CSV), data/gwdb/ (the observation store, parquet), data/wells/, "
+            "data/pws/ and the shared overlay directory, and those are enumerated separately below. The "
+            "first version of this page had only the matrix and so published a dataset count that "
+            "silently excluded the modeled available groundwater — acquired, parsed and rendered on the "
+            "groundwater-planning line the whole time. Nothing in the page disclosed the limit, which is "
+            "what made it a defect rather than a scope. Each of those directories is now read off disk "
+            "and every file in it must be declared."),
+        "overlay_reach_is_not_measured": (
+            "Overlays.where(lat, lon) returns hits from every layer in the directory without naming any "
+            "of them, so a layer can be read by a module whose source never mentions it; and the layer "
+            "names are ordinary words, so searching for the name finds text that is not a read. Both "
+            "errors point the same way — towards claiming reach that was not established — so overlay "
+            "reach is left unmeasured and said to be, rather than guessed."),
         "the_builder_refuses": (
             "This builder writes nothing if a dataset in the county matrix has no declaration, if a "
             "declaration names a dataset the matrix no longer has, if a PARTIAL lacks a gap type or a next "
@@ -281,7 +450,10 @@ def build(out_md: str = OUT_MD, out_json: str = OUT_JSON) -> dict:
     }
     with open(out_json, "w", encoding="utf-8") as fh:
         json.dump({"meta": m, "datasets": out_rows,
-                   "stores_without_a_coverage_row": declared_unread}, fh, indent=1)
+                   "stores_without_a_coverage_row": declared_unread,
+                   "water_data_outside_data_water": estate_rows,
+                   "water_overlays": overlay_rows,
+                   "overlays_that_are_not_water": sorted(ov_not)}, fh, indent=1)
 
     L = []
     L.append("# Water gaps: what each coverage number means\n")
@@ -295,14 +467,14 @@ def build(out_md: str = OUT_MD, out_json: str = OUT_JSON) -> dict:
     L.append("| state | datasets | meaning |")
     L.append("|---|---:|---|")
     for s, n in m["by_state"].items():
-        L.append(f"| **{s}** | {n} | {m['what_a_state_means'][s]} |")
+        L.append(f"| **{s}** | {n} | {_cell(m['what_a_state_means'][s])} |")
     L.append("")
     part = [r for r in out_rows if r["state"] == "PARTIAL"]
     L.append(f"## The {len(part)} datasets where work actually remains\n")
     L.append("| dataset | counties | records | gap | why | next executable action |")
     L.append("|---|---:|---:|---|---|---|")
     for r in sorted(part, key=lambda r: r["counties"]):
-        L.append(f"| `{r['key']}` | {r['counties']}/254 | {r['records']:,} | **{r['gap']}** | {r['why']} | {r['next']} |")
+        L.append(f"| `{r['key']}` | {r['counties']}/254 | {r['records']:,} | **{r['gap']}** | {_cell(r['why'])} | {_cell(r['next'])} |")
     L.append("")
     L.append("## Every dataset\n")
     L.append("| dataset | store | counties | records | state | rendered by | what the absent counties mean |")
@@ -312,7 +484,7 @@ def build(out_md: str = OUT_MD, out_json: str = OUT_JSON) -> dict:
         if not rb:
             sb = ", ".join(f"`{x}`" for x in (r["stamped_by"] or []))
             rb = (f"{sb} (stamps the parcel)" if sb else "**nothing reads it**")
-        L.append(f"| `{r['key']}` | `{r['store']}` | {r['counties']}/254 | {r['records']:,} | {r['state']} | {rb} | {r['why']} |")
+        L.append(f"| `{r['key']}` | `{r['store']}` | {r['counties']}/254 | {r['records']:,} | {r['state']} | {rb} | {_cell(r['why'])} |")
     L.append("")
     L.append("## Stores no module reads\n")
     if not unread:
@@ -322,13 +494,36 @@ def build(out_md: str = OUT_MD, out_json: str = OUT_JSON) -> dict:
         L.append("|---|---|")
         for n in sorted(unread):
             d = declared_unread.get(n, {})
-            L.append(f"| `{n}` | {d.get('why', '')} |")
+            L.append(f"| `{n}` | {_cell(d.get('why', ''))} |")
         L.append("")
+    L.append("## Water data that does not live under `data/water/`\n")
+    L.append(_cell(m["the_scope_of_this_page"]) + "\n")
+    L.append("| file | state | in the county matrix as | reaches a reader | what it is |")
+    L.append("|---|---|---|---|---|")
+    for e in estate_rows:
+        via = ", ".join(f"`{k}`" for k in (e["in_the_county_matrix_as"] or [])) or "—"
+        rb = ", ".join(f"`{x}`" for x in (e["rendered_by"] or []))
+        sb = ", ".join(f"`{x}`" for x in (e["stamped_by"] or []))
+        reach = rb or (f"{sb} (stamps the parcel)" if sb else "**nothing reads it**")
+        L.append(f"| `{e['path']}` | {e['state']} | {via} | {reach} | {_cell(e['why'])} |")
+    L.append("")
+    L.append("## The water overlays\n")
+    L.append(_cell(m["overlay_reach_is_not_measured"]) + "\n")
+    L.append("| layer | state | what it is |")
+    L.append("|---|---|---|")
+    for o in overlay_rows:
+        L.append(f"| `{o['layer']}` | {o['state']} | {_cell(o['why'])} |")
+    L.append("")
+    L.append(f"The other {len(ov_not)} layers in `data/overlays/` are not water layers and are named in "
+             "`gaps.yaml` under `overlays.not_water` so that adding one forces the question: "
+             + ", ".join(f"`{n}`" for n in sorted(ov_not)) + ".\n")
     with open(out_md, "w", encoding="utf-8") as fh:
         fh.write("\n".join(L) + "\n")
     print(f"→ {out_md} and {out_json}: {m['datasets']} datasets — "
           + ", ".join(f"{s} {n}" for s, n in m["by_state"].items()))
     print(f"  stores on disk {m['stores_on_disk']}; read by no module: {unread or 'none'}")
+    print(f"  outside data/water/: {len(estate_rows)} files; water overlays {len(overlay_rows)}, "
+          f"not water {len(ov_not)}")
     return m
 
 

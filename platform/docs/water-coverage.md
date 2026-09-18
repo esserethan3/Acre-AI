@@ -321,14 +321,23 @@ The per-county view — which of these stores hold records in each of the
     count found it, and that reconciliation is now a test.
 
 **What every coverage number in this document MEANS** is in
-`platform/docs/water-gaps.md`, generated rather than written: each of the 61
+`platform/docs/water-gaps.md`, generated rather than written: each of the 62
 datasets declares whether the counties it does not reach are COMPLETE,
 NOT_APPLICABLE, PARTIAL (with a gap type and a next action), MEASURE, BLOCKED or
-UNRESEARCHED, and the builder refuses to publish if one of them does not. Of the
-61: 34 NOT_APPLICABLE, 12 COMPLETE, 9 PARTIAL, 6 MEASURE. Whether a store is
-rendered at all is measured there too, by looking for its filename in the render
-modules — 66 of the 68 stores are read by one, and the two that are not are
-declared as deliberately so.
+UNRESEARCHED, and the builder refuses to publish if one of them does not. At the
+last build: 34 NOT_APPLICABLE, 12 COMPLETE, 9 PARTIAL, 7 MEASURE. Whether a store
+is rendered at all is measured there too, by looking for its filename in the
+render modules — 74 of the 80 stores are read by one, and the six that are not
+are declared as deliberately so.
+
+That page covers the whole water estate rather than this matrix alone. The
+matrix's stores are `data/water/*.json`, so an inventory scoped to it is scoped
+to one directory — and water data also sits in `data/mag` (the modelled available
+groundwater), `data/gwdb` (the observation parquet), `data/wells`, `data/pws` and
+the 33 shared overlays, of which 22 are water layers. Those 10 files and 33
+overlays are enumerated off disk and each one is declared or the build is
+refused. Take the counts above from the generated page rather than from here:
+these are a snapshot of one build, and the page is rebuilt from what is on disk.
 
 Every acquisition follows the same pattern: a `build_*.py` that records
 source URL, retrieval date, publication vintage, units and counts in the

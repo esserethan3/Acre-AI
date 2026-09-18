@@ -1,6 +1,6 @@
 {
  "meta": {
-  "version": "water-gaps-1",
+  "version": "water-gaps-2",
   "built": "2026-09-18",
   "datasets": 62,
   "by_state": {
@@ -9,7 +9,7 @@
    "PARTIAL": 9,
    "MEASURE": 7
   },
-  "stores_on_disk": 71,
+  "stores_on_disk": 80,
   "stores_no_module_reads": [
    "county_coverage.json",
    "gam_grids.json",
@@ -29,6 +29,11 @@
   },
   "rendered_is_measured_not_claimed": "A store reaches a reader when its filename appears in a module: under platform/etl or platform/portal it is read at RENDER time and put on a line; under platform/bulk it is read by a pass that STAMPS parcel fields the render modules then read, which is one step further back but still reaches a person. Only neither is a gap. 'We built it' and 'a reader can see it' are different claims and only the second puts a number in front of somebody. The first cut of this scanned the render directories alone and reported gwdb_wells \u2014 the spine of the groundwater layer \u2014 as read by nothing, which is the very error this page exists to prevent, made by this page's own builder.",
   "datasets_reaching_no_reader": [],
+  "water_data_outside_data_water": 10,
+  "water_overlays": 22,
+  "overlays_not_water": 11,
+  "the_scope_of_this_page": "Every water dataset held, wherever it lives. The datasets table is the county coverage matrix, whose stores are data/water/*.json. Water data also sits in data/mag/ (the modeled available groundwater, a CSV), data/gwdb/ (the observation store, parquet), data/wells/, data/pws/ and the shared overlay directory, and those are enumerated separately below. The first version of this page had only the matrix and so published a dataset count that silently excluded the modeled available groundwater \u2014 acquired, parsed and rendered on the groundwater-planning line the whole time. Nothing in the page disclosed the limit, which is what made it a defect rather than a scope. Each of those directories is now read off disk and every file in it must be declared.",
+  "overlay_reach_is_not_measured": "Overlays.where(lat, lon) returns hits from every layer in the directory without naming any of them, so a layer can be read by a module whose source never mentions it; and the layer names are ordinary words, so searching for the name finds text that is not a read. Both errors point the same way \u2014 towards claiming reach that was not established \u2014 so overlay reach is left unmeasured and said to be, rather than guessed.",
   "the_builder_refuses": "This builder writes nothing if a dataset in the county matrix has no declaration, if a declaration names a dataset the matrix no longer has, if a PARTIAL lacks a gap type or a next action, or if a store on disk is read by no module and is not declared as deliberately so."
  },
  "datasets": [
@@ -769,7 +774,7 @@
    "state": "PARTIAL",
    "gap": "linkage",
    "why": "126 counties carry an adopted desired future condition. THIS WAS FILED AS A PARSING GAP AND THAT WAS WRONG: all 16 GMA summaries parse (GMA 5 correctly reads 'not applicable' \u2014 no groundwater conservation district lies in it), and the two statements in the earlier entry were both false. It is a LINKAGE gap, measured: of the 282 relevant records, 193 name counties directly and reach 126 counties; 53 NAME A DISTRICT AND NO COUNTY \u2014 real, adopted, quantified conditions like 'Brewster County GCD, 3-ft drawdown 2010-2060' that reach no county because nothing resolves district to counties; and 27 name neither, being GMA- or aquifer-wide. The earlier entry also pointed at data/water/dfc_reports/, which does not exist \u2014 the explanatory-report text is in data/water/raw/dfc_reports/ (42 files, gitignored) and its parse is data/water/dfc_reports.json.\n",
-   "next": "Resolve the remaining 6 districts. 18 of the 19 match TWDB's own GCD boundary layer (data/overlays/gcd.geojson, 101 districts) EXACTLY once names are normalised \u2014 only San Patricio County GCD does not, and it must stay unresolved rather than be matched loosely. What is missing is county polygons to intersect those boundaries against: none are held locally, and the parcel index covers 38 counties, so it can validate such a crosswalk but cannot be one. So: fetch county boundaries, intersect each matched district's own published polygon with them, and carry the result as the district's extent \u2014 never inferred from the district's NAME, which is what 'Brewster County GCD' would tempt.\n",
+   "next": "Settle the 6 districts that still name no county, from each district's OWN enabling act or management plan. That is document work, NOT a threshold change. The 22 districts where our intersect disagrees with TWDB's CNTIESNUM were examined and the disagreements have two causes that no area threshold can separate: some extra counties are digitising artifacts along a shared edge (Hudspeth 0.21%, Atascosa 0.13%, Zavala 0.13%, Frio 0.11%, Eastland 0.07% of the district), while others are REAL multi-county districts whose CNTIESNUM understates them (Mid-East Texas covers Freestone at 36.5% and Madison at 19.2% against a published count of 1; Middle Trinity covers Bosque at 24.4% and Comanche at 23.1% against 2). In the other direction the 5 km2 / 0.5% floor rejected real extensions the publisher counts, such as Barton Springs/Edwards into Bastrop. A genuine small extension and a boundary artifact are the same SIZE, so size cannot tell them apart and moving MIN_SHARE only trades one error for the other. CNTIESNUM is not a reliable statement of extent either, which is why the resolution uses only the districts where the two independent sources agree. San Patricio County GCD additionally appears in no TWDB boundary layer, so it needs its own source before any crosswalk can reach it, and it must stay unresolved rather than be matched on name similarity \u2014 which is exactly what a district called 'Brewster County GCD' tempts.\n",
    "rendered_by": [
     "dfc.py",
     "sitelines.py"
@@ -1204,5 +1209,307 @@
    "rendered": false,
    "note": "derived, not acquired"
   }
- }
+ },
+ "water_data_outside_data_water": [
+  {
+   "path": "data/gwdb/levels.parquet",
+   "in_the_county_matrix_as": null,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "The water-level observation table from TWDB's Groundwater Database \u2014 the measurements themselves, one row per reading. It is not a county-keyed dataset, so the question this file answers for other rows (\"what do the absent counties mean\") does not apply to it; its county coverage is measured in the matrix by gw_levels_county, which is built from it. gwdb_bulk.py reads it to stamp the parcel.\n",
+   "next": null,
+   "rendered_by": null,
+   "stamped_by": [
+    "gwdb_bulk.py"
+   ],
+   "reaches_a_reader": true
+  },
+  {
+   "path": "data/gwdb/parameters.json",
+   "in_the_county_matrix_as": null,
+   "state": "PARTIAL",
+   "gap": "rendering",
+   "why": "The Groundwater Database's own parameter dictionary: 688 constituent codes, each with the description TWDB publishes for it, the units its results are reported in, and how many results exist. NOTHING READS IT. The chemistry panel renders 14 analytes built from 28 of these codes, so a reader sees total dissolved solids, chloride, sulfate, hardness, arsenic, nitrate and eight others \u2014 and cannot learn from anything on the page that the database holds results for 660 more constituents at the same wells, or which.\n",
+   "next": "Let the chemistry clause name what else was measured at the nearest well beyond the rendered panel, taking each constituent's name and units from this dictionary rather than from a hand-written map, and keeping the panel's existing discipline: a nondetect stays a nondetect, a detection limit is never printed as a measurement, and the sample date and depth context travel with every value.\n",
+   "rendered_by": null,
+   "stamped_by": null,
+   "reaches_a_reader": false
+  },
+  {
+   "path": "data/gwdb/quality.parquet",
+   "in_the_county_matrix_as": null,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "The water-quality result table: one row per constituent per sample, with its date, units, reporting value and laboratory qualifier. Coverage is measured in the matrix by gwdb_chemistry, which is built from it; gwdb_bulk.py and build_gwdb_chemistry.py both read it.\n",
+   "next": null,
+   "rendered_by": null,
+   "stamped_by": [
+    "gwdb_bulk.py"
+   ],
+   "reaches_a_reader": true
+  },
+  {
+   "path": "data/gwdb/tests.parquet",
+   "in_the_county_matrix_as": null,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "The well-test table \u2014 each test with its type, its form and its specific capacity. Coverage is measured in the matrix by gwdb_welltest; gwdb_bulk.py reads it to stamp the parcel.\n",
+   "next": null,
+   "rendered_by": null,
+   "stamped_by": [
+    "gwdb_bulk.py"
+   ],
+   "reaches_a_reader": true
+  },
+  {
+   "path": "data/gwdb/well_summary.json",
+   "in_the_county_matrix_as": null,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "The per-well roll-up over the four observation tables, keyed by state well number, which is what gwdb_bulk.py actually walks when it stamps a parcel rather than re-reading the parquet for every well. An intermediate between the tables and the pass, kept so the stamp does not rebuild it.\n",
+   "next": null,
+   "rendered_by": null,
+   "stamped_by": [
+    "gwdb_bulk.py"
+   ],
+   "reaches_a_reader": true
+  },
+  {
+   "path": "data/gwdb/wells.parquet",
+   "in_the_county_matrix_as": [
+    "gwdb_quality",
+    "gwdb_wells"
+   ],
+   "state": "COMPLETE",
+   "gap": null,
+   "why": "sampled wells in all 254",
+   "next": null,
+   "rendered_by": null,
+   "stamped_by": [
+    "gwdb_bulk.py"
+   ],
+   "reaches_a_reader": true
+  },
+  {
+   "path": "data/mag/mag_2021.csv",
+   "in_the_county_matrix_as": null,
+   "state": "PARTIAL",
+   "gap": "source_absence",
+   "why": "The modeled available groundwater: 986 county-aquifer rows from TWDB's 16 per-GMA 2021 joint-planning summaries, each carrying its GAM Run number (the model version), its regional water planning area, its river basin and one value per decade. The decade span is the GMA's, not ours \u2014 GMA 1 publishes 2030\u20132080 and GMA 12 publishes 2030\u20132070 \u2014 so the store keeps each row's own first and last year rather than forcing a common horizon. 229 of 254 counties carry at least one row and platform/etl/mag.py renders them on the groundwater-planning line, which states in every rendering that a county planning quantity is not an allocation to the parcel, not a permit ceiling and not a measurement. OF THE 26 COUNTIES WITH NO ROW, 19 LIE IN NO GROUNDWATER CONSERVATION DISTRICT, so there is no joint planning under Water Code \u00a736.108 and nothing to publish \u2014 including El Paso, whose GMA 5 publishes no summary at all because no district lies in it. The other 7 \u2014 Bastrop, Brazos, DeWitt, Mitchell, Nolan, Runnels and Tom Green \u2014 ARE inside a district and are absent anyway. That absence is TWDB's, not the parse's: \"Bastrop\" appears in none of the 16 MAG summaries as published, while GMA 12's DFC summary does carry Lost Pines Groundwater Conservation District's adopted conditions for the same county.\n",
+   "next": "For the 7 in-district counties, read that GMA's own DFC explanatory report (held in data/water/raw/dfc_reports/, already parsed to data/water/dfc_reports.json) for a modeled available groundwater statement the by-county summary omits, and record what is found per county \u2014 including \"the report does not state one\", which is a finding. Do not derive a county figure by apportioning a district or aquifer total: a planning quantity for one geography is not a planning quantity for another, and the whole point of this row is that the published table does not carry these counties.\n",
+   "rendered_by": [
+    "mag.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true
+  },
+  {
+   "path": "data/pws/pws.json",
+   "in_the_county_matrix_as": null,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "The public water systems and their drinking-water violations as EPA's SDWIS serves them for Texas \u2014 7,410 active systems out of 16,594 pulled, and 209,589 violation records since 2020, with counties taken from SDWIS's own GEOGRAPHIC_AREA table rather than from matching utility names. The portal reads it. The administrator's name, email address, telephone numbers, fax and street address that SDWIS publishes alongside each system are not requested into this dataset at all.\n",
+   "next": null,
+   "rendered_by": [
+    "app.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true
+  },
+  {
+   "path": "data/pws/systems.json",
+   "in_the_county_matrix_as": null,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "The public water system service-area table behind the pws_areas overlay, keyed by PWS id and read at render time by platform/etl/pwsarea.py. A service-area polygon is not a statement that a connection can be had at a given volume, and the line that renders it says so.\n",
+   "next": null,
+   "rendered_by": [
+    "pwsarea.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true
+  },
+  {
+   "path": "data/wells/wells.json",
+   "in_the_county_matrix_as": null,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "TWDB's Submitted Driller's Reports: 804,780 wells, of which 563,927 carry a well report with no plugging report, 116,733 carry both and 124,120 are plugging reports with no matching well report. Completion dates run 1901 to 2025 and 124,120 records carry none. A driller's report is evidence that somebody drilled to a stated depth for a stated use on a stated date \u2014 not that a well exists on the ground today or still produces. wellstatus_bulk.py reads it to stamp the parcel; owner name and street address are withheld at ingestion. It is keyed by well, not by county.\n",
+   "next": null,
+   "rendered_by": null,
+   "stamped_by": [
+    "wellstatus_bulk.py"
+   ],
+   "reaches_a_reader": true
+  }
+ ],
+ "water_overlays": [
+  {
+   "layer": "aquifers",
+   "state": "COMPLETE",
+   "gap": null,
+   "why": "TWDB's major-aquifer delineation, 134 polygons. Which major aquifer, if any, lies under a point.",
+   "next": null
+  },
+  {
+   "layer": "brackish_aquifers",
+   "state": "COMPLETE",
+   "gap": null,
+   "why": "TWDB BRACS brackish-aquifer extents \u2014 where the state has mapped brackish groundwater, which is a mapped extent and not a demonstrated supply.",
+   "next": null
+  },
+  {
+   "layer": "capture_zones",
+   "state": "COMPLETE",
+   "gap": null,
+   "why": "TCEQ Source Water Assessment capture zones around public-supply intakes. Already carried as a matrix dataset in its own right.",
+   "next": null
+  },
+  {
+   "layer": "ccn_sewer",
+   "state": "COMPLETE",
+   "gap": null,
+   "why": "PUC certificates of convenience and necessity for retail sewer service, on the same footing as the water CCN.",
+   "next": null
+  },
+  {
+   "layer": "ccn_water",
+   "state": "COMPLETE",
+   "gap": null,
+   "why": "PUC certificates of convenience and necessity for retail water service. A CCN is the right and the obligation to serve an area; it is not a statement that capacity exists at a parcel, and the line that renders it says so.\n",
+   "next": null
+  },
+  {
+   "layer": "districts",
+   "state": "COMPLETE",
+   "gap": null,
+   "why": "TCEQ's Water Districts register \u2014 the municipal utility, water control and improvement and other districts the agency supervises, fourteen kinds.",
+   "next": null
+  },
+  {
+   "layer": "edwards_zones",
+   "state": "COMPLETE",
+   "gap": null,
+   "why": "TCEQ's official Edwards Aquifer recharge, transition and contributing zones, which carry their own regulatory programme.",
+   "next": null
+  },
+  {
+   "layer": "fd_watersheds",
+   "state": "COMPLETE",
+   "gap": null,
+   "why": "TCEQ Water Rights Viewer watersheds, the unit surface-water rights are administered against.",
+   "next": null
+  },
+  {
+   "layer": "gam_boundaries",
+   "state": "COMPLETE",
+   "gap": null,
+   "why": "TWDB's major Groundwater Availability Model boundaries: which model's active area a point falls in, and therefore whose modelled properties apply.",
+   "next": null
+  },
+  {
+   "layer": "gcd",
+   "state": "PARTIAL",
+   "gap": "acquisition",
+   "why": "TWDB's groundwater conservation district layer, 101 districts, vintage November 2019. Districts change by creation election and annexation, so a 2019 boundary can be out of date in either direction, and the district's own rules govern regardless of what this polygon says.\n",
+   "next": "check whether TWDB has republished the GCD shapefile since November 2019 and, if so, re-pull and re-run build_gcd_counties.py, which reads this layer"
+  },
+  {
+   "layer": "gma",
+   "state": "COMPLETE",
+   "gap": null,
+   "why": "The 16 groundwater management areas. Joint planning, desired future conditions and modeled available groundwater are all organised by this unit.",
+   "next": null
+  },
+  {
+   "layer": "huc8",
+   "state": "COMPLETE",
+   "gap": null,
+   "why": "USGS 8-digit hydrologic subbasins as TWDB serves them, 208 units \u2014 the drainage unit a point sits in, with its basin and region above it.",
+   "next": null
+  },
+  {
+   "layer": "lake_bands",
+   "state": "COMPLETE",
+   "gap": null,
+   "why": "Buffers around TWDB's major reservoirs at each authority's on-site sewage order distance \u2014 where a septic permit is governed by a lake authority's rule rather than the county's.",
+   "next": null
+  },
+  {
+   "layer": "lcra_wqz",
+   "state": "COMPLETE",
+   "gap": null,
+   "why": "The LCRA water-quality zone, where that authority's own ordinances apply.",
+   "next": null
+  },
+  {
+   "layer": "minor_aquifers",
+   "state": "COMPLETE",
+   "gap": null,
+   "why": "TWDB's minor-aquifer delineation. A minor aquifer is minor by statewide extent, not by what it will yield at one place.",
+   "next": null
+  },
+  {
+   "layer": "pgma",
+   "state": "COMPLETE",
+   "gap": null,
+   "why": "Priority groundwater management areas \u2014 TWDB/TCEQ's designation of areas expected to have critical groundwater problems.",
+   "next": null
+  },
+  {
+   "layer": "precip_normals",
+   "state": "COMPLETE",
+   "gap": null,
+   "why": "The 1981\u20132010 annual precipitation normals in one-inch bands, 54 polygons. A normal is a thirty-year average, not what fell last year or what will fall next.",
+   "next": null
+  },
+  {
+   "layer": "pws_areas",
+   "state": "PARTIAL",
+   "gap": "source_absence",
+   "why": "TWDB's Water Service Boundary Viewer service areas, published as provisional and as submitted by the systems themselves. Not every system has submitted one, and a submitted boundary is the system's own statement rather than a survey.\n",
+   "next": "count the active SDWIS systems in data/pws/pws.json that have no polygon here, and publish that count beside the layer so a missing boundary reads as unsubmitted rather than as unserved"
+  },
+  {
+   "layer": "rwpa",
+   "state": "COMPLETE",
+   "gap": null,
+   "why": "The 16 regional water planning areas. The state water plan's demands, needs, strategies and projects are organised by this unit.",
+   "next": null
+  },
+  {
+   "layer": "swap_watersheds",
+   "state": "COMPLETE",
+   "gap": null,
+   "why": "TCEQ Source Water Assessment surface-water watersheds \u2014 the drainage that reaches a public-supply intake.",
+   "next": null
+  },
+  {
+   "layer": "watermaster",
+   "state": "COMPLETE",
+   "gap": null,
+   "why": "TCEQ watermaster areas: where a watermaster administers diversions in priority, which changes what a surface-water right is worth in a dry year.",
+   "next": null
+  },
+  {
+   "layer": "watershed_plans",
+   "state": "COMPLETE",
+   "gap": null,
+   "why": "Watershed protection plan areas. Already carried as a matrix dataset in its own right.",
+   "next": null
+  }
+ ],
+ "overlays_that_are_not_water": [
+  "airport_boundaries",
+  "cities",
+  "collapse_structures",
+  "critical_habitat",
+  "electric_territories",
+  "military",
+  "nonattainment",
+  "opportunity_zones",
+  "protected_areas",
+  "school_districts",
+  "zoning"
+ ]
 }

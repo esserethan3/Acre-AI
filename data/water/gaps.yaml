@@ -1,0 +1,177 @@
+# What each water dataset's coverage number MEANS, declared rather than inferred.
+#
+# The county-coverage matrix says 84 of 254 counties have a reservoir row. Read
+# without this file that looks like 170 counties of missing work. It is not:
+# Texas has 119 major reservoirs and most counties do not contain one, so 84 is
+# the complete answer and the other 170 are NOT APPLICABLE. Elsewhere a number
+# genuinely is a gap, and the difference is a judgement that has to be written
+# down rather than guessed from the size of the number.
+#
+# state — what the counties WITHOUT a record mean:
+#   COMPLETE        every county that can have one, has one
+#   NOT_APPLICABLE  the absent counties have nothing to record; the thing is not there
+#   PARTIAL         real work remains, and gap/next say what and how
+#   MEASURE         the number is a FINDING, not coverage — counting it as coverage
+#                   would turn a result into a deficiency
+#   BLOCKED         the source refused or requires bypassing a control we will not bypass
+#   UNRESEARCHED    nobody has established what is available
+#
+# gap — where the work sits when state is PARTIAL:
+#   acquisition | parsing | linkage | rendering | source_absence | access_restriction
+#
+# The builder REFUSES to write the inventory if any dataset in the matrix is
+# missing from this file, so a new layer cannot arrive without an explanation.
+
+datasets:
+  # ---- complete ----------------------------------------------------------
+  gwdb_wells:            {state: COMPLETE, why: "TWDB assigns every inventoried well a county; all 254 carry some"}
+  gwdb_quality:          {state: COMPLETE, why: "sampled wells in all 254"}
+  gwdb_levels:           {state: COMPLETE, why: "254 since the reader defect was fixed; it read 253 only because Parmer's rows were being eaten"}
+  gwdb_levels_recent:    {state: COMPLETE, why: "a measurement in the last ten years in all 254"}
+  gwdb_levels_trendable: {state: COMPLETE, why: "at least one well with enough history in all 254"}
+  gwdb_construction:     {state: COMPLETE, why: "casing or bore records in all 254"}
+  gwdb_chemistry:        {state: COMPLETE, why: "a chemistry panel in all 254"}
+  gwdb_hardness:         {state: COMPLETE, why: "hardness results in all 254"}
+  gwdb_sulfate:          {state: COMPLETE, why: "sulfate results in all 254"}
+  sdr_tech_wells:        {state: COMPLETE, why: "submitted drillers reports in all 254"}
+  drought_history_weeks: {state: COMPLETE, why: "the Drought Monitor covers every county every week since 2000"}
+  conservation_reporting: {state: COMPLETE, why: "every county has at least one entity filing a conservation report"}
+
+  # ---- not applicable: the absent counties have nothing to record ---------
+  reservoirs:            {state: NOT_APPLICABLE, why: "Texas has 119 major reservoirs; a county without one has no row to hold, and 84 is the complete answer"}
+  springs:               {state: NOT_APPLICABLE, why: "springs occur where the geology puts them; 192 counties have a mapped spring and the rest have none"}
+  gauges:                {state: NOT_APPLICABLE, why: "USGS gauges sit on streams worth gauging; absence is the absence of a gauged stream, not of data"}
+  flood_gauges:          {state: NOT_APPLICABLE, why: "NWS publishes stages only where it forecasts a stage"}
+  flow_sites:            {state: NOT_APPLICABLE, why: "day-of-year statistics need a long record; sites without one are not gauged long enough, which the gauge row already says"}
+  desal_plants:
+    state: PARTIAL
+    gap: rendering
+    why: "59 plants are acquired and the matrix credits 43 counties, but NO render module reads desal_plants.json — the data reaches no report, popup or site line. Coverage counted something nobody can see."
+    next: "add an alternative-supply clause to the water section reading desal_plants.json: nearest plant, its source water, capacity and operating status, stated as a regional facility rather than a supply available to a parcel"
+  desal_plants_operating:
+    state: PARTIAL
+    gap: rendering
+    why: "same store, same problem: 52 operating plants are held and rendered nowhere"
+    next: "same clause; operating status is the field that decides whether a plant is evidence of anything"
+  disposal_wells:        {state: NOT_APPLICABLE, why: "injection wells follow oil and gas activity; a county without production has none"}
+  subsidence_gnss:       {state: NOT_APPLICABLE, why: "the GNSS network is operated inside the Houston-Galveston and Fort Bend subsidence districts; elsewhere nobody measures it"}
+  water_districts:
+    state: PARTIAL
+    gap: rendering
+    why: "2,765 districts across 179 counties are acquired and credited, and no render module reads water_districts.json. The groundwater line does name a GCD, but from a different store — this one holds the water-supply, MUD, WCID and irrigation districts alongside them, and none of those reaches a reader."
+    next: "read water_districts.json on the water-system line for the non-GCD districts, which is where a supply corporation or MUD that could actually serve a tract shows up"
+  water_districts_active:
+    state: PARTIAL
+    gap: rendering
+    why: "same store; 1,990 active districts held and rendered nowhere"
+    next: "same clause — and active status must be carried, because a dissolved district cannot serve anybody"
+  puc_rate_regulated_utilities:
+    state: PARTIAL
+    gap: rendering
+    why: "879 rate-regulated utilities across 131 counties are acquired and credited, and no render module reads puc_water_utilities.json. The PUC rate-regulates investor-owned utilities only, so 131 is the right denominator — but none of it is shown."
+    next: "put the rate-regulated flag and the utility's identity on the water-system line, where it changes what a connection costs and who sets the tariff"
+  outfalls:              {state: NOT_APPLICABLE, why: "a permitted outfall exists where somebody discharges; absence is the absence of a permitted discharger"}
+  dmr_outfalls:          {state: NOT_APPLICABLE, why: "discharge monitoring reports follow the outfalls that exist"}
+  permit_flow_outfalls:  {state: NOT_APPLICABLE, why: "a permitted flow limit exists on the outfalls that have one"}
+  sso_reported:          {state: NOT_APPLICABLE, why: "a sanitary sewer overflow is reported where one happened; 39 counties reported none, which is the finding"}
+  sso_capacity_related:  {state: NOT_APPLICABLE, why: "of the overflows reported, these are the ones TCEQ attributes to capacity"}
+  gw_contamination:      {state: NOT_APPLICABLE, why: "a contamination case exists where one was opened; 25 counties have none on TCEQ's list"}
+  swqm:                  {state: NOT_APPLICABLE, why: "TCEQ's surface-water monitoring stations sit on monitored water bodies"}
+  usgs_gw_sites:         {state: NOT_APPLICABLE, why: "the USGS groundwater network is a sample, not a census; TWDB's own GWDB is the statewide layer and reaches all 254"}
+  watershed_plans:       {state: NOT_APPLICABLE, why: "a watershed protection plan exists where a watershed group wrote one"}
+  watershed_plans_accepted: {state: NOT_APPLICABLE, why: "of the plans written, these are the ones EPA or TCEQ accepted"}
+  gwdb_lithology:        {state: NOT_APPLICABLE, why: "a driller's log exists where a driller filed one with the well; 10 counties have none in GWDB"}
+  gwdb_welltest:         {state: NOT_APPLICABLE, why: "a well test exists where one was performed and recorded"}
+  bracs_wells:           {state: NOT_APPLICABLE, why: "BRACS studied the aquifers with brackish potential; a county outside every studied aquifer has no BRACS well, and its fresh-water evidence is in GWDB"}
+  capture_systems:       {state: NOT_APPLICABLE, why: "a capture-zone polygon exists for the systems that have a delineated one"}
+  pws_restrictions:      {state: NOT_APPLICABLE, why: "a drought restriction is in force where a system declared one; this is a snapshot of who is restricting now, and it moves"}
+  water_loss:            {state: NOT_APPLICABLE, why: "a water-loss audit is filed by retail systems above the filing threshold; 9 counties have no system that files"}
+  conservation_gpcd_reported: {state: NOT_APPLICABLE, why: "a per-capita figure is reported by the utilities that report one; the others filed a plan without it"}
+  pws_sources:           {state: NOT_APPLICABLE, why: "252 counties hold a public water system source; the two without are served entirely from outside"}
+  pumpage_entities:      {state: NOT_APPLICABLE, why: "an entity reports pumpage where an entity pumps; 4 counties have no reporting entity"}
+  ters:                  {state: NOT_APPLICABLE, why: "emergency storage is registered where a system registered it"}
+  wqp_stations:          {state: NOT_APPLICABLE, why: "253 counties hold a Water Quality Portal station; one has never had a sample submitted"}
+  wqp_measured:          {state: NOT_APPLICABLE, why: "of the counties with a station, these have a result for one of the six screened characteristics"}
+
+  # ---- measures: the number is a finding, not a coverage deficiency -------
+  drought_D2_quarter_of_weeks:   {state: MEASURE, why: "95 counties spent a quarter of the record in severe drought or worse. That is the RESULT. The other 159 are drier-record counties, not missing ones"}
+  gauges_trend_fitted:           {state: MEASURE, why: "a gauge earns a slope only with enough years; 152 counties have one that does"}
+  gauges_trend_detectable:       {state: MEASURE, why: "17 counties hold a trend that survives Mann-Kendall with Benjamini-Hochberg control. Treating 237 as a gap would recast a null result as missing data"}
+  soil_units_with_water_table:   {state: MEASURE, why: "214 counties hold a map unit with a seasonal water table inside the described profile; in the others SSURGO records none, which is a soil fact"}
+  soil_units_water_table_60cm:   {state: MEASURE, why: "184 counties hold one within 60 cm of the surface"}
+  district_fee_finding:          {state: MEASURE, why: "206 counties have a district for which a fee finding exists — including 'this district charges no such fee', which is a finding"}
+
+  # ---- partial: real work remains ----------------------------------------
+  dfc:
+    state: PARTIAL
+    gap: parsing
+    why: "125 counties carry an adopted desired future condition. DFCs are adopted per GMA and aquifer, so a county over an aquifer with no adopted DFC has none to carry; but the 2021 summaries were parsed with a table reader that does not read every GMA's layout."
+    next: "re-read the GMA summaries whose county tables did not parse, against the explanatory reports already fetched to text in data/water/dfc_reports/"
+  gam_grid_cells:
+    state: PARTIAL
+    gap: rendering
+    why: "253 of 254 counties sit on a downloaded GAM grid, but no render module reads gam_grids.json. gammodel.py renders gam_models.json — the model REGISTRY — so a reader learns a calibrated model exists and never sees a number out of it. The one uncovered county is the smaller problem."
+    next: "render the grid's own county figures on the groundwater line, labelled as MODELLED and separated from measured levels and from permitted quantities; then chase the one uncovered county"
+  gam_models_covering:
+    state: PARTIAL
+    gap: rendering
+    why: "235 counties sit inside a model's active area and the same store is unread; 19 counties sit inside none, and for some a model exists that was not downloaded."
+    next: "same rendering work; then list the 19 and check each against TWDB's model catalogue before calling it a source absence"
+  gam_modelled_flow_properties:
+    state: PARTIAL
+    gap: rendering
+    why: "578 modelled hydraulic property records across 252 counties, and no render module reads gam_county_properties.json. Transmissivity and storativity are the numbers that say whether a well can yield anything, and none of them reaches a reader. Two counties' cells also did not yield a value."
+    next: "render transmissivity and storativity on the groundwater line as MODEL OUTPUT with the model and version named, never as a measurement of this parcel; then trace the two missing counties through the grid join"
+  soil_map_units:
+    state: PARTIAL
+    gap: acquisition
+    why: "253 of 254 counties have an SSURGO cache. The missing one has no soil survey cached here."
+    next: "pull the missing county's survey areas from Soil Data Access"
+  district_mgmt_plan_held:
+    state: PARTIAL
+    gap: acquisition
+    why: "217 counties have a district whose management plan is held. Districts exist in 179 counties, so this counts counties reached by a held plan; the districts whose plan is not held are listed in the district registry."
+    next: "fetch the outstanding management plans from each district's own site"
+  district_rules_inside_the_plan:
+    state: PARTIAL
+    gap: acquisition
+    why: "only 38 counties' management plans contain the production rules themselves; most districts publish rules as a separate document."
+    next: "continue the per-district rules sweep — this is the same work as district_fee_rate_in_rules"
+  district_fee_rate_in_rules:
+    state: PARTIAL
+    gap: acquisition
+    why: "20 counties have a district whose OWN rules document states a production fee rate. The rest either charge none, state it in a separately adopted fee schedule, or their rules have not been located."
+    next: "locate the remaining districts' adopted fee schedules; five district sites refused and are recorded as blocked rather than re-probed"
+  district_export_rate_in_rules:
+    state: PARTIAL
+    gap: acquisition
+    why: "13 counties have a district whose rules state an export fee or surcharge. Export provisions are the least consistently published district rule."
+    next: "same sweep; export provisions are read from the rules document when it is located, never inferred from a neighbouring district"
+
+# Stores that carry no row in the county matrix, and why that is right.
+stores_without_a_coverage_row:
+  county_coverage.json:
+    state: NOT_APPLICABLE
+    why: "the coverage matrix itself. A report is not evidence in the report it is, and nothing on a site line should read it."
+    rendered: false
+    note: "derived, not acquired"
+  wam.json:
+    state: BLOCKED
+    why: "the record of whether a WRAP/WAM basin can be run here. The download folder returned 403 on 2026-09-18 and the blocker is documented in wam-simulation.md rather than retried or worked around. There is nothing to render until there is a model to run."
+    rendered: false
+    note: "a documented refusal, kept so the next person does not re-probe it"
+  gam_properties.json:
+    state: PARTIAL
+    gap: rendering
+    why: "the raw per-model property table behind gam_county_properties.json. It carries no coverage row of its own and nothing reads it."
+    next: "it is the source for the transmissivity and storativity clause; once that clause exists this store is either read through the county roll-up or deleted as an intermediate"
+    rendered: false
+  swp_2022.json:
+    state: NOT_APPLICABLE
+    why: "the 2022 State Water Plan is kept beside the 2027 cycle for comparison only, and carries no matrix rows of its own: giving it rows would invite a reader to add two planning cycles together. It IS read — waterplan.py opens it as f\"swp_{cycle}.json\", which the first version of this scan could not see, and this file briefly claimed nothing read it. The scan now recognises a constructed name."
+    rendered: true
+  gaps.json:
+    state: NOT_APPLICABLE
+    why: "this inventory's own machine-readable form. A report cannot be evidence in the report it is. It was caught by this builder's own unread-store guard on its second run, which is the guard working rather than a problem with it."
+    rendered: false
+    note: "derived, not acquired"

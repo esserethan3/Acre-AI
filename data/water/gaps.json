@@ -1,0 +1,1120 @@
+{
+ "meta": {
+  "version": "water-gaps-1",
+  "built": "2026-09-18",
+  "datasets": 61,
+  "by_state": {
+   "NOT_APPLICABLE": 29,
+   "PARTIAL": 14,
+   "COMPLETE": 12,
+   "MEASURE": 6
+  },
+  "stores_on_disk": 70,
+  "stores_no_module_reads": [
+   "county_coverage.json",
+   "desal_plants.json",
+   "gam_county_properties.json",
+   "gam_grids.json",
+   "gam_properties.json",
+   "gaps.json",
+   "puc_water_utilities.json",
+   "wam.json",
+   "water_districts.json"
+  ],
+  "stores_unread_and_recorded_as_a_rendering_gap": [
+   "desal_plants.json",
+   "gam_county_properties.json",
+   "gam_grids.json",
+   "puc_water_utilities.json",
+   "water_districts.json"
+  ],
+  "what_a_state_means": {
+   "COMPLETE": "every county that can have a record, has one",
+   "NOT_APPLICABLE": "the counties without a record have nothing to record \u2014 the thing is not there",
+   "PARTIAL": "real work remains; gap names where it sits and next names the action",
+   "MEASURE": "the number is a finding, not coverage; counting it as coverage would recast a result as a deficiency",
+   "BLOCKED": "the source refused or would require bypassing an access control, which is not done",
+   "UNRESEARCHED": "nobody has established what is available"
+  },
+  "rendered_is_measured_not_claimed": "A store reaches a reader when its filename appears in a module: under platform/etl or platform/portal it is read at RENDER time and put on a line; under platform/bulk it is read by a pass that STAMPS parcel fields the render modules then read, which is one step further back but still reaches a person. Only neither is a gap. 'We built it' and 'a reader can see it' are different claims and only the second puts a number in front of somebody. The first cut of this scanned the render directories alone and reported gwdb_wells \u2014 the spine of the groundwater layer \u2014 as read by nothing, which is the very error this page exists to prevent, made by this page's own builder.",
+  "datasets_reaching_no_reader": [
+   "desal_plants",
+   "desal_plants_operating",
+   "gam_grid_cells",
+   "gam_modelled_flow_properties",
+   "gam_models_covering",
+   "puc_rate_regulated_utilities",
+   "water_districts",
+   "water_districts_active"
+  ],
+  "the_builder_refuses": "This builder writes nothing if a dataset in the county matrix has no declaration, if a declaration names a dataset the matrix no longer has, if a PARTIAL lacks a gap type or a next action, or if a store on disk is read by no module and is not declared as deliberately so."
+ },
+ "datasets": [
+  {
+   "key": "gwdb_wells",
+   "label": "GWDB observation wells",
+   "store": "gwdb/wells.parquet",
+   "counties": 254,
+   "records": 143249,
+   "state": "COMPLETE",
+   "gap": null,
+   "why": "TWDB assigns every inventoried well a county; all 254 carry some",
+   "next": null,
+   "rendered_by": null,
+   "stamped_by": [
+    "gwdb_bulk.py"
+   ],
+   "reaches_a_reader": true,
+   "freshness": null
+  },
+  {
+   "key": "gwdb_quality",
+   "label": "GWDB wells with chemistry",
+   "store": "gwdb/wells.parquet",
+   "counties": 254,
+   "records": 58650,
+   "state": "COMPLETE",
+   "gap": null,
+   "why": "sampled wells in all 254",
+   "next": null,
+   "rendered_by": null,
+   "stamped_by": [
+    "gwdb_bulk.py"
+   ],
+   "reaches_a_reader": true,
+   "freshness": null
+  },
+  {
+   "key": "gwdb_levels",
+   "label": "GWDB usable water-level measurements",
+   "store": "gw_levels_county.json",
+   "counties": 254,
+   "records": 2186929,
+   "state": "COMPLETE",
+   "gap": null,
+   "why": "254 since the reader defect was fixed; it read 253 only because Parmer's rows were being eaten",
+   "next": null,
+   "rendered_by": [
+    "aquifercondition.py",
+    "sitelines.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "freshness": "UNDECLARED"
+  },
+  {
+   "key": "gwdb_levels_recent",
+   "label": "wells measured in the last ten years",
+   "store": "gw_levels_county.json",
+   "counties": 254,
+   "records": 11876,
+   "state": "COMPLETE",
+   "gap": null,
+   "why": "a measurement in the last ten years in all 254",
+   "next": null,
+   "rendered_by": [
+    "aquifercondition.py",
+    "sitelines.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "freshness": "UNDECLARED"
+  },
+  {
+   "key": "gwdb_levels_trendable",
+   "label": "wells with enough history to fit a level trend",
+   "store": "gw_levels_county.json",
+   "counties": 254,
+   "records": 9618,
+   "state": "COMPLETE",
+   "gap": null,
+   "why": "at least one well with enough history in all 254",
+   "next": null,
+   "rendered_by": [
+    "aquifercondition.py",
+    "sitelines.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "freshness": "UNDECLARED"
+  },
+  {
+   "key": "gwdb_construction",
+   "label": "GWDB wells with a construction record",
+   "store": "gwdb_construction.json",
+   "counties": 254,
+   "records": 45365,
+   "state": "COMPLETE",
+   "gap": null,
+   "why": "casing or bore records in all 254",
+   "next": null,
+   "rendered_by": [
+    "gwdbwell.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "freshness": "UNDECLARED"
+  },
+  {
+   "key": "gwdb_lithology",
+   "label": "GWDB wells with a driller's log",
+   "store": "gwdb_lithology.json",
+   "counties": 244,
+   "records": 7185,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "a driller's log exists where a driller filed one with the well; 10 counties have none in GWDB",
+   "next": null,
+   "rendered_by": [
+    "gwdbwell.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "freshness": "UNDECLARED"
+  },
+  {
+   "key": "gwdb_chemistry",
+   "label": "GWDB wells with a chemistry panel",
+   "store": "gwdb_chemistry.json",
+   "counties": 254,
+   "records": 58042,
+   "state": "COMPLETE",
+   "gap": null,
+   "why": "a chemistry panel in all 254",
+   "next": null,
+   "rendered_by": [
+    "gwdbchem.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "freshness": "UNDECLARED"
+  },
+  {
+   "key": "gwdb_hardness",
+   "label": "GWDB wells with a hardness result",
+   "store": "gwdb_chemistry.json",
+   "counties": 254,
+   "records": 54660,
+   "state": "COMPLETE",
+   "gap": null,
+   "why": "hardness results in all 254",
+   "next": null,
+   "rendered_by": [
+    "gwdbchem.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "freshness": "UNDECLARED"
+  },
+  {
+   "key": "gwdb_sulfate",
+   "label": "GWDB wells with a sulfate result",
+   "store": "gwdb_chemistry.json",
+   "counties": 254,
+   "records": 56358,
+   "state": "COMPLETE",
+   "gap": null,
+   "why": "sulfate results in all 254",
+   "next": null,
+   "rendered_by": [
+    "gwdbchem.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "freshness": "UNDECLARED"
+  },
+  {
+   "key": "gwdb_welltest",
+   "label": "GWDB wells with a recorded well test",
+   "store": "gwdb_welltest.json",
+   "counties": 231,
+   "records": 7291,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "a well test exists where one was performed and recorded",
+   "next": null,
+   "rendered_by": [
+    "gwdbtest.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "freshness": "UNDECLARED"
+  },
+  {
+   "key": "sdr_tech_wells",
+   "label": "driller-report wells with a level, test or strata record",
+   "store": "sdr_tech.json",
+   "counties": 254,
+   "records": 680653,
+   "state": "COMPLETE",
+   "gap": null,
+   "why": "submitted drillers reports in all 254",
+   "next": null,
+   "rendered_by": [
+    "sdrwell.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "pumpage_entities",
+   "label": "entities the water use survey records pumping groundwater here",
+   "store": "entity_pumpage.json",
+   "counties": 250,
+   "records": 6717,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "an entity reports pumpage where an entity pumps; 4 counties have no reporting entity",
+   "next": null,
+   "rendered_by": [
+    "entitypumpage.py",
+    "sitelines.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "usgs_gw_sites",
+   "label": "USGS-measured groundwater sites",
+   "store": "usgs_gwlevels.json",
+   "counties": 144,
+   "records": 7647,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "the USGS groundwater network is a sample, not a census; TWDB's own GWDB is the statewide layer and reaches all 254",
+   "next": null,
+   "rendered_by": [
+    "sitelines.py",
+    "usgsgw.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "wqp_stations",
+   "label": "Water Quality Portal stations with results",
+   "store": "wqp_stations.json",
+   "counties": 253,
+   "records": 22256,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "253 counties hold a Water Quality Portal station; one has never had a sample submitted",
+   "next": null,
+   "rendered_by": [
+    "wqp.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "wqp_measured",
+   "label": "portal stations with a screened measurement",
+   "store": "wqp_results.json via wqp_stations",
+   "counties": 250,
+   "records": 18915,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "of the counties with a station, these have a result for one of the six screened characteristics",
+   "next": null,
+   "rendered_by": [
+    "wqpresults.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "flow_sites",
+   "label": "gauges and springs with flow statistics",
+   "store": "flow_stats.json",
+   "counties": 179,
+   "records": 561,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "day-of-year statistics need a long record; sites without one are not gauged long enough, which the gauge row already says",
+   "next": null,
+   "rendered_by": [
+    "flowstats.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "subsidence_gnss",
+   "label": "GNSS monuments with a measured subsidence rate",
+   "store": "subsidence.json",
+   "counties": 25,
+   "records": 184,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "the GNSS network is operated inside the Houston-Galveston and Fort Bend subsidence districts; elsewhere nobody measures it",
+   "next": null,
+   "rendered_by": [
+    "subsidence.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "bracs_wells",
+   "label": "BRACS salinity records",
+   "store": "bracs.json",
+   "counties": 181,
+   "records": 8269,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "BRACS studied the aquifers with brackish potential; a county outside every studied aquifer has no BRACS well, and its fresh-water evidence is in GWDB",
+   "next": null,
+   "rendered_by": [
+    "bracs.py",
+    "sitelines.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "pws_sources",
+   "label": "PWS source wells and intakes",
+   "store": "pws_sources.json",
+   "counties": 252,
+   "records": 19119,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "252 counties hold a public water system source; the two without are served entirely from outside",
+   "next": null,
+   "rendered_by": [
+    "pwssources.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "freshness": "UNDECLARED"
+  },
+  {
+   "key": "pws_restrictions",
+   "label": "systems reporting restrictions",
+   "store": "pws_restrictions.json",
+   "counties": 57,
+   "records": 168,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "a drought restriction is in force where a system declared one; this is a snapshot of who is restricting now, and it moves",
+   "next": null,
+   "rendered_by": [
+    "pwsrestrict.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "water_loss",
+   "label": "systems with a water loss audit",
+   "store": "water_loss.json",
+   "counties": 245,
+   "records": 2706,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "a water-loss audit is filed by retail systems above the filing threshold; 9 counties have no system that files",
+   "next": null,
+   "rendered_by": [
+    "waterloss.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "capture_systems",
+   "label": "systems with a capture zone",
+   "store": "overlays/capture_zones.geojson",
+   "counties": 240,
+   "records": 5728,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "a capture-zone polygon exists for the systems that have a delineated one",
+   "next": null,
+   "rendered_by": [
+    "capturezones.py",
+    "sitelines.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "freshness": null
+  },
+  {
+   "key": "outfalls",
+   "label": "TCEQ outfalls",
+   "store": "outfalls.json",
+   "counties": 215,
+   "records": 4626,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "a permitted outfall exists where somebody discharges; absence is the absence of a permitted discharger",
+   "next": null,
+   "rendered_by": [
+    "outfalls.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "freshness": "UNDECLARED"
+  },
+  {
+   "key": "dmr_outfalls",
+   "label": "outfalls with FY reported flow",
+   "store": "dmr_flows.json via outfalls",
+   "counties": 203,
+   "records": 3165,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "discharge monitoring reports follow the outfalls that exist",
+   "next": null,
+   "rendered_by": [
+    "dmrflow.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "permit_flow_outfalls",
+   "label": "outfalls with a design flow",
+   "store": "npdes_permits.json via outfalls",
+   "counties": 212,
+   "records": 3783,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "a permitted flow limit exists on the outfalls that have one",
+   "next": null,
+   "rendered_by": [
+    "npdes.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "freshness": "UNDECLARED"
+  },
+  {
+   "key": "drought_history_weeks",
+   "label": "weekly Drought Monitor maps held",
+   "store": "drought_history.json",
+   "counties": 254,
+   "records": 354076,
+   "state": "COMPLETE",
+   "gap": null,
+   "why": "the Drought Monitor covers every county every week since 2000",
+   "next": null,
+   "rendered_by": [
+    "droughthistory.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "drought_D2_quarter_of_weeks",
+   "label": "counties at severe drought or worse in >= 25% of weeks",
+   "store": "drought_history.json",
+   "counties": 95,
+   "records": 95,
+   "state": "MEASURE",
+   "gap": null,
+   "why": "95 counties spent a quarter of the record in severe drought or worse. That is the RESULT. The other 159 are drier-record counties, not missing ones",
+   "next": null,
+   "rendered_by": [
+    "droughthistory.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "soil_map_units",
+   "label": "SSURGO map units with water and drainage attributes",
+   "store": "soil_water.json",
+   "counties": 253,
+   "records": 14548,
+   "state": "PARTIAL",
+   "gap": "acquisition",
+   "why": "253 of 254 counties have an SSURGO cache. The missing one has no soil survey cached here.",
+   "next": "pull the missing county's survey areas from Soil Data Access",
+   "rendered_by": [
+    "soilwater.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "freshness": "UNDECLARED"
+  },
+  {
+   "key": "soil_units_with_water_table",
+   "label": "map units with a seasonal water-table depth",
+   "store": "soil_water.json",
+   "counties": 214,
+   "records": 2891,
+   "state": "MEASURE",
+   "gap": null,
+   "why": "214 counties hold a map unit with a seasonal water table inside the described profile; in the others SSURGO records none, which is a soil fact",
+   "next": null,
+   "rendered_by": [
+    "soilwater.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "freshness": "UNDECLARED"
+  },
+  {
+   "key": "soil_units_water_table_60cm",
+   "label": "map units with a water table within 60 cm",
+   "store": "soil_water.json",
+   "counties": 184,
+   "records": 1667,
+   "state": "MEASURE",
+   "gap": null,
+   "why": "184 counties hold one within 60 cm of the surface",
+   "next": null,
+   "rendered_by": [
+    "soilwater.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "freshness": "UNDECLARED"
+  },
+  {
+   "key": "gauges",
+   "label": "USGS stream gauges",
+   "store": "gauges.json",
+   "counties": 194,
+   "records": 799,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "USGS gauges sit on streams worth gauging; absence is the absence of a gauged stream, not of data",
+   "next": null,
+   "rendered_by": [
+    "gauges.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "gauges_trend_fitted",
+   "label": "gauges holding enough record to fit a flow trend",
+   "store": "gauges.json",
+   "counties": 152,
+   "records": 343,
+   "state": "MEASURE",
+   "gap": null,
+   "why": "a gauge earns a slope only with enough years; 152 counties have one that does",
+   "next": null,
+   "rendered_by": [
+    "gauges.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "gauges_trend_detectable",
+   "label": "gauges whose flow direction is detectable after FDR",
+   "store": "gauges.json",
+   "counties": 17,
+   "records": 19,
+   "state": "MEASURE",
+   "gap": null,
+   "why": "17 counties hold a trend that survives Mann-Kendall with Benjamini-Hochberg control. Treating 237 as a gap would recast a null result as missing data",
+   "next": null,
+   "rendered_by": [
+    "gauges.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "flood_gauges",
+   "label": "NWS flood-stage gauges",
+   "store": "flood_stages.json",
+   "counties": 195,
+   "records": 721,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "NWS publishes stages only where it forecasts a stage",
+   "next": null,
+   "rendered_by": [
+    "floodstages.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "springs",
+   "label": "USGS springs",
+   "store": "springs.json",
+   "counties": 192,
+   "records": 2149,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "springs occur where the geology puts them; 192 counties have a mapped spring and the rest have none",
+   "next": null,
+   "rendered_by": [
+    "springs.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "freshness": "UNDECLARED"
+  },
+  {
+   "key": "swqm",
+   "label": "TCEQ SWQM stations",
+   "store": "swqm_stations.json",
+   "counties": 227,
+   "records": 10291,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "TCEQ's surface-water monitoring stations sit on monitored water bodies",
+   "next": null,
+   "rendered_by": [
+    "swqm.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "freshness": "UNDECLARED"
+  },
+  {
+   "key": "reservoirs",
+   "label": "monitored reservoirs",
+   "store": "reservoirs.json",
+   "counties": 84,
+   "records": 119,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "Texas has 119 major reservoirs; a county without one has no row to hold, and 84 is the complete answer",
+   "next": null,
+   "rendered_by": [
+    "reservoirhist.py",
+    "reservoirs.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "gw_contamination",
+   "label": "groundwater contamination cases",
+   "store": "gw_contamination.json",
+   "counties": 229,
+   "records": 4719,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "a contamination case exists where one was opened; 25 counties have none on TCEQ's list",
+   "next": null,
+   "rendered_by": [
+    "gwcontam.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "disposal_wells",
+   "label": "RRC disposal wells",
+   "store": "disposal_wells.json",
+   "counties": 207,
+   "records": 48789,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "injection wells follow oil and gas activity; a county without production has none",
+   "next": null,
+   "rendered_by": [
+    "disposal.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "freshness": "UNDECLARED"
+  },
+  {
+   "key": "dfc",
+   "label": "adopted DFC records naming the county",
+   "store": "dfc_2021.json",
+   "counties": 125,
+   "records": 241,
+   "state": "PARTIAL",
+   "gap": "parsing",
+   "why": "125 counties carry an adopted desired future condition. DFCs are adopted per GMA and aquifer, so a county over an aquifer with no adopted DFC has none to carry; but the 2021 summaries were parsed with a table reader that does not read every GMA's layout.",
+   "next": "re-read the GMA summaries whose county tables did not parse, against the explanatory reports already fetched to text in data/water/dfc_reports/",
+   "rendered_by": [
+    "dfc.py",
+    "sitelines.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "freshness": "ONE_OFF"
+  },
+  {
+   "key": "ters",
+   "label": "TERS county rows",
+   "store": "ters.json",
+   "counties": 251,
+   "records": 731,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "emergency storage is registered where a system registered it",
+   "next": null,
+   "rendered_by": [
+    "sitelines.py",
+    "ters.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "freshness": "UNDECLARED"
+  },
+  {
+   "key": "water_districts",
+   "label": "TCEQ water districts recorded in the county",
+   "store": "water_districts.json",
+   "counties": 179,
+   "records": 2765,
+   "state": "PARTIAL",
+   "gap": "rendering",
+   "why": "2,765 districts across 179 counties are acquired and credited, and no render module reads water_districts.json. The groundwater line does name a GCD, but from a different store \u2014 this one holds the water-supply, MUD, WCID and irrigation districts alongside them, and none of those reaches a reader.",
+   "next": "read water_districts.json on the water-system line for the non-GCD districts, which is where a supply corporation or MUD that could actually serve a tract shows up",
+   "rendered_by": null,
+   "stamped_by": null,
+   "reaches_a_reader": false,
+   "freshness": "UNDECLARED"
+  },
+  {
+   "key": "water_districts_active",
+   "label": "of those, TCEQ status A",
+   "store": "water_districts.json",
+   "counties": 162,
+   "records": 1990,
+   "state": "PARTIAL",
+   "gap": "rendering",
+   "why": "same store; 1,990 active districts held and rendered nowhere",
+   "next": "same clause \u2014 and active status must be carried, because a dissolved district cannot serve anybody",
+   "rendered_by": null,
+   "stamped_by": null,
+   "reaches_a_reader": false,
+   "freshness": "UNDECLARED"
+  },
+  {
+   "key": "watershed_plans",
+   "label": "\u00a7319 watershed protection plans over the county",
+   "store": "watershed_plans.json",
+   "counties": 104,
+   "records": 175,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "a watershed protection plan exists where a watershed group wrote one",
+   "next": null,
+   "rendered_by": [
+    "watershedplans.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "freshness": "UNDECLARED"
+  },
+  {
+   "key": "watershed_plans_accepted",
+   "label": "of those, EPA-accepted",
+   "store": "watershed_plans.json",
+   "counties": 98,
+   "records": 149,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "of the plans written, these are the ones EPA or TCEQ accepted",
+   "next": null,
+   "rendered_by": [
+    "watershedplans.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "freshness": "UNDECLARED"
+  },
+  {
+   "key": "conservation_reporting",
+   "label": "systems with a TWDB water-use/loss/conservation reporting requirement",
+   "store": "water_conservation.json",
+   "counties": 254,
+   "records": 4179,
+   "state": "COMPLETE",
+   "gap": null,
+   "why": "every county has at least one entity filing a conservation report",
+   "next": null,
+   "rendered_by": [
+    "conservation.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "freshness": "UNDECLARED"
+  },
+  {
+   "key": "conservation_gpcd_reported",
+   "label": "of those, with a total GPCD reported in a WCP annual report",
+   "store": "water_conservation.json",
+   "counties": 185,
+   "records": 661,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "a per-capita figure is reported by the utilities that report one; the others filed a plan without it",
+   "next": null,
+   "rendered_by": [
+    "conservation.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "freshness": "UNDECLARED"
+  },
+  {
+   "key": "desal_plants",
+   "label": "TWDB-mapped desalination plants",
+   "store": "desal_plants.json",
+   "counties": 43,
+   "records": 59,
+   "state": "PARTIAL",
+   "gap": "rendering",
+   "why": "59 plants are acquired and the matrix credits 43 counties, but NO render module reads desal_plants.json \u2014 the data reaches no report, popup or site line. Coverage counted something nobody can see.",
+   "next": "add an alternative-supply clause to the water section reading desal_plants.json: nearest plant, its source water, capacity and operating status, stated as a regional facility rather than a supply available to a parcel",
+   "rendered_by": null,
+   "stamped_by": null,
+   "reaches_a_reader": false,
+   "freshness": "UNDECLARED"
+  },
+  {
+   "key": "desal_plants_operating",
+   "label": "of those, TWDB status Operating",
+   "store": "desal_plants.json",
+   "counties": 37,
+   "records": 52,
+   "state": "PARTIAL",
+   "gap": "rendering",
+   "why": "same store, same problem: 52 operating plants are held and rendered nowhere",
+   "next": "same clause; operating status is the field that decides whether a plant is evidence of anything",
+   "rendered_by": null,
+   "stamped_by": null,
+   "reaches_a_reader": false,
+   "freshness": "UNDECLARED"
+  },
+  {
+   "key": "puc_rate_regulated_utilities",
+   "label": "water/sewer utilities the PUC rate-regulates",
+   "store": "puc_water_utilities.json",
+   "counties": 131,
+   "records": 879,
+   "state": "PARTIAL",
+   "gap": "rendering",
+   "why": "879 rate-regulated utilities across 131 counties are acquired and credited, and no render module reads puc_water_utilities.json. The PUC rate-regulates investor-owned utilities only, so 131 is the right denominator \u2014 but none of it is shown.",
+   "next": "put the rate-regulated flag and the utility's identity on the water-system line, where it changes what a connection costs and who sets the tariff",
+   "rendered_by": null,
+   "stamped_by": null,
+   "reaches_a_reader": false,
+   "freshness": "UNDECLARED"
+  },
+  {
+   "key": "district_fee_finding",
+   "label": "districts whose own rules were read for a production fee",
+   "store": "district_fees.json",
+   "counties": 206,
+   "records": 396,
+   "state": "MEASURE",
+   "gap": null,
+   "why": "206 counties have a district for which a fee finding exists \u2014 including 'this district charges no such fee', which is a finding",
+   "next": null,
+   "rendered_by": null,
+   "stamped_by": [
+    "district_fee_requests.py",
+    "fetch_district_fee_docs.py"
+   ],
+   "reaches_a_reader": true,
+   "freshness": "UNDECLARED"
+  },
+  {
+   "key": "district_fee_rate_in_rules",
+   "label": "of those, whose rules settle a PRODUCTION rate",
+   "store": "district_fees.json",
+   "counties": 20,
+   "records": 23,
+   "state": "PARTIAL",
+   "gap": "acquisition",
+   "why": "20 counties have a district whose OWN rules document states a production fee rate. The rest either charge none, state it in a separately adopted fee schedule, or their rules have not been located.",
+   "next": "locate the remaining districts' adopted fee schedules; five district sites refused and are recorded as blocked rather than re-probed",
+   "rendered_by": null,
+   "stamped_by": [
+    "district_fee_requests.py",
+    "fetch_district_fee_docs.py"
+   ],
+   "reaches_a_reader": true,
+   "freshness": "UNDECLARED"
+  },
+  {
+   "key": "district_export_rate_in_rules",
+   "label": "of those, whose stated rate is on EXPORTED water instead",
+   "store": "district_fees.json",
+   "counties": 13,
+   "records": 13,
+   "state": "PARTIAL",
+   "gap": "acquisition",
+   "why": "13 counties have a district whose rules state an export fee or surcharge. Export provisions are the least consistently published district rule.",
+   "next": "same sweep; export provisions are read from the rules document when it is located, never inferred from a neighbouring district",
+   "rendered_by": null,
+   "stamped_by": [
+    "district_fee_requests.py",
+    "fetch_district_fee_docs.py"
+   ],
+   "reaches_a_reader": true,
+   "freshness": "UNDECLARED"
+  },
+  {
+   "key": "gam_grid_cells",
+   "label": "counties a TWDB groundwater availability model's GRID computes over",
+   "store": "gam_grids.json",
+   "counties": 253,
+   "records": 253,
+   "state": "PARTIAL",
+   "gap": "rendering",
+   "why": "253 of 254 counties sit on a downloaded GAM grid, but no render module reads gam_grids.json. gammodel.py renders gam_models.json \u2014 the model REGISTRY \u2014 so a reader learns a calibrated model exists and never sees a number out of it. The one uncovered county is the smaller problem.",
+   "next": "render the grid's own county figures on the groundwater line, labelled as MODELLED and separated from measured levels and from permitted quantities; then chase the one uncovered county",
+   "rendered_by": null,
+   "stamped_by": null,
+   "reaches_a_reader": false,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "gam_models_covering",
+   "label": "of those, covered by more than one model",
+   "store": "gam_grids.json",
+   "counties": 235,
+   "records": 235,
+   "state": "PARTIAL",
+   "gap": "rendering",
+   "why": "235 counties sit inside a model's active area and the same store is unread; 19 counties sit inside none, and for some a model exists that was not downloaded.",
+   "next": "same rendering work; then list the 19 and check each against TWDB's model catalogue before calling it a source absence",
+   "rendered_by": null,
+   "stamped_by": null,
+   "reaches_a_reader": false,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "gam_modelled_flow_properties",
+   "label": "of those, where the model's own FLOW PROPERTIES are held for that county (hydraulic conductivity, storage, cell thickness \u2014 MODEL INPUTS, never a measurement)",
+   "store": "gam_county_properties.json",
+   "counties": 252,
+   "records": 578,
+   "state": "PARTIAL",
+   "gap": "rendering",
+   "why": "578 modelled hydraulic property records across 252 counties, and no render module reads gam_county_properties.json. Transmissivity and storativity are the numbers that say whether a well can yield anything, and none of them reaches a reader. Two counties' cells also did not yield a value.",
+   "next": "render transmissivity and storativity on the groundwater line as MODEL OUTPUT with the model and version named, never as a measurement of this parcel; then trace the two missing counties through the grid join",
+   "rendered_by": null,
+   "stamped_by": null,
+   "reaches_a_reader": false,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "district_mgmt_plan_held",
+   "label": "counties under a district whose TWDB-approved management plan is held here",
+   "store": "district_mgmt_plans.json",
+   "counties": 217,
+   "records": 488,
+   "state": "PARTIAL",
+   "gap": "acquisition",
+   "why": "217 counties have a district whose management plan is held. Districts exist in 179 counties, so this counts counties reached by a held plan; the districts whose plan is not held are listed in the district registry.",
+   "next": "fetch the outstanding management plans from each district's own site",
+   "rendered_by": null,
+   "stamped_by": [
+    "fetch_district_mgmt_plans.py"
+   ],
+   "reaches_a_reader": true,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "district_rules_inside_the_plan",
+   "label": "of those, where the plan carries the district's own adopted rules",
+   "store": "district_mgmt_plans.json",
+   "counties": 38,
+   "records": 39,
+   "state": "PARTIAL",
+   "gap": "acquisition",
+   "why": "only 38 counties' management plans contain the production rules themselves; most districts publish rules as a separate document.",
+   "next": "continue the per-district rules sweep \u2014 this is the same work as district_fee_rate_in_rules",
+   "rendered_by": null,
+   "stamped_by": [
+    "fetch_district_mgmt_plans.py"
+   ],
+   "reaches_a_reader": true,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "sso_reported",
+   "label": "counties with a sanitary sewer overflow reported to TCEQ",
+   "store": "sso.json",
+   "counties": 215,
+   "records": 215,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "a sanitary sewer overflow is reported where one happened; 39 counties reported none, which is the finding",
+   "next": null,
+   "rendered_by": [
+    "sso.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "sso_capacity_related",
+   "label": "of those, with at least one from infiltration and inflow",
+   "store": "sso.json",
+   "counties": 99,
+   "records": 99,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "of the overflows reported, these are the ones TCEQ attributes to capacity",
+   "next": null,
+   "rendered_by": [
+    "sso.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "freshness": "FRESH"
+  }
+ ],
+ "stores_without_a_coverage_row": {
+  "county_coverage.json": {
+   "state": "NOT_APPLICABLE",
+   "why": "the coverage matrix itself. A report is not evidence in the report it is, and nothing on a site line should read it.",
+   "rendered": false,
+   "note": "derived, not acquired"
+  },
+  "wam.json": {
+   "state": "BLOCKED",
+   "why": "the record of whether a WRAP/WAM basin can be run here. The download folder returned 403 on 2026-09-18 and the blocker is documented in wam-simulation.md rather than retried or worked around. There is nothing to render until there is a model to run.",
+   "rendered": false,
+   "note": "a documented refusal, kept so the next person does not re-probe it"
+  },
+  "gam_properties.json": {
+   "state": "PARTIAL",
+   "gap": "rendering",
+   "why": "the raw per-model property table behind gam_county_properties.json. It carries no coverage row of its own and nothing reads it.",
+   "next": "it is the source for the transmissivity and storativity clause; once that clause exists this store is either read through the county roll-up or deleted as an intermediate",
+   "rendered": false
+  },
+  "swp_2022.json": {
+   "state": "NOT_APPLICABLE",
+   "why": "the 2022 State Water Plan is kept beside the 2027 cycle for comparison only, and carries no matrix rows of its own: giving it rows would invite a reader to add two planning cycles together. It IS read \u2014 waterplan.py opens it as f\"swp_{cycle}.json\", which the first version of this scan could not see, and this file briefly claimed nothing read it. The scan now recognises a constructed name.",
+   "rendered": true
+  },
+  "gaps.json": {
+   "state": "NOT_APPLICABLE",
+   "why": "this inventory's own machine-readable form. A report cannot be evidence in the report it is. It was caught by this builder's own unread-store guard on its second run, which is the guard working rather than a problem with it.",
+   "rendered": false,
+   "note": "derived, not acquired"
+  }
+ }
+}

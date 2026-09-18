@@ -262,6 +262,7 @@
   "a_sliver_is_not_coverage": "Two polygons digitised from different sources overlap along a shared edge, so a county counts only where the overlap reaches 0.5% of the district's area or 5 km2. 533 county touches were rejected on that floor and each is named on its district.",
   "min_share": 0.005,
   "min_km2": 5.0,
+  "do_not_tune_the_threshold_to_close_the_disagreements": "The 22 disagreements were examined and they have TWO causes that no area threshold can separate. Some extra counties are digitising artifacts along a shared edge -- Hudspeth 0.21%, Atascosa 0.13%, Zavala 0.13%, Frio 0.11%, Eastland 0.07%. Others are REAL multi-county districts whose CNTIESNUM understates them: Mid-East Texas GCD covers Freestone at 36.5% and Madison at 19.2% and TWDB's count says 1; Middle Trinity covers Bosque at 24.4% and Comanche at 23.1% and the count says 2. And in the other direction the floor REJECTED real extensions the publisher counts -- Barton Springs/Edwards reaches into Bastrop, which TWDB includes in its 4. A genuine small extension and a boundary artifact are the same SIZE, so size cannot tell them apart, and moving MIN_SHARE trades one error for the other. CNTIESNUM is therefore not a reliable statement of extent either -- which is exactly why the resolution uses only the districts where the two INDEPENDENT sources agree. Settling the rest needs each district's own enabling act or management plan, which is document work, not a parameter.",
   "boundary_types": {
    "Coextensive": 67,
    "Delimitation": 33,

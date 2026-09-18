@@ -16379,6 +16379,100 @@ check("next executable action" in _r3,
 check(open(_declp, encoding="utf-8").read() == _orig,
       "  ...and the declarations file is byte-identical after all three, so the suite leaves no wreckage")
 
+# ---------------------------------------------------------------- the inventory's own reach: the estate outside data/water/
+# The datasets table is the county coverage matrix, and the matrix's stores are
+# data/water/*.json. Scoping the page to the matrix therefore scoped it to one
+# directory, and the modelled available groundwater -- acquired, parsed, and
+# rendered on the groundwater-planning line the whole time -- was in none of it.
+# These checks hold the widened scope in place.
+_estate = _bwg.estate_files()
+_gj = json.load(open(os.path.join(_REPO, "data", "water", "gaps.json"), encoding="utf-8"))
+_erows = {e["path"]: e for e in _gj["water_data_outside_data_water"]}
+
+check("data/mag/mag_2021.csv" in _erows,
+      "the modelled available groundwater appears in the water gap inventory at all, which it did not before")
+check(_erows["data/mag/mag_2021.csv"]["reaches_a_reader"] and
+      "mag.py" in (_erows["data/mag/mag_2021.csv"]["rendered_by"] or []),
+      "  and is recorded as reaching a reader through mag.py, measured rather than asserted")
+check(len(_erows) == len(_estate),
+      f"  every one of the {len(_estate)} files in the water directories outside data/water/ has a row")
+check("data/gwdb/wells.parquet" in _erows and _erows["data/gwdb/wells.parquet"]["in_the_county_matrix_as"],
+      "  a file that IS a matrix store is named as one rather than declared twice")
+
+# A NAME MUST START A FILENAME, NOT SIT INSIDE ONE. "wells.json" is a substring
+# of "disposal_wells.json", and the plain substring scan therefore reported that
+# platform/etl/disposal.py reads data/wells/wells.json. It does not; it reads the
+# disposal-well store. A reader invented out of a shared suffix is the same
+# mistake as joining two records because their names look alike.
+_wj = _erows["data/wells/wells.json"]
+check("disposal.py" not in (_wj["rendered_by"] or []),
+      "disposal.py is not counted as a reader of data/wells/wells.json — a shared suffix is not a reference")
+check("wellstatus_bulk.py" in (_wj["stamped_by"] or []),
+      "  while the pass that really reads it still counts, so the boundary rule tightened without blinding the scan")
+_probe = _bwg.readers_of(["wells.json", "disposal_wells.json"])
+check("disposal.py" in _probe["disposal_wells.json"]["render"],
+      "  and disposal.py is still found for the store it actually reads")
+
+# THE OVERLAYS. Reach is deliberately not measured: Overlays.where() returns a
+# hit from every layer without naming one, and the layer names are ordinary
+# words. Classification is refused-on rather than guessed.
+_ovw = {o["layer"] for o in _gj["water_overlays"]}
+_ovn = set(_gj["overlays_that_are_not_water"])
+_ovdisk = set(_bwg.overlay_names())
+check(_ovw | _ovn == _ovdisk and not (_ovw & _ovn),
+      f"every one of the {len(_ovdisk)} overlays on disk is classified water or not-water, exactly once")
+check({"aquifers", "gcd", "gma", "pgma", "edwards_zones"} <= _ovw,
+      "  the aquifer, district and management-area layers are among the water ones")
+check({"zoning", "school_districts", "military"} <= _ovn,
+      "  and zoning, school districts and military land are not called water because they sit in the same folder")
+check(all("reaches_a_reader" not in o for o in _gj["water_overlays"]),
+      "  no overlay claims a reader: where() reads every layer without naming it, so the column would be invented")
+
+# The two new refusals, exercised.
+_r4 = _gap_refuses(lambda t: t.replace(
+    "stores_outside_data_water:" + chr(10),
+    "stores_outside_data_water:" + chr(10) + '  zz/nothere.json: {state: COMPLETE, why: "gone"}' + chr(10), 1))
+check("not on disk" in _r4 and "zz/nothere.json" in _r4,
+      "a declaration for a file that is not on disk stops the build and names it")
+_r4b = _gap_refuses(lambda t: t.replace("  mag/mag_2021.csv:" + chr(10), "  mag/zz_gone.csv:" + chr(10), 1))
+check("nothing says what they are" in _r4b and "mag/mag_2021.csv" in _r4b,
+      "  and deleting a declaration cannot hide the file: the undeclared-estate refusal names it first")
+_r5 = _gap_refuses(lambda t: t.replace("    - zoning" + chr(10), "", 1))
+check("does not say whether they are water layers" in _r5 and "zoning" in _r5,
+      "an overlay on disk that is classified neither way stops the build, so a new water layer cannot go unrecorded")
+check(open(_declp, encoding="utf-8").read() == _orig,
+      "  ...and gaps.yaml is byte-identical after both, as with the first three refusals")
+
+# What the MAG row actually says about its 26 absent counties, which is the
+# difference between "we are missing 26 counties" and "the source has none".
+import yaml as _yaml_mod                                                 # noqa: E402
+_magd = _yaml_mod.safe_load(open(_declp, encoding="utf-8"))["stores_outside_data_water"]["mag/mag_2021.csv"]
+check(_magd["state"] == "PARTIAL" and _magd["gap"] == "source_absence",
+      "the MAG gap is filed as a source absence, not as work we have not done")
+import csv as _csv_mod                                                    # noqa: E402
+with open(os.path.join(_REPO, "data", "mag", "mag_2021.csv"), encoding="utf-8") as _fh:
+    _magcounties = {r["county"].strip() for r in _csv_mod.DictReader(_fh)}
+# Read the COUNTY column, not a substring of the row. "Brazos" is a river basin
+# as well as a county and sits in the basin column of rows belonging to Burleson,
+# Falls and Freestone -- so a substring test would have reported a Brazos County
+# row that does not exist. Same shared-name error the boundary rule two screens
+# up exists to prevent.
+for _c in ("Bastrop", "Brazos", "DeWitt", "Mitchell", "Nolan", "Runnels", "Tom Green"):
+    check(_c not in _magcounties,
+          f"  {_c} really has no MAG row, as the declaration says")
+check("Burleson" in _magcounties and len(_magcounties) == 229,
+      f"  ...while 229 counties do have one, read off the county column ({len(_magcounties)})")
+check("Lost Pines" in _magd["why"] and "Bastrop" in _magd["why"],
+      "  and the declaration names the case that proves the absence is TWDB's: a county with adopted "
+      "desired future conditions and no published planning quantity")
+
+# The table cells survive the prose. A YAML folded scalar ends in a newline and a
+# newline inside a markdown cell ends the ROW, so the rows with the most to say
+# were the ones that rendered worst.
+_md = open(os.path.join(_REPO, "platform", "docs", "water-gaps.md"), encoding="utf-8").read()
+check(not [ln for ln in _md.split(chr(10)) if ln.strip() == "|"],
+      "no row in the generated page ends with its closing pipe stranded on a line of its own")
+
 # ================================================================ GWDB well chemistry: the panel the parcel pass never carried
 # Hardness and sulfate are the two most-measured parameters in the whole
 # Groundwater Database and neither had a parcel field. They are read at render

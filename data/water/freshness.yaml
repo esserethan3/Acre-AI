@@ -336,6 +336,20 @@ stores:
       status and return-to-compliance date, and the milestones a system reached.
       Records of what a system failed to do or exceeded, never measurements of
       the water; the milestone comments column is dropped at the row, unread.
+  pws_enforcement.json:
+    source: "EPA Envirofacts SDWIS ENFORCEMENT_ACTION, Texas rows by pwsid prefix (the table carries no primacy column), formal actions and outcomes only; action types from SDWA_REF_CODE_VALUES.csv"
+    source_cadence: quarterly
+    basis: source states
+    basis_note: >-
+      States report to SDWIS/FED quarterly and Envirofacts serves the current
+      extract; each type-code prefix is its own counted query.
+    recheck_days: 120
+    builder: "python3 platform/bulk/build_pws_enforcement.py --force"
+    note: >-
+      Formal notices, administrative orders, boil-water orders, hook-up bans,
+      court actions and recorded outcomes per system. The state's dated
+      responses, never measurements of the water; the informal notices are not
+      pulled and the comment column is never requested.
   pws_restrictions.json:
     source: TCEQ public water system drought restrictions
     source_cadence: "as systems enter and leave restrictions"

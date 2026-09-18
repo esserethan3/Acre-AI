@@ -232,6 +232,13 @@ DATASETS = (   # key, label, store file, how the county is found
     ("pws_health_violation_open", "of those, systems with a health-based violation carrying NO return-to-compliance "
      "date — open in the record, which is a statement about the record and not about the tap",
      "pws_compliance.json", "SDWIS's own county_served on the system"),
+    ("pws_formal_action_since_2020", "ACTIVE systems with a FORMAL enforcement action recorded in SDWIS since 2020 "
+     "— a formal notice of violation, an administrative order, a boil-water order, a hook-up ban or a court "
+     "action; the state's dated response, never a measurement of the water, and informal notices never counted",
+     "pws_enforcement.json", "SDWIS's own county_served on the system"),
+    ("pws_boil_water_order_since_2020", "of those, systems under a BOIL-WATER ORDER recorded by the state since "
+     "2020 — an order on a date, not a statement about the water today", "pws_enforcement.json",
+     "SDWIS's own county_served on the system"),
     ("sso_reported", "counties with a sanitary sewer overflow reported to TCEQ", "sso.json",
      "the county TCEQ recorded on the incident"),
     ("sso_capacity_related", "of those, with at least one from infiltration and inflow", "sso.json",
@@ -827,6 +834,22 @@ def count(cs: Counties) -> tuple[dict, dict]:
                 add("pws_health_violation_open", n)
     else:
         for k in ("pws_violation_record", "pws_health_violation_since_2020", "pws_health_violation_open"):
+            notes[k] = "store absent"
+    # WHAT THE STATE DID. Active systems only; formal actions only, since the
+    # informal notices were never pulled and an absence must mean the absence
+    # of a formal action.
+    penf = _load("pws_enforcement.json")
+    if penf:
+        for county, rec in (penf.get("by_county") or {}).items():
+            n = cs.named(county)
+            if not n:
+                continue
+            for _ in range(int(rec.get("active_systems_with_a_formal_action_since_recent") or 0)):
+                add("pws_formal_action_since_2020", n)
+            for _ in range(int(rec.get("active_systems_with_a_boil_water_order_since_recent") or 0)):
+                add("pws_boil_water_order_since_2020", n)
+    else:
+        for k in ("pws_formal_action_since_2020", "pws_boil_water_order_since_2020"):
             notes[k] = "store absent"
     # HOW PEAKED EACH SYSTEM'S YEAR IS. Counted on the county the intake report
     # itself records for the entity, not through the PWS join — the report is the

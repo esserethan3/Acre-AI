@@ -55,6 +55,7 @@ import municipalintake                                                     # noq
 import pwslcr                                                              # noqa: E402
 import pwssitevisits                                                       # noqa: E402
 import pwscompliance                                                       # noqa: E402
+import pwsenforcement                                                      # noqa: E402
 import aquifercondition                                                     # noqa: E402
 import gwcontam
 import outfalls
@@ -2229,7 +2230,11 @@ def water_system_line(r: dict) -> str | None:
     period and return-to-compliance date, and the milestones reached — the
     corrective action after a survey's significant deficiency, corrosion
     control, lead service line replacement — a record of what the system
-    failed to do or exceeded, never a measurement of today's water). A mapped area is where
+    failed to do or exceeded, never a measurement of today's water), and what the
+    state DID about it (pwsenforcement.py over data/water/pws_enforcement.json:
+    formal notices, administrative orders, boil-water orders, hook-up bans,
+    court actions and the recorded outcomes — the state's dated responses,
+    never a measurement of the water). A mapped area is where
     a utility reports serving — never a will-serve, an available-capacity
     figure or a tap; a reported GPCD is municipal per-capita use and a GPCD
     goal is not a limit."""
@@ -2264,14 +2269,14 @@ def water_system_line(r: dict) -> str | None:
         return (f"water system: the centroid lies outside every mapped public water system service area TWDB holds "
                 f"({m.get('features', 0):,} provisional boundar{'y' if m.get('features', 0) == 1 else 'ies'}, read {vint}) — no utility reports serving here on its own map; "
                 f"not evidence that none could{ccn_note}"
-                + pwsfacilities.county_clause(r.get("parcel.county")) + pwslcr.county_clause(r.get("parcel.county")) + pwssitevisits.county_clause(r.get("parcel.county")) + pwscompliance.county_clause(r.get("parcel.county")) + _infra)
+                + pwsfacilities.county_clause(r.get("parcel.county")) + pwslcr.county_clause(r.get("parcel.county")) + pwssitevisits.county_clause(r.get("parcel.county")) + pwscompliance.county_clause(r.get("parcel.county")) + pwsenforcement.county_clause(r.get("parcel.county")) + _infra)
     parts = []
     for a in areas[:2]:
         s = pwsarea.system(a["pwsid"])
         facts = pwsarea.describe_system(s)
         when = f", boundary updated {a['updated']}" if a.get("updated") else ""
         flag = "" if a["active"] else " (TWDB flags the boundary inactive)"
-        parts.append(f"{a['pwsid']} {a['name']}{flag}{when}" + (f" — SDWIS: {facts}" if facts else " — no SDWIS inventory record read") + pwsfacilities.clause(a["pwsid"]) + pwsconnections.clause(a["pwsid"]) + municipalintake.clause(a["pwsid"]) + pwslcr.clause(a["pwsid"]) + pwssitevisits.clause(a["pwsid"]) + pwscompliance.clause(a["pwsid"]) + pwsrestrict.clause(a["pwsid"]) + waterloss.clause(a["pwsid"]) + conservation.clause(a["pwsid"]) + ucmrresults.clause(a["pwsid"]))
+        parts.append(f"{a['pwsid']} {a['name']}{flag}{when}" + (f" — SDWIS: {facts}" if facts else " — no SDWIS inventory record read") + pwsfacilities.clause(a["pwsid"]) + pwsconnections.clause(a["pwsid"]) + municipalintake.clause(a["pwsid"]) + pwslcr.clause(a["pwsid"]) + pwssitevisits.clause(a["pwsid"]) + pwscompliance.clause(a["pwsid"]) + pwsenforcement.clause(a["pwsid"]) + pwsrestrict.clause(a["pwsid"]) + waterloss.clause(a["pwsid"]) + conservation.clause(a["pwsid"]) + ucmrresults.clause(a["pwsid"]))
     more = f"; {len(areas) - 2} more overlapping area{'s' if len(areas) > 3 else ''} not listed" if len(areas) > 2 else ""
     sv = pwsarea.systems_meta().get("retrieved")
     return (f"water system: the centroid lies inside the mapped service area of {'; and of '.join(parts)}{more} "

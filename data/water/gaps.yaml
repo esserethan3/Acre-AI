@@ -699,9 +699,13 @@ datasets:
     next: >
       Nothing to acquire for this column. Two follow-ups: (1) re-point build_pws.py's county vocabulary at the
       reference member so the county page names every code too; (2) ENFORCEMENT_ACTION and
-      VIOLATION_ENF_ASSOC (2,246,037 Texas rows in Envirofacts; SDWA_VIOLATIONS_ENFORCEMENT.csv, 270 MB
-      compressed, in the archive) would add what the state DID about each violation — still in the queue,
-      still unpulled, and the return-to-compliance date already answers whether it was closed.
+      VIOLATION_ENF_ASSOC would add what the state DID about each violation. A CORRECTION: the first
+      draft of this note gave ENFORCEMENT_ACTION as 2,246,037 Texas rows. That is the NATIONAL table — the
+      table carries no primacy column, Envirofacts ignores a filter it cannot apply and answers with a 200,
+      exactly the STATE_CODE trap the facilities builder documents. Filtered by pwsid prefix, Texas holds
+      307,708 rows: 3,574 formal state actions, 227 formal federal, 67,002 recorded outcomes and the rest
+      informal notices (counted 2026-09-18). The formal actions and outcomes have their own store
+      (pws_enforcement.json); the return-to-compliance date here already answers whether a violation closed.
   pws_health_violation_since_2020:
     state: MEASURE
     gap: source_absence
@@ -731,6 +735,43 @@ datasets:
       a tap on this parcel.
     next: >
       Nothing to acquire; the enforcement tables in the queue would say what the state did about it.
+  pws_formal_action_since_2020:
+    state: MEASURE
+    gap: source_absence
+    why: >
+      829 active public water systems with a FORMAL enforcement action recorded in SDWIS since 2020, in
+      201 counties; 1,286 active systems carry one at any date (2016–2026). The store holds
+      3,801 formal actions and 67,009 recorded outcomes on 6,696 systems, every type named from EPA's
+      reference member (82 action types): formal notices of violation, administrative orders with and
+      without a penalty, boil-water orders, hook-up or extension bans, court actions; compliance achieved,
+      variances and waivers, unresolved.
+    note: >
+      AN ENFORCEMENT ACTION IS THE STATE'S RESPONSE TO A VIOLATION, DATED — NOT A MEASUREMENT OF THE WATER AND
+      NOT A STATEMENT ABOUT SUPPLY. THE FILTER THAT LOOKS RIGHT IS WRONG: ENFORCEMENT_ACTION carries no primacy
+      column, so ENFORCEMENT_ACTION/PRIMACY_AGENCY_CODE/TX answers with a 200 and the NATIONAL table
+      (2,246,037 rows, the first an Arizona system) — the STATE_CODE trap again, and the acquisition queue
+      carried that figure as a Texas count for part of 2026-09-18 before the pull found it. Rows are selected
+      by pwsid prefix (TX), which build_pws_facilities verified selects the primacy set exactly, each prefix
+      is its own counted query (SF 3,574, EF 227, SO 67,002, EO 7), and every row's prefix is checked on arrival. The
+      informal notices and reminders (SI*, EI*, about 237,000 rows) are correspondence and are not pulled,
+      so an absence here is the absence of FORMAL action. The free-text comment column is never requested.
+    next: >
+      Nothing to acquire for this column. VIOLATION_ENF_ASSOC (993,124 Texas rows) would tie each action to
+      its violations and is not pulled: the return-to-compliance date in pws_compliance.json already answers
+      whether a violation closed, and the clause reads the two stores side by side.
+  pws_boil_water_order_since_2020:
+    state: MEASURE
+    gap: source_absence
+    why: >
+      74 active systems with a boil-water order recorded by the state since 2020, in 47 counties;
+      93 active systems carry one at any date. No hook-up or extension ban (SF5) is recorded against any
+      Texas system — the one action in the vocabulary that speaks to new connections, and the clause would
+      print it in capitals if it were there.
+    note: >
+      A boil-water order is an order on a date. It says the state required one; it says nothing about the
+      water today, and the store keeps the date so the clause can say when.
+    next: >
+      Nothing to acquire.
   gam_grid_cells:
     state: PARTIAL
     gap: source_absence

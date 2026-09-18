@@ -8629,11 +8629,13 @@ import pwssitevisits as _sv0                                          # noqa: E4
 _sv0_path = _sv0.PATH; _sv0.PATH = os.path.join(os.path.dirname(_sv0_path), "no-such-visits.json"); _sv0.reload()                # and has been surveyed by the state
 import pwscompliance as _cp0                                          # noqa: E402
 _cp0_path = _cp0.PATH; _cp0.PATH = os.path.join(os.path.dirname(_cp0_path), "no-such-compliance.json"); _cp0.reload()           # and has a violation record
+import pwsenforcement as _en0                                         # noqa: E402
+_en0_path = _en0.PATH; _en0.PATH = os.path.join(os.path.dirname(_en0_path), "no-such-enforcement.json"); _en0.reload()         # and may have been ordered to act
 _pwl1 = _slg.LINES["water_system"]({"location.lat": 30.1, "location.lon": -97.9, "parcel.water_ccn": "10001"})
 _pwr0.PATH = _pwr0_path; _pwr0.reload(); _wl0.PATH = _wl0_path; _wl0.reload(); _uc0.PATH = _uc0_path; _uc0.reload()
 _cv0.PATH = _cv0_path; _cv0.reload(); _pf0.PATH = _pf0_path; _pf0.reload()
 _pc0.PATH = _pc0_path; _pc0.reload(); _mi0.PATH = _mi0_path; _mi0.reload()
-_lc0.PATH = _lc0_path; _lc0.reload(); _sv0.PATH = _sv0_path; _sv0.reload(); _cp0.PATH = _cp0_path; _cp0.reload()
+_lc0.PATH = _lc0_path; _lc0.reload(); _sv0.PATH = _sv0_path; _sv0.reload(); _cp0.PATH = _cp0_path; _cp0.reload(); _en0.PATH = _en0_path; _en0.reload()
 check(_pwl1.startswith("water system: the centroid lies inside the mapped service area of TX0220001 CITY OF ALPINE, boundary updated 2025-08-18 — SDWIS: community system, groundwater, 6,035 served, 2,911 connections (TWDB water service boundaries, provisional, read 2026-09-16; SDWIS read 2026-09-16) — where the utility reports serving")
       and "not a will-serve commitment, not an available-capacity figure and not a tap" in _pwl1 and "water CCN (10001) is the right to serve" in _pwl1 and "owner" not in _pwl1.lower(),
       f"the line names the system, its inventory, the dates and what the map is not: {_pwl1}")
@@ -18088,6 +18090,67 @@ if os.path.exists(_cpm.PATH):
           "no administrator column is requested and the inspector's comments never reach the store")
 else:
     print("  (data/water/pws_compliance.json absent — the compliance checks need the built store)")
+
+print("build_pws_enforcement / pwsenforcement: what the state did, by pwsid prefix, because the primacy filter lies with a 200")
+import pwsenforcement as _enm                                         # noqa: E402
+if os.path.exists(_enm.PATH):
+    _end = json.load(open(_enm.PATH, encoding="utf-8"))
+    _enc, _ens, _enb, _ena = _end["meta"]["counts"], _end["systems"], _end["by_county"], _end["meta"]["acquisition"]
+    # THE FILTER IS THE PWSID PREFIX, and the acquisition says so; every prefix
+    # was its own counted query and the informal prefixes were never asked for.
+    check("PWSID/BEGINNING/TX" in _ena["filter"] and set(_ena["rows_by_prefix"]) == {"SF", "EF", "SO", "EO"}
+          and "enforcement_comment_text" in _ena["columns_never_requested"]
+          and "enforcement_comment_text" not in _ena["columns"],
+          "rows are selected by pwsid prefix, only the formal and outcome prefixes are pulled, and the comment column is never requested")
+    check(_enc["formal_actions"] == _ena["rows_by_prefix"]["SF"] + _ena["rows_by_prefix"]["EF"] - _enc["actions_undated_dropped"]
+          or _enc["formal_actions"] <= _ena["rows_by_prefix"]["SF"] + _ena["rows_by_prefix"]["EF"],
+          f"the formal actions in the store never exceed the formal rows pulled ({_enc['formal_actions']:,})")
+    # EVERY TYPE IS EPA'S WORD: the reference member names them and nothing in
+    # a system's by_type is a bare code.
+    check(_enc["action_types_named"] >= 50
+          and all(not k.startswith("code ") for r in _ens.values() for k in ((r.get("formal") or {}).get("by_type") or {})),
+          "every formal action type in every system record is named from EPA's reference member")
+    # THE COUNTY ROLLUP IS THE ACTIVE SYSTEMS ROLLED UP.
+    _enr = {}
+    for _r in _ens.values():
+        if not _r["active"]:
+            continue
+        _f = _r.get("formal") or {}
+        for _c in _r["counties"]:
+            _k = _enr.setdefault(_c, [0, 0])
+            if _f:
+                _k[0] += 1
+                _k[1] += bool(_f["since_recent"])
+    check(set(_enr) == set(_enb) and all(_enb[c]["active_systems_with_a_formal_action"] == v[0]
+                                          and _enb[c]["active_systems_with_a_formal_action_since_recent"] == v[1]
+                                          for c, v in _enr.items()),
+          f"the county rollup's formal-action counts are exactly the active systems rolled up ({len(_enb)} counties)")
+    check(all(_enb[c]["active_systems_with_a_boil_water_order_since_recent"] <= _enb[c]["active_systems_with_a_formal_action_since_recent"]
+              and _enb[c]["active_systems_with_an_order_since_recent"] <= _enb[c]["active_systems_with_a_formal_action_since_recent"]
+              for c in _enb),
+          "boil-water orders and administrative orders since 2020 never exceed the formal actions since 2020")
+    # THE CLAUSE, on real systems of each kind.
+    _eb = next(k for k, r in _ens.items() if (r.get("formal") or {}).get("boil_water_orders"))
+    check("boil-water order" in _enm.clause(_eb) and "the last boil-water order" in _enm.clause(_eb)
+          and "NOT A MEASUREMENT OF THE WATER" in _enm.clause(_eb),
+          "a boil-water order is named with its date and the clause refuses to make it the water")
+    _eo = next(k for k, r in _ens.items() if (r.get("formal") or {}).get("orders_with_penalty"))
+    check("administrative order" in _enm.clause(_eo) and "with a penalty" in _enm.clause(_eo) and "; the latest a " in _enm.clause(_eo),
+          "an order with a penalty is counted as such and the latest action is named in EPA's words with its date")
+    _ex = next(k for k, r in _ens.items() if not r.get("formal") and (r.get("outcomes") or {}).get("compliance_achieved"))
+    check("no formal action on record" in _enm.clause(_ex) and "compliance achieved" in _enm.clause(_ex)
+          and "informal notices are not counted here" in _enm.clause(_ex),
+          "a system with outcomes and no formal action says so, and says the informal notices are not counted")
+    check(_enm.clause("TX9999999") == "" and _enm.county_clause("Nowhere") == ""
+          and "never measurements of the water" in _enm.county_clause(next(iter(_enb))),
+          "unknown ids say nothing; the county clause carries the refusal")
+    check("HOOK-UP OR EXTENSION BAN" in open(_enm.__file__, encoding="utf-8").read()
+          and _enc["active_systems_with_a_hookup_or_extension_ban_ever"] == sum(
+              1 for r in _ens.values() if r["active"] and (r.get("formal") or {}).get("hookup_or_extension_bans")),
+          "a hook-up ban would print in capitals, and the count of them is recomputed from the systems")
+    check("comment" not in json.dumps(_ens).lower(), "no comment text reaches any system record")
+else:
+    print("  (data/water/pws_enforcement.json absent — the enforcement checks need the built store)")
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

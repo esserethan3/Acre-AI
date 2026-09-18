@@ -91,7 +91,7 @@ datasets:
       named outright by TWDB's summary and needed no crosswalk at all.
   dfc:
     state: PARTIAL
-    gap: linkage
+    gap: parsing
     why: >
       145 counties carry an adopted desired future condition. THIS WAS FILED AS A PARSING GAP AND THAT WAS
       WRONG: all 16 GMA summaries parse (GMA 5 correctly reads 'not applicable' — no groundwater conservation
@@ -118,16 +118,93 @@ datasets:
       verbatim in the plan text before the crosswalk will publish it. Counties carrying a DFC: 126 -> 137 -> 145;
       records left unresolved: 15 -> 0. One record remains unreachable because GMA 16's summary spells Kleberg
       "Kleburg"; it is recorded and deliberately NOT corrected.
+    resolved_2026_09_18: >
+      69 of the 73 are now reached, from the GMAs' own explanatory reports rather than from TWDB's summary
+      sheets, through read_dfc_county_tables.py into data/water/dfc_county_conditions.json. THE SUMMARY IS NOT
+      THE ONLY PLACE THE CONDITION IS PRINTED: each summary prints whatever scale its management area chose to
+      summarise at, and GMA 8's is the aquifer — eight formations, eight figures, no counties — while GMA 8's
+      own report carries a table headed "GMA 8 Adopted DFCs - County Scale" giving 41 counties their own
+      numbers, a second for Upper Trinity's four counties split outcrop from downdip, and a third for the Llano
+      Uplift. GMA 15's report does the same for 14 counties. 20 of the 73 are closed by a figure adopted for the
+      county ITSELF; 46 by an area-wide condition attached to the county but NEVER divided among the area's
+      counties; and 3 — Harris, Galveston and Fort Bend — turn out not to be a gap at all: GMA 14's report says
+      outright that the subsidence districts regulating them "are not bound by DFCs adopted in joint planning",
+      so reading GMA 14's condition onto a tract there would assert a standard that does not apply. Statewide,
+      the reports also reach 18 counties outside the district-covered set, Dallas and Jefferson among them.
+      Three defects were found and fixed while doing it, all three the same shape — a name match standing in for
+      a fact. The Gulf Coast Aquifer's hydrogeologic units are Chicot, Evangeline, Burkeville and JASPER, and
+      the first parser published Colorado County's 25 feet under Jasper County, 200 miles east in a different
+      management area, while the row and county counts still came out exactly as declared. The declaration now
+      names its counties instead of counting them.
+    the_last_four: >
+      Mitchell, Nolan, Runnels and Tom Green carry no adopted condition from any source, and reading GMA 7's
+      documents says why rather than leaving it open: GMA 7 declared every aquifer beneath them NON-RELEVANT
+      for joint planning. "Lipan Aquifer: Not Relevant for Purposes of Joint Planning" is the heading in GMA
+      7's own non-relevant documentation, and the Dockum and Edwards-Trinity (Plateau) declarations name the
+      same counties. So there is no adopted condition to find, and the desired-future-conditions line already
+      says so for all four from the records already held. THE TALLY FOR THE 73 IS THEREFORE COMPLETE: 20 by a
+      figure adopted for the county itself, 46 by an area-wide condition, 3 not bound by their area's
+      condition at all, and 4 where every aquifer was declared non-relevant. What keeps this entry PARTIAL is
+      not those counties but the rest of the state: 109 of 254 still have no record in dfc_2021.json, and 36
+      of them lie under no groundwater district at all.
     next: >
-      Find out why 73 district-covered counties have no record. The question is now about the SOURCE's shape,
-      not about linkage: their GMAs publish adopted conditions the per-GMA summary table does not break out by
-      county, so the counties to chase are concentrated — High Plains UWCD No. 1 covers 13 of them, the Edwards
-      Aquifer Authority 9, Middle Trinity 5. The documents to read are already held: 41 explanatory reports,
-      resolutions and technical memos in data/water/dfc_reports.json, whose quantified rows reach only 5 of
-      these 73 today. Read the adopted condition out of those reports where it is stated per county, and where
-      the adopted condition is genuinely area-wide, say so rather than apportioning it: a GMA-wide condition
-      divided across its counties would be a number this project invented. A MODELLED county drawdown in an
-      explanatory report is not the adopted condition and must not be published as one.
+      GMA 10's five per-aquifer reports state their conditions against named districts and counties in their
+      own Table 1s, and the Edwards Aquifer Authority's nine counties are the reason to read them. GMA 8's
+      Table 8 carries three Edwards (BFZ) conditions in ACRE-FEET PER MONTH of spring and stream flow for
+      Bell, Travis and Williamson; that is a different measure from drawdown and is deliberately not forced
+      into the feet column. And the line still needs parcel.gma stamped to reach the four GMA 7 counties,
+      because their finding comes from the summary store rather than from the report store, which is the one
+      place the fallback added here does not reach. A MODELLED county drawdown in an explanatory report is
+      still not the adopted condition and must not be published as one.
+  dfc_county_scale_in_the_report:
+    state: MEASURE
+    gap: parsing
+    why: >
+      59 counties whose management area adopted a desired future condition FOR THAT COUNTY, in a table
+      inside the area's own explanatory report rather than on TWDB's summary sheet. GMA 8's Table 6 is 41
+      counties over eight Northern Trinity and Woodbine formations, Table 7 is Upper Trinity's four counties
+      split outcrop from downdip, Table 9 is the Llano Uplift's four, and GMA 15's Table 6 is 14 counties of
+      the Gulf Coast Aquifer System. 390 county-formation rows in all, each carrying the line of the document
+      it came from.
+    note: >
+      An em dash in these tables is NOT a zero. The source writes an em dash where no condition was adopted
+      for that formation in that county, 0 where one was adopted at zero (Taylor's Antlers) and a negative
+      where the water level is adopted to RISE (Johnson's Paluxy at -57 feet, Goliad's Chicot at -4). Three
+      facts, kept apart in value and in how_the_source_wrote_it, and none of them collapsed into another.
+      Upper Trinity's counties carry TWO figures for the same formation, outcrop and downdip, and neither is
+      the county's number.
+    next: >
+      GMA 8's Table 8 states Edwards (BFZ) conditions for Bell, Travis and Williamson as acre-feet per month
+      of spring and stream flow. That is a different measure from drawdown and is deliberately not read into
+      the feet column; it needs its own shape before it is published.
+  dfc_area_wide_reaching_the_county:
+    state: MEASURE
+    gap: source_absence
+    why: >
+      64 counties reached by an adopted condition whose extent is a whole management area rather than a
+      county — GMA 2's 28 feet across the area, GMA 9's Trinity "throughout GMA 9", GMA 13's 49 feet
+      (+/- 5) "for all of GMA 13", GMA 14's threshold stated as applying "in each county in GMA 14". The
+      county has an adopted condition; the condition is not a county number, and this counts the second case
+      rather than pretending it is the first.
+    note: >
+      THE FIGURE IS NEVER DIVIDED. An area-wide average apportioned across the area's counties would be a
+      number this project invented, indistinguishable to a reader from an adopted one. Where a county lies
+      only partly inside the management area the share is carried and the clause says the condition reaches
+      that part. Where the report names its own counties — GMA 14 names seventeen — that list is used in
+      preference to the boundary intersect.
+  dfc_adopted_condition_does_not_bind:
+    state: MEASURE
+    gap: source_absence
+    why: >
+      3 counties — Harris, Galveston and Fort Bend — that lie inside GMA 14 and are NOT bound by the
+      condition GMA 14 adopted. The report says so outright: the Fort Bend and Harris-Galveston Subsidence
+      Districts "were created by the Texas Legislature specifically to end or prevent subsidence and are not
+      bound by DFCs adopted in joint planning as are the five GCDs in GMA 14". This is a finding, not a gap:
+      reading GMA 14's condition onto a tract in those counties would assert a regulatory standard the report
+      says does not apply there.
+    note: >
+      What DOES apply in those three counties is the subsidence district's own regulatory programme, which
+      this project holds separately in subsidence.json.
   gam_grid_cells:
     state: PARTIAL
     gap: source_absence

@@ -146,6 +146,15 @@ DATASETS = (   # key, label, store file, how the county is found
      "district_mgmt_plans.json", "the counties the district directory records for the district"),
     ("district_mgmt_plan_read_by_ocr", "counties whose district's plan arrived as a SCAN and was read by OCR",
      "district_plan_ocr.json", "the counties the district directory records for the district"),
+    ("dfc_county_scale_in_the_report", "counties whose management area adopted a desired future condition "
+     "FOR THAT COUNTY in a table inside its own explanatory report (a scale TWDB's summary sheet does not print)",
+     "dfc_county_conditions.json", "the county the report's own county-scale table names"),
+    ("dfc_area_wide_reaching_the_county", "counties reached by an adopted condition whose extent is the whole "
+     "management area — one figure, never divided among the area's counties",
+     "dfc_county_conditions.json", "the counties the report names, or TWDB's management-area boundary"),
+    ("dfc_adopted_condition_does_not_bind", "counties inside a management area that its adopted condition does "
+     "NOT bind, because a subsidence district created for another purpose regulates there",
+     "dfc_county_conditions.json", "the counties the report names as not bound"),
     ("sso_reported", "counties with a sanitary sewer overflow reported to TCEQ", "sso.json",
      "the county TCEQ recorded on the incident"),
     ("sso_capacity_related", "of those, with at least one from infiltration and inflow", "sso.json",
@@ -593,6 +602,27 @@ def count(cs: Counties) -> tuple[dict, dict]:
                     add("district_mgmt_plan_read_by_ocr", n)
     else:
         notes["district_mgmt_plan_read_by_ocr"] = "store absent"
+    # Adopted conditions read out of the explanatory reports. THREE COLUMNS, not
+    # one, because the three are different claims: a figure adopted for the
+    # county, one figure adopted for the whole area and attached to the county
+    # under it, and a county the area's condition does not bind at all. Summing
+    # them would say a county is covered three times over.
+    dcc = _load("dfc_county_conditions.json")
+    if dcc:
+        for c, rec in (dcc.get("counties") or {}).items():
+            n = cs.named(c)
+            if not n:
+                continue
+            if rec.get("county_scale"):
+                add("dfc_county_scale_in_the_report", n)
+            if rec.get("area_wide"):
+                add("dfc_area_wide_reaching_the_county", n)
+            if rec.get("not_bound"):
+                add("dfc_adopted_condition_does_not_bind", n)
+    else:
+        for k in ("dfc_county_scale_in_the_report", "dfc_area_wide_reaching_the_county",
+                  "dfc_adopted_condition_does_not_bind"):
+            notes[k] = "store absent"
     # Sanitary sewer overflows. The second column counts only counties with a
     # wet-weather (infiltration and inflow) overflow, because that is the only
     # cause here that is about capacity; a county full of grease blockages must

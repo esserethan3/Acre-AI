@@ -41,6 +41,7 @@ import ters                                                                # noq
 import swqm                                                                # noqa: E402
 import dfc                                                                 # noqa: E402
 import dfcreports                                                          # noqa: E402
+import dfccounty                                                           # noqa: E402
 import gwdbwell                                                            # noqa: E402
 import gwdbchem                                                            # noqa: E402
 import waterinfra                                                          # noqa: E402
@@ -1677,13 +1678,17 @@ def desired_future_conditions_line(r: dict) -> str | None:
     if not county:
         return None
     gma = r.get("parcel.gma")
+    cty = re.sub(r"\s+county$", "", str(county).strip(), flags=re.I)
     gmas, inferred = dfc.gmas_of(gma), False
     if not gmas and gma in (None, ""):                         # not yet stamped: the GMAs whose rows name the county or its district
         gmas, inferred = dfc.gmas_for_county(county, r.get("parcel.gcd")), True
         gma = " / ".join(gmas)
     if not gmas:
-        return None
-    cty = re.sub(r"\s+county$", "", str(county).strip(), flags=re.I)
+        # NO GMA AND NO SUMMARY ROW NAMING THE COUNTY still leaves the
+        # explanatory reports, which reach this county under a management area's
+        # own published boundary. Returning None here is how a county whose
+        # parcel is not yet stamped stayed silent about a condition that exists.
+        return dfccounty.line(cty)
     d = dfc.for_parcel(county, gma, r.get("parcel.gcd"))
     tail = (" — the districts' planning target for the aquifer across the county or district, not a measurement at any well, "
             "not a permit and not a limit on this parcel's pumping; the explanatory report and the district's rules govern")
@@ -1692,7 +1697,14 @@ def desired_future_conditions_line(r: dict) -> str | None:
         if info.get("status") == "not applicable":
             return (f"desired future conditions: none adopted for GMA {gmas[0]} — {info['why'].split('.')[0]} — "
                     f"a fact about the planning process for {cty} County, not a statement about water under this parcel")
-        return None
+        # THE SUMMARY SHEET IS NOT THE ONLY PLACE THE CONDITION IS PRINTED. For
+        # 73 district-covered counties nothing above fires, because TWDB's
+        # per-GMA summary names neither the county nor its district -- and for
+        # most of them the management area's own explanatory report carries the
+        # condition, either county by county or as one figure for the whole
+        # area. Returning None here published silence where an adopted
+        # regulatory condition exists.
+        return dfccounty.line(cty)
     mine = mag.keys(r.get("parcel.major_aquifer")) | mag.keys(r.get("parcel.minor_aquifer"))
 
     def matches(rec):
@@ -1741,7 +1753,12 @@ def desired_future_conditions_line(r: dict) -> str | None:
         bits.append("declared non-relevant for planning here: " + ", ".join(dict.fromkeys(x["aquifer"] for x in nonrel)))
     if not bits:
         bits.append(f"no adopted condition names {cty} County or its district")
-    return head + ": " + " · ".join(bits) + dfcreports.clause(gmas[0], cty) + tail
+    # ...and what the explanatory report adds for this county on top of the
+    # summary: a county-scale figure the summary sheet does not print, an
+    # area-wide condition, or the fact that the area's condition does not bind
+    # this county at all.
+    return (head + ": " + " · ".join(bits) + dfcreports.clause(gmas[0], cty)
+            + dfccounty.clause(cty) + tail)
 
 
 def recoverable_storage_line(r: dict) -> str | None:

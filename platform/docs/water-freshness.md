@@ -15,7 +15,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | NO_DATE | 3 | the store records no date to measure from |
 | UNDECLARED | 21 | no cadence established for the source yet — the interval is a default, not a finding |
 | FRESH | 40 | rechecked inside its interval |
-| ONE_OFF | 5 | a closed archive; never stale, only superseded |
+| ONE_OFF | 6 | a closed archive; never stale, only superseded |
 | DERIVED | 1 | built here from the other stores |
 
 ## Every store
@@ -87,6 +87,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `wqp_results.json` | FRESH | continuous; agencies submit on their own schedules | source states | — | 2026-09-16 | 2 | 180 |
 | `wqp_stations.json` | FRESH | continuous | source states | — | 2026-09-16 | 2 | 180 |
 | `dfc_2021.json` | ONE_OFF | — | source states | — | 2026-09-16 | 2 | — |
+| `dfc_county_conditions.json` | ONE_OFF | — | source states | — | 2026-09-18 | 0 | — |
 | `dfc_reports.json` | ONE_OFF | — | source states | — | 2026-09-16 | 2 | — |
 | `swp_2022.json` | ONE_OFF | — | source states | — | 2026-09-16 | 2 | — |
 | `ucmr.json` | ONE_OFF | — | source states | — | 2026-09-16 | 2 | — |
@@ -96,6 +97,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 ## Closed archives, and what would supersede them
 
 - `dfc_2021.json` — the next joint-planning round's adopted DFCs (statute puts the cycle at five years)
+- `dfc_county_conditions.json` — the next round's explanatory reports; this store is derived from dfc_reports.json's retained texts and goes stale with them
 - `dfc_reports.json` — the next round's explanatory reports
 - `swp_2022.json` — already superseded as the current plan by the 2027 cycle; kept because the two cycles are not interchangeable
 - `ucmr.json` — UCMR 6, when EPA publishes its occurrence data; a closed cycle's archive is not revised
@@ -103,7 +105,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 
 ## Cadences still to establish
 
-23 of 70. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
+23 of 71. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
 
 - `ccn_release.json` — PUC certificate of convenience and necessity releases
 - `district_fee_requests.json` — derived from district_fees.json and district_fee_docs.json; nothing is fetched or sent
@@ -206,6 +208,7 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 | `wqp_results.json` | `python3 platform/bulk/build_wqp_results.py` |
 | `wqp_stations.json` | `python3 platform/bulk/build_wqp_stations.py` |
 | `dfc_2021.json` | `python3 platform/bulk/build_dfc.py` |
+| `dfc_county_conditions.json` | `python3 platform/bulk/read_dfc_county_tables.py` |
 | `dfc_reports.json` | `python3 platform/bulk/build_dfc_reports.py && python3 platform/bulk/build_dfc_reports_parse.py` |
 | `swp_2022.json` | `python3 platform/bulk/build_swp_workbook.py --cycle 2022` |
 | `ucmr.json` | `python3 platform/bulk/build_ucmr.py` |

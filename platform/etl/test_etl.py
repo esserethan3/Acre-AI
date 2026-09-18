@@ -15451,6 +15451,52 @@ if os.path.exists(_dirp):
           f"every authority still unread is a documented source refusal, not an unworked lead "
           f"(unexpected: {sorted(_unread - _REFUSALS)})")
 
+# ================================================================ WAM: model inputs, and nothing that says water is available
+# TCEQ publishes WRAP model INPUT decks. Unappropriated flow is what WRAP
+# COMPUTES from them, so a download can never produce it. The danger with this
+# store is not that a number is wrong — it is that a reader takes a naturalized
+# flow for available water. These checks hold that line.
+_wamp = os.path.join(_REPO, "data", "water", "wam.json")
+if os.path.exists(_wamp):
+    with open(_wamp, encoding="utf-8") as _fh:
+        _wam = json.load(_fh) or {}
+    _wm, _wmods = _wam.get("meta") or {}, _wam.get("models") or []
+    check(_wm.get("models_read") == 21 and len(_wmods) == 21,
+          f"all 21 WAM basin decks are read ({_wm.get('models_read')})")
+    # THE REFUSAL, STATED IN THE STORE ITSELF.
+    _not = _wm.get("what_is_NOT_here") or ""
+    check("UNAPPROPRIATED FLOW" in _not and "running the simulation" in _not,
+          "  the store says outright that it holds no unappropriated flow and why")
+    check("not what a stream carries today" in (_wm.get("naturalized_flow_is_not_observed_flow") or ""),
+          "  and that naturalized flow is a reconstruction, not observed flow")
+    # NO AVAILABILITY FIELD MAY EVER APPEAR. A field named for availability is
+    # how this store would quietly become a claim it cannot support.
+    _banned = ("unappropriated", "available_flow", "water_available", "availability_af")
+    _bad = sorted({k for m in _wmods for k in m
+                   if any(b in k.lower() for b in _banned)})
+    check(not _bad, f"no model record carries an availability-shaped field ({_bad})")
+    # UNITS ARE NULL BECAUSE THE DECKS STATE NONE. A guessed unit is worse than
+    # a missing one, and this is the check that keeps someone from filling it in.
+    check(_wm.get("flow_units") is None and "do not say so" in (_wm.get("why_flow_units_are_null") or ""),
+          "  flow units stay null, with the reason recorded")
+    # The periods differ, so the store must say so before anyone ranks basins.
+    check("1934" in (_wm.get("the_periods_of_record_are_NOT_the_same_across_basins") or ""),
+          "  the differing periods of record are recorded as a comparability warning")
+    # A record is not a right — the cross-check against the rights store.
+    check("6,529" in (_wm.get("a_water_right_RECORD_is_not_a_water_right") or ""),
+          "  and a WR record is distinguished from a water right, against the rights store")
+    # Every model must carry its own period, or the warning above is unusable.
+    _noper = [m["basin_slug"] for m in _wmods
+              if m.get("read") and not m.get("first_year_of_the_period_of_record")]
+    check(not _noper, f"every read model carries its own first year ({_noper})")
+    # Verbatim title lines, because the decks disagree about which line is what.
+    _notl = [m["basin_slug"] for m in _wmods if m.get("read") and not m.get("title_lines")]
+    check(not _notl, f"every read model keeps its three title lines verbatim ({_notl})")
+    # A flow series may only be attached to a control point the deck declares.
+    _orph = [m["basin_slug"] for m in _wmods
+             if m.get("flow_series_at_points_the_deck_does_not_declare")]
+    check(not _orph, f"no flow series is kept for a point the deck never declared ({_orph})")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

@@ -336,6 +336,9 @@ What was verified on 2026-09-18:
   Fidlar AVA, Kofile US Land Records i2i, Texas Online Records, County
   Government Records, county-hosted portals) are recorded as
   `vendor_unverified` with the link, to be opened by hand once and classified.
+  What each of their hosts' robots rules permits was read afterwards ("What
+  the vendors' rules permit" below).
+
 ### The second read (2026-09-18)
 
 The first pass left 129 counties `unresearched`. Most of that was an entry
@@ -393,11 +396,49 @@ clerk is kept apart from the district clerk, a different office that keeps
 court papers and not land records, unless the district clerk's is the only
 clerk link on the page.
 
+### What the vendors' rules permit (2026-09-18)
+
+A records-search link found on a county page says nothing about whether this
+code may read the search. `robots.txt` does, and it is the one file on a host
+published to be read by an automated client, so it is the one file fetched:
+`deeds_clerk.py --vendors` reads it once for each of the 70 distinct hosts
+behind a vendor link, and reads nothing else on them. No search was run, no
+account created, no rule bypassed. The record is
+`data/deeds/vendor_robots.json`.
+
+The rule is then applied to that county's own link, not just to the host: the
+longest matching Disallow or Allow decides, as the convention has it, so a
+host that forbids `/*action=search.view` blocks a link carrying that query
+and leaves the rest of the site open.
+
+- **5 hosts forbid everything** (`Disallow: /`) — Atascosa's Harris Computer
+  portal, Gregg's Aumentum, Cass's own county server, two Kofile CountyFusion
+  hosts. Those counties move from `vendor_unverified` to `robots_disallow`
+  and get a prepared records request instead.
+- **11 hosts publish a rule that does not reach the link** — county sites and
+  one document marketplace whose Disallow lines cover admin and cache paths.
+- **54 hosts publish no robots.txt at all** (404, 73 counties). That is
+  recorded as "the host states no crawl rule", which is what it means, and
+  not as permission: the vendor's own terms of use and its search fields are
+  still unread, and that reading is the next action.
+
+The registry after both passes of this day:
+
+| Access class | First pass | Second read | Vendor rules |
+|---|---:|---:|---:|
+| robots_disallow | 62 | 72 | 77 |
+| vendor_unverified | 49 | 76 | 73 |
+| unresearched | 129 | 67 | 67 |
+| no_online_index | — | 24 | 24 |
+| vendor_login | 12 | 13 | 11 |
+| public_index_search | 1 | 1 | 1 |
+| browser_challenge | 1 | 1 | 1 |
+
 `deeds_clerk.py --requests` prepares a Public Information Act request for a
 bulk index extract under `records_requests/deeds/` for every county whose
 index cannot be retrieved from here by means the site permits — a bot
 challenge, a robots rule, a vendor login, or an office with no online index
-at all. 110 today, up from 75. Nothing is sent by code.
+at all. 113 today, up from 75. Nothing is sent by code.
 
 ## Matching rules
 

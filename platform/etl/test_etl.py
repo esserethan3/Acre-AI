@@ -18803,6 +18803,57 @@ check(_cv["access"] == "vendor_unverified" and _cv["provider"] == "Tyler Eagle w
 check("no_online_index" in _dcl.NEXT and _dcl.__doc__.count("no_online_index") == 1
       and all(w in open(os.path.join(_dr.ROOT, "platform", "etl", "deeds_clerk.py"), encoding="utf-8").read().split("def requests")[1][:600] for w in ("no_online_index",)),
       "deeds_clerk: a clerk with no online index is a class with its own next action, and its prepared records request is written like the other blocked classes")
+# what each vendor host's robots rule permits, read once per host and never the search itself
+_rb = _dcl.robots_rules("""
+# a comment
+User-agent: Googlebot
+Disallow: /nothing
+
+User-agent: *
+Disallow: /admin
+Disallow: /cache/
+Allow: /search
+""")
+_rall = _dcl.robots_rules("User-agent: *\nDisallow: /\n")
+_rmine = _dcl.robots_rules("User-agent: *\nDisallow: /\n\nUser-agent: Mozilla\nDisallow: /private\n", "Mozilla")
+_rfront = _dcl.robots_rules("User-agent: *\nAllow: /$\nDisallow: /\n")
+check(_rb["disallow"] == ["/admin", "/cache/"] and _rb["allow"] == ["/search"] and _rb["group"] == "wildcard" and not _rb["forbids_everything"]
+      and _rall["forbids_everything"] and _rmine["disallow"] == ["/private"] and _rmine["group"] == "named" and not _rmine["forbids_everything"]
+      and _rfront["forbids_everything"]
+      and _dcl.path_allowed(_rb, "/search/deeds") and not _dcl.path_allowed(_rb, "/admin/x") and _dcl.path_allowed(_rb, "/web/user/disclaimer")
+      and not _dcl.path_allowed({"disallow": ["/*action=search.view"], "allow": []}, "/page?action=search.view")
+      and _dcl.path_allowed({"disallow": ["/?action=search.view"], "allow": []}, "/")
+      and _dcl.path_allowed({"disallow": [], "allow": []}, "/anything"),
+      "deeds_clerk: a robots.txt is read the way the convention has it — the group that names this agent before the wildcard, a front-page Allow beside Disallow / still forbidding everything, and the longest matching rule deciding one path")
+_rbrec = {"co": {"host": "vend.example", "checked": "2026-09-18", "status": 200,
+                 "rules": {"disallow": ["/"], "allow": [], "forbids_everything": True, "group": "wildcard"}}}
+_vfor = _dcl.classify("Atascosa", None, {}, {"Atascosa": {"provider": "a vendor", "search_url": "https://vend.example/search", "access": "vendor_unverified"}},
+                      None, {"vend.example": _rbrec["co"]})
+_vok = _dcl.classify("Panola", None, {}, {"Panola": {"provider": "a vendor", "search_url": "https://ok.example/web/user/disclaimer", "access": "vendor_unverified"}},
+                     None, {"ok.example": {"host": "ok.example", "checked": "2026-09-18", "status": 200,
+                                           "rules": {"disallow": ["/admin"], "allow": [], "forbids_everything": False, "group": "wildcard"}}})
+_vnone = _dcl.classify("Burnet", None, {}, {"Burnet": {"provider": "a vendor", "search_url": "https://none.example/x", "access": "vendor_unverified"}},
+                       None, {"none.example": {"host": "none.example", "checked": "2026-09-18", "error": "HTTPError: HTTP Error 404: Not Found"}})
+_vpath = _dcl.classify("Somewhere", None, {}, {"Somewhere": {"provider": "a vendor", "search_url": "https://p.example/page?action=search.view", "access": "vendor_unverified"}},
+                       None, {"p.example": {"host": "p.example", "checked": "2026-09-18", "status": 200,
+                                            "rules": {"disallow": ["/*action=search.view"], "allow": [], "forbids_everything": False, "group": "wildcard"}}})
+check(_vfor["access"] == "robots_disallow" and "forbids everything" in _vfor["evidence"][-1]["text"]
+      and _vok["access"] == "vendor_unverified" and "does not forbid this link's own path" in _vok["evidence"][-1]["text"]
+      and "terms of use" in _vok["next_action"]
+      and _vnone["access"] == "vendor_unverified" and "no robots.txt published" in _vnone["evidence"][-1]["text"] and "states no crawl rule" in _vnone["evidence"][-1]["text"]
+      and _vpath["access"] == "robots_disallow" and "forbids this link's own path" in _vpath["evidence"][-1]["text"],
+      "deeds_clerk: a vendor link is classed by the rule that covers that very link — a blanket Disallow and a rule matching the link's own path both move the county to robots_disallow, a rule that does not reach it leaves the vendor's terms as the remaining read, and a host with no robots.txt is recorded as stating no rule rather than as permission")
+_vh = _dcl.vendor_hosts({"counties": {"A": {"access": "vendor_unverified", "search_url": "https://h1.example/a"},
+                                      "B": {"access": "vendor_login", "search_url": "https://h1.example/b"},
+                                      "C": {"access": "robots_disallow", "search_url": "https://h2.example/c"},
+                                      "D": {"access": "vendor_unverified", "search_url": None}}})
+check(_vh == {"h1.example": ["A", "B"]} and os.path.basename(_dcl.VENDOR_ROBOTS) == "vendor_robots.json",
+      "deeds_clerk: only the hosts behind a vendor link are asked, one request each, and a county already classed by its robots rule or carrying no link is not asked again")
+_vr = json.load(open(os.path.join(_dr.ROOT, "data", "deeds", "vendor_robots.json"), encoding="utf-8"))
+check(all(("rules" in h) or h.get("error") for h in _vr["hosts"]) and all(h.get("counties") for h in _vr["hosts"])
+      and "no search was run, no account was created, no rule was bypassed" in _vr["_about"]
+      and sum(1 for h in _vr["hosts"] if (h.get("rules") or {}).get("forbids_everything")) >= 5,
+      "deeds_clerk: the vendor-robots record says for every host what was read and for which counties, and says in its own text that nothing but robots.txt was fetched")
 _it = _yaml_d.safe_load(open(os.path.join(_dr.ROOT, "data", "deeds", "instrument_types.yaml"), encoding="utf-8"))
 check(all(v["class"] in _dh.TRANSFER for v in _it["harris"].values()) and _it["harris"]["D/T"]["class"] == "deed_of_trust" and _it["harris"]["W/D"]["class"] == "conveyance"
       and not any(v["class"] == "conveyance" for k, v in _it["harris"].items() if k in ("D/T", "REL", "ASSGN", "EASMT", "LEASE", "LIEN", "AFFT")),

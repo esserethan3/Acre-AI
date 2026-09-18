@@ -5,6 +5,7 @@ each one's real-property index and images are, how they can be reached from
 here, what was actually retrieved, and what to do next.
     python3 platform/etl/deeds_clerk.py --discover                 # read each county's own site and its clerk page for a records search (data/deeds/discovery.json)
     python3 platform/etl/deeds_clerk.py --discover --again         # read again only the counties still unresearched, trying the usual forms of a county's own site (data/deeds/discovery2.json)
+    python3 platform/etl/deeds_clerk.py --vendors                  # robots.txt once per vendor host behind a records-search link (data/deeds/vendor_robots.json); no search is run
     python3 platform/etl/deeds_clerk.py --registry                 # data/deeds/clerks.yaml from the discovery, the probes and data/deeds/clerks_verified.yaml
     python3 platform/etl/deeds_clerk.py --verify Harris            # one File Number lookup on the clerk's own search; records what came back
     python3 platform/etl/deeds_clerk.py --acquire Harris --limit 300 [--pause 1.5]   # index rows for CAD-referenced instruments, one lookup at a time
@@ -342,8 +343,126 @@ def discover_again(only: list | None = None, workers: int = 6) -> dict:
     return out
 
 
+# ---------------------------------------------------------------- what each vendor's robots rule permits
+# A records-search link found on a county page says nothing about whether this
+# code may read the search. robots.txt does, and it is the one file on a host
+# published to be read by an automated client, so it is the one file fetched
+# here — once per host, never the search itself. A host whose rule forbids
+# retrieval moves its counties to robots_disallow with the rule quoted; a host
+# whose rule permits it leaves them vendor_unverified, because permission is
+# not the same as having read the vendor's terms or seen its fields.
+VENDOR_ROBOTS = os.path.join(DATA, "vendor_robots.json")
+
+
+def robots_rules(text: str, agent: str = "*") -> dict:
+    """The Disallow and Allow lines that apply to `agent` in a robots.txt, and
+    whether they forbid everything. A group's lines apply to the agents named
+    immediately above it; the wildcard group applies when no group names us."""
+    groups, agents, lines = [], [], []
+    for raw in text.splitlines():
+        ln = raw.split("#")[0].strip()
+        if not ln or ":" not in ln:
+            continue
+        field, _, value = ln.partition(":")
+        field, value = field.strip().lower(), value.strip()
+        if field == "user-agent":
+            if lines:
+                groups.append((agents, lines)); agents, lines = [], []
+            agents.append(value.lower())
+        elif field in ("disallow", "allow"):
+            lines.append((field, value))
+    if agents or lines:
+        groups.append((agents, lines))
+    mine = [ls for ags, ls in groups if any(a == agent.lower() for a in ags)]
+    if not mine:
+        mine = [ls for ags, ls in groups if "*" in ags]
+    flat = [x for ls in mine for x in ls]
+    disallow = [v for f, v in flat if f == "disallow" and v]
+    allow = [v for f, v in flat if f == "allow"]
+    return {"disallow": disallow, "allow": allow,
+            "forbids_everything": "/" in disallow and not any(a not in ("", "/$") for a in allow),
+            "group": ("named" if agent != "*" and any(any(a == agent.lower() for a in ags) for ags, _ in groups)
+                      else "wildcard" if any("*" in ags for ags, _ in groups) else "none")}
+
+
+def _robots_match(pattern: str, path: str) -> int:
+    """The length of `pattern` if it matches `path` under the robots rules
+    (`*` any run, `$` end of path), else -1. Length is what decides between a
+    Disallow and an Allow that both match."""
+    if pattern == "":
+        return -1
+    rx = "".join(".*" if ch == "*" else "$" if ch == "$" and pattern.endswith("$") and i == len(pattern) - 1 else re.escape(ch)
+                 for i, ch in enumerate(pattern))
+    return len(pattern) if re.match(rx, path) else -1
+
+
+def path_allowed(rules: dict, path: str) -> bool:
+    """Whether a robots group allows `path`: the longest matching rule wins,
+    and an Allow of equal length beats a Disallow, as the convention has it."""
+    d = max((_robots_match(p, path) for p in rules.get("disallow", [])), default=-1)
+    a = max((_robots_match(p, path) for p in rules.get("allow", [])), default=-1)
+    return a >= d
+
+
+def vendor_hosts(reg: dict) -> dict:
+    """{host: [counties]} for every search link the registry holds under a
+    vendor class — the hosts whose rules decide what may be read."""
+    out: dict = {}
+    for c, e in reg.get("counties", {}).items():
+        if e.get("access") not in ("vendor_unverified", "vendor_login") or not e.get("search_url"):
+            continue
+        host = urllib.parse.urlparse(e["search_url"]).netloc.lower()
+        if host:
+            out.setdefault(host, []).append(c)
+    return {h: sorted(cs) for h, cs in sorted(out.items())}
+
+
+def probe_vendors(workers: int = 4) -> dict:
+    reg = load_yaml(REGISTRY)
+    hosts = vendor_hosts(reg)
+    import concurrent.futures
+
+    def one(host: str) -> dict:
+        rec = {"host": host, "counties": hosts[host], "checked": time.strftime("%Y-%m-%d"), "status": None, "rules": None, "error": None}
+        try:
+            _, st, text = _fetch(f"https://{host}/robots.txt", timeout=20)
+            rec["status"] = st
+            rec["rules"] = robots_rules(text, UA.split("/")[0])
+            rec["robots_bytes"] = len(text)
+            rec["sample"] = [ln.strip() for ln in text.splitlines() if ln.strip()][:12]
+        except Exception as e:                                    # noqa: BLE001
+            rec["error"] = f"{type(e).__name__}: {str(e)[:120]}"
+        return rec
+
+    t = time.time(); res = []
+    with concurrent.futures.ThreadPoolExecutor(workers) as ex:
+        for rec in ex.map(one, list(hosts)):
+            res.append(rec)
+            r = rec.get("rules") or {}
+            print(f"{rec['host']:46s} {str(rec.get('status')):5s} "
+                  f"{'FORBIDS ALL' if r.get('forbids_everything') else 'permits' if rec.get('rules') else (rec.get('error') or '')[:40]} "
+                  f"({len(rec['counties'])} counties)", flush=True)
+    out = {"_about": ("robots.txt read once for each host behind a records-search link the registry holds under a vendor class. Nothing else on these "
+                      "hosts was fetched: no search was run, no account was created, no rule was bypassed. A host whose rule forbids everything moves "
+                      "its counties to robots_disallow; a host whose rule permits retrieval leaves them vendor_unverified, since a robots rule is not "
+                      "the vendor's terms of use."),
+           "user_agent": UA, "generated": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "seconds": round(time.time() - t),
+           "hosts": sorted(res, key=lambda r: r["host"])}
+    with open(VENDOR_ROBOTS, "w", encoding="utf-8") as fh:
+        json.dump(out, fh, indent=1, sort_keys=True)
+    return out
+
+
+def vendor_robots() -> dict:
+    try:
+        with open(VENDOR_ROBOTS, encoding="utf-8") as fh:
+            return {r["host"]: r for r in json.load(fh)["hosts"]}
+    except (OSError, ValueError, KeyError):
+        return {}
+
+
 # ---------------------------------------------------------------- the registry
-def classify(county: str, disc: dict | None, probe_hosts: dict, verified: dict, again: dict | None = None) -> dict:
+def classify(county: str, disc: dict | None, probe_hosts: dict, verified: dict, again: dict | None = None, robots: dict | None = None) -> dict:
     """One county's registry entry from the evidence on hand. The verified
     file wins on every field it states; the rest is what the pages showed."""
     entry = {"provider": None, "search_url": None, "access": "unresearched", "evidence": []}
@@ -428,7 +547,48 @@ def classify(county: str, disc: dict | None, probe_hosts: dict, verified: dict, 
             entry["evidence"] = list(val) + entry["evidence"]
         else:
             entry[k] = val
+    if robots:
+        # After the verified merge, so a link stated by hand is read against its host's
+        # rule too. apply_robots touches only the two vendor classes and can only make
+        # the class stricter, so a hand-verified open or challenged county is untouched.
+        apply_robots(entry, robots)
     entry.setdefault("next_action", NEXT.get(entry["access"], NEXT["unresearched"]))
+    return entry
+
+
+def apply_robots(entry: dict, robots: dict) -> dict:
+    """What the host's own robots rule says about this county's link, recorded
+    as evidence — and, where the rule reaches the link, the class it forces.
+    A host with no robots.txt states no rule, which is not the same as the
+    vendor's terms having been read."""
+    if not entry.get("search_url") or entry.get("access") not in ("vendor_unverified", "vendor_login"):
+        return entry
+    u = urllib.parse.urlparse(entry["search_url"])
+    rec = robots.get(u.netloc.lower())
+    r = (rec or {}).get("rules")
+    if r:
+        here = (u.path or "/") + (f"?{u.query}" if u.query else "")
+        ok = path_allowed(r, here)
+        rule = "; ".join(f"Disallow: {d}" for d in r["disallow"][:4]) or "no Disallow line"
+        entry["evidence"].append({"page": f"https://{rec['host']}/robots.txt", "href": f"https://{rec['host']}/robots.txt",
+                                  "text": f"robots.txt read {rec['checked']} ({r['group']} group): {rule} — "
+                                          + ("forbids everything" if r["forbids_everything"]
+                                             else f"forbids this link's own path ({here})" if not ok
+                                             else f"does not forbid this link's own path ({here})")})
+        if r["forbids_everything"] or not ok:
+            entry["access"] = "robots_disallow"
+            entry["next_action"] = NEXT["robots_disallow"]
+        else:
+            entry["next_action"] = ("the host's robots rule does not forbid retrieval; what remains is the vendor's own terms of use and its "
+                                    "search fields, read by hand once, before anything is fetched from it")
+    elif rec and rec.get("error"):
+        missing = "404" in (rec.get("error") or "")
+        entry["evidence"].append({"page": f"https://{rec['host']}/robots.txt", "href": f"https://{rec['host']}/robots.txt",
+                                  "text": (f"no robots.txt published (checked {rec['checked']}, 404), so the host states no crawl rule"
+                                           if missing else f"robots.txt could not be read {rec['checked']}: {rec['error']} — read as unknown, not as permission")})
+        if missing:
+            entry["next_action"] = ("the host publishes no robots rule, so nothing there forbids retrieval; what remains is the vendor's own terms "
+                                    "of use and its search fields, read by hand once, before anything is fetched from it")
     return entry
 
 
@@ -451,17 +611,18 @@ def registry() -> dict:
             again = {c["county"]: c for c in json.load(fh)["counties"]}
     except (OSError, ValueError):
         pass
+    robots = vendor_robots()
     verified = load_yaml(VERIFIED).get("counties", {})
     sites = county_sites()
     out = {"_about": ("Every Texas county's clerk recording office as reachable from here: the official source, the search portal or vendor, "
                       "how it can be accessed, what the index and images cover, fees and restrictions where read, the last successful "
                       "retrieval and the next action. Generated by platform/etl/deeds_clerk.py --registry from data/deeds/discovery.json, "
-                      "data/deeds/discovery2.json (the second read of the counties the first left unresearched), data/deeds/publicsearch_hosts.json and the "
+                      "data/deeds/discovery2.json (the second read of the counties the first left unresearched), data/deeds/publicsearch_hosts.json, data/deeds/vendor_robots.json (what each vendor host's robots rule permits) and the "
                       "hand-verified facts in data/deeds/clerks_verified.yaml; edit the verified "
                       "file, not this one. Nothing here is a purchase, a login or a message sent."),
            "generated": time.strftime("%Y-%m-%d"), "access_classes": {k: v for k, v in NEXT.items()}, "counties": {}}
     for county, fips in counties():
-        e = classify(county, disc.get(county), probe, verified, again.get(county))
+        e = classify(county, disc.get(county), probe, verified, again.get(county), robots)
         e = {"fips": fips, "official_source": f"{county} County Clerk (Local Government Code 192.001: the recorder of real-property instruments)",
              "county_site": e.pop("county_site", None) or sites.get(county) or None, **e}
         out["counties"][county] = e
@@ -755,6 +916,7 @@ def main() -> None:
     ap.add_argument("--discover", action="store_true")
     ap.add_argument("--again", action="store_true", help="read again only the counties the registry still classes unresearched (data/deeds/discovery2.json)")
     ap.add_argument("--only", help="comma-separated counties for --again")
+    ap.add_argument("--vendors", action="store_true", help="read robots.txt once for every vendor host in the registry (data/deeds/vendor_robots.json)")
     ap.add_argument("--registry", action="store_true")
     ap.add_argument("--verify")
     ap.add_argument("--acquire")
@@ -773,6 +935,11 @@ def main() -> None:
               sum(1 for c in d["counties"] if c.get("error")), "carried forward as refused")
     elif a.discover:
         d = discover(); print(len(d["counties"]), "counties read")
+    if a.vendors:
+        v = probe_vendors()
+        forb = sum(1 for h in v["hosts"] if (h.get("rules") or {}).get("forbids_everything"))
+        print(len(v["hosts"]), "vendor hosts read;", forb, "forbid everything;",
+              sum(1 for h in v["hosts"] if h.get("error")), "could not be read")
     if a.registry:
         r = registry()
         from collections import Counter

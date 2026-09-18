@@ -3,10 +3,10 @@
   "browser_challenge": 1,
   "no_online_index": 24,
   "public_index_search": 1,
-  "robots_disallow": 72,
+  "robots_disallow": 77,
   "unresearched": 67,
-  "vendor_login": 13,
-  "vendor_unverified": 76
+  "vendor_login": 11,
+  "vendor_unverified": 73
  },
  "counties_in_local_index": 253,
  "counties_in_registry": 254,

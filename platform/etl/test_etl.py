@@ -18550,6 +18550,41 @@ check(_where == "the bundle" and _wheren == "the nested Property Data Export - S
       "deeds_refs: the Property Data Export's Sales table is found by its columns — in the bundle, or one zip down past the Orion export beside it — and a bundle with no such table is refused by name")
 check(_dr.READERS["orion"] is _dr.read_pde and "orion" in _dr.DEED_FORMATS and "orion" not in _dr.NO_DEED_FORMATS,
       "deeds_refs: a district whose roll came from the Orion export reads its deeds from the Property Data Export in the same bundle")
+# Dallas: the instrument number and deed date the district prints inside its legal lines, and its own transfer date kept apart from both
+_dcadhead = '"ACCOUNT_NUM","APPRAISAL_YR","DIVISION_CD","OWNER_NAME1","LEGAL1","LEGAL2","LEGAL3","LEGAL4","LEGAL5","DEED_TXFR_DATE","GIS_PARCEL_ID"\n'
+_dcadbody = (
+  '"65076543010030300","2026","COM","ZQX HOLDINGS","M H LAVENDER ABST 765","TR 3.3  ACS 95.00","","INT200600133167 DD04042006 CO-DC","0765430100303","04/12/2006","65076543010030300"\n'
+  '"65112939010130000","2026","RES","ZQX TRUST","JAMES PORTER ABST 1129","TR 13 ACS 5.5544","","","","10/20/2020","65112939010130000"\n'
+  '"65999999999999999","2026","RES","ZQX LLC","SOMEWHERE","","","DD07041999 CO-DA","","","65999999999999999"\n'
+  '"99999999999999999","2026","BPP","ZQX SUPPLY","BUSINESS PERSONAL","","","INT202400099999 DD01012024 CO-DC","","01/02/2024","99999999999999999"\n'
+  '"65000000000000001","2026","RES","ZQX FARMS","NO DEED ANYTHING","","","","","","65000000000000001"\n')
+_dcadzip = os.path.join(_dt, "DCAD2026_CURRENT.zip")
+with _zfd.ZipFile(_dcadzip, "w") as _z:
+    _z.writestr("ACCOUNT_INFO.CSV", _dcadhead + _dcadbody)
+    _z.writestr("LAND.CSV", "x" * 400)
+_dcadrows = list(_dr.read_dcad(_dcadzip, "Dallas"))
+_dcadby = {r.acct: r for r in _dcadrows}
+check(len(_dcadrows) == 4 and "99999999999999999" not in _dcadby
+      and _dcadby["65076543010030300"].ref["id_raw"] == "200600133167" and _dcadby["65076543010030300"].ref["id_kind"] == "unverified"
+      and "instrument" not in _dcadby["65076543010030300"].ref and _dcadby["65076543010030300"].ref["date"] == "2006-04-04"
+      and _dcadby["65076543010030300"].ref["date_kind"] == "cad_deed_date" and _dcadby["65076543010030300"].ctx == {"transfer_update_date": "2006-04-12"}
+      and _dcadby["65112939010130000"].ref["id_kind"] == "none" and _dcadby["65112939010130000"].ref["date"] == "2020-10-20" and _dcadby["65112939010130000"].ref["date_kind"] == "cad_transfer_date"
+      and _dcadby["65999999999999999"].ref["date"] == "1999-07-04" and _dcadby["65999999999999999"].ref["date_kind"] == "cad_deed_date" and _dcadby["65999999999999999"].ctx is None
+      and _dcadby["65000000000000001"].ref is None,
+      "deeds_refs: Dallas's account file gives the instrument number and deed date it prints in its legal lines, keeps the number UNVERIFIED (no clerk rule read for Dallas), reads its own transfer date only where no deed date is printed, and drops business-personal accounts")
+_dcadrecs, _dcadc = _dr.assemble("Dallas", _dcadrows, {"65076543010030300", "65112939010130000", "65000000000000001"})
+# the fixture's ACCOUNT_NUM and GIS_PARCEL_ID hold the same values, so either is a correct pick; the real file chose GIS_PARCEL_ID
+_dcadwant = {"key": _dcadc["key_column"] in ("ACCOUNT_NUM (raw)", "GIS_PARCEL_ID (raw)"), "kinds": _dcadc["date_kinds"], "txfr": _dcadrecs["65076543010030300"].get("transfer_update_date"),
+             "legal": (_dcadrecs["65076543010030300"].get("_legal") or "")[:12], "unmatched": "~65999999999999999" in _dcadrecs,
+             "norefs": _dcadrecs["65000000000000001"]["refs"]}
+check(_dcadwant == {"key": True, "kinds": {"cad_deed_date": 2, "cad_transfer_date": 1}, "txfr": "2006-04-12",
+                    "legal": "M H LAVENDER", "unmatched": True, "norefs": []},
+      f"deeds_refs: the Dallas rows group under the county file's parcel key, the district's legal stays under the private key, and an account the county file lacks is kept under ~ ({_dcadwant})")
+import sitelines as _sldw                                          # noqa: E402 — _sl is rebound further up the suite
+check(_dr.READERS["dcad"] is _dr.read_dcad and "dcad" in _dr.DEED_FORMATS and "dcad" not in _dr.NO_DEED_FORMATS
+      and set(_sldw.DEED_DATE_WORDS) >= {"cad_sale_date", "cad_deed_date", "cad_recorded_date", "cad_transfer_date"}
+      and _sldw.DEED_DATE_WORDS["cad_transfer_date"] == "the district's deed-transfer date",
+      "deeds_refs: Dallas is a deed format now, and the site line has the district's own word for every date kind a reader can write")
 # the clerk's row: the Harris page parsed, a deed of trust classified, the legal fields corroborating
 _hhtml = ('<span id="ctl00_ContentPlaceHolder1_ListView1_ctrl0_lblFileNo">RP-2018-276904</span> <span id="ctl00_ContentPlaceHolder1_ListView1_ctrl0_lblFileDate">06/21/2018</span> '
           '<a id="ctl00_ContentPlaceHolder1_ListView1_ctrl0_lnkdetailtest" href="#">W/D</a> <span id="ctl00_ContentPlaceHolder1_ListView1_ctrl0_lblVolNo"></span> <span id="ctl00_ContentPlaceHolder1_ListView1_ctrl0_lblPageNo"></span>'

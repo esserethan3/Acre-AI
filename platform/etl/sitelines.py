@@ -2850,7 +2850,8 @@ def watershed_line(r: dict) -> str | None:
 
 
 DEED_DATE_WORDS = {"cad_sale_date": "the district's date of sale", "cad_deed_date": "the district's deed date",
-                   "cad_recorded_date": "the district's recorded date"}
+                   "cad_recorded_date": "the district's recorded date",
+                   "cad_transfer_date": "the district's deed-transfer date"}
 
 
 def deeds_line(r: dict) -> str | None:

@@ -465,6 +465,52 @@ datasets:
       What a utility treats for is a proxy, and the measurement it stands in for — a sample from a well on
       the tract — is not a dataset anyone publishes. The nearest measured chemistry stays the evidence
       line's, with its own distance stated.
+  pws_categorical_report:
+    state: COMPLETE
+    gap: acquisition
+    why: >
+      254 counties and 4,208 systems filing TWDB's Historical Categorical Connections and Volumes report,
+      35,749 rows over 2016–2024: metered connections and metered volume split by customer class —
+      single-family, multi-family, commercial, industrial, institutional, agriculture and reuse. A
+      service-area polygon says where a utility MAY serve and a facility inventory says what it OPERATES;
+      this is the first thing in the project that says what a utility has ACTUALLY BEEN DOING.
+    note: >
+      AND IT CARRIES THE IDENTIFIER BRIDGE. This project holds TWDB's water use survey keyed by
+      TWDB_Survey_Number and everything from EPA and TCEQ keyed by the PWS id, and the two had never been
+      joined because joining them on utility names would attach one utility's water to another's parcels.
+      This report prints BOTH IDENTIFIERS ON THE SAME ROW, so the join is TWDB's own. No name is compared
+      to any name anywhere in the builder.
+      THE RESULT IS CLEAN AND WAS NOT ASSUMED TO BE. 4,208 survey numbers, 4,208 PWS codes, 4,208
+      one-to-one pairs, ZERO conflicts in either direction, and every formed PWS id ("TX" + TCEQ's
+      seven-digit code) is a system EPA's 16,594-row inventory actually lists — the convention was checked
+      against the inventory rather than relied on. Conflicts would have been published beside the pairs
+      rather than resolved, because utilities merge, split and get renumbered and picking a winner would
+      manufacture exactly the join this avoids.
+      THE REPORT IS NOT A CAPACITY. It is what was metered and billed; it is not what the system could
+      deliver and not a commitment to serve anyone new, and the site clause says both.
+    next: >
+      The report stops at 2024 and this project holds 2025 only through the separate monthly municipal
+      intake report, which carries the survey number and no PWS code. Wastewater has no equivalent
+      categorical report at all.
+  pws_meters_industrial:
+    state: MEASURE
+    gap: source_absence
+    why: >
+      176 counties holding 533 systems that already meter INDUSTRIAL customers in their latest reported
+      year. A utility that bills industrial volume has served an industrial load before; one whose metered
+      volume is entirely single-family has not. That is not a capacity and not a promise, and it is the
+      first field here that tells the two apart.
+    note: >
+      533 OF 4,208 IS THE FINDING, not a coverage deficit. The other 3,675 systems file the same report
+      and record no industrial connection, which is a fact about those utilities. The 78 counties absent
+      from this column are counties where no filing system meters an industrial customer.
+      A CONNECTION COUNT IS NOT A VOLUME AND NEITHER IS A CAPACITY. The store carries both per system and
+      the county rollup carries both per county; the clause names the connections and the volume together
+      so that one large customer is not read as a general industrial capability.
+    next: >
+      What a utility would agree to serve a NEW industrial customer is a will-serve letter, which is a
+      request to that utility and not a dataset. The workflow for asking already exists in the portal;
+      nothing here is sent.
   gam_grid_cells:
     state: PARTIAL
     gap: source_absence

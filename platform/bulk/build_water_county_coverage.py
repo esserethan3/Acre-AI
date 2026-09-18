@@ -188,6 +188,13 @@ DATASETS = (   # key, label, store file, how the county is found
      "inorganics, organics, radionuclides or taste and odour — steps a utility installs because something "
      "is in the water it draws, as against disinfection and corrosion control, which every system runs",
      "pws/facilities.json", "SDWIS's own county_served on the system"),
+    ("pws_categorical_report", "of those, systems that file TWDB's categorical report — metered "
+     "connections and metered volume split by customer class, which is who the utility ALREADY SERVES "
+     "rather than where it may serve", "pws_connections.json",
+     "SDWIS's own county_served on the joined system"),
+    ("pws_meters_industrial", "of those, systems already metering INDUSTRIAL customers. Not a capacity "
+     "and not a commitment, but a different starting point from a utility that has only served houses",
+     "pws_connections.json", "SDWIS's own county_served on the joined system"),
     ("sso_reported", "counties with a sanitary sewer overflow reported to TCEQ", "sso.json",
      "the county TCEQ recorded on the incident"),
     ("sso_capacity_related", "of those, with at least one from infiltration and inflow", "sso.json",
@@ -712,6 +719,23 @@ def count(cs: Counties) -> tuple[dict, dict]:
     else:
         for k in ("pws_facility_systems", "pws_systems_that_only_buy", "pws_treatment_recorded",
                   "pws_treats_a_raw_water_constituent"):
+            notes[k] = "store absent"
+    # WHO EACH SYSTEM ALREADY SERVES. Counted from the connections store's own
+    # county rollup, which it builds from the same SDWIS county table the
+    # facility columns use, so the two are comparable — and so this page does not
+    # depend on a raw file that is not in the checkout.
+    pcon = _load("pws_connections.json")
+    if pcon:
+        for county, rec in (pcon.get("by_county") or {}).items():
+            n = cs.named(county)
+            if not n:
+                continue
+            for _ in range(int(rec.get("systems_with_a_categorical_report") or 0)):
+                add("pws_categorical_report", n)
+            for _ in range(int(rec.get("systems_metering_industrial") or 0)):
+                add("pws_meters_industrial", n)
+    else:
+        for k in ("pws_categorical_report", "pws_meters_industrial"):
             notes[k] = "store absent"
     # Sanitary sewer overflows. The second column counts only counties with a
     # wet-weather (infiltration and inflow) overflow, because that is the only

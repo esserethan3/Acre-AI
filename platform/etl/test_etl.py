@@ -8619,9 +8619,12 @@ import conservation as _cv0                                           # noqa: E4
 _cv0_path = _cv0.PATH; _cv0.PATH = os.path.join(os.path.dirname(_cv0_path), "no-such-conservation.json"); _cv0.reload()         # and may owe TWDB a conservation report
 import pwsfacilities as _pf0                                          # noqa: E402
 _pf0_path = _pf0.PATH; _pf0.PATH = os.path.join(os.path.dirname(_pf0_path), "no-such-facilities.json"); _pf0.reload()           # and has a real SDWIS facility inventory
+import pwsconnections as _pc0                                         # noqa: E402
+_pc0_path = _pc0.PATH; _pc0.PATH = os.path.join(os.path.dirname(_pc0_path), "no-such-connections.json"); _pc0.reload()          # and files TWDB's categorical report
 _pwl1 = _slg.LINES["water_system"]({"location.lat": 30.1, "location.lon": -97.9, "parcel.water_ccn": "10001"})
 _pwr0.PATH = _pwr0_path; _pwr0.reload(); _wl0.PATH = _wl0_path; _wl0.reload(); _uc0.PATH = _uc0_path; _uc0.reload()
 _cv0.PATH = _cv0_path; _cv0.reload(); _pf0.PATH = _pf0_path; _pf0.reload()
+_pc0.PATH = _pc0_path; _pc0.reload()
 check(_pwl1.startswith("water system: the centroid lies inside the mapped service area of TX0220001 CITY OF ALPINE, boundary updated 2025-08-18 — SDWIS: community system, groundwater, 6,035 served, 2,911 connections (TWDB water service boundaries, provisional, read 2026-09-16; SDWIS read 2026-09-16) — where the utility reports serving")
       and "not a will-serve commitment, not an available-capacity figure and not a tap" in _pwl1 and "water CCN (10001) is the right to serve" in _pwl1 and "owner" not in _pwl1.lower(),
       f"the line names the system, its inventory, the dates and what the map is not: {_pwl1}")
@@ -9485,6 +9488,73 @@ check(all(_wf._meta(os.path.join(_wf.ROOT, "data", f)).get("retrieved")
                     "wells/wells.meta.json")),
       "a *.meta.json IS the metadata and is read whole — reading it for a 'meta' key reported four "
       "acquisitions as dateless while their dates sat in the file")
+
+# ------------------------------------- who the utility already serves, and TWDB's own identifier bridge
+print("build_pws_connections / pwsconnections: a crosswalk nobody had to guess at, and the industrial column")
+import pwsconnections as _pcn                                        # noqa: E402
+# A LOCAL BINDING: `re` is rebound under other names in this long file.
+import re as _pcre                                                   # noqa: E402
+
+if os.path.exists(_pcn.PATH):
+    _pcd = json.load(open(_pcn.PATH, encoding="utf-8"))
+    _pcx, _pcc = _pcd["crosswalk"], _pcd["crosswalk"]["counts"]
+    # THE JOIN IS TWDB'S OWN. Both directions are one-to-one or the pair is held
+    # back, so the two maps must be exact inverses and neither may contain a
+    # member of a recorded conflict.
+    _f, _b = _pcx["survey_no_to_pwsid"], _pcx["pwsid_to_survey_no"]
+    check(_f and len(_f) == len(_b) and all(_b.get(v) == k for k, v in _f.items()),
+          f"the crosswalk is a bijection in both directions ({len(_f):,} pairs)")
+    _conf = set(_pcx["conflicts"]["survey_numbers_with_more_than_one_pws"])
+    _confp = set(_pcx["conflicts"]["pws_with_more_than_one_survey_number"])
+    check(not (_conf & set(_f)) and not (_confp & set(_b)),
+          f"no survey number or PWS code recorded as conflicting appears in the published pairs "
+          f"({len(_conf)} and {len(_confp)} conflicts)")
+    # THE PWSID RULE IS CHECKED, NOT ASSUMED. Every published pair's id must be a
+    # system EPA actually lists, and must be TX + the seven-digit code.
+    _inv = set(json.load(open(os.path.join(_pcn.ROOT, "data", "pws", "systems.json"),
+                              encoding="utf-8"))["systems"])
+    check(set(_b) <= _inv and all(_pcre.fullmatch(r"TX\d{7}", p) for p in _b),
+          "every published pwsid is TX plus seven digits AND a system EPA's inventory lists — the "
+          "convention is verified against the inventory, never relied on")
+    check(_pcc["pairs_whose_pwsid_is_in_the_sdwis_inventory"] == len(_f)
+          and _pcc["survey_numbers_in_the_report"] >= len(_f),
+          "the published pairs are exactly the ones whose pwsid resolved")
+    check(_pcn.pwsid_for_survey(list(_f)[0]) == _f[list(_f)[0]]
+          and _pcn.survey_for_pwsid(list(_b)[0]) == _b[list(_b)[0]]
+          and _pcn.pwsid_for_survey("9999999") is None
+          and _pcn.survey_for_pwsid("TX9999999") is None,
+          "a survey number the report does not carry resolves to nothing rather than to a guess — which "
+          "is the right answer for a manufacturing self-supplier, not a failure")
+    # NO NAME IS MATCHED, ANYWHERE. The crosswalk function is where a name could
+    # enter the join, so this reads its source: it may mention the two
+    # identifier columns and must not mention the name column at all.
+    import inspect as _pcinspect                                      # noqa: E402
+    import build_pws_connections as _pcb                              # noqa: E402
+    _pcsrc = _pcinspect.getsource(_pcb.crosswalk)
+    check("TWDB_Survey_Number" in _pcsrc and "TCEQ_PWS_Code" in _pcsrc
+          and "PWS_Entity_Name" not in _pcsrc and "Organization" not in _pcsrc,
+          "the crosswalk reads the two identifier columns and never touches the entity name")
+    # THE INDUSTRIAL FLAG is the presence of an industrial connection or volume,
+    # per system, and the clause refuses to read it as a capacity.
+    _pcs = _pcd["systems"]
+    check(all(r["serves_industrial"] == bool((r["connections"].get("industrial") or 0) > 0
+                                             or (r["volume_gallons"].get("industrial") or 0) > 0)
+              for r in _pcs.values()),
+          "the industrial flag is exactly an industrial connection or an industrial volume")
+    _pci = next((k for k, r in _pcs.items() if r["serves_industrial"]), None)
+    _pcl = _pcn.clause(_pci)
+    check(_pci and "ALREADY METERS INDUSTRIAL CUSTOMERS" in _pcl
+          and "still not a capacity" in _pcl and "not a commitment to serve anyone new" in _pcl,
+          f"the clause says a utility has served industrial load before AND refuses to make that a "
+          f"capacity or a promise ({_pcl[:60]})")
+    _pcn0 = next((k for k, r in _pcs.items()
+                  if not r["serves_industrial"] and r["total_metered_connections"]), None)
+    check(_pcn0 and "NO INDUSTRIAL CONNECTION" in _pcn.clause(_pcn0)
+          and _pcn.clause("TX9999999") == "",
+          "a utility with no industrial connection says so; an unknown system says nothing")
+    check(sum(c["systems_with_a_categorical_report"] for c in _pcd["by_county"].values())
+          >= len(_pcs) and "no utility name is matched" in _pcn.crosswalk_note(),
+          "the county rollup accounts for every system and the note says the join carries no name")
 
 # ------------------------------------- what a utility OPERATES, not where it serves (build_pws_facilities / pwsfacilities)
 print("build_pws_facilities / pwsfacilities: an inventory that never becomes a capacity, and the purchaser case")

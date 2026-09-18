@@ -2,14 +2,14 @@
  "meta": {
   "version": "water-gaps-2",
   "built": "2026-09-18",
-  "datasets": 78,
+  "datasets": 80,
   "by_state": {
    "NOT_APPLICABLE": 34,
-   "MEASURE": 22,
-   "COMPLETE": 16,
+   "MEASURE": 23,
+   "COMPLETE": 17,
    "PARTIAL": 6
   },
-  "stores_on_disk": 86,
+  "stores_on_disk": 87,
   "stores_no_module_reads": [
    "county_coverage.json",
    "gam_grids.json",
@@ -1449,6 +1449,44 @@
    "next": "What a utility treats for is a proxy, and the measurement it stands in for \u2014 a sample from a well on the tract \u2014 is not a dataset anyone publishes. The nearest measured chemistry stays the evidence line's, with its own distance stated.\n",
    "rendered_by": [
     "pwsfacilities.py",
+    "sitelines.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": null
+  },
+  {
+   "key": "pws_categorical_report",
+   "label": "of those, systems that file TWDB's categorical report \u2014 metered connections and metered volume split by customer class, which is who the utility ALREADY SERVES rather than where it may serve",
+   "store": "pws_connections.json",
+   "counties": 254,
+   "records": 4208,
+   "state": "COMPLETE",
+   "gap": "acquisition",
+   "why": "254 counties and 4,208 systems filing TWDB's Historical Categorical Connections and Volumes report, 35,749 rows over 2016\u20132024: metered connections and metered volume split by customer class \u2014 single-family, multi-family, commercial, industrial, institutional, agriculture and reuse. A service-area polygon says where a utility MAY serve and a facility inventory says what it OPERATES; this is the first thing in the project that says what a utility has ACTUALLY BEEN DOING.\n",
+   "next": "The report stops at 2024 and this project holds 2025 only through the separate monthly municipal intake report, which carries the survey number and no PWS code. Wastewater has no equivalent categorical report at all.\n",
+   "rendered_by": [
+    "pwsconnections.py",
+    "sitelines.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": null
+  },
+  {
+   "key": "pws_meters_industrial",
+   "label": "of those, systems already metering INDUSTRIAL customers. Not a capacity and not a commitment, but a different starting point from a utility that has only served houses",
+   "store": "pws_connections.json",
+   "counties": 176,
+   "records": 533,
+   "state": "MEASURE",
+   "gap": "source_absence",
+   "why": "176 counties holding 533 systems that already meter INDUSTRIAL customers in their latest reported year. A utility that bills industrial volume has served an industrial load before; one whose metered volume is entirely single-family has not. That is not a capacity and not a promise, and it is the first field here that tells the two apart.\n",
+   "next": "What a utility would agree to serve a NEW industrial customer is a will-serve letter, which is a request to that utility and not a dataset. The workflow for asking already exists in the portal; nothing here is sent.\n",
+   "rendered_by": [
+    "pwsconnections.py",
     "sitelines.py"
    ],
    "stamped_by": null,

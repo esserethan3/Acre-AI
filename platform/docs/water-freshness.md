@@ -10,13 +10,13 @@ Three dates, kept apart:
 
 A store can be retrieved today and still hold data that ends in 2024. A recheck interval is this platform's decision about how often to look; it is not a promise by the source, and for several sources it is deliberately far longer than the source's own cadence.
 
-**Every store file on disk is accounted for.** 88 files, 88 covered by a declaration, 78 declarations — a declaration is an ACQUISITION and a file is a file. One pull often lands as several: the GWDB download is seven files under data/gwdb/, and declaring each would report seven sources where there is one. Every file is accounted for either by its own declaration or by another declaration's also_files, and the builder refuses to write this page while any file is not. An undeclared file stops this page being written rather than being left out of it.
+**Every store file on disk is accounted for.** 89 files, 89 covered by a declaration, 79 declarations — a declaration is an ACQUISITION and a file is a file. One pull often lands as several: the GWDB download is seven files under data/gwdb/, and declaring each would report seven sources where there is one. Every file is accounted for either by its own declaration or by another declaration's also_files, and the builder refuses to write this page while any file is not. An undeclared file stops this page being written rather than being left out of it.
 
 | Status | Stores | Meaning |
 |---|---:|---|
 | NO_DATE | 2 | the store records no date to measure from |
 | UNDECLARED | 24 | no cadence established for the source yet — the interval is a default, not a finding |
-| FRESH | 44 | rechecked inside its interval |
+| FRESH | 45 | rechecked inside its interval |
 | ONE_OFF | 7 | a closed archive; never stale, only superseded |
 | DERIVED | 1 | built here from the other stores |
 
@@ -79,6 +79,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `impaired.json` | FRESH | the Integrated Report is prepared every two years | source states | — | 2026-09-15 | 3 | 365 |
 | `pws/facilities.json` | FRESH | quarterly | source states | — | 2026-09-18 | 0 | 120 |
 | `pws/pws.meta.json` | FRESH | quarterly | source states | — | 2026-09-09 | 9 | 120 |
+| `pws_connections.json` | FRESH | annual | source states | — | 2026-09-18 | 0 | 180 |
 | `pws_restrictions.json` | FRESH | as systems enter and leave restrictions | observed | — | 2026-09-16 | 2 | 14 |
 | `reservoir_history.json` | FRESH | daily | source states | — | 2026-09-16 | 2 | 30 |
 | `reservoirs.json` | FRESH | daily | source states | — | 2026-09-15 | 3 | 7 |
@@ -115,7 +116,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 
 ## Cadences still to establish
 
-26 of 78. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
+26 of 79. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
 
 - `ccn_release.json` — PUC certificate of convenience and necessity releases
 - `district_fee_requests.json` — derived from district_fees.json and district_fee_docs.json; nothing is fetched or sent
@@ -211,6 +212,7 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 | `impaired.json` | `python3 platform/bulk/build_impaired.py` |
 | `pws/facilities.json` | `python3 platform/bulk/build_pws_facilities.py --force` |
 | `pws/pws.meta.json` | `python3 platform/bulk/build_pws.py` |
+| `pws_connections.json` | `python3 platform/bulk/build_pws_connections.py --force` |
 | `pws_restrictions.json` | `python3 platform/bulk/build_pws_restrictions.py` |
 | `reservoir_history.json` | `python3 platform/bulk/build_reservoir_history.py` |
 | `reservoirs.json` | `python3 platform/bulk/build_reservoirs.py` |

@@ -336,14 +336,68 @@ What was verified on 2026-09-18:
   Fidlar AVA, Kofile US Land Records i2i, Texas Online Records, County
   Government Records, county-hosted portals) are recorded as
   `vendor_unverified` with the link, to be opened by hand once and classified.
-- 129 counties are `unresearched`: the county site was unreachable from here
-  (43 URL errors, 9 HTTP errors, 4 with no site in the directory) or its
-  pages showed no records-search link. The next action names the county site.
+### The second read (2026-09-18)
+
+The first pass left 129 counties `unresearched`. Most of that was an entry
+problem, not a county problem: the discovery starts from the website the
+tax-collector directory lists, and for many small counties that is the tax
+office's own domain, which links nothing about the clerk.
+`deeds_clerk.py --discover --again` re-reads only those counties and adds
+three things — the forms a Texas county's own site usually takes
+(`co.<county>.tx.us`, `<county>county.org`, `<county>countytx.gov`,
+`<county>countytexas.gov`, `<county>county.com`), one hop through a
+departments or elected-officials index when the front page names no clerk,
+and up to three clerk links instead of the first one. A host that refused the
+first read is carried forward as refusing, not asked again. The evidence is
+`data/deeds/discovery2.json`.
+
+Of the 129: **38 turned out to publish a records search after all** — 27 a
+vendor's whose terms have not been exercised, 10 a platform whose robots rule
+forbids automated retrieval, 1 a vendor login — and 24 have a clerk page that
+describes real-property recording and links no search at all. The remaining
+67 stay `unresearched`, and each one's `site_note` says why and its
+`next_action` says what would settle it: 41 found no clerk page on any of the
+forms tried, so the county's own website has to be found by hand; 23 had a
+clerk page read that names no real-property recording, which is more likely a
+page a person has to navigate than an office that does not record; and 3
+refused the first read and were not asked again, so a person's browser or the
+prepared request is the route.
+
+That moves the registry from 125 counties researched to 187:
+
+| Access class | Before | After |
+|---|---:|---:|
+| vendor_unverified | 49 | 76 |
+| robots_disallow | 62 | 72 |
+| unresearched | 129 | 67 |
+| no_online_index | — | 24 |
+| vendor_login | 12 | 13 |
+| public_index_search | 1 | 1 |
+| browser_challenge | 1 | 1 |
+
+`no_online_index` is a new class and a real finding rather than a gap: the
+clerk's own page was read, it describes recording — "recording", "deed",
+"land records", "real property" or "official public records" — and no link on
+the pages read is a real-property records search. The bare word "records" is
+not enough on its own, because a county clerk also records births and
+marriages; the counties whose pages named only that fell back to
+`unresearched` rather than be counted. For these offices there is nothing
+online to read, so the next action is the prepared records request and not
+another crawl.
+
+Two smaller corrections the pass forced. A county page whose links have been
+rewritten by an email-protection service pointed at the wrapper rather than
+at the clerk's vendor, so the registry now unwraps that and records the real
+target (Childress: LGS, not `urldefense.proofpoint.com`). And the county
+clerk is kept apart from the district clerk, a different office that keeps
+court papers and not land records, unless the district clerk's is the only
+clerk link on the page.
 
 `deeds_clerk.py --requests` prepares a Public Information Act request for a
 bulk index extract under `records_requests/deeds/` for every county whose
-index cannot be retrieved from here by means the site permits (75 today).
-Nothing is sent by code.
+index cannot be retrieved from here by means the site permits — a bot
+challenge, a robots rule, a vendor login, or an office with no online index
+at all. 110 today, up from 75. Nothing is sent by code.
 
 ## Matching rules
 

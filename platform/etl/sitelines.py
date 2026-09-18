@@ -42,6 +42,7 @@ import swqm                                                                # noq
 import dfc                                                                 # noqa: E402
 import dfcreports                                                          # noqa: E402
 import gwdbwell                                                            # noqa: E402
+import soilwater                                                           # noqa: E402
 import aquifercondition                                                     # noqa: E402
 import gwcontam
 import outfalls
@@ -598,7 +599,13 @@ def soil_line(r: dict) -> str | None:
     fc = r.get("parcel.farmland_class")
     if fc:
         bits.append(f"USDA {str(fc).lower()}")
-    return " · ".join(bits) + " — SSURGO dominant component, not a site evaluation"
+    # THE SEASONAL WATER TABLE, AND WHY IT SITS HERE RATHER THAN IN THE WATER
+    # SECTION. A shallow seasonal table is a drainage, foundation and septic
+    # fact about the mapped soil. Putting it beside the aquifer lines would
+    # invite exactly the misreading the clause spends a sentence refusing —
+    # that water near the surface means a well would produce.
+    tail = soilwater.clause(r.get("parcel.county"), unit, r.get("parcel.soil_mukey"))
+    return (" · ".join(bits) + " — SSURGO dominant component, not a site evaluation") + tail
 
 
 def geology_line(r: dict) -> str | None:

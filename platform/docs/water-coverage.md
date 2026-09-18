@@ -198,6 +198,29 @@ The per-county view — which of these stores hold records in each of the
 
 ## 3. Acquisition queue (next, in order; all public routes verified reachable unless marked)
 
+
+**Reclaimed water (30 TAC Chapter 210 authorisations) — NOT LOCATED, and that
+is not the same as not published.** County reuse *volumes* are held and
+rendered: the TWDB water use survey carries reuse as a fourth source column
+beside groundwater and surface water, 640,013 acre-feet reported statewide in
+2024, with 175 counties reporting some between 2020 and 2024, and the water-use
+line prints the county's share and says reuse is water used again after
+treatment rather than a new supply. What is **not** held is the register of who
+is *authorised to provide* reclaimed water. In Texas that authorisation sits
+under 30 TAC Chapter 210 and is held by the provider, separate from the
+discharge permit entirely — so a treatment plant next door with a stated design
+flow says nothing on its own about whether its effluent could be contracted.
+The wastewater-outfalls line now says exactly that, and names the county's own
+reported reuse as the part that *is* known.
+
+Honest about the search: two TCEQ URLs were tried for the reuse programme page
+and both returned the agency's 404. **They were guesses at a path, not a
+search**, so nothing here establishes that no public register exists. The next
+executable step is to find TCEQ's reuse programme page from the agency's own
+index or site search, and only then record whether a bulk register is published,
+is viewer-only, or needs a records request — at which point the request can be
+prepared without being sent.
+
 1. ~~SWAPV source-water capture zones~~ — done 2026-09-16 (2-year, 5-year,
    half-mile; the 10-year layer is empty at the service); the truncated
    watersheds for surface intakes and the areas of primary influence

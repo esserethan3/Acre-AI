@@ -16397,6 +16397,64 @@ check("next executable action" in _r3,
 check(open(_declp, encoding="utf-8").read() == _orig,
       "  ...and the declarations file is byte-identical after all three, so the suite leaves no wreckage")
 
+
+# ---------------------------------------------------------------- reclaimed water: what a discharge permit does not say
+# A site beside a treatment plant with a stated design flow invites one
+# inference — that the effluent could be a supply — and the inference does not
+# hold on its own. Taking reclaimed water in Texas needs a 30 TAC Chapter 210
+# authorisation held by the PROVIDER, which is a separate instrument and is not
+# held here. The line answers the question rather than leaving it to be assumed.
+import wateruse as _wu                                                   # noqa: E402
+_rc = _wu.reclaimed_clause("Lubbock")
+check("Chapter 210" in _rc and "held by the provider" in _rc,
+      "the reclaimed clause names the instrument that would actually be needed")
+check("no register of those authorisations is held here" in _rc,
+      "  and says outright that we do not hold it, rather than being silent")
+check("not water available to this parcel" in _rc,
+      "  and refuses to let somebody else's reported reuse read as this parcel's supply")
+check("23,292 acre-ft" in _rc or "acre-ft of reuse in" in _rc,
+      f"  it carries what the county actually REPORTED, which is the part that is known ({_rc[:90]})")
+
+# The three states a county can be in, each said differently.
+_k = _wu.reclaimed_clause("Kent")
+check("reported no reuse in" in _k and "though it did in" in _k,
+      "a county reporting none this year but some earlier says both, not just the zero")
+# Measured, not guessed: the first version of this named five counties off the
+# top of my head and every one of them HAD reported reuse, so the check failed
+# on its own example rather than on the code. 32 counties have never reported
+# any, and the store is what says which.
+_never = sorted(c for c, yrs in (_wu._sources()[0].get("counties") or {}).items()
+                if not any(v[3] for rec in yrs.values() for k, v in rec.items()
+                           if k != "population" and isinstance(v, list)))
+check(len(_never) > 20, f"{len(_never)} counties have never reported reuse in any survey year")
+check(all("has reported no reuse in any year" in _wu.reclaimed_clause(c) for c in _never[:5]),
+      f"  and each of them says so plainly rather than printing a bare zero ({_never[:3]})")
+check(_wu.reclaimed_clause("Nowhere") == "",
+      "  and a county the survey does not carry adds nothing rather than guessing")
+
+# It reaches the reader on BOTH branches of the outfalls line — including where
+# there is no outfall nearby at all, which is exactly where somebody might
+# otherwise assume reclaimed water is simply not a question.
+_ll = {"location.lat": 33.5779, "location.lon": -101.8552, "parcel.county": "Lubbock"}
+_far = {"location.lat": 31.05, "location.lon": -100.5, "parcel.county": "Schleicher"}
+import sitelines as _sl_rw                                               # noqa: E402
+check("Chapter 210" in (_sl_rw.outfalls_line(_ll) or ""),
+      "the outfalls line carries the reclaimed clause where a plant is near")
+check("Chapter 210" in (_sl_rw.outfalls_line(_far) or ""),
+      "  and where no outfall is near, so absence of a plant is not read as absence of the question")
+
+# The reuse figures themselves are real and are the county's own, not ours.
+_ws = _wu.sources_meta()
+check("reuse" in str(_ws.get("layout") or ""),
+      "the store's own layout names reuse as one of the four source columns")
+_tot24 = 0
+for _c2 in ("Harris", "El Paso", "Lubbock", "Loving"):
+    _rec = (_wu.sources(_c2) or {})
+    if _rec:
+        _y = max(_rec)
+        _tot24 += sum(v[3] for k, v in _rec[_y].items() if k != "population")
+check(_tot24 > 10_000, f"those four counties alone report {_tot24:,} acre-ft of reuse in their latest year")
+
 # ---------------------------------------------------------------- the inventory's own reach: the estate outside data/water/
 # The datasets table is the county coverage matrix, and the matrix's stores are
 # data/water/*.json. Scoping the page to the matrix therefore scoped it to one

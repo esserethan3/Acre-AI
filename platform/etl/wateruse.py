@@ -134,3 +134,45 @@ def source_clause(name) -> str:
     return (f"; in {year} that water came {', '.join(bits)}" + (f" — {'; '.join(lead)}" if lead else "")
             + (f"; the survey counted {pop:,} people in the county" if pop else "")
             + " (TWDB water use survey county report with reuse) — where the water came from, not a permit, and reuse is water used again after treatment, not a new supply")
+
+
+def reclaimed_clause(name) -> str:
+    """What a nearby permitted discharge does and does not say about reclaimed water.
+
+    A site beside a treatment plant with a stated design flow invites an
+    obvious inference — that the effluent could be a supply — and the
+    inference does not hold on its own. In Texas, using reclaimed water
+    requires an authorisation under 30 TAC Chapter 210 held by the PROVIDER,
+    separate from the discharge permit entirely: a permit says where treated
+    effluent may enter a water body, not that anyone may take it. NO REGISTER
+    OF CHAPTER 210 AUTHORISATIONS IS HELD HERE, and none was found published
+    in bulk, so this clause never asserts that a reclaimed supply is or is not
+    available at a given plant.
+
+    What IS known is the county's own reported reuse, from the TWDB water use
+    survey already read for the water-use line: whether anybody in this county
+    reported using reclaimed water at all, and how much. A county reporting
+    none is not proof that none is possible, and a county reporting a lot is
+    not proof that any of it could be contracted here — it is somebody else's
+    arrangement, already counted.
+    """
+    c = sources(name)
+    if not c:
+        return ""
+    year = max(c)
+    ru = sum(v[3] for k, v in c[year].items() if k != "population")
+    ever = sorted({y for y, rec in c.items()
+                   if any(v[3] for k, v in rec.items() if k != "population")})
+    if ru:
+        seen = (f"{name} County reported {af(ru)} of reuse in {year}"
+                + (f", and has reported some in {len(ever)} of the survey's years" if len(ever) > 1 else ""))
+    elif ever:
+        seen = (f"{name} County reported no reuse in {year}, though it did in "
+                f"{', '.join(str(y) for y in ever[-3:])}")
+    else:
+        seen = f"{name} County has reported no reuse in any year of the survey"
+    return (f" — on reclaimed water: {seen}. A discharge permit is not a reclaimed-water supply: taking "
+            "reclaimed water in Texas needs a 30 TAC Chapter 210 authorisation held by the provider, which "
+            "is a separate instrument, and no register of those authorisations is held here, so nothing "
+            "above says whether this plant's effluent could be contracted. Reported reuse is water somebody "
+            "already used again, not water available to this parcel")

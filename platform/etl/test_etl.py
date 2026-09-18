@@ -9580,6 +9580,29 @@ if os.path.exists(_dcc.PATH):
           f"the Trinity clause the summary omits reaches Medina and NOT Bexar, which the sentence excludes "
           f"by name; Uvalde keeps the conditions its own report names it in "
           f"({sorted(_dcmed)} | Bexar GMA 10 rows {[r['aquifer'] for r in _dcbex]})")
+    # A FLOW AND A DRAWDOWN MUST NOT MEET. GMA 8's Table 8 adopts spring and
+    # stream flow in acre-feet per MONTH for three counties, and the sentence is
+    # where the meaning is: reading the boundary off the layout instead of off
+    # the sentence gave every county the first line of the row below it, so
+    # Bell's condition ended "...drought of record Maintain at least 42
+    # acre-feet per month of aggregated" while the figure 100 still looked right.
+    _dcfl = {c: [r for r in (_dcc.county(c) or {}).get("county_scale", [])
+                 if r.get("units") == "acre-feet per month"] for c in ("Bell", "Travis", "Williamson")}
+    check(all(len(v) == 1 for v in _dcfl.values())
+          and _dcfl["Bell"][0]["value"] == 100 and _dcfl["Bell"][0]["named_feature"] == "Salado Creek"
+          and _dcfl["Travis"][0]["value"] == 42 and _dcfl["Travis"][0]["aggregated_across_the_county"]
+          and _dcfl["Williamson"][0]["value"] == 60
+          and all(v[0]["statement"].endswith("during a repeat of the drought of record")
+                  and v[0]["statement"].count("acre-feet per month") == 1 for v in _dcfl.values()),
+          f"each flow condition states one quantity and ends where its own sentence ends "
+          f"({ {c: (v[0]['value'], v[0]['statement'][-34:]) for c, v in _dcfl.items() if v} })")
+    _dcbell = _dcc.county_scale("Bell") or ""
+    check("acre-feet per month" not in _dcbell
+          and "acre-feet per month" in (_dcc.flow_conditions("Bell") or "")
+          and "not comparable with the drawdown figures" in (_dcc.flow_conditions("Bell") or "")
+          and _dcc.flow_conditions("Bosque") == "",
+          "a flow never appears in the drawdown clause, renders as its own sentence saying it is not "
+          "comparable, and stays silent for a county with no flow condition")
     check("NON-RELEVANT for joint planning" in (_dcc.non_relevant("Bexar") or "")
           and "Edwards Aquifer Authority" in (_dcc.non_relevant("Bexar") or "")
           and _dcc.non_relevant("Dallam") == "",

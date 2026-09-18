@@ -160,13 +160,25 @@ datasets:
       GMA10_DFC_2021.pdf was fetched again and read, and the omission is in the SOURCE's summary, not in this
       project's parse. The sheet also dates every GMA 10 row 10/26/2022 where the report says the adoption
       was 26 October 2021; both are recorded and neither corrected.
+    flow_conditions_read_2026_09_18: >
+      GMA 8's Table 8 is now read, into its own rows and its own site-line sentence: three Edwards (BFZ)
+      conditions in ACRE-FEET PER MONTH of spring and stream flow under a repeat of the drought of record,
+      for Bell (at least 100, in Salado Creek), Travis (42, aggregated) and Williamson (60, aggregated).
+      Those rows carry units of acre-feet per month and are never summed with, ranked against or rendered
+      beside the feet of drawdown: a flow and a water level are different physical quantities, and a reader
+      who saw 100 beside 189 in one list would have no way to tell. Reading them also caught a defect worth
+      naming, because the figures were right while the sentences were wrong. The first version ran each
+      county's block from its label to the next label, and every condition came out carrying the first line
+      of the one below it — Bell's ended "...drought of record Maintain at least 42 acre-feet per month of
+      aggregated". The sentence is where "in Salado Creek" and "during a repeat of the drought of record"
+      live, so losing it loses most of the meaning while the number still looks correct. A block now grows
+      outward from its label and stops at the line that would give it a SECOND figure, so the condition's own
+      one-quantity invariant draws the boundary, and every line of the table must end up claimed exactly once.
     next: >
-      GMA 8's Table 8 carries three Edwards (BFZ) conditions in ACRE-FEET PER MONTH of spring and stream flow
-      for Bell, Travis and Williamson; that is a different measure from drawdown and is deliberately not
-      forced into the feet column. The four GMA 7 counties still need parcel.gma stamped, because their
-      finding comes from the summary store rather than the report store, which is the one place the fallback
-      does not reach. A MODELLED county drawdown in an explanatory report is still not the adopted condition
-      and must not be published as one.
+      The four GMA 7 counties still need parcel.gma stamped, because their finding comes from the summary
+      store rather than the report store, which is the one place the fallback does not reach. A MODELLED
+      county drawdown in an explanatory report is still not the adopted condition and must not be published
+      as one.
   dfc_county_scale_in_the_report:
     state: MEASURE
     gap: parsing
@@ -216,6 +228,23 @@ datasets:
     note: >
       What DOES apply in those three counties is the subsidence district's own regulatory programme, which
       this project holds separately in subsidence.json.
+  dfc_flow_condition_in_the_report:
+    state: MEASURE
+    gap: source_absence
+    why: >
+      3 counties — Bell, Travis and Williamson — whose adopted condition on the Edwards (Balcones Fault
+      Zone) is a FLOW rather than a water level: at least 100, 42 and 60 acre-feet per month of spring and
+      stream discharge under a repeat of the drought of record. Bell's is at a named feature, Salado Creek;
+      the other two are aggregated across the county rather than at any one spring or reach, and the store
+      records which. The count is 3 because GMA 8's Table 8 names three counties, not because the other 251
+      are missing anything: a management area adopts a flow condition where springflow is what limits
+      pumping, and most do not.
+    note: >
+      A FLOW IS NOT A DRAWDOWN AND IS NEVER SUMMED WITH ONE. These rows carry units of acre-feet per month
+      and sit in their own column and their own site-line sentence; a reader seeing 100 beside 189 feet in
+      one list could not tell that one is a discharge rate and the other a water level. And a flow floor is
+      not a volume anyone may take: it constrains pumping upgradient of the spring, and grants nothing
+      downstream of it.
   dfc_non_relevant_via_district:
     state: MEASURE
     gap: linkage

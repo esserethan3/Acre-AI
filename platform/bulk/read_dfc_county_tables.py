@@ -195,6 +195,32 @@ GMA15 = {
 }
 
 
+# GMA 8's Table 8 is a fourth shape and a DIFFERENT MEASURE. Its conditions are
+# acre-feet per MONTH of spring and stream flow under a repeat of the drought of
+# record, not feet of drawdown, so they are read into their own rows and never
+# summed with, ranked against or rendered beside the drawdown figures. A flow
+# and a water level are different physical quantities and a reader who saw
+# "100" beside "189" in one list would have no way to know that.
+GMA8_FLOW = {
+    "key": "gma8_table8",
+    "gma": 8, "file": "GMA8_DFCExpRep_2021.txt",
+    "table": "Table 8",
+    "anchor": "Table 8. GMA 8 DFCs in acre-feet per month spring/stream flow adopted for the Edwards",
+    "stop": "Table 9.",
+    "caption": ("GMA 8 DFCs in acre-feet per month spring/stream flow adopted for the Edwards (BFZ) "
+                "Aquifer."),
+    "aquifer": "Edwards (Balcones Fault Zone)",
+    "units": "acre-feet per month",
+    "measure": "spring and stream flow under a repeat of the drought of record",
+    "counties": ["Bell", "Travis", "Williamson"],
+    "rows": 3,
+    "what_a_flow_condition_is_not": (
+        "a volume of water available to anybody. It is a floor on how much the aquifer keeps discharging "
+        "to a creek under the worst drought on record, and it constrains pumping upgradient rather than "
+        "granting anything downstream."),
+}
+
+
 def norm_ws(s: str) -> str:
     return re.sub(r"\s+", " ", (s or "").replace("’", "'")
                   .replace("“", '"').replace("”", '"')).strip()
@@ -342,6 +368,107 @@ def parse_table(spec: dict, known: set) -> list:
                 "file": spec["file"], "line": " ".join(line.split()),
             })
     return out
+
+
+def parse_prose_table(spec: dict, known: dict) -> list:
+    """A county table whose DFC is a SENTENCE, wrapped over several lines.
+
+    The text layer prints each county's condition as a small paragraph with the
+    county's name at the start of the line it happens to fall on -- the middle
+    one here -- so a county claims the unclaimed lines before it and the lines
+    after it up to the next county, the same rule GMA 15's table needs. The
+    figure is then read out of the sentence and the sentence is kept whole
+    beside it, because the number alone loses "in Salado Creek" and "during a
+    repeat of the drought of record", which are most of what it means.
+    """
+    lines = read_lines(os.path.join(RAW, spec["file"]))
+    start = end = None
+    for i, ln in enumerate(lines):
+        if start is None and spec["anchor"] in norm_ws(ln):
+            for j in range(i + 1, min(i + 8, len(lines))):
+                if lines[j].split() == ["County", "DFC"]:
+                    start = j + 1
+                    break
+        elif start is not None and norm_ws(ln).startswith(spec["stop"]):
+            end = i
+            break
+    if start is None or end is None:
+        raise TableNotAsDeclared(f"{spec['key']}: could not find the table body under {spec['anchor']!r}")
+
+    body = [ln for ln in lines[start:end] if ln.strip()]
+    at = {}
+    for i, ln in enumerate(body):
+        toks = ln.split()
+        for take in (3, 2, 1):
+            if take >= len(toks):
+                continue
+            hit = known.get(ckey(" ".join(toks[:take])))
+            if hit:
+                at[i] = (hit, " ".join(toks[take:]))
+                break
+    if sorted(n for n, _ in at.values()) != sorted(spec["counties"]):
+        raise TableNotAsDeclared(f"{spec['key']}: declared counties {sorted(spec['counties'])}, found "
+                                 f"{sorted(n for n, _ in at.values())}")
+    # WHERE ONE COUNTY'S SENTENCE ENDS IS DECIDED BY THE SENTENCE, NOT BY THE
+    # LAYOUT. A first version ran each block from the previous county label to
+    # the next, and every row came out carrying the first line of the row below
+    # it -- Bell's condition ended "...drought of record Maintain at least 42
+    # acre-feet per month of aggregated". The figures were right and the
+    # sentences were wrong, which is the worse half to get wrong, because the
+    # sentence is where "in Salado Creek" and "during a repeat of the drought of
+    # record" live. A block now grows outward from its label and stops at the
+    # line that would give it a SECOND figure, so the invariant that each
+    # condition states one quantity is what draws the boundary. Every line of the
+    # body must end up claimed exactly once, and that is asserted.
+    marks = sorted(at)
+    taken = set(marks)
+    recs = []
+    FIG = re.compile(r"at least\s+[\d,]+\s+acre-feet per month", re.I)
+    for i in marks:
+        county, own = at[i]
+        lo = hi = i
+        parts = [own]
+        for step, edge in ((-1, -1), (1, len(body))):
+            j = i + step
+            while j != edge:
+                if j in taken:
+                    break
+                trial = ([body[j]] + parts) if step < 0 else (parts + [body[j]])
+                if len(FIG.findall(norm_ws(" ".join(trial)))) > 1:
+                    break
+                parts = trial
+                taken.add(j)
+                lo, hi = min(lo, j), max(hi, j)
+                j += step
+        text = norm_ws(" ".join(parts))
+        m = re.search(r"at least\s+([\d,]+)\s+acre-feet per month", text, re.I)
+        if not m:
+            raise TableNotAsDeclared(f"{spec['key']}: no acre-feet per month figure for {county}: {text!r}")
+        if len(FIG.findall(text)) != 1:
+            raise TableNotAsDeclared(f"{spec['key']}: {county}'s condition states "
+                                     f"{len(FIG.findall(text))} figures, not one: {text!r}")
+        feature = re.search(r"\bin ([A-Z][A-Za-z]* (?:Creek|River|Springs?))\b", text)
+        recs.append({
+            "county": county, "part": None,
+            "aquifer": spec["aquifer"], "formation": None,
+            "value": int(m.group(1).replace(",", "")),
+            "how_the_source_wrote_it": "adopted",
+            "units": spec["units"], "measure": spec["measure"],
+            "statement": text,
+            "named_feature": feature.group(1) if feature else None,
+            "aggregated_across_the_county": feature is None,
+            "baseline_year": None, "target_year": None,
+            "scale": "county", "gma": spec["gma"],
+            "table": spec["table"], "caption": spec["caption"],
+            "file": spec["file"], "line": text,
+        })
+    if len(recs) != spec["rows"]:
+        raise TableNotAsDeclared(f"{spec['key']}: declared {spec['rows']} rows, found {len(recs)}")
+    if len(taken) != len(body):
+        raise TableNotAsDeclared(
+            f"{spec['key']}: {len(body) - len(taken)} lines of the table belong to no county: "
+            f"{[body[j].strip() for j in range(len(body)) if j not in taken]}")
+    return recs
 
 
 def parse_gma15(spec: dict, known: dict) -> list:
@@ -634,6 +761,7 @@ def build(out: str = OUT) -> dict:
     for spec in TABLES:
         rows.extend(parse_table(spec, known))
     rows.extend(parse_gma15(GMA15, known))
+    rows.extend(parse_prose_table(GMA8_FLOW, known))
 
     with open(os.path.join(RAW, "manifest.json"), encoding="utf-8") as fh:
         man = json.load(fh)["documents"]
@@ -731,7 +859,16 @@ def build(out: str = OUT) -> dict:
                         for s in TABLES] + [
                         {"key": GMA15["key"], "gma": 15, "table": GMA15["table"],
                          "caption": GMA15["caption"], "file": GMA15["file"],
-                         "rows": GMA15["rows"]}],
+                         "rows": GMA15["rows"]},
+                        {"key": GMA8_FLOW["key"], "gma": 8, "table": GMA8_FLOW["table"],
+                         "caption": GMA8_FLOW["caption"], "file": GMA8_FLOW["file"],
+                         "rows": GMA8_FLOW["rows"]}],
+        "a_flow_is_not_a_drawdown": (
+            "GMA 8's Table 8 adopts conditions in ACRE-FEET PER MONTH of spring and stream flow under a "
+            "repeat of the drought of record, for Bell, Travis and Williamson. Those rows carry units of "
+            "acre-feet per month and are never summed with, ranked against or rendered beside the feet of "
+            "drawdown the other tables give: a flow and a water level are different physical quantities and "
+            "a reader seeing 100 beside 189 in one list could not tell. " + GMA8_FLOW["what_a_flow_condition_is_not"]),
         "a_county_figure_and_an_area_figure_are_not_the_same_claim": (
             "county_scale rows are figures a management area adopted FOR THAT COUNTY. area_wide "
             "rows are one figure adopted for a whole area, attached to each county the area "

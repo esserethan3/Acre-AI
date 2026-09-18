@@ -9469,11 +9469,26 @@ check(_wfiles and not _wf.undeclared(_wfdecl),
       f"declaration or by another declaration's also_files ({_wf.undeclared(_wfdecl)})")
 # A DECLARATION IS AN ACQUISITION, A FILE IS A FILE, and the two counts are
 # allowed to differ — the GWDB download is one pull in seven files. What is not
-# allowed is a file nobody declared, which is what the difference used to hide.
-check(len(_wfdecl) < len(_wfiles)
-      and sum(len(d.get("also_files") or ()) for d in _wfdecl.values()) == len(_wfiles) - len(_wfdecl),
-      f"the {len(_wfiles) - len(_wfdecl)} files beyond the {len(_wfdecl)} declarations are exactly the "
-      f"ones the declarations list as also_files")
+# allowed is a file nobody declared, or a file two declarations both claim,
+# which would report one source as two.
+#
+# NOT AN ARITHMETIC IDENTITY. An earlier version asserted that also_files
+# exactly accounts for the difference between the two counts. That held here and
+# failed in CI, where six of the estate's files are gitignored and simply are not
+# on disk — a test that passes only on the machine that wrote it.
+_wfcover = {}
+for _wfname, _wfd in _wfdecl.items():
+    for _wfpath in [_wfname] + list((_wfd or {}).get("also_files") or ()):
+        _wfcover.setdefault(_wfpath, []).append(_wfname)
+        _wfcover.setdefault(os.path.basename(_wfpath), []).append(_wfname)
+_wfdouble = sorted({f for f in _wfiles
+                    if len({d for d in (_wfcover.get(f) or _wfcover.get(os.path.basename(f)) or [])}) > 1})
+check(not _wfdouble,
+      f"no store file is claimed by two declarations, which would report one acquisition as two "
+      f"({_wfdouble})")
+check(any((d or {}).get("also_files") for d in _wfdecl.values()),
+      "at least one acquisition declares the sibling files it lands as, rather than each file "
+      "pretending to be its own source")
 # A store file with no declaration must STOP the page, not be left off it.
 check(_wf.undeclared({k: v for k, v in _wfdecl.items() if k != "gwdb/gwdb.meta.json"}),
       "dropping a declaration leaves its files undeclared, which is what the builder refuses on")

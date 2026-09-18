@@ -65,6 +65,13 @@ DATASETS = (   # key, label, store file, how the county is found
     ("outfalls", "TCEQ outfalls", "outfalls.json", "county field"),
     ("dmr_outfalls", "outfalls with FY reported flow", "dmr_flows.json via outfalls", "county field"),
     ("permit_flow_outfalls", "outfalls with a design flow", "npdes_permits.json via outfalls", "county field"),
+    # RESEARCHED VERSUS FOUND. Every county has the full weekly record, so the
+    # first column is a 254 that means only "the record was read". The second is
+    # the finding: counties that have actually spent a quarter of the last
+    # twenty-six years at severe drought or worse.
+    ("drought_history_weeks", "weekly Drought Monitor maps held", "drought_history.json", "county FIPS"),
+    ("drought_D2_quarter_of_weeks", "counties at severe drought or worse in >= 25% of weeks",
+     "drought_history.json", "county FIPS"),
     ("gauges", "USGS stream gauges", "gauges.json", "point"),
     # SEPARATE AGAIN, FOR THE SAME REASON AS THE WATER LEVELS. A county with a
     # gauge is not a county that knows what its river is doing: most gauges hold
@@ -283,6 +290,15 @@ def count(cs: Counties) -> tuple[dict, dict]:
             add("dmr_outfalls", n)
         if pid and (permits.get(pid) or {}).get("design_flow_mgd") is not None:
             add("permit_flow_outfalls", n)
+    d = _load("drought_history.json")
+    for row in ((d or {}).get("counties") or {}).values():
+        n = cs.named(row.get("county"))
+        f = row.get("full") or {}
+        add("drought_history_weeks", n, f.get("weeks") or 0)
+        if (f.get("share_at_or_worse") or {}).get("D2", 0) >= 0.25:
+            add("drought_D2_quarter_of_weeks", n)
+    if not d:
+        notes["drought_history_weeks"] = "store absent"
     d = _load("gauges.json")
     for g in (d or {}).get("gauges", []):
         n = cs.at(g.get("lat"), g.get("lon"))

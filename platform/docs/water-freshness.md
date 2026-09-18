@@ -14,7 +14,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 |---|---:|---|
 | NO_DATE | 3 | the store records no date to measure from |
 | UNDECLARED | 19 | no cadence established for the source yet — the interval is a default, not a finding |
-| FRESH | 34 | rechecked inside its interval |
+| FRESH | 35 | rechecked inside its interval |
 | ONE_OFF | 5 | a closed archive; never stale, only superseded |
 | DERIVED | 1 | built here from the other stores |
 
@@ -50,6 +50,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `district_rule_passages.json` | FRESH | a district republishes its rules when its board amends them, on no common schedule | observed | — | 2026-09-17 | 1 | 180 |
 | `dmr_flows.json` | FRESH | a new fiscal-year file each year; the current year's file is revised as reports arrive | source states | — | 2026-09-16 | 2 | 90 |
 | `drought.json` | FRESH | weekly | source states | — | 2026-09-15 | 3 | 7 |
+| `drought_history.json` | FRESH | one new map a week | source states | — | 2026-09-18 | 0 | 90 |
 | `entity_pumpage.json` | FRESH | annual | observed | 2026-09-16 | 2026-09-16 | 2 | 90 |
 | `evaporation.json` | FRESH | monthly | source states | — | 2026-09-16 | 2 | 90 |
 | `flood_stages.json` | FRESH | changed when a gauge's categories are revised, not on a schedule | observed | — | 2026-09-16 | 2 | 180 |
@@ -95,7 +96,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 
 ## Cadences still to establish
 
-21 of 62. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
+21 of 63. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
 
 - `ccn_release.json` — PUC certificate of convenience and necessity releases
 - `district_fee_requests.json` — derived from district_fees.json and district_fee_docs.json; nothing is fetched or sent
@@ -159,6 +160,7 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 | `district_rule_passages.json` | `python3 platform/bulk/fetch_district_rules.py --build` |
 | `dmr_flows.json` | `python3 platform/bulk/build_dmr_flows.py --fy <year>` |
 | `drought.json` | `python3 platform/bulk/build_drought.py` |
+| `drought_history.json` | `python3 platform/bulk/build_drought_history.py` |
 | `entity_pumpage.json` | `python3 platform/bulk/build_entity_pumpage.py --fetch --build --check` |
 | `evaporation.json` | `python3 platform/bulk/build_evaporation.py` |
 | `flood_stages.json` | `python3 platform/bulk/build_floodstages.py` |

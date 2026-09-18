@@ -2,14 +2,14 @@
  "meta": {
   "version": "water-gaps-2",
   "built": "2026-09-18",
-  "datasets": 64,
+  "datasets": 65,
   "by_state": {
    "NOT_APPLICABLE": 34,
+   "MEASURE": 13,
    "COMPLETE": 12,
-   "MEASURE": 12,
    "PARTIAL": 6
   },
-  "stores_on_disk": 81,
+  "stores_on_disk": 82,
   "stores_no_module_reads": [
    "county_coverage.json",
    "gam_grids.json",
@@ -1146,9 +1146,9 @@
    "counties": 217,
    "records": 488,
    "state": "PARTIAL",
-   "gap": "acquisition",
-   "why": "Counted at district level rather than against 254: of the 101 authorities, 98 have a TWDB-approved management plan listed, all 98 were fetched, and 90 were READ. The 217 counties in this column are the ones those held plans reach. The outstanding work is therefore small and specific \u2014 3 authorities with no plan listed at all, and 8 whose plan was fetched but could not be read because the file is a scan whose text layer is a cover sheet.\n",
-   "next": "For the 8 fetched-but-unread plans the step is OCR, not another fetch: the PDFs are retained for exactly that reason and each row already carries the characters-per-page arithmetic that classified it as a scan. For the 3 with no plan listed, check whether TWDB lists one now before concluding the district has none. Do not collapse the counts \u2014 the store keeps LISTED, FETCHED, READ and RULES_EMBEDDED as four separate numbers so that treating a fetched plan as a read one is visible.\n",
+   "gap": "source_absence",
+   "why": "Counted at district level rather than against 254: of the 101 authorities, 98 have a TWDB-approved management plan listed, all 98 were fetched, and 90 were READ from the document's own text layer. The 217 counties in this column are the ones those 90 plans reach. THE EIGHT THAT COULD NOT BE READ NOW HAVE BEEN, by OCR, and they are counted in district_mgmt_plan_read_by_ocr rather than added here, because text a machine read off a picture is not the document's own text. What is left is three authorities with no plan listed at all.\n",
+   "next": "For the 3 with no plan listed, check whether TWDB lists one now before concluding the district has none \u2014 a plan a district still owes the Board is listed with no file and must never be counted as held. Do not collapse the counts: the store keeps LISTED, FETCHED, READ and RULES_EMBEDDED as four separate numbers and READ_BY_OCR as a fifth, so that treating a fetched plan as a read one, or an OCR'd one as a read one, stays visible.\n",
    "rendered_by": null,
    "stamped_by": [
     "fetch_district_mgmt_plans.py",
@@ -1176,6 +1176,24 @@
    "reaches_a_reader": true,
    "reaches_readers_through": null,
    "freshness": "FRESH"
+  },
+  {
+   "key": "district_mgmt_plan_read_by_ocr",
+   "label": "counties whose district's plan arrived as a SCAN and was read by OCR",
+   "store": "district_plan_ocr.json",
+   "counties": 30,
+   "records": 32,
+   "state": "MEASURE",
+   "gap": "source_absence",
+   "why": "Eight of the 98 plans held arrived as SCANS: the PDF has a text layer, but it is the cover sheet alone. Coastal Plains is 1,058 characters over 153 pages, and four carry exactly one character per page, so their bodies were pixels and nothing in them had ever been searched. All eight were rasterised a page at a time at 300 dpi and read by tesseract 5.3.4 \u2014 1,062 pages, 1.75 million characters, between 1,375 and 1,885 characters a page against the 100 this project calls read. Two of the eight were located by CONTENT HASH under filenames that do not match the fetcher's convention, and only the sha256 shows they are the right bytes. The 30 counties here are the ones those eight districts reach, and SIX of them \u2014 Edwards, Fisher, Jones, Real, Starr and Taylor \u2014 had no searchable plan from any district before this.\n",
+   "next": null,
+   "rendered_by": null,
+   "stamped_by": [
+    "ocr_mgmt_plans.py"
+   ],
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": null
   },
   {
    "key": "sso_reported",

@@ -189,19 +189,41 @@ datasets:
       the pass is keyed by parcel, and a soils cache with no parcels to attach to would summarise nothing.
   district_mgmt_plan_held:
     state: PARTIAL
-    gap: acquisition
+    gap: source_absence
     why: >
       Counted at district level rather than against 254: of the 101 authorities, 98 have a TWDB-approved
-      management plan listed, all 98 were fetched, and 90 were READ. The 217 counties in this column are
-      the ones those held plans reach. The outstanding work is therefore small and specific — 3 authorities
-      with no plan listed at all, and 8 whose plan was fetched but could not be read because the file is a
-      scan whose text layer is a cover sheet.
+      management plan listed, all 98 were fetched, and 90 were READ from the document's own text layer.
+      The 217 counties in this column are the ones those 90 plans reach. THE EIGHT THAT COULD NOT BE READ
+      NOW HAVE BEEN, by OCR, and they are counted in district_mgmt_plan_read_by_ocr rather than added here,
+      because text a machine read off a picture is not the document's own text. What is left is three
+      authorities with no plan listed at all.
     next: >
-      For the 8 fetched-but-unread plans the step is OCR, not another fetch: the PDFs are retained for
-      exactly that reason and each row already carries the characters-per-page arithmetic that classified
-      it as a scan. For the 3 with no plan listed, check whether TWDB lists one now before concluding the
-      district has none. Do not collapse the counts — the store keeps LISTED, FETCHED, READ and
-      RULES_EMBEDDED as four separate numbers so that treating a fetched plan as a read one is visible.
+      For the 3 with no plan listed, check whether TWDB lists one now before concluding the district has
+      none — a plan a district still owes the Board is listed with no file and must never be counted as
+      held. Do not collapse the counts: the store keeps LISTED, FETCHED, READ and RULES_EMBEDDED as four
+      separate numbers and READ_BY_OCR as a fifth, so that treating a fetched plan as a read one, or an
+      OCR'd one as a read one, stays visible.
+  district_mgmt_plan_read_by_ocr:
+    state: MEASURE
+    gap: source_absence
+    why: >
+      Eight of the 98 plans held arrived as SCANS: the PDF has a text layer, but it is the cover sheet
+      alone. Coastal Plains is 1,058 characters over 153 pages, and four carry exactly one character per
+      page, so their bodies were pixels and nothing in them had ever been searched. All eight were
+      rasterised a page at a time at 300 dpi and read by tesseract 5.3.4 — 1,062 pages, 1.75 million
+      characters, between 1,375 and 1,885 characters a page against the 100 this project calls read. Two
+      of the eight were located by CONTENT HASH under filenames that do not match the fetcher's
+      convention, and only the sha256 shows they are the right bytes. The 30 counties here are the ones
+      those eight districts reach, and SIX of them — Edwards, Fisher, Jones, Real, Starr and Taylor — had
+      no searchable plan from any district before this.
+    note: >
+      This is not a coverage deficiency and it is not the same evidence as a plan whose own text layer was
+      read. Tesseract misreads characters: in these very plans it turned "Fax:" into "Pax:", rendered one
+      district's e-mail two different ways on consecutive lines, and split a phone number mid-digit. The
+      embedded-rules detector was re-run on the OCR text and found no rulebook in any of the eight, which
+      is the right answer at least for Coke County, whose contents page lists "Appendix D - District Rules"
+      while the body's Appendix D is a methodology section. Nothing here reaches
+      data/water/district_rules.yaml, which takes a quoted rule number read by a person.
   district_rules_inside_the_plan:
     state: MEASURE
     why: >

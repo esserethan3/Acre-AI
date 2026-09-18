@@ -268,6 +268,12 @@ stores:
     basis: source states
     recheck_days: 120
     builder: "python3 platform/bulk/read_district_fee_docs.py --build"
+  district_plan_ocr.json:
+    source: the eight management plans that arrived as scans, read by OCR from the PDFs held here
+    source_cadence: "it turns over when a district files a new plan, which Texas Water Code 36.1072 puts on a five-year readoption cycle; a re-run is only needed when fetch_district_mgmt_plans.py holds a plan it could not read"
+    basis: observed
+    recheck_days: 180
+    builder: "python3 platform/bulk/ocr_mgmt_plans.py --build"
   district_orders.json:
     source: groundwater district board resolutions and temporary orders, read from each district's own site
     source_cadence: "boards act between rulemakings; there is no feed and no schedule"

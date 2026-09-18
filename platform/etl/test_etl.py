@@ -16963,6 +16963,50 @@ check("DEPOSITS AND FEE SCHEDULE" in _fay.get("the_document_describes_itself_as"
 check("Van Dresar" not in json.dumps(_fsd),
       "  while the person who last saved it is dropped: a name is not evidence about water")
 
+# ---------------------------------------------------------------- eight plans that arrived as scans, and the count that must not merge
+# Their text layer is a cover sheet: Coastal Plains is 1,058 characters over 153
+# pages, so its body had never been searched. OCR recovered all eight. What must
+# hold is that the recovery is not passed off as a reading: text a machine read
+# off a picture is not the document's own text.
+_ocr = json.load(open(os.path.join(_REPO, "data", "water", "district_plan_ocr.json"), encoding="utf-8"))
+_om, _od = _ocr["meta"], _ocr["districts"]
+check(_om["unread_plans_in_the_fetcher"] == 8 and _om["pdf_located"] == 8 and _om["read_by_ocr"] == 8,
+      f"all 8 unread plans were located and read by OCR ({_om['pdf_located']}, {_om['read_by_ocr']})")
+_byhash = [n for n, r in _od.items() if "content hash" in r.get("how_the_pdf_was_identified", "")]
+check(len(_byhash) == 2,
+      f"  2 were found by CONTENT HASH under a filename that does not match the convention ({len(_byhash)})")
+check(all("sha256" in r.get("how_the_pdf_was_identified", "") or "content hash" in
+          r.get("how_the_pdf_was_identified", "") for r in _od.values()),
+      "  and every one of the eight was identified by its sha256, never by its name")
+check(all(r["chars_per_page"] >= _ocr["meta"]["dpi"] / 300 * 100 for r in _od.values()),
+      "  every plan came back over the density this project calls read")
+
+# THE FIFTH COUNT IS SEPARATE. The fetcher's own store must be untouched by this.
+_mp = json.load(open(os.path.join(_REPO, "data", "water", "district_mgmt_plans.json"),
+                     encoding="utf-8"))
+check(_mp["meta"]["plan_read"] == 90 and _mp["meta"]["plan_fetched"] == 98,
+      f"  the fetcher still counts 90 read of 98 fetched ({_mp['meta']['plan_read']})")
+check(all(not _mp["districts"][n].get("read") for n in _od),
+      "  and none of the eight has become `read` there: OCR is a fifth count, not a promotion")
+check("has not had its text layer read" in _om["read_by_ocr_is_a_fifth_count"],
+      "  the store says so in its own words")
+check(all("guessed at by a machine" in r.get("what_read_by_ocr_means", "") for r in _od.values()),
+      "  and every row carries what OCR text is")
+check(all("rule number read by a person" in
+          r["rules_seen_in_the_ocr_text"]["nothing_here_encodes_a_rule"] for r in _od.values()),
+      "  nothing found in OCR text may reach district_rules.yaml")
+
+# The matrix counts it apart and does not add it to the held column.
+_ocr_cty = sum(1 for v in _cov.values() if v.get("district_mgmt_plan_read_by_ocr"))
+_held_cty = sum(1 for v in _cov.values() if v.get("district_mgmt_plan_held"))
+check(_ocr_cty == 30 and _held_cty == 217,
+      f"  30 counties reached by an OCR'd plan, 217 by a plan whose text layer was read "
+      f"({_ocr_cty}, {_held_cty})")
+_only = [c for c, v in _cov.items()
+         if v.get("district_mgmt_plan_read_by_ocr") and not v.get("district_mgmt_plan_held")]
+check(sorted(_only) == ["Edwards", "Fisher", "Jones", "Real", "Starr", "Taylor"],
+      f"  and six counties had no searchable plan from any district before this: {sorted(_only)}")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

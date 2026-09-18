@@ -1,0 +1,81 @@
+{
+ "meta": {
+  "built": "2026-09-18",
+  "every_order_carries_its_own_expiry": "an order without a termination condition is not recorded as in force. Each entry carries adopted, effective, the termination test in the district's own terms, and an outside date where the order names one, so a reader can tell whether it still binds without re-reading the document.",
+  "orders": 1,
+  "status_is_as_read_not_as_of_today": "status_as_read is what the document said on the date it was read. It is not a live check. An order whose termination depends on a condition \u2014 a drought stage lifting, a rulemaking completing \u2014 can end without any further publication, so the clause always names the test and the read date rather than asserting a present state.",
+  "three_quantities_stay_apart": "authorized production (what a permit allows), reported pumping (what was withdrawn), and modeled planning quantities (MAG, DFC) are different numbers from different processes. An order that suspends the ISSUING of authorizations changes none of the three; it changes whether a new one can be obtained.",
+  "version": "district-orders-1",
+  "what_this_is": "TEMPORARY BOARD ORDERS AND RESOLUTIONS of groundwater conservation districts \u2014 the actions a board takes between rulemakings that change what an applicant can actually do TODAY. They are kept in their own store, never merged into district_rules.yaml, because a rulebook and a dated temporary order are different things with different lifetimes: the rulebook says what the rules are, an order says what the board is doing under them right now and when that stops."
+ },
+ "orders": [
+  {
+   "adopted": "2026-09-10",
+   "authority": [
+    "District Rule 3-1.4(E)",
+    "District Rule 3-1.6(A)(12)",
+    "District Rule 3-7.7(F)"
+   ],
+   "consequences_for_an_applicant": [
+    "a covered application and any fee tendered with it are RETURNED, with written notice of the basis and of the right to resubmit after termination",
+    "the Section 36.114 Texas Water Code deadlines are NOT triggered, because nothing becomes administratively complete",
+    "no right vests by reason of submitting a covered application during the term",
+    "an application submitted after termination is considered under the District Rules THEN IN EFFECT, which the District intends to be the more restrictive Pending Amendments"
+   ],
+   "counties": [
+    "Travis",
+    "Hays"
+   ],
+   "covered_applications": [
+    "Well Drilling Authorization for a new NONEXEMPT well",
+    "a new Production Permit",
+    "an amendment to a Production Permit to INCREASE authorized annual production",
+    "authorization under the Limited Production Permit general permit by rule (Rule 3-1.20.B)",
+    "an application proposing the drilling of a new Test Well (Rule 3-1.20.D)"
+   ],
+   "covered_where": "a well completed or proposed to be completed in ANY management zone of the District",
+   "district": "Barton Springs/Edwards Aquifer Conservation District",
+   "document_bytes": 698240,
+   "document_is_a_scan": true,
+   "document_pages": 7,
+   "document_sha256": "b7755b66c4d3e259cd842545ed171157ed90a89f67c6d6e149b0d80ad13bab31",
+   "does_not_affect": "wells exempt from permitting under Section 36.117 Texas Water Code and District Rule 3-1.3, and any existing permit or authorization",
+   "effective": "2026-09-10",
+   "effective_basis": "takes effect immediately upon adoption (paragraph 7)",
+   "exception": "the Board, and only the Board, may accept a covered application on a finding that delaying acceptance would create a threat to public health, safety or welfare; a person may request that consideration in writing at any time and it goes on the next regular Board agenda",
+   "how_the_text_was_read": "the PDF is a 7-page scanned bitonal CCITT image at 300 dpi and carries no text layer: pdftotext returns only the Docusign envelope id. Pages were rendered at 300 dpi and read with tesseract. Page 7, which carries the termination clause, returned nothing at --psm 6 and was re-read at --psm 3 and --psm 4, which agreed with each other. Every provision above was read from the rendered pages, not inferred from the notice page, which says only that a resolution was adopted.",
+   "is_a_new_rule": false,
+   "is_a_new_rule_basis": "the order states it 'does not adopt a new rule, but implements existing District Rules and directs the manner in which the General Manager shall refer covered applications to the Board'",
+   "kind": "interim permitting procedure \u2014 delay of acceptance and processing",
+   "no_automatic_renewal": "the order states no renewal or extension shall occur by operation of law, and the Board may terminate it earlier by subsequent order",
+   "not_covered": [
+    "registrations of and authorizations for wells EXEMPT from permitting",
+    "renewals of existing permits",
+    "change of ownership amendments",
+    "replacement wells that do not increase authorized production",
+    "amendments that do not increase authorized annual production, including reductions and retirements",
+    "plugging authorizations",
+    "aquifer test work plans, and aquifer test permits and tests on existing wells or on wells whose Well Drilling Authorization issued before the effective date",
+    "applications relating SOLELY to wells in the Saline Edwards Management Zone",
+    "any other application not proposing new production, an increase in production, or a new well",
+    "any application that was administratively complete before the effective date"
+   ],
+   "notice_published": "2026-09-17",
+   "order_no": "091026-01",
+   "outside_date": "2026-12-11",
+   "source_document_url": "https://bseacd.org/uploads/Resolution-091026-01.pdf",
+   "source_notice_url": "https://bseacd.org/2026/09/notice-of-resolution-and-order-no-091026-01-interim-permitting-procedures-during-stage-3-drought-and-rulemaking/",
+   "status_as_read": "IN FORCE on the read date",
+   "status_read_on": "2026-09-18",
+   "terminates_automatically_on_the_earliest_of": [
+    "the effective date of the Pending Amendments",
+    "the sixtieth consecutive day on which the District is in neither Stage 3 Exceptional Drought nor a Stage 4 Emergency Response Period",
+    "2026-12-11"
+   ],
+   "title": "A Resolution and Order establishing interim procedures for acceptance and processing of certain permit applications during Stage 3 Drought and pending completion of rulemaking to conform the District Rules to laws enacted by the 89th Texas Legislature",
+   "what_it_does": "The Board DELAYS the District's acceptance and processing of covered applications. The General Manager may not accept for filing, file, docket, review for administrative completeness or otherwise process one; only the Board may accept one. A covered application submitted during the term is not deemed filed or administratively complete for any purpose.",
+   "what_the_pending_amendments_would_add": "NOT YET ADOPTED and not encoded as rules here: Historical Trinity Production Permits for wells permitted before a date certain, and Conditional Trinity Production Permits subject to a production allowable per acre of contiguous controlled acreage, plus conforming changes for HB 1633 (consider unreasonable effects on registered exempt wells), HB 2078 (interim DFC values, joint-planning review) and HB 5560 (civil penalties). A proposed rule is not a rule.",
+   "why_the_board_acted": "the District is in a Stage 3 Exceptional Drought; the Board has published Pending Amendments it intends to adopt, which would establish Historical Trinity Production Permits and Conditional Trinity Production Permits limited by a production allowable per acre of contiguous controlled acreage; and the Board found that publication is reasonably likely to prompt an accelerated volume of applications filed in anticipation of those more restrictive limits, which would commit groundwater under rules the Board has formally proposed to replace"
+  }
+ ]
+}

@@ -3,7 +3,7 @@
   "built":"2026-09-18",
   "by_status":{
    "DERIVED":1,
-   "FRESH":35,
+   "FRESH":36,
    "NO_DATE":3,
    "ONE_OFF":5,
    "UNDECLARED":20
@@ -11,7 +11,7 @@
   "declarations":"data/water/freshness.yaml",
   "failures_read_from":"the fetchers' own manifests under data/water/raw/, which are not in git; where they are absent the failures recorded in this file at the last build are carried forward, so a checkout that never ran the fetchers reports the known gaps rather than none",
   "note":"published, retrieved and refreshed are three different dates and are never merged. A recheck interval is this platform's decision, not the source's promise.",
-  "stores":64
+  "stores":65
  },
  "stores":[
   {
@@ -349,7 +349,7 @@
    "basis":"undeclared",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_soil_water.py",
-   "bytes":5278137,
+   "bytes":5278206,
    "derived":false,
    "failures":{},
    "note":"",
@@ -563,6 +563,28 @@
    "store":"district_mgmt_plans.json",
    "superseded_by":"",
    "version":"district-mgmt-plans-2"
+  },
+  {
+   "age_days":0,
+   "basis":"source states",
+   "basis_note":"",
+   "builder":"hand-curated from the district's own document; see platform/docs/water-evidence.md",
+   "bytes":7931,
+   "derived":false,
+   "failures":{},
+   "note":"",
+   "one_off":false,
+   "present":true,
+   "published":"",
+   "recheck_days":60,
+   "refreshed":"2026-09-18",
+   "retrieved":"2026-09-18",
+   "source":"groundwater district board resolutions and temporary orders, read from each district's own site",
+   "source_cadence":"boards act between rulemakings; there is no feed and no schedule",
+   "status":"FRESH",
+   "store":"district_orders.json",
+   "superseded_by":"",
+   "version":"district-orders-1"
   },
   {
    "age_days":1,

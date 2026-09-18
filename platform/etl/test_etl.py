@@ -16102,6 +16102,99 @@ check('rec["parcel.soil_mukey"] = str(mukey)' in _sbs,
 check('rec.pop("parcel.soil_mukey", None)\n        rec.pop' not in _sbs,
       "  and no longer discards it on the stamped path")
 
+# ================================================================ district board orders: whether you can apply at all
+# The district rules answer "how much". A temporary board order can close the
+# application window entirely while those rules still read open, and that is the
+# more urgent fact for a buyer. The ways to get this wrong: merging an order
+# into the rulebook so an expired one outlives itself, asserting a present state
+# the document cannot support, or letting a suspension on ISSUING authorizations
+# read as a change to authorized production.
+print("district board orders")
+import importlib as _il_do
+_do = _il_do.import_module("districtorders")
+_dom = _do.meta()
+check(bool(_dom), "the district orders store loads")
+
+_dop = os.path.join(_REPO, "data", "water", "district_orders.json")
+if os.path.exists(_dop):
+    with open(_dop, encoding="utf-8") as _fh:
+        _dod = json.load(_fh)
+    _ords = _dod["orders"]
+    check(len(_ords) == _dom.get("orders"),
+          f"the meta's count matches the orders carried ({_dom.get('orders')} vs {len(_ords)})")
+    # AN ORDER WITHOUT AN EXPIRY IS NOT RECORDED AS IN FORCE. Every entry must
+    # carry the termination test in the district's own terms plus the dates a
+    # reader needs to judge it.
+    _bad = []
+    for _o in _ords:
+        for _k in ("district", "order_no", "adopted", "effective", "status_as_read", "status_read_on",
+                   "source_document_url", "terminates_automatically_on_the_earliest_of"):
+            if not _o.get(_k):
+                _bad.append((_o.get("order_no"), _k))
+        if _o.get("adopted") and _o.get("effective") and _o["effective"] < _o["adopted"]:
+            _bad.append((_o.get("order_no"), "effective before adopted"))
+    check(not _bad, f"every order carries its dates, its status basis, its source and its termination test ({_bad})")
+
+    # THE BSEACD ORDER, READ FROM THE DOCUMENT RATHER THAN THE NOTICE PAGE.
+    _bs = next((o for o in _ords if o["order_no"] == "091026-01"), None)
+    check(_bs is not None, "the BSEACD interim permitting order is recorded")
+    if _bs:
+        check(_bs["adopted"] == "2026-09-10" and _bs["notice_published"] == "2026-09-17",
+              f"  adopted 2026-09-10 and noticed 2026-09-17 ({_bs['adopted']}, {_bs['notice_published']})")
+        check(_bs["outside_date"] == "2026-12-11", f"  outside date 2026-12-11 ({_bs['outside_date']})")
+        check(len(_bs["terminates_automatically_on_the_earliest_of"]) == 3,
+              "  and all three termination conditions are carried, not just the calendar one")
+        check(_bs["is_a_new_rule"] is False and "does not adopt a new rule" in _bs["is_a_new_rule_basis"],
+              "  it is recorded as an order implementing existing rules, not as a new rule")
+        # THE EXEMPTION LIST IS THE PART A BUYER ACTS ON. An order that covered
+        # everything would be a different fact from one that leaves renewals,
+        # exempt wells and the Saline Edwards zone alone.
+        _nc = " | ".join(_bs["not_covered"]).lower()
+        for _must in ("exempt from permitting", "renewals", "saline edwards", "administratively complete"):
+            check(_must in _nc, f"  the untouched categories include {_must}")
+        _cov = " | ".join(_bs["covered_applications"]).lower()
+        check("new production permit" in _cov and "increase" in _cov and "test well" in _cov,
+              "  and the covered ones include a new permit, an increase and a test well")
+        check("36.114" in " ".join(_bs["consequences_for_an_applicant"]),
+              "  the Section 36.114 deadline consequence is recorded")
+        # PROVENANCE: the document is a scan and the record says how it was read.
+        check(_bs.get("document_is_a_scan") is True and "tesseract" in _bs.get("how_the_text_was_read", ""),
+              "  and the record states the document is a scan and how its text was obtained")
+        check(len(_bs.get("document_sha256") or "") == 64,
+              "  with the document's sha256 so the read can be replayed against the same file")
+
+# THE CLAUSE.
+_dc = _do.clause("Barton Springs/Edwards Aquifer Conservation District")
+check("board order 091026-01" in _dc and "DELAYS" in _dc,
+      "the clause names the order and says the acceptance is delayed")
+check("TEMPORARY BOARD ORDER, not a rule" in _dc,
+      "  and marks it a temporary order rather than a rule")
+check("changes none of authorized production, reported pumping or modelled planning volumes" in _dc,
+      "  and keeps the three quantities apart from the question it does answer")
+check("not a live check" in _dc and "2026-09-18" in _dc,
+      "  and states the status is as read on a date, not a live check")
+check("2026-12-11" in _dc, "  and gives the outside date a reader can check against a calendar")
+check(_do.clause("Hays Trinity Groundwater Conservation District") == ""
+      and _do.clause(None) == "" and _do.clause("Barton Springs") == "",
+      "  a district with no recorded order renders nothing, and a partial name never matches")
+
+# IT REACHES THE GROUNDWATER LINE, which is where the district is named.
+_gl = _slg.LINES["groundwater"]({"parcel.county": "Hays", "parcel.major_aquifer": "Trinity",
+                                 "parcel.gcd": "Barton Springs/Edwards Aquifer Conservation District"}) or ""
+check("board order 091026-01" in _gl, "the groundwater site line carries the order")
+_gl2 = _slg.LINES["groundwater"]({"parcel.county": "Hays", "parcel.major_aquifer": "Trinity",
+                                  "parcel.gcd": "Hays Trinity Groundwater Conservation District"}) or ""
+check("board order" not in _gl2, "  and a neighbouring district's line is untouched")
+
+# THE ORDER STAYS OUT OF THE RULEBOOK. Merging it would leave an expired order
+# sitting in district_rules.yaml after it lapsed.
+_dry = os.path.join(_REPO, "data", "water", "district_rules.yaml")
+if os.path.exists(_dry):
+    with open(_dry, encoding="utf-8") as _fh:
+        _drs = _fh.read()
+    check("091026-01" not in _drs,
+          "the temporary order is NOT written into district_rules.yaml, which holds standing rules")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

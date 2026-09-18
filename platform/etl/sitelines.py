@@ -43,6 +43,7 @@ import dfc                                                                 # noq
 import dfcreports                                                          # noqa: E402
 import gwdbwell                                                            # noqa: E402
 import soilwater                                                           # noqa: E402
+import districtorders                                                      # noqa: E402
 import aquifercondition                                                     # noqa: E402
 import gwcontam
 import outfalls
@@ -827,6 +828,13 @@ def groundwater_line(r: dict) -> str | None:
     bits = []
     if gcd and str(gcd).upper() != "NONE":
         bits.append(f"{gcd} permits wells")
+        # WHETHER YOU CAN APPLY AT ALL, before any question of how much. A
+        # district's per-acre rules answer "how much"; a temporary board order
+        # can close the application window entirely while those rules still
+        # read open, and that is the more urgent fact for a buyer.
+        _ord = districtorders.clause(gcd)
+        if _ord:
+            bits.append(_ord)
     elif gcd:
         bits.append("no groundwater district — wells under the rule of capture, no permit")
     if aq and str(aq).upper() != "NONE":

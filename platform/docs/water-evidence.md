@@ -1318,6 +1318,76 @@ eight dimension values while reporting different volumes occur in the
 source, so the report is summarising a finer record it does not export.
 No unique key is invented here to paper over that.
 
+## District board orders — whether you can apply at all, not how much
+
+**Source.** Each district's own published resolution. The first entry is the
+Barton Springs/Edwards Aquifer Conservation District's **Resolution and Order
+No. 091026-01**, adopted 10 September 2026 and noticed 17 September 2026
+(`data/water/district_orders.json`).
+
+**The gap this closed.** `district_rules.yaml` holds what a district's rules
+say. It cannot hold what a board is doing between rulemakings, and the two have
+different lifetimes. A buyer sizing a well against BSEACD's per-acre machinery
+would read rules that are entirely open while the District is not accepting the
+application at all. A production limit answers *how much*; an order like this
+answers *can I even apply*, and the second question can be closed while the
+first still reads open.
+
+**The document was a scan and OCR was the tool, not a blocker.** The resolution
+is seven pages of bitonal CCITT image at 300 dpi with no text layer —
+`pdftotext` returns only the Docusign envelope id. Pages were rendered at 300
+dpi and read with tesseract. Page 7, which carries the termination clause,
+returned nothing at `--psm 6`; re-read at `--psm 3` and `--psm 4` it came back
+cleanly and the two modes agreed. Every provision recorded was read from the
+rendered pages. The notice page says only that a resolution was adopted, and on
+its own would have supported none of it.
+
+**What the order does.** The Board delays the District's acceptance and
+processing of covered applications: the General Manager may not accept for
+filing, file, docket, review for administrative completeness or otherwise
+process one, and only the Board may accept one. A covered application is not
+deemed filed or administratively complete for any purpose, the Section 36.114
+Texas Water Code deadlines are not triggered, no right vests, and the
+application and any fee tendered are returned.
+
+**Covered**, in any management zone: a Well Drilling Authorization for a new
+nonexempt well; a new Production Permit; an amendment to increase authorized
+annual production; a Limited Production Permit under Rule 3-1.20.B; and an
+application proposing a new Test Well under Rule 3-1.20.D.
+
+**Not covered**, and this is the half a buyer acts on: exempt-well registrations
+and authorizations, renewals, change of ownership, replacement wells that do not
+increase production, amendments that do not increase production, plugging,
+aquifer tests on existing wells or on wells authorized before the effective
+date, applications relating solely to the **Saline Edwards Management Zone**,
+anything not proposing new production or a new well, and anything
+administratively complete before the effective date.
+
+**It terminates on its own**, automatically and without further Board action, on
+the earliest of the effective date of the Pending Amendments; the sixtieth
+consecutive day on which the District is in neither Stage 3 Exceptional Drought
+nor a Stage 4 Emergency Response Period; or **11 December 2026**. No renewal
+occurs by operation of law.
+
+**Status is as read, never as of today.** Two of those three conditions produce
+no publication when they fire, so the clause names the test and the read date
+and gives the outside date rather than asserting a present state. It is recorded
+IN FORCE as read on 18 September 2026.
+
+**It is not a rule and it is not in the rulebook.** The order says so itself —
+it "does not adopt a new rule, but implements existing District Rules" 3-1.4(E),
+3-1.6(A)(12) and 3-7.7(F). A test asserts the order number never appears in
+`district_rules.yaml`, because merging it would leave an expired order sitting
+among standing rules after it lapsed.
+
+**And it moves none of the three quantities.** Authorized production, reported
+pumping and modelled planning volumes come from different processes. Suspending
+the *issuing* of authorizations changes none of them; it changes whether a new
+one can be obtained. The Pending Amendments behind it — Historical and
+Conditional Trinity Production Permits, the latter limited per acre of
+contiguous controlled acreage — are recorded as **proposed and not adopted**,
+and nothing from them is encoded as a rule.
+
 ## Drought exposure — how often it is dry here, not whether it is dry now
 
 **Source.** The same US Drought Monitor county-statistics service that already

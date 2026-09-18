@@ -756,9 +756,39 @@ datasets:
       informal notices and reminders (SI*, EI*, about 237,000 rows) are correspondence and are not pulled,
       so an absence here is the absence of FORMAL action. The free-text comment column is never requested.
     next: >
-      Nothing to acquire for this column. VIOLATION_ENF_ASSOC (993,124 Texas rows) would tie each action to
-      its violations and is not pulled: the return-to-compliance date in pws_compliance.json already answers
-      whether a violation closed, and the clause reads the two stores side by side.
+      Nothing to acquire for this column. What each action was recorded AGAINST is now on every formal
+      action (see pws_formal_action_over_health_based_since_2020), so an order over an arsenic MCL and an
+      order over a missed report no longer read the same.
+  pws_formal_action_over_health_based_since_2020:
+    state: MEASURE
+    gap: source_absence
+    why: >
+      670 active systems in 187 counties whose formal action since 2020 was recorded against at least one
+      HEALTH-BASED violation. Every one of the 3,801 formal actions in the store now carries `over`: the
+      violations SDWIS itself associates with it (61,204 in all), how many are health-based and the named
+      contaminants — 2,477 actions over a health-based violation, 1,324 over monitoring, reporting or other
+      violations only, 0 unlinked. The most-cited health-based subjects on formal actions are TTHM (396 systems),
+      the Revised Total Coliform Rule (173), the Lead and Copper Rule (143 + 123 under the revisions), nitrate
+      (123), HAA5 (118) and arsenic (98); of 99 active systems' last boil-water orders, 98 are recorded
+      against a health-based violation (72 the Revised Total Coliform Rule, 22 the surface-water treatment
+      rule, 3 coliform, 1 nitrate).
+    note: >
+      THE LINK IS SDWIS'S OWN, NOT AN INFERENCE FROM DATES. Envirofacts serves it as VIOLATION_ENF_ASSOC
+      (993,124 Texas rows) but on 2026-09-18 answered its pages at 15–40 s each and then not at all past row
+      30,000 (a 300-second timeout), so the association is read from ECHO's bulk archive member
+      SDWA_VIOLATIONS_ENFORCEMENT.csv (15,432,737 national rows streamed out of the 270 MB compressed member,
+      1,066,543 Texas rows kept, 20 columns dropped unread for size, none of them a person). The two are extracts
+      of one SDWIS/FED database and spell the ids the same way: all 3,801 formal actions joined by enforcement
+      id, none needed the (pwsid, date, type) fallback, which is only ever taken when that composite is unique
+      in both extracts and is recorded on the action as `linked_by`. 58,027 of the 61,204 linked violations
+      (94.8%) are also in the Envirofacts VIOLATION projection pws_compliance reads; the rest are violations the
+      archive extract carries and the Envirofacts pull did not, a measured difference between two extracts,
+      not a join failure. A treatment-technique violation's "contaminant" is the rule it was under, in EPA's
+      words, and the clause prints it so. An action is the state's dated response, never a measurement of the water.
+    next: >
+      Nothing to acquire. The archive rows also carry VIOL_MEASURE, UNIT_OF_MEASURE and FEDERAL_MCL — the
+      measured value behind each MCL violation (e.g. arsenic 0.012 against 0.010 mg/L) — which pws_compliance
+      does not yet publish; that is the next chemistry the same cache can yield without another download.
   pws_boil_water_order_since_2020:
     state: MEASURE
     gap: source_absence
@@ -1147,9 +1177,9 @@ stores_outside_data_water:
   wells/wells.json:
     state: NOT_APPLICABLE
     why: >
-      TWDB's Submitted Driller's Reports: 804,780 wells, of which 563,927 carry a well report with no
-      plugging report, 116,733 carry both and 124,120 are plugging reports with no matching well report.
-      Completion dates run 1901 to 2025 and 124,120 records carry none. A driller's report is evidence
+      TWDB's Submitted Driller's Reports: 837,503 wells (pulled 2026-09-18), of which 588,336 carry a well report with no
+      plugging report, 122,093 carry both and 127,074 are plugging reports with no matching well report.
+      Completion dates run 1901 to 2026 and 127,074 records carry none. A driller's report is evidence
       that somebody drilled to a stated depth for a stated use on a stated date — not that a well exists
       on the ground today or still produces. wellstatus_bulk.py reads it to stamp the parcel; owner name
       and street address are withheld at ingestion. It is keyed by well, not by county.

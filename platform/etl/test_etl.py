@@ -18151,6 +18151,68 @@ if os.path.exists(_enm.PATH):
               1 for r in _ens.values() if r["active"] and (r.get("formal") or {}).get("hookup_or_extension_bans")),
           "a hook-up ban would print in capitals, and the count of them is recomputed from the systems")
     check("comment" not in json.dumps(_ens).lower(), "no comment text reaches any system record")
+    # WHAT EACH ACTION WAS FOR is SDWIS's own association of action to violation,
+    # streamed out of the archive member and filtered to Texas at the row; the
+    # columns the link does not need were dropped unread, and every action says
+    # HOW it was joined — by id, or by a composite unique in both extracts.
+    _eas = _ena.get("associations") or {}
+    check(_eas.get("member") == "SDWA_VIOLATIONS_ENFORCEMENT.csv" and int(_eas.get("rows_texas") or 0) >= 500_000
+          and int(_eas.get("rows_national") or 0) > int(_eas.get("rows_texas") or 0)
+          and {"PWSID", "VIOLATION_ID", "ENFORCEMENT_ID", "IS_HEALTH_BASED_IND", "CONTAMINANT_CODE"} <= set(_eas.get("columns_kept") or ())
+          and not (set(_eas.get("columns_kept") or ()) & set(_eas.get("columns_dropped_unread") or ())),
+          f"the association is the archive member's Texas rows ({int(_eas.get('rows_texas') or 0):,} of "
+          f"{int(_eas.get('rows_national') or 0):,}), with the dropped columns absent from what was kept")
+    check(all(((_o := (r.get("formal") or {}).get("latest", {}).get("over")) is None)
+              or (_o["linked_by"] in ("id", "date_and_type") if _o["violations"] else _o["linked_by"] is None)
+              for r in _ens.values())
+          and _enc["formal_actions_joined_by_id"] + _enc["formal_actions_joined_by_date_and_type"] + _enc["formal_actions_unlinked"]
+              == _enc["formal_actions"],
+          f"every linked action says how it was joined and the join methods partition the formal actions "
+          f"(id {_enc['formal_actions_joined_by_id']:,}, date-and-type {_enc['formal_actions_joined_by_date_and_type']:,}, "
+          f"unlinked {_enc['formal_actions_unlinked']:,})")
+    # EVERY FORMAL ACTION CARRIES `over`, and the three counts partition the
+    # formal count: over a health-based violation, over other violations only,
+    # or linked to nothing — never an action over nothing.
+    check(all((_f := r.get("formal")) is None
+              or (_f["over_health_based"] + _f["over_other_violations_only"] + _f["unlinked"] == _f["count"]
+                  and _f["over_health_based_since_recent"] <= min(_f["over_health_based"], _f["since_recent"])
+                  and _f["latest"]["over"]["health_based"] <= _f["latest"]["over"]["violations"]
+                  and all(k["last_over"]["health_based"] <= k["last_over"]["violations"]
+                          for k in (_f.get("boil_water_orders"), _f.get("orders_with_penalty"),
+                                    _f.get("orders_without_penalty"), _f.get("notices_of_violation")) if k))
+              for r in _ens.values()),
+          "over-health-based, over-other-only and unlinked partition every system's formal actions, and health-based never exceeds linked")
+    check(_enc["formal_actions_over_a_health_based_violation"] == sum((r.get("formal") or {}).get("over_health_based", 0) for r in _ens.values())
+          and _enc["formal_actions_unlinked"] == sum((r.get("formal") or {}).get("unlinked", 0) for r in _ens.values())
+          and _enc["formal_actions_over_a_health_based_violation"] + _enc["formal_actions_over_other_violations_only"]
+              + _enc["formal_actions_unlinked"] == _enc["formal_actions"],
+          f"the headline linkage counts are recomputed from the systems ({_enc['formal_actions_over_a_health_based_violation']:,} over a "
+          f"health-based violation, {_enc['formal_actions_unlinked']:,} unlinked)")
+    # THE COUNTY ROLLUP'S over-health-based column is the active systems rolled up.
+    _enh = {}
+    for _r in _ens.values():
+        if _r["active"] and (_r.get("formal") or {}).get("over_health_based_since_recent"):
+            for _c in _r["counties"]:
+                _enh[_c] = _enh.get(_c, 0) + 1
+    check(all(_enb[c]["active_systems_with_a_formal_action_over_health_based_since_recent"] == _enh.get(c, 0)
+              and _enb[c]["active_systems_with_a_formal_action_over_health_based_since_recent"]
+                  <= _enb[c]["active_systems_with_a_formal_action_since_recent"] for c in _enb),
+          "the county over-health-based count is exactly the active systems rolled up and never exceeds the formal count")
+    # THE CLAUSE says which: a contaminant when the record links one, the refusal when it links nothing.
+    _eh = next(k for k, r in _ens.items() if (r.get("formal") or {}).get("latest", {}).get("over", {}).get("health_based")
+               and r["formal"]["latest"]["over"].get("contaminants"))
+    check("of them HEALTH-BASED: " in _enm.clause(_eh) and "recorded against a HEALTH-BASED violation" in _enm.clause(_eh)
+          and "not an inference from dates" in _enm.clause(_eh),
+          "an action the record links to a health-based violation names the contaminant and says the link is SDWIS's own")
+    _eu = next((k for k, r in _ens.items() if (r.get("formal") or {}).get("latest", {}).get("over", {}).get("violations") == 0), None)
+    check(_eu is None or "with no violation linked to it in the record" in _enm.clause(_eu),
+          "an action with no association row is printed as unlinked, never as an action over nothing")
+    _ep = next((k for k, r in _ens.items() if (r.get("formal") or {}).get("latest", {}).get("over", {}).get("violations")
+                and not r["formal"]["latest"]["over"].get("health_based")), None)
+    check(_ep is None or "none of them health-based" in _enm.clause(_ep),
+          "an action linked only to monitoring, reporting or other violations says so")
+    check("recorded against a health-based violation" in _enm.county_clause(next(c for c in _enb if _enb[c]["active_systems_with_a_formal_action"])),
+          "the county clause carries the over-health-based count")
 else:
     print("  (data/water/pws_enforcement.json absent — the enforcement checks need the built store)")
 

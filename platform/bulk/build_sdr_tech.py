@@ -1,7 +1,7 @@
 """The technical tables of TWDB's Submitted Drillers Reports database →
 data/water/sdr_tech.json.
 
-The platform already holds the SDR *well point* inventory — 804,780
+The platform already holds the SDR *well point* inventory — 837,503
 locations with depth, use and completion date (build_wells.py). This
 takes the technical tables beside it, which the point inventory drops:
 

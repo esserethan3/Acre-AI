@@ -49,7 +49,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `water_districts.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-17 | 1 | 180 |
 | `water_rights.json` | UNDECLARED | undeclared | undeclared | 2026-09-14 | 2026-09-15 | 3 | 180 |
 | `watershed_plans.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-17 | 1 | 180 |
-| `wells/wells.meta.json` | UNDECLARED | continuous | undeclared | — | 2026-09-09 | 9 | 120 |
+| `wells/wells.meta.json` | UNDECLARED | continuous | undeclared | — | 2026-09-18 | 0 | 120 |
 | `bracs.json` | FRESH | study by study, as BRACS completes an aquifer | source states | — | 2026-09-16 | 2 | 365 |
 | `designstorm.meta.json` | FRESH | republished when NOAA revises an Atlas 14 volume | source states | — | 2026-09-16 | 2 | 365 |
 | `district_fee_schedules.json` | FRESH | a fee schedule is usually adopted for a fiscal year, so a district that publishes one replaces it annually; several of those held state their own effective and expiry dates, and one expires 2027-09-30 | source states | — | 2026-09-18 | 0 | 120 |

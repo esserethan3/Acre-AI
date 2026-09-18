@@ -2,10 +2,10 @@
  "meta": {
   "version": "water-gaps-2",
   "built": "2026-09-18",
-  "datasets": 92,
+  "datasets": 93,
   "by_state": {
    "NOT_APPLICABLE": 34,
-   "MEASURE": 31,
+   "MEASURE": 32,
    "COMPLETE": 21,
    "PARTIAL": 6
   },
@@ -1693,7 +1693,26 @@
    "state": "MEASURE",
    "gap": "source_absence",
    "why": "829 active public water systems with a FORMAL enforcement action recorded in SDWIS since 2020, in 201 counties; 1,286 active systems carry one at any date (2016\u20132026). The store holds 3,801 formal actions and 67,009 recorded outcomes on 6,696 systems, every type named from EPA's reference member (82 action types): formal notices of violation, administrative orders with and without a penalty, boil-water orders, hook-up or extension bans, court actions; compliance achieved, variances and waivers, unresolved.\n",
-   "next": "Nothing to acquire for this column. VIOLATION_ENF_ASSOC (993,124 Texas rows) would tie each action to its violations and is not pulled: the return-to-compliance date in pws_compliance.json already answers whether a violation closed, and the clause reads the two stores side by side.\n",
+   "next": "Nothing to acquire for this column. What each action was recorded AGAINST is now on every formal action (see pws_formal_action_over_health_based_since_2020), so an order over an arsenic MCL and an order over a missed report no longer read the same.\n",
+   "rendered_by": [
+    "pwsenforcement.py",
+    "sitelines.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "pws_formal_action_over_health_based_since_2020",
+   "label": "of those, systems whose formal action since 2020 is recorded against at least one HEALTH-BASED violation in SDWIS's own action-to-violation association \u2014 as against actions over monitoring, reporting or other violations, or actions the record links to nothing",
+   "store": "pws_enforcement.json",
+   "counties": 187,
+   "records": 670,
+   "state": "MEASURE",
+   "gap": "source_absence",
+   "why": "670 active systems in 187 counties whose formal action since 2020 was recorded against at least one HEALTH-BASED violation. Every one of the 3,801 formal actions in the store now carries `over`: the violations SDWIS itself associates with it (61,204 in all), how many are health-based and the named contaminants \u2014 2,477 actions over a health-based violation, 1,324 over monitoring, reporting or other violations only, 0 unlinked. The most-cited health-based subjects on formal actions are TTHM (396 systems), the Revised Total Coliform Rule (173), the Lead and Copper Rule (143 + 123 under the revisions), nitrate (123), HAA5 (118) and arsenic (98); of 99 active systems' last boil-water orders, 98 are recorded against a health-based violation (72 the Revised Total Coliform Rule, 22 the surface-water treatment rule, 3 coliform, 1 nitrate).\n",
+   "next": "Nothing to acquire. The archive rows also carry VIOL_MEASURE, UNIT_OF_MEASURE and FEDERAL_MCL \u2014 the measured value behind each MCL violation (e.g. arsenic 0.012 against 0.010 mg/L) \u2014 which pws_compliance does not yet publish; that is the next chemistry the same cache can yield without another download.\n",
    "rendered_by": [
     "pwsenforcement.py",
     "sitelines.py"
@@ -1955,7 +1974,7 @@
    "in_the_county_matrix_as": null,
    "state": "NOT_APPLICABLE",
    "gap": null,
-   "why": "TWDB's Submitted Driller's Reports: 804,780 wells, of which 563,927 carry a well report with no plugging report, 116,733 carry both and 124,120 are plugging reports with no matching well report. Completion dates run 1901 to 2025 and 124,120 records carry none. A driller's report is evidence that somebody drilled to a stated depth for a stated use on a stated date \u2014 not that a well exists on the ground today or still produces. wellstatus_bulk.py reads it to stamp the parcel; owner name and street address are withheld at ingestion. It is keyed by well, not by county.\n",
+   "why": "TWDB's Submitted Driller's Reports: 837,503 wells (pulled 2026-09-18), of which 588,336 carry a well report with no plugging report, 122,093 carry both and 127,074 are plugging reports with no matching well report. Completion dates run 1901 to 2026 and 127,074 records carry none. A driller's report is evidence that somebody drilled to a stated depth for a stated use on a stated date \u2014 not that a well exists on the ground today or still produces. wellstatus_bulk.py reads it to stamp the parcel; owner name and street address are withheld at ingestion. It is keyed by well, not by county.\n",
    "next": null,
    "rendered_by": null,
    "stamped_by": [

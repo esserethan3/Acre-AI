@@ -267,6 +267,19 @@ stores:
       An inventory, never a capacity. SDWIS carries no design flow; the design
       capacities sit in TCEQ's Drinking Water Viewer, which is reCAPTCHA-gated
       with no bulk export and is recorded as a blocker rather than worked around.
+  municipal_intake.json:
+    source: "TWDB Historical Municipal Water Intake Report for Public Water Systems"
+    source_cadence: annual
+    basis: source states
+    basis_note: >-
+      A survey year is added once the water use survey for that year is finalised;
+      the report currently reaches 2025, a year ahead of the categorical report.
+    recheck_days: 180
+    builder: "python3 platform/bulk/build_municipal_intake.py --force"
+    note: >-
+      The only monthly water figure in the estate. Intake is what customers used
+      plus losses, never a capacity, and a record more than two years behind the
+      report's newest year is kept but never used to describe a system.
   pws_connections.json:
     source: "TWDB Historical Categorical Connections and Volumes by Public Water System"
     source_cadence: annual

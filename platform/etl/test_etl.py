@@ -8621,10 +8621,12 @@ import pwsfacilities as _pf0                                          # noqa: E4
 _pf0_path = _pf0.PATH; _pf0.PATH = os.path.join(os.path.dirname(_pf0_path), "no-such-facilities.json"); _pf0.reload()           # and has a real SDWIS facility inventory
 import pwsconnections as _pc0                                         # noqa: E402
 _pc0_path = _pc0.PATH; _pc0.PATH = os.path.join(os.path.dirname(_pc0_path), "no-such-connections.json"); _pc0.reload()          # and files TWDB's categorical report
+import municipalintake as _mi0                                        # noqa: E402
+_mi0_path = _mi0.PATH; _mi0.PATH = os.path.join(os.path.dirname(_mi0_path), "no-such-intake.json"); _mi0.reload()               # and files TWDB's monthly intake report
 _pwl1 = _slg.LINES["water_system"]({"location.lat": 30.1, "location.lon": -97.9, "parcel.water_ccn": "10001"})
 _pwr0.PATH = _pwr0_path; _pwr0.reload(); _wl0.PATH = _wl0_path; _wl0.reload(); _uc0.PATH = _uc0_path; _uc0.reload()
 _cv0.PATH = _cv0_path; _cv0.reload(); _pf0.PATH = _pf0_path; _pf0.reload()
-_pc0.PATH = _pc0_path; _pc0.reload()
+_pc0.PATH = _pc0_path; _pc0.reload(); _mi0.PATH = _mi0_path; _mi0.reload()
 check(_pwl1.startswith("water system: the centroid lies inside the mapped service area of TX0220001 CITY OF ALPINE, boundary updated 2025-08-18 — SDWIS: community system, groundwater, 6,035 served, 2,911 connections (TWDB water service boundaries, provisional, read 2026-09-16; SDWIS read 2026-09-16) — where the utility reports serving")
       and "not a will-serve commitment, not an available-capacity figure and not a tap" in _pwl1 and "water CCN (10001) is the right to serve" in _pwl1 and "owner" not in _pwl1.lower(),
       f"the line names the system, its inventory, the dates and what the map is not: {_pwl1}")
@@ -9503,6 +9505,64 @@ check(all(_wf._meta(os.path.join(_wf.ROOT, "data", f)).get("retrieved")
                     "wells/wells.meta.json")),
       "a *.meta.json IS the metadata and is read whole — reading it for a 'meta' key reported four "
       "acquisitions as dateless while their dates sat in the file")
+
+# ------------------------------------- the only monthly water figure, and the zero that is not a default
+print("build_municipal_intake / municipalintake: peak against average, and a stale filing that is refused")
+import municipalintake as _mi                                        # noqa: E402
+
+if os.path.exists(_mi.PATH):
+    _mid = json.load(open(_mi.PATH, encoding="utf-8"))
+    _mie, _mic = _mid["entities"], _mid["meta"]["counts"]
+    # `x or 99` IS NOT A DEFAULT. Zero years behind is the most current a record
+    # can be, and the first builder counted 47 recent entities where there are
+    # 4,111 because `0 or 99` is 99. Both sides now check None explicitly, and
+    # this asserts the count against a recomputation that cannot make that slip.
+    _mirec = [r for r in _mie.values()
+              if r["years_behind_the_newest_report"] is not None
+              and r["years_behind_the_newest_report"] <= _mi.RECENT_YEARS]
+    check(_mic["entities_whose_latest_year_is_within_two_of_the_newest"] == len(_mirec)
+          and len(_mirec) > 1000,
+          f"the recent-entity count is the number of records within two years of the newest, INCLUDING "
+          f"the ones that are zero years behind ({len(_mirec):,})")
+    check(_mi.is_recent({"years_behind_the_newest_report": 0})
+          and _mi.is_recent({"years_behind_the_newest_report": 2})
+          and not _mi.is_recent({"years_behind_the_newest_report": 3})
+          and not _mi.is_recent({"years_behind_the_newest_report": None})
+          and not _mi.is_recent({}),
+          "zero years behind is current, three is not, and an absent figure is not current either")
+    # THE RATIO IS AGAINST THE MONTHS THAT REPORTED. A system filing eight months
+    # would otherwise show a peaking factor inflated by the four it did not file.
+    _mibad = [sn for sn, r in _mie.items()
+              if r["peaking_factor"] and r["months_reported"]
+              and abs(r["peaking_factor"]
+                      - round(r["peak_month_gallons"]
+                              / (sum(r["months_gallons"]) / r["months_reported"]), 2)) > 0.011]
+    check(not _mibad,
+          f"every peaking factor is the peak over the mean of the months that reported, not over a "
+          f"twelfth of the year ({len(_mibad)} disagree)")
+    check(all(r["months_reported"] == sum(1 for m in r["months_gallons"] if m) for r in _mie.values()),
+          "the reported-month count is the months carrying a figure, counted not assumed")
+    # A STALE FILING IS REFUSED, NOT RENDERED.
+    _mistale = next((p for p, sn in
+                     ((pid, s2) for s2, pid in _mid["survey_no_to_pwsid"].items())
+                     if not _mi.is_recent(_mie.get(sn) or {})), None)
+    check(_mistale and "too old to describe how its year runs now" in _mi.clause(_mistale)
+          and "kept and dated, not used" in _mi.clause(_mistale),
+          "a system whose last filing is stale is named and dated rather than described")
+    _mifresh = next((p for p, sn in
+                     ((pid, s2) for s2, pid in _mid["survey_no_to_pwsid"].items())
+                     if _mi.is_recent(_mie.get(sn) or {}) and (_mie[sn].get("peaking_factor") or 0) >= 2),
+                    None)
+    _micl = _mi.clause(_mifresh) if _mifresh else ""
+    check(_mifresh and "INTAKE, NOT CAPACITY" in _micl
+          and "records demand rather than a limit" in _micl
+          # THE PEAK IS NOT ASSUMED TO BE SUMMER: 277 recent systems peak in
+          # January and 725 in October, so the sentence names the month.
+          and "summer" not in _micl.lower(),
+          f"a peaked system's clause refuses the capacity reading and never calls the peak a summer "
+          f"({_micl[:70]})")
+    check(_mi.clause("TX9999999") == "",
+          "a system the crosswalk does not carry renders nothing rather than a default")
 
 # ------------------------------------- who the utility already serves, and TWDB's own identifier bridge
 print("build_pws_connections / pwsconnections: a crosswalk nobody had to guess at, and the industrial column")

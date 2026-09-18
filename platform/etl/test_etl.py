@@ -15375,6 +15375,82 @@ for _n in ("Clear Fork GCD", "Starr County GCD"):
     check("cannot be determined from this document" in (_e.get("a_newer_version_may_exist_and_is_not_held") or ""),
           f"  {_n}: and currency is left open rather than claimed, there being no district site to check")
 
+# ================================================================ Hudspeth and Culberson: the plan names the website
+# The last two unread authorities that were not refusals. TWDB lists no site for
+# Hudspeth and the COUNTY's site for Culberson; each district's own management
+# plan prints its real address. Hudspeth's plan had already been read here with
+# that sentence unnoticed, because it incorporates its rules BY REFERENCE and
+# the reader was looking for rule text.
+_hu = _ruls.get("Hudspeth County UWCD No. 1") or {}
+check(bool(_hu), "Hudspeth County UWCD No. 1 is encoded in district_rules.yaml")
+check(_hu.get("status") == "PARTIAL" and _hu.get("production_limit_afy_per_acre") is None
+      and (_hu.get("why_no_scalar") or ""),
+      f"  PARTIAL with a null scalar and a stated reason (got {_hu.get('status')})")
+# THE STEP FUNCTION. Four figures, and the one a new project gets is the low one.
+_bp = _hu.get("by_permit_class_afy_per_acre") or {}
+check(_bp.get("validation_permit_historic_irrigation_above_3570ft") == 4.0
+      and _bp.get("validation_permit_historic_irrigation_below_3560ft") == 3.0
+      and _bp.get("operating_permit_qualified_land_above_3580ft") == 0.5
+      and _bp.get("operating_permit_qualified_land_at_or_below_3580ft") == 0.0,
+      f"  the allocation ladder carries all four tiers ({sorted(_bp.values())})")
+# A NEW BUYER IS NOT A HISTORIC-USE HOLDER. Confusing the two overstates the
+# available water six- to eightfold, or by infinity when the low tier is zero.
+_nf = _hu.get("THE_NEW_PROJECT_FIGURE_IS_THE_LOW_ONE_AND_IT_CAN_BE_ZERO") or ""
+check("Operating Permit" in _nf and "zero" in _nf.lower(),
+      "  and the entry says a new project takes the Operating Permit figure, which can be zero")
+# The live tier comes from District notices, not from the rules, and must carry
+# its date or it is a number with no shelf life.
+check("3,548.9" in (_hu.get("what_the_district_says_the_level_is_now") or "")
+      and "date of the notice" in (_hu.get("a_caution_on_the_two_documents") or ""),
+      "  the current elevation is recorded with the caution that notice figures carry their date")
+check("0 acres Suspended" in (_hu.get("no_acreage_is_in_suspended_or_qualified_status") or ""),
+      "  and the Rule 6.14(e) notice is quoted, which is what selects the Operating Permit branch")
+# Spacing is UNREAD, not absent. Saying nothing would read as "no spacing rule".
+check("UNREAD rather than absent" in (_hu.get("what_was_read_and_what_was_not") or ""),
+      "  spacing is recorded as unread rather than absent")
+
+_cu = _ruls.get("Culberson County GCD") or {}
+check(bool(_cu), "Culberson County GCD is encoded in district_rules.yaml")
+check(_cu.get("status") == "PARTIAL" and _cu.get("production_limit_afy_per_acre") is None,
+      f"  PARTIAL with a null scalar (got {_cu.get('status')})")
+# The negative is MEASURED, not impressionistic — that is what makes it usable.
+_ws = _cu.get("why_no_scalar") or ""
+check("105 pages" in _ws and "do not occur once" in _ws,
+      "  the absence of any acreage basis is stated as a measured search over the whole document")
+# The Southern Trinity pattern: a new permit is cut first, and to zero.
+check("entirely curtailed" in (_cu.get("a_new_permit_is_FIRST_IN_LINE_TO_BE_CUT") or ""),
+      "  and a non-historic permit is recorded as first to be cut, to the point of total curtailment")
+check("1,320" in (_cu.get("spacing") or ""),
+      "  the quarter-mile well-to-well setback is carried")
+# Metadata that contradicts the cover by fourteen years.
+check("2012_03_07" in (_cu.get("the_amendment_history_is_on_the_cover") or ""),
+      "  and the stale PDF metadata is recorded so the file's properties are not read as its date")
+# Checked, not assumed — after Starr proved a cover letter's silence proves nothing.
+check(_cu.get("the_management_plan_attaches_no_rules"),
+      "  the plan's appendices were enumerated rather than assumed to hold no rules")
+
+# THE DENOMINATOR DOES NOT MOVE, AND THE REMAINDER IS NOT A BACKLOG.
+# Every authority still unread must be one this programme declined to work
+# around. If a name appears here that is not a documented refusal, the sweep
+# stopped early and this check says so rather than letting the count look done.
+_REFUSALS = {
+    "Bandera County River Authority and Groundwater District",
+    "Brush Country Groundwater Conservation District",
+    "Plum Creek Conservation District",
+    "Fort Bend Subsidence District",
+    "Harris-Galveston Subsidence District",
+}
+_dirp = os.path.join(_REPO, "data", "water", "gcd_directory.json")
+if os.path.exists(_dirp):
+    with open(_dirp, encoding="utf-8") as _fh:
+        _dirds = (json.load(_fh) or {}).get("districts") or []
+    _unread = {d.get("name") for d in _dirds if d.get("rules_status") == "NOT_RESEARCHED"}
+    check(len(_dirds) == 101,
+          f"the registry still holds 101 authorities — the denominator does not move ({len(_dirds)})")
+    check(_unread <= _REFUSALS,
+          f"every authority still unread is a documented source refusal, not an unworked lead "
+          f"(unexpected: {sorted(_unread - _REFUSALS)})")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

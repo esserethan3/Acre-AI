@@ -562,6 +562,30 @@ datasets:
     next: >
       Whether a utility has headroom in its peak month is its own engineering question and the answer is
       a will-serve letter. Nothing here asks for one.
+  pws_meters_reuse:
+    state: MEASURE
+    gap: source_absence
+    why: >
+      53 counties holding 117 public water systems that already meter RECLAIMED WATER to customers,
+      48.4 billion gallons of it in their latest reported year. Reuse is the alternative supply the
+      directive asks after, and this is the only place this project holds it PER SYSTEM rather than per
+      county — it comes from the same categorical report as the industrial column, at no extra
+      acquisition.
+    note: >
+      A METERED REUSE VOLUME IS NOT A PERMITTED DISCHARGE AND IS NOT AN AVAILABLE SUPPLY. It is water a
+      utility is distributing as reuse today, to its own customers, under its own contracts. That a city
+      reuses 400 million gallons a year says its reuse system exists and works; it says nothing about
+      whether any of it could be sold to a new user, which is a contract question for that utility.
+      COUNTY REUSE WAS ALREADY HELD, per county and per category, in water_use_sources.json. What was
+      missing was the system. Nothing new was fetched for this: the columns were in the rows the
+      categorical report had already delivered and were being parsed and dropped.
+    next: >
+      TWDB's three Historical Water Reuse Intake reports (WU_REP/Reuse_By_Year, Reuse_By_Region,
+      ReuseByRegionYearType) would give reuse INTAKE by type rather than metered delivery, and they are
+      not retrievable from here: unlike every other report in that viewer they present no parameter
+      dropdown, return no ExportUrlBase on the initial render or on a plain postback, and put no
+      ReportSession in the page to export against. That is a rendering path this project has not
+      emulated, not a refusal by the source, and it is recorded rather than worked around.
   gam_grid_cells:
     state: PARTIAL
     gap: source_absence

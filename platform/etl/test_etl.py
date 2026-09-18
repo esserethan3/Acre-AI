@@ -9630,6 +9630,16 @@ if os.path.exists(_pcn.PATH):
     check(sum(c["systems_with_a_categorical_report"] for c in _pcd["by_county"].values())
           >= len(_pcs) and "no utility name is matched" in _pcn.crosswalk_note(),
           "the county rollup accounts for every system and the note says the join carries no name")
+    # REUSE: the alternative supply, per system. The flag is the presence of a
+    # reuse connection or a reuse volume, and the county rollup must agree with
+    # the systems it rolls up — the two are computed in different places.
+    check(all(r["meters_reuse"] == bool((r["connections"].get("reuse") or 0) > 0
+                                        or (r["volume_gallons"].get("reuse") or 0) > 0)
+              for r in _pcs.values()),
+          "the reuse flag is exactly a reuse connection or a reuse volume")
+    _pcru = sum(1 for r in _pcs.values() if r["meters_reuse"])
+    check(_pcru and sum(c["systems_metering_reuse"] for c in _pcd["by_county"].values()) == _pcru,
+          f"the county reuse rollup accounts for exactly the systems that meter reuse ({_pcru})")
 
 # ------------------------------------- what a utility OPERATES, not where it serves (build_pws_facilities / pwsfacilities)
 print("build_pws_facilities / pwsfacilities: an inventory that never becomes a capacity, and the purchaser case")

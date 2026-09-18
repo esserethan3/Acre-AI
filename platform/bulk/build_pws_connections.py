@@ -252,6 +252,8 @@ def per_system(byyear: dict) -> dict:
             }
             rec["serves_industrial"] = bool((rec["connections"].get("industrial") or 0) > 0
                                             or (rec["volume_gallons"].get("industrial") or 0) > 0)
+            rec["meters_reuse"] = bool((rec["connections"].get("reuse") or 0) > 0
+                                       or (rec["volume_gallons"].get("reuse") or 0) > 0)
             latest[pid] = rec                                        # later years overwrite earlier
     return latest
 
@@ -300,7 +302,9 @@ def build(out_path: str = OUT, force: bool = False) -> dict:
         roll = collections.defaultdict(lambda: {"systems_with_a_categorical_report": 0,
                                                 "systems_metering_industrial": 0,
                                                 "industrial_connections": 0,
-                                                "industrial_volume_gallons": 0})
+                                                "industrial_volume_gallons": 0,
+                                                "systems_metering_reuse": 0,
+                                                "reuse_volume_gallons": 0})
         for pid, rec in per.items():
             for county in served.get(pid, ()):
                 c = roll[county]
@@ -309,6 +313,14 @@ def build(out_path: str = OUT, force: bool = False) -> dict:
                     c["systems_metering_industrial"] += 1
                 c["industrial_connections"] += int(rec["connections"].get("industrial") or 0)
                 c["industrial_volume_gallons"] += int(rec["volume_gallons"].get("industrial") or 0)
+                # REUSE IS AN ALTERNATIVE SUPPLY, and this report is the only
+                # place this project holds it per SYSTEM rather than per county.
+                # A metered reuse volume is water a utility is already
+                # distributing as reuse — not a permitted discharge, and not an
+                # available supply for anyone else.
+                if (rec["connections"].get("reuse") or 0) > 0 or (rec["volume_gallons"].get("reuse") or 0) > 0:
+                    c["systems_metering_reuse"] += 1
+                c["reuse_volume_gallons"] += int(rec["volume_gallons"].get("reuse") or 0)
         by_county = dict(sorted(roll.items()))
 
     rows = sum(len(v) for v in byyear.values())

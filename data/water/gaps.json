@@ -2,10 +2,10 @@
  "meta": {
   "version": "water-gaps-2",
   "built": "2026-09-18",
-  "datasets": 82,
+  "datasets": 83,
   "by_state": {
    "NOT_APPLICABLE": 34,
-   "MEASURE": 24,
+   "MEASURE": 25,
    "COMPLETE": 18,
    "PARTIAL": 6
   },
@@ -1511,7 +1511,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": null
+   "freshness": "FRESH"
   },
   {
    "key": "pws_peaks_above_two",
@@ -1530,7 +1530,26 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": null
+   "freshness": "FRESH"
+  },
+  {
+   "key": "pws_meters_reuse",
+   "label": "of those, systems already METERING RECLAIMED WATER to customers \u2014 an alternative supply a utility is distributing today, which is a different thing from a permitted discharge and is not an available supply for anyone else",
+   "store": "pws_connections.json",
+   "counties": 53,
+   "records": 117,
+   "state": "MEASURE",
+   "gap": "source_absence",
+   "why": "53 counties holding 117 public water systems that already meter RECLAIMED WATER to customers, 48.4 billion gallons of it in their latest reported year. Reuse is the alternative supply the directive asks after, and this is the only place this project holds it PER SYSTEM rather than per county \u2014 it comes from the same categorical report as the industrial column, at no extra acquisition.\n",
+   "next": "TWDB's three Historical Water Reuse Intake reports (WU_REP/Reuse_By_Year, Reuse_By_Region, ReuseByRegionYearType) would give reuse INTAKE by type rather than metered delivery, and they are not retrievable from here: unlike every other report in that viewer they present no parameter dropdown, return no ExportUrlBase on the initial render or on a plain postback, and put no ReportSession in the page to export against. That is a rendering path this project has not emulated, not a refusal by the source, and it is recorded rather than worked around.\n",
+   "rendered_by": [
+    "pwsconnections.py",
+    "sitelines.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": "FRESH"
   },
   {
    "key": "sso_reported",

@@ -1318,6 +1318,70 @@ eight dimension values while reporting different volumes occur in the
 source, so the report is summarising a finer record it does not export.
 No unique key is invented here to paper over that.
 
+## Aquifer condition — what the county's observation wells measured the level doing
+
+**Source.** The `WaterLevels` table of the TWDB Groundwater Database,
+joined to the well inventory for county and aquifer.
+`build_gw_levels_county.py` writes `data/water/gw_levels_county.json`:
+2,065,375 of the store's 2,244,098
+measurements are usable — TWDB marks the row Publishable, does not
+annotate it as questionable, and it carries both a depth and a date —
+and 8,283 wells earn a fitted slope over
+1996–2026.
+
+**The gap this closed.** `gwdb_bulk` already fits a trend at the well
+nearest a parcel, and that well is often two miles away, in another
+aquifer, or absent. Nothing answered the county-scale question, which has
+an answer almost everywhere: across everything TWDB measures here, is the
+level going down. The county coverage matrix made it worse by counting
+`gwdb_wells` at 254 of 254 and saying nothing about levels, which reads as
+complete statewide water-level coverage. It is not.
+253 counties hold a usable level —
+Parmer holds 412 inventoried wells and not one — 
+253 hold a well with enough history to
+fit a trend, and 243
+hold the 3 wells a median is quoted
+from. Those are four different numbers and the matrix now carries them
+apart.
+
+**The quantity is depth below land surface.** A positive median means the
+depth to water is growing, which means the level is falling, and the site
+line says the direction in words rather than leaving a reader to infer it
+from a sign. Water-level elevation is in the same table and is
+deliberately never trended: elevation is depth subtracted from a land
+surface that is itself derived, and 1,081,333 of the level rows carry
+that surface "Interpolated From Topo Map" against 934,121 from a DEM.
+Trending elevation would trend the topographic map's error along with the
+water. Depth is what the tape measured.
+
+**The comparison method, stated because county figures invite ranking.**
+Each well is reduced to one annual median depth per calendar year first,
+so a recorder logging hourly cannot outvote a well read once with a steel
+tape. A well earns an ordinary-least-squares slope only from at least
+5 annual medians spanning at least
+10 years inside the one
+30-year window — the same rule `gwdb_bulk`
+applies at the parcel, so the county figure and the parcel figure are the
+same kind of number, and a test fails if the two rules ever drift apart.
+The county statistic is the median of WELL slopes, never a line fitted to
+pooled measurements. Wells share the window but not identical periods
+inside it, so every summary carries its earliest and latest fitted year.
+
+**A median without agreement is not a trend.** Every summary carries the
+middle half of its wells and the share that share the median's sign, and
+the line refuses to call the figure a trend where the middle half straddle
+zero. Travis is the case that made this necessary: its Edwards wells give
+a median of +0.15 ft/yr with a middle half running −0.28 to +0.69, which
+is a county whose karstic wells do different things, while its Trinity
+wells give +2.25 ft/yr with all thirteen falling. One line, two findings,
+and only one of them is a trend.
+
+**What it is not.** Measured observation-well behaviour and nothing else:
+not a permitted amount, not a desired future condition, not a modelled
+available yield, not recharge, and not a statement of what a new well on
+any tract would produce or for how long. A county median is not the
+aquifer under a parcel.
+
 ## Well tests — what one well produced, and what kind of test said so
 
 **Source.** `WellTest`, the one table in the TWDB Groundwater Database

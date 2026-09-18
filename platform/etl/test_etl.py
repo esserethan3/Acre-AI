@@ -15634,6 +15634,136 @@ check(abs(_ep.GAL_PER_AF - 325851.0) < 1.0,
 check((_ep.meta().get("pws_linkage") or "") == "unresolved",
       "  and the store still records the PWS linkage as unresolved")
 
+# ================================================================ aquifer condition: what the county's observation wells measured
+# The groundwater evidence line reports the nearest well within two miles. This
+# reports every fitted well in the county, which is available where no well is
+# near at all. The ways to be wrong here are specific: reading a growing DEPTH
+# as more water, trending an elevation that is itself derived, quoting a median
+# whose wells disagree, or letting a county statistic read as a forecast for a
+# well nobody has drilled.
+print("aquifer condition")
+_acl = _slg.LINES["aquifer_condition"]
+
+# THE SIGN CONVENTION, PROVED IN BOTH DIRECTIONS ON REAL COUNTIES. Harris is
+# rising because the subsidence district's conversion off groundwater let the
+# Gulf Coast recover; Montgomery, next door in the same aquifer, is falling.
+# A module that had the sign backwards would still render a plausible sentence,
+# so the check is on the WORD, not the number.
+_har = _acl({"parcel.county": "Harris", "parcel.major_aquifer": "Gulf Coast"}) or ""
+_mont = _acl({"parcel.county": "Montgomery", "parcel.major_aquifer": "Gulf Coast"}) or ""
+check("SHRUNK" in _har and "the level is rising" in _har,
+      "Harris reads as a RISING level — a shrinking depth to water")
+check("GROWN" in _mont and "the level is falling" in _mont,
+      "  and Montgomery, the same aquifer next door, reads as a FALLING level")
+check("DEPTH BELOW LAND SURFACE" in _har and "not water-level elevation" in _har,
+      "  the line names the quantity as depth below land surface, not elevation")
+check("not a permitted amount" in _har and "not a desired future condition" in _har
+      and "not a modelled available yield" in _har,
+      "  and separates a measurement from a permit, a DFC and a modelled yield")
+check("not what a new well on this tract would produce" in _har,
+      "  and refuses to forecast a well nobody has drilled")
+check(_acl({}) is None and _acl({"parcel.county": "Nowhere"}) is None,
+      "  no county, no line")
+
+import importlib as _il_ac
+_ac = _il_ac.import_module("aquifercondition")
+_acm = _ac.meta()
+
+# AN ABSENCE OF OBSERVATION IS NOT A FINDING. Parmer holds inventoried wells and
+# not one publishable level; the line must say that instead of going silent or,
+# worse, quoting a trend from nothing.
+_par = _acl({"parcel.county": "Parmer", "parcel.major_aquifer": "Ogallala"}) or ""
+check("not one publishable water-level measurement" in _par
+      and "absence of public observation, not a finding about the aquifer" in _par,
+      "a county with wells and no levels says so, and calls it an absence of observation")
+
+# A MEDIAN WHOSE MIDDLE HALF STRADDLES ZERO IS NOT A TREND. Travis's Edwards
+# wells are karstic and genuinely disagree; the line must refuse to call the
+# median a trend rather than quoting +0.15 ft/yr as a finding.
+_tra = _acl({"parcel.county": "Travis", "parcel.major_aquifer": "EDWARDS"}) or ""
+check("middle of a disagreement rather than a trend" in _tra,
+      "where the middle half of the wells straddle zero the line refuses to call it a trend")
+# ...and where they do not, it does not hedge. Montgomery's middle half is all
+# on one side, so the caveat must be absent or it would be noise on every line.
+check("middle of a disagreement" not in _mont,
+      "  and does not hedge a county whose wells agree")
+
+# THE AQUIFER MATCH IS BY CANONICAL KEY, AND "Other"/"Unassigned" ARE NOT AQUIFERS.
+# Matching a parcel's mapped aquifer to a bucket that only means "TWDB did not
+# assign one" would attach a figure to a parcel on no basis at all.
+_bad_bucket = []
+for _c in ("Harris", "Travis", "Midland", "Gaines", "Bexar"):
+    _sm = _ac.summary(_c, "Other / Unassigned")
+    if _sm and _sm.get("aquifer_name"):
+        _bad_bucket.append((_c, _sm["aquifer_name"]))
+check(not _bad_bucket, f"the Other and Unassigned buckets never match a parcel's aquifer ({_bad_bucket})")
+
+# THE STORE'S OWN ARITHMETIC.
+_acp = os.path.join(_REPO, "data", "water", "gw_levels_county.json")
+if os.path.exists(_acp):
+    with open(_acp, encoding="utf-8") as _fh:
+        _acd = json.load(_fh)
+    _am, _acs = _acd["meta"], _acd["counties"]
+    check(_am["measurements_used"] <= _am["measurements_in_store"],
+          f"usable measurements cannot exceed the store's ({_am['measurements_used']:,} of {_am['measurements_in_store']:,})")
+    # FIVE MEASURES THAT MUST NEST. This is the whole point of counting them
+    # separately: each one is a subset of the one before, and a build that broke
+    # that would be reporting more counties trendable than have a measurement.
+    _ladder = [_am["counties_with_wells_inventoried"], _am["counties_with_a_usable_level"],
+               _am["counties_with_a_trendable_well"],
+               _am["counties_with_enough_wells_to_publish_a_median"]]
+    check(_ladder == sorted(_ladder, reverse=True),
+          f"the coverage measures nest: inventoried >= with a level >= trendable >= enough wells ({_ladder})")
+    check(_am["counties_with_a_usable_level"] < _am["counties_with_wells_inventoried"],
+          "  and they are not all the same number — a statewide source is not complete county coverage")
+    _bad = []
+    for _n, _r in _acs.items():
+        _t = _r.get("trend")
+        if not _t:
+            continue
+        if _t["wells_falling"] + _t["wells_rising"] > _t["wells"]:
+            _bad.append((_n, "signs exceed wells"))
+        if not (0.0 <= (_t.get("agree_with_median") or 0) <= 1.0):
+            _bad.append((_n, "agreement out of range"))
+        if _t.get("p25_ft_yr") is not None and not (
+                _t["p25_ft_yr"] <= _t["median_depth_change_ft_yr"] <= _t["p75_ft_yr"] + 1e-9):
+            _bad.append((_n, "median outside its own middle half"))
+        if _t["earliest_fitted_year"] < _am["window"][0] or _t["latest_fitted_year"] > _am["window"][1]:
+            _bad.append((_n, "fitted outside the window"))
+        if _t["enough_wells"] != (_t["wells"] >= _am["min_wells_for_a_published_median"]):
+            _bad.append((_n, "enough_wells disagrees with the rule"))
+    check(not _bad, f"every county trend is internally consistent ({_bad[:5]})")
+    # A COUNTY CANNOT HAVE MORE TRENDABLE WELLS THAN WELLS WITH A LEVEL.
+    _over = [n for n, r in _acs.items()
+             if (r.get("wells_trendable") or 0) > (r.get("wells_with_level") or 0)]
+    check(not _over, f"no county fits a trend at more wells than have a level ({_over})")
+    # THE GUARD, IN THE STORE AND NOT ONLY IN THE RENDERER.
+    check("FALLING" in _am["THE_QUANTITY_IS_DEPTH_BELOW_LAND_SURFACE"],
+          "the store itself states that a growing depth is a falling level")
+    check("median of well slopes" in _am["the_comparison_method"].lower(),
+          "  and that the county figure is the median of well slopes, not a pooled fit")
+    check("not a permitted amount" in _am["what_this_is_NOT"].lower()
+          and "not recharge" in _am["what_this_is_NOT"].lower(),
+          "  and what the store is not")
+
+# THE RULE MUST STAY IDENTICAL TO gwdb_bulk's. The parcel line fits a trend at
+# the nearest well and this fits one at every well in the county; if the two
+# rules drift apart the two figures stop being the same kind of number and a
+# reader comparing them is comparing nothing. This is the check that notices.
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "bulk")))
+try:
+    import gwdb_bulk as _gwb
+except Exception:                                    # pragma: no cover - optional dep
+    _gwb = None
+if _gwb is not None and _acm:
+    check(_acm["min_years_for_a_well"] == _gwb.TREND_MIN_N
+          and _acm["min_span_for_a_well"] == _gwb.TREND_MIN_SPAN
+          and (_acm["window"][1] - _acm["window"][0]) == _gwb.TREND_WINDOW_Y,
+          f"the county trend rule is identical to the parcel's in gwdb_bulk "
+          f"({_acm['min_years_for_a_well']}/{_acm['min_span_for_a_well']}/"
+          f"{_acm['window'][1] - _acm['window'][0]} vs "
+          f"{_gwb.TREND_MIN_N}/{_gwb.TREND_MIN_SPAN}/{_gwb.TREND_WINDOW_Y})")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

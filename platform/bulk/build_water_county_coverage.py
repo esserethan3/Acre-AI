@@ -37,6 +37,15 @@ STATEWIDE = ("State water plan 2022 and 2027 (county tables)", "Water use survey
 DATASETS = (   # key, label, store file, how the county is found
     ("gwdb_wells", "GWDB observation wells", "gwdb/wells.parquet", "county field"),
     ("gwdb_quality", "GWDB wells with chemistry", "gwdb/wells.parquet", "county field"),
+    # THREE SEPARATE MEASURES, BECAUSE ONE WOULD OVERSTATE. gwdb_wells above
+    # counts wells TWDB has inventoried, and it reaches 254 of 254 — which reads
+    # as complete statewide water-level coverage and is not. These count the
+    # measurements themselves, the counties still being measured, and the far
+    # smaller set of wells holding enough comparable history to fit a trend.
+    ("gwdb_levels", "GWDB usable water-level measurements", "gw_levels_county.json", "county field"),
+    ("gwdb_levels_recent", "wells measured in the last ten years", "gw_levels_county.json", "county field"),
+    ("gwdb_levels_trendable", "wells with enough history to fit a level trend",
+     "gw_levels_county.json", "county field"),
     ("gwdb_construction", "GWDB wells with a construction record", "gwdb_construction.json", "county field"),
     ("gwdb_lithology", "GWDB wells with a driller's log", "gwdb_lithology.json", "county field"),
     ("gwdb_welltest", "GWDB wells with a recorded well test", "gwdb_welltest.json", "county field"),
@@ -181,6 +190,16 @@ def count(cs: Counties) -> tuple[dict, dict]:
                     add("gwdb_quality", n)
     else:
         notes["gwdb_wells"] = "store absent"
+    # Water levels, from the county summary rather than the parquet, so the
+    # counts survive in a checkout that does not carry the gitignored GWDB store.
+    d = _load("gw_levels_county.json")
+    for cty, row in ((d or {}).get("counties") or {}).items():
+        n = cs.named(cty)
+        add("gwdb_levels", n, row.get("measurements") or 0)
+        add("gwdb_levels_recent", n, row.get("wells_measured_recently") or 0)
+        add("gwdb_levels_trendable", n, row.get("wells_trendable") or 0)
+    if not d:
+        notes["gwdb_levels"] = "store absent"
     d = _load("gwdb_construction.json")
     for w in ((d or {}).get("wells") or {}).values():
         add("gwdb_construction", cs.named(w.get("county")))

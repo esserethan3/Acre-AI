@@ -8,6 +8,7 @@ Generated 2026-09-18 by `platform/etl/deeds_clerk.py --requests`. Nothing here h
 | Angelina | vendor_login | `records_requests/deeds/angelina_recording_index_request.txt` |
 | Archer | robots_disallow | `records_requests/deeds/archer_recording_index_request.txt` |
 | Armstrong | no_online_index | `records_requests/deeds/armstrong_recording_index_request.txt` |
+| Atascosa | robots_disallow | `records_requests/deeds/atascosa_recording_index_request.txt` |
 | Bandera | vendor_login | `records_requests/deeds/bandera_recording_index_request.txt` |
 | Bee | robots_disallow | `records_requests/deeds/bee_recording_index_request.txt` |
 | Bell | robots_disallow | `records_requests/deeds/bell_recording_index_request.txt` |
@@ -20,10 +21,11 @@ Generated 2026-09-18 by `platform/etl/deeds_clerk.py --requests`. Nothing here h
 | Burleson | robots_disallow | `records_requests/deeds/burleson_recording_index_request.txt` |
 | Callahan | robots_disallow | `records_requests/deeds/callahan_recording_index_request.txt` |
 | Cameron | robots_disallow | `records_requests/deeds/cameron_recording_index_request.txt` |
+| Cass | robots_disallow | `records_requests/deeds/cass_recording_index_request.txt` |
 | Chambers | robots_disallow | `records_requests/deeds/chambers_recording_index_request.txt` |
 | Childress | robots_disallow | `records_requests/deeds/childress_recording_index_request.txt` |
 | Cochran | robots_disallow | `records_requests/deeds/cochran_recording_index_request.txt` |
-| Coke | vendor_login | `records_requests/deeds/coke_recording_index_request.txt` |
+| Coke | robots_disallow | `records_requests/deeds/coke_recording_index_request.txt` |
 | Coleman | robots_disallow | `records_requests/deeds/coleman_recording_index_request.txt` |
 | Collin | robots_disallow | `records_requests/deeds/collin_recording_index_request.txt` |
 | Collingsworth | no_online_index | `records_requests/deeds/collingsworth_recording_index_request.txt` |
@@ -51,6 +53,7 @@ Generated 2026-09-18 by `platform/etl/deeds_clerk.py --requests`. Nothing here h
 | Gillespie | robots_disallow | `records_requests/deeds/gillespie_recording_index_request.txt` |
 | Goliad | robots_disallow | `records_requests/deeds/goliad_recording_index_request.txt` |
 | Grayson | robots_disallow | `records_requests/deeds/grayson_recording_index_request.txt` |
+| Gregg | robots_disallow | `records_requests/deeds/gregg_recording_index_request.txt` |
 | Grimes | robots_disallow | `records_requests/deeds/grimes_recording_index_request.txt` |
 | Hamilton | no_online_index | `records_requests/deeds/hamilton_recording_index_request.txt` |
 | Hardeman | vendor_login | `records_requests/deeds/hardeman_recording_index_request.txt` |
@@ -69,7 +72,7 @@ Generated 2026-09-18 by `platform/etl/deeds_clerk.py --requests`. Nothing here h
 | King | robots_disallow | `records_requests/deeds/king_recording_index_request.txt` |
 | Knox | no_online_index | `records_requests/deeds/knox_recording_index_request.txt` |
 | Leon | robots_disallow | `records_requests/deeds/leon_recording_index_request.txt` |
-| Limestone | vendor_login | `records_requests/deeds/limestone_recording_index_request.txt` |
+| Limestone | robots_disallow | `records_requests/deeds/limestone_recording_index_request.txt` |
 | Live Oak | robots_disallow | `records_requests/deeds/live_oak_recording_index_request.txt` |
 | Llano | robots_disallow | `records_requests/deeds/llano_recording_index_request.txt` |
 | Madison | robots_disallow | `records_requests/deeds/madison_recording_index_request.txt` |

@@ -2,7 +2,7 @@ PUBLIC INFORMATION ACT REQUEST — REAL PROPERTY RECORDS INDEX (BULK EXTRACT)
 County: Coke County, Texas
 Office: Coke County Clerk
 County site: https://www.co.coke.tx.us
-Records search reachable from here: https://countyfusion1.kofiletech.us/ (vendor_login)
+Records search reachable from here: https://countyfusion1.kofiletech.us/ (robots_disallow)
 Prepared: 2026-09-18
 Prepared by ACRE AI for submission by a person. NOT SENT.
 

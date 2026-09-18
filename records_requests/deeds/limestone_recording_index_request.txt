@@ -2,7 +2,7 @@ PUBLIC INFORMATION ACT REQUEST — REAL PROPERTY RECORDS INDEX (BULK EXTRACT)
 County: Limestone County, Texas
 Office: Limestone County Clerk
 County site: https://www.co.limestone.tx.us
-Records search reachable from here: http://countyfusion10.kofiletech.us/countyweb/login.do?countyname=LimestoneTX (vendor_login)
+Records search reachable from here: http://countyfusion10.kofiletech.us/countyweb/login.do?countyname=LimestoneTX (robots_disallow)
 Prepared: 2026-09-18
 Prepared by ACRE AI for submission by a person. NOT SENT.
 

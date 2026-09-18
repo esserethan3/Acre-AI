@@ -16963,6 +16963,40 @@ check("DEPOSITS AND FEE SCHEDULE" in _fay.get("the_document_describes_itself_as"
 check("Van Dresar" not in json.dumps(_fsd),
       "  while the person who last saved it is dropped: a name is not evidence about water")
 
+# The scanned schedules were read, and what OCR found is NEVER a rate.
+_scans = [(n, d) for n, v in _fsd.items() for d in v["documents"]
+          if d.get("finding") == "SCHEDULE_SCAN_READ_BY_OCR"]
+check(len(_scans) == 12, f"  12 scanned fee documents were read by OCR ({len(_scans)})")
+_seen = [x for _, d in _scans for x in (d.get("rates_seen_in_the_ocr_text") or [])]
+check(len(_seen) == 22, f"  22 volume-priced figures came out of them ({len(_seen)})")
+check(all(not d.get("rates") for _, d in _scans),
+      "  and not one of them is in `rates`, which is where a published rate lives")
+check(all(_dfe.clause(n) == "" for n, _ in _scans),
+      "  no district whose only evidence is an OCR'd scan gets a rate clause")
+_ocr_col = sum(1 for v in _cov.values() if v.get("district_fee_schedule_seen_by_ocr"))
+check(_ocr_col == 22, f"  the matrix counts them in their own column ({_ocr_col})")
+# THE TWO COLUMNS ARE NOT DISJOINT BY COUNTY, and expecting them to be was
+# wrong about Texas rather than about the data: six counties -- Austin,
+# Colorado, DeWitt, Goliad, Matagorda and Victoria -- sit under two districts,
+# one whose schedule was read and one whose scan was OCR'd. What must hold is
+# that no DISTRICT is counted under both, which is where the distinction lives.
+check(not [n for n, v in _fsd.items()
+           if v["finding"] == "SCHEDULE_STATES_RATES"
+           and any(d.get("finding") == "SCHEDULE_SCAN_READ_BY_OCR" for d in v["documents"])
+           and v["documents"][0].get("finding") == "SCHEDULE_SCAN_READ_BY_OCR"],
+      "  and no district is counted under both, which is where the distinction lives")
+_both = sorted(c for c, v in _cov.items() if v.get("district_fee_schedule_seen_by_ocr")
+               and v.get("district_fee_rate_in_schedule"))
+check(_both == ["Austin", "Colorado", "DeWitt", "Goliad", "Matagorda", "Victoria"],
+      f"  six counties carry both because two districts reach them: {_both}")
+# The qualifier that follows a figure is recorded, and is not the verdict.
+_cal = [d for n, d in _scans if n.startswith("Calhoun")][0]
+_exc = [x for x in _cal["rates_seen_in_the_ocr_text"] if "in excess of" in x["penalty_words_after_the_figure"]]
+check(len(_exc) == 3 and all(not x["is_a_penalty"] for x in _exc),
+      "  Calhoun's three surcharge figures record 'in excess of' from the clause AFTER them")
+check(all("not the finding" in x["what_that_means"] for x in _exc),
+      "  and say that those words are information, not the verdict the lead-in rule gives")
+
 # ---------------------------------------------------------------- eight plans that arrived as scans, and the count that must not merge
 # Their text layer is a cover sheet: Coastal Plains is 1,058 characters over 153
 # pages, so its body had never been searched. OCR recovered all eight. What must

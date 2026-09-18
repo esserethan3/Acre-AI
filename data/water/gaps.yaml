@@ -286,6 +286,24 @@ datasets:
       A located document is not a read one and this column counts the reading, not the locating. Six of the
       41 are scans with no text layer, one .pdf address answers an HTML page, and those are counted under
       their own findings rather than as districts without a fee.
+  district_fee_schedule_seen_by_ocr:
+    state: MEASURE
+    gap: parsing
+    why: >
+      Counties whose district publishes a fee schedule that is a SCAN — no text layer at all, zero
+      characters over one to four pages — read by tesseract 5.3.4 at 300 dpi. Twelve documents across
+      eight districts, 22 volume-priced figures recovered. This is counted apart from
+      district_fee_rate_in_schedule and is deliberately weaker evidence: a figure a machine read off a
+      picture has not been read, and none of these reaches the groundwater site line.
+    note: >
+      Four of the eight — Calhoun, Refugio, Texana and Victoria — publish a structurally identical
+      resolution as four separate files with four different sha256 values under their own domains. They
+      state $20, $100 and $500 an acre-foot on groundwater produced IN EXCESS OF an annual limit and
+      $67.12 an acre-foot transferred out of the district. A surcharge on overproduction and an export fee
+      are not the price of permitted water, and here the qualifying words FOLLOW the figure rather than
+      leading into it, which is the one shape the penalty rule cannot see: it reads the label abutting the
+      figure, because reading past it misreads a table. So those words are recorded beside every figure as
+      penalty_words_after_the_figure — information for a reader, never a verdict.
   district_fee_rate_in_schedule:
     state: PARTIAL
     gap: parsing
@@ -298,11 +316,19 @@ datasets:
       $500.00 per acre-foot withdrawn IN EXCESS of what an operating permit authorises, and reading that as
       its production rate would tell a buyer that permitted water costs five hundred dollars an acre-foot.
     next: >
-      Six published schedules are scans whose text layer is empty — Calhoun, Hemphill, Kinney, Refugio,
-      Texana and Victoria — and the step for them is OCR, the same path ocr_mgmt_plans.py uses for the
-      scanned management plans. A rate recovered that way must be published as OCR-derived and never as the
-      district's adopted figure: tesseract misreading a decimal point would publish a wrong price for
-      water. Fayette County publishes its schedule as a WORD 97 DOCUMENT, and it is valid — file(1) reads
+      THE SCANNED SCHEDULES HAVE NOW BEEN READ. Twelve documents across eight districts — Calhoun,
+      Clearwater, Colorado, Hemphill, Kinney, Refugio, Texana and Victoria — went through the same
+      page-at-a-time path ocr_mgmt_plans.py uses, and 22 volume-priced figures came out. NONE of them is
+      published as a rate: they sit in rates_seen_in_the_ocr_text under the finding
+      SCHEDULE_SCAN_READ_BY_OCR, are counted in their own matrix column, and never reach the site line,
+      because a decimal point tesseract misread would be a wrong price for water under a district''s name.
+      A person reads the page; this says which page. Note what those figures are: Calhoun, Refugio, Texana
+      and Victoria each publish a structurally identical resolution — four different files under four
+      domains with four different hashes, each headed with its own district''s initials — stating $20, $100
+      and $500 an acre-foot on production IN EXCESS OF an annual limit, and $67.12 an acre-foot on water
+      transferred out. Those are surcharges and an export fee, not the price of permitted water, and the
+      words that say so follow the figure rather than leading into it. Fayette County publishes its
+      schedule as a WORD 97 DOCUMENT, and it is valid — file(1) reads
       its own property stream as "DEPOSITS AND FEE SCHEDULE", two pages, 378 words — but LibreOffice is
       installed in this environment without its Writer component (pdfimport.xcd and no writer.xcd in the
       registry; libreoffice-writer not among the installed packages), so it cannot open one. The document

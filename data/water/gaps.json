@@ -2,10 +2,10 @@
  "meta": {
   "version": "water-gaps-2",
   "built": "2026-09-18",
-  "datasets": 65,
+  "datasets": 66,
   "by_state": {
    "NOT_APPLICABLE": 34,
-   "MEASURE": 13,
+   "MEASURE": 14,
    "COMPLETE": 12,
    "PARTIAL": 6
   },
@@ -1078,7 +1078,27 @@
    "state": "PARTIAL",
    "gap": "parsing",
    "why": "41 counties are reached by a district whose published schedule states a rate priced by VOLUME of water \u2014 11 districts and 54 such figures, each kept with the clause it applies to and the words leading into it. Only a figure priced per acre-foot, per thousand gallons or per gallon counts: a flat permit-application fee is a real charge and is not the price of water. Ceilings are marked and excluded, and so is the charge for producing beyond a permit \u2014 Medina County's schedule states $500.00 per acre-foot withdrawn IN EXCESS of what an operating permit authorises, and reading that as its production rate would tell a buyer that permitted water costs five hundred dollars an acre-foot.\n",
-   "next": "Six published schedules are scans whose text layer is empty \u2014 Calhoun, Hemphill, Kinney, Refugio, Texana and Victoria \u2014 and the step for them is OCR, the same path ocr_mgmt_plans.py uses for the scanned management plans. A rate recovered that way must be published as OCR-derived and never as the district's adopted figure: tesseract misreading a decimal point would publish a wrong price for water. Fayette County publishes its schedule as a WORD 97 DOCUMENT, and it is valid \u2014 file(1) reads its own property stream as \"DEPOSITS AND FEE SCHEDULE\", two pages, 378 words \u2014 but LibreOffice is installed in this environment without its Writer component (pdfimport.xcd and no writer.xcd in the registry; libreoffice-writer not among the installed packages), so it cannot open one. The document is retained and a person can read it; nothing scrapes the binary instead, because a garbled digit in a fee schedule is a wrong price for water. Six more schedules carry no volume-priced figure at all, which may be correct \u2014 a district can charge only flat permit fees \u2014 and needs a person to confirm rather than a wider pattern.\n",
+   "next": "THE SCANNED SCHEDULES HAVE NOW BEEN READ. Twelve documents across eight districts \u2014 Calhoun, Clearwater, Colorado, Hemphill, Kinney, Refugio, Texana and Victoria \u2014 went through the same page-at-a-time path ocr_mgmt_plans.py uses, and 22 volume-priced figures came out. NONE of them is published as a rate: they sit in rates_seen_in_the_ocr_text under the finding SCHEDULE_SCAN_READ_BY_OCR, are counted in their own matrix column, and never reach the site line, because a decimal point tesseract misread would be a wrong price for water under a district''s name. A person reads the page; this says which page. Note what those figures are: Calhoun, Refugio, Texana and Victoria each publish a structurally identical resolution \u2014 four different files under four domains with four different hashes, each headed with its own district''s initials \u2014 stating $20, $100 and $500 an acre-foot on production IN EXCESS OF an annual limit, and $67.12 an acre-foot on water transferred out. Those are surcharges and an export fee, not the price of permitted water, and the words that say so follow the figure rather than leading into it. Fayette County publishes its schedule as a WORD 97 DOCUMENT, and it is valid \u2014 file(1) reads its own property stream as \"DEPOSITS AND FEE SCHEDULE\", two pages, 378 words \u2014 but LibreOffice is installed in this environment without its Writer component (pdfimport.xcd and no writer.xcd in the registry; libreoffice-writer not among the installed packages), so it cannot open one. The document is retained and a person can read it; nothing scrapes the binary instead, because a garbled digit in a fee schedule is a wrong price for water. Six more schedules carry no volume-priced figure at all, which may be correct \u2014 a district can charge only flat permit fees \u2014 and needs a person to confirm rather than a wider pattern.\n",
+   "rendered_by": [
+    "districtfees.py"
+   ],
+   "stamped_by": [
+    "read_district_fee_docs.py"
+   ],
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "district_fee_schedule_seen_by_ocr",
+   "label": "of those, whose schedule is a SCAN whose figures were read by OCR",
+   "store": "district_fee_schedules.json",
+   "counties": 22,
+   "records": 33,
+   "state": "MEASURE",
+   "gap": "parsing",
+   "why": "Counties whose district publishes a fee schedule that is a SCAN \u2014 no text layer at all, zero characters over one to four pages \u2014 read by tesseract 5.3.4 at 300 dpi. Twelve documents across eight districts, 22 volume-priced figures recovered. This is counted apart from district_fee_rate_in_schedule and is deliberately weaker evidence: a figure a machine read off a picture has not been read, and none of these reaches the groundwater site line.\n",
+   "next": null,
    "rendered_by": [
     "districtfees.py"
    ],
@@ -1193,7 +1213,7 @@
    ],
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": null
+   "freshness": "FRESH"
   },
   {
    "key": "sso_reported",

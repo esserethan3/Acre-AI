@@ -60,7 +60,8 @@ WHAT A DOCUMENT'S NAME ALREADY TOLD US IS CARRIED THROUGH, NOT RE-DECIDED:
 AND WHAT THE READING CANNOT SETTLE IS SAID PLAINLY. A fee schedule with no
 effective date printed on it is a rate with no date, not a current rate; a
 document that is a scan carries no text to read and is recorded as needing OCR
-rather than as a district with no fee; a district publishing several schedules
+rather than as a district with no fee — and with --ocr it IS read, into
+rates_seen_in_the_ocr_text, which is never this district's rate; a district publishing several schedules
 keeps all of them, newest first by the date each one states, because a
 superseded schedule is evidence of what changed and when.
 
@@ -71,7 +72,7 @@ recorded as a refusal.
 
 Usage:
   python3 platform/bulk/read_district_fee_docs.py --build [--limit N]
-                                   [--pause 1.0] [--only NAME] [--refetch]
+                          [--pause 1.0] [--only NAME] [--refetch] [--ocr]
 """
 from __future__ import annotations
 
@@ -90,6 +91,7 @@ import storeio
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_district_fees as _fees
+import ocr_mgmt_plans as _ocr
 from build_district_rule_docs import PAUSE_S, UA                         # noqa: E402
 
 VERSION = "district-fee-schedules-1"
@@ -103,11 +105,11 @@ FREE_FLOOR_MB = 600.0    # stop rather than fill the disk
 MIN_CHARS_PER_PAGE = 100.0   # the same density fetch_district_mgmt_plans.py uses
 TIMEOUT_S = 60
 
-# A date the document states about itself. Deliberately anchored on a word that
+# A DATE A DOCUMENT STATES ABOUT ITSELF. Deliberately anchored on a word that
 # makes the date the DOCUMENT'S date: a fee schedule is full of dates — payment
 # deadlines, reporting periods, fiscal years — and a bare date near the top is
-# as likely to be a due date as an effective one.
-# A DATE A DOCUMENT STATES ABOUT ITSELF. Two things it must get right, both
+# as likely to be a due date as an effective one. Two more things it must get
+# right, Two things it must get right, both
 # learned from real schedules:
 #
 #   The comma may have no space after it. Evergreen prints "Effective August
@@ -125,6 +127,21 @@ _DATED = re.compile(r"\b(effective|adopted|approved|amended|revised|effective\s+
                     r"\b(" + _DAY + r")(?:\s*(?:to|through|[-\u2013\u2014])\s*(" + _DAY + r"))?",
                     re.I)
 _FISCAL = re.compile(r"\b(?:FY|fiscal\s+year)\s*[-\s]?((?:19|20)?\d{2})(?:\s*[-/]\s*((?:19|20)?\d{2}))?", re.I)
+
+
+def _tool_version(argv: list) -> str:
+    try:
+        r = subprocess.run(argv, capture_output=True, text=True, timeout=30)
+    except (subprocess.SubprocessError, OSError):
+        return ""
+    for line in (r.stdout + "\n" + r.stderr).splitlines():
+        if line.strip():
+            return line.strip()
+    return ""
+
+
+def _ocr_engine() -> str:
+    return _tool_version(["tesseract", "--version"]) if shutil.which("tesseract") else ""
 
 
 def _free_mb(path: str) -> float:
@@ -328,6 +345,11 @@ def penalty_words_in(words: str) -> list:
     return [w for w in PENALTY_WORDS if w in low]
 
 
+def penalty_words_in_anywhere(words: str) -> list:
+    low = str(words or "").lower()
+    return [w for w in PENALTY_WORDS if w in low]
+
+
 def basis_of(words: str) -> str:
     """What a figure is charged on, from the words around it."""
     low = words.lower()
@@ -359,7 +381,22 @@ def rates_in(flat: str) -> list:
         after = flat[m.end():m.end() + 260]
         ceiling = [w for w in _fees.CEILING_MARKERS if w in lead.lower()]
         pen = penalty_words_in(lead)
+        # THE VERDICT COMES FROM THE LEAD-IN; THE NEIGHBOURING WORDS ARE STILL
+        # RECORDED. Reading the clause AFTER a figure as a verdict broke tables,
+        # where the next row's label lands there. But four Coastal Bend
+        # districts state their surcharge as prose -- "$500.00 per acre-foot of
+        # groundwater produced in a calendar year IN EXCESS OF the annual
+        # production limit" -- and there the qualifier follows the figure. So
+        # the rule keeps its scope and the words it could not see are published
+        # beside it, for a reader rather than for the classifier.
+        after_words = penalty_words_in_anywhere(after)
         out.append({"figure": " ".join(m.group(0).split()),
+                    "penalty_words_after_the_figure": after_words,
+                    "what_that_means": ("words the clause AFTER this figure uses. They are not the finding: "
+                                        "is_a_penalty is decided from the label leading into the figure, "
+                                        "because reading past it misreads a table. Where they appear, read "
+                                        "the passage before treating the figure as a price for permitted "
+                                        "water") if after_words else "",
                     "applies_to": " ".join(after.split())[:220],
                     "lead_in": " ".join(lead.split())[-150:],
                     "basis": basis_of(lead + " " + after),
@@ -370,7 +407,7 @@ def rates_in(flat: str) -> list:
     return out
 
 
-def read_one(session, district: str, doc: dict, pause: float, refetch: bool) -> dict:
+def read_one(session, district: str, doc: dict, pause: float, refetch: bool, ocr: bool = False) -> dict:
     url = doc["url"]
     rec = {"url": url, "label": doc.get("label", ""), "found_on": doc.get("found_on", ""),
            "name_says_proposed": bool(doc.get("name_says_proposed")),
@@ -441,6 +478,35 @@ def read_one(session, district: str, doc: dict, pause: float, refetch: bool) -> 
     # nothing to separate: a .doc has no scanned body.
     if pages == 0 and rec.get("converted_by", "").startswith("LibreOffice"):
         pass
+    elif (not cpp or cpp < MIN_CHARS_PER_PAGE) and ocr and pages:
+        # A SCANNED FEE SCHEDULE IS READ, AND WHAT IS READ IS NEVER CALLED A
+        # RATE. The same page-at-a-time path ocr_mgmt_plans.py uses recovers the
+        # text, and everything found in it is published under
+        # rates_seen_in_the_ocr_text with its own finding. It must never become
+        # this district's fee: tesseract misreading a decimal point -- and it
+        # does misread, turning "Fax:" into "Pax:" in the plans this project
+        # OCR'd -- would publish a wrong price for water under a district's
+        # name. A person reads the page; this says which page to read.
+        work = os.path.join(RAW, "_ocr_work")
+        os.makedirs(work, exist_ok=True)
+        res = _ocr.ocr_document(path, pages, work, _ocr.DPI)
+        otext = res.pop("text")
+        rel = os.path.relpath(path, ROOT) + ".ocr.txt"
+        storeio.write_text(os.path.join(ROOT, rel), otext)
+        rec["ocr"] = dict(res, engine=_ocr_engine(), dpi=_ocr.DPI, text=rel,
+                          what_this_is=_ocr.OCR_CAVEAT)
+        oflat = _SPLIT_CENTS.sub(r"\1.\2", _fees._flat(otext))
+        seen = rates_in(oflat)
+        rec["rates_seen_in_the_ocr_text"] = seen[:24]
+        rec["rates_seen_count"] = len(seen)
+        rec.update(dates_in(otext))
+        rec["finding"] = "SCHEDULE_SCAN_READ_BY_OCR"
+        rec["why"] = (
+            f"the document is a scan: {rec['text_chars']} characters over {pages} pages is {cpp} a page. "
+            f"OCR recovered {res['chars']} characters and {len(seen)} volume-priced figure(s), and they are "
+            "published as SEEN IN OCR TEXT and never as this district's rate. A figure a machine read off a "
+            "picture has not been read; it points a person at the page")
+        return rec
     elif not cpp or cpp < MIN_CHARS_PER_PAGE:
         rec.update({"finding": "NEEDS_OCR",
                     "why": f"{rec['text_chars']} characters over {pages} pages is {cpp} a page, under the "
@@ -517,11 +583,11 @@ def read_one(session, district: str, doc: dict, pause: float, refetch: bool) -> 
 # A finding that settles a rate, best first. A proposal and an unread scan never
 # win, whatever else the district publishes.
 RANK = {"SCHEDULE_STATES_RATES": 0, "CEILING_ONLY": 1, "ONLY_PENALTY_RATES": 2,
-        "NO_VOLUME_PRICED_FIGURE": 3, "PROPOSED_NOT_ADOPTED": 4, "NEEDS_OCR": 5,
-        "NOT_CONVERTED": 6, "NOT_A_DOCUMENT": 7, "NOT_FETCHED": 8}
+        "SCHEDULE_SCAN_READ_BY_OCR": 3, "NO_VOLUME_PRICED_FIGURE": 4, "PROPOSED_NOT_ADOPTED": 5,
+        "NEEDS_OCR": 6, "NOT_CONVERTED": 7, "NOT_A_DOCUMENT": 8, "NOT_FETCHED": 9}
 
 
-def build(limit: int, pause: float, only: str, refetch: bool) -> int:
+def build(limit: int, pause: float, only: str, refetch: bool, ocr: bool = False) -> int:
     import requests
     with open(DOCS, encoding="utf-8") as fh:
         found = json.load(fh)["districts"]
@@ -549,7 +615,7 @@ def build(limit: int, pause: float, only: str, refetch: bool) -> int:
     for district, rec in todo:
         docs = []
         for doc in rec["documents"]:
-            docs.append(read_one(session, district, doc, pause, refetch))
+            docs.append(read_one(session, district, doc, pause, refetch, ocr))
             n_docs += 1
         docs.sort(key=lambda d: (RANK.get(d.get("finding"), 9),
                                  -len(d.get("stated_dates") or [])))
@@ -626,11 +692,13 @@ def main(argv=None) -> int:
     ap.add_argument("--pause", type=float, default=PAUSE_S)
     ap.add_argument("--only", default="")
     ap.add_argument("--refetch", action="store_true")
+    ap.add_argument("--ocr", action="store_true",
+                    help="read the scanned schedules too; what OCR finds is never published as a rate")
     a = ap.parse_args(argv)
     if not a.build:
         ap.print_help()
         return 0
-    return build(a.limit, a.pause, a.only, a.refetch)
+    return build(a.limit, a.pause, a.only, a.refetch, a.ocr)
 
 
 if __name__ == "__main__":

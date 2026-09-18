@@ -130,6 +130,8 @@ DATASETS = (   # key, label, store file, how the county is found
      "district_fee_schedules.json", "the counties the district directory records for the district"),
     ("district_fee_rate_in_schedule", "of those, whose schedule states a rate priced by VOLUME of water",
      "district_fee_schedules.json", "the counties the district directory records for the district"),
+    ("district_fee_schedule_seen_by_ocr", "of those, whose schedule is a SCAN whose figures were read by OCR",
+     "district_fee_schedules.json", "the counties the district directory records for the district"),
     ("gam_grid_cells", "counties a TWDB groundwater availability model's GRID computes over",
      "gam_grids.json", "the county TWDB stamps on each model cell, or the county the cell's centre falls in"),
     ("gam_models_covering", "of those, covered by more than one model", "gam_grids.json",
@@ -493,6 +495,13 @@ def count(cs: Counties) -> tuple[dict, dict]:
             add("district_fee_schedule_published", n)
             if r.get("finding") == "SCHEDULE_STATES_RATES":
                 add("district_fee_rate_in_schedule", n)
+            # COUNTED APART, AND NOT A RATE. The scanned schedules were read by
+            # OCR and the figures found in them are published as SEEN IN OCR
+            # TEXT: a figure a machine read off a picture points a person at a
+            # page, and a decimal point it misread would be a wrong price for
+            # water under a district's name.
+            elif r.get("finding") == "SCHEDULE_SCAN_READ_BY_OCR":
+                add("district_fee_schedule_seen_by_ocr", n)
     if not fs:
         notes["district_fee_schedule_published"] = "store absent"
     # Groundwater availability model grids. A county counts when a model's GRID

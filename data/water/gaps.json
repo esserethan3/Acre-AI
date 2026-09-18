@@ -2,14 +2,14 @@
  "meta": {
   "version": "water-gaps-2",
   "built": "2026-09-18",
-  "datasets": 62,
+  "datasets": 64,
   "by_state": {
    "NOT_APPLICABLE": 34,
    "COMPLETE": 12,
-   "MEASURE": 10,
+   "MEASURE": 12,
    "PARTIAL": 6
   },
-  "stores_on_disk": 80,
+  "stores_on_disk": 81,
   "stores_no_module_reads": [
    "county_coverage.json",
    "gam_grids.json",
@@ -1002,7 +1002,8 @@
    "rendered_by": null,
    "stamped_by": [
     "district_fee_requests.py",
-    "fetch_district_fee_docs.py"
+    "fetch_district_fee_docs.py",
+    "read_district_fee_docs.py"
    ],
    "reaches_a_reader": true,
    "reaches_readers_through": null,
@@ -1014,14 +1015,15 @@
    "store": "district_fees.json",
    "counties": 20,
    "records": 23,
-   "state": "PARTIAL",
-   "gap": "acquisition",
-   "why": "THE DENOMINATOR IS NOT 254 AND THE GAP IS NOT THE RULES. Counted where the work is actually done \u2014 districts, not counties \u2014 71 of the 101 authorities have a readable rules document and all 71 were read. Of those, only FOUR settle a production rate outright (Cow Creek, Guadalupe County, Neches and Trinity Valleys, Rusk County). THIRTY-NINE provide for a fee and name no figure at all, because the rate is set elsewhere by board resolution or order; SEVEN state only a ceiling; THIRTEEN do not address a fee; four carry a figure under wording that classifies as neither and is deliberately left unread. The 20 counties in this column are those reached by districts whose stated charge is on production or withdrawal. Reading more rulebooks cannot raise it: for 46 of the 71 the figure is genuinely not in the rules.\n",
-   "next": "Fetch the separately adopted FEE SCHEDULES and BOARD ORDERS for the 46 districts whose rules provide for a fee with no figure or state only a ceiling \u2014 that is where those rates live, and it is a different document from the rulebook already read. Five district sites refused and are recorded as blocked rather than re-probed. A ceiling is not a rate and must never be published as one, and a rate read from a board order carries that order's date: a schedule adopted years ago is not evidence of what is charged today.\n",
+   "state": "MEASURE",
+   "gap": "source_absence",
+   "why": "THE DENOMINATOR IS NOT 254 AND THE RATE IS NOT IN THE RULES BY DESIGN. Counted where the work is done \u2014 districts, not counties \u2014 71 of the 101 authorities have a readable rules document and all 71 were read. Only FOUR settle a production rate outright (Cow Creek, Guadalupe County, Neches and Trinity Valleys, Rusk County). THIRTY-NINE provide for a fee and name no figure, because the board sets the rate by a separately adopted schedule or order; SEVEN state only a ceiling; THIRTEEN do not address a fee; four carry a figure under wording that classifies as neither and is left unread. The 20 counties here are those reached by a district whose RULES state a charge on production. Reading more rulebooks cannot raise it, and that is a finding about how districts write rules rather than a deficiency: the rate lives in another document, and district_fee_rate_in_schedule is where it was read.\n",
+   "next": null,
    "rendered_by": null,
    "stamped_by": [
     "district_fee_requests.py",
-    "fetch_district_fee_docs.py"
+    "fetch_district_fee_docs.py",
+    "read_district_fee_docs.py"
    ],
    "reaches_a_reader": true,
    "reaches_readers_through": null,
@@ -1040,11 +1042,52 @@
    "rendered_by": null,
    "stamped_by": [
     "district_fee_requests.py",
-    "fetch_district_fee_docs.py"
+    "fetch_district_fee_docs.py",
+    "read_district_fee_docs.py"
    ],
    "reaches_a_reader": true,
    "reaches_readers_through": null,
    "freshness": "UNDECLARED"
+  },
+  {
+   "key": "district_fee_schedule_published",
+   "label": "districts publishing a fee schedule, which was downloaded and read",
+   "store": "district_fee_schedules.json",
+   "counties": 85,
+   "records": 122,
+   "state": "MEASURE",
+   "gap": "source_absence",
+   "why": "85 counties sit under a district that publishes a fee schedule or fee-adopting board order on its own site, located by fetch_district_fee_docs.py and, since 2026-09-18, downloaded and read by read_district_fee_docs.py \u2014 41 documents across 25 districts. Counting 85 as a deficiency against 254 would imply the other 169 counties are missing something: 48 of them have no groundwater district at all and therefore no district fee, and the rest sit under a district that publishes no such document, which is the district's choice and not a gap in this work. Records requests are prepared for those 42 districts in data/water/district_fee_requests.json and NOTHING HAS BEEN SENT.\n",
+   "next": null,
+   "rendered_by": [
+    "districtfees.py"
+   ],
+   "stamped_by": [
+    "read_district_fee_docs.py"
+   ],
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": null
+  },
+  {
+   "key": "district_fee_rate_in_schedule",
+   "label": "of those, whose schedule states a rate priced by VOLUME of water",
+   "store": "district_fee_schedules.json",
+   "counties": 41,
+   "records": 47,
+   "state": "PARTIAL",
+   "gap": "parsing",
+   "why": "41 counties are reached by a district whose published schedule states a rate priced by VOLUME of water \u2014 11 districts and 54 such figures, each kept with the clause it applies to and the words leading into it. Only a figure priced per acre-foot, per thousand gallons or per gallon counts: a flat permit-application fee is a real charge and is not the price of water. Ceilings are marked and excluded, and so is the charge for producing beyond a permit \u2014 Medina County's schedule states $500.00 per acre-foot withdrawn IN EXCESS of what an operating permit authorises, and reading that as its production rate would tell a buyer that permitted water costs five hundred dollars an acre-foot.\n",
+   "next": "Six published schedules are scans whose text layer is empty \u2014 Calhoun, Hemphill, Kinney, Refugio, Texana and Victoria \u2014 and the step for them is OCR, the same path ocr_mgmt_plans.py uses for the scanned management plans. A rate recovered that way must be published as OCR-derived and never as the district's adopted figure: tesseract misreading a decimal point would publish a wrong price for water. Fayette County's fee-schedule address answers an HTML page rather than a PDF; the page needs one hop to whatever document it links. Six more schedules carry no volume-priced figure at all, which may be correct \u2014 a district can charge only flat permit fees \u2014 and needs a person to confirm rather than a wider pattern.\n",
+   "rendered_by": [
+    "districtfees.py"
+   ],
+   "stamped_by": [
+    "read_district_fee_docs.py"
+   ],
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": null
   },
   {
    "key": "gam_grid_cells",

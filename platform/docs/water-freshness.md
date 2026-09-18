@@ -14,7 +14,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 |---|---:|---|
 | NO_DATE | 3 | the store records no date to measure from |
 | UNDECLARED | 21 | no cadence established for the source yet — the interval is a default, not a finding |
-| FRESH | 38 | rechecked inside its interval |
+| FRESH | 39 | rechecked inside its interval |
 | ONE_OFF | 5 | a closed archive; never stale, only superseded |
 | DERIVED | 1 | built here from the other stores |
 
@@ -47,6 +47,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `water_rights.json` | UNDECLARED | undeclared | undeclared | 2026-09-14 | 2026-09-15 | 3 | 180 |
 | `watershed_plans.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-17 | 1 | 180 |
 | `bracs.json` | FRESH | study by study, as BRACS completes an aquifer | source states | — | 2026-09-16 | 2 | 365 |
+| `district_fee_schedules.json` | FRESH | a fee schedule is usually adopted for a fiscal year, so a district that publishes one replaces it annually; several of those held state their own effective and expiry dates, and one expires 2027-09-30 | source states | — | 2026-09-18 | 0 | 120 |
 | `district_mgmt_plans.json` | FRESH | Texas Water Code 36.1072 puts a district's plan on a five-year readoption cycle, so TWDB's copy turns over on roughly that period per district; the listing also marks a plan DUE before the new one arrives | observed | — | 2026-09-17 | 1 | 180 |
 | `district_orders.json` | FRESH | boards act between rulemakings; there is no feed and no schedule | source states | — | 2026-09-18 | 0 | 60 |
 | `district_rule_docs.json` | FRESH | a district republishes its rules when its board amends them, on no common schedule | observed | — | 2026-09-17 | 1 | 180 |
@@ -101,7 +102,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 
 ## Cadences still to establish
 
-23 of 68. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
+23 of 69. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
 
 - `ccn_release.json` — PUC certificate of convenience and necessity releases
 - `district_fee_requests.json` — derived from district_fees.json and district_fee_docs.json; nothing is fetched or sent
@@ -164,6 +165,7 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 | `water_rights.json` | `python3 platform/bulk/build_water_rights.py` |
 | `watershed_plans.json` | `python3 platform/bulk/build_watershed_plans.py` |
 | `bracs.json` | `python3 platform/bulk/build_bracs.py` |
+| `district_fee_schedules.json` | `python3 platform/bulk/read_district_fee_docs.py --build` |
 | `district_mgmt_plans.json` | `python3 platform/bulk/fetch_district_mgmt_plans.py --build` |
 | `district_orders.json` | `hand-curated from the district's own document; see platform/docs/water-evidence.md` |
 | `district_rule_docs.json` | `python3 platform/bulk/build_district_rule_docs.py --build` |

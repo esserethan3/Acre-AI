@@ -126,6 +126,10 @@ DATASETS = (   # key, label, store file, how the county is found
      "the counties the district directory records for the district"),
     ("district_export_rate_in_rules", "of those, whose stated rate is on EXPORTED water instead", "district_fees.json",
      "the counties the district directory records for the district"),
+    ("district_fee_schedule_published", "districts publishing a fee schedule, which was downloaded and read",
+     "district_fee_schedules.json", "the counties the district directory records for the district"),
+    ("district_fee_rate_in_schedule", "of those, whose schedule states a rate priced by VOLUME of water",
+     "district_fee_schedules.json", "the counties the district directory records for the district"),
     ("gam_grid_cells", "counties a TWDB groundwater availability model's GRID computes over",
      "gam_grids.json", "the county TWDB stamps on each model cell, or the county the cell's centre falls in"),
     ("gam_models_covering", "of those, covered by more than one model", "gam_grids.json",
@@ -469,6 +473,26 @@ def count(cs: Counties) -> tuple[dict, dict]:
                 add("district_export_rate_in_rules", n)
     if not df:
         notes["district_fee_finding"] = "store absent"
+    # THE RATE IS USUALLY NOT IN THE RULES. A rulebook says a production fee
+    # exists and that the board sets it; the figure is in a separately adopted
+    # fee schedule. These two columns count what reading those schedules found,
+    # and they are kept apart from the rules columns above because they come
+    # from a different document with its own adoption date. The second column
+    # counts only a figure priced per acre-foot, per thousand gallons or per
+    # gallon — a flat application fee is a real charge and is not the price of
+    # water — and excludes ceilings and the charge for producing beyond a
+    # permit, which is a penalty and not what permitted water costs.
+    fs = _load("district_fee_schedules.json")
+    for r in ((fs or {}).get("districts") or {}).values():
+        for c in (r.get("counties") or []):
+            n = cs.named(c)
+            if not n:
+                continue
+            add("district_fee_schedule_published", n)
+            if r.get("finding") == "SCHEDULE_STATES_RATES":
+                add("district_fee_rate_in_schedule", n)
+    if not fs:
+        notes["district_fee_schedule_published"] = "store absent"
     # Groundwater availability model grids. A county counts when a model's GRID
     # has cells in it — where the model actually computes, which the smooth
     # aquifer-boundary polygons are not. THIS IS NOT A MEASUREMENT and not a

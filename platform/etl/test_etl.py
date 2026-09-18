@@ -16881,6 +16881,74 @@ check(all(r.get("what_the_other_two_sources_said") for r in _fromplan),
 check(all(not r.get("counties") for r in _fromplan),
       "  and none of them overwrites the counties TWDB's own summary printed")
 
+# ---------------------------------------------------------------- the rate is in the fee schedule, not the rulebook
+# 39 of the 71 districts with a readable rulebook provide for a production fee
+# and name no figure, because the board sets it in a separately adopted
+# schedule. Those schedules are now downloaded and read. What must hold is that
+# reading a TABLE does not lose the distinctions the rulebook reading enforced:
+# a ceiling is not a rate, a penalty is not a price, and a flat fee is not the
+# price of water.
+import read_district_fee_docs as _rfd                                    # noqa: E402
+import districtfees as _dfe                                              # noqa: E402
+
+_fs = json.load(open(os.path.join(_REPO, "data", "water", "district_fee_schedules.json"), encoding="utf-8"))
+_fsd = _fs["districts"]
+check(_fs["meta"]["documents_read"] == 41 and len(_fsd) == 25,
+      f"41 published fee documents across 25 districts were read "
+      f"({_fs['meta']['documents_read']}, {len(_fsd)})")
+_states = [k for k, v in _fsd.items() if v["finding"] == "SCHEDULE_STATES_RATES"]
+check(len(_states) == 11, f"  11 districts' schedules state a rate priced by volume ({len(_states)})")
+_all = [x for v in _fsd.values() for d in v["documents"] for x in (d.get("rates") or [])]
+check(_all and all("is_a_ceiling" in x and "is_a_penalty" in x for x in _all),
+      f"  every figure read carries both marks ({len(_all)} figures)")
+check(all(("per" in x["figure"].lower() or "/" in x["figure"])
+          for x in _all),
+      "  and every one of them is priced per something, never a flat fee")
+
+# The lead-in is what decides, and only the label abutting the figure.
+check(_rfd.penalty_words_in("non-exempt well) Excess Pumpage Fee") == ["excess pumpage"],
+      "  a figure led into by Excess Pumpage Fee is a penalty")
+check(_rfd.penalty_words_in("with zero pumpage.) Production Fee") == [],
+      "  a production fee two clauses after the words excess pumpage is NOT")
+check(_rfd.penalty_words_in("excess pumpage fee is effective for water pumpage after "
+                            "December 1, 2010. Transport Fee") == [],
+      "  and neither is a transport fee whose lead-in mentions one earlier in the sentence")
+check(_rfd.penalty_words_in("the payment of the fee. 6. Excess Pumpage Fee.") == ["excess pumpage"],
+      "  Medina's $500 an acre-foot, led into by its own label, still is")
+
+# The PDF's text layer splits a money figure at its decimal point.
+check(_rfd._SPLIT_CENTS.sub(r"\1.\2", "$0. 37 per 1,000 gallons") == "$0.37 per 1,000 gallons",
+      "  a figure the text layer split at the decimal point is rejoined")
+check(_rfd._SPLIT_CENTS.sub(r"\1.\2", "$5. 20 wells were drilled") == "$5. 20 wells were drilled",
+      "  but only when a per or a slash follows, so mending cannot invent a rate")
+
+# What reaches a reader.
+_bs = _dfe.clause("BARTON SPRINGS/EDWARDS AQUIFER CONSERVATION DISTRICT")
+check("$0.17" in _bs and "September 1, 2024" in _bs,
+      "  the clause names the rates and the effective date the schedule states")
+check("not converted between units" in _bs and "is not a bill" in _bs,
+      "  and says the figures are as printed and that a rate is not a bill")
+_med = _dfe.clause("Medina County Groundwater Conservation District")
+check(_med == "", "  a district whose only volume-priced figure is an excess-pumpage charge gets no rate clause")
+check(_dfe.clause("Some District That Does Not Exist") == "",
+      "  and an unknown name matches nothing rather than the nearest thing")
+_blue = _dfe.clause("Bluebonnet Groundwater Conservation District")
+check("$0.07" in _blue and "$0.10 per 1000 gallons is charged on water produced beyond" in _blue,
+      "  where a schedule states both, the production rate is the rate and the excess charge is named apart")
+_ceilings_in_clauses = [(_n, _x["figure"]) for _n, _v in _fsd.items()
+                        for _d in _v["documents"] for _x in (_d.get("rates") or [])
+                        if _x["is_a_ceiling"] and _dfe.clause(_n)
+                        and _x["figure"] in _dfe.clause(_n).split(". Separately,")[0]]
+check(not _ceilings_in_clauses, f"  no ceiling is ever printed as a rate {_ceilings_in_clauses[:2]}")
+
+# And the coverage matrix counts the reading, not the locating.
+_cov = json.load(open(os.path.join(_REPO, "data", "water", "county_coverage.json"), encoding="utf-8"))["counties"]
+_pub = sum(1 for v in _cov.values() if v.get("district_fee_schedule_published"))
+_rate = sum(1 for v in _cov.values() if v.get("district_fee_rate_in_schedule"))
+check(_pub == 85 and _rate == 41,
+      f"  85 counties under a district publishing a schedule, 41 where it states a rate ({_pub}, {_rate})")
+check(_rate <= _pub, "  and the second column is a subset of the first, as its wording says")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

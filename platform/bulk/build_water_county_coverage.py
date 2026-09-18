@@ -202,6 +202,10 @@ DATASETS = (   # key, label, store file, how the county is found
     ("pws_peaks_above_two", "of those, systems whose heaviest month is at least twice their average "
      "reporting month — the constraint a new load meets first, which an annual figure hides",
      "municipal_intake.json", "the county TWDB's own intake report records on the entity"),
+    ("pws_meters_reuse", "of those, systems already METERING RECLAIMED WATER to customers — an "
+     "alternative supply a utility is distributing today, which is a different thing from a permitted "
+     "discharge and is not an available supply for anyone else", "pws_connections.json",
+     "SDWIS's own county_served on the joined system"),
     ("sso_reported", "counties with a sanitary sewer overflow reported to TCEQ", "sso.json",
      "the county TCEQ recorded on the incident"),
     ("sso_capacity_related", "of those, with at least one from infiltration and inflow", "sso.json",
@@ -741,8 +745,10 @@ def count(cs: Counties) -> tuple[dict, dict]:
                 add("pws_categorical_report", n)
             for _ in range(int(rec.get("systems_metering_industrial") or 0)):
                 add("pws_meters_industrial", n)
+            for _ in range(int(rec.get("systems_metering_reuse") or 0)):
+                add("pws_meters_reuse", n)
     else:
-        for k in ("pws_categorical_report", "pws_meters_industrial"):
+        for k in ("pws_categorical_report", "pws_meters_industrial", "pws_meters_reuse"):
             notes[k] = "store absent"
     # HOW PEAKED EACH SYSTEM'S YEAR IS. Counted on the county the intake report
     # itself records for the entity, not through the PWS join — the report is the

@@ -87,6 +87,7 @@ STRING_NAMES = {"parcel.tract_geoid", "parcel.fiber_block", "parcel.sewer_ccn_no
                 # is the whole reason it is a key and not a quantity.
                 "apn", "county"}
 NUMERIC_NAMES = {"parcel.gross_acres", "parcel.land_value", "parcel.land_value_per_acre", "parcel.lots_1mi", "parcel.roll_new_1mi", "parcel.relief_m", "parcel.dem_res_m",
+                 "parcel.deed_refs", "parcel.deed_index_rows", "parcel.deed_transfers",          # deeds_bulk's counts: references, clerk rows matched, conveyances supported
                  "parcel.tax_delinquent_base_due", "parcel.tax_delinquent_total_due",
                  "parcel.plant_since", "parcel.plant_retire",
                  # The traffic read. These were named "parcel.traffic_aadt" and

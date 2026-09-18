@@ -1532,6 +1532,10 @@ SITE_FIELDS = (
     "parcel.exemptions", "parcel.homestead", "parcel.tax_exempt", "parcel.special_appraisal", "parcel.ag_use_value",
     "parcel.ag_market_value", "parcel.tax_savings_est", "parcel.rollback_est", "parcel.taxroll_asof", "parcel.taxroll_note",
     # What the tax collector's own file says is owed and unpaid (delinquency_bulk).
+    # The deed record (deeds_bulk): the district's references, what the clerk's index supports, and the note that says so
+    "parcel.deed_refs", "parcel.deed_ref_latest", "parcel.deed_ref_latest_kind", "parcel.deed_ref_latest_id", "parcel.deed_ref_latest_id_kind",
+    "parcel.deed_ref_source", "parcel.deed_index_rows", "parcel.deed_transfers", "parcel.deed_latest_transfer", "parcel.deed_asof",
+    "parcel.deed_history_note",
     "parcel.tax_delinquent", "parcel.tax_delinquency_status", "parcel.tax_delinquent_years", "parcel.tax_delinquent_year_count",
     "parcel.tax_delinquent_base_due", "parcel.tax_delinquent_total_due", "parcel.tax_deferred", "parcel.tax_suit",
     "parcel.tax_suit_evidence", "parcel.tax_delinquency_match", "parcel.tax_delinquency_asof", "parcel.tax_delinquency_checked",
@@ -2845,6 +2849,51 @@ def watershed_line(r: dict) -> str | None:
             "the drainage unit the centroid lies in, a hydrologic boundary and not a permit or planning boundary")
 
 
+DEED_DATE_WORDS = {"cad_sale_date": "the district's date of sale", "cad_deed_date": "the district's deed date",
+                   "cad_recorded_date": "the district's recorded date"}
+
+
+def deeds_line(r: dict) -> str | None:
+    """deeds_bulk's stamps: the deed references the appraisal district
+    printed for the parcel, and what the county clerk's index has been read to
+    support. THE DISTRICT'S REFERENCE IS NOT A RECORDED INSTRUMENT: it is what
+    a clerk typed beside the account, so the line calls it that, names the
+    district's own word for the date, and asserts a conveyance only where a
+    clerk index row matched by instrument number carries a conveyance-class
+    type code. A deed of trust never reads as a transfer. Nothing here is a
+    title opinion or a statement of who owns the parcel today."""
+    n = _num(r.get("parcel.deed_refs"))
+    if not n:
+        return None
+    n = int(n)
+    bits = [f"{n} deed reference{'s' if n != 1 else ''} on the appraisal district's record"]
+    latest = r.get("parcel.deed_ref_latest")
+    if latest:
+        kind = DEED_DATE_WORDS.get(str(r.get("parcel.deed_ref_latest_kind") or ""), "the district's date")
+        rid = r.get("parcel.deed_ref_latest_id")
+        idk = str(r.get("parcel.deed_ref_latest_id_kind") or "")
+        idw = ""
+        if rid:
+            idw = {"instrument_number": f", the clerk's file number {rid}", "film_code": f", film code {rid}", "book_page": f", {rid}",
+                   "deed_number": f", the district's deed number {rid}"}.get(idk, f", identifier {rid} (form not verified against the clerk)")
+        bits[0] += f" — latest {latest} ({kind}{idw})"
+    rows = _num(r.get("parcel.deed_index_rows")) or 0
+    tr = _num(r.get("parcel.deed_transfers")) or 0
+    if rows:
+        clause = f"{int(rows)} matched to the county clerk's index by instrument number"
+        if tr:
+            lt = r.get("parcel.deed_latest_transfer")
+            clause += f"; {int(tr)} recorded conveyance{'s' if tr != 1 else ''} supported" + (f", the latest filed {lt}" if lt else "")
+        else:
+            clause += "; no conveyance among them — a deed of trust or other instrument is not a transfer"
+        bits.append(clause)
+    else:
+        bits.append("none checked against the county clerk's index")
+    asof = r.get("parcel.deed_asof")
+    return (" · ".join(bits) + (f" ({asof})" if asof else "")
+            + " — a district's reference, not a recorded instrument; no document read; not a title opinion or a statement of current ownership")
+
+
 LINES = {
     "utilities": utilities_line,
     "road": road_line,
@@ -2854,6 +2903,7 @@ LINES = {
     "traffic": traffic_line,
     "city": city_line,
     "tax": tax_line,
+    "deeds": deeds_line,
     "soil": soil_line,
     "landcover": landcover_line,
     "structures": structures_line,

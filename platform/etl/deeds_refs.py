@@ -1,0 +1,843 @@
+#!/usr/bin/env python3
+"""
+deeds_refs — the deed references the appraisal districts already publish,
+gathered per parcel and labelled CAD-REPORTED until a county clerk's own
+record checks them.
+    python3 platform/etl/deeds_refs.py --county Harris [--fetch]      # HCAD's deeds.txt, parcel_tieback.txt and the legal/owner-date columns of real_acct.txt
+    python3 platform/etl/deeds_refs.py --county Tarrant [--fetch]     # TAD's PropertyData export: Deed_Date, Deed_Book, Deed_Page per account
+    python3 platform/etl/deeds_refs.py --county Bastrop --fetch       # a PACS tab export (externalsale.tab, externalnal.tab RECD DATE / INSTRUMENT NUM, externallegal.tab)
+    python3 platform/etl/deeds_refs.py --county Kenedy --fetch        # a PACS fixed-width export (deed_book_id, deed_book_page, deed_dt, deed_num, legal_desc)
+    python3 platform/etl/deeds_refs.py --county "Fort Bend" --fetch   # a Property Data Export bundle (the Sales table: DeedDate, InstrumentNumber, Book, Page, InstrumentType, DeedType)
+    python3 platform/etl/deeds_refs.py --county Hood --fetch          # a True Automation web export (export_websale.txt)
+    python3 platform/etl/deeds_refs.py --sweep [--only A,B] [--formats pacs_fixed,pacs]   # every county in data/taxroll/sources.yaml whose export format carries deed fields
+    python3 platform/etl/deeds_refs.py --status
+Writes cad_local/<County>.deeds.json — gitignored with the rest of cad_local
+— one record per parcel key of the county file:
+    {"acct": the district's account id(s), "refs": [ref, ...],
+     "_legal": the district's legal description (private: never rendered),
+     "owner_update_date": HCAD's new-owner date (a CAD update date, not a deed date),
+     "links": HCAD parcel_tieback rows (parent/child/undivided-interest relations)}
+A ref keeps the district's raw values and says what each one is:
+    src        which district table it came from (hcad_deeds, tad, pacs_sale, pacs_nal, pacs_fixed, pde_sales, webprop_sale)
+    id_raw     the identifier exactly as printed (leading zeros, punctuation kept)
+    id_kind    instrument_number | film_code — ONLY under a county rule the
+               clerk's own search form supports (Harris: RP-YYYY-NNNNNN file
+               numbers; seven-character film codes); deed_number where the
+               district calls it that; none where the field is blank or a zero
+               placeholder; unverified otherwise (the shape is kept in id_form)
+    instrument the identifier in the clerk's file-number form where a county
+               rule gives one (Harris "2018-RP-276904" -> "RP-2018-276904",
+               noted in id_note); otherwise absent
+    book, page the volume and page where the district prints them (placeholder zeros -> none)
+    date_raw   the date as printed; date its ISO form; date_kind what the
+               district's column calls it: cad_sale_date (HCAD "dos", PACS
+               sale_date), cad_deed_date (PACS deed_dt, TAD Deed_Date, PDE
+               DeedDate, websale_deeddate), cad_recorded_date (PACS RECD DATE).
+               None of these is the clerk's recording date until checked.
+    clerk_year HCAD's clerk_yr column; seq HCAD's deed_id, the district's own
+               sequence number — MEASURED NOT TO BE A CHRONOLOGY (29% of
+               multi-deed accounts ascend with the sale date, 50% descend,
+               22% neither), so nothing orders by it
+    type_raw   the district's instrument/sale code as printed (PACS instr_cd, PDE InstrumentType/DeedType)
+    _grantor/_grantee  party names the DISTRICT printed on its sale row —
+               private, kept apart from the CAD owner and from the parties a
+               recorded instrument names; never rendered
+Nothing here is a recorded instrument. A ref is what the district typed
+beside the account; the clerk's index (deeds_clerk.py) is where it is checked
+and the match is made — by the county-scoped identifier, never by a name.
+"""
+from __future__ import annotations
+import argparse, csv, glob, io, json, os, re, sys, time, zipfile
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.join(ROOT, "platform", "bulk")); sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cadio                                                   # noqa: E402
+import taxroll_import as ti                                    # noqa: E402
+import zipremote                                               # noqa: E402
+
+CAD = os.path.join(ROOT, "cad_local")
+RAW = os.path.join(CAD, "raw", "deeds")
+SOURCES = os.path.join(ROOT, "data", "taxroll", "sources.yaml")
+LEDGER = os.path.join(CAD, ".deeds.json")
+VERSION = "deeds-refs-1"
+LICENCE = ("public record: the appraisal district's own export (Tax Code 25.02, 25.025); owner names and mailing "
+           "addresses are not kept; the district's legal description and any party it printed on a sale row are held "
+           "under private keys and never rendered")
+HCAD_ZIP = "https://download.hcad.org/data/CAMA/{year}/Real_acct_owner.zip"
+HCAD_CTX = ["acct", "yr", "state_class", "splt_dt", "dsc_cd", "new_own_dt", "lgl_1", "lgl_2", "lgl_3", "lgl_4"]
+TAD_COLS = ["RP", "Appraisal_Year", "Account_Num", "Record_Type", "Sequence_No", "PIDN", "GIS_Link", "Property_Class", "State_Use_Code",
+            "LegalDescription", "Deed_Date", "Deed_Book", "Deed_Page", "From_Accts"]
+# The export formats taxroll_import knows, and which of them print a deed reference at all.
+DEED_FORMATS = {"hcad": "hcad", "tad": "tad", "pacs": "pacs", "pacs_fixed": "pacs_fixed", "pde": "pde", "webprop": "webprop"}
+NO_DEED_FORMATS = {"cert_csv": "the certified-roll CSV prints no deed column", "dcad": "not yet read for deeds (ACCOUNT_INFO.CSV must be downloaded whole; dallascad.org answers no range request)",
+                   "wcad": "the open-data Property export prints no deed column this reads", "dbf": "the parcels-with-appraisal DBF carries no deed column this reads",
+                   "xlsx": "no deed column this reads", "orion": "the Orion bundle's Sales table is not yet read", "swds": "no deed column this reads",
+                   "pacs_report": "a printed report, no deed column", "pacs_csv": "no deed column this reads"}
+
+
+# ---------------------------------------------------------------- values
+def shape(v: str) -> str:
+    return re.sub(r"[0-9]", "N", re.sub(r"[A-Za-z]", "A", v or ""))[:24]
+
+
+def blank_id(v: str) -> bool:
+    v = (v or "").strip()
+    return not v or re.fullmatch(r"0+", v) is not None or v.upper() in ("N/A", "NA", "NONE", "NULL")
+
+
+def harris_id(raw: str) -> tuple[str, str | None, str | None]:
+    """(id_kind, instrument, note) under the Harris rule: the clerk's real-property
+    search takes a File Number RP-YYYY-NNNNNN and a Film Code; HCAD prints the
+    file number both ways round and the film code as seven characters."""
+    v = raw.strip()
+    m = re.fullmatch(r"RP-(\d{4})-(\d{1,7})", v)
+    if m:
+        return "instrument_number", v, None
+    m = re.fullmatch(r"(\d{4})-RP-(\d{1,7})", v)
+    if m:
+        return "instrument_number", f"RP-{m.group(1)}-{m.group(2)}", "reordered from HCAD's YYYY-RP-N to the clerk's file-number form"
+    if re.fullmatch(r"\d{7}|[A-Z]\d{6}", v):
+        return "film_code", None, None
+    return "unverified", None, None
+
+
+COUNTY_ID_RULES = {"Harris": harris_id}
+
+
+def classify_id(county: str, raw: str, district_word: str | None = None) -> dict:
+    out = {}
+    if blank_id(raw):
+        out["id_kind"] = "none"
+        if (raw or "").strip():
+            out["id_raw"] = raw.strip()
+        return out
+    v = raw.strip()
+    out["id_raw"] = v
+    out["id_form"] = shape(v)
+    rule = COUNTY_ID_RULES.get(county)
+    if rule:
+        kind, inst, note = rule(v)
+        out["id_kind"] = kind
+        if inst:
+            out["instrument"] = inst
+        if note:
+            out["id_note"] = note
+    else:
+        out["id_kind"] = district_word or "unverified"
+    return out
+
+
+PLACEHOLDER_DATES = {"1900-01-01", "1900-12-31", "1899-12-31", "0001-01-01", "1800-01-01"}
+
+
+def iso_date(raw: str) -> tuple[str | None, str | None]:
+    """(ISO date, why not) for the date forms the exports print: MM/DD/YYYY,
+    M/D/YYYY 12:00:00 AM, MM-DD-YYYY, YYYY-MM-DD, MMDDYYYY, YYYYMMDD. A 1900
+    date is the systems' placeholder and is not a date."""
+    v = (raw or "").strip()
+    if not v:
+        return None, None
+    v = v.split(" ")[0]
+    m = re.fullmatch(r"(\d{1,2})[/-](\d{1,2})[/-](\d{4})", v)
+    if m:
+        y, mo, d = m.group(3), m.group(1), m.group(2)
+    else:
+        m = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", v)
+        if m:
+            y, mo, d = m.groups()
+        else:
+            m = re.fullmatch(r"(\d{2})(\d{2})(\d{4})", v)
+            if m:
+                mo, d, y = m.groups()
+            else:
+                m = re.fullmatch(r"(\d{4})(\d{2})(\d{2})", v)
+                if m:
+                    y, mo, d = m.groups()
+                else:
+                    return None, "unreadable date"
+    try:
+        iso = f"{int(y):04d}-{int(mo):02d}-{int(d):02d}"
+        if not (1 <= int(mo) <= 12 and 1 <= int(d) <= 31):
+            return None, "unreadable date"
+    except ValueError:
+        return None, "unreadable date"
+    if iso in PLACEHOLDER_DATES or int(y) < 1800:
+        return None, "placeholder date"
+    if int(y) > int(time.strftime("%Y")) + 1:
+        return None, "implausible year (after next year) — the district's typing, kept raw"
+    return iso, None
+
+
+def dated(ref: dict, raw: str, kind: str) -> dict:
+    raw = (raw or "").strip()
+    if raw:
+        ref["date_raw"] = raw
+        iso, why = iso_date(raw)
+        if iso:
+            ref["date"] = iso; ref["date_kind"] = kind
+        elif why:
+            ref["date_note"] = why
+    return ref
+
+
+# ---------------------------------------------------------------- one row's account, ids and ref
+class Row:
+    __slots__ = ("ids", "acct", "ref", "legal", "ctx")
+
+    def __init__(self, ids: dict, acct: str, ref: dict | None, legal: str | None = None, ctx: dict | None = None):
+        self.ids, self.acct, self.ref, self.legal, self.ctx = ids, acct, ref, legal, ctx
+
+
+def _tsv(path: str):
+    """A kept-columns file, plain or gzipped in place (the raw directory is compressed once read)."""
+    import gzip
+    with open(path, "rb") as probe:
+        gz = probe.read(2) == b"\x1f\x8b"
+    opener = (lambda: gzip.open(path, "rt", encoding="utf-8", newline="")) if gz else (lambda: open(path, encoding="utf-8", newline=""))
+    with opener() as fh:
+        yield from csv.DictReader(fh, delimiter="\t")
+
+
+# ---------------------------------------------------------------- HCAD (Harris)
+def fetch_hcad(raw_dir: str, year: int) -> dict:
+    """deeds.txt and parcel_tieback.txt whole, real_acct.txt's context columns
+    only, by range requests against HCAD's Real_acct_owner.zip."""
+    os.makedirs(raw_dir, exist_ok=True)
+    url = HCAD_ZIP.format(year=year)
+    meta = {"archive": url, "retrieved": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "members": {}}
+    for member in ("deeds.txt", "parcel_tieback.txt"):
+        name, m = zipremote.pull(url, r"(^|/)" + re.escape(member) + "$", os.path.join(raw_dir, member))
+        meta["members"][member] = m
+    meta["members"]["real_acct.txt"] = zipremote.pull_columns(url, r"(^|/)real_acct\.txt$", os.path.join(raw_dir, "real_acct_ctx.txt"), "\t", HCAD_CTX)
+    with open(os.path.join(raw_dir, "retrieval.meta.json"), "w", encoding="utf-8") as fh:
+        json.dump(meta, fh, indent=1)
+    return meta
+
+
+def read_hcad(raw_dir: str, county: str = "Harris"):
+    """deeds.txt: acct, dos (HCAD's date of sale), clerk_yr, clerk_id, deed_id."""
+    p = os.path.join(raw_dir, "deeds.txt")
+    if not os.path.exists(p):
+        raise ti.Unreachable(f"{p} is not on disk — run with --fetch")
+    ctx: dict = {}
+    cp = os.path.join(raw_dir, "real_acct_ctx.txt")
+    if os.path.exists(cp):
+        for r in _tsv(cp):
+            a = r["acct"].strip()
+            legal = " ".join(x for x in (r.get(f"lgl_{i}", "").strip() for i in range(1, 5)) if x)
+            c = {}
+            iso, _ = iso_date(r.get("new_own_dt", ""))
+            if iso:
+                c["owner_update_date"] = iso
+            iso, _ = iso_date(r.get("splt_dt", ""))
+            if iso:
+                c["split_date"] = iso
+            if r.get("state_class", "").strip():
+                c["state_class"] = r["state_class"].strip()
+            ctx[a] = (legal, c)
+    links: dict = {}
+    tp = os.path.join(raw_dir, "parcel_tieback.txt")
+    if os.path.exists(tp):
+        for r in _tsv(tp):
+            a = r["acct"].strip()
+            links.setdefault(a, []).append({"kind": r["tp"].strip().upper(), "desc": r["dscr"].strip(), "related": r["related_acct"].strip(), "pct": r["pct"].strip()})
+    seen_ctx: set = set()
+    for r in _tsv(p):
+        a = r["acct"].strip()
+        ref = {"src": "hcad_deeds"}
+        ref.update(classify_id(county, r["clerk_id"]))
+        dated(ref, r["dos"], "cad_sale_date")
+        if r["clerk_yr"].strip():
+            ref["clerk_year"] = r["clerk_yr"].strip()
+        if r["deed_id"].strip():
+            try:
+                ref["seq"] = int(r["deed_id"])
+            except ValueError:
+                ref["seq_raw"] = r["deed_id"].strip()
+        legal, c = ctx.get(a, (None, {}))
+        c = dict(c)
+        if a in links:
+            c["links"] = links[a]
+        first = a not in seen_ctx
+        seen_ctx.add(a)
+        yield Row({"acct": a}, a, ref, legal if first else None, c if first else None)
+
+
+# ---------------------------------------------------------------- TAD (Tarrant)
+def fetch_tad(raw_dir: str, url: str) -> dict:
+    os.makedirs(raw_dir, exist_ok=True)
+    m = zipremote.pull_columns(url, r"PropertyData_\d{4}\.txt$", os.path.join(raw_dir, "propertydata_ctx.txt"), "|", TAD_COLS)
+    return m
+
+
+def read_tad(raw_dir: str, county: str = "Tarrant"):
+    p = os.path.join(raw_dir, "propertydata_ctx.txt")
+    if not os.path.exists(p):
+        raise ti.Unreachable(f"{p} is not on disk — run with --fetch")
+    for r in _tsv(p):
+        rp = r["RP"].strip()
+        if rp not in ("R", "C"):            # M mineral and P personal accounts are not parcels
+            continue
+        a = r["Account_Num"].strip()
+        book, page = r["Deed_Book"].strip(), r["Deed_Page"].strip()
+        ref = {"src": "tad"}
+        if not blank_id(book):
+            ref["book"] = book; ref["id_kind"] = "book_page"
+            if not blank_id(page):
+                ref["page"] = page
+        else:
+            ref["id_kind"] = "none"
+        dated(ref, r["Deed_Date"], "cad_deed_date")
+        c = {}
+        if r["From_Accts"].strip():
+            c["from_accounts"] = r["From_Accts"].strip()
+        if r["Property_Class"].strip():
+            c["state_class"] = r["Property_Class"].strip()
+        if "date" not in ref and "book" not in ref:
+            ref = None                      # the account prints no deed reference at all: the record still says so
+        # The county file keys Tarrant by TAD's GIS link (14437-2-1), the same column taxroll_import joins on
+        yield Row({"GIS_Link": r.get("GIS_Link", "").strip(), "Account_Num": a, "PIDN": r["PIDN"].strip()}, a, ref, r["LegalDescription"].strip() or None, c)
+
+
+# ---------------------------------------------------------------- the district zips (PACS tab, PACS fixed, PDE, webprop)
+def _member_lines(z: zipfile.ZipFile, name: str, encoding: str = "latin-1"):
+    with io.TextIOWrapper(z.open(name), encoding=encoding, newline="") as fh:
+        yield from fh
+
+
+csv.field_size_limit(1 << 28)      # Johnson's externalsale.tab carries a field past csv's 128 KB default
+
+
+def _dict_rows(z: zipfile.ZipFile, name: str):
+    head = next(_member_lines(z, name), "")
+    delim = "\t" if "\t" in head else ","
+    with io.TextIOWrapper(z.open(name), encoding="latin-1", newline="") as fh:
+        yield from csv.DictReader(fh, delimiter=delim)
+
+
+def read_pacs_tab(zip_path: str, county: str):
+    """externalsale.tab: one row per sale the district recorded against the
+    parcel (instr_cd, sale_date, or_book, or_page, instr_num, grantor,
+    grantee); externalnal.tab: RECD DATE and INSTRUMENT NUM of the current
+    deed; externallegal.tab: the legal lines."""
+    z = zipfile.ZipFile(zip_path)
+    sale, nal, lgl = ti._find(z, "externalsale.tab"), ti._find(z, "externalnal.tab"), ti._find(z, "externallegal.tab")
+    if not nal:
+        raise SystemExit(f"{os.path.basename(zip_path)}: no externalnal.tab inside — not a PACS export")
+    legal: dict = {}
+    if lgl:
+        for r in _dict_rows(z, lgl):
+            pid = (r.get("parcel_id") or r.get("PARCEL ID") or "").strip()
+            legal.setdefault(pid, []).append((r.get("lgl_dscr") or r.get("LGL DSCR") or "").strip())
+    seen: set = set()
+    if sale:
+        for r in _dict_rows(z, sale):
+            pid, strap = (r.get("parcel_id") or "").strip(), (r.get("strap") or "").strip()
+            ref = {"src": "pacs_sale"}
+            ref.update(classify_id(county, r.get("instr_num") or ""))
+            if not blank_id(r.get("or_book") or ""):
+                ref["book"] = (r.get("or_book") or "").strip()
+                if ref["id_kind"] == "none":
+                    ref["id_kind"] = "book_page"
+            if not blank_id(r.get("or_page") or ""):
+                ref["page"] = (r.get("or_page") or "").strip()
+            dated(ref, r.get("sale_date") or "", "cad_sale_date")
+            if (r.get("instr_cd") or "").strip():
+                ref["type_raw"] = r["instr_cd"].strip()
+            for k, col in (("_grantor", "grantor"), ("_grantee", "grantee")):
+                if (r.get(col) or "").strip():
+                    ref[k] = r[col].strip()
+            first = pid not in seen; seen.add(pid)
+            yield Row({"parcel_id": pid, "strap": strap}, pid, ref, " ".join(legal.get(pid, [])) or None if first else None, None)
+    for r in _dict_rows(z, nal):
+        # Bastrop prints PARCEL ID / STRAP; Smith's Extract1.csv prints ACCOUNT NUM / GEO ACCOUNT NUM and its legal lines inline
+        pid = (r.get("PARCEL ID") or r.get("parcel_id") or r.get("ACCOUNT NUM") or r.get("ACCOUNT") or "").strip()
+        strap = (r.get("STRAP") or r.get("strap") or r.get("GEO ACCOUNT NUM") or r.get("GEO ACCOUNT") or "").strip()
+        inst, recd = (r.get("INSTRUMENT NUM") or "").strip(), (r.get("RECD DATE") or "").strip()
+        ref = None
+        if not blank_id(inst) or recd:
+            ref = {"src": "pacs_nal"}
+            ref.update(classify_id(county, inst))
+            dated(ref, recd, "cad_recorded_date")
+        first = pid not in seen; seen.add(pid)
+        lg = " ".join(legal.get(pid, [])) or " ".join(x for x in ((r.get(f"LEGAL_LINE{i}") or "").strip() for i in range(1, 6)) if x) or None
+        yield Row({"parcel_id": pid, "strap": strap}, pid, ref, lg if first else None, None)
+    z.close()
+
+
+PACS_FIXED_MEMBER = r"APPRAISAL_INFO\.TXT$|(^|/)PROP\.TXT$"
+
+
+def _remote_lines(url: str, pattern: str, encoding: str = "latin-1"):
+    """The lines of one member of a zip on a web server, streamed through
+    range requests — nothing lands on disk. zipremote.NoRanges where the host
+    cannot, and the caller downloads whole."""
+    buf = b""
+    for piece in zipremote.stream(url, pattern):
+        if isinstance(piece, tuple):
+            break
+        buf += piece
+        *lines, buf = buf.split(b"\n")
+        for ln in lines:
+            yield ln.decode(encoding) + "\n"
+    if buf:
+        yield buf.decode(encoding)
+
+
+def read_pacs_fixed(zip_path: str, county: str, layout: dict | None = None, lines=None):
+    """`lines` — an iterator of the export's records (from _remote_lines) —
+    stands in for the zip on disk when the host streams."""
+    layout = layout or ti.load_layout()
+    sl = ti._fixed_slices(layout)
+    rl = layout["record_length"]
+    z = None
+    if lines is None:
+        z = zipfile.ZipFile(zip_path)
+        name = next((n for n in z.namelist() if re.search(PACS_FIXED_MEMBER, n, re.I)), None)
+        if not name:
+            raise SystemExit(f"{os.path.basename(zip_path)}: no APPRAISAL_INFO.TXT inside — not a PACS fixed-width export")
+        lines = _member_lines(z, name)
+    def g(line, f):
+        a, b = sl[f]
+        return line[a:b].strip()
+    for line in lines:
+        if len(line) < rl - 2:
+            continue
+        if g(line, "prop_type_cd") not in ("R", "MH", ""):
+            continue
+        pid, geo = g(line, "prop_id"), g(line, "geo_id")
+        book, page, dt, num = g(line, "deed_book_id"), g(line, "deed_book_page"), g(line, "deed_dt"), g(line, "deed_num")
+        ref = None
+        if not (blank_id(book) and blank_id(num) and not dt):
+            ref = {"src": "pacs_fixed"}
+            ref.update(classify_id(county, num, "deed_number"))
+            if not blank_id(book):
+                ref["book"] = book
+                if ref["id_kind"] == "none":
+                    ref["id_kind"] = "book_page"
+            if not blank_id(page):
+                ref["page"] = page
+            dated(ref, dt, "cad_deed_date")
+        legal = " ".join(x for x in (g(line, "legal_desc"), g(line, "legal_desc2")) if x) or None
+        yield Row({"prop_id": pid, "geo_id": geo}, pid, ref, legal, None)
+    if z is not None:
+        z.close()
+
+
+def read_pde(zip_path: str, county: str):
+    z = zipfile.ZipFile(zip_path)
+    sales = next((n for n in z.namelist() if re.search(r"Sales/PropertyDataExport\d*\.txt$", n)), None)
+    if not sales:
+        raise SystemExit(f"{os.path.basename(zip_path)}: no Sales table in the Property Data Export bundle")
+    for r in _dict_rows(z, sales):
+        ids = {"PropertyID": (r.get("PropertyID") or "").strip(), "QuickRefID": (r.get("QuickRefID") or "").strip(), "PropertyNumber": (r.get("PropertyNumber") or "").strip()}
+        ref = {"src": "pde_sales"}
+        ref.update(classify_id(county, r.get("InstrumentNumber") or ""))
+        if not blank_id(r.get("Book") or ""):
+            ref["book"] = r["Book"].strip()
+            if ref["id_kind"] == "none":
+                ref["id_kind"] = "book_page"
+        if not blank_id(r.get("Page") or ""):
+            ref["page"] = r["Page"].strip()
+        dated(ref, r.get("DeedDate") or "", "cad_deed_date")
+        t = " / ".join(x for x in ((r.get("InstrumentType") or "").strip(), (r.get("DeedType") or "").strip()) if x)
+        if t:
+            ref["type_raw"] = t
+        if (r.get("PrevOwnerName") or "").strip():
+            ref["_grantor"] = r["PrevOwnerName"].strip()
+        yield Row(ids, ids["PropertyID"], ref, None, None)
+    z.close()
+
+
+def read_webprop(zip_path: str, county: str):
+    z = zipfile.ZipFile(zip_path)
+    sale = next((n for n in z.namelist() if os.path.basename(n).lower() == "export_websale.txt"), None)
+    prop = next((n for n in z.namelist() if os.path.basename(n).lower() == "export_webprop.txt"), None)
+    if not sale:
+        raise SystemExit(f"{os.path.basename(zip_path)}: no export_websale.txt inside")
+    geo: dict = {}
+    if prop:
+        for r in _dict_rows(z, prop):
+            geo[(r.get("webprop_id") or "").strip()] = ((r.get("webprop_geoid") or "").strip(), (r.get("webprop_desc") or "").strip())
+    seen: set = set()
+    for r in _dict_rows(z, sale):
+        pid = (r.get("websale_id") or r.get("webprop_id") or "").strip()     # the sale table's own id column; export_webprop.txt keys the same value webprop_id
+        g, legal = geo.get(pid, ("", ""))
+        ref = {"src": "webprop_sale"}
+        ref.update(classify_id(county, r.get("websale_instrument") or ""))
+        if not blank_id(r.get("websale_deedvol") or ""):
+            ref["book"] = r["websale_deedvol"].strip()
+            if ref["id_kind"] == "none":
+                ref["id_kind"] = "book_page"
+        if not blank_id(r.get("websale_deedpage") or ""):
+            ref["page"] = r["websale_deedpage"].strip()
+        dated(ref, r.get("websale_deeddate") or "", "cad_deed_date")
+        sd = (r.get("websale_dt") or "").strip()
+        if sd and sd != (r.get("websale_deeddate") or "").strip():
+            ref["sale_date_raw"] = sd
+        if (r.get("websale_grantor") or "").strip():
+            ref["_grantor"] = r["websale_grantor"].strip()
+        first = pid not in seen; seen.add(pid)
+        yield Row({"webprop_id": pid, "webprop_geoid": g}, pid, ref, legal or None if first else None, None)
+    z.close()
+
+
+READERS = {"pacs": read_pacs_tab, "pacs_fixed": read_pacs_fixed, "pde": read_pde, "webprop": read_webprop}
+
+
+# ---------------------------------------------------------------- assembly: the county file's keys, the refs under them
+def county_size(county: str, cad_dir: str = CAD) -> int:
+    p = os.path.join(cad_dir, f"{county}.json")
+    if not os.path.exists(p):
+        return 0
+    return sum(1 for _ in cadio.iter_records(p))
+
+
+def all_keys(county: str, cad_dir: str = CAD) -> set:
+    p = os.path.join(cad_dir, f"{county}.json")
+    if not os.path.exists(p):
+        return set()
+    return {str(k) for k, _ in cadio.iter_records(p)}
+
+
+def legal_keys(county: str, rows: list, cad_dir: str = CAD) -> dict:
+    """{district account: parcel key} for accounts whose legal description
+    text is one-to-one with a county-file record's — the join taxroll_import
+    uses for Bell, whose export carries no id the county file holds. Both
+    texts come from the same district system; whitespace and case are the
+    only normalisation. Recorded on the artifact as the key basis."""
+    legals = ti.county_legals(county, cad_dir)
+    if not legals:
+        return {}
+    seen: dict = {}
+    for r in rows:
+        if r.legal and r.acct:
+            seen.setdefault(r.acct, ti.norm_legal(r.legal))
+    count: dict = {}
+    for a, lg in seen.items():
+        count[lg] = count.get(lg, 0) + 1
+    return {a: legals[lg] for a, lg in seen.items() if count[lg] == 1 and lg in legals}
+
+
+MIN_SHARE = 0.02      # below this share of the county's parcels reached, the export's ids are not the county file's keys
+
+
+def assemble(county: str, rows, keys: set, fixed_key: str | None = None, cad_dir: str = CAD) -> tuple[dict, dict]:
+    """Group rows under the county file's parcel key. The id column and form
+    are chosen the way taxroll_import chooses them — the one whose values the
+    county's keys hold most often — or fixed (HCAD's acct IS the key). A
+    district account the county file does not carry is kept under "~<acct>"
+    so no reference is lost; the coverage counts read only the matched ones."""
+    rows = list(rows)
+    keycol, form = fixed_key, "raw"
+    hits = 0
+    if not fixed_key and keys:
+        # spread across the file: Midland's sale table opens with thousands of business-personal accounts whose geo ids are not parcels
+        step = max(1, len(rows) // 20000)
+        sample = [{c: v for c, v in r.ids.items() if v} for r in rows[::step][:20000]]
+        col, form, hits = ti.choose_key(sample, keys)
+        if col and ti.enough(hits, len(sample)):
+            keycol = col
+    keyfn = ti.KEY_FORMS[form] if keycol else None
+    by_legal: dict = {}
+    basis = f"{keycol} ({form})" if keycol else None
+    if keys and (not keycol or hits < MIN_SHARE * len(keys)):
+        by_legal = legal_keys(county, rows, cad_dir)
+        if len(by_legal) > (hits or 0):
+            keycol, keyfn, basis = None, None, "legal description, one to one with the county file's (the export carries no id the county file holds)"
+    out: dict = {}
+    counts = {"source_rows": len(rows), "refs": 0, "refs_deduped": 0, "refs_by_source": {}, "id_kinds": {}, "id_forms": {}, "date_kinds": {},
+              "date_notes": {}, "years": {}, "accounts": 0, "accounts_matched": 0, "accounts_unmatched": 0, "records_without_a_ref": 0}
+    accts: dict = {}
+    sigs: dict = {}
+    for r in rows:
+        a = r.acct
+        if not a:
+            counts["rows_without_an_id"] = counts.get("rows_without_an_id", 0) + 1
+            continue
+        key = None
+        if keyfn and r.ids.get(keycol):
+            k = keyfn(r.ids[keycol])
+            if k in keys:
+                key = k
+        elif by_legal and a in by_legal:
+            key = by_legal[a]
+        if key is None:
+            key = "~" + (a or "")
+        rec = out.setdefault(key, {"acct": a, "refs": []})
+        if rec["acct"] != a:
+            if isinstance(rec["acct"], list):
+                if a not in rec["acct"]:
+                    rec["acct"].append(a)
+            elif a and rec["acct"] != a:
+                rec["acct"] = [rec["acct"], a]
+        accts[a] = key
+        if r.legal:
+            rec.setdefault("_legal", r.legal)
+        if r.ctx:
+            for k, v in r.ctx.items():
+                rec.setdefault(k, v)
+        if r.ref:
+            counts["refs"] += 1
+            sig = (r.ref.get("src"), r.ref.get("id_raw"), r.ref.get("date_raw"), r.ref.get("book"), r.ref.get("page"), r.ref.get("type_raw"))
+            seen_sigs = sigs.setdefault(key, set())
+            if sig in seen_sigs:
+                counts["refs_deduped"] += 1
+                continue
+            seen_sigs.add(sig)
+            rec["refs"].append(r.ref)
+            counts["refs_by_source"][r.ref["src"]] = counts["refs_by_source"].get(r.ref["src"], 0) + 1
+            counts["id_kinds"][r.ref.get("id_kind", "none")] = counts["id_kinds"].get(r.ref.get("id_kind", "none"), 0) + 1
+            f = r.ref.get("id_form")
+            if f:
+                counts["id_forms"][f] = counts["id_forms"].get(f, 0) + 1
+            dk = r.ref.get("date_kind")
+            if dk:
+                counts["date_kinds"][dk] = counts["date_kinds"].get(dk, 0) + 1
+                y = r.ref["date"][:4]
+                counts["years"][y] = counts["years"].get(y, 0) + 1
+            dn = r.ref.get("date_note")
+            if dn:
+                counts["date_notes"][dn] = counts["date_notes"].get(dn, 0) + 1
+    for key, rec in out.items():
+        rec["refs"].sort(key=lambda x: (x.get("date") or "", x.get("seq") or 0))
+        if not rec["refs"]:
+            counts["records_without_a_ref"] += 1
+    counts["accounts"] = len(accts)
+    counts["accounts_matched"] = sum(1 for k in accts.values() if not k.startswith("~"))
+    counts["accounts_unmatched"] = counts["accounts"] - counts["accounts_matched"]
+    counts["parcels_with_refs"] = sum(1 for k, rec in out.items() if not k.startswith("~") and rec["refs"])
+    counts["id_forms"] = dict(sorted(counts["id_forms"].items(), key=lambda kv: -kv[1])[:12])
+    ys = sorted(y for y in counts["years"] if y.isdigit())
+    counts["years"] = {"first": ys[0] if ys else None, "last": ys[-1] if ys else None, "refs_dated": sum(counts["years"].values())} if ys else {}
+    counts["key_column"] = basis
+    counts["key_hits_in_sample"] = hits if not fixed_key else None
+    counts["joined_by_legal"] = len(by_legal) if by_legal else 0
+    return out, counts
+
+
+def write(county: str, recs: dict, meta: dict, cad_dir: str = CAD) -> str:
+    dest = os.path.join(cad_dir, f"{county}.deeds.json")
+    body = dict(recs)
+    body["_meta"] = dict(meta, county=county, version=VERSION, imported=time.strftime("%Y-%m-%d"), licence=LICENCE,
+                         status_word="CAD-reported deed references, unchecked against the county clerk's record")
+    os.makedirs(cad_dir, exist_ok=True)
+    cadio.write(dest, body, None)
+    cadio.compress(dest)
+    return dest
+
+
+def ledger_write(county: str, entry: dict, cad_dir: str = CAD) -> None:
+    path = os.path.join(cad_dir, ".deeds.json")
+    try:
+        with open(path, encoding="utf-8") as fh:
+            led = json.load(fh)
+    except (OSError, ValueError):
+        led = {}
+    led[county] = dict(entry, at=time.strftime("%Y-%m-%d %H:%M"))
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as fh:
+        json.dump(led, fh, indent=1, sort_keys=True)
+    os.replace(tmp, path)
+
+
+def sources() -> dict:
+    import yaml
+    with open(SOURCES, encoding="utf-8") as fh:
+        return yaml.safe_load(fh)["counties"]
+
+
+def taxroll_format(county: str, cad_dir: str = CAD) -> str | None:
+    try:
+        with open(os.path.join(cad_dir, ".taxroll.json"), encoding="utf-8") as fh:
+            return (json.load(fh).get(county) or {}).get("district")
+    except (OSError, ValueError):
+        return None
+
+
+# ---------------------------------------------------------------- one county
+def one(county: str, fetch: bool = False, cad_dir: str = CAD, keep: bool = False, year: int | None = None) -> dict:
+    t0 = time.time()
+    fmt = "hcad" if county == "Harris" else "tad" if county == "Tarrant" else taxroll_format(county, cad_dir)
+    if fmt in NO_DEED_FORMATS:
+        return {"status": "no_deed_fields", "format": fmt, "why": NO_DEED_FORMATS[fmt]}
+    if fmt not in DEED_FORMATS:
+        return {"status": "no_export", "format": fmt, "why": "no district export this reads was imported for the county (see the tax-roll sweep)"}
+    src = sources().get(county, {})
+    raw_dir = os.path.join(RAW, county.lower().replace(" ", "_"))
+    keys = all_keys(county, cad_dir)
+    inventory = len(keys)
+    meta = {"format": fmt, "source": None, "retrieved": None, "parcel_inventory": inventory}
+    workdir = os.path.join(cad_dir, "src", "deeds", county.replace(" ", "_"))
+    path = None
+    try:
+        if fmt == "hcad":
+            y = year or int(time.strftime("%Y")) - 1
+            if fetch or not os.path.exists(os.path.join(raw_dir, "deeds.txt")):
+                fetch_hcad(raw_dir, y)
+            with open(os.path.join(raw_dir, "retrieval.meta.json"), encoding="utf-8") as fh:
+                rm = json.load(fh)
+            meta.update(source=rm["archive"], retrieved=rm["retrieved"], members=rm["members"])
+            recs, counts = assemble(county, read_hcad(raw_dir, county), keys, fixed_key="acct")
+        elif fmt == "tad":
+            if fetch or not os.path.exists(os.path.join(raw_dir, "propertydata_ctx.txt")):
+                fetch_tad(raw_dir, src["url"])
+            with open(os.path.join(raw_dir, "propertydata_ctx.txt.meta.json"), encoding="utf-8") as fh:
+                rm = json.load(fh)
+            meta.update(source=rm["source"], retrieved=rm["retrieved"], members={rm["member"]: rm})
+            recs, counts = assemble(county, read_tad(raw_dir, county), keys)
+        elif fmt == "pacs_fixed" and src.get("url") and not src.get("file") and not zipremote_off():
+            # streamed: Travis's export is 3.6 GB inside its zip and the disk is not asked to hold either
+            url = src["url"]
+            try:
+                m = zipremote.find(url, PACS_FIXED_MEMBER)
+            except zipremote.NoRanges:
+                m = None
+            except Exception as e:                                # noqa: BLE001 — a listing that fails falls back to the download
+                print(f"    remote listing failed ({type(e).__name__}); downloading whole", flush=True); m = None
+            if m is None:
+                return one_download(county, fmt, src, keys, inventory, meta, workdir, keep, t0)
+            meta.update(source=url, retrieved=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), source_bytes=m["archive_bytes"],
+                        member={"name": m["name"], "compressed_bytes": m["csize"], "bytes": m["usize"]}, streamed=True)
+            recs, counts = assemble(county, read_pacs_fixed(None, county, lines=_remote_lines(url, PACS_FIXED_MEMBER)), keys)
+        else:
+            return one_download(county, fmt, src, keys, inventory, meta, workdir, keep, t0)
+        meta.update(counts)
+        return finish(county, fmt, recs, counts, meta, inventory, cad_dir, t0)
+    except ti.Unreachable as e:
+        return {"status": "download_failed", "format": fmt, "why": str(e)[:300]}
+    except SystemExit as e:
+        return {"status": "failed", "format": fmt, "why": str(e)[:300]}
+
+
+def zipremote_off() -> bool:
+    return bool(os.environ.get("DEEDS_NO_STREAM"))
+
+
+def finish(county: str, fmt: str, recs: dict, counts: dict, meta: dict, inventory: int, cad_dir: str, t0: float) -> dict:
+    if not counts["accounts"]:
+        return {"status": "no_rows_read", "format": fmt, "parcel_inventory": inventory,
+                "why": ("no account row was read from the export" + (" — no record matched the 8.0.33 layout's record length (another PACS layout version)" if fmt == "pacs_fixed" else "")
+                        + f"; rows without an id: {counts.get('rows_without_an_id', 0):,}")}
+    if inventory and counts["accounts"] and counts["parcels_with_refs"] < MIN_SHARE * inventory:
+        return {"status": "keys_do_not_match", "format": fmt, "parcel_inventory": inventory, "parcels_with_refs": counts["parcels_with_refs"],
+                "why": f"the export's ids reach {counts['parcels_with_refs']:,} of the county's {inventory:,} parcels (key {counts['key_column']}) — under the {MIN_SHARE:.0%} floor, so nothing is written",
+                **{k: counts[k] for k in ("accounts", "refs")}}
+    dest = write(county, recs, meta, cad_dir)
+    return {"status": "ok", "format": fmt, "parcel_inventory": inventory, "parcels_with_refs": counts["parcels_with_refs"],
+            "share": round(counts["parcels_with_refs"] / inventory, 4) if inventory else None, "refs": counts["refs"],
+            "accounts": counts["accounts"], "accounts_unmatched": counts["accounts_unmatched"], "id_kinds": counts["id_kinds"],
+            "date_kinds": counts["date_kinds"], "years": counts["years"], "key_column": counts["key_column"], "source": meta["source"],
+            "streamed": bool(meta.get("streamed")), "bytes": os.path.getsize(dest), "secs": round(time.time() - t0)}
+
+
+def one_download(county: str, fmt: str, src: dict, keys: set, inventory: int, meta: dict, workdir: str, keep: bool, t0: float, cad_dir: str = CAD) -> dict:
+    """The district's zip downloaded whole (its host answers no range request, or the format needs several members), read, and dropped."""
+    path = None
+    try:
+        from taxroll_sweep import curl_download
+        os.makedirs(workdir, exist_ok=True)
+        url = src.get("url")
+        if True:
+            if src.get("file") and os.path.exists(src["file"]):
+                path = src["file"]; keep = True
+            else:
+                if not url:
+                    return {"status": "no_export", "format": fmt, "why": "no url in data/taxroll/sources.yaml"}
+                import urllib.parse as up
+                from taxroll_sweep import is_pcloud_share, pcloud_resolve
+                if is_pcloud_share(url):
+                    # Brazoria keeps its roll on a pCloud share: the sweep's resolver lists it and names the newest file the registry's pick pattern matches
+                    url, picked = pcloud_resolve(url, src.get("pick"))
+                    if not url:
+                        return {"status": "download_failed", "why": f"{src['url']} — {picked}"}
+                name = up.unquote(url.split("/")[-1].split("?")[0]) or "export.zip"
+                path = os.path.join(workdir, re.sub(r"[^A-Za-z0-9_.-]", "_", name))
+                if not path.lower().endswith(".zip"):
+                    path += ".zip"
+                import shutil
+                free = shutil.disk_usage(workdir).free
+                try:
+                    remote = zipremote.size(url)
+                except Exception:                                 # noqa: BLE001 — no HEAD answer: the download decides
+                    remote = 0
+                if remote and remote > free - (150 << 20):
+                    return {"status": "too_big_for_disk", "format": fmt, "why": f"{remote / 1e6:.0f} MB export against {free / 1e6:.0f} MB free; the host answers no range request, so it cannot be streamed"}
+                if not curl_download(up.quote(url, safe=":/?=&%+,()"), path):
+                    return {"status": "download_failed", "why": url}
+                if not zipfile.is_zipfile(path):
+                    return {"status": "download_failed", "why": f"{url} — not a zip (a challenge page, or the file moved)"}
+        if ti.sniff(path) == "nested":
+            path = ti.unnest(path, workdir)
+        meta.update(source=url, retrieved=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), source_bytes=os.path.getsize(path))
+        recs, counts = assemble(county, READERS[fmt](path, county), keys, cad_dir=cad_dir)
+        meta.update(counts)
+        return finish(county, fmt, recs, counts, meta, inventory, cad_dir, t0)
+    except ti.Unreachable as e:
+        return {"status": "download_failed", "format": fmt, "why": str(e)[:300]}
+    except SystemExit as e:
+        return {"status": "failed", "format": fmt, "why": str(e)[:300]}
+    finally:
+        if path and not keep and os.path.exists(workdir):
+            for f in os.listdir(workdir):
+                try:
+                    os.remove(os.path.join(workdir, f))
+                except OSError:
+                    pass
+
+
+def status(cad_dir: str = CAD) -> dict:
+    try:
+        with open(os.path.join(cad_dir, ".deeds.json"), encoding="utf-8") as fh:
+            return json.load(fh)
+    except (OSError, ValueError):
+        return {}
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--county")
+    ap.add_argument("--fetch", action="store_true", help="retrieve the district's export again even if the raw files are on disk")
+    ap.add_argument("--keep", action="store_true", help="keep a downloaded district zip under cad_local/src/deeds/")
+    ap.add_argument("--year", type=int, help="HCAD CAMA year (default: last year)")
+    ap.add_argument("--sweep", action="store_true", help="every county whose imported export format carries deed fields")
+    ap.add_argument("--only", help="comma-separated counties for --sweep")
+    ap.add_argument("--formats", help="comma-separated formats for --sweep (pacs_fixed,pacs,pde,webprop,hcad,tad)")
+    ap.add_argument("--status", action="store_true")
+    a = ap.parse_args()
+    if a.status:
+        led = status()
+        for c, e in sorted(led.items()):
+            print(f"{c:14s} {e.get('status'):18s} {e.get('format') or '':10s} {e.get('parcels_with_refs') or '':>8} of {e.get('parcel_inventory') or '':>8}  refs {e.get('refs') or '':>9}  {e.get('why') or ''}")
+        print(f"{len(led)} counties in the ledger; {sum(1 for e in led.values() if e.get('status') == 'ok')} with references written")
+        return
+    counties = []
+    if a.sweep:
+        led = {}
+        try:
+            with open(os.path.join(CAD, ".taxroll.json"), encoding="utf-8") as fh:
+                led = json.load(fh)
+        except (OSError, ValueError):
+            pass
+        fmts = set(a.formats.split(",")) if a.formats else set(DEED_FORMATS)
+        for c, e in sorted(led.items()):
+            if e.get("status") == "ok" and e.get("district") in fmts:
+                counties.append(c)
+        for c in ("Harris", "Tarrant"):
+            if ("hcad" in fmts or "tad" in fmts) and c not in counties and os.path.exists(os.path.join(CAD, f"{c}.json")):
+                counties.append(c)
+        if a.only:
+            want = {x.strip() for x in a.only.split(",")}
+            counties = [c for c in counties if c in want]
+    elif a.county:
+        counties = [a.county]
+    else:
+        ap.error("--county or --sweep")
+    for c in counties:
+        print(f"{c}:", flush=True)
+        r = one(c, fetch=a.fetch, keep=a.keep, year=a.year)
+        ledger_write(c, r)
+        print("  " + json.dumps(r, sort_keys=True)[:600], flush=True)
+
+
+if __name__ == "__main__":
+    main()

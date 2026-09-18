@@ -1,0 +1,82 @@
+# What a recorded instrument's TYPE means for ownership, per county clerk vocabulary.
+# A class here is read by platform/etl/deeds_history.py to sort a clerk's index
+# row into the recorded ownership history. The rule that matters most:
+# ONLY a `conveyance` can be a transfer event. A deed of trust, a lien, a
+# release, an assignment, an easement, a lease, an affidavit or a probate
+# filing never moves title by itself, whatever it is recorded beside.
+#   conveyance        an instrument whose recorded purpose is to convey an interest (a deed of any kind)
+#   conveyance_unsure a deed-family code the clerk also uses for things that are not conveyances
+#                     (a "DEED" that may be a partition, a trustee's deed after foreclosure, a right-of-way
+#                     deed): kept as a candidate transfer, flagged, never asserted as a sale
+#   deed_of_trust     a security instrument — the borrower keeps title
+#   release           a release, partial release, reinstatement or satisfaction
+#   assignment        an assignment (of a note, a lease, rents) — not of title
+#   lien              a lien, abstract of judgment, lis pendens, notice of levy, tax lien
+#   easement          an easement, right of way (grant, not deed), dedication
+#   lease             a lease or memorandum of lease
+#   probate           a will, affidavit of heirship, letters, order — an ownership CLAIM that a
+#                     conveyance or court order later supports; recorded, not a transfer of record on its own
+#   restriction       covenants, restrictions, plat matters, association documents
+#   other             everything else the clerk records
+_about: "Harris County Clerk real-property instrument codes from https://www.cclerk.hctx.net/applications/websearch/Codes.aspx?DTI=1 (read 2026-09-18); other counties' vocabularies are added as their indexes are read."
+harris:
+  W/D: {class: conveyance, means: "Warranty Deed; Warranty Deed with an Assignment"}
+  QCD: {class: conveyance, means: "Quit Claim Deed"}
+  CONVEY: {class: conveyance, means: "Conveyance"}
+  GIFT: {class: conveyance, means: "gift (deed) — the clerk prints no description"}
+  RWD: {class: easement, means: "Right of Way Deed — an interest for a way, treated as an easement-class grant, not a fee transfer"}
+  DEED: {class: conveyance_unsure, means: "Deed; Partition Deed; Public School Land Deed; Sheriff or Constable's Deed; Trustee's Deed; Veterans Land Deed"}
+  TRSALE: {class: conveyance_unsure, means: "Trustee Sale (a foreclosure sale)"}
+  RESCND: {class: other, means: "Rescinding of a Trustee Deed"}
+  D/T: {class: deed_of_trust, means: "Deed of Trust and/or Security Agreements; Deed of Trust to Secure Assumption; Home Equity Contract and Agreement"}
+  MST DT: {class: deed_of_trust, means: "Master Form Deed of Trust"}
+  SUPD/T: {class: deed_of_trust, means: "Supplemental Deed of Trust"}
+  MTG: {class: deed_of_trust, means: "Mortgage"}
+  NOTE: {class: deed_of_trust, means: "Promissory Note or Real Estate Lien Note"}
+  FI STM: {class: lien, means: "Financing Statement"}
+  REL: {class: release, means: "Release; Release of Abstract of Judgment; Release of Bankruptcy; Release of Bond Forfeiture; Release of Deed of Trust …"}
+  PT REL: {class: release, means: "Partial Release"}
+  REINST: {class: release, means: "De-acceleration Notice; Reinstatement; Rescission of Acceleration of Loan"}
+  ASSGN: {class: assignment, means: "Assignment"}
+  A/J: {class: lien, means: "Abstract of Judgment"}
+  A/A: {class: lien, means: "Abstract of Assessment"}
+  L/P: {class: lien, means: "Lis Pendens"}
+  LIEN: {class: lien, means: "Child Support Lien; Homeowner's Association Lien; Landlord Lien; Lien; Notice of Administration Lien; …"}
+  L AFFT: {class: lien, means: "Lien Affidavit"}
+  T/L: {class: lien, means: "Notice of Federal Tax Lien; Pension Benefit Guaranty Corp. Notice of Federal Lien"}
+  LEVY: {class: lien, means: "Notice of Levy on Real Estate"}
+  JUDGE: {class: lien, means: "Judgment"}
+  MML: {class: lien, means: "mechanic's and materialman's lien (code only; the clerk prints no description)"}
+  CONT: {class: lien, means: "Contract; Contract for Improvements; Contract of Mechanics & Materialman's Lien; Contract of Sale; Earnest Money Contract"}
+  EASMT: {class: easement, means: "Easement"}
+  DED: {class: easement, means: "Dedication"}
+  LEASE: {class: lease, means: "Lease"}
+  MEMO: {class: other, means: "Memorandum (a memorandum of lease or contract is recorded under this code)"}
+  AFFT: {class: probate, means: "Affidavit; Affidavit of Heirship; Small Estate; Homestead Affidavit; Affidavit of Correction of Plat; …"}
+  PROB: {class: probate, means: "Probate Proceedings"}
+  WILL: {class: probate, means: "Certified Copy of a Probated Will"}
+  DECREE: {class: probate, means: "Divorce Decree"}
+  ORDER: {class: probate, means: "Court Order; Order Changing Name of Person; Order for Creation of MUD; Order from Commissioner's Court; …"}
+  P/A: {class: other, means: "Power of Attorney"}
+  TRUST: {class: other, means: "Declaration of a Trust or Trust Agreement"}
+  DREST: {class: restriction, means: "Deed Restriction"}
+  RESTR: {class: restriction, means: "Restrictions"}
+  COVENT: {class: restriction, means: "covenants (code only)"}
+  DECLAR: {class: restriction, means: "Declaration"}
+  CONDMN: {class: restriction, means: "Condominium"}
+  BYLAWS: {class: restriction, means: "By-Laws of an Association"}
+  POAMC: {class: restriction, means: "Property Owners Association Management Certificate"}
+  MAP: {class: restriction, means: "Map (a plat)"}
+  VACATE: {class: restriction, means: "Vacation of a Subdivision Plat"}
+  AGMT: {class: other, means: "Agreement; Boundary or Party wall Agreements; Loan Assumptions; Partnership Agreements; Protective Covenants; Security Agreement; …"}
+  AMEND: {class: other, means: "Amendment"}
+  CORREC: {class: other, means: "Correction"}
+  APPT: {class: other, means: "Appointment of Trustee"}
+  REMOVE: {class: other, means: "Removal & Appointment of Trustee"}
+  RESIGN: {class: other, means: "Resignation of Trustee"}
+  CERT: {class: other, means: "Certificate; Certificate of Compliance; Certificate of Discharge from IRS; Certificate of Redemption; Certificate of Sale of Seized Property; …"}
+  NOTICE: {class: other, means: "Certificate of OSSF Requiring Maintenance; Certification of Industrial Solid Waste Remediation; …"}
+  B/S: {class: other, means: "Bill of Sale (personal property)"}
+  OPTION: {class: other, means: "Option of Purchase"}
+  REFUSE: {class: other, means: "Right of Refusal"}
+  UFN: {class: other, means: "UNUSED FILE NUMBER"}

@@ -2,14 +2,14 @@
  "meta": {
   "version": "water-gaps-2",
   "built": "2026-09-18",
-  "datasets": 71,
+  "datasets": 72,
   "by_state": {
    "NOT_APPLICABLE": 34,
    "MEASURE": 19,
-   "COMPLETE": 12,
+   "COMPLETE": 13,
    "PARTIAL": 6
   },
-  "stores_on_disk": 83,
+  "stores_on_disk": 84,
   "stores_no_module_reads": [
    "county_coverage.json",
    "gam_grids.json",
@@ -1300,6 +1300,26 @@
    "freshness": "ONE_OFF"
   },
   {
+   "key": "eaa_program_governs",
+   "label": "counties inside the Edwards Aquifer Authority, where the Edwards (BFZ) has NO adopted desired future condition and a statutory pool of rights and a critical-period programme govern instead",
+   "store": "eaa_program.json",
+   "counties": 8,
+   "records": 8,
+   "state": "COMPLETE",
+   "gap": "linkage",
+   "why": "8 counties \u2014 Bexar, Medina, Uvalde, Atascosa, Comal, Caldwell, Hays and Guadalupe \u2014 inside the Edwards Aquifer Authority, where the Edwards (Balcones Fault Zone) has NO adopted desired future condition because GMA 10 declared it non-relevant for joint planning and the Authority is exempt from that process by statute. What governs instead is now read from the Authority's own rules: a statutory pool of 572,000 acre-feet a year under initial regular permits from 1 January 2008, which \u00a7 711.164 fixes in BOTH directions \u2014 \"shall not exceed, nor be less than\" \u2014 and a critical-period programme that CUTS an authorised volume while a stage is in force, to 44 percent at Stage V in both pools.\n",
+   "next": null,
+   "rendered_by": [
+    "eaaprogram.py"
+   ],
+   "stamped_by": [
+    "read_eaa_program.py"
+   ],
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": null
+  },
+  {
    "key": "dfc_non_relevant_via_district",
    "label": "counties where an aquifer is declared NON-RELEVANT for joint planning by a designation that names the AUTHORITY rather than the county, so no condition was adopted for it",
    "store": "dfc_county_conditions.json",
@@ -1308,7 +1328,7 @@
    "state": "MEASURE",
    "gap": "linkage",
    "why": "10 counties where a management area declared an aquifer NON-RELEVANT for joint planning \u2014 so no desired future condition was required \u2014 through a designation whose Location names the AUTHORITY rather than the county. Nothing reached those counties before. GMA 10's Edwards (BFZ) designation names the Edwards Aquifer Authority and gives the reason: the Authority \"has a unique role in management of the Edwards (BFZ) Aquifer and legislative exemptions from the joint planning process and requirements of Texas Water Code Chapter 36\". For a tract over the Edwards in Bexar, Comal, Hays, Medina, Uvalde, Guadalupe, Caldwell or Atascosa County that is the answer: there is no adopted condition to comply with, because the authority regulating it is exempt from the process by statute. Plum Creek CD's Trinity designation reaches Caldwell and Hays the same way.\n",
-   "next": "No adopted condition is not the same as no rules. What governs the Edwards inside the Authority is the Authority's own regulatory programme \u2014 its permit caps, its critical-period stages and the statutory withdrawal limit \u2014 which this project holds separately in district_rules.yaml and district_orders.json, and which the groundwater line renders from there.\n",
+   "next": "Term and emergency permits sit OUTSIDE the 572,000 acre-feet under \u00a7 711.166 and \u00a7 711.168, so that figure is not the whole of what the Authority may authorise in a year and the amounts authorised under those two kinds are not held. Nor is the Authority's permit register: how much of the pool is held by whom, and what has changed hands, is the question a buyer actually needs and no public register of it has been located here. Both are acquisition, not parsing.\n",
    "rendered_by": [
     "dfccounty.py"
    ],

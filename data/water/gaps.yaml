@@ -228,6 +228,31 @@ datasets:
     note: >
       What DOES apply in those three counties is the subsidence district's own regulatory programme, which
       this project holds separately in subsidence.json.
+  eaa_program_governs:
+    state: COMPLETE
+    gap: linkage
+    why: >
+      8 counties — Bexar, Medina, Uvalde, Atascosa, Comal, Caldwell, Hays and Guadalupe — inside the Edwards
+      Aquifer Authority, where the Edwards (Balcones Fault Zone) has NO adopted desired future condition
+      because GMA 10 declared it non-relevant for joint planning and the Authority is exempt from that
+      process by statute. What governs instead is now read from the Authority's own rules: a statutory pool
+      of 572,000 acre-feet a year under initial regular permits from 1 January 2008, which § 711.164 fixes
+      in BOTH directions — "shall not exceed, nor be less than" — and a critical-period programme that CUTS
+      an authorised volume while a stage is in force, to 44 percent at Stage V in both pools.
+    note: >
+      THREE THINGS THE CLAUSE REFUSES TO SAY. It states no volume a tract here could obtain, because
+      nothing in the rules answers that: the pool is closed, new production comes from ACQUIRING existing
+      rights, and what those cost is a market question. It does not treat a permitted acre-foot as an
+      acre-foot in a drought. And it says the trigger rule is ASYMMETRIC — a stage tightens when any ONE
+      trigger's 10-day average falls below it and loosens only when ALL are back above — because a
+      symmetric reading understates how often the reductions bite.
+    how_it_was_read: >
+      From `pdftotext -layout` on the retained rules PDF, not from the reading-order text this project
+      already held. In that extraction Table 1's columns interleave into one undivided run of values whose
+      order can only be guessed, and a guess that pairs the 44 percent cut with the wrong trigger is an
+      error nothing downstream could catch. The parser requires each row to arrive with its own fields on
+      one line and asserts five stages per pool; the first version read four, because Stage V's row carries
+      three footnote marks.
   dfc_flow_condition_in_the_report:
     state: MEASURE
     gap: source_absence
@@ -268,11 +293,19 @@ datasets:
       TWDB count of 7. And a Location beginning "Outside of" is REFUSED: there the named districts are
       exactly where the designation does NOT apply, so resolving their counties would invert the fact rather
       than blur it. Two GMA 7 designations were refused on that rule and both are named in the store.
+    corrected_2026_09_18: >
+      THIS ENTRY CLAIMED THE AUTHORITY'S PROGRAMME WAS ALREADY HELD "in district_rules.yaml and
+      district_orders.json", AND THAT OVERSTATED IT. Checking rather than repeating the claim: the rules
+      entry there records only that the rules set no per-acre cap for a new applicant, and says in its own
+      words that "that permit system has not been read in full here, so nothing about how much a new user
+      could obtain is stated", with export "not read in this pass" and the exemptions unread. So the
+      programme has now been read, into data/water/eaa_program.json (eaa_program_governs, 8 counties).
     next: >
-      No adopted condition is not the same as no rules. What governs the Edwards inside the Authority is the
-      Authority's own regulatory programme — its permit caps, its critical-period stages and the statutory
-      withdrawal limit — which this project holds separately in district_rules.yaml and district_orders.json,
-      and which the groundwater line renders from there.
+      Term and emergency permits sit OUTSIDE the 572,000 acre-feet under § 711.166 and § 711.168, so that
+      figure is not the whole of what the Authority may authorise in a year and the amounts authorised under
+      those two kinds are not held. Nor is the Authority's permit register: how much of the pool is held by
+      whom, and what has changed hands, is the question a buyer actually needs and no public register of it
+      has been located here. Both are acquisition, not parsing.
   gam_grid_cells:
     state: PARTIAL
     gap: source_absence

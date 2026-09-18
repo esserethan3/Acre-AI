@@ -9386,6 +9386,66 @@ if os.path.exists(_dr.PATH):
           and "GMA 6 explanatory report" in _dr.clause(6, "Collingsworth") and "(p. 8)" in _dr.clause(6, "Collingsworth"),
           f"the committed store holds the GMAs' documents (no GMA 5, which has no joint planning) and Collingsworth reads its page ({ {k: _drm.get(k) for k in ('documents', 'statements', 'quantified', 'dates')} })")
 
+# ------------------------------------- what governs where no condition was adopted (read_eaa_program / eaaprogram)
+print("read_eaa_program / eaaprogram: the Authority's closed pool, its critical period, and what it refuses to say")
+import read_eaa_program as _eap                                      # noqa: E402
+import eaaprogram as _eac                                            # noqa: E402
+
+# THE ROW PATTERN, on the table's own hardest line. Stage V carries three
+# footnote marks -- "< 45/40**", "<625" with no space after the "<", and "V**" --
+# and a first version required bare values, read four stages and was caught only
+# by the count check, which is why the count check exists.
+check(_eap.ROW.match("    < 225                 < 96            < 660          I                            20%")
+      and _eap.ROW.match("  < 45/40**               N/A             <625         V**                            44%")
+      and _eap.ROW.match("       N/A                     N/A                N/A                 I                              N/A")
+      and not _eap.ROW.match("COMAL SPRINGS      SAN MARCOS     INDEX WELL     CRITICAL     WITHDRAWAL"),
+      "a table row is read with its footnote marks and its missing cells, and a header row is not a row")
+check(_eap._cell("< 45/40**") == "<45/40" and _eap._cell("N/A") is None and _eap._cell("<625") == "<625",
+      "a trigger keeps the source's threshold as TEXT — '< 45/40' is two thresholds on two different "
+      "rolling averages and a float would have to pick one — and N/A is absent, never zero")
+
+if os.path.exists(_eac.PATH):
+    _eam = _eac.meta()
+    _ea = json.load(open(_eac.PATH, encoding="utf-8"))
+    _sa = _ea["critical_period"]["pools"]["SAN ANTONIO POOL"]
+    _uv = _ea["critical_period"]["pools"]["UVALDE POOL"]
+    check(_ea["cap"]["acre_feet_per_year"] == 572000 and _ea["cap"]["from"] == "January 1, 2008"
+          and "shall not exceed, nor be less than" in _ea["cap"]["quote"]
+          and [r["stage"] for r in _sa] == ["I", "II", "III", "IV", "V"]
+          and [r["withdrawal_reduction"] for r in _sa] == ["20%", "30%", "35%", "40%", "44%"]
+          and [r["index_well_ft_msl_below"] for r in _sa] == ["<660", "<650", "<640", "<630", "<625"]
+          and [r["withdrawal_reduction"] for r in _uv] == [None, "5%", "20%", "35%", "44%"]
+          and _uv[0]["index_well_ft_msl_below"] is None,
+          f"the cap and both pools read as the table prints them, including the Uvalde Pool's Stage I with "
+          f"no trigger and no reduction ({[r['withdrawal_reduction'] for r in _uv]})")
+    check(sorted(_eam["counties"]) == sorted(["Bexar", "Medina", "Uvalde", "Atascosa", "Comal",
+                                              "Caldwell", "Hays", "Guadalupe"])
+          and _eac.covers("Bexar County") and _eac.covers("hays") and not _eac.covers("Dallam"),
+          f"the eight counties are the Authority's own approved plan's, not the polygon intersect's ten "
+          f"({sorted(_eam['counties'])})")
+    _eacl = _eac.clause("Bexar")
+    check("572,000 acre-feet a year" in _eacl and "ACQUIRING existing permitted rights" in _eacl
+          and "not by applying for a per-acre allocation" in _eacl
+          and "states no volume a tract here could obtain" in _eacl
+          and "not an acre-foot in a drought" in _eacl
+          and "tightens when ANY one trigger" in _eacl and "loosens only when ALL are back above" in _eacl
+          and _eac.clause("Dallam") == "",
+          f"the clause gives the pool and the cuts, says new production is ACQUIRED rather than allocated, "
+          f"states no volume for a tract, and says the trigger rule is asymmetric ({_eacl[:90]})")
+    # A UNIQUE NAME ON PURPOSE. `_sl` is the sitelines module early in this file
+    # and is rebound to a dict later on, so reaching for it here got an
+    # AttributeError on a dict. A long test file reuses short names; a block
+    # added at the end must not assume which binding is live.
+    import sitelines as _eaasl                                       # noqa: E402
+    _eagw = _eaasl.groundwater_line({"parcel.county": "Bexar",
+                                     "parcel.gcd": "Edwards Aquifer Authority",
+                                     "parcel.major_aquifer": "Edwards (Balcones Fault Zone)"})
+    check("NO adopted desired future condition" in _eagw and "572,000" in _eagw
+          and "572,000" not in (_eaasl.groundwater_line(
+              {"parcel.county": "Dallam", "parcel.gcd": "High Plains UWCD No 1",
+               "parcel.major_aquifer": "Ogallala"}) or ""),
+          "the groundwater line carries it for an Authority county and not for a county outside")
+
 # ------------------------------------- the adopted conditions the summary sheets never printed (read_dfc_county_tables / dfccounty)
 print("read_dfc_county_tables / dfccounty: county-scale tables, area-wide statements, the em dash that is not a zero")
 import read_dfc_county_tables as _dct                                # noqa: E402

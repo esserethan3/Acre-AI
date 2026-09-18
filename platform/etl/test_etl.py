@@ -8627,11 +8627,13 @@ import pwslcr as _lc0                                                 # noqa: E4
 _lc0_path = _lc0.PATH; _lc0.PATH = os.path.join(os.path.dirname(_lc0_path), "no-such-lcr.json"); _lc0.reload()                   # and has lead-and-copper rounds in SDWIS
 import pwssitevisits as _sv0                                          # noqa: E402
 _sv0_path = _sv0.PATH; _sv0.PATH = os.path.join(os.path.dirname(_sv0_path), "no-such-visits.json"); _sv0.reload()                # and has been surveyed by the state
+import pwscompliance as _cp0                                          # noqa: E402
+_cp0_path = _cp0.PATH; _cp0.PATH = os.path.join(os.path.dirname(_cp0_path), "no-such-compliance.json"); _cp0.reload()           # and has a violation record
 _pwl1 = _slg.LINES["water_system"]({"location.lat": 30.1, "location.lon": -97.9, "parcel.water_ccn": "10001"})
 _pwr0.PATH = _pwr0_path; _pwr0.reload(); _wl0.PATH = _wl0_path; _wl0.reload(); _uc0.PATH = _uc0_path; _uc0.reload()
 _cv0.PATH = _cv0_path; _cv0.reload(); _pf0.PATH = _pf0_path; _pf0.reload()
 _pc0.PATH = _pc0_path; _pc0.reload(); _mi0.PATH = _mi0_path; _mi0.reload()
-_lc0.PATH = _lc0_path; _lc0.reload(); _sv0.PATH = _sv0_path; _sv0.reload()
+_lc0.PATH = _lc0_path; _lc0.reload(); _sv0.PATH = _sv0_path; _sv0.reload(); _cp0.PATH = _cp0_path; _cp0.reload()
 check(_pwl1.startswith("water system: the centroid lies inside the mapped service area of TX0220001 CITY OF ALPINE, boundary updated 2025-08-18 — SDWIS: community system, groundwater, 6,035 served, 2,911 connections (TWDB water service boundaries, provisional, read 2026-09-16; SDWIS read 2026-09-16) — where the utility reports serving")
       and "not a will-serve commitment, not an available-capacity figure and not a tap" in _pwl1 and "water CCN (10001) is the right to serve" in _pwl1 and "owner" not in _pwl1.lower(),
       f"the line names the system, its inventory, the dates and what the map is not: {_pwl1}")
@@ -18002,6 +18004,90 @@ if os.path.exists(_svm.PATH):
           "the acquirer passes the dropped columns by name and the shared reader filters them out of every row it writes")
 else:
     print("  (data/water/pws_site_visits.json absent — the site-visit checks need the built store)")
+
+print("build_pws_compliance / pwscompliance: a violation is a record, an open one is a statement about the record, and every code is EPA's word")
+import pwscompliance as _cpm                                          # noqa: E402
+# A LOCAL BINDING: `re` is rebound under other names in this long file.
+import re as _cpre                                                    # noqa: E402
+if os.path.exists(_cpm.PATH):
+    _cpd = json.load(open(_cpm.PATH, encoding="utf-8"))
+    _cpc, _cps, _cpb = _cpd["meta"]["counts"], _cpd["systems"], _cpd["by_county"]
+    # HEALTH-BASED AND MONITORING ARE NEVER SUMMED INTO ONE NUMBER without both
+    # parts being there: the split is exact on every system, and open is never
+    # more than the whole.
+    check(all(v["health_based"] + v["non_health_based"] == v["total"]
+              and v["health_based_open_in_record"] <= v["health_based"]
+              and v["health_based_since_recent"] <= v["health_based"]
+              and (v["latest_health_based"] is None) == (v["health_based"] == 0)
+              for r in _cps.values() for v in [r.get("violations")] if v),
+          "the health-based / other split is exact, open never exceeds the whole, and the latest is there iff any is")
+    # THE COUNTY ROLLUP IS THE ACTIVE SYSTEMS ROLLED UP.
+    _cpr = {}
+    for _r in _cps.values():
+        if not _r["active"]:
+            continue
+        _v, _m = _r.get("violations") or {}, _r.get("milestones") or {}
+        for _c in _r["counties"]:
+            _k = _cpr.setdefault(_c, [0, 0, 0, 0])
+            if _v:
+                _k[0] += 1
+                _k[1] += bool(_v["health_based_since_recent"])
+                _k[2] += bool(_v["health_based_open_in_record"])
+            _k[3] += bool(_m.get("deficiency_corrective_actions"))
+    check(set(_cpr) == set(_cpb) and all(
+        _cpb[c] == {"active_systems_with_a_violation_record": v[0],
+                    "active_systems_with_a_health_based_violation_since_recent": v[1],
+                    "active_systems_with_a_health_based_violation_open_in_record": v[2],
+                    "active_systems_with_a_deficiency_corrective_action": v[3]} for c, v in _cpr.items()),
+          f"the county rollup is exactly the active systems rolled up ({len(_cpb)} counties)")
+    check(_cpc["active_systems_with_a_health_based_violation_open_in_record"]
+          == sum(1 for r in _cps.values() if r["active"] and (r.get("violations") or {}).get("health_based_open_in_record"))
+          and _cpc["systems_with_a_record"] > _cpc["active_systems_with_a_violation_record"],
+          "the headline open count is recomputed from the active systems; closed systems are kept and not counted")
+    # EVERY CODE IS EPA'S WORD OR ITS CODE: the reference member is load-bearing,
+    # the four statuses are named, and a contaminant is never a bare number
+    # dressed as a name.
+    check(_cpc["contaminant_codes_named"] >= 500
+          and set(_cpd["meta"]["status_codes"]) >= {"O", "K", "R", "I"}
+          and all(not _cpre.fullmatch(r"\d+", v["latest_health_based"]["contaminant"])
+                  for r in _cps.values() for v in [r.get("violations")] if v and v["latest_health_based"]),
+          "contaminants, statuses and categories are named from EPA's reference member, never from memory")
+    # A MILESTONE IS A RECORDED EVENT: every corrective action carries its date.
+    check(all(m["deficiency_corrective_actions"]["last_recorded"]
+              for r in _cps.values() for m in [r.get("milestones")] if m and m["deficiency_corrective_actions"])
+          and _cpc["active_systems_with_a_deficiency_corrective_action"] > 0
+          and "SDFF" in _cpd["meta"]["milestone_codes_named"],
+          "every significant-deficiency corrective action carries a recorded date and SDFF is named from the dictionary")
+    # THE CLAUSE, on real systems of each kind.
+    _o = next(k for k, r in _cps.items() if r["active"] and (r.get("violations") or {}).get("health_based_open_in_record")
+              and not r["violations"]["latest_health_based"]["returned_to_compliance"])
+    _oc = _cpm.clause(_o)
+    check("OPEN IN THE RECORD (status:" in _oc and "no return-to-compliance date" in _oc
+          and "NOT A MEASUREMENT OF TODAY'S WATER" in _oc,
+          f"an open health-based violation is named as open in the record with EPA's status word ({_oc[:70]})")
+    _z = next(k for k, r in _cps.items() if r["active"] and r.get("violations") and not r["violations"]["health_based"])
+    check("none of them health-based" in _cpm.clause(_z) and "OPEN IN THE RECORD" not in _cpm.clause(_z),
+          "a system with only monitoring and reporting violations says so and never reads as unsafe")
+    _rr = next(k for k, r in _cps.items() if r["active"] and (r.get("violations") or {}).get("latest_health_based")
+               and r["violations"]["latest_health_based"]["returned_to_compliance"] and not r["violations"]["health_based_open_in_record"])
+    check("returned to compliance" in _cpm.clause(_rr) and "every health-based violation has a return-to-compliance date" in _cpm.clause(_rr),
+          "a closed record says returned to compliance, with the month")
+    _sdk = next(k for k, r in _cps.items() if (r.get("milestones") or {}).get("deficiency_corrective_actions"))
+    check("corrective action for a significant deficiency or sanitary defect recorded" in _cpm.clause(_sdk)
+          and "under the " in _cpm.clause(_sdk),
+          "a corrective-action milestone is named as the record it is, with the rule it was recorded under")
+    check(_cpm.clause("TX9999999") == "" and _cpm.county_clause("Nowhere") == ""
+          and "never measurements of the water" in _cpm.county_clause(next(iter(_cpb))),
+          "unknown ids say nothing; the county clause carries the refusal")
+    # NOTHING ABOUT A PERSON ARRIVES. The violation projection excludes every
+    # withheld administrator column, and the milestone comments are dropped.
+    import build_pws as _cpbp                                         # noqa: E402
+    check(not (set(_cpd["meta"]["acquisition"]["violations"]["columns"]) & set(_cpbp.WITHHELD))
+          and "EVENT_COMMENTS_TEXT" in _cpd["meta"]["acquisition"]["milestones"]["columns_dropped_unread"]
+          and "comment" not in json.dumps(_cps).lower(),
+          "no administrator column is requested and the inspector's comments never reach the store")
+else:
+    print("  (data/water/pws_compliance.json absent — the compliance checks need the built store)")
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

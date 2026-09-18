@@ -322,6 +322,20 @@ stores:
       Texas while it streams; never the whole archive. The inspector's free-text
       comments are dropped at the row, unread. A grade is a finding about the
       plant on the day of the visit, never a measurement of the water.
+  pws_compliance.json:
+    source: "EPA Envirofacts SDWIS VIOLATION (primacy TX, projected columns) and EPA ECHO SDWA bulk archive member SDWA_EVENTS_MILESTONES.csv, Texas rows; vocabularies from SDWA_REF_CODE_VALUES.csv"
+    source_cadence: quarterly
+    basis: source states
+    basis_note: >-
+      States report to SDWIS/FED quarterly; Envirofacts serves the current
+      violations and ECHO rebuilds the archive from each quarterly snapshot.
+    recheck_days: 120
+    builder: "python3 platform/bulk/build_pws_compliance.py --force"
+    note: >-
+      Per-system violations with EPA's category, health-based flag, contaminant,
+      status and return-to-compliance date, and the milestones a system reached.
+      Records of what a system failed to do or exceeded, never measurements of
+      the water; the milestone comments column is dropped at the row, unread.
   pws_restrictions.json:
     source: TCEQ public water system drought restrictions
     source_cadence: "as systems enter and leave restrictions"

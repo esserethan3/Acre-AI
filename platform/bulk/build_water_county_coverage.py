@@ -232,6 +232,10 @@ DATASETS = (   # key, label, store file, how the county is found
     ("pws_health_violation_open", "of those, systems with a health-based violation carrying NO return-to-compliance "
      "date — open in the record, which is a statement about the record and not about the tap",
      "pws_compliance.json", "SDWIS's own county_served on the system"),
+    ("pws_exceedance_measured_since_2020", "of those, systems with an MCL or MRDL violation since 2020 that carries "
+     "the measured value behind it — the compliance figure SDWIS recorded for that period at the system's own "
+     "sampling points, verbatim with its unit and the federal level; never a measurement at a parcel",
+     "pws_compliance.json", "SDWIS's own county_served on the system"),
     ("pws_formal_action_since_2020", "ACTIVE systems with a FORMAL enforcement action recorded in SDWIS since 2020 "
      "— a formal notice of violation, an administrative order, a boil-water order, a hook-up ban or a court "
      "action; the state's dated response, never a measurement of the water, and informal notices never counted",
@@ -836,8 +840,11 @@ def count(cs: Counties) -> tuple[dict, dict]:
                 add("pws_health_violation_since_2020", n)
             for _ in range(int(rec.get("active_systems_with_a_health_based_violation_open_in_record") or 0)):
                 add("pws_health_violation_open", n)
+            for _ in range(int(rec.get("active_systems_with_a_measured_exceedance_since_recent") or 0)):
+                add("pws_exceedance_measured_since_2020", n)
     else:
-        for k in ("pws_violation_record", "pws_health_violation_since_2020", "pws_health_violation_open"):
+        for k in ("pws_violation_record", "pws_health_violation_since_2020", "pws_health_violation_open",
+                  "pws_exceedance_measured_since_2020"):
             notes[k] = "store absent"
     # WHAT THE STATE DID. Active systems only; formal actions only, since the
     # informal notices were never pulled and an absence must mean the absence

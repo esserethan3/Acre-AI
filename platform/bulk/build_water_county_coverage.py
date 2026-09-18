@@ -100,6 +100,7 @@ DATASETS = (   # key, label, store file, how the county is found
     ("gw_contamination", "groundwater contamination cases", "gw_contamination.json", "county field"),
     ("disposal_wells", "RRC disposal wells", "disposal_wells.json", "point"),
     ("dfc", "adopted DFC records naming the county", "dfc_2021.json", "county keys"),
+    ("dfc_via_district", "counties reached only through the district crosswalk", "dfc_2021.json", "county keys"),
     ("ters", "TERS county rows", "ters.json", "county key"),
     ("water_districts", "TCEQ water districts recorded in the county", "water_districts.json",
      "the county TCEQ recorded on the district"),
@@ -368,6 +369,13 @@ def count(cs: Counties) -> tuple[dict, dict]:
             continue
         for k in r.get("county_keys") or []:
             add("dfc", cs.named(k))
+        # A condition that names only a district reaches its counties through
+        # the crosswalk, and only where TWDB's own county count agreed with our
+        # intersect (build_gcd_counties.py --resolve-dfc). The two are counted
+        # on separate rows below so a reader can see which is which.
+        for k in r.get("county_keys_from_district") or []:
+            add("dfc", cs.named(k))
+            add("dfc_via_district", cs.named(k))
     d = _load("ters.json")
     for r in (d or {}).get("records", []):
         if r.get("county_key"):

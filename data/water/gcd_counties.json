@@ -1,0 +1,3655 @@
+{
+ "meta": {
+  "version": "gcd-counties-1",
+  "built": "2026-09-18",
+  "districts": 101,
+  "source_boundaries": "TWDB groundwater conservation district boundaries (data/overlays/gcd.geojson)",
+  "source_counties": "US Census TIGER county boundaries (data/boundaries/tx_counties.geojson)",
+  "the_extent_is_the_polygon_not_the_name": "A district's counties come from intersecting ITS OWN published boundary with county boundaries. Nothing is read from the district's name. 'Brewster County GCD' is the temptation this rule exists for: a district named after a county is not thereby confined to it, and TWDB flags 33 of its 101 districts Delimitation rather than Coextensive precisely because their boundaries do not follow county lines.",
+  "twdb_checks_this": "Every district carries CNTIESNUM, TWDB's own count of the counties it covers. Where our intersect disagrees with that count the district is listed under disagreements rather than quietly published \u2014 a silent disagreement with the publisher is how a crosswalk goes wrong without anybody noticing.",
+  "agree": 79,
+  "disagree": 22,
+  "disagreements": [
+   {
+    "district": "BARTON SPRINGS/EDWARDS AQUIFER CONSERVATION DISTRICT",
+    "twdb_says": 4,
+    "we_find": 3,
+    "boundary_type": "Delimitation",
+    "counties": [
+     "Hays",
+     "Travis",
+     "Caldwell"
+    ]
+   },
+   {
+    "district": "BLUEBONNET GROUNDWATER CONSERVATION DISTRICT",
+    "twdb_says": 3,
+    "we_find": 4,
+    "boundary_type": "Coextensive",
+    "counties": [
+     "Walker",
+     "Grimes",
+     "Austin",
+     "Waller"
+    ]
+   },
+   {
+    "district": "BRUSH COUNTRY GROUNDWATER CONSERVATION DISTRICT",
+    "twdb_says": 2,
+    "we_find": 4,
+    "boundary_type": "Delimitation",
+    "counties": [
+     "Jim Hogg",
+     "Jim Wells",
+     "Brooks",
+     "Hidalgo"
+    ]
+   },
+   {
+    "district": "CALHOUN GROUNDWATER CONSERVATION DISTRICT",
+    "twdb_says": 1,
+    "we_find": 2,
+    "boundary_type": "Coextensive",
+    "counties": [
+     "Calhoun",
+     "Refugio"
+    ]
+   },
+   {
+    "district": "COASTAL BEND GROUNDWATER CONSERVATION DISTRICT",
+    "twdb_says": 2,
+    "we_find": 1,
+    "boundary_type": "Coextensive",
+    "counties": [
+     "Wharton"
+    ]
+   },
+   {
+    "district": "CORPUS CHRISTI AQUIFER STORAGE & RECOVERY CONSERVATION DISTRICT",
+    "twdb_says": 2,
+    "we_find": 4,
+    "boundary_type": "Delimitation",
+    "counties": [
+     "Nueces",
+     "Kleberg",
+     "San Patricio",
+     "Aransas"
+    ]
+   },
+   {
+    "district": "CULBERSON COUNTY GROUNDWATER CONSERVATION DISTRICT",
+    "twdb_says": 1,
+    "we_find": 2,
+    "boundary_type": "Delimitation",
+    "counties": [
+     "Culberson",
+     "Hudspeth"
+    ]
+   },
+   {
+    "district": "EDWARDS AQUIFER AUTHORITY",
+    "twdb_says": 7,
+    "we_find": 10,
+    "boundary_type": "Delimitation",
+    "counties": [
+     "Uvalde",
+     "Medina",
+     "Bexar",
+     "Guadalupe",
+     "Comal",
+     "Caldwell",
+     "Hays",
+     "Atascosa",
+     "Zavala",
+     "Frio"
+    ]
+   },
+   {
+    "district": "JEFF DAVIS COUNTY UNDERGROUND WATER CONSERVATION DISTRICT",
+    "twdb_says": 2,
+    "we_find": 1,
+    "boundary_type": "Delimitation",
+    "counties": [
+     "Jeff Davis"
+    ]
+   },
+   {
+    "district": "MCMULLEN GROUNDWATER CONSERVATION DISTRICT",
+    "twdb_says": 1,
+    "we_find": 3,
+    "boundary_type": "Coextensive",
+    "counties": [
+     "McMullen",
+     "Atascosa",
+     "La Salle"
+    ]
+   },
+   {
+    "district": "MEDINA COUNTY GROUNDWATER CONSERVATION DISTRICT",
+    "twdb_says": 1,
+    "we_find": 2,
+    "boundary_type": "Coextensive",
+    "counties": [
+     "Medina",
+     "Frio"
+    ]
+   },
+   {
+    "district": "MESQUITE GROUNDWATER CONSERVATION DISTRICT",
+    "twdb_says": 3,
+    "we_find": 4,
+    "boundary_type": "Delimitation",
+    "counties": [
+     "Collingsworth",
+     "Hall",
+     "Childress",
+     "Briscoe"
+    ]
+   },
+   {
+    "district": "MID-EAST TEXAS GROUNDWATER CONSERVATION DISTRICT",
+    "twdb_says": 1,
+    "we_find": 3,
+    "boundary_type": "Coextensive",
+    "counties": [
+     "Leon",
+     "Freestone",
+     "Madison"
+    ]
+   },
+   {
+    "district": "MIDDLE TRINITY GROUNDWATER CONSERVATION DISTRICT",
+    "twdb_says": 2,
+    "we_find": 5,
+    "boundary_type": "Coextensive",
+    "counties": [
+     "Erath",
+     "Coryell",
+     "Bosque",
+     "Comanche",
+     "Eastland"
+    ]
+   },
+   {
+    "district": "NORTH TEXAS GROUNDWATER CONSERVATION DISTRICT",
+    "twdb_says": 3,
+    "we_find": 4,
+    "boundary_type": "Coextensive",
+    "counties": [
+     "Denton",
+     "Cooke",
+     "Collin",
+     "Tarrant"
+    ]
+   },
+   {
+    "district": "PANHANDLE GROUNDWATER CONSERVATION DISTRICT",
+    "twdb_says": 7,
+    "we_find": 8,
+    "boundary_type": "Delimitation",
+    "counties": [
+     "Gray",
+     "Donley",
+     "Roberts",
+     "Carson",
+     "Wheeler",
+     "Potter",
+     "Armstrong",
+     "Hutchinson"
+    ]
+   },
+   {
+    "district": "PLUM CREEK CONSERVATION DISTRICT",
+    "twdb_says": 3,
+    "we_find": 2,
+    "boundary_type": "Shared",
+    "counties": [
+     "Caldwell",
+     "Hays"
+    ]
+   },
+   {
+    "district": "REAL-EDWARDS CONSERVATION AND RECLAMATION DISTRICT",
+    "twdb_says": 2,
+    "we_find": 3,
+    "boundary_type": "Coextensive",
+    "counties": [
+     "Edwards",
+     "Real",
+     "Kinney"
+    ]
+   },
+   {
+    "district": "RED RIVER GROUNDWATER CONSERVATION DISTRICT",
+    "twdb_says": 3,
+    "we_find": 2,
+    "boundary_type": "Coextensive",
+    "counties": [
+     "Grayson",
+     "Fannin"
+    ]
+   },
+   {
+    "district": "SOUTHWESTERN TRAVIS COUNTY GROUNDWATER CONSERVATION DISTRICT",
+    "twdb_says": 0,
+    "we_find": 1,
+    "boundary_type": "Coextensive",
+    "counties": [
+     "Travis"
+    ]
+   },
+   {
+    "district": "SUTTON COUNTY UNDERGROUND WATER CONSERVATION DISTRICT",
+    "twdb_says": 1,
+    "we_find": 2,
+    "boundary_type": "Delimitation",
+    "counties": [
+     "Sutton",
+     "Schleicher"
+    ]
+   },
+   {
+    "district": "UVALDE COUNTY UNDERGROUND WATER CONSERVATION DISTRICT",
+    "twdb_says": 1,
+    "we_find": 2,
+    "boundary_type": "Coextensive",
+    "counties": [
+     "Uvalde",
+     "Zavala"
+    ]
+   }
+  ],
+  "a_sliver_is_not_coverage": "Two polygons digitised from different sources overlap along a shared edge, so a county counts only where the overlap reaches 0.5% of the district's area or 5 km2. 533 county touches were rejected on that floor and each is named on its district.",
+  "min_share": 0.005,
+  "min_km2": 5.0,
+  "boundary_types": {
+   "Coextensive": 67,
+   "Delimitation": 33,
+   "Shared": 1
+  }
+ },
+ "districts": {
+  "BANDERA COUNTY RIVER AUTHORITY": {
+   "name": "BANDERA COUNTY RIVER AUTHORITY",
+   "normalised": "BANDERA COUNTY RIVER AUTHORITY",
+   "counties": [
+    "Bandera"
+   ],
+   "overlap": [
+    {
+     "county": "Bandera",
+     "share_of_district": 0.9992,
+     "km2": 2002.1
+    }
+   ],
+   "boundary_type": "Coextensive",
+   "twdb_county_count": 1,
+   "counties_found": 1,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Kendall",
+    "Kerr",
+    "Medina",
+    "Real",
+    "Uvalde"
+   ],
+   "polygons": 1
+  },
+  "BARTON SPRINGS EDWARDS AQUIFER CD": {
+   "name": "BARTON SPRINGS/EDWARDS AQUIFER CONSERVATION DISTRICT",
+   "normalised": "BARTON SPRINGS EDWARDS AQUIFER CD",
+   "counties": [
+    "Hays",
+    "Travis",
+    "Caldwell"
+   ],
+   "overlap": [
+    {
+     "county": "Hays",
+     "share_of_district": 0.6687,
+     "km2": 725.9
+    },
+    {
+     "county": "Travis",
+     "share_of_district": 0.273,
+     "km2": 296.3
+    },
+    {
+     "county": "Caldwell",
+     "share_of_district": 0.0581,
+     "km2": 63.1
+    }
+   ],
+   "boundary_type": "Delimitation",
+   "twdb_county_count": 4,
+   "counties_found": 3,
+   "agrees_with_twdb": false,
+   "slivers_rejected": [
+    "Bastrop",
+    "Comal",
+    "Guadalupe"
+   ],
+   "polygons": 1
+  },
+  "BEE GCD": {
+   "name": "BEE GROUNDWATER CONSERVATION DISTRICT",
+   "normalised": "BEE GCD",
+   "counties": [
+    "Bee"
+   ],
+   "overlap": [
+    {
+     "county": "Bee",
+     "share_of_district": 0.9982,
+     "km2": 2166.6
+    }
+   ],
+   "boundary_type": "Delimitation",
+   "twdb_county_count": 1,
+   "counties_found": 1,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Goliad",
+    "Karnes",
+    "Live Oak",
+    "Refugio",
+    "San Patricio"
+   ],
+   "polygons": 1
+  },
+  "BLANCO PEDERNALES GCD": {
+   "name": "BLANCO-PEDERNALES GROUNDWATER CONSERVATION DISTRICT",
+   "normalised": "BLANCO PEDERNALES GCD",
+   "counties": [
+    "Blanco"
+   ],
+   "overlap": [
+    {
+     "county": "Blanco",
+     "share_of_district": 0.998,
+     "km2": 1802.4
+    }
+   ],
+   "boundary_type": "Coextensive",
+   "twdb_county_count": 1,
+   "counties_found": 1,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Burnet",
+    "Comal",
+    "Gillespie",
+    "Hays",
+    "Kendall",
+    "Llano"
+   ],
+   "polygons": 1
+  },
+  "BLUEBONNET GCD": {
+   "name": "BLUEBONNET GROUNDWATER CONSERVATION DISTRICT",
+   "normalised": "BLUEBONNET GCD",
+   "counties": [
+    "Walker",
+    "Grimes",
+    "Austin",
+    "Waller"
+   ],
+   "overlap": [
+    {
+     "county": "Walker",
+     "share_of_district": 0.2893,
+     "km2": 2031.9
+    },
+    {
+     "county": "Grimes",
+     "share_of_district": 0.2887,
+     "km2": 2027.6
+    },
+    {
+     "county": "Austin",
+     "share_of_district": 0.2349,
+     "km2": 1649.5
+    },
+    {
+     "county": "Waller",
+     "share_of_district": 0.1853,
+     "km2": 1301.3
+    }
+   ],
+   "boundary_type": "Coextensive",
+   "twdb_county_count": 3,
+   "counties_found": 4,
+   "agrees_with_twdb": false,
+   "slivers_rejected": [
+    "Brazos",
+    "Colorado",
+    "Fayette",
+    "Fort Bend",
+    "Harris",
+    "Houston",
+    "Madison",
+    "Montgomery",
+    "San Jacinto",
+    "Trinity",
+    "Washington",
+    "Wharton"
+   ],
+   "polygons": 1
+  },
+  "BRAZORIA COUNTY GCD": {
+   "name": "BRAZORIA COUNTY GROUNDWATER CONSERVATION DISTRICT",
+   "normalised": "BRAZORIA COUNTY GCD",
+   "counties": [
+    "Brazoria"
+   ],
+   "overlap": [
+    {
+     "county": "Brazoria",
+     "share_of_district": 0.9994,
+     "km2": 3712.2
+    }
+   ],
+   "boundary_type": "Coextensive",
+   "twdb_county_count": 1,
+   "counties_found": 1,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Fort Bend",
+    "Galveston",
+    "Harris",
+    "Matagorda",
+    "Wharton"
+   ],
+   "polygons": 1
+  },
+  "BRAZOS VALLEY GCD": {
+   "name": "BRAZOS VALLEY GROUNDWATER CONSERVATION DISTRICT",
+   "normalised": "BRAZOS VALLEY GCD",
+   "counties": [
+    "Robertson",
+    "Brazos"
+   ],
+   "overlap": [
+    {
+     "county": "Robertson",
+     "share_of_district": 0.5944,
+     "km2": 2201.2
+    },
+    {
+     "county": "Brazos",
+     "share_of_district": 0.4034,
+     "km2": 1493.9
+    }
+   ],
+   "boundary_type": "Coextensive",
+   "twdb_county_count": 2,
+   "counties_found": 2,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Burleson",
+    "Falls",
+    "Grimes",
+    "Leon",
+    "Limestone",
+    "Madison",
+    "Milam",
+    "Washington"
+   ],
+   "polygons": 1
+  },
+  "BREWSTER COUNTY GCD": {
+   "name": "BREWSTER COUNTY GROUNDWATER CONSERVATION DISTRICT",
+   "normalised": "BREWSTER COUNTY GCD",
+   "counties": [
+    "Brewster"
+   ],
+   "overlap": [
+    {
+     "county": "Brewster",
+     "share_of_district": 0.9995,
+     "km2": 15571.6
+    }
+   ],
+   "boundary_type": "Coextensive",
+   "twdb_county_count": 1,
+   "counties_found": 1,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Jeff Davis",
+    "Pecos",
+    "Presidio",
+    "Terrell"
+   ],
+   "polygons": 1
+  },
+  "BRUSH COUNTRY GCD": {
+   "name": "BRUSH COUNTRY GROUNDWATER CONSERVATION DISTRICT",
+   "normalised": "BRUSH COUNTRY GCD",
+   "counties": [
+    "Jim Hogg",
+    "Jim Wells",
+    "Brooks",
+    "Hidalgo"
+   ],
+   "overlap": [
+    {
+     "county": "Jim Hogg",
+     "share_of_district": 0.4279,
+     "km2": 2785.2
+    },
+    {
+     "county": "Jim Wells",
+     "share_of_district": 0.3075,
+     "km2": 2001.5
+    },
+    {
+     "county": "Brooks",
+     "share_of_district": 0.2547,
+     "km2": 1657.4
+    },
+    {
+     "county": "Hidalgo",
+     "share_of_district": 0.0096,
+     "km2": 62.8
+    }
+   ],
+   "boundary_type": "Delimitation",
+   "twdb_county_count": 2,
+   "counties_found": 4,
+   "agrees_with_twdb": false,
+   "slivers_rejected": [
+    "Duval",
+    "Kleberg",
+    "Live Oak",
+    "Nueces",
+    "San Patricio",
+    "Starr",
+    "Webb",
+    "Zapata"
+   ],
+   "polygons": 1
+  },
+  "CALHOUN GCD": {
+   "name": "CALHOUN GROUNDWATER CONSERVATION DISTRICT",
+   "normalised": "CALHOUN GCD",
+   "counties": [
+    "Calhoun",
+    "Refugio"
+   ],
+   "overlap": [
+    {
+     "county": "Calhoun",
+     "share_of_district": 0.9861,
+     "km2": 2268.1
+    },
+    {
+     "county": "Refugio",
+     "share_of_district": 0.0132,
+     "km2": 30.4
+    }
+   ],
+   "boundary_type": "Coextensive",
+   "twdb_county_count": 1,
+   "counties_found": 2,
+   "agrees_with_twdb": false,
+   "slivers_rejected": [
+    "Aransas",
+    "Jackson",
+    "Matagorda",
+    "Victoria"
+   ],
+   "polygons": 1
+  },
+  "CENTRAL TEXAS GCD": {
+   "name": "CENTRAL TEXAS GROUNDWATER CONSERVATION DISTRICT",
+   "normalised": "CENTRAL TEXAS GCD",
+   "counties": [
+    "Burnet"
+   ],
+   "overlap": [
+    {
+     "county": "Burnet",
+     "share_of_district": 0.9988,
+     "km2": 2588.2
+    }
+   ],
+   "boundary_type": "Coextensive",
+   "twdb_county_count": 1,
+   "counties_found": 1,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Bell",
+    "Lampasas",
+    "Llano",
+    "San Saba",
+    "Travis",
+    "Williamson"
+   ],
+   "polygons": 1
+  },
+  "CLEAR FORK GCD": {
+   "name": "CLEAR FORK GROUNDWATER CONSERVATION DISTRICT",
+   "normalised": "CLEAR FORK GCD",
+   "counties": [
+    "Fisher"
+   ],
+   "overlap": [
+    {
+     "county": "Fisher",
+     "share_of_district": 0.999,
+     "km2": 2337.6
+    }
+   ],
+   "boundary_type": "Coextensive",
+   "twdb_county_count": 1,
+   "counties_found": 1,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Jones",
+    "Kent",
+    "Nolan",
+    "Scurry",
+    "Stonewall"
+   ],
+   "polygons": 1
+  },
+  "CLEARWATER UWCD": {
+   "name": "CLEARWATER UNDERGROUND WATER CONSERVATION DISTRICT",
+   "normalised": "CLEARWATER UWCD",
+   "counties": [
+    "Bell"
+   ],
+   "overlap": [
+    {
+     "county": "Bell",
+     "share_of_district": 0.9992,
+     "km2": 2766.2
+    }
+   ],
+   "boundary_type": "Coextensive",
+   "twdb_county_count": 1,
+   "counties_found": 1,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Burnet",
+    "Coryell",
+    "Falls",
+    "Lampasas",
+    "McLennan",
+    "Milam",
+    "Williamson"
+   ],
+   "polygons": 1
+  },
+  "COASTAL BEND GCD": {
+   "name": "COASTAL BEND GROUNDWATER CONSERVATION DISTRICT",
+   "normalised": "COASTAL BEND GCD",
+   "counties": [
+    "Wharton"
+   ],
+   "overlap": [
+    {
+     "county": "Wharton",
+     "share_of_district": 0.9979,
+     "km2": 2736.5
+    }
+   ],
+   "boundary_type": "Coextensive",
+   "twdb_county_count": 2,
+   "counties_found": 1,
+   "agrees_with_twdb": false,
+   "slivers_rejected": [
+    "Austin",
+    "Brazoria",
+    "Colorado",
+    "Fort Bend",
+    "Jackson",
+    "Matagorda"
+   ],
+   "polygons": 1
+  },
+  "COASTAL PLAINS GCD": {
+   "name": "COASTAL PLAINS GROUNDWATER CONSERVATION DISTRICT",
+   "normalised": "COASTAL PLAINS GCD",
+   "counties": [
+    "Matagorda"
+   ],
+   "overlap": [
+    {
+     "county": "Matagorda",
+     "share_of_district": 0.9994,
+     "km2": 3454.6
+    }
+   ],
+   "boundary_type": "Coextensive",
+   "twdb_county_count": 1,
+   "counties_found": 1,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Brazoria",
+    "Jackson",
+    "Wharton"
+   ],
+   "polygons": 1
+  },
+  "COKE COUNTY UWCD": {
+   "name": "COKE COUNTY UNDERGROUND WATER CONSERVATION DISTRICT",
+   "normalised": "COKE COUNTY UWCD",
+   "counties": [
+    "Coke"
+   ],
+   "overlap": [
+    {
+     "county": "Coke",
+     "share_of_district": 0.9978,
+     "km2": 2383.4
+    }
+   ],
+   "boundary_type": "Coextensive",
+   "twdb_county_count": 1,
+   "counties_found": 1,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Mitchell",
+    "Nolan",
+    "Runnels",
+    "Sterling",
+    "Tom Green"
+   ],
+   "polygons": 1
+  },
+  "COLORADO COUNTY UWCD": {
+   "name": "COLORADO COUNTY UNDERGROUND WATER CONSERVATION DISTRICT",
+   "normalised": "COLORADO COUNTY UWCD",
+   "counties": [
+    "Colorado"
+   ],
+   "overlap": [
+    {
+     "county": "Colorado",
+     "share_of_district": 0.9991,
+     "km2": 2441.5
+    }
+   ],
+   "boundary_type": "Coextensive",
+   "twdb_county_count": 1,
+   "counties_found": 1,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Austin",
+    "Fayette",
+    "Lavaca",
+    "Wharton"
+   ],
+   "polygons": 1
+  },
+  "COMAL TRINITY GCD": {
+   "name": "COMAL TRINITY GROUNDWATER CONSERVATION DISTRICT",
+   "normalised": "COMAL TRINITY GCD",
+   "counties": [
+    "Comal"
+   ],
+   "overlap": [
+    {
+     "county": "Comal",
+     "share_of_district": 0.9983,
+     "km2": 1440.1
+    }
+   ],
+   "boundary_type": "Delimitation",
+   "twdb_county_count": 1,
+   "counties_found": 1,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Bexar",
+    "Blanco",
+    "Guadalupe",
+    "Hays",
+    "Kendall"
+   ],
+   "polygons": 1
+  },
+  "CORPUS CHRISTI AQUIFER STORAGE RECOVERY CD": {
+   "name": "CORPUS CHRISTI AQUIFER STORAGE & RECOVERY CONSERVATION DISTRICT",
+   "normalised": "CORPUS CHRISTI AQUIFER STORAGE RECOVERY CD",
+   "counties": [
+    "Nueces",
+    "Kleberg",
+    "San Patricio",
+    "Aransas"
+   ],
+   "overlap": [
+    {
+     "county": "Nueces",
+     "share_of_district": 0.8705,
+     "km2": 1113.0
+    },
+    {
+     "county": "Kleberg",
+     "share_of_district": 0.0579,
+     "km2": 74.1
+    },
+    {
+     "county": "San Patricio",
+     "share_of_district": 0.0412,
+     "km2": 52.6
+    },
+    {
+     "county": "Aransas",
+     "share_of_district": 0.0303,
+     "km2": 38.7
+    }
+   ],
+   "boundary_type": "Delimitation",
+   "twdb_county_count": 2,
+   "counties_found": 4,
+   "agrees_with_twdb": false,
+   "slivers_rejected": null,
+   "polygons": 1
+  },
+  "COW CREEK GCD": {
+   "name": "COW CREEK GROUNDWATER CONSERVATION DISTRICT",
+   "normalised": "COW CREEK GCD",
+   "counties": [
+    "Kendall"
+   ],
+   "overlap": [
+    {
+     "county": "Kendall",
+     "share_of_district": 0.9993,
+     "km2": 1660.5
+    }
+   ],
+   "boundary_type": "Coextensive",
+   "twdb_county_count": 1,
+   "counties_found": 1,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Bandera",
+    "Bexar",
+    "Blanco",
+    "Comal",
+    "Gillespie",
+    "Kerr"
+   ],
+   "polygons": 1
+  },
+  "CROCKETT COUNTY GCD": {
+   "name": "CROCKETT COUNTY GROUNDWATER CONSERVATION DISTRICT",
+   "normalised": "CROCKETT COUNTY GCD",
+   "counties": [
+    "Crockett"
+   ],
+   "overlap": [
+    {
+     "county": "Crockett",
+     "share_of_district": 0.9988,
+     "km2": 7117.9
+    }
+   ],
+   "boundary_type": "Delimitation",
+   "twdb_county_count": 1,
+   "counties_found": 1,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Irion",
+    "Pecos",
+    "Reagan",
+    "Schleicher",
+    "Sutton",
+    "Terrell",
+    "Upton",
+    "Val Verde"
+   ],
+   "polygons": 1
+  },
+  "CULBERSON COUNTY GCD": {
+   "name": "CULBERSON COUNTY GROUNDWATER CONSERVATION DISTRICT",
+   "normalised": "CULBERSON COUNTY GCD",
+   "counties": [
+    "Culberson",
+    "Hudspeth"
+   ],
+   "overlap": [
+    {
+     "county": "Culberson",
+     "share_of_district": 0.9978,
+     "km2": 4406.0
+    },
+    {
+     "county": "Hudspeth",
+     "share_of_district": 0.0021,
+     "km2": 9.5
+    }
+   ],
+   "boundary_type": "Delimitation",
+   "twdb_county_count": 1,
+   "counties_found": 2,
+   "agrees_with_twdb": false,
+   "slivers_rejected": [
+    "Jeff Davis"
+   ],
+   "polygons": 1
+  },
+  "DUVAL COUNTY GCD": {
+   "name": "DUVAL COUNTY GROUNDWATER CONSERVATION DISTRICT",
+   "normalised": "DUVAL COUNTY GCD",
+   "counties": [
+    "Duval"
+   ],
+   "overlap": [
+    {
+     "county": "Duval",
+     "share_of_district": 0.999,
+     "km2": 4427.4
+    }
+   ],
+   "boundary_type": "Coextensive",
+   "twdb_county_count": 1,
+   "counties_found": 1,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Brooks",
+    "Jim Hogg",
+    "Jim Wells",
+    "Live Oak",
+    "McMullen",
+    "Webb"
+   ],
+   "polygons": 1
+  },
+  "EDWARDS AQUIFER AUTHORITY": {
+   "name": "EDWARDS AQUIFER AUTHORITY",
+   "normalised": "EDWARDS AQUIFER AUTHORITY",
+   "counties": [
+    "Uvalde",
+    "Medina",
+    "Bexar",
+    "Guadalupe",
+    "Comal",
+    "Caldwell",
+    "Hays",
+    "Atascosa",
+    "Zavala",
+    "Frio"
+   ],
+   "overlap": [
+    {
+     "county": "Uvalde",
+     "share_of_district": 0.3007,
+     "km2": 3900.1
+    },
+    {
+     "county": "Medina",
+     "share_of_district": 0.2577,
+     "km2": 3342.6
+    },
+    {
+     "county": "Bexar",
+     "share_of_district": 0.2426,
+     "km2": 3147.2
+    },
+    {
+     "county": "Guadalupe",
+     "share_of_district": 0.074,
+     "km2": 960.5
+    },
+    {
+     "county": "Comal",
+     "share_of_district": 0.0455,
+     "km2": 589.9
+    },
+    {
+     "county": "Caldwell",
+     "share_of_district": 0.0395,
+     "km2": 512.4
+    },
+    {
+     "county": "Hays",
+     "share_of_district": 0.0358,
+     "km2": 464.2
+    },
+    {
+     "county": "Atascosa",
+     "share_of_district": 0.0013,
+     "km2": 17.3
+    },
+    {
+     "county": "Zavala",
+     "share_of_district": 0.0013,
+     "km2": 16.9
+    },
+    {
+     "county": "Frio",
+     "share_of_district": 0.0011,
+     "km2": 14.4
+    }
+   ],
+   "boundary_type": "Delimitation",
+   "twdb_county_count": 7,
+   "counties_found": 10,
+   "agrees_with_twdb": false,
+   "slivers_rejected": [
+    "Bandera",
+    "Edwards",
+    "Gonzales",
+    "Kendall",
+    "Real",
+    "Wilson"
+   ],
+   "polygons": 1
+  },
+  "EVERGREEN UWCD": {
+   "name": "EVERGREEN UNDERGROUND WATER CONSERVATION DISTRICT",
+   "normalised": "EVERGREEN UWCD",
+   "counties": [
+    "Atascosa",
+    "Frio",
+    "Wilson",
+    "Karnes"
+   ],
+   "overlap": [
+    {
+     "county": "Atascosa",
+     "share_of_district": 0.3117,
+     "km2": 3040.7
+    },
+    {
+     "county": "Frio",
+     "share_of_district": 0.2883,
+     "km2": 2811.6
+    },
+    {
+     "county": "Wilson",
+     "share_of_district": 0.2068,
+     "km2": 2017.1
+    },
+    {
+     "county": "Karnes",
+     "share_of_district": 0.1926,
+     "km2": 1878.6
+    }
+   ],
+   "boundary_type": "Coextensive",
+   "twdb_county_count": 4,
+   "counties_found": 4,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Bee",
+    "Bexar",
+    "DeWitt",
+    "Dimmit",
+    "Goliad",
+    "Gonzales",
+    "Guadalupe",
+    "La Salle",
+    "Live Oak",
+    "McMullen",
+    "Medina",
+    "Zavala"
+   ],
+   "polygons": 1
+  },
+  "FAYETTE COUNTY GCD": {
+   "name": "FAYETTE COUNTY GROUNDWATER CONSERVATION DISTRICT",
+   "normalised": "FAYETTE COUNTY GCD",
+   "counties": [
+    "Fayette"
+   ],
+   "overlap": [
+    {
+     "county": "Fayette",
+     "share_of_district": 0.9989,
+     "km2": 2415.6
+    }
+   ],
+   "boundary_type": "Coextensive",
+   "twdb_county_count": 1,
+   "counties_found": 1,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Austin",
+    "Bastrop",
+    "Colorado",
+    "Gonzales",
+    "Lavaca",
+    "Lee",
+    "Washington"
+   ],
+   "polygons": 1
+  },
+  "FORT BEND SD": {
+   "name": "FORT BEND SUBSIDENCE DISTRICT",
+   "normalised": "FORT BEND SD",
+   "counties": [
+    "Fort Bend"
+   ],
+   "overlap": [
+    {
+     "county": "Fort Bend",
+     "share_of_district": 0.9985,
+     "km2": 2218.3
+    }
+   ],
+   "boundary_type": "Coextensive",
+   "twdb_county_count": 1,
+   "counties_found": 1,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Austin",
+    "Brazoria",
+    "Harris",
+    "Waller",
+    "Wharton"
+   ],
+   "polygons": 1
+  },
+  "GARZA COUNTY UNDERGROUND CD": {
+   "name": "GARZA COUNTY UNDERGROUND CONSERVATION DISTRICT",
+   "normalised": "GARZA COUNTY UNDERGROUND CD",
+   "counties": [
+    "Garza"
+   ],
+   "overlap": [
+    {
+     "county": "Garza",
+     "share_of_district": 0.9982,
+     "km2": 2333.8
+    }
+   ],
+   "boundary_type": "Coextensive",
+   "twdb_county_count": 1,
+   "counties_found": 1,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Borden",
+    "Crosby",
+    "Dickens",
+    "Kent",
+    "Lubbock",
+    "Lynn",
+    "Scurry"
+   ],
+   "polygons": 1
+  },
+  "GATEWAY GCD": {
+   "name": "GATEWAY GROUNDWATER CONSERVATION DISTRICT",
+   "normalised": "GATEWAY GCD",
+   "counties": [
+    "Motley",
+    "King",
+    "Cottle",
+    "Foard",
+    "Hardeman",
+    "Childress"
+   ],
+   "overlap": [
+    {
+     "county": "Motley",
+     "share_of_district": 0.2026,
+     "km2": 2602.0
+    },
+    {
+     "county": "King",
+     "share_of_district": 0.1863,
+     "km2": 2391.8
+    },
+    {
+     "county": "Cottle",
+     "share_of_district": 0.1848,
+     "km2": 2373.4
+    },
+    {
+     "county": "Foard",
+     "share_of_district": 0.1448,
+     "km2": 1859.9
+    },
+    {
+     "county": "Hardeman",
+     "share_of_district": 0.1424,
+     "km2": 1829.3
+    },
+    {
+     "county": "Childress",
+     "share_of_district": 0.1383,
+     "km2": 1775.8
+    }
+   ],
+   "boundary_type": "Delimitation",
+   "twdb_county_count": 6,
+   "counties_found": 6,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Baylor",
+    "Briscoe",
+    "Collingsworth",
+    "Dickens",
+    "Floyd",
+    "Hall",
+    "Kent",
+    "Knox",
+    "Stonewall",
+    "Wilbarger"
+   ],
+   "polygons": 1
+  },
+  "GLASSCOCK GCD": {
+   "name": "GLASSCOCK GROUNDWATER CONSERVATION DISTRICT",
+   "normalised": "GLASSCOCK GCD",
+   "counties": [
+    "Glasscock",
+    "Reagan"
+   ],
+   "overlap": [
+    {
+     "county": "Glasscock",
+     "share_of_district": 0.9026,
+     "km2": 2311.3
+    },
+    {
+     "county": "Reagan",
+     "share_of_district": 0.0967,
+     "km2": 247.6
+    }
+   ],
+   "boundary_type": "Delimitation",
+   "twdb_county_count": 2,
+   "counties_found": 2,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Sterling"
+   ],
+   "polygons": 1
+  },
+  "GOLIAD COUNTY GCD": {
+   "name": "GOLIAD COUNTY GROUNDWATER CONSERVATION DISTRICT",
+   "normalised": "GOLIAD COUNTY GCD",
+   "counties": [
+    "Goliad"
+   ],
+   "overlap": [
+    {
+     "county": "Goliad",
+     "share_of_district": 0.9991,
+     "km2": 2135.9
+    }
+   ],
+   "boundary_type": "Coextensive",
+   "twdb_county_count": 1,
+   "counties_found": 1,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Bee",
+    "DeWitt",
+    "Refugio",
+    "Victoria"
+   ],
+   "polygons": 1
+  },
+  "GONZALES COUNTY UWCD": {
+   "name": "GONZALES COUNTY UNDERGROUND WATER CONSERVATION DISTRICT",
+   "normalised": "GONZALES COUNTY UWCD",
+   "counties": [
+    "Gonzales",
+    "Caldwell"
+   ],
+   "overlap": [
+    {
+     "county": "Gonzales",
+     "share_of_district": 0.8877,
+     "km2": 2268.8
+    },
+    {
+     "county": "Caldwell",
+     "share_of_district": 0.1113,
+     "km2": 284.4
+    }
+   ],
+   "boundary_type": "Delimitation",
+   "twdb_county_count": 2,
+   "counties_found": 2,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Bastrop",
+    "DeWitt",
+    "Fayette",
+    "Guadalupe",
+    "Karnes",
+    "Lavaca",
+    "Wilson"
+   ],
+   "polygons": 1
+  },
+  "GUADALUPE COUNTY GCD": {
+   "name": "GUADALUPE COUNTY GROUNDWATER CONSERVATION DISTRICT",
+   "normalised": "GUADALUPE COUNTY GCD",
+   "counties": [
+    "Guadalupe"
+   ],
+   "overlap": [
+    {
+     "county": "Guadalupe",
+     "share_of_district": 0.9991,
+     "km2": 1088.6
+    }
+   ],
+   "boundary_type": "Delimitation",
+   "twdb_county_count": 1,
+   "counties_found": 1,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Bexar",
+    "Caldwell",
+    "Wilson"
+   ],
+   "polygons": 1
+  },
+  "HARRIS GALVESTON COASTAL SD": {
+   "name": "HARRIS-GALVESTON COASTAL SUBSIDENCE DISTRICT",
+   "normalised": "HARRIS GALVESTON COASTAL SD",
+   "counties": [
+    "Harris",
+    "Galveston"
+   ],
+   "overlap": [
+    {
+     "county": "Harris",
+     "share_of_district": 0.7271,
+     "km2": 4469.3
+    },
+    {
+     "county": "Galveston",
+     "share_of_district": 0.2718,
+     "km2": 1670.7
+    }
+   ],
+   "boundary_type": "Coextensive",
+   "twdb_county_count": 2,
+   "counties_found": 2,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Brazoria",
+    "Chambers",
+    "Fort Bend",
+    "Liberty",
+    "Montgomery",
+    "Waller"
+   ],
+   "polygons": 1
+  },
+  "HAYS TRINITY GCD": {
+   "name": "HAYS TRINITY GROUNDWATER CONSERVATION DISTRICT",
+   "normalised": "HAYS TRINITY GCD",
+   "counties": [
+    "Hays"
+   ],
+   "overlap": [
+    {
+     "county": "Hays",
+     "share_of_district": 0.9997,
+     "km2": 940.1
+    }
+   ],
+   "boundary_type": "Delimitation",
+   "twdb_county_count": 1,
+   "counties_found": 1,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Blanco",
+    "Comal",
+    "Travis"
+   ],
+   "polygons": 1
+  },
+  "HEADWATERS GCD": {
+   "name": "HEADWATERS GROUNDWATER CONSERVATION DISTRICT",
+   "normalised": "HEADWATERS GCD",
+   "counties": [
+    "Kerr"
+   ],
+   "overlap": [
+    {
+     "county": "Kerr",
+     "share_of_district": 0.9993,
+     "km2": 2792.4
+    }
+   ],
+   "boundary_type": "Coextensive",
+   "twdb_county_count": 1,
+   "counties_found": 1,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Bandera",
+    "Edwards",
+    "Gillespie",
+    "Kendall",
+    "Kimble",
+    "Real"
+   ],
+   "polygons": 1
+  },
+  "HEMPHILL COUNTY UWCD": {
+   "name": "HEMPHILL COUNTY UNDERGROUND WATER CONSERVATION DISTRICT",
+   "normalised": "HEMPHILL COUNTY UWCD",
+   "counties": [
+    "Hemphill"
+   ],
+   "overlap": [
+    {
+     "county": "Hemphill",
+     "share_of_district": 0.9982,
+     "km2": 2451.8
+    }
+   ],
+   "boundary_type": "Coextensive",
+   "twdb_county_count": 1,
+   "counties_found": 1,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Lipscomb",
+    "Roberts",
+    "Wheeler"
+   ],
+   "polygons": 1
+  },
+  "HICKORY UWCD NO 1": {
+   "name": "HICKORY UNDERGROUND WATER CONSERVATION DISTRICT NO. 1",
+   "normalised": "HICKORY UWCD NO 1",
+   "counties": [
+    "Mason",
+    "McCulloch",
+    "San Saba",
+    "Menard",
+    "Concho",
+    "Kimble"
+   ],
+   "overlap": [
+    {
+     "county": "Mason",
+     "share_of_district": 0.3549,
+     "km2": 2365.2
+    },
+    {
+     "county": "McCulloch",
+     "share_of_district": 0.2999,
+     "km2": 1999.2
+    },
+    {
+     "county": "San Saba",
+     "share_of_district": 0.2425,
+     "km2": 1616.1
+    },
+    {
+     "county": "Menard",
+     "share_of_district": 0.0463,
+     "km2": 308.6
+    },
+    {
+     "county": "Concho",
+     "share_of_district": 0.0435,
+     "km2": 289.9
+    },
+    {
+     "county": "Kimble",
+     "share_of_district": 0.0125,
+     "km2": 83.6
+    }
+   ],
+   "boundary_type": "Delimitation",
+   "twdb_county_count": 6,
+   "counties_found": 6,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Gillespie",
+    "Llano"
+   ],
+   "polygons": 1
+  },
+  "HIGH PLAINS UWCD NO 1": {
+   "name": "HIGH PLAINS UNDERGROUND WATER CONSERVATION DISTRICT NO. 1",
+   "normalised": "HIGH PLAINS UWCD NO 1",
+   "counties": [
+    "Lamb",
+    "Hale",
+    "Floyd",
+    "Swisher",
+    "Lubbock",
+    "Parmer",
+    "Deaf Smith",
+    "Lynn",
+    "Castro",
+    "Hockley",
+    "Bailey",
+    "Cochran",
+    "Crosby",
+    "Randall",
+    "Armstrong",
+    "Potter"
+   ],
+   "overlap": [
+    {
+     "county": "Lamb",
+     "share_of_district": 0.0851,
+     "km2": 2679.9
+    },
+    {
+     "county": "Hale",
+     "share_of_district": 0.084,
+     "km2": 2645.3
+    },
+    {
+     "county": "Floyd",
+     "share_of_district": 0.0773,
+     "km2": 2434.1
+    },
+    {
+     "county": "Swisher",
+     "share_of_district": 0.0757,
+     "km2": 2384.0
+    },
+    {
+     "county": "Lubbock",
+     "share_of_district": 0.0749,
+     "km2": 2359.2
+    },
+    {
+     "county": "Parmer",
+     "share_of_district": 0.0743,
+     "km2": 2339.4
+    },
+    {
+     "county": "Deaf Smith",
+     "share_of_district": 0.0742,
+     "km2": 2337.3
+    },
+    {
+     "county": "Lynn",
+     "share_of_district": 0.0739,
+     "km2": 2327.6
+    },
+    {
+     "county": "Castro",
+     "share_of_district": 0.0728,
+     "km2": 2293.4
+    },
+    {
+     "county": "Hockley",
+     "share_of_district": 0.0707,
+     "km2": 2225.8
+    },
+    {
+     "county": "Bailey",
+     "share_of_district": 0.0691,
+     "km2": 2175.4
+    },
+    {
+     "county": "Cochran",
+     "share_of_district": 0.0644,
+     "km2": 2027.7
+    },
+    {
+     "county": "Crosby",
+     "share_of_district": 0.0561,
+     "km2": 1768.4
+    },
+    {
+     "county": "Randall",
+     "share_of_district": 0.0369,
+     "km2": 1162.0
+    },
+    {
+     "county": "Armstrong",
+     "share_of_district": 0.0059,
+     "km2": 186.9
+    },
+    {
+     "county": "Potter",
+     "share_of_district": 0.0046,
+     "km2": 144.7
+    }
+   ],
+   "boundary_type": "Delimitation",
+   "twdb_county_count": 16,
+   "counties_found": 16,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Borden",
+    "Briscoe",
+    "Dawson",
+    "Dickens",
+    "Garza",
+    "Motley",
+    "Oldham",
+    "Terry",
+    "Yoakum"
+   ],
+   "polygons": 1
+  },
+  "HILL COUNTRY UWCD": {
+   "name": "HILL COUNTRY UNDERGROUND WATER CONSERVATION DISTRICT",
+   "normalised": "HILL COUNTRY UWCD",
+   "counties": [
+    "Gillespie"
+   ],
+   "overlap": [
+    {
+     "county": "Gillespie",
+     "share_of_district": 0.9985,
+     "km2": 2680.3
+    }
+   ],
+   "boundary_type": "Coextensive",
+   "twdb_county_count": 1,
+   "counties_found": 1,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Blanco",
+    "Kendall",
+    "Kerr",
+    "Kimble",
+    "Llano",
+    "Mason"
+   ],
+   "polygons": 1
+  },
+  "HUDSPETH COUNTY UWCD NO 1": {
+   "name": "HUDSPETH COUNTY UNDERGROUND WATER CONSERVATION DISTRICT NO. 1",
+   "normalised": "HUDSPETH COUNTY UWCD NO 1",
+   "counties": [
+    "Hudspeth"
+   ],
+   "overlap": [
+    {
+     "county": "Hudspeth",
+     "share_of_district": 0.9994,
+     "km2": 2306.5
+    }
+   ],
+   "boundary_type": "Delimitation",
+   "twdb_county_count": 1,
+   "counties_found": 1,
+   "agrees_with_twdb": true,
+   "slivers_rejected": null,
+   "polygons": 1
+  },
+  "IRION COUNTY WCD": {
+   "name": "IRION COUNTY WATER CONSERVATION DISTRICT",
+   "normalised": "IRION COUNTY WCD",
+   "counties": [
+    "Irion",
+    "Tom Green"
+   ],
+   "overlap": [
+    {
+     "county": "Irion",
+     "share_of_district": 0.9531,
+     "km2": 2683.3
+    },
+    {
+     "county": "Tom Green",
+     "share_of_district": 0.0467,
+     "km2": 131.4
+    }
+   ],
+   "boundary_type": "Delimitation",
+   "twdb_county_count": 2,
+   "counties_found": 2,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Crockett",
+    "Reagan",
+    "Schleicher"
+   ],
+   "polygons": 1
+  },
+  "JEFF DAVIS COUNTY UWCD": {
+   "name": "JEFF DAVIS COUNTY UNDERGROUND WATER CONSERVATION DISTRICT",
+   "normalised": "JEFF DAVIS COUNTY UWCD",
+   "counties": [
+    "Jeff Davis"
+   ],
+   "overlap": [
+    {
+     "county": "Jeff Davis",
+     "share_of_district": 0.9994,
+     "km2": 5745.7
+    }
+   ],
+   "boundary_type": "Delimitation",
+   "twdb_county_count": 2,
+   "counties_found": 1,
+   "agrees_with_twdb": false,
+   "slivers_rejected": [
+    "Brewster",
+    "Culberson",
+    "Pecos",
+    "Presidio",
+    "Reeves"
+   ],
+   "polygons": 1
+  },
+  "KENEDY COUNTY GCD": {
+   "name": "KENEDY COUNTY GROUNDWATER CONSERVATION DISTRICT",
+   "normalised": "KENEDY COUNTY GCD",
+   "counties": [
+    "Kenedy",
+    "Kleberg",
+    "Brooks",
+    "Hidalgo",
+    "Willacy",
+    "Jim Wells",
+    "Nueces"
+   ],
+   "overlap": [
+    {
+     "county": "Kenedy",
+     "share_of_district": 0.594,
+     "km2": 4362.1
+    },
+    {
+     "county": "Kleberg",
+     "share_of_district": 0.2299,
+     "km2": 1688.1
+    },
+    {
+     "county": "Brooks",
+     "share_of_district": 0.088,
+     "km2": 646.0
+    },
+    {
+     "county": "Hidalgo",
+     "share_of_district": 0.039,
+     "km2": 286.7
+    },
+    {
+     "county": "Willacy",
+     "share_of_district": 0.0226,
+     "km2": 165.6
+    },
+    {
+     "county": "Jim Wells",
+     "share_of_district": 0.015,
+     "km2": 110.0
+    },
+    {
+     "county": "Nueces",
+     "share_of_district": 0.0116,
+     "km2": 85.0
+    }
+   ],
+   "boundary_type": "Delimitation",
+   "twdb_county_count": 7,
+   "counties_found": 7,
+   "agrees_with_twdb": true,
+   "slivers_rejected": null,
+   "polygons": 1
+  },
+  "KIMBLE COUNTY GCD": {
+   "name": "KIMBLE COUNTY GROUNDWATER CONSERVATION DISTRICT",
+   "normalised": "KIMBLE COUNTY GCD",
+   "counties": [
+    "Kimble"
+   ],
+   "overlap": [
+    {
+     "county": "Kimble",
+     "share_of_district": 0.9998,
+     "km2": 3083.9
+    }
+   ],
+   "boundary_type": "Delimitation",
+   "twdb_county_count": 1,
+   "counties_found": 1,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Edwards",
+    "Kerr",
+    "Mason",
+    "Menard",
+    "Sutton"
+   ],
+   "polygons": 1
+  },
+  "KINNEY COUNTY GCD": {
+   "name": "KINNEY COUNTY GROUNDWATER CONSERVATION DISTRICT",
+   "normalised": "KINNEY COUNTY GCD",
+   "counties": [
+    "Kinney"
+   ],
+   "overlap": [
+    {
+     "county": "Kinney",
+     "share_of_district": 0.999,
+     "km2": 3410.8
+    }
+   ],
+   "boundary_type": "Coextensive",
+   "twdb_county_count": 1,
+   "counties_found": 1,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Edwards",
+    "Maverick",
+    "Uvalde",
+    "Val Verde",
+    "Zavala"
+   ],
+   "polygons": 1
+  },
+  "LIPAN KICKAPOO WCD": {
+   "name": "LIPAN-KICKAPOO WATER CONSERVATION DISTRICT",
+   "normalised": "LIPAN KICKAPOO WCD",
+   "counties": [
+    "Tom Green",
+    "Runnels",
+    "Concho"
+   ],
+   "overlap": [
+    {
+     "county": "Tom Green",
+     "share_of_district": 0.3596,
+     "km2": 2770.9
+    },
+    {
+     "county": "Runnels",
+     "share_of_district": 0.349,
+     "km2": 2689.2
+    },
+    {
+     "county": "Concho",
+     "share_of_district": 0.291,
+     "km2": 2242.4
+    }
+   ],
+   "boundary_type": "Delimitation",
+   "twdb_county_count": 3,
+   "counties_found": 3,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Coke",
+    "Coleman",
+    "Irion",
+    "McCulloch",
+    "Menard",
+    "Schleicher",
+    "Taylor"
+   ],
+   "polygons": 1
+  },
+  "LIVE OAK UWCD": {
+   "name": "LIVE OAK UNDERGROUND WATER CONSERVATION DISTRICT",
+   "normalised": "LIVE OAK UWCD",
+   "counties": [
+    "Live Oak"
+   ],
+   "overlap": [
+    {
+     "county": "Live Oak",
+     "share_of_district": 0.9991,
+     "km2": 2674.5
+    }
+   ],
+   "boundary_type": "Coextensive",
+   "twdb_county_count": 1,
+   "counties_found": 1,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Atascosa",
+    "Bee",
+    "Duval",
+    "Jim Wells",
+    "Karnes",
+    "McMullen",
+    "San Patricio"
+   ],
+   "polygons": 1
+  },
+  "LLANO ESTACADO UWCD": {
+   "name": "LLANO ESTACADO UNDERGROUND WATER CONSERVATION DISTRICT",
+   "normalised": "LLANO ESTACADO UWCD",
+   "counties": [
+    "Gaines"
+   ],
+   "overlap": [
+    {
+     "county": "Gaines",
+     "share_of_district": 0.999,
+     "km2": 3896.8
+    }
+   ],
+   "boundary_type": "Coextensive",
+   "twdb_county_count": 1,
+   "counties_found": 1,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Andrews",
+    "Dawson",
+    "Martin",
+    "Terry",
+    "Yoakum"
+   ],
+   "polygons": 1
+  },
+  "LONE STAR GCD": {
+   "name": "LONE STAR GROUNDWATER CONSERVATION DISTRICT",
+   "normalised": "LONE STAR GCD",
+   "counties": [
+    "Montgomery"
+   ],
+   "overlap": [
+    {
+     "county": "Montgomery",
+     "share_of_district": 0.9987,
+     "km2": 2720.2
+    }
+   ],
+   "boundary_type": "Coextensive",
+   "twdb_county_count": 1,
+   "counties_found": 1,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Grimes",
+    "Harris",
+    "Liberty",
+    "San Jacinto",
+    "Walker"
+   ],
+   "polygons": 1
+  },
+  "LONE WOLF GCD": {
+   "name": "LONE WOLF GROUNDWATER CONSERVATION DISTRICT",
+   "normalised": "LONE WOLF GCD",
+   "counties": [
+    "Mitchell"
+   ],
+   "overlap": [
+    {
+     "county": "Mitchell",
+     "share_of_district": 0.9982,
+     "km2": 2361.9
+    }
+   ],
+   "boundary_type": "Coextensive",
+   "twdb_county_count": 1,
+   "counties_found": 1,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Borden",
+    "Coke",
+    "Howard",
+    "Nolan",
+    "Scurry",
+    "Sterling"
+   ],
+   "polygons": 1
+  },
+  "LOST PINES GCD": {
+   "name": "LOST PINES GROUNDWATER CONSERVATION DISTRICT",
+   "normalised": "LOST PINES GCD",
+   "counties": [
+    "Bastrop",
+    "Lee"
+   ],
+   "overlap": [
+    {
+     "county": "Bastrop",
+     "share_of_district": 0.5845,
+     "km2": 2255.9
+    },
+    {
+     "county": "Lee",
+     "share_of_district": 0.4149,
+     "km2": 1601.3
+    }
+   ],
+   "boundary_type": "Coextensive",
+   "twdb_county_count": 2,
+   "counties_found": 2,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Burleson",
+    "Caldwell",
+    "Fayette",
+    "Travis",
+    "Washington",
+    "Williamson"
+   ],
+   "polygons": 1
+  },
+  "LOWER TRINITY GCD": {
+   "name": "LOWER  TRINITY GROUNDWATER CONSERVATION DISTRICT",
+   "normalised": "LOWER TRINITY GCD",
+   "counties": [
+    "Polk",
+    "San Jacinto"
+   ],
+   "overlap": [
+    {
+     "county": "Polk",
+     "share_of_district": 0.6381,
+     "km2": 2816.9
+    },
+    {
+     "county": "San Jacinto",
+     "share_of_district": 0.36,
+     "km2": 1589.4
+    }
+   ],
+   "boundary_type": "Coextensive",
+   "twdb_county_count": 2,
+   "counties_found": 2,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Angelina",
+    "Hardin",
+    "Liberty",
+    "Montgomery",
+    "Trinity",
+    "Tyler",
+    "Walker"
+   ],
+   "polygons": 1
+  },
+  "MCMULLEN GCD": {
+   "name": "MCMULLEN GROUNDWATER CONSERVATION DISTRICT",
+   "normalised": "MCMULLEN GCD",
+   "counties": [
+    "McMullen",
+    "Atascosa",
+    "La Salle"
+   ],
+   "overlap": [
+    {
+     "county": "McMullen",
+     "share_of_district": 0.996,
+     "km2": 2865.8
+    },
+    {
+     "county": "Atascosa",
+     "share_of_district": 0.0022,
+     "km2": 6.2
+    },
+    {
+     "county": "La Salle",
+     "share_of_district": 0.0019,
+     "km2": 5.4
+    }
+   ],
+   "boundary_type": "Coextensive",
+   "twdb_county_count": 1,
+   "counties_found": 3,
+   "agrees_with_twdb": false,
+   "slivers_rejected": [
+    "Duval",
+    "Webb"
+   ],
+   "polygons": 1
+  },
+  "MEDINA COUNTY GCD": {
+   "name": "MEDINA COUNTY GROUNDWATER CONSERVATION DISTRICT",
+   "normalised": "MEDINA COUNTY GCD",
+   "counties": [
+    "Medina",
+    "Frio"
+   ],
+   "overlap": [
+    {
+     "county": "Medina",
+     "share_of_district": 0.9945,
+     "km2": 3339.4
+    },
+    {
+     "county": "Frio",
+     "share_of_district": 0.0043,
+     "km2": 14.4
+    }
+   ],
+   "boundary_type": "Coextensive",
+   "twdb_county_count": 1,
+   "counties_found": 2,
+   "agrees_with_twdb": false,
+   "slivers_rejected": [
+    "Bandera",
+    "Bexar",
+    "Uvalde",
+    "Zavala"
+   ],
+   "polygons": 1
+  },
+  "MENARD COUNTY UNDERGROUND WATER DISTRICT": {
+   "name": "MENARD COUNTY UNDERGROUND WATER DISTRICT",
+   "normalised": "MENARD COUNTY UNDERGROUND WATER DISTRICT",
+   "counties": [
+    "Menard"
+   ],
+   "overlap": [
+    {
+     "county": "Menard",
+     "share_of_district": 0.9992,
+     "km2": 1984.2
+    }
+   ],
+   "boundary_type": "Delimitation",
+   "twdb_county_count": 1,
+   "counties_found": 1,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Concho",
+    "Kimble",
+    "Schleicher",
+    "Tom Green"
+   ],
+   "polygons": 1
+  },
+  "MESA UWCD": {
+   "name": "MESA UNDERGROUND WATER CONSERVATION DISTRICT",
+   "normalised": "MESA UWCD",
+   "counties": [
+    "Dawson"
+   ],
+   "overlap": [
+    {
+     "county": "Dawson",
+     "share_of_district": 0.9996,
+     "km2": 2339.3
+    }
+   ],
+   "boundary_type": "Coextensive",
+   "twdb_county_count": 1,
+   "counties_found": 1,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Borden",
+    "Gaines",
+    "Lynn",
+    "Martin",
+    "Terry"
+   ],
+   "polygons": 1
+  },
+  "MESQUITE GCD": {
+   "name": "MESQUITE GROUNDWATER CONSERVATION DISTRICT",
+   "normalised": "MESQUITE GCD",
+   "counties": [
+    "Collingsworth",
+    "Hall",
+    "Childress",
+    "Briscoe"
+   ],
+   "overlap": [
+    {
+     "county": "Collingsworth",
+     "share_of_district": 0.4927,
+     "km2": 2440.9
+    },
+    {
+     "county": "Hall",
+     "share_of_district": 0.4819,
+     "km2": 2387.6
+    },
+    {
+     "county": "Childress",
+     "share_of_district": 0.0231,
+     "km2": 114.3
+    },
+    {
+     "county": "Briscoe",
+     "share_of_district": 0.0015,
+     "km2": 7.5
+    }
+   ],
+   "boundary_type": "Delimitation",
+   "twdb_county_count": 3,
+   "counties_found": 4,
+   "agrees_with_twdb": false,
+   "slivers_rejected": [
+    "Cottle",
+    "Donley",
+    "Motley",
+    "Wheeler"
+   ],
+   "polygons": 1
+  },
+  "MID EAST TEXAS GCD": {
+   "name": "MID-EAST TEXAS GROUNDWATER CONSERVATION DISTRICT",
+   "normalised": "MID EAST TEXAS GCD",
+   "counties": [
+    "Leon",
+    "Freestone",
+    "Madison"
+   ],
+   "overlap": [
+    {
+     "county": "Leon",
+     "share_of_district": 0.441,
+     "km2": 2757.3
+    },
+    {
+     "county": "Freestone",
+     "share_of_district": 0.3654,
+     "km2": 2284.3
+    },
+    {
+     "county": "Madison",
+     "share_of_district": 0.192,
+     "km2": 1200.1
+    }
+   ],
+   "boundary_type": "Coextensive",
+   "twdb_county_count": 1,
+   "counties_found": 3,
+   "agrees_with_twdb": false,
+   "slivers_rejected": [
+    "Anderson",
+    "Brazos",
+    "Grimes",
+    "Henderson",
+    "Houston",
+    "Limestone",
+    "Robertson",
+    "Walker"
+   ],
+   "polygons": 1
+  },
+  "MIDDLE PECOS GCD": {
+   "name": "MIDDLE PECOS GROUNDWATER CONSERVATION DISTRICT",
+   "normalised": "MIDDLE PECOS GCD",
+   "counties": [
+    "Pecos"
+   ],
+   "overlap": [
+    {
+     "county": "Pecos",
+     "share_of_district": 0.9994,
+     "km2": 12095.8
+    }
+   ],
+   "boundary_type": "Coextensive",
+   "twdb_county_count": 1,
+   "counties_found": 1,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Brewster",
+    "Crane",
+    "Crockett",
+    "Jeff Davis",
+    "Reeves",
+    "Terrell",
+    "Ward"
+   ],
+   "polygons": 1
+  },
+  "MIDDLE TRINITY GCD": {
+   "name": "MIDDLE TRINITY GROUNDWATER CONSERVATION DISTRICT",
+   "normalised": "MIDDLE TRINITY GCD",
+   "counties": [
+    "Erath",
+    "Coryell",
+    "Bosque",
+    "Comanche",
+    "Eastland"
+   ],
+   "overlap": [
+    {
+     "county": "Erath",
+     "share_of_district": 0.2666,
+     "km2": 2808.4
+    },
+    {
+     "county": "Coryell",
+     "share_of_district": 0.2564,
+     "km2": 2700.7
+    },
+    {
+     "county": "Bosque",
+     "share_of_district": 0.2443,
+     "km2": 2574.0
+    },
+    {
+     "county": "Comanche",
+     "share_of_district": 0.2313,
+     "km2": 2436.6
+    },
+    {
+     "county": "Eastland",
+     "share_of_district": 0.0007,
+     "km2": 7.7
+    }
+   ],
+   "boundary_type": "Coextensive",
+   "twdb_county_count": 2,
+   "counties_found": 5,
+   "agrees_with_twdb": false,
+   "slivers_rejected": [
+    "Bell",
+    "Brown",
+    "Hamilton",
+    "Hill",
+    "Hood",
+    "Johnson",
+    "Lampasas",
+    "McLennan",
+    "Mills",
+    "Palo Pinto",
+    "Somervell"
+   ],
+   "polygons": 1
+  },
+  "NECHES TRINITY VALLEYS GCD": {
+   "name": "NECHES & TRINITY VALLEYS GROUNDWATER CONSERVATION DISTRICT",
+   "normalised": "NECHES TRINITY VALLEYS GCD",
+   "counties": [
+    "Anderson",
+    "Cherokee",
+    "Henderson"
+   ],
+   "overlap": [
+    {
+     "county": "Anderson",
+     "share_of_district": 0.3481,
+     "km2": 2766.0
+    },
+    {
+     "county": "Cherokee",
+     "share_of_district": 0.3431,
+     "km2": 2725.7
+    },
+    {
+     "county": "Henderson",
+     "share_of_district": 0.3075,
+     "km2": 2443.6
+    }
+   ],
+   "boundary_type": "Delimitation",
+   "twdb_county_count": 3,
+   "counties_found": 3,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Angelina",
+    "Ellis",
+    "Freestone",
+    "Houston",
+    "Kaufman",
+    "Leon",
+    "Nacogdoches",
+    "Navarro",
+    "Rusk",
+    "Smith",
+    "Van Zandt"
+   ],
+   "polygons": 1
+  },
+  "NORTH PLAINS GCD": {
+   "name": "NORTH PLAINS GROUNDWATER CONSERVATION DISTRICT",
+   "normalised": "NORTH PLAINS GCD",
+   "counties": [
+    "Dallam",
+    "Hartley",
+    "Lipscomb",
+    "Sherman",
+    "Hansford",
+    "Ochiltree",
+    "Moore",
+    "Hutchinson"
+   ],
+   "overlap": [
+    {
+     "county": "Dallam",
+     "share_of_district": 0.2038,
+     "km2": 4069.0
+    },
+    {
+     "county": "Hartley",
+     "share_of_district": 0.1647,
+     "km2": 3287.9
+    },
+    {
+     "county": "Lipscomb",
+     "share_of_district": 0.1262,
+     "km2": 2520.7
+    },
+    {
+     "county": "Sherman",
+     "share_of_district": 0.125,
+     "km2": 2495.4
+    },
+    {
+     "county": "Hansford",
+     "share_of_district": 0.1247,
+     "km2": 2489.4
+    },
+    {
+     "county": "Ochiltree",
+     "share_of_district": 0.1243,
+     "km2": 2483.0
+    },
+    {
+     "county": "Moore",
+     "share_of_district": 0.0938,
+     "km2": 1872.9
+    },
+    {
+     "county": "Hutchinson",
+     "share_of_district": 0.0368,
+     "km2": 735.6
+    }
+   ],
+   "boundary_type": "Delimitation",
+   "twdb_county_count": 8,
+   "counties_found": 8,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Hemphill",
+    "Oldham",
+    "Potter",
+    "Roberts"
+   ],
+   "polygons": 1
+  },
+  "NORTH TEXAS GCD": {
+   "name": "NORTH TEXAS GROUNDWATER CONSERVATION DISTRICT",
+   "normalised": "NORTH TEXAS GCD",
+   "counties": [
+    "Denton",
+    "Cooke",
+    "Collin",
+    "Tarrant"
+   ],
+   "overlap": [
+    {
+     "county": "Denton",
+     "share_of_district": 0.346,
+     "km2": 2479.1
+    },
+    {
+     "county": "Cooke",
+     "share_of_district": 0.3279,
+     "km2": 2349.4
+    },
+    {
+     "county": "Collin",
+     "share_of_district": 0.3221,
+     "km2": 2307.5
+    },
+    {
+     "county": "Tarrant",
+     "share_of_district": 0.0018,
+     "km2": 13.0
+    }
+   ],
+   "boundary_type": "Coextensive",
+   "twdb_county_count": 3,
+   "counties_found": 4,
+   "agrees_with_twdb": false,
+   "slivers_rejected": [
+    "Dallas",
+    "Fannin",
+    "Grayson",
+    "Hunt",
+    "Montague",
+    "Rockwall",
+    "Wise"
+   ],
+   "polygons": 1
+  },
+  "NORTHERN TRINITY GCD": {
+   "name": "NORTHERN TRINITY GROUNDWATER CONSERVATION DISTRICT",
+   "normalised": "NORTHERN TRINITY GCD",
+   "counties": [
+    "Tarrant"
+   ],
+   "overlap": [
+    {
+     "county": "Tarrant",
+     "share_of_district": 0.9986,
+     "km2": 2329.1
+    }
+   ],
+   "boundary_type": "Coextensive",
+   "twdb_county_count": 1,
+   "counties_found": 1,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Dallas",
+    "Ellis",
+    "Johnson",
+    "Parker",
+    "Wise"
+   ],
+   "polygons": 1
+  },
+  "PANHANDLE GCD": {
+   "name": "PANHANDLE GROUNDWATER CONSERVATION DISTRICT",
+   "normalised": "PANHANDLE GCD",
+   "counties": [
+    "Gray",
+    "Donley",
+    "Roberts",
+    "Carson",
+    "Wheeler",
+    "Potter",
+    "Armstrong",
+    "Hutchinson"
+   ],
+   "overlap": [
+    {
+     "county": "Gray",
+     "share_of_district": 0.1459,
+     "km2": 2486.3
+    },
+    {
+     "county": "Donley",
+     "share_of_district": 0.1457,
+     "km2": 2483.1
+    },
+    {
+     "county": "Roberts",
+     "share_of_district": 0.1457,
+     "km2": 2483.6
+    },
+    {
+     "county": "Carson",
+     "share_of_district": 0.145,
+     "km2": 2471.5
+    },
+    {
+     "county": "Wheeler",
+     "share_of_district": 0.1435,
+     "km2": 2444.9
+    },
+    {
+     "county": "Potter",
+     "share_of_district": 0.1362,
+     "km2": 2320.5
+    },
+    {
+     "county": "Armstrong",
+     "share_of_district": 0.1315,
+     "km2": 2241.5
+    },
+    {
+     "county": "Hutchinson",
+     "share_of_district": 0.006,
+     "km2": 102.2
+    }
+   ],
+   "boundary_type": "Delimitation",
+   "twdb_county_count": 7,
+   "counties_found": 8,
+   "agrees_with_twdb": false,
+   "slivers_rejected": [
+    "Briscoe",
+    "Collingsworth",
+    "Hall",
+    "Hansford",
+    "Hemphill",
+    "Moore",
+    "Ochiltree",
+    "Oldham",
+    "Randall"
+   ],
+   "polygons": 1
+  },
+  "PANOLA COUNTY UWCD": {
+   "name": "PANOLA COUNTY UNDERGROUND WATER CONSERVATION DISTRICT",
+   "normalised": "PANOLA COUNTY UWCD",
+   "counties": [
+    "Panola"
+   ],
+   "overlap": [
+    {
+     "county": "Panola",
+     "share_of_district": 0.9994,
+     "km2": 2113.7
+    }
+   ],
+   "boundary_type": "Coextensive",
+   "twdb_county_count": 1,
+   "counties_found": 1,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Harrison",
+    "Rusk",
+    "Shelby"
+   ],
+   "polygons": 1
+  },
+  "PECAN VALLEY GCD": {
+   "name": "PECAN VALLEY GROUNDWATER CONSERVATION DISTRICT",
+   "normalised": "PECAN VALLEY GCD",
+   "counties": [
+    "DeWitt"
+   ],
+   "overlap": [
+    {
+     "county": "DeWitt",
+     "share_of_district": 0.9991,
+     "km2": 2271.0
+    }
+   ],
+   "boundary_type": "Coextensive",
+   "twdb_county_count": 1,
+   "counties_found": 1,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Goliad",
+    "Gonzales",
+    "Karnes",
+    "Lavaca",
+    "Victoria"
+   ],
+   "polygons": 1
+  },
+  "PERMIAN BASIN UWCD": {
+   "name": "PERMIAN BASIN UNDERGROUND WATER CONSERVATION DISTRICT",
+   "normalised": "PERMIAN BASIN UWCD",
+   "counties": [
+    "Martin",
+    "Howard"
+   ],
+   "overlap": [
+    {
+     "county": "Martin",
+     "share_of_district": 0.5164,
+     "km2": 2362.2
+    },
+    {
+     "county": "Howard",
+     "share_of_district": 0.4833,
+     "km2": 2211.0
+    }
+   ],
+   "boundary_type": "Delimitation",
+   "twdb_county_count": 2,
+   "counties_found": 2,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Andrews",
+    "Borden",
+    "Dawson",
+    "Glasscock",
+    "Mitchell"
+   ],
+   "polygons": 1
+  },
+  "PINEYWOODS GCD": {
+   "name": "PINEYWOODS GROUNDWATER CONSERVATION DISTRICT",
+   "normalised": "PINEYWOODS GCD",
+   "counties": [
+    "Nacogdoches",
+    "Angelina"
+   ],
+   "overlap": [
+    {
+     "county": "Nacogdoches",
+     "share_of_district": 0.5316,
+     "km2": 2511.1
+    },
+    {
+     "county": "Angelina",
+     "share_of_district": 0.4668,
+     "km2": 2204.9
+    }
+   ],
+   "boundary_type": "Coextensive",
+   "twdb_county_count": 2,
+   "counties_found": 2,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Cherokee",
+    "Houston",
+    "Jasper",
+    "Polk",
+    "Rusk",
+    "San Augustine",
+    "Shelby",
+    "Trinity",
+    "Tyler"
+   ],
+   "polygons": 1
+  },
+  "PLATEAU UNDERGROUND WATER CONSERVATION AND SUPPLY DISTRICT": {
+   "name": "PLATEAU UNDERGROUND WATER CONSERVATION AND SUPPLY DISTRICT",
+   "normalised": "PLATEAU UNDERGROUND WATER CONSERVATION AND SUPPLY DISTRICT",
+   "counties": [
+    "Schleicher"
+   ],
+   "overlap": [
+    {
+     "county": "Schleicher",
+     "share_of_district": 0.9989,
+     "km2": 3326.7
+    }
+   ],
+   "boundary_type": "Coextensive",
+   "twdb_county_count": 1,
+   "counties_found": 1,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Crockett",
+    "Irion",
+    "Menard",
+    "Sutton",
+    "Tom Green"
+   ],
+   "polygons": 1
+  },
+  "PLUM CREEK CD": {
+   "name": "PLUM CREEK CONSERVATION DISTRICT",
+   "normalised": "PLUM CREEK CD",
+   "counties": [
+    "Caldwell",
+    "Hays"
+   ],
+   "overlap": [
+    {
+     "county": "Caldwell",
+     "share_of_district": 0.8142,
+     "km2": 683.0
+    },
+    {
+     "county": "Hays",
+     "share_of_district": 0.1858,
+     "km2": 155.8
+    }
+   ],
+   "boundary_type": "Shared",
+   "twdb_county_count": 3,
+   "counties_found": 2,
+   "agrees_with_twdb": false,
+   "slivers_rejected": null,
+   "polygons": 1
+  },
+  "POST OAK SAVANNAH GCD": {
+   "name": "POST OAK SAVANNAH GROUNDWATER CONSERVATION DISTRICT",
+   "normalised": "POST OAK SAVANNAH GCD",
+   "counties": [
+    "Milam",
+    "Burleson"
+   ],
+   "overlap": [
+    {
+     "county": "Milam",
+     "share_of_district": 0.6007,
+     "km2": 2591.2
+    },
+    {
+     "county": "Burleson",
+     "share_of_district": 0.3966,
+     "km2": 1710.5
+    }
+   ],
+   "boundary_type": "Coextensive",
+   "twdb_county_count": 2,
+   "counties_found": 2,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Bell",
+    "Brazos",
+    "Falls",
+    "Lee",
+    "Robertson",
+    "Washington",
+    "Williamson"
+   ],
+   "polygons": 1
+  },
+  "PRAIRIELANDS GCD": {
+   "name": "PRAIRIELANDS GROUNDWATER CONSERVATION DISTRICT",
+   "normalised": "PRAIRIELANDS GCD",
+   "counties": [
+    "Hill",
+    "Ellis",
+    "Johnson",
+    "Somervell"
+   ],
+   "overlap": [
+    {
+     "county": "Hill",
+     "share_of_district": 0.3431,
+     "km2": 2532.1
+    },
+    {
+     "county": "Ellis",
+     "share_of_district": 0.3328,
+     "km2": 2456.0
+    },
+    {
+     "county": "Johnson",
+     "share_of_district": 0.2568,
+     "km2": 1895.4
+    },
+    {
+     "county": "Somervell",
+     "share_of_district": 0.0667,
+     "km2": 492.0
+    }
+   ],
+   "boundary_type": "Coextensive",
+   "twdb_county_count": 4,
+   "counties_found": 4,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Bosque",
+    "Dallas",
+    "Erath",
+    "Henderson",
+    "Hood",
+    "Kaufman",
+    "McLennan",
+    "Navarro",
+    "Tarrant"
+   ],
+   "polygons": 1
+  },
+  "PRESIDIO COUNTY UWCD": {
+   "name": "PRESIDIO COUNTY UNDERGROUND WATER CONSERVATION DISTRICT",
+   "normalised": "PRESIDIO COUNTY UWCD",
+   "counties": [
+    "Presidio"
+   ],
+   "overlap": [
+    {
+     "county": "Presidio",
+     "share_of_district": 0.9993,
+     "km2": 9713.6
+    }
+   ],
+   "boundary_type": "Coextensive",
+   "twdb_county_count": 1,
+   "counties_found": 1,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Brewster",
+    "Jeff Davis"
+   ],
+   "polygons": 1
+  },
+  "REAL EDWARDS CONSERVATION AND RECLAMATION DISTRICT": {
+   "name": "REAL-EDWARDS CONSERVATION AND RECLAMATION DISTRICT",
+   "normalised": "REAL EDWARDS CONSERVATION AND RECLAMATION DISTRICT",
+   "counties": [
+    "Edwards",
+    "Real",
+    "Kinney"
+   ],
+   "overlap": [
+    {
+     "county": "Edwards",
+     "share_of_district": 0.751,
+     "km2": 5339.8
+    },
+    {
+     "county": "Real",
+     "share_of_district": 0.2476,
+     "km2": 1760.3
+    },
+    {
+     "county": "Kinney",
+     "share_of_district": 0.0008,
+     "km2": 5.9
+    }
+   ],
+   "boundary_type": "Coextensive",
+   "twdb_county_count": 2,
+   "counties_found": 3,
+   "agrees_with_twdb": false,
+   "slivers_rejected": [
+    "Bandera",
+    "Kerr",
+    "Kimble",
+    "Sutton",
+    "Uvalde",
+    "Val Verde"
+   ],
+   "polygons": 1
+  },
+  "RED RIVER GCD": {
+   "name": "RED RIVER GROUNDWATER CONSERVATION DISTRICT",
+   "normalised": "RED RIVER GCD",
+   "counties": [
+    "Grayson",
+    "Fannin"
+   ],
+   "overlap": [
+    {
+     "county": "Grayson",
+     "share_of_district": 0.5202,
+     "km2": 2560.8
+    },
+    {
+     "county": "Fannin",
+     "share_of_district": 0.4776,
+     "km2": 2351.1
+    }
+   ],
+   "boundary_type": "Coextensive",
+   "twdb_county_count": 3,
+   "counties_found": 2,
+   "agrees_with_twdb": false,
+   "slivers_rejected": [
+    "Collin",
+    "Cooke",
+    "Delta",
+    "Denton",
+    "Hunt",
+    "Lamar"
+   ],
+   "polygons": 1
+  },
+  "RED SANDS GCD": {
+   "name": "RED SANDS GROUNDWATER CONSERVATION DISTRICT",
+   "normalised": "RED SANDS GCD",
+   "counties": [
+    "Hidalgo"
+   ],
+   "overlap": [
+    {
+     "county": "Hidalgo",
+     "share_of_district": 0.9998,
+     "km2": 277.2
+    }
+   ],
+   "boundary_type": "Delimitation",
+   "twdb_county_count": 1,
+   "counties_found": 1,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Starr",
+    "Willacy"
+   ],
+   "polygons": 1
+  },
+  "REEVES COUNTY GCD": {
+   "name": "REEVES COUNTY GROUNDWATER CONSERVATION DISTRICT",
+   "normalised": "REEVES COUNTY GCD",
+   "counties": [
+    "Reeves"
+   ],
+   "overlap": [
+    {
+     "county": "Reeves",
+     "share_of_district": 0.9988,
+     "km2": 6743.7
+    }
+   ],
+   "boundary_type": "Coextensive",
+   "twdb_county_count": 1,
+   "counties_found": 1,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Culberson",
+    "Jeff Davis",
+    "Loving",
+    "Pecos",
+    "Ward"
+   ],
+   "polygons": 1
+  },
+  "REFUGIO GCD": {
+   "name": "REFUGIO GROUNDWATER CONSERVATION DISTRICT",
+   "normalised": "REFUGIO GCD",
+   "counties": [
+    "Refugio"
+   ],
+   "overlap": [
+    {
+     "county": "Refugio",
+     "share_of_district": 0.9983,
+     "km2": 1996.3
+    }
+   ],
+   "boundary_type": "Coextensive",
+   "twdb_county_count": 1,
+   "counties_found": 1,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Aransas",
+    "Bee",
+    "Calhoun",
+    "San Patricio",
+    "Victoria"
+   ],
+   "polygons": 1
+  },
+  "ROLLING PLAINS GCD": {
+   "name": "ROLLING PLAINS GROUNDWATER CONSERVATION DISTRICT",
+   "normalised": "ROLLING PLAINS GCD",
+   "counties": [
+    "Haskell",
+    "Baylor",
+    "Knox"
+   ],
+   "overlap": [
+    {
+     "county": "Haskell",
+     "share_of_district": 0.3401,
+     "km2": 2370.8
+    },
+    {
+     "county": "Baylor",
+     "share_of_district": 0.3384,
+     "km2": 2358.9
+    },
+    {
+     "county": "Knox",
+     "share_of_district": 0.3212,
+     "km2": 2239.5
+    }
+   ],
+   "boundary_type": "Coextensive",
+   "twdb_county_count": 3,
+   "counties_found": 3,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Archer",
+    "Foard",
+    "Jones",
+    "King",
+    "Shackelford",
+    "Stonewall",
+    "Throckmorton",
+    "Wilbarger"
+   ],
+   "polygons": 1
+  },
+  "RUSK COUNTY GCD": {
+   "name": "RUSK COUNTY GROUNDWATER CONSERVATION DISTRICT",
+   "normalised": "RUSK COUNTY GCD",
+   "counties": [
+    "Rusk"
+   ],
+   "overlap": [
+    {
+     "county": "Rusk",
+     "share_of_district": 0.9982,
+     "km2": 2414.7
+    }
+   ],
+   "boundary_type": "Coextensive",
+   "twdb_county_count": 1,
+   "counties_found": 1,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Cherokee",
+    "Gregg",
+    "Harrison",
+    "Panola",
+    "Shelby",
+    "Smith"
+   ],
+   "polygons": 1
+  },
+  "SAN PATRICIO GCD": {
+   "name": "SAN PATRICIO GROUNDWATER CONSERVATION DISTRICT",
+   "normalised": "SAN PATRICIO GCD",
+   "counties": [
+    "San Patricio"
+   ],
+   "overlap": [
+    {
+     "county": "San Patricio",
+     "share_of_district": 0.9968,
+     "km2": 1745.8
+    }
+   ],
+   "boundary_type": "Coextensive",
+   "twdb_county_count": 1,
+   "counties_found": 1,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Aransas",
+    "Bee",
+    "Jim Wells",
+    "Live Oak",
+    "Nueces",
+    "Refugio"
+   ],
+   "polygons": 1
+  },
+  "SANDY LAND UWCD": {
+   "name": "SANDY LAND UNDERGROUND WATER CONSERVATION DISTRICT",
+   "normalised": "SANDY LAND UWCD",
+   "counties": [
+    "Yoakum"
+   ],
+   "overlap": [
+    {
+     "county": "Yoakum",
+     "share_of_district": 0.9998,
+     "km2": 2081.8
+    }
+   ],
+   "boundary_type": "Coextensive",
+   "twdb_county_count": 1,
+   "counties_found": 1,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Cochran",
+    "Gaines",
+    "Terry"
+   ],
+   "polygons": 1
+  },
+  "SANTA RITA UWCD": {
+   "name": "SANTA RITA UNDERGROUND WATER CONSERVATION DISTRICT",
+   "normalised": "SANTA RITA UWCD",
+   "counties": [
+    "Reagan"
+   ],
+   "overlap": [
+    {
+     "county": "Reagan",
+     "share_of_district": 0.9987,
+     "km2": 2755.6
+    }
+   ],
+   "boundary_type": "Delimitation",
+   "twdb_county_count": 1,
+   "counties_found": 1,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Crockett",
+    "Glasscock",
+    "Irion",
+    "Sterling",
+    "Tom Green"
+   ],
+   "polygons": 1
+  },
+  "SARATOGA UWCD": {
+   "name": "SARATOGA UNDERGROUND WATER CONSERVATION DISTRICT",
+   "normalised": "SARATOGA UWCD",
+   "counties": [
+    "Lampasas"
+   ],
+   "overlap": [
+    {
+     "county": "Lampasas",
+     "share_of_district": 0.9993,
+     "km2": 1817.7
+    }
+   ],
+   "boundary_type": "Coextensive",
+   "twdb_county_count": 1,
+   "counties_found": 1,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Bell",
+    "Burnet",
+    "Coryell",
+    "Hamilton",
+    "Mills",
+    "San Saba"
+   ],
+   "polygons": 1
+  },
+  "SOUTH PLAINS UWCD": {
+   "name": "SOUTH PLAINS UNDERGROUND WATER CONSERVATION DISTRICT",
+   "normalised": "SOUTH PLAINS UWCD",
+   "counties": [
+    "Terry",
+    "Hockley"
+   ],
+   "overlap": [
+    {
+     "county": "Terry",
+     "share_of_district": 0.982,
+     "km2": 2319.0
+    },
+    {
+     "county": "Hockley",
+     "share_of_district": 0.0174,
+     "km2": 41.1
+    }
+   ],
+   "boundary_type": "Delimitation",
+   "twdb_county_count": 2,
+   "counties_found": 2,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Dawson",
+    "Lynn",
+    "Yoakum"
+   ],
+   "polygons": 1
+  },
+  "SOUTHEAST TEXAS GCD": {
+   "name": "SOUTHEAST TEXAS GROUNDWATER CONSERVATION DISTRICT",
+   "normalised": "SOUTHEAST TEXAS GCD",
+   "counties": [
+    "Jasper",
+    "Newton",
+    "Tyler",
+    "Hardin"
+   ],
+   "overlap": [
+    {
+     "county": "Jasper",
+     "share_of_district": 0.2593,
+     "km2": 2461.7
+    },
+    {
+     "county": "Newton",
+     "share_of_district": 0.251,
+     "km2": 2382.6
+    },
+    {
+     "county": "Tyler",
+     "share_of_district": 0.2501,
+     "km2": 2374.4
+    },
+    {
+     "county": "Hardin",
+     "share_of_district": 0.2388,
+     "km2": 2267.2
+    }
+   ],
+   "boundary_type": "Coextensive",
+   "twdb_county_count": 4,
+   "counties_found": 4,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Angelina",
+    "Jefferson",
+    "Liberty",
+    "Orange",
+    "Polk",
+    "Sabine",
+    "San Augustine"
+   ],
+   "polygons": 1
+  },
+  "SOUTHERN TRINITY GCD": {
+   "name": "SOUTHERN TRINITY GROUNDWATER CONSERVATION DISTRICT",
+   "normalised": "SOUTHERN TRINITY GCD",
+   "counties": [
+    "McLennan"
+   ],
+   "overlap": [
+    {
+     "county": "McLennan",
+     "share_of_district": 0.9978,
+     "km2": 2714.1
+    }
+   ],
+   "boundary_type": "Coextensive",
+   "twdb_county_count": 1,
+   "counties_found": 1,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Bell",
+    "Bosque",
+    "Coryell",
+    "Falls",
+    "Hill",
+    "Limestone"
+   ],
+   "polygons": 1
+  },
+  "SOUTHWESTERN TRAVIS COUNTY GCD": {
+   "name": "SOUTHWESTERN TRAVIS COUNTY GROUNDWATER CONSERVATION DISTRICT",
+   "normalised": "SOUTHWESTERN TRAVIS COUNTY GCD",
+   "counties": [
+    "Travis"
+   ],
+   "overlap": [
+    {
+     "county": "Travis",
+     "share_of_district": 0.9988,
+     "km2": 539.4
+    }
+   ],
+   "boundary_type": "Coextensive",
+   "twdb_county_count": 0,
+   "counties_found": 1,
+   "agrees_with_twdb": false,
+   "slivers_rejected": [
+    "Blanco",
+    "Burnet",
+    "Hays"
+   ],
+   "polygons": 1
+  },
+  "STARR COUNTY GCD": {
+   "name": "STARR COUNTY GROUNDWATER CONSERVATION DISTRICT",
+   "normalised": "STARR COUNTY GCD",
+   "counties": [
+    "Starr"
+   ],
+   "overlap": [
+    {
+     "county": "Starr",
+     "share_of_district": 0.9991,
+     "km2": 2999.5
+    }
+   ],
+   "boundary_type": "Coextensive",
+   "twdb_county_count": 1,
+   "counties_found": 1,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Hidalgo",
+    "Jim Hogg",
+    "Zapata"
+   ],
+   "polygons": 1
+  },
+  "STERLING COUNTY UWCD": {
+   "name": "STERLING COUNTY UNDERGROUND WATER CONSERVATION DISTRICT",
+   "normalised": "STERLING COUNTY UWCD",
+   "counties": [
+    "Sterling",
+    "Tom Green"
+   ],
+   "overlap": [
+    {
+     "county": "Sterling",
+     "share_of_district": 0.9858,
+     "km2": 2369.0
+    },
+    {
+     "county": "Tom Green",
+     "share_of_district": 0.014,
+     "km2": 33.8
+    }
+   ],
+   "boundary_type": "Delimitation",
+   "twdb_county_count": 2,
+   "counties_found": 2,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Coke",
+    "Reagan"
+   ],
+   "polygons": 1
+  },
+  "SUTTON COUNTY UWCD": {
+   "name": "SUTTON COUNTY UNDERGROUND WATER CONSERVATION DISTRICT",
+   "normalised": "SUTTON COUNTY UWCD",
+   "counties": [
+    "Sutton",
+    "Schleicher"
+   ],
+   "overlap": [
+    {
+     "county": "Sutton",
+     "share_of_district": 0.9978,
+     "km2": 3675.0
+    },
+    {
+     "county": "Schleicher",
+     "share_of_district": 0.0015,
+     "km2": 5.6
+    }
+   ],
+   "boundary_type": "Delimitation",
+   "twdb_county_count": 1,
+   "counties_found": 2,
+   "agrees_with_twdb": false,
+   "slivers_rejected": [
+    "Crockett",
+    "Edwards",
+    "Kimble",
+    "Menard",
+    "Val Verde"
+   ],
+   "polygons": 1
+  },
+  "TERRELL GCD": {
+   "name": "TERRELL GROUNDWATER CONSERVATION DISTRICT",
+   "normalised": "TERRELL GCD",
+   "counties": [
+    "Terrell"
+   ],
+   "overlap": [
+    {
+     "county": "Terrell",
+     "share_of_district": 0.9991,
+     "km2": 5953.6
+    }
+   ],
+   "boundary_type": "Coextensive",
+   "twdb_county_count": 1,
+   "counties_found": 1,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Brewster",
+    "Crockett",
+    "Pecos",
+    "Val Verde"
+   ],
+   "polygons": 1
+  },
+  "TEXANA GCD": {
+   "name": "TEXANA GROUNDWATER CONSERVATION DISTRICT",
+   "normalised": "TEXANA GCD",
+   "counties": [
+    "Jackson"
+   ],
+   "overlap": [
+    {
+     "county": "Jackson",
+     "share_of_district": 0.9976,
+     "km2": 2134.3
+    }
+   ],
+   "boundary_type": "Coextensive",
+   "twdb_county_count": 1,
+   "counties_found": 1,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Calhoun",
+    "Colorado",
+    "Lavaca",
+    "Matagorda",
+    "Victoria",
+    "Wharton"
+   ],
+   "polygons": 1
+  },
+  "TRINITY GLEN ROSE GCD": {
+   "name": "TRINITY-GLEN ROSE GROUNDWATER CONSERVATION DISTRICT",
+   "normalised": "TRINITY GLEN ROSE GCD",
+   "counties": [
+    "Bexar",
+    "Kendall",
+    "Comal"
+   ],
+   "overlap": [
+    {
+     "county": "Bexar",
+     "share_of_district": 0.9819,
+     "km2": 768.1
+    },
+    {
+     "county": "Kendall",
+     "share_of_district": 0.0104,
+     "km2": 8.1
+    },
+    {
+     "county": "Comal",
+     "share_of_district": 0.0072,
+     "km2": 5.6
+    }
+   ],
+   "boundary_type": "Delimitation",
+   "twdb_county_count": 3,
+   "counties_found": 3,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Bandera",
+    "Medina"
+   ],
+   "polygons": 1
+  },
+  "UPPER TRINITY GCD": {
+   "name": "UPPER TRINITY GROUNDWATER CONSERVATION DISTRICT",
+   "normalised": "UPPER TRINITY GCD",
+   "counties": [
+    "Montague",
+    "Wise",
+    "Parker",
+    "Hood"
+   ],
+   "overlap": [
+    {
+     "county": "Montague",
+     "share_of_district": 0.2936,
+     "km2": 2457.7
+    },
+    {
+     "county": "Wise",
+     "share_of_district": 0.2874,
+     "km2": 2406.0
+    },
+    {
+     "county": "Parker",
+     "share_of_district": 0.2821,
+     "km2": 2361.4
+    },
+    {
+     "county": "Hood",
+     "share_of_district": 0.1348,
+     "km2": 1128.3
+    }
+   ],
+   "boundary_type": "Coextensive",
+   "twdb_county_count": 4,
+   "counties_found": 4,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Clay",
+    "Cooke",
+    "Denton",
+    "Erath",
+    "Jack",
+    "Johnson",
+    "Palo Pinto",
+    "Somervell",
+    "Tarrant"
+   ],
+   "polygons": 1
+  },
+  "UVALDE COUNTY UWCD": {
+   "name": "UVALDE COUNTY UNDERGROUND WATER CONSERVATION DISTRICT",
+   "normalised": "UVALDE COUNTY UWCD",
+   "counties": [
+    "Uvalde",
+    "Zavala"
+   ],
+   "overlap": [
+    {
+     "county": "Uvalde",
+     "share_of_district": 0.9955,
+     "km2": 3898.6
+    },
+    {
+     "county": "Zavala",
+     "share_of_district": 0.0043,
+     "km2": 16.9
+    }
+   ],
+   "boundary_type": "Coextensive",
+   "twdb_county_count": 1,
+   "counties_found": 2,
+   "agrees_with_twdb": false,
+   "slivers_rejected": [
+    "Bandera",
+    "Edwards",
+    "Medina",
+    "Real"
+   ],
+   "polygons": 1
+  },
+  "VICTORIA COUNTY GCD": {
+   "name": "VICTORIA COUNTY GROUNDWATER CONSERVATION DISTRICT",
+   "normalised": "VICTORIA COUNTY GCD",
+   "counties": [
+    "Victoria"
+   ],
+   "overlap": [
+    {
+     "county": "Victoria",
+     "share_of_district": 0.9988,
+     "km2": 2211.0
+    }
+   ],
+   "boundary_type": "Coextensive",
+   "twdb_county_count": 1,
+   "counties_found": 1,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Calhoun",
+    "DeWitt",
+    "Goliad",
+    "Jackson",
+    "Refugio"
+   ],
+   "polygons": 1
+  },
+  "WES TEX GCD": {
+   "name": "WES-TEX GROUNDWATER CONSERVATION DISTRICT",
+   "normalised": "WES TEX GCD",
+   "counties": [
+    "Nolan"
+   ],
+   "overlap": [
+    {
+     "county": "Nolan",
+     "share_of_district": 0.9992,
+     "km2": 2355.4
+    }
+   ],
+   "boundary_type": "Coextensive",
+   "twdb_county_count": 1,
+   "counties_found": 1,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Coke",
+    "Fisher",
+    "Jones",
+    "Mitchell",
+    "Taylor"
+   ],
+   "polygons": 1
+  },
+  "WINTERGARDEN GCD": {
+   "name": "WINTERGARDEN GROUNDWATER CONSERVATION DISTRICT",
+   "normalised": "WINTERGARDEN GCD",
+   "counties": [
+    "La Salle",
+    "Dimmit",
+    "Zavala"
+   ],
+   "overlap": [
+    {
+     "county": "La Salle",
+     "share_of_district": 0.3612,
+     "km2": 3700.0
+    },
+    {
+     "county": "Dimmit",
+     "share_of_district": 0.3233,
+     "km2": 3311.5
+    },
+    {
+     "county": "Zavala",
+     "share_of_district": 0.3151,
+     "km2": 3227.8
+    }
+   ],
+   "boundary_type": "Coextensive",
+   "twdb_county_count": 3,
+   "counties_found": 3,
+   "agrees_with_twdb": true,
+   "slivers_rejected": [
+    "Atascosa",
+    "Frio",
+    "Maverick",
+    "McMullen",
+    "Webb"
+   ],
+   "polygons": 1
+  }
+ }
+}

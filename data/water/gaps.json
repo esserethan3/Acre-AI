@@ -2,14 +2,14 @@
  "meta": {
   "version": "water-gaps-2",
   "built": "2026-09-18",
-  "datasets": 83,
+  "datasets": 87,
   "by_state": {
    "NOT_APPLICABLE": 34,
-   "MEASURE": 25,
-   "COMPLETE": 18,
+   "MEASURE": 27,
+   "COMPLETE": 20,
    "PARTIAL": 6
   },
-  "stores_on_disk": 88,
+  "stores_on_disk": 90,
   "stores_no_module_reads": [
    "county_coverage.json",
    "gam_grids.json",
@@ -1544,6 +1544,82 @@
    "next": "TWDB's three Historical Water Reuse Intake reports (WU_REP/Reuse_By_Year, Reuse_By_Region, ReuseByRegionYearType) would give reuse INTAKE by type rather than metered delivery, and they are not retrievable from here: unlike every other report in that viewer they present no parameter dropdown, return no ExportUrlBase on the initial render or on a plain postback, and put no ReportSession in the page to export against. That is a rendering path this project has not emulated, not a refusal by the source, and it is recorded rather than worked around.\n",
    "rendered_by": [
     "pwsconnections.py",
+    "sitelines.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "pws_lcr_record",
+   "label": "ACTIVE systems with a LEAD-AND-COPPER tap-sampling record in SDWIS \u2014 the 90th percentile of lead across the homes sampled, per round since 1992, the one tap-water chemistry figure EPA holds per system; a statistic over the sampled homes' plumbing, never a measurement at any property, and a recorded zero read as a nondetect",
+   "store": "pws_lcr.json",
+   "counties": 254,
+   "records": 5511,
+   "state": "COMPLETE",
+   "gap": null,
+   "why": "254 counties, 5,511 ACTIVE public water systems with a lead-and-copper tap-sampling record in SDWIS (6,475 counting the closed ones): 44,823 rounds ending 1992 onward, each the 90TH PERCENTILE of lead (and of copper where Texas reports it) across the customer homes sampled. It is the one tap-water chemistry figure EPA holds per system, and the first chemistry this project holds AT THE TAP rather than in a well, a stream or a monitoring station.\n",
+   "next": "Nothing to acquire for this column; no county is without a record.\n",
+   "rendered_by": [
+    "pwslcr.py",
+    "sitelines.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "pws_lcr_latest_lead_at_al",
+   "label": "of those, systems whose LATEST completed round put the 90th-percentile tap at or above the 0.015 mg/L lead action level \u2014 a trigger for the system to act on its corrosion control, not a health-based maximum and not a source-water finding",
+   "store": "pws_lcr.json",
+   "counties": 27,
+   "records": 36,
+   "state": "MEASURE",
+   "gap": "source_absence",
+   "why": "36 active systems whose LATEST completed round put the 90th-percentile tap at or above the 0.015 mg/L lead action level, in 27 counties; 607 active systems reached it in some round since 1992, and 263 carry a copper exceedance row (89 counties). The latest round is the column because a system that exceeded in 1997 and has been under the level since is a different fact from one over it now, and the store keeps both per system.\n",
+   "next": "Nothing to acquire. Whether the state acted on an exceedance, and whether the system was returned to compliance, is in ENFORCEMENT_ACTION and VIOLATION_ENF_ASSOC, filed in the acquisition queue.\n",
+   "rendered_by": [
+    "pwslcr.py",
+    "sitelines.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "pws_survey_on_record",
+   "label": "ACTIVE systems with a SANITARY SURVEY on record in SDWIS's site visits \u2014 the state's inspection of the source, treatment, storage, pumps, distribution, management, compliance, data, security and finances on EPA's seven-code scale; how the plant was FOUND, never the water",
+   "store": "pws_site_visits.json",
+   "counties": 254,
+   "records": 6816,
+   "state": "COMPLETE",
+   "gap": null,
+   "why": "254 counties, 6,816 ACTIVE public water systems with a sanitary survey on record (9,388 systems counting the inactive), 69,890 site visits 1979\u20132026: the state's inspection of the source, treatment, finished-water storage, pumps, distribution system, management, compliance, data verification, security and finances, each graded on EPA's seven-code scale. It is the one record here of how a utility's works were FOUND, as against what it is inventoried to operate (facilities), what it delivered (connections, intake), what its taps showed (lead and copper) or what it was cited for (violations).\n",
+   "next": "Nothing to acquire for this column. The narrative survey REPORT behind each grade \u2014 the deficiency text and photographs \u2014 is published per system only in TCEQ's Drinking Water Watch, behind reCAPTCHA, and stays a person's step (water-coverage.md, requests item 5).\n",
+   "rendered_by": [
+    "pwssitevisits.py",
+    "sitelines.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "pws_survey_significant_latest",
+   "label": "of those, systems whose LATEST survey found a SIGNIFICANT DEFICIENCY in at least one category \u2014 the inspector's finding about the plant on the day of the visit, not a measurement of the water and not a statement about supply",
+   "store": "pws_site_visits.json",
+   "counties": 110,
+   "records": 229,
+   "state": "MEASURE",
+   "gap": "source_absence",
+   "why": "229 active systems whose LATEST sanitary survey found a significant deficiency in at least one category, in 110 counties; 620 active systems have one in some survey on record, and 281 have not been surveyed for more than five years. The latest survey is the column because a deficiency found in 2015 and cleared since is a different fact from one standing now, and the store keeps both.\n",
+   "next": "Nothing to acquire. Whether a deficiency was corrected is a follow-up visit (SSVF, 82 on record) or an enforcement record, filed with the enforcement queue in water-coverage.md.\n",
+   "rendered_by": [
+    "pwssitevisits.py",
     "sitelines.py"
    ],
    "stamped_by": null,

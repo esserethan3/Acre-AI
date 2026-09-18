@@ -8623,10 +8623,15 @@ import pwsconnections as _pc0                                         # noqa: E4
 _pc0_path = _pc0.PATH; _pc0.PATH = os.path.join(os.path.dirname(_pc0_path), "no-such-connections.json"); _pc0.reload()          # and files TWDB's categorical report
 import municipalintake as _mi0                                        # noqa: E402
 _mi0_path = _mi0.PATH; _mi0.PATH = os.path.join(os.path.dirname(_mi0_path), "no-such-intake.json"); _mi0.reload()               # and files TWDB's monthly intake report
+import pwslcr as _lc0                                                 # noqa: E402
+_lc0_path = _lc0.PATH; _lc0.PATH = os.path.join(os.path.dirname(_lc0_path), "no-such-lcr.json"); _lc0.reload()                   # and has lead-and-copper rounds in SDWIS
+import pwssitevisits as _sv0                                          # noqa: E402
+_sv0_path = _sv0.PATH; _sv0.PATH = os.path.join(os.path.dirname(_sv0_path), "no-such-visits.json"); _sv0.reload()                # and has been surveyed by the state
 _pwl1 = _slg.LINES["water_system"]({"location.lat": 30.1, "location.lon": -97.9, "parcel.water_ccn": "10001"})
 _pwr0.PATH = _pwr0_path; _pwr0.reload(); _wl0.PATH = _wl0_path; _wl0.reload(); _uc0.PATH = _uc0_path; _uc0.reload()
 _cv0.PATH = _cv0_path; _cv0.reload(); _pf0.PATH = _pf0_path; _pf0.reload()
 _pc0.PATH = _pc0_path; _pc0.reload(); _mi0.PATH = _mi0_path; _mi0.reload()
+_lc0.PATH = _lc0_path; _lc0.reload(); _sv0.PATH = _sv0_path; _sv0.reload()
 check(_pwl1.startswith("water system: the centroid lies inside the mapped service area of TX0220001 CITY OF ALPINE, boundary updated 2025-08-18 — SDWIS: community system, groundwater, 6,035 served, 2,911 connections (TWDB water service boundaries, provisional, read 2026-09-16; SDWIS read 2026-09-16) — where the utility reports serving")
       and "not a will-serve commitment, not an available-capacity figure and not a tap" in _pwl1 and "water CCN (10001) is the right to serve" in _pwl1 and "owner" not in _pwl1.lower(),
       f"the line names the system, its inventory, the dates and what the map is not: {_pwl1}")
@@ -17806,6 +17811,197 @@ check("Nothing here has been sent" in _rq and "no mailer" in _rq,
       "  which says on its face that nothing was sent and there is no transport behind it")
 check("must NOT be asked for" in _rq and "reuse contracts" in _rq,
       "  and names what must not be asked for: the reuse contracts themselves")
+
+print("build_pws_lcr / pwslcr: the tap statistic that is not a measurement, the zero that is not a zero, the copper that is only ever an exceedance")
+import pwslcr as _lcr                                                 # noqa: E402
+if os.path.exists(_lcr.PATH):
+    _lcd = json.load(open(_lcr.PATH, encoding="utf-8"))
+    _lcm, _lcs, _lcc = _lcd["meta"]["counts"], _lcd["systems"], _lcd["by_county"]
+    _al = _lcd["meta"]["action_levels_mg_l"]
+    # A RECORDED ZERO IS NEVER A MEASURED ZERO. The flag is exactly "0 with no
+    # sign code", on every system, and the meta's claim that no sign code exists
+    # is a count that names what it saw rather than a sentence.
+    check(all(r["latest_lead"]["recorded_as_zero"] == (r["latest_lead"]["mg_l"] == 0 and not r["latest_lead"]["sign"])
+              for r in _lcs.values() if r["lead_rounds"]),
+          "recorded_as_zero is exactly a zero with no sign code, on every system")
+    check(_lcm["rows_with_a_sign_code"] == len(_lcm["sign_codes_seen"]) == 0 or _lcm["sign_codes_seen"],
+          f"sign codes are counted and named ({_lcm['rows_with_a_sign_code']}), so a signed value could never pass as exact silently")
+    # THE COPPER CLAIM IS MEASURED, NOT ASSUMED: every copper value in the
+    # published systems is at or above the action level and the meta agrees —
+    # that is the only thing that lets the clause read absence as absence of an
+    # exceedance record.
+    _cu = [r["latest_copper"]["mg_l"] for r in _lcs.values() if r["latest_copper"]]
+    check(_cu and all(v >= _al["copper"] for v in _cu)
+          and _lcm["copper_rows_at_or_above_action_level"] == _lcm["copper_rows"],
+          f"every copper row is at or above {_al['copper']} mg/L ({len(_cu)} systems), as the copper note claims")
+    # THE COUNTY ROLLUP IS RECOMPUTED FROM THE SYSTEMS, not read back from itself.
+    _rc = {}
+    for _r in _lcs.values():
+        if not _r["active"]:
+            continue
+        for _c in _r["counties"]:
+            _k = _rc.setdefault(_c, [0, 0, 0, 0, 0])
+            if _r["lead_rounds"]:
+                _k[0] += 1
+                _k[1] += _r["latest_lead"]["mg_l"] >= _al["lead"]
+                _k[2] += bool(_r["lead_rounds_at_or_above_action_level"])
+                _k[3] += bool(_r["latest_lead"]["recorded_as_zero"])
+            _k[4] += bool(_r["copper_rows"])
+    check(set(_rc) == set(_lcc) and all(
+        _lcc[c] == {"systems_with_a_lead_record": v[0],
+                    "systems_whose_latest_lead_is_at_or_above_action_level": v[1],
+                    "systems_ever_at_or_above_action_level": v[2],
+                    "systems_whose_latest_lead_is_recorded_zero": v[3],
+                    "systems_with_a_copper_exceedance_row": v[4]} for c, v in _rc.items()),
+          f"the county rollup is exactly the ACTIVE systems rolled up ({len(_lcc)} counties)")
+    check(_lcm["active_systems_whose_latest_lead_is_at_or_above_action_level"]
+          == sum(1 for r in _lcs.values() if r["active"] and r["lead_rounds"] and r["latest_lead"]["mg_l"] >= _al["lead"])
+          and _lcm["active_systems_ever_at_or_above_action_level"] >= _lcm["active_systems_whose_latest_lead_is_at_or_above_action_level"]
+          and _lcm["active_systems_whose_latest_lead_is_recorded_zero"]
+          == sum(1 for r in _lcs.values() if r["active"] and r["lead_rounds"] and r["latest_lead"]["recorded_as_zero"])
+          and _lcm["systems_with_a_lead_record"] > _lcm["active_systems_with_a_lead_record"],
+          "the headline counts are recomputed from the active systems, 'ever' is never smaller than 'latest', "
+          "and the closed systems are kept in the dict and out of the totals")
+    # THE ARCHIVE IS THE SOURCE AND ENVIROFACTS THE CROSS-CHECK: every row the
+    # live service serves is in the archive member with the same measure, and
+    # the archive carries rounds the live window does not.
+    _lcx = _lcd["meta"]["cross_check"]
+    check(_lcx["envirofacts_rows"] > 0 and _lcx["envirofacts_rows_found_in_the_archive"] >= 0.9 * _lcx["envirofacts_rows"]
+          and _lcx["of_which_same_measure_and_period_end"] >= 0.9 * _lcx["envirofacts_rows"]
+          and _lcx["archive_rows_the_envirofacts_window_does_not_carry"] > 0
+          and _lcm["period_ends_from"] < "2016-01-01",
+          f"the two copies of the extract agree ({_lcx['of_which_same_measure_and_period_end']:,} of "
+          f"{_lcx['envirofacts_rows']:,} rows identical) and the archive reaches back to {_lcm['period_ends_from'][:4]}")
+    # AN OPEN PERIOD IS NEVER THE LATEST ROUND.
+    check(all(r["last_period_end"] <= _lcd["meta"]["retrieved"] for r in _lcs.values() if r["lead_rounds"])
+          and all(e > _lcd["meta"]["retrieved"] for r in _lcs.values() for e in r["open_period_ends"]),
+          "every latest round ended on or before retrieval and every open period ends after it")
+    # THE CLAUSE, on a real system of each kind.
+    _z = next(k for k, r in _lcs.items() if r["lead_rounds"] and r["latest_lead"]["recorded_as_zero"])
+    _zc = _lcr.clause(_z)
+    check("RECORDED AS 0" in _zc and "not a measured zero" in _zc and "0 mg/L" not in _zc
+          and "NOT A MEASUREMENT AT THIS PROPERTY" in _zc,
+          f"a recorded zero says what it is and never prints as a measured 0 mg/L ({_zc[:80]})")
+    _x = next(k for k, r in _lcs.items() if r["lead_rounds"] and r["latest_lead"]["mg_l"] >= _al["lead"])
+    _xc = _lcr.clause(_x)
+    check("AT OR ABOVE IT" in _xc and "reached the action level" in _xc
+          and "against the 0.015 mg/L action level" in _xc,
+          f"a latest round at or above the action level says so and counts the rounds that reached it ({_xc[:80]})")
+    _p = next(k for k, r in _lcs.items() if r["lead_rounds"] and 0 < r["latest_lead"]["mg_l"] < _al["lead"]
+              and not r["lead_rounds_at_or_above_action_level"] and not r["latest_copper"])
+    _pc = _lcr.clause(_p)
+    check("no round reached the action level" in _pc and "no copper exceedance row" in _pc
+          and "not a measured copper level" in _pc and "AT OR ABOVE IT" not in _pc,
+          f"a system under the level with no copper row reads that absence as the absence of an exceedance record ({_pc[:80]})")
+    _q = next(k for k, r in _lcs.items() if r["latest_copper"])
+    check("copper: a 90th-percentile of" in _lcr.clause(_q) and "over the 1.3 mg/L action level" in _lcr.clause(_q),
+          "a copper exceedance row is named with its value and its period")
+    check(_lcr.clause("TX9999999") == "" and _lcr.county_clause("Nowhere") == "",
+          "an unknown system and an unknown county say nothing")
+    _cc = _lcr.county_clause(next(iter(_lcc)))
+    check("SDWIS holds lead-and-copper tap rounds for" in _cc and "not a measured zero" in _cc
+          and "none of which is a measurement at any property" in _cc,
+          f"the county clause carries the same two refusals ({_cc[:70]})")
+    # NOTHING ABOUT A SAMPLED HOME reaches the store: no sample id, no address,
+    # no coordinates were requested and none is published.
+    _lraw = (json.dumps(_lcd["systems"]) + json.dumps(_lcd["by_county"])).lower()
+    check("sample_id" not in _lraw and "sar_id" not in _lraw and "address" not in _lraw and "latitude" not in _lraw
+          and "SAMPLE_ID" in _lcd["meta"]["acquisition"]["columns_kept"],
+          "no sample identifier, address or coordinate travels into any system or county record — the "
+          "identifier is read from the archive member to de-duplicate and published nowhere")
+else:
+    print("  (data/water/pws_lcr.json absent — the LCR checks need the built store)")
+
+print("build_pws_site_visits / pwssitevisits: how the plant was found, which is never how the water is")
+import pwssitevisits as _svm                                          # noqa: E402
+if os.path.exists(_svm.PATH):
+    _svd = json.load(open(_svm.PATH, encoding="utf-8"))
+    _svc, _svs, _svb = _svd["meta"]["counts"], _svd["systems"], _svd["by_county"]
+    # THE CODES ARE EPA'S SEVEN, and every grade in the store is one of them.
+    check(set(_svd["meta"]["codes"]) == {"M", "N", "R", "S", "X", "Z", "D"}
+          and all(v in _svd["meta"]["codes"] for r in _svs.values() if r.get("latest_survey")
+                  for v in r["latest_survey"]["grades"].values()),
+          "every grade in every latest survey is one of EPA's seven codes")
+    # THE LATEST SURVEY'S LISTS ARE EXACTLY ITS GRADES, recomputed here rather
+    # than trusted -- the first build of this store had a comprehension that
+    # looked the grades up by column name and found nothing, and published
+    # "0 significant" over 1,565 S codes as though it had counted them.
+    check(all(sorted(r["latest_survey"]["significant"]) == sorted(k for k, v in r["latest_survey"]["grades"].items() if v == "S")
+              and sorted(r["latest_survey"]["minor"]) == sorted(k for k, v in r["latest_survey"]["grades"].items() if v == "M")
+              for r in _svs.values() if r.get("latest_survey")),
+          "the latest survey's significant and minor lists are exactly its S and M grades, on every system")
+    check(_svc["active_systems_whose_latest_survey_found_a_significant_deficiency"]
+          == sum(1 for r in _svs.values() if r["active"] and r.get("latest_survey")
+                 and (r["latest_survey"]["significant"] or r["latest_survey"]["sanitary_defect"]))
+          and _svc["active_systems_whose_latest_survey_found_a_significant_deficiency"] > 0,
+          f"the headline count is recomputed from the systems and is not zero "
+          f"({_svc['active_systems_whose_latest_survey_found_a_significant_deficiency']})")
+    # THE COUNTY ROLLUP IS THE ACTIVE SYSTEMS ROLLED UP, and inactive systems
+    # are in the systems dict but in no county total.
+    _svr = {}
+    for _r in _svs.values():
+        if not _r["active"] or not _r.get("latest_survey"):
+            continue
+        for _c in _r["counties"]:
+            _k = _svr.setdefault(_c, [0, 0, 0, 0])
+            _k[0] += 1
+            _k[1] += bool(_r["latest_survey"]["significant"] or _r["latest_survey"]["sanitary_defect"])
+            _k[2] += bool(_r["surveys_with_a_significant_deficiency"])
+            _k[3] += _r["latest_survey"]["years_before_retrieval"] > 5
+    check(set(_svr) == set(_svb) and all(
+        _svb[c] == {"active_systems_with_a_survey": v[0],
+                    "active_systems_whose_latest_survey_found_a_significant_deficiency": v[1],
+                    "active_systems_with_a_significant_deficiency_in_some_survey": v[2],
+                    "active_systems_whose_latest_survey_is_over_five_years_old": v[3]} for c, v in _svr.items()),
+          f"the county rollup is exactly the active surveyed systems rolled up ({len(_svb)} counties)")
+    check(any(not r["active"] for r in _svs.values())
+          and _svc["systems_with_a_sanitary_survey"] > _svc["active_systems_with_a_sanitary_survey"],
+          "inactive systems are kept in the systems dict and excluded from every county total")
+    # AN ABSENT SURVEY IS AN ABSENT RECORD: the systems with no visit are counted
+    # in the meta, not silently missing.
+    check(_svc["active_systems_with_no_visit_at_all"] > 0
+          and _svc["active_systems_with_no_visit_at_all"] + _svc["active_systems_with_a_sanitary_survey"]
+          <= _svc["active_systems_in_the_inventory"],
+          "active systems with no visit are counted, and the surveyed and unvisited never exceed the inventory")
+    # THE CLAUSE, on real systems of each kind.
+    _s1 = next(k for k, r in _svs.items() if r["active"] and r.get("latest_survey") and r["latest_survey"]["significant"])
+    _c1 = _svm.clause(_s1)
+    check("found a SIGNIFICANT DEFICIENCY in" in _c1 and "NOT A MEASUREMENT OF THE WATER AND NOT A STATEMENT ABOUT SUPPLY" in _c1
+          and "surveys recorded one" in _c1,
+          f"a latest survey with a significant deficiency names the category and refuses to make it the water ({_c1[:70]})")
+    _s2 = next(k for k, r in _svs.items() if r["active"] and r.get("latest_survey") and not r["latest_survey"]["significant"]
+               and not r["latest_survey"]["minor"] and r["latest_survey"]["graded"] and not r["surveys_with_a_significant_deficiency"])
+    _c2 = _svm.clause(_s2)
+    check("found no deficiency in any of the" in _c2 and "no survey on record has recorded a significant deficiency" in _c2
+          and "SIGNIFICANT DEFICIENCY in" not in _c2,
+          f"a clean latest survey says how many categories were graded, and the history says none ever ({_c2[:70]})")
+    _s3 = next(k for k, r in _svs.items() if r["active"] and r.get("latest_survey") and r["type"] == "CWS"
+               and r["latest_survey"]["years_before_retrieval"] > 5)
+    check("years since that survey, against the three-year cycle" in _svm.clause(_s3),
+          "a community system not surveyed for over five years says so against the cycle EPA's rules set")
+    _s4 = next(k for k, r in _svs.items() if r.get("coliform_assessments"))
+    check("Revised Total Coliform Rule assessment" in _svm.clause(_s4) and "not a survey" in _svm.clause(_s4),
+          "a coliform assessment is named as a triggered search for a cause, not a survey")
+    check(_svm.clause("TX9999999") == "" and _svm.county_clause("Nowhere") == "",
+          "an unknown system and an unknown county say nothing")
+    _cc = _svm.county_clause(next(iter(_svb)))
+    check("sanitary surveys are on record for" in _cc and "never about the water" in _cc,
+          f"the county clause carries the refusal ({_cc[:60]})")
+    # THE INSPECTOR'S COMMENTS NEVER ARRIVE. The acquisition drops the column
+    # before the Texas rows are written, and the published store has no free text.
+    check("VISIT_COMMENTS" in _svd["meta"]["acquisition"]["columns_dropped_unread"]
+          and "VISIT_COMMENTS" not in _svd["meta"]["acquisition"]["columns_kept"]
+          and "comment" not in json.dumps(_svd["systems"]).lower()
+          and "comment" not in json.dumps(_svd["by_county"]).lower(),
+          "the comments column is dropped at acquisition and no system or county record carries one")
+    import build_pws_site_visits as _svbld                            # noqa: E402
+    import sdwa_archive as _svarc                                     # noqa: E402
+    import inspect as _svinspect                                      # noqa: E402
+    check("VISIT_COMMENTS" in _svbld.DROPPED and "dropped=DROPPED" in _svinspect.getsource(_svbld.acquire)
+          and "keep = [i for i, c in enumerate(header) if c not in dropped]" in _svinspect.getsource(_svarc.fetch_texas_rows),
+          "the acquirer passes the dropped columns by name and the shared reader filters them out of every row it writes")
+else:
+    print("  (data/water/pws_site_visits.json absent — the site-visit checks need the built store)")
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

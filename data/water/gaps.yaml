@@ -586,6 +586,90 @@ datasets:
       dropdown, return no ExportUrlBase on the initial render or on a plain postback, and put no
       ReportSession in the page to export against. That is a rendering path this project has not
       emulated, not a refusal by the source, and it is recorded rather than worked around.
+  pws_lcr_record:
+    state: COMPLETE
+    why: >
+      254 counties, 5,511 ACTIVE public water systems with a lead-and-copper tap-sampling record in
+      SDWIS (6,475 counting the closed ones): 44,823 rounds ending 1992 onward, each the 90TH
+      PERCENTILE of lead (and of copper where Texas reports it) across the customer homes sampled. It is the
+      one tap-water chemistry figure EPA holds per system, and the first chemistry this project holds AT THE
+      TAP rather than in a well, a stream or a monitoring station.
+    note: >
+      A 90TH PERCENTILE IS A STATISTIC OVER THE SAMPLED HOMES' PLUMBING, NOT A MEASUREMENT AT ANY PROPERTY,
+      and not a measurement of the source water; a new service line to a new building is not the plumbing
+      that was sampled. A RECORDED ZERO IS A NONDETECT: 7,535 of the 44,170 lead rows carry
+      exactly 0 and no row carries a less-than sign, so a zero is published as recorded_as_zero and read as
+      "below the reporting level", never converted to a measured zero. COPPER IS AN EXCEPTION RECORD: every
+      one of Texas's 653 copper rows is at or above the 1.3 mg/L action level, measured on each build,
+      so the absence of a copper row is the absence of an exceedance record and the clause says exactly
+      that. A period ending after retrieval (76 systems) is listed as open and never presented as
+      the latest completed round. THE SOURCE IS THE ARCHIVE, NOT THE LIVE SERVICE: Envirofacts serves
+      16,897 Texas rounds, all ending 2016 or later; EPA's ECHO bulk archive of the same extract carries
+      SDWA_LCR_SAMPLES.csv back to 1992, read from there by range request, and the two are cross-checked on
+      every build — 16,897 of 16,897 live rows found in the archive with the same measure and
+      period end, 27,926 archive rows the live window does not carry. The county rollup counts
+      active systems only; a closed system's record is kept, dated, and in no total. The inspection record
+      that belongs beside this — the sanitary survey — has its own store and columns.
+    next: >
+      Nothing to acquire for this column; no county is without a record.
+  pws_lcr_latest_lead_at_al:
+    state: MEASURE
+    gap: source_absence
+    why: >
+      36 active systems whose LATEST completed round put the 90th-percentile tap at or above the
+      0.015 mg/L lead action level, in 27 counties; 607 active systems reached it in some round since
+      1992, and 263 carry a copper exceedance row (89 counties). The latest round is the column because a
+      system that exceeded in 1997 and has been under the level since is a different fact from one over
+      it now, and the store keeps both per system.
+    note: >
+      An action level is a trigger for the system to act on its corrosion control (40 CFR 141.80(c)), not a
+      health-based maximum and not a source-water finding. The 2024 Lead and Copper Rule Improvements lower
+      it to 0.010 mg/L from November 2027; rounds between the two levels are counted separately
+      (lead_rounds_above_2027_action_level) and named in the clause as such, never folded into the
+      exceedance count.
+    next: >
+      Nothing to acquire. Whether the state acted on an exceedance, and whether the system was returned to
+      compliance, is in ENFORCEMENT_ACTION and VIOLATION_ENF_ASSOC, filed in the acquisition queue.
+  pws_survey_on_record:
+    state: COMPLETE
+    why: >
+      254 counties, 6,816 ACTIVE public water systems with a sanitary survey on record
+      (9,388 systems counting the inactive), 69,890 site visits 1979–2026: the
+      state's inspection of the source, treatment, finished-water storage, pumps, distribution system,
+      management, compliance, data verification, security and finances, each graded on EPA's seven-code
+      scale. It is the one record here of how a utility's works were FOUND, as against what it is
+      inventoried to operate (facilities), what it delivered (connections, intake), what its taps showed
+      (lead and copper) or what it was cited for (violations).
+    note: >
+      A GRADE IS THE INSPECTOR'S FINDING ABOUT THE PLANT ON THE DAY OF THE VISIT, NOT A MEASUREMENT OF THE
+      WATER AND NOT A STATEMENT ABOUT SUPPLY OR CAPACITY. An absent survey is an absent record, not a clean
+      one: 572 active systems in the inventory have no visit of any kind on record and are
+      counted nowhere here. A category the state left blank is left out; "not evaluated" is published as
+      such and never read as satisfactory. THE SOURCE IS NOT ENVIROFACTS: SDWIS's SITE_VISIT table is not
+      served there ("The table is not available", 2026-09-18, with and without the primacy filter) but
+      IS carried by EPA's ECHO bulk archive of the same federal extract, and the builder reads that one
+      67.8 MB member of the 424 MB archive by range request and keeps the 69,890 Texas rows of
+      2,495,249 while they stream. The inspector's free-text comments are dropped at the row, unread.
+    next: >
+      Nothing to acquire for this column. The narrative survey REPORT behind each grade — the deficiency
+      text and photographs — is published per system only in TCEQ's Drinking Water Watch, behind
+      reCAPTCHA, and stays a person's step (water-coverage.md, requests item 5).
+  pws_survey_significant_latest:
+    state: MEASURE
+    gap: source_absence
+    why: >
+      229 active systems whose LATEST sanitary survey found a significant deficiency in at least one
+      category, in 110 counties; 620 active systems have one in some survey on record, and 281 have not
+      been surveyed for more than five years. The latest survey is the column because a deficiency found
+      in 2015 and cleared since is a different fact from one standing now, and the store keeps both.
+    note: >
+      The distribution system is where significant deficiencies are found most (335 across all
+      surveys), then the source (153) and treatment (132). None of that is a contaminant level. The clause
+      names the category and the date, and the history behind it, and refuses to make either a statement
+      about the water.
+    next: >
+      Nothing to acquire. Whether a deficiency was corrected is a follow-up visit (SSVF, 82 on record) or
+      an enforcement record, filed with the enforcement queue in water-coverage.md.
   gam_grid_cells:
     state: PARTIAL
     gap: source_absence

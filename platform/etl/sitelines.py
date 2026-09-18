@@ -52,6 +52,8 @@ import eaaprogram                                                          # noq
 import pwsfacilities                                                       # noqa: E402
 import pwsconnections                                                      # noqa: E402
 import municipalintake                                                     # noqa: E402
+import pwslcr                                                              # noqa: E402
+import pwssitevisits                                                       # noqa: E402
 import aquifercondition                                                     # noqa: E402
 import gwcontam
 import outfalls
@@ -2210,7 +2212,17 @@ def water_system_line(r: dict) -> str | None:
     year is (municipalintake.py over data/water/municipal_intake.json:
     the heaviest month against the average reporting month, from TWDB's
     monthly intake report — intake, never capacity, and never described
-    from a filing more than two years old). A mapped area is where
+    from a filing more than two years old), and what its taps showed (pwslcr.py
+    over data/water/pws_lcr.json: the 90th-percentile lead, and copper where
+    the state reports it, across the homes sampled in each round of SDWIS's
+    lead-and-copper record — a statistic over the sampled homes' plumbing,
+    never a measurement at any property, a recorded zero read as a nondetect
+    and never as a measured zero), and how its plant was FOUND on inspection
+    (pwssitevisits.py over data/water/pws_site_visits.json: each sanitary
+    survey's grade for the source, treatment, storage, pumps, distribution,
+    management, compliance, data, security and finances from SDWIS's site
+    visits — the inspector's finding about the plant on the day, never a
+    measurement of the water or a statement about supply). A mapped area is where
     a utility reports serving — never a will-serve, an available-capacity
     figure or a tap; a reported GPCD is municipal per-capita use and a GPCD
     goal is not a limit."""
@@ -2245,14 +2257,14 @@ def water_system_line(r: dict) -> str | None:
         return (f"water system: the centroid lies outside every mapped public water system service area TWDB holds "
                 f"({m.get('features', 0):,} provisional boundar{'y' if m.get('features', 0) == 1 else 'ies'}, read {vint}) — no utility reports serving here on its own map; "
                 f"not evidence that none could{ccn_note}"
-                + pwsfacilities.county_clause(r.get("parcel.county")) + _infra)
+                + pwsfacilities.county_clause(r.get("parcel.county")) + pwslcr.county_clause(r.get("parcel.county")) + pwssitevisits.county_clause(r.get("parcel.county")) + _infra)
     parts = []
     for a in areas[:2]:
         s = pwsarea.system(a["pwsid"])
         facts = pwsarea.describe_system(s)
         when = f", boundary updated {a['updated']}" if a.get("updated") else ""
         flag = "" if a["active"] else " (TWDB flags the boundary inactive)"
-        parts.append(f"{a['pwsid']} {a['name']}{flag}{when}" + (f" — SDWIS: {facts}" if facts else " — no SDWIS inventory record read") + pwsfacilities.clause(a["pwsid"]) + pwsconnections.clause(a["pwsid"]) + municipalintake.clause(a["pwsid"]) + pwsrestrict.clause(a["pwsid"]) + waterloss.clause(a["pwsid"]) + conservation.clause(a["pwsid"]) + ucmrresults.clause(a["pwsid"]))
+        parts.append(f"{a['pwsid']} {a['name']}{flag}{when}" + (f" — SDWIS: {facts}" if facts else " — no SDWIS inventory record read") + pwsfacilities.clause(a["pwsid"]) + pwsconnections.clause(a["pwsid"]) + municipalintake.clause(a["pwsid"]) + pwslcr.clause(a["pwsid"]) + pwssitevisits.clause(a["pwsid"]) + pwsrestrict.clause(a["pwsid"]) + waterloss.clause(a["pwsid"]) + conservation.clause(a["pwsid"]) + ucmrresults.clause(a["pwsid"]))
     more = f"; {len(areas) - 2} more overlapping area{'s' if len(areas) > 3 else ''} not listed" if len(areas) > 2 else ""
     sv = pwsarea.systems_meta().get("retrieved")
     return (f"water system: the centroid lies inside the mapped service area of {'; and of '.join(parts)}{more} "

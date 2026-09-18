@@ -16224,6 +16224,60 @@ if os.path.exists(_dry):
     check("091026-01" not in _drs,
           "the temporary order is NOT written into district_rules.yaml, which holds standing rules")
 
+# ================================================================ the four layers that reached nobody, now on a line
+# Acquired, parsed, counted in the coverage matrix and read by no render module
+# until the gap inventory measured it. Each is a different KIND of thing and the
+# clause has to say which, because a district is not a connection, a tariff is
+# not capacity, and somebody else's desalination plant is not a supply.
+import waterinfra as _wi                                                 # noqa: E402
+
+_wtrav = _wi.districts_clause("Travis")
+check("115 state-registered water district" in _wtrav and "80 of them active" in _wtrav,
+      "the districts clause counts the districts and how many are active")
+check("municipal utility district" in _wtrav,
+      "  and names the types in words, not in the state's abbreviations")
+check("AUTHORITY, not a connection" in _wtrav and "not a service commitment" in _wtrav,
+      "  and says a district boundary is an authority, never a commitment to serve this tract")
+check(_wi.districts_clause("Nowhere") == "" and _wi.districts_clause(None) == "",
+      "  a county with no districts adds nothing rather than asserting none exist")
+
+_wpuc = _wi.puc_clause("Travis")
+check("RATE-REGULATED by the Public Utility Commission" in _wpuc,
+      "the utilities clause says who sets the tariff")
+check("not who can serve a tract or at what volume" in _wpuc,
+      "  and separates that from capacity, which is the question it does NOT answer")
+check("sets its own rates and does not appear here" in _wpuc,
+      "  and says why a municipal system is absent, so absence is not read as 'none'")
+
+_wdes = _wi.desal_clause("El Paso")
+check("Kay Bailey Hutchison" in _wdes and "27.5 MGD as published" in _wdes,
+      "the desalination clause names the plant and its rating as published")
+check("REGIONAL FACILITY" in _wdes and "never a supply available to this parcel" in _wdes,
+      "  and refuses to let somebody else's plant read as this parcel's supply")
+check("4,000 mg/L TDS" in _wdes,
+      "  and carries the raw water's salinity, which is what makes it a brackish plant")
+# TWDB writes "No Data" where it recorded none, and a phrase is not a reading.
+_wcoke = _wi.desal_clause("Coke", 31.88, -100.53)
+check("Ballinger" in _wcoke and "No Data" not in _wcoke,
+      "  a plant whose raw-water TDS is published as 'No Data' says nothing rather than printing the phrase")
+
+_wmod = _wi.modelled_clause("Travis")
+check("horizontal hydraulic conductivity" in _wmod and "ft/day" in _wmod,
+      "the modelled-rock clause quotes conductivity with its unit")
+check("MODEL INPUT" in _wmod and "not a measurement under this parcel" in _wmod
+      and "not a well's yield" in _wmod and "not a permitted volume" in _wmod,
+      "  and names it a model input, not a measurement, not a yield and not a permit")
+check("still has to be drilled and tested" in _wmod,
+      "  and ends where the evidence ends")
+# El Paso and Presidio: TWDB publishes no properties archive for the models that
+# cover them. An absent FILE is not a finding about the rock, and the line says
+# which of the two it is instead of going quiet.
+_wep = _wi.modelled_clause("El Paso")
+check("no properties archive" in _wep and "absence of a published file rather than a finding" in _wep,
+      "a county TWDB publishes no properties archive for says so, rather than rendering nothing")
+check(_wi.modelled_clause("Nowhere") == "",
+      "  while a county that is not Texas at all adds nothing")
+
 # ================================================================ the water gap inventory: what a coverage number MEANS
 # The county matrix says 84 of 254 counties hold a reservoir row. Read cold that
 # is 170 counties of missing work; read correctly it is the complete answer,
@@ -16261,28 +16315,29 @@ check(_det["state"] == "MEASURE",
 check(next(d for d in _gapd if d["key"] == "gwdb_levels")["state"] == "COMPLETE",
       "  and groundwater levels read COMPLETE at 254, which they only do since the reader was fixed")
 
-# REACHING A READER IS MEASURED, AND FIVE DATASETS DO NOT. This is the finding
-# the inventory was built to produce: layers acquired, parsed, counted in the
-# coverage matrix, and read by no render module at all — so the matrix credits
-# numbers nobody can see. Every one of them must be recorded as a PARTIAL
-# rendering gap, never quietly excused.
+# REACHING A READER IS MEASURED. The inventory's first run found five layers
+# acquired, parsed, counted as coverage and read by NO render module — the
+# matrix credited numbers nobody could see. They are rendered now, so the
+# assertion is that none is left; a dataset that ever falls out of every reader
+# again has to be recorded as a PARTIAL rendering gap rather than excused.
 _unreached = [d for d in _gapd if not d.get("reaches_a_reader")]
 _excused = [d["key"] for d in _unreached
             if not (d["state"] == "PARTIAL" and d.get("gap") == "rendering")]
 check(not _excused,
-      f"every dataset that reaches no reader is recorded as a PARTIAL rendering gap ({_excused[:3]})")
-check(len(_unreached) >= 5,
-      f"  and there are {len(_unreached)} of them, which is the finding rather than a formality")
-_unreached_keys = {d["key"] for d in _unreached}
-check({"desal_plants", "puc_rate_regulated_utilities", "water_districts"} <= _unreached_keys,
-      "  desalination, rate-regulated utilities and the non-GCD water districts are among them")
-check(all((d.get("next") or "").strip() for d in _unreached),
-      "  and each names the clause that would put it in front of a reader")
-check("gwdb_wells" not in _unreached_keys,
-      "  ...while gwdb_wells is NOT among them: it is read by a bulk pass that stamps the parcel, "
-      "and the first cut of this scan called it unread, which is the error this page exists to prevent")
+      f"any dataset reaching no reader is recorded as a PARTIAL rendering gap, never excused ({_excused[:3]})")
+check(not _unreached,
+      f"and today none of the 61 reaches no reader — the five that did are rendered ({[d['key'] for d in _unreached][:5]})")
+# An INTERMEDIATE reaches readers through the store it was rolled up into, and
+# that link is declared AND verified: the roll-up must itself be read, so a
+# chain of intermediates pointing at each other cannot launder an unread store.
+_via = [d for d in _gapd if d.get("reaches_readers_through")]
+check(_via and all(d["reaches_readers_through"] for d in _via),
+      f"{len(_via)} dataset(s) reach readers through a named roll-up rather than directly")
+check("gwdb_wells" not in {d["key"] for d in _unreached},
+      "  gwdb_wells counts as reached through the bulk pass that stamps the parcel — the first cut of "
+      "this scan called it unread, which is the error this page exists to prevent")
 check("filename appears in a module" in (_gapm.get("rendered_is_measured_not_claimed") or ""),
-      "  the inventory states that reaching a reader was measured rather than asserted")
+      "  and the inventory states that reaching a reader was measured rather than asserted")
 
 # The builder's refusals, exercised rather than described.
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "bulk")))

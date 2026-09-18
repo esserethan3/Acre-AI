@@ -43,33 +43,13 @@ datasets:
   gauges:                {state: NOT_APPLICABLE, why: "USGS gauges sit on streams worth gauging; absence is the absence of a gauged stream, not of data"}
   flood_gauges:          {state: NOT_APPLICABLE, why: "NWS publishes stages only where it forecasts a stage"}
   flow_sites:            {state: NOT_APPLICABLE, why: "day-of-year statistics need a long record; sites without one are not gauged long enough, which the gauge row already says"}
-  desal_plants:
-    state: PARTIAL
-    gap: rendering
-    why: "59 plants are acquired and the matrix credits 43 counties, but NO render module reads desal_plants.json — the data reaches no report, popup or site line. Coverage counted something nobody can see."
-    next: "add an alternative-supply clause to the water section reading desal_plants.json: nearest plant, its source water, capacity and operating status, stated as a regional facility rather than a supply available to a parcel"
-  desal_plants_operating:
-    state: PARTIAL
-    gap: rendering
-    why: "same store, same problem: 52 operating plants are held and rendered nowhere"
-    next: "same clause; operating status is the field that decides whether a plant is evidence of anything"
+  desal_plants:          {state: NOT_APPLICABLE, why: "59 plants exist in Texas and the other 211 counties have none. Rendered on the water-system line since 2026-09-18 (waterinfra.desal_clause), as a REGIONAL facility and never as a supply available to a parcel; it was found unrendered by this inventory's own measurement."}
+  desal_plants_operating: {state: NOT_APPLICABLE, why: "52 of the 59 are operating; the rest are idle and the clause names the status, because it is what decides whether a plant is evidence of anything"}
   disposal_wells:        {state: NOT_APPLICABLE, why: "injection wells follow oil and gas activity; a county without production has none"}
   subsidence_gnss:       {state: NOT_APPLICABLE, why: "the GNSS network is operated inside the Houston-Galveston and Fort Bend subsidence districts; elsewhere nobody measures it"}
-  water_districts:
-    state: PARTIAL
-    gap: rendering
-    why: "2,765 districts across 179 counties are acquired and credited, and no render module reads water_districts.json. The groundwater line does name a GCD, but from a different store — this one holds the water-supply, MUD, WCID and irrigation districts alongside them, and none of those reaches a reader."
-    next: "read water_districts.json on the water-system line for the non-GCD districts, which is where a supply corporation or MUD that could actually serve a tract shows up"
-  water_districts_active:
-    state: PARTIAL
-    gap: rendering
-    why: "same store; 1,990 active districts held and rendered nowhere"
-    next: "same clause — and active status must be carried, because a dissolved district cannot serve anybody"
-  puc_rate_regulated_utilities:
-    state: PARTIAL
-    gap: rendering
-    why: "879 rate-regulated utilities across 131 counties are acquired and credited, and no render module reads puc_water_utilities.json. The PUC rate-regulates investor-owned utilities only, so 131 is the right denominator — but none of it is shown."
-    next: "put the rate-regulated flag and the utility's identity on the water-system line, where it changes what a connection costs and who sets the tariff"
+  water_districts:       {state: NOT_APPLICABLE, why: "a district exists where one was created; 75 counties have created none. Rendered on the water-system line since 2026-09-18 as an AUTHORITY that may already have built infrastructure, never as a service commitment."}
+  water_districts_active: {state: NOT_APPLICABLE, why: "1,990 of the 2,765 are active, and the clause carries the active count beside the total because a dissolved district cannot serve anybody"}
+  puc_rate_regulated_utilities: {state: NOT_APPLICABLE, why: "the PUC rate-regulates investor-owned utilities only, so a county served entirely by municipal and district systems has none. Rendered on the water-system line since 2026-09-18, as who sets the TARIFF and never as who can serve."}
   outfalls:              {state: NOT_APPLICABLE, why: "a permitted outfall exists where somebody discharges; absence is the absence of a permitted discharger"}
   dmr_outfalls:          {state: NOT_APPLICABLE, why: "discharge monitoring reports follow the outfalls that exist"}
   permit_flow_outfalls:  {state: NOT_APPLICABLE, why: "a permitted flow limit exists on the outfalls that have one"}
@@ -109,19 +89,19 @@ datasets:
     next: "re-read the GMA summaries whose county tables did not parse, against the explanatory reports already fetched to text in data/water/dfc_reports/"
   gam_grid_cells:
     state: PARTIAL
-    gap: rendering
-    why: "253 of 254 counties sit on a downloaded GAM grid, but no render module reads gam_grids.json. gammodel.py renders gam_models.json — the model REGISTRY — so a reader learns a calibrated model exists and never sees a number out of it. The one uncovered county is the smaller problem."
-    next: "render the grid's own county figures on the groundwater line, labelled as MODELLED and separated from measured levels and from permitted quantities; then chase the one uncovered county"
+    gap: acquisition
+    why: "253 of 254 counties sit on a downloaded GAM grid. The grid's content now reaches readers through the county roll-up gam_county_properties.json, which the groundwater-model line renders; the grid file itself is an intermediate. One county sits on no downloaded grid."
+    next: "identify the uncovered county and check whether TWDB publishes a model that reaches it"
   gam_models_covering:
     state: PARTIAL
-    gap: rendering
-    why: "235 counties sit inside a model's active area and the same store is unread; 19 counties sit inside none, and for some a model exists that was not downloaded."
-    next: "same rendering work; then list the 19 and check each against TWDB's model catalogue before calling it a source absence"
+    gap: acquisition
+    why: "235 counties sit inside at least one model's active area; 19 sit inside none, and for some of those a model exists that was not downloaded."
+    next: "list the 19 and check each against TWDB's model catalogue before calling it a source absence"
   gam_modelled_flow_properties:
     state: PARTIAL
-    gap: rendering
-    why: "578 modelled hydraulic property records across 252 counties, and no render module reads gam_county_properties.json. Transmissivity and storativity are the numbers that say whether a well can yield anything, and none of them reaches a reader. Two counties' cells also did not yield a value."
-    next: "render transmissivity and storativity on the groundwater line as MODEL OUTPUT with the model and version named, never as a measurement of this parcel; then trace the two missing counties through the grid join"
+    gap: source_absence
+    why: "252 of 254 counties carry modelled hydraulic conductivity and thickness, rendered on the groundwater-model line since 2026-09-18 as MODEL INPUT. El Paso and Presidio carry none because TWDB publishes no flow-properties archive for the models covering them — a missing published file, not a gap in our work, and the line says so in those words rather than going silent."
+    next: "re-check TWDB's model downloads for a Hueco Bolsons or Igneous/West Texas Bolsons properties archive; until one is published there is nothing to fetch"
   soil_map_units:
     state: PARTIAL
     gap: acquisition
@@ -161,11 +141,17 @@ stores_without_a_coverage_row:
     rendered: false
     note: "a documented refusal, kept so the next person does not re-probe it"
   gam_properties.json:
-    state: PARTIAL
-    gap: rendering
-    why: "the raw per-model property table behind gam_county_properties.json. It carries no coverage row of its own and nothing reads it."
-    next: "it is the source for the transmissivity and storativity clause; once that clause exists this store is either read through the county roll-up or deleted as an intermediate"
+    state: NOT_APPLICABLE
+    reaches_readers_through: gam_county_properties.json
+    why: "the raw per-model property table. Its content reaches readers through gam_county_properties.json, which the groundwater-model line renders; this is the intermediate the roll-up was built from and is kept so the join can be re-made without re-downloading 6 million cells."
     rendered: false
+    note: "an intermediate, read through its roll-up"
+  gam_grids.json:
+    state: NOT_APPLICABLE
+    reaches_readers_through: gam_county_properties.json
+    why: "the raw model grids, and the other half of that join. Same reason: the county roll-up is what a reader sees, and the grid is kept so the roll-up can be rebuilt."
+    rendered: false
+    note: "an intermediate, read through its roll-up"
   swp_2022.json:
     state: NOT_APPLICABLE
     why: "the 2022 State Water Plan is kept beside the 2027 cycle for comparison only, and carries no matrix rows of its own: giving it rows would invite a reader to add two planning cycles together. It IS read — waterplan.py opens it as f\"swp_{cycle}.json\", which the first version of this scan could not see, and this file briefly claimed nothing read it. The scan now recognises a constructed name."

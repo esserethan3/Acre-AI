@@ -3,7 +3,7 @@
   "built":"2026-09-18",
   "by_status":{
    "DERIVED":1,
-   "FRESH":37,
+   "FRESH":38,
    "NO_DATE":3,
    "ONE_OFF":5,
    "UNDECLARED":21
@@ -11,7 +11,7 @@
   "declarations":"data/water/freshness.yaml",
   "failures_read_from":"the fetchers' own manifests under data/water/raw/, which are not in git; where they are absent the failures recorded in this file at the last build are carried forward, so a checkout that never ran the fetchers reports the known gaps rather than none",
   "note":"published, retrieved and refreshed are three different dates and are never merged. A recheck interval is this platform's decision, not the source's promise.",
-  "stores":67
+  "stores":68
  },
  "stores":[
   {
@@ -899,7 +899,7 @@
    "basis":"derived",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_water_gaps.py",
-   "bytes":35445,
+   "bytes":38222,
    "derived":false,
    "failures":{},
    "note":"",
@@ -937,6 +937,28 @@
    "store":"gauges.json",
    "superseded_by":"",
    "version":"gauges-1"
+  },
+  {
+   "age_days":0,
+   "basis":"derived",
+   "basis_note":"",
+   "builder":"python3 platform/bulk/build_gcd_counties.py",
+   "bytes":72182,
+   "derived":false,
+   "failures":{},
+   "note":"",
+   "one_off":false,
+   "present":true,
+   "published":"",
+   "recheck_days":365,
+   "refreshed":"2026-09-18",
+   "retrieved":"2026-09-18",
+   "source":"derived from TWDB district boundaries and US Census TIGER county boundaries",
+   "source_cadence":"derived",
+   "status":"FRESH",
+   "store":"gcd_counties.json",
+   "superseded_by":"",
+   "version":"gcd-counties-1"
   },
   {
    "age_days":1,
@@ -1370,7 +1392,7 @@
    "basis":"source states",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_dfc.py",
-   "bytes":182807,
+   "bytes":221582,
    "derived":false,
    "failures":{},
    "note":"",
@@ -1480,7 +1502,7 @@
    "basis":"not a source \u2014 rebuild it whenever any store above is refreshed",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_water_county_coverage.py",
-   "bytes":364425,
+   "bytes":369947,
    "derived":true,
    "failures":{},
    "note":"",

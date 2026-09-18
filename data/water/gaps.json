@@ -2,19 +2,20 @@
  "meta": {
   "version": "water-gaps-1",
   "built": "2026-09-18",
-  "datasets": 61,
+  "datasets": 62,
   "by_state": {
    "NOT_APPLICABLE": 34,
    "COMPLETE": 12,
    "PARTIAL": 9,
-   "MEASURE": 6
+   "MEASURE": 7
   },
-  "stores_on_disk": 70,
+  "stores_on_disk": 71,
   "stores_no_module_reads": [
    "county_coverage.json",
    "gam_grids.json",
    "gam_properties.json",
    "gaps.json",
+   "gcd_counties.json",
    "wam.json"
   ],
   "stores_unread_and_recorded_as_a_rendering_gap": [],
@@ -763,12 +764,31 @@
    "key": "dfc",
    "label": "adopted DFC records naming the county",
    "store": "dfc_2021.json",
-   "counties": 125,
-   "records": 241,
+   "counties": 137,
+   "records": 305,
    "state": "PARTIAL",
    "gap": "linkage",
    "why": "126 counties carry an adopted desired future condition. THIS WAS FILED AS A PARSING GAP AND THAT WAS WRONG: all 16 GMA summaries parse (GMA 5 correctly reads 'not applicable' \u2014 no groundwater conservation district lies in it), and the two statements in the earlier entry were both false. It is a LINKAGE gap, measured: of the 282 relevant records, 193 name counties directly and reach 126 counties; 53 NAME A DISTRICT AND NO COUNTY \u2014 real, adopted, quantified conditions like 'Brewster County GCD, 3-ft drawdown 2010-2060' that reach no county because nothing resolves district to counties; and 27 name neither, being GMA- or aquifer-wide. The earlier entry also pointed at data/water/dfc_reports/, which does not exist \u2014 the explanatory-report text is in data/water/raw/dfc_reports/ (42 files, gitignored) and its parse is data/water/dfc_reports.json.\n",
-   "next": "Resolve the 19 districts those 53 records name. 18 of the 19 already match TWDB's own GCD boundary layer (data/overlays/gcd.geojson, 101 districts) EXACTLY once names are normalised \u2014 only San Patricio County GCD does not, and it must stay unresolved rather than be matched loosely. What is missing is county polygons to intersect those boundaries against: none are held locally, and the parcel index covers 38 counties, so it can validate such a crosswalk but cannot be one. So: fetch county boundaries, intersect each matched district's own published polygon with them, and carry the result as the district's extent \u2014 never inferred from the district's NAME, which is what 'Brewster County GCD' would tempt.\n",
+   "next": "Resolve the remaining 6 districts. 18 of the 19 match TWDB's own GCD boundary layer (data/overlays/gcd.geojson, 101 districts) EXACTLY once names are normalised \u2014 only San Patricio County GCD does not, and it must stay unresolved rather than be matched loosely. What is missing is county polygons to intersect those boundaries against: none are held locally, and the parcel index covers 38 counties, so it can validate such a crosswalk but cannot be one. So: fetch county boundaries, intersect each matched district's own published polygon with them, and carry the result as the district's extent \u2014 never inferred from the district's NAME, which is what 'Brewster County GCD' would tempt.\n",
+   "rendered_by": [
+    "dfc.py",
+    "sitelines.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": "ONE_OFF"
+  },
+  {
+   "key": "dfc_via_district",
+   "label": "counties reached only through the district crosswalk",
+   "store": "dfc_2021.json",
+   "counties": 21,
+   "records": 64,
+   "state": "MEASURE",
+   "gap": null,
+   "why": "21 counties reach an adopted desired future condition ONLY through the district crosswalk \u2014 the condition names a groundwater district and no county, and the district's own published boundary put it there. It is a measure of how much the crosswalk earned, not a coverage deficiency: the other counties on the dfc row were named outright by TWDB's summary and needed no crosswalk at all.\n",
+   "next": null,
    "rendered_by": [
     "dfc.py",
     "sitelines.py"
@@ -1151,6 +1171,13 @@
    "why": "the record of whether a WRAP/WAM basin can be run here. The download folder returned 403 on 2026-09-18 and the blocker is documented in wam-simulation.md rather than retried or worked around. There is nothing to render until there is a model to run.",
    "rendered": false,
    "note": "a documented refusal, kept so the next person does not re-probe it"
+  },
+  "gcd_counties.json": {
+   "state": "NOT_APPLICABLE",
+   "reaches_readers_through": "dfc_2021.json",
+   "why": "the district-to-county crosswalk, built by intersecting each district's own published boundary with county boundaries. Nothing renders it directly: its content reaches readers folded into dfc_2021.json, where the 38 district-only desired future conditions it resolved now carry their counties. It is kept so the resolution can be re-made and audited without redoing the geometry.",
+   "rendered": false,
+   "note": "a crosswalk, read through the store it resolves"
   },
   "gam_properties.json": {
    "state": "NOT_APPLICABLE",

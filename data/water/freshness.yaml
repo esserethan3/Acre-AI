@@ -79,6 +79,12 @@ stores:
     basis: derived
     recheck_days: 180
     builder: "python3 platform/bulk/build_water_gaps.py"
+  gcd_counties.json:
+    source: derived from TWDB district boundaries and US Census TIGER county boundaries
+    source_cadence: derived
+    basis: derived
+    recheck_days: 365
+    builder: "python3 platform/bulk/build_gcd_counties.py"
   gwdb_chemistry.json:
     source: TWDB Groundwater Database, full download
     source_cadence: undeclared

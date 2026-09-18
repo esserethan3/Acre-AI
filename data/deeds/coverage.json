@@ -7,7 +7,7 @@
   "vendor_login": 12,
   "vendor_unverified": 49
  },
- "counties_in_local_index": 87,
+ "counties_in_local_index": 253,
  "counties_in_registry": 254,
  "counties_ingested": 45,
  "counties_not_ingested": {
@@ -28,7 +28,7 @@
  "counties_researched": 125,
  "counties_with_a_county_file": 253,
  "generated": "2026-09-18",
- "parcels_in_local_index": 8281170,
+ "parcels_in_local_index": 12461694,
  "rows": [
   {
    "county": "Angelina",

@@ -181,6 +181,13 @@ DATASETS = (   # key, label, store file, how the county is found
     ("pws_systems_that_only_buy", "of those, systems that operate NO source of their own and buy every drop "
      "through a connection from another system, so whether a new load could be served is the seller's question",
      "pws/facilities.json", "SDWIS's own county_served on the system"),
+    ("pws_treatment_recorded", "of those, systems SDWIS holds a treatment record for — what the utility "
+     "does to its own water, which is not a measurement of the water under any tract",
+     "pws/facilities.json", "SDWIS's own county_served on the system"),
+    ("pws_treats_a_raw_water_constituent", "of those, systems treating for iron, manganese, hardness, "
+     "inorganics, organics, radionuclides or taste and odour — steps a utility installs because something "
+     "is in the water it draws, as against disinfection and corrosion control, which every system runs",
+     "pws/facilities.json", "SDWIS's own county_served on the system"),
     ("sso_reported", "counties with a sanitary sewer overflow reported to TCEQ", "sso.json",
      "the county TCEQ recorded on the incident"),
     ("sso_capacity_related", "of those, with at least one from infiltration and inflow", "sso.json",
@@ -698,8 +705,13 @@ def count(cs: Counties) -> tuple[dict, dict]:
                 add("pws_facility_systems", n)
             for _ in range(int(rec.get("systems_that_only_buy") or 0)):
                 add("pws_systems_that_only_buy", n)
+            for _ in range(int(rec.get("systems_with_a_treatment_record") or 0)):
+                add("pws_treatment_recorded", n)
+            for _ in range(int(rec.get("systems_treating_a_raw_water_constituent") or 0)):
+                add("pws_treats_a_raw_water_constituent", n)
     else:
-        for k in ("pws_facility_systems", "pws_systems_that_only_buy"):
+        for k in ("pws_facility_systems", "pws_systems_that_only_buy", "pws_treatment_recorded",
+                  "pws_treats_a_raw_water_constituent"):
             notes[k] = "store absent"
     # Sanitary sewer overflows. The second column counts only counties with a
     # wet-weather (infiltration and inflow) overflow, because that is the only

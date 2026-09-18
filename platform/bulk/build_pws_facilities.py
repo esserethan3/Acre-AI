@@ -1,5 +1,5 @@
 """What each public water system actually OPERATES — wells, intakes, plants,
-storage — and who it buys from → data/pws/facilities.json.
+storage — who it buys from, and what it treats for → data/pws/facilities.json.
 
 WHY THIS EXISTS. A service-area polygon says where a utility is allowed to
 serve. It says nothing about whether the utility could serve a new load, and
@@ -19,6 +19,14 @@ six wells could be six hundred gallons a minute or six thousand. A system with
 many wells is a system with many wells. The clause says that in those words,
 because "adequate water supply" is exactly the sentence a reader wants and
 nothing in this dataset supports it.
+
+WHAT A SYSTEM TREATS FOR is evidence about the water THAT UTILITY draws. A
+system running iron removal and softening is saying something real about its own
+sources. It is never a measurement of the water under a particular tract, and
+the clause says so. The objectives are split: iron, manganese, hardness,
+inorganics, organics, radionuclides and taste-and-odour are installed because
+something is in the water; disinfection, its by-products, de-chlorination and
+corrosion control are run whatever the source.
 
 THE PURCHASER FINDING. A system whose only source facility is a consecutive
 connection produces no water of its own; its ability to serve a new customer is
@@ -52,7 +60,13 @@ PAGE = 10000
 # The code families this file reads. Declared so that a source that stops
 # publishing one is a failure here rather than a silently empty column.
 CODE_TYPES = ("FACILITY_TYPE_CODE", "WATER_TYPE_CODE", "AVAILABILITY_CODE",
-              "SERVICE_AREA_TYPE_CODE")
+              "SERVICE_AREA_TYPE_CODE", "TREATMENT_OBJECTIVE_CODE", "TREATMENT_PROCESS_CODE")
+# Objectives that say something about the RAW WATER a utility draws, as against
+# the ones every system runs whatever its source. Disinfection (D), its
+# by-products (B), de-chlorination (E) and corrosion control (C) are about the
+# distribution system and the disinfectant; the rest are installed because
+# something is in the water.
+RAW_WATER_OBJECTIVES = ("F", "M", "S", "I", "O", "R", "T")
 # Facility types that are a system PRODUCING or IMPORTING water, as against
 # moving or storing it. WL/SP/IN/IG/RS/SI/CS/RC are where water enters the
 # system; CC is where it enters having been bought from another system.
@@ -131,20 +145,27 @@ def ref_codes(dest: str | None = None) -> dict:
     return out
 
 
-def pull(table: str, cache: str, force: bool = False) -> list[dict]:
+def pull(table: str, cache: str, force: bool = False,
+         where: str = "PRIMACY_AGENCY_CODE/TX") -> list[dict]:
     """Every Texas row of one Envirofacts table, paged, cached as JSON lines.
 
     PRIMACY_AGENCY_CODE, not STATE_CODE. A first probe filtered on STATE_CODE and
     got Alabama back with a 200: the column is not a filter on this table and
     Envirofacts answered with unfiltered rows rather than an error, which is the
     kind of wrong answer that looks like a right one.
+
+    TREATMENT carries no primacy column at all and does the same thing, so it is
+    filtered on PWSID/BEGINNING/TX instead. That is exact rather than
+    approximate here, and the build checks it rather than trusting it: all
+    16,594 systems in the Texas inventory have a pwsid beginning "TX", so the
+    prefix selects the primacy set and nothing else.
     """
     os.makedirs(RAW, exist_ok=True)
     path = os.path.join(RAW, cache)
     if os.path.exists(path) and not force:
         with open(path, encoding="utf-8") as fh:
             return [json.loads(l) for l in fh if l.strip()]
-    base = f"{EF}/{table}/PRIMACY_AGENCY_CODE/TX"
+    base = f"{EF}/{table}/{where}"
     total = json.loads(_curl(f"{base}/COUNT/JSON"))[0]["TOTALQUERYRESULTS"]
     rows, start = [], 0
     while start < total:
@@ -157,7 +178,10 @@ def pull(table: str, cache: str, force: bool = False) -> list[dict]:
         print(f"  {table} {len(rows):,}/{total:,}", file=sys.stderr)
     if len(rows) != total:
         raise SourceNotAsDeclared(f"{table}: asked for {total:,} rows, assembled {len(rows):,}")
-    off = [r for r in rows if (r.get("primacy_agency_code") or "").upper() != "TX"]
+    if rows and "primacy_agency_code" in rows[0]:
+        off = [r for r in rows if (r.get("primacy_agency_code") or "").upper() != "TX"]
+    else:
+        off = [r for r in rows if not str(r.get("pwsid") or "").upper().startswith("TX")]
     if off:
         raise SourceNotAsDeclared(f"{table}: {len(off)} rows are not Texas rows")
     with open(path, "w", encoding="utf-8") as fh:
@@ -199,8 +223,9 @@ def counties(force: bool = False) -> dict:
     return {k: sorted(v) for k, v in out.items()}
 
 
-def summarise(facilities, areas) -> dict:
-    """One record per system: what it operates, what it draws, who it buys from."""
+def summarise(facilities, areas, treatments=()) -> dict:
+    """One record per system: what it operates, what it draws, who it buys from,
+    and what it treats for."""
     by = collections.defaultdict(lambda: {
         "active": collections.Counter(), "inactive": collections.Counter(),
         "source_water": collections.Counter(), "source_availability": collections.Counter(),
@@ -225,6 +250,15 @@ def summarise(facilities, areas) -> dict:
                 e["treats_a_source"] = True
         if t == PURCHASE and r.get("seller_pwsid"):
             e["sellers"].add(r["seller_pwsid"].strip())
+
+    # WHAT A SYSTEM TREATS FOR is evidence about the water THAT UTILITY draws.
+    # It is never a measurement of the water under any particular tract, and the
+    # clause says so rather than letting a reader take it for one.
+    treats = collections.defaultdict(collections.Counter)
+    for r in treatments:
+        pid, obj = r.get("pwsid"), (r.get("treatment_objective_code") or "").strip().upper()
+        if pid and obj:
+            treats[pid][obj] += 1
 
     served = collections.defaultdict(set)
     for r in areas:
@@ -255,6 +289,9 @@ def summarise(facilities, areas) -> dict:
             "sellers": sorted(e["sellers"]),
             "treats_a_source": e["treats_a_source"],
             "service_area_types": sorted(served.get(pid, ())),
+            "treatment_objectives": dict(sorted(treats.get(pid, {}).items())),
+            "treats_a_raw_water_constituent": any(
+                o in RAW_WATER_OBJECTIVES for o in treats.get(pid, ())),
         }
     for pid, cs in served.items():
         if pid not in out:
@@ -264,7 +301,10 @@ def summarise(facilities, areas) -> dict:
                         "own_source_facilities_active": 0, "purchase_connections_active": 0,
                         "produces_its_own_water": False, "buys_water": False, "buys_only": False,
                         "source_water_types": {}, "source_availability": {}, "sellers": [],
-                        "treats_a_source": False, "service_area_types": sorted(cs)}
+                        "treats_a_source": False, "service_area_types": sorted(cs),
+                        "treatment_objectives": dict(sorted(treats.get(pid, {}).items())),
+                        "treats_a_raw_water_constituent": any(
+                            o in RAW_WATER_OBJECTIVES for o in treats.get(pid, ()))}
     return out
 
 
@@ -272,12 +312,21 @@ def build(out_path: str = OUT, force: bool = False) -> dict:
     codes = ref_codes()
     facilities = pull("WATER_SYSTEM_FACILITY", "water_system_facility_tx.jsonl", force)
     areas = pull("SERVICE_AREA", "service_area_tx.jsonl", force)
-    per = summarise(facilities, areas)
+    treatments = pull("TREATMENT", "treatment_tx.jsonl", force, where="PWSID/BEGINNING/TX")
+    per = summarise(facilities, areas, treatments)
 
     unknown = sorted({t for rec in per.values() for t in rec["by_type_active"]
                       if t not in codes["FACILITY_TYPE_CODE"]})
     if unknown:
         raise SourceNotAsDeclared(f"facility type codes EPA's reference table does not define: {unknown}")
+    unknown_obj = sorted({o for rec in per.values() for o in rec["treatment_objectives"]
+                          if o not in codes["TREATMENT_OBJECTIVE_CODE"]})
+    if unknown_obj:
+        raise SourceNotAsDeclared(
+            f"treatment objective codes EPA's reference table does not define: {unknown_obj}")
+    stray_raw = [o for o in RAW_WATER_OBJECTIVES if o not in codes["TREATMENT_OBJECTIVE_CODE"]]
+    if stray_raw:
+        raise SourceNotAsDeclared(f"raw-water objectives this file names are gone: {stray_raw}")
 
     sysrows = _systems()
     served_by = counties(force)
@@ -287,7 +336,9 @@ def build(out_path: str = OUT, force: bool = False) -> dict:
         raise SourceNotAsDeclared("no active system in the inventory — the activity field moved")
     by_county = collections.defaultdict(lambda: {
         "systems": 0, "systems_producing_their_own_water": 0, "systems_that_only_buy": 0,
-        "wells_active": 0, "intakes_active": 0, "treatment_plants_active": 0})
+        "wells_active": 0, "intakes_active": 0, "treatment_plants_active": 0,
+        "systems_with_a_treatment_record": 0, "systems_treating_a_raw_water_constituent": 0,
+        "raw_water_objectives": collections.Counter()})
     for pid, rec in per.items():
         if pid not in active_sys:
             continue
@@ -298,6 +349,11 @@ def build(out_path: str = OUT, force: bool = False) -> dict:
             c["systems_that_only_buy"] += 1 if rec["buys_only"] else 0
             for k in ("wells_active", "intakes_active", "treatment_plants_active"):
                 c[k] += rec[k]
+            c["systems_with_a_treatment_record"] += 1 if rec["treatment_objectives"] else 0
+            c["systems_treating_a_raw_water_constituent"] += 1 if rec["treats_a_raw_water_constituent"] else 0
+            for o in rec["treatment_objectives"]:
+                if o in RAW_WATER_OBJECTIVES:
+                    c["raw_water_objectives"][o] += 1
 
     rec = {
         "meta": {
@@ -318,6 +374,11 @@ def build(out_path: str = OUT, force: bool = False) -> dict:
             "counts": {
                 "facility_rows": len(facilities),
                 "service_area_rows": len(areas),
+                "treatment_rows": len(treatments),
+                "systems_with_a_treatment_record": sum(
+                    1 for k, r in per.items() if k in active_sys and r["treatment_objectives"]),
+                "active_systems_treating_a_raw_water_constituent": sum(
+                    1 for k, r in per.items() if k in active_sys and r["treats_a_raw_water_constituent"]),
                 "systems_with_a_record": len(per),
                 "systems_active_in_the_inventory": len(active_sys),
                 "counties_with_a_system": len(by_county),
@@ -332,6 +393,14 @@ def build(out_path: str = OUT, force: bool = False) -> dict:
                 "nothing here states what a system could deliver. A system with six wells has six wells. "
                 "The capacities sit in TCEQ's Drinking Water Viewer, which is a reCAPTCHA-gated "
                 "application with no bulk export; that blocker is recorded and not worked around."),
+            "what_a_treatment_record_is_evidence_of": (
+                "what THAT UTILITY does to the water IT draws, and nothing else. A system running iron "
+                "removal and softening is telling you something about its own sources; it is not a "
+                "measurement of the water under any particular tract, and this project never reads it as "
+                "one. The raw-water objectives counted separately are the ones a utility installs because "
+                "something is in the water — iron, manganese, hardness, inorganics, organics, "
+                "radionuclides, taste and odour — as against disinfection, its by-products, "
+                "de-chlorination and corrosion control, which every system runs whatever its source."),
             "what_active_means": (
                 "facility_activity_code 'A'. Inactive facilities are counted separately rather than "
                 "dropped, because a system that has retired half its wells is a finding of its own."),
@@ -345,7 +414,8 @@ def build(out_path: str = OUT, force: bool = False) -> dict:
         json.dump(rec, fh, indent=1)
     wells = sum(r["wells_active"] for r in per.values())
     buys = sum(1 for k, r in per.items() if k in active_sys and r["buys_only"])
-    print(f"PWS facilities: {len(facilities):,} facility rows over {len(per):,} systems; "
+    print(f"PWS facilities: {len(facilities):,} facility rows and {len(treatments):,} treatment rows "
+          f"over {len(per):,} systems; "
           f"{wells:,} active wells; {buys:,} active systems produce nothing of their own and "
           f"only buy; {len(by_county)} counties → {out_path}")
     return rec["meta"]

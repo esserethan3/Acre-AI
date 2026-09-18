@@ -580,7 +580,13 @@ def read_pacs_fixed(zip_path: str, keys: set | None = None, layout: dict | None 
     timber use and market values, the assessed and appraised values, the
     T/F exemption flags, the land state code — sits in that one file. A
     record is checked before it is trusted: the year field must be a year
-    and the flags T, F or blank, or the file is not this layout."""
+    and the flags T, F or blank, or the file is not this layout. Exports
+    written in 8.0.22, 8.0.30, 8.0.31 and 8.0.34 (the version
+    APPRAISAL_HEADER.TXT names) read at these positions too: every layout
+    held keeps one field grid, adding only past the previous record length
+    (pacs_layout.extends measures it), and all 22 fields cut here answer the
+    same span in every version held (pacs_layout.agree_on), the furthest
+    ending at column 5,407 — inside 8.0.22's 8,997-character record."""
     layout = layout or load_layout()
     sl = _fixed_slices(layout)
     z = zipfile.ZipFile(zip_path)

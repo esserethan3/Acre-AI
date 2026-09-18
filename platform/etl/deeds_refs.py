@@ -6,7 +6,7 @@ record checks them.
     python3 platform/etl/deeds_refs.py --county Harris [--fetch]      # HCAD's deeds.txt, parcel_tieback.txt and the legal/owner-date columns of real_acct.txt
     python3 platform/etl/deeds_refs.py --county Tarrant [--fetch]     # TAD's PropertyData export: Deed_Date, Deed_Book, Deed_Page per account
     python3 platform/etl/deeds_refs.py --county Bastrop --fetch       # a PACS tab export (externalsale.tab, externalnal.tab RECD DATE / INSTRUMENT NUM, externallegal.tab)
-    python3 platform/etl/deeds_refs.py --county Kenedy --fetch        # a PACS fixed-width export (deed_book_id, deed_book_page, deed_dt, deed_num, legal_desc)
+    python3 platform/etl/deeds_refs.py --county Kenedy --fetch        # a PACS fixed-width export (deed_book_id, deed_book_page, deed_dt, deed_num, legal_desc), cut at the positions of the layout version the export's own header names (pacs_layout.py)
     python3 platform/etl/deeds_refs.py --county "Fort Bend" --fetch   # a Property Data Export bundle (the Sales table: DeedDate, InstrumentNumber, Book, Page, InstrumentType, DeedType)
     python3 platform/etl/deeds_refs.py --county Hood --fetch          # a True Automation web export (export_websale.txt)
     python3 platform/etl/deeds_refs.py --sweep [--only A,B] [--formats pacs_fixed,pacs]   # every county in data/taxroll/sources.yaml whose export format carries deed fields
@@ -53,6 +53,7 @@ sys.path.insert(0, os.path.join(ROOT, "platform", "bulk")); sys.path.insert(0, o
 import cadio                                                   # noqa: E402
 import taxroll_import as ti                                    # noqa: E402
 import zipremote                                               # noqa: E402
+import pacs_layout                                             # noqa: E402
 
 CAD = os.path.join(ROOT, "cad_local")
 RAW = os.path.join(CAD, "raw", "deeds")
@@ -383,9 +384,49 @@ def _remote_lines(url: str, pattern: str, encoding: str = "latin-1"):
         yield buf.decode(encoding)
 
 
+def pacs_header(url: str | None = None, zip_path: str | None = None) -> dict | None:
+    """APPRAISAL_HEADER.TXT's fields (year, supplement, office, PACS and export
+    versions) read from the export's own header member — streamed, or from
+    the zip on disk; None when the export carries no header member (Travis's
+    does not)."""
+    try:
+        if zip_path:
+            with zipfile.ZipFile(zip_path) as z:
+                name = next((n for n in z.namelist() if re.search(pacs_layout.HEADER_MEMBER, n, re.I)), None)
+                if not name:
+                    return None
+                text = z.read(name).decode("latin-1")
+        else:
+            text = "".join(_remote_lines(url, pacs_layout.HEADER_MEMBER))
+    except (KeyError, OSError, zipfile.BadZipFile, zipremote.NoRanges):
+        return None
+    return pacs_layout.header_fields(text)
+
+
+def pacs_layout_for(hdr: dict | None) -> tuple[dict | None, dict]:
+    """The layout an export is cut at, chosen from its header by
+    pacs_layout.pick, and the note the artifact and the ledger keep: what the
+    header said, which layout was used and how it was chosen."""
+    ver = pacs_layout.layout_version(hdr["export_version"]) if hdr else None
+    layout, how = pacs_layout.pick(ver)
+    note = {"export_header": {k: hdr.get(k) for k in ("year", "supplement", "office", "pacs_version", "export_version")} if hdr else None,
+            "export_layout_version": ver, "layout": layout["version"] if layout else None,
+            "layout_record_length": layout["record_length"] if layout else None, "layout_match": how}
+    return layout, note
+
+
+def _no_layout(fmt: str, inventory: int, note: dict) -> dict:
+    ev = (note.get("export_header") or {}).get("export_version")
+    return {"status": "no_layout_for_version", "format": fmt, "parcel_inventory": inventory, **note,
+            "why": (f"the export's own header says export version {ev} (layout {note['export_layout_version']}); {note['layout_match']} — "
+                    f"the district's 'Appraisal Export Layout - {note['export_layout_version']}.xlsx' beside the file would unblock it (pacs_layout.py --xlsx)")}
+
+
 def read_pacs_fixed(zip_path: str, county: str, layout: dict | None = None, lines=None):
     """`lines` — an iterator of the export's records (from _remote_lines) —
-    stands in for the zip on disk when the host streams."""
+    stands in for the zip on disk when the host streams. `layout` is the
+    version the export's own header names (pacs_layout_for); a record
+    shorter than that layout is not cut at all."""
     layout = layout or ti.load_layout()
     sl = ti._fixed_slices(layout)
     rl = layout["record_length"]
@@ -400,7 +441,7 @@ def read_pacs_fixed(zip_path: str, county: str, layout: dict | None = None, line
         a, b = sl[f]
         return line[a:b].strip()
     for line in lines:
-        if len(line) < rl - 2:
+        if len(line.rstrip("\r\n")) < rl:
             continue
         if g(line, "prop_type_cd") not in ("R", "MH", ""):
             continue
@@ -698,7 +739,11 @@ def one(county: str, fetch: bool = False, cad_dir: str = CAD, keep: bool = False
                 return one_download(county, fmt, src, keys, inventory, meta, workdir, keep, t0)
             meta.update(source=url, retrieved=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), source_bytes=m["archive_bytes"],
                         member={"name": m["name"], "compressed_bytes": m["csize"], "bytes": m["usize"]}, streamed=True)
-            recs, counts = assemble(county, read_pacs_fixed(None, county, lines=_remote_lines(url, PACS_FIXED_MEMBER)), keys)
+            layout, note = pacs_layout_for(pacs_header(url=url))
+            meta.update(note)
+            if layout is None:
+                return _no_layout(fmt, inventory, note)
+            recs, counts = assemble(county, read_pacs_fixed(None, county, layout=layout, lines=_remote_lines(url, PACS_FIXED_MEMBER)), keys)
         else:
             return one_download(county, fmt, src, keys, inventory, meta, workdir, keep, t0)
         meta.update(counts)
@@ -716,7 +761,7 @@ def zipremote_off() -> bool:
 def finish(county: str, fmt: str, recs: dict, counts: dict, meta: dict, inventory: int, cad_dir: str, t0: float) -> dict:
     if not counts["accounts"]:
         return {"status": "no_rows_read", "format": fmt, "parcel_inventory": inventory,
-                "why": ("no account row was read from the export" + (" — no record matched the 8.0.33 layout's record length (another PACS layout version)" if fmt == "pacs_fixed" else "")
+                "why": ("no account row was read from the export" + (f" — no record was at least {meta.get('layout_record_length') or 0:,} characters, the length of layout {meta.get('layout')} ({meta.get('layout_match')})" if fmt == "pacs_fixed" else "")
                         + f"; rows without an id: {counts.get('rows_without_an_id', 0):,}")}
     if inventory and counts["accounts"] and counts["parcels_with_refs"] < MIN_SHARE * inventory:
         return {"status": "keys_do_not_match", "format": fmt, "parcel_inventory": inventory, "parcels_with_refs": counts["parcels_with_refs"],
@@ -769,7 +814,15 @@ def one_download(county: str, fmt: str, src: dict, keys: set, inventory: int, me
         if ti.sniff(path) == "nested":
             path = ti.unnest(path, workdir)
         meta.update(source=url, retrieved=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), source_bytes=os.path.getsize(path))
-        recs, counts = assemble(county, READERS[fmt](path, county), keys, cad_dir=cad_dir)
+        if fmt == "pacs_fixed":
+            layout, note = pacs_layout_for(pacs_header(zip_path=path))
+            meta.update(note)
+            if layout is None:
+                return _no_layout(fmt, inventory, note)
+            rows = read_pacs_fixed(path, county, layout=layout)
+        else:
+            rows = READERS[fmt](path, county)
+        recs, counts = assemble(county, rows, keys, cad_dir=cad_dir)
         meta.update(counts)
         return finish(county, fmt, recs, counts, meta, inventory, cad_dir, t0)
     except ti.Unreachable as e:

@@ -9,22 +9,8 @@
  },
  "counties_in_local_index": 253,
  "counties_in_registry": 254,
- "counties_ingested": 45,
- "counties_not_ingested": {
-  "Bee": "no account row was read from the export \u2014 no record matched the 8.0.33 layout's record length (another PACS layout version); rows without an id: 0",
-  "Caldwell": "no account row was read from the export \u2014 no record matched the 8.0.33 layout's record length (another PACS layout version); rows without an id: 0",
-  "Delta": "no account row was read from the export \u2014 no record matched the 8.0.33 layout's record length (another PACS layout version); rows without an id: 0",
-  "Galveston": "no account row was read from the export \u2014 no record matched the 8.0.33 layout's record length (another PACS layout version); rows without an id: 0",
-  "Gregg": "https://gcad.org/wp-content/uploads/2025/07/2025_gcad_certified_real_appraisal_data.zip \u2014 not a zip (a challenge page, or the file moved)",
-  "Hudspeth": "no account row was read from the export \u2014 no record matched the 8.0.33 layout's record length (another PACS layout version); rows without an id: 0",
-  "Kimble": "no account row was read from the export \u2014 no record matched the 8.0.33 layout's record length (another PACS layout version); rows without an id: 0",
-  "Mitchell": "no account row was read from the export \u2014 no record matched the 8.0.33 layout's record length (another PACS layout version); rows without an id: 0",
-  "Shackelford": "no account row was read from the export \u2014 no record matched the 8.0.33 layout's record length (another PACS layout version); rows without an id: 0",
-  "Titus": "no account row was read from the export \u2014 no record matched the 8.0.33 layout's record length (another PACS layout version); rows without an id: 0",
-  "Victoria": "no account row was read from the export \u2014 no record matched the 8.0.33 layout's record length (another PACS layout version); rows without an id: 0",
-  "Wilson": "no account row was read from the export \u2014 no record matched the 8.0.33 layout's record length (another PACS layout version); rows without an id: 0",
-  "Yoakum": "no account row was read from the export \u2014 no record matched the 8.0.33 layout's record length (another PACS layout version); rows without an id: 0"
- },
+ "counties_ingested": 58,
+ "counties_not_ingested": {},
  "counties_researched": 125,
  "counties_with_a_county_file": 253,
  "generated": "2026-09-18",
@@ -172,6 +158,34 @@
    }
   },
   {
+   "county": "Bee",
+   "date_kinds": {
+    "cad_deed_date": 16695
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "pacs_fixed",
+   "id_kinds": {
+    "book_page": 9968,
+    "deed_number": 6443,
+    "none": 356
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 23030,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 14234,
+   "parcels_with_transfer": 0,
+   "refs": 14234,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1872",
+    "last": "2026",
+    "refs_dated": 16695
+   }
+  },
+  {
    "county": "Bell",
    "date_kinds": {
     "cad_recorded_date": 143721,
@@ -285,6 +299,34 @@
    }
   },
   {
+   "county": "Caldwell",
+   "date_kinds": {
+    "cad_deed_date": 24212
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "pacs_fixed",
+   "id_kinds": {
+    "book_page": 4317,
+    "deed_number": 21108,
+    "none": 3
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 25577,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 23792,
+   "parcels_with_transfer": 0,
+   "refs": 23793,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1871",
+    "last": "2026",
+    "refs_dated": 24212
+   }
+  },
+  {
    "county": "Cameron",
    "date_kinds": {
     "cad_deed_date": 186055
@@ -366,6 +408,34 @@
     "first": "1969",
     "last": "2026",
     "refs_dated": 14635
+   }
+  },
+  {
+   "county": "Delta",
+   "date_kinds": {
+    "cad_deed_date": 5628
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "pacs_fixed",
+   "id_kinds": {
+    "book_page": 1640,
+    "deed_number": 3983,
+    "none": 12
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 6102,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 5481,
+   "parcels_with_transfer": 0,
+   "refs": 5488,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1944",
+    "last": "2024",
+    "refs_dated": 5628
    }
   },
   {
@@ -453,6 +523,34 @@
    }
   },
   {
+   "county": "Galveston",
+   "date_kinds": {
+    "cad_deed_date": 155497
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "pacs_fixed",
+   "id_kinds": {
+    "book_page": 3267,
+    "deed_number": 155010,
+    "none": 5
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 188243,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 155159,
+   "parcels_with_transfer": 0,
+   "refs": 155159,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1907",
+    "last": "2025",
+    "refs_dated": 155497
+   }
+  },
+  {
    "county": "Gillespie",
    "date_kinds": {
     "cad_deed_date": 22809
@@ -506,6 +604,34 @@
     "first": "1883",
     "last": "2026",
     "refs_dated": 89349
+   }
+  },
+  {
+   "county": "Gregg",
+   "date_kinds": {
+    "cad_deed_date": 50902
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "pacs_fixed",
+   "id_kinds": {
+    "book_page": 4960,
+    "deed_number": 45985,
+    "none": 8
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 76067,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 49738,
+   "parcels_with_transfer": 0,
+   "refs": 49924,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1939",
+    "last": "2025",
+    "refs_dated": 50902
    }
   },
   {
@@ -678,6 +804,34 @@
    }
   },
   {
+   "county": "Hudspeth",
+   "date_kinds": {
+    "cad_deed_date": 12522
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "pacs_fixed",
+   "id_kinds": {
+    "book_page": 11350,
+    "deed_number": 1182,
+    "none": 2
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 23601,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 4759,
+   "parcels_with_transfer": 0,
+   "refs": 4761,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1974",
+    "last": "2020",
+    "refs_dated": 12522
+   }
+  },
+  {
    "county": "Jefferson",
    "date_kinds": {
     "cad_deed_date": 108510
@@ -786,6 +940,34 @@
     "first": "1965",
     "last": "2026",
     "refs_dated": 306
+   }
+  },
+  {
+   "county": "Kimble",
+   "date_kinds": {
+    "cad_deed_date": 9099
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "pacs_fixed",
+   "id_kinds": {
+    "book_page": 5319,
+    "deed_number": 3823,
+    "none": 4
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 9556,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 8502,
+   "parcels_with_transfer": 0,
+   "refs": 8584,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1902",
+    "last": "2025",
+    "refs_dated": 9099
    }
   },
   {
@@ -898,6 +1080,34 @@
     "first": "1886",
     "last": "2026",
     "refs_dated": 18154
+   }
+  },
+  {
+   "county": "Mitchell",
+   "date_kinds": {
+    "cad_deed_date": 7993
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "pacs_fixed",
+   "id_kinds": {
+    "book_page": 277,
+    "deed_number": 6549,
+    "none": 1169
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 7829,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 7371,
+   "parcels_with_transfer": 0,
+   "refs": 7463,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1929",
+    "last": "2024",
+    "refs_dated": 7993
    }
   },
   {
@@ -1041,6 +1251,34 @@
    }
   },
   {
+   "county": "Shackelford",
+   "date_kinds": {
+    "cad_deed_date": 4263
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "pacs_fixed",
+   "id_kinds": {
+    "book_page": 1212,
+    "deed_number": 3039,
+    "none": 14
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 5030,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 3471,
+   "parcels_with_transfer": 0,
+   "refs": 3530,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1930",
+    "last": "2025",
+    "refs_dated": 4263
+   }
+  },
+  {
    "county": "Shelby",
    "date_kinds": {
     "cad_deed_date": 17932
@@ -1151,6 +1389,34 @@
    }
   },
   {
+   "county": "Titus",
+   "date_kinds": {
+    "cad_deed_date": 17418
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "pacs_fixed",
+   "id_kinds": {
+    "book_page": 4416,
+    "deed_number": 13021,
+    "none": 4
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 20370,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 17083,
+   "parcels_with_transfer": 0,
+   "refs": 17086,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1900",
+    "last": "2025",
+    "refs_dated": 17418
+   }
+  },
+  {
    "county": "Travis",
    "date_kinds": {
     "cad_deed_date": 423502
@@ -1203,6 +1469,34 @@
     "first": "1931",
     "last": "2026",
     "refs_dated": 15663
+   }
+  },
+  {
+   "county": "Victoria",
+   "date_kinds": {
+    "cad_deed_date": 39387
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "pacs_fixed",
+   "id_kinds": {
+    "book_page": 8473,
+    "deed_number": 30831,
+    "none": 92
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 43987,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 37579,
+   "parcels_with_transfer": 0,
+   "refs": 37584,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1918",
+    "last": "2024",
+    "refs_dated": 39387
    }
   },
   {
@@ -1262,6 +1556,34 @@
    }
   },
   {
+   "county": "Wilson",
+   "date_kinds": {
+    "cad_deed_date": 25414
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "pacs_fixed",
+   "id_kinds": {
+    "book_page": 10945,
+    "deed_number": 14921,
+    "none": 24
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 28725,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 24283,
+   "parcels_with_transfer": 0,
+   "refs": 24283,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1901",
+    "last": "2024",
+    "refs_dated": 25414
+   }
+  },
+  {
    "county": "Wood",
    "date_kinds": {
     "cad_deed_date": 40016
@@ -1288,6 +1610,34 @@
     "last": "2027",
     "refs_dated": 40016
    }
+  },
+  {
+   "county": "Yoakum",
+   "date_kinds": {
+    "cad_deed_date": 4178
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "pacs_fixed",
+   "id_kinds": {
+    "book_page": 4154,
+    "deed_number": 41,
+    "none": 1
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 7288,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 2555,
+   "parcels_with_transfer": 0,
+   "refs": 2555,
+   "retrieved": "2026-09-18",
+   "years": {
+    "first": "1939",
+    "last": "2024",
+    "refs_dated": 4178
+   }
   }
  ],
  "totals": {
@@ -1295,11 +1645,11 @@
   "documents_read": 0,
   "documents_retrieved": 300,
   "linked_rows": 369,
-  "parcel_inventory_of_ingested": 4483570,
+  "parcel_inventory_of_ingested": 4948975,
   "parcels_linked": 365,
   "parcels_multi": 4,
-  "parcels_with_refs": 3703895,
+  "parcels_with_refs": 4057902,
   "parcels_with_transfer": 313,
-  "refs": 5734795
+  "refs": 6089239
  }
 }

@@ -621,13 +621,13 @@
     {
      "page": "https://bcad.org/announcements/",
      "score": 9,
-     "text": "– Section 2 Medical and Dental Census 2027",
+     "text": "\u2013 Section 2 Medical and Dental Census 2027",
      "url": "https://bcad.org/wp-content/uploads/2026/08/Section-2-Medical-and-Dental-Census-2027.xlsx"
     },
     {
      "page": "https://bcad.org/announcements/",
      "score": 8,
-     "text": "– Addendum 2 – 2026 Top Utilizers over $15,000 Tier III Updated",
+     "text": "\u2013 Addendum 2 \u2013 2026 Top Utilizers over $15,000 Tier III Updated",
      "url": "https://bcad.org/wp-content/uploads/2026/08/Addendum2-2026-BCAD-Top-Utilizers-over-15000-377099-Tier-III-UPDATED.xlsx"
     }
    ],
@@ -852,13 +852,13 @@
     {
      "page": "https://bordencad.org/appraisal-rolls/",
      "score": 20,
-     "text": "2026 Borden CAD Certified Appraisal Roll – Real-Personal – Excel",
+     "text": "2026 Borden CAD Certified Appraisal Roll \u2013 Real-Personal \u2013 Excel",
      "url": "https://bordencad.org/wp-content/uploads/2026/07/2026-Borden-CAD-Certified-Appraisal-Roll-Real-Personal-Excel-20260716_101715.csv"
     },
     {
      "page": "https://bordencad.org/appraisal-rolls/",
      "score": 19,
-     "text": "2025 Certified Appraisal Roll – Real-Personal-Excel",
+     "text": "2025 Certified Appraisal Roll \u2013 Real-Personal-Excel",
      "url": "https://bordencad.org/wp-content/uploads/2025/09/2025-Borden-CAD-Certified-Appraisal-Roll-Real-Personal-Excel-20250714_094548.csv"
     },
     {
@@ -870,13 +870,13 @@
     {
      "page": "https://bordencad.org/appraisal-rolls/",
      "score": 10,
-     "text": "2026 Borden CAD Preliminary Mineral Appraisal Roll – Txt",
+     "text": "2026 Borden CAD Preliminary Mineral Appraisal Roll \u2013 Txt",
      "url": "https://bordencad.org/wp-content/uploads/2026/06/BORDEN-CAD-2026-PRELIM-MINERAL-APPRAISAL-ROLL-TXT.zip"
     },
     {
      "page": "https://bordencad.org/appraisal-rolls/",
      "score": 7,
-     "text": "2026 Borden CAD Preliminary Mineral Appraisal Roll – Excel",
+     "text": "2026 Borden CAD Preliminary Mineral Appraisal Roll \u2013 Excel",
      "url": "https://bordencad.org/wp-content/uploads/2026/06/BORDEN-CAD-2026-PRELIM-MINERAL-APPR-ROLL-EXCEL.zip"
     },
     {
@@ -6595,6 +6595,236 @@
    "refused": null,
    "site": "http://www.graycad.org/"
   },
+  "Gregg": {
+   "candidates": [
+    {
+     "page": "https://gcad.org/downloads/",
+     "score": 21,
+     "text": "2025 Certified Real Appraisal Data",
+     "url": "https://gcad.org/wp-content/uploads/sites/24/2025/09/2025_gcad_certified_real_appraisal_data.zip"
+    },
+    {
+     "page": "https://gcad.org/downloads/",
+     "score": 21,
+     "text": "2025 Certified BPP Appraisal Data",
+     "url": "https://gcad.org/wp-content/uploads/sites/24/2025/09/2025-gcad-certified-bpp-appraisal-data.zip"
+    },
+    {
+     "page": "https://gcad.org/downloads/",
+     "score": 21,
+     "text": "2021 Certified Personal Property Appraisal Data",
+     "url": "https://gcad.org/wp-content/uploads/sites/24/2025/09/2021-Certified-Personal-Property-Appraisal-Data.zip"
+    },
+    {
+     "page": "https://gcad.org/downloads/",
+     "score": 20,
+     "text": "2020 Certified Personal Property Appraisal Data",
+     "url": "https://gcad.org/wp-content/uploads/sites/24/2025/09/2020-Certified-Personal-Property-Appraisal-Data.zip"
+    },
+    {
+     "page": "https://gcad.org/downloads/",
+     "score": 18,
+     "text": "2022 Certified Real Appraisal Data",
+     "url": "https://gcad.org/wp-content/uploads/sites/24/2025/09/2022-Certified-Real-Appraisal-Data-1.zip"
+    },
+    {
+     "page": "https://gcad.org/downloads/",
+     "score": 18,
+     "text": "2022 Certified BPP Appraisal Data",
+     "url": "https://gcad.org/wp-content/uploads/sites/24/2025/09/2022-Certified-BPP-Appraisal-Data.zip"
+    },
+    {
+     "page": "https://gcad.org/downloads/",
+     "score": 17,
+     "text": "2024 Certified BPP Appraisal Data",
+     "url": "https://gcad.org/wp-content/uploads/sites/24/2025/09/2024gcadpersonalautoappraisal-data.zip"
+    },
+    {
+     "page": "https://gcad.org/downloads/",
+     "score": 17,
+     "text": "2021 Certified Real & Mobile Home Appraisal Data",
+     "url": "https://gcad.org/wp-content/uploads/sites/24/2025/09/2021-Certified-Real-Mobile-Home-Appraisal-Data.zip"
+    },
+    {
+     "page": "https://gcad.org/downloads/",
+     "score": 16,
+     "text": "2024 Real & Mobile Home Certified Data",
+     "url": "https://gcad.org/wp-content/uploads/sites/24/2025/09/2024-gcad-real-appraisal-data.zip"
+    },
+    {
+     "page": "https://gcad.org/downloads/",
+     "score": 16,
+     "text": "2023 Certified BPP Appraisal Data",
+     "url": "https://gcad.org/wp-content/uploads/sites/24/2025/09/2023-BPP-CERTIFIED-EXPORTS.zip"
+    },
+    {
+     "page": "https://gcad.org/downloads/",
+     "score": 16,
+     "text": "2020 Certified Real and Mobile Home Appraisal Data",
+     "url": "https://gcad.org/wp-content/uploads/sites/24/2025/09/2020-Certified-Real-and-Mobile-Home-Appraisal-Data.zip"
+    },
+    {
+     "page": "https://gcad.org/downloads/",
+     "score": 16,
+     "text": "2019 Certified Personal Property Appraisal Data",
+     "url": "https://gcad.org/wp-content/uploads/sites/24/2025/09/2019-gcad-certified-appraisal-data-1.zip"
+    },
+    {
+     "page": "https://gcad.org/downloads/",
+     "score": 15,
+     "text": "2023 Real & Mobile Home Certified Data",
+     "url": "https://gcad.org/wp-content/uploads/sites/24/2025/09/2023-CERTIFIED-EXPORT.zip"
+    },
+    {
+     "page": "https://gcad.org/downloads/",
+     "score": 15,
+     "text": "2019 Certified Real and Mobile Home Appraisal Data",
+     "url": "https://gcad.org/wp-content/uploads/sites/24/2025/09/2019-gcad-certified-appraisal-data.zip"
+    },
+    {
+     "page": "https://gcad.org/downloads/",
+     "score": 13,
+     "text": "2025 Certified Mineral Appraisal Data",
+     "url": "https://gcad.org/wp-content/uploads/sites/24/2025/09/2025-gcad-certified-mineral-appraisal-data.zip"
+    },
+    {
+     "page": "https://gcad.org/downloads/",
+     "score": 12,
+     "text": "2025 Parcel Cama Data",
+     "url": "https://gcad.org/wp-content/uploads/sites/24/2025/09/Gregg_CamaData_2025.xlsx"
+    },
+    {
+     "page": "https://gcad.org/downloads/",
+     "score": 12,
+     "text": "2024 Real Preliminary Values",
+     "url": "https://gcad.org/wp-content/uploads/sites/24/2025/09/appr_transfer_totals_mt.zip"
+    },
+    {
+     "page": "https://gcad.org/downloads/",
+     "score": 12,
+     "text": "2023 Parcel Cama Data",
+     "url": "https://gcad.org/wp-content/uploads/sites/24/2025/09/2023-cama-data.zip"
+    },
+    {
+     "page": "https://gcad.org/downloads/",
+     "score": 10,
+     "text": "2022 Parcel Cama Data & Parcel Shapefiles",
+     "url": "https://gcad.org/wp-content/uploads/sites/24/2025/09/2022_Parcel_Cama_Data_Parcel_Shapefiles.zip"
+    },
+    {
+     "page": "https://gcad.org/downloads/",
+     "score": 9,
+     "text": "2021 Certified Mineral Appraisal Data",
+     "url": "https://gcad.org/wp-content/uploads/sites/24/2025/09/2021-Certified-Mineral-Appraisal-Data.zip"
+    },
+    {
+     "page": "https://gcad.org/downloads/",
+     "score": 9,
+     "text": "2021 Parcel Cama Data & Parcel Shapefiles",
+     "url": "https://gcad.org/wp-content/uploads/sites/24/2025/09/2021-Parcel-Cama-Data-Parcel-Shapefiles.zip"
+    },
+    {
+     "page": "https://gcad.org/downloads/",
+     "score": 8,
+     "text": "2024 Mineral Appraisal Data",
+     "url": "https://gcad.org/wp-content/uploads/sites/24/2025/09/2024-gcad-mineral-appraisal-data.zip"
+    },
+    {
+     "page": "https://gcad.org/downloads/",
+     "score": 8,
+     "text": "2024 Parcel Cama Data",
+     "url": "https://gcad.org/wp-content/uploads/sites/24/2025/09/2024-cama-.csv"
+    },
+    {
+     "page": "https://gcad.org/downloads/",
+     "score": 8,
+     "text": "2020 Certified Mineral Appraisal Data",
+     "url": "https://gcad.org/wp-content/uploads/sites/24/2025/09/2020-Certified-Mineral-Appraisal-Data.zip"
+    },
+    {
+     "page": "https://gcad.org/downloads/",
+     "score": 8,
+     "text": "2020 Parcel Cama Data & Parcel Shapefiles",
+     "url": "https://gcad.org/wp-content/uploads/sites/24/2025/09/2020-Parcel-Cama-Data-Parcel-Shapefiles.zip"
+    }
+   ],
+   "checked": "2026-09-18",
+   "county": "Gregg",
+   "pages": [
+    {
+     "bytes": 107240,
+     "status": 200,
+     "url": "http://www.gcad.org/"
+    },
+    {
+     "bytes": 95851,
+     "status": 200,
+     "url": "https://gcad.org/appraisal-review-board/"
+    },
+    {
+     "bytes": 91184,
+     "status": 200,
+     "url": "https://gcad.org/gregg-appraisal-district-holiday-schedule/"
+    },
+    {
+     "bytes": 96335,
+     "status": 200,
+     "url": "https://gcad.org/appraisal-information/"
+    },
+    {
+     "bytes": 110836,
+     "status": 200,
+     "url": "https://gcad.org/reports-plans/"
+    },
+    {
+     "bytes": 108196,
+     "status": 200,
+     "url": "https://gcad.org/downloads/"
+    },
+    {
+     "bytes": 92771,
+     "status": 200,
+     "url": "https://gcad.org/1123-2/"
+    },
+    {
+     "bytes": 108196,
+     "status": 200,
+     "url": "https://gcad.org/download/"
+    },
+    {
+     "bytes": 288483,
+     "status": 200,
+     "url": "https://gcad.org/wp-content/uploads/sites/24/2026/09/NOTICE-OF-PUBLIC-HEARING-ON-BUDGET-2027.pdf"
+    },
+    {
+     "bytes": 85510,
+     "status": 200,
+     "url": "https://gcad.org/bids-for-gregg-appraisal-district-depository/"
+    },
+    {
+     "bytes": 83876,
+     "status": 404,
+     "url": "https://gcad.org/wp-content/uploads/2025/09/cattotalsscan25_26.pdf"
+    },
+    {
+     "bytes": 1469356,
+     "status": 200,
+     "url": "https://gcad.org/wp-content/uploads/sites/24/2026/09/ARB-APPLICATION.pdf"
+    },
+    {
+     "bytes": 161242,
+     "status": 200,
+     "url": "https://gcad.org/wp-content/uploads/sites/24/2025/09/APPRAISAL-PROCESS.pdf"
+    },
+    {
+     "bytes": 1673631,
+     "status": 200,
+     "url": "https://gcad.org/wp-content/uploads/sites/24/2025/09/gregg-2020.pdf"
+    }
+   ],
+   "refused": null,
+   "site": "http://www.gcad.org/"
+  },
   "Hale": {
    "candidates": [],
    "checked": "2026-09-15",
@@ -9420,7 +9650,7 @@
     {
      "page": "https://kerrcad.org/appraisal-exports/",
      "score": 12,
-     "text": "2026 Property Listing – CSV File",
+     "text": "2026 Property Listing \u2013 CSV File",
      "url": "https://kerrcad.org/wp-content/uploads/2026/08/propertylisting.csv"
     }
    ],
@@ -9502,7 +9732,7 @@
    "review": {
     "at": "2026-09-15",
     "read": true,
-    "verdict": "propertylisting.csv (Aug 2026) is a PACS query export keyed by prop_id with no geo id and no exemption or state-code columns; the county file keys on the geo id, so it cannot be attached — the request asks for the appraisal export with geo_id"
+    "verdict": "propertylisting.csv (Aug 2026) is a PACS query export keyed by prop_id with no geo id and no exemption or state-code columns; the county file keys on the geo id, so it cannot be attached \u2014 the request asks for the appraisal export with geo_id"
    },
    "site": "http://www.kerrcad.org/"
   },
@@ -9895,7 +10125,7 @@
    "review": {
     "at": "2026-09-15",
     "read": true,
-    "verdict": "4.21.2026-lamar.zip is GIS shapefiles (allschool21 …); the Cityofblossom, CDP, CRE and City-of-Roxton zips are named for taxing units (truth-in-taxation packets by pattern); the 2024 partial-exemption list is a report"
+    "verdict": "4.21.2026-lamar.zip is GIS shapefiles (allschool21 \u2026); the Cityofblossom, CDP, CRE and City-of-Roxton zips are named for taxing units (truth-in-taxation packets by pattern); the 2024 partial-exemption list is a report"
    },
    "site": "http://www.lamarcad.org/"
   },
@@ -9948,18 +10178,18 @@
      "page": "https://lampasascad.com/open-records-downloads/",
      "score": 12,
      "text": "2018 LAMPASAS CAD CERTIFIED REAL & PERSONAL APPRAISAL ROLL (EXCEL)",
-     "url": "https://lampasascad.com/wp-content/uploads/2023/02/2018-LAMPASAS-CAD-CERTIFIED-REAL-PERSONAL-APPRAISAL-ROLL-–-EXCEL-2018-07-17-1.xls"
+     "url": "https://lampasascad.com/wp-content/uploads/2023/02/2018-LAMPASAS-CAD-CERTIFIED-REAL-PERSONAL-APPRAISAL-ROLL-\u2013-EXCEL-2018-07-17-1.xls"
     },
     {
      "page": "https://lampasascad.com/2026-truth-in-taxation-resource-data/",
      "score": -2,
-     "text": "2026 TNT Lampasas County​​ Resource Data",
+     "text": "2026 TNT Lampasas County\u200b\u200b Resource Data",
      "url": "https://lampasascad.com/wp-content/uploads/2026/08/2026-TNT-County-of-Lampasas-Resource-Data-1.zip"
     },
     {
      "page": "https://lampasascad.com/2026-truth-in-taxation-resource-data/",
      "score": -2,
-     "text": "2026 TNT City of Kempner​​ Resource Data",
+     "text": "2026 TNT City of Kempner\u200b\u200b Resource Data",
      "url": "https://lampasascad.com/wp-content/uploads/2026/08/2026-TNT-City-of-Kempner-Resource-Data-1.zip"
     },
     {
@@ -17476,7 +17706,7 @@
     {
      "page": "https://www.co.young.tx.us/page/young.Utility.Reports",
      "score": 3,
-     "text": "Jan – March",
+     "text": "Jan \u2013 March",
      "url": "https://www.co.young.tx.us/upload/page/2117/2021 Utilities/FY 21 Utilities Jan - March 2021.xlsx"
     },
     {

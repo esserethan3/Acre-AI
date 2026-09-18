@@ -16348,7 +16348,22 @@ _tmpmd = _tempfile_tracked.mkstemp(suffix=".md")[1]
 _tmpjs = _tempfile_tracked.mkstemp(suffix=".json")[1]
 
 _SULF_LINE = '  gwdb_sulfate:          {state: COMPLETE, why: "sulfate results in all 254"}' + chr(10)
-_NEXT_LINE = '    next: "pull the missing county' + chr(39) + 's survey areas from Soil Data Access"'
+
+
+def _blank_a_partials_next(text: str) -> str:
+    """Empty the `next` of whichever dataset is PARTIAL, whichever that is.
+
+    This used to anchor on one literal line — soil_map_units' next action as it
+    read at the time — and correcting that entry's wording broke the check,
+    which is the guard below working exactly as intended: a mutation test that
+    silently stops mutating proves nothing. Going through the parsed structure
+    means the check follows the file instead of a snapshot of it.
+    """
+    import yaml as _y
+    d = _y.safe_load(text)
+    k = next(k for k, v in d["datasets"].items() if v.get("state") == "PARTIAL")
+    d["datasets"][k]["next"] = ""
+    return _y.safe_dump(d, allow_unicode=True, sort_keys=False)
 
 
 def _gap_refuses(mutate) -> str:
@@ -16364,8 +16379,11 @@ def _gap_refuses(mutate) -> str:
         open(_declp, "w", encoding="utf-8").write(_orig)
 
 
-check(_SULF_LINE in _orig and _NEXT_LINE in _orig,
-      "the two lines these refusal checks remove are really in gaps.yaml (a check that cannot mutate proves nothing)")
+import yaml as _y_probe                                                   # noqa: E402
+_probe_ds = _y_probe.safe_load(_orig)["datasets"]
+check(_SULF_LINE in _orig and any(v.get("state") == "PARTIAL" and (v.get("next") or "").strip()
+                                  for v in _probe_ds.values()),
+      "the things these refusal checks remove are really in gaps.yaml (a check that cannot mutate proves nothing)")
 _r1 = _gap_refuses(lambda t: t.replace(_SULF_LINE, ""))
 check("carry no declaration" in _r1 and "gwdb_sulfate" in _r1,
       "  a dataset in the matrix with no declaration stops the build and is named")
@@ -16373,7 +16391,7 @@ _r2 = _gap_refuses(lambda t: t.replace("datasets:" + chr(10),
                                        "datasets:" + chr(10) + '  zz_ghost:  {state: COMPLETE, why: "gone"}' + chr(10), 1))
 check("no longer exist in the county matrix" in _r2 and "zz_ghost" in _r2,
       "  a declaration for a dataset the matrix no longer has stops it too — the file cannot rot quietly")
-_r3 = _gap_refuses(lambda t: t.replace(_NEXT_LINE, '    next: ""'))
+_r3 = _gap_refuses(_blank_a_partials_next)
 check("next executable action" in _r3,
       "  and a PARTIAL with no next action is refused: 'work remains' without 'what work' is not an inventory")
 check(open(_declp, encoding="utf-8").read() == _orig,

@@ -6,8 +6,8 @@
   "by_state": {
    "NOT_APPLICABLE": 34,
    "COMPLETE": 12,
-   "PARTIAL": 9,
-   "MEASURE": 7
+   "MEASURE": 8,
+   "PARTIAL": 8
   },
   "stores_on_disk": 80,
   "stores_no_module_reads": [
@@ -561,8 +561,8 @@
    "records": 14548,
    "state": "PARTIAL",
    "gap": "acquisition",
-   "why": "253 of 254 counties have an SSURGO cache. The missing one has no soil survey cached here.",
-   "next": "pull the missing county's survey areas from Soil Data Access",
+   "why": "253 of 254 counties carry SSURGO map units with their seasonal water-table depth and drainage class. THE ONE COUNTY MISSING IS DONLEY, and the missing thing is not soil data: Donley has no cad_local parcel file at all, so no soils cache was ever built for it, so there are no map units to summarise. The same single county is the reason the GWDB parcel pass is described as complete at 253 of the 253 counties that have parcel data. SSURGO covers Donley perfectly well; this row is measuring a parcel-ingestion gap through a water column.\n",
+   "next": "Ingest Donley's parcels \u2014 the blocker is recorded in the tax-roll sweep as keys_do_not_match, the district's export ids matching 0% of the county's keys \u2014 and the soils cache, and this row with it, follow from the intake chain without any water work at all. Do not fetch SSURGO for Donley separately: the pass is keyed by parcel, and a soils cache with no parcels to attach to would summarise nothing.\n",
    "rendered_by": [
     "soilwater.py"
    ],
@@ -1053,9 +1053,9 @@
    "counties": 253,
    "records": 253,
    "state": "PARTIAL",
-   "gap": "acquisition",
-   "why": "253 of 254 counties sit on a downloaded GAM grid. The grid's content now reaches readers through the county roll-up gam_county_properties.json, which the groundwater-model line renders; the grid file itself is an intermediate. One county sits on no downloaded grid.",
-   "next": "identify the uncovered county and check whether TWDB publishes a model that reaches it",
+   "gap": "source_absence",
+   "why": "253 of 254 counties sit on a downloaded TWDB groundwater availability model grid. The grid's content reaches readers through the county roll-up gam_county_properties.json, which the groundwater-model line renders; the grid file itself is an intermediate. THE ONE COUNTY WITHOUT A GRID IS EL PASO, and the reason was measured rather than assumed: the two models that cover it \u2014 the Hueco Bolsons Aquifer GAM and the Mesilla Bolsons Aquifer GAM, which share TWDB's model code hmbl \u2014 publish only model_files and a report between them. Neither has a model_grid artifact of any kind, while all 27 other grids in the registry were read. This was previously filed as an acquisition gap, as though a grid existed and had not been fetched; it does not exist.\n",
+   "next": "A grid for El Paso can only come from the raw MODFLOW model files, by reading the models' own discretisation and stamping counties onto the cells. That is possible but not here: the Hueco model is 918 MB unzipped and the Mesilla model is 12.5 GB unzipped, against roughly 1.2 GB of writable disk in this environment. So the executable step is to ask TWDB whether a grid shapefile for hmbl exists unpublished before spending that, and otherwise to derive one where there is room to unpack 12.5 GB. Do NOT substitute a neighbouring model's grid: El Paso's aquifers are the bolsons, and a cell from the Edwards-Trinity or High Plains grid would describe different rock.\n",
    "rendered_by": null,
    "stamped_by": null,
    "reaches_a_reader": true,
@@ -1068,10 +1068,10 @@
    "store": "gam_grids.json",
    "counties": 235,
    "records": 235,
-   "state": "PARTIAL",
-   "gap": "acquisition",
-   "why": "235 counties sit inside at least one model's active area; 19 sit inside none, and for some of those a model exists that was not downloaded.",
-   "next": "list the 19 and check each against TWDB's model catalogue before calling it a source absence",
+   "state": "MEASURE",
+   "gap": null,
+   "why": "THE EARLIER ENTRY HERE WAS WRONG ABOUT WHAT THIS COLUMN COUNTS. It said \"235 counties sit inside at least one model's active area; 19 sit inside none, and for some of those a model exists that was not downloaded\" \u2014 and both halves are false. The column is \"of those, covered by MORE THAN ONE model\": build_water_county_coverage.py increments it only where a county's model count exceeds one. So the figure is about OVERLAP, not about coverage. Measured: 253 counties sit on at least one grid; 235 sit on two or more; 18 sit on exactly one \u2014 the seventeen Panhandle counties on the High Plains Aquifer System GAM (Castro, Dallam, Deaf Smith, Hansford, Hartley, Hemphill, Hutchinson, Lipscomb, Moore, Ochiltree, Oldham, Parmer, Potter, Randall, Roberts, Sherman, Swisher) and Val Verde on the Edwards-Trinity (Plateau) model; and El Paso sits on none, which the gam_grid_cells row carries. Being modelled by one model is the ordinary case, not a deficiency: two models overlap where aquifers stack, and counting single-model counties as missing would recast a normal condition as a gap and send somebody looking for a model that does not need to exist.\n",
+   "next": null,
    "rendered_by": null,
    "stamped_by": null,
    "reaches_a_reader": true,

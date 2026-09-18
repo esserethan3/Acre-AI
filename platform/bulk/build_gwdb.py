@@ -51,7 +51,8 @@ OUT = os.path.join(ROOT, "data", "gwdb")
 RAW = os.path.join(OUT, "raw", "GWDBDownload.zip")
 URL = "https://www.twdb.texas.gov/groundwater/data/GWDBDownload.zip"
 PAGE = "https://www.twdb.texas.gov/groundwater/data/gwdbrpt.asp"
-VERSION = "gwdb-1"                      # bump when a column's meaning or a normalisation changes
+VERSION = "gwdb-2"                      # bump when a column's meaning or a normalisation changes
+                                        # gwdb-2: QUOTE_NONE — see _rows. Same columns, 142,955 more records.
 CHUNK = 200_000
 csv.field_size_limit(sys.maxsize)       # a Remarks field runs past the csv module's 128 KB default
 
@@ -75,9 +76,69 @@ def _day(v):
     return None
 
 
+def _retrieved(zip_path: str, out: str, fetched: dict | None) -> str:
+    """When the snapshot being parsed was FETCHED, not when it was re-parsed.
+
+    A --no-download rebuild reads a zip that arrived days ago. Stamping it
+    with today's clock would move every observation in it forward in time
+    and tell the freshness report the source had been refreshed when nothing
+    had been asked of TWDB at all. So: a real download stamps now; a rebuild
+    keeps the date the previous meta recorded, but only while the zip is
+    byte-for-byte the one that date belongs to.
+    """
+    now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
+    if fetched is not None:
+        return now
+    prev_path = os.path.join(out, "gwdb.meta.json")
+    if not os.path.exists(prev_path):
+        return now
+    try:
+        with open(prev_path, encoding="utf-8") as fh:
+            prev = json.load(fh)
+    except (OSError, ValueError):
+        return now
+    if prev.get("zip_sha256") and prev["zip_sha256"] == sha256(zip_path) and prev.get("retrieved"):
+        return prev["retrieved"]
+    return now
+
+
 def _rows(z: zipfile.ZipFile, table: str):
+    """One physical line is one record, and QUOTE_NONE is what makes that true.
+
+    This is not a loosening of the parser; it is what this source actually is.
+    The files carry no quoting convention. The double quote that turns up in
+    Comments, Remarks, Owner, Driller and Reliability is an inch mark or a
+    nickname -- ' 4" X 2 1/2"', 'Mand "A" Drlg co', 'Owner\'s "east river
+    pasture" mill.' -- never a field wrapper. Read with the csv module's
+    default quotechar, the reader takes the first of those as opening a
+    quoted field and swallows every line after it until it meets the next
+    one. That silently destroyed 142,955 of the 5,447,089 records in this
+    zip, 142,952 of them water levels, concentrated in the Panhandle where
+    the Ogallala is: Parmer County kept its 412 inventoried wells and lost
+    every single one of its measurements, and the coverage documents went
+    out calling that a geographic gap in the source.
+
+    What proves QUOTE_NONE is the CORRECT read rather than merely the larger
+    one: split all 5,447,089 lines of all ten members on the delimiter and
+    every one of them yields exactly its header's field count -- never wider,
+    never narrower. No quote anywhere hides a delimiter, so no field ever
+    needed wrapping, so there is nothing for a quotechar to do here.
+
+    The guard keeps that finding honest instead of frozen. If TWDB ever does
+    begin quoting fields, some line will split wide, csv will park the
+    surplus under the None key, and the build stops here rather than writing
+    a column quietly shifted by one.
+    """
     with z.open(f"GWDBDownload/{table}.txt") as fh:
-        yield from csv.DictReader(io.TextIOWrapper(fh, encoding="latin-1", newline=""), delimiter="|")
+        for r in csv.DictReader(io.TextIOWrapper(fh, encoding="latin-1", newline=""),
+                                delimiter="|", quoting=csv.QUOTE_NONE):
+            if None in r:
+                raise ValueError(
+                    f"{table}.txt: a line splits into more fields than the header names "
+                    f"({len(r) - 1} named, {len(r[None])} left over). The source's format "
+                    f"has changed and this reader must be re-checked before the build "
+                    f"writes anything -- see the note on _rows.")
+            yield r
 
 
 def download(dest: str = RAW) -> dict:
@@ -141,7 +202,7 @@ def build(zip_path: str = RAW, out: str = OUT, fetched: dict | None = None) -> d
     S, F, B = pa.string(), pa.float64(), pa.bool_()
     meta: dict = {"source": "Texas Water Development Board — Groundwater Database (GWDB), Full GWDB Database Download",
                   "source_url": URL, "source_page": PAGE, "update_cadence": "nightly (the page's own statement)",
-                  "retrieved": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
+                  "retrieved": _retrieved(zip_path, out, fetched),
                   "zip_last_modified": (fetched or {}).get("last_modified"),
                   "zip_sha256": sha256(zip_path), "zip_bytes": os.path.getsize(zip_path),
                   "transformation_version": VERSION,

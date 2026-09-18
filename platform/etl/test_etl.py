@@ -15669,13 +15669,31 @@ import importlib as _il_ac
 _ac = _il_ac.import_module("aquifercondition")
 _acm = _ac.meta()
 
-# AN ABSENCE OF OBSERVATION IS NOT A FINDING. Parmer holds inventoried wells and
-# not one publishable level; the line must say that instead of going silent or,
-# worse, quoting a trend from nothing.
-_par = _acl({"parcel.county": "Parmer", "parcel.major_aquifer": "Ogallala"}) or ""
-check("not one publishable water-level measurement" in _par
-      and "absence of public observation, not a finding about the aquifer" in _par,
+# AN ABSENCE OF OBSERVATION IS NOT A FINDING: a county holding inventoried wells
+# and not one publishable level must say so, instead of going silent or, worse,
+# quoting a trend from nothing. No Texas county is actually in that state. Parmer
+# was published as one, and it was never true -- the GWDB reader's default
+# quotechar was swallowing 142,952 level rows and had taken every one of
+# Parmer's (see build_gwdb._rows). So the guard is exercised against an injected
+# county rather than by asserting a real one is empty, which is how the defect
+# stayed invisible: a test agreed with it.
+_dry = _ac._load().setdefault("counties", {})
+_dry["ZzTestNoLevels"] = {"wells_inventoried": 412, "wells_with_level": 0, "measurements": 0,
+                          "first_year": None, "last_year": None, "wells_measured_recently": 0,
+                          "wells_trendable": 0, "trend": None, "aquifers": {}}
+try:
+    _nolev = _acl({"parcel.county": "ZzTestNoLevels"}) or ""
+finally:
+    _dry.pop("ZzTestNoLevels", None)
+check("not one publishable water-level measurement" in _nolev
+      and "absence of public observation, not a finding about the aquifer" in _nolev,
       "a county with wells and no levels says so, and calls it an absence of observation")
+
+# ...and Parmer now reads the record the parser was hiding: 6,566 measurements
+# on 256 wells, 108 of them trendable, which is a finding about the Ogallala.
+_par = _acl({"parcel.county": "Parmer", "parcel.major_aquifer": "Ogallala"}) or ""
+check("not one publishable water-level measurement" not in _par and "Ogallala" in _par,
+      "  and Parmer, once published as exactly that county, now reads its recovered record")
 
 # A MEDIAN WHOSE MIDDLE HALF STRADDLES ZERO IS NOT A TREND. Travis's Edwards
 # wells are karstic and genuinely disagree; the line must refuse to call the
@@ -15714,8 +15732,19 @@ if os.path.exists(_acp):
                _am["counties_with_enough_wells_to_publish_a_median"]]
     check(_ladder == sorted(_ladder, reverse=True),
           f"the coverage measures nest: inventoried >= with a level >= trendable >= enough wells ({_ladder})")
-    check(_am["counties_with_a_usable_level"] < _am["counties_with_wells_inventoried"],
-          "  and they are not all the same number — a statewide source is not complete county coverage")
+    # THE LADDER MUST NOT COLLAPSE INTO ONE REASSURING NUMBER. This used to be
+    # asserted on the usable-level rung, because one county (Parmer) sat below
+    # it. That county was never really there -- the GWDB reader was eating its
+    # rows -- and with the levels recovered the first four rungs are all 254,
+    # which is the truth: TWDB does hold a publishable level in every county.
+    # The rung that still separates is the one the medians are quoted from, and
+    # that is the rung the overstatement risk actually lives on, because it is
+    # the only one a figure is ever published off.
+    check(_am["counties_with_enough_wells_to_publish_a_median"]
+          < _am["counties_with_wells_inventoried"],
+          "  and they are not all the same number — a statewide source is not complete county coverage "
+          f"({_am['counties_with_enough_wells_to_publish_a_median']} of "
+          f"{_am['counties_with_wells_inventoried']} counties can support a published median)")
     _bad = []
     for _n, _r in _acs.items():
         _t = _r.get("trend")
@@ -16194,6 +16223,66 @@ if os.path.exists(_dry):
         _drs = _fh.read()
     check("091026-01" not in _drs,
           "the temporary order is NOT written into district_rules.yaml, which holds standing rules")
+
+# ================================================================ the GWDB reader: one physical line is one record
+# The defect this guards against destroyed 143,223 of 5,694,082 records without
+# raising anything: build_gwdb._rows read TWDB's pipe-delimited files with the
+# csv module's DEFAULT quotechar, so a double quote in free text -- an inch mark
+# in a driller's note, a nickname in an owner field -- opened a phantom quoted
+# field that consumed every following line until the next quote. Parmer County
+# lost its entire water-level record that way and we published the emptiness as
+# a fact about Texas.
+#
+# The zip is 83 MB and gitignored, so this cannot read it. It rebuilds the exact
+# pathology in a few hundred bytes instead, which is the part that has to hold.
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "bulk")))
+import build_gwdb as _bg                                                 # noqa: E402
+import zipfile as _zf, io as _bio                                        # noqa: E402
+
+_gz = _bio.BytesIO()
+with _zf.ZipFile(_gz, "w") as _w:
+    _w.writestr("GWDBDownload/Fake.txt",
+                'StateWellNumber|County|DepthFromLSD|Remarks\r\n'
+                '0000001|Parmer|120.5|ordinary note\r\n'
+                '0000002|Parmer|121.0|casing is 4" and the pump sits below\r\n'   # the opening quote
+                '0000003|Parmer|122.5|this line is what the old reader ate\r\n'
+                '0000004|Parmer|123.0|so is this one\r\n'
+                '0000005|Parmer|124.0|2 1/2" tail pipe\r\n'                       # the closing quote
+                '0000006|Parmer|125.0|and normal service resumes\r\n')
+_rows_read = list(_bg._rows(_zf.ZipFile(_gz), "Fake"))
+check(len(_rows_read) == 6,
+      "every physical line survives the GWDB reader (a quote in free text is an inch mark, not a field wrapper)")
+check([r["StateWellNumber"] for r in _rows_read]
+      == ["000000%d" % i for i in range(1, 7)],
+      "  the rows arrive in file order with no line swallowed by the one before it")
+check(_rows_read[1]["Remarks"] == 'casing is 4" and the pump sits below'
+      and _rows_read[1]["DepthFromLSD"] == "121.0",
+      "  the quote is kept as published and the columns after it stay on their own record")
+
+# ...and the guard that stops the build if TWDB ever DOES start quoting fields,
+# because then QUOTE_NONE would be the wrong read and silence would be worse.
+_gw = _bio.BytesIO()
+with _zf.ZipFile(_gw, "w") as _w:
+    _w.writestr("GWDBDownload/Wide.txt",
+                'StateWellNumber|County|Remarks\r\n'
+                '0000001|Parmer|a note|with an extra delimiter\r\n')
+try:
+    list(_bg._rows(_zf.ZipFile(_gw), "Wide"))
+    _raised = ""
+except ValueError as _e:
+    _raised = str(_e)
+check("more fields than the header names" in _raised,
+      "  a line wider than its header stops the build instead of shifting a column quietly")
+
+# The store the fixed reader produced: every table's row count must equal the
+# source's physical line count, which is the check that would have caught this.
+_gm = json.load(open(os.path.join(_REPO, "data", "gwdb", "gwdb.meta.json"), encoding="utf-8"))
+check(_gm["transformation_version"] == "gwdb-2",
+      "  the store carries the bumped transformation version, so a stale parse is visible")
+check(_gm["tables"]["levels"]["rows"] == 2_387_050
+      and _gm["tables"]["wells"]["rows"] == 143_249,
+      f"  levels {_gm['tables']['levels']['rows']:,} and wells {_gm['tables']['wells']['rows']:,} "
+      f"match the source's physical line counts")
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

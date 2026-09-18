@@ -31,12 +31,12 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `district_fees.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-17 | 1 | 180 |
 | `gw_levels_county.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-18 | 0 | 180 |
 | `gwdb_construction.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-16 | 2 | 180 |
-| `gwdb_lithology.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-16 | 2 | 180 |
+| `gwdb_lithology.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-18 | 0 | 180 |
 | `gwdb_welltest.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-16 | 2 | 180 |
 | `npdes_permits.json` | UNDECLARED | the downloads are rebuilt on EPA's own schedule | undeclared | — | 2026-09-16 | 2 | 180 |
 | `outfalls.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-16 | 2 | 180 |
 | `puc_water_utilities.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-17 | 1 | 180 |
-| `pws_sources.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-16 | 2 | 180 |
+| `pws_sources.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-18 | 0 | 180 |
 | `soil_water.json` | UNDECLARED | SSURGO survey areas are refreshed on an annual NRCS cycle | undeclared | — | 2026-09-18 | 0 | 365 |
 | `springs.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-15 | 3 | 365 |
 | `swqm_stations.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-16 | 2 | 180 |

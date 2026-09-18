@@ -164,8 +164,14 @@ def line(county, aquifers=None) -> str | None:
     src = (f"TWDB Groundwater Database water levels, {w0}–{w1}" if w0 else
            "TWDB Groundwater Database water levels")
 
-    # NO MEASUREMENT IS NOT A FINDING. Parmer County holds 412 inventoried wells
-    # and not one publishable level; that is an absence of public observation.
+    # NO MEASUREMENT IS NOT A FINDING: a county can hold inventoried wells and
+    # not one publishable level, and that is an absence of public observation
+    # rather than anything about the aquifer. This guard was written against
+    # Parmer, which is no longer an example and never honestly was -- its levels
+    # were being eaten by the GWDB reader's quotechar, not withheld by TWDB. No
+    # Texas county reaches this branch today; it stays because the next refresh
+    # can produce one, and because the alternative is quoting a trend from
+    # nothing.
     if not s["wells_with_level"]:
         if not s["wells_inventoried"]:
             return None

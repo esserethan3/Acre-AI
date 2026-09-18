@@ -12,10 +12,20 @@ almost every county in Texas, and it was being thrown away.
 
 It also fixes an overstated coverage number. The county matrix counted
 gwdb_wells at 254 of 254 and said nothing about levels, which reads as complete
-statewide water-level coverage. It is not. One county (Parmer) has inventoried
-wells and not one publishable level, and the count of counties holding enough
-history to support a trend is far short of 254. Those are separate measures and
-this builder emits all of them.
+statewide water-level coverage. It is not: the count of counties holding the
+three wells a median is quoted from is short of 254. Those are separate measures
+and this builder emits all of them.
+
+Its first run also reported one county (Parmer) with inventoried wells and not
+one publishable level, and that was recorded as a gap in the source. It was a
+defect in ours. build_gwdb read the pipe-delimited GWDB members with the csv
+module's default quotechar, and free text containing an inch mark opened a
+phantom quoted field that swallowed every following line until the next quote --
+142,952 water levels, nearly all of them Panhandle Ogallala, Parmer's entire
+record among them. The reader now passes quoting=csv.QUOTE_NONE. Five separate
+coverage measures did not catch this, because all five agreed with each other:
+only reconciling the parsed row count against the file's physical line count
+did.
 
 THE QUANTITY IS DEPTH BELOW LAND SURFACE, AND THAT IS DELIBERATE. A positive
 slope here means the depth to water is GROWING — the water level is FALLING.
@@ -154,6 +164,20 @@ def build(out_path: str = OUT) -> dict:
             wells_with_level=int(wells), measurements=int(meas),
             first_year=int(y0), last_year=int(y1))
         c["aquifers"][aq].pop("wells_inventoried", None)
+
+    # Recency PER AQUIFER, not only per county. blank() seeds this key at zero
+    # and until now only the county-level query above ever wrote it, so all
+    # 1,107 county-aquifer rows published "wells_measured_recently": 0 -- a
+    # figure that read as a measurement ("nobody has been out there in a
+    # decade") when it only ever meant "never computed". Parmer showed the
+    # contradiction plainly once its levels came back: last_year 2026 sitting
+    # beside a recency of zero.
+    for cty, aq, wells in con.execute(
+            f"SELECT county, aquifer, count(DISTINCT well) FROM ok "
+            f"WHERE y >= {last_year - RECENT_Y} GROUP BY 1,2").fetchall():
+        row = counties.get(cty, {}).get("aquifers", {}).get(aq)
+        if row is not None:
+            row["wells_measured_recently"] = int(wells)
 
     def summarise(rows: list) -> dict:
         """rows = [(ft_yr, y0, y1), ...] — the median of WELL slopes, with the

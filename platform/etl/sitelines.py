@@ -50,6 +50,7 @@ import districtorders                                                      # noq
 import districtfees                                                        # noqa: E402
 import eaaprogram                                                          # noqa: E402
 import pwsfacilities                                                       # noqa: E402
+import pwsconnections                                                      # noqa: E402
 import aquifercondition                                                     # noqa: E402
 import gwcontam
 import outfalls
@@ -2200,7 +2201,11 @@ def water_system_line(r: dict) -> str | None:
     data/pws/facilities.json: active wells, intakes, plants and storage from
     EPA SDWIS, and whether the system produces any water at all or buys
     every drop from a named seller). A facility count is an inventory and
-    never a capacity — SDWIS carries no design flow. A mapped area is where
+    never a capacity — SDWIS carries no design flow, and who it already
+    serves (pwsconnections.py over data/water/pws_connections.json: metered
+    connections and volume by customer class from TWDB's categorical
+    report, so a utility that already meters industrial customers is
+    distinguished from one that has only served houses). A mapped area is where
     a utility reports serving — never a will-serve, an available-capacity
     figure or a tap; a reported GPCD is municipal per-capita use and a GPCD
     goal is not a limit."""
@@ -2242,7 +2247,7 @@ def water_system_line(r: dict) -> str | None:
         facts = pwsarea.describe_system(s)
         when = f", boundary updated {a['updated']}" if a.get("updated") else ""
         flag = "" if a["active"] else " (TWDB flags the boundary inactive)"
-        parts.append(f"{a['pwsid']} {a['name']}{flag}{when}" + (f" — SDWIS: {facts}" if facts else " — no SDWIS inventory record read") + pwsfacilities.clause(a["pwsid"]) + pwsrestrict.clause(a["pwsid"]) + waterloss.clause(a["pwsid"]) + conservation.clause(a["pwsid"]) + ucmrresults.clause(a["pwsid"]))
+        parts.append(f"{a['pwsid']} {a['name']}{flag}{when}" + (f" — SDWIS: {facts}" if facts else " — no SDWIS inventory record read") + pwsfacilities.clause(a["pwsid"]) + pwsconnections.clause(a["pwsid"]) + pwsrestrict.clause(a["pwsid"]) + waterloss.clause(a["pwsid"]) + conservation.clause(a["pwsid"]) + ucmrresults.clause(a["pwsid"]))
     more = f"; {len(areas) - 2} more overlapping area{'s' if len(areas) > 3 else ''} not listed" if len(areas) > 2 else ""
     sv = pwsarea.systems_meta().get("retrieved")
     return (f"water system: the centroid lies inside the mapped service area of {'; and of '.join(parts)}{more} "

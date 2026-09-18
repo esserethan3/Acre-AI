@@ -9448,6 +9448,44 @@ if os.path.exists(_eac.PATH):
                "parcel.major_aquifer": "Ogallala"}) or ""),
           "the groundwater line carries it for an Authority county and not for a county outside")
 
+# ------------------------------------- the freshness page accounts for every file (water_freshness)
+print("water_freshness: a count that can be reconciled against the thing it counts")
+# LOCAL BINDINGS, because `sys` and `yaml` are both rebound under other names
+# further up this file and a block appended near the end cannot assume either.
+import sys as _wfsys                                                 # noqa: E402
+import yaml as _wfyaml                                               # noqa: E402
+_wfsys.path.insert(0, os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "bulk"))
+import water_freshness as _wf                                        # noqa: E402
+
+_wfiles = _wf.on_disk()
+with open(_wf.DECL, encoding="utf-8") as _wfh:
+    _wfdecl = (_wfyaml.safe_load(_wfh) or {}).get("stores") or {}
+check(_wfiles and not _wf.undeclared(_wfdecl),
+      f"every one of the {len(_wfiles)} store files in the water estate is accounted for by a "
+      f"declaration or by another declaration's also_files ({_wf.undeclared(_wfdecl)})")
+# A DECLARATION IS AN ACQUISITION, A FILE IS A FILE, and the two counts are
+# allowed to differ — the GWDB download is one pull in seven files. What is not
+# allowed is a file nobody declared, which is what the difference used to hide.
+check(len(_wfdecl) < len(_wfiles)
+      and sum(len(d.get("also_files") or ()) for d in _wfdecl.values()) == len(_wfiles) - len(_wfdecl),
+      f"the {len(_wfiles) - len(_wfdecl)} files beyond the {len(_wfdecl)} declarations are exactly the "
+      f"ones the declarations list as also_files")
+# A store file with no declaration must STOP the page, not be left off it.
+check(_wf.undeclared({k: v for k, v in _wfdecl.items() if k != "gwdb/gwdb.meta.json"}),
+      "dropping a declaration leaves its files undeclared, which is what the builder refuses on")
+# The estate is not one directory: if this walk stopped finding the four
+# directories outside data/water/, the page would go back to being complete
+# about a third of itself.
+check({f.split("/")[0] for f in _wfiles if "/" in f} >= set(_wf.ESTATE_DIRS),
+      f"the walk reaches every estate directory outside data/water/ ({sorted(_wf.ESTATE_DIRS)})")
+check(all(_wf._meta(os.path.join(_wf.ROOT, "data", f)).get("retrieved")
+          or _wf._meta(os.path.join(_wf.ROOT, "data", f)).get("built")
+          for f in ("gwdb/gwdb.meta.json", "mag/mag.meta.json", "pws/pws.meta.json",
+                    "wells/wells.meta.json")),
+      "a *.meta.json IS the metadata and is read whole — reading it for a 'meta' key reported four "
+      "acquisitions as dateless while their dates sat in the file")
+
 # ------------------------------------- what a utility OPERATES, not where it serves (build_pws_facilities / pwsfacilities)
 print("build_pws_facilities / pwsfacilities: an inventory that never becomes a capacity, and the purchaser case")
 import pwsfacilities as _pwf                                         # noqa: E402

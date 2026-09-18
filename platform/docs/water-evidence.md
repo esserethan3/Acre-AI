@@ -1318,6 +1318,64 @@ eight dimension values while reporting different volumes occur in the
 source, so the report is summarising a finer record it does not export.
 No unique key is invented here to paper over that.
 
+## Streamflow trend — whether the river is carrying less than it used to
+
+**Source.** The same USGS NWIS annual-statistics pull that already backed the
+gauge's flow record (parameter 00060, annual mean of daily means by water
+year). `build_gauges.py` was keeping the summary and discarding the series; it
+now fits a trend from it, refitted **from the cached request batches under
+`data/water/raw/usgs/stat/`, so nothing was downloaded again**.
+345 of the 549 gauges with a flow record
+hold enough of the common window 1995–2025
+to fit one.
+
+**The method is not the one used for groundwater, on purpose.** Annual mean
+discharge is heavily right-skewed: two flood years carry the mean and a
+least-squares line then chases them, so an OLS slope on streamflow reports the
+wet years rather than the river. Sen's slope — the median of every pairwise
+slope — gives the magnitude, and the Mann-Kendall S statistic asks whether a
+monotonic direction exists at all. Groundwater depth is fitted with OLS
+deliberately, because that rule has to stay identical to the one `gwdb_bulk`
+applies at the parcel and a test fails if the two drift apart. Streamflow had
+no prior rule to match, so it got the right one.
+
+**Direction and magnitude are different questions.** A gauge can carry a steep
+Sen slope and no direction the test can see, which means its record is noisy,
+not that its river is falling. The clause reports both and says which is which.
+
+**The multiple-testing correction is the load-bearing part.**
+345 gauges tested at p < 0.05 would hand back about
+17 "trending" rivers out of noise alone.
+p-values are Benjamini-Hochberg corrected across every gauge at once and only
+q < 0.05 is called detectable, which leaves 19:
+17 falling and 2 rising. The declines are
+where Texas hydrology would put them — the Pedernales near Johnson City, the
+Guadalupe above Kerrville, the Sabinal, the Medina near Macdona, the Colorado
+at Bastrop.
+
+**Two guards the data forced.** A slope as a percent of the gauge's own median
+is withheld below 10 cfs: the Colorado at Robert Lee runs
+about 1 cfs inside the window, and −0.43 cfs/yr off that is −49%/yr —
+arithmetically true and completely misleading. And
+11 sites whose NAME names a canal, ditch, diversion,
+flume, aqueduct, wasteway or siphon are flagged, because what runs through a
+conveyance is an operator's decision rather than a basin's hydrology. The flag
+is stated to be name-based: USGS publishes no structure class here, so it is a
+prompt to check what the gauge measures, not an assertion about it.
+
+**Regulation is not distinguished at all.** USGS's site file carries no
+regulation flag and none is inferred. A gauge below a reservoir looks exactly
+like a free-flowing one in this store, and a trend there is a change in how the
+reservoir is operated. Every rendered clause says so rather than leaving the
+reader to assume the river was measured.
+
+**What it is not.** The trend is in the annual mean of daily means. A river can
+lose mean flow and hold its base flow, or the reverse; the day-of-year low-flow
+statistics in `flow_stats.json` answer that separately and sit beside this
+clause rather than inside it. And what runs past a gauge is already
+appropriated to the rights TCEQ lists — what an applicant could divert is a
+Water Availability Model question this store does not answer.
+
 ## Aquifer condition — what the county's observation wells measured the level doing
 
 **Source.** The `WaterLevels` table of the TWDB Groundwater Database,

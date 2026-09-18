@@ -1923,6 +1923,10 @@ def gauge_line(r: dict) -> str | None:
         span = f"{fl['from']}–{fl['to']}" if fl["from"] != fl["to"] else str(fl["from"])
         body = (f": median annual mean flow {fl['median_cfs']:,.0f} cfs over {fl['years']} complete water year{'s' if fl['years'] != 1 else ''} ({span}; "
                 f"lowest {fl['min_cfs']:,.0f}, highest {fl['max_cfs']:,.0f}; {fl['latest_year']}: {fl['latest_cfs']:,.0f})")
+        # WHAT THE RECORD HAS BEEN, THEN WHETHER IT IS CHANGING, THEN THE DRY
+        # YEARS — three different questions in that order. The trend clause sits
+        # before the day-of-year statistics because it says so in its own words.
+        body += gauges.trend_clause(g)
         body += flowstats.clause(g.get("no"), "the gauge")
     else:
         body = ": active, but no complete water year of daily flow in its record, so no flow figure"

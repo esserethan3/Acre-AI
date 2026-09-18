@@ -66,6 +66,13 @@ DATASETS = (   # key, label, store file, how the county is found
     ("dmr_outfalls", "outfalls with FY reported flow", "dmr_flows.json via outfalls", "county field"),
     ("permit_flow_outfalls", "outfalls with a design flow", "npdes_permits.json via outfalls", "county field"),
     ("gauges", "USGS stream gauges", "gauges.json", "point"),
+    # SEPARATE AGAIN, FOR THE SAME REASON AS THE WATER LEVELS. A county with a
+    # gauge is not a county that knows what its river is doing: most gauges hold
+    # too little of the common window to fit a trend, and most fitted gauges show
+    # no direction the Mann-Kendall test can detect once the false-discovery rate
+    # is applied across every gauge at once.
+    ("gauges_trend_fitted", "gauges holding enough record to fit a flow trend", "gauges.json", "point"),
+    ("gauges_trend_detectable", "gauges whose flow direction is detectable after FDR", "gauges.json", "point"),
     ("flood_gauges", "NWS flood-stage gauges", "flood_stages.json", "county field"),
     ("springs", "USGS springs", "springs.json", "county code"),
     ("swqm", "TCEQ SWQM stations", "swqm_stations.json", "county field"),
@@ -278,7 +285,13 @@ def count(cs: Counties) -> tuple[dict, dict]:
             add("permit_flow_outfalls", n)
     d = _load("gauges.json")
     for g in (d or {}).get("gauges", []):
-        add("gauges", cs.at(g.get("lat"), g.get("lon")))
+        n = cs.at(g.get("lat"), g.get("lon"))
+        add("gauges", n)
+        t = (g.get("flow") or {}).get("trend")
+        if t:
+            add("gauges_trend_fitted", n)
+            if t.get("detectable"):
+                add("gauges_trend_detectable", n)
     d = _load("flood_stages.json")
     for g in (d or {}).get("gauges", []):
         add("flood_gauges", cs.named(g.get("county")) or cs.at(g.get("lat"), g.get("lon")))

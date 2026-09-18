@@ -15764,6 +15764,96 @@ if _gwb is not None and _acm:
           f"{_acm['window'][1] - _acm['window'][0]} vs "
           f"{_gwb.TREND_MIN_N}/{_gwb.TREND_MIN_SPAN}/{_gwb.TREND_WINDOW_Y})")
 
+# ================================================================ streamflow trends: is the river carrying less than it used to
+# The gauge line already said what the river HAS carried. The trend says whether
+# that is changing, and every way to get it wrong is a way to overclaim: fitting
+# least squares to a skewed series so the flood years set the slope, calling
+# 345 gauges significant at p<0.05, dividing by a median of one cubic foot per
+# second, or reporting a canal's operating schedule as a basin's hydrology.
+print("streamflow trends")
+import importlib as _il_ga
+_ga = _il_ga.import_module("gauges")
+_gam = _ga.meta()
+_gdoc = _ga._load()
+_gall = _gdoc.get("gauges") or []
+_gfit = [g for g in _gall if ((g.get("flow") or {}).get("trend"))]
+_gdet = [g for g in _gfit if g["flow"]["trend"].get("detectable")]
+
+check(len(_gfit) >= 100, f"gauges hold a fitted flow trend ({len(_gfit)})")
+# THE METHOD IS THE NON-PARAMETRIC PAIR, AND THE STORE SAYS WHY. Least squares
+# on annual mean discharge reports the wet years, not the river.
+check("Sen" in (_gam.get("trend_rule") or "") and "Mann-Kendall" in (_gam.get("trend_rule") or ""),
+      "  fitted with Sen's slope and Mann-Kendall, not least squares")
+check("right-skewed" in (_gam.get("trend_rule") or ""),
+      "  and the store records why least squares is wrong for this series")
+
+# MULTIPLE TESTING. Without the correction this store would invent about
+# seventeen trending rivers out of noise; the check is that far fewer gauges are
+# called detectable than would clear an uncorrected p.
+_raw_p = [g for g in _gfit if g["flow"]["trend"]["p"] < 0.05]
+check(len(_gdet) <= len(_raw_p),
+      f"  fewer gauges are called detectable than clear an uncorrected p ({len(_gdet)} of {len(_raw_p)})")
+check(all(g["flow"]["trend"]["q"] >= g["flow"]["trend"]["p"] - 1e-9 for g in _gfit),
+      "  every q-value is at least its own p — Benjamini-Hochberg only ever raises it")
+check(all(g["flow"]["trend"]["detectable"] == (g["flow"]["trend"]["q"] < 0.05) for g in _gfit),
+      "  and 'detectable' means the q cleared the rate, not the p")
+check("Benjamini" in (_gam.get("multiple_testing") or ""),
+      "  with the correction named in the store")
+
+# A PERCENTAGE NEEDS A DENOMINATOR. The Colorado at Robert Lee runs about a
+# cubic foot per second; -0.43 cfs/yr off that is -49%/yr, true and useless.
+_badpct = [g["no"] for g in _gfit
+           if g["flow"]["trend"].get("pct_of_median_yr") is not None
+           and g["flow"]["trend"]["window_median_cfs"] < (_gam.get("pct_floor_cfs") or 10.0)]
+check(not _badpct, f"no percentage is quoted against a median below the floor ({_badpct[:5]})")
+_withheld = [g for g in _gfit if g["flow"]["trend"].get("pct_withheld_small_flow")]
+check(_withheld, f"  and the small-flow gauges are marked as withheld rather than dropped ({len(_withheld)})")
+
+# THE THREE THINGS THE CLAUSE MUST SAY.
+_ped = next((g for g in _gall if g["no"] == "08153500"), None)
+if _ped:
+    _pc = _ga.trend_clause(_ped)
+    check("falling" in _pc and "Sen's slope" in _pc and "Mann-Kendall" in _pc,
+          "the Pedernales clause names the direction, the slope and the test")
+    check("regulation is not distinguished" in _pc,
+          "  and says regulation is not distinguished, because USGS publishes no flag")
+    check("annual mean of daily means" in _pc and "base flow" in _pc,
+          "  and separates a mean-flow trend from a base-flow one")
+# A CONVEYANCE IS NOT A RIVER.
+_canal = next((g for g in _gall if g.get("name_names_a_conveyance")
+               and (g.get("flow") or {}).get("trend")), None)
+if _canal:
+    _cc = _ga.trend_clause(_canal)
+    check("CANAL, DITCH OR DIVERSION" in _cc and "operator's decision" in _cc,
+          "a conveyance-named site says its figure is an operating decision, not hydrology")
+check("by the site NAME" in (_gam.get("how_a_conveyance_is_flagged") or ""),
+      "  and the store says the flag is name-based, not a USGS classification")
+
+# AN UNDETECTABLE DIRECTION IS NOT A STEADY RIVER, and the clause must not let
+# a reader take it as one.
+_flat = next((g for g in _gfit if not g["flow"]["trend"]["detectable"]), None)
+if _flat:
+    _fc = _ga.trend_clause(_flat)
+    check("no detectable direction" in _fc and "not the same as a steady river" in _fc,
+          "a gauge with no detectable direction says so without implying the river is steady")
+
+# THE SITE LINE CARRIES IT.
+_gl = _slg.LINES["gauge"]({"location.lat": 30.28, "location.lon": -98.41}) or ""
+check("Sen's slope" in _gl or "no detectable direction" in _gl,
+      "the gauge site line carries the trend clause")
+
+# THE COVERAGE MEASURES NEST, and are not the same number — a county with a
+# gauge is not a county that knows what its river is doing.
+_ccp = os.path.join(_REPO, "data", "water", "county_coverage.json")
+if os.path.exists(_ccp):
+    with open(_ccp, encoding="utf-8") as _fh:
+        _ccd = json.load(_fh)
+    _pd = (_ccd.get("meta") or {}).get("per_dataset") or {}
+    _lad = [(_pd.get(k) or {}).get("counties", 0)
+            for k in ("gauges", "gauges_trend_fitted", "gauges_trend_detectable")]
+    check(_lad == sorted(_lad, reverse=True) and _lad[0] > _lad[2],
+          f"counties with a gauge >= with a fitted trend >= with a detectable one, and they differ ({_lad})")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

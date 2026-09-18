@@ -58,7 +58,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `gam_grids.json` | FRESH | a model's grid changes only when TWDB publishes a new version of that model, which is years apart per aquifer; several archives carry their own last-updated date | observed | — | 2026-09-17 | 1 | 365 |
 | `gam_models.json` | FRESH | edited as a model is revised or a new one is published; several rows carry their own last-updated date | observed | — | 2026-09-16 | 2 | 180 |
 | `gam_properties.json` | FRESH | these travel with the model itself — a model's properties change only when TWDB publishes a new version of that model, which is years apart per aquifer | observed | — | 2026-09-17 | 1 | 365 |
-| `gauges.json` | FRESH | sites are added and discontinued continuously | observed | — | 2026-09-15 | 3 | 180 |
+| `gauges.json` | FRESH | sites are added and discontinued continuously | observed | — | 2026-09-18 | 0 | 180 |
 | `gcd_directory.json` | FRESH | edited as districts change websites, adopt plans or are created | observed | — | 2026-09-17 | 1 | 180 |
 | `gw_contamination.json` | FRESH | the Groundwater Protection Committee reports annually | source states | — | 2026-09-16 | 2 | 180 |
 | `gw_pumpage.json` | FRESH | annual | observed | 2026-09-16 | 2026-09-16 | 2 | 90 |

@@ -6,7 +6,7 @@ Edwards (Balcones Fault Zone): GMA 10 declared it non-relevant for joint
 planning because the Authority is exempt from that process by statute. No
 adopted condition is not the same as no rules, and this is the rules.
 
-Three facts, and each is a different kind of fact:
+Four facts, and each is a different kind of fact:
 
   THE CAP is a closed pool, not a ceiling. 572,000 acre-feet a year under initial
   regular permits, which the rule fixes in BOTH directions -- "shall not exceed,
@@ -24,6 +24,16 @@ Three facts, and each is a different kind of fact:
   10-day average falls below it, and loosens only when ALL of them are back
   above. Restrictions arrive faster than they leave.
 
+  AND THE POOL IS ALREADY ISSUED. The Authority's own published Permit Holders
+  List accounts for 571,599.5 of the 572,000 acre-feet -- four hundred apart --
+  so "acquire existing rights" is not a theoretical route but the only one. That
+  register also carries the split that decides the question on a tract with a
+  history of irrigation: BASE irrigation groundwater must pass with the
+  ownership of the historically irrigated land, while unrestricted may be moved
+  to other land with the Authority's approval, and the county shares run from 48
+  percent base in Uvalde to 1 percent in Comal. Aggregates only -- no holder is
+  named anywhere in this project.
+
 The clause never says how much a particular tract could obtain. Nothing in the
 rules answers that: it depends on what rights are for sale.
 """
@@ -36,6 +46,7 @@ import re
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PATH = os.path.join(ROOT, "data", "water", "eaa_program.json")
+PERMITS = os.path.join(ROOT, "data", "water", "eaa_permits.json")
 
 
 @functools.lru_cache(maxsize=1)
@@ -48,8 +59,22 @@ def _load() -> tuple[dict, set]:
     return d, keys
 
 
+@functools.lru_cache(maxsize=1)
+def _register() -> dict:
+    """The Authority's published permit register, in aggregate.
+
+    Built by read_eaa_permits.py from the Permit Holders List's own CSV export,
+    with the holder names, permit numbers and entity numbers dropped at the row.
+    """
+    if not os.path.exists(PERMITS):
+        return {}
+    with open(PERMITS, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
 def reload() -> None:
     _load.cache_clear()
+    _register.cache_clear()
 
 
 def meta() -> dict:
@@ -62,6 +87,57 @@ def _key(s) -> str:
 
 def covers(county) -> bool:
     return _key(county) in _load()[1]
+
+
+def register_clause(county) -> str:
+    """How much of the closed pool is already issued, and how it is held.
+
+    Three facts, each doing different work. The pool is issued to within a few
+    hundred acre-feet, so "acquire existing rights" is not a theoretical route
+    but the only one. The county's own share says how much of it sits here.
+    And the base/unrestricted split says whether the irrigation water on a tract
+    with a history of irrigation is water that stays with the land -- base
+    irrigation groundwater must pass with the historically irrigated land -- or
+    water that may have been sold off it years ago.
+
+    It never says that a particular tract holds a permit. The register's place of
+    use is not read into this project at all.
+    """
+    d = _register()
+    # Gated on the Authority's own eight counties as well as on the register,
+    # because the "no permit listed here" sentence below says the Authority's
+    # plan reaches this county -- which is true of Caldwell and false of Travis.
+    if not d or not covers(county):
+        return ""
+    k = _key(county)
+    hit = next((c for c in d.get("by_county", {}) if _key(c) == k), None)
+    cap = d.get("against_the_statutory_cap") or {}
+    t = d["totals"]
+    head = (f"Of that pool, the Authority's own published Permit Holders List accounts for "
+            f"{t['authorized_acre_feet_per_year']:,.0f} acre-feet a year across "
+            f"{t['permits']:,} permits")
+    if cap:
+        head += (f", within {cap['difference_acre_feet_per_year']:,.0f} acre-feet of the "
+                 f"{cap['cap_acre_feet_per_year']:,} the rule fixes — it is issued, not waiting")
+    if hit is None:
+        return (f" · {head}. The register lists NO permit in this county, which is an observation "
+                f"about the register and not a statement that no Edwards water is used here: the "
+                f"Authority's plan reaches this county, and a tract here would be buying rights "
+                f"that sit elsewhere in the pool")
+    c = d["by_county"][hit]
+    uses = ", ".join(f"{u.lower()} {v['authorized_acre_feet_per_year']:,.0f}"
+                     for u, v in c["by_use"].items())
+    out = (f" · {head}, of which this county holds {c['authorized_acre_feet_per_year']:,.0f} "
+           f"acre-feet across {c['permits']:,} permits ({uses})")
+    if c["base_irrigation_acre_feet_per_year"] > 0:
+        share = c["base_irrigation_acre_feet_per_year"] / c["authorized_acre_feet_per_year"]
+        out += (f". {c['base_irrigation_acre_feet_per_year']:,.0f} acre-feet of the county's total "
+                f"({share:.0%}) is BASE irrigation groundwater, which rule 711.10(25) requires to "
+                f"pass with the ownership of the historically irrigated land; the rest is "
+                f"unrestricted and § 711.95(a) lets it be moved to other land with the Authority's "
+                f"approval. On a tract with a history of irrigation that is the question to ask "
+                f"first — whether the severable share went with a previous sale")
+    return out + ". Aggregates only; no holder is named in this project"
 
 
 def clause(county, gcd=None) -> str:
@@ -106,4 +182,5 @@ def clause(county, gcd=None) -> str:
             + f". The stage tightens when ANY one trigger's 10-day average falls below it and loosens only "
               f"when ALL are back above, so restrictions arrive faster than they leave. A permitted "
               f"acre-foot here is not an acre-foot in a drought (Authority rules, read from the document "
-              f"at {m['source_url']})")
+              f"at {m['source_url']})"
+            + register_clause(county))

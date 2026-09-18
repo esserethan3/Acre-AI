@@ -49,6 +49,7 @@ import soilwater                                                           # noq
 import districtorders                                                      # noqa: E402
 import districtfees                                                        # noqa: E402
 import eaaprogram                                                          # noqa: E402
+import pwsfacilities                                                       # noqa: E402
 import aquifercondition                                                     # noqa: E402
 import gwcontam
 import outfalls
@@ -2195,9 +2196,14 @@ def water_system_line(r: dict) -> str | None:
     loss audit, TWDB conservation reporting (conservation.py: the total GPCD
     the system reported, the goals it set for itself, the practices it
     reported implementing and which TWDB reports it must file) and UCMR
-    results. A mapped area is where a utility reports serving — never a
-    will-serve, an available-capacity figure or a tap; a reported GPCD is
-    municipal per-capita use and a GPCD goal is not a limit."""
+    results, and what that system OPERATES (pwsfacilities.py over
+    data/pws/facilities.json: active wells, intakes, plants and storage from
+    EPA SDWIS, and whether the system produces any water at all or buys
+    every drop from a named seller). A facility count is an inventory and
+    never a capacity — SDWIS carries no design flow. A mapped area is where
+    a utility reports serving — never a will-serve, an available-capacity
+    figure or a tap; a reported GPCD is municipal per-capita use and a GPCD
+    goal is not a limit."""
     lat, lon = r.get("location.lat"), r.get("location.lon")
     if lat is None or lon is None:
         return None
@@ -2216,20 +2222,27 @@ def water_system_line(r: dict) -> str | None:
     # a municipal utility district already operates in the county. Each store was
     # acquired, counted in the coverage matrix and read by nothing until the gap
     # inventory measured it (platform/docs/water-gaps.md).
+    # Each of these opens with a capital and ends with a full stop, so they chain
+    # cleanly with each other but NOT with the caller's text, which does not end
+    # in one. Without the stop the line read "...which this map does not settle
+    # Loving County holds 1 state-registered water district", two sentences run
+    # together at the join.
     _infra = (waterinfra.districts_clause(r.get("parcel.county"))
               + waterinfra.puc_clause(r.get("parcel.county"))
               + waterinfra.desal_clause(r.get("parcel.county"), lat, lon))
+    _infra = ("." + _infra) if _infra else ""
     if not areas:
         return (f"water system: the centroid lies outside every mapped public water system service area TWDB holds "
                 f"({m.get('features', 0):,} provisional boundar{'y' if m.get('features', 0) == 1 else 'ies'}, read {vint}) — no utility reports serving here on its own map; "
-                f"not evidence that none could{ccn_note}" + _infra)
+                f"not evidence that none could{ccn_note}"
+                + pwsfacilities.county_clause(r.get("parcel.county")) + _infra)
     parts = []
     for a in areas[:2]:
         s = pwsarea.system(a["pwsid"])
         facts = pwsarea.describe_system(s)
         when = f", boundary updated {a['updated']}" if a.get("updated") else ""
         flag = "" if a["active"] else " (TWDB flags the boundary inactive)"
-        parts.append(f"{a['pwsid']} {a['name']}{flag}{when}" + (f" — SDWIS: {facts}" if facts else " — no SDWIS inventory record read") + pwsrestrict.clause(a["pwsid"]) + waterloss.clause(a["pwsid"]) + conservation.clause(a["pwsid"]) + ucmrresults.clause(a["pwsid"]))
+        parts.append(f"{a['pwsid']} {a['name']}{flag}{when}" + (f" — SDWIS: {facts}" if facts else " — no SDWIS inventory record read") + pwsfacilities.clause(a["pwsid"]) + pwsrestrict.clause(a["pwsid"]) + waterloss.clause(a["pwsid"]) + conservation.clause(a["pwsid"]) + ucmrresults.clause(a["pwsid"]))
     more = f"; {len(areas) - 2} more overlapping area{'s' if len(areas) > 3 else ''} not listed" if len(areas) > 2 else ""
     sv = pwsarea.systems_meta().get("retrieved")
     return (f"water system: the centroid lies inside the mapped service area of {'; and of '.join(parts)}{more} "

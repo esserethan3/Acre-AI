@@ -129,6 +129,16 @@ stores:
     basis: undeclared
     recheck_days: 180
     builder: "python3 platform/bulk/read_eaa_program.py"
+  eaa_permits.json:
+    source: "Edwards Aquifer Authority Permit Holders List (the Authority's own CSV export)"
+    source_cadence: continuous
+    basis: undeclared
+    recheck_days: 90
+    builder: "python3 platform/bulk/read_eaa_permits.py --fetch"
+    note: >-
+      The register changes as permits are amended, transferred and severed, and
+      the page states no as-of date for the list itself. Ninety days is this
+      project's choice, not the source's.
   swp_2022.json:
     source: 2022 State Water Plan workbook
     one_off: true
@@ -180,6 +190,19 @@ stores:
     basis: observed
     recheck_days: 180
     builder: "python3 platform/bulk/build_floodstages.py"
+  pws/facilities.json:
+    source: "EPA SDWIS federal reporting via Envirofacts — WATER_SYSTEM_FACILITY, SERVICE_AREA and GEOGRAPHIC_AREA"
+    source_cadence: quarterly
+    basis: source states
+    basis_note: >-
+      EPA refreshes the SDWIS federal reporting extract on a quarterly reporting
+      cycle; the facility inventory changes as systems add and retire wells.
+    recheck_days: 120
+    builder: "python3 platform/bulk/build_pws_facilities.py --force"
+    note: >-
+      An inventory, never a capacity. SDWIS carries no design flow; the design
+      capacities sit in TCEQ's Drinking Water Viewer, which is reCAPTCHA-gated
+      with no bulk export and is recorded as a blocker rather than worked around.
   pws_restrictions.json:
     source: TCEQ public water system drought restrictions
     source_cadence: "as systems enter and leave restrictions"

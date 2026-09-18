@@ -163,10 +163,24 @@ DATASETS = (   # key, label, store file, how the county is found
      "NO adopted desired future condition and a statutory pool of rights and a critical-period programme "
      "govern instead", "eaa_program.json",
      "the counties the Authority's own TWDB-approved management plan names"),
+    ("eaa_permits_in_the_register", "of those, counties the Authority's published Permit Holders List "
+     "actually names on a permit — the pool is closed and essentially fully issued, so this counts where "
+     "the issued rights sit, not where water is available", "eaa_permits.json",
+     "the county the Authority's own register records on the permit"),
+    ("eaa_base_irrigation_held", "of those, counties holding BASE irrigation groundwater, which must pass "
+     "with the ownership of the historically irrigated land rather than being sold away from it",
+     "eaa_permits.json",
+     "the county the Authority's own register records on the permit"),
     ("dfc_non_relevant_via_district", "counties where an aquifer is declared NON-RELEVANT for joint "
      "planning by a designation that names the AUTHORITY rather than the county, so no condition was "
      "adopted for it", "dfc_county_conditions.json",
      "the counties the named authority's own published extent covers"),
+    ("pws_facility_systems", "active public water systems SDWIS holds a facility inventory for — how many "
+     "wells, plants and storage each operates. An inventory, never a capacity: SDWIS carries no design flow",
+     "pws/facilities.json", "SDWIS's own county_served on the system"),
+    ("pws_systems_that_only_buy", "of those, systems that operate NO source of their own and buy every drop "
+     "through a connection from another system, so whether a new load could be served is the seller's question",
+     "pws/facilities.json", "SDWIS's own county_served on the system"),
     ("sso_reported", "counties with a sanitary sewer overflow reported to TCEQ", "sso.json",
      "the county TCEQ recorded on the incident"),
     ("sso_capacity_related", "of those, with at least one from infiltration and inflow", "sso.json",
@@ -627,6 +641,23 @@ def count(cs: Counties) -> tuple[dict, dict]:
                 add("eaa_program_governs", n)
     else:
         notes["eaa_program_governs"] = "store absent"
+    # The register is a SECOND column against the programme's, not a refinement
+    # of it: the Authority's plan reaches eight counties and its register names
+    # seven. Caldwell is inside the Authority and holds no listed permit, which
+    # is a real finding about where the issued rights sit and would be erased by
+    # folding the two columns together.
+    eap = _load("eaa_permits.json")
+    if eap:
+        for c, rec in (eap.get("by_county") or {}).items():
+            n = cs.named(c)
+            if not n:
+                continue
+            add("eaa_permits_in_the_register", n)
+            if (rec.get("base_irrigation_acre_feet_per_year") or 0) > 0:
+                add("eaa_base_irrigation_held", n)
+    else:
+        for k in ("eaa_permits_in_the_register", "eaa_base_irrigation_held"):
+            notes[k] = "store absent"
     dcc = _load("dfc_county_conditions.json")
     if dcc:
         for c, rec in (dcc.get("counties") or {}).items():
@@ -647,6 +678,28 @@ def count(cs: Counties) -> tuple[dict, dict]:
         for k in ("dfc_county_scale_in_the_report", "dfc_area_wide_reaching_the_county",
                   "dfc_adopted_condition_does_not_bind", "dfc_non_relevant_via_district",
                   "dfc_flow_condition_in_the_report"):
+            notes[k] = "store absent"
+    # What the systems OPERATE, as against where they report serving. Counted
+    # per county from SDWIS's own county_served, so a system serving several
+    # counties is counted in each and the columns do not sum to a state total.
+    # _load resolves under data/water/; this store lives under data/pws/, which
+    # is the same estate and a different directory.
+    _pf = os.path.join(ROOT, "data", "pws", "facilities.json")
+    pfac = None
+    if os.path.exists(_pf):
+        with open(_pf, encoding="utf-8") as fh:
+            pfac = json.load(fh)
+    if pfac:
+        for county, rec in (pfac.get("by_county") or {}).items():
+            n = cs.named(county)
+            if not n:
+                continue
+            for _ in range(int(rec.get("systems") or 0)):
+                add("pws_facility_systems", n)
+            for _ in range(int(rec.get("systems_that_only_buy") or 0)):
+                add("pws_systems_that_only_buy", n)
+    else:
+        for k in ("pws_facility_systems", "pws_systems_that_only_buy"):
             notes[k] = "store absent"
     # Sanitary sewer overflows. The second column counts only counties with a
     # wet-weather (infiltration and inflow) overflow, because that is the only

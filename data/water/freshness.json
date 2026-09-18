@@ -3,7 +3,7 @@
   "built":"2026-09-18",
   "by_status":{
    "DERIVED":1,
-   "FRESH":39,
+   "FRESH":40,
    "NO_DATE":3,
    "ONE_OFF":5,
    "UNDECLARED":21
@@ -11,7 +11,7 @@
   "declarations":"data/water/freshness.yaml",
   "failures_read_from":"the fetchers' own manifests under data/water/raw/, which are not in git; where they are absent the failures recorded in this file at the last build are carried forward, so a checkout that never ran the fetchers reports the known gaps rather than none",
   "note":"published, retrieved and refreshed are three different dates and are never merged. A recheck interval is this platform's decision, not the source's promise.",
-  "stores":69
+  "stores":70
  },
  "stores":[
   {
@@ -631,6 +631,28 @@
    "version":"district-orders-1"
   },
   {
+   "age_days":0,
+   "basis":"observed",
+   "basis_note":"",
+   "builder":"python3 platform/bulk/ocr_mgmt_plans.py --build",
+   "bytes":19270,
+   "derived":false,
+   "failures":{},
+   "note":"",
+   "one_off":false,
+   "present":true,
+   "published":"",
+   "recheck_days":180,
+   "refreshed":"2026-09-18",
+   "retrieved":"2026-09-18",
+   "source":"the eight management plans that arrived as scans, read by OCR from the PDFs held here",
+   "source_cadence":"it turns over when a district files a new plan, which Texas Water Code 36.1072 puts on a five-year readoption cycle; a re-run is only needed when fetch_district_mgmt_plans.py holds a plan it could not read",
+   "status":"FRESH",
+   "store":"district_plan_ocr.json",
+   "superseded_by":"",
+   "version":"district-plan-ocr-1"
+  },
+  {
    "age_days":1,
    "basis":"observed",
    "basis_note":"",
@@ -921,7 +943,7 @@
    "basis":"derived",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_water_gaps.py",
-   "bytes":65727,
+   "bytes":67058,
    "derived":false,
    "failures":{},
    "note":"",
@@ -1524,7 +1546,7 @@
    "basis":"not a source \u2014 rebuild it whenever any store above is refreshed",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_water_county_coverage.py",
-   "bytes":388312,
+   "bytes":397492,
    "derived":true,
    "failures":{},
    "note":"",

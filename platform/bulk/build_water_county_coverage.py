@@ -142,6 +142,8 @@ DATASETS = (   # key, label, store file, how the county is found
      "district_mgmt_plans.json", "the counties the district directory records for the district"),
     ("district_rules_inside_the_plan", "of those, where the plan carries the district's own adopted rules",
      "district_mgmt_plans.json", "the counties the district directory records for the district"),
+    ("district_mgmt_plan_read_by_ocr", "counties whose district's plan arrived as a SCAN and was read by OCR",
+     "district_plan_ocr.json", "the counties the district directory records for the district"),
     ("sso_reported", "counties with a sanitary sewer overflow reported to TCEQ", "sso.json",
      "the county TCEQ recorded on the incident"),
     ("sso_capacity_related", "of those, with at least one from infiltration and inflow", "sso.json",
@@ -559,6 +561,29 @@ def count(cs: Counties) -> tuple[dict, dict]:
                     add("district_rules_inside_the_plan", n)
     else:
         notes["district_mgmt_plan_held"] = "store absent"
+    # A PLAN READ BY OCR IS COUNTED APART FROM ONE WHOSE TEXT LAYER WAS READ,
+    # and this column does not add to district_mgmt_plan_held. Eight plans
+    # arrived as scans whose text layer is a cover sheet -- Coastal Plains is
+    # 1,058 characters over 153 pages -- so their bodies had never been searched
+    # at all. OCR recovered them, but text a machine read off a picture is not
+    # the document's own text: tesseract misreads characters, and a rule number
+    # or a volume taken from here has been guessed at rather than read. The
+    # county is counted as one whose plan is now searchable, which is a
+    # different and weaker thing.
+    oc = _load("district_plan_ocr.json")
+    if oc:
+        dirn2 = _load("gcd_directory.json") or {}
+        counties_ocr = {d["name"]: ((d.get("overlay") or {}).get("counties") or [])
+                        for d in (dirn2.get("districts") or [])}
+        for name, r in (oc.get("districts") or {}).items():
+            if not r.get("read_by_ocr"):
+                continue
+            for c in counties_ocr.get(name, []):
+                n = cs.named(c)
+                if n:
+                    add("district_mgmt_plan_read_by_ocr", n)
+    else:
+        notes["district_mgmt_plan_read_by_ocr"] = "store absent"
     # Sanitary sewer overflows. The second column counts only counties with a
     # wet-weather (infiltration and inflow) overflow, because that is the only
     # cause here that is about capacity; a county full of grease blockages must

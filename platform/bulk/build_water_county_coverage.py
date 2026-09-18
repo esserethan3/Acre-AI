@@ -159,6 +159,10 @@ DATASETS = (   # key, label, store file, how the county is found
      "month of spring and stream discharge under a repeat of the drought of record — a different quantity "
      "from feet of drawdown and never summed with it", "dfc_county_conditions.json",
      "the county the report's own county-scale table names"),
+    ("eaa_program_governs", "counties inside the Edwards Aquifer Authority, where the Edwards (BFZ) has "
+     "NO adopted desired future condition and a statutory pool of rights and a critical-period programme "
+     "govern instead", "eaa_program.json",
+     "the counties the Authority's own TWDB-approved management plan names"),
     ("dfc_non_relevant_via_district", "counties where an aquifer is declared NON-RELEVANT for joint "
      "planning by a designation that names the AUTHORITY rather than the county, so no condition was "
      "adopted for it", "dfc_county_conditions.json",
@@ -615,6 +619,14 @@ def count(cs: Counties) -> tuple[dict, dict]:
     # county, one figure adopted for the whole area and attached to the county
     # under it, and a county the area's condition does not bind at all. Summing
     # them would say a county is covered three times over.
+    eaa = _load("eaa_program.json")
+    if eaa:
+        for c in ((eaa.get("meta") or {}).get("counties") or []):
+            n = cs.named(c)
+            if n:
+                add("eaa_program_governs", n)
+    else:
+        notes["eaa_program_governs"] = "store absent"
     dcc = _load("dfc_county_conditions.json")
     if dcc:
         for c, rec in (dcc.get("counties") or {}).items():

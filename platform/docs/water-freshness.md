@@ -13,7 +13,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | Status | Stores | Meaning |
 |---|---:|---|
 | NO_DATE | 3 | the store records no date to measure from |
-| UNDECLARED | 21 | no cadence established for the source yet — the interval is a default, not a finding |
+| UNDECLARED | 22 | no cadence established for the source yet — the interval is a default, not a finding |
 | FRESH | 40 | rechecked inside its interval |
 | ONE_OFF | 6 | a closed archive; never stale, only superseded |
 | DERIVED | 1 | built here from the other stores |
@@ -29,6 +29,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `disposal_wells.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-16 | 2 | 180 |
 | `district_fee_docs.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-17 | 1 | 180 |
 | `district_fees.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-17 | 1 | 180 |
+| `eaa_program.json` | UNDECLARED | irregular | undeclared | — | 2026-09-18 | 0 | 180 |
 | `gw_levels_county.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-18 | 0 | 180 |
 | `gwdb_chemistry.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-18 | 0 | 180 |
 | `gwdb_construction.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-16 | 2 | 180 |
@@ -105,7 +106,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 
 ## Cadences still to establish
 
-23 of 71. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
+24 of 72. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
 
 - `ccn_release.json` — PUC certificate of convenience and necessity releases
 - `district_fee_requests.json` — derived from district_fees.json and district_fee_docs.json; nothing is fetched or sent
@@ -113,6 +114,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 - `disposal_wells.json` — Railroad Commission injection and disposal wells
 - `district_fee_docs.json` — the districts' own websites, searched for a published fee schedule or fee order
 - `district_fees.json` — derived from the district rules documents already held (fetch_district_rules.py)
+- `eaa_program.json` — Edwards Aquifer Authority Rules (the Authority's own rules document)
 - `gw_levels_county.json` — TWDB Groundwater Database water levels, summarised per county and aquifer
 - `gwdb_chemistry.json` — TWDB Groundwater Database, full download
 - `gwdb_construction.json` — TWDB Groundwater Database, full download
@@ -150,6 +152,7 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 | `disposal_wells.json` | `python3 platform/bulk/build_disposal.py` |
 | `district_fee_docs.json` | `python3 platform/bulk/fetch_district_fee_docs.py` |
 | `district_fees.json` | `python3 platform/bulk/build_district_fees.py` |
+| `eaa_program.json` | `python3 platform/bulk/read_eaa_program.py` |
 | `gw_levels_county.json` | `python3 platform/bulk/build_gw_levels_county.py` |
 | `gwdb_chemistry.json` | `python3 platform/bulk/build_gwdb_chemistry.py` |
 | `gwdb_construction.json` | `python3 platform/bulk/build_gwdb_construction.py` |

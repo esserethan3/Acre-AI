@@ -123,6 +123,12 @@ stores:
     superseded_by: "the next round's explanatory reports; this store is derived from dfc_reports.json's retained texts and goes stale with them"
     basis: source states
     builder: "python3 platform/bulk/read_dfc_county_tables.py"
+  eaa_program.json:
+    source: "Edwards Aquifer Authority Rules (the Authority's own rules document)"
+    source_cadence: irregular
+    basis: undeclared
+    recheck_days: 180
+    builder: "python3 platform/bulk/read_eaa_program.py"
   swp_2022.json:
     source: 2022 State Water Plan workbook
     one_off: true

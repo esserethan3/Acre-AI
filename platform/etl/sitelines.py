@@ -48,6 +48,7 @@ import waterinfra                                                          # noq
 import soilwater                                                           # noqa: E402
 import districtorders                                                      # noqa: E402
 import districtfees                                                        # noqa: E402
+import eaaprogram                                                          # noqa: E402
 import aquifercondition                                                     # noqa: E402
 import gwcontam
 import outfalls
@@ -882,7 +883,14 @@ def groundwater_line(r: dict) -> str | None:
     brack = r.get("parcel.brackish_aquifer")
     if brack and str(brack).upper() != "NONE":
         bits.append(f"TWDB maps brackish water in the {brack} somewhere within this extent (BRACS) — the nearest measured TDS is the evidence line's, not this")
-    return " · ".join(bits) + " — TWDB and TCEQ boundaries; yield is a driller's question"
+    # AND WHERE THERE IS NO ADOPTED CONDITION BECAUSE AN AUTHORITY IS EXEMT from
+    # joint planning, what governs instead. The Edwards Aquifer Authority's eight
+    # counties have no desired future condition for the Edwards at all; they have
+    # a statutory pool of rights and a critical-period programme that cuts an
+    # authorised volume in drought, which is the part a permit figure alone hides.
+    _eaa = eaaprogram.clause(r.get("parcel.county"), gcd)
+    return (" · ".join(bits) + " — TWDB and TCEQ boundaries; yield is a driller's question"
+            + _eaa)
 
 
 # EPA drinking-water standards the evidence line compares against, read from

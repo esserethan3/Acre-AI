@@ -250,7 +250,9 @@ counties:
     url: https://maps.graysonappraisal.org/ORR_Export/GCAD_Export.zip
   Gregg:
     district: auto
-    url: https://gcad.org/wp-content/uploads/2025/07/2025_gcad_certified_real_appraisal_data.zip
+    note: the 2025/07 path answered 404 on 2026-09-18; taxroll_discover re-read gcad.org
+      the same day and found the same file under the district's sites/24 path (score 21)
+    url: https://gcad.org/wp-content/uploads/sites/24/2025/09/2025_gcad_certified_real_appraisal_data.zip
   Grimes:
     district: pacs_report
     note: the certified roll as a printed report, one block per account

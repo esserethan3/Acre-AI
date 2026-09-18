@@ -18412,6 +18412,106 @@ check(_pc["key_column"].startswith("legal description") and _pc["joined_by_legal
       and any(r["src"] == "pacs_nal" and r["date_kind"] == "cad_recorded_date" and r["id_raw"] == "2011-12345" and r["id_kind"] == "unverified" for r in _precs["K1"]["refs"])
       and _precs["~102"]["refs"][0].get("date_note") == "placeholder date",
       "deeds_refs: a PACS export with no id in common joins by the one-to-one legal line and says so; the sale row's parties stay under private keys; the recorded date is the district's word")
+# the PACS layout an export is cut at is the one its own header names; the layouts held only append fields, so the shared positions hold
+import pacs_layout as _pl
+_hd = "07/25/2025 09:49" + "BEE CAD 2025 CERTIFIED VALUES".ljust(40) + "2025" + "0001" + "<ALL>".ljust(10) + " " * 40 + "BEE COUNTY APPRAISAL DISTRICT".ljust(30) + "OPERATOR".ljust(20) + "8.50.2.11".ljust(10) + "8.0.0.30".ljust(10) + " " * 10 + " " * 50 + "\r\n"
+_hf = _pl.header_fields(_hd)
+check(len(_hd.rstrip("\r\n")) == 244 and _hf == {"run": "07/25/2025 09:49", "description": "BEE CAD 2025 CERTIFIED VALUES", "year": "2025", "supplement": "0001", "entity": "<ALL>", "office": "BEE COUNTY APPRAISAL DISTRICT", "pacs_version": "8.50.2.11", "export_version": "8.0.0.30", "value_option": ""}
+      and _pl.header_fields("x" * 144 + "jorozco@cameroncad.o" + "8.1.33.23 " + "8.0.0.33  " + " " * 60)["export_version"] == "8.0.0.33" and _pl.header_fields("")["export_version"] == ""
+      and _pl.layout_version("8.0.0.30") == "8.0.30" and _pl.layout_version("8.0.0.34") == "8.0.34" and _pl.layout_version("8.1.33.23") is None and _pl.layout_version("") is None and _pl.layout_version(None) is None,
+      "pacs_layout: the header's Export Version is read at columns 175–184 whatever fills the operator column, and 8.0.0.NN names layout 8.0.NN")
+_l22, _l30, _l31, _l33 = (_pl.load(v) for v in ("8.0.22", "8.0.30", "8.0.31", "8.0.33"))
+_d3033 = _pl.diff(_l30, _l33)
+# every field the tax-roll importer and the deeds reader cut, by the name each asks for
+_shared = ["prop_id", "geo_id", "prop_type_cd", "prop_val_yr", "hs_exempt", "legal_desc", "legal_desc2", "deed_book_id", "deed_book_page", "deed_dt", "deed_num", "market_value", "appraised_val", "assessed_val", "land_state_cd", "ag_use_val", "ag_market", "timber_use", "timber_market", "land_hstd_val", "land_non_hstd_val", "ex_exempt"]
+_k = lambda f: (f["name"], f["start"], f["len"])
+_agree = _pl.agree_on(_shared)
+check({"8.0.22", "8.0.30", "8.0.31", "8.0.33"} <= set(_pl.layouts()) and (_l22["record_length"], _l30["record_length"], _l31["record_length"], _l33["record_length"]) == (8997, 9247, 9262, 9659)
+      and [_k(f) for f in _l31["fields"][:len(_l30["fields"])]] == [_k(f) for f in _l30["fields"]] and [_k(f) for f in _l33["fields"][:len(_l31["fields"])]] == [_k(f) for f in _l31["fields"]]
+      and _pl.append_only(_l30, _l31) and _pl.append_only(_l31, _l33) and _d3033["moved"] == [] and _d3033["only_in_a"] == [] and _d3033["agree_through_column"] == 9247 and _d3033["first_differing_column"] == 9248 and _d3033["only_in_b"][0] == "pp_late_freeport_val"
+      and all(len(set(_agree[n].values())) == 1 for n in _shared) and max(v["8.0.22"][0] + v["8.0.22"][1] - 1 for v in _agree.values()) == 5407
+      and _l30["header_file"]["record_length"] == _l22["header_file"]["record_length"] == 244 and next(f for f in _l22["header_file"]["fields"] if f["name"] == "Export Version")["start"] == 175,
+      "pacs_layout: four layouts held (8.0.22 at 8,997 characters through 8.0.33 at 9,659); each later one begins with the last field for field where nothing was renamed; and all 22 fields the readers cut answer the SAME span in every version, the furthest ending at column 5,407")
+# 8.0.22 -> 8.0.30 is the case that is not append-only: the vendor retired eleven named fields to filler and renamed four IN PLACE, moving nothing
+_d2230 = _pl.diff(_l22, _l30)
+check(_pl.extends(_l22, _l30) and not _d2230["append_only"] and _d2230["spans_only_in_a"] == [] and _d2230["spans_added_past_the_end"] == 18
+      and len(_d2230["renamed_in_place"]) == 15 and sum(1 for r in _d2230["renamed_in_place"] if r["8.0.30"] == "filler") == 11
+      and {r["8.0.22"] for r in _d2230["renamed_in_place"] if r["8.0.30"] != "filler"} == {"dis_exempt", "dis_qualify_yr", "dis_prorate_begin", "dis_prorate_end"}
+      and all(m["name"].startswith("filler") for m in _d2230["moved"]) and all(_pl.extends(a, b) for a, b in zip((_l22, _l30, _l31), (_l30, _l31, _l33))),
+      "pacs_layout: the four layouts keep ONE FIELD GRID — 8.0.22's every span survives in 8.0.30, fifteen renamed in place (eleven to filler, dis_* to dstr_*) and eighteen added past the end; only filler occurrences shift, no named field moves")
+check(_pl.pick("8.0.22")[1] == "exact" and _pl.pick("8.0.22")[0]["record_length"] == 8997 and _pl.pick("8.0.30")[1] == "exact" and _pl.pick("8.0.31")[0]["version"] == "8.0.31"
+      and _pl.pick("8.0.34")[0]["version"] == "8.0.33" and _pl.pick("8.0.34")[1].startswith("older-held") and "field grid" in _pl.pick("8.0.34")[1]
+      and _pl.pick("8.0.10")[0] is None and _pl.pick("8.0.10")[1].startswith("none-held") and "older than every layout held" in _pl.pick("8.0.10")[1]
+      and _pl.pick(None)[0]["version"] == "8.0.33" and _pl.pick(None)[1].startswith("default"),
+      "pacs_layout: an export's own version is used when held, a newer export reads at the newest older layout (the one field grid measured, not assumed), an export older than every layout held is refused, no header means the default")
+# the vendor's document as a PDF: the row form pdftotext prints, including a multi-word name and the vendor's "filler" datatype
+_pr = lambda line: (lambda m: m.groups() if m else None)(_pl.PDF_ROW.match(line))
+check(_pr("prop_id                     int(12)                    1       12       12 Property ID")[:5] == ("prop_id", "int(12)", "1", "12", "12")
+      and _pr("Run Date / Time             char(16)                   1       16       16 Run Date and Time")[0] == "Run Date / Time"
+      and _pr("filler                      filler                  3582     3615       34 Filler")[:5] == ("filler", "filler", "3582", "3615", "34")
+      and _pr("ca_agent_zip_cass           char(4)                 3576     3579        4 Chief Appraiser Address Zip Cass")[2:5] == ("3576", "3579", "4")
+      and _pr("                                          Agent for ARB Documents (I.E. ARB Notice)") is None and _pr("Page 1 of 28") is None
+      and _pr("True Automation's                     Appraisal Transfer File Layout") is None,
+      "pacs_layout: the PDF row form reads a multi-word field name and the vendor's own 'filler' datatype, and passes over page furniture")
+check(_l22["source"].startswith("PACS Appraisal Export Layout 8.0.22") and "2/18/2020" in _l22["source"] and "Brazos" in _l22["source"] and "Hudspeth" in _l22["source"]
+      and len(_l22["fields"]) == 430 and all(b["start"] == a["start"] + a["len"] for a, b in zip(_l22["fields"], _l22["fields"][1:])),
+      "pacs_layout: the 8.0.22 layout read from the vendor's PDF names its version date and who posted it, and its 430 fields are contiguous end to end")
+# the vendor's spreadsheet converts, and a table with a gap or a disagreeing End column is refused
+import openpyxl as _oxl
+_lx = os.path.join(_dt, "layout.xlsx"); _lw = _oxl.Workbook(); _ls = _lw.active; _ls.title = "PACS File Layout"
+_ls.append([None, None, None, None, None, "Version Date: 1/1/2030"]); _ls.append([]); _ls.append(["File #1: Header File (APPRAISAL_HEADER.TXT) "]); _ls.append(["Short file name (APPR_HDR.TXT)"]); _ls.append([])
+_ls.append(["Field Name", "Datatype", "Start", "End", "Length", "Description"])
+for _f in _l30["header_file"]["fields"]:
+    _ls.append([_f["name"], _f["type"], str(_f["start"]), str(_f["start"] + _f["len"] - 1), str(_f["len"]), _f["desc"]])
+_ls.append([]); _ls.append(["File #2: Property (APPRAISAL_INFO.TXT)"]); _ls.append(["Programmer Note: words"]); _ls.append([])
+_ls.append(["Field Name", "Datatype", "Start", "End", "Length", "Description"])
+_ls.append(["prop_id", "int(12)", "1", "12", "12", "Property ID"]); _ls.append(["prop_type_cd", "char(5)", "13", "17", "5", "Property Type Code:\nR = Real"]); _ls.append(["deed_dt", "char(25)", "18", "42", "25", "Deed Date"])
+_ls.append([]); _ls.append(["File #3:  Property-Entity Association (APPRAISAL_ENTITY_INFO.TXT)"]); _lw.save(_lx)
+_lc = _pl.convert(_lx, "9.9.9", "a scratch district")
+_gi = _ls.max_row - 1                                            # the blank row that closes the property table: a gapped field goes in front of it
+_ls.insert_rows(_gi)
+for _j, _v in enumerate(["late", "char(1)", "44", "44", "1", "after a gap"], start=1):
+    _ls.cell(row=_gi, column=_j, value=_v)
+_lw.save(_lx)
+try:
+    _pl.convert(_lx, "9.9.9", "x"); _lgap = None
+except SystemExit as e:
+    _lgap = str(e)
+check(_lc["version"] == "9.9.9" and _lc["record_length"] == 42 and [f["name"] for f in _lc["fields"]] == ["prop_id", "prop_type_cd", "deed_dt"] and _lc["fields"][1]["desc"] == "Property Type Code: R = Real"
+      and "version date 1/1/2030" in _lc["source"] and "a scratch district" in _lc["source"] and _lc["header_file"]["record_length"] == 244 and _lgap and "gap" in _lgap,
+      "pacs_layout: the vendor's sheet converts to the JSON the readers cut by, with its version date and who posted it; a gap between fields is refused")
+# a 9,247-character 8.0.30 record reads its deed fields under the 8.0.30 layout and reads nothing under 8.0.33 (the defect the twelve counties had)
+_p30 = _pl.positions(_l30)
+def _rec30(**kw):
+    line = [" "] * 9247
+    for n, v in kw.items():
+        s0, ln = _p30[n]; line[s0 - 1:s0 - 1 + min(len(v), ln)] = list(v[:ln])
+    return "".join(line) + "\r\n"
+_line = _rec30(prop_id="000000000001", prop_type_cd="R", prop_val_yr="02025", geo_id="R00001", deed_book_id="435", deed_book_page="261", deed_dt="05151987", deed_num="2019-000324", legal_desc="ABS 1 SMITH, TRACT 5")
+_r30 = list(_dr.read_pacs_fixed(None, "Bee", layout=_l30, lines=iter([_line])))
+_r33 = list(_dr.read_pacs_fixed(None, "Bee", layout=_l33, lines=iter([_line])))
+check(len(_r30) == 1 and _r30[0].ref["book"] == "435" and _r30[0].ref["page"] == "261" and _r30[0].ref["date"] == "1987-05-15" and _r30[0].ref["date_kind"] == "cad_deed_date" and _r30[0].ref["id_raw"] == "2019-000324" and _r30[0].ref["id_kind"] == "deed_number"
+      and _r30[0].ids == {"prop_id": "000000000001", "geo_id": "R00001"} and _r30[0].legal == "ABS 1 SMITH, TRACT 5" and _r33 == [],
+      "deeds_refs: a 9,247-character 8.0.30 record is cut at the 8.0.30 positions and is not cut at all under a longer layout")
+# the header member in a zip names the layout; a zip without one falls to the default and says so; an older version than any held is refused with the sentence the ledger keeps
+_hz = os.path.join(_dt, "hdr.zip")
+with _zfd.ZipFile(_hz, "w") as _z:
+    _z.writestr("2025-07-25_000292_APPRAISAL_HEADER.TXT", _hd); _z.writestr("2025-07-25_000292_APPRAISAL_INFO.TXT", _line)
+_hl, _hn = _dr.pacs_layout_for(_dr.pacs_header(zip_path=_hz))
+_nz = os.path.join(_dt, "nohdr.zip")
+with _zfd.ZipFile(_nz, "w") as _z:
+    _z.writestr("APPRAISAL_INFO.TXT", _line)
+_nl, _nn = _dr.pacs_layout_for(_dr.pacs_header(zip_path=_nz))
+_ol, _on = _dr.pacs_layout_for(dict(_hf, export_version="8.0.0.10"))   # older than every layout held; 8.0.0.22 IS held, from the vendor's PDF
+_onl = _dr._no_layout("pacs_fixed", 10, _on)
+check(_hl["version"] == "8.0.30" and _hn["layout_match"] == "exact" and _hn["export_header"] == {"year": "2025", "supplement": "0001", "office": "BEE COUNTY APPRAISAL DISTRICT", "pacs_version": "8.50.2.11", "export_version": "8.0.0.30"} and _hn["layout_record_length"] == 9247
+      and "OPERATOR" not in json.dumps(_hn) and _dr.pacs_header(zip_path=_nz) is None and _nl["version"] == "8.0.33" and _nn["layout_match"].startswith("default") and _nn["export_header"] is None
+      and _ol is None and _onl["status"] == "no_layout_for_version" and _onl["export_layout_version"] == "8.0.10" and "8.0.0.10" in _onl["why"] and "Appraisal Export Layout - 8.0.10.xlsx" in _onl["why"]
+      and _dr.pacs_layout_for(dict(_hf, export_version="8.0.0.22"))[0]["version"] == "8.0.22",
+      "deeds_refs: the zip's own header picks the layout and the note keeps what it said (never the operator's name); no header means the default, said so; an older export is refused with the document that would unblock it, which is exactly what Hudspeth's 8.0.22 needed and now has")
+_nr = _dr.finish("Bee", "pacs_fixed", {}, {"accounts": 0, "rows_without_an_id": 0}, {"layout": "8.0.33", "layout_record_length": 9659, "layout_match": "exact"}, 10, _dt, 0.0)
+check(_nr["status"] == "no_rows_read" and "9,659" in _nr["why"] and "8.0.33" in _nr["why"] and not os.path.exists(os.path.join(_dt, "Bee.deeds.json")),
+      "deeds_refs: a county that reads no row says which layout's length no record reached, and writes nothing")
 # the clerk's row: the Harris page parsed, a deed of trust classified, the legal fields corroborating
 _hhtml = ('<span id="ctl00_ContentPlaceHolder1_ListView1_ctrl0_lblFileNo">RP-2018-276904</span> <span id="ctl00_ContentPlaceHolder1_ListView1_ctrl0_lblFileDate">06/21/2018</span> '
           '<a id="ctl00_ContentPlaceHolder1_ListView1_ctrl0_lnkdetailtest" href="#">W/D</a> <span id="ctl00_ContentPlaceHolder1_ListView1_ctrl0_lblVolNo"></span> <span id="ctl00_ContentPlaceHolder1_ListView1_ctrl0_lblPageNo"></span>'

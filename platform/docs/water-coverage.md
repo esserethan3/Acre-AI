@@ -1,4 +1,4 @@
-# Water data coverage — inventory and acquisition queue (2026-09-17)
+# Water data coverage — inventory and acquisition queue (2026-09-18)
 
 Two ledgers, kept apart on purpose. **Dataset coverage** (this page) says
 which water datasets ACRE holds, at what resolution, how many records, how
@@ -255,7 +255,32 @@ The per-county view — which of these stores hold records in each of the
     has 412 inventoried wells and no publishable level at all.
     8,283 wells fitted over 1996–2026.
 13. ~~Streamflow history and trend, the surface-water counterpart~~ — done
-    2026-09-18, and from the cached statistics batches, so nothing was re-downloaded. `gauges.json` holds 799 USGS gauges and `flow_stats.json` their
+    2026-09-18, and from the cached statistics batches, so nothing was re-downloaded.
+14. ~~Drought exposure over the whole record~~ — done 2026-09-18
+    (`data/water/drought_history.json`, clause on the `drought` line).
+15. **Reservoir storage trend — assessed and deliberately ranked below other
+    work, 2026-09-18.** The increment over what the reservoir line already says
+    would be a direction on annual median percent-full. Two things hold it back
+    and they were checked rather than assumed. The line already carries the
+    capacity-restatement guard, so the correction that would have justified this
+    is in place. And percent-full is storage over a capacity that itself moves:
+    **50 of 122 reservoirs have a stated conservation capacity that
+    changed by more than 2% across the record** (Alan Henry 115,937 → 96,207
+    acre-ft, B.A. Steinhagen 94,250 → 69,186). A trend in the ratio would be
+    part water and part re-survey for 50 of them, so the honest version
+    has to suppress or heavily qualify 41% of its own output. Worth doing, but
+    only alongside the storage series in acre-feet rather than the ratio — and
+    that needs the daily series re-fetched, since only the summary survived.
+16. Soil water-table depth and drainage class (carried forward from item 9)
+    once the soil pass retains the map-unit key. Still the clearest remaining
+    groundwater-adjacent gap, and the only one of these that needs the intake
+    chain to be idle.
+17. **Not revisited, and that is the correct answer rather than a gap.** The
+    TCEQ Drinking Water Viewer (#179) still sits behind the reCAPTCHA recorded
+    earlier, and the five district sites that refused remain refused. Nothing
+    was re-probed, because no new official publication or authorized access has
+    appeared since those blockers were documented. The WRAP download folder's
+    403 of 2026-09-18 joins that list; see `wam-simulation.md`. `gauges.json` holds 799 USGS gauges and `flow_stats.json` their
     day-of-year statistics, but nothing answers "is the river here carrying less
     than it used to". The annual-value series are public at the USGS service
     already used for groundwater. The comparison method is the one item 12

@@ -625,6 +625,35 @@ index cannot be retrieved from here by means the site permits — a bot
 challenge, a robots rule, a vendor login, or an office with no online index
 at all. 113 today, up from 75. Nothing is sent by code.
 
+### The fourth read: the site's own index of itself (2026-09-19)
+
+Thirty counties were still unresearched after the third read, and the shape of
+what was left said the remaining problem was navigation rather than absence:
+sixteen had a clerk page **that had been read** and said nothing about
+real-property recording, and eleven had no clerk page a crawl of the home page
+and a departments page could reach. A Texas county clerk is the recorder of
+real-property instruments by statute (Local Government Code 192.001), so
+neither of those is plausibly an office that does not record.
+
+A site that publishes a sitemap is publishing its own index of itself, and
+declaring it in robots.txt is an invitation to read it. Of the 30, **14 declare
+a sitemap** and **ten of those name a County Clerk page the third read never
+reached** — mostly CivicPlus sites whose department pages hang off numeric ids
+(`/181/County-Clerk`) that no link on the pages walked pointed at.
+
+The read follows the declaration: robots.txt first for a `Sitemap:` line, the
+two conventional paths only where a site declares none. Only pages the sitemap
+itself lists are fetched, and only those whose path names a county clerk — the
+parks page in the same sitemap is not opened, and **no URL is guessed**. Each
+page is then read by the same rules as the second and third reads, so the
+result merges through `merge_read` unchanged.
+
+All ten resolved: eight to a vendor class, one to `vendor_login`, one to
+`robots_disallow` once its host's rule was read. **Researched: 224 of 254 →
+234.** Twenty remain: their own sites, their own addresses and their own
+sitemaps have each been read and none carries a clerk link, or the host refused
+and was not asked again. Each names which.
+
 ## Matching rules
 
 - A clerk row is matched to a parcel **only** by the county-scoped instrument

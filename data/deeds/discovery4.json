@@ -1,0 +1,1033 @@
+{
+ "_about": "Fourth read of the counties still unresearched, from the sitemap the county's own site publishes \u2014 read from its robots.txt Sitemap: line where one is declared, and from the two conventional paths otherwise. Only pages the sitemap itself lists are fetched, and only those whose path names a county clerk: no URL is guessed. A host that refused an earlier read was not asked again. Nothing was submitted, no account was created.",
+ "counties": [
+  {
+   "candidates": [
+    {
+     "depth": 1,
+     "href": "https://www.co.andrews.tx.us/328/eRecording---Electronic-Filing-of-Offici",
+     "page": "https://www.co.andrews.tx.us/181/County-Clerk",
+     "text": "eRecording - Electronic Filing of Official Public Records",
+     "vendor": null
+    },
+    {
+     "depth": 1,
+     "href": "https://www.co.andrews.tx.us/322/Online-Official-Public-Records-Search",
+     "page": "https://www.co.andrews.tx.us/181/County-Clerk",
+     "text": "Online Official Public Records Search",
+     "vendor": null
+    }
+   ],
+   "clerk_names_recording": true,
+   "clerk_page": "https://www.co.andrews.tx.us/181/County-Clerk",
+   "clerk_page_final": "https://www.co.andrews.tx.us/181/County-Clerk",
+   "clerk_page_status": 200,
+   "clerk_pages": [
+    {
+     "final": "https://www.co.andrews.tx.us/181/County-Clerk",
+     "href": "https://www.co.andrews.tx.us/181/County-Clerk",
+     "names_recording": true,
+     "status": 200,
+     "text": "named by the county's own sitemap",
+     "words": [
+      "land records",
+      "official public record",
+      "real property",
+      "recording",
+      "records"
+     ]
+    }
+   ],
+   "county": "Andrews",
+   "error": null,
+   "fetched": "2026-09-19",
+   "fourth_pass": true,
+   "site": "https://www.co.andrews.tx.us/",
+   "site_final": "https://www.co.andrews.tx.us/",
+   "sitemap_declared": true,
+   "tried": [
+    {
+     "result": 200,
+     "url": "robots.txt",
+     "via": "sitemap declaration"
+    },
+    {
+     "result": 200,
+     "url": "https://www.co.andrews.tx.us/sitemap.xml",
+     "via": "sitemap"
+    }
+   ]
+  },
+  {
+   "candidates": [],
+   "clerk_names_recording": false,
+   "clerk_page": null,
+   "clerk_page_final": null,
+   "clerk_page_status": null,
+   "clerk_pages": [],
+   "county": "Aransas",
+   "error": null,
+   "fetched": "2026-09-19",
+   "fourth_pass": true,
+   "site": "https://www.aransascountytx.gov/",
+   "site_final": "https://www.aransascountytx.gov/",
+   "sitemap_declared": false,
+   "tried": [
+    {
+     "result": 200,
+     "url": "robots.txt",
+     "via": "sitemap declaration"
+    },
+    {
+     "result": 200,
+     "url": "https://www.aransascountytx.gov/sitemap.xml",
+     "via": "sitemap"
+    }
+   ]
+  },
+  {
+   "candidates": [],
+   "clerk_names_recording": false,
+   "clerk_page": null,
+   "clerk_page_final": null,
+   "clerk_page_status": null,
+   "clerk_pages": [],
+   "county": "Baylor",
+   "error": null,
+   "fetched": "2026-09-19",
+   "fourth_pass": true,
+   "site": "https://www.co.baylor.tx.us/",
+   "site_final": "https://www.co.baylor.tx.us/",
+   "sitemap_declared": false,
+   "tried": [
+    {
+     "result": "HTTPError: HTTP Error 404: Not Found",
+     "url": "robots.txt"
+    },
+    {
+     "result": "URLError: <urlopen error [Errno 104] Connection reset by peer>",
+     "url": "https://www.co.baylor.tx.us/sitemap.xml",
+     "via": "sitemap"
+    }
+   ]
+  },
+  {
+   "candidates": [
+    {
+     "depth": 1,
+     "href": "https://bowiecountytx-web.tylerhost.net/web",
+     "page": "https://www.bowiecounty.org/1210/County-Clerk",
+     "text": "Real Property/Public Record Search/Marriage Application",
+     "vendor": "tyler_eagleweb"
+    },
+    {
+     "depth": 1,
+     "href": "https://www.bowiecounty.org/DocumentCenter/View/510/2024-Real-Property-Fees-PDF",
+     "page": "https://www.bowiecounty.org/1210/County-Clerk",
+     "text": "2024 Real Property Fees (PDF)",
+     "vendor": null
+    },
+    {
+     "depth": 1,
+     "href": "https://bowiecountytx-web.tylerhost.net/web/wizard/WIZARD199S6",
+     "page": "https://www.bowiecounty.org/1210/County-Clerk",
+     "text": "Marriage Application Website",
+     "vendor": "tyler_eagleweb"
+    },
+    {
+     "depth": 1,
+     "href": "https://bowiecountytx-web.tylerhost.net/web/user/disclaimer",
+     "page": "https://www.bowiecounty.org/1210/County-Clerk",
+     "text": "Marriage License Information Website",
+     "vendor": "tyler_eagleweb"
+    }
+   ],
+   "clerk_names_recording": true,
+   "clerk_page": "https://www.bowiecounty.org/1210/County-Clerk",
+   "clerk_page_final": "https://www.bowiecounty.org/1210/County-Clerk",
+   "clerk_page_status": 200,
+   "clerk_pages": [
+    {
+     "final": "https://www.bowiecounty.org/1210/County-Clerk",
+     "href": "https://www.bowiecounty.org/1210/County-Clerk",
+     "names_recording": true,
+     "status": 200,
+     "text": "named by the county's own sitemap",
+     "words": [
+      "real property",
+      "recording",
+      "records"
+     ]
+    }
+   ],
+   "county": "Bowie",
+   "error": null,
+   "fetched": "2026-09-19",
+   "fourth_pass": true,
+   "site": "https://www.bowiecounty.org/",
+   "site_final": "https://www.bowiecounty.org/",
+   "sitemap_declared": true,
+   "tried": [
+    {
+     "result": 200,
+     "url": "robots.txt",
+     "via": "sitemap declaration"
+    },
+    {
+     "result": 200,
+     "url": "https://www.bowiecounty.org/sitemap.xml",
+     "via": "sitemap"
+    }
+   ]
+  },
+  {
+   "candidates": [],
+   "clerk_pages": [],
+   "county": "Brazoria",
+   "error": "carried forward, not asked again: carried forward, not asked again: carried forward, not asked again: HTTPError: HTTP Error 403: Forbidden",
+   "fetched": "2026-09-19",
+   "fourth_pass": true,
+   "site": "https://www.brazoriacountytx.gov",
+   "tried": []
+  },
+  {
+   "candidates": [
+    {
+     "depth": 1,
+     "href": "https://comal.landrecordsonline.com/",
+     "page": "https://www.comalcounty.gov/202/County-Clerk",
+     "text": "Land Records Online",
+     "vendor": null
+    }
+   ],
+   "clerk_names_recording": true,
+   "clerk_page": "https://www.comalcounty.gov/202/County-Clerk",
+   "clerk_page_final": "https://www.comalcounty.gov/202/County-Clerk",
+   "clerk_page_status": 200,
+   "clerk_pages": [
+    {
+     "final": "https://www.comalcounty.gov/202/County-Clerk",
+     "href": "https://www.comalcounty.gov/202/County-Clerk",
+     "names_recording": true,
+     "status": 200,
+     "text": "named by the county's own sitemap",
+     "words": [
+      "land records",
+      "recording",
+      "records"
+     ]
+    }
+   ],
+   "county": "Comal",
+   "error": null,
+   "fetched": "2026-09-19",
+   "fourth_pass": true,
+   "site": "https://www.comalcounty.gov/",
+   "site_final": "https://www.comalcounty.gov/",
+   "sitemap_declared": true,
+   "tried": [
+    {
+     "result": 200,
+     "url": "robots.txt",
+     "via": "sitemap declaration"
+    },
+    {
+     "result": 200,
+     "url": "https://www.comalcounty.gov/sitemap.xml",
+     "via": "sitemap"
+    }
+   ]
+  },
+  {
+   "candidates": [
+    {
+     "depth": 1,
+     "href": "https://www.edoctecinc.com/Comanche",
+     "page": "https://www.comanchecountytx.gov/199/County-Clerk",
+     "text": "County Clerk Land Records Link",
+     "vendor": "edoc"
+    }
+   ],
+   "clerk_names_recording": true,
+   "clerk_page": "https://www.comanchecountytx.gov/199/County-Clerk",
+   "clerk_page_final": "https://www.comanchecountytx.gov/199/County-Clerk",
+   "clerk_page_status": 200,
+   "clerk_pages": [
+    {
+     "final": "https://www.comanchecountytx.gov/199/County-Clerk",
+     "href": "https://www.comanchecountytx.gov/199/County-Clerk",
+     "names_recording": true,
+     "status": 200,
+     "text": "named by the county's own sitemap",
+     "words": [
+      "land records",
+      "recording"
+     ]
+    }
+   ],
+   "county": "Comanche",
+   "error": null,
+   "fetched": "2026-09-19",
+   "fourth_pass": true,
+   "site": "https://www.comanchecountytx.gov/",
+   "site_final": "https://www.comanchecountytx.gov/",
+   "sitemap_declared": true,
+   "tried": [
+    {
+     "result": 200,
+     "url": "robots.txt",
+     "via": "sitemap declaration"
+    },
+    {
+     "result": 200,
+     "url": "https://www.comanchecountytx.gov/sitemap.xml",
+     "via": "sitemap"
+    }
+   ]
+  },
+  {
+   "candidates": [],
+   "clerk_pages": [],
+   "county": "Delta",
+   "error": "carried forward, not asked again: carried forward, not asked again: carried forward, not asked again: HTTPError: HTTP Error 403: Forbidden",
+   "fetched": "2026-09-19",
+   "fourth_pass": true,
+   "site": "https://www.deltacountytx.com",
+   "tried": []
+  },
+  {
+   "candidates": [],
+   "clerk_names_recording": false,
+   "clerk_page": null,
+   "clerk_page_final": null,
+   "clerk_page_status": null,
+   "clerk_pages": [],
+   "county": "Duval",
+   "error": null,
+   "fetched": "2026-09-19",
+   "fourth_pass": true,
+   "site": "https://www.co.duval.tx.us/",
+   "site_final": "https://www.co.duval.tx.us/",
+   "sitemap_declared": false,
+   "tried": [
+    {
+     "result": "HTTPError: HTTP Error 404: Not Found",
+     "url": "robots.txt"
+    },
+    {
+     "result": "HTTPError: HTTP Error 404: Not Found",
+     "url": "https://www.co.duval.tx.us/sitemap.xml",
+     "via": "sitemap"
+    }
+   ]
+  },
+  {
+   "candidates": [
+    {
+     "depth": 1,
+     "href": "https://www.ectorcountytx.gov/186/Real-Property",
+     "page": "https://www.ectorcountytx.gov/172/County-Clerk",
+     "text": "Real Property",
+     "vendor": null
+    },
+    {
+     "depth": 1,
+     "href": "https://ectorcountytx-web.tylerhost.net/web/user/disclaimer",
+     "page": "https://www.ectorcountytx.gov/172/County-Clerk",
+     "text": "Land Records Portal",
+     "vendor": "tyler_eagleweb"
+    }
+   ],
+   "clerk_names_recording": true,
+   "clerk_page": "https://www.ectorcountytx.gov/172/County-Clerk",
+   "clerk_page_final": "https://www.ectorcountytx.gov/172/County-Clerk",
+   "clerk_page_status": 200,
+   "clerk_pages": [
+    {
+     "final": "https://www.ectorcountytx.gov/172/County-Clerk",
+     "href": "https://www.ectorcountytx.gov/172/County-Clerk",
+     "names_recording": true,
+     "status": 200,
+     "text": "named by the county's own sitemap",
+     "words": [
+      "land records",
+      "real property",
+      "records"
+     ]
+    }
+   ],
+   "county": "Ector",
+   "error": null,
+   "fetched": "2026-09-19",
+   "fourth_pass": true,
+   "site": "https://www.ectorcountytx.gov/",
+   "site_final": "https://www.ectorcountytx.gov/",
+   "sitemap_declared": true,
+   "tried": [
+    {
+     "result": 200,
+     "url": "robots.txt",
+     "via": "sitemap declaration"
+    },
+    {
+     "result": 200,
+     "url": "https://www.ectorcountytx.gov/sitemap.xml",
+     "via": "sitemap"
+    }
+   ]
+  },
+  {
+   "candidates": [],
+   "clerk_names_recording": false,
+   "clerk_page": null,
+   "clerk_page_final": null,
+   "clerk_page_status": null,
+   "clerk_pages": [],
+   "county": "Edwards",
+   "error": null,
+   "fetched": "2026-09-19",
+   "fourth_pass": true,
+   "site": "https://www.co.edwards.tx.us/",
+   "site_final": "https://www.co.edwards.tx.us/",
+   "sitemap_declared": false,
+   "tried": [
+    {
+     "result": "HTTPError: HTTP Error 404: Not Found",
+     "url": "robots.txt"
+    },
+    {
+     "result": "HTTPError: HTTP Error 404: Not Found",
+     "url": "https://www.co.edwards.tx.us/sitemap.xml",
+     "via": "sitemap"
+    }
+   ]
+  },
+  {
+   "candidates": [],
+   "clerk_names_recording": false,
+   "clerk_page": null,
+   "clerk_page_final": null,
+   "clerk_page_status": null,
+   "clerk_pages": [],
+   "county": "Erath",
+   "error": null,
+   "fetched": "2026-09-19",
+   "fourth_pass": true,
+   "site": "https://www.erathcounty.com",
+   "site_final": "https://www.erathcounty.com",
+   "sitemap_declared": true,
+   "tried": [
+    {
+     "result": 200,
+     "url": "robots.txt",
+     "via": "sitemap declaration"
+    },
+    {
+     "result": 200,
+     "url": "https://www.erathcounty.com/sitemap.xml",
+     "via": "sitemap"
+    }
+   ]
+  },
+  {
+   "candidates": [],
+   "clerk_pages": [],
+   "county": "Galveston",
+   "error": "carried forward, not asked again: carried forward, not asked again: carried forward, not asked again: HTTPError: HTTP Error 403: Forbidden",
+   "fetched": "2026-09-19",
+   "fourth_pass": true,
+   "site": "https://www.galcotax.com",
+   "tried": []
+  },
+  {
+   "candidates": [],
+   "clerk_names_recording": false,
+   "clerk_page": null,
+   "clerk_page_final": null,
+   "clerk_page_status": null,
+   "clerk_pages": [],
+   "county": "Gray",
+   "error": null,
+   "fetched": "2026-09-19",
+   "fourth_pass": true,
+   "site": "https://www.co.gray.tx.us/",
+   "site_final": "https://www.co.gray.tx.us/",
+   "sitemap_declared": false,
+   "tried": [
+    {
+     "result": "HTTPError: HTTP Error 404: Not Found",
+     "url": "robots.txt"
+    },
+    {
+     "result": "HTTPError: HTTP Error 404: Not Found",
+     "url": "https://www.co.gray.tx.us/sitemap.xml",
+     "via": "sitemap"
+    }
+   ]
+  },
+  {
+   "candidates": [],
+   "clerk_names_recording": false,
+   "clerk_page": null,
+   "clerk_page_final": null,
+   "clerk_page_status": null,
+   "clerk_pages": [],
+   "county": "Hale",
+   "error": null,
+   "fetched": "2026-09-19",
+   "fourth_pass": true,
+   "site": "https://www.halecounty.org/",
+   "site_final": "https://www.halecounty.org/",
+   "sitemap_declared": false,
+   "tried": [
+    {
+     "result": 200,
+     "url": "robots.txt",
+     "via": "sitemap declaration"
+    },
+    {
+     "result": "HTTPError: HTTP Error 404: Not Found",
+     "url": "https://www.halecounty.org/sitemap.xml",
+     "via": "sitemap"
+    }
+   ]
+  },
+  {
+   "candidates": [],
+   "clerk_names_recording": false,
+   "clerk_page": null,
+   "clerk_page_final": null,
+   "clerk_page_status": null,
+   "clerk_pages": [],
+   "county": "Hansford",
+   "error": null,
+   "fetched": "2026-09-19",
+   "fourth_pass": true,
+   "site": "https://www.co.hansford.tx.us/",
+   "site_final": "https://www.co.hansford.tx.us/",
+   "sitemap_declared": false,
+   "tried": [
+    {
+     "result": "HTTPError: HTTP Error 404: Page not found.",
+     "url": "robots.txt"
+    },
+    {
+     "result": "HTTPError: HTTP Error 404: Page not found.",
+     "url": "https://www.co.hansford.tx.us/sitemap.xml",
+     "via": "sitemap"
+    }
+   ]
+  },
+  {
+   "candidates": [],
+   "clerk_names_recording": false,
+   "clerk_page": null,
+   "clerk_page_final": null,
+   "clerk_page_status": null,
+   "clerk_pages": [],
+   "county": "Haskell",
+   "error": null,
+   "fetched": "2026-09-19",
+   "fourth_pass": true,
+   "site": "https://www.haskellcountytx.gov/",
+   "site_final": "https://www.haskellcountytx.gov/",
+   "sitemap_declared": false,
+   "tried": [
+    {
+     "result": "URLError: <urlopen error [Errno 104] Connection reset by peer>",
+     "url": "robots.txt"
+    },
+    {
+     "result": "HTTPError: HTTP Error 404: Not Found",
+     "url": "https://www.haskellcountytx.gov/sitemap.xml",
+     "via": "sitemap"
+    }
+   ]
+  },
+  {
+   "candidates": [
+    {
+     "depth": 1,
+     "href": "https://howardcountytx-web.tylerhost.net/web/user/disclaimer",
+     "page": "https://www.co.howard.tx.us/1208/County-Clerk",
+     "text": "Howard County Clerk Self-Service Website",
+     "vendor": "tyler_eagleweb"
+    }
+   ],
+   "clerk_names_recording": true,
+   "clerk_page": "https://www.co.howard.tx.us/1208/County-Clerk",
+   "clerk_page_final": "https://www.co.howard.tx.us/1208/County-Clerk",
+   "clerk_page_status": 200,
+   "clerk_pages": [
+    {
+     "final": "https://www.co.howard.tx.us/1208/County-Clerk",
+     "href": "https://www.co.howard.tx.us/1208/County-Clerk",
+     "names_recording": true,
+     "status": 200,
+     "text": "named by the county's own sitemap",
+     "words": [
+      "real property",
+      "recording",
+      "records"
+     ]
+    }
+   ],
+   "county": "Howard",
+   "error": null,
+   "fetched": "2026-09-19",
+   "fourth_pass": true,
+   "site": "https://www.co.howard.tx.us/",
+   "site_final": "https://www.co.howard.tx.us/",
+   "sitemap_declared": true,
+   "tried": [
+    {
+     "result": 200,
+     "url": "robots.txt",
+     "via": "sitemap declaration"
+    },
+    {
+     "result": 200,
+     "url": "https://www.co.howard.tx.us/sitemap.xml",
+     "via": "sitemap"
+    }
+   ]
+  },
+  {
+   "candidates": [
+    {
+     "depth": 1,
+     "href": "https://public.lgsonlinesolutions.com/ors.html",
+     "page": "https://www.co.irion.tx.us/1193/County-Clerk",
+     "text": "Property Record Search Information Page",
+     "vendor": "lgs"
+    }
+   ],
+   "clerk_names_recording": true,
+   "clerk_page": "https://www.co.irion.tx.us/1193/County-Clerk",
+   "clerk_page_final": "https://www.co.irion.tx.us/1193/County-Clerk",
+   "clerk_page_status": 200,
+   "clerk_pages": [
+    {
+     "final": "https://www.co.irion.tx.us/1193/County-Clerk",
+     "href": "https://www.co.irion.tx.us/1193/County-Clerk",
+     "names_recording": true,
+     "status": 200,
+     "text": "named by the county's own sitemap",
+     "words": [
+      "records"
+     ]
+    }
+   ],
+   "county": "Irion",
+   "error": null,
+   "fetched": "2026-09-19",
+   "fourth_pass": true,
+   "site": "https://www.co.irion.tx.us/",
+   "site_final": "https://www.co.irion.tx.us/",
+   "sitemap_declared": true,
+   "tried": [
+    {
+     "result": 200,
+     "url": "robots.txt",
+     "via": "sitemap declaration"
+    },
+    {
+     "result": 200,
+     "url": "https://www.co.irion.tx.us/sitemap.xml",
+     "via": "sitemap"
+    }
+   ]
+  },
+  {
+   "candidates": [],
+   "clerk_names_recording": false,
+   "clerk_page": null,
+   "clerk_page_final": null,
+   "clerk_page_status": null,
+   "clerk_pages": [],
+   "county": "Jack",
+   "error": null,
+   "fetched": "2026-09-19",
+   "fourth_pass": true,
+   "site": "https://www.jackcounty.com",
+   "site_final": "https://www.jackcounty.com",
+   "sitemap_declared": true,
+   "tried": [
+    {
+     "result": 200,
+     "url": "robots.txt",
+     "via": "sitemap declaration"
+    },
+    {
+     "result": 200,
+     "url": "https://www.jackcounty.com/sitemap.xml",
+     "via": "sitemap"
+    }
+   ]
+  },
+  {
+   "candidates": [],
+   "clerk_names_recording": false,
+   "clerk_page": null,
+   "clerk_page_final": null,
+   "clerk_page_status": null,
+   "clerk_pages": [],
+   "county": "Kenedy",
+   "error": null,
+   "fetched": "2026-09-19",
+   "fourth_pass": true,
+   "site": "https://www.kenedycountytx.gov",
+   "site_final": "https://www.kenedycountytx.gov",
+   "sitemap_declared": false,
+   "tried": [
+    {
+     "result": "HTTPError: HTTP Error 404: Not Found",
+     "url": "robots.txt"
+    },
+    {
+     "result": "URLError: <urlopen error [Errno 104] Connection reset by peer>",
+     "url": "https://www.kenedycountytx.gov/sitemap.xml",
+     "via": "sitemap"
+    }
+   ]
+  },
+  {
+   "candidates": [],
+   "clerk_names_recording": false,
+   "clerk_page": null,
+   "clerk_page_final": null,
+   "clerk_page_status": null,
+   "clerk_pages": [],
+   "county": "Lubbock",
+   "error": null,
+   "fetched": "2026-09-19",
+   "fourth_pass": true,
+   "site": "https://www.lubbockcounty.gov/",
+   "site_final": "https://www.lubbockcounty.gov/",
+   "sitemap_declared": false,
+   "tried": [
+    {
+     "result": 200,
+     "url": "robots.txt",
+     "via": "sitemap declaration"
+    },
+    {
+     "result": "HTTPError: HTTP Error 404: Not Found",
+     "url": "https://www.lubbockcounty.gov/sitemap.xml",
+     "via": "sitemap"
+    }
+   ]
+  },
+  {
+   "candidates": [],
+   "clerk_names_recording": false,
+   "clerk_page": null,
+   "clerk_page_final": null,
+   "clerk_page_status": null,
+   "clerk_pages": [],
+   "county": "Maverick",
+   "error": null,
+   "fetched": "2026-09-19",
+   "fourth_pass": true,
+   "site": "https://co.maverick.tx.us/",
+   "site_final": "https://co.maverick.tx.us/",
+   "sitemap_declared": true,
+   "tried": [
+    {
+     "result": 200,
+     "url": "robots.txt",
+     "via": "sitemap declaration"
+    },
+    {
+     "result": 200,
+     "url": "https://co.maverick.tx.us/sitemap.xml",
+     "via": "sitemap"
+    }
+   ]
+  },
+  {
+   "candidates": [],
+   "clerk_names_recording": false,
+   "clerk_page": null,
+   "clerk_page_final": null,
+   "clerk_page_status": null,
+   "clerk_pages": [],
+   "county": "Pecos",
+   "error": null,
+   "fetched": "2026-09-19",
+   "fourth_pass": true,
+   "site": "https://www.co.pecos.tx.us/?doing_wp_cron=1789829827.7665219306945800781250",
+   "site_final": "https://www.co.pecos.tx.us/?doing_wp_cron=1789829827.7665219306945800781250",
+   "sitemap_declared": true,
+   "tried": [
+    {
+     "result": 200,
+     "url": "robots.txt",
+     "via": "sitemap declaration"
+    },
+    {
+     "result": 200,
+     "url": "https://www.co.pecos.tx.us/wp-sitemap.xml",
+     "via": "sitemap"
+    }
+   ]
+  },
+  {
+   "candidates": [
+    {
+     "depth": 1,
+     "href": "https://www.polktx.gov/FormCenter/County-Clerk-5/Clerk-Search-Real-Property-47",
+     "page": "https://www.polktx.gov/306/County-Clerk",
+     "text": "Real Property",
+     "vendor": null
+    }
+   ],
+   "clerk_names_recording": true,
+   "clerk_page": "https://www.polktx.gov/306/County-Clerk",
+   "clerk_page_final": "https://www.polktx.gov/306/County-Clerk",
+   "clerk_page_status": 200,
+   "clerk_pages": [
+    {
+     "final": "https://www.polktx.gov/306/County-Clerk",
+     "href": "https://www.polktx.gov/306/County-Clerk",
+     "names_recording": true,
+     "status": 200,
+     "text": "named by the county's own sitemap",
+     "words": [
+      "real property",
+      "recording",
+      "records"
+     ]
+    },
+    {
+     "final": "https://www.polktx.gov/308/Court-Information---County-Clerk",
+     "href": "https://www.polktx.gov/308/Court-Information---County-Clerk",
+     "names_recording": true,
+     "status": 200,
+     "text": "named by the county's own sitemap",
+     "words": [
+      "records"
+     ]
+    }
+   ],
+   "county": "Polk",
+   "error": null,
+   "fetched": "2026-09-19",
+   "fourth_pass": true,
+   "site": "https://www.polktx.gov/",
+   "site_final": "https://www.polktx.gov/",
+   "sitemap_declared": true,
+   "tried": [
+    {
+     "result": 200,
+     "url": "robots.txt",
+     "via": "sitemap declaration"
+    },
+    {
+     "result": 200,
+     "url": "https://www.polktx.gov/sitemap.xml",
+     "via": "sitemap"
+    }
+   ]
+  },
+  {
+   "candidates": [],
+   "clerk_names_recording": false,
+   "clerk_page": null,
+   "clerk_page_final": null,
+   "clerk_page_status": null,
+   "clerk_pages": [],
+   "county": "Presidio",
+   "error": null,
+   "fetched": "2026-09-19",
+   "fourth_pass": true,
+   "site": "https://www.co.presidio.tx.us/",
+   "site_final": "https://www.co.presidio.tx.us/",
+   "sitemap_declared": false,
+   "tried": [
+    {
+     "result": "HTTPError: HTTP Error 404: Not Found",
+     "url": "robots.txt"
+    },
+    {
+     "result": "HTTPError: HTTP Error 404: Not Found",
+     "url": "https://www.co.presidio.tx.us/sitemap.xml",
+     "via": "sitemap"
+    }
+   ]
+  },
+  {
+   "candidates": [
+    {
+     "depth": 1,
+     "href": "https://somervellcountytx-web.tylerhost.net/web/user/disclaimer",
+     "page": "https://www.somervell.co/178/County-Clerk",
+     "text": "ONLINE PUBLIC ACCESS SITE",
+     "vendor": "tyler_eagleweb"
+    },
+    {
+     "depth": 1,
+     "href": "https://www.somervell.co/DocumentCenter/View/138",
+     "page": "https://www.somervell.co/178/County-Clerk",
+     "text": "SB 30 (regarding discriminatory provisions in real property records) (DOCX)",
+     "vendor": null
+    },
+    {
+     "depth": 1,
+     "href": "https://www.somervell.co/186/Official-Public-Records",
+     "page": "https://www.somervell.co/178/County-Clerk",
+     "text": "Official Public Records",
+     "vendor": null
+    }
+   ],
+   "clerk_names_recording": true,
+   "clerk_page": "https://www.somervell.co/178/County-Clerk",
+   "clerk_page_final": "https://www.somervell.co/178/County-Clerk",
+   "clerk_page_status": 200,
+   "clerk_pages": [
+    {
+     "final": "https://www.somervell.co/178/County-Clerk",
+     "href": "https://www.somervell.co/178/County-Clerk",
+     "names_recording": true,
+     "status": 200,
+     "text": "named by the county's own sitemap",
+     "words": [
+      "deed",
+      "official public record",
+      "real property",
+      "records"
+     ]
+    }
+   ],
+   "county": "Somervell",
+   "error": null,
+   "fetched": "2026-09-19",
+   "fourth_pass": true,
+   "site": "https://www.somervell.co/",
+   "site_final": "https://www.somervell.co/",
+   "sitemap_declared": true,
+   "tried": [
+    {
+     "result": 200,
+     "url": "robots.txt",
+     "via": "sitemap declaration"
+    },
+    {
+     "result": 200,
+     "url": "https://www.somervell.co/sitemap.xml",
+     "via": "sitemap"
+    }
+   ]
+  },
+  {
+   "candidates": [],
+   "clerk_names_recording": false,
+   "clerk_page": null,
+   "clerk_page_final": null,
+   "clerk_page_status": null,
+   "clerk_pages": [],
+   "county": "Swisher",
+   "error": null,
+   "fetched": "2026-09-19",
+   "fourth_pass": true,
+   "site": "https://www.co.swisher.tx.us/",
+   "site_final": "https://www.co.swisher.tx.us/",
+   "sitemap_declared": false,
+   "tried": [
+    {
+     "result": "HTTPError: HTTP Error 404: Not Found",
+     "url": "robots.txt"
+    },
+    {
+     "result": "HTTPError: HTTP Error 404: Not Found",
+     "url": "https://www.co.swisher.tx.us/sitemap.xml",
+     "via": "sitemap"
+    }
+   ]
+  },
+  {
+   "candidates": [
+    {
+     "depth": 1,
+     "href": "https://www.taylorcounty.texas.gov/281/Official-Public-Real-Property-Records",
+     "page": "https://www.taylorcounty.texas.gov/120/County-Clerk",
+     "text": "Official Public & Real Property Records",
+     "vendor": null
+    },
+    {
+     "depth": 1,
+     "href": "https://publicaccess.taylorcounty.texas.gov/PublicAccess/default.aspx",
+     "page": "https://www.taylorcounty.texas.gov/120/County-Clerk",
+     "text": "Search Court and Jail Records",
+     "vendor": "county_publicaccess"
+    }
+   ],
+   "clerk_names_recording": true,
+   "clerk_page": "https://www.taylorcounty.texas.gov/120/County-Clerk",
+   "clerk_page_final": "https://www.taylorcounty.texas.gov/120/County-Clerk",
+   "clerk_page_status": 200,
+   "clerk_pages": [
+    {
+     "final": "https://www.taylorcounty.texas.gov/120/County-Clerk",
+     "href": "https://www.taylorcounty.texas.gov/120/County-Clerk",
+     "names_recording": true,
+     "status": 200,
+     "text": "named by the county's own sitemap",
+     "words": [
+      "real property",
+      "records"
+     ]
+    }
+   ],
+   "county": "Taylor",
+   "error": null,
+   "fetched": "2026-09-19",
+   "fourth_pass": true,
+   "site": "https://www.taylorcounty.texas.gov/",
+   "site_final": "https://www.taylorcounty.texas.gov/",
+   "sitemap_declared": true,
+   "tried": [
+    {
+     "result": 200,
+     "url": "robots.txt",
+     "via": "sitemap declaration"
+    },
+    {
+     "result": 200,
+     "url": "https://www.taylorcounty.texas.gov/sitemap.xml",
+     "via": "sitemap"
+    }
+   ]
+  },
+  {
+   "candidates": [],
+   "clerk_names_recording": false,
+   "clerk_page": null,
+   "clerk_page_final": null,
+   "clerk_page_status": null,
+   "clerk_pages": [],
+   "county": "Trinity",
+   "error": null,
+   "fetched": "2026-09-19",
+   "fourth_pass": true,
+   "site": "https://www.co.trinity.tx.us/",
+   "site_final": "https://www.co.trinity.tx.us/",
+   "sitemap_declared": false,
+   "tried": [
+    {
+     "result": "HTTPError: HTTP Error 404: Not Found",
+     "url": "robots.txt"
+    },
+    {
+     "result": "HTTPError: HTTP Error 404: Not Found",
+     "url": "https://www.co.trinity.tx.us/sitemap.xml",
+     "via": "sitemap"
+    }
+   ]
+  }
+ ],
+ "generated": "2026-09-19T15:39:46Z",
+ "seconds": 15,
+ "skipped_no_site": [],
+ "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AcreAI-research/1.0 (county clerk records; contact via the repository)"
+}

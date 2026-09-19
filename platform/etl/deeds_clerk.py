@@ -6,6 +6,7 @@ here, what was actually retrieved, and what to do next.
     python3 platform/etl/deeds_clerk.py --discover                 # read each county's own site and its clerk page for a records search (data/deeds/discovery.json)
     python3 platform/etl/deeds_clerk.py --discover --again         # read again only the counties still unresearched, trying the usual forms of a county's own site (data/deeds/discovery2.json)
     python3 platform/etl/deeds_clerk.py --sites                     # the official website Wikidata states for each county's FIPS (data/deeds/county_sites.json) — an address to try, never evidence
+    python3 platform/etl/deeds_clerk.py --discover --fourth        # read what is still unresearched from the sitemap the county's own site publishes (data/deeds/discovery4.json)
     python3 platform/etl/deeds_clerk.py --discover --third         # read the still-unresearched counties once more from that address (data/deeds/discovery3.json)
     python3 platform/etl/deeds_clerk.py --vendors                  # robots.txt once per vendor host behind a records-search link (data/deeds/vendor_robots.json); no search is run
     python3 platform/etl/deeds_clerk.py --registry                 # data/deeds/clerks.yaml from the discovery, the probes and data/deeds/clerks_verified.yaml
@@ -44,6 +45,7 @@ DATA = os.path.join(ROOT, "data", "deeds")
 DISCOVERY = os.path.join(DATA, "discovery.json")
 DISCOVERY2 = os.path.join(DATA, "discovery2.json")
 DISCOVERY3 = os.path.join(DATA, "discovery3.json")
+DISCOVERY4 = os.path.join(DATA, "discovery4.json")
 COUNTY_SITES = os.path.join(DATA, "county_sites.json")
 PROBE = os.path.join(DATA, "publicsearch_hosts.json")
 VERIFIED = os.path.join(DATA, "clerks_verified.yaml")
@@ -443,6 +445,133 @@ def discover_third(only: list | None = None, workers: int = 6) -> dict:
     return out
 
 
+# ---------------------------------------------------------------- the fourth read: the site's own index of itself
+# Sixteen of the counties still unresearched after the third read have a clerk
+# page THAT WAS READ and says nothing about real-property recording, and eleven
+# have no clerk page a crawl of the home page and a departments page could
+# reach. A Texas county clerk is the recorder of real-property instruments by
+# statute, so neither of those is plausibly an office that does not record; both
+# are navigation.
+#
+# A site that publishes a sitemap is publishing its own index of itself, and
+# declaring it in robots.txt is an invitation to read it. Measured on
+# 2026-09-19: of the 30 still unresearched, 14 declare a sitemap in robots.txt
+# and TEN name a County Clerk page the third read never reached — most of them
+# CivicPlus sites whose department pages hang off numeric ids
+# (/181/County-Clerk) that no link on the pages walked pointed at.
+#
+# Nothing here guesses a URL: the only pages fetched are ones the county's own
+# sitemap lists, and only those whose path names a county clerk.
+SITEMAP_DECL = re.compile(r"(?im)^\s*sitemap:\s*(\S+)")
+SITEMAP_CLERK = re.compile(r"county[-_ .]?clerk|clerk[-_ .]?of[-_ .]?court|countyclerk", re.I)
+SITEMAP_FALLBACKS = ("sitemap.xml", "sitemap.aspx")
+
+
+def sitemap_urls(site: str, rec: dict) -> list:
+    """The clerk pages the county's own sitemap names. robots.txt is read first
+    because a Sitemap: line is the site saying where its index is; only when it
+    declares none are the two conventional paths tried."""
+    base = site.rstrip("/") + "/"
+    maps = []
+    try:
+        _, st, body = _fetch(urllib.parse.urljoin(base, "robots.txt"), timeout=20)
+        rec["tried"].append({"url": "robots.txt", "result": st, "via": "sitemap declaration"})
+        maps = [urllib.parse.urljoin(base, m) for m in SITEMAP_DECL.findall(body)][:2]
+        rec["sitemap_declared"] = bool(maps)
+    except Exception as e:                                        # noqa: BLE001
+        rec["tried"].append({"url": "robots.txt", "result": f"{type(e).__name__}: {str(e)[:60]}"})
+    for path in SITEMAP_FALLBACKS:
+        if maps:
+            break
+        maps = [urllib.parse.urljoin(base, path)]
+        rec.setdefault("sitemap_declared", False)
+    out: list = []
+    for m in maps[:2]:
+        try:
+            _, st, body = _fetch(m, timeout=30)
+            rec["tried"].append({"url": m, "result": st, "via": "sitemap"})
+            for u in re.findall(r"https?://[^\s<>\"']+", body):
+                if SITEMAP_CLERK.search(u) and u not in out:
+                    out.append(u)
+        except Exception as e:                                    # noqa: BLE001
+            rec["tried"].append({"url": m, "result": f"{type(e).__name__}: {str(e)[:60]}", "via": "sitemap"})
+    return out[:3]
+
+
+def discover_fourth_one(county: str, site: str, prior_error: str | None = None) -> dict:
+    """One county read from its own sitemap. A host that refused an earlier
+    read is carried forward and not asked again."""
+    rec = {"county": county, "fetched": time.strftime("%Y-%m-%d"), "candidates": [], "clerk_pages": [],
+           "tried": [], "fourth_pass": True, "site": site, "error": None}
+    if prior_error and REFUSALS.search(prior_error):
+        rec["error"] = f"carried forward, not asked again: {prior_error}"
+        return rec
+    for h in sitemap_urls(site, rec):
+        time.sleep(0.6)
+        page = {"href": h, "text": "named by the county's own sitemap", "status": None, "words": None}
+        try:
+            b2, st2, p2 = _fetch(h)
+            page["status"], page["final"] = st2, b2
+            body = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", p2))
+            page["words"] = sorted({w.lower() for w in RECORDING_WORDS.findall(body)})[:8]
+            page["names_recording"] = bool(RECORDING_WORDS.search(body))
+            for href, text in _links(b2, p2):
+                v = vendor_of(href)
+                if v or WORDS.search(text) or WORDS.search(href):
+                    rec["candidates"].append({"page": b2, "href": href, "text": text[:120], "vendor": v, "depth": 1})
+        except Exception as e:                                    # noqa: BLE001
+            page["status"] = f"{type(e).__name__}: {str(e)[:80]}"
+        rec["clerk_pages"].append(page)
+    seen, out = set(), []
+    for c in rec["candidates"]:
+        if c["href"] not in seen:
+            seen.add(c["href"]); out.append(c)
+    rec["candidates"] = out[:40]
+    named = [cp for cp in rec["clerk_pages"] if cp.get("names_recording")]
+    pick = (named[0] if named else rec["clerk_pages"][0]) if rec["clerk_pages"] else None
+    rec["clerk_page"] = pick["href"] if pick else None
+    rec["clerk_page_final"] = pick.get("final") if pick else None
+    rec["clerk_page_status"] = pick.get("status") if pick else None
+    rec["clerk_names_recording"] = bool(named)
+    rec["site_final"] = site
+    return rec
+
+
+def discover_fourth(only: list | None = None, workers: int = 6) -> dict:
+    """Every county still unresearched, read from the sitemap its own site
+    publishes."""
+    import concurrent.futures
+    reg = load_yaml(REGISTRY).get("counties", {})
+    want = only or [c for c, e in reg.items() if (e or {}).get("access") == "unresearched"]
+    prior = {}
+    for path in (DISCOVERY3, DISCOVERY2):
+        try:
+            with open(path, encoding="utf-8") as fh:
+                for c in json.load(fh)["counties"]:
+                    prior.setdefault(c["county"], c.get("error"))
+        except (OSError, ValueError):
+            pass
+    jobs = [(c, (reg.get(c) or {}).get("county_site")) for c in want if (reg.get(c) or {}).get("county_site")]
+    t = time.time(); res = []
+    with concurrent.futures.ThreadPoolExecutor(workers) as ex:
+        for rec in ex.map(lambda j: discover_fourth_one(j[0], j[1], prior.get(j[0])), jobs):
+            res.append(rec)
+            print(f"{rec['county']:16s} clerk_pages {len(rec['clerk_pages'])} candidates {len(rec['candidates'])}"
+                  f"{' sitemap declared' if rec.get('sitemap_declared') else ''}"
+                  f"{' REFUSED' if rec.get('error') else ''}", flush=True)
+    out = {"_about": ("Fourth read of the counties still unresearched, from the sitemap the county's own site publishes — read from its "
+                      "robots.txt Sitemap: line where one is declared, and from the two conventional paths otherwise. Only pages the "
+                      "sitemap itself lists are fetched, and only those whose path names a county clerk: no URL is guessed. A host that "
+                      "refused an earlier read was not asked again. Nothing was submitted, no account was created."),
+           "user_agent": UA, "generated": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "seconds": round(time.time() - t),
+           "skipped_no_site": sorted(set(want) - {r["county"] for r in res}),
+           "counties": sorted(res, key=lambda r: r["county"])}
+    os.makedirs(DATA, exist_ok=True)
+    with open(DISCOVERY4, "w", encoding="utf-8") as fh:
+        json.dump(out, fh, indent=1, sort_keys=True)
+    return out
+
+
 # ---------------------------------------------------------------- what each vendor's robots rule permits
 # A records-search link found on a county page says nothing about whether this
 # code may read the search. robots.txt does, and it is the one file on a host
@@ -639,7 +768,7 @@ def merge_read(entry: dict, rec: dict, word: str) -> dict:
 
 
 def classify(county: str, disc: dict | None, probe_hosts: dict, verified: dict, again: dict | None = None, robots: dict | None = None,
-             third: dict | None = None) -> dict:
+             third: dict | None = None, fourth: dict | None = None) -> dict:
     """One county's registry entry from the evidence on hand. The verified
     file wins on every field it states; the rest is what the pages showed."""
     entry = {"provider": None, "search_url": None, "access": "unresearched", "evidence": []}
@@ -664,7 +793,7 @@ def classify(county: str, disc: dict | None, probe_hosts: dict, verified: dict, 
                 entry["provider"] = "county-published records search (provider not recognised)"
                 entry["access"] = "vendor_unverified"
             entry["search_url"] = pick["href"]
-    for _rec, _word in ((again, "second read"), (third, "third read")):
+    for _rec, _word in ((again, "second read"), (third, "third read"), (fourth, "fourth read")):
         if _rec and entry["access"] == "unresearched":
             merge_read(entry, _rec, _word)
     if county in probe_hosts:
@@ -750,18 +879,24 @@ def registry() -> dict:
             third = {c["county"]: c for c in json.load(fh)["counties"]}
     except (OSError, ValueError):
         pass
+    fourth = {}
+    try:
+        with open(DISCOVERY4, encoding="utf-8") as fh:
+            fourth = {c["county"]: c for c in json.load(fh)["counties"]}
+    except (OSError, ValueError):
+        pass
     robots = vendor_robots()
     verified = load_yaml(VERIFIED).get("counties", {})
     sites = county_sites()
     out = {"_about": ("Every Texas county's clerk recording office as reachable from here: the official source, the search portal or vendor, "
                       "how it can be accessed, what the index and images cover, fees and restrictions where read, the last successful "
                       "retrieval and the next action. Generated by platform/etl/deeds_clerk.py --registry from data/deeds/discovery.json, "
-                      "data/deeds/discovery2.json (the second read of the counties the first left unresearched), data/deeds/discovery3.json (a third read of those still unresearched, started from the address data/deeds/county_sites.json gives for the county's FIPS), data/deeds/publicsearch_hosts.json, data/deeds/vendor_robots.json (what each vendor host's robots rule permits) and the "
+                      "data/deeds/discovery2.json (the second read of the counties the first left unresearched), data/deeds/discovery3.json (a third read of those still unresearched, started from the address data/deeds/county_sites.json gives for the county's FIPS), data/deeds/discovery4.json (a fourth read, from the sitemap the county's own site publishes), data/deeds/publicsearch_hosts.json, data/deeds/vendor_robots.json (what each vendor host's robots rule permits) and the "
                       "hand-verified facts in data/deeds/clerks_verified.yaml; edit the verified "
                       "file, not this one. Nothing here is a purchase, a login or a message sent."),
            "generated": time.strftime("%Y-%m-%d"), "access_classes": {k: v for k, v in NEXT.items()}, "counties": {}}
     for county, fips in counties():
-        e = classify(county, disc.get(county), probe, verified, again.get(county), robots, third.get(county))
+        e = classify(county, disc.get(county), probe, verified, again.get(county), robots, third.get(county), fourth.get(county))
         e = {"fips": fips, "official_source": f"{county} County Clerk (Local Government Code 192.001: the recorder of real-property instruments)",
              "county_site": e.pop("county_site", None) or sites.get(county) or None, **e}
         out["counties"][county] = e
@@ -1054,6 +1189,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--discover", action="store_true")
     ap.add_argument("--again", action="store_true", help="read again only the counties the registry still classes unresearched (data/deeds/discovery2.json)")
+    ap.add_argument("--fourth", action="store_true", help="read the still-unresearched counties from the sitemap their own site publishes (data/deeds/discovery4.json)")
     ap.add_argument("--third", action="store_true", help="read the still-unresearched counties once more, starting from the address data/deeds/county_sites.json gives for their FIPS (data/deeds/discovery3.json)")
     ap.add_argument("--sites", action="store_true", help="refresh data/deeds/county_sites.json from the Wikidata Query Service (an address to try, joined on FIPS)")
     ap.add_argument("--only", help="comma-separated counties for --again or --third")
@@ -1073,6 +1209,13 @@ def main() -> None:
         print(len(d["counties"]), "counties read again;",
               sum(1 for c in d["counties"] if c["candidates"]), "with a records-search link,",
               sum(1 for c in d["counties"] if c.get("clerk_names_recording") and not c["candidates"]), "whose clerk page names recording and links none,",
+              sum(1 for c in d["counties"] if c.get("error")), "carried forward as refused")
+    elif a.discover and a.fourth:
+        d = discover_fourth(only)
+        print(len(d["counties"]), "counties read a fourth time;",
+              sum(1 for c in d["counties"] if c["candidates"]), "with a records-search link,",
+              sum(1 for c in d["counties"] if c.get("clerk_names_recording") and not c["candidates"]), "whose clerk page names recording and links none,",
+              sum(1 for c in d["counties"] if c.get("sitemap_declared")), "whose robots.txt declared the sitemap,",
               sum(1 for c in d["counties"] if c.get("error")), "carried forward as refused")
     elif a.discover and a.third:
         d = discover_third(only)

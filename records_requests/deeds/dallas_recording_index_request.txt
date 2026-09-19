@@ -3,7 +3,7 @@ County: Dallas County, Texas
 Office: Dallas County Clerk
 County site: https://www.dallascounty.org/tax/
 Records search reachable from here: https://dallas.tx.publicsearch.us/ (robots_disallow)
-Prepared: 2026-09-18
+Prepared: 2026-09-19
 Prepared by ACRE AI for submission by a person. NOT SENT.
 
 ---

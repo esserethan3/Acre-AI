@@ -3,7 +3,7 @@ County: Smith County, Texas
 Office: Smith County Clerk
 County site: https://www.smith-county.com
 Records search reachable from here: https://smith.tx.publicsearch.us/ (robots_disallow)
-Prepared: 2026-09-18
+Prepared: 2026-09-19
 Prepared by ACRE AI for submission by a person. NOT SENT.
 
 ---

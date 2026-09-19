@@ -3,7 +3,7 @@ County: Coryell County, Texas
 Office: Coryell County Clerk
 County site: https://coryellcountytax.com/
 Records search reachable from here: https://mclennan.edoctec.com/coryellcc/ (vendor_login)
-Prepared: 2026-09-18
+Prepared: 2026-09-19
 Prepared by ACRE AI for submission by a person. NOT SENT.
 
 ---

@@ -129,6 +129,7 @@ exception and has its own page (`docs/data-licensing.md`).
 | Layer | Publisher | Terms | Obligation |
 |---|---|---|---|
 | Freeway exit nodes | OpenStreetMap | ODbL 1.0 | "© OpenStreetMap contributors" on every rendering (the highway row carries it); the extracted node file is a derivative database and is kept with its attribution and licence in its meta |
+| County official websites, keyed by FIPS (`data/deeds/county_sites.json`) | Wikidata (Query Service, P856 × P882) | CC0 1.0 — no attribution required, and none is claimed in the product | Used only as an ADDRESS TO TRY when reading a county clerk's own pages, joined on the FIPS code and never on the county's name. Nothing reaches the clerk registry because Wikidata states it: what is recorded is what the county's own pages were read to say, and the file says so in its own text. No rendering cites it |
 
 ## Sources that are not on the shelf (and why)
 

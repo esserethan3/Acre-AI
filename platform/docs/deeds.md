@@ -534,6 +534,53 @@ clerk is kept apart from the district clerk, a different office that keeps
 court papers and not land records, unless the district clerk's is the only
 clerk link on the page.
 
+### The third read: the county's own address (2026-09-19)
+
+After the second read, 67 counties were still `unresearched`, and most of them
+carried the same next action in their own record: *find the county's own
+website by hand*. The reason is in the registry's own provenance — `county_site`
+comes from the tax-collector directory, and for a small county the address that
+directory lists is the **tax office's** domain, which links the clerk nowhere.
+Two passes had been reading the wrong building.
+
+Wikidata states an official website for 253 of the 254 counties. It is joined
+here on the FIPS code the registry already carries and **never on the county's
+name**, and it is treated as an address to try: a crowd-maintained link is a
+lead, not evidence. Nothing enters the registry because Wikidata says it — the
+address is only where the second read's own machinery starts looking, and what
+is recorded is still what the county's own pages were read to say. The
+crosswalk lives in `data/deeds/county_sites.json` with its source, its CC0
+licence, the query that produced it and that statement in its own text.
+
+Of the 67, 36 got a different starting address. Reading them:
+
+| Outcome | Counties |
+|---|---:|
+| a records-search link found (vendor class, or robots_disallow where the host's rule forbids it) | 29 |
+| clerk page names recording and links no search → `no_online_index` | 8 |
+| still unresearched | 30 |
+
+The registry moves from **187 researched of 254 to 224**: unresearched 67 → 30,
+vendor_unverified 73 → 91, robots_disallow 77 → 85, no_online_index 24 → 32,
+vendor_login 11 → 14. The 30 that remain are counties whose own site was read
+and carried no clerk link, or whose host refused; each keeps a next action that
+says which.
+
+**A defect this pass exposed, and the reason the counts above are the second
+set.** `--vendors` derived its host list only from counties in the two vendor
+classes — not from `robots_disallow`. But a county is in `robots_disallow`
+*because* its host's rule was read. Leaving that host out meant it was not
+re-derived, its record was dropped when the file was rewritten, and the next
+registry build could not find the rule that put the county there, so the county
+fell back to `vendor_unverified`: **the class quietly loosening itself because
+the evidence for it had gone missing.** Measured on this run: Atascosa, Cass,
+Coke, Gregg and Limestone all moved out of a class their own robots rule had
+put them in. Two changes close it — the host list now includes
+`robots_disallow`, and a host already read successfully is carried forward with
+the date it was read rather than asked again, which is also the right thing to
+do with a refusal. After the fix, no county's class loosened; the only moves
+are the 37 out of `unresearched`.
+
 ### What the vendors' rules permit (2026-09-18)
 
 A records-search link found on a county page says nothing about whether this

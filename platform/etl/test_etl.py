@@ -18975,13 +18975,66 @@ _vh = _dcl.vendor_hosts({"counties": {"A": {"access": "vendor_unverified", "sear
                                       "B": {"access": "vendor_login", "search_url": "https://h1.example/b"},
                                       "C": {"access": "robots_disallow", "search_url": "https://h2.example/c"},
                                       "D": {"access": "vendor_unverified", "search_url": None}}})
-check(_vh == {"h1.example": ["A", "B"]} and os.path.basename(_dcl.VENDOR_ROBOTS) == "vendor_robots.json",
-      "deeds_clerk: only the hosts behind a vendor link are asked, one request each, and a county already classed by its robots rule or carrying no link is not asked again")
+check(_vh == {"h1.example": ["A", "B"], "h2.example": ["C"]} and os.path.basename(_dcl.VENDOR_ROBOTS) == "vendor_robots.json"
+      and "robots_disallow" in _dcl.VENDOR_CLASSES,
+      "deeds_clerk: the host behind every vendor link is derived, INCLUDING a county already classed robots_disallow — that class exists because its host's rule was read, and leaving the host out drops the record and quietly moves the county back out of the class")
+# the class must not loosen itself: a host already read is carried forward, not asked again
+_pvasked = []
+_pv_fetch, _dcl._fetch = _dcl._fetch, lambda u, **k: _pvasked.append(u) or ("https://h9.example", 200, "User-agent: *\nDisallow: /\n")
+_pv_reg, _dcl.load_yaml = _dcl.load_yaml, lambda p: ({"counties": {"C": {"access": "robots_disallow", "search_url": "https://kept.example/c"},
+                                                                   "N": {"access": "vendor_unverified", "search_url": "https://h9.example/n"}}}
+                                                     if p == _dcl.REGISTRY else _pv_reg(p))
+_pv_rob, _dcl.vendor_robots = _dcl.vendor_robots, lambda: {"hosts": [{"host": "kept.example", "counties": ["C"], "checked": "2026-09-18", "error": None,
+                                                                     "rules": {"disallow": ["/"], "allow": [], "forbids_everything": True, "group": "wildcard"}}]}
+_pv_out, _dcl.VENDOR_ROBOTS = _dcl.VENDOR_ROBOTS, os.path.join(_dt, "vendor_robots_probe.json")
+try:
+    _pv = _dcl.probe_vendors(workers=1)
+finally:
+    _dcl._fetch, _dcl.load_yaml, _dcl.vendor_robots, _dcl.VENDOR_ROBOTS = _pv_fetch, _pv_reg, _pv_rob, _pv_out
+_pvby = {h["host"]: h for h in _pv["hosts"]}
+check(_pvasked == ["https://h9.example/robots.txt"]
+      and _pvby["kept.example"]["checked"] == "2026-09-18" and _pvby["kept.example"]["carried_forward"] is True
+      and _pvby["kept.example"]["rules"]["forbids_everything"] is True
+      and _pvby["h9.example"]["rules"]["forbids_everything"] is True and not _pvby["h9.example"].get("carried_forward"),
+      "deeds_clerk: a host whose rule was already read is carried forward with the date it was read and is not asked a second time; only a host with no record is fetched")
 _vr = json.load(open(os.path.join(_dr.ROOT, "data", "deeds", "vendor_robots.json"), encoding="utf-8"))
 check(all(("rules" in h) or h.get("error") for h in _vr["hosts"]) and all(h.get("counties") for h in _vr["hosts"])
       and "no search was run, no account was created, no rule was bypassed" in _vr["_about"]
       and sum(1 for h in _vr["hosts"] if (h.get("rules") or {}).get("forbids_everything")) >= 5,
       "deeds_clerk: the vendor-robots record says for every host what was read and for which counties, and says in its own text that nothing but robots.txt was fetched")
+# ---- the third read: the county's own address, taken as a lead and never as evidence
+_cs = json.load(open(os.path.join(_dr.ROOT, "data", "deeds", "county_sites.json"), encoding="utf-8"))
+check(len(_cs["counties"]) >= 250 and all(k.isdigit() and k.startswith("48") and len(k) == 5 for k in _cs["counties"])
+      and all(v.get("site", "").startswith("http") for v in _cs["counties"].values())
+      and "ADDRESS TO TRY, not evidence" in _cs["_about"] and "never the name" in _cs["_about"]
+      and _cs["licence"].startswith("CC0") and "P856" in _cs["source"],
+      "deeds_clerk: the county-website crosswalk is keyed by FIPS, not by name, carries its source and its licence, and says in its own text that it is an address to try rather than evidence")
+_leads = _dcl.county_site_leads()
+check(_leads.get("48013") and len(_leads) == len(_cs["counties"]),
+      "deeds_clerk: the crosswalk loads as {fips: url}")
+# a third-read record merges the same way a second-read one does, and says which pass it was
+_tr_none = _dcl.merge_read({"provider": None, "search_url": None, "access": "unresearched", "evidence": []},
+                           {"fetched": "2026-09-19", "candidates": [], "clerk_pages": [], "tried": [{"url": "https://zqx.example", "result": 200}]}, "third read")
+_tr_rec = _dcl.merge_read({"provider": None, "search_url": None, "access": "unresearched", "evidence": []},
+                          {"fetched": "2026-09-19", "candidates": [], "tried": [],
+                           "clerk_pages": [{"href": "https://zqx.example/clerk", "final": "https://zqx.example/clerk", "status": 200,
+                                            "words": ["deed", "official public records", "recording"]}]}, "third read")
+_tr_hit = _dcl.merge_read({"provider": None, "search_url": None, "access": "unresearched", "evidence": []},
+                          {"fetched": "2026-09-19", "clerk_pages": [], "tried": [],
+                           "candidates": [{"page": "https://zqx.example", "href": "https://zqx.tx.publicsearch.us/", "text": "Official Public Records Search", "depth": 0}]}, "third read")
+check("third read 2026-09-19: no clerk page found" in _tr_none["site_note"]
+      and "Wikidata states" in _tr_none["next_action"] and "tax office" not in _tr_none["next_action"]
+      and _tr_rec["access"] == "no_online_index"
+      and _tr_hit["access"] == "robots_disallow" and _tr_hit["search_url"] == "https://zqx.tx.publicsearch.us/",
+      "deeds_clerk: the third read is merged by the same rules as the second — a clerk page naming recording with no search is no_online_index, a vendor link takes the vendor's class — and its notes say it was the third read and name the address it started from")
+_reg3 = _yaml_d.safe_load(open(os.path.join(_dr.ROOT, "data", "deeds", "clerks.yaml"), encoding="utf-8"))["counties"]
+_d3 = json.load(open(os.path.join(_dr.ROOT, "data", "deeds", "discovery3.json"), encoding="utf-8"))
+check(len(_reg3) == 254 and sum(1 for e in _reg3.values() if e["access"] == "unresearched") <= 30
+      and all(e.get("next_action") for e in _reg3.values())
+      and "lead" in _d3["_about"] and "no account was created" in _d3["_about"]
+      and all(c.get("lead", "").startswith("http") for c in _d3["counties"]),
+      "deeds_clerk: after the third read no more than 30 of the 254 counties are unresearched, every county still names a next action, and each third-read record says which address it started from")
+
 _it = _yaml_d.safe_load(open(os.path.join(_dr.ROOT, "data", "deeds", "instrument_types.yaml"), encoding="utf-8"))
 check(all(v["class"] in _dh.TRANSFER for v in _it["harris"].values()) and _it["harris"]["D/T"]["class"] == "deed_of_trust" and _it["harris"]["W/D"]["class"] == "conveyance"
       and not any(v["class"] == "conveyance" for k, v in _it["harris"].items() if k in ("D/T", "REL", "ASSGN", "EASMT", "LEASE", "LIEN", "AFFT")),

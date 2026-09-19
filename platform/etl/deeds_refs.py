@@ -9,7 +9,7 @@ record checks them.
     python3 platform/etl/deeds_refs.py --county Kenedy --fetch        # a PACS fixed-width export (deed_book_id, deed_book_page, deed_dt, deed_num, legal_desc), cut at the positions of the layout version the export's own header names (pacs_layout.py)
     python3 platform/etl/deeds_refs.py --county "Fort Bend" --fetch   # a Property Data Export bundle (the Sales table: DeedDate, InstrumentNumber, Book, Page, InstrumentType, DeedType)
     python3 platform/etl/deeds_refs.py --county Hood --fetch          # a True Automation web export (export_websale.txt)
-    python3 platform/etl/deeds_refs.py --sweep [--only A,B] [--formats pacs_fixed,pacs]   # every county in data/taxroll/sources.yaml whose export format carries deed fields
+    python3 platform/etl/deeds_refs.py --sweep [--only A,B] [--formats pacs_fixed,pacs]   # every county whose imported export format carries deed fields, plus the counties data/deeds/sources.yaml gives a deed source of their own
     python3 platform/etl/deeds_refs.py --status
 Writes cad_local/<County>.deeds.json — gitignored with the rest of cad_local
 — one record per parcel key of the county file:
@@ -61,6 +61,7 @@ CAD = os.path.join(ROOT, "cad_local")
 RAW = os.path.join(CAD, "raw", "deeds")
 SOURCES = os.path.join(ROOT, "data", "taxroll", "sources.yaml")
 LEDGER = os.path.join(CAD, ".deeds.json")
+DEED_SOURCES = os.path.join(ROOT, "data", "deeds", "sources.yaml")
 VERSION = "deeds-refs-1"
 LICENCE = ("public record: the appraisal district's own export (Tax Code 25.02, 25.025); owner names and mailing "
            "addresses are not kept; the district's legal description and any party it printed on a sale row are held "
@@ -73,7 +74,7 @@ TAD_COLS = ["RP", "Appraisal_Year", "Account_Num", "Record_Type", "Sequence_No",
 # "orion" is a district whose roll the importer read from the Orion export in
 # its bundle; the same bundle carries the vendor's Property Data Export, whose
 # Sales table this reads (Orange).
-DEED_FORMATS = {"hcad": "hcad", "tad": "tad", "pacs": "pacs", "pacs_fixed": "pacs_fixed", "pde": "pde", "webprop": "webprop", "orion": "orion", "dcad": "dcad", "dbf": "dbf"}
+DEED_FORMATS = {"hcad": "hcad", "tad": "tad", "pacs": "pacs", "pacs_fixed": "pacs_fixed", "pde": "pde", "webprop": "webprop", "orion": "orion", "dcad": "dcad", "dbf": "dbf", "gis_parcels": "gis_parcels"}
 NO_DEED_FORMATS = {"cert_csv": "the certified-roll CSV prints no deed column", "wcad": "the open-data Property export prints no deed column this reads",
                    "xlsx": "no deed column this reads", "swds": "no deed column this reads",
                    "pacs_report": "a printed report, no deed column", "pacs_csv": "no deed column this reads"}
@@ -683,6 +684,145 @@ def read_dbf(zip_path: str, county: str, fh=None):
             z.close()
 
 
+# ---------------------------------------------------------------- the district's GIS parcel layer
+# A second kind of DBF: not the roll with a geometry column (Collin's, above)
+# but a mapping department's parcel shapefile, whose attribute table some
+# districts fill with the deed reference the mapper worked from. The column
+# names are the mapper's, cut to ten characters by the shapefile format, so
+# they are matched against a table of names SEEN IN A REAL EXPORT — never
+# guessed, never matched loosely. Each alias below is followed by the district
+# whose table carries it, which is the evidence for reading that column as
+# that thing. A table with no name from the identifier or date rows is refused
+# rather than read hopefully: three of the five districts that publish a
+# parcel shapefile (Chambers, Dawson, Lynn) publish a cadastral layer with no
+# deed column at all, and those must come back as "no deed fields", not as
+# zero references.
+GIS_ALIASES = {
+    "prop_id":    ["PARCEL_NUM",  # DeWitt (the county file's key)
+                   "PID", "Parcel_Id"],                     # Freestone
+    "geo_id":     ["ACCT_NUM",                              # DeWitt
+                   "Account"],                              # Freestone
+    "book":       ["Volume"],                               # Freestone
+    "page":       ["Page"],                                 # Freestone
+    "book_page":  ["DEED"],                                 # DeWitt: "622/83", "75/344 OPR"
+    "instrument": ["FILE_NUMBE"],                           # DeWitt: the clerk's file number, the district's word
+    "deed_date":  ["DEED_DATE", "Deed_Date"],               # DeWitt (D8), Freestone (text)
+    "sale_date":  ["Sale_Date"],                            # Freestone
+}
+# The legal-description lines are taken together rather than one of them: a
+# district writes the abstract on one line and the tract on the next.
+GIS_LEGAL = ["Legal1", "Legal2", "Legal3", "Legal4", "LEGAL1", "LEGAL2", "LEGAL3", "LEGAL4", "legal_desc"]
+GIS_KEY_ROLES = ("prop_id", "geo_id")
+GIS_DEED_ROLES = ("book", "page", "book_page", "instrument", "deed_date", "sale_date")
+# Columns deliberately NOT read: Name, Careof, Street, City, State, Zip5 (the
+# owner and the owner's mailing address, which this pipeline does not keep);
+# Clerk_Chg and Map_Last_C (DeWitt's change dates — the column names do not
+# say WHICH clerk changed what, so neither is labelled a recording date);
+# Reason_Chg ("OWNER CHG" — why the district edited its own record, not an
+# instrument type).
+BOOK_PAGE = re.compile(r"(\d+)\s*/\s*(\d+)(?:\s*([A-Za-z]{2,5}))?$")
+
+
+def gis_columns(names: list) -> dict:
+    """{role: column} for the roles this table's own field names carry. Exact,
+    case-sensitive first and case-insensitive second, against GIS_ALIASES —
+    the first alias present wins, so the order above is the preference."""
+    lower: dict = {}
+    for n in names:                           # first occurrence wins, so the table's own order decides
+        lower.setdefault(n.lower(), n)
+    out: dict = {}
+    for role, aliases in GIS_ALIASES.items():
+        for a in aliases:
+            c = a if a in names else lower.get(a.lower())
+            if c:
+                out[role] = c; break
+    legal: list = []
+    for a in GIS_LEGAL:                       # aliases differ only in case for some districts: one column, read once
+        c = lower.get(a.lower())
+        if c and c not in legal:
+            legal.append(c)
+    if legal:
+        out["_legal"] = legal
+    return out
+
+
+def read_gis_parcels(zip_path: str, county: str, fh=None):
+    """The deed reference a district's GIS parcel layer carries beside the
+    account. One reference per feature: the district edits the row when the
+    deed under the parcel changes, so the layer holds the CURRENT deed it
+    worked from and not a chain. `fh` — a stream from _remote_file — stands in
+    for the zip on disk where the host allows it.
+
+    Neither date is a recording date. DEED_DATE / Deed_Date is what the
+    district's own column calls the deed's date; Freestone prints a separate
+    Sale_Date, kept beside it under other_dates rather than replacing it,
+    because they differ on 13,791 of its 20,579 dated rows and neither can be
+    dropped for the other."""
+    z = None
+    if fh is None:
+        z = zipfile.ZipFile(zip_path)
+        name = next((n for n in z.namelist() if re.search(DBF_MEMBER, n, re.I)), None)
+        if not name:
+            raise SystemExit(f"{os.path.basename(zip_path)}: no .dbf inside — not a shapefile parcel layer")
+        fh = z.open(name)
+    cols: dict = {}
+    def choose(names: list) -> set:
+        cols.update(gis_columns(names))
+        # the deed columns first: a cadastral layer carries neither, and "no
+        # deed column" is the true reason it is not a deed source
+        if not any(r in cols for r in GIS_DEED_ROLES):
+            raise SystemExit(f"{county}: the parcel layer's table carries no deed column ({', '.join(names[:12])})")
+        if not any(r in cols for r in GIS_KEY_ROLES):
+            raise SystemExit(f"{county}: the parcel layer's table names no account column this reads ({', '.join(names[:12])})")
+        return set(cols.get("_legal") or []) | {c for r, c in cols.items() if r != "_legal"}
+    try:
+        for r in ti.dbf_rows(fh, choose):
+            g = lambda role: (r.get(cols[role], "") if role in cols else "").strip()   # noqa: E731
+            book, page, combined = g("book"), g("page"), g("book_page")
+            inst, ddate, sdate = g("instrument"), g("deed_date"), g("sale_date")
+            series = None
+            if combined:
+                m = BOOK_PAGE.fullmatch(combined)
+                if m:
+                    book, page = book or m.group(1), page or m.group(2)
+                    series = m.group(3)
+            ref = None
+            if not (blank_id(book) and blank_id(inst) and not combined and not ddate and not sdate):
+                ref = {"src": "gis_parcel_layer"}
+                ref.update(classify_id(county, inst, "file_number"))
+                if not blank_id(book):
+                    ref["book"] = book
+                    if ref["id_kind"] == "none":
+                        ref["id_kind"] = "book_page"
+                if not blank_id(page):
+                    ref["page"] = page
+                if series:
+                    ref["series_raw"] = series
+                if combined and not BOOK_PAGE.fullmatch(combined):
+                    # the district's deed-book column with something else in it
+                    # (a six-digit number, a name): kept as printed, unread
+                    ref["book_page_raw"] = combined
+                    ref["book_page_note"] = "not in volume/page form; kept as the district printed it"
+                dated(ref, ddate, "cad_deed_date")
+                if sdate:
+                    if "date" not in ref and "date_raw" not in ref:
+                        dated(ref, sdate, "cad_sale_date")
+                    elif sdate != ddate:
+                        other = dict(date_raw=sdate)
+                        iso, why = iso_date(sdate)
+                        if iso:
+                            other.update(date=iso, date_kind="cad_sale_date")
+                        elif why:
+                            other["date_note"] = why
+                        ref["other_dates"] = [other]
+            legal = " ".join(x for x in (r.get(c, "").strip() for c in cols.get("_legal") or []) if x) or None
+            yield Row({"prop_id": g("prop_id"), "geo_id": g("geo_id")}, g("prop_id") or g("geo_id"), ref, legal, None)
+    finally:
+        if z is not None:
+            fh.close()
+            z.close()
+
+
 def read_webprop(zip_path: str, county: str):
     z = zipfile.ZipFile(zip_path)
     sale = next((n for n in z.namelist() if os.path.basename(n).lower() == "export_websale.txt"), None)
@@ -716,7 +856,8 @@ def read_webprop(zip_path: str, county: str):
     z.close()
 
 
-READERS = {"pacs": read_pacs_tab, "pacs_fixed": read_pacs_fixed, "pde": read_pde, "webprop": read_webprop, "orion": read_pde, "dcad": read_dcad, "dbf": read_dbf}
+READERS = {"pacs": read_pacs_tab, "pacs_fixed": read_pacs_fixed, "pde": read_pde, "webprop": read_webprop, "orion": read_pde, "dcad": read_dcad,
+           "dbf": read_dbf, "gis_parcels": read_gis_parcels}
 
 
 # ---------------------------------------------------------------- assembly: the county file's keys, the refs under them
@@ -881,6 +1022,21 @@ def sources() -> dict:
         return yaml.safe_load(fh)["counties"]
 
 
+def deed_sources() -> dict:
+    """Counties whose deed reference is published somewhere OTHER than the
+    file the tax roll was imported from. DeWitt and Freestone are the case
+    this exists for: the roll is a certified-roll CSV with no deed column,
+    while the mapping department's parcel shapefile — a separate download on
+    the same Data Records page — carries the deed the mapper worked from. An
+    entry here overrides the format and the url for deeds only; the tax roll
+    keeps reading its own source."""
+    import yaml
+    if not os.path.exists(DEED_SOURCES):
+        return {}
+    with open(DEED_SOURCES, encoding="utf-8") as fh:
+        return (yaml.safe_load(fh) or {}).get("counties") or {}
+
+
 def taxroll_format(county: str, cad_dir: str = CAD) -> str | None:
     try:
         with open(os.path.join(cad_dir, ".taxroll.json"), encoding="utf-8") as fh:
@@ -892,12 +1048,13 @@ def taxroll_format(county: str, cad_dir: str = CAD) -> str | None:
 # ---------------------------------------------------------------- one county
 def one(county: str, fetch: bool = False, cad_dir: str = CAD, keep: bool = False, year: int | None = None) -> dict:
     t0 = time.time()
-    fmt = "hcad" if county == "Harris" else "tad" if county == "Tarrant" else taxroll_format(county, cad_dir)
+    dsrc = deed_sources().get(county) or {}
+    fmt = dsrc.get("format") or ("hcad" if county == "Harris" else "tad" if county == "Tarrant" else taxroll_format(county, cad_dir))
     if fmt in NO_DEED_FORMATS:
         return {"status": "no_deed_fields", "format": fmt, "why": NO_DEED_FORMATS[fmt]}
     if fmt not in DEED_FORMATS:
         return {"status": "no_export", "format": fmt, "why": "no district export this reads was imported for the county (see the tax-roll sweep)"}
-    src = sources().get(county, {})
+    src = dsrc or sources().get(county, {})
     raw_dir = os.path.join(RAW, county.lower().replace(" ", "_"))
     keys = all_keys(county, cad_dir)
     inventory = len(keys)
@@ -938,7 +1095,7 @@ def one(county: str, fetch: bool = False, cad_dir: str = CAD, keep: bool = False
             if layout is None:
                 return _no_layout(fmt, inventory, note)
             recs, counts = assemble(county, read_pacs_fixed(None, county, layout=layout, lines=_remote_lines(url, PACS_FIXED_MEMBER)), keys)
-        elif fmt == "dbf" and src.get("url") and not src.get("file") and not zipremote_off():
+        elif fmt in ("dbf", "gis_parcels") and src.get("url") and not src.get("file") and not zipremote_off():
             # streamed: Collin's attribute table is 1.5 GB inside a 169 MB zip and the disk holds neither
             url = src["url"]
             try:
@@ -951,7 +1108,7 @@ def one(county: str, fetch: bool = False, cad_dir: str = CAD, keep: bool = False
                 return one_download(county, fmt, src, keys, inventory, meta, workdir, keep, t0)
             meta.update(source=url, retrieved=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), source_bytes=m["archive_bytes"],
                         member={"name": m["name"], "compressed_bytes": m["csize"], "bytes": m["usize"]}, streamed=True)
-            recs, counts = assemble(county, read_dbf(None, county, fh=_remote_file(url, DBF_MEMBER)), keys, cad_dir=cad_dir)
+            recs, counts = assemble(county, READERS[fmt](None, county, fh=_remote_file(url, DBF_MEMBER)), keys, cad_dir=cad_dir)
         else:
             return one_download(county, fmt, src, keys, inventory, meta, workdir, keep, t0)
         meta.update(counts)
@@ -1088,6 +1245,12 @@ def main() -> None:
                 counties.append(c)
         for c in ("Harris", "Tarrant"):
             if ("hcad" in fmts or "tad" in fmts) and c not in counties and os.path.exists(os.path.join(CAD, f"{c}.json")):
+                counties.append(c)
+        # a county whose deed source is not the file its roll came from: the
+        # ledger records the roll's format (cert_csv), which carries no deed
+        # column, so the sweep would pass it over
+        for c, e in sorted(deed_sources().items()):
+            if e.get("format") in fmts and c not in counties and os.path.exists(os.path.join(CAD, f"{c}.json")):
                 counties.append(c)
         if a.only:
             want = {x.strip() for x in a.only.split(",")}

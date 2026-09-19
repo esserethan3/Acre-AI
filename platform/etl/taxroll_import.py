@@ -913,17 +913,24 @@ def read_orion(zip_path: str, keys: set | None = None) -> tuple[dict, dict]:
     return out, meta
 
 
-def dbf_rows(fh, want: set):
+def dbf_rows(fh, want):
     """A DBF read forward from any binary stream — a member open on a zip, or
     a member streamed from a web server — as {field: text} for the wanted
     fields. Only `.read(n)` is used, and never more than one record at a time,
     so a 1.5 GB table costs a record of memory. A date field (type D) carries
-    eight digits as YYYYMMDD and is handed on as the district wrote it."""
+    eight digits as YYYYMMDD and is handed on as the district wrote it.
+
+    `want` is the set of column names to read, or a callable given the table's
+    own field names in order and returning that set — for a reader that has to
+    see what the district actually called its columns before it can choose,
+    and that gets one forward pass over the stream to do it in."""
     import struct
     head = fh.read(32); nrec, hlen, rlen = struct.unpack("<xxxxIHH", head[:12])
     buf = fh.read(hlen - 32); fields = []; p = 0
     while p < len(buf) and buf[p] != 0x0D:
         d = buf[p:p + 32]; fields.append((d[:11].split(b"\0")[0].decode("latin-1"), d[16])); p += 32
+    if callable(want):
+        want = want([fn for fn, _ in fields])
     for _ in range(nrec):
         r = fh.read(rlen)
         if len(r) < rlen:

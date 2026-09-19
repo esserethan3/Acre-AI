@@ -18691,6 +18691,85 @@ check(_dr.READERS["dbf"] is _dr.read_dbf and "dbf" in _dr.DEED_FORMATS and "dbf"
       and _dr.DBF_BOOK == "deed_book_" and _dr.DBF_PAGE == "deed_book1"
       and [(_f["name"], _f["len"]) for _f in _plco.load("8.0.33")["fields"] if _f["name"].startswith("deed_book")] == [("deed_book_id", 20), ("deed_book_page", 20)],
       "deeds_refs: the parcel-layer table is a deed format, and the book/page pair it names is the pair the vendor's own layout document puts in that order at that width")
+# ---- the district's GIS parcel layer: DeWitt's and Freestone's mapping shapefiles, and the three that carry no deed column
+_dwfields = [("FEATURE", "C", 9), ("ACCT_NUM", "C", 14), ("PARCEL_NUM", "C", 6), ("Name", "C", 12), ("City", "C", 6),
+             ("FILE_NUMBE", "C", 18), ("DEED", "C", 16), ("DEED_DATE", "D", 8), ("Clerk_Chg", "D", 8), ("Reason_Chg", "C", 9),
+             ("Legal1", "C", 20)]
+_dwrows = [
+    {"FEATURE": "PARCEL", "ACCT_NUM": "25100-301-600", "PARCEL_NUM": "9938", "Name": "ZQX OWNER", "City": "CUERO",
+     "FILE_NUMBE": "137164", "DEED_DATE": "20210915", "Clerk_Chg": "20211022", "Reason_Chg": "OWNER CHG", "Legal1": "301 ZQX SCHOOL LAND"},
+    {"FEATURE": "PARCEL", "ACCT_NUM": "25100-301-700", "PARCEL_NUM": "9939", "FILE_NUMBE": "149440", "DEED": "75/344 OPR",
+     "DEED_DATE": "20240910", "Legal1": "301 ZQX SCHOOL LAND"},
+    {"FEATURE": "HOMESTEAD", "ACCT_NUM": "25100-301-1301", "PARCEL_NUM": "9946", "DEED": "622/83", "DEED_DATE": "20181031"},
+    {"FEATURE": "PARCEL", "ACCT_NUM": "25100-301-900", "PARCEL_NUM": "9941", "DEED": "561/352 PROBATE", "DEED_DATE": "20160208"},
+    {"FEATURE": "PARCEL", "ACCT_NUM": "25100-301-950", "PARCEL_NUM": "9942", "FILE_NUMBE": "23-062-DCFAM-00043", "DEED_DATE": "10250201"},
+    {"FEATURE": "PARCEL", "ACCT_NUM": "25100-301-999", "PARCEL_NUM": "9943", "Legal1": "301 ZQX SCHOOL LAND"},
+]
+_dwzip = os.path.join(_dt, "Parcels82026.zip")
+with _zfd.ZipFile(_dwzip, "w") as _z:
+    _z.writestr("Parcels82026.dbf", _dbfmk(_dwfields, _dwrows))
+    _z.writestr("Parcels82026.prj", "x" * 300)
+_dw = {r.acct: r for r in _dr.read_gis_parcels(_dwzip, "DeWitt")}
+check(_dw["9938"].ref == {"src": "gis_parcel_layer", "id_raw": "137164", "id_form": "NNNNNN", "id_kind": "file_number",
+                          "date_raw": "20210915", "date": "2021-09-15", "date_kind": "cad_deed_date"}
+      and _dw["9938"].ids == {"prop_id": "9938", "geo_id": "25100-301-600"}
+      and _dw["9939"].ref["book"] == "75" and _dw["9939"].ref["page"] == "344" and _dw["9939"].ref["series_raw"] == "OPR"
+      and _dw["9939"].ref["id_kind"] == "file_number"
+      and _dw["9946"].ref["id_kind"] == "book_page" and _dw["9946"].ref["book"] == "622" and _dw["9946"].ref["page"] == "83"
+      and "series_raw" not in _dw["9946"].ref
+      and _dw["9943"].ref is None,
+      "deeds_refs: DeWitt's mapping parcel layer gives the file number the district names, the volume/page its DEED column splits into, and the record series after it kept raw")
+check(_dw["9941"].ref["book_page_raw"] == "561/352 PROBATE" and "book" not in _dw["9941"].ref and _dw["9941"].ref["id_kind"] == "none"
+      and _dw["9941"].ref["book_page_note"].startswith("not in volume/page form")
+      and _dw["9942"].ref["date_note"] == "eight digits that read as a date two ways" and "date" not in _dw["9942"].ref,
+      "deeds_refs: a DEED column the volume/page rule does not fit is kept exactly as the district printed it rather than split on a guess, and eight digits that read as a date two ways stay a raw date")
+check(not any("ZQX OWNER" in json.dumps(r.ids) or "CUERO" in json.dumps(r.ids) for r in _dw.values())
+      and all("Clerk_Chg" not in json.dumps(r.ref or {}) and "2021-10-22" != (r.ref or {}).get("date") for r in _dw.values()),
+      "deeds_refs: the GIS reader takes neither the owner nor the owner's city, and DeWitt's Clerk_Chg is not read as a recording date")
+# Freestone: Volume/Page, and a sale date that differs from the deed date kept beside it rather than replacing it
+_fsfields = [("PID", "N", 6), ("Account", "C", 24), ("Owner_Name", "C", 12), ("Volume", "C", 6), ("Page", "C", 6),
+             ("Deed_Date", "C", 22), ("Sale_Date", "C", 22), ("Legal1", "C", 14), ("Legal2", "C", 10)]
+_fsrows = [
+    {"PID": "42326", "Account": "63075-00037-00000-000000", "Owner_Name": "ZQX OWNER", "Volume": "1327", "Page": "157",
+     "Deed_Date": "7/13/2005 12:00:00 AM", "Sale_Date": "7/5/2005 12:00:00 AM", "Legal1": "ZQX MOPANI", "Legal2": "BAY"},
+    {"PID": "42327", "Account": "63075-00038-00000-000000", "Volume": "1017", "Page": "525",
+     "Deed_Date": "6/26/1997 12:00:00 AM", "Sale_Date": "6/26/1997 12:00:00 AM"},
+    {"PID": "42328", "Account": "63075-00039-00000-000000", "Sale_Date": "3/4/2019 12:00:00 AM"},
+    {"PID": "42329", "Account": "63075-00040-00000-000000", "Deed_Date": "1/1/1900 12:00:00 AM"},
+]
+_fszip = os.path.join(_dt, "FCAD_Parcels.zip")
+with _zfd.ZipFile(_fszip, "w") as _z:
+    _z.writestr("FCAD_Parcels.dbf", _dbfmk(_fsfields, _fsrows))
+_fs = {r.acct: r for r in _dr.read_gis_parcels(_fszip, "Freestone")}
+check(_fs["42326"].ref["book"] == "1327" and _fs["42326"].ref["page"] == "157" and _fs["42326"].ref["id_kind"] == "book_page"
+      and _fs["42326"].ref["date"] == "2005-07-13" and _fs["42326"].ref["date_kind"] == "cad_deed_date"
+      and _fs["42326"].ref["other_dates"] == [{"date_raw": "7/5/2005 12:00:00 AM", "date": "2005-07-05", "date_kind": "cad_sale_date"}]
+      and _fs["42326"].legal == "ZQX MOPANI BAY"
+      and "other_dates" not in _fs["42327"].ref
+      and _fs["42328"].ref["date"] == "2019-03-04" and _fs["42328"].ref["date_kind"] == "cad_sale_date"
+      and _fs["42329"].ref["date_note"] == "placeholder date" and "date" not in _fs["42329"].ref,
+      "deeds_refs: Freestone's layer gives volume and page and the district's deed date, keeps a differing sale date beside it under its own kind rather than replacing it, uses the sale date only where no deed date was printed, and does not repeat a date that matches")
+check(not any("ZQX OWNER" in (r.legal or "") + json.dumps(r.ids) for r in _fs.values()),
+      "deeds_refs: Freestone's Owner_Name column sits beside the legal lines and is not read")
+# a cadastral layer with no deed column at all (Chambers, Dawson, Lynn) is refused rather than read as zero references
+_cazip = os.path.join(_dt, "ChambersCADTaxParcels.zip")
+with _zfd.ZipFile(_cazip, "w") as _z:
+    _z.writestr("ChambersCADTaxParcels20260327.dbf", _dbfmk([("Name", "C", 12), ("StatedArea", "C", 12), ("Parcel_CAM", "N", 10)],
+                                                            [{"Name": "ZQX", "StatedArea": "56.0", "Parcel_CAM": "1"}]))
+try:
+    list(_dr.read_gis_parcels(_cazip, "Chambers")); _camsg = None
+except SystemExit as e:
+    _camsg = str(e)
+check(_camsg and "no deed column" in _camsg
+      and _dr.gis_columns(["Name", "StatedArea", "Parcel_CAM"]) == {}
+      and _dr.gis_columns(["PID", "Volume", "Page", "Deed_Date", "Legal1", "LEGAL1"])["_legal"] == ["Legal1"],
+      "deeds_refs: a parcel layer whose table carries no deed column is refused by name instead of read as a county with no deeds, and a legal column named twice in the alias table is read once")
+import yaml as _yaml_g                                             # noqa: E402 — a fresh handle beside the suite's others
+_dsrc = _dr.deed_sources()
+check(_dr.READERS["gis_parcels"] is _dr.read_gis_parcels and "gis_parcels" in _dr.DEED_FORMATS
+      and sorted(_dsrc) == ["DeWitt", "Freestone"] and all(v["format"] == "gis_parcels" and v["url"].startswith("http") for v in _dsrc.values())
+      and _yaml_g.safe_load(open(_dr.DEED_SOURCES, encoding="utf-8"))["surveyed_no_deed_columns"].keys() >= {"Chambers", "Dawson", "Lynn"},
+      "deeds_refs: the deeds source registry names the two certified-roll districts whose parcel layer carries deeds and records the three surveyed layers that carry none")
 # the clerk's row: the Harris page parsed, a deed of trust classified, the legal fields corroborating
 _hhtml = ('<span id="ctl00_ContentPlaceHolder1_ListView1_ctrl0_lblFileNo">RP-2018-276904</span> <span id="ctl00_ContentPlaceHolder1_ListView1_ctrl0_lblFileDate">06/21/2018</span> '
           '<a id="ctl00_ContentPlaceHolder1_ListView1_ctrl0_lnkdetailtest" href="#">W/D</a> <span id="ctl00_ContentPlaceHolder1_ListView1_ctrl0_lblVolNo"></span> <span id="ctl00_ContentPlaceHolder1_ListView1_ctrl0_lblPageNo"></span>'

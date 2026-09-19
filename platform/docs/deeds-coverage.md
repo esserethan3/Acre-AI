@@ -5,10 +5,10 @@ Generated 2026-09-19 by `platform/etl/deeds_coverage.py`. Every count names its 
 | Count | Value | Denominator |
 |---|---:|---|
 | Counties researched (clerk registry) | 187 | 254 counties in `data/deeds/clerks.yaml` |
-| Counties with CAD deed references ingested | 63 | 253 counties with a parcel file on this box (254 in Texas) |
-| Parcels with CAD deed references | 5,152,162 | 6,121,160 parcels in the ingested counties' files (84.2%); 12,461,694 parcels in this box's index, 253 counties (41.3%) |
-| Parcels linked to at least one clerk index row | 365 | 5,152,162 parcels with references (0.0%); 12,461,694 in this box's index (0.0%) |
-| Documents retrieved (clerk index rows, index only) | 300 | 301 instruments looked up; 7,282,156 CAD references held |
+| Counties with CAD deed references ingested | 64 | 253 counties with a parcel file on this box (254 in Texas) |
+| Parcels with CAD deed references | 5,423,566 | 6,404,018 parcels in the ingested counties' files (84.7%); 12,461,694 parcels in this box's index, 253 counties (43.5%) |
+| Parcels linked to at least one clerk index row | 365 | 5,423,566 parcels with references (0.0%); 12,461,694 in this box's index (0.0%) |
+| Documents retrieved (clerk index rows, index only) | 300 | 301 instruments looked up; 7,935,713 CAD references held |
 | Documents read (image OCR with page evidence) | 0 | 300 retrieved — no image has been retrieved or read |
 | Parcels with two or more supported transfers | 4 | 365 linked parcels; 12,461,694 in this box's index |
 
@@ -23,7 +23,8 @@ Access classes across the registry: robots_disallow 77, vendor_unverified 73, un
 | Collin | dbf | 387,674 | 376,674 (97.2%) | 376,674 | deed_number 398,908, book_page 24,900, none 4,265 | deed_date 427,845 | 1818–2026 | 0 | 0 | 0 | 0 | 2026-09-18 |
 | Travis | pacs_fixed | 380,876 | 364,452 (95.7%) | 374,095 | deed_number 382,934, none 40,584 | deed_date 423,502 | 1819–2026 | 0 | 0 | 0 | 0 | 2026-09-18 |
 | Harris | hcad | 536,512 | 362,743 (67.6%) | 816,761 | film_code 1,353,510, instrument_number 1,064,207, unverified 23,496, none 15 | sale_date 2,441,217 | 1818–2024 | 365 | 369 | 313 | 4 | 2026-09-18 |
-| Fort Bend | pde | 367,024 | 348,694 (95.0%) | 873,041 | unverified 813,148, book_page 69,832, none 28,954 | deed_date 724,425 | 1876–5018 | 0 | 0 | 0 | 0 | 2026-09-18 |
+| Fort Bend | pde | 367,024 | 348,694 (95.0%) | 873,041 | unverified 813,148, book_page 69,832, none 28,954 | deed_date 724,410 | 1876–2026 | 0 | 0 | 0 | 0 | 2026-09-19 |
+| Williamson | pde_socrata | 282,858 | 271,404 (96.0%) | 653,498 | unverified 567,674, book_page 66,057, none 24,859 | deed_date 648,420 | 1875–2026 | 0 | 0 | 0 | 0 | 2026-09-19 |
 | Cameron | pacs_fixed | 185,061 | 166,603 (90.0%) | 166,603 | deed_number 139,998, none 46,842, book_page 2 | deed_date 186,055 | 1818–2027 | 0 | 0 | 0 | 0 | 2026-09-18 |
 | Galveston | pacs_fixed | 188,243 | 155,159 (82.4%) | 155,159 | deed_number 155,010, book_page 3,267, none 5 | deed_date 155,497 | 1907–2025 | 0 | 0 | 0 | 0 | 2026-09-18 |
 | Bell | pacs | 167,417 | 148,089 (88.5%) | 732,532 | unverified 488,441, book_page 223,065, none 82,757 | sale_date 622,041, recorded_date 143,721 | 1890–2026 | 0 | 0 | 0 | 0 | 2026-09-18 |
@@ -43,7 +44,7 @@ Access classes across the registry: robots_disallow 77, vendor_unverified 73, un
 | Gregg | pacs_fixed | 76,067 | 49,738 (65.4%) | 49,924 | deed_number 45,985, book_page 4,960, none 8 | deed_date 50,902 | 1939–2025 | 0 | 0 | 0 | 0 | 2026-09-18 |
 | Hood | webprop | 51,251 | 48,286 (94.2%) | 212,459 | unverified 103,839, book_page 101,936, none 13,530 | deed_date 215,527 | 1894–2026 | 0 | 0 | 0 | 0 | 2026-09-18 |
 | Bastrop | pacs | 62,963 | 44,354 (70.4%) | 224,110 | book_page 147,857, none 93,846, unverified 48,371 | sale_date 159,080, recorded_date 59,202 | 1869–5025 | 0 | 0 | 0 | 0 | 2026-09-18 |
-| Orange | orion | 46,258 | 43,314 (93.6%) | 103,145 | unverified 66,699, book_page 37,047, none 3,606 | deed_date 66,964 | 1918–2026 | 0 | 0 | 0 | 0 | 2026-09-18 |
+| Orange | orion | 46,258 | 43,314 (93.6%) | 103,204 | unverified 66,728, book_page 37,047, none 3,657 | deed_date 66,963, sale_date 10,036 | 1918–2026 | 0 | 0 | 0 | 0 | 2026-09-19 |
 | Wood | pacs_fixed | 44,086 | 38,718 (87.8%) | 38,800 | deed_number 25,697, book_page 15,237, none 34 | deed_date 40,016 | 1879–2027 | 0 | 0 | 0 | 0 | 2026-09-18 |
 | Victoria | pacs_fixed | 43,987 | 37,579 (85.4%) | 37,584 | deed_number 30,831, book_page 8,473, none 92 | deed_date 39,387 | 1918–2024 | 0 | 0 | 0 | 0 | 2026-09-18 |
 | Johnson | pacs | 100,660 | 37,009 (36.8%) | 37,009 | unverified 28,794, book_page 7,015, none 1,397 | sale_date 36,873 | 1880–2027 | 0 | 0 | 0 | 0 | 2026-09-18 |

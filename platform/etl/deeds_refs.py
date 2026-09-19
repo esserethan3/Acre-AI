@@ -49,7 +49,7 @@ beside the account; the clerk's index (deeds_clerk.py) is where it is checked
 and the match is made — by the county-scoped identifier, never by a name.
 """
 from __future__ import annotations
-import argparse, csv, glob, io, json, os, re, sys, time, zipfile
+import argparse, csv, glob, io, json, os, re, sys, time, urllib.request, zipfile
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, "platform", "bulk")); sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cadio                                                   # noqa: E402
@@ -74,7 +74,7 @@ TAD_COLS = ["RP", "Appraisal_Year", "Account_Num", "Record_Type", "Sequence_No",
 # "orion" is a district whose roll the importer read from the Orion export in
 # its bundle; the same bundle carries the vendor's Property Data Export, whose
 # Sales table this reads (Orange).
-DEED_FORMATS = {"hcad": "hcad", "tad": "tad", "pacs": "pacs", "pacs_fixed": "pacs_fixed", "pde": "pde", "webprop": "webprop", "orion": "orion", "dcad": "dcad", "dbf": "dbf", "gis_parcels": "gis_parcels"}
+DEED_FORMATS = {"hcad": "hcad", "tad": "tad", "pacs": "pacs", "pacs_fixed": "pacs_fixed", "pde": "pde", "webprop": "webprop", "orion": "orion", "dcad": "dcad", "dbf": "dbf", "gis_parcels": "gis_parcels", "pde_socrata": "pde_socrata"}
 NO_DEED_FORMATS = {"cert_csv": "the certified-roll CSV prints no deed column", "wcad": "the open-data Property export prints no deed column this reads",
                    "xlsx": "no deed column this reads", "swds": "no deed column this reads",
                    "pacs_report": "a printed report, no deed column", "pacs_csv": "no deed column this reads"}
@@ -147,8 +147,9 @@ def _ymd(y: str, mo: str, d: str) -> str | None:
 
 def iso_date(raw: str) -> tuple[str | None, str | None]:
     """(ISO date, why not) for the date forms the exports print: MM/DD/YYYY,
-    M/D/YYYY 12:00:00 AM, MM-DD-YYYY, YYYY-MM-DD, MMDDYYYY, YYYYMMDD. A 1900
-    date is the systems' placeholder and is not a date.
+    M/D/YYYY 12:00:00 AM, MM-DD-YYYY, YYYY-MM-DD, YYYY-MM-DDTHH:MM:SS (what a
+    Socrata portal serialises a date as), MMDDYYYY, YYYYMMDD. A 1900 date is
+    the systems' placeholder and is not a date.
 
     Eight digits with nothing between them are read both ways, and the reading
     that lands on a real month and day in a year from 1800 on is the one
@@ -163,7 +164,7 @@ def iso_date(raw: str) -> tuple[str | None, str | None]:
     v = (raw or "").strip()
     if not v:
         return None, None
-    v = v.split(" ")[0]
+    v = re.split(r"[ T]", v)[0]     # "7/13/2005 12:00:00 AM", and a portal's ISO "2005-07-13T00:00:00.000"
     iso = None
     m = re.fullmatch(r"(\d{1,2})[/-](\d{1,2})[/-](\d{4})", v)
     if m:
@@ -551,27 +552,102 @@ def _pde_sales(zip_path: str) -> tuple[zipfile.ZipFile, str, str]:
                      f"({', '.join(PDE_SALES_COLUMNS)}) — at the top level or one zip down")
 
 
+def _pde_row(county: str, r: dict, src: str = "pde_sales") -> Row:
+    """One row of a Property Data Export Sales table — from the bundle's own
+    file or from the same table published on a district's open-data portal —
+    as a Row. The vendor's column names are the same either way, which is why
+    both readers share this."""
+    ids = {"PropertyID": (r.get("PropertyID") or "").strip(), "QuickRefID": (r.get("QuickRefID") or "").strip(), "PropertyNumber": (r.get("PropertyNumber") or "").strip()}
+    ref = {"src": src}
+    ref.update(classify_id(county, r.get("InstrumentNumber") or ""))
+    if not blank_id(r.get("Book") or ""):
+        ref["book"] = r["Book"].strip()
+        if ref["id_kind"] == "none":
+            ref["id_kind"] = "book_page"
+    if not blank_id(r.get("Page") or ""):
+        ref["page"] = r["Page"].strip()
+    dated(ref, r.get("DeedDate") or "", "cad_deed_date")
+    if "date" not in ref and "date_raw" not in ref:
+        # the district printed no deed date on this row; its sale date is what
+        # it has, and it is recorded under the district's own word for it
+        dated(ref, r.get("SaleDate") or "", "cad_sale_date")
+    elif (r.get("SaleDate") or "").strip() and (r.get("SaleDate") or "").strip() != (r.get("DeedDate") or "").strip():
+        other = {"date_raw": (r.get("SaleDate") or "").strip()}
+        iso, why = iso_date(other["date_raw"])
+        if iso:
+            other.update(date=iso, date_kind="cad_sale_date")
+        elif why:
+            other["date_note"] = why
+        ref["other_dates"] = [other]
+    t = " / ".join(x for x in ((r.get("InstrumentType") or "").strip(), (r.get("DeedType") or "").strip()) if x)
+    if t:
+        ref["type_raw"] = t
+    if (r.get("PrevOwnerName") or "").strip():
+        ref["_grantor"] = r["PrevOwnerName"].strip()
+    return Row(ids, ids["PropertyID"], ref, None, None)
+
+
 def read_pde(zip_path: str, county: str):
     z, sales, where = _pde_sales(zip_path)
     print(f"    Sales table: {os.path.basename(sales)} in {where}", flush=True)
     for r in _dict_rows(z, sales):
-        ids = {"PropertyID": (r.get("PropertyID") or "").strip(), "QuickRefID": (r.get("QuickRefID") or "").strip(), "PropertyNumber": (r.get("PropertyNumber") or "").strip()}
-        ref = {"src": "pde_sales"}
-        ref.update(classify_id(county, r.get("InstrumentNumber") or ""))
-        if not blank_id(r.get("Book") or ""):
-            ref["book"] = r["Book"].strip()
-            if ref["id_kind"] == "none":
-                ref["id_kind"] = "book_page"
-        if not blank_id(r.get("Page") or ""):
-            ref["page"] = r["Page"].strip()
-        dated(ref, r.get("DeedDate") or "", "cad_deed_date")
-        t = " / ".join(x for x in ((r.get("InstrumentType") or "").strip(), (r.get("DeedType") or "").strip()) if x)
-        if t:
-            ref["type_raw"] = t
-        if (r.get("PrevOwnerName") or "").strip():
-            ref["_grantor"] = r["PrevOwnerName"].strip()
-        yield Row(ids, ids["PropertyID"], ref, None, None)
+        yield _pde_row(county, r)
     z.close()
+
+
+# The same Sales table, published on a district's own open-data portal rather
+# than inside a bundle: Williamson posts "Sale - PropertyDataExport" on
+# data.wcad.org, with the vendor's column names intact. Socrata lowercases
+# them in its JSON, so they are put back before the shared row builder reads
+# them. The portal's robots.txt disallows only the faceted /browse forms and
+# asks a one-second crawl delay, which PDE_SOCRATA_PAUSE honours; /resource/
+# is the portal's own published API and nothing here signs in.
+PDE_SOCRATA_COLUMNS = ("PropertyID", "QuickRefID", "PropertyNumber", "InstrumentNumber", "Book", "Page",
+                       "DeedDate", "SaleDate", "InstrumentType", "DeedType", "PrevOwnerName", "RecordType", "OtherRef")
+PDE_SOCRATA_PAGE = 10000        # 50,000 rows came back as a truncated chunked response; 10,000 arrives whole
+PDE_SOCRATA_PAUSE = 1.0
+
+
+def read_pde_socrata(url: str, county: str, page: int = PDE_SOCRATA_PAGE, opener=None):
+    """The Sales table paged off a Socrata resource endpoint. Ordered by :id so
+    the pages do not overlap or skip, and stopped by a short page rather than
+    by a count the server might have moved under us."""
+    back = {c.lower(): c for c in PDE_SOCRATA_COLUMNS}
+    get = opener or _socrata_get
+    off, seen = 0, 0
+    while True:
+        rows = _retried(get, f"{url}?$limit={page}&$offset={off}&$order=:id")
+        if not rows:
+            break
+        for r in rows:
+            yield _pde_row(county, {back[k]: str(v) for k, v in r.items() if k in back}, src="pde_sales_portal")
+        seen += len(rows)
+        off += page
+        if len(rows) < page:
+            break
+        time.sleep(PDE_SOCRATA_PAUSE)
+    print(f"    {seen:,} sale rows read from {url}", flush=True)
+
+
+def _retried(get, u: str, tries: int = 4) -> list:
+    """One page, retried on a cut-off transfer. A chunked response that ends
+    early reads as an IncompleteRead, and a page half-read would silently drop
+    sale rows, so it is retried rather than accepted — and a page that never
+    arrives fails the county rather than shortening it."""
+    for i in range(tries):
+        try:
+            return get(u)
+        except Exception as e:                                # noqa: BLE001 — any transport failure is worth one more try
+            if i == tries - 1:
+                raise ti.Unreachable(f"{u}: {type(e).__name__}: {str(e)[:120]}") from e
+            time.sleep(2 ** i)
+    return []
+
+
+def _socrata_get(u: str) -> list:
+    req = urllib.request.Request(u, headers={"User-Agent": zipremote.UA})
+    with urllib.request.urlopen(req, timeout=180) as r:
+        return json.loads(r.read().decode("utf-8"))
 
 
 # ---------------------------------------------------------------- Dallas (DCAD's own ACCOUNT_INFO.CSV)
@@ -857,7 +933,7 @@ def read_webprop(zip_path: str, county: str):
 
 
 READERS = {"pacs": read_pacs_tab, "pacs_fixed": read_pacs_fixed, "pde": read_pde, "webprop": read_webprop, "orion": read_pde, "dcad": read_dcad,
-           "dbf": read_dbf, "gis_parcels": read_gis_parcels}
+           "dbf": read_dbf, "gis_parcels": read_gis_parcels, "pde_socrata": read_pde_socrata}
 
 
 # ---------------------------------------------------------------- assembly: the county file's keys, the refs under them
@@ -1095,6 +1171,13 @@ def one(county: str, fetch: bool = False, cad_dir: str = CAD, keep: bool = False
             if layout is None:
                 return _no_layout(fmt, inventory, note)
             recs, counts = assemble(county, read_pacs_fixed(None, county, layout=layout, lines=_remote_lines(url, PACS_FIXED_MEMBER)), keys)
+        elif fmt == "pde_socrata":
+            # no archive: the table is paged off the district's own portal
+            url = src.get("url")
+            if not url:
+                return {"status": "no_export", "format": fmt, "why": "no url in data/deeds/sources.yaml"}
+            meta.update(source=url, retrieved=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), streamed=True)
+            recs, counts = assemble(county, read_pde_socrata(url, county), keys, cad_dir=cad_dir)
         elif fmt in ("dbf", "gis_parcels") and src.get("url") and not src.get("file") and not zipremote_off():
             # streamed: Collin's attribute table is 1.5 GB inside a 169 MB zip and the disk holds neither
             url = src["url"]

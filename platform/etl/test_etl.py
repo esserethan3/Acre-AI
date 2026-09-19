@@ -18767,9 +18767,58 @@ check(_camsg and "no deed column" in _camsg
 import yaml as _yaml_g                                             # noqa: E402 — a fresh handle beside the suite's others
 _dsrc = _dr.deed_sources()
 check(_dr.READERS["gis_parcels"] is _dr.read_gis_parcels and "gis_parcels" in _dr.DEED_FORMATS
-      and sorted(_dsrc) == ["DeWitt", "Freestone"] and all(v["format"] == "gis_parcels" and v["url"].startswith("http") for v in _dsrc.values())
+      and {c for c, v in _dsrc.items() if v["format"] == "gis_parcels"} == {"DeWitt", "Freestone"}
+      and all(v["url"].startswith("http") for v in _dsrc.values())
       and _yaml_g.safe_load(open(_dr.DEED_SOURCES, encoding="utf-8"))["surveyed_no_deed_columns"].keys() >= {"Chambers", "Dawson", "Lynn"},
       "deeds_refs: the deeds source registry names the two certified-roll districts whose parcel layer carries deeds and records the three surveyed layers that carry none")
+# ---- the same Property Data Export Sales table off a district's open-data portal (Williamson)
+_wcpages = [
+    [{"propertyid": "176", "quickrefid": "M306874", "propertynumber": "2-89-0000-8000-03-01",
+      "saledate": "2021-09-27T00:00:00.000", "deeddate": "2021-09-27T00:00:00.000",
+      "prevownername": "ZQX KNOWLES", "instrumenttype": "DOC"},
+     {"propertyid": "455", "quickrefid": "M312234", "propertynumber": "2-89-0000-4000-02-01",
+      "saledate": "2014-07-20T00:00:00.000", "deeddate": "2014-07-26T00:00:00.000",
+      "instrumentnumber": "2014068452", "book": "2456", "page": "111", "deedtype": "WD"}],
+    [{"propertyid": "999", "quickrefid": "R999", "propertynumber": "9-99",
+      "saledate": "2019-03-04T00:00:00.000", "instrumenttype": "PW"}],
+    [],
+]
+_wcasked = []
+def _wcget(u):
+    _wcasked.append(u)
+    return _wcpages[len(_wcasked) - 1] if len(_wcasked) <= len(_wcpages) else []
+_wcrows = list(_dr.read_pde_socrata("https://example.invalid/resource/x.json", "Williamson", page=2, opener=_wcget))
+_wcby = {r.ids["QuickRefID"]: r for r in _wcrows}
+check(len(_wcrows) == 3 and len(_wcasked) == 2
+      and "$limit=2&$offset=0&$order=:id" in _wcasked[0] and "$offset=2" in _wcasked[1]
+      and _wcby["M306874"].ref["date"] == "2021-09-27" and _wcby["M306874"].ref["date_kind"] == "cad_deed_date"
+      and "other_dates" not in _wcby["M306874"].ref
+      and _wcby["M312234"].ref["other_dates"] == [{"date_raw": "2014-07-20T00:00:00.000", "date": "2014-07-20", "date_kind": "cad_sale_date"}]
+      and _wcby["M312234"].ref["book"] == "2456" and _wcby["M312234"].ref["page"] == "111"
+      and _wcby["M312234"].ref["id_raw"] == "2014068452" and _wcby["M312234"].ref["id_kind"] == "unverified"
+      and _wcby["R999"].ref["date"] == "2019-03-04" and _wcby["R999"].ref["date_kind"] == "cad_sale_date"
+      and all(r.ref["src"] == "pde_sales_portal" for r in _wcrows),
+      "deeds_refs: the Sales table paged off a district's portal reads the vendor's columns through Socrata's lowercasing, orders by :id so pages neither overlap nor skip, stops on the short page, and keeps a differing sale date beside the deed date")
+check(_dr.iso_date("2021-09-27T00:00:00.000") == ("2021-09-27", None) and _dr.iso_date("7/13/2005 12:00:00 AM") == ("2005-07-13", None)
+      and _dr.iso_date("1900-01-01T00:00:00.000")[1] == "placeholder date",
+      "deeds_refs: a portal's ISO timestamp is read as the date it carries, the same as the exports' own 12:00:00 AM form, and its 1900 placeholder is still a placeholder")
+check(_dr.READERS["pde_socrata"] is _dr.read_pde_socrata and "pde_socrata" in _dr.DEED_FORMATS
+      and _dr.deed_sources().get("Williamson", {}).get("format") == "pde_socrata"
+      and _dr.PDE_SOCRATA_PAUSE >= 1.0 and _dr.PDE_SOCRATA_PAGE <= 10000,
+      "deeds_refs: Williamson's deed source is the portal's Sales table, read a page at a time with the crawl delay its robots.txt asks for")
+_wcfail = []
+def _wcboom(u):
+    _wcfail.append(u)
+    raise OSError("connection reset")
+_dr_sleep, _dr.time.sleep = _dr.time.sleep, lambda *_a: None
+try:
+    list(_dr.read_pde_socrata("https://example.invalid/resource/x.json", "Williamson", opener=_wcboom)); _wcmsg = None
+except _dr.ti.Unreachable as e:
+    _wcmsg = str(e)
+finally:
+    _dr.time.sleep = _dr_sleep
+check(_wcmsg and "connection reset" in _wcmsg and len(_wcfail) == 4,
+      "deeds_refs: a page that does not arrive whole is retried rather than accepted — a half-read page would drop sale rows silently — and a page that never arrives fails the county instead of shortening it")
 # the clerk's row: the Harris page parsed, a deed of trust classified, the legal fields corroborating
 _hhtml = ('<span id="ctl00_ContentPlaceHolder1_ListView1_ctrl0_lblFileNo">RP-2018-276904</span> <span id="ctl00_ContentPlaceHolder1_ListView1_ctrl0_lblFileDate">06/21/2018</span> '
           '<a id="ctl00_ContentPlaceHolder1_ListView1_ctrl0_lnkdetailtest" href="#">W/D</a> <span id="ctl00_ContentPlaceHolder1_ListView1_ctrl0_lblVolNo"></span> <span id="ctl00_ContentPlaceHolder1_ListView1_ctrl0_lblPageNo"></span>'

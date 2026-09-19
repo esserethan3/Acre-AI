@@ -179,15 +179,29 @@ datasets:
       Green already carry parcel.gma = 7; nothing was owed there. Reading the first record of every county
       file instead of reasoning about it found the real shortfall: ELEVEN counties carried no parcel.gma at
       all, across eight management areas, because the groundwater-context pass had never been run on them —
-      Bastrop, Bell, Bexar, Ector, Gregg, Guadalupe, Johnson, McLennan, Midland, Smith and Webb. Ten are now
-      stamped (1,004,966 parcels; GMA 7, 8, 10, 11, 12 and 13). BEXAR IS NOT, and the reason is disk rather
-      than data: gwcontext_bulk streams the county file through a temp copy before replacing it, Bexar's file
-      is 368 MB and this box has 369 MB free, so the pass would run out of space partway. COMPRESSION IS NOT
+      Bastrop, Bell, Bexar, Ector, Gregg, Guadalupe, Johnson, McLennan, Midland, Smith and Webb. All eleven
+      are now stamped. Ten went first (1,004,966 parcels; GMA 7, 8, 10, 11, 12 and 13); BEXAR WAITED ON DISK
+      rather than on data, because gwcontext_bulk streams the county file through a temp copy before replacing
+      it, Bexar's file is 368 MB, and the box held 369 MB free — too little for the copy. COMPRESSION WAS NOT
       THE LEVER, which was checked rather than assumed: all 253 county files are already stored gzipped, so
-      368 MB is the compressed size and the temp copy costs the same again. What would unblock it is disk,
-      and the 791 MB under data/water/raw/ is not it — that holds the districts' own rules documents and the
-      OCR'd management plans, several of whose sites no longer serve them. It is queued, not finished, and a
-      reader of a Bexar parcel still gets the inferred GMA rather than the stamped one. A
+      368 MB is the compressed size and the temp copy costs the same again. What unblocked it was disk: 90 MB
+      of this session's own scratch was cleared, and nothing under data/water/raw/ was touched — that holds
+      the districts' own rules documents and the OCR'd management plans, several of whose sites no longer
+      serve them. Bexar stamped on 2026-09-19 in 420 s: 708,864 parcels, every one carrying parcel.gma, with
+      NO county-wide answer among them. Bexar spans three management areas — GMA 10 on 526,735 parcels, GMA 9
+      on 115,889, GMA 13 on 65,839, 339 on a 10/13 boundary and 62 outside any — so no single county value
+      could have been right for it. THE SENTENCE THIS ENTRY USED TO CARRY WAS ALSO WRONG, and was corrected by
+      measuring rather than by rewording: it said a reader of a Bexar parcel "still gets the inferred GMA".
+      There was no inferred GMA. dfc.gmas_for_county("Bexar") returns an empty list, because TWDB's GMA 10
+      summary does not decompose to counties — the separate shortfall this entry's `why` already names — so
+      the fallback had nothing to fall back to. What the reader actually got was silence: rendered on a real
+      parcel with the six groundwater-context fields removed, the groundwater line read "Edwards Aquifer
+      Authority permits wells · Edwards / Trinity aquifer" and stopped, naming no management area, no outcrop
+      or downdip position and no brackish extent. With the stamp the same parcel reads "... · on the aquifer's
+      downdip (Edwards: downdip / Trinity: downdip) — buried under younger rock, confined and deeper to reach ·
+      Groundwater Management Area 10 plans the desired future conditions here". The desired-future-condition
+      line stays None for Bexar either way, which is that other shortfall and not this one. The file grew
+      367.58 MB to 369.94 MB and no temp file was left behind. A
       MODELLED county drawdown in an explanatory report is still not the adopted condition and must not be
       published as one.
   dfc_county_scale_in_the_report:

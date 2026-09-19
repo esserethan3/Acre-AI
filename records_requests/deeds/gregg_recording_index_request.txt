@@ -3,7 +3,7 @@ County: Gregg County, Texas
 Office: Gregg County Clerk
 County site: https://greggcounty.texas.gov/
 Records search reachable from here: https://aumentumpa.greggcounty.texas.gov/ (robots_disallow)
-Prepared: 2026-09-18
+Prepared: 2026-09-19
 Prepared by ACRE AI for submission by a person. NOT SENT.
 
 ---

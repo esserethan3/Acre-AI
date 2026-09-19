@@ -3,7 +3,7 @@ County: Tarrant County, Texas
 Office: Tarrant County Clerk
 County site: https://www.tarrantcountytx.gov/en/tax.html
 Records search reachable from here: https://tarrant.tx.publicsearch.us/ (robots_disallow)
-Prepared: 2026-09-18
+Prepared: 2026-09-19
 Prepared by ACRE AI for submission by a person. NOT SENT.
 
 ---

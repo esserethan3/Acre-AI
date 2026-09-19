@@ -3,7 +3,7 @@ County: King County, Texas
 Office: King County Clerk
 County site: https://www.co.king.tx.us/page/king.Assessor.Collector
 Records search reachable from here: https://public.lgsonlinesolutions.com/ors_UserLogin.html (robots_disallow)
-Prepared: 2026-09-18
+Prepared: 2026-09-19
 Prepared by ACRE AI for submission by a person. NOT SENT.
 
 ---

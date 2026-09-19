@@ -3,7 +3,7 @@ County: Travis County, Texas
 Office: Travis County Clerk
 County site: https://www.tax-office.traviscountytx.gov
 Records search reachable from here: https://www.tccsearch.org/ (browser_challenge)
-Prepared: 2026-09-18
+Prepared: 2026-09-19
 Prepared by ACRE AI for submission by a person. NOT SENT.
 
 ---

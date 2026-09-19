@@ -3,7 +3,7 @@ County: Cochran County, Texas
 Office: Cochran County Clerk
 County site: https://www.co.cochran.tx.us
 Records search reachable from here: https://cochran.tx.publicsearch.us/ (robots_disallow)
-Prepared: 2026-09-18
+Prepared: 2026-09-19
 Prepared by ACRE AI for submission by a person. NOT SENT.
 
 ---

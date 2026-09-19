@@ -3,7 +3,7 @@ County: Matagorda County, Texas
 Office: Matagorda County Clerk
 County site: https://www.co.matagorda.tx.us
 Records search reachable from here: https://matagorda.tx.publicsearch.us/ (robots_disallow)
-Prepared: 2026-09-18
+Prepared: 2026-09-19
 Prepared by ACRE AI for submission by a person. NOT SENT.
 
 ---

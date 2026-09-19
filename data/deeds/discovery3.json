@@ -1,0 +1,3036 @@
+{
+ "_about": "Third read of the counties still unresearched, started from the address Wikidata states for the county's FIPS rather than the tax-collector directory's, which for a small county is usually the tax office's own domain. The address is a lead; what is recorded is what the county's own pages were read to say. A host that refused the second read was not asked again. Nothing was submitted, no account was created.",
+ "counties": [
+  {
+   "candidates": [],
+   "clerk_names_recording": false,
+   "clerk_page": null,
+   "clerk_page_final": null,
+   "clerk_page_status": null,
+   "clerk_pages": [],
+   "county": "Andrews",
+   "error": null,
+   "fetched": "2026-09-19",
+   "lead": "https://www.co.andrews.tx.us/",
+   "second_pass": true,
+   "site": "https://www.co.andrews.tx.us/",
+   "site_final": "https://www.co.andrews.tx.us/",
+   "site_status": 200,
+   "third_pass": true,
+   "tried": [
+    {
+     "final": "https://www.co.andrews.tx.us/",
+     "result": 200,
+     "url": "https://www.co.andrews.tx.us/"
+    },
+    {
+     "result": 200,
+     "url": "https://www.co.andrews.tx.us/205/Health-Department",
+     "via": "departments page"
+    },
+    {
+     "result": "URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>",
+     "url": "https://www.andrewscounty.org"
+    },
+    {
+     "result": "URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>",
+     "url": "https://www.andrewscountytx.gov"
+    },
+    {
+     "result": "URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>",
+     "url": "https://www.andrewscountytexas.gov"
+    },
+    {
+     "final": "https://www.andrewscounty.com",
+     "result": 200,
+     "url": "https://www.andrewscounty.com"
+    }
+   ]
+  },
+  {
+   "candidates": [],
+   "clerk_names_recording": false,
+   "clerk_page": null,
+   "clerk_page_final": null,
+   "clerk_page_status": null,
+   "clerk_pages": [],
+   "county": "Aransas",
+   "error": null,
+   "fetched": "2026-09-19",
+   "lead": "https://www.aransascountytx.gov/",
+   "second_pass": true,
+   "site": "https://www.aransascountytx.gov/",
+   "site_final": "https://www.aransascountytx.gov/",
+   "site_status": 200,
+   "third_pass": true,
+   "tried": [
+    {
+     "final": "https://www.aransascountytx.gov/",
+     "result": 200,
+     "url": "https://www.aransascountytx.gov/"
+    },
+    {
+     "final": "https://www.co.aransas.tx.us",
+     "result": 200,
+     "url": "https://www.co.aransas.tx.us"
+    },
+    {
+     "final": "https://www.aransascounty.org",
+     "result": 200,
+     "url": "https://www.aransascounty.org"
+    },
+    {
+     "result": "URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>",
+     "url": "https://www.aransascountytexas.gov"
+    },
+    {
+     "final": "https://www.aransascounty.com",
+     "result": 200,
+     "url": "https://www.aransascounty.com"
+    }
+   ]
+  },
+  {
+   "candidates": [],
+   "clerk_names_recording": false,
+   "clerk_page": "https://www.co.baylor.tx.us/page/baylor.County.Clerk",
+   "clerk_page_final": "https://www.co.baylor.tx.us/page/baylor.County.Clerk",
+   "clerk_page_status": 200,
+   "clerk_pages": [
+    {
+     "final": "https://www.co.baylor.tx.us/page/baylor.County.Clerk",
+     "href": "https://www.co.baylor.tx.us/page/baylor.County.Clerk",
+     "names_recording": false,
+     "status": 200,
+     "text": "County Clerk",
+     "words": []
+    }
+   ],
+   "county": "Baylor",
+   "error": null,
+   "fetched": "2026-09-19",
+   "lead": "https://www.co.baylor.tx.us/",
+   "second_pass": true,
+   "site": "https://www.co.baylor.tx.us/",
+   "site_final": "https://www.co.baylor.tx.us/",
+   "site_status": 200,
+   "third_pass": true,
+   "tried": [
+    {
+     "final": "https://www.co.baylor.tx.us/",
+     "result": 200,
+     "url": "https://www.co.baylor.tx.us/"
+    }
+   ]
+  },
+  {
+   "candidates": [
+    {
+     "depth": 1,
+     "href": "https://kofilequicklinks.com/Bosque/",
+     "page": "https://www.bosquecounty.gov/171/County-Clerk--Recording-lifes-events-sin",
+     "text": "Kofile Historial Data",
+     "vendor": "kofile_quicklinks"
+    },
+    {
+     "depth": 1,
+     "href": "https://www.idocmarket.com/Sites",
+     "page": "https://www.bosquecounty.gov/171/County-Clerk--Recording-lifes-events-sin",
+     "text": "Bosque County Land Records",
+     "vendor": null
+    }
+   ],
+   "clerk_names_recording": true,
+   "clerk_page": "https://www.bosquecounty.gov/171/County-Clerk",
+   "clerk_page_final": "https://www.bosquecounty.gov/171/County-Clerk--Recording-lifes-events-sin",
+   "clerk_page_status": 200,
+   "clerk_pages": [
+    {
+     "final": "https://www.bosquecounty.gov/171/County-Clerk--Recording-lifes-events-sin",
+     "href": "https://www.bosquecounty.gov/171/County-Clerk",
+     "names_recording": true,
+     "status": 200,
+     "text": "County Clerk",
+     "words": [
+      "land records",
+      "official public record",
+      "real property",
+      "recording",
+      "records"
+     ]
+    }
+   ],
+   "county": "Bosque",
+   "error": null,
+   "fetched": "2026-09-19",
+   "lead": "https://www.bosquecounty.gov/",
+   "second_pass": true,
+   "site": "https://www.bosquecounty.gov/",
+   "site_final": "https://www.bosquecounty.gov/",
+   "site_status": 200,
+   "third_pass": true,
+   "tried": [
+    {
+     "final": "https://www.bosquecounty.gov/",
+     "result": 200,
+     "url": "https://www.bosquecounty.gov/"
+    }
+   ]
+  },
+  {
+   "candidates": [],
+   "clerk_names_recording": false,
+   "clerk_page": null,
+   "clerk_page_final": null,
+   "clerk_page_status": null,
+   "clerk_pages": [],
+   "county": "Bowie",
+   "error": null,
+   "fetched": "2026-09-19",
+   "lead": "https://www.co.bowie.tx.us/",
+   "second_pass": true,
+   "site": "https://www.co.bowie.tx.us/",
+   "site_final": "https://www.bowiecounty.org/",
+   "site_status": 200,
+   "third_pass": true,
+   "tried": [
+    {
+     "final": "https://www.bowiecounty.org/",
+     "result": 200,
+     "url": "https://www.co.bowie.tx.us/"
+    },
+    {
+     "final": "https://www.bowiecounty.org",
+     "result": 200,
+     "url": "https://www.bowiecounty.org"
+    },
+    {
+     "result": "URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>",
+     "url": "https://www.bowiecountytx.gov"
+    },
+    {
+     "result": "URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>",
+     "url": "https://www.bowiecountytexas.gov"
+    },
+    {
+     "result": "URLError: <urlopen error [Errno 104] Connection reset by peer>",
+     "url": "https://www.bowiecounty.com"
+    }
+   ]
+  },
+  {
+   "candidates": [],
+   "clerk_pages": [],
+   "county": "Brazoria",
+   "error": "carried forward, not asked again: carried forward, not asked again: HTTPError: HTTP Error 403: Forbidden",
+   "fetched": "2026-09-19",
+   "lead": "https://www.brazoriacountytx.gov/",
+   "second_pass": true,
+   "third_pass": true,
+   "tried": []
+  },
+  {
+   "candidates": [],
+   "clerk_names_recording": false,
+   "clerk_page": null,
+   "clerk_page_final": null,
+   "clerk_page_status": null,
+   "clerk_pages": [],
+   "county": "Comal",
+   "error": null,
+   "fetched": "2026-09-19",
+   "lead": "https://www.comalcounty.gov/",
+   "second_pass": true,
+   "site": "https://www.comalcounty.gov/",
+   "site_final": "https://www.comalcounty.gov/",
+   "site_status": 200,
+   "third_pass": true,
+   "tried": [
+    {
+     "final": "https://www.comalcounty.gov/",
+     "result": 200,
+     "url": "https://www.comalcounty.gov/"
+    },
+    {
+     "result": 200,
+     "url": "https://www.comalcounty.gov/Calendar.aspx?EID=882",
+     "via": "departments page"
+    },
+    {
+     "final": "https://www.comalcounty.gov/",
+     "result": 200,
+     "url": "https://www.co.comal.tx.us"
+    },
+    {
+     "result": 200,
+     "url": "https://www.comalcounty.gov/Calendar.aspx?EID=882",
+     "via": "departments page"
+    },
+    {
+     "result": "HTTPError: HTTP Error 503: Service Unavailable",
+     "url": "https://www.comalcounty.org"
+    },
+    {
+     "result": "URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>",
+     "url": "https://www.comalcountytx.gov"
+    },
+    {
+     "result": "URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>",
+     "url": "https://www.comalcountytexas.gov"
+    },
+    {
+     "final": "https://www.comalcounty.com",
+     "result": 200,
+     "url": "https://www.comalcounty.com"
+    }
+   ]
+  },
+  {
+   "candidates": [],
+   "clerk_names_recording": false,
+   "clerk_page": null,
+   "clerk_page_final": null,
+   "clerk_page_status": null,
+   "clerk_pages": [],
+   "county": "Comanche",
+   "error": null,
+   "fetched": "2026-09-19",
+   "lead": "https://www.co.comanche.tx.us/",
+   "second_pass": true,
+   "site": "https://www.co.comanche.tx.us/",
+   "site_final": "https://www.comanchecountytx.gov/",
+   "site_status": 200,
+   "third_pass": true,
+   "tried": [
+    {
+     "final": "https://www.comanchecountytx.gov/",
+     "result": 200,
+     "url": "https://www.co.comanche.tx.us/"
+    },
+    {
+     "result": 200,
+     "url": "https://www.comanchecountytx.gov/31/Departments",
+     "via": "departments page"
+    },
+    {
+     "final": "https://www.comanchecounty.org",
+     "result": 200,
+     "url": "https://www.comanchecounty.org"
+    },
+    {
+     "final": "https://www.comanchecountytx.gov",
+     "result": 200,
+     "url": "https://www.comanchecountytx.gov"
+    },
+    {
+     "result": 200,
+     "url": "https://www.comanchecountytx.gov/31/Departments",
+     "via": "departments page"
+    },
+    {
+     "result": "URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>",
+     "url": "https://www.comanchecountytexas.gov"
+    },
+    {
+     "final": "https://www.comanchecounty.com",
+     "result": 200,
+     "url": "https://www.comanchecounty.com"
+    }
+   ]
+  },
+  {
+   "candidates": [],
+   "clerk_names_recording": true,
+   "clerk_page": "https://www.co.crosby.tx.us/page/crosby.County.Clerk",
+   "clerk_page_final": "https://www.co.crosby.tx.us/page/crosby.County.Clerk",
+   "clerk_page_status": 200,
+   "clerk_pages": [
+    {
+     "final": "https://www.co.crosby.tx.us/page/crosby.County.Clerk",
+     "href": "https://www.co.crosby.tx.us/page/crosby.County.Clerk",
+     "names_recording": true,
+     "status": 200,
+     "text": "County Clerk",
+     "words": [
+      "recording",
+      "records"
+     ]
+    }
+   ],
+   "county": "Crosby",
+   "error": null,
+   "fetched": "2026-09-19",
+   "lead": "https://www.co.crosby.tx.us/",
+   "second_pass": true,
+   "site": "https://www.co.crosby.tx.us/",
+   "site_final": "https://www.co.crosby.tx.us/",
+   "site_status": 200,
+   "third_pass": true,
+   "tried": [
+    {
+     "final": "https://www.co.crosby.tx.us/",
+     "result": 200,
+     "url": "https://www.co.crosby.tx.us/"
+    }
+   ]
+  },
+  {
+   "candidates": [],
+   "clerk_pages": [],
+   "county": "Delta",
+   "error": "carried forward, not asked again: carried forward, not asked again: HTTPError: HTTP Error 403: Forbidden",
+   "fetched": "2026-09-19",
+   "lead": "https://www.deltacountytx.com/",
+   "second_pass": true,
+   "third_pass": true,
+   "tried": []
+  },
+  {
+   "candidates": [],
+   "clerk_names_recording": false,
+   "clerk_page": "https://www.co.duval.tx.us/page/duval.county-clerk",
+   "clerk_page_final": "https://www.co.duval.tx.us/page/duval.county-clerk",
+   "clerk_page_status": 200,
+   "clerk_pages": [
+    {
+     "final": "https://www.co.duval.tx.us/page/duval.county-clerk",
+     "href": "https://www.co.duval.tx.us/page/duval.county-clerk",
+     "names_recording": false,
+     "status": 200,
+     "text": "County Clerk",
+     "words": []
+    }
+   ],
+   "county": "Duval",
+   "error": null,
+   "fetched": "2026-09-19",
+   "lead": "https://www.co.duval.tx.us/",
+   "second_pass": true,
+   "site": "https://www.co.duval.tx.us/",
+   "site_final": "https://www.co.duval.tx.us/",
+   "site_status": 200,
+   "third_pass": true,
+   "tried": [
+    {
+     "final": "https://www.co.duval.tx.us/",
+     "result": 200,
+     "url": "https://www.co.duval.tx.us/"
+    }
+   ]
+  },
+  {
+   "candidates": [],
+   "clerk_names_recording": false,
+   "clerk_page": null,
+   "clerk_page_final": null,
+   "clerk_page_status": null,
+   "clerk_pages": [],
+   "county": "Ector",
+   "error": null,
+   "fetched": "2026-09-19",
+   "lead": "https://www.co.ector.tx.us/",
+   "second_pass": true,
+   "site": "https://www.co.ector.tx.us/",
+   "site_final": "https://www.ectorcountytx.gov/",
+   "site_status": 200,
+   "third_pass": true,
+   "tried": [
+    {
+     "final": "https://www.ectorcountytx.gov/",
+     "result": 200,
+     "url": "https://www.co.ector.tx.us/"
+    },
+    {
+     "result": 200,
+     "url": "https://www.ectorcountytx.gov/274/Health-Department",
+     "via": "departments page"
+    },
+    {
+     "result": "URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>",
+     "url": "https://www.ectorcounty.org"
+    },
+    {
+     "final": "https://www.ectorcountytx.gov",
+     "result": 200,
+     "url": "https://www.ectorcountytx.gov"
+    },
+    {
+     "result": 200,
+     "url": "https://www.ectorcountytx.gov/274/Health-Department",
+     "via": "departments page"
+    },
+    {
+     "result": "URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>",
+     "url": "https://www.ectorcountytexas.gov"
+    },
+    {
+     "final": "https://www.ectorcounty.com",
+     "result": 200,
+     "url": "https://www.ectorcounty.com"
+    }
+   ]
+  },
+  {
+   "candidates": [],
+   "clerk_names_recording": false,
+   "clerk_page": "https://www.co.edwards.tx.us/page/County.Clerk",
+   "clerk_page_final": "https://www.co.edwards.tx.us/page/County.Clerk",
+   "clerk_page_status": 200,
+   "clerk_pages": [
+    {
+     "final": "https://www.co.edwards.tx.us/page/County.Clerk",
+     "href": "https://www.co.edwards.tx.us/page/County.Clerk",
+     "names_recording": false,
+     "status": 200,
+     "text": "County Clerk",
+     "words": []
+    }
+   ],
+   "county": "Edwards",
+   "error": null,
+   "fetched": "2026-09-19",
+   "lead": "https://www.co.edwards.tx.us/",
+   "second_pass": true,
+   "site": "https://www.co.edwards.tx.us/",
+   "site_final": "https://www.co.edwards.tx.us/",
+   "site_status": 200,
+   "third_pass": true,
+   "tried": [
+    {
+     "final": "https://www.co.edwards.tx.us/",
+     "result": 200,
+     "url": "https://www.co.edwards.tx.us/"
+    }
+   ]
+  },
+  {
+   "candidates": [
+    {
+     "depth": 0,
+     "href": "https://www.epcounty.com/576",
+     "page": "https://www.epcounty.com/",
+     "text": "Public Records",
+     "vendor": null
+    },
+    {
+     "depth": 1,
+     "href": "https://www.epcounty.com/576/Records-Search",
+     "page": "https://www.epcounty.com/1127/El-Paso-County-Clerks-Mobile-Unit",
+     "text": "Records Search",
+     "vendor": null
+    }
+   ],
+   "clerk_names_recording": true,
+   "clerk_page": "https://elpasotxvitals.permitium.com/rod",
+   "clerk_page_final": "https://elpasotxvitals.permitium.com/rod",
+   "clerk_page_status": 200,
+   "clerk_pages": [
+    {
+     "final": "https://elpasotxvitals.permitium.com/rod",
+     "href": "https://elpasotxvitals.permitium.com/rod",
+     "names_recording": true,
+     "status": 200,
+     "text": "County Clerk Vital Director",
+     "words": [
+      "records"
+     ]
+    },
+    {
+     "final": "https://www.epcounty.com/1127/El-Paso-County-Clerks-Mobile-Unit",
+     "href": "https://www.epcounty.com/1127/El-Paso-County-Clerks-Mobile-Unit",
+     "names_recording": true,
+     "status": 200,
+     "text": "",
+     "words": [
+      "recording",
+      "records"
+     ]
+    }
+   ],
+   "county": "El Paso",
+   "error": null,
+   "fetched": "2026-09-19",
+   "lead": "https://www.epcounty.com/",
+   "second_pass": true,
+   "site": "https://www.epcounty.com/",
+   "site_final": "https://www.epcounty.com/",
+   "site_status": 200,
+   "third_pass": true,
+   "tried": [
+    {
+     "final": "https://www.epcounty.com/",
+     "result": 200,
+     "url": "https://www.epcounty.com/"
+    }
+   ]
+  },
+  {
+   "candidates": [],
+   "clerk_names_recording": false,
+   "clerk_page": null,
+   "clerk_page_final": null,
+   "clerk_page_status": null,
+   "clerk_pages": [],
+   "county": "Erath",
+   "error": null,
+   "fetched": "2026-09-19",
+   "lead": "https://www.co.erath.tx.us/",
+   "second_pass": true,
+   "site": "https://www.erathcounty.com",
+   "site_final": "https://www.erathcounty.com",
+   "site_status": 200,
+   "third_pass": true,
+   "tried": [
+    {
+     "result": "HTTPError: HTTP Error 429: Too Many Requests",
+     "url": "https://www.co.erath.tx.us/"
+    },
+    {
+     "result": "URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>",
+     "url": "https://www.erathcounty.org"
+    },
+    {
+     "result": "URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>",
+     "url": "https://www.erathcountytx.gov"
+    },
+    {
+     "result": "URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>",
+     "url": "https://www.erathcountytexas.gov"
+    },
+    {
+     "final": "https://www.erathcounty.com",
+     "result": 200,
+     "url": "https://www.erathcounty.com"
+    }
+   ]
+  },
+  {
+   "candidates": [],
+   "clerk_pages": [],
+   "county": "Galveston",
+   "error": "carried forward, not asked again: carried forward, not asked again: HTTPError: HTTP Error 403: Forbidden",
+   "fetched": "2026-09-19",
+   "lead": "https://www.galvestoncountytx.gov/",
+   "second_pass": true,
+   "third_pass": true,
+   "tried": []
+  },
+  {
+   "candidates": [],
+   "clerk_names_recording": false,
+   "clerk_page": "https://www.co.gray.tx.us/page/gray.County.Clerk",
+   "clerk_page_final": "https://www.co.gray.tx.us/page/gray.County.Clerk",
+   "clerk_page_status": 200,
+   "clerk_pages": [
+    {
+     "final": "https://www.co.gray.tx.us/page/gray.County.Clerk",
+     "href": "https://www.co.gray.tx.us/page/gray.County.Clerk",
+     "names_recording": false,
+     "status": 200,
+     "text": "County Clerk",
+     "words": []
+    }
+   ],
+   "county": "Gray",
+   "error": null,
+   "fetched": "2026-09-19",
+   "lead": "https://www.co.gray.tx.us/",
+   "second_pass": true,
+   "site": "https://www.co.gray.tx.us/",
+   "site_final": "https://www.co.gray.tx.us/",
+   "site_status": 200,
+   "third_pass": true,
+   "tried": [
+    {
+     "final": "https://www.co.gray.tx.us/",
+     "result": 200,
+     "url": "https://www.co.gray.tx.us/"
+    }
+   ]
+  },
+  {
+   "candidates": [
+    {
+     "depth": 0,
+     "href": "https://www.guadalupetx.gov/upload/page/0062/docs/on-line_records.pdf",
+     "page": "https://www.guadalupetx.gov/",
+     "text": "Bond Record Search",
+     "vendor": null
+    },
+    {
+     "depth": 0,
+     "href": "https://portal-txguadalupe.tylertech.cloud/PublicAccess/default.aspx",
+     "page": "https://www.guadalupetx.gov/",
+     "text": "Civil Case Search",
+     "vendor": "county_publicaccess"
+    },
+    {
+     "depth": 0,
+     "href": "https://www.guadalupetx.gov/page/coclerk.opr",
+     "page": "https://www.guadalupetx.gov/",
+     "text": "Real Property Records (OPR)",
+     "vendor": null
+    }
+   ],
+   "clerk_names_recording": true,
+   "clerk_page": "https://www.guadalupetx.gov/page/coclerk.home",
+   "clerk_page_final": "https://www.guadalupetx.gov/page/coclerk.home",
+   "clerk_page_status": 200,
+   "clerk_pages": [
+    {
+     "final": "https://www.guadalupetx.gov/page/coclerk.home",
+     "href": "https://www.guadalupetx.gov/page/coclerk.home",
+     "names_recording": true,
+     "status": 200,
+     "text": "County Clerk",
+     "words": [
+      "deed",
+      "official public record",
+      "real property",
+      "recording",
+      "records"
+     ]
+    },
+    {
+     "final": "https://www.guadalupetx.gov/page/coclerk.vital_records",
+     "href": "https://www.guadalupetx.gov/page/coclerk.vital_records",
+     "names_recording": true,
+     "status": 200,
+     "text": "Birth Certificates",
+     "words": [
+      "real property",
+      "records"
+     ]
+    },
+    {
+     "final": "https://www.guadalupetx.gov/page/distclerk.home",
+     "href": "https://www.guadalupetx.gov/page/distclerk.home",
+     "names_recording": true,
+     "status": 200,
+     "text": "Child Support",
+     "words": [
+      "real property",
+      "recording",
+      "records"
+     ]
+    }
+   ],
+   "county": "Guadalupe",
+   "error": null,
+   "fetched": "2026-09-19",
+   "lead": "https://www.guadalupetx.gov/",
+   "second_pass": true,
+   "site": "https://www.guadalupetx.gov/",
+   "site_final": "https://www.guadalupetx.gov/",
+   "site_status": 200,
+   "third_pass": true,
+   "tried": [
+    {
+     "final": "https://www.guadalupetx.gov/",
+     "result": 200,
+     "url": "https://www.guadalupetx.gov/"
+    }
+   ]
+  },
+  {
+   "candidates": [],
+   "clerk_names_recording": true,
+   "clerk_page": "https://www.halecounty.org/county_offices/county_clerk.php",
+   "clerk_page_final": "https://www.halecounty.org/county_offices/county_clerk.php",
+   "clerk_page_status": 200,
+   "clerk_pages": [
+    {
+     "final": "https://www.halecounty.org/county_offices/county_clerk.php",
+     "href": "https://www.halecounty.org/county_offices/county_clerk.php",
+     "names_recording": true,
+     "status": 200,
+     "text": "County Clerk",
+     "words": [
+      "records"
+     ]
+    }
+   ],
+   "county": "Hale",
+   "error": null,
+   "fetched": "2026-09-19",
+   "lead": "https://www.halecounty.org/",
+   "second_pass": true,
+   "site": "https://www.halecounty.org/",
+   "site_final": "https://www.halecounty.org/",
+   "site_status": 200,
+   "third_pass": true,
+   "tried": [
+    {
+     "final": "https://www.halecounty.org/",
+     "result": 200,
+     "url": "https://www.halecounty.org/"
+    }
+   ]
+  },
+  {
+   "candidates": [],
+   "clerk_names_recording": false,
+   "clerk_page": "https://www.co.hansford.tx.us/page/County.Clerk",
+   "clerk_page_final": "https://www.co.hansford.tx.us/page/County.Clerk",
+   "clerk_page_status": 200,
+   "clerk_pages": [
+    {
+     "final": "https://www.co.hansford.tx.us/page/County.Clerk",
+     "href": "https://www.co.hansford.tx.us/page/County.Clerk",
+     "names_recording": false,
+     "status": 200,
+     "text": "County Clerk",
+     "words": []
+    }
+   ],
+   "county": "Hansford",
+   "error": null,
+   "fetched": "2026-09-19",
+   "lead": "https://www.co.hansford.tx.us/",
+   "second_pass": true,
+   "site": "https://www.co.hansford.tx.us/",
+   "site_final": "https://www.co.hansford.tx.us/",
+   "site_status": 200,
+   "third_pass": true,
+   "tried": [
+    {
+     "final": "https://www.co.hansford.tx.us/",
+     "result": 200,
+     "url": "https://www.co.hansford.tx.us/"
+    }
+   ]
+  },
+  {
+   "candidates": [],
+   "clerk_names_recording": true,
+   "clerk_page": "https://www.co.hartley.tx.us/page/hartley.County.Clerk",
+   "clerk_page_final": "https://www.co.hartley.tx.us/page/hartley.County.Clerk",
+   "clerk_page_status": 200,
+   "clerk_pages": [
+    {
+     "final": "https://www.co.hartley.tx.us/page/hartley.County.Clerk",
+     "href": "https://www.co.hartley.tx.us/page/hartley.County.Clerk",
+     "names_recording": true,
+     "status": 200,
+     "text": "County Clerk",
+     "words": [
+      "recording"
+     ]
+    }
+   ],
+   "county": "Hartley",
+   "error": null,
+   "fetched": "2026-09-19",
+   "lead": "https://www.co.hartley.tx.us/",
+   "second_pass": true,
+   "site": "https://www.co.hartley.tx.us/",
+   "site_final": "https://www.co.hartley.tx.us/",
+   "site_status": 200,
+   "third_pass": true,
+   "tried": [
+    {
+     "final": "https://www.co.hartley.tx.us/",
+     "result": 200,
+     "url": "https://www.co.hartley.tx.us/"
+    }
+   ]
+  },
+  {
+   "candidates": [],
+   "clerk_names_recording": false,
+   "clerk_page": "https://www.haskellcountytx.gov/page/haskell.County.Clerk",
+   "clerk_page_final": "https://www.haskellcountytx.gov/page/haskell.County.Clerk",
+   "clerk_page_status": 200,
+   "clerk_pages": [
+    {
+     "final": "https://www.haskellcountytx.gov/page/haskell.County.Clerk",
+     "href": "https://www.haskellcountytx.gov/page/haskell.County.Clerk",
+     "names_recording": false,
+     "status": 200,
+     "text": "County Clerk",
+     "words": []
+    }
+   ],
+   "county": "Haskell",
+   "error": null,
+   "fetched": "2026-09-19",
+   "lead": "https://www.haskellcountytx.gov/",
+   "second_pass": true,
+   "site": "https://www.haskellcountytx.gov/",
+   "site_final": "https://www.haskellcountytx.gov/",
+   "site_status": 200,
+   "third_pass": true,
+   "tried": [
+    {
+     "final": "https://www.haskellcountytx.gov/",
+     "result": 200,
+     "url": "https://www.haskellcountytx.gov/"
+    }
+   ]
+  },
+  {
+   "candidates": [
+    {
+     "depth": 0,
+     "href": "https://portal-txhoward.tylertech.cloud/PublicAccess/default.aspx",
+     "page": "https://www.co.howard.tx.us/",
+     "text": "Judicial and Jail Records Search",
+     "vendor": "county_publicaccess"
+    }
+   ],
+   "clerk_names_recording": false,
+   "clerk_page": "https://howardcotx.portal.civicclerk.com/",
+   "clerk_page_final": "https://howardcotx.portal.civicclerk.com/",
+   "clerk_page_status": 200,
+   "clerk_pages": [
+    {
+     "final": "https://howardcotx.portal.civicclerk.com/",
+     "href": "https://howardcotx.portal.civicclerk.com/",
+     "names_recording": false,
+     "status": 200,
+     "text": "Agendas & Minutes",
+     "words": []
+    }
+   ],
+   "county": "Howard",
+   "error": null,
+   "fetched": "2026-09-19",
+   "lead": "https://www.co.howard.tx.us/",
+   "second_pass": true,
+   "site": "https://www.co.howard.tx.us/",
+   "site_final": "https://www.co.howard.tx.us/",
+   "site_status": 200,
+   "third_pass": true,
+   "tried": [
+    {
+     "final": "https://www.co.howard.tx.us/",
+     "result": 200,
+     "url": "https://www.co.howard.tx.us/"
+    }
+   ]
+  },
+  {
+   "candidates": [
+    {
+     "depth": 0,
+     "href": "https://portal-txhunt.tylertech.cloud/Portal",
+     "page": "https://www.huntcounty.net/",
+     "text": "Court Records Search",
+     "vendor": null
+    },
+    {
+     "depth": 0,
+     "href": "https://portal-txhunt.tylertech.cloud/PublicAccess/default.aspx",
+     "page": "https://www.huntcounty.net/",
+     "text": "Jail Records",
+     "vendor": "county_publicaccess"
+    },
+    {
+     "depth": 0,
+     "href": "https://huntcountytx-web.tylerhost.net/web/user/disclaimer",
+     "page": "https://www.huntcounty.net/",
+     "text": "Real Property Record Search",
+     "vendor": "tyler_eagleweb"
+    },
+    {
+     "depth": 0,
+     "href": "http://esearch.hunt-cad.org/",
+     "page": "https://www.huntcounty.net/",
+     "text": "Appraisal Records Search",
+     "vendor": null
+    },
+    {
+     "depth": 1,
+     "href": "https://huntcountytx-web.tylerhost.net/web/",
+     "page": "https://www.huntcounty.net/page/countyclerkrequests",
+     "text": "Search Public Records",
+     "vendor": "tyler_eagleweb"
+    }
+   ],
+   "clerk_names_recording": true,
+   "clerk_page": "https://www.huntcounty.net/page/countyclerk",
+   "clerk_page_final": "https://www.huntcounty.net/page/countyclerk",
+   "clerk_page_status": 200,
+   "clerk_pages": [
+    {
+     "final": "https://www.huntcounty.net/page/countyclerk",
+     "href": "https://www.huntcounty.net/page/countyclerk",
+     "names_recording": true,
+     "status": 200,
+     "text": "County Clerk Home",
+     "words": [
+      "land records",
+      "real property",
+      "recording",
+      "records"
+     ]
+    },
+    {
+     "final": "https://www.huntcounty.net/page/countyclerkrequests",
+     "href": "https://www.huntcounty.net/page/countyclerkrequests",
+     "names_recording": true,
+     "status": 200,
+     "text": "Requesting Records and Information",
+     "words": [
+      "real property",
+      "records"
+     ]
+    }
+   ],
+   "county": "Hunt",
+   "error": null,
+   "fetched": "2026-09-19",
+   "lead": "https://www.huntcounty.net/",
+   "second_pass": true,
+   "site": "https://www.huntcounty.net/",
+   "site_final": "https://www.huntcounty.net/",
+   "site_status": 200,
+   "third_pass": true,
+   "tried": [
+    {
+     "final": "https://www.huntcounty.net/",
+     "result": 200,
+     "url": "https://www.huntcounty.net/"
+    }
+   ]
+  },
+  {
+   "candidates": [],
+   "clerk_names_recording": false,
+   "clerk_page": "https://www.co.irion.tx.us/CivicAlerts.aspx?AID=14",
+   "clerk_page_final": "https://www.co.irion.tx.us/m/newsflash/home/detail/14",
+   "clerk_page_status": 200,
+   "clerk_pages": [
+    {
+     "final": "https://www.co.irion.tx.us/m/newsflash/home/detail/14",
+     "href": "https://www.co.irion.tx.us/CivicAlerts.aspx?AID=14",
+     "names_recording": false,
+     "status": 200,
+     "text": "Keep in Touch With The Clerk's Office",
+     "words": []
+    }
+   ],
+   "county": "Irion",
+   "error": null,
+   "fetched": "2026-09-19",
+   "lead": "https://www.co.irion.tx.us/",
+   "second_pass": true,
+   "site": "https://www.co.irion.tx.us/",
+   "site_final": "https://www.co.irion.tx.us/",
+   "site_status": 200,
+   "third_pass": true,
+   "tried": [
+    {
+     "final": "https://www.co.irion.tx.us/",
+     "result": 200,
+     "url": "https://www.co.irion.tx.us/"
+    }
+   ]
+  },
+  {
+   "candidates": [],
+   "clerk_names_recording": false,
+   "clerk_page": null,
+   "clerk_page_final": null,
+   "clerk_page_status": null,
+   "clerk_pages": [],
+   "county": "Jack",
+   "error": null,
+   "fetched": "2026-09-19",
+   "lead": "https://www.jackcounty.org/",
+   "second_pass": true,
+   "site": "https://www.jackcounty.com",
+   "site_final": "https://www.jackcounty.com",
+   "site_status": 200,
+   "third_pass": true,
+   "tried": [
+    {
+     "result": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certi",
+     "url": "https://www.jackcounty.org/"
+    },
+    {
+     "result": "URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>",
+     "url": "https://www.co.jack.tx.us"
+    },
+    {
+     "result": "URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>",
+     "url": "https://www.jackcountytx.gov"
+    },
+    {
+     "result": "URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>",
+     "url": "https://www.jackcountytexas.gov"
+    },
+    {
+     "final": "https://www.jackcounty.com",
+     "result": 200,
+     "url": "https://www.jackcounty.com"
+    }
+   ]
+  },
+  {
+   "candidates": [],
+   "clerk_names_recording": false,
+   "clerk_page": "https://www.kenedycountytx.gov/page/kenedy.County.Clerk",
+   "clerk_page_final": "https://www.kenedycountytx.gov/page/kenedy.County.Clerk",
+   "clerk_page_status": 200,
+   "clerk_pages": [
+    {
+     "final": "https://www.kenedycountytx.gov/page/kenedy.County.Clerk",
+     "href": "https://www.kenedycountytx.gov/page/kenedy.County.Clerk",
+     "names_recording": false,
+     "status": 200,
+     "text": "County Clerk",
+     "words": []
+    }
+   ],
+   "county": "Kenedy",
+   "error": null,
+   "fetched": "2026-09-19",
+   "lead": "https://www.kenedycountytx.gov",
+   "second_pass": true,
+   "site": "https://www.kenedycountytx.gov",
+   "site_final": "https://www.kenedycountytx.gov",
+   "site_status": 200,
+   "third_pass": true,
+   "tried": [
+    {
+     "final": "https://www.kenedycountytx.gov",
+     "result": 200,
+     "url": "https://www.kenedycountytx.gov"
+    }
+   ]
+  },
+  {
+   "candidates": [
+    {
+     "depth": 1,
+     "href": "https://kofilequicklinks.com/kinney/",
+     "page": "https://www.co.kinney.tx.us/page/County.Clerk",
+     "text": "https://kofilequicklinks.com/kinney/",
+     "vendor": "kofile_quicklinks"
+    }
+   ],
+   "clerk_names_recording": true,
+   "clerk_page": "https://www.co.kinney.tx.us/page/County.Clerk",
+   "clerk_page_final": "https://www.co.kinney.tx.us/page/County.Clerk",
+   "clerk_page_status": 200,
+   "clerk_pages": [
+    {
+     "final": "https://www.co.kinney.tx.us/page/County.Clerk",
+     "href": "https://www.co.kinney.tx.us/page/County.Clerk",
+     "names_recording": true,
+     "status": 200,
+     "text": "County Clerk",
+     "words": [
+      "deed"
+     ]
+    }
+   ],
+   "county": "Kinney",
+   "error": null,
+   "fetched": "2026-09-19",
+   "lead": "https://www.co.kinney.tx.us/",
+   "second_pass": true,
+   "site": "https://www.co.kinney.tx.us/",
+   "site_final": "https://www.co.kinney.tx.us/",
+   "site_status": 200,
+   "third_pass": true,
+   "tried": [
+    {
+     "final": "https://www.co.kinney.tx.us/",
+     "result": 200,
+     "url": "https://www.co.kinney.tx.us/"
+    }
+   ]
+  },
+  {
+   "candidates": [
+    {
+     "depth": 1,
+     "href": "https://www.co.lampasas.tx.us/upload/page/6675/IDENTIFICATION REQUIRED FOR TRANSFER OF PROPERTY.pdf",
+     "page": "https://www.co.lampasas.tx.us/page/lampasas.County.Clerk",
+     "text": "PHOTO IDENTIFICATION REQUIRED WHEN RECORDING DOCUMENTS IN THE OFFICIAL PUBLIC RECORDS OF LAMPASAS COUNTY, TEXAS",
+     "vendor": null
+    },
+    {
+     "depth": 1,
+     "href": "https://newtools.cira.state.tx.us/upload/page/6675/fees2024.pdf",
+     "page": "https://www.co.lampasas.tx.us/page/lampasas.County.Clerk",
+     "text": "2024 Real Property Recording Fees",
+     "vendor": null
+    },
+    {
+     "depth": 1,
+     "href": "https://kofilequicklinks.com/Lampasas-TX_CC/",
+     "page": "https://www.co.lampasas.tx.us/page/lampasas.County.Clerk",
+     "text": "Lampasas QuickLink Site (Opens in a new window)",
+     "vendor": "kofile_quicklinks"
+    },
+    {
+     "depth": 1,
+     "href": "https://mclennan.edoctec.com/LampasasPublicRecords",
+     "page": "https://www.co.lampasas.tx.us/page/lampasas.County.Clerk",
+     "text": "https://mclennan.edoctec.com/LampasasPublicRecords",
+     "vendor": "edoc"
+    },
+    {
+     "depth": 1,
+     "href": "https://mclennan.edocsuite.com/LampasasFraudAlert/County/RegistrationForm.aspx",
+     "page": "https://www.co.lampasas.tx.us/page/lampasas.County.Clerk",
+     "text": "https://mclennan.edocsuite.com/LampasasFraudAlert/County/RegistrationForm.aspx",
+     "vendor": "edoc"
+    }
+   ],
+   "clerk_names_recording": true,
+   "clerk_page": "https://www.co.lampasas.tx.us/page/lampasas.County.Clerk",
+   "clerk_page_final": "https://www.co.lampasas.tx.us/page/lampasas.County.Clerk",
+   "clerk_page_status": 200,
+   "clerk_pages": [
+    {
+     "final": "https://www.co.lampasas.tx.us/page/lampasas.County.Clerk",
+     "href": "https://www.co.lampasas.tx.us/page/lampasas.County.Clerk",
+     "names_recording": true,
+     "status": 200,
+     "text": "County Clerk",
+     "words": [
+      "deed",
+      "land records",
+      "official public record",
+      "real property",
+      "recording",
+      "records"
+     ]
+    }
+   ],
+   "county": "Lampasas",
+   "error": null,
+   "fetched": "2026-09-19",
+   "lead": "https://www.co.lampasas.tx.us/",
+   "second_pass": true,
+   "site": "https://www.co.lampasas.tx.us/",
+   "site_final": "https://www.co.lampasas.tx.us/",
+   "site_status": 200,
+   "third_pass": true,
+   "tried": [
+    {
+     "final": "https://www.co.lampasas.tx.us/",
+     "result": 200,
+     "url": "https://www.co.lampasas.tx.us/"
+    }
+   ]
+  },
+  {
+   "candidates": [
+    {
+     "depth": 1,
+     "href": "https://public.lgsonlinesolutions.com/ors.html",
+     "page": "https://www.co.lee.tx.us/page/lee.County.Clerk",
+     "text": "Record Indexes",
+     "vendor": "lgs"
+    },
+    {
+     "depth": 1,
+     "href": "https://www.co.lee.tx.us/upload/page/5446/docs/Co Clk/FAQ For Customer Website.pdf",
+     "page": "https://www.co.lee.tx.us/page/lee.County.Clerk",
+     "text": "for Online Records Search",
+     "vendor": null
+    }
+   ],
+   "clerk_names_recording": true,
+   "clerk_page": "https://www.co.lee.tx.us/page/lee.County.Clerk",
+   "clerk_page_final": "https://www.co.lee.tx.us/page/lee.County.Clerk",
+   "clerk_page_status": 200,
+   "clerk_pages": [
+    {
+     "final": "https://www.co.lee.tx.us/page/lee.County.Clerk",
+     "href": "https://www.co.lee.tx.us/page/lee.County.Clerk",
+     "names_recording": true,
+     "status": 200,
+     "text": "County Clerk",
+     "words": [
+      "records"
+     ]
+    }
+   ],
+   "county": "Lee",
+   "error": null,
+   "fetched": "2026-09-19",
+   "lead": "https://www.co.lee.tx.us/",
+   "second_pass": true,
+   "site": "https://www.co.lee.tx.us/",
+   "site_final": "https://www.co.lee.tx.us/",
+   "site_status": 200,
+   "third_pass": true,
+   "tried": [
+    {
+     "final": "https://www.co.lee.tx.us/",
+     "result": 200,
+     "url": "https://www.co.lee.tx.us/"
+    }
+   ]
+  },
+  {
+   "candidates": [
+    {
+     "depth": 1,
+     "href": "https://lovingtx.countygovernmentrecords.com/LovingTXRecorder/web/login.jsp",
+     "page": "https://www.co.loving.tx.us/page/loving.County.Clerk",
+     "text": "https://lovingtx.countygovernmentrecords.com/LovingTXRecorder/web/login.jsp",
+     "vendor": "countygovernmentrecords"
+    }
+   ],
+   "clerk_names_recording": true,
+   "clerk_page": "https://www.co.loving.tx.us/page/loving.County.Clerk",
+   "clerk_page_final": "https://www.co.loving.tx.us/page/loving.County.Clerk",
+   "clerk_page_status": 200,
+   "clerk_pages": [
+    {
+     "final": "https://www.co.loving.tx.us/page/loving.County.Clerk",
+     "href": "https://www.co.loving.tx.us/page/loving.County.Clerk",
+     "names_recording": true,
+     "status": 200,
+     "text": "County Clerk",
+     "words": [
+      "records"
+     ]
+    }
+   ],
+   "county": "Loving",
+   "error": null,
+   "fetched": "2026-09-19",
+   "lead": "https://www.co.loving.tx.us/",
+   "second_pass": true,
+   "site": "https://www.co.loving.tx.us/",
+   "site_final": "https://www.co.loving.tx.us/",
+   "site_status": 200,
+   "third_pass": true,
+   "tried": [
+    {
+     "final": "https://www.co.loving.tx.us/",
+     "result": 200,
+     "url": "https://www.co.loving.tx.us/"
+    }
+   ]
+  },
+  {
+   "candidates": [],
+   "clerk_names_recording": false,
+   "clerk_page": null,
+   "clerk_page_final": null,
+   "clerk_page_status": null,
+   "clerk_pages": [],
+   "county": "Lubbock",
+   "error": null,
+   "fetched": "2026-09-19",
+   "lead": "https://www.lubbockcounty.gov/",
+   "second_pass": true,
+   "site": "https://www.lubbockcounty.gov/",
+   "site_final": "https://www.lubbockcounty.gov/",
+   "site_status": 200,
+   "third_pass": true,
+   "tried": [
+    {
+     "final": "https://www.lubbockcounty.gov/",
+     "result": 200,
+     "url": "https://www.lubbockcounty.gov/"
+    },
+    {
+     "result": 200,
+     "url": "https://www.lubbockcounty.gov/departments",
+     "via": "departments page"
+    },
+    {
+     "final": "https://www.lubbockcounty.gov/",
+     "result": 200,
+     "url": "https://www.co.lubbock.tx.us"
+    },
+    {
+     "result": 200,
+     "url": "https://www.lubbockcounty.gov/departments",
+     "via": "departments page"
+    },
+    {
+     "final": "https://lubbockcounty.org/",
+     "result": 200,
+     "url": "https://www.lubbockcounty.org"
+    },
+    {
+     "result": "URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>",
+     "url": "https://www.lubbockcountytx.gov"
+    },
+    {
+     "result": "URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>",
+     "url": "https://www.lubbockcountytexas.gov"
+    },
+    {
+     "final": "https://www.lubbockcounty.com",
+     "result": 200,
+     "url": "https://www.lubbockcounty.com"
+    }
+   ]
+  },
+  {
+   "candidates": [],
+   "clerk_names_recording": true,
+   "clerk_page": "https://www.co.lynn.tx.us/page/lynn.County.Clerk",
+   "clerk_page_final": "https://www.co.lynn.tx.us/page/lynn.County.Clerk",
+   "clerk_page_status": 200,
+   "clerk_pages": [
+    {
+     "final": "https://www.co.lynn.tx.us/page/lynn.County.Clerk",
+     "href": "https://www.co.lynn.tx.us/page/lynn.County.Clerk",
+     "names_recording": true,
+     "status": 200,
+     "text": "County Clerk",
+     "words": [
+      "official public record",
+      "recording"
+     ]
+    }
+   ],
+   "county": "Lynn",
+   "error": null,
+   "fetched": "2026-09-19",
+   "lead": "https://www.co.lynn.tx.us/",
+   "second_pass": true,
+   "site": "https://www.co.lynn.tx.us/",
+   "site_final": "https://www.co.lynn.tx.us/",
+   "site_status": 200,
+   "third_pass": true,
+   "tried": [
+    {
+     "final": "https://www.co.lynn.tx.us/",
+     "result": 200,
+     "url": "https://www.co.lynn.tx.us/"
+    }
+   ]
+  },
+  {
+   "candidates": [
+    {
+     "depth": 1,
+     "href": "http://pfa.uslandrecords.com/Default.aspx",
+     "page": "https://www.co.marion.tx.us/page/marion.County.Clerk",
+     "text": "Property Fraud Alert Application",
+     "vendor": "kofile_uslandrecords"
+    },
+    {
+     "depth": 1,
+     "href": "https://www.texaslandrecords.com",
+     "page": "https://www.co.marion.tx.us/page/marion.County.Clerk",
+     "text": "click here",
+     "vendor": "kofile_texaslandrecords"
+    }
+   ],
+   "clerk_names_recording": true,
+   "clerk_page": "https://www.co.marion.tx.us/page/marion.County.Clerk",
+   "clerk_page_final": "https://www.co.marion.tx.us/page/marion.County.Clerk",
+   "clerk_page_status": 200,
+   "clerk_pages": [
+    {
+     "final": "https://www.co.marion.tx.us/page/marion.County.Clerk",
+     "href": "https://www.co.marion.tx.us/page/marion.County.Clerk",
+     "names_recording": true,
+     "status": 200,
+     "text": "County Clerk",
+     "words": [
+      "land records",
+      "real property",
+      "records"
+     ]
+    }
+   ],
+   "county": "Marion",
+   "error": null,
+   "fetched": "2026-09-19",
+   "lead": "https://www.co.marion.tx.us/",
+   "second_pass": true,
+   "site": "https://www.co.marion.tx.us/",
+   "site_final": "https://www.co.marion.tx.us/",
+   "site_status": 200,
+   "third_pass": true,
+   "tried": [
+    {
+     "final": "https://www.co.marion.tx.us/",
+     "result": 200,
+     "url": "https://www.co.marion.tx.us/"
+    }
+   ]
+  },
+  {
+   "candidates": [
+    {
+     "depth": 1,
+     "href": "https://public.lgsonlinesolutions.com/omr.html",
+     "page": "http://www.co.martin.tx.us/152/County-District-Clerk",
+     "text": "Online Marriage Application",
+     "vendor": "lgs"
+    },
+    {
+     "depth": 1,
+     "href": "https://public.lgsonlinesolutions.com/ors.html",
+     "page": "http://www.co.martin.tx.us/152/County-District-Clerk",
+     "text": "Online Record Search",
+     "vendor": "lgs"
+    }
+   ],
+   "clerk_names_recording": true,
+   "clerk_page": "http://www.co.martin.tx.us/152/County-District-Clerk",
+   "clerk_page_final": "http://www.co.martin.tx.us/152/County-District-Clerk",
+   "clerk_page_status": 200,
+   "clerk_pages": [
+    {
+     "final": "http://www.co.martin.tx.us/152/County-District-Clerk",
+     "href": "http://www.co.martin.tx.us/152/County-District-Clerk",
+     "names_recording": true,
+     "status": 200,
+     "text": "County & District Clerk",
+     "words": [
+      "deed",
+      "recording",
+      "records"
+     ]
+    }
+   ],
+   "county": "Martin",
+   "error": null,
+   "fetched": "2026-09-19",
+   "lead": "http://www.co.martin.tx.us/",
+   "second_pass": true,
+   "site": "http://www.co.martin.tx.us/",
+   "site_final": "http://www.co.martin.tx.us/",
+   "site_status": 200,
+   "third_pass": true,
+   "tried": [
+    {
+     "final": "http://www.co.martin.tx.us/",
+     "result": 200,
+     "url": "http://www.co.martin.tx.us/"
+    },
+    {
+     "result": 200,
+     "url": "http://www.co.martin.tx.us/31/Departments",
+     "via": "departments page"
+    }
+   ]
+  },
+  {
+   "candidates": [],
+   "clerk_names_recording": true,
+   "clerk_page": "https://www.co.mason.tx.us/page/mason.County.Clerk",
+   "clerk_page_final": "https://www.co.mason.tx.us/page/mason.County.Clerk",
+   "clerk_page_status": 200,
+   "clerk_pages": [
+    {
+     "final": "https://www.co.mason.tx.us/page/mason.County.Clerk",
+     "href": "https://www.co.mason.tx.us/page/mason.County.Clerk",
+     "names_recording": true,
+     "status": 200,
+     "text": "County Clerk",
+     "words": [
+      "real property",
+      "recording",
+      "records"
+     ]
+    }
+   ],
+   "county": "Mason",
+   "error": null,
+   "fetched": "2026-09-19",
+   "lead": "https://www.co.mason.tx.us/",
+   "second_pass": true,
+   "site": "https://www.co.mason.tx.us/",
+   "site_final": "https://www.co.mason.tx.us/",
+   "site_status": 200,
+   "third_pass": true,
+   "tried": [
+    {
+     "final": "https://www.co.mason.tx.us/",
+     "result": 200,
+     "url": "https://www.co.mason.tx.us/"
+    }
+   ]
+  },
+  {
+   "candidates": [],
+   "clerk_names_recording": true,
+   "clerk_page": "https://co.maverick.tx.us/government#county-offices",
+   "clerk_page_final": "https://co.maverick.tx.us/government#county-offices",
+   "clerk_page_status": 200,
+   "clerk_pages": [
+    {
+     "href": "https://secure.go2gov.net/pay/public/maverickclerk/welcome.faces",
+     "status": "HTTPError: HTTP Error 302: The HTTP server returned a redirect error that would lead to an ",
+     "text": "County Clerk Payments",
+     "words": null
+    },
+    {
+     "final": "https://co.maverick.tx.us/government#county-offices",
+     "href": "https://co.maverick.tx.us/government#county-offices",
+     "names_recording": true,
+     "status": 200,
+     "text": "County Offices Attorney \u00b7 Clerk \u00b7 Treasurer \u00b7 Auditor Explore",
+     "words": [
+      "records"
+     ]
+    }
+   ],
+   "county": "Maverick",
+   "error": null,
+   "fetched": "2026-09-19",
+   "lead": "https://co.maverick.tx.us/",
+   "second_pass": true,
+   "site": "https://co.maverick.tx.us/",
+   "site_final": "https://co.maverick.tx.us/",
+   "site_status": 200,
+   "third_pass": true,
+   "tried": [
+    {
+     "final": "https://co.maverick.tx.us/",
+     "result": 200,
+     "url": "https://co.maverick.tx.us/"
+    }
+   ]
+  },
+  {
+   "candidates": [
+    {
+     "depth": 0,
+     "href": "https://public.lgsonlinesolutions.com/ors.html",
+     "page": "https://www.co.montague.tx.us/",
+     "text": "Online Records Search",
+     "vendor": "lgs"
+    },
+    {
+     "depth": 0,
+     "href": "https://portal-txucms.tylertech.cloud/portal",
+     "page": "https://www.co.montague.tx.us/",
+     "text": "Online Court Records Search",
+     "vendor": null
+    },
+    {
+     "depth": 1,
+     "href": "https://www.co.montague.tx.us/page/montague.CCeRecording",
+     "page": "https://www.co.montague.tx.us/page/montague.County.Clerk",
+     "text": "eRecording Land Records",
+     "vendor": null
+    },
+    {
+     "depth": 1,
+     "href": "https://www.co.montague.tx.us/upload/page/4787/docs/OnlineRecordsFAQ.pdf",
+     "page": "https://www.co.montague.tx.us/page/montague.County.Clerk",
+     "text": "Online Records Search FAQ",
+     "vendor": null
+    }
+   ],
+   "clerk_names_recording": true,
+   "clerk_page": "https://www.co.montague.tx.us/page/montague.County.Clerk",
+   "clerk_page_final": "https://www.co.montague.tx.us/page/montague.County.Clerk",
+   "clerk_page_status": 200,
+   "clerk_pages": [
+    {
+     "final": "https://www.co.montague.tx.us/page/montague.County.Clerk",
+     "href": "https://www.co.montague.tx.us/page/montague.County.Clerk",
+     "names_recording": true,
+     "status": 200,
+     "text": "County Clerk",
+     "words": [
+      "land records",
+      "real property",
+      "recording",
+      "records"
+     ]
+    },
+    {
+     "final": "https://www.co.montague.tx.us/page/montague.CC.PropertyFraud",
+     "href": "https://www.co.montague.tx.us/page/montague.CC.PropertyFraud",
+     "names_recording": true,
+     "status": 200,
+     "text": "clerk's page",
+     "words": [
+      "official public record",
+      "recording",
+      "records"
+     ]
+    }
+   ],
+   "county": "Montague",
+   "error": null,
+   "fetched": "2026-09-19",
+   "lead": "https://www.co.montague.tx.us/",
+   "second_pass": true,
+   "site": "https://www.co.montague.tx.us/",
+   "site_final": "https://www.co.montague.tx.us/",
+   "site_status": 200,
+   "third_pass": true,
+   "tried": [
+    {
+     "final": "https://www.co.montague.tx.us/",
+     "result": 200,
+     "url": "https://www.co.montague.tx.us/"
+    }
+   ]
+  },
+  {
+   "candidates": [
+    {
+     "depth": 1,
+     "href": "https://portal-txmorris.tylertech.cloud/PublicAccess/Login.aspx?ReturnUrl=%2fPublicAccess%2fdefault.aspx",
+     "page": "https://www.co.morris.tx.us/page/morris.County.Clerk",
+     "text": "CLICK HERE",
+     "vendor": "county_publicaccess"
+    },
+    {
+     "depth": 1,
+     "href": "https://www.countygovernmentrecords.com/",
+     "page": "https://www.co.morris.tx.us/page/morris.County.Clerk",
+     "text": "County Government Records",
+     "vendor": "countygovernmentrecords"
+    }
+   ],
+   "clerk_names_recording": true,
+   "clerk_page": "https://www.co.morris.tx.us/page/morris.County.Clerk",
+   "clerk_page_final": "https://www.co.morris.tx.us/page/morris.County.Clerk",
+   "clerk_page_status": 200,
+   "clerk_pages": [
+    {
+     "final": "https://www.co.morris.tx.us/page/morris.County.Clerk",
+     "href": "https://www.co.morris.tx.us/page/morris.County.Clerk",
+     "names_recording": true,
+     "status": 200,
+     "text": "County Clerk",
+     "words": [
+      "deed",
+      "land records",
+      "recording",
+      "records"
+     ]
+    }
+   ],
+   "county": "Morris",
+   "error": null,
+   "fetched": "2026-09-19",
+   "lead": "https://www.co.morris.tx.us/",
+   "second_pass": true,
+   "site": "https://www.co.morris.tx.us/",
+   "site_final": "https://www.co.morris.tx.us/",
+   "site_status": 200,
+   "third_pass": true,
+   "tried": [
+    {
+     "final": "https://www.co.morris.tx.us/",
+     "result": 200,
+     "url": "https://www.co.morris.tx.us/"
+    }
+   ]
+  },
+  {
+   "candidates": [
+    {
+     "depth": 1,
+     "href": "https://www.co.ochiltree.tx.us/upload/page/7506/1New Fees for 01-01-2024 Limas - NO STAFF CODES.pdf",
+     "page": "https://www.co.ochiltree.tx.us/page/ochiltree.County.Clerk",
+     "text": "Official Public Records Recording Fees",
+     "vendor": null
+    },
+    {
+     "depth": 1,
+     "href": "https://www.co.ochiltree.tx.us/upload/page/7506/New Fees for 01-01-2026 Limas - NO STAFF CODES.pdf",
+     "page": "https://www.co.ochiltree.tx.us/page/ochiltree.County.Clerk",
+     "text": "New - Effective 1/1/2026 Official Public Records Recording Fees",
+     "vendor": null
+    },
+    {
+     "depth": 1,
+     "href": "http://www.countygovernmentrecords.com",
+     "page": "https://www.co.ochiltree.tx.us/page/ochiltree.County.Clerk",
+     "text": "countygovernmentrecords.com",
+     "vendor": "countygovernmentrecords"
+    },
+    {
+     "depth": 1,
+     "href": "https://www.texasonlinerecords.com/tor/publicRecordCounties.xhtml",
+     "page": "https://www.co.ochiltree.tx.us/page/ochiltree.County.Clerk",
+     "text": "https://www.texasonlinerecords.com/tor/publicRecordCounties.xhtml",
+     "vendor": "texasonlinerecords"
+    }
+   ],
+   "clerk_names_recording": true,
+   "clerk_page": "https://www.co.ochiltree.tx.us/page/ochiltree.County.Clerk",
+   "clerk_page_final": "https://www.co.ochiltree.tx.us/page/ochiltree.County.Clerk",
+   "clerk_page_status": 200,
+   "clerk_pages": [
+    {
+     "final": "https://www.co.ochiltree.tx.us/page/ochiltree.County.Clerk",
+     "href": "https://www.co.ochiltree.tx.us/page/ochiltree.County.Clerk",
+     "names_recording": true,
+     "status": 200,
+     "text": "County Clerk",
+     "words": [
+      "official public record",
+      "recording",
+      "records"
+     ]
+    }
+   ],
+   "county": "Ochiltree",
+   "error": null,
+   "fetched": "2026-09-19",
+   "lead": "https://www.co.ochiltree.tx.us/",
+   "second_pass": true,
+   "site": "https://www.co.ochiltree.tx.us/",
+   "site_final": "https://www.co.ochiltree.tx.us/",
+   "site_status": 200,
+   "third_pass": true,
+   "tried": [
+    {
+     "final": "https://www.co.ochiltree.tx.us/",
+     "result": 200,
+     "url": "https://www.co.ochiltree.tx.us/"
+    }
+   ]
+  },
+  {
+   "candidates": [],
+   "clerk_names_recording": true,
+   "clerk_page": "https://www.co.pecos.tx.us/county-clerk-certified-payments/",
+   "clerk_page_final": "https://www.co.pecos.tx.us/county-clerk-certified-payments/?doing_wp_cron=1789829832.3178279399871826171875",
+   "clerk_page_status": 200,
+   "clerk_pages": [
+    {
+     "final": "https://www.co.pecos.tx.us/county-clerk-certified-payments/?doing_wp_cron=1789829832.3178279399871826171875",
+     "href": "https://www.co.pecos.tx.us/county-clerk-certified-payments/",
+     "names_recording": true,
+     "status": 200,
+     "text": "County Clerk Certified Payments",
+     "words": [
+      "records"
+     ]
+    }
+   ],
+   "county": "Pecos",
+   "error": null,
+   "fetched": "2026-09-19",
+   "lead": "https://www.co.pecos.tx.us/",
+   "second_pass": true,
+   "site": "https://www.co.pecos.tx.us/",
+   "site_final": "https://www.co.pecos.tx.us/?doing_wp_cron=1789829827.7665219306945800781250",
+   "site_status": 200,
+   "third_pass": true,
+   "tried": [
+    {
+     "final": "https://www.co.pecos.tx.us/?doing_wp_cron=1789829827.7665219306945800781250",
+     "result": 200,
+     "url": "https://www.co.pecos.tx.us/"
+    }
+   ]
+  },
+  {
+   "candidates": [],
+   "clerk_names_recording": false,
+   "clerk_page": "https://polkcotx.portal.civicclerk.com/",
+   "clerk_page_final": "https://polkcotx.portal.civicclerk.com/",
+   "clerk_page_status": 200,
+   "clerk_pages": [
+    {
+     "final": "https://polkcotx.portal.civicclerk.com/",
+     "href": "https://polkcotx.portal.civicclerk.com/",
+     "names_recording": false,
+     "status": 200,
+     "text": "Agendas & Minutes",
+     "words": []
+    }
+   ],
+   "county": "Polk",
+   "error": null,
+   "fetched": "2026-09-19",
+   "lead": "https://www.polktx.gov/",
+   "second_pass": true,
+   "site": "https://www.polktx.gov/",
+   "site_final": "https://www.polktx.gov/",
+   "site_status": 200,
+   "third_pass": true,
+   "tried": [
+    {
+     "final": "https://www.polktx.gov/",
+     "result": 200,
+     "url": "https://www.polktx.gov/"
+    }
+   ]
+  },
+  {
+   "candidates": [],
+   "clerk_names_recording": false,
+   "clerk_page": "https://www.co.presidio.tx.us/page/presidio.County.Clerk",
+   "clerk_page_final": "https://www.co.presidio.tx.us/page/presidio.County.Clerk",
+   "clerk_page_status": 200,
+   "clerk_pages": [
+    {
+     "final": "https://www.co.presidio.tx.us/page/presidio.County.Clerk",
+     "href": "https://www.co.presidio.tx.us/page/presidio.County.Clerk",
+     "names_recording": false,
+     "status": 200,
+     "text": "County Clerk",
+     "words": []
+    }
+   ],
+   "county": "Presidio",
+   "error": null,
+   "fetched": "2026-09-19",
+   "lead": "https://www.co.presidio.tx.us/",
+   "second_pass": true,
+   "site": "https://www.co.presidio.tx.us/",
+   "site_final": "https://www.co.presidio.tx.us/",
+   "site_status": 200,
+   "third_pass": true,
+   "tried": [
+    {
+     "final": "https://www.co.presidio.tx.us/",
+     "result": 200,
+     "url": "https://www.co.presidio.tx.us/"
+    }
+   ]
+  },
+  {
+   "candidates": [
+    {
+     "depth": 1,
+     "href": "https://public.lgsonlinesolutions.com/ors.html",
+     "page": "https://www.co.rains.tx.us/page/rains.County.Clerk",
+     "text": "Online Record Search",
+     "vendor": "lgs"
+    }
+   ],
+   "clerk_names_recording": true,
+   "clerk_page": "https://www.co.rains.tx.us/page/rains.County.Clerk",
+   "clerk_page_final": "https://www.co.rains.tx.us/page/rains.County.Clerk",
+   "clerk_page_status": 200,
+   "clerk_pages": [
+    {
+     "final": "https://www.co.rains.tx.us/page/rains.County.Clerk",
+     "href": "https://www.co.rains.tx.us/page/rains.County.Clerk",
+     "names_recording": true,
+     "status": 200,
+     "text": "County Clerk",
+     "words": [
+      "real property",
+      "recording",
+      "records"
+     ]
+    }
+   ],
+   "county": "Rains",
+   "error": null,
+   "fetched": "2026-09-19",
+   "lead": "https://www.co.rains.tx.us/",
+   "second_pass": true,
+   "site": "https://www.co.rains.tx.us/",
+   "site_final": "https://www.co.rains.tx.us/",
+   "site_status": 200,
+   "third_pass": true,
+   "tried": [
+    {
+     "final": "https://www.co.rains.tx.us/",
+     "result": 200,
+     "url": "https://www.co.rains.tx.us/"
+    }
+   ]
+  },
+  {
+   "candidates": [],
+   "clerk_names_recording": true,
+   "clerk_page": "https://www.co.real.tx.us/page/real.County.Clerk",
+   "clerk_page_final": "https://www.co.real.tx.us/page/real.County.Clerk",
+   "clerk_page_status": 200,
+   "clerk_pages": [
+    {
+     "final": "https://www.co.real.tx.us/page/real.County.Clerk",
+     "href": "https://www.co.real.tx.us/page/real.County.Clerk",
+     "names_recording": true,
+     "status": 200,
+     "text": "County Clerk",
+     "words": [
+      "recording"
+     ]
+    }
+   ],
+   "county": "Real",
+   "error": null,
+   "fetched": "2026-09-19",
+   "lead": "https://www.co.real.tx.us/",
+   "second_pass": true,
+   "site": "https://www.co.real.tx.us/",
+   "site_final": "https://www.co.real.tx.us/",
+   "site_status": 200,
+   "third_pass": true,
+   "tried": [
+    {
+     "final": "https://www.co.real.tx.us/",
+     "result": 200,
+     "url": "https://www.co.real.tx.us/"
+    }
+   ]
+  },
+  {
+   "candidates": [],
+   "clerk_names_recording": true,
+   "clerk_page": "https://www.co.roberts.tx.us/page/roberts.County.Clerk",
+   "clerk_page_final": "https://www.co.roberts.tx.us/page/roberts.County.Clerk",
+   "clerk_page_status": 200,
+   "clerk_pages": [
+    {
+     "final": "https://www.co.roberts.tx.us/page/roberts.County.Clerk",
+     "href": "https://www.co.roberts.tx.us/page/roberts.County.Clerk",
+     "names_recording": true,
+     "status": 200,
+     "text": "County Clerk",
+     "words": [
+      "recording"
+     ]
+    }
+   ],
+   "county": "Roberts",
+   "error": null,
+   "fetched": "2026-09-19",
+   "lead": "https://www.co.roberts.tx.us/",
+   "second_pass": true,
+   "site": "https://www.co.roberts.tx.us/",
+   "site_final": "https://www.co.roberts.tx.us/",
+   "site_status": 200,
+   "third_pass": true,
+   "tried": [
+    {
+     "final": "https://www.co.roberts.tx.us/",
+     "result": 200,
+     "url": "https://www.co.roberts.tx.us/"
+    }
+   ]
+  },
+  {
+   "candidates": [
+    {
+     "depth": 1,
+     "href": "https://www.texaslandrecords.com/txlr/TxlrApp/index.jsp",
+     "page": "https://www.co.robertson.tx.us/page/robertson.County.Clerk",
+     "text": "Texas Land Records",
+     "vendor": "kofile_texaslandrecords"
+    },
+    {
+     "depth": 1,
+     "href": "https://www.co.robertson.tx.us/upload/page/5874/2024 Probate/7239__betty_r._parker_sale_of_real_property.pdf",
+     "page": "https://www.co.robertson.tx.us/page/robertson.County.Clerk",
+     "text": "2024 Probate - Probate Citation - #7239 - Betty R. Parker (Sale of Real Property)",
+     "vendor": null
+    },
+    {
+     "depth": 1,
+     "href": "https://www.co.robertson.tx.us/upload/page/5874/2024 Probate/7867__dorothy_kelly_sale_of_real_property.pdf",
+     "page": "https://www.co.robertson.tx.us/page/robertson.County.Clerk",
+     "text": "Probate Citation - #7867 - Dorothy Kelly (Sale of Real Property)",
+     "vendor": null
+    },
+    {
+     "depth": 1,
+     "href": "https://www.co.robertson.tx.us/upload/page/5874/2024 Probate/8113__amanda_karol_minchew.pdf",
+     "page": "https://www.co.robertson.tx.us/page/robertson.County.Clerk",
+     "text": "Probate Citation - #8113 - Amanda Karol Minchew (Sale of Real Property)",
+     "vendor": null
+    },
+    {
+     "depth": 1,
+     "href": "https://www.co.robertson.tx.us/upload/page/5874/2024 Probate/8175__deboard_lynn_cole.pdf",
+     "page": "https://www.co.robertson.tx.us/page/robertson.County.Clerk",
+     "text": "Probate Citation - #8175 - Deborah Lynn Cole (Sale of Real Property)",
+     "vendor": null
+    },
+    {
+     "depth": 1,
+     "href": "https://www.co.robertson.tx.us/upload/page/5874/2023 probate/8233__ricky_gordon_self_app_to_sell_property.pdf",
+     "page": "https://www.co.robertson.tx.us/page/robertson.County.Clerk",
+     "text": "Probate Citation - #8233 - Ricky Gordon Self (App to Sale Real Property)",
+     "vendor": null
+    },
+    {
+     "depth": 1,
+     "href": "https://www.co.robertson.tx.us/upload/page/5874/2023 probate/8113__amanda_karol_minchew.pdf",
+     "page": "https://www.co.robertson.tx.us/page/robertson.County.Clerk",
+     "text": "Probate Citation - #8113 - Amanda Karol Minchew (Application to Sell Real Property)",
+     "vendor": null
+    },
+    {
+     "depth": 1,
+     "href": "https://www.co.robertson.tx.us/upload/page/5874/2023 probate/8250__wendell_francis_murphy_appl_sale_real_property.pdf",
+     "page": "https://www.co.robertson.tx.us/page/robertson.County.Clerk",
+     "text": "Probate Citation - #8250 - Wendell Francis Murphy (Appl to Sale Real Property)",
+     "vendor": null
+    },
+    {
+     "depth": 1,
+     "href": "https://www.co.robertson.tx.us/upload/page/5874/2023 probate/8031__kelley_carl_rush_sale_of_real_property.pdf",
+     "page": "https://www.co.robertson.tx.us/page/robertson.County.Clerk",
+     "text": "Probate Citation #8031 -Kelley Carl Rush of Real Property",
+     "vendor": null
+    },
+    {
+     "depth": 1,
+     "href": "https://www.co.robertson.tx.us/upload/page/5874/2022 Probate/7867__dorothy_kelly.pdf",
+     "page": "https://www.co.robertson.tx.us/page/robertson.County.Clerk",
+     "text": "Probate Citation - #7867 - Dorothy Kelly (Sale of Real Property)",
+     "vendor": null
+    }
+   ],
+   "clerk_names_recording": true,
+   "clerk_page": "https://www.co.robertson.tx.us/page/robertson.County.Clerk",
+   "clerk_page_final": "https://www.co.robertson.tx.us/page/robertson.County.Clerk",
+   "clerk_page_status": 200,
+   "clerk_pages": [
+    {
+     "final": "https://www.co.robertson.tx.us/page/robertson.County.Clerk",
+     "href": "https://www.co.robertson.tx.us/page/robertson.County.Clerk",
+     "names_recording": true,
+     "status": 200,
+     "text": "County Clerk",
+     "words": [
+      "land records",
+      "real property"
+     ]
+    }
+   ],
+   "county": "Robertson",
+   "error": null,
+   "fetched": "2026-09-19",
+   "lead": "https://www.co.robertson.tx.us/",
+   "second_pass": true,
+   "site": "https://www.co.robertson.tx.us/",
+   "site_final": "https://www.co.robertson.tx.us/",
+   "site_status": 200,
+   "third_pass": true,
+   "tried": [
+    {
+     "final": "https://www.co.robertson.tx.us/",
+     "result": 200,
+     "url": "https://www.co.robertson.tx.us/"
+    }
+   ]
+  },
+  {
+   "candidates": [
+    {
+     "depth": 1,
+     "href": "https://www.texasonlinerecords.com/tor/",
+     "page": "https://www.co.sabine.tx.us/page/sabine.County.Clerk",
+     "text": "https://www.texasonlinerecords.com/tor/",
+     "vendor": "texasonlinerecords"
+    }
+   ],
+   "clerk_names_recording": true,
+   "clerk_page": "https://www.co.sabine.tx.us/page/sabine.County.Clerk",
+   "clerk_page_final": "https://www.co.sabine.tx.us/page/sabine.County.Clerk",
+   "clerk_page_status": 200,
+   "clerk_pages": [
+    {
+     "final": "https://www.co.sabine.tx.us/page/sabine.County.Clerk",
+     "href": "https://www.co.sabine.tx.us/page/sabine.County.Clerk",
+     "names_recording": true,
+     "status": 200,
+     "text": "County Clerk",
+     "words": [
+      "land records",
+      "records"
+     ]
+    }
+   ],
+   "county": "Sabine",
+   "error": null,
+   "fetched": "2026-09-19",
+   "lead": "https://www.co.sabine.tx.us/",
+   "second_pass": true,
+   "site": "https://www.co.sabine.tx.us/",
+   "site_final": "https://www.co.sabine.tx.us/",
+   "site_status": 200,
+   "third_pass": true,
+   "tried": [
+    {
+     "final": "https://www.co.sabine.tx.us/",
+     "result": 200,
+     "url": "https://www.co.sabine.tx.us/"
+    }
+   ]
+  },
+  {
+   "candidates": [
+    {
+     "depth": 1,
+     "href": "https://www.texaslandrecords.com/txlr/TxlrApp/index.jsp",
+     "page": "https://www.co.san-augustine.tx.us/page/sanaugustine.CountyClerk",
+     "text": "Access County Clerk Documents",
+     "vendor": "kofile_texaslandrecords"
+    }
+   ],
+   "clerk_names_recording": true,
+   "clerk_page": "https://www.co.san-augustine.tx.us/page/sanaugustine.CountyClerk",
+   "clerk_page_final": "https://www.co.san-augustine.tx.us/page/sanaugustine.CountyClerk",
+   "clerk_page_status": 200,
+   "clerk_pages": [
+    {
+     "final": "https://www.co.san-augustine.tx.us/page/sanaugustine.CountyClerk",
+     "href": "https://www.co.san-augustine.tx.us/page/sanaugustine.CountyClerk",
+     "names_recording": true,
+     "status": 200,
+     "text": "County Clerk",
+     "words": [
+      "real property",
+      "records"
+     ]
+    }
+   ],
+   "county": "San Augustine",
+   "error": null,
+   "fetched": "2026-09-19",
+   "lead": "https://www.co.san-augustine.tx.us/",
+   "second_pass": true,
+   "site": "https://www.co.san-augustine.tx.us/",
+   "site_final": "https://www.co.san-augustine.tx.us/",
+   "site_status": 200,
+   "third_pass": true,
+   "tried": [
+    {
+     "final": "https://www.co.san-augustine.tx.us/",
+     "result": 200,
+     "url": "https://www.co.san-augustine.tx.us/"
+    }
+   ]
+  },
+  {
+   "candidates": [
+    {
+     "depth": 1,
+     "href": "https://www.co.san-saba.tx.us/upload/page/6018/Deeds Billy Merideth.pdf",
+     "page": "https://www.co.san-saba.tx.us/page/sansaba.County.Clerk",
+     "text": "5/6/2026 Billy and Merideth Deeds",
+     "vendor": null
+    }
+   ],
+   "clerk_names_recording": true,
+   "clerk_page": "https://www.co.san-saba.tx.us/page/sansaba.County.Clerk",
+   "clerk_page_final": "https://www.co.san-saba.tx.us/page/sansaba.County.Clerk",
+   "clerk_page_status": 200,
+   "clerk_pages": [
+    {
+     "final": "https://www.co.san-saba.tx.us/page/sansaba.County.Clerk",
+     "href": "https://www.co.san-saba.tx.us/page/sansaba.County.Clerk",
+     "names_recording": true,
+     "status": 200,
+     "text": "County Clerk",
+     "words": [
+      "deed",
+      "land records",
+      "official public record",
+      "real property",
+      "recording",
+      "records"
+     ]
+    }
+   ],
+   "county": "San Saba",
+   "error": null,
+   "fetched": "2026-09-19",
+   "lead": "https://www.co.san-saba.tx.us/",
+   "second_pass": true,
+   "site": "https://www.co.san-saba.tx.us/",
+   "site_final": "https://www.co.san-saba.tx.us/",
+   "site_status": 200,
+   "third_pass": true,
+   "tried": [
+    {
+     "final": "https://www.co.san-saba.tx.us/",
+     "result": 200,
+     "url": "https://www.co.san-saba.tx.us/"
+    }
+   ]
+  },
+  {
+   "candidates": [
+    {
+     "depth": 1,
+     "href": "https://www.schleichercounty.gov/upload/page/0073/SB 30.pdf",
+     "page": "https://www.schleichercounty.gov/page/County.Clerk",
+     "text": "SB 30 - Discriminatory Provisions in Real Property Records",
+     "vendor": null
+    }
+   ],
+   "clerk_names_recording": true,
+   "clerk_page": "https://www.schleichercounty.gov/page/County.Clerk",
+   "clerk_page_final": "https://www.schleichercounty.gov/page/County.Clerk",
+   "clerk_page_status": 200,
+   "clerk_pages": [
+    {
+     "final": "https://www.schleichercounty.gov/page/County.Clerk",
+     "href": "https://www.schleichercounty.gov/page/County.Clerk",
+     "names_recording": true,
+     "status": 200,
+     "text": "County Clerk",
+     "words": [
+      "official public record",
+      "real property",
+      "recording",
+      "records"
+     ]
+    }
+   ],
+   "county": "Schleicher",
+   "error": null,
+   "fetched": "2026-09-19",
+   "lead": "https://www.schleichercounty.gov/",
+   "second_pass": true,
+   "site": "https://www.schleichercounty.gov/",
+   "site_final": "https://www.schleichercounty.gov/",
+   "site_status": 200,
+   "third_pass": true,
+   "tried": [
+    {
+     "final": "https://www.schleichercounty.gov/",
+     "result": 200,
+     "url": "https://www.schleichercounty.gov/"
+    }
+   ]
+  },
+  {
+   "candidates": [
+    {
+     "depth": 1,
+     "href": "http://cc.co.shelby.tx.us/",
+     "page": "https://www.co.shelby.tx.us/page/shelby.County.Clerk",
+     "text": "Search Shelby County Public Records",
+     "vendor": null
+    }
+   ],
+   "clerk_names_recording": true,
+   "clerk_page": "https://www.co.shelby.tx.us/page/shelby.County.Clerk",
+   "clerk_page_final": "https://www.co.shelby.tx.us/page/shelby.County.Clerk",
+   "clerk_page_status": 200,
+   "clerk_pages": [
+    {
+     "final": "https://www.co.shelby.tx.us/page/shelby.County.Clerk",
+     "href": "https://www.co.shelby.tx.us/page/shelby.County.Clerk",
+     "names_recording": true,
+     "status": 200,
+     "text": "County Clerk",
+     "words": [
+      "records"
+     ]
+    }
+   ],
+   "county": "Shelby",
+   "error": null,
+   "fetched": "2026-09-19",
+   "lead": "https://www.co.shelby.tx.us/",
+   "second_pass": true,
+   "site": "https://www.co.shelby.tx.us/",
+   "site_final": "https://www.co.shelby.tx.us/",
+   "site_status": 200,
+   "third_pass": true,
+   "tried": [
+    {
+     "final": "https://www.co.shelby.tx.us/",
+     "result": 200,
+     "url": "https://www.co.shelby.tx.us/"
+    }
+   ]
+  },
+  {
+   "candidates": [
+    {
+     "depth": 1,
+     "href": "https://countyfusion4.govos.com/countyweb/loginDisplay.action?countyname=Sherman",
+     "page": "https://www.shermancountytx.gov/page/County.Clerk",
+     "text": "Sherman County Clerk Online Services",
+     "vendor": "countyfusion"
+    },
+    {
+     "depth": 1,
+     "href": "https://countyfusion4.govos.com/countyweb/main.jsp?countyname=Sherman",
+     "page": "https://www.shermancountytx.gov/page/County.Clerk",
+     "text": "Fraudsleuth Document Search",
+     "vendor": "countyfusion"
+    }
+   ],
+   "clerk_names_recording": true,
+   "clerk_page": "https://www.shermancountytx.gov/page/County.Clerk",
+   "clerk_page_final": "https://www.shermancountytx.gov/page/County.Clerk",
+   "clerk_page_status": 200,
+   "clerk_pages": [
+    {
+     "final": "https://www.shermancountytx.gov/page/County.Clerk",
+     "href": "https://www.shermancountytx.gov/page/County.Clerk",
+     "names_recording": true,
+     "status": 200,
+     "text": "County Clerk",
+     "words": [
+      "deed",
+      "land records",
+      "real property",
+      "recording",
+      "records"
+     ]
+    },
+    {
+     "final": "https://www.shermancountytx.gov/page/District.Clerk",
+     "href": "https://www.shermancountytx.gov/page/District.Clerk",
+     "names_recording": true,
+     "status": 200,
+     "text": "Court Payments",
+     "words": [
+      "records"
+     ]
+    }
+   ],
+   "county": "Sherman",
+   "error": null,
+   "fetched": "2026-09-19",
+   "lead": "https://www.co.sherman.tx.us/",
+   "second_pass": true,
+   "site": "https://www.co.sherman.tx.us/",
+   "site_final": "https://www.shermancountytx.gov/",
+   "site_status": 200,
+   "third_pass": true,
+   "tried": [
+    {
+     "final": "https://www.shermancountytx.gov/",
+     "result": 200,
+     "url": "https://www.co.sherman.tx.us/"
+    }
+   ]
+  },
+  {
+   "candidates": [],
+   "clerk_names_recording": false,
+   "clerk_page": null,
+   "clerk_page_final": null,
+   "clerk_page_status": null,
+   "clerk_pages": [],
+   "county": "Somervell",
+   "error": null,
+   "fetched": "2026-09-19",
+   "lead": "https://www.somervell.co/",
+   "second_pass": true,
+   "site": "https://www.somervell.co/",
+   "site_final": "https://www.somervell.co/",
+   "site_status": 200,
+   "third_pass": true,
+   "tried": [
+    {
+     "final": "https://www.somervell.co/",
+     "result": 200,
+     "url": "https://www.somervell.co/"
+    },
+    {
+     "result": "URLError: <urlopen error [Errno 104] Connection reset by peer>",
+     "url": "https://www.co.somervell.tx.us"
+    },
+    {
+     "result": "URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>",
+     "url": "https://www.somervellcounty.org"
+    },
+    {
+     "result": "URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>",
+     "url": "https://www.somervellcountytx.gov"
+    },
+    {
+     "result": "URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>",
+     "url": "https://www.somervellcountytexas.gov"
+    },
+    {
+     "final": "https://www.somervellcounty.com",
+     "result": 200,
+     "url": "https://www.somervellcounty.com"
+    }
+   ]
+  },
+  {
+   "candidates": [
+    {
+     "depth": 1,
+     "href": "http://www.countygovernmentrecords.com/",
+     "page": "https://www.co.stephens.tx.us/page/stephens.County.Clerk",
+     "text": "www.countygovernmentrecords.com",
+     "vendor": "countygovernmentrecords"
+    }
+   ],
+   "clerk_names_recording": true,
+   "clerk_page": "https://www.co.stephens.tx.us/page/stephens.County.Clerk",
+   "clerk_page_final": "https://www.co.stephens.tx.us/page/stephens.County.Clerk",
+   "clerk_page_status": 200,
+   "clerk_pages": [
+    {
+     "final": "https://www.co.stephens.tx.us/page/stephens.County.Clerk",
+     "href": "https://www.co.stephens.tx.us/page/stephens.County.Clerk",
+     "names_recording": true,
+     "status": 200,
+     "text": "County Clerk",
+     "words": [
+      "real property",
+      "records"
+     ]
+    }
+   ],
+   "county": "Stephens",
+   "error": null,
+   "fetched": "2026-09-19",
+   "lead": "https://www.co.stephens.tx.us/",
+   "second_pass": true,
+   "site": "https://www.co.stephens.tx.us/",
+   "site_final": "https://www.co.stephens.tx.us/",
+   "site_status": 200,
+   "third_pass": true,
+   "tried": [
+    {
+     "final": "https://www.co.stephens.tx.us/",
+     "result": 200,
+     "url": "https://www.co.stephens.tx.us/"
+    }
+   ]
+  },
+  {
+   "candidates": [],
+   "clerk_names_recording": false,
+   "clerk_page": "https://www.co.swisher.tx.us/page/swisher.County.Clerk",
+   "clerk_page_final": "https://www.co.swisher.tx.us/page/swisher.County.Clerk",
+   "clerk_page_status": 200,
+   "clerk_pages": [
+    {
+     "final": "https://www.co.swisher.tx.us/page/swisher.County.Clerk",
+     "href": "https://www.co.swisher.tx.us/page/swisher.County.Clerk",
+     "names_recording": false,
+     "status": 200,
+     "text": "County Clerk",
+     "words": []
+    }
+   ],
+   "county": "Swisher",
+   "error": null,
+   "fetched": "2026-09-19",
+   "lead": "https://www.co.swisher.tx.us/",
+   "second_pass": true,
+   "site": "https://www.co.swisher.tx.us/",
+   "site_final": "https://www.co.swisher.tx.us/",
+   "site_status": 200,
+   "third_pass": true,
+   "tried": [
+    {
+     "final": "https://www.co.swisher.tx.us/",
+     "result": 200,
+     "url": "https://www.co.swisher.tx.us/"
+    }
+   ]
+  },
+  {
+   "candidates": [
+    {
+     "depth": 0,
+     "href": "http://publicaccess.taylorcounty.texas.gov/PublicAccess/default.aspx",
+     "page": "https://www.taylorcounty.texas.gov/",
+     "text": "Judicial Records",
+     "vendor": "county_publicaccess"
+    }
+   ],
+   "clerk_names_recording": false,
+   "clerk_page": null,
+   "clerk_page_final": null,
+   "clerk_page_status": null,
+   "clerk_pages": [],
+   "county": "Taylor",
+   "error": null,
+   "fetched": "2026-09-19",
+   "lead": "https://www.taylorcounty.texas.gov/",
+   "second_pass": true,
+   "site": "https://www.taylorcounty.texas.gov/",
+   "site_final": "https://www.taylorcounty.texas.gov/",
+   "site_status": 200,
+   "third_pass": true,
+   "tried": [
+    {
+     "final": "https://www.taylorcounty.texas.gov/",
+     "result": 200,
+     "url": "https://www.taylorcounty.texas.gov/"
+    }
+   ]
+  },
+  {
+   "candidates": [],
+   "clerk_names_recording": true,
+   "clerk_page": "https://www.co.terrell.tx.us/page/terrell.County.Clerk",
+   "clerk_page_final": "https://www.co.terrell.tx.us/page/terrell.County.Clerk",
+   "clerk_page_status": 200,
+   "clerk_pages": [
+    {
+     "final": "https://www.co.terrell.tx.us/page/terrell.County.Clerk",
+     "href": "https://www.co.terrell.tx.us/page/terrell.County.Clerk",
+     "names_recording": true,
+     "status": 200,
+     "text": "County Clerk",
+     "words": [
+      "official public record",
+      "real property",
+      "recording",
+      "records"
+     ]
+    }
+   ],
+   "county": "Terrell",
+   "error": null,
+   "fetched": "2026-09-19",
+   "lead": "https://www.co.terrell.tx.us/",
+   "second_pass": true,
+   "site": "https://www.co.terrell.tx.us/",
+   "site_final": "https://www.co.terrell.tx.us/",
+   "site_status": 200,
+   "third_pass": true,
+   "tried": [
+    {
+     "final": "https://www.co.terrell.tx.us/",
+     "result": 200,
+     "url": "https://www.co.terrell.tx.us/"
+    }
+   ]
+  },
+  {
+   "candidates": [
+    {
+     "depth": 1,
+     "href": "https://public.lgsonlinesolutions.com/ors.html",
+     "page": "https://www.co.terry.tx.us/page/terry.County.Clerk",
+     "text": "",
+     "vendor": "lgs"
+    },
+    {
+     "depth": 1,
+     "href": "https://www.co.terry.tx.us/upload/page/4576/discriminatory_provisions_in_real_property_records.pdf",
+     "page": "https://www.co.terry.tx.us/page/terry.County.Clerk",
+     "text": "Discriminatory Provisions in Real Property Records",
+     "vendor": null
+    }
+   ],
+   "clerk_names_recording": true,
+   "clerk_page": "https://www.co.terry.tx.us/page/terry.County.Clerk",
+   "clerk_page_final": "https://www.co.terry.tx.us/page/terry.County.Clerk",
+   "clerk_page_status": 200,
+   "clerk_pages": [
+    {
+     "final": "https://www.co.terry.tx.us/page/terry.County.Clerk",
+     "href": "https://www.co.terry.tx.us/page/terry.County.Clerk",
+     "names_recording": true,
+     "status": 200,
+     "text": "County Clerk",
+     "words": [
+      "real property",
+      "recording",
+      "records"
+     ]
+    }
+   ],
+   "county": "Terry",
+   "error": null,
+   "fetched": "2026-09-19",
+   "lead": "https://www.co.terry.tx.us/",
+   "second_pass": true,
+   "site": "https://www.co.terry.tx.us/",
+   "site_final": "https://www.co.terry.tx.us/",
+   "site_status": 200,
+   "third_pass": true,
+   "tried": [
+    {
+     "final": "https://www.co.terry.tx.us/",
+     "result": 200,
+     "url": "https://www.co.terry.tx.us/"
+    }
+   ]
+  },
+  {
+   "candidates": [],
+   "clerk_names_recording": true,
+   "clerk_page": "https://www.co.trinity.tx.us/page/trinity.County.Clerk2",
+   "clerk_page_final": "https://www.co.trinity.tx.us/page/trinity.County.Clerk2",
+   "clerk_page_status": 200,
+   "clerk_pages": [
+    {
+     "final": "https://www.co.trinity.tx.us/page/trinity.County.Clerk2",
+     "href": "https://www.co.trinity.tx.us/page/trinity.County.Clerk2",
+     "names_recording": true,
+     "status": 200,
+     "text": "County Clerk",
+     "words": [
+      "records"
+     ]
+    }
+   ],
+   "county": "Trinity",
+   "error": null,
+   "fetched": "2026-09-19",
+   "lead": "https://www.co.trinity.tx.us/",
+   "second_pass": true,
+   "site": "https://www.co.trinity.tx.us/",
+   "site_final": "https://www.co.trinity.tx.us/",
+   "site_status": 200,
+   "third_pass": true,
+   "tried": [
+    {
+     "final": "https://www.co.trinity.tx.us/",
+     "result": 200,
+     "url": "https://www.co.trinity.tx.us/"
+    }
+   ]
+  },
+  {
+   "candidates": [],
+   "clerk_names_recording": true,
+   "clerk_page": "https://www.co.upton.tx.us/page/upton.County.Clerk",
+   "clerk_page_final": "https://www.co.upton.tx.us/page/upton.County.Clerk",
+   "clerk_page_status": 200,
+   "clerk_pages": [
+    {
+     "final": "https://www.co.upton.tx.us/page/upton.County.Clerk",
+     "href": "https://www.co.upton.tx.us/page/upton.County.Clerk",
+     "names_recording": true,
+     "status": 200,
+     "text": "County and District Clerk",
+     "words": [
+      "official public record",
+      "recording",
+      "records"
+     ]
+    }
+   ],
+   "county": "Upton",
+   "error": null,
+   "fetched": "2026-09-19",
+   "lead": "https://www.co.upton.tx.us/",
+   "second_pass": true,
+   "site": "https://www.co.upton.tx.us/",
+   "site_final": "https://www.co.upton.tx.us/",
+   "site_status": 200,
+   "third_pass": true,
+   "tried": [
+    {
+     "final": "https://www.co.upton.tx.us/",
+     "result": 200,
+     "url": "https://www.co.upton.tx.us/"
+    }
+   ]
+  },
+  {
+   "candidates": [
+    {
+     "depth": 1,
+     "href": "https://public.lgsonlinesolutions.com/ors.html",
+     "page": "https://www.vanzandtcounty.org/page/vanzandt.County.Clerk",
+     "text": "CRIMINAL, CIVIL & PROBATE ONLINE RECORDS SEARCH",
+     "vendor": "lgs"
+    },
+    {
+     "depth": 1,
+     "href": "https://tx.countygovernmentrecords.com/texas/web/",
+     "page": "https://www.vanzandtcounty.org/page/vanzandt.County.Clerk",
+     "text": "Real Property Records",
+     "vendor": "countygovernmentrecords"
+    },
+    {
+     "depth": 1,
+     "href": "https://www.countygovernmentrecords.com/",
+     "page": "https://www.vanzandtcounty.org/page/vanzandt.County.Clerk",
+     "text": "Public Records Internet Access",
+     "vendor": "countygovernmentrecords"
+    }
+   ],
+   "clerk_names_recording": true,
+   "clerk_page": "https://www.vanzandtcounty.org/page/vanzandt.County.Clerk",
+   "clerk_page_final": "https://www.vanzandtcounty.org/page/vanzandt.County.Clerk",
+   "clerk_page_status": 200,
+   "clerk_pages": [
+    {
+     "final": "https://www.vanzandtcounty.org/page/vanzandt.County.Clerk",
+     "href": "https://www.vanzandtcounty.org/page/vanzandt.County.Clerk",
+     "names_recording": true,
+     "status": 200,
+     "text": "County Clerk",
+     "words": [
+      "real property",
+      "recording",
+      "records"
+     ]
+    }
+   ],
+   "county": "Van Zandt",
+   "error": null,
+   "fetched": "2026-09-19",
+   "lead": "https://www.vanzandtcounty.org/",
+   "second_pass": true,
+   "site": "https://www.vanzandtcounty.org/",
+   "site_final": "https://www.vanzandtcounty.org/",
+   "site_status": 200,
+   "third_pass": true,
+   "tried": [
+    {
+     "final": "https://www.vanzandtcounty.org/",
+     "result": 200,
+     "url": "https://www.vanzandtcounty.org/"
+    }
+   ]
+  },
+  {
+   "candidates": [
+    {
+     "depth": 1,
+     "href": "https://www.co.ward.tx.us/upload/page/7221/docs/Real Property Records Filing Fees.pdf",
+     "page": "https://www.co.ward.tx.us/page/ward.County.Clerk",
+     "text": "Real Property Records Recording Fees",
+     "vendor": null
+    },
+    {
+     "depth": 1,
+     "href": "https://public.lgsonlinesolutions.com/ors.html",
+     "page": "https://www.co.ward.tx.us/page/ward.County.Clerk",
+     "text": "NOW AVAILABLE ONLINE : RECORD SEARCHES - LAND RECORDS",
+     "vendor": "lgs"
+    },
+    {
+     "depth": 1,
+     "href": "https://www.co.ward.tx.us/upload/page/7221/docs/FAQ For Customer Website.pdf",
+     "page": "https://www.co.ward.tx.us/page/ward.County.Clerk",
+     "text": "FAQ ABOUT ONLINE RECORD SEARCHES",
+     "vendor": null
+    }
+   ],
+   "clerk_names_recording": true,
+   "clerk_page": "https://www.co.ward.tx.us/page/ward.County.Clerk",
+   "clerk_page_final": "https://www.co.ward.tx.us/page/ward.County.Clerk",
+   "clerk_page_status": 200,
+   "clerk_pages": [
+    {
+     "final": "https://www.co.ward.tx.us/page/ward.County.Clerk",
+     "href": "https://www.co.ward.tx.us/page/ward.County.Clerk",
+     "names_recording": true,
+     "status": 200,
+     "text": "County Clerk",
+     "words": [
+      "land records",
+      "real property",
+      "recording",
+      "records"
+     ]
+    }
+   ],
+   "county": "Ward",
+   "error": null,
+   "fetched": "2026-09-19",
+   "lead": "https://www.co.ward.tx.us/",
+   "second_pass": true,
+   "site": "https://www.co.ward.tx.us/",
+   "site_final": "https://www.co.ward.tx.us/",
+   "site_status": 200,
+   "third_pass": true,
+   "tried": [
+    {
+     "final": "https://www.co.ward.tx.us/",
+     "result": 200,
+     "url": "https://www.co.ward.tx.us/"
+    }
+   ]
+  },
+  {
+   "candidates": [
+    {
+     "depth": 1,
+     "href": "https://urldefense.proofpoint.com/v2/url?u=https-3A__public.lgsonlinesolutions.com_ors.html&d=DwMFaQ&c=euGZstcaTDllvimEN8b7jXrwqOf-v5A_CdpgnVfiiMM&r=y0iZCKMPGoZHmeWwUzlbyfmv0ArYRn63HTRU7Mf_Qlw&m=tH7RqllmkDoBkSehvfsgS3HDPCb6E8Rrmya5L34dCC0&s=tn3-NzS3pXkdN1gb4VJQSQhTCtogplkK9G969ZaJKv4&e=",
+     "page": "https://www.wheelercounty.texas.gov/page/County.Clerk",
+     "text": "Click HERE to access and search online records",
+     "vendor": "lgs"
+    }
+   ],
+   "clerk_names_recording": true,
+   "clerk_page": "https://www.wheelercounty.texas.gov/page/County.Clerk",
+   "clerk_page_final": "https://www.wheelercounty.texas.gov/page/County.Clerk",
+   "clerk_page_status": 200,
+   "clerk_pages": [
+    {
+     "final": "https://www.wheelercounty.texas.gov/page/County.Clerk",
+     "href": "https://www.wheelercounty.texas.gov/page/County.Clerk",
+     "names_recording": true,
+     "status": 200,
+     "text": "County Clerk",
+     "words": [
+      "recording",
+      "records"
+     ]
+    },
+    {
+     "final": "https://www.wheelercounty.texas.gov/page/County.Clerk-OCA-Reports",
+     "href": "https://www.wheelercounty.texas.gov/page/County.Clerk-OCA-Reports",
+     "names_recording": false,
+     "status": 200,
+     "text": "OCA Reports",
+     "words": []
+    },
+    {
+     "final": "https://www.wheelercounty.texas.gov/page/County.Clerk-Forclosures",
+     "href": "https://www.wheelercounty.texas.gov/page/County.Clerk-Forclosures",
+     "names_recording": false,
+     "status": 200,
+     "text": "Foreclosure Notices",
+     "words": []
+    }
+   ],
+   "county": "Wheeler",
+   "error": null,
+   "fetched": "2026-09-19",
+   "lead": "https://www.wheelercounty.texas.gov/",
+   "second_pass": true,
+   "site": "https://www.wheelercounty.texas.gov/",
+   "site_final": "https://www.wheelercounty.texas.gov/",
+   "site_status": 200,
+   "third_pass": true,
+   "tried": [
+    {
+     "final": "https://www.wheelercounty.texas.gov/",
+     "result": 200,
+     "url": "https://www.wheelercounty.texas.gov/"
+    }
+   ]
+  },
+  {
+   "candidates": [
+    {
+     "depth": 1,
+     "href": "https://www.willacy.gov/upload/page/6520/docs/County Clerks/2024 Real Property Fee Schedule.pdf",
+     "page": "https://www.willacy.gov/page/willacy.County.Clerk",
+     "text": "2024 Real Property Fee Schedule",
+     "vendor": null
+    }
+   ],
+   "clerk_names_recording": true,
+   "clerk_page": "https://www.willacy.gov/page/willacy.County.Clerk",
+   "clerk_page_final": "https://www.willacy.gov/page/willacy.County.Clerk",
+   "clerk_page_status": 200,
+   "clerk_pages": [
+    {
+     "final": "https://www.willacy.gov/page/willacy.County.Clerk",
+     "href": "https://www.willacy.gov/page/willacy.County.Clerk",
+     "names_recording": true,
+     "status": 200,
+     "text": "County Clerk",
+     "words": [
+      "real property",
+      "records"
+     ]
+    }
+   ],
+   "county": "Willacy",
+   "error": null,
+   "fetched": "2026-09-19",
+   "lead": "https://www.co.willacy.tx.us/",
+   "second_pass": true,
+   "site": "https://www.co.willacy.tx.us/",
+   "site_final": "https://www.willacy.gov/",
+   "site_status": 200,
+   "third_pass": true,
+   "tried": [
+    {
+     "final": "https://www.willacy.gov/",
+     "result": 200,
+     "url": "https://www.co.willacy.tx.us/"
+    }
+   ]
+  },
+  {
+   "candidates": [
+    {
+     "depth": 1,
+     "href": "https://woodcountytx-web.tylerhost.net/web/",
+     "page": "https://www.mywoodcounty.com/page/cc_home",
+     "text": "Wood County Self-Service",
+     "vendor": "tyler_eagleweb"
+    }
+   ],
+   "clerk_names_recording": true,
+   "clerk_page": "https://www.mywoodcounty.com/page/cc_home",
+   "clerk_page_final": "https://www.mywoodcounty.com/page/cc_home",
+   "clerk_page_status": 200,
+   "clerk_pages": [
+    {
+     "final": "https://www.mywoodcounty.com/page/cc_home",
+     "href": "https://www.mywoodcounty.com/page/cc_home",
+     "names_recording": true,
+     "status": 200,
+     "text": "County Clerk",
+     "words": [
+      "recording",
+      "records"
+     ]
+    }
+   ],
+   "county": "Wood",
+   "error": null,
+   "fetched": "2026-09-19",
+   "lead": "https://www.mywoodcounty.com/",
+   "second_pass": true,
+   "site": "https://www.mywoodcounty.com/",
+   "site_final": "https://www.mywoodcounty.com/",
+   "site_status": 200,
+   "third_pass": true,
+   "tried": [
+    {
+     "final": "https://www.mywoodcounty.com/",
+     "result": 200,
+     "url": "https://www.mywoodcounty.com/"
+    }
+   ]
+  },
+  {
+   "candidates": [
+    {
+     "depth": 1,
+     "href": "https://yoakumcountytx-selfservice.tylerhost.net/web/user/disclaimer",
+     "page": "https://www.yoakumcounty.gov/page/County.Clerk",
+     "text": "Online Public Record Search",
+     "vendor": "tyler_eagleweb"
+    }
+   ],
+   "clerk_names_recording": true,
+   "clerk_page": "https://www.yoakumcounty.gov/page/County.Clerk",
+   "clerk_page_final": "https://www.yoakumcounty.gov/page/County.Clerk",
+   "clerk_page_status": 200,
+   "clerk_pages": [
+    {
+     "final": "https://www.yoakumcounty.gov/page/County.Clerk",
+     "href": "https://www.yoakumcounty.gov/page/County.Clerk",
+     "names_recording": true,
+     "status": 200,
+     "text": "County Clerk",
+     "words": [
+      "recording"
+     ]
+    }
+   ],
+   "county": "Yoakum",
+   "error": null,
+   "fetched": "2026-09-19",
+   "lead": "https://www.co.yoakum.tx.us/",
+   "second_pass": true,
+   "site": "https://www.co.yoakum.tx.us/",
+   "site_final": "https://www.yoakumcounty.gov/",
+   "site_status": 200,
+   "third_pass": true,
+   "tried": [
+    {
+     "final": "https://www.yoakumcounty.gov/",
+     "result": 200,
+     "url": "https://www.co.yoakum.tx.us/"
+    }
+   ]
+  }
+ ],
+ "generated": "2026-09-19T14:57:26Z",
+ "seconds": 40,
+ "skipped_no_lead": [],
+ "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AcreAI-research/1.0 (county clerk records; contact via the repository)"
+}

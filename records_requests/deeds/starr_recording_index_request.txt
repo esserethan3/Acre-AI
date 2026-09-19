@@ -3,7 +3,7 @@ County: Starr County, Texas
 Office: Starr County Clerk
 County site: https://www.co.starr.tx.us
 Records search reachable from here: https://starr.tx.publicsearch.us/ (robots_disallow)
-Prepared: 2026-09-18
+Prepared: 2026-09-19
 Prepared by ACRE AI for submission by a person. NOT SENT.
 
 ---

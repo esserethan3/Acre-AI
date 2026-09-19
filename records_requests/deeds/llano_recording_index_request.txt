@@ -3,7 +3,7 @@ County: Llano County, Texas
 Office: Llano County Clerk
 County site: https://www.co.llano.tx.us
 Records search reachable from here: https://llano.tx.publicsearch.us/ (robots_disallow)
-Prepared: 2026-09-18
+Prepared: 2026-09-19
 Prepared by ACRE AI for submission by a person. NOT SENT.
 
 ---

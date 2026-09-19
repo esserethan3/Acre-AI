@@ -1,6 +1,6 @@
 # Recording-index requests — dispatch manifest
 
-Generated 2026-09-18 by `platform/etl/deeds_clerk.py --requests`. Nothing here has been sent; a person sends a request and records the reply in `data/deeds/clerks_verified.yaml`. A request is prepared only where the clerk's index cannot be retrieved from here by automated means the site permits: a bot challenge, a robots rule, a vendor login, or an office that publishes no online index at all.
+Generated 2026-09-19 by `platform/etl/deeds_clerk.py --requests`. Nothing here has been sent; a person sends a request and records the reply in `data/deeds/clerks_verified.yaml`. A request is prepared only where the clerk's index cannot be retrieved from here by automated means the site permits: a bot challenge, a robots rule, a vendor login, or an office that publishes no online index at all.
 
 | County | Why | Request |
 |---|---|---|
@@ -32,6 +32,7 @@ Generated 2026-09-18 by `platform/etl/deeds_clerk.py --requests`. Nothing here h
 | Concho | robots_disallow | `records_requests/deeds/concho_recording_index_request.txt` |
 | Coryell | vendor_login | `records_requests/deeds/coryell_recording_index_request.txt` |
 | Crockett | no_online_index | `records_requests/deeds/crockett_recording_index_request.txt` |
+| Crosby | no_online_index | `records_requests/deeds/crosby_recording_index_request.txt` |
 | Culberson | no_online_index | `records_requests/deeds/culberson_recording_index_request.txt` |
 | Dallam | no_online_index | `records_requests/deeds/dallam_recording_index_request.txt` |
 | Dallas | robots_disallow | `records_requests/deeds/dallas_recording_index_request.txt` |
@@ -57,6 +58,7 @@ Generated 2026-09-18 by `platform/etl/deeds_clerk.py --requests`. Nothing here h
 | Grimes | robots_disallow | `records_requests/deeds/grimes_recording_index_request.txt` |
 | Hamilton | no_online_index | `records_requests/deeds/hamilton_recording_index_request.txt` |
 | Hardeman | vendor_login | `records_requests/deeds/hardeman_recording_index_request.txt` |
+| Hartley | no_online_index | `records_requests/deeds/hartley_recording_index_request.txt` |
 | Hidalgo | robots_disallow | `records_requests/deeds/hidalgo_recording_index_request.txt` |
 | Hockley | robots_disallow | `records_requests/deeds/hockley_recording_index_request.txt` |
 | Houston | robots_disallow | `records_requests/deeds/houston_recording_index_request.txt` |
@@ -71,11 +73,16 @@ Generated 2026-09-18 by `platform/etl/deeds_clerk.py --requests`. Nothing here h
 | Kent | no_online_index | `records_requests/deeds/kent_recording_index_request.txt` |
 | King | robots_disallow | `records_requests/deeds/king_recording_index_request.txt` |
 | Knox | no_online_index | `records_requests/deeds/knox_recording_index_request.txt` |
+| Lampasas | vendor_login | `records_requests/deeds/lampasas_recording_index_request.txt` |
+| Lee | robots_disallow | `records_requests/deeds/lee_recording_index_request.txt` |
 | Leon | robots_disallow | `records_requests/deeds/leon_recording_index_request.txt` |
 | Limestone | robots_disallow | `records_requests/deeds/limestone_recording_index_request.txt` |
 | Live Oak | robots_disallow | `records_requests/deeds/live_oak_recording_index_request.txt` |
 | Llano | robots_disallow | `records_requests/deeds/llano_recording_index_request.txt` |
+| Lynn | no_online_index | `records_requests/deeds/lynn_recording_index_request.txt` |
 | Madison | robots_disallow | `records_requests/deeds/madison_recording_index_request.txt` |
+| Martin | robots_disallow | `records_requests/deeds/martin_recording_index_request.txt` |
+| Mason | no_online_index | `records_requests/deeds/mason_recording_index_request.txt` |
 | Matagorda | robots_disallow | `records_requests/deeds/matagorda_recording_index_request.txt` |
 | McCulloch | robots_disallow | `records_requests/deeds/mcculloch_recording_index_request.txt` |
 | Medina | robots_disallow | `records_requests/deeds/medina_recording_index_request.txt` |
@@ -83,6 +90,7 @@ Generated 2026-09-18 by `platform/etl/deeds_clerk.py --requests`. Nothing here h
 | Midland | robots_disallow | `records_requests/deeds/midland_recording_index_request.txt` |
 | Milam | robots_disallow | `records_requests/deeds/milam_recording_index_request.txt` |
 | Mitchell | vendor_login | `records_requests/deeds/mitchell_recording_index_request.txt` |
+| Montague | robots_disallow | `records_requests/deeds/montague_recording_index_request.txt` |
 | Montgomery | robots_disallow | `records_requests/deeds/montgomery_recording_index_request.txt` |
 | Motley | no_online_index | `records_requests/deeds/motley_recording_index_request.txt` |
 | Nacogdoches | robots_disallow | `records_requests/deeds/nacogdoches_recording_index_request.txt` |
@@ -91,27 +99,38 @@ Generated 2026-09-18 by `platform/etl/deeds_clerk.py --requests`. Nothing here h
 | Oldham | no_online_index | `records_requests/deeds/oldham_recording_index_request.txt` |
 | Parmer | no_online_index | `records_requests/deeds/parmer_recording_index_request.txt` |
 | Potter | robots_disallow | `records_requests/deeds/potter_recording_index_request.txt` |
+| Rains | robots_disallow | `records_requests/deeds/rains_recording_index_request.txt` |
 | Reagan | robots_disallow | `records_requests/deeds/reagan_recording_index_request.txt` |
+| Real | no_online_index | `records_requests/deeds/real_recording_index_request.txt` |
 | Red River | robots_disallow | `records_requests/deeds/red_river_recording_index_request.txt` |
 | Reeves | robots_disallow | `records_requests/deeds/reeves_recording_index_request.txt` |
 | Refugio | robots_disallow | `records_requests/deeds/refugio_recording_index_request.txt` |
+| Roberts | no_online_index | `records_requests/deeds/roberts_recording_index_request.txt` |
+| Robertson | vendor_login | `records_requests/deeds/robertson_recording_index_request.txt` |
 | Runnels | robots_disallow | `records_requests/deeds/runnels_recording_index_request.txt` |
 | Rusk | robots_disallow | `records_requests/deeds/rusk_recording_index_request.txt` |
+| San Augustine | vendor_login | `records_requests/deeds/san_augustine_recording_index_request.txt` |
 | San Jacinto | vendor_login | `records_requests/deeds/san_jacinto_recording_index_request.txt` |
 | San Patricio | robots_disallow | `records_requests/deeds/san_patricio_recording_index_request.txt` |
 | Shackelford | robots_disallow | `records_requests/deeds/shackelford_recording_index_request.txt` |
+| Sherman | robots_disallow | `records_requests/deeds/sherman_recording_index_request.txt` |
 | Smith | robots_disallow | `records_requests/deeds/smith_recording_index_request.txt` |
 | Starr | robots_disallow | `records_requests/deeds/starr_recording_index_request.txt` |
 | Sterling | no_online_index | `records_requests/deeds/sterling_recording_index_request.txt` |
 | Stonewall | robots_disallow | `records_requests/deeds/stonewall_recording_index_request.txt` |
 | Tarrant | robots_disallow | `records_requests/deeds/tarrant_recording_index_request.txt` |
+| Terrell | no_online_index | `records_requests/deeds/terrell_recording_index_request.txt` |
+| Terry | robots_disallow | `records_requests/deeds/terry_recording_index_request.txt` |
 | Throckmorton | no_online_index | `records_requests/deeds/throckmorton_recording_index_request.txt` |
 | Travis | browser_challenge | `records_requests/deeds/travis_recording_index_request.txt` |
+| Upton | no_online_index | `records_requests/deeds/upton_recording_index_request.txt` |
 | Uvalde | robots_disallow | `records_requests/deeds/uvalde_recording_index_request.txt` |
 | Val Verde | vendor_login | `records_requests/deeds/val_verde_recording_index_request.txt` |
 | Walker | robots_disallow | `records_requests/deeds/walker_recording_index_request.txt` |
+| Ward | robots_disallow | `records_requests/deeds/ward_recording_index_request.txt` |
 | Washington | vendor_login | `records_requests/deeds/washington_recording_index_request.txt` |
 | Wharton | no_online_index | `records_requests/deeds/wharton_recording_index_request.txt` |
+| Wheeler | robots_disallow | `records_requests/deeds/wheeler_recording_index_request.txt` |
 | Williamson | robots_disallow | `records_requests/deeds/williamson_recording_index_request.txt` |
 | Wilson | robots_disallow | `records_requests/deeds/wilson_recording_index_request.txt` |
 | Young | robots_disallow | `records_requests/deeds/young_recording_index_request.txt` |

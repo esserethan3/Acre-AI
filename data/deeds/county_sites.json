@@ -1,0 +1,1021 @@
+{
+ "_about": "The official website Wikidata states for each Texas county, keyed by the FIPS code \u2014 the join is the code, never the name. This is an ADDRESS TO TRY, not evidence of anything: it is a crowd-maintained statement, and nothing reaches the clerk registry because it appears here. What the third read records is what the county's own pages were read to say.",
+ "counties": {
+  "48001": {
+   "name": "Anderson County",
+   "site": "https://www.co.anderson.tx.us/"
+  },
+  "48003": {
+   "name": "Andrews County",
+   "site": "https://www.co.andrews.tx.us/"
+  },
+  "48005": {
+   "name": "Angelina County",
+   "site": "https://www.angelinacounty.net/"
+  },
+  "48007": {
+   "name": "Aransas County",
+   "site": "https://www.aransascountytx.gov/"
+  },
+  "48009": {
+   "name": "Archer County",
+   "site": "https://www.co.archer.tx.us/"
+  },
+  "48011": {
+   "name": "Armstrong County",
+   "site": "https://www.co.armstrong.tx.us/"
+  },
+  "48013": {
+   "name": "Atascosa County",
+   "site": "https://co.atascosa.tx.us/"
+  },
+  "48015": {
+   "name": "Austin County",
+   "site": "https://www.austincounty.com/"
+  },
+  "48017": {
+   "name": "Bailey County",
+   "site": "https://www.co.bailey.tx.us/"
+  },
+  "48019": {
+   "name": "Bandera County",
+   "site": "https://www.banderacounty.gov/"
+  },
+  "48021": {
+   "name": "Bastrop County",
+   "site": "https://www.bastropcounty.gov/"
+  },
+  "48023": {
+   "name": "Baylor County",
+   "site": "https://www.co.baylor.tx.us/"
+  },
+  "48025": {
+   "name": "Bee County",
+   "site": "https://beecounty.gov/"
+  },
+  "48027": {
+   "name": "Bell County",
+   "site": "https://www.bellcountytx.com/"
+  },
+  "48031": {
+   "name": "Blanco County",
+   "site": "https://www.co.blanco.tx.us/"
+  },
+  "48033": {
+   "name": "Borden County",
+   "site": "https://www.co.borden.tx.us/"
+  },
+  "48035": {
+   "name": "Bosque County",
+   "site": "https://www.bosquecounty.gov/"
+  },
+  "48037": {
+   "name": "Bowie County",
+   "site": "https://www.co.bowie.tx.us/"
+  },
+  "48039": {
+   "name": "Brazoria County",
+   "site": "https://www.brazoriacountytx.gov/"
+  },
+  "48041": {
+   "name": "Brazos County",
+   "site": "https://www.brazoscountytx.gov/"
+  },
+  "48043": {
+   "name": "Brewster County",
+   "site": "https://www.brewstercounty.gov/"
+  },
+  "48045": {
+   "name": "Briscoe County",
+   "site": "https://www.co.briscoe.tx.us/"
+  },
+  "48047": {
+   "name": "Brooks County",
+   "site": "https://www.co.brooks.tx.us/"
+  },
+  "48049": {
+   "name": "Brown County",
+   "site": "https://www.browncountytx.org/"
+  },
+  "48051": {
+   "name": "Burleson County",
+   "site": "https://www.burlesoncountytx.gov/"
+  },
+  "48053": {
+   "name": "Burnet County",
+   "site": "https://www.burnetcountytexas.org/"
+  },
+  "48055": {
+   "name": "Caldwell County",
+   "site": "https://www.co.caldwell.tx.us/"
+  },
+  "48057": {
+   "name": "Calhoun County",
+   "site": "https://www.calhouncotx.org/"
+  },
+  "48059": {
+   "name": "Callahan County",
+   "site": "https://www.callahancounty.org/"
+  },
+  "48061": {
+   "name": "Cameron County",
+   "site": "https://www.cameroncountytx.gov/"
+  },
+  "48063": {
+   "name": "Camp County",
+   "site": "https://www.co.camp.tx.us/"
+  },
+  "48065": {
+   "name": "Carson County",
+   "site": "https://www.co.carson.tx.us/"
+  },
+  "48067": {
+   "name": "Cass County",
+   "site": "https://www.co.cass.tx.us/"
+  },
+  "48069": {
+   "name": "Castro County",
+   "site": "https://www.co.castro.tx.us/"
+  },
+  "48071": {
+   "name": "Chambers County",
+   "site": "https://www.chamberscountytx.gov/"
+  },
+  "48073": {
+   "name": "Cherokee County",
+   "site": "https://www.co.cherokee.tx.us/"
+  },
+  "48075": {
+   "name": "Childress County",
+   "site": "https://www.childresstx.us/"
+  },
+  "48077": {
+   "name": "Clay County",
+   "site": "https://www.claycountytx.net/"
+  },
+  "48079": {
+   "name": "Cochran County",
+   "site": "https://www.co.cochran.tx.us/"
+  },
+  "48081": {
+   "name": "Coke County",
+   "site": "https://www.co.coke.tx.us/"
+  },
+  "48083": {
+   "name": "Coleman County",
+   "site": "https://www.co.coleman.tx.us/"
+  },
+  "48085": {
+   "name": "Collin County",
+   "site": "https://www.collincountytx.gov/"
+  },
+  "48087": {
+   "name": "Collingsworth County",
+   "site": "https://www.co.collingsworth.tx.us/"
+  },
+  "48089": {
+   "name": "Colorado County",
+   "site": "https://www.co.colorado.tx.us/"
+  },
+  "48091": {
+   "name": "Comal County",
+   "site": "https://www.comalcounty.gov/"
+  },
+  "48093": {
+   "name": "Comanche County",
+   "site": "https://www.co.comanche.tx.us/"
+  },
+  "48095": {
+   "name": "Concho County",
+   "site": "https://www.co.concho.tx.us/"
+  },
+  "48097": {
+   "name": "Cooke County",
+   "site": "https://www.co.cooke.tx.us/"
+  },
+  "48099": {
+   "name": "Coryell County",
+   "site": "https://www.coryellcounty.org/"
+  },
+  "48101": {
+   "name": "Cottle County",
+   "site": "https://www.co.cottle.tx.us/"
+  },
+  "48103": {
+   "name": "Crane County",
+   "site": "https://www.co.crane.tx.us/"
+  },
+  "48105": {
+   "name": "Crockett County",
+   "site": "https://www.co.crockett.tx.us/"
+  },
+  "48107": {
+   "name": "Crosby County",
+   "site": "https://www.co.crosby.tx.us/"
+  },
+  "48109": {
+   "name": "Culberson County",
+   "site": "https://www.co.culberson.tx.us/"
+  },
+  "48111": {
+   "name": "Dallam County",
+   "site": "https://www.dallam.org/"
+  },
+  "48113": {
+   "name": "Dallas County",
+   "site": "https://www.dallascounty.org/"
+  },
+  "48115": {
+   "name": "Dawson County",
+   "site": "https://www.co.dawson.tx.us/"
+  },
+  "48117": {
+   "name": "Deaf Smith County",
+   "site": "https://www.co.deaf-smith.tx.us/"
+  },
+  "48119": {
+   "name": "Delta County",
+   "site": "https://www.deltacountytx.com/"
+  },
+  "48121": {
+   "name": "Denton County",
+   "site": "https://www.dentoncounty.gov/"
+  },
+  "48123": {
+   "name": "DeWitt County",
+   "site": "https://www.co.dewitt.tx.us/"
+  },
+  "48125": {
+   "name": "Dickens County",
+   "site": "https://www.co.dickens.tx.us/"
+  },
+  "48127": {
+   "name": "Dimmit County",
+   "site": "https://www.dimmitcounty.org/"
+  },
+  "48129": {
+   "name": "Donley County",
+   "site": "https://www.co.donley.tx.us/"
+  },
+  "48131": {
+   "name": "Duval County",
+   "site": "https://www.co.duval.tx.us/"
+  },
+  "48133": {
+   "name": "Eastland County",
+   "site": "https://www.eastlandcountytexas.com/"
+  },
+  "48135": {
+   "name": "Ector County",
+   "site": "https://www.co.ector.tx.us/"
+  },
+  "48137": {
+   "name": "Edwards County",
+   "site": "https://www.co.edwards.tx.us/"
+  },
+  "48139": {
+   "name": "Ellis County",
+   "site": "https://www.elliscountytx.gov/"
+  },
+  "48141": {
+   "name": "El Paso County",
+   "site": "https://www.epcounty.com/"
+  },
+  "48143": {
+   "name": "Erath County",
+   "site": "https://www.co.erath.tx.us/"
+  },
+  "48145": {
+   "name": "Falls County",
+   "site": "https://www.co.falls.tx.us/"
+  },
+  "48147": {
+   "name": "Fannin County",
+   "site": "https://www.co.fannin.tx.us/"
+  },
+  "48149": {
+   "name": "Fayette County",
+   "site": "https://www.co.fayette.tx.us/"
+  },
+  "48151": {
+   "name": "Fisher County",
+   "site": "https://www.fishercounty.org/"
+  },
+  "48153": {
+   "name": "Floyd County",
+   "site": "https://www.co.floyd.tx.us/"
+  },
+  "48155": {
+   "name": "Foard County",
+   "site": "https://www.foardcounty.texas.gov/"
+  },
+  "48157": {
+   "name": "Fort Bend County",
+   "site": "https://www.fortbendcountytx.gov/"
+  },
+  "48159": {
+   "name": "Franklin County",
+   "site": "https://www.co.franklin.tx.us/"
+  },
+  "48161": {
+   "name": "Freestone County",
+   "site": "https://www.co.freestone.tx.us/"
+  },
+  "48163": {
+   "name": "Frio County",
+   "site": "https://www.co.frio.tx.us/"
+  },
+  "48165": {
+   "name": "Gaines County",
+   "site": "https://www.co.gaines.tx.us/"
+  },
+  "48167": {
+   "name": "Galveston County",
+   "site": "https://www.galvestoncountytx.gov/"
+  },
+  "48169": {
+   "name": "Garza County",
+   "site": "https://www.garzacounty.gov/"
+  },
+  "48171": {
+   "name": "Gillespie County",
+   "site": "https://www.gillespiecounty.gov/"
+  },
+  "48173": {
+   "name": "Glasscock County",
+   "site": "https://www.co.glasscock.tx.us/"
+  },
+  "48175": {
+   "name": "Goliad County",
+   "site": "https://www.co.goliad.tx.us/"
+  },
+  "48177": {
+   "name": "Gonzales County",
+   "site": "https://www.co.gonzales.tx.us/"
+  },
+  "48179": {
+   "name": "Gray County",
+   "site": "https://www.co.gray.tx.us/"
+  },
+  "48181": {
+   "name": "Grayson County",
+   "site": "https://www.co.grayson.tx.us/"
+  },
+  "48183": {
+   "name": "Gregg County",
+   "site": "https://greggcounty.texas.gov/"
+  },
+  "48185": {
+   "name": "Grimes County",
+   "site": "https://grimescountytexas.gov/"
+  },
+  "48187": {
+   "name": "Guadalupe County",
+   "site": "https://www.guadalupetx.gov/"
+  },
+  "48189": {
+   "name": "Hale County",
+   "site": "https://www.halecounty.org/"
+  },
+  "48191": {
+   "name": "Hall County",
+   "site": "https://www.co.hall.tx.us/"
+  },
+  "48193": {
+   "name": "Hamilton County",
+   "site": "https://www.hamiltoncountytx.gov/"
+  },
+  "48195": {
+   "name": "Hansford County",
+   "site": "https://www.co.hansford.tx.us/"
+  },
+  "48197": {
+   "name": "Hardeman County",
+   "site": "https://www.co.hardeman.tx.us/"
+  },
+  "48199": {
+   "name": "Hardin County",
+   "site": "https://www.co.hardin.tx.us/"
+  },
+  "48201": {
+   "name": "Harris County",
+   "site": "https://www.harriscountytx.gov/"
+  },
+  "48203": {
+   "name": "Harrison County",
+   "site": "https://www.harrisoncountytexas.gov/"
+  },
+  "48205": {
+   "name": "Hartley County",
+   "site": "https://www.co.hartley.tx.us/"
+  },
+  "48207": {
+   "name": "Haskell County",
+   "site": "https://www.haskellcountytx.gov/"
+  },
+  "48209": {
+   "name": "Hays County",
+   "site": "https://www.hayscountytx.gov/"
+  },
+  "48211": {
+   "name": "Hemphill County",
+   "site": "https://www.co.hemphill.tx.us/"
+  },
+  "48213": {
+   "name": "Henderson County",
+   "site": "https://www.henderson-county.com/"
+  },
+  "48215": {
+   "name": "Hidalgo County",
+   "site": "https://www.hidalgocounty.us/"
+  },
+  "48217": {
+   "name": "Hill County",
+   "site": "https://www.co.hill.tx.us/"
+  },
+  "48219": {
+   "name": "Hockley County",
+   "site": "https://www.co.hockley.tx.us/"
+  },
+  "48221": {
+   "name": "Hood County",
+   "site": "https://hoodcounty.texas.gov/"
+  },
+  "48223": {
+   "name": "Hopkins County",
+   "site": "https://www.hopkinscountytx.org/"
+  },
+  "48225": {
+   "name": "Houston County",
+   "site": "https://www.co.houston.tx.us/"
+  },
+  "48227": {
+   "name": "Howard County",
+   "site": "https://www.co.howard.tx.us/"
+  },
+  "48229": {
+   "name": "Hudspeth County",
+   "site": "https://www.co.hudspeth.tx.us/"
+  },
+  "48231": {
+   "name": "Hunt County",
+   "site": "https://www.huntcounty.net/"
+  },
+  "48233": {
+   "name": "Hutchinson County",
+   "site": "https://www.co.hutchinson.tx.us/"
+  },
+  "48235": {
+   "name": "Irion County",
+   "site": "https://www.co.irion.tx.us/"
+  },
+  "48237": {
+   "name": "Jack County",
+   "site": "https://www.jackcounty.org/"
+  },
+  "48239": {
+   "name": "Jackson County",
+   "site": "https://www.co.jackson.tx.us/"
+  },
+  "48241": {
+   "name": "Jasper County",
+   "site": "https://www.co.jasper.tx.us/"
+  },
+  "48243": {
+   "name": "Jeff Davis County",
+   "site": "https://www.jeffdaviscounty.texas.gov/"
+  },
+  "48245": {
+   "name": "Jefferson County",
+   "site": "https://jeffersoncountytx.gov/"
+  },
+  "48247": {
+   "name": "Jim Hogg County",
+   "site": "https://www.co.jim-hogg.tx.us/"
+  },
+  "48249": {
+   "name": "Jim Wells County",
+   "site": "https://www.co.jim-wells.tx.us/"
+  },
+  "48251": {
+   "name": "Johnson County",
+   "site": "https://www.johnsoncountytx.org/"
+  },
+  "48253": {
+   "name": "Jones County",
+   "site": "https://www.co.jones.tx.us/"
+  },
+  "48255": {
+   "name": "Karnes County",
+   "site": "https://www.co.karnes.tx.us/"
+  },
+  "48257": {
+   "name": "Kaufman County",
+   "site": "https://www.kaufmancounty.net/"
+  },
+  "48259": {
+   "name": "Kendall County",
+   "site": "https://www.kendallcountytx.gov/"
+  },
+  "48261": {
+   "name": "Kenedy County",
+   "site": "https://www.kenedycountytx.gov"
+  },
+  "48263": {
+   "name": "Kent County",
+   "site": "https://www.co.kent.tx.us/"
+  },
+  "48265": {
+   "name": "Kerr County",
+   "site": "https://www.kerrcountytx.gov/"
+  },
+  "48267": {
+   "name": "Kimble County",
+   "site": "https://www.co.kimble.tx.us/"
+  },
+  "48269": {
+   "name": "King County",
+   "site": "https://www.co.king.tx.us/"
+  },
+  "48271": {
+   "name": "Kinney County",
+   "site": "https://www.co.kinney.tx.us/"
+  },
+  "48273": {
+   "name": "Kleberg County",
+   "site": "https://www.co.kleberg.tx.us/"
+  },
+  "48275": {
+   "name": "Knox County",
+   "site": "https://www.knoxcountytexas.org/"
+  },
+  "48277": {
+   "name": "Lamar County",
+   "site": "https://www.co.lamar.tx.us/"
+  },
+  "48279": {
+   "name": "Lamb County",
+   "site": "https://www.co.lamb.tx.us/"
+  },
+  "48281": {
+   "name": "Lampasas County",
+   "site": "https://www.co.lampasas.tx.us/"
+  },
+  "48283": {
+   "name": "La Salle County",
+   "site": "https://www.co.la-salle.tx.us/"
+  },
+  "48285": {
+   "name": "Lavaca County",
+   "site": "https://www.co.lavaca.tx.us/"
+  },
+  "48287": {
+   "name": "Lee County",
+   "site": "https://www.co.lee.tx.us/"
+  },
+  "48289": {
+   "name": "Leon County",
+   "site": "https://www.co.leon.tx.us/"
+  },
+  "48291": {
+   "name": "Liberty County",
+   "site": "https://www.co.liberty.tx.us/"
+  },
+  "48293": {
+   "name": "Limestone County",
+   "site": "https://www.co.limestone.tx.us/"
+  },
+  "48295": {
+   "name": "Lipscomb County",
+   "site": "https://www.co.lipscomb.tx.us/"
+  },
+  "48297": {
+   "name": "Live Oak County",
+   "site": "https://www.co.live-oak.tx.us/"
+  },
+  "48299": {
+   "name": "Llano County",
+   "site": "https://www.co.llano.tx.us/"
+  },
+  "48301": {
+   "name": "Loving County",
+   "site": "https://www.co.loving.tx.us/"
+  },
+  "48303": {
+   "name": "Lubbock County",
+   "site": "https://www.lubbockcounty.gov/"
+  },
+  "48305": {
+   "name": "Lynn County",
+   "site": "https://www.co.lynn.tx.us/"
+  },
+  "48307": {
+   "name": "McCulloch County",
+   "site": "https://www.co.mcculloch.tx.us/"
+  },
+  "48309": {
+   "name": "McLennan County",
+   "site": "https://www.mclennan.gov/"
+  },
+  "48311": {
+   "name": "McMullen County",
+   "site": "https://mcmullencounty.org/"
+  },
+  "48313": {
+   "name": "Madison County",
+   "site": "https://www.co.madison.tx.us/"
+  },
+  "48315": {
+   "name": "Marion County",
+   "site": "https://www.co.marion.tx.us/"
+  },
+  "48317": {
+   "name": "Martin County",
+   "site": "http://www.co.martin.tx.us/"
+  },
+  "48319": {
+   "name": "Mason County",
+   "site": "https://www.co.mason.tx.us/"
+  },
+  "48321": {
+   "name": "Matagorda County",
+   "site": "https://www.matagordatx.gov/"
+  },
+  "48323": {
+   "name": "Maverick County",
+   "site": "https://co.maverick.tx.us/"
+  },
+  "48325": {
+   "name": "Medina County",
+   "site": "https://www.medinatx.gov/"
+  },
+  "48327": {
+   "name": "Menard County",
+   "site": "https://www.co.menard.tx.us/"
+  },
+  "48329": {
+   "name": "Midland County",
+   "site": "https://www.co.midland.tx.us/"
+  },
+  "48331": {
+   "name": "Milam County",
+   "site": "https://www.milamcounty.net/"
+  },
+  "48333": {
+   "name": "Mills County",
+   "site": "https://www.millscountytx.gov/"
+  },
+  "48335": {
+   "name": "Mitchell County",
+   "site": "https://www.co.mitchell.tx.us/"
+  },
+  "48337": {
+   "name": "Montague County",
+   "site": "https://www.co.montague.tx.us/"
+  },
+  "48339": {
+   "name": "Montgomery County",
+   "site": "https://www.mctx.org/"
+  },
+  "48341": {
+   "name": "Moore County",
+   "site": "https://www.co.moore.tx.us/"
+  },
+  "48343": {
+   "name": "Morris County",
+   "site": "https://www.co.morris.tx.us/"
+  },
+  "48345": {
+   "name": "Motley County",
+   "site": "https://www.co.motley.tx.us/"
+  },
+  "48347": {
+   "name": "Nacogdoches County",
+   "site": "https://www.co.nacogdoches.tx.us/"
+  },
+  "48349": {
+   "name": "Navarro County",
+   "site": "https://www.co.navarro.tx.us/"
+  },
+  "48351": {
+   "name": "Newton County",
+   "site": "https://www.co.newton.tx.us/"
+  },
+  "48353": {
+   "name": "Nolan County",
+   "site": "https://www.co.nolan.tx.us/"
+  },
+  "48355": {
+   "name": "Nueces County",
+   "site": "https://www.nuecesco.com/"
+  },
+  "48357": {
+   "name": "Ochiltree County",
+   "site": "https://www.co.ochiltree.tx.us/"
+  },
+  "48359": {
+   "name": "Oldham County",
+   "site": "https://www.co.oldham.tx.us/"
+  },
+  "48361": {
+   "name": "Orange County",
+   "site": "https://www.co.orange.tx.us/"
+  },
+  "48363": {
+   "name": "Palo Pinto County",
+   "site": "https://www.co.palo-pinto.tx.us/"
+  },
+  "48365": {
+   "name": "Panola County",
+   "site": "https://www.co.panola.tx.us/"
+  },
+  "48367": {
+   "name": "Parker County",
+   "site": "https://www.parkercountytx.gov/"
+  },
+  "48369": {
+   "name": "Parmer County",
+   "site": "https://parmercounty.texas.gov/"
+  },
+  "48371": {
+   "name": "Pecos County",
+   "site": "https://www.co.pecos.tx.us/"
+  },
+  "48373": {
+   "name": "Polk County",
+   "site": "https://www.polktx.gov/"
+  },
+  "48375": {
+   "name": "Potter County",
+   "site": "https://www.co.potter.tx.us/"
+  },
+  "48377": {
+   "name": "Presidio County",
+   "site": "https://www.co.presidio.tx.us/"
+  },
+  "48379": {
+   "name": "Rains County",
+   "site": "https://www.co.rains.tx.us/"
+  },
+  "48381": {
+   "name": "Randall County",
+   "site": "https://www.randallcounty.gov/"
+  },
+  "48383": {
+   "name": "Reagan County",
+   "site": "https://www.co.reagan.tx.us/"
+  },
+  "48385": {
+   "name": "Real County",
+   "site": "https://www.co.real.tx.us/"
+  },
+  "48387": {
+   "name": "Red River County",
+   "site": "https://www.co.red-river.tx.us/"
+  },
+  "48389": {
+   "name": "Reeves County",
+   "site": "https://www.reevescounty.org/"
+  },
+  "48391": {
+   "name": "Refugio County",
+   "site": "https://www.co.refugio.tx.us/"
+  },
+  "48393": {
+   "name": "Roberts County",
+   "site": "https://www.co.roberts.tx.us/"
+  },
+  "48395": {
+   "name": "Robertson County",
+   "site": "https://www.co.robertson.tx.us/"
+  },
+  "48397": {
+   "name": "Rockwall County",
+   "site": "https://www.rockwallcountytexas.com/"
+  },
+  "48399": {
+   "name": "Runnels County",
+   "site": "https://www.runnelscounty.org/"
+  },
+  "48401": {
+   "name": "Rusk County",
+   "site": "https://www.ruskcountytx.gov/"
+  },
+  "48403": {
+   "name": "Sabine County",
+   "site": "https://www.co.sabine.tx.us/"
+  },
+  "48405": {
+   "name": "San Augustine County",
+   "site": "https://www.co.san-augustine.tx.us/"
+  },
+  "48407": {
+   "name": "San Jacinto County",
+   "site": "https://www.co.san-jacinto.tx.us/"
+  },
+  "48409": {
+   "name": "San Patricio County",
+   "site": "https://www.sanpatriciocountytx.gov/"
+  },
+  "48411": {
+   "name": "San Saba County",
+   "site": "https://www.co.san-saba.tx.us/"
+  },
+  "48413": {
+   "name": "Schleicher County",
+   "site": "https://www.schleichercounty.gov/"
+  },
+  "48415": {
+   "name": "Scurry County",
+   "site": "https://www.co.scurry.tx.us/"
+  },
+  "48417": {
+   "name": "Shackelford County",
+   "site": "https://www.shackelfordcounty.org/"
+  },
+  "48419": {
+   "name": "Shelby County",
+   "site": "https://www.co.shelby.tx.us/"
+  },
+  "48421": {
+   "name": "Sherman County",
+   "site": "https://www.co.sherman.tx.us/"
+  },
+  "48423": {
+   "name": "Smith County",
+   "site": "https://www.smith-county.com/"
+  },
+  "48425": {
+   "name": "Somervell County",
+   "site": "https://www.somervell.co/"
+  },
+  "48427": {
+   "name": "Starr County",
+   "site": "https://www.co.starr.tx.us/"
+  },
+  "48429": {
+   "name": "Stephens County",
+   "site": "https://www.co.stephens.tx.us/"
+  },
+  "48431": {
+   "name": "Sterling County",
+   "site": "https://www.co.sterling.tx.us/"
+  },
+  "48433": {
+   "name": "Stonewall County",
+   "site": "https://www.stonewallcounty.org/"
+  },
+  "48435": {
+   "name": "Sutton County",
+   "site": "https://www.co.sutton.tx.us/"
+  },
+  "48437": {
+   "name": "Swisher County",
+   "site": "https://www.co.swisher.tx.us/"
+  },
+  "48439": {
+   "name": "Tarrant County",
+   "site": "https://www.tarrantcountytx.gov/"
+  },
+  "48441": {
+   "name": "Taylor County",
+   "site": "https://www.taylorcounty.texas.gov/"
+  },
+  "48443": {
+   "name": "Terrell County",
+   "site": "https://www.co.terrell.tx.us/"
+  },
+  "48445": {
+   "name": "Terry County",
+   "site": "https://www.co.terry.tx.us/"
+  },
+  "48447": {
+   "name": "Throckmorton County",
+   "site": "https://www.throckmortoncounty.org/"
+  },
+  "48449": {
+   "name": "Titus County",
+   "site": "https://www.co.titus.tx.us/"
+  },
+  "48451": {
+   "name": "Tom Green County",
+   "site": "https://www.tomgreencountytx.gov/"
+  },
+  "48453": {
+   "name": "Travis County",
+   "site": "https://www.traviscountytx.gov/"
+  },
+  "48455": {
+   "name": "Trinity County",
+   "site": "https://www.co.trinity.tx.us/"
+  },
+  "48457": {
+   "name": "Tyler County",
+   "site": "https://www.co.tyler.tx.us/"
+  },
+  "48459": {
+   "name": "Upshur County",
+   "site": "https://www.countyofupshur.com/"
+  },
+  "48461": {
+   "name": "Upton County",
+   "site": "https://www.co.upton.tx.us/"
+  },
+  "48463": {
+   "name": "Uvalde County",
+   "site": "https://www.uvaldecounty.com/"
+  },
+  "48465": {
+   "name": "Val Verde County",
+   "site": "https://www.valverdecounty.texas.gov/"
+  },
+  "48467": {
+   "name": "Van Zandt County",
+   "site": "https://www.vanzandtcounty.org/"
+  },
+  "48469": {
+   "name": "Victoria County",
+   "site": "https://www.vctx.org/"
+  },
+  "48471": {
+   "name": "Walker County",
+   "site": "https://www.co.walker.tx.us/"
+  },
+  "48473": {
+   "name": "Waller County",
+   "site": "https://www.co.waller.tx.us/"
+  },
+  "48475": {
+   "name": "Ward County",
+   "site": "https://www.co.ward.tx.us/"
+  },
+  "48477": {
+   "name": "Washington County",
+   "site": "https://www.co.washington.tx.us/"
+  },
+  "48479": {
+   "name": "Webb County",
+   "site": "https://www.webbcountytx.gov/"
+  },
+  "48481": {
+   "name": "Wharton County",
+   "site": "https://www.co.wharton.tx.us/"
+  },
+  "48483": {
+   "name": "Wheeler County",
+   "site": "https://www.wheelercounty.texas.gov/"
+  },
+  "48485": {
+   "name": "Wichita County",
+   "site": "https://wichitacountytx.com/"
+  },
+  "48487": {
+   "name": "Wilbarger County",
+   "site": "https://www.co.wilbarger.tx.us/"
+  },
+  "48489": {
+   "name": "Willacy County",
+   "site": "https://www.co.willacy.tx.us/"
+  },
+  "48491": {
+   "name": "Williamson County",
+   "site": "https://www.wilcotx.gov/"
+  },
+  "48493": {
+   "name": "Wilson County",
+   "site": "https://www.co.wilson.tx.us/"
+  },
+  "48495": {
+   "name": "Winkler County",
+   "site": "https://www.co.winkler.tx.us/"
+  },
+  "48497": {
+   "name": "Wise County",
+   "site": "https://www.co.wise.tx.us/"
+  },
+  "48499": {
+   "name": "Wood County",
+   "site": "https://www.mywoodcounty.com/"
+  },
+  "48501": {
+   "name": "Yoakum County",
+   "site": "https://www.co.yoakum.tx.us/"
+  },
+  "48503": {
+   "name": "Young County",
+   "site": "https://www.co.young.tx.us/"
+  },
+  "48505": {
+   "name": "Zapata County",
+   "site": "https://www.co.zapata.tx.us/"
+  },
+  "48507": {
+   "name": "Zavala County",
+   "site": "https://www.co.zavala.tx.us/"
+  }
+ },
+ "licence": "CC0 1.0 (Wikidata's data licence)",
+ "query": "SELECT ?cLabel ?fips ?site WHERE {\n  ?c wdt:P31/wdt:P279* wd:Q47168 ; wdt:P131 wd:Q1439 ; wdt:P882 ?fips .\n  OPTIONAL { ?c wdt:P856 ?site }\n  SERVICE wikibase:label { bd:serviceParam wikibase:language \"en\". }\n}",
+ "retrieved": "2026-09-19T14:56:34Z",
+ "source": "Wikidata Query Service (P856 official website, P882 FIPS 6-4, of every county of Texas)"
+}

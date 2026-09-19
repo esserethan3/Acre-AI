@@ -1,7 +1,7 @@
 PUBLIC INFORMATION ACT REQUEST — REAL PROPERTY RECORDS INDEX (BULK EXTRACT)
 County: Archer County, Texas
 Office: Archer County Clerk
-County site: https://www.archercountytax.org
+County site: https://www.co.archer.tx.us/
 Records search reachable from here: https://public.lgsonlinesolutions.com/omr.html (robots_disallow)
 Prepared: 2026-09-19
 Prepared by ACRE AI for submission by a person. NOT SENT.

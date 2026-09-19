@@ -1,7 +1,7 @@
 PUBLIC INFORMATION ACT REQUEST — REAL PROPERTY RECORDS INDEX (BULK EXTRACT)
 County: Houston County, Texas
 Office: Houston County Clerk
-County site: https://houstoncountytaxoffice.com/
+County site: https://www.co.houston.tx.us/
 Records search reachable from here: https://public.lgsonlinesolutions.com/ors.html (robots_disallow)
 Prepared: 2026-09-19
 Prepared by ACRE AI for submission by a person. NOT SENT.

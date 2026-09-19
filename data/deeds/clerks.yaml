@@ -100,8 +100,8 @@ counties:
     evidence: []
     clerk_page: null
     site_note: 'fourth read 2026-09-19: no clerk page found (robots.txt -> 200, https://www.aransascountytx.gov/sitemap.xml -> 200)'
-    next_action: find the county's own website by hand — the directory's address is the tax office's, and none of the usual forms of a county
-      domain carried a link to the clerk
+    next_action: open the county's own site by hand — its own address was read, and so was the sitemap that site publishes, and neither carried
+      a link to the clerk; a person's browser, or the prepared records request addressed to the clerk
   Archer:
     fips: '48009'
     official_source: 'Archer County Clerk (Local Government Code 192.001: the recorder of real-property instruments)'
@@ -116,8 +116,13 @@ counties:
     - page: https://www.co.archer.tx.us/page/archer.County.Clerk
       href: https://www.co.archer.tx.us/upload/page/1326/SB 30 -1.pdf
       text: Discriminatory provisions in real property records
+    - page: https://www.co.archer.tx.us/
+      href: https://www.co.archer.tx.us/
+      text: 'the county''s own website, read 2026-09-19: answered 200 and the page names Archer County. county_site above is the address this
+        code started from (the tax office''s domain)'
     clerk_page: https://www.co.archer.tx.us/page/archer.County.Clerk
     next_action: the prepared records request for a bulk index extract; a person may use the site by hand
+    official_site: https://www.co.archer.tx.us/
   Armstrong:
     fips: '48011'
     official_source: 'Armstrong County Clerk (Local Government Code 192.001: the recorder of real-property instruments)'
@@ -236,8 +241,8 @@ counties:
     clerk_page: https://www.co.baylor.tx.us/page/baylor.County.Clerk
     site_note: 'fourth read 2026-09-19: no clerk page found (robots.txt -> HTTPError: HTTP Error 404: Not Found, https://www.co.baylor.tx.us/sitemap.xml
       -> URLError: <urlopen error [Errno 104] Connection reset by peer>)'
-    next_action: find the county's own website by hand — the directory's address is the tax office's, and none of the usual forms of a county
-      domain carried a link to the clerk
+    next_action: open the county's own site by hand — its own address was read, and so was the sitemap that site publishes, and neither carried
+      a link to the clerk; a person's browser, or the prepared records request addressed to the clerk
   Bee:
     fips: '48025'
     official_source: 'Bee County Clerk (Local Government Code 192.001: the recorder of real-property instruments)'
@@ -386,14 +391,13 @@ counties:
   Brazoria:
     fips: '48039'
     official_source: 'Brazoria County Clerk (Local Government Code 192.001: the recorder of real-property instruments)'
-    county_site: https://www.brazoriacountytx.gov
+    county_site: https://www.brazoriacountytx.gov/
     provider: null
     search_url: null
     access: unresearched
     evidence: []
     clerk_page: null
-    site_note: 'carried forward, not asked again: carried forward, not asked again: carried forward, not asked again: HTTPError: HTTP Error 403:
-      Forbidden'
+    site_note: 'carried forward, not asked again: HTTPError: HTTP Error 403: Forbidden'
     next_action: the county site refused this code and was not asked again; a person's browser, or the prepared records request addressed to the
       clerk
   Brazos:
@@ -407,8 +411,13 @@ counties:
     - page: data/deeds/publicsearch_hosts.json
       href: https://brazos.tx.publicsearch.us/
       text: 'host resolves and answers 200; robots.txt: Allow /$ Disallow / (checked 2026-09-18 on bexar, dallas, tarrant)'
+    - page: https://www.brazoscountytx.gov/
+      href: https://www.brazoscountytx.gov/
+      text: 'the county''s own website, read 2026-09-19: answered 200 and the page names Brazos County. county_site above is the address this
+        code started from (the tax office''s domain)'
     clerk_page: null
     next_action: the prepared records request for a bulk index extract; a person may use the site by hand
+    official_site: https://www.brazoscountytx.gov/
   Brewster:
     fips: '48043'
     official_source: 'Brewster County Clerk (Local Government Code 192.001: the recorder of real-property instruments)'
@@ -641,9 +650,14 @@ counties:
     - page: https://www.countygovernmentrecords.com/robots.txt
       href: https://www.countygovernmentrecords.com/robots.txt
       text: no robots.txt published (checked 2026-09-19, 404), so the host states no crawl rule
+    - page: https://www.co.carson.tx.us/
+      href: https://www.co.carson.tx.us/
+      text: 'the county''s own website, read 2026-09-19: answered 200 and the page names Carson County. county_site above is the address this
+        code started from (the tax office''s domain)'
     clerk_page: https://www.co.carson.tx.us/page/carson.County.Clerk
     next_action: the host publishes no robots rule, so nothing there forbids retrieval; what remains is the vendor's own terms of use and its
       search fields, read by hand once, before anything is fetched from it
+    official_site: https://www.co.carson.tx.us/
   Cass:
     fips: '48067'
     official_source: 'Cass County Clerk (Local Government Code 192.001: the recorder of real-property instruments)'
@@ -946,9 +960,14 @@ counties:
     - page: https://mclennan.edoctec.com/robots.txt
       href: https://mclennan.edoctec.com/robots.txt
       text: no robots.txt published (checked 2026-09-19, 404), so the host states no crawl rule
+    - page: https://www.coryellcounty.org/
+      href: https://www.coryellcounty.org/
+      text: 'the county''s own website, read 2026-09-19: answered 200 and the page names Coryell County. county_site above is the address this
+        code started from (the tax office''s domain)'
     clerk_page: https://coryellcountyclerk.com/
     next_action: the host publishes no robots rule, so nothing there forbids retrieval; what remains is the vendor's own terms of use and its
       search fields, read by hand once, before anything is fetched from it
+    official_site: https://www.coryellcounty.org/
   Cottle:
     fips: '48101'
     official_source: 'Cottle County Clerk (Local Government Code 192.001: the recorder of real-property instruments)'
@@ -1108,14 +1127,13 @@ counties:
   Delta:
     fips: '48119'
     official_source: 'Delta County Clerk (Local Government Code 192.001: the recorder of real-property instruments)'
-    county_site: https://www.deltacountytx.com
+    county_site: https://www.deltacountytx.com/
     provider: null
     search_url: null
     access: unresearched
     evidence: []
     clerk_page: null
-    site_note: 'carried forward, not asked again: carried forward, not asked again: carried forward, not asked again: HTTPError: HTTP Error 403:
-      Forbidden'
+    site_note: 'carried forward, not asked again: HTTPError: HTTP Error 403: Forbidden'
     next_action: the county site refused this code and was not asked again; a person's browser, or the prepared records request addressed to the
       clerk
   Denton:
@@ -1190,8 +1208,8 @@ counties:
     clerk_page: https://www.co.duval.tx.us/page/duval.county-clerk
     site_note: 'fourth read 2026-09-19: no clerk page found (robots.txt -> HTTPError: HTTP Error 404: Not Found, https://www.co.duval.tx.us/sitemap.xml
       -> HTTPError: HTTP Error 404: Not Found)'
-    next_action: find the county's own website by hand — the directory's address is the tax office's, and none of the usual forms of a county
-      domain carried a link to the clerk
+    next_action: open the county's own site by hand — its own address was read, and so was the sitemap that site publishes, and neither carried
+      a link to the clerk; a person's browser, or the prepared records request addressed to the clerk
   Eastland:
     fips: '48133'
     official_source: 'Eastland County Clerk (Local Government Code 192.001: the recorder of real-property instruments)'
@@ -1243,8 +1261,8 @@ counties:
     clerk_page: https://www.co.edwards.tx.us/page/County.Clerk
     site_note: 'fourth read 2026-09-19: no clerk page found (robots.txt -> HTTPError: HTTP Error 404: Not Found, https://www.co.edwards.tx.us/sitemap.xml
       -> HTTPError: HTTP Error 404: Not Found)'
-    next_action: find the county's own website by hand — the directory's address is the tax office's, and none of the usual forms of a county
-      domain carried a link to the clerk
+    next_action: open the county's own site by hand — its own address was read, and so was the sitemap that site publishes, and neither carried
+      a link to the clerk; a person's browser, or the prepared records request addressed to the clerk
   El Paso:
     fips: '48141'
     official_source: 'El Paso County Clerk (Local Government Code 192.001: the recorder of real-property instruments)'
@@ -1281,9 +1299,14 @@ counties:
     - page: https://texascountiesdeliver.org/county-officials/county-and-district-clerk/
       href: https://texascountiesdeliver.org/county-officials/county-and-district-clerk/
       text: 'clerk page read 2026-09-18: names deed, records, and no link on the pages read is a real-property records search'
+    - page: https://www.elliscountytx.gov/
+      href: https://www.elliscountytx.gov/
+      text: 'the county''s own website, read 2026-09-19: answered 200 and the page names Ellis County. county_site above is the address this code
+        started from (the tax office''s domain)'
     clerk_page: https://texascountiesdeliver.org/county-officials/county-and-district-clerk/
     next_action: 'the prepared records request, addressed to the clerk: this office publishes no online index, so there is nothing here to read
       and a person asking for a copy or an extract is the only route'
+    official_site: https://www.elliscountytx.gov/
   Erath:
     fips: '48143'
     official_source: 'Erath County Clerk (Local Government Code 192.001: the recorder of real-property instruments)'
@@ -1294,8 +1317,8 @@ counties:
     evidence: []
     clerk_page: null
     site_note: 'fourth read 2026-09-19: no clerk page found (robots.txt -> 200, https://www.erathcounty.com/sitemap.xml -> 200)'
-    next_action: find the county's own website by hand — the directory's address is the tax office's, and none of the usual forms of a county
-      domain carried a link to the clerk
+    next_action: open the county's own site by hand — its own address was read, and so was the sitemap that site publishes, and neither carried
+      a link to the clerk; a person's browser, or the prepared records request addressed to the clerk
   Falls:
     fips: '48145'
     official_source: 'Falls County Clerk (Local Government Code 192.001: the recorder of real-property instruments)'
@@ -1485,14 +1508,13 @@ counties:
   Galveston:
     fips: '48167'
     official_source: 'Galveston County Clerk (Local Government Code 192.001: the recorder of real-property instruments)'
-    county_site: https://www.galcotax.com
+    county_site: https://www.galvestoncountytx.gov/
     provider: null
     search_url: null
     access: unresearched
     evidence: []
     clerk_page: null
-    site_note: 'carried forward, not asked again: carried forward, not asked again: carried forward, not asked again: HTTPError: HTTP Error 403:
-      Forbidden'
+    site_note: 'carried forward, not asked again: HTTPError: HTTP Error 403: Forbidden'
     next_action: the county site refused this code and was not asked again; a person's browser, or the prepared records request addressed to the
       clerk
   Garza:
@@ -1595,8 +1617,8 @@ counties:
     clerk_page: https://www.co.gray.tx.us/page/gray.County.Clerk
     site_note: 'fourth read 2026-09-19: no clerk page found (robots.txt -> HTTPError: HTTP Error 404: Not Found, https://www.co.gray.tx.us/sitemap.xml
       -> HTTPError: HTTP Error 404: Not Found)'
-    next_action: find the county's own website by hand — the directory's address is the tax office's, and none of the usual forms of a county
-      domain carried a link to the clerk
+    next_action: open the county's own site by hand — its own address was read, and so was the sitemap that site publishes, and neither carried
+      a link to the clerk; a person's browser, or the prepared records request addressed to the clerk
   Grayson:
     fips: '48181'
     official_source: 'Grayson County Clerk (Local Government Code 192.001: the recorder of real-property instruments)'
@@ -1698,8 +1720,8 @@ counties:
     clerk_page: https://www.halecounty.org/county_offices/county_clerk.php
     site_note: 'fourth read 2026-09-19: no clerk page found (robots.txt -> 200, https://www.halecounty.org/sitemap.xml -> HTTPError: HTTP Error
       404: Not Found)'
-    next_action: find the county's own website by hand — the directory's address is the tax office's, and none of the usual forms of a county
-      domain carried a link to the clerk
+    next_action: open the county's own site by hand — its own address was read, and so was the sitemap that site publishes, and neither carried
+      a link to the clerk; a person's browser, or the prepared records request addressed to the clerk
   Hall:
     fips: '48191'
     official_source: 'Hall County Clerk (Local Government Code 192.001: the recorder of real-property instruments)'
@@ -1743,8 +1765,8 @@ counties:
     clerk_page: https://www.co.hansford.tx.us/page/County.Clerk
     site_note: 'fourth read 2026-09-19: no clerk page found (robots.txt -> HTTPError: HTTP Error 404: Page not found., https://www.co.hansford.tx.us/sitemap.xml
       -> HTTPError: HTTP Error 404: Page not found.)'
-    next_action: find the county's own website by hand — the directory's address is the tax office's, and none of the usual forms of a county
-      domain carried a link to the clerk
+    next_action: open the county's own site by hand — its own address was read, and so was the sitemap that site publishes, and neither carried
+      a link to the clerk; a person's browser, or the prepared records request addressed to the clerk
   Hardeman:
     fips: '48197'
     official_source: 'Hardeman County Clerk (Local Government Code 192.001: the recorder of real-property instruments)'
@@ -1794,6 +1816,10 @@ counties:
     - page: https://www.cclerk.hctx.net/applications/websearch/Codes.aspx?DTI=1
       href: https://www.cclerk.hctx.net/applications/websearch/Codes.aspx?DTI=1
       text: instrument type code table (167 codes; data/deeds/instrument_types.yaml)
+    - page: https://www.harriscountytx.gov/
+      href: https://www.harriscountytx.gov/
+      text: 'the county''s own website, read 2026-09-19: answered 200 and the page names Harris County. county_site above is the address this
+        code started from (the tax office''s domain)'
     clerk_page: null
     index_from: the search offers file number, film code, grantor/grantee/trustee, subdivision or description, instrument type, volume/page and
       date range; the page states images available from 11/1/1960
@@ -1808,6 +1834,7 @@ counties:
       legal description fields, page count'
     next_action: index rows by instrument number for the parcels' CAD-referenced instruments (deeds_clerk --acquire Harris); the copy-order terms
       before any image
+    official_site: https://www.harriscountytx.gov/
   Harrison:
     fips: '48203'
     official_source: 'Harrison County Clerk (Local Government Code 192.001: the recorder of real-property instruments)'
@@ -1860,8 +1887,8 @@ counties:
     clerk_page: https://www.haskellcountytx.gov/page/haskell.County.Clerk
     site_note: 'fourth read 2026-09-19: no clerk page found (robots.txt -> URLError: <urlopen error [Errno 104] Connection reset by peer>, https://www.haskellcountytx.gov/sitemap.xml
       -> HTTPError: HTTP Error 404: Not Found)'
-    next_action: find the county's own website by hand — the directory's address is the tax office's, and none of the usual forms of a county
-      domain carried a link to the clerk
+    next_action: open the county's own site by hand — its own address was read, and so was the sitemap that site publishes, and neither carried
+      a link to the clerk; a person's browser, or the prepared records request addressed to the clerk
   Hays:
     fips: '48209'
     official_source: 'Hays County Clerk (Local Government Code 192.001: the recorder of real-property instruments)'
@@ -1949,9 +1976,14 @@ counties:
     - page: https://hillcountytx-web.tylerhost.net/robots.txt
       href: https://hillcountytx-web.tylerhost.net/robots.txt
       text: no robots.txt published (checked 2026-09-19, 404), so the host states no crawl rule
+    - page: https://www.co.hill.tx.us/
+      href: https://www.co.hill.tx.us/
+      text: 'the county''s own website, read 2026-09-19: answered 200 and the page names Hill County. county_site above is the address this code
+        started from (the tax office''s domain)'
     clerk_page: https://www.co.hill.tx.us/page/hill.County.Clerk
     next_action: the host publishes no robots rule, so nothing there forbids retrieval; what remains is the vendor's own terms of use and its
       search fields, read by hand once, before anything is fetched from it
+    official_site: https://www.co.hill.tx.us/
   Hockley:
     fips: '48219'
     official_source: 'Hockley County Clerk (Local Government Code 192.001: the recorder of real-property instruments)'
@@ -2028,8 +2060,13 @@ counties:
     - page: https://www.co.houston.tx.us/page/houston.County.Clerk
       href: https://www.co.houston.tx.us/upload/page/2944/docs/County Clerk/FAQ For Customer Website.pdf
       text: Guide for Online Record Search
+    - page: https://www.co.houston.tx.us/
+      href: https://www.co.houston.tx.us/
+      text: 'the county''s own website, read 2026-09-19: answered 200 and the page names Houston County. county_site above is the address this
+        code started from (the tax office''s domain)'
     clerk_page: https://www.co.houston.tx.us/page/houston.County.Clerk
     next_action: the prepared records request for a bulk index extract; a person may use the site by hand
+    official_site: https://www.co.houston.tx.us/
   Howard:
     fips: '48227'
     official_source: 'Howard County Clerk (Local Government Code 192.001: the recorder of real-property instruments)'
@@ -2142,8 +2179,8 @@ counties:
     evidence: []
     clerk_page: null
     site_note: 'fourth read 2026-09-19: no clerk page found (robots.txt -> 200, https://www.jackcounty.com/sitemap.xml -> 200)'
-    next_action: find the county's own website by hand — the directory's address is the tax office's, and none of the usual forms of a county
-      domain carried a link to the clerk
+    next_action: open the county's own site by hand — its own address was read, and so was the sitemap that site publishes, and neither carried
+      a link to the clerk; a person's browser, or the prepared records request addressed to the clerk
   Jackson:
     fips: '48239'
     official_source: 'Jackson County Clerk (Local Government Code 192.001: the recorder of real-property instruments)'
@@ -2204,9 +2241,14 @@ counties:
     - page: data/deeds/publicsearch_hosts.json
       href: https://jefferson.tx.publicsearch.us/
       text: 'host resolves and answers 200; robots.txt: Allow /$ Disallow / (checked 2026-09-18 on bexar, dallas, tarrant)'
+    - page: https://jeffersoncountytx.gov/
+      href: https://jeffersoncountytx.gov/
+      text: 'the county''s own website, read 2026-09-19: answered 200 and the page names Jefferson County. county_site above is the address this
+        code started from (the tax office''s domain)'
     clerk_page: null
     site_note: 'HTTPError: HTTP Error 307: Temporary Redirect'
     next_action: the prepared records request for a bulk index extract; a person may use the site by hand
+    official_site: https://jeffersoncountytx.gov/
   Jim Hogg:
     fips: '48247'
     official_source: 'Jim Hogg County Clerk (Local Government Code 192.001: the recorder of real-property instruments)'
@@ -2218,8 +2260,13 @@ counties:
     - page: data/deeds/publicsearch_hosts.json
       href: https://jimhogg.tx.publicsearch.us/
       text: 'host resolves and answers 200; robots.txt: Allow /$ Disallow / (checked 2026-09-18 on bexar, dallas, tarrant)'
+    - page: https://www.co.jim-hogg.tx.us/
+      href: https://www.co.jim-hogg.tx.us/
+      text: 'the county''s own website, read 2026-09-19: answered 200 and the page names Jim Hogg County. county_site above is the address this
+        code started from (the tax office''s domain)'
     clerk_page: null
     next_action: the prepared records request for a bulk index extract; a person may use the site by hand
+    official_site: https://www.co.jim-hogg.tx.us/
   Jim Wells:
     fips: '48249'
     official_source: 'Jim Wells County Clerk (Local Government Code 192.001: the recorder of real-property instruments)'
@@ -2347,8 +2394,8 @@ counties:
     clerk_page: https://www.kenedycountytx.gov/page/kenedy.County.Clerk
     site_note: 'fourth read 2026-09-19: no clerk page found (robots.txt -> HTTPError: HTTP Error 404: Not Found, https://www.kenedycountytx.gov/sitemap.xml
       -> URLError: <urlopen error [Errno 104] Connection reset by peer>)'
-    next_action: find the county's own website by hand — the directory's address is the tax office's, and none of the usual forms of a county
-      domain carried a link to the clerk
+    next_action: open the county's own site by hand — its own address was read, and so was the sitemap that site publishes, and neither carried
+      a link to the clerk; a person's browser, or the prepared records request addressed to the clerk
   Kent:
     fips: '48263'
     official_source: 'Kent County Clerk (Local Government Code 192.001: the recorder of real-property instruments)'
@@ -2503,9 +2550,14 @@ counties:
       href: https://www.lasallecounty.com/robots.txt
       text: 'robots.txt read 2026-09-19 (wildcard group): Disallow: /administrator/; Disallow: /bin/; Disallow: /cache/; Disallow: /cli/ — does
         not forbid this link''s own path (/i-want-to/request/foiapublic-records)'
+    - page: https://www.co.la-salle.tx.us/
+      href: https://www.co.la-salle.tx.us/
+      text: 'the county''s own website, read 2026-09-19: answered 200 and the page names La Salle County. county_site above is the address this
+        code started from (the tax office''s domain)'
     clerk_page: https://www.lasallecounty.com/video
     next_action: the host's robots rule does not forbid retrieval; what remains is the vendor's own terms of use and its search fields, read by
       hand once, before anything is fetched from it
+    official_site: https://www.co.la-salle.tx.us/
   Lamar:
     fips: '48277'
     official_source: 'Lamar County Clerk (Local Government Code 192.001: the recorder of real-property instruments)'
@@ -2751,8 +2803,8 @@ counties:
     clerk_page: null
     site_note: 'fourth read 2026-09-19: no clerk page found (robots.txt -> 200, https://www.lubbockcounty.gov/sitemap.xml -> HTTPError: HTTP Error
       404: Not Found)'
-    next_action: find the county's own website by hand — the directory's address is the tax office's, and none of the usual forms of a county
-      domain carried a link to the clerk
+    next_action: open the county's own site by hand — its own address was read, and so was the sitemap that site publishes, and neither carried
+      a link to the clerk; a person's browser, or the prepared records request addressed to the clerk
   Lynn:
     fips: '48305'
     official_source: 'Lynn County Clerk (Local Government Code 192.001: the recorder of real-property instruments)'
@@ -2782,8 +2834,13 @@ counties:
     - page: data/deeds/publicsearch_hosts.json
       href: https://madison.tx.publicsearch.us/
       text: 'host resolves and answers 200; robots.txt: Allow /$ Disallow / (checked 2026-09-18 on bexar, dallas, tarrant)'
+    - page: https://www.co.madison.tx.us/
+      href: https://www.co.madison.tx.us/
+      text: 'the county''s own website, read 2026-09-19: answered 200 and the page names Madison County. county_site above is the address this
+        code started from (the tax office''s domain)'
     clerk_page: null
     next_action: the prepared records request for a bulk index extract; a person may use the site by hand
+    official_site: https://www.co.madison.tx.us/
   Marion:
     fips: '48315'
     official_source: 'Marion County Clerk (Local Government Code 192.001: the recorder of real-property instruments)'
@@ -2869,8 +2926,8 @@ counties:
     evidence: []
     clerk_page: https://co.maverick.tx.us/government#county-offices
     site_note: 'fourth read 2026-09-19: no clerk page found (robots.txt -> 200, https://co.maverick.tx.us/sitemap.xml -> 200)'
-    next_action: find the county's own website by hand — the directory's address is the tax office's, and none of the usual forms of a county
-      domain carried a link to the clerk
+    next_action: open the county's own site by hand — its own address was read, and so was the sitemap that site publishes, and neither carried
+      a link to the clerk; a person's browser, or the prepared records request addressed to the clerk
   McCulloch:
     fips: '48307'
     official_source: 'McCulloch County Clerk (Local Government Code 192.001: the recorder of real-property instruments)'
@@ -3077,8 +3134,13 @@ counties:
     - page: data/deeds/publicsearch_hosts.json
       href: https://montgomery.tx.publicsearch.us/
       text: 'host resolves and answers 200; robots.txt: Allow /$ Disallow / (checked 2026-09-18 on bexar, dallas, tarrant)'
+    - page: https://www.mctx.org/
+      href: https://www.mctx.org/
+      text: 'the county''s own website, read 2026-09-19: answered 200 and the page names Montgomery County. county_site above is the address this
+        code started from (the tax office''s domain)'
     clerk_page: null
     next_action: the prepared records request for a bulk index extract; a person may use the site by hand
+    official_site: https://www.mctx.org/
   Moore:
     fips: '48341'
     official_source: 'Moore County Clerk (Local Government Code 192.001: the recorder of real-property instruments)'
@@ -3364,15 +3426,15 @@ counties:
   Pecos:
     fips: '48371'
     official_source: 'Pecos County Clerk (Local Government Code 192.001: the recorder of real-property instruments)'
-    county_site: https://www.co.pecos.tx.us/?doing_wp_cron=1789829827.7665219306945800781250
+    county_site: https://www.co.pecos.tx.us/
     provider: null
     search_url: null
     access: unresearched
     evidence: []
-    clerk_page: https://www.co.pecos.tx.us/county-clerk-certified-payments/?doing_wp_cron=1789829832.3178279399871826171875
+    clerk_page: https://www.co.pecos.tx.us/county-clerk-certified-payments/
     site_note: 'fourth read 2026-09-19: no clerk page found (robots.txt -> 200, https://www.co.pecos.tx.us/wp-sitemap.xml -> 200)'
-    next_action: find the county's own website by hand — the directory's address is the tax office's, and none of the usual forms of a county
-      domain carried a link to the clerk
+    next_action: open the county's own site by hand — its own address was read, and so was the sitemap that site publishes, and neither carried
+      a link to the clerk; a person's browser, or the prepared records request addressed to the clerk
   Polk:
     fips: '48373'
     official_source: 'Polk County Clerk (Local Government Code 192.001: the recorder of real-property instruments)'
@@ -3417,8 +3479,8 @@ counties:
     clerk_page: https://www.co.presidio.tx.us/page/presidio.County.Clerk
     site_note: 'fourth read 2026-09-19: no clerk page found (robots.txt -> HTTPError: HTTP Error 404: Not Found, https://www.co.presidio.tx.us/sitemap.xml
       -> HTTPError: HTTP Error 404: Not Found)'
-    next_action: find the county's own website by hand — the directory's address is the tax office's, and none of the usual forms of a county
-      domain carried a link to the clerk
+    next_action: open the county's own site by hand — its own address was read, and so was the sitemap that site publishes, and neither carried
+      a link to the clerk; a person's browser, or the prepared records request addressed to the clerk
   Rains:
     fips: '48379'
     official_source: 'Rains County Clerk (Local Government Code 192.001: the recorder of real-property instruments)'
@@ -3991,8 +4053,8 @@ counties:
     clerk_page: https://www.co.swisher.tx.us/page/swisher.County.Clerk
     site_note: 'fourth read 2026-09-19: no clerk page found (robots.txt -> HTTPError: HTTP Error 404: Not Found, https://www.co.swisher.tx.us/sitemap.xml
       -> HTTPError: HTTP Error 404: Not Found)'
-    next_action: find the county's own website by hand — the directory's address is the tax office's, and none of the usual forms of a county
-      domain carried a link to the clerk
+    next_action: open the county's own site by hand — its own address was read, and so was the sitemap that site publishes, and neither carried
+      a link to the clerk; a person's browser, or the prepared records request addressed to the clerk
   Tarrant:
     fips: '48439'
     official_source: 'Tarrant County Clerk (Local Government Code 192.001: the recorder of real-property instruments)'
@@ -4151,6 +4213,10 @@ counties:
     - page: https://countyclerk.traviscountytx.gov/departments/recording/fee-information/
       href: https://countyclerk.traviscountytx.gov/departments/recording/fee-information/
       text: recording fee information (read 2026-09-18)
+    - page: https://www.traviscountytx.gov/
+      href: https://www.traviscountytx.gov/
+      text: 'the county''s own website, read 2026-09-19: answered 200 and the page names Travis County. county_site above is the address this
+        code started from (the tax office''s domain)'
     clerk_page: null
     site_note: 'URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>'
     index_from: the clerk's recording fee-information and search pages (read 2026-09-18) describe an online index from the mid-1980s with redacted
@@ -4162,6 +4228,7 @@ counties:
     last_verified: '2026-09-18'
     last_successful_retrieval: null
     next_action: a person's browser session, or the prepared records request for a bulk index extract (records_requests/deeds/travis_recording_index_request.txt)
+    official_site: https://www.traviscountytx.gov/
   Trinity:
     fips: '48455'
     official_source: 'Trinity County Clerk (Local Government Code 192.001: the recorder of real-property instruments)'
@@ -4173,8 +4240,8 @@ counties:
     clerk_page: https://www.co.trinity.tx.us/page/trinity.County.Clerk2
     site_note: 'fourth read 2026-09-19: no clerk page found (robots.txt -> HTTPError: HTTP Error 404: Not Found, https://www.co.trinity.tx.us/sitemap.xml
       -> HTTPError: HTTP Error 404: Not Found)'
-    next_action: find the county's own website by hand — the directory's address is the tax office's, and none of the usual forms of a county
-      domain carried a link to the clerk
+    next_action: open the county's own site by hand — its own address was read, and so was the sitemap that site publishes, and neither carried
+      a link to the clerk; a person's browser, or the prepared records request addressed to the clerk
   Tyler:
     fips: '48457'
     official_source: 'Tyler County Clerk (Local Government Code 192.001: the recorder of real-property instruments)'

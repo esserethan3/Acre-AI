@@ -1,7 +1,7 @@
 PUBLIC INFORMATION ACT REQUEST — REAL PROPERTY RECORDS INDEX (BULK EXTRACT)
 County: Coryell County, Texas
 Office: Coryell County Clerk
-County site: https://coryellcountytax.com/
+County site: https://www.coryellcounty.org/
 Records search reachable from here: https://mclennan.edoctec.com/coryellcc/ (vendor_login)
 Prepared: 2026-09-19
 Prepared by ACRE AI for submission by a person. NOT SENT.

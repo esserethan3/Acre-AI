@@ -908,10 +908,18 @@ datasets:
       counties that have parcel data. SSURGO covers Donley perfectly well; this row is measuring a
       parcel-ingestion gap through a water column.
     next: >
-      Ingest Donley's parcels — the blocker is recorded in the tax-roll sweep as keys_do_not_match, the
-      district's export ids matching 0% of the county's keys — and the soils cache, and this row with it,
-      follow from the intake chain without any water work at all. Do not fetch SSURGO for Donley separately:
-      the pass is keyed by parcel, and a soils cache with no parcels to attach to would summarise nothing.
+      BOTH ROUTES TO DONLEY'S PARCEL GEOMETRY WERE CHECKED ON 2026-09-19 AND NEITHER IS OPEN FROM HERE,
+      so this is a named blocker rather than a fetch anyone can run. (1) TxGIO's Land Parcels collection
+      does not carry Donley in any vintage from 2019 to 2025-06-01 — statewide_pull.py says so by name and
+      refuses the county rather than pretending a re-run would help. (2) The district's own site was read
+      the same day: donleycad.org's Data Records page offers certified roll PDFs and spreadsheets, certified
+      mineral roll zips, tax rates, annual reports and truth-in-taxation worksheets, and NO parcel
+      shapefile; the site links no GIS service, no interactive map and no ArcGIS endpoint. The roll itself
+      is reachable and holds 8,578 accounts — which is why the tax-roll sweep records keys_do_not_match at
+      0%: there are no county keys to match, which is not a spelling problem and no crosswalk can fix it.
+      What is left is a records request to Donley CAD for the parcel layer, which is a person's step. Do not
+      fetch SSURGO for Donley separately: the pass is keyed by parcel, and a soils cache with no parcels to
+      attach to would summarise nothing.
   district_mgmt_plan_held:
     state: PARTIAL
     gap: source_absence

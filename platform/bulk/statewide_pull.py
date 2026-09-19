@@ -160,6 +160,17 @@ def main() -> None:
             # Texas county absent from TxGIO's collection is not fixable by
             # re-running this tool at all. Donley is the second kind — absent
             # from every Land Parcels vintage from 2019 to 2025-06-01.
+            #
+            # The district's own site was read on 2026-09-19 and is not the
+            # other half of the answer either: donleycad.org's Data Records
+            # page publishes certified roll PDFs and spreadsheets, mineral roll
+            # zips, tax rates, annual reports and truth-in-taxation worksheets,
+            # and no parcel shapefile; it links no GIS service, no interactive
+            # map and no ArcGIS endpoint. Its roll IS reachable (8,578
+            # accounts), which is why the tax-roll sweep records
+            # keys_do_not_match at 0% — there are no county keys to match, not
+            # a spelling that a crosswalk could reconcile. What is left is a
+            # records request to the district, which is a person's step.
             import counties as _cty
             known = {c.lower() for c in _cty.ROSTER}
             if want in known:

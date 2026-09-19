@@ -1,0 +1,100 @@
+_about: >
+  Counties whose deed reference is published somewhere other than the file the
+  tax roll was imported from (data/taxroll/sources.yaml). An entry here
+  overrides the format and the url for deeds_refs.py only; taxroll_import.py
+  keeps reading the roll from its own source. Public records: the appraisal
+  district's own published export. Read by deeds_refs.deed_sources().
+
+  Found 2026-09-19 by reading all 66 certified-roll-CSV districts' own
+  /home/DataRecords pages (platform/docs/deeds.md, "The certified-roll
+  districts, surveyed"). Five of the 66 publish an ESRI parcel shapefile; two
+  of the five fill its attribute table with the deed the mapper worked from.
+  The other three (Chambers, Dawson, Lynn) publish a cadastral layer whose
+  only columns are Name, StatedArea and a parcel identifier, and are recorded
+  under `surveyed_no_deed_columns` so the negative result is not re-derived.
+
+counties:
+  DeWitt:
+    format: gis_parcels
+    url: "http://www.dewittcad.org/Forms/ZipFileDownload?subPath=Data%20Records&fileName=1787341364_Parcels82026.zip"
+    note: >
+      DeWitt CAD's mapping parcel layer (Parcels82026.shp, linked from
+      http://www.dewittcad.org/home/DataRecords as "Download Mapping Shape
+      Files"). Its attribute table carries FILE_NUMBE (the district's word for
+      the clerk's file number), DEED (volume/page, sometimes with a record
+      series such as OPR or DR after it), and DEED_DATE as eight digits.
+      Clerk_Chg and Map_Last_C are NOT read: the column names do not say which
+      clerk changed what, so neither is labelled a recording date.
+  Freestone:
+    format: gis_parcels
+    url: "http://www.freestonecad.org/Forms/ZipFileDownload?subPath=Data%20Records&fileName=1770397913_2026+02+06+FCAD_Parcels.zip"
+    note: >
+      Freestone CAD's parcel layer (FCAD_Parcels.shp, linked from
+      http://www.freestonecad.org/home/DataRecords as "2026 02 06 Parcel
+      Shapefiles"). Volume and Page carry the deed book reference; Deed_Date
+      and Sale_Date are separate columns that differ on most dated rows, so
+      the sale date is kept beside the deed date rather than replacing it.
+
+surveyed_no_deed_columns:
+  Chambers:
+    url: "http://www.chamberscad.org/Forms/ZipFileDownload?subPath=Data%20Records&fileName=1774631267_ChambersCADTaxParcels20260327.zip"
+    read: 2026-09-19
+    columns: [Name, StatedArea, Parcel_CAM]
+    note: cadastral layer only, 38,252 features; no deed, volume, page, file-number or date column.
+  Dawson:
+    url: "http://www.dawsoncad.org/Forms/ZipFileDownload?subPath=Data%20Records&fileName=1696439619_DawsonCADTaxParcels20231004.zip"
+    read: 2026-09-19
+    columns: [Name, StatedArea, Parcel_CAM]
+    note: cadastral layer only, 9,582 features; same three columns as Chambers.
+  Lynn:
+    url: "http://www.lynncad.org/Forms/ZipFileDownload?subPath=Data%20Records&fileName=1685641468_LynnCADParcels_20210629.zip"
+    read: 2026-09-19
+    columns: [Name, Type, StatedArea, Compiled, SystemStar, SystemEndD, LegalStart, LegalEndDa, Accuracy, Rotation, Scale, MiscloseRa, MiscloseDi, SimConDivT, Encumbranc, FloorDesig, CreatedBy, ModifiedBy, ModifyDate, Parcel_CAM, Parent_Par, Audit_Date]
+    note: >
+      cadastral-maintenance layer, 6,859 features, published "AS IS No
+      Warranties" as of 2021-06-29. Encumbranc is a survey-maintenance flag,
+      not a recorded encumbrance, and is not read. No deed reference.
+
+surveyed_pages_not_read:
+  _about: >
+    The five of the 66 certified-roll districts whose Data Records page did not
+    answer the 2026-09-19 sweep, retried once by hand the same day. Recorded so
+    the gap is a named blocker rather than an unread source. Nothing here was
+    registered for, paid for or worked around.
+  Borden:
+    read: 2026-09-19
+    page: "https://bordencad.org/appraisal-rolls/"
+    note: >
+      no /home/DataRecords page exists (the district runs a WordPress site, hence
+      the 404); its Appraisal Rolls page links six files — certified and
+      preliminary roll CSVs and certified mineral roll zips — and no parcel
+      shapefile or other deed-bearing export.
+  Lampasas:
+    read: 2026-09-19
+    page: "https://lampasascad.com/open-records-downloads/"
+    note: >
+      same WordPress pattern; its Open Records Downloads page links certified
+      appraisal roll spreadsheets for 2018-2022 and nothing else. No deed column,
+      no parcel layer.
+  Gray:
+    read: 2026-09-19
+    page: "https://graycad.org/"
+    note: >
+      WordPress site with no data-records page of its own. Its only "GIS Data
+      Downloads" link points at texascountygisdata.com, a commercial vendor
+      selling county shapefiles and account rolls. That is a purchase, not the
+      district's own publication, so it is recorded and not pursued.
+  Stonewall:
+    read: 2026-09-19
+    page: "https://www.stonewallcad.org/home/DataRecords"
+    note: >
+      reachable on the retry (the first read was a connection reset), but the
+      page returns only navigation and a Register link — its file list is behind
+      an account. Not registered for and not worked around.
+  Hutchinson:
+    read: 2026-09-19
+    page: "http://www.hutchinsoncad.org/home/DataRecords"
+    note: >
+      timed out on the sweep and answered HTTP 500 on both the direct and the
+      Custom-wrapper path on the retry. The district's own server is erroring;
+      nothing to read from here today.

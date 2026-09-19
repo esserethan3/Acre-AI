@@ -58,7 +58,8 @@ formats it reads:
 | Orion bundle (Orange) | 1 | the Property Data Export beside the Orion export: the same Sales table Fort Bend posts | the bundle wraps each table in its own zip, so the Sales table is found by the columns it carries rather than by a path ("The Orion bundle" below) |
 | DCAD's own export (Dallas) | 1 | ACCOUNT_INFO.CSV: DEED_TXFR_DATE, and the instrument number and deed date the district prints inside its legal lines | the host answers 200 to a range request, so the 198 MB zip is downloaded whole and its 337 MB member streamed out of it, never extracted ("Dallas" below) |
 | parcel layer with appraisal columns, DBF (Collin) | 1 | `deed_book_`, `deed_book1`, `deed_num`, `deed_dt`, `deed_type_` per account | the PACS property table under ArcGIS's ten-character field names; 428,102 references over 436,614 accounts, read out of a 169 MB zip whose 1.5 GB table never lands on disk ("Collin" below) |
-| certified-roll CSV (65), WCAD, XLSX, SWDS, PACS report/CSV | 69 | none read | the certified-roll CSV prints no deed column |
+| GIS parcel layer, DBF (DeWitt, Freestone) | 2 | DeWitt: `FILE_NUMBE`, `DEED`, `DEED_DATE`; Freestone: `Volume`, `Page`, `Deed_Date`, `Sale_Date` | the mapping department's parcel shapefile, published beside a certified-roll CSV that carries no deed column; 32,854 references over 32,461 parcels ("The certified-roll districts, surveyed" below) |
+| certified-roll CSV (63 whose roll imported and whose deeds are still unfound), WCAD, XLSX, SWDS, PACS report/CSV | 67 | none read | the certified-roll CSV prints no deed column; all 66 of those districts' own Data Records pages were read on 2026-09-19 and only DeWitt's and Freestone's parcel shapefiles carry a deed column |
 
 Party names the district printed on a sale row (grantor, grantee, previous
 owner) are kept under private keys in the gitignored `cad_local` files and
@@ -291,6 +292,96 @@ digits to be a month, 12 at most, and `YYYYMMDD` needs them to open a year of
 1800 or more, so no order has to be preferred and nothing is guessed. The
 suite sweeps every month and day against both forms in three years.
 
+## The certified-roll districts, surveyed (2026-09-19)
+
+Sixty-six districts were imported from a certified-roll CSV, and the audit
+table has said since 2026-09-18 that such a CSV prints no deed column. That
+is true of the file, but it says nothing about what else the district
+publishes, so all 66 of their own `/home/DataRecords` pages were read. Sixty-one
+answered; five did not, and each was retried once by hand the same day:
+
+- **Borden** and **Lampasas** run WordPress sites with no such page at all — the
+  404 was the path, not the data. Their own Appraisal Rolls and Open Records
+  Downloads pages were read instead: certified and preliminary roll
+  spreadsheets and certified mineral roll zips, no parcel layer, no deed column.
+- **Gray** likewise has no data-records page; its only GIS route is a link to
+  texascountygisdata.com, a commercial vendor selling county shapefiles. That is
+  a purchase, not the district's own publication, so it is recorded and not
+  pursued.
+- **Stonewall** answered on the retry (the first read was a connection reset),
+  but its page returns navigation and a Register link — the file list is behind
+  an account, which was not registered for and not worked around.
+- **Hutchinson** timed out on the sweep and answered HTTP 500 on both paths on
+  the retry. Its own server is erroring; there is nothing to read from here
+  today.
+
+All five are recorded in `data/deeds/sources.yaml` under
+`surveyed_pages_not_read`, so two of them are settled and three are named
+blockers rather than unread sources.
+
+What the pages offer is overwhelmingly the same three things — 6,165
+certified-roll PDFs, 376 certified-roll spreadsheets and 349 certified
+**mineral** roll zips. None of those is a deed source: the mineral zip is an
+interest roll, and the PDFs and spreadsheets are the same certified roll the
+sweep already imports. **No district among the 66 publishes a PACS export or
+any other bulk real-property file with a deed column.** The gap for the
+remaining 64 is the district's publishing choice, not a source left unread.
+
+Five of the 66 do publish an ESRI parcel shapefile, and a shapefile carries a
+DBF attribute table, which is exactly where Collin's deed columns were found.
+Each of the five tables was read over HTTP:
+
+| District | Features | Attribute table | Deed columns |
+|---|---:|---|---|
+| Chambers | 38,252 | `Name`, `StatedArea`, `Parcel_CAM` | none |
+| Dawson | 9,582 | `Name`, `StatedArea`, `Parcel_CAM` | none |
+| Lynn | 6,859 | 22 cadastral-maintenance columns, published "AS IS No Warranties" as of 2021-06-29 | none (`Encumbranc` is a survey-maintenance flag, not a recorded encumbrance, and is not read) |
+| **DeWitt** | 20,830 | 29 columns | `FILE_NUMBE`, `DEED`, `DEED_DATE` |
+| **Freestone** | 24,058 | 55 columns | `Volume`, `Page`, `Deed_Date`, `Sale_Date` |
+
+The two that carry deeds are read by `read_gis_parcels`, which picks its
+columns out of the table's own field names against an alias table of names
+seen in a real export — never loosely, never guessed. A layer whose table
+names no deed column is refused by name, so Chambers, Dawson and Lynn come
+back as "no deed column" rather than as counties with zero deeds.
+
+Their deed source is not the file their tax roll came from, so
+`data/deeds/sources.yaml` now holds a deeds-only override of format and url
+per county; the tax-roll sweep keeps reading the roll from its own source.
+The same file records the three cadastral-only layers under
+`surveyed_no_deed_columns`, with the columns they do carry, so the negative
+result is not re-derived.
+
+**DeWitt** — 10,486 of 20,763 parcels (50.5%), 10,681 references. The
+district's `FILE_NUMBE` is labelled `file_number` because that is the
+district's own word for it; nothing here asserts it is the clerk's
+instrument number, and the site line renders an unrecognised kind as
+"identifier N (form not verified against the clerk)". `DEED` is split into
+volume and page only where it is exactly `N/N` with at most one trailing
+alphabetic token, which is the district's record series (OPR and DR account for 1,214 of the
+1,226 in the export, with seven rarer tokens behind them) kept raw under
+`series_raw`. The 491 values that do not fit — 361 bare numbers, and forms
+like `556/437 LIFE ESTATE`, `297/360 - 148062` and `210/648 OPR 145860` —
+are kept exactly as printed under
+`book_page_raw` with a note saying so, because each could be read more than
+one way and none of them will be guessed at. Two columns are deliberately
+not read: `Clerk_Chg` and `Map_Last_C` are change dates whose names do not
+say **which** clerk changed **what**, so neither is labelled a recording
+date, and `Reason_Chg` ("OWNER CHG") is why the district edited its own
+record, not an instrument type.
+
+**Freestone** — 21,975 of 23,934 parcels (91.8%), 22,173 references. Volume
+and page come from their own columns. `Deed_Date` and `Sale_Date` are
+separate columns that differ on 13,791 of the 20,579 rows carrying both, so
+the sale date is kept beside the deed date under `other_dates` with its own
+`cad_sale_date` kind rather than replacing it or being dropped; where the
+district printed a sale date and no deed date, the sale date is the
+reference's date under that kind. Neither is a recording date.
+
+Together they move the deed estate from 61 counties and 5,119,701 parcels to
+**63 counties and 5,152,162 parcels** (84.2% of the 6,121,160 parcels in the
+ingested counties' files), and from 7,249,694 to 7,282,156 references.
+
 ## The county clerks (registry)
 
 `data/deeds/clerks.yaml` holds every county: the official source (the county
@@ -492,12 +583,17 @@ at all. 113 today, up from 75. Nothing is sent by code.
    unverified. What would unblock them is a route that platform permits —
    its own bulk or API terms, or the county's own portal if one exists
    beside it — not another attempt at the search page.
-3. Both of the export formats that were listed here as unread have now been
-   read: the Orion bundle's Sales table on 2026-09-18 ("The Orion bundle"
-   above) and Collin's parcel-layer DBF the same day ("Collin" above). Of the
-   formats the tax-roll sweep imports, only the certified-roll CSV, WCAD's
-   open-data Property export, XLSX, SWDS and the PACS report/CSV carry no
-   deed column, and that has been checked against each one's header.
+3. Every export format the tax-roll sweep imports has now been read where it
+   carries a deed column: the Orion bundle's Sales table and Collin's
+   parcel-layer DBF on 2026-09-18, and the GIS parcel layers on 2026-09-19.
+   The certified-roll CSV, WCAD's open-data Property export, XLSX, SWDS and
+   the PACS report/CSV carry no deed column, checked against each one's
+   header. **Closed, not pending:** the 66 certified-roll districts were
+   surveyed on their own Data Records pages on 2026-09-19 and, apart from
+   DeWitt's and Freestone's parcel shapefiles, publish no bulk
+   real-property file with a deed reference in it ("The certified-roll
+   districts, surveyed" above). The next lever for those 64 is the county
+   clerk's index, not another district file.
 4. The Harris film-code path: lookups by Film Code for the 1.35 M older
    references, once two-reference verification shows what the field answers.
 5. Harris index enumeration by date range for parcels whose references the

@@ -10,11 +10,11 @@
  },
  "counties_in_local_index": 253,
  "counties_in_registry": 254,
- "counties_ingested": 61,
+ "counties_ingested": 63,
  "counties_not_ingested": {},
  "counties_researched": 187,
  "counties_with_a_county_file": 253,
- "generated": "2026-09-18",
+ "generated": "2026-09-19",
  "parcels_in_local_index": 12461694,
  "rows": [
   {
@@ -468,6 +468,34 @@
    }
   },
   {
+   "county": "DeWitt",
+   "date_kinds": {
+    "cad_deed_date": 10474
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "gis_parcels",
+   "id_kinds": {
+    "book_page": 3105,
+    "file_number": 7500,
+    "none": 66
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 20763,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 10486,
+   "parcels_with_transfer": 0,
+   "refs": 10487,
+   "retrieved": "2026-09-19",
+   "years": {
+    "first": "1825",
+    "last": "2026",
+    "refs_dated": 10474
+   }
+  },
+  {
    "county": "Delta",
    "date_kinds": {
     "cad_deed_date": 5628
@@ -549,6 +577,34 @@
     "first": "1876",
     "last": "5018",
     "refs_dated": 724425
+   }
+  },
+  {
+   "county": "Freestone",
+   "date_kinds": {
+    "cad_deed_date": 20938,
+    "cad_sale_date": 957
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "gis_parcels",
+   "id_kinds": {
+    "book_page": 10547,
+    "none": 11604
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 23934,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 21975,
+   "parcels_with_transfer": 0,
+   "refs": 21975,
+   "retrieved": "2026-09-19",
+   "years": {
+    "first": "1899",
+    "last": "2027",
+    "refs_dated": 21895
    }
   },
   {
@@ -1730,11 +1786,11 @@
   "documents_read": 0,
   "documents_retrieved": 300,
   "linked_rows": 369,
-  "parcel_inventory_of_ingested": 6076463,
+  "parcel_inventory_of_ingested": 6121160,
   "parcels_linked": 365,
   "parcels_multi": 4,
-  "parcels_with_refs": 5119701,
+  "parcels_with_refs": 5152162,
   "parcels_with_transfer": 313,
-  "refs": 7249694
+  "refs": 7282156
  }
 }

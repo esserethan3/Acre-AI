@@ -1,14 +1,14 @@
 # Deed records — coverage, counted
 
-Generated 2026-09-18 by `platform/etl/deeds_coverage.py`. Every count names its denominator. A CAD-reported reference is what the appraisal district printed beside the account; a linked row is the county clerk's own index entry matched by the county-scoped instrument number; a supported transfer is a conveyance-class instrument on a linked row. No document image has been read, and nothing here is a title opinion.
+Generated 2026-09-19 by `platform/etl/deeds_coverage.py`. Every count names its denominator. A CAD-reported reference is what the appraisal district printed beside the account; a linked row is the county clerk's own index entry matched by the county-scoped instrument number; a supported transfer is a conveyance-class instrument on a linked row. No document image has been read, and nothing here is a title opinion.
 
 | Count | Value | Denominator |
 |---|---:|---|
 | Counties researched (clerk registry) | 187 | 254 counties in `data/deeds/clerks.yaml` |
-| Counties with CAD deed references ingested | 61 | 253 counties with a parcel file on this box (254 in Texas) |
-| Parcels with CAD deed references | 5,119,701 | 6,076,463 parcels in the ingested counties' files (84.3%); 12,461,694 parcels in this box's index, 253 counties (41.1%) |
-| Parcels linked to at least one clerk index row | 365 | 5,119,701 parcels with references (0.0%); 12,461,694 in this box's index (0.0%) |
-| Documents retrieved (clerk index rows, index only) | 300 | 301 instruments looked up; 7,249,694 CAD references held |
+| Counties with CAD deed references ingested | 63 | 253 counties with a parcel file on this box (254 in Texas) |
+| Parcels with CAD deed references | 5,152,162 | 6,121,160 parcels in the ingested counties' files (84.2%); 12,461,694 parcels in this box's index, 253 counties (41.3%) |
+| Parcels linked to at least one clerk index row | 365 | 5,152,162 parcels with references (0.0%); 12,461,694 in this box's index (0.0%) |
+| Documents retrieved (clerk index rows, index only) | 300 | 301 instruments looked up; 7,282,156 CAD references held |
 | Documents read (image OCR with page evidence) | 0 | 300 retrieved — no image has been retrieved or read |
 | Parcels with two or more supported transfers | 4 | 365 linked parcels; 12,461,694 in this box's index |
 
@@ -56,6 +56,7 @@ Access classes across the registry: robots_disallow 77, vendor_unverified 73, un
 | Wilson | pacs_fixed | 28,725 | 24,283 (84.5%) | 24,283 | deed_number 14,921, book_page 10,945, none 24 | deed_date 25,414 | 1901–2024 | 0 | 0 | 0 | 0 | 2026-09-18 |
 | Caldwell | pacs_fixed | 25,577 | 23,792 (93.0%) | 23,793 | deed_number 21,108, book_page 4,317, none 3 | deed_date 24,212 | 1871–2026 | 0 | 0 | 0 | 0 | 2026-09-18 |
 | Aransas | pacs_fixed | 26,011 | 22,843 (87.8%) | 22,940 | deed_number 22,527, book_page 1,088, none 309 | deed_date 23,912 | 1926–2026 | 0 | 0 | 0 | 0 | 2026-09-18 |
+| Freestone | gis_parcels | 23,934 | 21,975 (91.8%) | 21,975 | none 11,604, book_page 10,547 | deed_date 20,938, sale_date 957 | 1899–2027 | 0 | 0 | 0 | 0 | 2026-09-19 |
 | Milam | pacs_fixed | 20,596 | 17,984 (87.3%) | 18,072 | book_page 9,544, deed_number 9,360, none 36 | deed_date 18,154 | 1886–2026 | 0 | 0 | 0 | 0 | 2026-09-18 |
 | Shelby | pacs_fixed | 20,246 | 17,110 (84.5%) | 17,387 | deed_number 11,882, book_page 6,155, none 166 | deed_date 17,932 | 1903–2026 | 0 | 0 | 0 | 0 | 2026-09-18 |
 | Titus | pacs_fixed | 20,370 | 17,083 (83.9%) | 17,086 | deed_number 13,021, book_page 4,416, none 4 | deed_date 17,418 | 1900–2025 | 0 | 0 | 0 | 0 | 2026-09-18 |
@@ -66,6 +67,7 @@ Access classes across the registry: robots_disallow 77, vendor_unverified 73, un
 | Comanche | pacs_fixed | 17,173 | 12,348 (71.9%) | 14,525 | book_page 13,617, deed_number 1,020, none 23 | deed_date 14,635 | 1969–2026 | 0 | 0 | 0 | 0 | 2026-09-18 |
 | Scurry | pacs_fixed | 13,546 | 10,917 (80.6%) | 11,058 | deed_number 9,742, book_page 2,229, none 319 | deed_date 12,253 | 1908–2026 | 0 | 0 | 0 | 0 | 2026-09-18 |
 | Newton | pacs_fixed | 23,031 | 10,680 (46.4%) | 10,700 | deed_number 11,677, book_page 74, none 8 | deed_date 11,730 | 1912–2026 | 0 | 0 | 0 | 0 | 2026-09-18 |
+| DeWitt | gis_parcels | 20,763 | 10,486 (50.5%) | 10,487 | file_number 7,500, book_page 3,105, none 66 | deed_date 10,474 | 1825–2026 | 0 | 0 | 0 | 0 | 2026-09-19 |
 | Gillespie | pacs_fixed | 31,648 | 9,834 (31.1%) | 21,799 | book_page 20,668, deed_number 2,276, none 38 | deed_date 22,809 | 1884–2026 | 0 | 0 | 0 | 0 | 2026-09-18 |
 | Camp | pacs_fixed | 11,550 | 9,768 (84.6%) | 9,923 | deed_number 9,840, book_page 394, none 21 | deed_date 10,218 | 1907–2027 | 0 | 0 | 0 | 0 | 2026-09-18 |
 | Kimble | pacs_fixed | 9,556 | 8,502 (89.0%) | 8,584 | book_page 5,319, deed_number 3,823, none 4 | deed_date 9,099 | 1902–2025 | 0 | 0 | 0 | 0 | 2026-09-18 |

@@ -44,7 +44,9 @@ FIELDS = ("parcel.deed_refs", "parcel.deed_ref_latest", "parcel.deed_ref_latest_
           "parcel.deed_history_note")
 SOURCE_WORDS = {"hcad_deeds": "HCAD deeds table", "tad": "TAD PropertyData export", "pacs_sale": "the district's PACS sale table",
                 "pacs_nal": "the district's PACS account table", "pacs_fixed": "the district's PACS appraisal export",
-                "pde_sales": "the district's Property Data Export (sales)", "webprop_sale": "the district's web export (sales)"}
+                "pde_sales": "the district's Property Data Export (sales)", "webprop_sale": "the district's web export (sales)",
+                "dcad_account": "DCAD's account file", "dbf_parcel_layer": "the district's parcel layer with the roll on it",
+                "gis_parcel_layer": "the district's GIS parcel layer"}
 
 
 def asof_line(meta: dict) -> str:

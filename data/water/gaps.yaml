@@ -182,8 +182,12 @@ datasets:
       Bastrop, Bell, Bexar, Ector, Gregg, Guadalupe, Johnson, McLennan, Midland, Smith and Webb. Ten are now
       stamped (1,004,966 parcels; GMA 7, 8, 10, 11, 12 and 13). BEXAR IS NOT, and the reason is disk rather
       than data: gwcontext_bulk streams the county file through a temp copy before replacing it, Bexar's file
-      is 368 MB and this box has 369 MB free, so the pass would run out of space partway. It is queued, not
-      finished, and a reader of a Bexar parcel still gets the inferred GMA rather than the stamped one. A
+      is 368 MB and this box has 369 MB free, so the pass would run out of space partway. COMPRESSION IS NOT
+      THE LEVER, which was checked rather than assumed: all 253 county files are already stored gzipped, so
+      368 MB is the compressed size and the temp copy costs the same again. What would unblock it is disk,
+      and the 791 MB under data/water/raw/ is not it — that holds the districts' own rules documents and the
+      OCR'd management plans, several of whose sites no longer serve them. It is queued, not finished, and a
+      reader of a Bexar parcel still gets the inferred GMA rather than the stamped one. A
       MODELLED county drawdown in an explanatory report is still not the adopted condition and must not be
       published as one.
   dfc_county_scale_in_the_report:

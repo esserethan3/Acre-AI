@@ -35,6 +35,21 @@ counties:
       and Sale_Date are separate columns that differ on most dated rows, so
       the sale date is kept beside the deed date rather than replacing it.
 
+  Williamson:
+    format: pde_socrata
+    url: "https://data.wcad.org/resource/pvyy-mm8r.json"
+    note: >
+      WCAD publishes the vendor's Property Data Export Sales table on its own
+      open-data portal as "Sale - PropertyDataExport"
+      (https://data.wcad.org/Government/Sale-PropertyDataExport/pvyy-mm8r),
+      with the vendor's column names intact: InstrumentNumber, Book, Page,
+      DeedDate, SaleDate, InstrumentType, DeedType, PropertyID. The tax roll
+      is imported from the same portal's Property/Land/Exemptions exports
+      (data/taxroll/sources.yaml), which carry no deed column, so the deed
+      source is named here instead. The portal's robots.txt disallows only the
+      faceted /browse forms and asks a one-second crawl delay, which the
+      reader honours; nothing signs in.
+
 surveyed_no_deed_columns:
   Chambers:
     url: "http://www.chamberscad.org/Forms/ZipFileDownload?subPath=Data%20Records&fileName=1774631267_ChambersCADTaxParcels20260327.zip"
@@ -98,3 +113,34 @@ surveyed_pages_not_read:
       timed out on the sweep and answered HTTP 500 on both the direct and the
       Custom-wrapper path on the retry. The district's own server is erroring;
       nothing to read from here today.
+
+surveyed_other_formats:
+  _about: >
+    The five districts whose roll came from a format other than the
+    certified-roll CSV and that carry no deed column (WCAD, XLSX, SWDS, PACS
+    report, PACS CSV). Their own sites were read on 2026-09-19 for anything
+    else deed-bearing. Williamson's portal turned out to publish the vendor's
+    Sales table and is now in `counties` above; these four publish nothing.
+  Ector:
+    read: 2026-09-19
+    page: "https://www.ectorcad.org/home/downloads"
+    layer: "https://www.ectorcad.org/downloads/gis/SURFACE_PARCEL_&_STREETS-12122025-12122025.ZIP"
+    columns: [OBJECTID_1, PERIMETER, PARCEL_, PARCEL_ID, PIN, BLOCK, LOT, NBRH_NO, EID, SDE_SDE_PA, Shape_Leng, Shape_Area, Latitude, Longitude, id, ACCOUNT_NU, GIS_IDENTI, NEIGHBORHO, SITUS_ADDR, PROPERTY_C, TAX_DISTRI, APPRAISER_, LEGAL_DESC, OWNER_NAME, MAILING_AD, MAILING__1, MAILING_CI, MAILING_ST, MAILING_ZI, OBJECTID_2]
+    note: >
+      SurfaceParcel.dbf, 77,701 features, read over HTTP on 2026-09-19. It
+      carries the roll's account, legal description, owner and mailing address
+      but no deed, volume, page, instrument or deed-date column. Its downloads
+      page otherwise offers certified and preliminary roll zips, mineral
+      rolls, unpaid-balance files and original tax amounts — none deed-bearing.
+  Garza:
+    read: 2026-09-19
+    page: "https://garzacad.org/open-records-downloads/"
+    note: certified appraisal roll and mineral roll files for 2019-2026 and an interactive map; no parcel shapefile, no deed column.
+  Grimes:
+    read: 2026-09-19
+    page: "https://grimescad.org/General-Information/Appraisal-Data/Appraisal-Roll"
+    note: appraisal roll, tax roll and delinquent tax roll as printed reports, plus a hosted interactive map; no bulk parcel layer.
+  Sabine:
+    read: 2026-09-19
+    page: "https://sabinecad.org/"
+    note: the site links no data downloads at all; the roll is taken from the vendor's own Southwest Data Solutions collector export.

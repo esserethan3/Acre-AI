@@ -10,7 +10,7 @@
  },
  "counties_in_local_index": 253,
  "counties_in_registry": 254,
- "counties_ingested": 63,
+ "counties_ingested": 64,
  "counties_not_ingested": {},
  "counties_researched": 187,
  "counties_with_a_county_file": 253,
@@ -554,7 +554,7 @@
   {
    "county": "Fort Bend",
    "date_kinds": {
-    "cad_deed_date": 724425
+    "cad_deed_date": 724410
    },
    "documents_looked_up": 0,
    "documents_read": 0,
@@ -572,11 +572,11 @@
    "parcels_with_refs": 348694,
    "parcels_with_transfer": 0,
    "refs": 873041,
-   "retrieved": "2026-09-18",
+   "retrieved": "2026-09-19",
    "years": {
     "first": "1876",
-    "last": "5018",
-    "refs_dated": 724425
+    "last": "2026",
+    "refs_dated": 724410
    }
   },
   {
@@ -1282,7 +1282,8 @@
   {
    "county": "Orange",
    "date_kinds": {
-    "cad_deed_date": 66964
+    "cad_deed_date": 66963,
+    "cad_sale_date": 10036
    },
    "documents_looked_up": 0,
    "documents_read": 0,
@@ -1290,8 +1291,8 @@
    "format": "orion",
    "id_kinds": {
     "book_page": 37047,
-    "none": 3606,
-    "unverified": 66699
+    "none": 3657,
+    "unverified": 66728
    },
    "linked_rows": 0,
    "parcel_inventory": 46258,
@@ -1299,12 +1300,12 @@
    "parcels_multi": 0,
    "parcels_with_refs": 43314,
    "parcels_with_transfer": 0,
-   "refs": 103145,
-   "retrieved": "2026-09-18",
+   "refs": 103204,
+   "retrieved": "2026-09-19",
    "years": {
     "first": "1918",
     "last": "2026",
-    "refs_dated": 66964
+    "refs_dated": 76999
    }
   },
   {
@@ -1697,6 +1698,34 @@
    }
   },
   {
+   "county": "Williamson",
+   "date_kinds": {
+    "cad_deed_date": 648420
+   },
+   "documents_looked_up": 0,
+   "documents_read": 0,
+   "documents_retrieved": 0,
+   "format": "pde_socrata",
+   "id_kinds": {
+    "book_page": 66057,
+    "none": 24859,
+    "unverified": 567674
+   },
+   "linked_rows": 0,
+   "parcel_inventory": 282858,
+   "parcels_linked": 0,
+   "parcels_multi": 0,
+   "parcels_with_refs": 271404,
+   "parcels_with_transfer": 0,
+   "refs": 653498,
+   "retrieved": "2026-09-19",
+   "years": {
+    "first": "1875",
+    "last": "2026",
+    "refs_dated": 648420
+   }
+  },
+  {
    "county": "Wilson",
    "date_kinds": {
     "cad_deed_date": 25414
@@ -1786,11 +1815,11 @@
   "documents_read": 0,
   "documents_retrieved": 300,
   "linked_rows": 369,
-  "parcel_inventory_of_ingested": 6121160,
+  "parcel_inventory_of_ingested": 6404018,
   "parcels_linked": 365,
   "parcels_multi": 4,
-  "parcels_with_refs": 5152162,
+  "parcels_with_refs": 5423566,
   "parcels_with_transfer": 313,
-  "refs": 7282156
+  "refs": 7935713
  }
 }

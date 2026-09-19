@@ -53,13 +53,14 @@ formats it reads:
 | TAD PropertyData (Tarrant) | 1 | Deed_Date, Deed_Book, Deed_Page per account | 677,149 dated references on real and commercial accounts; volume/page only on 93,903 (older instruments); placeholders `0000000` and `12-31-1900` |
 | PACS tab (Bastrop, Bell, Johnson, Smith) | 4 | `externalsale.tab` (instr_cd, sale_date, or_book, or_page, instr_num, grantor, grantee); `externalnal.tab` RECD DATE / INSTRUMENT NUM; `externallegal.tab` | Bell's export carries no id the county file holds; its rows join by the one-to-one legal line, as the tax-roll import does |
 | PACS fixed width (49 counties, Travis among them) | 49 | deed_book_id, deed_book_page, deed_dt (MMDDYYYY), deed_num, legal_desc | sampled on Kenedy: 36% of the first 397 records carry a deed reference; cut at the positions of the layout version the export's own header names ("The PACS layouts" below) |
-| Property Data Export (Fort Bend) | 1 | Sales table: DeedDate, InstrumentNumber, Book, Page, PrevOwnerName, InstrumentType, DeedType | 918,380 references |
+| Property Data Export (Fort Bend) | 1 | Sales table: DeedDate, SaleDate, InstrumentNumber, Book, Page, PrevOwnerName, InstrumentType, DeedType | 918,380 references |
+| Property Data Export on the district's own portal (Williamson) | 1 | the same Sales table, published as "Sale - PropertyDataExport" on data.wcad.org | 659,635 references over 271,404 parcels; paged off the portal's own API, nothing downloaded ("Williamson's portal" below) |
 | True Automation web export (Hood, Midland) | 2 | `export_websale.txt`: websale_dt, websale_deeddate, deedvol, deedpage, grantor, instrument | keyed by websale_id = webprop_id |
 | Orion bundle (Orange) | 1 | the Property Data Export beside the Orion export: the same Sales table Fort Bend posts | the bundle wraps each table in its own zip, so the Sales table is found by the columns it carries rather than by a path ("The Orion bundle" below) |
 | DCAD's own export (Dallas) | 1 | ACCOUNT_INFO.CSV: DEED_TXFR_DATE, and the instrument number and deed date the district prints inside its legal lines | the host answers 200 to a range request, so the 198 MB zip is downloaded whole and its 337 MB member streamed out of it, never extracted ("Dallas" below) |
 | parcel layer with appraisal columns, DBF (Collin) | 1 | `deed_book_`, `deed_book1`, `deed_num`, `deed_dt`, `deed_type_` per account | the PACS property table under ArcGIS's ten-character field names; 428,102 references over 436,614 accounts, read out of a 169 MB zip whose 1.5 GB table never lands on disk ("Collin" below) |
 | GIS parcel layer, DBF (DeWitt, Freestone) | 2 | DeWitt: `FILE_NUMBE`, `DEED`, `DEED_DATE`; Freestone: `Volume`, `Page`, `Deed_Date`, `Sale_Date` | the mapping department's parcel shapefile, published beside a certified-roll CSV that carries no deed column; 32,854 references over 32,461 parcels ("The certified-roll districts, surveyed" below) |
-| certified-roll CSV (63 whose roll imported and whose deeds are still unfound), WCAD, XLSX, SWDS, PACS report/CSV | 67 | none read | the certified-roll CSV prints no deed column; all 66 of those districts' own Data Records pages were read on 2026-09-19 and only DeWitt's and Freestone's parcel shapefiles carry a deed column |
+| certified-roll CSV (63 whose roll imported and whose deeds are still unfound), WCAD, XLSX (Ector), SWDS (Sabine), PACS report (Grimes), PACS CSV (Garza) | 67 | none read | the certified-roll CSV prints no deed column; all 66 of those districts' own Data Records pages were read on 2026-09-19 and only DeWitt's and Freestone's parcel shapefiles carry a deed column. WCAD's open-data Property export carries none either, but the same portal publishes the vendor's Sales table, which does |
 
 Party names the district printed on a sale row (grantor, grantee, previous
 owner) are kept under private keys in the gitignored `cad_local` files and
@@ -291,6 +292,52 @@ a year from 1800 on is taken. Exactly one can: `MMDDYYYY` needs its first two
 digits to be a month, 12 at most, and `YYYYMMDD` needs them to open a year of
 1800 or more, so no order has to be preferred and nothing is guessed. The
 suite sweeps every month and day against both forms in three years.
+
+## Williamson's portal (2026-09-19)
+
+Williamson's roll is imported from WCAD's open-data portal, whose Property,
+Land and Exemptions exports carry no deed column — which is why the county sat
+in the "none read" row. The same portal publishes eleven other datasets, and
+one of them is **"Sale - PropertyDataExport"**: the vendor's own Property Data
+Export Sales table, the table read out of Fort Bend's and Orange's bundles,
+with the vendor's column names intact — InstrumentNumber, Book, Page,
+DeedDate, SaleDate, InstrumentType, DeedType, PropertyID, QuickRefID,
+PropertyNumber, PrevOwnerName.
+
+So the table is read the same way, through the same row builder, and only the
+transport differs: `read_pde_socrata` pages the portal's `/resource/` endpoint
+10,000 rows at a time, ordered by `:id` so pages neither overlap nor skip, and
+stops on the first short page rather than on a count the server could move
+under it. Two things were measured rather than assumed:
+
+- A 50,000-row page came back as a truncated chunked response — 1.5 MB and
+  then nothing. A half-read page would have dropped sale rows silently, so the
+  page is 10,000 and a cut-off transfer is retried four times with backoff
+  before the county is failed outright. Shortening a county's data is never
+  the fallback.
+- The portal's robots.txt disallows only the faceted `/browse` query forms and
+  asks a one-second crawl delay. `/resource/` is the portal's own published
+  API, the reader pauses a second between pages, and nothing signs in.
+
+**659,635 sale rows**, 271,404 of Williamson's 282,858 parcels (96.0%),
+648,420 of the references dated, 1875 to 2026. The key is the district's
+QuickRefID, chosen the way every other export's key is — the column whose
+values the county file's keys actually hold. 567,674 instrument numbers are
+kept `unverified`: no county rule for Williamson's clerk has been read here,
+so nothing calls them file numbers.
+
+Socrata serialises a date as `2021-09-27T00:00:00.000`, which `iso_date` now
+reads alongside the exports' own `7/13/2005 12:00:00 AM`; the raw string is
+still what is stored beside it. The first run of this reader recorded 659,635
+references with **no date at all** for exactly that reason, which is the kind
+of silent hole the year range in the coverage table exists to expose.
+
+One change reaches back: the shared row builder now keeps a Sales row's
+`SaleDate` beside its `DeedDate` under `other_dates` (and uses it as the
+reference's own date where the district printed no deed date), the same rule
+Freestone's two date columns get. Orange was re-read and gained 10,036 dates
+it had been dropping — 66,964 to 76,999. Fort Bend's Sales table prints no
+sale date, so its count did not move.
 
 ## The certified-roll districts, surveyed (2026-09-19)
 
@@ -588,7 +635,15 @@ at all. 113 today, up from 75. Nothing is sent by code.
    parcel-layer DBF on 2026-09-18, and the GIS parcel layers on 2026-09-19.
    The certified-roll CSV, WCAD's open-data Property export, XLSX, SWDS and
    the PACS report/CSV carry no deed column, checked against each one's
-   header. **Closed, not pending:** the 66 certified-roll districts were
+   header — but WCAD's portal publishes the vendor's Sales table beside that
+   export, and reading it on 2026-09-19 added Williamson ("Williamson's
+   portal" above). The remaining four districts' own sites were read the same
+   day and none of them is a deed source: Ector's SurfaceParcel.dbf (77,701
+   features) carries the roll's account, legal description, owner and mailing
+   address but no deed, volume, page, instrument or deed-date column; Garza
+   and Grimes publish only roll files; Sabine's site links no downloads at
+   all. All four are recorded under `surveyed_other_formats` in
+   `data/deeds/sources.yaml`. **Closed, not pending:** the 66 certified-roll districts were
    surveyed on their own Data Records pages on 2026-09-19 and, apart from
    DeWitt's and Freestone's parcel shapefiles, publish no bulk
    real-property file with a deed reference in it ("The certified-roll

@@ -175,10 +175,17 @@ datasets:
       outward from its label and stops at the line that would give it a SECOND figure, so the condition's own
       one-quantity invariant draws the boundary, and every line of the table must end up claimed exactly once.
     next: >
-      The four GMA 7 counties still need parcel.gma stamped, because their finding comes from the summary
-      store rather than the report store, which is the one place the fallback does not reach. A MODELLED
-      county drawdown in an explanatory report is still not the adopted condition and must not be published
-      as one.
+      THAT ENTRY NAMED THE WRONG COUNTIES AND WAS MEASURED ON 2026-09-19. Mitchell, Nolan, Runnels and Tom
+      Green already carry parcel.gma = 7; nothing was owed there. Reading the first record of every county
+      file instead of reasoning about it found the real shortfall: ELEVEN counties carried no parcel.gma at
+      all, across eight management areas, because the groundwater-context pass had never been run on them —
+      Bastrop, Bell, Bexar, Ector, Gregg, Guadalupe, Johnson, McLennan, Midland, Smith and Webb. Ten are now
+      stamped (1,004,966 parcels; GMA 7, 8, 10, 11, 12 and 13). BEXAR IS NOT, and the reason is disk rather
+      than data: gwcontext_bulk streams the county file through a temp copy before replacing it, Bexar's file
+      is 368 MB and this box has 369 MB free, so the pass would run out of space partway. It is queued, not
+      finished, and a reader of a Bexar parcel still gets the inferred GMA rather than the stamped one. A
+      MODELLED county drawdown in an explanatory report is still not the adopted condition and must not be
+      published as one.
   dfc_county_scale_in_the_report:
     state: MEASURE
     gap: parsing

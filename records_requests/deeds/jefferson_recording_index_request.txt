@@ -1,7 +1,7 @@
 PUBLIC INFORMATION ACT REQUEST — REAL PROPERTY RECORDS INDEX (BULK EXTRACT)
 County: Jefferson County, Texas
 Office: Jefferson County Clerk
-County site: https://www.jeffcotax.com
+County site: https://jeffersoncountytx.gov/
 Records search reachable from here: https://jefferson.tx.publicsearch.us/ (robots_disallow)
 Prepared: 2026-09-19
 Prepared by ACRE AI for submission by a person. NOT SENT.

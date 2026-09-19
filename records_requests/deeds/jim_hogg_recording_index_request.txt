@@ -1,7 +1,7 @@
 PUBLIC INFORMATION ACT REQUEST — REAL PROPERTY RECORDS INDEX (BULK EXTRACT)
 County: Jim Hogg County, Texas
 Office: Jim Hogg County Clerk
-County site: https://www.jimhoggcountytax.org
+County site: https://www.co.jim-hogg.tx.us/
 Records search reachable from here: https://jimhogg.tx.publicsearch.us/ (robots_disallow)
 Prepared: 2026-09-19
 Prepared by ACRE AI for submission by a person. NOT SENT.

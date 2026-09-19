@@ -19066,6 +19066,69 @@ check(len(_reg3) == 254 and sum(1 for e in _reg3.values() if e["access"] == "unr
       and all(c.get("lead", "").startswith("http") for c in _d3["counties"]),
       "deeds_clerk: after the third read no more than 30 of the 254 counties are unresearched, every county still names a next action, and each third-read record says which address it started from")
 
+# --- the registry's two addresses, and the three ways a re-read used to make the record worse
+check(_dcl.carried("HTTPError: 403") == "carried forward, not asked again: HTTPError: 403"
+      and _dcl.carried(_dcl.carried(_dcl.carried("HTTPError: 403"))) == "carried forward, not asked again: HTTPError: 403"
+      and _dcl.carried("") == "",
+      "deeds_clerk: the carry-forward note is applied once however many passes carry it — it used to stack one prefix per read and grow without bound")
+check(_dcl.clean_site("https://www.co.pecos.tx.us/?doing_wp_cron=1789829827.76652") == "https://www.co.pecos.tx.us/"
+      and _dcl.clean_site("https://x.example/a?id=7&doing_wp_cron=1.2") == "https://x.example/a?id=7"
+      and _dcl.clean_site("https://x.example/a?id=7") == "https://x.example/a?id=7"
+      and _dcl.clean_site(None) is None,
+      "deeds_clerk: a WordPress scheduler nonce is not part of an address and is stripped, while a query string that carries meaning is left alone")
+_nc4 = _dcl.merge_read({"provider": None, "search_url": None, "access": "unresearched", "evidence": [], "next_action": "x"},
+                       {"fetched": "2026-09-19", "clerk_pages": [], "candidates": [],
+                        "tried": [{"url": "robots.txt", "result": 200}]}, "fourth read")
+_nc2 = _dcl.merge_read({"provider": None, "search_url": None, "access": "unresearched", "evidence": [], "next_action": "x"},
+                       {"fetched": "2026-09-19", "clerk_pages": [], "candidates": [],
+                        "tried": [{"url": "robots.txt", "result": 200}]}, "second read")
+check("sitemap that site publishes" in _nc4["next_action"] and "tax office" not in _nc4["next_action"]
+      and "the directory's address is the tax office's" in _nc2["next_action"],
+      "deeds_clerk: each pass's next action says what THAT pass did — the fourth read used to fall through to the second read's sentence and tell a reader to go find an address the third read had already replaced")
+_keep = _dcl.merge_read({"provider": None, "search_url": None, "access": "unresearched", "evidence": [],
+                         "county_site": "https://www.galvestoncountytx.gov/"},
+                        {"fetched": "2026-09-19", "clerk_pages": [], "candidates": [], "tried": [],
+                         "site": "https://www.galcotax.com", "error": "HTTPError: HTTP Error 403: Forbidden"}, "fourth read")
+check(_keep["county_site"] == "https://www.galvestoncountytx.gov/"
+      and _keep["site_note"] == "carried forward, not asked again: HTTPError: HTTP Error 403: Forbidden",
+      "deeds_clerk: the address a pass was HANDED never overwrites one an earlier pass reached — this is what put Galveston's tax-office domain back over the address the third read actually asked")
+check(_dcl._office_host("https://www.hctax.net") and _dcl._office_host("https://tax-office.traviscountytx.gov")
+      and _dcl._office_host("https://archercountytax.org")
+      and not _dcl._office_host("https://www.co.matagorda.tx.us") and not _dcl._office_host("https://blancocountytexas.gov")
+      and _dcl._is_office_site("https://x.example", "<title>Harris County Tax Office</title>")
+      and not _dcl._is_office_site("https://x.example", "<title>Matagorda County, Texas | Homepage</title>"),
+      "deeds_clerk: a tax office's page names the county too, so an address is judged by what its host and its own title call it — 'Harris County Tax Office' contains 'Harris County'")
+_seen = []
+_realfetch = _dcl._fetch
+def _offetch(u, timeout=25):
+    _seen.append(u)
+    if "hctax" in u:
+        return u, 200, "<title>Harris County Tax Office</title> Harris County"
+    if "reset" in u:
+        raise OSError("connection reset by peer")
+    return u, 200, "<title>Harris County, Texas</title> Harris County"
+_dcl._fetch = _offetch
+try:
+    _swap = _dcl.confirm_official_one("Harris", "https://www.harriscountytx.gov/", "https://www.hctax.net")
+    _unknown = _dcl.confirm_official_one("Harris", "https://www.harriscountytx.gov/", "https://reset.example/")
+finally:
+    _dcl._fetch = _realfetch
+check(_swap["confirmed"] is True and _swap["final"] == "https://www.harriscountytx.gov/"
+      and _unknown["confirmed"] is False and "stands" in _unknown["why"],
+      "deeds_clerk: an address is replaced only on positive evidence that it is an office — a failed fetch is UNKNOWN, and an earlier rule that treated it as wrong swapped three correct county .gov addresses on one run's connection resets")
+_osf = json.load(open(os.path.join(_dr.ROOT, "data", "deeds", "official_sites.json"), encoding="utf-8"))
+_conf = [c for c in _osf["counties"] if c["confirmed"]]
+check("never because Wikidata states it" in _osf["_about"] and _conf
+      and all(c["lead_read"]["names_county"] for c in _conf)
+      and all(_dcl._office_host(c["read_from"]) or (c["read_from_read"].get("answered") and c["read_from_read"].get("office_site")) for c in _conf),
+      "deeds_clerk: every confirmed county address was read and names the county, and every one it replaced was shown to be an office of the county rather than the county")
+_regos = _yaml_d.safe_load(open(os.path.join(_dr.ROOT, "data", "deeds", "clerks.yaml"), encoding="utf-8"))["counties"]
+check(all(e["official_site"] != e.get("county_site") for e in _regos.values() if e.get("official_site"))
+      and _regos["Travis"].get("official_site") == "https://www.traviscountytx.gov/"
+      and _regos["Galveston"]["county_site"] == "https://www.galvestoncountytx.gov/"
+      and "doing_wp_cron" not in json.dumps(_regos),
+      "deeds_clerk: the registry publishes the county's own site where one was confirmed, Galveston's is the county rather than the tax office, and no address carries a scheduler nonce")
+
 _it = _yaml_d.safe_load(open(os.path.join(_dr.ROOT, "data", "deeds", "instrument_types.yaml"), encoding="utf-8"))
 check(all(v["class"] in _dh.TRANSFER for v in _it["harris"].values()) and _it["harris"]["D/T"]["class"] == "deed_of_trust" and _it["harris"]["W/D"]["class"] == "conveyance"
       and not any(v["class"] == "conveyance" for k, v in _it["harris"].items() if k in ("D/T", "REL", "ASSGN", "EASMT", "LEASE", "LIEN", "AFFT")),

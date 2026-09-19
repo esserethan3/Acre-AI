@@ -47,6 +47,7 @@ DISCOVERY2 = os.path.join(DATA, "discovery2.json")
 DISCOVERY3 = os.path.join(DATA, "discovery3.json")
 DISCOVERY4 = os.path.join(DATA, "discovery4.json")
 COUNTY_SITES = os.path.join(DATA, "county_sites.json")
+OFFICIAL_SITES = os.path.join(DATA, "official_sites.json")
 PROBE = os.path.join(DATA, "publicsearch_hosts.json")
 VERIFIED = os.path.join(DATA, "clerks_verified.yaml")
 REGISTRY = os.path.join(DATA, "clerks.yaml")
@@ -214,6 +215,17 @@ RECORDING_WORDS = re.compile(r"record(?:s|ing)\b|deed|land records|real property
 # "records" on its own is not enough to say a page describes real-property recording —
 # a clerk records births and marriages too. One of these words has to be there.
 RECORDING_STRONG = re.compile(r"recording|deed|land records|real property|official public record", re.I)
+
+# What is left to do when a pass read the county's own pages and found no link
+# to the clerk. Keyed by the pass, because the passes differ in what they ruled
+# out and a reader acts on this sentence.
+NO_CLERK_LINK = {
+    "second read": ("find the county's own website by hand — the directory's address is the tax office's, and none of the usual forms "
+                    "of a county domain carried a link to the clerk"),
+    "third read":  ("open the county's own site by hand — the address Wikidata states for it was read and carried no link to the clerk"),
+    "fourth read": ("open the county's own site by hand — its own address was read, and so was the sitemap that site publishes, and "
+                    "neither carried a link to the clerk; a person's browser, or the prepared records request addressed to the clerk"),
+}
 # A county page whose links have been rewritten by an email-protection service
 # points at the wrapper, not at the clerk's vendor; the real target is the u= parameter.
 PROOFPOINT = re.compile(r"^https?://urldefense\.proofpoint\.com/v2/url\?u=([^&]+)", re.I)
@@ -227,6 +239,42 @@ def unwrap(href: str) -> str:
     raw = urllib.parse.unquote(m.group(1)).replace("-3A", ":").replace("_", "/").replace("-2D", "-").replace("-3F", "?").replace("-3D", "=").replace("-26", "&")
     return raw if raw.startswith("http") else href
 REFUSALS = re.compile(r"HTTPError: HTTP Error (401|403|429)|cf-mitigated|challenge", re.I)
+CARRIED = "carried forward, not asked again: "
+# A TRANSIENT QUERY PARAMETER IS NOT PART OF AN ADDRESS. WordPress appends
+# ?doing_wp_cron=<epoch> on a redirect to fire its own scheduler; following that
+# redirect and storing the final URL publishes today's timestamp as the county's
+# website, which will never mean anything again and makes the record
+# unreproducible. Only parameters named here are stripped — this is a list of
+# known scheduler artefacts, never a general URL rewriter, because a query
+# string is usually load-bearing.
+TRANSIENT_PARAMS = ("doing_wp_cron",)
+
+
+def carried(prior: str) -> str:
+    """The carry-forward note, applied ONCE however many passes carry it.
+
+    Each read used to wrap the previous read's error in its own prefix, so a
+    refusal carried through four passes read "carried forward, not asked again:
+    carried forward, not asked again: carried forward, not asked again:
+    HTTPError ...". The prefix is a fact about this record, not a counter of how
+    often it was copied, and it grew without bound."""
+    t = (prior or "").strip()
+    while t.startswith(CARRIED):
+        t = t[len(CARRIED):].lstrip()
+    return f"{CARRIED}{t}" if t else t
+
+
+def clean_site(url: str | None) -> str | None:
+    """An address with its transient scheduler parameters removed."""
+    if not url:
+        return url
+    head, sep, query = url.partition("?")
+    if not sep:
+        return url
+    keep = [p for p in query.split("&") if p.split("=", 1)[0] not in TRANSIENT_PARAMS]
+    return head + ("?" + "&".join(keep) if keep else "")
+
+
 
 
 def _clerk_links(ls: list) -> list:
@@ -254,7 +302,7 @@ def discover_again_one(county: str, first: dict) -> dict:
            "tried": [], "second_pass": True, "error": None}
     prior = first.get("error") or ""
     if REFUSALS.search(prior):
-        rec["error"] = f"carried forward, not asked again: {prior}"
+        rec["error"] = carried(prior)
         return rec
     starts = []
     if first.get("site_final") or first.get("site"):
@@ -504,7 +552,7 @@ def discover_fourth_one(county: str, site: str, prior_error: str | None = None) 
     rec = {"county": county, "fetched": time.strftime("%Y-%m-%d"), "candidates": [], "clerk_pages": [],
            "tried": [], "fourth_pass": True, "site": site, "error": None}
     if prior_error and REFUSALS.search(prior_error):
-        rec["error"] = f"carried forward, not asked again: {prior_error}"
+        rec["error"] = carried(prior_error)
         return rec
     for h in sitemap_urls(site, rec):
         time.sleep(0.6)
@@ -712,14 +760,207 @@ def vendor_robots() -> dict:
         return {}
 
 
+# ------------------------------------------- the county's own site, confirmed
+# TWO DIFFERENT THINGS WERE SHARING ONE FIELD. `county_site` is the address
+# this code STARTED from, and for many counties that came from the
+# tax-collector directory, which for a small county is the tax office's own
+# domain: hctax.net for Harris, galcotax.com for Galveston,
+# tax-office.traviscountytx.gov for Travis. As provenance that is exactly
+# right. As an answer to "the county's website" it is wrong, and that is the
+# question the prepared records request asks when it prints a County site line
+# above an address to the COUNTY CLERK.
+#
+# Measured on 2026-09-19: 38 of 254 registry addresses are on a different host
+# from the one Wikidata states for the county's FIPS, and 15 of those are
+# plainly a tax or appraisal domain.
+#
+# The fix is not to swap in Wikidata's address, which would put an unread lead
+# into a published field. It is READ once, and accepted only if it resolves and
+# its own page names the county. A lead that does not answer, or answers with a
+# page that never names the county, is recorded as unconfirmed and the registry
+# keeps saying what it said before.
+OFFICIAL_MIN_STATUS = 200
+
+
+# A TAX OFFICE'S PAGE NAMES THE COUNTY TOO. "Harris County Tax Office" contains
+# "Harris County", so naming the county is not enough to show an address is the
+# COUNTY's. What separates them is how the page and its address describe
+# themselves: hctax.net titled "Harris County Tax Office", hilltax.org titled
+# "Hill County Tax Office", archercountytax.org titled "Property Search". Read
+# on 2026-09-19 across the 38 addresses that differ from their county's stated
+# one; the seven that are the county's own site title themselves "<County>
+# County, Texas" or the like and carry no tax word in host or title.
+#
+# This is a test on the address and on the page's own title, not proof. It only
+# decides whether to PREFER the county's stated address, which must still answer
+# and name the county itself before it is used, so a false positive costs
+# nothing worse than publishing the county's own .gov address.
+OFFICE_HOST = re.compile(r"tax|appraisal|assessor|collector", re.I)
+OFFICE_TITLE = re.compile(r"\btax\b|tax\s*office|assessor|collector|appraisal\s*district", re.I)
+
+
+def _title(body: str) -> str:
+    m = re.search(r"<title[^>]*>(.*?)</title>", body, re.I | re.S)
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", m.group(1)))).strip() if m else ""
+
+
+def _office_host(url: str | None) -> bool:
+    """The ADDRESS itself says which office it is — hctax.net,
+    tax-office.traviscountytx.gov, archercountytax.org. This needs no fetch, so
+    it is the same answer on every run."""
+    return bool(OFFICE_HOST.search(re.sub(r"^https?://(www\.)?", "", url or "").split("/")[0]))
+
+
+def _is_office_site(url: str, body: str) -> bool:
+    return _office_host(url) or bool(OFFICE_TITLE.search(_title(body)))
+
+
+def _names_county(county: str, body: str) -> bool:
+    """The page names the county — "Travis County", not merely "travis"
+    somewhere in a URL or a script."""
+    text = re.sub(r"<[^>]+>", " ", body)
+    return re.search(rf"\b{re.escape(county)}\s+County\b", text, re.I) is not None
+
+
+def _reads_as_county(county: str, url: str | None) -> dict:
+    """Read one address once and say what it answered."""
+    out = {"url": url, "final": None, "status": None, "names_county": False,
+           "office_host": _office_host(url), "answered": False, "why": None}
+    if not url:
+        out["why"] = "no address"
+        return out
+    final = status = body = None
+    for i in range(2):                      # one retry: a reset decided a published address on the first run
+        try:
+            final, status, body = _fetch(url)
+            break
+        except Exception as e:                                   # noqa: BLE001
+            out["why"] = f"{type(e).__name__}: {str(e)[:120]}"
+            if i:
+                return out
+            time.sleep(1.5)
+    out["answered"] = True
+    out["why"] = None
+    out["final"], out["status"] = clean_site(final), status
+    if status != OFFICIAL_MIN_STATUS:
+        out["why"] = f"answered {status}"
+        return out
+    out["title"] = _title(body)[:120]
+    out["office_site"] = _is_office_site(url, body)
+    out["names_county"] = _names_county(county, body) and not out["office_site"]
+    if out["office_site"]:
+        out["why"] = f"answers as an office of the county rather than the county: {out['title'] or 'no title'}"
+    elif not out["names_county"]:
+        out["why"] = "the page that answered never names the county"
+    return out
+
+
+def confirm_official_one(county: str, lead: str, read_from: str | None) -> dict:
+    """BOTH addresses are read, because the question is which one is the
+    county's — not whether the lead resolves.
+
+    The address the registry already carries is the one this code classified
+    the county from, so it wins whenever reading it shows it IS the county's
+    own site. The lead replaces it only where the address in hand answers as
+    something else (a tax office) or does not answer at all. That keeps the
+    swap to the cases that are actually wrong instead of churning every county
+    whose two addresses merely differ."""
+    rec = {"county": county, "lead": lead, "read_from": read_from, "fetched": time.strftime("%Y-%m-%d"),
+           "lead_read": _reads_as_county(county, lead), "read_from_read": _reads_as_county(county, read_from),
+           "confirmed": False, "why": None}
+    # ONLY POSITIVE EVIDENCE MAY REPLACE AN ADDRESS. An earlier version replaced
+    # whenever the address in hand failed to answer, so a connection reset on one
+    # run swapped Blanco, Coleman and Lamar — three county .gov addresses that
+    # are perfectly correct — for a different county address. A failed fetch is
+    # UNKNOWN, not wrong. What counts as evidence that the address in hand is an
+    # office rather than the county is either its own hostname (which needs no
+    # fetch and so reads the same every run) or a page it actually served whose
+    # title says so.
+    rf = rec["read_from_read"]
+    is_office = rf["office_host"] or (rf["answered"] and rf.get("office_site"))
+    if not is_office:
+        rec["why"] = ("the address already in hand answers and names the county, so it stands" if rf["names_county"] else
+                      f"nothing shows the address in hand is not the county's ({rf['why'] or 'it answered as the county'}), so it stands")
+        return rec
+    if not rec["lead_read"]["names_county"]:
+        rec["why"] = f"the address in hand is an office of the county, but the county's stated address did not answer as the county ({rec['lead_read']['why']})"
+        return rec
+    rec["confirmed"] = True
+    rec["final"] = rec["lead_read"]["final"] or lead
+    rec["status"] = rec["lead_read"]["status"]
+    return rec
+
+
+def confirm_official_sites(only: list | None = None, workers: int = 6) -> dict:
+    """Read the Wikidata address for every county whose registry address is on
+    a different host, and record whether it answers as that county's site."""
+    import concurrent.futures
+    leads = county_site_leads()
+    reg = load_yaml(REGISTRY).get("counties", {})
+
+    def host(u: str | None) -> str:
+        return re.sub(r"^https?://(www\.)?", "", u or "").split("/")[0].lower()
+
+    jobs = []
+    for c, e in reg.items():
+        if only and c not in only:
+            continue
+        lead = leads.get((e or {}).get("fips"))
+        if lead and host(lead) != host((e or {}).get("county_site")):
+            jobs.append((c, lead, (e or {}).get("county_site")))
+    # A CONFIRMATION ALREADY EARNED IS NOT RE-EARNED EACH RUN. The lead has to
+    # answer for a county to be confirmed, so a re-run on a day the county's
+    # server is slow would quietly drop the correction and put the tax office's
+    # address back — the same shape of defect as the access class that was
+    # loosening itself because its evidence went missing on rewrite.
+    prior = {c: r for c, r in official_sites().items() if r.get("confirmed")}
+    t = time.time(); res = []
+    with concurrent.futures.ThreadPoolExecutor(workers) as ex:
+        for rec in ex.map(lambda j: confirm_official_one(*j), sorted(jobs)):
+            if not rec["confirmed"] and rec["county"] in prior:
+                rec = dict(prior[rec["county"]], carried_forward=True, rechecked=rec["fetched"], recheck_why=rec["why"])
+            res.append(rec)
+            print(f"{rec['county']:16s} {'REPLACED by ' + str(rec.get('final')) if rec['confirmed'] else (rec['why'] or '')[:74]}", flush=True)
+    out = {"_about": ("The county's own official website, for the counties whose registry address is on a different host. The registry's "
+                      "county_site is the address this code started from, which for many counties is the tax office's domain; this file "
+                      "records what the address Wikidata states for the county's FIPS actually answered. An address is confirmed only "
+                      "because it resolved and its own page names the county, never because Wikidata states it. Nothing was submitted."),
+           "user_agent": UA, "generated": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "seconds": round(time.time() - t),
+           "counties": sorted(res, key=lambda r: r["county"])}
+    os.makedirs(DATA, exist_ok=True)
+    with open(OFFICIAL_SITES, "w", encoding="utf-8") as fh:
+        json.dump(out, fh, indent=1, sort_keys=True)
+    print(f"  {sum(1 for r in res if r['confirmed'])} of {len(res)} confirmed", flush=True)
+    return out
+
+
+def official_sites() -> dict:
+    try:
+        with open(OFFICIAL_SITES, encoding="utf-8") as fh:
+            return {c["county"]: c for c in json.load(fh)["counties"]}
+    except (OSError, ValueError):
+        return {}
+
+
 # ---------------------------------------------------------------- the registry
 def merge_read(entry: dict, rec: dict, word: str) -> dict:
     """A re-read's record merged into a county still classed unresearched: a
     clerk page that describes recording and links no search is a finding — the
     index is not online — and a host that refused is recorded as refusing.
     `word` names which pass this was, so the note says what was actually done."""
-    entry["county_site"] = rec.get("site_final") or rec.get("site") or entry.get("county_site")
-    entry["clerk_page"] = rec.get("clerk_page_final") or rec.get("clerk_page") or entry.get("clerk_page")
+    # THE ADDRESS A PASS WAS HANDED IS NOT A FINDING. `site` is whatever the
+    # caller passed in — for the fourth read that is the registry's own
+    # county_site, so taking it here overwrote an address an earlier pass had
+    # actually reached with the stale one it started from. Galveston is the case
+    # that showed it: the third read asked https://www.galvestoncountytx.gov/
+    # (Wikidata's address for its FIPS) and was refused, and the fourth read put
+    # the tax-collector directory's https://www.galcotax.com back — which is the
+    # TAX OFFICE, and which the prepared records request then printed as the
+    # county's site while addressing the county clerk. Only an address this code
+    # reached (`site_final`) or one it actually asked (`lead`) may overwrite.
+    reached = clean_site(rec.get("site_final") or rec.get("lead"))
+    entry["county_site"] = reached or entry.get("county_site")
+    entry["clerk_page"] = clean_site(rec.get("clerk_page_final") or rec.get("clerk_page")) or entry.get("clerk_page")
     cands = [dict(c, vendor=vendor_of(c["href"])) for c in rec.get("candidates", [])
              if not NOT_LAND.search(c["href"]) and not NOT_LAND.search(c.get("text") or "")]
     land = [c for c in cands if c.get("vendor") or WORDS.search(c.get("text") or "") or WORDS.search(c["href"])]
@@ -737,7 +978,7 @@ def merge_read(entry: dict, rec: dict, word: str) -> dict:
             entry["access"] = "vendor_unverified"
         entry["search_url"] = unwrap(pick["href"])
     elif rec.get("error"):
-        entry["site_note"] = rec["error"]
+        entry["site_note"] = carried(rec["error"])
         entry["next_action"] = ("the county site refused this code and was not asked again; a person's browser, or the prepared records request "
                                 "addressed to the clerk")
     else:
@@ -760,10 +1001,14 @@ def merge_read(entry: dict, rec: dict, word: str) -> dict:
             tried = ", ".join(f"{t['url']} -> {t['result']}" for t in rec.get("tried", [])[:5])
             if tried:
                 entry["site_note"] = f"{word} {rec['fetched']}: no clerk page found ({tried})"
-                entry["next_action"] = ("open the county's own site by hand — the address Wikidata states for it was read and carried no link to the clerk"
-                                        if word == "third read" else
-                                        "find the county's own website by hand — the directory's address is the tax office's, and none of the usual forms "
-                                        "of a county domain carried a link to the clerk")
+                # EACH PASS SAYS WHAT IT DID. This used to name the third read
+                # and otherwise fall through to the second read's sentence, so
+                # the fourth read overwrote the third's finding with "the
+                # directory's address is the tax office's" — for counties whose
+                # recorded address is their own county domain, which the third
+                # read had already fixed. A later pass is strictly more
+                # thorough, so its sentence subsumes the earlier one.
+                entry["next_action"] = NO_CLERK_LINK.get(word, NO_CLERK_LINK["second read"])
     return entry
 
 
@@ -888,6 +1133,7 @@ def registry() -> dict:
     robots = vendor_robots()
     verified = load_yaml(VERIFIED).get("counties", {})
     sites = county_sites()
+    official = official_sites()
     out = {"_about": ("Every Texas county's clerk recording office as reachable from here: the official source, the search portal or vendor, "
                       "how it can be accessed, what the index and images cover, fees and restrictions where read, the last successful "
                       "retrieval and the next action. Generated by platform/etl/deeds_clerk.py --registry from data/deeds/discovery.json, "
@@ -897,8 +1143,17 @@ def registry() -> dict:
            "generated": time.strftime("%Y-%m-%d"), "access_classes": {k: v for k, v in NEXT.items()}, "counties": {}}
     for county, fips in counties():
         e = classify(county, disc.get(county), probe, verified, again.get(county), robots, third.get(county), fourth.get(county))
+        read_from = e.pop("county_site", None) or sites.get(county) or None
         e = {"fips": fips, "official_source": f"{county} County Clerk (Local Government Code 192.001: the recorder of real-property instruments)",
-             "county_site": e.pop("county_site", None) or sites.get(county) or None, **e}
+             "county_site": read_from, **e}
+        o = official.get(county)
+        if o and o.get("confirmed"):
+            e["official_site"] = o.get("final") or o.get("lead")
+            e.setdefault("evidence", []).append(
+                {"page": e["official_site"], "href": e["official_site"],
+                 "text": (f"the county's own website, read {o['fetched']}: answered {o['status']} and the page names {county} County. "
+                          f"county_site above is the address this code started from"
+                          + (" (the tax office's domain)" if e["official_site"] != read_from else ""))})
         out["counties"][county] = e
     dump_yaml(REGISTRY, out)
     return out
@@ -1173,7 +1428,7 @@ def requests(dest_dir: str = REQUESTS) -> list:
             continue
         p = os.path.join(dest_dir, f"{c.lower().replace(' ', '_')}_recording_index_request.txt")
         with open(p, "w", encoding="utf-8") as fh:
-            fh.write(REQUEST.format(county=c, site=e.get("county_site") or "—", search=e.get("search_url") or "—", access=e.get("access"), today=today))
+            fh.write(REQUEST.format(county=c, site=e.get("official_site") or e.get("county_site") or "—", search=e.get("search_url") or "—", access=e.get("access"), today=today))
         written.append((c, e.get("access"), p))
     man = [f"# Recording-index requests — dispatch manifest", "",
            f"Generated {today} by `platform/etl/deeds_clerk.py --requests`. Nothing here has been sent; a person sends a request and records the reply in `data/deeds/clerks_verified.yaml`. A request is prepared only where the clerk's index cannot be retrieved from here by automated means the site permits: a bot challenge, a robots rule, a vendor login, or an office that publishes no online index at all.", "",
@@ -1192,6 +1447,7 @@ def main() -> None:
     ap.add_argument("--fourth", action="store_true", help="read the still-unresearched counties from the sitemap their own site publishes (data/deeds/discovery4.json)")
     ap.add_argument("--third", action="store_true", help="read the still-unresearched counties once more, starting from the address data/deeds/county_sites.json gives for their FIPS (data/deeds/discovery3.json)")
     ap.add_argument("--sites", action="store_true", help="refresh data/deeds/county_sites.json from the Wikidata Query Service (an address to try, joined on FIPS)")
+    ap.add_argument("--official", action="store_true", help="read the county's own address where the registry's is on another host, and record whether it answers as that county (data/deeds/official_sites.json)")
     ap.add_argument("--only", help="comma-separated counties for --again or --third")
     ap.add_argument("--vendors", action="store_true", help="read robots.txt once for every vendor host in the registry (data/deeds/vendor_robots.json)")
     ap.add_argument("--registry", action="store_true")
@@ -1229,6 +1485,9 @@ def main() -> None:
     if a.sites:
         cs = fetch_county_sites()
         print(len(cs["counties"]), "counties with an official-website statement ->", COUNTY_SITES)
+    if a.official:
+        o = confirm_official_sites(only=only)
+        print(sum(1 for r in o["counties"] if r["confirmed"]), "of", len(o["counties"]), "county addresses confirmed ->", OFFICIAL_SITES)
     if a.vendors:
         v = probe_vendors()
         forb = sum(1 for h in v["hosts"] if (h.get("rules") or {}).get("forbids_everything"))

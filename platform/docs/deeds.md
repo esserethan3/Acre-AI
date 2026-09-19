@@ -654,6 +654,68 @@ All ten resolved: eight to a vendor class, one to `vendor_login`, one to
 sitemaps have each been read and none carries a clerk link, or the host refused
 and was not asked again. Each names which.
 
+### The registry's two addresses, and three ways a re-read made the record worse (2026-09-19)
+
+An audit of what the fourth read left behind found that the twenty counties
+still unresearched were being described wrongly, in ways that all came from the
+same place: a later pass overwriting what an earlier pass had established.
+
+- **Seventeen next actions told a reader to do work already done.** They read
+  *"find the county's own website by hand — the directory's address is the tax
+  office's"*, which was the SECOND read's sentence. The third read had already
+  replaced those addresses from Wikidata, and for sixteen of the seventeen the
+  registry's address is the county's own domain. The wording table was keyed on
+  the third read and fell through to the second read's sentence for everything
+  else, so the fourth read reverted the third read's own finding. Each pass now
+  has its own sentence and the fourth read's says what it ruled out: the
+  county's address AND the sitemap that site publishes.
+- **The carry-forward prefix stacked once per pass.** A refusal carried through
+  four reads read *"carried forward, not asked again: carried forward, not
+  asked again: carried forward, not asked again: HTTPError 403"*. The prefix is
+  a fact about the record, not a count of how often it was copied.
+- **Pecos's published address carried a WordPress scheduler nonce**
+  (`?doing_wp_cron=1789829827.766…`, today's epoch) because the read followed a
+  redirect and stored the final URL. An address that embeds a timestamp is not
+  reproducible. Named transient parameters are stripped; a query string that
+  carries meaning is left alone.
+- **Galveston's published site was the TAX OFFICE.** The third read asked
+  `galvestoncountytx.gov` and was refused; the fourth read then put
+  `galcotax.com` — the address it had been handed — back over it. An address a
+  pass was given is not a finding, so only one a pass reached, or one it
+  actually asked, may overwrite.
+
+### The county's own site, separated from the address the read started from (2026-09-19)
+
+`county_site` was doing two jobs. It is the address this code STARTED from,
+which for many counties came from the tax-collector directory and is the tax
+office's own domain — `hctax.net` for Harris, `tax-office.traviscountytx.gov`
+for Travis, `archercountytax.org` for Archer. As provenance that is right. As
+an answer to "the county's website" it is wrong, and that is the question the
+prepared records request asks when it prints a **County site** line above an
+address to the county clerk.
+
+38 of 254 registry addresses are on a different host from the one Wikidata
+states for the county's FIPS. `deeds_clerk.py --official` reads **both**, and
+records what each answered, into `data/deeds/official_sites.json`. Two rules
+keep it honest:
+
+- **Naming the county is not enough.** "Harris County Tax Office" contains
+  "Harris County". An address is judged by what its host and its own page title
+  call it; the seven that turned out to be the county's own site title
+  themselves "*<County> County, Texas*" and carry no tax word in either.
+- **Only positive evidence may replace an address.** A first version replaced
+  whenever the address in hand failed to answer — and one run's connection
+  resets swapped Blanco, Coleman and Lamar, three perfectly correct county
+  `.gov` addresses, for different ones. A failed fetch is UNKNOWN, not wrong.
+  What counts is the hostname (which needs no fetch, so it reads the same every
+  run) or a page the address actually served whose title says so.
+
+14 counties are confirmed and carry `official_site`; 10 prepared records
+requests now name the county rather than its tax office. A confirmation already
+earned is carried forward when a later run cannot reach the lead, for the same
+reason the vendor-robots pass carries a host forward: evidence that goes
+missing on rewrite is how a record quietly gets worse.
+
 ## Matching rules
 
 - A clerk row is matched to a parcel **only** by the county-scoped instrument

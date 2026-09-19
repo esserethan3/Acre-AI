@@ -1,0 +1,1138 @@
+{
+ "_about": "The county's own official website, for the counties whose registry address is on a different host. The registry's county_site is the address this code started from, which for many counties is the tax office's domain; this file records what the address Wikidata states for the county's FIPS actually answered. An address is confirmed only because it resolved and its own page names the county, never because Wikidata states it. Nothing was submitted.",
+ "counties": [
+  {
+   "confirmed": false,
+   "county": "Anderson",
+   "fetched": "2026-09-19",
+   "lead": "https://www.co.anderson.tx.us/",
+   "lead_read": {
+    "answered": true,
+    "final": "https://www.andersoncountytx.gov/",
+    "names_county": true,
+    "office_host": false,
+    "office_site": false,
+    "status": 200,
+    "title": "Anderson County, Texas",
+    "url": "https://www.co.anderson.tx.us/",
+    "why": null
+   },
+   "read_from": "https://www.andersoncountytx.gov/",
+   "read_from_read": {
+    "answered": true,
+    "final": "https://www.andersoncountytx.gov/",
+    "names_county": true,
+    "office_host": false,
+    "office_site": false,
+    "status": 200,
+    "title": "Anderson County, Texas",
+    "url": "https://www.andersoncountytx.gov/",
+    "why": null
+   },
+   "why": "the address already in hand answers and names the county, so it stands"
+  },
+  {
+   "confirmed": true,
+   "county": "Archer",
+   "fetched": "2026-09-19",
+   "final": "https://www.co.archer.tx.us/",
+   "lead": "https://www.co.archer.tx.us/",
+   "lead_read": {
+    "answered": true,
+    "final": "https://www.co.archer.tx.us/",
+    "names_county": true,
+    "office_host": false,
+    "office_site": false,
+    "status": 200,
+    "title": "Archer County, Texas",
+    "url": "https://www.co.archer.tx.us/",
+    "why": null
+   },
+   "read_from": "https://www.archercountytax.org",
+   "read_from_read": {
+    "answered": true,
+    "final": "https://www.archercountytax.org",
+    "names_county": false,
+    "office_host": true,
+    "office_site": true,
+    "status": 200,
+    "title": "Property Search",
+    "url": "https://www.archercountytax.org",
+    "why": "answers as an office of the county rather than the county: Property Search"
+   },
+   "status": 200,
+   "why": null
+  },
+  {
+   "confirmed": false,
+   "county": "Bee",
+   "fetched": "2026-09-19",
+   "lead": "https://beecounty.gov/",
+   "lead_read": {
+    "answered": true,
+    "final": "https://beecounty.gov/",
+    "names_county": true,
+    "office_host": false,
+    "office_site": false,
+    "status": 200,
+    "title": "Bee County, TX | Official Website",
+    "url": "https://beecounty.gov/",
+    "why": null
+   },
+   "read_from": "https://www.co.bee.tx.us",
+   "read_from_read": {
+    "answered": false,
+    "final": null,
+    "names_county": false,
+    "office_host": false,
+    "status": null,
+    "url": "https://www.co.bee.tx.us",
+    "why": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid f"
+   },
+   "why": "nothing shows the address in hand is not the county's (URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid f), so it stands"
+  },
+  {
+   "confirmed": false,
+   "county": "Blanco",
+   "fetched": "2026-09-19",
+   "lead": "https://www.co.blanco.tx.us/",
+   "lead_read": {
+    "answered": true,
+    "final": "https://www.blancocountytexas.gov/",
+    "names_county": true,
+    "office_host": false,
+    "office_site": false,
+    "status": 200,
+    "title": "Homepage | Blanco County, Texas",
+    "url": "https://www.co.blanco.tx.us/",
+    "why": null
+   },
+   "read_from": "https://www.blancocountytexas.gov/",
+   "read_from_read": {
+    "answered": true,
+    "final": "https://www.blancocountytexas.gov/",
+    "names_county": true,
+    "office_host": false,
+    "office_site": false,
+    "status": 200,
+    "title": "Homepage | Blanco County, Texas",
+    "url": "https://www.blancocountytexas.gov/",
+    "why": null
+   },
+   "why": "the address already in hand answers and names the county, so it stands"
+  },
+  {
+   "confirmed": false,
+   "county": "Bowie",
+   "fetched": "2026-09-19",
+   "lead": "https://www.co.bowie.tx.us/",
+   "lead_read": {
+    "answered": false,
+    "final": null,
+    "names_county": false,
+    "office_host": false,
+    "status": null,
+    "url": "https://www.co.bowie.tx.us/",
+    "why": "HTTPError: HTTP Error 403: Forbidden"
+   },
+   "read_from": "https://www.bowiecounty.org/",
+   "read_from_read": {
+    "answered": false,
+    "final": null,
+    "names_county": false,
+    "office_host": false,
+    "status": null,
+    "url": "https://www.bowiecounty.org/",
+    "why": "HTTPError: HTTP Error 403: Forbidden"
+   },
+   "why": "nothing shows the address in hand is not the county's (HTTPError: HTTP Error 403: Forbidden), so it stands"
+  },
+  {
+   "confirmed": true,
+   "county": "Brazos",
+   "fetched": "2026-09-19",
+   "final": "https://www.brazoscountytx.gov/",
+   "lead": "https://www.brazoscountytx.gov/",
+   "lead_read": {
+    "answered": true,
+    "final": "https://www.brazoscountytx.gov/",
+    "names_county": true,
+    "office_host": false,
+    "office_site": false,
+    "status": 200,
+    "title": "Brazos County, TX - Official Website | Official Website",
+    "url": "https://www.brazoscountytx.gov/",
+    "why": null
+   },
+   "read_from": "https://www.brazostax.org",
+   "read_from_read": {
+    "answered": true,
+    "final": "https://www.brazostax.org",
+    "names_county": false,
+    "office_host": true,
+    "office_site": true,
+    "status": 200,
+    "title": "Loading...",
+    "url": "https://www.brazostax.org",
+    "why": "answers as an office of the county rather than the county: Loading..."
+   },
+   "status": 200,
+   "why": null
+  },
+  {
+   "confirmed": false,
+   "county": "Brown",
+   "fetched": "2026-09-19",
+   "lead": "https://www.browncountytx.org/",
+   "lead_read": {
+    "answered": true,
+    "final": "https://www.browncountytx.gov/",
+    "names_county": true,
+    "office_host": false,
+    "office_site": false,
+    "status": 200,
+    "title": "Home Page - Brown County",
+    "url": "https://www.browncountytx.org/",
+    "why": null
+   },
+   "read_from": "https://www.browncountytx.gov/",
+   "read_from_read": {
+    "answered": true,
+    "final": "https://www.browncountytx.gov/",
+    "names_county": true,
+    "office_host": false,
+    "office_site": false,
+    "status": 200,
+    "title": "Home Page - Brown County",
+    "url": "https://www.browncountytx.gov/",
+    "why": null
+   },
+   "why": "the address already in hand answers and names the county, so it stands"
+  },
+  {
+   "confirmed": true,
+   "county": "Carson",
+   "fetched": "2026-09-19",
+   "final": "https://www.co.carson.tx.us/",
+   "lead": "https://www.co.carson.tx.us/",
+   "lead_read": {
+    "answered": true,
+    "final": "https://www.co.carson.tx.us/",
+    "names_county": true,
+    "office_host": false,
+    "office_site": false,
+    "status": 200,
+    "title": "Carson County, TX - Home",
+    "url": "https://www.co.carson.tx.us/",
+    "why": null
+   },
+   "read_from": "https://www.carsoncountytax.org",
+   "read_from_read": {
+    "answered": true,
+    "final": "https://www.carsoncountytax.org",
+    "names_county": false,
+    "office_host": true,
+    "office_site": true,
+    "status": 200,
+    "title": "Property Search",
+    "url": "https://www.carsoncountytax.org",
+    "why": "answers as an office of the county rather than the county: Property Search"
+   },
+   "status": 200,
+   "why": null
+  },
+  {
+   "confirmed": false,
+   "county": "Coleman",
+   "fetched": "2026-09-19",
+   "lead": "https://www.co.coleman.tx.us/",
+   "lead_read": {
+    "answered": false,
+    "final": null,
+    "names_county": false,
+    "office_host": false,
+    "status": null,
+    "url": "https://www.co.coleman.tx.us/",
+    "why": "URLError: <urlopen error [Errno 104] Connection reset by peer>"
+   },
+   "read_from": "https://www.colemancounty.gov/",
+   "read_from_read": {
+    "answered": true,
+    "final": "https://www.colemancounty.gov/",
+    "names_county": true,
+    "office_host": false,
+    "office_site": false,
+    "status": 200,
+    "title": "Home | Coleman County, Texas",
+    "url": "https://www.colemancounty.gov/",
+    "why": null
+   },
+   "why": "the address already in hand answers and names the county, so it stands"
+  },
+  {
+   "confirmed": false,
+   "county": "Comanche",
+   "fetched": "2026-09-19",
+   "lead": "https://www.co.comanche.tx.us/",
+   "lead_read": {
+    "answered": false,
+    "final": null,
+    "names_county": false,
+    "office_host": false,
+    "status": null,
+    "url": "https://www.co.comanche.tx.us/",
+    "why": "HTTPError: HTTP Error 403: Forbidden"
+   },
+   "read_from": "https://www.comanchecountytx.gov/",
+   "read_from_read": {
+    "answered": false,
+    "final": null,
+    "names_county": false,
+    "office_host": false,
+    "status": null,
+    "url": "https://www.comanchecountytx.gov/",
+    "why": "HTTPError: HTTP Error 403: Forbidden"
+   },
+   "why": "nothing shows the address in hand is not the county's (HTTPError: HTTP Error 403: Forbidden), so it stands"
+  },
+  {
+   "confirmed": true,
+   "county": "Coryell",
+   "fetched": "2026-09-19",
+   "final": "https://www.coryellcounty.org/",
+   "lead": "https://www.coryellcounty.org/",
+   "lead_read": {
+    "answered": true,
+    "final": "https://www.coryellcounty.org/",
+    "names_county": true,
+    "office_host": false,
+    "office_site": false,
+    "status": 200,
+    "title": "Home Page - Coryell County",
+    "url": "https://www.coryellcounty.org/",
+    "why": null
+   },
+   "read_from": "https://coryellcountytax.com/",
+   "read_from_read": {
+    "answered": true,
+    "final": "https://coryellcountytax.com/",
+    "names_county": false,
+    "office_host": true,
+    "office_site": true,
+    "status": 200,
+    "title": "Welcome! - Coryell County Tax Office",
+    "url": "https://coryellcountytax.com/",
+    "why": "answers as an office of the county rather than the county: Welcome! - Coryell County Tax Office"
+   },
+   "status": 200,
+   "why": null
+  },
+  {
+   "confirmed": false,
+   "county": "Cottle",
+   "fetched": "2026-09-19",
+   "lead": "https://www.co.cottle.tx.us/",
+   "lead_read": {
+    "answered": true,
+    "final": "https://www.cottlecountytx.gov/",
+    "names_county": true,
+    "office_host": false,
+    "office_site": false,
+    "status": 200,
+    "title": "Cottle County, Texas",
+    "url": "https://www.co.cottle.tx.us/",
+    "why": null
+   },
+   "read_from": "https://www.cottlecountytx.gov/",
+   "read_from_read": {
+    "answered": true,
+    "final": "https://www.cottlecountytx.gov/",
+    "names_county": true,
+    "office_host": false,
+    "office_site": false,
+    "status": 200,
+    "title": "Cottle County, Texas",
+    "url": "https://www.cottlecountytx.gov/",
+    "why": null
+   },
+   "why": "the address already in hand answers and names the county, so it stands"
+  },
+  {
+   "confirmed": false,
+   "county": "Eastland",
+   "fetched": "2026-09-19",
+   "lead": "https://www.eastlandcountytexas.com/",
+   "lead_read": {
+    "answered": false,
+    "final": null,
+    "names_county": false,
+    "office_host": false,
+    "status": null,
+    "url": "https://www.eastlandcountytexas.com/",
+    "why": "HTTPError: HTTP Error 403: Forbidden"
+   },
+   "read_from": "https://www.eastlandcounty.gov/",
+   "read_from_read": {
+    "answered": false,
+    "final": null,
+    "names_county": false,
+    "office_host": false,
+    "status": null,
+    "url": "https://www.eastlandcounty.gov/",
+    "why": "HTTPError: HTTP Error 403: Forbidden"
+   },
+   "why": "nothing shows the address in hand is not the county's (HTTPError: HTTP Error 403: Forbidden), so it stands"
+  },
+  {
+   "confirmed": false,
+   "county": "Ector",
+   "fetched": "2026-09-19",
+   "lead": "https://www.co.ector.tx.us/",
+   "lead_read": {
+    "answered": false,
+    "final": null,
+    "names_county": false,
+    "office_host": false,
+    "status": null,
+    "url": "https://www.co.ector.tx.us/",
+    "why": "HTTPError: HTTP Error 403: Forbidden"
+   },
+   "read_from": "https://www.ectorcountytx.gov/",
+   "read_from_read": {
+    "answered": false,
+    "final": null,
+    "names_county": false,
+    "office_host": false,
+    "status": null,
+    "url": "https://www.ectorcountytx.gov/",
+    "why": "HTTPError: HTTP Error 403: Forbidden"
+   },
+   "why": "nothing shows the address in hand is not the county's (HTTPError: HTTP Error 403: Forbidden), so it stands"
+  },
+  {
+   "confirmed": true,
+   "county": "Ellis",
+   "fetched": "2026-09-19",
+   "final": "https://www.elliscountytx.gov/",
+   "lead": "https://www.elliscountytx.gov/",
+   "lead_read": {
+    "answered": true,
+    "final": "https://www.elliscountytx.gov/",
+    "names_county": true,
+    "office_host": false,
+    "office_site": false,
+    "status": 200,
+    "title": "Ellis County, TX Official Website | Official Website",
+    "url": "https://www.elliscountytx.gov/",
+    "why": null
+   },
+   "read_from": "https://ellistaxoffice.com/",
+   "read_from_read": {
+    "answered": true,
+    "final": "https://ellistaxoffice.com/",
+    "names_county": false,
+    "office_host": true,
+    "office_site": true,
+    "status": 200,
+    "title": "Ellis County Tax Office \u2013 Official Site",
+    "url": "https://ellistaxoffice.com/",
+    "why": "answers as an office of the county rather than the county: Ellis County Tax Office \u2013 Official Site"
+   },
+   "status": 200,
+   "why": null
+  },
+  {
+   "confirmed": false,
+   "county": "Erath",
+   "fetched": "2026-09-19",
+   "lead": "https://www.co.erath.tx.us/",
+   "lead_read": {
+    "answered": false,
+    "final": null,
+    "names_county": false,
+    "office_host": false,
+    "status": null,
+    "url": "https://www.co.erath.tx.us/",
+    "why": "HTTPError: HTTP Error 403: Forbidden"
+   },
+   "read_from": "https://www.erathcounty.com",
+   "read_from_read": {
+    "answered": true,
+    "final": "https://www.erathcounty.com",
+    "names_county": false,
+    "office_host": false,
+    "office_site": false,
+    "status": 200,
+    "title": "",
+    "url": "https://www.erathcounty.com",
+    "why": "the page that answered never names the county"
+   },
+   "why": "nothing shows the address in hand is not the county's (the page that answered never names the county), so it stands"
+  },
+  {
+   "confirmed": false,
+   "county": "Hardin",
+   "fetched": "2026-09-19",
+   "lead": "https://www.co.hardin.tx.us/",
+   "lead_read": {
+    "answered": true,
+    "final": "https://www.hardincountytx.gov/",
+    "names_county": true,
+    "office_host": false,
+    "office_site": false,
+    "status": 200,
+    "title": "Home | Hardin County, Texas",
+    "url": "https://www.co.hardin.tx.us/",
+    "why": null
+   },
+   "read_from": "https://www.hardincountytx.gov/",
+   "read_from_read": {
+    "answered": true,
+    "final": "https://www.hardincountytx.gov/",
+    "names_county": true,
+    "office_host": false,
+    "office_site": false,
+    "status": 200,
+    "title": "Home | Hardin County, Texas",
+    "url": "https://www.hardincountytx.gov/",
+    "why": null
+   },
+   "why": "the address already in hand answers and names the county, so it stands"
+  },
+  {
+   "confirmed": true,
+   "county": "Harris",
+   "fetched": "2026-09-19",
+   "final": "https://www.harriscountytx.gov/",
+   "lead": "https://www.harriscountytx.gov/",
+   "lead_read": {
+    "answered": true,
+    "final": "https://www.harriscountytx.gov/",
+    "names_county": true,
+    "office_host": false,
+    "office_site": false,
+    "status": 200,
+    "title": "Harris County | Texas",
+    "url": "https://www.harriscountytx.gov/",
+    "why": null
+   },
+   "read_from": "https://www.hctax.net",
+   "read_from_read": {
+    "answered": true,
+    "final": "https://www.hctax.net",
+    "names_county": false,
+    "office_host": true,
+    "office_site": true,
+    "status": 200,
+    "title": "Harris County Tax Office",
+    "url": "https://www.hctax.net",
+    "why": "answers as an office of the county rather than the county: Harris County Tax Office"
+   },
+   "status": 200,
+   "why": null
+  },
+  {
+   "confirmed": true,
+   "county": "Hill",
+   "fetched": "2026-09-19",
+   "final": "https://www.co.hill.tx.us/",
+   "lead": "https://www.co.hill.tx.us/",
+   "lead_read": {
+    "answered": true,
+    "final": "https://www.co.hill.tx.us/",
+    "names_county": true,
+    "office_host": false,
+    "office_site": false,
+    "status": 200,
+    "title": "Hill County, Texas",
+    "url": "https://www.co.hill.tx.us/",
+    "why": null
+   },
+   "read_from": "https://www.hilltax.org",
+   "read_from_read": {
+    "answered": true,
+    "final": "https://www.hilltax.org",
+    "names_county": false,
+    "office_host": true,
+    "office_site": true,
+    "status": 200,
+    "title": "Hill County Tax Office",
+    "url": "https://www.hilltax.org",
+    "why": "answers as an office of the county rather than the county: Hill County Tax Office"
+   },
+   "status": 200,
+   "why": null
+  },
+  {
+   "confirmed": true,
+   "county": "Houston",
+   "fetched": "2026-09-19",
+   "final": "https://www.co.houston.tx.us/",
+   "lead": "https://www.co.houston.tx.us/",
+   "lead_read": {
+    "answered": true,
+    "final": "https://www.co.houston.tx.us/",
+    "names_county": true,
+    "office_host": false,
+    "office_site": false,
+    "status": 200,
+    "title": "Houston County, Texas",
+    "url": "https://www.co.houston.tx.us/",
+    "why": null
+   },
+   "read_from": "https://houstoncountytaxoffice.com/",
+   "read_from_read": {
+    "answered": true,
+    "final": "https://houstoncountytaxoffice.com/",
+    "names_county": false,
+    "office_host": true,
+    "office_site": true,
+    "status": 200,
+    "title": "Houston County Tax",
+    "url": "https://houstoncountytaxoffice.com/",
+    "why": "answers as an office of the county rather than the county: Houston County Tax"
+   },
+   "status": 200,
+   "why": null
+  },
+  {
+   "confirmed": false,
+   "county": "Jack",
+   "fetched": "2026-09-19",
+   "lead": "https://www.jackcounty.org/",
+   "lead_read": {
+    "answered": false,
+    "final": null,
+    "names_county": false,
+    "office_host": false,
+    "status": null,
+    "url": "https://www.jackcounty.org/",
+    "why": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1016)>"
+   },
+   "read_from": "https://www.jackcounty.com",
+   "read_from_read": {
+    "answered": true,
+    "final": "https://www.jackcounty.com",
+    "names_county": false,
+    "office_host": false,
+    "office_site": false,
+    "status": 200,
+    "title": "",
+    "url": "https://www.jackcounty.com",
+    "why": "the page that answered never names the county"
+   },
+   "why": "nothing shows the address in hand is not the county's (the page that answered never names the county), so it stands"
+  },
+  {
+   "confirmed": true,
+   "county": "Jefferson",
+   "fetched": "2026-09-19",
+   "final": "https://jeffersoncountytx.gov/",
+   "lead": "https://jeffersoncountytx.gov/",
+   "lead_read": {
+    "answered": true,
+    "final": "https://jeffersoncountytx.gov/",
+    "names_county": true,
+    "office_host": false,
+    "office_site": false,
+    "status": 200,
+    "title": "Jefferson County TX",
+    "url": "https://jeffersoncountytx.gov/",
+    "why": null
+   },
+   "read_from": "https://www.jeffcotax.com",
+   "read_from_read": {
+    "answered": true,
+    "final": "https://jeffcotax.com/",
+    "names_county": false,
+    "office_host": true,
+    "office_site": true,
+    "status": 200,
+    "title": "Jefferson County Tax Office - Tax Assessor-Collector of Jefferson County, Texas",
+    "url": "https://www.jeffcotax.com",
+    "why": "answers as an office of the county rather than the county: Jefferson County Tax Office - Tax Assessor-Collector of Jefferson County, Texas"
+   },
+   "status": 200,
+   "why": null
+  },
+  {
+   "confirmed": true,
+   "county": "Jim Hogg",
+   "fetched": "2026-09-19",
+   "final": "https://www.co.jim-hogg.tx.us/",
+   "lead": "https://www.co.jim-hogg.tx.us/",
+   "lead_read": {
+    "answered": true,
+    "final": "https://www.co.jim-hogg.tx.us/",
+    "names_county": true,
+    "office_host": false,
+    "office_site": false,
+    "status": 200,
+    "title": "Jim Hogg County, Texas",
+    "url": "https://www.co.jim-hogg.tx.us/",
+    "why": null
+   },
+   "read_from": "https://www.jimhoggcountytax.org",
+   "read_from_read": {
+    "answered": true,
+    "final": "https://www.jimhoggcountytax.org",
+    "names_county": false,
+    "office_host": true,
+    "office_site": true,
+    "status": 200,
+    "title": "Property Search",
+    "url": "https://www.jimhoggcountytax.org",
+    "why": "answers as an office of the county rather than the county: Property Search"
+   },
+   "status": 200,
+   "why": null
+  },
+  {
+   "confirmed": false,
+   "county": "Johnson",
+   "fetched": "2026-09-19",
+   "lead": "https://www.johnsoncountytx.org/",
+   "lead_read": {
+    "answered": false,
+    "final": null,
+    "names_county": false,
+    "office_host": false,
+    "status": null,
+    "url": "https://www.johnsoncountytx.org/",
+    "why": "HTTPError: HTTP Error 403: Forbidden"
+   },
+   "read_from": "https://www.johnsoncountytaxoffice.org",
+   "read_from_read": {
+    "answered": true,
+    "final": "https://www.johnsoncountytaxoffice.org",
+    "names_county": false,
+    "office_host": true,
+    "office_site": true,
+    "status": 200,
+    "title": "Johnson County",
+    "url": "https://www.johnsoncountytaxoffice.org",
+    "why": "answers as an office of the county rather than the county: Johnson County"
+   },
+   "why": "the address in hand is an office of the county, but the county's stated address did not answer as the county (HTTPError: HTTP Error 403: Forbidden)"
+  },
+  {
+   "confirmed": true,
+   "county": "La Salle",
+   "fetched": "2026-09-19",
+   "final": "https://www.co.la-salle.tx.us/",
+   "lead": "https://www.co.la-salle.tx.us/",
+   "lead_read": {
+    "answered": true,
+    "final": "https://www.co.la-salle.tx.us/",
+    "names_county": true,
+    "office_host": false,
+    "office_site": false,
+    "status": 200,
+    "title": "La Salle County, Texas - Official Website",
+    "url": "https://www.co.la-salle.tx.us/",
+    "why": null
+   },
+   "read_from": "https://lasallecountytxtax.org/",
+   "read_from_read": {
+    "answered": true,
+    "final": "https://lasallecountytxtax.org/",
+    "names_county": false,
+    "office_host": true,
+    "office_site": true,
+    "status": 200,
+    "title": "La Salle County Tax Office",
+    "url": "https://lasallecountytxtax.org/",
+    "why": "answers as an office of the county rather than the county: La Salle County Tax Office"
+   },
+   "status": 200,
+   "why": null
+  },
+  {
+   "confirmed": false,
+   "county": "Lamar",
+   "fetched": "2026-09-19",
+   "lead": "https://www.co.lamar.tx.us/",
+   "lead_read": {
+    "answered": true,
+    "final": "https://www.lamarcountytx.gov/",
+    "names_county": true,
+    "office_host": false,
+    "office_site": false,
+    "status": 200,
+    "title": "Lamar County, Texas",
+    "url": "https://www.co.lamar.tx.us/",
+    "why": null
+   },
+   "read_from": "https://www.lamarcountytx.gov/",
+   "read_from_read": {
+    "answered": true,
+    "final": "https://www.lamarcountytx.gov/",
+    "names_county": true,
+    "office_host": false,
+    "office_site": false,
+    "status": 200,
+    "title": "Lamar County, Texas",
+    "url": "https://www.lamarcountytx.gov/",
+    "why": null
+   },
+   "why": "the address already in hand answers and names the county, so it stands"
+  },
+  {
+   "confirmed": true,
+   "county": "Madison",
+   "fetched": "2026-09-19",
+   "final": "https://www.co.madison.tx.us/",
+   "lead": "https://www.co.madison.tx.us/",
+   "lead_read": {
+    "answered": true,
+    "final": "https://www.co.madison.tx.us/",
+    "names_county": true,
+    "office_host": false,
+    "office_site": false,
+    "status": 200,
+    "title": "Madison County, Texas",
+    "url": "https://www.co.madison.tx.us/",
+    "why": null
+   },
+   "read_from": "https://madisontax.org/",
+   "read_from_read": {
+    "answered": true,
+    "final": "https://madisontax.org/",
+    "names_county": false,
+    "office_host": true,
+    "office_site": true,
+    "status": 200,
+    "title": "Madison Tax \u2013 County Tax Office",
+    "url": "https://madisontax.org/",
+    "why": "answers as an office of the county rather than the county: Madison Tax \u2013 County Tax Office"
+   },
+   "status": 200,
+   "why": null
+  },
+  {
+   "confirmed": false,
+   "county": "Matagorda",
+   "fetched": "2026-09-19",
+   "lead": "https://www.matagordatx.gov/",
+   "lead_read": {
+    "answered": true,
+    "final": "https://www.matagordatx.gov/",
+    "names_county": true,
+    "office_host": false,
+    "office_site": false,
+    "status": 200,
+    "title": "Matagorda County, Texas | Homepage",
+    "url": "https://www.matagordatx.gov/",
+    "why": null
+   },
+   "read_from": "https://www.co.matagorda.tx.us",
+   "read_from_read": {
+    "answered": true,
+    "final": "https://www.matagordatx.gov/",
+    "names_county": true,
+    "office_host": false,
+    "office_site": false,
+    "status": 200,
+    "title": "Matagorda County, Texas | Homepage",
+    "url": "https://www.co.matagorda.tx.us",
+    "why": null
+   },
+   "why": "the address already in hand answers and names the county, so it stands"
+  },
+  {
+   "confirmed": true,
+   "county": "Montgomery",
+   "fetched": "2026-09-19",
+   "final": "https://www.mctx.org/",
+   "lead": "https://www.mctx.org/",
+   "lead_read": {
+    "answered": true,
+    "final": "https://www.mctx.org/",
+    "names_county": true,
+    "office_host": false,
+    "office_site": false,
+    "status": 200,
+    "title": "Welcome to Montgomery County, Texas",
+    "url": "https://www.mctx.org/",
+    "why": null
+   },
+   "read_from": "https://www.mctotx.org",
+   "read_from_read": {
+    "answered": true,
+    "final": "https://www.mctotx.org",
+    "names_county": false,
+    "office_host": false,
+    "office_site": true,
+    "status": 200,
+    "title": "Montgomery County Tax Office",
+    "url": "https://www.mctotx.org",
+    "why": "answers as an office of the county rather than the county: Montgomery County Tax Office"
+   },
+   "status": 200,
+   "why": null
+  },
+  {
+   "confirmed": false,
+   "county": "Nacogdoches",
+   "fetched": "2026-09-19",
+   "lead": "https://www.co.nacogdoches.tx.us/",
+   "lead_read": {
+    "answered": false,
+    "final": null,
+    "names_county": false,
+    "office_host": false,
+    "status": null,
+    "url": "https://www.co.nacogdoches.tx.us/",
+    "why": "HTTPError: HTTP Error 403: Forbidden"
+   },
+   "read_from": "https://www.nacogdochesco.gov/",
+   "read_from_read": {
+    "answered": false,
+    "final": null,
+    "names_county": false,
+    "office_host": false,
+    "status": null,
+    "url": "https://www.nacogdochesco.gov/",
+    "why": "HTTPError: HTTP Error 403: Forbidden"
+   },
+   "why": "nothing shows the address in hand is not the county's (HTTPError: HTTP Error 403: Forbidden), so it stands"
+  },
+  {
+   "confirmed": false,
+   "county": "Sherman",
+   "fetched": "2026-09-19",
+   "lead": "https://www.co.sherman.tx.us/",
+   "lead_read": {
+    "answered": true,
+    "final": "https://www.shermancountytx.gov/",
+    "names_county": true,
+    "office_host": false,
+    "office_site": false,
+    "status": 200,
+    "title": "Sherman County, Texas",
+    "url": "https://www.co.sherman.tx.us/",
+    "why": null
+   },
+   "read_from": "https://www.shermancountytx.gov/",
+   "read_from_read": {
+    "answered": true,
+    "final": "https://www.shermancountytx.gov/",
+    "names_county": true,
+    "office_host": false,
+    "office_site": false,
+    "status": 200,
+    "title": "Sherman County, Texas",
+    "url": "https://www.shermancountytx.gov/",
+    "why": null
+   },
+   "why": "the address already in hand answers and names the county, so it stands"
+  },
+  {
+   "confirmed": false,
+   "county": "Sterling",
+   "fetched": "2026-09-19",
+   "lead": "https://www.co.sterling.tx.us/",
+   "lead_read": {
+    "answered": true,
+    "final": "https://www.sterlingcotx.gov/",
+    "names_county": true,
+    "office_host": false,
+    "office_site": false,
+    "status": 200,
+    "title": "Sterling County, Texas",
+    "url": "https://www.co.sterling.tx.us/",
+    "why": null
+   },
+   "read_from": "https://www.sterlingcotx.gov/",
+   "read_from_read": {
+    "answered": true,
+    "final": "https://www.sterlingcotx.gov/",
+    "names_county": true,
+    "office_host": false,
+    "office_site": false,
+    "status": 200,
+    "title": "Sterling County, Texas",
+    "url": "https://www.sterlingcotx.gov/",
+    "why": null
+   },
+   "why": "the address already in hand answers and names the county, so it stands"
+  },
+  {
+   "confirmed": true,
+   "county": "Travis",
+   "fetched": "2026-09-19",
+   "final": "https://www.traviscountytx.gov/",
+   "lead": "https://www.traviscountytx.gov/",
+   "lead_read": {
+    "answered": true,
+    "final": "https://www.traviscountytx.gov/",
+    "names_county": true,
+    "office_host": false,
+    "office_site": false,
+    "status": 200,
+    "title": "Travis County Homepage | Travis County, Texas",
+    "url": "https://www.traviscountytx.gov/",
+    "why": null
+   },
+   "read_from": "https://www.tax-office.traviscountytx.gov",
+   "read_from_read": {
+    "answered": false,
+    "final": null,
+    "names_county": false,
+    "office_host": true,
+    "status": null,
+    "url": "https://www.tax-office.traviscountytx.gov",
+    "why": "URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>"
+   },
+   "status": 200,
+   "why": null
+  },
+  {
+   "confirmed": false,
+   "county": "Uvalde",
+   "fetched": "2026-09-19",
+   "lead": "https://www.uvaldecounty.com/",
+   "lead_read": {
+    "answered": true,
+    "final": "https://www.uvaldecounty.gov/",
+    "names_county": true,
+    "office_host": false,
+    "office_site": false,
+    "status": 200,
+    "title": "Uvalde County Texas Official Website",
+    "url": "https://www.uvaldecounty.com/",
+    "why": null
+   },
+   "read_from": "https://www.uvaldecounty.gov",
+   "read_from_read": {
+    "answered": true,
+    "final": "https://www.uvaldecounty.gov",
+    "names_county": true,
+    "office_host": false,
+    "office_site": false,
+    "status": 200,
+    "title": "Uvalde County Texas Official Website",
+    "url": "https://www.uvaldecounty.gov",
+    "why": null
+   },
+   "why": "the address already in hand answers and names the county, so it stands"
+  },
+  {
+   "confirmed": false,
+   "county": "Wichita",
+   "fetched": "2026-09-19",
+   "lead": "https://wichitacountytx.com/",
+   "lead_read": {
+    "answered": true,
+    "final": "https://wichitacountytx.com/",
+    "names_county": false,
+    "office_host": false,
+    "status": 202,
+    "url": "https://wichitacountytx.com/",
+    "why": "answered 202"
+   },
+   "read_from": "https://www.wichitatax.com",
+   "read_from_read": {
+    "answered": true,
+    "final": "https://www.wichitatax.com",
+    "names_county": false,
+    "office_host": true,
+    "status": 202,
+    "url": "https://www.wichitatax.com",
+    "why": "answered 202"
+   },
+   "why": "the address in hand is an office of the county, but the county's stated address did not answer as the county (answered 202)"
+  },
+  {
+   "confirmed": false,
+   "county": "Willacy",
+   "fetched": "2026-09-19",
+   "lead": "https://www.co.willacy.tx.us/",
+   "lead_read": {
+    "answered": false,
+    "final": null,
+    "names_county": false,
+    "office_host": false,
+    "status": null,
+    "url": "https://www.co.willacy.tx.us/",
+    "why": "URLError: <urlopen error [Errno 104] Connection reset by peer>"
+   },
+   "read_from": "https://www.willacy.gov/",
+   "read_from_read": {
+    "answered": true,
+    "final": "https://www.willacy.gov/",
+    "names_county": true,
+    "office_host": false,
+    "office_site": false,
+    "status": 200,
+    "title": "Willacy County, Texas",
+    "url": "https://www.willacy.gov/",
+    "why": null
+   },
+   "why": "the address already in hand answers and names the county, so it stands"
+  },
+  {
+   "confirmed": false,
+   "county": "Wilson",
+   "fetched": "2026-09-19",
+   "lead": "https://www.co.wilson.tx.us/",
+   "lead_read": {
+    "answered": true,
+    "final": "https://www.co.wilson.tx.us/",
+    "names_county": true,
+    "office_host": false,
+    "office_site": false,
+    "status": 200,
+    "title": "Wilson County, Texas",
+    "url": "https://www.co.wilson.tx.us/",
+    "why": null
+   },
+   "read_from": "https://www.wilsoncountytx.gov",
+   "read_from_read": {
+    "answered": true,
+    "final": "https://www.wilsoncountytx.gov",
+    "names_county": true,
+    "office_host": false,
+    "office_site": false,
+    "status": 200,
+    "title": "Wilson County, Texas",
+    "url": "https://www.wilsoncountytx.gov",
+    "why": null
+   },
+   "why": "the address already in hand answers and names the county, so it stands"
+  },
+  {
+   "confirmed": false,
+   "county": "Yoakum",
+   "fetched": "2026-09-19",
+   "lead": "https://www.co.yoakum.tx.us/",
+   "lead_read": {
+    "answered": true,
+    "final": "https://www.yoakumcounty.gov/",
+    "names_county": true,
+    "office_host": false,
+    "office_site": false,
+    "status": 200,
+    "title": "Homepage | Yoakum County Tx",
+    "url": "https://www.co.yoakum.tx.us/",
+    "why": null
+   },
+   "read_from": "https://www.yoakumcounty.gov/",
+   "read_from_read": {
+    "answered": true,
+    "final": "https://www.yoakumcounty.gov/",
+    "names_county": true,
+    "office_host": false,
+    "office_site": false,
+    "status": 200,
+    "title": "Homepage | Yoakum County Tx",
+    "url": "https://www.yoakumcounty.gov/",
+    "why": null
+   },
+   "why": "the address already in hand answers and names the county, so it stands"
+  }
+ ],
+ "generated": "2026-09-19T23:20:32Z",
+ "seconds": 48,
+ "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AcreAI-research/1.0 (county clerk records; contact via the repository)"
+}

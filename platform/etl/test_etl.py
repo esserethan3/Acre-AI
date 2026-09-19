@@ -19027,9 +19027,40 @@ check("third read 2026-09-19: no clerk page found" in _tr_none["site_note"]
       and _tr_rec["access"] == "no_online_index"
       and _tr_hit["access"] == "robots_disallow" and _tr_hit["search_url"] == "https://zqx.tx.publicsearch.us/",
       "deeds_clerk: the third read is merged by the same rules as the second — a clerk page naming recording with no search is no_online_index, a vendor link takes the vendor's class — and its notes say it was the third read and name the address it started from")
+# ---- the fourth read: the site's own published index, and nothing guessed
+_smrec = {"tried": []}
+_sm_fetch, _dcl._fetch = _dcl._fetch, lambda u, **k: (
+    (u, 200, "User-agent: *\nSitemap: https://zqx.example/sitemap.xml\n") if u.endswith("robots.txt") else
+    (u, 200, "<urlset><url><loc>https://zqx.example/181/County-Clerk</loc></url>"
+             "<url><loc>https://zqx.example/9/Parks</loc></url></urlset>") if u.endswith("sitemap.xml") else
+    (u, 200, "<a href='https://zqx.tx.publicsearch.us/'>Official Public Records Search</a> deed recording"))
+try:
+    _smu = _dcl.sitemap_urls("https://zqx.example", _smrec)
+    _sm4 = _dcl.discover_fourth_one("Zqx", "https://zqx.example")
+    _smref = _dcl.discover_fourth_one("Zqx", "https://zqx.example", "HTTPError: HTTP Error 403: Forbidden")
+finally:
+    _dcl._fetch = _sm_fetch
+check(_smu == ["https://zqx.example/181/County-Clerk"] and _smrec["sitemap_declared"] is True
+      and [cp["href"] for cp in _sm4["clerk_pages"]] == ["https://zqx.example/181/County-Clerk"]
+      and _sm4["clerk_names_recording"] is True
+      and [c["href"] for c in _sm4["candidates"]] == ["https://zqx.tx.publicsearch.us/"]
+      and _smref["error"].startswith("carried forward, not asked again")
+      and _smref["clerk_pages"] == [] and os.path.basename(_dcl.DISCOVERY4) == "discovery4.json",
+      "deeds_clerk: the fourth read follows the sitemap the county's own robots.txt declares, fetches only the pages that sitemap lists whose path names a clerk — the parks page is not opened and no URL is guessed — and carries a refusal forward instead of asking again")
+_e4 = _dcl.merge_read({"provider": None, "search_url": None, "access": "unresearched", "evidence": []},
+                      {"fetched": "2026-09-19", "clerk_pages": [], "tried": [],
+                       "candidates": [{"page": "https://zqx.example/181/County-Clerk", "href": "https://zqx.tx.publicsearch.us/",
+                                       "text": "Official Public Records Search", "depth": 1}]}, "fourth read")
+check(_e4["access"] == "robots_disallow" and _e4["search_url"] == "https://zqx.tx.publicsearch.us/",
+      "deeds_clerk: a fourth-read record is merged by exactly the rules the second and third reads use")
+_d4 = json.load(open(os.path.join(_dr.ROOT, "data", "deeds", "discovery4.json"), encoding="utf-8"))
+check("no URL is guessed" in _d4["_about"] and "no account was created" in _d4["_about"]
+      and all(c.get("site", "").startswith("http") for c in _d4["counties"]),
+      "deeds_clerk: the fourth-read record says in its own text that only the sitemap's own pages were fetched")
+
 _reg3 = _yaml_d.safe_load(open(os.path.join(_dr.ROOT, "data", "deeds", "clerks.yaml"), encoding="utf-8"))["counties"]
 _d3 = json.load(open(os.path.join(_dr.ROOT, "data", "deeds", "discovery3.json"), encoding="utf-8"))
-check(len(_reg3) == 254 and sum(1 for e in _reg3.values() if e["access"] == "unresearched") <= 30
+check(len(_reg3) == 254 and sum(1 for e in _reg3.values() if e["access"] == "unresearched") <= 20
       and all(e.get("next_action") for e in _reg3.values())
       and "lead" in _d3["_about"] and "no account was created" in _d3["_about"]
       and all(c.get("lead", "").startswith("http") for c in _d3["counties"]),

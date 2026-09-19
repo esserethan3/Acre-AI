@@ -29,6 +29,7 @@ Generated 2026-09-19 by `platform/etl/deeds_clerk.py --requests`. Nothing here h
 | Coleman | robots_disallow | `records_requests/deeds/coleman_recording_index_request.txt` |
 | Collin | robots_disallow | `records_requests/deeds/collin_recording_index_request.txt` |
 | Collingsworth | no_online_index | `records_requests/deeds/collingsworth_recording_index_request.txt` |
+| Comanche | vendor_login | `records_requests/deeds/comanche_recording_index_request.txt` |
 | Concho | robots_disallow | `records_requests/deeds/concho_recording_index_request.txt` |
 | Coryell | vendor_login | `records_requests/deeds/coryell_recording_index_request.txt` |
 | Crockett | no_online_index | `records_requests/deeds/crockett_recording_index_request.txt` |
@@ -63,6 +64,7 @@ Generated 2026-09-19 by `platform/etl/deeds_clerk.py --requests`. Nothing here h
 | Hockley | robots_disallow | `records_requests/deeds/hockley_recording_index_request.txt` |
 | Houston | robots_disallow | `records_requests/deeds/houston_recording_index_request.txt` |
 | Hutchinson | vendor_login | `records_requests/deeds/hutchinson_recording_index_request.txt` |
+| Irion | robots_disallow | `records_requests/deeds/irion_recording_index_request.txt` |
 | Jackson | no_online_index | `records_requests/deeds/jackson_recording_index_request.txt` |
 | Jefferson | robots_disallow | `records_requests/deeds/jefferson_recording_index_request.txt` |
 | Jim Hogg | robots_disallow | `records_requests/deeds/jim_hogg_recording_index_request.txt` |

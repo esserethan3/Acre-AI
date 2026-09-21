@@ -316,6 +316,20 @@ def write_registry(path: str) -> tuple:
                  "Texas counties we know the district exists and have not yet found a bulk export to ask for. "
                  "Those counties are not failures — nothing was attempted for them, and the blocker column "
                  "says so rather than claiming a download that never ran.\n\n")
+        try:
+            with open(os.path.join(ROOT, "data", "taxroll", "not_an_export.json"), encoding="utf-8") as nf:
+                nae = json.load(nf)
+        except (OSError, ValueError):
+            nae = None
+        if nae:
+            printed = [c for c, v in nae["counties"].items() if "printed" in (v.get("why") or "")]
+            fh.write(f"**And part of that gap is a publishing choice, not an unread source.** On "
+                     f"{nae['checked']} the {len(nae['counties'])} strongest untriaged candidates were opened rather "
+                     f"than trusted: {len(printed)} of them — {', '.join(sorted(printed))} — name themselves a "
+                     f"certified appraisal roll or a tax roll and ARE one, as a PDF or as a spreadsheet of one "
+                     f"printed page per sheet. A printed roll is not a bulk export and is not read here. The "
+                     f"reason each was refused is in `data/taxroll/not_an_export.json`; none of it says the county "
+                     f"publishes no roll, only that the file found is not a data file.\n\n")
         acct = [r for r in rs if r["district_accounts"] is not None]
         wider = [r for r in acct if r["district_accounts"] > r["records"]]
         none = [r for r in rs if r["records"] is not None and r["district_accounts"] is None]

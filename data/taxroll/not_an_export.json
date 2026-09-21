@@ -1,0 +1,42 @@
+{
+ "_about": "Candidates that named themselves a roll and were refused adoption after the file itself was read. A score orders candidates and a name suggests one; what the host serves decides. Nothing here says the county publishes no roll \u2014 only that THIS file is not a bulk export.",
+ "checked": "2026-09-21",
+ "counties": {
+  "Blanco": {
+   "score": 5,
+   "why": "nothing in its name or link text says it is a roll"
+  },
+  "Callahan": {
+   "score": 22,
+   "why": "a zip of 4 PDF(s) \u2014 the printed roll, not an export"
+  },
+  "Cochran": {
+   "score": 26,
+   "why": "a zip of 1 PDF(s) \u2014 the printed roll, not an export"
+  },
+  "Coryell": {
+   "score": 21,
+   "why": "an .xls of 6,879 sheets, 6,879 named for a printed page \u2014 a report through a converter, not an export"
+  },
+  "Kerr": {
+   "score": 18,
+   "why": "the host answered 404"
+  },
+  "Rains": {
+   "score": 6,
+   "why": "nothing in its name or link text says it is a roll"
+  },
+  "Robertson": {
+   "score": 25,
+   "why": "a zip of 1 PDF(s) \u2014 the printed roll, not an export"
+  },
+  "Tyler": {
+   "score": 6,
+   "why": "nothing in its name or link text says it is a roll"
+  },
+  "Walker": {
+   "score": 6,
+   "why": "nothing in its name or link text says it is a roll"
+  }
+ }
+}

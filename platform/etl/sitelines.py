@@ -71,6 +71,7 @@ import envscreen                                                           # noq
 import oilgas                                                              # noqa: E402
 import aquifergeology                                                      # noqa: E402
 import pwssources
+import pwswells                                                              # noqa: E402
 import evaporation                                                          # noqa: E402
 import pwsarea                                                              # noqa: E402
 import pwsrestrict                                                          # noqa: E402
@@ -2385,7 +2386,7 @@ def water_system_line(r: dict) -> str | None:
         facts = pwsarea.describe_system(s)
         when = f", boundary updated {a['updated']}" if a.get("updated") else ""
         flag = "" if a["active"] else " (TWDB flags the boundary inactive)"
-        parts.append(f"{a['pwsid']} {a['name']}{flag}{when}" + (f" — SDWIS: {facts}" if facts else " — no SDWIS inventory record read") + pwsfacilities.clause(a["pwsid"]) + pwsconnections.clause(a["pwsid"]) + municipalintake.clause(a["pwsid"]) + pwslcr.clause(a["pwsid"]) + pwssitevisits.clause(a["pwsid"]) + pwscompliance.clause(a["pwsid"]) + pwsenforcement.clause(a["pwsid"]) + pwsrestrict.clause(a["pwsid"]) + waterloss.clause(a["pwsid"]) + conservation.clause(a["pwsid"]) + ucmrresults.clause(a["pwsid"]))
+        parts.append(f"{a['pwsid']} {a['name']}{flag}{when}" + (f" — SDWIS: {facts}" if facts else " — no SDWIS inventory record read") + pwsfacilities.clause(a["pwsid"]) + pwswells.clause(a["pwsid"]) + pwsconnections.clause(a["pwsid"]) + municipalintake.clause(a["pwsid"]) + pwslcr.clause(a["pwsid"]) + pwssitevisits.clause(a["pwsid"]) + pwscompliance.clause(a["pwsid"]) + pwsenforcement.clause(a["pwsid"]) + pwsrestrict.clause(a["pwsid"]) + waterloss.clause(a["pwsid"]) + conservation.clause(a["pwsid"]) + ucmrresults.clause(a["pwsid"]))
     more = f"; {len(areas) - 2} more overlapping area{'s' if len(areas) > 3 else ''} not listed" if len(areas) > 2 else ""
     sv = pwsarea.systems_meta().get("retrieved")
     return (f"water system: the centroid lies inside the mapped service area of {'; and of '.join(parts)}{more} "

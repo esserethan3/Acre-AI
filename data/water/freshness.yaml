@@ -501,6 +501,12 @@ stores:
     basis: undeclared
     recheck_days: 180
     builder: "python3 platform/bulk/build_pws_sources.py"
+  pws_source_wells.json:
+    source: TCEQ's mapped public water system source wells joined to TWDB's groundwater database by the state well number TCEQ publishes
+    source_cadence: derived
+    basis: rebuilt whenever pws_sources.json or the GWDB tables move — it fetches nothing of its own
+    recheck_days: 180
+    builder: "python3 platform/bulk/build_pws_source_wells.py"
   water_districts.json:
     source: TCEQ water districts (the Water Districts Viewer's own map service)
     source_cadence: undeclared

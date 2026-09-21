@@ -4,15 +4,15 @@
   "by_status":{
    "DERIVED":1,
    "FRESH":52,
-   "NO_DATE":2,
+   "NO_DATE":3,
    "ONE_OFF":7,
    "UNDECLARED":24
   },
   "declarations":"data/water/freshness.yaml",
   "failures_read_from":"the fetchers' own manifests under data/water/raw/, which are not in git; where they are absent the failures recorded in this file at the last build are carried forward, so a checkout that never ran the fetchers reports the known gaps rather than none",
-  "files_the_declarations_name":97,
+  "files_the_declarations_name":98,
   "note":"published, retrieved and refreshed are three different dates and are never merged. A recheck interval is this platform's decision, not the source's promise.",
-  "stores":86,
+  "stores":87,
   "why_the_two_counts_differ":"a declaration is an ACQUISITION and a file is a file. One pull often lands as several: the GWDB download is seven files under data/gwdb/, and declaring each would report seven sources where there is one. Every store file the estate holds is accounted for either by its own declaration or by another declaration's also_files, and the builder walks the disk and refuses to write this page while any file is not. How many of those files a given checkout actually has varies -- several are gitignored -- so this page counts what the declarations name, which does not."
  },
  "stores":[
@@ -61,6 +61,29 @@
    "store":"district_fee_requests.json",
    "superseded_by":"",
    "version":"district-fee-requests-1"
+  },
+  {
+   "age_days":null,
+   "also_files":[],
+   "basis":"rebuilt whenever pws_sources.json or the GWDB tables move \u2014 it fetches nothing of its own",
+   "basis_note":"",
+   "builder":"python3 platform/bulk/build_pws_source_wells.py",
+   "bytes":7168202,
+   "derived":false,
+   "failures":{},
+   "note":"",
+   "one_off":false,
+   "present":true,
+   "published":"",
+   "recheck_days":180,
+   "refreshed":"",
+   "retrieved":"",
+   "source":"TCEQ's mapped public water system source wells joined to TWDB's groundwater database by the state well number TCEQ publishes",
+   "source_cadence":"derived",
+   "status":"NO_DATE",
+   "store":"pws_source_wells.json",
+   "superseded_by":"",
+   "version":"pws-source-wells-1"
   },
   {
    "age_days":4,

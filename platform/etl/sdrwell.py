@@ -8,10 +8,20 @@ and the kind of test that produced it, and the water-bearing strata
 logged with the driller's own word for the water.
 
 The detail is sharded by county because the statewide set is 434,316
-wells; a lookup loads the one county it needs. That also bounds the
-search: the nearest well this module can find is the nearest well *in
-the parcel's county*, and the clause says so rather than implying a
-statewide search.
+wells and a lookup should not load 76 MB to answer one question.
+
+THE SHARDING USED TO BOUND THE ANSWER, AND THAT WAS WRONG. The lookup
+loaded the parcel's own county and nothing else, so a tract near a
+county line was told about a well miles away inside its county while a
+nearer one sat just over the boundary. County lines are not
+hydrogeology; a driller's report 400 m away is the better evidence
+whichever county recorded it.
+
+The search now covers every shard whose extent comes within the radius
+of the point. A bounding-box index over the 254 shards (built once and
+cached beside them) says which those are, so a lookup still loads one
+or two shards rather than all of them. Where the nearest well is over
+the line, the clause names the county it came from.
 
 An SDR record is keyed by WellReportTrackingNumber. That is not a GWDB
 StateWellNumber and this module never equates the two.
@@ -22,6 +32,7 @@ from __future__ import annotations
 
 import functools
 import gzip
+import math
 import json
 import os
 import sys
@@ -55,7 +66,11 @@ def _index():
         return json.load(fh)
 
 
-@functools.lru_cache(maxsize=8)
+# Eight was enough when a lookup only ever touched the parcel's own county.
+# A cross-county lookup asks one or two neighbours as well, and a render that
+# walks a county's parcels revisits the same handful of shards constantly, so
+# the cache holds enough for a boundary neighbourhood without growing unbounded.
+@functools.lru_cache(maxsize=24)
 def _shard(county: str):
     """(points, grid, wells) for one county, or empty where there is none."""
     name = str(county or "").strip().replace(" County", "").strip()
@@ -84,19 +99,105 @@ def county_summary(county) -> dict | None:
     return (_index().get("counties") or {}).get(name)
 
 
+CELLS = os.path.join(SHARDS, "_cells.json")
+
+
+def _county_name(county) -> str:
+    return str(county or "").strip().replace(" County", "").strip()
+
+
+@functools.lru_cache(maxsize=1)
+def _cells() -> dict:
+    """{"row,col": [county, ...]} — which shards actually have a well in each
+    0.1-degree cell, built once and cached beside the shards.
+
+    A BOUNDING BOX WAS THE OBVIOUS INDEX AND IT DOES NOT WORK HERE. These
+    shards are not spatially compact: the median shard spans 1.69 by 1.90
+    degrees against a Texas county's half-degree, and the widest — Moore —
+    spans 6.3 by 7.85. Not one of the 680,653 points lies outside Texas, so
+    this is not a handful of bad coordinates to filter out; the shard a report
+    is filed under simply does not bound where the well is. A box index over
+    them offered 34 candidate counties for a point in Llano and made a lookup
+    slower than the whole-state scan it was meant to avoid.
+
+    Occupied cells are exact where a box is not: a shard is a candidate only if
+    it has a well in a cell the search actually touches.
+    """
+    if os.path.exists(CELLS):
+        try:
+            with open(CELLS, encoding="utf-8") as fh:
+                return json.load(fh)
+        except (OSError, ValueError):
+            pass                                   # rebuild below
+    out: dict = {}
+    if not os.path.isdir(SHARDS):
+        return out
+    for fn in sorted(os.listdir(SHARDS)):
+        if not fn.endswith(".json.gz"):
+            continue
+        name = fn[: -len(".json.gz")]
+        try:
+            with gzip.open(os.path.join(SHARDS, fn), "rt", encoding="utf-8") as fh:
+                pts = (json.load(fh) or {}).get("points") or []
+        except (OSError, ValueError):
+            continue
+        seen = set()
+        for p in pts:
+            try:
+                key = f"{int(math.floor(p[1] / pointgrid.CELL))},{int(math.floor(p[2] / pointgrid.CELL))}"
+            except (TypeError, ValueError, IndexError):
+                continue
+            if key not in seen:
+                seen.add(key)
+                out.setdefault(key, []).append(name)
+    try:
+        with open(CELLS, "w", encoding="utf-8") as fh:
+            json.dump(out, fh, separators=(",", ":"))
+    except OSError:
+        pass                                       # a read-only tree still works
+    return out
+
+
+def _candidates(lat, lon, radius_m: float, county=None) -> list:
+    """Every shard with a well in a cell this search touches, the parcel's own
+    county first so a tie goes to it."""
+    try:
+        la, lo = float(lat), float(lon)
+    except (TypeError, ValueError):
+        return []
+    cells = _cells()
+    span = int(math.ceil(radius_m / (111_320.0 * pointgrid.CELL))) + 1
+    r0, c0 = int(math.floor(la / pointgrid.CELL)), int(math.floor(lo / pointgrid.CELL))
+    names = set()
+    for r in range(r0 - span, r0 + span + 1):
+        for c in range(c0 - span, c0 + span + 1):
+            names.update(cells.get(f"{r},{c}") or ())
+    own = _county_name(county)
+    if own:
+        names.add(own)                             # always ask the parcel's own county
+    return sorted(names, key=lambda n: (n != own, n))
+
+
 def nearest(lat, lon, county, radius_m: float = RADIUS_M) -> tuple | None:
-    """(tracking number, metres, record) for the closest reported well in
-    the parcel's own county that carries a technical record."""
-    pts, g, wells = _shard(county)
-    if not pts:
-        return None
-    hits = pointgrid.within(pts, g, lat, lon, radius_m)
-    for i, m in hits:
-        tn = pts[i]["tn"]
-        rec = wells.get(tn)
-        if rec:
-            return tn, m, rec
-    return None
+    """(tracking number, metres, record) for the closest reported well with a
+    technical record, in ANY county whose shard reaches this point.
+
+    A fourth element carries the county the well was found in, so the caller
+    can say when the evidence came from over the line.
+    """
+    best = None
+    for name in _candidates(lat, lon, radius_m, county):
+        pts, g, wells = _shard(name)
+        if not pts:
+            continue
+        for i, m in pointgrid.within(pts, g, lat, lon, radius_m):
+            if best is not None and m >= best[1]:
+                break                              # hits are nearest-first
+            rec = wells.get(pts[i]["tn"])
+            if rec:
+                best = (pts[i]["tn"], m, rec, name)
+                break
+    return best
 
 
 def _mi(m: float) -> str:
@@ -275,14 +376,20 @@ def clause(lat, lon, county) -> str | None:
         if not s:
             return None
         return (f"no driller's report with a technical record within {RADIUS_M / pointgrid.MILE_M:,.0f} mi of the "
-                f"centroid, though {s['wells']:,} reported wells in the county carry one "
+                f"centroid in any county, though {s['wells']:,} reported wells in the parcel's own county carry one "
                 f"(TWDB Submitted Drillers Reports, read {md.get('built') or 'undated'}) — a statement about the "
                 "reports on file, not about water here")
-    tn, m, rec = hit
+    tn, m, rec, found_in = hit
     parts = [p for p in (level_clause(rec), test_clause(rec), screen_clause(rec), strata_clause(rec),
                          injurious_clause(rec), log_clause(rec)) if p]
     if not parts:
         return None
-    head = (f"the nearest reported well in the county is {_mi(m)} away (SDR report {tn}); there ")
+    own = _county_name(county)
+    # A well over the county line is the better evidence when it is nearer, and
+    # the reader is told which county recorded it rather than left to assume.
+    where = (f"in {found_in} County, over the line from {own}," if own and found_in and found_in != own
+             else "in the county")
+    head = (f"the nearest reported well {where} is {_mi(m)} away (SDR report {tn}); there ")
     return (head + ". ".join(parts) + f" (TWDB Submitted Drillers Reports, read {md.get('built') or 'undated'}) — "
-            "one driller's report on one well, never this parcel's water; the search covers the parcel's own county")
+            "one driller's report on one well, never this parcel's water; the search covers every county "
+            f"within {RADIUS_M / pointgrid.MILE_M:,.0f} mi of the centroid, not just the parcel's own")

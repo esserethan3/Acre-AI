@@ -45,6 +45,24 @@ def dtype_name(code: str) -> str:
     return names.get(c.upper()) or (f"discharge type code {c}" if c else "discharge type not coded")
 
 
+def within_radius(lat, lon, radius_m: float = RADIUS_M) -> list:
+    """Every mapped outfall within the radius as (point, metres), nearest first.
+
+    nearby() answers "what is closest"; the capacity read needs the whole set,
+    because the plant that could take a development's flow is rarely the nearest
+    point — it is the biggest one in reach. One grid serves both rather than a
+    second copy of the index.
+    """
+    _m, pts, g = _load()
+    if not pts or lat is None or lon is None:
+        return []
+    try:
+        float(lat), float(lon)
+    except (TypeError, ValueError):
+        return []
+    return [(pts[i], d) for i, d in within(pts, g, lat, lon, radius_m)]
+
+
 def nearby(lat, lon, radius_m: float = RADIUS_M) -> dict | None:
     m, pts, g = _load()
     if not pts or lat is None or lon is None:

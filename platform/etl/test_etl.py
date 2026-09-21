@@ -8833,6 +8833,84 @@ check(_slg.LINES["pws_sources"]({"location.lat": 31.0, "location.lon": -100.0}).
 _pws.PATH = _pws_path; _pws.reload()
 if os.path.exists(_pws_path):
     check(_pws.meta().get("wells", 0) >= 18000 and (_pws.nearby(29.7604, -95.3698) or {}).get("within_1mi", 0) >= 1, "the committed store carries the mapped sources and finds them in Houston")
+
+print()
+print("a water system's own source wells, joined to TWDB by the state well number TCEQ publishes")
+import pwswells as _psw                                                 # noqa: E402
+import build_pws_source_wells as _bpsw                                  # noqa: E402
+check(round(_bpsw.separation_m(30.0, -98.0, 30.0009, -98.0)) == 100 and _bpsw.separation_m(30.0, -98.0, None, -98.0) is None,
+      "the corroboration distance is metres on the ground, and a missing coordinate is no distance")
+
+_fix = {"meta": {"tceq_retrieved": "2026-09-18"}, "systems": {
+    "TX9990001": {"system": "CITY OF FIXTURE", "wells": [
+        {"kind": "well", "status": "O", "state_well_no": "6512345", "depth_tceq_ft": 800.0,
+         "gwdb": {"aquifer": "Gulf Coast", "depth_ft": 802.0, "depth_agreement_ft": 2.0,
+                  "coord_separation_m": 18.0, "open_intervals_ft": [[600, 780, "screen"]],
+                  "levels": {"n": 12, "first": "1975-03-01", "last": "2025-08-14",
+                             "last_depth_to_water_ft": 240.0, "last_flagged_questionable": False}}},
+        {"kind": "well", "status": "O", "state_well_no": "6512346", "depth_tceq_ft": 300.0,
+         "gwdb": {"aquifer": "Gulf Coast", "depth_ft": 600.0, "depth_agreement_ft": 300.0}},
+        {"kind": "well", "status": "A", "state_well_no": "6512347", "depth_tceq_ft": 100.0, "gwdb": None,
+         "gwdb_note": "TWDB's groundwater database holds no well under this number"}]},
+    "TX9990002": {"system": "RETIRED ONLY", "wells": [
+        {"kind": "well", "status": "A", "state_well_no": "7000001", "depth_tceq_ft": 2200.0,
+         "gwdb": {"aquifer": "Carrizo-Wilcox", "depth_ft": 2227.0, "depth_agreement_ft": 27.0}}]},
+    "TX9990003": {"system": "NO NUMBERS", "wells": [
+        {"kind": "well", "status": "O", "depth_tceq_ft": 410.0}]},
+    "TX9990004": {"system": "BUYS EVERY DROP", "wells": [
+        {"kind": "intake", "status": "O", "water_body": "LAKE FIXTURE"}]}}}
+_pswtmp = _tfw.mkdtemp()
+with open(os.path.join(_pswtmp, "pws_source_wells.json"), "w", encoding="utf-8") as fh:
+    _jw.dump(_fix, fh)
+_psw_path = _psw.PATH; _psw.PATH = os.path.join(_pswtmp, "pws_source_wells.json"); _psw.reload()
+
+_c1 = _psw.clause("TX9990001")
+check("3 source wells for it, 2 of them coded operational" in _c1 and "2 reach TWDB's own record" in _c1
+      and "median of 802 ft" not in _c1 and "median of 701 ft" in _c1 and "Gulf Coast" in _c1,
+      f"operational wells are counted apart from the rest and the depths are TWDB's: {_c1}")
+check("open to the aquifer at 600\u2013780 ft (screen)" in _c1 and "12 times, most recently 240 ft below land surface on 2025-08-14" in _c1,
+      f"the completion interval and the measured water level travel with the well: {_c1}")
+check("1 of them carries depths from the two agencies that differ by more than 50 ft" in _c1
+      and "both figures are kept rather than reconciled" in _c1,
+      f"a disagreement between the two agencies is reported, not averaged away: {_c1}")
+
+# An abandoned well is evidence about the aquifer and is NOT the system's supply.
+_c2 = _psw.clause("TX9990002")
+check("0 of them coded operational" in _c2 and "none of them coded operational, so what follows describes wells "
+      "that are not in service" in _c2 and "2,227 ft" in _c2,
+      f"where nothing operational resolves, the retired wells are reported AND labelled: {_c2}")
+check("reaches TWDB" in _c2 and "reach TWDB" not in _c2, f"one well takes the singular: {_c2}")
+
+_c3 = _psw.clause("TX9990003")
+check("none of them names a state well number that reaches TWDB" in _c3 and "1 source well for it" in _c3,
+      f"a system whose wells name no resolvable number says so at that length: {_c3}")
+check(_psw.clause("TX9990004") == "" and _psw.clause("TX0000000") == "" and _psw.clause(None) == "",
+      "a system that draws from a river has no source wells, and that is not a gap to render")
+for _c in (_c1, _c2, _c3):
+    check("not a yield, not a capacity to serve and not a statement about water under this parcel" in _c,
+          "every rendering says what a source well is not")
+check(len(_psw.resolved("TX9990001", operational_only=True)) == 2 and len(_psw.wells("TX9990001")) == 3
+      and [a for _, a in _psw.depths("TX9990001")] == ["TWDB", "TWDB"],
+      "the agency that published each depth is kept beside it")
+_psw.PATH = _psw_path; _psw.reload()
+
+if os.path.exists(_psw_path):
+    _m = _psw.meta()
+    _j, _cor, _cv = _m["join"], _m["corroboration"], _m["coverage"]
+    # The join is only worth having because it is corroborated OUTSIDE the
+    # identifier: two agencies independently describing the same holes.
+    check(_cor["depth_identical_within_1ft"] >= 70 and _cor["depth_within_50ft"] >= 90
+          and _cor["coord_median_separation_m"] <= 100,
+          f"the committed join is corroborated: {_cor['depth_identical_within_1ft']}% of depths agree to the foot, "
+          f"{_cor['depth_within_50ft']}% within 50 ft, median coordinate separation "
+          f"{_cor['coord_median_separation_m']:,.0f} m")
+    check(_j["wells_resolved_in_gwdb"] >= 10000 and _cv["systems_with_a_well_source"] > _cv["systems_with_a_resolved_well"]
+          and _cv["denominator"].startswith("systems with at least one mapped WELL source"),
+          f"{_cv['systems_with_a_resolved_well']:,} of {_cv['systems_with_a_well_source']:,} well-source systems reach "
+          "a TWDB record, and the denominator is the systems the dataset applies to")
+    check("no system, well or aquifer is matched by name" in _j["method"].lower()
+          and "resolves 2" in _j["padding_note"],
+          "the join declares it is an identifier and that short numbers are refused rather than padded into a match")
 _or = _bof.normalize([{"attributes": {"PERMIT_NUM": "10495-090", "OUTFALL": "002", "NPDES_NUM": "TX0021", "PERMITTEE": "CITY OF FIXTURE", "STATUS": "C", "DTYPE": "W", "COUNTY": "HARRIS", "SEGMENT": "1007", "BASIN": "10"}, "geometry": {"x": -95.3698, "y": 29.7660}},
                       {"attributes": {"PERMIT_NUM": "10495-090", "OUTFALL": "002", "PERMITTEE": "CITY OF FIXTURE", "STATUS": "C", "DTYPE": "W", "COUNTY": "HARRIS"}, "geometry": {"x": -95.3698, "y": 29.7660}}])
 check(len(_or) == 1 and _or[0]["county"] == "Harris" and _or[0]["permit"] == "10495-090", f"an outfall keeps its permit and county; a duplicate point is one: {_or}")

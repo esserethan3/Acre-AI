@@ -10,11 +10,11 @@ Three dates, kept apart:
 
 A store can be retrieved today and still hold data that ends in 2024. A recheck interval is this platform's decision about how often to look; it is not a promise by the source, and for several sources it is deliberately far longer than the source's own cadence.
 
-**Every store file in the estate is accounted for.** 86 declarations naming 97 files — a declaration is an ACQUISITION and a file is a file. One pull often lands as several: the GWDB download is seven files under data/gwdb/, and declaring each would report seven sources where there is one. Every store file the estate holds is accounted for either by its own declaration or by another declaration's also_files, and the builder walks the disk and refuses to write this page while any file is not. How many of those files a given checkout actually has varies -- several are gitignored -- so this page counts what the declarations name, which does not. An undeclared file stops this page being written rather than being left out of it.
+**Every store file in the estate is accounted for.** 87 declarations naming 98 files — a declaration is an ACQUISITION and a file is a file. One pull often lands as several: the GWDB download is seven files under data/gwdb/, and declaring each would report seven sources where there is one. Every store file the estate holds is accounted for either by its own declaration or by another declaration's also_files, and the builder walks the disk and refuses to write this page while any file is not. How many of those files a given checkout actually has varies -- several are gitignored -- so this page counts what the declarations name, which does not. An undeclared file stops this page being written rather than being left out of it.
 
 | Status | Stores | Meaning |
 |---|---:|---|
-| NO_DATE | 2 | the store records no date to measure from |
+| NO_DATE | 3 | the store records no date to measure from |
 | UNDECLARED | 24 | no cadence established for the source yet — the interval is a default, not a finding |
 | FRESH | 52 | rechecked inside its interval |
 | ONE_OFF | 7 | a closed archive; never stale, only superseded |
@@ -26,6 +26,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 |---|---|---|---|---|---|---:|---:|
 | `ccn_release.json` | NO_DATE | undeclared | undeclared | — | — | — | 180 |
 | `district_fee_requests.json` | NO_DATE | undeclared | undeclared | — | — | — | 180 |
+| `pws_source_wells.json` | NO_DATE | derived | rebuilt whenever pws_sources.json or the GWDB tables move — it fetches nothing of its own | — | — | — | 180 |
 | `desal_plants.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-17 | 4 | 180 |
 | `disposal_wells.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-16 | 5 | 180 |
 | `district_fee_docs.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-17 | 4 | 180 |
@@ -123,7 +124,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 
 ## Cadences still to establish
 
-26 of 86. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
+26 of 87. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
 
 - `ccn_release.json` — PUC certificate of convenience and necessity releases
 - `district_fee_requests.json` — derived from district_fees.json and district_fee_docs.json; nothing is fetched or sent
@@ -166,6 +167,7 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 |---|---|
 | `ccn_release.json` | `see platform/RUN.md` |
 | `district_fee_requests.json` | `python3 platform/bulk/district_fee_requests.py` |
+| `pws_source_wells.json` | `python3 platform/bulk/build_pws_source_wells.py` |
 | `desal_plants.json` | `python3 platform/bulk/build_desal_plants.py` |
 | `disposal_wells.json` | `python3 platform/bulk/build_disposal.py` |
 | `district_fee_docs.json` | `python3 platform/bulk/fetch_district_fee_docs.py` |

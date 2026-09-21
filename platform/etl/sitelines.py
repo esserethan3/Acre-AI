@@ -70,6 +70,7 @@ import elecprovider                                                        # noq
 import envscreen                                                           # noqa: E402
 import oilgas                                                              # noqa: E402
 import aquifergeology                                                      # noqa: E402
+import bgpz                                                                # noqa: E402
 import pwssources
 import pwswells                                                              # noqa: E402
 import evaporation                                                          # noqa: E402
@@ -2699,6 +2700,27 @@ def aquifer_geology_line(r: dict) -> str | None:
     return aquifergeology.clause(r, county=r.get("parcel.county"))
 
 
+def brackish_production_zone_line(r: dict) -> str | None:
+    """Whether the State has DESIGNATED the ground under the centroid a Brackish
+    Groundwater Production Zone, and on what date (bgpz.py over
+    data/water/bgpz.json, read at render time from location.lat/location.lon).
+
+    A REGULATORY row, kept off the brackish-evidence row beside it on purpose.
+    That row carries TDS somebody measured in a sample or interpreted from a
+    geophysical log; this one carries an act of the State under House Bill 30
+    (2015). A designation is not evidence that water is there and not a permit
+    to produce it, and folding the two together is how a legal boundary starts
+    reading as a finding about the water.
+
+    Silent outside every zone: 35 designated zones do not cover Texas, and
+    "not in a BGPZ" on every parcel in the state is noise, not a finding.
+    """
+    if r.get("location.lat") is None or r.get("location.lon") is None:
+        return None
+    return bgpz.line(r.get("location.lat"), r.get("location.lon"),
+                     county=r.get("parcel.county"))
+
+
 def brackish_evidence_line(r: dict) -> str | None:
     """TWDB's BRACS salinity records near the centroid (bracs.py over
     data/water/bracs.json, read at render time from location.lat,
@@ -3071,6 +3093,7 @@ LINES = {
     "groundwater_planning": groundwater_planning_line,
     "brackish_evidence": brackish_evidence_line,
     "aquifer_geology": aquifer_geology_line,
+    "brackish_production_zone": brackish_production_zone_line,
     "desired_future_conditions": desired_future_conditions_line,
     "recoverable_storage": recoverable_storage_line,
     "water_rights": surface_rights_line,

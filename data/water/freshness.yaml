@@ -643,6 +643,15 @@ stores:
     basis: source states
     recheck_days: 90
     builder: "python3 platform/bulk/build_bracs_gis.py --fetch"
+  bgpz.json:
+    source: TWDB designated Brackish Groundwater Production Zones (House Bill 30, 84th
+      Legislature 2015; Texas Water Code 16.060) — the 2026-09-10 release, which the GIS
+      page does not link, held beside the 2019-03-28 release it does
+    source_cadence: on designation
+    basis: "a designation is a regulatory act and TWDB dates each zone; the store carries
+      DESIG_DATE per zone, so the recheck is for NEW designations rather than for a file date"
+    recheck_days: 180
+    builder: "python3 platform/bulk/build_bgpz.py"
   evaporation.json:
     source: TWDB quadrangle lake evaporation and precipitation
     source_cadence: monthly

@@ -10,13 +10,13 @@ Three dates, kept apart:
 
 A store can be retrieved today and still hold data that ends in 2024. A recheck interval is this platform's decision about how often to look; it is not a promise by the source, and for several sources it is deliberately far longer than the source's own cadence.
 
-**Every store file in the estate is accounted for.** 87 declarations naming 98 files — a declaration is an ACQUISITION and a file is a file. One pull often lands as several: the GWDB download is seven files under data/gwdb/, and declaring each would report seven sources where there is one. Every store file the estate holds is accounted for either by its own declaration or by another declaration's also_files, and the builder walks the disk and refuses to write this page while any file is not. How many of those files a given checkout actually has varies -- several are gitignored -- so this page counts what the declarations name, which does not. An undeclared file stops this page being written rather than being left out of it.
+**Every store file in the estate is accounted for.** 88 declarations naming 99 files — a declaration is an ACQUISITION and a file is a file. One pull often lands as several: the GWDB download is seven files under data/gwdb/, and declaring each would report seven sources where there is one. Every store file the estate holds is accounted for either by its own declaration or by another declaration's also_files, and the builder walks the disk and refuses to write this page while any file is not. How many of those files a given checkout actually has varies -- several are gitignored -- so this page counts what the declarations name, which does not. An undeclared file stops this page being written rather than being left out of it.
 
 | Status | Stores | Meaning |
 |---|---:|---|
 | NO_DATE | 3 | the store records no date to measure from |
 | UNDECLARED | 24 | no cadence established for the source yet — the interval is a default, not a finding |
-| FRESH | 52 | rechecked inside its interval |
+| FRESH | 53 | rechecked inside its interval |
 | ONE_OFF | 7 | a closed archive; never stale, only superseded |
 | DERIVED | 1 | built here from the other stores |
 
@@ -51,6 +51,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `water_rights.json` | UNDECLARED | undeclared | undeclared | 2026-09-14 | 2026-09-15 | 6 | 180 |
 | `watershed_plans.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-17 | 4 | 180 |
 | `wells/wells.meta.json` | UNDECLARED | continuous | undeclared | — | 2026-09-18 | 3 | 120 |
+| `bgpz.json` | FRESH | on designation | a designation is a regulatory act and TWDB dates each zone; the store carries DESIG_DATE per zone, so the recheck is for NEW designations rather than for a file date | 2026-09-10 | 2026-09-21 | 0 | 180 |
 | `bracs.json` | FRESH | study by study, as BRACS completes an aquifer | source states | — | 2026-09-16 | 5 | 365 |
 | `bracs_geology.json` | FRESH | quarterly | source states | — | 2026-09-21 | 0 | 90 |
 | `designstorm.meta.json` | FRESH | republished when NOAA revises an Atlas 14 volume | source states | — | 2026-09-16 | 5 | 365 |
@@ -124,7 +125,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 
 ## Cadences still to establish
 
-26 of 87. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
+26 of 88. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
 
 - `ccn_release.json` — PUC certificate of convenience and necessity releases
 - `district_fee_requests.json` — derived from district_fees.json and district_fee_docs.json; nothing is fetched or sent
@@ -192,6 +193,7 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 | `water_rights.json` | `python3 platform/bulk/build_water_rights.py` |
 | `watershed_plans.json` | `python3 platform/bulk/build_watershed_plans.py` |
 | `wells/wells.meta.json` | `python3 platform/bulk/build_wells.py` |
+| `bgpz.json` | `python3 platform/bulk/build_bgpz.py` |
 | `bracs.json` | `python3 platform/bulk/build_bracs.py` |
 | `bracs_geology.json` | `python3 platform/bulk/build_bracs_gis.py --fetch` |
 | `designstorm.meta.json` | `python3 platform/bulk/build_designstorm.py` |

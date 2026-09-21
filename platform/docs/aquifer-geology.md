@@ -136,14 +136,83 @@ Where nothing is within five miles (Llano County):
 interpolation, no surface, no kriging: the nearest evidence is reported with how
 far away it is, which is the honest resolution of point evidence.
 
-## Found while doing this, not yet taken up
+## Found while doing this, and since taken up
 
 The stratigraphic-picks zip contains a file the GIS page does not link:
 **`BGPZ_20260910_GIS.zip`**, dated 2026-09-11 — designated Brackish Groundwater
 Production Zone boundaries far newer than the **2019-03-28** set the page offers.
-Next action: confirm with TWDB which is the current designation before treating
-the 2026 file as authoritative, since a production zone is a regulatory
-designation and the page still points at 2019.
+The open question was whether the newer file is the current designation, since a
+production zone is a regulatory act and the page still points at 2019.
+
+**It was answered from the data rather than by asking.** Both releases are now
+held and both are read by `platform/bulk/build_bgpz.py`. The 2026 file is a
+strict superset of the 2019 file, and — the part that mattered — it does **not
+re-date the older designations**:
+
+| release | zones | `DESIG_DATE` | aquifers |
+|---|---:|---|---:|
+| 2019-03-28 (the page links this) | 31 | 2016-10-20 ×8, 2019-03-28 ×23 | 6 |
+| 2026-09-10 (unlinked, nested) | 35 | 2016-10-20 ×8, 2019-03-28 ×23, **2026-09-10 ×4** | 7 |
+
+Every 2019 zone appears in the 2026 file under the same BGPZ id, aquifer,
+geologic unit **and designation date**. None was dropped and none was re-dated.
+The builder asserts all three and refuses the verdict otherwise, because a newer
+file that quietly moved 31 regulatory dates forward would be changing an act of
+the State, not refreshing a layer.
+
+The four added zones are the **Hill Country Trinity**, designated 2026-09-10:
+
+| BGPZ | aquifer (TWDB's `AQ_NAME`) | geologic unit |
+|---|---|---|
+| `HCTU1`, `HCTU2` | SOUTHERN TRINITY | Upper: Glen Rose |
+| `HCTM1` | SOUTHERN TRINITY | Middle: Glen Rose–Hensell–Cow Creek |
+| `HCTL1` | SOUTHERN TRINITY | Lower: Sligo–Hosston |
+
+A seventh aquifer joins the register, and the Hill Country — where this
+platform's priority counties sit — gains a designation it did not have. See
+`platform/docs/water-coverage.md` and the `brackish_production_zone` row.
+
+### What the row says, and what it refuses to say
+
+A BGPZ is a **regulatory designation with a date**, not a measurement. The row is
+kept off the brackish-evidence row beside it on purpose: that one carries TDS
+somebody measured in a sample or interpreted from a geophysical log, this one
+carries an act of the State under House Bill 30. Folding them together is how a
+legal boundary starts reading as a finding about the water.
+
+> brackish production zone: the centroid lies inside a designated Brackish
+> Groundwater Production Zone — Lower:Sligo-Hosston (HCTL1) in the SOUTHERN
+> TRINITY, designated 2026-09-10 under House Bill 30, 84th Legislature (2015);
+> Texas Water Code §16.060 — a designation is not a measurement, not a yield and
+> not a permit …
+
+**Per-zone dates are never folded.** The zones stack by depth, so one point can
+sit over three designations in three geologic units; where those carry different
+dates the row reports each, oldest first. A designation made in 2016 and one made
+this month are different regulatory facts ten years apart.
+
+**The row is silent outside every zone.** Thirty-five zones do not cover Texas,
+and "not in a BGPZ" on every parcel in the state is noise, not a finding.
+
+**The row names the county**, because a designation is a regulatory fact and the
+district that will actually permit a well under it is local. A zone spans many
+counties, so the row names the one the centroid is in. This is also what the
+marker audit reads: every siteline's source must mention a `parcel.*` field so
+`spotcheck --markers` can pair a marker family with the row that renders it. The
+first version of this row read only `location.lat`/`location.lon` and the audit
+caught it — correctly, since a row invisible to the audit is a row whose backing
+nobody checks.
+
+### Still open
+
+The **2019 package also carries per-aquifer depth grids** —
+`HB30_BGPZ_grid_depth_values_*` for CzWx1, GCLL1, GCLL2, GCML1 and more, 256
+files in all — which are the modelled top and base surfaces of each zone. Those
+are *interpreted/modelled* surfaces, not picks, and are not in this store. The
+2026 release ships boundaries only, so the depth grids have no 2026 counterpart
+and it is not established that the 2019 grids describe the 2026 zones. Next
+action: read the grid schema and decide whether a depth surface can be published
+against the newer boundaries at all, or only against the 2019 ones.
 
 ## Tests
 

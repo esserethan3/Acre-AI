@@ -3,16 +3,16 @@
   "built":"2026-09-21",
   "by_status":{
    "DERIVED":1,
-   "FRESH":52,
+   "FRESH":53,
    "NO_DATE":3,
    "ONE_OFF":7,
    "UNDECLARED":24
   },
   "declarations":"data/water/freshness.yaml",
   "failures_read_from":"the fetchers' own manifests under data/water/raw/, which are not in git; where they are absent the failures recorded in this file at the last build are carried forward, so a checkout that never ran the fetchers reports the known gaps rather than none",
-  "files_the_declarations_name":98,
+  "files_the_declarations_name":99,
   "note":"published, retrieved and refreshed are three different dates and are never merged. A recheck interval is this platform's decision, not the source's promise.",
-  "stores":87,
+  "stores":88,
   "why_the_two_counts_differ":"a declaration is an ACQUISITION and a file is a file. One pull often lands as several: the GWDB download is seven files under data/gwdb/, and declaring each would report seven sources where there is one. Every store file the estate holds is accounted for either by its own declaration or by another declaration's also_files, and the builder walks the disk and refuses to write this page while any file is not. How many of those files a given checkout actually has varies -- several are gitignored -- so this page counts what the declarations name, which does not."
  },
  "stores":[
@@ -638,6 +638,29 @@
    "store":"wells/wells.meta.json",
    "superseded_by":"",
    "version":""
+  },
+  {
+   "age_days":0,
+   "also_files":[],
+   "basis":"a designation is a regulatory act and TWDB dates each zone; the store carries DESIG_DATE per zone, so the recheck is for NEW designations rather than for a file date",
+   "basis_note":"",
+   "builder":"python3 platform/bulk/build_bgpz.py",
+   "bytes":2894290,
+   "derived":false,
+   "failures":{},
+   "note":"",
+   "one_off":false,
+   "present":true,
+   "published":"2026-09-10",
+   "recheck_days":180,
+   "refreshed":"2026-09-21",
+   "retrieved":"2026-09-21",
+   "source":"TWDB designated Brackish Groundwater Production Zones (House Bill 30, 84th Legislature 2015; Texas Water Code 16.060) \u2014 the 2026-09-10 release, which the GIS page does not link, held beside the 2019-03-28 release it does",
+   "source_cadence":"on designation",
+   "status":"FRESH",
+   "store":"bgpz.json",
+   "superseded_by":"",
+   "version":"bgpz-1"
   },
   {
    "age_days":5,

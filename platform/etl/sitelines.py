@@ -63,6 +63,7 @@ import outfalls
 import sso as _sso
 import npdes                                                               # noqa: E402
 import dmrflow                                                             # noqa: E402
+import wwcapacity                                                          # noqa: E402
 import pwssources
 import evaporation                                                          # noqa: E402
 import pwsarea                                                              # noqa: E402
@@ -2637,6 +2638,36 @@ def brackish_evidence_line(r: dict) -> str | None:
             "parcel; salinity changes with depth and place, and a brackish supply is a test well's and a treatment design's question")
 
 
+def wastewater_capacity_line(r: dict) -> str | None:
+    """Permitted wastewater treatment capacity within reach of the centroid
+    (wwcapacity.py, read at render time from location.lat, location.lon and
+    parcel.county), with the five capacity concepts in five separate fields.
+
+    The outfalls line says where a discharge enters a water body. This one
+    answers the question a developer actually asks — is there treatment
+    capacity near this site, and how much of it is in use — by joining the
+    outfall's NPDES id to the permit's design flow (EPA ICIS-NPDES) and to what
+    the permittee reported for the newest closed federal fiscal year (EPA
+    discharge monitoring reports). The join runs on the identifier alone; no
+    permittee is matched to a CCN holder by name.
+
+    Design capacity, the permitted limit and the reported flow are facts with
+    sources and dates. Committed demand and confirmed available capacity are
+    always unknown here and the line says which document carries each. The
+    difference between design and reported is published as a SCREENING
+    headroom with the four reasons it is not available capacity, and the county
+    total is published whether or not the parcel resolves to a provider."""
+    lat, lon = r.get("location.lat"), r.get("location.lon")
+    cty = r.get("parcel.county")
+    point = lat is not None and lon is not None
+    # A county with no coordinates still has a county finding, and a point with
+    # no county still has a nearby-works finding. Only having neither is silence.
+    if not point and not _named(cty):
+        return None
+    return wwcapacity.clause(lat if point else None, lon if point else None,
+                             cty if _named(cty) else None)
+
+
 def outfalls_line(r: dict) -> str | None:
     """TCEQ-mapped wastewater outfalls near the centroid (outfalls.py, read
     at render time from location.lat, location.lon; the county named from
@@ -2949,6 +2980,7 @@ LINES = {
     "pws_sources": pws_sources_line,
     "source_water_protection": source_water_protection_line,
     "water_quality_monitoring": water_quality_monitoring_line,
+    "wastewater_capacity": wastewater_capacity_line,
     "outfalls": outfalls_line,
     "gw_contamination": gw_contamination_line,
     "groundwater_model": gam_line,

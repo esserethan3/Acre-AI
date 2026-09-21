@@ -19297,6 +19297,99 @@ _skpr = os.path.join(_sk.CONTACTS, "probe.csv")
 _skrc = subprocess.run(["git", "check-ignore", "-q", _skpr], cwd=_sk.ROOT).returncode
 check(_skrc == 0, "skiptrace: contacts/skiptrace/ is gitignored — traced owner names and addresses never reach the repository")
 
+
+# ---- wwcapacity: wastewater treatment capacity, five concepts kept apart ----
+print("wwcapacity")
+import wwcapacity as _ww                                                  # noqa: E402
+import sitelines as _slww                                                 # noqa: E402
+
+# The five concepts. Two of them can never be answered from public files, and
+# the module must say so rather than quietly leaving them out.
+check(set(_ww.UNKNOWABLE) == {"committed_demand_mgd", "confirmed_available_mgd"}
+      and "will-serve" in _ww.UNKNOWABLE["confirmed_available_mgd"]
+      and "commitment ledger" in _ww.UNKNOWABLE["committed_demand_mgd"],
+      "wwcapacity: committed demand and confirmed available capacity are named unknowable, each with the document that carries it")
+check(len(_ww.HEADROOM_CAVEATS) == 4 and any("committed but unbuilt" in c for c in _ww.HEADROOM_CAVEATS)
+      and any("peak day" in c for c in _ww.HEADROOM_CAVEATS) and any("collection system" in c for c in _ww.HEADROOM_CAVEATS),
+      "wwcapacity: the screening headroom carries all four reasons it is not available capacity")
+
+# The plausibility gate REFUSES; it never rescales. A guessed unit in a capacity
+# figure is a wrong answer about a plant.
+check(_ww._gate(0.025, 25267.791) == (None, 25267.791), "wwcapacity: a reported mean a million times the design flow is refused, not divided down")
+check(_ww._gate(2.5, 376.012) == (None, 376.012), "wwcapacity: 150x design is refused too")
+check(_ww._gate(1.0, 2.5) == (2.5, None), "wwcapacity: a plant reporting 2.5x design is published — an overloaded works is a real condition")
+check(_ww._gate(1.0, 10.0) == (10.0, None) and _ww._gate(1.0, 10.001)[0] is None,
+      "wwcapacity: the cap is exactly 10x — at it the figure stands, past it it is refused")
+check(_ww._gate(None, 5.0) == (5.0, None) and _ww._gate(2.0, None) == (None, None) and _ww._gate(0, 5.0) == (5.0, None),
+      "wwcapacity: with no design flow to compare against, the gate passes the value through rather than inventing a bound")
+
+# The real defect this read found, as the stores stand.
+_bz = _ww.plant("TX0068713")
+check(_bz is not None and _bz["reported_flow_mgd"] is None and _bz["reported_unreconciled_mgd"] == 25267.791
+      and "not rescaled" in (_bz["reported_refused_because"] or "")
+      and _bz["design_capacity_mgd"] == 0.025,
+      "wwcapacity: Brazos ISD's 25,267.791 against a 0.025 MGD permit is withheld as an unreconciled unit, with the reason and the raw value kept")
+
+# A permit that is not a POTW is never read as municipal treatment capacity.
+check(_ww.plant("TX0000027") is None or (_npdes_p := __import__("npdes").permit("TX0000027")) is None or _npdes_p.get("potw"),
+      "wwcapacity: an industrial discharger's design flow is not offered as treatment capacity")
+check(_ww.plant("TX9999999") is None and _ww.plant("") is None and _ww.plant(None) is None,
+      "wwcapacity: an unknown or empty NPDES id yields no plant")
+
+# A real POTW carries all five fields, two of them always None.
+_aus = _ww.plant("TX0046981")
+check(_aus is not None and _aus["design_capacity_mgd"] == 100
+      and _aus["committed_demand_mgd"] is None and _aus["confirmed_available_mgd"] is None
+      and set(_ww.UNKNOWABLE) <= set(_aus["unknown_because"])
+      and _aus["reported_flow_mgd"] is not None
+      and _aus["screening_headroom_mgd"] == round(_aus["design_capacity_mgd"] - _aus["reported_flow_mgd"], 3),
+      "wwcapacity: a real POTW carries design, limit, reported, committed (None) and confirmed (None), and the headroom is design minus reported")
+
+# An empty sum is unknown, not zero.
+_bu = _ww.county_capacity("Burnet")
+check(_bu and _bu["with_reported"] == 0 and _bu["reported_flow_mgd"] is None and _bu["design_capacity_mgd"] == 2.5,
+      "wwcapacity: a county whose POTWs filed no flow reports an UNKNOWN total, never 0.0 MGD")
+check(_ww.county_capacity("Loving") is None and _ww.county_capacity(None) is None and _ww.county_capacity("") is None,
+      "wwcapacity: a county with no mapped POTW outfall yields no roll-up rather than an empty one")
+_au = _ww.county_capacity("Austin")
+check(_au and _au["reported_refused"] == 1 and _au["reported_flow_mgd"] == 1.023,
+      "wwcapacity: the refused figure is counted and left out of the county total")
+
+# Statewide the totals have to reconcile: reported flow cannot exceed permitted
+# design across a whole state, and before the gate it did, by 5.6x.
+_all = [_ww.county_capacity(c) for c in _ww._by_county()]
+_d = sum(r["design_capacity_mgd"] or 0 for r in _all)
+_r = sum(r["reported_flow_mgd"] or 0 for r in _all)
+check(_d > 0 and 0 < _r < _d,
+      f"wwcapacity: statewide reported POTW flow ({_r:,.0f} MGD) sits below permitted design ({_d:,.0f} MGD) — it exceeded it before the gate")
+
+# The county finding stands with no parcel, and no search is claimed without a point.
+_c1 = _ww.clause(None, None, "Burnet")
+check("no centroid to search from" in _c1 and "Burnet County" in _c1 and "within 10 mi of the centroid" not in _c1,
+      "wwcapacity: with no coordinates the county finding still publishes and no nearby-works search is claimed")
+_c2 = _ww.clause(30.2672, -97.7431, "Travis")
+check("design capacity 100 MGD" in _c2 and "SCREENING HEADROOM IS NOT AVAILABLE CAPACITY" in _c2
+      and "will-serve" in _c2 and "not a service commitment" in _c2 and "CCN holder's answer" in _c2,
+      "wwcapacity: the parcel clause names the works, its design capacity, and that headroom is not availability and nearness is not service")
+check("available capacity" not in _c2.replace("SCREENING HEADROOM IS NOT AVAILABLE CAPACITY", "").replace(
+      "Committed demand and confirmed available capacity are not published by anyone", ""),
+      "wwcapacity: the phrase 'available capacity' appears only where it is being denied")
+
+# Nothing is joined by name: the only key between a mapped outfall and a permit
+# is the NPDES id.
+import inspect as _insp                                                   # noqa: E402
+_src = _insp.getsource(_ww)
+check("permittee" not in _src.split("def nearby(")[1].split("def county_capacity")[0].replace('rec["permittee"]', "")
+      or "npdes_id(p.get(\"npdes\"))" in _src,
+      "wwcapacity: the outfall-to-permit join runs on the NPDES identifier")
+
+# The site line is registered and renders.
+check("wastewater_capacity" in _slww.LINES, "wwcapacity: the capacity read is registered as a site line")
+check(_slww.LINES["wastewater_capacity"]({}) is None,
+      "wwcapacity: a record with neither coordinates nor a county renders nothing rather than an empty claim")
+check("Travis County" in (_slww.LINES["wastewater_capacity"]({"parcel.county": "Travis"}) or ""),
+      "wwcapacity: a record with only a county still renders the county finding")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

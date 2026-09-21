@@ -62,6 +62,7 @@ import wsexport                                                           # noqa
 import totp                                                               # noqa: E402
 import ical                                                               # noqa: E402
 import readiness as rd                                                    # noqa: E402
+import movement                                                          # noqa: E402
 import criteria as cr                                                     # noqa: E402
 from sitelines import LINES                                               # noqa: E402
 from personas import fits, fit_line                                       # noqa: E402
@@ -3867,18 +3868,32 @@ def rescore_live(project_id: int | None = None, workspace_id: int | None = None)
         overlay(rec, s_["workspace_id"], rec["parcel.county"], s_["apn"])
         r = rd.readiness(rec, target); n += 1
         old_r, old_v = s_.get("readiness"), s_.get("verdict")
+        snap = db.loads(s_.get("snapshot_json")) or {}
+        # WHY it moved, measured against the fingerprints stored with the last
+        # score: the record, the target, or us. See platform/portal/movement.py.
+        att = movement.attribute(snap, rec, target)
         moved = (r["readiness"] is not None and old_r is not None and abs(r["readiness"] - old_r) >= RESCORE_MOVE) or (r["verdict"] != old_v)
         if not moved:
+            # The fingerprint is stored even when nothing moved. Without this a
+            # site that holds steady never gets one, and its first real move is
+            # reported as FIRST_SEEN — unattributable forever.
+            snap.update({"record_print": att["record_print"], "target_print": att["target_print"],
+                         "record_values": att["record_values"]})
+            x("update sites set snapshot_json=? where id=?", (json.dumps(snap), s_["id"]))
             continue
+        why = movement.sentence(att)
         text = (f"{s_['county']} {s_['apn']} in “{s_['project'] or 'saved sites'}”: readiness {old_r if old_r is None else round(old_r)} → {round(r['readiness']) if r['readiness'] is not None else '—'}, {old_v} → {r['verdict']}"
-                + (" — " + "; ".join(r["reasons"][:2]) if r["reasons"] else ""))
+                + (" — " + "; ".join(r["reasons"][:2]) if r["reasons"] else "")
+                + f" · {why}")
         x("insert into site_events (site_id, at, kind, text) values (?,?,?,?)", (s_["id"], now(), "rescored", text))
-        snap = db.loads(s_.get("snapshot_json")) or {}
         snap.update({"readiness": r["readiness"], "verdict": r["verdict"], "reasons": r["reasons"], "components": r["components"], "coverage": r["coverage"],
-                     "highlights": r["facts"][:6], "penalties": r["penalties"][:4], "as_of": time.strftime("%Y-%m-%d")})
+                     "highlights": r["facts"][:6], "penalties": r["penalties"][:4], "as_of": time.strftime("%Y-%m-%d"),
+                     "record_print": att["record_print"], "target_print": att["target_print"], "record_values": att["record_values"]})
         x("update sites set readiness=?, verdict=?, updated=?, snapshot_json=? where id=?", (r["readiness"], r["verdict"], now(), json.dumps(snap), s_["id"]))
-        alert(s_["workspace_id"], "site_changed", text, {"county": s_["county"], "apn": s_["apn"], "readiness": r["readiness"], "verdict": r["verdict"], "was": old_r, "was_verdict": old_v}, site_id=s_["id"])
-        n_alerts += 1; moved_sites.append({"id": s_["id"], "county": s_["county"], "apn": s_["apn"], "from": old_r, "to": r["readiness"], "verdict": r["verdict"], "was": old_v})
+        alert(s_["workspace_id"], "site_changed", text, {"county": s_["county"], "apn": s_["apn"], "readiness": r["readiness"], "verdict": r["verdict"], "was": old_r, "was_verdict": old_v,
+                                                         "cause": att["cause"], "why": att["why"], "basis": att["basis"], "changed_fields": att["fields"]}, site_id=s_["id"])
+        n_alerts += 1; moved_sites.append({"id": s_["id"], "county": s_["county"], "apn": s_["apn"], "from": old_r, "to": r["readiness"], "verdict": r["verdict"], "was": old_v,
+                                           "cause": att["cause"], "changed_fields": att["fields"]})
     return {"sites": n, "alerts": n_alerts, "moved": moved_sites}
 
 

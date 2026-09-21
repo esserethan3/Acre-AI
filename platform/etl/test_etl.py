@@ -4925,17 +4925,32 @@ check(_slw.LINES["power"].__name__ == "power_line",
 check(_slw._tidy("a   b\n\nc") == "a b c",
       "the wrapper still collapses runs of whitespace, which is why it exists")
 
-# THIRTEEN MARKERS ARE WRITTEN; ten are gated on by a site row. The other three
-# are read by the ENERGY engine, whose card says "no well within 400 m — no
-# offset control": the same measured absence, in a sentence a buyer reads, and
-# outside the audit while it looked only at sitelines.
+# FOURTEEN MARKERS ARE WRITTEN and every one is now gated on by a site row.
+# Three of them — wells_checked_m, live_well_checked_m and cleanup_checked_m —
+# had NO row until the oil_gas row was added; they were read only by the energy
+# engine, whose card says "no well within 400 m — no offset control". Rows are
+# tried first, so those three now name row:oil_gas. The engine readers stay in
+# the audit as the fallback for the next marker written before a row renders it.
 import spotcheck as _spk                                            # noqa: E402
+import inspect as _insp2                                            # noqa: E402
 _fams = _spk.marker_families()
-check(len(_fams) >= 12,
+check(len(_fams) >= 14,
       f"the marker audit reads its pairings from the site rows AND the engines "
       f"({len(_fams)} families)")
-check(any(w.startswith("energyscore.") for w, _ in _fams.values()),
-      f"...including the engine-read markers, which no row gates on "
+_rrc = ("parcel.wells_checked_m", "parcel.live_well_checked_m", "parcel.cleanup_checked_m")
+check(all(_fams.get(_m, ("", ()))[0] == "row:oil_gas" for _m in _rrc),
+      f"...and the three RRC markers that had no row now belong to one "
+      f"({[_fams.get(_m, ('unpaired',))[0] for _m in _rrc]})")
+check(not [_m for _m, (_w, _) in _fams.items() if not _w.startswith("row:")],
+      "...leaving no marker whose only reader is an engine — every one is rendered somewhere a reader looks")
+# The engine still reads them; the row winning the audit's naming must not mean
+# the energy card quietly stopped reading the same measured absence.
+import energyscore as _es2                                          # noqa: E402
+_lsrc = _insp2.getsource(_es2.score_liability)
+check(all(_m in _lsrc for _m in ("parcel.wells_checked_m", "parcel.cleanup_checked_m")),
+      "...and energyscore still reads those markers itself, so its card keeps its backing")
+check("energyscore" in _insp2.getsource(_spk.marker_families),
+      f"...and the engine fallback is still in the audit for the next marker written before a row renders it "
       f"({sorted({w.split('.')[0] for w, _ in _fams.values()})})")
 
 # ---- the redaction audit's own detector, against PLANTED leaks ---------------
@@ -19646,6 +19661,78 @@ check(_es.listed({"parcel.env_site_kind": "some_new_kind"})["is_not"]
       "envscreen: a kind the table does not know still gets a 'this is not', never silence")
 
 check(_es.clause({}) == "", "envscreen: an unscreened parcel adds nothing")
+
+# ---- oilgas: twelve stamped fields that no row had ever shown ---------------
+print("oilgas")
+import oilgas as _og                                                       # noqa: E402
+import rrc_wells_bulk as _rw                                               # noqa: E402
+import rrc_cleanup_bulk as _rc                                             # noqa: E402
+
+# The declared radii ARE the passes' radii, and the three are deliberately
+# different distances for three different questions.
+check(_og.RADII["wells_m"] == _rw.NEAR_M and _og.RADII["live_well_m"] == _rw.POOL_M
+      and _og.RADII["cleanup_m"] == _rc.NEAR_M,
+      "oilgas: every declared radius equals the constant its RRC pass searched at")
+check(len({_og.RADII["wells_m"], _og.RADII["live_well_m"], _og.RADII["cleanup_m"]}) == 3,
+      "oilgas: a well, a pooled unit and a contaminated site are three radii, not one")
+
+_ogl = _slww.LINES["oil_gas"]
+_SEARCHED = {"parcel.wells_checked_m": 400.0, "parcel.live_well_checked_m": 1600.0,
+             "parcel.cleanup_checked_m": 1000.0}
+
+# NEVER SEARCHED is not SEARCHED-AND-EMPTY. Measured: Burnet carries the wells
+# pass on 49,242 of 49,988 parcels and Llano on 0 of 37,564.
+check(_ogl({}) is None,
+      "oilgas: a parcel no RRC pass has touched renders no row rather than an empty neighbourhood")
+_empty = _ogl(_SEARCHED)
+check("no well within 400 m" in _empty and "no producing well within 1.6 km" in _empty
+      and "no RRC cleanup site listed within 1.0 km" in _empty,
+      "oilgas: a searched-and-empty parcel reports each absence at the radius it was searched at")
+_partial = _ogl({"parcel.cleanup_checked_m": 1000.0, "parcel.cleanup_open_m": 220.0,
+                 "parcel.cleanup_open_kind": "operator cleanup"})
+check("rrc_wells_bulk" in _partial and "unsearched rather than empty" in _partial,
+      "oilgas: where the cleanup pass ran and the wells pass did not, the line names the pass that never ran")
+
+# ON the parcel needs a boundary, and a missing count is not a zero.
+check(_og.wells(_SEARCHED)["on_site_known"] is False
+      and _og.wells({**_SEARCHED, "parcel.wells_on_site": 0})["on_site_known"] is True,
+      "oilgas: no boundary and a measured zero are different states, not the same falsy value")
+check("not a count of zero" in _empty,
+      "oilgas: without a boundary the line says the on-parcel question is unanswered")
+check("not a count of zero" not in _ogl({**_SEARCHED, "parcel.wells_on_site": 2,
+                                        "parcel.wells_live_on_site": 1}),
+      "oilgas: with a boundary the no-boundary caveat drops away")
+check("no well inside the parcel boundary" in _ogl({**_SEARCHED, "parcel.wells_on_site": 0}),
+      "oilgas: a measured zero on the parcel is reported as a measurement")
+
+# A producing well at pooled-unit scale is a different question from a well next door.
+_pool = _ogl({**_SEARCHED, "parcel.nearest_well_m": 388.0,
+              "parcel.nearest_well_status": "PLUGGED", "parcel.nearest_live_well_m": 1420.0})
+check("nearest well 388 m (plugged)" in _pool and "nearest producing well 1.4 km" in _pool
+      and "holding the lease over this tract" in _pool,
+      "oilgas: a plugged well next door and a producing well at unit scale are both reported, and the second says why it matters")
+check("holding the lease" not in _ogl({**_SEARCHED, "parcel.nearest_live_well_m": 120.0}),
+      "oilgas: the pooling note is dropped when the producing well is inside the well radius")
+
+# Open and closed cleanups never collapse into "a cleanup site nearby".
+_both = _ogl({**_SEARCHED, "parcel.cleanup_open_m": 150.0,
+              "parcel.cleanup_open_kind": "operator cleanup", "parcel.cleanup_closed_m": 640.0})
+check("OPEN operator cleanup site 150 m" in _both and "live remediation obligation" in _both
+      and "closed cleanup site 640 m" in _both and "not never-contaminated" in _both,
+      "oilgas: an open case and a closed one are reported as the different facts they are")
+check("no RRC cleanup site listed" not in _both,
+      "oilgas: a parcel with cleanup sites is not also told there are none")
+
+# An orphan well, and what none of this answers.
+check("ORPHAN well within 400 m" in _ogl({**_SEARCHED, "parcel.orphan_well_near": True}),
+      "oilgas: an orphan well is named with its radius and its plugging liability")
+check("not a minerals answer" in _empty and "deed-records question" in _empty,
+      "oilgas: a well location never becomes a claim about the mineral estate")
+check("a site register is not a site assessment" in _empty,
+      "oilgas: where the cleanup register was searched, absence is none reported and not clean ground")
+check(_og.clause({}) == "", "oilgas: an untouched parcel adds no qualification")
+check(_og.wells({})["nearest_m"] is None and _og.cleanup({})["open_m"] is None,
+      "oilgas: an unmeasured distance is None, never 0.0")
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

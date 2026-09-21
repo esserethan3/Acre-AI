@@ -26,6 +26,7 @@ again. Nothing here is a survey, a wetland delineation, a flood study or a
 title search — the notes say so on every answer.
 """
 from __future__ import annotations
+import datetime as _dt
 import gzip, json, math, os, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -301,6 +302,7 @@ def analyse(rings: list, lon0: float, lat0: float, *, flood, wetlands, slope, li
     out["compactness"] = round(4 * math.pi * parcel.area / (parcel.length ** 2), 3) if parcel.length else None
     excluded = None                      # the running union of what is taken out
     order = []
+    shapes: dict = {}                    # each constraint's geometry inside the parcel, by key
 
     def take(key: str, label: str, geom, basis: str, exclude: bool = True):
         nonlocal excluded
@@ -314,8 +316,12 @@ def analyse(rings: list, lon0: float, lat0: float, *, flood, wetlands, slope, li
             new = inside if excluded is None else inside.difference(excluded)
             add = _acres(new)
             excluded = inside if excluded is None else unary_union([excluded, inside])
+        if inside is not None and not inside.is_empty:
+            shapes[key] = inside
+        klass, why = CONSTRAINT_CLASS.get(key, ("conditional", "not classified"))
         out["constraints"].append({"key": key, "label": label, "acres": gross_a, "added_acres": add if exclude else None,
                                    "share": round(gross_a / gross, 4) if gross else None, "basis": basis, "excluded": exclude,
+                                   "constraint_class": klass, "class_basis": why,
                                    "rings": _rings_of(_apply(inside.simplify(SIMPLIFY_M), inv)) if inside is not None and not inside.is_empty else []})
         order.append(key)
         return inside
@@ -454,6 +460,60 @@ def analyse(rings: list, lon0: float, lat0: float, *, flood, wetlands, slope, li
         out["net_largest_piece_acres"] = round(pieces[0], 2)
     out["net_rings"] = _rings_of(_apply(net.simplify(SIMPLIFY_M), inv))
     out["excluded_rings"] = _rings_of(_apply(excluded.simplify(SIMPLIFY_M), inv)) if excluded is not None and not excluded.is_empty else []
+
+    # ---- estimated usable acreage, by constraint class and by project ----
+    # The hard/conditional split is what stops "net developable" from reading as
+    # a prohibition. Every figure below is a union, so overlapping constraints
+    # are never counted twice, and each profile states which conditional
+    # constraints IT treats as unusable rather than one number pretending to
+    # suit every project.
+    def _union(keys):
+        gs = [shapes[k] for k in keys if k in shapes]
+        return unary_union(gs) if gs else None
+
+    hard_keys = [k for k in shapes if CONSTRAINT_CLASS.get(k, ("conditional",))[0] == "hard"]
+    cond_keys = [k for k in shapes if CONSTRAINT_CLASS.get(k, ("conditional",))[0] == "conditional"]
+    hard_u = _union(hard_keys)
+    cond_u = _union(cond_keys)
+    both = unary_union([g for g in (hard_u, cond_u) if g is not None]) if (hard_u or cond_u) else None
+    out["constraint_classes"] = {"hard": sorted(hard_keys), "conditional": sorted(cond_keys)}
+    out["hard_excluded_acres"] = round(_acres(hard_u), 2) if hard_u is not None else 0.0
+    # conditional acreage BEYOND the hard exclusions, so the two never double count
+    out["conditional_acres"] = round(_acres(cond_u.difference(hard_u)) if (cond_u is not None and hard_u is not None)
+                                     else (_acres(cond_u) if cond_u is not None else 0.0), 2)
+    out["combined_constraint_acres"] = round(_acres(both), 2) if both is not None else 0.0
+    out["unconstrained_acres"] = round(gross - (_acres(both) if both is not None else 0.0), 2)
+
+    usable = {}
+    for name, (keys, why) in PROFILES.items():
+        take_out = [k for k in hard_keys] + [k for k in cond_keys if k in keys]
+        u = _union(take_out)
+        rem = parcel.difference(u) if u is not None else parcel
+        pieces = sorted([g.area / SQM_PER_ACRE for g in getattr(rem, "geoms", [rem])
+                         if g.geom_type == "Polygon"], reverse=True)
+        usable[name] = {
+            "estimated_usable_acres": round(rem.area / SQM_PER_ACRE, 2),
+            "excluded_acres": round(gross - rem.area / SQM_PER_ACRE, 2),
+            "largest_contiguous_acres": round(pieces[0], 2) if pieces else 0.0,
+            "pieces": len(pieces),
+            "treated_as_unusable": sorted(set(take_out)),
+            "conditional_kept": sorted(k for k in cond_keys if k not in keys),
+            "basis": why,
+        }
+    out["usable"] = usable
+    out["usable_label"] = ("ESTIMATED USABLE ACREAGE under the stated screening assumptions — not surveyed acreage, "
+                           "not an engineering determination, and not an approval. A conditional constraint is a "
+                           "permit, a cost or a design change, not a prohibition; the profile says which ones that "
+                           "project treats as unusable.")
+    out["thresholds"] = {"steep_grade_pct": STEEP_PCT, "dem_resolution_m": DEM_RES_M,
+                         "simplify_m": SIMPLIFY_M,
+                         "note": "thresholds are screening choices recorded here so a different one can be argued"}
+    out["calculated"] = _dt.date.today().isoformat()
+    # A recorded restriction with no mapped location is NOT drawn and NOT
+    # subtracted. It stays visible as unresolved so it is neither lost nor
+    # placed somewhere the document does not support.
+    out.setdefault("unresolved_restrictions", [])
+
     out["roll_acres"] = roll_acres
     out["basis"] = "measured on the district's outline (TxGIO StratMap) in a local azimuthal equidistant projection"
     out["notes"] = ["Not a survey, a delineation, a flood study or a title search: the outline is the district's drawing, the wetlands are an inventory, the flood zones are FEMA's map, "
@@ -484,6 +544,41 @@ def cached(county: str, apn: str, root: str | None = None) -> dict | None:
         return None
     with open(p, encoding="utf-8") as fh:
         return json.load(fh)
+
+
+# Which constraints actually FORBID a building pad, and which are a permit, a
+# cost or a design change. Treating every mapped floodplain and wetland as a
+# prohibition understates usable land badly — a 1% floodplain is buildable with
+# fill, a CLOMR and elevation above base flood, and an NWI polygon is an
+# inventory drawn from imagery, not a jurisdictional determination. Exactly one
+# thing FEMA maps comes close to a ban, and it is the floodway.
+CONSTRAINT_CLASS = {
+    "floodway": ("hard", "44 CFR 60.3(d) forbids encroachment that raises the base flood elevation; "
+                         "a pad here needs a no-rise certification that fill generally cannot support"),
+    "sfha": ("conditional", "buildable with fill, a CLOMR/LOMR and finished floor above base flood — a cost and a "
+                            "permit, not a prohibition"),
+    "x500": ("conditional", "freeboard and lender insurance, not a restriction on building"),
+    "wetlands": ("conditional", "the inventory is drawn from imagery; a delineation may find no jurisdictional "
+                                "wetland, and a Section 404 permit can authorise fill"),
+    "steep": ("conditional", "gradeable at a cost; the grade threshold is a screening choice, not a rule"),
+    "transmission": ("conditional", "a typical easement width, not the recorded grant — the instrument governs, and "
+                                    "many grants permit access, parking and laydown while excluding structures"),
+    "pipelines": ("conditional", "a typical easement width, not the recorded grant — the instrument governs"),
+}
+
+# What a given project treats as unusable among the CONDITIONAL constraints.
+# Hard exclusions come out for every profile; these are the project's call.
+PROFILES = {
+    "screening_default": (("sfha", "wetlands", "steep", "transmission", "pipelines"),
+                          "the cautious screen: every conditional constraint treated as unusable"),
+    "data_center": (("sfha", "wetlands", "steep", "transmission", "pipelines"),
+                    "a hyperscale pad does not sit in a mapped floodplain or a wetland and wants flat ground"),
+    "industrial": (("sfha", "wetlands", "transmission", "pipelines"),
+                   "grading is in the budget; floodplain and wetlands are not"),
+    "solar": (("wetlands", "transmission", "pipelines"),
+              "panels tolerate slope and are routinely built on floodplain ground; racking does not sit in a wetland "
+              "or under a transmission line"),
+}
 
 
 def measure(county: str, apn: str, rec: dict | None = None, root: str | None = None, cad_dir: str | None = None,
@@ -545,6 +640,34 @@ def facts(g: dict) -> list[str]:
         if g.get("net_pieces", 1) > 1:
             line += f"; the developable ground is in {g['net_pieces']} pieces, the largest {g.get('net_largest_piece_acres', 0):,.1f} acres"
         out.append(line)
+    # The split that stops "net developable" reading as a prohibition. One line,
+    # because the difference between the cautious screen and what a project can
+    # actually use is often the biggest number on the page.
+    u = g.get("usable") or {}
+    if u:
+        hard = g.get("hard_excluded_acres") or 0
+        cond = g.get("conditional_acres") or 0
+        out.append(f"of the {gross:,.1f} acres, {hard:,.1f} are HARD exclusion (the regulatory floodway — 44 CFR 60.3(d)) and "
+                   f"{cond:,.1f} more carry a CONDITIONAL constraint: a permit, a cost or a design change, not a ban. "
+                   f"{g.get('unconstrained_acres', 0):,.1f} acres carry no mapped constraint at all")
+        alt = [(n, v) for n, v in u.items() if n != "screening_default"]
+        if alt:
+            best = max(alt, key=lambda kv: kv[1]["estimated_usable_acres"])
+            out.append("estimated usable acreage by project: "
+                       + "; ".join(f"{n.replace('_', ' ')} {v['estimated_usable_acres']:,.1f} ac "
+                                   f"(largest contiguous {v['largest_contiguous_acres']:,.1f})"
+                                   for n, v in sorted(u.items(), key=lambda kv: -kv[1]["estimated_usable_acres"]))
+                       # Name only what this profile keeps that the CAUTIOUS SCREEN takes out.
+                       # The 0.2% zone is kept by every profile, so listing it as a reason one
+                       # profile does better than another would be noise.
+                       + f" — {best[0].replace('_', ' ')} reaches {best[1]['estimated_usable_acres']:,.1f} because it keeps "
+                       + (", ".join(sorted(set(u["screening_default"]["treated_as_unusable"])
+                                           - set(best[1]["treated_as_unusable"]))) or "nothing the cautious screen takes out")
+                       + ". ESTIMATED under the stated screening assumptions: not surveyed acreage, not an engineering "
+                         "determination and not an approval")
+    if g.get("unresolved_restrictions"):
+        out.append(f"{len(g['unresolved_restrictions'])} recorded restriction(s) have no mapped location and are NOT "
+                   "subtracted from any figure above — they stay unresolved until an instrument places them")
     x500 = next((c for c in g.get("constraints") or [] if c["key"] == "x500"), None)
     if x500 and x500.get("acres"):
         out.append(f"{x500['acres']:,.1f} acres more in the 0.2% zone — freeboard and a lender's insurance, not a ban")

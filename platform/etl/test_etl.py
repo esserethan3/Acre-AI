@@ -19129,6 +19129,42 @@ check(all(e["official_site"] != e.get("county_site") for e in _regos.values() if
       and "doing_wp_cron" not in json.dumps(_regos),
       "deeds_clerk: the registry publishes the county's own site where one was confirmed, Galveston's is the county rather than the tax office, and no address carries a scheduler nonce")
 
+# --- the tax-roll discovery scorer, and the queue of things that only LOOKED like rolls
+import importlib.util as _ilu
+_tdspec = _ilu.spec_from_file_location("taxroll_discover", os.path.join(_dr.ROOT, "platform", "etl", "taxroll_discover.py"))
+_td = _ilu.module_from_spec(_tdspec); _tdspec.loader.exec_module(_td)
+check(_td.score("https://bcad.org/wp-content/uploads/2026/08/Section-2-Medical-and-Dental-Census-2027.xlsx",
+                "– Section 2 Medical and Dental Census 2027") <= 0
+      and _td.score("https://coloradocad.org/CCAD-Depreciation-Table.xlsx", "Depreciation Schedule for Tax Year 2026") < 0
+      and _td.score("https://lubbockcad.org/2025.xlsx", "Protest Hearing Database 2025") < 0,
+      "taxroll_discover: a spreadsheet with a recent year and no roll vocabulary scores nothing — the vintage bonus reaches +9 and used to BE the score, which is how a Medical and Dental Census came to sit at the top of Bexar's queue")
+check(_td.score("https://x.org/2026-Certified-Appraisal-Roll.zip", "2026 Certified Appraisal Roll") > 20
+      and _td.score("https://x.org/2019-Certified-Appraisal-Roll.zip", "2019 Certified Appraisal Roll")
+          < _td.score("https://x.org/2026-Certified-Appraisal-Roll.zip", "2026 Certified Appraisal Roll"),
+      "taxroll_discover: a file that says it is a certified appraisal roll outranks everything, and among rolls the newer vintage wins")
+check(_td.score("https://x.org/delinquent-tax-roll.pdf", "Delinquent Tax Roll") < _td.score("https://x.org/tax-roll.zip", "Tax Roll")
+      and _td.NOT_ROLL_RX.search("Delinquent Tax Roll") and not _td.NOT_ROLL_RX.search("Certified Appraisal Roll"),
+      "taxroll_discover: a DELINQUENT tax roll is the collector's file and not an appraisal roll — Kendall publishes one, and matching it on 'tax roll' would have put a delinquency file into this layer")
+_eocd = b"PK\x05\x06" + b"\x00" * 6 + (2).to_bytes(2, "little") + b"\x00" * 12
+def _cd(name):
+    return b"PK\x01\x02" + b"\x00" * 24 + len(name).to_bytes(2, "little") + b"\x00" * 16 + name.encode()
+check(_td.zip_member_names(_cd("a.pdf") + _cd("b.pdf") + _eocd) == ["a.pdf", "b.pdf"]
+      and _td.zip_member_names(_cd("a.pdf") + _eocd) is None
+      and _td.zip_member_names(b"no directory here") is None,
+      "taxroll_discover: a zip's members are read from its own central directory, and a tail that does not hold the whole of it decides nothing")
+check(set(_td.REFUSE_KINDS) == {"not_served", "html", "pdf", "zip_pdf_only", "xls_print"}
+      and "ole2" not in _td.REFUSE_KINDS,
+      "taxroll_discover: a PDF, a web page, a zip of PDFs and an .xls of printed pages are all refused as rolls, while a plain .xls is not — only the file's own sheets can say which it is")
+_nae = json.load(open(os.path.join(_dr.ROOT, "data", "taxroll", "not_an_export.json"), encoding="utf-8"))
+check("what the host serves decides" in _nae["_about"] and "says the county publishes no roll" in _nae["_about"]
+      and all(v.get("why") for v in _nae["counties"].values())
+      and _nae["counties"]["Kerr"]["why"].endswith("404")
+      and "printed page" in _nae["counties"]["Coryell"]["why"],
+      "taxroll_discover: every candidate refused adoption says why the FILE was refused, and the record says this is not a claim that the county publishes no roll")
+_tsrc = _yaml_d.safe_load(open(os.path.join(_dr.ROOT, "data", "taxroll", "sources.yaml"), encoding="utf-8"))["counties"]
+check(not ({"Cochran", "Robertson", "Callahan", "Coryell", "Kerr"} & set(_tsrc)),
+      "taxroll_discover: none of the five candidates whose files turned out to be printed rolls or a 404 is listed as a county's roll export")
+
 _it = _yaml_d.safe_load(open(os.path.join(_dr.ROOT, "data", "deeds", "instrument_types.yaml"), encoding="utf-8"))
 check(all(v["class"] in _dh.TRANSFER for v in _it["harris"].values()) and _it["harris"]["D/T"]["class"] == "deed_of_trust" and _it["harris"]["W/D"]["class"] == "conveyance"
       and not any(v["class"] == "conveyance" for k, v in _it["harris"].items() if k in ("D/T", "REL", "ASSGN", "EASMT", "LEASE", "LIEN", "AFFT")),
@@ -19142,6 +19178,124 @@ check("| Documents read (image OCR with page evidence) | 0 | 1 retrieved — no 
       and "100 parcels in this box's index, 1 counties (2.0%)" in _cov and "| Harris | hcad | 2 | 2 (100.0%) | 3 |" in _cov and "| Bell | keys_do_not_match |" in _cov,
       "deeds_coverage: every count names its denominator, documents read is zero and says why, a county not written is listed with its reason")
 _shutil.rmtree(_dt, ignore_errors=True)
+
+
+# ---- skiptrace: owner -> a way to reach them --------------------------------
+print("skiptrace")
+import skiptrace as _sk                                                   # noqa: E402
+import contact_sheet as _cs                                               # noqa: E402
+
+# The identity key. Everything downstream is a join on this string, so the rules
+# it enforces are the rules the whole module stands on.
+check(_sk.entity_key("BAR 9.9, L.P.") == _sk.entity_key("BAR 9.9 LP") == "BAR 9 9 LP",
+      "skiptrace: L.P. and LP are one identity, and the digits keep their separator")
+check(_sk.entity_key("BAR 99 LP") != _sk.entity_key("BAR 9.9 LP"),
+      "skiptrace: 9.9 and 99 stay different entities — collapsing them would merge two holders irreversibly")
+check(_sk.entity_key("Smith & Jones, L.L.C.") == _sk.entity_key("SMITH AND JONES LLC") == "SMITH AND JONES LLC",
+      "skiptrace: the ampersand and L.L.C. canonicalise to one key")
+check(_sk.entity_key("HILL COUNTRY L.L.P.") == "HILL COUNTRY LLP" and _sk.entity_key("LPS RANCH INC") == "LPS RANCH INC"
+      and _sk.entity_key("INCORPORATED VILLAGE CO.") == "INCORPORATED VILLAGE CO",
+      "skiptrace: an LLP is not read as an LP, a word merely starting 'LP' is not a suffix, and INCORPORATED is not clipped")
+check(_sk.entity_key(None) == "" and _sk.entity_key("   ") == "",
+      "skiptrace: no name, no key — a blank never joins to anything")
+
+# The match rule refuses rather than ranks.
+_R = lambda **k: dict({"name": "X", "street": "1 A", "city": "AUSTIN", "state": "TX", "zip": "78701",
+                       "county_code": "227", "org": "CL", "rec_type": "U", "file_no": "0801",
+                       "charter": "2005-01-01", "sos": "A", "rtb": "A"}, **k)
+check(_sk.match_one([])[1] == "none" and _sk.match_one([_R()])[1] == "exact",
+      "skiptrace: no candidate is 'none', one eligible candidate is 'exact'")
+check(_sk.match_one([_R(), _R(zip="79601")])[1] == "ambiguous"
+      and _sk.match_one([_R(), _R(zip="79601")], zip5="79601")[1] == "corroborated_zip"
+      and _sk.match_one([_R(), _R()], zip5="78701")[1] == "ambiguous",
+      "skiptrace: a colliding name is promoted only when a SECOND field singles exactly one out — two in the same ZIP stay ambiguous")
+check(_sk.match_one([_R(city="AUSTIN"), _R(city="ABILENE")], city="Abilene", state="TX")[1] == "corroborated_city",
+      "skiptrace: city and state can corroborate when the ZIP cannot")
+check(all(_sk.match_one([_R(org=o)])[1] == "none_person_only" for o in ("ES", "IS", "S", "PI", "PZ")),
+      "skiptrace: a registry row filed under a natural person's type is never used as a match")
+check(_sk.match_one([_R(org="ES"), _R()])[1] == "exact",
+      "skiptrace: dropping the natural-person row can leave exactly one eligible entity, and that is still an exact match")
+
+# The read. Each branch is the agency's own code, not an inference from the values.
+check(_sk.SOS_STATUS["K"] == "Forfeited Registered Agent" and _sk.SOS_STATUS["L"] == "Forfeited Registered Office"
+      and _sk.SOS_STATUS["F"] == "Forfeited Franchise Tax" and _sk.RIGHT_TO_TRANSACT["N"] == "Forfeited"
+      and _sk.RIGHT_TO_TRANSACT[""] == "Franchise Tax Ended" and _sk.RECORD_TYPE["X"] == "Comptroller Assigned File Number",
+      "skiptrace: the load-bearing code meanings are the ones the Comptroller's record layout publishes")
+for _c, _want in (("K", "AGENT_PATH_CLOSED"), ("L", "AGENT_PATH_CLOSED"), ("D", "ENTITY_NOT_STANDING"),
+                  ("T", "ENTITY_NOT_STANDING"), ("W", "ENTITY_NOT_STANDING"), ("F", "RIGHT_TO_TRANSACT_FORFEITED"),
+                  ("A", "AGENT_ON_FILE")):
+    check(_sk.reach_read(_R(sos=_c), "exact", 1)[0] == _want, f"skiptrace: SOS status {_c} reads as {_want}")
+check(_sk.reach_read(_R(rtb="N"), "exact", 1)[0] == "RIGHT_TO_TRANSACT_FORFEITED"
+      and _sk.reach_read(_R(rtb="I"), "exact", 1)[0] == "RIGHT_TO_TRANSACT_FORFEITED"
+      and "cannot convey until it is reinstated" in _sk.reach_read(_R(rtb="N"), "exact", 1)[2],
+      "skiptrace: a forfeited right to transact is reported as a conveyance problem, not just a contact note")
+check(_sk.reach_read(_R(rec_type="X", file_no=""), "exact", 1)[0] == "NO_SOS_FILE_NUMBER"
+      and _sk.reach_read(_R(org="GO"), "exact", 1)[0] == "PUBLIC_ENTITY",
+      "skiptrace: a Comptroller-assigned number has no SOS lookup, and a government filer is named as one")
+check(_sk.reach_read(None, "ambiguous", 4)[0] == "AMBIGUOUS_IDENTITY" and "4 active franchise entities" in _sk.reach_read(None, "ambiguous", 4)[1],
+      "skiptrace: an ambiguous identity reports the candidate count and chooses nothing")
+
+# The distinction the first live run got wrong: unknown is not absence.
+check(_sk.reach_read(None, "not_asked", 0)[0] == "REGISTRY_NOT_ASKED"
+      and "absence of measurement, not an absence of record" in _sk.reach_read(None, "not_asked", 0)[1]
+      and _sk.reach_read(None, "none", 0)[0] == "NO_REGISTRY_RECORD",
+      "skiptrace: an identity the sweep never reached reads as unasked, never as 'no record' — they are different facts")
+check("not the same as not existing" in _sk.reach_read(None, "none", 0)[1],
+      "skiptrace: absence from an ACTIVE-taxpayer file is not evidence the entity does not exist")
+
+# Conduct and the address.
+check(bool(_sk.SENSITIVE_OWNER.search("J SMITH ESTATE")) and bool(_sk.SENSITIVE_OWNER.search("SMITH HEIRS"))
+      and bool(_sk.SENSITIVE_OWNER.search("LIFE EST J SMITH")) and not bool(_sk.SENSITIVE_OWNER.search("SMITH FAMILY TRUST TRUSTEE")),
+      "skiptrace: estate, heirs and life-estate language excludes an owner from outreach; a trustee does not")
+check(_sk.address_class("P.O. BOX 417") == "po_box" and _sk.address_class("HC 4 BOX 22") == "rural_route"
+      and _sk.address_class("RR 2 BOX 19") == "rural_route" and _sk.address_class("1200 W 5TH ST") == "street"
+      and _sk.address_class("") == "none",
+      "skiptrace: an address is classified by shape — PO box, rural route, street, or none")
+check(_sk.is_care_of("C/O ACME MGMT, 1200 MAIN") and not _sk.is_care_of("1200 MAIN ST"),
+      "skiptrace: mail in somebody else's care is flagged as such")
+check(_sk.address_key("1200 Main St.", "78701") == _sk.address_key("1200 MAIN ST", "78701-1234")
+      and _sk.address_key("", "78701") == "",
+      "skiptrace: the shared-address key ignores punctuation and ZIP+4, and a blank street never groups")
+
+# The refusals are part of the product, so they are asserted rather than trusted.
+_nt = " ".join(f"{k} {v}" for k, v in _sk.NOT_TRACED_HERE.items()).lower()
+check("phone" in _nt and "email" in _nt and "broker" in _nt and "sosdirect" in _nt and "usps" in _nt
+      and "people-search" in _nt,
+      "skiptrace: the refusal registry names the phone/email append, the broker, SOSDirect, the USPS API and people-search sites")
+
+# The written file carries the licence, the source, and every refusal above the header row.
+_skd = _tempfile_tracked.mkdtemp()
+_skp = os.path.join(_skd, "sub", "Test_skiptrace.csv")
+_sk.write_csv(_skp, [{f: "" for f in _sk.FIELDS} | {"rank": 1, "owner": "ACME RANCH LLC", "read": "AGENT_ON_FILE"}],
+              "Test", 500, "licensed_stratmap")
+_skt = open(_skp, encoding="utf-8").read()
+check("# SOURCE LICENCE: licensed_stratmap" in _skt and "do not forward" in _skt
+      and "Texas Comptroller of Public Accounts" in _skt and "classified BY SHAPE" in _skt
+      and _skt.count("# NOT TRACED —") == len(_sk.NOT_TRACED_HERE)
+      and _skt.splitlines()[len(_sk.HEADER) + len(_sk.NOT_TRACED_HERE)].startswith("rank,owner,"),
+      "skiptrace: the CSV states the source licence, the registry's attribution, the shape-only caveat and every refusal before the header row")
+_shutil.rmtree(_skd, ignore_errors=True)
+
+# contact_sheet's export reader, now shared with skiptrace so one loop decides
+# which key a parcel answers to.
+_csd = _tempfile_tracked.mkdtemp()
+_csp = os.path.join(_csd, "raw.geojson")
+json.dump({"features": [{"properties": {"parcelnumb": "A-1", "ll_uuid": "u-1", "mailadd": "PO Box 9",
+                                        "mail_city": "Llano", "mail_state2": "tx", "mail_zip": "78643-0009"}}]},
+          open(_csp, "w"))
+_rawm = _cs.load_raw(_csp)
+check(set(_rawm) == {"A-1", "u-1"} and _cs.mail_parts(_rawm["A-1"]) ==
+      {"street": "PO Box 9", "city": "Llano", "state": "TX", "zip5": "78643"},
+      "contact_sheet: load_raw keys the export under every identifier, and mail_parts returns the ZIP5 and state a matcher needs")
+check(_cs.mail_parts({"mail_zip": "TX7864"})["zip5"] == "",
+      "contact_sheet: a ZIP that is not five digits is not passed off as one")
+check(_cs.mailing(_rawm["A-1"]) == "PO Box 9, Llano, tx 78643-0009",
+      "contact_sheet: the joined address for reading is unchanged by the split")
+_shutil.rmtree(_csd, ignore_errors=True)
+
+_skpr = os.path.join(_sk.CONTACTS, "probe.csv")
+_skrc = subprocess.run(["git", "check-ignore", "-q", _skpr], cwd=_sk.ROOT).returncode
+check(_skrc == 0, "skiptrace: contacts/skiptrace/ is gitignored — traced owner names and addresses never reach the repository")
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

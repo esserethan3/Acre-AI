@@ -67,6 +67,7 @@ import wwcapacity                                                          # noq
 import ccnprovider                                                         # noqa: E402
 import zoningauthority                                                     # noqa: E402
 import elecprovider                                                        # noqa: E402
+import envscreen                                                           # noqa: E402
 import pwssources
 import evaporation                                                          # noqa: E402
 import pwsarea                                                              # noqa: E402
@@ -1475,20 +1476,32 @@ def environment_line(r: dict) -> str | None:
         kind = KIND_LABEL.get(r.get("parcel.env_site_kind") or "", "listed site")
         name = f" ({r['parcel.env_site_name']})" if r.get("parcel.env_site_name") else ""
         dist = _m(m) if m < 1600 else f"{m / MI:,.1f} mi"
-        bits.append(f"{kind}{name} {dist}")
+        # What that particular registry is: a listing, an enrolment, a permit or
+        # an open case. None of them is a measurement taken on this parcel.
+        bits.append(f"{kind}{name} {dist} — {envscreen.listed(r)['is_not']}")
     elif checked is not None:
         bits.append(f"no listed remediation, waste or contamination site within {checked / 1000:g} km")
     n = r.get("parcel.env_sites_1km")
     if n:
         bits.append(f"{n} listed site(s) within 1 km")
-    pst = _num(r.get("parcel.pst_m"))
-    if pst is not None and pst <= 500:
-        bits.append(f"petroleum storage tanks {pst:,.0f} m")
+    # Every tank the pass found, at the distance it was found, and a measured
+    # absence when it found none. The 500 m cut that stood here dropped 77.7% of
+    # the tanks measured in the held counties — 26,736 of 34,421 in Llano and
+    # Burnet — and told the reader nothing had been found.
+    t = envscreen.tanks(r)
+    if t["found"]:
+        pst = t["m"]
+        pd = _m(pst) if pst < 1600 else f"{pst / MI:,.1f} mi"
+        bits.append(f"registered petroleum storage tank {pd} — {t['is_not']}")
+    elif checked is not None:
+        bits.append(t["what"])
     o = _num(r.get("parcel.outfall_m"))
     if o is not None:
         who = r.get("parcel.outfall_permittee") or "permitted"
         bits.append(f"wastewater outfall ({who}) {o / MI:,.1f} mi — a plant, not a sewer tap")
-    return " · ".join(bits) + " — TCEQ registries, not a Phase I"
+    more = envscreen.clause(r)
+    return (" · ".join(bits) + " — TCEQ registries, not a Phase I"
+            + (f". {more}" if more else "."))
 
 
 def zoning_line(r: dict) -> str | None:

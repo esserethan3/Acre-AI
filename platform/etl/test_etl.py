@@ -19579,6 +19579,74 @@ check(_ep.clause({}) == "", "elecprovider: an unstamped parcel adds nothing")
 check(_ep.read(None, None)["read"] == "UNKNOWN" and _ep.read("NONE", None)["read"] == "NO_TERRITORY_MAPPED",
       "elecprovider: not stamped and no territory mapped are different reads")
 
+# ---- envscreen: the radii declared, and the 500 m cut removed --------------
+print("envscreen")
+import envscreen as _es                                                    # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "bulk"))
+import environment_bulk as _eb                                             # noqa: E402
+
+# The declared radii ARE the pass's radii. If environment_bulk ever changes one,
+# this fails rather than letting the rendered sentence drift away from the search.
+check(_es.RADII["listed_sites_m"] == _eb.ENV_FAR_M
+      and _es.RADII["petroleum_tanks_m"] == _eb.PST_FAR_M
+      and _es.RADII["outfalls_m"] == _eb.OUTFALL_FAR_M
+      and _es.RADII["enforcement_m"] == _eb.ENFORCE_FAR_M
+      and _es.RADII["count_within_m"] == _eb.NEAR_M,
+      "envscreen: every declared radius equals the constant the environment pass searched at")
+check(_es.RADII["petroleum_tanks_m"] != _es.RADII["listed_sites_m"],
+      "envscreen: the tank radius is not the listed-site radius, which is what env_checked_m carries")
+
+# THE DEFECT. A tank beyond 500 m was measured and never rendered: 26,736 of the
+# 34,421 tank distances in Llano and Burnet -- 77.7% -- sat past that cut.
+_far = {"parcel.env_checked_m": 10000.0, "parcel.pst_m": 946.0}
+_efar = _slww.LINES["environment"](_far)
+check("946 m" in _efar, "envscreen: a tank at the measured median distance now renders instead of vanishing")
+# At the edge of the 2 km search the line switches to miles, as every other
+# distance on it does past 1,600 m -- the point is that it renders at all.
+_edge = _slww.LINES["environment"]({"parcel.env_checked_m": 10000.0, "parcel.pst_m": 2000.0})
+check("registered petroleum storage tank 1.2 mi" in _edge,
+      "envscreen: a tank at the edge of the 2 km search renders at its distance")
+# An absence is an absence within a NAMED radius, never silence and never zero.
+_none = _slww.LINES["environment"]({"parcel.env_checked_m": 10000.0})
+check("no registered petroleum storage tank within 2 km" in _none,
+      "envscreen: no tank found says so at the radius searched, rather than printing nothing")
+check(_es.tanks({})["found"] is False and _es.tanks({})["m"] is None,
+      "envscreen: an unmeasured tank distance is None, never 0.0")
+
+# What the registry is NOT. A registration is not a release, and the leaking-tank
+# record is a different TCEQ dataset that is not held here.
+check("not a release" in _efar and "LPST" in _efar and "not held here" in _efar,
+      "envscreen: a tank reported nearby says registered-and-active, not leaking")
+check("geocoded address rather than a surveyed position" in _efar,
+      "envscreen: the position caveat rides with every screened parcel")
+check("not a Phase I" in _efar and "absence is not a clean site" in _efar,
+      "envscreen: a registry distance is not a Phase I, and the measured absence is not a clean site")
+
+# Geotechnical evidence is not held, and SSURGO is not offered as a substitute.
+check(_es.geotechnical()["held"] is None and "borings on the tract" in _es.geotechnical()["why"]
+      and "not a substitute" in _es.geotechnical()["why"],
+      "envscreen: no geotechnical evidence is held, and what would carry it is named")
+check("borings on the tract" in _efar,
+      "envscreen: the line itself says the foundation question is unanswered here")
+
+# Each listed kind carries its own "this is not", because they are not the same
+# claim: Superfund is a listing, a brownfield is an enrolment, gw_contam is an
+# open case in an agency file, a landfill is a mapped polygon not a survey.
+_kinds = {"superfund": "a listed site, not a measurement",
+          "brownfield": "enrolled for assessment",
+          "gw_contam": "an open case in an agency file",
+          "landfill": "not a boundary survey",
+          "ihw": "not a release", "msw": "not a release"}
+for _k, _phrase in _kinds.items():
+    _kl = _slww.LINES["environment"]({"parcel.env_checked_m": 10000.0, "parcel.env_site_m": 1600.0,
+                                      "parcel.env_site_kind": _k})
+    check(_phrase in _kl, f"envscreen: a {_k} listing says what it is not, in its own terms")
+check(_es.listed({"parcel.env_site_kind": "some_new_kind"})["is_not"]
+      == "a listing, not a measurement on this parcel",
+      "envscreen: a kind the table does not know still gets a 'this is not', never silence")
+
+check(_es.clause({}) == "", "envscreen: an unscreened parcel adds nothing")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

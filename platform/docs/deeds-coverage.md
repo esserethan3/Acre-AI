@@ -1,10 +1,10 @@
 # Deed records — coverage, counted
 
-Generated 2026-09-19 by `platform/etl/deeds_coverage.py`. Every count names its denominator. A CAD-reported reference is what the appraisal district printed beside the account; a linked row is the county clerk's own index entry matched by the county-scoped instrument number; a supported transfer is a conveyance-class instrument on a linked row. No document image has been read, and nothing here is a title opinion.
+Generated 2026-09-21 by `platform/etl/deeds_coverage.py`. Every count names its denominator. A CAD-reported reference is what the appraisal district printed beside the account; a linked row is the county clerk's own index entry matched by the county-scoped instrument number; a supported transfer is a conveyance-class instrument on a linked row. No document image has been read, and nothing here is a title opinion.
 
 | Count | Value | Denominator |
 |---|---:|---|
-| Counties researched (clerk registry) | 187 | 254 counties in `data/deeds/clerks.yaml` |
+| Counties researched (clerk registry) | 234 | 254 counties in `data/deeds/clerks.yaml` |
 | Counties with CAD deed references ingested | 64 | 253 counties with a parcel file on this box (254 in Texas) |
 | Parcels with CAD deed references | 5,423,566 | 6,404,018 parcels in the ingested counties' files (84.7%); 12,461,694 parcels in this box's index, 253 counties (43.5%) |
 | Parcels linked to at least one clerk index row | 365 | 5,423,566 parcels with references (0.0%); 12,461,694 in this box's index (0.0%) |
@@ -12,7 +12,7 @@ Generated 2026-09-19 by `platform/etl/deeds_coverage.py`. Every count names its 
 | Documents read (image OCR with page evidence) | 0 | 300 retrieved — no image has been retrieved or read |
 | Parcels with two or more supported transfers | 4 | 365 linked parcels; 12,461,694 in this box's index |
 
-Access classes across the registry: robots_disallow 77, vendor_unverified 73, unresearched 67, no_online_index 24, vendor_login 11, public_index_search 1, browser_challenge 1.
+Access classes across the registry: vendor_unverified 99, robots_disallow 86, no_online_index 32, unresearched 20, vendor_login 15, public_index_search 1, browser_challenge 1.
 
 ## County by county
 

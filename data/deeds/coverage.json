@@ -1,20 +1,20 @@
 {
  "access_classes": {
   "browser_challenge": 1,
-  "no_online_index": 24,
+  "no_online_index": 32,
   "public_index_search": 1,
-  "robots_disallow": 77,
-  "unresearched": 67,
-  "vendor_login": 11,
-  "vendor_unverified": 73
+  "robots_disallow": 86,
+  "unresearched": 20,
+  "vendor_login": 15,
+  "vendor_unverified": 99
  },
  "counties_in_local_index": 253,
  "counties_in_registry": 254,
  "counties_ingested": 64,
  "counties_not_ingested": {},
- "counties_researched": 187,
+ "counties_researched": 234,
  "counties_with_a_county_file": 253,
- "generated": "2026-09-19",
+ "generated": "2026-09-21",
  "parcels_in_local_index": 12461694,
  "rows": [
   {

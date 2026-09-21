@@ -1,18 +1,18 @@
 {
  "meta":{
-  "built":"2026-09-19",
+  "built":"2026-09-21",
   "by_status":{
    "DERIVED":1,
-   "FRESH":51,
+   "FRESH":52,
    "NO_DATE":2,
    "ONE_OFF":7,
    "UNDECLARED":24
   },
   "declarations":"data/water/freshness.yaml",
   "failures_read_from":"the fetchers' own manifests under data/water/raw/, which are not in git; where they are absent the failures recorded in this file at the last build are carried forward, so a checkout that never ran the fetchers reports the known gaps rather than none",
-  "files_the_declarations_name":95,
+  "files_the_declarations_name":96,
   "note":"published, retrieved and refreshed are three different dates and are never merged. A recheck interval is this platform's decision, not the source's promise.",
-  "stores":85,
+  "stores":86,
   "why_the_two_counts_differ":"a declaration is an ACQUISITION and a file is a file. One pull often lands as several: the GWDB download is seven files under data/gwdb/, and declaring each would report seven sources where there is one. Every store file the estate holds is accounted for either by its own declaration or by another declaration's also_files, and the builder walks the disk and refuses to write this page while any file is not. How many of those files a given checkout actually has varies -- several are gitignored -- so this page counts what the declarations name, which does not."
  },
  "stores":[
@@ -63,7 +63,7 @@
    "version":"district-fee-requests-1"
   },
   {
-   "age_days":2,
+   "age_days":4,
    "also_files":[],
    "basis":"undeclared",
    "basis_note":"",
@@ -86,7 +86,7 @@
    "version":"desal-plants-1"
   },
   {
-   "age_days":3,
+   "age_days":5,
    "also_files":[],
    "basis":"undeclared",
    "basis_note":"",
@@ -109,7 +109,7 @@
    "version":"disposal-1"
   },
   {
-   "age_days":2,
+   "age_days":4,
    "also_files":[],
    "basis":"undeclared",
    "basis_note":"",
@@ -132,7 +132,7 @@
    "version":"district-fee-docs-1"
   },
   {
-   "age_days":2,
+   "age_days":4,
    "also_files":[],
    "basis":"undeclared",
    "basis_note":"",
@@ -155,7 +155,7 @@
    "version":"district-fees-1"
   },
   {
-   "age_days":1,
+   "age_days":3,
    "also_files":[],
    "basis":"undeclared",
    "basis_note":"",
@@ -178,7 +178,7 @@
    "version":"eaa-permits-1"
   },
   {
-   "age_days":1,
+   "age_days":3,
    "also_files":[],
    "basis":"undeclared",
    "basis_note":"",
@@ -201,7 +201,7 @@
    "version":"eaa-program-1"
   },
   {
-   "age_days":1,
+   "age_days":3,
    "also_files":[],
    "basis":"undeclared",
    "basis_note":"",
@@ -224,7 +224,7 @@
    "version":"gw-levels-county-1"
   },
   {
-   "age_days":1,
+   "age_days":3,
    "also_files":[],
    "basis":"undeclared",
    "basis_note":"",
@@ -247,7 +247,7 @@
    "version":"gwdb-chemistry-2"
   },
   {
-   "age_days":3,
+   "age_days":5,
    "also_files":[],
    "basis":"undeclared",
    "basis_note":"",
@@ -270,7 +270,7 @@
    "version":"gwdb-construction-1"
   },
   {
-   "age_days":1,
+   "age_days":3,
    "also_files":[],
    "basis":"undeclared",
    "basis_note":"",
@@ -293,7 +293,7 @@
    "version":"gwdb-lithology-1"
   },
   {
-   "age_days":3,
+   "age_days":5,
    "also_files":[],
    "basis":"undeclared",
    "basis_note":"",
@@ -316,7 +316,7 @@
    "version":"gwdb-welltest-1"
   },
   {
-   "age_days":3,
+   "age_days":5,
    "also_files":[],
    "basis":"undeclared",
    "basis_note":"",
@@ -339,7 +339,7 @@
    "version":"npdes-permits-1"
   },
   {
-   "age_days":3,
+   "age_days":5,
    "also_files":[],
    "basis":"undeclared",
    "basis_note":"",
@@ -362,7 +362,7 @@
    "version":"outfalls-1"
   },
   {
-   "age_days":2,
+   "age_days":4,
    "also_files":[],
    "basis":"undeclared",
    "basis_note":"",
@@ -385,7 +385,7 @@
    "version":"puc-water-utilities-1"
   },
   {
-   "age_days":1,
+   "age_days":3,
    "also_files":[],
    "basis":"undeclared",
    "basis_note":"",
@@ -408,7 +408,7 @@
    "version":"pws-sources-1"
   },
   {
-   "age_days":1,
+   "age_days":3,
    "also_files":[],
    "basis":"undeclared",
    "basis_note":"",
@@ -431,7 +431,7 @@
    "version":"soil-water-1"
   },
   {
-   "age_days":4,
+   "age_days":6,
    "also_files":[],
    "basis":"undeclared",
    "basis_note":"",
@@ -454,7 +454,7 @@
    "version":"springs-1"
   },
   {
-   "age_days":3,
+   "age_days":5,
    "also_files":[],
    "basis":"undeclared",
    "basis_note":"",
@@ -477,7 +477,7 @@
    "version":"swqm-stations-1"
   },
   {
-   "age_days":3,
+   "age_days":5,
    "also_files":[],
    "basis":"undeclared",
    "basis_note":"",
@@ -500,7 +500,7 @@
    "version":"ters-1"
   },
   {
-   "age_days":2,
+   "age_days":4,
    "also_files":[],
    "basis":"undeclared",
    "basis_note":"",
@@ -523,7 +523,7 @@
    "version":"water-conservation-1"
   },
   {
-   "age_days":2,
+   "age_days":4,
    "also_files":[],
    "basis":"undeclared",
    "basis_note":"",
@@ -546,7 +546,7 @@
    "version":"water-districts-1"
   },
   {
-   "age_days":4,
+   "age_days":6,
    "also_files":[],
    "basis":"undeclared",
    "basis_note":"",
@@ -569,7 +569,7 @@
    "version":"wr-1"
   },
   {
-   "age_days":2,
+   "age_days":4,
    "also_files":[],
    "basis":"undeclared",
    "basis_note":"",
@@ -592,7 +592,7 @@
    "version":"watershed-plans-1"
   },
   {
-   "age_days":1,
+   "age_days":3,
    "also_files":[
     "wells/wells.json"
    ],
@@ -617,7 +617,7 @@
    "version":""
   },
   {
-   "age_days":3,
+   "age_days":5,
    "also_files":[],
    "basis":"source states",
    "basis_note":"",
@@ -640,7 +640,30 @@
    "version":"bracs-1"
   },
   {
-   "age_days":3,
+   "age_days":0,
+   "also_files":[],
+   "basis":"source states",
+   "basis_note":"",
+   "builder":"python3 platform/bulk/build_bracs_gis.py --fetch",
+   "bytes":55224827,
+   "derived":false,
+   "failures":{},
+   "note":"",
+   "one_off":false,
+   "present":true,
+   "published":"",
+   "recheck_days":90,
+   "refreshed":"2026-09-21",
+   "retrieved":"2026-09-21",
+   "source":"TWDB BRACS GIS point datasets (well locations, stratigraphic and lithologic interpretations, water quality calculations, measured water quality, geophysical logs)",
+   "source_cadence":"quarterly",
+   "status":"FRESH",
+   "store":"bracs_geology.json",
+   "superseded_by":"",
+   "version":"bracs-geology-1"
+  },
+  {
+   "age_days":5,
    "also_files":[],
    "basis":"source states",
    "basis_note":"",
@@ -663,7 +686,7 @@
    "version":"designstorm-1"
   },
   {
-   "age_days":1,
+   "age_days":3,
    "also_files":[],
    "basis":"source states",
    "basis_note":"",
@@ -686,7 +709,7 @@
    "version":"district-fee-schedules-1"
   },
   {
-   "age_days":1,
+   "age_days":3,
    "also_files":[],
    "basis":"observed",
    "basis_note":"",
@@ -709,7 +732,7 @@
    "version":"district-mgmt-plans-2"
   },
   {
-   "age_days":1,
+   "age_days":3,
    "also_files":[],
    "basis":"source states",
    "basis_note":"",
@@ -732,7 +755,7 @@
    "version":"district-orders-1"
   },
   {
-   "age_days":1,
+   "age_days":3,
    "also_files":[],
    "basis":"observed",
    "basis_note":"",
@@ -755,7 +778,7 @@
    "version":"district-plan-ocr-1"
   },
   {
-   "age_days":2,
+   "age_days":4,
    "also_files":[],
    "basis":"observed",
    "basis_note":"",
@@ -778,7 +801,7 @@
    "version":"district-rule-docs-9"
   },
   {
-   "age_days":2,
+   "age_days":4,
    "also_files":[],
    "basis":"observed",
    "basis_note":"",
@@ -801,7 +824,7 @@
    "version":"district-rule-passages-4"
   },
   {
-   "age_days":3,
+   "age_days":5,
    "also_files":[],
    "basis":"source states",
    "basis_note":"",
@@ -824,7 +847,7 @@
    "version":"dmr-flows-2"
   },
   {
-   "age_days":4,
+   "age_days":6,
    "also_files":[],
    "basis":"source states",
    "basis_note":"the Drought Monitor publishes each Thursday",
@@ -847,7 +870,7 @@
    "version":"drought-1"
   },
   {
-   "age_days":1,
+   "age_days":3,
    "also_files":[],
    "basis":"source states",
    "basis_note":"",
@@ -870,7 +893,7 @@
    "version":"drought-history-1"
   },
   {
-   "age_days":3,
+   "age_days":5,
    "also_files":[],
    "basis":"observed",
    "basis_note":"same survey and the same report viewer as gw_pumpage; the two reconcile to the acre-foot",
@@ -893,7 +916,7 @@
    "version":"entity-pumpage-1"
   },
   {
-   "age_days":3,
+   "age_days":5,
    "also_files":[],
    "basis":"source states",
    "basis_note":"",
@@ -916,7 +939,7 @@
    "version":"evaporation-1"
   },
   {
-   "age_days":3,
+   "age_days":5,
    "also_files":[],
    "basis":"observed",
    "basis_note":"",
@@ -939,7 +962,7 @@
    "version":"floodstages-1"
   },
   {
-   "age_days":3,
+   "age_days":5,
    "also_files":[],
    "basis":"observed",
    "basis_note":"",
@@ -962,7 +985,7 @@
    "version":"flow-stats-1"
   },
   {
-   "age_days":2,
+   "age_days":4,
    "also_files":[],
    "basis":"observed",
    "basis_note":"",
@@ -985,7 +1008,7 @@
    "version":"gam-county-properties-8"
   },
   {
-   "age_days":2,
+   "age_days":4,
    "also_files":[],
    "basis":"observed",
    "basis_note":"",
@@ -1008,7 +1031,7 @@
    "version":"gam-grids-2"
   },
   {
-   "age_days":3,
+   "age_days":5,
    "also_files":[],
    "basis":"observed",
    "basis_note":"",
@@ -1031,7 +1054,7 @@
    "version":"gam-models-1"
   },
   {
-   "age_days":2,
+   "age_days":4,
    "also_files":[],
    "basis":"observed",
    "basis_note":"",
@@ -1054,7 +1077,7 @@
    "version":"gam-properties-5"
   },
   {
-   "age_days":0,
+   "age_days":2,
    "also_files":[],
    "basis":"derived",
    "basis_note":"",
@@ -1077,7 +1100,7 @@
    "version":"water-gaps-2"
   },
   {
-   "age_days":1,
+   "age_days":3,
    "also_files":[],
    "basis":"observed",
    "basis_note":"",
@@ -1100,7 +1123,7 @@
    "version":"gauges-1"
   },
   {
-   "age_days":1,
+   "age_days":3,
    "also_files":[],
    "basis":"derived",
    "basis_note":"",
@@ -1123,7 +1146,7 @@
    "version":"gcd-counties-2"
   },
   {
-   "age_days":1,
+   "age_days":3,
    "also_files":[],
    "basis":"observed",
    "basis_note":"",
@@ -1146,7 +1169,7 @@
    "version":"gcd-directory-1"
   },
   {
-   "age_days":3,
+   "age_days":5,
    "also_files":[],
    "basis":"source states",
    "basis_note":"",
@@ -1169,7 +1192,7 @@
    "version":"gwcontam-1"
   },
   {
-   "age_days":3,
+   "age_days":5,
    "also_files":[],
    "basis":"observed",
    "basis_note":"the report's year dropdown has gained one further reporting year per cycle; TWDB states the estimates are refreshed periodically without naming a month",
@@ -1201,7 +1224,7 @@
    "version":"gw-pumpage-1"
   },
   {
-   "age_days":4,
+   "age_days":6,
    "also_files":[
     "gwdb/wells.parquet",
     "gwdb/levels.parquet",
@@ -1231,7 +1254,7 @@
    "version":""
   },
   {
-   "age_days":4,
+   "age_days":6,
    "also_files":[],
    "basis":"source states",
    "basis_note":"",
@@ -1254,7 +1277,7 @@
    "version":"impaired-1"
   },
   {
-   "age_days":1,
+   "age_days":3,
    "also_files":[],
    "basis":"source states",
    "basis_note":"A survey year is added once the water use survey for that year is finalised; the report currently reaches 2025, a year ahead of the categorical report.",
@@ -1277,7 +1300,7 @@
    "version":"municipal-intake-1"
   },
   {
-   "age_days":1,
+   "age_days":3,
    "also_files":[],
    "basis":"source states",
    "basis_note":"EPA refreshes the SDWIS federal reporting extract on a quarterly reporting cycle; the facility inventory changes as systems add and retire wells.",
@@ -1300,7 +1323,7 @@
    "version":"pws-facilities-1"
   },
   {
-   "age_days":10,
+   "age_days":12,
    "also_files":[
     "pws/pws.json",
     "pws/systems.json"
@@ -1326,7 +1349,7 @@
    "version":""
   },
   {
-   "age_days":1,
+   "age_days":3,
    "also_files":[],
    "basis":"source states",
    "basis_note":"States report to SDWIS/FED quarterly; Envirofacts serves the current violations and ECHO rebuilds the archive from each quarterly snapshot.",
@@ -1349,7 +1372,7 @@
    "version":"pws-compliance-2"
   },
   {
-   "age_days":1,
+   "age_days":3,
    "also_files":[],
    "basis":"source states",
    "basis_note":"A survey year is added once the water use survey for that year is finalised; the report currently offers 2016 through 2024.",
@@ -1372,7 +1395,7 @@
    "version":"pws-connections-1"
   },
   {
-   "age_days":1,
+   "age_days":3,
    "also_files":[],
    "basis":"source states",
    "basis_note":"States report to SDWIS/FED quarterly and Envirofacts serves the current extract; each type-code prefix is its own counted query.",
@@ -1395,7 +1418,7 @@
    "version":"pws-enforcement-2"
   },
   {
-   "age_days":1,
+   "age_days":3,
    "also_files":[],
    "basis":"source states",
    "basis_note":"States report lead-and-copper results to SDWIS/FED quarterly; ECHO rebuilds the archive from each quarterly snapshot and carries Texas rounds back to 1992, where Envirofacts serves only those ending 2016 onward.",
@@ -1418,7 +1441,7 @@
    "version":"pws-lcr-2"
   },
   {
-   "age_days":3,
+   "age_days":5,
    "also_files":[],
    "basis":"observed",
    "basis_note":"",
@@ -1441,7 +1464,7 @@
    "version":"pws-restrictions-1"
   },
   {
-   "age_days":1,
+   "age_days":3,
    "also_files":[],
    "basis":"source states",
    "basis_note":"ECHO rebuilds the SDWA archive from each quarterly SDWIS/FED snapshot; the member's SUBMISSIONYEARQUARTER column names the snapshot it came from.",
@@ -1464,7 +1487,7 @@
    "version":"pws-site-visits-1"
   },
   {
-   "age_days":3,
+   "age_days":5,
    "also_files":[],
    "basis":"source states",
    "basis_note":"",
@@ -1487,7 +1510,7 @@
    "version":"reservoir-history-1"
   },
   {
-   "age_days":4,
+   "age_days":6,
    "also_files":[],
    "basis":"source states",
    "basis_note":"",
@@ -1510,7 +1533,7 @@
    "version":"reservoirs-1"
   },
   {
-   "age_days":3,
+   "age_days":5,
    "also_files":[],
    "basis":"source states",
    "basis_note":"TWDB's drillers-database page states the download is refreshed nightly",
@@ -1533,7 +1556,7 @@
    "version":"sdr-tech-1"
   },
   {
-   "age_days":2,
+   "age_days":4,
    "also_files":[],
    "basis":"incident start date",
    "basis_note":"",
@@ -1556,7 +1579,7 @@
    "version":"sso-1"
   },
   {
-   "age_days":3,
+   "age_days":5,
    "also_files":[],
    "basis":"observed",
    "basis_note":"",
@@ -1579,7 +1602,7 @@
    "version":"subsidence-1"
   },
   {
-   "age_days":3,
+   "age_days":5,
    "also_files":[],
    "basis":"source states",
    "basis_note":"",
@@ -1602,7 +1625,7 @@
    "version":"swp-workbook-1"
   },
   {
-   "age_days":3,
+   "age_days":5,
    "also_files":[],
    "basis":"observed",
    "basis_note":"",
@@ -1625,7 +1648,7 @@
    "version":"usgs-aquifer-codes-1"
   },
   {
-   "age_days":3,
+   "age_days":5,
    "also_files":[],
    "basis":"source states",
    "basis_note":"",
@@ -1648,7 +1671,7 @@
    "version":"usgs-gwlevels-1"
   },
   {
-   "age_days":1,
+   "age_days":3,
    "also_files":[],
    "basis":"source states",
    "basis_note":"",
@@ -1671,7 +1694,7 @@
    "version":"wam-1"
   },
   {
-   "age_days":3,
+   "age_days":5,
    "also_files":[],
    "basis":"source states",
    "basis_note":"",
@@ -1694,7 +1717,7 @@
    "version":"water-loss-1"
   },
   {
-   "age_days":1,
+   "age_days":3,
    "also_files":[],
    "basis":"source states",
    "basis_note":"TCEQ publishes the self-reported returns in three workbooks ending in 2014 and nothing later in bulk; the files have not changed since the page was captured by the state's own archive in March 2025.",
@@ -1717,7 +1740,7 @@
    "version":"wr-use-1"
   },
   {
-   "age_days":3,
+   "age_days":5,
    "also_files":[],
    "basis":"observed",
    "basis_note":"",
@@ -1740,7 +1763,7 @@
    "version":"water-use-1"
   },
   {
-   "age_days":3,
+   "age_days":5,
    "also_files":[],
    "basis":"observed",
    "basis_note":"",
@@ -1763,7 +1786,7 @@
    "version":"water-use-sources-1"
   },
   {
-   "age_days":3,
+   "age_days":5,
    "also_files":[],
    "basis":"source states",
    "basis_note":"",
@@ -1786,7 +1809,7 @@
    "version":"wqp-results-1"
   },
   {
-   "age_days":3,
+   "age_days":5,
    "also_files":[],
    "basis":"source states",
    "basis_note":"",
@@ -1809,7 +1832,7 @@
    "version":"wqp-stations-1"
   },
   {
-   "age_days":3,
+   "age_days":5,
    "also_files":[],
    "basis":"source states",
    "basis_note":"",
@@ -1832,7 +1855,7 @@
    "version":"dfc-2021-2"
   },
   {
-   "age_days":1,
+   "age_days":3,
    "also_files":[],
    "basis":"source states",
    "basis_note":"",
@@ -1855,7 +1878,7 @@
    "version":"dfc-county-conditions-1"
   },
   {
-   "age_days":3,
+   "age_days":5,
    "also_files":[],
    "basis":"source states",
    "basis_note":"",
@@ -1878,7 +1901,7 @@
    "version":"dfc-reports-1"
   },
   {
-   "age_days":4,
+   "age_days":6,
    "also_files":[
     "mag/mag_2021.csv"
    ],
@@ -1903,7 +1926,7 @@
    "version":"mag-1"
   },
   {
-   "age_days":3,
+   "age_days":5,
    "also_files":[],
    "basis":"source states",
    "basis_note":"",
@@ -1926,7 +1949,7 @@
    "version":"swp-workbook-1"
   },
   {
-   "age_days":3,
+   "age_days":5,
    "also_files":[],
    "basis":"source states",
    "basis_note":"",
@@ -1949,7 +1972,7 @@
    "version":"ucmr-1"
   },
   {
-   "age_days":3,
+   "age_days":5,
    "also_files":[],
    "basis":"source states",
    "basis_note":"",
@@ -1972,7 +1995,7 @@
    "version":"water-plan-2022-1"
   },
   {
-   "age_days":1,
+   "age_days":3,
    "also_files":[],
    "basis":"not a source \u2014 rebuild it whenever any store above is refreshed",
    "basis_note":"",

@@ -626,6 +626,13 @@ stores:
     basis: source states
     recheck_days: 365
     builder: "python3 platform/bulk/build_bracs.py"
+  bracs_geology.json:
+    source: TWDB BRACS GIS point datasets (well locations, stratigraphic and lithologic
+      interpretations, water quality calculations, measured water quality, geophysical logs)
+    source_cadence: quarterly
+    basis: source states
+    recheck_days: 90
+    builder: "python3 platform/bulk/build_bracs_gis.py --fetch"
   evaporation.json:
     source: TWDB quadrangle lake evaporation and precipitation
     source_cadence: monthly

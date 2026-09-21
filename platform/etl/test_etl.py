@@ -8911,6 +8911,96 @@ if os.path.exists(_psw_path):
     check("no system, well or aquifer is matched by name" in _j["method"].lower()
           and "resolves 2" in _j["padding_note"],
           "the join declares it is an identifier and that short numbers are refused rather than padded into a match")
+
+print()
+print("brackish groundwater production zones: a designation the State made, with the date it made it")
+import bgpz as _bz                                                      # noqa: E402
+import build_bgpz as _bbz                                               # noqa: E402
+
+# A ring is a ring: the point-in-polygon must count a vertex once, and a hole
+# punched in a zone must read as OUTSIDE it rather than inside.
+_sq = [[0.0, 0.0], [0.0, 10.0], [10.0, 10.0], [10.0, 0.0], [0.0, 0.0]]
+_hole = [[4.0, 4.0], [4.0, 6.0], [6.0, 6.0], [6.0, 4.0], [4.0, 4.0]]
+_z = {"bbox": [0.0, 0.0, 10.0, 10.0], "rings": [_sq, _hole]}
+check(_bz._in_zone(2.0, 2.0, _z) and not _bz._in_zone(5.0, 5.0, _z)
+      and not _bz._in_zone(11.0, 5.0, _z) and not _bz._in_zone(-1.0, 5.0, _z),
+      "a point inside the ring is in, a point in the hole is OUT, and the bbox refuses the far field")
+
+# A designation date is the regulatory fact this store exists to carry, so a
+# value that is neither YYYYMMDD nor a date is refused rather than guessed at.
+check(_bbz._date("20260910") == "2026-09-10" and _bbz._date("") is None
+      and _bbz._date("not a date") is None and _bbz._date(None) is None,
+      "a designation date parses from TWDB's YYYYMMDD and anything else is refused, not invented")
+
+_bgfix = {"meta": {"version": "bgpz-1", "authority": "House Bill 30, 84th Legislature (2015)",
+                   "published_release": "2026-09-10"},
+          "zones": [
+              {"bgpz": "HCTL1", "aquifer": "SOUTHERN TRINITY", "geo_unit": "Lower:Sligo-Hosston",
+               "designated": "2026-09-10", "bbox": [0.0, 0.0, 10.0, 10.0], "rings": [_sq]},
+              {"bgpz": "HCTM1", "aquifer": "SOUTHERN TRINITY", "geo_unit": "Middle:GR-Hensell-CowCreek",
+               "designated": "2026-09-10", "bbox": [0.0, 0.0, 10.0, 10.0], "rings": [_sq]},
+              {"bgpz": "OLD1", "aquifer": "RUSTLER", "geo_unit": "Rustler Formation",
+               "designated": "2016-10-20", "bbox": [0.0, 0.0, 10.0, 10.0], "rings": [_sq]}]}
+_bgtmp = _tfw.mkdtemp()
+with open(os.path.join(_bgtmp, "bgpz.json"), "w", encoding="utf-8") as fh:
+    _jw.dump(_bgfix, fh)
+_bg_path = _bz.PATH; _bz.PATH = os.path.join(_bgtmp, "bgpz.json"); _bz.reload()
+
+_bl = _bz.line(5.0, 2.0)
+check("3 designated Brackish Groundwater Production Zones" in _bl
+      and "Lower:Sligo-Hosston (HCTL1)" in _bl and "Middle:GR-Hensell-CowCreek (HCTM1)" in _bl,
+      f"every zone the point falls in is named, with its geologic unit, not just that it is in one: {_bl}")
+# The zones stack by DATE and the dates must not be folded: a 2016 designation
+# and a 2026 one are different regulatory acts ten years apart.
+check("designated 2016-10-20" in _bl and "designated 2026-09-10" in _bl
+      and _bl.index("2016-10-20") < _bl.index("2026-09-10"),
+      f"each zone carries its OWN designation date, oldest first, and they are never merged: {_bl}")
+check("House Bill 30" in _bl and "not a measurement, not a yield and not a permit" in _bl
+      and "district still permits the well" in _bl,
+      "the row cites the authority and says what a designation is not")
+check(_bz.line(50.0, 50.0) is None and _bz.line(None, None) is None and _bz.line("x", "y") is None,
+      "outside every zone the row is silent rather than announcing an absence on every parcel in Texas")
+# The county is locating context for a REGULATORY fact -- the district that
+# permits a well under the designation is local -- and it is also what the
+# marker audit reads to pair this row with a layer. It must not be required.
+check("in Comal County, lies inside" in _bz.line(5.0, 2.0, county="Comal")
+      and "the centroid lies inside" in _bz.line(5.0, 2.0),
+      "the row names the county where one is known and reads correctly where it is not")
+check([z["bgpz"] for z in _bz.zones_at(5.0, 2.0)] == ["OLD1", "HCTL1", "HCTM1"],
+      "zones come back in a stable order, oldest designation first")
+_bz.PATH = _bg_path; _bz.reload()
+
+if os.path.exists(_bg_path):
+    _bm = _bz.meta()
+    _sc = _bm["supersede_check"]
+    # The 2026 release is only publishable BECAUSE it does not re-date the 31
+    # older designations. A newer file that moved a regulatory date would be
+    # changing an act of the State, and the builder says so rather than
+    # publishing it quietly.
+    check(_sc["zones_2019"] == 31 and _sc["zones_2026"] == 35
+          and not _sc["dropped_from_2019"] and not _sc["redated"] and len(_sc["added_in_2026"]) == 4,
+          f"the unlinked 2026 release is a strict superset of the 2019 one the page links: "
+          f"{_sc['zones_2019']} -> {_sc['zones_2026']}, none dropped, none re-dated")
+    check(all("SOUTHERN TRINITY" in a and "2026-09-10" in a for a in _sc["added_in_2026"]),
+          "the four added zones are the Hill Country (Southern) Trinity, designated 2026-09-10")
+    check(_bm["by_designation_date"] == {"2016-10-20": 8, "2019-03-28": 23, "2026-09-10": 4},
+          "the register carries three designation dates and the store counts each")
+    # Reprojection is the whole ballgame: TWDB ships GAM Albers feet, and rings
+    # left unconverted would sit at x=4,900,000 and hit nothing at all.
+    _allz = _bz._load()[1]
+    _xs = [p[0] for z in _allz for rg in z["rings"] for p in rg]
+    _ys = [p[1] for z in _allz for rg in z["rings"] for p in rg]
+    check(-107.0 < min(_xs) and max(_xs) < -93.0 and 25.0 < min(_ys) and max(_ys) < 37.0,
+          f"every ring reprojected into Texas lon/lat ({min(_xs):.2f}..{max(_xs):.2f}, "
+          f"{min(_ys):.2f}..{max(_ys):.2f}), not left in GAM Albers feet")
+    # Geology is the control: the Llano uplift is Precambrian granite with no
+    # Trinity section, so a Trinity production zone there would be a bug.
+    check(_bz.line(30.7591, -98.6750) is None and _bz.line(31.9973, -102.0779) is None,
+          "the Llano uplift granite and the Permian Basin fall in no Trinity zone")
+    _sa = _bz.zones_at(29.4241, -98.4936)
+    check(len(_sa) >= 1 and all(z["aquifer"] == "SOUTHERN TRINITY" for z in _sa),
+          f"San Antonio sits over the designated Southern Trinity zones ({len(_sa)} of them)")
+
 _or = _bof.normalize([{"attributes": {"PERMIT_NUM": "10495-090", "OUTFALL": "002", "NPDES_NUM": "TX0021", "PERMITTEE": "CITY OF FIXTURE", "STATUS": "C", "DTYPE": "W", "COUNTY": "HARRIS", "SEGMENT": "1007", "BASIN": "10"}, "geometry": {"x": -95.3698, "y": 29.7660}},
                       {"attributes": {"PERMIT_NUM": "10495-090", "OUTFALL": "002", "PERMITTEE": "CITY OF FIXTURE", "STATUS": "C", "DTYPE": "W", "COUNTY": "HARRIS"}, "geometry": {"x": -95.3698, "y": 29.7660}}])
 check(len(_or) == 1 and _or[0]["county"] == "Harris" and _or[0]["permit"] == "10495-090", f"an outfall keeps its permit and county; a duplicate point is one: {_or}")

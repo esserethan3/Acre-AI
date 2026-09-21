@@ -19390,6 +19390,70 @@ check(_slww.LINES["wastewater_capacity"]({}) is None,
 check("Travis County" in (_slww.LINES["wastewater_capacity"]({"parcel.county": "Travis"}) or ""),
       "wwcapacity: a record with only a county still renders the county finding")
 
+
+# ---- ccnprovider: who is certificated, and who regulates them --------------
+print("ccnprovider")
+import ccnprovider as _cpr                                                # noqa: E402
+
+check(set(_cpr.READS) == {"CERTIFICATED_IOU", "CERTIFICATED_NOT_IOU", "CERTIFICATED_NO_NUMBER",
+                          "NOT_CERTIFICATED", "UNKNOWN"},
+      "ccnprovider: five reads — an IOU, a non-IOU holder, a holder with no number, nobody certificated, and not stamped")
+check(_cpr.read(None, None)["read"] == "UNKNOWN" and _cpr.read("NONE", "")["read"] == "NOT_CERTIFICATED"
+      and _cpr.read("n/a", None)["read"] == "NOT_CERTIFICATED",
+      "ccnprovider: an unstamped parcel is UNKNOWN and a 'NONE' holder is NOT_CERTIFICATED — different facts")
+check(_cpr.read("SOME WATER SUPPLY CORP", "")["read"] == "CERTIFICATED_NO_NUMBER"
+      and _cpr.read("SOME WATER SUPPLY CORP", None)["ccn_no"] is None,
+      "ccnprovider: a holder named with no CCN number is not resolved — the register is never read by name")
+check(_cpr.provider("") is None and _cpr.provider(None) is None and _cpr.provider("99999999") is None,
+      "ccnprovider: the register answers a CCN number or nothing")
+
+# a real investor-owned utility resolves on the identifier
+_iou = _cpr.read("CSWR-TEXAS UTILITY OPERATING COMPANY LLC", "13290")
+check(_iou["read"] == "CERTIFICATED_IOU" and "Public Utility Commission" in (_iou["rate_regulated_by"] or "")
+      and len(_iou["counties"]) > 1 and _iou["name_disagreement"] is None,
+      f"ccnprovider: a CCN number in the PUC register resolves to a rate-regulated IOU with the counties it serves ({_iou['read']})")
+# a city, WSC or district is absent from a register that IS the population of IOUs,
+# so the absence is informative rather than silent
+_not = _cpr.read("HORSESHOE BAY WATER UTILITY", "13271")
+check(_not["read"] == "CERTIFICATED_NOT_IOU" and "own governing body" in (_not["rate_regulated_by"] or "")
+      and "PUC rate-regulates" in (_not["rate_regulated_by"] or ""),
+      "ccnprovider: a holder absent from the investor-owned register is reported as setting its own rates, not as unknown")
+
+# two sources naming one CCN differently is a conflict, kept rather than resolved
+_conf = _cpr.read("KINGSLAND WSC", "11157")
+check(_conf["read"] == "CERTIFICATED_IOU" and _conf["name_disagreement"]
+      and "kept as a conflict rather than resolved" in _conf["name_disagreement"]
+      and "KINGSLAND WSC" in _conf["name_disagreement"],
+      "ccnprovider: when the service-area layer and the register name one CCN differently, both names are reported as a conflict")
+check("NAMES DISAGREE" in _cpr.clause({"parcel.water_ccn": "KINGSLAND WSC", "parcel.water_ccn_no": "11157"}),
+      "ccnprovider: the disagreement reaches the rendered line rather than being dropped")
+check(_cpr._disagrees("CSWR- TEXAS UTILITY OPERATING COMPANY LLC", _cpr.provider("13290")) is None,
+      "ccnprovider: punctuation and spacing differences in the same name are not a disagreement")
+
+# the unresolved PWS relationship is recorded, never invented
+check(_iou["pws_link"] == "unresolved" and "no CCN-to-PWS crosswalk is published" in _iou["pws_link_why"]
+      and "Water Utility Database" in _iou["pws_link_why"],
+      "ccnprovider: the CCN-to-PWS link is recorded as unresolved with what would resolve it — no SDWIS record is attached")
+check("no rate" in _iou["not_in_this_store"] and "impact fee" in _iou["not_in_this_store"]
+      and "capacity figure" in _iou["not_in_this_store"],
+      "ccnprovider: the register's own limits — no rate, no fee, no capacity — travel with every read")
+
+# rendering
+check(_cpr.clause({}) == "", "ccnprovider: nothing stamped renders nothing")
+_nc = _cpr.clause({"parcel.water_ccn": "NONE", "parcel.sewer_ccn": "NONE"})
+check("no certificated provider" in _nc and "nobody is obliged to serve" in _nc and "annexation" in _nc,
+      "ccnprovider: no certificated provider says what that means for a project rather than going silent")
+_terse = _cpr.clause({"parcel.water_ccn": "CSWR-TEXAS UTILITY OPERATING COMPANY LLC", "parcel.water_ccn_no": "13290"}, terse=True)
+check("water CCN 13290" in _terse and "CSWR-TEXAS UTILITY OPERATING COMPANY LLC" not in _terse.split("responsible")[0],
+      "ccnprovider: terse mode omits the holder for a caller that has just printed it")
+check("a CCN is an obligation to serve, not a main at the fence" in (_slww.LINES["utilities"](
+          {"parcel.water_ccn": "CSWR-TEXAS UTILITY OPERATING COMPANY LLC", "parcel.water_ccn_no": "13290",
+           "parcel.sewer_ccn": "NONE"}) or "")
+      and "rates set by the Public Utility Commission" in (_slww.LINES["utilities"](
+          {"parcel.water_ccn": "CSWR-TEXAS UTILITY OPERATING COMPANY LLC", "parcel.water_ccn_no": "13290",
+           "parcel.sewer_ccn": "NONE"}) or ""),
+      "ccnprovider: the utilities line keeps its boundary caveat and now also says who regulates the holder")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

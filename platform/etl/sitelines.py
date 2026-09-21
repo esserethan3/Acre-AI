@@ -64,6 +64,7 @@ import sso as _sso
 import npdes                                                               # noqa: E402
 import dmrflow                                                             # noqa: E402
 import wwcapacity                                                          # noqa: E402
+import ccnprovider                                                         # noqa: E402
 import pwssources
 import evaporation                                                          # noqa: E402
 import pwsarea                                                              # noqa: E402
@@ -130,6 +131,11 @@ def utilities_line(r: dict) -> str | None:
                     else f"{str(what).lower()} pipeline {_m(gas)}")
     elif checked is not None:
         bits.append(f"no gas pipeline within {checked / 1000:,.0f} km")
+    # Who the holder IS, on the CCN number the overlay already stamped. The line
+    # named the holder and said nothing about them; the register says who sets
+    # their rates, which is the first thing a developer needs and the last thing
+    # a boundary can tell them.
+    who = ccnprovider.clause(r, terse=True)
     tail = " — a CCN is an obligation to serve, not a main at the fence"
     if gas is not None:
         tail += "; a pipeline is a tap to negotiate, not a service line"
@@ -139,7 +145,7 @@ def utilities_line(r: dict) -> str | None:
     spills = _sso.clause(r.get("parcel.county"))
     if spills:
         tail += f". {spills[0].upper()}{spills[1:]}"
-    return " · ".join(bits) + tail
+    return " · ".join(bits) + tail + (f". {who}" if who else "")
 
 
 def _m(v: float) -> str:

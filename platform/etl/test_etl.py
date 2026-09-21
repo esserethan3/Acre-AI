@@ -19454,6 +19454,68 @@ check("a CCN is an obligation to serve, not a main at the fence" in (_slww.LINES
            "parcel.sewer_ccn": "NONE"}) or ""),
       "ccnprovider: the utilities line keeps its boundary caveat and now also says who regulates the holder")
 
+
+# ---- zoningauthority: how old the zoning is, and what it does not say ------
+print("zoningauthority")
+import zoningauthority as _za                                             # noqa: E402
+
+_cov = _za.coverage()
+check(_cov["cities_with_a_layer"] == 46 and _cov["with_a_layer_edit_date"] == 38
+      and _cov["without_an_edit_date"] == 8 and _cov["district_codes"] == 1921,
+      f"zoningauthority: 46 city layers, 38 publishing an edit date, 8 not, 1,921 district codes ({_cov['cities_with_a_layer']}/{_cov['with_a_layer_edit_date']}/{_cov['district_codes']})")
+
+# A retrieval date is not currency. The layer's own edit date is, and it is not
+# an effective date either.
+_lc = _za.dates("League City")
+check(_lc and _lc["layer_last_edited"] == "2017-02-20" and _lc["stale"] is True
+      and _lc["years_stale_at_retrieval"] > 9 and _lc["is_effective_date"] is False,
+      f"zoningauthority: League City's layer was last edited in 2017, {_lc and _lc['years_stale_at_retrieval']} years before it was read — and that is still not an effective date")
+check("not when the ordinance took effect" in _lc["date_caveat"] and "amend without republishing" in _lc["date_caveat"],
+      "zoningauthority: the edit date always carries the reason it is not an effective date")
+check(len(_cov["stale_at_retrieval"]) == 9 and "League City" in _cov["stale_at_retrieval"]
+      and _cov["stale_years_threshold"] == 3.0,
+      f"zoningauthority: 9 of the 46 layers were 3+ years past their last edit when read ({_cov['stale_at_retrieval']})")
+check(_za.dates("Nowhere") is None and _za.dates(None) is None,
+      "zoningauthority: a city with no layer has no dates rather than empty ones")
+
+# Current permissions are not a future land use plan.
+check(_za.reads_as_future_land_use("Future_Land_Use_2045") and _za.reads_as_future_land_use("City FLUM")
+      and _za.reads_as_future_land_use("https://x/arcgis/rest/services/Comprehensive_Plan/FeatureServer/0")
+      and "grants nothing" in _za.reads_as_future_land_use("FutureLandUse"),
+      "zoningauthority: a future-land-use or comprehensive-plan layer is refused as zoning, and the refusal says why")
+check(_za.reads_as_future_land_use("Current_Zoning_20190923") is None
+      and _za.reads_as_future_land_use("Base_Zoning", "https://x/Dallas_Zoning/FeatureServer/15") is None
+      and _za.reads_as_future_land_use(None, "") is None,
+      "zoningauthority: a real zoning layer is not refused")
+check(_cov["refused_as_future_land_use"] == [],
+      f"zoningauthority: none of the 46 held layers is a future-land-use product ({_cov['refused_as_future_land_use']})")
+# the guard is name-based on purpose; a code-shape test flagged four real layers
+check(all(len(_za.districts(c)) > 0 for c in ("Hutto", "Pflugerville", "Leander", "San Antonio")),
+      "zoningauthority: the four cities whose codes read as phrases keep their districts — the code-shape test that flagged them was rejected")
+
+# The district vocabulary, and what it is not
+_aus = _za.siblings("Austin", "industrial", "LI")
+check(sorted(d["code"] for d in _aus) == ["IP", "MI", "W/LO"],
+      f"zoningauthority: Austin's other industrial districts are named, and the parcel's own code is not repeated ({[d['code'] for d in _aus]})")
+check(_za.siblings("Austin", None) == [] and _za.siblings(None, "industrial") == [],
+      "zoningauthority: no class or no city yields no siblings rather than a guess")
+check("not a claim that one is obtainable" in _za.clause(
+          {"parcel.zoning_city": "Austin", "parcel.zoning_code": "LI", "parcel.zoning_class": "industrial"}),
+      "zoningauthority: listing other districts never implies a rezoning is available")
+
+# What the code does not say
+check("permitted and conditional uses" in _za.NOT_IN_THIS_LAYER and "setbacks" in _za.NOT_IN_THIS_LAYER
+      and "pending rezoning case" in _za.NOT_IN_THIS_LAYER and "density" in _za.NOT_IN_THIS_LAYER,
+      "zoningauthority: the read names uses, density, setbacks and pending cases as the things it does not carry")
+check(_za.clause({}) == "" and _za.clause({"parcel.zoning_city": "Nowhere"}) == "",
+      "zoningauthority: a city with no layer adds nothing to the line")
+
+_zl = _slww.LINES["zoning"]({"parcel.zoning_city": "League City", "parcel.zoning_code": "GC",
+                             "parcel.zoning_desc": "General Commercial", "parcel.zoning_class": "commercial"})
+check("the ordinance governs" in _zl and "last edited this layer 2017-02-20" in _zl
+      and "9.5 years before it was read" in _zl and "pointer into a use table" in _zl,
+      "zoningauthority: the zoning line keeps its own caveat and now carries the layer's age and what it omits")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

@@ -65,6 +65,7 @@ import npdes                                                               # noq
 import dmrflow                                                             # noqa: E402
 import wwcapacity                                                          # noqa: E402
 import ccnprovider                                                         # noqa: E402
+import zoningauthority                                                     # noqa: E402
 import pwssources
 import evaporation                                                          # noqa: E402
 import pwsarea                                                              # noqa: E402
@@ -1491,8 +1492,11 @@ def zoning_line(r: dict) -> str | None:
     if code or cls:
         city = r.get("parcel.zoning_city") or r.get("parcel.in_city") or "city"
         desc = f" — {r['parcel.zoning_desc']}" if r.get("parcel.zoning_desc") else ""
+        # How old the layer is, and what the code does NOT say. A district code
+        # read without either reads like an answer; it is a pointer.
+        more = zoningauthority.clause(r)
         return (f"{city} zoning {code or '?'}{desc} ({cls or 'other'}) — the ordinance governs; "
-                f"the class is a reading aid")
+                f"the class is a reading aid" + (f". {more}" if more else ""))
     if r.get("parcel.zoning_read") is not None and _named(r.get("parcel.in_city")):
         return (f"inside {r['parcel.in_city']} — zoning applies, but this city's zoning layer is "
                 f"not on file ({r['parcel.zoning_read']} cities are)")

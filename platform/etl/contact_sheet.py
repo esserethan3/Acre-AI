@@ -96,6 +96,37 @@ def normalize_owner(name: str | None) -> str:
     return re.sub(r"[^A-Z0-9 ]", "", str(name).upper()).strip()
 
 
+def load_raw(raw_path: str) -> dict:
+    """The source export keyed by every identifier a record can be found under.
+
+    Lives here rather than inside build() because skiptrace reads the same
+    export for the same reason -- the mailing address is in the export and not
+    in the converted county file -- and a second copy of this loop would
+    eventually disagree with this one about which key a parcel answers to.
+    """
+    raw: dict = {}
+    if not raw_path:
+        return raw
+    with open(raw_path) as fh:
+        for f in json.load(fh).get("features", []):
+            p = f.get("properties") or {}
+            for k in (p.get("parcelnumb"), p.get("ll_uuid")):
+                if k and str(k).strip() and str(k) not in raw:
+                    raw[str(k)] = p
+    return raw
+
+
+def mail_parts(props: dict) -> dict:
+    """The mailing address in its components. The joined string below is for
+    reading; a matcher needs the ZIP and the city on their own, and splitting
+    the joined form back apart would invent structure the export already has."""
+    z = str(props.get("mail_zip") or "").strip()
+    return {"street": str(props.get("mailadd") or "").strip(),
+            "city": str(props.get("mail_city") or "").strip(),
+            "state": str(props.get("mail_state2") or "").strip().upper(),
+            "zip5": z[:5] if z[:5].isdigit() else ""}
+
+
 def mailing(props: dict) -> str:
     parts = [props.get("mailadd"), props.get("mail_city"),
              " ".join(x for x in (props.get("mail_state2"), props.get("mail_zip")) if x)]
@@ -119,14 +150,7 @@ def build(county: str, min_acres: float, max_acres: float | None, top: int,
 
     # Mailing addresses live in the source export, not the converted file, so
     # they are read from the raw export when one is supplied.
-    raw = {}
-    if raw_path:
-        with open(raw_path) as fh:
-            for f in json.load(fh).get("features", []):
-                p = f.get("properties") or {}
-                for k in (p.get("parcelnumb"), p.get("ll_uuid")):
-                    if k and str(k).strip() and str(k) not in raw:
-                        raw[str(k)] = p
+    raw = load_raw(raw_path) if raw_path else {}
 
     drops: dict = {"public owner": 0, "conduct quarantine": 0, "gate": 0, "no score": 0}
     groups: dict = {}

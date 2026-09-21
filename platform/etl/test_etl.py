@@ -19734,6 +19734,90 @@ check(_og.clause({}) == "", "oilgas: an untouched parcel adds no qualification")
 check(_og.wells({})["nearest_m"] is None and _og.cleanup({})["open_m"] is None,
       "oilgas: an unmeasured distance is None, never 0.0")
 
+# ---- aquifergeology: the BRACS GIS release, and what kind of number it is ----
+print("aquifergeology")
+import aquifergeology as _ag                                               # noqa: E402
+
+_agm = _ag.meta()
+if _ag.held():
+    # THE RELEASE IS NEWER THAN THE ACCESS EXTRACT and the store says which.
+    check(_agm["release"]["BRACS_well_locations"] >= "2026-07-29",
+          f"aquifergeology: the store carries TWDB's GIS release date, not the build date ({_agm['release']['BRACS_well_locations']})")
+    check(_agm["wells"] > 80000 and _agm["strat_picks"] > 100000 and _agm["litho_picks"] > 400000,
+          f"aquifergeology: the July 2026 release is held whole ({_agm['wells']:,} wells, "
+          f"{_agm['strat_picks']:,} strat, {_agm['litho_picks']:,} litho)")
+    # NON-TEXAS ROWS AND DUPLICATE IDS ARE DROPPED AND COUNTED, never silently.
+    check(_agm["non_texas_rows_dropped"] > 0 and _agm["duplicate_ids_dropped"] > 0,
+          f"aquifergeology: rows outside Texas and duplicate ids are counted, not silently kept "
+          f"({_agm['non_texas_rows_dropped']:,} / {_agm['duplicate_ids_dropped']})")
+    check(_agm["counties"] <= 255,
+          f"aquifergeology: county strings are case-folded, so the count is Texas-sized ({_agm['counties']})")
+
+    # THE SENTINELS. TWDB writes no-value as -99,999, -999,999 and 99,999.
+    _ref = _agm["refused_sentinels"]
+    check(_ref.get("DEPTHTOTAL", 0) > 10000 and _ref.get("DEPTH_WELL", 0) > 60000,
+          f"aquifergeology: the no-value sentinels are refused and counted "
+          f"({_ref.get('DEPTHTOTAL'):,} hole depths, {_ref.get('DEPTH_WELL'):,} well depths)")
+    _wells = _ag._load()[1]
+    _hd = [w["hole_depth_ft"] for w in _wells if w["hole_depth_ft"] is not None]
+    _wd = [w["well_depth_ft"] for w in _wells if w["well_depth_ft"] is not None]
+    check(_hd and min(_hd) > -9999 and max(_hd) <= 40000,
+          f"aquifergeology: no sentinel and no impossible depth survives into hole depth ({min(_hd):,.0f}–{max(_hd):,.0f} ft)")
+    check(_wd and max(_wd) != 99999,
+          f"aquifergeology: 99,999 is a marker and never a well depth (max {max(_wd):,.0f} ft)")
+    # TOTAL DEPTH IS NOT WELL DEPTH: most BRACS holes are oil and gas holes.
+    import statistics as _st
+    check(_st.median(_hd) > 3 * _st.median(_wd),
+          f"aquifergeology: hole depth and well depth stay separate fields — they differ by an order of "
+          f"magnitude ({_st.median(_hd):,.0f} ft vs {_st.median(_wd):,.0f} ft)")
+
+    # A BOTTOM OF ZERO UNDER A REAL TOP IS "NOT PICKED", NOT A DEPTH.
+    check(_ref.get("BRACS_stratigraphic_picks.bottom_not_picked", 0) > 20000,
+          f"aquifergeology: the zero-bottom convention is read as an unpicked base "
+          f"({_ref.get('BRACS_stratigraphic_picks.bottom_not_picked'):,} picks)")
+    _strat = _ag._load()[3]
+    _inv = [1 for rec in _strat.values() for p_ in (rec.get("strat") or [])
+            if p_["top_ft"] is not None and p_["bot_ft"] is not None and p_["top_ft"] > p_["bot_ft"]]
+    check(len(_inv) <= 20,
+          f"aquifergeology: almost nothing is left genuinely inverted, and what is was kept as published ({len(_inv)})")
+    check("base not picked" in _ag.interval({"unit": "x", "top_ft": 320.0, "bot_ft": None}),
+          "aquifergeology: an unpicked base says so rather than printing a zero that reads as the land surface")
+
+    # THE ENCODING. The .cpg says UTF-8; one value in the release is not.
+    _hb = _agm["high_byte_values"]
+    check(_hb["utf8"] > 1000 and _hb["latin1_fallback"] <= 5,
+          f"aquifergeology: accented names are decoded as UTF-8 with a counted fallback, not blanket-recoded "
+          f"({_hb['utf8']:,} utf-8, {_hb['latin1_fallback']} fallback)")
+    # The name that proves it: "Los Meda\u00f1os" is correctly-encoded UTF-8 in the
+    # release, so a blanket Latin-1 read would render it "Los Meda\u00c3\u00b1os".
+    _units = {p_["unit"] for rec in _strat.values() for p_ in (rec.get("strat") or []) if p_["unit"]}
+    _medanos = [u for u in _units if "Meda" in u]
+    check(_medanos and any("\u00f1" in u for u in _medanos) and not any("\u00c3" in u for u in _medanos),
+          f"aquifergeology: the accented formation name is decoded, not mojibake ({_medanos})")
+
+    # MEASURED AND INTERPRETED ARE DIFFERENT CLAIMS and the line names which.
+    _hc = _slww.LINES["aquifer_geology"]({"location.lat": 30.05, "location.lon": -99.14})
+    check(_hc and ("MEASURED" in _hc or "INTERPRETED" in _hc),
+          "aquifergeology: a salinity figure always says whether it was measured or interpreted")
+    check(_hc and "not a sample" in _hc if "INTERPRETED" in (_hc or "") else True,
+          "aquifergeology: a log-derived TDS says it is not a sample")
+    check(_hc and "mi:" in _hc and "not to this parcel" in _hc,
+          "aquifergeology: every figure carries its distance, and the line says it is not under this parcel")
+    # A measured absence is not a silence, and not a finding about the water.
+    _none = _slww.LINES["aquifer_geology"]({"location.lat": 30.75, "location.lon": -98.67})
+    check(_none and "no BRACS well" in _none and "not a finding about the rock" in _none,
+          "aquifergeology: no record within the radius is reported as a measured absence, not as clean rock")
+else:
+    # The store is gitignored-size and may be absent on a clean checkout. Say so
+    # rather than asserting a tautology: the line must still refuse honestly.
+    check(_ag.nearby(30.05, -99.14) is None,
+          "aquifergeology: with no store held, the read returns None rather than an empty result that would read as an absence")
+
+check(_slww.LINES["aquifer_geology"]({}) is None,
+      "aquifergeology: a parcel with no coordinates adds no row")
+check(_ag.RADIUS_M > 0 and "not to this parcel" in _ag.NOT_UNDER_THIS_PARCEL,
+      "aquifergeology: the radius is declared and the caveat is stated")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

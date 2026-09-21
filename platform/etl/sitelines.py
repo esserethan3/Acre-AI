@@ -69,6 +69,7 @@ import zoningauthority                                                     # noq
 import elecprovider                                                        # noqa: E402
 import envscreen                                                           # noqa: E402
 import oilgas                                                              # noqa: E402
+import aquifergeology                                                      # noqa: E402
 import pwssources
 import evaporation                                                          # noqa: E402
 import pwsarea                                                              # noqa: E402
@@ -2680,6 +2681,23 @@ def source_water_protection_line(r: dict) -> str | None:
     return f"source-water protection: {where} lies in " + "; ".join(parts) + more + tail + wtail + ptail
 
 
+def aquifer_geology_line(r: dict) -> str | None:
+    """What rock lies under the area and what the water in it was measured or
+    interpreted to be, from TWDB's BRACS GIS point release read at render time
+    (aquifergeology.py over data/water/bracs_geology.json).
+
+    The salinity line beside this one reports TWDB's salinity CLASS at wells;
+    this one reports the formation column, the lithologic intervals and the TDS
+    figures themselves, keeping a laboratory measurement and a log-derived
+    interpretation apart by name. Reads location.lat and location.lon.
+    """
+    # The fields this row reads, named here because spotcheck --markers pairs a
+    # marker family with the row that renders it by reading this source.
+    if r.get("location.lat") is None or r.get("location.lon") is None:
+        return None
+    return aquifergeology.clause(r, county=r.get("parcel.county"))
+
+
 def brackish_evidence_line(r: dict) -> str | None:
     """TWDB's BRACS salinity records near the centroid (bracs.py over
     data/water/bracs.json, read at render time from location.lat,
@@ -3051,6 +3069,7 @@ LINES = {
     "aquifer_condition": aquifer_condition_line,
     "groundwater_planning": groundwater_planning_line,
     "brackish_evidence": brackish_evidence_line,
+    "aquifer_geology": aquifer_geology_line,
     "desired_future_conditions": desired_future_conditions_line,
     "recoverable_storage": recoverable_storage_line,
     "water_rights": surface_rights_line,

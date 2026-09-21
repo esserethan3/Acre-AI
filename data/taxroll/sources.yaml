@@ -147,9 +147,8 @@ counties:
     url: http://www.culbersoncad.org/Forms/ExcelDownload?subPath=Data Records&fileName=1784130610_2026+Culberson+CAD+Certified+Appraisal+Roll+-+Real-Personal++-+Excel+-+20260710_092122.csv
   Dallas:
     district: dcad
-    note: DCAD<year>_CURRENT.ZIP, served by the products page's own download handler;
-      the host answers 200 to a range request, so it is downloaded whole and its
-      337 MB ACCOUNT_INFO.CSV is streamed out of the zip, never extracted
+    note: DCAD<year>_CURRENT.ZIP, served by the products page's own download handler; the host answers 200 to a range request,
+      so it is downloaded whole and its 337 MB ACCOUNT_INFO.CSV is streamed out of the zip, never extracted
     url: https://www.dallascad.org/ViewPDFs.aspx?type=3&id=%5C%5CDCAD.ORG%5CWEB%5CWEBDATA%5CWEBFORMS%5CDATA%20PRODUCTS%5CDCAD2026_CURRENT.zip
   Dawson:
     district: auto
@@ -252,8 +251,8 @@ counties:
     url: https://maps.graysonappraisal.org/ORR_Export/GCAD_Export.zip
   Gregg:
     district: auto
-    note: the 2025/07 path answered 404 on 2026-09-18; taxroll_discover re-read gcad.org
-      the same day and found the same file under the district's sites/24 path (score 21)
+    note: the 2025/07 path answered 404 on 2026-09-18; taxroll_discover re-read gcad.org the same day and found the same file
+      under the district's sites/24 path (score 21)
     url: https://gcad.org/wp-content/uploads/sites/24/2025/09/2025_gcad_certified_real_appraisal_data.zip
   Grimes:
     district: pacs_report

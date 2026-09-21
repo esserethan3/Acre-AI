@@ -139,10 +139,50 @@ def main() -> None:
     check(_keys["floodway"]["acres"] > 0 and _keys["sfha"]["added_acres"] < _keys["sfha"]["acres"] and _keys["x500"]["added_acres"] is None and _keys["wetlands"]["acres"] > 10 and _keys["transmission"]["row_acres" if "row_acres" in _keys["transmission"] else "acres"] > 0,
           "each constraint carries its gross acres and what it added beyond the ones above it; the 0.2% zone is reported, not subtracted")
     check(round(_g["gross_acres"] - sum(x["added_acres"] or 0 for x in _g["constraints"]), 1) == round(_g["net_developable_acres"], 1), "the added acres sum to what was taken out")
+    # ---- estimated usable acreage: hard vs conditional vs unresolved ----
+    check(all(x.get("constraint_class") in ("hard", "conditional") and x.get("class_basis") for x in _g["constraints"])
+          and _g["constraint_classes"]["hard"] == ["floodway"]
+          and set(_g["constraint_classes"]["conditional"]) == {"sfha", "x500", "wetlands", "transmission"},
+          f"usable acreage: the floodway is the only HARD exclusion; floodplain, wetlands and corridors are conditional ({_g['constraint_classes']})")
+    check(_g["constraints"][0]["class_basis"].startswith("44 CFR 60.3(d)"),
+          "usable acreage: the floodway's hard classification cites the rule that makes it one")
+    # the three totals are unions, so nothing is counted twice
+    check(abs(_g["hard_excluded_acres"] + _g["conditional_acres"] - _g["combined_constraint_acres"]) < 0.05,
+          f"usable acreage: hard plus conditional-beyond-hard equals the combined footprint — overlaps are not double counted "
+          f"({_g['hard_excluded_acres']} + {_g['conditional_acres']} vs {_g['combined_constraint_acres']})")
+    check(abs(_g["gross_acres"] - _g["combined_constraint_acres"] - _g["unconstrained_acres"]) < 0.05,
+          "usable acreage: gross minus the combined constraint footprint is the unconstrained remainder")
+    check(_g["hard_excluded_acres"] > 0 and _g["conditional_acres"] > _g["hard_excluded_acres"],
+          f"usable acreage: this tract's conditional acreage exceeds its hard exclusion ({_g['hard_excluded_acres']} hard, {_g['conditional_acres']} conditional)")
+    # a project decides which conditional constraints it treats as unusable
+    _u = _g["usable"]
+    check(set(_u) == {"screening_default", "data_center", "industrial", "solar"}
+          and _u["solar"]["estimated_usable_acres"] > _u["data_center"]["estimated_usable_acres"],
+          f"usable acreage: solar keeps the floodplain a data centre will not use, so its usable acreage is larger "
+          f"({_u['solar']['estimated_usable_acres']} vs {_u['data_center']['estimated_usable_acres']})")
+    check("sfha" in _u["solar"]["conditional_kept"] and "sfha" in _u["data_center"]["treated_as_unusable"]
+          and "floodway" in _u["solar"]["treated_as_unusable"],
+          "usable acreage: every profile still takes out the hard exclusion, and names which conditional ones it kept")
+    check(abs(_u["screening_default"]["estimated_usable_acres"] - _g["net_developable_acres"]) < 0.05,
+          f"usable acreage: the cautious screen reproduces net developable acres exactly — the existing number is unchanged "
+          f"({_u['screening_default']['estimated_usable_acres']} vs {_g['net_developable_acres']})")
+    check(all(0 < v["largest_contiguous_acres"] <= v["estimated_usable_acres"] for v in _u.values()),
+          "usable acreage: the largest contiguous piece is reported and never exceeds the usable total")
+    check("ESTIMATED USABLE ACREAGE" in _g["usable_label"] and "not surveyed acreage" in _g["usable_label"]
+          and "not an approval" in _g["usable_label"] and "not a prohibition" in _g["usable_label"],
+          "usable acreage: the label says estimated under screening assumptions, not surveyed and not an approval")
+    check(_g["thresholds"]["steep_grade_pct"] and _g["thresholds"]["dem_resolution_m"] and _g["calculated"]
+          and _g["unresolved_restrictions"] == [],
+          f"usable acreage: the chosen thresholds, the resolution and the calculation date are recorded, and restrictions with no mapped location stay visible as unresolved ({_g['thresholds']}, {_g['calculated']})")
     check(_g["crossings"][0]["kind"] == "transmission" and _g["crossings"][0]["kv"] == 138 and _g["crossings"][0]["row_m"] == 30.48 and _g["frontage"][0]["name"] == "FM 436" and _g["frontage"][0]["ft"] > 5000,
           f"the line's crossing and easement and the road frontage are measured ({_g['crossings'][0]['crossing_m']} m, {_g['frontage']})")
     check(any("net developable" in f for f in _gj["facts"]) and any("FM 436" in f for f in _gj["facts"]) and any("not measured on this look: slope" in f for f in _gj["facts"]) and _gj["net"]["type"] == "MultiPolygon" and _gj["net"]["coordinates"],
           "the facts say the net, the frontage and what was not measured; the net polygon comes back for the pad generator")
+    _uf = [f for f in _gj["facts"] if "HARD exclusion" in f or "estimated usable acreage by project" in f]
+    check(len(_uf) == 2 and "44 CFR 60.3(d)" in _uf[0] and "not a ban" in _uf[0]
+          and "solar" in _uf[1] and "largest contiguous" in _uf[1] and "not surveyed acreage" in _uf[1]
+          and "not an approval" in _uf[1],
+          f"the report states the hard/conditional split and the usable acreage each project reaches, labelled estimated ({_uf})")
     check(not os.path.exists(_geo.paths("Bell", "DEMO-1")), "an incomplete measurement is not cached — the next look asks the service again")
     _geo.slope_grid = lambda bb, d: (__import__("numpy").full((40, 40), 3.0), __import__("rasterio").transform.from_origin(-97.4605, 31.0605, 0.0005, 0.0005), 4326)
     _gj2 = c.get("/api/site/Bell/DEMO-1/geometry.json").json(); _g2 = _gj2["geometry"]

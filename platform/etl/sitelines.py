@@ -68,6 +68,7 @@ import ccnprovider                                                         # noq
 import zoningauthority                                                     # noqa: E402
 import elecprovider                                                        # noqa: E402
 import envscreen                                                           # noqa: E402
+import oilgas                                                              # noqa: E402
 import pwssources
 import evaporation                                                          # noqa: E402
 import pwsarea                                                              # noqa: E402
@@ -1502,6 +1503,73 @@ def environment_line(r: dict) -> str | None:
     more = envscreen.clause(r)
     return (" · ".join(bits) + " — TCEQ registries, not a Phase I"
             + (f". {more}" if more else "."))
+
+
+def oil_gas_line(r: dict) -> str | None:
+    """Wells, orphan wells and RRC cleanup sites — the twelve fields two bulk
+    passes have been stamping that no row has ever shown.
+
+    Each of the three searches has its own radius and its own meaning, and an
+    unsearched parcel says so rather than rendering as an empty neighbourhood.
+    """
+    # The twelve fields this row reports, named here and not only inside oilgas:
+    # spotcheck --markers reads this function's SOURCE to pair a marker family
+    # with the row that renders it, and a row whose source names no parcel.*
+    # field makes the audit report a clean bill of health over nothing at all.
+    # rrc_wells_bulk writes orphan_well_near only as True or not at all, so
+    # "is not None" is the right test for every one of them.
+    fields = ("parcel.wells_checked_m", "parcel.nearest_well_m",
+              "parcel.nearest_well_status", "parcel.wells_on_site",
+              "parcel.wells_live_on_site", "parcel.nearest_live_well_m",
+              "parcel.live_well_checked_m", "parcel.orphan_well_near",
+              "parcel.cleanup_checked_m", "parcel.cleanup_open_m",
+              "parcel.cleanup_open_kind", "parcel.cleanup_closed_m")
+    if not any(r.get(k) is not None for k in fields):
+        return None
+    w, c = oilgas.wells(r), oilgas.cleanup(r)
+    bits = []
+    # ON the parcel, which needs a boundary. A missing count is not a zero and
+    # is reported further down as an unanswered question, never as "none".
+    if w["on_site_known"] and w["on_site"]:
+        live = w["live_on_site"]
+        bits.append(f"{w['on_site']} well(s) ON the parcel"
+                    + (f", {live} producing" if live else ", none producing"))
+    elif w["on_site_known"]:
+        bits.append("no well inside the parcel boundary")
+    # The nearest well of any status, at the distance it was found.
+    if w["nearest_m"] is not None:
+        st = f" ({w['status'].lower()})" if w["status"] else ""
+        bits.append(f"nearest well {oilgas._dist(w['nearest_m'])}{st}")
+    elif w["searched"]:
+        bits.append(f"no well within {oilgas._dist(w['searched_m'])}")
+    # A PRODUCING well at pooled-unit scale is a different question from a well
+    # next door: it is what holds a lease over this tract.
+    if w["nearest_live_m"] is not None:
+        # The pooling note earns its place only when the live well is further
+        # out than the well search itself; inside 400 m it is the same well the
+        # previous bit just named, and "this far out" would read as nonsense.
+        far = w["nearest_live_m"] > oilgas.RADII["wells_m"]
+        why = (" — pooled-unit scale: a producing well this far out can still be holding "
+               "the lease over this tract") if far else ""
+        bits.append(f"nearest producing well {oilgas._dist(w['nearest_live_m'])}{why}")
+    elif w["live_searched"]:
+        bits.append(f"no producing well within {oilgas._dist(w['live_searched_m'])}")
+    if w["orphan_near"]:
+        bits.append(f"ORPHAN well within {oilgas._dist(oilgas.RADII['wells_m'])} "
+                    f"— a plugging liability with no solvent operator")
+    # Cleanups: open and closed are different facts and never collapse.
+    if c["open_m"] is not None:
+        bits.append(f"OPEN {c['open_kind'] or 'cleanup'} site {oilgas._dist(c['open_m'])} "
+                    f"— a live remediation obligation")
+    if c["closed_m"] is not None:
+        bits.append(f"closed cleanup site {oilgas._dist(c['closed_m'])} — remediated and "
+                    f"signed off, not never-contaminated")
+    if c["searched"] and c["open_m"] is None and c["closed_m"] is None:
+        bits.append(f"no RRC cleanup site listed within {oilgas._dist(c['searched_m'])}")
+    if not w["searched"] and not w["live_searched"]:
+        bits.append(oilgas.NEVER_SEARCHED)
+    more = oilgas.clause(r)
+    return " · ".join(bits) + (f" — {more}" if more else "")
 
 
 def zoning_line(r: dict) -> str | None:
@@ -3020,6 +3088,7 @@ LINES = {
     "rail": rail_line,
     "airport": airport_line,
     "aviation": aviation_line,
+    "oil_gas": oil_gas_line,
     "environment": environment_line,
     "enforcement": enforcement_line,
     "zoning": zoning_line,

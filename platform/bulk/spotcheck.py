@@ -152,11 +152,18 @@ def marker_families() -> dict:
     writes env_checked_m and the enforce_* fields in one tuple, and it was the
     ROW pairing env_checked_m with enforce_m that made the false claim.
 
-    Read from the site rows AND from the scoring engines. Thirteen markers are
-    written; ten are gated on by a row. The other three — wells_checked_m,
-    live_well_checked_m and cleanup_checked_m — are read by energyscore, whose
-    card says "no well within 400 m — no offset control": the same measured
-    absence, in a sentence a buyer reads, and outside this audit until now.
+    Read from the site rows AND from the scoring engines. Fourteen markers are
+    written and every one is now gated on by a row. Three of them —
+    wells_checked_m, live_well_checked_m and cleanup_checked_m — had no row at
+    all until the oil_gas row was added: they were read only by energyscore,
+    whose card says "no well within 400 m — no offset control", and a row now
+    says the same thing where a reader will actually see it. Rows are tried
+    first, so those three name row:oil_gas rather than the engine.
+
+    The engine readers stay in the list. They are the fallback for any marker a
+    future pass writes before a row renders it, which is exactly the state those
+    three RRC markers were in, and dropping the fallback would return this audit
+    to reporting a clean bill of health over markers nobody reads.
     """
     import inspect, re
     sys.path.insert(0, os.path.join(ROOT, "platform", "etl"))

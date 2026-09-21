@@ -66,6 +66,7 @@ import dmrflow                                                             # noq
 import wwcapacity                                                          # noqa: E402
 import ccnprovider                                                         # noqa: E402
 import zoningauthority                                                     # noqa: E402
+import elecprovider                                                        # noqa: E402
 import pwssources
 import evaporation                                                          # noqa: E402
 import pwsarea                                                              # noqa: E402
@@ -1113,7 +1114,10 @@ def power_line(r: dict) -> str | None:
         if str(util).upper() == "NONE":
             bits.append("no retail electric territory mapped here — HIFLD's layer omits AEP Texas")
         else:
-            bits.append(f"utility: {util}" + (f" ({kind})" if kind else ""))
+            # EIA-861 writes "not available" where it has no value, and that
+            # string used to render as though it were a utility type.
+            k = elecprovider._null(kind)
+            bits.append(f"utility: {util}" + (f" ({k})" if k else ""))
     if grid:
         if hv_m is not None and (hv_kv or 0) >= 100:
             s = f"{hv_kv:,.0f}-kV transmission {hv_m / MI:,.1f} mi"
@@ -1168,7 +1172,9 @@ def power_line(r: dict) -> str | None:
     up = upgrade_clause(r)
     if up:
         bits.append(up)
-    return " · ".join(bits) + tail
+    # Who the utility IS, and the four things no territory map carries.
+    who = elecprovider.clause(r, terse=True)
+    return " · ".join(bits) + tail + (f". {who}" if who else "")
 
 
 def upgrade_clause(r: dict) -> str | None:

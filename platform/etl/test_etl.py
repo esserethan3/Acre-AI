@@ -19516,6 +19516,69 @@ check("the ordinance governs" in _zl and "last edited this layer 2017-02-20" in 
       and "9.5 years before it was read" in _zl and "pointer into a use table" in _zl,
       "zoningauthority: the zoning line keeps its own caveat and now carries the layer's age and what it omits")
 
+
+# ---- elecprovider: who delivers, and the four things no map carries --------
+print("elecprovider")
+import elecprovider as _ep                                                # noqa: E402
+
+_ec = _ep.coverage()
+check(_ec["territories"] == 141 and _ec["type_stated"] == 81 and _ec["type_not_stated"] == 60
+      and _ec["regulated_stated"] == 34 and _ec["names_unique"] is True,
+      f"elecprovider: 141 territories — 81 state a type, 60 do not, 34 state regulated, all names distinct ({_ec['type_stated']}/{_ec['type_not_stated']}/{_ec['regulated_stated']})")
+
+# The defect: EIA-861's null string was rendering as a utility type.
+check(_ep._null("not available") is None and _ep._null("NOT AVAILABLE") is None
+      and _ep._null("") is None and _ep._null(None) is None and _ep._null("n/a") is None,
+      "elecprovider: every null string EIA-861 writes becomes None — 'not available' is not a utility type")
+check(_ep._null("cooperative") == "cooperative" and _ep._null(" municipal ") == "municipal",
+      "elecprovider: a real value survives the null filter, trimmed")
+_lam = _ep.read("City Of Lampasas", "not available")
+check(_lam["utility_type"] is None and _lam["type_stated"] is False
+      and "PUC's own registry" in (_lam["type_unstated_because"] or "")
+      and _lam["retail_customers"] == 4655,
+      f"elecprovider: an unstated type is None with the registry that would state it named, and the customer count still reports ({_lam['utility_type']})")
+check("(not available)" not in (_slww.LINES["power"](
+          {"parcel.electric_utility": "City Of Lampasas", "parcel.electric_utility_type": "not available"}) or ""),
+      "elecprovider: the power line never prints the source's null as though it were a type")
+check((_slww.LINES["power"]({"parcel.electric_utility": "Pedernales Electric Coop, Inc",
+                             "parcel.electric_utility_type": "cooperative"}) or "").startswith(
+          "utility: Pedernales Electric Coop, Inc (cooperative)"),
+      "elecprovider: a stated type still renders exactly as it did — the existing line is unchanged")
+
+# REGULATED, which was held and never rendered
+_ped = _ep.read("Pedernales Electric Coop, Inc", "cooperative")
+check(_ped["regulated"] and _ped["regulated_stated"] is True,
+      f"elecprovider: the REGULATED attribute the layer holds is now read ({_ped['regulated']})")
+check(_lam["regulated"] is None and _lam["regulated_stated"] is False
+      and "does not state whether it is rate-regulated" in _ep.clause(
+          {"parcel.electric_utility": "City Of Lampasas", "parcel.electric_utility_type": "not available"}),
+      "elecprovider: where the layer does not state rate regulation, the line says so rather than going silent")
+
+# The name lookup is a sibling-attribute read of one record, safe only because
+# names are unique -- the suite asserts the precondition it depends on.
+check(_ep.names_are_unique(), "elecprovider: all 141 territory names are distinct, which is what makes the lookup safe")
+check(_ep.territory("No Such Utility") is None and _ep.territory("") is None and _ep.territory(None) is None,
+      "elecprovider: an unknown utility name yields no record rather than a guess")
+
+# The four unknowns, each with the study that answers it
+for _k in ("available_capacity_mw", "interconnection_cost", "will_serve", "energy_price"):
+    check(_ped[_k] is None and _k in _ped["unknown_because"] and len(_ped["unknown_because"][_k]) > 40,
+          f"elecprovider: {_k} is None with the study that carries it named")
+check("interconnection or large-load study" in _ep.STUDIES["available_capacity_mw"]
+      and "facilities study" in _ep.STUDIES["interconnection_cost"]
+      and "will-serve" in _ep.STUDIES["will_serve"] and "tariff" in _ep.STUDIES["energy_price"],
+      "elecprovider: the studies are named specifically — an interconnection study, a facilities study, a will-serve letter, a tariff")
+_pw = _slww.LINES["power"]({"parcel.electric_utility": "Pedernales Electric Coop, Inc",
+                            "parcel.electric_utility_type": "cooperative",
+                            "parcel.grid_hv_m": 2400, "parcel.grid_hv_kv": 138, "parcel.substation_m": 5100})
+check("not computed from distance" in _pw and "not a point of interconnection" in _pw
+      and "proximity, not hosting capacity" in _pw,
+      "elecprovider: the line keeps its proximity caveat and adds that capacity is never computed from distance")
+
+check(_ep.clause({}) == "", "elecprovider: an unstamped parcel adds nothing")
+check(_ep.read(None, None)["read"] == "UNKNOWN" and _ep.read("NONE", None)["read"] == "NO_TERRITORY_MAPPED",
+      "elecprovider: not stamped and no territory mapped are different reads")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

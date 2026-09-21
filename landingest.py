@@ -846,8 +846,33 @@ class TwdbWellConnector(Connector):
     URL = ("https://services.twdb.texas.gov/arcgis/rest/services/Public/"
            "WellReports/MapServer/0/query")
     # Uses that indicate somebody drilled here to GET WATER.
-    SUPPLY_USES = {"Domestic", "Irrigation", "Livestock", "Public Supply",
-                   "Industrial", "Rig Supply"}
+    #
+    # "LIVESTOCK" IS NOT A VALUE THIS LAYER HAS EVER WRITTEN. The layer writes
+    # "Stock", and the set below named "Livestock" instead, so every stock well
+    # in Texas failed the membership test in silence -- 39,141 of the 537,448
+    # cached reports, the third-largest use after Domestic and Irrigation. A
+    # stock well is a water supply well by any reading: median depth 233 ft
+    # against Domestic's 260, p10 81, p90 540. Nothing errored; the count simply
+    # came back smaller everywhere, and area_supply_well_count is the ONLY water
+    # signal that varies parcel to parcel.
+    #
+    # Measured on the held county files with the name corrected: the nearby
+    # supply-well count rises on 16,027 of Llano's 37,564 parcels (42.7%) and
+    # 10,916 of Burnet's 49,988 (21.8%), falls on none, and 118 parcels go from
+    # no nearby supply-well evidence at all to some.
+    #
+    # "Fracking Supply" (7,180 reports) joins for consistency, not to widen the
+    # net: the set already admits "Rig Supply", which is the same use -- water
+    # produced to supply an oil-field operation -- under the older label.
+    #
+    # DELIBERATELY STILL OUT, each because it is not a well drilled to supply
+    # water: Monitor (56,793, median 30 ft), Environmental Soil Boring (37,373,
+    # 20 ft), Injection (1,745), De-watering (716), Extraction (131),
+    # Closed-Loop Geothermal (1,036 -- a heat-exchange borehole, not a water
+    # well), and Test Well (21,229, median 480 ft), which is drilled to find out
+    # rather than to supply and whose depths are a different population.
+    SUPPLY_USES = {"Domestic", "Irrigation", "Stock", "Public Supply",
+                   "Industrial", "Rig Supply", "Fracking Supply"}
     AREA_DEG = 0.0145          # ~1 mile; the neighbourhood that predicts your well
 
     def available(self) -> bool:

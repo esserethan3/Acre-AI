@@ -698,7 +698,7 @@ _twb = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_twb)
 _RAW = [
     {"attributes": {"ProposedUse": "Domestic", "BoreholeDepthFt": 200, "LocationError": None},
      "geometry": {"x": -98.4000, "y": 30.6000}},          # on-site
-    {"attributes": {"ProposedUse": "Livestock", "BoreholeDepthFt": 400, "LocationError": None},
+    {"attributes": {"ProposedUse": "Stock", "BoreholeDepthFt": 400, "LocationError": None},
      "geometry": {"x": -98.4050, "y": 30.6050}},          # nearby
     {"attributes": {"ProposedUse": "Irrigation", "BoreholeDepthFt": 300, "LocationError": None},
      "geometry": {"x": -98.4100, "y": 30.6100}},          # nearby
@@ -714,6 +714,21 @@ _RAW = [
 _supply = _twb.supply_wells(_RAW)
 check(len(_supply) == 4,
       f"monitor, injection and flagged-coordinate reports are excluded ({len(_supply)} of 7 kept)")
+
+# THE FIXTURE USED TO SAY "Livestock", WHICH IS WHY NOTHING CAUGHT THIS. The
+# layer writes "Stock" -- 39,141 of the 537,448 cached reports, the third
+# largest use -- and SUPPLY_USES named a value that has never appeared in it, so
+# every stock well in Texas failed the membership test in silence. The test
+# agreed with the code because it was written from the same wrong name.
+# Corrected, the nearby supply-well count rises on 42.7% of Llano's parcels and
+# 21.8% of Burnet's, and falls on none.
+check("Stock" in _twb.SUPPLY_USES and "Livestock" not in _twb.SUPPLY_USES,
+      "SUPPLY_USES names Stock, the value the layer writes, and not Livestock, which it never has")
+check(len(_twb.supply_wells([{"attributes": {"ProposedUse": "Stock", "BoreholeDepthFt": 400, "LocationError": None},
+                              "geometry": {"x": -98.4, "y": 30.6}}])) == 1
+      and _twb.supply_wells([{"attributes": {"ProposedUse": "Livestock", "BoreholeDepthFt": 400, "LocationError": None},
+                              "geometry": {"x": -98.4, "y": 30.6}}]) == [],
+      "a stock well is supply evidence; a report using a use-code the layer does not write is not silently counted")
 
 _idx = _twb.WellIndex(_supply)
 _ev = _idx.evidence(-98.4000, 30.6000, acres=40.0)
@@ -4142,8 +4157,32 @@ print()
 print("well depth surface")
 _spec = _ilu2.spec_from_file_location("well_depth_surface", os.path.join(os.path.dirname(os.path.abspath(__file__)), "well_depth_surface.py"))
 _wds = _ilu2.module_from_spec(_spec); _spec.loader.exec_module(_wds)
-check(_wds.dedupe([(-98.0, 30.0, 100.0), (-98.0, 30.0, 300.0), (-98.1, 30.0, 50.0)]) == [(-98.0, 30.0, 200.0), (-98.1, 30.0, 50.0)],
-      "duplicate well coordinates are averaged before weighting")
+check(_wds.dedupe([(-98.0, 30.0, 100.0), (-98.0, 30.0, 300.0), (-98.1, 30.0, 50.0)]) == [(-98.0, 30.0, 200.0, "", None), (-98.1, 30.0, 50.0, "", None)],
+      "duplicate well coordinates with no identifier are averaged before weighting")
+# Adjacent caches share a quarter of their records because twdb_wells_bulk pads
+# the county extent on purpose; 2,335 ObjectIds are in both Llano's cache and
+# Burnet's. Keyed on the id, one well counts once however many caches hold it.
+_dd = _wds.dedupe([(-98.0, 30.0, 100.0, "Domestic", 7), (-98.000001, 30.000001, 100.0, "Domestic", 7),
+                   (-98.4, 30.4, 220.0, "Stock", 9)])
+check(len(_dd) == 2 and sorted(w[4] for w in _dd) == [7, 9],
+      "the same ObjectId in two caches is one well, not two")
+
+# The sample is supply wells, which is what the docstring always claimed and
+# what the loader stopped doing. A monitoring well and a flagged coordinate are
+# both out; the layer writes "Stock", never "Livestock".
+def _feat(use, depth=200.0, err=0, oid=1, x=-98.0, y=30.0):
+    return {"attributes": {"ProposedUse": use, "BoreholeDepthFt": depth, "LocationError": err, "ObjectId": oid},
+            "geometry": {"x": x, "y": y}}
+check(_wds.usable(_feat("Domestic")) is not None and _wds.usable(_feat("Stock")) is not None
+      and _wds.usable(_feat("Monitor")) is None and _wds.usable(_feat("Environmental Soil Boring")) is None
+      and _wds.usable(_feat("Closed-Loop Geothermal")) is None and _wds.usable(_feat("Test Well")) is None
+      and _wds.usable(_feat("Domestic", err=1)) is None and _wds.usable(_feat("Domestic", depth=None)) is None
+      and _wds.usable(_feat("Monitor"), supply_only=False) is not None,
+      "the comparable pool is supply wells with a coordinate the layer stands behind")
+check("Stock" in _wds.SUPPLY_USES and "Livestock" not in _wds.SUPPLY_USES
+      and _wds.SUPPLY_USES is _li.TwdbWellConnector.SUPPLY_USES,
+      "SUPPLY_USES is the connector's own set and names Stock, the value the layer actually writes")
+
 _r5 = _rnd2.Random(11)
 _w5 = [(-98.0 + 0.2 * _r5.random(), 30.0 + 0.2 * _r5.random()) for _ in range(300)]
 _w5 = [(x, y, 100.0 + 800.0 * (x + 98.0) / 0.2 + _r5.gauss(0, 10)) for x, y in _w5]     # depth rises east, a smooth field
@@ -4153,6 +4192,33 @@ check(_cv["n"] == 300 and _cv["powers"][str(_cv["best_power"])]["RMSE"] < 0.3 * 
       f"on a smooth field IDW beats the mean baseline by far (RMSE {_cv['powers'][str(_cv['best_power'])]['RMSE']:.0f} vs {_cv['baseline_geomean_rmse']:.0f} ft)")
 _est, _near = _idw.predict([-97.9, -97.0], [30.1, 30.1], _cv["best_power"])
 check(400 < _est[0] < 600 and _near[0] < 3000 and _near[1] > 3000, f"a target mid-field reads mid-depth ({_est[0]:.0f} ft) and a target 80 km east is beyond support")
+
+# Purpose-matching wins in 110 of 183 counties and LOSES in 48, so the county's
+# own cross-validation picks the rule. Two synthetic counties, one of each kind.
+_r6 = _rnd2.Random(5)
+_mixed = []
+for _i in range(300):
+    _x, _y = -98.0 + 0.2 * _r6.random(), 30.0 + 0.2 * _r6.random()
+    _mixed.append((_x, _y, 200.0 + _r6.gauss(0, 15), "Domestic", None))
+    _mixed.append((_x + 0.0005, _y + 0.0005, 1400.0 + _r6.gauss(0, 60), "Rig Supply", None))
+_cvm = _wds.IDW(_mixed).loocv()
+check(_cvm["comparable_rule"] == "same purpose" and _cvm["rule_rmse"]["same purpose"] < 0.5 * _cvm["rule_rmse"]["every supply well"],
+      f"two interleaved populations: purpose-matching is chosen ({_cvm['rule_rmse']['same purpose']:.0f} ft against "
+      f"{_cvm['rule_rmse']['every supply well']:.0f} ft)")
+_one = [(x, y, d, "Domestic", None) for x, y, d in _w5[:150]] + [(x, y, d, "Irrigation", None) for x, y, d in _w5[150:]]
+_cvo = _wds.IDW(_one).loocv()
+check(_cvo["comparable_rule"] == "every supply well" and _cvo["rule_rmse"]["same purpose"] >= _cvo["rule_rmse"]["every supply well"],
+      "where the purposes are drawn from one field, splitting the pool only thins it and the whole pool is kept")
+
+# The nearest hole in the ground and the most relevant comparable are different
+# facts, and a target carries both.
+_ta = _wds.IDW(_mixed)
+_cvt = _ta.loocv()
+_res = _wds._targets_arrays(_ta, [("A", -97.95, 30.1)], _cvt)
+check(_cvt["comparable_rule"] == "same purpose" and _res[4] in ("Domestic", "Rig Supply") and _res[2][0] <= _res[1][0],
+      f"the nearest physical well ({_res[2][0]:.0f} m, {_res[3][0]}) is reported beside the nearest comparable ({_res[1][0]:.0f} m)")
+check("not the depth to standing water" in _wds.NOT_A_SUPPLY_ANSWER and "sustainable production" in _wds.NOT_A_SUPPLY_ANSWER,
+      "a borehole depth says what it is not: depth to water, screened interval, test yield, sustainable production")
 
 print()
 print("driver --redo")

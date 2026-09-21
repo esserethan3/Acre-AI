@@ -11,7 +11,7 @@ parcel's own water is present, absent, safe, unsafe or treatable.
 | Field(s) | Source | What it is |
 |---|---|---|
 | `parcel.gcd`, `parcel.major_aquifer`, `parcel.edwards_zone`, `parcel.pgma`, `parcel.lcra_wqz` | TWDB and TCEQ boundaries (`designations_bulk`) | the district that permits wells, the mapped major aquifer, the Edwards zone, the PGMA |
-| `parcel.well_*`, `parcel.wells_1mi`, `parcel.area_well_median_depth_ft`, `parcel.existing_well` | TWDB Submitted Drillers' Reports (`build_wells`, `wellstatus_bulk`, `twdb_wells_bulk`) | how deep neighbours **drilled**, whether a well on the tract has a plugging report |
+| `parcel.well_*`, `parcel.wells_1mi`, `parcel.area_well_median_depth_ft`, `parcel.existing_well` | TWDB Submitted Drillers' Reports (`build_wells`, `wellstatus_bulk`, `twdb_wells_bulk`) | how deep neighbours **drilled**, whether a well on the tract has a plugging report See [well-depth.md](well-depth.md): a borehole depth is not a depth to water, a screened interval, a test yield or a sustainable production rate, and `SUPPLY_USES` named a use the layer has never written. |
 | `parcel.water_ccn*`, `parcel.sewer_ccn*` | PUC CCN layers (`ccn_bulk`) | who holds the certificate to serve |
 | `parcel.district*` | Comptroller special-purpose districts | MUD, WCID and the rest |
 | `parcel.stream_*`, `parcel.waterbody_*`, `parcel.wetland_*`, `parcel.flood*` | NHD, NWI, NFHL | surface water, wetlands, flood zones |

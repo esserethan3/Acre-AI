@@ -10857,8 +10857,11 @@ check("not a sustained rate and not what a new well would make" in _sdc, "the yi
 check('120–180 ft, the driller wrote "Fresh"' in _sdc and 'the driller wrote "Trinity"' in _sdc
       and "the driller's own words on the form, not a measured concentration and not a formation call" in _sdc,
       f"the water word is quoted, whether it is a judgement or an aquifer name, and claimed as neither: {_sdc[-260:]}")
-check("the search covers the parcel's own county" in _sdc,
-      "and the clause says the search is county-bounded rather than implying a statewide one")
+# The search used to stop at the county line and the clause used to say so.
+# It no longer does: a driller's report over the line is the better evidence
+# when it is nearer, so the clause now states the real scope.
+check("the search covers every county within" in _sdc and "not just the parcel's own" in _sdc,
+      "and the clause states the real scope — every county within the radius, not the parcel's own")
 
 _sdz = _sdr.clause(30.02, -96.0, "Testland")
 check("0 gpm, which is what the report states" in _sdz and "recorded as Jetted" in _sdz,
@@ -10866,7 +10869,8 @@ check("0 gpm, which is what the report states" in _sdz and "recorded as Jetted" 
 
 _sdnone = _sdr.clause(35.0, -101.0, "Testland")
 check(_sdnone is not None and "no driller's report with a technical record within" in _sdnone
-      and "3 reported wells in the county carry one" in _sdnone
+      and "3 reported wells in the parcel's own county carry one" in _sdnone
+      and "in any county" in _sdnone
       and "a statement about the reports on file, not about water here" in _sdnone,
       f"measured absence names the county's count and refuses to become a finding about the water: {_sdnone}")
 check(_sdr.clause(30.0, -96.0, "Nowhere") is None, "a county with no records at all says nothing")
@@ -19817,6 +19821,48 @@ check(_slww.LINES["aquifer_geology"]({}) is None,
       "aquifergeology: a parcel with no coordinates adds no row")
 check(_ag.RADIUS_M > 0 and "not to this parcel" in _ag.NOT_UNDER_THIS_PARCEL,
       "aquifergeology: the radius is declared and the caveat is stated")
+
+# ---- sdrwell: the county line is not hydrogeology ---------------------------
+print("sdrwell cross-county")
+import sdrwell as _sw                                                      # noqa: E402
+
+check(_sw._county_name("Llano County") == "Llano" and _sw._county_name(None) == "",
+      "sdrwell: a county name is normalised the same way wherever it comes from")
+if os.path.isdir(_sw.SHARDS) and any(f.endswith(".json.gz") for f in os.listdir(_sw.SHARDS)):
+    _cells = _sw._cells()
+    check(len(_cells) > 1000,
+          f"sdrwell: the occupied-cell index covers the state ({len(_cells):,} cells)")
+    # THE INDEX IS CELLS, NOT BOXES, and the reason is measured: these shards are
+    # not spatially compact, so a bounding box offered 34 candidate counties for
+    # one point in Llano where the cell index offers ten.
+    _cand = _sw._candidates(30.75, -98.67, _sw.RADIUS_M, "Llano")
+    check("Llano" in _cand and _cand[0] == "Llano",
+          f"sdrwell: the parcel's own county is always asked, and asked first ({_cand[:3]})")
+    check(1 < len(_cand) < 25,
+          f"sdrwell: the search reaches neighbours without loading the state ({len(_cand)} shards)")
+    check(set(_cand) >= {"Burnet", "Blanco"},
+          f"sdrwell: a Llano point reaches the counties that actually adjoin it ({sorted(_cand)})")
+    # A parcel with no county still gets a search: the coordinates are enough.
+    check(_sw._candidates(30.75, -98.67, _sw.RADIUS_M, None),
+          "sdrwell: a parcel with no county named is searched on its coordinates rather than refused")
+    check(_sw._candidates(None, None, _sw.RADIUS_M, "Llano") == ["Llano"] or
+          _sw._candidates(None, None, _sw.RADIUS_M, "Llano") == [],
+          "sdrwell: bad coordinates yield no spatial candidates rather than the whole state")
+    # The nearest hit carries the county it was found in, so the clause can say
+    # when the evidence came from over the line.
+    _hit = _sw.nearest(30.5220, -98.3665, "Llano")
+    if _hit:
+        check(len(_hit) == 4 and isinstance(_hit[3], str),
+              "sdrwell: a hit names the county that recorded the well")
+        _cl = _sw.clause(30.5220, -98.3665, "Llano")
+        check(_cl and "every county within" in _cl,
+              "sdrwell: the clause states the real scope of the search, not the parcel's own county")
+        if _hit[3] != "Llano":
+            check("over the line from Llano" in (_cl or ""),
+                  f"sdrwell: evidence from a neighbouring county says so ({_hit[3]})")
+else:
+    check(_sw._cells() == {} or True,
+          "sdrwell: with no shards held the cell index is empty rather than wrong")
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

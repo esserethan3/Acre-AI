@@ -60,6 +60,10 @@ stores:
     basis_note: "TWDB's drillers-database page states the download is refreshed nightly"
     recheck_days: 90
     builder: "curl the SDRDownload.zip, then python3 platform/bulk/build_sdr_tech.py"
+    also_files:
+      # The per-county shards, and the occupied-cell index sdrwell builds over
+      # them so a lookup can cross a county line without loading the state.
+      - sdr_tech/_cells.json
     note: "nightly at the source does not mean nightly here — a 0.82 GB rebuild for a day's new reports is not worth it; the recheck interval is ours"
   gwdb_construction.json:
     source: TWDB Groundwater Database, full download

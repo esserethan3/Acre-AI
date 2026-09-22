@@ -81,3 +81,36 @@ contested one.
   authorised to supply reclaimed water has not thereby agreed to supply it to
   anyone, and Level I industrial water used on site needs no authorisation at
   all — so an absence from any register is not an absence of reuse.
+
+## The import path, built before the answer (2026-09-21)
+
+Nothing waits on this request but the data. When a response arrives — a CSV or
+a workbook, with whatever column names the agency uses — it drops in with:
+
+    python3 platform/bulk/import_reclaimed_auth.py --file <response> --received YYYY-MM-DD --request-ref <TCEQ's reference>
+
+`import_reclaimed_auth.py` maps the agency's columns to fields by meaning
+(permittee / WQ permit / NPDES / PWS id / type / level / approved uses / county /
+date / status), records the mapping it made in the store's meta beside the file's
+SHA-256 and the received date, and refuses — naming the columns it saw — a
+response with no identifier column at all.
+
+**Joined on an identifier, never a name.** A WQ or NPDES permit number is
+normalised the way the rest of the estate normalises it and looked up in
+`data/water/outfalls.json` for a point; a PWS id reaches a location through the
+service-area layer. A row carrying a provider name and neither identifier is
+kept, counted as `unlinked_name_only`, and reaches no parcel — two utilities can
+share a trading name. Where a row does reach an outfall, the store's own TPDES
+label (`WQ0010001-001`) is the permit the line renders, because that is the
+name the estate already uses for that outfall; the value the response carried,
+when it differs (a bare NPDES number in a "permit" column), is kept beside it
+as `permit_as_received`, not overwritten.
+
+`platform/etl/reclaimedauth.py` then renders, on the wastewater-outfalls line,
+the documented authorisations within 5 mi of a centroid or serving its area:
+provider, permit, type or level, approved uses, date, status, distance — and,
+every time, that an authorisation is permission, not a volume, not a contract
+and not availability to that parcel. Until the store exists the module answers
+with nothing and the line keeps saying no register is held, which is the truth.
+`data/water/freshness.yaml` declares the store so the freshness page reports it
+as **MISSING** rather than letting an absent file pass unnoticed.

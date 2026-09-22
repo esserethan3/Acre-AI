@@ -1,0 +1,69 @@
+PUBLIC INFORMATION ACT REQUEST — PUBLIC WATER SYSTEM FACILITY AND CAPACITY EXTRACT (SDWIS/State)
+Agency: Texas Commission on Environmental Quality (TCEQ)
+Office: Public Information / Records Management (Office of the Chief Clerk)
+Contact page: https://www.tceq.texas.gov/agency/data/records-services/reqinfo
+Prepared: 2026-09-21
+Prepared by ACRE AI for submission by a person. NOT SENT.
+
+---
+
+To the Public Information Officer:
+
+Under the Texas Public Information Act, Chapter 552 of the Government Code, I
+am requesting an electronic copy of the public water system inventory the
+agency maintains in SDWIS/State (the Safe Drinking Water Information System)
+for all Texas public water systems, in its existing native electronic format.
+
+Please provide the records as a database export, CSV, XLSX or delimited text —
+whatever the system already produces. The extract the agency's own Drinking
+Water Viewer (dwv.tceq.texas.gov) is populated from is entirely acceptable.
+
+I am requesting EXISTING RECORDS. I am not asking the agency to create a new
+report, perform analysis, or answer questions about the data. If the
+information exists in more than one table or file, a copy of each is
+sufficient, and I would be grateful for the field list or data dictionary the
+agency already keeps for them.
+
+Where the system maintains them, please include for each public water system
+and each of its facilities:
+
+  - PWS identification number and system name
+  - facility identifier, facility name, facility type (well, intake, treatment
+    plant, storage tank, pressure tank, pump station, interconnection) and
+    facility status
+  - the capacity fields carried for those facilities: total and elevated
+    storage capacity, pressure tank capacity, service pump capacity, well or
+    source production capacity, treatment plant capacity, with their units
+  - maximum daily demand, average daily demand, and the dates those figures
+    were reported
+  - number of service connections and population served
+  - purchased-water relationships: the selling system's PWS identification
+    number, the nature of the purchase (treated or raw, emergency or regular),
+    and any contracted quantity the system records
+  - the Water Utility Database identifiers or Certificate of Convenience and
+    Necessity (CCN) numbers the system record carries, where SDWIS/State
+    holds them
+
+I am not requesting sample results, compliance records or enforcement
+records, which I understand to be published elsewhere, and I am not requesting
+the names, addresses or contact details of individuals.
+
+Please treat this request as a request for the charge estimate FIRST, under
+Section 552.2615. I will confirm in writing before any production begins and
+before any charge is incurred. If the estimated charge would exceed $40, please
+provide the itemised estimate and do not proceed until I have accepted it.
+
+If any part of the request is withheld, please identify the exception relied
+upon and provide the remainder.
+
+Thank you.
+
+---
+Notes for the person sending this (not part of the letter):
+  - TCEQ accepts requests through the online form on the contact page above.
+  - Ask for the estimate first, as every other request in this repository does.
+  - When the response arrives, note the date and the agency's reference; the
+    import path will be built against the field list the agency returns.
+  - This is what closes the gap the water-system line names: design capacity,
+    reported demand and purchased water are the fields no public TCEQ service
+    exposes, and a capacity figure changes nothing about a will-serve.

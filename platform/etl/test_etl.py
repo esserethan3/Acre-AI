@@ -9001,6 +9001,111 @@ if os.path.exists(_bg_path):
     check(len(_sa) >= 1 and all(z["aquifer"] == "SOUTHERN TRINITY" for z in _sa),
           f"San Antonio sits over the designated Southern Trinity zones ({len(_sa)} of them)")
 
+print()
+print("reclaimed water: the import path for an answer that has not arrived, joined on an identifier and never a name")
+import reclaimedauth as _rca                                            # noqa: E402
+import import_reclaimed_auth as _ira                                    # noqa: E402
+# The store is absent by design until TCEQ answers the records request: absent
+# means nothing, not an error, and the line keeps saying no register is held.
+_rca_path = _rca.PATH; _rca.PATH = os.path.join(_tfw.mkdtemp(), "none.json"); _rca.reload()
+check(not _rca.held() and _rca.near(29.7, -98.1) == [] and _rca.clause(29.7, -98.1) == "",
+      "no store: nothing is held, nothing is near, and the clause is empty rather than an error")
+# Columns are matched by meaning: the agency's own spellings map to fields, and
+# a response with no identifier column at all is refused with the columns named.
+_hdr = ["Permittee", "WQ Permit No.", "PWS ID", "Reclaimed Water Type", "Approved Uses", "County", "Approval Date", "Status"]
+_cols = _ira._map_columns(_hdr)
+check(_cols.get("provider") == "Permittee" and _cols.get("permit") == "WQ Permit No." and _cols.get("pwsid") == "PWS ID"
+      and _cols.get("type") == "Reclaimed Water Type" and _cols.get("uses") == "Approved Uses" and _cols.get("date") == "Approval Date",
+      f"the agency's column spellings map to fields by meaning: {_cols}")
+try:
+    _ira.build(["Name", "Notes"], [{"Name": "x", "Notes": "y"}], {}, "2026-10-01", None, "r.csv", "0" * 64); _refused = False
+except SystemExit as e:
+    _refused = "no identifier column" in str(e) and "Notes" in str(e)
+check(_refused, "a response with no identifier column is refused, and the refusal names the columns it saw")
+# The join: a WQ permit reaches a point through the outfalls store; a PWS id
+# reaches an area; a name alone reaches nothing and is counted as such.
+_pts = {"TX0027243": (29.9, -98.0, "WQ0010001-001")}
+_rows = [{"Permittee": "CITY OF FIXTURE", "WQ Permit No.": "0027243", "PWS ID": "", "Reclaimed Water Type": "Type I",
+          "Approved Uses": "irrigation of public parks", "County": "Comal", "Approval Date": "03/14/2024", "Status": "Active"},
+         {"Permittee": "FIXTURE WSC", "WQ Permit No.": "", "PWS ID": "TX0460004", "Reclaimed Water Type": "Type II",
+          "Approved Uses": "", "County": "Comal", "Approval Date": "2023-11-02", "Status": ""},
+         {"Permittee": "SOMEBODY LLC", "WQ Permit No.": "", "PWS ID": "", "Reclaimed Water Type": "Level I",
+          "Approved Uses": "on-site industrial", "County": "Bexar", "Approval Date": "", "Status": ""}]
+_st = _ira.build(_hdr, _rows, _pts, "2026-10-01", "PIR-TEST", "r.csv", "0" * 64)
+_a = _st["authorisations"]
+check(_st["meta"]["rows"] == 3 and _st["meta"]["linked_by"] == {"npdes": 1, "pwsid": 1, "both": 0} and _st["meta"]["unlinked_name_only"] == 1,
+      f"one row reaches a point, one an area, and the name-only row is counted as reaching nothing: {_st['meta']['linked_by']}")
+check(_a[0]["npdes"] == "TX0027243" and _a[0]["lat"] == 29.9 and _a[0]["date"] == "2024-03-14"
+      and _a[0]["permit"] == "WQ0010001-001" and _a[0]["permit_as_received"] == "0027243"
+      and _a[1]["pwsid"] == "0460004" and _a[1]["lat"] is None and _a[2]["reaches_a_parcel_by"].startswith("nothing"),
+      "the permit is normalised the way the estate normalises it (the outfall store's TPDES label, the received value kept "
+      "beside it), the PWS id loses its TX prefix, and dates become ISO")
+_rtmp = _tfw.mkdtemp()
+with open(os.path.join(_rtmp, "reclaimed_auth.json"), "w", encoding="utf-8") as fh:
+    _jw.dump(_st, fh)
+_rca.PATH = os.path.join(_rtmp, "reclaimed_auth.json"); _rca.reload()
+_c = _rca.clause(29.91, -98.0)
+check(_rca.held() and "CITY OF FIXTURE (TPDES WQ0010001-001)" in _c and "Type I" in _c and "approved for irrigation of public parks" in _c
+      and "2024-03-14" in _c and "(Active)" in _c and "mi away" in _c,
+      f"a located authorisation renders with its permit, type, uses, date, status and distance: {_c}")
+check("FIXTURE WSC" not in _c and "FIXTURE WSC (PWS 0460004) serving the area" in _rca.clause(29.91, -98.0, pwsids=["0460004"]),
+      "a PWS-linked authorisation appears only where the point lies in that system's service area")
+check(_rca.clause(31.5, -100.0) == "" and "SOMEBODY LLC" not in _rca.clause(29.91, -98.0, pwsids=["0460004"]),
+      "far away the clause is empty, and the name-only row never reaches any parcel")
+check("not a volume, not a contract and not a statement that any of it is available" in _c,
+      "every rendering says what an authorisation is not")
+_rca.PATH = _rca_path; _rca.reload()
+
+print()
+print("PRISM 1991-2020 precipitation normals: the year and the twelve months at the centroid's 4 km cell")
+import prismnormals as _pn                                              # noqa: E402
+import build_prism_normals as _bpn                                      # noqa: E402
+import base64 as _b64pn, struct as _stpn
+# A two-by-two window with one no-data cell. Values are tenths of a millimetre.
+def _lay(vals): return _b64pn.b64encode(_stpn.pack("<4h", *vals)).decode("ascii")
+_pfix = {"meta": {"version": "prism-normals-1", "period": "1991-2020", "published": "2022-11-29", "retrieved": "2026-09-21",
+                  "cell_deg": 0.5, "window": {"west": -100.0, "north": 31.0, "rows": 2, "cols": 2}},
+         "layers": {"annual": _lay([8000, 6000, -32768, 12000])}}
+for _k in range(1, 13):                                                 # months: a flat 1/12 of the year, except May doubled and January halved
+    _f = {5: 2.0, 1: 0.5}.get(_k, 1.0)
+    _pfix["layers"][f"m{_k:02d}"] = _lay([int(round(8000 / 12 * _f)), int(round(6000 / 12 * _f)), -32768, int(round(12000 / 12 * _f))])
+_pntmp = _tfw.mkdtemp()
+with open(os.path.join(_pntmp, "prism_normals.json"), "w", encoding="utf-8") as fh:
+    _jw.dump(_pfix, fh)
+_pn_path = _pn.PATH; _pn.PATH = os.path.join(_pntmp, "prism_normals.json"); _pn.reload()
+_v = _pn.at(30.75, -99.75)                                              # row 0, col 0
+check(_v is not None and _v["annual_mm"] == 800.0 and _v["annual_in"] == 31.5 and _v["wettest"] == 4 and _v["driest"] == 0,
+      f"a point indexes to its cell, millimetres become inches, and the wettest and driest months are read from the months: {_v}")
+check(_pn.at(30.25, -99.75) is None and _pn.at(30.75, -99.25) is not None and _pn.at(29.0, -99.0) is None and _pn.at("x", None) is None,
+      "a no-data cell is None rather than zero, a point outside the window is None, and bad input is None")
+_c = _pn.clause(30.75, -99.75, band_in=28)
+check("31.5 in a year" in _c and "4 in more than the 1981–2010 band" in _c and "May" in _c and "January" in _c
+      and "not a measurement at the parcel, not a forecast and not recharge" in _c,
+      f"the clause names the year, how far it moved from the band it sits beside, the months, and what a normal is not: {_c}")
+check("more than the 1981" not in _pn.clause(30.75, -99.75, band_in=31) and _pn.clause(29.0, -99.0) == "",
+      "a move under an inch is not announced, and off the window the clause is empty")
+_pn.PATH = _pn_path; _pn.reload()
+# The packer: nodata and non-finite become the sentinel, everything else tenths of a millimetre.
+import numpy as _nppn
+check(_stpn.unpack("<4h", _b64pn.b64decode(_bpn._pack(_nppn.array([12.34, -9999.0, float("nan"), 0.06], dtype="float32"), -9999.0))) == (123, -32768, -32768, 1),
+      "the packer keeps tenths of a millimetre and turns nodata and NaN into the sentinel")
+
+if os.path.exists(_pn_path):
+    _pm = _pn.meta()
+    check(_pm["period"] == "1991-2020" and _pm["published"] == "2022-11-29" and abs(_pm["cell_deg"] - 1 / 24) < 1e-6
+          and _pm["window"]["rows"] > 200 and _pm["window"]["cols"] > 300 and len(_pm["layers"]) == 13,
+          f"the committed store is the 1991-2020 normal at 2.5 arc-minutes over a Texas window, thirteen layers: {_pm['window']}")
+    check(_pm["check_annual_equals_sum_of_months"]["max_abs_diff_mm"] <= 1.0,
+          f"the annual normal is the sum of the twelve months to within rounding: {_pm['check_annual_equals_sum_of_months']}")
+    # Four climates the grid must reproduce, or the window is misplaced: the Hill
+    # Country, the far west, the upper coast, and the Gulf itself (no data).
+    _nb, _ep, _bm = _pn.at(29.7030, -98.1245), _pn.at(31.7619, -106.4850), _pn.at(30.0802, -94.1266)
+    check(_nb and 30 <= _nb["annual_in"] <= 40 and _ep and 7 <= _ep["annual_in"] <= 12 and _bm and 55 <= _bm["annual_in"] <= 68,
+          f"New Braunfels {_nb and _nb['annual_in']} in, El Paso {_ep and _ep['annual_in']} in, Beaumont {_bm and _bm['annual_in']} in")
+    check(_pn.at(26.0, -95.0) is None, "a point in the Gulf of Mexico has no normal, not a zero")
+    check(_nb is not None and 0.55 <= _nb["warm_share"] <= 0.75 and _nb["wettest"] in (4, 5, 9),
+          f"the Hill Country's rain falls mostly May-October and peaks in late spring or autumn: warm share {_nb and _nb['warm_share']}, wettest {_nb and _pn.MONTH_NAMES[_nb['wettest']]}")
+
 _or = _bof.normalize([{"attributes": {"PERMIT_NUM": "10495-090", "OUTFALL": "002", "NPDES_NUM": "TX0021", "PERMITTEE": "CITY OF FIXTURE", "STATUS": "C", "DTYPE": "W", "COUNTY": "HARRIS", "SEGMENT": "1007", "BASIN": "10"}, "geometry": {"x": -95.3698, "y": 29.7660}},
                       {"attributes": {"PERMIT_NUM": "10495-090", "OUTFALL": "002", "PERMITTEE": "CITY OF FIXTURE", "STATUS": "C", "DTYPE": "W", "COUNTY": "HARRIS"}, "geometry": {"x": -95.3698, "y": 29.7660}}])
 check(len(_or) == 1 and _or[0]["county"] == "Harris" and _or[0]["permit"] == "10495-090", f"an outfall keeps its permit and county; a duplicate point is one: {_or}")

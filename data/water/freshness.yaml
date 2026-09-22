@@ -652,6 +652,22 @@ stores:
       DESIG_DATE per zone, so the recheck is for NEW designations rather than for a file date"
     recheck_days: 180
     builder: "python3 platform/bulk/build_bgpz.py"
+  prism_normals.json:
+    source: PRISM Climate Group, Oregon State University — 30-year precipitation normals
+      1991–2020 at 4 km, annual and monthly (dataset version M4, created 2022-11-29)
+    source_cadence: decadal
+    basis: "a normal period is fixed for a decade; the 2001–2030 normals are the next release
+      and nothing between now and then changes these grids"
+    recheck_days: 365
+    builder: "python3 platform/bulk/build_prism_normals.py --fetch"
+  reclaimed_auth.json:
+    source: TCEQ's list of granted 30 TAC Chapter 210 reclaimed-water authorisations, as
+      answered to the records request in platform/docs/reclaimed-water-request.md
+    source_cadence: on request
+    basis: "the store does not exist until TCEQ answers a records request that has NOT been sent;
+      MISSING here is the honest state, and the import path is built so the answer drops in"
+    recheck_days: 365
+    builder: "python3 platform/bulk/import_reclaimed_auth.py --file <response> --received <date>"
   evaporation.json:
     source: TWDB quadrangle lake evaporation and precipitation
     source_cadence: monthly

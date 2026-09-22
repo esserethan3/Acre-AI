@@ -1407,7 +1407,6 @@ CUWCD_REPORT = {"label": "FY 2025 Annual Report", "url": "https://cuwcd.org/wp-c
                 "sha256_when_first_read": "45f7f817f453e6b9df77fe0769de587c87cf0bcc1fef5c4157c361dccf3f9df0", "pages_when_first_read": 184}
 CUWCD_RAW = os.path.join(ROOT, "data", "water", "raw", "cuwcd")
 CUWCD_TABLES = {"Edwards BFZ Monitor Wells": "Edwards (BFZ)", "Upper Trinity Monitor Wells": "Upper Trinity", "Middle Trinity Monitor Wells": "Middle Trinity", "Lower Trinity Monitor Wells": "Lower Trinity"}
-CUWCD_COLUMN_TOLERANCE = 14           # a value is assigned to the well whose header cell is nearest its centre, and only within this many characters
 _CU_SWN = re.compile(r"\d{2}-\d{2}-\d{3}")
 _CU_DATE = re.compile(r"^\s*(\d{1,2})/(\d{1,2})/(\d{4})(?:\s+\d{1,2}:\d{2})?")
 _CU_NUM = re.compile(r"-?\d+(?:\.\d+)?")
@@ -1454,37 +1453,48 @@ _CU_SWN_WORD = re.compile(r"^\d{2}-\d{2}-\d{3}$")
 _CU_DNO_WORD = re.compile(r"^[A-Z]{1,2}\d?-\d{2}-\d{3}[A-Z]{0,2}$")
 _CU_DATE_WORD = re.compile(r"^(\d{1,2})/(\d{1,2})/(\d{4})$")
 _CU_NUM_WORD = re.compile(r"^-?\d+\.\d+$")
-CUWCD_COLUMN_SHARE = 0.45             # a value belongs to the column whose centre is nearest, and only within this share of the table's column pitch
+CUWCD_COLUMN_SHARE = 0.45             # a value stands on a column when the nearest header cell is within this share of the table's column pitch and the next cell is at least twice as far …
+CUWCD_ON_CELL_PT = 6.0                # … or when it is within this many PDF points of the cell outright
+CUWCD_PAGE_ACCEPT = 0.98              # a page is read only when at least this share of its values stand on a cell; every page read stands at 100%, and the pages refused stand at 70% or less
 
 
-def _cu_clusters(xs: list[float], tol: float = 12.0) -> list[float]:
-    """Centres of the runs of positions within tol of their neighbours."""
-    out: list[list[float]] = []
-    for x in sorted(xs):
-        if out and x - out[-1][-1] <= tol:
-            out[-1].append(x)
-        else:
-            out.append([x])
-    return [sum(g) / len(g) for g in out]
+def _median(xs: list[float]) -> float:
+    ys = sorted(xs)
+    n = len(ys)
+    return ys[n // 2] if n % 2 else (ys[n // 2 - 1] + ys[n // 2]) / 2
+
+
+def _cu_stands(c: float, grid: list[dict], reach: float) -> dict | None:
+    """The header cell a value at x=c stands on: the nearest cell when it is within CUWCD_ON_CELL_PT, or within reach with
+    the next cell at least twice as far; None when the value stands between cells or off the grid."""
+    ds = sorted((abs(g["c"] - c), i) for i, g in enumerate(grid))
+    d0, i0 = ds[0]
+    if d0 <= CUWCD_ON_CELL_PT:
+        return grid[i0]
+    if d0 <= reach and (len(ds) == 1 or ds[1][0] >= 2 * d0):
+        return grid[i0]
+    return None
 
 
 def cuwcd_parse_appendix_o(boxes: str) -> tuple[dict[str, dict], dict]:
     """Appendix O of the District's annual report from pdftotext's word boxes: four tables (Edwards BFZ, Upper, Middle and
-    Lower Trinity monitor wells), each a matrix of wells across and dated readings down over several pages. Per table the
-    column grid is the 'Highest' row's cells (the District's own summary, one per column); the 'State #' row stamps a state
-    well number on the columns that carry one, and a column with none takes a state well number only from a District label
-    of the form M-####### (the reader confirms it in the GWDB); any other column is keyed by its position. Values are
-    assigned to the column whose cell centre is nearest in PDF points where the table's values stand on its header cells
-    (nine in ten within 6 points); where they do not — the Lower Trinity table's rows are laid out on a grid displaced from
-    its header — the value positions pooled over the table's pages are clustered, and the clusters are mapped to the
-    summary cells in order, only when the two counts agree (a table whose counts differ is refused and counted). Returns
-    {column key: {"swn", "swn_from_label", "column", "aquifer", "readings": {date: depth to water ft}}} and the counts.
-    The report prints a level as NEGATIVE feet (below land surface), so depth to water is its negation; a positive level is
-    counted and kept as a negative depth. The 'Well Name' row (owners' surnames) is never read."""
+    Lower Trinity monitor wells), each a matrix of wells across and dated readings down over several pages, its header
+    repeated on every page. Per table the column grid is the 'Highest' row's cells (the District's own summary, one per
+    column); the 'State #' row stamps a state well number on the columns that carry one, and a column with none takes a
+    state well number only from a District label of the form M-####### (the reader confirms it in the GWDB); any other
+    column is keyed by its position. A value stands on a cell when the cell's centre is within 6 PDF points, or within 45%
+    of the table's column pitch with the next cell at least twice as far. EACH PAGE IS JUDGED ON ITS OWN: a page is read
+    only when at least 98% of its values stand on a cell (every page read stands at 100%), and a page whose values stand
+    off the grid — the Lower Trinity table's first six pages, laid on a grid displaced from the header — is refused whole
+    and listed with its dates and counts, so no value on it is assigned by guesswork; a table none of whose pages stands
+    on its header is refused and named. Returns {column key: {"swn", "swn_from_label", "column", "aquifer", "readings":
+    {date: depth to water ft}}} and the counts. The report prints a level as NEGATIVE feet (below land surface), so depth
+    to water is its negation; a positive level is counted and kept as a negative depth. The 'Well Name' row (owners'
+    surnames) is never read."""
     import html as _html  # noqa: PLC0415
-    counts = {"pages": 0, "tables": {}, "header_pages": 0, "date_rows": 0, "values_read": 0, "values_unassigned": 0, "duplicate_cells_same_value": 0, "duplicate_cells_conflicting": 0,
-              "values_above_land_surface": 0, "dates_unreadable": 0, "columns_without_a_state_well_number": 0, "columns_numbered_from_a_district_label": 0, "name_rows_skipped": 0,
-              "tables_refused": []}
+    counts = {"pages": 0, "tables": {}, "header_pages": 0, "date_rows": 0, "date_rows_on_refused_pages": 0, "values_read": 0, "values_unassigned": 0, "values_on_refused_pages": 0,
+              "duplicate_cells_same_value": 0, "duplicate_cells_conflicting": 0, "values_above_land_surface": 0, "dates_unreadable": 0, "columns_without_a_state_well_number": 0,
+              "columns_numbered_from_a_district_label": 0, "name_rows_skipped": 0, "pages_refused": [], "tables_refused": []}
     wells: dict[str, dict] = {}
     per_table: dict[str, dict] = {}
     aquifer = None
@@ -1497,8 +1507,9 @@ def cuwcd_parse_appendix_o(boxes: str) -> tuple[dict[str, dict], dict]:
                 aquifer = aq
         if aquifer is None:
             continue
-        tb = per_table.setdefault(aquifer, {"state": [], "labels": [], "summary": [], "rows": [], "pages": 0})
-        tb["pages"] += 1
+        tb = per_table.setdefault(aquifer, {"state": [], "labels": [], "summary": [], "pages": []})
+        page = {"page": counts["pages"], "rows": []}
+        tb["pages"].append(page)
         rows: dict[int, list] = {}
         for x0, y0, x1, y1, t in words:
             rows.setdefault(round((y0 + y1) / 2), []).append((x0, x1, t))
@@ -1534,32 +1545,31 @@ def cuwcd_parse_appendix_o(boxes: str) -> tuple[dict[str, dict], dict]:
                 except ValueError:
                     counts["dates_unreadable"] += 1
                     continue
-                tb["rows"].append((date, [((x0 + x1) / 2, t) for x0, x1, t in ws[1:] if _CU_NUM_WORD.match(t)]))
+                page["rows"].append((date, [((x0 + x1) / 2, t) for x0, x1, t in ws[1:] if _CU_NUM_WORD.match(t)]))
     for aq, tb in per_table.items():
         cells = sorted(tb["summary"]) if tb["summary"] else sorted(c for c, _ in tb["state"])
-        if len(cells) < 2 or not tb["rows"]:
-            counts["tables_refused"].append({"table": aq, "why": "no column grid or no dated rows"})
+        dated_pages = [p for p in tb["pages"] if p["rows"]]
+        if len(cells) < 2 or not dated_pages:
+            counts["tables_refused"].append({"table": aq, "why": "no column grid or no dated rows", "pages": len(tb["pages"])})
             continue
-        vals_all = [c for _, vals in tb["rows"] for c, _ in vals]
-        on_cells = sum(1 for c in vals_all if min(abs(g - c) for g in cells) <= 6) / max(1, len(vals_all))
         grid = [{"c": c, "swn": None, "from_label": False} for c in cells]
         pitch = min(b["c"] - a["c"] for a, b in zip(grid, grid[1:]))
-        if on_cells >= 0.9:
-            mode = "values on the header cells; nearest cell within the tolerance"
-            anchors = [(g["c"], g) for g in grid]
-            reach = CUWCD_COLUMN_SHARE * pitch
-        else:
-            clusters = _cu_clusters(vals_all)
-            if len(clusters) != len(cells):
-                counts["tables_refused"].append({"table": aq, "why": f"its values stand off the header cells ({on_cells:.0%} on them) and pool into {len(clusters)} columns against {len(cells)} summary cells, so no mapping is asserted", "pages": tb["pages"]})
-                continue
-            mode = f"values on a grid displaced from the header ({on_cells:.0%} on the cells); the {len(clusters)} value columns pooled over the table's pages mapped to the {len(cells)} summary cells in order"
-            anchors = list(zip(clusters, grid))
-            reach = 12.0
-
-        def locate(c, _anchors=anchors, _reach=reach):
-            k, col = min(_anchors, key=lambda t: abs(t[0] - c))
-            return col if abs(k - c) <= _reach else None
+        reach = CUWCD_COLUMN_SHARE * pitch
+        read_pages, refused = [], []
+        for p in dated_pages:
+            vals = [c for _, v in p["rows"] for c, _ in v]
+            share = (sum(1 for c in vals if _cu_stands(c, grid, reach) is not None) / len(vals)) if vals else 1.0
+            if share >= CUWCD_PAGE_ACCEPT:
+                read_pages.append(p)
+            else:
+                dates = sorted(d for d, _ in p["rows"])
+                refused.append({"table": aq, "appendix_page": p["page"], "rows": len(p["rows"]), "values": len(vals), "share_on_a_cell": round(share, 3), "dates": [dates[0], dates[-1]]})
+                counts["date_rows_on_refused_pages"] += len(p["rows"])
+                counts["values_on_refused_pages"] += len(vals)
+        counts["pages_refused"].extend(refused)
+        if not read_pages:
+            counts["tables_refused"].append({"table": aq, "why": f"none of its {len(dated_pages)} pages with dated rows stands on its header grid (at most {max(r['share_on_a_cell'] for r in refused):.0%} of a page's values on a cell)", "pages": len(tb["pages"])})
+            continue
         for c, t in tb["state"]:
             col = min(grid, key=lambda g: abs(g["c"] - c))
             if abs(col["c"] - c) <= 12 and col["swn"] is None:
@@ -1571,7 +1581,10 @@ def cuwcd_parse_appendix_o(boxes: str) -> tuple[dict[str, dict], dict]:
             col = min(grid, key=lambda g: abs(g["c"] - c))
             if abs(col["c"] - c) <= 12 and col["swn"] is None:
                 col["swn"], col["from_label"] = lm.group(1), True
-        tcounts = {"pages": tb["pages"], "columns": len(grid), "wells": 0, "values": 0, "alignment": mode, "state_numbers_on_the_row": len(tb["state"])}
+        tcounts = {"pages": len(tb["pages"]), "pages_read": len(read_pages), "pages_refused": len(refused), "columns": len(grid), "wells": 0, "values": 0,
+                   "alignment": f"each page judged on its own — a value assigned to the header cell it stands on (within {CUWCD_ON_CELL_PT:.0f} points, or within {CUWCD_COLUMN_SHARE:.0%} of the {pitch:.0f}-point pitch with the next cell twice as far); "
+                                f"{len(read_pages)} of {len(dated_pages)} dated pages read" + (f", {len(refused)} refused whole ({refused[0]['dates'][0]} to {refused[-1]['dates'][1]})" if refused else ""),
+                   "state_numbers_on_the_row": len(tb["state"])}
         counts["tables"][aq] = tcounts
         for n, col in enumerate(grid, 1):
             col["key"] = f"{col['swn'] or 'col' + str(n)}|{aq}"
@@ -1580,37 +1593,39 @@ def cuwcd_parse_appendix_o(boxes: str) -> tuple[dict[str, dict], dict]:
                 counts["columns_without_a_state_well_number"] += 1
             if col["from_label"]:
                 counts["columns_numbered_from_a_district_label"] += 1
-        for date, vals in tb["rows"]:
-            counts["date_rows"] += 1
-            for c, t in vals:
-                col = locate(c)
-                if col is None:
-                    counts["values_unassigned"] += 1
-                    continue
-                level = float(t)
-                depth = round(-level, 2)
-                rd = wells[col["key"]]["readings"]
-                if date in rd:
-                    if rd[date] == depth:
-                        counts["duplicate_cells_same_value"] += 1
-                    else:
-                        counts["duplicate_cells_conflicting"] += 1
-                    continue
-                if level > 0:
-                    counts["values_above_land_surface"] += 1
-                rd[date] = depth
-                counts["values_read"] += 1
-                tcounts["values"] += 1
+        for p in read_pages:
+            for date, vals in p["rows"]:
+                counts["date_rows"] += 1
+                for c, t in vals:
+                    col = _cu_stands(c, grid, reach)
+                    if col is None:
+                        counts["values_unassigned"] += 1
+                        continue
+                    level = float(t)
+                    depth = round(-level, 2)
+                    rd = wells[col["key"]]["readings"]
+                    if date in rd:
+                        if rd[date] == depth:
+                            counts["duplicate_cells_same_value"] += 1
+                        else:
+                            counts["duplicate_cells_conflicting"] += 1
+                        continue
+                    if level > 0:
+                        counts["values_above_land_surface"] += 1
+                    rd[date] = depth
+                    counts["values_read"] += 1
+                    tcounts["values"] += 1
         tcounts["wells"] = sum(1 for w in wells.values() if w["aquifer"] == aq and w["readings"])
     return wells, counts
 
 
 def cuwcd() -> tuple[list[dict], dict]:
     """Clearwater UWCD (Bell County) prints, in Appendix O of its annual report, its monitor-well measurements back to
-    1966 in four aquifer tables — its own quarterly readings and, at the wells TWDB records continuously, daily ones.
+    1966 in four aquifer tables — its own quarterly readings, monthly readings at some wells and, at the wells monitored
+    continuously (the District's own telemetry devices on 17 Trinity wells, TWDB's recorders on 8), daily rows.
     Positions, county and land elevation come from TWDB's GWDB by state well number (the report prints none); a year
-    row is the median of the year's readings with the count. A table whose rows the parser cannot lay on its header is
-    refused and named (the Lower Trinity table at the first read)."""
+    row is the median of the year's readings with the count. A page whose rows the parser cannot lay on the table's
+    header is refused whole and listed (the Lower Trinity table's first six pages, 1952 to March 2023)."""
     _text, boxes, doc = cuwcd_document()
     parsed, counts = cuwcd_parse_appendix_o(boxes)
     gwdb = {}
@@ -1643,7 +1658,7 @@ def cuwcd() -> tuple[list[dict], dict]:
             med = lv[len(lv) // 2] if len(lv) % 2 else round((lv[len(lv) // 2 - 1] + lv[len(lv) // 2]) / 2, 2)
             series.append({"year": y, "depth_to_water_ft": med, "level_ft_msl": round(g["land_elev_ft"] - med, 2) if g.get("land_elev_ft") is not None else None, "readings": len(lst),
                            "first": lst[0][0], "last": lst[-1][0], "saturated_thickness_ft": None,
-                           "method": "as the District's annual report tabulates it — its own quarterly measurement (sonic meter or electric line, as the report describes its practice) or, at the wells TWDB records, a daily reading; the row does not say which", "water_use": None, "remark": None})
+                           "method": "as the District's annual report tabulates it — its own quarterly measurement (sonic meter or electric line, as the report describes its practice), a monthly reading, or a daily reading at a well the District's own devices or TWDB monitor continuously; the row does not say which", "water_use": None, "remark": None})
         years_all.extend(by_year)
         lat, lon = g.get("lat"), g.get("lon")
         if lat is not None:
@@ -1657,9 +1672,13 @@ def cuwcd() -> tuple[list[dict], dict]:
                           "aquifer": w["aquifer"], "aquifer_from": "the report's table the well is printed in",
                           "lat": lat, "lon": lon, "coordinates": "TWDB GWDB, by state well number" if lat is not None else "none printed and none in the GWDB",
                           "altitude_ft": g.get("land_elev_ft"), "base_of_aquifer_depth_ft": None, "measuring_point_ft": None, "well_depth_ft": None,
-                          "series_kind": "median of the readings the District's annual report tabulates (its quarterly measurements and, at the TWDB-recorded wells, daily readings; Appendix O prints each level as negative feet below land surface)", "series": series,
+                          "series_kind": "median of the readings the District's annual report tabulates (its quarterly measurements, monthly readings at some wells and daily rows at the wells it or TWDB monitors continuously; Appendix O prints each level as negative feet below land surface)", "series": series,
                           "measurements": [{"date": d, "depth_to_water_ft": v} for d, v in sorted(w["readings"].items())]})
+    excursions = [(w["key"], sum(1 for m in w["measurements"] if abs(m["depth_to_water_ft"] - _median([x["depth_to_water_ft"] for x in w["measurements"]])) > 100)) for w in wells_out]
+    excursions = [(k, n) for k, n in excursions if n]
     meta = {"service": f"{CUWCD_PAGE} → '{CUWCD_REPORT['label']}' ({CUWCD_REPORT['url']}), Appendix O", "document": doc, "parse": counts,
+            "readings_over_100_ft_from_the_well_median": {"wells": len(excursions), "readings": sum(n for _, n in excursions),
+                                                          "note": "single-day excursions on the daily rows and odd readings on the quarterly ones, kept as the report prints them (its own Lowest row carries the same value) and never smoothed; a year row is a median, so one such reading does not move it"},
             "wells": len(wells_out), "wells_with_a_position": from_gwdb, "wells_with_a_state_well_number": sum(1 for w in wells_out if w["state_well_number"]),
             "wells_numbered_from_a_district_label": sum(1 for w in wells_out if (w.get("state_well_number_from") or "").startswith("the District's own label")),
             "label_numbers_without_a_gwdb_row": label_unconfirmed,
@@ -1669,8 +1688,9 @@ def cuwcd() -> tuple[list[dict], dict]:
             "wells_outside_bell_by_gwdb": sorted(w["state_well_number"] for w in wells_out if w["county"] and w["county"] != "Bell"),
             "public_evidence": "the District's own website (cuwcd.org) links each fiscal year's annual report from its Annual Reports page; read without login",
             "dropped_fields": ["Well Name (owners' surnames) — never read", "CUWCD # (the District's own labels, some naming a neighbouring district's wells by their owners) — read only for an M-####### state well number, never carried"],
-            "measurement": "depth to water in feet from the level the report prints as negative feet below land surface, one value per dated row (the District measures quarterly; the wells TWDB records carry daily rows; a blank cell is a date with no reading at that well); "
+            "measurement": "depth to water in feet from the level the report prints as negative feet below land surface, one value per dated row (the District measures quarterly and, at some wells, monthly; the wells monitored continuously — its own telemetry devices on 17 Trinity wells, TWDB's recorders on 8, as the report counts them — carry daily rows; a blank cell is a date with no reading at that well); "
                            "a year row is the median of the year's readings with the count; every dated reading is kept under the well as printed — a few wells alternate between two levels on adjacent days as the report prints them; the report marks TWDB's own measurements in red, which the word boxes do not carry",
+            "pages_refused": [{**r, "report_page": (doc.get("appendix_o_pages") or [0])[0] + r["appendix_page"] - 1} for r in counts.get("pages_refused") or []],
             "tables_refused": counts.get("tables_refused") or [],
             "county": "TWDB GWDB's county for the state well number (the District is Bell County; a monitor well the GWDB files across the line is listed)"}
     return wells_out, meta
@@ -1781,7 +1801,7 @@ def build(only: str | None = None) -> dict:
     rollup.sort(key=lambda r: (r["district"], r["county"] or "", r["aquifer"]))
     meta = {"version": "district-water-levels-1", "built": _dt.date.today().isoformat(), "retrieved": _dt.date.today().isoformat(),
             "sources": parts, "wells": len(wells), "districts": sorted({w["district"] for w in wells}),
-            "series_note": "HPWD, SPUWCD and PGCD rows are one reading a year (HPWD's in winter, its years before 2016 from the history table behind its public map, marked as such; PGCD states no month); Middle Pecos rows are a calendar year's median of near-daily telemetry, with the count and dates; Mid-East Texas rows are dated field readings (most wells one, filed by the driller at completion), a year's median where a year has several, with the measurer and method words; Hickory rows are one reading a year from the District's own layers (spring or fall, the method not stated); Headwaters rows are the year's median of the District's monthly static levels from its history sheets (readings counted, depth from the sheet's surface elevation) with the current month from its monthly table; Brazos Valley rows are a year's median of the District's dated field readings from its 2020–21 workbook and its 2022–2025 dashboard screenshots (OCR'd, checked against the workbook), every dated reading kept under measurements, no position published; Coastal Plains rows are a year's median of the monthly depths the District's own monitor-well report prints (2005 onward, with the report's positions, casing, depth and slotting), every dated reading kept under measurements — Clearwater UWCD's rows are year medians of the readings its annual report tabulates (quarterly, daily at the wells TWDB records), every dated reading kept",
+            "series_note": "HPWD, SPUWCD and PGCD rows are one reading a year (HPWD's in winter, its years before 2016 from the history table behind its public map, marked as such; PGCD states no month); Middle Pecos rows are a calendar year's median of near-daily telemetry, with the count and dates; Mid-East Texas rows are dated field readings (most wells one, filed by the driller at completion), a year's median where a year has several, with the measurer and method words; Hickory rows are one reading a year from the District's own layers (spring or fall, the method not stated); Headwaters rows are the year's median of the District's monthly static levels from its history sheets (readings counted, depth from the sheet's surface elevation) with the current month from its monthly table; Brazos Valley rows are a year's median of the District's dated field readings from its 2020–21 workbook and its 2022–2025 dashboard screenshots (OCR'd, checked against the workbook), every dated reading kept under measurements, no position published; Coastal Plains rows are a year's median of the monthly depths the District's own monitor-well report prints (2005 onward, with the report's positions, casing, depth and slotting), every dated reading kept under measurements — Clearwater UWCD's rows are year medians of the readings its annual report tabulates (quarterly, monthly at some wells, daily at the wells it or TWDB monitors continuously), every dated reading kept",
             "readings": sum(len(w["series"]) for w in wells),
             "is_not": "a measured water level at one well on one day a year — not a yield, not pumping, not a permit, and a change at a "
                       "well is not a change at any parcel; the county roll-up is a median over the District's own wells",

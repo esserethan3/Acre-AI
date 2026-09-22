@@ -2667,6 +2667,316 @@ def sluwcd() -> tuple[list[dict], dict]:
     return wells_out, meta
 
 
+# ---------------------------------------------------------------- Evergreen UWCD: the monthly monitor-well tables in its annual reports, under its District IDs
+EUWCD = "Evergreen Underground Water Conservation District"
+EUWCD_PAGE = "https://evergreenuwcd.org/"
+EUWCD_RAW = os.path.join(ROOT, "data", "water", "raw", "euwcd")
+EUWCD_MONTHS = {"jan": 1, "january": 1, "feb": 2, "february": 2, "mar": 3, "march": 3, "apr": 4, "april": 4, "may": 5, "jun": 6, "june": 6, "jul": 7, "july": 7,
+                "aug": 8, "august": 8, "sep": 9, "sept": 9, "september": 9, "oct": 10, "october": 10, "nov": 11, "november": 11, "dec": 12, "december": 12}
+EUWCD_ON_CELL_CHARS = 2.0        # a value whose centre is within this many characters of a column's centre stands on it
+EUWCD_COLUMN_SHARE = 0.45        # else within this share of the column pitch, with the next column at least twice as far
+EUWCD_HEADER_GRID_SHARE = 0.9    # a table whose values stand on the header's cells less often than this is laid on its rows' own value columns instead
+EUWCD_CLUSTER_GAP_CHARS = 4.0    # value centres closer than this belong to one column
+EUWCD_REPRINT_TOLERANCE_FT = 0.15
+EUWCD_EXCURSION_FT = 100.0
+_EU_HEAD = re.compile(r"District ID\s+Well Name\s+County\s+Aquifer")
+_EU_ROW = re.compile(r"^\s*(E[UI]WCD-\d{5})\s")
+_EU_TOK = re.compile(r"\S+")
+_EU_NUM = re.compile(r"-?\d+(?:\.\d+)?")
+_EU_ZONE = re.compile(r"Outcrop|Subcrop")
+_EU_COUNTY = re.compile(r"Wilson|Atascosa|Frio|Karnes", re.I)
+_EU_AQ = re.compile(r"Gulf Coast-\S*|Queen City|Carrizo|Yegua|Sparta|Wilcox|Catahoula|Jasper")
+_EU_AQ_TAIL = re.compile(r"Catahoula|Jasper|Burkeville|Wilcox")
+
+
+def _eu_stands(c: float, grid: list, reach: float):
+    ds = sorted((abs(c - gc), k) for k, gc in grid)
+    if ds and (ds[0][0] <= EUWCD_ON_CELL_CHARS or (ds[0][0] <= reach and (len(ds) == 1 or ds[1][0] >= 2 * ds[0][0]))):
+        return ds[0][1]
+    return None
+
+
+def euwcd_parse(text: str, table_year: int) -> tuple[list[dict], dict]:
+    """The monitor-well table in an Evergreen UWCD annual report — 'District ID, Well Name, County, Aquifer, [Lattitude,
+    Longitude, Surface Elevation (MSL), Outcrop/Subcrop,] Dec-YY, Jan … Dec, [year-to-year change]' — read from the layout
+    text. The header's month cells set the column grid (a 'Dec-YY' cell is the year before's December); where fewer than
+    90% of a table's values stand on those cells (the 2023 table, whose header sits off its columns), the rows' own value
+    columns — clusters of the values' centres, each within one header pitch of its header cell, in the header's order —
+    set it instead. A value stands on the column whose centre is nearest (within 2 characters, or within 45% of the
+    pitch with the next column twice as far); a row any of whose values stands on no column, or two on one, is REFUSED
+    whole and listed. The county, aquifer (joined from the line below where it wraps) and outcrop/subcrop word are read
+    as printed; the Well Name column is never read. Returns the rows and the counts (with the table's unit: depth below
+    ground, or water-surface elevation)."""
+    lines = text.split("\n")
+    counts: dict = {"header_found": False, "unit": None, "grid": None, "share_on_header_grid": None, "month_columns": 0, "rows": 0, "rows_refused": 0, "refused_ids": [],
+                    "values_read": 0, "values_unassigned": 0, "duplicate_cells": 0, "trailing_columns_ignored": 0, "aquifer_joined_from_the_next_line": 0, "rows_without_a_surface_elevation": 0}
+    h = next((i for i, ln in enumerate(lines) if _EU_HEAD.search(ln)), None)
+    if h is None:
+        return [], counts
+    counts["header_found"] = True
+    above = "\n".join(lines[max(0, h - 4):h])
+    counts["unit"] = "depth below ground (ft BSG)" if "BSG" in above else "water-surface elevation (ft MSL)" if "MSL" in above else "not stated"
+    hl = lines[h]
+    cols: list[tuple[str, object, float]] = []
+    for m in _EU_TOK.finditer(hl):
+        t = m.group()
+        c = (m.start() + m.end()) / 2.0
+        tl = t.lower().rstrip(",")
+        if re.fullmatch(r"(dec|nov)-\d\d", tl):
+            cols.append(("month", (2000 + int(tl[-2:]), EUWCD_MONTHS[tl[:3]]), c))
+        elif tl in EUWCD_MONTHS:
+            cols.append(("month", (table_year, EUWCD_MONTHS[tl]), c))
+        elif tl.startswith("latt"):
+            cols.append(("lat", None, c))
+        elif tl.startswith("longi"):
+            cols.append(("lon", None, c))
+        elif tl == "(msl)":
+            cols.append(("elev", None, c))
+        else:
+            cols.append(("other", t, c))
+    months = [(k, c) for kind, k, c in cols if kind == "month"]
+    fixed = [(kind, c) for kind, k, c in cols if kind in ("lat", "lon", "elev")]
+    counts["month_columns"] = len(months)
+    if len(months) < 12:
+        return [], counts
+    raw: list[dict] = []
+    i = h + 1
+    while i < len(lines):
+        ln = lines[i]
+        if ln.strip().startswith("Figure") or (raw and "Appendix" in ln) or (raw and re.match(r"^\s*\d\w?\.\s", ln)):
+            break
+        m = _EU_ROW.match(ln)
+        if m:
+            cm = _EU_COUNTY.search(ln)
+            am = _EU_AQ.search(ln)
+            zm = _EU_ZONE.search(ln)
+            start = am.end() if am else (cm.end() if cm else m.end())
+            row: dict = {"id": m.group(1), "county": cm.group().title() if cm else None, "aquifer": am.group() if am else None, "zone": zm.group() if zm else None,
+                         "lat": None, "lon": None, "surface_elevation_ft": None, "values": []}
+            for t in _EU_NUM.finditer(ln, start):
+                v, c = float(t.group()), (t.start() + t.end()) / 2.0
+                fd = sorted((abs(c - fc), kind) for kind, fc in fixed) if fixed else []
+                if fd and fd[0][0] <= 6:
+                    row[{"lat": "lat", "lon": "lon", "elev": "surface_elevation_ft"}[fd[0][1]]] = v
+                else:
+                    row["values"].append((v, c))
+            if row["aquifer"] and row["aquifer"].endswith("-") and i + 1 < len(lines) and not _EU_ROW.match(lines[i + 1]):
+                nm = _EU_AQ_TAIL.search(lines[i + 1])
+                if nm:
+                    row["aquifer"] += nm.group()
+                    counts["aquifer_joined_from_the_next_line"] += 1
+            raw.append(row)
+        i += 1
+    hp = sorted(months[j + 1][1] - months[j][1] for j in range(len(months) - 1))[len(months) // 2]
+    hreach = EUWCD_COLUMN_SHARE * hp
+    allc = sorted(c for r in raw for v, c in r["values"])
+    clusters: list[list[float]] = []
+    for c in allc:
+        if clusters and c - clusters[-1][-1] <= EUWCD_CLUSTER_GAP_CHARS:
+            clusters[-1].append(c)
+        else:
+            clusters.append([c])
+    cgrid = [sum(cl) / len(cl) for cl in clusters]
+    total = sum(len(r["values"]) for r in raw)
+    on_header = sum(1 for r in raw for v, c in r["values"] if _eu_stands(c, months, hreach) is not None)
+    hs = on_header / total if total else 1.0
+    counts["share_on_header_grid"] = round(hs, 3)
+    grid: list = months
+    reach = hreach
+    counts["grid"] = "the header's cells"
+    if hs < EUWCD_HEADER_GRID_SHARE and len(cgrid) >= len(months) and all(abs(cgrid[j] - months[j][1]) <= hp for j in range(len(months))):
+        cp = sorted(cgrid[j + 1] - cgrid[j] for j in range(len(cgrid) - 1))[(len(cgrid) - 1) // 2]
+        grid = [(months[j][0], cgrid[j]) for j in range(len(months))] + [(("trailing", j), cgrid[len(months) + j]) for j in range(len(cgrid) - len(months))]
+        reach = EUWCD_COLUMN_SHARE * cp
+        counts["grid"] = "the rows' own value columns (the header sits off them)"
+    last_month_c = grid[len(months) - 1][1]
+    rows: list[dict] = []
+    for r in raw:
+        cells: dict = {}
+        bad = False
+        for v, c in r["values"]:
+            k = _eu_stands(c, grid, reach)
+            if k is None:
+                if c > last_month_c + reach:
+                    counts["trailing_columns_ignored"] += 1
+                    continue
+                bad = True
+                counts["values_unassigned"] += 1
+                continue
+            if isinstance(k, tuple) and k and k[0] == "trailing":
+                counts["trailing_columns_ignored"] += 1
+                continue
+            if k in cells:
+                bad = True
+                counts["duplicate_cells"] += 1
+                continue
+            cells[k] = v
+        counts["rows"] += 1
+        if bad:
+            counts["rows_refused"] += 1
+            counts["refused_ids"].append(r["id"])
+            r["refused"], r["cells"] = True, {}
+        else:
+            r["refused"], r["cells"] = False, cells
+            counts["values_read"] += len(cells)
+        if counts["unit"].startswith("water-surface") and r["surface_elevation_ft"] is None and cells:
+            counts["rows_without_a_surface_elevation"] += 1
+        rows.append(r)
+    return rows, counts
+
+
+def euwcd() -> tuple[list[dict], dict]:
+    """Evergreen UWCD (Atascosa, Frio, Karnes and Wilson counties; Carrizo-Wilcox, Queen City, Gulf Coast, Yegua) prints
+    in its annual report the monthly water levels at its monitoring wells under its own District IDs — 2023 as depth
+    below ground, 2024 and 2025 as water-surface elevation with the well's position and surface elevation (depth is the
+    surface elevation less the printed elevation). Wells stand under the District ID; the Well Name column (owners',
+    companies' and places' names) is never read. A month printed in two tables (the year's December, and the next
+    table's Dec-YY) is compared and the table of the reading's own year kept. A reading a hundred feet or more from
+    its well's median is kept as printed and counted. The 2022 report's tables, keyed by owners' names with no District
+    ID, are refused."""
+    docs_out, refused_docs = [], []
+    wells: dict[str, dict] = {}
+    printed: dict[tuple[str, int, int], list[tuple[int, float, float, str]]] = {}
+    ids_twice: list[dict] = []
+    above_surface: list[dict] = []
+    for rec, text in _registry_documents("Evergreen", EUWCD_RAW):
+        year = int(str(rec["label"])[:4])
+        rows, counts = euwcd_parse(text, year)
+        if not counts["header_found"] or counts["month_columns"] < 12:
+            refused_docs.append({**rec, "year": year, "why": "the report prints its monitor-well tables under owners' names with no District ID column (a row is 'WELL OWNER, AQUIFER, COUNTY, JAN … DEC'), so no well can stand under a nonpersonal identifier; not read"
+                                 if "WELL OWNER" in text else "no monitor-well table with a District ID column found"})
+            continue
+        docs_out.append({**rec, "year": year, **{k: v for k, v in counts.items() if k != "header_found"}})
+        seen_pos: dict[str, tuple] = {}
+        for r in rows:
+            key = r["id"]
+            pos = (r["lat"], r["lon"])
+            if key in seen_pos and pos != seen_pos[key] and None not in pos and None not in seen_pos[key]:
+                key = f"{r['id']}-b"
+                ids_twice.append({"id": r["id"], "table": year, "second_row_keyed": key, "positions": [seen_pos[r["id"]], pos]})
+            seen_pos.setdefault(key, pos)
+            w = wells.setdefault(key, {"id": r["id"], "county": {}, "aquifer": {}, "zone": {}, "pos": {}, "surface": {}, "refused_in": []})
+            if r["county"]:
+                w["county"][year] = r["county"]
+            if r["aquifer"]:
+                w["aquifer"][year] = r["aquifer"]
+            if r["zone"]:
+                w["zone"][year] = r["zone"]
+            if r["lat"] is not None and r["lon"] is not None:
+                w["pos"][year] = (r["lat"], r["lon"])
+            if r["surface_elevation_ft"] is not None:
+                w["surface"][year] = r["surface_elevation_ft"]
+            if r["refused"]:
+                w["refused_in"].append(year)
+                continue
+            if counts["unit"].startswith("water-surface") and r["surface_elevation_ft"] is not None and any(v > r["surface_elevation_ft"] for v in r["cells"].values()):
+                above_surface.append({"key": key, "table": year, "surface_elevation_ft_msl": r["surface_elevation_ft"], "months_printed": len(r["cells"]),
+                                      "months_above_the_surface": sum(1 for v in r["cells"].values() if v > r["surface_elevation_ft"]),
+                                      "printed": {f"{yy}-{mo:02d}": v for (yy, mo), v in sorted(r["cells"].items())}})
+                w["refused_in"].append(year)
+                continue
+            for (yy, mo), v in r["cells"].items():
+                if counts["unit"].startswith("depth"):
+                    depth, kind = v, "depth below ground (ft BSG)"
+                else:
+                    if r["surface_elevation_ft"] is None:
+                        continue
+                    depth, kind = round(r["surface_elevation_ft"] - v, 2), "water-surface elevation (ft MSL)"
+                printed.setdefault((key, yy, mo), []).append((year, depth, v, kind))
+    agree, disagree = 0, []
+    readings: dict[str, dict[tuple[int, int], dict]] = {}
+    for (key, yy, mo), prints in printed.items():
+        prints.sort()
+        own = [p for p in prints if p[0] == yy]
+        keep = own[0] if own else prints[0]
+        if len(prints) > 1:
+            if all(abs(p[1] - prints[0][1]) <= EUWCD_REPRINT_TOLERANCE_FT for p in prints):
+                agree += 1
+            else:
+                disagree.append({"key": key, "month": f"{yy}-{mo:02d}", "printed": [{"table": p[0], "depth_to_water_ft": p[1], "as_printed": p[2], "unit": p[3]} for p in prints],
+                                 "kept": keep[1], "kept_from": f"the {keep[0]} table"})
+        readings.setdefault(key, {})[(yy, mo)] = {"depth": keep[1], "printed": keep[2], "unit": keep[3], "table": keep[0]}
+    wells_out = []
+    exc_total, exc_wells, exc_by_month = 0, 0, {}
+    county_tally: dict[str, int] = {}
+    aq_tally: dict[str, int] = {}
+    poly_agree, poly_disagree, poly_none = 0, 0, 0
+    without = []
+    for key in sorted(wells):
+        w = wells[key]
+        rd = readings.get(key, {})
+        years = sorted({yy for yy, mo in rd})
+        if not years:
+            without.append({"id": key, "refused_in_tables": w["refused_in"], "why": "every row printed for this id was refused (its values stand on no column) or its every month is blank"})
+            continue
+        latest = max(w["pos"]) if w["pos"] else None
+        lat, lon = w["pos"][latest] if latest else (None, None)
+        surface = w["surface"][max(w["surface"])] if w["surface"] else None
+        county = w["county"][max(w["county"])] if w["county"] else None
+        aquifer = w["aquifer"][max(w["aquifer"])] if w["aquifer"] else None
+        zone = w["zone"][max(w["zone"])] if w["zone"] else None
+        if lat is not None:
+            pc = _county_of_levels(lon, lat)
+            if pc is None:
+                poly_none += 1
+            elif county and pc == county:
+                poly_agree += 1
+            else:
+                poly_disagree += 1
+        depths_all = [x["depth"] for x in rd.values()]
+        med_all = _median(depths_all) if depths_all else None
+        exc_here = 0
+        series, measurements = [], []
+        for yy in years:
+            ms = sorted(mo for (y2, mo) in rd if y2 == yy)
+            lst = [rd[(yy, mo)]["depth"] for mo in ms]
+            n_exc = sum(1 for v in lst if med_all is not None and abs(v - med_all) > EUWCD_EXCURSION_FT)
+            exc_here += n_exc
+            for mo in ms:
+                x = rd[(yy, mo)]
+                measurements.append({"date": f"{yy}-{mo:02d}", "depth_to_water_ft": x["depth"], "as_printed": x["printed"], "printed_as": x["unit"], "table": x["table"]})
+                if med_all is not None and abs(x["depth"] - med_all) > EUWCD_EXCURSION_FT:
+                    exc_by_month[f"{yy}-{mo:02d}"] = exc_by_month.get(f"{yy}-{mo:02d}", 0) + 1
+            med = round(_median(lst), 2)
+            series.append({"year": yy, "depth_to_water_ft": med, "level_ft_msl": round(surface - med, 2) if surface is not None else None, "readings": len(lst),
+                           "first": f"{yy}-{ms[0]:02d}", "last": f"{yy}-{ms[-1]:02d}", "saturated_thickness_ft": None,
+                           "method": "the District's monthly reading (e-line, sonic meter or pressure transducer; the table does not say which per reading)", "water_use": None,
+                           "remark": (f"{n_exc} reading(s) more than {EUWCD_EXCURSION_FT:.0f} ft from the well's median, kept as printed" if n_exc else None)})
+        if exc_here:
+            exc_wells += 1
+            exc_total += exc_here
+        county_tally[county or "(none)"] = county_tally.get(county or "(none)", 0) + 1
+        aq_tally[aquifer or "(none)"] = aq_tally.get(aquifer or "(none)", 0) + 1
+        wells_out.append({"district": EUWCD, "state_well_number": None, "key": f"euwcd-{key}", "state_well_number_from": None,
+                          "label": f"the District's own well id {key} (its District ID column{'; printed EIWCD in the table' if key.startswith('EIWCD') else ''}{'; the second row the table prints under this id' if key.endswith('-b') else ''})",
+                          "county": county, "county_from": "the table's County column" if county else "the table prints none",
+                          "aquifer": aquifer or "not stated", "aquifer_from": "the table's Aquifer column" if aquifer else "the table prints none",
+                          "zone": zone, "zone_from": "the table's Outcrop/Subcrop column (2025)" if zone else None,
+                          "lat": lat, "lon": lon, "coordinates": f"the table's own Lattitude and Longitude columns ({latest})" if latest else "none printed (the 2023 table carries no position and no later table lists this id)",
+                          "altitude_ft": surface, "altitude_from": "the table's Surface Elevation (MSL) column (the District's own figure)" if surface is not None else None,
+                          "base_of_aquifer_depth_ft": None, "measuring_point_ft": None, "well_depth_ft": None,
+                          "series_kind": "median of the District's monthly depths to water as the monitor-well table in its annual report prints them (2023 as depth below ground; 2024 on as the water-surface elevation less the surface elevation the table prints for the well; a month the table leaves blank has no reading)",
+                          "series": series, "measurements": measurements, "refused_in_tables": sorted(set(w["refused_in"])) or None})
+    meta = {"service": f"{EUWCD_PAGE} — each year's annual report (PDF), its monthly monitor-well table (Appendix B in 2023; Management Objective 1.d in 2024 and 2025)", "documents": docs_out,
+            "reports_read": [d["label"] for d in docs_out], "reports_refused": refused_docs,
+            "wells": len(wells_out), "wells_with_a_position": sum(1 for w in wells_out if w["lat"] is not None), "wells_with_a_surface_elevation": sum(1 for w in wells_out if w["altitude_ft"] is not None),
+            "readings": sum(len(w["series"]) for w in wells_out), "measurements": sum(len(w["measurements"]) for w in wells_out),
+            "years": [min(x["year"] for w in wells_out for x in w["series"]), max(x["year"] for w in wells_out for x in w["series"])] if wells_out else None,
+            "months_printed_twice": {"agree": agree, "disagree": len(disagree)}, "reprint_disagreements": disagree,
+            "readings_over_100_ft_from_the_well_median": {"readings": exc_total, "wells": exc_wells, "by_month": dict(sorted(exc_by_month.items())),
+                                                          "note": "kept as printed and never corrected; a year row is a median, so one such reading does not move it"},
+            "ids_printed_twice": ids_twice, "wells_not_listed_for_want_of_a_reading": without,
+            "rows_with_an_elevation_printed_above_the_surface": {"count": len(above_surface), "rows": above_surface, "note": "a row any of whose water-surface elevations lies above the row's own printed surface elevation (a negative depth at a well the table does not call flowing) is refused whole and kept here as printed"},
+            "wells_by_county": county_tally, "aquifers": aq_tally,
+            "county_polygons": {"agree_with_the_printed_county": poly_agree, "disagree": poly_disagree, "no_polygon": poly_none},
+            "public_evidence": "the District's own website (evergreenuwcd.org) publishes each year's annual report as a PDF; read without login",
+            "dropped_fields": ["Well Name — the table's second column (an owner's, a company's or a place's name), never read; the rows stand under the District IDs",
+                               "the year-to-year change and average columns — derived figures, ignored and counted"],
+            "measurement": "2023: depth to water in feet below ground as the table prints it; 2024 and 2025: the water-surface elevation (ft MSL) as printed, carried as a depth by subtracting it from the surface elevation the same row prints; one value a month, a blank month no reading; a row any of whose values stands on no column is refused whole and listed",
+            "county": "the table's County column (the District's own; the county polygons at the printed position agree at every positioned well or the disagreement is counted)"}
+    return wells_out, meta
+
+
 def build(only: str | None = None) -> dict:
     wells, parts = [], {}
     held = {}
@@ -2784,6 +3094,13 @@ def build(only: str | None = None) -> dict:
     elif held:
         wells.extend(x for x in held["wells"] if x["district"].startswith("Sandy Land"))
         parts.update({k: v for k, v in held["meta"]["sources"].items() if k.startswith("sluwcd")})
+    if not only or only == "euwcd":
+        w, m = euwcd()
+        wells.extend(w)
+        parts["euwcd_monthly_tables"] = m
+    elif held:
+        wells.extend(x for x in held["wells"] if x["district"].startswith("Evergreen"))
+        parts.update({k: v for k, v in held["meta"]["sources"].items() if k.startswith("euwcd")})
     # County × aquifer roll-up of the change over each well's own span.
     roll: dict[str, dict] = {}
     for w in wells:
@@ -2807,19 +3124,19 @@ def build(only: str | None = None) -> dict:
     rollup.sort(key=lambda r: (r["district"], r["county"] or "", r["aquifer"]))
     meta = {"version": "district-water-levels-1", "built": _dt.date.today().isoformat(), "retrieved": _dt.date.today().isoformat(),
             "sources": parts, "wells": len(wells), "districts": sorted({w["district"] for w in wells}),
-            "series_note": "HPWD, SPUWCD and PGCD rows are one reading a year (HPWD's in winter, its years before 2016 from the history table behind its public map, marked as such; PGCD states no month); Middle Pecos rows are a calendar year's median of near-daily telemetry, with the count and dates; Mid-East Texas rows are dated field readings (most wells one, filed by the driller at completion), a year's median where a year has several, with the measurer and method words; Hickory rows are one reading a year from the District's own layers (spring or fall, the method not stated); Headwaters rows are the year's median of the District's monthly static levels from its history sheets (readings counted, depth from the sheet's surface elevation) with the current month from its monthly table; Brazos Valley rows are a year's median of the District's dated field readings from its 2020–21 workbook and its 2022–2025 dashboard screenshots (OCR'd, checked against the workbook), every dated reading kept under measurements, no position published; Coastal Plains rows are a year's median of the monthly depths the District's own monitor-well report prints (2005 onward, with the report's positions, casing, depth and slotting), every dated reading kept under measurements — Clearwater UWCD's rows are year medians of the readings its annual report tabulates (quarterly, monthly at some wells, daily at the wells it or TWDB monitors continuously), every dated reading kept; Panola County GCD's rows are year medians of the monthly depths its annual reports' tables print (2017, 2023 and 2024 read from the text layer; the other years' tables printed as pictures, a scan or without identifiers and refused), every monthly reading kept and dated to its month; Southeast Texas GCD's rows are year medians of the spring and fall static levels its annual reports tabulate (2019–2025, depth below land surface from the measuring point and its height, the method kept), every dated reading kept; Post Oak Savannah GCD's rows are the one 2023 reading per well its Well Monitoring Network Annual Summary prints (the District's own id, position, date, depth, method and aquifer), a snapshot of the network and not a history; Sutton County UWCD's rows are year medians of the monthly depths the water-level table in its annual reports prints (2016–2018 and 2020; feet below ground level, the District's own elevations), every month kept and dated to its month, a month without a reading kept as the mark printed; Sandy Land UWCD's rows are one winter reading a year from the Well Depth Measurement Sheets in its 2018–2025 annual reports (2017–2025; a year printed in two reports compared, the report of its own year kept)",
+            "series_note": "HPWD, SPUWCD and PGCD rows are one reading a year (HPWD's in winter, its years before 2016 from the history table behind its public map, marked as such; PGCD states no month); Middle Pecos rows are a calendar year's median of near-daily telemetry, with the count and dates; Mid-East Texas rows are dated field readings (most wells one, filed by the driller at completion), a year's median where a year has several, with the measurer and method words; Hickory rows are one reading a year from the District's own layers (spring or fall, the method not stated); Headwaters rows are the year's median of the District's monthly static levels from its history sheets (readings counted, depth from the sheet's surface elevation) with the current month from its monthly table; Brazos Valley rows are a year's median of the District's dated field readings from its 2020–21 workbook and its 2022–2025 dashboard screenshots (OCR'd, checked against the workbook), every dated reading kept under measurements, no position published; Coastal Plains rows are a year's median of the monthly depths the District's own monitor-well report prints (2005 onward, with the report's positions, casing, depth and slotting), every dated reading kept under measurements — Clearwater UWCD's rows are year medians of the readings its annual report tabulates (quarterly, monthly at some wells, daily at the wells it or TWDB monitors continuously), every dated reading kept; Panola County GCD's rows are year medians of the monthly depths its annual reports' tables print (2017, 2023 and 2024 read from the text layer; the other years' tables printed as pictures, a scan or without identifiers and refused), every monthly reading kept and dated to its month; Southeast Texas GCD's rows are year medians of the spring and fall static levels its annual reports tabulate (2019–2025, depth below land surface from the measuring point and its height, the method kept), every dated reading kept; Post Oak Savannah GCD's rows are the one 2023 reading per well its Well Monitoring Network Annual Summary prints (the District's own id, position, date, depth, method and aquifer), a snapshot of the network and not a history; Sutton County UWCD's rows are year medians of the monthly depths the water-level table in its annual reports prints (2016–2018 and 2020; feet below ground level, the District's own elevations), every month kept and dated to its month, a month without a reading kept as the mark printed; Sandy Land UWCD's rows are one winter reading a year from the Well Depth Measurement Sheets in its 2018–2025 annual reports (2017–2025; a year printed in two reports compared, the report of its own year kept); Evergreen UWCD's rows are year medians of the monthly readings the monitor-well tables in its 2023–2025 annual reports print under the District's own IDs (2023 as depth below ground, 2024 on as the water-surface elevation less the printed surface elevation), every month kept with its printed value and unit",
             "readings": sum(len(w["series"]) for w in wells),
             "is_not": "a measured water level at one well on one day a year — not a yield, not pumping, not a permit, and a change at a "
                       "well is not a change at any parcel; the county roll-up is a median over the District's own wells",
             "retention": "state well numbers are TWDB's public keys and are kept; district well ids, permit numbers, owners, measurers' names and comment "
-                         "fields are dropped at the row (Brazos Valley's wells stand under opaque keys; Clearwater's unnumbered columns under their table position, its report's owner names never read; Panola County's wells under the District's own well ids, which its table prints in place of any name; Southeast Texas's technician column dropped at the row; Post Oak Savannah's wells under the District's own ids, its summary printing no name — its 2024 and 2025 inventories, which print owners' names, are not read; Sutton County's wells under their state well numbers, the table's OWNER column never read; Sandy Land's sheets print no name — the state well number, the land-survey section and the depths)",
+                         "fields are dropped at the row (Brazos Valley's wells stand under opaque keys; Clearwater's unnumbered columns under their table position, its report's owner names never read; Panola County's wells under the District's own well ids, which its table prints in place of any name; Southeast Texas's technician column dropped at the row; Post Oak Savannah's wells under the District's own ids, its summary printing no name — its 2024 and 2025 inventories, which print owners' names, are not read; Sutton County's wells under their state well numbers, the table's OWNER column never read; Sandy Land's sheets print no name — the state well number, the land-survey section and the depths; Evergreen's wells under the District's own IDs, the table's Well Name column never read)",
             "access": "public ArcGIS REST services, a public item, and the PDFs, workbook and screenshot zips a district's own website links, read without login; counts checked against the service's own count where one is served"}
     return {"meta": meta, "rollup": rollup, "wells": wells}
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--only", choices=["hpwd", "spuwcd", "mpgcd", "pgcd", "metgcd", "hickory", "hgcd", "bvgcd", "cpgcd", "cuwcd", "pcgcd", "setgcd", "posgcd", "scuwcd", "sluwcd"])
+    ap.add_argument("--only", choices=["hpwd", "spuwcd", "mpgcd", "pgcd", "metgcd", "hickory", "hgcd", "bvgcd", "cpgcd", "cuwcd", "pcgcd", "setgcd", "posgcd", "scuwcd", "sluwcd", "euwcd"])
     ap.add_argument("--out", default=OUT)
     a = ap.parse_args()
     d = build(a.only)

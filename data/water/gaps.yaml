@@ -46,6 +46,33 @@ datasets:
   desal_plants:          {state: NOT_APPLICABLE, why: "59 plants exist in Texas and the other 211 counties have none. Rendered on the water-system line since 2026-09-18 (waterinfra.desal_clause), as a REGIONAL facility and never as a supply available to a parcel; it was found unrendered by this inventory's own measurement."}
   desal_plants_operating: {state: NOT_APPLICABLE, why: "52 of the 59 are operating; the rest are idle and the clause names the status, because it is what decides whether a plant is evidence of anything"}
   disposal_wells:        {state: NOT_APPLICABLE, why: "injection wells follow oil and gas activity; a county without production has none"}
+  district_register_wells:
+    state: PARTIAL
+    gap: acquisition
+    why: >
+      6 counties hold a well from a district's own published register or monitoring inventory: Middle Pecos
+      GCD's register (3,346 wells carried, 547 confidential rows counted) from the map service behind its
+      dashboard, a consultant's 105-point subset of Prairielands' register and Kinney County GCD's DRAFT
+      monitoring network — each named for what it is. The registers themselves are the gap: most districts
+      publish none as a file, and the ones read so far were found behind dashboards and catalogue items.
+    next: >
+      Read the Halff GMS server (gisservices.halff.com/ags/rest/services) folder by folder — it hosts a
+      <District>_Wells_PROD map service for about thirty districts, each loaded by the district's own
+      public dashboard page (<district>.halff.com/Map/Public) or labelled _Public by the district — under
+      the same retention rule; then the districts on no vendor host through the request queue.
+  district_wq_wells:
+    state: PARTIAL
+    gap: acquisition
+    why: >
+      8 counties hold a well in a district's own groundwater-quality sampling network: Panhandle GCD's 305
+      wells, three two-year rounds, on the public feature service behind its Public Map. No other district's
+      sampling network has been found published as a layer; TWDB's GWDB chemistry (gwdb_chemistry, 254
+      counties) is the statewide record and this column is the districts' own recent sampling beside it.
+    next: >
+      Look for a water-quality layer on each district's Halff GMS service and public map as the registers
+      are read (the Halff folders listed so far carry Wells, Meters, RainGauges and Head layers and no
+      quality layer); ask the districts whose management plans describe a sampling programme for the
+      results through the request queue.
   subsidence_gnss:       {state: NOT_APPLICABLE, why: "the GNSS network is operated inside the Houston-Galveston and Fort Bend subsidence districts; elsewhere nobody measures it"}
   water_districts:       {state: NOT_APPLICABLE, why: "a district exists where one was created; 75 counties have created none. Rendered on the water-system line since 2026-09-18 as an AUTHORITY that may already have built infrastructure, never as a service commitment."}
   water_districts_active: {state: NOT_APPLICABLE, why: "1,990 of the 2,765 are active, and the clause carries the active count beside the total because a dissolved district cannot serve anybody"}

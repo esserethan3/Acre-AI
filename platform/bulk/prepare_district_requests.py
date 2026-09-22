@@ -92,6 +92,13 @@ def registers_held() -> dict:
             continue  # a consultant's subset or a monitoring inventory is not the District's register
         n = src.get("wells_carried")
         conf = src.get("confidential_rows_counted_not_carried")
+        if "ACTIVE PERMITTED WELLS" in (src.get("meaning") or ""):
+            # a district's file of the wells holding a current permit: which wells and of what class, never the volume
+            out[src["district"]] = {
+                "held": f"the District's own file of active permitted wells ({n:,} wells holding a current permit, with class, use, aquifer and construction) from its own publication ({src.get('public_evidence') or src.get('publisher')})",
+                "not_asked": "which wells hold a current permit and of what class (locations, uses, aquifers, construction)",
+                "ask": "the permitted annual volume per permit and reported production if any is collected — neither is on the public file"}
+            continue
         out[src["district"]] = {
             "held": f"the District's well register ({n:,} wells{', ' + str(conf) + ' confidential rows counted and not carried' if isinstance(conf, int) and conf else ''}) "
                     + (f"from its own publication ({src.get('public_evidence') or src.get('publisher')})" if str(src.get("publisher") or "").startswith("the District itself")

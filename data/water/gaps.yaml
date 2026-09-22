@@ -112,10 +112,12 @@ datasets:
     state: PARTIAL
     gap: acquisition
     why: >
-      129 counties hold a well from a district's own published register or monitoring inventory: 285,714
+      129 counties hold a well from a district's own published register or monitoring inventory: 286,067
       wells across 28 districts — High Plains UWCD's 102,677-row register from its own server (the two well
       layers its public map draws), Hickory UWCD's 6,135-row register from the PUBLIC-named layer of its own
-      web map, Barton Springs/EACD's 82-site monitoring network from the map its website embeds,
+      web map, Barton Springs/EACD's 82-site monitoring network from the map its website embeds and its
+      353 ACTIVE PERMITTED wells from the daily file its own well-data application publishes (which wells
+      hold a current permit and of what class, never a volume),
       twenty-three districts' registers on the Halff GMS server
       (gisservices.halff.com), each read only where the district's own public map page loads the service
       or the district labelled it Public, plus a consultant's 105-point subset of Prairielands' register and

@@ -726,6 +726,38 @@ supply; the Authority's permitted pool is closed and a level at its well
 says nothing about what a tract may obtain. The portal's 18 spring and
 stream sites and 85 rain gauges are listed and not yet read.
 
+
+## Barton Springs/EACD's own file of active permitted wells (2026-09-22, later)
+
+The District's well-data application (welldata.bseacd.org, linked from
+bseacd.org) names a zipped shapefile of the District's ACTIVE PERMITTED
+WELLS as its public download, refreshed daily. `build_district_well_registers.py
+--only bseacd_permits` reads it (a new `shapefile_register` reader, the file
+counted against its own feature count) into the register store as kind
+'permitted well (active)', beside the District's 82-site monitoring
+network; the register clause renders it within a mile.
+
+| what | rows | carried | dropped |
+|---|---|---|---|
+| every well holding a current District permit (Hays 247, Travis 106) | 353 (Individual Production Permit 209, Limited Production Permit 142, one retired non-exempt, one exempt; 351 non-exempt) | county, town, watershed, TWDB grid cell, position, elevation, management zone (Eastern Edwards 209, Edwards Outcrop 66, Western Edwards 65, Trinity Outcrop 6), the district whose permit the well holds (BSEACD 273; the Edwards Aquifer Authority 74; Plum Creek CD 6), exempt/non-exempt, permit class, primary and secondary use (domestic 142, public water supply 109, commercial 53, irrigation 37, industrial 11), drilled year, depth, bore diameter, aquifer group, aquifer unit, formation | the District's well id, the street address, the permit-holder-and-number field, the driller |
+
+The roll-ups now carry the publication they belong to (`kind`: register or
+monitoring), so a district's monitoring network is rolled up apart from its
+register and the clause's county roll-up is the register's. What a parcel is
+told: "Barton Springs/EACD's own file of ACTIVE PERMITTED wells (the daily
+export its well-data application publishes, read 2026-09-22) places 12 wells
+holding a current permit within 1 mi (12 Individual Production Permits) — 9
+public water supply, 2 commercial, 1 irrigation; no status field on the file —
+nearest 0.21 mi away (public water supply, Edwards, 390 ft deep, non-exempt,
+an Individual Production Permit, drilled 1954); the file holds 247 permitted
+wells across the whole of Hays County … A register says which wells and what
+for, never how much … a permit's class says under which of the District's
+rules the well was permitted, never its volume". The application's backend
+(a vendor host the app names) answers its data routes only with
+authorisation, and the one route that answered without it returned
+registrants' personal details — it was not read further and nothing from it
+was retained; the permitted volumes stay on the request queue's ask.
+
 ## Not done
 
 - **Reading the remaining production reports.** Seven districts' reports or

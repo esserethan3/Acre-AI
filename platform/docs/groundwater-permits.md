@@ -665,6 +665,29 @@ quantity, and the batch-7 inventory count (90,901) differs from the map's
 two layers (102,677) because they are different views of the District's
 database, a difference recorded rather than reconciled.
 
+## Two more districts' own accounts: Hickory UWCD's PUBLIC layer and Barton Springs' monitor sites (2026-09-22, later)
+
+The locator's saved crawl records which districts link ArcGIS Online items
+from their own websites; reading those items' public data lists the layers
+they draw, and two districts' own accounts carry what the Halff host does
+not:
+
+| district | what | rows | store | carried | dropped |
+|---|---|---|---|---|---|
+| Hickory UWCD No. 1 (Mason, McCulloch, San Saba, Menard, Kimble, Concho) | the well register as the District's own 'Public' web map draws it — a layer the District named 'july2026wellsPUBLIC' (its website's all-in-one map draws the January 2026 layer of the same register) | 6,135 | `district_well_registers.json.gz`, source `hickory` | use (D&S 4,189, the District's code for domestic and stock; plugged 801; irrigation 510), formation, depth, static level as filed, casing size, type and depth, pump setting, power, lift, yield as filed, the aquifer's top, base and net thickness at the well, and the TWDB well-report number | the District's field id, the well name, the driller, the log link (which repeats the report number) |
+| Hickory UWCD No. 1 | its two water-level layers, 'Water Levels 2026' (2025 and 2026) and 'StaticWaterLevels' (2016–2023, spring and fall 2024), joined by TWDB's seven-digit well number | 110 wells on each layer; 96 with a reading, 728 readings 2016–2026; 18 printed zeros read as missing | `district_water_levels.json`, source `hickory_water_levels` | one depth to water a year (2024 keeps the fall reading with the spring beside it); the method is not stated | the per-well PDF links, the layers' own change fields |
+| Barton Springs/Edwards Aquifer CD (Hays, Travis) | its groundwater-monitoring network — the 2019 monitor-site layer the 'Monitoring Sites' web map embedded on bseacd.org draws | 82 sites (48 periodic, 34 continuous) | `district_well_registers.json.gz`, source `bseacd`, kind 'monitoring point' | state well number, monitoring type, county, aquifer code and setting, depth, filed period of record, borehole and casing, the filed range of depth to water, yield, specific capacity, drawdown and conductivity as filed | the well name, owner, contact, telephone, e-mail, address, directions, comments, and the probe, cable and access fields |
+
+The register clause now names how each district publishes — "the
+PUBLIC-named well layer of its own web map, on its own ArcGIS Online
+account" for Hickory, "the District's own monitor-site layer, drawn by the
+map its website embeds" for Barton Springs — expands Hickory's D&S code,
+and no longer says "filed no status filed" where a register files none.
+Hickory's letter in the request queue stops asking for the register and
+the water levels it now holds. What none of it is: a count, a use, a
+static level as filed or a monitoring point is not a volume, a yield or a
+supply.
+
 ## Not done
 
 - **Reading the remaining production reports.** Seven districts' reports or

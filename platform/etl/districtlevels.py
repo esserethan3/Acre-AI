@@ -90,7 +90,7 @@ def clause(lat, lon) -> str:
     dist = w["district"]
     short = ("High Plains UWCD" if dist.startswith("High Plains") else "South Plains UWCD" if dist.startswith("South Plains")
              else "Middle Pecos GCD" if dist.startswith("Middle Pecos") else "Panhandle GCD" if dist.startswith("Panhandle")
-             else "Mid-East Texas GCD" if dist.startswith("Mid-East") else dist)
+             else "Mid-East Texas GCD" if dist.startswith("Mid-East") else "Hickory UWCD" if dist.startswith("Hickory") else dist)
     change = l["depth_to_water_ft"] - f["depth_to_water_ft"]
     mi = n["km"] * 0.621371
     aq = (w.get("aquifer") or "").split(" (")[0]

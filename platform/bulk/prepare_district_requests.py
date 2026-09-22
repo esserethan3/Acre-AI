@@ -67,8 +67,8 @@ PROBED = {
         "not_asked": "well locations",
         "ask": "the permit register and reported production, which the map does not carry"},
     "Hickory Underground Water Conservation District No. 1": {
-        "held": "rainfall at the District's gauges (its published layers)",
-        "not_asked": "rainfall",
+        "held": "rainfall at the District's gauges (its published layers), its well register as its own 'Public' web map draws it (6,135 wells: use, formation, depth, static level and yield as filed; no volume) and its water-level layers 2016–2026, all from its own ArcGIS Online account",
+        "not_asked": "rainfall, the well register (locations, uses, construction), water-level readings",
         "ask": "the permit register and reported production, which the published layers do not carry"},
     "Blanco-Pedernales Groundwater Conservation District": {
         "held": "nothing: the well database's data route redirects to a login and was not entered",
@@ -88,13 +88,14 @@ def registers_held() -> dict:
     d = _load(REGISTERS)
     out = {}
     for key, src in ((d.get("meta") or {}).get("sources") or {}).items():
-        if key in ("prairielands", "kinney") or "SUBSET" in (src.get("meaning") or ""):
+        if key in ("prairielands", "kinney") or "SUBSET" in (src.get("meaning") or "") or "not a well register" in (src.get("meaning") or ""):
             continue  # a consultant's subset or a monitoring inventory is not the District's register
         n = src.get("wells_carried")
         conf = src.get("confidential_rows_counted_not_carried")
         out[src["district"]] = {
             "held": f"the District's well register ({n:,} wells{', ' + str(conf) + ' confidential rows counted and not carried' if isinstance(conf, int) and conf else ''}) "
-                    f"from the public well layer it publishes through its dashboard vendor ({src.get('public_evidence') or src.get('publisher')})",
+                    + (f"from its own publication ({src.get('public_evidence') or src.get('publisher')})" if str(src.get("publisher") or "").startswith("the District itself")
+                       else f"from the public well layer it publishes through its dashboard vendor ({src.get('public_evidence') or src.get('publisher')})"),
             "not_asked": "the well register (locations, uses, statuses, construction)",
             "ask": "the permit register with permitted annual volume where the District keeps one, and reported production if any is collected — neither is on the public layer"}
     return out

@@ -625,7 +625,7 @@
     "Menard",
     "San Saba"
    ],
-   "already_held": "rainfall at the District's gauges (its published layers)",
+   "already_held": "rainfall at the District's gauges (its published layers), its well register as its own 'Public' web map draws it (6,135 wells: use, formation, depth, static level and yield as filed; no volume) and its water-level layers 2016–2026, all from its own ArcGIS Online account",
    "ask": "the permit register and reported production, which the published layers do not carry",
    "letter": "records_requests/water/districts/hickory_underground_water_conservation_district_no_1_permit_register_request.txt",
    "contact_route": [

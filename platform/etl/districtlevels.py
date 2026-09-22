@@ -74,6 +74,33 @@ def nearest(lat, lon, radius_km: float = RADIUS_KM) -> dict | None:
     return {"km": round(km, 2), "well": w, "first": s[0], "last": s[-1], "readings": len(s)}
 
 
+def nearest_single(lat, lon, radius_km: float = RADIUS_KM) -> dict | None:
+    """The nearest positioned well with exactly ONE year row within the radius — read only where nearest() finds no well
+    with two or more, so a district's single-visit wells (a network snapshot, a driller's reading at completion, a
+    programme's first year) still say what was measured near a parcel, with no change claimed."""
+    d = _load()
+    if not d or lat is None or lon is None:
+        return None
+    try:
+        lat, lon = float(lat), float(lon)
+    except (TypeError, ValueError):
+        return None
+    best = None
+    for w in d.get("wells") or []:
+        if w.get("lat") is None or w.get("lon") is None or abs(w["lat"] - lat) > 0.12 or abs(w["lon"] - lon) > 0.12:
+            continue
+        s = [x for x in w.get("series") or [] if x.get("depth_to_water_ft") is not None]
+        if len(s) != 1:
+            continue
+        km = _km(lat, lon, w["lat"], w["lon"])
+        if km <= radius_km and (best is None or km < best[0]):
+            best = (km, w, s)
+    if not best:
+        return None
+    km, w, s = best
+    return {"km": round(km, 2), "well": w, "only": s[0]}
+
+
 def rollup(district: str, county, aquifer) -> dict | None:
     def _k(x):
         return "".join(ch for ch in str(x or "").lower() if ch.isalpha())
@@ -158,10 +185,64 @@ def county_clause(gcd, county, aquifer=None) -> str:
             + f". {no_position}, and a change in depth to water is not the water table under this parcel, not a yield and not a pumping figure")
 
 
+def _short(dist: str) -> str:
+    return ("High Plains UWCD" if dist.startswith("High Plains") else "South Plains UWCD" if dist.startswith("South Plains")
+            else "Middle Pecos GCD" if dist.startswith("Middle Pecos") else "Panhandle GCD" if dist.startswith("Panhandle")
+            else "Mid-East Texas GCD" if dist.startswith("Mid-East") else "Hickory UWCD" if dist.startswith("Hickory")
+            else "Headwaters GCD" if dist.startswith("Headwaters") else "Coastal Plains GCD" if dist.startswith("Coastal Plains")
+            else "Clearwater UWCD" if dist.startswith("Clearwater") else "Panola County GCD" if dist.startswith("Panola")
+            else "Southeast Texas GCD" if dist.startswith("Southeast Texas") else "Post Oak Savannah GCD" if dist.startswith("Post Oak Savannah") else dist)
+
+
+def _ident(w: dict) -> str:
+    """The well's public identifier for the clause: TWDB's state well number where it has one, else the district's own
+    id as the label names it ('the District's own well id PO-000020 …' → PO-000020), else the key's tail."""
+    if w.get("state_well_number"):
+        return str(w["state_well_number"])
+    m = re.search(r"well id (\S+)", str(w.get("label") or ""))
+    if m:
+        return m.group(1)
+    k = str(w.get("key") or "")
+    return k.split("-", 1)[1] if "-" in k else (k or "(unnumbered)")
+
+
+def single_clause(lat, lon) -> str:
+    """'; <District>'s own network well <id> (<aquifer>), N mi away, read depth to water X ft on DATE (<method>) — its
+    only reading in the District's table, so no change is read at that well' (or, for a well with one year of several
+    readings, 'in YEAR (the median of its K readings that year) — one year only …') for the nearest positioned well
+    holding ONE year row, where no well with two or more is within the radius. The county's roll-up follows only where
+    the district is not already rendered through county_clause (sitelines appends that one after this)."""
+    n = nearest_single(lat, lon)
+    if not n:
+        return ""
+    w, o = n["well"], n["only"]
+    dist = w["district"]
+    short = _short(dist)
+    mi = n["km"] * 0.621371
+    aq = (w.get("aquifer") or "").split(" (")[0]
+    ident = _ident(w)
+    n_read = o.get("readings") or 1
+    when = f"on {o['first']}" if n_read == 1 and o.get("first") and len(str(o["first"])) == 10 else f"in {o['year']}"
+    what = f"the median of its {n_read} readings that year" if n_read > 1 else (o.get("method") or "one reading")
+    depth = o["depth_to_water_ft"]
+    out = (f"; {short}'s own {'network' if n_read == 1 else 'one-year'} well {ident}{' (' + aq + ')' if aq and aq != 'not stated' else ''}, {mi:.1f} mi away, "
+           f"read depth to water {depth:.1f} ft {when} ({what}) — "
+           + ("a well read above land surface (a flowing head, carried as a negative depth); " if depth < 0 else "")
+           + ("its only reading in the District's table" if n_read == 1 else "one year only") + ", so no change is read at that well")
+    r = rollup(dist, w.get("county"), aq) if w.get("county") else None
+    if r and r["wells"] >= 3 and not county_rollups(dist, w.get("county")):
+        out += (f"; across the District's {r['wells']} {(r['aquifer'] + ' ') if r['aquifer'] and r['aquifer'] != 'not stated' else 'monitor '}wells in {r['county']} County with two or more years the median change {r['span']} "
+                f"is {'+' if r['median_change_in_depth_to_water_ft'] > 0 else ''}{r['median_change_in_depth_to_water_ft']:.1f} ft of depth to water ({r['wells_deeper']} deeper, {r['wells_shallower']} shallower)")
+    out += (f" (district network read {meta().get('retrieved')}). "
+            + ("A reading is one measured depth on one day at that well" if n_read == 1 else "A year's median is the middle of that well's readings that year, not a measurement on a named day")
+            + " — not the water table under this parcel, not a yield and not a pumping figure")
+    return out
+
+
 def clause(lat, lon) -> str:
     n = nearest(lat, lon)
     if not n:
-        return ""
+        return single_clause(lat, lon)
     w, f, l = n["well"], n["first"], n["last"]
     dist = w["district"]
     short = ("High Plains UWCD" if dist.startswith("High Plains") else "South Plains UWCD" if dist.startswith("South Plains")
@@ -169,7 +250,7 @@ def clause(lat, lon) -> str:
              else "Mid-East Texas GCD" if dist.startswith("Mid-East") else "Hickory UWCD" if dist.startswith("Hickory")
              else "Headwaters GCD" if dist.startswith("Headwaters") else "Coastal Plains GCD" if dist.startswith("Coastal Plains")
              else "Clearwater UWCD" if dist.startswith("Clearwater") else "Panola County GCD" if dist.startswith("Panola")
-             else "Southeast Texas GCD" if dist.startswith("Southeast Texas") else dist)
+             else "Southeast Texas GCD" if dist.startswith("Southeast Texas") else "Post Oak Savannah GCD" if dist.startswith("Post Oak Savannah") else dist)
     change = l["depth_to_water_ft"] - f["depth_to_water_ft"]
     mi = n["km"] * 0.621371
     aq = (w.get("aquifer") or "").split(" (")[0]

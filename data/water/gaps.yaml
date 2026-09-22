@@ -202,7 +202,9 @@ datasets:
       unfinished current year is the rest). A value is NOAA's area-weighted estimate for the county from station data,
       not a gauge: the rainfall line reads it as the county's century-long context after the nearest station's own
       record, and the drought line reads the Palmer index as the century behind the Drought Monitor's quarter-century,
-      with the 1950s drought of record in it.
+      with the 1950s drought of record in it. Each county also carries the NCEI climate division that holds it (by
+      centroid, as NCEI's table assigns), and the division's Standardized Precipitation Index at seven time scales
+      since 1895 — a division-scale figure, said so, beside the county's own.
   ghcn_cocorahs_gauges:
     state: NOT_APPLICABLE
     why: >

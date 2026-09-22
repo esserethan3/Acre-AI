@@ -691,7 +691,7 @@ stores:
     recheck_days: 30
     builder: "python3 platform/bulk/build_ghcn_precip.py"
   nclimdiv_county.json.gz:
-    source: NOAA NCEI nClimDiv county files (climdiv-pcpncy, -pdsicy, -phdicy, -pmdicy, -zndxcy) — each county's monthly precipitation and Palmer indices from 1895, the Texas rows streamed out of the national files; each county's derived facts
+    source: NOAA NCEI nClimDiv county files (climdiv-pcpncy, -pdsicy, -phdicy, -pmdicy, -zndxcy) and divisional SPI files (climdiv-sp01dv … -sp24dv) — each county's monthly precipitation and Palmer indices from 1895 and its climate division's SPI, the Texas rows streamed out of the national files; each county's and division's derived facts
     source_cadence: "monthly — NCEI replaces the files under a new date suffix early each month with the previous month added and the latest two years revised"
     basis: modeled
     recheck_days: 35

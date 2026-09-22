@@ -1614,7 +1614,7 @@
    "records": 254,
    "state": "COMPLETE",
    "gap": null,
-   "why": "NCEI's nClimDiv county files carry every one of the 254 counties \u2014 monthly precipitation and the Palmer indices (PDSI, PHDI, PMDI, Z) from January 1895 to the latest month, 33,528 county-years, 33,274 of them complete (the unfinished current year is the rest). A value is NOAA's area-weighted estimate for the county from station data, not a gauge: the rainfall line reads it as the county's century-long context after the nearest station's own record, and the drought line reads the Palmer index as the century behind the Drought Monitor's quarter-century, with the 1950s drought of record in it.\n",
+   "why": "NCEI's nClimDiv county files carry every one of the 254 counties \u2014 monthly precipitation and the Palmer indices (PDSI, PHDI, PMDI, Z) from January 1895 to the latest month, 33,528 county-years, 33,274 of them complete (the unfinished current year is the rest). A value is NOAA's area-weighted estimate for the county from station data, not a gauge: the rainfall line reads it as the county's century-long context after the nearest station's own record, and the drought line reads the Palmer index as the century behind the Drought Monitor's quarter-century, with the 1950s drought of record in it. Each county also carries the NCEI climate division that holds it (by centroid, as NCEI's table assigns), and the division's Standardized Precipitation Index at seven time scales since 1895 \u2014 a division-scale figure, said so, beside the county's own.\n",
    "next": null,
    "rendered_by": [
     "nclimdiv.py"
@@ -1622,7 +1622,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": null
+   "freshness": "FRESH"
   },
   {
    "key": "ghcn_cocorahs_gauges",

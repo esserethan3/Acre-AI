@@ -6,7 +6,10 @@ the current year through its last month against the same months' median,
 the wettest month on record) for the rainfall line, and its Palmer Drought
 Severity Index since 1895 (the latest month with NCEI's class, the share of
 months in drought, the longest spell, the record's low, the 1950s drought
-of record's low, 2011's low) for the drought line.
+of record's low, 2011's low) for the drought line — followed by the 12-
+and 24-month Standardized Precipitation Index of the NCEI climate
+division that holds the county (by its centroid, as NCEI's table assigns
+it), with McKee's classes named as such.
 
 A county value is NOAA's area-weighted estimate for the county from station
 data — never a gauge reading, never rain at a parcel, never a forecast; the
@@ -32,6 +35,7 @@ def _load() -> dict:
     with gzip.open(PATH, "rt", encoding="utf-8") as fh:
         d = json.load(fh)
     d["_by"] = {_key(c["name"]): c for c in d.get("counties", [])}
+    d["_div"] = {x["id"]: x for x in d.get("divisions", [])}
     return d
 
 
@@ -50,6 +54,13 @@ def _key(name) -> str:
 
 def record(county) -> dict | None:
     return _load()["_by"].get(_key(county)) if county else None
+
+
+def division(county) -> dict | None:
+    """The NCEI climate division holding the county (by centroid), with its SPI facts, or None."""
+    r = record(county)
+    cd = (r or {}).get("climate_division") or {}
+    return _load()["_div"].get(cd.get("id")) if cd else None
 
 
 def _ym(ym: str) -> str:
@@ -117,6 +128,22 @@ def clause_drought(county) -> str:
     dy = p.get("drought_of_record_years") or [1950, 1957]
     if dor:
         bits.append(f"the {dy[0]}s drought of record's low {_v(dor['value'])} ({_ym(dor['ym'])})" + (f" and 2011's {_v(y11['value'])} ({_ym(y11['ym'])})" if y11 else ""))
+    dv = division(county)
+    s12, s24 = (dv or {}).get("spi12") or {}, (dv or {}).get("spi24") or {}
+    if dv and s12.get("latest") and s24.get("latest"):
+        cd = r["climate_division"]
+        who = f"NCEI climate division {cd['number']}" + (f" ({cd['name'].title()})" if cd.get("name") else "")
+        l12, l24 = s12["latest"], s24["latest"]
+        sh = s12.get("share_of_months_at_or_below") or {}
+        spi = [f"12-month {_v(l12['value'])} ({l12['class']}) and 24-month {_v(l24['value'])} ({l24['class']}) in {_ym(l12['ym'])} by the McKee classes",
+               f"the 12-month index has been moderately dry or worse (−1 or below) in {sh.get('-1.0', 0) * 100:.0f}% of months since {s12['from'][:4]} and extremely dry in {sh.get('-2.0', 0) * 100:.0f}%"]
+        lo12 = s12.get("lowest")
+        if lo12:
+            spi.append(f"its lowest {_v(lo12['value'])} ({_ym(lo12['ym'])})")
+        d24, y24 = s24.get("low_in_drought_of_record"), s24.get("low_in_2011")
+        if d24 and y24:
+            spi.append(f"the 24-month index's {dy[0]}s low {_v(d24['value'])} ({_ym(d24['ym'])}) and 2011's {_v(y24['value'])} ({_ym(y24['ym'])})")
+        bits.append(f"the Standardized Precipitation Index for {who}, which holds this county: " + "; ".join(spi) + " — an index for the division's area, not the county's")
     return (head + ": " + "; ".join(bits)
             + " — a monthly index computed for the county's area from station data, with the 1950s in it; not a measurement at this parcel, not a probability, and nothing about a well, a right or a reservoir "
             + _src())

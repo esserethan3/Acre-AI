@@ -68,6 +68,19 @@ all to some, and `parcel.existing_well` is newly asserted on 145.
 the set already admitted `"Rig Supply"`, which is the same use — water produced
 to supply an oil-field operation — under the older label.
 
+**The re-stamp is done.** The corrected `SUPPLY_USES` changed stamped values, so
+every county with a well cache had to be re-stamped from that cache (no
+network). The run that followed the fix reached 131 of the 185 cached counties
+before the container restarted under it; the remaining **54** were re-stamped
+on 2026-09-21 with the change measured parcel by parcel: **277,571 parcels,
+`parcel.area_supply_well_count` rose on 91,880 (33.1%), fell on none, and 19,408
+went from no nearby supply-well evidence at all to some** — Motley 3,002 of
+4,417 parcels up, Menard 2,926 of 5,697, McMullen 1,267 of 3,746 — in 133
+seconds, no county failing. The statewide index was then rebuilt with
+`build_index.py --stale`, which every one of the 253 counties needed anyway:
+they had all been built under an older schema, and DuckDB widens each differing
+column back to VARCHAR until the last one is redone.
+
 ## Two choices, both made by cross-validation
 
 Leave-one-out cross-validation already chose the distance power. It now also

@@ -225,5 +225,21 @@ def reclaimed_clause(name) -> str:
             f"nearby is a counterparty to negotiate with rather than a source to assume; for INDUSTRIAL water "
             f"{r['industrial_onsite']}, and {r['industrial_offsite']}. On reliability rather than permission, "
             f"{r['water_rights']}, which is why it appears in drought contingency plans — and "
-            f"{r['edwards']}. {r['no_register_located']}, so nothing here says whether any particular plant's "
-            f"effluent could be contracted (TCEQ, read {r['read']})")
+            f"{r['edwards']}. {_register_sentence(r)} (TCEQ, read {r['read']})")
+
+
+def _register_sentence(r: dict) -> str:
+    """Whether a register of GRANTED authorisations is held. It is not, until
+    the records request in docs/reclaimed-water-request.md is answered and
+    imported; when it is, reclaimedauth appends the documented authorisations
+    that reach the point, and this sentence must stop saying none is held."""
+    try:
+        import reclaimedauth                                             # local, no cycle
+        if reclaimedauth.held():
+            m = reclaimedauth.meta()
+            return (f"TCEQ's list of granted Chapter 210 authorisations, as answered to a records request "
+                    f"(received {m.get('received') or 'undated'}), IS held, and the documented authorisations "
+                    f"that reach this point by the provider's permit or PWS id follow")
+    except Exception:                                                   # a broken store must not take the line down
+        pass
+    return f"{r['no_register_located']}, so nothing here says whether any particular plant's effluent could be contracted"

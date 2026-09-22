@@ -71,6 +71,8 @@ import envscreen                                                           # noq
 import oilgas                                                              # noqa: E402
 import aquifergeology                                                      # noqa: E402
 import bgpz                                                                # noqa: E402
+import reclaimedauth                                                       # noqa: E402
+import prismnormals                                                        # noqa: E402
 import pwssources
 import pwswells                                                              # noqa: E402
 import evaporation                                                          # noqa: E402
@@ -2250,7 +2252,11 @@ def rainfall_line(r: dict) -> str | None:
     cty = r.get("parcel.county")
     where = f" for the band the centroid falls in{' in ' + str(cty) + ' County' if _named(cty) else ''}"
     return (f"mean annual precipitation about {n['inches']} in — the 1981–2010 normal (NRCS/PRISM, {vint}){where}; a 30-year average for a "
-            "one-inch band, not a measurement at this parcel and not this year's rain (the drought line says this week)")
+            "one-inch band, not a measurement at this parcel and not this year's rain (the drought line says this week)"
+            # The current normal period, the grid rather than bands, and the months
+            # beside the year (prismnormals.py). Both periods are reported; a normal
+            # that moved between them is information, not an error to reconcile.
+            + prismnormals.clause(lat, lon, band_in=n.get("inches")))
 
 
 def springs_line(r: dict) -> str | None:
@@ -2834,7 +2840,12 @@ def outfalls_line(r: dict) -> str | None:
             # A plant with a stated design flow next door invites the inference that its
             # effluent could be a supply. It is a separate instrument and a separate
             # question, so the line answers it rather than leaving it to be assumed.
-            + wateruse.reclaimed_clause(cty))
+            + wateruse.reclaimed_clause(cty)
+            # And where TCEQ's list of GRANTED authorisations is held -- it is not,
+            # until the records request in docs/reclaimed-water-request.md is answered
+            # and imported -- the documented authorisations that reach this point, by
+            # the provider's permit or its PWS id, never by name.
+            + reclaimedauth.clause(lat, lon, pwsids=[a.get("pwsid") for a in (pwsarea.areas_at(lat, lon) or [])]))
     if not hit["nearest"]:
         return f"wastewater outfalls: no TCEQ-mapped permitted outfall within {hit['searched_m'] / 1609.344:,.0f} mi{where} {tail}"
     o, m = hit["nearest"]["outfall"], hit["nearest"]["m"]

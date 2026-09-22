@@ -191,7 +191,7 @@ def _short(dist: str) -> str:
             else "Mid-East Texas GCD" if dist.startswith("Mid-East") else "Hickory UWCD" if dist.startswith("Hickory")
             else "Headwaters GCD" if dist.startswith("Headwaters") else "Coastal Plains GCD" if dist.startswith("Coastal Plains")
             else "Clearwater UWCD" if dist.startswith("Clearwater") else "Panola County GCD" if dist.startswith("Panola")
-            else "Southeast Texas GCD" if dist.startswith("Southeast Texas") else "Post Oak Savannah GCD" if dist.startswith("Post Oak Savannah") else "Sutton County UWCD" if dist.startswith("Sutton County") else dist)
+            else "Southeast Texas GCD" if dist.startswith("Southeast Texas") else "Post Oak Savannah GCD" if dist.startswith("Post Oak Savannah") else "Sutton County UWCD" if dist.startswith("Sutton County") else "Sandy Land UWCD" if dist.startswith("Sandy Land") else dist)
 
 
 def _ident(w: dict) -> str:
@@ -250,7 +250,7 @@ def clause(lat, lon) -> str:
              else "Mid-East Texas GCD" if dist.startswith("Mid-East") else "Hickory UWCD" if dist.startswith("Hickory")
              else "Headwaters GCD" if dist.startswith("Headwaters") else "Coastal Plains GCD" if dist.startswith("Coastal Plains")
              else "Clearwater UWCD" if dist.startswith("Clearwater") else "Panola County GCD" if dist.startswith("Panola")
-             else "Southeast Texas GCD" if dist.startswith("Southeast Texas") else "Post Oak Savannah GCD" if dist.startswith("Post Oak Savannah") else "Sutton County UWCD" if dist.startswith("Sutton County") else dist)
+             else "Southeast Texas GCD" if dist.startswith("Southeast Texas") else "Post Oak Savannah GCD" if dist.startswith("Post Oak Savannah") else "Sutton County UWCD" if dist.startswith("Sutton County") else "Sandy Land UWCD" if dist.startswith("Sandy Land") else dist)
     change = l["depth_to_water_ft"] - f["depth_to_water_ft"]
     mi = n["km"] * 0.621371
     aq = (w.get("aquifer") or "").split(" (")[0]
@@ -279,7 +279,7 @@ def clause(lat, lon) -> str:
         span = f"over {sum(x.get('readings') or 1 for x in n['well']['series'])} dated readings"
     else:
         read = f"read depth to water {f['depth_to_water_ft']:.1f} ft in {f['year']} and {l['depth_to_water_ft']:.1f} ft in {l['year']}"
-        span = f"over {n['readings']} {'winter ' if dist.startswith(('High Plains', 'South Plains')) else 'yearly '}readings"
+        span = f"over {n['readings']} {'winter ' if dist.startswith(('High Plains', 'South Plains', 'Sandy Land')) else 'yearly '}readings"
     ident = w.get("state_well_number") or (w.get("label") if w.get("label") else "(unnumbered)")
     out = (f"; {short}'s own {'annual-report-tabulated monitor' if quarterly else 'spring-and-fall-read monitor' if seasonal else 'monthly-read monitor' if monthly else 'telemetered monitor' if telemetry else 'measured' if field else 'observation'} well {ident}"
            f"{' (' + aq + ')' if aq else ''}, {mi:.1f} mi away, {read} — the water table there "

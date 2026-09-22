@@ -2452,6 +2452,221 @@ def scuwcd() -> tuple[list[dict], dict]:
     return wells_out, meta
 
 
+# ---------------------------------------------------------------- Sandy Land UWCD: the Well Depth Measurement Sheet in its annual reports
+SLUWCD = "Sandy Land Underground Water Conservation District"
+SLUWCD_PAGE = "https://www.sandylandwater.com/"
+SLUWCD_RAW = os.path.join(ROOT, "data", "water", "raw", "sluwcd")
+SLUWCD_REPORTS = {  # report year → (url on the District's own site, sha256 when first read, pages)
+    2018: ("https://www.sandylandwater.com/wp-content/uploads/2019/06/Annual-Report-2018.pdf", "6f5fd38e7b46", 41),
+    2019: ("https://www.sandylandwater.com/wp-content/uploads/2020/03/Annual-Report-2019.pdf", "fc2a7dfb79b4", 42),
+    2020: ("https://www.sandylandwater.com/wp-content/uploads/2021/12/Annual-Report-2020.pdf", "23d677aed18c", 41),
+    2021: ("https://www.sandylandwater.com/wp-content/uploads/2022/02/Annual-Report-2021.pdf", "f11cb353fd9f", 42),
+    2022: ("https://www.sandylandwater.com/wp-content/uploads/2023/03/Annual-Report-2022.pdf", "2053c1adcfb7", 42),
+    2023: ("https://www.sandylandwater.com/wp-content/uploads/2024/03/Annual-Report-2023.pdf", "4a3bc1abe60f", 42),
+    2024: ("https://www.sandylandwater.com/wp-content/uploads/2025/02/Annual-Report-2024.pdf", "ea7846095828", 43),
+    2025: ("https://www.sandylandwater.com/wp-content/uploads/2026/02/Annual-Report-2025.pdf", "0a57271d6979", 43),
+}
+SLUWCD_COLUMN_REACH_CHARS = 6.0  # a value stands on the year column whose header centre is nearest, within this many characters
+_SL_TITLE = re.compile(r"Comparing\s+(\d{4})\s+and\s+(\d{4})\s*Measurements")
+_SL_ROW = re.compile(r"^\s*(\d{2}-\d{2}-\d{3})\s+(.*?)\s*$")
+_SL_NUM = re.compile(r"\d+\.\d+")
+
+
+def sluwcd_document(year: int) -> tuple[dict, str]:
+    """The District's annual report for a year — the PDF its own site serves, fetched once into SLUWCD_RAW, hashed, its
+    layout text extracted with pdftotext (the 2025 report's extract is the production-report fetcher's where that
+    registry already holds it)."""
+    import hashlib  # noqa: PLC0415
+    import subprocess  # noqa: PLC0415
+    url, sha_first, pages_first = SLUWCD_REPORTS[year]
+    os.makedirs(SLUWCD_RAW, exist_ok=True)
+    pdf = os.path.join(SLUWCD_RAW, f"annual_report_{year}.pdf")
+    txt = pdf[:-4] + ".txt"
+    side = pdf + ".sha256.json"
+    doc = {"year": year, "label": f"{year} Annual Report", "url": url, "linked_from": f"{SLUWCD_PAGE} (the site's media listing)", "sha256_when_first_read": sha_first, "pages_when_first_read": pages_first}
+    if not os.path.exists(txt):
+        reg_txt = None
+        if os.path.exists(SETGCD_REGISTRY):
+            with open(SETGCD_REGISTRY, encoding="utf-8") as fh:
+                for d in json.load(fh).get("documents", []):
+                    if d.get("url") == url and d.get("text_path") and os.path.exists(os.path.join(ROOT, d["text_path"])):
+                        reg_txt = (os.path.join(ROOT, d["text_path"]), d)
+        if reg_txt:
+            with open(reg_txt[0], encoding="utf-8", errors="replace") as fh:
+                text = fh.read()
+            with open(txt + ".part", "w", encoding="utf-8") as fh:
+                fh.write(text)
+            os.replace(txt + ".part", txt)
+            with open(side + ".part", "w", encoding="utf-8") as fh:
+                json.dump({"sha256": reg_txt[1].get("sha256"), "bytes": reg_txt[1].get("bytes"), "pages": reg_txt[1].get("pages"), "from": "the production-report fetcher's registry"}, fh)
+            os.replace(side + ".part", side)
+        else:
+            if not (os.path.exists(pdf) and os.path.getsize(pdf) > 0):
+                blob = _get(url)
+                with open(pdf + ".part", "wb") as fh:
+                    fh.write(blob)
+                os.replace(pdf + ".part", pdf)
+            subprocess.run(["pdftotext", "-layout", pdf, txt], check=True, timeout=600)
+    if os.path.exists(pdf):
+        with open(pdf, "rb") as fh:
+            blob = fh.read()
+        info = subprocess.run(["pdfinfo", pdf], capture_output=True, text=True, timeout=120).stdout
+        m = re.search(r"^Pages:\s+(\d+)", info, re.M)
+        rec = {"sha256": hashlib.sha256(blob).hexdigest(), "bytes": len(blob), "pages": int(m.group(1)) if m else None}
+        with open(side + ".part", "w", encoding="utf-8") as fh:
+            json.dump(rec, fh)
+        os.replace(side + ".part", side)
+    with open(side, encoding="utf-8") as fh:
+        rec = json.load(fh)
+    doc.update({"sha256": rec.get("sha256"), "bytes": rec.get("bytes"), "pages": rec.get("pages"), "pdf_retained": os.path.exists(pdf),
+                "same_document_as_first_read": (None if not sha_first or not rec.get("sha256") else str(rec["sha256"]).startswith(sha_first))})
+    with open(txt, encoding="utf-8", errors="replace") as fh:
+        return doc, fh.read()
+
+
+def sluwcd_parse(text: str) -> tuple[list[dict], dict]:
+    """The 'Well Depth Measurement Sheet — Comparing YYYY and YYYY Measurements' in a Sandy Land UWCD annual report: a
+    row is the state well number, the land-survey section (a number, or 'Block …, PSL') and up to two depths, one under
+    each year's column; each page repeats a header naming the two years, whose centres in the layout text set the
+    columns, and a depth stands on the year whose centre is nearest (within six characters) — else it is unassigned
+    and counted. A well printed with no depth is in the network and unmeasured both years, counted. Returns the rows
+    and the counts (with the two years the title names)."""
+    counts: dict = {"title_found": False, "years": None, "rows": 0, "values_read": 0, "rows_without_a_value": 0, "values_unassigned": 0, "duplicate_wells": 0, "header_lines": 0}
+    lines = text.split("\n")
+    t = next((i for i, ln in enumerate(lines) if _SL_TITLE.search(ln)), None)
+    if t is None:
+        return [], counts
+    m = _SL_TITLE.search(lines[t])
+    assert m is not None
+    y1, y2 = int(m.group(1)), int(m.group(2))
+    counts["title_found"], counts["years"] = True, [y1, y2]
+    cols: list[tuple[int, float]] = []
+    rows: list[dict] = []
+    seen: set[str] = set()
+    started = False
+    for ln in lines[t + 1:]:
+        s = ln.strip()
+        if not s or re.fullmatch(r"\d{1,3}", s) or s.startswith("\f") and not s.strip("\f"):
+            continue
+        hy = [(int(h.group()), (h.start() + h.end()) / 2.0) for h in re.finditer(r"\b(?:%d|%d)\b" % (y1, y2), ln)]
+        r = _SL_ROW.match(ln)
+        if not r and len(hy) == 2 and hy[0][0] == y1 and hy[1][0] == y2:
+            cols = hy
+            counts["header_lines"] += 1
+            continue
+        if not r:
+            if re.search(r"Well\s+Depth\s+Measurement|Well\s+Number|Section|Measurement|Well\s+Section|Number\s+Number", ln):
+                continue
+            if started:
+                break
+            continue
+        started = True
+        swn = r.group(1).replace("-", "")
+        if swn in seen:
+            counts["duplicate_wells"] += 1
+            continue
+        seen.add(swn)
+        counts["rows"] += 1
+        vals = [(float(v.group()), (v.start() + v.end()) / 2.0) for v in _SL_NUM.finditer(ln)]
+        section = _SL_NUM.sub("", r.group(2)).strip()
+        depths: dict[int, float] = {}
+        for v, c in vals:
+            ds = sorted((abs(c - cc), yy) for yy, cc in cols) if cols else []
+            if ds and ds[0][0] <= SLUWCD_COLUMN_REACH_CHARS and ds[0][1] not in depths:
+                depths[ds[0][1]] = round(v, 2)
+                counts["values_read"] += 1
+            else:
+                counts["values_unassigned"] += 1
+        if not depths:
+            counts["rows_without_a_value"] += 1
+        rows.append({"state_well_number": swn, "section": section, "depths": depths})
+    return rows, counts
+
+
+def sluwcd() -> tuple[list[dict], dict]:
+    """Sandy Land UWCD (Yoakum County; Ogallala) measures the wells of its water-level monitoring network each January
+    and/or February and prints, in every annual report, a Well Depth Measurement Sheet comparing the year's depths with
+    the year before's, well by state well number with its land-survey section. The 2018–2025 reports on the District's
+    own site give 2017–2025; a year printed in two reports (this year's, and the next year's 'last year' column) is
+    compared, the report of the measurement's own year kept where they differ, and the disagreement recorded. The 2023
+    report is a scan without a text layer and is refused; its year is in the 2024 report's first column."""
+    gwdb = {}
+    try:
+        import pyarrow.parquet as pq  # noqa: PLC0415
+        t = pq.read_table(os.path.join(ROOT, "data", "gwdb", "wells.parquet"), columns=["well", "lat", "lon", "land_elev_ft", "county", "aquifer"])
+        gwdb = {r["well"]: r for r in t.to_pylist()}
+    except Exception:
+        gwdb = {}
+    docs, refused = [], []
+    by_well: dict[str, dict] = {}
+    printed: dict[tuple[str, int], list[tuple[int, float]]] = {}
+    sections: dict[str, dict[int, str]] = {}
+    for year in sorted(SLUWCD_REPORTS):
+        doc, text = sluwcd_document(year)
+        rows, counts = sluwcd_parse(text)
+        if not counts["title_found"]:
+            why = ("the report is a scan with no text layer (its pages are images), so its sheet is not read; the year's depths are the 2024 report's first column"
+                   if len(text.strip()) < 200 else "the report prints no Well Depth Measurement Sheet the reader recognises")
+            refused.append({**doc, "why": why})
+            continue
+        docs.append({**doc, "sheet_years": counts["years"], "rows": counts["rows"], "values_read": counts["values_read"], "rows_without_a_value": counts["rows_without_a_value"],
+                     "values_unassigned": counts["values_unassigned"], "duplicate_wells": counts["duplicate_wells"], "header_lines": counts["header_lines"]})
+        for r in rows:
+            sections.setdefault(r["state_well_number"], {})[year] = r["section"]
+            for y, v in r["depths"].items():
+                printed.setdefault((r["state_well_number"], y), []).append((year, v))
+    agree, disagree = 0, []
+    for (swn, y), prints in printed.items():
+        prints.sort()
+        own = [v for ry, v in prints if ry == y]
+        v = own[0] if own else prints[0][1]
+        if len(prints) > 1:
+            if all(abs(p[1] - prints[0][1]) < 0.005 for p in prints):
+                agree += 1
+            else:
+                disagree.append({"state_well_number": swn, "year": y, "printed": [{"report": ry, "depth_to_water_ft": pv} for ry, pv in prints], "kept": v,
+                                 "kept_from": f"the {y} report" if own else f"the {prints[0][0]} report (the earliest print)"})
+        by_well.setdefault(swn, {})[y] = {"depth": v, "reports": [ry for ry, _ in prints]}
+    wells_out = []
+    county_tally: dict[str, int] = {}
+    for swn in sorted(by_well):
+        g = gwdb.get(swn) or {}
+        elev = g.get("land_elev_ft")
+        series = []
+        measurements = []
+        for y in sorted(by_well[swn]):
+            v = by_well[swn][y]["depth"]
+            series.append({"year": y, "depth_to_water_ft": v, "level_ft_msl": round(elev - v, 2) if elev is not None else None, "readings": None, "first": None, "last": None,
+                           "saturated_thickness_ft": None, "method": None, "water_use": None, "remark": None,
+                           "source": "the District's " + " and ".join(f"{ry} report" for ry in by_well[swn][y]["reports"])})
+            measurements.append({"date": str(y), "depth_to_water_ft": v, "printed_in": by_well[swn][y]["reports"]})
+        sec = sections.get(swn, {})
+        latest_section = sec[max(sec)] if sec else None
+        county = g.get("county")
+        county_tally[county or "(none)"] = county_tally.get(county or "(none)", 0) + 1
+        wells_out.append({"district": SLUWCD, "state_well_number": swn, "key": swn, "state_well_number_from": "the sheet's 'Well Number' column (TWDB's state well number with its hyphens)", "label": None,
+                          "county": county, "county_from": "TWDB GWDB, by state well number" if county else "not in the GWDB",
+                          "aquifer": g["aquifer"] if g.get("aquifer") and g["aquifer"] != "Unassigned" else "not stated",
+                          "aquifer_from": "TWDB GWDB, by state well number" if g.get("aquifer") and g["aquifer"] != "Unassigned" else "the sheet names no aquifer and the GWDB row's is Unassigned" if g.get("aquifer") else "the sheet names no aquifer and the well is not in the GWDB",
+                          "lat": g.get("lat"), "lon": g.get("lon"), "coordinates": "TWDB GWDB, by state well number" if g.get("lat") is not None else "none printed and none in the GWDB",
+                          "altitude_ft": elev, "base_of_aquifer_depth_ft": None, "measuring_point_ft": None, "well_depth_ft": None,
+                          "section": latest_section, "section_from": "the sheet's 'Section Number' column (the land-survey section the well is in; a block and survey where the sheet prints one)",
+                          "series_kind": "one reading a year — the winter depth to water (feet) the District's Well Depth Measurement Sheet prints for the well (read each January and/or February, the sheet gives no date or method)",
+                          "series": series, "measurements": measurements})
+    years = sorted({y for w in by_well.values() for y in w})
+    meta = {"service": f"{SLUWCD_PAGE} — each year's annual report (PDF, from the site's media listing), its 'Well Depth Measurement Sheet' comparing the year's winter depths with the year before's",
+            "documents": docs, "reports_read": [d["label"] for d in docs], "reports_refused": refused,
+            "wells": len(wells_out), "wells_with_a_position": sum(1 for w in wells_out if w["lat"] is not None), "wells_in_the_gwdb": sum(1 for w in wells_out if gwdb.get(w["state_well_number"])),
+            "readings": sum(len(w["series"]) for w in wells_out), "measurements": sum(len(w["measurements"]) for w in wells_out), "years": [years[0], years[-1]] if years else None,
+            "years_printed_twice": {"agree": agree, "disagree": len(disagree)}, "reprint_disagreements": disagree,
+            "wells_by_county": county_tally, "wells_by_years_held": {str(k): v for k, v in sorted(__import__("collections").Counter(len(w["series"]) for w in wells_out).items())},
+            "public_evidence": "the District's own website (sandylandwater.com) serves each year's annual report as a PDF from its media library; read without login",
+            "dropped_fields": ["nothing — the sheet prints the state well number, the land-survey section and the two years' depths, no name of any kind"],
+            "measurement": "depth to water in feet as the sheet prints it, one reading a year (the District reads the network each January and/or February; the sheet gives no date, no method and no elevation); a well printed without a depth is in the network and unmeasured that year; a year printed in two reports is compared and the report of its own year kept",
+            "county": "TWDB GWDB, by state well number (Yoakum County); a well not in the GWDB stands under its number with no position"}
+    return wells_out, meta
+
+
 def build(only: str | None = None) -> dict:
     wells, parts = [], {}
     held = {}
@@ -2562,6 +2777,13 @@ def build(only: str | None = None) -> dict:
     elif held:
         wells.extend(x for x in held["wells"] if x["district"].startswith("Sutton County"))
         parts.update({k: v for k, v in held["meta"]["sources"].items() if k.startswith("scuwcd")})
+    if not only or only == "sluwcd":
+        w, m = sluwcd()
+        wells.extend(w)
+        parts["sluwcd_well_depth_sheets"] = m
+    elif held:
+        wells.extend(x for x in held["wells"] if x["district"].startswith("Sandy Land"))
+        parts.update({k: v for k, v in held["meta"]["sources"].items() if k.startswith("sluwcd")})
     # County × aquifer roll-up of the change over each well's own span.
     roll: dict[str, dict] = {}
     for w in wells:
@@ -2585,19 +2807,19 @@ def build(only: str | None = None) -> dict:
     rollup.sort(key=lambda r: (r["district"], r["county"] or "", r["aquifer"]))
     meta = {"version": "district-water-levels-1", "built": _dt.date.today().isoformat(), "retrieved": _dt.date.today().isoformat(),
             "sources": parts, "wells": len(wells), "districts": sorted({w["district"] for w in wells}),
-            "series_note": "HPWD, SPUWCD and PGCD rows are one reading a year (HPWD's in winter, its years before 2016 from the history table behind its public map, marked as such; PGCD states no month); Middle Pecos rows are a calendar year's median of near-daily telemetry, with the count and dates; Mid-East Texas rows are dated field readings (most wells one, filed by the driller at completion), a year's median where a year has several, with the measurer and method words; Hickory rows are one reading a year from the District's own layers (spring or fall, the method not stated); Headwaters rows are the year's median of the District's monthly static levels from its history sheets (readings counted, depth from the sheet's surface elevation) with the current month from its monthly table; Brazos Valley rows are a year's median of the District's dated field readings from its 2020–21 workbook and its 2022–2025 dashboard screenshots (OCR'd, checked against the workbook), every dated reading kept under measurements, no position published; Coastal Plains rows are a year's median of the monthly depths the District's own monitor-well report prints (2005 onward, with the report's positions, casing, depth and slotting), every dated reading kept under measurements — Clearwater UWCD's rows are year medians of the readings its annual report tabulates (quarterly, monthly at some wells, daily at the wells it or TWDB monitors continuously), every dated reading kept; Panola County GCD's rows are year medians of the monthly depths its annual reports' tables print (2017, 2023 and 2024 read from the text layer; the other years' tables printed as pictures, a scan or without identifiers and refused), every monthly reading kept and dated to its month; Southeast Texas GCD's rows are year medians of the spring and fall static levels its annual reports tabulate (2019–2025, depth below land surface from the measuring point and its height, the method kept), every dated reading kept; Post Oak Savannah GCD's rows are the one 2023 reading per well its Well Monitoring Network Annual Summary prints (the District's own id, position, date, depth, method and aquifer), a snapshot of the network and not a history; Sutton County UWCD's rows are year medians of the monthly depths the water-level table in its annual reports prints (2016–2018 and 2020; feet below ground level, the District's own elevations), every month kept and dated to its month, a month without a reading kept as the mark printed",
+            "series_note": "HPWD, SPUWCD and PGCD rows are one reading a year (HPWD's in winter, its years before 2016 from the history table behind its public map, marked as such; PGCD states no month); Middle Pecos rows are a calendar year's median of near-daily telemetry, with the count and dates; Mid-East Texas rows are dated field readings (most wells one, filed by the driller at completion), a year's median where a year has several, with the measurer and method words; Hickory rows are one reading a year from the District's own layers (spring or fall, the method not stated); Headwaters rows are the year's median of the District's monthly static levels from its history sheets (readings counted, depth from the sheet's surface elevation) with the current month from its monthly table; Brazos Valley rows are a year's median of the District's dated field readings from its 2020–21 workbook and its 2022–2025 dashboard screenshots (OCR'd, checked against the workbook), every dated reading kept under measurements, no position published; Coastal Plains rows are a year's median of the monthly depths the District's own monitor-well report prints (2005 onward, with the report's positions, casing, depth and slotting), every dated reading kept under measurements — Clearwater UWCD's rows are year medians of the readings its annual report tabulates (quarterly, monthly at some wells, daily at the wells it or TWDB monitors continuously), every dated reading kept; Panola County GCD's rows are year medians of the monthly depths its annual reports' tables print (2017, 2023 and 2024 read from the text layer; the other years' tables printed as pictures, a scan or without identifiers and refused), every monthly reading kept and dated to its month; Southeast Texas GCD's rows are year medians of the spring and fall static levels its annual reports tabulate (2019–2025, depth below land surface from the measuring point and its height, the method kept), every dated reading kept; Post Oak Savannah GCD's rows are the one 2023 reading per well its Well Monitoring Network Annual Summary prints (the District's own id, position, date, depth, method and aquifer), a snapshot of the network and not a history; Sutton County UWCD's rows are year medians of the monthly depths the water-level table in its annual reports prints (2016–2018 and 2020; feet below ground level, the District's own elevations), every month kept and dated to its month, a month without a reading kept as the mark printed; Sandy Land UWCD's rows are one winter reading a year from the Well Depth Measurement Sheets in its 2018–2025 annual reports (2017–2025; a year printed in two reports compared, the report of its own year kept)",
             "readings": sum(len(w["series"]) for w in wells),
             "is_not": "a measured water level at one well on one day a year — not a yield, not pumping, not a permit, and a change at a "
                       "well is not a change at any parcel; the county roll-up is a median over the District's own wells",
             "retention": "state well numbers are TWDB's public keys and are kept; district well ids, permit numbers, owners, measurers' names and comment "
-                         "fields are dropped at the row (Brazos Valley's wells stand under opaque keys; Clearwater's unnumbered columns under their table position, its report's owner names never read; Panola County's wells under the District's own well ids, which its table prints in place of any name; Southeast Texas's technician column dropped at the row; Post Oak Savannah's wells under the District's own ids, its summary printing no name — its 2024 and 2025 inventories, which print owners' names, are not read; Sutton County's wells under their state well numbers, the table's OWNER column never read)",
+                         "fields are dropped at the row (Brazos Valley's wells stand under opaque keys; Clearwater's unnumbered columns under their table position, its report's owner names never read; Panola County's wells under the District's own well ids, which its table prints in place of any name; Southeast Texas's technician column dropped at the row; Post Oak Savannah's wells under the District's own ids, its summary printing no name — its 2024 and 2025 inventories, which print owners' names, are not read; Sutton County's wells under their state well numbers, the table's OWNER column never read; Sandy Land's sheets print no name — the state well number, the land-survey section and the depths)",
             "access": "public ArcGIS REST services, a public item, and the PDFs, workbook and screenshot zips a district's own website links, read without login; counts checked against the service's own count where one is served"}
     return {"meta": meta, "rollup": rollup, "wells": wells}
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--only", choices=["hpwd", "spuwcd", "mpgcd", "pgcd", "metgcd", "hickory", "hgcd", "bvgcd", "cpgcd", "cuwcd", "pcgcd", "setgcd", "posgcd", "scuwcd"])
+    ap.add_argument("--only", choices=["hpwd", "spuwcd", "mpgcd", "pgcd", "metgcd", "hickory", "hgcd", "bvgcd", "cpgcd", "cuwcd", "pcgcd", "setgcd", "posgcd", "scuwcd", "sluwcd"])
     ap.add_argument("--out", default=OUT)
     a = ap.parse_args()
     d = build(a.only)

@@ -81,6 +81,24 @@ datasets:
       Re-read on each refresh (the portal updates daily); read the portal's springs and stream sites and
       rain gauges (18 and 85 sites) as their own datasets where they carry a record USGS does not; the
       15-minute sensors are counted, not carried.
+  district_level_wells:
+    state: PARTIAL
+    gap: acquisition
+    why: >
+      The districts' OWN water-level networks, read where a district publishes them (batches 9, 12, 13,
+      16, 20): High Plains UWCD's observation wells and its 1976-to-date history, Panhandle GCD's and
+      South Plains UWCD's observation wells, Middle Pecos GCD's monitor wells, Mid-East Texas GCD's water
+      levels, Hickory UWCD's 2016–2026 levels and Headwaters GCD's three history sheets and monthly table
+      (61 wells, 1967–2026). 6,889 wells with a series; the year rows are the districts' readings folded
+      at the district's own cadence (a daily recorder's year, a monthly sheet's median, a field visit), so
+      a well is counted once whatever its record length. Counted here for the first time on 2026-09-22
+      (the store had been rendered on the levels line since batch 12 but never counted in this matrix).
+      TWDB's GWDB levels are a separate column: a district well the GWDB also holds is in both.
+    next: >
+      Read the next district network whose public service, page or sheet carries readings (the Halff
+      dashboards' 'Wells with Water Levels' layers carry ids and positions only — the readings behind
+      their charts are not served); ask, through the request queue, for the networks that are only
+      charted.
   district_production_units:
     state: PARTIAL
     gap: acquisition

@@ -2,14 +2,14 @@
  "meta": {
   "version": "water-gaps-2",
   "built": "2026-09-22",
-  "datasets": 105,
+  "datasets": 106,
   "by_state": {
-   "NOT_APPLICABLE": 35,
+   "NOT_APPLICABLE": 36,
    "MEASURE": 33,
    "COMPLETE": 21,
    "PARTIAL": 16
   },
-  "stores_on_disk": 114,
+  "stores_on_disk": 115,
   "stores_no_module_reads": [
    "county_coverage.json",
    "gam_grids.json",
@@ -1551,6 +1551,24 @@
    "reaches_a_reader": true,
    "reaches_readers_through": null,
    "freshness": "UNDECLARED"
+  },
+  {
+   "key": "twdb_recorder_wells",
+   "label": "TWDB's automated water-level recorder wells (Water Data for Texas: hourly readings folded to daily highs; the well's county as the site records it, else its position)",
+   "store": "twdb_recorder_wells.json.gz",
+   "counties": 126,
+   "records": 406,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "TWDB's automated recorder network (Water Data for Texas) is 408 wells in 126 counties \u2014 305 active \u2014 placed where the Board and 23 co-operating entities (districts, USGS, a university, two cities) chose to install a datalogger; a county without one has no recorder, which is a fact about the network. The GWDB's measured wells (gwdb_levels, 254 counties) are the statewide layer; this column is the hourly network beside it, each well's whole record folded to days.\n",
+   "next": null,
+   "rendered_by": [
+    "twdbrecorders.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": "FRESH"
   },
   {
    "key": "district_rainfall_tables",

@@ -29,9 +29,9 @@ from collections import Counter
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PATH = os.path.join(ROOT, "data", "water", "district_well_registers.json")
 MILE_KM = 1.609344
-SHORT = {"Middle Pecos Groundwater Conservation District": "Middle Pecos GCD",
-         "Prairielands Groundwater Conservation District": "Prairielands GCD",
-         "Kinney County Groundwater Conservation District": "Kinney County GCD"}
+def short(district: str) -> str:
+    return (district.replace("Drainage and Groundwater Conservation District", "DGCD").replace("Groundwater Conservation District", "GCD")
+            .replace("Underground Water Conservation District", "UWCD").replace(" No. 1", "").strip())
 
 
 @functools.lru_cache(maxsize=1)
@@ -121,26 +121,28 @@ def clause(lat, lon) -> str:
         return ""
     m = meta()
     read = m.get("retrieved") or "an undated read"
-    # One sentence per publication present, nearest publication first.
+    # One sentence per publication present (a district's own register, a consultant's subset and a monitoring network are
+    # three publications even where two name the same district), nearest publication first.
     order, groups = [], {}
     for km, w in near:
-        d = w["district"]
-        if d not in groups:
-            order.append(d)
-            groups[d] = []
-        groups[d].append((km, w))
+        key = (w["district"], "monitoring" if w.get("kind") in ("monitoring point", "rain gauge") else w.get("kind") or "registered well")
+        if key not in groups:
+            order.append(key)
+            groups[key] = []
+        groups[key].append((km, w))
     parts = []
-    for d in order:
-        rows = groups[d]
-        short = SHORT.get(d, d)
+    for key in order:
+        d, kind = key
+        rows = groups[key]
+        sh = short(d)
         km, w = rows[0]
         mi = km * 0.621371
         wells = [x for _, x in rows if x.get("kind") != "rain gauge"]
         gauges = [x for _, x in rows if x.get("kind") == "rain gauge"]
-        if d.startswith("Kinney"):
+        if kind == "monitoring":
             kinds = Counter(x.get("monitoring_type") or "untyped" for x in wells)
             kind_words = ", ".join(f"{n} {k.lower()}" for k, n in kinds.most_common(3))
-            s = (f"; {short}'s monitoring network (a DRAFT view published by an ArcGIS Online account that is not the District's, read {read}) "
+            s = (f"; {sh}'s monitoring network (a DRAFT view published by an ArcGIS Online account that is not the District's, read {read}) "
                  f"places {len(wells)} static-level {'point' if len(wells) == 1 else 'points'}"
                  + (f" ({kind_words})" if wells else "") + (f" and {len(gauges)} rain gauge{'s' if len(gauges) != 1 else ''}" if gauges else "")
                  + f" within 1 mi — nearest {mi:.2f} mi away ({_well_words(w)}); the network says where the District reads, and carries no reading here")
@@ -149,23 +151,24 @@ def clause(lat, lon) -> str:
             use_words = ", ".join(f"{n} {_low(u)}" for u, n in uses.most_common(3))
             active = sum(1 for x in wells if _low(x.get("status")) == "active")
             out_of_use = sum(1 for x in wells if _low(x.get("status")) in ("plugged", "capped", "abandoned", "inactive", "not drilled"))
-            if d.startswith("Prairielands"):
-                head = (f"; a consultant-published subset of {short}'s register (105 points on ArcGIS Online whose selection the item does not state, "
+            subset = kind == "registered well (consultant-published subset)"
+            if subset:
+                head = (f"; a consultant-published subset of {sh}'s register (105 points on ArcGIS Online whose selection the item does not state, "
                         f"read {read}) places {len(wells)} {'well' if len(wells) == 1 else 'wells'} within 1 mi")
             else:
-                head = f"; {short}'s own well register (the public well layer behind its dashboard, read {read}) places {len(wells)} {'well' if len(wells) == 1 else 'wells'} within 1 mi"
+                head = f"; {sh}'s own well register (the public well layer behind its dashboard, read {read}) places {len(wells)} {'well' if len(wells) == 1 else 'wells'} within 1 mi"
             s = head + f" — {use_words}; {active} filed active, {out_of_use} plugged, capped, abandoned, inactive or never drilled — nearest {mi:.2f} mi away ({_well_words(w)})"
-            r = rollup(d, "county", w.get("county")) if w.get("county") and not d.startswith("Prairielands") else None
+            r = rollup(d, "county", w.get("county")) if w.get("county") and not subset else None
             if r and r["wells"] >= 10:
                 top = list(r["by_use"].items())[:2]
                 s += (f"; the register holds {r['wells']:,} wells across the whole of {r['name']} County, "
                       + " and ".join(f"{n:,} {_low(u)}" for u, n in top) + " among them"
                       + (f", median filed depth {r['median_depth_ft']:,.0f} ft over the {r['wells_with_depth']:,} with one" if r.get("median_depth_ft") else ""))
-            if d.startswith("Prairielands"):
+            if subset:
                 s += " — not the District's register and not a count of its wells"
         parts.append(s)
     out = "".join(parts)
-    if any(not d.startswith("Kinney") for d in order):
+    if any(kind != "monitoring" for _, kind in order):
         out += (". A register says which wells and what for, never how much: it carries no permitted volume and no pumping, a filed static level is "
                 "not a dated measurement, and a count of wells is not a capacity, a yield or an allocation")
     return out

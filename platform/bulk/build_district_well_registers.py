@@ -86,6 +86,49 @@ SOURCES = {
                      "layer": PR, "item": "fdd20d2bd46e4935974b850829578aed", "meaning": "a consultant-published SUBSET of the District's register: 105 points whose selection the item does not state"},
     "kinney": {"district": "Kinney County Groundwater Conservation District", "publisher": "ArcGIS Online account u06364ARC (a view titled DRAFT; not the District's account)",
                "layer": KC, "item": "3df99b639d0145fb976db1a1f1cfb81f", "meaning": "the monitoring network (static-level wells and rain gauges): an inventory of where readings are taken, not the readings"},
+    # The Halff GMS server (below): read only where the district's own public page loads the service or the district labelled it Public.
+    "brewster": {"district": "Brewster County Groundwater Conservation District", "gms": True, "layer": "https://gisservices.halff.com/ags/rest/services/BrewsterCountyGCD/Brewster_Wells_PROD/MapServer/7",
+                 "evidence": "the service's own 'Wells for Search public' layer (7), the District's public variant of its register (1,182 of 1,185 rows; the three it holds back are not on it)"},
+    "brush_country": {"district": "Brush Country Groundwater Conservation District", "gms": True, "layer": "https://gisservices.halff.com/ags/rest/services/BrushCountryGCD/BrushCountryGCD_Wells_Prod_Public/MapServer/3",
+                      "evidence": "a service the District labelled Public (BrushCountryGCD_Wells_Prod_Public), loaded by brushcountrygcd.halff.com/Map/Public"},
+    "cow_creek": {"district": "Cow Creek Groundwater Conservation District", "gms": True, "layer": "https://gisservices.halff.com/ags/rest/services/CowCreekGCD/CowCreekGCD_Wells_PROD/MapServer/3",
+                  "evidence": "loaded by the District's public map page cowcreekgcd.halff.com/Map/Public"},
+    "duval": {"district": "Duval County Groundwater Conservation District", "gms": True, "layer": "https://gisservices.halff.com/ags/rest/services/DuvalGCD/DuvalGCD_Wells_Prod/MapServer/5",
+              "evidence": "loaded by the District's public map page duvalgcd.halff.com/Map/Public, which the District's website links"},
+    "evergreen": {"district": "Evergreen Underground Water Conservation District", "gms": True, "layer": "https://gisservices.halff.com/ags/rest/services/EUWCD/EUWCD_Wells_PROD/MapServer/3",
+                  "evidence": "loaded by the District's public map page euwcd.halff.com/Map/Public, which the District's website links"},
+    "fayette": {"district": "Fayette County Groundwater Conservation District", "gms": True, "layer": "https://gisservices.halff.com/ags/rest/services/FayetteGCD/FayetteGCD_Wells_PROD/MapServer/6",
+                "evidence": "loaded by the District's public map page fcgcd.halff.com/Map/Public, which the District's website links"},
+    "lost_pines": {"district": "Lost Pines Groundwater Conservation District", "gms": True, "layer": "https://gisservices.halff.com/ags/rest/services/LostPinesGCD/LostPinesGCD_Wells_Prod/MapServer/3",
+                   "evidence": "loaded by the District's public map page lostpinesgcd.halff.com/Map/Public, which the District's website links"},
+    "mid_east_texas": {"district": "Mid-East Texas Groundwater Conservation District", "gms": True, "layer": "https://gisservices.halff.com/ags/rest/services/METGCD/METGCD_Wells_PROD/MapServer/0",
+                       "evidence": "loaded by the District's public map page metgcd.halff.com/Map/Public, which the District's website links"},
+    "middle_trinity": {"district": "Middle Trinity Groundwater Conservation District", "gms": True, "layer": "https://gisservices.halff.com/ags/rest/services/MTGCD/MTGCD_Wells_PROD/MapServer/2",
+                       "evidence": "loaded by the District's public map page mtgcd.halff.com/Map/Public, which the District's website links; the layer's own Confidential flag is honoured (its '- Secure' twins are not read)"},
+    "north_plains": {"district": "North Plains Groundwater Conservation District", "gms": True, "layer": "https://gisservices.halff.com/ags/rest/services/NorthPlainsGCD/NorthPlainsGCD_PROD/MapServer/14",
+                     "evidence": "loaded by the District's public map page npgcd.halff.com/Map/Public, which the District's website links; the 'Winter Water Level Well?' layer is the register with the District's winter-measurement flag beside it, and its Confidential flag is honoured"},
+    "northern_trinity": {"district": "Northern Trinity Groundwater Conservation District", "gms": True, "layer": "https://gisservices.halff.com/ags/rest/services/NTGCD/NTGCD_Wells_Prod/MapServer/6",
+                         "evidence": "loaded by the District's public map page ntgcd.halff.com/Map/Public, which the District's website links"},
+    "panhandle": {"district": "Panhandle Groundwater Conservation District", "gms": True, "layer": "https://gisservices.halff.com/ags/rest/services/PanhandleGCD/PanhandleGCD_Wells_PROD/MapServer/3",
+                  "evidence": "loaded by the District's public map page panhandlegcd.halff.com/Map/Public (the District's ArcGIS Online Public Map, read for its observation network, is a second publication of the same register)"},
+    "panola": {"district": "Panola County Groundwater Conservation District", "gms": True, "layer": "https://gisservices.halff.com/ags/rest/services/PCGCD/PCGCD_Wells_Prod_Public/MapServer/0",
+               "evidence": "a service the District labelled Public (PCGCD_Wells_Prod_Public), loaded by the District's public map page pcgcd.halff.com/Map/Public, which the District's website links"},
+    "post_oak_savannah": {"district": "Post Oak Savannah Groundwater Conservation District", "gms": True, "layer": "https://gisservices.halff.com/ags/rest/services/POSGCD/POSGCD_Wells_PROD/MapServer/2",
+                          "evidence": "the service's own 'All Wells Data Public' layer (2), the District's public variant, loaded by posgcd.halff.com/Map/Public, which the District's website links"},
+    "prairielands_register": {"district": "Prairielands Groundwater Conservation District", "gms": True, "layer": "https://gisservices.halff.com/ags/rest/services/Prairielands/Prairielands_Wells_PROD/MapServer/3",
+                              "evidence": "loaded by the District's public map page prairielandsgcd.halff.com/Map/Public, which the District's website links — the District's own register, beside which the consultant's 105-point subset (above) is kept as a subset",
+                              "meaning": "the District's well register (\"Wells for Search\")"},
+    "pecan_valley": {"district": "Pecan Valley Groundwater Conservation District", "gms": "coded", "layer": "https://gisservices.halff.com/ags/rest/services/PVGCD/PVGCD_Wells_PROD/MapServer/4",
+                     "companions": {"WellUseId": ("https://gisservices.halff.com/ags/rest/services/PVGCD/PVGCD_Wells_PROD/MapServer/0", "WellUse"),
+                                    "WellStatusId": ("https://gisservices.halff.com/ags/rest/services/PVGCD/PVGCD_Wells_PROD/MapServer/2", "WellStatus"),
+                                    "WellTypeId": ("https://gisservices.halff.com/ags/rest/services/PVGCD/PVGCD_Wells_PROD/MapServer/3", "WellType"),
+                                    "AquiferId": ("https://gisservices.halff.com/ags/rest/services/PVGCD/PVGCD_Wells_PROD/MapServer/7", "Aquifer"),
+                                    "Exempt": ("https://gisservices.halff.com/ags/rest/services/PVGCD/PVGCD_Wells_PROD/MapServer/5", "Exempt")},
+                     "evidence": "loaded by the District's public map page pvgcd.halff.com/Map/Public; the 'All Wells' layer's codes are decoded by the service's own 'Wells by …' and 'For Search' layers"},
+    "rusk": {"district": "Rusk County Groundwater Conservation District", "gms": True, "layer": "https://gisservices.halff.com/ags/rest/services/RCGCD/RCGCD_Wells_PROD19/MapServer/0",
+             "evidence": "loaded by the District's public map page rcgcd.halff.com/Map/Public (the page also loads a 'Well Owners' service, which is not read)"},
+    "reeves": {"district": "Reeves County Groundwater Conservation District", "gms": True, "layer": "https://gisservices.halff.com/ags/rest/services/Reeves/Reeves_Wells_PROD_Public/MapServer/0",
+               "evidence": "a service the District labelled Public (Reeves_Wells_PROD_Public), loaded by the District's public map page reevescountygcd.halff.com/Map/Public"},
 }
 
 MP_DROP = ["DistrictId", "LegacyId", "WellName", "Address", "ParcelId", "PropertyAreaAc", "DistanceNearestPropLine", "OwnerId", "LandOwnerId", "OperatorId",
@@ -171,6 +214,14 @@ def _swn(v) -> tuple[str | None, str | None]:
 def _edit(info: dict):
     e = (info.get("editingInfo") or {}).get("dataLastEditDate")
     return _dt.datetime.fromtimestamp(e / 1000, _dt.timezone.utc).date().isoformat() if e else None
+
+
+def _county_of(lon: float, lat: float):
+    try:
+        import county_shapes  # noqa: E402  (platform/bulk)
+        return county_shapes.county_of(lon, lat)
+    except Exception:  # noqa: BLE001
+        return None
 
 
 def _county_index() -> dict[int, str]:
@@ -328,6 +379,172 @@ def kinney(spec: dict) -> tuple[list[dict], dict]:
     return rows, meta
 
 
+# ---------------------------------------------------------------- the Halff GMS server: one vendor, many districts' registers
+# gisservices.halff.com hosts a folder per district with a <District>_Wells map service whose "Wells for Search" layer
+# carries the register's words (use, status, aquifer, county, exempt) beside its construction fields and the owner,
+# address and parcel identity the row is filed under. A service is read ONLY where the district's own public
+# dashboard page (<district>.halff.com/Map/Public) loads it, or where the district labelled the service or layer
+# Public; the evidence is recorded per source. The identity fields are dropped at the row as everywhere else.
+HALFF = "https://gisservices.halff.com/ags/rest/services"
+GMS_FIELDS = {  # source field → store field; a field a layer lacks is simply absent
+    "TwdbSwn": "state_well_number", "StateGridCell": "state_grid_cell", "Exempt": "exempt", "Monitoring": "monitoring", "WellType": "well_type",
+    "WellStatus": "status", "Aquifer": "aquifer", "County": "county", "WellUse": "use", "Latitude": "lat", "Longitude": "lon", "Elevation": "elevation_ft",
+    "Depth": "depth_ft", "CasingSize": "casing_size_in", "PumpDepth": "pump_depth_ft", "PumpSize": "pump_size", "PumpType": "pump_type",
+    "MaxCapacity": "max_capacity_gpm", "PumpCapacity": "pump_capacity_gpm", "ProductionRate": "production_rate_gpm_as_filed",
+    "StaticLevel": "static_level_ft", "CasingHeight": "casing_height_ft", "StateWellReport": "sdr_report_number", "PluggingReport": "plugging_report_number",
+    "ApplicationDate": "application_year", "DrillingStartDate": "drilling_start_year", "CompletionDate": "completion_year", "PluggingDate": "plugging_year",
+    "WellReport": "well_report_filed", "Meter": "meter_as_filed", "Approved": "approved_as_filed", "WellCategory": "well_category", "PermitType": "permit_type",
+    "WaterLevelProgram": "water_level_program", "HasWaterLevels": "has_water_levels", "CoordinateSource": "coordinate_source",
+    "WinterWaterLevelWellStatus": "winter_water_level_well", "CasingDepth": "casing_depth_ft",
+    # Panola's own schema on its Public service
+    "StateWellNumber": "state_well_number", "WellUseType": "use", "SourceAquifer": "aquifer", "Monitored": "monitoring", "ArtesianWell": "artesian_as_filed",
+    "DateEntered": "entered_year", "DiaGreaterThan30in": "diameter_over_30_in_as_filed", "PWSNumber": "pws_id"}
+GMS_DROP = ["Id", "OBJECTID", "ESRI_OID", "DistrictId", "DistrictIdStr", "WellDistrictId", "WellId", "IdNotPK", "LegacyId", "WellName", "Address", "City", "State", "Zip",
+            "ParcelId", "PropertyAreaAc", "DistanceNearestPropLine", "Owner", "OwnerId", "LandOwner", "LandOwnerId", "Operator", "OperatorId", "Driller", "DrillerId",
+            "PumpInstaller", "PumpInstallerId", "Plugger", "PluggerId", "CompanyName", "LastName", "FirstName", "Comments", "Notes", "ConstructionNotes", "MeterId",
+            "ApplicationType", "ElevationSource", "XCoord", "YCoord", "Position", "Shape", "SHAPE", "SecondaryUses", "PermitId", "GeoFiftyFeet", "GeoQuarterMile", "LastUpdate",
+            "WellID", "LegacyWellID", "RegistrationID", "GlobalID", "OwnerID", "PropertyOwnerID", "AggregateID", "ParcelID", "WellAddress", "GeneralNotes", "Northing", "Easting",
+            "MeasurePoint", "WinterWaterLevelWellStatusId", "WellStatusId", "WellUseId", "AquiferId", "CountyId", "PermitID", "DisplayId", "Note"]
+
+
+def halff_gms(spec: dict) -> tuple[list[dict], dict]:
+    feats, info, expected = _rows(spec["layer"])
+    names = [f["name"] for f in info.get("fields") or []]
+    conf_field = "Confidential" if "Confidential" in names else None
+    rows, confidential, swn_notes, unmapped = [], 0, Counter(), sorted(n for n in names if n not in GMS_FIELDS and n not in GMS_DROP)
+    by_position = 0
+    for f in feats:
+        a, g = f["attributes"], f.get("geometry") or {}
+        if conf_field and a.get(conf_field) in (1, "1", "Yes", "YES", True):
+            confidential += 1
+            continue
+        r: dict = {"district": spec["district"], "kind": "registered well"}
+        for src, dst in GMS_FIELDS.items():
+            if src not in names:
+                continue
+            v = a.get(src)
+            if dst == "state_well_number":
+                r[dst], note = _swn(v)
+                if note:
+                    swn_notes[note] += 1
+            elif dst.endswith("_year"):
+                r[dst] = _year(v)
+            elif dst in ("lat", "lon", "elevation_ft"):
+                r[dst] = _num(v)
+            elif dst in ("depth_ft", "casing_size_in", "pump_depth_ft", "pump_size", "max_capacity_gpm", "pump_capacity_gpm", "production_rate_gpm_as_filed",
+                         "static_level_ft", "casing_height_ft", "casing_depth_ft"):
+                r[dst] = _pos(v)
+            elif dst in ("sdr_report_number", "plugging_report_number"):
+                r[dst] = int(v) if _pos(v) else None
+            elif dst == "has_water_levels":
+                r[dst] = bool(v) if v is not None else None
+            else:
+                t = str(v).strip() if v not in (None, "") else None
+                r[dst] = t if t and t not in ("0", "None", "Not Set") else None
+        if g.get("y") is not None:
+            r["lat"], r["lon"] = round(g["y"], 6), round(g["x"], 6)
+        if r.get("monitoring") in ("Yes", "No"):
+            r["monitoring"] = r["monitoring"] == "Yes"
+        elif r.get("monitoring") not in (True, False):
+            r["monitoring"] = None
+        # A register row with no county filed is placed in one by its position (the Census county polygons), and says so.
+        if not r.get("county") and r.get("lat") is not None and r.get("lon") is not None:
+            c = _county_of(r["lon"], r["lat"])
+            if c:
+                r["county"], r["county_by_position"] = c, True
+                by_position += 1
+        rows.append(r)
+    meta = {"layer": spec["layer"], "publisher": "the District's dashboard vendor (Halff) on the District's behalf", "meaning": spec.get("meaning") or "the District's well register",
+            "county_filled_by_position": by_position,
+            "public_evidence": spec["evidence"], "service_count": expected, "rows_read": len(feats), "wells_carried": len(rows),
+            "confidential_rows_counted_not_carried": confidential if conf_field else "the layer carries no Confidential field",
+            "data_last_edited": _edit(info), "document_title": spec.get("doc"), "dropped_fields": [n for n in names if n in GMS_DROP],
+            "fields_not_mapped": unmapped, "state_well_number_notes": dict(swn_notes),
+            "units": "not stated by the service; the field names imply feet (Depth, StaticLevel, PumpDepth, Elevation, CasingHeight), inches (CasingSize) and gallons per minute "
+                     "(MaxCapacity, PumpCapacity, ProductionRate); PumpSize's unit is not implied and is kept as printed",
+            "carries_no_volume": "no permitted-volume and no pumped-volume field; a ProductionRate is a rate filed with the well, not a metered volume"}
+    return rows, meta
+
+
+def halff_gms_coded(spec: dict) -> tuple[list[dict], dict]:
+    """A GMS service whose full layer carries codes (WellUseId, WellStatusId,
+    AquiferId, CountyId, WellTypeId, Exempt 1/2/3) and no domain, with the
+    words on companion layers keyed by the same Id — the Middle Pecos shape,
+    generalised: spec["companions"] maps a code field to the companion layer
+    that carries its word field, the word map is learned by joining on Id and
+    refused if a code names two words, a code no companion row carries stays
+    a code, and the county code is the alphabetical Texas county index,
+    checked against the companion's county words where it has any."""
+    feats, info, expected = _rows(spec["layer"])
+    by_id = {f["attributes"]["Id"]: f["attributes"] for f in feats}
+    learned: dict[str, dict] = {}
+    for code_field, (url, word_field) in spec["companions"].items():
+        rows_, _, _ = _rows(url, geometry=False)
+        m: dict = {}
+        for f in rows_:
+            a = f["attributes"]
+            c = by_id.get(a.get("Id"))
+            if not c or c.get(code_field) is None or a.get(word_field) in (None, ""):
+                continue
+            if m.get(c[code_field], a[word_field]) != a[word_field]:
+                raise SystemExit(f"{spec['district']}: {code_field} code {c[code_field]} names two words ({m[c[code_field]]!r}, {a[word_field]!r})")
+            m[c[code_field]] = a[word_field]
+        learned[code_field] = m
+    counties = _county_index()
+    for code, word in learned.get("CountyId", {}).items():
+        if counties.get(code) != word:
+            raise SystemExit(f"{spec['district']}: county code {code} is {word} on the companion and {counties.get(code)} by index")
+    names = [f["name"] for f in info.get("fields") or []]
+    conf_field = "Confidential" if "Confidential" in names else None
+    rows, confidential, swn_notes, undecoded, by_position = [], 0, Counter(), Counter(), 0
+
+    def _code(a: dict, field: str, m: dict):
+        code = a.get(field)
+        if code is None:
+            return None
+        if code in m:
+            return m[code]
+        undecoded[f"{field} code {code}"] += 1
+        return f"code {code} (undecoded by any public layer)"
+
+    for f in feats:
+        a, g = f["attributes"], f.get("geometry") or {}
+        if conf_field and a.get(conf_field) in (1, "1", "Yes", True):
+            confidential += 1
+            continue
+        swn, note = _swn(a.get("TwdbSwn"))
+        if note:
+            swn_notes[note] += 1
+        r: dict = {"district": spec["district"], "kind": "registered well", "state_well_number": swn, "state_grid_cell": a.get("StateGridCell") or None,
+                   "lat": round(g["y"], 6) if g.get("y") is not None else _num(a.get("Latitude")), "lon": round(g["x"], 6) if g.get("x") is not None else _num(a.get("Longitude")),
+                   "county": counties.get(a["CountyId"]) if a.get("CountyId") is not None else None,
+                   "aquifer": _code(a, "AquiferId", learned.get("AquiferId", {})), "use": _code(a, "WellUseId", learned.get("WellUseId", {})),
+                   "exempt": _code(a, "Exempt", learned.get("Exempt", {})), "status": _code(a, "WellStatusId", learned.get("WellStatusId", {})),
+                   "well_type": _code(a, "WellTypeId", learned.get("WellTypeId", {})), "pump_type": _code(a, "PumpTypeId", learned.get("PumpTypeId", {})),
+                   "monitoring": {1: True, 2: False}.get(a.get("Monitoring")),
+                   "elevation_ft": _num(a.get("Elevation")), "depth_ft": _pos(a.get("Depth")), "casing_size_in": _pos(a.get("CasingSize")), "pump_depth_ft": _pos(a.get("PumpDepth")),
+                   "pump_size": _pos(a.get("PumpSize")), "max_capacity_gpm": _pos(a.get("MaxCapacity")), "pump_capacity_gpm": _pos(a.get("PumpCapacity")),
+                   "production_rate_gpm_as_filed": _pos(a.get("ProductionRate")), "static_level_ft": _pos(a.get("StaticLevel")), "casing_height_ft": _pos(a.get("CasingHeight")),
+                   "sdr_report_number": int(a["StateWellReport"]) if _pos(a.get("StateWellReport")) else None, "plugging_report_number": int(a["PluggingReport"]) if _pos(a.get("PluggingReport")) else None,
+                   "application_year": _year(a.get("ApplicationDate")), "drilling_start_year": _year(a.get("DrillingStartDate")), "completion_year": _year(a.get("CompletionDate")),
+                   "plugging_year": _year(a.get("PluggingDate"))}
+        if not r["county"] and r["lat"] is not None and r["lon"] is not None:
+            c = _county_of(r["lon"], r["lat"])
+            if c:
+                r["county"], r["county_by_position"] = c, True
+                by_position += 1
+        rows.append(r)
+    meta = {"layer": spec["layer"], "companion_layers": {k: v[0] for k, v in spec["companions"].items()}, "publisher": "the District's dashboard vendor (Halff) on the District's behalf",
+            "meaning": spec.get("meaning") or "the District's well register", "public_evidence": spec["evidence"], "service_count": expected, "rows_read": len(feats), "wells_carried": len(rows),
+            "confidential_rows_counted_not_carried": confidential if conf_field else "the layer carries no Confidential field", "county_filled_by_position": by_position,
+            "codes_decoded_from": "the service's own companion layers, joined by Id; the county code is the alphabetical Texas county index, checked against the companion's county words where it carries any",
+            "code_words": {k: {str(c): w for c, w in sorted(m.items())} for k, m in learned.items()}, "codes_left_undecoded": dict(undecoded.most_common()),
+            "state_well_number_notes": dict(swn_notes), "data_last_edited": _edit(info), "dropped_fields": MP_DROP,
+            "units": "not stated by the service; the field names imply feet, inches and gallons per minute as for Middle Pecos",
+            "carries_no_volume": "no permitted-volume and no pumped-volume field"}
+    return rows, meta
+
+
 READERS = {"mpgcd": mpgcd, "prairielands": prairielands, "kinney": kinney}
 
 
@@ -372,7 +589,7 @@ def build(only: str | None = None) -> dict:
     for key, spec in SOURCES.items():
         if only and key != only:
             continue
-        got, m = READERS[key](spec)
+        got, m = (halff_gms_coded if spec.get("gms") == "coded" else halff_gms if spec.get("gms") else READERS[key])(spec)
         rows.extend(got)
         m["district"] = spec["district"]
         m["retrieved"] = _dt.date.today().isoformat()
@@ -395,14 +612,16 @@ def build(only: str | None = None) -> dict:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", choices=sorted(SOURCES))
+    ap.add_argument("--out", default=OUT, help="write elsewhere (a trial of one source into scratch)")
     a = ap.parse_args(argv)
     doc = build(a.only)
-    tmp = OUT + ".tmp"
+    out = a.out
+    tmp = out + ".tmp"
     with open(tmp, "w", encoding="utf-8") as fh:
         json.dump(doc, fh, indent=1, ensure_ascii=False)
-    os.replace(tmp, OUT)
+    os.replace(tmp, out)
     m = doc["meta"]
-    print(f"wrote {OUT}: {m['wells']:,} wells and {m['rain_gauges']} rain gauges across {len(m['districts'])} districts, {m['rollups']} roll-ups")
+    print(f"wrote {out}: {m['wells']:,} wells and {m['rain_gauges']} rain gauges across {len(m['districts'])} districts, {m['rollups']} roll-ups")
     return 0
 
 

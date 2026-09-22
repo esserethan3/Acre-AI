@@ -315,6 +315,77 @@ def mpgcd() -> tuple[list[dict], dict]:
     return wells, meta
 
 
+METGCD_SVC = "https://gisservices.halff.com/ags/rest/services/METGCD/METGCD_Wells_PROD/MapServer"
+METGCD_WELLS = f"{METGCD_SVC}/0"
+METGCD_WL = f"{METGCD_SVC}/2"
+
+
+def metgcd() -> tuple[list[dict], dict]:
+    """Mid-East Texas GCD's water-level table, on the same public map service
+    its dashboard (metgcd.halff.com/Map/Public) loads: 6,355 dated depth-to-
+    water readings on 4,509 of the District's 5,467 registered wells, each
+    reading noting who measured and how ("Measurement by driller, method
+    unspecified", "TWDB measurement by steel tape", "Measurement by District
+    via E-line"). MOST WELLS CARRY ONE READING, FILED AT DRILLING: this is a
+    register's static levels with dates, not a monitoring network, and only
+    the wells with readings in two or more years can say how the water table
+    moved. Rows are one per well-year (the year's median where a year has
+    several), with the count, the dates and the method words; a 1901 date is
+    the vendor's placeholder and is dropped; a 0 ft depth is no reading. The
+    well's state well number, position, aquifer, county and depth come from
+    the District's well layer by the table's WellId; the well's owner fields
+    are never read."""
+    import datetime
+    import statistics
+    expected = _count(METGCD_WL)
+    readings = list(_pages(METGCD_WL, "Id,CollectionDate,WaterDepth,Notes,WellId", page=2000))
+    if len(readings) != expected:
+        raise SystemExit(f"METGCD water levels: service counts {expected}, {len(readings)} read — refused")
+    by: dict[int, list] = {}
+    placeholder = zero = 0
+    for r in readings:
+        if not r.get("CollectionDate") or r.get("WaterDepth") in (None, 0, 0.0):
+            zero += r.get("WaterDepth") in (0, 0.0)
+            continue
+        d = datetime.datetime.fromtimestamp(r["CollectionDate"] / 1000, datetime.timezone.utc).date()
+        if d.year < 1930:
+            placeholder += 1
+            continue
+        by.setdefault(int(r["WellId"]), []).append((d.isoformat(), float(r["WaterDepth"]), (r.get("Notes") or "").strip().rstrip(".") or None))
+    wells_meta = {a["Id"]: a for a in _pages(METGCD_WELLS, "Id,TwdbSwn,StateGridCell,Aquifer,County,Latitude,Longitude,Elevation,Depth,Monitoring", page=2000)}
+    wells, unjoined = [], 0
+    for wid, rs in sorted(by.items()):
+        a = wells_meta.get(wid)
+        if not a or a.get("Latitude") is None:
+            unjoined += 1
+            continue
+        rs.sort(key=lambda t: (t[0], t[1]))
+        years: dict[int, list] = {}
+        for d, v, note in rs:
+            years.setdefault(int(d[:4]), []).append((d, v, note))
+        series = []
+        for y, vs in sorted(years.items()):
+            methods = sorted({note for _, _, note in vs if note})
+            series.append({"year": y, "depth_to_water_ft": round(statistics.median(v for _, v, _ in vs), 2), "readings": len(vs), "first": vs[0][0], "last": vs[-1][0],
+                           "saturated_thickness_ft": None, "method": "; ".join(methods) if methods else None, "water_use": None, "remark": None})
+        swn = str(a.get("TwdbSwn") or "").strip()
+        wells.append({"district": "Mid-East Texas Groundwater Conservation District", "state_well_number": swn if re.fullmatch(r"\d{7}", swn) else None,
+                      "county": (a.get("County") or None), "aquifer": (a.get("Aquifer") or None), "lat": a["Latitude"], "lon": a["Longitude"], "altitude_ft": _num(a.get("Elevation")),
+                      "base_of_aquifer_depth_ft": None, "measuring_point_ft": None, "well_depth_ft": _num(a.get("Depth")) or None,
+                      "series_kind": "field readings", "monitoring_as_filed": a.get("Monitoring"), "series": series})
+    multi = sum(1 for w in wells if len(w["series"]) >= 2)
+    meta = {"table": METGCD_WL, "well_layer": METGCD_WELLS, "public_evidence": "the District's public map page metgcd.halff.com/Map/Public loads this service; the District's website links the page",
+            "readings_in_table": expected, "readings_kept": sum(s["readings"] for w in wells for s in w["series"]), "placeholder_1901_dates_dropped": placeholder,
+            "zero_depths_dropped": zero, "readings_on_wells_not_in_the_well_layer": unjoined, "wells": len(wells), "wells_with_two_or_more_years": multi,
+            "years": sorted({s["year"] for w in wells for s in w["series"]}),
+            "measurement": "depth to water, feet, as the table's WaterDepth field (unit not stated by the service; the range 0–340 ft and the steel-tape and E-line notes are a depth-to-water record); "
+                           "the year row is the median of the year's readings with the count, dates and the measurer/method words the table notes",
+            "what_it_is": "a register's static levels with dates — most wells carry one reading filed by the driller at completion; the District's own E-line and TWDB's steel-tape readings are the minority and are named on the row",
+            "dropped_fields": ["CollectedBy (an e-mail address)", "the well layer's owner, address and name fields, never requested"],
+            "access": "a public map service read without login; the table checked against its own count"}
+    return wells, meta
+
+
 PGCD_SVC = "https://services6.arcgis.com/ChPzgnxamp2bOR3G/arcgis/rest/services/Panhandle_GCD_Public_Map_08_12_2026_v2_WFL1/FeatureServer"
 PGCD_OBS = f"{PGCD_SVC}/76"
 PGCD_ALL = f"{PGCD_SVC}/78"
@@ -411,6 +482,13 @@ def build(only: str | None = None) -> dict:
     elif held:
         wells.extend(x for x in held["wells"] if x["district"].startswith("Middle Pecos"))
         parts.update({k: v for k, v in held["meta"]["sources"].items() if k.startswith("mpgcd")})
+    if not only or only == "metgcd":
+        w, m = metgcd()
+        wells.extend(w)
+        parts["metgcd_water_levels"] = m
+    elif held:
+        wells.extend(x for x in held["wells"] if x["district"].startswith("Mid-East"))
+        parts.update({k: v for k, v in held["meta"]["sources"].items() if k.startswith("metgcd")})
     # County × aquifer roll-up of the change over each well's own span.
     roll: dict[str, dict] = {}
     for w in wells:
@@ -434,7 +512,7 @@ def build(only: str | None = None) -> dict:
     rollup.sort(key=lambda r: (r["district"], r["county"] or "", r["aquifer"]))
     meta = {"version": "district-water-levels-1", "built": _dt.date.today().isoformat(), "retrieved": _dt.date.today().isoformat(),
             "sources": parts, "wells": len(wells), "districts": sorted({w["district"] for w in wells}),
-            "series_note": "HPWD, SPUWCD and PGCD rows are one reading a year (HPWD's in winter; PGCD states no month); Middle Pecos rows are a calendar year's median of near-daily telemetry, with the count and dates",
+            "series_note": "HPWD, SPUWCD and PGCD rows are one reading a year (HPWD's in winter; PGCD states no month); Middle Pecos rows are a calendar year's median of near-daily telemetry, with the count and dates; Mid-East Texas rows are dated field readings (most wells one, filed by the driller at completion), a year's median where a year has several, with the measurer and method words",
             "readings": sum(len(w["series"]) for w in wells),
             "is_not": "a measured water level at one well on one day a year — not a yield, not pumping, not a permit, and a change at a "
                       "well is not a change at any parcel; the county roll-up is a median over the District's own wells",
@@ -446,7 +524,7 @@ def build(only: str | None = None) -> dict:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--only", choices=["hpwd", "spuwcd", "mpgcd", "pgcd"])
+    ap.add_argument("--only", choices=["hpwd", "spuwcd", "mpgcd", "pgcd", "metgcd"])
     ap.add_argument("--out", default=OUT)
     a = ap.parse_args()
     d = build(a.only)

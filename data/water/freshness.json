@@ -276,7 +276,7 @@
    "basis":"undeclared",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_district_water_levels.py",
-   "bytes":4192102,
+   "bytes":7048101,
    "derived":false,
    "failures":{},
    "note":"The districts measure in winter and add a column a year; the newest reading is the current year's. Pulled as pages checked against the service's own count; the inventory as count queries only.",

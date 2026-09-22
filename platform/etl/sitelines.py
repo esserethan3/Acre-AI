@@ -95,6 +95,7 @@ import entitypumpage                                                      # noqa
 import usgsgw                                                             # noqa: E402
 import wqp                                                                # noqa: E402
 import flowstats                                                          # noqa: E402
+import gaugeconditions                                                    # noqa: E402
 import springflow                                                         # noqa: E402
 import springmeasure                                                      # noqa: E402
 import districtrainfall                                                   # noqa: E402
@@ -2124,8 +2125,10 @@ def gauge_line(r: dict) -> str | None:
     """The nearest active USGS stream gauge (gauges.py, read at render time
     from the centroid: location.lat, location.lon) and its own flow record —
     the median, lowest and highest annual mean discharge over its complete
-    water years, and USGS's day-of-year statistics for normal and dry years
-    (flowstats.py). The river's measured flow at the gauge, which may not be
+    water years, USGS's day-of-year statistics for normal and dry years
+    (flowstats.py), and the latest daily mean set against them with the last
+    thirty days and the water year so far (gaugeconditions.py). The river's
+    measured flow at the gauge, which may not be
     the parcel's stream and is already appropriated to the rights TCEQ
     lists; never water available to this parcel."""
     lat, lon = r.get("location.lat"), r.get("location.lon")
@@ -2149,6 +2152,7 @@ def gauge_line(r: dict) -> str | None:
         # before the day-of-year statistics because it says so in its own words.
         body += gauges.trend_clause(g)
         body += flowstats.clause(g.get("no"), "the gauge")
+        body += gaugeconditions.clause(g.get("no"))            # WHAT IT IS DOING NOW: the latest day against the climatology just stated (gaugeconditions.py)
     else:
         body = ": active, but no complete water year of daily flow in its record, so no flow figure"
     near = r.get("parcel.stream_name")                      # the streams line's reach, so the reader can see whether the gauge sits on it

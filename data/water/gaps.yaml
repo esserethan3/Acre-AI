@@ -90,7 +90,7 @@ datasets:
       its VERIFIED 1.5 acre-feet-per-acre rule (Rule 8.3) attaches to. Most districts allocate by
       permit rather than by mapped unit, and none of the other twenty-two Halff-hosted services carries
       a unit or permit layer with a public page behind it; the rest of the state has no equivalent
-      public layer to acquire, which is a finding about publication, not about allocation.
+      public layer to acquire, which is a finding about publication, not about allocation. Headwaters GCD (Kerr County) is the tenth district: 23 years of permits, permitted and pumped (2003–2025) from the chart on its own Water Data page, and its 2025 annual report's split by aquifer with TWDB's exempt estimate.
     next: >
       Where a district's rules allocate per acre (district_rules.yaml), ask through the request queue
       for the unit or permit acreage its allowance attaches to; read any district's unit layer the

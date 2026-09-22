@@ -758,6 +758,42 @@ authorisation, and the one route that answered without it returned
 registrants' personal details — it was not read further and nothing from it
 was retained; the permitted volumes stay on the request queue's ask.
 
+
+## Headwaters GCD: twenty-three years of permits, permitted and pumped, and its monitor wells since 1966 (2026-09-22, later)
+
+Headwaters GCD (Kerr County) links six PDFs from its own Water Data page
+(hgcd.org/water-data). Two carry production and three carry water levels;
+the sixth (a desired-future-conditions tracking table, 2008–2025, with the
+GMA 9 modelled available groundwater and the District's permitted-plus-
+exempt demand) is read into nothing yet and noted below.
+
+| document | what | into | carried |
+|---|---|---|---|
+| Historic Permit and Production Totals chart | under its bars, a row per year 2003–2025 of the number of permits, the total permitted amount and the total pumped (acre-feet) | `district_production.json` (`read_headwaters`) | 23 years of `permitted_af` (with the permit count) and `reported_production_af` ('Total Pumped', the metering basis not stated on the chart; the annual report calls the same figure 'Permitted Production', so exempt wells are not in it) |
+| Annual Groundwater Report for Year 2025 | permitted volume and permitted production by aquifer (Middle Trinity, Lower Trinity) in gallons and acre-feet; TWDB's 2020 estimate of exempt-well demand; 359 permitted and an estimated 6,801 exempt wells; 246 permits by use (public water supply 151, agriculture 77, commercial 18) | `district_production.json` | aquifer rows under `permitted_af` and `reported_production_af`, the exempt estimate under `estimated_exempt_use_af` (method: TWDB's estimate, not a District measurement), the gallons beside each; checks: parts sum to totals (within 1 af), gallons agree with acre-feet at 325,851, the 2025 totals equal the chart's, the permit count equals the chart's |
+| Edwards Monitor Wells; Middle Trinity Monitor Wells (history sheets) | wells as columns (state well number, name, elevation, pump in well, aquifer code, total depth, GPS) and a row per month of (measure date, static level above sea level): 14 Edwards wells since 2006, 20 Middle Trinity wells since 1966 | `district_water_levels.json` (source `hgcd_monitor_wells`) | a year row per well: the median of the months read (count, first and last month), depth to water as the sheet's surface elevation minus the level; 6,833 monthly readings folded to 752 year rows; a cell dated after today or a level at or above the surface is a mistyped cell and is skipped and counted (13) |
+| Headwaters Monthly Observation Wells (Aug 2026) | 43 Trinity/Ellenburger and 12 Edwards wells: state well number, PIN, name/location, precinct, aquifer letter, surface elevation, the current level, depth to water, the change from the previous month, the measure date and the method | `district_water_levels.json` | the current month's reading with the District's method (electric line, sonic, satellite recorder) on every well; 26 wells only the monthly table lists get a one-reading series; coordinates from the sheets' GPS (33 wells) or TWDB's GWDB by state well number (27), the row saying which |
+
+Dropped: the well names and locations (ranch and family names) and the
+District's PIN. What a parcel in Kerr County is told: "Headwaters GCD's own
+monthly-read monitor well 5643802 (Edwards), 0.5 mi away, read depth to
+water 209.3 ft in 2011 (the median of 7 monthly readings) and 202.0 ft in
+2026 (one reading, 2026-08, electric line) — the water table there rose
+7.3 ft between those two years; across the District's 14 Edwards wells in
+Kerr County the median change 2006–2026 is +2.4 ft of depth to water … A
+year's median is the middle of that well's monthly static levels as the
+District's sheet prints them (depth from the sheet's surface elevation),
+not a measurement on a named day"; and, on the district line, "the
+district's own Historic Permit and Production Totals chart states 4,153
+acre-feet produced in 2025 … against 10,127 acre-feet permitted the same
+year — 41% of the permitted total, which is a fact about permits and
+reports, not unused water; reported production 2003–2025 ran from 2,233
+(2003) to 4,858 (2011) acre-feet, median 3,929". Not yet read: the DFC
+tracking table (MAG 14,918 af from GAM Run 21-014 against a permitted-
+plus-exempt demand of 12,942 af in 2025, and the Middle and Lower Trinity
+monitor-well averages against the 2008 baseline) — a district-level
+planning figure that belongs beside the DFC store, not in production.
+
 ## Not done
 
 - **Reading the remaining production reports.** Seven districts' reports or

@@ -622,6 +622,212 @@ def pgcd() -> tuple[list[dict], dict]:
     return wells, meta
 
 
+# ---------------------------------------------------------------- Headwaters GCD (Kerr County): its monitor-well sheets, from its own Water Data page
+HGCD = "Headwaters Groundwater Conservation District"
+HGCD_PAGE = "https://www.hgcd.org/water-data"
+HGCD_HISTORY = {"Edwards": "https://www.hgcd.org/_files/ugd/dadc16_314602fb3a1a4252a0593a5332ba744c.pdf",
+                "Middle Trinity": "https://www.hgcd.org/_files/ugd/dadc16_cb16dca80de246dc8139ca0c04f5d8cb.pdf"}
+HGCD_MONTHLY = "https://www.hgcd.org/_files/ugd/dadc16_659cfe1672d34ff996cbfb18890670d4.pdf"
+HGCD_AQUIFER_LETTERS = {"Ed": "Edwards", "Ell": "Ellenburger", "L": "Lower Trinity", "M": "Middle Trinity", "C": "commingled aquifers (as the District codes it)"}
+HGCD_METHODS = {"Sat": "satellite-telemetered recorder (the District's 'Sat')", "E-Line": "electric line", "Sonic-Dp": "sonic (depth)", "Sonic-Nm": "sonic (the District's 'Sonic-Nm')"}
+_MON = {m: i for i, m in enumerate(("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"), 1)}
+
+
+def _pdf_text(url: str) -> str:
+    """The text layer of a PDF at a URL, page by page (form-feed separated), through pdftotext -layout."""
+    import subprocess
+    import tempfile
+    blob = _get(url)
+    with tempfile.TemporaryDirectory() as td:
+        p = os.path.join(td, "doc.pdf")
+        with open(p, "wb") as fh:
+            fh.write(blob)
+        return subprocess.run(["pdftotext", "-layout", p, "-"], check=True, capture_output=True, text=True, errors="replace").stdout
+
+
+def _dms(d, m, sec) -> float:
+    return float(d) + float(m) / 60.0 + float(sec) / 3600.0
+
+
+def _hgcd_month(tok: str):
+    """'Oct-12' → (2012, 10); '10/28/12' or '05/31/2011' → (2011, 5); anything else → None."""
+    m = re.fullmatch(r"([A-Z][a-z]{2})-(\d{2})", tok)
+    if m and m.group(1) in _MON:
+        y = int(m.group(2))
+        return (1900 + y if y >= 40 else 2000 + y, _MON[m.group(1)])
+    m = re.fullmatch(r"(\d{1,2})/(\d{1,2})/(\d{2,4})", tok)
+    if m and 1 <= int(m.group(1)) <= 12:
+        y = int(m.group(3))
+        return (y if y > 100 else (1900 + y if y >= 40 else 2000 + y), int(m.group(1)))
+    return None
+
+
+def hgcd_history_sheets() -> tuple[dict[str, dict], dict]:
+    """The District's two monitor-well history sheets (Edwards; Middle Trinity), each a set of pages with the wells as
+    columns — state well number, name (dropped), elevation, pump in well, aquifer code, total depth, GPS — and a row per
+    month carrying (measure date, static level above sea level) per well. Returns {swn: well} with monthly readings."""
+    wells: dict[str, dict] = {}
+    counts = {}
+    this_year = _dt.date.today().year
+    for sheet, url in HGCD_HISTORY.items():
+        text = _pdf_text(url)
+        rows_read = rows_skipped = future_skipped = 0
+        for page in text.split("\f"):
+            lines = [l for l in page.split("\n") if l.strip()]
+            head = next((l for l in lines if l.strip().startswith("State Well")), None)
+            if not head:
+                continue
+            swns = [t.lstrip("*") for t in re.findall(r"\*?\d{5,7}", head)]
+            elev_line = next((l for l in lines if l.strip().startswith("Elevation")), "")
+            elevs = [float(x) for x in re.findall(r"(\d{3,4}) ft", elev_line)]
+            aq_line = next((l for l in lines if l.strip().startswith("AQ Code")), "")
+            aqs = re.findall(r"(\d{3} [A-Z]{4,5})", aq_line)
+            td_line = next((l for l in lines if l.strip().startswith("Total Depth")), "")
+            tds = [float(x) for x in re.findall(r"(\d{2,4}) ft", td_line)]
+            gps_line = next((l for l in lines if l.strip().startswith("GPS")), "")
+            gps = re.findall(r"(\d{2}) (\d{2}) (\d{2}\.\d) +(\d{2,3}) (\d{2}) (\d{2}\.\d)", gps_line)
+            for i, swn in enumerate(swns):
+                w = wells.setdefault(swn, {"sheet": sheet, "elevation_ft": None, "aquifer_code": None, "well_depth_ft": None, "lat": None, "lon": None, "monthly": {}})
+                if i < len(elevs) and w["elevation_ft"] is None:
+                    w["elevation_ft"] = elevs[i]
+                if i < len(aqs) and w["aquifer_code"] is None:
+                    w["aquifer_code"] = aqs[i].replace(" ", "")
+                if i < len(tds) and w["well_depth_ft"] is None:
+                    w["well_depth_ft"] = tds[i]
+                if i < len(gps) and w["lat"] is None:
+                    g = gps[i]
+                    w["lat"], w["lon"] = round(_dms(g[0], g[1], g[2]), 6), round(-_dms(g[3].lstrip("0") or "0", g[4], g[5]), 6)
+            for l in lines:
+                toks = l.split()
+                ym = _hgcd_month(toks[0]) if toks else None
+                if not ym or len(toks) != 1 + 2 * len(swns):
+                    if toks and _hgcd_month(toks[0]):
+                        rows_skipped += 1
+                    continue
+                rows_read += 1
+                for i, swn in enumerate(swns):
+                    lvl = _num(toks[2 + 2 * i])
+                    if lvl is None or lvl <= 0:
+                        continue
+                    # the reading is keyed by the well's own measure date where the cell prints one (a row label can be
+                    # mistyped — the sheet's 'Jun-31' row carries 'Jun-16' cells); a date after today is a typo and is skipped
+                    when = _hgcd_month(toks[1 + 2 * i]) or ym
+                    if when[0] > this_year:
+                        future_skipped += 1
+                        continue
+                    wells[swn]["monthly"][when] = {"year": when[0], "month": when[1], "level_ft_msl": lvl, "row_label": f"{ym[0]}-{ym[1]:02d}"}
+        counts[sheet] = {"url": url, "wells": sum(1 for w in wells.values() if w["sheet"] == sheet), "month_rows_read": rows_read, "month_rows_not_aligned_skipped": rows_skipped,
+                         "cells_dated_after_today_skipped": future_skipped}
+    return wells, counts
+
+
+def hgcd_monthly_table() -> tuple[list[dict], dict]:
+    """The District's monthly observation table (the current month): state well number, its PIN (dropped), the
+    well's name and location (dropped), precinct, aquifer letter, surface elevation, the current water level above sea
+    level, depth to water, the change from the previous month, the measure date, the previous month's level and the
+    method."""
+    text = _pdf_text(HGCD_MONTHLY)
+    month = re.search(r"([A-Z][a-z]{2})-(\d{2})\s+Headwaters Monthly", text)
+    rows, skipped = [], 0
+    pat = re.compile(r"^\s*(\d{5,7})\s+(\S+)\s+(.+?)\s+([1-4])\s+(Ed|Ell|L|M|C)\s+(\d{3,4})\s+(\d+\.\d+)\s+(\d+\.\d+)\s+(-?\d+\.\d+)\s+(\d{1,2}/\d{1,2}/\d{2,4})\s+(\d+\.\d+)\s+(\S+)\s*$")
+    for l in text.split("\n"):
+        if not re.match(r"^\s*\d{5,7}\s", l):
+            continue
+        m = pat.match(l)
+        if not m:
+            skipped += 1
+            continue
+        swn, _pin, _name, precinct, aq, elev, level, depth, change, date, prev, method = m.groups()
+        dm = re.fullmatch(r"(\d{1,2})/(\d{1,2})/(\d{2,4})", date)
+        if not dm:
+            skipped += 1
+            continue
+        y = int(dm.group(3))
+        year = y if y > 100 else 2000 + y
+        rows.append({"swn": swn, "precinct": int(precinct), "aquifer": HGCD_AQUIFER_LETTERS.get(aq, aq), "elevation_ft": float(elev), "level_ft_msl": float(level),
+                     "depth_to_water_ft": float(depth), "change_from_previous_month_ft": float(change), "date": f"{year}-{int(dm.group(1)):02d}-{int(dm.group(2)):02d}",
+                     "previous_month_level_ft_msl": float(prev), "method": HGCD_METHODS.get(method, method)})
+    meta = {"url": HGCD_MONTHLY, "month": f"{month.group(1)}-{month.group(2)}" if month else None, "wells": len(rows), "rows_not_parsed": skipped,
+            "wells_the_sheet_counts": [int(x) for x in re.findall(r"Wells monitored monthly\s+(\d+)", text)]}
+    return rows, meta
+
+
+def hgcd() -> tuple[list[dict], dict]:
+    """Headwaters GCD (Kerr County) publishes, on its own Water Data page, two monitor-well history sheets (monthly
+    static levels above sea level: Edwards wells since 2006, Middle Trinity wells since 1966) and the current month's
+    observation table (55 wells). A year row is the year's median static level, carried as depth to water from the
+    sheet's own surface elevation, with the count of months and the first and last month; the monthly table adds the
+    current month's reading (the District's method stated) to every well, and wells only it lists get a one-reading
+    series. Coordinates come from the sheets' own GPS where printed, else from TWDB's GWDB by state well number, and the
+    row says which. Well names and locations (ranch and family names) and the District's PIN are dropped."""
+    hist, hcounts = hgcd_history_sheets()
+    monthly, mmeta = hgcd_monthly_table()
+    from_gwdb = 0
+    gwdb = {}
+    try:
+        import pyarrow.parquet as pq
+        t = pq.read_table(os.path.join(ROOT, "data", "gwdb", "wells.parquet"), columns=["well", "lat", "lon", "land_elev_ft"])
+        gwdb = {r["well"]: r for r in t.to_pylist()}
+    except Exception:  # noqa: BLE001
+        gwdb = {}
+    wells_out = []
+    at_surface = elevation_disagreements = 0
+    all_swn = sorted(set(hist) | {r["swn"] for r in monthly})
+    monthly_by = {r["swn"]: r for r in monthly}
+    years_all = []
+    for swn in all_swn:
+        h = hist.get(swn) or {}
+        mrow = monthly_by.get(swn)
+        elev = h.get("elevation_ft") or (mrow["elevation_ft"] if mrow else None)
+        series = {}
+        by_year: dict[int, list[dict]] = {}
+        for (y, mo), r in sorted((h.get("monthly") or {}).items()):
+            if elev and r["level_ft_msl"] >= elev:
+                at_surface += 1  # a level at or above the sheet's own surface elevation is a mistyped cell, not a reading
+                continue
+            by_year.setdefault(y, []).append(r)
+        for y, rs in sorted(by_year.items()):
+            lv = sorted(r["level_ft_msl"] for r in rs)
+            med = lv[len(lv) // 2] if len(lv) % 2 else round((lv[len(lv) // 2 - 1] + lv[len(lv) // 2]) / 2, 2)
+            series[y] = {"year": y, "depth_to_water_ft": round(elev - med, 2) if elev else None, "level_ft_msl": med, "readings": len(rs),
+                         "first": f"{y}-{rs[0]['month']:02d}", "last": f"{y}-{rs[-1]['month']:02d}", "saturated_thickness_ft": None,
+                         "method": "the District's monthly measurement (method not stated on the history sheet)", "water_use": None, "remark": None}
+        if mrow:
+            y = int(mrow["date"][:4])
+            if y not in series:
+                row = {"year": y, "depth_to_water_ft": mrow["depth_to_water_ft"], "level_ft_msl": mrow["level_ft_msl"], "readings": 1, "first": mrow["date"][:7], "last": mrow["date"][:7],
+                       "saturated_thickness_ft": None, "method": mrow["method"], "water_use": None, "remark": None, "source": "the monthly observation table"}
+                if elev and abs(mrow["elevation_ft"] - elev) >= 0.5:
+                    # the monthly table's surface elevation differs from the history sheet's for this well; the row keeps the
+                    # table's own depth and says which elevation it was printed against
+                    row["elevation_ft"] = mrow["elevation_ft"]
+                    elevation_disagreements += 1
+                series[y] = row
+        if not series:
+            continue
+        lat, lon, coords = h.get("lat"), h.get("lon"), "the District's history sheet (GPS as printed)"
+        if lat is None and swn in gwdb and gwdb[swn].get("lat") is not None:
+            lat, lon, coords = gwdb[swn]["lat"], gwdb[swn]["lon"], "TWDB GWDB, by state well number"
+            from_gwdb += 1
+        aq = h.get("sheet") or (mrow["aquifer"] if mrow else None)  # the sheet's aquifer (Edwards / Middle Trinity), else the monthly table's letter
+        wells_out.append({"district": HGCD, "state_well_number": swn if re.fullmatch(r"\d{7}", swn) else None, "county": "Kerr", "aquifer": aq, "aquifer_code": h.get("aquifer_code"), "lat": lat, "lon": lon,
+                          "altitude_ft": elev, "base_of_aquifer_depth_ft": None, "measuring_point_ft": None, "well_depth_ft": h.get("well_depth_ft"),
+                          "coordinates": coords if lat is not None else "none printed and none in the GWDB",
+                          "precinct": mrow["precinct"] if mrow else None, "series": [series[y] for y in sorted(series)],
+                          "series_kind": "median of the District's monthly static levels (history sheet), depth from the sheet's surface elevation; the current month from the monthly table"})
+        years_all.extend(series)
+    meta = {"service": f"{HGCD_PAGE} → the Edwards and Middle Trinity monitor-well history sheets and the monthly observation table (PDF)", "sheets": hcounts, "monthly_table": mmeta,
+            "wells": len(wells_out), "wells_with_a_history": sum(1 for w in wells_out if len(w["series"]) > 1 or w["series"][0].get("readings", 1) > 1),
+            "wells_from_the_monthly_table_only": sum(1 for w in wells_out if w["state_well_number"] not in hist), "coordinates_from_gwdb": from_gwdb,
+            "years": [min(years_all), max(years_all)] if years_all else None, "readings": sum(len(w["series"]) for w in wells_out),
+            "monthly_readings_folded": sum(len(h["monthly"]) for h in hist.values()) - at_surface, "levels_at_or_above_the_surface_skipped": at_surface, "wells_whose_monthly_table_elevation_differs_from_the_sheet": elevation_disagreements,
+            "public_evidence": "the District's own website (hgcd.org) links the three PDFs from its Water Data page",
+            "dropped_fields": ["Well Name", "Monitor Well Name/Location", "HGCD PIN", "Pump in Well"],
+            "measurement": "static level in feet above mean sea level as the District prints it; depth to water is the sheet's surface elevation minus the level; a year row is the median of the months read, with the count",
+            "county": "Kerr (the District is Kerr County)"}
+    return wells_out, meta
+
+
 def build(only: str | None = None) -> dict:
     wells, parts = [], {}
     held = {}
@@ -676,6 +882,13 @@ def build(only: str | None = None) -> dict:
     elif held:
         wells.extend(x for x in held["wells"] if x["district"].startswith("Hickory"))
         parts.update({k: v for k, v in held["meta"]["sources"].items() if k.startswith("hickory")})
+    if not only or only == "hgcd":
+        w, m = hgcd()
+        wells.extend(w)
+        parts["hgcd_monitor_wells"] = m
+    elif held:
+        wells.extend(x for x in held["wells"] if x["district"].startswith("Headwaters"))
+        parts.update({k: v for k, v in held["meta"]["sources"].items() if k.startswith("hgcd")})
     # County × aquifer roll-up of the change over each well's own span.
     roll: dict[str, dict] = {}
     for w in wells:
@@ -699,19 +912,19 @@ def build(only: str | None = None) -> dict:
     rollup.sort(key=lambda r: (r["district"], r["county"] or "", r["aquifer"]))
     meta = {"version": "district-water-levels-1", "built": _dt.date.today().isoformat(), "retrieved": _dt.date.today().isoformat(),
             "sources": parts, "wells": len(wells), "districts": sorted({w["district"] for w in wells}),
-            "series_note": "HPWD, SPUWCD and PGCD rows are one reading a year (HPWD's in winter, its years before 2016 from the history table behind its public map, marked as such; PGCD states no month); Middle Pecos rows are a calendar year's median of near-daily telemetry, with the count and dates; Mid-East Texas rows are dated field readings (most wells one, filed by the driller at completion), a year's median where a year has several, with the measurer and method words; Hickory rows are one reading a year from the District's own layers (spring or fall, the method not stated)",
+            "series_note": "HPWD, SPUWCD and PGCD rows are one reading a year (HPWD's in winter, its years before 2016 from the history table behind its public map, marked as such; PGCD states no month); Middle Pecos rows are a calendar year's median of near-daily telemetry, with the count and dates; Mid-East Texas rows are dated field readings (most wells one, filed by the driller at completion), a year's median where a year has several, with the measurer and method words; Hickory rows are one reading a year from the District's own layers (spring or fall, the method not stated); Headwaters rows are the year's median of the District's monthly static levels from its history sheets (readings counted, depth from the sheet's surface elevation) with the current month from its monthly table",
             "readings": sum(len(w["series"]) for w in wells),
             "is_not": "a measured water level at one well on one day a year — not a yield, not pumping, not a permit, and a change at a "
                       "well is not a change at any parcel; the county roll-up is a median over the District's own wells",
             "retention": "state well numbers are TWDB's public keys and are kept; district well ids, permit numbers, owners and comment "
                          "fields are dropped at the row",
-            "access": "public ArcGIS REST services and a public item, read without login; counts checked against the service's own count"}
+            "access": "public ArcGIS REST services, a public item and the PDFs a district's own website links, read without login; counts checked against the service's own count where one is served"}
     return {"meta": meta, "rollup": rollup, "wells": wells}
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--only", choices=["hpwd", "spuwcd", "mpgcd", "pgcd", "metgcd", "hickory"])
+    ap.add_argument("--only", choices=["hpwd", "spuwcd", "mpgcd", "pgcd", "metgcd", "hickory", "hgcd"])
     ap.add_argument("--out", default=OUT)
     a = ap.parse_args()
     d = build(a.only)

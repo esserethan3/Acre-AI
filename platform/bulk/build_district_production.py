@@ -825,6 +825,135 @@ COUNTY_NOTE = {n: ("the District is one county, so a district total is also that
                    "pumping (exempt wells are estimated or excluded, and the county may hold other authorities)" if len(c) == 1 else
                    f"the District spans {len(c)} counties and publishes district totals only; nothing here is split by county")
                for n, c in COUNTIES.items()}
+# ---------------------------------------------------------------- Headwaters GCD (Kerr County): the chart of permits, permitted and pumped, and the annual groundwater report
+HW = "Headwaters Groundwater Conservation District"
+AF_PER_GALLON = 1.0 / 325851.0
+
+
+def _hw_src(rec: dict, title: str, table: str) -> dict:
+    """The source record with the document's own title in place of the website's link text ('Download the … here.')."""
+    src = _src(rec, 1, table)
+    src["title"], src["link_text"] = title, rec.get("label")
+    return src
+
+
+def _hw_rows(text: str) -> dict[str, list[str]]:
+    """The four labelled rows under the chart: 'Year ->', 'Number of Permits', 'Total Permitted Amt', 'Total Pumped'."""
+    rows = {}
+    for label in ("Year ->", "Number of Permits", "Total Permitted Amt", "Total Pumped"):
+        m = re.search(r"^\s*" + re.escape(label) + r"\s+(.+?)\s*$", text, re.M)
+        if m:
+            rows[label] = m.group(1).split()
+    return rows
+
+
+def read_headwaters() -> tuple[list[dict], list[dict], list[str]]:
+    """Two documents the District's Water Data page links. The 'Historic Permit and Production Totals' chart prints,
+    under its bars, a row per year of the number of permits, the total permitted amount and the total pumped
+    (acre-feet, the chart's axis), 2003 to the latest year. The 'Annual Groundwater Report' for the latest year prints
+    the permitted volume and the permitted production by aquifer (Middle Trinity, Lower Trinity) in gallons and
+    acre-feet, TWDB's estimate of exempt-well demand, and the counts of permitted and exempt wells and of permits by
+    use. The chart's latest year is checked against the report's totals; the report's aquifer rows are checked to sum
+    to its totals; the gallons are checked against the acre-feet at 325,851 gallons per acre-foot."""
+    out, used, notes = [], [], []
+    chart = next((r for r in _docs(HW) if "historic permit and production" in (r.get("label") or "").lower()), None)
+    annual = next((r for r in _docs(HW) if "annual groundwater report" in (r.get("label") or "").lower()), None)
+    chart_years: dict[int, dict] = {}
+    if chart:
+        pages = _pages(chart)
+        rows = _hw_rows(pages[0]) if pages else {}
+        if len(rows) == 4 and len({len(v) for v in rows.values()}) == 1:
+            for y, n, permitted, pumped in zip(rows["Year ->"], rows["Number of Permits"], rows["Total Permitted Amt"], rows["Total Pumped"]):
+                year = int(y)
+                chart_years[year] = {"permits": int(_fx(n)), "permitted": _fx(permitted), "pumped": _fx(pumped)}
+                out.append(obs(HW, year, "district", "TOTAL", "permitted_af", _fx(permitted), "permitted (the District's 'Total Permitted Amt' for the year, as its chart prints it)", "acre-feet (the chart's axis, ACRE FEET)",
+                               _hw_src(chart, "Historic Permit and Production Totals chart", "Total Permitted Amt"), permits=int(_fx(n)),
+                               period="the year as the chart labels it (calendar or permit year not stated)"))
+                out.append(obs(HW, year, "district", "TOTAL", "reported_production_af", _fx(pumped), "reported — 'Total Pumped' as the District's chart prints it (metering basis not stated; the annual report calls the same figure 'Permitted Production', so exempt wells are not in it)", "acre-feet (the chart's axis, ACRE FEET)",
+                               _hw_src(chart, "Historic Permit and Production Totals chart", "Total Pumped"),
+                               period="the year as the chart labels it (calendar or permit year not stated)"))
+            used.append({"label": chart["label"], "url": chart["url"], "doc_id": chart["doc_id"], "year": None, "page": 1,
+                         "checks": {"years": [min(chart_years), max(chart_years)], "rows_aligned": True, "years_read": len(chart_years)}})
+        else:
+            notes.append(f"{chart['label']}: the four labelled rows under the chart were not found aligned ({ {k: len(v) for k, v in rows.items()} })")
+    else:
+        notes.append("no 'historic permit and production totals' document is registered for the District")
+    if annual:
+        text = "\f".join(_pages(annual))
+        ym = re.search(r"Annual Groundwater Report for Year (\d{4})", text)
+        year = int(ym.group(1)) if ym else None
+        checks = {}
+        if year:
+            def grab(label: str):
+                m = re.search(r"^\s*" + re.escape(label) + r"\s+(" + NUM + r")\s+(" + NUM + r")\s*$", text, re.M)
+                return (_fx(m.group(1)), _fx(m.group(2))) if m else None
+            # permitted volume by aquifer, then the total; exempt estimate; permitted production by aquifer, then the total
+            perm_mt, perm_lt, perm_tot = grab("Middle Trinity Aquifer"), grab("Lower Trinity Aquifer"), grab("Total Permitted")
+            prod_tot = grab("Total Permitted Production")
+            # the second 'Middle/Lower Trinity Aquifer' pair (permitted production) follows the 'Permitted Production' heading
+            tail = text[text.find("Permitted Production"):] if "Permitted Production" in text else ""
+            def grab2(label: str):
+                m = re.search(r"^\s*" + re.escape(label) + r"\s+(" + NUM + r")\s+(" + NUM + r")\s*$", tail, re.M)
+                return (_fx(m.group(1)), _fx(m.group(2))) if m else None
+            prod_mt, prod_lt = grab2("Middle Trinity Aquifer"), grab2("Lower Trinity Aquifer")
+            exm = re.search(r"provided by the\s+(" + NUM + r")\s+(" + NUM + r")", text)  # the TWDB exempt-demand row: gallons, acre-feet
+            ex = (_fx(exm.group(1)), _fx(exm.group(2))) if exm else None
+            demand = re.search(r"Total Permitted plus Exempt current\s+(" + NUM + r")\s+(" + NUM + r")", text)
+            wells_perm = re.search(r"Total number of Permitted Wells\s+(" + NUM + r")", text)
+            wells_ex = re.search(r"Total number of Exempt Wells \(estimate\)\s+(" + NUM + r")", text)
+            permits = {}
+            for k in ("Public Water Supply System", "Agriculture", "Commercial"):
+                pm = re.search(rf"{k} Permits\s+({NUM})", text)
+                if pm:
+                    permits[k] = _fx(pm.group(1))
+            permits_total = re.search(r"Total Number of Permits\s+(" + NUM + r")", text)
+            period = "the report's year (calendar basis not stated; the same totals as the chart's year)"
+            title = f"Annual Groundwater Report for Year {year}"
+            src_p = _hw_src(annual, title, "Current Water Demands for Kerr County — Permitted Volume")
+            src_x = _hw_src(annual, title, "Current Water Demands for Kerr County — Estimated Exempt Well Demands")
+            src_q = _hw_src(annual, title, "Permitted Production")
+            for cat, pair in (("Middle Trinity", perm_mt), ("Lower Trinity", perm_lt)):
+                if pair:
+                    out.append(obs(HW, year, "aquifer", cat, "permitted_af", pair[1], "permitted (the District's permitted volume by aquifer, as its annual report prints it)", "acre-feet (gallons printed beside)", src_p, gallons_as_printed=pair[0], row_kind="major", period=period))
+            if perm_tot:
+                out.append(obs(HW, year, "district", "TOTAL", "permitted_af", perm_tot[1], "permitted (the District's 'Total Permitted' volume, as its annual report prints it)", "acre-feet (gallons printed beside)", src_p,
+                               gallons_as_printed=perm_tot[0], permits=int(_fx(permits_total.group(1))) if permits_total else None, permitted_wells=int(_fx(wells_perm.group(1))) if wells_perm else None, period=period))
+            if ex:
+                out.append(obs(HW, year, "district", "TOTAL", "estimated_exempt_use_af", ex[1],
+                               "estimated (TWDB's 2020 estimated exempt-well demand including Edwards wells, as the District's annual report prints it; not a District measurement)", "acre-feet (gallons printed beside)", src_x,
+                               gallons_as_printed=ex[0], exempt_wells_estimated=int(_fx(wells_ex.group(1))) if wells_ex else None, period="TWDB's 2020 estimate, carried in the report's year"))
+            for cat, pair in (("Middle Trinity", prod_mt), ("Lower Trinity", prod_lt)):
+                if pair:
+                    out.append(obs(HW, year, "aquifer", cat, "reported_production_af", pair[1], "reported — 'Permitted Production' by aquifer as the District's annual report prints it (the metering basis is not stated)", "acre-feet (gallons printed beside)", src_q, gallons_as_printed=pair[0], row_kind="major", period=period))
+            if prod_tot:
+                out.append(obs(HW, year, "district", "TOTAL", "reported_production_af", prod_tot[1], "reported — 'Total Permitted Production' as the District's annual report prints it (the metering basis is not stated; exempt wells are not in it)", "acre-feet (gallons printed beside)", src_q,
+                               gallons_as_printed=prod_tot[0], period=period))
+            # checks: parts to totals, gallons to acre-feet, the report against the chart
+            if perm_mt and perm_lt and perm_tot:
+                checks["permitted_parts_minus_total_af"] = round(perm_mt[1] + perm_lt[1] - perm_tot[1], 1)
+            if prod_mt and prod_lt and prod_tot:
+                checks["production_parts_minus_total_af"] = round(prod_mt[1] + prod_lt[1] - prod_tot[1], 1)
+            for name, pair in (("permitted_total", perm_tot), ("production_total", prod_tot), ("exempt", ex)):
+                if pair:
+                    checks[f"{name}_gallons_over_325851_minus_af"] = round(pair[0] * AF_PER_GALLON - pair[1], 1)
+            if demand and perm_tot and ex:
+                checks["permitted_plus_exempt_minus_printed_demand_af"] = round(perm_tot[1] + ex[1] - _fx(demand.group(2)), 1)
+            if year in chart_years:
+                checks["report_permitted_minus_chart_af"] = round((perm_tot[1] if perm_tot else 0) - chart_years[year]["permitted"], 1)
+                checks["report_production_minus_chart_af"] = round((prod_tot[1] if prod_tot else 0) - chart_years[year]["pumped"], 1)
+                checks["report_permits_minus_chart"] = (int(_fx(permits_total.group(1))) - chart_years[year]["permits"]) if permits_total else None
+            checks["permits_by_use"] = permits
+            used.append({"label": annual["label"], "url": annual["url"], "doc_id": annual["doc_id"], "year": year, "page": 1, "checks": checks})
+        else:
+            notes.append(f"{annual['label']}: no 'Annual Groundwater Report for Year' line in the text")
+    else:
+        notes.append("no annual groundwater report is registered for the District")
+    return out, used, notes
+
+
+COUNTIES[HW] = ["Kerr"]
+COUNTY_NOTE[HW] = COUNTY_NOTE[CW]
+
 def canonical(observations: list[dict]) -> tuple[list[dict], list[dict]]:
     """One value per (district, year, scope, category, measure): the LATEST
     statement wins, and every earlier statement that differs is kept as a
@@ -849,7 +978,8 @@ def canonical(observations: list[dict]) -> tuple[list[dict], list[dict]]:
 
 
 def build(only: str | None = None) -> dict:
-    readers = {CW: read_clearwater, CP: read_coastal_plains, PAN: read_panola, PRA: read_prairielands, EVG: read_evergreen, PGCD: read_panhandle, MP: read_middle_pecos, NT: read_northern_trinity, RV: read_reeves}
+    readers = {CW: read_clearwater, CP: read_coastal_plains, PAN: read_panola, PRA: read_prairielands, EVG: read_evergreen, PGCD: read_panhandle, MP: read_middle_pecos, NT: read_northern_trinity, RV: read_reeves,
+               HW: read_headwaters}
     all_obs, districts = [], {}
     for name, fn in readers.items():
         if only and only.lower() not in name.lower():

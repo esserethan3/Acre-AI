@@ -90,13 +90,21 @@ def clause(lat, lon) -> str:
     dist = w["district"]
     short = ("High Plains UWCD" if dist.startswith("High Plains") else "South Plains UWCD" if dist.startswith("South Plains")
              else "Middle Pecos GCD" if dist.startswith("Middle Pecos") else "Panhandle GCD" if dist.startswith("Panhandle")
-             else "Mid-East Texas GCD" if dist.startswith("Mid-East") else "Hickory UWCD" if dist.startswith("Hickory") else dist)
+             else "Mid-East Texas GCD" if dist.startswith("Mid-East") else "Hickory UWCD" if dist.startswith("Hickory")
+             else "Headwaters GCD" if dist.startswith("Headwaters") else dist)
     change = l["depth_to_water_ft"] - f["depth_to_water_ft"]
     mi = n["km"] * 0.621371
     aq = (w.get("aquifer") or "").split(" (")[0]
-    telemetry = bool(f.get("readings")) and w.get("series_kind") != "field readings"  # Middle Pecos: a year row is the median of near-daily telemetry
+    monthly = str(w.get("series_kind") or "").startswith("median of the District's monthly")  # Headwaters: a year row is the median of the sheet's monthly static levels
+    telemetry = bool(f.get("readings")) and w.get("series_kind") != "field readings" and not monthly  # Middle Pecos: a year row is the median of near-daily telemetry
     field = bool(f.get("readings")) and w.get("series_kind") == "field readings"    # Mid-East Texas: dated field readings by driller, TWDB or the District
-    if telemetry:
+    if monthly:
+        def _mo(x):
+            n = x.get("readings") or 1
+            return f"{x['depth_to_water_ft']:.1f} ft in {x['year']} ({'the median of ' + str(n) + ' monthly readings' if n > 1 else 'one reading, ' + str(x.get('first') or x['year'])}{', ' + x['method'] if x.get('source') else ''})"
+        read = f"read depth to water {_mo(f)} and {_mo(l)}"
+        span = "between those two years"
+    elif telemetry:
         read = (f"a median depth to water of {f['depth_to_water_ft']:.1f} ft across {f['readings']} telemetered readings in {f['year']} "
                 f"and {l['depth_to_water_ft']:.1f} ft across {l['readings']} in {l['year']}")
         span = f"between those two years' medians"
@@ -107,13 +115,13 @@ def clause(lat, lon) -> str:
     else:
         read = f"read depth to water {f['depth_to_water_ft']:.1f} ft in {f['year']} and {l['depth_to_water_ft']:.1f} ft in {l['year']}"
         span = f"over {n['readings']} {'winter ' if dist.startswith(('High Plains', 'South Plains')) else 'yearly '}readings"
-    out = (f"; {short}'s own {'telemetered monitor' if telemetry else 'measured' if field else 'observation'} well {w.get('state_well_number') or '(unnumbered)'}"
+    out = (f"; {short}'s own {'monthly-read monitor' if monthly else 'telemetered monitor' if telemetry else 'measured' if field else 'observation'} well {w.get('state_well_number') or '(unnumbered)'}"
            f"{' (' + aq + ')' if aq else ''}, {mi:.1f} mi away, {read} — the water table there "
            f"{'fell' if change > 0.5 else 'rose' if change < -0.5 else 'held'} {abs(change):.1f} ft {span}")
     if l.get("saturated_thickness_ft") is not None and f.get("saturated_thickness_ft") is not None:
         out += (f", saturated thickness {f['saturated_thickness_ft']:.0f} → {l['saturated_thickness_ft']:.0f} ft by the District's base-of-aquifer depth"
                 f"{' of ' + format(w['base_of_aquifer_depth_ft'], '.0f') + ' ft' if w.get('base_of_aquifer_depth_ft') else ''}")
-    if l.get("method") and not telemetry and not field:
+    if l.get("method") and not telemetry and not field and not monthly:
         out += f" ({l['method'].lower()}"
         if l.get("water_use"):
             out += f", a well the District files as {l['water_use'].lower()}"
@@ -124,7 +132,8 @@ def clause(lat, lon) -> str:
                 f"is {'+' if r['median_change_in_depth_to_water_ft'] > 0 else ''}{r['median_change_in_depth_to_water_ft']:.1f} ft of depth to water "
                 f"({r['wells_deeper']} deeper, {r['wells_shallower']} shallower)")
     out += (f" (district network read {meta().get('retrieved')}). "
-            + ("A year's median is the middle of that well's telemetered readings, not a measurement on a named day — " if telemetry
+            + ("A year's median is the middle of that well's monthly static levels as the District's sheet prints them (depth from the sheet's surface elevation), not a measurement on a named day — " if monthly
+               else "A year's median is the middle of that well's telemetered readings, not a measurement on a named day — " if telemetry
                else "A reading is one measured depth on one day at that well, most of them filed by the driller at completion — " if field
                else "A reading is one measured depth on one day at that well — ")
             + "not the water table under this parcel, not a yield and not a pumping figure")

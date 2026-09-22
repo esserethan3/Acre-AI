@@ -678,6 +678,12 @@ stores:
     basis: observed
     recheck_days: 60
     builder: "python3 platform/bulk/build_district_rainfall.py"
+  ghcn_precip.json.gz:
+    source: NOAA NCEI GHCN-Daily — the station list, the PRCP inventory and each selected Texas USC/USW station's per-station csv (PRCP with NOAA's measurement, quality and source flags and the observation time)
+    source_cadence: "daily — NCEI appends each station's newest days as the cooperative and first-order reports arrive; a month or year is complete here only once every day carries a value"
+    basis: observed
+    recheck_days: 30
+    builder: "python3 platform/bulk/build_ghcn_precip.py"
   district_production.json:
     source: the districts' own annual and water-usage reports, read from their text layers (one reader per district layout); Headwaters GCD's 'Historic Permit and Production Totals' chart (permits, permitted and pumped 2003–2025, the rows printed under its bars) and its Annual Groundwater Report for 2025 (by aquifer, with TWDB's exempt estimate), both linked from its Water Data page
     source_cadence: annual

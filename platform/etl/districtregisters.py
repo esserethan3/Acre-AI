@@ -1,5 +1,5 @@
 """A district's own well register, or its monitoring network, around a point —
-from data/water/district_well_registers.json (build_district_well_registers.py),
+from data/water/district_well_registers.json.gz (build_district_well_registers.py),
 read at render time from a centroid on the USGS groundwater line.
 
 Three publications, each named for what it is: Middle Pecos GCD's register
@@ -21,13 +21,14 @@ reading; and nothing here is water under this parcel.
 from __future__ import annotations
 
 import functools
+import gzip
 import json
 import math
 import os
 from collections import Counter
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-PATH = os.path.join(ROOT, "data", "water", "district_well_registers.json")
+PATH = os.path.join(ROOT, "data", "water", "district_well_registers.json.gz")
 MILE_KM = 1.609344
 def short(district: str) -> str:
     return (district.replace("Drainage and Groundwater Conservation District", "DGCD").replace("Groundwater Conservation District", "GCD")
@@ -38,8 +39,8 @@ def short(district: str) -> str:
 def _load() -> dict:
     if not os.path.exists(PATH):
         return {}
-    with open(PATH, encoding="utf-8") as fh:
-        return json.load(fh) or {}
+    with gzip.open(PATH, "rt", encoding="utf-8") as fh:
+        return json.load(fh) or {}  # rows carry a key only where the layer filed a value
 
 
 def reload() -> None:
@@ -149,15 +150,15 @@ def clause(lat, lon) -> str:
         else:
             uses = Counter(x.get("use") or "use not stated" for x in wells)
             use_words = ", ".join(f"{n} {_low(u)}" for u, n in uses.most_common(3))
-            active = sum(1 for x in wells if _low(x.get("status")) == "active")
-            out_of_use = sum(1 for x in wells if _low(x.get("status")) in ("plugged", "capped", "abandoned", "inactive", "not drilled"))
+            statuses = Counter(_low(x.get("status")) for x in wells if x.get("status") and _low(x.get("status")) not in ("unknown", "not set"))
+            status_words = ", ".join(f"{n} {st}" for st, n in statuses.most_common(3)) or "no status filed"
             subset = kind == "registered well (consultant-published subset)"
             if subset:
                 head = (f"; a consultant-published subset of {sh}'s register (105 points on ArcGIS Online whose selection the item does not state, "
                         f"read {read}) places {len(wells)} {'well' if len(wells) == 1 else 'wells'} within 1 mi")
             else:
-                head = f"; {sh}'s own well register (the public well layer behind its dashboard, read {read}) places {len(wells)} {'well' if len(wells) == 1 else 'wells'} within 1 mi"
-            s = head + f" — {use_words}; {active} filed active, {out_of_use} plugged, capped, abandoned, inactive or never drilled — nearest {mi:.2f} mi away ({_well_words(w)})"
+                head = f"; {sh}'s own well register (the public well layer it publishes through its dashboard vendor, read {read}) places {len(wells)} {'well' if len(wells) == 1 else 'wells'} within 1 mi"
+            s = head + f" — {use_words}; filed {status_words} — nearest {mi:.2f} mi away ({_well_words(w)})"
             r = rollup(d, "county", w.get("county")) if w.get("county") and not subset else None
             if r and r["wells"] >= 10:
                 top = list(r["by_use"].items())[:2]

@@ -382,7 +382,7 @@ or answers.
 
 Every lead the probe left is now a dataset or a recorded refusal, and each is
 named for what it is rather than for what a field name suggests
-(`build_district_well_registers.py` → `data/water/district_well_registers.json`;
+(`build_district_well_registers.py` → `data/water/district_well_registers.json.gz`;
 `build_district_water_quality.py` → `data/water/district_water_quality.json`).
 
 **Middle Pecos GCD's register — 3,893 wells, the District's own.** The
@@ -512,6 +512,99 @@ remains the source. The document is marked as read in its `.meta.json` and
 stays SCAN_NEEDS_OCR in the verification store, which records the first
 fetch.
 
+## The vendor host behind the dashboards: twenty-three registers on one server (2026-09-22, later)
+
+The route that gave Middle Pecos's register — the map service its dashboard
+loads on its vendor's server — was one folder of many. gisservices.halff.com
+lists a folder per district with a `<District>_Wells` map service for about
+thirty groundwater districts (Halff's GMS product), each carrying a "Wells
+for Search" layer whose words (use, status, aquifer, county, exempt) sit
+beside the register's construction fields and the owner, address and parcel
+identity a row is filed under. Eleven of those districts' own websites link
+a `<district>.halff.com` dashboard; twenty-one dashboards answer at
+`/Map/Public` without login and name the services they load.
+
+**The rule.** A service is read ONLY where the district's own public map
+page loads it, or where the district labelled the service or layer Public
+(`_Public`, `PROD_PUBLIC`, "Wells for Search public", "All Wells Data
+Public"); the evidence is recorded on every source. Five services on the
+same host meet neither test and are listed in the store as not read —
+Brazos Valley (7,823 rows), Gonzales (5,964; its "Wells with Water Levels"
+and "Wells with Water Quality" layers carry positions only), Hemphill
+(2,228), Presidio (916) and the GMA 4 compilation (3,040). A "- Secure"
+twin of a public layer is never read; a layer's own Confidential flag is
+honoured (68 rows across the host counted and not carried, beside Middle
+Pecos's 547). The identity fields are dropped at the row as everywhere
+else; a row with no county filed is placed in one by its position and
+flagged as such (Panola's and Rusk's public layers file none; Evergreen's
+and Brazoria's most).
+
+**Two reader shapes.** The words layer is read as it is. Pecan Valley's
+"All Wells" carries codes and no domain, so its words are learned from the
+service's own "Wells by …" and "For Search" layers by Id — the Middle Pecos
+method generalised, refused if a code names two words, the county code
+checked against the alphabetical index — and its pump-type codes, which no
+companion layer names, stay codes.
+
+| register (build_district_well_registers.py → district_well_registers.json.gz) | carried | served | evidence |
+|---|---:|---:|---|
+| Middle Trinity GCD | 31,226 | 31,233 | mtgcd.halff.com/Map/Public (linked from the District's site) — the "no public well service" finding of batch 7 closes |
+| North Plains GCD | 20,011 | 20,011 | npgcd.halff.com/Map/Public (the "Winter Water Level Well?" layer: the register with the District's winter-measurement flag) |
+| Panhandle GCD | 15,430 | 15,437 | panhandlegcd.halff.com/Map/Public |
+| Fayette County GCD | 13,089 | 13,095 | fcgcd.halff.com/Map/Public |
+| Post Oak Savannah GCD | 11,339 | 11,339 | "All Wells Data Public", posgcd.halff.com |
+| Brazoria County GCD | 10,315 | 10,315 | bcgroundwater.halff.com/Map/Public |
+| Cow Creek GCD | 9,575 | 9,575 | cowcreekgcd.halff.com/Map/Public |
+| Evergreen UWCD | 8,493 | 8,493 | euwcd.halff.com/Map/Public |
+| Rusk County GCD | 5,699 | 5,699 | rcgcd.halff.com/Map/Public (its "Well Owners" service is not read) |
+| Sandy Land UWCD | 5,575 | 5,575 | sandylanduwcd.halff.com/Map/Public |
+| Mid-East Texas GCD | 5,467 | 5,467 | metgcd.halff.com/Map/Public |
+| Lost Pines GCD | 5,239 | 5,252 | lostpinesgcd.halff.com/Map/Public |
+| Panola County GCD | 5,008 | 5,008 | PCGCD_Wells_Prod_Public, pcgcd.halff.com |
+| Northern Trinity GCD | 4,568 | 4,573 | ntgcd.halff.com/Map/Public |
+| Pecan Valley GCD | 4,560 | 4,577 | pvgcd.halff.com/Map/Public (coded; DeWitt, Karnes, Gonzales) |
+| Brush Country GCD | 3,701 | 3,701 | BrushCountryGCD_Wells_Prod_Public |
+| Prairielands GCD | 3,482 | 3,488 | prairielandsgcd.halff.com/Map/Public — the District's own register, beside which the consultant's 105-point subset stays a subset |
+| Reeves County GCD | 3,460 | 3,460 | Reeves_Wells_PROD_Public |
+| Middle Pecos GCD | 3,346 | 3,893 | mpgcd.halff.com/Map/Public (547 Confidential rows counted) |
+| Trinity Glen Rose GCD | 2,303 | 2,303 | TGRGCD_PROD_PUBLIC, trinityglenrosegcd.halff.com |
+| Starr County DGCD | 1,649 | 1,649 | StarrCountyGCD_Wells_Prod_Public (the District lists no website) |
+| Brewster County GCD | 1,182 | 1,182 | the service's own "Wells for Search public" layer |
+| Duval County GCD | 965 | 965 | duvalgcd.halff.com/Map/Public |
+| Culberson County GCD | 945 | 945 | Wells_PROD_Public |
+
+The store: 176,820 wells across 25 districts and 110 counties (29,137 with
+a state well number, 117,241 with a depth, 29,850 with a static level as
+filed), 399 county × aquifer roll-ups as counts and medians. No layer
+carries a permitted or pumped volume, and none is inferred.
+
+**A water-level table, on the same host.** Mid-East Texas GCD's service
+carries `METGCD.DBO.WaterLevel`: 6,355 dated depth-to-water readings on
+4,509 wells, each noting who measured and how ("Measurement by driller,
+method unspecified", "TWDB measurement by steel tape", "Measurement by
+District via E-line"). Most wells carry one reading filed at drilling — a
+register's static levels with dates, not a monitoring network — and the
+levels store says so: 4,441 wells (53 placeholder 1901 dates and 15 zero
+depths dropped and counted), 113 with two or more years, one row per
+well-year with the count, dates and method words. The district-levels clause
+tells a dated field reading apart from telemetry and a winter reading. The
+levels store: 5 districts, 6,665 wells, 30,345 year rows.
+
+**What the letters now ask.** Every district whose register is held stops
+being asked for it: `prepare_district_requests.py` narrows those letters to
+the permitted annual volumes and reported production the public layer does
+not carry, and Middle Trinity's letter no longer asks for "an export of the
+well and permit layers behind the District's map".
+
+**What a parcel is told.** The register within a mile, for every district
+read — how many wells, what for, how many filed active or out of use, the
+nearest as filed, the county's whole register with its median filed depth
+— and for Mid-East Texas the nearest well the District or TWDB measured on a
+date, with the method. A Stephenville parcel in Middle Trinity's district,
+which batch 7 could only tell "the well and permit layers are not public",
+is now told the District's register places its neighbours' wells, what
+they are for and how deep they were filed.
+
 ## Not done
 
 - **Reading the remaining production reports.** Seven districts' reports or
@@ -521,9 +614,12 @@ fetch.
 - **The register store's undecoded codes** (Middle Pecos aquifer codes 27,
   30 and 32, status codes 3, 4 and 17, four pump-type codes): no public layer
   names them; they stay codes until the District is asked or a layer does.
-- **Kinney's and Prairielands' actual readings and registers**: the DRAFT
-  view carries no reading and the consultant's item is a subset; both
-  districts remain on the request queue for the register itself.
+- **Kinney's actual readings**: the DRAFT view carries no reading; the
+  District remains on the request queue. Prairielands' own register is now
+  read from its dashboard's service.
+- **The five Halff-hosted services with no public page or Public label**
+  (Brazos Valley, Gonzales, Hemphill, Presidio, GMA 4): listed as not read;
+  re-checked for a public page each quarter, and the districts asked.
 - **The two districts behind a login or without a public well service**
   (Blanco-Pedernales, Middle Trinity): to be asked, not worked around.
 - **HGSD's and FBSD's permitted allocations by regulatory area**: the

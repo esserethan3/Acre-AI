@@ -373,18 +373,20 @@
   },
   {
    "key": "district_register_wells",
-   "label": "wells on a district's own published register (Middle Pecos; a consultant's Prairielands subset; Kinney's monitoring points)",
-   "store": "district_well_registers.json",
-   "counties": 6,
-   "records": 3539,
+   "label": "wells on a district's own published register (23 districts on the Halff GMS server, Middle Pecos among them; a consultant's Prairielands subset; Kinney's monitoring points)",
+   "store": "district_well_registers.json.gz",
+   "counties": 110,
+   "records": 173782,
    "state": "PARTIAL",
    "gap": "acquisition",
-   "why": "6 counties hold a well from a district's own published register or monitoring inventory: Middle Pecos GCD's register (3,346 wells carried, 547 confidential rows counted) from the map service behind its dashboard, a consultant's 105-point subset of Prairielands' register and Kinney County GCD's DRAFT monitoring network \u2014 each named for what it is. The registers themselves are the gap: most districts publish none as a file, and the ones read so far were found behind dashboards and catalogue items.\n",
-   "next": "Read the Halff GMS server (gisservices.halff.com/ags/rest/services) folder by folder \u2014 it hosts a <District>_Wells_PROD map service for about thirty districts, each loaded by the district's own public dashboard page (<district>.halff.com/Map/Public) or labelled _Public by the district \u2014 under the same retention rule; then the districts on no vendor host through the request queue.\n",
+   "why": "110 counties hold a well from a district's own published register or monitoring inventory: 176,820 wells across 25 districts \u2014 twenty-three districts' registers on the Halff GMS server (gisservices.halff.com), each read only where the district's own public map page loads the service or the district labelled it Public, plus a consultant's 105-point subset of Prairielands' register and Kinney County GCD's DRAFT monitoring network, each named for what it is. Owners, addresses, parcel ids and district well ids are dropped at the row; Confidential rows are counted, not carried. What remains is the districts on no public host: about seventy authorities publish no register at all, and five services on the same host (Brazos Valley, Gonzales, Hemphill, Presidio, the GMA 4 compilation) have no public page and no Public label and are listed as not read.\n",
+   "next": "Ask the districts on no public host through the request queue (their letters now ask for the register and the permitted volumes); re-check the four unread Halff services for a public page each quarter; and for the twenty-three read, ask for the permitted annual volumes the layers do not carry (their letters are narrowed to that).\n",
    "rendered_by": [
     "districtregisters.py"
    ],
-   "stamped_by": null,
+   "stamped_by": [
+    "prepare_district_requests.py"
+   ],
    "reaches_a_reader": true,
    "reaches_readers_through": null,
    "freshness": "FRESH"

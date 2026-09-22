@@ -33,6 +33,7 @@ address are placeholders. No officer's name or address is stored.
 from __future__ import annotations
 
 import datetime as _dt
+import gzip
 import json
 import os
 import re
@@ -74,10 +75,29 @@ PROBED = {
         "not_asked": "",
         "ask": "an export of the well and permit database the public viewer draws from (the fields the viewer shows), the permit register and reported production"},
     "Middle Trinity Groundwater Conservation District": {
-        "held": "aquifer and availability reference layers from the District's public services; the well and permit layers are not public",
-        "not_asked": "aquifer boundaries",
-        "ask": "an export of the well and permit layers behind the District's map, the permit register and reported production"},
+        "held": "the District's well register (31,226 wells, 7 confidential rows counted) from the public well layer its own map page loads on its dashboard vendor's server, and aquifer reference layers",
+        "not_asked": "the well register, aquifer boundaries",
+        "ask": "the permit register with permitted annual volume where the District keeps one, and reported production if any is collected"},
 }
+REGISTERS = os.path.join(W, "district_well_registers.json.gz")
+
+
+def registers_held() -> dict:
+    """Districts whose own well register is held from a public layer (district_well_registers.json.gz): the letter
+    stops asking for the register and asks for the permitted volumes and production the layer does not carry."""
+    d = _load(REGISTERS)
+    out = {}
+    for key, src in ((d.get("meta") or {}).get("sources") or {}).items():
+        if key in ("prairielands", "kinney") or "SUBSET" in (src.get("meaning") or ""):
+            continue  # a consultant's subset or a monitoring inventory is not the District's register
+        n = src.get("wells_carried")
+        conf = src.get("confidential_rows_counted_not_carried")
+        out[src["district"]] = {
+            "held": f"the District's well register ({n:,} wells{', ' + str(conf) + ' confidential rows counted and not carried' if isinstance(conf, int) and conf else ''}) "
+                    f"from the public well layer it publishes through its dashboard vendor ({src.get('public_evidence') or src.get('publisher')})",
+            "not_asked": "the well register (locations, uses, statuses, construction)",
+            "ask": "the permit register with permitted annual volume where the District keeps one, and reported production if any is collected — neither is on the public layer"}
+    return out
 SUBSIDENCE = {
     "Harris-Galveston Subsidence District": "hgsubsidence.org",
     "Fort Bend Subsidence District": "fbsubsidence.org",
@@ -91,13 +111,19 @@ def _slug(s: str) -> str:
 def _load(p: str) -> dict:
     if not os.path.exists(p):
         return {}
+    if p.endswith(".gz"):
+        with gzip.open(p, "rt", encoding="utf-8") as fh:
+            return json.load(fh)
     with open(p, encoding="utf-8") as fh:
         return json.load(fh)
 
 
+REGISTERS_HELD = registers_held()
+
+
 def readiness(name: str, rec: dict) -> tuple[str, str]:
     f = rec["finding"]
-    if name in SUBSIDENCE or name in PROBED:
+    if name in SUBSIDENCE or name in PROBED or name in REGISTERS_HELD:
         return "NARROWED", "part of the ask is already held from a public service; the letter asks only for the remainder"
     if f == "REACHED_NO_PERMIT_RECORD":
         return "READY_TO_SEND", f"the District's site answered HTTP {rec.get('status')} on {rec.get('read_on')} and showed no permit list or production report within {rec.get('pages_followed', 0)} pages"
@@ -175,6 +201,8 @@ def build() -> dict:
                             "to this project's fetcher)")}
         elif name in PROBED:
             held = PROBED[name]
+        elif name in REGISTERS_HELD:
+            held = REGISTERS_HELD[name]
         if name in prod:
             held.setdefault("held", "")
             held["held"] = (held["held"] + "; " if held["held"] else "") + "the District's own annual reports' production figures (read from the published PDFs)"

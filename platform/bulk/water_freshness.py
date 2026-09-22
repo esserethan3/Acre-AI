@@ -44,6 +44,7 @@ from __future__ import annotations
 import argparse
 import datetime as _dt
 import glob
+import gzip
 import json
 import os
 import sys
@@ -98,8 +99,12 @@ def _meta(path: str) -> dict:
     as NO_DATE while their retrieval dates were sitting in the file.
     """
     try:
-        with open(path, encoding="utf-8") as fh:
-            d = json.load(fh)
+        if path.endswith(".gz"):
+            with gzip.open(path, "rt", encoding="utf-8") as fh:
+                d = json.load(fh)
+        else:
+            with open(path, encoding="utf-8") as fh:
+                d = json.load(fh)
     except (OSError, ValueError):
         return {}
     if not isinstance(d, dict):

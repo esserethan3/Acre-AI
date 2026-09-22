@@ -4,10 +4,10 @@
   "built": "2026-09-22",
   "requests": 64,
   "by_readiness": {
-   "NARROWED": 8,
-   "NEEDS_CONTACT_ROUTE": 7,
-   "NEEDS_HUMAN_LOOK_FIRST": 17,
-   "READY_TO_SEND": 32
+   "NARROWED": 16,
+   "NEEDS_CONTACT_ROUTE": 6,
+   "NEEDS_HUMAN_LOOK_FIRST": 15,
+   "READY_TO_SEND": 27
   },
   "sent": 0,
   "template": "records_requests/water/district_permit_register_request_TEMPLATE.txt",
@@ -95,8 +95,8 @@
   {
    "district": "Brewster County Groundwater Conservation District",
    "finding": "REACHED_NO_PERMIT_RECORD",
-   "readiness": "READY_TO_SEND",
-   "why": "the District's site answered HTTP 200 on 2026-09-22 and showed no permit list or production report within 2 pages",
+   "readiness": "NARROWED",
+   "why": "part of the ask is already held from a public service; the letter asks only for the remainder",
    "website": "http://www.westtexasgroundwater.com/",
    "read_on": "2026-09-22",
    "counties_by_boundary": [
@@ -106,8 +106,8 @@
     "Presidio",
     "Terrell"
    ],
-   "already_held": "",
-   "ask": "the permit register and five years of reported production (the template's two records)",
+   "already_held": "the District's well register (1,182 wells) from the public well layer it publishes through its dashboard vendor (the service's own 'Wells for Search public' layer (7), the District's public variant of its register (1,182 of 1,185 rows; the three it holds back are not on it))",
+   "ask": "the permit register with permitted annual volume where the District keeps one, and reported production if any is collected — neither is on the public layer",
    "letter": "records_requests/water/districts/brewster_county_groundwater_conservation_district_permit_register_request.txt",
    "contact_route": [
     "http://www.westtexasgroundwater.com/",
@@ -121,8 +121,8 @@
   {
    "district": "Brush Country Groundwater Conservation District",
    "finding": "SITE_REFUSED",
-   "readiness": "NEEDS_HUMAN_LOOK_FIRST",
-   "why": "the site refused this crawler (the site answered HTTP 406 without a readable page); a person opens it once before sending, since a refusal is a fact about the crawler and the District may publish the record",
+   "readiness": "NARROWED",
+   "why": "part of the ask is already held from a public service; the letter asks only for the remainder",
    "website": "https://brushcountrygcd.com/",
    "read_on": "2026-09-22",
    "counties_by_boundary": [
@@ -133,8 +133,8 @@
     "Nueces",
     "San Patricio"
    ],
-   "already_held": "",
-   "ask": "the permit register and five years of reported production (the template's two records)",
+   "already_held": "the District's well register (3,701 wells) from the public well layer it publishes through its dashboard vendor (a service the District labelled Public (BrushCountryGCD_Wells_Prod_Public), loaded by brushcountrygcd.halff.com/Map/Public)",
+   "ask": "the permit register with permitted annual volume where the District keeps one, and reported production if any is collected — neither is on the public layer",
    "letter": "records_requests/water/districts/brush_country_groundwater_conservation_district_permit_register_request.txt",
    "contact_route": [
     "https://brushcountrygcd.com/",
@@ -301,8 +301,8 @@
   {
    "district": "Culberson County Groundwater Conservation District",
    "finding": "REACHED_NO_PERMIT_RECORD",
-   "readiness": "READY_TO_SEND",
-   "why": "the District's site answered HTTP 200 on 2026-09-22 and showed no permit list or production report within 3 pages",
+   "readiness": "NARROWED",
+   "why": "part of the ask is already held from a public service; the letter asks only for the remainder",
    "website": "http://www.co.culberson.tx.us/default.aspx?Culberson_County/GroundWaterConservationDistrict",
    "read_on": "2026-09-22",
    "counties_by_boundary": [
@@ -310,8 +310,8 @@
     "Hudspeth",
     "Jeff Davis"
    ],
-   "already_held": "",
-   "ask": "the permit register and five years of reported production (the template's two records)",
+   "already_held": "the District's well register (945 wells) from the public well layer it publishes through its dashboard vendor (a service the District labelled Public (CulbersonCounty/Wells_PROD_Public); no public map page of the District's was found)",
+   "ask": "the permit register with permitted annual volume where the District keeps one, and reported production if any is collected — neither is on the public layer",
    "letter": "records_requests/water/districts/culberson_county_groundwater_conservation_district_permit_register_request.txt",
    "contact_route": [
     "http://www.co.culberson.tx.us/default.aspx?Culberson_County/GroundWaterConservationDistrict",
@@ -325,8 +325,8 @@
   {
    "district": "Duval County Groundwater Conservation District",
    "finding": "REACHED_NO_PERMIT_RECORD",
-   "readiness": "READY_TO_SEND",
-   "why": "the District's site answered HTTP 200 on 2026-09-22 and showed no permit list or production report within 2 pages",
+   "readiness": "NARROWED",
+   "why": "part of the ask is already held from a public service; the letter asks only for the remainder",
    "website": "http://www.duvalgcd.com/",
    "read_on": "2026-09-22",
    "counties_by_boundary": [
@@ -336,8 +336,8 @@
     "McMullen",
     "Webb"
    ],
-   "already_held": "",
-   "ask": "the permit register and five years of reported production (the template's two records)",
+   "already_held": "the District's well register (965 wells) from the public well layer it publishes through its dashboard vendor (loaded by the District's public map page duvalgcd.halff.com/Map/Public, which the District's website links)",
+   "ask": "the permit register with permitted annual volume where the District keeps one, and reported production if any is collected — neither is on the public layer",
    "letter": "records_requests/water/districts/duval_county_groundwater_conservation_district_permit_register_request.txt",
    "contact_route": [
     "http://www.duvalgcd.com/",
@@ -891,8 +891,8 @@
   {
    "district": "Lost Pines Groundwater Conservation District",
    "finding": "SITE_REFUSED",
-   "readiness": "NEEDS_HUMAN_LOOK_FIRST",
-   "why": "the site refused this crawler (the site answered HTTP 404 without a readable page); a person opens it once before sending, since a refusal is a fact about the crawler and the District may publish the record",
+   "readiness": "NARROWED",
+   "why": "part of the ask is already held from a public service; the letter asks only for the remainder",
    "website": "http://www.lostpineswater.org/",
    "read_on": "2026-09-22",
    "counties_by_boundary": [
@@ -903,8 +903,8 @@
     "Washington",
     "Williamson"
    ],
-   "already_held": "",
-   "ask": "the permit register and five years of reported production (the template's two records)",
+   "already_held": "the District's well register (5,239 wells, 13 confidential rows counted and not carried) from the public well layer it publishes through its dashboard vendor (loaded by the District's public map page lostpinesgcd.halff.com/Map/Public, which the District's website links)",
+   "ask": "the permit register with permitted annual volume where the District keeps one, and reported production if any is collected — neither is on the public layer",
    "letter": "records_requests/water/districts/lost_pines_groundwater_conservation_district_permit_register_request.txt",
    "contact_route": [
     "http://www.lostpineswater.org/",
@@ -1092,8 +1092,8 @@
     "Mills",
     "Somervell"
    ],
-   "already_held": "aquifer and availability reference layers from the District's public services; the well and permit layers are not public",
-   "ask": "an export of the well and permit layers behind the District's map, the permit register and reported production",
+   "already_held": "the District's well register (31,226 wells, 7 confidential rows counted) from the public well layer its own map page loads on its dashboard vendor's server, and aquifer reference layers",
+   "ask": "the permit register with permitted annual volume where the District keeps one, and reported production if any is collected",
    "letter": "records_requests/water/districts/middle_trinity_groundwater_conservation_district_permit_register_request.txt",
    "contact_route": [
     "https://www.middletrinitygcd.org/",
@@ -1168,8 +1168,8 @@
   {
    "district": "Pecan Valley Groundwater Conservation District",
    "finding": "REACHED_NO_PERMIT_RECORD",
-   "readiness": "READY_TO_SEND",
-   "why": "the District's site answered HTTP 200 on 2026-09-22 and showed no permit list or production report within 1 pages",
+   "readiness": "NARROWED",
+   "why": "part of the ask is already held from a public service; the letter asks only for the remainder",
    "website": "https://www.pvgcd.org/",
    "read_on": "2026-09-22",
    "counties_by_boundary": [
@@ -1178,8 +1178,8 @@
     "Gonzales",
     "Victoria"
    ],
-   "already_held": "",
-   "ask": "the permit register and five years of reported production (the template's two records)",
+   "already_held": "the District's well register (4,560 wells, 17 confidential rows counted and not carried) from the public well layer it publishes through its dashboard vendor (loaded by the District's public map page pvgcd.halff.com/Map/Public; the 'All Wells' layer's codes are decoded by the service's own 'Wells by …' and 'For Search' layers)",
+   "ask": "the permit register with permitted annual volume where the District keeps one, and reported production if any is collected — neither is on the public layer",
    "letter": "records_requests/water/districts/pecan_valley_groundwater_conservation_district_permit_register_request.txt",
    "contact_route": [
     "https://www.pvgcd.org/",
@@ -1398,8 +1398,8 @@
   {
    "district": "Rusk County Groundwater Conservation District",
    "finding": "REACHED_NO_PERMIT_RECORD",
-   "readiness": "READY_TO_SEND",
-   "why": "the District's site answered HTTP 200 on 2026-09-22 and showed no permit list or production report within 1 pages",
+   "readiness": "NARROWED",
+   "why": "part of the ask is already held from a public service; the letter asks only for the remainder",
    "website": "http://www.rcgcd.org/",
    "read_on": "2026-09-22",
    "counties_by_boundary": [
@@ -1409,8 +1409,8 @@
     "Shelby",
     "Smith"
    ],
-   "already_held": "",
-   "ask": "the permit register and five years of reported production (the template's two records)",
+   "already_held": "the District's well register (5,699 wells) from the public well layer it publishes through its dashboard vendor (loaded by the District's public map page rcgcd.halff.com/Map/Public (the page also loads a 'Well Owners' service, which is not read))",
+   "ask": "the permit register with permitted annual volume where the District keeps one, and reported production if any is collected — neither is on the public layer",
    "letter": "records_requests/water/districts/rusk_county_groundwater_conservation_district_permit_register_request.txt",
    "contact_route": [
     "http://www.rcgcd.org/",
@@ -1571,8 +1571,8 @@
   {
    "district": "Starr County Drainage and Groundwater Conservation District",
    "finding": "NO_WEBSITE",
-   "readiness": "NEEDS_CONTACT_ROUTE",
-   "why": "no website on record at TWDB; the contact is TCEQ's GCD contact list",
+   "readiness": "NARROWED",
+   "why": "part of the ask is already held from a public service; the letter asks only for the remainder",
    "website": "",
    "read_on": "2026-09-22",
    "counties_by_boundary": [
@@ -1580,8 +1580,8 @@
     "Jim Hogg",
     "Starr"
    ],
-   "already_held": "",
-   "ask": "the permit register and five years of reported production (the template's two records)",
+   "already_held": "the District's well register (1,649 wells) from the public well layer it publishes through its dashboard vendor (a service the District labelled Public (StarrCountyGCD_Wells_Prod_Public); no public map page of the District's was found (the District lists no website))",
+   "ask": "the permit register with permitted annual volume where the District keeps one, and reported production if any is collected — neither is on the public layer",
    "letter": "records_requests/water/districts/starr_county_drainage_and_groundwater_conservation_district_permit_register_request.txt",
    "contact_route": [
     "",

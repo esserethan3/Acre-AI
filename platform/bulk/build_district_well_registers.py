@@ -1,9 +1,17 @@
 #!/usr/bin/env python3
-"""Three districts' well registers and monitoring inventories published as
-public ArcGIS layers, found by the catalogue probe and the Middle Pecos
-dashboard's own map service → data/water/district_well_registers.json
+"""The districts' own well registers and monitoring inventories published as
+public ArcGIS layers — twenty-three registers on the Halff GMS server
+(gisservices.halff.com, the dashboard vendor behind the districts' public
+map pages), Middle Pecos among them, plus a consultant's subset of
+Prairielands' register and Kinney's monitoring network found by the
+catalogue probe → data/water/district_well_registers.json.gz
 
-    python3 platform/bulk/build_district_well_registers.py [--only mpgcd|prairielands|kinney]
+The store is gzip-compressed, compact JSON with null-valued keys left off each
+row (176,820 rows would be 140 MB indented, past GitHub's 100 MB file limit;
+~4 MB gzipped, as data/water/sdr_tech/*.json.gz already is). A row therefore
+carries a key only where the layer filed a value; readers use .get().
+
+    python3 platform/bulk/build_district_well_registers.py [--only <source key in SOURCES>] [--out PATH]
 
 WHAT EACH ONE IS — the layer's own meaning, not a reading of it:
 
@@ -60,6 +68,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as _dt
+import gzip
 import json
 import os
 import re
@@ -72,7 +81,7 @@ from statistics import median
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, os.path.join(ROOT, "platform", "bulk"))
-OUT = os.path.join(ROOT, "data", "water", "district_well_registers.json")
+OUT = os.path.join(ROOT, "data", "water", "district_well_registers.json.gz")
 UA = "acre-ai water research (urllib; district well registers)"
 
 MP = "https://gisservices.halff.com/ags/rest/services/MiddlePecosGCD/MPGCD_Wells_PROD/MapServer"
@@ -135,6 +144,20 @@ SOURCES = {
               "evidence": "a service the District labelled Public (StarrCountyGCD_Wells_Prod_Public); no public map page of the District's was found (the District lists no website)"},
     "trinity_glen_rose": {"district": "Trinity Glen Rose Groundwater Conservation District", "gms": True, "layer": "https://gisservices.halff.com/ags/rest/services/TGRGCD/TGRGCD_PROD_PUBLIC/MapServer/0",
                           "evidence": "a service the District labelled PUBLIC (TGRGCD_PROD_PUBLIC), loaded by the District's public map page trinityglenrosegcd.halff.com/Map/Public, which the District's website links"},
+    "culberson": {"district": "Culberson County Groundwater Conservation District", "gms": True, "layer": "https://gisservices.halff.com/ags/rest/services/CulbersonCounty/Wells_PROD_Public/MapServer/1",
+                  "evidence": "a service the District labelled Public (CulbersonCounty/Wells_PROD_Public); no public map page of the District's was found"},
+    "brazoria": {"district": "Brazoria County Groundwater Conservation District", "gms": True, "layer": "https://gisservices.halff.com/ags/rest/services/BrazoriaGMS/Brazoria_Wells_PROD/MapServer/3",
+                 "evidence": "loaded by the District's public map page bcgroundwater.halff.com/Map/Public, which the District's website links"},
+}
+
+# Services on the same host that are NOT read, and why: no public page of the district's loads them and the district
+# labelled none of them Public. They are listed so the refusal is visible beside the reads.
+NOT_READ = {
+    "Brazos Valley Groundwater Conservation District": "BVGCD_NextGen_Wells_Prod (7,823 rows) — the District's website links no dashboard and no service is labelled Public",
+    "Gonzales County Underground Water Conservation District": "GonzalesUWCD_Wells_PROD (5,964 rows; layers named 'Wells with Water Levels' 16,438 and 'Wells with Water Quality' 3,590 carry positions only) — no public page found, none labelled Public",
+    "Hemphill County Underground Water Conservation District": "HemphillGCD_Wells_PROD (2,228 rows, a Confidential flag and a WaterLevelProgram field) — no public page found, none labelled Public",
+    "Presidio County Underground Water Conservation District": "GMSPresidio/Presidio_Wells_PROD (916 rows) — no public page found, none labelled Public",
+    "GMA 4 (a joint layer of several districts)": "GMA4_Wells_PROD (3,040 rows with a HasWaterLevels flag) — a groundwater management area's compilation, not a district's publication; the districts' own services are read instead",
 }
 
 MP_DROP = ["DistrictId", "LegacyId", "WellName", "Address", "ParcelId", "PropertyAreaAc", "DistanceNearestPropLine", "OwnerId", "LandOwnerId", "OperatorId",
@@ -404,13 +427,15 @@ GMS_FIELDS = {  # source field → store field; a field a layer lacks is simply 
     "WinterWaterLevelWellStatus": "winter_water_level_well", "CasingDepth": "casing_depth_ft",
     # Panola's own schema on its Public service
     "StateWellNumber": "state_well_number", "WellUseType": "use", "SourceAquifer": "aquifer", "Monitored": "monitoring", "ArtesianWell": "artesian_as_filed",
+    "WellClass": "well_class", "ApprovalStatus": "approval", "TopDepth": "top_of_screen_ft",
     "DateEntered": "entered_year", "DiaGreaterThan30in": "diameter_over_30_in_as_filed", "PWSNumber": "pws_id"}
 GMS_DROP = ["Id", "OBJECTID", "ESRI_OID", "DistrictId", "DistrictIdStr", "WellDistrictId", "WellId", "IdNotPK", "LegacyId", "WellName", "Address", "City", "State", "Zip",
             "ParcelId", "PropertyAreaAc", "DistanceNearestPropLine", "Owner", "OwnerId", "LandOwner", "LandOwnerId", "Operator", "OperatorId", "Driller", "DrillerId",
             "PumpInstaller", "PumpInstallerId", "Plugger", "PluggerId", "CompanyName", "LastName", "FirstName", "Comments", "Notes", "ConstructionNotes", "MeterId",
             "ApplicationType", "ElevationSource", "XCoord", "YCoord", "Position", "Shape", "SHAPE", "SecondaryUses", "PermitId", "GeoFiftyFeet", "GeoQuarterMile", "LastUpdate",
             "WellID", "LegacyWellID", "RegistrationID", "GlobalID", "OwnerID", "PropertyOwnerID", "AggregateID", "ParcelID", "WellAddress", "GeneralNotes", "Northing", "Easting",
-            "MeasurePoint", "WinterWaterLevelWellStatusId", "WellStatusId", "WellUseId", "AquiferId", "CountyId", "PermitID", "DisplayId", "Note"]
+            "MeasurePoint", "WinterWaterLevelWellStatusId", "WellStatusId", "WellUseId", "AquiferId", "CountyId", "PermitID", "DisplayId", "Note",
+            "Comment", "Registrant", "RegistrantId", "ProductionRateEquipped", "Confidential"]
 
 
 def halff_gms(spec: dict) -> tuple[list[dict], dict]:
@@ -438,7 +463,7 @@ def halff_gms(spec: dict) -> tuple[list[dict], dict]:
             elif dst in ("lat", "lon", "elevation_ft"):
                 r[dst] = _num(v)
             elif dst in ("depth_ft", "casing_size_in", "pump_depth_ft", "pump_size", "max_capacity_gpm", "pump_capacity_gpm", "production_rate_gpm_as_filed",
-                         "static_level_ft", "casing_height_ft", "casing_depth_ft"):
+                         "static_level_ft", "casing_height_ft", "casing_depth_ft", "top_of_screen_ft"):
                 r[dst] = _pos(v)
             elif dst in ("sdr_report_number", "plugging_report_number"):
                 r[dst] = int(v) if _pos(v) else None
@@ -583,12 +608,29 @@ def rollups(rows: list[dict]) -> list[dict]:
     return out
 
 
+def load_store(path: str) -> dict:
+    """The store as written (gzip where the name ends .gz, plain JSON otherwise)."""
+    opener = (lambda: gzip.open(path, "rt", encoding="utf-8")) if path.endswith(".gz") else (lambda: open(path, encoding="utf-8"))
+    with opener() as fh:
+        return json.load(fh) or {}
+
+
+def write_store(doc: dict, out: str) -> None:
+    """Atomic: compact JSON, null-valued keys left off each row, gzip where the name ends .gz."""
+    slim = dict(doc)
+    slim["wells"] = [{k: v for k, v in r.items() if v is not None} for r in doc.get("wells") or []]
+    tmp = out + ".tmp"
+    opener = (lambda: gzip.open(tmp, "wt", encoding="utf-8", compresslevel=9)) if out.endswith(".gz") else (lambda: open(tmp, "w", encoding="utf-8"))
+    with opener() as fh:
+        json.dump(slim, fh, separators=(",", ":"), ensure_ascii=False)
+    os.replace(tmp, out)
+
+
 def build(only: str | None = None) -> dict:
     held_rows, held_sources = [], {}
     if only and os.path.exists(OUT):
         # A refresh of one district keeps the others' rows and source records as they are.
-        with open(OUT, encoding="utf-8") as fh:
-            prev = json.load(fh)
+        prev = load_store(OUT)
         held_rows = [r for r in prev.get("wells") or [] if r["district"] != SOURCES[only]["district"]]
         held_sources = {k: v for k, v in (prev.get("meta") or {}).get("sources", {}).items() if k != only}
     rows, sources = list(held_rows), dict(held_sources)
@@ -607,7 +649,7 @@ def build(only: str | None = None) -> dict:
                     "districts": sorted({r["district"] for r in rows}), "wells": sum(1 for r in rows if r["kind"] != "rain gauge"),
                     "rain_gauges": sum(1 for r in rows if r["kind"] == "rain gauge"), "rows": len(rows), "rollups": len(roll),
                     "kinds": dict(Counter(r["kind"] for r in rows).most_common()),
-                    "sources": sources,
+                    "sources": sources, "not_read": NOT_READ,
                     "is_not": "a register says WHICH wells and WHAT FOR: it carries no permitted volume and no pumping; a static level on a register row is a figure filed at completion or copied from a report, not a measurement dated here; a count of registered wells is not an allocation, a capacity or a yield; a consultant-published subset is not the District's register; a monitoring point is not a permit and carries no reading; nothing here is water under any parcel",
                     "retention": "the District's own well ids, well names, owner, land-owner, operator, driller, installer and plugger identities, addresses, parcel ids, property areas, comment and construction-note fields are dropped at the row; Middle Pecos rows the District flags Confidential are counted and not carried; TWDB state well numbers and SDR report numbers are public keys and are kept",
                     "access": "public ArcGIS services read without login; every layer's rows checked against its own count and a short read refused; a refresh of one district keeps the others"},
@@ -622,10 +664,7 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     doc = build(a.only)
     out = a.out
-    tmp = out + ".tmp"
-    with open(tmp, "w", encoding="utf-8") as fh:
-        json.dump(doc, fh, indent=1, ensure_ascii=False)
-    os.replace(tmp, out)
+    write_store(doc, out)
     m = doc["meta"]
     print(f"wrote {out}: {m['wells']:,} wells and {m['rain_gauges']} rain gauges across {len(m['districts'])} districts, {m['rollups']} roll-ups")
     return 0

@@ -9591,25 +9591,26 @@ if os.path.exists(_swp):
 # ---------------------------------------------------------------- district well registers and monitoring networks: three publications named for what they are
 print("\ndistrict well registers: Middle Pecos's own register decoded by its own layers, a consultant's subset and a DRAFT network named as such, owners dropped, confidential rows counted")
 import districtregisters as _drg
-_drp = os.path.join(_REPO, "data", "water", "district_well_registers.json")
+_drp = os.path.join(_REPO, "data", "water", "district_well_registers.json.gz")
 if os.path.exists(_drp):
-    with open(_drp, encoding="utf-8") as _fh:
-        _drd = json.load(_fh)
+    import gzip as _gz
+    with _gz.open(_drp, "rt", encoding="utf-8") as _fh:
+        _drd = json.load(_fh)  # compact, gzipped; a row carries a key only where the layer filed a value
     _drm, _drw, _drs = _drd["meta"], _drd["wells"], _drd["meta"]["sources"]
     _mp = [w for w in _drw if w["district"].startswith("Middle Pecos")]
-    _pr = [w for w in _drw if w["district"].startswith("Prairielands")]
+    _pr = [w for w in _drw if w["district"].startswith("Prairielands") and w["kind"] == "registered well (consultant-published subset)"]  # the District's own register is a Halff source of its own
     _kc = [w for w in _drw if w["district"].startswith("Kinney")]
-    check(_drm["rows"] == len(_drw) == len(_mp) + len(_pr) + len(_kc) and len(_drm["districts"]) == 3
+    check(_drm["rows"] == len(_drw) >= len(_mp) + len(_pr) + len(_kc) and len(_drm["districts"]) >= 25
           and len(_mp) + _drs["mpgcd"]["confidential_rows_counted_not_carried"] == _drs["mpgcd"]["service_count"] == _drs["mpgcd"]["rows_read"] >= 3800
           and len(_pr) == _drs["prairielands"]["service_count"] == 105 and len(_kc) == _drs["kinney"]["service_count"] == 111,
           f"{len(_mp):,} Middle Pecos wells carried + {_drs['mpgcd']['confidential_rows_counted_not_carried']} confidential rows counted = the service's {_drs['mpgcd']['service_count']:,}; Prairielands 105 and Kinney 111 equal their services' counts")
     _cw = _drs["mpgcd"]["code_words"]
     check(_cw["status"]["11"] == "Capped" and _cw["status"]["1"] == "Active" and _cw["aquifer"]["6"] == "Edwards-Trinity" and _cw["aquifer"]["29"] == "Rustler"
           and _cw["use"]["4"] == "Domestic and Livestock" and _cw["exempt"]["1"] == "Yes" and _cw["pump_type"]["14"] == "Windmill"
-          and "alphabetical Texas county index" in _drs["mpgcd"]["codes_decoded_from"] and sum(1 for w in _mp if w["county"] == "Pecos") > 3000,
+          and "alphabetical Texas county index" in _drs["mpgcd"]["codes_decoded_from"] and sum(1 for w in _mp if w.get("county") == "Pecos") > 3000,
           "  Middle Pecos's codes are words learned from the District's own companion layers (11 = Capped, 6 = Edwards-Trinity, 4 = Domestic and Livestock) and its county code is the alphabetical index")
-    check(all(w["status"] is None or w["status"] in _cw["status"].values() or w["status"].startswith("code ") and "undecoded" in w["status"] for w in _mp)
-          and any(w["aquifer"] == "code 32 (undecoded by any public layer)" for w in _mp) and _drs["mpgcd"]["codes_left_undecoded"].get("Aquifer code 32") == 10,
+    check(all(w.get("status") is None or w["status"] in _cw["status"].values() or w["status"].startswith("code ") and "undecoded" in w["status"] for w in _mp)
+          and any(w.get("aquifer") == "code 32 (undecoded by any public layer)" for w in _mp) and _drs["mpgcd"]["codes_left_undecoded"].get("Aquifer code 32") == 10,
           "  a code no monitor well carries stays a code, said to be undecoded, never guessed")
     # Retention: no owner, address, parcel id, district well id, name or comment on any row; no volume field.
     _drk = set()
@@ -9622,10 +9623,11 @@ if os.path.exists(_drp):
           f"no owner, address, parcel id, district id, name, driller or comment on any row, and no volume ({len(_drk)} keys)")
     check(all(w.get("depth_ft") is None or w["depth_ft"] > 0 for w in _drw) and all(w.get("static_level_ft") is None or w["static_level_ft"] > 0 for w in _drw)
           and all(w.get("state_well_number") is None or (len(w["state_well_number"]) == 7 and w["state_well_number"].isdigit()) for w in _drw)
-          and sum(1 for w in _mp if w["state_well_number"]) >= 380 and _drs["mpgcd"]["state_well_number_notes"],
+          and sum(1 for w in _mp if w.get("state_well_number")) >= 380 and _drs["mpgcd"]["state_well_number_notes"],
           "  a printed 0 ft is missing, not a depth; a state well number is seven digits or absent, the layer's other spellings noted rather than keyed")
-    check(_drm["kinds"] == {"registered well": len(_mp), "registered well (consultant-published subset)": len(_pr), "monitoring point": len(_kc) - _drm["rain_gauges"], "rain gauge": _drm["rain_gauges"]}
-          and _drm["rain_gauges"] == 23 and all(w["kind"] == "rain gauge" for w in _kc if w["monitoring_type"] == "Rain Gauge")
+    check(_drm["kinds"]["registered well"] >= len(_mp) and _drm["kinds"]["registered well (consultant-published subset)"] == len(_pr)
+          and _drm["kinds"]["monitoring point"] == len(_kc) - _drm["rain_gauges"] and _drm["kinds"]["rain gauge"] == _drm["rain_gauges"] and sum(_drm["kinds"].values()) == len(_drw)
+          and _drm["rain_gauges"] == 23 and all(w["kind"] == "rain gauge" for w in _kc if w.get("monitoring_type") == "Rain Gauge")
           and "not the District's account" in _drs["prairielands"]["publisher"] and "DRAFT" in _drs["kinney"]["publisher"] and "SUBSET" in _drs["prairielands"]["meaning"],
           "  every row is named for what it is: a register row, a consultant's subset row, a monitoring point or a rain gauge; the two non-district publishers are said to be so")
     _drr = _drd["rollups"]
@@ -9635,14 +9637,15 @@ if os.path.exists(_drp):
           f"Pecos County's roll-up is {_drpc['wells'] if _drpc else 0:,} wells whose use and status counts sum to the total, a median depth over the {_drpc['wells_with_depth'] if _drpc else 0:,} that have one; no roll-up carries a volume")
     # The clauses.
     _drc = _drg.clause(30.89, -102.88)
-    check("Middle Pecos GCD's own well register (the public well layer behind its dashboard, read 2026-" in _drc and "wells within 1 mi —" in _drc and "domestic and livestock" in _drc
-          and "filed active" in _drc and "nearest 0." in _drc and "across the whole of Pecos County" in _drc and "median filed depth" in _drc
+    check("Middle Pecos GCD's own well register (the public well layer it publishes through its dashboard vendor, read 2026-" in _drc and "wells within 1 mi —" in _drc and "domestic and livestock" in _drc
+          and "; filed 18 active" in _drc and "nearest 0." in _drc and "across the whole of Pecos County" in _drc and "median filed depth" in _drc
           and "never how much" in _drc and "a filed static level is not a dated measurement" in _drc,
           "  a Fort Stockton point: the register's wells within a mile, their uses and statuses, the nearest as filed, the county's register, and what a register is not")
     _drc2 = _drg.clause(32.4814, -97.1053)
-    check("a consultant-published subset of Prairielands GCD's register (105 points" in _drc2 and "whose selection the item does not state" in _drc2
-          and "not the District's register and not a count of its wells" in _drc2 and "across the whole of" not in _drc2,
-          "  a Johnson County point: the subset is named a subset, given no county roll-up, and said not to be the District's register")
+    _drc2s = _drc2.find("a consultant-published subset of Prairielands GCD's register (105 points")
+    check(_drc2s > 0 and "whose selection the item does not state" in _drc2 and "not the District's register and not a count of its wells" in _drc2
+          and "Prairielands GCD's own well register" in _drc2[:_drc2s] and "across the whole of Johnson County" in _drc2[:_drc2s] and "across the whole of" not in _drc2[_drc2s:],
+          "  a Johnson County point: Prairielands' own register first (with Johnson County's roll-up), then the subset named a subset, given no roll-up of its own, and said not to be the District's register")
     _drc3 = _drg.clause(29.3109, -100.4195)
     check("Kinney County GCD's monitoring network (a DRAFT view" in _drc3 and "static-level point" in _drc3 and "rain gauge" in _drc3 and "carries no reading here" in _drc3
           and "never how much" not in _drc3 and "state well 7045503" in _drc3,
@@ -9676,6 +9679,36 @@ if os.path.exists(_drp):
         _bdr.READERS.update(_keep_readers)
     check("Confidential are counted and not carried" in _drm["retention"] and "no permitted volume and no pumping" in _drm["is_not"] and "a refresh of one district keeps the others" in _drm["access"],
           "the store says what was dropped, what a register is not, and that a refresh keeps the other districts")
+
+    # Batch 10: the Halff GMS server's district registers — read only with public evidence, counted against each service, identity dropped.
+    _gms = {k: v for k, v in _drs.items() if k not in ("mpgcd", "prairielands", "kinney")}
+    check(len(_gms) >= 20 and len(_drm["districts"]) >= 22 and _drm["wells"] >= 170000
+          and all(("Map/Public" in v["public_evidence"] or "labelled Public" in v["public_evidence"] or "labelled PUBLIC" in v["public_evidence"] or "public variant" in v["public_evidence"]) for v in _gms.values()),
+          f"{len(_gms)} Halff-hosted registers across {len(_drm['districts'])} districts, {_drm['wells']:,} wells, every source with the public page or Public label that lets it be read")
+    check(all(v["rows_read"] == v["service_count"] and (v["wells_carried"] + v["confidential_rows_counted_not_carried"] == v["service_count"]
+                                                          if isinstance(v["confidential_rows_counted_not_carried"], int) else v["wells_carried"] == v["service_count"]) for v in _gms.values()),
+          "  every Halff source's rows equal the service's own count, the Confidential rows counted and not carried where the layer flags them")
+    check(all(not ({"Owner", "OwnerId", "LandOwner", "Address", "ParcelId", "WellName", "Comments", "Registrant", "Driller", "PermitID", "OwnerID", "WellAddress", "GeneralNotes"} & set(v.get("fields_not_mapped") or [])) for v in _gms.values())
+          and all(any(f in v["dropped_fields"] for f in ("Owner", "OwnerId", "OwnerID", "Address", "WellAddress")) for v in _gms.values() if "companion_layers" not in v),
+          "  no identity field is left unmapped on any source, and each word-layer source records the owner or address field it dropped")
+    _mt = [w for w in _drw if w["district"].startswith("Middle Trinity")]
+    _bz = [w for w in _drw if w["district"].startswith("Brazoria")]
+    _pv = [w for w in _drw if w["district"].startswith("Pecan Valley")]
+    check(len(_mt) >= 31000 and _drs["middle_trinity"]["confidential_rows_counted_not_carried"] == 7 and len(_bz) >= 10000 and len(_pv) >= 4500
+          and _drs["pecan_valley"]["code_words"]["AquiferId"] and sum(1 for w in _pv if w.get("county") == "DeWitt") > 4000
+          and all(str(w.get("pump_type") or "").startswith("code ") or w.get("pump_type") is None for w in _pv),
+          f"  Middle Trinity's register ({len(_mt):,} wells; the 'no public well service' finding closes), Brazoria's ({len(_bz):,}) and Pecan Valley's ({len(_pv):,}, its codes decoded from companion layers, its pump-type codes left as codes)")
+    check(sum(1 for w in _drw if w.get("county_by_position")) > 20000 and all(w.get("county") for w in _drw if w.get("county_by_position"))
+          and _drs["panola"]["county_filled_by_position"] == _drs["panola"]["wells_carried"] and _drs["middle_trinity"]["county_filled_by_position"] == 0,
+          "  a row with no county filed is placed by position and flagged; Panola's public layer files none, Middle Trinity's files every one")
+    check(set(_drm["not_read"]) >= {"Brazos Valley Groundwater Conservation District", "Gonzales County Underground Water Conservation District", "Hemphill County Underground Water Conservation District",
+                                    "Presidio County Underground Water Conservation District"} and all("no public page" in v or "no dashboard" in v or "not a district's publication" in v for v in _drm["not_read"].values()),
+          "  the services on the same host with no public page or Public label are listed as not read, with the reason")
+    _drc4 = _drg.clause(32.22, -98.20)
+    check("Middle Trinity GCD's own well register (the public well layer it publishes through its dashboard vendor" in _drc4 and "wells within 1 mi" in _drc4 and "across the whole of Erath County" in _drc4,
+          "  a Stephenville point: Middle Trinity's register within a mile and Erath County's whole register")
+    _drc5 = _drg.clause(29.05, -95.43)
+    check("Brazoria County GCD's own well register" in _drc5 and "never how much" in _drc5, "  an Angleton point: Brazoria County GCD's register")
 
 # ---------------------------------------------------------------- district water-quality networks: the District's own sampling, the unit implied and said to be
 print("\ndistrict water quality: Panhandle GCD's 305-well sampling network, three rounds, a blank round never a zero, the nearest well's last sample")
@@ -9721,11 +9754,18 @@ if os.path.exists(_drq):
     _ask = {n for n, r in _drl.items() if r["finding"] in ("REACHED_NO_PERMIT_RECORD", "SITE_REFUSED", "SITE_UNREACHABLE", "NO_WEBSITE", "DATABASE_APP_ONLY")}
     check(_drm["requests"] == len(_drr) == len(_ask) and {r["district"] for r in _drr} == _ask and _drm["sent"] == 0 and not any(r["sent"] for r in _drr),
           f"{_drm['requests']} letters, one per authority the locator could not read a record from, and none sent")
+    import gzip as _gz
+    with _gz.open(os.path.join(_REPO, "data", "water", "district_well_registers.json.gz"), "rt", encoding="utf-8") as _fh:
+        _drq_reg = {v["district"] for k, v in json.load(_fh)["meta"]["sources"].items() if k not in ("prairielands", "kinney")}
     check(all(r["readiness"] in ("READY_TO_SEND", "NEEDS_HUMAN_LOOK_FIRST", "NEEDS_CONTACT_ROUTE", "NARROWED") for r in _drr)
-          and all(r["readiness"] == "READY_TO_SEND" for r in _drr if r["finding"] == "REACHED_NO_PERMIT_RECORD" and r["district"] not in ("Harris-Galveston Subsidence District", "Fort Bend Subsidence District"))
-          and all(r["readiness"] == "NEEDS_CONTACT_ROUTE" for r in _drr if r["finding"] == "NO_WEBSITE")
-          and all(r["readiness"] == "NARROWED" for r in _drr if r["finding"] == "DATABASE_APP_ONLY" or r["district"].endswith("Subsidence District")),
-          "  readiness follows the finding: reached → ready, no website → contact route, refused/unreachable → a person looks first, served in part → narrowed")
+          and all(r["readiness"] == "READY_TO_SEND" for r in _drr if r["finding"] == "REACHED_NO_PERMIT_RECORD"
+                  and r["district"] not in ("Harris-Galveston Subsidence District", "Fort Bend Subsidence District") and r["district"] not in _drq_reg)
+          and all(r["readiness"] == "NEEDS_CONTACT_ROUTE" for r in _drr if r["finding"] == "NO_WEBSITE" and r["district"] not in _drq_reg)
+          and all(r["readiness"] == "NARROWED" for r in _drr if r["finding"] == "DATABASE_APP_ONLY" or r["district"].endswith("Subsidence District") or r["district"] in _drq_reg),
+          "  readiness follows the finding: reached → ready, no website → contact route, refused/unreachable → a person looks first, served in part (a register held) → narrowed")
+    _mtq = next((r for r in _drr if r["district"].startswith("Middle Trinity")), None)
+    check(_mtq and _mtq["readiness"] == "NARROWED" and "31,226 wells" in _mtq["already_held"] and "an export of the well and permit layers" not in _mtq["ask"] and "permitted annual volume" in _mtq["ask"],
+          "  Middle Trinity's letter says its register is held and asks only for the permitted volumes and production the layer does not carry")
     _hg = next(r for r in _drr if r["district"] == "Harris-Galveston Subsidence District")
     check("15,206 wells" in _hg["already_held"] and "permitted groundwater volume by regulatory area" in _hg["ask"] and "406" in _hg["ask"],
           "  HGSD's letter says the register is held and asks only for permitted volume by area and the report the 406 hides")

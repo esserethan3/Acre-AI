@@ -9656,7 +9656,7 @@ if os.path.exists(_drp):
         _drk.update(w.keys())
     check(not _drk & {"Owner", "OwnerId", "LandOwne", "LandOwnerId", "Address", "ParcelId", "DistrictId", "District", "WellName", "Comment", "ConstructionNotes", "Driller", "DrillerId",
                       "Owner_Manager", "Monitoring_ID", "Local_Well_Name", "EcoKai_ID", "Id", "FID", "OBJECTID", "LegacyId", "Operator", "Plugger"}
-          and not any("volume" in k or "alloc" in k or ("permit_" in k and k != "permit_type") for k in _drk)
+          and not any("volume" in k or "alloc" in k or ("permit_" in k and k not in ("permit_type", "permit_class")) for k in _drk)  # a permit's type or class is a word, never a number or a volume
           and "Address" in _drs["mpgcd"]["dropped_fields"] and "Owner" in _drs["prairielands"]["dropped_fields"] and "Owner_Manager" in _drs["kinney"]["dropped_fields"],
           f"no owner, address, parcel id, district id, name, driller or comment on any row, and no volume ({len(_drk)} keys)")
     check(all(w.get("depth_ft") is None or w["depth_ft"] > 0 for w in _drw) and all(w.get("static_level_ft") is None or w["static_level_ft"] > 0 for w in _drw)
@@ -9719,7 +9719,7 @@ if os.path.exists(_drp):
           "the store says what was dropped, what a register is not, and that a refresh keeps the other districts")
 
     # Batch 10: the Halff GMS server's district registers — read only with public evidence, counted against each service, identity dropped.
-    _gms = {k: v for k, v in _drs.items() if k not in ("mpgcd", "prairielands", "kinney", "high_plains", "hickory", "bseacd")}  # the districts that publish for themselves are checked below
+    _gms = {k: v for k, v in _drs.items() if k not in ("mpgcd", "prairielands", "kinney", "high_plains", "hickory", "bseacd", "bseacd_permits")}  # the districts that publish for themselves are checked below
     check(len(_gms) >= 20 and len(_drm["districts"]) >= 22 and _drm["wells"] >= 170000
           and all(("Map/Public" in v["public_evidence"] or "labelled Public" in v["public_evidence"] or "labelled PUBLIC" in v["public_evidence"] or "public variant" in v["public_evidence"]) for v in _gms.values()),
           f"{len(_gms)} Halff-hosted registers across {len(_drm['districts'])} districts, {_drm['wells']:,} wells, every source with the public page or Public label that lets it be read")
@@ -9784,7 +9784,7 @@ if os.path.exists(_drp):
           and {"A_FIELD_", "C_WELL_NAME", "I_driller"} <= set(_hks["dropped_fields"]) and _Ctr(w.get("use") for w in _hk)["D&S"] > 4000
           and sum(1 for w in _hk if w.get("sdr_report_number")) > 3000 and all(0 < w["casing_size_in"] < 40 for w in _hk if w.get("casing_size_in")) and "Casing_Depth" in _hks["field_notes"],
           f"  Hickory UWCD's register from the PUBLIC-named layer of its own web map: {len(_hk):,} rows equal to the layer's count; field id, name, driller and log link dropped; the doubled 'Casing_Depth' read by range and said so")
-    _bs = [w for w in _drw if w["district"].startswith("Barton Springs")]
+    _bs = [w for w in _drw if w["district"].startswith("Barton Springs") and w["kind"] == "monitoring point"]
     _bss = _drs["bseacd"]
     _bsk = set()
     for w in _bs:
@@ -9798,9 +9798,66 @@ if os.path.exists(_drp):
           and "filed no status filed" not in _drc7 and "; no status filed —" in _drc7 and "across the whole of Mason County" in _drc7,
           "  a Mason County point: Hickory's register from its own account, D&S expanded, no doubled 'filed', the county's register")
     _drc8 = _drg.clause(30.08, -97.85)
-    check("Barton Springs/Edwards Aquifer Conservation District's monitoring network (the District's own monitor-site layer, drawn by the map its website embeds" in _drc8
+    check("Barton Springs/EACD's monitoring network (the District's own monitor-site layer, drawn by the map its website embeds" in _drc8
           and "static-level point" in _drc8 and "carries no reading here" in _drc8 and "DRAFT" not in _drc8,
           "  a Buda point: Barton Springs' network said to be the District's own, not a DRAFT view, and to carry no reading")
+    # Batch 15: the District's own FILE of active permitted wells, beside its monitoring network.
+    _bp = [w for w in _drw if w["district"].startswith("Barton Springs") and w["kind"] == "permitted well (active)"]
+    _bps = _drs["bseacd_permits"]
+    _bpk = set()
+    for w in _bp:
+        _bpk.update(w.keys())
+    check(len(_bp) == _bps["wells_carried"] == _bps["service_count"] == _bps["rows_read"] >= 300 and not _bps["fields_not_mapped"] and _bps["publisher"].startswith("the District itself")
+          and "welldata.bseacd.org" in _bps["public_evidence"] and "ACTIVE PERMITTED WELLS" in _bps["meaning"] and set(_bps["dropped_fields"]) == {"district_w", "well_locat", "permits_in", "driller_na"}
+          and not _bpk & {"district_w", "well_locat", "permits_in", "driller_na", "name", "owner", "address"} and _Ctr(w.get("permit_class") for w in _bp)["IPP Well"] > 150 and _Ctr(w.get("exempt") for w in _bp)["Nonexempt"] > 300
+          and all(w.get("county") in ("Hays", "Travis") for w in _bp) and all(w.get("depth_ft") is None or w["depth_ft"] > 0 for w in _bp) and all(1800 < w["drilled_year"] <= 2100 for w in _bp if w.get("drilled_year"))
+          and _Ctr(w.get("permitting_district") for w in _bp)["Edwards Aquifer Authority"] > 50 and "no permitted-volume field" in _bps["carries_no_volume"] and set(_drm["kinds"]) >= {"permitted well (active)", "monitoring point"},
+          f"  Barton Springs' file of active permitted wells: {len(_bp)} rows equal to the file's count, every one a permitted well with class, use, aquifer and construction; the well id, address, permit-holder field and driller dropped")
+    _bpr = _drg.rollup("Barton Springs/Edwards Aquifer Conservation District", "county", "Hays")
+    _bpm = _drg.rollup("Barton Springs/Edwards Aquifer Conservation District", "county", "Hays", "monitoring")
+    check(_bpr and _bpr["kind"] == "register" and _bpr["wells"] == sum(1 for w in _bp if w.get("county") == "Hays") and _bpm and _bpm["kind"] == "monitoring"
+          and _bpm["wells"] == sum(1 for w in _bs if w.get("county") == "Hays") and all("kind" in r for r in _drr) and _drg.rollup("Middle Pecos Groundwater Conservation District", "county", "Pecos")["kind"] == "register",
+          "  a district's monitoring network is rolled up apart from its register, and the clause's roll-up is the register's")
+    _drc9 = _drg.clause(30.08, -97.84)
+    check(_drc9.startswith("; Barton Springs/EACD's own file of ACTIVE PERMITTED wells (the daily export its well-data application publishes, read 2026-") and "holding a current permit within 1 mi (" in _drc9
+          and "Individual Production Permit" in _drc9 and "public water supply" in _drc9 and "(pws)" not in _drc9 and "no status field on the file" in _drc9
+          and "an Individual Production Permit, drilled 19" in _drc9 and "; the file holds " in _drc9 and " permitted wells across the whole of Hays County" in _drc9
+          and _drc9.endswith("a permit's class says under which of the District's rules the well was permitted, never its volume") and "Periodic" not in _drc9 and "Continuous" not in _drc9,
+          f"  a Buda point: the District's permitted wells within a mile by class and use, the nearest with its class and drilled year, the county's file, and that a class is not a volume: {_drc9[:300]}")
+    _drc10 = _drg.clause(30.0515, -98.0353)
+    check("permitted by Edwards Aquifer Authority" in _drc10 and "Limited Production Permit" in _drc10 and "Barton Springs/EACD's monitoring network" in _drc10,
+          "  a Wimberley point: a well the file places under the Authority's permit says so; the network sentence follows the file's")
+    # The shapefile reader on a fixture: a zipped shapefile served by file URL, the spec's map, drops and the county filled by position.
+    import tempfile as _tf15
+    import zipfile as _zf15
+    import numpy as _np15
+    from pyogrio.raw import write as _shp_write
+    with _tf15.TemporaryDirectory() as _td15:
+        _fx = os.path.join(_td15, "fx.shp")
+        # the raw writer wants WKB geometry; write the two points as WKB
+        import struct as _st15
+        def _wkb(x, y):
+            return b"\x01\x01\x00\x00\x00" + _st15.pack("<dd", x, y)
+        _shp_write(_fx, geometry=_np15.array([_wkb(-98.03, 30.05), _wkb(-97.78, 30.21)], dtype=object),
+                   field_data=[_np15.array(["", "Travis"], dtype=object), _np15.array(["123 Hidden Lane", "PO Box 9"], dtype=object),
+                               _np15.array([30.05, 30.21], dtype="float64"), _np15.array([-98.03, -97.78], dtype="float64"),
+                               _np15.array(["IPP Well", "LPP Well"], dtype=object), _np15.array(["Nonexempt", "Exempt"], dtype=object),
+                               _np15.array(["Domestic", "Irrigation"], dtype=object), _np15.array(["2017-03-03", "NaT"], dtype=object),
+                               _np15.array([665.0, 0.0], dtype="float64"), _np15.array(["Someone (U1-2-3)", "Nobody (C4-5-6)"], dtype=object), _np15.array(["Bee Drilling", "Not Specified"], dtype=object)],
+                   fields=["county_nam", "well_locat", "lat_dd", "lon_dd", "well_subcl", "well_class", "primary_us", "drilled_da", "well_depth", "permits_in", "driller_na"],
+                   geometry_type="Point", crs="EPSG:4326", driver="ESRI Shapefile")
+        _zp = os.path.join(_td15, "fx.zip")
+        with _zf15.ZipFile(_zp, "w") as _z:
+            for _n in os.listdir(_td15):
+                if _n.startswith("fx.") and not _n.endswith(".zip"):
+                    _z.write(os.path.join(_td15, _n), _n)
+        _spec15 = dict(_bdr.SOURCES["bseacd_permits"], file="file://" + _zp)
+        _r15, _m15 = _bdr.shapefile_register(_spec15)
+    check(len(_r15) == 2 == _m15["service_count"] == _m15["wells_carried"] and _r15[0]["county"] == "Hays" and _r15[0].get("county_by_position") is True and _r15[1]["county"] == "Travis"
+          and _r15[0]["permit_class"] == "IPP Well" and _r15[0]["exempt"] == "Nonexempt" and _r15[0]["drilled_year"] == 2017 and _r15[1]["drilled_year"] is None and _r15[0]["depth_ft"] == 665.0 and _r15[1]["depth_ft"] is None
+          and _r15[1]["use"] == "Irrigation" and all(k not in r for r in _r15 for k in ("well_locat", "permits_in", "driller_na")) and _m15["dropped_fields"] == ["well_locat", "permits_in", "driller_na"]
+          and _m15["county_filled_by_position"] == 1 and _m15["fields_not_mapped"] == [] and isinstance(_m15["data_last_edited"], (str, type(None))),
+          f"  the shapefile reader: two fixture wells read by the spec's map, a blank county filled by position, NaT and 0 ft read as missing, the address, permit-holder and driller fields never carried: {_r15} {_m15.get('dropped_fields')}")
 
 # ---------------------------------------------------------------- district water-quality networks: the District's own sampling, the unit implied and said to be
 print("\ndistrict water quality: Panhandle GCD's 305-well sampling network, three rounds, a blank round never a zero, the nearest well's last sample")
@@ -11524,7 +11581,7 @@ _ugl_usgs = ("USGS groundwater: the nearest USGS-measured site 128 m away (USGS-
              "latest 196 ft below land surface on 2026-09-01; annual medians 1949–2026 (2 years with readings): 209 ft then 198 ft, shallower; 2 such sites within 2 mi (USGS Water Data API, readings through 2026-09-01, read 2026-09-16) — "
              "field readings at a USGS well, not this parcel's water, not today's level, not a yield or a supply")
 _ugl_rest = _ugl[len(_ugl_usgs):] if _ugl.startswith(_ugl_usgs) else None
-check(_ugl_rest is not None and (_ugl_rest == "" or (_ugl_rest.startswith("; Barton Springs/Edwards Aquifer Conservation District's monitoring network (") and "carries no reading here" in _ugl_rest)),
+check(_ugl_rest is not None and (_ugl_rest == "" or (_ugl_rest.startswith("; Barton Springs/EACD's monitoring network (") and "carries no reading here" in _ugl_rest)),
       f"the line names the nearest site, its GWDB cross-reference, record, latest reading, median change and the count within 2 mi, then only the District's own monitoring network beside it: {_ugl}")
 _ugl2 = _slg.LINES["usgs_groundwater"]({"location.lat": 31.0, "location.lon": -100.0})
 check(_ugl2.startswith("USGS groundwater: no USGS-measured groundwater site within 2 mi — the USGS network is sparse and this is not evidence about the water here")

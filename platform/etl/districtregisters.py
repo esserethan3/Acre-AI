@@ -31,8 +31,8 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PATH = os.path.join(ROOT, "data", "water", "district_well_registers.json.gz")
 MILE_KM = 1.609344
 def short(district: str) -> str:
-    return (district.replace("Drainage and Groundwater Conservation District", "DGCD").replace("Groundwater Conservation District", "GCD")
-            .replace("Underground Water Conservation District", "UWCD").replace(" No. 1", "").strip())
+    return (district.replace("Drainage and Groundwater Conservation District", "DGCD").replace("Edwards Aquifer Conservation District", "EACD")
+            .replace("Groundwater Conservation District", "GCD").replace("Underground Water Conservation District", "UWCD").replace(" No. 1", "").strip())
 
 
 @functools.lru_cache(maxsize=1)
@@ -97,7 +97,7 @@ def _own_publication(district: str) -> str | None:
     return "the well layers its own public map draws from its own server" if "server" in pub else "the PUBLIC-named well layer of its own web map, on its own ArcGIS Online account"
 
 
-USE_CODES = {"d&s": "domestic and stock (the District's code D&S)"}
+USE_CODES = {"d&s": "domestic and stock (the District's code D&S)", "public water supply (pws)": "public water supply"}
 
 
 def _use_word(u) -> str:
@@ -105,9 +105,10 @@ def _use_word(u) -> str:
     return USE_CODES.get(w, w)
 
 
-def rollup(district: str, scope: str, name: str) -> dict | None:
+def rollup(district: str, scope: str, name: str, kind: str = "register") -> dict | None:
+    """A district's roll-up for a county or aquifer — its register's by default; kind='monitoring' for its monitoring network's."""
     for r in _load().get("rollups") or []:
-        if r["district"] == district and r["scope"] == scope and r["name"] == name:
+        if r["district"] == district and r["scope"] == scope and r["name"] == name and r.get("kind", "register") == kind:
             return r
     return None
 
@@ -131,8 +132,13 @@ def _well_words(w: dict) -> str:
         bits.append(f"static level {w['static_level_ft']:,.0f} ft as filed")
     if w.get("casing_size_in"):
         bits.append(f"{w['casing_size_in']:g}-in casing")
-    if w.get("exempt") in ("Yes", "No"):
-        bits.append("exempt" if w["exempt"] == "Yes" else "non-exempt")
+    if w.get("exempt") in ("Yes", "No", "Exempt", "Nonexempt"):
+        bits.append("exempt" if w["exempt"] in ("Yes", "Exempt") else "non-exempt")
+    if w.get("permit_class"):
+        pc = str(w["permit_class"])
+        bits.append({"IPP Well": "an Individual Production Permit", "LPP Well": "a Limited Production Permit"}.get(pc, f"the District's class '{pc}'"))
+    if w.get("permitting_district") and not str(w["permitting_district"]).startswith(("BSEACD", "Barton")):
+        bits.append(f"permitted by {w['permitting_district']}")
     if w.get("permit_type"):
         pt = _low(w["permit_type"])
         bits.append(pt if "permit" in pt or pt in ("registered",) else f"{pt} permit")
@@ -142,6 +148,8 @@ def _well_words(w: dict) -> str:
         bits.append(f"state well {w['state_well_number']}")
     if w.get("completion_year") or w.get("application_year"):
         bits.append(f"{'completed' if w.get('completion_year') else 'applied for in'} {w.get('completion_year') or w.get('application_year')}")
+    elif w.get("drilled_year"):
+        bits.append(f"drilled {w['drilled_year']}")
     return ", ".join(bits) or "no use, aquifer or construction filed"
 
 
@@ -186,17 +194,24 @@ def clause(lat, lon) -> str:
             statuses = Counter(_low(x.get("status")) for x in wells if x.get("status") and _low(x.get("status")) not in ("unknown", "not set"))
             status_words = ("filed " + ", ".join(f"{n} {st}" for st, n in statuses.most_common(3))) if statuses else "no status filed"
             subset = kind == "registered well (consultant-published subset)"
+            permitted = kind == "permitted well (active)"
             if subset:
                 head = (f"; a consultant-published subset of {sh}'s register (105 points on ArcGIS Online whose selection the item does not state, "
                         f"read {read}) places {len(wells)} {'well' if len(wells) == 1 else 'wells'} within 1 mi")
+            elif permitted:
+                classes = Counter(str(x.get("permit_class") or "class not stated") for x in wells)
+                class_words = ", ".join(f"{n} {'Individual Production Permit' if c == 'IPP Well' else 'Limited Production Permit' if c == 'LPP Well' else c.lower()}{'s' if n != 1 and c in ('IPP Well', 'LPP Well') else ''}"
+                                        for c, n in classes.most_common(3))
+                head = (f"; {sh}'s own file of ACTIVE PERMITTED wells (the daily export its well-data application publishes, read {read}) "
+                        f"places {len(wells)} {'well' if len(wells) == 1 else 'wells'} holding a current permit within 1 mi ({class_words})")
             else:
                 where = _own_publication(d) or "the public well layer it publishes through its dashboard vendor"
                 head = f"; {sh}'s own well register ({where}, read {read}) places {len(wells)} {'well' if len(wells) == 1 else 'wells'} within 1 mi"
-            s = head + f" — {use_words}; {status_words} — nearest {mi:.2f} mi away ({_well_words(w)})"
+            s = head + f" — {use_words}; {status_words if not permitted else 'no status field on the file'} — nearest {mi:.2f} mi away ({_well_words(w)})"
             r = rollup(d, "county", w.get("county")) if w.get("county") and not subset else None
             if r and r["wells"] >= 10:
                 top = list(r["by_use"].items())[:2]
-                s += (f"; the register holds {r['wells']:,} wells across the whole of {r['name']} County, "
+                s += (f"; the {'file holds' if permitted else 'register holds'} {r['wells']:,} {'permitted ' if permitted else ''}wells across the whole of {r['name']} County, "
                       + " and ".join(f"{n:,} {'use not stated' if u in ('(not stated)', 'not stated') else _use_word(u)}" for u, n in top) + " among them"
                       + (f", median filed depth {r['median_depth_ft']:,.0f} ft over the {r['wells_with_depth']:,} with one" if r.get("median_depth_ft") else ""))
             if subset:
@@ -206,4 +221,6 @@ def clause(lat, lon) -> str:
     if any(kind != "monitoring" for _, kind in order):
         out += (". A register says which wells and what for, never how much: it carries no permitted volume and no pumping, a filed static level is "
                 "not a dated measurement, and a count of wells is not a capacity, a yield or an allocation")
+        if any(kind == "permitted well (active)" for _, kind in order):
+            out += "; a permit's class says under which of the District's rules the well was permitted, never its volume"
     return out

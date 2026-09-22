@@ -47,6 +47,17 @@ WHAT EACH ONE IS — the layer's own meaning, not a reading of it:
                      carries no reading here. An INVENTORY OF WHERE THE
                      DISTRICT (or its consultant) MONITORS.
 
+A DISTRICT'S OWN PUBLIC FILE (shapefile_register). Barton Springs/EACD's
+well-data application (welldata.bseacd.org, linked from bseacd.org) names a
+zipped shapefile of the District's ACTIVE PERMITTED WELLS as its public
+download, refreshed daily: 353 wells holding a current permit (Individual
+or Limited Production Permit; two exempt beside them) with use, aquifer,
+formation, management zone, depth and bore. Read as kind 'permitted well
+(active)' beside the District's monitoring network; the well id, the
+street address, the permit-holder-and-number field and the driller are
+dropped at the row. A refresh of one of a district's sources keeps the
+district's other publications.
+
 WHAT IS KEPT AND WHAT IS NOT. Location, use, exempt status, status, aquifer,
 county, depth, casing, pump depth and size, capacities, static level, dates
 as years, TWDB state well numbers (public keys) and SDR report numbers. The
@@ -91,9 +102,9 @@ KC = "https://services3.arcgis.com/Cnw4LfslQ07yRXuZ/arcgis/rest/services/DRAFT_K
 SOURCES = {
     "mpgcd": {"district": "Middle Pecos Groundwater Conservation District", "publisher": "the District's dashboard vendor (Halff) on the District's behalf: mpgcd.halff.com's Map/Public page loads this service",
               "layer": f"{MP}/0", "companions": {"words": f"{MP}/2", "monitor": f"{MP}/4"}, "item": None, "meaning": "the District's well register (\"All Wells\")"},
-    "prairielands": {"district": "Prairielands Groundwater Conservation District", "publisher": "ArcGIS Online account CAI_Austin (a consultant; not the District's account)",
+    "prairielands": {"kinds": ["registered well (consultant-published subset)"], "district": "Prairielands Groundwater Conservation District", "publisher": "ArcGIS Online account CAI_Austin (a consultant; not the District's account)",
                      "layer": PR, "item": "fdd20d2bd46e4935974b850829578aed", "meaning": "a consultant-published SUBSET of the District's register: 105 points whose selection the item does not state"},
-    "kinney": {"district": "Kinney County Groundwater Conservation District", "publisher": "ArcGIS Online account u06364ARC (a view titled DRAFT; not the District's account)",
+    "kinney": {"district": "Kinney County Groundwater Conservation District", "kinds": ["monitoring point", "rain gauge"], "publisher": "ArcGIS Online account u06364ARC (a view titled DRAFT; not the District's account)",
                "layer": KC, "item": "3df99b639d0145fb976db1a1f1cfb81f", "meaning": "the monitoring network (static-level wells and rain gauges): an inventory of where readings are taken, not the readings"},
     # The Halff GMS server (below): read only where the district's own public page loads the service or the district labelled it Public.
     "brewster": {"district": "Brewster County Groundwater Conservation District", "gms": True, "layer": "https://gisservices.halff.com/ags/rest/services/BrewsterCountyGCD/Brewster_Wells_PROD/MapServer/7",
@@ -179,6 +190,17 @@ SOURCES = {
                         "PSI", "ProbeModel", "ProbeSN", "WLChng", "Webmap"],
                "field_notes": "MinDTW and MaxDTW are the site's filed range of depth to water, not dated readings; WaterConductivity's header names two units (uS/cm and mg/L) and the value is kept as filed; the probe, cable, access-combination and notes fields are equipment and access details, dropped; a County of 'False' is read as none and filled by position",
                "carries_no_volume": "a monitoring site carries no volume and, on this layer, no reading; it says where the District measures"},
+    "bseacd_permits": {"district": "Barton Springs/Edwards Aquifer Conservation District", "file": "https://bseacd-data.org/pubfiles/bseacd_wells_active.zip", "kind": "permitted well (active)",
+                       "publisher": "the District itself, from the public file its own well-data application (welldata.bseacd.org, linked from bseacd.org) downloads",
+                       "meaning": "the District's ACTIVE PERMITTED WELLS — every well holding a current District permit (Individual or Limited Production Permit; two exempt wells beside them), with its use, aquifer, formation, management zone, depth and bore, refreshed daily by the District — not the District's monitoring network and not a list of every well in the District",
+                       "evidence": "the District's own well-data application (welldata.bseacd.org) names this file as its public download of active wells; bseacd.org links the application",
+                       "fields": {"county_nam": "county", "well_loc_1": "town", "watershed_": "watershed", "tx_grid": "state_grid_cell", "lat_dd": "lat", "lon_dd": "lon", "elevation_": "elevation_ft",
+                                  "mgmtzone_n": "management_zone", "district_n": "permitting_district", "well_class": "exempt", "well_subcl": "permit_class", "primary_us": "use", "secondary_": "secondary_use",
+                                  "drilled_da": "drilled_year", "well_depth": "depth_ft", "bore_diam_": "borehole_diameter_in", "aquifer_gr": "aquifer", "aquifer_na": "aquifer_unit", "formation_": "formation_code", "formatio_1": "formation"},
+                       "drop": ["district_w", "well_locat", "permits_in", "driller_na"],
+                       "field_notes": "well_class reads 'Nonexempt' or 'Exempt' and is carried as the exempt field; well_subcl is the District's permit class (IPP = Individual Production Permit, LPP = Limited Production Permit); district_n names the district whose permit the well holds (some wells in the District's file sit under the Edwards Aquifer Authority's or Plum Creek CD's permit); the District's well id, the street address, the permit-holder-and-number field and the driller are dropped at the row",
+                       "units": "feet (depth, elevation) and inches (bore) as the field names say; the file states no unit",
+                       "carries_no_volume": "no permitted-volume field: the file says which wells hold a permit and of what class, never how much"},
     "brazoria": {"district": "Brazoria County Groundwater Conservation District", "gms": True, "layer": "https://gisservices.halff.com/ags/rest/services/BrazoriaGMS/Brazoria_Wells_PROD/MapServer/3",
                  "evidence": "loaded by the District's public map page bcgroundwater.halff.com/Map/Public, which the District's website links"},
 }
@@ -725,7 +747,83 @@ def agol_register(spec: dict) -> tuple[list[dict], dict]:
     return rows, meta
 
 
-READERS = {"mpgcd": mpgcd, "prairielands": prairielands, "kinney": kinney, "high_plains": hpwd_register, "hickory": agol_register, "bseacd": agol_register}
+def shapefile_register(spec: dict) -> tuple[list[dict], dict]:
+    """A district's own public well FILE — a zipped shapefile the district's own application links (Barton
+    Springs/EACD's daily 'active wells' export) — read through a field map the spec supplies: every row counted
+    against the file's own feature count, identity fields dropped by name, county filled by position where blank."""
+    import io
+    import zipfile
+    from pyogrio import read_info
+    from pyogrio.raw import read as _shp_read
+    last = None
+    for i in range(5):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(spec["file"], headers={"User-Agent": UA}), timeout=300) as resp:
+                blob, modified = resp.read(), resp.headers.get("Last-Modified")
+            break
+        except Exception as e:  # noqa: BLE001
+            last = e
+            time.sleep(2 ** i)
+    else:
+        raise SystemExit(f"{spec['file']}: {last}")
+    tmp = os.path.join(ROOT, "data", "water", ".shapefile_register.zip")
+    with open(tmp, "wb") as fh:
+        fh.write(blob)
+    try:
+        names_in_zip = zipfile.ZipFile(io.BytesIO(blob)).namelist()
+        shp = [n for n in names_in_zip if n.lower().endswith(".shp")]
+        if len(shp) != 1:
+            raise SystemExit(f"{spec['file']}: {len(shp)} shapefiles in the zip — refused")
+        path = f"/vsizip/{tmp}/{shp[0]}"
+        expected = int(read_info(path)["features"])
+        meta_s, _idx, geom, fields = _shp_read(path, read_geometry=True)
+    finally:
+        os.remove(tmp)
+    names = list(meta_s["fields"])
+    cols = {n: list(v) for n, v in zip(names, fields)}
+    fmap, drop = spec["fields"], spec["drop"]
+    rows, by_position = [], 0
+    for i in range(expected):
+        r: dict = {"district": spec["district"], "kind": spec.get("kind") or "registered well"}
+        for src, dst in fmap.items():
+            if src not in cols:
+                continue
+            v = cols[src][i]
+            if v is not None and not isinstance(v, str) and hasattr(v, "item"):
+                v = v.item()
+            if dst in ("lat", "lon"):
+                nv = _num(v)
+                r[dst] = round(nv, 6) if nv is not None else None
+            elif dst.endswith("_year"):
+                t = str(v) if v not in (None, "") else ""
+                r[dst] = int(t[:4]) if t[:4].isdigit() and 1800 < int(t[:4]) <= 2100 else None
+            elif dst.endswith(("_ft", "_in", "_gpm")):
+                r[dst] = _pos(v)
+            else:
+                t = str(v).strip() if v not in (None, "") else None
+                if t and dst == "county":
+                    t = t.title()
+                r[dst] = t if t and t not in ("0", "None", "Not Set", "UNKNOWN", "Unknown", "NaT", "N/A", "Not Specified") else None
+        if not r.get("county") and r.get("lat") is not None and r.get("lon") is not None:
+            c = _county_of(r["lon"], r["lat"])
+            if c:
+                r["county"], r["county_by_position"] = c, True
+                by_position += 1
+        rows.append(r)
+    if len(rows) != expected:
+        raise SystemExit(f"{spec['file']}: the file counts {expected} features, {len(rows)} rows read — refused")
+    meta = {"layer": spec["file"], "publisher": spec["publisher"], "meaning": spec["meaning"], "public_evidence": spec["evidence"],
+            "service_count": expected, "rows_read": expected, "wells_carried": len(rows), "confidential_rows_counted_not_carried": "the file carries no Confidential field",
+            "county_filled_by_position": by_position, "data_last_edited": (modified or "").strip() or None, "file_last_modified_header": modified,
+            "dropped_fields": [n for n in names if n in drop], "fields_not_mapped": sorted(n for n in names if n not in fmap and n not in drop),
+            "field_notes": spec.get("field_notes"), "units": spec.get("units", "the field names imply feet and inches where they say so; the file states no unit"),
+            "carries_no_volume": spec.get("carries_no_volume", "no permitted-volume or pumped-volume field; the file says which wells hold a permit, never how much"),
+            "retrieved": _dt.date.today().isoformat()}
+    return rows, meta
+
+
+READERS = {"mpgcd": mpgcd, "prairielands": prairielands, "kinney": kinney, "high_plains": hpwd_register, "hickory": agol_register, "bseacd": agol_register,
+           "bseacd_permits": shapefile_register}
 
 
 def rollups(rows: list[dict]) -> list[dict]:
@@ -733,10 +831,11 @@ def rollups(rows: list[dict]) -> list[dict]:
     for r in rows:
         if r["kind"] == "rain gauge":
             continue
+        family = "monitoring" if r["kind"] == "monitoring point" else "register"  # a district's monitoring network is rolled up apart from its register
         for scope, key in (("county", r.get("county")), ("aquifer", r.get("aquifer"))):
             if not key:
                 continue
-            g = groups.setdefault((r["district"], scope, key), {"district": r["district"], "scope": scope, "name": key, "wells": 0,
+            g = groups.setdefault((r["district"], family, scope, key), {"district": r["district"], "kind": family, "scope": scope, "name": key, "wells": 0,
                                                                 "by_use": Counter(), "by_status": Counter(), "by_exempt": Counter(),
                                                                 "depths": [], "static_levels": []})
             g["wells"] += 1
@@ -749,11 +848,11 @@ def rollups(rows: list[dict]) -> list[dict]:
                 g["static_levels"].append(r["static_level_ft"])
     out = []
     for g in groups.values():
-        out.append({"district": g["district"], "scope": g["scope"], "name": g["name"], "wells": g["wells"],
+        out.append({"district": g["district"], "kind": g["kind"], "scope": g["scope"], "name": g["name"], "wells": g["wells"],
                     "by_use": dict(g["by_use"].most_common()), "by_status": dict(g["by_status"].most_common()), "by_exempt": dict(g["by_exempt"].most_common()),
                     "wells_with_depth": len(g["depths"]), "median_depth_ft": round(median(g["depths"]), 1) if g["depths"] else None,
                     "wells_with_static_level": len(g["static_levels"]), "median_static_level_ft": round(median(g["static_levels"]), 1) if g["static_levels"] else None})
-    out.sort(key=lambda g: (g["district"], g["scope"], g["name"]))
+    out.sort(key=lambda g: (g["district"], g["kind"], g["scope"], g["name"]))
     return out
 
 
@@ -780,7 +879,8 @@ def build(only: str | None = None) -> dict:
     if only and os.path.exists(OUT):
         # A refresh of one district keeps the others' rows and source records as they are.
         prev = load_store(OUT)
-        held_rows = [r for r in prev.get("wells") or [] if r["district"] != SOURCES[only]["district"]]
+        emitted = set(SOURCES[only].get("kinds") or [SOURCES[only].get("kind") or "registered well"])
+        held_rows = [r for r in prev.get("wells") or [] if r["district"] != SOURCES[only]["district"] or r["kind"] not in emitted]
         held_sources = {k: v for k, v in (prev.get("meta") or {}).get("sources", {}).items() if k != only}
     rows, sources = list(held_rows), dict(held_sources)
     for key, spec in SOURCES.items():

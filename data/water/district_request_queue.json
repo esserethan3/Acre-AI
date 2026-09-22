@@ -667,7 +667,7 @@
     "Swisher",
     "Terry"
    ],
-   "already_held": "the District's observation-well water levels 2016–2026 and its well inventory as counts, from its public ArcGIS services",
+   "already_held": "the District's well register as its public map draws it (102,677 rows: permit type and status, use, aquifer, depths; no volume), its observation-well water levels with the 1976-to-date history table behind its map, and its 2026 aquifer atlas, all from its own ArcGIS server",
    "ask": "the permit register with permitted annual volume where the District keeps one, and reported production if any is collected",
    "letter": "records_requests/water/districts/high_plains_underground_water_conservation_district_no_1_permit_register_request.txt",
    "contact_route": [

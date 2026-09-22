@@ -78,6 +78,14 @@ def within(lat, lon, radius_km: float = MILE_KM) -> list[tuple[float, dict]]:
     return out
 
 
+def _own_server(district: str) -> bool:
+    """True where the district publishes from its own server rather than through a vendor host (the source's own publisher word)."""
+    for src in (meta().get("sources") or {}).values():
+        if src.get("district") == district:
+            return str(src.get("publisher") or "").startswith("the District itself")
+    return False
+
+
 def rollup(district: str, scope: str, name: str) -> dict | None:
     for r in _load().get("rollups") or []:
         if r["district"] == district and r["scope"] == scope and r["name"] == name:
@@ -107,7 +115,8 @@ def _well_words(w: dict) -> str:
     if w.get("exempt") in ("Yes", "No"):
         bits.append("exempt" if w["exempt"] == "Yes" else "non-exempt")
     if w.get("permit_type"):
-        bits.append(f"{_low(w['permit_type'])} permit" if "permit" not in _low(w["permit_type"]) else _low(w["permit_type"]))
+        pt = _low(w["permit_type"])
+        bits.append(pt if "permit" in pt or pt in ("registered",) else f"{pt} permit")
     if w.get("status") and _low(w["status"]) not in ("unknown",):
         bits.append(f"filed {_low(w['status'])}")
     if w.get("state_well_number"):
@@ -159,13 +168,14 @@ def clause(lat, lon) -> str:
                 head = (f"; a consultant-published subset of {sh}'s register (105 points on ArcGIS Online whose selection the item does not state, "
                         f"read {read}) places {len(wells)} {'well' if len(wells) == 1 else 'wells'} within 1 mi")
             else:
-                head = f"; {sh}'s own well register (the public well layer it publishes through its dashboard vendor, read {read}) places {len(wells)} {'well' if len(wells) == 1 else 'wells'} within 1 mi"
+                where = "the well layers its own public map draws from its own server" if _own_server(d) else "the public well layer it publishes through its dashboard vendor"
+                head = f"; {sh}'s own well register ({where}, read {read}) places {len(wells)} {'well' if len(wells) == 1 else 'wells'} within 1 mi"
             s = head + f" — {use_words}; filed {status_words} — nearest {mi:.2f} mi away ({_well_words(w)})"
             r = rollup(d, "county", w.get("county")) if w.get("county") and not subset else None
             if r and r["wells"] >= 10:
                 top = list(r["by_use"].items())[:2]
                 s += (f"; the register holds {r['wells']:,} wells across the whole of {r['name']} County, "
-                      + " and ".join(f"{n:,} {_low(u)}" for u, n in top) + " among them"
+                      + " and ".join(f"{n:,} {'use not stated' if u in ('(not stated)', 'not stated') else _low(u)}" for u, n in top) + " among them"
                       + (f", median filed depth {r['median_depth_ft']:,.0f} ft over the {r['wells_with_depth']:,} with one" if r.get("median_depth_ft") else ""))
             if subset:
                 s += " — not the District's register and not a count of its wells"

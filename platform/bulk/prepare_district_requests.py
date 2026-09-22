@@ -55,8 +55,8 @@ ASK_FINDINGS = ("REACHED_NO_PERMIT_RECORD", "SITE_REFUSED", "SITE_UNREACHABLE", 
 # What was found behind the six database applications (platform/docs/groundwater-permits.md, "probed 2026-09-22").
 PROBED = {
     "High Plains Underground Water Conservation District No. 1": {
-        "held": "the District's observation-well water levels 2016–2026 and its well inventory as counts, from its public ArcGIS services",
-        "not_asked": "water-level readings, the well inventory",
+        "held": "the District's well register as its public map draws it (102,677 rows: permit type and status, use, aquifer, depths; no volume), its observation-well water levels with the 1976-to-date history table behind its map, and its 2026 aquifer atlas, all from its own ArcGIS server",
+        "not_asked": "the well register (locations, permit type and status, use, construction), water-level readings, the atlas contours",
         "ask": "the permit register with permitted annual volume where the District keeps one, and reported production if any is collected"},
     "South Plains Underground Water Conservation District": {
         "held": "the District's 139-well water-level series 2014–2025 from its published item",

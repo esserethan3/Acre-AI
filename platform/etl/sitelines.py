@@ -78,6 +78,7 @@ import districtlevels                                                      # noq
 import districtregisters                                                   # noqa: E402
 import districtquality                                                     # noqa: E402
 import districtunits                                                      # noqa: E402
+import districtatlas                                                      # noqa: E402
 import pwssources
 import pwswells                                                              # noqa: E402
 import evaporation                                                          # noqa: E402
@@ -2455,6 +2456,11 @@ def usgs_groundwater_line(r: dict) -> str | None:
     # measured winter series at a named public well, never the parcel's own
     # water table.
     extra = districtlevels.clause(lat, lon)
+    # The district's own aquifer atlas — the contours it draws of the water
+    # table, saturated thickness and base of aquifer — and its own field
+    # study nearby (districtatlas.py: High Plains UWCD): where the District's
+    # interpolated line sits, never a measurement under the parcel.
+    extra += districtatlas.clause(lat, lon)
     # The district's own well register or monitoring network within a mile
     # (districtregisters.py: which wells and what for, never how much), and
     # the district's own quality-monitoring well within 10 km with what its

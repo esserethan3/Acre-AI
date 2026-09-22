@@ -2,14 +2,14 @@
  "meta": {
   "version": "water-gaps-2",
   "built": "2026-09-22",
-  "datasets": 98,
+  "datasets": 100,
   "by_state": {
    "NOT_APPLICABLE": 34,
    "MEASURE": 33,
    "COMPLETE": 21,
-   "PARTIAL": 10
+   "PARTIAL": 12
   },
-  "stores_on_disk": 109,
+  "stores_on_disk": 110,
   "stores_no_module_reads": [
    "county_coverage.json",
    "gam_grids.json",
@@ -373,13 +373,13 @@
   },
   {
    "key": "district_register_wells",
-   "label": "wells on a district's own published register (23 districts on the Halff GMS server, Middle Pecos among them; a consultant's Prairielands subset; Kinney's monitoring points)",
+   "label": "wells on a district's own published register (High Plains UWCD from its own server; 23 districts on the Halff GMS server, Middle Pecos among them; a consultant's Prairielands subset; Kinney's monitoring points)",
    "store": "district_well_registers.json.gz",
-   "counties": 110,
-   "records": 173782,
+   "counties": 122,
+   "records": 276459,
    "state": "PARTIAL",
    "gap": "acquisition",
-   "why": "110 counties hold a well from a district's own published register or monitoring inventory: 176,820 wells across 25 districts \u2014 twenty-three districts' registers on the Halff GMS server (gisservices.halff.com), each read only where the district's own public map page loads the service or the district labelled it Public, plus a consultant's 105-point subset of Prairielands' register and Kinney County GCD's DRAFT monitoring network, each named for what it is. Owners, addresses, parcel ids and district well ids are dropped at the row; Confidential rows are counted, not carried. What remains is the districts on no public host: about seventy authorities publish no register at all, and five services on the same host (Brazos Valley, Gonzales, Hemphill, Presidio, the GMA 4 compilation) have no public page and no Public label and are listed as not read.\n",
+   "why": "122 counties hold a well from a district's own published register or monitoring inventory: 279,497 wells across 26 districts \u2014 High Plains UWCD's 102,677-row register from its own server (the two well layers its public map draws), twenty-three districts' registers on the Halff GMS server (gisservices.halff.com), each read only where the district's own public map page loads the service or the district labelled it Public, plus a consultant's 105-point subset of Prairielands' register and Kinney County GCD's DRAFT monitoring network, each named for what it is. Owners, addresses, parcel ids and district well ids are dropped at the row; Confidential rows are counted, not carried. What remains is the districts on no public host: about seventy authorities publish no register at all, and five services on the same host (Brazos Valley, Gonzales, Hemphill, Presidio, the GMA 4 compilation) have no public page and no Public label and are listed as not read.\n",
    "next": "Ask the districts on no public host through the request queue (their letters now ask for the register and the permitted volumes); re-check the four unread Halff services for a public page each quarter; and for the twenty-three read, ask for the permitted annual volumes the layers do not carry (their letters are narrowed to that).\n",
    "rendered_by": [
     "districtregisters.py"
@@ -439,6 +439,42 @@
    "next": "Keep the request queue moving for the districts with no public register; read any district's permit layer the moment a public page loads it, dropping number, applicant and driller at the row.\n",
    "rendered_by": [
     "districtunits.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "district_atlas_contours",
+   "label": "contour lines of a district's own aquifer atlas (High Plains UWCD 2026: water table, saturated thickness, base of aquifer)",
+   "store": "district_aquifer_atlas.json",
+   "counties": 16,
+   "records": 1215,
+   "state": "PARTIAL",
+   "gap": "acquisition",
+   "why": "One district draws and publishes an aquifer atlas as vector contours: High Plains UWCD's 2026 water-table, saturated-thickness and base-of-aquifer lines over its sixteen counties (1,231 lines). TWDB's modelled surfaces and the GWDB's measured wells cover the rest of the state at their own resolution; no other district's own atlas was found as a public layer.\n",
+   "next": "Read any district's contour or raster atlas the moment its public map draws it; High Plains' per-year depletion contours (Bore/Contours, 2011\u20132026) refuse every query and are listed as not read \u2014 retry them on each refresh.\n",
+   "rendered_by": [
+    "districtatlas.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "district_study_tests",
+   "label": "a district's own pump-test and sampling study (High Plains UWCD's Dockum study: flow tests and TDS samples)",
+   "store": "district_aquifer_atlas.json via flow_tests and grab_samples",
+   "counties": 11,
+   "records": 534,
+   "state": "PARTIAL",
+   "gap": "acquisition",
+   "why": "High Plains UWCD's Dockum aquifer study \u2014 274 flow tests (GPM) and 260 grab samples (TDS) \u2014 is the one district-run pump-test and sampling campaign found as a public layer; the GWDB's well tests and the quality portal carry the state's.\n",
+   "next": "Read any other district's study layers as they appear on a public server; ask, through the request queue, for the test reports behind the districts' production permits.\n",
+   "rendered_by": [
+    "districtatlas.py"
    ],
    "stamped_by": null,
    "reaches_a_reader": true,

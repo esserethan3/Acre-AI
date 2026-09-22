@@ -59,6 +59,8 @@ UA = "acre-ai water research (urllib; district observation-well networks)"
 HPWD = "https://gis.hpwd.org/arcgis/rest/services/HalffService"
 HPWD_OBS = f"{HPWD}/LiveOBSWellsV4_HAIHPWD/MapServer/1"
 HPWD_ALL = f"{HPWD}/LiveAllWellsV2_HAIHPWD/MapServer/0"
+HPWD_HIST_WELLS = f"{HPWD}/WebMapWaterLevels/MapServer/0"      # 1,366 water-level wells the District's public map draws
+HPWD_HIST_TABLE = f"{HPWD}/WebMapWaterLevels/MapServer/3"      # their measurements, one row per well-year, 1976 to date
 SPUWCD_ITEM = "https://www.arcgis.com/sharing/rest/content/items/aeb461c276074fcba7d3af87dbeffd7c"
 DROP = ("WellID", "PermitNumber", "DistrictNumber", "ESRI_OID", "GPSUnit", "ObservationStatusID", "AquiferID")
 COMMENT = re.compile(r"^comments", re.I)
@@ -175,6 +177,92 @@ def hpwd_obs() -> tuple[list[dict], dict]:
             "measurement": "depth to water below the measuring point, feet; saturated thickness = base-of-aquifer depth − depth to water, the District's arithmetic",
             "method_field": "as the District recorded it per reading (electric line, steel tape, …)"}
     return wells, meta
+
+
+def _swn_dashed(v) -> str | None:
+    s = str(v or "").strip()
+    if len(s) == 6:
+        s = "0" + s
+    return f"{s[:2]}-{s[2:4]}-{s[4:]}" if len(s) == 7 and s.isdigit() else (s or None)
+
+
+def hpwd_history() -> tuple[dict[str, dict], dict]:
+    """The District's water-level HISTORY behind its public map: WebMapWaterLevels' well layer joined to its
+    measurement table by the service's WellID (dropped once joined). One reading a year per well, 1976 to date,
+    depth to water in feet; the method and status are codes the service publishes no table for, kept as codes."""
+    exp_w, exp_m = _count(HPWD_HIST_WELLS), _count(HPWD_HIST_TABLE)
+    wells = list(_pages(HPWD_HIST_WELLS, "*"))
+    meas = list(_pages(HPWD_HIST_TABLE, "*"))
+    if len(wells) != exp_w or len(meas) != exp_m:
+        raise SystemExit(f"HPWD water-level history: service counts {exp_w} wells / {exp_m} measurements, pull returned {len(wells)} / {len(meas)} — refused")
+    by_well: dict = {}
+    codes = {"method": set(), "status": set()}
+    on_layer = {a.get("WellID") for a in wells}
+    not_positive, not_on_layer, same_year_again = 0, 0, 0
+    for m in meas:
+        y, d = m.get("EvaluationYear"), _num(m.get("DepthToWater"))
+        if not y or d is None or d <= 0:
+            not_positive += 1
+            continue
+        if m.get("WellID") not in on_layer:
+            not_on_layer += 1
+            continue
+        if int(y) in by_well.get(m["WellID"], {}):  # a second row for the same well and year: the first is kept, the second counted
+            same_year_again += 1
+            continue
+        by_well.setdefault(m["WellID"], {})[int(y)] = {"depth_to_water_ft": d, "method": f"code {m.get('MeasurementMethodID')} (the service publishes no code table)",
+                                                       "status_code": m.get("ObservationStatusID")}
+        codes["method"].add(m.get("MeasurementMethodID"))
+        codes["status"].add(m.get("ObservationStatusID"))
+    out: dict[str, dict] = {}
+    unjoined = 0
+    for a in wells:
+        series = by_well.get(a.get("WellID"))
+        if not series:
+            unjoined += 1
+            continue
+        swn = _swn_dashed(a.get("StateWellNumber"))
+        base = _num(a.get("BaseDepth"))
+        rows = [{"year": y, "depth_to_water_ft": v["depth_to_water_ft"],
+                 "saturated_thickness_ft": round(base - v["depth_to_water_ft"], 2) if base and base > v["depth_to_water_ft"] else None,
+                 "method": v["method"], "source": "annual history table"} for y, v in sorted(series.items())]
+        out[swn or f"well-{a.get('WellID')}"] = {"state_well_number": swn, "county": a.get("County"), "aquifer": a.get("Aquifer"), "lat": a.get("Latitude"),
+                                                  "lon": a.get("Longitude"), "base_of_aquifer_depth_ft": base, "series": rows}
+    years = sorted({r["year"] for w in out.values() for r in w["series"]})
+    meta = {"service": f"{HPWD_HIST_WELLS}; {HPWD_HIST_TABLE}", "wells": len(out), "wells_without_a_measurement": unjoined, "service_count_wells": exp_w,
+            "service_count_measurements": exp_m, "measurements_carried": sum(len(w["series"]) for w in out.values()),
+            "measurements_dropped": {"no year or a non-positive depth": not_positive, "for a well the public well layer does not draw": not_on_layer,
+                                     "a second row for the same well and year (the first kept)": same_year_again}, "years": [years[0], years[-1]] if years else None,
+            "public_evidence": "the District's own public map (map.hpwd.org, linked from hpwd.org) loads this service from the District's own ArcGIS server, read without login",
+            "joined_on": "the service's WellID, dropped once joined; wells keyed by state well number thereafter",
+            "codes_left_as_codes": {"MeasurementMethodID": sorted(str(c) for c in codes["method"]), "ObservationStatusID": sorted(str(c) for c in codes["status"])},
+            "dropped_fields": ["WellID", "ObservationStatusID (on the well layer)", "WaterLevelMeasurementID"],
+            "measurement": "depth to water, feet, one reading a year; saturated thickness computed HERE as the well layer's base-of-aquifer depth minus the depth to water where the base is filed, "
+                           "which is the District's own arithmetic on its observation layer, applied to the history",
+            "merged": "a history year a well's observation row already carries is not added twice; history-only years are marked source = 'annual history table'"}
+    return out, meta
+
+
+def _merge_history(obs: list[dict], hist: dict[str, dict]) -> tuple[list[dict], dict]:
+    """History years folded into the observation rows by state well number; history-only wells become rows of their own."""
+    by_swn = {w["state_well_number"]: w for w in obs if w.get("state_well_number")}
+    added, new_wells, new_rows = 0, 0, 0
+    for key, h in hist.items():
+        w = by_swn.get(h["state_well_number"]) if h["state_well_number"] else None
+        if w is None:
+            obs.append({"district": "High Plains Underground Water Conservation District No. 1", "state_well_number": h["state_well_number"], "county": h["county"],
+                        "aquifer": h["aquifer"], "lat": h["lat"], "lon": h["lon"], "altitude_ft": None, "base_of_aquifer_depth_ft": h["base_of_aquifer_depth_ft"],
+                        "measuring_point_ft": None, "series": h["series"], "series_kind": "annual history table"})
+            new_wells += 1
+            new_rows += len(h["series"])
+            continue
+        have = {s["year"] for s in w["series"]}
+        for r in h["series"]:
+            if r["year"] not in have:
+                w["series"].append(r)
+                added += 1
+        w["series"].sort(key=lambda s: s["year"])
+    return obs, {"history_years_added_to_observation_rows": added, "history_only_wells_added": new_wells, "history_only_readings_added": new_rows}
 
 
 def _distinct(layer: str, field: str) -> list[str]:
@@ -455,8 +543,12 @@ def build(only: str | None = None) -> dict:
             held = json.load(fh)
     if not only or only == "hpwd":
         w, m = hpwd_obs()
+        h, hm = hpwd_history()
+        w, merged = _merge_history(w, h)
+        hm.update(merged)
         wells.extend(w)
         parts["hpwd_observation_wells"] = m
+        parts["hpwd_water_level_history"] = hm
         parts["hpwd_well_inventory"] = hpwd_inventory()
     elif held:
         wells.extend(x for x in held["wells"] if x["district"].startswith("High Plains"))
@@ -512,7 +604,7 @@ def build(only: str | None = None) -> dict:
     rollup.sort(key=lambda r: (r["district"], r["county"] or "", r["aquifer"]))
     meta = {"version": "district-water-levels-1", "built": _dt.date.today().isoformat(), "retrieved": _dt.date.today().isoformat(),
             "sources": parts, "wells": len(wells), "districts": sorted({w["district"] for w in wells}),
-            "series_note": "HPWD, SPUWCD and PGCD rows are one reading a year (HPWD's in winter; PGCD states no month); Middle Pecos rows are a calendar year's median of near-daily telemetry, with the count and dates; Mid-East Texas rows are dated field readings (most wells one, filed by the driller at completion), a year's median where a year has several, with the measurer and method words",
+            "series_note": "HPWD, SPUWCD and PGCD rows are one reading a year (HPWD's in winter, its years before 2016 from the history table behind its public map, marked as such; PGCD states no month); Middle Pecos rows are a calendar year's median of near-daily telemetry, with the count and dates; Mid-East Texas rows are dated field readings (most wells one, filed by the driller at completion), a year's median where a year has several, with the measurer and method words",
             "readings": sum(len(w["series"]) for w in wells),
             "is_not": "a measured water level at one well on one day a year — not a yield, not pumping, not a permit, and a change at a "
                       "well is not a change at any parcel; the county roll-up is a median over the District's own wells",

@@ -9450,11 +9450,13 @@ if os.path.exists(_dlp):
           and "most of them filed by the driller at completion" in _dlxc and "telemetered" not in _dlxc,
           "  a Freestone County point: the nearest District-measured well, its two dated readings with their methods, the county median, and what a filed reading is")
     _hs = _dlm["sources"]["hpwd_observation_wells"]
-    check(len(_dlh) == _hs["wells"] == _hs["service_count"] and _hs["years"] == list(range(2016, 2027)),
-          f"High Plains: {len(_dlh)} wells equal the service's own count, winter readings 2016–2026")
-    _hy = sorted({s["year"] for w in _dlh for s in w["series"]})
-    check(_hy[0] == 2016 and _hy[-1] == 2026 and all(s["depth_to_water_ft"] is None or 0 < s["depth_to_water_ft"] < 1000 for w in _dlw for s in w["series"]),
-          "  every reading is a depth to water in feet between 0 and 1,000, or missing — never zero for missing")
+    _dlho = [w for w in _dlh if not w.get("series_kind")]  # the observation layer's rows; history-only wells sit beside them, marked
+    check(len(_dlho) == _hs["wells"] == _hs["service_count"] and _hs["years"] == list(range(2016, 2027)),
+          f"High Plains: {len(_dlho)} observation wells equal the service's own count, winter readings 2016–2026 (plus {len(_dlh) - len(_dlho)} history-only wells beside them)")
+    _hy = sorted({s["year"] for w in _dlh for s in w["series"] if not s.get("source")})
+    _hyh = sorted({s["year"] for w in _dlh for s in w["series"]})
+    check(_hy[0] == 2016 and _hy[-1] == 2026 and _hyh[0] < 1980 and all(s["depth_to_water_ft"] is None or 0 < s["depth_to_water_ft"] < 1000 for w in _dlw for s in w["series"]),
+          "  every reading is a depth to water in feet between 0 and 1,000, or missing — never zero for missing; the observation years run 2016–2026 and the history reaches back before 1980")
     check(all(w["saturated_thickness_ft"] is None or abs(w["saturated_thickness_ft"] - (b - w["depth_to_water_ft"])) < 0.02
               for h in _dlh if (b := h.get("base_of_aquifer_depth_ft")) for w in h["series"] if w["depth_to_water_ft"] is not None),
           "  saturated thickness is the District's arithmetic (base of aquifer − depth to water), re-done here")
@@ -9467,8 +9469,9 @@ if os.path.exists(_dlp):
     check(not _wk & {"WellID", "PermitNumber", "DistrictNumber", "ESRI_OID", "owner", "Owner", "comments"} and not any(k.startswith("comments") for k in _wk)
           and "PermitNumber" in _hs["dropped_fields"] and "WellID" in _hs["dropped_fields"] and "remark" in _wk,
           f"no district well id, permit number, owner or comment field on any row; the dropped fields are named ({sorted(_wk)})")
-    check(all(_re.fullmatch(r"\d{2}-\d{2}-\d{3}[A-Z]?", w["state_well_number"] or "") for w in _dlh),
-          "  High Plains wells carry TWDB's state well number in its public form")
+    check(all(_re.fullmatch(r"\d{2}-\d{2}-\d{3}[A-Z]?", w["state_well_number"] or "") for w in _dlho)
+          and all(w.get("state_well_number") is None or _re.fullmatch(r"\d{2}-\d{2}-\d{3}[A-Z]?", w["state_well_number"]) for w in _dlh if w.get("series_kind")),
+          "  High Plains observation wells carry TWDB's state well number in its public form; a history-only well without one is unnumbered, not misnumbered")
     # The inventory: counts from the service, never rows, and the county sums are checked against the service.
     _inv = _dlm["sources"]["hpwd_well_inventory"]
     check(_inv["wells"] == _inv["service_count"] >= 90000 and len(_inv["by_county"]) == 16
@@ -9490,15 +9493,15 @@ if os.path.exists(_dlp):
     _cl = _dlv.clause(33.58, -101.85)
     check("High Plains UWCD's own observation well 23-26-207 (Ogallala), 2.6 mi away, read depth to water 60.5 ft in 2016 and 64.1 ft in 2026" in _cl
           and "the water table there fell 3.6 ft over 11 winter readings" in _cl and "saturated thickness 57 → 54 ft" in _cl
-          and "across the District's 93 Ogallala wells in Lubbock County the median change 2016–2026 is" in _cl
+          and _re.search(r"across the District's 9\d Ogallala wells in Lubbock County the median change 19\d\d–2026 is", _cl)
           and "not the water table under this parcel, not a yield and not a pumping figure" in _cl and "(electric line" in _cl,
           "  the clause names the well, the distance, both dates and depths, the direction, the county median, and what a reading is not")
     check(_dlv.clause(29.76, -95.37) == "" and _dlv.clause(None, None) == "" and _dlv.nearest("x", "y") is None,
           "  a Houston point, no coordinates or bad coordinates get nothing")
     _ro = _dlv.rollup("High Plains Underground Water Conservation District No. 1", "Bailey", "Ogallala")
-    check(_ro and _ro["wells"] == 79 and _ro["wells_deeper"] + _ro["wells_shallower"] <= _ro["wells"] and _ro["median_change_in_depth_to_water_ft"] > 0
+    check(_ro and _ro["wells"] >= 79 and _ro["span"].startswith("19") and _ro["wells_deeper"] + _ro["wells_shallower"] <= _ro["wells"] and _ro["median_change_in_depth_to_water_ft"] > 0
           and "positive = the water table fell" in _ro["sign"] and _dlv.rollup("High Plains Underground Water Conservation District No. 1", "Harris", "Ogallala") is None,
-          f"Bailey County Ogallala roll-up: 79 of the District's wells, median change +{_ro['median_change_in_depth_to_water_ft']} ft, sign convention stated")
+          f"Bailey County Ogallala roll-up: {_ro['wells'] if _ro else 0} of the District's wells over {_ro['span'] if _ro else '?'}, median change +{_ro['median_change_in_depth_to_water_ft'] if _ro else 0} ft, sign convention stated")
     _ugl_hp = _slg.LINES["usgs_groundwater"]({"location.lat": 33.58, "location.lon": -101.85}) or ""
     check(_ugl_hp.startswith("USGS groundwater:") and "no USGS-measured groundwater site within 2 mi" in _ugl_hp and "High Plains UWCD's own observation well 23-26-207" in _ugl_hp,
           "  the groundwater-level line keeps the USGS absence AND adds the District's own well, each named for what it is")
@@ -9588,6 +9591,28 @@ if os.path.exists(_swp):
           and "without login" in _swm["access"],
           "the store records the website's 406 as a crawler obstacle, the public route taken, and that no volume exists to infer")
 
+# High Plains UWCD's water-level HISTORY behind its public map, merged into the observation rows by state well number.
+_dlh = os.path.join(_REPO, "data", "water", "district_water_levels.json")
+if os.path.exists(_dlh):
+    with open(_dlh, encoding="utf-8") as _fh:
+        _dlhd = json.load(_fh)
+    _dlhm = _dlhd["meta"]["sources"].get("hpwd_water_level_history") or {}
+    _dlhw = [w for w in _dlhd["wells"] if w["district"].startswith("High Plains")]
+    _dlhs = [r for w in _dlhw for r in w["series"]]
+    check(_dlhm.get("service_count_measurements", 0) > 17000 and _dlhm["measurements_carried"] + sum(_dlhm["measurements_dropped"].values()) == _dlhm["service_count_measurements"]
+          and _dlhm["years"][0] < 1980 and _dlhm["years"][1] >= 2026 and _dlhm["wells"] + _dlhm["wells_without_a_measurement"] == _dlhm["service_count_wells"]
+          and "map.hpwd.org" in _dlhm["public_evidence"] and _dlhm["codes_left_as_codes"]["MeasurementMethodID"],
+          f"  High Plains' history table: {_dlhm.get('measurements_carried', 0):,} readings joined of the table's {_dlhm.get('service_count_measurements', 0):,} (the rest dropped and counted by reason), {_dlhm.get('years')} — the method left as the code the service prints")
+    check(sum(1 for r in _dlhs if r.get("source") == "annual history table") == _dlhm["history_years_added_to_observation_rows"] + _dlhm["history_only_readings_added"]
+          and sum(len(w["series"]) for w in _dlhw if w.get("series_kind")) == _dlhm["history_only_readings_added"]
+          and sum(1 for w in _dlhw if w.get("series_kind") == "annual history table") == _dlhm["history_only_wells_added"] and min(r["year"] for r in _dlhs) < 1980
+          and all(w["series"] == sorted(w["series"], key=lambda r: r["year"]) and len({r["year"] for r in w["series"]}) == len(w["series"]) for w in _dlhw)
+          and all(r["depth_to_water_ft"] is None or r["depth_to_water_ft"] > 0 for r in _dlhs) and all(r["depth_to_water_ft"] > 0 for r in _dlhs if r.get("source")),
+          f"  {_dlhm.get('history_years_added_to_observation_rows', 0):,} history years added to the observation rows and {_dlhm.get('history_only_wells_added', 0)} history-only wells ({_dlhm.get('history_only_readings_added', 0)} readings), each marked as such; every series sorted with one reading a year, no year twice, no zero depth")
+    _dlhc = _dlv.clause(33.58, -101.85)
+    check("High Plains UWCD's own observation well" in _dlhc and "median change 19" in _dlhc,
+          "  a Lubbock point's county median now spans the history — the change is dated from the 1980s, not 2016")
+
 # ---------------------------------------------------------------- district well registers and monitoring networks: three publications named for what they are
 print("\ndistrict well registers: Middle Pecos's own register decoded by its own layers, a consultant's subset and a DRAFT network named as such, owners dropped, confidential rows counted")
 import districtregisters as _drg
@@ -9650,8 +9675,8 @@ if os.path.exists(_drp):
     check("Kinney County GCD's monitoring network (a DRAFT view" in _drc3 and "static-level point" in _drc3 and "rain gauge" in _drc3 and "carries no reading here" in _drc3
           and "never how much" not in _drc3 and "state well 7045503" in _drc3,
           "  a Brackettville point: the network's points and rain gauges within a mile, the nearest by state well number, and that no reading is carried; no register sentence")
-    check(_drg.clause(33.58, -101.85) == "" and _drg.clause(None, None) == "" and _drg.within("x", 1) == [],
-          "  a Lubbock point, no coordinates or bad coordinates get nothing")
+    check(_drg.clause(27.5, -97.3) == "" and _drg.clause(None, None) == "" and _drg.within("x", 1) == [],
+          "  a point in the Gulf, no coordinates or bad coordinates get nothing")
     _drl = _slg.LINES["usgs_groundwater"]({"location.lat": 30.89, "location.lon": -102.88, "parcel.county": "Pecos"}) or ""
     check("USGS groundwater:" in _drl and "Middle Pecos GCD's own well register" in _drl, "  the USGS groundwater line carries the register clause after the USGS and district-network reads")
     # A refresh of one district keeps the others: the builder's merge, exercised on a scratch store with a stubbed reader.
@@ -9681,7 +9706,7 @@ if os.path.exists(_drp):
           "the store says what was dropped, what a register is not, and that a refresh keeps the other districts")
 
     # Batch 10: the Halff GMS server's district registers — read only with public evidence, counted against each service, identity dropped.
-    _gms = {k: v for k, v in _drs.items() if k not in ("mpgcd", "prairielands", "kinney")}
+    _gms = {k: v for k, v in _drs.items() if k not in ("mpgcd", "prairielands", "kinney", "high_plains")}  # High Plains publishes from its own server, checked below
     check(len(_gms) >= 20 and len(_drm["districts"]) >= 22 and _drm["wells"] >= 170000
           and all(("Map/Public" in v["public_evidence"] or "labelled Public" in v["public_evidence"] or "labelled PUBLIC" in v["public_evidence"] or "public variant" in v["public_evidence"]) for v in _gms.values()),
           f"{len(_gms)} Halff-hosted registers across {len(_drm['districts'])} districts, {_drm['wells']:,} wells, every source with the public page or Public label that lets it be read")
@@ -9715,6 +9740,26 @@ if os.path.exists(_drp):
           f"  Middle Trinity's permit type rides on its register rows, joined by the service's Id from its permit-type layer (Grandfather {_mtpt['Grandfather']:,}, Operating {_mtpt['Operating']:,}), and the clause says which")
     _drc5 = _drg.clause(29.05, -95.43)
     check("Brazoria County GCD's own well register" in _drc5 and "never how much" in _drc5, "  an Angleton point: Brazoria County GCD's register")
+    # High Plains UWCD, from its own server: the two well layers its public map draws.
+    _hp = [w for w in _drw if w["district"].startswith("High Plains")]
+    _hps = _drs["high_plains"]
+    _hpl = _Ctr(w.get("register_layer") for w in _hp)
+    check(len(_hp) == _hps["wells_carried"] == _hps["service_count"] == _hps["rows_read"] == sum(v["service_count"] for v in _hps["layers"].values()) >= 100000
+          and _hpl["Permitted/Registered"] == _hps["layers"]["Permitted/Registered"]["service_count"] and _hpl["All Others"] == _hps["layers"]["All Others"]["service_count"]
+          and "gis.hpwd.org" in _hps["public_evidence"] and "map.hpwd.org" in _hps["public_evidence"] and _hps["publisher"].startswith("the District itself"),
+          f"  High Plains UWCD's register from its own server: {len(_hp):,} rows, the two layers its public map draws each equal to its count ({_hpl['Permitted/Registered']:,} permitted/registered, {_hpl['All Others']:,} all others)")
+    _hpk = set()
+    for w in _hp:
+        _hpk.update(w.keys())
+    _hpt = _Ctr(w.get("permit_type") for w in _hp)
+    check(not _hpk & {"WellID", "DistrictNumber", "PermitNumber", "Shape"} and not _hps["fields_not_mapped"] and {"WellID", "DistrictNumber", "PermitNumber"} <= set(_hps["dropped_fields"])
+          and _hpt["Permitted"] > 79000 and _hpt["Registered"] > 100 and _Ctr(w.get("status") for w in _hp)["Current"] > 79000 and _Ctr(w.get("use") for w in _hp)["Irrigation"] > 70000
+          and sum(1 for w in _hp if w.get("state_well_number")) > 4000 and all(len(w["state_well_number"]) == 7 for w in _hp if w.get("state_well_number")),
+          f"  its well id, district number and permit number dropped; permit type (Permitted {_hpt['Permitted']:,}, Registered {_hpt['Registered']}), status and use kept as words; state well numbers seven digits where filed")
+    _drc6 = _drg.clause(33.58, -101.85)
+    check("High Plains UWCD's own well register (the well layers its own public map draws from its own server, read 2026-" in _drc6 and "irrigation" in _drc6 and "permitted, filed current" in _drc6
+          and "across the whole of Lubbock County" in _drc6 and "use not stated" in _drc6 and "(not stated)" not in _drc6,
+          "  a Lubbock point: the District's register from its own server, said to be so; the nearest well permitted and current; the county's register with unstated uses worded as such")
 
 # ---------------------------------------------------------------- district water-quality networks: the District's own sampling, the unit implied and said to be
 print("\ndistrict water quality: Panhandle GCD's 305-well sampling network, three rounds, a blank round never a zero, the nearest well's last sample")
@@ -9812,6 +9857,49 @@ if os.path.exists(_dup) and os.path.exists(_ddp):
           and "a refresh of one district keeps the others" in _dud["meta"]["access"],
           "the stores say what each is not, what was dropped, and that a refresh keeps the other districts")
 
+# ---------------------------------------------------------------- a district's own aquifer atlas and field study: where its contours sit, what its tests found, never a supply
+print("\ndistrict aquifer atlas: High Plains UWCD's 2026 contours and Dockum study, read from its own server; where the District's line sits, never a measurement under a parcel")
+import districtatlas as _dat
+_dap = os.path.join(_REPO, "data", "water", "district_aquifer_atlas.json")
+if os.path.exists(_dap):
+    with open(_dap, encoding="utf-8") as _fh:
+        _dad = json.load(_fh)
+    _das = _dad["meta"]["sources"]["hpwd"]
+    _dac = _das["contours"]
+    check(all(v["service_count"] == v["lines_carried"] + v["zero_level_lines_dropped"] for v in _dac.values()) and _dac["saturated thickness"]["lines_carried"] == 621
+          and _dac["water table"]["lines_carried"] == 217 and _dac["base of aquifer"]["zero_level_lines_dropped"] == 16 and _dad["meta"]["contour_lines"] == sum(v["lines_carried"] for v in _dac.values())
+          and "gis.hpwd.org" in _das["public_evidence"] and "map.hpwd.org" in _das["public_evidence"],
+          f"{_dad['meta']['contour_lines']:,} contour lines carried, each kind equal to its layer's count less the zero-elevation placeholders dropped and counted; from the District's own server behind its public map")
+    check(_dac["saturated thickness"]["levels"] == [float(x) for x in range(0, 201, 20)] and min(_dac["water table"]["levels"]) >= 2700 and max(_dac["base of aquifer"]["levels"]) <= 4200
+          and "inferred" in _dac["water table"]["unit"] and "feet of saturated aquifer" in _dac["saturated thickness"]["unit"] and not any(v["fields_not_mapped"] for v in _dac.values())
+          and {"Name", "Phone", "Technician"} <= set(_dac["saturated thickness"]["dropped_fields"]),
+          "  saturated thickness in 20-ft steps to 200; the elevation kinds in the High Plains' altitude range, their unit said to be inferred; the template's name, telephone and technician fields dropped")
+    _dast = _das["study"]
+    check(_dast["flow_tests"]["service_count"] == 275 and _dad["meta"]["flow_tests"] == 274 and _dast["grab_samples"]["service_count"] == 262 and _dad["meta"]["grab_samples"] == 260
+          and _dast["flow_tests"]["median_gpm"] and _dast["grab_samples"]["median_tds_mg_l"] and "IMPLIED" in _dast["grab_samples"]["unit"]
+          and not any(k in ("WellID", "DistrictNumber", "PermitNumber") for r in _dad["flow_tests"] + _dad["grab_samples"] for k in r) and all(t["rate_gpm"] > 0 for t in _dad["flow_tests"]),
+          f"  the Dockum study: {_dad['meta']['flow_tests']} flow tests of the layer's {_dast['flow_tests']['service_count']} (the rest unplaced or unrated) and {_dad['meta']['grab_samples']} grab samples of {_dast['grab_samples']['service_count']}, TDS's unit said to be implied, no well or permit id on any row")
+    check("Bore/Contours" in " ".join(_das["not_read"]) and "not read" in " ".join(_das["not_read"].values()),
+          "  the per-year depletion contours that refuse every query are listed as not read, with the reason")
+    _dac1 = _dat.clause(34.19, -101.71)
+    check("High Plains UWCD's own 2026 aquifer atlas" in _dac1 and "saturated thickness between the District's" in _dac1 and "ft contours (the nearer," in _dac1
+          and "water table between the District's" in _dac1 and "ft elevation contours" in _dac1 and "base of aquifer between" in _dac1
+          and "not a measurement under this parcel and never a yield" in _dac1,
+          "  a Plainview point: the two contours of each kind the centroid lies between, the nearer one's distance, and what a contour is not")
+    _dac2 = _dat.clause(33.75, -101.26)
+    check("Dockum aquifer study" in _dac2 and "ran a flow test" in _dac2 and "gallons per minute — the rate the pump ran at during the District's test" in _dac2
+          and "took a grab sample" in _dac2 and "mg/L TDS (the unit implied, not stated; one sample, not a drinking-water finding)" in _dac2,
+          "  a Crosby County point: the nearest flow test and grab sample, each said to be what it is")
+    _dan = _dat.nearest_contours(34.19, -101.71)
+    check(set(_dan) == {"saturated thickness", "water table", "base of aquifer"} and all(v[0][0] < 8.0 and len({lv for _, lv in v}) == len(v) for v in _dan.values()),
+          "  the nearest contours are one entry per distinct level, nearest first, within the search radius")
+    check(_dat.clause(30.27, -97.74) == "" and _dat.clause(None, None) == "" and _dat.clause("x", 1) == "",
+          "  an Austin point, no coordinates or bad coordinates get nothing")
+    _dal = _slg.LINES["usgs_groundwater"]({"location.lat": 34.19, "location.lon": -101.71, "parcel.county": "Hale"}) or ""
+    check("aquifer atlas" in _dal, "  the USGS groundwater line carries the atlas after the District's level")
+    check("not a yield" in _dad["meta"]["is_not"] and "telephone" in _dad["meta"]["retention"] and "a refresh of one district keeps the others" in _dad["meta"]["access"],
+          "the store says what a contour, a flow test and a sample are not, what was dropped, and that a refresh keeps the other districts")
+
 # ---------------------------------------------------------------- district records-request queue: one letter per authority, readiness tracked, nothing sent
 print("\ndistrict request queue: the letters exist, say what is held and what is asked, carry no officer, and none has been sent")
 _drq = os.path.join(_REPO, "data", "water", "district_request_queue.json")
@@ -9840,7 +9928,9 @@ if os.path.exists(_drq):
     check("15,206 wells" in _hg["already_held"] and "permitted groundwater volume by regulatory area" in _hg["ask"] and "406" in _hg["ask"],
           "  HGSD's letter says the register is held and asks only for permitted volume by area and the report the 406 hides")
     _hp = next(r for r in _drr if r["district"].startswith("High Plains"))
-    check("water levels 2016–2026" in _hp["already_held"] and "permit register" in _hp["ask"], "  High Plains' letter does not ask for the water levels it already serves")
+    check("1976-to-date history" in _hp["already_held"] and "102,677 rows" in _hp["already_held"] and "aquifer atlas" in _hp["already_held"] and "permit register" in _hp["ask"]
+          and "no volume" in _hp["already_held"],
+          "  High Plains' letter says the register, the water levels back to 1976 and the atlas are held, and asks only for the permitted volumes and production")
     # Every letter exists, carries the quote-first clause, the placeholders, and no officer's name.
     _missing, _bad = [], []
     for r in _drr:

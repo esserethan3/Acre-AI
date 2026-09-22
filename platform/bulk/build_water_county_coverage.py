@@ -187,6 +187,7 @@ DATASETS = (   # key, label, store file, how the county is found
      "desired future condition (the DFC figure it applies to its monitor wells, their yearly averages and drawdown "
      "from the baseline, the MAG it applies and its permitted-plus-exempt demand) — the district's statement beside "
      "the adopted condition, not a compliance finding", "dfc_district_tracking.json", "the district's own counties"),
+    ("district_rainfall_tables", "counties whose groundwater district publishes its OWN rainfall table (Cow Creek GCD's Kendall County table, 1893 on: a NWS station's record to May 2011, then the CoCoRaHS county average) — a county's rainfall context, never rain at a parcel", "district_rainfall.json", "the table's county"),
     ("dfc_non_relevant_via_district", "counties where an aquifer is declared NON-RELEVANT for joint "
      "planning by a designation that names the AUTHORITY rather than the county, so no condition was "
      "adopted for it", "dfc_county_conditions.json",
@@ -541,6 +542,9 @@ def count(cs: Counties) -> tuple[dict, dict]:
         # one row per district-county: the district's own table, counted for the counties its own boundary covers
         for c in t.get("counties") or []:
             add("dfc_district_tracking", cs.named(c))
+    d = _load("district_rainfall.json")
+    for t in (d or {}).get("tables", []):
+        add("district_rainfall_tables", cs.named(t.get("county")))
     d = _load("ters.json")
     for r in (d or {}).get("records", []):
         if r.get("county_key"):

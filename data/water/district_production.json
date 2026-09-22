@@ -4,8 +4,8 @@
   "built": "2026-09-22",
   "retrieved": "2026-09-22",
   "source": "the districts' own published annual and water-usage reports, read from their text layers (fetch_production_reports.py cache), one reader per district layout",
-  "districts": 10,
-  "observations": 1048,
+  "districts": 11,
+  "observations": 1052,
   "restatements": 24,
   "measures": [
    "estimated_exempt_use_af",
@@ -1424,6 +1424,36 @@
    "notes": [],
    "counties": [
     "Kerr"
+   ],
+   "county_note": "the District is one county, so a district total is also that county's district-regulated total — it is still not the county's pumping (exempt wells are estimated or excluded, and the county may hold other authorities)"
+  },
+  "Cow Creek Groundwater Conservation District": {
+   "observations": 4,
+   "years": [
+    2023,
+    2024,
+    2025
+   ],
+   "documents_read": [
+    {
+     "label": "Annual Report Staff's Annual Report to the Board for FY 2024 - 2025",
+     "url": "https://ccgcd.org/wp-content/uploads/2025/12/@Annual-Report-to-the-Board-for-FY-24-25-FINAL.pdf",
+     "doc_id": "6a561c2283",
+     "year": 2025,
+     "page": 3,
+     "checks": {
+      "printed_share_minus_computed_pct": -0.0,
+      "prior_years_read": [
+       2024,
+       2023
+      ],
+      "fiscal_year_ending": 2025
+     }
+    }
+   ],
+   "notes": [],
+   "counties": [
+    "Kendall"
    ],
    "county_note": "the District is one county, so a district total is also that county's district-regulated total — it is still not the county's pumping (exempt wells are estimated or excluded, and the county may hold other authorities)"
   }
@@ -16446,6 +16476,95 @@
     "file": "2023-water-usage.xlsx"
    },
    "extraction": "workbook subtotal row, equal to one of the sheet's own summary cells"
+  },
+  {
+   "district": "Cow Creek Groundwater Conservation District",
+   "year": 2023,
+   "period": "the District's fiscal year (October–September) ending in the year",
+   "scope": "district",
+   "category": "TOTAL",
+   "measure": "reported_production_af",
+   "value_af": 1625.01,
+   "unit_as_printed": "Ac/Ft",
+   "method": "reported — a prior fiscal year's production as the FY 2024–2025 report states it in a sentence (metering basis not stated; exempt wells are not in it)",
+   "source": {
+    "url": "https://ccgcd.org/wp-content/uploads/2025/12/@Annual-Report-to-the-Board-for-FY-24-25-FINAL.pdf",
+    "title": "Annual Report Staff's Annual Report to the Board for FY 2024 - 2025",
+    "doc_id": "6a561c2283",
+    "sha256": "9149188d27fec4a5e7d47ef74b11e615202b9bf602693bbf0e8b2c4b2462cea4",
+    "pdf_created": "Wed Dec  3 22:36:06 2025 UTC",
+    "page": 3,
+    "table": "Operating Permits for Non-exempt wells",
+    "retrieved": "2026-09-22"
+   },
+   "stated_in_report_year": 2025
+  },
+  {
+   "district": "Cow Creek Groundwater Conservation District",
+   "year": 2024,
+   "period": "the District's fiscal year (October–September) ending in the year",
+   "scope": "district",
+   "category": "TOTAL",
+   "measure": "reported_production_af",
+   "value_af": 1400.02,
+   "unit_as_printed": "Ac/Ft",
+   "method": "reported — a prior fiscal year's production as the FY 2024–2025 report states it in a sentence (metering basis not stated; exempt wells are not in it)",
+   "source": {
+    "url": "https://ccgcd.org/wp-content/uploads/2025/12/@Annual-Report-to-the-Board-for-FY-24-25-FINAL.pdf",
+    "title": "Annual Report Staff's Annual Report to the Board for FY 2024 - 2025",
+    "doc_id": "6a561c2283",
+    "sha256": "9149188d27fec4a5e7d47ef74b11e615202b9bf602693bbf0e8b2c4b2462cea4",
+    "pdf_created": "Wed Dec  3 22:36:06 2025 UTC",
+    "page": 3,
+    "table": "Operating Permits for Non-exempt wells",
+    "retrieved": "2026-09-22"
+   },
+   "stated_in_report_year": 2025
+  },
+  {
+   "district": "Cow Creek Groundwater Conservation District",
+   "year": 2025,
+   "period": "as of October 1, 2025",
+   "scope": "district",
+   "category": "TOTAL",
+   "measure": "permitted_af",
+   "value_af": 4378.09,
+   "unit_as_printed": "acre feet",
+   "method": "permitted — the combined 'available production per year' of the wells with active operating permits as of October 1, 2025, as the report prints it",
+   "source": {
+    "url": "https://ccgcd.org/wp-content/uploads/2025/12/@Annual-Report-to-the-Board-for-FY-24-25-FINAL.pdf",
+    "title": "Annual Report Staff's Annual Report to the Board for FY 2024 - 2025",
+    "doc_id": "6a561c2283",
+    "sha256": "9149188d27fec4a5e7d47ef74b11e615202b9bf602693bbf0e8b2c4b2462cea4",
+    "pdf_created": "Wed Dec  3 22:36:06 2025 UTC",
+    "page": 3,
+    "table": "Operating Permits for Non-exempt wells",
+    "retrieved": "2026-09-22"
+   },
+   "permits": 127,
+   "permitted_wells": 127
+  },
+  {
+   "district": "Cow Creek Groundwater Conservation District",
+   "year": 2025,
+   "period": "the District's fiscal year (October–September) ending in the year",
+   "scope": "district",
+   "category": "TOTAL",
+   "measure": "reported_production_af",
+   "value_af": 1513.08,
+   "unit_as_printed": "ac/ft",
+   "method": "reported — 'actual production from these permitted wells' as the report prints it (metering basis not stated; exempt wells are not in it)",
+   "source": {
+    "url": "https://ccgcd.org/wp-content/uploads/2025/12/@Annual-Report-to-the-Board-for-FY-24-25-FINAL.pdf",
+    "title": "Annual Report Staff's Annual Report to the Board for FY 2024 - 2025",
+    "doc_id": "6a561c2283",
+    "sha256": "9149188d27fec4a5e7d47ef74b11e615202b9bf602693bbf0e8b2c4b2462cea4",
+    "pdf_created": "Wed Dec  3 22:36:06 2025 UTC",
+    "page": 3,
+    "table": "Operating Permits for Non-exempt wells",
+    "retrieved": "2026-09-22"
+   },
+   "share_of_permitted_pct_as_printed": 34.56
   },
   {
    "district": "Evergreen Underground Water Conservation District",

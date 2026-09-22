@@ -9931,6 +9931,56 @@ if os.path.exists(_dlh):
                             "USGS\t08000000\tTest Spg\tSP\t30.0\t-98.0\tS\tNAD83\t 600\t1\tNAVD88\t12100203\tuv\t00060\t00011\t2\t\twat\tPHY\t1\t0\t2001-01-01\t2002-01-01\t9\n")
     check(list(_sfcat) == ["08000000"] and _sfcat["08000000"]["alt_ft"] == 600.0 and _sfcat["08000000"]["series"] == [{"parm": "00060", "stat": "00003", "begin": "2001-01-01", "end": "2002-01-01", "count": 366}],
           "  catalog() keeps the daily-value series only, with the site's altitude and the series' window and count")
+    # Batch 25: Cow Creek GCD's own publications — its Kendall County rainfall table and its annual report's pumped-versus-permitted figures.
+    import districtrainfall as _drf
+    import build_district_rainfall as _bdr
+    import build_district_production as _bdp25
+    with open(os.path.join(_REPO, "data", "water", "district_rainfall.json"), encoding="utf-8") as _fh25:
+        _drd = json.load(_fh25)
+    _drt = _drd["tables"][0]
+    _drs = _drt["stats"]
+    _dry = {y["year"]: y for y in _drt["years"]}
+    check(_drd["meta"]["tables"] == len(_drd["tables"]) == 1 and _drt["key"] == "ccgcd_kendall" and _drt["county"] == "Kendall" and _drt["district"].startswith("Cow Creek") and len(_drt["years"]) == 134
+          and _drs["complete_years"] == 133 and _drs["complete_span"] == [1893, 2025] and _drs["median_annual_in"] == 32.43 and _drs["driest_year"] == [1954, 10.29] and _drs["wettest_year"] == [1992, 64.17]
+          and _drs["latest_complete_year"] == 2025 and _drs["latest_complete_year_annual_in"] == 29.55 and _drs["years_whose_printed_annual_differs_from_their_months"] == [1992] and _drs["incomplete_years"] == [[2026, 8]]
+          and _drt["months_by_source"] == {"nws_boerne": {"months": 1421, "from": "1893-01", "to": "2011-05"}, "cocorahs_kendall_mean": {"months": 183, "from": "2011-06", "to": "2026-08"}}
+          and _dry[1992]["annual_as_printed"] == 64.17 and _dry[1992]["annual_from_months"] == 63.67 and _dry[1992]["annual_differs_from_months"] is True
+          and _dry[2026]["months_in"][8:] == [None] * 4 and _dry[2026]["complete"] is False and _dry[2026]["annual_from_months"] == 30.67 and _dry[2011]["source_by_month"][4:6] == ["nws_boerne", "cocorahs_kendall_mean"]
+          and _drt["average_row_check"]["printed_annual"] == 33.32 == _drt["average_row_check"]["mean_of_all_printed_annuals_including_incomplete_years"] and _drt["average_row_check"]["mean_over_complete_years"] == 33.34
+          and len(_drt["notes_as_printed"]) == 2 and _drt["csv_sha256"] and "never zero" in _drd["meta"]["what_a_value_is"] and _drd["meta"]["retention"].startswith("none needed"),
+          "the district rainfall store: Cow Creek GCD's Kendall County table — 134 years, 133 complete 1893–2025, the NWS station's 1,421 months to May 2011 and the CoCoRaHS county average's 183 from June 2011, 1992's printed annual kept beside its months, 2026 eight months and not complete, the District's 'Average' row explained")
+    _drc = _drf.clause("Kendall")
+    check(_drc.startswith("; Cow Creek Groundwater Conservation District's own rainfall table for Kendall County (the 'Rainfall Data' CSV its website publishes, read ")
+          and "one National Weather Service cooperative station at Boerne (station index 41-0902-06), monthly totals (January 1893 to May 2011) and then the average of the CoCoRaHS volunteer rain stations in Kendall County" in _drc
+          and "2025 totalled 29.55 in against a median of 32.43 in over 133 complete years (1893–2025)" in _drc and "the driest year on the table 1954 (10.29 in) and the wettest 1992 (64.17 in)" in _drc
+          and "2026 holds 8 months so far, 30.67 in (a partial year, not an annual total)" in _drc and "printed annual for 1992 differs" in _drc and _drc.endswith("not rain at this parcel, not a recharge estimate and nothing about water under it")
+          and _drf.clause("Kerr") == "" and _drf.clause(None) == "" and _drf.clause("KENDALL COUNTY") == _drc,
+          f"  the Kendall County clause names both sources by period, the last complete year against the median, the extremes and the partial year; Kerr gets nothing: {_drc[:110]}")
+    _drl = _slg.rainfall_line({"location.lat": 29.79, "location.lon": -98.73, "parcel.county": "Kendall"})
+    check(_drl is None or ("Cow Creek Groundwater Conservation District's own rainfall table" in _drl and _drl.index("1981–2010 normal") < _drl.index("Cow Creek")),
+          "  the rainfall line carries the District's table after the normals where the normals render (the normals shapefile decides whether the line renders at all)")
+    _drp = _bdr.parse_table(",Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec,Annual\n2010,1,2,3,4,5,6,7,8,9,10,11,12,78.5\n2011,1,2,3,4,5,6,7,8,9,10,11,12,78\n2012,1,2,3,,5,6,7,8,,,,,32\nAverage,1,2,3,4,5,6,7,8,9,10,11,12,78\n,,,,,,,,,,,,,\nA note.,,,,,,,,,,,,,\n", _drt["sources"])
+    check([y["year"] for y in _drp["years"]] == [2010, 2011, 2012] and _drp["years"][0]["annual_differs_from_months"] is True and _drp["years"][1]["annual_differs_from_months"] is False and _drp["years"][2]["months_present"] == 7
+          and _drp["years"][2]["months_in"][3] is None and _drp["years"][2]["complete"] is False and _drp["years"][2]["annual_from_months"] == 32 and _drp["years"][1]["source_by_month"] == ["nws_boerne"] * 5 + ["cocorahs_kendall_mean"] * 7
+          and _drp["summary_rows_as_printed"]["Average"]["annual"] == 78 and _drp["notes_as_printed"] == ["A note."],
+          "  parse_table on fixture text: an annual that differs from its months flagged, a blank month null and the year incomplete, the source turning over in June 2011, the summary row and the note kept as printed")
+    _cco = [o for o in _dpo if o["district"].startswith("Cow Creek")]
+    _ccd = _dpd["districts"].get("Cow Creek Groundwater Conservation District") or {}
+    _ccv = {(o["year"], o["measure"]): o for o in _cco}
+    check(_dpm["districts"] == 11 and len(_cco) == 4 and _ccv[(2025, "permitted_af")]["value_af"] == 4378.09 and _ccv[(2025, "permitted_af")]["permits"] == 127 and _ccv[(2025, "reported_production_af")]["value_af"] == 1513.08
+          and _ccv[(2025, "reported_production_af")]["share_of_permitted_pct_as_printed"] == 34.56 and _ccv[(2024, "reported_production_af")]["value_af"] == 1400.02 and _ccv[(2023, "reported_production_af")]["value_af"] == 1625.01
+          and _ccv[(2023, "reported_production_af")]["stated_in_report_year"] == 2025 and all(o["source"]["page"] == 3 and o["source"]["doc_id"] == "6a561c2283" and o["scope"] == "district" for o in _cco)
+          and all("fiscal year" in o["period"] or o["period"].startswith("as of October 1, 2025") for o in _cco) and _ccd["counties"] == ["Kendall"] and _ccd["documents_read"][0]["checks"]["printed_share_minus_computed_pct"] == 0
+          and _ccd["documents_read"][0]["checks"]["prior_years_read"] == [2024, 2023] and not _ccd["notes"],
+          "  Cow Creek GCD in the production store: the FY 2024–25 permitted total (127 wells with active operating permits) and three fiscal years' production, the printed share matching the figures, every figure on page 3 of the one report")
+    _ccc = _dpr.clause("Cow Creek GCD")
+    check("states 1,513 acre-feet produced in 2025" in _ccc and "the District's fiscal year (October–September) ending in the year" in _ccc and "against 4,378 acre-feet permitted the same year — 35% of the permitted total" in _ccc
+          and "reported production 2023–2025 ran from 1,400 (2024) to 1,625 (2023) acre-feet, median 1,513" in _ccc and "exempt wells sit outside the reported figure" in _ccc,
+          "  the groundwater line's production clause for a Kendall County parcel: pumped against permitted in fiscal 2025 and the three-year run")
+    _ccf = _bdp25.cow_creek_figures("Operating Permits for Non-exempt wells\n\nAs of October 1, 2025, the CCGCD has 127 wells with active operating permits issued by the District.\nThese wells have a combined total of 4,378.09 acre feet of available production per year. The total\nactual production from these permitted wells was about 34.56% (1,513.08 ac/ft) of what the wells are\ncurrently permitted to produce. In FY 23-24, 1,400.02 Ac/Ft was produced and in FY 22-23, 1,625.01\nAc/Ft was produced.\n")
+    check(_ccf == {"as_of": "October 1, 2025", "as_of_year": 2025, "permitted_wells": 127, "permitted_af": 4378.09, "share_pct_as_printed": 34.56, "production_af": 1513.08, "prior_years": [(2024, 1400.02), (2023, 1625.01)]}
+          and _bdp25.cow_creek_figures("Spacing Requirements\nAs of October 1, 2025, the District requires") is None,
+          "  cow_creek_figures on the report's own sentences: the as-of date, the permit count, the permitted total, the share, the production and the prior years; nothing without the heading")
 
 # ---------------------------------------------------------------- district well registers and monitoring networks: three publications named for what they are
 print("\ndistrict well registers: Middle Pecos's own register decoded by its own layers, a consultant's subset and a DRAFT network named as such, owners dropped, confidential rows counted")

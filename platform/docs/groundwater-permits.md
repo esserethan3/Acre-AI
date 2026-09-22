@@ -843,6 +843,51 @@ positions (5663305 at the District's own GPS, 5664711 from the GWDB,
 Trinity rows, and the reader on a fixture sheet carrying each of the
 five faults.
 
+## Cow Creek GCD: its annual report's pumped-versus-permitted figures and its rainfall table (2026-09-22, later still)
+
+The District's website links one annual report — the Staff's Annual
+Report to the Board for FY 2024–2025 — and, on its Education → Resources
+page, a 'Rainfall Data' CSV (and PDF). `build_district_production.py`
+gains `read_cow_creek`: under 'Operating Permits for Non-exempt wells' the
+report prints, as of October 1, 2025, 127 wells with active operating
+permits and their combined 4,378.09 acre-feet of 'available production per
+year' (a permitted total), the fiscal year's 'actual production from these
+permitted wells' — 1,513.08 acre-feet, 34.56% (the printed share checked
+against the two figures: it matches) — and, in sentences, FY 2023–24's
+1,400.02 and FY 2022–23's 1,625.01 acre-feet. A year is the fiscal year's
+ENDING year (October–September); the two prior years are stated in the
+FY 2024–25 report (`stated_in_report_year`). Exempt wells — the District
+registers about 9,400 wells, about 8,800 active — sit outside every
+figure. The store: 11 districts, 108 district-years. What a Kendall County
+parcel is told, on the groundwater line: "the district's own Annual Report
+… states 1,513 acre-feet produced in 2025 … against 4,378 acre-feet
+permitted the same year — 35% of the permitted total, which is a fact about
+permits and reports, not unused water; reported production 2023–2025 ran
+from 1,400 (2024) to 1,625 (2023) acre-feet".
+
+The rainfall table (`build_district_rainfall.py` →
+`data/water/district_rainfall.json`): Kendall County month by month from
+1893, the District's own two notes naming the sources — the National
+Weather Service station index 41-0902-06 at Boerne, and from June 2011 the
+average of the CoCoRaHS volunteer stations in Kendall County. Every month
+carries which source it falls in; a blank month is null, never zero; the
+annual AS PRINTED sits beside the sum of the months (1992's printed 64.17
+is half an inch above its months, both kept; 2026's 'Annual' is eight
+months' rain and the year is not complete); the District's 'Average' row
+(33.32) is the mean of every printed annual including the partial year,
+and the figure rendered is the mean over complete years (33.34). The
+rainfall line, after the PRISM normals: "Cow Creek Groundwater Conservation
+District's own rainfall table for Kendall County … runs 1893–2026 from one
+National Weather Service cooperative station at Boerne … (January 1893 to
+May 2011) and then the average of the CoCoRaHS volunteer rain stations in
+Kendall County … (June 2011 to August 2026) — the District's own notes name
+both, and no statistic here blends them: 2025 totalled 29.55 in against a
+median of 32.43 in over 133 complete years (1893–2025); the driest year on
+the table 1954 (10.29 in) and the wettest 1992 (64.17 in); 2026 holds 8
+months so far, 30.67 in (a partial year, not an annual total) … a county's
+rainfall context, not rain at this parcel, not a recharge estimate and
+nothing about water under it".
+
 ## Coastal Plains GCD: its monitor-well report, the PDF its Well Data page links (2026-09-22, later still)
 
 The District's Well Data page (coastalplainsgcd.com/well-data) links

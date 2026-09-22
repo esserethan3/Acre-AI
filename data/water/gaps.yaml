@@ -155,6 +155,20 @@ datasets:
       register and the permitted volumes); re-check the four unread Halff services for a public page
       each quarter; and for the twenty-three read, ask for the permitted annual volumes the layers do
       not carry (their letters are narrowed to that).
+  district_rainfall_tables:
+    state: PARTIAL
+    gap: acquisition
+    why: >
+      1 county holds a rainfall table its groundwater district publishes itself: Cow Creek GCD's 'Rainfall Data' CSV
+      for Kendall County, 1893–2026 month by month — a National Weather Service station at Boerne to May 2011 and the
+      average of the county's CoCoRaHS volunteer gauges from June 2011, as the District's own notes say. The PRISM
+      normals cover every county at 4 km; this column is a district's own observed table beside them. The Edwards
+      Aquifer Authority's 85 rain gauges and 26 weather stations are the largest district-published rainfall records
+      found and their portal's CSV routes answered HTTP 500 on every request on 2026-09-22 (the builders wait).
+    next: >
+      Read the Authority's rain-gauge and weather-station CSVs the moment its portal answers (bounded probes are
+      running); look for a rainfall table or a RainGauges layer on each district's website and Halff GMS service as the
+      registers are read, and read any that a public page loads.
   district_wq_wells:
     state: PARTIAL
     gap: acquisition

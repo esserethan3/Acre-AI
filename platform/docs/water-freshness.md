@@ -10,13 +10,13 @@ Three dates, kept apart:
 
 A store can be retrieved today and still hold data that ends in 2024. A recheck interval is this platform's decision about how often to look; it is not a promise by the source, and for several sources it is deliberately far longer than the source's own cadence.
 
-**Every store file in the estate is accounted for.** 98 declarations naming 109 files — a declaration is an ACQUISITION and a file is a file. One pull often lands as several: the GWDB download is seven files under data/gwdb/, and declaring each would report seven sources where there is one. Every store file the estate holds is accounted for either by its own declaration or by another declaration's also_files, and the builder walks the disk and refuses to write this page while any file is not. How many of those files a given checkout actually has varies -- several are gitignored -- so this page counts what the declarations name, which does not. An undeclared file stops this page being written rather than being left out of it.
+**Every store file in the estate is accounted for.** 100 declarations naming 111 files — a declaration is an ACQUISITION and a file is a file. One pull often lands as several: the GWDB download is seven files under data/gwdb/, and declaring each would report seven sources where there is one. Every store file the estate holds is accounted for either by its own declaration or by another declaration's also_files, and the builder walks the disk and refuses to write this page while any file is not. How many of those files a given checkout actually has varies -- several are gitignored -- so this page counts what the declarations name, which does not. An undeclared file stops this page being written rather than being left out of it.
 
 | Status | Stores | Meaning |
 |---|---:|---|
 | NO_DATE | 3 | the store records no date to measure from |
 | UNDECLARED | 29 | no cadence established for the source yet — the interval is a default, not a finding |
-| FRESH | 57 | rechecked inside its interval |
+| FRESH | 59 | rechecked inside its interval |
 | ONE_OFF | 7 | a closed archive; never stale, only superseded |
 | DERIVED | 1 | built here from the other stores |
 | MISSING | 1 | declared but not on disk |
@@ -69,6 +69,8 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `district_request_queue.json` | FRESH | derived | derived | — | 2026-09-22 | 0 | 180 |
 | `district_rule_docs.json` | FRESH | a district republishes its rules when its board amends them, on no common schedule | observed | — | 2026-09-17 | 5 | 180 |
 | `district_rule_passages.json` | FRESH | a district republishes its rules when its board amends them, on no common schedule | observed | — | 2026-09-17 | 5 | 180 |
+| `district_water_quality.json` | FRESH | a two-year sampling round; the 2025–2026 round was in progress at the first pull (35 wells not yet sampled) | observed | — | 2026-09-22 | 0 | 180 |
+| `district_well_registers.json` | FRESH | edited as wells are filed; each layer's own data-last-edited date is read from the service where it states one | observed | — | 2026-09-22 | 0 | 180 |
 | `dmr_flows.json` | FRESH | a new fiscal-year file each year; the current year's file is revised as reports arrive | source states | — | 2026-09-16 | 6 | 90 |
 | `drought.json` | FRESH | weekly | source states | — | 2026-09-15 | 7 | 7 |
 | `drought_history.json` | FRESH | one new map a week | source states | — | 2026-09-18 | 4 | 90 |
@@ -122,7 +124,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `swp_2022.json` | ONE_OFF | — | source states | — | 2026-09-16 | 6 | — |
 | `ucmr.json` | ONE_OFF | — | source states | — | 2026-09-16 | 6 | — |
 | `water_plan.json` | ONE_OFF | — | source states | — | 2026-09-16 | 6 | — |
-| `county_coverage.json` | DERIVED | — | not a source — rebuild it whenever any store above is refreshed | — | 2026-09-18 | 4 | — |
+| `county_coverage.json` | DERIVED | — | not a source — rebuild it whenever any store above is refreshed | — | 2026-09-22 | 0 | — |
 
 ## Closed archives, and what would supersede them
 
@@ -136,7 +138,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 
 ## Cadences still to establish
 
-31 of 98. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
+31 of 100. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
 
 - `ccn_release.json` — PUC certificate of convenience and necessity releases
 - `district_fee_requests.json` — derived from district_fees.json and district_fee_docs.json; nothing is fetched or sent
@@ -226,6 +228,8 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 | `district_request_queue.json` | `python3 platform/bulk/prepare_district_requests.py` |
 | `district_rule_docs.json` | `python3 platform/bulk/build_district_rule_docs.py --build` |
 | `district_rule_passages.json` | `python3 platform/bulk/fetch_district_rules.py --build` |
+| `district_water_quality.json` | `python3 platform/bulk/build_district_water_quality.py` |
+| `district_well_registers.json` | `python3 platform/bulk/build_district_well_registers.py` |
 | `dmr_flows.json` | `python3 platform/bulk/build_dmr_flows.py --fy <year>` |
 | `drought.json` | `python3 platform/bulk/build_drought.py` |
 | `drought_history.json` | `python3 platform/bulk/build_drought_history.py` |

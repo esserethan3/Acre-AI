@@ -319,7 +319,9 @@ unbroken 2013–2024 (the 2019 method names the OCR). Reeves County GCD's
 Annual Report prints the year's permit approvals ("10,507 AF allotted" to
 historic-use applications, "8,584 AF" to operating permits) and no
 production figure: those are volumes granted in a year, not a register total
-and not pumping, and are not stored. Middle Pecos's 2023 report answered no
+and not pumping. They were first left out; they are now stored under their
+own measure, `permits_approved_af`, as an ALLOCATION made in the year (see
+"Reeves, stored as what it is" below). Middle Pecos's 2023 report answered no
 bytes at its URL and stays SCAN_NEEDS_OCR.
 
 **Middle Pecos GCD** (Pecos County — one of the heaviest-pumped counties in
@@ -365,7 +367,7 @@ A class is a reading of names: it says a layer may carry the record.
 | authorities with a kept item | 15 |
 | layers classified | 309, in 15 districts |
 | districts with a layer read as water levels | 3 (Panhandle — real, acquired; Edwards Aquifer Authority — a stream gain-loss study's observation table, 0 rows; Mesa UWCD — a consultant's Colorado project whose extent passes the box test, kept with its owner as the noise it is) |
-| districts with a layer read as production or permits | Edwards Aquifer Authority (a one-feature "WeelsDB" with entity names, not read), Kinney County GCD (111 static wells and rain gauges with a "Permitted" flag and owner names — a lead, not imported), Prairielands GCD (105 well points from a consultant, a register with names — a lead) |
+| districts with a layer read as production or permits | Edwards Aquifer Authority (a one-feature "WeelsDB" with entity names, not read), Kinney County GCD (111 static wells and rain gauges with a "Permitted" flag and owner names — imported as a monitoring inventory, owners dropped; below), Prairielands GCD (105 well points from a consultant, a register with names — imported as a consultant's subset, names dropped; below) |
 
 **What it yielded.** Panhandle GCD's observation-well network (above) — the
 one district-published water-level series the website crawl had no way to
@@ -376,14 +378,152 @@ re-runs cheaply (layers already described are reused by item id and
 re-judged) and belongs in the acquisition loop whenever a district is asked
 or answers.
 
+## The three leads, imported; a sampling network the same map carried (2026-09-22, later)
+
+Every lead the probe left is now a dataset or a recorded refusal, and each is
+named for what it is rather than for what a field name suggests
+(`build_district_well_registers.py` → `data/water/district_well_registers.json`;
+`build_district_water_quality.py` → `data/water/district_water_quality.json`).
+
+**Middle Pecos GCD's register — 3,893 wells, the District's own.** The
+dashboard's Map/Public page loads a map service on the District's vendor's
+server (gisservices.halff.com, `MPGCD_Wells_PROD`, "All Wells"). Its
+"All Wells" layer carries every field as a code (WellUseId, WellStatusId,
+AquiferId, CountyId, PumpTypeId, Exempt 1/2/3) and no domain; the same
+service's companion layers carry the words — "Wells by Exempt Status" the use
+and exempt words for every row, "Monitor Wells" the status, aquifer, county
+and pump-type words for its 141 rows. The builder learns each code's word
+from the monitor wells beside the all-wells codes for the same Id, refuses if
+a code names two words, and leaves a code no monitor well carries as
+"code N (undecoded by any public layer)" — 10 wells on aquifer code 32, 6 on
+27, 12 on status code 3, and four pump-type codes stay codes. The county code
+is the alphabetical index of the Texas county (186 Pecos, 195 Reeves, 53
+Crockett), checked against the county list here and against the monitor
+wells' own county words. 547 rows the District flags `Confidential = 1` are
+counted and not carried. Kept per row: state well number where the layer's
+value is seven digits (388; 'Not Equipped', '53-01-914' and two short
+strings noted, not keyed), grid cell, position, elevation, aquifer, county,
+use, exempt, monitoring flag, status, well type, depth, casing, pump depth,
+pump size, pump type, maximum and pump capacity, static level as filed,
+casing height, SDR and plugging report numbers, and the application,
+drilling, completion and plugging years. Dropped: the District's well id and
+legacy id, well name, address, parcel id, property area, distance to the
+property line, owner, land-owner, operator, driller, installer and plugger
+ids, comment and construction notes. The service states no unit; the store
+says the field names imply feet, inches and gallons per minute and that
+PumpSize's unit is not implied. ProductionRate and ProductionRateEquipped
+are blank on every row: the register carries no pumping and no permitted
+volume, and none is inferred.
+
+| Middle Pecos register | count |
+|---|---:|
+| rows served / read | 3,893 / 3,893 |
+| carried / confidential, counted | 3,346 / 547 |
+| by county | Pecos 3,328 · Reeves 14 · Crockett 3 · unstated 1 |
+| by aquifer | Edwards-Trinity 2,346 · Edwards-Trinity & Pecos Valley 503 · Pecos Valley 402 · Rustler 47 · Capitan Reef Complex 14 · two undecoded codes 16 · unstated 17 |
+| by use | Domestic and Livestock 2,203 · Irrigation 430 · Industrial 228 · Public Supply 35 · Monitored 21 · Aquaculture 16 · Domestic 11 · unstated 389 (and Rig Supply, Stock, Fracking Supply… on the confidential rows) |
+| exempt / non-exempt / unknown | 2,368 / 975 / 3 |
+| with a depth / a static level / a state well number | 1,479 / 663 / 388 |
+
+**Prairielands GCD — 105 points, a consultant's subset.** The ArcGIS Online
+item is owned by the account CAI_Austin, not the District; it carries the
+District's register fields (PGCD-000nnn ids, use, status, exempt, aquifer,
+depth, static level, the test as printed: "Pump - Yield: 40 gpm") for 105
+wells in Johnson (88) and Ellis (17) counties, served in State Plane Texas
+North Central (EPSG 2276) and re-projected on request. Every row's Distance
+field is 0, 50 or 55, which reads as a buffer export around chosen points;
+the item does not say. The store carries the 105 as
+`registered well (consultant-published subset)`, drops owner, land-owner,
+operator, driller, plugger, address, parcel id, the District's id and the
+well name, keeps the 8 seven-digit state well numbers (7 rows print
+'00000'), and the line says on every use that this is not the District's
+register and not a count of its wells. A lead, kept as a lead's worth.
+
+**Kinney County GCD — 111 points, a DRAFT monitoring inventory.** The view
+`Kinney_County_Groundwater_Conservation_District_Monitoring_Wells_view` is
+titled DRAFT and owned by the account u06364ARC (the rows carry an EcoKai id,
+a consultant's). It places the monitoring network: 40 Automated, 26 Direct
+Read, 14 Instrumented Only, 4 Historical, 4 Reported by Others static-level
+points and 23 Rain Gauges, with the aquifer as the consultant labels it
+(Austin-Chalk 24, Trinity Plateau subcrop/outcrop 32, Edwards BFZ 16, blank
+30), a Permitted flag (11 of 111), casing and depth, and TWDB well numbers
+on 35 (two with a trailing "?", noted, not keyed). Owner/Manager, the site
+names (Monitoring_ID, often an owner's surname) and the local well name are
+dropped. The layer carries no reading — no water level, no rainfall total —
+and the store and the line say so. A rain gauge is stored as a rain gauge,
+never counted as a well.
+
+**Panhandle GCD's water-quality network — 305 wells, three rounds.** The
+same public feature service behind the District's Public Map carries a
+"District Water Quality Monitoring Network" layer the probe classed
+WELLS_ONLY: 305 wells with nitrate, fluoride, chloride, iron, sulfate and TDS
+for the 2021–2022 (145 wells sampled), 2023–2024 (255) and 2025–2026 (270 so
+far; 35 marked "Undetermined - Not Sampled 2025/2026") rounds, the District's
+own groundwater-quality index word for the current round (Excellent 192,
+Good 36, Poor 29, Very Poor 4, Unsuitable 9), a monitoring code (WQ1 170,
+WQ2 135) and the last field visit (2025: 170, 2026: 135). Well numbers are
+TWDB state well numbers with the leading zero dropped (268 of 305), restored
+here. The layer states no unit; the store records mg/L as IMPLIED — the unit
+TWDB's GWDB and the District's reports use for these six constituents, and
+the range the values sit in — and says so on the line. A printed 0 (iron on
+most rows) may be a non-detect and is kept as printed with that note; a
+blank cell is no sample in that round and is absent, never a zero. Roll-ups
+per county and aquifer give the 2025–2026 median TDS and nitrate and the
+counts above 1,000 and 10 mg/L; no standard is applied to any well. Armstrong
+County: 33 wells, 29 sampled in 2025–2026, median TDS 342 mg/L, 5 above
+1,000.
+
+**What each adds to a parcel.** The USGS groundwater line, after the USGS
+site and the district's own level network, now carries: the district's
+register within a mile (how many wells, what for, how many filed active or
+out of use, the nearest as filed with its depth, static level, casing,
+exempt status and state well number, and the county's whole register with
+its median filed depth) — or the consultant's subset, or the DRAFT network,
+each named as such; and Panhandle GCD's own sample within 10 km (the well by
+state well number, its last round's six values with the unit caveat, the
+District's word for it, the county median and the count above 1,000). A
+Fort Stockton parcel is told the District's register places 35 wells within
+a mile, 23 of them domestic and livestock, 18 filed active, the nearest an
+irrigation well 360 ft deep on the Edwards-Trinity; and that a register says
+which wells and what for, never how much.
+
+**Reeves, stored as what it is.** The 2025 Annual Report's Goal 1 summary
+"2024 Information from RCGCD database" — 9 historic-use applications
+approved, 10,507 AF allotted; 53 drilling permits approved; 12 operating
+production permits approved, 8,584 AF allotted; and "64 wells were
+registered in 2025: 4 Exempt, 60 Non-exempt" — is read by `read_reeves` into
+a fourth measure kept apart from the other three: `permits_approved_af`, the
+acre-feet allotted under approvals made in the year (two category rows and a
+TOTAL of 19,091 that is the sum of the printed parts), with the permit
+counts, the drilling permits and the well registrations beside it and an
+`is_not` on the row. The groundwater line for a Reeves County parcel says the
+District approved 21 permits allotting 19,091 acre-feet in 2024, and that a
+volume allotted under a year's approvals is an allocation made that year —
+not the register's permitted total, not what was pumped, and not water
+available to a buyer. Nothing is inferred from it.
+
+**Middle Pecos's 2023 Annual Manager's Report, OCR'd.** The PDF that
+answered zero bytes on the first pass now answers 3.7 MB; 57 pages OCR'd to
+64,717 characters. Its production figures are a screenshot of the
+dashboard's chart, and the chart's numbers OCR illegibly ("9962864
+13092411 136,593 57 122.620"); no figure is taken from it. The dashboard
+route already supplies 2023 (94,756 acre-feet by the District's own service, as the store holds it) and
+remains the source. The document is marked as read in its `.meta.json` and
+stays SCAN_NEEDS_OCR in the verification store, which records the first
+fetch.
+
 ## Not done
 
 - **Reading the remaining production reports.** Seven districts' reports or
   dashboards are datasets (above); the scans are read (see "Read after
   OCR"); the rest print fees, forms or per-capita text where the crawler saw
   a figure.
-- **Middle Pecos's well register** (3,893 wells on a public layer): to be
-  imported under the subsidence-wells retention rule.
+- **The register store's undecoded codes** (Middle Pecos aquifer codes 27,
+  30 and 32, status codes 3, 4 and 17, four pump-type codes): no public layer
+  names them; they stay codes until the District is asked or a layer does.
+- **Kinney's and Prairielands' actual readings and registers**: the DRAFT
+  view carries no reading and the consultant's item is a subset; both
+  districts remain on the request queue for the register itself.
 - **The two districts behind a login or without a public well service**
   (Blanco-Pedernales, Middle Trinity): to be asked, not worked around.
 - **HGSD's and FBSD's permitted allocations by regulatory area**: the

@@ -622,6 +622,61 @@ def read_panhandle() -> tuple[list[dict], list[dict], list[str]]:
         used.append({"label": rec["label"], "url": rec["url"], "doc_id": rec["doc_id"], "year": year, "page": pg, "checks": {}})
     return out, used, notes
 
+# ---------------------------------------------------------------- Reeves County GCD (Reeves County): permit approvals, not production
+RV = "Reeves County Groundwater Conservation District"
+
+
+def read_reeves() -> tuple[list[dict], list[dict], list[str]]:
+    """The Annual Report's Goal 1 summary "from the RCGCD database": how many
+    applications were approved in the year and the acre-feet ALLOTTED under
+    them (historic-use applications, operating production permits), and how
+    many wells were registered. These are volumes granted under that year's
+    approvals — a separately labelled ALLOCATION measure (permits_approved_af),
+    not the register's permitted total, not pumping, and not water available
+    to anyone. The report prints no production figure. The well registrations
+    are kept as a note on the year's observation, with exempt and non-exempt
+    apart."""
+    out, used, notes = [], [], []
+    for rec in _docs(RV):
+        pages = _pages(rec)
+        if not pages:
+            continue
+        whole = "\f".join(pages)
+        m = re.search(r"(\d{4})\s+Information\s+from\s+RCGCD\s+database:\s*(.{0,600}?)(?:\n\s*Goal\s+2|\Z)", whole, re.S | re.I)
+        if not m:
+            notes.append(f"{rec['label']}: no 'Information from RCGCD database' summary found")
+            continue
+        year, block = int(m.group(1)), m.group(2)
+        pg = next((i + 1 for i, p in enumerate(pages) if "Information from RCGCD database" in p), None)
+        hist = re.search(r"(\d+)\s+applications?\s+for\s+historic\s+use\s+were\s+submitted\s+and\s+approved\.?\s*([\d,]+)\s*AF\s+allotted", block, re.I)
+        oper = re.search(r"(\d+)\s+operating\s+production\s+permits?\s+were\s+submitted\s+and\s+approved\.?\s*([\d,]+)\s*AF\s+allotted", block, re.I)
+        drill = re.search(r"(\d+)\s+applications?\s+for\s+drilling\s+permits?\s+were\s+submitted\s+and\s+approved", block, re.I)
+        reg = re.search(r"(\d+)\s+wells\s+were\s+registered\s+in\s+(\d{4}):\s*(\d+)\s+Exempt\s+(\d+)\s+Non-?exempt", whole, re.I)
+        if not (hist or oper):
+            notes.append(f"{rec['label']}: the {year} summary prints no allotted volume")
+            continue
+        src = _src(rec, pg, f"Goal 1, Performance Standard 1.2: '{year} Information from RCGCD database'")
+        method = "approved by the District's Board in the year, as the Annual Report summarises its database — acre-feet ALLOTTED under that year's new approvals"
+        parts = []
+        if hist:
+            parts.append((f"historic use applications approved ({int(hist.group(1))})", _f(hist.group(2)), int(hist.group(1))))
+        if oper:
+            parts.append((f"operating production permits approved ({int(oper.group(1))})", _f(oper.group(2)), int(oper.group(1))))
+        for cat, v, n in parts:
+            out.append(obs(RV, year, "permit type", cat, "permits_approved_af", v, method, "AF (as printed: 'AF allotted')", src, permits=n, row_kind="allocation"))
+        total = round(sum(v for _, v, _ in parts), 2)
+        extra = {"permits": sum(n for _, _, n in parts), "row_kind": "allocation",
+                 "drilling_permits_approved": int(drill.group(1)) if drill else None,
+                 "is_not": "volumes allotted under approvals made in the year — not the register's permitted total, not pumping, and not water available to anyone"}
+        if reg:
+            extra["wells_registered"] = {"year": int(reg.group(2)), "total": int(reg.group(1)), "exempt": int(reg.group(3)), "non_exempt": int(reg.group(4))}
+        out.append(obs(RV, year, "district", "TOTAL", "permits_approved_af", total, method, "AF (as printed: 'AF allotted')", src, **extra))
+        used.append({"label": rec["label"], "url": rec["url"], "doc_id": rec["doc_id"], "year": year, "page": pg,
+                     "checks": {"total_is_the_sum_of_the_printed_parts": True, "production_figure_printed": False}})
+        notes.append(f"{rec['label']}: prints permit approvals and well registrations, no production figure; the approvals are stored as permits_approved_af, an allocation measure")
+    return out, used, notes
+
+
 # ---------------------------------------------------------------- assembly
 # ---------------------------------------------------------------- Middle Pecos GCD (Pecos County): the District's public dashboard
 MP = "Middle Pecos Groundwater Conservation District"
@@ -764,7 +819,7 @@ def read_northern_trinity() -> tuple[list[dict], list[dict], list[str]]:
     return out, docs_used, notes
 
 
-COUNTIES = {CW: ["Bell"], CP: ["Matagorda"], MP: ["Pecos"], NT: ["Tarrant", "Parker", "Hood", "Montague"], PAN: ["Panola"], PRA: ["Ellis", "Hill", "Johnson", "Somervell"],
+COUNTIES = {CW: ["Bell"], CP: ["Matagorda"], MP: ["Pecos"], NT: ["Tarrant", "Parker", "Hood", "Montague"], PAN: ["Panola"], PRA: ["Ellis", "Hill", "Johnson", "Somervell"], RV: ["Reeves"],
             EVG: ["Atascosa", "Frio", "Karnes", "Wilson"], PGCD: ["Armstrong", "Carson", "Donley", "Gray", "Hutchinson", "Potter", "Roberts", "Wheeler"]}
 COUNTY_NOTE = {n: ("the District is one county, so a district total is also that county's district-regulated total — it is still not the county's "
                    "pumping (exempt wells are estimated or excluded, and the county may hold other authorities)" if len(c) == 1 else
@@ -794,7 +849,7 @@ def canonical(observations: list[dict]) -> tuple[list[dict], list[dict]]:
 
 
 def build(only: str | None = None) -> dict:
-    readers = {CW: read_clearwater, CP: read_coastal_plains, PAN: read_panola, PRA: read_prairielands, EVG: read_evergreen, PGCD: read_panhandle, MP: read_middle_pecos, NT: read_northern_trinity}
+    readers = {CW: read_clearwater, CP: read_coastal_plains, PAN: read_panola, PRA: read_prairielands, EVG: read_evergreen, PGCD: read_panhandle, MP: read_middle_pecos, NT: read_northern_trinity, RV: read_reeves}
     all_obs, districts = [], {}
     for name, fn in readers.items():
         if only and only.lower() not in name.lower():
@@ -810,7 +865,7 @@ def build(only: str | None = None) -> dict:
                       "(fetch_production_reports.py cache), one reader per district layout",
             "districts": len(districts), "observations": len(canon), "restatements": len(restated),
             "measures": sorted({o["measure"] for o in canon}),
-            "kept_apart": ["permitted_af vs reported_production_af vs estimated_exempt_use_af", "district total vs aquifer/use subtotal (row_kind, scope)",
+            "kept_apart": ["permitted_af vs reported_production_af vs estimated_exempt_use_af vs permits_approved_af (volumes allotted under a year's new approvals, an allocation — Reeves)", "district total vs aquifer/use subtotal (row_kind, scope)",
                            "calendar year as the source states it", "reported (metered) vs estimated (per-capita factor)",
                            "a restated year keeps both figures with their reports"],
             "is_not": "a district's reported production is not any parcel's share, not water available to a buyer, not sustainable yield, "

@@ -60,6 +60,8 @@ DATASETS = (   # key, label, store file, how the county is found
     ("wqp_measured", "portal stations with a screened measurement", "wqp_results.json via wqp_stations", "county field"),
     ("flow_sites", "gauges and springs with flow statistics", "flow_stats.json", "point"),
     ("subsidence_gnss", "GNSS monuments with a measured subsidence rate", "subsidence.json", "point"),
+    ("district_register_wells", "wells on a district's own published register (Middle Pecos; a consultant's Prairielands subset; Kinney's monitoring points)", "district_well_registers.json", "county field, else point"),
+    ("district_wq_wells", "wells in a district's own water-quality sampling network (Panhandle GCD)", "district_water_quality.json", "county field, else point"),
     ("bracs_wells", "BRACS salinity records", "bracs.json", "county field, else point"),
     ("pws_sources", "PWS source wells and intakes", "pws_sources.json", "point"),
     ("pws_restrictions", "systems reporting restrictions", "pws_restrictions.json", "county field"),
@@ -393,6 +395,14 @@ def count(cs: Counties) -> tuple[dict, dict]:
     for w in (d or {}).get("wells", []):
         n = cs.named(w.get("county")) or cs.at(w.get("lat"), w.get("lon"))
         add("bracs_wells", n)
+    d = _load("district_well_registers.json")
+    for w in (d or {}).get("wells", []):
+        if w.get("kind") == "rain gauge":
+            continue
+        add("district_register_wells", cs.named(w.get("county")) or cs.at(w.get("lat"), w.get("lon")))
+    d = _load("district_water_quality.json")
+    for w in (d or {}).get("wells", []):
+        add("district_wq_wells", cs.named(w.get("county")) or cs.at(w.get("lat"), w.get("lon")))
     d = _load("pws_sources.json")
     for w in (d or {}).get("wells", []) + (d or {}).get("intakes", []):
         add("pws_sources", cs.at(w.get("lat"), w.get("lon")))

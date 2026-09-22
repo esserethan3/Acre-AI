@@ -2,9 +2,9 @@
  "meta": {
   "version": "dfc-district-tracking-1",
   "built": "2026-09-22",
-  "publisher": "the groundwater conservation districts themselves (Headwaters GCD; North Plains GCD)",
-  "public_evidence": "Headwaters: a PDF linked from the District's own Water Data page (hgcd.org/water-data) under the text 'Download the DFC monitoring well tracking report here.'; North Plains: the Annual Management Plan Progress Reports linked from its Annual Report page (northplainsgcd.org), the 2023 and 2024 editions from Google Drive links on that page",
-  "what_this_is": "a district's own year-by-year tracking of its desired future condition — Headwaters: the DFC figure it applies to its monitor wells, the wells' yearly averages and drawdown from the baseline, the modelled available groundwater it applies, and its own comparison of permitted-plus-exempt demand with that MAG; North Plains: county by county, the average depth to water in its select monitor wells, the average well decline under the label it prints, the five- and ten-year average declines, the estimated saturated thickness and the year's production beside the 2020 MAG with its own percentage",
+  "publisher": "the groundwater conservation districts themselves (Headwaters GCD; North Plains GCD; Clearwater UWCD; Wintergarden GCD)",
+  "public_evidence": "Headwaters: a PDF linked from the District's own Water Data page (hgcd.org/water-data) under the text 'Download the DFC monitoring well tracking report here.'; North Plains: the Annual Management Plan Progress Reports linked from its Annual Report page (northplainsgcd.org), the 2023 and 2024 editions from Google Drive links on that page; Clearwater: the Trinity Aquifer Status Report appendix of its FY annual reports (cuwcd.org), read from the text layers the production-report fetcher cached; Wintergarden: the drawdown tables of its 2024 and 2025 annual reports (wintergardengcd.org), from the same cache",
+  "what_this_is": "a district's own year-by-year tracking of its desired future condition — Headwaters: the DFC figure it applies to its monitor wells, the wells' yearly averages and drawdown from the baseline, the modelled available groundwater it applies, and its own comparison of permitted-plus-exempt demand with that MAG; North Plains: county by county, the average depth to water in its select monitor wells, the average well decline under the label it prints, the five- and ten-year average declines, the estimated saturated thickness and the year's production beside the 2020 MAG with its own percentage; Clearwater: layer by layer of the Trinity, the DFC it applies as feet a year and feet over its horizon, its own trend estimate, the MAG, its permit totals, the year's production and what it counts as available for permitting, from its Trinity Aquifer Status Reports FY2015–FY2025 (and an Edwards spring-flow block in the latest); Wintergarden: its monitor wells' depths year over year and since the end of 2012, outcrop and confined zone of the Carrizo-Wilcox, with the confined-zone total average drawdown it sets against the 49-foot DFC",
   "kinds_kept_apart": [
    "targets (the District's DFC figures, attributed by it to a GAM model scenario; for North Plains, GMA 1's adopted condition quoted for the counties it names)",
    "observed (yearly monitor-well averages and drawdown from 2008, as printed; for North Plains, county averages under the labels printed, each with its report)",
@@ -19,10 +19,10 @@
    "a measurement at any well",
    "a compliance determination for a parcel",
    "a permit, an entitlement or a share of the MAG for a tract",
-   "the adopted condition itself — GMA 9's adopted Trinity condition and GMA 1's Ogallala conditions are in dfc_2021.json; these are the Districts' own figures beside them"
+   "the adopted condition itself — GMA 9's adopted Trinity condition, GMA 1's Ogallala conditions, GMA 8's Trinity-layer and Edwards conditions and GMA 13's Carrizo-Wilcox conditions are in dfc_2021.json; these are the Districts' own figures beside them"
   ],
-  "retention": "district-wide and county-wide figures only; no well identifier, holder or person appears on either document",
-  "districts": 2
+  "retention": "district-wide, county-wide, layer and zone figures only; no holder or person appears on any document read — Clearwater's pending-application lines (applicants) are never read, and Wintergarden's monitor-well labels (names) are replaced by hashes",
+  "districts": 4
  },
  "districts": [
   {
@@ -3090,6 +3090,3106 @@
     "mag_store": "data/mag/mag_2021.csv (GMA 1 rows for the eight counties, summed for 2020 in checks)",
     "production_store": "data/water/district_production.json (North Plains Groundwater Conservation District: reported_production_af by county 2013–2023)",
     "units_store": "data/water/district_production_units.json and district_drilling_permits.json (the District's GPUs and permits, batch 11)"
+   }
+  },
+  {
+   "district": "Clearwater Underground Water Conservation District",
+   "gma": 8,
+   "counties": [
+    "Bell"
+   ],
+   "kind": "layer_years",
+   "documents": [
+    {
+     "label": "FY 2013 Annual Report",
+     "doc_id": "a362659e8e",
+     "url": "https://cuwcd.org/wp-content/uploads/2025/03/2013ApprovedAnnualReport.pdf",
+     "sha256": "64e0876338bc78957054bf200f0754c03d595ba542ef2a118d8e6d617c4839ca",
+     "pages": 177,
+     "page": null,
+     "fiscal_year": 2013,
+     "refused": "FY2013: the report names its Trinity Aquifer Status Report appendix but its text layer prints no status table (a picture)"
+    },
+    {
+     "label": "FY 2014 Annual Report",
+     "doc_id": "3893b512fa",
+     "url": "https://cuwcd.org/wp-content/uploads/2025/03/2014ApprovedAnnualReport.pdf",
+     "sha256": "a4dc969ec17bd3041956b68d1d34563cbad94edc94499898ecf79dd1963338ff",
+     "pages": 151,
+     "page": null,
+     "fiscal_year": 2014,
+     "refused": "FY2014: the report names its Trinity Aquifer Status Report appendix but its text layer prints no status table (a picture)"
+    },
+    {
+     "label": "FY 2015 Annual Report",
+     "doc_id": "36b39b1f48",
+     "url": "https://cuwcd.org/wp-content/uploads/2025/03/2015AnnualReport-Complete.pdf",
+     "sha256": "88bb4fca3c863e527ddc5357a58a67204f7f717d1d22a01091818d1d5473dd65",
+     "pages": 122,
+     "page": 85,
+     "fiscal_year": 2015,
+     "tables_read": [
+      "trinity status"
+     ]
+    },
+    {
+     "label": "FY 2016 Annual Report",
+     "doc_id": "acfd35a970",
+     "url": "https://cuwcd.org/wp-content/uploads/2025/03/2016Final-Annual-Report.pdf",
+     "sha256": "1732d606e5d10d8f8e9cffde0e9fabbc394f9337f17e4e7d559a682b56158d6d",
+     "pages": 97,
+     "page": null,
+     "fiscal_year": 2016,
+     "refused": "FY2016: the report names its Trinity Aquifer Status Report appendix but its text layer prints no status table (a picture)"
+    },
+    {
+     "label": "FY 2017 Annual Report",
+     "doc_id": "b4484ca026",
+     "url": "https://cuwcd.org/wp-content/uploads/2025/03/2017Annual-Report-Final-combined-version.pdf",
+     "sha256": "43cbf2340d59c49a954eb7c0adfcb2cbb9ab16dfedd920b25af2ce7f4ce9f86c",
+     "pages": 110,
+     "page": null,
+     "fiscal_year": 2017,
+     "refused": "FY2017: the report names its Trinity Aquifer Status Report appendix but its text layer prints no status table (a picture)"
+    },
+    {
+     "label": "FY 2018 Annual Report",
+     "doc_id": "53c34bc3df",
+     "url": "https://cuwcd.org/wp-content/uploads/2025/03/FINAL-Annual-Report-2018.pdf",
+     "sha256": "348c864e0149c8d51c85045ed8b472f13db7f9ab7e93b1eee8d7e5f370c27f42",
+     "pages": 108,
+     "page": 71,
+     "fiscal_year": 2018,
+     "tables_read": [
+      "trinity status"
+     ]
+    },
+    {
+     "label": "FY 2019 Annual Report",
+     "doc_id": "520a748f5d",
+     "url": "https://cuwcd.org/wp-content/uploads/2025/03/Final-2019-Annual-Report-Combined.pdf",
+     "sha256": "67dfa42d74a975c1be1d3917284cdfceda643348104378b6aa8f4add436ca7fd",
+     "pages": 114,
+     "page": 71,
+     "fiscal_year": 2019,
+     "tables_read": [
+      "trinity status"
+     ]
+    },
+    {
+     "label": "FY 2020 Annual Report",
+     "doc_id": "3b553c24a7",
+     "url": "https://cuwcd.org/wp-content/uploads/2025/03/2020-Annual-Report-Combined-for-website.pdf",
+     "sha256": "0139058d5768834c089204525ee4201b5351ef55b185748fa541a1d3d2af81ec",
+     "pages": 112,
+     "page": 71,
+     "fiscal_year": 2020,
+     "tables_read": [
+      "trinity status"
+     ]
+    },
+    {
+     "label": "FY 2021 Annual Report",
+     "doc_id": "e4a43828df",
+     "url": "https://cuwcd.org/wp-content/uploads/2025/03/2021-Annual-Report-website.pdf",
+     "sha256": "e8f12c89a1d6a36257af447377fa109b57016f8a9e64b576b814d798875c2611",
+     "pages": 172,
+     "page": 85,
+     "fiscal_year": 2021,
+     "tables_read": [
+      "trinity status"
+     ]
+    },
+    {
+     "label": "FY 2022 Annual Report",
+     "doc_id": "dcbe996f6b",
+     "url": "https://cuwcd.org/wp-content/uploads/2025/03/Annual-Report-for-Website.pdf",
+     "sha256": "a7f3467ae3c2d7b912b90c85624644037a23929d7a7006ed3436c153015d1576",
+     "pages": 190,
+     "page": 87,
+     "fiscal_year": 2022,
+     "tables_read": [
+      "trinity status"
+     ]
+    },
+    {
+     "label": "FY 2023 Annual Report",
+     "doc_id": "0f9ded9473",
+     "url": "https://cuwcd.org/wp-content/uploads/2024/03/Final-Annual-Report-Website.pdf",
+     "sha256": "64dab3dfa6c0493afb20f6afd245b742c0dc9f6cd6366705fd3cc7565032562f",
+     "pages": 168,
+     "page": 86,
+     "fiscal_year": 2023,
+     "tables_read": [
+      "trinity status"
+     ]
+    },
+    {
+     "label": "FY 2024 Annual Report",
+     "doc_id": "433f3c0afc",
+     "url": "https://cuwcd.org/wp-content/uploads/2025/04/FInal-Website-Version-1.pdf",
+     "sha256": "dc9816666daa5597dadb1e73d18dc4f88a9176d1bb9e07ae54b780f419bb5e04",
+     "pages": 181,
+     "page": 89,
+     "fiscal_year": 2024,
+     "tables_read": [
+      "trinity status"
+     ]
+    },
+    {
+     "label": "FY 2025 Annual Report",
+     "doc_id": "e9c2003b38",
+     "url": "https://cuwcd.org/wp-content/uploads/2026/04/Annual-Report-website.pdf",
+     "sha256": "45f7f817f453e6b9df77fe0769de587c87cf0bcc1fef5c4157c361dccf3f9df0",
+     "pages": 184,
+     "page": 89,
+     "fiscal_year": 2025,
+     "tables_read": [
+      "trinity status",
+      "edwards status"
+     ]
+    }
+   ],
+   "years": [
+    2015,
+    2025
+   ],
+   "reports_read": [
+    2015,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "rows": 35,
+   "reports": [
+    {
+     "fiscal_year": 2015,
+     "label": "FY 2015 Annual Report",
+     "doc_id": "36b39b1f48",
+     "url": "https://cuwcd.org/wp-content/uploads/2025/03/2015AnnualReport-Complete.pdf",
+     "sha256": "88bb4fca3c863e527ddc5357a58a67204f7f717d1d22a01091818d1d5473dd65",
+     "pages": 122,
+     "page": 85,
+     "edition": "2016",
+     "title_as_printed": "Trinity Aquifer Status Report – January 2016",
+     "status_as_of": "January 2016",
+     "status_date_as_printed": null,
+     "dfc_horizon_years_as_printed": 50,
+     "layers": {
+      "Paluxy": {
+       "adopted_dfc_as_printed": "NA",
+       "heup": 0.0,
+       "op": 0.0,
+       "total_permitted": 0.0,
+       "production_prev_year": 0.0,
+       "available_for_permitting": 0.0,
+       "pending": 0.0,
+       "available_exempt_use": 0.0,
+       "mag_af": 96.0
+      },
+      "Glen Rose": {
+       "adopted_dfc_ft_per_yr": 3.1,
+       "trend_ft_per_yr": 0.58,
+       "adopted_dfc_total_ft": 155.0,
+       "adopted_dfc_over_years": 50,
+       "trend_window_as_printed": "2000-15",
+       "heup": 61.9,
+       "op": 120.15,
+       "total_permitted": 182.05,
+       "production_prev_year": 74.7,
+       "available_for_permitting": 4.95,
+       "pending": 0.0,
+       "exempt_well_reserve": 693.0,
+       "exempt_use_estimation": 491.0,
+       "available_exempt_use": 202.0,
+       "mag_af": 880.0
+      },
+      "Hensell": {
+       "adopted_dfc_ft_per_yr": 5.72,
+       "trend_ft_per_yr": 0.67,
+       "adopted_dfc_total_ft": 286.0,
+       "adopted_dfc_over_years": 50,
+       "trend_window_as_printed": "2000-15",
+       "heup": 259.3,
+       "op": 203.68,
+       "total_permitted": 462.98,
+       "production_prev_year": 87.08,
+       "available_for_permitting": 88.02,
+       "pending": 0.0,
+       "exempt_well_reserve": 548.0,
+       "exempt_use_estimation": 386.0,
+       "available_exempt_use": 162.0,
+       "mag_af": 1099.0
+      },
+      "Hosston": {
+       "adopted_dfc_ft_per_yr": 6.38,
+       "trend_ft_per_yr": 3.67,
+       "adopted_dfc_total_ft": 319.0,
+       "adopted_dfc_over_years": 50,
+       "trend_window_as_printed": "2000-15",
+       "heup": 1181.4,
+       "op": 1665.66,
+       "total_permitted": 2847.06,
+       "production_prev_year": 540.87,
+       "available_for_permitting": 1997.94,
+       "exempt_well_reserve": 178.0,
+       "exempt_use_estimation": 52.0,
+       "available_exempt_use": 126.0,
+       "pending": 1945.0,
+       "mag_af": 4993.0
+      }
+     },
+     "totals": {
+      "heup": 1502.6,
+      "op": 1989.49,
+      "total_permitted": 3492.09,
+      "production_prev_year": 702.66,
+      "available_for_permitting": 2090.91,
+      "pending": 1945.0,
+      "exempt_well_reserve": 1419.0,
+      "exempt_use_estimation": 929.0,
+      "available_exempt_use": 490.0,
+      "mag_af": 7068.0,
+      "production_share_of_permitted_pct_as_printed": [
+       25.4
+      ]
+     },
+     "header_production_af": 743.19,
+     "header_share_pct": 21.28,
+     "checks": {
+      "agree": [
+       "mag_af",
+       "heup",
+       "op",
+       "total_permitted",
+       "production_prev_year",
+       "available_for_permitting",
+       "pending",
+       "exempt_well_reserve",
+       "exempt_use_estimation",
+       "available_exempt_use"
+      ],
+      "differ": [],
+      "no_total_printed": []
+     },
+     "notes": [],
+     "edwards": null
+    },
+    {
+     "fiscal_year": 2018,
+     "label": "FY 2018 Annual Report",
+     "doc_id": "53c34bc3df",
+     "url": "https://cuwcd.org/wp-content/uploads/2025/03/FINAL-Annual-Report-2018.pdf",
+     "sha256": "348c864e0149c8d51c85045ed8b472f13db7f9ab7e93b1eee8d7e5f370c27f42",
+     "pages": 108,
+     "page": 71,
+     "edition": "2019",
+     "title_as_printed": "Trinity Aquifer Status Report – January 2019",
+     "status_as_of": "January 2019",
+     "status_date_as_printed": "January 9, 2019",
+     "dfc_horizon_years_as_printed": 50,
+     "layers": {
+      "Paluxy": {
+       "adopted_dfc_as_printed": "NA",
+       "mag_proposed": 0.0,
+       "heup": 0.0,
+       "op": 0.0,
+       "total_permitted": 0.0,
+       "production_prev_year": 0.0,
+       "production_ytd": 0.0,
+       "available_for_permitting": 0.0,
+       "pending": 0.0,
+       "available_exempt_use": 0.0,
+       "mag_af": 96.0
+      },
+      "Glen Rose": {
+       "adopted_dfc_ft_per_yr": -3.1,
+       "adopted_dfc_total_ft": -155.0,
+       "adopted_dfc_over_years": 50,
+       "mag_proposed": 974.0,
+       "heup": 61.9,
+       "op": 70.15,
+       "total_permitted": 132.05,
+       "production_prev_year": 58.59,
+       "production_ytd": 50.47,
+       "available_for_permitting": 54.95,
+       "pending": 0.0,
+       "exempt_well_reserve": 693.0,
+       "exempt_use_estimation": 223.0,
+       "available_exempt_use": 470.0,
+       "mag_af": 880.0
+      },
+      "Hensell": {
+       "adopted_dfc_ft_per_yr": -5.72,
+       "adopted_dfc_total_ft": -286.0,
+       "adopted_dfc_over_years": 50,
+       "mag_proposed": 1099.0,
+       "heup": 259.3,
+       "op": 207.46,
+       "total_permitted": 466.76,
+       "production_prev_year": 80.14,
+       "production_ytd": 87.41,
+       "available_for_permitting": 84.24,
+       "pending": 0.0,
+       "exempt_well_reserve": 548.0,
+       "exempt_use_estimation": 243.0,
+       "available_exempt_use": 305.0,
+       "mag_af": 1099.0
+      },
+      "Hosston": {
+       "adopted_dfc_ft_per_yr": -6.38,
+       "adopted_dfc_total_ft": -319.0,
+       "adopted_dfc_over_years": 50,
+       "mag_proposed": 7193.0,
+       "heup": 1181.4,
+       "op": 2715.88,
+       "total_permitted": 3897.28,
+       "production_prev_year": 871.48,
+       "production_ytd": 1346.89,
+       "available_for_permitting": 917.72,
+       "pending": 1952.8,
+       "exempt_well_reserve": 178.0,
+       "exempt_use_estimation": 49.0,
+       "available_exempt_use": 129.0,
+       "mag_af": 4993.0
+      }
+     },
+     "totals": {
+      "production_prev_year": 1010.21,
+      "mag_proposed": 9266.0,
+      "heup": 1502.6,
+      "op": 2993.49,
+      "total_permitted": 4496.09,
+      "production_ytd": 1484.77,
+      "available_for_permitting": 1152.91,
+      "pending": 1952.8,
+      "exempt_well_reserve": 1419.0,
+      "exempt_use_estimation": 514.0,
+      "available_exempt_use": 904.0,
+      "mag_af": 7068.0,
+      "production_share_of_permitted_pct_as_printed": [
+       22.23
+      ]
+     },
+     "header_production_af": 1484.77,
+     "header_share_pct": 33.02,
+     "checks": {
+      "agree": [
+       "mag_af",
+       "mag_proposed",
+       "heup",
+       "op",
+       "total_permitted",
+       "production_prev_year",
+       "production_ytd",
+       "pending",
+       "exempt_well_reserve",
+       "exempt_use_estimation",
+       "available_exempt_use"
+      ],
+      "differ": [
+       {
+        "column": "available_for_permitting",
+        "layers_sum": 1056.91,
+        "total_printed": 1152.91,
+        "difference": -96.0
+       }
+      ],
+      "no_total_printed": []
+     },
+     "notes": [],
+     "edwards": null
+    },
+    {
+     "fiscal_year": 2019,
+     "label": "FY 2019 Annual Report",
+     "doc_id": "520a748f5d",
+     "url": "https://cuwcd.org/wp-content/uploads/2025/03/Final-2019-Annual-Report-Combined.pdf",
+     "sha256": "67dfa42d74a975c1be1d3917284cdfceda643348104378b6aa8f4add436ca7fd",
+     "pages": 114,
+     "page": 71,
+     "edition": "2020-2024",
+     "title_as_printed": "Trinity Aquifer Status Report – January 2020",
+     "status_as_of": "January 2020",
+     "status_date_as_printed": "January 8, 2020",
+     "dfc_horizon_years_as_printed": 60,
+     "layers": {
+      "Paluxy": {
+       "adopted_dfc_as_printed": "NA",
+       "heup": 0.0,
+       "op": 0.0,
+       "total_permitted": 0.0,
+       "production_prev_year": 0.0,
+       "production_ytd": 0.0,
+       "available_for_permitting": 0.0,
+       "pending": 0.0,
+       "available_exempt_use": 0.0,
+       "mag_af": 0.0
+      },
+      "Glen Rose": {
+       "adopted_dfc_ft_per_yr": -1.38,
+       "adopted_dfc_total_ft": -83.0,
+       "adopted_dfc_over_years": 60,
+       "heup": 61.9,
+       "op": 70.15,
+       "total_permitted": 132.05,
+       "production_prev_year": 50.47,
+       "production_ytd": 48.84,
+       "available_for_permitting": 148.95,
+       "pending": 0.0,
+       "exempt_well_reserve": 693.0,
+       "exempt_use_estimation": 223.0,
+       "available_exempt_use": 470.0,
+       "mag_af": 974.0
+      },
+      "Hensell": {
+       "adopted_dfc_ft_per_yr": -2.28,
+       "adopted_dfc_total_ft": -137.0,
+       "adopted_dfc_over_years": 60,
+       "heup": 259.3,
+       "op": 210.38,
+       "total_permitted": 469.68,
+       "production_prev_year": 86.42,
+       "production_ytd": 88.82,
+       "available_for_permitting": 81.71,
+       "pending": 0.0,
+       "exempt_well_reserve": 548.0,
+       "exempt_use_estimation": 490.0,
+       "available_exempt_use": 58.0,
+       "mag_af": 1099.0
+      },
+      "Hosston": {
+       "adopted_dfc_ft_per_yr": -5.5,
+       "adopted_dfc_total_ft": -330.0,
+       "adopted_dfc_over_years": 60,
+       "heup": 1181.4,
+       "op": 2716.08,
+       "total_permitted": 3897.48,
+       "production_prev_year": 1346.89,
+       "production_ytd": 1009.77,
+       "available_for_permitting": 3117.74,
+       "pending": 1702.8,
+       "exempt_well_reserve": 178.0,
+       "exempt_use_estimation": 52.0,
+       "available_exempt_use": 126.0,
+       "mag_af": 7193.0
+      }
+     },
+     "totals": {
+      "production_prev_year": 1483.78,
+      "production_ytd": 1147.43,
+      "heup": 1502.6,
+      "op": 2996.61,
+      "total_permitted": 4499.21,
+      "available_for_permitting": 3350.1,
+      "pending": 1702.8,
+      "exempt_well_reserve": 1419.0,
+      "exempt_use_estimation": 765.0,
+      "available_exempt_use": 654.0,
+      "mag_af": 9266.0,
+      "production_share_of_permitted_pct_as_printed": [
+       33.02,
+       25.5
+      ]
+     },
+     "header_production_af": 1147.43,
+     "header_share_pct": 25.5,
+     "checks": {
+      "agree": [
+       "mag_af",
+       "heup",
+       "op",
+       "total_permitted",
+       "production_prev_year",
+       "production_ytd",
+       "pending",
+       "exempt_well_reserve",
+       "exempt_use_estimation",
+       "available_exempt_use"
+      ],
+      "differ": [
+       {
+        "column": "available_for_permitting",
+        "layers_sum": 3348.4,
+        "total_printed": 3350.1,
+        "difference": -1.7
+       }
+      ],
+      "no_total_printed": []
+     },
+     "notes": [],
+     "edwards": null
+    },
+    {
+     "fiscal_year": 2020,
+     "label": "FY 2020 Annual Report",
+     "doc_id": "3b553c24a7",
+     "url": "https://cuwcd.org/wp-content/uploads/2025/03/2020-Annual-Report-Combined-for-website.pdf",
+     "sha256": "0139058d5768834c089204525ee4201b5351ef55b185748fa541a1d3d2af81ec",
+     "pages": 112,
+     "page": 71,
+     "edition": "2020-2024",
+     "title_as_printed": "Trinity Aquifer Status Report – January 2021",
+     "status_as_of": "January 2021",
+     "status_date_as_printed": "January 13, 2021",
+     "dfc_horizon_years_as_printed": 60,
+     "layers": {
+      "Paluxy": {
+       "adopted_dfc_as_printed": "NA",
+       "heup": 0.0,
+       "op": 0.0,
+       "total_permitted": 0.0,
+       "production_prev_year": 0.0,
+       "production_ytd": 0.0,
+       "available_for_permitting": 0.0,
+       "pending": 0.0,
+       "available_exempt_use": 0.0,
+       "mag_af": 0.0
+      },
+      "Glen Rose": {
+       "adopted_dfc_ft_per_yr": -1.38,
+       "adopted_dfc_total_ft": -83.0,
+       "adopted_dfc_over_years": 60,
+       "heup": 61.9,
+       "op": 72.13,
+       "total_permitted": 134.03,
+       "production_prev_year": 48.84,
+       "production_ytd": 25.85,
+       "available_for_permitting": 146.97,
+       "pending": 0.0,
+       "exempt_well_reserve": 693.0,
+       "exempt_use_estimation": 223.0,
+       "available_exempt_use": 470.0,
+       "mag_af": 974.0
+      },
+      "Hensell": {
+       "adopted_dfc_ft_per_yr": -2.28,
+       "adopted_dfc_total_ft": -137.0,
+       "adopted_dfc_over_years": 60,
+       "heup": 259.3,
+       "op": 208.4,
+       "total_permitted": 467.7,
+       "production_prev_year": 81.32,
+       "production_ytd": 93.69,
+       "available_for_permitting": 83.3,
+       "pending": 0.0,
+       "exempt_well_reserve": 548.0,
+       "exempt_use_estimation": 490.0,
+       "available_exempt_use": 58.0,
+       "mag_af": 1099.0
+      },
+      "Hosston": {
+       "adopted_dfc_ft_per_yr": -5.5,
+       "adopted_dfc_total_ft": -330.0,
+       "adopted_dfc_over_years": 60,
+       "heup": 1181.4,
+       "op": 2732.64,
+       "total_permitted": 3914.04,
+       "production_prev_year": 1009.73,
+       "production_ytd": 1092.01,
+       "available_for_permitting": 3100.96,
+       "pending": 1702.8,
+       "exempt_well_reserve": 178.0,
+       "exempt_use_estimation": 52.0,
+       "available_exempt_use": 126.0,
+       "mag_af": 7193.0
+      }
+     },
+     "totals": {
+      "production_prev_year": 1139.9,
+      "production_ytd": 1211.55,
+      "heup": 1502.6,
+      "op": 2996.61,
+      "total_permitted": 4515.77,
+      "available_for_permitting": 3331.62,
+      "pending": 1702.8,
+      "exempt_well_reserve": 1419.0,
+      "exempt_use_estimation": 765.0,
+      "available_exempt_use": 654.0,
+      "mag_af": 9266.0,
+      "production_share_of_permitted_pct_as_printed": [
+       25.34,
+       26.83
+      ]
+     },
+     "header_production_af": 1211.55,
+     "header_share_pct": 26.83,
+     "checks": {
+      "agree": [
+       "mag_af",
+       "heup",
+       "total_permitted",
+       "production_prev_year",
+       "production_ytd",
+       "pending",
+       "exempt_well_reserve",
+       "exempt_use_estimation",
+       "available_exempt_use"
+      ],
+      "differ": [
+       {
+        "column": "op",
+        "layers_sum": 3013.17,
+        "total_printed": 2996.61,
+        "difference": 16.56
+       },
+       {
+        "column": "available_for_permitting",
+        "layers_sum": 3331.23,
+        "total_printed": 3331.62,
+        "difference": -0.39
+       }
+      ],
+      "no_total_printed": []
+     },
+     "notes": [],
+     "edwards": null
+    },
+    {
+     "fiscal_year": 2021,
+     "label": "FY 2021 Annual Report",
+     "doc_id": "e4a43828df",
+     "url": "https://cuwcd.org/wp-content/uploads/2025/03/2021-Annual-Report-website.pdf",
+     "sha256": "e8f12c89a1d6a36257af447377fa109b57016f8a9e64b576b814d798875c2611",
+     "pages": 172,
+     "page": 85,
+     "edition": "2020-2024",
+     "title_as_printed": "Trinity Aquifer Status Report – December 2021",
+     "status_as_of": "December 2021",
+     "status_date_as_printed": "December 8, 2021",
+     "dfc_horizon_years_as_printed": 60,
+     "layers": {
+      "Paluxy": {
+       "adopted_dfc_as_printed": "NA",
+       "heup": 0.0,
+       "op": 0.0,
+       "total_permitted": 0.0,
+       "production_prev_year": 0.0,
+       "production_ytd": 0.0,
+       "available_for_permitting": 0.0,
+       "pending": 0.0,
+       "available_exempt_use": 0.0,
+       "mag_af": 0.0
+      },
+      "Glen Rose": {
+       "adopted_dfc_ft_per_yr": -1.38,
+       "adopted_dfc_total_ft": -83.0,
+       "adopted_dfc_over_years": 60,
+       "heup": 61.9,
+       "op": 72.14,
+       "total_permitted": 134.04,
+       "production_prev_year": 25.85,
+       "production_ytd": 18.7,
+       "available_for_permitting": 146.96,
+       "pending": 0.0,
+       "exempt_well_reserve": 693.0,
+       "exempt_use_estimation": 194.0,
+       "available_exempt_use": 499.0,
+       "mag_af": 974.0
+      },
+      "Hensell": {
+       "adopted_dfc_ft_per_yr": -2.28,
+       "adopted_dfc_total_ft": -137.0,
+       "adopted_dfc_over_years": 60,
+       "heup": 259.3,
+       "op": 211.98,
+       "total_permitted": 471.28,
+       "production_prev_year": 93.69,
+       "production_ytd": 67.37,
+       "available_for_permitting": 79.72,
+       "pending": 0.0,
+       "exempt_well_reserve": 548.0,
+       "exempt_use_estimation": 524.0,
+       "available_exempt_use": 24.0,
+       "mag_af": 1099.0
+      },
+      "Hosston": {
+       "adopted_dfc_ft_per_yr": -5.5,
+       "adopted_dfc_total_ft": -330.0,
+       "adopted_dfc_over_years": 60,
+       "heup": 1181.4,
+       "op": 2957.62,
+       "total_permitted": 4139.02,
+       "production_prev_year": 1119.97,
+       "production_ytd": 1619.53,
+       "available_for_permitting": 2875.98,
+       "pending": 0.0,
+       "exempt_well_reserve": 178.0,
+       "exempt_use_estimation": 53.0,
+       "available_exempt_use": 125.0,
+       "mag_af": 7193.0
+      }
+     },
+     "totals": {
+      "production_prev_year": 1239.5,
+      "production_ytd": 1705.6,
+      "heup": 1502.6,
+      "op": 3241.74,
+      "total_permitted": 4744.34,
+      "available_for_permitting": 3102.66,
+      "pending": 0.0,
+      "exempt_well_reserve": 1419.0,
+      "exempt_use_estimation": 771.0,
+      "available_exempt_use": 648.0,
+      "mag_af": 9266.0,
+      "production_share_of_permitted_pct_as_printed": [
+       27.45,
+       35.95
+      ]
+     },
+     "header_production_af": 1705.6,
+     "header_share_pct": 35.95,
+     "checks": {
+      "agree": [
+       "mag_af",
+       "heup",
+       "op",
+       "total_permitted",
+       "production_prev_year",
+       "production_ytd",
+       "available_for_permitting",
+       "pending",
+       "exempt_well_reserve",
+       "exempt_use_estimation",
+       "available_exempt_use"
+      ],
+      "differ": [],
+      "no_total_printed": []
+     },
+     "notes": [],
+     "edwards": null
+    },
+    {
+     "fiscal_year": 2022,
+     "label": "FY 2022 Annual Report",
+     "doc_id": "dcbe996f6b",
+     "url": "https://cuwcd.org/wp-content/uploads/2025/03/Annual-Report-for-Website.pdf",
+     "sha256": "a7f3467ae3c2d7b912b90c85624644037a23929d7a7006ed3436c153015d1576",
+     "pages": 190,
+     "page": 87,
+     "edition": "2020-2024",
+     "title_as_printed": "Trinity Aquifer Status Report – December 2022",
+     "status_as_of": "December 2022",
+     "status_date_as_printed": "December 31, 2022",
+     "dfc_horizon_years_as_printed": 60,
+     "layers": {
+      "Paluxy": {
+       "adopted_dfc_as_printed": "NA",
+       "heup": 0.0,
+       "op": 0.0,
+       "total_permitted": 0.0,
+       "production_prev_year": 0.0,
+       "production_ytd": 0.0,
+       "available_for_permitting": 0.0,
+       "pending": 0.0,
+       "available_exempt_use": 0.0,
+       "mag_af": 0.0
+      },
+      "Glen Rose": {
+       "adopted_dfc_ft_per_yr": -1.38,
+       "adopted_dfc_total_ft": -83.0,
+       "adopted_dfc_over_years": 60,
+       "heup": 61.9,
+       "op": 72.73,
+       "total_permitted": 134.63,
+       "production_prev_year": 18.7,
+       "production_ytd": 23.79,
+       "available_for_permitting": 146.37,
+       "pending": 0.0,
+       "exempt_well_reserve": 693.0,
+       "exempt_use_estimation": 221.0,
+       "available_exempt_use": 472.0,
+       "mag_af": 974.0
+      },
+      "Hensell": {
+       "adopted_dfc_ft_per_yr": -2.28,
+       "adopted_dfc_total_ft": -137.0,
+       "adopted_dfc_over_years": 60,
+       "heup": 259.3,
+       "op": 207.77,
+       "total_permitted": 467.07,
+       "production_prev_year": 67.37,
+       "production_ytd": 67.06,
+       "available_for_permitting": 83.93,
+       "pending": 28.0,
+       "exempt_well_reserve": 548.0,
+       "exempt_use_estimation": 516.0,
+       "available_exempt_use": 32.0,
+       "mag_af": 1099.0
+      },
+      "Hosston": {
+       "adopted_dfc_ft_per_yr": -5.5,
+       "adopted_dfc_total_ft": -330.0,
+       "adopted_dfc_over_years": 60,
+       "heup": 1181.4,
+       "op": 2959.21,
+       "total_permitted": 4140.61,
+       "production_prev_year": 1619.53,
+       "production_ytd": 1842.71,
+       "available_for_permitting": 2874.39,
+       "pending": 0.0,
+       "exempt_well_reserve": 178.0,
+       "exempt_use_estimation": 56.0,
+       "available_exempt_use": 122.0,
+       "mag_af": 7193.0
+      }
+     },
+     "totals": {
+      "production_prev_year": 1705.6,
+      "production_ytd": 1933.56,
+      "heup": 1502.6,
+      "op": 3240.06,
+      "total_permitted": 4742.66,
+      "available_for_permitting": 3104.69,
+      "pending": 28.0,
+      "exempt_well_reserve": 1419.0,
+      "exempt_use_estimation": 793.0,
+      "available_exempt_use": 626.0,
+      "mag_af": 9266.0,
+      "production_share_of_permitted_pct_as_printed": [
+       35.95,
+       40.77
+      ]
+     },
+     "header_production_af": null,
+     "header_share_pct": 40.77,
+     "checks": {
+      "agree": [
+       "mag_af",
+       "heup",
+       "production_prev_year",
+       "production_ytd",
+       "available_for_permitting",
+       "pending",
+       "exempt_well_reserve",
+       "exempt_use_estimation",
+       "available_exempt_use"
+      ],
+      "differ": [
+       {
+        "column": "op",
+        "layers_sum": 3239.71,
+        "total_printed": 3240.06,
+        "difference": -0.35
+       },
+       {
+        "column": "total_permitted",
+        "layers_sum": 4742.31,
+        "total_printed": 4742.66,
+        "difference": -0.35
+       }
+      ],
+      "no_total_printed": []
+     },
+     "notes": [],
+     "edwards": null
+    },
+    {
+     "fiscal_year": 2023,
+     "label": "FY 2023 Annual Report",
+     "doc_id": "0f9ded9473",
+     "url": "https://cuwcd.org/wp-content/uploads/2024/03/Final-Annual-Report-Website.pdf",
+     "sha256": "64dab3dfa6c0493afb20f6afd245b742c0dc9f6cd6366705fd3cc7565032562f",
+     "pages": 168,
+     "page": 86,
+     "edition": "2020-2024",
+     "title_as_printed": "Trinity Aquifer Status Report – December 2023",
+     "status_as_of": "December 2023",
+     "status_date_as_printed": "January 10, 2024",
+     "dfc_horizon_years_as_printed": 60,
+     "layers": {
+      "Paluxy": {
+       "adopted_dfc_as_printed": "NA",
+       "heup": 0.0,
+       "op": 0.0,
+       "total_permitted": 0.0,
+       "production_prev_year": 0.0,
+       "production_ytd": 0.0,
+       "available_for_permitting": 0.0,
+       "pending": 0.0,
+       "available_exempt_use": 0.0,
+       "mag_af": 0.0
+      },
+      "Glen Rose": {
+       "adopted_dfc_ft_per_yr": -1.38,
+       "adopted_dfc_total_ft": -83.0,
+       "adopted_dfc_over_years": 60,
+       "heup": 61.9,
+       "op": 72.73,
+       "total_permitted": 134.63,
+       "production_prev_year": 23.79,
+       "production_ytd": 35.94,
+       "available_for_permitting": 0.0,
+       "pending": 0.0,
+       "exempt_well_reserve": 140.37,
+       "exempt_use_estimation": 189.0,
+       "available_exempt_use": 0.0,
+       "mag_af": 275.0
+      },
+      "Hensell": {
+       "adopted_dfc_ft_per_yr": -2.28,
+       "adopted_dfc_total_ft": -137.0,
+       "adopted_dfc_over_years": 60,
+       "heup": 259.3,
+       "op": 208.44,
+       "total_permitted": 467.74,
+       "production_prev_year": 67.06,
+       "production_ytd": 44.5,
+       "available_for_permitting": 84.26,
+       "pending": 0.0,
+       "exempt_well_reserve": 548.0,
+       "exempt_use_estimation": 527.0,
+       "available_exempt_use": 21.0,
+       "mag_af": 1100.0
+      },
+      "Hosston": {
+       "adopted_dfc_ft_per_yr": -5.5,
+       "adopted_dfc_total_ft": -330.0,
+       "adopted_dfc_over_years": 60,
+       "heup": 1181.4,
+       "op": 3324.99,
+       "total_permitted": 4506.39,
+       "production_prev_year": 1842.71,
+       "production_ytd": 1860.31,
+       "available_for_permitting": 3215.61,
+       "pending": 552.8,
+       "exempt_well_reserve": 178.0,
+       "exempt_use_estimation": 59.0,
+       "available_exempt_use": 119.0,
+       "mag_af": 7900.0
+      }
+     },
+     "totals": {
+      "production_prev_year": 1933.56,
+      "production_ytd": 1928.3,
+      "heup": 1502.6,
+      "op": 3606.16,
+      "total_permitted": 5108.76,
+      "available_for_permitting": 3299.87,
+      "pending": 552.8,
+      "exempt_well_reserve": 866.37,
+      "exempt_use_estimation": 793.0,
+      "available_exempt_use": 140.0,
+      "mag_af": 9275.0,
+      "production_share_of_permitted_pct_as_printed": [
+       40.77,
+       37.75
+      ]
+     },
+     "header_production_af": 1940.75,
+     "header_share_pct": 37.99,
+     "checks": {
+      "agree": [
+       "mag_af",
+       "heup",
+       "op",
+       "total_permitted",
+       "production_prev_year",
+       "available_for_permitting",
+       "pending",
+       "exempt_well_reserve",
+       "available_exempt_use"
+      ],
+      "differ": [
+       {
+        "column": "production_ytd",
+        "layers_sum": 1940.75,
+        "total_printed": 1928.3,
+        "difference": 12.45
+       },
+       {
+        "column": "exempt_use_estimation",
+        "layers_sum": 775.0,
+        "total_printed": 793.0,
+        "difference": -18.0
+       }
+      ],
+      "no_total_printed": []
+     },
+     "notes": [],
+     "edwards": null
+    },
+    {
+     "fiscal_year": 2024,
+     "label": "FY 2024 Annual Report",
+     "doc_id": "433f3c0afc",
+     "url": "https://cuwcd.org/wp-content/uploads/2025/04/FInal-Website-Version-1.pdf",
+     "sha256": "dc9816666daa5597dadb1e73d18dc4f88a9176d1bb9e07ae54b780f419bb5e04",
+     "pages": 181,
+     "page": 89,
+     "edition": "2020-2024",
+     "title_as_printed": "Trinity Aquifer Status Report – December 2024",
+     "status_as_of": "December 2024",
+     "status_date_as_printed": "December 11, 2024",
+     "dfc_horizon_years_as_printed": 60,
+     "layers": {
+      "Paluxy": {
+       "adopted_dfc_as_printed": "NA",
+       "heup": 0.0,
+       "op": 0.0,
+       "total_permitted": 0.0,
+       "production_prev_year": 0.0,
+       "production_ytd": 0.0,
+       "available_for_permitting": 0.0,
+       "pending": 0.0,
+       "available_exempt_use": 0.0,
+       "mag_af": 0.0
+      },
+      "Glen Rose": {
+       "adopted_dfc_ft_per_yr": -1.38,
+       "adopted_dfc_total_ft": -83.0,
+       "adopted_dfc_over_years": 60,
+       "heup": 61.9,
+       "op": 72.73,
+       "total_permitted": 134.63,
+       "production_prev_year": 35.94,
+       "production_ytd": 21.13,
+       "available_for_permitting": 0.0,
+       "pending": 0.0,
+       "exempt_well_reserve": 140.37,
+       "exempt_use_estimation": 190.0,
+       "available_exempt_use": 0.0,
+       "mag_af": 275.0
+      },
+      "Hensell": {
+       "adopted_dfc_ft_per_yr": -2.28,
+       "adopted_dfc_total_ft": -137.0,
+       "adopted_dfc_over_years": 60,
+       "heup": 259.3,
+       "op": 211.04,
+       "total_permitted": 470.34,
+       "production_prev_year": 44.7,
+       "production_ytd": 44.28,
+       "available_for_permitting": 81.66,
+       "pending": 0.0,
+       "exempt_well_reserve": 548.0,
+       "exempt_use_estimation": 542.0,
+       "available_exempt_use": 6.0,
+       "mag_af": 1100.0
+      },
+      "Hosston": {
+       "adopted_dfc_ft_per_yr": -5.5,
+       "adopted_dfc_total_ft": -330.0,
+       "adopted_dfc_over_years": 60,
+       "heup": 1181.4,
+       "op": 3327.49,
+       "total_permitted": 4508.89,
+       "production_prev_year": 1860.31,
+       "production_ytd": 1662.97,
+       "available_for_permitting": 3213.11,
+       "pending": 1146.6,
+       "exempt_well_reserve": 178.0,
+       "exempt_use_estimation": 60.0,
+       "available_exempt_use": 118.0,
+       "mag_af": 7900.0
+      }
+     },
+     "totals": {
+      "production_prev_year": 1940.95,
+      "production_ytd": 1728.38,
+      "heup": 1502.6,
+      "op": 3611.26,
+      "total_permitted": 5113.86,
+      "available_for_permitting": 3294.77,
+      "pending": 1146.6,
+      "exempt_well_reserve": 866.37,
+      "exempt_use_estimation": 784.0,
+      "available_exempt_use": 132.0,
+      "mag_af": 9275.0,
+      "production_share_of_permitted_pct_as_printed": [
+       37.99,
+       33.8
+      ]
+     },
+     "header_production_af": 1728.38,
+     "header_share_pct": 33.8,
+     "checks": {
+      "agree": [
+       "mag_af",
+       "heup",
+       "op",
+       "total_permitted",
+       "production_prev_year",
+       "production_ytd",
+       "available_for_permitting",
+       "pending",
+       "exempt_well_reserve"
+      ],
+      "differ": [
+       {
+        "column": "exempt_use_estimation",
+        "layers_sum": 792.0,
+        "total_printed": 784.0,
+        "difference": 8.0
+       },
+       {
+        "column": "available_exempt_use",
+        "layers_sum": 124.0,
+        "total_printed": 132.0,
+        "difference": -8.0
+       }
+      ],
+      "no_total_printed": []
+     },
+     "notes": [],
+     "edwards": null
+    },
+    {
+     "fiscal_year": 2025,
+     "label": "FY 2025 Annual Report",
+     "doc_id": "e9c2003b38",
+     "url": "https://cuwcd.org/wp-content/uploads/2026/04/Annual-Report-website.pdf",
+     "sha256": "45f7f817f453e6b9df77fe0769de587c87cf0bcc1fef5c4157c361dccf3f9df0",
+     "pages": 184,
+     "page": 89,
+     "edition": "2026",
+     "title_as_printed": "Trinity Aquifer Status Report",
+     "status_as_of": "January 2026",
+     "status_date_as_printed": null,
+     "dfc_horizon_years_as_printed": null,
+     "layers": {
+      "Glen Rose": {
+       "adopted_dfc_ft_per_yr": -1.17,
+       "trend_ft_per_yr": -1.98,
+       "adopted_dfc_total_ft": -83.0,
+       "adopted_dfc_over_years": 71,
+       "production_prev_year": 120.47,
+       "available_for_permitting": 0.0,
+       "exempt_reservation": 140.0,
+       "exempt_use_estimation": 212.0,
+       "available_exempt_use": -72.0,
+       "heup": 61.9,
+       "op": 72.73,
+       "total_permitted": 134.63,
+       "available_for_permitting_with_exempt_use_af_as_noted": -71.63,
+       "mag_af": 275.0
+      },
+      "Hensell": {
+       "adopted_dfc_ft_per_yr": -2.04,
+       "trend_ft_per_yr": -4.44,
+       "adopted_dfc_total_ft": -145.0,
+       "adopted_dfc_over_years": 71,
+       "production_prev_year": 46.01,
+       "exempt_reservation": 548.0,
+       "exempt_use_estimation": 566.0,
+       "available_exempt_use": -18.0,
+       "heup": 259.3,
+       "op": 217.22,
+       "total_permitted": 476.52,
+       "available_for_permitting": 57.48,
+       "mag_af": 1100.0
+      },
+      "Hosston": {
+       "adopted_dfc_ft_per_yr": -5.28,
+       "trend_ft_per_yr": -4.65,
+       "adopted_dfc_total_ft": -375.0,
+       "adopted_dfc_over_years": 71,
+       "production_prev_year": 1763.7,
+       "exempt_reservation": 178.0,
+       "exempt_use_estimation": 64.0,
+       "available_exempt_use": 114.0,
+       "heup": 1181.4,
+       "op": 3359.21,
+       "total_permitted": 4540.61,
+       "available_for_permitting": 3181.39,
+       "pending": 1082.6,
+       "mag_af": 7900.0
+      }
+     },
+     "totals": {
+      "production_prev_year": 1930.18,
+      "exempt_reservation": 866.0,
+      "exempt_use_estimation": 866.0,
+      "available_exempt_use": 24.0,
+      "heup": 1502.6,
+      "op": 3649.15,
+      "total_permitted": 5151.75,
+      "available_for_permitting": 3257.25,
+      "pending": 1082.6,
+      "mag_af": 9275.0,
+      "production_share_of_permitted_pct_as_printed": [
+       37.47
+      ]
+     },
+     "header_production_af": null,
+     "header_share_pct": null,
+     "checks": {
+      "agree": [
+       "mag_af",
+       "heup",
+       "op",
+       "total_permitted",
+       "production_prev_year",
+       "pending",
+       "available_exempt_use",
+       "exempt_reservation"
+      ],
+      "differ": [
+       {
+        "column": "available_for_permitting",
+        "layers_sum": 3238.87,
+        "total_printed": 3257.25,
+        "difference": -18.38
+       },
+       {
+        "column": "exempt_use_estimation",
+        "layers_sum": 842.0,
+        "total_printed": 866.0,
+        "difference": -24.0
+       }
+      ],
+      "no_total_printed": []
+     },
+     "notes": [],
+     "edwards": {
+      "aquifer": "Edwards (BFZ)",
+      "current_as_of": "02/05/26",
+      "spring_flow": [
+       {
+        "adopted_minimum": 100.0,
+        "current_5_day_average": 652.17,
+        "unit": "AF/month"
+       },
+       {
+        "adopted_minimum": 1.68,
+        "current_5_day_average": 10.96,
+        "unit": "CFS"
+       }
+      ],
+      "figures": {
+       "exempt_reservation": 825.0,
+       "exempt_use_estimation": 397.0,
+       "available_exempt_use": 428.0,
+       "heup": 2139.2,
+       "op": 324.79,
+       "total_permitted": 2463.99,
+       "available_for_permitting": 3180.01,
+       "mag_af": 6469.0,
+       "production_prev_year": 1833.78
+      },
+      "stray": [],
+      "statement_as_printed": "The desired future condition of the Edwards (BFZ) Aquifer is to maintain Salado Spring discharge into Salado Creek during drought conditions comparable to the 1950s drought of record. Preferred spring flow under such",
+      "mag_run_as_printed": "21-013"
+     }
+    }
+   ],
+   "district_dfc_figures_by_edition": [
+    {
+     "layer": "Glen Rose",
+     "ft_per_yr_as_printed": 3.1,
+     "total_ft_as_printed": 155.0,
+     "over_years_as_printed": 50,
+     "fiscal_years": [
+      2015
+     ]
+    },
+    {
+     "layer": "Hensell",
+     "ft_per_yr_as_printed": 5.72,
+     "total_ft_as_printed": 286.0,
+     "over_years_as_printed": 50,
+     "fiscal_years": [
+      2015
+     ]
+    },
+    {
+     "layer": "Hosston",
+     "ft_per_yr_as_printed": 6.38,
+     "total_ft_as_printed": 319.0,
+     "over_years_as_printed": 50,
+     "fiscal_years": [
+      2015
+     ]
+    },
+    {
+     "layer": "Glen Rose",
+     "ft_per_yr_as_printed": -3.1,
+     "total_ft_as_printed": -155.0,
+     "over_years_as_printed": 50,
+     "fiscal_years": [
+      2018
+     ]
+    },
+    {
+     "layer": "Hensell",
+     "ft_per_yr_as_printed": -5.72,
+     "total_ft_as_printed": -286.0,
+     "over_years_as_printed": 50,
+     "fiscal_years": [
+      2018
+     ]
+    },
+    {
+     "layer": "Hosston",
+     "ft_per_yr_as_printed": -6.38,
+     "total_ft_as_printed": -319.0,
+     "over_years_as_printed": 50,
+     "fiscal_years": [
+      2018
+     ]
+    },
+    {
+     "layer": "Glen Rose",
+     "ft_per_yr_as_printed": -1.38,
+     "total_ft_as_printed": -83.0,
+     "over_years_as_printed": 60,
+     "fiscal_years": [
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024
+     ]
+    },
+    {
+     "layer": "Hensell",
+     "ft_per_yr_as_printed": -2.28,
+     "total_ft_as_printed": -137.0,
+     "over_years_as_printed": 60,
+     "fiscal_years": [
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024
+     ]
+    },
+    {
+     "layer": "Hosston",
+     "ft_per_yr_as_printed": -5.5,
+     "total_ft_as_printed": -330.0,
+     "over_years_as_printed": 60,
+     "fiscal_years": [
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024
+     ]
+    },
+    {
+     "layer": "Glen Rose",
+     "ft_per_yr_as_printed": -1.17,
+     "total_ft_as_printed": -83.0,
+     "over_years_as_printed": 71,
+     "fiscal_years": [
+      2025
+     ]
+    },
+    {
+     "layer": "Hensell",
+     "ft_per_yr_as_printed": -2.04,
+     "total_ft_as_printed": -145.0,
+     "over_years_as_printed": 71,
+     "fiscal_years": [
+      2025
+     ]
+    },
+    {
+     "layer": "Hosston",
+     "ft_per_yr_as_printed": -5.28,
+     "total_ft_as_printed": -375.0,
+     "over_years_as_printed": 71,
+     "fiscal_years": [
+      2025
+     ]
+    }
+   ],
+   "targets": [
+    {
+     "aquifer": "Edwards (Balcones Fault Zone [BFZ]) Aquifer",
+     "statement": "Maintain at least 100 acre-feet per month of stream/spring flow in Salado Creek during a repeat of the drought of record",
+     "adopted": "2021-11-04",
+     "file": "GMA8_DFC_2021.pdf",
+     "parsed": {
+      "baseline_year": 2010,
+      "target_year": 2080,
+      "period_source": "table header"
+     },
+     "counties_named": [
+      "Bell"
+     ],
+     "kind": "GMA 8's adopted condition for the Edwards (BFZ) in Bell County (TWDB's summary): the spring-flow condition the District's own Edwards block tracks"
+    },
+    {
+     "aquifer": "Glen Rose",
+     "statement": "Total average drawdown of 148 feet",
+     "adopted": "2021-11-04",
+     "file": "GMA8_DFC_2021.pdf",
+     "parsed": {
+      "feet": 148.0,
+      "feet_kind": "drawdown",
+      "baseline_year": 2010,
+      "target_year": 2080,
+      "period_source": "table header"
+     },
+     "kind": "GMA 8's adopted condition for the layer (TWDB's summary, area-wide: the average drawdown over the whole management area) — not the District's own per-layer figure"
+    },
+    {
+     "aquifer": "Hensell",
+     "statement": "Total average drawdown of 148 feet",
+     "adopted": "2021-11-04",
+     "file": "GMA8_DFC_2021.pdf",
+     "parsed": {
+      "feet": 148.0,
+      "feet_kind": "drawdown",
+      "baseline_year": 2010,
+      "target_year": 2080,
+      "period_source": "table header"
+     },
+     "kind": "GMA 8's adopted condition for the layer (TWDB's summary, area-wide: the average drawdown over the whole management area) — not the District's own per-layer figure"
+    },
+    {
+     "aquifer": "Hosston",
+     "statement": "Total average drawdown of 262 feet",
+     "adopted": "2021-11-04",
+     "file": "GMA8_DFC_2021.pdf",
+     "parsed": {
+      "feet": 262.0,
+      "feet_kind": "drawdown",
+      "baseline_year": 2010,
+      "target_year": 2080,
+      "period_source": "table header"
+     },
+     "kind": "GMA 8's adopted condition for the layer (TWDB's summary, area-wide: the average drawdown over the whole management area) — not the District's own per-layer figure"
+    },
+    {
+     "aquifer": "Paluxy",
+     "statement": "Total average drawdown of 193 feet",
+     "adopted": "2021-11-04",
+     "file": "GMA8_DFC_2021.pdf",
+     "parsed": {
+      "feet": 193.0,
+      "feet_kind": "drawdown",
+      "baseline_year": 2010,
+      "target_year": 2080,
+      "period_source": "table header"
+     },
+     "kind": "GMA 8's adopted condition for the layer (TWDB's summary, area-wide: the average drawdown over the whole management area) — not the District's own per-layer figure"
+    }
+   ],
+   "checks": {
+    "layers_vs_printed_totals": {
+     "2015": {
+      "agree": [
+       "mag_af",
+       "heup",
+       "op",
+       "total_permitted",
+       "production_prev_year",
+       "available_for_permitting",
+       "pending",
+       "exempt_well_reserve",
+       "exempt_use_estimation",
+       "available_exempt_use"
+      ],
+      "differ": [],
+      "no_total_printed": []
+     },
+     "2018": {
+      "agree": [
+       "mag_af",
+       "mag_proposed",
+       "heup",
+       "op",
+       "total_permitted",
+       "production_prev_year",
+       "production_ytd",
+       "pending",
+       "exempt_well_reserve",
+       "exempt_use_estimation",
+       "available_exempt_use"
+      ],
+      "differ": [
+       {
+        "column": "available_for_permitting",
+        "layers_sum": 1056.91,
+        "total_printed": 1152.91,
+        "difference": -96.0
+       }
+      ],
+      "no_total_printed": []
+     },
+     "2019": {
+      "agree": [
+       "mag_af",
+       "heup",
+       "op",
+       "total_permitted",
+       "production_prev_year",
+       "production_ytd",
+       "pending",
+       "exempt_well_reserve",
+       "exempt_use_estimation",
+       "available_exempt_use"
+      ],
+      "differ": [
+       {
+        "column": "available_for_permitting",
+        "layers_sum": 3348.4,
+        "total_printed": 3350.1,
+        "difference": -1.7
+       }
+      ],
+      "no_total_printed": []
+     },
+     "2020": {
+      "agree": [
+       "mag_af",
+       "heup",
+       "total_permitted",
+       "production_prev_year",
+       "production_ytd",
+       "pending",
+       "exempt_well_reserve",
+       "exempt_use_estimation",
+       "available_exempt_use"
+      ],
+      "differ": [
+       {
+        "column": "op",
+        "layers_sum": 3013.17,
+        "total_printed": 2996.61,
+        "difference": 16.56
+       },
+       {
+        "column": "available_for_permitting",
+        "layers_sum": 3331.23,
+        "total_printed": 3331.62,
+        "difference": -0.39
+       }
+      ],
+      "no_total_printed": []
+     },
+     "2021": {
+      "agree": [
+       "mag_af",
+       "heup",
+       "op",
+       "total_permitted",
+       "production_prev_year",
+       "production_ytd",
+       "available_for_permitting",
+       "pending",
+       "exempt_well_reserve",
+       "exempt_use_estimation",
+       "available_exempt_use"
+      ],
+      "differ": [],
+      "no_total_printed": []
+     },
+     "2022": {
+      "agree": [
+       "mag_af",
+       "heup",
+       "production_prev_year",
+       "production_ytd",
+       "available_for_permitting",
+       "pending",
+       "exempt_well_reserve",
+       "exempt_use_estimation",
+       "available_exempt_use"
+      ],
+      "differ": [
+       {
+        "column": "op",
+        "layers_sum": 3239.71,
+        "total_printed": 3240.06,
+        "difference": -0.35
+       },
+       {
+        "column": "total_permitted",
+        "layers_sum": 4742.31,
+        "total_printed": 4742.66,
+        "difference": -0.35
+       }
+      ],
+      "no_total_printed": []
+     },
+     "2023": {
+      "agree": [
+       "mag_af",
+       "heup",
+       "op",
+       "total_permitted",
+       "production_prev_year",
+       "available_for_permitting",
+       "pending",
+       "exempt_well_reserve",
+       "available_exempt_use"
+      ],
+      "differ": [
+       {
+        "column": "production_ytd",
+        "layers_sum": 1940.75,
+        "total_printed": 1928.3,
+        "difference": 12.45
+       },
+       {
+        "column": "exempt_use_estimation",
+        "layers_sum": 775.0,
+        "total_printed": 793.0,
+        "difference": -18.0
+       }
+      ],
+      "no_total_printed": []
+     },
+     "2024": {
+      "agree": [
+       "mag_af",
+       "heup",
+       "op",
+       "total_permitted",
+       "production_prev_year",
+       "production_ytd",
+       "available_for_permitting",
+       "pending",
+       "exempt_well_reserve"
+      ],
+      "differ": [
+       {
+        "column": "exempt_use_estimation",
+        "layers_sum": 792.0,
+        "total_printed": 784.0,
+        "difference": 8.0
+       },
+       {
+        "column": "available_exempt_use",
+        "layers_sum": 124.0,
+        "total_printed": 132.0,
+        "difference": -8.0
+       }
+      ],
+      "no_total_printed": []
+     },
+     "2025": {
+      "agree": [
+       "mag_af",
+       "heup",
+       "op",
+       "total_permitted",
+       "production_prev_year",
+       "pending",
+       "available_exempt_use",
+       "exempt_reservation"
+      ],
+      "differ": [
+       {
+        "column": "available_for_permitting",
+        "layers_sum": 3238.87,
+        "total_printed": 3257.25,
+        "difference": -18.38
+       },
+       {
+        "column": "exempt_use_estimation",
+        "layers_sum": 842.0,
+        "total_printed": 866.0,
+        "difference": -24.0
+       }
+      ],
+      "no_total_printed": []
+     }
+    },
+    "columns_where_the_layers_and_the_printed_total_differ": [
+     {
+      "fiscal_year": 2018,
+      "column": "available_for_permitting",
+      "layers_sum": 1056.91,
+      "total_printed": 1152.91,
+      "difference": -96.0
+     },
+     {
+      "fiscal_year": 2019,
+      "column": "available_for_permitting",
+      "layers_sum": 3348.4,
+      "total_printed": 3350.1,
+      "difference": -1.7
+     },
+     {
+      "fiscal_year": 2020,
+      "column": "op",
+      "layers_sum": 3013.17,
+      "total_printed": 2996.61,
+      "difference": 16.56
+     },
+     {
+      "fiscal_year": 2020,
+      "column": "available_for_permitting",
+      "layers_sum": 3331.23,
+      "total_printed": 3331.62,
+      "difference": -0.39
+     },
+     {
+      "fiscal_year": 2022,
+      "column": "op",
+      "layers_sum": 3239.71,
+      "total_printed": 3240.06,
+      "difference": -0.35
+     },
+     {
+      "fiscal_year": 2022,
+      "column": "total_permitted",
+      "layers_sum": 4742.31,
+      "total_printed": 4742.66,
+      "difference": -0.35
+     },
+     {
+      "fiscal_year": 2023,
+      "column": "production_ytd",
+      "layers_sum": 1940.75,
+      "total_printed": 1928.3,
+      "difference": 12.45
+     },
+     {
+      "fiscal_year": 2023,
+      "column": "exempt_use_estimation",
+      "layers_sum": 775.0,
+      "total_printed": 793.0,
+      "difference": -18.0
+     },
+     {
+      "fiscal_year": 2024,
+      "column": "exempt_use_estimation",
+      "layers_sum": 792.0,
+      "total_printed": 784.0,
+      "difference": 8.0
+     },
+     {
+      "fiscal_year": 2024,
+      "column": "available_exempt_use",
+      "layers_sum": 124.0,
+      "total_printed": 132.0,
+      "difference": -8.0
+     },
+     {
+      "fiscal_year": 2025,
+      "column": "available_for_permitting",
+      "layers_sum": 3238.87,
+      "total_printed": 3257.25,
+      "difference": -18.38
+     },
+     {
+      "fiscal_year": 2025,
+      "column": "exempt_use_estimation",
+      "layers_sum": 842.0,
+      "total_printed": 866.0,
+      "difference": -24.0
+     }
+    ],
+    "district_figures_vs_gma8_area_wide": [
+     {
+      "layer": "Glen Rose",
+      "district_total_ft_as_printed": 155.0,
+      "district_over_years": 50,
+      "fiscal_years": [
+       2015
+      ],
+      "gma8_area_wide_statement": "Total average drawdown of 148 feet"
+     },
+     {
+      "layer": "Hensell",
+      "district_total_ft_as_printed": 286.0,
+      "district_over_years": 50,
+      "fiscal_years": [
+       2015
+      ],
+      "gma8_area_wide_statement": "Total average drawdown of 148 feet"
+     },
+     {
+      "layer": "Hosston",
+      "district_total_ft_as_printed": 319.0,
+      "district_over_years": 50,
+      "fiscal_years": [
+       2015
+      ],
+      "gma8_area_wide_statement": "Total average drawdown of 262 feet"
+     },
+     {
+      "layer": "Glen Rose",
+      "district_total_ft_as_printed": -155.0,
+      "district_over_years": 50,
+      "fiscal_years": [
+       2018
+      ],
+      "gma8_area_wide_statement": "Total average drawdown of 148 feet"
+     },
+     {
+      "layer": "Hensell",
+      "district_total_ft_as_printed": -286.0,
+      "district_over_years": 50,
+      "fiscal_years": [
+       2018
+      ],
+      "gma8_area_wide_statement": "Total average drawdown of 148 feet"
+     },
+     {
+      "layer": "Hosston",
+      "district_total_ft_as_printed": -319.0,
+      "district_over_years": 50,
+      "fiscal_years": [
+       2018
+      ],
+      "gma8_area_wide_statement": "Total average drawdown of 262 feet"
+     },
+     {
+      "layer": "Glen Rose",
+      "district_total_ft_as_printed": -83.0,
+      "district_over_years": 60,
+      "fiscal_years": [
+       2019,
+       2020,
+       2021,
+       2022,
+       2023,
+       2024
+      ],
+      "gma8_area_wide_statement": "Total average drawdown of 148 feet"
+     },
+     {
+      "layer": "Hensell",
+      "district_total_ft_as_printed": -137.0,
+      "district_over_years": 60,
+      "fiscal_years": [
+       2019,
+       2020,
+       2021,
+       2022,
+       2023,
+       2024
+      ],
+      "gma8_area_wide_statement": "Total average drawdown of 148 feet"
+     },
+     {
+      "layer": "Hosston",
+      "district_total_ft_as_printed": -330.0,
+      "district_over_years": 60,
+      "fiscal_years": [
+       2019,
+       2020,
+       2021,
+       2022,
+       2023,
+       2024
+      ],
+      "gma8_area_wide_statement": "Total average drawdown of 262 feet"
+     },
+     {
+      "layer": "Glen Rose",
+      "district_total_ft_as_printed": -83.0,
+      "district_over_years": 71,
+      "fiscal_years": [
+       2025
+      ],
+      "gma8_area_wide_statement": "Total average drawdown of 148 feet"
+     },
+     {
+      "layer": "Hensell",
+      "district_total_ft_as_printed": -145.0,
+      "district_over_years": 71,
+      "fiscal_years": [
+       2025
+      ],
+      "gma8_area_wide_statement": "Total average drawdown of 148 feet"
+     },
+     {
+      "layer": "Hosston",
+      "district_total_ft_as_printed": -375.0,
+      "district_over_years": 71,
+      "fiscal_years": [
+       2025
+      ],
+      "gma8_area_wide_statement": "Total average drawdown of 262 feet"
+     }
+    ],
+    "production_store": {
+     "permitted": [
+      {
+       "fiscal_year": 2015,
+       "layer": "Glen Rose",
+       "status_report_af": 182.05,
+       "production_store_af": 182.05,
+       "difference_af": 0.0
+      },
+      {
+       "fiscal_year": 2015,
+       "layer": "Hensell",
+       "status_report_af": 462.98,
+       "production_store_af": 462.98,
+       "difference_af": 0.0
+      },
+      {
+       "fiscal_year": 2015,
+       "layer": "Hosston",
+       "status_report_af": 2847.06,
+       "production_store_af": 2847.06,
+       "difference_af": 0.0
+      },
+      {
+       "fiscal_year": 2018,
+       "layer": "Glen Rose",
+       "status_report_af": 132.05,
+       "production_store_af": 132.05,
+       "difference_af": 0.0
+      },
+      {
+       "fiscal_year": 2018,
+       "layer": "Hensell",
+       "status_report_af": 466.76,
+       "production_store_af": 466.76,
+       "difference_af": 0.0
+      },
+      {
+       "fiscal_year": 2018,
+       "layer": "Hosston",
+       "status_report_af": 3897.28,
+       "production_store_af": 3897.28,
+       "difference_af": 0.0
+      },
+      {
+       "fiscal_year": 2019,
+       "layer": "Glen Rose",
+       "status_report_af": 132.05,
+       "production_store_af": 132.05,
+       "difference_af": 0.0
+      },
+      {
+       "fiscal_year": 2019,
+       "layer": "Hensell",
+       "status_report_af": 469.68,
+       "production_store_af": 469.68,
+       "difference_af": 0.0
+      },
+      {
+       "fiscal_year": 2019,
+       "layer": "Hosston",
+       "status_report_af": 3897.48,
+       "production_store_af": 3897.48,
+       "difference_af": 0.0
+      },
+      {
+       "fiscal_year": 2020,
+       "layer": "Glen Rose",
+       "status_report_af": 134.03,
+       "production_store_af": 134.03,
+       "difference_af": 0.0
+      },
+      {
+       "fiscal_year": 2020,
+       "layer": "Hensell",
+       "status_report_af": 467.7,
+       "production_store_af": 467.7,
+       "difference_af": 0.0
+      },
+      {
+       "fiscal_year": 2020,
+       "layer": "Hosston",
+       "status_report_af": 3914.04,
+       "production_store_af": 3914.04,
+       "difference_af": 0.0
+      },
+      {
+       "fiscal_year": 2021,
+       "layer": "Glen Rose",
+       "status_report_af": 134.04,
+       "production_store_af": 134.04,
+       "difference_af": 0.0
+      },
+      {
+       "fiscal_year": 2021,
+       "layer": "Hensell",
+       "status_report_af": 471.28,
+       "production_store_af": 471.28,
+       "difference_af": 0.0
+      },
+      {
+       "fiscal_year": 2021,
+       "layer": "Hosston",
+       "status_report_af": 4139.02,
+       "production_store_af": 4139.02,
+       "difference_af": 0.0
+      },
+      {
+       "fiscal_year": 2022,
+       "layer": "Glen Rose",
+       "status_report_af": 134.63,
+       "production_store_af": 134.63,
+       "difference_af": 0.0
+      },
+      {
+       "fiscal_year": 2022,
+       "layer": "Hensell",
+       "status_report_af": 467.07,
+       "production_store_af": 467.07,
+       "difference_af": 0.0
+      },
+      {
+       "fiscal_year": 2022,
+       "layer": "Hosston",
+       "status_report_af": 4140.61,
+       "production_store_af": 4390.61,
+       "difference_af": -250.0
+      },
+      {
+       "fiscal_year": 2023,
+       "layer": "Glen Rose",
+       "status_report_af": 134.63,
+       "production_store_af": 134.63,
+       "difference_af": 0.0
+      },
+      {
+       "fiscal_year": 2023,
+       "layer": "Hensell",
+       "status_report_af": 467.74,
+       "production_store_af": 467.07,
+       "difference_af": 0.67
+      },
+      {
+       "fiscal_year": 2023,
+       "layer": "Hosston",
+       "status_report_af": 4506.39,
+       "production_store_af": 4390.61,
+       "difference_af": 115.78
+      },
+      {
+       "fiscal_year": 2024,
+       "layer": "Glen Rose",
+       "status_report_af": 134.63,
+       "production_store_af": 134.63,
+       "difference_af": 0.0
+      },
+      {
+       "fiscal_year": 2024,
+       "layer": "Hensell",
+       "status_report_af": 470.34,
+       "production_store_af": 470.34,
+       "difference_af": 0.0
+      },
+      {
+       "fiscal_year": 2024,
+       "layer": "Hosston",
+       "status_report_af": 4508.89,
+       "production_store_af": 4508.89,
+       "difference_af": 0.0
+      },
+      {
+       "fiscal_year": 2025,
+       "layer": "Glen Rose",
+       "status_report_af": 134.63,
+       "production_store_af": 134.63,
+       "difference_af": 0.0
+      },
+      {
+       "fiscal_year": 2025,
+       "layer": "Hensell",
+       "status_report_af": 476.52,
+       "production_store_af": 476.52,
+       "difference_af": 0.0
+      },
+      {
+       "fiscal_year": 2025,
+       "layer": "Hosston",
+       "status_report_af": 4540.61,
+       "production_store_af": 4540.61,
+       "difference_af": 0.0
+      }
+     ],
+     "production": [
+      {
+       "fiscal_year": 2015,
+       "production_year": 2014,
+       "layer": "Glen Rose",
+       "status_report_af": 74.7,
+       "production_store_af": 74.7,
+       "difference_af": 0.0
+      },
+      {
+       "fiscal_year": 2015,
+       "production_year": 2014,
+       "layer": "Hensell",
+       "status_report_af": 87.08,
+       "production_store_af": 87.1,
+       "difference_af": -0.02
+      },
+      {
+       "fiscal_year": 2015,
+       "production_year": 2014,
+       "layer": "Hosston",
+       "status_report_af": 540.87,
+       "production_store_af": 604.84,
+       "difference_af": -63.97
+      },
+      {
+       "fiscal_year": 2018,
+       "production_year": 2018,
+       "layer": "Glen Rose",
+       "status_report_af": 50.47,
+       "production_store_af": 50.47,
+       "difference_af": 0.0
+      },
+      {
+       "fiscal_year": 2018,
+       "production_year": 2018,
+       "layer": "Hensell",
+       "status_report_af": 87.41,
+       "production_store_af": 87.41,
+       "difference_af": 0.0
+      },
+      {
+       "fiscal_year": 2018,
+       "production_year": 2018,
+       "layer": "Hosston",
+       "status_report_af": 1346.89,
+       "production_store_af": 1346.89,
+       "difference_af": 0.0
+      },
+      {
+       "fiscal_year": 2019,
+       "production_year": 2019,
+       "layer": "Glen Rose",
+       "status_report_af": 48.84,
+       "production_store_af": 48.84,
+       "difference_af": 0.0
+      },
+      {
+       "fiscal_year": 2019,
+       "production_year": 2019,
+       "layer": "Hensell",
+       "status_report_af": 88.82,
+       "production_store_af": 88.82,
+       "difference_af": 0.0
+      },
+      {
+       "fiscal_year": 2019,
+       "production_year": 2019,
+       "layer": "Hosston",
+       "status_report_af": 1009.77,
+       "production_store_af": 1009.77,
+       "difference_af": 0.0
+      },
+      {
+       "fiscal_year": 2020,
+       "production_year": 2020,
+       "layer": "Glen Rose",
+       "status_report_af": 25.85,
+       "production_store_af": 25.85,
+       "difference_af": 0.0
+      },
+      {
+       "fiscal_year": 2020,
+       "production_year": 2020,
+       "layer": "Hensell",
+       "status_report_af": 93.69,
+       "production_store_af": 93.69,
+       "difference_af": 0.0
+      },
+      {
+       "fiscal_year": 2020,
+       "production_year": 2020,
+       "layer": "Hosston",
+       "status_report_af": 1092.01,
+       "production_store_af": 1092.01,
+       "difference_af": 0.0
+      },
+      {
+       "fiscal_year": 2021,
+       "production_year": 2021,
+       "layer": "Glen Rose",
+       "status_report_af": 18.7,
+       "production_store_af": 18.7,
+       "difference_af": 0.0
+      },
+      {
+       "fiscal_year": 2021,
+       "production_year": 2021,
+       "layer": "Hensell",
+       "status_report_af": 67.37,
+       "production_store_af": 67.37,
+       "difference_af": 0.0
+      },
+      {
+       "fiscal_year": 2021,
+       "production_year": 2021,
+       "layer": "Hosston",
+       "status_report_af": 1619.53,
+       "production_store_af": 1619.53,
+       "difference_af": 0.0
+      },
+      {
+       "fiscal_year": 2022,
+       "production_year": 2022,
+       "layer": "Glen Rose",
+       "status_report_af": 23.79,
+       "production_store_af": 23.79,
+       "difference_af": 0.0
+      },
+      {
+       "fiscal_year": 2022,
+       "production_year": 2022,
+       "layer": "Hensell",
+       "status_report_af": 67.06,
+       "production_store_af": 67.06,
+       "difference_af": 0.0
+      },
+      {
+       "fiscal_year": 2022,
+       "production_year": 2022,
+       "layer": "Hosston",
+       "status_report_af": 1842.71,
+       "production_store_af": 1842.71,
+       "difference_af": 0.0
+      },
+      {
+       "fiscal_year": 2023,
+       "production_year": 2023,
+       "layer": "Glen Rose",
+       "status_report_af": 35.94,
+       "production_store_af": 35.94,
+       "difference_af": 0.0
+      },
+      {
+       "fiscal_year": 2023,
+       "production_year": 2023,
+       "layer": "Hensell",
+       "status_report_af": 44.5,
+       "production_store_af": 44.5,
+       "difference_af": 0.0
+      },
+      {
+       "fiscal_year": 2023,
+       "production_year": 2023,
+       "layer": "Hosston",
+       "status_report_af": 1860.31,
+       "production_store_af": 1860.31,
+       "difference_af": 0.0
+      },
+      {
+       "fiscal_year": 2024,
+       "production_year": 2024,
+       "layer": "Glen Rose",
+       "status_report_af": 21.13,
+       "production_store_af": 21.13,
+       "difference_af": 0.0
+      },
+      {
+       "fiscal_year": 2024,
+       "production_year": 2024,
+       "layer": "Hensell",
+       "status_report_af": 44.28,
+       "production_store_af": 44.28,
+       "difference_af": 0.0
+      },
+      {
+       "fiscal_year": 2024,
+       "production_year": 2024,
+       "layer": "Hosston",
+       "status_report_af": 1662.97,
+       "production_store_af": 1662.97,
+       "difference_af": 0.0
+      },
+      {
+       "fiscal_year": 2025,
+       "production_year": 2025,
+       "layer": "Glen Rose",
+       "status_report_af": 120.47,
+       "production_store_af": 120.47,
+       "difference_af": 0.0
+      },
+      {
+       "fiscal_year": 2025,
+       "production_year": 2025,
+       "layer": "Hensell",
+       "status_report_af": 46.01,
+       "production_store_af": 46.11,
+       "difference_af": -0.1
+      },
+      {
+       "fiscal_year": 2025,
+       "production_year": 2025,
+       "layer": "Hosston",
+       "status_report_af": 1763.7,
+       "production_store_af": 1763.7,
+       "difference_af": 0.0
+      }
+     ],
+     "reading": "the status report's 'Total Permitted' (HEUP + OP) per layer against the production store's permitted_af for the same layer and year, and its year-to-date production against reported_production_af — the same District's figures from two documents; a difference is recorded, not resolved",
+     "permitted_agree": 24,
+     "production_agree": 25
+    },
+    "reading": "the District's own per-layer DFC figures (feet a year and feet over its horizon, in Bell County) are printed by it and change between editions; GMA 8's adopted conditions are one average drawdown per layer over the whole management area (no county figure) — the two are set side by side, never equated; the layers' sums are checked against the District's own Total row and every difference is the District's printed arithmetic, recorded as such"
+   },
+   "notes": {
+    "what_the_table_is": "the District's own one-page status of the Trinity Aquifer by layer (Glen Rose / Upper, Hensell / Middle, Hosston / Lower; Paluxy where printed): the DFC it applies as feet a year and feet over its horizon, its own estimate of the current trend (2016: feet a year over 2000–15; 2026: the current median trend as of a date), the MAG, its HEUP and OP permit totals, the year's production, what it counts as available for permitting, pending applications and the exempt-well reserve where printed",
+    "editions": "four layouts across FY2015–FY2025 (January 2016; January 2019 with current and proposed MAG columns; January 2020 to December 2024; January 2026 with exempt reservation, exempt use, available exempt use and a median trend); every value assigned to its column by its position under the header's words, the layers summed against the Total row",
+    "signs": "the 2016 edition prints the DFC and trend without a sign; the later editions print them negative (drawdown); carried as printed",
+    "not_read": "the '***Pending applications' lines (applicant names and permit numbers) and the FY2013, FY2014, FY2016 and FY2017 reports, which name the appendix but print no table in their text layers",
+    "edwards": "the January 2026 edition adds an Edwards (BFZ) block under the District's spring-flow condition (Salado Springs): the adopted minimum and the current 5-day average as of a date, the MAG (GAM Run 21-013 by the block's own text) and the exempt and permit figures — kept as its own record",
+    "production": "the same District's per-layer permitted and produced figures are in district_production.json from its FY reports' own tables; the status report's are checked against them"
+   },
+   "linkage": {
+    "gma": 8,
+    "district": "Clearwater Underground Water Conservation District",
+    "district_key_in_gcd_counties": "CLEARWATER UWCD",
+    "counties": [
+     "Bell"
+    ],
+    "district_share_by_county": {
+     "Bell": 0.9992
+    },
+    "dfc_2021_records": [
+     "Maintain at least 100 acre-feet per month of stream/spring flow in Salado Creek during a repeat of the drought of record",
+     "Total average drawdown of 148 feet",
+     "Total average drawdown of 148 feet",
+     "Total average drawdown of 262 feet",
+     "Total average drawdown of 193 feet"
+    ],
+    "production_store": "data/water/district_production.json (Clearwater Underground Water Conservation District: permitted_af and reported_production_af by Trinity layer 2013–2025)",
+    "levels_store": "data/water/district_water_levels.json (source cuwcd_appendix_o: the District's monitor wells by Trinity layer, batches 34–35)"
+   }
+  },
+  {
+   "district": "Wintergarden Groundwater Conservation District",
+   "gma": 13,
+   "counties": [
+    "Dimmit",
+    "La Salle",
+    "Zavala"
+   ],
+   "kind": "zone_wells",
+   "documents": [
+    {
+     "label": "View 2021 Annual Report",
+     "doc_id": "c7a9f84b08",
+     "url": "https://wgcd.net/wp-content/uploads/2022/03/2021-District-Report-to-the-Board-of-Directors.pdf",
+     "sha256": "1606fc05bb85256c2eed5efdb54e005d57e5180162dac6e9dc049db5f5a8bc33",
+     "pages": 3,
+     "year": 2021,
+     "refused": "2021: the report prints no drawdown table in its text layer"
+    },
+    {
+     "label": "View 2022 Annual Report",
+     "doc_id": "8b1f9888f6",
+     "url": "https://wgcd.net/wp-content/uploads/2024/07/2022-Annual-Report.pdf",
+     "sha256": "2dd51b48299fac0febfd80dd7646ed71e286cfa0be6695abaacdb26d1aa7bc6d",
+     "pages": 13,
+     "year": 2022,
+     "refused": "2022: the report prints no drawdown table in its text layer (its adopted-DFC table only)"
+    },
+    {
+     "label": "View 2023 Annual Report",
+     "doc_id": "f68bf7b1c9",
+     "url": "https://wgcd.net/wp-content/uploads/2024/07/2023-Annual-Report.pdf",
+     "sha256": "7543fe777ebc4e71452dbd733aa3d411125c28f28c8dbb01bb2d785d090d74b5",
+     "pages": 14,
+     "year": 2023,
+     "refused": "2023: the report prints no drawdown table in its text layer (its adopted-DFC table only)"
+    },
+    {
+     "label": "View 2024 Annual Report",
+     "doc_id": "5712873842",
+     "url": "https://wgcd.net/wp-content/uploads/2025/04/2024-AnnualReportFinalRevised.pdf",
+     "sha256": "1e277892d812adb2280296fce66647e638f2c95fa28eb7bb24162bf1f3cdcfb6",
+     "pages": 19,
+     "year": 2024,
+     "tables_read": [
+      "table_year_over_year",
+      "table_since_2012"
+     ]
+    },
+    {
+     "label": "View 2025 Annual Report",
+     "doc_id": "5a5deafc72",
+     "url": "https://wgcd.net/wp-content/uploads/2026/03/WGCD-2025-Annual-Report-3-11-26.pdf",
+     "sha256": "a3e92cd632d9d9f0f39e97948bc7e06a52464883c5e9e0428e736837282237b5",
+     "pages": 20,
+     "year": 2025,
+     "tables_read": [
+      "table_year_over_year",
+      "table_since_2012"
+     ]
+    }
+   ],
+   "years": [
+    2024,
+    2025
+   ],
+   "reports_read": [
+    2024,
+    2025
+   ],
+   "rows": 38,
+   "reports": [
+    {
+     "year": 2024,
+     "label": "View 2024 Annual Report",
+     "doc_id": "5712873842",
+     "url": "https://wgcd.net/wp-content/uploads/2025/04/2024-AnnualReportFinalRevised.pdf",
+     "sha256": "1e277892d812adb2280296fce66647e638f2c95fa28eb7bb24162bf1f3cdcfb6",
+     "pages": 19,
+     "table_year_over_year": {
+      "kind": "year_over_year",
+      "title": "Table 6. Average drawdown in the outcrop and confined zone of the Carrizo-Wilcox Aquifer from the end of 2023 to the end of 2024",
+      "line": 499,
+      "dates_as_printed": [
+       "12/31/2023",
+       "12/31/2024"
+      ],
+      "years_named": [
+       2023,
+       2024
+      ],
+      "rows": [
+       {
+        "zone": "Outcrop",
+        "well": "w-779455ee",
+        "depth_start_ft": 310.63,
+        "depth_end_ft": 312.11,
+        "net_change_ft": -1.48
+       },
+       {
+        "zone": "Outcrop",
+        "well": "w-b67516be",
+        "depth_start_ft": 45.35,
+        "depth_end_ft": 48.3,
+        "net_change_ft": -2.95
+       },
+       {
+        "zone": "Outcrop",
+        "well": "w-5080fd62",
+        "depth_start_ft": 189.0,
+        "depth_end_ft": 190.46,
+        "net_change_ft": -1.46
+       },
+       {
+        "zone": "Outcrop",
+        "row": "Average",
+        "net_change_ft": -1.96
+       },
+       {
+        "zone": "Confined Zone",
+        "well": "w-aa880335",
+        "depth_start_ft": 418.54,
+        "depth_end_ft": 444.02,
+        "net_change_ft": -25.48
+       },
+       {
+        "zone": "Confined Zone",
+        "well": "w-6755344d",
+        "depth_start_ft": 458.12,
+        "depth_end_ft": 482.18,
+        "net_change_ft": -24.06
+       },
+       {
+        "zone": "Confined Zone",
+        "well": "w-2fe0cb7f",
+        "depth_start_ft": 394.33,
+        "depth_end_ft": 476.47,
+        "net_change_ft": -82.14
+       },
+       {
+        "zone": "Confined Zone",
+        "well": "w-e6ef1ad2",
+        "depth_start_ft": 403.33,
+        "depth_end_ft": 445.66,
+        "net_change_ft": -42.33
+       },
+       {
+        "zone": "Confined Zone",
+        "well": "w-e47ffb03",
+        "depth_start_ft": 534.45,
+        "depth_end_ft": 533.23,
+        "net_change_ft": 1.22
+       },
+       {
+        "zone": "Confined Zone",
+        "row": "Average",
+        "net_change_ft": -25.32
+       }
+      ]
+     },
+     "table_since_2012": {
+      "kind": "since_2012",
+      "title": "Table 7. Total average drawdown in the outcrop and confined zone of the Carrizo-Wilcox Aquifer from the end of 2012 to the end of 2024",
+      "line": 525,
+      "dates_as_printed": [
+       "12/31/2012",
+       "12/31/2024"
+      ],
+      "years_named": [
+       2012,
+       2024
+      ],
+      "rows": [
+       {
+        "zone": "Outcrop",
+        "well": "w-b67516be",
+        "depth_start_ft": 43.56,
+        "depth_end_ft": 48.3,
+        "net_change_ft": -4.74
+       },
+       {
+        "zone": "Outcrop",
+        "well": "w-5080fd62",
+        "depth_start_ft": 176.7,
+        "depth_end_ft": 190.46,
+        "net_change_ft": -13.76
+       },
+       {
+        "zone": "Outcrop",
+        "row": "Average",
+        "net_change_ft": -9.25
+       },
+       {
+        "zone": "Confined Zone",
+        "well": "w-aa880335",
+        "depth_start_ft": 378.75,
+        "depth_end_ft": 444.02,
+        "net_change_ft": -65.27
+       },
+       {
+        "zone": "Confined Zone",
+        "well": "w-6755344d",
+        "depth_start_ft": 391.76,
+        "depth_end_ft": 482.18,
+        "net_change_ft": -90.42
+       },
+       {
+        "zone": "Confined Zone",
+        "well": "w-2fe0cb7f",
+        "depth_start_ft": 284.83,
+        "depth_end_ft": 476.47,
+        "net_change_ft": -191.64
+       },
+       {
+        "zone": "Confined Zone",
+        "well": "w-e6ef1ad2",
+        "depth_start_ft": 387.76,
+        "depth_end_ft": 445.66,
+        "net_change_ft": -57.9
+       },
+       {
+        "zone": "Confined Zone",
+        "well": "w-e47ffb03",
+        "depth_start_ft": 459.33,
+        "depth_end_ft": 533.23,
+        "net_change_ft": -73.9
+       },
+       {
+        "zone": "Confined Zone",
+        "row": "Average",
+        "net_change_ft": -95.83
+       }
+      ]
+     },
+     "sentences": {
+      "total_average_drawdown_since_2012_ft": 95.83,
+      "total_average_drawdown_zone": "confined zone",
+      "total_average_drawdown_to_year": 2024,
+      "district_comparison_as_printed": "total average drawdown of 95.83 ft in the confined zone exceeds the DFC of 49 feet",
+      "dfc_ft": 49,
+      "dfc_tolerance_ft": 5
+     },
+     "dfc_adoption_date_as_printed": [
+      "4/15/2022"
+     ],
+     "checks": {
+      "averages": [
+       {
+        "table": "year_over_year",
+        "zone": "Outcrop",
+        "wells": 3,
+        "mean_of_rows": -1.96,
+        "printed": -1.96,
+        "agree": true
+       },
+       {
+        "table": "year_over_year",
+        "zone": "Confined Zone",
+        "wells": 5,
+        "mean_of_rows": -34.56,
+        "printed": -25.32,
+        "agree": false
+       },
+       {
+        "table": "since_2012",
+        "zone": "Outcrop",
+        "wells": 2,
+        "mean_of_rows": -9.25,
+        "printed": -9.25,
+        "agree": true
+       },
+       {
+        "table": "since_2012",
+        "zone": "Confined Zone",
+        "wells": 5,
+        "mean_of_rows": -95.83,
+        "printed": -95.83,
+        "agree": true
+       }
+      ],
+      "net_changes_off": [],
+      "sentence_vs_table": [
+       {
+        "sentence_ft": 95.83,
+        "table_confined_average_net_change_ft": -95.83,
+        "agree": true
+       }
+      ]
+     }
+    },
+    {
+     "year": 2025,
+     "label": "View 2025 Annual Report",
+     "doc_id": "5a5deafc72",
+     "url": "https://wgcd.net/wp-content/uploads/2026/03/WGCD-2025-Annual-Report-3-11-26.pdf",
+     "sha256": "a3e92cd632d9d9f0f39e97948bc7e06a52464883c5e9e0428e736837282237b5",
+     "pages": 20,
+     "table_year_over_year": {
+      "kind": "year_over_year",
+      "title": "Table 6. Average drawdown in the outcrop and confined zone of the Carrizo-Wilcox Aquifer from the end of 2024 to the end of 2025",
+      "line": 440,
+      "dates_as_printed": [
+       "12/31/2024",
+       "12/31/2025"
+      ],
+      "years_named": [
+       2024,
+       2025
+      ],
+      "rows": [
+       {
+        "zone": "Outcrop",
+        "well": "w-779455ee",
+        "depth_start_ft": 312.11,
+        "depth_end_ft": 313.16,
+        "net_change_ft": -1.05
+       },
+       {
+        "zone": "Outcrop",
+        "well": "w-b67516be",
+        "depth_start_ft": 48.3,
+        "depth_end_ft": 50.18,
+        "net_change_ft": -1.88
+       },
+       {
+        "zone": "Outcrop",
+        "well": "w-5080fd62",
+        "depth_start_ft": 190.46,
+        "depth_end_ft": 191.28,
+        "net_change_ft": -0.82
+       },
+       {
+        "zone": "Outcrop",
+        "row": "Average",
+        "net_change_ft": -1.25
+       },
+       {
+        "zone": "Confined Zone",
+        "well": "w-aa880335",
+        "depth_start_ft": 444.02,
+        "depth_end_ft": 438.53,
+        "net_change_ft": 5.49
+       },
+       {
+        "zone": "Confined Zone",
+        "well": "w-6755344d",
+        "depth_start_ft": 482.18,
+        "depth_end_ft": 476.58,
+        "net_change_ft": 5.6
+       },
+       {
+        "zone": "Confined Zone",
+        "well": "w-2fe0cb7f",
+        "depth_start_ft": 476.47,
+        "depth_end_ft": 475.6,
+        "net_change_ft": 0.87
+       },
+       {
+        "zone": "Confined Zone",
+        "well": "w-e6ef1ad2",
+        "depth_start_ft": 445.66,
+        "depth_end_ft": 442.0,
+        "net_change_ft": 3.66
+       },
+       {
+        "zone": "Confined Zone",
+        "well": "w-e47ffb03",
+        "depth_start_ft": 533.23,
+        "depth_end_ft": 547.47,
+        "net_change_ft": -14.24
+       },
+       {
+        "zone": "Confined Zone",
+        "row": "Average",
+        "net_change_ft": 0.28
+       }
+      ]
+     },
+     "table_since_2012": {
+      "kind": "since_2012",
+      "title": "Table 7. Total average drawdown in the outcrop and confined zone of the Carrizo-Wilcox Aquifer from the end of 2012 to the end of 2025",
+      "line": 469,
+      "dates_as_printed": [
+       "12/31/2012",
+       "12/31/2025"
+      ],
+      "years_named": [
+       2012,
+       2025
+      ],
+      "rows": [
+       {
+        "zone": "Outcrop",
+        "well": "w-b67516be",
+        "depth_start_ft": 43.56,
+        "depth_end_ft": 50.18,
+        "net_change_ft": -6.62
+       },
+       {
+        "zone": "Outcrop",
+        "well": "w-5080fd62",
+        "depth_start_ft": 176.7,
+        "depth_end_ft": 191.28,
+        "net_change_ft": -14.58
+       },
+       {
+        "zone": "Outcrop",
+        "row": "Average",
+        "net_change_ft": -10.6
+       },
+       {
+        "zone": "Confined Zone",
+        "well": "w-aa880335",
+        "depth_start_ft": 378.75,
+        "depth_end_ft": 438.53,
+        "net_change_ft": -59.78
+       },
+       {
+        "zone": "Confined Zone",
+        "well": "w-6755344d",
+        "depth_start_ft": 391.76,
+        "depth_end_ft": 476.58,
+        "net_change_ft": -84.82
+       },
+       {
+        "zone": "Confined Zone",
+        "well": "w-2fe0cb7f",
+        "depth_start_ft": 284.83,
+        "depth_end_ft": 475.6,
+        "net_change_ft": -190.77
+       },
+       {
+        "zone": "Confined Zone",
+        "well": "w-e6ef1ad2",
+        "depth_start_ft": 387.76,
+        "depth_end_ft": 442.0,
+        "net_change_ft": -54.24
+       },
+       {
+        "zone": "Confined Zone",
+        "well": "w-e47ffb03",
+        "depth_start_ft": 459.33,
+        "depth_end_ft": 547.47,
+        "net_change_ft": -88.14
+       },
+       {
+        "zone": "Confined Zone",
+        "row": "Average",
+        "net_change_ft": -95.55
+       }
+      ]
+     },
+     "sentences": {
+      "total_average_drawdown_since_2012_ft": 95.55,
+      "total_average_drawdown_zone": "confined zone",
+      "total_average_drawdown_to_year": 2025,
+      "district_comparison_as_printed": "total average drawdown of 95.55 ft in the confined zone exceeds the DFC of 49 feet",
+      "dfc_ft": 49,
+      "dfc_tolerance_ft": 5,
+      "confined_zone_change_in_year_as_printed": "increased by 0.28 ft"
+     },
+     "dfc_adoption_date_as_printed": [
+      "4/15/2022"
+     ],
+     "checks": {
+      "averages": [
+       {
+        "table": "year_over_year",
+        "zone": "Outcrop",
+        "wells": 3,
+        "mean_of_rows": -1.25,
+        "printed": -1.25,
+        "agree": true
+       },
+       {
+        "table": "year_over_year",
+        "zone": "Confined Zone",
+        "wells": 5,
+        "mean_of_rows": 0.28,
+        "printed": 0.28,
+        "agree": true
+       },
+       {
+        "table": "since_2012",
+        "zone": "Outcrop",
+        "wells": 2,
+        "mean_of_rows": -10.6,
+        "printed": -10.6,
+        "agree": true
+       },
+       {
+        "table": "since_2012",
+        "zone": "Confined Zone",
+        "wells": 5,
+        "mean_of_rows": -95.55,
+        "printed": -95.55,
+        "agree": true
+       }
+      ],
+      "net_changes_off": [],
+      "sentence_vs_table": [
+       {
+        "sentence_ft": 95.55,
+        "table_confined_average_net_change_ft": -95.55,
+        "agree": true
+       }
+      ]
+     }
+    }
+   ],
+   "wells": {
+    "w-779455ee": {
+     "zone": "Outcrop",
+     "tables": [
+      "2024:year_over_year",
+      "2025:year_over_year"
+     ]
+    },
+    "w-b67516be": {
+     "zone": "Outcrop",
+     "tables": [
+      "2024:year_over_year",
+      "2024:since_2012",
+      "2025:year_over_year",
+      "2025:since_2012"
+     ]
+    },
+    "w-5080fd62": {
+     "zone": "Outcrop",
+     "tables": [
+      "2024:year_over_year",
+      "2024:since_2012",
+      "2025:year_over_year",
+      "2025:since_2012"
+     ]
+    },
+    "w-aa880335": {
+     "zone": "Confined Zone",
+     "tables": [
+      "2024:year_over_year",
+      "2024:since_2012",
+      "2025:year_over_year",
+      "2025:since_2012"
+     ]
+    },
+    "w-6755344d": {
+     "zone": "Confined Zone",
+     "tables": [
+      "2024:year_over_year",
+      "2024:since_2012",
+      "2025:year_over_year",
+      "2025:since_2012"
+     ]
+    },
+    "w-2fe0cb7f": {
+     "zone": "Confined Zone",
+     "tables": [
+      "2024:year_over_year",
+      "2024:since_2012",
+      "2025:year_over_year",
+      "2025:since_2012"
+     ]
+    },
+    "w-e6ef1ad2": {
+     "zone": "Confined Zone",
+     "tables": [
+      "2024:year_over_year",
+      "2024:since_2012",
+      "2025:year_over_year",
+      "2025:since_2012"
+     ]
+    },
+    "w-e47ffb03": {
+     "zone": "Confined Zone",
+     "tables": [
+      "2024:year_over_year",
+      "2024:since_2012",
+      "2025:year_over_year",
+      "2025:since_2012"
+     ]
+    }
+   },
+   "targets": [
+    {
+     "aquifer": "Carrizo-Wilcox, Queen City, and Sparta (outcrop)",
+     "statement": "75 percent of saturated thickness in the outcrop at the end of 2012 remains at the end of 2080.",
+     "adopted": "2021-11-19",
+     "file": "GMA13_DFC_2021.pdf",
+     "parsed": {
+      "percent_remaining": 75.0,
+      "percent_of": "saturated thickness",
+      "target_year": 2080,
+      "baseline_year": 2012
+     },
+     "kind": "GMA 13's adopted condition (TWDB's summary), area-wide over the whole management area — the figure the District compares its confined-zone drawdown to"
+    },
+    {
+     "aquifer": "Carrizo-Wilcox, Queen City, and Sparta",
+     "statement": "Average drawdown of 49 feet (+/- 5 feet) for all of GMA 13 calculated from the end of 2012 conditions through the year 2080",
+     "adopted": "2021-11-19",
+     "file": "GMA13_DFC_2021.pdf",
+     "parsed": {
+      "feet": 49.0,
+      "feet_kind": "drawdown",
+      "tolerance_feet": 5.0,
+      "target_year": 2080,
+      "baseline_year": 2012
+     },
+     "kind": "GMA 13's adopted condition (TWDB's summary), area-wide over the whole management area — the figure the District compares its confined-zone drawdown to"
+    }
+   ],
+   "checks": {
+    "averages_vs_rows": [
+     {
+      "year": 2024,
+      "table": "year_over_year",
+      "zone": "Outcrop",
+      "wells": 3,
+      "mean_of_rows": -1.96,
+      "printed": -1.96,
+      "agree": true
+     },
+     {
+      "year": 2024,
+      "table": "year_over_year",
+      "zone": "Confined Zone",
+      "wells": 5,
+      "mean_of_rows": -34.56,
+      "printed": -25.32,
+      "agree": false
+     },
+     {
+      "year": 2024,
+      "table": "since_2012",
+      "zone": "Outcrop",
+      "wells": 2,
+      "mean_of_rows": -9.25,
+      "printed": -9.25,
+      "agree": true
+     },
+     {
+      "year": 2024,
+      "table": "since_2012",
+      "zone": "Confined Zone",
+      "wells": 5,
+      "mean_of_rows": -95.83,
+      "printed": -95.83,
+      "agree": true
+     },
+     {
+      "year": 2025,
+      "table": "year_over_year",
+      "zone": "Outcrop",
+      "wells": 3,
+      "mean_of_rows": -1.25,
+      "printed": -1.25,
+      "agree": true
+     },
+     {
+      "year": 2025,
+      "table": "year_over_year",
+      "zone": "Confined Zone",
+      "wells": 5,
+      "mean_of_rows": 0.28,
+      "printed": 0.28,
+      "agree": true
+     },
+     {
+      "year": 2025,
+      "table": "since_2012",
+      "zone": "Outcrop",
+      "wells": 2,
+      "mean_of_rows": -10.6,
+      "printed": -10.6,
+      "agree": true
+     },
+     {
+      "year": 2025,
+      "table": "since_2012",
+      "zone": "Confined Zone",
+      "wells": 5,
+      "mean_of_rows": -95.55,
+      "printed": -95.55,
+      "agree": true
+     }
+    ],
+    "net_changes_off_by_more_than_a_cent": [],
+    "sentence_vs_table": [
+     {
+      "year": 2024,
+      "sentence_ft": 95.83,
+      "table_confined_average_net_change_ft": -95.83,
+      "agree": true
+     },
+     {
+      "year": 2025,
+      "sentence_ft": 95.55,
+      "table_confined_average_net_change_ft": -95.55,
+      "agree": true
+     }
+    ],
+    "adoption_date": {
+     "district_prints": [
+      "4/15/2022"
+     ],
+     "twdb_summary": [
+      "2021-11-19"
+     ],
+     "reading": "the District's Table 5 dates GMA 13's adoption 4/15/2022; TWDB's summary records 2021-11-19 — both kept, neither corrected"
+    },
+    "reading": "each zone average is checked against the mean of its rows and each net change against end minus start (a difference is the District's printed arithmetic, recorded); the District's sentence figures are checked against the tables"
+   },
+   "notes": {
+    "what_the_tables_are": "Table 6: each monitor well's depth to water at the end of the previous year and the report year, outcrop and confined zone of the Carrizo-Wilcox, with the zone averages (a negative net change is a deeper water level); Table 7: the same wells from the end of 2012 — the confined-zone average is the total average drawdown the District sets against the DFC of 49 feet (+/- 5) calculated from the end of 2012 through 2080",
+    "wells": "five confined-zone wells with data from 2012 are the District's DFC-status wells, three outcrop wells (two with 2012 data); the District labels them with names that read as family or ranch names, so each is keyed here by a hash of its label — stable across the tables and years, never the label itself",
+    "sign": "the District's sentences quote drawdown as a positive number of feet; its tables print the net change negative for a deeper level — both carried as printed",
+    "not_read": "the 2021, 2022 and 2023 reports print no drawdown table in their text layers (2022 and 2023 the adopted-DFC table only)"
+   },
+   "linkage": {
+    "gma": 13,
+    "district": "Wintergarden Groundwater Conservation District",
+    "district_key_in_gcd_counties": "WINTERGARDEN GCD",
+    "counties": [
+     "La Salle",
+     "Dimmit",
+     "Zavala"
+    ],
+    "district_share_by_county": {
+     "La Salle": 0.3612,
+     "Dimmit": 0.3233,
+     "Zavala": 0.3151
+    },
+    "dfc_2021_records": [
+     "75 percent of saturated thickness in the outcrop at the end of 2012 remains at the end of 2080.",
+     "Average drawdown of 49 feet (+/- 5 feet) for all of GMA 13 calculated from the end of 2012 conditions through the year 2080"
+    ]
    }
   }
  ]

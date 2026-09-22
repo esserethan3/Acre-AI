@@ -353,6 +353,151 @@ def north_plains_record() -> dict:
                         "units_store": "data/water/district_production_units.json and district_drilling_permits.json (the District's GPUs and permits, batch 11)"}}
 
 
+# ---------------------------------------------------------------- Clearwater UWCD: its Trinity (and Edwards) Aquifer Status Reports, layer by layer, FY2015–FY2025
+CW = "Clearwater Underground Water Conservation District"
+CW_LAYER_STORE = {"Glen Rose": "Glen Rose (Upper Trinity)", "Hensell": "Hensell (Middle Trinity)", "Hosston": "Hosston (Lower Trinity)"}
+CW_GMA8_LAYER = {"Glen Rose": "Glen Rose", "Hensell": "Hensell", "Hosston": "Hosston", "Paluxy": "Paluxy"}
+
+
+def _cw_cross_checks(reports: list[dict]) -> dict:
+    """The status report's per-layer permitted total (HEUP + OP) and its production against the production store's own
+    rows for the same layer and year (both from the District's reports, read in different batches; the status report's
+    production is the calendar year's Jan–Dec, the store's the same calendar year as the FY report prints it)."""
+    prod = _load_json("data/water/district_production.json")
+    obs = [o for o in prod.get("observations") or [] if o.get("district") == CW and o.get("scope") == "aquifer"]
+    by = {(o["year"], o["category"], o["measure"]): o["value_af"] for o in obs}
+    out = {"permitted": [], "production": [], "reading": "the status report's 'Total Permitted' (HEUP + OP) per layer against the production store's permitted_af for the "
+                                                         "same layer and year, and its year-to-date production against reported_production_af — the same District's figures "
+                                                         "from two documents; a difference is recorded, not resolved"}
+    for r in reports:
+        st = r
+        yr = r["fiscal_year"]
+        for lay, srow in (st.get("layers") or {}).items():
+            cat = CW_LAYER_STORE.get(lay)
+            if not cat:
+                continue
+            pv = by.get((yr, cat, "permitted_af"))
+            if pv is not None and srow.get("total_permitted") is not None:
+                out["permitted"].append({"fiscal_year": yr, "layer": lay, "status_report_af": srow["total_permitted"], "production_store_af": pv, "difference_af": round(srow["total_permitted"] - pv, 2)})
+            # the January 2016 edition prints the prior calendar year's actual production; the later editions the report year's
+            py = yr - 1 if st.get("edition") == "2016" else yr
+            rv = by.get((py, cat, "reported_production_af"))
+            sp = srow.get("production_ytd") if srow.get("production_ytd") is not None else (srow.get("production_prev_year") if st.get("edition") in ("2016", "2026") else None)
+            if rv is not None and sp is not None:
+                out["production"].append({"fiscal_year": yr, "production_year": py, "layer": lay, "status_report_af": sp, "production_store_af": rv, "difference_af": round(sp - rv, 2)})
+    out["permitted_agree"] = sum(1 for x in out["permitted"] if abs(x["difference_af"]) <= 0.05)
+    out["production_agree"] = sum(1 for x in out["production"] if abs(x["difference_af"]) <= 0.05)
+    return out
+
+
+def clearwater_record() -> dict:
+    import cuwcd_status  # noqa: PLC0415
+    docs = cuwcd_status.read_all()
+    read = [d for d in docs if not d.get("refused")]
+    refused = [d for d in docs if d.get("refused")]
+    reports = []
+    for d in read:
+        st = d["status"]
+        reports.append({"fiscal_year": d["fiscal_year"], "label": d["label"], "doc_id": d["doc_id"], "url": d["url"], "sha256": d["sha256"], "pages": d["pages"], "page": d["page"],
+                        "edition": st["edition"], "title_as_printed": st["title_as_printed"], "status_as_of": st["status_as_of"], "status_date_as_printed": st["status_date_as_printed"],
+                        "dfc_horizon_years_as_printed": st["dfc_horizon_years_as_printed"], "layers": st["layers"], "totals": st["totals"], "header_production_af": st["header_ytd_production_af"],
+                        "header_share_pct": st["header_share_pct"], "checks": st["checks"], "notes": st["notes"], "edwards": d.get("edwards")})
+    d21 = _load_json("data/water/dfc_2021.json").get("records", [])
+    targets = []
+    for rec in d21:
+        if rec.get("gma") == 8 and rec.get("table") == "relevant" and rec.get("aquifer") in CW_GMA8_LAYER.values():
+            targets.append({"aquifer": rec["aquifer"], "statement": rec.get("statement"), "adopted": rec.get("adopted"), "file": rec.get("file"), "parsed": rec.get("parsed"),
+                            "kind": "GMA 8's adopted condition for the layer (TWDB's summary, area-wide: the average drawdown over the whole management area) — not the District's own per-layer figure"})
+        if rec.get("gma") == 8 and rec.get("table") == "relevant" and "Edwards" in str(rec.get("aquifer")) and "Bell" in (rec.get("counties") or []):
+            targets.append({"aquifer": rec["aquifer"], "statement": rec.get("statement"), "adopted": rec.get("adopted"), "file": rec.get("file"), "parsed": rec.get("parsed"), "counties_named": rec.get("counties"),
+                            "kind": "GMA 8's adopted condition for the Edwards (BFZ) in Bell County (TWDB's summary): the spring-flow condition the District's own Edwards block tracks"})
+    # the District's own per-layer DFC figures, by the edition that printed them
+    figs = {}
+    for r in reports:
+        for lay, row in r["layers"].items():
+            if row.get("adopted_dfc_ft_per_yr") is None:
+                continue
+            key = (lay, row["adopted_dfc_ft_per_yr"], row.get("adopted_dfc_total_ft"), row.get("adopted_dfc_over_years"))
+            figs.setdefault(key, []).append(r["fiscal_year"])
+    district_figures = [{"layer": k[0], "ft_per_yr_as_printed": k[1], "total_ft_as_printed": k[2], "over_years_as_printed": k[3], "fiscal_years": v} for k, v in sorted(figs.items(), key=lambda kv: (kv[1][0], kv[0][0]))]
+    checks = {"layers_vs_printed_totals": {str(r["fiscal_year"]): r["checks"] for r in reports},
+              "columns_where_the_layers_and_the_printed_total_differ": [{"fiscal_year": r["fiscal_year"], **x} for r in reports for x in r["checks"].get("differ", [])],
+              "district_figures_vs_gma8_area_wide": [{"layer": f["layer"], "district_total_ft_as_printed": f["total_ft_as_printed"], "district_over_years": f["over_years_as_printed"], "fiscal_years": f["fiscal_years"],
+                                                       "gma8_area_wide_statement": next((t["statement"] for t in targets if t["aquifer"] == CW_GMA8_LAYER.get(f["layer"])), None)} for f in district_figures],
+              "production_store": _cw_cross_checks(reports),
+              "reading": "the District's own per-layer DFC figures (feet a year and feet over its horizon, in Bell County) are printed by it and change between editions; GMA 8's adopted "
+                         "conditions are one average drawdown per layer over the whole management area (no county figure) — the two are set side by side, never equated; the layers' sums "
+                         "are checked against the District's own Total row and every difference is the District's printed arithmetic, recorded as such"}
+    gc = (_load_json("data/water/gcd_counties.json").get("districts") or {}).get("CLEARWATER UWCD") or {}
+    return {"district": CW, "gma": 8, "counties": ["Bell"], "kind": "layer_years", "documents": [{k: d.get(k) for k in ("label", "doc_id", "url", "sha256", "pages", "page", "fiscal_year")} | ({"refused": d["refused"]} if d.get("refused") else {"tables_read": ["trinity status"] + (["edwards status"] if d.get("edwards") else [])}) for d in docs if d.get("fiscal_year", 0) >= 2013],
+            "years": [reports[0]["fiscal_year"], reports[-1]["fiscal_year"]] if reports else None, "reports_read": [r["fiscal_year"] for r in reports], "rows": sum(len(r["layers"]) for r in reports),
+            "reports": reports, "district_dfc_figures_by_edition": district_figures, "targets": targets, "checks": checks,
+            "notes": {"what_the_table_is": "the District's own one-page status of the Trinity Aquifer by layer (Glen Rose / Upper, Hensell / Middle, Hosston / Lower; Paluxy where printed): the DFC it applies "
+                                          "as feet a year and feet over its horizon, its own estimate of the current trend (2016: feet a year over 2000–15; 2026: the current median trend as of a date), the MAG, "
+                                          "its HEUP and OP permit totals, the year's production, what it counts as available for permitting, pending applications and the exempt-well reserve where printed",
+                      "editions": "four layouts across FY2015–FY2025 (January 2016; January 2019 with current and proposed MAG columns; January 2020 to December 2024; January 2026 with exempt reservation, "
+                                  "exempt use, available exempt use and a median trend); every value assigned to its column by its position under the header's words, the layers summed against the Total row",
+                      "signs": "the 2016 edition prints the DFC and trend without a sign; the later editions print them negative (drawdown); carried as printed",
+                      "not_read": "the '***Pending applications' lines (applicant names and permit numbers) and the FY2013, FY2014, FY2016 and FY2017 reports, which name the appendix but print no table in their text layers",
+                      "edwards": "the January 2026 edition adds an Edwards (BFZ) block under the District's spring-flow condition (Salado Springs): the adopted minimum and the current 5-day average as of a date, "
+                                 "the MAG (GAM Run 21-013 by the block's own text) and the exempt and permit figures — kept as its own record",
+                      "production": "the same District's per-layer permitted and produced figures are in district_production.json from its FY reports' own tables; the status report's are checked against them"},
+            "linkage": {"gma": 8, "district": CW, "district_key_in_gcd_counties": "CLEARWATER UWCD", "counties": gc.get("counties") or ["Bell"],
+                        "district_share_by_county": {o.get("county"): o.get("share_of_district") for o in (gc.get("overlap") or [])},
+                        "dfc_2021_records": [t["statement"] for t in targets], "production_store": "data/water/district_production.json (Clearwater Underground Water Conservation District: permitted_af and reported_production_af by Trinity layer 2013–2025)",
+                        "levels_store": "data/water/district_water_levels.json (source cuwcd_appendix_o: the District's monitor wells by Trinity layer, batches 34–35)"}}
+
+
+# ---------------------------------------------------------------- Wintergarden GCD: its Carrizo-Wilcox drawdown tables against the 49-foot DFC
+WG = "Wintergarden Groundwater Conservation District"
+WG_COUNTIES = ["Dimmit", "La Salle", "Zavala"]
+
+
+def wintergarden_record() -> dict:
+    import wgcd_tables  # noqa: PLC0415
+    docs = wgcd_tables.read_all()
+    read = [d for d in docs if not d.get("refused")]
+    reports = []
+    for d in read:
+        rep = d["report"]
+        reports.append({"year": d["year"], "label": d["label"], "doc_id": d["doc_id"], "url": d["url"], "sha256": d["sha256"], "pages": d["pages"],
+                        "table_year_over_year": rep["table_year_over_year"], "table_since_2012": rep["table_since_2012"], "sentences": rep["sentences"],
+                        "dfc_adoption_date_as_printed": sorted({a["date_dfc_adopted_as_printed"] for a in rep["adopted_as_printed"]}), "checks": d["checks"]})
+    d21 = _load_json("data/water/dfc_2021.json").get("records", [])
+    targets = [{"aquifer": rec["aquifer"], "statement": rec.get("statement"), "adopted": rec.get("adopted"), "file": rec.get("file"), "parsed": rec.get("parsed"),
+                "kind": "GMA 13's adopted condition (TWDB's summary), area-wide over the whole management area — the figure the District compares its confined-zone drawdown to"}
+               for rec in d21 if rec.get("gma") == 13 and rec.get("table") == "relevant" and str(rec.get("aquifer", "")).startswith("Carrizo-Wilcox")]
+    gc = (_load_json("data/water/gcd_counties.json").get("districts") or {}).get("WINTERGARDEN GCD") or {}
+    wells = {}
+    for r in reports:
+        for key in ("table_year_over_year", "table_since_2012"):
+            for row in (r[key] or {}).get("rows", []):
+                if row.get("well"):
+                    wells.setdefault(row["well"], {"zone": row["zone"], "tables": []})["tables"].append(f"{r['year']}:{key.split('_', 1)[1]}")
+    dates_printed = sorted({x for r in reports for x in r["dfc_adoption_date_as_printed"]} | {x for d in docs for x in {a["date_dfc_adopted_as_printed"] for a in d["report"]["adopted_as_printed"]}})
+    checks = {"averages_vs_rows": [{"year": r["year"], **a} for r in reports for a in r["checks"]["averages"]],
+              "net_changes_off_by_more_than_a_cent": [{"year": r["year"], **x} for r in reports for x in r["checks"]["net_changes_off"]],
+              "sentence_vs_table": [{"year": r["year"], **x} for r in reports for x in r["checks"]["sentence_vs_table"]],
+              "adoption_date": {"district_prints": dates_printed, "twdb_summary": sorted({t["adopted"] for t in targets if t.get("adopted")}),
+                                "reading": "the District's Table 5 dates GMA 13's adoption 4/15/2022; TWDB's summary records 2021-11-19 — both kept, neither corrected"},
+              "reading": "each zone average is checked against the mean of its rows and each net change against end minus start (a difference is the District's printed arithmetic, recorded); "
+                         "the District's sentence figures are checked against the tables"}
+    return {"district": WG, "gma": 13, "counties": WG_COUNTIES, "kind": "zone_wells", "documents": [{k: d.get(k) for k in ("label", "doc_id", "url", "sha256", "pages", "year")} | ({"refused": d["refused"]} if d.get("refused") else {"tables_read": [k for k in ("table_year_over_year", "table_since_2012") if d["report"].get(k)]}) for d in docs],
+            "years": [reports[0]["year"], reports[-1]["year"]] if reports else None, "reports_read": [r["year"] for r in reports],
+            "rows": sum(len((r[k] or {}).get("rows", [])) for r in reports for k in ("table_year_over_year", "table_since_2012")), "reports": reports,
+            "wells": wells, "targets": targets, "checks": checks,
+            "notes": {"what_the_tables_are": "Table 6: each monitor well's depth to water at the end of the previous year and the report year, outcrop and confined zone of the Carrizo-Wilcox, with the zone "
+                                            "averages (a negative net change is a deeper water level); Table 7: the same wells from the end of 2012 — the confined-zone average is the total average drawdown the "
+                                            "District sets against the DFC of 49 feet (+/- 5) calculated from the end of 2012 through 2080",
+                      "wells": "five confined-zone wells with data from 2012 are the District's DFC-status wells, three outcrop wells (two with 2012 data); the District labels them with names that read as family "
+                               "or ranch names, so each is keyed here by a hash of its label — stable across the tables and years, never the label itself",
+                      "sign": "the District's sentences quote drawdown as a positive number of feet; its tables print the net change negative for a deeper level — both carried as printed",
+                      "not_read": "the 2021, 2022 and 2023 reports print no drawdown table in their text layers (2022 and 2023 the adopted-DFC table only)"},
+            "linkage": {"gma": 13, "district": WG, "district_key_in_gcd_counties": "WINTERGARDEN GCD", "counties": gc.get("counties") or WG_COUNTIES,
+                        "district_share_by_county": {o.get("county"): o.get("share_of_district") for o in (gc.get("overlap") or [])},
+                        "dfc_2021_records": [t["statement"] for t in targets]}}
+
+
 def build(pdf_url: str = HW_PDF) -> dict:
     blob, headers = _get(pdf_url)
     text = pdf_text(blob)
@@ -397,17 +542,19 @@ def build(pdf_url: str = HW_PDF) -> dict:
     district = {"district": HW, "gma": 9, "counties": ["Kerr"], "kind": "district_years", "document": doc, "years": [years[0], years[-1]], "rows": len(rows),
                 "targets": targets, "observed": observed, "mag_comparison": mag_blocks, "notes": notes, "checks": checks, "linkage": linkage()}
     north_plains = north_plains_record()
-    meta = {"version": "dfc-district-tracking-1", "built": dt.date.today().isoformat(), "publisher": "the groundwater conservation districts themselves (Headwaters GCD; North Plains GCD)",
-            "public_evidence": "Headwaters: a PDF linked from the District's own Water Data page (hgcd.org/water-data) under the text 'Download the DFC monitoring well tracking report here.'; North Plains: the Annual Management Plan Progress Reports linked from its Annual Report page (northplainsgcd.org), the 2023 and 2024 editions from Google Drive links on that page",
-            "what_this_is": "a district's own year-by-year tracking of its desired future condition — Headwaters: the DFC figure it applies to its monitor wells, the wells' yearly averages and drawdown from the baseline, the modelled available groundwater it applies, and its own comparison of permitted-plus-exempt demand with that MAG; North Plains: county by county, the average depth to water in its select monitor wells, the average well decline under the label it prints, the five- and ten-year average declines, the estimated saturated thickness and the year's production beside the 2020 MAG with its own percentage",
+    clearwater = clearwater_record()
+    wintergarden = wintergarden_record()
+    meta = {"version": "dfc-district-tracking-1", "built": dt.date.today().isoformat(), "publisher": "the groundwater conservation districts themselves (Headwaters GCD; North Plains GCD; Clearwater UWCD; Wintergarden GCD)",
+            "public_evidence": "Headwaters: a PDF linked from the District's own Water Data page (hgcd.org/water-data) under the text 'Download the DFC monitoring well tracking report here.'; North Plains: the Annual Management Plan Progress Reports linked from its Annual Report page (northplainsgcd.org), the 2023 and 2024 editions from Google Drive links on that page; Clearwater: the Trinity Aquifer Status Report appendix of its FY annual reports (cuwcd.org), read from the text layers the production-report fetcher cached; Wintergarden: the drawdown tables of its 2024 and 2025 annual reports (wintergardengcd.org), from the same cache",
+            "what_this_is": "a district's own year-by-year tracking of its desired future condition — Headwaters: the DFC figure it applies to its monitor wells, the wells' yearly averages and drawdown from the baseline, the modelled available groundwater it applies, and its own comparison of permitted-plus-exempt demand with that MAG; North Plains: county by county, the average depth to water in its select monitor wells, the average well decline under the label it prints, the five- and ten-year average declines, the estimated saturated thickness and the year's production beside the 2020 MAG with its own percentage; Clearwater: layer by layer of the Trinity, the DFC it applies as feet a year and feet over its horizon, its own trend estimate, the MAG, its permit totals, the year's production and what it counts as available for permitting, from its Trinity Aquifer Status Reports FY2015–FY2025 (and an Edwards spring-flow block in the latest); Wintergarden: its monitor wells' depths year over year and since the end of 2012, outcrop and confined zone of the Carrizo-Wilcox, with the confined-zone total average drawdown it sets against the 49-foot DFC",
             "kinds_kept_apart": ["targets (the District's DFC figures, attributed by it to a GAM model scenario; for North Plains, GMA 1's adopted condition quoted for the counties it names)", "observed (yearly monitor-well averages and drawdown from 2008, as printed; for North Plains, county averages under the labels printed, each with its report)",
                                  "mag_comparison (the MAG the District applies, its permitted-plus-exempt demand, and 'left to permit' — the District's interpretation; for North Plains, production against the 2020 MAG with the District's own percentage)"],
             "units": {"drawdown": "feet, negative = below the 2008 average (Headwaters); feet of average well decline for the labelled year, positive = falling (North Plains)", "averages": "as printed, no unit labelled on the table; the District's monitor-well sheets print static levels in feet above sea level and these averages fall in that range (Headwaters); average depth to water in feet and saturated thickness in feet (North Plains)",
                       "mag, demand, left to permit": "acre-feet a year"},
             "is_not": ["a measurement at any well", "a compliance determination for a parcel", "a permit, an entitlement or a share of the MAG for a tract",
-                       "the adopted condition itself — GMA 9's adopted Trinity condition and GMA 1's Ogallala conditions are in dfc_2021.json; these are the Districts' own figures beside them"],
-            "retention": "district-wide and county-wide figures only; no well identifier, holder or person appears on either document", "districts": 2}
-    return {"meta": meta, "districts": [district, north_plains]}
+                       "the adopted condition itself — GMA 9's adopted Trinity condition, GMA 1's Ogallala conditions, GMA 8's Trinity-layer and Edwards conditions and GMA 13's Carrizo-Wilcox conditions are in dfc_2021.json; these are the Districts' own figures beside them"],
+            "retention": "district-wide, county-wide, layer and zone figures only; no holder or person appears on any document read — Clearwater's pending-application lines (applicants) are never read, and Wintergarden's monitor-well labels (names) are replaced by hashes", "districts": 4}
+    return {"meta": meta, "districts": [district, north_plains, clearwater, wintergarden]}
 
 
 def write(store: dict, path: str = OUT) -> None:
@@ -428,6 +575,8 @@ def main(argv=None) -> int:
     d = store["districts"][0]
     print(f"{d['district']}: {d['rows']} year rows {d['years'][0]}–{d['years'][1]}; targets {[t['value_ft'] for t in d['targets']]}; "
           f"checks {json.dumps({k: v for k, v in d['checks'].items() if isinstance(v, list)})}; sha256 {d['document']['sha256'][:12]} → {a.out}")
+    for x in store["districts"][2:]:
+        print(f"{x['district']}: kind {x['kind']}, {x['rows']} rows from the {x['reports_read']} reports; {len(x['documents'])} documents; targets {len(x['targets'])}")
     n = store["districts"][1]
     print(f"{n['district']}: {n['rows']} county rows from the {n['reports_read']} reports; {len(n['documents'])} documents; "
           f"checks {json.dumps({k: (v if isinstance(v, (int, str)) else {kk: vv for kk, vv in v.items() if not isinstance(vv, dict)}) for k, v in n['checks'].items()})[:400]}")

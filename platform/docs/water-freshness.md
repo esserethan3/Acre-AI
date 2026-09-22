@@ -10,13 +10,13 @@ Three dates, kept apart:
 
 A store can be retrieved today and still hold data that ends in 2024. A recheck interval is this platform's decision about how often to look; it is not a promise by the source, and for several sources it is deliberately far longer than the source's own cadence.
 
-**Every store file in the estate is accounted for.** 92 declarations naming 103 files — a declaration is an ACQUISITION and a file is a file. One pull often lands as several: the GWDB download is seven files under data/gwdb/, and declaring each would report seven sources where there is one. Every store file the estate holds is accounted for either by its own declaration or by another declaration's also_files, and the builder walks the disk and refuses to write this page while any file is not. How many of those files a given checkout actually has varies -- several are gitignored -- so this page counts what the declarations name, which does not. An undeclared file stops this page being written rather than being left out of it.
+**Every store file in the estate is accounted for.** 97 declarations naming 108 files — a declaration is an ACQUISITION and a file is a file. One pull often lands as several: the GWDB download is seven files under data/gwdb/, and declaring each would report seven sources where there is one. Every store file the estate holds is accounted for either by its own declaration or by another declaration's also_files, and the builder walks the disk and refuses to write this page while any file is not. How many of those files a given checkout actually has varies -- several are gitignored -- so this page counts what the declarations name, which does not. An undeclared file stops this page being written rather than being left out of it.
 
 | Status | Stores | Meaning |
 |---|---:|---|
 | NO_DATE | 3 | the store records no date to measure from |
-| UNDECLARED | 25 | no cadence established for the source yet — the interval is a default, not a finding |
-| FRESH | 55 | rechecked inside its interval |
+| UNDECLARED | 28 | no cadence established for the source yet — the interval is a default, not a finding |
+| FRESH | 57 | rechecked inside its interval |
 | ONE_OFF | 7 | a closed archive; never stale, only superseded |
 | DERIVED | 1 | built here from the other stores |
 | MISSING | 1 | declared but not on disk |
@@ -34,6 +34,8 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `district_fee_docs.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-17 | 5 | 180 |
 | `district_fees.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-17 | 5 | 180 |
 | `district_permit_registers.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-22 | 0 | 180 |
+| `district_production.json` | UNDECLARED | annual | undeclared | — | 2026-09-22 | 0 | 400 |
+| `district_water_levels.json` | UNDECLARED | annual | undeclared | — | 2026-09-22 | 0 | 200 |
 | `eaa_permits.json` | UNDECLARED | continuous | undeclared | — | 2026-09-18 | 4 | 90 |
 | `eaa_program.json` | UNDECLARED | irregular | undeclared | — | 2026-09-18 | 4 | 180 |
 | `gw_levels_county.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-18 | 4 | 180 |
@@ -43,6 +45,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `gwdb_welltest.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-16 | 6 | 180 |
 | `npdes_permits.json` | UNDECLARED | the downloads are rebuilt on EPA's own schedule | undeclared | — | 2026-09-16 | 6 | 180 |
 | `outfalls.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-16 | 6 | 180 |
+| `production_report_docs.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-22 | 0 | 180 |
 | `puc_water_utilities.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-17 | 5 | 180 |
 | `pws_sources.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-18 | 4 | 180 |
 | `soil_water.json` | UNDECLARED | SSURGO survey areas are refreshed on an annual NRCS cycle | undeclared | — | 2026-09-18 | 4 | 365 |
@@ -62,6 +65,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `district_mgmt_plans.json` | FRESH | Texas Water Code 36.1072 puts a district's plan on a five-year readoption cycle, so TWDB's copy turns over on roughly that period per district; the listing also marks a plan DUE before the new one arrives | observed | — | 2026-09-18 | 4 | 180 |
 | `district_orders.json` | FRESH | boards act between rulemakings; there is no feed and no schedule | source states | — | 2026-09-18 | 4 | 60 |
 | `district_plan_ocr.json` | FRESH | it turns over when a district files a new plan, which Texas Water Code 36.1072 puts on a five-year readoption cycle; a re-run is only needed when fetch_district_mgmt_plans.py holds a plan it could not read | observed | — | 2026-09-18 | 4 | 180 |
+| `district_request_queue.json` | FRESH | derived | derived | — | 2026-09-22 | 0 | 180 |
 | `district_rule_docs.json` | FRESH | a district republishes its rules when its board amends them, on no common schedule | observed | — | 2026-09-17 | 5 | 180 |
 | `district_rule_passages.json` | FRESH | a district republishes its rules when its board amends them, on no common schedule | observed | — | 2026-09-17 | 5 | 180 |
 | `dmr_flows.json` | FRESH | a new fiscal-year file each year; the current year's file is revised as reports arrive | source states | — | 2026-09-16 | 6 | 90 |
@@ -99,6 +103,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `sdr_tech.json` | FRESH | nightly | source states | — | 2026-09-16 | 6 | 90 |
 | `sso.json` | FRESH | undeclared | incident start date | — | 2026-09-17 | 5 | 90 |
 | `subsidence.json` | FRESH | the GNSS rate layer is republished as each measurement period closes; the regulatory areas change by district order | observed | — | 2026-09-16 | 6 | 180 |
+| `subsidence_wells.json` | FRESH | edited as permits are filed; each layer's own data-last-edited date is read from the service (HGSD 2026-04-24, FBSD 2025-08-07 at the first pull) | observed | — | 2026-09-22 | 0 | 180 |
 | `swp_2027.json` | FRESH | five-year planning cycle, revised within the cycle as regional plans are adopted | source states | — | 2026-09-16 | 6 | 120 |
 | `usgs_aquifer_codes.json` | FRESH | a code list; changes rarely | observed | — | 2026-09-16 | 6 | 365 |
 | `usgs_gwlevels.json` | FRESH | continuous for recorder sites, per visit for field measurements | source states | — | 2026-09-16 | 6 | 90 |
@@ -130,7 +135,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 
 ## Cadences still to establish
 
-27 of 92. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
+30 of 97. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
 
 - `ccn_release.json` — PUC certificate of convenience and necessity releases
 - `district_fee_requests.json` — derived from district_fees.json and district_fee_docs.json; nothing is fetched or sent
@@ -139,6 +144,8 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 - `district_fee_docs.json` — the districts' own websites, searched for a published fee schedule or fee order
 - `district_fees.json` — derived from the district rules documents already held (fetch_district_rules.py)
 - `district_permit_registers.json` — the districts' own websites, searched for a published permit list or production report
+- `district_production.json` — the districts' own annual and water-usage reports, read from their text layers (one reader per district layout)
+- `district_water_levels.json` — High Plains UWCD's public ArcGIS services (observation wells, well inventory) and South Plains UWCD's published water-levels item
 - `eaa_permits.json` — Edwards Aquifer Authority Permit Holders List (the Authority's own CSV export)
 - `eaa_program.json` — Edwards Aquifer Authority Rules (the Authority's own rules document)
 - `gw_levels_county.json` — TWDB Groundwater Database water levels, summarised per county and aquifer
@@ -148,6 +155,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 - `gwdb_welltest.json` — TWDB Groundwater Database, WellTest table
 - `npdes_permits.json` — EPA ECHO ICIS-NPDES permit extract
 - `outfalls.json` — TCEQ outfalls viewer
+- `production_report_docs.json` — every production-report candidate the locator named, opened and its text layer cached
 - `puc_water_utilities.json` — PUC of Texas water and sewer investor-owned utilities register (Texas open data portal)
 - `pws_sources.json` — TCEQ public water system source wells and intakes
 - `soil_water.json` — USDA-NRCS Soil Data Access, muaggatt map-unit water table and drainage
@@ -181,6 +189,8 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 | `district_fee_docs.json` | `python3 platform/bulk/fetch_district_fee_docs.py` |
 | `district_fees.json` | `python3 platform/bulk/build_district_fees.py` |
 | `district_permit_registers.json` | `python3 platform/bulk/fetch_district_permit_registers.py` |
+| `district_production.json` | `python3 platform/bulk/build_district_production.py` |
+| `district_water_levels.json` | `python3 platform/bulk/build_district_water_levels.py` |
 | `eaa_permits.json` | `python3 platform/bulk/read_eaa_permits.py --fetch` |
 | `eaa_program.json` | `python3 platform/bulk/read_eaa_program.py` |
 | `gw_levels_county.json` | `python3 platform/bulk/build_gw_levels_county.py` |
@@ -190,6 +200,7 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 | `gwdb_welltest.json` | `python3 platform/bulk/build_gwdb_welltest.py` |
 | `npdes_permits.json` | `python3 platform/bulk/build_npdes_permits.py` |
 | `outfalls.json` | `python3 platform/bulk/build_outfalls.py` |
+| `production_report_docs.json` | `python3 platform/bulk/fetch_production_reports.py` |
 | `puc_water_utilities.json` | `python3 platform/bulk/build_puc_water_utilities.py` |
 | `pws_sources.json` | `python3 platform/bulk/build_pws_sources.py` |
 | `soil_water.json` | `python3 platform/bulk/build_soil_water.py` |
@@ -209,6 +220,7 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 | `district_mgmt_plans.json` | `python3 platform/bulk/fetch_district_mgmt_plans.py --build` |
 | `district_orders.json` | `hand-curated from the district's own document; see platform/docs/water-evidence.md` |
 | `district_plan_ocr.json` | `python3 platform/bulk/ocr_mgmt_plans.py --build` |
+| `district_request_queue.json` | `python3 platform/bulk/prepare_district_requests.py` |
 | `district_rule_docs.json` | `python3 platform/bulk/build_district_rule_docs.py --build` |
 | `district_rule_passages.json` | `python3 platform/bulk/fetch_district_rules.py --build` |
 | `dmr_flows.json` | `python3 platform/bulk/build_dmr_flows.py --fy <year>` |
@@ -246,6 +258,7 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 | `sdr_tech.json` | `curl the SDRDownload.zip, then python3 platform/bulk/build_sdr_tech.py` |
 | `sso.json` | `python3 platform/bulk/build_sso.py` |
 | `subsidence.json` | `python3 platform/bulk/build_subsidence.py` |
+| `subsidence_wells.json` | `python3 platform/bulk/build_subsidence_wells.py` |
 | `swp_2027.json` | `python3 platform/bulk/build_swp_workbook.py --cycle 2027` |
 | `usgs_aquifer_codes.json` | `python3 platform/bulk/build_usgs_aquifer_codes.py` |
 | `usgs_gwlevels.json` | `python3 platform/bulk/build_usgs_gwlevels.py` |

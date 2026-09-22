@@ -101,9 +101,10 @@ their names say, and the classification says of itself what it is.
 The 158 documents are mostly annual reports and monthly production summaries
 as PDFs (Clearwater's FY annual reports run 17–29 MB; Bluebonnet posts a
 monthly well production report; Post Oak Savannah and Panhandle post many).
-They are *not read here*. Reading them is a per-district parser each, and the
-retention rule applies to every one: what can be carried is the district
-total, the total by use class and aquifer, and a size distribution — never a
+They were read the next day — every candidate opened, six districts' figures
+made datasets — under the section *Production reports, read* below; the
+retention rule applied to every one: what is carried is the district total
+and the totals by use class and aquifer the source itself prints — never a
 permittee's figure.
 
 ## The import path, built before any register arrives
@@ -123,17 +124,28 @@ about actual production and says so.
 
 ## What has to be asked, and how
 
-57 authorities (REACHED_NO_PERMIT_RECORD, SITE_REFUSED, SITE_UNREACHABLE,
-NO_WEBSITE) have shown no published record this crawl could see. For them
-`records_requests/water/district_permit_register_request_TEMPLATE.txt` asks,
-under Chapter 552, for two *existing* records — the permit register with use,
-county, aquifer, volume, status and term; and reported production for the last
-five years at whatever level the district already summarises it — with the
-charge estimate first and a link accepted as a complete answer. It is a
-template: one copy per district, filled from the locator store, **and nothing
-is sent by this project**. A refused or unreachable site is a limitation of
-this crawler, so those districts are in the to-be-asked set only after a
-person has looked at the site once.
+58 authorities (REACHED_NO_PERMIT_RECORD 32, SITE_REFUSED 12, SITE_UNREACHABLE
+7, NO_WEBSITE 7 — 57 before Lower Trinity was re-judged into the first set)
+have shown no published record this crawl could see, and six more sit behind a
+database application. For each of the 64,
+`platform/bulk/prepare_district_requests.py` fills
+`records_requests/water/district_permit_register_request_TEMPLATE.txt` into a
+letter of its own under `records_requests/water/districts/`, asking under
+Chapter 552 for two *existing* records — the permit register with use, county,
+aquifer, volume, status and term; and reported production for the last five
+years at whatever level the district already summarises it — with the charge
+estimate first and a link accepted as a complete answer. Each letter carries
+its readiness (2026-09-22: READY_TO_SEND 32, NEEDS_HUMAN_LOOK_FIRST 17,
+NEEDS_CONTACT_ROUTE 7, NARROWED 8), the counties the TWDB boundary touches,
+what the locator read and when, and — where a public service has since
+supplied part of the record (HGSD's and FBSD's well registers, High Plains'
+and South Plains' water levels) — what is already held and NOT asked for, the
+ask narrowed to the remainder. A refused or unreachable site is a limitation
+of this crawler, so those letters wait for a person to open the site once. The
+contact route is the district's website, its TWDB entry and TCEQ's GCD contact
+list; no officer's name or address is stored, **and nothing is sent by this
+project** (`data/water/district_request_queue.json` tracks sent, fee and
+response per row, all empty).
 
 ## Retention, determined
 
@@ -158,14 +170,125 @@ the store, gallons convert, and a list without a volume column is refused.
 The entity-pumpage block now proves the pairing is used and every printed PWS
 id comes from it.
 
+## Production reports, read (2026-09-22)
+
+The 158 candidate documents were opened (`fetch_production_reports.py`; text
+layers cached, PDFs deleted): **58 carry production figure lines** across 9
+districts, 12 are scans, 4 return 404 (Llano Estacado), 5 are not PDFs (two
+of them Coastal Plains workbooks, read as such), 78 have text but no line
+that reads like a production figure. A mark is a mark. What became
+**datasets** (`build_district_production.py` → `district_production.json`,
+one reader per layout, every figure with its document and page):
+
+| district | counties | years | what the source prints | method |
+|---|---|---|---|---|
+| Clearwater UWCD | Bell | 2013–2025 | permitted / actual / % by formation (Edwards, Trinity and its three members, other); exempt-well estimate by aquifer (2019+); transport out | reported by permittees, metered non-exempt wells; exempt use **estimated** |
+| Coastal Plains GCD | Matagorda | 2005–2023 | permitted vs actual by year (each report restates the run), actual vs permitted by use class; MAG | reported by permittees (water use reports); 2018 by OCR of a rotated scan; 2022–23 from the district's workbooks |
+| Panola County GCD | Panola | 2013–2024 (2019 is a scan) | one sentence a year, gallons with the printed acre-feet beside; permitted-out total in 2013 and 2016 | reported |
+| Prairielands GCD | Ellis, Hill, Johnson, Somervell | 2021–2025 | reported non-exempt use in gallons; permitted from 2023 where the chart legend reconciles to the sentence | reported |
+| Evergreen UWCD | Atascosa, Frio, Karnes, Wilson | 2024–2025 | 172,594 af reported for 2025 **by 72.3 % of permits** (partial, stated); 1,000,839 af permitted district-wide; exempt estimate 49,734; public supply as a use subset | reported (partial) / permitted / estimated |
+| Panhandle GCD | 8 counties | 2019 | performance standard 1.1 A: 179,451 af metered — one report of ten prints the volume; nine print "Reported to the Board" | metered (flow meters) |
+
+**Checked against the printed tables.** Clearwater's three formations sum to
+its actual total in every year; where the source's own arithmetic slips
+(FY2014's permitted total is 2,000 af off its rows) or its narrative is stale
+(the FY2025 report repeats 2024's sentence under a 2025 table) the store
+records that rather than correcting it. Coastal Plains' use rows sum to its
+year total; the 2013 figure was restated by the District in 2014 and both are
+held; the 2023 workbook's three use blocks that do not reconcile to the
+sheet's own summary column are not stored per use. Panola's 2014 sentence
+reads "by 2014" and is flagged. Nothing below the districts' own subtotals is
+carried: Clearwater's Appendix D (wells by file number and name) and Coastal
+Plains' per-permit rows were read only to the totals the sources print.
+
+**On the line.** The groundwater line now says, after the district's rules
+and fees: *the district's own FY 2025 Annual Report states 3,853 acre-feet
+produced in 2025 (reported by permittees, calendar year, district-wide)
+against 8,196 acre-feet permitted the same year — 47 % of the permitted
+total, which is a fact about permits and reports, not unused water; reported
+production 2013–2025 ran from 2,574 (2015) to 4,433 (2022) acre-feet, median
+3,596 … A district total is not this parcel's share, not water available to a
+buyer and not a sustainable yield; exempt wells sit outside the reported
+figure.*
+
+**Not read, and why.** Post Oak Savannah's annual reports are management-plan
+compliance narratives with no production table (its compliance presentation
+link is dead); Northern Trinity's "water production reports" are the forms;
+Southeast Texas', Cow Creek's and the others' figure lines are fee rates,
+per-capita text or available-production capacity, not pumping. The 12 scans
+(Middle Pecos 5, Brazoria, Reeves, Panola 2019, Clearwater 2) are the next
+OCR pass.
+
+## The six database-only districts, probed (2026-09-22)
+
+Public application configuration, ArcGIS item data and service endpoints
+were read; nothing was logged into and no restriction was worked around.
+
+| district | what the application is | what it serves | obstacle / next action |
+|---|---|---|---|
+| **High Plains UWCD No. 1** | its own ArcGIS server (`gis.hpwd.org`) behind `data.hpwd.org/map` | **observation wells with eleven annual readings each** (depth to water, saturated thickness, method, use; 2016–2026), a 90,901-well inventory with permit status and aquifer, aquifer boundaries, transducers | **acquired** → `district_water_levels.json`; the inventory is counted, never carried (no permit number, well id or location); no allocation volumes are served |
+| **South Plains UWCD** | an ArcGIS instant app over a CSV item the District published | 139 wells, depth to water 2014–2025, coordinates | **acquired** → `district_water_levels.json`; the CSV states no unit, method or aquifer per well and none is inferred |
+| Comal Trinity GCD | an ArcGIS Experience | layers 3 and 5 of TCEQ's Water Well Report Viewer (SDR wells) | locations only, and already held via the SDR database; no district permits or pumping; nothing to acquire here |
+| Hickory UWCD No. 1 | ArcGIS instant apps | one feature layer per year of **rainfall** at the District's gauges | not permits, not levels; a rainfall layer is a candidate for the climate line, not this page |
+| Blanco-Pedernales GCD | a HydrosCloud vendor portal (`/pub/maps/well`) | the map's data route (`/service/v1/getwellreportdata`) **redirects to a login**; the public page is a viewer with no export | blocked at a login — a person may use the viewer; the District is in the to-be-asked set |
+| Middle Trinity GCD | a Halff CMV portal (`mtgcd.halff.com/Map/Public`) | its public services (`gisservices.halff.com`) carry aquifer bore cells, GAM availability and reference layers; the well/permit layers are not among them | no public well or permit service; the District is in the to-be-asked set |
+
+**What the two networks add.** 1,448 wells and 16,013 measured readings, the
+first district-published water-level series in the estate, rolled up per
+county × aquifer over each well's own span (34 roll-ups; Bailey County's 79
+Ogallala wells read a median +5.7 ft of depth to water 2016–2026, Armstrong's
+ten −2.0 ft). On the USGS groundwater line a parcel within 10 km of one of
+these wells is told the well, the distance, the first and last reading, the
+change, the saturated thickness and the county median — measured at that
+well, never the parcel's own water table.
+
+## HGSD and FBSD: the crawler obstacle, and the route around it (2026-09-22)
+
+Both subsidence districts' websites (`hgsubsidence.org`, `fbsubsidence.org`)
+answer **HTTP 406 "Not Acceptable" from Mod_Security** to a fetcher that
+identifies itself as one, while serving the same pages to a browser. That is a
+**crawler obstacle, not an absent dataset**: the locator's SITE_REFUSED is a
+statement about this crawler. No browser identity was borrowed to get past it.
+
+The districts publish their data elsewhere, without login: the ArcGIS Online
+organisation behind their map services holds 88 public items. Two of them are
+the permit-well layers behind the districts' own "Well Radius Report" tools,
+and those are read here.
+
+| what | source | held | is not |
+|---|---|---|---|
+| **HGSD well register** | `HGWells_RR_gdb/FeatureServer/0` (public; data last edited 2026-04-24) | **15,206 wells** with intended use, status (decoded by the service's own domain — operable, plugged, capped, abandoned, void, not drilled, exempt…), year drilled, total depth, first screen, diameter, elevation | a permitted volume or a pumped volume — the layer has neither field |
+| **FBSD well register** | `FBWells_RR_GDB/FeatureServer/0` (public; data last edited 2025-08-07) | **2,774 wells**, the same fields; its permit-term fields are printed blank on every row | an allocation |
+| Regulatory-area withdrawals | `HGSD_Reg_Area_GW_Use_view` (already held, `subsidence.json`) | the district's reported MGD per area per calendar year, 150 area-years | these wells' share |
+
+→ `data/water/subsidence_wells.json` (`build_subsidence_wells.py`): rows
+checked against each service's own count; the District's well number, the
+permittee, the physical address and the case number dropped at the row; 21
+roll-ups (district × regulatory area and district × county, by use and by
+status — counts, never volumes). On the subsidence line a parcel within a mile
+of a registered well is told how many the register places within that mile,
+what they are for, how many are filed operable, and the nearest one's
+construction *as filed* — followed by the sentence that the register says
+which wells and what for, never how much.
+
+**Still not held, and why.** Permitted allocations per permit and per
+regulatory area: the districts' permit database is not published as a dataset
+(a third-party ArcGIS item of 595 City of Houston / Harris County wells,
+"received from HGSD in 2019 July", carries per-well allocations and pumpage
+1976–2019 — a republication by another agency, per-permittee, and not read).
+The Annual Groundwater Report PDFs sit behind the same 406 for this crawler. Next
+action: the records request in `records_requests/water/` asks each district
+for permitted volume by regulatory area and calendar year, in a structured
+export — nothing has been sent.
+
 ## Not done
 
-- Reading the 158 published production reports: a parser per district, none
-  written; the district totals they carry are the next honest source of
-  *pumped* figures outside the Edwards.
-- The six database applications (Blanco-Pedernales, Comal Trinity, Hickory,
-  High Plains, Middle Trinity, South Plains) may expose a feature service;
-  none was probed.
-- HGSD's permitted allocations by regulatory area: the Annual Groundwater
-  Report states use only; the District's permit list is behind a viewer the
-  crawler could not read.
+- **Reading the remaining production reports.** Six districts' reports are
+  datasets (above); 12 scanned reports await OCR (Middle Pecos 5, Brazoria,
+  Reeves, Panola 2019, Clearwater 2); the rest print fees, forms or
+  per-capita text where the crawler saw a figure.
+- **The two districts behind a login or without a public well service**
+  (Blanco-Pedernales, Middle Trinity): to be asked, not worked around.
+- **HGSD's and FBSD's permitted allocations by regulatory area**: the
+  registers above carry no volume; the Annual Groundwater Report states use
+  only; the permit database is not a published dataset. To be asked.

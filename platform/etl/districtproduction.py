@@ -1,0 +1,126 @@
+"""What a groundwater district itself reports was pumped, beside what it
+permits — from data/water/district_production.json (build_district_production.py),
+read at render time from parcel.gcd on the groundwater line.
+
+The district's rules say how much a tract MAY produce; the register (where one
+is held) says how much is issued; this says how much the district's own annual
+report states was actually produced, year by year, and how that sits against
+the permitted total the same report prints. Three figures, three words —
+permitted, reported, estimated — and the line uses the source's own word for
+each.
+
+WHAT IT IS NOT. A district total, over the district's whole area and every
+permittee, in the district's own reporting year. Not this parcel's share, not
+water available to a buyer, not a sustainable yield, and a permitted total
+that exceeds a reported one is a fact about permits and reports, not a stock
+of unused water. Exempt wells are outside the reported figure and appear only
+where the district publishes its own estimate of them, as an estimate.
+"""
+from __future__ import annotations
+
+import functools
+import json
+import os
+import re
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+PATH = os.path.join(ROOT, "data", "water", "district_production.json")
+
+
+@functools.lru_cache(maxsize=1)
+def _load() -> dict:
+    if not os.path.exists(PATH):
+        return {}
+    with open(PATH, encoding="utf-8") as fh:
+        return json.load(fh) or {}
+
+
+def reload() -> None:
+    _load.cache_clear()
+
+
+def meta() -> dict:
+    return _load().get("meta") or {}
+
+
+def _key(s) -> str:
+    s = str(s or "").lower()
+    s = re.sub(r"\b(groundwater|underground|water|conservation|district|county|no\.?\s*\d+|the)\b", " ", s)
+    return re.sub(r"[^a-z]", "", s)
+
+
+def district(name) -> str | None:
+    """The store's district name for a parcel's gcd spelling, or None."""
+    d = _load()
+    k = _key(name)
+    if not k:
+        return None
+    for n in (d.get("districts") or {}):
+        nk = _key(n)
+        if nk == k or (len(k) >= 6 and (k in nk or nk in k)):
+            return n
+    return None
+
+
+def series(name) -> dict | None:
+    n = district(name)
+    if not n:
+        return None
+    obs = [o for o in (_load().get("observations") or []) if o["district"] == n and o["scope"] == "district" and o["category"] == "TOTAL"]
+    by: dict[int, dict] = {}
+    for o in obs:
+        by.setdefault(o["year"], {})[o["measure"]] = o
+    if not by:
+        return None
+    return {"district": n, "years": sorted(by), "by_year": by, "info": (_load().get("districts") or {}).get(n) or {}}
+
+
+def _af(v) -> str:
+    return f"{v:,.0f}" if v is not None else "—"
+
+
+def clause(name) -> str:
+    """'' where nothing is held for this district."""
+    s = series(name)
+    if not s:
+        return ""
+    by, ys = s["by_year"], s["years"]
+    last = ys[-1]
+    rep = (by[last].get("reported_production_af") or {})
+    perm = (by[last].get("permitted_af") or {})
+    if not rep:
+        return ""
+    m = meta()
+    src = rep.get("source") or {}
+    title = src.get("title") or "its annual report"
+    period = rep.get("period") or "calendar year"
+    out = (f"; the district's own {title} states {_af(rep['value_af'])} acre-feet produced in {last} "
+           f"({rep.get('method') or 'as reported'}, {period}, district-wide)")
+    if perm and perm.get("value_af"):
+        out += (f" against {_af(perm['value_af'])} acre-feet permitted the same year — {rep['value_af'] / perm['value_af']:.0%} of the "
+                f"permitted total, which is a fact about permits and reports, not unused water")
+    elif ys and any(by[y].get("permitted_af") for y in ys):
+        py = max(y for y in ys if by[y].get("permitted_af"))
+        out += f" (the latest permitted total the district prints is {py}'s, {_af(by[py]['permitted_af']['value_af'])} acre-feet)"
+    # The run of years, as the district printed them.
+    rs = [(y, by[y]["reported_production_af"]["value_af"]) for y in ys if by[y].get("reported_production_af")]
+    if len(rs) >= 3:
+        vals = [v for _, v in rs]
+        hi = max(rs, key=lambda t: t[1])
+        lo = min(rs, key=lambda t: t[1])
+        out += (f"; reported production {rs[0][0]}–{rs[-1][0]} ran from {_af(lo[1])} ({lo[0]}) to {_af(hi[1])} ({hi[0]}) acre-feet, "
+                f"median {_af(sorted(vals)[len(vals) // 2])}")
+    # Exempt-use estimate, where the district publishes one for the latest year.
+    est = by[last].get("estimated_exempt_use_af")
+    if est:
+        out += (f"; exempt wells the district does not meter it ESTIMATES at {_af(est['value_af'])} acre-feet "
+                f"({est.get('exempt_wells') or '?'} registered exempt wells, a per-capita factor, not a measurement)")
+    # Restatements the store carries for the latest years.
+    rest = [(y, by[y]["reported_production_af"]) for y in ys[-3:] if (by[y].get("reported_production_af") or {}).get("restatements")]
+    if rest:
+        y, o = rest[-1]
+        prev = o["restatements"][0]["value_af"]
+        out += f"; {y}'s figure was restated (an earlier report printed {_af(prev)})"
+    out += (f" (district report read {m.get('retrieved')}). A district total is not this parcel's share, not water available "
+            f"to a buyer and not a sustainable yield; exempt wells sit outside the reported figure")
+    return out

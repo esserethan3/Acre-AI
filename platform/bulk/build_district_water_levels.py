@@ -1,0 +1,328 @@
+#!/usr/bin/env python3
+"""The water-level networks two districts publish through their own public
+services — annual depth to water at every observation well, year by year
+→ data/water/district_water_levels.json.
+
+    python3 platform/bulk/build_district_water_levels.py            # pulls both networks
+    python3 platform/bulk/build_district_water_levels.py --only hpwd
+
+WHAT THIS IS. The locator filed six districts as DATABASE_APP_ONLY. Probing
+the six (2026-09-22) found two that serve their own data through public
+ArcGIS routes with no login, export button or fee:
+
+  HIGH PLAINS UWCD No. 1 (16 counties, Ogallala / Edwards-Trinity / Dockum):
+    gis.hpwd.org/arcgis/rest/services/HalffService/LiveOBSWellsV4_HAIHPWD —
+    1,309 observation wells, each row carrying the District's last eleven
+    annual measurements as wide columns (EY10…EY0 = the measurement year,
+    tDTW = depth to water in feet, tSAT = saturated thickness in feet, the
+    method, the well's water use and the field remark). The District measures
+    in winter; the newest column is the current year's reading.
+    …/LiveAllWellsV2_HAIHPWD — the District's whole well inventory (90,901
+    points with permit status, aquifer, county). Only COUNTS by county,
+    aquifer and status are kept from it.
+
+  SOUTH PLAINS UWCD (Cochran, Hockley, Lubbock (part), Lynn (part)): its
+    ArcGIS instant app is drawn over a CSV item the District published —
+    139 wells, depth to water 2014–2025, with coordinates.
+
+WHAT IS KEPT PER WELL. The state well number (TWDB's public identifier, the
+key the rest of the estate uses), county, aquifer, coordinates, altitude,
+base depth, measuring point, and the year series. WHAT IS NOT: the
+District's internal well id, its permit number, owner or comment fields —
+dropped at the row, listed in the store as dropped.
+
+WHAT A READING IS. A measured depth from the measuring point to water on the
+day the District measured it (method stated: electric line, steel tape…);
+saturated thickness is the District's own arithmetic from its base-of-aquifer
+depth. Neither is a yield, a pumping figure or a permit; a decline is a
+change in the water table at that well, not at any parcel. Records are
+pulled page by page with the service's own count checked against what
+arrived, and a short pull is refused.
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import datetime as _dt
+import io
+import json
+import os
+import re
+import sys
+import time
+import urllib.parse
+import urllib.request
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+OUT = os.path.join(ROOT, "data", "water", "district_water_levels.json")
+UA = "acre-ai water research (urllib; district observation-well networks)"
+HPWD = "https://gis.hpwd.org/arcgis/rest/services/HalffService"
+HPWD_OBS = f"{HPWD}/LiveOBSWellsV4_HAIHPWD/MapServer/1"
+HPWD_ALL = f"{HPWD}/LiveAllWellsV2_HAIHPWD/MapServer/0"
+SPUWCD_ITEM = "https://www.arcgis.com/sharing/rest/content/items/aeb461c276074fcba7d3af87dbeffd7c"
+DROP = ("WellID", "PermitNumber", "DistrictNumber", "ESRI_OID", "GPSUnit", "ObservationStatusID", "AquiferID")
+COMMENT = re.compile(r"^comments", re.I)
+
+
+def _get(url: str, params: dict | None = None, tries: int = 4) -> bytes:
+    if params:
+        url = url + ("&" if "?" in url else "?") + urllib.parse.urlencode(params)
+    last = None
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=120) as r:
+                return r.read()
+        except Exception as e:  # noqa: BLE001
+            last = e
+            time.sleep(2 ** i)
+    raise SystemExit(f"{url[:120]}: {last}")
+
+
+def _count(layer: str, where: str = "1=1") -> int:
+    """The service's own count; an error answer (the server drops a query now
+    and then) is retried with a pause rather than read as a number."""
+    last = None
+    for i in range(6):
+        d = json.loads(_get(f"{layer}/query", {"where": where, "returnCountOnly": "true", "f": "json"}))
+        if "count" in d:
+            return d["count"]
+        last = d
+        time.sleep(1.5 * (i + 1))
+    raise SystemExit(f"{layer} count for {where!r}: {last}")
+
+
+def _pages(layer: str, out_fields: str, where: str = "1=1", page: int = 1000, pause: float = 0.5):
+    """Every feature: by resultOffset where the service pages, otherwise by
+    object-id ranges (the well inventory refuses resultOffset). The caller
+    checks the total against the service's own count."""
+    info = json.loads(_get(layer, {"f": "json"}))
+    oid = info.get("objectIdField") or next((f["name"] for f in info.get("fields", []) if f["type"] == "esriFieldTypeOID"), "OBJECTID")
+    paged = (info.get("advancedQueryCapabilities") or {}).get("supportsPagination", False)
+    if paged:
+        off, ok = 0, True
+        while True:
+            d = json.loads(_get(f"{layer}/query", {"where": where, "outFields": out_fields, "returnGeometry": "false",
+                                                   "resultOffset": off, "resultRecordCount": page, "f": "json"}))
+            if "error" in d:
+                # The well inventory advertises pagination and answers 400 to
+                # it; the id-range route below is what it actually serves.
+                if off == 0:
+                    ok = False
+                    break
+                raise SystemExit(f"{layer}: {d['error']}")
+            feats = d.get("features") or []
+            for f in feats:
+                yield f["attributes"]
+            if not d.get("exceededTransferLimit") and len(feats) < page:
+                return
+            off += len(feats)
+            time.sleep(pause)
+        if ok:
+            return
+    ids = json.loads(_get(f"{layer}/query", {"where": where, "returnIdsOnly": "true", "f": "json"})).get("objectIds") or []
+    ids.sort()
+    for i in range(0, len(ids), page):
+        chunk = ids[i:i + page]
+        d = json.loads(_get(f"{layer}/query", {"where": f"{oid} >= {chunk[0]} AND {oid} <= {chunk[-1]}", "outFields": out_fields,
+                                               "returnGeometry": "false", "f": "json"}))
+        if "error" in d:
+            raise SystemExit(f"{layer}: {d['error']}")
+        for f in d.get("features") or []:
+            yield f["attributes"]
+        time.sleep(pause)
+
+
+def _num(v):
+    try:
+        return float(str(v).replace(",", "")) if v not in (None, "", "N/A") else None
+    except ValueError:
+        return None
+
+
+def hpwd_obs() -> tuple[list[dict], dict]:
+    expected = _count(HPWD_OBS)
+    rows = list(_pages(HPWD_OBS, "*"))
+    if len(rows) != expected:
+        raise SystemExit(f"HPWD observation wells: service counts {expected}, pull returned {len(rows)} — refused")
+    wells, dropped_fields = [], set()
+    years_seen: set[int] = set()
+    for a in rows:
+        series = []
+        for k, v in a.items():
+            m = re.fullmatch(r"EY(\d+)", k)
+            if not m or v in (None, ""):
+                continue
+            i = m.group(1)
+            year = int(str(v))
+            dtw = _num(a.get(f"tDTW{i}") if a.get(f"tDTW{i}") not in (None, "") else a.get(f"tDWT{i}"))
+            sat = _num(a.get(f"tSAT{i}"))
+            series.append({"year": year, "depth_to_water_ft": dtw, "saturated_thickness_ft": sat,
+                           "method": a.get(f"methodYear{i}") or None, "water_use": a.get(f"wateruseYear{i}") or None,
+                           "remark": a.get(f"remarkYear{i}") or None})
+            years_seen.add(year)
+        series.sort(key=lambda s: s["year"])
+        for k in a:
+            if k in DROP or COMMENT.match(k):
+                dropped_fields.add(k)
+        wells.append({"district": "High Plains Underground Water Conservation District No. 1",
+                      "state_well_number": a.get("tStateWellNumber") or a.get("StateWellNumber"),
+                      "county": a.get("County"), "aquifer": a.get("Aquifer"), "lat": a.get("Latitude"), "lon": a.get("Longitude"),
+                      "altitude_ft": a.get("Altitude"), "base_of_aquifer_depth_ft": _num(a.get("BaseDepth") if a.get("BaseDepth") is not None else a.get("tBase")),
+                      "measuring_point_ft": a.get("MeasuringPoint"), "series": series})
+    meta = {"service": HPWD_OBS, "wells": len(wells), "service_count": expected, "years": sorted(years_seen),
+            "dropped_fields": sorted(dropped_fields) + ["commentsYear*"],
+            "measurement": "depth to water below the measuring point, feet; saturated thickness = base-of-aquifer depth − depth to water, the District's arithmetic",
+            "method_field": "as the District recorded it per reading (electric line, steel tape, …)"}
+    return wells, meta
+
+
+def _distinct(layer: str, field: str) -> list[str]:
+    d = json.loads(_get(f"{layer}/query", {"where": "1=1", "outFields": field, "returnDistinctValues": "true",
+                                           "returnGeometry": "false", "f": "json"}))
+    return sorted({(f["attributes"].get(field) or "unstated") for f in d.get("features") or []})
+
+
+def hpwd_inventory() -> dict:
+    """Counts only, asked of the service as counts: the layer answers a count
+    query instantly and a row pull with a server error, so the inventory is
+    read as county × aquifer and county × permit-status counts, each checked
+    against the county's own total."""
+    expected = _count(HPWD_ALL)
+    counties = _distinct(HPWD_ALL, "County")
+    aquifers = _distinct(HPWD_ALL, "Aquifer")
+    statuses = _distinct(HPWD_ALL, "PermitStatus")
+    by: dict[str, dict] = {}
+    total = 0
+    for c in counties:
+        cw = "County IS NULL" if c == "unstated" else f"County = '{c}'"
+        n = _count(HPWD_ALL, cw)
+        total += n
+        d = {"wells": n, "by_aquifer": {}, "by_status": {}, "checks": {}}
+        for aq in aquifers:
+            w = f"{cw} AND " + ("Aquifer IS NULL" if aq == "unstated" else f"Aquifer = '{aq}'")
+            k = _count(HPWD_ALL, w)
+            if k:
+                d["by_aquifer"][aq] = k
+            time.sleep(0.2)
+        for st in statuses:
+            w = f"{cw} AND " + ("PermitStatus IS NULL" if st == "unstated" else f"PermitStatus = '{st}'")
+            k = _count(HPWD_ALL, w)
+            if k:
+                d["by_status"][st] = k
+            time.sleep(0.2)
+        d["checks"] = {"aquifers_sum_to_county": sum(d["by_aquifer"].values()) - n, "statuses_sum_to_county": sum(d["by_status"].values()) - n}
+        by[c] = d
+    if total != expected:
+        raise SystemExit(f"HPWD well inventory: service counts {expected}, county counts sum to {total} — refused")
+    return {"service": HPWD_ALL, "wells": total, "service_count": expected, "by_county": by,
+            "what_this_is": "the District's well inventory counted by county, aquifer and permit status, asked of the service as counts; "
+                            "a count of permitted wells is not a volume and no permit number, well id or location is kept from it"}
+
+
+def spuwcd() -> tuple[list[dict], dict]:
+    item = json.loads(_get(f"{SPUWCD_ITEM}?f=json"))
+    raw = _get(f"{SPUWCD_ITEM}/data").decode("utf-8-sig", "replace")
+    rd = csv.DictReader(io.StringIO(raw))
+    years = sorted(int(h) for h in (rd.fieldnames or []) if re.fullmatch(r"(19|20)\d{2}", h or ""))
+    wells = []
+    zeros = 0
+    for r in rd:
+        series = []
+        for y in years:
+            v = _num(r.get(str(y)))
+            if v is None:
+                continue
+            if v <= 0:
+                # A cell of 0.00 sits where the well was not yet measured (the runs of 0.00 precede the first real reading and
+                # the next reading is 60–110 ft): the District's placeholder for "no reading", kept apart from a measurement.
+                zeros += 1
+                continue
+            series.append({"year": y, "depth_to_water_ft": v, "saturated_thickness_ft": None, "method": None, "water_use": None, "remark": None})
+        wells.append({"district": "South Plains Underground Water Conservation District",
+                      "state_well_number": (r.get("Dist Well Number") or "").strip() or None,
+                      "county": None, "aquifer": "Ogallala (the District's aquifer; the CSV states none per well)",
+                      "lat": _num(r.get("Latitude")), "lon": _num(r.get("Longitude")), "altitude_ft": None,
+                      "base_of_aquifer_depth_ft": None, "measuring_point_ft": None, "series": series})
+    meta = {"item": SPUWCD_ITEM, "title": item.get("title"), "type": item.get("type"), "modified_ms": item.get("modified"),
+            "wells": len(wells), "years": years,
+            "cells_read_as_missing": {"zero": zeros, "rule": "a 0.00 cell is treated as no reading, not a depth of zero: every 0.00 in the file "
+                                                             "precedes a well's first real reading and the next value is tens of feet"},
+            "identifier_note": "'Dist Well Number' is in the state well-number form (24-37-7731) and is kept as such; the CSV carries no county, "
+                               "aquifer or method column, so those are absent, not inferred",
+            "measurement": "the column values are depth-to-water readings in feet by year, per the District's app title '2025 Water levels'; "
+                           "the CSV itself states no unit, and the reading's method and date within the year are not stated"}
+    return wells, meta
+
+
+def build(only: str | None = None) -> dict:
+    wells, parts = [], {}
+    held = {}
+    if only and os.path.exists(OUT):
+        # Rebuilding one source: the other source's rows and its source record are kept from the store as they were.
+        with open(OUT, encoding="utf-8") as fh:
+            held = json.load(fh)
+    if not only or only == "hpwd":
+        w, m = hpwd_obs()
+        wells.extend(w)
+        parts["hpwd_observation_wells"] = m
+        parts["hpwd_well_inventory"] = hpwd_inventory()
+    elif held:
+        wells.extend(x for x in held["wells"] if x["district"].startswith("High Plains"))
+        parts.update({k: v for k, v in held["meta"]["sources"].items() if k.startswith("hpwd")})
+    if not only or only == "spuwcd":
+        w, m = spuwcd()
+        wells.extend(w)
+        parts["spuwcd_water_levels"] = m
+    elif held:
+        wells.extend(x for x in held["wells"] if x["district"].startswith("South Plains"))
+        parts.update({k: v for k, v in held["meta"]["sources"].items() if k.startswith("spuwcd")})
+    # County × aquifer roll-up of the change over each well's own span.
+    roll: dict[str, dict] = {}
+    for w in wells:
+        s = [x for x in w["series"] if x["depth_to_water_ft"] is not None]
+        if len(s) < 2:
+            continue
+        key = f"{w['district'].split()[0]}|{w['county'] or '?'}|{(w['aquifer'] or '?').split(' (')[0]}"
+        r = roll.setdefault(key, {"district": w["district"], "county": w["county"], "aquifer": (w["aquifer"] or "").split(" (")[0],
+                                  "wells": 0, "changes_ft": [], "first_years": [], "last_years": []})
+        r["wells"] += 1
+        r["changes_ft"].append(round(s[-1]["depth_to_water_ft"] - s[0]["depth_to_water_ft"], 2))
+        r["first_years"].append(s[0]["year"])
+        r["last_years"].append(s[-1]["year"])
+    rollup = []
+    for r in roll.values():
+        ch = sorted(r["changes_ft"])
+        rollup.append({"district": r["district"], "county": r["county"], "aquifer": r["aquifer"], "wells": r["wells"],
+                       "median_change_in_depth_to_water_ft": ch[len(ch) // 2], "wells_deeper": sum(1 for c in ch if c > 0),
+                       "wells_shallower": sum(1 for c in ch if c < 0), "span": f"{min(r['first_years'])}–{max(r['last_years'])}",
+                       "sign": "positive = the water table fell (depth to water grew) over each well's own span"})
+    rollup.sort(key=lambda r: (r["district"], r["county"] or "", r["aquifer"]))
+    meta = {"version": "district-water-levels-1", "built": _dt.date.today().isoformat(), "retrieved": _dt.date.today().isoformat(),
+            "sources": parts, "wells": len(wells), "districts": sorted({w["district"] for w in wells}),
+            "readings": sum(len(w["series"]) for w in wells),
+            "is_not": "a measured water level at one well on one day a year — not a yield, not pumping, not a permit, and a change at a "
+                      "well is not a change at any parcel; the county roll-up is a median over the District's own wells",
+            "retention": "state well numbers are TWDB's public keys and are kept; district well ids, permit numbers, owners and comment "
+                         "fields are dropped at the row",
+            "access": "public ArcGIS REST services and a public item, read without login; counts checked against the service's own count"}
+    return {"meta": meta, "rollup": rollup, "wells": wells}
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--only", choices=["hpwd", "spuwcd"])
+    ap.add_argument("--out", default=OUT)
+    a = ap.parse_args()
+    d = build(a.only)
+    with open(a.out, "w", encoding="utf-8") as fh:
+        json.dump(d, fh)
+    m = d["meta"]
+    print(f"{m['wells']:,} wells, {m['readings']:,} readings, {len(d['rollup'])} county×aquifer roll-ups; "
+          f"{m['sources'].get('hpwd_well_inventory', {}).get('wells', 0):,} HPWD inventory wells counted; wrote {a.out} "
+          f"({os.path.getsize(a.out) / 1048576:.2f} MB)")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

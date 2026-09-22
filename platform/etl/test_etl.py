@@ -9267,6 +9267,280 @@ try:
 except SystemExit:
     check(True, "a register with no volume column is refused rather than imported empty")
 
+# ---------------------------------------------------------------- district production: what the districts themselves report was pumped, beside what they permit
+print("\ndistrict production: permitted beside reported beside estimated, from the districts' own reports, with the page")
+import districtproduction as _dpr
+_dpp = os.path.join(_REPO, "data", "water", "district_production.json")
+if os.path.exists(_dpp):
+    with open(_dpp, encoding="utf-8") as _fh:
+        _dpd = json.load(_fh)
+    _dpm, _dpo = _dpd["meta"], _dpd["observations"]
+    _dpx = {(o["district"].split()[0], o["year"], o["scope"], o["category"], o["measure"]): o for o in _dpo}
+    check(_dpm["districts"] >= 6 and all(k in _dpm["measures"] for k in ("permitted_af", "reported_production_af", "estimated_exempt_use_af")),
+          f"six districts and the three measures kept apart ({_dpm['districts']} districts: {_dpm['measures']})")
+    check(all(o.get("source", {}).get("url") and o["source"].get("title") and o.get("method") and o.get("unit_as_printed") and o.get("period") for o in _dpo),
+          "every observation carries its document, title, method, printed unit and period")
+    # Clearwater FY2024, checked against the printed table (page 15): permitted 8,151.57 / actual 3,628.19; Edwards 1,744.79.
+    _c24 = _dpx.get(("Clearwater", 2024, "district", "TOTAL", "reported_production_af"))
+    _c24p = _dpx.get(("Clearwater", 2024, "district", "TOTAL", "permitted_af"))
+    _c24e = _dpx.get(("Clearwater", 2024, "aquifer", "Edwards (BFZ)", "reported_production_af"))
+    check(_c24 and _c24["value_af"] == 3628.19 and _c24["source"]["page"] == 15 and _c24p and _c24p["value_af"] == 8151.57 and _c24e and _c24e["value_af"] == 1744.79,
+          f"Clearwater 2024 reads the printed table: 3,628.19 produced of 8,151.57 permitted, Edwards 1,744.79, on page 15 ({_c24 and _c24['value_af']}, p{_c24 and _c24['source']['page']})")
+    _cw = _dpd["districts"]["Clearwater Underground Water Conservation District"]
+    _cwd = {u["year"]: u for u in _cw["documents_read"]}
+    check(_cw["years"] == list(range(2013, 2026)) and all(abs(_cwd[y]["checks"]["majors_sum_to_total_actual_af"]) <= 0.3 for y in _cwd),
+          "Clearwater 2013–2025: the three formations sum to the district's own actual total in every year")
+    check(_cwd[2014]["checks"]["majors_sum_to_total_permitted_af"] == -2000.0 and _cwd[2025]["narrative"]["agrees_with_table"] is None and "stale" in (_cwd[2025]["narrative"]["note"] or ""),
+          "  the source's own arithmetic slip (FY2014 permitted, 2,000 af) and FY2025's stale narrative are recorded, not corrected")
+    _c24x = _dpx.get(("Clearwater", 2024, "district", "TOTAL", "estimated_exempt_use_af"))
+    check(_c24x and _c24x["value_af"] == 1970.0 and _c24x["exempt_wells"] == 4025 and "estimated" in _c24x["method"],
+          "  the exempt-well figure is the District's estimate, said so, with its well count (1,970 af, 4,025 wells)")
+    check(_dpx.get(("Clearwater", 2024, "aquifer", "Edwards (BFZ)", "transported_out_of_district_af"), {}).get("value_af") == 11.93,
+          "  transport out of the District is its own measure (Edwards 11.93 af in 2024)")
+    # Coastal Plains 2015, checked against the one-page report: permitted 98,648.25 / actual 35,341.03; rice 10,777.66 of 20,458.35.
+    _p15 = _dpx.get(("Coastal", 2015, "district", "TOTAL", "reported_production_af"))
+    _p15p = _dpx.get(("Coastal", 2015, "district", "TOTAL", "permitted_af"))
+    _r15 = _dpx.get(("Coastal", 2015, "use", "Rice", "reported_production_af"))
+    _r15p = _dpx.get(("Coastal", 2015, "use", "Rice", "permitted_af"))
+    check(_p15 and abs(_p15["value_af"] - 35341.03) < 0.01 and _p15p and _p15p["value_af"] == 98648.25 and _r15 and _r15["value_af"] == 10777.66 and _r15p and _r15p["value_af"] == 20458.35,
+          "Coastal Plains 2015 reads the printed page: 35,341.03 used of 98,648.25 permitted; rice 10,777.66 of 20,458.35")
+    _cp = _dpd["districts"]["Coastal Plains Groundwater Conservation District"]
+    check(_cp["years"][0] == 2005 and _cp["years"][-1] == 2023 and any(u["extraction"].startswith("OCR") for u in _cp["documents_read"])
+          and any(u["extraction"] == "workbook" for u in _cp["documents_read"]),
+          "  2005–2023 from text, one OCR'd scan and two workbooks, each document saying how it was read")
+    _p13 = _dpx.get(("Coastal", 2013, "district", "TOTAL", "reported_production_af"))
+    check(_p13 and _p13["value_af"] == 43205.59 and _p13.get("restatements") and _p13["restatements"][0]["value_af"] == 43090.59,
+          "  2013's figure is the District's own restatement (43,205.59), with the 2013 report's 43,090.59 kept beside it")
+    _u23 = next(u for u in _cp["documents_read"] if u["report_year"] == 2023)
+    check(set(_u23["uses_not_stored_because_the_block_subtotal_differs_from_the_sheets_summary"]) == {"Pasture / hay", "Municipal", "Row crop"}
+          and _u23["checks"]["summary_cells_sum_to_grand_total_af"] == 0.0 and _u23["per_permit_rows_seen_and_not_kept"] > 100
+          and not _dpx.get(("Coastal", 2023, "use", "Municipal", "reported_production_af")),
+          "  the 2023 workbook's three unreconciled use blocks are NOT stored per use; its per-permit rows were seen and not kept")
+    _p18 = _dpx.get(("Coastal", 2018, "district", "TOTAL", "reported_production_af"))
+    check(_p18 and _p18["value_af"] == 30803.67, f"  the OCR'd 2018 page agrees with the 2019 report's restatement of 2018 (30,803.67)")
+    # Panola: gallons converted, the printed acre-feet kept beside; 'by 2014' flagged.
+    _n16 = _dpx.get(("Panola", 2016, "district", "TOTAL", "reported_production_af"))
+    check(_n16 and _n16["gallons_as_printed"] == 706910562 and abs(_n16["value_af"] - 2169.4) < 0.1 and _n16["acre_feet_as_printed"] == 2169.0 and _n16["source"]["page"],
+          "Panola 2016: 706,910,562 gallons → 2,169 af, the District's printed 2,169 kept beside, page recorded")
+    _n14 = _dpx.get(("Panola", 2014, "district", "TOTAL", "reported_production_af"))
+    check(_n14 and _n14["sentence_preposition"] == "by" and _n14["wording_note"] and _dpx[("Panola", 2017, "district", "TOTAL", "reported_production_af")]["sentence_preposition"] == "in"
+          and not _dpx[("Panola", 2017, "district", "TOTAL", "reported_production_af")].get("wording_note"),
+          "  2014's sentence reads 'by 2014' and is flagged; 2017's reads 'in' and is not")
+    # Prairielands: the permitted figure enters only where the legend's second number equals the sentence's.
+    _pr = _dpd["districts"]["Prairielands Groundwater Conservation District"]
+    check(_pr["years"] == [2021, 2022, 2023, 2024, 2025] and not _dpx.get(("Prairielands", 2021, "district", "TOTAL", "permitted_af"))
+          and _dpx.get(("Prairielands", 2023, "district", "TOTAL", "permitted_af")) and all(u["checks"].get("legend_second_figure_equals_reported_gallons", True) for u in _pr["documents_read"]),
+          "Prairielands 2021–2025 reported; permitted only from 2023 where the chart legend reconciles to the sentence")
+    # Evergreen: partial reporting is stated on the figure; the public-supply subset is a use figure, not the district total.
+    _e25 = _dpx.get(("Evergreen", 2025, "district", "TOTAL", "reported_production_af"))
+    check(_e25 and _e25["value_af"] == 172594.0 and _e25["permits_reporting_pct"] == 72.3 and "partial" in _e25["method"]
+          and _dpx.get(("Evergreen", 2024, "use", "Public water supply", "reported_production_af"), {}).get("value_af") == 23423.0
+          and _dpx.get(("Evergreen", 2024, "district", "TOTAL", "permitted_af"), {}).get("value_af") == 1000839.0,
+          "Evergreen: 172,594 af reported for 2025 by 72.3% of permits (said), public supply 23,423 as a use figure, 1,000,839 permitted district-wide")
+    _pg = _dpd["districts"]["Panhandle Groundwater Conservation District"]
+    check(_pg["years"] == [2019] and len(_pg["notes"]) == 9 and _dpx[("Panhandle", 2019, "district", "TOTAL", "reported_production_af")]["value_af"] == 179451.0,
+          "Panhandle: one report in ten prints the metered volume (179,451 af); the nine that print 'Reported to the Board' are listed as such")
+    # Retention: nothing below the districts' own subtotals.
+    _js = json.dumps(_dpd)
+    check(not _re.search(r"N2-\d\d-\d{3}[A-Z]?", _js) and "Well Name" not in _js and not _re.search(r"\bCITY OF\b|\bWSC\b|\bLLC\b", _js),
+          "  no well file number, well name or holder reaches the store")
+    check(all(o["scope"] in ("district", "aquifer", "use") for o in _dpo) and all(o["category"] == "TOTAL" for o in _dpo if o["scope"] == "district"),
+          "  every observation is a district total or a source-printed subtotal by aquifer or use")
+    # The clause, and the groundwater line that carries it.
+    _cl = _dpr.clause("Clearwater Underground Water Conservation District")
+    check("states 3,853 acre-feet produced in 2025" in _cl and "against 8,196 acre-feet permitted the same year" in _cl and "47% of the permitted total" in _cl
+          and "not unused water" in _cl and "2013–2025 ran from 2,574 (2015) to 4,433 (2022)" in _cl and "not this parcel's share" in _cl,
+          "the clause states the latest reported and permitted totals, the share, the run of years, and what a district total is not")
+    _cl2 = _dpr.clause("Coastal Plains GCD")
+    check("42,647 acre-feet produced in 2023" in _cl2 and "latest permitted total the district prints is 2022's, 103,151" in _cl2,
+          "  a district whose latest year has no permitted total is given the latest year that has one, named as such")
+    check(_dpr.clause("Hays Trinity GCD") == "" and _dpr.clause(None) == "" and _dpr.district("Evergreen UWCD") == "Evergreen Underground Water Conservation District",
+          "  a district not held gets nothing; a short spelling resolves to the store's name")
+    _gl = _slg.LINES["groundwater"]({"parcel.gcd": "Clearwater Underground Water Conservation District", "parcel.major_aquifer": "Edwards (BFZ)"}) or ""
+    check("the district's own FY 2025 Annual Report states" in _gl and "permits wells" in _gl,
+          "  and the groundwater line carries it after the district's rules and fees")
+    _gl2 = _slg.LINES["groundwater"]({"parcel.gcd": "Hays Trinity Groundwater Conservation District", "parcel.major_aquifer": "Trinity"}) or ""
+    check("states" not in _gl2 or "Annual Report states" not in _gl2, "  and says nothing about production for a district that publishes none")
+    # The verification pass's store: a mark is a mark, and the datasets are fewer than the marks.
+    _prd = os.path.join(_REPO, "data", "water", "production_report_docs.json")
+    if os.path.exists(_prd):
+        with open(_prd, encoding="utf-8") as _fh:
+            _prdd = json.load(_fh)
+        check(_prdd["meta"]["documents"] >= 150 and _prdd["meta"]["findings"].get("HAS_FIGURES", 0) > 0 and "not this one" in _prdd["meta"]["what_has_figures_means"]
+              and _prdd["meta"]["districts_with_a_figure_document"] > _dpm["districts"] - 1,
+              f"the verification store marks {_prdd['meta']['documents']} documents and says a figure mark is not a dataset ({_prdd['meta']['findings']})")
+
+# ---------------------------------------------------------------- district water-level networks: the districts' own observation wells, read from their public services
+print("\ndistrict water levels: High Plains and South Plains observation wells, the nearest well, the county median, and what a reading is not")
+import districtlevels as _dlv
+_dlp = os.path.join(_REPO, "data", "water", "district_water_levels.json")
+if os.path.exists(_dlp):
+    with open(_dlp, encoding="utf-8") as _fh:
+        _dld = json.load(_fh)
+    _dlm, _dlw = _dld["meta"], _dld["wells"]
+    _dlh = [w for w in _dlw if w["district"].startswith("High Plains")]
+    _dls = [w for w in _dlw if w["district"].startswith("South Plains")]
+    check(_dlm["wells"] == len(_dlw) >= 1400 and _dlm["readings"] == sum(len(w["series"]) for w in _dlw) >= 15000 and len(_dlm["districts"]) == 2,
+          f"two districts' networks, {_dlm['wells']} wells and {_dlm['readings']} readings, counted from the rows")
+    _hs = _dlm["sources"]["hpwd_observation_wells"]
+    check(len(_dlh) == _hs["wells"] == _hs["service_count"] and _hs["years"] == list(range(2016, 2027)),
+          f"High Plains: {len(_dlh)} wells equal the service's own count, winter readings 2016–2026")
+    _hy = sorted({s["year"] for w in _dlh for s in w["series"]})
+    check(_hy[0] == 2016 and _hy[-1] == 2026 and all(s["depth_to_water_ft"] is None or 0 < s["depth_to_water_ft"] < 1000 for w in _dlw for s in w["series"]),
+          "  every reading is a depth to water in feet between 0 and 1,000, or missing — never zero for missing")
+    check(all(w["saturated_thickness_ft"] is None or abs(w["saturated_thickness_ft"] - (b - w["depth_to_water_ft"])) < 0.02
+              for h in _dlh if (b := h.get("base_of_aquifer_depth_ft")) for w in h["series"] if w["depth_to_water_ft"] is not None),
+          "  saturated thickness is the District's arithmetic (base of aquifer − depth to water), re-done here")
+    # Retention: the District's own well ids, permit numbers and comment fields never reach the store; TWDB's public state well numbers do.
+    _wk = set()
+    for w in _dlw:
+        _wk.update(w.keys())
+        for s in w["series"]:
+            _wk.update(s.keys())
+    check(not _wk & {"WellID", "PermitNumber", "DistrictNumber", "ESRI_OID", "owner", "Owner", "comments"} and not any(k.startswith("comments") for k in _wk)
+          and "PermitNumber" in _hs["dropped_fields"] and "WellID" in _hs["dropped_fields"] and "remark" in _wk,
+          f"no district well id, permit number, owner or comment field on any row; the dropped fields are named ({sorted(_wk)})")
+    check(all(_re.fullmatch(r"\d{2}-\d{2}-\d{3}[A-Z]?", w["state_well_number"] or "") for w in _dlh),
+          "  High Plains wells carry TWDB's state well number in its public form")
+    # The inventory: counts from the service, never rows, and the county sums are checked against the service.
+    _inv = _dlm["sources"]["hpwd_well_inventory"]
+    check(_inv["wells"] == _inv["service_count"] >= 90000 and len(_inv["by_county"]) == 16
+          and sum(c["wells"] for c in _inv["by_county"].values()) == _inv["wells"]
+          and all(c["checks"]["aquifers_sum_to_county"] == 0 and c["checks"]["statuses_sum_to_county"] == 0 for c in _inv["by_county"].values())
+          and _inv["by_county"]["Lubbock"]["wells"] == 10741,
+          f"the inventory is {_inv['wells']} registered wells by county × aquifer × status from count queries; sixteen counties sum to the service's count")
+    # South Plains: a CSV item, 139 wells, nothing inferred.
+    _ss = _dlm["sources"]["spuwcd_water_levels"] if "spuwcd_water_levels" in _dlm["sources"] else next(v for k, v in _dlm["sources"].items() if "spuwcd" in k or "south_plains" in k)
+    _sy = sorted({s["year"] for w in _dls for s in w["series"]})
+    check(len(_dls) == 139 and _sy[0] == 2014 and _sy[-1] == 2025 and all(s["method"] is None and s["water_use"] is None and s["saturated_thickness_ft"] is None for w in _dls for s in w["series"])
+          and all("the CSV states none per well" in (w.get("aquifer") or "") for w in _dls),
+          "South Plains: 139 wells 2014–2025 from the District's item; no method, use or thickness is invented, and the aquifer is labelled as the District's, not the row's")
+    # Nearest well, the clause, and the roll-up.
+    _nl = _dlv.nearest(33.58, -101.85)
+    check(_nl and _nl["well"]["state_well_number"] == "23-26-207" and _nl["well"]["county"] == "Lubbock" and 2.5 < _nl["km"] < 5.5 and _nl["readings"] == 11
+          and _nl["first"]["year"] == 2016 and _nl["last"]["year"] == 2026,
+          "a Lubbock point finds the District's well 23-26-207 within 5 km, with its first and last winter readings")
+    _cl = _dlv.clause(33.58, -101.85)
+    check("High Plains UWCD's own observation well 23-26-207 (Ogallala), 2.6 mi away, read depth to water 60.5 ft in 2016 and 64.1 ft in 2026" in _cl
+          and "the water table there fell 3.6 ft over 11 winter readings" in _cl and "saturated thickness 57 → 54 ft" in _cl
+          and "across the District's 93 Ogallala wells in Lubbock County the median change 2016–2026 is" in _cl
+          and "not the water table under this parcel, not a yield and not a pumping figure" in _cl and "(electric line" in _cl,
+          "  the clause names the well, the distance, both dates and depths, the direction, the county median, and what a reading is not")
+    check(_dlv.clause(29.76, -95.37) == "" and _dlv.clause(None, None) == "" and _dlv.nearest("x", "y") is None,
+          "  a Houston point, no coordinates or bad coordinates get nothing")
+    _ro = _dlv.rollup("High Plains Underground Water Conservation District No. 1", "Bailey", "Ogallala")
+    check(_ro and _ro["wells"] == 79 and _ro["wells_deeper"] + _ro["wells_shallower"] <= _ro["wells"] and _ro["median_change_in_depth_to_water_ft"] > 0
+          and "positive = the water table fell" in _ro["sign"] and _dlv.rollup("High Plains Underground Water Conservation District No. 1", "Harris", "Ogallala") is None,
+          f"Bailey County Ogallala roll-up: 79 of the District's wells, median change +{_ro['median_change_in_depth_to_water_ft']} ft, sign convention stated")
+    _ugl_hp = _slg.LINES["usgs_groundwater"]({"location.lat": 33.58, "location.lon": -101.85}) or ""
+    check(_ugl_hp.startswith("USGS groundwater:") and "no USGS-measured groundwater site within 2 mi" in _ugl_hp and "High Plains UWCD's own observation well 23-26-207" in _ugl_hp,
+          "  the groundwater-level line keeps the USGS absence AND adds the District's own well, each named for what it is")
+    _ugl_h = _slg.LINES["usgs_groundwater"]({"location.lat": 29.76, "location.lon": -95.37}) or ""
+    check("observation well" not in _ugl_h and _slg.LINES["usgs_groundwater"]({}) is None,
+          "  a Houston point gets the USGS line alone; no coordinates, no line")
+    check("not a yield" in _dlm["is_not"] and "permit numbers" in _dlm["retention"] and "without login" in _dlm["access"],
+          "the store says what a reading is not, what was dropped, and that access was public")
+
+# ---------------------------------------------------------------- subsidence-district well registers: which wells and what for, never how much
+print("\nsubsidence wells: HGSD's and FBSD's own permit-well layers, the register within a mile, and the sentence that it carries no volume")
+import subsidencewells as _swl
+_swp = os.path.join(_REPO, "data", "water", "subsidence_wells.json")
+if os.path.exists(_swp):
+    with open(_swp, encoding="utf-8") as _fh:
+        _swd = json.load(_fh)
+    _swm, _sww = _swd["meta"], _swd["wells"]
+    _swh = [w for w in _sww if w["district"].startswith("Harris")]
+    _swf = [w for w in _sww if w["district"].startswith("Fort Bend")]
+    check(_swm["wells"] == len(_sww) >= 17000 and len(_swh) == _swm["sources"]["Harris-Galveston Subsidence District"]["service_count"]
+          and len(_swf) == _swm["sources"]["Fort Bend Subsidence District"]["service_count"] and _swm["unlocated"] == 0,
+          f"{_swm['wells']:,} registered wells, each district's rows equal to its service's own count, every one located")
+    check(all(s.get("data_last_edited") and s.get("status_codes", {}).get("P") == "Plugged" and s["status_codes"].get("O") == "Operable"
+              for s in _swm["sources"].values()),
+          "each layer's own last-edited date is kept and the status codes are the service's domain (P = Plugged, O = Operable), not a guess")
+    # Retention: no well number, permittee, address or case number on any row; no volume field exists.
+    _swk = set()
+    for w in _sww:
+        _swk.update(w.keys())
+    check(not _swk & {"WellNo", "wellno", "Permittee", "permittee", "PhysicalAddress", "physicaladdress", "case_number", "OBJECTID", "objectid"}
+          and not any("volume" in k or "alloc" in k or "pump" in k for k in _swk)
+          and "WellNo" in _swm["sources"]["Harris-Galveston Subsidence District"]["dropped_fields"],
+          f"no well number, permittee, address, case number or any volume on any row ({sorted(_swk)})")
+    check(all(w["status"] is None or w["status"] in _swm["sources"][w["district"]]["status_codes"].values() for w in _sww)
+          and all(w.get("total_depth_ft") is None or w["total_depth_ft"] > 0 for w in _sww),
+          "  every status is one the service defines; a printed 0 ft depth is missing, not a depth")
+    _swu = set(w["intended_use"] for w in _sww if w["intended_use"])
+    check("Lake/Pond/Pool" in _swu and "Commercial/Domestic" in _swu and not any(" - used" in u for u in _swu)
+          and any(" - used to fill" in (w.get("intended_use_as_printed") or "") for w in _sww),
+          "  the use label is the domain's short name even where a row's spelling differs from the domain; the printed value is kept beside it")
+    # Roll-ups are counts by area and county.
+    _swr = _swd["rollups"]
+    _sw3 = next((r for r in _swr if r["district"].startswith("Harris") and r["scope"] == "regulatory area" and r["name"] == "Area 3"), None)
+    check(_sw3 and _sw3["wells"] >= 10000 and sum(_sw3["by_intended_use"].values()) == _sw3["wells"] == sum(_sw3["by_status"].values())
+          and _swl.rollup("Fort Bend Subsidence District", "county", "Fort Bend") and not any("mgd" in k or "af" in k for r in _swr for k in r),
+          f"Area 3's roll-up is {_sw3['wells'] if _sw3 else 0:,} wells whose use and status counts each sum to the total; no roll-up carries a volume")
+    # The register within a mile, and the clause.
+    _swn = _swl.within(29.76, -95.37)
+    check(_swn and len(_swn) >= 10 and _swn[0][0] <= _swn[-1][0] and _swn[0][1]["district"].startswith("Harris") and _swn[0][0] < 0.5,
+          "a downtown Houston point finds a dozen or more registered wells within a mile, nearest first")
+    _swc = _swl.clause(29.76, -95.37)
+    check("the HGSD's own well register (its permit-well layer, last edited 2026-" in _swc and "wells within 1 mi —" in _swc and "filed operable" in _swc
+          and "nearest 0." in _swc and "as filed)" in _swc and "across the whole of Area 2" in _swc
+          and "carries no permitted volume and no pumping" in _swc and "not these wells' share" in _swc and "not a capacity or a yield" in _swc,
+          "  the clause counts the wells, names their uses and statuses, the nearest one's construction as filed, the area's register, and what it is not")
+    check(_swl.clause(33.58, -101.85) == "" and _swl.clause(None, None) == "" and _swl.within("x", 1) == [],
+          "  a Lubbock point, no coordinates or bad coordinates get nothing")
+    _swl2 = _slg.LINES["subsidence"]({"location.lat": 29.76, "location.lon": -95.37, "parcel.county": "Harris"}) or ""
+    check(_swl2.startswith("subsidence:") and "regulates groundwater withdrawal" in _swl2 and "before relying on either. The HGSD's own well register" in _swl2
+          and "MGD of groundwater withdrawn across the whole of" in _swl2,
+          "  the subsidence line keeps the area rule and the area's reported MGD, then adds the register as a sentence of its own")
+    _swl3 = _slg.LINES["subsidence"]({"location.lat": 33.58, "location.lon": -101.85, "parcel.county": "Lubbock"})
+    check(_swl3 is None, "  a Lubbock point has no subsidence line at all")
+    check("406" in _swm["why_this_route"] and "not an absent dataset" in _swm["why_this_route"] and "no permitted volume" in _swm["is_not"]
+          and "without login" in _swm["access"],
+          "the store records the website's 406 as a crawler obstacle, the public route taken, and that no volume exists to infer")
+
+# ---------------------------------------------------------------- district records-request queue: one letter per authority, readiness tracked, nothing sent
+print("\ndistrict request queue: the letters exist, say what is held and what is asked, carry no officer, and none has been sent")
+_drq = os.path.join(_REPO, "data", "water", "district_request_queue.json")
+if os.path.exists(_drq):
+    with open(_drq, encoding="utf-8") as _fh:
+        _drqd = json.load(_fh)
+    _drm, _drr = _drqd["meta"], _drqd["requests"]
+    with open(os.path.join(_REPO, "data", "water", "district_permit_registers.json"), encoding="utf-8") as _fh:
+        _drl = json.load(_fh)["districts"]
+    _ask = {n for n, r in _drl.items() if r["finding"] in ("REACHED_NO_PERMIT_RECORD", "SITE_REFUSED", "SITE_UNREACHABLE", "NO_WEBSITE", "DATABASE_APP_ONLY")}
+    check(_drm["requests"] == len(_drr) == len(_ask) and {r["district"] for r in _drr} == _ask and _drm["sent"] == 0 and not any(r["sent"] for r in _drr),
+          f"{_drm['requests']} letters, one per authority the locator could not read a record from, and none sent")
+    check(all(r["readiness"] in ("READY_TO_SEND", "NEEDS_HUMAN_LOOK_FIRST", "NEEDS_CONTACT_ROUTE", "NARROWED") for r in _drr)
+          and all(r["readiness"] == "READY_TO_SEND" for r in _drr if r["finding"] == "REACHED_NO_PERMIT_RECORD" and r["district"] not in ("Harris-Galveston Subsidence District", "Fort Bend Subsidence District"))
+          and all(r["readiness"] == "NEEDS_CONTACT_ROUTE" for r in _drr if r["finding"] == "NO_WEBSITE")
+          and all(r["readiness"] == "NARROWED" for r in _drr if r["finding"] == "DATABASE_APP_ONLY" or r["district"].endswith("Subsidence District")),
+          "  readiness follows the finding: reached → ready, no website → contact route, refused/unreachable → a person looks first, served in part → narrowed")
+    _hg = next(r for r in _drr if r["district"] == "Harris-Galveston Subsidence District")
+    check("15,206 wells" in _hg["already_held"] and "permitted groundwater volume by regulatory area" in _hg["ask"] and "406" in _hg["ask"],
+          "  HGSD's letter says the register is held and asks only for permitted volume by area and the report the 406 hides")
+    _hp = next(r for r in _drr if r["district"].startswith("High Plains"))
+    check("water levels 2016–2026" in _hp["already_held"] and "permit register" in _hp["ask"], "  High Plains' letter does not ask for the water levels it already serves")
+    # Every letter exists, carries the quote-first clause, the placeholders, and no officer's name.
+    _missing, _bad = [], []
+    for r in _drr:
+        _lp = os.path.join(_REPO, r["letter"])
+        if not os.path.exists(_lp):
+            _missing.append(r["district"])
+            continue
+        with open(_lp, encoding="utf-8") as _fh:
+            _lt = _fh.read()
+        if not ("552.2615" in _lt and "{REQUESTER NAME}" in _lt and "NOT SENT" in _lt and r["district"] in _lt and "Readiness: " + r["readiness"] in _lt
+                and "stores no officer's name or address" in _lt and "no holder's name,\npermit number or individual volume will be published" in _lt):
+            _bad.append(r["district"])
+    check(not _missing and not _bad, f"every letter exists, asks for the estimate first, keeps the requester placeholders and stores no officer ({len(_missing)} missing, {len(_bad)} short)")
+    with open(os.path.join(_REPO, _hg["letter"]), encoding="utf-8") as _fh:
+        _hgl = _fh.read()
+    check("Chapter 36" not in _hgl and "Special District Local Laws Code" in _hgl and "WHAT THIS REQUEST DOES NOT COVER" in _hgl,
+          "  a subsidence district is asked under its own enabling act, and told what is not being asked for")
+    check("nothing is sent" in json.dumps(_drm).lower() or "person's decision" in _drm["nothing_sent"],
+          "  the store says sending is a person's decision")
+
 # ---------------------------------------------------------------- state water plan cycles: the 2027 workbook roll-up beside the 2022 plan, said as a cycle
 print("build_swp_workbook.summarize / waterplan.cycle / the 2027 clause of the water-plan line")
 import tempfile as _tfsw, json as _jsw                                  # noqa: E402

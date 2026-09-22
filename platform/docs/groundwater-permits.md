@@ -794,6 +794,24 @@ plus-exempt demand of 12,942 af in 2025, and the Middle and Lower Trinity
 monitor-well averages against the 2008 baseline) — a district-level
 planning figure that belongs beside the DFC store, not in production.
 
+
+## Gonzales County UWCD: the map page its website now links (2026-09-22, later)
+
+Batch 10 listed GonzalesUWCD_Wells_PROD as not read: no public page of the
+District's loaded it and no layer was labelled Public. A re-probe of the
+four districts in that position found the District's own website
+(gcuwcd.org) now linking gcuwcd.halff.com/Map/Public, whose page loads
+layers 0–8 of that service. Its 'Wells For Search' layer (5,964 rows, the
+decoded words for type, status, aquifer, county and use) is read into the
+register store as source `gonzales`, like the other Halff-hosted
+districts; owner, operator, driller, address, parcel and name fields are
+dropped at the row. The service's 'Wells with Water Levels' (16,438) and
+'Wells with Water Quality' (3,590) layers carry ids and positions only —
+the readings behind the dashboard's charts are not served — and are not
+read; its 'Permitted Wells' layer (85 rows: ids and a permit id) carries
+no volume. Brazos Valley, Hemphill and Presidio still link no public page
+and stay listed as not read.
+
 ## Not done
 
 - **Reading the remaining production reports.** Seven districts' reports or
@@ -807,7 +825,7 @@ planning figure that belongs beside the DFC store, not in production.
   District remains on the request queue. Prairielands' own register is now
   read from its dashboard's service.
 - **The five Halff-hosted services with no public page or Public label**
-  (Brazos Valley, Gonzales, Hemphill, Presidio, GMA 4): listed as not read;
+  (Brazos Valley, Hemphill, Presidio, GMA 4; Gonzales was read on 2026-09-22 once its website linked a public map page): listed as not read;
   re-checked for a public page each quarter, and the districts asked.
 - **The two districts behind a login or without a public well service**
   (Blanco-Pedernales, Middle Trinity): to be asked, not worked around.

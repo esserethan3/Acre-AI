@@ -111,6 +111,8 @@ SOURCES = {
                  "evidence": "the service's own 'Wells for Search public' layer (7), the District's public variant of its register (1,182 of 1,185 rows; the three it holds back are not on it)"},
     "brush_country": {"district": "Brush Country Groundwater Conservation District", "gms": True, "layer": "https://gisservices.halff.com/ags/rest/services/BrushCountryGCD/BrushCountryGCD_Wells_Prod_Public/MapServer/3",
                       "evidence": "a service the District labelled Public (BrushCountryGCD_Wells_Prod_Public), loaded by brushcountrygcd.halff.com/Map/Public"},
+    "gonzales": {"district": "Gonzales County Underground Water Conservation District", "gms": True, "layer": "https://gisservices.halff.com/ags/rest/services/GonzalesUWCD/GonzalesUWCD_Wells_PROD/MapServer/6",
+                 "evidence": "loaded by the District's public map page gcuwcd.halff.com/Map/Public (its 'Wells For Search' layer, 5,964 rows), which the District's own website (gcuwcd.org) links — the link was found on a re-probe on 2026-09-22; the service's 'Wells with Water Levels' (16,438) and 'Wells with Water Quality' (3,590) layers carry positions and ids only, no readings, and are not read"},
     "cow_creek": {"district": "Cow Creek Groundwater Conservation District", "gms": True, "layer": "https://gisservices.halff.com/ags/rest/services/CowCreekGCD/CowCreekGCD_Wells_PROD/MapServer/3",
                   "evidence": "loaded by the District's public map page cowcreekgcd.halff.com/Map/Public"},
     "duval": {"district": "Duval County Groundwater Conservation District", "gms": True, "layer": "https://gisservices.halff.com/ags/rest/services/DuvalGCD/DuvalGCD_Wells_Prod/MapServer/5",
@@ -209,7 +211,6 @@ SOURCES = {
 # labelled none of them Public. They are listed so the refusal is visible beside the reads.
 NOT_READ = {
     "Brazos Valley Groundwater Conservation District": "BVGCD_NextGen_Wells_Prod (7,823 rows) — the District's website links no dashboard and no service is labelled Public",
-    "Gonzales County Underground Water Conservation District": "GonzalesUWCD_Wells_PROD (5,964 rows; layers named 'Wells with Water Levels' 16,438 and 'Wells with Water Quality' 3,590 carry positions only) — no public page found, none labelled Public",
     "Hemphill County Underground Water Conservation District": "HemphillGCD_Wells_PROD (2,228 rows, a Confidential flag and a WaterLevelProgram field) — no public page found, none labelled Public",
     "Presidio County Underground Water Conservation District": "GMSPresidio/Presidio_Wells_PROD (916 rows) — no public page found, none labelled Public",
     "GMA 4 (a joint layer of several districts)": "GMA4_Wells_PROD (3,040 rows with a HasWaterLevels flag) — a groundwater management area's compilation, not a district's publication; the districts' own services are read instead",
@@ -493,6 +494,18 @@ GMS_DROP = ["Id", "OBJECTID", "ESRI_OID", "DistrictId", "DistrictIdStr", "WellDi
             "Comment", "Registrant", "RegistrantId", "ProductionRateEquipped", "Confidential"]
 
 
+def _condense_notes(notes: Counter, keep: int = 12) -> dict:
+    """The state-well-number notes as a dict; where a layer prints hundreds of distinct non-state values (Gonzales prints
+    its own well ids in TwdbSwn), the most common are kept and the rest counted under one key."""
+    if len(notes) <= keep:
+        return dict(notes)
+    top = notes.most_common(keep)
+    rest = sum(n for k, n in notes.items() if k not in dict(top))
+    out = dict(top)
+    out[f"…and {len(notes) - keep} other non-state values printed, {rest} rows in all"] = rest
+    return out
+
+
 def halff_gms(spec: dict) -> tuple[list[dict], dict]:
     feats, info, expected = _rows(spec["layer"])
     names = [f["name"] for f in info.get("fields") or []]
@@ -555,7 +568,7 @@ def halff_gms(spec: dict) -> tuple[list[dict], dict]:
             "public_evidence": spec["evidence"], "service_count": expected, "rows_read": len(feats), "wells_carried": len(rows),
             "confidential_rows_counted_not_carried": confidential if conf_field else "the layer carries no Confidential field",
             "data_last_edited": _edit(info), "document_title": spec.get("doc"), "dropped_fields": [n for n in names if n in GMS_DROP],
-            "fields_not_mapped": unmapped, "state_well_number_notes": dict(swn_notes),
+            "fields_not_mapped": unmapped, "state_well_number_notes": _condense_notes(swn_notes),
             "units": "not stated by the service; the field names imply feet (Depth, StaticLevel, PumpDepth, Elevation, CasingHeight), inches (CasingSize) and gallons per minute "
                      "(MaxCapacity, PumpCapacity, ProductionRate); PumpSize's unit is not implied and is kept as printed",
             "carries_no_volume": "no permitted-volume and no pumped-volume field; a ProductionRate is a rate filed with the well, not a metered volume"}

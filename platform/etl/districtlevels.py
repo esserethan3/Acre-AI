@@ -200,7 +200,7 @@ def clause(lat, lon) -> str:
                 f"is {'+' if r['median_change_in_depth_to_water_ft'] > 0 else ''}{r['median_change_in_depth_to_water_ft']:.1f} ft of depth to water "
                 f"({r['wells_deeper']} deeper, {r['wells_shallower']} shallower)")
     out += (f" (district network read {meta().get('retrieved')}). "
-            + ("A year's median is the middle of the depths to water the District's annual report tabulates for that well (its quarterly measurements, daily at the wells TWDB records), not a measurement on a named day — " if quarterly
+            + ("A year's median is the middle of the depths to water the District's annual report tabulates for that well (its quarterly measurements and, at the wells it or TWDB monitors continuously, daily rows), not a measurement on a named day — " if quarterly
                else "A year's median is the middle of that well's monthly depths to water as the District's report prints them, not a measurement on a named day — " if monthly and w.get("altitude_ft") is None
                else "A year's median is the middle of that well's monthly static levels as the District's sheet prints them (depth from the sheet's surface elevation), not a measurement on a named day — " if monthly
                else "A year's median is the middle of that well's telemetered readings, not a measurement on a named day — " if telemetry

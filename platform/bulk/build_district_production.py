@@ -493,14 +493,15 @@ def read_panola() -> tuple[list[dict], list[dict], list[str]]:
         # "in 2014" and "by 2014" are not the same claim; the sentence's own
         # preposition is kept so a cumulative reading is not passed off as a year.
         prep = re.search(r"\b(in|by|for)\s+" + str(year), m.group(0))
-        out.append(obs(PAN, year, "district", "TOTAL", "reported_production_af", af, "reported by permittees (production reports)", "gallons, converted", src,
+        how = " — read by OCR from a scan" if rec.get("ocr") else ""
+        out.append(obs(PAN, year, "district", "TOTAL", "reported_production_af", af, "reported by permittees (production reports)" + how, "gallons, converted", src,
                        gallons_as_printed=gal, acre_feet_as_printed=af_printed, sentence_preposition=prep.group(1) if prep else None,
                        wording_note=("the sentence reads 'by " + str(year) + "', not 'in'; the figure is several times its neighbours and may be cumulative or "
                                      "mis-stated — kept as printed, flagged") if prep and prep.group(1) == "by" else None))
         pm = re.search(r"permitted out a total of ([\d,]{7,}) gallons or ([\d,]+) acre[- ]?feet", text, re.I) or \
              re.search(r"total actual permitted use was ([\d,]{7,}) gallons \(([\d,]+) acre[- ]?feet\) for (\d{4})", text, re.I)
         if pm:
-            out.append(obs(PAN, year, "district", "TOTAL", "permitted_af", round(_fx(pm.group(1)) / GAL_PER_AF, 1), "permitted (district permits in force)", "gallons, converted", src,
+            out.append(obs(PAN, year, "district", "TOTAL", "permitted_af", round(_fx(pm.group(1)) / GAL_PER_AF, 1), "permitted (district permits in force)" + how, "gallons, converted", src,
                            gallons_as_printed=_fx(pm.group(1)), acre_feet_as_printed=_f(pm.group(2))))
         used.append({"label": rec["label"], "url": rec["url"], "doc_id": rec["doc_id"], "year": year, "page": pg,
                      "checks": {"printed_af_vs_converted_af": round((af_printed or af) - af, 1) if af_printed else None}})

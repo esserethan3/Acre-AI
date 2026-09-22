@@ -300,6 +300,28 @@ states the year's reported pumping as two semi-annual gallon totals and their
 sum, 3,667,024,637 gallons ≈ 11,254 acre-feet, and is read as one more
 district-year.
 
+**Panhandle GCD's observation-well network.** The catalogue probe (below)
+found the District's own Public Map feature service on ArcGIS Online, public
+without login and edited 2026-08-12. Its "District Observation Well Network"
+layer carries **765 wells with one depth-to-water column a year, 2015–2026**,
+served as negative numbers (depth below land surface; stored positive, the
+convention recorded) under TWDB state well numbers with the leading zero
+dropped (the District's telemetry layer links the same numbers to
+waterdatafortexas.org). `build_district_water_levels.py --only pgcd` adds it
+as a fourth network — the store now holds **2,224 wells and 24,282 year
+rows across four districts** — and counts the District's 15,387-well register
+by county, status and primary use without carrying a row. Armstrong County's
+25 Ogallala wells read a median +8.5 ft of depth to water 2015–2026.
+
+**Panola 2019 and Reeves.** Panola's OCR'd 2019 Annual Report prints the
+same sentence the text-layer years do, so the District's series is now
+unbroken 2013–2024 (the 2019 method names the OCR). Reeves County GCD's
+Annual Report prints the year's permit approvals ("10,507 AF allotted" to
+historic-use applications, "8,584 AF" to operating permits) and no
+production figure: those are volumes granted in a year, not a register total
+and not pumping, and are not stored. Middle Pecos's 2023 report answered no
+bytes at its URL and stays SCAN_NEEDS_OCR.
+
 **Middle Pecos GCD** (Pecos County — one of the heaviest-pumped counties in
 the state). Its annual manager's reports are scans of a dashboard, and the
 dashboard itself is public: `mpgcd.halff.com` serves, without login, the
@@ -322,6 +344,37 @@ County parcel now states the district's reported production year by year
 (2011's 136,393 acre-feet the high, 2007's 72,880 the low), and the USGS
 groundwater line adds the nearest telemetered monitor well's yearly medians,
 said to be medians and not readings on a named day.
+
+## The ArcGIS Online catalogue, searched for every authority (2026-09-22)
+
+The route on which four networks and two registers were found — a public
+feature service behind a map the district's site embeds — had never been
+searched as such. `probe_district_agol.py` asks the public catalogue for
+items naming each of the 101 authorities (its distinctive words, or its
+whole short name where it has none), keeps the public feature services and
+CSV items whose own extent touches Texas, reads every layer's fields, and
+classifies each layer BY ITS FIELD NAMES — WATER_LEVELS, PRODUCTION,
+PERMITS, WELLS_ONLY, OTHER — with the item's owner beside it, so a third
+party's republication or a consultant's unrelated project is visible as such.
+A class is a reading of names: it says a layer may carry the record.
+→ `data/water/district_agol_probe.json`.
+
+| result | count |
+|---|---:|
+| authorities searched | 101 |
+| authorities with a kept item | 15 |
+| layers classified | 309, in 15 districts |
+| districts with a layer read as water levels | 3 (Panhandle — real, acquired; Edwards Aquifer Authority — a stream gain-loss study's observation table, 0 rows; Mesa UWCD — a consultant's Colorado project whose extent passes the box test, kept with its owner as the noise it is) |
+| districts with a layer read as production or permits | Edwards Aquifer Authority (a one-feature "WeelsDB" with entity names, not read), Kinney County GCD (111 static wells and rain gauges with a "Permitted" flag and owner names — a lead, not imported), Prairielands GCD (105 well points from a consultant, a register with names — a lead) |
+
+**What it yielded.** Panhandle GCD's observation-well network (above) — the
+one district-published water-level series the website crawl had no way to
+see, because the site embeds a map and names no file. Everything else the
+catalogue holds under a district's name is boundaries, precincts, aquifer
+surfaces, or the subsidence districts' own layers already read. The probe
+re-runs cheaply (layers already described are reused by item id and
+re-judged) and belongs in the acquisition loop whenever a district is asked
+or answers.
 
 ## Not done
 

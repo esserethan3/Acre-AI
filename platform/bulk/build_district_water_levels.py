@@ -315,6 +315,66 @@ def mpgcd() -> tuple[list[dict], dict]:
     return wells, meta
 
 
+PGCD_SVC = "https://services6.arcgis.com/ChPzgnxamp2bOR3G/arcgis/rest/services/Panhandle_GCD_Public_Map_08_12_2026_v2_WFL1/FeatureServer"
+PGCD_OBS = f"{PGCD_SVC}/76"
+PGCD_ALL = f"{PGCD_SVC}/78"
+PGCD_ITEM = "https://www.arcgis.com/sharing/rest/content/items/edb689842c6d44158f72a494d24bead0"
+
+
+def pgcd() -> tuple[list[dict], dict]:
+    """Panhandle GCD's observation-well network, from the public feature
+    service behind its Public Map (ArcGIS Online, no login): 765 wells with
+    one depth-to-water column a year, DTW_2015 … DTW_2026, served as negative
+    numbers (depth below land surface) and kept here as positive depths, the
+    sign convention recorded. Well_Number is TWDB's state well number with its
+    leading zero dropped (the District's telemetry layer links the same
+    numbers to waterdatafortexas.org), and is kept zero-padded. The 15,387-well
+    "All District Wells" layer is counted by county × status × primary use and
+    not carried: a count of wells is not a volume."""
+    info = json.loads(_get(PGCD_OBS, {"f": "json"}))
+    years = sorted(int(f["name"][4:]) for f in info.get("fields", []) if re.fullmatch(r"DTW_\d{4}", f["name"]))
+    expected = _count(PGCD_OBS)
+    wells = []
+    for a in _pages(PGCD_OBS, "*", page=1000):
+        series = []
+        for y in years:
+            v = _num(a.get(f"DTW_{y}"))
+            if v is None or v == 0:
+                continue  # a blank or 0 cell is no reading, not a depth of zero
+            series.append({"year": y, "depth_to_water_ft": round(abs(v), 2), "saturated_thickness_ft": None, "method": None, "water_use": None, "remark": None})
+        swn = a.get("Well_Number")
+        swn = str(int(swn)).zfill(7) if swn not in (None, "") else None
+        aq = (a.get("Aquifer") or "").replace(" Formation", "").strip() or None
+        wells.append({"district": "Panhandle Groundwater Conservation District", "state_well_number": swn, "county": a.get("Well_County"),
+                      "aquifer": aq, "lat": _num(a.get("Latitude")), "lon": _num(a.get("Longitude")), "altitude_ft": _num(a.get("Well_Elevation")),
+                      "base_of_aquifer_depth_ft": None, "measuring_point_ft": None, "series": series})
+    if len(wells) != expected:
+        raise SystemExit(f"PGCD observation wells: service counts {expected}, {len(wells)} rows read — refused")
+    # The register, counted.
+    inv_expected = _count(PGCD_ALL)
+    by: dict[str, dict] = {}
+    n = 0
+    for a in _pages(PGCD_ALL, "County,Well_Status,Primary_Use", page=2000):
+        n += 1
+        c = by.setdefault(a.get("County") or "unstated", {"wells": 0, "by_status": {}, "by_use": {}})
+        c["wells"] += 1
+        c["by_status"][a.get("Well_Status") or "unstated"] = c["by_status"].get(a.get("Well_Status") or "unstated", 0) + 1
+        c["by_use"][a.get("Primary_Use") or "unstated"] = c["by_use"].get(a.get("Primary_Use") or "unstated", 0) + 1
+    if n != inv_expected:
+        raise SystemExit(f"PGCD all wells: service counts {inv_expected}, {n} rows read — refused")
+    meta = {"service": PGCD_OBS, "item": PGCD_ITEM, "wells": len(wells), "service_count": expected, "years": years,
+            "sign_as_served": "DTW_YYYY is served as a negative number; it is read as depth below land surface and stored positive",
+            "identifier": "Well_Number is the TWDB state well number with its leading zero dropped (the District's telemetry layer links the same "
+                          "numbers to waterdatafortexas.org); stored zero-padded to seven digits",
+            "measurement": "depth to water, feet, one column a year; the service states neither the month nor the method",
+            "dropped_fields": ["OBJECTID"],
+            "inventory": {"service": PGCD_ALL, "wells": n, "service_count": inv_expected, "by_county": dict(sorted(by.items())),
+                          "what_this_is": "the District's well register counted by county, status and primary use; no well number, depth or location is carried "
+                                          "and a count of wells is not a volume"},
+            "access": "a public ArcGIS Online feature service, read without login; rows checked against the service's own count"}
+    return wells, meta
+
+
 def build(only: str | None = None) -> dict:
     wells, parts = [], {}
     held = {}
@@ -337,6 +397,13 @@ def build(only: str | None = None) -> dict:
     elif held:
         wells.extend(x for x in held["wells"] if x["district"].startswith("South Plains"))
         parts.update({k: v for k, v in held["meta"]["sources"].items() if k.startswith("spuwcd")})
+    if not only or only == "pgcd":
+        w, m = pgcd()
+        wells.extend(w)
+        parts["pgcd_observation_wells"] = m
+    elif held:
+        wells.extend(x for x in held["wells"] if x["district"].startswith("Panhandle"))
+        parts.update({k: v for k, v in held["meta"]["sources"].items() if k.startswith("pgcd")})
     if not only or only == "mpgcd":
         w, m = mpgcd()
         wells.extend(w)
@@ -367,7 +434,7 @@ def build(only: str | None = None) -> dict:
     rollup.sort(key=lambda r: (r["district"], r["county"] or "", r["aquifer"]))
     meta = {"version": "district-water-levels-1", "built": _dt.date.today().isoformat(), "retrieved": _dt.date.today().isoformat(),
             "sources": parts, "wells": len(wells), "districts": sorted({w["district"] for w in wells}),
-            "series_note": "HPWD and SPUWCD rows are one winter reading a year; Middle Pecos rows are a calendar year's median of near-daily telemetry, with the count and dates",
+            "series_note": "HPWD, SPUWCD and PGCD rows are one reading a year (HPWD's in winter; PGCD states no month); Middle Pecos rows are a calendar year's median of near-daily telemetry, with the count and dates",
             "readings": sum(len(w["series"]) for w in wells),
             "is_not": "a measured water level at one well on one day a year — not a yield, not pumping, not a permit, and a change at a "
                       "well is not a change at any parcel; the county roll-up is a median over the District's own wells",
@@ -379,7 +446,7 @@ def build(only: str | None = None) -> dict:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--only", choices=["hpwd", "spuwcd", "mpgcd"])
+    ap.add_argument("--only", choices=["hpwd", "spuwcd", "mpgcd", "pgcd"])
     ap.add_argument("--out", default=OUT)
     a = ap.parse_args()
     d = build(a.only)

@@ -6,13 +6,13 @@
   "districts": 30,
   "findings": {
    "FETCH_FAILED": 1,
-   "HAS_FIGURES": 61,
+   "HAS_FIGURES": 64,
    "HTTP_404": 4,
    "NOT_A_PDF": 5,
-   "SCAN_NEEDS_OCR": 7,
-   "TEXT_NO_PRODUCTION_FIGURE_LINES": 80
+   "SCAN_NEEDS_OCR": 1,
+   "TEXT_NO_PRODUCTION_FIGURE_LINES": 83
   },
-  "districts_with_a_figure_document": 9,
+  "districts_with_a_figure_document": 11,
   "what_has_figures_means": "lines carrying an acre-feet or gallons quantity beside a production word were seen in the text layer; which table, which scope and whether measured or estimated is the parser's finding, not this one",
   "text_cache": "data/water/raw/production_reports/<district>/<doc_id>.txt (git-ignored, re-fetchable)",
   "nothing_was_asked": "public documents at their published URLs, one at a time with a pause"
@@ -60,7 +60,9 @@
    "TEXT_NO_PRODUCTION_FIGURE_LINES": 2
   },
   "Middle Pecos Groundwater Conservation District": {
-   "SCAN_NEEDS_OCR": 5
+   "TEXT_NO_PRODUCTION_FIGURE_LINES": 3,
+   "SCAN_NEEDS_OCR": 1,
+   "HAS_FIGURES": 1
   },
   "Northern Trinity Groundwater Conservation District": {
    "HAS_FIGURES": 11
@@ -72,8 +74,7 @@
   "Panola County Groundwater Conservation District": {
    "NOT_A_PDF": 1,
    "TEXT_NO_PRODUCTION_FIGURE_LINES": 5,
-   "HAS_FIGURES": 9,
-   "SCAN_NEEDS_OCR": 1
+   "HAS_FIGURES": 10
   },
   "Permian Basin Underground Water Conservation District": {
    "TEXT_NO_PRODUCTION_FIGURE_LINES": 3,
@@ -88,7 +89,7 @@
    "TEXT_NO_PRODUCTION_FIGURE_LINES": 1
   },
   "Reeves County Groundwater Conservation District": {
-   "SCAN_NEEDS_OCR": 1
+   "HAS_FIGURES": 1
   },
   "Refugio Groundwater Conservation District": {
    "TEXT_NO_PRODUCTION_FIGURE_LINES": 2
@@ -1811,16 +1812,32 @@
    "http_status": 200,
    "sha256": "60d21886455686f0bb5dca547fa72c638998dbe88543d0d3b0787c0708a0b124",
    "retrieved": "2026-09-22",
-   "producer": "Xerox WorkCentre 7835",
-   "creationdate": "Thu Feb 10 18:12:12 2022 UTC",
    "pages": "48",
-   "chars": 3541,
-   "chars_per_page": 73.8,
-   "production_word_lines": 2,
+   "creationdate": "Thu Feb 10 18:12:12 2022 UTC",
+   "producer": "Xerox WorkCentre 7835",
+   "ocr": {
+    "method": "pdftoppm 300 dpi grey, rotated 0 degrees by tesseract's orientation detection, tesseract 5.3.4 psm 6",
+    "reason": "the PDF's own text layer is a character a page: a scan",
+    "date": "2026-09-22",
+    "same_bytes_as_first_fetch": true,
+    "pages_in_pdf": 48,
+    "pages_ocred": 48,
+    "pages_with_no_text": 0,
+    "chars": 48684,
+    "rotation_degrees": 0,
+    "seconds": 132.7,
+    "stopped_early": "",
+    "thinnest_page_chars": 206,
+    "fattest_page_chars": 4168
+   },
+   "from_cache": true,
+   "chars": 48685,
+   "chars_per_page": 1014.3,
+   "production_word_lines": 13,
    "figure_lines": 0,
    "figure_line_samples": [],
-   "tables_named": 0,
-   "finding": "SCAN_NEEDS_OCR"
+   "tables_named": 1,
+   "finding": "TEXT_NO_PRODUCTION_FIGURE_LINES"
   },
   {
    "district": "Middle Pecos Groundwater Conservation District",
@@ -1836,16 +1853,32 @@
    "http_status": 200,
    "sha256": "27937925e258eebdafa6a8adc1dc3e5caf2c325edd8188dc5ac8b5109cfabe5b",
    "retrieved": "2026-09-22",
-   "producer": "Xerox AltaLink C8145",
-   "creationdate": "Fri Feb 17 19:49:20 2023 UTC",
    "pages": "57",
-   "chars": 57,
-   "chars_per_page": 1.0,
-   "production_word_lines": 0,
+   "creationdate": "Fri Feb 17 19:49:20 2023 UTC",
+   "producer": "Xerox AltaLink C8145",
+   "ocr": {
+    "method": "pdftoppm 300 dpi grey, rotated 0 degrees by tesseract's orientation detection, tesseract 5.3.4 psm 6",
+    "reason": "the PDF's own text layer is a character a page: a scan",
+    "date": "2026-09-22",
+    "same_bytes_as_first_fetch": true,
+    "pages_in_pdf": 57,
+    "pages_ocred": 57,
+    "pages_with_no_text": 0,
+    "chars": 66255,
+    "rotation_degrees": 0,
+    "seconds": 176.3,
+    "stopped_early": "",
+    "thinnest_page_chars": 106,
+    "fattest_page_chars": 4316
+   },
+   "from_cache": true,
+   "chars": 66256,
+   "chars_per_page": 1162.4,
+   "production_word_lines": 10,
    "figure_lines": 0,
    "figure_line_samples": [],
    "tables_named": 0,
-   "finding": "SCAN_NEEDS_OCR"
+   "finding": "TEXT_NO_PRODUCTION_FIGURE_LINES"
   },
   {
    "district": "Middle Pecos Groundwater Conservation District",
@@ -1861,11 +1894,27 @@
    "http_status": 200,
    "sha256": "3088a70cb289247f805792a9d3183a279c73be2d2104d365accb2eb84a512546",
    "retrieved": "2026-09-22",
-   "producer": "Xerox AltaLink C8145",
-   "creationdate": "Thu Feb 15 17:12:19 2024 UTC",
    "pages": "57",
-   "chars": 57,
-   "chars_per_page": 1.0,
+   "creationdate": "Thu Feb 15 17:12:19 2024 UTC",
+   "producer": "Xerox AltaLink C8145",
+   "ocr": {
+    "method": "pdftoppm 300 dpi grey, rotated 0 degrees by tesseract's orientation detection, tesseract 5.3.4 psm 6",
+    "reason": "the PDF's own text layer is a character a page: a scan",
+    "date": "2026-09-22",
+    "same_bytes_as_first_fetch": false,
+    "pages_in_pdf": 0,
+    "pages_ocred": 0,
+    "pages_with_no_text": 0,
+    "chars": 0,
+    "rotation_degrees": 0,
+    "seconds": 0.0,
+    "stopped_early": "",
+    "thinnest_page_chars": null,
+    "fattest_page_chars": null
+   },
+   "from_cache": true,
+   "chars": 0,
+   "chars_per_page": 0.0,
    "production_word_lines": 0,
    "figure_lines": 0,
    "figure_line_samples": [],
@@ -1886,16 +1935,32 @@
    "http_status": 200,
    "sha256": "753db8c882a4ee9068c37ed0cb3b5934e332a6cda0cd6266cd928d26a1068c3b",
    "retrieved": "2026-09-22",
-   "producer": "Xerox AltaLink C8145",
-   "creationdate": "Fri Feb 14 14:51:40 2025 UTC",
    "pages": "84",
-   "chars": 84,
-   "chars_per_page": 1.0,
-   "production_word_lines": 0,
+   "creationdate": "Fri Feb 14 14:51:40 2025 UTC",
+   "producer": "Xerox AltaLink C8145",
+   "ocr": {
+    "method": "pdftoppm 300 dpi grey, rotated 0 degrees by tesseract's orientation detection, tesseract 5.3.4 psm 6",
+    "reason": "the PDF's own text layer is a character a page: a scan",
+    "date": "2026-09-22",
+    "same_bytes_as_first_fetch": true,
+    "pages_in_pdf": 84,
+    "pages_ocred": 84,
+    "pages_with_no_text": 0,
+    "chars": 81408,
+    "rotation_degrees": 0,
+    "seconds": 199.0,
+    "stopped_early": "",
+    "thinnest_page_chars": 24,
+    "fattest_page_chars": 4097
+   },
+   "from_cache": true,
+   "chars": 81409,
+   "chars_per_page": 969.2,
+   "production_word_lines": 18,
    "figure_lines": 0,
    "figure_line_samples": [],
-   "tables_named": 0,
-   "finding": "SCAN_NEEDS_OCR"
+   "tables_named": 8,
+   "finding": "TEXT_NO_PRODUCTION_FIGURE_LINES"
   },
   {
    "district": "Middle Pecos Groundwater Conservation District",
@@ -1911,16 +1976,36 @@
    "http_status": 200,
    "sha256": "ed2f273a2ce9e7c669471e573aa1774984106c7d3f74fd55972997619ffa30eb",
    "retrieved": "2026-09-22",
-   "producer": "Xerox AltaLink C8145",
-   "creationdate": "Fri Feb 13 18:32:25 2026 UTC",
    "pages": "73",
-   "chars": 73,
-   "chars_per_page": 1.0,
-   "production_word_lines": 0,
-   "figure_lines": 0,
-   "figure_line_samples": [],
-   "tables_named": 0,
-   "finding": "SCAN_NEEDS_OCR"
+   "creationdate": "Fri Feb 13 18:32:25 2026 UTC",
+   "producer": "Xerox AltaLink C8145",
+   "ocr": {
+    "method": "pdftoppm 300 dpi grey, rotated 0 degrees by tesseract's orientation detection, tesseract 5.3.4 psm 6",
+    "reason": "the PDF's own text layer is a character a page: a scan",
+    "date": "2026-09-22",
+    "same_bytes_as_first_fetch": true,
+    "pages_in_pdf": 73,
+    "pages_ocred": 73,
+    "pages_with_no_text": 0,
+    "chars": 75562,
+    "rotation_degrees": 0,
+    "seconds": 169.3,
+    "stopped_early": "",
+    "thinnest_page_chars": 24,
+    "fattest_page_chars": 4115
+   },
+   "from_cache": true,
+   "chars": 75563,
+   "chars_per_page": 1035.1,
+   "production_word_lines": 18,
+   "figure_lines": 3,
+   "figure_line_samples": [
+    "production authorization to 465 acre-feet/year.",
+    "» Longfellow Ranch Partners: A production permit was approved for 322.6 acre-feet/year from",
+    "introduced state-level liability for large-scale groundwater withdrawal (over 25,000 gallons/day)"
+   ],
+   "tables_named": 12,
+   "finding": "HAS_FIGURES"
   },
   {
    "district": "Northern Trinity Groundwater Conservation District",
@@ -2770,16 +2855,35 @@
    "http_status": 200,
    "sha256": "6b9cb16d39533c22cb61e5bdf151b1a27b20eabe5da79add9222fa6a02d90230",
    "retrieved": "2026-09-22",
-   "producer": "RICOH MP C501",
-   "creationdate": "Fri Jun 19 19:46:27 2020 UTC",
    "pages": "70",
-   "chars": 70,
-   "chars_per_page": 1.0,
-   "production_word_lines": 0,
-   "figure_lines": 0,
-   "figure_line_samples": [],
-   "tables_named": 0,
-   "finding": "SCAN_NEEDS_OCR"
+   "creationdate": "Fri Jun 19 19:46:27 2020 UTC",
+   "producer": "RICOH MP C501",
+   "ocr": {
+    "method": "pdftoppm 300 dpi grey, rotated 0 degrees by tesseract's orientation detection, tesseract 5.3.4 psm 6",
+    "reason": "the PDF's own text layer is a character a page: a scan",
+    "date": "2026-09-22",
+    "same_bytes_as_first_fetch": true,
+    "pages_in_pdf": 70,
+    "pages_ocred": 70,
+    "pages_with_no_text": 0,
+    "chars": 99877,
+    "rotation_degrees": 0,
+    "seconds": 369.0,
+    "stopped_early": "",
+    "thinnest_page_chars": 85,
+    "fattest_page_chars": 2996
+   },
+   "from_cache": true,
+   "chars": 99878,
+   "chars_per_page": 1426.8,
+   "production_word_lines": 48,
+   "figure_lines": 2,
+   "figure_line_samples": [
+    "at two adjacent frac ponds, with 200.1 million gallons of reported production in 2019. The monitor well",
+    "production for all permitted water wells in 2019 was 1,266,619,430 gallons or 3,887 acre-feet."
+   ],
+   "tables_named": 1,
+   "finding": "HAS_FIGURES"
   },
   {
    "district": "Panola County Groundwater Conservation District",
@@ -3545,16 +3649,34 @@
    "sha256": "3e2b553f4a15673ddd4cddbed75900daf8fc5feda76a14e90dd0e1f081bbdb88",
    "retrieved": "2026-09-22",
    "title": "",
-   "producer": "",
-   "creationdate": "",
    "pages": "15",
-   "chars": 15,
-   "chars_per_page": 1.0,
-   "production_word_lines": 0,
-   "figure_lines": 0,
-   "figure_line_samples": [],
-   "tables_named": 0,
-   "finding": "SCAN_NEEDS_OCR"
+   "creationdate": "",
+   "producer": "",
+   "ocr": {
+    "method": "pdftoppm 300 dpi grey, rotated 0 degrees by tesseract's orientation detection, tesseract 5.3.4 psm 6",
+    "reason": "the PDF's own text layer is a character a page: a scan",
+    "date": "2026-09-22",
+    "same_bytes_as_first_fetch": true,
+    "pages_in_pdf": 15,
+    "pages_ocred": 15,
+    "pages_with_no_text": 0,
+    "chars": 28067,
+    "rotation_degrees": 0,
+    "seconds": 63.4,
+    "stopped_early": "",
+    "thinnest_page_chars": 57,
+    "fattest_page_chars": 6092
+   },
+   "from_cache": true,
+   "chars": 28068,
+   "chars_per_page": 1871.2,
+   "production_word_lines": 12,
+   "figure_lines": 1,
+   "figure_line_samples": [
+    "12 operating production permits were submitted and approved. 8,584 AF allotted"
+   ],
+   "tables_named": 2,
+   "finding": "HAS_FIGURES"
   },
   {
    "district": "Refugio Groundwater Conservation District",

@@ -5,7 +5,7 @@
   "retrieved": "2026-09-22",
   "source": "the districts' own published annual and water-usage reports, read from their text layers (fetch_production_reports.py cache), one reader per district layout",
   "districts": 8,
-  "observations": 993,
+  "observations": 994,
   "restatements": 24,
   "measures": [
    "estimated_exempt_use_af",
@@ -875,7 +875,7 @@
    "county_note": "the District is one county, so a district total is also that county's district-regulated total — it is still not the county's pumping (exempt wells are estimated or excluded, and the county may hold other authorities)"
   },
   "Panola County Groundwater Conservation District": {
-   "observations": 13,
+   "observations": 14,
    "years": [
     2013,
     2014,
@@ -883,6 +883,7 @@
     2016,
     2017,
     2018,
+    2019,
     2020,
     2021,
     2022,
@@ -951,6 +952,16 @@
      }
     },
     {
+     "label": "2019 Annual Report",
+     "url": "https://www.pcgcd.org/pdfs/reports/2019-Annual-Report.pdf",
+     "doc_id": "69018e81c9",
+     "year": 2019,
+     "page": 24,
+     "checks": {
+      "printed_af_vs_converted_af": -0.1
+     }
+    },
+    {
      "label": "2020 Annual Report",
      "url": "https://www.pcgcd.org/pdfs/reports/2020-Annual-Report.pdf",
      "doc_id": "c761cf3f6e",
@@ -1005,8 +1016,7 @@
     "2009 Annual Report: no text (NOT_A_PDF)",
     "2010 Annual Report: no annual-production sentence in the text layer",
     "2011 Annual Report: no annual-production sentence in the text layer",
-    "2012 Annual Report: no annual-production sentence in the text layer",
-    "2019 Annual Report: no annual-production sentence in the text layer"
+    "2012 Annual Report: no annual-production sentence in the text layer"
    ],
    "counties": [
     "Panola"
@@ -1277,7 +1287,7 @@
       }
      },
      "narrative": null,
-     "ocr": null
+     "ocr": "pdftoppm 300 dpi grey, rotated 0 degrees by tesseract's orientation detection, tesseract 5.3.4 psm 6"
     }
    ],
    "notes": [],
@@ -23802,6 +23812,31 @@
    },
    "gallons_as_printed": 468861083.0,
    "acre_feet_as_printed": 1439.0,
+   "sentence_preposition": "in",
+   "wording_note": null
+  },
+  {
+   "district": "Panola County Groundwater Conservation District",
+   "year": 2019,
+   "period": "calendar year",
+   "scope": "district",
+   "category": "TOTAL",
+   "measure": "reported_production_af",
+   "value_af": 3887.1,
+   "unit_as_printed": "gallons, converted",
+   "method": "reported by permittees (production reports) — read by OCR from a scan",
+   "source": {
+    "url": "https://www.pcgcd.org/pdfs/reports/2019-Annual-Report.pdf",
+    "title": "2019 Annual Report",
+    "doc_id": "69018e81c9",
+    "sha256": "6b9cb16d39533c22cb61e5bdf151b1a27b20eabe5da79add9222fa6a02d90230",
+    "pdf_created": "Fri Jun 19 19:46:27 2020 UTC",
+    "page": 24,
+    "table": "Summary of Actions — reported total production sentence",
+    "retrieved": "2026-09-22"
+   },
+   "gallons_as_printed": 1266619430.0,
+   "acre_feet_as_printed": 3887.0,
    "sentence_preposition": "in",
    "wording_note": null
   },

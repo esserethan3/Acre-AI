@@ -4,11 +4,12 @@
   "built": "2026-09-22",
   "retrieved": "2026-09-22",
   "districts": [
+   "Evergreen Underground Water Conservation District",
    "Panhandle Groundwater Conservation District"
   ],
-  "wells": 305,
-  "samples": 670,
-  "rollups": 20,
+  "wells": 339,
+  "samples": 704,
+  "rollups": 30,
   "sources": {
    "pgcd": {
     "district": "Panhandle Groundwater Conservation District",
@@ -49,13 +50,1622 @@
      "OBJECTID"
     ],
     "retrieved": "2026-09-22"
+   },
+   "euwcd": {
+    "district": "Evergreen Underground Water Conservation District",
+    "published_as": "the water-quality sample tables in the District's annual reports (its Annual Reports page), read from the production-report fetcher's cached extracts",
+    "documents": [
+     {
+      "label": "2022 Annual Report",
+      "url": "https://evergreenuwcd.org/wp-content/uploads/2026/03/Final-Report-2022.pdf",
+      "sha256": "d4c13dc0e89a0c64dae4971a2b41cac6417933ad24292612db83c973a7adda9d",
+      "pages": 25,
+      "bytes": 3915324,
+      "doc_id": "e62e8ed63e",
+      "registered": "2026-09-22",
+      "text_from": "the production-report fetcher's cached extract (pdftotext -layout)",
+      "parse": {
+       "title_found": true,
+       "header_found": true,
+       "rows": 12,
+       "samples": 12,
+       "values_read": 119,
+       "values_below_limit": 25,
+       "printed_zeros_by_constituent": {},
+       "rows_with_the_wrong_cell_count": 0,
+       "refused_ids": [],
+       "ids_printed_twice": 1
+      },
+      "samples": 12
+     },
+     {
+      "label": "2023 Annual Report",
+      "url": "https://evergreenuwcd.org/wp-content/uploads/2026/03/2023_Annual_Report.pdf",
+      "sha256": "05d5b126e19b24bdc93e0839d7478333aea603189f55f65014f87f3e289928fc",
+      "pages": 34,
+      "bytes": 3422807,
+      "doc_id": "373c964475",
+      "registered": "2026-09-22",
+      "text_from": "the production-report fetcher's cached extract (pdftotext -layout)",
+      "parse": {
+       "title_found": true,
+       "header_found": true,
+       "rows": 12,
+       "samples": 12,
+       "values_read": 228,
+       "values_below_limit": 0,
+       "printed_zeros_by_constituent": {
+        "aluminum": 9,
+        "arsenic": 11,
+        "copper": 9,
+        "fluoride": 6,
+        "lead": 12,
+        "nitrate": 7,
+        "nitrite": 12,
+        "zinc": 2,
+        "iron": 1,
+        "manganese": 2
+       },
+       "rows_with_the_wrong_cell_count": 0,
+       "refused_ids": [],
+       "ids_printed_twice": 0
+      },
+      "samples": 12
+     },
+     {
+      "label": "2024 Annual Report",
+      "url": "https://evergreenuwcd.org/wp-content/uploads/2026/03/2024-Combined-Report-with-Presentation.pdf",
+      "sha256": "e25b6e7c856251819a4581782c0ae4a8d708367f24bf13a5a7e49f21bf6bee03",
+      "pages": 57,
+      "bytes": 14534171,
+      "doc_id": "fcea571007",
+      "registered": "2026-09-22",
+      "text_from": "the production-report fetcher's cached extract (pdftotext -layout)",
+      "parse": {
+       "title_found": true,
+       "header_found": true,
+       "rows": 10,
+       "samples": 10,
+       "values_read": 125,
+       "values_below_limit": 65,
+       "printed_zeros_by_constituent": {},
+       "rows_with_the_wrong_cell_count": 0,
+       "refused_ids": [],
+       "ids_printed_twice": 0,
+       "fragment_cells_joined": 43,
+       "fragments_unjoined": 0,
+       "aquifer_headings": [
+        "Carrizo",
+        "Gulf Coast",
+        "Queen City",
+        "Jackson"
+       ],
+       "rows_with_an_implausible_position": 0
+      },
+      "samples": 10
+     },
+     {
+      "label": "2025 Annual Report",
+      "url": "https://evergreenuwcd.org/wp-content/uploads/2026/03/2025_Annual_Report_Final_Web.pdf",
+      "sha256": "a459d6d1f89476712d1f7c839e888310386a602b826409ff9ef52d60403eced5",
+      "pages": 32,
+      "bytes": 24443412,
+      "doc_id": "b40edb9c6d",
+      "registered": "2026-09-22",
+      "text_from": "the production-report fetcher's cached extract (pdftotext -layout)",
+      "refused": "the 2025 report describes a water-quality study — 'Twenty Six (26) wells were sampled throughout the summer' by its own account — and prints the results only as a map and two graphs (Figures 4.a.1 to 4.a.3), no table; not read",
+      "study_statement_found": true
+     }
+    ],
+    "wells": 34,
+    "samples": 34,
+    "samples_by_year": {
+     "2022": 12,
+     "2023": 12,
+     "2024": 10
+    },
+    "years": [
+     "2022",
+     "2024"
+    ],
+    "constituents_by_year": {
+     "2022": [
+      "aluminum",
+      "arsenic",
+      "calcium",
+      "chloride",
+      "conductivity",
+      "fluoride",
+      "hardness",
+      "iron",
+      "nitrate",
+      "sodium",
+      "sulfate",
+      "tds"
+     ],
+     "2024": [
+      "alkalinity",
+      "aluminum",
+      "arsenic",
+      "calcium",
+      "calcium_hardness",
+      "chloride",
+      "conductivity",
+      "copper",
+      "fluoride",
+      "iron",
+      "lead",
+      "manganese",
+      "nitrate",
+      "nitrite",
+      "ph",
+      "sodium",
+      "sulfate",
+      "tds",
+      "zinc"
+     ],
+     "2023": [
+      "alkalinity",
+      "aluminum",
+      "arsenic",
+      "calcium",
+      "calcium_hardness",
+      "chloride",
+      "conductivity",
+      "copper",
+      "fluoride",
+      "iron",
+      "lead",
+      "manganese",
+      "nitrate",
+      "nitrite",
+      "ph",
+      "sodium",
+      "sulfate",
+      "tds",
+      "zinc"
+     ]
+    },
+    "wells_with_a_position": 10,
+    "county_polygons": {
+     "agree": 10,
+     "disagree": []
+    },
+    "wells_by_county": {
+     "(not printed)": 12,
+     "Frio": 7,
+     "Karnes": 6,
+     "Atascosa": 5,
+     "Wilson": 4
+    },
+    "counties": [
+     "Atascosa",
+     "Frio",
+     "Karnes",
+     "Wilson"
+    ],
+    "aquifers": {
+     "Gulf Coast": 12,
+     "Queen City": 7,
+     "Yegua/Jackson": 6,
+     "Carrizo": 5,
+     "Yegua": 3,
+     "Jackson": 1
+    },
+    "values_below_the_reporting_limit": 90,
+    "printed_zeros_by_constituent": {
+     "lead": 12,
+     "nitrite": 12,
+     "arsenic": 11,
+     "aluminum": 9,
+     "copper": 9,
+     "nitrate": 7,
+     "fluoride": 6,
+     "zinc": 2,
+     "manganese": 2,
+     "iron": 1
+    },
+    "ids_printed_twice": [
+     "EUWCD-09163"
+    ],
+    "ids_not_five_digits": [
+     "EUWCD-007938"
+    ],
+    "wells_also_in_the_levels_store": 0,
+    "unit": "as printed — mg/L on every constituent but conductivity (µmhos/cm, 'umhos/Cm') and pH (S.U.); the 2024 table prints no unit on its TDS column, carried as mg/L like the other two tables' TDS; a value printed '<X' is below the laboratory's reporting limit X and is kept as that limit under '…_below_…', never as a number; a printed 0 (the 2023 table prints two decimals) may be a non-detect and is kept as printed",
+    "rounds": "one laboratory sample per row on the date the table prints (the 2024 table prints no date: its samples are keyed by the year); a well sampled in two years holds two rounds",
+    "public_evidence": "the District's own website links each year's annual report from its Annual Reports page; read without login",
+    "dropped_fields": [
+     "nothing on the three tables is dropped — they print no owner or well name; the 2022 report's 'Downhole Camera Log' (an Owner column) and the hydrograph titles beside the table are not read"
+    ],
+    "retrieved": "2026-09-22"
    }
   },
-  "is_not": "one sample per well per two-year round at the District's own monitoring wells — not the water under any parcel, not a drinking-water finding (no standard is applied here; the GWQI is the District's own word) and never a supply; a blank round is no sample, never a zero",
-  "retention": "the layer carries no owner, address or permit field; the service OBJECTID is dropped; state well numbers are TWDB's public keys",
-  "access": "a public feature service read without login; rows checked against the service's own count; a refresh of one district keeps the others"
+  "is_not": "one sample per well per two-year round (Panhandle) or per printed date (Evergreen) at the District's own wells — not the water under any parcel, not a drinking-water finding (no standard is applied here; the GWQI is the District's own word) and never a supply; a blank round is no sample, never a zero; a value below the laboratory's reporting limit is kept as that limit, never as a number",
+  "retention": "the Panhandle layer carries no owner, address or permit field and its service OBJECTID is dropped; Evergreen's tables print the District's own well ids and no name (the 2022 report's camera log, which prints owners, is not read); state well numbers are TWDB's public keys and District ids the District's own",
+  "access": "a public feature service read without login (Panhandle), rows checked against the service's own count; annual reports read from the production-report fetcher's cached extracts (Evergreen), each named with its url and sha256; a refresh of one district keeps the others"
  },
  "wells": [
+  {
+   "district": "Evergreen Underground Water Conservation District",
+   "state_well_number": null,
+   "district_id": "EUWCD-007938",
+   "key": "euwcd-EUWCD-007938",
+   "label": "the District's own well id EUWCD-007938 (as the table prints it)",
+   "lat": null,
+   "lon": null,
+   "coordinates_from": null,
+   "aquifer": "Yegua/Jackson",
+   "aquifer_as_printed": "Yegua/Jackson",
+   "county": null,
+   "county_from": "not printed (the 2022 table names no county and no position)",
+   "rounds": {
+    "2022-12-15": {
+     "conductivity_umhos_cm": 5470.0,
+     "tds_mg_l": 2920.0,
+     "chloride_mg_l": 806.0,
+     "sulfate_mg_l": 890.0,
+     "nitrate_below_mg_l": 0.5,
+     "fluoride_below_mg_l": 0.5,
+     "hardness_mg_l": 474.7,
+     "aluminum_below_mg_l": 0.01,
+     "arsenic_mg_l": 0.0009,
+     "calcium_mg_l": 190.0,
+     "iron_below_mg_l": 0.01,
+     "sodium_mg_l": 714.0
+    }
+   },
+   "sample_dates": {
+    "2022-12-15": "2022-12-15"
+   },
+   "rounds_from": {
+    "2022-12-15": "the 'Water Quality Test Results 2022' table in the District's 2022 annual report"
+   },
+   "id_as_printed": "EUWCD-007938 has 6 digits where the District's ids have five; kept as printed"
+  },
+  {
+   "district": "Evergreen Underground Water Conservation District",
+   "state_well_number": null,
+   "district_id": "EUWCD-01645",
+   "key": "euwcd-EUWCD-01645",
+   "label": "the District's own well id EUWCD-01645 (as the table prints it)",
+   "lat": null,
+   "lon": null,
+   "coordinates_from": null,
+   "aquifer": "Yegua/Jackson",
+   "aquifer_as_printed": "Yegua/Jackson",
+   "county": null,
+   "county_from": "not printed (the 2022 table names no county and no position)",
+   "rounds": {
+    "2022-12-28": {
+     "conductivity_umhos_cm": 2202.0,
+     "tds_mg_l": 1308.0,
+     "chloride_mg_l": 139.0,
+     "sulfate_mg_l": 492.0,
+     "nitrate_below_mg_l": 0.5,
+     "fluoride_below_mg_l": 0.5,
+     "hardness_mg_l": 155.6,
+     "aluminum_mg_l": 0.24,
+     "arsenic_mg_l": 0.0005,
+     "calcium_mg_l": 62.3,
+     "iron_mg_l": 0.21,
+     "sodium_mg_l": 344.0
+    }
+   },
+   "sample_dates": {
+    "2022-12-28": "2022-12-28"
+   },
+   "rounds_from": {
+    "2022-12-28": "the 'Water Quality Test Results 2022' table in the District's 2022 annual report"
+   }
+  },
+  {
+   "district": "Evergreen Underground Water Conservation District",
+   "state_well_number": null,
+   "district_id": "EUWCD-03794",
+   "key": "euwcd-EUWCD-03794",
+   "label": "the District's own well id EUWCD-03794 (as the table prints it)",
+   "lat": null,
+   "lon": null,
+   "coordinates_from": null,
+   "aquifer": "Yegua/Jackson",
+   "aquifer_as_printed": "Yegua/Jackson",
+   "county": null,
+   "county_from": "not printed (the 2022 table names no county and no position)",
+   "rounds": {
+    "2022-12-15": {
+     "conductivity_umhos_cm": 5280.0,
+     "tds_mg_l": 2952.0,
+     "chloride_mg_l": 911.0,
+     "sulfate_mg_l": 814.0,
+     "nitrate_below_mg_l": 0.5,
+     "fluoride_below_mg_l": 0.5,
+     "hardness_mg_l": 449.5,
+     "aluminum_below_mg_l": 0.01,
+     "arsenic_mg_l": 0.0007,
+     "calcium_mg_l": 180.0,
+     "iron_mg_l": 0.02,
+     "sodium_mg_l": 749.0
+    }
+   },
+   "sample_dates": {
+    "2022-12-15": "2022-12-15"
+   },
+   "rounds_from": {
+    "2022-12-15": "the 'Water Quality Test Results 2022' table in the District's 2022 annual report"
+   }
+  },
+  {
+   "district": "Evergreen Underground Water Conservation District",
+   "state_well_number": null,
+   "district_id": "EUWCD-08121",
+   "key": "euwcd-EUWCD-08121",
+   "label": "the District's own well id EUWCD-08121 (as the table prints it)",
+   "lat": null,
+   "lon": null,
+   "coordinates_from": null,
+   "aquifer": "Yegua/Jackson",
+   "aquifer_as_printed": "Yegua/Jackson",
+   "county": null,
+   "county_from": "not printed (the 2022 table names no county and no position)",
+   "rounds": {
+    "2022-12-28": {
+     "conductivity_umhos_cm": 1518.0,
+     "tds_mg_l": 908.0,
+     "chloride_mg_l": 205.0,
+     "sulfate_mg_l": 112.0,
+     "nitrate_below_mg_l": 0.5,
+     "fluoride_mg_l": 0.82,
+     "hardness_mg_l": 42.2,
+     "aluminum_mg_l": 0.014,
+     "arsenic_mg_l": 0.0009,
+     "calcium_mg_l": 16.9,
+     "iron_mg_l": 0.044,
+     "sodium_mg_l": 280.0
+    }
+   },
+   "sample_dates": {
+    "2022-12-28": "2022-12-28"
+   },
+   "rounds_from": {
+    "2022-12-28": "the 'Water Quality Test Results 2022' table in the District's 2022 annual report"
+   }
+  },
+  {
+   "district": "Evergreen Underground Water Conservation District",
+   "state_well_number": null,
+   "district_id": "EUWCD-08588",
+   "key": "euwcd-EUWCD-08588",
+   "label": "the District's own well id EUWCD-08588 (as the table prints it)",
+   "lat": null,
+   "lon": null,
+   "coordinates_from": null,
+   "aquifer": "Gulf Coast",
+   "aquifer_as_printed": "Gulf Coast",
+   "county": null,
+   "county_from": "not printed (the 2022 table names no county and no position)",
+   "rounds": {
+    "2022-12-15": {
+     "conductivity_umhos_cm": 1801.0,
+     "tds_mg_l": 1140.0,
+     "chloride_mg_l": 225.0,
+     "sulfate_mg_l": 198.0,
+     "nitrate_below_mg_l": 0.5,
+     "fluoride_below_mg_l": 0.5,
+     "hardness_mg_l": 79.2,
+     "aluminum_below_mg_l": 0.01,
+     "arsenic_mg_l": 0.0005,
+     "calcium_mg_l": 31.7,
+     "iron_mg_l": 0.02,
+     "sodium_mg_l": 322.0
+    }
+   },
+   "sample_dates": {
+    "2022-12-15": "2022-12-15"
+   },
+   "rounds_from": {
+    "2022-12-15": "the 'Water Quality Test Results 2022' table in the District's 2022 annual report"
+   }
+  },
+  {
+   "district": "Evergreen Underground Water Conservation District",
+   "state_well_number": null,
+   "district_id": "EUWCD-09163",
+   "key": "euwcd-EUWCD-09163",
+   "label": "the District's own well id EUWCD-09163 (as the table prints it)",
+   "lat": null,
+   "lon": null,
+   "coordinates_from": null,
+   "aquifer": "Gulf Coast",
+   "aquifer_as_printed": "Gulf Coast",
+   "county": null,
+   "county_from": "not printed (the 2022 table names no county and no position)",
+   "rounds": {
+    "2022-12-15": {
+     "conductivity_umhos_cm": 1763.0,
+     "tds_mg_l": 1080.0,
+     "chloride_mg_l": 281.0,
+     "sulfate_mg_l": 182.0,
+     "nitrate_below_mg_l": 0.5,
+     "fluoride_below_mg_l": 0.5,
+     "hardness_mg_l": 344.6,
+     "aluminum_below_mg_l": 0.01,
+     "arsenic_mg_l": 0.0021,
+     "calcium_mg_l": 138.0,
+     "iron_mg_l": 0.06,
+     "sodium_mg_l": 221.0
+    }
+   },
+   "sample_dates": {
+    "2022-12-15": "2022-12-15"
+   },
+   "rounds_from": {
+    "2022-12-15": "the 'Water Quality Test Results 2022' table in the District's 2022 annual report"
+   }
+  },
+  {
+   "district": "Evergreen Underground Water Conservation District",
+   "state_well_number": null,
+   "district_id": "EUWCD-09163",
+   "key": "euwcd-EUWCD-09163-b",
+   "label": "the District's own well id EUWCD-09163 (as the table prints it)",
+   "lat": null,
+   "lon": null,
+   "coordinates_from": null,
+   "aquifer": "Gulf Coast",
+   "aquifer_as_printed": "Gulf Coast",
+   "county": null,
+   "county_from": "not printed (the 2022 table names no county and no position)",
+   "rounds": {
+    "2022-12-15": {
+     "conductivity_umhos_cm": 2308.0,
+     "tds_mg_l": 1272.0,
+     "chloride_mg_l": 507.0,
+     "sulfate_mg_l": 69.0,
+     "nitrate_mg_l": 3.7,
+     "fluoride_mg_l": 1.27,
+     "hardness_mg_l": 302.1,
+     "aluminum_below_mg_l": 0.01,
+     "arsenic_mg_l": 0.0268,
+     "calcium_mg_l": 121.0,
+     "iron_below_mg_l": 0.01,
+     "sodium_mg_l": 273.0
+    }
+   },
+   "sample_dates": {
+    "2022-12-15": "2022-12-15"
+   },
+   "rounds_from": {
+    "2022-12-15": "the 'Water Quality Test Results 2022' table in the District's 2022 annual report"
+   },
+   "id_printed_twice": "the 2022 table prints EUWCD-09163 on two rows of the same date with different values; this second row is keyed apart and which well it is the table does not say"
+  },
+  {
+   "district": "Evergreen Underground Water Conservation District",
+   "state_well_number": null,
+   "district_id": "EUWCD-09164",
+   "key": "euwcd-EUWCD-09164",
+   "label": "the District's own well id EUWCD-09164 (as the table prints it)",
+   "lat": null,
+   "lon": null,
+   "coordinates_from": null,
+   "aquifer": "Gulf Coast",
+   "aquifer_as_printed": "Gulf Coast",
+   "county": null,
+   "county_from": "not printed (the 2022 table names no county and no position)",
+   "rounds": {
+    "2022-12-15": {
+     "conductivity_umhos_cm": 2196.0,
+     "tds_mg_l": 1240.0,
+     "chloride_mg_l": 250.0,
+     "sulfate_mg_l": 190.0,
+     "nitrate_below_mg_l": 0.5,
+     "fluoride_mg_l": 2.69,
+     "hardness_mg_l": 24.0,
+     "aluminum_mg_l": 0.18,
+     "arsenic_mg_l": 0.0005,
+     "calcium_mg_l": 9.6,
+     "iron_mg_l": 0.0689,
+     "sodium_mg_l": 426.0
+    }
+   },
+   "sample_dates": {
+    "2022-12-15": "2022-12-15"
+   },
+   "rounds_from": {
+    "2022-12-15": "the 'Water Quality Test Results 2022' table in the District's 2022 annual report"
+   }
+  },
+  {
+   "district": "Evergreen Underground Water Conservation District",
+   "state_well_number": null,
+   "district_id": "EUWCD-09170",
+   "key": "euwcd-EUWCD-09170",
+   "label": "the District's own well id EUWCD-09170 (as the table prints it)",
+   "lat": null,
+   "lon": null,
+   "coordinates_from": null,
+   "aquifer": "Yegua/Jackson",
+   "aquifer_as_printed": "Yegua/Jackson",
+   "county": null,
+   "county_from": "not printed (the 2022 table names no county and no position)",
+   "rounds": {
+    "2022-12-28": {
+     "conductivity_umhos_cm": 3290.0,
+     "tds_mg_l": 1840.0,
+     "chloride_mg_l": 486.0,
+     "sulfate_mg_l": 452.0,
+     "nitrate_mg_l": 1.6,
+     "fluoride_below_mg_l": 0.5,
+     "hardness_mg_l": 676.7,
+     "aluminum_below_mg_l": 0.01,
+     "arsenic_mg_l": 0.0103,
+     "calcium_mg_l": 271.0,
+     "iron_mg_l": 0.012,
+     "sodium_mg_l": 270.0
+    }
+   },
+   "sample_dates": {
+    "2022-12-28": "2022-12-28"
+   },
+   "rounds_from": {
+    "2022-12-28": "the 'Water Quality Test Results 2022' table in the District's 2022 annual report"
+   }
+  },
+  {
+   "district": "Evergreen Underground Water Conservation District",
+   "state_well_number": null,
+   "district_id": "EUWCD-09171",
+   "key": "euwcd-EUWCD-09171",
+   "label": "the District's own well id EUWCD-09171 (as the table prints it)",
+   "lat": null,
+   "lon": null,
+   "coordinates_from": null,
+   "aquifer": "Gulf Coast",
+   "aquifer_as_printed": "Gulf Coast",
+   "county": null,
+   "county_from": "not printed (the 2022 table names no county and no position)",
+   "rounds": {
+    "2022-12-28": {
+     "conductivity_umhos_cm": 1635.0,
+     "tds_mg_l": 956.0,
+     "chloride_mg_l": 292.0,
+     "sulfate_mg_l": 65.0,
+     "nitrate_mg_l": 2.1,
+     "fluoride_mg_l": 0.71,
+     "hardness_mg_l": 34.0,
+     "aluminum_below_mg_l": 0.01,
+     "arsenic_mg_l": 0.0234,
+     "calcium_mg_l": 13.6,
+     "iron_mg_l": 0.012,
+     "sodium_mg_l": 312.0
+    }
+   },
+   "sample_dates": {
+    "2022-12-28": "2022-12-28"
+   },
+   "rounds_from": {
+    "2022-12-28": "the 'Water Quality Test Results 2022' table in the District's 2022 annual report"
+   }
+  },
+  {
+   "district": "Evergreen Underground Water Conservation District",
+   "state_well_number": null,
+   "district_id": "EUWCD-09172",
+   "key": "euwcd-EUWCD-09172",
+   "label": "the District's own well id EUWCD-09172 (as the table prints it)",
+   "lat": null,
+   "lon": null,
+   "coordinates_from": null,
+   "aquifer": "Gulf Coast",
+   "aquifer_as_printed": "Gulf Coast",
+   "county": null,
+   "county_from": "not printed (the 2022 table names no county and no position)",
+   "rounds": {
+    "2022-12-28": {
+     "conductivity_umhos_cm": 1260.0,
+     "tds_mg_l": 772.0,
+     "chloride_mg_l": 157.0,
+     "sulfate_mg_l": 109.0,
+     "nitrate_below_mg_l": 0.5,
+     "fluoride_mg_l": 0.54,
+     "hardness_mg_l": 5.1,
+     "aluminum_below_mg_l": 0.01,
+     "arsenic_mg_l": 0.0206,
+     "calcium_mg_l": 2.06,
+     "iron_mg_l": 0.33,
+     "sodium_mg_l": 247.0
+    }
+   },
+   "sample_dates": {
+    "2022-12-28": "2022-12-28"
+   },
+   "rounds_from": {
+    "2022-12-28": "the 'Water Quality Test Results 2022' table in the District's 2022 annual report"
+   }
+  },
+  {
+   "district": "Evergreen Underground Water Conservation District",
+   "state_well_number": null,
+   "district_id": "EUWCD-09173",
+   "key": "euwcd-EUWCD-09173",
+   "label": "the District's own well id EUWCD-09173 (as the table prints it)",
+   "lat": null,
+   "lon": null,
+   "coordinates_from": null,
+   "aquifer": "Yegua/Jackson",
+   "aquifer_as_printed": "Yegua/Jackson",
+   "county": null,
+   "county_from": "not printed (the 2022 table names no county and no position)",
+   "rounds": {
+    "2022-12-28": {
+     "conductivity_umhos_cm": 4020.0,
+     "tds_mg_l": 2564.0,
+     "chloride_mg_l": 792.0,
+     "sulfate_mg_l": 333.0,
+     "nitrate_mg_l": 3.7,
+     "fluoride_mg_l": 0.54,
+     "hardness_mg_l": 1098.7,
+     "aluminum_below_mg_l": 0.01,
+     "arsenic_mg_l": 0.0192,
+     "calcium_mg_l": 440.0,
+     "iron_mg_l": 0.18,
+     "sodium_mg_l": 169.0
+    }
+   },
+   "sample_dates": {
+    "2022-12-28": "2022-12-28"
+   },
+   "rounds_from": {
+    "2022-12-28": "the 'Water Quality Test Results 2022' table in the District's 2022 annual report"
+   }
+  },
+  {
+   "district": "Evergreen Underground Water Conservation District",
+   "state_well_number": null,
+   "district_id": "EUWCD-01743",
+   "key": "euwcd-EUWCD-01743",
+   "label": "the District's own well id EUWCD-01743 (as the table prints it)",
+   "lat": null,
+   "lon": null,
+   "coordinates_from": null,
+   "aquifer": "Queen City",
+   "aquifer_as_printed": "Queen City",
+   "county": "Atascosa",
+   "county_from": "the table's County column",
+   "rounds": {
+    "2023-12-08": {
+     "alkalinity_mg_l": 48.0,
+     "aluminum_mg_l": 0.0,
+     "arsenic_mg_l": 0.0,
+     "calcium_mg_l": 27.0,
+     "calcium_hardness_mg_l": 67.4,
+     "chloride_mg_l": 42.0,
+     "conductivity_umhos_cm": 320.0,
+     "copper_mg_l": 0.0,
+     "fluoride_mg_l": 0.0,
+     "iron_mg_l": 0.66,
+     "lead_mg_l": 0.0,
+     "manganese_mg_l": 0.73,
+     "nitrate_mg_l": 0.0,
+     "nitrite_mg_l": 0.0,
+     "ph_su": 6.6,
+     "sodium_mg_l": 22.0,
+     "sulfate_mg_l": 32.0,
+     "tds_mg_l": 200.0,
+     "zinc_mg_l": 0.01
+    }
+   },
+   "sample_dates": {
+    "2023-12-08": "2023-12-08"
+   },
+   "rounds_from": {
+    "2023-12-08": "Appendix C (Management Objective 4.1 Water Quality Monitoring) of the District's 2023 annual report"
+   }
+  },
+  {
+   "district": "Evergreen Underground Water Conservation District",
+   "state_well_number": null,
+   "district_id": "EUWCD-01950",
+   "key": "euwcd-EUWCD-01950",
+   "label": "the District's own well id EUWCD-01950 (as the table prints it)",
+   "lat": 28.94605,
+   "lon": -98.7184,
+   "coordinates_from": "the 2024 table's own Latt and Long columns",
+   "aquifer": "Queen City",
+   "aquifer_as_printed": "Queen City",
+   "county": "Atascosa",
+   "county_from": "the table's County column",
+   "rounds": {
+    "2024": {
+     "ph_su": 7.6,
+     "chloride_mg_l": 210.0,
+     "conductivity_umhos_cm": 1358.0,
+     "nitrate_below_mg_l": 0.5,
+     "nitrite_below_mg_l": 0.5,
+     "sulfate_mg_l": 122.0,
+     "tds_mg_l": 788.0,
+     "fluoride_mg_l": 0.4,
+     "alkalinity_mg_l": 222.0,
+     "arsenic_below_mg_l": 0.0005,
+     "copper_below_mg_l": 0.005,
+     "calcium_hardness_mg_l": 222.2,
+     "calcium_mg_l": 89.0,
+     "lead_below_mg_l": 0.0005,
+     "aluminum_below_mg_l": 0.01,
+     "iron_mg_l": 0.5,
+     "sodium_mg_l": 130.0,
+     "manganese_below_mg_l": 0.01,
+     "zinc_below_mg_l": 0.01
+    }
+   },
+   "sample_dates": {
+    "2024": null
+   },
+   "rounds_from": {
+    "2024": "Table 4.a.1 (Water quality results) of the District's 2024 annual report"
+   }
+  },
+  {
+   "district": "Evergreen Underground Water Conservation District",
+   "state_well_number": null,
+   "district_id": "EUWCD-08166",
+   "key": "euwcd-EUWCD-08166",
+   "label": "the District's own well id EUWCD-08166 (as the table prints it)",
+   "lat": null,
+   "lon": null,
+   "coordinates_from": null,
+   "aquifer": "Yegua",
+   "aquifer_as_printed": "Yegua",
+   "county": "Atascosa",
+   "county_from": "the table's County column",
+   "rounds": {
+    "2023-01-16": {
+     "alkalinity_mg_l": 332.0,
+     "aluminum_mg_l": 0.01,
+     "arsenic_mg_l": 0.0,
+     "calcium_mg_l": 212.0,
+     "calcium_hardness_mg_l": 529.4,
+     "chloride_mg_l": 877.0,
+     "conductivity_umhos_cm": 6705.0,
+     "copper_mg_l": 0.0,
+     "fluoride_mg_l": 0.0,
+     "iron_mg_l": 0.28,
+     "lead_mg_l": 0.0,
+     "manganese_mg_l": 0.03,
+     "nitrate_mg_l": 0.0,
+     "nitrite_mg_l": 0.0,
+     "ph_su": 7.5,
+     "sodium_mg_l": 822.0,
+     "sulfate_mg_l": 1362.0,
+     "tds_mg_l": 3776.0,
+     "zinc_mg_l": 0.02
+    }
+   },
+   "sample_dates": {
+    "2023-01-16": "2023-01-16"
+   },
+   "rounds_from": {
+    "2023-01-16": "Appendix C (Management Objective 4.1 Water Quality Monitoring) of the District's 2023 annual report"
+   }
+  },
+  {
+   "district": "Evergreen Underground Water Conservation District",
+   "state_well_number": null,
+   "district_id": "EUWCD-09419",
+   "key": "euwcd-EUWCD-09419",
+   "label": "the District's own well id EUWCD-09419 (as the table prints it)",
+   "lat": null,
+   "lon": null,
+   "coordinates_from": null,
+   "aquifer": "Queen City",
+   "aquifer_as_printed": "Queen City",
+   "county": "Atascosa",
+   "county_from": "the table's County column",
+   "rounds": {
+    "2023-08-21": {
+     "alkalinity_mg_l": 274.0,
+     "aluminum_mg_l": 0.0,
+     "arsenic_mg_l": 0.0,
+     "calcium_mg_l": 98.0,
+     "calcium_hardness_mg_l": 244.7,
+     "chloride_mg_l": 91.0,
+     "conductivity_umhos_cm": 1156.0,
+     "copper_mg_l": 0.0,
+     "fluoride_mg_l": 0.25,
+     "iron_mg_l": 0.62,
+     "lead_mg_l": 0.0,
+     "manganese_mg_l": 0.01,
+     "nitrate_mg_l": 0.3,
+     "nitrite_mg_l": 0.0,
+     "ph_su": 7.4,
+     "sodium_mg_l": 120.0,
+     "sulfate_mg_l": 187.0,
+     "tds_mg_l": 700.0,
+     "zinc_mg_l": 0.0
+    }
+   },
+   "sample_dates": {
+    "2023-08-21": "2023-08-21"
+   },
+   "rounds_from": {
+    "2023-08-21": "Appendix C (Management Objective 4.1 Water Quality Monitoring) of the District's 2023 annual report"
+   }
+  },
+  {
+   "district": "Evergreen Underground Water Conservation District",
+   "state_well_number": null,
+   "district_id": "EUWCD-09812",
+   "key": "euwcd-EUWCD-09812",
+   "label": "the District's own well id EUWCD-09812 (as the table prints it)",
+   "lat": 28.95831,
+   "lon": -98.7083,
+   "coordinates_from": "the 2024 table's own Latt and Long columns",
+   "aquifer": "Queen City",
+   "aquifer_as_printed": "Queen City",
+   "county": "Atascosa",
+   "county_from": "the table's County column",
+   "rounds": {
+    "2024": {
+     "ph_su": 8.0,
+     "chloride_mg_l": 486.0,
+     "conductivity_umhos_cm": 3505.0,
+     "nitrate_below_mg_l": 0.5,
+     "nitrite_below_mg_l": 0.5,
+     "sulfate_mg_l": 460.0,
+     "tds_mg_l": 1928.0,
+     "fluoride_mg_l": 0.69,
+     "alkalinity_mg_l": 206.0,
+     "arsenic_below_mg_l": 0.0005,
+     "copper_mg_l": 0.005,
+     "calcium_hardness_mg_l": 349.6,
+     "calcium_mg_l": 140.0,
+     "lead_mg_l": 0.0008,
+     "aluminum_below_mg_l": 0.01,
+     "iron_mg_l": 0.019,
+     "sodium_mg_l": 430.0,
+     "manganese_below_mg_l": 0.01,
+     "zinc_mg_l": 0.014
+    }
+   },
+   "sample_dates": {
+    "2024": null
+   },
+   "rounds_from": {
+    "2024": "Table 4.a.1 (Water quality results) of the District's 2024 annual report"
+   }
+  },
+  {
+   "district": "Evergreen Underground Water Conservation District",
+   "state_well_number": null,
+   "district_id": "EUWCD-01391",
+   "key": "euwcd-EUWCD-01391",
+   "label": "the District's own well id EUWCD-01391 (as the table prints it)",
+   "lat": 28.90558,
+   "lon": -99.137,
+   "coordinates_from": "the 2024 table's own Latt and Long columns",
+   "aquifer": "Carrizo",
+   "aquifer_as_printed": "Carrizo",
+   "county": "Frio",
+   "county_from": "the table's County column",
+   "rounds": {
+    "2024": {
+     "ph_su": 7.6,
+     "chloride_mg_l": 29.0,
+     "conductivity_umhos_cm": 663.0,
+     "nitrate_below_mg_l": 0.5,
+     "nitrite_below_mg_l": 0.5,
+     "sulfate_mg_l": 71.0,
+     "tds_mg_l": 392.0,
+     "fluoride_mg_l": 0.5,
+     "alkalinity_mg_l": 248.0,
+     "arsenic_below_mg_l": 0.0005,
+     "copper_below_mg_l": 0.005,
+     "calcium_hardness_mg_l": 239.7,
+     "calcium_mg_l": 96.0,
+     "lead_below_mg_l": 0.0005,
+     "aluminum_below_mg_l": 0.01,
+     "iron_mg_l": 0.18,
+     "sodium_mg_l": 26.0,
+     "manganese_below_mg_l": 0.01,
+     "zinc_below_mg_l": 0.01
+    }
+   },
+   "sample_dates": {
+    "2024": null
+   },
+   "rounds_from": {
+    "2024": "Table 4.a.1 (Water quality results) of the District's 2024 annual report"
+   }
+  },
+  {
+   "district": "Evergreen Underground Water Conservation District",
+   "state_well_number": null,
+   "district_id": "EUWCD-01826",
+   "key": "euwcd-EUWCD-01826",
+   "label": "the District's own well id EUWCD-01826 (as the table prints it)",
+   "lat": 28.93238,
+   "lon": -99.1704,
+   "coordinates_from": "the 2024 table's own Latt and Long columns",
+   "aquifer": "Carrizo",
+   "aquifer_as_printed": "Carrizo",
+   "county": "Frio",
+   "county_from": "the table's County column",
+   "rounds": {
+    "2024": {
+     "ph_su": 7.1,
+     "chloride_mg_l": 30.0,
+     "conductivity_umhos_cm": 688.0,
+     "nitrate_below_mg_l": 0.5,
+     "nitrite_below_mg_l": 0.5,
+     "sulfate_mg_l": 72.0,
+     "tds_mg_l": 396.0,
+     "fluoride_below_mg_l": 0.5,
+     "alkalinity_mg_l": 246.0,
+     "arsenic_below_mg_l": 0.0005,
+     "copper_below_mg_l": 0.005,
+     "calcium_hardness_mg_l": 244.7,
+     "calcium_mg_l": 98.0,
+     "lead_below_mg_l": 0.0005,
+     "aluminum_below_mg_l": 0.01,
+     "iron_mg_l": 0.15,
+     "sodium_mg_l": 25.0,
+     "manganese_mg_l": 0.011,
+     "zinc_below_mg_l": 0.01
+    }
+   },
+   "sample_dates": {
+    "2024": null
+   },
+   "rounds_from": {
+    "2024": "Table 4.a.1 (Water quality results) of the District's 2024 annual report"
+   }
+  },
+  {
+   "district": "Evergreen Underground Water Conservation District",
+   "state_well_number": null,
+   "district_id": "EUWCD-08572",
+   "key": "euwcd-EUWCD-08572",
+   "label": "the District's own well id EUWCD-08572 (as the table prints it)",
+   "lat": 28.87722,
+   "lon": -99.1558,
+   "coordinates_from": "the 2024 table's own Latt and Long columns",
+   "aquifer": "Carrizo",
+   "aquifer_as_printed": "Carrizo",
+   "county": "Frio",
+   "county_from": "the table's County column",
+   "rounds": {
+    "2024": {
+     "ph_su": 7.8,
+     "chloride_mg_l": 27.0,
+     "conductivity_umhos_cm": 651.0,
+     "nitrate_below_mg_l": 0.5,
+     "nitrite_below_mg_l": 0.5,
+     "sulfate_mg_l": 69.0,
+     "tds_mg_l": 376.0,
+     "fluoride_below_mg_l": 0.5,
+     "alkalinity_mg_l": 248.0,
+     "arsenic_below_mg_l": 0.0005,
+     "copper_mg_l": 0.006,
+     "calcium_hardness_mg_l": 239.7,
+     "calcium_mg_l": 96.0,
+     "lead_below_mg_l": 0.0005,
+     "aluminum_below_mg_l": 0.01,
+     "iron_mg_l": 0.27,
+     "sodium_mg_l": 25.0,
+     "manganese_mg_l": 0.011,
+     "zinc_mg_l": 0.042
+    }
+   },
+   "sample_dates": {
+    "2024": null
+   },
+   "rounds_from": {
+    "2024": "Table 4.a.1 (Water quality results) of the District's 2024 annual report"
+   }
+  },
+  {
+   "district": "Evergreen Underground Water Conservation District",
+   "state_well_number": null,
+   "district_id": "EUWCD-08968",
+   "key": "euwcd-EUWCD-08968",
+   "label": "the District's own well id EUWCD-08968 (as the table prints it)",
+   "lat": null,
+   "lon": null,
+   "coordinates_from": null,
+   "aquifer": "Queen City",
+   "aquifer_as_printed": "Queen City",
+   "county": "Frio",
+   "county_from": "the table's County column",
+   "rounds": {
+    "2023-02-09": {
+     "alkalinity_mg_l": 238.0,
+     "aluminum_mg_l": 0.0,
+     "arsenic_mg_l": 0.0,
+     "calcium_mg_l": 206.0,
+     "calcium_hardness_mg_l": 514.4,
+     "chloride_mg_l": 237.0,
+     "conductivity_umhos_cm": 2182.0,
+     "copper_mg_l": 0.0,
+     "fluoride_mg_l": 0.0,
+     "iron_mg_l": 0.25,
+     "lead_mg_l": 0.0,
+     "manganese_mg_l": 0.22,
+     "nitrate_mg_l": 0.0,
+     "nitrite_mg_l": 0.0,
+     "ph_su": 7.9,
+     "sodium_mg_l": 146.0,
+     "sulfate_mg_l": 498.0,
+     "tds_mg_l": 1384.0,
+     "zinc_mg_l": 0.03
+    }
+   },
+   "sample_dates": {
+    "2023-02-09": "2023-02-09"
+   },
+   "rounds_from": {
+    "2023-02-09": "Appendix C (Management Objective 4.1 Water Quality Monitoring) of the District's 2023 annual report"
+   }
+  },
+  {
+   "district": "Evergreen Underground Water Conservation District",
+   "state_well_number": null,
+   "district_id": "EUWCD-09542",
+   "key": "euwcd-EUWCD-09542",
+   "label": "the District's own well id EUWCD-09542 (as the table prints it)",
+   "lat": null,
+   "lon": null,
+   "coordinates_from": null,
+   "aquifer": "Carrizo",
+   "aquifer_as_printed": "Carrizo",
+   "county": "Frio",
+   "county_from": "the table's County column",
+   "rounds": {
+    "2023-06-15": {
+     "alkalinity_mg_l": 274.0,
+     "aluminum_mg_l": 0.0,
+     "arsenic_mg_l": 0.0,
+     "calcium_mg_l": 98.0,
+     "calcium_hardness_mg_l": 244.7,
+     "chloride_mg_l": 81.0,
+     "conductivity_umhos_cm": 1156.0,
+     "copper_mg_l": 0.0,
+     "fluoride_mg_l": 0.39,
+     "iron_mg_l": 2.2,
+     "lead_mg_l": 0.0,
+     "manganese_mg_l": 0.02,
+     "nitrate_mg_l": 0.3,
+     "nitrite_mg_l": 0.0,
+     "ph_su": 7.5,
+     "sodium_mg_l": 120.0,
+     "sulfate_mg_l": 187.0,
+     "tds_mg_l": 700.0,
+     "zinc_mg_l": 0.02
+    }
+   },
+   "sample_dates": {
+    "2023-06-15": "2023-06-15"
+   },
+   "rounds_from": {
+    "2023-06-15": "Appendix C (Management Objective 4.1 Water Quality Monitoring) of the District's 2023 annual report"
+   }
+  },
+  {
+   "district": "Evergreen Underground Water Conservation District",
+   "state_well_number": null,
+   "district_id": "EUWCD-09543",
+   "key": "euwcd-EUWCD-09543",
+   "label": "the District's own well id EUWCD-09543 (as the table prints it)",
+   "lat": null,
+   "lon": null,
+   "coordinates_from": null,
+   "aquifer": "Queen City",
+   "aquifer_as_printed": "Queen City",
+   "county": "Frio",
+   "county_from": "the table's County column",
+   "rounds": {
+    "2023-06-15": {
+     "alkalinity_mg_l": 278.0,
+     "aluminum_mg_l": 0.0,
+     "arsenic_mg_l": 0.0,
+     "calcium_mg_l": 48.2,
+     "calcium_hardness_mg_l": 120.4,
+     "chloride_mg_l": 164.0,
+     "conductivity_umhos_cm": 1556.0,
+     "copper_mg_l": 0.02,
+     "fluoride_mg_l": 0.51,
+     "iron_mg_l": 0.98,
+     "lead_mg_l": 0.0,
+     "manganese_mg_l": 0.02,
+     "nitrate_mg_l": 0.0,
+     "nitrite_mg_l": 0.0,
+     "ph_su": 7.8,
+     "sodium_mg_l": 251.0,
+     "sulfate_mg_l": 232.0,
+     "tds_mg_l": 912.0,
+     "zinc_mg_l": 0.07
+    }
+   },
+   "sample_dates": {
+    "2023-06-15": "2023-06-15"
+   },
+   "rounds_from": {
+    "2023-06-15": "Appendix C (Management Objective 4.1 Water Quality Monitoring) of the District's 2023 annual report"
+   }
+  },
+  {
+   "district": "Evergreen Underground Water Conservation District",
+   "state_well_number": null,
+   "district_id": "EUWCD-09810",
+   "key": "euwcd-EUWCD-09810",
+   "label": "the District's own well id EUWCD-09810 (as the table prints it)",
+   "lat": 28.92499,
+   "lon": -99.1617,
+   "coordinates_from": "the 2024 table's own Latt and Long columns",
+   "aquifer": "Queen City",
+   "aquifer_as_printed": "Queen City",
+   "county": "Frio",
+   "county_from": "the table's County column",
+   "rounds": {
+    "2024": {
+     "ph_su": 7.5,
+     "chloride_mg_l": 84.0,
+     "conductivity_umhos_cm": 1019.0,
+     "nitrate_below_mg_l": 0.5,
+     "nitrite_below_mg_l": 0.5,
+     "sulfate_mg_l": 105.0,
+     "tds_mg_l": 568.0,
+     "fluoride_mg_l": 0.5,
+     "alkalinity_mg_l": 302.0,
+     "arsenic_below_mg_l": 0.0005,
+     "copper_mg_l": 0.005,
+     "calcium_hardness_mg_l": 112.4,
+     "calcium_mg_l": 45.0,
+     "lead_below_mg_l": 0.0005,
+     "aluminum_mg_l": 0.2,
+     "iron_mg_l": 0.18,
+     "sodium_mg_l": 140.0,
+     "manganese_mg_l": 0.052,
+     "zinc_mg_l": 0.026
+    }
+   },
+   "sample_dates": {
+    "2024": null
+   },
+   "rounds_from": {
+    "2024": "Table 4.a.1 (Water quality results) of the District's 2024 annual report"
+   }
+  },
+  {
+   "district": "Evergreen Underground Water Conservation District",
+   "state_well_number": null,
+   "district_id": "EUWCD-03462",
+   "key": "euwcd-EUWCD-03462",
+   "label": "the District's own well id EUWCD-03462 (as the table prints it)",
+   "lat": 28.91028,
+   "lon": -97.7475,
+   "coordinates_from": "the 2024 table's own Latt and Long columns",
+   "aquifer": "Gulf Coast",
+   "aquifer_as_printed": "Gulf Coast",
+   "county": "Karnes",
+   "county_from": "the table's County column",
+   "rounds": {
+    "2024": {
+     "ph_su": 7.3,
+     "chloride_mg_l": 269.0,
+     "conductivity_umhos_cm": 1394.0,
+     "nitrate_mg_l": 0.9,
+     "nitrite_below_mg_l": 0.5,
+     "sulfate_mg_l": 53.0,
+     "tds_mg_l": 950.0,
+     "fluoride_below_mg_l": 0.5,
+     "alkalinity_mg_l": 258.0,
+     "arsenic_mg_l": 0.0028,
+     "copper_below_mg_l": 0.005,
+     "calcium_hardness_mg_l": 374.6,
+     "calcium_mg_l": 150.0,
+     "lead_below_mg_l": 0.0005,
+     "aluminum_below_mg_l": 0.01,
+     "iron_below_mg_l": 0.01,
+     "sodium_mg_l": 79.0,
+     "manganese_below_mg_l": 0.01,
+     "zinc_mg_l": 0.014
+    }
+   },
+   "sample_dates": {
+    "2024": null
+   },
+   "rounds_from": {
+    "2024": "Table 4.a.1 (Water quality results) of the District's 2024 annual report"
+   }
+  },
+  {
+   "district": "Evergreen Underground Water Conservation District",
+   "state_well_number": null,
+   "district_id": "EUWCD-03748",
+   "key": "euwcd-EUWCD-03748",
+   "label": "the District's own well id EUWCD-03748 (as the table prints it)",
+   "lat": null,
+   "lon": null,
+   "coordinates_from": null,
+   "aquifer": "Gulf Coast",
+   "aquifer_as_printed": "Gulf Coast",
+   "county": "Karnes",
+   "county_from": "the table's County column",
+   "rounds": {
+    "2023-12-26": {
+     "alkalinity_mg_l": 332.0,
+     "aluminum_mg_l": 0.04,
+     "arsenic_mg_l": 0.01,
+     "calcium_mg_l": 212.0,
+     "calcium_hardness_mg_l": 529.4,
+     "chloride_mg_l": 844.0,
+     "conductivity_umhos_cm": 6705.0,
+     "copper_mg_l": 0.01,
+     "fluoride_mg_l": 0.72,
+     "iron_mg_l": 0.28,
+     "lead_mg_l": 0.0,
+     "manganese_mg_l": 0.03,
+     "nitrate_mg_l": 1.6,
+     "nitrite_mg_l": 0.0,
+     "ph_su": 7.5,
+     "sodium_mg_l": 822.0,
+     "sulfate_mg_l": 1362.0,
+     "tds_mg_l": 3776.0,
+     "zinc_mg_l": 0.13
+    }
+   },
+   "sample_dates": {
+    "2023-12-26": "2023-12-26"
+   },
+   "rounds_from": {
+    "2023-12-26": "Appendix C (Management Objective 4.1 Water Quality Monitoring) of the District's 2023 annual report"
+   }
+  },
+  {
+   "district": "Evergreen Underground Water Conservation District",
+   "state_well_number": null,
+   "district_id": "EUWCD-08086",
+   "key": "euwcd-EUWCD-08086",
+   "label": "the District's own well id EUWCD-08086 (as the table prints it)",
+   "lat": 28.89434,
+   "lon": -97.6925,
+   "coordinates_from": "the 2024 table's own Latt and Long columns",
+   "aquifer": "Gulf Coast",
+   "aquifer_as_printed": "Gulf Coast",
+   "county": "Karnes",
+   "county_from": "the table's County column",
+   "rounds": {
+    "2024": {
+     "ph_su": 7.6,
+     "chloride_mg_l": 284.0,
+     "conductivity_umhos_cm": 1392.0,
+     "nitrate_mg_l": 3.7,
+     "nitrite_below_mg_l": 0.5,
+     "sulfate_mg_l": 30.0,
+     "tds_mg_l": 936.0,
+     "fluoride_mg_l": 0.56,
+     "alkalinity_mg_l": 232.0,
+     "arsenic_mg_l": 0.0011,
+     "copper_below_mg_l": 0.005,
+     "calcium_hardness_mg_l": 324.6,
+     "calcium_mg_l": 130.0,
+     "lead_below_mg_l": 0.0005,
+     "aluminum_below_mg_l": 0.01,
+     "iron_below_mg_l": 0.01,
+     "sodium_mg_l": 100.0,
+     "manganese_below_mg_l": 0.01,
+     "zinc_mg_l": 0.011
+    }
+   },
+   "sample_dates": {
+    "2024": null
+   },
+   "rounds_from": {
+    "2024": "Table 4.a.1 (Water quality results) of the District's 2024 annual report"
+   }
+  },
+  {
+   "district": "Evergreen Underground Water Conservation District",
+   "state_well_number": null,
+   "district_id": "EUWCD-09525",
+   "key": "euwcd-EUWCD-09525",
+   "label": "the District's own well id EUWCD-09525 (as the table prints it)",
+   "lat": null,
+   "lon": null,
+   "coordinates_from": null,
+   "aquifer": "Gulf Coast",
+   "aquifer_as_printed": "Gulf Coast",
+   "county": "Karnes",
+   "county_from": "the table's County column",
+   "rounds": {
+    "2023-12-26": {
+     "alkalinity_mg_l": 266.0,
+     "aluminum_mg_l": 0.0,
+     "arsenic_mg_l": 0.0,
+     "calcium_mg_l": 150.0,
+     "calcium_hardness_mg_l": 374.6,
+     "chloride_mg_l": 329.0,
+     "conductivity_umhos_cm": 1630.0,
+     "copper_mg_l": 0.0,
+     "fluoride_mg_l": 0.62,
+     "iron_mg_l": 0.0,
+     "lead_mg_l": 0.0,
+     "manganese_mg_l": 0.0,
+     "nitrate_mg_l": 1.6,
+     "nitrite_mg_l": 0.0,
+     "ph_su": 7.7,
+     "sodium_mg_l": 150.0,
+     "sulfate_mg_l": 68.0,
+     "tds_mg_l": 1012.0,
+     "zinc_mg_l": 0.01
+    }
+   },
+   "sample_dates": {
+    "2023-12-26": "2023-12-26"
+   },
+   "rounds_from": {
+    "2023-12-26": "Appendix C (Management Objective 4.1 Water Quality Monitoring) of the District's 2023 annual report"
+   }
+  },
+  {
+   "district": "Evergreen Underground Water Conservation District",
+   "state_well_number": null,
+   "district_id": "EUWCD-09526",
+   "key": "euwcd-EUWCD-09526",
+   "label": "the District's own well id EUWCD-09526 (as the table prints it)",
+   "lat": null,
+   "lon": null,
+   "coordinates_from": null,
+   "aquifer": "Gulf Coast",
+   "aquifer_as_printed": "Gulf Coast",
+   "county": "Karnes",
+   "county_from": "the table's County column",
+   "rounds": {
+    "2023-12-26": {
+     "alkalinity_mg_l": 260.0,
+     "aluminum_mg_l": 0.06,
+     "arsenic_mg_l": 0.0,
+     "calcium_mg_l": 160.0,
+     "calcium_hardness_mg_l": 399.5,
+     "chloride_mg_l": 295.0,
+     "conductivity_umhos_cm": 1546.0,
+     "copper_mg_l": 0.01,
+     "fluoride_mg_l": 0.64,
+     "iron_mg_l": 0.04,
+     "lead_mg_l": 0.0,
+     "manganese_mg_l": 0.0,
+     "nitrate_mg_l": 1.0,
+     "nitrite_mg_l": 0.0,
+     "ph_su": 7.5,
+     "sodium_mg_l": 120.0,
+     "sulfate_mg_l": 79.0,
+     "tds_mg_l": 940.0,
+     "zinc_mg_l": 0.02
+    }
+   },
+   "sample_dates": {
+    "2023-12-26": "2023-12-26"
+   },
+   "rounds_from": {
+    "2023-12-26": "Appendix C (Management Objective 4.1 Water Quality Monitoring) of the District's 2023 annual report"
+   }
+  },
+  {
+   "district": "Evergreen Underground Water Conservation District",
+   "state_well_number": null,
+   "district_id": "EUWCD-09769",
+   "key": "euwcd-EUWCD-09769",
+   "label": "the District's own well id EUWCD-09769 (as the table prints it)",
+   "lat": 28.88823,
+   "lon": -97.7031,
+   "coordinates_from": "the 2024 table's own Latt and Long columns",
+   "aquifer": "Gulf Coast",
+   "aquifer_as_printed": "Gulf Coast",
+   "county": "Karnes",
+   "county_from": "the table's County column",
+   "rounds": {
+    "2024": {
+     "ph_su": 7.5,
+     "chloride_mg_l": 378.0,
+     "conductivity_umhos_cm": 1656.0,
+     "nitrate_mg_l": 2.0,
+     "nitrite_below_mg_l": 0.5,
+     "sulfate_mg_l": 42.0,
+     "tds_mg_l": 1140.0,
+     "fluoride_mg_l": 0.59,
+     "alkalinity_mg_l": 222.0,
+     "arsenic_mg_l": 0.0013,
+     "copper_below_mg_l": 0.005,
+     "calcium_hardness_mg_l": 324.6,
+     "calcium_mg_l": 130.0,
+     "lead_below_mg_l": 0.0005,
+     "aluminum_below_mg_l": 0.01,
+     "iron_below_mg_l": 0.01,
+     "sodium_mg_l": 120.0,
+     "manganese_below_mg_l": 0.01,
+     "zinc_mg_l": 0.012
+    }
+   },
+   "sample_dates": {
+    "2024": null
+   },
+   "rounds_from": {
+    "2024": "Table 4.a.1 (Water quality results) of the District's 2024 annual report"
+   }
+  },
+  {
+   "district": "Evergreen Underground Water Conservation District",
+   "state_well_number": null,
+   "district_id": "EUWCD-09006",
+   "key": "euwcd-EUWCD-09006",
+   "label": "the District's own well id EUWCD-09006 (as the table prints it)",
+   "lat": 28.98204,
+   "lon": -98.1762,
+   "coordinates_from": "the 2024 table's own Latt and Long columns",
+   "aquifer": "Jackson",
+   "aquifer_as_printed": "Jackson",
+   "county": "Wilson",
+   "county_from": "the table's County column",
+   "rounds": {
+    "2024": {
+     "ph_su": 7.5,
+     "chloride_mg_l": 421.0,
+     "conductivity_umhos_cm": 4925.0,
+     "nitrate_below_mg_l": 1.0,
+     "nitrite_below_mg_l": 1.0,
+     "sulfate_mg_l": 1213.0,
+     "tds_mg_l": 3060.0,
+     "fluoride_below_mg_l": 1.0,
+     "alkalinity_mg_l": 302.0,
+     "arsenic_below_mg_l": 0.0005,
+     "copper_below_mg_l": 0.005,
+     "calcium_hardness_mg_l": 724.1,
+     "calcium_mg_l": 290.0,
+     "lead_below_mg_l": 0.0005,
+     "aluminum_below_mg_l": 0.01,
+     "iron_mg_l": 0.59,
+     "sodium_mg_l": 560.0,
+     "manganese_mg_l": 0.064,
+     "zinc_mg_l": 0.026
+    }
+   },
+   "sample_dates": {
+    "2024": null
+   },
+   "rounds_from": {
+    "2024": "Table 4.a.1 (Water quality results) of the District's 2024 annual report"
+   }
+  },
+  {
+   "district": "Evergreen Underground Water Conservation District",
+   "state_well_number": null,
+   "district_id": "EUWCD-09145",
+   "key": "euwcd-EUWCD-09145",
+   "label": "the District's own well id EUWCD-09145 (as the table prints it)",
+   "lat": null,
+   "lon": null,
+   "coordinates_from": null,
+   "aquifer": "Yegua",
+   "aquifer_as_printed": "Yegua",
+   "county": "Wilson",
+   "county_from": "the table's County column",
+   "rounds": {
+    "2023-02-10": {
+     "alkalinity_mg_l": 336.0,
+     "aluminum_mg_l": 0.0,
+     "arsenic_mg_l": 0.0,
+     "calcium_mg_l": 200.0,
+     "calcium_hardness_mg_l": 499.4,
+     "chloride_mg_l": 268.0,
+     "conductivity_umhos_cm": 3273.0,
+     "copper_mg_l": 0.0,
+     "fluoride_mg_l": 0.0,
+     "iron_mg_l": 0.59,
+     "lead_mg_l": 0.0,
+     "manganese_mg_l": 0.4,
+     "nitrate_mg_l": 0.0,
+     "nitrite_mg_l": 0.0,
+     "ph_su": 7.8,
+     "sodium_mg_l": 324.0,
+     "sulfate_mg_l": 833.0,
+     "tds_mg_l": 1972.0,
+     "zinc_mg_l": 0.02
+    }
+   },
+   "sample_dates": {
+    "2023-02-10": "2023-02-10"
+   },
+   "rounds_from": {
+    "2023-02-10": "Appendix C (Management Objective 4.1 Water Quality Monitoring) of the District's 2023 annual report"
+   }
+  },
+  {
+   "district": "Evergreen Underground Water Conservation District",
+   "state_well_number": null,
+   "district_id": "EUWCD-09510",
+   "key": "euwcd-EUWCD-09510",
+   "label": "the District's own well id EUWCD-09510 (as the table prints it)",
+   "lat": null,
+   "lon": null,
+   "coordinates_from": null,
+   "aquifer": "Yegua",
+   "aquifer_as_printed": "Yegua",
+   "county": "Wilson",
+   "county_from": "the table's County column",
+   "rounds": {
+    "2023-12-07": {
+     "alkalinity_mg_l": 384.0,
+     "aluminum_mg_l": 0.0,
+     "arsenic_mg_l": 0.0,
+     "calcium_mg_l": 210.0,
+     "calcium_hardness_mg_l": 524.0,
+     "chloride_mg_l": 282.0,
+     "conductivity_umhos_cm": 5060.0,
+     "copper_mg_l": 0.0,
+     "fluoride_mg_l": 0.0,
+     "iron_mg_l": 0.54,
+     "lead_mg_l": 0.0,
+     "manganese_mg_l": 0.25,
+     "nitrate_mg_l": 0.0,
+     "nitrite_mg_l": 0.0,
+     "ph_su": 7.3,
+     "sodium_mg_l": 610.0,
+     "sulfate_mg_l": 1376.0,
+     "tds_mg_l": 2876.0,
+     "zinc_mg_l": 0.0
+    }
+   },
+   "sample_dates": {
+    "2023-12-07": "2023-12-07"
+   },
+   "rounds_from": {
+    "2023-12-07": "Appendix C (Management Objective 4.1 Water Quality Monitoring) of the District's 2023 annual report"
+   }
+  },
+  {
+   "district": "Evergreen Underground Water Conservation District",
+   "state_well_number": null,
+   "district_id": "EUWCD-09517",
+   "key": "euwcd-EUWCD-09517",
+   "label": "the District's own well id EUWCD-09517 (as the table prints it)",
+   "lat": null,
+   "lon": null,
+   "coordinates_from": null,
+   "aquifer": "Carrizo",
+   "aquifer_as_printed": "Carrizo",
+   "county": "Wilson",
+   "county_from": "the table's County column",
+   "rounds": {
+    "2023-12-07": {
+     "alkalinity_mg_l": 384.0,
+     "aluminum_mg_l": 0.0,
+     "arsenic_mg_l": 0.0,
+     "calcium_mg_l": 2.4,
+     "calcium_hardness_mg_l": 6.0,
+     "chloride_mg_l": 36.0,
+     "conductivity_umhos_cm": 914.0,
+     "copper_mg_l": 0.0,
+     "fluoride_mg_l": 0.0,
+     "iron_mg_l": 0.23,
+     "lead_mg_l": 0.0,
+     "manganese_mg_l": 0.03,
+     "nitrate_mg_l": 0.0,
+     "nitrite_mg_l": 0.0,
+     "ph_su": 8.5,
+     "sodium_mg_l": 200.0,
+     "sulfate_mg_l": 23.0,
+     "tds_mg_l": 518.0,
+     "zinc_mg_l": 0.01
+    }
+   },
+   "sample_dates": {
+    "2023-12-07": "2023-12-07"
+   },
+   "rounds_from": {
+    "2023-12-07": "Appendix C (Management Objective 4.1 Water Quality Monitoring) of the District's 2023 annual report"
+   }
+  },
   {
    "district": "Panhandle Groundwater Conservation District",
    "state_well_number": "0652713",
@@ -9665,6 +11275,186 @@
   }
  ],
  "rollups": [
+  {
+   "district": "Evergreen Underground Water Conservation District",
+   "scope": "aquifer",
+   "name": "Carrizo",
+   "wells": 5,
+   "samples": 5,
+   "years": [
+    2023,
+    2024
+   ],
+   "median_tds_mg_l": 396.0,
+   "samples_with_tds": 5,
+   "samples_tds_over_1000": 0,
+   "median_nitrate_mg_l": 0.15,
+   "samples_with_nitrate_measured": 2,
+   "samples_nitrate_over_10": 0,
+   "samples_nitrate_below_the_limit": 3
+  },
+  {
+   "district": "Evergreen Underground Water Conservation District",
+   "scope": "aquifer",
+   "name": "Gulf Coast",
+   "wells": 12,
+   "samples": 12,
+   "years": [
+    2022,
+    2024
+   ],
+   "median_tds_mg_l": 1046.0,
+   "samples_with_tds": 12,
+   "samples_tds_over_1000": 7,
+   "median_nitrate_mg_l": 1.8,
+   "samples_with_nitrate_measured": 8,
+   "samples_nitrate_over_10": 0,
+   "samples_nitrate_below_the_limit": 4
+  },
+  {
+   "district": "Evergreen Underground Water Conservation District",
+   "scope": "aquifer",
+   "name": "Jackson",
+   "wells": 1,
+   "samples": 1,
+   "years": [
+    2024,
+    2024
+   ],
+   "median_tds_mg_l": 3060.0,
+   "samples_with_tds": 1,
+   "samples_tds_over_1000": 1,
+   "median_nitrate_mg_l": null,
+   "samples_with_nitrate_measured": 0,
+   "samples_nitrate_over_10": 0,
+   "samples_nitrate_below_the_limit": 1
+  },
+  {
+   "district": "Evergreen Underground Water Conservation District",
+   "scope": "aquifer",
+   "name": "Queen City",
+   "wells": 7,
+   "samples": 7,
+   "years": [
+    2023,
+    2024
+   ],
+   "median_tds_mg_l": 788.0,
+   "samples_with_tds": 7,
+   "samples_tds_over_1000": 2,
+   "median_nitrate_mg_l": 0.0,
+   "samples_with_nitrate_measured": 4,
+   "samples_nitrate_over_10": 0,
+   "samples_nitrate_below_the_limit": 3
+  },
+  {
+   "district": "Evergreen Underground Water Conservation District",
+   "scope": "aquifer",
+   "name": "Yegua",
+   "wells": 3,
+   "samples": 3,
+   "years": [
+    2023,
+    2023
+   ],
+   "median_tds_mg_l": 2876.0,
+   "samples_with_tds": 3,
+   "samples_tds_over_1000": 3,
+   "median_nitrate_mg_l": 0.0,
+   "samples_with_nitrate_measured": 3,
+   "samples_nitrate_over_10": 0,
+   "samples_nitrate_below_the_limit": 0
+  },
+  {
+   "district": "Evergreen Underground Water Conservation District",
+   "scope": "aquifer",
+   "name": "Yegua/Jackson",
+   "wells": 6,
+   "samples": 6,
+   "years": [
+    2022,
+    2022
+   ],
+   "median_tds_mg_l": 2202.0,
+   "samples_with_tds": 6,
+   "samples_tds_over_1000": 5,
+   "median_nitrate_mg_l": 2.65,
+   "samples_with_nitrate_measured": 2,
+   "samples_nitrate_over_10": 0,
+   "samples_nitrate_below_the_limit": 4
+  },
+  {
+   "district": "Evergreen Underground Water Conservation District",
+   "scope": "county",
+   "name": "Atascosa",
+   "wells": 5,
+   "samples": 5,
+   "years": [
+    2023,
+    2024
+   ],
+   "median_tds_mg_l": 788.0,
+   "samples_with_tds": 5,
+   "samples_tds_over_1000": 2,
+   "median_nitrate_mg_l": 0.0,
+   "samples_with_nitrate_measured": 3,
+   "samples_nitrate_over_10": 0,
+   "samples_nitrate_below_the_limit": 2
+  },
+  {
+   "district": "Evergreen Underground Water Conservation District",
+   "scope": "county",
+   "name": "Frio",
+   "wells": 7,
+   "samples": 7,
+   "years": [
+    2023,
+    2024
+   ],
+   "median_tds_mg_l": 568.0,
+   "samples_with_tds": 7,
+   "samples_tds_over_1000": 1,
+   "median_nitrate_mg_l": 0.0,
+   "samples_with_nitrate_measured": 3,
+   "samples_nitrate_over_10": 0,
+   "samples_nitrate_below_the_limit": 4
+  },
+  {
+   "district": "Evergreen Underground Water Conservation District",
+   "scope": "county",
+   "name": "Karnes",
+   "wells": 6,
+   "samples": 6,
+   "years": [
+    2023,
+    2024
+   ],
+   "median_tds_mg_l": 981.0,
+   "samples_with_tds": 6,
+   "samples_tds_over_1000": 3,
+   "median_nitrate_mg_l": 1.6,
+   "samples_with_nitrate_measured": 6,
+   "samples_nitrate_over_10": 0,
+   "samples_nitrate_below_the_limit": 0
+  },
+  {
+   "district": "Evergreen Underground Water Conservation District",
+   "scope": "county",
+   "name": "Wilson",
+   "wells": 4,
+   "samples": 4,
+   "years": [
+    2023,
+    2024
+   ],
+   "median_tds_mg_l": 2424.0,
+   "samples_with_tds": 4,
+   "samples_tds_over_1000": 3,
+   "median_nitrate_mg_l": 0.0,
+   "samples_with_nitrate_measured": 3,
+   "samples_nitrate_over_10": 0,
+   "samples_nitrate_below_the_limit": 1
+  },
   {
    "district": "Panhandle Groundwater Conservation District",
    "scope": "aquifer",

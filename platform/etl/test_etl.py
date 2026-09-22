@@ -11226,20 +11226,21 @@ if os.path.exists(_drp):
           f"  the shapefile reader: two fixture wells read by the spec's map, a blank county filled by position, NaT and 0 ft read as missing, the address, permit-holder and driller fields never carried: {_r15} {_m15.get('dropped_fields')}")
 
 # ---------------------------------------------------------------- district water-quality networks: the District's own sampling, the unit implied and said to be
-print("\ndistrict water quality: Panhandle GCD's 305-well sampling network, three rounds, a blank round never a zero, the nearest well's last sample")
+print("\ndistrict water quality: Panhandle GCD's 305-well sampling network, three rounds, a blank round never a zero, the nearest well's last sample; Evergreen UWCD's dated laboratory samples from its annual reports' tables")
 import districtquality as _dqy
 _dqp = os.path.join(_REPO, "data", "water", "district_water_quality.json")
 if os.path.exists(_dqp):
     with open(_dqp, encoding="utf-8") as _fh:
         _dqd = json.load(_fh)
     _dqm, _dqw, _dqs = _dqd["meta"], _dqd["wells"], _dqd["meta"]["sources"]["pgcd"]
-    check(_dqm["wells"] == len(_dqw) == _dqs["service_count"] == 305 and _dqm["samples"] == sum(len(w["rounds"]) for w in _dqw) >= 600
+    _dqpw = [w for w in _dqw if w["district"].startswith("Panhandle")]
+    check(len(_dqpw) == _dqs["wells"] == _dqs["service_count"] == 305 and _dqm["wells"] == len(_dqw) and _dqm["samples"] == sum(len(w["rounds"]) for w in _dqw) >= 600
           and _dqs["rounds"] == ["2021-2022", "2023-2024", "2025-2026"] and _dqs["wells_sampled_by_round"]["2025-2026"] >= 250,
-          f"{_dqm['wells']} wells equal the service's count; {_dqm['samples']} well-rounds counted from the rows across three two-year rounds")
-    check(all(len(w["state_well_number"]) == 7 and w["state_well_number"].isdigit() for w in _dqw) and any(w["state_well_number"].startswith("0") for w in _dqw)
+          f"{_dqs['wells']} Panhandle wells equal the service's count; {_dqm['samples']} well-rounds counted from the rows across three two-year rounds")
+    check(all(len(w["state_well_number"]) == 7 and w["state_well_number"].isdigit() for w in _dqpw) and any(w["state_well_number"].startswith("0") for w in _dqpw)
           and all(all(v is not None for v in rd.values()) and rd for w in _dqw for rd in w["rounds"].values())
-          and all(set(rd) <= {"nitrate_mg_l", "fluoride_mg_l", "chloride_mg_l", "iron_mg_l", "sulfate_mg_l", "tds_mg_l"} for w in _dqw for rd in w["rounds"].values()),
-          "  well numbers are seven digits with the leading zero restored; a round that was not sampled is absent, never a row of zeros")
+          and all(set(rd) <= {"nitrate_mg_l", "fluoride_mg_l", "chloride_mg_l", "iron_mg_l", "sulfate_mg_l", "tds_mg_l"} for w in _dqpw for rd in w["rounds"].values()),
+          "  Panhandle well numbers are seven digits with the leading zero restored; a round that was not sampled is absent, never a row of zeros")
     check("IMPLIED" in _dqs["unit"] and "states no unit" in _dqs["unit"] and _dqs["printed_zeros_by_constituent"].get("iron", 0) > 50
           and "no drinking-water standard is applied" in _dqs["gwqi"] and "a blank round is no sample, never a zero" in _dqm["is_not"],
           "  the unit is said to be implied, the printed zeros are counted by constituent, and the GWQI is the District's own word with no standard applied here")
@@ -11256,6 +11257,135 @@ if os.path.exists(_dqp):
     _dql = _slg.LINES["usgs_groundwater"]({"location.lat": 35.147, "location.lon": -101.596, "parcel.county": "Armstrong"}) or ""
     check("Panhandle GCD's own water-quality monitoring well" in _dql and ("Panhandle GCD's own observation well" in _dql or "USGS groundwater:" in _dql),
           "  the USGS groundwater line carries the District's sample after the District's level")
+    # ---- batch 42: Evergreen UWCD's water-quality sample tables (2022, 2023, 2024) as a second source — dated laboratory samples under the District's own ids
+    _dqe = _dqd["meta"]["sources"]["euwcd"]
+    _dqev = [w for w in _dqw if w["district"].startswith("Evergreen")]
+    _dqdocs = {d["label"]: d for d in _dqe["documents"]}
+    check(len(_dqev) == _dqe["wells"] == 34 and _dqe["samples"] == sum(len(w["rounds"]) for w in _dqev) == 34 and _dqe["samples_by_year"] == {"2022": 12, "2023": 12, "2024": 10}
+          and _dqm["wells"] == len(_dqw) == 305 + 34 and _dqm["samples"] == 670 + 34 and _dqm["districts"] == ["Evergreen Underground Water Conservation District", "Panhandle Groundwater Conservation District"]
+          and _dqe["years"] == ["2022", "2024"] and _dqe["published_as"].startswith("the water-quality sample tables in the District's annual reports"),
+          f"Evergreen UWCD: {_dqe['wells']} wells, {_dqe['samples']} samples by year {_dqe['samples_by_year']}; the store {_dqm['wells']} wells and {_dqm['samples']} well-rounds over two districts")
+    check(set(_dqdocs) == {"2022 Annual Report", "2023 Annual Report", "2024 Annual Report", "2025 Annual Report"} and all(d.get("sha256") and d.get("url", "").startswith("https://evergreenuwcd.org/") and d.get("pages") for d in _dqdocs.values())
+          and _dqdocs["2022 Annual Report"]["parse"]["rows"] == 12 and _dqdocs["2022 Annual Report"]["parse"]["values_read"] == 119 and _dqdocs["2022 Annual Report"]["parse"]["values_below_limit"] == 25 and _dqdocs["2022 Annual Report"]["parse"]["ids_printed_twice"] == 1
+          and _dqdocs["2023 Annual Report"]["parse"]["rows"] == 12 and _dqdocs["2023 Annual Report"]["parse"]["values_read"] == 228 and _dqdocs["2023 Annual Report"]["parse"]["values_below_limit"] == 0 and _dqdocs["2023 Annual Report"]["parse"]["printed_zeros_by_constituent"]["lead"] == 12
+          and _dqdocs["2024 Annual Report"]["parse"]["rows"] == 10 and _dqdocs["2024 Annual Report"]["parse"]["values_read"] == 125 and _dqdocs["2024 Annual Report"]["parse"]["values_below_limit"] == 65
+          and _dqdocs["2024 Annual Report"]["parse"]["fragment_cells_joined"] == 43 and _dqdocs["2024 Annual Report"]["parse"]["fragments_unjoined"] == 0 and _dqdocs["2024 Annual Report"]["parse"]["rows_with_an_implausible_position"] == 0
+          and _dqdocs["2024 Annual Report"]["parse"]["aquifer_headings"] == ["Carrizo", "Gulf Coast", "Queen City", "Jackson"]
+          and all(d["parse"]["rows_with_the_wrong_cell_count"] == 0 and d["parse"]["refused_ids"] == [] and d["parse"]["header_found"] and d["parse"]["title_found"] and d["text_from"].startswith("the production-report fetcher's cached extract") for d in _dqdocs.values() if "parse" in d)
+          and "Twenty Six (26) wells" in _dqdocs["2025 Annual Report"]["refused"] and _dqdocs["2025 Annual Report"]["study_statement_found"] and "no table" in _dqdocs["2025 Annual Report"]["refused"] and "parse" not in _dqdocs["2025 Annual Report"],
+          "  the three tables read from the registry's extracts with their rows, values, censored values, printed zeros, joined fragments and aquifer headings, no row refused; the 2025 study refused as figures with the report's own count")
+    _dqw1 = next(w for w in _dqev if w["key"] == "euwcd-EUWCD-08572")
+    _dqr1 = _dqw1["rounds"]["2024"]
+    check(_dqw1["lat"] == 28.87722 and _dqw1["lon"] == -99.1558 and _dqw1["county"] == "Frio" and _dqw1["aquifer"] == "Carrizo" and _dqw1["sample_dates"] == {"2024": None} and _dqw1["district_id"] == "EUWCD-08572"
+          and _dqr1["ph_su"] == 7.8 and _dqr1["chloride_mg_l"] == 27 and _dqr1["conductivity_umhos_cm"] == 651 and _dqr1["nitrate_below_mg_l"] == 0.5 and _dqr1["tds_mg_l"] == 376 and _dqr1["arsenic_below_mg_l"] == 0.0005
+          and _dqr1["aluminum_below_mg_l"] == 0.01 and _dqr1["zinc_mg_l"] == 0.042 and _dqr1["manganese_mg_l"] == 0.011 and "nitrate_mg_l" not in _dqr1 and "arsenic_mg_l" not in _dqr1 and len(_dqr1) == 19
+          and _dqw1["coordinates_from"].startswith("the 2024 table") and "Latt" in _dqw1["coordinates_from"] and _dqw1["rounds_from"]["2024"].startswith("Table 4.a.1") and _dqw1["label"] == "the District's own well id EUWCD-08572 (as the table prints it)",
+          "  EUWCD-08572's 2024 row: the latitude, longitude and reporting limits joined from the line above (28.8772|2, -|99.1558, <0.000|5), nitrate and arsenic below their limits and never numbers, nineteen cells")
+    _dqw2 = next(w for w in _dqev if w["key"] == "euwcd-EUWCD-01391")
+    _dqw3 = next(w for w in _dqev if w["key"] == "euwcd-EUWCD-09812")
+    check(_dqw2["lon"] == -99.137 and _dqw2["lat"] == 28.90558 and _dqw2["rounds"]["2024"]["zinc_below_mg_l"] == 0.01 and _dqw2["rounds"]["2024"]["fluoride_mg_l"] == 0.5
+          and _dqw3["county"] == "Atascosa" and _dqw3["lat"] == 28.95831 and _dqw3["rounds"]["2024"]["ph_su"] == 8 and _dqw3["rounds"]["2024"]["lead_mg_l"] == 0.0008 and _dqw3["rounds"]["2024"]["manganese_below_mg_l"] == 0.01
+          and _dqe["county_polygons"] == {"agree": 10, "disagree": []} and _dqe["wells_with_a_position"] == 10 == sum(1 for w in _dqev if w["lat"] is not None) and all((w["lat"] is None) == ("2024" not in w["rounds"]) for w in _dqev),
+          "  a longitude printed whole, a '<0.01|0' limit joined, a county joined from 'Atascos|a', a lead value printed whole beside the joined limits; every 2024 well positioned by the table and inside its printed county, no other well positioned")
+    _dqw4 = next(w for w in _dqev if w["key"] == "euwcd-EUWCD-01743")
+    _dqr4 = _dqw4["rounds"]["2023-12-08"]
+    check(_dqw4["county"] == "Atascosa" and _dqw4["aquifer"] == "Queen City" and _dqw4["lat"] is None and _dqr4["alkalinity_mg_l"] == 48 and _dqr4["ph_su"] == 6.6 and _dqr4["tds_mg_l"] == 200 and _dqr4["lead_mg_l"] == 0 and _dqr4["zinc_mg_l"] == 0.01
+          and _dqr4["calcium_hardness_mg_l"] == 67.4 and _dqr4["manganese_mg_l"] == 0.73 and len(_dqr4) == 19 and _dqw4["sample_dates"]["2023-12-08"] == "2023-12-08" and "Appendix C" in _dqw4["rounds_from"]["2023-12-08"]
+          and _dqe["printed_zeros_by_constituent"]["lead"] == 12 and _dqe["printed_zeros_by_constituent"]["nitrite"] == 12 and _dqe["printed_zeros_by_constituent"]["iron"] == 1,
+          "  EUWCD-01743's 2023 row: dated, countied, unpositioned, nineteen values with the printed zeros kept as printed and counted by constituent")
+    _dqw5 = [w for w in _dqev if w["district_id"] == "EUWCD-09163"]
+    _dqw6 = next(w for w in _dqev if w["district_id"] == "EUWCD-007938")
+    check(len(_dqw5) == 2 and [w["key"] for w in _dqw5] == ["euwcd-EUWCD-09163", "euwcd-EUWCD-09163-b"] and _dqw5[0]["rounds"]["2022-12-15"]["tds_mg_l"] == 1080 and _dqw5[1]["rounds"]["2022-12-15"]["tds_mg_l"] == 1272
+          and _dqw5[1]["rounds"]["2022-12-15"]["nitrate_mg_l"] == 3.7 and _dqw5[0]["rounds"]["2022-12-15"]["nitrate_below_mg_l"] == 0.5 and "id_printed_twice" not in _dqw5[0]
+          and "keyed apart" in _dqw5[1]["id_printed_twice"] and _dqe["ids_printed_twice"] == ["EUWCD-09163"] and _dqw6["id_as_printed"].startswith("EUWCD-007938 has 6 digits") and _dqe["ids_not_five_digits"] == ["EUWCD-007938"]
+          and _dqw6["county"] is None and "2022 table names no county" in _dqw6["county_from"] and _dqw6["aquifer"] == "Yegua/Jackson" and _dqw6["rounds"]["2022-12-15"]["conductivity_umhos_cm"] == 5470 and _dqw6["rounds"]["2022-12-15"]["iron_below_mg_l"] == 0.01
+          and _dqw6["rounds"]["2022-12-15"]["hardness_mg_l"] == 474.7 and "calcium_hardness_mg_l" not in _dqw6["rounds"]["2022-12-15"],
+          "  the 2022 id printed on two rows keyed apart with both rows' values, the six-digit id kept as printed, the 2022 rows without a county, 2022's 'Hardness' kept apart from the later 'Calcium Hardness'")
+    check(all(w["state_well_number"] is None and w["key"].startswith("euwcd-") and w["district_id"].startswith("EUWCD-") and w["rounds"] and w["sample_dates"].keys() == w["rounds"].keys() == w["rounds_from"].keys() for w in _dqev)
+          and all(isinstance(v, float) and v >= 0 for w in _dqev for rd in w["rounds"].values() for v in rd.values())
+          and all(0 < rd["tds_mg_l"] < 10000 for w in _dqev for rd in w["rounds"].values()) and all(5 < rd["ph_su"] < 10 for w in _dqev for rd in w["rounds"].values() if "ph_su" in rd)
+          and not any(k.endswith("_below_mg_l") and k.replace("_below_", "_") in rd for w in _dqev for rd in w["rounds"].values() for k in rd)
+          and all(rk == (w["sample_dates"][rk] or "2024") for w in _dqev for rk in w["rounds"]) and all(w["county"] in (None, "Atascosa", "Frio", "Karnes", "Wilson") for w in _dqev)
+          and _dqe["values_below_the_reporting_limit"] == 90 and _dqe["wells_also_in_the_levels_store"] == 0 and _dqe["counties"] == ["Atascosa", "Frio", "Karnes", "Wilson"] and _dqe["wells_by_county"]["(not printed)"] == 12
+          and _dqe["aquifers"] == {"Gulf Coast": 12, "Queen City": 7, "Yegua/Jackson": 6, "Carrizo": 5, "Yegua": 3, "Jackson": 1} and "never as a number" in _dqe["unit"] and "keyed by the year" in _dqe["rounds"],
+          f"  every Evergreen well under its District id with one round per printed table keyed by its date (2024 by the year), every value a non-negative number, every TDS between 0 and 10,000 mg/L and every pH between 5 and 10, a value never both below the limit and a number; {_dqe['values_below_the_reporting_limit']} values below the limit; none of these wells in the levels store")
+    _dqjs = json.dumps(_dqd)
+    check(not any(x in _dqjs for x in ("Yosko", "Natho", "West Ward", "Tymrak", "Brownlow", "Riggs")) and "Downhole Camera Log" in _dqe["dropped_fields"][0] and "camera log" in _dqm["retention"] and "never as a number" in _dqm["is_not"],
+          "  no owner's or ranch's name anywhere in the store; the owner-named camera log said not to be read; the store-level wording covers both sources")
+    _dqrf = _dqy.rollup("Evergreen Underground Water Conservation District", "county", "Frio")
+    _dqrg = _dqy.rollup("Evergreen Underground Water Conservation District", "aquifer", "Gulf Coast")
+    check(_dqrf and _dqrf["samples"] == 7 and _dqrf["wells"] == 7 and _dqrf["years"] == [2023, 2024] and _dqrf["median_tds_mg_l"] == 568 and _dqrf["samples_tds_over_1000"] == 1 and _dqrf["samples_with_tds"] == 7
+          and _dqrf["samples_nitrate_below_the_limit"] == 4 and _dqrf["samples_with_nitrate_measured"] == 3 and _dqrf["samples_nitrate_over_10"] == 0
+          and _dqrg and _dqrg["samples"] == 12 and _dqrg["years"] == [2022, 2024] and _dqrg["median_tds_mg_l"] == 1046 and _dqrg["samples_tds_over_1000"] == 7 and "wells_sampled_2025_2026" not in _dqrg
+          and len([r for r in _dqd["rollups"] if r["district"].startswith("Evergreen")]) == 10 and _dqm["rollups"] == 30 and _dqy.rollup("Evergreen Underground Water Conservation District", "county", "frio") == _dqrf
+          and _dqa == _dqy.rollup("Panhandle Groundwater Conservation District", "county", "Armstrong") and "samples" not in _dqa,
+          f"Evergreen's roll-ups by county and aquifer over its dated samples: Frio {_dqrf['samples'] if _dqrf else 0} samples, Gulf Coast {_dqrg['samples'] if _dqrg else 0}; the Panhandle round keys absent from them and their keys absent from Panhandle's")
+    _dqc2 = _dqy.clause(28.877, -99.156)
+    check("Evergreen UWCD's own water-quality sample at its well EUWCD-08572 (Carrizo), 0.0 mi away, taken in 2024 (the table prints no sample date): TDS 376, chloride 27, sulfate 69, iron 0.27 mg/L; nitrate and fluoride below the laboratory's reporting limit of 0.5 mg/L; pH 7.8; conductivity 651 µmhos/cm; 11 more constituents on the row (alkalinity, aluminum, arsenic, calcium, calcium hardness, copper, lead, manganese, nitrite, sodium, zinc)" in _dqc2
+          and "as the District's annual report prints them (a printed 0 may be a non-detect); across the District's 7 samples in Frio County 2023–2024 the median TDS is 568 mg/L, 1 of 7 above 1,000, median nitrate 0 mg/L where it was measured (4 below the limit)" in _dqc2
+          and "One laboratory sample at the District's well on the day the table names" in _dqc2 and "not a drinking-water finding (no standard is applied here), and never a supply" in _dqc2,
+          "  a Frio County point at the 2024 well: the sample as printed, the censored values said to be below the limit, the rest counted, the county roll-up, and what it is not")
+    _dqc3 = _dqy.clause(29.05, -98.05, "EVERGREEN UWCD", "Wilson")
+    check("Evergreen UWCD's own water-quality sampling in Wilson County — 4 laboratory samples at 4 of its wells 2023–2024, from the tables in its annual reports, none positioned within 6 mi of this parcel: median TDS 2,424 mg/L, 3 of 4 above 1,000" in _dqc3
+          and "The District's samples at its own wells across the county" in _dqc3 and _dqy.clause(29.05, -98.05, "GONZALES COUNTY UWCD", "Wilson") == "" and _dqy.clause(29.05, -98.05, "EVERGREEN UWCD", None) == "" and _dqy.clause(29.05, -98.05) == ""
+          and _dqy.clause(29.05, -98.05, "EVERGREEN UWCD", "Wilson County") == _dqc3 and _dqy.county_clause("PANHANDLE GCD", "Carson") == "" and _dqy.county_clause("EVERGREEN UWCD", "Bexar") == "",
+          "  a Wilson County point in the District with no positioned sample near: the county's roll-up said to be unpositioned; nothing for another district, no county, a county without a sample, or a district whose roll-ups are by round")
+    _dql2 = _slg.LINES["usgs_groundwater"]({"location.lat": 29.05, "location.lon": -98.05, "parcel.county": "Wilson", "parcel.gcd": "EVERGREEN UWCD"}) or ""
+    check("Evergreen UWCD's own water-quality sampling in Wilson County" in _dql2 and "Evergreen UWCD's own water-quality sample at its well" not in _dql2, "  the USGS groundwater line carries the county fallback through parcel.gcd and parcel.county")
+    # the three parsers on synthetic layout text
+    import build_district_water_quality as _bdwq  # noqa: E402
+    _f22 = ("      Hydrograph of Somebody Ranch Monitoring Well\n                 Water Quality Test Results 2022\n\n"
+            "                Date                      Conductivity    TDS       Chloride     Sulfate   Nitrate    Fluoride    Hardness Aluminum Arsenic      Calcium   Iron Sodium\n"
+            "Well           Taken        Aquifer       µmhos/ cm       mg/L       mg/L         mg/L      mg/L       mg/L        mg/L      mg/L    mg/L         mg/L     mg/L mg/L\n"
+            "EUWCD-00001    12/15/22    Gulf Coast             1,763    1,080           281       182       <0.5        <0.5       344.6    <0.010   0.0021        138   0.06    221\n"
+            "EUWCD-00001    12/15/22    Gulf Coast             2,308    1,272           507        69        3.7        1.27       302.1    <0.010   0.0268        121 <0.010    273\n"
+            "EUWCD-00002    12/28/22   Yegua/Jackson           2,202    1,308           139       492       <0.5\n"
+            "Discussion of water quality issues of concern for any sample collected in 2022:\n"
+            "EUWCD-00003    12/28/22    Gulf Coast             1,635      956           292        65        2.1        0.71          34    <0.010   0.0234       13.6 0.012    312\n")
+    _r22, _c22 = _bdwq.euwcd_parse_2022(_f22)
+    check(_c22["title_found"] and _c22["header_found"] and _c22["rows"] == 3 and _c22["samples"] == 2 and _c22["rows_with_the_wrong_cell_count"] == 1 and _c22["refused_ids"] == ["EUWCD-00002"] and _c22["ids_printed_twice"] == 1
+          and [(r["district_id"], r["ordinal"], r["date"], r["year"], r["aquifer"], r["county"], r["lat"]) for r in _r22] == [("EUWCD-00001", 1, "2022-12-15", 2022, "Gulf Coast", None, None), ("EUWCD-00001", 2, "2022-12-15", 2022, "Gulf Coast", None, None)]
+          and _r22[0]["values"]["conductivity_umhos_cm"] == 1763 and _r22[0]["values"]["nitrate_below_mg_l"] == 0.5 and _r22[0]["values"]["arsenic_mg_l"] == 0.0021 and _r22[1]["values"]["nitrate_mg_l"] == 3.7 and _r22[1]["values"]["iron_below_mg_l"] == 0.01
+          and _c22["values_read"] == 19 and _c22["values_below_limit"] == 5 and _c22["printed_zeros_by_constituent"] == {} and _bdwq.euwcd_parse_2022("no table here")[1]["title_found"] is False
+          and _bdwq.euwcd_parse_2022("Water Quality Test Results 2022\nWell Date Aquifer Conductivity TDS\n")[1] == {**_bdwq._qcounts(), "title_found": True},
+          "  the 2022 parser on a fixture: a thousands comma, limits, an id twice with ordinals, a short row refused, a row after the discussion line not read; no title, or a header off its columns, reads nothing")
+    _f23 = ("Appendix C: Management Objective 4.1 Water Quality Monitoring\n\n"
+            "District ID      Date     Aquifer     County Alkalinity Aluminum Arsenic   Calcium   Hardness Chloride Conductivity Copper Fluoride Iron Lead Manganese Nitrate Nitrite   pH )   Sodium Sulfate      Solids  Zinc\n"
+            "                                               mg/L        mg/L   mg/L       mg/L      mg/L     mg/L    umhos/Cm mg/L        mg/L mg/L mg/L     mg/L     mg/L mg/L        S.U      mg/L   mg/L        mg/L   mg/L\n"
+            "EUWCD-00011 12/8/2023   Queen City   Atascosa   48         0.00   0.00       27.00     67.40    42.00     320.00     0.00    0.00 0.66 0.00     0.73     0.00    0.00     6.60     22.00 32.00       200.00  0.01\n"
+            "\n"
+            "EUWCD-00012 2/9/2023    Nowhere      Frio       238        0.00   0.00      206.00    514.40   237.00    2,182.00    0.00    0.00 0.25 0.00     0.22     0.00    0.00     7.90    146.00 498.00     1,384.00\n"
+            "EUWCD-00013 2/9/2023    Carrizo      Nueces     238        0.00   0.00      206.00    514.40   237.00    2,182.00    0.00    0.00 0.25 0.00     0.22     0.00    0.00     7.90    146.00 498.00     1,384.00 0.03\n"
+            "Appendix D: Drought Monitor Maps\n"
+            "EUWCD-00014 2/9/2023    Carrizo      Frio       238        0.00   0.00      206.00    514.40   237.00    2,182.00    0.00    0.00 0.25 0.00     0.22     0.00    0.00     7.90    146.00 498.00     1,384.00 0.03\n")
+    _r23, _c23 = _bdwq.euwcd_parse_2023(_f23)
+    check(_c23["title_found"] and _c23["header_found"] and _c23["rows"] == 3 and _c23["samples"] == 1 and _c23["refused_ids"] == ["EUWCD-00012", "EUWCD-00013"] and _c23["rows_with_the_wrong_cell_count"] == 2
+          and _r23[0]["district_id"] == "EUWCD-00011" and _r23[0]["date"] == "2023-12-08" and _r23[0]["year"] == 2023 and _r23[0]["county"] == "Atascosa" and _r23[0]["aquifer"] == "Queen City" and _r23[0]["values"]["ph_su"] == 6.6 and _r23[0]["values"]["tds_mg_l"] == 200
+          and _c23["printed_zeros_by_constituent"] == {"aluminum": 1, "arsenic": 1, "copper": 1, "fluoride": 1, "lead": 1, "nitrate": 1, "nitrite": 1} and len(_r23[0]["values"]) == 19 and _c23["values_read"] == 19
+          and _bdwq.euwcd_parse_2023(_f23.replace("Zinc", "Zinq"))[1]["header_found"] is False,
+          "  the 2023 parser on a fixture: a full row with its printed zeros counted, a row short a cell refused, a row whose county is not the District's refused, a row after the next appendix not read, a header off its words refused")
+    _f24 = ("Table4.a.1.Water quality results\n\n"
+            "                                                                      Conductivit    Nitrat             Sulfat                                                    Calcium    Calciu                                 Sodiu\n"
+            " Well ID                                                   Chlorid        y            e      Nitrite     e             Flouride   Alkalinit   Arsenic   Copper   Hardnes      m       Lead    Aluminu     Iron      m      Manganes     Zinc\n"
+            "                      County    Latt       Long      pH    e (mg/L)   (umhos/cm)    (mg/L)    (mg/L)    (mg/L)   TDS     (mg/L)    y (mg/L)    (mg/L)     (mg/L   s (mg/L)   (mg/L)   (mg/L)   m (mg/L)   (mg/L)   (mg/L)    e (mg/L)   (mg/L)\n"
+            " Carrizo\n"
+            "                                 28.8772         -                                                                                             <0.000                                 <0.000\n"
+            " EUWCD-00021          Frio             2   99.1558   7.8     27          651         <0.5      <0.5      69      376     <0.5        248         5       0.006     239.7      96         5     <0.010     0.27      25       0.011      0.042\n"
+            " Queen City\n"
+            "                      Atascos    28.9583         -                                                                                             <0.000\n"
+            " EUWCD-00022          a                1   98.7083   8       486         3505        <0.5      <0.5      460     1928    0.69        206         5       0.005     349.6      140     0.0008   <0.010     0.019     430      <0.010     0.014\n"
+            " EUWCD-00023          Frio         28.9   -99.1    7.6     29          663         <0.5      <0.5      71      392      0.5        248     <0.0005     <0.005    239.7      96\n"
+            " EUWCD-00024          Frio         48.9   -99.1    7.6     29          663         <0.5      <0.5      71      392      0.5        248     <0.0005     <0.005    239.7      96     <0.0005     <0.010     0.18      26       <0.010     <0.010\n"
+            "4. Objective: Addressing Natural Resource Issues\n"
+            " EUWCD-00025          Frio         28.9   -99.1    7.6     29          663         <0.5      <0.5      71      392      0.5        248     <0.0005     <0.005    239.7      96     <0.0005     <0.010     0.18      26       <0.010     <0.010\n")
+    _r24, _c24 = _bdwq.euwcd_parse_2024(_f24)
+    check(_c24["title_found"] and _c24["header_found"] and _c24["rows"] == 4 and _c24["samples"] == 2 and _c24["refused_ids"] == ["EUWCD-00023", "EUWCD-00024"] and _c24["rows_with_the_wrong_cell_count"] == 1
+          and _c24["rows_with_an_implausible_position"] == 1 and _c24["fragment_cells_joined"] == 8 and _c24["fragments_unjoined"] == 0 and _c24["aquifer_headings"] == ["Carrizo", "Queen City"]
+          and _r24[0]["district_id"] == "EUWCD-00021" and _r24[0]["lat"] == 28.87722 and _r24[0]["lon"] == -99.1558 and _r24[0]["county"] == "Frio" and _r24[0]["aquifer"] == "Carrizo" and _r24[0]["values"]["arsenic_below_mg_l"] == 0.0005 and _r24[0]["values"]["lead_below_mg_l"] == 0.0005
+          and _r24[0]["values"]["tds_mg_l"] == 376 and _r24[0]["values"]["zinc_mg_l"] == 0.042 and len(_r24[0]["values"]) == 19
+          and _r24[1]["county"] == "Atascosa" and _r24[1]["lat"] == 28.95831 and _r24[1]["lon"] == -98.7083 and _r24[1]["aquifer"] == "Queen City" and _r24[1]["values"]["ph_su"] == 8 and _r24[1]["values"]["lead_mg_l"] == 0.0008 and _r24[1]["date"] is None and _r24[1]["year"] == 2024
+          and _bdwq.euwcd_parse_2024(_f24.replace("Latt", "Lat"))[1]["header_found"] is False and _bdwq.euwcd_parse_2024("nothing")[1]["title_found"] is False,
+          "  the 2024 parser on a fixture: cells joined from the line above (a latitude's last digit, a longitude's sign, a limit's last digit, a county's last letter), a short row refused, a row off the map refused, the table ended by the next objective, a header off its words refused, no title")
 
 # ---------------------------------------------------------------- a district's allocation units and drilling permits as public layers: the unit under a point, its ceiling under the rule, the permits around it
 print("\ndistrict production units and drilling permits: North Plains GCD's GPUs and permit register, the unit's ceiling under its VERIFIED rule, never a supply")

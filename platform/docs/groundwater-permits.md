@@ -182,7 +182,7 @@ one reader per layout, every figure with its document and page):
 
 | district | counties | years | what the source prints | method |
 |---|---|---|---|---|
-| Clearwater UWCD | Bell | 2013–2025 | permitted / actual / % by formation (Edwards, Trinity and its three members, other); exempt-well estimate by aquifer (2019+); transport out | reported by permittees, metered non-exempt wells; exempt use **estimated** |
+| Clearwater UWCD | Bell | 2004–2025 | permitted / actual / % by formation (Edwards, Trinity and its three members, other); exempt-well estimate by aquifer (2019+) and as the all-wells summary's total (2004–2012); transport out; FY2004–2012 in the earlier labelled-line layout, FY2006 and FY2010 by OCR | reported by permittees, metered non-exempt wells; exempt use **estimated** |
 | Coastal Plains GCD | Matagorda | 2005–2023 | permitted vs actual by year (each report restates the run), actual vs permitted by use class; MAG | reported by permittees (water use reports); 2018 by OCR of a rotated scan; 2022–23 from the district's workbooks |
 | Panola County GCD | Panola | 2013–2024 (2019 is a scan) | one sentence a year, gallons with the printed acre-feet beside; permitted-out total in 2013 and 2016 | reported |
 | Prairielands GCD | Ellis, Hill, Johnson, Somervell | 2021–2025 | reported non-exempt use in gallons; permitted from 2023 where the chart legend reconciles to the sentence | reported |
@@ -281,12 +281,52 @@ action: the records request in `records_requests/water/` asks each district
 for permitted volume by regulatory area and calendar year, in a structured
 export — nothing has been sent.
 
+## Read after OCR, and a dashboard that answers the question (2026-09-22, later)
+
+**The scans.** `ocr_production_reports.py` read the 12 SCAN_NEEDS_OCR
+documents (one, Middle Pecos 2023, answered no bytes and is recorded as
+such). Clearwater's FY2006 and FY2010 turned out to print the same labelled
+lines the FY2004–2009 text layers print — "Volume Permitted for Non-Exempt
+Wells in YYYY", "YYYY Annual Production (Non-Exempt Wells)", and a
+"Production Summary for All Wells" table — so one more reader
+(`_clearwater_early`) extends the Clearwater series back to **2004**:
+permitted and produced by formation 2004–2010, produced-as-the-summary-prints
+-it 2011–2012, the exempt estimate every year, every block checked against
+its own printed total (an OCR'd year's method says "read by OCR from a
+scan"). Brazoria's "2025 Annual Report" is the District's financial audit and
+carries no production figure.
+
+**Middle Pecos GCD** (Pecos County — one of the heaviest-pumped counties in
+the state). Its annual manager's reports are scans of a dashboard, and the
+dashboard itself is public: `mpgcd.halff.com` serves, without login, the
+routes its own charts read —
+
+| route | what it returns | held as |
+|---|---|---|
+| `/Production/GetProduction` | 6,746 permittee production reports 2007–2025: year, month, gallons, acre-feet, aquifer, well use, county | district totals by year, and the District's own aquifer and use subtotals (`district_production.json`, scope `aquifer` / `use`); per-report rows are quasi-identifiers and are NOT kept |
+| `/Production/GetManagementZoneProduction` | the same by management zone | zone subtotals with the note that they do not sum to the district total (reports without a zone are absent from that route) |
+| `/api/HydroVuWaterLevelAPI/Get` | 17,534 near-daily depth-to-water readings 2021→ from 11 telemetered monitor wells | `district_water_levels.json`, one row per well-year (median, count, first and last date), joined to the District's public well layer for the TWDB state well number and coordinates; the dashboard's well names (owners) dropped |
+| `MPGCD_Wells_PROD/MapServer/0` | the District's 3,893-well register (state well number, depth, use, status, aquifer id, owner id …) | not yet imported — a register with per-well fields, to be taken under the subsidence-wells retention rule in a later batch |
+
+Gallons and acre-feet agree on every row (325,851 gal/af); aquifer and use
+subtotals sum to the year exactly. The 2021 report's printed annual totals
+(OCR) agree with the dashboard's sums today for 2007–2008 and 2010–2018, and
+differ for 2009 (99,625 printed, 111,836 today), 2019 and 2020 — late
+reports revise a year, and the printed figure is kept beside today's as the
+2022 statement (the report's PDF date). The groundwater line for a Pecos
+County parcel now states the district's reported production year by year
+(2011's 136,393 acre-feet the high, 2007's 72,880 the low), and the USGS
+groundwater line adds the nearest telemetered monitor well's yearly medians,
+said to be medians and not readings on a named day.
+
 ## Not done
 
-- **Reading the remaining production reports.** Six districts' reports are
-  datasets (above); 12 scanned reports await OCR (Middle Pecos 5, Brazoria,
-  Reeves, Panola 2019, Clearwater 2); the rest print fees, forms or
-  per-capita text where the crawler saw a figure.
+- **Reading the remaining production reports.** Seven districts' reports or
+  dashboards are datasets (above); the scans are read (see "Read after
+  OCR"); the rest print fees, forms or per-capita text where the crawler saw
+  a figure.
+- **Middle Pecos's well register** (3,893 wells on a public layer): to be
+  imported under the subsidence-wells retention rule.
 - **The two districts behind a login or without a public well service**
   (Blanco-Pedernales, Middle Trinity): to be asked, not worked around.
 - **HGSD's and FBSD's permitted allocations by regulatory area**: the

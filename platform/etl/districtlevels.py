@@ -88,27 +88,37 @@ def clause(lat, lon) -> str:
         return ""
     w, f, l = n["well"], n["first"], n["last"]
     dist = w["district"]
-    short = "High Plains UWCD" if dist.startswith("High Plains") else "South Plains UWCD" if dist.startswith("South Plains") else dist
+    short = ("High Plains UWCD" if dist.startswith("High Plains") else "South Plains UWCD" if dist.startswith("South Plains")
+             else "Middle Pecos GCD" if dist.startswith("Middle Pecos") else dist)
     change = l["depth_to_water_ft"] - f["depth_to_water_ft"]
     mi = n["km"] * 0.621371
     aq = (w.get("aquifer") or "").split(" (")[0]
-    out = (f"; {short}'s own observation well {w.get('state_well_number') or '(unnumbered)'}"
-           f"{' (' + aq + ')' if aq else ''}, {mi:.1f} mi away, read depth to water {f['depth_to_water_ft']:.1f} ft in {f['year']} "
-           f"and {l['depth_to_water_ft']:.1f} ft in {l['year']} — the water table there "
-           f"{'fell' if change > 0.5 else 'rose' if change < -0.5 else 'held'} {abs(change):.1f} ft over {n['readings']} winter readings")
+    telemetry = bool(f.get("readings"))  # Middle Pecos: a year row is the median of near-daily telemetry, not one winter reading
+    if telemetry:
+        read = (f"a median depth to water of {f['depth_to_water_ft']:.1f} ft across {f['readings']} telemetered readings in {f['year']} "
+                f"and {l['depth_to_water_ft']:.1f} ft across {l['readings']} in {l['year']}")
+        span = f"between those two years' medians"
+    else:
+        read = f"read depth to water {f['depth_to_water_ft']:.1f} ft in {f['year']} and {l['depth_to_water_ft']:.1f} ft in {l['year']}"
+        span = f"over {n['readings']} winter readings"
+    out = (f"; {short}'s own {'telemetered monitor' if telemetry else 'observation'} well {w.get('state_well_number') or '(unnumbered)'}"
+           f"{' (' + aq + ')' if aq else ''}, {mi:.1f} mi away, {read} — the water table there "
+           f"{'fell' if change > 0.5 else 'rose' if change < -0.5 else 'held'} {abs(change):.1f} ft {span}")
     if l.get("saturated_thickness_ft") is not None and f.get("saturated_thickness_ft") is not None:
         out += (f", saturated thickness {f['saturated_thickness_ft']:.0f} → {l['saturated_thickness_ft']:.0f} ft by the District's base-of-aquifer depth"
                 f"{' of ' + format(w['base_of_aquifer_depth_ft'], '.0f') + ' ft' if w.get('base_of_aquifer_depth_ft') else ''}")
-    if l.get("method"):
+    if l.get("method") and not telemetry:
         out += f" ({l['method'].lower()}"
         if l.get("water_use"):
             out += f", a well the District files as {l['water_use'].lower()}"
         out += ")"
     r = rollup(dist, w.get("county"), aq) if w.get("county") else None
     if r and r["wells"] >= 3:
-        out += (f"; across the District's {r['wells']} {r['aquifer']} wells in {r['county']} County the median change {r['span']} "
+        out += (f"; across the District's {r['wells']} {(r['aquifer'] + ' ') if r['aquifer'] else 'monitor '}wells in {r['county']} County the median change {r['span']} "
                 f"is {'+' if r['median_change_in_depth_to_water_ft'] > 0 else ''}{r['median_change_in_depth_to_water_ft']:.1f} ft of depth to water "
                 f"({r['wells_deeper']} deeper, {r['wells_shallower']} shallower)")
-    out += (f" (district network read {meta().get('retrieved')}). A reading is one measured depth on one winter day at that well — "
-            f"not the water table under this parcel, not a yield and not a pumping figure")
+    out += (f" (district network read {meta().get('retrieved')}). "
+            + ("A year's median is the middle of that well's telemetered readings, not a measurement on a named day — " if telemetry
+               else "A reading is one measured depth on one winter day at that well — ")
+            + "not the water table under this parcel, not a yield and not a pumping figure")
     return out

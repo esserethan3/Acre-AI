@@ -98,6 +98,7 @@ import flowstats                                                          # noqa
 import springflow                                                         # noqa: E402
 import districtrainfall                                                   # noqa: E402
 import ghcnprecip                                                         # noqa: E402
+import nclimdiv                                                           # noqa: E402
 import wqpresults                                                         # noqa: E402
 import subsidence                                                         # noqa: E402
 import subsidencewells                                                    # noqa: E402
@@ -2244,7 +2245,11 @@ def drought_line(r: dict) -> str | None:
     return (head + (f" — shares of the county's area: {shares}" if shares else "") + f" — {trend}"
             f" (US Drought Monitor county statistics, read {drought.meta().get('retrieved') or 'undated'}) — a county-scale weekly map, not a measurement at this parcel; "
             "it says nothing about a well, a right or a reservoir here"
-            + droughthistory.clause(county))
+            + droughthistory.clause(county)
+            # THE CENTURY BEHIND THE QUARTER-CENTURY. NOAA's Palmer index for the county (nclimdiv.py) runs from 1895 and holds the
+            # 1950s drought of record the Drought Monitor cannot: the latest month with NCEI's class, the share of months in drought,
+            # the longest spell, the record's low beside the 1950s' and 2011's — a county-scale monthly index, not a measurement here.
+            + nclimdiv.clause_drought(county))
 
 
 def impaired_line(r: dict) -> str | None:
@@ -2303,7 +2308,10 @@ def rainfall_line(r: dict) -> str | None:
             + districtrainfall.clause(cty)
             # The nearest NOAA GHCN-Daily station within 25 mi with five complete years (ghcnprecip.py): its last complete
             # year against its median, its extremes, NOAA's flags — a station's observed totals as the county's context, never rain at the parcel.
-            + ghcnprecip.clause(lat, lon))
+            + ghcnprecip.clause(lat, lon)
+            # NOAA's county series (nclimdiv.py): the county's monthly precipitation since 1895 as NCEI estimates it for the county's
+            # area — the last complete year against the median, the extremes, the year to date — an estimate for the county, never rain at the parcel.
+            + nclimdiv.clause_rainfall(cty))
 
 
 def springs_line(r: dict) -> str | None:

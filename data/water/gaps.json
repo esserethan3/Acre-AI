@@ -2,14 +2,14 @@
  "meta": {
   "version": "water-gaps-2",
   "built": "2026-09-22",
-  "datasets": 108,
+  "datasets": 109,
   "by_state": {
    "NOT_APPLICABLE": 37,
    "MEASURE": 33,
-   "COMPLETE": 22,
+   "COMPLETE": 23,
    "PARTIAL": 16
   },
-  "stores_on_disk": 116,
+  "stores_on_disk": 117,
   "stores_no_module_reads": [
    "county_coverage.json",
    "gam_grids.json",
@@ -1605,6 +1605,24 @@
    "reaches_a_reader": true,
    "reaches_readers_through": null,
    "freshness": "FRESH"
+  },
+  {
+   "key": "nclimdiv_county",
+   "label": "NOAA's nClimDiv county series (monthly precipitation and the Palmer drought indices NCEI estimates for each county's area, 1895 on) \u2014 the county's own century-long context, never a gauge and never rain at a parcel",
+   "store": "nclimdiv_county.json.gz",
+   "counties": 254,
+   "records": 254,
+   "state": "COMPLETE",
+   "gap": null,
+   "why": "NCEI's nClimDiv county files carry every one of the 254 counties \u2014 monthly precipitation and the Palmer indices (PDSI, PHDI, PMDI, Z) from January 1895 to the latest month, 33,528 county-years, 33,274 of them complete (the unfinished current year is the rest). A value is NOAA's area-weighted estimate for the county from station data, not a gauge: the rainfall line reads it as the county's century-long context after the nearest station's own record, and the drought line reads the Palmer index as the century behind the Drought Monitor's quarter-century, with the 1950s drought of record in it.\n",
+   "next": null,
+   "rendered_by": [
+    "nclimdiv.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": null
   },
   {
    "key": "ghcn_cocorahs_gauges",

@@ -10190,8 +10190,8 @@ if os.path.exists(_dlh):
           and "month_rows" not in _ghp.station("USC00410902")["series"] and _ghp.meta()["retrieved"] == "2026-09-22",
           "  a point in the Gulf, no coordinates or bad coordinates get nothing; the renderer drops the month and year rows on load and keeps the derived facts")
     _ghl = _slg.LINES["rainfall"]({"location.lat": 29.80, "location.lon": -98.73, "parcel.county": "Kendall"}) or ""
-    check("PRISM's 1991–2020 normal" in _ghl and "Cow Creek" in _ghl and "; NOAA's GHCN-Daily record at BOERNE" in _ghl and _ghl.index("PRISM's 1991–2020 normal") < _ghl.index("Cow Creek") < _ghl.index("; NOAA's GHCN-Daily record at BOERNE") and _ghl.rstrip().endswith("(NCEI GHCN-Daily, read 2026-09-22)"),
-          "  the rainfall line for a Kendall County point: the band normal, PRISM's cell, Cow Creek GCD's own table, then NOAA's Boerne record last")
+    check("PRISM's 1991–2020 normal" in _ghl and "Cow Creek" in _ghl and "; NOAA's GHCN-Daily record at BOERNE" in _ghl and _ghl.index("PRISM's 1991–2020 normal") < _ghl.index("Cow Creek") < _ghl.index("; NOAA's GHCN-Daily record at BOERNE") and _ghl.index("; NOAA's GHCN-Daily record at BOERNE") < _ghl.index("; NOAA's county series for Kendall County"),
+          "  the rainfall line for a Kendall County point: the band normal, PRISM's cell, Cow Creek GCD's own table, then NOAA's Boerne record, then NOAA's county series")
     # Batch 28 fixtures: the station list's fixed columns, the inventory, the selection rule, the fold (a repeated date, a blank, a flagged value, a trace, a presumed zero), the month and year rows.
     _gst = _bgp.stations_tx("ACW00011604  17.1167  -61.7833   10.1    ST JOHNS COOLIDGE FLD                       \n"
                             "USC00410902  29.7986  -98.7353  440.4 TX BOERNE                             HCN      \n"
@@ -10245,6 +10245,78 @@ if os.path.exists(_dlh):
     check(_bgp.series({"months": {}, "rows": 0, "prcp_rows": 0, "quality_flagged": 0, "first": None, "last": None, "mflags": {}, "qflags": {}, "sflags": {}, "obstimes": {}, "latest": None, "fold_version": 2})["last_complete_year"] is None
           and _bgp.series(_bgp.fold_bytes(b"STATION,DATE,PRCP,PRCP_ATTRIBUTES\n"))["days_with_a_value"] == 0 and _bgp.fold_bytes(b"STATION,DATE,PRCP,PRCP_ATTRIBUTES\n")["rows"] == 0,
           "  an empty csv and a fold with no months give an empty series, not a crash")
+    import gzip as _gz30
+    import nclimdiv as _ncd
+    import build_nclimdiv_county as _bnc
+    # Batch 30: NOAA's nClimDiv county series — monthly precipitation and the Palmer indices NCEI estimates for every county, 1895 on, the Texas rows streamed out of the national files.
+    with _gz30.open(os.path.join(_REPO, "data", "water", "nclimdiv_county.json.gz"), "rt", encoding="utf-8") as _fh30:
+        _ncs = json.load(_fh30)
+    with _gz30.open(os.path.join(_REPO, "data", "water", "nclimdiv_county_rows.json.gz"), "rt", encoding="utf-8") as _fh30r:
+        _ncr = json.load(_fh30r)
+    _ncm, _ncc = _ncs["meta"], _ncs["counties"]
+    _nca = _ncm["accounting"]
+    check(_ncm["counties"] == len(_ncc) == 254 and _ncm["rows_file"] == "nclimdiv_county_rows.json.gz" and _ncr["meta"]["facts_file"] == "nclimdiv_county.json.gz" and set(_ncr["rows"]) == {c["code"] for c in _ncc}
+          and _ncr["meta"]["row_columns"] == ["year", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+          and set(_nca) == {"precip", "pdsi", "phdi", "pmdi", "zndx"} and all(_nca[k]["rows"] == 33528 and _nca[k]["counties"] == 254 and _nca[k]["rows_of_another_element"] == 0 and _nca[k]["missing_values"] == 1016 and _nca[k]["file_date"] == "20260904" for k in _nca)
+          and _ncm["period"] == ['1895-01', '2026-08'] and _ncm["counts"] == {'county_years': 33528, 'complete_years': 33274, 'missing_precip_months': 1016, 'palmer_months': {'pdsi': 401320, 'phdi': 401320, 'pmdi': 401320, 'zndx': 401320}} and _ncm["checks"] == {'counties_in_every_element': 254, 'counties_missing_an_element': [], 'counties_not_in_polygons': [], 'years_agree': 254, 'years_differ': []} and _ncm["state_code"] == "41"
+          and all(c["fips"] == "48" + c["code"] and len(c["code"]) == 3 for c in _ncc) and all(set(_ncr["rows"][c["code"]]) == {"precip_rows", "pdsi_rows", "phdi_rows", "pmdi_rows", "zndx_rows"} for c in _ncc)
+          and all(len(_ncr["rows"][c["code"]]["precip_rows"]) == c["precip"]["years"] == 132 and _ncr["rows"][c["code"]]["precip_rows"][0][0] == 1895 for c in _ncc)
+          and _ncm["classes_as_documented"]["applies_to"] == ["pdsi", "phdi", "pmdi"] and "never a gauge reading" in _ncm["what_a_value_is"] and "not a measurement at any parcel" in _ncm["is_not"] and _ncm["retention"].startswith("none needed"),
+          f"the nClimDiv store: every one of the 254 counties in each of the five elements, {_ncm['counts']['county_years']:,} county-years {_ncm['period'][0]} to {_ncm['period'][1]} per element ({_ncm['counts']['complete_years']:,} complete; the {_ncm['counts']['missing_precip_months']:,} missing months are the unfinished year's), the years agreeing across the files, the rows file keyed by the same county codes")
+    _nck = next(c for c in _ncc if c["name"] == "Kerr")
+    _nckp, _nckd, _nckr = _nck["precip"], _nck["pdsi"], _ncr["rows"][_nck["code"]]
+    check(_nck["fips"] == "48265" and _nckp["from"] == "1895-01" and _nckp["to"] == "2026-08" and _nckp["complete_years"] == 131 and _nckp["complete_year_span"] == [1895, 2025] and _nckp["median_complete_year_in"] == 28.45
+          and _nckp["wettest_year"] == {'year': 1919, 'in': 54.39} and _nckp["driest_year"] == {'year': 1956, 'in': 12.34} and _nckp["last_complete_year"] == {'year': 2025, 'in': 30.1} and _nckp["year_to_date"] == {'year': 2026, 'through': 8, 'in': 26.96, 'median_same_months_in': 18.01, 'years_compared': 131} and _nckp["wettest_month"] == {'ym': '1936-09', 'in': 13.27}
+          and _nckp["missing_months"] == 4 and len(_nckp["monthly_medians_in"]) == 12 and round(sum(_nckp["monthly_medians_in"]), 2) == 23.7
+          and round(sum(v for v in _nckr["precip_rows"][-2][1:]), 2) == _nckp["last_complete_year"]["in"] and _nckr["precip_rows"][-1][0] == 2026 and _nckr["precip_rows"][-1][9:] == [None] * 4 and round(sum(_nckr["precip_rows"][-1][1:9]), 2) == _nckp["year_to_date"]["in"]
+          and _nckd["latest"] == {'ym': '2026-08', 'value': 2.62, 'class': 'moderate wet spell'} and _nckd["lowest"] == {'ym': '2011-09', 'value': -6.23} and _nckd["highest"] == {'ym': '1919-10', 'value': 9.75} and _nckd["share_of_months_at_or_below"] == {'-2.0': 0.27, '-3.0': 0.152, '-4.0': 0.064}
+          and _nckd["longest_spell"] == {'from': '2011-02', 'to': '2015-02', 'months': 49, 'low': -6.23, 'low_ym': '2011-09'} and _nckd["spells"] == 53 and _nckd["low_in_drought_of_record"] == {'ym': '1956-09', 'value': -5.76} and _nckd["low_in_2011"] == {'ym': '2011-09', 'value': -6.23} and _nckd["months"] == 1580
+          and _nckr["pdsi_rows"][-1][8] == _nckd["latest"]["value"] and "class" not in _nck["zndx"]["latest"] and _nck["zndx"]["months"] == _nckd["months"],
+          "  Kerr County (48265): 131 complete years 1895–2025 with a median of 28.45 in, the wettest 1919 and the driest 1956, 2026 through its 8th month against the same months' median, the wettest month 1936-09; the facts re-derived from the rows (the last complete year's twelve values sum to its total, the unfinished year's four missing months null); the PDSI's latest month 2026-08 2.62 (moderate wet spell), its record low 2011-09, its longest spell 49 months from 2011-02, the 1950s low and 2011's; the Z-index unclassed")
+    check(sum(1 for c in _ncc if c["pdsi"]["latest"]["class"] == "extreme drought") == 96 and sum(1 for c in _ncc if c["pdsi"]["latest"]["class"] == "severe drought") == 70 and sum(1 for c in _ncc if c["pdsi"].get("current_spell")) == 218
+          and all(c["pdsi"]["latest"]["ym"] == "2026-08" for c in _ncc) and all(c["pdsi"]["drought_of_record_years"] == [1950, 1957] and c["pdsi"]["low_in_drought_of_record"] and c["pdsi"]["low_in_2011"] for c in _ncc)
+          and all(_bnc.palmer_class(c["pdsi"]["latest"]["value"]) == c["pdsi"]["latest"]["class"] for c in _ncc) and all(c["pdsi"]["lowest"]["value"] <= c["pdsi"]["low_in_drought_of_record"]["value"] and c["pdsi"]["lowest"]["value"] <= c["pdsi"]["low_in_2011"]["value"] for c in _ncc),
+          "  every county's latest PDSI month is 2026-08 (96 counties extreme drought, 70 severe), 218 counties in an unbroken spell at moderate or worse; each county's class is NCEI's for its value, and its 1950s and 2011 lows never undercut its record low")
+    _nckc = _ncd.clause_rainfall("Kerr")
+    check(_nckc == "; NOAA's county series for Kerr County (nClimDiv — an area-weighted estimate for the county from station data, monthly since 1895): 2025 totalled 30.10 in against a median of 28.45 in over 131 complete years (1895–2025); the wettest year 1919 (54.39 in) and the driest 1956 (12.34 in); 2026 through August 26.96 in against a median of 18.01 in for January–August; the wettest month on record September 1936 (13.27 in) — an estimate for the county's area, not a gauge and not rain at this parcel (NCEI nClimDiv, files of 2026-09-04, read 2026-09-22)" and _ncd.clause_rainfall("Kerr County") == _nckc and _ncd.clause_rainfall("KERR") == _nckc and _ncd.clause_rainfall("Nowhere") == "" and _ncd.clause_rainfall(None) == "",
+          "  the rainfall clause for Kerr County: the last complete year against the 1895-on median, the wettest and driest years, the year to date against the same months' median, the wettest month on record, the county-estimate caveat; the name matched with or without 'County'")
+    _nckd2 = _ncd.clause_drought("Kerr County")
+    check(_nckd2 == "; NOAA's Palmer Drought Severity Index for Kerr County (nClimDiv, monthly since 1895): August 2026 2.6, moderate wet spell by NCEI's classes: the county has been at moderate drought or worse (index −2 or below) in 27% of months since 1895, severe or worse in 15% and extreme in 6%; the longest unbroken spell at moderate or worse ran 49 months, February 2011 to February 2015, bottoming at −6.2 (September 2011); the lowest month on record −6.2 (September 2011); the 1950s drought of record's low −5.8 (September 1956) and 2011's −6.2 (September 2011) — a monthly index computed for the county's area from station data, with the 1950s in it; not a measurement at this parcel, not a probability, and nothing about a well, a right or a reservoir (NCEI nClimDiv, files of 2026-09-04, read 2026-09-22)" and _ncd.clause_drought("Bexar").startswith("; NOAA's Palmer Drought Severity Index for Bexar County (nClimDiv, monthly since 1895): ") and "at moderate drought or worse since March 2022, 54 months, bottoming at −6.2 in March 2026" in _ncd.clause_drought("Bexar") and _ncd.clause_drought("x") == "",
+          "  the drought clause for Kerr County (a wet month, so no current spell) and for Bexar (in a spell since 2022-03, 54 months, its low named): the share of months in drought since 1895, the longest spell, the record's low beside the 1950s' and 2011's, the county-index caveat")
+    _ncrl = _slg.LINES["rainfall"]({"location.lat": 30.05, "location.lon": -99.14, "parcel.county": "Kerr"}) or ""
+    _ncdl = _slg.LINES["drought"]({"location.lat": 30.05, "location.lon": -99.14, "parcel.county": "Kerr"}) or ""
+    check(_ncrl.endswith(_nckc.rstrip()) and _ncrl.index("NOAA's GHCN-Daily record") < _ncrl.index("NOAA's county series for Kerr County") and _ncdl.endswith(_nckd2.rstrip()) and _ncdl.index("over the whole Drought Monitor record") < _ncdl.index("NOAA's Palmer Drought Severity Index"),
+          "  the rainfall line ends with the county series after the nearest station's record, and the drought line ends with the Palmer index after the Drought Monitor's whole record")
+    # Batch 30 fixtures: the directory index's newest file per element, the fixed-width county rows with NCEI's missing marks, the complete-year rule, the Palmer classes and spells.
+    _ncx = _bnc.latest_files('<a href="climdiv-pcpncy-v1.0.0-20260804">x</a> <a href="climdiv-pcpncy-v1.0.0-20260904">y</a> <a href="climdiv-pdsicy-v1.0.0-20260904">z</a> climdiv-pcpndv-v1.0.0-20260904 climdiv-tmpccy-v1.0.0-20260904 climdiv-phdicy-v1.0.0-20260904 climdiv-pmdicy-v1.0.0-20260904 climdiv-zndxcy-v1.0.0-20260904')
+    check(set(_ncx) == {"pcpncy", "pdsicy", "phdicy", "pmdicy", "zndxcy"} and _ncx["pcpncy"] == {"file": "climdiv-pcpncy-v1.0.0-20260904", "version": "1.0.0", "date": "20260904"} and _ncx["pdsicy"]["date"] == "20260904",
+          "latest_files on an index fixture: the newest date suffix per county element, the divisional and temperature files ignored")
+    _ncrows = ("41001011895   2.97   0.93   2.67   1.25   9.72   3.91   3.70   1.81   1.14   1.94   3.13   3.47   \n"
+               "41001012026   0.48   0.13   0.87   2.86   6.23   4.57   5.51   0.09  -9.99  -9.99  -9.99  -9.99   \n"
+               "41001051895   0.04  -0.55  -0.71  -1.41   1.12   1.29   1.88   0.50   0.10  -0.20  -2.10  -3.40   \n"
+               "34001011895   1.00   1.00   1.00   1.00   1.00   1.00   1.00   1.00   1.00   1.00   1.00   1.00   \n")
+    _ncp, _ncpc = _bnc.parse(_ncrows, "01", -9.99)
+    _ncd, _ncdc = _bnc.parse(_ncrows, "05", -99.99)
+    check(set(_ncp) == {"001"} and _ncp["001"][1895] == [2.97, 0.93, 2.67, 1.25, 9.72, 3.91, 3.70, 1.81, 1.14, 1.94, 3.13, 3.47] and _ncp["001"][2026][7] == 0.09 and _ncp["001"][2026][8:] == [None] * 4
+          and _ncpc == {"rows": 2, "missing_values": 4, "rows_of_another_element": 1} and _ncd["001"][1895][11] == -3.4 and _ncdc == {"rows": 1, "missing_values": 0, "rows_of_another_element": 2},
+          "parse on fixture rows: the county FIPS, the element code, the year and twelve f7.2 values; -9.99 is a missing month kept as none; a row of another element or another state is counted, not read")
+    _ncs = _bnc.precip_series({1895: [1.0] * 12, 1896: [2.0] * 12, 1897: [3.0] * 11 + [None], 1898: [4.0] * 12, 1899: [5.0, 5.0, 5.0] + [None] * 9})
+    _ncf = _ncs["facts"]
+    check(len(_ncs["rows"]) == 5 and _ncs["rows"][2] == [1897] + [3.0] * 11 + [None] and _ncf["years"] == 5 and _ncf["complete_years"] == 3 and _ncf["complete_year_span"] == [1895, 1898] and _ncf["median_complete_year_in"] == 24.0
+          and _ncf["wettest_year"] == {"year": 1898, "in": 48.0} and _ncf["driest_year"] == {"year": 1895, "in": 12.0} and _ncf["last_complete_year"] == {"year": 1898, "in": 48.0} and _ncf["from"] == "1895-01" and _ncf["to"] == "1899-03"
+          and _ncf["year_to_date"] == {"year": 1899, "through": 3, "in": 15.0, "median_same_months_in": 6.0, "years_compared": 3} and _ncf["wettest_month"] == {"ym": "1899-01", "in": 5.0} and _ncf["monthly_medians_in"] == [2.0] * 12 and _ncf["missing_months"] == 10,
+          "precip_series on a fixture: a year with a missing month is not complete and is left out of the median, wettest and driest; the unfinished year's three months stand against the same months' median over complete years; the wettest month is the record's")
+    _ncq = _bnc.palmer_series({1950: [-1.0, -2.0, -2.5, -3.0, -4.5, -2.1, -1.0, 0.0, 0.5, 1.0, 2.5, -2.0], 1951: [-2.2, None, -2.3, -2.4, 3.1, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 2011: [-1.0, -3.0, -5.0, -2.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -2.9]})
+    _ncg = _ncq["facts"]
+    check(_ncg["months"] == 35 and _ncg["missing_months"] == 1 and _ncg["latest"] == {"ym": "2011-12", "value": -2.9, "class": "moderate drought"} and _ncg["lowest"] == {"ym": "2011-03", "value": -5.0} and _ncg["highest"] == {"ym": "1951-05", "value": 3.1}
+          and _ncg["share_of_months_at_or_below"] == {"-2.0": round(13 / 35, 3), "-3.0": round(4 / 35, 3), "-4.0": round(2 / 35, 3)} and _ncg["spells"] == 5
+          and _ncg["longest_spell"] == {"from": "1950-02", "to": "1950-06", "months": 5, "low": -4.5, "low_ym": "1950-05"} and _ncg["current_spell"] == {"from": "2011-12", "to": "2011-12", "months": 1, "low": -2.9, "low_ym": "2011-12"}
+          and _ncg["low_in_drought_of_record"] == {"ym": "1950-05", "value": -4.5} and _ncg["low_in_2011"] == {"ym": "2011-03", "value": -5.0} and _ncg["drought_of_record_years"] == [1950, 1957],
+          "palmer_series on a fixture: months at -2 or below form spells (1950-12 to 1951-01 one spell; the missing 1951-02 breaks the next), the longest and the current spell with their lows, the shares at -2/-3/-4, the lows within 1950–1957 and within 2011")
+    check([_bnc.palmer_class(v) for v in (-4.0, -3.99, -3.0, -2.0, -1.99, -1.0, -0.5, -0.49, 0.0, 0.49, 0.5, 0.99, 1.0, 2.0, 3.0, 4.0, 7.5)]
+          == ["extreme drought", "severe drought", "severe drought", "moderate drought", "mild drought", "mild drought", "incipient drought", "near normal", "near normal", "near normal", "incipient wet spell", "incipient wet spell", "mild wet spell", "moderate wet spell", "severe wet spell", "extreme wet spell", "extreme wet spell"]
+          and _bnc.palmer_series({1950: [None] * 12}, classed=False)["facts"] == {"months": 0},
+          "palmer_class follows NCEI's steps (-4 and below extreme, -3 to -4 severe … 0.5 to 1 incipient wet, 4 and above extreme wet); an index with no value gives an empty series")
 
 # ---------------------------------------------------------------- district well registers and monitoring networks: three publications named for what they are
 print("\ndistrict well registers: Middle Pecos's own register decoded by its own layers, a consultant's subset and a DRAFT network named as such, owners dropped, confidential rows counted")

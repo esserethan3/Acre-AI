@@ -690,6 +690,22 @@ stores:
     basis: observed
     recheck_days: 30
     builder: "python3 platform/bulk/build_ghcn_precip.py"
+  nclimdiv_county.json.gz:
+    source: NOAA NCEI nClimDiv county files (climdiv-pcpncy, -pdsicy, -phdicy, -pmdicy, -zndxcy) — each county's monthly precipitation and Palmer indices from 1895, the Texas rows streamed out of the national files; each county's derived facts
+    source_cadence: "monthly — NCEI replaces the files under a new date suffix early each month with the previous month added and the latest two years revised"
+    basis: modeled
+    recheck_days: 35
+    builder: "python3 platform/bulk/build_nclimdiv_county.py"
+    note: >-
+      NCEI's county value is an area-weighted estimate interpolated from station data, so its basis is
+      'modeled' here even though it is built from observations; the station records themselves are in
+      ghcn_precip.json.gz.
+  nclimdiv_county_rows.json.gz:
+    source: the same NCEI nClimDiv county files — every county's year rows per element (twelve monthly values, a missing month null), the record behind the facts in nclimdiv_county.json.gz
+    source_cadence: "monthly — rebuilt with nclimdiv_county.json.gz by the same builder"
+    basis: modeled
+    recheck_days: 35
+    builder: "python3 platform/bulk/build_nclimdiv_county.py"
   district_production.json:
     source: the districts' own annual and water-usage reports, read from their text layers (one reader per district layout); Headwaters GCD's 'Historic Permit and Production Totals' chart (permits, permitted and pumped 2003–2025, the rows printed under its bars) and its Annual Groundwater Report for 2025 (by aquifer, with TWDB's exempt estimate), both linked from its Water Data page
     source_cadence: annual

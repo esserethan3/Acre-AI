@@ -41,13 +41,15 @@ import hashlib
 import io
 import json
 import os
+import re
 import statistics
 import sys
 import time
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-OUT = os.path.join(ROOT, "data", "water", "ghcn_precip.json.gz")
+OUT = os.path.join(ROOT, "data", "water", "ghcn_precip.json.gz")               # the stations and their derived facts — what the rainfall line reads
+ROWS_OUT = os.path.join(ROOT, "data", "water", "ghcn_precip_rows.json.gz")     # every station's month and year rows — the record behind the facts, read by the tests and by anyone re-deriving
 RAW = os.path.join(ROOT, "data", "water", "raw", "ghcn")
 STATIONS_URL = "https://www.ncei.noaa.gov/pub/data/ghcn/daily/ghcnd-stations.txt"
 INVENTORY_URL = "https://www.ncei.noaa.gov/pub/data/ghcn/daily/ghcnd-inventory.txt"
@@ -56,7 +58,9 @@ README_URL = "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt"
 VERSION = "ghcn-precip-1"
 MONTH_COLUMNS = ("ym", "days", "mm", "trace_days", "presumed_zero_days", "max_day_mm", "max_day", "complete")   # a month row's columns, in this order
 FOLD_VERSION = 2   # 2: a repeated date read once and counted; blank PRCP rows counted; the per-station cache gzipped
-NETWORKS = ("USC", "USW")           # NWS cooperative and first-order stations; US1 (CoCoRaHS volunteers) inventoried, not read
+NETWORKS = ("USC", "USW")           # NWS cooperative and first-order stations, read while current or long
+VOLUNTEER_NETWORKS = ("US1",)     # CoCoRaHS volunteers: read only while the gauge still reports and has spanned VOLUNTEER_MIN_YEARS; the rest inventoried, not read
+VOLUNTEER_MIN_YEARS = 5
 CURRENT_LAST = 2024
 CURRENT_FIRST = 2015
 LONG_YEARS = 30
@@ -92,6 +96,23 @@ def _cached(path: str, url: str, download: bool) -> bytes:
     return body
 
 
+def sflag_codes(readme: str) -> dict[str, str]:
+    """The readme's SFLAG1 list → {code: meaning}, so the store documents a source flag in NCEI's words."""
+    m = re.search(r"SFLAG1\s+is the source flag.*?(?=\nSFLAG2)", readme, flags=re.S)
+    out: dict[str, str] = {}
+    if not m:
+        return out
+    cur = None
+    for ln in m.group(0).expandtabs(8).splitlines()[1:]:     # the readme indents with tabs and spaces both
+        mm = re.match(r"\s{5,}(\S|Blank)\s+= (.*)", ln)
+        if mm:
+            cur = mm.group(1)
+            out[cur] = mm.group(2).strip()
+        elif cur and ln.strip() and re.match(r"\s{12,}\S", ln):
+            out[cur] += " " + ln.strip()
+    return out
+
+
 def stations_tx(text: str) -> dict[str, dict]:
     """ghcnd-stations.txt (fixed columns) → {id: {lat, lon, elev_m, name, gsn, hcn, wmo}} for the Texas rows."""
     out: dict[str, dict] = {}
@@ -114,9 +135,13 @@ def inventory_prcp(text: str, ids: set[str]) -> dict[str, tuple[int, int]]:
 
 
 def selected(inv: dict[str, tuple[int, int]]) -> dict[str, str]:
-    """{id: 'current' | 'long' | 'current+long'} under the selection rule, over the networks read."""
+    """{id: 'current' | 'long' | 'current+long' | 'volunteer-current'} under the selection rule, over the networks read."""
     out: dict[str, str] = {}
     for sid, (a, b) in inv.items():
+        if sid[:3] in VOLUNTEER_NETWORKS:
+            if b >= CURRENT_LAST and b - a + 1 >= VOLUNTEER_MIN_YEARS:
+                out[sid] = "volunteer-current"
+            continue
         if sid[:3] not in NETWORKS:
             continue
         cur = b >= CURRENT_LAST and a <= CURRENT_FIRST
@@ -297,6 +322,7 @@ def build(only: list[str] | None = None, limit: int | None = None, refetch: bool
     st = stations_tx(_cached(os.path.join(RAW, "ghcnd-stations.txt"), STATIONS_URL, download).decode("utf-8", "replace"))
     inv = inventory_prcp(_cached(os.path.join(RAW, "ghcnd-inventory.txt"), INVENTORY_URL, download).decode("utf-8", "replace"), set(st))
     sel = selected(inv)
+    readme = _cached(os.path.join(RAW, "readme.txt"), README_URL, download).decode("utf-8", "replace")
     ids = sorted(sel)
     if only:
         ids = [i for i in ids if i in set(only)]
@@ -361,7 +387,8 @@ def build(only: list[str] | None = None, limit: int | None = None, refetch: bool
         "urls": {"stations": STATIONS_URL, "inventory": INVENTORY_URL, "station_csv": STATION_CSV, "readme": README_URL},
         "public_evidence": "NCEI's public station list, inventory and per-station csv files, read without login",
         "selection": {"networks_read": list(NETWORKS), "current": f"PRCP last year >= {CURRENT_LAST} and first year <= {CURRENT_FIRST}", "long": f"PRCP record of {LONG_YEARS}+ years whenever it ended",
-                      "rule": "a Texas USC or USW station whose PRCP inventory is current or long; CoCoRaHS (US1) stations are inventoried and not read"},
+                      "volunteer_networks_read": list(VOLUNTEER_NETWORKS), "volunteer": f"PRCP last year >= {CURRENT_LAST} and a span of {VOLUNTEER_MIN_YEARS}+ years",
+                      "rule": "a Texas USC or USW station whose PRCP inventory is current or long, and a CoCoRaHS (US1) volunteer station whose inventory is current and spans five years; the other CoCoRaHS stations are inventoried and not read"},
         "accounting": {"texas_stations_in_list": len(st), "texas_stations_with_prcp_in_inventory": len(inv), "prcp_inventory_by_network": inv_by_net,
                        "selected": len(sel), "attempted": len(ids), "read": len(stations), "refused": refused, "without_a_value": no_values,
                        "rule": "read = a csv with at least one unflagged PRCP value; without_a_value = a csv with none; refused = the download failed after four tries"},
@@ -378,7 +405,7 @@ def build(only: list[str] | None = None, limit: int | None = None, refetch: bool
         "what_is_derived": {"month": "the month's total over the days with a value, complete only when every day of the month has one", "year": "the calendar year's total over its months, complete only with twelve complete months; medians, wettest and driest over complete years",
                             "county": "by point in the county polygons",
                             "year_to_date": "the current calendar year's total through its last complete month, January onward, beside the median of the same months over the other complete years — an unfinished year against finished ones for the same months, never a forecast"},
-        "flags_as_documented": {"mflag": MFLAGS, "qflag": "any code — the value failed one of NOAA's quality checks (readme.txt lists them) and is left out here", "sflag": "the source NOAA took the value from (readme.txt)"},
+        "flags_as_documented": {"mflag": MFLAGS, "qflag": "any code — the value failed one of NOAA's quality checks (readme.txt lists them) and is left out here", "sflag": sflag_codes(readme) or "the source NOAA took the value from (readme.txt)"},
         "checks": checks,
         "is_not": "not rain at any parcel, not a recharge estimate, not a water-availability figure: a station's observed totals as context for the county; the PRISM normals (prism_normals) and the districts' own tables (district_rainfall) stay separate stores",
         "retention": "none needed — NOAA's station identifiers, place names and positions only",
@@ -386,11 +413,31 @@ def build(only: list[str] | None = None, limit: int | None = None, refetch: bool
     return {"meta": meta, "stations": stations}
 
 
-def write(store: dict, out: str = OUT) -> None:
+def split_rows(store: dict) -> dict:
+    """Moves every station's month and year rows out of the store into {id: {"month_rows", "year_rows"}} — the facts file stays small
+    enough to read at render time, and the rows file holds the record behind them."""
+    rows: dict[str, dict] = {}
+    for st in store["stations"]:
+        se = st["series"]
+        rows[st["id"]] = {"month_rows": se.pop("month_rows", []), "year_rows": se.pop("year_rows", [])}
+    return rows
+
+
+def _dump(obj: dict, out: str) -> None:
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with gzip.open(out + ".tmp", "wt", encoding="utf-8", compresslevel=9) as fh:
-        json.dump(store, fh, separators=(",", ":"), ensure_ascii=False)
+        json.dump(obj, fh, separators=(",", ":"), ensure_ascii=False)
     os.replace(out + ".tmp", out)
+
+
+def write(store: dict, out: str = OUT, rows_out: str | None = None) -> None:
+    rows_out = rows_out or (out[: -len(".json.gz")] + "_rows.json.gz" if out.endswith(".json.gz") else out + ".rows.json.gz")
+    rows = split_rows(store)
+    store["meta"]["rows_file"] = os.path.basename(rows_out)
+    store["meta"]["rows_file_holds"] = "every station's month rows (month_columns order) and year rows, keyed by station id; the facts here are derived from them"
+    _dump({"meta": {"version": store["meta"]["version"], "built": store["meta"]["built"], "month_columns": store["meta"]["month_columns"], "facts_file": os.path.basename(out),
+                    "what_a_row_is": store["meta"]["what_a_value_is"]}, "rows": rows}, rows_out)
+    _dump(store, out)
 
 
 def main(argv=None) -> int:
@@ -401,12 +448,13 @@ def main(argv=None) -> int:
     ap.add_argument("--no-download", action="store_true")
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--out", default=OUT)
+    ap.add_argument("--rows-out", default=ROWS_OUT)
     a = ap.parse_args(argv)
     store = build(only=a.only.split(",") if a.only else None, limit=a.limit, refetch=a.refetch, download=not a.no_download, workers=a.workers, log=lambda s: print(s, flush=True))
-    write(store, a.out)
+    write(store, a.out, a.rows_out)
     m = store["meta"]
     print(f"{m['accounting']['read']} of {m['accounting']['attempted']} stations read ({m['stations_read_by_network']}) in {m['counties']} counties, {m['counts']['days_with_a_value']:,} days with a value {m['period']}, "
-          f"{m['counts']['complete_years']:,} complete years, {len(m['accounting']['refused'])} refused → {a.out} ({os.path.getsize(a.out):,} bytes gzipped)")
+          f"{m['counts']['complete_years']:,} complete years, {len(m['accounting']['refused'])} refused → {a.out} ({os.path.getsize(a.out):,} bytes gzipped) + {a.rows_out} ({os.path.getsize(a.rows_out):,} bytes gzipped)")
     return 0
 
 

@@ -188,12 +188,22 @@ datasets:
       All 254 counties hold at least one of the 927 NOAA GHCN-Daily stations read (National Weather Service cooperative
       and first-order stations whose daily precipitation record is current — a value in 2024 or later and a first year
       of 2015 or earlier — or thirty-plus years long whenever it ended; 19.1 million daily values 1877–2026, 33,202
-      complete calendar years). Complete by the selection rule, not by NOAA's whole network: the 5,092 CoCoRaHS
-      volunteer stations (US1) are inventoried and not read, and 49 counties hold no station of their own that both
-      still reports and has five complete years — a point there is served by a neighbouring county's such station
-      within 25 mi where one lies, else by the nearest closed record, which the rainfall line says has ended. A
-      station's totals are the county's context beside the PRISM normals and the districts' own tables, never rain
-      at a parcel.
+      complete calendar years). Complete by the selection rule, not by NOAA's whole network: 49 counties hold no NWS
+      station of their own that both still reports and has five complete years — a point there is served by a
+      neighbouring county's such station within 25 mi where one lies, else by a still-reporting CoCoRaHS volunteer
+      gauge with five complete years (ghcn_cocorahs_gauges), else by the nearest closed record, which the rainfall
+      line says has ended. A station's totals are the county's context beside the PRISM normals and the districts'
+      own tables, never rain at a parcel.
+  ghcn_cocorahs_gauges:
+    state: NOT_APPLICABLE
+    why: >
+      CoCoRaHS gauges are where volunteers keep them: of the 5,092 Texas gauges in NCEI's PRCP inventory, the 1,875
+      that still report (a value in 2024 or later) and have spanned five years are read (197 counties, 4.75 million
+      daily values 1998–2026); the rest are inventoried and not read. A volunteer's record has gaps a paid observer's
+      does not — 1,443 of the 1,875 hold no complete calendar year and 126 hold five (61 counties, five of them
+      without a still-reporting NWS station) — so the rainfall line names a volunteer gauge only where no NWS station
+      within 25 mi still reports with five complete years, and otherwise counts the gauges within 25 mi as context.
+      A county without a volunteer gauge has nothing to record; the NWS stations (ghcn_precip_stations) reach all 254.
   district_wq_wells:
     state: PARTIAL
     gap: acquisition

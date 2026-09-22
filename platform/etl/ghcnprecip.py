@@ -7,10 +7,12 @@ years, the current year through its last complete month against the same
 months' median, the last complete month, and what NOAA's flags say about
 the record (traces, presumed zeros, values left out).
 
-The station chosen is the nearest within the radius that still reports
+The station chosen is, in order: the nearest National Weather Service
+station (cooperative or first-order) within the radius that still reports
 (a value since CURRENT_FROM) and holds MIN_COMPLETE_YEARS complete years;
-only when none does is the nearest such station with a closed record
-named, and the clause says the record ended. A station's totals are
+else the nearest CoCoRaHS volunteer gauge that does; else the nearest NWS
+station with a closed record, then the nearest closed volunteer record —
+and the clause says when a record ended. A station's totals are
 context for the county — the 24 hours ending at the station's observation
 time, at the station. Never rain at this parcel, never a recharge
 estimate, nothing about water under it.
@@ -27,6 +29,8 @@ PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.absp
 RADIUS_MI = 25.0
 MIN_COMPLETE_YEARS = 5
 CURRENT_FROM = "2024-01-01"      # a station whose last value is on or after this date still reports, for the purpose of choosing one
+NWS = ("USC", "USW")
+VOLUNTEER = ("US1",)
 EARTH_M = 6_371_000.0
 MI = 1609.344
 MM_PER_IN = 25.4
@@ -41,7 +45,7 @@ def _load() -> dict:
         d = json.load(fh)
     for s in d.get("stations", []):
         s["_lat"], s["_lon"] = math.radians(s["lat"]), math.radians(s["lon"])
-        # The month and year rows are the store's record; the clause reads the derived facts only, so they are dropped here to keep the process small.
+        # The month and year rows live in ghcn_precip_rows.json.gz (the record behind the facts); this file carries the facts only.
         s["series"].pop("month_rows", None)
         s["series"].pop("year_rows", None)
     return d
@@ -67,33 +71,35 @@ def _haversine_m(la1, lo1, la2, lo2) -> float:
 
 
 def nearest(lat, lon, radius_mi: float = RADIUS_MI, min_complete_years: int = MIN_COMPLETE_YEARS, current_from: str = CURRENT_FROM) -> dict | None:
-    """The nearest station within the radius that still reports and holds min_complete_years complete years, else the nearest such
-    station with a closed record: {"station", "m", "current", "within", "within_current"} or None."""
+    """The nearest station within the radius holding min_complete_years complete years, by tier — a still-reporting NWS station,
+    a still-reporting volunteer gauge, a closed NWS record, a closed volunteer record: {"station", "m", "current", "tier",
+    "within" (every station in the radius), "within_current", "within_nws", "within_volunteer"} or None."""
     try:
         la, lo = math.radians(float(lat)), math.radians(float(lon))
     except (TypeError, ValueError):
         return None
     lim = radius_mi * MI
-    best_cur, best_cur_m, best_old, best_old_m, within, within_cur = None, lim, None, lim, 0, 0
+    best: list = [[None, lim] for _ in range(4)]           # tier 0 NWS current, 1 volunteer current, 2 NWS closed, 3 volunteer closed
+    within = within_cur = within_nws = within_vol = 0
     for s in _load().get("stations", []):
         d = _haversine_m(la, lo, s["_lat"], s["_lon"])
         if d >= lim:
             continue
         within += 1
+        vol = s["network"] in VOLUNTEER
+        within_vol += vol
+        within_nws += not vol
         se = s["series"]
         cur = (se.get("to") or "") >= current_from
-        if cur:
-            within_cur += 1
+        within_cur += cur
         if se.get("complete_years", 0) < min_complete_years:
             continue
-        if cur and d < best_cur_m:
-            best_cur, best_cur_m = s, d
-        elif not cur and d < best_old_m:
-            best_old, best_old_m = s, d
-    if best_cur is not None:
-        return {"station": best_cur, "m": best_cur_m, "current": True, "within": within, "within_current": within_cur}
-    if best_old is not None:
-        return {"station": best_old, "m": best_old_m, "current": False, "within": within, "within_current": within_cur}
+        t = (0 if cur else 2) + (1 if vol else 0)
+        if d < best[t][1]:
+            best[t] = [s, d]
+    for t, (s, d) in enumerate(best):
+        if s is not None:
+            return {"station": s, "m": d, "current": t < 2, "tier": t, "within": within, "within_current": within_cur, "within_nws": within_nws, "within_volunteer": within_vol}
     return None
 
 
@@ -125,6 +131,8 @@ def clause(lat, lon) -> str:
             f"({se['days_with_a_value']:,} days with a value)")
     if not hit["current"]:
         head += f" — a record that ended in {se['to'][:4]}; no station within {RADIUS_MI:.0f} mi holding {MIN_COMPLETE_YEARS} complete years has reported since {CURRENT_FROM[:4]}"
+    elif s["network"] in VOLUNTEER:
+        head += f" — a volunteer's gauge, read because no National Weather Service station within {RADIUS_MI:.0f} mi holding {MIN_COMPLETE_YEARS} complete years has reported since {CURRENT_FROM[:4]}"
     bits = []
     ly, med = se.get("last_complete_year"), se.get("median_complete_year_mm")
     span = se.get("complete_year_span") or [None, None]
@@ -158,7 +166,14 @@ def clause(lat, lon) -> str:
         if ot:
             top = max(ot.items(), key=lambda kv: kv[1])[0]
             obs = f" — a cooperative observer's day ends at the observation time, {top[:2]}:{top[2:]} at this station"
-    more = f"; {_n(n - 1, 'other station')} within {RADIUS_MI:.0f} mi" if n > 1 else ""
+    others = []
+    n_nws = hit["within_nws"] - (0 if s["network"] in VOLUNTEER else 1)
+    n_vol = hit["within_volunteer"] - (1 if s["network"] in VOLUNTEER else 0)
+    if n_nws:
+        others.append(_n(n_nws, "other NWS station") if s["network"] not in VOLUNTEER else _n(n_nws, "NWS station"))
+    if n_vol:
+        others.append(_n(n_vol, "other CoCoRaHS volunteer gauge") if s["network"] in VOLUNTEER else _n(n_vol, "CoCoRaHS volunteer gauge"))
+    more = f"; {' and '.join(others)} within {RADIUS_MI:.0f} mi" if others else ""
     return (head + ": " + "; ".join(bits) + obs + more
             + " — a station's observed totals as context for the county, not rain at this parcel, not a recharge estimate and nothing about water under it"
             + f" (NCEI GHCN-Daily, read {m_.get('retrieved') or 'undated'})")

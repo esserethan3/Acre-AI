@@ -9941,6 +9941,74 @@ if os.path.exists(_dap):
     check("not a yield" in _dad["meta"]["is_not"] and "telephone" in _dad["meta"]["retention"] and "a refresh of one district keeps the others" in _dad["meta"]["access"],
           "the store says what a contour, a flow test and a sample are not, what was dropped, and that a refresh keeps the other districts")
 
+# ---------------------------------------------------------------- the Edwards Aquifer Authority's own monitoring wells: daily highs folded to years, names dropped, the index wells' stage levels
+print("build_eaa_wells / eaawells: the Authority's 68 wells, the daily-high record, retention, the count check, the index wells and the clause")
+import build_eaa_wells as _bew                                        # noqa: E402
+import eaawells as _eaw                                                # noqa: E402
+_ewy, _ewr = _bew.fold([{"dailyHighDate": "2020-01-03T00:00:00", "depthFromLsd": 40.0, "waterLevelElevation": 700.0, "measStatusDesc": "Provisional"},
+                        {"dailyHighDate": "2020-01-02T00:00:00", "depthFromLsd": 41.0, "waterLevelElevation": 699.0, "measStatusDesc": "Approved"},
+                        {"dailyHighDate": "2020-01-01T00:00:00", "depthFromLsd": None, "waterLevelElevation": 698.0, "measStatusDesc": "Imputed"},
+                        {"dailyHighDate": "2019-12-31T00:00:00", "depthFromLsd": 39.0, "waterLevelElevation": None, "measStatusDesc": "Approved"},
+                        {"dailyHighDate": "2019-12-30T00:00:00", "depthFromLsd": 39.5, "waterLevelElevation": 701.5, "measStatusDesc": "Approved"}])
+check([y["year"] for y in _ewy] == [2019, 2020] and _ewy[1] == {"year": 2020, "days": 3, "first": "2020-01-01", "last": "2020-01-03", "low_ft_msl": 698.0, "median_ft_msl": 699.0, "high_ft_msl": 700.0,
+                                                                "depth_shallowest_ft": 40.0, "depth_median_ft": 40.5, "depth_deepest_ft": 41.0, "status": {"approved": 1, "imputed": 1, "provisional": 1}}
+      and _ewr["days_read"] == 4 and _ewr["first"] == "2019-12-30" and _ewr["last"] == "2020-01-03" and _ewr["highest"] == {"ft_msl": 701.5, "date": "2019-12-30"} and _ewr["lowest"] == {"ft_msl": 698.0, "date": "2020-01-01"}
+      and _ewr["latest"] == {"date": "2020-01-03", "ft_msl": 700.0, "depth_ft": 40.0, "status": "provisional"},
+      f"fold: newest-first rows are ordered, a day without an elevation is skipped, a year keeps its days, extremes, medians and status mix, and the record keeps its dated extremes and latest day: {_ewy} {_ewr}")
+_ewi = _bew.index_wells()
+check(_ewi.get("J17WL", {}).get("pool") == "San Antonio Pool" and _ewi.get("J27WL", {}).get("pool") == "Uvalde Pool"
+      and [s["index_well_below_ft_msl"] for s in _ewi["J17WL"]["stages"]] == [660.0, 650.0, 640.0, 630.0, 625.0] and _ewi["J17WL"]["stages"][0]["withdrawal_reduction"] == "20%"
+      and "10-day averages" in _ewi["J17WL"]["how_a_stage_is_declared"],
+      f"the index wells and their stage levels come from the Authority's own rules store: {_ewi}")
+check(_bew.embedded('<script>\n    var fooJSON = [{"a": 1}, {"a": 2}];\n</script>', "fooJSON") == [{"a": 1}, {"a": 2}], "the embedded array is read from the page's script")
+if os.path.exists(_eaw.PATH):
+    _ewd = _eaw._load(); _ewm = _ewd["meta"]; _eww = _ewd["wells"]
+    check(_ewm["sites"] == 68 and _ewm["sites"] == len(_eww) and _ewm["sites_listed"] == 68 and _ewm["active"] == 61 and _ewm["years"] == [1932, 2026]
+          and _ewm["days"] == sum(w["daily_high_record"].get("days_read", 0) for w in _eww) and _ewm["days"] >= 252_000
+          and _ewm["by_county"] == {"Atascosa": 1, "Bexar": 30, "Comal": 17, "Hays": 4, "Medina": 7, "Uvalde": 9} and _ewm["index_wells"] == {"J17WL": "San Antonio Pool", "J27WL": "Uvalde Pool"},
+          f"the committed store holds the Authority's 68 sites (61 active) in six counties, every daily high counted, 1932–2026: {_ewm.get('sites')} {_ewm.get('days')} {_ewm.get('by_county')}")
+    check(all(k not in w for w in _eww for k in ("comments", "entity", "eagisid", "twdbLink", "siteInfoId")) and all(w["name"] is None for w in _eww if w["site"] not in ("J17WL", "J27WL"))
+          and all(w["name"] and "Owner" not in w["name"] for w in _eww if w["site"] in ("J17WL", "J27WL")) and "private owner" in _ewm["retention"],
+          "retention: the comment, entity, GIS-id and link fields are gone and only the two index wells keep a name")
+    check(all(w["count_check"]["page_rows"] <= w["count_check"]["sensor_table_daily_highs"] or not w["sensors"] for w in _eww)
+          and sorted(w["site"] for w in _eww if w["count_check"].get("discrepancy")) == _ewm["sites_with_count_discrepancy"] and len(_ewm["sites_with_count_discrepancy"]) <= 3
+          and sorted(w["site"] for w in _eww if not w["years"]) == _ewm["sites_without_a_daily_high_record"] and all(not w["sensors"] for w in _eww if not w["years"]),
+          f"every site's days are counted against the portal's sensor table, the few shortfalls are named, and the sites without a record are the ones the portal lists no sensor for: {_ewm['sites_with_count_discrepancy']} {_ewm['sites_without_a_daily_high_record']}")
+    check(all(y["first"] <= y["last"] and y["low_ft_msl"] <= y["median_ft_msl"] <= y["high_ft_msl"] and 1 <= y["days"] <= 366 and sum(y["status"].values()) == y["days"] and y["first"][:4] == str(y["year"])
+              for w in _eww for y in w["years"])
+          and all(w["daily_high_record"]["days_read"] == sum(y["days"] for y in w["years"]) and w["daily_high_record"]["latest"]["date"] == max(y["last"] for y in w["years"]) for w in _eww if w["years"])
+          and all([y["year"] for y in w["years"]] == sorted({y["year"] for y in w["years"]}) for w in _eww),
+          "every year row is ordered, bounded and status-complete; a record's days equal its years' days and its latest day is the last one")
+    _ewj = next(w for w in _eww if w["site"] == "J17WL")
+    check(_ewj["daily_high_record"]["first"] == "1932-11-12" and _ewj["state_well_number"] == "6837203" and _ewj["usgs_site"] == "292845098255401" and _ewj["county"] == "Bexar"
+          and _ewj["critical_period"]["pool"] == "San Antonio Pool" and len(_ewj["critical_period"]["stages"]) == 5 and _ewj["sensors"]["DHE"]["readings"] == _ewj["daily_high_record"]["days_read"]
+          and _ewj["daily_high_record"]["lowest"]["date"].startswith("1956") and _ewj["sensors"]["DTW"]["readings"] > 1_000_000
+          and next(w for w in _eww if w["site"] == "J27WL")["critical_period"]["pool"] == "Uvalde Pool" and sum(1 for w in _eww if w.get("critical_period")) == 2,
+          f"J-17 runs from 1932 under its state well and USGS numbers with the San Antonio Pool's five stage levels, its 1956 low and its million-row 15-minute sensor counted, not carried: {_ewj['daily_high_record']}")
+    _ewc = _eaw.clause(29.48, -98.44)
+    check(_ewc.startswith("; the Edwards Aquifer Authority's own monitoring well J17WL (J-17 San Antonio Pool Index) — state well 6837203, Bexar County, artesian zone, 874 ft deep — 0.4 mi away, has a daily high water elevation on 33,")
+          and " days 1932-11-12 to 20" in _ewc and "ft above sea level (" in _ewc and "ft below land surface) on 20" in _ewc and "; the record's lowest 612.5 ft (1956-08-17) and highest 703.3 ft (1992-06-14)" in _ewc
+          and "; the yearly median of daily highs 2015 → 2025: 648.5 → 629.4 ft, lower by 19.2 ft" in _ewc
+          and "; as the San Antonio Pool's index well (J-17) the Authority declares critical-period stages when its 10-day average falls below 660 (I, 20%), 650 (II, 30%), 640 (III, 35%), 630 (IV, 40%) and 625 ft (V, 44%); the latest daily high sits " in _ewc
+          and "— a stage follows 10-day averages and springflow, never one day's reading; " in _ewc and " other Authority wells with a daily-high record within 10 mi (the Authority's own data portal, read 20" in _ewc
+          and _ewc.endswith("the Authority's permitted pool is closed and a level at its well says nothing about what a tract may obtain"),
+          f"a Fort Sam Houston parcel is told J-17's record, latest day, extremes, ten-year change and the pool's stage levels, and what none of it is: {_ewc}")
+    _ewc2 = _eaw.clause(29.7, -98.1)
+    check(_ewc2.startswith("; the Edwards Aquifer Authority's own monitoring well ILALE416 — state well 6824416, Comal County, 957 ft deep — ") and "index well" not in _ewc2 and "(ILALE416)" not in _ewc2
+          and "; the yearly median of daily highs 2020 → 2025: " in _ewc2 and _eaw.clause(31.0, -100.0) == "" and _eaw.clause(None, None) == "" and _eaw.clause("x", 1) == "",
+          f"a Comal parcel's nearest well carries no name and no stage table, the change runs from the earliest full year where ten are not held, and the clause is silent away from the Authority: {_ewc2[:200]}")
+    _ewt = _eaw.ten_year_change(_ewj)
+    check(_ewt is not None and (_ewt[0]["year"], _ewt[1]["year"]) == (2015, 2025) and _eaw.ten_year_change({"years": [{"year": 2026, "days": 200}]}) is None
+          and _eaw.ten_year_change({"years": [{"year": 2024, "days": 366, "median_ft_msl": 1.0}, {"year": 2025, "days": 365, "median_ft_msl": 2.0}]})[0]["year"] == 2024,
+          f"the ten-year change compares full years only: {_ewt and (_ewt[0]['year'], _ewt[1]['year'])}")
+    _ewl = _slg.LINES["usgs_groundwater"]({"location.lat": 29.48, "location.lon": -98.44})
+    check(_ewl is not None and _ewl.startswith("USGS groundwater: ") and "; the Edwards Aquifer Authority's own monitoring well J17WL" in _ewl, "the USGS groundwater line carries the Authority's well after the USGS site")
+    check(_ewm["publisher"].startswith("the Edwards Aquifer Authority itself") and "edwardsaquifer.org" in _ewm["public_evidence"] and "PROVISIONAL" in _ewm["provisional"] and "never one day's value" in _ewm["is_not"],
+          "the store names its publisher, the public evidence, the portal's provisional notice and what a daily high is not")
+else:
+    print("  (data/water/eaa_wells.json not present; store checks skipped)")
+
+
 # ---------------------------------------------------------------- district records-request queue: one letter per authority, readiness tracked, nothing sent
 print("\ndistrict request queue: the letters exist, say what is held and what is asked, carry no officer, and none has been sent")
 _drq = os.path.join(_REPO, "data", "water", "district_request_queue.json")

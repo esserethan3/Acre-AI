@@ -688,6 +688,44 @@ the water levels it now holds. What none of it is: a count, a use, a
 static level as filed or a monitoring point is not a volume, a yield or a
 supply.
 
+
+## The Edwards Aquifer Authority's own monitoring wells, day by day since 1932 (2026-09-22, later)
+
+The Authority's website links its data portal (data.edwardsaquifer.org),
+whose Groundwater page lists every monitoring well the Authority reads and
+whose per-site page embeds the site's whole daily high water elevation
+record with a status on every day and a table of the site's sensors.
+`build_eaa_wells.py` reads the 68 sites into `data/water/eaa_wells.json`;
+`eaawells.py` renders the nearest one within 10 miles on the USGS
+groundwater line.
+
+| what | rows | carried | dropped |
+|---|---|---|---|
+| the Authority's monitoring wells (61 active, 7 historic; Bexar 30, Comal 17, Uvalde 9, Medina 7, Hays 4, Atascosa 1) | 68 sites, 64 with a daily-high record, 252,649 days 1932-11-12 (J-17) to the day before the read; 4 sites the portal lists no sensor for | site code, county, basin, aquifer zone, aquifer, position, land elevation, well depth, status, TWDB state well number, USGS site number, the sensor table (the 15-minute DTW/WLE sensors counted — 1,195,691 readings at J-17 — not carried), year rows (days, lowest/median/highest daily high and the matching depths, status mix), the record's dated highest and lowest days, the latest day and its status | the site NAME for every site but the two index wells (the portal names some sites after the private owner of the well), the comment field (measuring-point and yard notes), the entity field, the Authority's GIS id, the TWDB report link |
+| the index wells' stage levels | J-17 (San Antonio Pool: below 660/650/640/630/625 ft msl for Stages I–V, cuts 20–44%), J-27 (Uvalde Pool: below 850/845/842/840 ft for II–V) | carried beside the two sites from `eaa_program.json`, with the rule's own words that a stage follows 10-day averages at the index well and the springs, never one day's reading | — |
+
+Counts: each site's days are counted against the portal's own sensor table;
+one site's page carries three fewer days than the table counts (recorded on
+the row); a site is refused where the page carries more than the table or
+falls short by over one percent. What a parcel is told: "the Edwards
+Aquifer Authority's own monitoring well J17WL (J-17 San Antonio Pool Index)
+— state well 6837203, Bexar County, artesian zone, 874 ft deep — 0.4 mi
+away, has a daily high water elevation on 33,483 days 1932-11-12 to
+2026-09-20: latest 640.1 ft above sea level (90.7 ft below land surface) on
+2026-09-20, provisional; the record's lowest 612.5 ft (1956-08-17) and
+highest 703.3 ft (1992-06-14); the yearly median of daily highs 2015 → 2025:
+648.5 → 629.4 ft, lower by 19.2 ft; as the San Antonio Pool's index well
+(J-17) the Authority declares critical-period stages when its 10-day
+average falls below 660 (I, 20%), … and 625 ft (V, 44%); the latest daily
+high sits below the Stage II level — a stage follows 10-day averages and
+springflow, never one day's reading". What none of it is: a daily high is
+the Authority's reading at its well, provisional unless approved (the
+portal's own words: all data are provisional unless otherwise stated) —
+not the water table under any parcel, not a yield, not a permit and not a
+supply; the Authority's permitted pool is closed and a level at its well
+says nothing about what a tract may obtain. The portal's 18 spring and
+stream sites and 85 rain gauges are listed and not yet read.
+
 ## Not done
 
 - **Reading the remaining production reports.** Seven districts' reports or

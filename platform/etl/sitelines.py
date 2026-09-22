@@ -77,6 +77,7 @@ import prismnormals                                                        # noq
 import districtproduction                                                  # noqa: E402
 import districtlevels                                                      # noqa: E402
 import eaawells                                                            # noqa: E402
+import twdbrecorders                                                       # noqa: E402
 import districtregisters                                                   # noqa: E402
 import districtquality                                                     # noqa: E402
 import districtunits                                                      # noqa: E402
@@ -2486,6 +2487,11 @@ def usgs_groundwater_line(r: dict) -> str | None:
     # provisional unless approved, and the stage levels at an index well —
     # never the water table under the parcel.
     extra += eaawells.clause(lat, lon)
+    # TWDB's automated recorder well within 15 mi (twdbrecorders.py: Water
+    # Data for Texas's hourly network folded to days): the latest daily high,
+    # the change between the first and last complete water years, the
+    # record's extremes — a reading at that well, never the parcel's water.
+    extra += twdbrecorders.clause(lat, lon)
     # The district's own aquifer atlas — the contours it draws of the water
     # table, saturated thickness and base of aquifer — and its own field
     # study nearby (districtatlas.py: High Plains UWCD): where the District's

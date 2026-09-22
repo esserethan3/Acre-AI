@@ -41,12 +41,13 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 OUT = os.path.join(ROOT, "data", "water", "spring_flow.json.gz")
 RAW = os.path.join(ROOT, "data", "water", "raw", "spring_flow")
 CATALOG_URL = "https://waterservices.usgs.gov/nwis/site/?format=rdb&stateCd=tx&siteType=SP&seriesCatalogOutput=true&outputDataTypeCd=dv"
-# Spring discharge records USGS files under a STREAM site type (ST): named here on the evidence of USGS's own site name and
-# record, read through a second catalog call over these numbers, and carried with site_type "ST" so they are never mistaken
-# for the SP inventory. Found by searching the stream-gauge store's names for 'Spgs' (build_gauges.py); a 'Spring Creek' is a creek.
+# Spring-named records USGS files under a STREAM site type (ST): named here on the evidence of USGS's own site name, read
+# through a second catalog call over these numbers, and carried with site_type "ST" so they are never mistaken for the SP
+# inventory or read as an orifice measurement — a downstream gauge is a gauge on the reach, and what it measures is USGS's
+# statement, not this store's. Found by searching the stream-gauge store's names for 'Spgs' (build_gauges.py); a 'Spring Creek' is a creek.
 EXTRA_SITES = {
-    "08170000": "San Marcos Springs' discharge — USGS files the site as a stream (ST) though its name is 'San Marcos Spgs at San Marcos' and its daily series (since 1956) is the springs' flow; the Edwards Aquifer's second-largest spring group, absent from the SP catalog",
-    "08456310": "Las Moras Springs measured downstream of the pool ('Las Moras Spgs Dws of pool at Brackettville', ST, since 2015) — the springs' record continuing after the SP site's series ended in 2014; a different gauging point, never merged with it",
+    "08170000": "a site USGS files as a stream (ST) and names 'San Marcos Spgs at San Marcos' (daily since 1956), absent from the SP catalog: kept as a spring-named stream gauge whose record USGS attributes to the springs by its name; whether the gauge measures the springs' discharge alone or the reach above it as well is USGS's to state and is not asserted here",
+    "08456310": "a site USGS files as a stream (ST) and names 'Las Moras Spgs Dws of pool at Brackettville' (daily since 2014): a gauging point downstream of the pool, kept as a separate station with its own record — not merged with the SP site whose series ended in 2014, and not read as a direct measurement of the springs' orifice discharge",
 }
 CATALOG_EXTRA_URL = "https://waterservices.usgs.gov/nwis/site/?format=rdb&sites=" + ",".join(sorted(EXTRA_SITES)) + "&seriesCatalogOutput=true&outputDataTypeCd=dv&siteStatus=all"
 DV_URL = "https://waterservices.usgs.gov/nwis/dv/?format=json&sites={site}&parameterCd=00060&startDT=1900-01-01&endDT={today}&siteStatus=all"

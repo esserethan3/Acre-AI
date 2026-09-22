@@ -187,6 +187,7 @@ DATASETS = (   # key, label, store file, how the county is found
      "desired future condition (the DFC figure it applies to its monitor wells, their yearly averages and drawdown "
      "from the baseline, the MAG it applies and its permitted-plus-exempt demand) — the district's statement beside "
      "the adopted condition, not a compliance finding", "dfc_district_tracking.json", "the district's own counties"),
+    ("twdb_recorder_wells", "TWDB's automated water-level recorder wells (Water Data for Texas: hourly readings folded to daily highs; the well's county as the site records it, else its position)", "twdb_recorder_wells.json.gz", "county field, else point"),
     ("district_rainfall_tables", "counties whose groundwater district publishes its OWN rainfall table (Cow Creek GCD's Kendall County table, 1893 on: a NWS station's record to May 2011, then the CoCoRaHS county average) — a county's rainfall context, never rain at a parcel", "district_rainfall.json", "the table's county"),
     ("dfc_non_relevant_via_district", "counties where an aquifer is declared NON-RELEVANT for joint "
      "planning by a designation that names the AUTHORITY rather than the county, so no condition was "
@@ -545,6 +546,10 @@ def count(cs: Counties) -> tuple[dict, dict]:
     d = _load("district_rainfall.json")
     for t in (d or {}).get("tables", []):
         add("district_rainfall_tables", cs.named(t.get("county")))
+    d = _load("twdb_recorder_wells.json.gz")
+    for w in (d or {}).get("wells", []):
+        if (w.get("series") or {}).get("days"):
+            add("twdb_recorder_wells", cs.named(w.get("county")) or cs.at(w.get("lat"), w.get("lon")))
     d = _load("ters.json")
     for r in (d or {}).get("records", []):
         if r.get("county_key"):

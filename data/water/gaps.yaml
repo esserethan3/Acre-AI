@@ -155,6 +155,14 @@ datasets:
       register and the permitted volumes); re-check the four unread Halff services for a public page
       each quarter; and for the twenty-three read, ask for the permitted annual volumes the layers do
       not carry (their letters are narrowed to that).
+  twdb_recorder_wells:
+    state: NOT_APPLICABLE
+    why: >
+      TWDB's automated recorder network (Water Data for Texas) is 408 wells in 126 counties — 305 active — placed
+      where the Board and 23 co-operating entities (districts, USGS, a university, two cities) chose to install a
+      datalogger; a county without one has no recorder, which is a fact about the network. The GWDB's measured
+      wells (gwdb_levels, 254 counties) are the statewide layer; this column is the hourly network beside it, each
+      well's whole record folded to days.
   district_rainfall_tables:
     state: PARTIAL
     gap: acquisition

@@ -9901,12 +9901,12 @@ if os.path.exists(_dlh):
           "  a month is complete only with every day; San Solomon's merged record runs to 2026; Barton's noon-observation series named and not merged; Jacobs Well's latest day is no flow; the sites fall in ten counties")
     _sm = _sfby["08170000"]
     check(_sm["site_type"] == "ST" and _sm["name"].startswith("San Marcos Spgs") and _sm["county"] == "Hays" and _sm["series"]["from"] == "1956-05-26" and _sm["series"]["days"] == 25681 and _sm["series"]["zero_days"] == 0
-          and _sm["series"]["complete_water_year_span"] == [1957, 2025] and _sm["series"]["complete_water_years"] == 69 and "second-largest" in _sm["included_because"] and _sm["series"]["min"]["date"] == "1956-08-15"
+          and _sm["series"]["complete_water_year_span"] == [1957, 2025] and _sm["series"]["complete_water_years"] == 69 and "not asserted here" in _sm["included_because"] and _sm["series"]["min"]["date"] == "1956-08-15"
           and _sfby["08456310"]["site_type"] == "ST" and _sfby["08456310"]["series"]["from"] == "2014-09-30" and _sfby["08456310"]["series"]["to"] > _sfby["08456300"]["series"]["to"] == "2014-08-05"
           and _sf24.clause(29.89, -97.93).startswith("; the nearest spring with a USGS daily discharge record is San Marcos Spgs at San Marcos, TX (site 08170000, Hays County), 0.3 mi away: 25,681 daily means 1956-05-26 to")
           and "a second gauging point of the same springs, Las Moras Spgs Dws of pool at Brackettville,TX (site 08456310), carries the record on to 2026-" in _sf24.clause(29.31, -100.42) and "not merged with this one" in _sf24.clause(29.31, -100.42)
           and "second gauging point" not in _sf24.clause(29.72, -98.10),
-          "  San Marcos Springs (a stream-typed site by USGS's filing, its name and record the springs') since 1956, no day of no flow; Las Moras' downstream point continues the SP site's record past 2014 and a Brackettville point is told so, as a different point never merged; Comal gets no such note")
+          "  San Marcos Springs (a stream-typed site by USGS's filing, kept as a spring-named stream gauge whose meaning is USGS's to state) since 1956, no day of no flow; Las Moras' downstream point runs past 2014 and a Brackettville point is told of it as a different station never merged; Comal gets no such note")
     _sfc = _sf24.clause(29.72, -98.10)
     check(_sfc.startswith("; the nearest spring with a USGS daily discharge record is Comal Spgs at New Braunfels, TX (site 08168710, Comal County), 1.7 mi away: 36,011 daily means 1927-12-19 to 2026-09-20")
           and "the record low is no flow on 1956-06-13 (144 days of no flow, all in 1956) and the record high 534 cfs on 1973-10-14" in _sfc and "water year 2025 averaged 82.6 cfs against a median of 296 cfs over 97 complete water years (1929–2025)" in _sfc
@@ -10040,6 +10040,80 @@ if os.path.exists(_dlh):
     check([(y["year"], y.get("marker_as_printed"), y["source_by_month"][0], y["months_in"][8:], y["annual_as_printed"], y["complete"]) for y in _drsc["years"]]
           == [(1990, None, "one", [1.0, 1.0, None, 1.0], 11.0, False), (1991, "*", "net", [3.0, 3.0, 3.0, 3.0], 28.0, True)] and _drsc["notes_as_printed"] == ["NO RAIN DATA"] and _drsc["checks"]["rows_without_a_right_half"] == 0,
           "  parse_split_columns on fixture word boxes: the right page's cells joined to the left page's rows by height, a blank cell null, a starred row under the network source, a note line kept")
+    # Batch 27: TWDB's automated groundwater recorder wells (Water Data for Texas) — each well's hourly csv streamed and folded to days.
+    import gzip as _gz27
+    import twdbrecorders as _twr
+    import build_twdb_recorder_wells as _btw
+    with _gz27.open(os.path.join(_REPO, "data", "water", "twdb_recorder_wells.json.gz"), "rt", encoding="utf-8") as _fh27:
+        _twd = json.load(_fh27)
+    _twm, _tww = _twd["meta"], _twd["wells"]
+    _twc = _twm["checks"]
+    check(_twm["wells_in_inventory"] == 408 and _twm["wells_attempted"] == 408 and _twm["wells_read"] == len(_tww) == 406 and _twm["active"] == 303 and _twm["counties"] == 126 and _twm["period"] == ['1978-01-15', '2026-09-22']
+          and _twm["counts"]["days"] == sum(w["series"]["days"] for w in _tww) == 1404685 and _twm["counts"]["readings"] == sum(w["series"]["readings"] for w in _tww) == 33535405
+          and _twm["counts"]["approved_readings"] == 477460 and _twm["counts"]["complete_water_years"] == 3127 and len(_twm["entities"]) == 24 and _twm["entities"]["Texas Water Development Board"] == 169 and _twm["entities"]["U.S. Geological Survey"] == 53
+          and [w["swn"] for w in _twm["wells_without_readings"]] == ["6837203", "6950302"] and all(w["entity"] == "Edwards Aquifer Authority" and w["blank_level_rows"] == w["csv_rows"] and w["download_table_period"] for w in _twm["wells_without_readings"])
+          and _twm["wells_without_readings"][0]["download_table_period"].startswith("1932-11-12") and _twm["period"][0] == "1978-01-15"
+          and len(_twm["wells_in_recent_conditions_only"]) == 24 and _twm["wells_refused"] == [] and "not the water table under any parcel" in _twm["is_not"] and _twm["retention"].startswith("none needed"),
+          f"the recorder store: every one of the 408 inventoried wells attempted, 406 read (the two without a level reading listed with the download table's 1932 and 1940 periods their csv does not bear out — the store's oldest reading is 1978), 303 active, 126 counties, 24 operating entities, {_twm['counts']['days']:,} days from {_twm['counts']['readings']:,} hourly readings, 3,127 complete water years")
+    check(_twc["latest_matches_recent_conditions"] == 405 and _twc["latest_differs_from_recent_conditions"] == [['6053718', '2022-08-11', 131.39, '2022-04-12', 131.39]] and _twc["wells_without_a_recent_condition"] == 0
+          and _twc["period_from_matches_download_table"] == 406 and _twc["period_from_differs"] == [] and _twc["blank_level_rows"] == 0 and len(_twc["csv_columns_seen"]) == 5 and sum(_twc["csv_columns_seen"].values()) == 406
+          and sum(1 for w in _tww if w["csv"]["temperature"]) == 203 and sum(1 for w in _tww if w["csv"]["conductivity"]) == 15
+          and _twm["duplicate_timestamps"] == 0 and _twm["wells_folded_before_duplicate_rule"] == 0 and all(w["csv"]["fold_version"] == _btw.FOLD_VERSION for w in _tww) and _twm["negative_daily_highs"] == 0
+          and set(_twm["time_zones_seen"]) == {'-06:00', '-07:00', '-06:00:00', '-05:00'} and _twm["footnotes_per_well"] == {'U.S. Geological Survey': 53, 'pumping': 9, 'CTEMP': 2, 'TEMP_COND': 2}
+          and _twm["overlap_by_state_well_number"]["gwdb_wells"] == 406 and _twm["overlap_by_state_well_number"]["usgs_gwlevels"] == 83 and _twm["overlap_by_state_well_number"]["district_water_levels"] == 45 and _twm["overlap_by_state_well_number"]["eaa_wells"] == 1
+          and all(w["csv"]["sha256"] and w["csv"]["rows"] >= w["series"]["readings"] and w["csv"]["url"].endswith(w["swn"] + ".csv") for w in _tww),
+          "  every well's latest day reconciles with the site's recent-conditions file but one (the same level, a later date in the file), every first day with the download table's period; 5 csv layouts; every fold made under the duplicate-timestamp rule (0 repeated timestamps across the network); footnotes by well as the table prints them; overlap with the GWDB, the USGS and the districts' stores counted by state well number only")
+    _tw0 = next(w for w in _tww if w["swn"] == "0260303")
+    _tws = _tw0["series"]
+    check(_tw0["county"] == "Dallam" and _tw0["aquifer"] == "Ogallala" and _tw0["aquifer_type"] == "Unconfined" and _tw0["entity"] == "Texas Water Development Board" and _tw0["status"] == "Active" and _tw0["period_as_printed"] == '2013-09-25 to 2026-09-21' and _tw0["footnotes"] == []
+          and _tw0["csv"]["rows"] == 109122 and _tw0["csv"]["statuses"] == {'R': 108910, 'approved:final': 212} and _tws["from"] == "2013-09-25" and _tws["to"] == '2026-09-21' and _tws["days"] == 4569 and _tws["calendar_days_spanned"] == 4745
+          and _tws["latest"] == {'date': '2026-09-21', 'high_ft': 434.84, 'low_ft': 435.03, 'readings': 21, 'status': 'raw (not yet approved)'} and _tws["shallowest"] == {'ft': 393.72, 'date': '2013-09-25'} and _tws["deepest"] == {'ft': 435.45, 'date': '2026-09-17'}
+          and _tws["first_complete_water_year"]["wy"] == 2014 and _tws["first_complete_water_year"]["mean_high_ft"] == 395.26 and _tws["last_complete_water_year"]["wy"] == 2025 and _tws["last_complete_water_year"]["mean_high_ft"] == 429.3 and _tws["change_first_to_last_complete_water_year_ft"] == 34.04
+          and len(_tws["daily"]["high_ft"]) == len(_tws["daily"]["low_ft"]) == len(_tws["daily"]["readings"]) == len(_tws["daily"]["approved"]) == 4745 and _tws["daily"]["from"] == "2013-09-25" and _tws["daily"]["high_ft"][0] == 393.72 and _tws["daily"]["readings"][0] == 14
+          and sum(1 for x in _tws["daily"]["high_ft"] if x is None) == 176 and all(h <= l for h, l in zip(_tws["daily"]["high_ft"], _tws["daily"]["low_ft"]) if h is not None)
+          and _tws["months"][-1] == {'ym': '2026-09', 'days': 21, 'mean_high_ft': 434.55, 'complete': False} and _tws["months"][-2] == {'ym': '2026-08', 'days': 31, 'mean_high_ft': 433.93, 'complete': True}
+          and _tws["water_years"][-1]["wy"] == 2026 and _tws["water_years"][-1]["complete"] is False and _tws["water_years"][-2]["complete"] is True,
+          "  well 0260303 (Dallam, Ogallala): 109,122 hourly rows folded to 4,569 days on a 4,745-day index (the 176 missing days null), the latest day raw, 34.0 ft deeper to water between water years 2014 and 2025, the record's shallowest and deepest days, the daily high never below the daily low, the unfinished water year and month not complete")
+    _twk = _twr.clause(30.05, -99.14)
+    check(_twk.startswith("; TWDB's automated recorder well 5663923 (Trinity, confined; the recorder operated by Headwaters GCD, active), 2.7 mi away in Kerr County: hourly readings 2010-07-05 to 2026-09-22 (4,963 days; 114,582 readings, 0% of them approved by TWDB)")
+          and 'the latest daily high water level 318.9 ft below land surface on 2026-09-22 (raw, not yet approved)' in _twk and "water year 2025's mean daily high 322.6 ft against water year 2011's 304.5 ft — 18.1 ft deeper to water over 12 complete water years" in _twk
+          and "the record's shallowest day 264.8 ft (2010-07-09) and deepest 363.5 ft (2022-07-07); 14 other recorders within 15 mi" in _twk and _twk.endswith("not a yield, not a supply and not a district finding (Water Data for Texas, read " + _twm["retrieved"] + ")")
+          and "(USGS-maintained and provisional as the site says)" in _twr.clause(29.47, -98.49) and _twr.clause(28.0, -96.5) == "" and _twr.nearest(30.05, -99.14)["within"] == 15
+          and "may be influenced by pumping" in _twr.clause(32.538792, -96.955375),
+          f"  the clause for a Kerrville point: the nearest recorder (Headwaters GCD's), its period, the latest raw daily high, the change between the first and last complete water years, the extremes and the other recorders within 15 mi; a USGS well carries the site's provisional note, a pump-influenced well the pumping note; a Gulf point gets nothing: {_twk[:100]}")
+    _twl = _slg.usgs_groundwater_line({"location.lat": 30.05, "location.lon": -99.14, "parcel.county": "Kerr", "parcel.gcd": "Headwaters Groundwater Conservation District"})
+    check(_twl is None or "TWDB's automated recorder well 5663923" in _twl, "  the groundwater evidence line carries the recorder clause where the line renders")
+    _twf = _btw.fold_csv(iter(["datetime,timezone,water_level(ft below land surface),temperature(C),source,status,comment", "2020-01-01 01:00:00,-06:00,10.5,20,datalogger,R,", "2020-01-01 02:00:00,-06:00,10.2,20,datalogger,approved:final,",
+                               "2020-01-01 03:00:00,-06:00,,20,datalogger,R,", "2020-01-03 01:00:00,-06:00,11.0,20,datalogger,R,note"]))
+    _twz = _btw.series(_twf["days"])
+    check(_twf["rows"] == 4 and _twf["blank"] == 1 and _twf["days"] == {"2020-01-01": [2, 10.2, 10.5, 1], "2020-01-03": [1, 11.0, 11.0, 0]} and _twf["statuses"] == {"R": 2, "approved:final": 1} and "temperature(C)" in _twf["columns"]
+          and _twz["days"] == 2 and _twz["calendar_days_spanned"] == 3 and _twz["daily"]["high_ft"] == [10.2, None, 11.0] and _twz["daily"]["low_ft"] == [10.5, None, 11.0] and _twz["daily"]["readings"] == [2, None, 1] and _twz["daily"]["approved"] == [1, None, 0]
+          and _twz["latest"] == {"date": "2020-01-03", "high_ft": 11.0, "low_ft": 11.0, "readings": 1, "status": "raw (not yet approved)"} and _twz["shallowest"] == {"ft": 10.2, "date": "2020-01-01"} and _twz["deepest"] == {"ft": 11.0, "date": "2020-01-03"}
+          and _twz["months"] == [{"ym": "2020-01", "days": 2, "mean_high_ft": 10.6, "complete": False}] and _twz["water_years"][0]["wy"] == 2020 and _twz["water_years"][0]["complete"] is False and _twz["complete_water_years"] == 0 and _twz["change_first_to_last_complete_water_year_ft"] is None
+          and _btw.series({})["days"] == 0 and _btw.series({})["latest"] is None,
+          "  fold_csv and series on fixture rows: a blank level skipped and counted (never a zero), the day's shallowest and deepest kept apart with the approved count, a missing day null on the daily index, a partly approved day's status, nothing complete from two days, an empty well an empty series")
+    _twp = _btw.periods('<table><tr><td>Dallam</td><td>0260303</td><td>Texas Water Development Board</td><td>Active</td><td>2013-09-25 to 2026-09-21</td><td>csv</td></tr>'
+                        '<tr><td> Ellis </td><td><a href= /groundwater/well/3325803> 3325803 </a><a href="#pumping-footnote" class="footnote-number"> 2</a> </td><td>Prairielands GCD </td><td> Inactive </td><td> 2017-10-30 to 2025-02-04 </td><td>csv</td></tr>'
+                        '<tr><td> Bexar </td><td><a href= /groundwater/well/6837203> 6837203 </a></td><td>Edwards Aquifer Authority <a href="#Edwards Aquifer Authority-footnote" class="footnote-number"> 5</a></td><td> Active </td><td> 1932-11-12 to 2026-09-22 </td><td>csv</td></tr>'
+                        '<tr><td>x</td><td>notawell</td><td></td><td></td><td></td></tr></table>')
+    check(_twp == {"0260303": {"county": "Dallam", "entity": "Texas Water Development Board", "status": "Active", "from": "2013-09-25", "to": "2026-09-21", "period_as_printed": "2013-09-25 to 2026-09-21", "footnotes": []},
+                   "3325803": {"county": "Ellis", "entity": "Prairielands GCD", "status": "Inactive", "from": "2017-10-30", "to": "2025-02-04", "period_as_printed": "2017-10-30 to 2025-02-04", "footnotes": ["pumping"]},
+                   "6837203": {"county": "Bexar", "entity": "Edwards Aquifer Authority", "status": "Active", "from": "1932-11-12", "to": "2026-09-22", "period_as_printed": "1932-11-12 to 2026-09-22", "footnotes": ["Edwards Aquifer Authority"]}},
+          "  periods() reads the download page's table rows by their seven-digit state well number, strips a footnote mark from the well or entity cell and keeps it by the footnote's name, and reads nothing else")
+    # The two failures the first build met, as fixtures: the byte-fold path (the text wrapper used to close the buffer before its size was read) and a csv with no level at all.
+    _twb = ("datetime,timezone,water_level(ft below land surface),battery_voltage(v),source,status,comment\n2021-06-01 01:00:00,-05:00,-1.25,13.1,datalogger,approved:final,\n2021-06-01 02:00:00,-05:00,-1.10,13.1,datalogger,approved:final,\n"
+            "2021-06-01 02:00:00,-05:00,-1.10,13.1,datalogger,approved:final,\n2021-06-01 03:00:00,-05:00,,13.1,datalogger,R,\n2021-06-02 00:30:00,-06:00,0.40,13.0,datalogger,R,flowing\n").encode("utf-8")
+    _twfb = _btw.fold_bytes(_twb)
+    _twe = _btw.fold_bytes(b"datetime,timezone,water_level(ft below land surface),temperature(C),source,status,comment\n2020-01-01 01:00:00,-06:00,,21.0,datalogger,R,\n2020-01-01 02:00:00,-06:00,,21.1,datalogger,R,\n")
+    check(_twfb["bytes"] == len(_twb) and _twfb["sha256"] == __import__("hashlib").sha256(_twb).hexdigest() and _twfb["rows"] == 5 and _twfb["duplicate_timestamps"] == 1 and _twfb["blank"] == 1 and _twfb["fold_version"] == _btw.FOLD_VERSION
+          and _twfb["days"] == {"2021-06-01": [2, -1.25, -1.1, 2], "2021-06-02": [1, 0.4, 0.4, 0]} and _twfb["timezones"] == {"-05:00": 2, "-06:00": 1} and _twfb["statuses"] == {"approved:final": 2, "R": 1}
+          and _btw.series(_twfb["days"])["shallowest"] == {"ft": -1.25, "date": "2021-06-01"} and _btw.series(_twfb["days"])["daily"]["high_ft"] == [-1.25, 0.4] and _btw.series(_twfb["days"])["latest"]["status"] == "raw (not yet approved)"
+          and _twe["rows"] == 2 and _twe["blank"] == 2 and _twe["days"] == {} and _btw.series(_twe["days"])["days"] == 0 and _btw.series(_twe["days"])["latest"] is None and "temperature(C)" in _twe["columns"],
+          "  fold_bytes on fixture bytes: the buffer's size and sha256 survive the text wrapper, a repeated timestamp is counted once and not folded, a blank level is counted and never a zero, a negative depth (a flowing well) is a reading and the day's shallowest, the day is the csv's own local date; a csv with no level folds to no days and an empty series with no latest day")
+    check(all(x not in {w["swn"] for w in _tww} for x in _twm["wells_in_recent_conditions_only"]) and all(_re.fullmatch(r"\d{7}", x) for x in _twm["wells_in_recent_conditions_only"])
+          and all(w["footnotes"] == sorted(set(w["footnotes"])) for w in _tww) and _twm["footnotes_per_well"].get("pumping") and sum(_twm["footnotes_per_well"].values()) == sum(len(w["footnotes"]) for w in _tww)
+          and "not attempted" in _twm["accounting"] and _twm["wells_attempted"] == _twm["wells_in_inventory"],
+          "  the wells the recent-conditions file names without an inventory row are listed by state well number and never read; every footnote on the record is a footnote the table printed on that well; every inventoried well was attempted")
 
 # ---------------------------------------------------------------- district well registers and monitoring networks: three publications named for what they are
 print("\ndistrict well registers: Middle Pecos's own register decoded by its own layers, a consultant's subset and a DRAFT network named as such, owners dropped, confidential rows counted")
@@ -12012,8 +12086,10 @@ _ugl_usgs = ("USGS groundwater: the nearest USGS-measured site 128 m away (USGS-
              "latest 196 ft below land surface on 2026-09-01; annual medians 1949–2026 (2 years with readings): 209 ft then 198 ft, shallower; 2 such sites within 2 mi (USGS Water Data API, readings through 2026-09-01, read 2026-09-16) — "
              "field readings at a USGS well, not this parcel's water, not today's level, not a yield or a supply")
 _ugl_rest = _ugl[len(_ugl_usgs):] if _ugl.startswith(_ugl_usgs) else None
-check(_ugl_rest is not None and (_ugl_rest == "" or (_ugl_rest.startswith("; Barton Springs/EACD's monitoring network (") and "carries no reading here" in _ugl_rest)),
-      f"the line names the nearest site, its GWDB cross-reference, record, latest reading, median change and the count within 2 mi, then only the District's own monitoring network beside it: {_ugl}")
+# Since batch 27 TWDB's automated recorder in the SAME hole (state well 5850301, a USGS-operated recorder on Water Data for Texas) renders between
+# the USGS field readings and the District's network — three publishers of one well, each named for what it is.
+check(_ugl_rest is not None and (_ugl_rest == "" or (_ugl_rest.startswith("; TWDB's automated recorder well 5850301 (") and "; Barton Springs/EACD's monitoring network (" in _ugl_rest and "carries no reading here" in _ugl_rest)),
+      f"the line names the nearest site, its GWDB cross-reference, record, latest reading, median change and the count within 2 mi, then the recorder in the same hole and the District's own monitoring network beside it: {_ugl}")
 _ugl2 = _slg.LINES["usgs_groundwater"]({"location.lat": 31.0, "location.lon": -100.0})
 check(_ugl2.startswith("USGS groundwater: no USGS-measured groundwater site within 2 mi — the USGS network is sparse and this is not evidence about the water here")
       and _slg.LINES["usgs_groundwater"]({}) is None, "absence is said as absence of a site, never as evidence about the water; no coordinates, no line")

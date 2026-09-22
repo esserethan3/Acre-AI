@@ -9433,8 +9433,22 @@ if os.path.exists(_dlp):
     _dlm, _dlw = _dld["meta"], _dld["wells"]
     _dlh = [w for w in _dlw if w["district"].startswith("High Plains")]
     _dls = [w for w in _dlw if w["district"].startswith("South Plains")]
-    check(_dlm["wells"] == len(_dlw) >= 2200 and _dlm["readings"] == sum(len(w["series"]) for w in _dlw) >= 24000 and len(_dlm["districts"]) == 4,
-          f"four districts' networks, {_dlm['wells']} wells and {_dlm['readings']} year rows, counted from the rows")
+    check(_dlm["wells"] == len(_dlw) >= 6600 and _dlm["readings"] == sum(len(w["series"]) for w in _dlw) >= 30000 and len(_dlm["districts"]) == 5,
+          f"five districts' networks and registers-with-dates, {_dlm['wells']} wells and {_dlm['readings']} year rows, counted from the rows")
+    # Mid-East Texas: a register's static levels with dates, most wells one reading, named as such.
+    _dlx = [w for w in _dlw if w["district"].startswith("Mid-East")]
+    _dlxm = _dlm["sources"]["metgcd_water_levels"]
+    check(len(_dlx) == _dlxm["wells"] >= 4400 and _dlxm["readings_in_table"] == 6355 and _dlxm["readings_kept"] + _dlxm["placeholder_1901_dates_dropped"] + _dlxm["zero_depths_dropped"] == 6355
+          and _dlxm["wells_with_two_or_more_years"] == sum(1 for w in _dlx if len(w["series"]) >= 2) >= 100 and all(w["series_kind"] == "field readings" for w in _dlx)
+          and all(1930 <= s["year"] <= 2026 and s["readings"] >= 1 and s["first"] <= s["last"] for w in _dlx for s in w["series"])
+          and any("steel tape" in (s["method"] or "") for w in _dlx for s in w["series"]) and any("E-line" in (s["method"] or "") for w in _dlx for s in w["series"]),
+          f"  Mid-East Texas: {len(_dlx):,} wells from a 6,355-reading table (the 1901 placeholders and 0 ft rows dropped and counted), {_dlxm['wells_with_two_or_more_years']} with two or more years, every row a dated field reading with its measurer and method")
+    check("filed by the driller at completion" in _dlxm["what_it_is"] and "CollectedBy (an e-mail address)" in _dlxm["dropped_fields"][0] and "metgcd.halff.com/Map/Public" in _dlxm["public_evidence"],
+          "  the source says what the table is, that the collector's e-mail is dropped, and which public page loads the service")
+    _dlxc = _dlv.clause(31.48, -96.17)
+    check("Mid-East Texas GCD's own measured well" in _dlxc and "dated readings" in _dlxc and "(Measurement by District via E-line)" in _dlxc
+          and "most of them filed by the driller at completion" in _dlxc and "telemetered" not in _dlxc,
+          "  a Freestone County point: the nearest District-measured well, its two dated readings with their methods, the county median, and what a filed reading is")
     _hs = _dlm["sources"]["hpwd_observation_wells"]
     check(len(_dlh) == _hs["wells"] == _hs["service_count"] and _hs["years"] == list(range(2016, 2027)),
           f"High Plains: {len(_dlh)} wells equal the service's own count, winter readings 2016–2026")

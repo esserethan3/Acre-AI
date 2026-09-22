@@ -413,6 +413,18 @@ stores:
     basis: observed
     recheck_days: 90
     builder: "python3 platform/bulk/build_usgs_spring_measurements.py"
+  gauge_conditions.json.gz:
+    source: USGS Water Data OGC API daily and latest-daily collections (every Texas daily mean discharge since the water year began) with the NWIS daily-statistics service's day-of-year percentiles for the gauge store's flow sites
+    source_cadence: "a day is added each day; provisional days are revised when USGS approves them; the water-year window restarts each October"
+    basis: observed
+    recheck_days: 7
+    builder: "python3 platform/bulk/build_gauge_conditions.py"
+  gauge_conditions_rows.json.gz:
+    source: the record behind gauge_conditions.json.gz — each site's 366-day percentile table and its daily means since the water year began, written by the same builder
+    source_cadence: "with gauge_conditions.json.gz"
+    basis: observed
+    recheck_days: 7
+    builder: "python3 platform/bulk/build_gauge_conditions.py"
   flow_stats.json:
     source: USGS daily statistics service
     source_cadence: "recomputed as the period of record grows"

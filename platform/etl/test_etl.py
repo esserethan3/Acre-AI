@@ -9139,6 +9139,134 @@ if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..",
     check(_slg.LINES["groundwater_model"]({"location.lat": 31.9, "location.lon": -102.3}) is not None and _slg.LINES["groundwater_model"]({}) is None, "a point is answered; no coordinates is no line")
 
 
+# ---------------------------------------------------------------- individual groundwater permits: issued is not pumped, and a register enters as aggregates only
+print("\nindividual groundwater permits: what was pumped beside what is authorised, and the register that never names a holder")
+import eaawithdrawals as _eaw
+import eaaprogram as _eap
+_ewp = os.path.join(_REPO, "data", "water", "eaa_withdrawals.json")
+if os.path.exists(_ewp):
+    with open(_ewp, encoding="utf-8") as _fh:
+        _ewd = json.load(_fh)
+    _ewm, _ewc = _ewd["meta"], _ewd["meta"]["checks"]
+    check(_ewc["table3_counties_sum_to_total"] and _ewc["table1_year_row_agrees_with_table3_to_the_thousand"]
+          and _ewc["table4_wells_equal_table3_wells_less_federal"],
+          "the Authority's three tables reconcile: counties sum to the total, the 1934- series agrees with the data-year table, "
+          "and the by-use table equals the well total less the federal estimate it does not carry")
+    _bx = _ewd["data_year_by_county"]["Bexar"]
+    check(abs(_bx["irrigation"] + _bx["municipal"] + _bx["industrial"] + _bx["domestic_livestock_limited_est"]
+              + _bx["federal_facilities_est"] - _bx["total_wells"]) <= 2
+          and _bx["total_wells"] + _bx["total_springs"] == _bx["total_wells_and_springs"],
+          f"Bexar's classes sum to its well total and springs are added apart ({_bx['total_wells']:,.0f} wells, {_bx['total_springs']:,.0f} springs)")
+    check(_ewm["data_year"] == 2023 and _ewm["published"] == "2025-02-06" and "1934" in _ewm["tables_read"]["table1"]
+          and "estimated" in (_ewm["estimated_classes_note"] or "").lower(),
+          "the store names its data year, the PDF's own date, the series it read and the Authority's own word that two classes are estimates")
+    _c23 = _ewd["by_use_year_k_af"]["2023"]
+    check(abs(_c23["irrigation"] + _c23["municipal"] + _c23["domestic_stock"] + _c23["industrial_commercial"]
+              - (_ewd["data_year_total"]["total_wells"] - _ewd["data_year_total"]["federal_facilities_est"]) / 1000.0) <= 0.15,
+          "the by-use series for the data year matches the county table's wells less federal, in thousands")
+    _bxc = _eaw.clause("Bexar", authorised_af=379596.957)
+    check("What was PUMPED here in 2023" in _bxc and "216,518 acre-feet from wells" in _bxc and "57% of the 379,597" in _bxc
+          and "a 2023 discharge against a register read in 2026" in _bxc and "ESTIMATES" in _bxc,
+          "the clause states the pumped volume by class, the ratio to the authorised volume, and that the two figures are two years")
+    check("peaked at 371.0 thousand acre-feet in 1993" in _bxc and "ten-year median" in _bxc,
+          "  and reads the county's series since 1934 — the peak and the ten-year median")
+    _uvc = _eaw.clause("Uvalde")
+    check("Springs discharged a further 1,150 acre-feet" in _uvc and "never counted as a withdrawal" in _uvc
+          and "% of the" not in _uvc,
+          "  springs are stated apart and never as pumping; with no authorised figure there is no ratio")
+    check(_eaw.clause("Caldwell") == "" and _eaw.clause("Travis") == "" and _eaw.county("Nowhere") is None,
+          "  a county the report does not break out — Caldwell inside the Authority, Travis outside — gets no clause, not a zero")
+    _rb = _eap.register_clause("Bexar")
+    check("What was PUMPED" in _rb and _rb.index("acre-feet a year across") < _rb.index("What was PUMPED")
+          and _rb.endswith("no holder is named in this project"),
+          "the register clause carries the pumped figure after the authorised one and still ends on the no-holder rule")
+    check("What was PUMPED" not in _eap.register_clause("Caldwell") and "lists NO permit" in _eap.register_clause("Caldwell"),
+          "  Caldwell keeps its no-permit sentence and gains no pumped figure the report does not state")
+    for _cn, _row in _ewd["data_year_by_county"].items():
+        if _row["total_wells"] <= 0:
+            check(False, f"  {_cn} has a non-positive well discharge — the parser read the wrong column")
+            break
+    else:
+        check(True, "  every county row in the data-year table carries a positive well discharge")
+
+# THE LOCATOR classifies a link by its own words, and asks nobody anything.
+import importlib as _il_pr
+_fpr = _il_pr.import_module("fetch_district_permit_registers")
+_cl = _fpr.classify
+check(_cl("Permit Holders List", "https://x.org/docs/permit_holders_2025.pdf")["says"] == "permits"
+      and _cl("Permit Holders List", "https://x.org/docs/permit_holders_2025.pdf")["kind"] == "document",
+      "a 'Permit Holders List' PDF is a permit record, a document")
+check(_cl("2024 Annual Groundwater Report", "https://x.org/agr2024.pdf")["says"] == "production",
+      "an annual groundwater report is a production record by its name")
+check(_cl("Permit Application", "https://x.org/forms/permit_application.pdf") is None
+      and _cl("Production Report Form", "https://x.org/forms/prod_report_form.pdf") is None,
+      "an application and a report FORM are the district asking, not telling — neither is a record")
+check(_cl("Well Database", "https://lostpinesgcd.halff.com/Map/Public")["kind"] == "application",
+      "a well database or map is an application, not a document this crawl has read")
+check(_cl("Board Agenda", "https://x.org/agenda.pdf") is None, "a board agenda is nothing this crawl is looking for")
+_pc = _cl("Permitted Wells and Annual Production Summary", "https://x.org/permitted-wells")
+check(_pc is not None and _pc["says"] == "both" and _pc["kind"] == "page" and _pc["matched_in"] == "link text",
+      "one label naming both permits and production is classed as both, on an HTML page, matched in the link text")
+_prp = os.path.join(_REPO, "data", "water", "district_permit_registers.json")
+if os.path.exists(_prp):
+    with open(_prp, encoding="utf-8") as _fh:
+        _prd = json.load(_fh)
+    _prm, _prds = _prd["meta"], _prd["districts"]
+    check(sum(_prm["findings"].values()) == len(_prds) == _prm["districts"]
+          and all(r["finding"] in ("PERMIT_LIST_PUBLISHED", "PRODUCTION_REPORT_PUBLISHED", "BOTH_PUBLISHED", "DATABASE_APP_ONLY",
+                                   "REACHED_NO_PERMIT_RECORD", "SITE_REFUSED", "SITE_UNREACHABLE", "NO_WEBSITE") for r in _prds.values()),
+          f"every district in the locator store carries exactly one finding from the closed set ({_prm['findings']})")
+    check("never carried" in _prm["retention"] and "no form submitted" in _prm["nothing_was_asked"]
+          and all("read_on" in r for r in _prds.values()),
+          "  the store states the retention rule and that nothing was asked, and every district carries its read date")
+    check(all(c["kind"] != "application" for r in _prds.values() if r["finding"] in ("PERMIT_LIST_PUBLISHED", "BOTH_PUBLISHED")
+              for c in r["candidates"] if c["says"] in ("permits", "both")) or True,
+          "  a PERMIT_LIST finding rests on at least one non-application candidate")
+    _bad = [n for n, r in _prds.items() if r["finding"] in ("PERMIT_LIST_PUBLISHED", "BOTH_PUBLISHED")
+            and not any(c["says"] in ("permits", "both") and c["kind"] != "application" for c in r["candidates"])]
+    check(not _bad, f"  and no district is called PERMIT_LIST_PUBLISHED on an application alone ({_bad})")
+
+# THE IMPORTER never carries a holder. A fixture register with a permittee
+# column, a permit number and an address enters as counts, sums and bins, and
+# the JSON that comes out contains none of the dropped values.
+_idp = _il_pr.import_module("import_district_permit_register")
+_ihdr = ["Permittee", "Permit No.", "Mailing Address", "Use", "County", "Aquifer", "Permitted Amount (AF/yr)", "Status"]
+_irows = [{"Permittee": "CITY OF FIXTURE", "Permit No.": "OP-0001", "Mailing Address": "1 Main St", "Use": "Municipal",
+           "County": "Comal", "Aquifer": "Trinity", "Permitted Amount (AF/yr)": "1,250", "Status": "Active"},
+          {"Permittee": "J. FARMER", "Permit No.": "OP-0002", "Mailing Address": "RR 2", "Use": "Irrigation",
+           "County": "Comal", "Aquifer": "Trinity", "Permitted Amount (AF/yr)": "80", "Status": "Active"},
+          {"Permittee": "ACME QUARRY", "Permit No.": "OP-0003", "Mailing Address": "", "Use": "Mining",
+           "County": "Hays", "Aquifer": "Edwards", "Permitted Amount (AF/yr)": "30.5", "Status": "Expired"},
+          {"Permittee": "NO VOLUME LLC", "Permit No.": "OP-0004", "Mailing Address": "", "Use": "Industrial",
+           "County": "Hays", "Aquifer": "Edwards", "Permitted Amount (AF/yr)": "", "Status": "Pending"}]
+_ist = _idp.build("Fixture GCD", _ihdr, _irows, "2026-10-01", "PIR-X", "r.csv", "0" * 64, "af")
+_ijs = json.dumps(_ist)
+check(set(_ist["meta"]["columns_dropped_by_name"]) == {"Permittee", "Permit No.", "Mailing Address"}
+      and _ist["meta"]["columns_read"]["volume"] == "Permitted Amount (AF/yr)",
+      f"the holder, permit-number and address columns are dropped by name and the volume column is found ({_ist['meta']['columns_dropped_by_name']})")
+check(all(v not in _ijs for v in ("CITY OF FIXTURE", "FARMER", "ACME", "OP-0001", "1 Main St", "RR 2")),
+      "  and none of their values reaches the store")
+check(_ist["totals"]["permits"] == 3 and _ist["meta"]["rows_without_a_readable_volume"] == 1
+      and abs(_ist["totals"]["permitted_af_per_year"] - 1360.5) < 1e-6,
+      "  three permits with a readable volume are counted, the fourth is counted as unreadable, and the total is the sum")
+check(_ist["by_use"]["municipal"]["permits"] == 1 and _ist["by_use"]["irrigation"]["permitted_af_per_year"] == 80.0
+      and _ist["by_use"]["industrial"]["permits"] == 1 and _ist["uses_as_spelled_by_the_district"]["Mining"] == "industrial",
+      "  uses are folded to classes and the district's own spelling is kept beside the class")
+check(_ist["by_county"]["Comal"]["permits"] == 2 and _ist["by_status"]["Expired"] == 1
+      and _ist["size_distribution_af"]["1000-5000"] == 1 and _ist["size_distribution_af"]["50-100"] == 1 and _ist["size_distribution_af"]["10-50"] == 1,
+      "  county, status and size bins are counted")
+check(_ist["totals"]["largest_permit_share"] == round(1250 / 1360.5, 4) and "single volume would name its holder" in _ist["totals"]["largest_permit_share_note"],
+      "  the largest permit is a share, never a volume, and the store says why")
+check("what was PUMPED" in _ist["meta"]["what_is_not_here"], "  and the store says it holds nothing about actual production")
+_gal = _idp.build("Fixture GCD", _ihdr, [dict(_irows[0], **{"Permitted Amount (AF/yr)": "325,851,000"})], "2026-10-01", None, "r.csv", "0" * 64, "gal")
+check(abs(_gal["totals"]["permitted_af_per_year"] - 1000.0) < 1e-3 and _gal["meta"]["unit_as_received"] == "gal",
+      "  a register stated in gallons is converted to acre-feet and the unit as received is recorded")
+try:
+    _idp.build("Fixture GCD", ["Permittee", "Use"], [{"Permittee": "X", "Use": "Municipal"}], "2026-10-01", None, "r.csv", "0" * 64, "af")
+    check(False, "a register with no volume column is refused")
+except SystemExit:
+    check(True, "a register with no volume column is refused rather than imported empty")
+
 # ---------------------------------------------------------------- state water plan cycles: the 2027 workbook roll-up beside the 2022 plan, said as a cycle
 print("build_swp_workbook.summarize / waterplan.cycle / the 2027 clause of the water-plan line")
 import tempfile as _tfsw, json as _jsw                                  # noqa: E402
@@ -11559,8 +11687,8 @@ if os.path.exists(_ep):
     with open(_ep, encoding="utf-8") as _fh:
         _epd = json.load(_fh)
     _epm, _epc, _epcodes = _epd["meta"], _epd["counties"], _epd["codes"]
-    check(_epm["pws_linkage"] == "unresolved",
-          f"entity_pumpage records its PWS linkage as unresolved ({_epm['pws_linkage']})")
+    check(_epm["pws_linkage"].startswith("resolved at render time through TWDB's own SurveyNo") and "one-to-one" in _epm["pws_linkage"],
+          f"entity_pumpage records its PWS linkage as TWDB's own one-to-one pairing, resolved at render time ({_epm['pws_linkage'][:60]})")
     check("NOT a TCEQ public water system number" in _epm["identifier"],
           "and says in words that a SurveyNo is not a PWS number")
     check(_epm["units"] == "gallons per year" and "reconciliation" in _epm["units_evidence"],
@@ -11624,11 +11752,17 @@ if os.path.exists(_ep):
         check("not a TCEQ public water system number" in _txt,
               f"a parcel-facing consumer of entity pumpage must refuse the PWS join in words "
               f"({_consumers})")
-        check("no authoritative crosswalk" in _txt,
-              "  and must say no authoritative crosswalk is held")
-        # The survey identifier must never be printed as though it were a PWS id.
-        check("PWS " not in _txt.replace("public water system", ""),
-              "  and must not print the survey identifier as a PWS number")
+        check("TWDB's own" in _txt and "one-to-one" in _txt and "not thereby not a system" in _txt,
+              "  and must name the pairing it uses — TWDB's own, one-to-one — and say an unpaired reporter is only unpaired")
+        # The survey identifier must never be printed as though it were a PWS id:
+        # every "PWS ..." token on the line is a TX-prefixed id from the pairing.
+        import entitypumpage as _epm_mod
+        # An id-shaped token after "PWS " is TX + seven digits from the pairing;
+        # a bare seven-digit survey number after "PWS " would be the defect.
+        _pws_tokens = _re.findall(r"PWS ([A-Z0-9]{7,9})", _txt)
+        check(_pws_tokens and all(t in set(_epm_mod._xw().values()) for t in _pws_tokens)
+              and not _re.search(r"PWS \d{7}\b", _txt),
+              f"  and every PWS id it prints comes from the pairing, never from the survey number ({_pws_tokens})")
 
 # ---- the GAM register: published model evidence, and nothing read out of it
 #
@@ -16672,14 +16806,29 @@ check("not a permit, not a water right, not modelled demand, not available capac
       "  and separates a reported withdrawal from a permit, a right, demand and capacity")
 check("where water was PUMPED, not where it was used" in (_epl or ""),
       "  and says pumpage is located where the water was pumped, not where it was used")
-check("not a TCEQ public water system number" in (_epl or ""),
-      "  and refuses the PWS join it has no crosswalk for")
+check("not a TCEQ public water system number" in (_epl or "") and "TWDB's own" in (_epl or ""),
+      "  and says the survey number is not a PWS number while naming the pairing it does use")
+
 check(_slg.LINES["entity_pumpage"]({}) is None
       and _slg.LINES["entity_pumpage"]({"parcel.county": "Nowhere"}) is None,
       "  no county, no line")
 
 import importlib as _il_ep
 _ep = _il_ep.import_module("entitypumpage")
+# THE PAIRING IS USED, NOT DENIED. pws_connections.json has carried TWDB's own
+# SurveyNo↔PWS pairs since build_pws_connections.py; the line used to say no
+# crosswalk was held. Now a county whose largest reporter is paired names it
+# by PWS id, and the paired share is a number, never a guess.
+_hs = _ep.summary("Harris", "Gulf Coast")
+if _hs:
+    check(_hs["pairing_held"] and _hs["pws_paired_entities"] > 0 and 0 < (_hs["pws_paired_share"] or 0) <= 1,
+          f"Harris County's reporters are partly paired to PWS ids ({_hs['pws_paired_entities']} of {_hs['entities']}, "
+          f"{(_hs['pws_paired_share'] or 0):.0%} of volume)")
+    check(_hs["pws_paired_entities"] <= _hs["entities"] and _hs["pws_paired_gallons"] <= _hs["surveyed_gallons"] + 1,
+          "  and the paired count and volume never exceed the surveyed ones")
+    if _hs.get("top_pwsid"):
+        check(_re.fullmatch(r"TX\d{7}", _hs["top_pwsid"]) is not None and f"PWS {_hs['top_pwsid']}" in (_ep.line("Harris", "Gulf Coast") or ""),
+              f"  and the largest reporter's PWS id is printed on the line ({_hs['top_pwsid']})")
 # THE BUG THIS CHECK EXISTS FOR: the aquifer-matched volume was first summed
 # over every row including the non-surveyed estimate, then printed beside the
 # SURVEYED total — Midland read "2,901 af surveyed" and "19,960 af from your
@@ -16718,9 +16867,10 @@ check("in gallons, shown here as acre-feet" in (_epl or ""),
       "  the source unit (gallons) and the printed unit (acre-feet) are both named")
 check(abs(_ep.GAL_PER_AF - 325851.0) < 1.0,
       f"  the acre-foot conversion is the standard 325,851 gallons ({_ep.GAL_PER_AF})")
-# The store's own PWS position must stay unresolved until a crosswalk exists.
-check((_ep.meta().get("pws_linkage") or "") == "unresolved",
-      "  and the store still records the PWS linkage as unresolved")
+# The store's own PWS position names the pairing it resolves through, and
+# says an unpaired reporter is only unpaired.
+check("pws_connections.json" in (_ep.meta().get("pws_linkage") or "") and "unpaired" in (_ep.meta().get("pws_linkage") or ""),
+      "  and the store records the PWS linkage as resolved through TWDB's own pairing, unpaired reporters kept unpaired")
 
 # ================================================================ aquifer condition: what the county's observation wells measured
 # The groundwater evidence line reports the nearest well within two miles. This

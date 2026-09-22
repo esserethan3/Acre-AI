@@ -10,13 +10,13 @@ Three dates, kept apart:
 
 A store can be retrieved today and still hold data that ends in 2024. A recheck interval is this platform's decision about how often to look; it is not a promise by the source, and for several sources it is deliberately far longer than the source's own cadence.
 
-**Every store file in the estate is accounted for.** 90 declarations naming 101 files — a declaration is an ACQUISITION and a file is a file. One pull often lands as several: the GWDB download is seven files under data/gwdb/, and declaring each would report seven sources where there is one. Every store file the estate holds is accounted for either by its own declaration or by another declaration's also_files, and the builder walks the disk and refuses to write this page while any file is not. How many of those files a given checkout actually has varies -- several are gitignored -- so this page counts what the declarations name, which does not. An undeclared file stops this page being written rather than being left out of it.
+**Every store file in the estate is accounted for.** 92 declarations naming 103 files — a declaration is an ACQUISITION and a file is a file. One pull often lands as several: the GWDB download is seven files under data/gwdb/, and declaring each would report seven sources where there is one. Every store file the estate holds is accounted for either by its own declaration or by another declaration's also_files, and the builder walks the disk and refuses to write this page while any file is not. How many of those files a given checkout actually has varies -- several are gitignored -- so this page counts what the declarations name, which does not. An undeclared file stops this page being written rather than being left out of it.
 
 | Status | Stores | Meaning |
 |---|---:|---|
 | NO_DATE | 3 | the store records no date to measure from |
-| UNDECLARED | 24 | no cadence established for the source yet — the interval is a default, not a finding |
-| FRESH | 54 | rechecked inside its interval |
+| UNDECLARED | 25 | no cadence established for the source yet — the interval is a default, not a finding |
+| FRESH | 55 | rechecked inside its interval |
 | ONE_OFF | 7 | a closed archive; never stale, only superseded |
 | DERIVED | 1 | built here from the other stores |
 | MISSING | 1 | declared but not on disk |
@@ -33,6 +33,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `disposal_wells.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-16 | 6 | 180 |
 | `district_fee_docs.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-17 | 5 | 180 |
 | `district_fees.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-17 | 5 | 180 |
+| `district_permit_registers.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-22 | 0 | 180 |
 | `eaa_permits.json` | UNDECLARED | continuous | undeclared | — | 2026-09-18 | 4 | 90 |
 | `eaa_program.json` | UNDECLARED | irregular | undeclared | — | 2026-09-18 | 4 | 180 |
 | `gw_levels_county.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-18 | 4 | 180 |
@@ -66,6 +67,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `dmr_flows.json` | FRESH | a new fiscal-year file each year; the current year's file is revised as reports arrive | source states | — | 2026-09-16 | 6 | 90 |
 | `drought.json` | FRESH | weekly | source states | — | 2026-09-15 | 7 | 7 |
 | `drought_history.json` | FRESH | one new map a week | source states | — | 2026-09-18 | 4 | 90 |
+| `eaa_withdrawals.json` | FRESH | annual | source states | 2025-02-06 | 2026-09-22 | 0 | 400 |
 | `entity_pumpage.json` | FRESH | annual | observed | 2026-09-16 | 2026-09-16 | 6 | 90 |
 | `evaporation.json` | FRESH | monthly | source states | — | 2026-09-16 | 6 | 90 |
 | `flood_stages.json` | FRESH | changed when a gauge's categories are revised, not on a schedule | observed | — | 2026-09-16 | 6 | 180 |
@@ -128,7 +130,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 
 ## Cadences still to establish
 
-26 of 90. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
+27 of 92. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
 
 - `ccn_release.json` — PUC certificate of convenience and necessity releases
 - `district_fee_requests.json` — derived from district_fees.json and district_fee_docs.json; nothing is fetched or sent
@@ -136,6 +138,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 - `disposal_wells.json` — Railroad Commission injection and disposal wells
 - `district_fee_docs.json` — the districts' own websites, searched for a published fee schedule or fee order
 - `district_fees.json` — derived from the district rules documents already held (fetch_district_rules.py)
+- `district_permit_registers.json` — the districts' own websites, searched for a published permit list or production report
 - `eaa_permits.json` — Edwards Aquifer Authority Permit Holders List (the Authority's own CSV export)
 - `eaa_program.json` — Edwards Aquifer Authority Rules (the Authority's own rules document)
 - `gw_levels_county.json` — TWDB Groundwater Database water levels, summarised per county and aquifer
@@ -177,6 +180,7 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 | `disposal_wells.json` | `python3 platform/bulk/build_disposal.py` |
 | `district_fee_docs.json` | `python3 platform/bulk/fetch_district_fee_docs.py` |
 | `district_fees.json` | `python3 platform/bulk/build_district_fees.py` |
+| `district_permit_registers.json` | `python3 platform/bulk/fetch_district_permit_registers.py` |
 | `eaa_permits.json` | `python3 platform/bulk/read_eaa_permits.py --fetch` |
 | `eaa_program.json` | `python3 platform/bulk/read_eaa_program.py` |
 | `gw_levels_county.json` | `python3 platform/bulk/build_gw_levels_county.py` |
@@ -210,6 +214,7 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 | `dmr_flows.json` | `python3 platform/bulk/build_dmr_flows.py --fy <year>` |
 | `drought.json` | `python3 platform/bulk/build_drought.py` |
 | `drought_history.json` | `python3 platform/bulk/build_drought_history.py` |
+| `eaa_withdrawals.json` | `python3 platform/bulk/build_eaa_withdrawals.py --fetch` |
 | `entity_pumpage.json` | `python3 platform/bulk/build_entity_pumpage.py --fetch --build --check` |
 | `evaporation.json` | `python3 platform/bulk/build_evaporation.py` |
 | `flood_stages.json` | `python3 platform/bulk/build_floodstages.py` |

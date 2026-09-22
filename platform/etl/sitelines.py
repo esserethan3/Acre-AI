@@ -97,6 +97,7 @@ import wqp                                                                # noqa
 import flowstats                                                          # noqa: E402
 import springflow                                                         # noqa: E402
 import districtrainfall                                                   # noqa: E402
+import ghcnprecip                                                         # noqa: E402
 import wqpresults                                                         # noqa: E402
 import subsidence                                                         # noqa: E402
 import subsidencewells                                                    # noqa: E402
@@ -2299,7 +2300,10 @@ def rainfall_line(r: dict) -> str | None:
             + prismnormals.clause(lat, lon, band_in=n.get("inches"))
             # A groundwater district's OWN rainfall table for the county (districtrainfall.py): a station's record and a
             # volunteer-gauge county average as the District names them — context for the county, never rain at the parcel.
-            + districtrainfall.clause(cty))
+            + districtrainfall.clause(cty)
+            # The nearest NOAA GHCN-Daily station within 25 mi with five complete years (ghcnprecip.py): its last complete
+            # year against its median, its extremes, NOAA's flags — a station's observed totals as the county's context, never rain at the parcel.
+            + ghcnprecip.clause(lat, lon))
 
 
 def springs_line(r: dict) -> str | None:

@@ -2,14 +2,14 @@
  "meta": {
   "version": "water-gaps-2",
   "built": "2026-09-22",
-  "datasets": 106,
+  "datasets": 107,
   "by_state": {
    "NOT_APPLICABLE": 36,
    "MEASURE": 33,
-   "COMPLETE": 21,
+   "COMPLETE": 22,
    "PARTIAL": 16
   },
-  "stores_on_disk": 115,
+  "stores_on_disk": 116,
   "stores_no_module_reads": [
    "county_coverage.json",
    "gam_grids.json",
@@ -1582,6 +1582,24 @@
    "next": "Read the Authority's rain-gauge and weather-station CSVs the moment its portal answers (bounded probes are running); look for a rainfall table or a RainGauges layer on each district's website and Halff GMS service as the registers are read, and read any that a public page loads (the crawl of 101 district sites found rainfall links on four; all four are read). Not read: Glasscock's per-year rainfall calendars (observers named) and South Plains' scanned current-year totals.\n",
    "rendered_by": [
     "districtrainfall.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "ghcn_precip_stations",
+   "label": "NOAA GHCN-Daily precipitation stations read here (National Weather Service cooperative and first-order stations whose daily record is current or thirty-plus years long; CoCoRaHS volunteer stations inventoried, not read) \u2014 a station's observed totals as the county's rainfall context, never rain at a parcel",
+   "store": "ghcn_precip.json.gz",
+   "counties": 254,
+   "records": 926,
+   "state": "COMPLETE",
+   "gap": null,
+   "why": "All 254 counties hold at least one of the 927 NOAA GHCN-Daily stations read (National Weather Service cooperative and first-order stations whose daily precipitation record is current \u2014 a value in 2024 or later and a first year of 2015 or earlier \u2014 or thirty-plus years long whenever it ended; 19.1 million daily values 1877\u20132026, 33,202 complete calendar years). Complete by the selection rule, not by NOAA's whole network: the 5,092 CoCoRaHS volunteer stations (US1) are inventoried and not read, and 49 counties hold no station of their own that both still reports and has five complete years \u2014 a point there is served by a neighbouring county's such station within 25 mi where one lies, else by the nearest closed record, which the rainfall line says has ended. A station's totals are the county's context beside the PRISM normals and the districts' own tables, never rain at a parcel.\n",
+   "next": null,
+   "rendered_by": [
+    "ghcnprecip.py"
    ],
    "stamped_by": null,
    "reaches_a_reader": true,

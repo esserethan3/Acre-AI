@@ -10114,6 +10114,114 @@ if os.path.exists(_dlh):
           and all(w["footnotes"] == sorted(set(w["footnotes"])) for w in _tww) and _twm["footnotes_per_well"].get("pumping") and sum(_twm["footnotes_per_well"].values()) == sum(len(w["footnotes"]) for w in _tww)
           and "not attempted" in _twm["accounting"] and _twm["wells_attempted"] == _twm["wells_in_inventory"],
           "  the wells the recent-conditions file names without an inventory row are listed by state well number and never read; every footnote on the record is a footnote the table printed on that well; every inventoried well was attempted")
+    import gzip as _gz28
+    import ghcnprecip as _ghp
+    import build_ghcn_precip as _bgp
+    # Batch 28: NOAA GHCN-Daily precipitation at the Texas NWS cooperative and first-order stations whose record is current or thirty-plus years long — each csv streamed and folded to months.
+    with _gz28.open(os.path.join(_REPO, "data", "water", "ghcn_precip.json.gz"), "rt", encoding="utf-8") as _fh28:
+        _ghd = json.load(_fh28)
+    _ghm, _ghs = _ghd["meta"], _ghd["stations"]
+    _gha, _ghc = _ghm["accounting"], _ghm["counts"]
+    check(_gha["texas_stations_in_list"] == 6791 and _gha["texas_stations_with_prcp_in_inventory"] == 6738 and _gha["prcp_inventory_by_network"] == {'US1': 5092, 'USC': 1476, 'USW': 170}
+          and _gha["selected"] == _gha["attempted"] == _gha["read"] == len(_ghs) == 927 and _gha["refused"] == [] and _gha["without_a_value"] == [] and _ghm["stations_read_by_network"] == {'USC': 800, 'USW': 127}
+          and _ghm["counties"] == len({s["county"] for s in _ghs if s["county"]}) == 254 and _ghm["hcn_stations"] == sum(1 for s in _ghs if s["hcn"]) == 57 and _ghm["period"] == ['1877-11-01', '2026-09-20']
+          and _ghc["days_with_a_value"] == sum(s["series"]["days_with_a_value"] for s in _ghs) == 19055605 and _ghc["complete_years"] == sum(s["series"]["complete_years"] for s in _ghs) == 33202
+          and _ghc["months"] == sum(len(s["series"]["month_rows"]) for s in _ghs) == 637373 and _ghc["complete_months"] == sum(1 for s in _ghs for r in s["series"]["month_rows"] if r[7]) == 593631
+          and _ghc["quality_flagged_left_out"] == 6535 and _ghc["blank_prcp_rows"] == 253430 and _ghc["duplicate_dates"] == 0 and _ghc["trace_days"] == 635265 and _ghc["presumed_zero_days"] == 1973368
+          and _ghm["checks"] == {'inventory_first_year_matches': 927, 'inventory_first_year_differs': [], 'inventory_last_year_matches': 927, 'inventory_last_year_differs': []} and _ghm["month_columns"] == list(_bgp.MONTH_COLUMNS)
+          and {s["selected_as"] for s in _ghs} == {"current", "long", "current+long"} and sum(1 for s in _ghs if s["selected_as"] == "current+long") == 345 and sum(1 for s in _ghs if s["selected_as"] == "long") == 466
+          and all(s["csv"]["fold_version"] == _bgp.FOLD_VERSION and s["csv"]["sha256"] and s["csv"]["url"].endswith(s["id"] + ".csv") and s["inventory_prcp_years"][0] == int(s["series"]["from"][:4]) and s["inventory_prcp_years"][1] == int(s["series"]["to"][:4]) for s in _ghs)
+          and "never a zero" in _ghm["what_a_value_is"] and "not rain at any parcel" in _ghm["is_not"] and _ghm["retention"].startswith("none needed") and _ghm["selection"]["networks_read"] == ["USC", "USW"],
+          f"the GHCN-Daily store: {_gha['texas_stations_with_prcp_in_inventory']:,} Texas stations with a PRCP inventory (5,092 CoCoRaHS not read), every one of the {_gha['selected']} selected USC/USW stations read, 254 counties, {_ghc['days_with_a_value']:,} daily values {_ghm['period'][0]} to {_ghm['period'][1]}, {_ghc['complete_years']:,} complete calendar years; the flagged, blank, repeated, trace and presumed-zero rows counted apart; every station's first and last year reconciles with NCEI's inventory")
+    _ghb = next(s for s in _ghs if s["id"] == "USC00410902")
+    _ghbs = _ghb["series"]
+    check(_ghb["name"] == "BOERNE" and _ghb["county"] == "Kendall" and _ghb["hcn"] == "HCN" and _ghb["network"] == "USC" and _ghb["selected_as"] == "current+long" and _ghb["inventory_prcp_years"] == [1893, 2026] and _ghb["csv"]["rows"] == 47631 and _ghb["csv"]["obstimes"] == {'0700': 21167}
+          and _ghbs["from"] == "1893-01-17" and _ghbs["to"] == "2026-09-20" and _ghbs["days_with_a_value"] == 47591 and _ghbs["quality_flagged_left_out"] == 5 and _ghbs["blank_prcp_rows"] == 35 and _ghbs["duplicate_dates"] == 0
+          and _ghbs["trace_days"] == 1163 and _ghbs["presumed_zero_days"] == 4494 and _ghbs["max_day"] == {'mm': 229.6, 'date': '1913-10-02'} and _ghbs["complete_years"] == 100 and _ghbs["complete_year_span"] == [1900, 2024]
+          and _ghbs["median_complete_year_mm"] == 833.2 and (_ghbs["wettest_complete_year"]["year"], _ghbs["wettest_complete_year"]["mm"]) == (1992, 1630.2) and (_ghbs["driest_complete_year"]["year"], _ghbs["driest_complete_year"]["mm"]) == (1954, 261.5)
+          and (_ghbs["last_complete_year"]["year"], _ghbs["last_complete_year"]["mm"]) == (2024, 772.1) and _ghbs["last_complete_month"]["ym"] == "2026-07" and _ghbs["last_complete_month"]["mm"] == 363.4 and _ghbs["last_complete_month"]["max_day"] == "2026-07-16"
+          and _ghbs["year_to_date"] == {'year': 2026, 'through': '2026-07', 'months': 7, 'mm': 872.3, 'median_same_months_mm': 463.4, 'years_compared': 113}
+          and len(_ghbs["month_rows"]) == 1591 and _ghbs["month_rows"][-1] == ['2026-09', 19, 0.0, 0, 0, 0.0, '2026-09-01', False] and all((r[1] == _bgp._days_in_month(int(r[0][:4]), int(r[0][5:7]))) == r[7] for r in _ghbs["month_rows"])
+          and round(sum(r[2] for r in _ghbs["month_rows"] if r[0].startswith("2024")), 1) == _ghbs["last_complete_year"]["mm"] and sum(1 for r in _ghbs["month_rows"] if r[7]) == _ghbs["complete_months"] == 1532
+          and all(y["complete"] == (y["months_complete"] == 12) for y in _ghbs["year_rows"]) and sum(1 for y in _ghbs["year_rows"] if y["complete"]) == 100,
+          "  Boerne (USC00410902, HCN, Kendall County): 47,591 daily values 1893-01-17 to 2026-09-20 folded to 1591 month rows — a month complete only with every day, a year only with twelve complete months (100 of them, median 833.2 mm, 2024 at 772.1 mm), 2026 through 2026-07 beside the same months' median over 113 years, the wettest day 229.6 mm on 1913-10-02, the observer's 0700 reading time")
+    check(sum(1 for s in _ghs if s["series"]["to"] >= "2024-01-01" and s["series"]["complete_years"] >= 5) == 409 and len({s["county"] for s in _ghs if s["series"]["to"] >= "2024-01-01" and s["series"]["complete_years"] >= 5}) == 205
+          and sum(1 for s in _ghs if s["series"]["complete_years"] == 0) == 21 and min(s["series"]["from"] for s in _ghs) == "1877-11-01" and max(s["series"]["complete_years"] for s in _ghs) == 113
+          and sum(1 for s in _ghs if s["series"]["year_to_date"] and s["series"]["year_to_date"]["year"] == 2026) == 295,
+          "  409 stations still report (a value in 2024 or later) with five complete years, in 205 counties — the other 49 counties hold none of their own, so a point there gets a neighbouring county's station within 25 mi or the nearest closed record, said to have ended; 295 stations carry 2026 through a complete month")
+    # The clauses: a station that still reports is preferred to a nearer closed one; the closed-record fallback says so; nothing offshore.
+    _ghk = _ghp.clause(30.05, -99.14)
+    _ghkh = _ghp.nearest(30.05, -99.14)
+    check(_ghk.startswith("; NOAA's GHCN-Daily record at KERRVILLE 3 NNE (a National Weather Service cooperative station, USC00414782), 2.5 mi away in Kerr County, 1974-10-01 to 2026-09-17 (18,837 days with a value): 2025 totalled 26.02 in against a median of 29.32 in over 47 complete years (1975–2025)") and "USC00414780" not in _ghk and _ghkh["station"]["id"] == "USC00414782" and _ghkh["current"] is True and _ghkh["within"] == 16 and _ghkh["within_current"] == 10
+          and '; 2026 through July 32.91 in against a median of 16.72 in for January–July over 50 years' in _ghk and "the last complete month July 2026 15.73 in" in _ghk and "08:00 at this station" in _ghk
+          and "15 other stations within 25 mi — a station's observed totals as context for the county, not rain at this parcel, not a recharge estimate and nothing about water under it (NCEI GHCN-Daily, read 2026-09-22)" in _ghk and "a record that ended" not in _ghk,
+          "  a Kerrville point: KERRVILLE 3 NNE, which still reports, chosen over the KERRVILLE record 0.6 mi away that ended in 1974 — its last complete year against its median, 2026 through July against the same months' median, the observer's 0800 reading time, the count within 25 mi, the caveat")
+    _ghbc = _ghp.clause(29.80, -98.73)
+    check(_ghbc.startswith("; NOAA's GHCN-Daily record at BOERNE (a National Weather Service cooperative station, USC00410902, a Historical Climatology Network station), 0.3 mi away in Kendall County, 1893-01-17 to 2026-09-20 (47,591 days with a value): 2024 totalled 30.40 in against a median of 32.80 in over 100 complete years (1900–2024)")
+          and "the wettest complete year 1992 (64.18 in) and the driest 1954 (10.30 in)" in _ghbc and "5 values that failed NOAA's checks left out" in _ghbc and "4,494 days NOAA marks 'missing, presumed zero'" in _ghbc and "07:00 at this station" in _ghbc,
+          "  a Boerne point: the HCN station's 100 complete years, its wettest and driest, NOAA's flag counts in words, the 0700 observation time")
+    _ghac = _ghp.clause(32.3483, -102.5517)
+    check(_ghac.startswith("; NOAA's GHCN-Daily record at ANDREWS (a National Weather Service cooperative station, USC00410248), 0.0 mi away in Andrews County, 1914-01-01 to 2010-05-31 (18,402 days with a value) — a record that ended in 2010; no station within 25 mi holding 5 complete years has reported since 2024: ")
+          and _ghp.nearest(32.3483, -102.5517)["current"] is False and "2026 through" not in _ghac,
+          "  the Andrews station's own position: no station within 25 mi that still reports and holds five complete years, so the closed record is named and said to have ended in 2010; no year-to-date sentence")
+    check(_ghp.clause(26.0, -95.0) == "" and _ghp.clause(None, None) == "" and _ghp.clause("x", 1) == "" and _ghp.station("USC00410902")["county"] == "Kendall" and _ghp.station("nope") is None
+          and "month_rows" not in _ghp.station("USC00410902")["series"] and _ghp.meta()["retrieved"] == "2026-09-22",
+          "  a point in the Gulf, no coordinates or bad coordinates get nothing; the renderer drops the month and year rows on load and keeps the derived facts")
+    _ghl = _slg.LINES["rainfall"]({"location.lat": 29.80, "location.lon": -98.73, "parcel.county": "Kendall"}) or ""
+    check("PRISM's 1991–2020 normal" in _ghl and "Cow Creek" in _ghl and "; NOAA's GHCN-Daily record at BOERNE" in _ghl and _ghl.index("PRISM's 1991–2020 normal") < _ghl.index("Cow Creek") < _ghl.index("; NOAA's GHCN-Daily record at BOERNE") and _ghl.rstrip().endswith("(NCEI GHCN-Daily, read 2026-09-22)"),
+          "  the rainfall line for a Kendall County point: the band normal, PRISM's cell, Cow Creek GCD's own table, then NOAA's Boerne record last")
+    # Batch 28 fixtures: the station list's fixed columns, the inventory, the selection rule, the fold (a repeated date, a blank, a flagged value, a trace, a presumed zero), the month and year rows.
+    _gst = _bgp.stations_tx("ACW00011604  17.1167  -61.7833   10.1    ST JOHNS COOLIDGE FLD                       \n"
+                            "USC00410902  29.7986  -98.7353  440.4 TX BOERNE                             HCN      \n"
+                            "USW00012921  29.5442  -98.4839  243.5 TX SAN ANTONIO INTL AP            GSN HCN 72253\n"
+                            "USC00419999  29.5000  -98.5000 -999.9 TX NOWHERE                                    \n")
+    check(set(_gst) == {"USC00410902", "USW00012921", "USC00419999"} and _gst["USC00410902"] == {"lat": 29.7986, "lon": -98.7353, "elev_m": 440.4, "name": "BOERNE", "gsn": None, "hcn": "HCN", "wmo": None}
+          and _gst["USW00012921"] == {"lat": 29.5442, "lon": -98.4839, "elev_m": 243.5, "name": "SAN ANTONIO INTL AP", "gsn": "GSN", "hcn": "HCN", "wmo": "72253"} and _gst["USC00419999"]["elev_m"] is None,
+          "stations_tx on fixture lines: only the TX rows, the fixed columns (position, elevation with NOAA's -999.9 as none, name, GSN/HCN/WMO marks)")
+    _ginv = _bgp.inventory_prcp("US1TXKN0001  29.9031  -98.6139 PRCP 2007 2013\nUSC00410902  29.7986  -98.7353 PRCP 1893 2026\nUSC00410902  29.7986  -98.7353 TMAX 1893 2026\nUSW00012921  29.5442  -98.4839 PRCP 1946 2026\nUSC00419998  29.5 -98.5 PRCP 1990 2000\n",
+                                {"US1TXKN0001", "USC00410902", "USW00012921", "USC00419998", "USC00419997"})
+    check(_ginv == {"US1TXKN0001": (2007, 2013), "USC00410902": (1893, 2026), "USW00012921": (1946, 2026), "USC00419998": (1990, 2000)}, "inventory_prcp: the PRCP row per station only, first and last year")
+    _gsel = _bgp.selected({"US1TXKN0001": (1990, 2026), "USC00410902": (1893, 2026), "USC00419998": (1990, 2000), "USC00419997": (2015, 2024), "USC00419996": (2016, 2026), "USC00419995": (1980, 2010)})
+    check(_gsel == {"USC00410902": "current+long", "USC00419997": "current", "USC00419995": "long"} and _bgp.CURRENT_FIRST == 2015 and _bgp.CURRENT_LAST == 2024 and _bgp.LONG_YEARS == 30 and _bgp.NETWORKS == ("USC", "USW"),
+          "selected: a CoCoRaHS station never (US1 is not read), an 11-year record ending 2000 never, 2015–2024 current, 2016–2026 neither (first year after 2015, under thirty years), 1980–2010 long, Boerne both")
+    _gfx = (b"STATION,DATE,LATITUDE,LONGITUDE,ELEVATION,NAME,PRCP,PRCP_ATTRIBUTES,TMAX\n"
+            b"USC00499999,2024-01-01,30.0,-98.0,400,X,0,\"T,,0,0700\",\n"
+            b"USC00499999,2024-01-01,30.0,-98.0,400,X,120,\",,0,0700\",\n"
+            b"USC00499999,2024-01-02,30.0,-98.0,400,X,,\",,0,0700\",100\n"
+            b"USC00499999,2024-01-03,30.0,-98.0,400,X,254,\",L,0,0700\",\n"
+            b"USC00499999,2024-01-04,30.0,-98.0,400,X,0,\"P,,0,0700\",\n"
+            b"USC00499999,2024-01-05,30.0,-98.0,400,X,51,\",,0,0700\",\n")
+    _gf = _bgp.fold_bytes(_gfx)
+    check(_gf["rows"] == 6 and _gf["prcp_rows"] == 3 and _gf["quality_flagged"] == 1 and _gf["blank_prcp"] == 1 and _gf["duplicate_dates"] == 1 and _gf["first"] == "2024-01-01" and _gf["last"] == "2024-01-05"
+          and _gf["mflags"] == {"T": 1, "P": 1} and _gf["qflags"] == {"L": 1} and _gf["obstimes"] == {"0700": 3} and _gf["latest"] == {"date": "2024-01-05", "tenths_mm": 51, "mflag": None}
+          and _gf["months"] == {"2024-01": [3, 51, 1, 1, 51, "2024-01-05"]} and _gf["fold_version"] == _bgp.FOLD_VERSION == 2 and _gf["bytes"] == len(_gfx) and len(_gf["sha256"]) == 64,
+          "fold_bytes on fixture bytes: six rows to three days with a value — the repeated date read once (its first row, a trace) and counted, the blank PRCP counted and never a zero, the L-flagged 25.4 mm left out and counted, the trace and the presumed zero counted apart, the observation time kept")
+    _gs = _bgp.series(_gf)
+    check(_gs["days_with_a_value"] == 3 and _gs["csv_rows"] == 6 and _gs["blank_prcp_rows"] == 1 and _gs["duplicate_dates"] == 1 and _gs["quality_flagged_left_out"] == 1 and _gs["trace_days"] == 1 and _gs["presumed_zero_days"] == 1
+          and _gs["max_day"] == {"mm": 5.1, "date": "2024-01-05"} and _gs["months"] == 1 and _gs["complete_months"] == 0 and _gs["complete_years"] == 0 and _gs["last_complete_month"] is None and _gs["last_complete_year"] is None
+          and _gs["median_complete_year_mm"] is None and _gs["month_rows"][0] == ["2024-01", 3, 5.1, 1, 1, 5.1, "2024-01-05", False] and _bgp.MONTH_COLUMNS == ("ym", "days", "mm", "trace_days", "presumed_zero_days", "max_day_mm", "max_day", "complete")
+          and _gs["year_rows"][0]["complete"] is False and _gs["year_rows"][0]["months_with_values"] == 1,
+          "  series on that fold: a three-day month is not complete, so no complete month, year or median; the wettest day on record is the 5.1 mm day")
+    # A full calendar year and a leap February, built row by row: complete months and a complete year with its median; a month short of one day is not complete.
+    import datetime as _dt28
+    _grows = [b"STATION,DATE,LATITUDE,LONGITUDE,ELEVATION,NAME,PRCP,PRCP_ATTRIBUTES\n"]
+    _gd = _dt28.date(2023, 1, 1)
+    while _gd <= _dt28.date(2024, 3, 30):                      # 2024-03-31 left out, so March 2024 is short of a day
+        if not (_gd.month == 3 and _gd.year == 2024 and _gd.day == 31):
+            _gv = 10 * (_gd.day % 4)                            # tenths of mm: 0, 10, 20, 30 by day
+            _grows.append(f"USC00499998,{_gd.isoformat()},30,-98,400,Y,{_gv},\",,7,0700\"\n".encode())
+        _gd += _dt28.timedelta(days=1)
+    _gs2 = _bgp.series(_bgp.fold_bytes(b"".join(_grows)))
+    _gy23 = next(y for y in _gs2["year_rows"] if y["year"] == 2023)
+    _gm = {r[0]: dict(zip(_bgp.MONTH_COLUMNS, r)) for r in _gs2["month_rows"]}   # the store's month rows are lists on the documented column order
+    check(_gs2["days_with_a_value"] == 365 + 31 + 29 + 30 and _gs2["duplicate_dates"] == 0 and _gs2["complete_months"] == 14 and _gm["2024-02"]["complete"] is True and _gm["2024-02"]["days"] == 29 and _gm["2024-03"]["complete"] is False and _gm["2024-03"]["days"] == 30
+          and _gs2["complete_years"] == 1 and _gy23["complete"] is True and _gy23["months_complete"] == 12 and _gy23["days"] == 365 and abs(_gy23["mm"] - round(sum(r[2] for r in _gs2["month_rows"] if r[0].startswith("2023")), 1)) < 0.01
+          and _gs2["median_complete_year_mm"] == _gs2["wettest_complete_year"]["mm"] == _gs2["driest_complete_year"]["mm"] == _gy23["mm"] and _gs2["last_complete_year"]["year"] == 2023 and _gs2["complete_year_span"] == [2023, 2023]
+          and _gs2["last_complete_month"]["ym"] == "2024-02" and _gs2["max_day"]["mm"] == 3.0 and _gs2["max_day"]["date"] == "2023-01-03" and _gs2["month_rows"][0][2] == 48.0 and _gy23["mm"] == 558.0 and _gm["2024-02"]["mm"] == 43.0,
+          "  a year built day by day (tenths of a millimetre 0/10/20/30 by day of month): twelve complete months make the one complete year of 558.0 mm (its median, wettest and driest are itself), a leap February of 29 days is complete at 43.0 mm, March 2024 short of its 31st is not, the wettest day the first 3.0 mm day, January 2023's 480 tenths as 48.0 mm")
+    check(_bgp.series({"months": {}, "rows": 0, "prcp_rows": 0, "quality_flagged": 0, "first": None, "last": None, "mflags": {}, "qflags": {}, "sflags": {}, "obstimes": {}, "latest": None, "fold_version": 2})["last_complete_year"] is None
+          and _bgp.series(_bgp.fold_bytes(b"STATION,DATE,PRCP,PRCP_ATTRIBUTES\n"))["days_with_a_value"] == 0 and _bgp.fold_bytes(b"STATION,DATE,PRCP,PRCP_ATTRIBUTES\n")["rows"] == 0,
+          "  an empty csv and a fold with no months give an empty series, not a crash")
 
 # ---------------------------------------------------------------- district well registers and monitoring networks: three publications named for what they are
 print("\ndistrict well registers: Middle Pecos's own register decoded by its own layers, a consultant's subset and a DRAFT network named as such, owners dropped, confidential rows counted")

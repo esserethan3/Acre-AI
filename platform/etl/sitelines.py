@@ -77,6 +77,7 @@ import districtproduction                                                  # noq
 import districtlevels                                                      # noqa: E402
 import districtregisters                                                   # noqa: E402
 import districtquality                                                     # noqa: E402
+import districtunits                                                      # noqa: E402
 import pwssources
 import pwswells                                                              # noqa: E402
 import evaporation                                                          # noqa: E402
@@ -885,6 +886,14 @@ def groundwater_line(r: dict) -> str | None:
         _prod = districtproduction.clause(gcd)
         if _prod:
             bits.append(_prod.lstrip("; "))
+        # AND THE UNIT THE ALLOWANCE ATTACHES TO, where the district publishes
+        # its production units (districtunits.py: North Plains GCD's GPUs) —
+        # the unit under the centroid, its acreage, and the unit's own ceiling
+        # under the rule as adopted; never a permit, a volume pumped, or water
+        # available to a new project.
+        _unit = districtunits.unit_clause(gcd, r.get("location.lat"), r.get("location.lon"))
+        if _unit:
+            bits.append(_unit.lstrip("; "))
     elif gcd:
         bits.append("no groundwater district — wells under the rule of capture, no permit")
     if aq and str(aq).upper() != "NONE":
@@ -2451,6 +2460,9 @@ def usgs_groundwater_line(r: dict) -> str | None:
     # the district's own quality-monitoring well within 10 km with what its
     # last sample found (districtquality.py).
     extra += districtregisters.clause(lat, lon)
+    # The district's own drilling-permit register within a mile, where it
+    # publishes one (districtunits.py: what was applied for, never how much).
+    extra += districtunits.permit_clause(lat, lon)
     extra += districtquality.clause(lat, lon)
     if not extra:
         return base

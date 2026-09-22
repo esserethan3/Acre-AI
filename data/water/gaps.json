@@ -2,14 +2,14 @@
  "meta": {
   "version": "water-gaps-2",
   "built": "2026-09-22",
-  "datasets": 96,
+  "datasets": 98,
   "by_state": {
    "NOT_APPLICABLE": 34,
    "MEASURE": 33,
    "COMPLETE": 21,
-   "PARTIAL": 8
+   "PARTIAL": 10
   },
-  "stores_on_disk": 107,
+  "stores_on_disk": 109,
   "stores_no_module_reads": [
    "county_coverage.json",
    "gam_grids.json",
@@ -403,6 +403,42 @@
    "next": "Look for a water-quality layer on each district's Halff GMS service and public map as the registers are read (the Halff folders listed so far carry Wells, Meters, RainGauges and Head layers and no quality layer); ask the districts whose management plans describe a sampling programme for the results through the request queue.\n",
    "rendered_by": [
     "districtquality.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "district_production_units",
+   "label": "a district's own allocation units as a public layer (North Plains GCD's Groundwater Production Units)",
+   "store": "district_production_units.json",
+   "counties": 8,
+   "records": 5674,
+   "state": "PARTIAL",
+   "gap": "acquisition",
+   "why": "Only North Plains GCD publishes its allocation units as a public layer: 5,707 Groundwater Production Units (5,675 with a shape) over 3.07 million acres in its eight counties, the tracts its VERIFIED 1.5 acre-feet-per-acre rule (Rule 8.3) attaches to. Most districts allocate by permit rather than by mapped unit, and none of the other twenty-two Halff-hosted services carries a unit or permit layer with a public page behind it; the rest of the state has no equivalent public layer to acquire, which is a finding about publication, not about allocation.\n",
+   "next": "Where a district's rules allocate per acre (district_rules.yaml), ask through the request queue for the unit or permit acreage its allowance attaches to; read any district's unit layer the moment a public page loads it. Never multiply an acreage by a rule for a district whose rule is not VERIFIED.\n",
+   "rendered_by": [
+    "districtunits.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "district_drilling_permits",
+   "label": "a district's own drilling-permit register as a public layer (North Plains GCD, 1950 to date)",
+   "store": "district_drilling_permits.json",
+   "counties": 9,
+   "records": 19997,
+   "state": "PARTIAL",
+   "gap": "acquisition",
+   "why": "One district's drilling-permit register is public as a layer: North Plains GCD's 20,006 permits (1950 to date, status and years, the position expected at application, no volume). The other districts' permit lists are the request queue's subject (district_permit_registers.json says which publish one as a document and which must be asked); a permit list read as a document enters through import_district_permit_register.py as aggregates, not through this store.\n",
+   "next": "Keep the request queue moving for the districts with no public register; read any district's permit layer the moment a public page loads it, dropping number, applicant and driller at the row.\n",
+   "rendered_by": [
+    "districtunits.py"
    ],
    "stamped_by": null,
    "reaches_a_reader": true,

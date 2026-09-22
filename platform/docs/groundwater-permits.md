@@ -605,6 +605,44 @@ which batch 7 could only tell "the well and permit layers are not public",
 is now told the District's register places its neighbours' wells, what
 they are for and how deep they were filed.
 
+## The allocation unit and the drilling permit, from the same public service (2026-09-22, later)
+
+North Plains GCD's public map page loads a service that carries two layers
+beside its well register, and both are what a district's permit machinery
+looks like from the outside. `build_district_production_units.py` reads them
+into `data/water/district_production_units.json` and
+`data/water/district_drilling_permits.json`; `districtunits.py` renders them.
+
+| layer | rows | what it is | what is carried | what is dropped |
+|---|---|---|---|---|
+| GPU | 5,707 served, 5,675 with a shape, 3,069,519 acres | the District's Groundwater Production Units — the tracts its per-acre allowance attaches to (Rule 8.3: 1.5 acre-feet per acre per year per unit, a unit being up to 1,600 acres; `district_rules.yaml`, VERIFIED) | the polygon, its acreage and type (Non-Reporting 2,149; Single Unit 1,813; Joined 1,133; Dormant 528; City Unit Property 38; Rig Supply 13), a CBE flag kept as printed because the service does not say what it stands for (233 Yes), county by centroid | unit number, name, and the note field, which carries a person's telephone number and e-mail |
+| Permits by Status | 20,006 | the drilling-permit register (vw_PermitListing), 1950 to date: Complete 19,264; Cancelled 501; Administrative 153; Post-Drill Inspection 82; Permit 4; Pre-Drill Inspection 2 | status, application, approval and expiration years (the service's 1900-01-01 placeholder read as no date: 10,175 approvals, 1,108 applications, 63 expirations), the position EXPECTED at application, county by that position | permit number, applicant, driller, unit number |
+
+What a parcel is now told, on the district line: the unit its centroid
+falls in, the unit's acreage and type, and the unit's allowable annual
+production under the rule as adopted — "a 425-acre unit the District types
+'Non-Reporting', which at the District's own 1.5 acre-feet per acre per
+year is an allowable annual production of 637 acre-feet for the unit as a
+whole, before any management-zone reduction (Rule 8.4) — the existing
+unit's ceiling under the rule, not a permit, not a metered or reported
+volume, and never water available to a new project"; where the layer places
+no unit at the centroid, that it places none, which is not a finding about
+the groundwater. On the USGS groundwater line: how many drilling permits
+the register places within a mile, their years and statuses, the nearest
+one, and the county's register — "a drilling permit says a well was applied
+for at an expected position, never how much it may pump — the register
+carries no volume".
+
+Middle Trinity's register rows now carry the District's own permit type
+(Grandfather 5,096, Operating 2,240, the rest unset), joined by the service's
+Id from the "Wells by Permit Type" layer of the same public service before
+the Id is dropped, and the register clause says "grandfather permit" or
+"operating permit" beside the nearest well's construction.
+
+None of the other twenty-two Halff-hosted public services carries a unit or
+permit layer; the ones that do (Gonzales's "Permitted Wells", UBCWCID's
+permits) sit on services with no public page and are not read.
+
 ## Not done
 
 - **Reading the remaining production reports.** Seven districts' reports or

@@ -106,6 +106,8 @@ def _well_words(w: dict) -> str:
         bits.append(f"{w['casing_size_in']:g}-in casing")
     if w.get("exempt") in ("Yes", "No"):
         bits.append("exempt" if w["exempt"] == "Yes" else "non-exempt")
+    if w.get("permit_type"):
+        bits.append(f"{_low(w['permit_type'])} permit" if "permit" not in _low(w["permit_type"]) else _low(w["permit_type"]))
     if w.get("status") and _low(w["status"]) not in ("unknown",):
         bits.append(f"filed {_low(w['status'])}")
     if w.get("state_well_number"):

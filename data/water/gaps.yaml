@@ -46,6 +46,33 @@ datasets:
   desal_plants:          {state: NOT_APPLICABLE, why: "59 plants exist in Texas and the other 211 counties have none. Rendered on the water-system line since 2026-09-18 (waterinfra.desal_clause), as a REGIONAL facility and never as a supply available to a parcel; it was found unrendered by this inventory's own measurement."}
   desal_plants_operating: {state: NOT_APPLICABLE, why: "52 of the 59 are operating; the rest are idle and the clause names the status, because it is what decides whether a plant is evidence of anything"}
   disposal_wells:        {state: NOT_APPLICABLE, why: "injection wells follow oil and gas activity; a county without production has none"}
+  district_production_units:
+    state: PARTIAL
+    gap: acquisition
+    why: >
+      Only North Plains GCD publishes its allocation units as a public layer: 5,707 Groundwater
+      Production Units (5,675 with a shape) over 3.07 million acres in its eight counties, the tracts
+      its VERIFIED 1.5 acre-feet-per-acre rule (Rule 8.3) attaches to. Most districts allocate by
+      permit rather than by mapped unit, and none of the other twenty-two Halff-hosted services carries
+      a unit or permit layer with a public page behind it; the rest of the state has no equivalent
+      public layer to acquire, which is a finding about publication, not about allocation.
+    next: >
+      Where a district's rules allocate per acre (district_rules.yaml), ask through the request queue
+      for the unit or permit acreage its allowance attaches to; read any district's unit layer the
+      moment a public page loads it. Never multiply an acreage by a rule for a district whose rule is
+      not VERIFIED.
+  district_drilling_permits:
+    state: PARTIAL
+    gap: acquisition
+    why: >
+      One district's drilling-permit register is public as a layer: North Plains GCD's 20,006 permits
+      (1950 to date, status and years, the position expected at application, no volume). The other
+      districts' permit lists are the request queue's subject (district_permit_registers.json says which
+      publish one as a document and which must be asked); a permit list read as a document enters through
+      import_district_permit_register.py as aggregates, not through this store.
+    next: >
+      Keep the request queue moving for the districts with no public register; read any district's
+      permit layer the moment a public page loads it, dropping number, applicant and driller at the row.
   district_register_wells:
     state: PARTIAL
     gap: acquisition

@@ -113,6 +113,7 @@ SOURCES = {
     "mid_east_texas": {"district": "Mid-East Texas Groundwater Conservation District", "gms": True, "layer": "https://gisservices.halff.com/ags/rest/services/METGCD/METGCD_Wells_PROD/MapServer/0",
                        "evidence": "loaded by the District's public map page metgcd.halff.com/Map/Public, which the District's website links"},
     "middle_trinity": {"district": "Middle Trinity Groundwater Conservation District", "gms": True, "layer": "https://gisservices.halff.com/ags/rest/services/MTGCD/MTGCD_Wells_PROD/MapServer/2",
+                       "words_by_id": {"url": "https://gisservices.halff.com/ags/rest/services/MTGCD/MTGCD_Wells_PROD/MapServer/14", "fields": ["PermitType"]},
                        "evidence": "loaded by the District's public map page mtgcd.halff.com/Map/Public, which the District's website links; the layer's own Confidential flag is honoured (its '- Secure' twins are not read)"},
     "north_plains": {"district": "North Plains Groundwater Conservation District", "gms": True, "layer": "https://gisservices.halff.com/ags/rest/services/NorthPlainsGCD/NorthPlainsGCD_PROD/MapServer/14",
                      "evidence": "loaded by the District's public map page npgcd.halff.com/Map/Public, which the District's website links; the 'Winter Water Level Well?' layer is the register with the District's winter-measurement flag beside it, and its Confidential flag is honoured"},
@@ -444,8 +445,18 @@ def halff_gms(spec: dict) -> tuple[list[dict], dict]:
     conf_field = "Confidential" if "Confidential" in names else None
     rows, confidential, swn_notes, unmapped = [], 0, Counter(), sorted(n for n in names if n not in GMS_FIELDS and n not in GMS_DROP)
     by_position = 0
+    # Words a sibling layer of the same service carries for the same wells (Middle Trinity's "Wells by Permit Type" layer
+    # carries PermitType where its "Searching Wells" layer does not): joined by the service's own Id before the Id is dropped.
+    words_by_id: dict = {}
+    if spec.get("words_by_id"):
+        sib, _, _ = _rows(spec["words_by_id"]["url"], geometry=False)
+        wanted = spec["words_by_id"]["fields"]
+        words_by_id = {f["attributes"].get("Id"): {k: f["attributes"].get(k) for k in wanted} for f in sib}
+        names = names + [k for k in wanted if k not in names]
     for f in feats:
         a, g = f["attributes"], f.get("geometry") or {}
+        if words_by_id:
+            a = dict(a, **(words_by_id.get(a.get("Id")) or {}))
         if conf_field and a.get(conf_field) in (1, "1", "Yes", "YES", True):
             confidential += 1
             continue

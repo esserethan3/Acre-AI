@@ -9618,7 +9618,7 @@ if os.path.exists(_drp):
         _drk.update(w.keys())
     check(not _drk & {"Owner", "OwnerId", "LandOwne", "LandOwnerId", "Address", "ParcelId", "DistrictId", "District", "WellName", "Comment", "ConstructionNotes", "Driller", "DrillerId",
                       "Owner_Manager", "Monitoring_ID", "Local_Well_Name", "EcoKai_ID", "Id", "FID", "OBJECTID", "LegacyId", "Operator", "Plugger"}
-          and not any("volume" in k or "alloc" in k or "permit_" in k for k in _drk)
+          and not any("volume" in k or "alloc" in k or ("permit_" in k and k != "permit_type") for k in _drk)
           and "Address" in _drs["mpgcd"]["dropped_fields"] and "Owner" in _drs["prairielands"]["dropped_fields"] and "Owner_Manager" in _drs["kinney"]["dropped_fields"],
           f"no owner, address, parcel id, district id, name, driller or comment on any row, and no volume ({len(_drk)} keys)")
     check(all(w.get("depth_ft") is None or w["depth_ft"] > 0 for w in _drw) and all(w.get("static_level_ft") is None or w["static_level_ft"] > 0 for w in _drw)
@@ -9707,6 +9707,12 @@ if os.path.exists(_drp):
     _drc4 = _drg.clause(32.22, -98.20)
     check("Middle Trinity GCD's own well register (the public well layer it publishes through its dashboard vendor" in _drc4 and "wells within 1 mi" in _drc4 and "across the whole of Erath County" in _drc4,
           "  a Stephenville point: Middle Trinity's register within a mile and Erath County's whole register")
+    from collections import Counter as _Ctr
+    _mtpt = _Ctr(w.get("permit_type") for w in _mt)
+    check(_mtpt["Grandfather"] >= 5000 and _mtpt["Operating"] >= 2200 and _mtpt[None] > 20000 and set(_mtpt) <= {None, "Grandfather", "Operating"}
+          and "PermitType" not in (_drs["middle_trinity"].get("fields_not_mapped") or [])
+          and any("grandfather permit" in _drg.clause(la, lo) or "operating permit" in _drg.clause(la, lo) for la, lo in ((31.855933, -97.375733), (31.976983, -98.557733))),
+          f"  Middle Trinity's permit type rides on its register rows, joined by the service's Id from its permit-type layer (Grandfather {_mtpt['Grandfather']:,}, Operating {_mtpt['Operating']:,}), and the clause says which")
     _drc5 = _drg.clause(29.05, -95.43)
     check("Brazoria County GCD's own well register" in _drc5 and "never how much" in _drc5, "  an Angleton point: Brazoria County GCD's register")
 
@@ -9741,6 +9747,70 @@ if os.path.exists(_dqp):
     _dql = _slg.LINES["usgs_groundwater"]({"location.lat": 35.147, "location.lon": -101.596, "parcel.county": "Armstrong"}) or ""
     check("Panhandle GCD's own water-quality monitoring well" in _dql and ("Panhandle GCD's own observation well" in _dql or "USGS groundwater:" in _dql),
           "  the USGS groundwater line carries the District's sample after the District's level")
+
+# ---------------------------------------------------------------- a district's allocation units and drilling permits as public layers: the unit under a point, its ceiling under the rule, the permits around it
+print("\ndistrict production units and drilling permits: North Plains GCD's GPUs and permit register, the unit's ceiling under its VERIFIED rule, never a supply")
+import districtunits as _dun
+_dup = os.path.join(_REPO, "data", "water", "district_production_units.json")
+_ddp = os.path.join(_REPO, "data", "water", "district_drilling_permits.json")
+if os.path.exists(_dup) and os.path.exists(_ddp):
+    with open(_dup, encoding="utf-8") as _fh:
+        _dud = json.load(_fh)
+    with open(_ddp, encoding="utf-8") as _fh:
+        _ddd = json.load(_fh)
+    _dus, _dds = _dud["meta"]["sources"]["npgcd"], _ddd["meta"]["sources"]["npgcd"]
+    _duu, _ddr = _dud["units"], _ddd["permits"]
+    check(_dus["rows_read"] == _dus["service_count"] == 5707 and len(_duu) == _dus["units_carried"] == 5707 - _dus["units_without_a_shape"] and _dud["meta"]["units"] == len(_duu)
+          and _dds["rows_read"] == _dds["service_count"] == 20006 == len(_ddr) and "Map/Public" in _dus["public_evidence"] and "Map/Public" in _dds["public_evidence"],
+          f"{len(_duu):,} units carried of the layer's {_dus['service_count']:,} ({_dus['units_without_a_shape']} without a shape, counted) and {len(_ddr):,} permits equal to the layer's count, both from the service the District's public page loads")
+    check(3_000_000 < _dud["meta"]["acres_total"] < 3_200_000 and _dus["acres_max"] <= 1600 and all((u.get("acres") or 0) <= 1600 for u in _duu)
+          and _dus["rule"]["production_limit_afy_per_acre"] == 1.5 and _dus["rule"]["status"] == "VERIFIED" and "Rule 8.3" in _dus["rule"]["basis"]
+          and sum(_dus["by_type"].values()) == len(_duu) and _dus["by_type"]["Single Unit"] > 1500 and "does not say what CBE stands for" in _dus["cbe"],
+          f"  {_dud['meta']['acres_total']:,.0f} acres over {len(_duu):,} units, none above the rule's 1,600-acre unit; the rule carried with them is the VERIFIED 1.5 af/ac Rule 8.3; the CBE flag is kept as printed, unexplained")
+    _duk, _ddk = set(), set()
+    for u in _duu:
+        _duk.update(u.keys())
+    for pr in _ddr:
+        _ddk.update(pr.keys())
+    check(not _duk & {"Id", "Number", "Name", "CBENote", "Shape"} and not _ddk & {"Id", "Number", "Applicant", "Driller", "GPUNumber", "Position"}
+          and {"Number", "Name", "CBENote"} <= set(_dus["dropped_fields"]) and {"Number", "Applicant", "Driller", "GPUNumber"} <= set(_dds["dropped_fields"])
+          and not _dus["fields_not_mapped"] and not _dds["fields_not_mapped"] and not any("volume" in k or "af" == k for k in _duk | _ddk),
+          f"no unit number, name or note and no permit number, applicant, driller or unit number on any row; every field mapped or dropped by name; no volume ({len(_duk)} + {len(_ddk)} keys)")
+    check(_dds["application_years"] == [1950, 2026] and all(pr.get("application_year") is None or 1950 <= pr["application_year"] <= 2026 for pr in _ddr)
+          and _dds["placeholder_1900_dates_read_as_none"]["approval_year"] > 10000 and all(pr.get("approval_year") is None or pr["approval_year"] > 1900 for pr in _ddr)
+          and _dds["by_status"]["Complete"] > 19000 and sum(_dds["by_status"].values()) == len(_ddr)
+          and sum(1 for pr in _ddr if not pr.get("lat")) == _dds["permits_without_a_position"] <= 5 and not any(pr.get("lat") == 0 for pr in _ddr)
+          and "EXPECTED" in _dds["position"],
+          f"  permits {_dds['application_years'][0]}–{_dds['application_years'][1]} (pre-1970 dates read, the 1900 placeholder read as no date and counted), statuses as the District spells them summing to the rows, every row placed at its expected position bar the {_dds['permits_without_a_position']} the service places at 0,0, read as unplaced")
+    _dur = _dun.rollup(_dud, "North Plains Groundwater Conservation District", "Sherman")
+    _ddrr = _dun.rollup(_ddd, "North Plains Groundwater Conservation District", "Sherman")
+    check(_dur and _dur["units"] > 700 and _dur["acres"] > 400000 and sum(_dur["by_type"].values()) == _dur["units"]
+          and _ddrr and _ddrr["permits"] > 3000 and _ddrr["first_year"] and _ddrr["last_year"] == 2026 and sum(_ddrr["by_decade"].values()) <= _ddrr["permits"] and sum(_ddrr["by_status"].values()) == _ddrr["permits"],
+          f"Sherman County's roll-ups: {_dur['units'] if _dur else 0:,} units over {_dur['acres'] if _dur else 0:,.0f} acres; {_ddrr['permits'] if _ddrr else 0:,} permits by status and decade")
+    _duc = _dun.unit_clause("North Plains GCD", 36.25, -101.85)
+    check("the centroid falls in one of North Plains GCD's 5,707 Groundwater Production Units" in _duc and "-acre unit the District types '" in _duc
+          and "at the District's own 1.5 acre-feet per acre per year (Rule 8.3" in _duc and "verified)" in _duc and "for the unit as a whole, before any management-zone reduction (Rule 8.4)" in _duc
+          and "never water available to a new project" in _duc and "Sherman County holds" in _duc,
+          "  a rural Sherman County point: the unit under it, its acreage and type, the unit's ceiling under the verified rule, what that is not, and the county's units")
+    _duu0 = _dun.unit_at(36.25, -101.85)
+    check(_duu0 and f"{1.5 * _duu0['acres']:,.0f} acre-feet" in _duc and f"{_duu0['acres']:,.0f}-acre unit" in _duc,
+          f"  the ceiling stated is the unit's own acreage ({_duu0['acres'] if _duu0 else 0:,.0f}) times the rule, nothing else")
+    _duc2 = _dun.unit_clause("North Plains GCD", 36.40, -100.80)
+    check("places no unit at the centroid" in _duc2 and "not a finding about its groundwater" in _duc2, "  a Perryton point: the layer places no unit there, said to be so and said not to be a finding about the groundwater")
+    _ddc = _dun.permit_clause(35.865, -101.97)
+    check("North Plains GCD's drilling-permit register (the public layer its map page loads, read 2026-" in _ddc and "permits within 1 mi, applied for 19" in _ddc and "complete" in _ddc
+          and "nearest 0." in _ddc and "Moore County's register holds" in _ddc and "never how much it may pump — the register carries no volume" in _ddc,
+          "  a Dumas point: the permits within a mile, their years and statuses, the nearest, the county's register, and that a drilling permit is not a volume")
+    check(_dun.unit_clause("High Plains UWCD", 33.58, -101.85) == "" and _dun.permit_clause(33.58, -101.85) == "" and _dun.unit_clause(None, 36.25, -101.85) == ""
+          and _dun.unit_clause("North Plains GCD", None, None) == "" and _dun.permit_clause("x", 1) == "",
+          "  a Lubbock point, another district, no district, no coordinates or bad coordinates get nothing")
+    _dgl = _slg.LINES["groundwater"]({"location.lat": 36.25, "location.lon": -101.85, "parcel.county": "Sherman", "parcel.gcd": "North Plains GCD"}) or ""
+    _dul = _slg.LINES["usgs_groundwater"]({"location.lat": 35.865, "location.lon": -101.97, "parcel.county": "Moore"}) or ""
+    check("Groundwater Production Units" in _dgl and "drilling-permit register" in _dul,
+          "  the district line carries the unit and the USGS groundwater line carries the permits")
+    check("never water available to a new project" in _dud["meta"]["is_not"] and "telephone" in _dud["meta"]["retention"] and "carries no volume" in _ddd["meta"]["is_not"]
+          and "a refresh of one district keeps the others" in _dud["meta"]["access"],
+          "the stores say what each is not, what was dropped, and that a refresh keeps the other districts")
 
 # ---------------------------------------------------------------- district records-request queue: one letter per authority, readiness tracked, nothing sent
 print("\ndistrict request queue: the letters exist, say what is held and what is asked, carry no officer, and none has been sent")

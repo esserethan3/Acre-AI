@@ -63,6 +63,8 @@ DATASETS = (   # key, label, store file, how the county is found
     ("subsidence_gnss", "GNSS monuments with a measured subsidence rate", "subsidence.json", "point"),
     ("district_register_wells", "wells on a district's own published register (23 districts on the Halff GMS server, Middle Pecos among them; a consultant's Prairielands subset; Kinney's monitoring points)", "district_well_registers.json.gz", "county field, else point"),
     ("district_wq_wells", "wells in a district's own water-quality sampling network (Panhandle GCD)", "district_water_quality.json", "county field, else point"),
+    ("district_production_units", "a district's own allocation units as a public layer (North Plains GCD's Groundwater Production Units)", "district_production_units.json", "county by centroid"),
+    ("district_drilling_permits", "a district's own drilling-permit register as a public layer (North Plains GCD, 1950 to date)", "district_drilling_permits.json", "county by expected position"),
     ("bracs_wells", "BRACS salinity records", "bracs.json", "county field, else point"),
     ("pws_sources", "PWS source wells and intakes", "pws_sources.json", "point"),
     ("pws_restrictions", "systems reporting restrictions", "pws_restrictions.json", "county field"),
@@ -407,6 +409,12 @@ def count(cs: Counties) -> tuple[dict, dict]:
     d = _load("district_water_quality.json")
     for w in (d or {}).get("wells", []):
         add("district_wq_wells", cs.named(w.get("county")) or cs.at(w.get("lat"), w.get("lon")))
+    d = _load("district_production_units.json")
+    for u in (d or {}).get("units", []):
+        add("district_production_units", cs.named(u.get("county")) or cs.at(u.get("lat"), u.get("lon")))
+    d = _load("district_drilling_permits.json")
+    for p in (d or {}).get("permits", []):
+        add("district_drilling_permits", cs.named(p.get("county")) or cs.at(p.get("lat"), p.get("lon")))
     d = _load("pws_sources.json")
     for w in (d or {}).get("wells", []) + (d or {}).get("intakes", []):
         add("pws_sources", cs.at(w.get("lat"), w.get("lon")))

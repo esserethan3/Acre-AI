@@ -12,8 +12,14 @@ WHAT THIS IS NOT. Reported pumpage is what a surveyed entity said it pumped. It
 is not a permit, not a water right, not modelled demand, not available capacity,
 and not what remains in the aquifer. Pumpage is located where the water was
 PUMPED, not where it was used or sold. And the survey's own identifier —
-SurveyNo — is not a TCEQ public water system number; no authoritative crosswalk
-between them is held, so nothing here is joined to a PWS.
+SurveyNo — is not a TCEQ public water system number. What IS held is TWDB's
+own pairing of the two, taken from water-use-survey rows that carry both a
+survey number and a TCEQ PWS code (build_pws_connections.py → the crosswalk in
+data/water/pws_connections.json): one-to-one pairs only, conflicts published
+and excluded, each formed id checked against the SDWIS inventory. That pairing
+resolves about half the reporting entities and three-quarters of the surveyed
+volume, so a reporter can be SAID to be a public water system by its PWS id;
+a reporter it does not pair is unpaired, not thereby "not a system".
 
 NON-SURVEYED ESTIMATES ARE KEPT APART. Rows carrying SurveyNo 0000000 are
 TWDB's own estimate for pumping it did not survey. They are real volume and are
@@ -29,6 +35,7 @@ import re
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PATH = os.path.join(ROOT, "data", "water", "entity_pumpage.json")
+XW_PATH = os.path.join(ROOT, "data", "water", "pws_connections.json")
 NON_SURVEYED = "0000000"
 GAL_PER_AF = 325851.0
 # The parcel's aquifer spellings (designations_bulk / gwcontext_bulk) → the
@@ -48,8 +55,18 @@ def _load() -> dict:
         return json.load(fh) or {}
 
 
+@functools.lru_cache(maxsize=1)
+def _xw() -> dict:
+    """SurveyNo → pwsid, TWDB's own one-to-one pairing; {} when not held."""
+    if not os.path.exists(XW_PATH):
+        return {}
+    with open(XW_PATH, encoding="utf-8") as fh:
+        return ((json.load(fh) or {}).get("crosswalk") or {}).get("survey_no_to_pwsid") or {}
+
+
 def reload() -> None:
     _load.cache_clear()
+    _xw.cache_clear()
 
 
 def meta() -> dict:
@@ -130,14 +147,24 @@ def summary(county, aquifers=None) -> dict | None:
             if _k(nm) in want:
                 mine += (r[ig] or 0)
     wells = sum((r[iw] or 0) for r in surveyed)
+    # Which reporters TWDB's own pairing says are public water systems. The
+    # pairing is one-to-one and checked; an unpaired reporter is only unpaired.
+    xw = _xw()
+    pws_ents = {sn: xw[sn] for sn in by_entity if sn in xw}
+    pws_gal = sum(by_entity[sn] for sn in pws_ents)
     return {
         "county": county, "year": last, "first_year": years[0],
         "entities": len(by_entity), "surveyed_gallons": total_surv,
         "non_surveyed_gallons": total_non, "non_surveyed_rows": len(nonsurv),
         "top_survey_no": top_sn, "top_name": top_name, "top_gallons": top_gal,
         "top_share": (top_gal / total_surv) if total_surv else None,
+        "top_pwsid": xw.get(top_sn) if top_sn else None,
         "wells_reported": wells,
         "matched_aquifer_gallons": mine if want else None,
+        "pws_paired_entities": len(pws_ents),
+        "pws_paired_gallons": pws_gal,
+        "pws_paired_share": (pws_gal / total_surv) if total_surv else None,
+        "pairing_held": bool(xw),
     }
 
 
@@ -155,7 +182,9 @@ def line(county, aquifers=None) -> str | None:
     out = ", ".join(bits) + "."
     if s["top_name"] and s["top_share"] is not None:
         out += (f" The largest single reporter is {s['top_name']} at "
-                f"{af(s['top_gallons'])}, {s['top_share'] * 100:.0f}% of the surveyed total.")
+                f"{af(s['top_gallons'])}, {s['top_share'] * 100:.0f}% of the surveyed total"
+                + (f" — a public water system, PWS {s['top_pwsid']}, by TWDB's own pairing of survey "
+                   f"number to PWS id" if s.get("top_pwsid") else "") + ".")
     if s["matched_aquifer_gallons"] is not None:
         out += (f" {af(s['matched_aquifer_gallons'])} of that surveyed total came from the "
                 f"aquifer mapped under this parcel.")
@@ -168,7 +197,15 @@ def line(county, aquifers=None) -> str | None:
             f"shown here as acre-feet. This is where water was PUMPED, not where it was used "
             f"or sold, and it is a report of withdrawal — not a permit, not a water right, not "
             f"modelled demand, not available capacity, and not what remains in the aquifer.")
-    if (m.get("pws_linkage") or "") == "unresolved":
+    if s.get("pairing_held"):
+        k, n = s["pws_paired_entities"], s["entities"]
+        out += (f" The survey's SurveyNo is not a TCEQ public water system number; the pairing used "
+                f"here is TWDB's own, from survey rows that carry both identifiers, one-to-one only "
+                f"with conflicts excluded (pws_connections.json). By it, {k:,} of the {n:,} "
+                f"{'reporter is a public water system' if k == 1 else 'reporters are public water systems'}, "
+                f"reporting {(s['pws_paired_share'] or 0) * 100:.0f}% of the surveyed volume; a reporter "
+                f"it does not pair is unpaired, not thereby not a system.")
+    else:
         out += (" The survey's SurveyNo is not a TCEQ public water system number and no "
                 "authoritative crosswalk is held, so none of this is joined to a PWS.")
     return out

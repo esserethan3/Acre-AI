@@ -324,7 +324,10 @@ def build(out_path: str = OUT) -> dict:
         "identifier": ("SurveyNo, the Water Use Survey's own identifier for a surveyed entity. It is NOT a TCEQ public water "
                        "system number and no authoritative SurveyNo → PWS crosswalk is in hand, so nothing here is attached "
                        "to a PWS record, a service area or a parcel."),
-        "pws_linkage": "unresolved",
+        "pws_linkage": "resolved at render time through TWDB's own SurveyNo↔PWS pairing in "
+                       "data/water/pws_connections.json (build_pws_connections.py): one-to-one pairs from "
+                       "survey rows carrying both identifiers, conflicts excluded; a reporter it does not pair "
+                       "is unpaired, not thereby not a public water system",
         "non_surveyed_rows": non_surveyed,
         "non_surveyed_note": ("rows carrying SurveyNo 0000000, which the source names NON-SURVEYED ESTIMATE — TWDB's own "
                               "estimate for pumping it did not survey. Kept, flagged, and never counted as a surveyed entity."),

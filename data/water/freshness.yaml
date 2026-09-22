@@ -143,6 +143,16 @@ stores:
       The register changes as permits are amended, transferred and severed, and
       the page states no as-of date for the list itself. Ninety days is this
       project's choice, not the source's.
+  eaa_withdrawals.json:
+    source: "Edwards Aquifer Authority — Appendix C Hydrologic Data Reports (the Authority's annual report; data year is the prior calendar year)"
+    source_cadence: annual
+    basis: source states
+    recheck_days: 400
+    builder: "python3 platform/bulk/build_eaa_withdrawals.py --fetch"
+    note: >-
+      What was PUMPED, by county and class, beside the register's authorised
+      volume. The report is published early in the year for the calendar year
+      before last; the store's `published` is the PDF's own creation date.
   swp_2022.json:
     source: 2022 State Water Plan workbook
     one_off: true
@@ -531,6 +541,12 @@ stores:
     basis: undeclared
     recheck_days: 180
     builder: "python3 platform/bulk/fetch_district_fee_docs.py"
+  district_permit_registers.json:
+    source: the districts' own websites, searched for a published permit list or production report
+    source_cadence: undeclared
+    basis: undeclared
+    recheck_days: 180
+    builder: "python3 platform/bulk/fetch_district_permit_registers.py"
   district_fees.json:
     source: derived from the district rules documents already held (fetch_district_rules.py)
     source_cadence: undeclared

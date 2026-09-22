@@ -2456,9 +2456,9 @@ def entity_pumpage_line(r: dict) -> str | None:
     The pumpage line above says HOW MUCH came out of the aquifer. This says WHO
     reported taking it and how concentrated they are — a different question for
     a buyer, because it is who else already draws on the same water. A report of
-    withdrawal, never a permit, a right, modelled demand or available capacity,
-    and never joined to a public water system, because the survey's SurveyNo is
-    not a PWS number and no authoritative crosswalk is held."""
+    withdrawal, never a permit, a right, modelled demand or available capacity.
+    A reporter is called a public water system only through TWDB's own
+    survey-number-to-PWS pairing (pws_connections.json), never by name."""
     cty = r.get("parcel.county")
     if not _named(cty):
         return None

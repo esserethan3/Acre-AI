@@ -40,6 +40,8 @@ rules answers that: it depends on what rights are for sale.
 from __future__ import annotations
 
 import functools
+
+import eaawithdrawals
 import json
 import os
 import re
@@ -123,7 +125,10 @@ def register_clause(county) -> str:
         return (f" · {head}. The register lists NO permit in this county, which is an observation "
                 f"about the register and not a statement that no Edwards water is used here: the "
                 f"Authority's plan reaches this county, and a tract here would be buying rights "
-                f"that sit elsewhere in the pool")
+                f"that sit elsewhere in the pool"
+                # And what the Authority's own report says was pumped here, if it
+                # breaks this county out at all (eaawithdrawals.py).
+                + eaawithdrawals.clause(county))
     c = d["by_county"][hit]
     uses = ", ".join(f"{u.lower()} {v['authorized_acre_feet_per_year']:,.0f}"
                      for u, v in c["by_use"].items())
@@ -137,6 +142,9 @@ def register_clause(county) -> str:
                 f"unrestricted and § 711.95(a) lets it be moved to other land with the Authority's "
                 f"approval. On a tract with a history of irrigation that is the question to ask "
                 f"first — whether the severable share went with a previous sale")
+    # Issued is not pumped: the Authority's Hydrologic Data Report, by county
+    # and class, beside the register's authorised volume (eaawithdrawals.py).
+    out += eaawithdrawals.clause(county, authorised_af=c["authorized_acre_feet_per_year"])
     return out + ". Aggregates only; no holder is named in this project"
 
 

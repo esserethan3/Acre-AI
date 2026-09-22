@@ -1,0 +1,1553 @@
+{
+ "meta": {
+  "version": "eaa-withdrawals-1",
+  "authority": "Edwards Aquifer Authority",
+  "source": "Appendix C \u2014 Hydrologic Data Reports (Appendix C of the 2024 annual report; data year is calendar 2023)",
+  "source_page": "https://www.edwardsaquifer.org/appendix_c_2024_hydrologic_data_reports/",
+  "pdf_sha256": "56e7a721600be5252ad8fed3688123ffa2bfa45abad977d8a16f18e8f5ce0ffa",
+  "pdf_created": "2025-02-06",
+  "published": "2025-02-06",
+  "retrieved": "2026-09-22",
+  "data_year": 2023,
+  "tables_read": {
+   "table1": "annual estimated groundwater discharge by county, 1934\u20132023, thousands of acre-feet",
+   "table3": "discharge summary for calendar year 2023, acre-feet, by county and class",
+   "table4": "annual estimated discharge by use, 1955\u20132023, thousands of acre-feet"
+  },
+  "units": {
+   "by_county_year": "thousands of acre-feet (as printed; the source's precision is 0.1 thousand)",
+   "data_year_by_county": "acre-feet",
+   "by_use_year": "thousands of acre-feet"
+  },
+  "classes": {
+   "measured_wells": [
+    "irrigation",
+    "municipal",
+    "industrial"
+   ],
+   "estimated_wells": [
+    "domestic_livestock_limited_est",
+    "federal_facilities_est"
+   ],
+   "springs": [
+    "total_springs"
+   ]
+  },
+  "estimated_classes_note": "\u2020Federal facilities, and domestic and livestock wells are not required to report annual use; these quantities are estimated.",
+  "table1_footnotes": [
+   "a = As of 2008, no longer includes Kinney County discharge; prior years include 1,900 acre\u2010feet of discharge for Kinney County.",
+   "b = Includes reports of Edwards Aquifer irrigators in Atascosa County.",
+   "c = Includes reports of Edwards Aquifer industrial and municipal users in Guadalupe County."
+  ],
+  "checks": {
+   "table3_counties_sum_to_total": true,
+   "table3_column_sums": {
+    "irrigation": 69765.0,
+    "municipal": 206608.0,
+    "industrial": 23615.0,
+    "domestic_livestock_limited_est": 15029.0,
+    "federal_facilities_est": 5497.0,
+    "total_wells": 320511.0,
+    "total_springs": 151200.0,
+    "total_wells_and_springs": 471711.0
+   },
+   "table1_year_row_agrees_with_table3_to_the_thousand": true,
+   "table1_vs_table3_k_af": {
+    "Uvalde": [
+     45.4,
+     45.4
+    ],
+    "Medina": [
+     39.9,
+     39.9
+    ],
+    "Bexar": [
+     216.5,
+     216.5
+    ],
+    "Comal": [
+     99.1,
+     99.1
+    ],
+    "Hays": [
+     68.5,
+     68.5
+    ]
+   },
+   "table4_wells_equal_table3_wells_less_federal": true,
+   "table4_wells_k_af": 315.0,
+   "table3_wells_less_federal_k_af": 315.0,
+   "why_federal_is_subtracted": "Table 4 has no federal-facilities column; the difference between its well uses and Table 3's well total is the federal estimate, measured here, not assumed"
+  },
+  "is_not": "a discharge is not a permit, not what remains in the aquifer, and not any parcel's share; springflow is the aquifer's own discharge and is never counted as pumping; the domestic/livestock and federal classes are the Authority's estimates; the register (eaa_permits.json) is read in 2026 and this discharge is 2023's, so a ratio between them compares two years"
+ },
+ "data_year_by_county": {
+  "Atascosa": {
+   "irrigation": 1939.0,
+   "municipal": 0.0,
+   "industrial": 9.0,
+   "domestic_livestock_limited_est": 0.0,
+   "federal_facilities_est": 0.0,
+   "total_wells": 1948.0,
+   "total_springs": 0.0,
+   "total_wells_and_springs": 1948.0
+  },
+  "Bexar": {
+   "irrigation": 3411.0,
+   "municipal": 184181.0,
+   "industrial": 14528.0,
+   "domestic_livestock_limited_est": 9299.0,
+   "federal_facilities_est": 5100.0,
+   "total_wells": 216518.0,
+   "total_springs": 0.0,
+   "total_wells_and_springs": 216518.0
+  },
+  "Comal": {
+   "irrigation": 64.0,
+   "municipal": 6930.0,
+   "industrial": 3021.0,
+   "domestic_livestock_limited_est": 742.0,
+   "federal_facilities_est": 0.0,
+   "total_wells": 10757.0,
+   "total_springs": 88350.0,
+   "total_wells_and_springs": 99107.0
+  },
+  "Guadalupe": {
+   "irrigation": 0.0,
+   "municipal": 111.0,
+   "industrial": 188.0,
+   "domestic_livestock_limited_est": 13.0,
+   "federal_facilities_est": 0.0,
+   "total_wells": 312.0,
+   "total_springs": 0.0,
+   "total_wells_and_springs": 312.0
+  },
+  "Hays": {
+   "irrigation": 114.0,
+   "municipal": 4171.0,
+   "industrial": 1243.0,
+   "domestic_livestock_limited_est": 923.0,
+   "federal_facilities_est": 397.0,
+   "total_wells": 6847.0,
+   "total_springs": 61700.0,
+   "total_wells_and_springs": 68547.0
+  },
+  "Medina": {
+   "irrigation": 25840.0,
+   "municipal": 8214.0,
+   "industrial": 4502.0,
+   "domestic_livestock_limited_est": 1320.0,
+   "federal_facilities_est": 0.0,
+   "total_wells": 39876.0,
+   "total_springs": 0.0,
+   "total_wells_and_springs": 39876.0
+  },
+  "Uvalde": {
+   "irrigation": 38397.0,
+   "municipal": 3001.0,
+   "industrial": 124.0,
+   "domestic_livestock_limited_est": 2732.0,
+   "federal_facilities_est": 0.0,
+   "total_wells": 44253.0,
+   "total_springs": 1150.0,
+   "total_wells_and_springs": 45403.0
+  }
+ },
+ "data_year_total": {
+  "irrigation": 69765.0,
+  "municipal": 206607.0,
+  "industrial": 23615.0,
+  "domestic_livestock_limited_est": 15029.0,
+  "federal_facilities_est": 5497.0,
+  "total_wells": 320512.0,
+  "total_springs": 151200.0,
+  "total_wells_and_springs": 471712.0
+ },
+ "by_county_year_k_af": {
+  "1934": {
+   "Uvalde": 12.6,
+   "Medina": 1.3,
+   "Bexar": 109.3,
+   "Comal": 229.1,
+   "Hays": 85.6,
+   "total": 437.9,
+   "total_wells": 101.9,
+   "total_springs": 336.0
+  },
+  "1935": {
+   "Uvalde": 12.2,
+   "Medina": 1.5,
+   "Bexar": 171.8,
+   "Comal": 237.2,
+   "Hays": 96.9,
+   "total": 519.6,
+   "total_wells": 103.7,
+   "total_springs": 415.9
+  },
+  "1936": {
+   "Uvalde": 26.6,
+   "Medina": 1.5,
+   "Bexar": 215.2,
+   "Comal": 261.7,
+   "Hays": 93.2,
+   "total": 598.2,
+   "total_wells": 112.7,
+   "total_springs": 485.5
+  },
+  "1937": {
+   "Uvalde": 28.3,
+   "Medina": 1.5,
+   "Bexar": 201.8,
+   "Comal": 252.5,
+   "Hays": 87.1,
+   "total": 571.2,
+   "total_wells": 120.2,
+   "total_springs": 451.0
+  },
+  "1938": {
+   "Uvalde": 25.2,
+   "Medina": 1.6,
+   "Bexar": 187.6,
+   "Comal": 250.0,
+   "Hays": 93.4,
+   "total": 557.8,
+   "total_wells": 120.1,
+   "total_springs": 437.7
+  },
+  "1939": {
+   "Uvalde": 18.2,
+   "Medina": 1.6,
+   "Bexar": 122.5,
+   "Comal": 219.4,
+   "Hays": 71.1,
+   "total": 432.8,
+   "total_wells": 118.9,
+   "total_springs": 313.9
+  },
+  "1940": {
+   "Uvalde": 16.1,
+   "Medina": 1.6,
+   "Bexar": 116.7,
+   "Comal": 203.8,
+   "Hays": 78.4,
+   "total": 416.6,
+   "total_wells": 120.1,
+   "total_springs": 296.5
+  },
+  "1941": {
+   "Uvalde": 17.9,
+   "Medina": 1.6,
+   "Bexar": 197.4,
+   "Comal": 250.0,
+   "Hays": 134.3,
+   "total": 601.2,
+   "total_wells": 136.8,
+   "total_springs": 464.4
+  },
+  "1942": {
+   "Uvalde": 22.5,
+   "Medina": 1.7,
+   "Bexar": 203.2,
+   "Comal": 255.1,
+   "Hays": 112.2,
+   "total": 594.7,
+   "total_wells": 144.6,
+   "total_springs": 450.1
+  },
+  "1943": {
+   "Uvalde": 19.2,
+   "Medina": 1.7,
+   "Bexar": 172.0,
+   "Comal": 249.2,
+   "Hays": 97.2,
+   "total": 539.3,
+   "total_wells": 149.1,
+   "total_springs": 390.2
+  },
+  "1944": {
+   "Uvalde": 11.6,
+   "Medina": 1.7,
+   "Bexar": 166.3,
+   "Comal": 252.5,
+   "Hays": 135.3,
+   "total": 567.4,
+   "total_wells": 147.3,
+   "total_springs": 420.1
+  },
+  "1945": {
+   "Uvalde": 12.4,
+   "Medina": 1.7,
+   "Bexar": 199.8,
+   "Comal": 263.1,
+   "Hays": 137.8,
+   "total": 614.8,
+   "total_wells": 153.3,
+   "total_springs": 461.5
+  },
+  "1946": {
+   "Uvalde": 6.2,
+   "Medina": 1.7,
+   "Bexar": 180.1,
+   "Comal": 261.9,
+   "Hays": 134.0,
+   "total": 583.9,
+   "total_wells": 155.0,
+   "total_springs": 428.9
+  },
+  "1947": {
+   "Uvalde": 13.8,
+   "Medina": 2.0,
+   "Bexar": 193.3,
+   "Comal": 256.8,
+   "Hays": 127.6,
+   "total": 593.5,
+   "total_wells": 167.0,
+   "total_springs": 426.5
+  },
+  "1948": {
+   "Uvalde": 9.2,
+   "Medina": 1.9,
+   "Bexar": 159.2,
+   "Comal": 203.0,
+   "Hays": 77.3,
+   "total": 450.6,
+   "total_wells": 168.7,
+   "total_springs": 281.9
+  },
+  "1949": {
+   "Uvalde": 13.2,
+   "Medina": 2.0,
+   "Bexar": 165.3,
+   "Comal": 209.5,
+   "Hays": 89.8,
+   "total": 479.8,
+   "total_wells": 179.4,
+   "total_springs": 300.4
+  },
+  "1950": {
+   "Uvalde": 17.8,
+   "Medina": 2.2,
+   "Bexar": 177.3,
+   "Comal": 191.1,
+   "Hays": 78.3,
+   "total": 466.7,
+   "total_wells": 193.8,
+   "total_springs": 272.9
+  },
+  "1951": {
+   "Uvalde": 16.9,
+   "Medina": 2.2,
+   "Bexar": 186.9,
+   "Comal": 150.5,
+   "Hays": 69.1,
+   "total": 425.6,
+   "total_wells": 209.7,
+   "total_springs": 215.9
+  },
+  "1952": {
+   "Uvalde": 22.7,
+   "Medina": 3.1,
+   "Bexar": 187.1,
+   "Comal": 133.2,
+   "Hays": 78.8,
+   "total": 424.9,
+   "total_wells": 215.4,
+   "total_springs": 209.5
+  },
+  "1953": {
+   "Uvalde": 27.5,
+   "Medina": 4.0,
+   "Bexar": 193.7,
+   "Comal": 141.7,
+   "Hays": 101.4,
+   "total": 468.3,
+   "total_wells": 229.8,
+   "total_springs": 238.5
+  },
+  "1954": {
+   "Uvalde": 26.6,
+   "Medina": 6.3,
+   "Bexar": 208.9,
+   "Comal": 101.0,
+   "Hays": 81.5,
+   "total": 424.3,
+   "total_wells": 246.2,
+   "total_springs": 178.1
+  },
+  "1955": {
+   "Uvalde": 28.3,
+   "Medina": 11.1,
+   "Bexar": 215.2,
+   "Comal": 70.1,
+   "Hays": 64.1,
+   "total": 388.8,
+   "total_wells": 261.0,
+   "total_springs": 127.8
+  },
+  "1956": {
+   "Uvalde": 59.6,
+   "Medina": 17.7,
+   "Bexar": 229.6,
+   "Comal": 33.6,
+   "Hays": 50.4,
+   "total": 390.9,
+   "total_wells": 321.1,
+   "total_springs": 69.8
+  },
+  "1957": {
+   "Uvalde": 29.0,
+   "Medina": 11.9,
+   "Bexar": 189.4,
+   "Comal": 113.2,
+   "Hays": 113.0,
+   "total": 456.5,
+   "total_wells": 237.3,
+   "total_springs": 219.2
+  },
+  "1958": {
+   "Uvalde": 23.7,
+   "Medina": 6.6,
+   "Bexar": 199.5,
+   "Comal": 231.8,
+   "Hays": 155.9,
+   "total": 617.5,
+   "total_wells": 219.3,
+   "total_springs": 398.2
+  },
+  "1959": {
+   "Uvalde": 43.0,
+   "Medina": 8.3,
+   "Bexar": 217.5,
+   "Comal": 231.7,
+   "Hays": 118.5,
+   "total": 619.0,
+   "total_wells": 234.5,
+   "total_springs": 384.5
+  },
+  "1960": {
+   "Uvalde": 53.7,
+   "Medina": 7.6,
+   "Bexar": 215.4,
+   "Comal": 235.2,
+   "Hays": 143.5,
+   "total": 655.4,
+   "total_wells": 227.1,
+   "total_springs": 428.3
+  },
+  "1961": {
+   "Uvalde": 56.5,
+   "Medina": 6.4,
+   "Bexar": 230.3,
+   "Comal": 249.5,
+   "Hays": 140.8,
+   "total": 683.5,
+   "total_wells": 228.2,
+   "total_springs": 455.3
+  },
+  "1962": {
+   "Uvalde": 64.6,
+   "Medina": 8.1,
+   "Bexar": 220.0,
+   "Comal": 197.5,
+   "Hays": 98.8,
+   "total": 589.0,
+   "total_wells": 267.9,
+   "total_springs": 321.1
+  },
+  "1963": {
+   "Uvalde": 51.4,
+   "Medina": 9.7,
+   "Bexar": 217.3,
+   "Comal": 155.7,
+   "Hays": 81.9,
+   "total": 516.0,
+   "total_wells": 276.4,
+   "total_springs": 239.6
+  },
+  "1964": {
+   "Uvalde": 49.3,
+   "Medina": 8.6,
+   "Bexar": 201.0,
+   "Comal": 141.8,
+   "Hays": 73.3,
+   "total": 474.0,
+   "total_wells": 260.2,
+   "total_springs": 213.8
+  },
+  "1965": {
+   "Uvalde": 46.8,
+   "Medina": 10.0,
+   "Bexar": 201.1,
+   "Comal": 194.7,
+   "Hays": 126.3,
+   "total": 578.9,
+   "total_wells": 256.1,
+   "total_springs": 322.8
+  },
+  "1966": {
+   "Uvalde": 48.5,
+   "Medina": 10.4,
+   "Bexar": 198.0,
+   "Comal": 198.9,
+   "Hays": 115.4,
+   "total": 571.2,
+   "total_wells": 255.9,
+   "total_springs": 315.3
+  },
+  "1967": {
+   "Uvalde": 81.1,
+   "Medina": 15.2,
+   "Bexar": 239.7,
+   "Comal": 139.1,
+   "Hays": 82.3,
+   "total": 557.4,
+   "total_wells": 341.3,
+   "total_springs": 216.1
+  },
+  "1968": {
+   "Uvalde": 58.0,
+   "Medina": 9.9,
+   "Bexar": 207.1,
+   "Comal": 238.2,
+   "Hays": 146.8,
+   "total": 660.0,
+   "total_wells": 251.7,
+   "total_springs": 408.3
+  },
+  "1969": {
+   "Uvalde": 88.5,
+   "Medina": 13.6,
+   "Bexar": 216.3,
+   "Comal": 218.2,
+   "Hays": 122.1,
+   "total": 658.7,
+   "total_wells": 307.5,
+   "total_springs": 351.2
+  },
+  "1970": {
+   "Uvalde": 100.9,
+   "Medina": 16.5,
+   "Bexar": 230.6,
+   "Comal": 229.2,
+   "Hays": 149.9,
+   "total": 727.1,
+   "total_wells": 329.4,
+   "total_springs": 397.7
+  },
+  "1971": {
+   "Uvalde": 117.0,
+   "Medina": 32.4,
+   "Bexar": 262.8,
+   "Comal": 168.2,
+   "Hays": 99.1,
+   "total": 679.5,
+   "total_wells": 406.8,
+   "total_springs": 272.7
+  },
+  "1972": {
+   "Uvalde": 112.6,
+   "Medina": 28.8,
+   "Bexar": 247.7,
+   "Comal": 234.3,
+   "Hays": 123.7,
+   "total": 747.1,
+   "total_wells": 371.3,
+   "total_springs": 375.8
+  },
+  "1973": {
+   "Uvalde": 96.5,
+   "Medina": 14.9,
+   "Bexar": 273.0,
+   "Comal": 289.3,
+   "Hays": 164.3,
+   "total": 838.0,
+   "total_wells": 310.4,
+   "total_springs": 527.6
+  },
+  "1974": {
+   "Uvalde": 133.3,
+   "Medina": 28.6,
+   "Bexar": 272.1,
+   "Comal": 286.1,
+   "Hays": 141.1,
+   "total": 861.2,
+   "total_wells": 377.4,
+   "total_springs": 483.8
+  },
+  "1975": {
+   "Uvalde": 112.0,
+   "Medina": 22.6,
+   "Bexar": 259.0,
+   "Comal": 296.0,
+   "Hays": 178.6,
+   "total": 868.2,
+   "total_wells": 327.8,
+   "total_springs": 540.4
+  },
+  "1976": {
+   "Uvalde": 136.4,
+   "Medina": 19.4,
+   "Bexar": 253.2,
+   "Comal": 279.7,
+   "Hays": 164.7,
+   "total": 853.4,
+   "total_wells": 349.5,
+   "total_springs": 503.9
+  },
+  "1977": {
+   "Uvalde": 156.5,
+   "Medina": 19.9,
+   "Bexar": 317.5,
+   "Comal": 295.0,
+   "Hays": 172.0,
+   "total": 960.9,
+   "total_wells": 380.6,
+   "total_springs": 580.3
+  },
+  "1978": {
+   "Uvalde": 154.3,
+   "Medina": 38.7,
+   "Bexar": 269.5,
+   "Comal": 245.7,
+   "Hays": 99.1,
+   "total": 807.3,
+   "total_wells": 431.8,
+   "total_springs": 375.5
+  },
+  "1979": {
+   "Uvalde": 130.1,
+   "Medina": 32.9,
+   "Bexar": 294.5,
+   "Comal": 300.0,
+   "Hays": 157.0,
+   "total": 914.5,
+   "total_wells": 391.5,
+   "total_springs": 523.0
+  },
+  "1980": {
+   "Uvalde": 151.0,
+   "Medina": 39.9,
+   "Bexar": 300.3,
+   "Comal": 220.3,
+   "Hays": 107.9,
+   "total": 819.4,
+   "total_wells": 491.1,
+   "total_springs": 328.3
+  },
+  "1981": {
+   "Uvalde": 104.2,
+   "Medina": 26.1,
+   "Bexar": 280.7,
+   "Comal": 241.8,
+   "Hays": 141.6,
+   "total": 794.4,
+   "total_wells": 387.1,
+   "total_springs": 407.3
+  },
+  "1982": {
+   "Uvalde": 129.2,
+   "Medina": 33.4,
+   "Bexar": 305.1,
+   "Comal": 213.2,
+   "Hays": 105.5,
+   "total": 786.4,
+   "total_wells": 453.1,
+   "total_springs": 333.3
+  },
+  "1983": {
+   "Uvalde": 107.7,
+   "Medina": 29.7,
+   "Bexar": 277.6,
+   "Comal": 186.6,
+   "Hays": 118.5,
+   "total": 720.1,
+   "total_wells": 418.5,
+   "total_springs": 301.6
+  },
+  "1984": {
+   "Uvalde": 156.9,
+   "Medina": 46.9,
+   "Bexar": 309.7,
+   "Comal": 108.9,
+   "Hays": 85.7,
+   "total": 708.1,
+   "total_wells": 529.8,
+   "total_springs": 178.3
+  },
+  "1985": {
+   "Uvalde": 156.9,
+   "Medina": 59.2,
+   "Bexar": 295.5,
+   "Comal": 200.0,
+   "Hays": 144.9,
+   "total": 856.5,
+   "total_wells": 522.5,
+   "total_springs": 334.0
+  },
+  "1986": {
+   "Uvalde": 91.7,
+   "Medina": 41.9,
+   "Bexar": 294.0,
+   "Comal": 229.3,
+   "Hays": 160.4,
+   "total": 817.3,
+   "total_wells": 429.3,
+   "total_springs": 388.0
+  },
+  "1987": {
+   "Uvalde": 94.9,
+   "Medina": 15.9,
+   "Bexar": 326.6,
+   "Comal": 286.2,
+   "Hays": 198.4,
+   "total": 922.0,
+   "total_wells": 364.1,
+   "total_springs": 557.9
+  },
+  "1988": {
+   "Uvalde": 156.7,
+   "Medina": 82.2,
+   "Bexar": 317.4,
+   "Comal": 236.5,
+   "Hays": 116.9,
+   "total": 909.7,
+   "total_wells": 540.0,
+   "total_springs": 369.7
+  },
+  "1989": {
+   "Uvalde": 156.9,
+   "Medina": 70.5,
+   "Bexar": 305.6,
+   "Comal": 147.9,
+   "Hays": 85.6,
+   "total": 766.5,
+   "total_wells": 542.4,
+   "total_springs": 224.1
+  },
+  "1990": {
+   "Uvalde": 118.1,
+   "Medina": 69.7,
+   "Bexar": 276.8,
+   "Comal": 171.3,
+   "Hays": 94.1,
+   "total": 730.0,
+   "total_wells": 489.4,
+   "total_springs": 240.6
+  },
+  "1991": {
+   "Uvalde": 76.6,
+   "Medina": 25.6,
+   "Bexar": 315.5,
+   "Comal": 221.9,
+   "Hays": 151.0,
+   "total": 790.6,
+   "total_wells": 436.0,
+   "total_springs": 354.6
+  },
+  "1992": {
+   "Uvalde": 76.5,
+   "Medina": 9.3,
+   "Bexar": 370.5,
+   "Comal": 412.4,
+   "Hays": 261.3,
+   "total": 1130.0,
+   "total_wells": 327.2,
+   "total_springs": 802.8
+  },
+  "1993": {
+   "Uvalde": 107.5,
+   "Medina": 17.8,
+   "Bexar": 371.0,
+   "Comal": 349.5,
+   "Hays": 151.0,
+   "total": 996.7,
+   "total_wells": 407.3,
+   "total_springs": 589.4
+  },
+  "1994": {
+   "Uvalde": 95.5,
+   "Medina": 41.1,
+   "Bexar": 297.7,
+   "Comal": 269.8,
+   "Hays": 110.6,
+   "total": 814.8,
+   "total_wells": 424.6,
+   "total_springs": 390.2
+  },
+  "1995": {
+   "Uvalde": 90.8,
+   "Medina": 35.2,
+   "Bexar": 272.1,
+   "Comal": 235.0,
+   "Hays": 127.8,
+   "total": 761.0,
+   "total_wells": 399.6,
+   "total_springs": 361.3
+  },
+  "1996": {
+   "Uvalde": 117.6,
+   "Medina": 66.3,
+   "Bexar": 286.8,
+   "Comal": 150.2,
+   "Hays": 84.7,
+   "total": 705.6,
+   "total_wells": 493.6,
+   "total_springs": 212.0
+  },
+  "1997": {
+   "Uvalde": 77.0,
+   "Medina": 31.4,
+   "Bexar": 260.2,
+   "Comal": 243.3,
+   "Hays": 149.2,
+   "total": 761.1,
+   "total_wells": 377.1,
+   "total_springs": 383.9
+  },
+  "1998": {
+   "Uvalde": 113.1,
+   "Medina": 51.3,
+   "Bexar": 312.4,
+   "Comal": 271.8,
+   "Hays": 168.8,
+   "total": 917.6,
+   "total_wells": 453.5,
+   "total_springs": 464.1
+  },
+  "1999": {
+   "Uvalde": 104.0,
+   "Medina": 49.2,
+   "Bexar": 307.1,
+   "Comal": 295.5,
+   "Hays": 143.0,
+   "total": 898.8,
+   "total_wells": 442.7,
+   "total_springs": 456.1
+  },
+  "2000": {
+   "Uvalde": 89.1,
+   "Medina": 45.1,
+   "Bexar": 283.6,
+   "Comal": 226.1,
+   "Hays": 108.4,
+   "total": 752.3,
+   "total_wells": 414.8,
+   "total_springs": 337.5
+  },
+  "2001": {
+   "Uvalde": 68.6,
+   "Medina": 33.9,
+   "Bexar": 291.6,
+   "Comal": 327.7,
+   "Hays": 175.4,
+   "total": 890.0,
+   "total_wells": 367.7,
+   "total_springs": 529.6
+  },
+  "2002": {
+   "Uvalde": 76.2,
+   "Medina": 40.6,
+   "Bexar": 311.9,
+   "Comal": 350.4,
+   "Hays": 202.1,
+   "total": 981.2,
+   "total_wells": 371.3,
+   "total_springs": 609.9
+  },
+  "2003": {
+   "Uvalde": 89.4,
+   "Medina": 34.8,
+   "Bexar": 331.7,
+   "Comal": 344.7,
+   "Hays": 176.3,
+   "total": 976.9,
+   "total_wells": 362.1,
+   "total_springs": 621.5
+  },
+  "2004": {
+   "Uvalde": 91.3,
+   "Medina": 22.5,
+   "Bexar": 331.9,
+   "Comal": 341.4,
+   "Hays": 153.1,
+   "total": 940.3,
+   "total_wells": 317.4,
+   "total_springs": 622.9
+  },
+  "2005": {
+   "Uvalde": 107.4,
+   "Medina": 37.3,
+   "Bexar": 366.1,
+   "Comal": 349.3,
+   "Hays": 175.6,
+   "total": 1035.7,
+   "total_wells": 388.5,
+   "total_springs": 647.1
+  },
+  "2006": {
+   "Uvalde": 107.5,
+   "Medina": 64.9,
+   "Bexar": 289.5,
+   "Comal": 216.7,
+   "Hays": 87.9,
+   "total": 766.5,
+   "total_wells": 454.5,
+   "total_springs": 312.0
+  },
+  "2007": {
+   "Uvalde": 64.6,
+   "Medina": 18.4,
+   "Bexar": 330.2,
+   "Comal": 331.7,
+   "Hays": 196.0,
+   "total": 940.9,
+   "total_wells": 319.9,
+   "total_springs": 621.0
+  },
+  "2008": {
+   "Uvalde": 102.0,
+   "Medina": 48.8,
+   "Bexar": 320.4,
+   "Comal": 266.6,
+   "Hays": 108.0,
+   "total": 845.7,
+   "total_wells": 428.6,
+   "total_springs": 417.1
+  },
+  "2009": {
+   "Uvalde": 76.9,
+   "Medina": 47.3,
+   "Bexar": 265.2,
+   "Comal": 206.6,
+   "Hays": 87.8,
+   "total": 683.7,
+   "total_wells": 395.7,
+   "total_springs": 287.9
+  },
+  "2010": {
+   "Uvalde": 53.1,
+   "Medina": 36.4,
+   "Bexar": 298.5,
+   "Comal": 312.1,
+   "Hays": 162.5,
+   "total": 862.6,
+   "total_wells": 372.6,
+   "total_springs": 490.0
+  },
+  "2011": {
+   "Uvalde": 79.6,
+   "Medina": 57.4,
+   "Bexar": 277.2,
+   "Comal": 187.7,
+   "Hays": 91.0,
+   "total": 692.9,
+   "total_wells": 427.7,
+   "total_springs": 265.2
+  },
+  "2012": {
+   "Uvalde": 57.6,
+   "Medina": 44.3,
+   "Bexar": 267.5,
+   "Comal": 193.4,
+   "Hays": 124.2,
+   "total": 687.0,
+   "total_wells": 384.7,
+   "total_springs": 302.3
+  },
+  "2013": {
+   "Uvalde": 43.6,
+   "Medina": 42.8,
+   "Bexar": 251.0,
+   "Comal": 154.9,
+   "Hays": 96.0,
+   "total": 588.6,
+   "total_wells": 355.8,
+   "total_springs": 232.8
+  },
+  "2014": {
+   "Uvalde": 41.5,
+   "Medina": 43.1,
+   "Bexar": 230.5,
+   "Comal": 114.5,
+   "Hays": 97.9,
+   "total": 527.5,
+   "total_wells": 332.2,
+   "total_springs": 195.4
+  },
+  "2015": {
+   "Uvalde": 27.1,
+   "Medina": 27.6,
+   "Bexar": 256.3,
+   "Comal": 239.8,
+   "Hays": 178.8,
+   "total": 729.7,
+   "total_wells": 325.2,
+   "total_springs": 404.5
+  },
+  "2016": {
+   "Uvalde": 46.9,
+   "Medina": 31.9,
+   "Bexar": 262.6,
+   "Comal": 320.7,
+   "Hays": 208.3,
+   "total": 870.3,
+   "total_wells": 325.3,
+   "total_springs": 545.0
+  },
+  "2017": {
+   "Uvalde": 63.0,
+   "Medina": 43.6,
+   "Bexar": 305.3,
+   "Comal": 294.0,
+   "Hays": 166.8,
+   "total": 872.2,
+   "total_wells": 379.2,
+   "total_springs": 493.0
+  },
+  "2018": {
+   "Uvalde": 69.9,
+   "Medina": 42.0,
+   "Bexar": 277.1,
+   "Comal": 244.0,
+   "Hays": 130.4,
+   "total": 763.6,
+   "total_wells": 370.6,
+   "total_springs": 393.0
+  },
+  "2019": {
+   "Uvalde": 76.8,
+   "Medina": 40.9,
+   "Bexar": 290.7,
+   "Comal": 306.1,
+   "Hays": 225.0,
+   "total": 884.6,
+   "total_wells": 358.6,
+   "total_springs": 526.0
+  },
+  "2020": {
+   "Uvalde": 79.1,
+   "Medina": 50.5,
+   "Bexar": 236.6,
+   "Comal": 235.2,
+   "Hays": 114.7,
+   "total": 716.2,
+   "total_wells": 362.4,
+   "total_springs": 353.7
+  },
+  "2021": {
+   "Uvalde": 56.1,
+   "Medina": 39.8,
+   "Bexar": 222.3,
+   "Comal": 235.2,
+   "Hays": 113.7,
+   "total": 667.1,
+   "total_wells": 326.6,
+   "total_springs": 340.5
+  },
+  "2022": {
+   "Uvalde": 70.7,
+   "Medina": 56.4,
+   "Bexar": 241.7,
+   "Comal": 143.1,
+   "Hays": 92.9,
+   "total": 607.2,
+   "total_wells": 387.2,
+   "total_springs": 219.9
+  },
+  "2023": {
+   "Uvalde": 45.4,
+   "Medina": 39.9,
+   "Bexar": 216.5,
+   "Comal": 99.1,
+   "Hays": 68.5,
+   "total": 471.7,
+   "total_wells": 320.5,
+   "total_springs": 151.2
+  }
+ },
+ "by_use_year_k_af": {
+  "1955": {
+   "irrigation": 85.2,
+   "municipal": 120.5,
+   "domestic_stock": 30.1,
+   "industrial_commercial": 25.1,
+   "springs": 127.8
+  },
+  "1956": {
+   "irrigation": 127.2,
+   "municipal": 138.3,
+   "domestic_stock": 28.9,
+   "industrial_commercial": 22.4,
+   "springs": 69.8
+  },
+  "1957": {
+   "irrigation": 68.8,
+   "municipal": 116.1,
+   "domestic_stock": 29.8,
+   "industrial_commercial": 22.6,
+   "springs": 219.2
+  },
+  "1958": {
+   "irrigation": 47.2,
+   "municipal": 113.7,
+   "domestic_stock": 33.4,
+   "industrial_commercial": 25.1,
+   "springs": 398.2
+  },
+  "1959": {
+   "irrigation": 60.0,
+   "municipal": 118.9,
+   "domestic_stock": 31.5,
+   "industrial_commercial": 24.2,
+   "springs": 384.5
+  },
+  "1960": {
+   "irrigation": 54.9,
+   "municipal": 121.1,
+   "domestic_stock": 31.5,
+   "industrial_commercial": 23.3,
+   "springs": 428.3
+  },
+  "1961": {
+   "irrigation": 52.1,
+   "municipal": 124.5,
+   "domestic_stock": 29.6,
+   "industrial_commercial": 22.2,
+   "springs": 455.3
+  },
+  "1962": {
+   "irrigation": 72.7,
+   "municipal": 143.7,
+   "domestic_stock": 28.8,
+   "industrial_commercial": 22.8,
+   "springs": 321.1
+  },
+  "1963": {
+   "irrigation": 75.4,
+   "municipal": 151.8,
+   "domestic_stock": 27.8,
+   "industrial_commercial": 21.8,
+   "springs": 239.6
+  },
+  "1964": {
+   "irrigation": 72.6,
+   "municipal": 140.2,
+   "domestic_stock": 26.3,
+   "industrial_commercial": 21.7,
+   "springs": 213.8
+  },
+  "1965": {
+   "irrigation": 68.0,
+   "municipal": 138.8,
+   "domestic_stock": 27.0,
+   "industrial_commercial": 22.3,
+   "springs": 322.8
+  },
+  "1966": {
+   "irrigation": 68.2,
+   "municipal": 141.8,
+   "domestic_stock": 23.3,
+   "industrial_commercial": 22.6,
+   "springs": 315.3
+  },
+  "1967": {
+   "irrigation": 119.4,
+   "municipal": 171.0,
+   "domestic_stock": 25.1,
+   "industrial_commercial": 25.8,
+   "springs": 216.1
+  },
+  "1968": {
+   "irrigation": 59.3,
+   "municipal": 146.9,
+   "domestic_stock": 25.5,
+   "industrial_commercial": 20.0,
+   "springs": 408.3
+  },
+  "1969": {
+   "irrigation": 95.2,
+   "municipal": 162.0,
+   "domestic_stock": 29.2,
+   "industrial_commercial": 21.1,
+   "springs": 351.2
+  },
+  "1970": {
+   "irrigation": 110.1,
+   "municipal": 167.5,
+   "domestic_stock": 29.3,
+   "industrial_commercial": 22.5,
+   "springs": 397.7
+  },
+  "1971": {
+   "irrigation": 159.4,
+   "municipal": 196.2,
+   "domestic_stock": 28.6,
+   "industrial_commercial": 22.6,
+   "springs": 272.7
+  },
+  "1972": {
+   "irrigation": 128.8,
+   "municipal": 190.5,
+   "domestic_stock": 30.8,
+   "industrial_commercial": 21.1,
+   "springs": 375.8
+  },
+  "1973": {
+   "irrigation": 82.2,
+   "municipal": 177.1,
+   "domestic_stock": 32.3,
+   "industrial_commercial": 18.8,
+   "springs": 527.6
+  },
+  "1974": {
+   "irrigation": 140.4,
+   "municipal": 174.6,
+   "domestic_stock": 33.5,
+   "industrial_commercial": 15.1,
+   "springs": 483.3
+  },
+  "1975": {
+   "irrigation": 96.4,
+   "municipal": 182.5,
+   "domestic_stock": 33.6,
+   "industrial_commercial": 15.3,
+   "springs": 540.4
+  },
+  "1976": {
+   "irrigation": 118.2,
+   "municipal": 182.1,
+   "domestic_stock": 34.6,
+   "industrial_commercial": 14.7,
+   "springs": 503.9
+  },
+  "1977": {
+   "irrigation": 124.2,
+   "municipal": 205.3,
+   "domestic_stock": 38.1,
+   "industrial_commercial": 13.0,
+   "springs": 580.3
+  },
+  "1978": {
+   "irrigation": 165.8,
+   "municipal": 214.2,
+   "domestic_stock": 40.3,
+   "industrial_commercial": 11.5,
+   "springs": 375.5
+  },
+  "1979": {
+   "irrigation": 126.8,
+   "municipal": 208.9,
+   "domestic_stock": 40.7,
+   "industrial_commercial": 15.2,
+   "springs": 523.0
+  },
+  "1980": {
+   "irrigation": 177.9,
+   "municipal": 256.2,
+   "domestic_stock": 43.3,
+   "industrial_commercial": 13.7,
+   "springs": 328.3
+  },
+  "1981": {
+   "irrigation": 101.8,
+   "municipal": 231.8,
+   "domestic_stock": 40.9,
+   "industrial_commercial": 12.6,
+   "springs": 407.3
+  },
+  "1982": {
+   "irrigation": 130.0,
+   "municipal": 268.6,
+   "domestic_stock": 39.5,
+   "industrial_commercial": 15.0,
+   "springs": 333.3
+  },
+  "1983": {
+   "irrigation": 115.9,
+   "municipal": 249.2,
+   "domestic_stock": 38.8,
+   "industrial_commercial": 14.7,
+   "springs": 301.5
+  },
+  "1984": {
+   "irrigation": 191.2,
+   "municipal": 287.2,
+   "domestic_stock": 36.2,
+   "industrial_commercial": 15.2,
+   "springs": 178.3
+  },
+  "1985": {
+   "irrigation": 203.1,
+   "municipal": 263.7,
+   "domestic_stock": 39.2,
+   "industrial_commercial": 16.5,
+   "springs": 334.0
+  },
+  "1986": {
+   "irrigation": 104.2,
+   "municipal": 266.3,
+   "domestic_stock": 42.0,
+   "industrial_commercial": 16.8,
+   "springs": 388.0
+  },
+  "1987": {
+   "irrigation": 40.9,
+   "municipal": 260.9,
+   "domestic_stock": 43.5,
+   "industrial_commercial": 18.7,
+   "springs": 557.9
+  },
+  "1988": {
+   "irrigation": 193.1,
+   "municipal": 286.2,
+   "domestic_stock": 41.9,
+   "industrial_commercial": 18.8,
+   "springs": 369.7
+  },
+  "1989": {
+   "irrigation": 196.2,
+   "municipal": 285.2,
+   "domestic_stock": 38.2,
+   "industrial_commercial": 22.9,
+   "springs": 224.1
+  },
+  "1990": {
+   "irrigation": 172.9,
+   "municipal": 254.9,
+   "domestic_stock": 37.9,
+   "industrial_commercial": 23.7,
+   "springs": 240.6
+  },
+  "1991": {
+   "irrigation": 88.5,
+   "municipal": 240.5,
+   "domestic_stock": 39.5,
+   "industrial_commercial": 67.5,
+   "springs": 354.6
+  },
+  "1992": {
+   "irrigation": 27.1,
+   "municipal": 236.5,
+   "domestic_stock": 34.8,
+   "industrial_commercial": 29.0,
+   "springs": 802.8
+  },
+  "1993": {
+   "irrigation": 69.3,
+   "municipal": 252.0,
+   "domestic_stock": 49.9,
+   "industrial_commercial": 36.1,
+   "springs": 589.4
+  },
+  "1994": {
+   "irrigation": 104.5,
+   "municipal": 247.0,
+   "domestic_stock": 33.9,
+   "industrial_commercial": 39.3,
+   "springs": 390.2
+  },
+  "1995": {
+   "irrigation": 95.6,
+   "municipal": 255.0,
+   "domestic_stock": 11.6,
+   "industrial_commercial": 37.3,
+   "springs": 361.3
+  },
+  "1996": {
+   "irrigation": 181.3,
+   "municipal": 261.3,
+   "domestic_stock": 12.3,
+   "industrial_commercial": 38.8,
+   "springs": 212.0
+  },
+  "1997": {
+   "irrigation": 77.4,
+   "municipal": 253.0,
+   "domestic_stock": 12.3,
+   "industrial_commercial": 34.4,
+   "springs": 383.9
+  },
+  "1998": {
+   "irrigation": 131.9,
+   "municipal": 266.5,
+   "domestic_stock": 13.4,
+   "industrial_commercial": 41.7,
+   "springs": 464.1
+  },
+  "1999": {
+   "irrigation": 113.6,
+   "municipal": 273.3,
+   "domestic_stock": 13.4,
+   "industrial_commercial": 42.4,
+   "springs": 456.1
+  },
+  "2000": {
+   "irrigation": 106.3,
+   "municipal": 261.3,
+   "domestic_stock": 13.4,
+   "industrial_commercial": 33.8,
+   "springs": 337.5
+  },
+  "2001": {
+   "irrigation": 79.0,
+   "municipal": 245.9,
+   "domestic_stock": 13.4,
+   "industrial_commercial": 29.4,
+   "springs": 529.4
+  },
+  "2002": {
+   "irrigation": 97.1,
+   "municipal": 228.4,
+   "domestic_stock": 13.6,
+   "industrial_commercial": 32.3,
+   "springs": 609.9
+  },
+  "2003": {
+   "irrigation": 79.6,
+   "municipal": 237.2,
+   "domestic_stock": 13.7,
+   "industrial_commercial": 31.7,
+   "springs": 621.5
+  },
+  "2004": {
+   "irrigation": 55.4,
+   "municipal": 220.3,
+   "domestic_stock": 13.8,
+   "industrial_commercial": 28.1,
+   "springs": 622.9
+  },
+  "2005": {
+   "irrigation": 85.3,
+   "municipal": 255.1,
+   "domestic_stock": 13.8,
+   "industrial_commercial": 34.3,
+   "springs": 647.1
+  },
+  "2006": {
+   "irrigation": 149.1,
+   "municipal": 259.1,
+   "domestic_stock": 13.8,
+   "industrial_commercial": 34.5,
+   "springs": 312.0
+  },
+  "2007": {
+   "irrigation": 42.5,
+   "municipal": 236.0,
+   "domestic_stock": 13.8,
+   "industrial_commercial": 27.6,
+   "springs": 620.6
+  },
+  "2008": {
+   "irrigation": 112.7,
+   "municipal": 273.6,
+   "domestic_stock": 13.5,
+   "industrial_commercial": 28.8,
+   "springs": 417.1
+  },
+  "2009": {
+   "irrigation": 108.9,
+   "municipal": 247.5,
+   "domestic_stock": 13.6,
+   "industrial_commercial": 25.7,
+   "springs": 288.0
+  },
+  "2010": {
+   "irrigation": 72.7,
+   "municipal": 259.9,
+   "domestic_stock": 13.6,
+   "industrial_commercial": 26.4,
+   "springs": 490.0
+  },
+  "2011": {
+   "irrigation": 124.9,
+   "municipal": 265.5,
+   "domestic_stock": 13.6,
+   "industrial_commercial": 23.6,
+   "springs": 265.2
+  },
+  "2012": {
+   "irrigation": 90.6,
+   "municipal": 257.9,
+   "domestic_stock": 13.7,
+   "industrial_commercial": 22.6,
+   "springs": 302.3
+  },
+  "2013": {
+   "irrigation": 76.3,
+   "municipal": 239.5,
+   "domestic_stock": 13.7,
+   "industrial_commercial": 26.3,
+   "springs": 232.8
+  },
+  "2014": {
+   "irrigation": 75.3,
+   "municipal": 220.1,
+   "domestic_stock": 13.9,
+   "industrial_commercial": 22.8,
+   "springs": 195.4
+  },
+  "2015": {
+   "irrigation": 42.2,
+   "municipal": 247.2,
+   "domestic_stock": 13.9,
+   "industrial_commercial": 21.9,
+   "springs": 404.5
+  },
+  "2016": {
+   "irrigation": 54.7,
+   "municipal": 232.6,
+   "domestic_stock": 14.0,
+   "industrial_commercial": 24.0,
+   "springs": 545.0
+  },
+  "2017": {
+   "irrigation": 74.1,
+   "municipal": 268.3,
+   "domestic_stock": 14.0,
+   "industrial_commercial": 22.8,
+   "springs": 493.0
+  },
+  "2018": {
+   "irrigation": 84.0,
+   "municipal": 250.5,
+   "domestic_stock": 14.1,
+   "industrial_commercial": 22.1,
+   "springs": 393.0
+  },
+  "2019": {
+   "irrigation": 73.7,
+   "municipal": 241.5,
+   "domestic_stock": 14.1,
+   "industrial_commercial": 23.8,
+   "springs": 526.0
+  },
+  "2020": {
+   "irrigation": 97.7,
+   "municipal": 223.4,
+   "domestic_stock": 14.6,
+   "industrial_commercial": 26.8,
+   "springs": 353.7
+  },
+  "2021": {
+   "irrigation": 74.3,
+   "municipal": 212.0,
+   "domestic_stock": 14.5,
+   "industrial_commercial": 25.7,
+   "springs": 340.5
+  },
+  "2022": {
+   "irrigation": 111.0,
+   "municipal": 228.1,
+   "domestic_stock": 14.9,
+   "industrial_commercial": 27.7,
+   "springs": 220.0
+  },
+  "2023": {
+   "irrigation": 69.8,
+   "municipal": 206.6,
+   "domestic_stock": 15.0,
+   "industrial_commercial": 23.6,
+   "springs": 151.0
+  }
+ }
+}

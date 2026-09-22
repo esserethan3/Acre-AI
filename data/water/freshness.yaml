@@ -571,6 +571,28 @@ stores:
       One quote-first letter per authority under records_requests/water/districts/,
       with its readiness; nothing is sent by this project. Rebuilt whenever
       the locator or an acquisition changes what is already held.
+  district_well_registers.json:
+    source: Middle Pecos GCD's well register from the map service behind its own dashboard (gisservices.halff.com); a consultant-published subset of Prairielands GCD's register (ArcGIS Online, account CAI_Austin); Kinney County GCD's monitoring-network view (ArcGIS Online, account u06364ARC, titled DRAFT)
+    source_cadence: "edited as wells are filed; each layer's own data-last-edited date is read from the service where it states one"
+    basis: observed
+    recheck_days: 180
+    builder: "python3 platform/bulk/build_district_well_registers.py"
+    note: >-
+      Rows checked against each service's own count; Middle Pecos rows the
+      District flags Confidential are counted and not carried; owners,
+      addresses, parcel ids and district well ids dropped at the row. The
+      Prairielands and Kinney items are not the districts' own accounts and
+      the store says so.
+  district_water_quality.json:
+    source: Panhandle GCD's District Water Quality Monitoring Network layer on the public feature service behind its Public Map
+    source_cadence: "a two-year sampling round; the 2025–2026 round was in progress at the first pull (35 wells not yet sampled)"
+    basis: observed
+    recheck_days: 180
+    builder: "python3 platform/bulk/build_district_water_quality.py"
+    note: >-
+      Six constituents per well per round, the layer stating no unit (mg/L
+      implied and said to be implied); a blank round is no sample, never a
+      zero; rows checked against the service's own count.
   district_agol_probe.json:
     source: the public ArcGIS Online catalogue searched by each authority's own name, and every public service found described by its layer fields
     source_cadence: undeclared

@@ -4,17 +4,18 @@
   "built": "2026-09-22",
   "retrieved": "2026-09-22",
   "source": "the districts' own published annual and water-usage reports, read from their text layers (fetch_production_reports.py cache), one reader per district layout",
-  "districts": 8,
-  "observations": 994,
+  "districts": 9,
+  "observations": 997,
   "restatements": 24,
   "measures": [
    "estimated_exempt_use_af",
+   "permits_approved_af",
    "permitted_af",
    "reported_production_af",
    "transported_out_of_district_af"
   ],
   "kept_apart": [
-   "permitted_af vs reported_production_af vs estimated_exempt_use_af",
+   "permitted_af vs reported_production_af vs estimated_exempt_use_af vs permits_approved_af (volumes allotted under a year's new approvals, an allocation — Reeves)",
    "district total vs aquifer/use subtotal (row_kind, scope)",
    "calendar year as the source states it",
    "reported (metered) vs estimated (per-capita factor)",
@@ -1326,6 +1327,32 @@
     "Montague"
    ],
    "county_note": "the District spans 4 counties and publishes district totals only; nothing here is split by county"
+  },
+  "Reeves County Groundwater Conservation District": {
+   "observations": 3,
+   "years": [
+    2024
+   ],
+   "documents_read": [
+    {
+     "label": "Annual Report",
+     "url": "https://reevescountygcd.org/wp-content/uploads/2026/07/2025-Annual-Report.pdf",
+     "doc_id": "eb0d4e105a",
+     "year": 2024,
+     "page": 2,
+     "checks": {
+      "total_is_the_sum_of_the_printed_parts": true,
+      "production_figure_printed": false
+     }
+    }
+   ],
+   "notes": [
+    "Annual Report: prints permit approvals and well registrations, no production figure; the approvals are stored as permits_approved_af, an allocation measure"
+   ],
+   "counties": [
+    "Reeves"
+   ],
+   "county_note": "the District is one county, so a district total is also that county's district-regulated total — it is still not the county's pumping (exempt wells are estimated or excluded, and the county may hold other authorities)"
   }
  },
  "observations": [
@@ -24140,6 +24167,83 @@
     "retrieved": "2026-09-22"
    },
    "gallons_as_printed": 6567735618.0
+  },
+  {
+   "district": "Reeves County Groundwater Conservation District",
+   "year": 2024,
+   "period": "calendar year",
+   "scope": "district",
+   "category": "TOTAL",
+   "measure": "permits_approved_af",
+   "value_af": 19091.0,
+   "unit_as_printed": "AF (as printed: 'AF allotted')",
+   "method": "approved by the District's Board in the year, as the Annual Report summarises its database — acre-feet ALLOTTED under that year's new approvals",
+   "source": {
+    "url": "https://reevescountygcd.org/wp-content/uploads/2026/07/2025-Annual-Report.pdf",
+    "title": "Annual Report",
+    "doc_id": "eb0d4e105a",
+    "sha256": "3e2b553f4a15673ddd4cddbed75900daf8fc5feda76a14e90dd0e1f081bbdb88",
+    "pdf_created": "",
+    "page": 2,
+    "table": "Goal 1, Performance Standard 1.2: '2024 Information from RCGCD database'",
+    "retrieved": "2026-09-22"
+   },
+   "permits": 21,
+   "row_kind": "allocation",
+   "drilling_permits_approved": 53,
+   "is_not": "volumes allotted under approvals made in the year — not the register's permitted total, not pumping, and not water available to anyone",
+   "wells_registered": {
+    "year": 2025,
+    "total": 64,
+    "exempt": 4,
+    "non_exempt": 60
+   }
+  },
+  {
+   "district": "Reeves County Groundwater Conservation District",
+   "year": 2024,
+   "period": "calendar year",
+   "scope": "permit type",
+   "category": "historic use applications approved (9)",
+   "measure": "permits_approved_af",
+   "value_af": 10507.0,
+   "unit_as_printed": "AF (as printed: 'AF allotted')",
+   "method": "approved by the District's Board in the year, as the Annual Report summarises its database — acre-feet ALLOTTED under that year's new approvals",
+   "source": {
+    "url": "https://reevescountygcd.org/wp-content/uploads/2026/07/2025-Annual-Report.pdf",
+    "title": "Annual Report",
+    "doc_id": "eb0d4e105a",
+    "sha256": "3e2b553f4a15673ddd4cddbed75900daf8fc5feda76a14e90dd0e1f081bbdb88",
+    "pdf_created": "",
+    "page": 2,
+    "table": "Goal 1, Performance Standard 1.2: '2024 Information from RCGCD database'",
+    "retrieved": "2026-09-22"
+   },
+   "permits": 9,
+   "row_kind": "allocation"
+  },
+  {
+   "district": "Reeves County Groundwater Conservation District",
+   "year": 2024,
+   "period": "calendar year",
+   "scope": "permit type",
+   "category": "operating production permits approved (12)",
+   "measure": "permits_approved_af",
+   "value_af": 8584.0,
+   "unit_as_printed": "AF (as printed: 'AF allotted')",
+   "method": "approved by the District's Board in the year, as the Annual Report summarises its database — acre-feet ALLOTTED under that year's new approvals",
+   "source": {
+    "url": "https://reevescountygcd.org/wp-content/uploads/2026/07/2025-Annual-Report.pdf",
+    "title": "Annual Report",
+    "doc_id": "eb0d4e105a",
+    "sha256": "3e2b553f4a15673ddd4cddbed75900daf8fc5feda76a14e90dd0e1f081bbdb88",
+    "pdf_created": "",
+    "page": 2,
+    "table": "Goal 1, Performance Standard 1.2: '2024 Information from RCGCD database'",
+    "retrieved": "2026-09-22"
+   },
+   "permits": 12,
+   "row_kind": "allocation"
   }
  ],
  "restatements": [

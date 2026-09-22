@@ -75,6 +75,8 @@ import reclaimedauth                                                       # noq
 import prismnormals                                                        # noqa: E402
 import districtproduction                                                  # noqa: E402
 import districtlevels                                                      # noqa: E402
+import districtregisters                                                   # noqa: E402
+import districtquality                                                     # noqa: E402
 import pwssources
 import pwswells                                                              # noqa: E402
 import evaporation                                                          # noqa: E402
@@ -2444,6 +2446,12 @@ def usgs_groundwater_line(r: dict) -> str | None:
     # measured winter series at a named public well, never the parcel's own
     # water table.
     extra = districtlevels.clause(lat, lon)
+    # The district's own well register or monitoring network within a mile
+    # (districtregisters.py: which wells and what for, never how much), and
+    # the district's own quality-monitoring well within 10 km with what its
+    # last sample found (districtquality.py).
+    extra += districtregisters.clause(lat, lon)
+    extra += districtquality.clause(lat, lon)
     if not extra:
         return base
     return (base or "") + extra

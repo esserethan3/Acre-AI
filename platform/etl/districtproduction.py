@@ -95,9 +95,27 @@ def clause(name) -> str:
         sofar = None
     rep = (by[last].get("reported_production_af") or {})
     perm = (by[last].get("permitted_af") or {})
-    if not rep:
-        return ""
     m = meta()
+    if not rep:
+        # A district whose report prints only the year's permit approvals (Reeves): the allotted volumes are an
+        # allocation made that year, said to be one, and never read as production or as water available.
+        ap = by[last].get("permits_approved_af")
+        if not ap:
+            return ""
+        src = ap.get("source") or {}
+        cats = [o for o in _load().get("observations") or []
+                if o["district"] == s["district"] and o["year"] == last and o["measure"] == "permits_approved_af" and o["category"] != "TOTAL"]
+        words = "; ".join(f"{o['category'].split(' (')[0]}: {o.get('permits')} approved, {_af(o['value_af'])} acre-feet allotted" for o in cats)
+        out = (f"; the district's own {src.get('title') or 'annual report'} states that in {last} it approved {ap.get('permits')} permits allotting "
+               f"{_af(ap['value_af'])} acre-feet ({words})")
+        if ap.get("drilling_permits_approved"):
+            out += f", and {ap['drilling_permits_approved']} drilling permits"
+        wr = ap.get("wells_registered")
+        if wr:
+            out += f"; {wr['total']} wells were registered in {wr['year']} ({wr['exempt']} exempt, {wr['non_exempt']} non-exempt)"
+        out += (f" (district report read {m.get('retrieved')}). Volumes allotted under a year's approvals are an allocation made that year — not the register's "
+                f"permitted total, not what was pumped, and not water available to a buyer; the report prints no production figure")
+        return out
     src = rep.get("source") or {}
     title = src.get("title") or "its annual report"
     period = rep.get("period") or "calendar year"

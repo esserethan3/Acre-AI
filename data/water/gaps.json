@@ -2,14 +2,14 @@
  "meta": {
   "version": "water-gaps-2",
   "built": "2026-09-22",
-  "datasets": 109,
+  "datasets": 110,
   "by_state": {
-   "NOT_APPLICABLE": 37,
+   "NOT_APPLICABLE": 38,
    "MEASURE": 33,
    "COMPLETE": 23,
    "PARTIAL": 16
   },
-  "stores_on_disk": 117,
+  "stores_on_disk": 118,
   "stores_no_module_reads": [
    "county_coverage.json",
    "gam_grids.json",
@@ -370,6 +370,24 @@
    "reaches_a_reader": true,
    "reaches_readers_through": null,
    "freshness": "FRESH"
+  },
+  {
+   "key": "usgs_spring_measurements",
+   "label": "registered springs USGS has measured on a visit (field discharge measurements 1894 on \u2014 a visit's reading, not the gauged springs' daily record)",
+   "store": "usgs_spring_measurements.json.gz",
+   "counties": 85,
+   "records": 1124,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "USGS measured the springs it visited: 1,124 of the 2,149 Texas spring sites it registers carry at least one field discharge measurement (11,528 readings 1894\u20132026, 85 counties; 896 sites a single visit, 38 with ten or more, 18 with a reading since 2020). A county without one has no registered spring USGS ever measured \u2014 the register (springs.json) is the 254-county layer and already says where the springs are; the readings behind USGS's fifteen daily records are in this store too, kept apart from spring_flow.json.gz.",
+   "next": null,
+   "rendered_by": [
+    "springmeasure.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": null
   },
   {
    "key": "subsidence_gnss",

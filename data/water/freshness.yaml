@@ -401,6 +401,12 @@ stores:
     basis: source states
     recheck_days: 90
     builder: "python3 platform/bulk/build_usgs_gwlevels.py"
+  spring_flow.json.gz:
+    source: USGS NWIS daily values service — daily mean discharge (parameter 00060) at every Texas spring site the series catalog lists with one
+    source_cadence: "a day is added each day; provisional days are revised when USGS approves them"
+    basis: observed
+    recheck_days: 90
+    builder: "python3 platform/bulk/build_spring_flow.py"
   flow_stats.json:
     source: USGS daily statistics service
     source_cadence: "recomputed as the period of record grows"

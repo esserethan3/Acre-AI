@@ -9869,6 +9869,68 @@ if os.path.exists(_dlh):
           and abs(_cpp[0]["lat"] - 29.144392) < 1e-5 and abs(_cpp[0]["lon"] + 95.891114) < 1e-5 and _cpp[0]["readings"] == {"2006-03-24": 32.5, "2006-11-08": 33.1, "2008-09-01": 32.1, "2008-10-01": 31.5, "2009-01-01": 31.9, "2009-02-01": 32.2, "2009-03-01": 32.0}
           and _cpp[1]["report_number"] is None and _cpp[1]["readings"] == {"2019-01-01": 12.4, "2019-03-01": 13.2} and _cpk["gate_codes_dropped"] == 1 and _cpk["dates_without_a_value_under_them"] == 1 and _cpk["values_read"] == 9,
           "  the report parser on fixture text: a numbered block whose name line carries the first values, doubled-slash dates, a value matched to its date by column, a blank month left unread and counted, a gate code counted and dropped, a second well starting without a number")
+    # Batch 24: USGS daily springflow records — the 15 Texas springs USGS gauges, every catalogued series over its own window, days checked against the catalog.
+    import gzip as _gz24
+    import springflow as _sf24
+    import build_spring_flow as _bsf24
+    with _gz24.open(os.path.join(_REPO, "data", "water", "spring_flow.json.gz"), "rt", encoding="utf-8") as _fh24:
+        _sfd = json.load(_fh24)
+    _sfm, _sfs = _sfd["meta"], _sfd["sites"]
+    _sfby = {x["no"]: x for x in _sfs}
+    check(_sfm["sites_with_daily_discharge"] == len(_sfs) == 17 and _sfm["sites_in_catalog_with_daily_values"] == 19 and len(_sfm["sites_without_discharge"]) == 4
+          and sum(1 for x in _sfs if x["site_type"] == "SP") == 15 and set(_sfm["stream_typed_spring_sites"]) == {x["no"] for x in _sfs if x["site_type"] == "ST"} == {"08170000", "08456310"}
+          and all("00060" not in w["parameters_published"] for w in _sfm["sites_without_discharge"])
+          and _sfm["counts"]["daily_values"] == sum(x["series"]["days"] for x in _sfs) == 158571 and _sfm["counts"]["zero_flow_days"] == sum(x["series"]["zero_days"] for x in _sfs) == 10797
+          and _sfm["period"] == ["1927-12-19", "2026-09-21"] and "NWIS" in _sfm["publisher"] and _sfm["retention"].startswith("none needed") and "not water at any parcel" in _sfm["is_not"],
+          f"the springflow store: 17 spring records with a daily discharge series — 15 USGS spring sites (4 more listed without one) and two spring records USGS files as stream sites, San Marcos Springs and Las Moras below its pool — {_sfm['counts']['daily_values']:,} daily means 1927–2026, {_sfm['counts']['zero_flow_days']:,} days of no flow")
+    check(all(c["catalog_days"] == c["days_read"] and c["catalog_begin"] == c["read_from"] and c["catalog_end"] == c["read_to"] for c in _sfm["checks"]["per_site"]) and len(_sfm["checks"]["per_site"]) == 17
+          and _sfm["checks"]["duplicate_days_dropped"] == 0 and next(c for c in _sfm["checks"]["per_site"] if c["no"] == "08427500")["catalog_mean_series"] == 2,
+          "  every site's days read equal the catalog's count and its span the catalog's span — San Solomon Springs' two catalogued series (1931–1965 and 2017 on) both read, no day twice")
+    _co = _sfby["08168710"]
+    check(_co["name"].startswith("Comal Spgs") and _co["county"] == "Comal" and _co["series"]["from"] == "1927-12-19" and _co["series"]["days"] == 36011 and _co["series"]["zero_days"] == 144 and _co["series"]["zero_years"] == ["1956"]
+          and _co["series"]["min"] == {"cfs": 0.0, "date": "1956-06-13"} and _co["series"]["max"] == {"cfs": 534.0, "date": "1973-10-14"} and _co["series"]["complete_water_year_span"] == [1929, 2025]
+          and next(w for w in _co["water_years"] if w["wy"] == 1956)["zero_days"] == 110 and next(w for w in _co["water_years"] if w["wy"] == 1928)["complete"] is False
+          and all(w["complete"] is False for x in _sfs for w in x["water_years"] if w["wy"] == 2026) and _co["series"]["last_complete_water_year"]["wy"] == 2025
+          and len(_co["daily"]["dates"]) == len(_co["daily"]["cfs"]) == len(_co["daily"]["q"]) == 36011 and _co["daily"]["dates"] == sorted(_co["daily"]["dates"])
+          and _co["daily"]["dates"][_co["daily"]["cfs"].index(0.0)] == "1956-06-13" and set(q for x in _sfs for q in x["daily"]["q"]) <= {"A", "P", "eA", "eP"},
+          "  Comal Springs: 36,011 daily means since 1927-12-19, the 144 days of no flow all in 1956 (110 of them in water year 1956), the record high in 1973; a partial first water year and the unfinished 2026 water year not complete; daily arrays aligned and sorted; only USGS's A/P/e qualifiers")
+    check(next(m for m in _co["months"] if m["ym"] == "2026-09")["complete"] is False and next(m for m in _co["months"] if m["ym"] == "2026-08")["days"] == 31 and next(m for m in _co["months"] if m["ym"] == "2026-08")["complete"] is True
+          and _sfby["08427500"]["series"]["days"] == 13038 and _sfby["08427500"]["series"]["latest"]["date"] == "2026-09-21" and _sfby["08427500"]["series"]["to"] == "2026-09-21" and _sfby["08427500"]["county"] == "Reeves"
+          and _sfby["08155500"]["other_discharge_statistics_published"] == ["Observation at 12:00"] and _sfby["08155500"]["series"]["zero_days"] == 0 and _sfby["08170990"]["series"]["latest"]["cfs"] == 0.0
+          and sorted({x["county"] for x in _sfs}) == ["Bell", "Bexar", "Burnet", "Comal", "Hays", "Jeff Davis", "Kinney", "Pecos", "Reeves", "Travis"],
+          "  a month is complete only with every day; San Solomon's merged record runs to 2026; Barton's noon-observation series named and not merged; Jacobs Well's latest day is no flow; the sites fall in ten counties")
+    _sm = _sfby["08170000"]
+    check(_sm["site_type"] == "ST" and _sm["name"].startswith("San Marcos Spgs") and _sm["county"] == "Hays" and _sm["series"]["from"] == "1956-05-26" and _sm["series"]["days"] == 25681 and _sm["series"]["zero_days"] == 0
+          and _sm["series"]["complete_water_year_span"] == [1957, 2025] and _sm["series"]["complete_water_years"] == 69 and "second-largest" in _sm["included_because"] and _sm["series"]["min"]["date"] == "1956-08-15"
+          and _sfby["08456310"]["site_type"] == "ST" and _sfby["08456310"]["series"]["from"] == "2014-09-30" and _sfby["08456310"]["series"]["to"] > _sfby["08456300"]["series"]["to"] == "2014-08-05"
+          and _sf24.clause(29.89, -97.93).startswith("; the nearest spring with a USGS daily discharge record is San Marcos Spgs at San Marcos, TX (site 08170000, Hays County), 0.3 mi away: 25,681 daily means 1956-05-26 to")
+          and "a second gauging point of the same springs, Las Moras Spgs Dws of pool at Brackettville,TX (site 08456310), carries the record on to 2026-" in _sf24.clause(29.31, -100.42) and "not merged with this one" in _sf24.clause(29.31, -100.42)
+          and "second gauging point" not in _sf24.clause(29.72, -98.10),
+          "  San Marcos Springs (a stream-typed site by USGS's filing, its name and record the springs') since 1956, no day of no flow; Las Moras' downstream point continues the SP site's record past 2014 and a Brackettville point is told so, as a different point never merged; Comal gets no such note")
+    _sfc = _sf24.clause(29.72, -98.10)
+    check(_sfc.startswith("; the nearest spring with a USGS daily discharge record is Comal Spgs at New Braunfels, TX (site 08168710, Comal County), 1.7 mi away: 36,011 daily means 1927-12-19 to 2026-09-20")
+          and "the record low is no flow on 1956-06-13 (144 days of no flow, all in 1956) and the record high 534 cfs on 1973-10-14" in _sfc and "water year 2025 averaged 82.6 cfs against a median of 296 cfs over 97 complete water years (1929–2025)" in _sfc
+          and _sfc.endswith("not water at this parcel, not a yield, not a recharge estimate and not an entitlement (NWIS daily values, read " + _sfm["retrieved"] + ")")
+          and _sf24.clause(35.2, -101.8) == "" and _sf24.clause(30.98, -103.74, "08429000").startswith("; this spring's own USGS daily discharge record: 640 daily means 1931-12-01 to 1933-08-31")
+          and "; the nearest spring with a USGS daily discharge record is Comal Spgs" in (_slg.springs_line({"location.lat": 29.72, "location.lon": -98.10}) or "")
+          and (_slg.springs_line({"location.lat": 35.2, "location.lon": -101.8}) or "").endswith("a statement about the register, not about water here"),
+          f"  the springs line: a New Braunfels point gets Comal Springs' record with the last complete water year against the record's median; a Balmorhea point whose nearest registered spring IS the gauged one gets 'this spring's own'; Amarillo gets nothing: {_sfc[:120]}")
+    _sft = {"variable": {"variableCode": [{"value": "00060"}], "options": {"option": [{"value": "Mean", "optionCode": "00003"}]}, "noDataValue": -999999.0},
+            "values": [{"value": [{"value": "10.0", "qualifiers": ["A"], "dateTime": "2019-09-29T00:00:00.000"}, {"value": "12.0", "qualifiers": ["A", "e"], "dateTime": "2019-09-30T00:00:00.000"},
+                                  {"value": "0", "qualifiers": ["A"], "dateTime": "2019-10-01T00:00:00.000"}, {"value": "-999999", "qualifiers": ["A"], "dateTime": "2019-10-02T00:00:00.000"}],
+                        "method": [{"methodID": 1}]},
+                       {"value": [{"value": "0", "qualifiers": ["A"], "dateTime": "2019-10-01T00:00:00.000"}, {"value": "3.5", "qualifiers": ["P"], "dateTime": "2019-10-03T00:00:00.000"}], "method": [{"methodID": 2}]}]}
+    _sff = _bsf24.fold(_sft)
+    check(_sff["daily"]["dates"] == ["2019-09-29", "2019-09-30", "2019-10-01", "2019-10-03"] and _sff["daily"]["q"] == ["A", "eA", "A", "P"] and _sff["series"]["duplicate_days_dropped"] == 1
+          and [w["wy"] for w in _sff["water_years"]] == [2019, 2020] and _sff["water_years"][0]["mean_cfs"] == 11.0 and all(w["complete"] is False for w in _sff["water_years"])
+          and _sff["series"]["zero_days"] == 1 and _sff["series"]["first_zero"] == "2019-10-01" and _sff["series"]["latest"] == {"date": "2019-10-03", "cfs": 3.5, "status": "provisional", "estimated": False}
+          and _sff["series"]["estimated_days"] == 1 and [m["complete"] for m in _sff["months"]] == [False, False] and _sff["series"]["min"] == {"cfs": 0.0, "date": "2019-10-01"} and _sff["series"]["complete_water_years"] == 0,
+          "  fold() on fixture blocks: a second method block appended, a day published twice kept once, USGS's no-data sentinel dropped (an absent day, not a zero), the water year turns on October 1, e/A/P qualifiers kept per day, a zero counted as a day of no flow, nothing complete from four days")
+    _sfcat = _bsf24.catalog("# c\nagency_cd\tsite_no\tstation_nm\tsite_tp_cd\tdec_lat_va\tdec_long_va\tcoord_acy_cd\tdec_coord_datum_cd\talt_va\talt_acy_va\talt_datum_cd\thuc_cd\tdata_type_cd\tparm_cd\tstat_cd\tts_id\tloc_web_ds\tmedium_grp_cd\tparm_grp_cd\tsrs_id\taccess_cd\tbegin_date\tend_date\tcount_nu\n5s\t15s\n"
+                            "USGS\t08000000\tTest Spg\tSP\t30.0\t-98.0\tS\tNAD83\t 600\t1\tNAVD88\t12100203\tdv\t00060\t00003\t1\t\twat\tPHY\t1\t0\t2001-01-01\t2002-01-01\t366\n"
+                            "USGS\t08000000\tTest Spg\tSP\t30.0\t-98.0\tS\tNAD83\t 600\t1\tNAVD88\t12100203\tuv\t00060\t00011\t2\t\twat\tPHY\t1\t0\t2001-01-01\t2002-01-01\t9\n")
+    check(list(_sfcat) == ["08000000"] and _sfcat["08000000"]["alt_ft"] == 600.0 and _sfcat["08000000"]["series"] == [{"parm": "00060", "stat": "00003", "begin": "2001-01-01", "end": "2002-01-01", "count": 366}],
+          "  catalog() keeps the daily-value series only, with the site's altitude and the series' window and count")
 
 # ---------------------------------------------------------------- district well registers and monitoring networks: three publications named for what they are
 print("\ndistrict well registers: Middle Pecos's own register decoded by its own layers, a consultant's subset and a DRAFT network named as such, owners dropped, confidential rows counted")

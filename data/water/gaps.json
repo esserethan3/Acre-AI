@@ -2,14 +2,14 @@
  "meta": {
   "version": "water-gaps-2",
   "built": "2026-09-22",
-  "datasets": 103,
+  "datasets": 104,
   "by_state": {
-   "NOT_APPLICABLE": 34,
+   "NOT_APPLICABLE": 35,
    "MEASURE": 33,
    "COMPLETE": 21,
    "PARTIAL": 15
   },
-  "stores_on_disk": 112,
+  "stores_on_disk": 113,
   "stores_no_module_reads": [
    "county_coverage.json",
    "gam_grids.json",
@@ -347,6 +347,24 @@
    "next": null,
    "rendered_by": [
     "flowstats.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": "FRESH"
+  },
+  {
+   "key": "spring_flow_sites",
+   "label": "springs with a USGS daily discharge record (the record itself \u2014 daily means back to 1927 at Comal Springs \u2014 not the day-of-year climatology in flow_stats)",
+   "store": "spring_flow.json.gz",
+   "counties": 10,
+   "records": 17,
+   "state": "NOT_APPLICABLE",
+   "gap": null,
+   "why": "USGS publishes a daily discharge series at the 15 Texas spring sites it gauges, plus two spring records it files as stream sites (San Marcos Springs; Las Moras below its pool) \u2014 17 records in 10 counties, Comal Springs since 1927; the other 2,134 registered springs are points without a gauge, which the springs row already says. Four more spring sites hold daily temperature, conductance or pH and no discharge, and are listed as such in the store.",
+   "next": null,
+   "rendered_by": [
+    "springflow.py"
    ],
    "stamped_by": null,
    "reaches_a_reader": true,

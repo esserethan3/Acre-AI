@@ -61,10 +61,12 @@ DATASETS = (   # key, label, store file, how the county is found
     ("wqp_measured", "portal stations with a screened measurement", "wqp_results.json via wqp_stations", "county field"),
     ("flow_sites", "gauges and springs with flow statistics", "flow_stats.json", "point"),
     ("subsidence_gnss", "GNSS monuments with a measured subsidence rate", "subsidence.json", "point"),
-    ("district_register_wells", "wells on a district's own published register (23 districts on the Halff GMS server, Middle Pecos among them; a consultant's Prairielands subset; Kinney's monitoring points)", "district_well_registers.json.gz", "county field, else point"),
+    ("district_register_wells", "wells on a district's own published register (High Plains UWCD from its own server; 23 districts on the Halff GMS server, Middle Pecos among them; a consultant's Prairielands subset; Kinney's monitoring points)", "district_well_registers.json.gz", "county field, else point"),
     ("district_wq_wells", "wells in a district's own water-quality sampling network (Panhandle GCD)", "district_water_quality.json", "county field, else point"),
     ("district_production_units", "a district's own allocation units as a public layer (North Plains GCD's Groundwater Production Units)", "district_production_units.json", "county by centroid"),
     ("district_drilling_permits", "a district's own drilling-permit register as a public layer (North Plains GCD, 1950 to date)", "district_drilling_permits.json", "county by expected position"),
+    ("district_atlas_contours", "contour lines of a district's own aquifer atlas (High Plains UWCD 2026: water table, saturated thickness, base of aquifer)", "district_aquifer_atlas.json", "county by line midpoint"),
+    ("district_study_tests", "a district's own pump-test and sampling study (High Plains UWCD's Dockum study: flow tests and TDS samples)", "district_aquifer_atlas.json via flow_tests and grab_samples", "county field, else point"),
     ("bracs_wells", "BRACS salinity records", "bracs.json", "county field, else point"),
     ("pws_sources", "PWS source wells and intakes", "pws_sources.json", "point"),
     ("pws_restrictions", "systems reporting restrictions", "pws_restrictions.json", "county field"),
@@ -415,6 +417,13 @@ def count(cs: Counties) -> tuple[dict, dict]:
     d = _load("district_drilling_permits.json")
     for p in (d or {}).get("permits", []):
         add("district_drilling_permits", cs.named(p.get("county")) or cs.at(p.get("lat"), p.get("lon")))
+    d = _load("district_aquifer_atlas.json")
+    for c in (d or {}).get("contours", []):
+        b = c.get("bbox") or []
+        if len(b) == 4:
+            add("district_atlas_contours", cs.at((b[1] + b[3]) / 2, (b[0] + b[2]) / 2))
+    for t in (d or {}).get("flow_tests", []) + (d or {}).get("grab_samples", []):
+        add("district_study_tests", cs.named(t.get("county")) or cs.at(t.get("lat"), t.get("lon")))
     d = _load("pws_sources.json")
     for w in (d or {}).get("wells", []) + (d or {}).get("intakes", []):
         add("pws_sources", cs.at(w.get("lat"), w.get("lon")))

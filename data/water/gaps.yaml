@@ -46,6 +46,28 @@ datasets:
   desal_plants:          {state: NOT_APPLICABLE, why: "59 plants exist in Texas and the other 211 counties have none. Rendered on the water-system line since 2026-09-18 (waterinfra.desal_clause), as a REGIONAL facility and never as a supply available to a parcel; it was found unrendered by this inventory's own measurement."}
   desal_plants_operating: {state: NOT_APPLICABLE, why: "52 of the 59 are operating; the rest are idle and the clause names the status, because it is what decides whether a plant is evidence of anything"}
   disposal_wells:        {state: NOT_APPLICABLE, why: "injection wells follow oil and gas activity; a county without production has none"}
+  district_atlas_contours:
+    state: PARTIAL
+    gap: acquisition
+    why: >
+      One district draws and publishes an aquifer atlas as vector contours: High Plains UWCD's 2026 water-table,
+      saturated-thickness and base-of-aquifer lines over its sixteen counties (1,231 lines). TWDB's modelled
+      surfaces and the GWDB's measured wells cover the rest of the state at their own resolution; no other
+      district's own atlas was found as a public layer.
+    next: >
+      Read any district's contour or raster atlas the moment its public map draws it; High Plains' per-year
+      depletion contours (Bore/Contours, 2011–2026) refuse every query and are listed as not read — retry them
+      on each refresh.
+  district_study_tests:
+    state: PARTIAL
+    gap: acquisition
+    why: >
+      High Plains UWCD's Dockum aquifer study — 274 flow tests (GPM) and 260 grab samples (TDS) — is the one
+      district-run pump-test and sampling campaign found as a public layer; the GWDB's well tests and the
+      quality portal carry the state's.
+    next: >
+      Read any other district's study layers as they appear on a public server; ask, through the request
+      queue, for the test reports behind the districts' production permits.
   district_production_units:
     state: PARTIAL
     gap: acquisition
@@ -77,8 +99,9 @@ datasets:
     state: PARTIAL
     gap: acquisition
     why: >
-      110 counties hold a well from a district's own published register or monitoring inventory: 176,820
-      wells across 25 districts — twenty-three districts' registers on the Halff GMS server
+      122 counties hold a well from a district's own published register or monitoring inventory: 279,497
+      wells across 26 districts — High Plains UWCD's 102,677-row register from its own server (the two well
+      layers its public map draws), twenty-three districts' registers on the Halff GMS server
       (gisservices.halff.com), each read only where the district's own public map page loads the service
       or the district labelled it Public, plus a consultant's 105-point subset of Prairielands' register and
       Kinney County GCD's DRAFT monitoring network, each named for what it is. Owners, addresses, parcel

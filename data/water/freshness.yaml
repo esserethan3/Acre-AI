@@ -542,7 +542,7 @@ stores:
     recheck_days: 180
     builder: "python3 platform/bulk/fetch_district_fee_docs.py"
   district_water_levels.json:
-    source: High Plains UWCD's public ArcGIS services (observation wells, well inventory), South Plains UWCD's published water-levels item, Panhandle GCD's Public Map service, Middle Pecos GCD's dashboard route, and Mid-East Texas GCD's water-level table on the map service its public dashboard loads
+    source: High Plains UWCD's own ArcGIS server (observation wells; the 1976-to-date water-level history table behind its public map, merged by state well number; well inventory), South Plains UWCD's published water-levels item, Panhandle GCD's Public Map service, Middle Pecos GCD's dashboard route, and Mid-East Texas GCD's water-level table on the map service its public dashboard loads
     source_cadence: annual
     basis: undeclared
     recheck_days: 200
@@ -571,6 +571,19 @@ stores:
       One quote-first letter per authority under records_requests/water/districts/,
       with its readiness; nothing is sent by this project. Rebuilt whenever
       the locator or an acquisition changes what is already held.
+  district_aquifer_atlas.json:
+    source: High Plains UWCD's own ArcGIS server (gis.hpwd.org, the server its public map map.hpwd.org draws from) — the 2026 atlas contours of the water table, saturated thickness and base of the aquifer (HPWD/AtlasContours) and the Dockum aquifer study's flow tests and grab samples (HPWD/DockumStudyV2)
+    source_cadence: "the atlas is redrawn yearly from the winter measurements; the study is a one-off"
+    basis: observed
+    recheck_days: 200
+    builder: "python3 platform/bulk/build_district_aquifer_atlas.py"
+    note: >-
+      Lines and points checked against each layer's own count; the contour
+      layers' template fields (a name, a telephone, a technician) dropped at
+      the row; the study's well id, district number and permit number dropped.
+      A contour is the District's interpolation at one date, never a
+      measurement under a parcel; the water-table and base levels are read as
+      elevations in feet, an inference the store records as such.
   district_production_units.json:
     source: North Plains GCD's Groundwater Production Units layer (GPU, 5,707 polygons with acreage and type) on the NorthPlainsGCD_PROD service its public map page loads (npgcd.halff.com/Map/Public, the Halff GMS server); the per-acre rule carried with it is district_rules.yaml's VERIFIED North Plains entry (Rule 8.3, 1.5 af/ac/yr)
     source_cadence: "edited as units are formed, joined or retired; the service states no data-last-edited date"
@@ -595,7 +608,7 @@ stores:
       placeholder dates read as no date and counted. The layer carries no
       volume and none is inferred.
   district_well_registers.json.gz:
-    source: the districts' well registers on the Halff GMS server (gisservices.halff.com), each read only where the district's own public map page loads the service or the district labelled it Public; a consultant-published subset of Prairielands GCD's register (ArcGIS Online, account CAI_Austin); Kinney County GCD's monitoring-network view (ArcGIS Online, account u06364ARC, titled DRAFT)
+    source: the districts' well registers on the Halff GMS server (gisservices.halff.com), each read only where the district's own public map page loads the service or the district labelled it Public; High Plains UWCD's register from its own ArcGIS server (the two well layers its public map draws); a consultant-published subset of Prairielands GCD's register (ArcGIS Online, account CAI_Austin); Kinney County GCD's monitoring-network view (ArcGIS Online, account u06364ARC, titled DRAFT)
     source_cadence: "edited as wells are filed; each layer's own data-last-edited date is read from the service where it states one"
     basis: observed
     recheck_days: 180

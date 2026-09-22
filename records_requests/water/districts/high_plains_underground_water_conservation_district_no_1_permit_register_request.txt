@@ -17,7 +17,7 @@ Readiness: NARROWED — part of the ask is already held from a public service; t
 Counties the District's mapped boundary touches (TWDB boundary, not the District's own statement): Armstrong, Bailey, Briscoe, Castro, Cochran, Crosby, Deaf Smith, Floyd, Garza, Hale, Hockley, Lamb, Lubbock, Lynn, Motley, Oldham, Parmer, Potter, Randall, Swisher, Terry
 Website on record: http://www.hpwd.org/
 Locator finding: DATABASE_APP_ONLY (read 2026-09-22); pages read: https://www.hpwd.org/, https://www.hpwd.org/well-permitting, https://www.hpwd.org/is-there-enough-water-for-my-home, https://www.hpwd.org/resources-for-water-well-owners
-Already held, NOT asked for: the District's observation-well water levels 2016–2026 and its well inventory as counts, from its public ArcGIS services
+Already held, NOT asked for: the District's well register as its public map draws it (102,677 rows: permit type and status, use, aquifer, depths; no volume), its observation-well water levels with the 1976-to-date history table behind its map, and its 2026 aquifer atlas, all from its own ArcGIS server
 The ask, narrowed: the permit register with permitted annual volume where the District keeps one, and reported production if any is collected
 Fields asked: use class, county, aquifer or formation, permitted annual volume and unit, status, term or expiration; reported production by year with unit
 Periods asked: the current register; the most recent five reporting years of production
@@ -49,7 +49,7 @@ whatever the District's system already produces:
      by permit, by use class, by aquifer or for the District as a whole — with
      the unit and the reporting year.
 
-WHAT THIS REQUEST DOES NOT COVER. The following is already published by the District and has been read; no copy is needed: the District's observation-well water levels 2016–2026 and its well inventory as counts, from its public ArcGIS services. This request is for the remainder: the permit register with permitted annual volume where the District keeps one, and reported production if any is collected.
+WHAT THIS REQUEST DOES NOT COVER. The following is already published by the District and has been read; no copy is needed: the District's well register as its public map draws it (102,677 rows: permit type and status, use, aquifer, depths; no volume), its observation-well water levels with the 1976-to-date history table behind its map, and its 2026 aquifer atlas, all from its own ArcGIS server. This request is for the remainder: the permit register with permitted annual volume where the District keeps one, and reported production if any is collected.
 
 I am requesting EXISTING RECORDS. I am not asking the District to create a new
 report, perform analysis, or answer questions about the data. If either record

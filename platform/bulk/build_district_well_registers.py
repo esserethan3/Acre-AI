@@ -147,6 +147,11 @@ SOURCES = {
                           "evidence": "a service the District labelled PUBLIC (TGRGCD_PROD_PUBLIC), loaded by the District's public map page trinityglenrosegcd.halff.com/Map/Public, which the District's website links"},
     "culberson": {"district": "Culberson County Groundwater Conservation District", "gms": True, "layer": "https://gisservices.halff.com/ags/rest/services/CulbersonCounty/Wells_PROD_Public/MapServer/1",
                   "evidence": "a service the District labelled Public (CulbersonCounty/Wells_PROD_Public); no public map page of the District's was found"},
+    "high_plains": {"district": "High Plains Underground Water Conservation District No. 1",
+                    "layers": {"Permitted/Registered": "https://gis.hpwd.org/arcgis/rest/services/HalffService/WebMapWells/MapServer/0",
+                               "All Others": "https://gis.hpwd.org/arcgis/rest/services/HalffService/WebMapWells/MapServer/1"},
+                    "meaning": "the District's well register as its public map draws it: permit type and status, use, aquifer, county, depths and the base of the aquifer at the well",
+                    "evidence": "loaded by the District's own public map (map.hpwd.org, linked from hpwd.org) from the District's own ArcGIS server gis.hpwd.org, read without login; the batch-7 read of the same server kept only counts from the LiveAllWells inventory — this is the register itself"},
     "brazoria": {"district": "Brazoria County Groundwater Conservation District", "gms": True, "layer": "https://gisservices.halff.com/ags/rest/services/BrazoriaGMS/Brazoria_Wells_PROD/MapServer/3",
                  "evidence": "loaded by the District's public map page bcgroundwater.halff.com/Map/Public, which the District's website links"},
 }
@@ -587,7 +592,59 @@ def halff_gms_coded(spec: dict) -> tuple[list[dict], dict]:
     return rows, meta
 
 
-READERS = {"mpgcd": mpgcd, "prairielands": prairielands, "kinney": kinney}
+HPWD_FIELDS = {"StateWellNumber": "state_well_number", "County": "county", "Aquifer": "aquifer", "PermitType": "permit_type", "PermitStatus": "status",
+               "WaterUse": "use", "GPSUnit": "coordinate_source", "HasDocument": "document_on_file_as_filed", "BaseDepth": "base_of_aquifer_depth_ft",
+               "TotalDepth": "depth_ft", "BaseElevation": "base_of_aquifer_elevation_ft", "SpecificCapacityDataType": "specific_capacity_data_as_filed",
+               "WellLogUseableType": "well_log_usable_as_filed", "Latitude": "lat", "Longitude": "lon"}
+HPWD_DROP = ["WellID", "DistrictNumber", "PermitNumber", "Shape"]
+
+
+def hpwd_register(spec: dict) -> tuple[list[dict], dict]:
+    """High Plains UWCD's register from its own ArcGIS server: the two well layers its public map loads
+    ("Permitted/Registered" and "All Others"), each checked against its own count; the District's well id,
+    district number and permit number dropped at the row; the layer a row came from kept as a word."""
+    rows, swn_notes, per_layer, unmapped = [], Counter(), {}, set()
+    for label, url in spec["layers"].items():
+        feats, info, expected = _rows(url, geometry=False)
+        names = [f["name"] for f in info.get("fields") or []]
+        unmapped.update(n for n in names if n not in HPWD_FIELDS and n not in HPWD_DROP)
+        for f in feats:
+            a = f["attributes"]
+            r: dict = {"district": spec["district"], "kind": "registered well", "register_layer": label}
+            for src, dst in HPWD_FIELDS.items():
+                v = a.get(src)
+                if dst == "state_well_number":
+                    r[dst], note = _swn(v)
+                    if note:
+                        swn_notes[note] += 1
+                elif dst in ("lat", "lon"):
+                    nv = _num(v)
+                    r[dst] = round(nv, 6) if nv is not None else None
+                elif dst.endswith("_ft"):
+                    r[dst] = _pos(v)
+                else:
+                    t = str(v).strip() if v not in (None, "") else None
+                    r[dst] = t if t and t not in ("0", "None", "Not Set") else None
+            if not r.get("county") and r.get("lat") is not None and r.get("lon") is not None:
+                c = _county_of(r["lon"], r["lat"])
+                if c:
+                    r["county"], r["county_by_position"] = c, True
+            rows.append(r)
+        per_layer[label] = {"layer": url, "service_count": expected, "rows_read": len(feats), "data_last_edited": _edit(info)}
+    meta = {"layer": "; ".join(v["layer"] for v in per_layer.values()), "layers": per_layer, "publisher": "the District itself, from its own ArcGIS server (gis.hpwd.org)",
+            "meaning": spec.get("meaning"), "public_evidence": spec["evidence"],
+            "service_count": sum(v["service_count"] for v in per_layer.values()), "rows_read": sum(v["rows_read"] for v in per_layer.values()),
+            "wells_carried": len(rows), "confidential_rows_counted_not_carried": "the layers carry no Confidential field",
+            "county_filled_by_position": sum(1 for r in rows if r.get("county_by_position")),
+            "dropped_fields": HPWD_DROP, "fields_not_mapped": sorted(unmapped), "state_well_number_notes": dict(swn_notes),
+            "units": "not stated by the service; the field names imply feet (TotalDepth, BaseDepth, BaseElevation)",
+            "carries_no_volume": "no permitted-volume, pumped-volume or rate field; a permit type and status say a well is permitted, never how much it may pump",
+            "register_layers": "the District's public map draws two layers, 'Permitted/Registered' and 'All Others'; the layer names are the District's own and their meaning beyond the names is not stated — a row keeps the layer it came from",
+            "retrieved": _dt.date.today().isoformat()}
+    return rows, meta
+
+
+READERS = {"mpgcd": mpgcd, "prairielands": prairielands, "kinney": kinney, "high_plains": hpwd_register}
 
 
 def rollups(rows: list[dict]) -> list[dict]:

@@ -643,6 +643,28 @@ None of the other twenty-two Halff-hosted public services carries a unit or
 permit layer; the ones that do (Gonzales's "Permitted Wells", UBCWCID's
 permits) sit on services with no public page and are not read.
 
+## High Plains UWCD, read from its own server in full (2026-09-22, later)
+
+Batch 7 read High Plains UWCD's observation wells from its own ArcGIS
+server (gis.hpwd.org) and kept only COUNTS from its well inventory. The
+District's public map (map.hpwd.org, linked from hpwd.org) draws more from
+that server, and this batch reads it:
+
+| what | rows | store | what is carried | what is dropped |
+|---|---|---|---|---|
+| the register, as the map draws it ("Permitted/Registered" 80,109; "All Others" 22,568) | 102,677 | `district_well_registers.json.gz`, source `high_plains` | permit type (Permitted 79,844; Registered 183; Cancelled 3; the rest unset), status (Current 79,843; Voided 6,553; Cancelled 4,245), use (Irrigation 72,765), aquifer, county, total depth, the base of the aquifer at the well (depth and elevation), the layer a row came from, whether a document is on file, the District's specific-capacity and well-log flags as filed | WellID, DistrictNumber, PermitNumber |
+| the water-level history behind the map (WebMapWaterLevels: 1,366 wells, 17,469 measurements, 1976 to date) | 15,453 readings joined | `district_water_levels.json`, source `hpwd_water_level_history` | one depth to water a year per well, merged into the observation rows by state well number (1,736 years added to wells the observation layer carries; 67 history-only wells with 170 readings; 1,732 same-year duplicate rows in the table counted, the first kept), the method and status left as the codes the service prints | WellID once joined; measurements for wells the public layer does not draw, counted |
+| the 2026 aquifer atlas and the Dockum study | 1,215 lines; 274 tests; 260 samples | `district_aquifer_atlas.json` | see the coverage document | the contour template's name, telephone and technician |
+
+The register clause now says, for a Lubbock parcel, which of the
+District's wells lie within a mile, that they are permitted and current,
+and Lubbock County's whole register; the levels clause reaches back to
+1987 for the county's median change where the history table carries it.
+None of it is a volume: the register carries no permitted or pumped
+quantity, and the batch-7 inventory count (90,901) differs from the map's
+two layers (102,677) because they are different views of the District's
+database, a difference recorded rather than reconciled.
+
 ## Not done
 
 - **Reading the remaining production reports.** Seven districts' reports or

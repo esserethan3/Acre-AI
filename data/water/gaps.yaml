@@ -222,15 +222,20 @@ datasets:
     state: PARTIAL
     gap: acquisition
     why: >
-      8 counties hold a well in a district's own groundwater-quality sampling network: Panhandle GCD's 305
-      wells, three two-year rounds, on the public feature service behind its Public Map. No other district's
-      sampling network has been found published as a layer; TWDB's GWDB chemistry (gwdb_chemistry, 254
+      12 counties hold a well in a district's own groundwater-quality sampling — Panhandle GCD's 305-well
+      network, three two-year rounds, on the public feature service behind its Public Map (8 counties), and
+      Evergreen UWCD's laboratory samples as the tables in its 2022, 2023 and 2024 annual reports print them
+      (batch 42 — 34 samples at 34 wells under the District's own ids, 12 to 19 constituents and pH, a value
+      below the laboratory's reporting limit kept as that limit; only the 2024 table's ten wells positioned;
+      Atascosa, Frio, Karnes and Wilson; the 2025 study printed as figures, refused). No other district's
+      sampling has been found published as a layer or a table; TWDB's GWDB chemistry (gwdb_chemistry, 254
       counties) is the statewide record and this column is the districts' own recent sampling beside it.
     next: >
       Look for a water-quality layer on each district's Halff GMS service and public map as the registers
       are read (the Halff folders listed so far carry Wells, Meters, RainGauges and Head layers and no
-      quality layer); ask the districts whose management plans describe a sampling programme for the
-      results through the request queue.
+      quality layer); read the sample tables in the other annual reports the production-report registry
+      holds where they print a well id and no name; ask the districts whose management plans describe a
+      sampling programme for the results through the request queue.
   subsidence_gnss:       {state: NOT_APPLICABLE, why: "the GNSS network is operated inside the Houston-Galveston and Fort Bend subsidence districts; elsewhere nobody measures it"}
   water_districts:       {state: NOT_APPLICABLE, why: "a district exists where one was created; 75 counties have created none. Rendered on the water-system line since 2026-09-18 as an AUTHORITY that may already have built infrastructure, never as a service commitment."}
   water_districts_active: {state: NOT_APPLICABLE, why: "1,990 of the 2,765 are active, and the clause carries the active count beside the total because a dissolved district cannot serve anybody"}

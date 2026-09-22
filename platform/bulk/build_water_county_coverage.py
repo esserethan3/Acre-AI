@@ -65,7 +65,7 @@ DATASETS = (   # key, label, store file, how the county is found
     ("usgs_spring_measurements", "registered springs USGS has measured on a visit (field discharge measurements 1894 on — a visit's reading, not the gauged springs' daily record)", "usgs_spring_measurements.json.gz", "USGS county field, else point"),
     ("subsidence_gnss", "GNSS monuments with a measured subsidence rate", "subsidence.json", "point"),
     ("district_register_wells", "wells on a district's own published register (High Plains UWCD from its own server; 23 districts on the Halff GMS server, Middle Pecos among them; a consultant's Prairielands subset; Kinney's monitoring points)", "district_well_registers.json.gz", "county field, else point"),
-    ("district_wq_wells", "wells in a district's own water-quality sampling network (Panhandle GCD)", "district_water_quality.json", "county field, else point"),
+    ("district_wq_wells", "wells in a district's own water-quality sampling network (Panhandle GCD) or its published sample tables (Evergreen UWCD)", "district_water_quality.json", "county field, else point"),
     ("district_level_wells", "wells with a water-level series in a district's OWN monitoring network (the networks the districts publish "
      "through public services, pages and sheets: High Plains, Panhandle, Middle Pecos, Mid-East Texas, South Plains, Hickory, "
      "Headwaters, Brazos Valley, Coastal Plains, Clearwater, Panola County, Southeast Texas, Post Oak Savannah, Sutton County, Sandy Land, Evergreen) — the district's readings, kept apart from TWDB's GWDB", "district_water_levels.json", "county field, else the well's position"),

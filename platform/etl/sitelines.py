@@ -2520,12 +2520,13 @@ def usgs_groundwater_line(r: dict) -> str | None:
     # The district's own well register or monitoring network within a mile
     # (districtregisters.py: which wells and what for, never how much), and
     # the district's own quality-monitoring well within 10 km with what its
-    # last sample found (districtquality.py).
+    # last sample found (districtquality.py) — or, where the district prints
+    # its samples without positions, the county's roll-up for a parcel in it.
     extra += districtregisters.clause(lat, lon)
     # The district's own drilling-permit register within a mile, where it
     # publishes one (districtunits.py: what was applied for, never how much).
     extra += districtunits.permit_clause(lat, lon)
-    extra += districtquality.clause(lat, lon)
+    extra += districtquality.clause(lat, lon, r.get("parcel.gcd"), r.get("parcel.county"))
     if not extra:
         return base
     return (base or "") + extra

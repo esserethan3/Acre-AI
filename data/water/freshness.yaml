@@ -407,6 +407,12 @@ stores:
     basis: observed
     recheck_days: 90
     builder: "python3 platform/bulk/build_spring_flow.py"
+  usgs_spring_measurements.json.gz:
+    source: USGS Water Data OGC API — field-measurements (discharge at every Texas SP site), latest-field-measurements as a check, monitoring-locations for the site attributes
+    source_cadence: "per visit; a reading is added when USGS processes it and provisional readings are revised on approval"
+    basis: observed
+    recheck_days: 90
+    builder: "python3 platform/bulk/build_usgs_spring_measurements.py"
   flow_stats.json:
     source: USGS daily statistics service
     source_cadence: "recomputed as the period of record grows"

@@ -61,6 +61,7 @@ DATASETS = (   # key, label, store file, how the county is found
     ("wqp_measured", "portal stations with a screened measurement", "wqp_results.json via wqp_stations", "county field"),
     ("flow_sites", "gauges and springs with flow statistics", "flow_stats.json", "point"),
     ("spring_flow_sites", "springs with a USGS daily discharge record (the record itself — daily means back to 1927 at Comal Springs — not the day-of-year climatology in flow_stats)", "spring_flow.json.gz", "point"),
+    ("usgs_spring_measurements", "registered springs USGS has measured on a visit (field discharge measurements 1894 on — a visit's reading, not the gauged springs' daily record)", "usgs_spring_measurements.json.gz", "USGS county field, else point"),
     ("subsidence_gnss", "GNSS monuments with a measured subsidence rate", "subsidence.json", "point"),
     ("district_register_wells", "wells on a district's own published register (High Plains UWCD from its own server; 23 districts on the Halff GMS server, Middle Pecos among them; a consultant's Prairielands subset; Kinney's monitoring points)", "district_well_registers.json.gz", "county field, else point"),
     ("district_wq_wells", "wells in a district's own water-quality sampling network (Panhandle GCD)", "district_water_quality.json", "county field, else point"),
@@ -413,6 +414,9 @@ def count(cs: Counties) -> tuple[dict, dict]:
     d = _load("spring_flow.json.gz")
     for site in (d or {}).get("sites") or []:
         add("spring_flow_sites", cs.named(site.get("county")) or cs.at(site.get("lat"), site.get("lon")))
+    d = _load("usgs_spring_measurements.json.gz")
+    for site in (d or {}).get("sites") or []:
+        add("usgs_spring_measurements", cs.named(site.get("county")) or cs.at(site.get("lat"), site.get("lon")))
     d = _load("subsidence.json")
     for st in (d or {}).get("stations") or []:
         add("subsidence_gnss", cs.at(st.get("lat"), st.get("lon")))

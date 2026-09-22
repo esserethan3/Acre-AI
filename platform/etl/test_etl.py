@@ -10353,6 +10353,99 @@ if os.path.exists(_dlh):
           and "current_spell" not in _ncsp and _ncsp["low_in_drought_of_record"] is None and _ncsp["low_in_2011"] is None,
           "spi_series counts spells and shares from -1 (McKee's moderately dry): two spells (March–April, June–August), the longest with its low, no current spell, no 1950s or 2011 months in a one-year fixture")
 
+    # Batch 32: USGS's field discharge measurements at every Texas spring site — the readings its staff took on visits, 1894 on, for all but the gauged springs the only discharge USGS has published.
+    import gzip as _gz32
+    import springmeasure as _spm
+    import springs as _spr32
+    import build_usgs_spring_measurements as _bsm
+    with _gz32.open(os.path.join(_REPO, "data", "water", "usgs_spring_measurements.json.gz"), "rt", encoding="utf-8") as _fh32:
+        _smd = json.load(_fh32)
+    _smm, _sms = _smd["meta"], _smd["sites"]
+    _smby = {x["no"]: x for x in _sms}
+    _smc = _smm["counts"]
+    _smreg = {s["no"] for s in _spr32._load()["springs"]}
+    check(_smc["measurements"] == sum(x["summary"]["n"] for x in _sms) == 11528 and _smc["sites_measured"] == len(_sms) == 1124 and _smc["sites_registered"] == 2149
+          and len(_smm["unmeasured_sites"]) == _smc["sites_unmeasured"] == 1025 and _smc["sites_measured"] + _smc["sites_unmeasured"] == _smc["sites_registered"]
+          and _smc["counties_with_a_measured_spring"] == len({x["county"] for x in _sms if x["county"]}) == 85 and _smm["period"] == ["1894-01-01", "2026-09-17"]
+          and _smc["zero_observations"] == sum(x["summary"]["zero_observations"] for x in _sms) == 872 and _smc["observed_zero_flow_procedure"] == 129 and _smc["flagged"] == 2 and _smc["duplicate_ids_dropped"] == 0
+          and _smc["sites_with_one_reading"] == 896 and _smc["sites_with_10_or_more"] == 38 and _smc["sites_with_a_reading_since_2020"] == 18
+          and sum(_smc["by_rating"].values()) == sum(_smc["by_decade"].values()) == sum(_smc["by_procedure"].values()) == _smc["measurements"]
+          and _smm["checks"]["latest_collection_agrees_with_newest_reading"] == 1124 and _smm["checks"]["latest_collection_disagrees"] == 0 and _smm["pages_read"] == 2
+          and "not a continuous record" in _smm["is_not"] and _smm["retention"].startswith("none needed") and "OGC API" in _smm["publisher"] and "next link" in _smm["public_evidence"],
+          f"the spring-measurements store: {_smc['measurements']:,} USGS field discharge readings at {_smc['sites_measured']:,} of {_smc['sites_registered']:,} registered Texas spring sites (85 counties) 1894–2026, every site's latest reading agreeing with the latest-measurements collection, 896 sites a single visit")
+    check([x["no"] for x in _sms] == sorted(x["no"] for x in _sms) and all(x["no"] in _smreg for x in _sms) and all(n in _smreg for n in _smm["unmeasured_sites"]) and not (set(_smm["unmeasured_sites"]) & set(_smby))
+          and all(len({len(x["measurements"][c]) for c in _smm["columns"]} | {x["summary"]["n"]}) == 1 for x in _sms) and all(x["measurements"]["dates"] == sorted(x["measurements"]["dates"]) for x in _sms)
+          and all(x["measurements"]["ids"][i] != x["measurements"]["ids"][i - 1] for x in _sms for i in range(1, x["summary"]["n"])) and len({i for x in _sms for i in x["measurements"]["ids"]}) == _smc["measurements"]
+          and set(r for x in _sms for r in x["measurements"]["rated"]) <= set(_smm["legend"]["rated"]) and set(a for x in _sms for a in x["measurements"]["approval"]) <= {"A", "P"}
+          and all(x["summary"]["in_statistics"] + len(x["summary"]["flagged"]) == x["summary"]["n"] for x in _sms) and all(x["time_zone"] == "CST" for x in _sms)
+          and sum(1 for x in _sms for t in x["measurements"]["times"] if t) < _smc["measurements"] and all((t is None) == (x["measurements"]["dates"][i] == x["measurements"]["dates"][i]) or t for x in _sms for i, t in enumerate(x["measurements"]["times"])),
+          "  every measured and unmeasured site is in the springs register and no site is both; arrays aligned, dates sorted, measurement ids unique across the store, ratings and approvals within the legend, flagged + in-statistics = n, a date-only reading carries no time")
+    _smfl = {x["no"]: x["summary"]["flagged"] for x in _sms if x["summary"]["flagged"]}
+    check(_smfl == {"294300098080001": [{"date": "1967-11-17", "cfs": 579000.0, "why": "above 10,000 cfs — beyond any Texas spring"}], "295542098221101": [{"date": "1943-10-07", "cfs": -1340.0, "why": "below zero — not a discharge"}]}
+          and 579000.0 in _smby["294300098080001"]["measurements"]["cfs"] and -1340.0 in _smby["295542098221101"]["measurements"]["cfs"] and _smby["294300098080001"]["summary"]["in_statistics"] == 0 and "median_cfs" not in _smby["294300098080001"]["summary"]
+          and all(0 <= v <= _bsm.IMPLAUSIBLE_CFS for x in _sms for v, keep in zip(x["measurements"]["cfs"], [True] * x["summary"]["n"]) if not any(f["cfs"] == v for f in x["summary"]["flagged"])),
+          "  the two values outside any spring's range (579,000 cfs; −1,340 cfs) stay in the arrays as USGS prints them, are named in their sites' flagged lists and are the only values outside 0–10,000 cfs; a site with nothing else carries no median")
+    _smba, _smph, _smhu, _smco = _smby["08155500"]["summary"], _smby["08425500"]["summary"], _smby["08168000"]["summary"], _smby["08168710"]["summary"]
+    check(_smby["08155500"]["name"].startswith("Barton Spgs") and _smby["08155500"]["county"] == "Travis" and _smba["n"] == 700 and _smba["from"] == "1894-01-01" and _smba["to"] == "2026-08-28" and _smba["years"] == 95
+          and _smba["latest"] == {"date": "2026-08-28", "cfs": 20.3, "rated": "F", "procedure": "Mid-section", "approval": "P"} and _smba["median_cfs"] == 42.8 and _smba["min"] == {"cfs": 0.3, "date": "1964-05-09"} and _smba["max"] == {"cfs": 145.0, "date": "1992-05-12"}
+          and _smba["zero_observations"] == 0 and _smba["provisional"] == 1 and _smby["08155500"]["agencies_other_than_usgs"] == {"692": "TX071"}
+          and _smph["n"] == 886 and _smph["zero_observations"] == 94 and _smph["zero_span"] == ["1952-05-20", "2020-08-25"] and _smph["latest"]["cfs"] == 0.0 and _smph["latest"]["procedure"] == "Observed Zero Flow" and _smph["latest"]["rated"] == "E" and _smph["max"] == {"cfs": 69.5, "date": "1991-08-15"}
+          and _smhu["n"] == 1271 and _smhu["from"] == "1924-08-31" and _smhu["to"] == "2026-09-08" and _smco["n"] == 85 and _smco["from"] == "1895-12-20" and _smco["to"] == "1928-09-17" and _smco["median_cfs"] == 318.0 and _smco["by_decade"] == {"1890": 6, "1900": 12, "1910": 5, "1920": 62}
+          and max(_sms, key=lambda x: x["summary"]["n"])["no"] == "08168000",
+          "  Barton Springs: 700 visits since 1894-01-01, the latest 20.3 cfs (fair, mid-section, provisional), the median 42.8 cfs, the 1964 low; Phantom Lake Spring's 94 no-flow visits 1952–2020 and its latest one; Hueco Springs the most-visited (1,271 since 1924); Comal Springs' 85 visits 1895–1928 before its daily record")
+    _smrd = _smm.get("retrieved") or "undated"
+    _smcb = _spm.clause(30.264, -97.771, "08155500")
+    check(_smcb.startswith("; USGS's own visits to this spring: 700 field measurements 1894-01-01 to 2026-08-28 (95 years); the latest 20.3 cfs on 2026-08-28 (rated fair by USGS, by the mid-section method, provisional); the median reading 42.8 cfs; the lowest 0.30 cfs (1964-05-09) and the highest 145 cfs (1992-05-12) — a discharge measured on a visit, not a continuous record, not a yield, not water at this parcel and nothing about the aquifer under it")
+          and _smcb.endswith(f"(USGS field measurements, read {_smrd})")
+          and _spm.clause(30.93, -103.85, "08425500").startswith("; USGS's own visits to this spring: 886 field measurements 1931-10-17 to 2020-08-25 (83 years); the latest no flow on 2020-08-25 (rated excellent by USGS, no flow observed); the median reading 6.1 cfs; 94 readings of no flow (1952-05-20 to 2020-08-25); the highest 69.5 cfs (1991-08-15)")
+          and _spm.clause(29.71, -98.13, "294248098081201").startswith("; no USGS field measurement at this spring; the nearest spring USGS has measured is Comal Spgs at New Braunfels, TX (site 08168710, Comal County), 0.5 mi away: 85 field measurements 1895-12-20 to 1928-09-17 (18 years); the latest 269 cfs on 1928-09-17; the median reading 318 cfs")
+          and "; 8 other measured springs within 10 mi — a discharge measured on a visit" in _spm.clause(29.71, -98.13, "294248098081201") and _spm.nearest(29.7167, -98.1333)["site"]["no"] != "294300098080001"
+          and _spm.clause(29.7167, -98.1333, "294300098080001") == f"; USGS's own visits to this spring: one published value only, 579,000 cfs on 1967-11-17 — outside any spring's range, kept as USGS prints it and not read as a discharge (USGS field measurements, read {_smrd})"
+          and _spm.clause(35.2, -101.8) == "" and _spm.clause(35.2, -101.8, "08151850") == "" and _spm.clause(35.2, -101.8, "07307700").startswith("; USGS's own visits to this spring: 189 field measurements 1937-01-01 to 1994-01-27 (52 years)") and _spm.clause(None, None) == "" and _spm.record("nope") is None,
+          "  the clause: Barton's own visits with USGS's rating and procedure; Phantom Lake's no-flow latest; a spring without a reading names the nearest measured one (Comal Springs, 0.5 mi) and never the site whose only value is the impossible 579,000 cfs; that site's own clause says so; the Panhandle is silent for a point and for an unmeasured registered spring, while a measured spring named by number speaks wherever the point lies (Roaring Springs' 189 visits)")
+    _smkl = _slg.LINES["springs"]({"location.lat": 30.05, "location.lon": -99.15, "parcel.gcd": "Headwaters GCD"}) or ""
+    _smbl = _slg.LINES["springs"]({"location.lat": 30.264, "location.lon": -97.771}) or ""
+    check("; no USGS field measurement at this spring; the nearest spring USGS has measured is RJ-69-07-201 (site 295939099101801, Kerr County), 4.1 mi away: one field measurement, 0.03 cfs on 1966-09-15 (estimated) — a single visit; 18 other measured springs within 10 mi" in _smkl
+          and "whether it flows today is unread, though the visits above say what USGS found when it came, and it says nothing about water under this parcel" in _smkl and _smkl.index("nearest spring USGS has measured") < _smkl.index(" — a registered point")
+          and "; USGS's own visits to this spring: 700 field measurements" in _smbl and _smbl.index("USGS's own visits") < _smbl.index(" — a registered point") < _smbl.index("this spring's own USGS daily discharge record")
+          and "though the record above says what it has done" in _smbl and _slg.LINES["springs"]({"location.lat": 35.2, "location.lon": -101.8}) == "no USGS-registered spring within 6 mi of the centroid (NWIS site list, read 2026-09-15) — a statement about the register, not about water here",
+          "  the springs line: a Kerrville point's registered spring has no reading, so the nearest measured spring (a single 1966 visit) is named before the closing sentence, which now says the visits speak; Barton's visits sit between its day-of-year record and its daily record; Amarillo's line is unchanged")
+    # Batch 32 fixtures: the local-date rule, a fold with a repeated id, a zero under its procedure, a negative and an impossible value flagged, a provisional reading, another unit refused, the renderer's words.
+    check(_bsm.local_when("1986-07-17T05:00:00+00:00", "America/Chicago") == ("1986-07-17", None) and _bsm.local_when("1947-06-05T06:00:00+00:00", "America/Chicago") == ("1947-06-05", None)
+          and _bsm.local_when("2019-04-10T00:25:19+00:00", "America/Chicago") == ("2019-04-09", "19:25") and _bsm.local_when("1945-07-23T20:15:00+00:00", "America/Chicago") == ("1945-07-23", "15:15")
+          and _bsm.local_when("2019-01-10T20:15:00+00:00", "America/Chicago") == ("2019-01-10", "14:15") and _bsm.local_when("2019-07-04T07:00:00+00:00", "America/Denver") == ("2019-07-04", None)
+          and _bsm.local_when("2019-07-04T07:30:00+00:00", "America/Denver") == ("2019-07-04", "01:30"),
+          "local_when: a stamp at midnight on the zone's standard or daylight clock is a date only (the stamp's own date); other stamps convert with daylight saving by the tz database (19:25 CDT the evening before, 15:15 in 1945's war time, 14:15 CST, 01:30 MDT)")
+    def _smf(i, t, v, rated="Good", proc="Mid-section", appr="Approved", agency="USGS", unit="ft^3/s", parm="00060"):
+        return {"id": f"id-{i}", "properties": {"time": t, "value": str(v), "measurement_rated": rated, "observing_procedure": proc, "approval_status": appr, "measuring_agency": agency, "unit_of_measure": unit, "parameter_code": parm, "monitoring_location_id": "USGS-1"}}
+    _smx = _bsm.fold([_smf(1, "1990-05-02T05:00:00+00:00", 12.5), _smf(2, "1985-01-15T06:00:00+00:00", 0, "Excellent", "Observed Zero Flow"), _smf(2, "1985-01-15T06:00:00+00:00", 0, "Excellent", "Observed Zero Flow"),
+                      _smf(3, "2001-08-09T00:30:00+00:00", -4, "Unspecified", "None"), _smf(4, "2024-03-03T15:00:00+00:00", 3.25, "Fair", "Estimated", "Provisional"), _smf(5, "1999-11-11T06:00:00+00:00", 20000, "Poor", "Unspecified", agency="TX011")])
+    _smxs, _smxa = _smx["summary"], _smx["measurements"]
+    check(_smxa["dates"] == ["1985-01-15", "1990-05-02", "1999-11-11", "2001-08-08", "2024-03-03"] and _smxa["times"] == [None, None, None, "19:30", "09:00"] and _smxa["cfs"] == [0.0, 12.5, 20000.0, -4.0, 3.25]
+          and _smxa["rated"] == ["E", "G", "P", "U", "F"] and _smxa["procedure"] == ["Observed Zero Flow", "Mid-section", "Unspecified", None, "Estimated"] and _smxa["approval"] == ["A", "A", "A", "A", "P"] and _smxa["ids"] == ["id-2", "id-1", "id-5", "id-3", "id-4"]
+          and _smxs["n"] == 5 and _smxs["duplicate_ids_dropped"] == 1 and _smxs["in_statistics"] == 3 and [f["cfs"] for f in _smxs["flagged"]] == [20000.0, -4.0] and _smxs["flagged"][1]["why"] == "below zero — not a discharge"
+          and _smxs["median_cfs"] == 3.25 and _smxs["min"] == {"cfs": 0.0, "date": "1985-01-15"} and _smxs["max"] == {"cfs": 12.5, "date": "1990-05-02"} and _smxs["zero_observations"] == 1 and _smxs["observed_zero_flow_procedure"] == 1
+          and _smxs["estimated"] == 1 and _smxs["provisional"] == 1 and _smxs["latest"] == {"date": "2024-03-03", "cfs": 3.25, "rated": "F", "procedure": "Estimated", "approval": "P"} and _smxs["years"] == 5
+          and _smxs["by_decade"] == {"1980": 1, "1990": 2, "2000": 1, "2020": 1} and _smxs["zero_span"] == ["1985-01-15", "1985-01-15"] and _smx["agencies_other_than_usgs"] == {2: "TX011"},
+          "fold on fixture features: sorted by time, a repeated id counted once, the local-date rule applied, a zero kept with its procedure, a negative and an impossible value flagged and left out of the median/low/high, USGS's rating letters, a provisional reading, another agency's reading indexed")
+    try:
+        _bsm.fold([_smf(9, "1990-05-02T05:00:00+00:00", 1, unit="gal/min")])
+        _smerr = False
+    except ValueError:
+        _smerr = True
+    _smempty = _bsm.fold([])
+    check(_smerr and _smempty["summary"]["n"] == 0 and _smempty["summary"]["latest"] is None and "median_cfs" not in _smempty["summary"] and _smempty["measurements"]["dates"] == [],
+          "  a reading in another unit is refused, never converted; no features give an empty record, not a crash")
+    _smsyn = {"summary": {"n": 3, "from": "1950-01-01", "to": "1970-06-01", "years": 3, "latest": {"date": "1970-06-01", "cfs": 0.0, "rated": "U", "procedure": "Observed Zero Flow", "approval": "A"}, "median_cfs": 2.5,
+                          "min": {"cfs": 0.0, "date": "1970-06-01"}, "max": {"cfs": 5.0, "date": "1950-01-01"}, "zero_observations": 1, "zero_span": ["1970-06-01", "1970-06-01"], "flagged": [], "in_statistics": 3}}
+    check(_spm.describe(_smsyn) == "3 field measurements 1950-01-01 to 1970-06-01 (3 years); the latest no flow on 1970-06-01 (no flow observed); the median reading 2.5 cfs; 1 reading of no flow (1970-06-01); the highest 5 cfs (1950-01-01)"
+          and _spm.describe({"summary": {"n": 1, "latest": {"date": "1973-05-11", "cfs": 0.33, "rated": "G", "procedure": "Estimated", "approval": "A"}, "in_statistics": 1, "flagged": []}}) == "one field measurement, 0.33 cfs on 1973-05-11 (rated good by USGS, estimated) — a single visit"
+          and _spm.describe({"summary": {"n": 1, "latest": {"date": "1937-02-25", "cfs": 0.0, "rated": "U", "procedure": None, "approval": "A"}, "in_statistics": 1, "flagged": []}}) == "one field measurement, no flow on 1937-02-25 — a single visit that found no flow"
+          and _spm.describe({"summary": {"n": 2, "from": "1960-01-01", "to": "1961-01-01", "years": 2, "latest": {"date": "1961-01-01", "cfs": 4.0, "rated": "P", "procedure": "Acoustic Doppler Current Profiler", "approval": "A"}, "median_cfs": 4.0, "min": {"cfs": 4.0, "date": "1960-01-01"}, "max": {"cfs": 4.0, "date": "1961-01-01"},
+                                         "zero_observations": 0, "flagged": [{"date": "1962-01-01", "cfs": 50000.0, "why": "x"}], "in_statistics": 2}})
+          == "2 field measurements 1960-01-01 to 1961-01-01 (2 years); the latest 4 cfs on 1961-01-01 (rated poor by USGS, by acoustic Doppler current profiler); the median reading 4 cfs; the lowest 4 cfs (1960-01-01) and the highest 4 cfs (1961-01-01); 1 published value outside any spring's range (50,000 cfs on 1962-01-01) kept as USGS prints it and left out of these statistics",
+          "  describe on synthetic summaries: a no-flow latest under its procedure, a single visit with USGS's rating, a single visit of no flow, a flagged value named beside the statistics it is left out of")
+
 # ---------------------------------------------------------------- district well registers and monitoring networks: three publications named for what they are
 print("\ndistrict well registers: Middle Pecos's own register decoded by its own layers, a consultant's subset and a DRAFT network named as such, owners dropped, confidential rows counted")
 import districtregisters as _drg

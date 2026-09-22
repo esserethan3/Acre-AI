@@ -61,6 +61,14 @@ READERS (each names its layout and the years it can read):
                   exempt estimate; the public-supply subset as a use figure.
   panhandle       Panhandle GCD (8 counties): performance standard 1.1 A's
                   metered volume — printed in one report of ten.
+  north_plains    North Plains GCD (8 Panhandle counties): the county
+                  production table in its Annual Management Plan Progress
+                  Reports (Table 1, a five-year window in each) and the report
+                  year's county production in 'Production compared to MAG',
+                  read through npgcd_reports; 2013–2023 from the 2017, 2019,
+                  2021, 2022 and 2023 reports, the others printing the table as
+                  a picture — the one district read BY COUNTY (scope 'county'),
+                  each row the District's part of that county.
 """
 from __future__ import annotations
 
@@ -1020,6 +1028,67 @@ COUNTIES[CC] = ["Kendall"]
 COUNTY_NOTE[CC] = COUNTY_NOTE[CW]
 
 
+# ---------------------------------------------------------------- North Plains GCD (eight Panhandle counties): the county production tables in its annual reports
+NP = "North Plains Groundwater Conservation District"
+NP_COUNTIES = ["Dallam", "Hansford", "Hartley", "Hutchinson", "Lipscomb", "Moore", "Ochiltree", "Sherman"]
+NP_METHOD = "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)"
+COUNTIES[NP] = NP_COUNTIES
+COUNTY_NOTE[NP] = ("the District is all of Dallam, Hansford, Lipscomb, Ochiltree and Sherman counties and parts of Hartley, Hutchinson and Moore; its reports "
+                   "print production BY COUNTY, so a county row is the District's part of that county — not the county's whole, and not any parcel's share")
+
+
+def _np_obs(key: str, year: int, value: float, src: dict, report_year: int) -> dict:
+    if key in NP_COUNTIES:
+        scope, cat, kind = "county", key, "county"
+    elif key in ("West", "East"):
+        scope, cat, kind = "management zone", f"{key} Management Area", "zone"
+    else:
+        scope, cat, kind = "district", "TOTAL", "total"
+    return obs(NP, year, scope, cat, "reported_production_af", value, NP_METHOD, "acre-feet", src, stated_in_report_year=report_year, row_kind=kind)
+
+
+def read_north_plains() -> tuple[list[dict], list[dict], list[str]]:
+    """North Plains GCD (Dallam, Hansford, Hartley, Hutchinson, Lipscomb, Moore, Ochiltree and Sherman counties) prints in
+    each Annual Management Plan Progress Report the groundwater production reported to it BY COUNTY, in acre-feet: Table 1,
+    a five-year window (each report reprinting the four years before its own) with the District's West and East management
+    areas and the District total, and — in 'Production compared to MAG' — the report year's production by county again,
+    beside the modeled available groundwater. Read through npgcd_reports (every report fetched once, a spread split at its
+    gutter, a table printed as a picture refused with that reason). A county row is the District's part of that county:
+    the District is all of five counties and parts of Hartley, Hutchinson and Moore. A year printed in two reports is
+    compared by the store's canonical rule (the later report's figure kept, an earlier one that differs by an acre-foot or
+    more kept beside it as a restatement)."""
+    import npgcd_reports  # noqa: PLC0415
+    out, used, notes = [], [], []
+    for rep in npgcd_reports.read_all():
+        yr = rep["report_year"]
+        base = {"url": rep["url"], "title": f"{yr} Annual Report (Annual Management Plan Progress Report)", "doc_id": None, "sha256": rep["sha256"],
+                "pdf_created": None, "retrieved": TODAY, "linked_from": rep["linked_from"], "linked_as": rep["linked_as"]}
+        t = rep["tables"]
+        read_here = []
+        if t["production"]:
+            p = t["production"]
+            for key, byyear in p["rows"].items():
+                for y, v in byyear.items():
+                    out.append(_np_obs(key, y, v, {**base, "page": p["page"], "table": p["title"]}, yr))
+            read_here.append(f"{p['title']} ({p['years'][0]}–{p['years'][-1]}, {len(p['rows'])} rows)")
+            if p["rows_with_the_wrong_cell_count"]:
+                notes.append(f"{yr}: Table 1 rows refused for the wrong cell count: {p['rows_with_the_wrong_cell_count']}")
+        if t["mag"] and t["mag"].get("production_year"):
+            m = t["mag"]
+            for key, row in m["rows"].items():
+                out.append(_np_obs(key, m["production_year"], row["production_af"], {**base, "page": m["page"], "table": m["title"]}, yr))
+            read_here.append(f"{m['title']} ({m['production_year']} production, {len(m['rows'])} rows)")
+        refused = [n for n in rep["notes"] if "production" in n.lower() or "none of the five" in n]
+        if not read_here and not refused:
+            # A report whose text layer prints neither Table 1's title nor the MAG table's (2024: its tables are pictures).
+            refused = [f"{yr}: the text layer prints neither the production table's title nor the 'Production compared to MAG' table's (the report's tables are pictures)"]
+        notes.extend(refused)
+        used.append({"report_year": yr, "url": rep["url"], "linked_from": rep["linked_from"], "linked_as": rep["linked_as"], "sha256": rep["sha256"], "pages": rep["pages"], "bytes": rep["bytes"],
+                     "tables_read": read_here, "refused": refused})
+    notes.append("the West and East rows are the District's two management areas as it prints them ('West'/'East', 'GMA-West'/'GMA-East' from 2022); a county row is the District's part of that county")
+    return out, used, notes
+
+
 def canonical(observations: list[dict]) -> tuple[list[dict], list[dict]]:
     """One value per (district, year, scope, category, measure): the LATEST
     statement wins, and every earlier statement that differs is kept as a
@@ -1045,7 +1114,7 @@ def canonical(observations: list[dict]) -> tuple[list[dict], list[dict]]:
 
 def build(only: str | None = None) -> dict:
     readers = {CW: read_clearwater, CP: read_coastal_plains, PAN: read_panola, PRA: read_prairielands, EVG: read_evergreen, PGCD: read_panhandle, MP: read_middle_pecos, NT: read_northern_trinity, RV: read_reeves,
-               HW: read_headwaters, CC: read_cow_creek}
+               HW: read_headwaters, CC: read_cow_creek, NP: read_north_plains}
     all_obs, districts = [], {}
     for name, fn in readers.items():
         if only and only.lower() not in name.lower():
@@ -1063,7 +1132,7 @@ def build(only: str | None = None) -> dict:
             "measures": sorted({o["measure"] for o in canon}),
             "kept_apart": ["permitted_af vs reported_production_af vs estimated_exempt_use_af vs permits_approved_af (volumes allotted under a year's new approvals, an allocation — Reeves)", "district total vs aquifer/use subtotal (row_kind, scope)",
                            "calendar year as the source states it", "reported (metered) vs estimated (per-capita factor)",
-                           "a restated year keeps both figures with their reports"],
+                           "a restated year keeps both figures with their reports", "a county row (scope 'county', North Plains) is the District's part of that county, never the county's whole"],
             "is_not": "a district's reported production is not any parcel's share, not water available to a buyer, not sustainable yield, "
                       "and a permitted volume is not a pumped one; where a year's production sits under its permitted total that is a "
                       "fact about permits and reports, not about unused water",

@@ -186,9 +186,10 @@ DATASETS = (   # key, label, store file, how the county is found
      "eaa_permits.json",
      "the county the Authority's own register records on the permit"),
     ("dfc_district_tracking", "counties whose groundwater district publishes its OWN year-by-year tracking of the "
-     "desired future condition (the DFC figure it applies to its monitor wells, their yearly averages and drawdown "
-     "from the baseline, the MAG it applies and its permitted-plus-exempt demand) — the district's statement beside "
-     "the adopted condition, not a compliance finding", "dfc_district_tracking.json", "the district's own counties"),
+     "desired future condition (Headwaters: the DFC figure it applies to its monitor wells, their yearly averages and drawdown "
+     "from the baseline, the MAG it applies and its permitted-plus-exempt demand; North Plains: county by county, its select "
+     "monitor wells' average depth to water and decline, the saturated thickness and production against the MAG) — the "
+     "district's statement beside the adopted condition, not a compliance finding", "dfc_district_tracking.json", "the district's own counties"),
     ("twdb_recorder_wells", "TWDB's automated water-level recorder wells (Water Data for Texas: hourly readings folded to daily highs; the well's county as the site records it, else its position)", "twdb_recorder_wells.json.gz", "county field, else point"),
     ("district_rainfall_tables", "counties whose groundwater district publishes its OWN rainfall table (Cow Creek GCD's Kendall County table, 1893 on: a NWS station's record to May 2011, then the CoCoRaHS county average) — a county's rainfall context, never rain at a parcel", "district_rainfall.json", "the table's county"),
     ("ghcn_precip_stations", "NOAA GHCN-Daily precipitation stations read here (National Weather Service cooperative and first-order stations whose daily record is current or thirty-plus years long) — a station's observed totals as the county's rainfall context, never rain at a parcel", "ghcn_precip.json.gz", "point"),

@@ -2,27 +2,27 @@
  "meta": {
   "version": "dfc-district-tracking-1",
   "built": "2026-09-22",
-  "publisher": "the groundwater conservation districts themselves (one so far: Headwaters GCD)",
-  "public_evidence": "a PDF linked from the District's own Water Data page (hgcd.org/water-data) under the text 'Download the DFC monitoring well tracking report here.'",
-  "what_this_is": "a district's own year-by-year tracking of its desired future condition: the DFC figure it applies to its monitor wells, the wells' yearly averages and drawdown from the baseline, the modelled available groundwater it applies, and its own comparison of permitted-plus-exempt demand with that MAG",
+  "publisher": "the groundwater conservation districts themselves (Headwaters GCD; North Plains GCD)",
+  "public_evidence": "Headwaters: a PDF linked from the District's own Water Data page (hgcd.org/water-data) under the text 'Download the DFC monitoring well tracking report here.'; North Plains: the Annual Management Plan Progress Reports linked from its Annual Report page (northplainsgcd.org), the 2023 and 2024 editions from Google Drive links on that page",
+  "what_this_is": "a district's own year-by-year tracking of its desired future condition — Headwaters: the DFC figure it applies to its monitor wells, the wells' yearly averages and drawdown from the baseline, the modelled available groundwater it applies, and its own comparison of permitted-plus-exempt demand with that MAG; North Plains: county by county, the average depth to water in its select monitor wells, the average well decline under the label it prints, the five- and ten-year average declines, the estimated saturated thickness and the year's production beside the 2020 MAG with its own percentage",
   "kinds_kept_apart": [
-   "targets (the District's DFC figures, attributed by it to a GAM model scenario)",
-   "observed (yearly monitor-well averages and drawdown from 2008, as printed)",
-   "mag_comparison (the MAG the District applies, its permitted-plus-exempt demand, and 'left to permit' — the District's interpretation)"
+   "targets (the District's DFC figures, attributed by it to a GAM model scenario; for North Plains, GMA 1's adopted condition quoted for the counties it names)",
+   "observed (yearly monitor-well averages and drawdown from 2008, as printed; for North Plains, county averages under the labels printed, each with its report)",
+   "mag_comparison (the MAG the District applies, its permitted-plus-exempt demand, and 'left to permit' — the District's interpretation; for North Plains, production against the 2020 MAG with the District's own percentage)"
   ],
   "units": {
-   "drawdown": "feet, negative = below the 2008 average",
-   "averages": "as printed, no unit labelled on the table; the District's monitor-well sheets print static levels in feet above sea level and these averages fall in that range",
+   "drawdown": "feet, negative = below the 2008 average (Headwaters); feet of average well decline for the labelled year, positive = falling (North Plains)",
+   "averages": "as printed, no unit labelled on the table; the District's monitor-well sheets print static levels in feet above sea level and these averages fall in that range (Headwaters); average depth to water in feet and saturated thickness in feet (North Plains)",
    "mag, demand, left to permit": "acre-feet a year"
   },
   "is_not": [
    "a measurement at any well",
    "a compliance determination for a parcel",
    "a permit, an entitlement or a share of the MAG for a tract",
-   "the adopted condition itself — GMA 9's adopted Trinity condition is in dfc_2021.json; these are the District's own figures beside it"
+   "the adopted condition itself — GMA 9's adopted Trinity condition and GMA 1's Ogallala conditions are in dfc_2021.json; these are the Districts' own figures beside them"
   ],
-  "retention": "district-wide figures only; no well identifier, holder or person appears on the document",
-  "districts": 1
+  "retention": "district-wide and county-wide figures only; no well identifier, holder or person appears on either document",
+  "districts": 2
  },
  "districts": [
   {
@@ -31,6 +31,7 @@
    "counties": [
     "Kerr"
    ],
+   "kind": "district_years",
    "document": {
     "title_as_printed": "HGCD DESIRED FUTURE CONDITIONS TRACKING REPORT 2008 THRU 2025",
     "pdf_title_field": "DFC and MAG Tracking Report FY 2025.xlsx",
@@ -538,6 +539,2557 @@
     "mag_store": "data/mag/mag_2021.csv (GMA 9, Kerr County, Trinity, GAM Run 21-014, four river-basin rows)",
     "production_store": "data/water/district_production.json (Headwaters Groundwater Conservation District: permitted_af by year, estimated_exempt_use_af 2025)",
     "levels_store": "data/water/district_water_levels.json.gz (source hgcd_monitor_wells: the Edwards and Middle Trinity history sheets and the monthly table; the DFC monitor-well averages here are the District's own yearly averages, not recomputed from those sheets)"
+   }
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "gma": 1,
+   "counties": [
+    "Dallam",
+    "Hansford",
+    "Hartley",
+    "Hutchinson",
+    "Lipscomb",
+    "Moore",
+    "Ochiltree",
+    "Sherman"
+   ],
+   "kind": "county_rows",
+   "documents": [
+    {
+     "report_year": 2014,
+     "url": "https://northplainsgcd.org/wp-content/uploads/Annual-Report-2014.pdf",
+     "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+     "linked_as": "the '2014' annual report link",
+     "sha256": "932bc0757a07dca8dd44fdb35578f147d8ba5d75e6ed736f86058cf4b2bab71f",
+     "bytes": 2749996,
+     "pages": 15,
+     "tables_read": [],
+     "refused": [
+      "2014: 'Groundwater Production by County 2007 - 2014 in Acre Feet (Table 1)' on page 5 names 2007–2014 but prints no county row in the text layer (a picture)",
+      "2014: 'Average Depth to Water and Comparisons of Average Declines in Select D' on page 7 prints no county row in the text layer"
+     ],
+     "read_with": "pdftotext -layout",
+     "retrieved": "2026-09-22"
+    },
+    {
+     "report_year": 2015,
+     "url": "https://northplainsgcd.org/wp-content/uploads/Annual-Report-2015-FINAL.pdf",
+     "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+     "linked_as": "the '2015' annual report link",
+     "sha256": "6dc4754b84054859645ebccfc06887816bbafbe5702e67e75bd97c0f67a32195",
+     "bytes": 1967840,
+     "pages": 28,
+     "tables_read": [],
+     "refused": [
+      "2015: 'Groundwater Production by County 2007-2015 (Table 1)' on page 8 names 2007–2015 but prints no county row in the text layer (a picture)",
+      "2015: 'Average Depth to Water and Comparisons of Average Declines in Select D' on page 11 prints no county row in the text layer"
+     ],
+     "read_with": "pdftotext -layout",
+     "retrieved": "2026-09-22"
+    },
+    {
+     "report_year": 2016,
+     "url": "https://northplainsgcd.org/wp-content/uploads/Annual-Report-2016-FINAL-1.pdf",
+     "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+     "linked_as": "the '2016' annual report link",
+     "sha256": "c28a2b7782dbe1531c1de79a3a5dc853b6b8eff60290fa5cd3c43825a959dac0",
+     "bytes": 4511490,
+     "pages": 24,
+     "tables_read": [],
+     "refused": [
+      "2016: 'Groundwater Production by County 2012-2016 (Table 1)' on page 7 names 2012–2016 but prints no county row in the text layer (a picture)",
+      "2016: 'Average Depth to Water and Comparisons of Average Declines in Select D' on page 11 prints no county row in the text layer",
+      "2016: 'Estimated Saturated Thickness by County for 2016 (Table 5)' on page 11 prints no cells in the text layer (a picture)"
+     ],
+     "read_with": "pdftotext -layout",
+     "retrieved": "2026-09-22"
+    },
+    {
+     "report_year": 2017,
+     "url": "https://northplainsgcd.org/wp-content/uploads/New-annual-report17Web.pdf",
+     "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+     "linked_as": "the '2017' annual report link",
+     "sha256": "88e6f2bb911dde78d221bf83bfd46ff107e1c7180e149881e098ba02b7da92b6",
+     "bytes": 1506962,
+     "pages": 13,
+     "tables_read": [
+      "production",
+      "declines",
+      "thickness"
+     ],
+     "refused": [],
+     "read_with": "pdftotext -layout",
+     "retrieved": "2026-09-22"
+    },
+    {
+     "report_year": 2018,
+     "url": "https://northplainsgcd.org/wp-content/uploads/01-New-annual-report18-WEB.pdf",
+     "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+     "linked_as": "the '2018' annual report link",
+     "sha256": "e6520be75656532b5558fd9a10f58fb99a994f8ec4f3762cd18c64eb1131c920",
+     "bytes": 3949734,
+     "pages": 20,
+     "tables_read": [
+      "declines",
+      "depth",
+      "thickness"
+     ],
+     "refused": [
+      "2018: 'Table 1: Groundwater production reported to the District, 2014-2018 (A' on page 7 names 2014–2018 but prints no county row in the text layer (a picture)",
+      "2018: 'Table 10: Production compared to MAG' on page 18 prints no county row in the text layer (a picture)"
+     ],
+     "read_with": "pdftotext -layout",
+     "retrieved": "2026-09-22"
+    },
+    {
+     "report_year": 2019,
+     "url": "https://northplainsgcd.org/wp-content/uploads/NPlains-report2019-update-spreads.pdf",
+     "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+     "linked_as": "the '2019' annual report link",
+     "sha256": "e5e0784b78b49e14949d29f8a2c2e5b81b6633769b459973cdeab9e7f3ceaacf",
+     "bytes": 1031481,
+     "pages": 15,
+     "tables_read": [
+      "declines",
+      "depth",
+      "thickness",
+      "mag"
+     ],
+     "refused": [
+      "2019: 'Table 1: Groundwater production reported to the District, 2014-2018 (A' on page 5 names 2014–2018 but prints no county row in the text layer (a picture)"
+     ],
+     "read_with": "pdftotext -layout",
+     "retrieved": "2026-09-22"
+    },
+    {
+     "report_year": 2020,
+     "url": "https://northplainsgcd.org/wp-content/uploads/2020-Annual-Report-Final.pdf",
+     "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+     "linked_as": "the '2020' annual report link",
+     "sha256": "fd6942a7f49cfe2162e5bf54e6d9bcb3fadd4a031fbac0484ab89c855a2d2e5f",
+     "bytes": 2978915,
+     "pages": 24,
+     "tables_read": [],
+     "refused": [
+      "2020: the text layer prints none of the five tables' titles (the report's tables are pictures)"
+     ],
+     "read_with": "pdftotext -layout",
+     "retrieved": "2026-09-22"
+    },
+    {
+     "report_year": 2021,
+     "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2021-Annual-Report.pdf",
+     "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+     "linked_as": "the '2021' annual report link",
+     "sha256": "f9ad2fadb310b616b9c08ae08a694df196f48911eaf42a67d1a9ce535bf164fb",
+     "bytes": 541933,
+     "pages": 21,
+     "tables_read": [
+      "production",
+      "declines",
+      "depth",
+      "thickness",
+      "mag"
+     ],
+     "refused": [],
+     "read_with": "pdftotext -layout",
+     "retrieved": "2026-09-22"
+    },
+    {
+     "report_year": 2022,
+     "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2022-Annual-Report.pdf",
+     "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+     "linked_as": "the '2022' annual report link",
+     "sha256": "701de0dc3fda861b10715b37e92ea3e6d0b052a9da1b820b324a38f75c4ab76b",
+     "bytes": 1650211,
+     "pages": 22,
+     "tables_read": [
+      "production",
+      "declines",
+      "depth",
+      "thickness",
+      "mag"
+     ],
+     "refused": [],
+     "read_with": "pdftotext -layout",
+     "retrieved": "2026-09-22"
+    },
+    {
+     "report_year": 2023,
+     "url": "https://drive.google.com/uc?export=download&id=120n_ugAAg5WLArI9pSOStrcANqQorTgF",
+     "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+     "linked_as": "the '2023' Google Drive link on the Annual Report page",
+     "sha256": "dc5bc524285047804dfc6fbff9d80749751627bcf91cc2fd6ffc74165664c6bb",
+     "bytes": 11932175,
+     "pages": 39,
+     "tables_read": [
+      "declines",
+      "mag"
+     ],
+     "refused": [
+      "2023: 'AVERAGE DEPTH TO WATER BY COUNTY' on page 24 prints no cells in the text layer (a picture)",
+      "2023: '2022-2023 ESTIMATED AVERAGE AQUIFER THICKNESS BY COUNTY' on page 26 prints no cells in the text layer (a picture)"
+     ],
+     "read_with": "pdftotext -layout",
+     "retrieved": "2026-09-22"
+    },
+    {
+     "report_year": 2024,
+     "url": "https://drive.google.com/uc?export=download&id=1SBVRAUzL2tE45B0o7qrxgywGgjpkzKhy",
+     "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+     "linked_as": "the '2024' Google Drive link on the Annual Report page",
+     "sha256": "20ccaaec663b7373290b10b8f6971b811346c1ce82e26d20c4a3703a42f77a41",
+     "bytes": 9734341,
+     "pages": 35,
+     "tables_read": [],
+     "refused": [
+      "2024: 'AVERAGE DEPTH TO WATER BY COUNTY' on page 22 prints no cells in the text layer (a picture)"
+     ],
+     "read_with": "pdftotext -layout",
+     "retrieved": "2026-09-22"
+    }
+   ],
+   "years": [
+    2017,
+    2023
+   ],
+   "reports_read": [
+    2017,
+    2018,
+    2019,
+    2021,
+    2022,
+    2023
+   ],
+   "rows": 62,
+   "county_rows": [
+    {
+     "report_year": 2017,
+     "county": "Dallam",
+     "row": "Dallam",
+     "declines_table": "2017-2018 Average Depth to Water and Comparisons of Average Declines in Select District Water Level",
+     "declines_page": 7,
+     "avg_depth_to_water_ft": 286.0,
+     "decline_year_as_labelled": 2017,
+     "avg_well_decline_ft": 3.56,
+     "previous_year_as_labelled": 2016,
+     "previous_year_avg_well_decline_ft": 3.49,
+     "current_5yr_avg_decline_ft": 3.43,
+     "previous_5yr_avg_decline_ft": 3.66,
+     "previous_window_as_printed": "5-Year",
+     "current_10yr_avg_decline_ft": 3.69,
+     "previous_10yr_avg_decline_ft": 3.09,
+     "saturated_thickness_ft": 154.0,
+     "saturated_thickness_table": "Estimated Saturated Thickness by County for 2017 (Table 5)",
+     "saturated_thickness_page": 7
+    },
+    {
+     "report_year": 2017,
+     "county": "Hansford",
+     "row": "Hansford",
+     "declines_table": "2017-2018 Average Depth to Water and Comparisons of Average Declines in Select District Water Level",
+     "declines_page": 7,
+     "avg_depth_to_water_ft": 308.0,
+     "decline_year_as_labelled": 2017,
+     "avg_well_decline_ft": 2.19,
+     "previous_year_as_labelled": 2016,
+     "previous_year_avg_well_decline_ft": 2.15,
+     "current_5yr_avg_decline_ft": 2.12,
+     "previous_5yr_avg_decline_ft": 1.95,
+     "previous_window_as_printed": "5-Year",
+     "current_10yr_avg_decline_ft": 2.06,
+     "previous_10yr_avg_decline_ft": 1.65,
+     "saturated_thickness_ft": 175.0,
+     "saturated_thickness_table": "Estimated Saturated Thickness by County for 2017 (Table 5)",
+     "saturated_thickness_page": 7
+    },
+    {
+     "report_year": 2017,
+     "county": "Hartley",
+     "row": "Hartley",
+     "declines_table": "2017-2018 Average Depth to Water and Comparisons of Average Declines in Select District Water Level",
+     "declines_page": 7,
+     "avg_depth_to_water_ft": 366.0,
+     "decline_year_as_labelled": 2017,
+     "avg_well_decline_ft": 4.3,
+     "previous_year_as_labelled": 2016,
+     "previous_year_avg_well_decline_ft": 4.22,
+     "current_5yr_avg_decline_ft": 4.19,
+     "previous_5yr_avg_decline_ft": 3.86,
+     "previous_window_as_printed": "5-Year",
+     "current_10yr_avg_decline_ft": 3.32,
+     "previous_10yr_avg_decline_ft": 3.0,
+     "saturated_thickness_ft": 141.0,
+     "saturated_thickness_table": "Estimated Saturated Thickness by County for 2017 (Table 5)",
+     "saturated_thickness_page": 7
+    },
+    {
+     "report_year": 2017,
+     "county": "Hutchinson",
+     "row": "Hutchinson",
+     "declines_table": "2017-2018 Average Depth to Water and Comparisons of Average Declines in Select District Water Level",
+     "declines_page": 7,
+     "avg_depth_to_water_ft": 351.0,
+     "decline_year_as_labelled": 2017,
+     "avg_well_decline_ft": 1.9,
+     "previous_year_as_labelled": 2016,
+     "previous_year_avg_well_decline_ft": 1.88,
+     "current_5yr_avg_decline_ft": 1.86,
+     "previous_5yr_avg_decline_ft": 1.81,
+     "previous_window_as_printed": "5-Year",
+     "current_10yr_avg_decline_ft": 1.67,
+     "previous_10yr_avg_decline_ft": 1.59,
+     "saturated_thickness_ft": 147.0,
+     "saturated_thickness_table": "Estimated Saturated Thickness by County for 2017 (Table 5)",
+     "saturated_thickness_page": 7
+    },
+    {
+     "report_year": 2017,
+     "county": "Lipscomb",
+     "row": "Lipscomb",
+     "declines_table": "2017-2018 Average Depth to Water and Comparisons of Average Declines in Select District Water Level",
+     "declines_page": 7,
+     "avg_depth_to_water_ft": 161.0,
+     "decline_year_as_labelled": 2017,
+     "avg_well_decline_ft": 0.71,
+     "previous_year_as_labelled": 2016,
+     "previous_year_avg_well_decline_ft": 0.69,
+     "current_5yr_avg_decline_ft": 0.68,
+     "previous_5yr_avg_decline_ft": 0.58,
+     "previous_window_as_printed": "5-Year",
+     "current_10yr_avg_decline_ft": 0.43,
+     "previous_10yr_avg_decline_ft": 0.43,
+     "saturated_thickness_ft": 203.0,
+     "saturated_thickness_table": "Estimated Saturated Thickness by County for 2017 (Table 5)",
+     "saturated_thickness_page": 7
+    },
+    {
+     "report_year": 2017,
+     "county": "Moore",
+     "row": "Moore",
+     "declines_table": "2017-2018 Average Depth to Water and Comparisons of Average Declines in Select District Water Level",
+     "declines_page": 7,
+     "avg_depth_to_water_ft": 357.0,
+     "decline_year_as_labelled": 2017,
+     "avg_well_decline_ft": 3.13,
+     "previous_year_as_labelled": 2016,
+     "previous_year_avg_well_decline_ft": 3.06,
+     "current_5yr_avg_decline_ft": 3.0,
+     "previous_5yr_avg_decline_ft": 2.46,
+     "previous_window_as_printed": "5-Year",
+     "current_10yr_avg_decline_ft": 2.7,
+     "previous_10yr_avg_decline_ft": 1.86,
+     "saturated_thickness_ft": 146.0,
+     "saturated_thickness_table": "Estimated Saturated Thickness by County for 2017 (Table 5)",
+     "saturated_thickness_page": 7
+    },
+    {
+     "report_year": 2017,
+     "county": "Ochiltree",
+     "row": "Ochiltree",
+     "declines_table": "2017-2018 Average Depth to Water and Comparisons of Average Declines in Select District Water Level",
+     "declines_page": 7,
+     "avg_depth_to_water_ft": 343.0,
+     "decline_year_as_labelled": 2017,
+     "avg_well_decline_ft": 1.68,
+     "previous_year_as_labelled": 2016,
+     "previous_year_avg_well_decline_ft": 1.64,
+     "current_5yr_avg_decline_ft": 1.61,
+     "previous_5yr_avg_decline_ft": 1.41,
+     "previous_window_as_printed": "5-Year",
+     "current_10yr_avg_decline_ft": 1.53,
+     "previous_10yr_avg_decline_ft": 1.21,
+     "saturated_thickness_ft": 196.0,
+     "saturated_thickness_table": "Estimated Saturated Thickness by County for 2017 (Table 5)",
+     "saturated_thickness_page": 7
+    },
+    {
+     "report_year": 2017,
+     "county": "Sherman",
+     "row": "Sherman",
+     "declines_table": "2017-2018 Average Depth to Water and Comparisons of Average Declines in Select District Water Level",
+     "declines_page": 7,
+     "avg_depth_to_water_ft": 311.0,
+     "decline_year_as_labelled": 2017,
+     "avg_well_decline_ft": 3.05,
+     "previous_year_as_labelled": 2016,
+     "previous_year_avg_well_decline_ft": 3.0,
+     "current_5yr_avg_decline_ft": 2.89,
+     "previous_5yr_avg_decline_ft": 2.63,
+     "previous_window_as_printed": "5-Year",
+     "current_10yr_avg_decline_ft": 2.83,
+     "previous_10yr_avg_decline_ft": 2.23,
+     "saturated_thickness_ft": 152.0,
+     "saturated_thickness_table": "Estimated Saturated Thickness by County for 2017 (Table 5)",
+     "saturated_thickness_page": 7
+    },
+    {
+     "report_year": 2017,
+     "county": null,
+     "row": "District-wide",
+     "declines_table": "2017-2018 Average Depth to Water and Comparisons of Average Declines in Select District Water Level",
+     "declines_page": 7,
+     "avg_depth_to_water_ft": 310.0,
+     "decline_year_as_labelled": 2017,
+     "avg_well_decline_ft": 2.57,
+     "previous_year_as_labelled": 2016,
+     "previous_year_avg_well_decline_ft": 2.52,
+     "current_5yr_avg_decline_ft": 2.47,
+     "previous_5yr_avg_decline_ft": 2.3,
+     "previous_window_as_printed": "5-Year",
+     "current_10yr_avg_decline_ft": 2.28,
+     "previous_10yr_avg_decline_ft": 1.88
+    },
+    {
+     "report_year": 2018,
+     "county": "Dallam",
+     "row": "Dallam",
+     "declines_table": "Table 6: 2018-2019, Average depth to water and comparisons of average decline in select Distric water level",
+     "declines_page": 12,
+     "avg_depth_to_water_ft": 302.0,
+     "decline_year_as_labelled": 2019,
+     "avg_well_decline_ft": 3.71,
+     "previous_year_as_labelled": 2018,
+     "previous_year_avg_well_decline_ft": 3.65,
+     "current_5yr_avg_decline_ft": 3.59,
+     "previous_5yr_avg_decline_ft": 3.51,
+     "previous_window_as_printed": "4-Year",
+     "current_10yr_avg_decline_ft": 3.65,
+     "previous_10yr_avg_decline_ft": 3.23,
+     "depth_to_water_table_ft": 302.0,
+     "depth_table": "Table 5: Depth to water by county",
+     "depth_page": 11,
+     "saturated_thickness_ft": 161.0,
+     "saturated_thickness_table": "Table 7: 2018-2019 Estimated average aquifer thickness by county (District area only).",
+     "saturated_thickness_page": 12
+    },
+    {
+     "report_year": 2018,
+     "county": "Hansford",
+     "row": "Hansford",
+     "declines_table": "Table 6: 2018-2019, Average depth to water and comparisons of average decline in select Distric water level",
+     "declines_page": 12,
+     "avg_depth_to_water_ft": 307.0,
+     "decline_year_as_labelled": 2019,
+     "avg_well_decline_ft": 2.03,
+     "previous_year_as_labelled": 2018,
+     "previous_year_avg_well_decline_ft": 2.0,
+     "current_5yr_avg_decline_ft": 1.98,
+     "previous_5yr_avg_decline_ft": 1.86,
+     "previous_window_as_printed": "4-Year",
+     "current_10yr_avg_decline_ft": 1.94,
+     "previous_10yr_avg_decline_ft": 1.65,
+     "depth_to_water_table_ft": 307.0,
+     "depth_table": "Table 5: Depth to water by county",
+     "depth_page": 11,
+     "saturated_thickness_ft": 158.0,
+     "saturated_thickness_table": "Table 7: 2018-2019 Estimated average aquifer thickness by county (District area only).",
+     "saturated_thickness_page": 12
+    },
+    {
+     "report_year": 2018,
+     "county": "Hartley",
+     "row": "Hartley",
+     "declines_table": "Table 6: 2018-2019, Average depth to water and comparisons of average decline in select Distric water level",
+     "declines_page": 12,
+     "avg_depth_to_water_ft": 362.0,
+     "decline_year_as_labelled": 2019,
+     "avg_well_decline_ft": 3.0,
+     "previous_year_as_labelled": 2018,
+     "previous_year_avg_well_decline_ft": 3.06,
+     "current_5yr_avg_decline_ft": 3.12,
+     "previous_5yr_avg_decline_ft": 3.3,
+     "previous_window_as_printed": "4-Year",
+     "current_10yr_avg_decline_ft": 3.23,
+     "previous_10yr_avg_decline_ft": 3.42,
+     "depth_to_water_table_ft": 362.0,
+     "depth_table": "Table 5: Depth to water by county",
+     "depth_page": 11,
+     "saturated_thickness_ft": 129.0,
+     "saturated_thickness_table": "Table 7: 2018-2019 Estimated average aquifer thickness by county (District area only).",
+     "saturated_thickness_page": 12
+    },
+    {
+     "report_year": 2018,
+     "county": "Hutchinson",
+     "row": "Hutchinson",
+     "declines_table": "Table 6: 2018-2019, Average depth to water and comparisons of average decline in select Distric water level",
+     "declines_page": 12,
+     "avg_depth_to_water_ft": 351.0,
+     "decline_year_as_labelled": 2019,
+     "avg_well_decline_ft": 1.7,
+     "previous_year_as_labelled": 2018,
+     "previous_year_avg_well_decline_ft": 1.69,
+     "current_5yr_avg_decline_ft": 1.69,
+     "previous_5yr_avg_decline_ft": 1.64,
+     "previous_window_as_printed": "4-Year",
+     "current_10yr_avg_decline_ft": 1.67,
+     "previous_10yr_avg_decline_ft": 1.63,
+     "depth_to_water_table_ft": 351.0,
+     "depth_table": "Table 5: Depth to water by county",
+     "depth_page": 11,
+     "saturated_thickness_ft": 128.0,
+     "saturated_thickness_table": "Table 7: 2018-2019 Estimated average aquifer thickness by county (District area only).",
+     "saturated_thickness_page": 12
+    },
+    {
+     "report_year": 2018,
+     "county": "Lipscomb",
+     "row": "Lipscomb",
+     "declines_table": "Table 6: 2018-2019, Average depth to water and comparisons of average decline in select Distric water level",
+     "declines_page": 12,
+     "avg_depth_to_water_ft": 181.0,
+     "decline_year_as_labelled": 2019,
+     "avg_well_decline_ft": 1.19,
+     "previous_year_as_labelled": 2018,
+     "previous_year_avg_well_decline_ft": 1.16,
+     "current_5yr_avg_decline_ft": 1.14,
+     "previous_5yr_avg_decline_ft": 0.91,
+     "previous_window_as_printed": "4-Year",
+     "current_10yr_avg_decline_ft": 0.98,
+     "previous_10yr_avg_decline_ft": 0.75,
+     "depth_to_water_table_ft": 181.0,
+     "depth_table": "Table 5: Depth to water by county",
+     "depth_page": 11,
+     "saturated_thickness_ft": 225.0,
+     "saturated_thickness_table": "Table 7: 2018-2019 Estimated average aquifer thickness by county (District area only).",
+     "saturated_thickness_page": 12
+    },
+    {
+     "report_year": 2018,
+     "county": "Moore",
+     "row": "Moore",
+     "declines_table": "Table 6: 2018-2019, Average depth to water and comparisons of average decline in select Distric water level",
+     "declines_page": 12,
+     "avg_depth_to_water_ft": 359.0,
+     "decline_year_as_labelled": 2019,
+     "avg_well_decline_ft": 2.68,
+     "previous_year_as_labelled": 2018,
+     "previous_year_avg_well_decline_ft": 2.67,
+     "current_5yr_avg_decline_ft": 2.66,
+     "previous_5yr_avg_decline_ft": 2.44,
+     "previous_window_as_printed": "4-Year",
+     "current_10yr_avg_decline_ft": 2.6,
+     "previous_10yr_avg_decline_ft": 1.84,
+     "depth_to_water_table_ft": 359.0,
+     "depth_table": "Table 5: Depth to water by county",
+     "depth_page": 11,
+     "saturated_thickness_ft": 115.0,
+     "saturated_thickness_table": "Table 7: 2018-2019 Estimated average aquifer thickness by county (District area only).",
+     "saturated_thickness_page": 12
+    },
+    {
+     "report_year": 2018,
+     "county": "Ochiltree",
+     "row": "Ochiltree",
+     "declines_table": "Table 6: 2018-2019, Average depth to water and comparisons of average decline in select Distric water level",
+     "declines_page": 12,
+     "avg_depth_to_water_ft": 347.0,
+     "decline_year_as_labelled": 2019,
+     "avg_well_decline_ft": 1.75,
+     "previous_year_as_labelled": 2018,
+     "previous_year_avg_well_decline_ft": 1.72,
+     "current_5yr_avg_decline_ft": 1.69,
+     "previous_5yr_avg_decline_ft": 1.6,
+     "previous_window_as_printed": "4-Year",
+     "current_10yr_avg_decline_ft": 1.53,
+     "previous_10yr_avg_decline_ft": 1.35,
+     "depth_to_water_table_ft": 347.0,
+     "depth_table": "Table 5: Depth to water by county",
+     "depth_page": 11,
+     "saturated_thickness_ft": 134.0,
+     "saturated_thickness_table": "Table 7: 2018-2019 Estimated average aquifer thickness by county (District area only).",
+     "saturated_thickness_page": 12
+    },
+    {
+     "report_year": 2018,
+     "county": "Sherman",
+     "row": "Sherman",
+     "declines_table": "Table 6: 2018-2019, Average depth to water and comparisons of average decline in select Distric water level",
+     "declines_page": 12,
+     "avg_depth_to_water_ft": 320.0,
+     "decline_year_as_labelled": 2019,
+     "avg_well_decline_ft": 3.46,
+     "previous_year_as_labelled": 2018,
+     "previous_year_avg_well_decline_ft": 3.33,
+     "current_5yr_avg_decline_ft": 3.21,
+     "previous_5yr_avg_decline_ft": 2.68,
+     "previous_window_as_printed": "4-Year",
+     "current_10yr_avg_decline_ft": 2.86,
+     "previous_10yr_avg_decline_ft": 2.32,
+     "depth_to_water_table_ft": 320.0,
+     "depth_table": "Table 5: Depth to water by county",
+     "depth_page": 11,
+     "saturated_thickness_ft": 137.0,
+     "saturated_thickness_table": "Table 7: 2018-2019 Estimated average aquifer thickness by county (District area only).",
+     "saturated_thickness_page": 12
+    },
+    {
+     "report_year": 2018,
+     "county": null,
+     "row": "District-wide",
+     "declines_table": "Table 6: 2018-2019, Average depth to water and comparisons of average decline in select Distric water level",
+     "declines_page": 12,
+     "avg_depth_to_water_ft": 316.0,
+     "decline_year_as_labelled": 2019,
+     "avg_well_decline_ft": 2.44,
+     "previous_year_as_labelled": 2018,
+     "previous_year_avg_well_decline_ft": 2.41,
+     "current_5yr_avg_decline_ft": 2.39,
+     "previous_5yr_avg_decline_ft": 2.24,
+     "previous_window_as_printed": "4-Year",
+     "current_10yr_avg_decline_ft": 2.31,
+     "previous_10yr_avg_decline_ft": 2.02,
+     "depth_to_water_table_ft": 316.0,
+     "depth_table": "Table 5: Depth to water by county",
+     "depth_page": 11
+    },
+    {
+     "report_year": 2019,
+     "county": "Dallam",
+     "row": "Dallam",
+     "declines_table": "Table 6: 2019 average depth to water and comparisons of average decline in select District water level",
+     "declines_page": 8,
+     "avg_depth_to_water_ft": 302.0,
+     "decline_year_as_labelled": 2019,
+     "avg_well_decline_ft": 3.71,
+     "previous_year_as_labelled": 2018,
+     "previous_year_avg_well_decline_ft": 3.65,
+     "current_5yr_avg_decline_ft": 3.59,
+     "previous_5yr_avg_decline_ft": 3.51,
+     "previous_window_as_printed": "5-Year",
+     "current_10yr_avg_decline_ft": 3.65,
+     "previous_10yr_avg_decline_ft": 3.23,
+     "depth_to_water_table_ft": 314.0,
+     "depth_table": "Table 5: Depth to water by county",
+     "depth_page": 8,
+     "saturated_thickness_ft": 161.0,
+     "saturated_thickness_table": "Table 7: 2019 Estimated average aquifer thickness by county (District area only).",
+     "saturated_thickness_page": 8,
+     "mag_table": "Table 10: Production Compared to MAG",
+     "mag_page": 12,
+     "mag_label": "2020 MAG",
+     "mag_af": 401663.0,
+     "production_year": 2018,
+     "production_af": 349900.0,
+     "pct_difference_as_printed": -12.88,
+     "average_window": [
+      2014,
+      2018
+     ],
+     "average_production_af": 338420.0,
+     "average_pct_difference_as_printed": -15.74
+    },
+    {
+     "report_year": 2019,
+     "county": "Hansford",
+     "row": "Hansford",
+     "declines_table": "Table 6: 2019 average depth to water and comparisons of average decline in select District water level",
+     "declines_page": 8,
+     "avg_depth_to_water_ft": 307.0,
+     "decline_year_as_labelled": 2019,
+     "avg_well_decline_ft": 2.03,
+     "previous_year_as_labelled": 2018,
+     "previous_year_avg_well_decline_ft": 2.0,
+     "current_5yr_avg_decline_ft": 1.98,
+     "previous_5yr_avg_decline_ft": 1.86,
+     "previous_window_as_printed": "5-Year",
+     "current_10yr_avg_decline_ft": 1.94,
+     "previous_10yr_avg_decline_ft": 1.65,
+     "depth_to_water_table_ft": 312.0,
+     "depth_table": "Table 5: Depth to water by county",
+     "depth_page": 8,
+     "saturated_thickness_ft": 158.0,
+     "saturated_thickness_table": "Table 7: 2019 Estimated average aquifer thickness by county (District area only).",
+     "saturated_thickness_page": 8,
+     "mag_table": "Table 10: Production Compared to MAG",
+     "mag_page": 12,
+     "mag_label": "2020 MAG",
+     "mag_af": 275016.0,
+     "production_year": 2018,
+     "production_af": 190800.0,
+     "pct_difference_as_printed": -30.62,
+     "average_window": [
+      2014,
+      2018
+     ],
+     "average_production_af": 173680.0,
+     "average_pct_difference_as_printed": -36.84
+    },
+    {
+     "report_year": 2019,
+     "county": "Hartley",
+     "row": "Hartley",
+     "declines_table": "Table 6: 2019 average depth to water and comparisons of average decline in select District water level",
+     "declines_page": 8,
+     "avg_depth_to_water_ft": 362.0,
+     "decline_year_as_labelled": 2019,
+     "avg_well_decline_ft": 3.0,
+     "previous_year_as_labelled": 2018,
+     "previous_year_avg_well_decline_ft": 3.06,
+     "current_5yr_avg_decline_ft": 3.12,
+     "previous_5yr_avg_decline_ft": 3.3,
+     "previous_window_as_printed": "5-Year",
+     "current_10yr_avg_decline_ft": 3.23,
+     "previous_10yr_avg_decline_ft": 3.42,
+     "depth_to_water_table_ft": 356.0,
+     "depth_table": "Table 5: Depth to water by county",
+     "depth_page": 8,
+     "saturated_thickness_ft": 129.0,
+     "saturated_thickness_table": "Table 7: 2019 Estimated average aquifer thickness by county (District area only).",
+     "saturated_thickness_page": 8,
+     "mag_table": "Table 10: Production Compared to MAG",
+     "mag_page": 12,
+     "mag_label": "2020 MAG",
+     "mag_af": 409187.0,
+     "production_year": 2018,
+     "production_af": 422600.0,
+     "pct_difference_as_printed": 3.27,
+     "average_window": [
+      2014,
+      2018
+     ],
+     "average_production_af": 393000.0,
+     "average_pct_difference_as_printed": -3.95
+    },
+    {
+     "report_year": 2019,
+     "county": "Hutchinson",
+     "row": "Hutchinson",
+     "declines_table": "Table 6: 2019 average depth to water and comparisons of average decline in select District water level",
+     "declines_page": 8,
+     "avg_depth_to_water_ft": 351.0,
+     "decline_year_as_labelled": 2019,
+     "avg_well_decline_ft": 1.7,
+     "previous_year_as_labelled": 2018,
+     "previous_year_avg_well_decline_ft": 1.69,
+     "current_5yr_avg_decline_ft": 1.69,
+     "previous_5yr_avg_decline_ft": 1.64,
+     "previous_window_as_printed": "5-Year",
+     "current_10yr_avg_decline_ft": 1.67,
+     "previous_10yr_avg_decline_ft": 1.63,
+     "depth_to_water_table_ft": 349.0,
+     "depth_table": "Table 5: Depth to water by county",
+     "depth_page": 8,
+     "saturated_thickness_ft": 128.0,
+     "saturated_thickness_table": "Table 7: 2019 Estimated average aquifer thickness by county (District area only).",
+     "saturated_thickness_page": 8,
+     "mag_table": "Table 10: Production Compared to MAG",
+     "mag_page": 12,
+     "mag_label": "2020 MAG",
+     "mag_af": 62803.0,
+     "production_year": 2018,
+     "production_af": 75500.0,
+     "pct_difference_as_printed": 20.21,
+     "average_window": [
+      2014,
+      2018
+     ],
+     "average_production_af": 67700.0,
+     "average_pct_difference_as_printed": 7.79
+    },
+    {
+     "report_year": 2019,
+     "county": "Lipscomb",
+     "row": "Lipscomb",
+     "declines_table": "Table 6: 2019 average depth to water and comparisons of average decline in select District water level",
+     "declines_page": 8,
+     "avg_depth_to_water_ft": 181.0,
+     "decline_year_as_labelled": 2019,
+     "avg_well_decline_ft": 1.19,
+     "previous_year_as_labelled": 2018,
+     "previous_year_avg_well_decline_ft": 1.16,
+     "current_5yr_avg_decline_ft": 1.14,
+     "previous_5yr_avg_decline_ft": 0.91,
+     "previous_window_as_printed": "5-Year",
+     "current_10yr_avg_decline_ft": 0.98,
+     "previous_10yr_avg_decline_ft": 0.75,
+     "depth_to_water_table_ft": 158.0,
+     "depth_table": "Table 5: Depth to water by county",
+     "depth_page": 8,
+     "saturated_thickness_ft": 225.0,
+     "saturated_thickness_table": "Table 7: 2019 Estimated average aquifer thickness by county (District area only).",
+     "saturated_thickness_page": 8,
+     "mag_table": "Table 10: Production Compared to MAG",
+     "mag_page": 12,
+     "mag_label": "2020 MAG",
+     "mag_af": 266809.0,
+     "production_year": 2018,
+     "production_af": 44200.0,
+     "pct_difference_as_printed": -83.43,
+     "average_window": [
+      2014,
+      2018
+     ],
+     "average_production_af": 43780.0,
+     "average_pct_difference_as_printed": -83.59
+    },
+    {
+     "report_year": 2019,
+     "county": "Moore",
+     "row": "Moore",
+     "declines_table": "Table 6: 2019 average depth to water and comparisons of average decline in select District water level",
+     "declines_page": 8,
+     "avg_depth_to_water_ft": 359.0,
+     "decline_year_as_labelled": 2019,
+     "avg_well_decline_ft": 2.68,
+     "previous_year_as_labelled": 2018,
+     "previous_year_avg_well_decline_ft": 2.67,
+     "current_5yr_avg_decline_ft": 2.66,
+     "previous_5yr_avg_decline_ft": 2.44,
+     "previous_window_as_printed": "5-Year",
+     "current_10yr_avg_decline_ft": 2.6,
+     "previous_10yr_avg_decline_ft": 1.84,
+     "depth_to_water_table_ft": 348.0,
+     "depth_table": "Table 5: Depth to water by county",
+     "depth_page": 8,
+     "saturated_thickness_ft": 115.0,
+     "saturated_thickness_table": "Table 7: 2019 Estimated average aquifer thickness by county (District area only).",
+     "saturated_thickness_page": 8,
+     "mag_table": "Table 10: Production Compared to MAG",
+     "mag_page": 12,
+     "mag_label": "2020 MAG",
+     "mag_af": 219654.0,
+     "production_year": 2018,
+     "production_af": 200600.0,
+     "pct_difference_as_printed": -8.67,
+     "average_window": [
+      2014,
+      2018
+     ],
+     "average_production_af": 185220.0,
+     "average_pct_difference_as_printed": -15.67
+    },
+    {
+     "report_year": 2019,
+     "county": "Ochiltree",
+     "row": "Ochiltree",
+     "declines_table": "Table 6: 2019 average depth to water and comparisons of average decline in select District water level",
+     "declines_page": 8,
+     "avg_depth_to_water_ft": 347.0,
+     "decline_year_as_labelled": 2019,
+     "avg_well_decline_ft": 1.75,
+     "previous_year_as_labelled": 2018,
+     "previous_year_avg_well_decline_ft": 1.72,
+     "current_5yr_avg_decline_ft": 1.69,
+     "previous_5yr_avg_decline_ft": 1.6,
+     "previous_window_as_printed": "5-Year",
+     "current_10yr_avg_decline_ft": 1.53,
+     "previous_10yr_avg_decline_ft": 1.35,
+     "depth_to_water_table_ft": 356.0,
+     "depth_table": "Table 5: Depth to water by county",
+     "depth_page": 8,
+     "saturated_thickness_ft": 134.0,
+     "saturated_thickness_table": "Table 7: 2019 Estimated average aquifer thickness by county (District area only).",
+     "saturated_thickness_page": 8,
+     "mag_table": "Table 10: Production Compared to MAG",
+     "mag_page": 12,
+     "mag_label": "2020 MAG",
+     "mag_af": 243778.0,
+     "production_year": 2018,
+     "production_af": 95500.0,
+     "pct_difference_as_printed": -60.82,
+     "average_window": [
+      2014,
+      2018
+     ],
+     "average_production_af": 87580.0,
+     "average_pct_difference_as_printed": -64.07
+    },
+    {
+     "report_year": 2019,
+     "county": "Sherman",
+     "row": "Sherman",
+     "declines_table": "Table 6: 2019 average depth to water and comparisons of average decline in select District water level",
+     "declines_page": 8,
+     "avg_depth_to_water_ft": 320.0,
+     "decline_year_as_labelled": 2019,
+     "avg_well_decline_ft": 3.46,
+     "previous_year_as_labelled": 2018,
+     "previous_year_avg_well_decline_ft": 3.33,
+     "current_5yr_avg_decline_ft": 3.21,
+     "previous_5yr_avg_decline_ft": 2.68,
+     "previous_window_as_printed": "5-Year",
+     "current_10yr_avg_decline_ft": 2.86,
+     "previous_10yr_avg_decline_ft": 2.32,
+     "depth_to_water_table_ft": 330.0,
+     "depth_table": "Table 5: Depth to water by county",
+     "depth_page": 8,
+     "saturated_thickness_ft": 137.0,
+     "saturated_thickness_table": "Table 7: 2019 Estimated average aquifer thickness by county (District area only).",
+     "saturated_thickness_page": 8,
+     "mag_table": "Table 10: Production Compared to MAG",
+     "mag_page": 12,
+     "mag_label": "2020 MAG",
+     "mag_af": 398183.0,
+     "production_year": 2018,
+     "production_af": 312000.0,
+     "pct_difference_as_printed": -21.64,
+     "average_window": [
+      2014,
+      2018
+     ],
+     "average_production_af": 295100.0,
+     "average_pct_difference_as_printed": -25.88
+    },
+    {
+     "report_year": 2019,
+     "county": null,
+     "row": "East Management Area",
+     "mag_table": "Table 10: Production Compared to MAG",
+     "mag_page": 12,
+     "mag_label": "2020 MAG",
+     "mag_af": 848406.0,
+     "production_year": 2018,
+     "production_af": 406000.0,
+     "pct_difference_as_printed": -52.14,
+     "average_window": [
+      2014,
+      2018
+     ],
+     "average_production_af": 374080.0,
+     "average_pct_difference_as_printed": -55.9
+    },
+    {
+     "report_year": 2019,
+     "county": null,
+     "row": "District-wide",
+     "declines_table": "Table 6: 2019 average depth to water and comparisons of average decline in select District water level",
+     "declines_page": 8,
+     "avg_depth_to_water_ft": 316.0,
+     "decline_year_as_labelled": 2019,
+     "avg_well_decline_ft": 2.44,
+     "previous_year_as_labelled": 2018,
+     "previous_year_avg_well_decline_ft": 2.41,
+     "current_5yr_avg_decline_ft": 2.39,
+     "previous_5yr_avg_decline_ft": 2.24,
+     "previous_window_as_printed": "5-Year",
+     "current_10yr_avg_decline_ft": 2.31,
+     "previous_10yr_avg_decline_ft": 2.02,
+     "mag_table": "Table 10: Production Compared to MAG",
+     "mag_page": 12,
+     "mag_label": "2020 MAG",
+     "mag_af": 2277093.0,
+     "production_year": 2018,
+     "production_af": 1691100.0,
+     "pct_difference_as_printed": -25.73,
+     "average_window": [
+      2014,
+      2018
+     ],
+     "average_production_af": 1615480.0,
+     "average_pct_difference_as_printed": -29.05
+    },
+    {
+     "report_year": 2019,
+     "county": null,
+     "row": "West Management Area",
+     "mag_table": "Table 10: Production Compared to MAG",
+     "mag_page": 12,
+     "mag_label": "2020 MAG",
+     "mag_af": 1428687.0,
+     "production_year": 2018,
+     "production_af": 1285100.0,
+     "pct_difference_as_printed": -10.05,
+     "average_window": [
+      2014,
+      2018
+     ],
+     "average_production_af": 1241400.0,
+     "average_pct_difference_as_printed": -13.1
+    },
+    {
+     "report_year": 2021,
+     "county": "Dallam",
+     "row": "Dallam",
+     "declines_table": "Table 6: 2020 Average depth to water and comparisons of average decline in",
+     "declines_page": 12,
+     "avg_depth_to_water_ft": 282.0,
+     "decline_year_as_labelled": 2020,
+     "avg_well_decline_ft": 2.58,
+     "previous_year_as_labelled": 2019,
+     "previous_year_avg_well_decline_ft": 2.61,
+     "current_5yr_avg_decline_ft": 2.63,
+     "previous_5yr_avg_decline_ft": 2.82,
+     "previous_window_as_printed": "5-Year",
+     "current_10yr_avg_decline_ft": 2.74,
+     "previous_10yr_avg_decline_ft": 3.19,
+     "depth_to_water_table_ft": 290.0,
+     "depth_table": "Table 5: Depth to water by county",
+     "depth_page": 12,
+     "saturated_thickness_ft": 164.0,
+     "saturated_thickness_table": "Table 7: 2020-2021 Estimated average aquifer thickness by county (District area only).",
+     "saturated_thickness_page": 13,
+     "mag_table": "Table 10: 2020 Production Compared to Modeled Available Groundwater",
+     "mag_page": 18,
+     "mag_label": "2020 MAG",
+     "mag_af": 401663.0,
+     "production_year": 2020,
+     "production_af": 342746.0,
+     "pct_difference_as_printed": -14.67,
+     "average_window": [
+      2016,
+      2020
+     ],
+     "average_production_af": 329500.0,
+     "average_pct_difference_as_printed": -17.97
+    },
+    {
+     "report_year": 2021,
+     "county": "Hansford",
+     "row": "Hansford",
+     "declines_table": "Table 6: 2020 Average depth to water and comparisons of average decline in",
+     "declines_page": 12,
+     "avg_depth_to_water_ft": 302.0,
+     "decline_year_as_labelled": 2020,
+     "avg_well_decline_ft": 1.71,
+     "previous_year_as_labelled": 2019,
+     "previous_year_avg_well_decline_ft": 1.7,
+     "current_5yr_avg_decline_ft": 1.69,
+     "previous_5yr_avg_decline_ft": 1.68,
+     "previous_window_as_printed": "5-Year",
+     "current_10yr_avg_decline_ft": 1.7,
+     "previous_10yr_avg_decline_ft": 1.64,
+     "depth_to_water_table_ft": 303.0,
+     "depth_table": "Table 5: Depth to water by county",
+     "depth_page": 12,
+     "saturated_thickness_ft": 163.0,
+     "saturated_thickness_table": "Table 7: 2020-2021 Estimated average aquifer thickness by county (District area only).",
+     "saturated_thickness_page": 13,
+     "mag_table": "Table 10: 2020 Production Compared to Modeled Available Groundwater",
+     "mag_page": 18,
+     "mag_label": "2020 MAG",
+     "mag_af": 275016.0,
+     "production_year": 2020,
+     "production_af": 195121.0,
+     "pct_difference_as_printed": -29.05,
+     "average_window": [
+      2016,
+      2020
+     ],
+     "average_production_af": 173100.0,
+     "average_pct_difference_as_printed": -37.06
+    },
+    {
+     "report_year": 2021,
+     "county": "Hartley",
+     "row": "Hartley",
+     "declines_table": "Table 6: 2020 Average depth to water and comparisons of average decline in",
+     "declines_page": 12,
+     "avg_depth_to_water_ft": 364.0,
+     "decline_year_as_labelled": 2020,
+     "avg_well_decline_ft": 3.05,
+     "previous_year_as_labelled": 2019,
+     "previous_year_avg_well_decline_ft": 3.08,
+     "current_5yr_avg_decline_ft": 3.12,
+     "previous_5yr_avg_decline_ft": 3.24,
+     "previous_window_as_printed": "5-Year",
+     "current_10yr_avg_decline_ft": 3.19,
+     "previous_10yr_avg_decline_ft": 3.56,
+     "depth_to_water_table_ft": 365.0,
+     "depth_table": "Table 5: Depth to water by county",
+     "depth_page": 12,
+     "saturated_thickness_ft": 132.0,
+     "saturated_thickness_table": "Table 7: 2020-2021 Estimated average aquifer thickness by county (District area only).",
+     "saturated_thickness_page": 13,
+     "mag_table": "Table 10: 2020 Production Compared to Modeled Available Groundwater",
+     "mag_page": 18,
+     "mag_label": "2020 MAG",
+     "mag_af": 409187.0,
+     "production_year": 2020,
+     "production_af": 402242.0,
+     "pct_difference_as_printed": -1.7,
+     "average_window": [
+      2016,
+      2020
+     ],
+     "average_production_af": 388300.0,
+     "average_pct_difference_as_printed": -5.1
+    },
+    {
+     "report_year": 2021,
+     "county": "Hutchinson",
+     "row": "Hutchinson",
+     "declines_table": "Table 6: 2020 Average depth to water and comparisons of average decline in",
+     "declines_page": 12,
+     "avg_depth_to_water_ft": 350.0,
+     "decline_year_as_labelled": 2020,
+     "avg_well_decline_ft": 1.47,
+     "previous_year_as_labelled": 2019,
+     "previous_year_avg_well_decline_ft": 1.47,
+     "current_5yr_avg_decline_ft": 1.46,
+     "previous_5yr_avg_decline_ft": 1.45,
+     "previous_window_as_printed": "5-Year",
+     "current_10yr_avg_decline_ft": 1.46,
+     "previous_10yr_avg_decline_ft": 1.41,
+     "depth_to_water_table_ft": 350.0,
+     "depth_table": "Table 5: Depth to water by county",
+     "depth_page": 12,
+     "saturated_thickness_ft": 128.0,
+     "saturated_thickness_table": "Table 7: 2020-2021 Estimated average aquifer thickness by county (District area only).",
+     "saturated_thickness_page": 13,
+     "mag_table": "Table 10: 2020 Production Compared to Modeled Available Groundwater",
+     "mag_page": 18,
+     "mag_label": "2020 MAG",
+     "mag_af": 62803.0,
+     "production_year": 2020,
+     "production_af": 79389.0,
+     "pct_difference_as_printed": 26.41,
+     "average_window": [
+      2016,
+      2020
+     ],
+     "average_production_af": 70900.0,
+     "average_pct_difference_as_printed": 12.89
+    },
+    {
+     "report_year": 2021,
+     "county": "Lipscomb",
+     "row": "Lipscomb",
+     "declines_table": "Table 6: 2020 Average depth to water and comparisons of average decline in",
+     "declines_page": 12,
+     "avg_depth_to_water_ft": 162.0,
+     "decline_year_as_labelled": 2020,
+     "avg_well_decline_ft": 0.49,
+     "previous_year_as_labelled": 2019,
+     "previous_year_avg_well_decline_ft": 0.49,
+     "current_5yr_avg_decline_ft": 0.49,
+     "previous_5yr_avg_decline_ft": 0.44,
+     "previous_window_as_printed": "5-Year",
+     "current_10yr_avg_decline_ft": 0.44,
+     "previous_10yr_avg_decline_ft": 0.43,
+     "depth_to_water_table_ft": 164.0,
+     "depth_table": "Table 5: Depth to water by county",
+     "depth_page": 12,
+     "saturated_thickness_ft": 218.0,
+     "saturated_thickness_table": "Table 7: 2020-2021 Estimated average aquifer thickness by county (District area only).",
+     "saturated_thickness_page": 13,
+     "mag_table": "Table 10: 2020 Production Compared to Modeled Available Groundwater",
+     "mag_page": 18,
+     "mag_label": "2020 MAG",
+     "mag_af": 266809.0,
+     "production_year": 2020,
+     "production_af": 54522.0,
+     "pct_difference_as_printed": -79.57,
+     "average_window": [
+      2016,
+      2020
+     ],
+     "average_production_af": 45700.0,
+     "average_pct_difference_as_printed": -82.87
+    },
+    {
+     "report_year": 2021,
+     "county": "Moore",
+     "row": "Moore",
+     "declines_table": "Table 6: 2020 Average depth to water and comparisons of average decline in",
+     "declines_page": 12,
+     "avg_depth_to_water_ft": 358.0,
+     "decline_year_as_labelled": 2020,
+     "avg_well_decline_ft": 2.34,
+     "previous_year_as_labelled": 2019,
+     "previous_year_avg_well_decline_ft": 2.34,
+     "current_5yr_avg_decline_ft": 2.33,
+     "previous_5yr_avg_decline_ft": 2.31,
+     "previous_window_as_printed": "5-Year",
+     "current_10yr_avg_decline_ft": 2.32,
+     "previous_10yr_avg_decline_ft": 2.08,
+     "depth_to_water_table_ft": 358.0,
+     "depth_table": "Table 5: Depth to water by county",
+     "depth_page": 12,
+     "saturated_thickness_ft": 118.0,
+     "saturated_thickness_table": "Table 7: 2020-2021 Estimated average aquifer thickness by county (District area only).",
+     "saturated_thickness_page": 13,
+     "mag_table": "Table 10: 2020 Production Compared to Modeled Available Groundwater",
+     "mag_page": 18,
+     "mag_label": "2020 MAG",
+     "mag_af": 219654.0,
+     "production_year": 2020,
+     "production_af": 199359.0,
+     "pct_difference_as_printed": -9.24,
+     "average_window": [
+      2016,
+      2020
+     ],
+     "average_production_af": 183300.0,
+     "average_pct_difference_as_printed": -16.55
+    },
+    {
+     "report_year": 2021,
+     "county": "Ochiltree",
+     "row": "Ochiltree",
+     "declines_table": "Table 6: 2020 Average depth to water and comparisons of average decline in",
+     "declines_page": 12,
+     "avg_depth_to_water_ft": 333.0,
+     "decline_year_as_labelled": 2020,
+     "avg_well_decline_ft": 1.18,
+     "previous_year_as_labelled": 2019,
+     "previous_year_avg_well_decline_ft": 1.14,
+     "current_5yr_avg_decline_ft": 1.11,
+     "previous_5yr_avg_decline_ft": 0.97,
+     "previous_window_as_printed": "5-Year",
+     "current_10yr_avg_decline_ft": 1.03,
+     "previous_10yr_avg_decline_ft": 0.78,
+     "depth_to_water_table_ft": 341.0,
+     "depth_table": "Table 5: Depth to water by county",
+     "depth_page": 12,
+     "saturated_thickness_ft": 137.0,
+     "saturated_thickness_table": "Table 7: 2020-2021 Estimated average aquifer thickness by county (District area only).",
+     "saturated_thickness_page": 13,
+     "mag_table": "Table 10: 2020 Production Compared to Modeled Available Groundwater",
+     "mag_page": 18,
+     "mag_label": "2020 MAG",
+     "mag_af": 243778.0,
+     "production_year": 2020,
+     "production_af": 105241.0,
+     "pct_difference_as_printed": -56.83,
+     "average_window": [
+      2016,
+      2020
+     ],
+     "average_production_af": 88200.0,
+     "average_pct_difference_as_printed": -63.82
+    },
+    {
+     "report_year": 2021,
+     "county": "Sherman",
+     "row": "Sherman",
+     "declines_table": "Table 6: 2020 Average depth to water and comparisons of average decline in",
+     "declines_page": 12,
+     "avg_depth_to_water_ft": 313.0,
+     "decline_year_as_labelled": 2020,
+     "avg_well_decline_ft": 2.48,
+     "previous_year_as_labelled": 2019,
+     "previous_year_avg_well_decline_ft": 2.45,
+     "current_5yr_avg_decline_ft": 2.43,
+     "previous_5yr_avg_decline_ft": 2.37,
+     "previous_window_as_printed": "5-Year",
+     "current_10yr_avg_decline_ft": 2.37,
+     "previous_10yr_avg_decline_ft": 2.32,
+     "depth_to_water_table_ft": 321.0,
+     "depth_table": "Table 5: Depth to water by county",
+     "depth_page": 12,
+     "saturated_thickness_ft": 140.0,
+     "saturated_thickness_table": "Table 7: 2020-2021 Estimated average aquifer thickness by county (District area only).",
+     "saturated_thickness_page": 13,
+     "mag_table": "Table 10: 2020 Production Compared to Modeled Available Groundwater",
+     "mag_page": 18,
+     "mag_label": "2020 MAG",
+     "mag_af": 398183.0,
+     "production_year": 2020,
+     "production_af": 328410.0,
+     "pct_difference_as_printed": -17.52,
+     "average_window": [
+      2016,
+      2020
+     ],
+     "average_production_af": 289200.0,
+     "average_pct_difference_as_printed": -27.37
+    },
+    {
+     "report_year": 2021,
+     "county": null,
+     "row": "East Management Area",
+     "mag_table": "Table 10: 2020 Production Compared to Modeled Available Groundwater",
+     "mag_page": 18,
+     "mag_label": "2020 MAG",
+     "mag_af": 848406.0,
+     "production_year": 2020,
+     "production_af": 434273.0,
+     "pct_difference_as_printed": -48.81,
+     "average_window": [
+      2016,
+      2020
+     ],
+     "average_production_af": 377900.0,
+     "average_pct_difference_as_printed": -55.46
+    },
+    {
+     "report_year": 2021,
+     "county": null,
+     "row": "District-wide",
+     "declines_table": "Table 6: 2020 Average depth to water and comparisons of average decline in",
+     "declines_page": 12,
+     "avg_depth_to_water_ft": 308.0,
+     "decline_year_as_labelled": 2020,
+     "avg_well_decline_ft": 1.91,
+     "previous_year_as_labelled": 2019,
+     "previous_year_avg_well_decline_ft": 1.91,
+     "current_5yr_avg_decline_ft": 1.91,
+     "previous_5yr_avg_decline_ft": 1.91,
+     "previous_window_as_printed": "5-Year",
+     "current_10yr_avg_decline_ft": 1.91,
+     "previous_10yr_avg_decline_ft": 1.93,
+     "mag_table": "Table 10: 2020 Production Compared to Modeled Available Groundwater",
+     "mag_page": 18,
+     "mag_label": "2020 MAG",
+     "mag_af": 2277093.0,
+     "production_year": 2020,
+     "production_af": 1707030.0,
+     "pct_difference_as_printed": -25.03,
+     "average_window": [
+      2016,
+      2020
+     ],
+     "average_production_af": 1568200.0,
+     "average_pct_difference_as_printed": -31.13
+    },
+    {
+     "report_year": 2021,
+     "county": null,
+     "row": "West Management Area",
+     "mag_table": "Table 10: 2020 Production Compared to Modeled Available Groundwater",
+     "mag_page": 18,
+     "mag_label": "2020 MAG",
+     "mag_af": 1428687.0,
+     "production_year": 2020,
+     "production_af": 1272757.0,
+     "pct_difference_as_printed": -10.91,
+     "average_window": [
+      2016,
+      2020
+     ],
+     "average_production_af": 1190300.0,
+     "average_pct_difference_as_printed": -16.69
+    },
+    {
+     "report_year": 2022,
+     "county": "Dallam",
+     "row": "Dallam",
+     "declines_table": "Table 6: 2022 Average depth to water and comparisons of average decline in",
+     "declines_page": 14,
+     "avg_depth_to_water_ft": 292.0,
+     "decline_year_as_labelled": 2023,
+     "avg_well_decline_ft": 2.65,
+     "previous_year_as_labelled": 2022,
+     "previous_year_avg_well_decline_ft": 2.63,
+     "current_5yr_avg_decline_ft": 2.58,
+     "previous_5yr_avg_decline_ft": 2.75,
+     "previous_window_as_printed": "5-Year",
+     "current_10yr_avg_decline_ft": 2.66,
+     "previous_10yr_avg_decline_ft": 2.77,
+     "depth_to_water_table_ft": 292.0,
+     "depth_table": "Table 5: Depth to water by county",
+     "depth_page": 14,
+     "saturated_thickness_ft": 158.0,
+     "saturated_thickness_table": "Table 7: 2022-2023 Estimated average aquifer thickness by county (District area only).",
+     "saturated_thickness_page": 15,
+     "mag_table": "Table 10: 2022 Production Compared to Modeled Available Groundwater 16-029",
+     "mag_page": 21,
+     "mag_label": "2020 MAG",
+     "mag_af": 401663.0,
+     "production_year": 2022,
+     "production_af": 372900.0,
+     "pct_difference_as_printed": -7.71,
+     "average_window": [
+      2018,
+      2022
+     ],
+     "average_production_af": 341640.0,
+     "average_pct_difference_as_printed": -17.57
+    },
+    {
+     "report_year": 2022,
+     "county": "Hansford",
+     "row": "Hansford",
+     "declines_table": "Table 6: 2022 Average depth to water and comparisons of average decline in",
+     "declines_page": 14,
+     "avg_depth_to_water_ft": 303.0,
+     "decline_year_as_labelled": 2023,
+     "avg_well_decline_ft": 1.79,
+     "previous_year_as_labelled": 2022,
+     "previous_year_avg_well_decline_ft": 1.77,
+     "current_5yr_avg_decline_ft": 1.73,
+     "previous_5yr_avg_decline_ft": 1.67,
+     "previous_window_as_printed": "5-Year",
+     "current_10yr_avg_decline_ft": 1.7,
+     "previous_10yr_avg_decline_ft": 1.59,
+     "depth_to_water_table_ft": 303.0,
+     "depth_table": "Table 5: Depth to water by county",
+     "depth_page": 14,
+     "saturated_thickness_ft": 193.0,
+     "saturated_thickness_table": "Table 7: 2022-2023 Estimated average aquifer thickness by county (District area only).",
+     "saturated_thickness_page": 15,
+     "mag_table": "Table 10: 2022 Production Compared to Modeled Available Groundwater 16-029",
+     "mag_page": 21,
+     "mag_label": "2020 MAG",
+     "mag_af": 275016.0,
+     "production_year": 2022,
+     "production_af": 258700.0,
+     "pct_difference_as_printed": -6.31,
+     "average_window": [
+      2018,
+      2022
+     ],
+     "average_production_af": 200340.0,
+     "average_pct_difference_as_printed": -37.27
+    },
+    {
+     "report_year": 2022,
+     "county": "Hartley",
+     "row": "Hartley",
+     "declines_table": "Table 6: 2022 Average depth to water and comparisons of average decline in",
+     "declines_page": 14,
+     "avg_depth_to_water_ft": 371.0,
+     "decline_year_as_labelled": 2023,
+     "avg_well_decline_ft": 3.06,
+     "previous_year_as_labelled": 2022,
+     "previous_year_avg_well_decline_ft": 3.08,
+     "current_5yr_avg_decline_ft": 3.11,
+     "previous_5yr_avg_decline_ft": 3.2,
+     "previous_window_as_printed": "5-Year",
+     "current_10yr_avg_decline_ft": 3.14,
+     "previous_10yr_avg_decline_ft": 3.54,
+     "depth_to_water_table_ft": 371.0,
+     "depth_table": "Table 5: Depth to water by county",
+     "depth_page": 14,
+     "saturated_thickness_ft": 144.0,
+     "saturated_thickness_table": "Table 7: 2022-2023 Estimated average aquifer thickness by county (District area only).",
+     "saturated_thickness_page": 15,
+     "mag_table": "Table 10: 2022 Production Compared to Modeled Available Groundwater 16-029",
+     "mag_page": 21,
+     "mag_label": "2020 MAG",
+     "mag_af": 409187.0,
+     "production_year": 2022,
+     "production_af": 418900.0,
+     "pct_difference_as_printed": 2.32,
+     "average_window": [
+      2018,
+      2022
+     ],
+     "average_production_af": 400280.0,
+     "average_pct_difference_as_printed": -2.23
+    },
+    {
+     "report_year": 2022,
+     "county": "Hutchinson",
+     "row": "Hutchinson",
+     "declines_table": "Table 6: 2022 Average depth to water and comparisons of average decline in",
+     "declines_page": 14,
+     "avg_depth_to_water_ft": 347.0,
+     "decline_year_as_labelled": 2023,
+     "avg_well_decline_ft": 1.64,
+     "previous_year_as_labelled": 2022,
+     "previous_year_avg_well_decline_ft": 1.63,
+     "current_5yr_avg_decline_ft": 1.61,
+     "previous_5yr_avg_decline_ft": 1.5,
+     "previous_window_as_printed": "5-Year",
+     "current_10yr_avg_decline_ft": 1.53,
+     "previous_10yr_avg_decline_ft": 1.55,
+     "depth_to_water_table_ft": 347.0,
+     "depth_table": "Table 5: Depth to water by county",
+     "depth_page": 14,
+     "saturated_thickness_ft": 155.0,
+     "saturated_thickness_table": "Table 7: 2022-2023 Estimated average aquifer thickness by county (District area only).",
+     "saturated_thickness_page": 15,
+     "mag_table": "Table 10: 2022 Production Compared to Modeled Available Groundwater 16-029",
+     "mag_page": 21,
+     "mag_label": "2020 MAG",
+     "mag_af": 62803.0,
+     "production_year": 2022,
+     "production_af": 100600.0,
+     "pct_difference_as_printed": 37.57,
+     "average_window": [
+      2018,
+      2022
+     ],
+     "average_production_af": 80600.0,
+     "average_pct_difference_as_printed": 22.08
+    },
+    {
+     "report_year": 2022,
+     "county": "Lipscomb",
+     "row": "Lipscomb",
+     "declines_table": "Table 6: 2022 Average depth to water and comparisons of average decline in",
+     "declines_page": 14,
+     "avg_depth_to_water_ft": 161.0,
+     "decline_year_as_labelled": 2023,
+     "avg_well_decline_ft": 0.95,
+     "previous_year_as_labelled": 2022,
+     "previous_year_avg_well_decline_ft": 0.95,
+     "current_5yr_avg_decline_ft": 0.95,
+     "previous_5yr_avg_decline_ft": 0.94,
+     "previous_window_as_printed": "5-Year",
+     "current_10yr_avg_decline_ft": 0.95,
+     "previous_10yr_avg_decline_ft": 0.91,
+     "depth_to_water_table_ft": 161.0,
+     "depth_table": "Table 5: Depth to water by county",
+     "depth_page": 14,
+     "saturated_thickness_ft": 202.0,
+     "saturated_thickness_table": "Table 7: 2022-2023 Estimated average aquifer thickness by county (District area only).",
+     "saturated_thickness_page": 15,
+     "mag_table": "Table 10: 2022 Production Compared to Modeled Available Groundwater 16-029",
+     "mag_page": 21,
+     "mag_label": "2020 MAG",
+     "mag_af": 266809.0,
+     "production_year": 2022,
+     "production_af": 63200.0,
+     "pct_difference_as_printed": -322.17,
+     "average_window": [
+      2018,
+      2022
+     ],
+     "average_production_af": 52120.0,
+     "average_pct_difference_as_printed": -411.91
+    },
+    {
+     "report_year": 2022,
+     "county": "Moore",
+     "row": "Moore",
+     "declines_table": "Table 6: 2022 Average depth to water and comparisons of average decline in",
+     "declines_page": 14,
+     "avg_depth_to_water_ft": 361.0,
+     "decline_year_as_labelled": 2023,
+     "avg_well_decline_ft": 2.34,
+     "previous_year_as_labelled": 2022,
+     "previous_year_avg_well_decline_ft": 2.2,
+     "current_5yr_avg_decline_ft": 2.17,
+     "previous_5yr_avg_decline_ft": 2.28,
+     "previous_window_as_printed": "5-Year",
+     "current_10yr_avg_decline_ft": 2.19,
+     "previous_10yr_avg_decline_ft": 2.04,
+     "depth_to_water_table_ft": 361.0,
+     "depth_table": "Table 5: Depth to water by county",
+     "depth_page": 14,
+     "saturated_thickness_ft": 139.0,
+     "saturated_thickness_table": "Table 7: 2022-2023 Estimated average aquifer thickness by county (District area only).",
+     "saturated_thickness_page": 15,
+     "mag_table": "Table 10: 2022 Production Compared to Modeled Available Groundwater 16-029",
+     "mag_page": 21,
+     "mag_label": "2020 MAG",
+     "mag_af": 219654.0,
+     "production_year": 2022,
+     "production_af": 221200.0,
+     "pct_difference_as_printed": 0.7,
+     "average_window": [
+      2018,
+      2022
+     ],
+     "average_production_af": 194840.0,
+     "average_pct_difference_as_printed": -12.74
+    },
+    {
+     "report_year": 2022,
+     "county": "Ochiltree",
+     "row": "Ochiltree",
+     "declines_table": "Table 6: 2022 Average depth to water and comparisons of average decline in",
+     "declines_page": 14,
+     "avg_depth_to_water_ft": 335.0,
+     "decline_year_as_labelled": 2023,
+     "avg_well_decline_ft": 1.46,
+     "previous_year_as_labelled": 2022,
+     "previous_year_avg_well_decline_ft": 1.41,
+     "current_5yr_avg_decline_ft": 1.4,
+     "previous_5yr_avg_decline_ft": 1.34,
+     "previous_window_as_printed": "5-Year",
+     "current_10yr_avg_decline_ft": 1.38,
+     "previous_10yr_avg_decline_ft": 1.34,
+     "depth_to_water_table_ft": 335.0,
+     "depth_table": "Table 5: Depth to water by county",
+     "depth_page": 14,
+     "saturated_thickness_ft": 172.0,
+     "saturated_thickness_table": "Table 7: 2022-2023 Estimated average aquifer thickness by county (District area only).",
+     "saturated_thickness_page": 15,
+     "mag_table": "Table 10: 2022 Production Compared to Modeled Available Groundwater 16-029",
+     "mag_page": 21,
+     "mag_label": "2020 MAG",
+     "mag_af": 243778.0,
+     "production_year": 2022,
+     "production_af": 138700.0,
+     "pct_difference_as_printed": -75.76,
+     "average_window": [
+      2018,
+      2022
+     ],
+     "average_production_af": 104080.0,
+     "average_pct_difference_as_printed": -134.22
+    },
+    {
+     "report_year": 2022,
+     "county": "Sherman",
+     "row": "Sherman",
+     "declines_table": "Table 6: 2022 Average depth to water and comparisons of average decline in",
+     "declines_page": 14,
+     "avg_depth_to_water_ft": 323.0,
+     "decline_year_as_labelled": 2023,
+     "avg_well_decline_ft": 2.69,
+     "previous_year_as_labelled": 2022,
+     "previous_year_avg_well_decline_ft": 2.68,
+     "current_5yr_avg_decline_ft": 2.63,
+     "previous_5yr_avg_decline_ft": 2.5,
+     "previous_window_as_printed": "5-Year",
+     "current_10yr_avg_decline_ft": 2.53,
+     "previous_10yr_avg_decline_ft": 2.44,
+     "depth_to_water_table_ft": 323.0,
+     "depth_table": "Table 5: Depth to water by county",
+     "depth_page": 14,
+     "saturated_thickness_ft": 142.0,
+     "saturated_thickness_table": "Table 7: 2022-2023 Estimated average aquifer thickness by county (District area only).",
+     "saturated_thickness_page": 15,
+     "mag_table": "Table 10: 2022 Production Compared to Modeled Available Groundwater 16-029",
+     "mag_page": 21,
+     "mag_label": "2020 MAG",
+     "mag_af": 398183.0,
+     "production_year": 2022,
+     "production_af": 369300.0,
+     "pct_difference_as_printed": -7.82,
+     "average_window": [
+      2018,
+      2022
+     ],
+     "average_production_af": 318280.0,
+     "average_pct_difference_as_printed": -25.1
+    },
+    {
+     "report_year": 2022,
+     "county": null,
+     "row": "East Management Area",
+     "mag_table": "Table 10: 2022 Production Compared to Modeled Available Groundwater 16-029",
+     "mag_page": 21,
+     "mag_label": "2020 MAG",
+     "mag_af": 848406.0,
+     "production_year": 2022,
+     "production_af": 561200.0,
+     "pct_difference_as_printed": -51.18,
+     "average_window": [
+      2018,
+      2022
+     ],
+     "average_production_af": 437140.0,
+     "average_pct_difference_as_printed": -94.08
+    },
+    {
+     "report_year": 2022,
+     "county": null,
+     "row": "District-wide",
+     "declines_table": "Table 6: 2022 Average depth to water and comparisons of average decline in",
+     "declines_page": 14,
+     "avg_depth_to_water_ft": 311.6,
+     "decline_year_as_labelled": 2023,
+     "avg_well_decline_ft": 2.07,
+     "previous_year_as_labelled": 2022,
+     "previous_year_avg_well_decline_ft": 2.04,
+     "current_5yr_avg_decline_ft": 2.02,
+     "previous_5yr_avg_decline_ft": 2.02,
+     "previous_window_as_printed": "5-Year",
+     "current_10yr_avg_decline_ft": 2.01,
+     "previous_10yr_avg_decline_ft": 2.02,
+     "mag_table": "Table 10: 2022 Production Compared to Modeled Available Groundwater 16-029",
+     "mag_page": 21,
+     "mag_label": "2020 MAG",
+     "mag_af": 2277093.0,
+     "production_year": 2022,
+     "production_af": 1943500.0,
+     "pct_difference_as_printed": -17.16,
+     "average_window": [
+      2018,
+      2022
+     ],
+     "average_production_af": 1692180.0,
+     "average_pct_difference_as_printed": -34.57
+    },
+    {
+     "report_year": 2022,
+     "county": null,
+     "row": "West Management Area",
+     "mag_table": "Table 10: 2022 Production Compared to Modeled Available Groundwater 16-029",
+     "mag_page": 21,
+     "mag_label": "2020 MAG",
+     "mag_af": 1428687.0,
+     "production_year": 2022,
+     "production_af": 1382300.0,
+     "pct_difference_as_printed": -3.36,
+     "average_window": [
+      2018,
+      2022
+     ],
+     "average_production_af": 1255040.0,
+     "average_pct_difference_as_printed": -13.84
+    },
+    {
+     "report_year": 2023,
+     "county": "Dallam",
+     "row": "Dallam",
+     "declines_table": "2023 AVERAGE DEPTH TO WATER AND COMPARISONS OF AVERAGE DECLINE IN",
+     "declines_page": 25,
+     "avg_depth_to_water_ft": 287.0,
+     "decline_year_as_labelled": 2024,
+     "avg_well_decline_ft": 2.3,
+     "previous_year_as_labelled": 2023,
+     "previous_year_avg_well_decline_ft": 2.33,
+     "current_5yr_avg_decline_ft": 2.35,
+     "previous_5yr_avg_decline_ft": 2.59,
+     "previous_window_as_printed": "5-Year",
+     "current_10yr_avg_decline_ft": 2.53,
+     "previous_10yr_avg_decline_ft": 2.53,
+     "mag_table": "2020 PRODUCTION COMPARED TO MODELED AVAILABLE GROUNDWATER",
+     "mag_page": 38,
+     "mag_label": "2020 MAG",
+     "mag_af": 401663.0,
+     "production_year": 2023,
+     "production_af": 314059.0,
+     "pct_difference_as_printed": -26.68,
+     "average_window": [
+      2019,
+      2023
+     ],
+     "average_production_af": 335072.0,
+     "average_pct_difference_as_printed": -19.87
+    },
+    {
+     "report_year": 2023,
+     "county": "Hansford",
+     "row": "Hansford",
+     "declines_table": "2023 AVERAGE DEPTH TO WATER AND COMPARISONS OF AVERAGE DECLINE IN",
+     "declines_page": 25,
+     "avg_depth_to_water_ft": 306.0,
+     "decline_year_as_labelled": 2024,
+     "avg_well_decline_ft": 1.54,
+     "previous_year_as_labelled": 2023,
+     "previous_year_avg_well_decline_ft": 1.54,
+     "current_5yr_avg_decline_ft": 1.54,
+     "previous_5yr_avg_decline_ft": 1.53,
+     "previous_window_as_printed": "5-Year",
+     "current_10yr_avg_decline_ft": 1.53,
+     "previous_10yr_avg_decline_ft": 1.5,
+     "mag_table": "2020 PRODUCTION COMPARED TO MODELED AVAILABLE GROUNDWATER",
+     "mag_page": 38,
+     "mag_label": "2020 MAG",
+     "mag_af": 275016.0,
+     "production_year": 2023,
+     "production_af": 217323.0,
+     "pct_difference_as_printed": -26.55,
+     "average_window": [
+      2019,
+      2023
+     ],
+     "average_production_af": 205645.0,
+     "average_pct_difference_as_printed": -33.73
+    },
+    {
+     "report_year": 2023,
+     "county": "Hartley",
+     "row": "Hartley",
+     "declines_table": "2023 AVERAGE DEPTH TO WATER AND COMPARISONS OF AVERAGE DECLINE IN",
+     "declines_page": 25,
+     "avg_depth_to_water_ft": 375.0,
+     "decline_year_as_labelled": 2024,
+     "avg_well_decline_ft": 2.38,
+     "previous_year_as_labelled": 2023,
+     "previous_year_avg_well_decline_ft": 3.36,
+     "current_5yr_avg_decline_ft": 3.35,
+     "previous_5yr_avg_decline_ft": 3.28,
+     "previous_window_as_printed": "5-Year",
+     "current_10yr_avg_decline_ft": 3.33,
+     "previous_10yr_avg_decline_ft": 3.25,
+     "mag_table": "2020 PRODUCTION COMPARED TO MODELED AVAILABLE GROUNDWATER",
+     "mag_page": 38,
+     "mag_label": "2020 MAG",
+     "mag_af": 409187.0,
+     "production_year": 2023,
+     "production_af": 379495.0,
+     "pct_difference_as_printed": -9.56,
+     "average_window": [
+      2019,
+      2023
+     ],
+     "average_production_af": 390459.0,
+     "average_pct_difference_as_printed": -4.8
+    },
+    {
+     "report_year": 2023,
+     "county": "Hutchinson",
+     "row": "Hutchinson",
+     "declines_table": "2023 AVERAGE DEPTH TO WATER AND COMPARISONS OF AVERAGE DECLINE IN",
+     "declines_page": 25,
+     "avg_depth_to_water_ft": 347.0,
+     "decline_year_as_labelled": 2024,
+     "avg_well_decline_ft": 1.55,
+     "previous_year_as_labelled": 2023,
+     "previous_year_avg_well_decline_ft": 1.54,
+     "current_5yr_avg_decline_ft": 1.53,
+     "previous_5yr_avg_decline_ft": 1.48,
+     "previous_window_as_printed": "5-Year",
+     "current_10yr_avg_decline_ft": 1.51,
+     "previous_10yr_avg_decline_ft": 1.44,
+     "mag_table": "2020 PRODUCTION COMPARED TO MODELED AVAILABLE GROUNDWATER",
+     "mag_page": 38,
+     "mag_label": "2020 MAG",
+     "mag_af": 62803.0,
+     "production_year": 2023,
+     "production_af": 88108.0,
+     "pct_difference_as_printed": 28.72,
+     "average_window": [
+      2019,
+      2023
+     ],
+     "average_production_af": 83122.0,
+     "average_pct_difference_as_printed": 24.44
+    },
+    {
+     "report_year": 2023,
+     "county": "Lipscomb",
+     "row": "Lipscomb",
+     "declines_table": "2023 AVERAGE DEPTH TO WATER AND COMPARISONS OF AVERAGE DECLINE IN",
+     "declines_page": 25,
+     "avg_depth_to_water_ft": 158.0,
+     "decline_year_as_labelled": 2024,
+     "avg_well_decline_ft": 0.88,
+     "previous_year_as_labelled": 2023,
+     "previous_year_avg_well_decline_ft": 0.88,
+     "current_5yr_avg_decline_ft": 0.88,
+     "previous_5yr_avg_decline_ft": 0.86,
+     "previous_window_as_printed": "5-Year",
+     "current_10yr_avg_decline_ft": 0.87,
+     "previous_10yr_avg_decline_ft": 0.82,
+     "mag_table": "2020 PRODUCTION COMPARED TO MODELED AVAILABLE GROUNDWATER",
+     "mag_page": 38,
+     "mag_label": "2020 MAG",
+     "mag_af": 266809.0,
+     "production_year": 2023,
+     "production_af": 48574.0,
+     "pct_difference_as_printed": -449.28,
+     "average_window": [
+      2019,
+      2023
+     ],
+     "average_production_af": 52995.0,
+     "average_pct_difference_as_printed": -403.46
+    },
+    {
+     "report_year": 2023,
+     "county": "Moore",
+     "row": "Moore",
+     "declines_table": "2023 AVERAGE DEPTH TO WATER AND COMPARISONS OF AVERAGE DECLINE IN",
+     "declines_page": 25,
+     "avg_depth_to_water_ft": 356.0,
+     "decline_year_as_labelled": 2024,
+     "avg_well_decline_ft": 1.8,
+     "previous_year_as_labelled": 2023,
+     "previous_year_avg_well_decline_ft": 1.81,
+     "current_5yr_avg_decline_ft": 1.82,
+     "previous_5yr_avg_decline_ft": 1.87,
+     "previous_window_as_printed": "5-Year",
+     "current_10yr_avg_decline_ft": 1.85,
+     "previous_10yr_avg_decline_ft": 1.68,
+     "mag_table": "2020 PRODUCTION COMPARED TO MODELED AVAILABLE GROUNDWATER",
+     "mag_page": 38,
+     "mag_label": "2020 MAG",
+     "mag_af": 219654.0,
+     "production_year": 2023,
+     "production_af": 196489.0,
+     "pct_difference_as_printed": -11.79,
+     "average_window": [
+      2019,
+      2023
+     ],
+     "average_production_af": 194018.0,
+     "average_pct_difference_as_printed": -13.21
+    },
+    {
+     "report_year": 2023,
+     "county": "Ochiltree",
+     "row": "Ochiltree",
+     "declines_table": "2023 AVERAGE DEPTH TO WATER AND COMPARISONS OF AVERAGE DECLINE IN",
+     "declines_page": 25,
+     "avg_depth_to_water_ft": 341.0,
+     "decline_year_as_labelled": 2024,
+     "avg_well_decline_ft": 1.06,
+     "previous_year_as_labelled": 2023,
+     "previous_year_avg_well_decline_ft": 1.07,
+     "current_5yr_avg_decline_ft": 1.08,
+     "previous_5yr_avg_decline_ft": 1.13,
+     "previous_window_as_printed": "5-Year",
+     "current_10yr_avg_decline_ft": 1.13,
+     "previous_10yr_avg_decline_ft": 1.17,
+     "mag_table": "2020 PRODUCTION COMPARED TO MODELED AVAILABLE GROUNDWATER",
+     "mag_page": 38,
+     "mag_label": "2020 MAG",
+     "mag_af": 243778.0,
+     "production_year": 2023,
+     "production_af": 108320.0,
+     "pct_difference_as_printed": -125.05,
+     "average_window": [
+      2019,
+      2023
+     ],
+     "average_production_af": 106644.0,
+     "average_pct_difference_as_printed": -128.59
+    },
+    {
+     "report_year": 2023,
+     "county": "Sherman",
+     "row": "Sherman",
+     "declines_table": "2023 AVERAGE DEPTH TO WATER AND COMPARISONS OF AVERAGE DECLINE IN",
+     "declines_page": 25,
+     "avg_depth_to_water_ft": 326.0,
+     "decline_year_as_labelled": 2024,
+     "avg_well_decline_ft": 2.85,
+     "previous_year_as_labelled": 2023,
+     "previous_year_avg_well_decline_ft": 2.82,
+     "current_5yr_avg_decline_ft": 2.79,
+     "previous_5yr_avg_decline_ft": 2.58,
+     "previous_window_as_printed": "5-Year",
+     "current_10yr_avg_decline_ft": 2.67,
+     "previous_10yr_avg_decline_ft": 2.46,
+     "mag_table": "2020 PRODUCTION COMPARED TO MODELED AVAILABLE GROUNDWATER",
+     "mag_page": 38,
+     "mag_label": "2020 MAG",
+     "mag_af": 398183.0,
+     "production_year": 2023,
+     "production_af": 301707.0,
+     "pct_difference_as_printed": -31.98,
+     "average_window": [
+      2019,
+      2023
+     ],
+     "average_production_af": 316221.0,
+     "average_pct_difference_as_printed": -25.92
+    },
+    {
+     "report_year": 2023,
+     "county": null,
+     "row": "East Management Area",
+     "mag_table": "2020 PRODUCTION COMPARED TO MODELED AVAILABLE GROUNDWATER",
+     "mag_page": 38,
+     "mag_label": "2020 MAG",
+     "mag_af": 848406.0,
+     "production_year": 2023,
+     "production_af": 462325.0,
+     "pct_difference_as_printed": -83.51,
+     "average_window": [
+      2019,
+      2023
+     ],
+     "average_production_af": 448405.0,
+     "average_pct_difference_as_printed": -89.21
+    },
+    {
+     "report_year": 2023,
+     "county": null,
+     "row": "District-wide",
+     "declines_table": "2023 AVERAGE DEPTH TO WATER AND COMPARISONS OF AVERAGE DECLINE IN",
+     "declines_page": 25,
+     "avg_depth_to_water_ft": 317.0,
+     "decline_year_as_labelled": 2024,
+     "avg_well_decline_ft": 1.8,
+     "previous_year_as_labelled": 2023,
+     "previous_year_avg_well_decline_ft": 1.92,
+     "current_5yr_avg_decline_ft": 1.92,
+     "previous_5yr_avg_decline_ft": 1.92,
+     "previous_window_as_printed": "5-Year",
+     "current_10yr_avg_decline_ft": 1.93,
+     "previous_10yr_avg_decline_ft": 1.86,
+     "mag_table": "2020 PRODUCTION COMPARED TO MODELED AVAILABLE GROUNDWATER",
+     "mag_page": 38,
+     "mag_label": "2020 MAG",
+     "mag_af": 2277093.0,
+     "production_year": 2023,
+     "production_af": 1651075.0,
+     "pct_difference_as_printed": -37.92,
+     "average_window": [
+      2019,
+      2023
+     ],
+     "average_production_af": 1684175.0,
+     "average_pct_difference_as_printed": -35.21
+    },
+    {
+     "report_year": 2023,
+     "county": null,
+     "row": "West Management Area",
+     "mag_table": "2020 PRODUCTION COMPARED TO MODELED AVAILABLE GROUNDWATER",
+     "mag_page": 38,
+     "mag_label": "2020 MAG",
+     "mag_af": 1428687.0,
+     "production_year": 2023,
+     "production_af": 1188750.0,
+     "pct_difference_as_printed": -20.18,
+     "average_window": [
+      2019,
+      2023
+     ],
+     "average_production_af": 1235770.0,
+     "average_pct_difference_as_printed": -15.61
+    }
+   ],
+   "targets": [
+    {
+     "aquifer": "Ogallala and Rita Blanca",
+     "statement": "At least 40 percent of volume in storage remaining for each 50-year period between 2018 and 2080 in Dallam, Hartley, Moore, and Sherman counties",
+     "adopted": "2021-08-26",
+     "file": "GMA1_DFC_2021.pdf",
+     "parsed": {
+      "percent_remaining": 40.0,
+      "percent_of": "volume in storage",
+      "target_year": 2080,
+      "baseline_year": 2018
+     },
+     "counties_named": [
+      "Dallam",
+      "Hartley",
+      "Moore",
+      "Sherman"
+     ],
+     "kind": "GMA 1's adopted condition (TWDB's summary), quoted for the counties it names — not the District's own tracking figure"
+    },
+    {
+     "aquifer": "Ogallala and Rita Blanca",
+     "statement": "At least 50 percent of volume in storage remaining for each 50-year period between 2018 and 2080 in Hansford, Hutchinson, Lipscomb, Ochiltree, Carson, Donley, Gray, Roberts, Wheeler, and Oldham counties; and within the Panhandle District portions of Armstrong and Potter counties",
+     "adopted": "2021-08-26",
+     "file": "GMA1_DFC_2021.pdf",
+     "parsed": {
+      "percent_remaining": 50.0,
+      "percent_of": "volume in storage",
+      "target_year": 2080,
+      "baseline_year": 2018
+     },
+     "counties_named": [
+      "Hansford",
+      "Hutchinson",
+      "Lipscomb",
+      "Ochiltree"
+     ],
+     "kind": "GMA 1's adopted condition (TWDB's summary), quoted for the counties it names — not the District's own tracking figure"
+    },
+    {
+     "aquifer": "Dockum",
+     "statement": "At least 40 percent of the average available drawdown remaining for each 50-year period between 2018 and 2080 for Dallam, Hartley, Moore, and Sherman counties",
+     "adopted": "2021-08-26",
+     "file": "GMA1_DFC_2021.pdf",
+     "parsed": {
+      "percent_remaining": 40.0,
+      "percent_of": "average available drawdown",
+      "target_year": 2080,
+      "baseline_year": 2018
+     },
+     "counties_named": [
+      "Dallam",
+      "Hartley",
+      "Moore",
+      "Sherman"
+     ],
+     "kind": "GMA 1's adopted condition (TWDB's summary), quoted for the counties it names — not the District's own tracking figure"
+    }
+   ],
+   "checks": {
+    "pct_difference_convention": {
+     "by_report": {
+      "2019": {
+       "as_share_of_production": 0,
+       "as_share_of_mag": 11,
+       "neither": 0,
+       "convention": "as_share_of_mag"
+      },
+      "2021": {
+       "as_share_of_production": 1,
+       "as_share_of_mag": 10,
+       "neither": 0,
+       "convention": "as_share_of_mag"
+      },
+      "2022": {
+       "as_share_of_production": 11,
+       "as_share_of_mag": 0,
+       "neither": 0,
+       "convention": "as_share_of_production"
+      },
+      "2023": {
+       "as_share_of_production": 9,
+       "as_share_of_mag": 0,
+       "neither": 2,
+       "convention": "as_share_of_production"
+      }
+     },
+     "neither": [
+      {
+       "report_year": 2023,
+       "row": "Dallam",
+       "printed": -26.68,
+       "as_share_of_production": -27.89,
+       "as_share_of_mag": -21.81
+      },
+      {
+       "report_year": 2023,
+       "row": "Hartley",
+       "printed": -9.56,
+       "as_share_of_production": -7.82,
+       "as_share_of_mag": -7.26
+      }
+     ],
+     "reading": "the District's printed percentage is the difference between production and the MAG, but its convention changes from report to report: the 2019 report as a share of the MAG on 11 of 11 rows; the 2021 report as a share of the MAG on 10 of 11 rows; the 2022 report as a share of production on 11 of 11 rows; the 2023 report as a share of production on 9 of 11 rows — carried as printed, never recomputed"
+    },
+    "depth_table_vs_declines_column": {
+     "agree": 19,
+     "disagree": [
+      {
+       "report_year": 2019,
+       "row": "Dallam",
+       "depth_table_ft": 314.0,
+       "declines_table_ft": 302.0
+      },
+      {
+       "report_year": 2019,
+       "row": "Hansford",
+       "depth_table_ft": 312.0,
+       "declines_table_ft": 307.0
+      },
+      {
+       "report_year": 2019,
+       "row": "Hartley",
+       "depth_table_ft": 356.0,
+       "declines_table_ft": 362.0
+      },
+      {
+       "report_year": 2019,
+       "row": "Hutchinson",
+       "depth_table_ft": 349.0,
+       "declines_table_ft": 351.0
+      },
+      {
+       "report_year": 2019,
+       "row": "Lipscomb",
+       "depth_table_ft": 158.0,
+       "declines_table_ft": 181.0
+      },
+      {
+       "report_year": 2019,
+       "row": "Moore",
+       "depth_table_ft": 348.0,
+       "declines_table_ft": 359.0
+      },
+      {
+       "report_year": 2019,
+       "row": "Ochiltree",
+       "depth_table_ft": 356.0,
+       "declines_table_ft": 347.0
+      },
+      {
+       "report_year": 2019,
+       "row": "Sherman",
+       "depth_table_ft": 330.0,
+       "declines_table_ft": 320.0
+      },
+      {
+       "report_year": 2021,
+       "row": "Dallam",
+       "depth_table_ft": 290.0,
+       "declines_table_ft": 282.0
+      },
+      {
+       "report_year": 2021,
+       "row": "Hansford",
+       "depth_table_ft": 303.0,
+       "declines_table_ft": 302.0
+      },
+      {
+       "report_year": 2021,
+       "row": "Hartley",
+       "depth_table_ft": 365.0,
+       "declines_table_ft": 364.0
+      },
+      {
+       "report_year": 2021,
+       "row": "Lipscomb",
+       "depth_table_ft": 164.0,
+       "declines_table_ft": 162.0
+      },
+      {
+       "report_year": 2021,
+       "row": "Ochiltree",
+       "depth_table_ft": 341.0,
+       "declines_table_ft": 333.0
+      },
+      {
+       "report_year": 2021,
+       "row": "Sherman",
+       "depth_table_ft": 321.0,
+       "declines_table_ft": 313.0
+      }
+     ]
+    },
+    "labelled_declines_reprinted": {
+     "agree": 9,
+     "printed_differently": [
+      {
+       "row": "Dallam",
+       "label": 2019,
+       "prints": [
+        {
+         "report_year": 2018,
+         "value_ft": 3.71
+        },
+        {
+         "report_year": 2019,
+         "value_ft": 3.71
+        },
+        {
+         "report_year": 2021,
+         "value_ft": 2.61
+        }
+       ]
+      },
+      {
+       "row": "Dallam",
+       "label": 2023,
+       "prints": [
+        {
+         "report_year": 2022,
+         "value_ft": 2.65
+        },
+        {
+         "report_year": 2023,
+         "value_ft": 2.33
+        }
+       ]
+      },
+      {
+       "row": "District-wide",
+       "label": 2019,
+       "prints": [
+        {
+         "report_year": 2018,
+         "value_ft": 2.44
+        },
+        {
+         "report_year": 2019,
+         "value_ft": 2.44
+        },
+        {
+         "report_year": 2021,
+         "value_ft": 1.91
+        }
+       ]
+      },
+      {
+       "row": "District-wide",
+       "label": 2023,
+       "prints": [
+        {
+         "report_year": 2022,
+         "value_ft": 2.07
+        },
+        {
+         "report_year": 2023,
+         "value_ft": 1.92
+        }
+       ]
+      },
+      {
+       "row": "Hansford",
+       "label": 2019,
+       "prints": [
+        {
+         "report_year": 2018,
+         "value_ft": 2.03
+        },
+        {
+         "report_year": 2019,
+         "value_ft": 2.03
+        },
+        {
+         "report_year": 2021,
+         "value_ft": 1.7
+        }
+       ]
+      },
+      {
+       "row": "Hansford",
+       "label": 2023,
+       "prints": [
+        {
+         "report_year": 2022,
+         "value_ft": 1.79
+        },
+        {
+         "report_year": 2023,
+         "value_ft": 1.54
+        }
+       ]
+      },
+      {
+       "row": "Hartley",
+       "label": 2019,
+       "prints": [
+        {
+         "report_year": 2018,
+         "value_ft": 3.0
+        },
+        {
+         "report_year": 2019,
+         "value_ft": 3.0
+        },
+        {
+         "report_year": 2021,
+         "value_ft": 3.08
+        }
+       ]
+      },
+      {
+       "row": "Hartley",
+       "label": 2023,
+       "prints": [
+        {
+         "report_year": 2022,
+         "value_ft": 3.06
+        },
+        {
+         "report_year": 2023,
+         "value_ft": 3.36
+        }
+       ]
+      },
+      {
+       "row": "Hutchinson",
+       "label": 2019,
+       "prints": [
+        {
+         "report_year": 2018,
+         "value_ft": 1.7
+        },
+        {
+         "report_year": 2019,
+         "value_ft": 1.7
+        },
+        {
+         "report_year": 2021,
+         "value_ft": 1.47
+        }
+       ]
+      },
+      {
+       "row": "Hutchinson",
+       "label": 2023,
+       "prints": [
+        {
+         "report_year": 2022,
+         "value_ft": 1.64
+        },
+        {
+         "report_year": 2023,
+         "value_ft": 1.54
+        }
+       ]
+      },
+      {
+       "row": "Lipscomb",
+       "label": 2019,
+       "prints": [
+        {
+         "report_year": 2018,
+         "value_ft": 1.19
+        },
+        {
+         "report_year": 2019,
+         "value_ft": 1.19
+        },
+        {
+         "report_year": 2021,
+         "value_ft": 0.49
+        }
+       ]
+      },
+      {
+       "row": "Lipscomb",
+       "label": 2023,
+       "prints": [
+        {
+         "report_year": 2022,
+         "value_ft": 0.95
+        },
+        {
+         "report_year": 2023,
+         "value_ft": 0.88
+        }
+       ]
+      },
+      {
+       "row": "Moore",
+       "label": 2019,
+       "prints": [
+        {
+         "report_year": 2018,
+         "value_ft": 2.68
+        },
+        {
+         "report_year": 2019,
+         "value_ft": 2.68
+        },
+        {
+         "report_year": 2021,
+         "value_ft": 2.34
+        }
+       ]
+      },
+      {
+       "row": "Moore",
+       "label": 2023,
+       "prints": [
+        {
+         "report_year": 2022,
+         "value_ft": 2.34
+        },
+        {
+         "report_year": 2023,
+         "value_ft": 1.81
+        }
+       ]
+      },
+      {
+       "row": "Ochiltree",
+       "label": 2019,
+       "prints": [
+        {
+         "report_year": 2018,
+         "value_ft": 1.75
+        },
+        {
+         "report_year": 2019,
+         "value_ft": 1.75
+        },
+        {
+         "report_year": 2021,
+         "value_ft": 1.14
+        }
+       ]
+      },
+      {
+       "row": "Ochiltree",
+       "label": 2023,
+       "prints": [
+        {
+         "report_year": 2022,
+         "value_ft": 1.46
+        },
+        {
+         "report_year": 2023,
+         "value_ft": 1.07
+        }
+       ]
+      },
+      {
+       "row": "Sherman",
+       "label": 2019,
+       "prints": [
+        {
+         "report_year": 2018,
+         "value_ft": 3.46
+        },
+        {
+         "report_year": 2019,
+         "value_ft": 3.46
+        },
+        {
+         "report_year": 2021,
+         "value_ft": 2.45
+        }
+       ]
+      },
+      {
+       "row": "Sherman",
+       "label": 2023,
+       "prints": [
+        {
+         "report_year": 2022,
+         "value_ft": 2.69
+        },
+        {
+         "report_year": 2023,
+         "value_ft": 2.82
+        }
+       ]
+      }
+     ]
+    },
+    "district_mag_vs_twdb_2021_summary": {
+     "district_mag_label": "2020 MAG",
+     "district_mag_basis_as_printed": "GAM Run 16-029 MAG (the 2018 and 2022 reports' wording)",
+     "twdb_2021_summary_gam_runs": [],
+     "by_county": {
+      "Dallam": {
+       "district_2020_mag_af": 401663.0,
+       "twdb_2021_summary_2020_af_all_aquifers_in_the_county": null,
+       "difference_af": null
+      },
+      "Hansford": {
+       "district_2020_mag_af": 275016.0,
+       "twdb_2021_summary_2020_af_all_aquifers_in_the_county": null,
+       "difference_af": null
+      },
+      "Hartley": {
+       "district_2020_mag_af": 409187.0,
+       "twdb_2021_summary_2020_af_all_aquifers_in_the_county": null,
+       "difference_af": null
+      },
+      "Hutchinson": {
+       "district_2020_mag_af": 62803.0,
+       "twdb_2021_summary_2020_af_all_aquifers_in_the_county": null,
+       "difference_af": null
+      },
+      "Lipscomb": {
+       "district_2020_mag_af": 266809.0,
+       "twdb_2021_summary_2020_af_all_aquifers_in_the_county": null,
+       "difference_af": null
+      },
+      "Moore": {
+       "district_2020_mag_af": 219654.0,
+       "twdb_2021_summary_2020_af_all_aquifers_in_the_county": null,
+       "difference_af": null
+      },
+      "Ochiltree": {
+       "district_2020_mag_af": 243778.0,
+       "twdb_2021_summary_2020_af_all_aquifers_in_the_county": null,
+       "difference_af": null
+      },
+      "Sherman": {
+       "district_2020_mag_af": 398183.0,
+       "twdb_2021_summary_2020_af_all_aquifers_in_the_county": null,
+       "difference_af": null
+      }
+     },
+     "reading": "the District's figure is the MAG it applies, from the run it names; TWDB's 2021 summary sums every aquifer's row for the whole county, and the District covers only part of Hartley, Hutchinson and Moore — recorded side by side, not reconciled"
+    }
+   },
+   "notes": {
+    "measurement": "water levels are measured in District monitor wells each winter, January to mid-March, before the production season; the declines table gives the average depth to water and average well decline in 'select District water level monitor wells'",
+    "district_caveat_as_printed": "Because monitor wells sit mostly in areas of heavier use, they tend to overstate a true county-wide average; the numbers here should be read as the leading edge of change, not the typical field (the District's 2025-2026 Hydrology Report)",
+    "labels": "the decline columns are carried under the year the District prints on them; the same label is printed with different figures in different reports (checks.labelled_declines_reprinted), so every figure is kept with its report and the latest report is rendered",
+    "thickness": "the District recalculates saturated thickness every other year from monitor-well data; a report without the table is a year without a recalculation",
+    "mag": "the 2020 MAG is the figure the District applies (GAM Run 16-029 by its own titles); the percentage is the District's own, and its convention changes from report to report (checks.pct_difference_convention: a share of the MAG in the 2019 and 2021 reports, a share of production in the 2022 and 2023 reports, two 2023 rows matching neither) — carried as printed, never recomputed",
+    "production": "the same county production figures are in district_production.json under scope 'county', where a year printed in two reports is compared"
+   },
+   "linkage": {
+    "gma": 1,
+    "district": "North Plains Groundwater Conservation District",
+    "district_key_in_gcd_counties": "NORTH PLAINS GCD",
+    "counties": [
+     "Dallam",
+     "Hartley",
+     "Lipscomb",
+     "Sherman",
+     "Hansford",
+     "Ochiltree",
+     "Moore",
+     "Hutchinson"
+    ],
+    "district_share_by_county": {
+     "Dallam": 0.2038,
+     "Hartley": 0.1647,
+     "Lipscomb": 0.1262,
+     "Sherman": 0.125,
+     "Hansford": 0.1247,
+     "Ochiltree": 0.1243,
+     "Moore": 0.0938,
+     "Hutchinson": 0.0368
+    },
+    "dfc_2021_records": [
+     "At least 40 percent of volume in storage remaining for each 50-year period between 2018 and 2080 in Dallam, Hartley, Moore, and Sherman counties",
+     "At least 50 percent of volume in storage remaining for each 50-year period between 2018 and 2080 in Hansford, Hutchinson, Lipscomb, Ochiltree, Carson, Donley, Gray, Roberts, Wheeler, and Oldham counties; and within the Panhandle District portions of Armstrong and Potter counties",
+     "At least 40 percent of the average available drawdown remaining for each 50-year period between 2018 and 2080 for Dallam, Hartley, Moore, and Sherman counties"
+    ],
+    "mag_store": "data/mag/mag_2021.csv (GMA 1 rows for the eight counties, summed for 2020 in checks)",
+    "production_store": "data/water/district_production.json (North Plains Groundwater Conservation District: reported_production_af by county 2013–2023)",
+    "units_store": "data/water/district_production_units.json and district_drilling_permits.json (the District's GPUs and permits, batch 11)"
    }
   }
  ]

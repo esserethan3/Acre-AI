@@ -37,9 +37,29 @@ exempt estimate as the production store carries them; the District's MAG is
 set beside the sum of Kerr County's Trinity rows in TWDB's own 2021 MAG
 summary (data/mag) and the difference is recorded, not explained away.
 
+NORTH PLAINS GCD (eight Panhandle counties) — a second record, of a different
+shape ('county_rows'): its Annual Management Plan Progress Reports print,
+county by county, the average depth to water in its select monitor wells, the
+average well decline for the labelled year and the year before, the current
+and previous five- and ten-year average declines, the estimated average
+saturated thickness (every other year) and the report year's reported
+production beside the 2020 modeled available groundwater with the District's
+own percentage. Read through npgcd_reports (2017, 2018, 2019, 2021, 2022 and
+2023 print the tables in their text layers; 2014–2016, 2020 and 2024 print
+them as pictures and are refused). Every figure is carried with the report
+that printed it and under the label it printed: the District labels a
+decline column by a year, and the same label is printed with different
+figures in different reports (listed under checks), so the latest report's
+row is what a parcel's line renders. The District says its monitor wells sit
+mostly in areas of heavier use and tend to overstate a county-wide average,
+and the store repeats it. The percentage against the MAG is checked against
+both readings (a share of production, a share of the MAG) and the one the
+printed figures agree with is recorded as a reading, never asserted.
+
 WHAT IT IS NOT: a measurement at any well, a parcel's compliance with
 anything, a permit, an entitlement or a statement of water under a parcel —
-a district-wide planning comparison the District itself publishes.
+a district-wide (or county-wide) planning comparison the District itself
+publishes.
 """
 from __future__ import annotations
 
@@ -206,6 +226,133 @@ def linkage() -> dict:
             "levels_store": "data/water/district_water_levels.json.gz (source hgcd_monitor_wells: the Edwards and Middle Trinity history sheets and the monthly table; the DFC monitor-well averages here are the District's own yearly averages, not recomputed from those sheets)"}
 
 
+# ---------------------------------------------------------------- North Plains GCD: county rows from its Annual Management Plan Progress Reports
+NP = "North Plains Groundwater Conservation District"
+NP_COUNTIES = ["Dallam", "Hansford", "Hartley", "Hutchinson", "Lipscomb", "Moore", "Ochiltree", "Sherman"]
+NP_ROW_WORD = {"Total": "District-wide", "West": "West Management Area", "East": "East Management Area"}
+PCT_TOLERANCE = 0.06
+
+
+def _np_checks(rows: list[dict]) -> dict:
+    """The tables against themselves and against the stores already held — each a recorded difference, never a correction."""
+    conv: dict = {"by_report": {}, "neither": []}
+    for r in rows:
+        if r.get("mag_af") and r.get("production_af") and r.get("pct_difference_as_printed") is not None:
+            p, m, printed = r["production_af"], r["mag_af"], r["pct_difference_as_printed"]
+            of_prod, of_mag = (p - m) / p * 100.0, (p - m) / m * 100.0
+            by = conv["by_report"].setdefault(str(r["report_year"]), {"as_share_of_production": 0, "as_share_of_mag": 0, "neither": 0})
+            if abs(printed - of_prod) <= PCT_TOLERANCE:
+                by["as_share_of_production"] += 1
+            elif abs(printed - of_mag) <= PCT_TOLERANCE:
+                by["as_share_of_mag"] += 1
+            else:
+                by["neither"] += 1
+                conv["neither"].append({"report_year": r["report_year"], "row": r["row"], "printed": printed, "as_share_of_production": round(of_prod, 2), "as_share_of_mag": round(of_mag, 2)})
+    words = []
+    for y, by in sorted(conv["by_report"].items()):
+        best = max(by, key=lambda k: by[k])
+        words.append(f"the {y} report {'as a share of the MAG' if best == 'as_share_of_mag' else 'as a share of production' if best == 'as_share_of_production' else 'matching neither reading'} on {by[best]} of {sum(by.values())} rows")
+    conv["reading"] = "the District's printed percentage is the difference between production and the MAG, but its convention changes from report to report: " + "; ".join(words) + " — carried as printed, never recomputed"
+    conv["by_report"] = {y: {**by, "convention": max(by, key=lambda k: by[k])} for y, by in conv["by_report"].items()}
+    depth = {"agree": 0, "disagree": []}
+    for r in rows:
+        if r.get("depth_to_water_table_ft") is not None and r.get("avg_depth_to_water_ft") is not None:
+            if r["depth_to_water_table_ft"] == r["avg_depth_to_water_ft"]:
+                depth["agree"] += 1
+            else:
+                depth["disagree"].append({"report_year": r["report_year"], "row": r["row"], "depth_table_ft": r["depth_to_water_table_ft"], "declines_table_ft": r["avg_depth_to_water_ft"]})
+    prints: dict[tuple, list] = {}
+    for r in rows:
+        for lab, val in ((r.get("decline_year_as_labelled"), r.get("avg_well_decline_ft")), (r.get("previous_year_as_labelled"), r.get("previous_year_avg_well_decline_ft"))):
+            if lab and val is not None:
+                prints.setdefault((r["row"], lab), []).append({"report_year": r["report_year"], "value_ft": val})
+    agree, differ = 0, []
+    for (row, lab), ps in sorted(prints.items()):
+        vals = {p["value_ft"] for p in ps}
+        if len(ps) >= 2 and len(vals) == 1:
+            agree += 1
+        elif len(vals) > 1:
+            differ.append({"row": row, "label": lab, "prints": ps})
+    mag_cmp = {}
+    mag_csv = os.path.join(ROOT, "data", "mag", "mag_2021.csv")
+    if os.path.exists(mag_csv):
+        import csv  # noqa: PLC0415
+        twdb: dict[str, float] = {}
+        runs: set[str] = set()
+        with open(mag_csv, encoding="utf-8", newline="") as fh:
+            for rec in csv.DictReader(fh):
+                if rec.get("gma") == "1" and rec.get("county") in NP_COUNTIES and rec.get("y2020"):
+                    twdb[rec["county"]] = twdb.get(rec["county"], 0.0) + float(rec["y2020"])
+                    runs.add(rec.get("gam_run") or "")
+        latest = {r["row"]: r for r in rows if r.get("mag_af") and r["row"] in NP_COUNTIES}
+        mag_cmp = {"district_mag_label": next((r["mag_label"] for r in rows if r.get("mag_label")), None), "district_mag_basis_as_printed": "GAM Run 16-029 MAG (the 2018 and 2022 reports' wording)",
+                   "twdb_2021_summary_gam_runs": sorted(runs), "by_county": {c: {"district_2020_mag_af": latest[c]["mag_af"], "twdb_2021_summary_2020_af_all_aquifers_in_the_county": twdb.get(c),
+                                                                                "difference_af": (latest[c]["mag_af"] - twdb[c]) if c in twdb else None} for c in NP_COUNTIES if c in latest},
+                   "reading": "the District's figure is the MAG it applies, from the run it names; TWDB's 2021 summary sums every aquifer's row for the whole county, and the District covers only part of Hartley, Hutchinson and Moore — recorded side by side, not reconciled"}
+    return {"pct_difference_convention": conv, "depth_table_vs_declines_column": depth, "labelled_declines_reprinted": {"agree": agree, "printed_differently": differ},
+            "district_mag_vs_twdb_2021_summary": mag_cmp}
+
+
+def north_plains_record() -> dict:
+    """The District's county rows, one per (report, county / management area / District-wide), each table's figures under
+    the report that printed them."""
+    import npgcd_reports  # noqa: PLC0415
+    reps = npgcd_reports.read_all()
+    rows, docs = [], []
+    for rep in reps:
+        t, yr = rep["tables"], rep["report_year"]
+        docs.append({"report_year": yr, "url": rep["url"], "linked_from": rep["linked_from"], "linked_as": rep["linked_as"], "sha256": rep["sha256"], "bytes": rep["bytes"], "pages": rep["pages"],
+                     "tables_read": [k for k, v in t.items() if v], "refused": rep["notes"], "read_with": rep["read_with"], "retrieved": dt.date.today().isoformat()})
+        keys: set[str] = set()
+        for k in ("declines", "depth", "thickness", "mag"):
+            if t[k]:
+                keys |= set((t[k].get("rows") or t[k].get("values") or {}).keys())
+        for key in sorted(keys, key=lambda k: (k not in NP_COUNTIES, NP_COUNTIES.index(k) if k in NP_COUNTIES else k)):
+            r: dict = {"report_year": yr, "county": key if key in NP_COUNTIES else None, "row": key if key in NP_COUNTIES else NP_ROW_WORD.get(key, key)}
+            d = (t["declines"] or {}).get("rows", {}).get(key)
+            if d:
+                labs = list(t["declines"].get("column_years_as_labelled") or []) + [None, None]
+                r.update({"declines_table": t["declines"]["title"], "declines_page": t["declines"]["page"], "avg_depth_to_water_ft": d["avg_depth_to_water_ft"],
+                          "decline_year_as_labelled": labs[0], "avg_well_decline_ft": d["decline_ft"], "previous_year_as_labelled": labs[1], "previous_year_avg_well_decline_ft": d["previous_year_decline_ft"],
+                          "current_5yr_avg_decline_ft": d["current_5yr_avg_decline_ft"], "previous_5yr_avg_decline_ft": d["previous_5yr_avg_decline_ft"], "previous_window_as_printed": t["declines"]["previous_window"],
+                          "current_10yr_avg_decline_ft": d["current_10yr_avg_decline_ft"], "previous_10yr_avg_decline_ft": d["previous_10yr_avg_decline_ft"]})
+            dep = (t["depth"] or {}).get("values", {}).get(key)
+            if dep is not None:
+                r.update({"depth_to_water_table_ft": dep, "depth_table": t["depth"]["title"], "depth_page": t["depth"]["page"]})
+            th = (t["thickness"] or {}).get("values", {}).get(key)
+            if th is not None:
+                r.update({"saturated_thickness_ft": th, "saturated_thickness_table": t["thickness"]["title"], "saturated_thickness_page": t["thickness"]["page"]})
+            m = (t["mag"] or {}).get("rows", {}).get(key)
+            if m:
+                r.update({"mag_table": t["mag"]["title"], "mag_page": t["mag"]["page"], "mag_label": t["mag"]["mag_label"], "mag_af": m["mag_af"], "production_year": t["mag"]["production_year"],
+                          "production_af": m["production_af"], "pct_difference_as_printed": m["pct_difference_as_printed"], "average_window": t["mag"]["average_window"],
+                          "average_production_af": m["average_production_af"], "average_pct_difference_as_printed": m["average_pct_difference_as_printed"]})
+            rows.append(r)
+    checks = _np_checks(rows)
+    d21 = _load_json("data/water/dfc_2021.json")
+    targets = []
+    for rec in d21.get("records", []):
+        if rec.get("gma") == 1 and rec.get("table") == "relevant" and any(c in (rec.get("statement") or "") for c in NP_COUNTIES):
+            targets.append({"aquifer": rec.get("aquifer"), "statement": rec.get("statement"), "adopted": rec.get("adopted"), "file": rec.get("file"), "parsed": rec.get("parsed"),
+                            "counties_named": [c for c in NP_COUNTIES if c in (rec.get("statement") or "")],
+                            "kind": "GMA 1's adopted condition (TWDB's summary), quoted for the counties it names — not the District's own tracking figure"})
+    gc = (_load_json("data/water/gcd_counties.json").get("districts") or {}).get("NORTH PLAINS GCD") or {}
+    years_read = sorted({r["report_year"] for r in rows})
+    return {"district": NP, "gma": 1, "counties": NP_COUNTIES, "kind": "county_rows", "documents": docs, "years": [years_read[0], years_read[-1]] if years_read else None,
+            "reports_read": years_read, "rows": len(rows), "county_rows": rows, "targets": targets, "checks": checks,
+            "notes": {"measurement": "water levels are measured in District monitor wells each winter, January to mid-March, before the production season; the declines table gives the average depth to water and average well decline in 'select District water level monitor wells'",
+                      "district_caveat_as_printed": "Because monitor wells sit mostly in areas of heavier use, they tend to overstate a true county-wide average; the numbers here should be read as the leading edge of change, not the typical field (the District's 2025-2026 Hydrology Report)",
+                      "labels": "the decline columns are carried under the year the District prints on them; the same label is printed with different figures in different reports (checks.labelled_declines_reprinted), so every figure is kept with its report and the latest report is rendered",
+                      "thickness": "the District recalculates saturated thickness every other year from monitor-well data; a report without the table is a year without a recalculation",
+                      "mag": "the 2020 MAG is the figure the District applies (GAM Run 16-029 by its own titles); the percentage is the District's own, and its convention changes from report to report (checks.pct_difference_convention: a share of the MAG in the 2019 and 2021 reports, a share of production in the 2022 and 2023 reports, two 2023 rows matching neither) — carried as printed, never recomputed",
+                      "production": "the same county production figures are in district_production.json under scope 'county', where a year printed in two reports is compared"},
+            "linkage": {"gma": 1, "district": NP, "district_key_in_gcd_counties": "NORTH PLAINS GCD", "counties": gc.get("counties") or NP_COUNTIES,
+                        "district_share_by_county": {o.get("county"): o.get("share_of_district") for o in (gc.get("overlap") or [])},
+                        "dfc_2021_records": [t["statement"] for t in targets], "mag_store": "data/mag/mag_2021.csv (GMA 1 rows for the eight counties, summed for 2020 in checks)",
+                        "production_store": "data/water/district_production.json (North Plains Groundwater Conservation District: reported_production_af by county 2013–2023)",
+                        "units_store": "data/water/district_production_units.json and district_drilling_permits.json (the District's GPUs and permits, batch 11)"}}
+
+
 def build(pdf_url: str = HW_PDF) -> dict:
     blob, headers = _get(pdf_url)
     text = pdf_text(blob)
@@ -247,19 +394,20 @@ def build(pdf_url: str = HW_PDF) -> dict:
     doc = {"title_as_printed": notes.get("title_as_printed"), "pdf_title_field": "DFC and MAG Tracking Report FY 2025.xlsx", "url": pdf_url, "linked_from": HW_PAGE,
            "link_text": HW_LINK_TEXT, "bytes": len(blob), "sha256": hashlib.sha256(blob).hexdigest(), "pages": pdf_pages(blob),
            "last_modified": lm, "retrieved": dt.date.today().isoformat(), "read_with": "pdftotext -layout"}
-    district = {"district": HW, "gma": 9, "counties": ["Kerr"], "document": doc, "years": [years[0], years[-1]], "rows": len(rows),
+    district = {"district": HW, "gma": 9, "counties": ["Kerr"], "kind": "district_years", "document": doc, "years": [years[0], years[-1]], "rows": len(rows),
                 "targets": targets, "observed": observed, "mag_comparison": mag_blocks, "notes": notes, "checks": checks, "linkage": linkage()}
-    meta = {"version": "dfc-district-tracking-1", "built": dt.date.today().isoformat(), "publisher": "the groundwater conservation districts themselves (one so far: Headwaters GCD)",
-            "public_evidence": "a PDF linked from the District's own Water Data page (hgcd.org/water-data) under the text 'Download the DFC monitoring well tracking report here.'",
-            "what_this_is": "a district's own year-by-year tracking of its desired future condition: the DFC figure it applies to its monitor wells, the wells' yearly averages and drawdown from the baseline, the modelled available groundwater it applies, and its own comparison of permitted-plus-exempt demand with that MAG",
-            "kinds_kept_apart": ["targets (the District's DFC figures, attributed by it to a GAM model scenario)", "observed (yearly monitor-well averages and drawdown from 2008, as printed)",
-                                 "mag_comparison (the MAG the District applies, its permitted-plus-exempt demand, and 'left to permit' — the District's interpretation)"],
-            "units": {"drawdown": "feet, negative = below the 2008 average", "averages": "as printed, no unit labelled on the table; the District's monitor-well sheets print static levels in feet above sea level and these averages fall in that range",
+    north_plains = north_plains_record()
+    meta = {"version": "dfc-district-tracking-1", "built": dt.date.today().isoformat(), "publisher": "the groundwater conservation districts themselves (Headwaters GCD; North Plains GCD)",
+            "public_evidence": "Headwaters: a PDF linked from the District's own Water Data page (hgcd.org/water-data) under the text 'Download the DFC monitoring well tracking report here.'; North Plains: the Annual Management Plan Progress Reports linked from its Annual Report page (northplainsgcd.org), the 2023 and 2024 editions from Google Drive links on that page",
+            "what_this_is": "a district's own year-by-year tracking of its desired future condition — Headwaters: the DFC figure it applies to its monitor wells, the wells' yearly averages and drawdown from the baseline, the modelled available groundwater it applies, and its own comparison of permitted-plus-exempt demand with that MAG; North Plains: county by county, the average depth to water in its select monitor wells, the average well decline under the label it prints, the five- and ten-year average declines, the estimated saturated thickness and the year's production beside the 2020 MAG with its own percentage",
+            "kinds_kept_apart": ["targets (the District's DFC figures, attributed by it to a GAM model scenario; for North Plains, GMA 1's adopted condition quoted for the counties it names)", "observed (yearly monitor-well averages and drawdown from 2008, as printed; for North Plains, county averages under the labels printed, each with its report)",
+                                 "mag_comparison (the MAG the District applies, its permitted-plus-exempt demand, and 'left to permit' — the District's interpretation; for North Plains, production against the 2020 MAG with the District's own percentage)"],
+            "units": {"drawdown": "feet, negative = below the 2008 average (Headwaters); feet of average well decline for the labelled year, positive = falling (North Plains)", "averages": "as printed, no unit labelled on the table; the District's monitor-well sheets print static levels in feet above sea level and these averages fall in that range (Headwaters); average depth to water in feet and saturated thickness in feet (North Plains)",
                       "mag, demand, left to permit": "acre-feet a year"},
             "is_not": ["a measurement at any well", "a compliance determination for a parcel", "a permit, an entitlement or a share of the MAG for a tract",
-                       "the adopted condition itself — GMA 9's adopted Trinity condition is in dfc_2021.json; these are the District's own figures beside it"],
-            "retention": "district-wide figures only; no well identifier, holder or person appears on the document", "districts": 1}
-    return {"meta": meta, "districts": [district]}
+                       "the adopted condition itself — GMA 9's adopted Trinity condition and GMA 1's Ogallala conditions are in dfc_2021.json; these are the Districts' own figures beside them"],
+            "retention": "district-wide and county-wide figures only; no well identifier, holder or person appears on either document", "districts": 2}
+    return {"meta": meta, "districts": [district, north_plains]}
 
 
 def write(store: dict, path: str = OUT) -> None:
@@ -280,6 +428,9 @@ def main(argv=None) -> int:
     d = store["districts"][0]
     print(f"{d['district']}: {d['rows']} year rows {d['years'][0]}–{d['years'][1]}; targets {[t['value_ft'] for t in d['targets']]}; "
           f"checks {json.dumps({k: v for k, v in d['checks'].items() if isinstance(v, list)})}; sha256 {d['document']['sha256'][:12]} → {a.out}")
+    n = store["districts"][1]
+    print(f"{n['district']}: {n['rows']} county rows from the {n['reports_read']} reports; {len(n['documents'])} documents; "
+          f"checks {json.dumps({k: (v if isinstance(v, (int, str)) else {kk: vv for kk, vv in v.items() if not isinstance(vv, dict)}) for k, v in n['checks'].items()})[:400]}")
     return 0
 
 

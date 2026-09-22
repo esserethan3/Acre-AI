@@ -4,9 +4,9 @@
   "built": "2026-09-22",
   "retrieved": "2026-09-22",
   "source": "the districts' own published annual and water-usage reports, read from their text layers (fetch_production_reports.py cache), one reader per district layout",
-  "districts": 11,
-  "observations": 1052,
-  "restatements": 24,
+  "districts": 12,
+  "observations": 1173,
+  "restatements": 40,
   "measures": [
    "estimated_exempt_use_af",
    "permits_approved_af",
@@ -19,7 +19,8 @@
    "district total vs aquifer/use subtotal (row_kind, scope)",
    "calendar year as the source states it",
    "reported (metered) vs estimated (per-capita factor)",
-   "a restated year keeps both figures with their reports"
+   "a restated year keeps both figures with their reports",
+   "a county row (scope 'county', North Plains) is the District's part of that county, never the county's whole"
   ],
   "is_not": "a district's reported production is not any parcel's share, not water available to a buyer, not sustainable yield, and a permitted volume is not a pumped one; where a year's production sits under its permitted total that is a fact about permits and reports, not about unused water",
   "retention": "no holder, permit or well identifier and no per-permit volume is carried; Clearwater's Appendix D and Coastal Plains' 2023 permit rows were read only to the subtotals the sources themselves print"
@@ -1456,6 +1457,194 @@
     "Kendall"
    ],
    "county_note": "the District is one county, so a district total is also that county's district-regulated total — it is still not the county's pumping (exempt wells are estimated or excluded, and the county may hold other authorities)"
+  },
+  "North Plains Groundwater Conservation District": {
+   "observations": 209,
+   "years": [
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023
+   ],
+   "documents_read": [
+    {
+     "report_year": 2014,
+     "url": "https://northplainsgcd.org/wp-content/uploads/Annual-Report-2014.pdf",
+     "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+     "linked_as": "the '2014' annual report link",
+     "sha256": "932bc0757a07dca8dd44fdb35578f147d8ba5d75e6ed736f86058cf4b2bab71f",
+     "pages": 15,
+     "bytes": 2749996,
+     "tables_read": [],
+     "refused": [
+      "2014: 'Groundwater Production by County 2007 - 2014 in Acre Feet (Table 1)' on page 5 names 2007–2014 but prints no county row in the text layer (a picture)"
+     ]
+    },
+    {
+     "report_year": 2015,
+     "url": "https://northplainsgcd.org/wp-content/uploads/Annual-Report-2015-FINAL.pdf",
+     "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+     "linked_as": "the '2015' annual report link",
+     "sha256": "6dc4754b84054859645ebccfc06887816bbafbe5702e67e75bd97c0f67a32195",
+     "pages": 28,
+     "bytes": 1967840,
+     "tables_read": [],
+     "refused": [
+      "2015: 'Groundwater Production by County 2007-2015 (Table 1)' on page 8 names 2007–2015 but prints no county row in the text layer (a picture)"
+     ]
+    },
+    {
+     "report_year": 2016,
+     "url": "https://northplainsgcd.org/wp-content/uploads/Annual-Report-2016-FINAL-1.pdf",
+     "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+     "linked_as": "the '2016' annual report link",
+     "sha256": "c28a2b7782dbe1531c1de79a3a5dc853b6b8eff60290fa5cd3c43825a959dac0",
+     "pages": 24,
+     "bytes": 4511490,
+     "tables_read": [],
+     "refused": [
+      "2016: 'Groundwater Production by County 2012-2016 (Table 1)' on page 7 names 2012–2016 but prints no county row in the text layer (a picture)"
+     ]
+    },
+    {
+     "report_year": 2017,
+     "url": "https://northplainsgcd.org/wp-content/uploads/New-annual-report17Web.pdf",
+     "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+     "linked_as": "the '2017' annual report link",
+     "sha256": "88e6f2bb911dde78d221bf83bfd46ff107e1c7180e149881e098ba02b7da92b6",
+     "pages": 13,
+     "bytes": 1506962,
+     "tables_read": [
+      "Groundwater Production by County 2013-2017 (Table 1) (2013–2017, 11 rows)"
+     ],
+     "refused": []
+    },
+    {
+     "report_year": 2018,
+     "url": "https://northplainsgcd.org/wp-content/uploads/01-New-annual-report18-WEB.pdf",
+     "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+     "linked_as": "the '2018' annual report link",
+     "sha256": "e6520be75656532b5558fd9a10f58fb99a994f8ec4f3762cd18c64eb1131c920",
+     "pages": 20,
+     "bytes": 3949734,
+     "tables_read": [],
+     "refused": [
+      "2018: 'Table 1: Groundwater production reported to the District, 2014-2018 (A' on page 7 names 2014–2018 but prints no county row in the text layer (a picture)",
+      "2018: 'Table 10: Production compared to MAG' on page 18 prints no county row in the text layer (a picture)"
+     ]
+    },
+    {
+     "report_year": 2019,
+     "url": "https://northplainsgcd.org/wp-content/uploads/NPlains-report2019-update-spreads.pdf",
+     "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+     "linked_as": "the '2019' annual report link",
+     "sha256": "e5e0784b78b49e14949d29f8a2c2e5b81b6633769b459973cdeab9e7f3ceaacf",
+     "pages": 15,
+     "bytes": 1031481,
+     "tables_read": [
+      "Table 10: Production Compared to MAG (2018 production, 11 rows)"
+     ],
+     "refused": [
+      "2019: 'Table 1: Groundwater production reported to the District, 2014-2018 (A' on page 5 names 2014–2018 but prints no county row in the text layer (a picture)"
+     ]
+    },
+    {
+     "report_year": 2020,
+     "url": "https://northplainsgcd.org/wp-content/uploads/2020-Annual-Report-Final.pdf",
+     "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+     "linked_as": "the '2020' annual report link",
+     "sha256": "fd6942a7f49cfe2162e5bf54e6d9bcb3fadd4a031fbac0484ab89c855a2d2e5f",
+     "pages": 24,
+     "bytes": 2978915,
+     "tables_read": [],
+     "refused": [
+      "2020: the text layer prints none of the five tables' titles (the report's tables are pictures)"
+     ]
+    },
+    {
+     "report_year": 2021,
+     "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2021-Annual-Report.pdf",
+     "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+     "linked_as": "the '2021' annual report link",
+     "sha256": "f9ad2fadb310b616b9c08ae08a694df196f48911eaf42a67d1a9ce535bf164fb",
+     "pages": 21,
+     "bytes": 541933,
+     "tables_read": [
+      "Table 1: Groundwater production reported to the District, 2016-2020 (Acre-feet). (2016–2020, 11 rows)",
+      "Table 10: 2020 Production Compared to Modeled Available Groundwater (2020 production, 11 rows)"
+     ],
+     "refused": []
+    },
+    {
+     "report_year": 2022,
+     "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2022-Annual-Report.pdf",
+     "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+     "linked_as": "the '2022' annual report link",
+     "sha256": "701de0dc3fda861b10715b37e92ea3e6d0b052a9da1b820b324a38f75c4ab76b",
+     "pages": 22,
+     "bytes": 1650211,
+     "tables_read": [
+      "Table 1. Annual groundwater production in acre-feet from 2018 to 2022 (2018–2022, 11 rows)",
+      "Table 10: 2022 Production Compared to Modeled Available Groundwater 16-029 (2022 production, 11 rows)"
+     ],
+     "refused": []
+    },
+    {
+     "report_year": 2023,
+     "url": "https://drive.google.com/uc?export=download&id=120n_ugAAg5WLArI9pSOStrcANqQorTgF",
+     "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+     "linked_as": "the '2023' Google Drive link on the Annual Report page",
+     "sha256": "dc5bc524285047804dfc6fbff9d80749751627bcf91cc2fd6ffc74165664c6bb",
+     "pages": 39,
+     "bytes": 11932175,
+     "tables_read": [
+      "2020 PRODUCTION COMPARED TO MODELED AVAILABLE GROUNDWATER (2023 production, 11 rows)"
+     ],
+     "refused": []
+    },
+    {
+     "report_year": 2024,
+     "url": "https://drive.google.com/uc?export=download&id=1SBVRAUzL2tE45B0o7qrxgywGgjpkzKhy",
+     "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+     "linked_as": "the '2024' Google Drive link on the Annual Report page",
+     "sha256": "20ccaaec663b7373290b10b8f6971b811346c1ce82e26d20c4a3703a42f77a41",
+     "pages": 35,
+     "bytes": 9734341,
+     "tables_read": [],
+     "refused": [
+      "2024: the text layer prints neither the production table's title nor the 'Production compared to MAG' table's (the report's tables are pictures)"
+     ]
+    }
+   ],
+   "notes": [
+    "2014: 'Groundwater Production by County 2007 - 2014 in Acre Feet (Table 1)' on page 5 names 2007–2014 but prints no county row in the text layer (a picture)",
+    "2015: 'Groundwater Production by County 2007-2015 (Table 1)' on page 8 names 2007–2015 but prints no county row in the text layer (a picture)",
+    "2016: 'Groundwater Production by County 2012-2016 (Table 1)' on page 7 names 2012–2016 but prints no county row in the text layer (a picture)",
+    "2018: 'Table 1: Groundwater production reported to the District, 2014-2018 (A' on page 7 names 2014–2018 but prints no county row in the text layer (a picture)",
+    "2018: 'Table 10: Production compared to MAG' on page 18 prints no county row in the text layer (a picture)",
+    "2019: 'Table 1: Groundwater production reported to the District, 2014-2018 (A' on page 5 names 2014–2018 but prints no county row in the text layer (a picture)",
+    "2020: the text layer prints none of the five tables' titles (the report's tables are pictures)",
+    "2024: the text layer prints neither the production table's title nor the 'Production compared to MAG' table's (the report's tables are pictures)",
+    "the West and East rows are the District's two management areas as it prints them ('West'/'East', 'GMA-West'/'GMA-East' from 2022); a county row is the District's part of that county"
+   ],
+   "counties": [
+    "Dallam",
+    "Hansford",
+    "Hartley",
+    "Hutchinson",
+    "Lipscomb",
+    "Moore",
+    "Ochiltree",
+    "Sherman"
+   ],
+   "county_note": "the District is all of Dallam, Hansford, Lipscomb, Ochiltree and Sherman counties and parts of Hartley, Hutchinson and Moore; its reports print production BY COUNTY, so a county row is the District's part of that county — not the county's whole, and not any parcel's share"
   }
  },
  "observations": [
@@ -24950,6 +25139,3495 @@
    "stated_in_report_year": 2026
   },
   {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2013,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Dallam",
+   "measure": "reported_production_af",
+   "value_af": 399300.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/New-annual-report17Web.pdf",
+    "title": "2017 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "88e6f2bb911dde78d221bf83bfd46ff107e1c7180e149881e098ba02b7da92b6",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2017' annual report link",
+    "page": 5,
+    "table": "Groundwater Production by County 2013-2017 (Table 1)"
+   },
+   "stated_in_report_year": 2017,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2013,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Hansford",
+   "measure": "reported_production_af",
+   "value_af": 202000.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/New-annual-report17Web.pdf",
+    "title": "2017 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "88e6f2bb911dde78d221bf83bfd46ff107e1c7180e149881e098ba02b7da92b6",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2017' annual report link",
+    "page": 5,
+    "table": "Groundwater Production by County 2013-2017 (Table 1)"
+   },
+   "stated_in_report_year": 2017,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2013,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Hartley",
+   "measure": "reported_production_af",
+   "value_af": 459000.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/New-annual-report17Web.pdf",
+    "title": "2017 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "88e6f2bb911dde78d221bf83bfd46ff107e1c7180e149881e098ba02b7da92b6",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2017' annual report link",
+    "page": 5,
+    "table": "Groundwater Production by County 2013-2017 (Table 1)"
+   },
+   "stated_in_report_year": 2017,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2013,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Hutchinson",
+   "measure": "reported_production_af",
+   "value_af": 69800.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/New-annual-report17Web.pdf",
+    "title": "2017 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "88e6f2bb911dde78d221bf83bfd46ff107e1c7180e149881e098ba02b7da92b6",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2017' annual report link",
+    "page": 5,
+    "table": "Groundwater Production by County 2013-2017 (Table 1)"
+   },
+   "stated_in_report_year": 2017,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2013,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Lipscomb",
+   "measure": "reported_production_af",
+   "value_af": 42600.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/New-annual-report17Web.pdf",
+    "title": "2017 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "88e6f2bb911dde78d221bf83bfd46ff107e1c7180e149881e098ba02b7da92b6",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2017' annual report link",
+    "page": 5,
+    "table": "Groundwater Production by County 2013-2017 (Table 1)"
+   },
+   "stated_in_report_year": 2017,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2013,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Moore",
+   "measure": "reported_production_af",
+   "value_af": 228300.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/New-annual-report17Web.pdf",
+    "title": "2017 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "88e6f2bb911dde78d221bf83bfd46ff107e1c7180e149881e098ba02b7da92b6",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2017' annual report link",
+    "page": 5,
+    "table": "Groundwater Production by County 2013-2017 (Table 1)"
+   },
+   "stated_in_report_year": 2017,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2013,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Ochiltree",
+   "measure": "reported_production_af",
+   "value_af": 98300.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/New-annual-report17Web.pdf",
+    "title": "2017 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "88e6f2bb911dde78d221bf83bfd46ff107e1c7180e149881e098ba02b7da92b6",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2017' annual report link",
+    "page": 5,
+    "table": "Groundwater Production by County 2013-2017 (Table 1)"
+   },
+   "stated_in_report_year": 2017,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2013,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Sherman",
+   "measure": "reported_production_af",
+   "value_af": 346700.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/New-annual-report17Web.pdf",
+    "title": "2017 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "88e6f2bb911dde78d221bf83bfd46ff107e1c7180e149881e098ba02b7da92b6",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2017' annual report link",
+    "page": 5,
+    "table": "Groundwater Production by County 2013-2017 (Table 1)"
+   },
+   "stated_in_report_year": 2017,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2013,
+   "period": "calendar year",
+   "scope": "district",
+   "category": "TOTAL",
+   "measure": "reported_production_af",
+   "value_af": 1846000.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/New-annual-report17Web.pdf",
+    "title": "2017 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "88e6f2bb911dde78d221bf83bfd46ff107e1c7180e149881e098ba02b7da92b6",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2017' annual report link",
+    "page": 5,
+    "table": "Groundwater Production by County 2013-2017 (Table 1)"
+   },
+   "stated_in_report_year": 2017,
+   "row_kind": "total"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2013,
+   "period": "calendar year",
+   "scope": "management zone",
+   "category": "East Management Area",
+   "measure": "reported_production_af",
+   "value_af": 412700.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/New-annual-report17Web.pdf",
+    "title": "2017 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "88e6f2bb911dde78d221bf83bfd46ff107e1c7180e149881e098ba02b7da92b6",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2017' annual report link",
+    "page": 5,
+    "table": "Groundwater Production by County 2013-2017 (Table 1)"
+   },
+   "stated_in_report_year": 2017,
+   "row_kind": "zone"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2013,
+   "period": "calendar year",
+   "scope": "management zone",
+   "category": "West Management Area",
+   "measure": "reported_production_af",
+   "value_af": 1433300.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/New-annual-report17Web.pdf",
+    "title": "2017 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "88e6f2bb911dde78d221bf83bfd46ff107e1c7180e149881e098ba02b7da92b6",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2017' annual report link",
+    "page": 5,
+    "table": "Groundwater Production by County 2013-2017 (Table 1)"
+   },
+   "stated_in_report_year": 2017,
+   "row_kind": "zone"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2014,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Dallam",
+   "measure": "reported_production_af",
+   "value_af": 393700.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/New-annual-report17Web.pdf",
+    "title": "2017 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "88e6f2bb911dde78d221bf83bfd46ff107e1c7180e149881e098ba02b7da92b6",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2017' annual report link",
+    "page": 5,
+    "table": "Groundwater Production by County 2013-2017 (Table 1)"
+   },
+   "stated_in_report_year": 2017,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2014,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Hansford",
+   "measure": "reported_production_af",
+   "value_af": 211700.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/New-annual-report17Web.pdf",
+    "title": "2017 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "88e6f2bb911dde78d221bf83bfd46ff107e1c7180e149881e098ba02b7da92b6",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2017' annual report link",
+    "page": 5,
+    "table": "Groundwater Production by County 2013-2017 (Table 1)"
+   },
+   "stated_in_report_year": 2017,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2014,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Hartley",
+   "measure": "reported_production_af",
+   "value_af": 442100.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/New-annual-report17Web.pdf",
+    "title": "2017 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "88e6f2bb911dde78d221bf83bfd46ff107e1c7180e149881e098ba02b7da92b6",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2017' annual report link",
+    "page": 5,
+    "table": "Groundwater Production by County 2013-2017 (Table 1)"
+   },
+   "stated_in_report_year": 2017,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2014,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Hutchinson",
+   "measure": "reported_production_af",
+   "value_af": 74000.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/New-annual-report17Web.pdf",
+    "title": "2017 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "88e6f2bb911dde78d221bf83bfd46ff107e1c7180e149881e098ba02b7da92b6",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2017' annual report link",
+    "page": 5,
+    "table": "Groundwater Production by County 2013-2017 (Table 1)"
+   },
+   "stated_in_report_year": 2017,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2014,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Lipscomb",
+   "measure": "reported_production_af",
+   "value_af": 48800.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/New-annual-report17Web.pdf",
+    "title": "2017 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "88e6f2bb911dde78d221bf83bfd46ff107e1c7180e149881e098ba02b7da92b6",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2017' annual report link",
+    "page": 5,
+    "table": "Groundwater Production by County 2013-2017 (Table 1)"
+   },
+   "stated_in_report_year": 2017,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2014,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Moore",
+   "measure": "reported_production_af",
+   "value_af": 210000.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/New-annual-report17Web.pdf",
+    "title": "2017 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "88e6f2bb911dde78d221bf83bfd46ff107e1c7180e149881e098ba02b7da92b6",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2017' annual report link",
+    "page": 5,
+    "table": "Groundwater Production by County 2013-2017 (Table 1)"
+   },
+   "stated_in_report_year": 2017,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2014,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Ochiltree",
+   "measure": "reported_production_af",
+   "value_af": 106300.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/New-annual-report17Web.pdf",
+    "title": "2017 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "88e6f2bb911dde78d221bf83bfd46ff107e1c7180e149881e098ba02b7da92b6",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2017' annual report link",
+    "page": 5,
+    "table": "Groundwater Production by County 2013-2017 (Table 1)"
+   },
+   "stated_in_report_year": 2017,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2014,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Sherman",
+   "measure": "reported_production_af",
+   "value_af": 361400.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/New-annual-report17Web.pdf",
+    "title": "2017 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "88e6f2bb911dde78d221bf83bfd46ff107e1c7180e149881e098ba02b7da92b6",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2017' annual report link",
+    "page": 5,
+    "table": "Groundwater Production by County 2013-2017 (Table 1)"
+   },
+   "stated_in_report_year": 2017,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2014,
+   "period": "calendar year",
+   "scope": "district",
+   "category": "TOTAL",
+   "measure": "reported_production_af",
+   "value_af": 1848000.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/New-annual-report17Web.pdf",
+    "title": "2017 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "88e6f2bb911dde78d221bf83bfd46ff107e1c7180e149881e098ba02b7da92b6",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2017' annual report link",
+    "page": 5,
+    "table": "Groundwater Production by County 2013-2017 (Table 1)"
+   },
+   "stated_in_report_year": 2017,
+   "row_kind": "total"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2014,
+   "period": "calendar year",
+   "scope": "management zone",
+   "category": "East Management Area",
+   "measure": "reported_production_af",
+   "value_af": 440800.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/New-annual-report17Web.pdf",
+    "title": "2017 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "88e6f2bb911dde78d221bf83bfd46ff107e1c7180e149881e098ba02b7da92b6",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2017' annual report link",
+    "page": 5,
+    "table": "Groundwater Production by County 2013-2017 (Table 1)"
+   },
+   "stated_in_report_year": 2017,
+   "row_kind": "zone"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2014,
+   "period": "calendar year",
+   "scope": "management zone",
+   "category": "West Management Area",
+   "measure": "reported_production_af",
+   "value_af": 1407200.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/New-annual-report17Web.pdf",
+    "title": "2017 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "88e6f2bb911dde78d221bf83bfd46ff107e1c7180e149881e098ba02b7da92b6",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2017' annual report link",
+    "page": 5,
+    "table": "Groundwater Production by County 2013-2017 (Table 1)"
+   },
+   "stated_in_report_year": 2017,
+   "row_kind": "zone"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2015,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Dallam",
+   "measure": "reported_production_af",
+   "value_af": 297000.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/New-annual-report17Web.pdf",
+    "title": "2017 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "88e6f2bb911dde78d221bf83bfd46ff107e1c7180e149881e098ba02b7da92b6",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2017' annual report link",
+    "page": 5,
+    "table": "Groundwater Production by County 2013-2017 (Table 1)"
+   },
+   "stated_in_report_year": 2017,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2015,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Hansford",
+   "measure": "reported_production_af",
+   "value_af": 148800.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/New-annual-report17Web.pdf",
+    "title": "2017 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "88e6f2bb911dde78d221bf83bfd46ff107e1c7180e149881e098ba02b7da92b6",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2017' annual report link",
+    "page": 5,
+    "table": "Groundwater Production by County 2013-2017 (Table 1)"
+   },
+   "stated_in_report_year": 2017,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2015,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Hartley",
+   "measure": "reported_production_af",
+   "value_af": 332700.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/New-annual-report17Web.pdf",
+    "title": "2017 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "88e6f2bb911dde78d221bf83bfd46ff107e1c7180e149881e098ba02b7da92b6",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2017' annual report link",
+    "page": 5,
+    "table": "Groundwater Production by County 2013-2017 (Table 1)"
+   },
+   "stated_in_report_year": 2017,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2015,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Hutchinson",
+   "measure": "reported_production_af",
+   "value_af": 57700.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/New-annual-report17Web.pdf",
+    "title": "2017 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "88e6f2bb911dde78d221bf83bfd46ff107e1c7180e149881e098ba02b7da92b6",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2017' annual report link",
+    "page": 5,
+    "table": "Groundwater Production by County 2013-2017 (Table 1)"
+   },
+   "stated_in_report_year": 2017,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2015,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Lipscomb",
+   "measure": "reported_production_af",
+   "value_af": 39400.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/New-annual-report17Web.pdf",
+    "title": "2017 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "88e6f2bb911dde78d221bf83bfd46ff107e1c7180e149881e098ba02b7da92b6",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2017' annual report link",
+    "page": 5,
+    "table": "Groundwater Production by County 2013-2017 (Table 1)"
+   },
+   "stated_in_report_year": 2017,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2015,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Moore",
+   "measure": "reported_production_af",
+   "value_af": 156700.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/New-annual-report17Web.pdf",
+    "title": "2017 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "88e6f2bb911dde78d221bf83bfd46ff107e1c7180e149881e098ba02b7da92b6",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2017' annual report link",
+    "page": 5,
+    "table": "Groundwater Production by County 2013-2017 (Table 1)"
+   },
+   "stated_in_report_year": 2017,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2015,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Ochiltree",
+   "measure": "reported_production_af",
+   "value_af": 77400.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/New-annual-report17Web.pdf",
+    "title": "2017 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "88e6f2bb911dde78d221bf83bfd46ff107e1c7180e149881e098ba02b7da92b6",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2017' annual report link",
+    "page": 5,
+    "table": "Groundwater Production by County 2013-2017 (Table 1)"
+   },
+   "stated_in_report_year": 2017,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2015,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Sherman",
+   "measure": "reported_production_af",
+   "value_af": 251700.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/New-annual-report17Web.pdf",
+    "title": "2017 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "88e6f2bb911dde78d221bf83bfd46ff107e1c7180e149881e098ba02b7da92b6",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2017' annual report link",
+    "page": 5,
+    "table": "Groundwater Production by County 2013-2017 (Table 1)"
+   },
+   "stated_in_report_year": 2017,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2015,
+   "period": "calendar year",
+   "scope": "district",
+   "category": "TOTAL",
+   "measure": "reported_production_af",
+   "value_af": 1361400.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/New-annual-report17Web.pdf",
+    "title": "2017 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "88e6f2bb911dde78d221bf83bfd46ff107e1c7180e149881e098ba02b7da92b6",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2017' annual report link",
+    "page": 5,
+    "table": "Groundwater Production by County 2013-2017 (Table 1)"
+   },
+   "stated_in_report_year": 2017,
+   "row_kind": "total"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2015,
+   "period": "calendar year",
+   "scope": "management zone",
+   "category": "East Management Area",
+   "measure": "reported_production_af",
+   "value_af": 323300.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/New-annual-report17Web.pdf",
+    "title": "2017 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "88e6f2bb911dde78d221bf83bfd46ff107e1c7180e149881e098ba02b7da92b6",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2017' annual report link",
+    "page": 5,
+    "table": "Groundwater Production by County 2013-2017 (Table 1)"
+   },
+   "stated_in_report_year": 2017,
+   "row_kind": "zone"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2015,
+   "period": "calendar year",
+   "scope": "management zone",
+   "category": "West Management Area",
+   "measure": "reported_production_af",
+   "value_af": 1038100.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/New-annual-report17Web.pdf",
+    "title": "2017 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "88e6f2bb911dde78d221bf83bfd46ff107e1c7180e149881e098ba02b7da92b6",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2017' annual report link",
+    "page": 5,
+    "table": "Groundwater Production by County 2013-2017 (Table 1)"
+   },
+   "stated_in_report_year": 2017,
+   "row_kind": "zone"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2016,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Dallam",
+   "measure": "reported_production_af",
+   "value_af": 339200.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2021-Annual-Report.pdf",
+    "title": "2021 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "f9ad2fadb310b616b9c08ae08a694df196f48911eaf42a67d1a9ce535bf164fb",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2021' annual report link",
+    "page": 2,
+    "table": "Table 1: Groundwater production reported to the District, 2016-2020 (Acre-feet)."
+   },
+   "stated_in_report_year": 2021,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2016,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Hansford",
+   "measure": "reported_production_af",
+   "value_af": 170400.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2021-Annual-Report.pdf",
+    "title": "2021 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "f9ad2fadb310b616b9c08ae08a694df196f48911eaf42a67d1a9ce535bf164fb",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2021' annual report link",
+    "page": 2,
+    "table": "Table 1: Groundwater production reported to the District, 2016-2020 (Acre-feet)."
+   },
+   "stated_in_report_year": 2021,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2016,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Hartley",
+   "measure": "reported_production_af",
+   "value_af": 391600.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2021-Annual-Report.pdf",
+    "title": "2021 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "f9ad2fadb310b616b9c08ae08a694df196f48911eaf42a67d1a9ce535bf164fb",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2021' annual report link",
+    "page": 2,
+    "table": "Table 1: Groundwater production reported to the District, 2016-2020 (Acre-feet)."
+   },
+   "stated_in_report_year": 2021,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2016,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Hutchinson",
+   "measure": "reported_production_af",
+   "value_af": 67700.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2021-Annual-Report.pdf",
+    "title": "2021 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "f9ad2fadb310b616b9c08ae08a694df196f48911eaf42a67d1a9ce535bf164fb",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2021' annual report link",
+    "page": 2,
+    "table": "Table 1: Groundwater production reported to the District, 2016-2020 (Acre-feet)."
+   },
+   "stated_in_report_year": 2021,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2016,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Lipscomb",
+   "measure": "reported_production_af",
+   "value_af": 42300.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2021-Annual-Report.pdf",
+    "title": "2021 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "f9ad2fadb310b616b9c08ae08a694df196f48911eaf42a67d1a9ce535bf164fb",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2021' annual report link",
+    "page": 2,
+    "table": "Table 1: Groundwater production reported to the District, 2016-2020 (Acre-feet)."
+   },
+   "stated_in_report_year": 2021,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2016,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Moore",
+   "measure": "reported_production_af",
+   "value_af": 185700.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2021-Annual-Report.pdf",
+    "title": "2021 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "f9ad2fadb310b616b9c08ae08a694df196f48911eaf42a67d1a9ce535bf164fb",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2021' annual report link",
+    "page": 2,
+    "table": "Table 1: Groundwater production reported to the District, 2016-2020 (Acre-feet)."
+   },
+   "stated_in_report_year": 2021,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2016,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Ochiltree",
+   "measure": "reported_production_af",
+   "value_af": 81400.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2021-Annual-Report.pdf",
+    "title": "2021 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "f9ad2fadb310b616b9c08ae08a694df196f48911eaf42a67d1a9ce535bf164fb",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2021' annual report link",
+    "page": 2,
+    "table": "Table 1: Groundwater production reported to the District, 2016-2020 (Acre-feet)."
+   },
+   "stated_in_report_year": 2021,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2016,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Sherman",
+   "measure": "reported_production_af",
+   "value_af": 285300.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2021-Annual-Report.pdf",
+    "title": "2021 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "f9ad2fadb310b616b9c08ae08a694df196f48911eaf42a67d1a9ce535bf164fb",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2021' annual report link",
+    "page": 2,
+    "table": "Table 1: Groundwater production reported to the District, 2016-2020 (Acre-feet)."
+   },
+   "stated_in_report_year": 2021,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2016,
+   "period": "calendar year",
+   "scope": "district",
+   "category": "TOTAL",
+   "measure": "reported_production_af",
+   "value_af": 1563600.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2021-Annual-Report.pdf",
+    "title": "2021 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "f9ad2fadb310b616b9c08ae08a694df196f48911eaf42a67d1a9ce535bf164fb",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2021' annual report link",
+    "page": 2,
+    "table": "Table 1: Groundwater production reported to the District, 2016-2020 (Acre-feet)."
+   },
+   "stated_in_report_year": 2021,
+   "row_kind": "total",
+   "restatements": [
+    {
+     "value_af": 1563500.0,
+     "stated_in_report_year": 2017,
+     "source": {
+      "url": "https://northplainsgcd.org/wp-content/uploads/New-annual-report17Web.pdf",
+      "title": "2017 Annual Report (Annual Management Plan Progress Report)",
+      "doc_id": null,
+      "sha256": "88e6f2bb911dde78d221bf83bfd46ff107e1c7180e149881e098ba02b7da92b6",
+      "pdf_created": null,
+      "retrieved": "2026-09-22",
+      "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+      "linked_as": "the '2017' annual report link",
+      "page": 5,
+      "table": "Groundwater Production by County 2013-2017 (Table 1)"
+     }
+    }
+   ]
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2016,
+   "period": "calendar year",
+   "scope": "management zone",
+   "category": "East Management Area",
+   "measure": "reported_production_af",
+   "value_af": 361800.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2021-Annual-Report.pdf",
+    "title": "2021 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "f9ad2fadb310b616b9c08ae08a694df196f48911eaf42a67d1a9ce535bf164fb",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2021' annual report link",
+    "page": 2,
+    "table": "Table 1: Groundwater production reported to the District, 2016-2020 (Acre-feet)."
+   },
+   "stated_in_report_year": 2021,
+   "row_kind": "zone",
+   "restatements": [
+    {
+     "value_af": 361700.0,
+     "stated_in_report_year": 2017,
+     "source": {
+      "url": "https://northplainsgcd.org/wp-content/uploads/New-annual-report17Web.pdf",
+      "title": "2017 Annual Report (Annual Management Plan Progress Report)",
+      "doc_id": null,
+      "sha256": "88e6f2bb911dde78d221bf83bfd46ff107e1c7180e149881e098ba02b7da92b6",
+      "pdf_created": null,
+      "retrieved": "2026-09-22",
+      "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+      "linked_as": "the '2017' annual report link",
+      "page": 5,
+      "table": "Groundwater Production by County 2013-2017 (Table 1)"
+     }
+    }
+   ]
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2016,
+   "period": "calendar year",
+   "scope": "management zone",
+   "category": "West Management Area",
+   "measure": "reported_production_af",
+   "value_af": 1201800.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2021-Annual-Report.pdf",
+    "title": "2021 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "f9ad2fadb310b616b9c08ae08a694df196f48911eaf42a67d1a9ce535bf164fb",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2021' annual report link",
+    "page": 2,
+    "table": "Table 1: Groundwater production reported to the District, 2016-2020 (Acre-feet)."
+   },
+   "stated_in_report_year": 2021,
+   "row_kind": "zone"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2017,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Dallam",
+   "measure": "reported_production_af",
+   "value_af": 312300.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2021-Annual-Report.pdf",
+    "title": "2021 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "f9ad2fadb310b616b9c08ae08a694df196f48911eaf42a67d1a9ce535bf164fb",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2021' annual report link",
+    "page": 2,
+    "table": "Table 1: Groundwater production reported to the District, 2016-2020 (Acre-feet)."
+   },
+   "stated_in_report_year": 2021,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2017,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Hansford",
+   "measure": "reported_production_af",
+   "value_af": 146700.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2021-Annual-Report.pdf",
+    "title": "2021 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "f9ad2fadb310b616b9c08ae08a694df196f48911eaf42a67d1a9ce535bf164fb",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2021' annual report link",
+    "page": 2,
+    "table": "Table 1: Groundwater production reported to the District, 2016-2020 (Acre-feet)."
+   },
+   "stated_in_report_year": 2021,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2017,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Hartley",
+   "measure": "reported_production_af",
+   "value_af": 376000.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2021-Annual-Report.pdf",
+    "title": "2021 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "f9ad2fadb310b616b9c08ae08a694df196f48911eaf42a67d1a9ce535bf164fb",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2021' annual report link",
+    "page": 2,
+    "table": "Table 1: Groundwater production reported to the District, 2016-2020 (Acre-feet)."
+   },
+   "stated_in_report_year": 2021,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2017,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Hutchinson",
+   "measure": "reported_production_af",
+   "value_af": 63600.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2021-Annual-Report.pdf",
+    "title": "2021 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "f9ad2fadb310b616b9c08ae08a694df196f48911eaf42a67d1a9ce535bf164fb",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2021' annual report link",
+    "page": 2,
+    "table": "Table 1: Groundwater production reported to the District, 2016-2020 (Acre-feet)."
+   },
+   "stated_in_report_year": 2021,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2017,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Lipscomb",
+   "measure": "reported_production_af",
+   "value_af": 44200.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2021-Annual-Report.pdf",
+    "title": "2021 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "f9ad2fadb310b616b9c08ae08a694df196f48911eaf42a67d1a9ce535bf164fb",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2021' annual report link",
+    "page": 2,
+    "table": "Table 1: Groundwater production reported to the District, 2016-2020 (Acre-feet)."
+   },
+   "stated_in_report_year": 2021,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2017,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Moore",
+   "measure": "reported_production_af",
+   "value_af": 173100.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2021-Annual-Report.pdf",
+    "title": "2021 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "f9ad2fadb310b616b9c08ae08a694df196f48911eaf42a67d1a9ce535bf164fb",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2021' annual report link",
+    "page": 2,
+    "table": "Table 1: Groundwater production reported to the District, 2016-2020 (Acre-feet)."
+   },
+   "stated_in_report_year": 2021,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2017,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Ochiltree",
+   "measure": "reported_production_af",
+   "value_af": 77300.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2021-Annual-Report.pdf",
+    "title": "2021 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "f9ad2fadb310b616b9c08ae08a694df196f48911eaf42a67d1a9ce535bf164fb",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2021' annual report link",
+    "page": 2,
+    "table": "Table 1: Groundwater production reported to the District, 2016-2020 (Acre-feet)."
+   },
+   "stated_in_report_year": 2021,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2017,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Sherman",
+   "measure": "reported_production_af",
+   "value_af": 265100.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2021-Annual-Report.pdf",
+    "title": "2021 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "f9ad2fadb310b616b9c08ae08a694df196f48911eaf42a67d1a9ce535bf164fb",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2021' annual report link",
+    "page": 2,
+    "table": "Table 1: Groundwater production reported to the District, 2016-2020 (Acre-feet)."
+   },
+   "stated_in_report_year": 2021,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2017,
+   "period": "calendar year",
+   "scope": "district",
+   "category": "TOTAL",
+   "measure": "reported_production_af",
+   "value_af": 1458300.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2021-Annual-Report.pdf",
+    "title": "2021 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "f9ad2fadb310b616b9c08ae08a694df196f48911eaf42a67d1a9ce535bf164fb",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2021' annual report link",
+    "page": 2,
+    "table": "Table 1: Groundwater production reported to the District, 2016-2020 (Acre-feet)."
+   },
+   "stated_in_report_year": 2021,
+   "row_kind": "total",
+   "restatements": [
+    {
+     "value_af": 1458500.0,
+     "stated_in_report_year": 2017,
+     "source": {
+      "url": "https://northplainsgcd.org/wp-content/uploads/New-annual-report17Web.pdf",
+      "title": "2017 Annual Report (Annual Management Plan Progress Report)",
+      "doc_id": null,
+      "sha256": "88e6f2bb911dde78d221bf83bfd46ff107e1c7180e149881e098ba02b7da92b6",
+      "pdf_created": null,
+      "retrieved": "2026-09-22",
+      "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+      "linked_as": "the '2017' annual report link",
+      "page": 5,
+      "table": "Groundwater Production by County 2013-2017 (Table 1)"
+     }
+    }
+   ]
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2017,
+   "period": "calendar year",
+   "scope": "management zone",
+   "category": "East Management Area",
+   "measure": "reported_production_af",
+   "value_af": 331800.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2021-Annual-Report.pdf",
+    "title": "2021 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "f9ad2fadb310b616b9c08ae08a694df196f48911eaf42a67d1a9ce535bf164fb",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2021' annual report link",
+    "page": 2,
+    "table": "Table 1: Groundwater production reported to the District, 2016-2020 (Acre-feet)."
+   },
+   "stated_in_report_year": 2021,
+   "row_kind": "zone",
+   "restatements": [
+    {
+     "value_af": 331900.0,
+     "stated_in_report_year": 2017,
+     "source": {
+      "url": "https://northplainsgcd.org/wp-content/uploads/New-annual-report17Web.pdf",
+      "title": "2017 Annual Report (Annual Management Plan Progress Report)",
+      "doc_id": null,
+      "sha256": "88e6f2bb911dde78d221bf83bfd46ff107e1c7180e149881e098ba02b7da92b6",
+      "pdf_created": null,
+      "retrieved": "2026-09-22",
+      "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+      "linked_as": "the '2017' annual report link",
+      "page": 5,
+      "table": "Groundwater Production by County 2013-2017 (Table 1)"
+     }
+    }
+   ]
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2017,
+   "period": "calendar year",
+   "scope": "management zone",
+   "category": "West Management Area",
+   "measure": "reported_production_af",
+   "value_af": 1126500.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2021-Annual-Report.pdf",
+    "title": "2021 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "f9ad2fadb310b616b9c08ae08a694df196f48911eaf42a67d1a9ce535bf164fb",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2021' annual report link",
+    "page": 2,
+    "table": "Table 1: Groundwater production reported to the District, 2016-2020 (Acre-feet)."
+   },
+   "stated_in_report_year": 2021,
+   "row_kind": "zone",
+   "restatements": [
+    {
+     "value_af": 1126600.0,
+     "stated_in_report_year": 2017,
+     "source": {
+      "url": "https://northplainsgcd.org/wp-content/uploads/New-annual-report17Web.pdf",
+      "title": "2017 Annual Report (Annual Management Plan Progress Report)",
+      "doc_id": null,
+      "sha256": "88e6f2bb911dde78d221bf83bfd46ff107e1c7180e149881e098ba02b7da92b6",
+      "pdf_created": null,
+      "retrieved": "2026-09-22",
+      "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+      "linked_as": "the '2017' annual report link",
+      "page": 5,
+      "table": "Groundwater Production by County 2013-2017 (Table 1)"
+     }
+    }
+   ]
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2018,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Dallam",
+   "measure": "reported_production_af",
+   "value_af": 349900.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2022-Annual-Report.pdf",
+    "title": "2022 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "701de0dc3fda861b10715b37e92ea3e6d0b052a9da1b820b324a38f75c4ab76b",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2022' annual report link",
+    "page": 2,
+    "table": "Table 1. Annual groundwater production in acre-feet from 2018 to 2022"
+   },
+   "stated_in_report_year": 2022,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2018,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Hansford",
+   "measure": "reported_production_af",
+   "value_af": 190800.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2022-Annual-Report.pdf",
+    "title": "2022 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "701de0dc3fda861b10715b37e92ea3e6d0b052a9da1b820b324a38f75c4ab76b",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2022' annual report link",
+    "page": 2,
+    "table": "Table 1. Annual groundwater production in acre-feet from 2018 to 2022"
+   },
+   "stated_in_report_year": 2022,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2018,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Hartley",
+   "measure": "reported_production_af",
+   "value_af": 422600.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2022-Annual-Report.pdf",
+    "title": "2022 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "701de0dc3fda861b10715b37e92ea3e6d0b052a9da1b820b324a38f75c4ab76b",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2022' annual report link",
+    "page": 2,
+    "table": "Table 1. Annual groundwater production in acre-feet from 2018 to 2022"
+   },
+   "stated_in_report_year": 2022,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2018,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Hutchinson",
+   "measure": "reported_production_af",
+   "value_af": 75500.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2022-Annual-Report.pdf",
+    "title": "2022 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "701de0dc3fda861b10715b37e92ea3e6d0b052a9da1b820b324a38f75c4ab76b",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2022' annual report link",
+    "page": 2,
+    "table": "Table 1. Annual groundwater production in acre-feet from 2018 to 2022"
+   },
+   "stated_in_report_year": 2022,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2018,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Lipscomb",
+   "measure": "reported_production_af",
+   "value_af": 44200.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2022-Annual-Report.pdf",
+    "title": "2022 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "701de0dc3fda861b10715b37e92ea3e6d0b052a9da1b820b324a38f75c4ab76b",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2022' annual report link",
+    "page": 2,
+    "table": "Table 1. Annual groundwater production in acre-feet from 2018 to 2022"
+   },
+   "stated_in_report_year": 2022,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2018,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Moore",
+   "measure": "reported_production_af",
+   "value_af": 200600.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2022-Annual-Report.pdf",
+    "title": "2022 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "701de0dc3fda861b10715b37e92ea3e6d0b052a9da1b820b324a38f75c4ab76b",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2022' annual report link",
+    "page": 2,
+    "table": "Table 1. Annual groundwater production in acre-feet from 2018 to 2022"
+   },
+   "stated_in_report_year": 2022,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2018,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Ochiltree",
+   "measure": "reported_production_af",
+   "value_af": 95500.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2022-Annual-Report.pdf",
+    "title": "2022 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "701de0dc3fda861b10715b37e92ea3e6d0b052a9da1b820b324a38f75c4ab76b",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2022' annual report link",
+    "page": 2,
+    "table": "Table 1. Annual groundwater production in acre-feet from 2018 to 2022"
+   },
+   "stated_in_report_year": 2022,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2018,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Sherman",
+   "measure": "reported_production_af",
+   "value_af": 312000.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2022-Annual-Report.pdf",
+    "title": "2022 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "701de0dc3fda861b10715b37e92ea3e6d0b052a9da1b820b324a38f75c4ab76b",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2022' annual report link",
+    "page": 2,
+    "table": "Table 1. Annual groundwater production in acre-feet from 2018 to 2022"
+   },
+   "stated_in_report_year": 2022,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2018,
+   "period": "calendar year",
+   "scope": "district",
+   "category": "TOTAL",
+   "measure": "reported_production_af",
+   "value_af": 1691100.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2022-Annual-Report.pdf",
+    "title": "2022 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "701de0dc3fda861b10715b37e92ea3e6d0b052a9da1b820b324a38f75c4ab76b",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2022' annual report link",
+    "page": 2,
+    "table": "Table 1. Annual groundwater production in acre-feet from 2018 to 2022"
+   },
+   "stated_in_report_year": 2022,
+   "row_kind": "total"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2018,
+   "period": "calendar year",
+   "scope": "management zone",
+   "category": "East Management Area",
+   "measure": "reported_production_af",
+   "value_af": 406000.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2022-Annual-Report.pdf",
+    "title": "2022 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "701de0dc3fda861b10715b37e92ea3e6d0b052a9da1b820b324a38f75c4ab76b",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2022' annual report link",
+    "page": 2,
+    "table": "Table 1. Annual groundwater production in acre-feet from 2018 to 2022"
+   },
+   "stated_in_report_year": 2022,
+   "row_kind": "zone"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2018,
+   "period": "calendar year",
+   "scope": "management zone",
+   "category": "West Management Area",
+   "measure": "reported_production_af",
+   "value_af": 1285100.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2022-Annual-Report.pdf",
+    "title": "2022 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "701de0dc3fda861b10715b37e92ea3e6d0b052a9da1b820b324a38f75c4ab76b",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2022' annual report link",
+    "page": 2,
+    "table": "Table 1. Annual groundwater production in acre-feet from 2018 to 2022"
+   },
+   "stated_in_report_year": 2022,
+   "row_kind": "zone"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2019,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Dallam",
+   "measure": "reported_production_af",
+   "value_af": 303200.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2022-Annual-Report.pdf",
+    "title": "2022 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "701de0dc3fda861b10715b37e92ea3e6d0b052a9da1b820b324a38f75c4ab76b",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2022' annual report link",
+    "page": 2,
+    "table": "Table 1. Annual groundwater production in acre-feet from 2018 to 2022"
+   },
+   "stated_in_report_year": 2022,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2019,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Hansford",
+   "measure": "reported_production_af",
+   "value_af": 162300.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2022-Annual-Report.pdf",
+    "title": "2022 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "701de0dc3fda861b10715b37e92ea3e6d0b052a9da1b820b324a38f75c4ab76b",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2022' annual report link",
+    "page": 2,
+    "table": "Table 1. Annual groundwater production in acre-feet from 2018 to 2022"
+   },
+   "stated_in_report_year": 2022,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2019,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Hartley",
+   "measure": "reported_production_af",
+   "value_af": 349200.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2022-Annual-Report.pdf",
+    "title": "2022 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "701de0dc3fda861b10715b37e92ea3e6d0b052a9da1b820b324a38f75c4ab76b",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2022' annual report link",
+    "page": 2,
+    "table": "Table 1. Annual groundwater production in acre-feet from 2018 to 2022"
+   },
+   "stated_in_report_year": 2022,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2019,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Hutchinson",
+   "measure": "reported_production_af",
+   "value_af": 68400.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2022-Annual-Report.pdf",
+    "title": "2022 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "701de0dc3fda861b10715b37e92ea3e6d0b052a9da1b820b324a38f75c4ab76b",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2022' annual report link",
+    "page": 2,
+    "table": "Table 1. Annual groundwater production in acre-feet from 2018 to 2022"
+   },
+   "stated_in_report_year": 2022,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2019,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Lipscomb",
+   "measure": "reported_production_af",
+   "value_af": 43400.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2022-Annual-Report.pdf",
+    "title": "2022 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "701de0dc3fda861b10715b37e92ea3e6d0b052a9da1b820b324a38f75c4ab76b",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2022' annual report link",
+    "page": 2,
+    "table": "Table 1. Annual groundwater production in acre-feet from 2018 to 2022"
+   },
+   "stated_in_report_year": 2022,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2019,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Moore",
+   "measure": "reported_production_af",
+   "value_af": 157700.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2022-Annual-Report.pdf",
+    "title": "2022 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "701de0dc3fda861b10715b37e92ea3e6d0b052a9da1b820b324a38f75c4ab76b",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2022' annual report link",
+    "page": 2,
+    "table": "Table 1. Annual groundwater production in acre-feet from 2018 to 2022"
+   },
+   "stated_in_report_year": 2022,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2019,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Ochiltree",
+   "measure": "reported_production_af",
+   "value_af": 81800.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2022-Annual-Report.pdf",
+    "title": "2022 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "701de0dc3fda861b10715b37e92ea3e6d0b052a9da1b820b324a38f75c4ab76b",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2022' annual report link",
+    "page": 2,
+    "table": "Table 1. Annual groundwater production in acre-feet from 2018 to 2022"
+   },
+   "stated_in_report_year": 2022,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2019,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Sherman",
+   "measure": "reported_production_af",
+   "value_af": 255400.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2022-Annual-Report.pdf",
+    "title": "2022 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "701de0dc3fda861b10715b37e92ea3e6d0b052a9da1b820b324a38f75c4ab76b",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2022' annual report link",
+    "page": 2,
+    "table": "Table 1. Annual groundwater production in acre-feet from 2018 to 2022"
+   },
+   "stated_in_report_year": 2022,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2019,
+   "period": "calendar year",
+   "scope": "district",
+   "category": "TOTAL",
+   "measure": "reported_production_af",
+   "value_af": 1421400.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2022-Annual-Report.pdf",
+    "title": "2022 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "701de0dc3fda861b10715b37e92ea3e6d0b052a9da1b820b324a38f75c4ab76b",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2022' annual report link",
+    "page": 2,
+    "table": "Table 1. Annual groundwater production in acre-feet from 2018 to 2022"
+   },
+   "stated_in_report_year": 2022,
+   "row_kind": "total"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2019,
+   "period": "calendar year",
+   "scope": "management zone",
+   "category": "East Management Area",
+   "measure": "reported_production_af",
+   "value_af": 355900.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2022-Annual-Report.pdf",
+    "title": "2022 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "701de0dc3fda861b10715b37e92ea3e6d0b052a9da1b820b324a38f75c4ab76b",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2022' annual report link",
+    "page": 2,
+    "table": "Table 1. Annual groundwater production in acre-feet from 2018 to 2022"
+   },
+   "stated_in_report_year": 2022,
+   "row_kind": "zone"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2019,
+   "period": "calendar year",
+   "scope": "management zone",
+   "category": "West Management Area",
+   "measure": "reported_production_af",
+   "value_af": 1065500.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2022-Annual-Report.pdf",
+    "title": "2022 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "701de0dc3fda861b10715b37e92ea3e6d0b052a9da1b820b324a38f75c4ab76b",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2022' annual report link",
+    "page": 2,
+    "table": "Table 1. Annual groundwater production in acre-feet from 2018 to 2022"
+   },
+   "stated_in_report_year": 2022,
+   "row_kind": "zone"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2020,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Dallam",
+   "measure": "reported_production_af",
+   "value_af": 342700.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2022-Annual-Report.pdf",
+    "title": "2022 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "701de0dc3fda861b10715b37e92ea3e6d0b052a9da1b820b324a38f75c4ab76b",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2022' annual report link",
+    "page": 2,
+    "table": "Table 1. Annual groundwater production in acre-feet from 2018 to 2022"
+   },
+   "stated_in_report_year": 2022,
+   "row_kind": "county",
+   "restatements": [
+    {
+     "value_af": 342745.65,
+     "stated_in_report_year": 2021,
+     "source": {
+      "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2021-Annual-Report.pdf",
+      "title": "2021 Annual Report (Annual Management Plan Progress Report)",
+      "doc_id": null,
+      "sha256": "f9ad2fadb310b616b9c08ae08a694df196f48911eaf42a67d1a9ce535bf164fb",
+      "pdf_created": null,
+      "retrieved": "2026-09-22",
+      "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+      "linked_as": "the '2021' annual report link",
+      "page": 2,
+      "table": "Table 1: Groundwater production reported to the District, 2016-2020 (Acre-feet)."
+     }
+    },
+    {
+     "value_af": 342746.0,
+     "stated_in_report_year": 2021,
+     "source": {
+      "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2021-Annual-Report.pdf",
+      "title": "2021 Annual Report (Annual Management Plan Progress Report)",
+      "doc_id": null,
+      "sha256": "f9ad2fadb310b616b9c08ae08a694df196f48911eaf42a67d1a9ce535bf164fb",
+      "pdf_created": null,
+      "retrieved": "2026-09-22",
+      "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+      "linked_as": "the '2021' annual report link",
+      "page": 18,
+      "table": "Table 10: 2020 Production Compared to Modeled Available Groundwater"
+     }
+    }
+   ]
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2020,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Hansford",
+   "measure": "reported_production_af",
+   "value_af": 195100.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2022-Annual-Report.pdf",
+    "title": "2022 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "701de0dc3fda861b10715b37e92ea3e6d0b052a9da1b820b324a38f75c4ab76b",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2022' annual report link",
+    "page": 2,
+    "table": "Table 1. Annual groundwater production in acre-feet from 2018 to 2022"
+   },
+   "stated_in_report_year": 2022,
+   "row_kind": "county",
+   "restatements": [
+    {
+     "value_af": 195120.62,
+     "stated_in_report_year": 2021,
+     "source": {
+      "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2021-Annual-Report.pdf",
+      "title": "2021 Annual Report (Annual Management Plan Progress Report)",
+      "doc_id": null,
+      "sha256": "f9ad2fadb310b616b9c08ae08a694df196f48911eaf42a67d1a9ce535bf164fb",
+      "pdf_created": null,
+      "retrieved": "2026-09-22",
+      "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+      "linked_as": "the '2021' annual report link",
+      "page": 2,
+      "table": "Table 1: Groundwater production reported to the District, 2016-2020 (Acre-feet)."
+     }
+    },
+    {
+     "value_af": 195121.0,
+     "stated_in_report_year": 2021,
+     "source": {
+      "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2021-Annual-Report.pdf",
+      "title": "2021 Annual Report (Annual Management Plan Progress Report)",
+      "doc_id": null,
+      "sha256": "f9ad2fadb310b616b9c08ae08a694df196f48911eaf42a67d1a9ce535bf164fb",
+      "pdf_created": null,
+      "retrieved": "2026-09-22",
+      "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+      "linked_as": "the '2021' annual report link",
+      "page": 18,
+      "table": "Table 10: 2020 Production Compared to Modeled Available Groundwater"
+     }
+    }
+   ]
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2020,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Hartley",
+   "measure": "reported_production_af",
+   "value_af": 402200.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2022-Annual-Report.pdf",
+    "title": "2022 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "701de0dc3fda861b10715b37e92ea3e6d0b052a9da1b820b324a38f75c4ab76b",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2022' annual report link",
+    "page": 2,
+    "table": "Table 1. Annual groundwater production in acre-feet from 2018 to 2022"
+   },
+   "stated_in_report_year": 2022,
+   "row_kind": "county",
+   "restatements": [
+    {
+     "value_af": 402242.14,
+     "stated_in_report_year": 2021,
+     "source": {
+      "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2021-Annual-Report.pdf",
+      "title": "2021 Annual Report (Annual Management Plan Progress Report)",
+      "doc_id": null,
+      "sha256": "f9ad2fadb310b616b9c08ae08a694df196f48911eaf42a67d1a9ce535bf164fb",
+      "pdf_created": null,
+      "retrieved": "2026-09-22",
+      "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+      "linked_as": "the '2021' annual report link",
+      "page": 2,
+      "table": "Table 1: Groundwater production reported to the District, 2016-2020 (Acre-feet)."
+     }
+    },
+    {
+     "value_af": 402242.0,
+     "stated_in_report_year": 2021,
+     "source": {
+      "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2021-Annual-Report.pdf",
+      "title": "2021 Annual Report (Annual Management Plan Progress Report)",
+      "doc_id": null,
+      "sha256": "f9ad2fadb310b616b9c08ae08a694df196f48911eaf42a67d1a9ce535bf164fb",
+      "pdf_created": null,
+      "retrieved": "2026-09-22",
+      "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+      "linked_as": "the '2021' annual report link",
+      "page": 18,
+      "table": "Table 10: 2020 Production Compared to Modeled Available Groundwater"
+     }
+    }
+   ]
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2020,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Hutchinson",
+   "measure": "reported_production_af",
+   "value_af": 79400.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2022-Annual-Report.pdf",
+    "title": "2022 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "701de0dc3fda861b10715b37e92ea3e6d0b052a9da1b820b324a38f75c4ab76b",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2022' annual report link",
+    "page": 2,
+    "table": "Table 1. Annual groundwater production in acre-feet from 2018 to 2022"
+   },
+   "stated_in_report_year": 2022,
+   "row_kind": "county",
+   "restatements": [
+    {
+     "value_af": 79388.98,
+     "stated_in_report_year": 2021,
+     "source": {
+      "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2021-Annual-Report.pdf",
+      "title": "2021 Annual Report (Annual Management Plan Progress Report)",
+      "doc_id": null,
+      "sha256": "f9ad2fadb310b616b9c08ae08a694df196f48911eaf42a67d1a9ce535bf164fb",
+      "pdf_created": null,
+      "retrieved": "2026-09-22",
+      "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+      "linked_as": "the '2021' annual report link",
+      "page": 2,
+      "table": "Table 1: Groundwater production reported to the District, 2016-2020 (Acre-feet)."
+     }
+    },
+    {
+     "value_af": 79389.0,
+     "stated_in_report_year": 2021,
+     "source": {
+      "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2021-Annual-Report.pdf",
+      "title": "2021 Annual Report (Annual Management Plan Progress Report)",
+      "doc_id": null,
+      "sha256": "f9ad2fadb310b616b9c08ae08a694df196f48911eaf42a67d1a9ce535bf164fb",
+      "pdf_created": null,
+      "retrieved": "2026-09-22",
+      "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+      "linked_as": "the '2021' annual report link",
+      "page": 18,
+      "table": "Table 10: 2020 Production Compared to Modeled Available Groundwater"
+     }
+    }
+   ]
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2020,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Lipscomb",
+   "measure": "reported_production_af",
+   "value_af": 54500.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2022-Annual-Report.pdf",
+    "title": "2022 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "701de0dc3fda861b10715b37e92ea3e6d0b052a9da1b820b324a38f75c4ab76b",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2022' annual report link",
+    "page": 2,
+    "table": "Table 1. Annual groundwater production in acre-feet from 2018 to 2022"
+   },
+   "stated_in_report_year": 2022,
+   "row_kind": "county",
+   "restatements": [
+    {
+     "value_af": 54522.3,
+     "stated_in_report_year": 2021,
+     "source": {
+      "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2021-Annual-Report.pdf",
+      "title": "2021 Annual Report (Annual Management Plan Progress Report)",
+      "doc_id": null,
+      "sha256": "f9ad2fadb310b616b9c08ae08a694df196f48911eaf42a67d1a9ce535bf164fb",
+      "pdf_created": null,
+      "retrieved": "2026-09-22",
+      "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+      "linked_as": "the '2021' annual report link",
+      "page": 2,
+      "table": "Table 1: Groundwater production reported to the District, 2016-2020 (Acre-feet)."
+     }
+    },
+    {
+     "value_af": 54522.0,
+     "stated_in_report_year": 2021,
+     "source": {
+      "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2021-Annual-Report.pdf",
+      "title": "2021 Annual Report (Annual Management Plan Progress Report)",
+      "doc_id": null,
+      "sha256": "f9ad2fadb310b616b9c08ae08a694df196f48911eaf42a67d1a9ce535bf164fb",
+      "pdf_created": null,
+      "retrieved": "2026-09-22",
+      "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+      "linked_as": "the '2021' annual report link",
+      "page": 18,
+      "table": "Table 10: 2020 Production Compared to Modeled Available Groundwater"
+     }
+    }
+   ]
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2020,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Moore",
+   "measure": "reported_production_af",
+   "value_af": 199400.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2022-Annual-Report.pdf",
+    "title": "2022 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "701de0dc3fda861b10715b37e92ea3e6d0b052a9da1b820b324a38f75c4ab76b",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2022' annual report link",
+    "page": 2,
+    "table": "Table 1. Annual groundwater production in acre-feet from 2018 to 2022"
+   },
+   "stated_in_report_year": 2022,
+   "row_kind": "county",
+   "restatements": [
+    {
+     "value_af": 199359.43,
+     "stated_in_report_year": 2021,
+     "source": {
+      "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2021-Annual-Report.pdf",
+      "title": "2021 Annual Report (Annual Management Plan Progress Report)",
+      "doc_id": null,
+      "sha256": "f9ad2fadb310b616b9c08ae08a694df196f48911eaf42a67d1a9ce535bf164fb",
+      "pdf_created": null,
+      "retrieved": "2026-09-22",
+      "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+      "linked_as": "the '2021' annual report link",
+      "page": 2,
+      "table": "Table 1: Groundwater production reported to the District, 2016-2020 (Acre-feet)."
+     }
+    },
+    {
+     "value_af": 199359.0,
+     "stated_in_report_year": 2021,
+     "source": {
+      "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2021-Annual-Report.pdf",
+      "title": "2021 Annual Report (Annual Management Plan Progress Report)",
+      "doc_id": null,
+      "sha256": "f9ad2fadb310b616b9c08ae08a694df196f48911eaf42a67d1a9ce535bf164fb",
+      "pdf_created": null,
+      "retrieved": "2026-09-22",
+      "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+      "linked_as": "the '2021' annual report link",
+      "page": 18,
+      "table": "Table 10: 2020 Production Compared to Modeled Available Groundwater"
+     }
+    }
+   ]
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2020,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Ochiltree",
+   "measure": "reported_production_af",
+   "value_af": 105200.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2022-Annual-Report.pdf",
+    "title": "2022 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "701de0dc3fda861b10715b37e92ea3e6d0b052a9da1b820b324a38f75c4ab76b",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2022' annual report link",
+    "page": 2,
+    "table": "Table 1. Annual groundwater production in acre-feet from 2018 to 2022"
+   },
+   "stated_in_report_year": 2022,
+   "row_kind": "county",
+   "restatements": [
+    {
+     "value_af": 105241.27,
+     "stated_in_report_year": 2021,
+     "source": {
+      "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2021-Annual-Report.pdf",
+      "title": "2021 Annual Report (Annual Management Plan Progress Report)",
+      "doc_id": null,
+      "sha256": "f9ad2fadb310b616b9c08ae08a694df196f48911eaf42a67d1a9ce535bf164fb",
+      "pdf_created": null,
+      "retrieved": "2026-09-22",
+      "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+      "linked_as": "the '2021' annual report link",
+      "page": 2,
+      "table": "Table 1: Groundwater production reported to the District, 2016-2020 (Acre-feet)."
+     }
+    },
+    {
+     "value_af": 105241.0,
+     "stated_in_report_year": 2021,
+     "source": {
+      "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2021-Annual-Report.pdf",
+      "title": "2021 Annual Report (Annual Management Plan Progress Report)",
+      "doc_id": null,
+      "sha256": "f9ad2fadb310b616b9c08ae08a694df196f48911eaf42a67d1a9ce535bf164fb",
+      "pdf_created": null,
+      "retrieved": "2026-09-22",
+      "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+      "linked_as": "the '2021' annual report link",
+      "page": 18,
+      "table": "Table 10: 2020 Production Compared to Modeled Available Groundwater"
+     }
+    }
+   ]
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2020,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Sherman",
+   "measure": "reported_production_af",
+   "value_af": 328400.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2022-Annual-Report.pdf",
+    "title": "2022 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "701de0dc3fda861b10715b37e92ea3e6d0b052a9da1b820b324a38f75c4ab76b",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2022' annual report link",
+    "page": 2,
+    "table": "Table 1. Annual groundwater production in acre-feet from 2018 to 2022"
+   },
+   "stated_in_report_year": 2022,
+   "row_kind": "county",
+   "restatements": [
+    {
+     "value_af": 328409.54,
+     "stated_in_report_year": 2021,
+     "source": {
+      "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2021-Annual-Report.pdf",
+      "title": "2021 Annual Report (Annual Management Plan Progress Report)",
+      "doc_id": null,
+      "sha256": "f9ad2fadb310b616b9c08ae08a694df196f48911eaf42a67d1a9ce535bf164fb",
+      "pdf_created": null,
+      "retrieved": "2026-09-22",
+      "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+      "linked_as": "the '2021' annual report link",
+      "page": 2,
+      "table": "Table 1: Groundwater production reported to the District, 2016-2020 (Acre-feet)."
+     }
+    },
+    {
+     "value_af": 328410.0,
+     "stated_in_report_year": 2021,
+     "source": {
+      "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2021-Annual-Report.pdf",
+      "title": "2021 Annual Report (Annual Management Plan Progress Report)",
+      "doc_id": null,
+      "sha256": "f9ad2fadb310b616b9c08ae08a694df196f48911eaf42a67d1a9ce535bf164fb",
+      "pdf_created": null,
+      "retrieved": "2026-09-22",
+      "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+      "linked_as": "the '2021' annual report link",
+      "page": 18,
+      "table": "Table 10: 2020 Production Compared to Modeled Available Groundwater"
+     }
+    }
+   ]
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2020,
+   "period": "calendar year",
+   "scope": "district",
+   "category": "TOTAL",
+   "measure": "reported_production_af",
+   "value_af": 1706900.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2022-Annual-Report.pdf",
+    "title": "2022 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "701de0dc3fda861b10715b37e92ea3e6d0b052a9da1b820b324a38f75c4ab76b",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2022' annual report link",
+    "page": 2,
+    "table": "Table 1. Annual groundwater production in acre-feet from 2018 to 2022"
+   },
+   "stated_in_report_year": 2022,
+   "row_kind": "total",
+   "restatements": [
+    {
+     "value_af": 1707029.93,
+     "stated_in_report_year": 2021,
+     "source": {
+      "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2021-Annual-Report.pdf",
+      "title": "2021 Annual Report (Annual Management Plan Progress Report)",
+      "doc_id": null,
+      "sha256": "f9ad2fadb310b616b9c08ae08a694df196f48911eaf42a67d1a9ce535bf164fb",
+      "pdf_created": null,
+      "retrieved": "2026-09-22",
+      "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+      "linked_as": "the '2021' annual report link",
+      "page": 2,
+      "table": "Table 1: Groundwater production reported to the District, 2016-2020 (Acre-feet)."
+     }
+    },
+    {
+     "value_af": 1707030.0,
+     "stated_in_report_year": 2021,
+     "source": {
+      "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2021-Annual-Report.pdf",
+      "title": "2021 Annual Report (Annual Management Plan Progress Report)",
+      "doc_id": null,
+      "sha256": "f9ad2fadb310b616b9c08ae08a694df196f48911eaf42a67d1a9ce535bf164fb",
+      "pdf_created": null,
+      "retrieved": "2026-09-22",
+      "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+      "linked_as": "the '2021' annual report link",
+      "page": 18,
+      "table": "Table 10: 2020 Production Compared to Modeled Available Groundwater"
+     }
+    }
+   ]
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2020,
+   "period": "calendar year",
+   "scope": "management zone",
+   "category": "East Management Area",
+   "measure": "reported_production_af",
+   "value_af": 434200.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2022-Annual-Report.pdf",
+    "title": "2022 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "701de0dc3fda861b10715b37e92ea3e6d0b052a9da1b820b324a38f75c4ab76b",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2022' annual report link",
+    "page": 2,
+    "table": "Table 1. Annual groundwater production in acre-feet from 2018 to 2022"
+   },
+   "stated_in_report_year": 2022,
+   "row_kind": "zone",
+   "restatements": [
+    {
+     "value_af": 434273.17,
+     "stated_in_report_year": 2021,
+     "source": {
+      "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2021-Annual-Report.pdf",
+      "title": "2021 Annual Report (Annual Management Plan Progress Report)",
+      "doc_id": null,
+      "sha256": "f9ad2fadb310b616b9c08ae08a694df196f48911eaf42a67d1a9ce535bf164fb",
+      "pdf_created": null,
+      "retrieved": "2026-09-22",
+      "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+      "linked_as": "the '2021' annual report link",
+      "page": 2,
+      "table": "Table 1: Groundwater production reported to the District, 2016-2020 (Acre-feet)."
+     }
+    },
+    {
+     "value_af": 434273.0,
+     "stated_in_report_year": 2021,
+     "source": {
+      "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2021-Annual-Report.pdf",
+      "title": "2021 Annual Report (Annual Management Plan Progress Report)",
+      "doc_id": null,
+      "sha256": "f9ad2fadb310b616b9c08ae08a694df196f48911eaf42a67d1a9ce535bf164fb",
+      "pdf_created": null,
+      "retrieved": "2026-09-22",
+      "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+      "linked_as": "the '2021' annual report link",
+      "page": 18,
+      "table": "Table 10: 2020 Production Compared to Modeled Available Groundwater"
+     }
+    }
+   ]
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2020,
+   "period": "calendar year",
+   "scope": "management zone",
+   "category": "West Management Area",
+   "measure": "reported_production_af",
+   "value_af": 1272700.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2022-Annual-Report.pdf",
+    "title": "2022 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "701de0dc3fda861b10715b37e92ea3e6d0b052a9da1b820b324a38f75c4ab76b",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2022' annual report link",
+    "page": 2,
+    "table": "Table 1. Annual groundwater production in acre-feet from 2018 to 2022"
+   },
+   "stated_in_report_year": 2022,
+   "row_kind": "zone",
+   "restatements": [
+    {
+     "value_af": 1272756.76,
+     "stated_in_report_year": 2021,
+     "source": {
+      "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2021-Annual-Report.pdf",
+      "title": "2021 Annual Report (Annual Management Plan Progress Report)",
+      "doc_id": null,
+      "sha256": "f9ad2fadb310b616b9c08ae08a694df196f48911eaf42a67d1a9ce535bf164fb",
+      "pdf_created": null,
+      "retrieved": "2026-09-22",
+      "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+      "linked_as": "the '2021' annual report link",
+      "page": 2,
+      "table": "Table 1: Groundwater production reported to the District, 2016-2020 (Acre-feet)."
+     }
+    },
+    {
+     "value_af": 1272757.0,
+     "stated_in_report_year": 2021,
+     "source": {
+      "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2021-Annual-Report.pdf",
+      "title": "2021 Annual Report (Annual Management Plan Progress Report)",
+      "doc_id": null,
+      "sha256": "f9ad2fadb310b616b9c08ae08a694df196f48911eaf42a67d1a9ce535bf164fb",
+      "pdf_created": null,
+      "retrieved": "2026-09-22",
+      "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+      "linked_as": "the '2021' annual report link",
+      "page": 18,
+      "table": "Table 10: 2020 Production Compared to Modeled Available Groundwater"
+     }
+    }
+   ]
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2021,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Dallam",
+   "measure": "reported_production_af",
+   "value_af": 339500.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2022-Annual-Report.pdf",
+    "title": "2022 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "701de0dc3fda861b10715b37e92ea3e6d0b052a9da1b820b324a38f75c4ab76b",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2022' annual report link",
+    "page": 2,
+    "table": "Table 1. Annual groundwater production in acre-feet from 2018 to 2022"
+   },
+   "stated_in_report_year": 2022,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2021,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Hansford",
+   "measure": "reported_production_af",
+   "value_af": 194800.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2022-Annual-Report.pdf",
+    "title": "2022 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "701de0dc3fda861b10715b37e92ea3e6d0b052a9da1b820b324a38f75c4ab76b",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2022' annual report link",
+    "page": 2,
+    "table": "Table 1. Annual groundwater production in acre-feet from 2018 to 2022"
+   },
+   "stated_in_report_year": 2022,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2021,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Hartley",
+   "measure": "reported_production_af",
+   "value_af": 408500.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2022-Annual-Report.pdf",
+    "title": "2022 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "701de0dc3fda861b10715b37e92ea3e6d0b052a9da1b820b324a38f75c4ab76b",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2022' annual report link",
+    "page": 2,
+    "table": "Table 1. Annual groundwater production in acre-feet from 2018 to 2022"
+   },
+   "stated_in_report_year": 2022,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2021,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Hutchinson",
+   "measure": "reported_production_af",
+   "value_af": 79100.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2022-Annual-Report.pdf",
+    "title": "2022 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "701de0dc3fda861b10715b37e92ea3e6d0b052a9da1b820b324a38f75c4ab76b",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2022' annual report link",
+    "page": 2,
+    "table": "Table 1. Annual groundwater production in acre-feet from 2018 to 2022"
+   },
+   "stated_in_report_year": 2022,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2021,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Lipscomb",
+   "measure": "reported_production_af",
+   "value_af": 55300.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2022-Annual-Report.pdf",
+    "title": "2022 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "701de0dc3fda861b10715b37e92ea3e6d0b052a9da1b820b324a38f75c4ab76b",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2022' annual report link",
+    "page": 2,
+    "table": "Table 1. Annual groundwater production in acre-feet from 2018 to 2022"
+   },
+   "stated_in_report_year": 2022,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2021,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Moore",
+   "measure": "reported_production_af",
+   "value_af": 195300.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2022-Annual-Report.pdf",
+    "title": "2022 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "701de0dc3fda861b10715b37e92ea3e6d0b052a9da1b820b324a38f75c4ab76b",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2022' annual report link",
+    "page": 2,
+    "table": "Table 1. Annual groundwater production in acre-feet from 2018 to 2022"
+   },
+   "stated_in_report_year": 2022,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2021,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Ochiltree",
+   "measure": "reported_production_af",
+   "value_af": 99200.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2022-Annual-Report.pdf",
+    "title": "2022 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "701de0dc3fda861b10715b37e92ea3e6d0b052a9da1b820b324a38f75c4ab76b",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2022' annual report link",
+    "page": 2,
+    "table": "Table 1. Annual groundwater production in acre-feet from 2018 to 2022"
+   },
+   "stated_in_report_year": 2022,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2021,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Sherman",
+   "measure": "reported_production_af",
+   "value_af": 326300.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2022-Annual-Report.pdf",
+    "title": "2022 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "701de0dc3fda861b10715b37e92ea3e6d0b052a9da1b820b324a38f75c4ab76b",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2022' annual report link",
+    "page": 2,
+    "table": "Table 1. Annual groundwater production in acre-feet from 2018 to 2022"
+   },
+   "stated_in_report_year": 2022,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2021,
+   "period": "calendar year",
+   "scope": "district",
+   "category": "TOTAL",
+   "measure": "reported_production_af",
+   "value_af": 1698000.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2022-Annual-Report.pdf",
+    "title": "2022 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "701de0dc3fda861b10715b37e92ea3e6d0b052a9da1b820b324a38f75c4ab76b",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2022' annual report link",
+    "page": 2,
+    "table": "Table 1. Annual groundwater production in acre-feet from 2018 to 2022"
+   },
+   "stated_in_report_year": 2022,
+   "row_kind": "total"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2021,
+   "period": "calendar year",
+   "scope": "management zone",
+   "category": "East Management Area",
+   "measure": "reported_production_af",
+   "value_af": 428400.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2022-Annual-Report.pdf",
+    "title": "2022 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "701de0dc3fda861b10715b37e92ea3e6d0b052a9da1b820b324a38f75c4ab76b",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2022' annual report link",
+    "page": 2,
+    "table": "Table 1. Annual groundwater production in acre-feet from 2018 to 2022"
+   },
+   "stated_in_report_year": 2022,
+   "row_kind": "zone"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2021,
+   "period": "calendar year",
+   "scope": "management zone",
+   "category": "West Management Area",
+   "measure": "reported_production_af",
+   "value_af": 1269600.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2022-Annual-Report.pdf",
+    "title": "2022 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "701de0dc3fda861b10715b37e92ea3e6d0b052a9da1b820b324a38f75c4ab76b",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2022' annual report link",
+    "page": 2,
+    "table": "Table 1. Annual groundwater production in acre-feet from 2018 to 2022"
+   },
+   "stated_in_report_year": 2022,
+   "row_kind": "zone"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2022,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Dallam",
+   "measure": "reported_production_af",
+   "value_af": 372900.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2022-Annual-Report.pdf",
+    "title": "2022 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "701de0dc3fda861b10715b37e92ea3e6d0b052a9da1b820b324a38f75c4ab76b",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2022' annual report link",
+    "page": 21,
+    "table": "Table 10: 2022 Production Compared to Modeled Available Groundwater 16-029"
+   },
+   "stated_in_report_year": 2022,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2022,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Hansford",
+   "measure": "reported_production_af",
+   "value_af": 258700.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2022-Annual-Report.pdf",
+    "title": "2022 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "701de0dc3fda861b10715b37e92ea3e6d0b052a9da1b820b324a38f75c4ab76b",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2022' annual report link",
+    "page": 21,
+    "table": "Table 10: 2022 Production Compared to Modeled Available Groundwater 16-029"
+   },
+   "stated_in_report_year": 2022,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2022,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Hartley",
+   "measure": "reported_production_af",
+   "value_af": 418900.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2022-Annual-Report.pdf",
+    "title": "2022 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "701de0dc3fda861b10715b37e92ea3e6d0b052a9da1b820b324a38f75c4ab76b",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2022' annual report link",
+    "page": 21,
+    "table": "Table 10: 2022 Production Compared to Modeled Available Groundwater 16-029"
+   },
+   "stated_in_report_year": 2022,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2022,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Hutchinson",
+   "measure": "reported_production_af",
+   "value_af": 100600.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2022-Annual-Report.pdf",
+    "title": "2022 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "701de0dc3fda861b10715b37e92ea3e6d0b052a9da1b820b324a38f75c4ab76b",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2022' annual report link",
+    "page": 21,
+    "table": "Table 10: 2022 Production Compared to Modeled Available Groundwater 16-029"
+   },
+   "stated_in_report_year": 2022,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2022,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Lipscomb",
+   "measure": "reported_production_af",
+   "value_af": 63200.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2022-Annual-Report.pdf",
+    "title": "2022 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "701de0dc3fda861b10715b37e92ea3e6d0b052a9da1b820b324a38f75c4ab76b",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2022' annual report link",
+    "page": 21,
+    "table": "Table 10: 2022 Production Compared to Modeled Available Groundwater 16-029"
+   },
+   "stated_in_report_year": 2022,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2022,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Moore",
+   "measure": "reported_production_af",
+   "value_af": 221200.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2022-Annual-Report.pdf",
+    "title": "2022 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "701de0dc3fda861b10715b37e92ea3e6d0b052a9da1b820b324a38f75c4ab76b",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2022' annual report link",
+    "page": 21,
+    "table": "Table 10: 2022 Production Compared to Modeled Available Groundwater 16-029"
+   },
+   "stated_in_report_year": 2022,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2022,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Ochiltree",
+   "measure": "reported_production_af",
+   "value_af": 138700.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2022-Annual-Report.pdf",
+    "title": "2022 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "701de0dc3fda861b10715b37e92ea3e6d0b052a9da1b820b324a38f75c4ab76b",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2022' annual report link",
+    "page": 21,
+    "table": "Table 10: 2022 Production Compared to Modeled Available Groundwater 16-029"
+   },
+   "stated_in_report_year": 2022,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2022,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Sherman",
+   "measure": "reported_production_af",
+   "value_af": 369300.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2022-Annual-Report.pdf",
+    "title": "2022 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "701de0dc3fda861b10715b37e92ea3e6d0b052a9da1b820b324a38f75c4ab76b",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2022' annual report link",
+    "page": 21,
+    "table": "Table 10: 2022 Production Compared to Modeled Available Groundwater 16-029"
+   },
+   "stated_in_report_year": 2022,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2022,
+   "period": "calendar year",
+   "scope": "district",
+   "category": "TOTAL",
+   "measure": "reported_production_af",
+   "value_af": 1943500.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2022-Annual-Report.pdf",
+    "title": "2022 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "701de0dc3fda861b10715b37e92ea3e6d0b052a9da1b820b324a38f75c4ab76b",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2022' annual report link",
+    "page": 21,
+    "table": "Table 10: 2022 Production Compared to Modeled Available Groundwater 16-029"
+   },
+   "stated_in_report_year": 2022,
+   "row_kind": "total"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2022,
+   "period": "calendar year",
+   "scope": "management zone",
+   "category": "East Management Area",
+   "measure": "reported_production_af",
+   "value_af": 561200.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2022-Annual-Report.pdf",
+    "title": "2022 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "701de0dc3fda861b10715b37e92ea3e6d0b052a9da1b820b324a38f75c4ab76b",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2022' annual report link",
+    "page": 21,
+    "table": "Table 10: 2022 Production Compared to Modeled Available Groundwater 16-029"
+   },
+   "stated_in_report_year": 2022,
+   "row_kind": "zone"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2022,
+   "period": "calendar year",
+   "scope": "management zone",
+   "category": "West Management Area",
+   "measure": "reported_production_af",
+   "value_af": 1382300.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://northplainsgcd.org/wp-content/uploads/2023/12/2022-Annual-Report.pdf",
+    "title": "2022 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "701de0dc3fda861b10715b37e92ea3e6d0b052a9da1b820b324a38f75c4ab76b",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2022' annual report link",
+    "page": 21,
+    "table": "Table 10: 2022 Production Compared to Modeled Available Groundwater 16-029"
+   },
+   "stated_in_report_year": 2022,
+   "row_kind": "zone"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2023,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Dallam",
+   "measure": "reported_production_af",
+   "value_af": 314059.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://drive.google.com/uc?export=download&id=120n_ugAAg5WLArI9pSOStrcANqQorTgF",
+    "title": "2023 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "dc5bc524285047804dfc6fbff9d80749751627bcf91cc2fd6ffc74165664c6bb",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2023' Google Drive link on the Annual Report page",
+    "page": 38,
+    "table": "2020 PRODUCTION COMPARED TO MODELED AVAILABLE GROUNDWATER"
+   },
+   "stated_in_report_year": 2023,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2023,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Hansford",
+   "measure": "reported_production_af",
+   "value_af": 217323.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://drive.google.com/uc?export=download&id=120n_ugAAg5WLArI9pSOStrcANqQorTgF",
+    "title": "2023 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "dc5bc524285047804dfc6fbff9d80749751627bcf91cc2fd6ffc74165664c6bb",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2023' Google Drive link on the Annual Report page",
+    "page": 38,
+    "table": "2020 PRODUCTION COMPARED TO MODELED AVAILABLE GROUNDWATER"
+   },
+   "stated_in_report_year": 2023,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2023,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Hartley",
+   "measure": "reported_production_af",
+   "value_af": 379495.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://drive.google.com/uc?export=download&id=120n_ugAAg5WLArI9pSOStrcANqQorTgF",
+    "title": "2023 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "dc5bc524285047804dfc6fbff9d80749751627bcf91cc2fd6ffc74165664c6bb",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2023' Google Drive link on the Annual Report page",
+    "page": 38,
+    "table": "2020 PRODUCTION COMPARED TO MODELED AVAILABLE GROUNDWATER"
+   },
+   "stated_in_report_year": 2023,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2023,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Hutchinson",
+   "measure": "reported_production_af",
+   "value_af": 88108.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://drive.google.com/uc?export=download&id=120n_ugAAg5WLArI9pSOStrcANqQorTgF",
+    "title": "2023 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "dc5bc524285047804dfc6fbff9d80749751627bcf91cc2fd6ffc74165664c6bb",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2023' Google Drive link on the Annual Report page",
+    "page": 38,
+    "table": "2020 PRODUCTION COMPARED TO MODELED AVAILABLE GROUNDWATER"
+   },
+   "stated_in_report_year": 2023,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2023,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Lipscomb",
+   "measure": "reported_production_af",
+   "value_af": 48574.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://drive.google.com/uc?export=download&id=120n_ugAAg5WLArI9pSOStrcANqQorTgF",
+    "title": "2023 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "dc5bc524285047804dfc6fbff9d80749751627bcf91cc2fd6ffc74165664c6bb",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2023' Google Drive link on the Annual Report page",
+    "page": 38,
+    "table": "2020 PRODUCTION COMPARED TO MODELED AVAILABLE GROUNDWATER"
+   },
+   "stated_in_report_year": 2023,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2023,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Moore",
+   "measure": "reported_production_af",
+   "value_af": 196489.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://drive.google.com/uc?export=download&id=120n_ugAAg5WLArI9pSOStrcANqQorTgF",
+    "title": "2023 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "dc5bc524285047804dfc6fbff9d80749751627bcf91cc2fd6ffc74165664c6bb",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2023' Google Drive link on the Annual Report page",
+    "page": 38,
+    "table": "2020 PRODUCTION COMPARED TO MODELED AVAILABLE GROUNDWATER"
+   },
+   "stated_in_report_year": 2023,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2023,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Ochiltree",
+   "measure": "reported_production_af",
+   "value_af": 108320.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://drive.google.com/uc?export=download&id=120n_ugAAg5WLArI9pSOStrcANqQorTgF",
+    "title": "2023 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "dc5bc524285047804dfc6fbff9d80749751627bcf91cc2fd6ffc74165664c6bb",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2023' Google Drive link on the Annual Report page",
+    "page": 38,
+    "table": "2020 PRODUCTION COMPARED TO MODELED AVAILABLE GROUNDWATER"
+   },
+   "stated_in_report_year": 2023,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2023,
+   "period": "calendar year",
+   "scope": "county",
+   "category": "Sherman",
+   "measure": "reported_production_af",
+   "value_af": 301707.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://drive.google.com/uc?export=download&id=120n_ugAAg5WLArI9pSOStrcANqQorTgF",
+    "title": "2023 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "dc5bc524285047804dfc6fbff9d80749751627bcf91cc2fd6ffc74165664c6bb",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2023' Google Drive link on the Annual Report page",
+    "page": 38,
+    "table": "2020 PRODUCTION COMPARED TO MODELED AVAILABLE GROUNDWATER"
+   },
+   "stated_in_report_year": 2023,
+   "row_kind": "county"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2023,
+   "period": "calendar year",
+   "scope": "district",
+   "category": "TOTAL",
+   "measure": "reported_production_af",
+   "value_af": 1651075.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://drive.google.com/uc?export=download&id=120n_ugAAg5WLArI9pSOStrcANqQorTgF",
+    "title": "2023 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "dc5bc524285047804dfc6fbff9d80749751627bcf91cc2fd6ffc74165664c6bb",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2023' Google Drive link on the Annual Report page",
+    "page": 38,
+    "table": "2020 PRODUCTION COMPARED TO MODELED AVAILABLE GROUNDWATER"
+   },
+   "stated_in_report_year": 2023,
+   "row_kind": "total"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2023,
+   "period": "calendar year",
+   "scope": "management zone",
+   "category": "East Management Area",
+   "measure": "reported_production_af",
+   "value_af": 462325.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://drive.google.com/uc?export=download&id=120n_ugAAg5WLArI9pSOStrcANqQorTgF",
+    "title": "2023 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "dc5bc524285047804dfc6fbff9d80749751627bcf91cc2fd6ffc74165664c6bb",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2023' Google Drive link on the Annual Report page",
+    "page": 38,
+    "table": "2020 PRODUCTION COMPARED TO MODELED AVAILABLE GROUNDWATER"
+   },
+   "stated_in_report_year": 2023,
+   "row_kind": "zone"
+  },
+  {
+   "district": "North Plains Groundwater Conservation District",
+   "year": 2023,
+   "period": "calendar year",
+   "scope": "management zone",
+   "category": "West Management Area",
+   "measure": "reported_production_af",
+   "value_af": 1188750.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported (the annual production reports the District receives from every Groundwater Production Unit, as its Annual Management Plan Progress Report prints them by county)",
+   "source": {
+    "url": "https://drive.google.com/uc?export=download&id=120n_ugAAg5WLArI9pSOStrcANqQorTgF",
+    "title": "2023 Annual Report (Annual Management Plan Progress Report)",
+    "doc_id": null,
+    "sha256": "dc5bc524285047804dfc6fbff9d80749751627bcf91cc2fd6ffc74165664c6bb",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://northplainsgcd.org/about-us/district-annual-report/",
+    "linked_as": "the '2023' Google Drive link on the Annual Report page",
+    "page": 38,
+    "table": "2020 PRODUCTION COMPARED TO MODELED AVAILABLE GROUNDWATER"
+   },
+   "stated_in_report_year": 2023,
+   "row_kind": "zone"
+  },
+  {
    "district": "Northern Trinity Groundwater Conservation District",
    "year": 2024,
    "period": "calendar year",
@@ -25904,6 +29582,225 @@
    "latest": 101477.19,
    "earlier": [
     92730.54
+   ]
+  },
+  {
+   "key": [
+    "North Plains Groundwater Conservation District",
+    2017,
+    "management zone",
+    "West Management Area",
+    "reported_production_af"
+   ],
+   "latest": 1126500.0,
+   "earlier": [
+    1126600.0
+   ]
+  },
+  {
+   "key": [
+    "North Plains Groundwater Conservation District",
+    2016,
+    "management zone",
+    "East Management Area",
+    "reported_production_af"
+   ],
+   "latest": 361800.0,
+   "earlier": [
+    361700.0
+   ]
+  },
+  {
+   "key": [
+    "North Plains Groundwater Conservation District",
+    2017,
+    "management zone",
+    "East Management Area",
+    "reported_production_af"
+   ],
+   "latest": 331800.0,
+   "earlier": [
+    331900.0
+   ]
+  },
+  {
+   "key": [
+    "North Plains Groundwater Conservation District",
+    2016,
+    "district",
+    "TOTAL",
+    "reported_production_af"
+   ],
+   "latest": 1563600.0,
+   "earlier": [
+    1563500.0
+   ]
+  },
+  {
+   "key": [
+    "North Plains Groundwater Conservation District",
+    2017,
+    "district",
+    "TOTAL",
+    "reported_production_af"
+   ],
+   "latest": 1458300.0,
+   "earlier": [
+    1458500.0
+   ]
+  },
+  {
+   "key": [
+    "North Plains Groundwater Conservation District",
+    2020,
+    "county",
+    "Dallam",
+    "reported_production_af"
+   ],
+   "latest": 342700.0,
+   "earlier": [
+    342745.65,
+    342746.0
+   ]
+  },
+  {
+   "key": [
+    "North Plains Groundwater Conservation District",
+    2020,
+    "county",
+    "Hartley",
+    "reported_production_af"
+   ],
+   "latest": 402200.0,
+   "earlier": [
+    402242.14,
+    402242.0
+   ]
+  },
+  {
+   "key": [
+    "North Plains Groundwater Conservation District",
+    2020,
+    "county",
+    "Moore",
+    "reported_production_af"
+   ],
+   "latest": 199400.0,
+   "earlier": [
+    199359.43,
+    199359.0
+   ]
+  },
+  {
+   "key": [
+    "North Plains Groundwater Conservation District",
+    2020,
+    "county",
+    "Sherman",
+    "reported_production_af"
+   ],
+   "latest": 328400.0,
+   "earlier": [
+    328409.54,
+    328410.0
+   ]
+  },
+  {
+   "key": [
+    "North Plains Groundwater Conservation District",
+    2020,
+    "county",
+    "Hansford",
+    "reported_production_af"
+   ],
+   "latest": 195100.0,
+   "earlier": [
+    195120.62,
+    195121.0
+   ]
+  },
+  {
+   "key": [
+    "North Plains Groundwater Conservation District",
+    2020,
+    "county",
+    "Hutchinson",
+    "reported_production_af"
+   ],
+   "latest": 79400.0,
+   "earlier": [
+    79388.98,
+    79389.0
+   ]
+  },
+  {
+   "key": [
+    "North Plains Groundwater Conservation District",
+    2020,
+    "county",
+    "Lipscomb",
+    "reported_production_af"
+   ],
+   "latest": 54500.0,
+   "earlier": [
+    54522.3,
+    54522.0
+   ]
+  },
+  {
+   "key": [
+    "North Plains Groundwater Conservation District",
+    2020,
+    "county",
+    "Ochiltree",
+    "reported_production_af"
+   ],
+   "latest": 105200.0,
+   "earlier": [
+    105241.27,
+    105241.0
+   ]
+  },
+  {
+   "key": [
+    "North Plains Groundwater Conservation District",
+    2020,
+    "management zone",
+    "West Management Area",
+    "reported_production_af"
+   ],
+   "latest": 1272700.0,
+   "earlier": [
+    1272756.76,
+    1272757.0
+   ]
+  },
+  {
+   "key": [
+    "North Plains Groundwater Conservation District",
+    2020,
+    "management zone",
+    "East Management Area",
+    "reported_production_af"
+   ],
+   "latest": 434200.0,
+   "earlier": [
+    434273.17,
+    434273.0
+   ]
+  },
+  {
+   "key": [
+    "North Plains Groundwater Conservation District",
+    2020,
+    "district",
+    "TOTAL",
+    "reported_production_af"
+   ],
+   "latest": 1706900.0,
+   "earlier": [
+    1707029.93,
+    1707030.0
    ]
   }
  ]

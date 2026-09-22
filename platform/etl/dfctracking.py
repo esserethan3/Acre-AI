@@ -10,9 +10,18 @@ and drawdown from the baseline, the modelled available groundwater it
 applies and its own comparison of permitted-plus-exempt demand with that
 MAG. Four kinds of figure, each named for what it is.
 
+North Plains GCD's record is county rows from its annual reports: for a
+parcel in one of its eight counties the latest report's row for that county
+— average depth to water in the District's select monitor wells, the average
+well decline under the label the District prints, the five- and ten-year
+averages, the saturated thickness it last calculated, and the year's
+production beside the 2020 MAG with the District's own percentage — with the
+District's own caveat that its monitor wells overstate a county-wide average.
+
 WHAT IT IS NOT: a measurement at any well near the parcel, a compliance
 finding for the parcel, a permit, an entitlement or a share of the MAG for
-the tract — the district's own district-wide statement, quoted as such.
+the tract — the district's own district-wide (or county-wide) statement,
+quoted as such.
 """
 from __future__ import annotations
 
@@ -69,10 +78,57 @@ def _short(name: str) -> str:
     return re.sub(r"\s+Groundwater Conservation District$", " GCD", name)
 
 
+def _ft(v) -> str:
+    return f"{v:,.0f}" if v is not None and float(v).is_integer() else f"{v:g}"
+
+
+def county_rows_clause(d: dict, county) -> str:
+    """The latest report's row for the parcel's county (else the District-wide row), from a 'county_rows' record."""
+    rows = d.get("county_rows") or []
+    c = re.sub(r"\s+county$", "", str(county or "").strip(), flags=re.I).lower()
+    mine = [r for r in rows if r.get("county") and r["county"].lower() == c] or [r for r in rows if r.get("row") == "District-wide"]
+    if not mine:
+        return ""
+    where = f"{mine[0]['county']} County" if mine[0].get("county") else "the District as a whole"
+    latest = max(mine, key=lambda r: r["report_year"])
+    dec = max((r for r in mine if r.get("avg_well_decline_ft") is not None), key=lambda r: r["report_year"], default=None)
+    thick = max((r for r in mine if r.get("saturated_thickness_ft") is not None), key=lambda r: r["report_year"], default=None)
+    mag = max((r for r in mine if r.get("mag_af")), key=lambda r: r["report_year"], default=None)
+    docs = {x["report_year"]: x for x in d.get("documents") or []}
+    parts = []
+    if dec:
+        who = f"{where}'s" if mine[0].get("county") else "District-wide, its"
+        parts.append(f"in its {dec['report_year']} report, {who} select monitor wells averaged {_ft(dec['avg_depth_to_water_ft'])} ft to water, "
+                     f"with an average well decline of {dec['avg_well_decline_ft']:g} ft under the label {dec['decline_year_as_labelled']} and {dec['previous_year_avg_well_decline_ft']:g} ft under {dec['previous_year_as_labelled']} "
+                     f"({dec['current_5yr_avg_decline_ft']:g} ft a year over the current five years, {dec['previous_5yr_avg_decline_ft']:g} the previous {dec.get('previous_window_as_printed', '5-Year').lower().replace('-year', ' years')}; "
+                     f"{dec['current_10yr_avg_decline_ft']:g} over the current ten, {dec['previous_10yr_avg_decline_ft']:g} the previous ten)")
+    if thick:
+        lab = re.search(r"(20\d\d(?:\s*-\s*20\d\d)?)", thick.get("saturated_thickness_table") or "")
+        parts.append(f"the District last calculated the Ogallala's average saturated thickness in {where} at {_ft(thick['saturated_thickness_ft'])} ft ({lab.group(1) if lab else thick['report_year']}, every other year from its monitor wells)")
+    if dec and dec.get("depth_to_water_table_ft") is not None and dec["depth_to_water_table_ft"] != dec.get("avg_depth_to_water_ft"):
+        parts[0] += f" (the same report's depth-to-water table prints {_ft(dec['depth_to_water_table_ft'])} ft for the county)"
+    if mag:
+        conv = (((d.get("checks") or {}).get("pct_difference_convention") or {}).get("by_report") or {}).get(str(mag["report_year"]), {}).get("convention")
+        conv_word = {"as_share_of_production": "a share of production", "as_share_of_mag": "a share of the MAG"}.get(conv, "a percentage the District prints, matching neither reading of the figures")
+        parts.append(f"reported production in {where} was {mag['production_af']:,.0f} acre-feet in {mag['production_year']} against the {mag['mag_label']} of {mag['mag_af']:,.0f} acre-feet — "
+                     f"the District prints the difference as {mag['pct_difference_as_printed']:+.2f}% ({conv_word}) and its {mag['average_window'][0]}–{mag['average_window'][1]} average "
+                     f"{mag['average_production_af']:,.0f} acre-feet as {mag['average_pct_difference_as_printed']:+.2f}%")
+    if not parts:
+        return ""
+    tg = [t for t in d.get("targets") or [] if latest.get("county") in (t.get("counties_named") or [])]
+    adopted = f"; GMA 1's adopted condition for the counties it names with {latest['county']} is '{tg[0]['statement']}' (adopted {tg[0].get('adopted')})" if tg and latest.get("county") else ""
+    read = (docs.get(latest["report_year"]) or {}).get("retrieved") or meta().get("built")
+    return (f"{_short(d['district'])}'s own Annual Management Plan Progress Reports (read {read}) track the condition county by county: " + "; ".join(parts) + adopted
+            + " — the District's county-wide figures from its own select monitor wells and production reports, under the labels it prints (the same label is printed with different figures in different reports, and the latest report is quoted); "
+              "the District says those wells sit mostly in areas of heavier use and tend to overstate a county-wide average; not a level at any well near this parcel, not a compliance finding, and not a share of the MAG for this tract")
+
+
 def clause(gcd, county=None) -> str:
     d = for_parcel(gcd, county)
     if not d:
         return ""
+    if d.get("kind") == "county_rows":
+        return county_rows_clause(d, county)
     doc = d.get("document") or {}
     obs = d.get("observed") or []
     mag = d.get("mag_comparison") or []

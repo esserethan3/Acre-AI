@@ -79,8 +79,43 @@ def _af(v) -> str:
     return f"{v:,.0f}" if v is not None else "—"
 
 
-def clause(name) -> str:
-    """'' where nothing is held for this district."""
+def county_series(name, county) -> dict | None:
+    """The reported production rows the district prints BY COUNTY (scope 'county'; North Plains), for the parcel's county."""
+    n = district(name)
+    if not n or not county:
+        return None
+    c = re.sub(r"\s+county$", "", str(county).strip(), flags=re.I).lower()
+    obs = [o for o in (_load().get("observations") or []) if o["district"] == n and o["scope"] == "county" and o["measure"] == "reported_production_af" and str(o["category"]).lower() == c]
+    if not obs:
+        return None
+    by = {o["year"]: o for o in obs}
+    return {"district": n, "county": obs[0]["category"], "years": sorted(by), "by_year": by}
+
+
+def county_clause(name, county) -> str:
+    cs = county_series(name, county)
+    if not cs:
+        return ""
+    ys, by = cs["years"], cs["by_year"]
+    last = ys[-1]
+    o = by[last]
+    src = o.get("source") or {}
+    out = (f"; by county, the District's own {src.get('title') or 'annual report'} states {_af(o['value_af'])} acre-feet reported produced in {cs['county']} County in {last} "
+           f"(the District's part of the county; {o.get('method', 'as reported').split(' (')[0]})")
+    if len(ys) >= 3:
+        rs = [(y, by[y]["value_af"]) for y in ys]
+        vals = sorted(v for _, v in rs)
+        hi, lo = max(rs, key=lambda t: t[1]), min(rs, key=lambda t: t[1])
+        out += f"; {ys[0]}–{ys[-1]} ran from {_af(lo[1])} ({lo[0]}) to {_af(hi[1])} ({hi[0]}) acre-feet, median {_af(vals[len(vals) // 2])}"
+    rest = [(y, by[y]) for y in ys[-3:] if by[y].get("restatements")]
+    if rest:
+        y, r = rest[-1]
+        out += f"; {y}'s county figure was printed differently in an earlier report ({_af(r['restatements'][0]['value_af'])})"
+    return out
+
+
+def clause(name, county=None) -> str:
+    """'' where nothing is held for this district; with the parcel's county, the county's own rows where the district prints them."""
     s = series(name)
     if not s:
         return ""
@@ -148,6 +183,8 @@ def clause(name) -> str:
         y, o = rest[-1]
         prev = o["restatements"][0]["value_af"]
         out += f"; {y}'s figure was restated (an earlier report printed {_af(prev)})"
+    out += county_clause(name, county)
     out += (f" (district report read {m.get('retrieved')}). A district total is not this parcel's share, not water available "
-            f"to a buyer and not a sustainable yield; exempt wells sit outside the reported figure")
+            f"to a buyer and not a sustainable yield; exempt wells sit outside the reported figure"
+            + ("; a county row is the District's part of that county, not the county's whole" if county_series(name, county) else ""))
     return out

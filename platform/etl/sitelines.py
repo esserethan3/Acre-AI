@@ -893,7 +893,7 @@ def groundwater_line(r: dict) -> str | None:
         # (districtproduction.py): the reported total beside the permitted
         # total in the district's own report, year by year — a district-wide
         # figure, never this parcel's share.
-        _prod = districtproduction.clause(gcd)
+        _prod = districtproduction.clause(gcd, r.get("parcel.county"))
         if _prod:
             bits.append(_prod.lstrip("; "))
         # AND THE UNIT THE ALLOWANCE ATTACHES TO, where the district publishes

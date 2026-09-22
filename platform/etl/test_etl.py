@@ -9338,12 +9338,12 @@ if os.path.exists(_dpp):
     _tg = {t["aquifer"]: t for t in _hwt2["targets"]}
     _ob = {o["year"]: o for o in _hwt2["observed"]}
     _mg = {m["year"]: m for m in _hwt2["mag_comparison"]}
-    check(_dtd["meta"]["districts"] == 1 and _hwt2["district"] == "Headwaters Groundwater Conservation District" and _hwt2["gma"] == 9 and _hwt2["counties"] == ["Kerr"] and _hwt2["years"] == [2008, 2025] and _hwt2["rows"] == 18
+    check(_dtd["meta"]["districts"] == 2 and _hwt2["district"] == "Headwaters Groundwater Conservation District" and _hwt2["gma"] == 9 and _hwt2["counties"] == ["Kerr"] and _hwt2["years"] == [2008, 2025] and _hwt2["rows"] == 18
           and _tg["Middle Trinity"]["value_ft"] == -56.8 and _tg["Lower Trinity"]["value_ft"] == -58.2 and _tg["Middle Trinity"]["baseline_year"] == 2008 and "Scenario 6" in _tg["Middle Trinity"]["basis_as_printed"]
           and "THROUGHOUT GMA 9" in _tg["Middle Trinity"]["relation_to_the_adopted_condition"] and _tg["Lower Trinity"]["note_as_printed"].startswith("Lower Trinity Levels are influenced")
           and _ob[2008]["middle_trinity"]["drawdown_from_2008_ft"] == 0 and _ob[2025]["middle_trinity"]["drawdown_from_2008_ft"] == -5 and _ob[2025]["lower_trinity"]["drawdown_from_2008_ft"] == -27 and _ob[2014]["lower_trinity"]["drawdown_from_2008_ft"] == -40
           and _mg[2008]["mag_af"] == 15952 and _mg[2025]["mag_af"] == 14918 and _mg[2025]["mag_basis"].startswith("GAM Run 21-014") and _mg[2008]["mag_basis"].startswith("not stated") and _mg[2025]["left_to_permit_af"] == 1976,
-          f"the committed store: one district, 18 years 2008–2025, the two DFC figures with their baseline and basis, the observed drawdowns and the MAG rows with the run only where the footnote names it")
+          f"the committed store: Headwaters first of its two districts, 18 years 2008–2025, the two DFC figures with their baseline and basis, the observed drawdowns and the MAG rows with the run only where the footnote names it")
     _ck = _hwt2["checks"]
     check(all(_ck[k] == [] for k in ("mt_drawdown_minus_average_difference", "lt_drawdown_minus_average_difference", "left_to_permit_is_not_mag_minus_demand", "year_columns_disagree", "dfc_figures_vary_across_years"))
           and _ck["demand_vs_production_store"]["2025"]["difference_af"] == 0.0 and _ck["demand_vs_production_store"]["2025"]["permitted_af"] == 10127.0
@@ -9365,6 +9365,137 @@ if os.path.exists(_dpp):
     check(_dfl and _dfl.startswith("desired future conditions, GMA 9 (TWDB 2021 joint planning, adopted 2021-11-15)") and "; Headwaters GCD's own HGCD Desired Future Conditions Tracking Report" in _dfl
           and _dfl.index("approximately 30 feet through 2060") < _dfl.index("Headwaters GCD's own"),
           "  the desired-future-conditions line for a Kerr parcel: the adopted condition first, the District's own tracking after it")
+    # ---- batch 43: North Plains GCD's Annual Management Plan Progress Reports — production BY COUNTY into the production store, the District's own county tracking into the DFC tracking store as a second record kind
+    import npgcd_reports as _npr                                              # noqa: E402
+    _npo = [o for o in _dpo if o["district"].startswith("North Plains")]
+    _npd = _dpd["districts"]["North Plains Groundwater Conservation District"]
+    _npx = {(o["year"], o["scope"], o["category"]): o for o in _npo}
+    check(_dpm["districts"] == 12 and _dpm["observations"] == len(_dpo) == 1173 and _dpm["restatements"] == 40 and len(_npo) == 121 and _npd["observations"] == 209
+          and sum(1 for o in _npo if o["scope"] == "county") == 88 and sum(1 for o in _npo if o["scope"] == "management zone") == 22 and sum(1 for o in _npo if o["scope"] == "district") == 11
+          and all(o["measure"] == "reported_production_af" and o["period"] == "calendar year" and o["unit_as_printed"] == "acre-feet" and o["method"].startswith("reported (the annual production reports") for o in _npo)
+          and _npd["years"] == list(range(2013, 2024)) and _npd["counties"] == ["Dallam", "Hansford", "Hartley", "Hutchinson", "Lipscomb", "Moore", "Ochiltree", "Sherman"] and "BY COUNTY" in _npd["county_note"]
+          and {o["category"] for o in _npo if o["scope"] == "county"} == set(_npd["counties"]) and {o["category"] for o in _npo if o["scope"] == "management zone"} == {"West Management Area", "East Management Area"}
+          and all(o["row_kind"] == {"county": "county", "management zone": "zone", "district": "total"}[o["scope"]] for o in _npo) and sum(1 for o in _npo if o.get("restatements")) == 16
+          and "a county row (scope 'county', North Plains) is the District's part of that county" in " ".join(_dpm["kept_apart"]),
+          f"North Plains GCD in the production store: {_npd['observations']} statements read from the reports, {len(_npo)} canonical observations 2013–2023 by county (88), management area (22) and District total (11); the store now {_dpm['districts']} districts, {_dpm['observations']} observations, {_dpm['restatements']} restatements")
+    check(_npx[(2022, "management zone", "West Management Area")]["value_af"] == 1382300 and _npx[(2022, "management zone", "East Management Area")]["value_af"] == 561200 and _npx[(2022, "district", "TOTAL")]["value_af"] == 1943500
+          and _npx[(2013, "district", "TOTAL")]["value_af"] == 1846000 and _npx[(2013, "district", "TOTAL")]["stated_in_report_year"] == 2017 and _npx[(2013, "district", "TOTAL")]["source"]["title"] == "2017 Annual Report (Annual Management Plan Progress Report)"
+          and _npx[(2020, "county", "Dallam")]["value_af"] == 342700 and _npx[(2020, "county", "Dallam")]["stated_in_report_year"] == 2022 and [r["value_af"] for r in _npx[(2020, "county", "Dallam")]["restatements"]] == [342745.65, 342746.0] and [r["source"]["table"][:8] for r in _npx[(2020, "county", "Dallam")]["restatements"]] == ["Table 1:", "Table 10"]
+          and {r["stated_in_report_year"] for r in _npx[(2020, "county", "Dallam")]["restatements"]} == {2021} and _npx[(2020, "county", "Dallam")]["restatements"][0]["source"]["sha256"] != _npx[(2020, "county", "Dallam")]["source"]["sha256"]
+          and _npx[(2023, "county", "Dallam")]["value_af"] == 314059 and _npx[(2023, "county", "Dallam")]["source"]["table"].startswith("2020 PRODUCTION COMPARED TO MODELED AVAILABLE GROUNDWATER") and _npx[(2023, "county", "Dallam")]["source"]["page"] == 38
+          and _npx[(2023, "district", "TOTAL")]["value_af"] == 1651075 and all(o["source"]["sha256"] and o["source"]["linked_from"] == "https://northplainsgcd.org/about-us/district-annual-report/" and o["source"]["page"] and o["source"]["table"] for o in _npo),
+          "  2022's West / East / Total from Table 1, 2013's total from the 2017 report, Dallam 2020 restated (342,700 in the 2022 report over the 2021 report's 342,745.65 in its Table 1 and 342,746 in its MAG table, each with its hash), Dallam 2023 from the MAG table's page; every figure with its report's hash, page and table")
+    _npdocs = {u["report_year"]: u for u in _npd["documents_read"]}
+    check(sorted(_npdocs) == list(range(2014, 2025)) and all(u["sha256"] and u["pages"] and u["bytes"] for u in _npdocs.values())
+          and {y for y, u in _npdocs.items() if u["tables_read"]} == {2017, 2019, 2021, 2022, 2023} and {y for y, u in _npdocs.items() if u["refused"]} == {2014, 2015, 2016, 2018, 2019, 2020, 2024}
+          and _npdocs[2017]["tables_read"] == ["Groundwater Production by County 2013-2017 (Table 1) (2013–2017, 11 rows)"] and len(_npdocs[2022]["tables_read"]) == 2 and _npdocs[2019]["tables_read"] == ["Table 10: Production Compared to MAG (2018 production, 11 rows)"]
+          and "(a picture)" in _npdocs[2014]["refused"][0] and "none of the five tables' titles" in _npdocs[2020]["refused"][0] and "neither the production table's title nor" in _npdocs[2024]["refused"][0] and len(_npdocs[2018]["refused"]) == 2
+          and _npdocs[2023]["linked_as"].startswith("the '2023' Google Drive link") and _npdocs[2023]["url"].startswith("https://drive.google.com/uc?export=download&id=") and _npdocs[2021]["url"].startswith("https://northplainsgcd.org/wp-content/uploads/"),
+          "  eleven reports fetched and hashed: five print a production table in the text layer, the others print it as a picture and are refused with the reason (2020 and 2024 whole); the 2023 and 2024 editions from the page's Google Drive links")
+    _npc = _dpr.clause("North Plains GCD", "Dallam")
+    check("states 1,651,075 acre-feet produced in 2023" in _npc and "calendar year, district-wide)" in _npc and "reported production 2013–2023 ran from 1,361,400 (2015) to 1,943,500 (2022) acre-feet, median 1,691,100" in _npc
+          and "; by county, the District's own 2023 Annual Report (Annual Management Plan Progress Report) states 314,059 acre-feet reported produced in Dallam County in 2023 (the District's part of the county; reported)" in _npc
+          and "; 2013–2023 ran from 297,000 (2015) to 399,300 (2013) acre-feet, median 339,500" in _npc and _npc.endswith("exempt wells sit outside the reported figure; a county row is the District's part of that county, not the county's whole")
+          and "permitted" not in _npc and _dpr.clause("North Plains GCD", "Potter") == _dpr.clause("North Plains GCD") and "; by county," not in _dpr.clause("North Plains GCD")
+          and _dpr.county_clause("North Plains GCD", "Kerr") == "" and _dpr.county_clause("Headwaters GCD", "Kerr") == "" and _dpr.county_series("North Plains GCD", "Sherman County")["years"] == list(range(2013, 2024)),
+          "  the production clause for a Dallam County parcel: the District total and its 2013–2023 run, then the county's own row and run, and what a county row is; no permitted figure invented; a county the District does not print, or a district that prints no county rows, gets no county sentence")
+    _npt = next(d for d in _dtd["districts"] if d["district"].startswith("North Plains"))
+    _nprows = _npt["county_rows"]
+    _npr23 = {r["row"]: r for r in _nprows if r["report_year"] == 2023}
+    check(_dtd["meta"]["districts"] == 2 and _dtd["districts"][0]["district"].startswith("Headwaters") and _npt["kind"] == "county_rows" and _npt["gma"] == 1 and _npt["counties"] == _npd["counties"] and _npt["reports_read"] == [2017, 2018, 2019, 2021, 2022, 2023]
+          and _npt["rows"] == len(_nprows) == 62 and _npt["years"] == [2017, 2023] and {y: sum(1 for r in _nprows if r["report_year"] == y) for y in _npt["reports_read"]} == {2017: 9, 2018: 9, 2019: 11, 2021: 11, 2022: 11, 2023: 11}
+          and sum(1 for r in _nprows if r.get("avg_well_decline_ft") is not None) == 54 and sum(1 for r in _nprows if r.get("saturated_thickness_ft") is not None) == 40 and sum(1 for r in _nprows if r.get("mag_af")) == 44
+          and all((r["county"] in _npt["counties"] and r["row"] == r["county"]) if r["county"] else r["row"] in ("District-wide", "West Management Area", "East Management Area") for r in _nprows)
+          and len(_npt["documents"]) == 11 and [u["report_year"] for u in _npt["documents"] if u["tables_read"]] == [2017, 2018, 2019, 2021, 2022, 2023] and _npt["documents"][-1]["refused"] == ["2024: 'AVERAGE DEPTH TO WATER BY COUNTY' on page 22 prints no cells in the text layer (a picture)"]
+          and _npt["documents"][3]["tables_read"] == ["production", "declines", "thickness"] and all(u["sha256"] == _npdocs[u["report_year"]]["sha256"] for u in _npt["documents"]),
+          f"the DFC tracking store's second record kind: North Plains GCD's {_npt['rows']} county rows from six reports (9, 9, 11, 11, 11, 11), 54 with declines, 40 with thickness, 44 with production against the MAG; the same eleven documents as the production store, 2024's one table a picture")
+    _npd23 = _npr23["Dallam"]
+    check(_npd23["avg_depth_to_water_ft"] == 287 and _npd23["decline_year_as_labelled"] == 2024 and _npd23["avg_well_decline_ft"] == 2.3 and _npd23["previous_year_as_labelled"] == 2023 and _npd23["previous_year_avg_well_decline_ft"] == 2.33
+          and (_npd23["current_5yr_avg_decline_ft"], _npd23["previous_5yr_avg_decline_ft"], _npd23["current_10yr_avg_decline_ft"], _npd23["previous_10yr_avg_decline_ft"]) == (2.35, 2.59, 2.53, 2.53) and _npd23["previous_window_as_printed"] == "5-Year"
+          and _npd23["declines_page"] == 25 and _npd23["mag_label"] == "2020 MAG" and _npd23["mag_af"] == 401663 and _npd23["production_year"] == 2023 and _npd23["production_af"] == 314059 == _npx[(2023, "county", "Dallam")]["value_af"] and _npd23["mag_page"] == 38
+          and _npd23["pct_difference_as_printed"] == -26.68 and _npd23["average_window"] == [2019, 2023] and _npd23["average_production_af"] == 335072 and _npd23["average_pct_difference_as_printed"] == -19.87 and "saturated_thickness_ft" not in _npd23 and "depth_to_water_table_ft" not in _npd23
+          and _npr23["District-wide"]["county"] is None and _npr23["District-wide"]["avg_depth_to_water_ft"] == 317 and _npr23["District-wide"]["mag_af"] == 2277093 and _npr23["District-wide"]["production_af"] == 1651075 == _npx[(2023, "district", "TOTAL")]["value_af"]
+          and _npr23["District-wide"]["pct_difference_as_printed"] == -37.92 and _npr23["West Management Area"]["county"] is None and _npr23["West Management Area"]["mag_af"] + _npr23["East Management Area"]["mag_af"] == _npr23["District-wide"]["mag_af"],
+          "  the 2023 report's Dallam row: 287 ft to water, 2.30 ft under the label 2024 and 2.33 under 2023, the four window averages, 314,059 af against the 2020 MAG's 401,663 with the District's -26.68%; no thickness or depth table that year (pictures); the District-wide row equal to the production store's total, the two management areas' MAGs summing to it")
+    _npd19 = next(r for r in _nprows if r["report_year"] == 2019 and r["row"] == "Dallam")
+    check(_npd19["avg_depth_to_water_ft"] == 302 and _npd19["depth_to_water_table_ft"] == 314 and _npd19["depth_table"] == "Table 5: Depth to water by county" and _npd19["saturated_thickness_ft"] == 161 and _npd19["saturated_thickness_table"].startswith("Table 7: 2019 Estimated average aquifer thickness by county")
+          and _npd19["decline_year_as_labelled"] == 2019 and _npd19["avg_well_decline_ft"] == 3.71 and _npd19["previous_year_avg_well_decline_ft"] == 3.65 and _npd19["production_year"] == 2018 and _npd19["production_af"] == 349900 and _npd19["pct_difference_as_printed"] == -12.88 and _npd19["average_window"] == [2014, 2018]
+          and next(r for r in _nprows if r["report_year"] == 2022 and r["row"] == "Dallam")["saturated_thickness_ft"] == 158 and next(r for r in _nprows if r["report_year"] == 2018 and r["row"] == "Dallam")["previous_window_as_printed"] == "4-Year"
+          and next(r for r in _nprows if r["report_year"] == 2017 and r["row"] == "Dallam")["decline_year_as_labelled"] == 2017 and "mag_af" not in next(r for r in _nprows if r["report_year"] == 2017 and r["row"] == "Dallam"),
+          "  the 2019 spread report's Dallam row: the depth table's 314 ft kept beside the declines table's 302, the 2019 thickness (161 ft), the MAG table's 2018 production; 2022's thickness 158 ft; the 2018 report's previous window printed as 4-Year; the 2017 report's row under its own label and without a MAG (no such table that year)")
+    _npck = _npt["checks"]
+    _npcv = _npck["pct_difference_convention"]["by_report"]
+    check({y: v["convention"] for y, v in _npcv.items()} == {"2019": "as_share_of_mag", "2021": "as_share_of_mag", "2022": "as_share_of_production", "2023": "as_share_of_production"}
+          and _npcv["2019"]["as_share_of_mag"] == 11 and _npcv["2021"]["as_share_of_mag"] == 10 and _npcv["2022"]["as_share_of_production"] == 11 and _npcv["2023"]["as_share_of_production"] == 9 and _npcv["2023"]["neither"] == 2
+          and [(n["report_year"], n["row"], n["printed"]) for n in _npck["pct_difference_convention"]["neither"]] == [(2023, "Dallam", -26.68), (2023, "Hartley", -9.56)] and "never recomputed" in _npck["pct_difference_convention"]["reading"]
+          and _npck["depth_table_vs_declines_column"]["agree"] == 19 and len(_npck["depth_table_vs_declines_column"]["disagree"]) == 14 and {d["report_year"] for d in _npck["depth_table_vs_declines_column"]["disagree"]} == {2019, 2021}
+          and sum(1 for d in _npck["depth_table_vs_declines_column"]["disagree"] if d["report_year"] == 2019) == 8
+          and _npck["labelled_declines_reprinted"]["agree"] == 9 and next(p for p in _npck["labelled_declines_reprinted"]["printed_differently"] if p["row"] == "Dallam" and p["label"] == 2019)["prints"] == [{"report_year": 2018, "value_ft": 3.71}, {"report_year": 2019, "value_ft": 3.71}, {"report_year": 2021, "value_ft": 2.61}]
+          and _npck["district_mag_vs_twdb_2021_summary"]["by_county"]["Dallam"]["district_2020_mag_af"] == 401663 and _npck["district_mag_vs_twdb_2021_summary"]["by_county"]["Dallam"]["twdb_2021_summary_2020_af_all_aquifers_in_the_county"] is None and "not reconciled" in _npck["district_mag_vs_twdb_2021_summary"]["reading"]
+          and "never recomputed" in _npt["notes"]["mag"] and "checks.pct_difference_convention" in _npt["notes"]["mag"],
+          "  the checks: the District's percentage convention read per report (a share of the MAG in 2019 and 2021, of production in 2022 and 2023, two 2023 rows matching neither), the depth table against the declines column (19 agree, 14 differ, all in 2019 and 2021), a label reprinted with different figures (Dallam's 2019: 3.71, 3.71, then 2.61), and TWDB's 2021 summary holding no 2020 column for GMA 1 — recorded, not reconciled")
+    check(len(_npt["targets"]) == 3 and _npt["targets"][0]["counties_named"] == _npt["targets"][2]["counties_named"] == ["Dallam", "Hartley", "Moore", "Sherman"] and _npt["targets"][1]["counties_named"] == ["Hansford", "Hutchinson", "Lipscomb", "Ochiltree"]
+          and all(t["adopted"] == "2021-08-26" and t["parsed"]["target_year"] == 2080 and t["parsed"]["baseline_year"] == 2018 and t["kind"].startswith("GMA 1's adopted condition") for t in _npt["targets"]) and [t["aquifer"] for t in _npt["targets"]] == ["Ogallala and Rita Blanca", "Ogallala and Rita Blanca", "Dockum"]
+          and [t["parsed"]["percent_remaining"] for t in _npt["targets"]] == [40, 50, 40] and [t["parsed"]["percent_of"] for t in _npt["targets"]] == ["volume in storage", "volume in storage", "average available drawdown"]
+          and _npt["linkage"]["district_key_in_gcd_counties"] == "NORTH PLAINS GCD" and _npt["linkage"]["gma"] == 1 and set(_npt["linkage"]["counties"]) == set(_npt["counties"]) and abs(sum(_npt["linkage"]["district_share_by_county"].values()) - 1) < 0.01 and _npt["linkage"]["district_share_by_county"]["Hutchinson"] < 0.05
+          and _npt["linkage"]["production_store"].startswith("data/water/district_production.json") and "district_production_units.json" in _npt["linkage"]["units_store"] and len(_npt["linkage"]["dfc_2021_records"]) == 3
+          and "leading edge of change" in _npt["notes"]["district_caveat_as_printed"] and "January to mid-March" in _npt["notes"]["measurement"] and "every other year" in _npt["notes"]["thickness"],
+          "  linked by identifiers: GMA 1's three adopted conditions naming the District's counties, quoted for the counties they name (Ogallala/Rita Blanca: 40% of storage for Dallam, Hartley, Moore and Sherman, 50% for the other four; Dockum: 40% of average available drawdown for the same four), the district key, the boundary's share by county, the production and units stores; the District's own caveat about its monitor wells kept as printed")
+    _npj = json.dumps(_npt) + json.dumps(_npo) + json.dumps(_npd)
+    check(not _re.search(r"\b(owner|holder|permittee|applicant|PIN|LLC|Farms)\b", _npj, _re.I) and not _re.search(r"\bGPU[- ]?\d", _npj) and "Well Name" not in _npj,
+          "  no owner, holder, applicant, PIN or production-unit number among the county rows and observations — county figures only, as the District prints them")
+    _npk = _dft.clause("NORTH PLAINS GCD", "Dallam")
+    check(_npk.startswith("North Plains GCD's own Annual Management Plan Progress Reports (read 2026-") and "track the condition county by county: in its 2023 report, Dallam County's select monitor wells averaged 287 ft to water, with an average well decline of 2.3 ft under the label 2024 and 2.33 ft under 2023 (2.35 ft a year over the current five years, 2.59 the previous 5 years; 2.53 over the current ten, 2.53 the previous ten)" in _npk
+          and "; the District last calculated the Ogallala's average saturated thickness in Dallam County at 158 ft (2022-2023, every other year from its monitor wells)" in _npk
+          and "; reported production in Dallam County was 314,059 acre-feet in 2023 against the 2020 MAG of 401,663 acre-feet — the District prints the difference as -26.68% (a share of production) and its 2019–2023 average 335,072 acre-feet as -19.87%" in _npk
+          and "; GMA 1's adopted condition for the counties it names with Dallam is 'At least 40 percent of volume in storage remaining for each 50-year period between 2018 and 2080 in Dallam, Hartley, Moore, and Sherman counties' (adopted 2021-08-26)" in _npk
+          and "the same label is printed with different figures in different reports, and the latest report is quoted" in _npk and "tend to overstate a county-wide average" in _npk and _npk.endswith("not a level at any well near this parcel, not a compliance finding, and not a share of the MAG for this tract")
+          and "depth-to-water table prints" not in _npk,
+          "  the Dallam County clause: the 2023 report's depth, the labelled declines and the window averages, the last thickness with its table's years, production against the MAG with the District's percentage read by that report's convention, GMA 1's condition for the counties named with Dallam, and what none of it is")
+    _npk2 = _dft.clause("North Plains Groundwater Conservation District", "Hutchinson County")
+    _npk3 = _dft.clause("NORTH PLAINS GCD", "Potter")
+    check("in its 2023 report, Hutchinson County's select monitor wells averaged 347 ft to water, with an average well decline of 1.55 ft under the label 2024 and 1.54 ft under 2023" in _npk2 and "'At least 50 percent of volume in storage remaining" in _npk2
+          and "in its 2023 report, District-wide, its select monitor wells averaged 317 ft to water" in _npk3 and "reported production in the District as a whole was 1,651,075 acre-feet in 2023 against the 2020 MAG of 2,277,093 acre-feet" in _npk3 and "GMA 1's adopted condition" not in _npk3 and "District-wide's" not in _npk3
+          and _dft.clause(None, "Dallam") == "" and _dft.clause("PANHANDLE GCD", "Hutchinson") == "" and _dft.clause("HEADWATERS GCD") == _dfk and _dft.clause("NORTH PLAINS GCD", "dallam") == _npk,
+          "  Hutchinson County under the 50% condition; a county the District's tables do not print (Potter) gets the District-wide row and no county condition; a county alone never reaches an eight-county district; a neighbouring district gets nothing; the Kerr County clause is unchanged")
+    _npsyn = {"district": "Test Groundwater Conservation District", "documents": [{"report_year": 2021, "retrieved": "2026-01-02"}], "checks": {"pct_difference_convention": {"by_report": {"2021": {"convention": "as_share_of_mag"}}}},
+              "county_rows": [{"report_year": 2021, "county": "Dallam", "row": "Dallam", "mag_label": "2020 MAG", "mag_af": 100, "production_year": 2020, "production_af": 80, "pct_difference_as_printed": -20.0, "average_window": [2016, 2020], "average_production_af": 90, "average_pct_difference_as_printed": -10.0}]}
+    _npsk = _dft.county_rows_clause(_npsyn, "Dallam County")
+    check(_npsk.startswith("Test GCD's own Annual Management Plan Progress Reports (read 2026-01-02) track the condition county by county: reported production in Dallam County was 80 acre-feet in 2020 against the 2020 MAG of 100 acre-feet — the District prints the difference as -20.00% (a share of the MAG) and its 2016–2020 average 90 acre-feet as -10.00%")
+          and "averaged" not in _npsk and "saturated thickness" not in _npsk and "GMA 1's adopted" not in _npsk
+          and "(a percentage the District prints, matching neither reading of the figures)" in _dft.county_rows_clause({**_npsyn, "checks": {}}, "Dallam") and _dft.county_rows_clause({**_npsyn, "county_rows": []}, "Dallam") == "",
+          "  county_rows_clause on a synthetic record: a report whose convention is a share of the MAG says so, one with no convention established says the percentage matches neither reading, a record without rows gets nothing")
+    _npl = _sl19.desired_future_conditions_line({"parcel.county": "Dallam", "parcel.gma": "1", "parcel.gcd": "NORTH PLAINS GCD", "parcel.major_aquifer": "Ogallala"})
+    _npg = _sl19.LINES["groundwater"]({"location.lat": 36.4, "location.lon": -102.6, "parcel.county": "Dallam", "parcel.gcd": "NORTH PLAINS GCD"}) or ""
+    check(_npl and _npl.startswith("desired future conditions, GMA 1 (TWDB 2021 joint planning, adopted 2021-08-26)") and "; North Plains GCD's own Annual Management Plan Progress Reports" in _npl and _npl.index("At least 40 percent of volume in storage") < _npl.index("North Plains GCD's own")
+          and "by county, the District's own 2023 Annual Report (Annual Management Plan Progress Report) states 314,059 acre-feet reported produced in Dallam County in 2023" in _npg and "a county row is the District's part of that county, not the county's whole" in _npg,
+          "  a Dallam parcel: the desired-future-conditions line carries GMA 1's adopted condition first and the District's own county tracking after it; the groundwater line carries the county's own production row")
+    _npleft = ["Table 1. Annual groundwater production in acre-feet from 2018 to 2022", "            2018      2019      2020      2021      2022", "Dallam     300,000   310,000   342,700   320,000   314,059",
+               "Hutchinso   50,000    51,000    52,000    53,000    54,000", "n", "GMA-", "           900,000   910,000   920,000   930,000   940,000", "West", "District-  1,000,000 1,010,000 1,020,000 1,030,000 1,040,000", "wide"]
+    _npright = ["The District's monitor wells are measured each winter.", "Table 10: 2022 Production Compared to Modeled Available Groundwater 16-029",
+                "               2020 MAG      2022 Production   % Difference   2018-2022 Average   % Difference", "Dallam         401,663       314,059           -27.89         335,072             -19.87",
+                "Sherman        300,000       250,000", "                                               -20.00         260,000             -15.38"]
+    _nppage1 = "\n".join(l.ljust(100) + "     " + r for l, r in zip(_npleft, _npright + [""] * (len(_npleft) - len(_npright))))
+    _nppage2 = "\n".join(["Table 6: 2022 Average depth to water and comparisons of average decline in select District wells", "              Avg Depth    2023    2022    Current 5-Year   Previous 5-Year   Current 10-Year   Previous 10-Year",
+                          "Dallam          287        2.30    2.33       2.35              2.59               2.53               2.53", "District-Wide   317        1.80    1.92       1.92              1.92               1.93               1.86", "",
+                          "Table 5: Depth to water by county", "Dallam    Hansford   Hartley   Hutchinson   Lipscomb   Moore     Ochiltree   Sherman", "290 ft.   303 ft.    365 ft.   350 ft.      164 ft.    360 ft.   341 ft.     321 ft.", "",
+                          "Table 7: 2022-2023 Estimated average aquifer thickness by county (District area only).", "", "(a picture)", "", "The District recalculates thickness every other year."])
+    _npcols = _npr._split(_nppage1)
+    _nplines, _nppn = _npr.stream(_nppage1 + "\f" + _nppage2)
+    _npp = _npr.parse_report(_nppage1 + "\f" + _nppage2, 2022)
+    _nptb = _npp["tables"]
+    check(len(_npcols) == 2 and _npcols[0][0].startswith("Table 1.") and _npcols[1][0].startswith("The District's monitor wells") and len(_npr._split(_nppage2)) == 1 and sorted(set(_nppn)) == [1, 2] and _nppn[0] == 1 and _nppn[-1] == 2 and len(_nplines) == len(_nppn)
+          and _nptb["production"]["years"] == [2018, 2019, 2020, 2021, 2022] and _nptb["production"]["page"] == 1 and list(_nptb["production"]["rows"]) == ["Dallam", "Hutchinson", "West", "Total"]
+          and _nptb["production"]["rows"]["Hutchinson"][2022] == 54000 and _nptb["production"]["rows"]["West"][2018] == 900000 and _nptb["production"]["rows"]["Total"][2022] == 1040000 and _nptb["production"]["rows_with_the_wrong_cell_count"] == [],
+          "  npgcd_reports on a synthetic spread: the page split at its gutter into two columns with page numbers kept, Table 1's rows read under its title — 'Hutchinso' + 'n', 'GMA-' + its figures + 'West', 'District-' + 'wide' — and nothing from the column beside them")
+    check(_nptb["mag"]["mag_label"] == "2020 MAG" and _nptb["mag"]["production_year"] == 2022 and _nptb["mag"]["average_window"] == [2018, 2022] and _nptb["mag"]["rows"]["Sherman"] == {"mag_af": 300000, "production_af": 250000, "pct_difference_as_printed": -20.0, "average_production_af": 260000, "average_pct_difference_as_printed": -15.38}
+          and _nptb["mag"]["cells_joined_from_the_next_line"] == 3 and _nptb["mag"]["rows_with_the_wrong_cell_count"] == [] and len(_nptb["mag"]["rows"]) == 2
+          and _nptb["declines"]["column_years_as_labelled"] == [2023, 2022] and _nptb["declines"]["previous_window"] == "5-Year" and _nptb["declines"]["page"] == 2 and _nptb["declines"]["rows"]["Total"]["previous_10yr_avg_decline_ft"] == 1.86 and _nptb["declines"]["rows"]["Dallam"]["decline_ft"] == 2.3
+          and _nptb["depth"]["form"] == "county names over one line of cells" and _nptb["depth"]["values"] == {"Dallam": 290, "Hansford": 303, "Hartley": 365, "Hutchinson": 350, "Lipscomb": 164, "Moore": 360, "Ochiltree": 341, "Sherman": 321} and _nptb["depth"]["cells_off_their_name"] == 0
+          and _nptb["thickness"] is None and _npp["notes"] == ["2022: 'Table 7: 2022-2023 Estimated average aquifer thickness by county (Dist' on page 2 prints no cells in the text layer (a picture)"]
+          and _npr.parse_report("Nothing to see here.\f\fJust prose.", 2020)["notes"] == ["2020: the text layer prints none of the five tables' titles (the report's tables are pictures)"]
+          and [_npr._label_key(x) for x in ("GMA-West", "District-wide", "Totals", "Hutchinso", "GMA-East", "Sherman", "Kerr")] == ["West", "Total", "Total", "Hutchinson", "East", "Sherman", ""],
+          "  the MAG table's wrapped Sherman cells joined by position and its scan stopped at the next table's title; the declines table's labelled years and window; the horizontal depth table's cells under their county names; the thickness table refused as a picture with the reason; a report without any title refused whole; labels resolved to keys")
     # Clearwater FY2024, checked against the printed table (page 15): permitted 8,151.57 / actual 3,628.19; Edwards 1,744.79.
     _c24 = _dpx.get(("Clearwater", 2024, "district", "TOTAL", "reported_production_af"))
     _c24p = _dpx.get(("Clearwater", 2024, "district", "TOTAL", "permitted_af"))
@@ -9431,9 +9562,9 @@ if os.path.exists(_dpp):
     _js = json.dumps(_dpd)
     check(not _re.search(r"N2-\d\d-\d{3}[A-Z]?", _js) and "Well Name" not in _js and not _re.search(r"\bCITY OF\b|\bWSC\b|\bLLC\b", _js),
           "  no well file number, well name or holder reaches the store")
-    check(all(o["scope"] in ("district", "aquifer", "use", "management zone", "permit type") for o in _dpo) and all(o["category"] == "TOTAL" for o in _dpo if o["scope"] == "district")
-          and all(o["measure"] == "permits_approved_af" for o in _dpo if o["scope"] == "permit type"),
-          "  every observation is a district total or a source-printed subtotal by aquifer, use, management zone or (for approvals) permit type")
+    check(all(o["scope"] in ("district", "aquifer", "use", "management zone", "county", "permit type") for o in _dpo) and all(o["category"] == "TOTAL" for o in _dpo if o["scope"] == "district")
+          and all(o["measure"] == "permits_approved_af" for o in _dpo if o["scope"] == "permit type") and all(o["district"].startswith("North Plains") for o in _dpo if o["scope"] == "county"),
+          "  every observation is a district total or a source-printed subtotal by aquifer, use, management zone, county (North Plains, which prints its production by county) or (for approvals) permit type")
     # The clause, and the groundwater line that carries it.
     _cl = _dpr.clause("Clearwater Underground Water Conservation District")
     check("states 3,853 acre-feet produced in 2025" in _cl and "against 8,196 acre-feet permitted the same year" in _cl and "47% of the permitted total" in _cl
@@ -9491,9 +9622,14 @@ if os.path.exists(_dpp):
     if os.path.exists(_prd):
         with open(_prd, encoding="utf-8") as _fh:
             _prdd = json.load(_fh)
+        # The marks are at least as many as the districts the store read THROUGH the pass's candidates (an observation whose document id is
+        # one of the pass's); a district read from another route — Middle Pecos's dashboard, North Plains's Annual Report page — sits outside its marks.
+        _prdids = {d.get("doc_id") for d in _prdd.get("documents") or []}
+        _prdvia = {o["district"] for o in _dpo if (o.get("source") or {}).get("doc_id") in _prdids}
         check(_prdd["meta"]["documents"] >= 150 and _prdd["meta"]["findings"].get("HAS_FIGURES", 0) > 0 and "not this one" in _prdd["meta"]["what_has_figures_means"]
-              and _prdd["meta"]["districts_with_a_figure_document"] > _dpm["districts"] - 1,
-              f"the verification store marks {_prdd['meta']['documents']} documents and says a figure mark is not a dataset ({_prdd['meta']['findings']})")
+              and _prdd["meta"]["districts_with_a_figure_document"] >= len(_prdvia) and len(_prdvia) >= 10 and _dpm["districts"] > len(_prdvia),
+              f"the verification store marks {_prdd['meta']['documents']} documents and says a figure mark is not a dataset ({_prdd['meta']['findings']}); "
+              f"{_prdd['meta']['districts_with_a_figure_document']} districts marked, {len(_prdvia)} of the store's {_dpm['districts']} read through the pass, the rest from the districts' own routes")
 
 # ---------------------------------------------------------------- district water-level networks: the districts' own observation wells, read from their public services
 print("\ndistrict water levels: High Plains and South Plains observation wells, the nearest well, the county median, and what a reading is not")
@@ -9974,7 +10110,7 @@ if os.path.exists(_dlh):
     _cco = [o for o in _dpo if o["district"].startswith("Cow Creek")]
     _ccd = _dpd["districts"].get("Cow Creek Groundwater Conservation District") or {}
     _ccv = {(o["year"], o["measure"]): o for o in _cco}
-    check(_dpm["districts"] == 11 and len(_cco) == 4 and _ccv[(2025, "permitted_af")]["value_af"] == 4378.09 and _ccv[(2025, "permitted_af")]["permits"] == 127 and _ccv[(2025, "reported_production_af")]["value_af"] == 1513.08
+    check(_dpm["districts"] == 12 and len(_cco) == 4 and _ccv[(2025, "permitted_af")]["value_af"] == 4378.09 and _ccv[(2025, "permitted_af")]["permits"] == 127 and _ccv[(2025, "reported_production_af")]["value_af"] == 1513.08
           and _ccv[(2025, "reported_production_af")]["share_of_permitted_pct_as_printed"] == 34.56 and _ccv[(2024, "reported_production_af")]["value_af"] == 1400.02 and _ccv[(2023, "reported_production_af")]["value_af"] == 1625.01
           and _ccv[(2023, "reported_production_af")]["stated_in_report_year"] == 2025 and all(o["source"]["page"] == 3 and o["source"]["doc_id"] == "6a561c2283" and o["scope"] == "district" for o in _cco)
           and all("fiscal year" in o["period"] or o["period"].startswith("as of October 1, 2025") for o in _cco) and _ccd["counties"] == ["Kendall"] and _ccd["documents_read"][0]["checks"]["printed_share_minus_computed_pct"] == 0

@@ -68,14 +68,17 @@ def for_parcel(gcd, county=None) -> dict | None:
     if county:
         c = re.sub(r"\s+county$", "", str(county).strip(), flags=re.I).lower()
         for d in ds:
-            share = (d.get("linkage") or {}).get("district_share_in_kerr") if c == "kerr" else None
+            lk = d.get("linkage") or {}
+            share = lk.get("district_share_in_kerr") if c == "kerr" else None
+            if share is None:
+                share = next((v for k, v in (lk.get("district_share_by_county") or {}).items() if str(k).lower() == c), None)
             if c in [x.lower() for x in d.get("counties") or []] and len(d.get("counties") or []) == 1 and (share or 0) >= 0.99:
                 return d
     return None
 
 
 def _short(name: str) -> str:
-    return re.sub(r"\s+Groundwater Conservation District$", " GCD", name)
+    return re.sub(r"\s+Underground Water Conservation District$", " UWCD", re.sub(r"\s+Groundwater Conservation District$", " GCD", name))
 
 
 def _ft(v) -> str:
@@ -123,12 +126,101 @@ def county_rows_clause(d: dict, county) -> str:
               "the District says those wells sit mostly in areas of heavier use and tend to overstate a county-wide average; not a level at any well near this parcel, not a compliance finding, and not a share of the MAG for this tract")
 
 
+def _af(v) -> str:
+    return f"{v:,.0f}" if v is not None else "?"
+
+
+def layer_years_clause(d: dict) -> str:
+    """Clearwater UWCD: the latest status report's Trinity layers — the District's DFC figure and trend, the MAG, permits,
+    production and what it counts as available — with its own arithmetic checks and the Edwards block where printed."""
+    reps = d.get("reports") or []
+    if not reps:
+        return ""
+    r = reps[-1]
+    lays = r.get("layers") or {}
+    docs = {x["fiscal_year"]: x for x in d.get("documents") or []}
+    parts = []
+    for lay in ("Glen Rose", "Hensell", "Hosston"):
+        row = lays.get(lay)
+        if not row:
+            continue
+        word = {"Glen Rose": "Upper Trinity (Glen Rose)", "Hensell": "Middle Trinity (Hensell)", "Hosston": "Lower Trinity (Hosston)"}[lay]
+        dfc = f"{row['adopted_dfc_ft_per_yr']:g} ft a year, {row.get('adopted_dfc_total_ft', 0):g} ft over {row.get('adopted_dfc_over_years')} years" if row.get("adopted_dfc_ft_per_yr") is not None else "no figure printed"
+        trend = ""
+        if row.get("trend_ft_per_yr") is not None:
+            trend = f", its current median trend {row['trend_ft_per_yr']:g} ft a year" if r.get("edition") == "2026" else f", its trend {row['trend_ft_per_yr']:g} ft a year over {row.get('trend_window_as_printed', '')}"
+        prod = row.get("production_ytd") if row.get("production_ytd") is not None else row.get("production_prev_year")
+        parts.append(f"{word}: the DFC it applies {dfc}{trend}; MAG {_af(row.get('mag_af'))} acre-feet a year, {_af(row.get('total_permitted'))} permitted (HEUP {_af(row.get('heup'))} + OP {_af(row.get('op'))}), "
+                     f"{_af(prod)} produced, {_af(row.get('available_for_permitting'))} it counts as available for permitting" + (f", {_af(row['pending'])} pending" if row.get("pending") else ""))
+    tot = r.get("totals") or {}
+    tprod = tot.get("production_ytd") if tot.get("production_ytd") is not None else tot.get("production_prev_year")
+    share = (tot.get("production_share_of_permitted_pct_as_printed") or [None])[-1]
+    diff = [x for x in (d.get("checks") or {}).get("columns_where_the_layers_and_the_printed_total_differ") or [] if x.get("fiscal_year") == r["fiscal_year"]]
+    ed = r.get("edwards") or {}
+    edw = ""
+    if ed.get("spring_flow"):
+        f0 = ed["spring_flow"][0]
+        fg = ed.get("figures") or {}
+        edw = (f"; its Edwards (BFZ) block sets Salado Springs' flow against the spring-flow condition — {f0['current_5_day_average']:g} {f0['unit']} as the current 5-day average on {ed.get('current_as_of')} "
+               f"against an adopted minimum of {f0['adopted_minimum']:g} {f0['unit']}; MAG {_af(fg.get('mag_af'))} acre-feet a year ({ed.get('mag_run_as_printed') and 'GAM Run ' + ed['mag_run_as_printed']}), {_af(fg.get('total_permitted'))} permitted, {_af(fg.get('available_for_permitting'))} it counts as available")
+    read = (docs.get(r["fiscal_year"]) or {}).get("registered") or meta().get("built")
+    gma = [t for t in d.get("targets") or [] if t.get("aquifer") in ("Glen Rose", "Hensell", "Hosston")]
+    gw = "; ".join(f"{t['aquifer']} {t['statement'].lower()}" for t in gma if t.get("statement"))
+    return (f"{_short(d['district'])}'s own Trinity Aquifer Status Report ({r.get('status_as_of')}, in its FY{r['fiscal_year']} annual report, read {read}) tracks the condition layer by layer: "
+            + "; ".join(parts)
+            + (f"; District total {_af(tot.get('total_permitted'))} acre-feet permitted against a MAG of {_af(tot.get('mag_af'))}, {_af(tprod)} produced" + (f" ({share:g}% of permitted, as printed)" if share else "") if tot else "")
+            + (f" — the District's own Total row differs from the sum of its layers in {len(diff)} column{'s' if len(diff) != 1 else ''} ({', '.join(x['column'].replace('_', ' ') for x in diff)}), recorded as printed" if diff else "")
+            + edw
+            + (f"; GMA 8's adopted conditions for the same layers are area-wide (adopted {gma[0].get('adopted')}): {gw}" if gw else "")
+            + " — the District's DFC figures are its own per-layer reading over Bell County and change between editions; the MAG, permits and 'available for permitting' are district-wide planning and permitting figures, "
+              "not a level at any well near this parcel, not a compliance finding, and not an entitlement or a share for this tract")
+
+
+def zone_wells_clause(d: dict) -> str:
+    """Wintergarden GCD: the latest report's confined-zone total average drawdown since 2012 against the 49-ft DFC, the year's change, and the outcrop."""
+    reps = d.get("reports") or []
+    if not reps:
+        return ""
+    r = reps[-1]
+    s = r.get("sentences") or {}
+    t7 = r.get("table_since_2012") or {}
+    t6 = r.get("table_year_over_year") or {}
+    def avg(t, zone):
+        return next((x["net_change_ft"] for x in t.get("rows", []) if x.get("zone") == zone and x.get("row") == "Average"), None)
+    def n(t, zone):
+        return sum(1 for x in t.get("rows", []) if x.get("zone") == zone and x.get("well"))
+    conf7, out7, conf6, out6 = avg(t7, "Confined Zone"), avg(t7, "Outcrop"), avg(t6, "Confined Zone"), avg(t6, "Outcrop")
+    docs = {x["year"]: x for x in d.get("documents") or []}
+    read = (docs.get(r["year"]) or {}).get("registered") or meta().get("built")
+    chk = [x for x in (d.get("checks") or {}).get("averages_vs_rows") or [] if x.get("year") == r["year"] and not x.get("agree")]
+    tg = next((t for t in d.get("targets") or [] if "49" in str(t.get("statement"))), None)
+    parts = []
+    if conf7 is not None:
+        parts.append(f"the total average drawdown of its {n(t7, 'Confined Zone')} confined-zone Carrizo-Wilcox monitor wells from the end of 2012 to the end of {r['year']} was {abs(conf7):g} ft"
+                     + (f" — which the District writes as '{s['district_comparison_as_printed']}'" if s.get("district_comparison_as_printed") else "")
+                     + (f" (the DFC of {s['dfc_ft']} ft ± {s['dfc_tolerance_ft']})" if s.get("dfc_ft") else ""))
+    if out7 is not None:
+        parts.append(f"the {n(t7, 'Outcrop')} outcrop wells with 2012 data averaged {abs(out7):g} ft deeper over the same span")
+    if conf6 is not None:
+        parts.append(f"over {r['year']} alone the confined-zone level " + (f"rose {conf6:g} ft" if conf6 > 0 else f"fell {abs(conf6):g} ft") + f" and the outcrop {('rose ' + f'{out6:g}') if (out6 or 0) > 0 else ('fell ' + f'{abs(out6 or 0):g}')} ft on average")
+    if not parts:
+        return ""
+    return (f"{_short(d['district'])}'s own {r['year']} annual report (read {read}) tracks the condition: " + "; ".join(parts)
+            + (f"; a zone average the District prints differs from the mean of its rows in {len(chk)} table{'s' if len(chk) != 1 else ''} that year, recorded as printed" if chk else "")
+            + (f"; GMA 13's adopted condition (TWDB's summary, adopted {tg.get('adopted')}; the District's table dates it {', '.join(r.get('dfc_adoption_date_as_printed') or [])}) is '{tg['statement']}'" if tg and tg.get("statement") else "")
+            + " — the District's own averages over its few monitor wells across Dimmit, La Salle and Zavala counties, under the labels it prints (the wells' names are not carried); not a level at any well near this parcel, not a compliance finding, and not a share of the MAG for this tract")
+
+
 def clause(gcd, county=None) -> str:
     d = for_parcel(gcd, county)
     if not d:
         return ""
     if d.get("kind") == "county_rows":
         return county_rows_clause(d, county)
+    if d.get("kind") == "layer_years":
+        return layer_years_clause(d)
+    if d.get("kind") == "zone_wells":
+        return zone_wells_clause(d)
     doc = d.get("document") or {}
     obs = d.get("observed") or []
     mag = d.get("mag_comparison") or []

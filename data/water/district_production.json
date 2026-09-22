@@ -4,8 +4,8 @@
   "built": "2026-09-22",
   "retrieved": "2026-09-22",
   "source": "the districts' own published annual and water-usage reports, read from their text layers (fetch_production_reports.py cache), one reader per district layout",
-  "districts": 7,
-  "observations": 992,
+  "districts": 8,
+  "observations": 993,
   "restatements": 24,
   "measures": [
    "estimated_exempt_use_af",
@@ -1285,6 +1285,37 @@
     "Pecos"
    ],
    "county_note": "the District is one county, so a district total is also that county's district-regulated total — it is still not the county's pumping (exempt wells are estimated or excluded, and the county may hold other authorities)"
+  },
+  "Northern Trinity Groundwater Conservation District": {
+   "observations": 1,
+   "years": [
+    2024
+   ],
+   "documents_read": [
+    {
+     "label": "2024 Annual Report",
+     "url": "https://ntgcd.com/wp-content/uploads/2025/08/NorthernTrinityGCD-2024-Annual-Report-website_Redacted.pdf",
+     "doc_id": "1c61ce13b6",
+     "year": 2024,
+     "table_page": 8,
+     "checks": {
+      "gallons_at_325851_per_af_vs_printed_af": -0.3,
+      "semi_annual_halves_sum_to_total_gallons": 0
+     },
+     "narrative": null,
+     "ocr": "pdftoppm 300 dpi grey, rotated 0 degrees by tesseract's orientation detection, tesseract 5.3.4 psm 6"
+    }
+   ],
+   "notes": [
+    "7 'Water Production Report' documents are the District's reporting forms and print no total"
+   ],
+   "counties": [
+    "Tarrant",
+    "Parker",
+    "Hood",
+    "Montague"
+   ],
+   "county_note": "the District spans 4 counties and publishes district totals only; nothing here is split by county"
   }
  },
  "observations": [
@@ -23533,6 +23564,29 @@
     "retrieved": "2026-09-22"
    },
    "stated_in_report_year": 2026
+  },
+  {
+   "district": "Northern Trinity Groundwater Conservation District",
+   "year": 2024,
+   "period": "calendar year",
+   "scope": "district",
+   "category": "TOTAL",
+   "measure": "reported_production_af",
+   "value_af": 11254.0,
+   "unit_as_printed": "gallons, with the District's own acre-feet conversion",
+   "method": "reported by permittees (metered non-exempt wells, two semi-annual reports) — read by OCR from a scan",
+   "source": {
+    "url": "https://ntgcd.com/wp-content/uploads/2025/08/NorthernTrinityGCD-2024-Annual-Report-website_Redacted.pdf",
+    "title": "2024 Annual Report",
+    "doc_id": "1c61ce13b6",
+    "sha256": "81f72f0c726fe1d77bd43046b5311b15d2c1dc643f2351bd17ac71e887a804c2",
+    "pdf_created": "Tue Aug  5 14:01:23 2025 UTC",
+    "page": 8,
+    "table": "Groundwater Volume Report (A.2 performance standard paragraph)",
+    "retrieved": "2026-09-22"
+   },
+   "gallons_as_printed": 3667024637.0,
+   "stated_in_report_year": 2025
   },
   {
    "district": "Panhandle Groundwater Conservation District",

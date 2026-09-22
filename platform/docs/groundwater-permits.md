@@ -188,6 +188,7 @@ one reader per layout, every figure with its document and page):
 | Prairielands GCD | Ellis, Hill, Johnson, Somervell | 2021–2025 | reported non-exempt use in gallons; permitted from 2023 where the chart legend reconciles to the sentence | reported |
 | Evergreen UWCD | Atascosa, Frio, Karnes, Wilson | 2024–2025 | 172,594 af reported for 2025 **by 72.3 % of permits** (partial, stated); 1,000,839 af permitted district-wide; exempt estimate 49,734; public supply as a use subset | reported (partial) / permitted / estimated |
 | Panhandle GCD | 8 counties | 2019 | performance standard 1.1 A: 179,451 af metered — one report of ten prints the volume; nine print "Reported to the Board" | metered (flow meters) |
+| Northern Trinity GCD | Tarrant, Parker, Hood, Montague | 2024 | the Annual Report's Groundwater Volume Report paragraph: two semi-annual reporting totals in gallons and the year's total with the District's own acre-feet conversion (a scan, read by OCR; the halves sum to the total; the seven "Water Production Report" documents are the reporting forms and print no total) | reported by permittees, metered non-exempt wells |
 
 **Checked against the printed tables.** Clearwater's three formations sum to
 its actual total in every year; where the source's own arithmetic slips
@@ -294,7 +295,10 @@ permitted and produced by formation 2004–2010, produced-as-the-summary-prints
 -it 2011–2012, the exempt estimate every year, every block checked against
 its own printed total (an OCR'd year's method says "read by OCR from a
 scan"). Brazoria's "2025 Annual Report" is the District's financial audit and
-carries no production figure.
+carries no production figure. Northern Trinity's 2024 Annual Report (a scan)
+states the year's reported pumping as two semi-annual gallon totals and their
+sum, 3,667,024,637 gallons ≈ 11,254 acre-feet, and is read as one more
+district-year.
 
 **Middle Pecos GCD** (Pecos County — one of the heaviest-pumped counties in
 the state). Its annual manager's reports are scans of a dashboard, and the

@@ -121,7 +121,19 @@ def describe(item: dict) -> list[dict]:
     return out
 
 
-def probe(d: dict, pause: float) -> dict:
+TX = (-107.0, 25.6, -93.3, 36.7)  # west, south, east, north — an item whose extent misses Texas is not a Texas district's
+
+
+def _in_texas(extent) -> bool | None:
+    """None when the catalogue gives no extent (a CSV item, a table); False when the box misses Texas."""
+    try:
+        (w, s), (e, n) = extent
+        return not (e < TX[0] or w > TX[2] or n < TX[1] or s > TX[3])
+    except (TypeError, ValueError):
+        return None
+
+
+def probe(d: dict, pause: float, known: dict | None = None) -> dict:
     seen, items = set(), []
     for q in _queries(d):
         r = _get(SEARCH, {"q": q, "f": "json", "num": 50, "sortField": "modified", "sortOrder": "desc"})
@@ -131,18 +143,23 @@ def probe(d: dict, pause: float) -> dict:
             seen.add(it["id"])
             items.append({"id": it["id"], "title": it["title"], "type": it["type"], "owner": it.get("owner"), "url": it.get("url"),
                           "modified": _dt.datetime.fromtimestamp(it["modified"] / 1000, _dt.timezone.utc).date().isoformat() if it.get("modified") else None,
-                          "tags": (it.get("tags") or [])[:8], "query": q})
+                          "tags": (it.get("tags") or [])[:8], "query": q, "in_texas": _in_texas(it.get("extent"))})
         time.sleep(pause)
-    # Keep the items whose title or tags name the district (a search for "Bee GCD" also finds bees).
-    words = [w.lower() for w in re.sub(r"[^A-Za-z ]", " ", _short(d)).split() if len(w) > 3 and w.lower() not in ("groundwater", "conservation", "district", "water", "underground", "county", "authority", "river")]
+    # Keep the items whose title or tags name the district (a search for "Bee GCD" also finds bees, and "Mesa" finds
+    # Colorado): the district's distinctive words, or its whole short name where it has none; and the item's own extent
+    # must touch Texas where the catalogue states one.
+    stop = ("groundwater", "conservation", "district", "water", "underground", "county", "authority", "river", "gcd", "uwcd")
+    words = [w.lower() for w in re.sub(r"[^A-Za-z ]", " ", _short(d)).split() if len(w) > 3 and w.lower() not in stop]
+    phrase = re.sub(r"\s+", " ", re.sub(r"\b(GCD|UWCD|Groundwater Conservation District|Underground Water Conservation District)\b", "", _short(d), flags=re.I)).strip().lower()
     kept = []
     for it in items:
         hay = (it["title"] + " " + " ".join(it["tags"]) + " " + (it["owner"] or "")).lower()
-        if words and not any(w in hay for w in words):
+        named = any(w in hay for w in words) if words else (phrase and phrase in hay)
+        if not named or it["in_texas"] is False:
             continue
         if SKIP_OWNERS.search(it["owner"] or ""):
             continue
-        it["layers"] = describe(it)
+        it["layers"] = (known or {}).get(it["id"]) or describe(it)
         kept.append(it)
     classes = sorted({L["class"] for it in kept for L in it["layers"]})
     return {"district": d["name"], "queries": _queries(d), "items_seen": len(items), "items_kept": len(kept),
@@ -173,7 +190,8 @@ def main(argv=None) -> int:
     for i, d in enumerate(ds, 1):
         if not a.redo and (held.get(d["name"]) or {}).get("read_on") == today:
             continue  # resumable: a district probed today is not asked again
-        r = probe(d, a.pause)
+        known = {it["id"]: it["layers"] for r in held.values() for it in r.get("items") or [] if it.get("layers")}
+        r = probe(d, a.pause, known)
         held[d["name"]] = r
         print(f"[{i}/{len(ds)}] {d['name'][:48]:<48} seen={r['items_seen']:<3} kept={r['items_kept']:<3} {','.join(r['classes'])}", flush=True)
         _write(held)

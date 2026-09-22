@@ -721,7 +721,49 @@ def read_middle_pecos() -> tuple[list[dict], list[dict], list[str]]:
     return out, docs_used, notes
 
 
-COUNTIES = {CW: ["Bell"], CP: ["Matagorda"], MP: ["Pecos"], PAN: ["Panola"], PRA: ["Ellis", "Hill", "Johnson", "Somervell"],
+# ---------------------------------------------------------------- Northern Trinity GCD (Tarrant, Parker, Hood, Montague)
+NT = "Northern Trinity Groundwater Conservation District"
+
+
+def read_northern_trinity() -> tuple[list[dict], list[dict], list[str]]:
+    """The Annual Report's Groundwater Volume Report paragraph: the two
+    semi-annual reporting totals in gallons and the year's total "which is
+    approximately N acre-feet" — reported by metered non-exempt wells. The
+    2024 report is a scan read by OCR; the District's "Water Production
+    Report" documents are the reporting FORMS and carry no total. Checks:
+    the halves sum to the total, and the total converted at 325,851 gal/af
+    rounds to the printed acre-feet."""
+    out, docs_used, notes = [], [], []
+    for rec in _docs(NT):
+        pages = _pages(rec)
+        if not pages:
+            continue
+        whole = "\n".join(pages)
+        # OCR noise sits between the words ("total re Fs\nreported", "3,667,024,637 kag =\ngallons"): the anchors are the phrase,
+        # the year, a nine-plus-digit gallons figure and the acre-feet the District itself converts it to.
+        m = re.search(r"(?is)pumping\s+volume\s+for\s+(\d{4})\s+is\s+([\d,]{9,})\D{0,20}gallons.{0,80}?approximately\s+([\d,]+)\s+acre-?feet", whole)
+        if not m:
+            continue
+        year, gal, af = int(m.group(1)), _fx(m.group(2)), _fx(m.group(3))
+        pg = whole[:m.start()].count("\f") + 1 if "\f" in whole else next((i + 1 for i, p in enumerate(pages) if "reported pumping volume" in p.lower()), None)
+        h1 = re.search(r"(?is)semi-?\s*annual\s*1\s+\d{4}\s+reporting\s+totaled\s+([\d,]{9,})\s+gallons", whole)
+        h2 = re.search(r"(?is)semi-?\s*\w?\s*annual\s*2\s+totaled\s+([\d,]{9,})\s+gallons", whole)
+        checks = {"gallons_at_325851_per_af_vs_printed_af": round(gal / GAL_PER_AF - af, 1)}
+        if h1 and h2:
+            checks["semi_annual_halves_sum_to_total_gallons"] = round(_fx(h1.group(1)) + _fx(h2.group(1)) - gal)
+        how = " — read by OCR from a scan" if rec.get("ocr") else ""
+        src = _src(rec, pg, "Groundwater Volume Report (A.2 performance standard paragraph)")
+        out.append(obs(NT, year, "district", "TOTAL", "reported_production_af", af, "reported by permittees (metered non-exempt wells, two semi-annual reports)" + how,
+                       "gallons, with the District's own acre-feet conversion", src, gallons_as_printed=gal, stated_in_report_year=year + 1))
+        docs_used.append({"label": rec["label"], "url": rec["url"], "doc_id": rec["doc_id"], "year": year, "table_page": pg, "checks": checks,
+                          "narrative": None, "ocr": (rec.get("ocr") or {}).get("method")})
+    forms = [r["label"] for r in _docs(NT) if "Production Report" in (r.get("label") or "")]
+    if forms:
+        notes.append(f"{len(forms)} 'Water Production Report' documents are the District's reporting forms and print no total")
+    return out, docs_used, notes
+
+
+COUNTIES = {CW: ["Bell"], CP: ["Matagorda"], MP: ["Pecos"], NT: ["Tarrant", "Parker", "Hood", "Montague"], PAN: ["Panola"], PRA: ["Ellis", "Hill", "Johnson", "Somervell"],
             EVG: ["Atascosa", "Frio", "Karnes", "Wilson"], PGCD: ["Armstrong", "Carson", "Donley", "Gray", "Hutchinson", "Potter", "Roberts", "Wheeler"]}
 COUNTY_NOTE = {n: ("the District is one county, so a district total is also that county's district-regulated total — it is still not the county's "
                    "pumping (exempt wells are estimated or excluded, and the county may hold other authorities)" if len(c) == 1 else
@@ -751,7 +793,7 @@ def canonical(observations: list[dict]) -> tuple[list[dict], list[dict]]:
 
 
 def build(only: str | None = None) -> dict:
-    readers = {CW: read_clearwater, CP: read_coastal_plains, PAN: read_panola, PRA: read_prairielands, EVG: read_evergreen, PGCD: read_panhandle, MP: read_middle_pecos}
+    readers = {CW: read_clearwater, CP: read_coastal_plains, PAN: read_panola, PRA: read_prairielands, EVG: read_evergreen, PGCD: read_panhandle, MP: read_middle_pecos, NT: read_northern_trinity}
     all_obs, districts = [], {}
     for name, fn in readers.items():
         if only and only.lower() not in name.lower():

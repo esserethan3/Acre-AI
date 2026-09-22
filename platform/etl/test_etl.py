@@ -9378,6 +9378,12 @@ if os.path.exists(_dpp):
           and any("do not sum to the district total" in (o.get("note") or "") for o in _dpo if o["scope"] == "management zone")
           and not any(k in _js for k in ("WellId", "Permittee", "OwnerId")),
           "  zone figures carry the note that they do not sum to the total; no per-report row, well id or owner reaches the store")
+    _nt = _dpx.get(("Northern", 2024, "district", "TOTAL", "reported_production_af"))
+    _ntd = _dpd["districts"]["Northern Trinity Groundwater Conservation District"]["documents_read"][0]
+    check(_nt and _nt["value_af"] == 11254.0 and _nt["gallons_as_printed"] == 3667024637.0 and "read by OCR" in _nt["method"]
+          and _ntd["checks"]["semi_annual_halves_sum_to_total_gallons"] == 0 and abs(_ntd["checks"]["gallons_at_325851_per_af_vs_printed_af"]) <= 0.5
+          and any("reporting forms" in n for n in _dpd["districts"]["Northern Trinity Groundwater Conservation District"]["notes"]),
+          "Northern Trinity 2024 (OCR): 3,667,024,637 gallons ≈ 11,254 af from the two semi-annual halves, which sum; the 'Water Production Report' forms are named as forms")
     _mpc = _dpr.clause("Middle Pecos GCD")
     _mpy = max(_mpd["years"])
     _mpl = _dpx.get(("Middle", _mpy, "district", "TOTAL", "reported_production_af")) or {}
@@ -9580,6 +9586,31 @@ if os.path.exists(_drq):
           "  a subsidence district is asked under its own enabling act, and told what is not being asked for")
     check("nothing is sent" in json.dumps(_drm).lower() or "person's decision" in _drm["nothing_sent"],
           "  the store says sending is a person's decision")
+
+# ---------------------------------------------------------------- ArcGIS Online catalogue probe: what each authority publishes without login, read from field names
+print("\ncatalogue probe: every authority searched, every public layer's fields classified, a class said to be a reading of names")
+_agp = os.path.join(_REPO, "data", "water", "district_agol_probe.json")
+if os.path.exists(_agp):
+    with open(_agp, encoding="utf-8") as _fh:
+        _agd = json.load(_fh)
+    _agm, _agr = _agd["meta"], _agd["districts"]
+    with open(os.path.join(_REPO, "data", "water", "gcd_directory.json"), encoding="utf-8") as _fh:
+        _agdir = {x["name"] for x in json.load(_fh)["districts"]}
+    check(_agm["districts"] == len(_agr) == len(_agdir) and {r["district"] for r in _agr} == _agdir and all(r.get("read_on") for r in _agr),
+          f"all {_agm['districts']} authorities in the directory were searched, each with its read date")
+    _agl = [(r["district"], it, L) for r in _agr for it in r["items"] for L in it["layers"]]
+    check(all(L["class"] in ("WATER_LEVELS", "PRODUCTION", "PERMITS", "WELLS_ONLY", "OTHER", "CSV_ITEM", "UNREADABLE") for _, _, L in _agl)
+          and all(it.get("owner") and it.get("id") and it.get("type") for _, it, _ in _agl)
+          and set(_agm["layer_classes"]) == {L["class"] for _, _, L in _agl} and all(v <= _agm["districts"] for v in _agm["layer_classes"].values())
+          and "reading of field names" in _agm["what_a_class_is"],
+          f"{len(_agl)} layers classified from their field names, each with the item's owner and type; the class tally counts districts; the store says a class is a reading of names, not a finding")
+    check(all(any(w in (it["title"] + " " + " ".join(it.get("tags") or []) + " " + (it.get("owner") or "")).lower()
+                  for w in [w.lower() for w in _re.sub(r"[^A-Za-z ]", " ", d).split() if len(w) > 3 and w.lower() not in ("groundwater", "conservation", "district", "water", "underground", "county", "authority", "river")] or [""])
+              for d, it, _ in _agl),
+          "  every kept item names its district in its title, tags or owner (a search for a short name also finds strangers, and they are dropped)")
+    _agw = [(d, it["title"], it["owner"]) for d, it, L in _agl if L["class"] == "WATER_LEVELS"]
+    check(_agm["districts_with_a_kept_item"] >= 8 and len(_agw) >= 1 and "without login" in _agm["access"],
+          f"  {_agm['districts_with_a_kept_item']} districts publish something under their own name; {len(_agw)} layer(s) read as water levels — leads, read without login, no rows pulled")
 
 # ---------------------------------------------------------------- state water plan cycles: the 2027 workbook roll-up beside the 2022 plan, said as a cycle
 print("build_swp_workbook.summarize / waterplan.cycle / the 2027 clause of the water-plan line")

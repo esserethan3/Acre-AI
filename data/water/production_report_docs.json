@@ -6,10 +6,10 @@
   "districts": 30,
   "findings": {
    "FETCH_FAILED": 1,
-   "HAS_FIGURES": 60,
+   "HAS_FIGURES": 61,
    "HTTP_404": 4,
    "NOT_A_PDF": 5,
-   "SCAN_NEEDS_OCR": 8,
+   "SCAN_NEEDS_OCR": 7,
    "TEXT_NO_PRODUCTION_FIGURE_LINES": 80
   },
   "districts_with_a_figure_document": 9,
@@ -63,8 +63,7 @@
    "SCAN_NEEDS_OCR": 5
   },
   "Northern Trinity Groundwater Conservation District": {
-   "HAS_FIGURES": 10,
-   "SCAN_NEEDS_OCR": 1
+   "HAS_FIGURES": 11
   },
   "Panhandle Groundwater Conservation District": {
    "TEXT_NO_PRODUCTION_FIGURE_LINES": 9,
@@ -2049,15 +2048,34 @@
    "http_status": 200,
    "sha256": "81f72f0c726fe1d77bd43046b5311b15d2c1dc643f2351bd17ac71e887a804c2",
    "retrieved": "2026-09-22",
-   "creationdate": "Tue Aug  5 14:01:23 2025 UTC",
    "pages": "100",
-   "chars": 100,
-   "chars_per_page": 1.0,
-   "production_word_lines": 0,
-   "figure_lines": 0,
-   "figure_line_samples": [],
-   "tables_named": 0,
-   "finding": "SCAN_NEEDS_OCR"
+   "creationdate": "Tue Aug  5 14:01:23 2025 UTC",
+   "ocr": {
+    "method": "pdftoppm 300 dpi grey, rotated 0 degrees by tesseract's orientation detection, tesseract 5.3.4 psm 6",
+    "reason": "the PDF's own text layer is a character a page: a scan",
+    "date": "2026-09-22",
+    "same_bytes_as_first_fetch": true,
+    "pages_in_pdf": 100,
+    "pages_ocred": 100,
+    "pages_with_no_text": 0,
+    "chars": 137272,
+    "rotation_degrees": 0,
+    "seconds": 609.4,
+    "stopped_early": "",
+    "thinnest_page_chars": 43,
+    "fattest_page_chars": 3799
+   },
+   "from_cache": true,
+   "chars": 137273,
+   "chars_per_page": 1372.7,
+   "production_word_lines": 57,
+   "figure_lines": 2,
+   "figure_line_samples": [
+    "Directors set a fee for groundwater use of 15.5 cents per 1,000 gallons ($0.155/1,000",
+    "production from non-exempt wells in the District for 2024 is approximately 11,254 acre-feet."
+   ],
+   "tables_named": 4,
+   "finding": "HAS_FIGURES"
   },
   {
    "district": "Northern Trinity Groundwater Conservation District",

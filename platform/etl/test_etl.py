@@ -9827,9 +9827,48 @@ if os.path.exists(_dlh):
           and _bvp[1][2]["layout"] == "2024" and _bvp[1][2]["method"] == "air line" and _bvp[1][2]["depth"] == "348.63" and _bvp[1][3]["method"] == "electric line" and _bvp[2] == "1 2"
           and "Name" not in json.dumps(_bvp[1]) and "Some One" not in json.dumps(_bvp[1]) and _bdwl._bv_date("13/40/2020") is None and _bdwl._bv_date("2/23/2022") == "2022-02-23",
           "  the screenshot parser on fixture text: both dashboard layouts, a status with '< 24 hrs', the edit-icon glyph before a row, the method words, the staff name dropped, the pager, an impossible date refused")
-    check(_dlhd["meta"]["wells"] == len(_dlhd["wells"]) == 7110 and _dlhd["meta"]["readings"] == sum(len(w["series"]) for w in _dlhd["wells"]) and len(_dlhd["rollup"]) == 129 and "Brazos Valley" in _dlhd["meta"]["series_note"]
-          and "opaque keys" in _dlhd["meta"]["retention"],
-          f"  the levels store: 7,110 wells across nine sources, {_dlhd['meta']['readings']:,} year rows, 129 roll-ups; the series note and retention name the new source")
+    check(_dlhd["meta"]["wells"] == len(_dlhd["wells"]) == 7121 and _dlhd["meta"]["readings"] == sum(len(w["series"]) for w in _dlhd["wells"]) and len(_dlhd["rollup"]) == 131 and "Brazos Valley" in _dlhd["meta"]["series_note"]
+          and "Coastal Plains" in _dlhd["meta"]["series_note"] and "opaque keys" in _dlhd["meta"]["retention"],
+          f"  the levels store: 7,121 wells across ten sources, {_dlhd['meta']['readings']:,} year rows, 131 roll-ups; the series note and retention name the new sources")
+    # Batch 22: Coastal Plains GCD's monitor-well report — the PDF its Well Data page links: monthly depths since 2005 with the report's positions.
+    _cps = _dlhd["meta"]["sources"].get("cpgcd_monitor_wells") or {}
+    _cpw = [w for w in _dlhd["wells"] if w["district"].startswith("Coastal Plains")]
+    _cpb = {w["report_number"]: w for w in _cpw if w.get("report_number")}
+    check(_cps and _cps["wells"] == len(_cpw) == 11 and _cps["wells_with_a_position"] == 9 and _cps["wells_numbered_by_the_report"] == 9 and _cps["wells_with_a_state_well_number"] == 1
+          and _cps["measurements"] == sum(len(w["measurements"]) for w in _cpw) == 1646 and _cps["readings"] == sum(len(w["series"]) for w in _cpw) == 156 and _cps["years"] == [2005, 2025] and _cps["counties"] == ["Matagorda"]
+          and _cps["document"]["pages"] == 10 and _cps["document"]["sha256"] and _cps["document"]["link_text"] == "View the Monitor Well Report" and "coastalplainsgcd.com" in _cps["public_evidence"]
+          and _cps["parse"]["gate_codes_dropped"] == 2 and _cps["parse"]["dates_unreadable"] == 0 and _cps["parse"]["values_read"] == 1646,
+          f"Coastal Plains GCD: 11 monitor wells from its own report (9 positioned, 9 numbered by the report, one with a state well number), 1,646 monthly depths 2005–2025 in Matagorda County: {_cps.get('wells')} wells, {_cps.get('measurements')} readings")
+    check(_cpb[8]["state_well_number"] == "8007203" and _cpb[8]["casing_in"] == 18 and _cpb[8]["well_depth_ft"] == 442 and _cpb[8]["twdb_grid"] == "80-07-2" and _cpb[1]["slotting_ft"] == "290-375" and _cpb[1]["casing_in"] == 9 and _cpb[1]["well_depth_ft"] == 375
+          and abs(_cpb[1]["lat"] - 29.144392) < 1e-5 and abs(_cpb[1]["lon"] + 95.891114) < 1e-5 and _cpb[1]["county"] == "Matagorda" and _cpb[1]["county_from"].startswith("the county polygon")
+          and any(m["date"] == "2025-01-01" and m["depth_to_water_ft"] == 34.5 for m in _cpb[1]["measurements"]) and any(m["date"] == "2011-08-01" and m["depth_to_water_ft"] == 36.8 for m in _cpb[1]["measurements"])
+          and next(r for r in _cpb[1]["series"] if r["year"] == 2011)["readings"] == 12 and next(r for r in _cpb[4]["series"] if r["year"] == 2019)["last"] == "2019-03-01" and _cpb[4]["series"][-1]["year"] == 2019
+          and all(w["aquifer"] == "Gulf Coast" and w["series_kind"].startswith("median of the District's monthly") and w["altitude_ft"] is None and w["key"].startswith("cpgcd-") for w in _cpw)
+          and sum(1 for w in _cpw if w["lat"] is None) == 2 and all(w["label"] for w in _cpw),
+          "  the report's wells carry its casing, depth, slotting, grid cell and positions as printed (well #8's state well number kept), the monthly readings re-found by date, a year row per year with the month count, and the two unpositioned wells with none")
+    check(not _re.search(r"Hudgins|Dancer|Simon|Kubecka|Franz|Schulz|Pledger|Farmer|Texas Brine|Six Bar|Gate Code", json.dumps(_cpw)) and not {"name", "gate_code", "owner"} & {k for w in _cpw for k in w},
+          "  no well name (owner, company or place) and no gate code on the Coastal Plains rows")
+    _cpr = [r for r in _dlhd["rollup"] if r["district"].startswith("Coastal Plains")]
+    check(len(_cpr) == 2 and next(r for r in _cpr if r["county"] == "Matagorda")["wells"] == 9 and next(r for r in _cpr if r["county"] == "Matagorda")["span"] == "2005–2025" and next(r for r in _cpr if r["county"] is None)["wells"] == 2,
+          f"  Matagorda County's Gulf Coast roll-up over the nine positioned wells, the two unpositioned ones rolled up without a county: {[(r['county'], r['wells'], r['span']) for r in _cpr]}")
+    _cpc = _dlv.clause(28.95, -95.76)
+    check(_cpc.startswith("; Coastal Plains GCD's own monthly-read monitor well #2 in the District's report (Gulf Coast), 0.5 mi away, read depth to water 29.9 ft in 2008 (the median of 6 monthly readings) and 36.8 ft in 2025 (one reading, 2025-01-01)")
+          and "across the District's 9 Gulf Coast wells in Matagorda County the median change 2005–2025 is +1.7 ft of depth to water" in _cpc
+          and "A year's median is the middle of that well's monthly depths to water as the District's report prints them, not a measurement on a named day" in _cpc and "surface elevation" not in _cpc,
+          f"  a Matagorda County point: the report's well #2 by its number, its 2008 and 2025 medians, the county roll-up, and a median explained as the report's depths (no elevation): {_cpc[:150]}")
+    _cpt = ("Coastal Plains GCD Monitor Wells\nName                         Casing(in.) Depth(ft.) Slotting\n"
+            "#1                                                 3//24//2006      11//8//06        9/1/2008   10/1/2008\n"
+            "Test Owner Well               9        375 290-375        32.5             33.1            32.1        31.5\n"
+            "29(deg) 8(min) 39.81(sec)                        1/1/2009   2/1/2009      3/1/2009\n"
+            "95(deg) 53(min) 28.01(sec)                          31.9       32.2             32\n"
+            "Well Grid: 65-49-9\nGate Code: 1234\n"
+            "Another Place                                    1/1/2019   2/1/2019   3/1/2019\n"
+            "                                                    12.4                  13.2\n")
+    _cpp, _cpk = _bdwl.cpgcd_parse_report(_cpt)
+    check(len(_cpp) == 2 and _cpp[0]["report_number"] == 1 and _cpp[0]["casing_in"] == 9 and _cpp[0]["well_depth_ft"] == 375 and _cpp[0]["slotting_ft"] == "290-375" and _cpp[0]["grid"] == "65-49-9"
+          and abs(_cpp[0]["lat"] - 29.144392) < 1e-5 and abs(_cpp[0]["lon"] + 95.891114) < 1e-5 and _cpp[0]["readings"] == {"2006-03-24": 32.5, "2006-11-08": 33.1, "2008-09-01": 32.1, "2008-10-01": 31.5, "2009-01-01": 31.9, "2009-02-01": 32.2, "2009-03-01": 32.0}
+          and _cpp[1]["report_number"] is None and _cpp[1]["readings"] == {"2019-01-01": 12.4, "2019-03-01": 13.2} and _cpk["gate_codes_dropped"] == 1 and _cpk["dates_without_a_value_under_them"] == 1 and _cpk["values_read"] == 9,
+          "  the report parser on fixture text: a numbered block whose name line carries the first values, doubled-slash dates, a value matched to its date by column, a blank month left unread and counted, a gate code counted and dropped, a second well starting without a number")
 
 # ---------------------------------------------------------------- district well registers and monitoring networks: three publications named for what they are
 print("\ndistrict well registers: Middle Pecos's own register decoded by its own layers, a consultant's subset and a DRAFT network named as such, owners dropped, confidential rows counted")

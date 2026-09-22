@@ -10,12 +10,12 @@ Three dates, kept apart:
 
 A store can be retrieved today and still hold data that ends in 2024. A recheck interval is this platform's decision about how often to look; it is not a promise by the source, and for several sources it is deliberately far longer than the source's own cadence.
 
-**Every store file in the estate is accounted for.** 104 declarations naming 115 files — a declaration is an ACQUISITION and a file is a file. One pull often lands as several: the GWDB download is seven files under data/gwdb/, and declaring each would report seven sources where there is one. Every store file the estate holds is accounted for either by its own declaration or by another declaration's also_files, and the builder walks the disk and refuses to write this page while any file is not. How many of those files a given checkout actually has varies -- several are gitignored -- so this page counts what the declarations name, which does not. An undeclared file stops this page being written rather than being left out of it.
+**Every store file in the estate is accounted for.** 105 declarations naming 116 files — a declaration is an ACQUISITION and a file is a file. One pull often lands as several: the GWDB download is seven files under data/gwdb/, and declaring each would report seven sources where there is one. Every store file the estate holds is accounted for either by its own declaration or by another declaration's also_files, and the builder walks the disk and refuses to write this page while any file is not. How many of those files a given checkout actually has varies -- several are gitignored -- so this page counts what the declarations name, which does not. An undeclared file stops this page being written rather than being left out of it.
 
 | Status | Stores | Meaning |
 |---|---:|---|
 | NO_DATE | 3 | the store records no date to measure from |
-| UNDECLARED | 29 | no cadence established for the source yet — the interval is a default, not a finding |
+| UNDECLARED | 30 | no cadence established for the source yet — the interval is a default, not a finding |
 | FRESH | 63 | rechecked inside its interval |
 | ONE_OFF | 7 | a closed archive; never stale, only superseded |
 | DERIVED | 1 | built here from the other stores |
@@ -30,6 +30,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `district_fee_requests.json` | NO_DATE | undeclared | undeclared | — | — | — | 180 |
 | `pws_source_wells.json` | NO_DATE | derived | rebuilt whenever pws_sources.json or the GWDB tables move — it fetches nothing of its own | — | — | — | 180 |
 | `desal_plants.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-17 | 5 | 180 |
+| `dfc_district_tracking.json` | UNDECLARED | annual | undeclared | — | 2026-09-22 | 0 | 400 |
 | `disposal_wells.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-16 | 6 | 180 |
 | `district_agol_probe.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-22 | 0 | 180 |
 | `district_fee_docs.json` | UNDECLARED | undeclared | undeclared | — | 2026-09-17 | 5 | 180 |
@@ -142,11 +143,12 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 
 ## Cadences still to establish
 
-31 of 104. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
+32 of 105. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
 
 - `ccn_release.json` — PUC certificate of convenience and necessity releases
 - `district_fee_requests.json` — derived from district_fees.json and district_fee_docs.json; nothing is fetched or sent
 - `desal_plants.json` — TWDB desalination plants (Operational map service)
+- `dfc_district_tracking.json` — a district's own tracking of its desired future condition — Headwaters GCD's 'DFC and MAG Tracking Report' (one page, 2008 thru 2025: the DFC figures it applies to its Middle and Lower Trinity monitor wells, their yearly averages and drawdown from 2008, the MAG it applies and its permitted-plus-exempt demand), linked from its Water Data page (hgcd.org/water-data)
 - `disposal_wells.json` — Railroad Commission injection and disposal wells
 - `district_agol_probe.json` — the public ArcGIS Online catalogue searched by each authority's own name, and every public service found described by its layer fields
 - `district_fee_docs.json` — the districts' own websites, searched for a published fee schedule or fee order
@@ -193,6 +195,7 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 | `district_fee_requests.json` | `python3 platform/bulk/district_fee_requests.py` |
 | `pws_source_wells.json` | `python3 platform/bulk/build_pws_source_wells.py` |
 | `desal_plants.json` | `python3 platform/bulk/build_desal_plants.py` |
+| `dfc_district_tracking.json` | `python3 platform/bulk/build_dfc_district_tracking.py` |
 | `disposal_wells.json` | `python3 platform/bulk/build_disposal.py` |
 | `district_agol_probe.json` | `python3 platform/bulk/probe_district_agol.py` |
 | `district_fee_docs.json` | `python3 platform/bulk/fetch_district_fee_docs.py` |

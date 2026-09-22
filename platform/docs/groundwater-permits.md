@@ -765,7 +765,8 @@ Headwaters GCD (Kerr County) links six PDFs from its own Water Data page
 (hgcd.org/water-data). Two carry production and three carry water levels;
 the sixth (a desired-future-conditions tracking table, 2008–2025, with the
 GMA 9 modelled available groundwater and the District's permitted-plus-
-exempt demand) is read into nothing yet and noted below.
+exempt demand) is read into the DFC family's district-tracking store in the
+section after this one.
 
 | document | what | into | carried |
 |---|---|---|---|
@@ -788,12 +789,70 @@ district's own Historic Permit and Production Totals chart states 4,153
 acre-feet produced in 2025 … against 10,127 acre-feet permitted the same
 year — 41% of the permitted total, which is a fact about permits and
 reports, not unused water; reported production 2003–2025 ran from 2,233
-(2003) to 4,858 (2011) acre-feet, median 3,929". Not yet read: the DFC
-tracking table (MAG 14,918 af from GAM Run 21-014 against a permitted-
-plus-exempt demand of 12,942 af in 2025, and the Middle and Lower Trinity
-monitor-well averages against the 2008 baseline) — a district-level
-planning figure that belongs beside the DFC store, not in production.
+(2003) to 4,858 (2011) acre-feet, median 3,929". The DFC tracking table
+is read in the next section.
 
+
+## Headwaters GCD: its own DFC tracking report beside the adopted condition (2026-09-22, later)
+
+The sixth PDF on the District's Water Data page ('Download the DFC
+monitoring well tracking report here.') is a one-page table, 'HGCD Desired
+Future Conditions Tracking Report 2008 thru 2025', read by
+`build_dfc_district_tracking.py` into `data/water/dfc_district_tracking.json`
+— a store of the DFC family (beside `dfc_2021.json`, the adopted
+conditions, and the MAG summary in `data/mag`), because it is the
+District's own statement about the condition and not TWDB's. It prints
+four kinds of figure and the store keeps them apart:
+
+| kind | what the table prints | stored as |
+|---|---|---|
+| the District's targets | 'Gam Task 10-005 Scenario 6 DFC for MT' -56.8 ft and 'DFC for LT' -58.2 ft, the same every year | `targets`: value, units, sign, baseline 2008, scope (the District's Middle and Lower Trinity DFC monitor wells, drilled by HGCD), the basis as printed, and their relation to the adopted condition — GMA 9 adopted, on 2021-11-15, approximately 30 ft of average drawdown through 2060 from 2008 levels THROUGHOUT GMA 9, consistent with Scenario 6 of GAM Task 10-005; the District's two figures are its own district-scale reading of that scenario, printed by the District and by neither TWDB's summary nor the explanatory report's summary rows |
+| observed | the yearly average of each group of monitor wells and its 'drawdown compared to 2008' | `observed`: a row per year 2008–2025, the averages AS PRINTED (the table labels no unit; the District's history sheets print static levels in feet above sea level and the averages fall in that range — recorded as a reading, not asserted) and the drawdown in feet, negative = below the 2008 average. Middle Trinity: -12 to +10 ft, -5 in 2025; Lower Trinity: -40 to +10 ft, -27 in 2025, which the table notes 'are influenced by the City of Kerrville ASR Wells' |
+| the MAG the District applies | 15,952 (2008–09), 16,435 (2010–14), 14,918 (2015–25) acre-feet; footnote '*GAM Run 21-014 MAG - Updated 12/8/2022' | `mag_comparison.mag_af` with `mag_basis` — the footnoted run for the current figure, 'not stated by the table' for the earlier ones |
+| the District's own comparison | 'Total Current Demand — Permitted plus Exempt' ('**Totals Provided from the HGCD Annual Groundwater Report', printed negative) and 'Acre Feet left to Permit' | `mag_comparison.demand_permitted_plus_exempt_af` (the printed sign kept in `demand_as_printed`) and `left_to_permit_af`: 11,470 and 4,482 in 2008, 12,942 and 1,976 in 2025 — the District's interpretation, quoted as its own; its statement of method ('The District will evaluate annually the volume of water permitted by the District and the Exempt pumping estimates provided by the Texas Water Development Board, and compare the total volume to the MAG') is kept under `notes` |
+
+Checks recorded on the document (`checks`): every year's drawdown equals
+its average minus 2008's (both aquifers, no exceptions); every year's
+'left to permit' equals its MAG minus its demand; the year printed in the
+level block equals the year in the MAG block; the 2025 demand equals the
+production store's permitted volume (10,127 af) plus TWDB's exempt
+estimate (2,815 af) exactly; and demand minus the chart's permitted volume
+— a DERIVATION, labelled as one — gives the exempt estimate the District
+applied each year (1,742 af in 2008, 2,815 from 2020). The District's MAG
+(14,918 af) is set beside the sum of Kerr County's four Trinity rows in
+TWDB's own 2021 MAG summary (14,845 af for 2030, GAM Run 21-014): 73 af
+apart, the District's figure carrying an update date TWDB's posting does
+not, and the two are recorded side by side, not reconciled. Linkage is by
+identifiers: GMA 9; `dfc_2021.json`'s GMA 9 Trinity record; the area-wide
+key `gma_9_trinity`; `gcd_counties.json`'s HEADWATERS GCD (99.9% of the
+District in Kerr County by its own boundary); `data/mag`; the production
+and levels stores. The document's URL, bytes, sha256, Last-Modified and
+retrieval date are on the record; it carries no well identifier, holder or
+person.
+
+What a parcel in Kerr County is told, after the adopted condition on the
+desired-future-conditions line (`dfctracking.py`): "Headwaters GCD's own
+HGCD Desired Future Conditions Tracking Report 2008 thru 2025 (one page on
+its Water Data page, read 2026-09-22) tracks the condition itself: its
+Middle Trinity DFC monitor wells' yearly average stood 5 ft below the 2008
+average in 2025 (range -12 to +10 ft over 2008–2025) against the District's
+DFC figure of -56.8 ft for the Middle Trinity (Gam Task 10-005 Scenario 6
+DFC for MT); its Lower Trinity DFC monitor wells' yearly average stood 27 ft
+below … against … -58.2 ft … — Lower Trinity Levels are influenced by the
+City of Kerrville ASR Wells, the District notes; it sets the modelled
+available groundwater it applies (14,918 acre-feet a year, GAM Run 21-014
+MAG - Updated 12/8/2022) beside its permitted-plus-exempt demand of 12,942
+acre-feet in 2025 (1,976 acre-feet 'left to permit' by its own arithmetic,
+from 4,482 in 2008; the demand is its permitted volume plus TWDB's
+exempt-use ESTIMATE …) … — the District's own district-wide comparison of
+modelled-scenario figures, yearly monitor-well averages and a planning
+quantity: the averages are the District's, over its DFC wells, not a level
+at any well near this parcel; the MAG and 'left to permit' are
+district-wide planning figures, not an entitlement, a share or a permit for
+this tract". The clause reaches a parcel by its district (parcel.gcd, any
+spelling the stores use) or, the District being one county by its own
+boundary, by Kerr County; a district that only crosses a county is never
+reached by the county.
 
 ## Gonzales County UWCD: the map page its website now links (2026-09-22, later)
 

@@ -2,14 +2,14 @@
  "meta": {
   "version": "water-gaps-2",
   "built": "2026-09-22",
-  "datasets": 101,
+  "datasets": 102,
   "by_state": {
    "NOT_APPLICABLE": 34,
    "MEASURE": 33,
    "COMPLETE": 21,
-   "PARTIAL": 13
+   "PARTIAL": 14
   },
-  "stores_on_disk": 111,
+  "stores_on_disk": 112,
   "stores_no_module_reads": [
    "county_coverage.json",
    "gam_grids.json",
@@ -915,6 +915,7 @@
    "next": "THAT ENTRY NAMED THE WRONG COUNTIES AND WAS MEASURED ON 2026-09-19. Mitchell, Nolan, Runnels and Tom Green already carry parcel.gma = 7; nothing was owed there. Reading the first record of every county file instead of reasoning about it found the real shortfall: ELEVEN counties carried no parcel.gma at all, across eight management areas, because the groundwater-context pass had never been run on them \u2014 Bastrop, Bell, Bexar, Ector, Gregg, Guadalupe, Johnson, McLennan, Midland, Smith and Webb. All eleven are now stamped. Ten went first (1,004,966 parcels; GMA 7, 8, 10, 11, 12 and 13); BEXAR WAITED ON DISK rather than on data, because gwcontext_bulk streams the county file through a temp copy before replacing it, Bexar's file is 368 MB, and the box held 369 MB free \u2014 too little for the copy. COMPRESSION WAS NOT THE LEVER, which was checked rather than assumed: all 253 county files are already stored gzipped, so 368 MB is the compressed size and the temp copy costs the same again. What unblocked it was disk: 90 MB of this session's own scratch was cleared, and nothing under data/water/raw/ was touched \u2014 that holds the districts' own rules documents and the OCR'd management plans, several of whose sites no longer serve them. Bexar stamped on 2026-09-19 in 420 s: 708,864 parcels, every one carrying parcel.gma, with NO county-wide answer among them. Bexar spans three management areas \u2014 GMA 10 on 526,735 parcels, GMA 9 on 115,889, GMA 13 on 65,839, 339 on a 10/13 boundary and 62 outside any \u2014 so no single county value could have been right for it. THE SENTENCE THIS ENTRY USED TO CARRY WAS ALSO WRONG, and was corrected by measuring rather than by rewording: it said a reader of a Bexar parcel \"still gets the inferred GMA\". There was no inferred GMA. dfc.gmas_for_county(\"Bexar\") returns an empty list, because TWDB's GMA 10 summary does not decompose to counties \u2014 the separate shortfall this entry's `why` already names \u2014 so the fallback had nothing to fall back to. What the reader actually got was silence: rendered on a real parcel with the six groundwater-context fields removed, the groundwater line read \"Edwards Aquifer Authority permits wells \u00b7 Edwards / Trinity aquifer\" and stopped, naming no management area, no outcrop or downdip position and no brackish extent. With the stamp the same parcel reads \"... \u00b7 on the aquifer's downdip (Edwards: downdip / Trinity: downdip) \u2014 buried under younger rock, confined and deeper to reach \u00b7 Groundwater Management Area 10 plans the desired future conditions here\". The desired-future-condition line stays None for Bexar either way, which is that other shortfall and not this one. The file grew 367.58 MB to 369.94 MB and no temp file was left behind. A MODELLED county drawdown in an explanatory report is still not the adopted condition and must not be published as one.\n",
    "rendered_by": [
     "dfc.py",
+    "dfctracking.py",
     "sitelines.py"
    ],
    "stamped_by": [
@@ -936,6 +937,7 @@
    "next": null,
    "rendered_by": [
     "dfc.py",
+    "dfctracking.py",
     "sitelines.py"
    ],
    "stamped_by": [
@@ -1493,6 +1495,24 @@
    "reaches_a_reader": true,
    "reaches_readers_through": null,
    "freshness": "UNDECLARED"
+  },
+  {
+   "key": "dfc_district_tracking",
+   "label": "counties whose groundwater district publishes its OWN year-by-year tracking of the desired future condition (the DFC figure it applies to its monitor wells, their yearly averages and drawdown from the baseline, the MAG it applies and its permitted-plus-exempt demand) \u2014 the district's statement beside the adopted condition, not a compliance finding",
+   "store": "dfc_district_tracking.json",
+   "counties": 1,
+   "records": 1,
+   "state": "PARTIAL",
+   "gap": "acquisition",
+   "why": "A district's OWN year-by-year tracking of its desired future condition, beside the adopted condition TWDB publishes. One district so far: Headwaters GCD (Kerr County) links a one-page 'DFC and MAG Tracking Report' (2008 thru 2025) from its Water Data page \u2014 the DFC figures it applies to its Middle Trinity (-56.8 ft) and Lower Trinity (-58.2 ft) monitor wells, attributed by it to GAM Task 10-005 Scenario 6 (the scenario behind GMA 9's adopted 30 feet through 2060); those wells' yearly averages and drawdown from the 2008 baseline (Middle Trinity -5 ft, Lower Trinity -27 ft in 2025); the modelled available groundwater it applies (14,918 af, GAM Run 21-014 updated 12/8/2022) beside its permitted-plus-exempt demand (12,942 af in 2025, equal to the permitted volume and TWDB's exempt estimate the production store carries) and its own 'left to permit' (1,976 af). Four kinds of figure kept apart: the District's targets, its observed averages, the MAG and its own interpretation. The District's MAG differs from the sum of Kerr County's Trinity rows in TWDB's 2021 summary (14,845 af for 2030) by 73 af; both are recorded, neither corrected. One county because one district publishes such a table where it has been looked for; whether others do is not yet established.\n",
+   "next": "Read the DFC or MAG tracking tables other districts publish on their own pages (management plans' annual monitoring sections, annual reports' DFC compliance tables) the same way \u2014 the District's own figures beside the adopted condition, never merged with it; extend the store one district at a time, each with its document's hash, retrieval date and the checks its arithmetic allows.\n",
+   "rendered_by": [
+    "dfctracking.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": null
   },
   {
    "key": "dfc_non_relevant_via_district",

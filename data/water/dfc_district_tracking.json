@@ -1,0 +1,544 @@
+{
+ "meta": {
+  "version": "dfc-district-tracking-1",
+  "built": "2026-09-22",
+  "publisher": "the groundwater conservation districts themselves (one so far: Headwaters GCD)",
+  "public_evidence": "a PDF linked from the District's own Water Data page (hgcd.org/water-data) under the text 'Download the DFC monitoring well tracking report here.'",
+  "what_this_is": "a district's own year-by-year tracking of its desired future condition: the DFC figure it applies to its monitor wells, the wells' yearly averages and drawdown from the baseline, the modelled available groundwater it applies, and its own comparison of permitted-plus-exempt demand with that MAG",
+  "kinds_kept_apart": [
+   "targets (the District's DFC figures, attributed by it to a GAM model scenario)",
+   "observed (yearly monitor-well averages and drawdown from 2008, as printed)",
+   "mag_comparison (the MAG the District applies, its permitted-plus-exempt demand, and 'left to permit' — the District's interpretation)"
+  ],
+  "units": {
+   "drawdown": "feet, negative = below the 2008 average",
+   "averages": "as printed, no unit labelled on the table; the District's monitor-well sheets print static levels in feet above sea level and these averages fall in that range",
+   "mag, demand, left to permit": "acre-feet a year"
+  },
+  "is_not": [
+   "a measurement at any well",
+   "a compliance determination for a parcel",
+   "a permit, an entitlement or a share of the MAG for a tract",
+   "the adopted condition itself — GMA 9's adopted Trinity condition is in dfc_2021.json; these are the District's own figures beside it"
+  ],
+  "retention": "district-wide figures only; no well identifier, holder or person appears on the document",
+  "districts": 1
+ },
+ "districts": [
+  {
+   "district": "Headwaters Groundwater Conservation District",
+   "gma": 9,
+   "counties": [
+    "Kerr"
+   ],
+   "document": {
+    "title_as_printed": "HGCD DESIRED FUTURE CONDITIONS TRACKING REPORT 2008 THRU 2025",
+    "pdf_title_field": "DFC and MAG Tracking Report FY 2025.xlsx",
+    "url": "https://www.hgcd.org/_files/ugd/dadc16_cce1db963bed4ecdbae76a7030941c74.pdf",
+    "linked_from": "https://www.hgcd.org/water-data",
+    "link_text": "Download the DFC monitoring well tracking report here.",
+    "bytes": 227960,
+    "sha256": "cd765691cc44f5d9e7369af9dc33985ad0c1cf3916f6fc14fdb8e8784c589d7c",
+    "pages": 1,
+    "last_modified": "Thu, 09 Apr 2026 14:19:06 GMT",
+    "retrieved": "2026-09-22",
+    "read_with": "pdftotext -layout"
+   },
+   "years": [
+    2008,
+    2025
+   ],
+   "rows": 18,
+   "targets": [
+    {
+     "aquifer": "Middle Trinity",
+     "metric": "drawdown from the 2008 baseline, the District's DFC figure for its Middle Trinity monitor wells",
+     "units": "ft",
+     "value_ft": -56.8,
+     "values_printed": [
+      -56.8
+     ],
+     "sign": "negative = below the 2008 average",
+     "baseline_year": 2008,
+     "scope": "the District's Middle Trinity DFC monitor wells (drilled by HGCD), Headwaters GCD (Kerr County)",
+     "basis_as_printed": "Gam Task 10-005 Scenario 6 DFC for MT",
+     "kind": "modelled-scenario figure the District applies as its target",
+     "horizon": "not printed on the table; GMA 9's adopted Trinity condition runs through 2060",
+     "relation_to_the_adopted_condition": "GMA 9 adopted, on 2021-11-15, approximately 30 feet of average drawdown through 2060 from 2008 levels THROUGHOUT GMA 9, consistent with Scenario 6 of TWDB GAM Task 10-005; this figure is the District's own, district-scale reading of the same scenario for its Middle Trinity wells and is printed by the District, not by TWDB's summary or the explanatory report's summary rows"
+    },
+    {
+     "aquifer": "Lower Trinity",
+     "metric": "drawdown from the 2008 baseline, the District's DFC figure for its Lower Trinity monitor wells",
+     "units": "ft",
+     "value_ft": -58.2,
+     "values_printed": [
+      -58.2
+     ],
+     "sign": "negative = below the 2008 average",
+     "baseline_year": 2008,
+     "scope": "the District's Lower Trinity DFC monitor wells (drilled by HGCD), Headwaters GCD (Kerr County)",
+     "basis_as_printed": "Gam Task 10-005 Scenario 6 DFC for LT",
+     "kind": "modelled-scenario figure the District applies as its target",
+     "horizon": "not printed on the table; GMA 9's adopted Trinity condition runs through 2060",
+     "relation_to_the_adopted_condition": "as for the Middle Trinity: the District's own district-scale reading of Scenario 6 for its Lower Trinity wells",
+     "note_as_printed": "Lower Trinity Levels are influenced by the City of Kerrville ASR Wells."
+    }
+   ],
+   "observed": [
+    {
+     "year": 2008,
+     "middle_trinity": {
+      "average_as_printed": 1537,
+      "drawdown_from_2008_ft": 0
+     },
+     "lower_trinity": {
+      "average_as_printed": 1396,
+      "drawdown_from_2008_ft": 0
+     }
+    },
+    {
+     "year": 2009,
+     "middle_trinity": {
+      "average_as_printed": 1529,
+      "drawdown_from_2008_ft": -8
+     },
+     "lower_trinity": {
+      "average_as_printed": 1370,
+      "drawdown_from_2008_ft": -26
+     }
+    },
+    {
+     "year": 2010,
+     "middle_trinity": {
+      "average_as_printed": 1542,
+      "drawdown_from_2008_ft": 5
+     },
+     "lower_trinity": {
+      "average_as_printed": 1388,
+      "drawdown_from_2008_ft": -8
+     }
+    },
+    {
+     "year": 2011,
+     "middle_trinity": {
+      "average_as_printed": 1533,
+      "drawdown_from_2008_ft": -4
+     },
+     "lower_trinity": {
+      "average_as_printed": 1367,
+      "drawdown_from_2008_ft": -29
+     }
+    },
+    {
+     "year": 2012,
+     "middle_trinity": {
+      "average_as_printed": 1525,
+      "drawdown_from_2008_ft": -12
+     },
+     "lower_trinity": {
+      "average_as_printed": 1361,
+      "drawdown_from_2008_ft": -35
+     }
+    },
+    {
+     "year": 2013,
+     "middle_trinity": {
+      "average_as_printed": 1540,
+      "drawdown_from_2008_ft": 3
+     },
+     "lower_trinity": {
+      "average_as_printed": 1360,
+      "drawdown_from_2008_ft": -36
+     }
+    },
+    {
+     "year": 2014,
+     "middle_trinity": {
+      "average_as_printed": 1537,
+      "drawdown_from_2008_ft": 0
+     },
+     "lower_trinity": {
+      "average_as_printed": 1356,
+      "drawdown_from_2008_ft": -40
+     }
+    },
+    {
+     "year": 2015,
+     "middle_trinity": {
+      "average_as_printed": 1539,
+      "drawdown_from_2008_ft": 2
+     },
+     "lower_trinity": {
+      "average_as_printed": 1357,
+      "drawdown_from_2008_ft": -39
+     }
+    },
+    {
+     "year": 2016,
+     "middle_trinity": {
+      "average_as_printed": 1542,
+      "drawdown_from_2008_ft": 5
+     },
+     "lower_trinity": {
+      "average_as_printed": 1403,
+      "drawdown_from_2008_ft": 7
+     }
+    },
+    {
+     "year": 2017,
+     "middle_trinity": {
+      "average_as_printed": 1541,
+      "drawdown_from_2008_ft": 4
+     },
+     "lower_trinity": {
+      "average_as_printed": 1406,
+      "drawdown_from_2008_ft": 10
+     }
+    },
+    {
+     "year": 2018,
+     "middle_trinity": {
+      "average_as_printed": 1541,
+      "drawdown_from_2008_ft": 4
+     },
+     "lower_trinity": {
+      "average_as_printed": 1400,
+      "drawdown_from_2008_ft": 4
+     }
+    },
+    {
+     "year": 2019,
+     "middle_trinity": {
+      "average_as_printed": 1547,
+      "drawdown_from_2008_ft": 10
+     },
+     "lower_trinity": {
+      "average_as_printed": 1394,
+      "drawdown_from_2008_ft": -2
+     }
+    },
+    {
+     "year": 2020,
+     "middle_trinity": {
+      "average_as_printed": 1534,
+      "drawdown_from_2008_ft": -3
+     },
+     "lower_trinity": {
+      "average_as_printed": 1382,
+      "drawdown_from_2008_ft": -14
+     }
+    },
+    {
+     "year": 2021,
+     "middle_trinity": {
+      "average_as_printed": 1540,
+      "drawdown_from_2008_ft": 3
+     },
+     "lower_trinity": {
+      "average_as_printed": 1390,
+      "drawdown_from_2008_ft": -6
+     }
+    },
+    {
+     "year": 2022,
+     "middle_trinity": {
+      "average_as_printed": 1539,
+      "drawdown_from_2008_ft": 2
+     },
+     "lower_trinity": {
+      "average_as_printed": 1372,
+      "drawdown_from_2008_ft": -24
+     }
+    },
+    {
+     "year": 2023,
+     "middle_trinity": {
+      "average_as_printed": 1533,
+      "drawdown_from_2008_ft": -4
+     },
+     "lower_trinity": {
+      "average_as_printed": 1368,
+      "drawdown_from_2008_ft": -28
+     }
+    },
+    {
+     "year": 2024,
+     "middle_trinity": {
+      "average_as_printed": 1534,
+      "drawdown_from_2008_ft": -3
+     },
+     "lower_trinity": {
+      "average_as_printed": 1371,
+      "drawdown_from_2008_ft": -25
+     }
+    },
+    {
+     "year": 2025,
+     "middle_trinity": {
+      "average_as_printed": 1532,
+      "drawdown_from_2008_ft": -5
+     },
+     "lower_trinity": {
+      "average_as_printed": 1369,
+      "drawdown_from_2008_ft": -27
+     }
+    }
+   ],
+   "mag_comparison": [
+    {
+     "year": 2008,
+     "mag_af": 15952,
+     "mag_basis": "not stated by the table (the column's footnote names the current figure's run only)",
+     "demand_permitted_plus_exempt_af": 11470,
+     "demand_as_printed": "-11470",
+     "left_to_permit_af": 4482
+    },
+    {
+     "year": 2009,
+     "mag_af": 15952,
+     "mag_basis": "not stated by the table (the column's footnote names the current figure's run only)",
+     "demand_permitted_plus_exempt_af": 11441,
+     "demand_as_printed": "-11441",
+     "left_to_permit_af": 4511
+    },
+    {
+     "year": 2010,
+     "mag_af": 16435,
+     "mag_basis": "not stated by the table (the column's footnote names the current figure's run only)",
+     "demand_permitted_plus_exempt_af": 11554,
+     "demand_as_printed": "-11554",
+     "left_to_permit_af": 4881
+    },
+    {
+     "year": 2011,
+     "mag_af": 16435,
+     "mag_basis": "not stated by the table (the column's footnote names the current figure's run only)",
+     "demand_permitted_plus_exempt_af": 10672,
+     "demand_as_printed": "-10672",
+     "left_to_permit_af": 5763
+    },
+    {
+     "year": 2012,
+     "mag_af": 16435,
+     "mag_basis": "not stated by the table (the column's footnote names the current figure's run only)",
+     "demand_permitted_plus_exempt_af": 10730,
+     "demand_as_printed": "-10730",
+     "left_to_permit_af": 5705
+    },
+    {
+     "year": 2013,
+     "mag_af": 16435,
+     "mag_basis": "not stated by the table (the column's footnote names the current figure's run only)",
+     "demand_permitted_plus_exempt_af": 11125,
+     "demand_as_printed": "-11125",
+     "left_to_permit_af": 5310
+    },
+    {
+     "year": 2014,
+     "mag_af": 16435,
+     "mag_basis": "not stated by the table (the column's footnote names the current figure's run only)",
+     "demand_permitted_plus_exempt_af": 11650,
+     "demand_as_printed": "-11650",
+     "left_to_permit_af": 4785
+    },
+    {
+     "year": 2015,
+     "mag_af": 14918,
+     "mag_basis": "GAM Run 21-014 MAG - Updated 12/8/2022",
+     "demand_permitted_plus_exempt_af": 11458,
+     "demand_as_printed": "-11458",
+     "left_to_permit_af": 3460
+    },
+    {
+     "year": 2016,
+     "mag_af": 14918,
+     "mag_basis": "GAM Run 21-014 MAG - Updated 12/8/2022",
+     "demand_permitted_plus_exempt_af": 11553,
+     "demand_as_printed": "-11553",
+     "left_to_permit_af": 3365
+    },
+    {
+     "year": 2017,
+     "mag_af": 14918,
+     "mag_basis": "GAM Run 21-014 MAG - Updated 12/8/2022",
+     "demand_permitted_plus_exempt_af": 11737,
+     "demand_as_printed": "-11737",
+     "left_to_permit_af": 3181
+    },
+    {
+     "year": 2018,
+     "mag_af": 14918,
+     "mag_basis": "GAM Run 21-014 MAG - Updated 12/8/2022",
+     "demand_permitted_plus_exempt_af": 10937,
+     "demand_as_printed": "-10937",
+     "left_to_permit_af": 3981
+    },
+    {
+     "year": 2019,
+     "mag_af": 14918,
+     "mag_basis": "GAM Run 21-014 MAG - Updated 12/8/2022",
+     "demand_permitted_plus_exempt_af": 11244,
+     "demand_as_printed": "-11244",
+     "left_to_permit_af": 3674
+    },
+    {
+     "year": 2020,
+     "mag_af": 14918,
+     "mag_basis": "GAM Run 21-014 MAG - Updated 12/8/2022",
+     "demand_permitted_plus_exempt_af": 11669,
+     "demand_as_printed": "-11669",
+     "left_to_permit_af": 3249
+    },
+    {
+     "year": 2021,
+     "mag_af": 14918,
+     "mag_basis": "GAM Run 21-014 MAG - Updated 12/8/2022",
+     "demand_permitted_plus_exempt_af": 11884,
+     "demand_as_printed": "-11884",
+     "left_to_permit_af": 3034
+    },
+    {
+     "year": 2022,
+     "mag_af": 14918,
+     "mag_basis": "GAM Run 21-014 MAG - Updated 12/8/2022",
+     "demand_permitted_plus_exempt_af": 12211,
+     "demand_as_printed": "-12211",
+     "left_to_permit_af": 2707
+    },
+    {
+     "year": 2023,
+     "mag_af": 14918,
+     "mag_basis": "GAM Run 21-014 MAG - Updated 12/8/2022",
+     "demand_permitted_plus_exempt_af": 12775,
+     "demand_as_printed": "-12775",
+     "left_to_permit_af": 2143
+    },
+    {
+     "year": 2024,
+     "mag_af": 14918,
+     "mag_basis": "GAM Run 21-014 MAG - Updated 12/8/2022",
+     "demand_permitted_plus_exempt_af": 12615,
+     "demand_as_printed": "-12615",
+     "left_to_permit_af": 2303
+    },
+    {
+     "year": 2025,
+     "mag_af": 14918,
+     "mag_basis": "GAM Run 21-014 MAG - Updated 12/8/2022",
+     "demand_permitted_plus_exempt_af": 12942,
+     "demand_as_printed": "-12942",
+     "left_to_permit_af": 1976
+    }
+   ],
+   "notes": {
+    "mag_footnote": "GAM Run 21-014 MAG - Updated 12/8/2022",
+    "lower_trinity_note": "Lower Trinity Levels are influenced by the City of Kerrville ASR Wells.",
+    "demand_footnote": "Totals Provided from the HGCD Annual Groundwater Report",
+    "district_statement": "The District will evaluate annually the volume of water permitted by the District and the Exempt pumping estimates provided by the Texas Water Development Board, and compare the total volume to the MAG, as stated in Report GAM Run 21-014 MAG. - Updated 12/8/2022",
+    "title_as_printed": "HGCD DESIRED FUTURE CONDITIONS TRACKING REPORT 2008 THRU 2025",
+    "monitor_wells_caption": "Middle and Lower Trinity Monitor Wells Drilled by HGCD",
+    "target_basis_as_printed": "Gam Task 10-005 Scenario 6 DFC for MT / DFC for LT"
+   },
+   "checks": {
+    "mt_drawdown_minus_average_difference": [],
+    "lt_drawdown_minus_average_difference": [],
+    "left_to_permit_is_not_mag_minus_demand": [],
+    "year_columns_disagree": [],
+    "dfc_figures_vary_across_years": [],
+    "demand_vs_production_store": {
+     "2025": {
+      "table_demand_af": 12942,
+      "permitted_af": 10127.0,
+      "exempt_estimate_af": 2815.0,
+      "difference_af": 0.0
+     }
+    },
+    "years_where_the_production_store_holds_only_the_permitted_volume": [
+     2008,
+     2009,
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024
+    ],
+    "demand_minus_chart_permitted_af_derived": {
+     "2008": 1742,
+     "2009": 1719,
+     "2010": 1742,
+     "2011": 1741,
+     "2012": 1742,
+     "2013": 1736,
+     "2014": 2173,
+     "2015": 2134,
+     "2016": 2134,
+     "2017": 2134,
+     "2018": 2134,
+     "2019": 2524,
+     "2020": 2815,
+     "2021": 2855,
+     "2022": 2815,
+     "2023": 2816,
+     "2024": 2815,
+     "2025": 2815
+    },
+    "district_mag_vs_twdb_kerr_county_trinity_rows": {
+     "table_latest_mag_af": 14918,
+     "twdb_2021_summary_kerr_trinity_sum_by_decade_af": {
+      "2030": 14845,
+      "2040": 14556,
+      "2050": 14239,
+      "2060": 14223
+     },
+     "twdb_gam_runs": [
+      "21-014"
+     ],
+     "twdb_basins": [
+      "Colorado",
+      "Guadalupe",
+      "Nueces",
+      "San Antonio"
+     ],
+     "difference_2030_af": 73,
+     "reading": "the District's figure is its own, from the table's footnoted 'GAM Run 21-014 MAG - Updated 12/8/2022'; TWDB's summary read here is the 2021 posting, and the county's rows are the county's, not the District's (99.9% of the District lies in Kerr County by its own boundary) — the two are recorded side by side, not reconciled"
+    }
+   },
+   "linkage": {
+    "gma": 9,
+    "district": "Headwaters Groundwater Conservation District",
+    "district_key_in_gcd_counties": "HEADWATERS GCD",
+    "counties": [
+     "Kerr"
+    ],
+    "district_share_in_kerr": 0.9993,
+    "dfc_2021_record": {
+     "aquifer": "Trinity",
+     "statement": "Increase in average drawdown of approximately 30 feet through 2060 [no more than 30 feet of average water level decline in 2060, as compared to 2008 water levels]",
+     "adopted": "2021-11-15",
+     "file": "GMA9_DFC_2021.pdf",
+     "parsed": {
+      "feet": 30.0,
+      "feet_kind": "drawdown",
+      "qualifier": "approximately",
+      "target_year": 2060,
+      "baseline_year": 2008
+     }
+    },
+    "dfc_area_wide_key": "gma_9_trinity",
+    "mag_store": "data/mag/mag_2021.csv (GMA 9, Kerr County, Trinity, GAM Run 21-014, four river-basin rows)",
+    "production_store": "data/water/district_production.json (Headwaters Groundwater Conservation District: permitted_af by year, estimated_exempt_use_af 2025)",
+    "levels_store": "data/water/district_water_levels.json.gz (source hgcd_monitor_wells: the Edwards and Middle Trinity history sheets and the monthly table; the DFC monitor-well averages here are the District's own yearly averages, not recomputed from those sheets)"
+   }
+  }
+ ]
+}

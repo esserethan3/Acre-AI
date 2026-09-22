@@ -43,6 +43,7 @@ import swqm                                                                # noq
 import dfc                                                                 # noqa: E402
 import dfcreports                                                          # noqa: E402
 import dfccounty                                                           # noqa: E402
+import dfctracking                                                         # noqa: E402
 import gwdbwell                                                            # noqa: E402
 import gwdbchem                                                            # noqa: E402
 import waterinfra                                                          # noqa: E402
@@ -1811,6 +1812,19 @@ def groundwater_planning_line(r: dict) -> str | None:
 
 
 def desired_future_conditions_line(r: dict) -> str | None:
+    """The adopted condition (see _dfc_adopted_line), then — where the district
+    under the parcel publishes its own tracking of that condition (Headwaters
+    GCD's DFC tracking report; dfctracking.py) — the district's own statement
+    of where it stands, quoted as the district's and never as a finding about
+    this parcel."""
+    line = _dfc_adopted_line(r)
+    if not line:
+        return line
+    track = dfctracking.clause(r.get("parcel.gcd"), r.get("parcel.county"))
+    return line + ("; " + track if track else "")
+
+
+def _dfc_adopted_line(r: dict) -> str | None:
     """The adopted desired future conditions (TWDB's 2021 joint-planning
     summaries, read at render time from data/water/dfc_2021.json by
     platform/etl/dfc.py) that name the county from parcel.county, the

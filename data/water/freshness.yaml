@@ -127,6 +127,12 @@ stores:
     superseded_by: "the next round's explanatory reports; this store is derived from dfc_reports.json's retained texts and goes stale with them"
     basis: source states
     builder: "python3 platform/bulk/read_dfc_county_tables.py"
+  dfc_district_tracking.json:
+    source: "a district's own tracking of its desired future condition — Headwaters GCD's 'DFC and MAG Tracking Report' (one page, 2008 thru 2025: the DFC figures it applies to its Middle and Lower Trinity monitor wells, their yearly averages and drawdown from 2008, the MAG it applies and its permitted-plus-exempt demand), linked from its Water Data page (hgcd.org/water-data)"
+    source_cadence: annual
+    basis: undeclared
+    recheck_days: 400
+    builder: "python3 platform/bulk/build_dfc_district_tracking.py"
   eaa_program.json:
     source: "Edwards Aquifer Authority Rules (the Authority's own rules document)"
     source_cadence: irregular

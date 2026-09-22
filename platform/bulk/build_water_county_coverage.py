@@ -179,6 +179,10 @@ DATASETS = (   # key, label, store file, how the county is found
      "with the ownership of the historically irrigated land rather than being sold away from it",
      "eaa_permits.json",
      "the county the Authority's own register records on the permit"),
+    ("dfc_district_tracking", "counties whose groundwater district publishes its OWN year-by-year tracking of the "
+     "desired future condition (the DFC figure it applies to its monitor wells, their yearly averages and drawdown "
+     "from the baseline, the MAG it applies and its permitted-plus-exempt demand) — the district's statement beside "
+     "the adopted condition, not a compliance finding", "dfc_district_tracking.json", "the district's own counties"),
     ("dfc_non_relevant_via_district", "counties where an aquifer is declared NON-RELEVANT for joint "
      "planning by a designation that names the AUTHORITY rather than the county, so no condition was "
      "adopted for it", "dfc_county_conditions.json",
@@ -521,6 +525,11 @@ def count(cs: Counties) -> tuple[dict, dict]:
         for k in r.get("county_keys_from_district") or []:
             add("dfc", cs.named(k))
             add("dfc_via_district", cs.named(k))
+    d = _load("dfc_district_tracking.json")
+    for t in (d or {}).get("districts", []):
+        # one row per district-county: the district's own table, counted for the counties its own boundary covers
+        for c in t.get("counties") or []:
+            add("dfc_district_tracking", cs.named(c))
     d = _load("ters.json")
     for r in (d or {}).get("records", []):
         if r.get("county_key"):

@@ -9319,6 +9319,52 @@ if os.path.exists(_dpp):
     check("Historic Permit and Production Totals chart states 4,153 acre-feet produced in 2025" in _hwcl and "against 10,127 acre-feet permitted the same year — 41% of the permitted total" in _hwcl
           and "reported production 2003–2025 ran from 2,233 (2003) to 4,858 (2011) acre-feet" in _hwcl and "exempt wells sit outside the reported figure" in _hwcl and "Download" not in _hwcl,
           "  the Kerr County clause: the chart's 2025 pumped against permitted, the 2003–2025 range, and that exempt wells sit outside it")
+    # Batch 19: Headwaters GCD's own DFC tracking report (one page, 2008 thru 2025) — a store of the DFC family beside the adopted condition.
+    import build_dfc_district_tracking as _bdt                                # noqa: E402
+    import dfctracking as _dft                                                # noqa: E402
+    import sitelines as _sl19                                                 # noqa: E402
+    _tt = ("2008       1537            0              -56.8            1396              0             -58.2         2008          15952             -11470          4482\n"
+           "2025       1532           -5              -56.8            1369            -27             -58.2         2025          14918             -12942          1976\n"
+           "                                                                                                               *GAM Run 21-014 MAG - Updated 12/8/2022\n"
+           "                Lower Trinity Levels are influenced by the City of Kerrville ASR Wells.\n")
+    _tr = _bdt.parse_rows(_tt)
+    check(len(_tr) == 2 and _tr[0]["year"] == 2008 and _tr[0]["mt_average_as_printed"] == 1537 and _tr[0]["mt_dfc_ft"] == -56.8 and _tr[1]["lt_drawdown_from_2008_ft"] == -27
+          and _tr[1]["demand_permitted_plus_exempt_af"] == 12942 and _tr[1]["demand_as_printed"] == "-12942" and _tr[1]["left_to_permit_af"] == 1976 and _tr[1]["mag_af"] == 14918
+          and _bdt.parse_notes(_tt)["mag_footnote"] == "GAM Run 21-014 MAG - Updated 12/8/2022" and _bdt.parse_notes(_tt)["lower_trinity_note"].startswith("Lower Trinity Levels are influenced"),
+          "the tracking table's year rows read column by column (the demand's printed minus sign kept beside the positive figure) and its footnotes found")
+    with open(os.path.join(_REPO, "data", "water", "dfc_district_tracking.json"), encoding="utf-8") as _fh:
+        _dtd = json.load(_fh)
+    _hwt2 = _dtd["districts"][0]
+    _tg = {t["aquifer"]: t for t in _hwt2["targets"]}
+    _ob = {o["year"]: o for o in _hwt2["observed"]}
+    _mg = {m["year"]: m for m in _hwt2["mag_comparison"]}
+    check(_dtd["meta"]["districts"] == 1 and _hwt2["district"] == "Headwaters Groundwater Conservation District" and _hwt2["gma"] == 9 and _hwt2["counties"] == ["Kerr"] and _hwt2["years"] == [2008, 2025] and _hwt2["rows"] == 18
+          and _tg["Middle Trinity"]["value_ft"] == -56.8 and _tg["Lower Trinity"]["value_ft"] == -58.2 and _tg["Middle Trinity"]["baseline_year"] == 2008 and "Scenario 6" in _tg["Middle Trinity"]["basis_as_printed"]
+          and "THROUGHOUT GMA 9" in _tg["Middle Trinity"]["relation_to_the_adopted_condition"] and _tg["Lower Trinity"]["note_as_printed"].startswith("Lower Trinity Levels are influenced")
+          and _ob[2008]["middle_trinity"]["drawdown_from_2008_ft"] == 0 and _ob[2025]["middle_trinity"]["drawdown_from_2008_ft"] == -5 and _ob[2025]["lower_trinity"]["drawdown_from_2008_ft"] == -27 and _ob[2014]["lower_trinity"]["drawdown_from_2008_ft"] == -40
+          and _mg[2008]["mag_af"] == 15952 and _mg[2025]["mag_af"] == 14918 and _mg[2025]["mag_basis"].startswith("GAM Run 21-014") and _mg[2008]["mag_basis"].startswith("not stated") and _mg[2025]["left_to_permit_af"] == 1976,
+          f"the committed store: one district, 18 years 2008–2025, the two DFC figures with their baseline and basis, the observed drawdowns and the MAG rows with the run only where the footnote names it")
+    _ck = _hwt2["checks"]
+    check(all(_ck[k] == [] for k in ("mt_drawdown_minus_average_difference", "lt_drawdown_minus_average_difference", "left_to_permit_is_not_mag_minus_demand", "year_columns_disagree", "dfc_figures_vary_across_years"))
+          and _ck["demand_vs_production_store"]["2025"]["difference_af"] == 0.0 and _ck["demand_vs_production_store"]["2025"]["permitted_af"] == 10127.0
+          and _ck["district_mag_vs_twdb_kerr_county_trinity_rows"]["difference_2030_af"] == 73 and _ck["district_mag_vs_twdb_kerr_county_trinity_rows"]["twdb_gam_runs"] == ["21-014"]
+          and _ck["demand_minus_chart_permitted_af_derived"]["2025"] == 2815 and _ck["demand_minus_chart_permitted_af_derived"]["2008"] == 1742
+          and _hwt2["linkage"]["dfc_2021_record"]["adopted"] == "2021-11-15" and _hwt2["linkage"]["dfc_2021_record"]["parsed"]["baseline_year"] == 2008 and _hwt2["linkage"]["district_key_in_gcd_counties"] == "HEADWATERS GCD"
+          and _hwt2["document"]["sha256"] and _hwt2["document"]["pages"] == 1 and _hwt2["document"]["link_text"].startswith("Download the DFC monitoring well tracking report"),
+          "  its arithmetic holds (drawdown = average − 2008, left = MAG − demand), the 2025 demand equals the production store's permitted plus exempt, the MAG sits 73 af from TWDB's Kerr County rows, and it links to the adopted GMA 9 Trinity record by identifiers")
+    _dfw = json.dumps(_dtd["districts"])
+    check(not _re.search(r"\b(owner|holder|permittee|PIN)\b", _dfw, _re.I) and "Kerrville" in _dfw, "  no holder, owner or PIN among the district rows (the City of Kerrville is the District's own note)")
+    _dfk = _dft.clause("HEADWATERS GCD")
+    check(_dfk.startswith("Headwaters GCD's own HGCD Desired Future Conditions Tracking Report 2008 thru 2025") and "5 ft below the 2008 average in 2025 (range -12 to +10 ft over 2008–2025) against the District's DFC figure of -56.8 ft" in _dfk
+          and "27 ft below the 2008 average in 2025 (range -40 to +10 ft" in _dfk and "14,918 acre-feet a year, GAM Run 21-014" in _dfk and "12,942 acre-feet in 2025 (1,976 acre-feet 'left to permit'" in _dfk
+          and "TWDB's exempt-use ESTIMATE" in _dfk and "14,845 acre-feet for 2030, 73 acre-feet below" in _dfk and "not a level at any well near this parcel" in _dfk and "not an entitlement" in _dfk,
+          "  the Kerr County clause: both aquifers' averages against the District's figures, the MAG beside the demand, TWDB's rows beside the District's MAG, and what none of it is")
+    check(_dft.clause("Headwaters Groundwater Conservation District") == _dfk and _dft.clause(None, "Kerr County") == _dfk and _dft.clause("COW CREEK GCD", "Kendall") == "" and _dft.clause(None, "Bandera") == "",
+          "  reached by the district under any spelling or by Kerr County alone; a neighbouring district or county gets nothing")
+    _dfl = _sl19.desired_future_conditions_line({"parcel.county": "Kerr", "parcel.gma": "9", "parcel.gcd": "HEADWATERS GCD", "parcel.major_aquifer": "Trinity"})
+    check(_dfl and _dfl.startswith("desired future conditions, GMA 9 (TWDB 2021 joint planning, adopted 2021-11-15)") and "; Headwaters GCD's own HGCD Desired Future Conditions Tracking Report" in _dfl
+          and _dfl.index("approximately 30 feet through 2060") < _dfl.index("Headwaters GCD's own"),
+          "  the desired-future-conditions line for a Kerr parcel: the adopted condition first, the District's own tracking after it")
     # Clearwater FY2024, checked against the printed table (page 15): permitted 8,151.57 / actual 3,628.19; Edwards 1,744.79.
     _c24 = _dpx.get(("Clearwater", 2024, "district", "TOTAL", "reported_production_af"))
     _c24p = _dpx.get(("Clearwater", 2024, "district", "TOTAL", "permitted_af"))

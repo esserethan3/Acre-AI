@@ -9527,8 +9527,10 @@ if os.path.exists(_dlp):
           f"High Plains: {len(_dlho)} observation wells equal the service's own count, winter readings 2016–2026 (plus {len(_dlh) - len(_dlho)} history-only wells beside them)")
     _hy = sorted({s["year"] for w in _dlh for s in w["series"] if not s.get("source")})
     _hyh = sorted({s["year"] for w in _dlh for s in w["series"]})
-    check(_hy[0] == 2016 and _hy[-1] == 2026 and _hyh[0] < 1980 and all(s["depth_to_water_ft"] is None or 0 < s["depth_to_water_ft"] < 1000 for w in _dlw for s in w["series"]),
-          "  every reading is a depth to water in feet between 0 and 1,000, or missing — never zero for missing; the observation years run 2016–2026 and the history reaches back before 1980")
+    check(_hy[0] == 2016 and _hy[-1] == 2026 and _hyh[0] < 1980
+          and all(s["depth_to_water_ft"] is None or 0 < s["depth_to_water_ft"] < 1000 or (s["depth_to_water_ft"] < 0 and "flowing well" in (w.get("series_kind") or "")) for w in _dlw for s in w["series"])
+          and sum(1 for w in _dlw for s in w["series"] if s["depth_to_water_ft"] is not None and s["depth_to_water_ft"] < 0) == 8 and {w["district"] for w in _dlw for s in w["series"] if s["depth_to_water_ft"] is not None and s["depth_to_water_ft"] < 0} == {"Southeast Texas Groundwater Conservation District"},
+          "  every reading is a depth to water in feet between 0 and 1,000, or missing — never zero for missing — except eight Southeast Texas year rows (six at its pressure-gauge well, one each at two wells read above land surface in 2020), negative because the head stood above land surface and the source states that convention; the observation years run 2016–2026 and the history reaches back before 1980")
     check(all(w["saturated_thickness_ft"] is None or abs(w["saturated_thickness_ft"] - (b - w["depth_to_water_ft"])) < 0.02
               for h in _dlh if (b := h.get("base_of_aquifer_depth_ft")) for w in h["series"] if w["depth_to_water_ft"] is not None),
           "  saturated thickness is the District's arithmetic (base of aquifer − depth to water), re-done here")
@@ -9827,10 +9829,10 @@ if os.path.exists(_dlh):
           and _bvp[1][2]["layout"] == "2024" and _bvp[1][2]["method"] == "air line" and _bvp[1][2]["depth"] == "348.63" and _bvp[1][3]["method"] == "electric line" and _bvp[2] == "1 2"
           and "Name" not in json.dumps(_bvp[1]) and "Some One" not in json.dumps(_bvp[1]) and _bdwl._bv_date("13/40/2020") is None and _bdwl._bv_date("2/23/2022") == "2022-02-23",
           "  the screenshot parser on fixture text: both dashboard layouts, a status with '< 24 hrs', the edit-icon glyph before a row, the method words, the staff name dropped, the pager, an impossible date refused")
-    check(_dlhd["meta"]["wells"] == len(_dlhd["wells"]) == 7293 and _dlhd["meta"]["readings"] == sum(len(w["series"]) for w in _dlhd["wells"]) and len(_dlhd["rollup"]) == 144 and "Brazos Valley" in _dlhd["meta"]["series_note"]
-          and "Coastal Plains" in _dlhd["meta"]["series_note"] and "Clearwater" in _dlhd["meta"]["series_note"] and "monitors continuously" in _dlhd["meta"]["series_note"] and "Panola County GCD" in _dlhd["meta"]["series_note"]
-          and "opaque keys" in _dlhd["meta"]["retention"] and "Clearwater" in _dlhd["meta"]["retention"] and "Panola County's wells under the District's own well ids" in _dlhd["meta"]["retention"] and len(_dlhd["meta"]["districts"]) == 11,
-          f"  the levels store: 7,293 wells across eleven districts (batch 34 adds Clearwater's 117, batch 35 its Lower Trinity table's 29, batch 36 Panola County's 26), {_dlhd['meta']['readings']:,} year rows, 144 roll-ups; the series note and retention name the new sources")
+    check(_dlhd["meta"]["wells"] == len(_dlhd["wells"]) == 7347 and _dlhd["meta"]["readings"] == sum(len(w["series"]) for w in _dlhd["wells"]) and len(_dlhd["rollup"]) == 148 and "Brazos Valley" in _dlhd["meta"]["series_note"]
+          and "Coastal Plains" in _dlhd["meta"]["series_note"] and "Clearwater" in _dlhd["meta"]["series_note"] and "monitors continuously" in _dlhd["meta"]["series_note"] and "Panola County GCD" in _dlhd["meta"]["series_note"] and "Southeast Texas GCD" in _dlhd["meta"]["series_note"]
+          and "opaque keys" in _dlhd["meta"]["retention"] and "Clearwater" in _dlhd["meta"]["retention"] and "Panola County's wells under the District's own well ids" in _dlhd["meta"]["retention"] and "technician column dropped" in _dlhd["meta"]["retention"] and len(_dlhd["meta"]["districts"]) == 12,
+          f"  the levels store: 7,347 wells across twelve districts (batch 34 adds Clearwater's 117, batch 35 its Lower Trinity table's 29, batch 36 Panola County's 26, batch 37 Southeast Texas's 54), {_dlhd['meta']['readings']:,} year rows, 148 roll-ups; the series note and retention name the new sources")
     # Batch 22: Coastal Plains GCD's monitor-well report — the PDF its Well Data page links: monthly depths since 2005 with the report's positions.
     _cps = _dlhd["meta"]["sources"].get("cpgcd_monitor_wells") or {}
     _cpw = [w for w in _dlhd["wells"] if w["district"].startswith("Coastal Plains")]
@@ -10693,6 +10695,59 @@ if os.path.exists(_dlh):
           and _pcN == {"header_found": True, "rows_read": 3, "rows_without_an_identifier": 1, "values_read": 24, "marks": {"M": 1, "N": 1}, "values_unassigned": 1, "tokens_unread": 1, "duplicate_cells": 1, "identifiers_joined_from_two_lines": 1}
           and _bdwl34.pcgcd_parse_table(_cupage(_pcH2 + _pcR), 2021)[1]["header_found"] is False and _bdwl34.pcgcd_parse_table(_cupage(_pcH2 + _pcR), 2021)[0] == {},
           "  pcgcd_parse_table on synthetic boxes: the header of the report's year sets the grid (another year's header ignored), a split id joined from two lines, M and N kept as marks, a value between two cells unassigned, a stray token unread, a duplicate cell counted once, a row of numbers with no id counted and not read; no header, nothing read")
+    # Batch 37: Southeast Texas GCD's spring and fall static levels from its 2019–2025 annual reports — every row read, its arithmetic checked, the technician's name dropped.
+    _ses = _dlhd["meta"]["sources"].get("setgcd_static_levels") or {}
+    _sew = [w for w in _dlhd["wells"] if w["district"].startswith("Southeast Texas")]
+    _seb = {w["key"]: w for w in _sew}
+    check(_ses and _ses["reports_read"] == [f"{y} Annual Report" for y in range(2019, 2026)] and len(_ses["documents"]) == 7 and all(d["text_from"].startswith("the production-report fetcher's cached extract") and d["sha256"] and d["url"].startswith("https://setgcd.org/wp-content/uploads/") for d in _ses["documents"])
+          and [d["rows"] for d in _ses["documents"]] == [100, 99, 99, 94, 93, 99, 97] and [d["readings"] for d in _ses["documents"]] == [99, 99, 99, 94, 93, 97, 97] and all(len(d["seasons"]) == 2 and d["seasons"][0].startswith("Spring") for d in _ses["documents"])
+          and _ses["wells"] == len(_sew) == 54 and _ses["wells_with_a_position"] == sum(1 for w in _sew if w["lat"] is not None) == 54 and _ses["wells_in_the_gwdb"] == 54 and _ses["county_agreement"] == {"report_and_gwdb_agree": 54, "disagree": 0}
+          and _ses["measurements"] == sum(len(w["measurements"]) for w in _sew) == 678 and _ses["readings"] == sum(len(w["series"]) for w in _sew) == 346 and _ses["years"] == [2019, 2025] and _ses["counties"] == ["Hardin", "Jasper", "Newton", "Tyler"] and _ses["aquifers"] == ["Gulf Coast"]
+          and _ses["parse"] == {"rows": 681, "arithmetic_agrees": 681, "arithmetic_disagrees": 0, "technician_names_dropped": 664, "methods": {"E-Line": 523, "Steel Tape": 125, "Pressure Gauge": 12, "TWDB satellite uplink": 12, "E-Line/Steel Tape": 9},
+                                "methods_as_printed_unrecognised": 0, "remarks": 66, "printed_positive_above_land_surface": 14, "duplicate_well_dates": 3, "rows_outside_a_season_block": 0, "dates_printed_outside_the_season_year": 3}
+          and _ses["dropped_fields"] == ["Technician (a staff member's name) — dropped at the row and counted"] and "setgcd.org" in _ses["public_evidence"],
+          f"Southeast Texas GCD: {_ses.get('wells')} monitor wells from the static-level tables in its seven annual reports 2019–2025 ({_ses.get('measurements')} spring and fall readings, 346 well-years), every row's arithmetic agreeing, every well positioned, countied and given its aquifer by the GWDB with the report's county agreeing, 664 technician names dropped, the District's four spellings of TWDB's uplink one method")
+    _se1 = _seb["6148209"]
+    check(_se1["state_well_number"] == "6148209" and _se1["county"] == "Jasper" and _se1["county_from"].endswith("(the report's county column agrees)") and _se1["aquifer"] == "Gulf Coast" and _se1["aquifer_from"].startswith("TWDB GWDB") and abs(_se1["lat"] - 30.3477778) < 1e-6 and _se1["altitude_ft"] == 46.0
+          and _se1["measurements"][0] == {"date": "2019-05-08", "depth_to_water_ft": 201.08, "season": "Spring 2019", "depth_below_measuring_point_ft": 201.08, "measuring_point_height_ft": 0.0, "method": "TWDB satellite uplink", "remark": None}
+          and _se1["series"][0] == {**_se1["series"][0], "year": 2019, "depth_to_water_ft": 200.73, "level_ft_msl": -154.73, "readings": 2, "first": "2019-05-08", "last": "2019-11-18"} and _se1["series"][0]["method"].startswith("the District's spring and fall static levels by ")
+          and len(_se1["series"]) == 7 and all(r["readings"] == 2 for r in _se1["series"])
+          and all(m["depth_to_water_ft"] < 0 and m["method"] == "Pressure Gauge" and "psi" in (m["remark"] or "").lower() for m in _seb["6115205"]["measurements"]) and _seb["6115205"]["measurements"][0]["depth_to_water_ft"] == -40.53
+          and [(w["state_well_number"], m["date"], m["season"]) for w in _sew for m in w["measurements"] if m.get("date_as_printed_outside_the_season_year")] == [("6108101", "2009-05-08", "Spring 2019"), ("6209704", "2009-05-08", "Spring 2019"), ("6209902", "2009-05-07", "Spring 2019")]
+          and all(r["year"] >= 2019 for w in _sew for r in w["series"]) and all(abs((m["depth_below_measuring_point_ft"] - m["measuring_point_height_ft"]) - m["depth_to_water_ft"]) < 0.011 for w in _sew for m in w["measurements"])
+          and all(w["series_kind"].startswith("median of the District's spring and fall static levels") and w["state_well_number_from"] == "the report's 'State Well ID No.' column" for w in _sew)
+          and not _re.search(r"Martin|Technician", json.dumps([w["measurements"] for w in _sew])) and not any("technician" in json.dumps(w).lower() for w in _sew),
+          "  well 6148209 (Jasper, Gulf Coast, 46 ft by the GWDB): 14 readings 2019–2025, its first by TWDB's satellite uplink, 2019's median over spring and fall and its elevation from the GWDB's land surface; the flowing well 6115205 read by pressure gauge carried as a negative depth with the psi in its remark; the three dates printed 2009 under Spring 2019 flagged and counted in 2019; every reading's arithmetic holding; no technician's name anywhere")
+    _seq = [r for r in _dlhd["rollup"] if r["district"].startswith("Southeast Texas")]
+    check([(r["county"], r["aquifer"], r["wells"], r["median_change_in_depth_to_water_ft"], r["wells_deeper"], r["wells_shallower"], r["span"]) for r in _seq]
+          == [("Hardin", "Gulf Coast", 8, 1.43, 6, 2, "2019–2025"), ("Jasper", "Gulf Coast", 25, 1.48, 21, 4, "2019–2025"), ("Newton", "Gulf Coast", 11, 0.67, 10, 0, "2019–2025"), ("Tyler", "Gulf Coast", 10, 2.77, 9, 1, "2019–2025")]
+          and _dlv.county_rollups("Southeast Texas Groundwater Conservation District", "Jasper") == [],
+          f"  the four county roll-ups over the District's Gulf Coast wells 2019–2025 (Jasper 25 wells, +1.5 ft; Tyler 10, +2.8 ft), reached through the nearest-well path, not the county clause: {[(r['county'], r['wells']) for r in _seq]}")
+    _sec = _dlv.clause(_se1["lat"] + 0.01, _se1["lon"])
+    check(_sec.startswith("; Southeast Texas GCD's own spring-and-fall-read monitor well 6148209 (Gulf Coast), 0.7 mi away, read depth to water 200.7 ft in 2019 (the median of its 2 static levels that year, spring and fall) and 192.0 ft in 2025 (the median of its 2 static levels that year, spring and fall) — the water table there rose 8.8 ft between those two years; across the District's 25 Gulf Coast wells in Jasper County the median change 2019–2025 is +1.5 ft of depth to water (21 deeper, 4 shallower)")
+          and _sec.endswith("A year's median is the middle of that well's spring and fall static levels as the District's annual report prints them (depth below land surface from the measuring point and its height), not a measurement on a named day — not the water table under this parcel, not a yield and not a pumping figure"),
+          f"  a Jasper County point: the District's well by its state well number, its first and last year medians over spring and fall, the county roll-up, and the median explained as the report's seasonal static levels: {_sec[:110]}")
+    # Batch 37 fixture: the static-level table parser on synthetic report text — two season blocks, a numbered row, a technician's name glued to a remark, a flowing well printed positive, a row whose arithmetic disagrees, a duplicate well-date, a date printed outside the season year, TWDB's uplink under two spellings, a row before any season heading.
+    _set = ("6100000   Jasper   1/1/2020     -1.00    0.00       -1.00        E-Line                           Pat Example\n"
+            "                              SPRING 2020\n"
+            "State Well ID No. County Date Current Depth from MP MP Current Depth from Land Surface Method Remarks Technician\n"
+            "12 6100001   Jasper   5/1/2020     -20.50    1.50      -19.00        E-Line                           Pat Example\n"
+            "6100002   Newton   5/2/2020      36.96    3.00       39.96   Pressure Gauge     16.00 psi         Pat Example\n"
+            "6100003   Tyler    5/3/2009     -10.00    1.00       -9.00   Steel Tape         well runningPat Example\n"
+            "6100004   Hardin   5/4/2020     -30.00    1.00      -28.00   TWDB Sat. Link                       Pat Example\n"
+            "                              FALL 2020\n"
+            "6100001   Jasper   11/1/2020    -21.50    1.50      -20.00        Eline                            Pat Example\n"
+            "6100001   Jasper   11/1/2020    -21.50    1.50      -20.00        Eline                            Pat Example\n"
+            "6100004   Hardin   11/4/2020    -31.00    1.00      -30.00   TWDB Uplink        Satellite uplink is down\n")
+    _seR, _seN = _bdwl34.setgcd_parse(_set)
+    check([(r["state_well_number"], r["date"], r["season"], r["year"], r["depth_to_water_ft"], r["method"], r["remark"]) for r in _seR]
+          == [("6100001", "2020-05-01", "Spring 2020", 2020, 19.0, "E-Line", None), ("6100002", "2020-05-02", "Spring 2020", 2020, -39.96, "Pressure Gauge", "16.00 psi"), ("6100003", "2009-05-03", "Spring 2020", 2020, 9.0, "Steel Tape", "well running"),
+              ("6100004", "2020-05-04", "Spring 2020", 2020, 28.0, "TWDB satellite uplink", None), ("6100001", "2020-11-01", "Fall 2020", 2020, 20.0, "E-Line", None), ("6100004", "2020-11-04", "Fall 2020", 2020, 30.0, "TWDB satellite uplink", "Satellite uplink is down")]
+          and _seR[2].get("date_as_printed_outside_the_season_year") is True and not any(r.get("date_as_printed_outside_the_season_year") for r in _seR if r["state_well_number"] != "6100003")
+          and _seN == {"season_blocks": 2, "rows": 7, "rows_outside_a_season_block": 1, "arithmetic_agrees": 6, "arithmetic_disagrees": 1, "technician_names_dropped": 6, "methods": {"E-Line": 3, "Pressure Gauge": 1, "Steel Tape": 1, "TWDB satellite uplink": 2},
+                       "methods_as_printed_unrecognised": 0, "remarks": 3, "printed_positive_above_land_surface": 1, "duplicate_well_dates": 1, "dates_printed_outside_the_season_year": 1}
+          and "Pat Example" not in json.dumps(_seR) and "Example" not in json.dumps(_seR),
+          "  setgcd_parse on synthetic text: rows under their season blocks (a row before any heading counted and not read), a row number ignored, the flowing well's positive head carried negative with its psi, the glued name stripped from a remark, a 2009 date under Spring 2020 kept and flagged, TWDB's uplink under two spellings one method, a duplicate counted once, the arithmetic disagreement counted, no name in the output")
 # ---------------------------------------------------------------- district well registers and monitoring networks: three publications named for what they are
 print("\ndistrict well registers: Middle Pecos's own register decoded by its own layers, a consultant's subset and a DRAFT network named as such, owners dropped, confidential rows counted")
 import districtregisters as _drg

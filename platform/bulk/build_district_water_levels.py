@@ -1943,6 +1943,203 @@ def pcgcd() -> tuple[list[dict], dict]:
     return wells_out, meta
 
 
+# ---------------------------------------------------------------- Southeast Texas GCD: the spring and fall static levels each annual report tabulates
+SETGCD = "Southeast Texas Groundwater Conservation District"
+SETGCD_PAGE = "https://setgcd.org/reports/"
+SETGCD_REGISTRY = os.path.join(ROOT, "data", "water", "production_report_docs.json")   # the production-report fetcher's registry (batch 7): each report's url, sha256, pages and cached text
+SETGCD_RAW = os.path.join(ROOT, "data", "water", "raw", "setgcd")
+_SET_SEASON = re.compile(r"\b(SPRING|FALL)\s+(20\d\d)\b")
+_SET_ROW = re.compile(r"^\s*(?:(\d{1,3})\s+)?(\d{7})\s+([A-Za-z ]+?)\s+(\d{1,2}/\d{1,2}/\d{4})\s+(-?\d+\.\d+)\s+(-?\d+\.\d+)\s+(-?\d+\.\d+)[ \t]*(.*)$", re.M)
+_SET_NAME = re.compile(r"^[A-Z][a-z]+(?: [A-Z]\.?)?(?: [A-Z][a-z]+)+$")     # a technician's name as the table prints it: two or more capitalised words
+SETGCD_METHODS = {"E-Line": "E-Line", "Eline": "E-Line", "E-line": "E-Line", "Steel Tape": "Steel Tape", "Pressure Gauge": "Pressure Gauge",
+                  "E-Line/Steel Tape": "E-Line/Steel Tape", "E-Line-Steel Tape": "E-Line/Steel Tape", "E-Line & Steel Tape": "E-Line/Steel Tape",
+                  "TWDB Satellite": "TWDB satellite uplink", "TWDB Sat. Link": "TWDB satellite uplink", "TWDB Uplink": "TWDB satellite uplink", "TWDB Satelite uplink": "TWDB satellite uplink"}
+_SET_GLUED_NAME = re.compile(r"(?<=[a-z0-9.)])([A-Z][a-z]+(?: [A-Z]\.?)? [A-Z][a-z]+)$")   # a technician's name printed hard against a remark's last word
+SETGCD_ARITHMETIC_TOLERANCE_FT = 0.011
+
+
+def setgcd_documents() -> list[tuple[dict, str]]:
+    """The District's annual reports as the production-report fetcher registered them (url, sha256, pages, the cached
+    text extract), oldest first; a report whose text extract is absent is fetched from the same url into SETGCD_RAW,
+    hashed and extracted with pdftotext -layout."""
+    import hashlib  # noqa: PLC0415
+    import subprocess  # noqa: PLC0415
+    with open(SETGCD_REGISTRY, encoding="utf-8") as fh:
+        reg = json.load(fh)
+    docs = [d for d in reg.get("documents", []) if str(d.get("district", "")).startswith("Southeast Texas") and re.search(r"Annual Report", d.get("label") or "")]
+    out = []
+    for d in sorted(docs, key=lambda x: (x.get("label") or "", x.get("url") or "")):
+        path = os.path.join(ROOT, d["text_path"]) if d.get("text_path") else None
+        rec = {"label": d.get("label"), "url": d["url"], "sha256": d.get("sha256"), "pages": int(d["pages"]) if str(d.get("pages") or "").isdigit() else d.get("pages"),
+               "bytes": d.get("bytes"), "doc_id": d.get("doc_id"), "registered": d.get("retrieved"), "text_from": "the production-report fetcher's cached extract (pdftotext -layout)"}
+        if path and os.path.exists(path):
+            with open(path, encoding="utf-8", errors="replace") as fh:
+                out.append((rec, fh.read()))
+            continue
+        os.makedirs(SETGCD_RAW, exist_ok=True)
+        pdf = os.path.join(SETGCD_RAW, f"{d.get('doc_id') or hashlib.sha256(d['url'].encode()).hexdigest()[:10]}.pdf")
+        if not (os.path.exists(pdf) and os.path.getsize(pdf) > 0):
+            blob = _get(d["url"])
+            with open(pdf + ".part", "wb") as fh:
+                fh.write(blob)
+            os.replace(pdf + ".part", pdf)
+        with open(pdf, "rb") as fh:
+            sha = hashlib.sha256(fh.read()).hexdigest()
+        txt = pdf[:-4] + ".txt"
+        if not os.path.exists(txt):
+            subprocess.run(["pdftotext", "-layout", pdf, txt], check=True, timeout=600)
+        with open(txt, encoding="utf-8", errors="replace") as fh:
+            text = fh.read()
+        rec.update({"text_from": "fetched now (the registry's extract was absent) and extracted with pdftotext -layout", "sha256_now": sha, "same_document_as_registered": sha == d.get("sha256")})
+        out.append((rec, text))
+    return out
+
+
+def setgcd_parse(text: str) -> tuple[list[dict], dict]:
+    """The static-level tables in one report's layout text: a 'SPRING YYYY' or 'FALL YYYY' heading opens a block, and
+    each row under it is 'state well number, county, date, depth from the measuring point, the measuring point's height,
+    depth from land surface, method, remarks, technician' (an optional row number before the state well number). Depth is
+    printed negative below land surface, so depth to water is its negation; the row's arithmetic (land = depth from MP +
+    MP height) is checked and counted; the method word is normalised where it is one of the table's spellings; the
+    technician's name (the last cell, two or more capitalised words) is dropped and counted; a remark between them is
+    kept. Returns the readings and the counts."""
+    counts = {"season_blocks": 0, "rows": 0, "rows_outside_a_season_block": 0, "arithmetic_agrees": 0, "arithmetic_disagrees": 0, "technician_names_dropped": 0,
+              "methods": {}, "methods_as_printed_unrecognised": 0, "remarks": 0, "printed_positive_above_land_surface": 0, "duplicate_well_dates": 0, "dates_printed_outside_the_season_year": 0}
+    blocks = [(m.start(), m.group(1).title(), int(m.group(2))) for m in _SET_SEASON.finditer(text)]
+    counts["season_blocks"] = len(blocks)
+    seen: set[tuple[str, str]] = set()
+    out: list[dict] = []
+    for m in _SET_ROW.finditer(text):
+        season = next(((s, y) for pos, s, y in reversed(blocks) if pos < m.start()), None)
+        if season is None:
+            counts["rows_outside_a_season_block"] += 1
+            continue
+        counts["rows"] += 1
+        swn, county = m.group(2), m.group(3).strip()
+        mo, dd, yy = (int(x) for x in m.group(4).split("/"))
+        date = _dt.date(yy, mo, dd).isoformat()
+        d_mp, mp_h, d_land = float(m.group(5)), float(m.group(6)), float(m.group(7))
+        if abs((d_mp + mp_h) - d_land) <= SETGCD_ARITHMETIC_TOLERANCE_FT:
+            counts["arithmetic_agrees"] += 1
+        else:
+            counts["arithmetic_disagrees"] += 1
+        parts = [p.strip() for p in re.split(r"\s{2,}", m.group(8).strip()) if p.strip()]
+        technician = None
+        if parts and _SET_NAME.match(parts[-1]) and parts[-1] not in SETGCD_METHODS:
+            technician = parts.pop()
+            counts["technician_names_dropped"] += 1
+        elif parts and _SET_GLUED_NAME.search(parts[-1]):
+            technician = _SET_GLUED_NAME.search(parts[-1]).group(1)   # type: ignore[union-attr]
+            parts[-1] = parts[-1][: -len(technician)].rstrip()
+            counts["technician_names_dropped"] += 1
+        season_year = season[1]
+        if yy != season_year:
+            counts["dates_printed_outside_the_season_year"] += 1
+        method_printed = parts[0] if parts else ""
+        method = SETGCD_METHODS.get(method_printed)
+        if method is None:
+            if method_printed:
+                counts["methods_as_printed_unrecognised"] += 1
+            method = method_printed or None
+        counts["methods"][method or "(none)"] = counts["methods"].get(method or "(none)", 0) + 1
+        remark = " ".join(parts[1:]) or None
+        if remark:
+            counts["remarks"] += 1
+        if d_land > 0:
+            counts["printed_positive_above_land_surface"] += 1
+        if (swn, date) in seen:
+            counts["duplicate_well_dates"] += 1
+            continue
+        seen.add((swn, date))
+        out.append({"state_well_number": swn, "county_as_printed": county, "date": date, "season": f"{season[0]} {season[1]}", "year": season_year, "depth_to_water_ft": round(-d_land, 2),
+                    "depth_below_measuring_point_ft": round(-d_mp, 2), "measuring_point_height_ft": round(mp_h, 2), "method": method, "remark": remark,
+                    **({"date_as_printed_outside_the_season_year": True} if yy != season_year else {})})
+    return out, counts
+
+
+def setgcd() -> tuple[list[dict], dict]:
+    """Southeast Texas GCD (Jasper, Newton, Tyler and Hardin counties) prints in each annual report the static water
+    levels its staff read at its monitor wells each spring and fall — under TWDB state well numbers, with the county, the
+    date, the depth from the measuring point, the point's height and the depth from land surface, the method and a
+    remark. Every row of every report is read; positions, county, aquifer and land elevation come from the GWDB by state
+    well number; a year row is the median of the year's readings with the count."""
+    docs = setgcd_documents()
+    readings: list[dict] = []
+    per_doc = []
+    total = {"rows": 0, "arithmetic_agrees": 0, "arithmetic_disagrees": 0, "technician_names_dropped": 0, "methods": {}, "methods_as_printed_unrecognised": 0, "remarks": 0,
+             "printed_positive_above_land_surface": 0, "duplicate_well_dates": 0, "rows_outside_a_season_block": 0, "dates_printed_outside_the_season_year": 0}
+    for rec, text in docs:
+        rows, counts = setgcd_parse(text)
+        rec = {**rec, "parse": counts, "seasons": sorted({r["season"] for r in rows}, key=lambda s: (int(s.split()[1]), s.split()[0] != "Spring")), "rows": counts["rows"], "readings": len(rows)}
+        per_doc.append(rec)
+        readings.extend(rows)
+        for k in total:
+            if k == "methods":
+                for mth, n in counts["methods"].items():
+                    total["methods"][mth] = total["methods"].get(mth, 0) + n
+            else:
+                total[k] += counts[k]
+    gwdb = {}
+    try:
+        import pyarrow.parquet as pq  # noqa: PLC0415
+        t = pq.read_table(os.path.join(ROOT, "data", "gwdb", "wells.parquet"), columns=["well", "lat", "lon", "land_elev_ft", "county", "aquifer"])
+        gwdb = {r["well"]: r for r in t.to_pylist()}
+    except Exception:  # noqa: BLE001
+        gwdb = {}
+    by_well: dict[str, list[dict]] = {}
+    for r in readings:
+        by_well.setdefault(r["state_well_number"], []).append(r)
+    wells_out = []
+    years_all: list[int] = []
+    county_agree = county_disagree = 0
+    for swn, rows in sorted(by_well.items()):
+        rows.sort(key=lambda r: r["date"])
+        g = gwdb.get(swn) or {}
+        printed = {r["county_as_printed"] for r in rows}
+        if g.get("county"):
+            if printed == {g["county"]}:
+                county_agree += 1
+            else:
+                county_disagree += 1
+        by_year: dict[int, list[dict]] = {}
+        for r in rows:
+            by_year.setdefault(r["year"], []).append(r)   # the season block's year, not the printed date's (one 2019 row is printed 2009)
+        series = []
+        for y, lst in sorted(by_year.items()):
+            med = round(_median([r["depth_to_water_ft"] for r in lst]), 2)
+            methods = sorted({r["method"] for r in lst if r["method"]})
+            series.append({"year": y, "depth_to_water_ft": med, "level_ft_msl": round(g["land_elev_ft"] - med, 2) if g.get("land_elev_ft") is not None else None, "readings": len(lst),
+                           "first": lst[0]["date"], "last": lst[-1]["date"], "saturated_thickness_ft": None,
+                           "method": "the District's " + " and ".join(r["season"].split()[0].lower() for r in lst) + " static level" + ("s" if len(lst) > 1 else "") + (" by " + " / ".join(methods) if methods else ""),
+                           "water_use": None, "remark": "; ".join(r["remark"] for r in lst if r["remark"]) or None})
+        years_all.extend(by_year)
+        rows.sort(key=lambda r: (r["year"], r["date"]))
+        wells_out.append({"district": SETGCD, "state_well_number": swn, "key": swn, "state_well_number_from": "the report's 'State Well ID No.' column", "label": None,
+                          "county": g.get("county") or sorted(printed)[0], "county_from": "TWDB GWDB, by state well number (the report's county column agrees)" if g.get("county") and printed == {g["county"]} else ("TWDB GWDB, by state well number (the report prints " + "/".join(sorted(printed)) + ")" if g.get("county") else "the report's county column"),
+                          "aquifer": g.get("aquifer") or "not stated", "aquifer_from": "TWDB GWDB, by state well number (the report names none)" if g.get("aquifer") else "the report names none and the GWDB has no row",
+                          "lat": g.get("lat"), "lon": g.get("lon"), "coordinates": "TWDB GWDB, by state well number" if g.get("lat") is not None else "none printed and none in the GWDB",
+                          "altitude_ft": g.get("land_elev_ft"), "base_of_aquifer_depth_ft": None, "measuring_point_ft": None, "well_depth_ft": None,
+                          "series_kind": "median of the District's spring and fall static levels (depth below land surface from the report's depth-from-measuring-point and measuring-point-height columns, printed negative below land surface; a flowing well's head above land surface is printed positive and carried as a negative depth)",
+                          "series": series,
+                          "measurements": [{"date": r["date"], "depth_to_water_ft": r["depth_to_water_ft"], "season": r["season"], "depth_below_measuring_point_ft": r["depth_below_measuring_point_ft"],
+                                            "measuring_point_height_ft": r["measuring_point_height_ft"], "method": r["method"], "remark": r["remark"],
+                                            **({"date_as_printed_outside_the_season_year": True} if r.get("date_as_printed_outside_the_season_year") else {})} for r in rows]})
+    meta = {"service": f"{SETGCD_PAGE} — each year's annual report (PDF), its 'SPRING YYYY' and 'FALL YYYY' static-level tables", "documents": per_doc, "reports_read": sorted(d["label"] for d in per_doc),
+            "parse": total, "wells": len(wells_out), "wells_with_a_position": sum(1 for w in wells_out if w["lat"] is not None), "wells_in_the_gwdb": sum(1 for w in wells_out if gwdb.get(w["state_well_number"])),
+            "county_agreement": {"report_and_gwdb_agree": county_agree, "disagree": county_disagree},
+            "readings": sum(len(w["series"]) for w in wells_out), "measurements": sum(len(w["measurements"]) for w in wells_out),
+            "years": [min(years_all), max(years_all)] if years_all else None, "counties": sorted({w["county"] for w in wells_out}),
+            "aquifers": sorted({w["aquifer"] for w in wells_out}),
+            "public_evidence": "the District's own website (setgcd.org/reports/) links each year's annual report; the 2019 and 2024 reports are the files the same site served when the production-report fetcher read it; read without login",
+            "dropped_fields": ["Technician (a staff member's name) — dropped at the row and counted"],
+            "measurement": "depth to water in feet below land surface, from the report's 'Current Depth from Land Surface' column (printed negative below land surface, so negated; a flowing well read by pressure gauge prints a positive head — the gauge's psi converted to feet by the District, the psi kept in the remark — and is carried as a negative depth); "
+                           "a reading whose printed date falls outside its season block's year (one, printed 2009 under Spring 2019) is kept as printed, flagged, and counted in the block's year; a method the District prints in several spellings for TWDB's satellite-uplink recorders is carried as one; "
+                           "the depth from the measuring point and the point's height are kept per reading and their arithmetic checked on every row; the method as the table prints it (E-Line, Steel Tape, Pressure Gauge, a combination) and any remark are kept; "
+                           "a year row is the median of the year's readings (spring and fall) with the count",
+            "county": "TWDB GWDB's county for the state well number, checked against the report's county column"}
+    return wells_out, meta
+
+
 def build(only: str | None = None) -> dict:
     wells, parts = [], {}
     held = {}
@@ -2032,6 +2229,13 @@ def build(only: str | None = None) -> dict:
     elif held:
         wells.extend(x for x in held["wells"] if x["district"].startswith("Panola"))
         parts.update({k: v for k, v in held["meta"]["sources"].items() if k.startswith("pcgcd")})
+    if not only or only == "setgcd":
+        w, m = setgcd()
+        wells.extend(w)
+        parts["setgcd_static_levels"] = m
+    elif held:
+        wells.extend(x for x in held["wells"] if x["district"].startswith("Southeast Texas"))
+        parts.update({k: v for k, v in held["meta"]["sources"].items() if k.startswith("setgcd")})
     # County × aquifer roll-up of the change over each well's own span.
     roll: dict[str, dict] = {}
     for w in wells:
@@ -2055,19 +2259,19 @@ def build(only: str | None = None) -> dict:
     rollup.sort(key=lambda r: (r["district"], r["county"] or "", r["aquifer"]))
     meta = {"version": "district-water-levels-1", "built": _dt.date.today().isoformat(), "retrieved": _dt.date.today().isoformat(),
             "sources": parts, "wells": len(wells), "districts": sorted({w["district"] for w in wells}),
-            "series_note": "HPWD, SPUWCD and PGCD rows are one reading a year (HPWD's in winter, its years before 2016 from the history table behind its public map, marked as such; PGCD states no month); Middle Pecos rows are a calendar year's median of near-daily telemetry, with the count and dates; Mid-East Texas rows are dated field readings (most wells one, filed by the driller at completion), a year's median where a year has several, with the measurer and method words; Hickory rows are one reading a year from the District's own layers (spring or fall, the method not stated); Headwaters rows are the year's median of the District's monthly static levels from its history sheets (readings counted, depth from the sheet's surface elevation) with the current month from its monthly table; Brazos Valley rows are a year's median of the District's dated field readings from its 2020–21 workbook and its 2022–2025 dashboard screenshots (OCR'd, checked against the workbook), every dated reading kept under measurements, no position published; Coastal Plains rows are a year's median of the monthly depths the District's own monitor-well report prints (2005 onward, with the report's positions, casing, depth and slotting), every dated reading kept under measurements — Clearwater UWCD's rows are year medians of the readings its annual report tabulates (quarterly, monthly at some wells, daily at the wells it or TWDB monitors continuously), every dated reading kept; Panola County GCD's rows are year medians of the monthly depths its annual reports' tables print (2017, 2023 and 2024 read from the text layer; the other years' tables printed as pictures, a scan or without identifiers and refused), every monthly reading kept and dated to its month",
+            "series_note": "HPWD, SPUWCD and PGCD rows are one reading a year (HPWD's in winter, its years before 2016 from the history table behind its public map, marked as such; PGCD states no month); Middle Pecos rows are a calendar year's median of near-daily telemetry, with the count and dates; Mid-East Texas rows are dated field readings (most wells one, filed by the driller at completion), a year's median where a year has several, with the measurer and method words; Hickory rows are one reading a year from the District's own layers (spring or fall, the method not stated); Headwaters rows are the year's median of the District's monthly static levels from its history sheets (readings counted, depth from the sheet's surface elevation) with the current month from its monthly table; Brazos Valley rows are a year's median of the District's dated field readings from its 2020–21 workbook and its 2022–2025 dashboard screenshots (OCR'd, checked against the workbook), every dated reading kept under measurements, no position published; Coastal Plains rows are a year's median of the monthly depths the District's own monitor-well report prints (2005 onward, with the report's positions, casing, depth and slotting), every dated reading kept under measurements — Clearwater UWCD's rows are year medians of the readings its annual report tabulates (quarterly, monthly at some wells, daily at the wells it or TWDB monitors continuously), every dated reading kept; Panola County GCD's rows are year medians of the monthly depths its annual reports' tables print (2017, 2023 and 2024 read from the text layer; the other years' tables printed as pictures, a scan or without identifiers and refused), every monthly reading kept and dated to its month; Southeast Texas GCD's rows are year medians of the spring and fall static levels its annual reports tabulate (2019–2025, depth below land surface from the measuring point and its height, the method kept), every dated reading kept",
             "readings": sum(len(w["series"]) for w in wells),
             "is_not": "a measured water level at one well on one day a year — not a yield, not pumping, not a permit, and a change at a "
                       "well is not a change at any parcel; the county roll-up is a median over the District's own wells",
             "retention": "state well numbers are TWDB's public keys and are kept; district well ids, permit numbers, owners, measurers' names and comment "
-                         "fields are dropped at the row (Brazos Valley's wells stand under opaque keys; Clearwater's unnumbered columns under their table position, its report's owner names never read; Panola County's wells under the District's own well ids, which its table prints in place of any name)",
+                         "fields are dropped at the row (Brazos Valley's wells stand under opaque keys; Clearwater's unnumbered columns under their table position, its report's owner names never read; Panola County's wells under the District's own well ids, which its table prints in place of any name; Southeast Texas's technician column dropped at the row)",
             "access": "public ArcGIS REST services, a public item, and the PDFs, workbook and screenshot zips a district's own website links, read without login; counts checked against the service's own count where one is served"}
     return {"meta": meta, "rollup": rollup, "wells": wells}
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--only", choices=["hpwd", "spuwcd", "mpgcd", "pgcd", "metgcd", "hickory", "hgcd", "bvgcd", "cpgcd", "cuwcd", "pcgcd"])
+    ap.add_argument("--only", choices=["hpwd", "spuwcd", "mpgcd", "pgcd", "metgcd", "hickory", "hgcd", "bvgcd", "cpgcd", "cuwcd", "pcgcd", "setgcd"])
     ap.add_argument("--out", default=OUT)
     a = ap.parse_args()
     d = build(a.only)

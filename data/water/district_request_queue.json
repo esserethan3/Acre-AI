@@ -4,10 +4,10 @@
   "built": "2026-09-22",
   "requests": 64,
   "by_readiness": {
-   "NARROWED": 16,
+   "NARROWED": 17,
    "NEEDS_CONTACT_ROUTE": 6,
    "NEEDS_HUMAN_LOOK_FIRST": 15,
-   "READY_TO_SEND": 27
+   "READY_TO_SEND": 26
   },
   "sent": 0,
   "template": "records_requests/water/district_permit_register_request_TEMPLATE.txt",
@@ -487,8 +487,8 @@
   {
    "district": "Gonzales County Underground Water Conservation District",
    "finding": "REACHED_NO_PERMIT_RECORD",
-   "readiness": "READY_TO_SEND",
-   "why": "the District's site answered HTTP 200 on 2026-09-22 and showed no permit list or production report within 1 pages",
+   "readiness": "NARROWED",
+   "why": "part of the ask is already held from a public service; the letter asks only for the remainder",
    "website": "http://www.gcuwcd.org/",
    "read_on": "2026-09-22",
    "counties_by_boundary": [
@@ -498,8 +498,8 @@
     "Karnes",
     "Wilson"
    ],
-   "already_held": "",
-   "ask": "the permit register and five years of reported production (the template's two records)",
+   "already_held": "the District's well register (5,960 wells, 4 confidential rows counted and not carried) from the public well layer it publishes through its dashboard vendor (loaded by the District's public map page gcuwcd.halff.com/Map/Public (its 'Wells For Search' layer, 5,964 rows), which the District's own website (gcuwcd.org) links — the link was found on a re-probe on 2026-09-22; the service's 'Wells with Water Levels' (16,438) and 'Wells with Water Quality' (3,590) layers carry positions and ids only, no readings, and are not read)",
+   "ask": "the permit register with permitted annual volume where the District keeps one, and reported production if any is collected — neither is on the public layer",
    "letter": "records_requests/water/districts/gonzales_county_underground_water_conservation_district_permit_register_request.txt",
    "contact_route": [
     "http://www.gcuwcd.org/",

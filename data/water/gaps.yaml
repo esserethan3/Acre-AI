@@ -118,13 +118,13 @@ datasets:
       web map, Barton Springs/EACD's 82-site monitoring network from the map its website embeds and its
       353 ACTIVE PERMITTED wells from the daily file its own well-data application publishes (which wells
       hold a current permit and of what class, never a volume),
-      twenty-three districts' registers on the Halff GMS server
+      twenty-four districts' registers on the Halff GMS server (Gonzales County UWCD's added on 2026-09-22 when its website was found to link a public map page)
       (gisservices.halff.com), each read only where the district's own public map page loads the service
       or the district labelled it Public, plus a consultant's 105-point subset of Prairielands' register and
       Kinney County GCD's DRAFT monitoring network, each named for what it is. Owners, addresses, parcel
       ids and district well ids are dropped at the row; Confidential rows are counted, not carried. What
       remains is the districts on no public host: about seventy authorities publish no register at all,
-      and five services on the same host (Brazos Valley, Gonzales, Hemphill, Presidio, the GMA 4
+      and four services on the same host (Brazos Valley, Hemphill, Presidio, the GMA 4
       compilation) have no public page and no Public label and are listed as not read.
     next: >
       Ask the districts on no public host through the request queue (their letters now ask for the

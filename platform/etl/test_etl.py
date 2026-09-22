@@ -9800,9 +9800,25 @@ if os.path.exists(_drp):
     check(sum(1 for w in _drw if w.get("county_by_position")) > 20000 and all(w.get("county") for w in _drw if w.get("county_by_position"))
           and _drs["panola"]["county_filled_by_position"] == _drs["panola"]["wells_carried"] and _drs["middle_trinity"]["county_filled_by_position"] == 0,
           "  a row with no county filed is placed by position and flagged; Panola's public layer files none, Middle Trinity's files every one")
-    check(set(_drm["not_read"]) >= {"Brazos Valley Groundwater Conservation District", "Gonzales County Underground Water Conservation District", "Hemphill County Underground Water Conservation District",
-                                    "Presidio County Underground Water Conservation District"} and all("no public page" in v or "no dashboard" in v or "not a district's publication" in v for v in _drm["not_read"].values()),
+    check(set(_drm["not_read"]) >= {"Brazos Valley Groundwater Conservation District", "Hemphill County Underground Water Conservation District",
+                                    "Presidio County Underground Water Conservation District"} and "Gonzales County Underground Water Conservation District" not in _drm["not_read"] and all("no public page" in v or "no dashboard" in v or "not a district's publication" in v for v in _drm["not_read"].values()),
           "  the services on the same host with no public page or Public label are listed as not read, with the reason")
+    # Batch 17: Gonzales County UWCD — its website now links a public map page, so its register is read like the other Halff-hosted districts.
+    from collections import Counter as _Ctr
+    _gz = [w for w in _drw if w["district"].startswith("Gonzales County")]
+    _gzs = _drs.get("gonzales") or {}
+    _gzk = set()
+    for w in _gz:
+        _gzk.update(w.keys())
+    check(_gzs and len(_gz) == _gzs["wells_carried"] == 5960 and _gzs["service_count"] == 5964 and "gcuwcd.halff.com/Map/Public" in _gzs["public_evidence"] and "gcuwcd.org" in _gzs["public_evidence"]
+          and not _gzk & {"Owner", "OwnerId", "Operator", "OperatorId", "Driller", "DrillerId", "Address", "ParcelId", "WellName", "PropertyAreaAc", "DistanceNearestPropLine"}
+          and _Ctr(w.get("county") for w in _gz).most_common(1)[0][0] == "Gonzales" and sum(1 for w in _gz if w.get("use")) > 4000 and sum(1 for w in _gz if w.get("aquifer")) > 3000
+          and isinstance(_gzs["confidential_rows_counted_not_carried"], int) and _gzs["confidential_rows_counted_not_carried"] + len(_gz) == 5964 and "no readings" in _gzs["public_evidence"]
+          and "other non-state values printed" in " ".join(_gzs["state_well_number_notes"]) and len(_gzs["state_well_number_notes"]) <= 13,
+          f"  Gonzales County UWCD's register from the map page its website now links: {len(_gz):,} rows equal to the layer's count, owner, operator, driller, address and parcel fields dropped, the water-level and quality layers said to carry no readings")
+    _gzc = _drg.clause(29.50, -97.45)
+    check("Gonzales County UWCD's own well register (the public well layer it publishes through its dashboard vendor, read 2026-" in _gzc and "across the whole of Gonzales County" in _gzc and "never how much" in _gzc,
+          "  a Gonzales point: the District's register within a mile and the county's roll-up")
     _drc4 = _drg.clause(32.22, -98.20)
     check("Middle Trinity GCD's own well register (the public well layer it publishes through its dashboard vendor" in _drc4 and "wells within 1 mi" in _drc4 and "across the whole of Erath County" in _drc4,
           "  a Stephenville point: Middle Trinity's register within a mile and Erath County's whole register")

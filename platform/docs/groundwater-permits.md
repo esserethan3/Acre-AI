@@ -843,6 +843,47 @@ positions (5663305 at the District's own GPS, 5664711 from the GWDB,
 Trinity rows, and the reader on a fixture sheet carrying each of the
 five faults.
 
+## Three more districts' rainfall tables: Hickory UWCD, South Plains UWCD, Glasscock GCD (2026-09-22, later still)
+
+A crawl of the 101 district websites for rainfall links found four; Cow
+Creek's was read first (below) and the other three now. Hickory UWCD's
+Rainfall page links two PDF tables — 'Rainfall Records for McCulloch
+County from 1888 to 2020' (which runs to 2025; 137 years, 17 months printed
+'Trace', the District's own Maximum/Minimum/Average rows kept as printed)
+and a San Saba County table (file 'SANSABA100YEARS', 1917–2024, 108 years);
+neither names a station. South Plains UWCD's Rainfall Monitoring page links
+'Historic Rainfall Data' — 'Rainfall Record--Brownfield, TX', 'Source:
+National Weather Service', 1916–2025: 'T' marks a trace (14 months, kept
+as 0.00 in and listed, never a blank), 1922 is printed 'NO RECORD AVAILABLE
+FOR 1922' and kept as a note row, and the District's printed annuals for
+2022 and 2023 differ from the sum of their months (both kept). Glasscock
+GCD's Rainfall Data page links 'Historical rainfall Data 1912-2018' — a
+spreadsheet printed across page pairs (January–August on the left pages,
+September–December and the total on the right), read from pdftotext's
+word boxes: the right half of each row found at the same height, columns
+by the right-edge clusters of the page's numbers; rows the document stars
+are '*AVERAGE RAINFALL FROM DISTRICT RAIN GAUGE NETWORK' (1996 on) and the
+rest a single record the document does not name; 'NO RAIN DATA FOR BLANK
+AREAS' (15 years with a blank month, left out of the statistics); May
+2013 prints '2021', kept as printed and the year left out as implausible;
+1996–1998 are printed twice, once under each source, kept under each.
+`build_district_rainfall.py` gains the two layouts (parse_rows,
+parse_split_columns); traces are explicit everywhere ('T' or 'Trace'),
+and the statistics run over usable years overall and per source. The
+store: 4 districts, 5 counties, 599 year rows. The rainfall line for a
+Terry County parcel: "South Plains UWCD's own rainfall table for Terry
+County (the 'Historic Rainfall Data' PDF its website publishes, headed
+'Rainfall Record--Brownfield, TX', read 2026-09-22) runs 1916–2025 from the
+National Weather Service's record at Brownfield, as the District's own
+header says … 2025 totalled 12.80 in against a median of 16.72 in over 109
+usable years (1916–2025); the driest year on the table 2011 (4.84 in) and
+the wettest 2004 (37.35 in); the table's own gaps: 1 year printed with a
+note instead of figures (1922: 'NO RECORD AVAILABLE FOR 1922'); 14 months
+printed as a trace (rain too little to measure, counted as 0.00 in) …".
+Not read: Glasscock's per-year rainfall calendars (2016–2021), which list
+the District's gauges by their observers' names; South Plains' '2026
+Totals', a scanned image.
+
 ## Cow Creek GCD: its annual report's pumped-versus-permitted figures and its rainfall table (2026-09-22, later still)
 
 The District's website links one annual report — the Staff's Annual

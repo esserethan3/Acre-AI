@@ -1556,19 +1556,19 @@
    "key": "district_rainfall_tables",
    "label": "counties whose groundwater district publishes its OWN rainfall table (Cow Creek GCD's Kendall County table, 1893 on: a NWS station's record to May 2011, then the CoCoRaHS county average) \u2014 a county's rainfall context, never rain at a parcel",
    "store": "district_rainfall.json",
-   "counties": 1,
-   "records": 1,
+   "counties": 5,
+   "records": 5,
    "state": "PARTIAL",
    "gap": "acquisition",
-   "why": "1 county holds a rainfall table its groundwater district publishes itself: Cow Creek GCD's 'Rainfall Data' CSV for Kendall County, 1893\u20132026 month by month \u2014 a National Weather Service station at Boerne to May 2011 and the average of the county's CoCoRaHS volunteer gauges from June 2011, as the District's own notes say. The PRISM normals cover every county at 4 km; this column is a district's own observed table beside them. The Edwards Aquifer Authority's 85 rain gauges and 26 weather stations are the largest district-published rainfall records found and their portal's CSV routes answered HTTP 500 on every request on 2026-09-22 (the builders wait).\n",
-   "next": "Read the Authority's rain-gauge and weather-station CSVs the moment its portal answers (bounded probes are running); look for a rainfall table or a RainGauges layer on each district's website and Halff GMS service as the registers are read, and read any that a public page loads.\n",
+   "why": "5 counties hold a rainfall table their groundwater district publishes itself: Cow Creek GCD's 'Rainfall Data' CSV for Kendall County (1893 on \u2014 a National Weather Service station at Boerne to May 2011 and the average of the county's CoCoRaHS volunteer gauges from June 2011, as the District's own notes say), Hickory UWCD's tables for McCulloch (1888 on) and San Saba (1917 on) counties, South Plains UWCD's NWS Brownfield record for Terry County (1916 on, with traces and a year of no record) and Glasscock GCD's 1912\u20132018 table (a single unnamed record, then its own rain-gauge network's average from 1996). The PRISM normals cover every county at 4 km; this column is a district's own observed table beside them. The Edwards Aquifer Authority's 85 rain gauges and 26 weather stations are the largest district-published rainfall records found and their portal's CSV routes answered HTTP 500 on every request on 2026-09-22 (the builders wait).\n",
+   "next": "Read the Authority's rain-gauge and weather-station CSVs the moment its portal answers (bounded probes are running); look for a rainfall table or a RainGauges layer on each district's website and Halff GMS service as the registers are read, and read any that a public page loads (the crawl of 101 district sites found rainfall links on four; all four are read). Not read: Glasscock's per-year rainfall calendars (observers named) and South Plains' scanned current-year totals.\n",
    "rendered_by": [
     "districtrainfall.py"
    ],
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": null
+   "freshness": "FRESH"
   },
   {
    "key": "dfc_non_relevant_via_district",

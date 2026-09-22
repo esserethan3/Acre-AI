@@ -667,7 +667,7 @@ stores:
       public layer and says a layer MAY carry a record. Re-run when a
       district is asked or answers, or before the next acquisition batch.
   district_rainfall.json:
-    source: the districts' own rainfall tables — Cow Creek GCD's 'Rainfall Data' CSV for Kendall County (NWS Boerne station to May 2011, then the CoCoRaHS county average)
+    source: the districts' own rainfall tables — Cow Creek GCD's 'Rainfall Data' CSV for Kendall County (NWS Boerne station to May 2011, then the CoCoRaHS county average), Hickory UWCD's McCulloch and San Saba PDFs, South Plains UWCD's NWS Brownfield PDF (Terry), Glasscock GCD's 1912–2018 PDF
     source_cadence: "monthly — the District adds the month's figure to the table"
     basis: observed
     recheck_days: 60

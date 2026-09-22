@@ -129,6 +129,12 @@ SOURCES = {
              "evidence": "loaded by the District's public map page rcgcd.halff.com/Map/Public (the page also loads a 'Well Owners' service, which is not read)"},
     "reeves": {"district": "Reeves County Groundwater Conservation District", "gms": True, "layer": "https://gisservices.halff.com/ags/rest/services/Reeves/Reeves_Wells_PROD_Public/MapServer/0",
                "evidence": "a service the District labelled Public (Reeves_Wells_PROD_Public), loaded by the District's public map page reevescountygcd.halff.com/Map/Public"},
+    "sandy_land": {"district": "Sandy Land Underground Water Conservation District", "gms": True, "layer": "https://gisservices.halff.com/ags/rest/services/SandylandUWCD/Sandyland_Wells_PROD/MapServer/3",
+                   "evidence": "loaded by the District's public map page sandylanduwcd.halff.com/Map/Public, which the District's website links"},
+    "starr": {"district": "Starr County Drainage and Groundwater Conservation District", "gms": True, "layer": "https://gisservices.halff.com/ags/rest/services/StarrCountyGCD/StarrCountyGCD_Wells_Prod_Public/MapServer/3",
+              "evidence": "a service the District labelled Public (StarrCountyGCD_Wells_Prod_Public); no public map page of the District's was found (the District lists no website)"},
+    "trinity_glen_rose": {"district": "Trinity Glen Rose Groundwater Conservation District", "gms": True, "layer": "https://gisservices.halff.com/ags/rest/services/TGRGCD/TGRGCD_PROD_PUBLIC/MapServer/0",
+                          "evidence": "a service the District labelled PUBLIC (TGRGCD_PROD_PUBLIC), loaded by the District's public map page trinityglenrosegcd.halff.com/Map/Public, which the District's website links"},
 }
 
 MP_DROP = ["DistrictId", "LegacyId", "WellName", "Address", "ParcelId", "PropertyAreaAc", "DistanceNearestPropLine", "OwnerId", "LandOwnerId", "OperatorId",

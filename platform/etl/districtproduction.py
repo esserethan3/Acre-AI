@@ -86,6 +86,13 @@ def clause(name) -> str:
         return ""
     by, ys = s["by_year"], s["years"]
     last = ys[-1]
+    # A year still receiving reports (the dashboard's current year) is not the headline; the last complete year is.
+    partial = (by[last].get("reported_production_af") or {}).get("partial_year")
+    if partial and len(ys) >= 2:
+        sofar = by[last]["reported_production_af"]
+        last = ys[-2]
+    else:
+        sofar = None
     rep = (by[last].get("reported_production_af") or {})
     perm = (by[last].get("permitted_af") or {})
     if not rep:
@@ -96,6 +103,8 @@ def clause(name) -> str:
     period = rep.get("period") or "calendar year"
     out = (f"; the district's own {title} states {_af(rep['value_af'])} acre-feet produced in {last} "
            f"({rep.get('method') or 'as reported'}, {period}, district-wide)")
+    if sofar:
+        out += f"; {ys[-1]} stands at {_af(sofar['value_af'])} acre-feet so far, with reports still arriving"
     if perm and perm.get("value_af"):
         out += (f" against {_af(perm['value_af'])} acre-feet permitted the same year — {rep['value_af'] / perm['value_af']:.0%} of the "
                 f"permitted total, which is a fact about permits and reports, not unused water")
@@ -103,7 +112,7 @@ def clause(name) -> str:
         py = max(y for y in ys if by[y].get("permitted_af"))
         out += f" (the latest permitted total the district prints is {py}'s, {_af(by[py]['permitted_af']['value_af'])} acre-feet)"
     # The run of years, as the district printed them.
-    rs = [(y, by[y]["reported_production_af"]["value_af"]) for y in ys if by[y].get("reported_production_af")]
+    rs = [(y, by[y]["reported_production_af"]["value_af"]) for y in ys if by[y].get("reported_production_af") and not by[y]["reported_production_af"].get("partial_year")]
     if len(rs) >= 3:
         vals = [v for _, v in rs]
         hi = max(rs, key=lambda t: t[1])

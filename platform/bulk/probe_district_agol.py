@@ -154,7 +154,11 @@ def main(argv=None) -> int:
     ap.add_argument("--district")
     ap.add_argument("--limit", type=int)
     ap.add_argument("--pause", type=float, default=0.4)
+    ap.add_argument("--out", default=OUT, help="write the store here (a scratch path while a run is in progress)")
+    ap.add_argument("--redo", action="store_true", help="re-probe districts already probed today")
     a = ap.parse_args(argv)
+    global OUT
+    OUT = a.out
     with open(DIRECTORY, encoding="utf-8") as fh:
         ds = json.load(fh)["districts"]
     if a.district:
@@ -165,7 +169,10 @@ def main(argv=None) -> int:
     if os.path.exists(OUT):
         with open(OUT, encoding="utf-8") as fh:
             held = {r["district"]: r for r in json.load(fh).get("districts") or []}
+    today = _dt.date.today().isoformat()
     for i, d in enumerate(ds, 1):
+        if not a.redo and (held.get(d["name"]) or {}).get("read_on") == today:
+            continue  # resumable: a district probed today is not asked again
         r = probe(d, a.pause)
         held[d["name"]] = r
         print(f"[{i}/{len(ds)}] {d['name'][:48]:<48} seen={r['items_seen']:<3} kept={r['items_kept']:<3} {','.join(r['classes'])}", flush=True)

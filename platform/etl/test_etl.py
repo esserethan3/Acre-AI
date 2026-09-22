@@ -9288,8 +9288,10 @@ if os.path.exists(_dpp):
           f"Clearwater 2024 reads the printed table: 3,628.19 produced of 8,151.57 permitted, Edwards 1,744.79, on page 15 ({_c24 and _c24['value_af']}, p{_c24 and _c24['source']['page']})")
     _cw = _dpd["districts"]["Clearwater Underground Water Conservation District"]
     _cwd = {u["year"]: u for u in _cw["documents_read"]}
-    check(_cw["years"] == list(range(2013, 2026)) and all(abs(_cwd[y]["checks"]["majors_sum_to_total_actual_af"]) <= 0.3 for y in _cwd),
-          "Clearwater 2013–2025: the three formations sum to the district's own actual total in every year")
+    check(_cw["years"] == list(range(2004, 2026)) and all(abs(_cwd[y]["checks"]["majors_sum_to_total_actual_af"]) <= 0.3 for y in _cwd if "majors_sum_to_total_actual_af" in _cwd[y]["checks"])
+          and all("majors_sum_to_total_actual_af" in _cwd[y]["checks"] for y in _cwd if y not in (2011, 2012))
+          and all(abs(_cwd[y]["checks"].get("summary_rows_sum_to_all_wells_af", 0)) <= 1.0 for y in _cwd),
+          "Clearwater 2004–2025: the three formations sum to the district's own actual total in every year that prints them, and the all-wells summary adds up in every year that prints it")
     check(_cwd[2014]["checks"]["majors_sum_to_total_permitted_af"] == -2000.0 and _cwd[2025]["narrative"]["agrees_with_table"] is None and "stale" in (_cwd[2025]["narrative"]["note"] or ""),
           "  the source's own arithmetic slip (FY2014 permitted, 2,000 af) and FY2025's stale narrative are recorded, not corrected")
     _c24x = _dpx.get(("Clearwater", 2024, "district", "TOTAL", "estimated_exempt_use_af"))
@@ -9344,16 +9346,44 @@ if os.path.exists(_dpp):
     _js = json.dumps(_dpd)
     check(not _re.search(r"N2-\d\d-\d{3}[A-Z]?", _js) and "Well Name" not in _js and not _re.search(r"\bCITY OF\b|\bWSC\b|\bLLC\b", _js),
           "  no well file number, well name or holder reaches the store")
-    check(all(o["scope"] in ("district", "aquifer", "use") for o in _dpo) and all(o["category"] == "TOTAL" for o in _dpo if o["scope"] == "district"),
-          "  every observation is a district total or a source-printed subtotal by aquifer or use")
+    check(all(o["scope"] in ("district", "aquifer", "use", "management zone") for o in _dpo) and all(o["category"] == "TOTAL" for o in _dpo if o["scope"] == "district"),
+          "  every observation is a district total or a source-printed subtotal by aquifer, use or management zone")
     # The clause, and the groundwater line that carries it.
     _cl = _dpr.clause("Clearwater Underground Water Conservation District")
     check("states 3,853 acre-feet produced in 2025" in _cl and "against 8,196 acre-feet permitted the same year" in _cl and "47% of the permitted total" in _cl
-          and "not unused water" in _cl and "2013–2025 ran from 2,574 (2015) to 4,433 (2022)" in _cl and "not this parcel's share" in _cl,
+          and "not unused water" in _cl and "2004–2025 ran from 2,358 (2004) to 4,433 (2022)" in _cl and "not this parcel's share" in _cl,
           "the clause states the latest reported and permitted totals, the share, the run of years, and what a district total is not")
+    _c06 = _dpx.get(("Clearwater", 2006, "district", "TOTAL", "reported_production_af"))
+    _c08 = _dpx.get(("Clearwater", 2008, "district", "TOTAL", "permitted_af"))
+    _c11 = _dpx.get(("Clearwater", 2011, "district", "TOTAL", "reported_production_af"))
+    check(_c06 and _c06["value_af"] == 2892.01 and "read by OCR from a scan" in _c06["method"]
+          and _c08 and _c08["value_af"] == 4800.3 and "OCR" not in _c08["method"]
+          and _c11 and _c11["value_af"] == 3656.0 and "as the all-wells summary prints it" in _c11["method"]
+          and not _dpx.get(("Clearwater", 2011, "district", "TOTAL", "permitted_af")),
+          "  the early layout (FY2004–2012): a scanned year's method names the OCR, a text-layer year's does not, and a year that prints only the all-wells summary gets production from it and no permitted figure")
     _cl2 = _dpr.clause("Coastal Plains GCD")
     check("42,647 acre-feet produced in 2023" in _cl2 and "latest permitted total the district prints is 2022's, 103,151" in _cl2,
           "  a district whose latest year has no permitted total is given the latest year that has one, named as such")
+    # Middle Pecos: the District's public dashboard, summed to totals; the 2021 report's printed years kept as earlier statements.
+    _mp09 = _dpx.get(("Middle", 2009, "district", "TOTAL", "reported_production_af"))
+    _mp11 = _dpx.get(("Middle", 2011, "district", "TOTAL", "reported_production_af"))
+    _mpd = _dpd["districts"]["Middle Pecos Groundwater Conservation District"]
+    _mpdash = next(u for u in _mpd["documents_read"] if u["doc_id"] == "mpgcd-dashboard")
+    check(_mp09 and _mp09["value_af"] == 111836.33 and _mp09["restatements"][0]["value_af"] == 99624.66 and _mp09["restatements"][0]["stated_in_report_year"] == 2022
+          and _mp11 and _mp11["value_af"] == 136393.17 and not _mp11.get("restatements") and "per-report rows not kept" in _mp11["method"]
+          and _mpdash["checks"]["rows_where_gallons_and_acre_feet_disagree"] == 0 and _mpdash["checks"]["aquifer_subtotals_sum_to_year_af"] == 0
+          and _mpd["years"][0] == 2007 and _mpd["years"][-1] >= 2025,
+          "Middle Pecos 2007→: the dashboard's sums (2011: 136,393 af) agree with the 2021 report's printed years where reports were complete, and 2009's printed 99,625 is kept as the 2022 statement beside today's 111,836")
+    check(all(o["scope"] in ("district", "aquifer", "use", "management zone") for o in _dpo if o["district"].startswith("Middle"))
+          and any("do not sum to the district total" in (o.get("note") or "") for o in _dpo if o["scope"] == "management zone")
+          and not any(k in _js for k in ("WellId", "Permittee", "OwnerId")),
+          "  zone figures carry the note that they do not sum to the total; no per-report row, well id or owner reaches the store")
+    _mpc = _dpr.clause("Middle Pecos GCD")
+    _mpy = max(_mpd["years"])
+    _mpl = _dpx.get(("Middle", _mpy, "district", "TOTAL", "reported_production_af")) or {}
+    check(("stands at" in _mpc and "reports still arriving" in _mpc) if _mpl.get("partial_year")
+          else (f"produced in {_mpy}" in _mpc and "stands at" not in _mpc and f"2007–{_mpy} ran from 72,880 (2007) to 136,393 (2011)" in _mpc),
+          "  the clause headlines the last complete year; a year still receiving reports is said to be arriving, not stated as a total")
     check(_dpr.clause("Hays Trinity GCD") == "" and _dpr.clause(None) == "" and _dpr.district("Evergreen UWCD") == "Evergreen Underground Water Conservation District",
           "  a district not held gets nothing; a short spelling resolves to the store's name")
     _gl = _slg.LINES["groundwater"]({"parcel.gcd": "Clearwater Underground Water Conservation District", "parcel.major_aquifer": "Edwards (BFZ)"}) or ""
@@ -9380,8 +9410,8 @@ if os.path.exists(_dlp):
     _dlm, _dlw = _dld["meta"], _dld["wells"]
     _dlh = [w for w in _dlw if w["district"].startswith("High Plains")]
     _dls = [w for w in _dlw if w["district"].startswith("South Plains")]
-    check(_dlm["wells"] == len(_dlw) >= 1400 and _dlm["readings"] == sum(len(w["series"]) for w in _dlw) >= 15000 and len(_dlm["districts"]) == 2,
-          f"two districts' networks, {_dlm['wells']} wells and {_dlm['readings']} readings, counted from the rows")
+    check(_dlm["wells"] == len(_dlw) >= 1400 and _dlm["readings"] == sum(len(w["series"]) for w in _dlw) >= 15000 and len(_dlm["districts"]) == 3,
+          f"three districts' networks, {_dlm['wells']} wells and {_dlm['readings']} year rows, counted from the rows")
     _hs = _dlm["sources"]["hpwd_observation_wells"]
     check(len(_dlh) == _hs["wells"] == _hs["service_count"] and _hs["years"] == list(range(2016, 2027)),
           f"High Plains: {len(_dlh)} wells equal the service's own count, winter readings 2016–2026")
@@ -9438,6 +9468,16 @@ if os.path.exists(_dlp):
     _ugl_h = _slg.LINES["usgs_groundwater"]({"location.lat": 29.76, "location.lon": -95.37}) or ""
     check("observation well" not in _ugl_h and _slg.LINES["usgs_groundwater"]({}) is None,
           "  a Houston point gets the USGS line alone; no coordinates, no line")
+    _dlmp = [w for w in _dlw if w["district"].startswith("Middle Pecos")]
+    _mps = _dlm["sources"]["mpgcd_monitor_wells"]
+    check(len(_dlmp) == 11 == _mps["wells"] and _mps["readings_in_api"] > 15000 and all(w["state_well_number"] and len(w["state_well_number"]) == 7 for w in _dlmp)
+          and all(s.get("readings") and s["first"] <= s["last"] and s["method"].startswith("telemetry") for w in _dlmp for s in w["series"])
+          and "LongName (owner names)" in _mps["dropped_fields"] and all(w["aquifer"] is None for w in _dlmp),
+          "Middle Pecos: eleven telemetered monitor wells joined to their state well numbers; each year row is a median with its count and dates; owner names dropped, no aquifer invented")
+    _mpcl = _dlv.clause(30.86, -102.90)
+    check("Middle Pecos GCD's own telemetered monitor well 5309309" in _mpcl and "median depth to water" in _mpcl and "telemetered readings in 2021" in _mpcl
+          and "between those two years' medians" in _mpcl and "not a measurement on a named day" in _mpcl and "winter" not in _mpcl,
+          "  a Pecos County point is told the well's yearly medians and that a median is not a reading on a named day")
     check("not a yield" in _dlm["is_not"] and "permit numbers" in _dlm["retention"] and "without login" in _dlm["access"],
           "the store says what a reading is not, what was dropped, and that access was public")
 

@@ -255,6 +255,66 @@ def spuwcd() -> tuple[list[dict], dict]:
     return wells, meta
 
 
+MPGCD_API = "https://mpgcd.halff.com/api/HydroVuWaterLevelAPI/Get"
+MPGCD_WELLS = "https://gisservices.halff.com/ags/rest/services/MiddlePecosGCD/MPGCD_Wells_PROD/MapServer/0"
+MPGCD_RAW = os.path.join(ROOT, "data", "water", "raw", "production_reports", "middle_pecos_groundwater_conservation_district", "dashboard_HydroVuWaterLevel.json")
+
+
+def mpgcd() -> tuple[list[dict], dict]:
+    """Middle Pecos GCD's telemetered monitor wells: the public dashboard's
+    water-level route (mpgcd.halff.com, no login) serves every reading since
+    2021 for the District's continuously monitored wells — near-daily depth to
+    water. Each well is joined to the District's public well layer by its
+    district id to take the TWDB state well number, coordinates and depth; the
+    dashboard's well names (owners' names) and the district id are dropped.
+    Readings are kept as one row per calendar year: the year's median depth to
+    water, the count, the first and last dates — a daily series is summarised,
+    never resampled to a winter reading it does not have."""
+    import statistics
+    if os.path.exists(MPGCD_RAW):
+        with open(MPGCD_RAW, encoding="utf-8") as fh:
+            data = json.load(fh)["data"]
+    else:
+        raw = _get(MPGCD_API)
+        os.makedirs(os.path.dirname(MPGCD_RAW), exist_ok=True)
+        with open(MPGCD_RAW, "wb") as fh:
+            fh.write(raw)
+        data = json.loads(raw)["data"]
+    by: dict[str, list] = {}
+    for x in data:
+        if x.get("DepthToWater") is None:
+            continue
+        by.setdefault(str(x["DistrictID"]), []).append((x["MeasurementDate"][:10], float(x["DepthToWater"])))
+    ids = sorted(by)
+    where = "DistrictId IN (" + ",".join(f"'{i}'" for i in ids) + ")"
+    reg = json.loads(_get(f"{MPGCD_WELLS}/query", {"where": where, "outFields": "DistrictId,TwdbSwn,Depth,Latitude,Longitude,Elevation,Monitoring",
+                                                    "returnGeometry": "false", "f": "json"}))
+    joined = {f["attributes"]["DistrictId"]: f["attributes"] for f in reg.get("features") or []}
+    wells = []
+    for did in ids:
+        a = joined.get(did)
+        if not a or a.get("Latitude") is None:
+            continue
+        rs = sorted(by[did])
+        years: dict[int, list] = {}
+        for d, v in rs:
+            years.setdefault(int(d[:4]), []).append(v)
+        series = [{"year": y, "depth_to_water_ft": round(statistics.median(vs), 2), "readings": len(vs), "first": min(d for d, _ in rs if int(d[:4]) == y),
+                   "last": max(d for d, _ in rs if int(d[:4]) == y), "saturated_thickness_ft": None, "method": "telemetry (the District's continuous monitor)",
+                   "water_use": None, "remark": None} for y, vs in sorted(years.items())]
+        wells.append({"district": "Middle Pecos Groundwater Conservation District", "state_well_number": a.get("TwdbSwn") or None,
+                      "county": "Pecos", "aquifer": None, "lat": a["Latitude"], "lon": a["Longitude"], "altitude_ft": _num(a.get("Elevation")),
+                      "base_of_aquifer_depth_ft": None, "measuring_point_ft": None, "well_depth_ft": _num(a.get("Depth")), "series": series})
+    meta = {"api": MPGCD_API, "well_layer": MPGCD_WELLS, "wells": len(wells), "wells_in_api": len(ids), "readings_in_api": len(data),
+            "years": sorted({s["year"] for w in wells for s in w["series"]}),
+            "measurement": "depth to water, feet, from the District's telemetered monitors (HydroVu), near-daily; the year row is the median of the "
+                           "year's readings with the count and first/last dates — not a winter reading",
+            "dropped_fields": ["WellId", "DistrictID", "ShortName", "LongName (owner names)", "WaterLevelID"],
+            "aquifer_note": "the well layer keys the aquifer by an id it does not decode, so no aquifer is stated",
+            "access": "the public dashboard's own data route and the District's public well layer, read without login"}
+    return wells, meta
+
+
 def build(only: str | None = None) -> dict:
     wells, parts = [], {}
     held = {}
@@ -277,6 +337,13 @@ def build(only: str | None = None) -> dict:
     elif held:
         wells.extend(x for x in held["wells"] if x["district"].startswith("South Plains"))
         parts.update({k: v for k, v in held["meta"]["sources"].items() if k.startswith("spuwcd")})
+    if not only or only == "mpgcd":
+        w, m = mpgcd()
+        wells.extend(w)
+        parts["mpgcd_monitor_wells"] = m
+    elif held:
+        wells.extend(x for x in held["wells"] if x["district"].startswith("Middle Pecos"))
+        parts.update({k: v for k, v in held["meta"]["sources"].items() if k.startswith("mpgcd")})
     # County × aquifer roll-up of the change over each well's own span.
     roll: dict[str, dict] = {}
     for w in wells:
@@ -300,6 +367,7 @@ def build(only: str | None = None) -> dict:
     rollup.sort(key=lambda r: (r["district"], r["county"] or "", r["aquifer"]))
     meta = {"version": "district-water-levels-1", "built": _dt.date.today().isoformat(), "retrieved": _dt.date.today().isoformat(),
             "sources": parts, "wells": len(wells), "districts": sorted({w["district"] for w in wells}),
+            "series_note": "HPWD and SPUWCD rows are one winter reading a year; Middle Pecos rows are a calendar year's median of near-daily telemetry, with the count and dates",
             "readings": sum(len(w["series"]) for w in wells),
             "is_not": "a measured water level at one well on one day a year — not a yield, not pumping, not a permit, and a change at a "
                       "well is not a change at any parcel; the county roll-up is a median over the District's own wells",
@@ -311,7 +379,7 @@ def build(only: str | None = None) -> dict:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--only", choices=["hpwd", "spuwcd"])
+    ap.add_argument("--only", choices=["hpwd", "spuwcd", "mpgcd"])
     ap.add_argument("--out", default=OUT)
     a = ap.parse_args()
     d = build(a.only)

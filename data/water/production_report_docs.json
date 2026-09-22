@@ -6,11 +6,11 @@
   "districts": 30,
   "findings": {
    "FETCH_FAILED": 1,
-   "HAS_FIGURES": 58,
+   "HAS_FIGURES": 60,
    "HTTP_404": 4,
    "NOT_A_PDF": 5,
-   "SCAN_NEEDS_OCR": 12,
-   "TEXT_NO_PRODUCTION_FIGURE_LINES": 78
+   "SCAN_NEEDS_OCR": 8,
+   "TEXT_NO_PRODUCTION_FIGURE_LINES": 80
   },
   "districts_with_a_figure_document": 9,
   "what_has_figures_means": "lines carrying an acre-feet or gallons quantity beside a production word were seen in the text layer; which table, which scope and whether measured or estimated is the parser's finding, not this one",
@@ -22,18 +22,16 @@
    "TEXT_NO_PRODUCTION_FIGURE_LINES": 1
   },
   "Brazoria County Groundwater Conservation District": {
-   "SCAN_NEEDS_OCR": 1
+   "TEXT_NO_PRODUCTION_FIGURE_LINES": 1
   },
   "Calhoun County Groundwater Conservation District": {
    "TEXT_NO_PRODUCTION_FIGURE_LINES": 2
   },
   "Clearwater Underground Water Conservation District": {
-   "HAS_FIGURES": 21,
-   "SCAN_NEEDS_OCR": 2
+   "HAS_FIGURES": 23
   },
   "Coastal Plains Groundwater Conservation District": {
-   "TEXT_NO_PRODUCTION_FIGURE_LINES": 15,
-   "SCAN_NEEDS_OCR": 1,
+   "TEXT_NO_PRODUCTION_FIGURE_LINES": 16,
    "NOT_A_PDF": 2
   },
   "Corpus Christi Aquifer Storage and Recovery Conservation District": {
@@ -161,16 +159,32 @@
    "http_status": 200,
    "sha256": "77785e68289e5cd82c748c57c60da1119344c5b301911e5bfd94934f39252e26",
    "retrieved": "2026-09-22",
-   "producer": "PFU PDF Library 1.4.2",
-   "creationdate": "Thu Feb 19 16:27:15 2026 UTC",
    "pages": "1",
-   "chars": 1,
-   "chars_per_page": 1.0,
+   "creationdate": "Thu Feb 19 16:27:15 2026 UTC",
+   "producer": "PFU PDF Library 1.4.2",
+   "ocr": {
+    "method": "pdftoppm 300 dpi grey, rotated 0 degrees by tesseract's orientation detection, tesseract 5.3.4 psm 6",
+    "reason": "the PDF's own text layer is a character a page: a scan",
+    "date": "2026-09-22",
+    "same_bytes_as_first_fetch": true,
+    "pages_in_pdf": 1,
+    "pages_ocred": 1,
+    "pages_with_no_text": 0,
+    "chars": 1911,
+    "rotation_degrees": 0,
+    "seconds": 47.5,
+    "stopped_early": "",
+    "thinnest_page_chars": 1911,
+    "fattest_page_chars": 1911
+   },
+   "from_cache": true,
+   "chars": 1912,
+   "chars_per_page": 1912.0,
    "production_word_lines": 0,
    "figure_lines": 0,
    "figure_line_samples": [],
    "tables_named": 0,
-   "finding": "SCAN_NEEDS_OCR"
+   "finding": "TEXT_NO_PRODUCTION_FIGURE_LINES"
   },
   {
    "district": "Calhoun County Groundwater Conservation District",
@@ -319,16 +333,35 @@
    "http_status": 200,
    "sha256": "299a59e4f18f97198e3d226cf6d40bc4f92fe7e1fc1e86acccec3ed98edf96ae",
    "retrieved": "2026-09-22",
-   "producer": "Xerox WorkCentre 7665",
-   "creationdate": "Wed Sep 26 15:53:08 2007 UTC",
    "pages": "164",
-   "chars": 164,
-   "chars_per_page": 1.0,
-   "production_word_lines": 0,
-   "figure_lines": 0,
-   "figure_line_samples": [],
+   "creationdate": "Wed Sep 26 15:53:08 2007 UTC",
+   "producer": "Xerox WorkCentre 7665",
+   "ocr": {
+    "method": "pdftoppm 300 dpi grey, rotated 0 degrees by tesseract's orientation detection, tesseract 5.3.4 psm 6",
+    "reason": "the PDF's own text layer is a character a page: a scan",
+    "date": "2026-09-22",
+    "same_bytes_as_first_fetch": true,
+    "pages_in_pdf": 164,
+    "pages_ocred": 164,
+    "pages_with_no_text": 1,
+    "chars": 210011,
+    "rotation_degrees": 0,
+    "seconds": 396.2,
+    "stopped_early": "",
+    "thinnest_page_chars": 0,
+    "fattest_page_chars": 4968
+   },
+   "from_cache": true,
+   "chars": 210012,
+   "chars_per_page": 1280.6,
+   "production_word_lines": 78,
+   "figure_lines": 2,
+   "figure_line_samples": [
+    "withdrawal of 400.3 ac-ft. This is down slightly from the 2005 production peak of",
+    "404 ac-ft that occurred during the month of June. Throughout the year, withdrawals"
+   ],
    "tables_named": 0,
-   "finding": "SCAN_NEEDS_OCR"
+   "finding": "HAS_FIGURES"
   },
   {
    "district": "Clearwater Underground Water Conservation District",
@@ -430,16 +463,35 @@
    "http_status": 200,
    "sha256": "e8e67c5cf9e6873144edcaaea8306f7cb160219a826ec9f12f978539f4121333",
    "retrieved": "2026-09-22",
-   "producer": "Xerox WorkCentre 7545",
-   "creationdate": "Thu May 17 22:28:00 2012 UTC",
    "pages": "46",
-   "chars": 46,
-   "chars_per_page": 1.0,
-   "production_word_lines": 0,
-   "figure_lines": 0,
-   "figure_line_samples": [],
+   "creationdate": "Thu May 17 22:28:00 2012 UTC",
+   "producer": "Xerox WorkCentre 7545",
+   "ocr": {
+    "method": "pdftoppm 300 dpi grey, rotated 0 degrees by tesseract's orientation detection, tesseract 5.3.4 psm 6",
+    "reason": "the PDF's own text layer is a character a page: a scan",
+    "date": "2026-09-22",
+    "same_bytes_as_first_fetch": true,
+    "pages_in_pdf": 46,
+    "pages_ocred": 46,
+    "pages_with_no_text": 0,
+    "chars": 83487,
+    "rotation_degrees": 0,
+    "seconds": 125.1,
+    "stopped_early": "",
+    "thinnest_page_chars": 192,
+    "fattest_page_chars": 3576
+   },
+   "from_cache": true,
+   "chars": 83488,
+   "chars_per_page": 1815.0,
+   "production_word_lines": 43,
+   "figure_lines": 2,
+   "figure_line_samples": [
+    "its highest level during the month of June with a monthly withdrawal of 423 ac-ft. This",
+    "is down from the previous year which saw a peak in production of 525 ac-ft during the"
+   ],
    "tables_named": 0,
-   "finding": "SCAN_NEEDS_OCR"
+   "finding": "HAS_FIGURES"
   },
   {
    "district": "Clearwater Underground Water Conservation District",
@@ -1228,15 +1280,21 @@
    "http_status": 200,
    "sha256": "b5ce03de45a6dffd1c771efa9ea80bad259543866e2abae096fcd73398b5eac3",
    "retrieved": "2026-09-22",
-   "creationdate": "Fri Jan 17 13:48:13 2020 UTC",
    "pages": "1",
-   "chars": 1,
-   "chars_per_page": 1.0,
+   "creationdate": "Fri Jan 17 13:48:13 2020 UTC",
+   "ocr": {
+    "method": "pdftoppm 300 dpi grey, rotated 90 degrees, tesseract 5 psm 6",
+    "reason": "the PDF is a landscape scan with no text layer",
+    "date": "2026-09-22"
+   },
+   "from_cache": true,
+   "chars": 1766,
+   "chars_per_page": 1766.0,
    "production_word_lines": 0,
    "figure_lines": 0,
    "figure_line_samples": [],
    "tables_named": 0,
-   "finding": "SCAN_NEEDS_OCR"
+   "finding": "TEXT_NO_PRODUCTION_FIGURE_LINES"
   },
   {
    "district": "Coastal Plains Groundwater Conservation District",

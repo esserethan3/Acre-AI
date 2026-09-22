@@ -127,6 +127,75 @@ CW_ROWS = [("Edwards (BFZ)", "Edwards (BFZ)", "major"), ("Trinity (total)", "Tri
            ("Hosston", "Hosston (Lower Trinity)", "sub"), ("Other Aquifers", "Other aquifers", "major"), ("Total", "TOTAL", "total")]
 
 
+def _clearwater_early(rec: dict, year: int, pages: list[str]) -> tuple[list[dict], dict] | None:
+    """The layout before the FY2013 table: labelled lines under "Volume Permitted
+    for Non-Exempt Wells in YYYY" and "YYYY Annual Production (Non-Exempt
+    Wells)" (FY2004–2007, text layers; FY2006 and FY2010 by OCR), and a
+    "Production Summary for All Wells" table whose TOTAL row carries
+    non-exempt, estimated-exempt and all-wells figures (FY2004–2012). A year
+    that prints only the summary gets its reported production from the
+    summary's non-exempt column, named as such, and no permitted figure.
+    Every figure is checked against the report's own printed totals; an OCR'd
+    document's method names the OCR."""
+    ocr = (rec.get("ocr") or {}).get("method")
+    how = " — read by OCR from a scan" if ocr else ""
+    labels = [(r"Edwards(?:\s*\(BFZ\)|\s+BFZ)", "Edwards (BFZ)"), (r"Trinity", "Trinity"), (r"Other(?:\s+Aquifers)?", "Other aquifers"), (r"TOTAL", "TOTAL")]
+    out, checks, pg = [], {}, None
+    perm: dict = {}
+    prod: dict = {}
+    # The two blocks can straddle a page break (FY2004 prints the permitted block at the foot of page 11 and the
+    # production block at the head of page 12), so the search runs over the whole text and the page is counted back.
+    whole = "\f".join(pages)
+    pm = re.search(rf"(?:Volume Permitted for Non-Exempt Wells in {year}|{year} Permitted Volume for Non-Exempt Wells)\s*\n(.*?)"
+                   rf"\n\s*{year} Annual Production (?:\(Non-Exempt Wells\)|from Non-Exempt Wells)\s*\n(.*?)(?:\n\s*\n|\n\s*The (?:following|chart)|\f)", whole, re.S)
+    if pm and pm.end() - pm.start() < 2500:
+        pg = whole[:pm.start()].count("\f") + 1
+
+        def _rows(block: str) -> dict:
+            rows = {}
+            for lab, cat in labels:
+                rm = re.search(rf"^\s*{lab}\s*:\s*({NUM})\s*(?:ac-?ft)?\s*(?:\((\d+)\s*wells?\))?", block, re.M | re.I)
+                if rm:
+                    rows[cat] = (_f(rm.group(1)), int(rm.group(2)) if rm.group(2) else None)
+            return rows
+        perm, prod = _rows(pm.group(1)), _rows(pm.group(2))
+    majors = ["Edwards (BFZ)", "Trinity", "Other aquifers"]
+    if "TOTAL" in perm and "TOTAL" in prod:
+        checks = {"majors_sum_to_total_permitted_af": round(sum(perm[c][0] for c in majors if c in perm) - perm["TOTAL"][0], 2),
+                  "majors_sum_to_total_actual_af": round(sum(prod[c][0] for c in majors if c in prod) - prod["TOTAL"][0], 2)}
+        src = _src(rec, pg, f"Volume Permitted / {year} Annual Production (Non-Exempt Wells)")
+        for cat in perm:
+            out.append(obs(CW, year, "district" if cat == "TOTAL" else "aquifer", cat, "permitted_af", perm[cat][0],
+                           "permitted (district permits in force)" + how, "ac-ft", src, wells=perm[cat][1], row_kind="total" if cat == "TOTAL" else "major"))
+        for cat in prod:
+            out.append(obs(CW, year, "district" if cat == "TOTAL" else "aquifer", cat, "reported_production_af", prod[cat][0],
+                           "reported by permittees (metered non-exempt wells)" + how, "ac-ft", src, active_wells=prod[cat][1],
+                           row_kind="total" if cat == "TOTAL" else "major"))
+    # The all-wells summary: TOTAL non-exempt / (%) / estimated exempt / (%) / all wells.
+    for pi, p in enumerate(pages):
+        sm = re.search(r"Production Summary for All Wells(?!\s*\.{3})(.*?)^\s*TOTAL\s+(N)\s+(?:\d+%\s+)?(N)\s+(?:\d+%\s+)?(N)".replace("(N)", f"({NUM})"), p, re.S | re.M)
+        if sm:
+            ne, ex, al = _f(sm.group(2)), _f(sm.group(3)), _f(sm.group(4))
+            checks["summary_rows_sum_to_all_wells_af"] = round((ne or 0) + (ex or 0) - (al or 0), 1)
+            esrc = _src(rec, pi + 1, "Production Summary for All Wells")
+            if "TOTAL" in prod:
+                checks["summary_non_exempt_matches_production_af"] = round((ne or 0) - prod["TOTAL"][0], 1)
+                ok = abs(checks["summary_non_exempt_matches_production_af"]) <= 1.0
+            else:
+                ok = True
+                pg = pg or pi + 1
+                out.append(obs(CW, year, "district", "TOTAL", "reported_production_af", ne,
+                               "reported by permittees (metered non-exempt wells), as the all-wells summary prints it" + how, "Ac-Ft/Year", esrc))
+            if ok and abs(checks["summary_rows_sum_to_all_wells_af"]) <= 1.0:
+                out.append(obs(CW, year, "district", "TOTAL", "estimated_exempt_use_af", ex,
+                               "estimated by the District's consultant (registered exempt wells)" + how, "Ac-Ft/Year", esrc))
+            break
+    if not out:
+        return None
+    return out, {"label": rec["label"], "url": rec["url"], "doc_id": rec["doc_id"], "year": year, "table_page": pg, "checks": checks,
+                 "narrative": None, "ocr": ocr}
+
+
 def read_clearwater() -> tuple[list[dict], list[dict], list[str]]:
     out, docs_used, notes = [], [], []
     for rec in _docs(CW):
@@ -144,7 +213,12 @@ def read_clearwater() -> tuple[list[dict], list[dict], list[str]]:
                 tbl = (pi + 1, p)
                 break
         if not tbl:
-            notes.append(f"{rec['label']}: no permitted/actual table in the text layer (reports before FY2013 state no annual total)")
+            early = _clearwater_early(rec, year, pages)
+            if early:
+                out.extend(early[0])
+                docs_used.append(early[1])
+            else:
+                notes.append(f"{rec['label']}: no permitted/actual table in the text layer (reports before FY2013 state no annual total)")
             continue
         pg, p = tbl
         rows = {}
@@ -548,7 +622,106 @@ def read_panhandle() -> tuple[list[dict], list[dict], list[str]]:
     return out, used, notes
 
 # ---------------------------------------------------------------- assembly
-COUNTIES = {CW: ["Bell"], CP: ["Matagorda"], PAN: ["Panola"], PRA: ["Ellis", "Hill", "Johnson", "Somervell"],
+# ---------------------------------------------------------------- Middle Pecos GCD (Pecos County): the District's public dashboard
+MP = "Middle Pecos Groundwater Conservation District"
+MP_DASH = "https://mpgcd.halff.com/Production/GetProduction"
+MP_ZONE = "https://mpgcd.halff.com/Production/GetManagementZoneProduction"
+MP_RAW = os.path.join(ROOT, "data", "water", "raw", "production_reports", "middle_pecos_groundwater_conservation_district")
+GAL_PER_AF = 325851.0
+
+
+def read_middle_pecos() -> tuple[list[dict], list[dict], list[str]]:
+    """The District's own production dashboard (mpgcd.halff.com, public, no
+    login): one row per permittee report — year, month, gallons, acre-feet,
+    aquifer, well use, county (and management zone on the second route) —
+    summed here to district totals and to the District's own aquifer, use and
+    zone breakdowns. Per-report rows are quasi-identifiers (an irrigation
+    report of 22,387 acre-feet is one farm) and are not kept. The 2021 Annual
+    Manager's Report prints the dashboard's annual totals for 2007–2020 as
+    they stood then; where the dashboard's sum today differs, the report's
+    figure is kept beside it as the earlier statement (a late report revises
+    a year). Gallons and acre-feet are checked against each other row by row.
+    """
+    out, docs_used, notes = [], [], []
+    p = os.path.join(MP_RAW, "dashboard_GetProduction.json")
+    pz = os.path.join(MP_RAW, "dashboard_GetManagementZoneProduction.json")
+    if not os.path.exists(p):
+        notes.append("Middle Pecos: dashboard cache absent (data/water/raw/…/dashboard_GetProduction.json); fetch it first")
+        return out, docs_used, notes
+    with open(p, encoding="utf-8") as fh:
+        rows = json.load(fh)["data"]
+    retrieved = _dt.date.fromtimestamp(os.path.getmtime(p)).isoformat()
+    src = {"url": MP_DASH, "title": "Middle Pecos GCD Production Explorer (public dashboard, GetProduction route)", "doc_id": "mpgcd-dashboard",
+           "sha256": None, "pdf_created": None, "page": None, "table": "rows summed by year, aquifer and well use", "retrieved": retrieved}
+    bad = sum(1 for r in rows if r.get("Gallons") and r.get("AcreFeet") and abs(r["Gallons"] / GAL_PER_AF - r["AcreFeet"]) > max(0.5, 0.002 * r["AcreFeet"]))
+    monthly = sum(1 for r in rows if r.get("Month") != 12)
+    by_year: dict[int, float] = {}
+    by_aq: dict[tuple, float] = {}
+    by_use: dict[tuple, float] = {}
+    for r in rows:
+        y, af = int(r["Year"]), float(r.get("AcreFeet") or 0)
+        by_year[y] = by_year.get(y, 0) + af
+        by_aq[(y, r.get("Aquifer") or "Unknown")] = by_aq.get((y, r.get("Aquifer") or "Unknown"), 0) + af
+        by_use[(y, r.get("WellUse") or "Unknown")] = by_use.get((y, r.get("WellUse") or "Unknown"), 0) + af
+    this_year = _dt.date.today().year
+    method = "reported by permittees to the District (annual well reports summed; per-report rows not kept)"
+    stated = int(retrieved[:4])  # the dashboard is the District's current statement; a printed report is an earlier one
+    for y, v in sorted(by_year.items()):
+        extra: dict = {"reports_summed": sum(1 for r in rows if int(r["Year"]) == y), "stated_in_report_year": stated}
+        if y >= this_year:
+            extra["partial_year"] = f"{y} is the current year at retrieval ({retrieved}); reports are still arriving"
+        out.append(obs(MP, y, "district", "TOTAL", "reported_production_af", round(v, 2), method, "AcreFeet (Gallons beside)", src, **extra))
+    for (y, aq), v in sorted(by_aq.items()):
+        out.append(obs(MP, y, "aquifer", aq, "reported_production_af", round(v, 2), method, "AcreFeet (Gallons beside)", src, stated_in_report_year=stated))
+    for (y, use), v in sorted(by_use.items()):
+        out.append(obs(MP, y, "use", use, "reported_production_af", round(v, 2), method, "AcreFeet (Gallons beside)", src, stated_in_report_year=stated))
+    checks = {"rows": len(rows), "rows_where_gallons_and_acre_feet_disagree": bad, "rows_dated_to_a_month_other_than_december": monthly,
+              "aquifer_subtotals_sum_to_year_af": round(max(abs(sum(v for (yy, _), v in by_aq.items() if yy == y) - by_year[y]) for y in by_year), 3),
+              "use_subtotals_sum_to_year_af": round(max(abs(sum(v for (yy, _), v in by_use.items() if yy == y) - by_year[y]) for y in by_year), 3)}
+    if os.path.exists(pz):
+        with open(pz, encoding="utf-8") as fh:
+            zrows = json.load(fh)["data"]
+        by_zone: dict[tuple, float] = {}
+        for r in zrows:
+            k = (int(r["Year"]), r.get("ManagementZone"))
+            by_zone[k] = by_zone.get(k, 0) + float(r.get("AcreFeet") or 0)
+        zsrc = dict(src, url=MP_ZONE, title="Middle Pecos GCD Production Explorer (public dashboard, GetManagementZoneProduction route)",
+                    table="rows summed by year and management zone")
+        for (y, z), v in sorted(by_zone.items(), key=lambda t: (t[0][0], str(t[0][1]))):
+            out.append(obs(MP, y, "management zone", f"Management Zone {z}" if z is not None else "zone not stated", "reported_production_af", round(v, 2),
+                           method, "AcreFeet (Gallons beside)", zsrc, stated_in_report_year=stated,
+                           note="the zone route carries fewer reports than the production route (rows without a zone are absent from it), so zone figures do not sum to the district total"))
+        zy = {y: sum(v for (yy, _), v in by_zone.items() if yy == y) for y in by_year}
+        checks["zone_route_year_totals_vs_production_route_af"] = {y: round(zy.get(y, 0) - by_year[y], 2) for y in by_year if abs(zy.get(y, 0) - by_year[y]) > 0.5}
+    docs_used.append({"label": src["title"], "url": MP_DASH, "doc_id": "mpgcd-dashboard", "year": None, "table_page": None, "checks": checks,
+                      "narrative": None, "years": sorted(by_year)})
+    # The 2021 Annual Manager's Report prints the annual totals 2007–2020 as they stood in early 2022 (OCR'd scan).
+    for rec in _docs(MP):
+        if "2021" not in (rec.get("label") or ""):
+            continue
+        pages = _pages(rec)
+        for pi, pg in enumerate(pages):
+            m = re.search(r"Pecos\s+((?:[\d,]+\.\d{2}\s+){5,})", pg)
+            hdr = re.findall(r"[»>]\s*(20\d{2})", pg)
+            if m and hdr:
+                vals = [_f(x) or 0.0 for x in m.group(1).split()]
+                yrs = [int(h) for h in hdr][:len(vals)]
+                psrc = _src(rec, pi + 1, "Annual groundwater production (the dashboard's chart as printed)")
+                how = " — read by OCR from a scan" if rec.get("ocr") else ""
+                pub = int((rec.get("creationdate") or "2022")[-8:-4]) if rec.get("creationdate") else 2022
+                for y, v in zip(yrs, vals):
+                    out.append(obs(MP, y, "district", "TOTAL", "reported_production_af", v,
+                                   "reported by permittees to the District, as the 2021 Annual Report printed the dashboard's total" + how,
+                                   "unit not printed on the page (the dashboard's AcreFeet field)", psrc, stated_in_report_year=pub))
+                docs_used.append({"label": rec["label"], "url": rec["url"], "doc_id": rec["doc_id"], "year": 2021, "table_page": pi + 1,
+                                  "checks": {"years_printed": yrs, "agree_with_dashboard_today_within_1af": [y for y, v in zip(yrs, vals) if abs(v - by_year.get(y, 0)) <= 1.0],
+                                             "differ_from_dashboard_today": {y: round(by_year.get(y, 0) - v, 2) for y, v in zip(yrs, vals) if abs(v - by_year.get(y, 0)) > 1.0}},
+                                  "narrative": None, "ocr": (rec.get("ocr") or {}).get("method")})
+                break
+    return out, docs_used, notes
+
+
+COUNTIES = {CW: ["Bell"], CP: ["Matagorda"], MP: ["Pecos"], PAN: ["Panola"], PRA: ["Ellis", "Hill", "Johnson", "Somervell"],
             EVG: ["Atascosa", "Frio", "Karnes", "Wilson"], PGCD: ["Armstrong", "Carson", "Donley", "Gray", "Hutchinson", "Potter", "Roberts", "Wheeler"]}
 COUNTY_NOTE = {n: ("the District is one county, so a district total is also that county's district-regulated total — it is still not the county's "
                    "pumping (exempt wells are estimated or excluded, and the county may hold other authorities)" if len(c) == 1 else
@@ -578,7 +751,7 @@ def canonical(observations: list[dict]) -> tuple[list[dict], list[dict]]:
 
 
 def build(only: str | None = None) -> dict:
-    readers = {CW: read_clearwater, CP: read_coastal_plains, PAN: read_panola, PRA: read_prairielands, EVG: read_evergreen, PGCD: read_panhandle}
+    readers = {CW: read_clearwater, CP: read_coastal_plains, PAN: read_panola, PRA: read_prairielands, EVG: read_evergreen, PGCD: read_panhandle, MP: read_middle_pecos}
     all_obs, districts = [], {}
     for name, fn in readers.items():
         if only and only.lower() not in name.lower():

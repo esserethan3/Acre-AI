@@ -191,7 +191,7 @@ def _short(dist: str) -> str:
             else "Mid-East Texas GCD" if dist.startswith("Mid-East") else "Hickory UWCD" if dist.startswith("Hickory")
             else "Headwaters GCD" if dist.startswith("Headwaters") else "Coastal Plains GCD" if dist.startswith("Coastal Plains")
             else "Clearwater UWCD" if dist.startswith("Clearwater") else "Panola County GCD" if dist.startswith("Panola")
-            else "Southeast Texas GCD" if dist.startswith("Southeast Texas") else "Post Oak Savannah GCD" if dist.startswith("Post Oak Savannah") else dist)
+            else "Southeast Texas GCD" if dist.startswith("Southeast Texas") else "Post Oak Savannah GCD" if dist.startswith("Post Oak Savannah") else "Sutton County UWCD" if dist.startswith("Sutton County") else dist)
 
 
 def _ident(w: dict) -> str:
@@ -250,7 +250,7 @@ def clause(lat, lon) -> str:
              else "Mid-East Texas GCD" if dist.startswith("Mid-East") else "Hickory UWCD" if dist.startswith("Hickory")
              else "Headwaters GCD" if dist.startswith("Headwaters") else "Coastal Plains GCD" if dist.startswith("Coastal Plains")
              else "Clearwater UWCD" if dist.startswith("Clearwater") else "Panola County GCD" if dist.startswith("Panola")
-             else "Southeast Texas GCD" if dist.startswith("Southeast Texas") else "Post Oak Savannah GCD" if dist.startswith("Post Oak Savannah") else dist)
+             else "Southeast Texas GCD" if dist.startswith("Southeast Texas") else "Post Oak Savannah GCD" if dist.startswith("Post Oak Savannah") else "Sutton County UWCD" if dist.startswith("Sutton County") else dist)
     change = l["depth_to_water_ft"] - f["depth_to_water_ft"]
     mi = n["km"] * 0.621371
     aq = (w.get("aquifer") or "").split(" (")[0]
@@ -258,6 +258,7 @@ def clause(lat, lon) -> str:
     quarterly = kind.startswith("median of the readings the District's annual report tabulates")   # Clearwater: a year row is the median of the report's tabulated readings
     seasonal = kind.startswith("median of the District's spring and fall static levels")          # Southeast Texas: a year row is the median of the report's spring and fall static levels
     monthly = kind.startswith("median of the District's monthly") or quarterly or seasonal  # Headwaters: a year row is the median of the sheet's monthly static levels
+    table_monthly = kind.startswith("median of the District's monthly depths to water as the water-level table")  # Sutton County: the monthly table in its annual report, feet below ground level
     cadence = "tabulated" if quarterly else "spring-and-fall" if seasonal else "monthly"
     telemetry = bool(f.get("readings")) and w.get("series_kind") != "field readings" and not monthly  # Middle Pecos: a year row is the median of near-daily telemetry
     field = bool(f.get("readings")) and w.get("series_kind") == "field readings"    # Mid-East Texas: dated field readings by driller, TWDB or the District
@@ -299,6 +300,7 @@ def clause(lat, lon) -> str:
     out += (f" (district network read {meta().get('retrieved')}). "
             + ("A year's median is the middle of the depths to water the District's annual report tabulates for that well (its quarterly measurements and, at the wells it or TWDB monitors continuously, daily rows), not a measurement on a named day — " if quarterly
                else "A year's median is the middle of that well's spring and fall static levels as the District's annual report prints them (depth below land surface from the measuring point and its height), not a measurement on a named day — " if seasonal
+               else "A year's median is the middle of that well's monthly depths to water as the table in the District's annual report prints them (feet below ground level, the months it could not read left blank or marked), not a measurement on a named day — " if table_monthly
                else "A year's median is the middle of that well's monthly depths to water as the District's report prints them, not a measurement on a named day — " if monthly and w.get("altitude_ft") is None
                else "A year's median is the middle of that well's monthly static levels as the District's sheet prints them (depth from the sheet's surface elevation), not a measurement on a named day — " if monthly
                else "A year's median is the middle of that well's telemetered readings, not a measurement on a named day — " if telemetry

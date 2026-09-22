@@ -9827,9 +9827,9 @@ if os.path.exists(_dlh):
           and _bvp[1][2]["layout"] == "2024" and _bvp[1][2]["method"] == "air line" and _bvp[1][2]["depth"] == "348.63" and _bvp[1][3]["method"] == "electric line" and _bvp[2] == "1 2"
           and "Name" not in json.dumps(_bvp[1]) and "Some One" not in json.dumps(_bvp[1]) and _bdwl._bv_date("13/40/2020") is None and _bdwl._bv_date("2/23/2022") == "2022-02-23",
           "  the screenshot parser on fixture text: both dashboard layouts, a status with '< 24 hrs', the edit-icon glyph before a row, the method words, the staff name dropped, the pager, an impossible date refused")
-    check(_dlhd["meta"]["wells"] == len(_dlhd["wells"]) == 7121 and _dlhd["meta"]["readings"] == sum(len(w["series"]) for w in _dlhd["wells"]) and len(_dlhd["rollup"]) == 131 and "Brazos Valley" in _dlhd["meta"]["series_note"]
-          and "Coastal Plains" in _dlhd["meta"]["series_note"] and "opaque keys" in _dlhd["meta"]["retention"],
-          f"  the levels store: 7,121 wells across ten sources, {_dlhd['meta']['readings']:,} year rows, 131 roll-ups; the series note and retention name the new sources")
+    check(_dlhd["meta"]["wells"] == len(_dlhd["wells"]) == 7238 and _dlhd["meta"]["readings"] == sum(len(w["series"]) for w in _dlhd["wells"]) and len(_dlhd["rollup"]) == 141 and "Brazos Valley" in _dlhd["meta"]["series_note"]
+          and "Coastal Plains" in _dlhd["meta"]["series_note"] and "Clearwater" in _dlhd["meta"]["series_note"] and "opaque keys" in _dlhd["meta"]["retention"] and "Clearwater" in _dlhd["meta"]["retention"] and len(_dlhd["meta"]["districts"]) == 10,
+          f"  the levels store: 7,238 wells across ten districts (batch 34 adds Clearwater's 117), {_dlhd['meta']['readings']:,} year rows, 141 roll-ups; the series note and retention name the new sources")
     # Batch 22: Coastal Plains GCD's monitor-well report — the PDF its Well Data page links: monthly depths since 2005 with the report's positions.
     _cps = _dlhd["meta"]["sources"].get("cpgcd_monitor_wells") or {}
     _cpw = [w for w in _dlhd["wells"] if w["district"].startswith("Coastal Plains")]
@@ -10534,6 +10534,90 @@ if os.path.exists(_dlh):
           and _bgc.summarise("1", {"dates": ["2026-09-21"], "cfs": [4.0], "approval": ["P"], "qualifier": [None]}, None, "2026-09-22")["latest"]["why"] == "no day-of-year percentiles for this site"
           and _bgc.summarise("1", None, _gctab, "2026-09-22") == {"latest": None, "window": None, "water_year": None},
           "  a daily value in another unit is refused; summarise on synthetic days: the latest day classed against its date, the 30-day window counting only the dates with a published percentile, the water year's elapsed days and days of no flow; no percentiles and no days each handled")
+
+    # Batch 34: Clearwater UWCD's monitor-well water levels from Appendix O of its own annual report — read from the PDF's word boxes, the tables laid on their own column grid.
+    import build_district_water_levels as _bdwl34
+    _cus = _dlhd["meta"]["sources"].get("cuwcd_monitor_wells") or {}
+    _cuw = [w for w in _dlhd["wells"] if w["district"].startswith("Clearwater")]
+    _cub = {w["key"]: w for w in _cuw}
+    check(_cus and _cus["wells"] == len(_cuw) == 117 and _cus["wells_with_a_position"] == sum(1 for w in _cuw if w["lat"] is not None) == 111 and _cus["wells_with_a_state_well_number"] == sum(1 for w in _cuw if w["state_well_number"]) == 113
+          and _cus["wells_numbered_from_a_district_label"] == 1 and _cus["label_numbers_without_a_gwdb_row"] == 0 and _cus["wells_under_a_column_key_only"] == 4 and _cus["wells_by_table"] == {"Edwards (BFZ)": 50, "Upper Trinity": 8, "Middle Trinity": 59}
+          and _cus["measurements"] == sum(len(w["measurements"]) for w in _cuw) == 9733 and _cus["readings"] == sum(len(w["series"]) for w in _cuw) == 1179 and _cus["years"] == [1966, 2025] and _cus["counties"] == ["Bell", "Burnet", "Coryell", "Williamson"]
+          and _cus["document"]["pages"] == 184 and _cus["document"]["appendix_o_pages"] == [146, 181] and _cus["document"]["same_document_as_first_read"] is True and _cus["document"]["read_with"].startswith("pdftotext -layout")
+          and "cuwcd.org" in _cus["public_evidence"] and _cus["parse"]["values_read"] == 9733 and _cus["parse"]["values_unassigned"] == 0 and _cus["parse"]["name_rows_skipped"] == 36 and _cus["parse"]["date_rows"] == 3838
+          and _cus["parse"]["values_above_land_surface"] == 0 and _cus["parse"]["dates_unreadable"] == 0 and _cus["parse"]["duplicate_cells_conflicting"] == 1,
+          f"Clearwater UWCD: {_cus.get('wells')} monitor wells from three of the four tables in its own annual report ({_cus.get('measurements'):,} dated readings 1966–2025, 113 under state well numbers, 111 positioned by the GWDB), every value on those tables assigned to a column")
+    _cur = _cus["tables_refused"]
+    check(len(_cur) == 1 and _cur[0]["table"] == "Lower Trinity" and _cur[0]["pages"] == 11 and "70% on them" in _cur[0]["why"] and "55 columns against 37 summary cells" in _cur[0]["why"] and "Lower Trinity" not in _cus["wells_by_table"]
+          and all(t["alignment"].startswith("values on the header cells") for t in _cus["parse"]["tables"].values()) and _cus["parse"]["tables"]["Edwards (BFZ)"]["state_numbers_on_the_row"] == 48 and _cus["parse"]["tables"]["Middle Trinity"]["columns"] == 60,
+          "  the Lower Trinity table is refused with its reason — its rows stand off its header and pool into more columns than the summary row has — while the three read tables stand on their header cells")
+    _cu1 = _cub["5805404"]
+    check(_cu1["aquifer"] == "Edwards (BFZ)" and _cu1["county"] == "Bell" and _cu1["county_from"] == "TWDB GWDB, by state well number" and abs(_cu1["lat"] - 30.9327472) < 1e-6 and _cu1["altitude_ft"] == 680.0 and _cu1["state_well_number_from"] == "the report's State # row"
+          and len(_cu1["measurements"]) == 28 and _cu1["measurements"][0] == {"date": "2019-07-22", "depth_to_water_ft": 81.8} and _cu1["measurements"][-1] == {"date": "2025-12-30", "depth_to_water_ft": 85.7}
+          and _cu1["series"][-1]["year"] == 2025 and _cu1["series"][-1]["readings"] == 4 and _cu1["series"][-1]["depth_to_water_ft"] == 85.75 and _cu1["series"][-1]["level_ft_msl"] == 594.25 and _cu1["series"][-1]["first"] == "2025-03-25"
+          and _cu1["series"][-1]["depth_to_water_ft"] == round(sum(sorted(m["depth_to_water_ft"] for m in _cu1["measurements"] if m["date"].startswith("2025"))[1:3]) / 2, 2)
+          and _cub["5811102"]["state_well_number_from"].startswith("the District's own label") and _cub["5811102"]["county"] == "Williamson" and len(_cub["5811102"]["measurements"]) == 3
+          and all(w["series_kind"].startswith("median of the readings the District's annual report tabulates") and w["measuring_point_ft"] is None and w["well_depth_ft"] is None for w in _cuw)
+          and all(m["depth_to_water_ft"] > 0 for w in _cuw for m in w["measurements"]) and all(w["measurements"] == sorted(w["measurements"], key=lambda m: m["date"]) for w in _cuw),
+          "  well 5805404 (Edwards, Bell County by the GWDB, 680 ft): 28 readings 2019–2025 kept as printed, 2025's median the middle of its four; 5811102's number came from the District's M-####### label and the GWDB confirms it in Williamson County; every depth positive, every series dated in order")
+    _cuo = [w for w in _cuw if not w["state_well_number"]]
+    check(sorted(w["key"] for w in _cuo) == ["cuwcd-edwards-col23", "cuwcd-edwards-col50", "cuwcd-middle-trinity-col21", "cuwcd-middle-trinity-col29"] and all(w["county"] is None and w["lat"] is None and w["label"].startswith("column ") and "not carried" in w["label"] for w in _cuo)
+          and not _re.search(r"Avila|Trihn|Coppin|Thaler|Yepez|Carlile|Fischer|Konecci|Mattingly|Robinson|Briggs|Oakalla|CTGCD|M-17|E-02-|N2-0|TWDB-Gatesville", json.dumps(_cuw)) and not {"name", "district_well_number", "owner", "cuwcd_number"} & {k for w in _cuw for k in w}
+          and _cus["dropped_fields"][0].startswith("Well Name") and "never read" in _cus["dropped_fields"][0],
+          "  four columns with no state well number stand under their table position with no county or position; no owner surname, District label or permit number anywhere on the Clearwater rows")
+    _cuq = [r for r in _dlhd["rollup"] if r["district"].startswith("Clearwater")]
+    check(next(r for r in _cuq if r["county"] == "Bell" and r["aquifer"] == "Edwards")["wells"] == 44 and next(r for r in _cuq if r["county"] == "Bell" and r["aquifer"] == "Edwards")["span"] == "1966–2025"
+          and next(r for r in _cuq if r["county"] == "Bell" and r["aquifer"] == "Middle Trinity")["wells"] == 45 and next(r for r in _cuq if r["county"] == "Bell" and r["aquifer"] == "Upper Trinity")["wells"] == 7
+          and any(r["county"] is None for r in _cuq) and _dlhd["meta"]["wells"] == len(_dlhd["wells"]) and "Clearwater Underground Water Conservation District" in _dlhd["meta"]["districts"],
+          f"  Bell County's roll-ups over the District's Edwards (44 wells, 1966–2025), Middle Trinity (45) and Upper Trinity (7) monitor wells, the unnumbered columns rolled up without a county: {[(r['county'], r['aquifer'], r['wells']) for r in _cuq if r['county'] == 'Bell']}")
+    _cuc = _dlv.clause(30.93, -97.49)
+    check(_cuc.startswith("; Clearwater UWCD's own annual-report-tabulated monitor well 5805404 (Edwards), 0.3 mi away, read depth to water 81.8 ft in 2019 (the median of 3 readings its report tabulates) and 85.8 ft in 2025 (the median of 4 readings its report tabulates) — the water table there fell 4.0 ft between those two years; across the District's 44 Edwards wells in Bell County the median change 1966–2025 is ")
+          and "A year's median is the middle of the depths to water the District's annual report tabulates for that well (its quarterly measurements, daily at the wells TWDB records), not a measurement on a named day — not the water table under this parcel, not a yield and not a pumping figure" in _cuc
+          and _dlv.clause(30.95, -97.54).startswith("; Clearwater UWCD's own annual-report-tabulated monitor well 5804627 (Edwards), 0.1 mi away, read depth to water 40.0 ft in 1998 (one reading, 1998-03-16)"),
+          f"  a Bell County point: the District's monitor well by its state well number, its first and last year medians with the count its report tabulates, the county roll-up, and a median explained as the report's tabulated depths: {_cuc[:120]}")
+    # Batch 34 fixtures: the word-box parser on synthetic pages — a table on its header cells with a label-numbered column and an unnumbered one, the name row never read, a duplicate and a conflicting cell, a positive level, an unreadable date; a displaced table mapped in order; a table refused.
+    def _cuwd(cx, y, t, half=15.0):
+        return f'<word xMin="{cx - half:.1f}" yMin="{y:.1f}" xMax="{cx + half:.1f}" yMax="{y + 10:.1f}">{t}</word>'
+    def _cupage(words):
+        return '<page width="1000.000000" height="800.000000">' + "".join(words) + "</page>"
+    def _cutitle(*parts):
+        return [_cuwd(100 + 60 * i, 10, p) for i, p in enumerate(parts)]
+    _cuA1 = _cupage(_cutitle("Clearwater", "UWCD", "-", "Edwards", "BFZ", "Monitor", "Wells")
+                    + [_cuwd(20, 30, "State"), _cuwd(50, 30, "#"), _cuwd(200, 30, "58-05-404"), _cuwd(300, 30, "58-12-101")]
+                    + [_cuwd(20, 45, "CUWCD"), _cuwd(50, 45, "#"), _cuwd(200, 45, "E-02-021P"), _cuwd(400, 45, "M-1234567"), _cuwd(500, 45, "CTGCD_Smith")]
+                    + [_cuwd(20, 60, "Well"), _cuwd(50, 60, "Name"), _cuwd(200, 60, "Avila"), _cuwd(300, 60, "Trihn"), _cuwd(400, 60, "Young"), _cuwd(500, 60, "Smith")]
+                    + [_cuwd(20, 75, "Highest"), _cuwd(200, 75, "-10.00"), _cuwd(300, 75, "-20.00"), _cuwd(400, 75, "-30.00"), _cuwd(500, 75, "-40.00")]
+                    + [_cuwd(20, 90, "Lowest"), _cuwd(200, 90, "-15.00"), _cuwd(300, 90, "-25.00"), _cuwd(400, 90, "-35.00"), _cuwd(500, 90, "-45.00")]
+                    + [_cuwd(20, 105, "1/1/2020"), _cuwd(60, 105, "0:00"), _cuwd(200, 105, "-12.50"), _cuwd(300, 105, "-22.00"), _cuwd(500, 105, "5.00")]
+                    + [_cuwd(20, 120, "2/30/2020"), _cuwd(200, 120, "-99.00")]
+                    + [_cuwd(20, 135, "3/1/2020"), _cuwd(200, 135, "-13.00"), _cuwd(400, 135, "-31.00")])
+    _cuA2 = _cupage([_cuwd(20, 30, "State"), _cuwd(50, 30, "#"), _cuwd(200, 30, "58-05-404"), _cuwd(300, 30, "58-12-101")]
+                    + [_cuwd(20, 45, "CUWCD"), _cuwd(50, 45, "#"), _cuwd(200, 45, "E-02-021P"), _cuwd(400, 45, "M-1234567"), _cuwd(500, 45, "CTGCD_Smith")]
+                    + [_cuwd(20, 60, "Well"), _cuwd(50, 60, "Name"), _cuwd(200, 60, "Avila")]
+                    + [_cuwd(20, 75, "Highest"), _cuwd(200, 75, "-10.00"), _cuwd(300, 75, "-20.00"), _cuwd(400, 75, "-30.00"), _cuwd(500, 75, "-40.00")]
+                    + [_cuwd(20, 105, "3/1/2020"), _cuwd(200, 105, "-13.00")] + [_cuwd(20, 120, "4/1/2020"), _cuwd(200, 120, "-13.50")] + [_cuwd(20, 135, "1/1/2020"), _cuwd(300, 135, "-22.50")])
+    _cuB = _cupage(_cutitle("Clearwater", "UWCD", "-", "Upper", "Trinity", "Monitor", "Wells")
+                   + [_cuwd(20, 30, "State"), _cuwd(50, 30, "#"), _cuwd(200, 30, "40-57-902"), _cuwd(300, 30, "40-57-905")]
+                   + [_cuwd(20, 75, "Highest"), _cuwd(200, 75, "-90.00"), _cuwd(300, 75, "-190.00")]
+                   + [_cuwd(20, 105, "1/1/2021"), _cuwd(232, 105, "-100.00"), _cuwd(332, 105, "-200.00")] + [_cuwd(20, 120, "2/1/2021"), _cuwd(232, 120, "-101.00")])
+    _cuC = _cupage(_cutitle("Clearwater", "UWCD", "-", "Lower", "Trinity", "Monitor", "Wells")
+                   + [_cuwd(20, 30, "State"), _cuwd(50, 30, "#"), _cuwd(200, 30, "58-03-410"), _cuwd(300, 30, "58-03-411"), _cuwd(400, 30, "40-57-602")]
+                   + [_cuwd(20, 75, "Highest"), _cuwd(200, 75, "-1.00"), _cuwd(300, 75, "-2.00"), _cuwd(400, 75, "-3.00")]
+                   + [_cuwd(20, 105, "1/1/2021"), _cuwd(240, 105, "-100.00"), _cuwd(340, 105, "-200.00")] + [_cuwd(20, 120, "2/1/2021"), _cuwd(270, 120, "-101.00"), _cuwd(370, 120, "-201.00")])
+    _cuP, _cuN = _bdwl34.cuwcd_parse_appendix_o(_cuA1 + _cuA2 + _cuB + _cuC)
+    check(set(_cuP) == {"58-05-404|Edwards (BFZ)", "58-12-101|Edwards (BFZ)", "1234567|Edwards (BFZ)", "col4|Edwards (BFZ)", "40-57-902|Upper Trinity", "40-57-905|Upper Trinity"}
+          and _cuP["58-05-404|Edwards (BFZ)"]["readings"] == {"2020-01-01": 12.5, "2020-03-01": 13.0, "2020-04-01": 13.5} and _cuP["58-12-101|Edwards (BFZ)"]["readings"] == {"2020-01-01": 22.0}
+          and _cuP["1234567|Edwards (BFZ)"] == {"swn": "1234567", "swn_from_label": True, "column": 3, "aquifer": "Edwards (BFZ)", "readings": {"2020-03-01": 31.0}} and _cuP["col4|Edwards (BFZ)"]["readings"] == {"2020-01-01": -5.0} and _cuP["col4|Edwards (BFZ)"]["swn"] is None
+          and _cuP["40-57-902|Upper Trinity"]["readings"] == {"2021-01-01": 100.0, "2021-02-01": 101.0} and _cuP["40-57-905|Upper Trinity"]["readings"] == {"2021-01-01": 200.0},
+          "cuwcd_parse_appendix_o on synthetic pages: values land on their columns, a state well number from the District's M-####### label is flagged as such, an unnumbered column is keyed by position, a positive level becomes a negative depth, the displaced table's value columns map to its summary cells in order")
+    check(_cuN["pages"] == 4 and _cuN["header_pages"] == 4 and _cuN["date_rows"] == 7 and _cuN["values_read"] == 9 and _cuN["values_unassigned"] == 0 and _cuN["dates_unreadable"] == 1 and _cuN["duplicate_cells_same_value"] == 1 and _cuN["duplicate_cells_conflicting"] == 1
+          and _cuN["values_above_land_surface"] == 1 and _cuN["name_rows_skipped"] == 2 and _cuN["columns_without_a_state_well_number"] == 1 and _cuN["columns_numbered_from_a_district_label"] == 1
+          and _cuN["tables"]["Edwards (BFZ)"] == {"pages": 2, "columns": 4, "wells": 4, "values": 6, "alignment": "values on the header cells; nearest cell within the tolerance", "state_numbers_on_the_row": 2}
+          and _cuN["tables"]["Upper Trinity"]["alignment"].startswith("values on a grid displaced from the header (0% on the cells); the 2 value columns pooled over the table's pages mapped to the 2 summary cells in order") and _cuN["tables"]["Upper Trinity"]["values"] == 3
+          and _cuN["tables_refused"] == [{"table": "Lower Trinity", "why": "its values stand off the header cells (0% on them) and pool into 4 columns against 3 summary cells, so no mapping is asserted", "pages": 1}] and "Lower Trinity" not in _cuN["tables"]
+          and _bdwl34._cu_clusters([100, 105, 111, 140, 300, 309]) == [(100 + 105 + 111) / 3, 140.0, 304.5]
+          and "Avila" not in json.dumps(_cuP) and "CTGCD" not in json.dumps(_cuP) and "E-02-021P" not in json.dumps(_cuP),
+          "  the counts: a duplicate cell counted once, a conflicting cell kept at its first value and counted, an impossible date counted, the name rows skipped, the refused table named with its two counts, no name or label in the parse")
 
 # ---------------------------------------------------------------- district well registers and monitoring networks: three publications named for what they are
 print("\ndistrict well registers: Middle Pecos's own register decoded by its own layers, a consultant's subset and a DRAFT network named as such, owners dropped, confidential rows counted")

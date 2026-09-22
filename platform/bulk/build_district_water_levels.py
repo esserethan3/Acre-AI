@@ -626,7 +626,8 @@ def pgcd() -> tuple[list[dict], dict]:
 HGCD = "Headwaters Groundwater Conservation District"
 HGCD_PAGE = "https://www.hgcd.org/water-data"
 HGCD_HISTORY = {"Edwards": "https://www.hgcd.org/_files/ugd/dadc16_314602fb3a1a4252a0593a5332ba744c.pdf",
-                "Middle Trinity": "https://www.hgcd.org/_files/ugd/dadc16_cb16dca80de246dc8139ca0c04f5d8cb.pdf"}
+                "Middle Trinity": "https://www.hgcd.org/_files/ugd/dadc16_cb16dca80de246dc8139ca0c04f5d8cb.pdf",
+                "Lower Trinity": "https://www.hgcd.org/_files/ugd/dadc16_e407e1931c9640938b61d384f9eb386f.pdf"}
 HGCD_MONTHLY = "https://www.hgcd.org/_files/ugd/dadc16_659cfe1672d34ff996cbfb18890670d4.pdf"
 HGCD_AQUIFER_LETTERS = {"Ed": "Edwards", "Ell": "Ellenburger", "L": "Lower Trinity", "M": "Middle Trinity", "C": "commingled aquifers (as the District codes it)"}
 HGCD_METHODS = {"Sat": "satellite-telemetered recorder (the District's 'Sat')", "E-Line": "electric line", "Sonic-Dp": "sonic (depth)", "Sonic-Nm": "sonic (the District's 'Sonic-Nm')"}
@@ -663,61 +664,149 @@ def _hgcd_month(tok: str):
 
 
 def hgcd_history_sheets() -> tuple[dict[str, dict], dict]:
-    """The District's two monitor-well history sheets (Edwards; Middle Trinity), each a set of pages with the wells as
-    columns — state well number, name (dropped), elevation, pump in well, aquifer code, total depth, GPS — and a row per
-    month carrying (measure date, static level above sea level) per well. Returns {swn: well} with monthly readings."""
+    """The District's three monitor-well history sheets (Edwards; Middle Trinity; Lower Trinity), each a set of pages
+    with the wells as columns — state well number, name (dropped), elevation, pump in well, aquifer code, total depth,
+    GPS — and a row per month carrying (measure date, static level above sea level) per well. Returns {swn: well} with
+    monthly readings.
+
+    EVERY CELL IS ASSIGNED TO THE WELL WHOSE COLUMN IT SITS UNDER — the column being the position of the state well
+    number that heads it — never by counting matched cells from the left. An attribute line matched by pattern and
+    assigned by index shifts every later well on the page by one the moment a single cell fails the pattern (a GPS
+    printed '99 056 45.6', a depth 'TD 410 FT' or 'TD 207.3 ft', seconds with two decimals), which is how the Middle
+    Trinity sheet's coordinates came out one well to the left until this was found. A month row with every cell
+    present (1 + 2n tokens) is read by index; one with blank cells (the Lower Trinity sheet has no other kind) is read
+    by the position of each level against the level columns learnt from a complete row on the page, or the header's
+    well columns where the page has none.
+
+    A reading is keyed by the well's own MEASURE DATE (the column is headed 'Measure Date'; a row label can be
+    mistyped — the sheet's 'Jun-31' row carries 'Jun-16' cells). Where two cells of one well claim the same measure
+    date, the one whose row label agrees with it keeps the key and the other is placed under its own row label and
+    counted; where neither or both agree the first is kept and the conflict counted. A cell whose date and row label
+    are both after today is skipped and counted. A GPS with a three-digit minute is not read (99 05 or 99 56 cannot be
+    told apart) and is counted; TWDB's GWDB fills the position by state well number downstream."""
     wells: dict[str, dict] = {}
     counts = {}
-    this_year = _dt.date.today().year
+    today = (_dt.date.today().year, _dt.date.today().month)
     for sheet, url in HGCD_HISTORY.items():
         text = _pdf_text(url)
-        rows_read = rows_skipped = future_skipped = 0
+        c: dict[str, int] = {k: 0 for k in ("month_rows_complete", "month_rows_with_blank_cells_read_by_position", "month_rows_without_a_cell", "cells_not_under_a_column",
+                                             "cell_dates_disagreeing_with_the_row_label", "cells_rekeyed_to_the_row_label_after_a_collision", "duplicate_cells_identical",
+                                             "duplicate_cells_conflicting_first_kept", "cells_dated_after_today_skipped", "gps_with_a_three_digit_minute_not_read")}
         for page in text.split("\f"):
             lines = [l for l in page.split("\n") if l.strip()]
-            head = next((l for l in lines if l.strip().startswith("State Well")), None)
+            head = next((l for l in lines if "State Well" in l), None)
             if not head:
                 continue
-            swns = [t.lstrip("*") for t in re.findall(r"\*?\d{5,7}", head)]
-            elev_line = next((l for l in lines if l.strip().startswith("Elevation")), "")
-            elevs = [float(x) for x in re.findall(r"(\d{3,4}) ft", elev_line)]
-            aq_line = next((l for l in lines if l.strip().startswith("AQ Code")), "")
-            aqs = re.findall(r"(\d{3} [A-Z]{4,5})", aq_line)
-            td_line = next((l for l in lines if l.strip().startswith("Total Depth")), "")
-            tds = [float(x) for x in re.findall(r"(\d{2,4}) ft", td_line)]
-            gps_line = next((l for l in lines if l.strip().startswith("GPS")), "")
-            gps = re.findall(r"(\d{2}) (\d{2}) (\d{2}\.\d) +(\d{2,3}) (\d{2}) (\d{2}\.\d)", gps_line)
-            for i, swn in enumerate(swns):
-                w = wells.setdefault(swn, {"sheet": sheet, "elevation_ft": None, "aquifer_code": None, "well_depth_ft": None, "lat": None, "lon": None, "monthly": {}})
-                if i < len(elevs) and w["elevation_ft"] is None:
-                    w["elevation_ft"] = elevs[i]
-                if i < len(aqs) and w["aquifer_code"] is None:
-                    w["aquifer_code"] = aqs[i].replace(" ", "")
-                if i < len(tds) and w["well_depth_ft"] is None:
-                    w["well_depth_ft"] = tds[i]
-                if i < len(gps) and w["lat"] is None:
-                    g = gps[i]
-                    w["lat"], w["lon"] = round(_dms(g[0], g[1], g[2]), 6), round(-_dms(g[3].lstrip("0") or "0", g[4], g[5]), 6)
-            for l in lines:
-                toks = l.split()
-                ym = _hgcd_month(toks[0]) if toks else None
-                if not ym or len(toks) != 1 + 2 * len(swns):
-                    if toks and _hgcd_month(toks[0]):
-                        rows_skipped += 1
+            swn_m = list(re.finditer(r"\*?\d{5,7}", head))
+            swns = [m.group(0).lstrip("*") for m in swn_m]
+            col = [(m.start() + m.end()) / 2 for m in swn_m]
+            n = len(swns)
+
+            def nearest(x, ref=col):
+                return min(range(n), key=lambda k: abs(ref[k] - x))
+
+            def by_col(line, pat):
+                out: dict[int, re.Match] = {}
+                for m in re.finditer(pat, line):
+                    out.setdefault(nearest((m.start() + m.end()) / 2), m)
+                return out
+
+            for swn in swns:
+                w = wells.setdefault(swn, {"sheet": sheet, "sheets": [], "elevation_ft": None, "aquifer_code": None, "well_depth_ft": None, "lat": None, "lon": None, "monthly": {}})
+                if sheet not in w["sheets"]:
+                    w["sheets"].append(sheet)
+            for k, m in by_col(next((l for l in lines if l.strip().startswith("Elevation")), ""), r"(\d{3,4}) ft").items():
+                if wells[swns[k]]["elevation_ft"] is None:
+                    wells[swns[k]]["elevation_ft"] = float(m.group(1))
+            for k, m in by_col(next((l for l in lines if l.strip().startswith("AQ Code")), ""), r"(\d{3} [A-Z]{4,5})").items():
+                if wells[swns[k]]["aquifer_code"] is None:
+                    wells[swns[k]]["aquifer_code"] = m.group(1).replace(" ", "")
+            for k, m in by_col(next((l for l in lines if l.strip().startswith("Total Depth")), ""), r"(\d{2,4}(?:\.\d)?) ?[Ff][Tt]\b").items():
+                if wells[swns[k]]["well_depth_ft"] is None:
+                    wells[swns[k]]["well_depth_ft"] = float(m.group(1))
+            for m in re.finditer(r"(\d{2}) (\d{2,3}) (\d{2}\.\d{1,2}) +(\d{2,3}) (\d{2,3}) (\d{2}\.\d{1,2})", next((l for l in lines if l.strip().startswith("GPS")), "")):
+                g = m.groups()
+                if len(g[1]) == 3 or len(g[4]) == 3:
+                    c["gps_with_a_three_digit_minute_not_read"] += 1
                     continue
-                rows_read += 1
-                for i, swn in enumerate(swns):
-                    lvl = _num(toks[2 + 2 * i])
-                    if lvl is None or lvl <= 0:
+                w = wells[swns[nearest((m.start() + m.end()) / 2)]]
+                if w["lat"] is None:
+                    w["lat"], w["lon"] = round(_dms(g[0], g[1], g[2]), 6), round(-_dms(g[3].lstrip("0") or "0", g[4], g[5]), 6)
+            # the level columns, learnt from the first complete row on the page
+            lvl_col = None
+            for l in lines:
+                toks = [(m.group(0), (m.start() + m.end()) / 2) for m in re.finditer(r"\S+", l)]
+                if toks and _hgcd_month(toks[0][0]) and len(toks) == 1 + 2 * n:
+                    lvl_col = [toks[2 + 2 * k][1] for k in range(n)]
+                    break
+            for l in lines:
+                toks = [(m.group(0), (m.start() + m.end()) / 2) for m in re.finditer(r"\S+", l)]
+                if not toks:
+                    continue
+                ym = _hgcd_month(toks[0][0])
+                if not ym:
+                    continue
+                if len(toks) == 1 + 2 * n:
+                    cells = [(_hgcd_month(toks[1 + 2 * k][0]), _num(toks[2 + 2 * k][0]), k) for k in range(n)]
+                    c["month_rows_complete"] += 1
+                else:
+                    cells, k = [], 1
+                    while k < len(toks):
+                        d = _hgcd_month(toks[k][0])
+                        v = _num(toks[k + 1][0]) if k + 1 < len(toks) else None
+                        if d and v is not None:
+                            ref = lvl_col or col
+                            idx = nearest(toks[k + 1][1], ref)
+                            if abs(ref[idx] - toks[k + 1][1]) > 14:
+                                c["cells_not_under_a_column"] += 1
+                            else:
+                                cells.append((d, v, idx))
+                            k += 2
+                        else:
+                            k += 1
+                    if not cells:
+                        c["month_rows_without_a_cell"] += 1
                         continue
-                    # the reading is keyed by the well's own measure date where the cell prints one (a row label can be
-                    # mistyped — the sheet's 'Jun-31' row carries 'Jun-16' cells); a date after today is a typo and is skipped
-                    when = _hgcd_month(toks[1 + 2 * i]) or ym
-                    if when[0] > this_year:
-                        future_skipped += 1
+                    c["month_rows_with_blank_cells_read_by_position"] += 1
+                label = f"{ym[0]}-{ym[1]:02d}"
+                for d, v, idx in cells:
+                    if v is None or v <= 0:
                         continue
-                    wells[swn]["monthly"][when] = {"year": when[0], "month": when[1], "level_ft_msl": lvl, "row_label": f"{ym[0]}-{ym[1]:02d}"}
-        counts[sheet] = {"url": url, "wells": sum(1 for w in wells.values() if w["sheet"] == sheet), "month_rows_read": rows_read, "month_rows_not_aligned_skipped": rows_skipped,
-                         "cells_dated_after_today_skipped": future_skipped}
+                    w = wells[swns[idx]]
+                    when = d or ym
+                    if d and d != ym:
+                        c["cell_dates_disagreeing_with_the_row_label"] += 1
+                    if when > today:
+                        if ym <= today:
+                            when = ym
+                        else:
+                            c["cells_dated_after_today_skipped"] += 1
+                            continue
+                    rec = {"year": when[0], "month": when[1], "level_ft_msl": v, "row_label": label}
+                    held = w["monthly"].get(when)
+                    if held is None:
+                        w["monthly"][when] = rec
+                        continue
+                    if held["level_ft_msl"] == v:
+                        c["duplicate_cells_identical"] += 1
+                        continue
+                    held_agrees = held["row_label"] == f"{when[0]}-{when[1]:02d}"
+                    new_agrees = label == f"{when[0]}-{when[1]:02d}"
+                    if held_agrees and not new_agrees and ym <= today and ym not in w["monthly"]:
+                        w["monthly"][ym] = {"year": ym[0], "month": ym[1], "level_ft_msl": v, "row_label": label, "rekeyed": "the cell's measure date collided with another cell of the same date whose row label agreed with it; keyed by this cell's row label"}
+                        c["cells_rekeyed_to_the_row_label_after_a_collision"] += 1
+                    elif new_agrees and not held_agrees:
+                        hl = (int(held["row_label"][:4]), int(held["row_label"][5:7]))
+                        if hl not in w["monthly"]:
+                            w["monthly"][hl] = dict(held, year=hl[0], month=hl[1], rekeyed="the cell's measure date collided with a later cell of the same date whose row label agreed with it; keyed by this cell's row label")
+                            c["cells_rekeyed_to_the_row_label_after_a_collision"] += 1
+                        else:
+                            c["duplicate_cells_conflicting_first_kept"] += 1
+                        w["monthly"][when] = rec
+                    else:
+                        c["duplicate_cells_conflicting_first_kept"] += 1
+        counts[sheet] = {"url": url, "wells": sum(1 for w in wells.values() if sheet in w["sheets"]), "wells_first_listed_here": sum(1 for w in wells.values() if w["sheet"] == sheet),
+                         "month_rows_read": c["month_rows_complete"] + c["month_rows_with_blank_cells_read_by_position"], **c}
     return wells, counts
 
 
@@ -811,17 +900,20 @@ def hgcd() -> tuple[list[dict], dict]:
             from_gwdb += 1
         aq = h.get("sheet") or (mrow["aquifer"] if mrow else None)  # the sheet's aquifer (Edwards / Middle Trinity), else the monthly table's letter
         wells_out.append({"district": HGCD, "state_well_number": swn if re.fullmatch(r"\d{7}", swn) else None, "county": "Kerr", "aquifer": aq, "aquifer_code": h.get("aquifer_code"), "lat": lat, "lon": lon,
+                          "history_sheets": h.get("sheets") or None,
                           "altitude_ft": elev, "base_of_aquifer_depth_ft": None, "measuring_point_ft": None, "well_depth_ft": h.get("well_depth_ft"),
                           "coordinates": coords if lat is not None else "none printed and none in the GWDB",
                           "precinct": mrow["precinct"] if mrow else None, "series": [series[y] for y in sorted(series)],
                           "series_kind": "median of the District's monthly static levels (history sheet), depth from the sheet's surface elevation; the current month from the monthly table"})
         years_all.extend(series)
-    meta = {"service": f"{HGCD_PAGE} → the Edwards and Middle Trinity monitor-well history sheets and the monthly observation table (PDF)", "sheets": hcounts, "monthly_table": mmeta,
+    meta = {"service": f"{HGCD_PAGE} → the Edwards, Middle Trinity and Lower Trinity monitor-well history sheets and the monthly observation table (PDF)", "sheets": hcounts, "monthly_table": mmeta,
+            "wells_on_two_history_sheets": sorted(k for k, h in hist.items() if len(h.get("sheets") or []) > 1),
+            "cells_read_by_column": "every attribute and level cell is assigned to the well whose column it sits under (batch 20); an earlier index-based read shifted coordinates, aquifer codes and depths by one well wherever a single cell failed the pattern, and was corrected here",
             "wells": len(wells_out), "wells_with_a_history": sum(1 for w in wells_out if len(w["series"]) > 1 or w["series"][0].get("readings", 1) > 1),
             "wells_from_the_monthly_table_only": sum(1 for w in wells_out if w["state_well_number"] not in hist), "coordinates_from_gwdb": from_gwdb,
             "years": [min(years_all), max(years_all)] if years_all else None, "readings": sum(len(w["series"]) for w in wells_out),
             "monthly_readings_folded": sum(len(h["monthly"]) for h in hist.values()) - at_surface, "levels_at_or_above_the_surface_skipped": at_surface, "wells_whose_monthly_table_elevation_differs_from_the_sheet": elevation_disagreements,
-            "public_evidence": "the District's own website (hgcd.org) links the three PDFs from its Water Data page",
+            "public_evidence": "the District's own website (hgcd.org) links the four PDFs from its Water Data page",
             "dropped_fields": ["Well Name", "Monitor Well Name/Location", "HGCD PIN", "Pump in Well"],
             "measurement": "static level in feet above mean sea level as the District prints it; depth to water is the sheet's surface elevation minus the level; a year row is the median of the months read, with the count",
             "county": "Kerr (the District is Kerr County)"}

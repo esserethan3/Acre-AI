@@ -761,8 +761,10 @@ was retained; the permitted volumes stay on the request queue's ask.
 
 ## Headwaters GCD: twenty-three years of permits, permitted and pumped, and its monitor wells since 1966 (2026-09-22, later)
 
-Headwaters GCD (Kerr County) links six PDFs from its own Water Data page
-(hgcd.org/water-data). Two carry production and three carry water levels;
+Headwaters GCD (Kerr County) links seven PDFs from its own Water Data page
+(hgcd.org/water-data). Two carry production and four carry water levels
+(the Lower Trinity history sheet was found and read in the correction
+below, on 2026-09-22, later still);
 the sixth (a desired-future-conditions tracking table, 2008–2025, with the
 GMA 9 modelled available groundwater and the District's permitted-plus-
 exempt demand) is read into the DFC family's district-tracking store in the
@@ -772,7 +774,7 @@ section after this one.
 |---|---|---|---|
 | Historic Permit and Production Totals chart | under its bars, a row per year 2003–2025 of the number of permits, the total permitted amount and the total pumped (acre-feet) | `district_production.json` (`read_headwaters`) | 23 years of `permitted_af` (with the permit count) and `reported_production_af` ('Total Pumped', the metering basis not stated on the chart; the annual report calls the same figure 'Permitted Production', so exempt wells are not in it) |
 | Annual Groundwater Report for Year 2025 | permitted volume and permitted production by aquifer (Middle Trinity, Lower Trinity) in gallons and acre-feet; TWDB's 2020 estimate of exempt-well demand; 359 permitted and an estimated 6,801 exempt wells; 246 permits by use (public water supply 151, agriculture 77, commercial 18) | `district_production.json` | aquifer rows under `permitted_af` and `reported_production_af`, the exempt estimate under `estimated_exempt_use_af` (method: TWDB's estimate, not a District measurement), the gallons beside each; checks: parts sum to totals (within 1 af), gallons agree with acre-feet at 325,851, the 2025 totals equal the chart's, the permit count equals the chart's |
-| Edwards Monitor Wells; Middle Trinity Monitor Wells (history sheets) | wells as columns (state well number, name, elevation, pump in well, aquifer code, total depth, GPS) and a row per month of (measure date, static level above sea level): 14 Edwards wells since 2006, 20 Middle Trinity wells since 1966 | `district_water_levels.json` (source `hgcd_monitor_wells`) | a year row per well: the median of the months read (count, first and last month), depth to water as the sheet's surface elevation minus the level; 6,833 monthly readings folded to 752 year rows; a cell dated after today or a level at or above the surface is a mistyped cell and is skipped and counted (13) |
+| Edwards, Middle Trinity and (from the correction below) Lower Trinity Monitor Wells (history sheets) | wells as columns (state well number, name, elevation, pump in well, aquifer code, total depth, GPS) and a row per month of (measure date, static level above sea level): 14 Edwards wells since 2006, 20 Middle Trinity wells since 1966 | `district_water_levels.json` (source `hgcd_monitor_wells`) | a year row per well: the median of the months read (count, first and last month), depth to water as the sheet's surface elevation minus the level; 6,833 monthly readings folded to 752 year rows; a cell dated after today or a level at or above the surface is a mistyped cell and is skipped and counted (13) |
 | Headwaters Monthly Observation Wells (Aug 2026) | 43 Trinity/Ellenburger and 12 Edwards wells: state well number, PIN, name/location, precinct, aquifer letter, surface elevation, the current level, depth to water, the change from the previous month, the measure date and the method | `district_water_levels.json` | the current month's reading with the District's method (electric line, sonic, satellite recorder) on every well; 26 wells only the monthly table lists get a one-reading series; coordinates from the sheets' GPS (33 wells) or TWDB's GWDB by state well number (27), the row saying which |
 
 Dropped: the well names and locations (ranch and family names) and the
@@ -792,6 +794,54 @@ reports, not unused water; reported production 2003–2025 ran from 2,233
 (2003) to 4,858 (2011) acre-feet, median 3,929". The DFC tracking table
 is read in the next section.
 
+
+## Headwaters GCD: the Lower Trinity history sheet, and every cell under its own well's column (2026-09-22, later still)
+
+The Water Data page links a fourth levels PDF the earlier read missed —
+'Historical - Lower Trinity Monitor Well Water Levels' (11 pages, 5 wells,
+monthly static levels since 1998, no row of which has every cell filled) —
+and reading it exposed a defect in how the first two sheets were read.
+Batch 16 matched a sheet's attribute line (elevation, aquifer code, total
+depth, GPS) by pattern and assigned the matches to the wells BY INDEX from
+the left, so one cell the pattern did not match shifted every later well
+on the page by one: the Middle Trinity sheet's first GPS is printed
+'99 056 45.6' (a three-digit minute), so nineteen wells' coordinates came
+out one well to the left; 'TD 410 FT' and 'TD 207.3 ft' on the Edwards
+sheet shifted five depths; two aquifer codes moved. And a month row with a
+blank cell (the Lower Trinity sheet has no other kind; 4 Edwards and 24
+Middle Trinity rows) was skipped whole.
+
+`hgcd_history_sheets` now assigns EVERY cell to the well whose column it
+sits under — the column being the position of the state well number that
+heads it. A complete month row (1 + 2n tokens) is read by index as
+before; a row with blank cells is read by the position of each level
+against the level columns learnt from a complete row on the page, or the
+header's well columns where the page has none. A reading stays keyed by
+the well's own measure date (the column is headed 'Measure Date'; the
+'Jun-31' row carries 'Jun-16' cells); where two cells of one well claim
+the same measure date, the one whose row label agrees keeps the key and
+the other is placed under its row label and counted (89 on the Edwards
+sheet, which reprints rows under a later label; 24 Middle Trinity; 4
+Lower Trinity), and where neither or both agree the first is kept and the
+conflict counted (17 Edwards). A GPS with a three-digit minute is refused
+and counted (99°05' and 99°56' cannot be told apart) and TWDB's GWDB places
+that well by state well number.
+
+What changed in the store: 61 wells (was 60; one Lower Trinity well,
+6908103, 1998–2005, is on no other list, and 5662417 is on both Trinity
+sheets, its `history_sheets` saying so); 827 year rows (was 752) from
+7,751 monthly readings (was 6,833); 13 wells' coordinates corrected (11
+Middle Trinity wells shifted back to their own columns; 5664711 now placed
+by the GWDB; two Edwards wells' GPS and depths corrected); 7 depths and 5
+aquifer codes corrected; a fourth Kerr County roll-up (Lower Trinity, 4
+wells, 1998–2026). Every count is on the source record (`sheets.<name>`:
+rows complete, rows read by position, cells rekeyed, duplicates identical
+and conflicting, the three-digit minute) and `cells_read_by_column`
+records the correction. Tests: the committed counts, the corrected
+positions (5663305 at the District's own GPS, 5664711 from the GWDB,
+6908705, the 207.3 ft and 410 ft depths, the 218HNSL code), the Lower
+Trinity rows, and the reader on a fixture sheet carrying each of the
+five faults.
 
 ## Headwaters GCD: its own DFC tracking report beside the adopted condition (2026-09-22, later)
 

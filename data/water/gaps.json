@@ -2,12 +2,12 @@
  "meta": {
   "version": "water-gaps-2",
   "built": "2026-09-22",
-  "datasets": 102,
+  "datasets": 103,
   "by_state": {
    "NOT_APPLICABLE": 34,
    "MEASURE": 33,
    "COMPLETE": 21,
-   "PARTIAL": 14
+   "PARTIAL": 15
   },
   "stores_on_disk": 112,
   "stores_no_module_reads": [
@@ -408,6 +408,26 @@
    "reaches_a_reader": true,
    "reaches_readers_through": null,
    "freshness": "FRESH"
+  },
+  {
+   "key": "district_level_wells",
+   "label": "wells with a water-level series in a district's OWN monitoring network (the networks the districts publish through public services, pages and sheets: High Plains, Panhandle, Middle Pecos, Mid-East Texas, South Plains, Hickory, Headwaters) \u2014 the district's readings, kept apart from TWDB's GWDB",
+   "store": "district_water_levels.json",
+   "counties": 32,
+   "records": 6889,
+   "state": "PARTIAL",
+   "gap": "acquisition",
+   "why": "The districts' OWN water-level networks, read where a district publishes them (batches 9, 12, 13, 16, 20): High Plains UWCD's observation wells and its 1976-to-date history, Panhandle GCD's and South Plains UWCD's observation wells, Middle Pecos GCD's monitor wells, Mid-East Texas GCD's water levels, Hickory UWCD's 2016\u20132026 levels and Headwaters GCD's three history sheets and monthly table (61 wells, 1967\u20132026). 6,889 wells with a series; the year rows are the districts' readings folded at the district's own cadence (a daily recorder's year, a monthly sheet's median, a field visit), so a well is counted once whatever its record length. Counted here for the first time on 2026-09-22 (the store had been rendered on the levels line since batch 12 but never counted in this matrix). TWDB's GWDB levels are a separate column: a district well the GWDB also holds is in both.\n",
+   "next": "Read the next district network whose public service, page or sheet carries readings (the Halff dashboards' 'Wells with Water Levels' layers carry ids and positions only \u2014 the readings behind their charts are not served); ask, through the request queue, for the networks that are only charted.\n",
+   "rendered_by": [
+    "districtlevels.py"
+   ],
+   "stamped_by": [
+    "prepare_district_requests.py"
+   ],
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": "UNDECLARED"
   },
   {
    "key": "district_production_units",
@@ -1512,7 +1532,7 @@
    "stamped_by": null,
    "reaches_a_reader": true,
    "reaches_readers_through": null,
-   "freshness": null
+   "freshness": "UNDECLARED"
   },
   {
    "key": "dfc_non_relevant_via_district",

@@ -9708,10 +9708,10 @@ if os.path.exists(_dlh):
     _dlgk = set()
     for w in _dlgw:
         _dlgk.update(w.keys())
-    check(_dlg.get("sheets", {}).get("Edwards", {}).get("wells") == 14 and _dlg["sheets"]["Middle Trinity"]["wells"] == 20 and _dlg["monthly_table"]["wells"] == sum(_dlg["monthly_table"]["wells_the_sheet_counts"]) == 55
-          and _dlg["monthly_table"]["rows_not_parsed"] == 0 and _dlg["wells"] == len(_dlgw) == 60 and _dlg["years"] == [1967, 2026] and _dlg["readings"] == len(_dlgs) and _dlg["monthly_readings_folded"] > 6000
-          and all(v["cells_dated_after_today_skipped"] == 0 for v in _dlg["sheets"].values()) and _dlg["wells_from_the_monthly_table_only"] == 26 and _dlg["coordinates_from_gwdb"] >= 20,
-          f"  Headwaters GCD: 14 Edwards and 20 Middle Trinity wells from the history sheets, 55 from the monthly table (equal to the table's own counts), 60 wells, 1967–2026: {_dlg.get('wells')} {_dlg.get('years')} {_dlg.get('readings')}")
+    check(_dlg.get("sheets", {}).get("Edwards", {}).get("wells") == 14 and _dlg["sheets"]["Middle Trinity"]["wells"] == 20 and _dlg["sheets"]["Lower Trinity"]["wells"] == 5 and _dlg["monthly_table"]["wells"] == sum(_dlg["monthly_table"]["wells_the_sheet_counts"]) == 55
+          and _dlg["monthly_table"]["rows_not_parsed"] == 0 and _dlg["wells"] == len(_dlgw) == 61 and _dlg["years"] == [1967, 2026] and _dlg["readings"] == len(_dlgs) and _dlg["monthly_readings_folded"] > 7000
+          and all(v["cells_dated_after_today_skipped"] == 0 for v in _dlg["sheets"].values()) and _dlg["wells_from_the_monthly_table_only"] == 23 and _dlg["coordinates_from_gwdb"] >= 20,
+          f"  Headwaters GCD: 14 Edwards, 20 Middle Trinity and 5 Lower Trinity wells from the history sheets, 55 from the monthly table (equal to the table's own counts), 61 wells, 1967–2026: {_dlg.get('wells')} {_dlg.get('years')} {_dlg.get('readings')}")
     check(all(w["county"] == "Kerr" for w in _dlgw) and not _dlgk & {"name", "location", "pin", "HGCD PIN", "Well Name"} and sum(1 for w in _dlgw if w["state_well_number"] is None) <= 1
           and all(_re.fullmatch(r"\d{7}", w["state_well_number"]) for w in _dlgw if w["state_well_number"]) and sum(1 for w in _dlgw if w["lat"] is None) <= 1
           and all(w["aquifer"] in ("Edwards", "Middle Trinity", "Lower Trinity", "Ellenburger", "commingled aquifers (as the District codes it)") for w in _dlgw)
@@ -9719,14 +9719,52 @@ if os.path.exists(_dlh):
           "  every Headwaters well is Kerr County's, named by state well number only (ranch and family names and the District's PIN dropped), placed by the sheet's GPS or the GWDB, and typed by aquifer")
     check(all(r.get("level_ft_msl") and r.get("readings", 0) >= 1 and r["depth_to_water_ft"] is not None and r["first"] <= r["last"] for r in _dlgs)
           and all(abs((r.get("elevation_ft") or w["altitude_ft"]) - r["level_ft_msl"] - r["depth_to_water_ft"]) < 0.06 for w in _dlgw for r in w["series"] if w.get("altitude_ft"))
-          and _dlg["wells_whose_monthly_table_elevation_differs_from_the_sheet"] == sum(1 for r in _dlgs if r.get("elevation_ft")) == 2
+          and _dlg["wells_whose_monthly_table_elevation_differs_from_the_sheet"] == sum(1 for r in _dlgs if r.get("elevation_ft")) == 3
           and all(r["year"] == 2026 and r["source"] == "the monthly observation table" and r["method"] in ("electric line", "sonic (depth)", "satellite-telemetered recorder (the District's 'Sat')", "sonic (the District's 'Sonic-Nm')")
                   for r in _dlgs if r.get("source")) and all(len({r["year"] for r in w["series"]}) == len(w["series"]) for w in _dlgw)
           and max(len(w["series"]) for w in _dlgw) >= 45 and sum(1 for r in _dlgs if r.get("readings", 0) >= 12) > 100,
           "  a year row is the median of the months read with its count, depth is the sheet's elevation minus the level, the current month carries the District's method, one row a year, the longest record 45+ years")
     _dlgr = [r for r in _dlhd["rollup"] if r["district"].startswith("Headwaters")]
-    check({r["aquifer"] for r in _dlgr} == {"Edwards", "Middle Trinity"} and next(r for r in _dlgr if r["aquifer"] == "Edwards")["wells"] == 14 and next(r for r in _dlgr if r["aquifer"] == "Middle Trinity")["span"] == "1967–2026",
-          f"  Kerr County's roll-ups: the Edwards network's 14 wells and the Middle Trinity network from 1967: {[(r['aquifer'], r['wells'], r['span']) for r in _dlgr]}")
+    check({r["aquifer"] for r in _dlgr} == {"Edwards", "Middle Trinity", "Lower Trinity"} and next(r for r in _dlgr if r["aquifer"] == "Edwards")["wells"] == 14 and next(r for r in _dlgr if r["aquifer"] == "Middle Trinity")["span"] == "1967–2026"
+          and next(r for r in _dlgr if r["aquifer"] == "Lower Trinity")["wells"] == 4 and next(r for r in _dlgr if r["aquifer"] == "Lower Trinity")["span"] == "1998–2026",
+          f"  Kerr County's roll-ups: the Edwards network's 14 wells, the Middle Trinity network from 1967 and the Lower Trinity network from 1998: {[(r['aquifer'], r['wells'], r['span']) for r in _dlgr]}")
+    # Batch 20: the Lower Trinity sheet (every row with blank cells) and every cell assigned to the well whose column it sits under.
+    _dlgl = _dlg["sheets"]["Lower Trinity"]
+    _dlgb = {w["state_well_number"]: w for w in _dlgw}
+    check(_dlgl["month_rows_read"] == _dlgl["month_rows_with_blank_cells_read_by_position"] == 320 and _dlgl["month_rows_complete"] == 0 and _dlgl["cells_not_under_a_column"] == 0 and _dlgl["wells_first_listed_here"] == 4
+          and _dlg["wells_on_two_history_sheets"] == ["5662417"] and _dlgb["5662417"]["history_sheets"] == ["Middle Trinity", "Lower Trinity"] and _dlgb["6908103"]["history_sheets"] == ["Lower Trinity"]
+          and _dlgb["6908103"]["aquifer"] == "Lower Trinity" and _dlgb["6908103"]["series"][0]["year"] == 1998 and _dlgb["6908103"]["series"][-1]["year"] == 2005 and _dlgb["6908103"]["altitude_ft"] == 1610.0
+          and _dlgb["6908511"]["series"][0]["year"] == 1998 and _dlgb["6908511"]["series"][-1]["year"] == 2026 and len(_dlgb["6908511"]["series"]) >= 25,
+          f"  the Lower Trinity sheet: 320 month rows, every one with blank cells, read by column position; five wells, one also on the Middle Trinity sheet, one listed only here (1998–2005): {_dlgl['month_rows_read']} rows")
+    check(_dlgb["5663305"]["lat"] == 30.099139 and _dlgb["5663305"]["coordinates"].startswith("the District") and _dlgb["5664711"]["coordinates"].startswith("TWDB GWDB") and _dlg["sheets"]["Middle Trinity"]["gps_with_a_three_digit_minute_not_read"] == 1
+          and _dlgb["6908705"]["lat"] == 29.894611 and _dlgb["5661102"]["well_depth_ft"] == 207.3 and _dlgb["5659302"]["well_depth_ft"] == 410.0 and _dlgb["5662415"]["aquifer_code"] == "218HNSL" and _dlgb["5664302"]["well_depth_ft"] == 300.0
+          and "cells_read_by_column" in _dlg and all("cells_rekeyed_to_the_row_label_after_a_collision" in v for v in _dlg["sheets"].values()) and _dlg["sheets"]["Edwards"]["cells_rekeyed_to_the_row_label_after_a_collision"] > 50,
+          "  every attribute sits under its own well's column: the Middle Trinity GPS no longer shifted one well left by the first well's three-digit minute (which is refused, the GWDB placing that well), 'TD 207.3 ft' and 'TD 410 FT' read, and a cell whose measure date collides with another's is placed under its row label")
+    # the reader on a fixture sheet: a GPS with a three-digit minute, an upper-case FT, a decimal depth, a row with a blank cell, a collision
+    _fx = ("State Well #                1111111               2222222               3333333\n"
+           "  Elevation            Elevation 2100 ft     Elevation 2200 ft     Elevation 2300 ft\n"
+           "  AQ Code                 218 EDRDA             218 HNSL              218 HSCC\n"
+           " Total Depth               TD 400 FT             TD 207.3 ft           TD 310 ft\n"
+           "    GPS              30 10 36.3 99 056 45.6 30 01 27.4 99 28 57.8 30 14 52.9 99 21 38.4\n"
+           "                      Date          Level Msl     Date          Level Msl     Date          Level Msl\n"
+           "           Jan-20         Jan-20         1900.00       Jan-20         2000.00       Jan-20         2100.00\n"
+           "           Feb-20                                      Feb-20         2001.00       Feb-20         2101.00\n"
+           "           Mar-20         Apr-20         1902.00       Mar-20         2002.00       Mar-20         2102.00\n"
+           "           Apr-20         Apr-20         1903.00       Apr-20         2003.00       Apr-20         2103.00\n"
+           "           Jun-31         Jun-16         1904.00       Jun-16         2004.00       Jun-16         2104.00\n")
+    _hh, _hp = _bdwl.HGCD_HISTORY, _bdwl._pdf_text
+    try:
+        _bdwl.HGCD_HISTORY = {"Fixture": "fixture://sheet"}
+        _bdwl._pdf_text = lambda url: _fx
+        _fw, _fc = _bdwl.hgcd_history_sheets()
+    finally:
+        _bdwl.HGCD_HISTORY, _bdwl._pdf_text = _hh, _hp
+    _f1, _f2, _f3, _fk = _fw["1111111"], _fw["2222222"], _fw["3333333"], _fc["Fixture"]
+    check(_f1["lat"] is None and _fk["gps_with_a_three_digit_minute_not_read"] == 1 and _f2["lat"] == 30.024278 and _f3["lat"] == 30.248028 and _f1["well_depth_ft"] == 400.0 and _f2["well_depth_ft"] == 207.3 and _f2["aquifer_code"] == "218HNSL"
+          and _fk["month_rows_complete"] == 4 and _fk["month_rows_with_blank_cells_read_by_position"] == 1 and sorted(_f2["monthly"]) == [(2016, 6), (2020, 1), (2020, 2), (2020, 3), (2020, 4)] and _f2["monthly"][(2020, 2)]["level_ft_msl"] == 2001.0
+          and sorted(_f1["monthly"]) == [(2016, 6), (2020, 1), (2020, 3), (2020, 4)] and _f1["monthly"][(2020, 4)]["level_ft_msl"] == 1903.0 and _f1["monthly"][(2020, 3)]["level_ft_msl"] == 1902.0 and _f1["monthly"][(2020, 3)].get("rekeyed")
+          and _fk["cells_rekeyed_to_the_row_label_after_a_collision"] == 1 and _fk["cell_dates_disagreeing_with_the_row_label"] == 4 and _fk["cells_dated_after_today_skipped"] == 0 and _f3["monthly"][(2016, 6)]["row_label"] == "2031-06",
+          f"  the reader on a fixture: a three-digit minute refused and the later wells still placed under their own columns, 'FT' and a decimal depth read, a blank cell read by position, a colliding measure date placed under its row label, a 'Jun-31' row keyed by its cells' date: {_fk}")
     _dlgc = _dlv.clause(30.28, -99.70)
     check(_dlgc.startswith("; Headwaters GCD's own monthly-read monitor well 5643802 (Edwards), 0.5 mi away, read depth to water 209.3 ft in 2011 (the median of 7 monthly readings) and 202.0 ft in 2026 (one reading, 2026-08, electric line) — the water table there rose 7.3 ft between those two years")
           and "; across the District's 14 Edwards wells in Kerr County the median change 2006–2026 is " in _dlgc and "A year's median is the middle of that well's monthly static levels as the District's sheet prints them" in _dlgc

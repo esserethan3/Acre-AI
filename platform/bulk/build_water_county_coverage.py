@@ -63,6 +63,9 @@ DATASETS = (   # key, label, store file, how the county is found
     ("subsidence_gnss", "GNSS monuments with a measured subsidence rate", "subsidence.json", "point"),
     ("district_register_wells", "wells on a district's own published register (High Plains UWCD from its own server; 23 districts on the Halff GMS server, Middle Pecos among them; a consultant's Prairielands subset; Kinney's monitoring points)", "district_well_registers.json.gz", "county field, else point"),
     ("district_wq_wells", "wells in a district's own water-quality sampling network (Panhandle GCD)", "district_water_quality.json", "county field, else point"),
+    ("district_level_wells", "wells with a water-level series in a district's OWN monitoring network (the networks the districts publish "
+     "through public services, pages and sheets: High Plains, Panhandle, Middle Pecos, Mid-East Texas, South Plains, Hickory, "
+     "Headwaters) — the district's readings, kept apart from TWDB's GWDB", "district_water_levels.json", "county field, else the well's position"),
     ("district_production_units", "a district's own allocation units as a public layer (North Plains GCD's Groundwater Production Units)", "district_production_units.json", "county by centroid"),
     ("district_drilling_permits", "a district's own drilling-permit register as a public layer (North Plains GCD, 1950 to date)", "district_drilling_permits.json", "county by expected position"),
     ("district_atlas_contours", "contour lines of a district's own aquifer atlas (High Plains UWCD 2026: water table, saturated thickness, base of aquifer)", "district_aquifer_atlas.json", "county by line midpoint"),
@@ -416,6 +419,10 @@ def count(cs: Counties) -> tuple[dict, dict]:
     d = _load("district_water_quality.json")
     for w in (d or {}).get("wells", []):
         add("district_wq_wells", cs.named(w.get("county")) or cs.at(w.get("lat"), w.get("lon")))
+    d = _load("district_water_levels.json")
+    for w in (d or {}).get("wells", []):
+        if w.get("series"):
+            add("district_level_wells", cs.named(w.get("county")) or cs.at(w.get("lat"), w.get("lon")))
     d = _load("district_production_units.json")
     for u in (d or {}).get("units", []):
         add("district_production_units", cs.named(u.get("county")) or cs.at(u.get("lat"), u.get("lon")))

@@ -10117,22 +10117,36 @@ if os.path.exists(_dlh):
     import gzip as _gz28
     import ghcnprecip as _ghp
     import build_ghcn_precip as _bgp
+    import gzip as _gz28
+    import ghcnprecip as _ghp
+    import build_ghcn_precip as _bgp
+    import gzip as _gz28
+    import ghcnprecip as _ghp
+    import build_ghcn_precip as _bgp
     # Batch 28: NOAA GHCN-Daily precipitation at the Texas NWS cooperative and first-order stations whose record is current or thirty-plus years long — each csv streamed and folded to months.
     with _gz28.open(os.path.join(_REPO, "data", "water", "ghcn_precip.json.gz"), "rt", encoding="utf-8") as _fh28:
         _ghd = json.load(_fh28)
-    _ghm, _ghs = _ghd["meta"], _ghd["stations"]
+    with _gz28.open(os.path.join(_REPO, "data", "water", "ghcn_precip_rows.json.gz"), "rt", encoding="utf-8") as _fh28r:
+        _ghrd = json.load(_fh28r)
+    _ghm, _ghs, _ghr = _ghd["meta"], _ghd["stations"], _ghrd["rows"]
+    check(_ghm["rows_file"] == "ghcn_precip_rows.json.gz" and _ghrd["meta"]["facts_file"] == "ghcn_precip.json.gz" and _ghrd["meta"]["month_columns"] == _ghm["month_columns"] and set(_ghr) == {s["id"] for s in _ghs}
+          and all("month_rows" not in s["series"] and "year_rows" not in s["series"] for s in _ghs) and all(set(_ghr[s["id"]]) == {"month_rows", "year_rows"} for s in _ghs),
+          "the store is two files: the facts the rainfall line reads (ghcn_precip.json.gz) and, keyed by the same station ids, the month and year rows behind them (ghcn_precip_rows.json.gz)")
+    for _ghx in _ghs:
+        _ghx["series"].update(_ghr[_ghx["id"]])   # the tests below read the rows beside the facts
     _gha, _ghc = _ghm["accounting"], _ghm["counts"]
     check(_gha["texas_stations_in_list"] == 6791 and _gha["texas_stations_with_prcp_in_inventory"] == 6738 and _gha["prcp_inventory_by_network"] == {'US1': 5092, 'USC': 1476, 'USW': 170}
-          and _gha["selected"] == _gha["attempted"] == _gha["read"] == len(_ghs) == 927 and _gha["refused"] == [] and _gha["without_a_value"] == [] and _ghm["stations_read_by_network"] == {'USC': 800, 'USW': 127}
+          and _gha["selected"] == _gha["attempted"] == 2802 and _gha["read"] == len(_ghs) == 2802 and len(_gha["refused"]) == 0 and len(_gha["without_a_value"]) == 0 and _ghm["stations_read_by_network"] == {'US1': 1875, 'USC': 800, 'USW': 127}
           and _ghm["counties"] == len({s["county"] for s in _ghs if s["county"]}) == 254 and _ghm["hcn_stations"] == sum(1 for s in _ghs if s["hcn"]) == 57 and _ghm["period"] == ['1877-11-01', '2026-09-20']
-          and _ghc["days_with_a_value"] == sum(s["series"]["days_with_a_value"] for s in _ghs) == 19055605 and _ghc["complete_years"] == sum(s["series"]["complete_years"] for s in _ghs) == 33202
-          and _ghc["months"] == sum(len(s["series"]["month_rows"]) for s in _ghs) == 637373 and _ghc["complete_months"] == sum(1 for s in _ghs for r in s["series"]["month_rows"] if r[7]) == 593631
-          and _ghc["quality_flagged_left_out"] == 6535 and _ghc["blank_prcp_rows"] == 253430 and _ghc["duplicate_dates"] == 0 and _ghc["trace_days"] == 635265 and _ghc["presumed_zero_days"] == 1973368
-          and _ghm["checks"] == {'inventory_first_year_matches': 927, 'inventory_first_year_differs': [], 'inventory_last_year_matches': 927, 'inventory_last_year_differs': []} and _ghm["month_columns"] == list(_bgp.MONTH_COLUMNS)
-          and {s["selected_as"] for s in _ghs} == {"current", "long", "current+long"} and sum(1 for s in _ghs if s["selected_as"] == "current+long") == 345 and sum(1 for s in _ghs if s["selected_as"] == "long") == 466
+          and _ghc["days_with_a_value"] == sum(s["series"]["days_with_a_value"] for s in _ghs) == 23809280 and _ghc["complete_years"] == sum(s["series"]["complete_years"] for s in _ghs) == 34865
+          and _ghc["months"] == sum(len(s["series"]["month_rows"]) for s in _ghs) == 852830 and _ghc["complete_months"] == sum(1 for s in _ghs for r in s["series"]["month_rows"] if r[7]) == 681475
+          and _ghc["quality_flagged_left_out"] == 11621 and _ghc["blank_prcp_rows"] == 326333 and _ghc["duplicate_dates"] == 0 and _ghc["trace_days"] == 791861 and _ghc["presumed_zero_days"] == 1973368
+          and _ghm["checks"] == {'inventory_first_year_matches': 2802, 'inventory_first_year_differs': [], 'inventory_last_year_matches': 2802, 'inventory_last_year_differs': []} and _ghm["month_columns"] == list(_bgp.MONTH_COLUMNS)
+          and {s["selected_as"] for s in _ghs} == {"current", "long", "current+long", "volunteer-current"} and sum(1 for s in _ghs if s["selected_as"] == "current+long") == 345 and sum(1 for s in _ghs if s["selected_as"] == "long") == 466
+          and sum(1 for s in _ghs if s["selected_as"] == "volunteer-current") == sum(1 for s in _ghs if s["network"] == "US1") == 1875 and all(s["network"] == "US1" for s in _ghs if s["selected_as"] == "volunteer-current")
           and all(s["csv"]["fold_version"] == _bgp.FOLD_VERSION and s["csv"]["sha256"] and s["csv"]["url"].endswith(s["id"] + ".csv") and s["inventory_prcp_years"][0] == int(s["series"]["from"][:4]) and s["inventory_prcp_years"][1] == int(s["series"]["to"][:4]) for s in _ghs)
-          and "never a zero" in _ghm["what_a_value_is"] and "not rain at any parcel" in _ghm["is_not"] and _ghm["retention"].startswith("none needed") and _ghm["selection"]["networks_read"] == ["USC", "USW"],
-          f"the GHCN-Daily store: {_gha['texas_stations_with_prcp_in_inventory']:,} Texas stations with a PRCP inventory (5,092 CoCoRaHS not read), every one of the {_gha['selected']} selected USC/USW stations read, 254 counties, {_ghc['days_with_a_value']:,} daily values {_ghm['period'][0]} to {_ghm['period'][1]}, {_ghc['complete_years']:,} complete calendar years; the flagged, blank, repeated, trace and presumed-zero rows counted apart; every station's first and last year reconciles with NCEI's inventory")
+          and "never a zero" in _ghm["what_a_value_is"] and "not rain at any parcel" in _ghm["is_not"] and _ghm["retention"].startswith("none needed") and _ghm["selection"]["networks_read"] == ["USC", "USW"] and _ghm["selection"]["volunteer_networks_read"] == ["US1"],
+          f"the GHCN-Daily store: {_gha['texas_stations_with_prcp_in_inventory']:,} Texas stations with a PRCP inventory, {_gha['read']:,} of the {_gha['selected']:,} selected read ({_ghm['stations_read_by_network']['USC']} cooperative, {_ghm['stations_read_by_network']['USW']} first-order, {_ghm['stations_read_by_network']['US1']:,} CoCoRaHS volunteer gauges that still report; the other {_gha['prcp_inventory_by_network']['US1'] - _ghm['stations_read_by_network']['US1']:,} volunteer gauges inventoried, not read), 254 counties, {_ghc['days_with_a_value']:,} daily values {_ghm['period'][0]} to {_ghm['period'][1]}, {_ghc['complete_years']:,} complete calendar years; the flagged, blank, repeated, trace and presumed-zero rows counted apart; every station's first and last year reconciles with NCEI's inventory")
     _ghb = next(s for s in _ghs if s["id"] == "USC00410902")
     _ghbs = _ghb["series"]
     check(_ghb["name"] == "BOERNE" and _ghb["county"] == "Kendall" and _ghb["hcn"] == "HCN" and _ghb["network"] == "USC" and _ghb["selected_as"] == "current+long" and _ghb["inventory_prcp_years"] == [1893, 2026] and _ghb["csv"]["rows"] == 47631 and _ghb["csv"]["obstimes"] == {'0700': 21167}
@@ -10145,17 +10159,18 @@ if os.path.exists(_dlh):
           and round(sum(r[2] for r in _ghbs["month_rows"] if r[0].startswith("2024")), 1) == _ghbs["last_complete_year"]["mm"] and sum(1 for r in _ghbs["month_rows"] if r[7]) == _ghbs["complete_months"] == 1532
           and all(y["complete"] == (y["months_complete"] == 12) for y in _ghbs["year_rows"]) and sum(1 for y in _ghbs["year_rows"] if y["complete"]) == 100,
           "  Boerne (USC00410902, HCN, Kendall County): 47,591 daily values 1893-01-17 to 2026-09-20 folded to 1591 month rows — a month complete only with every day, a year only with twelve complete months (100 of them, median 833.2 mm, 2024 at 772.1 mm), 2026 through 2026-07 beside the same months' median over 113 years, the wettest day 229.6 mm on 1913-10-02, the observer's 0700 reading time")
-    check(sum(1 for s in _ghs if s["series"]["to"] >= "2024-01-01" and s["series"]["complete_years"] >= 5) == 409 and len({s["county"] for s in _ghs if s["series"]["to"] >= "2024-01-01" and s["series"]["complete_years"] >= 5}) == 205
-          and sum(1 for s in _ghs if s["series"]["complete_years"] == 0) == 21 and min(s["series"]["from"] for s in _ghs) == "1877-11-01" and max(s["series"]["complete_years"] for s in _ghs) == 113
-          and sum(1 for s in _ghs if s["series"]["year_to_date"] and s["series"]["year_to_date"]["year"] == 2026) == 295,
-          "  409 stations still report (a value in 2024 or later) with five complete years, in 205 counties — the other 49 counties hold none of their own, so a point there gets a neighbouring county's station within 25 mi or the nearest closed record, said to have ended; 295 stations carry 2026 through a complete month")
+    check(sum(1 for s in _ghs if s["network"] != "US1" and s["series"]["to"] >= "2024-01-01" and s["series"]["complete_years"] >= 5) == 409 and len({s["county"] for s in _ghs if s["network"] != "US1" and s["series"]["to"] >= "2024-01-01" and s["series"]["complete_years"] >= 5}) == 205
+          and sum(1 for s in _ghs if s["network"] == "US1" and s["series"]["to"] >= "2024-01-01" and s["series"]["complete_years"] >= 5) == 126 and len({s["county"] for s in _ghs if s["network"] == "US1" and s["series"]["to"] >= "2024-01-01" and s["series"]["complete_years"] >= 5}) == 61
+          and sum(1 for s in _ghs if s["series"]["complete_years"] == 0) == 1464 and min(s["series"]["from"] for s in _ghs) == "1877-11-01" and max(s["series"]["complete_years"] for s in _ghs) == 113
+          and sum(1 for s in _ghs if s["series"]["year_to_date"] and s["series"]["year_to_date"]["year"] == 2026) == 842,
+          "  409 NWS stations still report (a value in 2024 or later) with five complete years, in 205 counties, and 126 volunteer gauges do, in 61 counties (5 of them without such an NWS station) — a point elsewhere gets a neighbouring county's station within 25 mi or the nearest closed record, said to have ended; 842 stations carry 2026 through a complete month")
     # The clauses: a station that still reports is preferred to a nearer closed one; the closed-record fallback says so; nothing offshore.
     _ghk = _ghp.clause(30.05, -99.14)
     _ghkh = _ghp.nearest(30.05, -99.14)
-    check(_ghk.startswith("; NOAA's GHCN-Daily record at KERRVILLE 3 NNE (a National Weather Service cooperative station, USC00414782), 2.5 mi away in Kerr County, 1974-10-01 to 2026-09-17 (18,837 days with a value): 2025 totalled 26.02 in against a median of 29.32 in over 47 complete years (1975–2025)") and "USC00414780" not in _ghk and _ghkh["station"]["id"] == "USC00414782" and _ghkh["current"] is True and _ghkh["within"] == 16 and _ghkh["within_current"] == 10
+    check(_ghk.startswith("; NOAA's GHCN-Daily record at KERRVILLE 3 NNE (a National Weather Service cooperative station, USC00414782), 2.5 mi away in Kerr County, 1974-10-01 to 2026-09-17 (18,837 days with a value): 2025 totalled 26.02 in against a median of 29.32 in over 47 complete years (1975–2025)") and "USC00414780" not in _ghk and _ghkh["station"]["id"] == "USC00414782" and _ghkh["current"] is True and _ghkh["within"] == 84 and _ghkh["within_current"] == 78
           and '; 2026 through July 32.91 in against a median of 16.72 in for January–July over 50 years' in _ghk and "the last complete month July 2026 15.73 in" in _ghk and "08:00 at this station" in _ghk
-          and "15 other stations within 25 mi — a station's observed totals as context for the county, not rain at this parcel, not a recharge estimate and nothing about water under it (NCEI GHCN-Daily, read 2026-09-22)" in _ghk and "a record that ended" not in _ghk,
-          "  a Kerrville point: KERRVILLE 3 NNE, which still reports, chosen over the KERRVILLE record 0.6 mi away that ended in 1974 — its last complete year against its median, 2026 through July against the same months' median, the observer's 0800 reading time, the count within 25 mi, the caveat")
+          and "15 other NWS stations and 68 CoCoRaHS volunteer gauges within 25 mi — a station's observed totals as context for the county, not rain at this parcel, not a recharge estimate and nothing about water under it (NCEI GHCN-Daily, read 2026-09-22)" in _ghk and "a record that ended" not in _ghk and _ghkh["tier"] == 0,
+          "  a Kerrville point: KERRVILLE 3 NNE, which still reports, chosen over the KERRVILLE record 0.6 mi away that ended in 1974 and over every volunteer gauge — its last complete year against its median, 2026 through July against the same months' median, the observer's 0800 reading time, the NWS stations and volunteer gauges within 25 mi counted apart, the caveat")
     _ghbc = _ghp.clause(29.80, -98.73)
     check(_ghbc.startswith("; NOAA's GHCN-Daily record at BOERNE (a National Weather Service cooperative station, USC00410902, a Historical Climatology Network station), 0.3 mi away in Kendall County, 1893-01-17 to 2026-09-20 (47,591 days with a value): 2024 totalled 30.40 in against a median of 32.80 in over 100 complete years (1900–2024)")
           and "the wettest complete year 1992 (64.18 in) and the driest 1954 (10.30 in)" in _ghbc and "5 values that failed NOAA's checks left out" in _ghbc and "4,494 days NOAA marks 'missing, presumed zero'" in _ghbc and "07:00 at this station" in _ghbc,
@@ -10164,6 +10179,13 @@ if os.path.exists(_dlh):
     check(_ghac.startswith("; NOAA's GHCN-Daily record at ANDREWS (a National Weather Service cooperative station, USC00410248), 0.0 mi away in Andrews County, 1914-01-01 to 2010-05-31 (18,402 days with a value) — a record that ended in 2010; no station within 25 mi holding 5 complete years has reported since 2024: ")
           and _ghp.nearest(32.3483, -102.5517)["current"] is False and "2026 through" not in _ghac,
           "  the Andrews station's own position: no station within 25 mi that still reports and holds five complete years, so the closed record is named and said to have ended in 2010; no year-to-date sentence")
+    _ghmc = _ghp.clause(30.85, -96.98)
+    _ghmh = _ghp.nearest(30.85, -96.98)
+    check(_ghmc.startswith("; NOAA's GHCN-Daily record at THORNDALE 8.8 N (a CoCoRaHS volunteer station, US1TXMLM001), 15.8 mi away in Milam County, 2007-10-01 to 2026-09-17 (6,879 days with a value) — a volunteer's gauge, read because no National Weather Service station within 25 mi holding 5 complete years has reported since 2024: ") and _ghmh["tier"] == 1 and _ghmh["station"]["id"] == "US1TXMLM001" and _ghmh["station"]["network"] == "US1" and _ghmh["current"] is True
+          and "2025 totalled 35.81 in against a median of 36.80 in over 8 complete years" in _ghmc
+          and "10 NWS stations and 20 other CoCoRaHS volunteer gauges within 25 mi — a station's observed totals" in _ghmc and "observation time" not in _ghmc and _ghmh["within_nws"] == 10 and _ghmh["within_volunteer"] == 21
+          and all(s_["series"]["to"] < "2024-01-01" or s_["series"]["complete_years"] < 5 for s_ in _ghs if s_["network"] != "US1" and _ghp._haversine_m(_ghp.math.radians(30.85), _ghp.math.radians(-96.98), _ghp.math.radians(s_["lat"]), _ghp.math.radians(s_["lon"])) < 25 * _ghp.MI),
+          "  a Milam County point: no NWS station within 25 mi still reports with five complete years, so the nearest volunteer gauge that does (THORNDALE 8.8 N, 8 complete years since 2007) is named, said to be a volunteer's and why; no observation-time sentence (NCEI carries none for CoCoRaHS); the NWS stations and other gauges within 25 mi counted apart")
     check(_ghp.clause(26.0, -95.0) == "" and _ghp.clause(None, None) == "" and _ghp.clause("x", 1) == "" and _ghp.station("USC00410902")["county"] == "Kendall" and _ghp.station("nope") is None
           and "month_rows" not in _ghp.station("USC00410902")["series"] and _ghp.meta()["retrieved"] == "2026-09-22",
           "  a point in the Gulf, no coordinates or bad coordinates get nothing; the renderer drops the month and year rows on load and keeps the derived facts")
@@ -10181,9 +10203,10 @@ if os.path.exists(_dlh):
     _ginv = _bgp.inventory_prcp("US1TXKN0001  29.9031  -98.6139 PRCP 2007 2013\nUSC00410902  29.7986  -98.7353 PRCP 1893 2026\nUSC00410902  29.7986  -98.7353 TMAX 1893 2026\nUSW00012921  29.5442  -98.4839 PRCP 1946 2026\nUSC00419998  29.5 -98.5 PRCP 1990 2000\n",
                                 {"US1TXKN0001", "USC00410902", "USW00012921", "USC00419998", "USC00419997"})
     check(_ginv == {"US1TXKN0001": (2007, 2013), "USC00410902": (1893, 2026), "USW00012921": (1946, 2026), "USC00419998": (1990, 2000)}, "inventory_prcp: the PRCP row per station only, first and last year")
-    _gsel = _bgp.selected({"US1TXKN0001": (1990, 2026), "USC00410902": (1893, 2026), "USC00419998": (1990, 2000), "USC00419997": (2015, 2024), "USC00419996": (2016, 2026), "USC00419995": (1980, 2010)})
-    check(_gsel == {"USC00410902": "current+long", "USC00419997": "current", "USC00419995": "long"} and _bgp.CURRENT_FIRST == 2015 and _bgp.CURRENT_LAST == 2024 and _bgp.LONG_YEARS == 30 and _bgp.NETWORKS == ("USC", "USW"),
-          "selected: a CoCoRaHS station never (US1 is not read), an 11-year record ending 2000 never, 2015–2024 current, 2016–2026 neither (first year after 2015, under thirty years), 1980–2010 long, Boerne both")
+    _gsel = _bgp.selected({"US1TXKN0001": (1990, 2026), "US1TXKN0002": (2007, 2013), "US1TXKN0003": (2023, 2026), "US1TXKN0004": (2020, 2024), "USC00410902": (1893, 2026), "USC00419998": (1990, 2000), "USC00419997": (2015, 2024), "USC00419996": (2016, 2026), "USC00419995": (1980, 2010)})
+    check(_gsel == {"US1TXKN0001": "volunteer-current", "US1TXKN0004": "volunteer-current", "USC00410902": "current+long", "USC00419997": "current", "USC00419995": "long"} and _bgp.CURRENT_FIRST == 2015 and _bgp.CURRENT_LAST == 2024 and _bgp.LONG_YEARS == 30
+          and _bgp.NETWORKS == ("USC", "USW") and _bgp.VOLUNTEER_NETWORKS == ("US1",) and _bgp.VOLUNTEER_MIN_YEARS == 5,
+          "selected: a CoCoRaHS gauge only while it still reports (2024 or later) and has spanned five years — 1990–2026 and 2020–2024 read, 2007–2013 (closed) and 2023–2026 (four years) not; an 11-year NWS record ending 2000 never, 2015–2024 current, 2016–2026 neither (first year after 2015, under thirty years), 1980–2010 long, Boerne both")
     _gfx = (b"STATION,DATE,LATITUDE,LONGITUDE,ELEVATION,NAME,PRCP,PRCP_ATTRIBUTES,TMAX\n"
             b"USC00499999,2024-01-01,30.0,-98.0,400,X,0,\"T,,0,0700\",\n"
             b"USC00499999,2024-01-01,30.0,-98.0,400,X,120,\",,0,0700\",\n"

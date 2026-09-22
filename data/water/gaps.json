@@ -2,14 +2,14 @@
  "meta": {
   "version": "water-gaps-2",
   "built": "2026-09-22",
-  "datasets": 104,
+  "datasets": 105,
   "by_state": {
    "NOT_APPLICABLE": 35,
    "MEASURE": 33,
    "COMPLETE": 21,
-   "PARTIAL": 15
+   "PARTIAL": 16
   },
-  "stores_on_disk": 113,
+  "stores_on_disk": 114,
   "stores_no_module_reads": [
    "county_coverage.json",
    "gam_grids.json",
@@ -1551,6 +1551,24 @@
    "reaches_a_reader": true,
    "reaches_readers_through": null,
    "freshness": "UNDECLARED"
+  },
+  {
+   "key": "district_rainfall_tables",
+   "label": "counties whose groundwater district publishes its OWN rainfall table (Cow Creek GCD's Kendall County table, 1893 on: a NWS station's record to May 2011, then the CoCoRaHS county average) \u2014 a county's rainfall context, never rain at a parcel",
+   "store": "district_rainfall.json",
+   "counties": 1,
+   "records": 1,
+   "state": "PARTIAL",
+   "gap": "acquisition",
+   "why": "1 county holds a rainfall table its groundwater district publishes itself: Cow Creek GCD's 'Rainfall Data' CSV for Kendall County, 1893\u20132026 month by month \u2014 a National Weather Service station at Boerne to May 2011 and the average of the county's CoCoRaHS volunteer gauges from June 2011, as the District's own notes say. The PRISM normals cover every county at 4 km; this column is a district's own observed table beside them. The Edwards Aquifer Authority's 85 rain gauges and 26 weather stations are the largest district-published rainfall records found and their portal's CSV routes answered HTTP 500 on every request on 2026-09-22 (the builders wait).\n",
+   "next": "Read the Authority's rain-gauge and weather-station CSVs the moment its portal answers (bounded probes are running); look for a rainfall table or a RainGauges layer on each district's website and Halff GMS service as the registers are read, and read any that a public page loads.\n",
+   "rendered_by": [
+    "districtrainfall.py"
+   ],
+   "stamped_by": null,
+   "reaches_a_reader": true,
+   "reaches_readers_through": null,
+   "freshness": null
   },
   {
    "key": "dfc_non_relevant_via_district",

@@ -95,6 +95,7 @@ import usgsgw                                                             # noqa
 import wqp                                                                # noqa: E402
 import flowstats                                                          # noqa: E402
 import springflow                                                         # noqa: E402
+import districtrainfall                                                   # noqa: E402
 import wqpresults                                                         # noqa: E402
 import subsidence                                                         # noqa: E402
 import subsidencewells                                                    # noqa: E402
@@ -2294,7 +2295,10 @@ def rainfall_line(r: dict) -> str | None:
             # The current normal period, the grid rather than bands, and the months
             # beside the year (prismnormals.py). Both periods are reported; a normal
             # that moved between them is information, not an error to reconcile.
-            + prismnormals.clause(lat, lon, band_in=n.get("inches")))
+            + prismnormals.clause(lat, lon, band_in=n.get("inches"))
+            # A groundwater district's OWN rainfall table for the county (districtrainfall.py): a station's record and a
+            # volunteer-gauge county average as the District names them — context for the county, never rain at the parcel.
+            + districtrainfall.clause(cty))
 
 
 def springs_line(r: dict) -> str | None:

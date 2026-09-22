@@ -954,6 +954,72 @@ def read_headwaters() -> tuple[list[dict], list[dict], list[str]]:
 COUNTIES[HW] = ["Kerr"]
 COUNTY_NOTE[HW] = COUNTY_NOTE[CW]
 
+# ---------------------------------------------------------------- Cow Creek GCD (Kendall County): one annual report, three fiscal years
+CC = "Cow Creek Groundwater Conservation District"
+CC_PERMITS_RE = re.compile(r"As of (\w+ \d{1,2}, (\d{4})), the CCGCD has (\d+) wells with active operating permits.*?combined total of (" + NUM + r") acre feet of available production per year", re.S)
+CC_PRODUCTION_RE = re.compile(r"total\s+actual production from these permitted wells was about (" + NUM + r")%\s*\((" + NUM + r") ac/ft\)", re.S | re.I)
+CC_PRIOR_RE = re.compile(r"In FY (\d\d)-(\d\d),\s*(" + NUM + r")\s*Ac/Ft\s*was produced", re.I)
+CC_HEADING = "Operating Permits for Non-exempt wells"
+
+
+def cow_creek_figures(text: str) -> dict | None:
+    """The figures under 'Operating Permits for Non-exempt wells': the as-of date, the count of wells with active operating
+    permits and their combined available production (permitted), the fiscal year's actual production with the share the
+    District prints, and the prior fiscal years' production sentences. None where the heading's figures are not printed."""
+    if CC_HEADING not in text:
+        return None
+    body = text[text.find(CC_HEADING):]
+    mp, mq = CC_PERMITS_RE.search(body), CC_PRODUCTION_RE.search(body)
+    if not mp or not mq:
+        return None
+    prior = [(2000 + int(b), _fx(v)) for a, b, v in CC_PRIOR_RE.findall(body)]
+    return {"as_of": mp.group(1), "as_of_year": int(mp.group(2)), "permitted_wells": int(mp.group(3)), "permitted_af": _fx(mp.group(4)),
+            "share_pct_as_printed": _fx(mq.group(1)), "production_af": _fx(mq.group(2)), "prior_years": prior}
+
+
+def read_cow_creek() -> tuple[list[dict], list[dict], list[str]]:
+    """The Staff's Annual Report to the Board for FY 2024–2025 — the one annual report the District's website links. Under
+    'Operating Permits for Non-exempt wells' it prints, as of October 1, 2025, the count of wells with active operating
+    permits and their combined 'available production per year' (a permitted total), the fiscal year's 'actual production
+    from these permitted wells' as a share and a figure, and the two prior fiscal years' production in sentences. The
+    District's fiscal year runs October–September and a year here is the fiscal year's ENDING year; the printed share is
+    checked against the two figures. Exempt wells (the District registers about 9,400 wells) are outside every figure."""
+    out, used, notes = [], [], []
+    for rec in _docs(CC):
+        pages = _pages(rec)
+        if not pages:
+            notes.append(f"{rec['label']}: no text cached")
+            continue
+        pg = next((i + 1 for i, p in enumerate(pages) if CC_HEADING in p), None)
+        f = cow_creek_figures("\f".join(pages))
+        if not f:
+            notes.append(f"{rec['label']}: the '{CC_HEADING}' figures were not found")
+            continue
+        fy = re.search(r"FY (\d{4})\s*-\s*(\d{4})", rec.get("label") or "")
+        year = int(fy.group(2)) if fy else f["as_of_year"]
+        period = "the District's fiscal year (October–September) ending in the year"
+        title = rec.get("label") or "Annual Report to the Board"
+        src = _src(rec, pg, CC_HEADING)
+        out.append(obs(CC, year, "district", "TOTAL", "permitted_af", f["permitted_af"],
+                       f"permitted — the combined 'available production per year' of the wells with active operating permits as of {f['as_of']}, as the report prints it",
+                       "acre feet", src, permits=f["permitted_wells"], permitted_wells=f["permitted_wells"], period=f"as of {f['as_of']}"))
+        out.append(obs(CC, year, "district", "TOTAL", "reported_production_af", f["production_af"],
+                       "reported — 'actual production from these permitted wells' as the report prints it (metering basis not stated; exempt wells are not in it)",
+                       "ac/ft", src, share_of_permitted_pct_as_printed=f["share_pct_as_printed"], period=period))
+        for py, v in f["prior_years"]:
+            out.append(obs(CC, py, "district", "TOTAL", "reported_production_af", v,
+                           "reported — a prior fiscal year's production as the FY 2024–2025 report states it in a sentence (metering basis not stated; exempt wells are not in it)",
+                           "Ac/Ft", src, stated_in_report_year=year, period=period))
+        checks = {"printed_share_minus_computed_pct": round(f["share_pct_as_printed"] - 100.0 * f["production_af"] / f["permitted_af"], 2) if f["permitted_af"] else None,
+                  "prior_years_read": [py for py, _ in f["prior_years"]], "fiscal_year_ending": year}
+        used.append({"label": rec["label"], "url": rec["url"], "doc_id": rec["doc_id"], "year": year, "page": pg, "checks": checks})
+    return out, used, notes
+
+
+COUNTIES[CC] = ["Kendall"]
+COUNTY_NOTE[CC] = COUNTY_NOTE[CW]
+
+
 def canonical(observations: list[dict]) -> tuple[list[dict], list[dict]]:
     """One value per (district, year, scope, category, measure): the LATEST
     statement wins, and every earlier statement that differs is kept as a
@@ -979,7 +1045,7 @@ def canonical(observations: list[dict]) -> tuple[list[dict], list[dict]]:
 
 def build(only: str | None = None) -> dict:
     readers = {CW: read_clearwater, CP: read_coastal_plains, PAN: read_panola, PRA: read_prairielands, EVG: read_evergreen, PGCD: read_panhandle, MP: read_middle_pecos, NT: read_northern_trinity, RV: read_reeves,
-               HW: read_headwaters}
+               HW: read_headwaters, CC: read_cow_creek}
     all_obs, districts = [], {}
     for name, fn in readers.items():
         if only and only.lower() not in name.lower():

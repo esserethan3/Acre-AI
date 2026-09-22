@@ -600,13 +600,21 @@ def read_evergreen() -> tuple[list[dict], list[dict], list[str]]:
 
 # ---------------------------------------------------------------- Panhandle GCD
 PGCD = "Panhandle Groundwater Conservation District"
+PGCD_HYDRO_METHOD = "reported by the District (its District Hydrogeologic Report's production tables; the District says its annual review of production is based on annual flow meter data records)"
+PGCD_HYDRO_PERIOD = "the report's year (annual production 2020 through 2024 as the District prints it; calendar basis of the meter readings not stated)"
 
 
 def read_panhandle() -> tuple[list[dict], list[dict], list[str]]:
     """Performance standard 1.1 A, 'Quantify Permitted Pumping Volumes based on
     Flow Meter Readings of Individual Contiguous Acreage Tracts': the one
     report that prints the volume (FY 2018–2019) is read; the others print
-    'Reported to the Board' and no figure, and are listed as such."""
+    'Reported to the Board' and no figure, and are listed as such. Then the
+    District's 2025 District Hydrogeologic Report (pgcd_hydro), which prints
+    production BY COUNTY AND AQUIFER — Ogallala and Dockum, 2020–2024 — with a
+    District Total row per aquifer: county rows under scope 'county' with the
+    aquifer, the aquifer totals under scope 'district' with the aquifer (never
+    summed into a district total the report does not print), a '-' cell a
+    county without a figure, not a zero."""
     out, used, notes = [], [], []
     for rec in _docs(PGCD):
         pages = _pages(rec)
@@ -628,6 +636,36 @@ def read_panhandle() -> tuple[list[dict], list[dict], list[str]]:
                        _src(rec, pg, "Management Objective 1.1, Performance Standard 1.1 A"),
                        period="the annual report's reporting year (fiscal year ending in the report year; calendar basis of the meter readings not stated)"))
         used.append({"label": rec["label"], "url": rec["url"], "doc_id": rec["doc_id"], "year": year, "page": pg, "checks": {}})
+    import pgcd_hydro  # noqa: PLC0415
+    for rep in pgcd_hydro.read_all():
+        r = rep["report"]
+        base = {"url": rep["url"], "title": rep["label"], "doc_id": None, "sha256": rep["sha256"], "pdf_created": None, "retrieved": rep["retrieved"],
+                "linked_from": rep["linked_from"], "linked_as": rep["linked_as"]}
+        read_here = []
+        for key in ("production_ogallala", "production_dockum"):
+            t = r["tables"].get(key)
+            if not t:
+                notes.append(f"{rep['label']}: {key.replace('_', ' ')} table not read ({'; '.join(n for n in r['notes'] if n.startswith(key)) or 'no title'})")
+                continue
+            src = {**base, "page": t["page"], "table": t["title_as_printed"]}
+            for county, byyear in t["rows"].items():
+                for y, v in byyear.items():
+                    if v is None:
+                        continue
+                    out.append(obs(PGCD, y, "county", county, "reported_production_af", v, PGCD_HYDRO_METHOD, t["unit_as_printed"], src, period=PGCD_HYDRO_PERIOD,
+                                   aquifer=t["aquifer"], row_kind="county", stated_in_report_year=rep["report_year"]))
+            for y, v in (t["district_total"] or {}).items():
+                if v is not None:
+                    out.append(obs(PGCD, y, "district", "TOTAL", "reported_production_af", v, PGCD_HYDRO_METHOD, t["unit_as_printed"], src, period=PGCD_HYDRO_PERIOD,
+                                   aquifer=t["aquifer"], row_kind="aquifer total", stated_in_report_year=rep["report_year"]))
+            read_here.append(f"{t['title_as_printed'].split(' in the District')[0]} ({t['years'][0]}–{t['years'][-1]}, {len(t['rows'])} county rows, page {t['page']})")
+            for c, ys in (t.get("dashes") or {}).items():
+                notes.append(f"{rep['label']}: {c} County is printed '-' for {ys[0]}–{ys[-1]} in the {t['aquifer']} production table (no figure, not a zero)")
+        used.append({"label": rep["label"], "url": rep["url"], "doc_id": None, "year": rep["report_year"], "sha256": rep["sha256"], "pages": rep["pages"], "bytes": rep["bytes"],
+                     "linked_from": rep["linked_from"], "linked_as": rep["linked_as"], "tables_read": read_here,
+                     "checks": {k: v for k, v in r["checks"].items() if k.startswith("production")}})
+    notes.append("the 2025 District Hydrogeologic Report prints production BY COUNTY AND AQUIFER (Ogallala, Dockum) for 2020–2024, each with a District Total row; "
+                 "a county row is the District's part of that county; the two aquifer totals are carried apart and never summed into a district total the report does not print (the Blaine is not tabulated)")
     return out, used, notes
 
 # ---------------------------------------------------------------- Reeves County GCD (Reeves County): permit approvals, not production
@@ -833,6 +871,9 @@ COUNTY_NOTE = {n: ("the District is one county, so a district total is also that
                    "pumping (exempt wells are estimated or excluded, and the county may hold other authorities)" if len(c) == 1 else
                    f"the District spans {len(c)} counties and publishes district totals only; nothing here is split by county")
                for n, c in COUNTIES.items()}
+COUNTY_NOTE[PGCD] = ("the District spans 8 counties (all of Carson, Donley, Gray, Roberts and Wheeler and parts of Armstrong, Potter and Hutchinson by its own boundary); its annual reports print "
+                     "district totals only, and its 2025 District Hydrogeologic Report prints production BY COUNTY AND AQUIFER (Ogallala, Dockum) for 2020–2024 — a county row is the "
+                     "District's part of that county, not the county's whole, and not any parcel's share; an aquifer's District Total is that aquifer's, not the District's whole")
 # ---------------------------------------------------------------- Headwaters GCD (Kerr County): the chart of permits, permitted and pumped, and the annual groundwater report
 HW = "Headwaters Groundwater Conservation District"
 AF_PER_GALLON = 1.0 / 325851.0
@@ -1090,12 +1131,12 @@ def read_north_plains() -> tuple[list[dict], list[dict], list[str]]:
 
 
 def canonical(observations: list[dict]) -> tuple[list[dict], list[dict]]:
-    """One value per (district, year, scope, category, measure): the LATEST
-    statement wins, and every earlier statement that differs is kept as a
-    restatement beside it."""
+    """One value per (district, year, scope, category, measure, aquifer where a
+    row carries one): the LATEST statement wins, and every earlier statement
+    that differs is kept as a restatement beside it."""
     groups: dict[tuple, list[dict]] = {}
     for o in observations:
-        k = (o["district"], o["year"], o["scope"], o["category"], o["measure"])
+        k = (o["district"], o["year"], o["scope"], o["category"], o["measure"], o.get("aquifer"))
         groups.setdefault(k, []).append(o)
     canon, restated = [], []
     for k, os_ in groups.items():
@@ -1132,7 +1173,8 @@ def build(only: str | None = None) -> dict:
             "measures": sorted({o["measure"] for o in canon}),
             "kept_apart": ["permitted_af vs reported_production_af vs estimated_exempt_use_af vs permits_approved_af (volumes allotted under a year's new approvals, an allocation — Reeves)", "district total vs aquifer/use subtotal (row_kind, scope)",
                            "calendar year as the source states it", "reported (metered) vs estimated (per-capita factor)",
-                           "a restated year keeps both figures with their reports", "a county row (scope 'county', North Plains) is the District's part of that county, never the county's whole"],
+                           "a restated year keeps both figures with their reports", "a county row (scope 'county', North Plains and Panhandle) is the District's part of that county, never the county's whole",
+                           "a row that carries an aquifer (Panhandle: Ogallala, Dockum) is that aquifer's figure — county rows and the aquifer's District Total alike — and the aquifers are never summed into a district total the report does not print"],
             "is_not": "a district's reported production is not any parcel's share, not water available to a buyer, not sustainable yield, "
                       "and a permitted volume is not a pumped one; where a year's production sits under its permitted total that is a "
                       "fact about permits and reports, not about unused water",

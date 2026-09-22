@@ -9338,7 +9338,7 @@ if os.path.exists(_dpp):
     _tg = {t["aquifer"]: t for t in _hwt2["targets"]}
     _ob = {o["year"]: o for o in _hwt2["observed"]}
     _mg = {m["year"]: m for m in _hwt2["mag_comparison"]}
-    check(_dtd["meta"]["districts"] == 4 and _hwt2["district"] == "Headwaters Groundwater Conservation District" and _hwt2["gma"] == 9 and _hwt2["counties"] == ["Kerr"] and _hwt2["years"] == [2008, 2025] and _hwt2["rows"] == 18
+    check(_dtd["meta"]["districts"] == 5 and _hwt2["district"] == "Headwaters Groundwater Conservation District" and _hwt2["gma"] == 9 and _hwt2["counties"] == ["Kerr"] and _hwt2["years"] == [2008, 2025] and _hwt2["rows"] == 18
           and _tg["Middle Trinity"]["value_ft"] == -56.8 and _tg["Lower Trinity"]["value_ft"] == -58.2 and _tg["Middle Trinity"]["baseline_year"] == 2008 and "Scenario 6" in _tg["Middle Trinity"]["basis_as_printed"]
           and "THROUGHOUT GMA 9" in _tg["Middle Trinity"]["relation_to_the_adopted_condition"] and _tg["Lower Trinity"]["note_as_printed"].startswith("Lower Trinity Levels are influenced")
           and _ob[2008]["middle_trinity"]["drawdown_from_2008_ft"] == 0 and _ob[2025]["middle_trinity"]["drawdown_from_2008_ft"] == -5 and _ob[2025]["lower_trinity"]["drawdown_from_2008_ft"] == -27 and _ob[2014]["lower_trinity"]["drawdown_from_2008_ft"] == -40
@@ -9370,13 +9370,13 @@ if os.path.exists(_dpp):
     _npo = [o for o in _dpo if o["district"].startswith("North Plains")]
     _npd = _dpd["districts"]["North Plains Groundwater Conservation District"]
     _npx = {(o["year"], o["scope"], o["category"]): o for o in _npo}
-    check(_dpm["districts"] == 12 and _dpm["observations"] == len(_dpo) == 1173 and _dpm["restatements"] == 40 and len(_npo) == 121 and _npd["observations"] == 209
+    check(_dpm["districts"] == 12 and _dpm["observations"] == len(_dpo) == 1233 and _dpm["restatements"] == 40 and len(_npo) == 121 and _npd["observations"] == 209
           and sum(1 for o in _npo if o["scope"] == "county") == 88 and sum(1 for o in _npo if o["scope"] == "management zone") == 22 and sum(1 for o in _npo if o["scope"] == "district") == 11
           and all(o["measure"] == "reported_production_af" and o["period"] == "calendar year" and o["unit_as_printed"] == "acre-feet" and o["method"].startswith("reported (the annual production reports") for o in _npo)
           and _npd["years"] == list(range(2013, 2024)) and _npd["counties"] == ["Dallam", "Hansford", "Hartley", "Hutchinson", "Lipscomb", "Moore", "Ochiltree", "Sherman"] and "BY COUNTY" in _npd["county_note"]
           and {o["category"] for o in _npo if o["scope"] == "county"} == set(_npd["counties"]) and {o["category"] for o in _npo if o["scope"] == "management zone"} == {"West Management Area", "East Management Area"}
           and all(o["row_kind"] == {"county": "county", "management zone": "zone", "district": "total"}[o["scope"]] for o in _npo) and sum(1 for o in _npo if o.get("restatements")) == 16
-          and "a county row (scope 'county', North Plains) is the District's part of that county" in " ".join(_dpm["kept_apart"]),
+          and "a county row (scope 'county', North Plains and Panhandle) is the District's part of that county" in " ".join(_dpm["kept_apart"]),
           f"North Plains GCD in the production store: {_npd['observations']} statements read from the reports, {len(_npo)} canonical observations 2013–2023 by county (88), management area (22) and District total (11); the store now {_dpm['districts']} districts, {_dpm['observations']} observations, {_dpm['restatements']} restatements")
     check(_npx[(2022, "management zone", "West Management Area")]["value_af"] == 1382300 and _npx[(2022, "management zone", "East Management Area")]["value_af"] == 561200 and _npx[(2022, "district", "TOTAL")]["value_af"] == 1943500
           and _npx[(2013, "district", "TOTAL")]["value_af"] == 1846000 and _npx[(2013, "district", "TOTAL")]["stated_in_report_year"] == 2017 and _npx[(2013, "district", "TOTAL")]["source"]["title"] == "2017 Annual Report (Annual Management Plan Progress Report)"
@@ -9402,7 +9402,7 @@ if os.path.exists(_dpp):
     _npt = next(d for d in _dtd["districts"] if d["district"].startswith("North Plains"))
     _nprows = _npt["county_rows"]
     _npr23 = {r["row"]: r for r in _nprows if r["report_year"] == 2023}
-    check(_dtd["meta"]["districts"] == 4 and _dtd["districts"][0]["district"].startswith("Headwaters") and _npt["kind"] == "county_rows" and _npt["gma"] == 1 and _npt["counties"] == _npd["counties"] and _npt["reports_read"] == [2017, 2018, 2019, 2021, 2022, 2023]
+    check(_dtd["meta"]["districts"] == 5 and _dtd["districts"][0]["district"].startswith("Headwaters") and _npt["kind"] == "county_rows" and _npt["gma"] == 1 and _npt["counties"] == _npd["counties"] and _npt["reports_read"] == [2017, 2018, 2019, 2021, 2022, 2023]
           and _npt["rows"] == len(_nprows) == 62 and _npt["years"] == [2017, 2023] and {y: sum(1 for r in _nprows if r["report_year"] == y) for y in _npt["reports_read"]} == {2017: 9, 2018: 9, 2019: 11, 2021: 11, 2022: 11, 2023: 11}
           and sum(1 for r in _nprows if r.get("avg_well_decline_ft") is not None) == 54 and sum(1 for r in _nprows if r.get("saturated_thickness_ft") is not None) == 40 and sum(1 for r in _nprows if r.get("mag_af")) == 44
           and all((r["county"] in _npt["counties"] and r["row"] == r["county"]) if r["county"] else r["row"] in ("District-wide", "West Management Area", "East Management Area") for r in _nprows)
@@ -9456,8 +9456,8 @@ if os.path.exists(_dpp):
     _npk3 = _dft.clause("NORTH PLAINS GCD", "Potter")
     check("in its 2023 report, Hutchinson County's select monitor wells averaged 347 ft to water, with an average well decline of 1.55 ft under the label 2024 and 1.54 ft under 2023" in _npk2 and "'At least 50 percent of volume in storage remaining" in _npk2
           and "in its 2023 report, District-wide, its select monitor wells averaged 317 ft to water" in _npk3 and "reported production in the District as a whole was 1,651,075 acre-feet in 2023 against the 2020 MAG of 2,277,093 acre-feet" in _npk3 and "GMA 1's adopted condition" not in _npk3 and "District-wide's" not in _npk3
-          and _dft.clause(None, "Dallam") == "" and _dft.clause("PANHANDLE GCD", "Hutchinson") == "" and _dft.clause("HEADWATERS GCD") == _dfk and _dft.clause("NORTH PLAINS GCD", "dallam") == _npk,
-          "  Hutchinson County under the 50% condition; a county the District's tables do not print (Potter) gets the District-wide row and no county condition; a county alone never reaches an eight-county district; a neighbouring district gets nothing; the Kerr County clause is unchanged")
+          and _dft.clause(None, "Dallam") == "" and _dft.clause("PANHANDLE GCD", "Hutchinson").startswith("Panhandle GCD's own 2025 District Hydrogeologic Report") and "North Plains" not in _dft.clause("PANHANDLE GCD", "Hutchinson") and _dft.clause("HEADWATERS GCD") == _dfk and _dft.clause("NORTH PLAINS GCD", "dallam") == _npk,
+          "  Hutchinson County under the 50% condition; a county the District's tables do not print (Potter) gets the District-wide row and no county condition; a county alone never reaches an eight-county district; the neighbouring district that shares Hutchinson answers by its own name with its own record (batch 45), never with North Plains'; the Kerr County clause is unchanged")
     _npsyn = {"district": "Test Groundwater Conservation District", "documents": [{"report_year": 2021, "retrieved": "2026-01-02"}], "checks": {"pct_difference_convention": {"by_report": {"2021": {"convention": "as_share_of_mag"}}}},
               "county_rows": [{"report_year": 2021, "county": "Dallam", "row": "Dallam", "mag_label": "2020 MAG", "mag_af": 100, "production_year": 2020, "production_af": 80, "pct_difference_as_printed": -20.0, "average_window": [2016, 2020], "average_production_af": 90, "average_pct_difference_as_printed": -10.0}]}
     _npsk = _dft.county_rows_clause(_npsyn, "Dallam County")
@@ -9502,7 +9502,7 @@ if os.path.exists(_dpp):
     _cwt = next(d for d in _dtd["districts"] if d["district"].startswith("Clearwater"))
     _wgt2 = next(d for d in _dtd["districts"] if d["district"].startswith("Wintergarden"))
     _cwr = {r["fiscal_year"]: r for r in _cwt["reports"]}
-    check(_dtd["meta"]["districts"] == 4 and [d["kind"] for d in _dtd["districts"]] == ["district_years", "county_rows", "layer_years", "zone_wells"] and _cwt["gma"] == 8 and _cwt["counties"] == ["Bell"]
+    check(_dtd["meta"]["districts"] == 5 and [d["kind"] for d in _dtd["districts"]] == ["district_years", "county_rows", "layer_years", "zone_wells", "county_aquifer_tables"] and _cwt["gma"] == 8 and _cwt["counties"] == ["Bell"]
           and _cwt["reports_read"] == [2015, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025] and _cwt["rows"] == 35 == sum(len(r["layers"]) for r in _cwt["reports"]) and _cwt["years"] == [2015, 2025]
           and [x["fiscal_year"] for x in _cwt["documents"]] == list(range(2013, 2026)) and all(x.get("sha256") and x.get("url") and x.get("doc_id") for x in _cwt["documents"])
           and [x["fiscal_year"] for x in _cwt["documents"] if x.get("refused")] == [2013, 2014, 2016, 2017] and all("names its Trinity Aquifer Status Report appendix" in x["refused"] for x in _cwt["documents"] if x.get("refused"))
@@ -9617,6 +9617,122 @@ if os.path.exists(_dpp):
           and _wgp["sentences"] == {"total_average_drawdown_since_2012_ft": 90.0, "total_average_drawdown_zone": "confined zone", "total_average_drawdown_to_year": 2025, "district_comparison_as_printed": "total average drawdown of 90.00 ft in the confined zone exceeds the DFC of 49 feet", "dfc_ft": 49, "dfc_tolerance_ft": 5}
           and _wgpc["sentence_vs_table"] == [{"sentence_ft": 90.0, "table_confined_average_net_change_ft": -90.0, "agree": True}] and _wgt.parse_report("nothing here", 2023)["table_year_over_year"] is None,
           "  wgcd_tables on synthetic tables: the second block without its 'Confined Zone' heading read as the confined zone, the wells keyed by a hash of their label (the same key across the two tables, never the label), the averages and net changes checked, the District's sentences read and matched to the table, a text without tables refused")
+    # ---- batch 45: Panhandle GCD's 2025 District Hydrogeologic Report — production by county and aquifer into the production store, and a fifth kind of a district's own DFC tracking
+    import pgcd_hydro as _pgh                                                 # noqa: E402
+    _pgt = next(d for d in _dtd["districts"] if d["district"].startswith("Panhandle"))
+    _pgrows = {(r["aquifer"], r["row"]): r for r in _pgt["county_aquifer_rows"]}
+    _pgo = [o for o in _dpo if o["district"].startswith("Panhandle")]
+    _pgy = {(o["year"], o["scope"], o["category"], o.get("aquifer")): o for o in _pgo}
+    _pg45 = _dpd["districts"]["Panhandle Groundwater Conservation District"]
+    _pg8 = ["Armstrong", "Carson", "Donley", "Gray", "Hutchinson", "Potter", "Roberts", "Wheeler"]
+    check(len(_pgo) == 61 and _dpm["observations"] == 1233 and sum(1 for o in _pgo if o["scope"] == "county") == 50 and sum(1 for o in _pgo if o["scope"] == "district") == 11
+          and {o.get("aquifer") for o in _pgo if o["scope"] == "county"} == {"Ogallala", "Dockum"} and sum(1 for o in _pgo if o.get("aquifer") == "Ogallala") == 40 and sum(1 for o in _pgo if o.get("aquifer") == "Dockum") == 20
+          and {o["category"] for o in _pgo if o.get("aquifer") == "Ogallala" and o["scope"] == "county"} == {"Armstrong", "Carson", "Donley", "Gray", "Potter", "Roberts", "Wheeler"}
+          and {o["category"] for o in _pgo if o.get("aquifer") == "Dockum" and o["scope"] == "county"} == {"Armstrong", "Carson", "Potter"}
+          and all(o["row_kind"] == ("county" if o["scope"] == "county" else "aquifer total") for o in _pgo if o.get("aquifer"))
+          and all(o["stated_in_report_year"] == 2025 and o["source"]["title"] == "2025 District Hydrogeologic Report" and o["source"]["sha256"] == _pgt["documents"][0]["sha256"] and o["source"]["linked_from"] == "https://www.pgcd.us/scientific-publications-reports" for o in _pgo if o.get("aquifer"))
+          and not any(o.get("restatements") for o in _pgo) and sorted({o["year"] for o in _pgo}) == list(range(2019, 2025)) and _dpm["restatements"] == 40 and "Panhandle" in " ".join(_dpm["kept_apart"]),
+          f"Panhandle GCD in the production store: {len(_pgo)} observations — the 2019 annual-report total (all aquifers) and, from the 2025 District Hydrogeologic Report, 2020–2024 by county and aquifer (Ogallala seven counties, Dockum three) with each aquifer's District Total kept apart under its aquifer; the store now {_dpm['observations']} observations")
+    check(_pgy[(2024, "county", "Carson", "Ogallala")]["value_af"] == 155443.0 and _pgy[(2020, "county", "Carson", "Ogallala")]["value_af"] == 146674.0 and _pgy[(2021, "county", "Roberts", "Ogallala")]["value_af"] == 65735.0
+          and _pgy[(2024, "district", "TOTAL", "Ogallala")]["value_af"] == 315756.0 and _pgy[(2020, "district", "TOTAL", "Dockum")]["value_af"] == 4683.0 and _pgy[(2023, "county", "Armstrong", "Dockum")]["value_af"] == 2010.0
+          and (2024, "county", "Hutchinson", "Ogallala") not in _pgy and _pgy[(2024, "county", "Carson", "Ogallala")]["source"]["page"] == 21 and _pgy[(2024, "county", "Carson", "Dockum")]["source"]["page"] == 22
+          and _pgy[(2024, "county", "Carson", "Ogallala")]["unit_as_printed"] == "acre-feet" and _pgy[(2024, "county", "Carson", "Ogallala")]["method"].startswith("reported by the District (its District Hydrogeologic Report")
+          and _pgy[(2024, "county", "Carson", "Ogallala")]["period"].startswith("the report's year") and any("Hutchinson County is printed '-' for 2020–2024" in n for n in _pg45["notes"]) and "BY COUNTY AND AQUIFER" in _pg45["county_note"]
+          and [u["label"] for u in _pg45["documents_read"]] == ["2019 Annual Report", "2025 District Hydrogeologic Report"]
+          and _pg45["documents_read"][-1]["tables_read"] == ["Table 3: Production Volumes of Groundwater for the Ogallala Aquifer (2020–2024, 8 county rows, page 21)", "Table 5: Production Volumes of Groundwater for the Dockum Aquifer (2020–2024, 3 county rows, page 22)"]
+          and all(v["agree"] for v in _pg45["documents_read"][-1]["checks"]["production_ogallala_sums"].values()),
+          "  Carson 2024 Ogallala 155,443 (page 21) and Dockum 2,033 (page 22), Roberts 2021 65,735, Armstrong 2023 Dockum 2,010, the aquifer totals 315,756 and 4,683; Hutchinson's '-' cells absent, said so in a note; both documents listed with the tables read and their sums checked")
+    check(_pgt["kind"] == "county_aquifer_tables" and _pgt["gma"] == 1 and _pgt["counties"] == _pg8 and _pgt["rows"] == 13 == len(_pgt["county_aquifer_rows"]) and _pgt["reports_read"] == [2025] and _pgt["years"] == [2020, 2025]
+          and [(r["aquifer"], r["row"]) for r in _pgt["county_aquifer_rows"]] == [("Ogallala", c) for c in _pg8] + [("Ogallala", "District Total"), ("Dockum", "Armstrong"), ("Dockum", "Carson"), ("Dockum", "Potter"), ("Dockum", "District Total")]
+          and _pgt["documents"][0]["pages"] == 57 and _pgt["documents"][0]["sha256"].startswith("e37e74a5c2a3") and _pgt["documents"][0]["bytes"] > 13_000_000 and _pgt["documents"][0]["read_with"] == "pdftotext -layout"
+          and _pgt["documents"][0]["tables_read"] == ["Table 2 (page 20)", "Table 3 (page 21)", "Table 4 (page 21)", "Table 5 (page 22)", "Table 6 (page 24)", "Table 7 (page 32)"] and _pgt["documents"][0]["refused"] == []
+          and _pgt["documents"][0]["url"].startswith("https://www.pgcd.us/_files/ugd/") and _pgt["documents"][0]["linked_from"] == "https://www.pgcd.us/scientific-publications-reports" and _pgt["data_years"]["production"] == "2020–2024"
+          and _dtd["meta"]["districts"] == 5 and "Panhandle" in _dtd["meta"]["publisher"] and "Panhandle" in _dtd["meta"]["what_this_is"],
+          f"the DFC tracking store's fifth record kind: Panhandle GCD's {_pgt['rows']} county-and-aquifer rows (eight Ogallala counties and their total, three Dockum counties and theirs) from the one 57-page report, six tables read from the text layer and none refused")
+    _pgc = _pgrows[("Ogallala", "Carson")]
+    check(_pgc["mag_af_per_year_by_decade"] == {"2020": 163315.0, "2030": 166024.0, "2040": 159756.0, "2050": 149768.0, "2060": 141251.0, "2070": 134365.0, "2080": 121774.0} and _pgc["mag_attributed_as_printed"] == "(Anaya, 2023)"
+          and _pgc["mag_scope_as_printed"] == "in the District" and _pgc["mag_page"] == 20 and _pgc["mag_table"].startswith("Table 2: Modeled Available Groundwater for the Ogallala Aquifer in the District Summarized by County for Each Decade Between 2020 and 2080.")
+          and _pgc["production_af_by_year"] == {"2020": 146674.0, "2021": 120667.0, "2022": 158144.0, "2023": 162265.0, "2024": 155443.0} and _pgc["production_page"] == 21 and _pgc["production_years_printed_as_dash"] == []
+          and _pgc["saturated_thickness_ft"] == 141.0 and _pgc["saturated_thickness_year"] == 2025 and _pgc["saturated_thickness_label_as_printed"] == "(PGCD Area Only)" and _pgc["saturated_thickness_page"] == 24
+          and _pgrows[("Ogallala", "Hutchinson")]["production_af_by_year"] is None and _pgrows[("Ogallala", "Hutchinson")]["production_years_printed_as_dash"] == ["2020", "2021", "2022", "2023", "2024"] and "saturated_thickness_ft" not in _pgrows[("Ogallala", "Hutchinson")]
+          and _pgrows[("Ogallala", "Hutchinson")]["mag_af_per_year_by_decade"]["2020"] == 8524.0 and _pgrows[("Ogallala", "Roberts")]["saturated_thickness_ft"] == 295.0
+          and _pgrows[("Ogallala", "District Total")]["mag_af_per_year_by_decade"]["2020"] == 981487.0 and _pgrows[("Ogallala", "District Total")]["production_af_by_year"]["2024"] == 315756.0 and _pgrows[("Ogallala", "District Total")]["county"] is None
+          and _pgrows[("Dockum", "Carson")]["mag_af_per_year_by_decade"] == {str(y): 6.0 for y in range(2020, 2081, 10)} and _pgrows[("Dockum", "Potter")]["production_af_by_year"]["2024"] == 3337.0 and _pgrows[("Dockum", "District Total")]["mag_af_per_year_by_decade"]["2080"] == 42491.0
+          and "saturated_thickness_ft" not in _pgrows[("Dockum", "Carson")],
+          "  Carson's Ogallala row: the MAG in the District by decade (Anaya 2023, page 20), production 2020–2024 (page 21), the 2025 saturated thickness 141 ft (PGCD Area Only, page 24); Hutchinson's MAG without production or thickness; the District Totals as rows without a county; Carson's Dockum MAG of 6 acre-feet a year in every decade")
+    _pgl = _pgt["level_changes"]
+    check(_pgl["years"] == [2021, 2022, 2023, 2024, 2025] and _pgl["by_aquifer"]["Ogallala"] == {"by_year": {"2021": -0.45, "2022": -0.83, "2023": -0.79, "2024": -1.0, "2025": -0.78}, "average_as_printed": -0.77}
+          and _pgl["by_aquifer"]["Dockum"]["average_as_printed"] == -0.12 and _pgl["by_aquifer"]["Blaine"]["by_year"]["2025"] == 0.27 and _pgl["page"] == 32 and _pgl["period_as_printed"] == "2021 to 2025"
+          and "November to April" in _pgl["measurement_window_as_printed"] and "over 750 wells" in _pgl["wells_as_printed"] and _pgl["unit"].startswith("feet, negative")
+          and _pgt["statements"]["dfc_ogallala_as_printed"].endswith("(50/50 DFC)") and "no more than thirty feet within the District in the next 50 years" in _pgt["statements"]["dfc_dockum_as_printed"]
+          and _pgt["statements"]["production_vs_mag_as_printed"] == "The average total production from 2020-2024 was 309,582 acre-feet per year which falls below the MAG target of 981,487 acre-feet per year"
+          and _pgt["statements"]["dockum_decline_as_printed"].endswith("-0.05 feet") and _pgt["statements"]["mag_reference_as_printed"].startswith("Anaya, R. (2023). GAM RUN 21-007 MAG") and _pgt["targets"][0]["kind"].startswith("GMA 1's adopted condition"),
+          "  Table 7 District-wide by aquifer (Ogallala −0.45 to −1.00, average −0.77; Dockum −0.12; Blaine +0.27 in 2025) with the District's measurement window; its DFC statements, its production-against-MAG sentence, its Dockum decline sentence and its MAG reference carried as printed")
+    _pgk = _pgt["checks"]
+    check(_pgk["columns_where_the_counties_and_the_printed_total_differ"] == [{"table": "Table 2 (Ogallala MAG)", "column": "2040", "sum_of_counties": 1015368.0, "printed_total": 1015377.0, "difference": -9.0},
+                                                                            {"table": "Table 4 (Dockum MAG)", "column": "2060", "sum_of_counties": 44736.0, "printed_total": 44739.0, "difference": -3.0}]
+          and all(v["agree"] for v in _pgk["sums"]["production_ogallala_sums"].values()) and all(v["agree"] for v in _pgk["sums"]["production_dockum_sums"].values()) and _pgk["sums"]["production_ogallala_sums"]["2020"]["counties_summed"] == 7
+          and all(v["agree"] for v in _pgk["level_change_averages"].values()) and _pgk["production_sentence_vs_table"]["agree_to_the_acre_foot"] and _pgk["production_sentence_vs_table"]["mean_of_district_totals_af"] == 309581.2 and _pgk["production_sentence_vs_table"]["mag_agrees"]
+          and _pgk["dockum_sentence_vs_tables"]["sentence_holds"] and _pgk["dockum_sentence_vs_tables"]["by_county"]["Carson"]["every_year_above_both"] and _pgk["dockum_sentence_vs_tables"]["by_county"]["Potter"]["every_year_below_both"]
+          and _pgk["dockum_decline_sentence_vs_table_7"]["sentence_average_ft"] == -0.05 and _pgk["dockum_decline_sentence_vs_table_7"]["table_7_average_ft"] == -0.12
+          and (_pgk["production_store"]["figures_equal"], _pgk["production_store"]["figures_differ"]) == (60, 0),
+          "  the checks: two MAG columns where the counties sum short of the printed total (2040 by 9, 2060 by 3 — the District's arithmetic, recorded), every production column agreeing, Table 7's averages agreeing, the 309,582 sentence agreeing to the acre-foot, the Dockum sentence holding, the −0.05 and −0.12 kept apart, all 60 production figures equal to the production store's")
+    _pgm = _pgk["district_mag_vs_twdb_2021_county_rows"]
+    check({c: bool(v["decades_equal"]) for c, v in _pgm["Ogallala"].items()} == {"Armstrong": False, "Carson": True, "Donley": True, "Gray": True, "Hutchinson": False, "Potter": False, "Roberts": True, "Wheeler": True}
+          and all(v["decades_equal"] == ["2030", "2040", "2050", "2060", "2070", "2080"] for v in _pgm["Ogallala"].values() if v["decades_equal"]) and all(v["twdb_columns_empty"] == ["2020"] for v in _pgm["Ogallala"].values())
+          and _pgm["Ogallala"]["Carson"]["twdb_basins"] == ["Canadian", "Red"] and _pgm["Ogallala"]["Carson"]["twdb_gam_run"] == "21-007" and _pgm["Ogallala"]["Carson"]["twdb_2021_sum_of_basins_by_decade"]["2030"] == 166024
+          and _pgm["Ogallala"]["Hutchinson"]["decades_differ"]["2030"] == {"district": 10589.0, "twdb": 123745, "difference": -113156.0}
+          and {c: v["district_covers_the_county_in_part"] for c, v in _pgm["Ogallala"].items() if not v["decades_equal"]} == {"Armstrong": True, "Hutchinson": True, "Potter": True}
+          and {c: bool(v["decades_equal"]) for c, v in _pgm["Dockum"].items()} == {"Armstrong": False, "Carson": True, "Potter": False} and "never reconciled" in _pgm["reading"],
+          "  the District's MAG beside TWDB's 2021 county rows (GAM Run 21-007, basins summed): equal in every decade 2030–2080 for the five counties the District covers whole, different for Armstrong, Potter and Hutchinson which it covers in part (Hutchinson 10,589 against the county's 123,745), TWDB printing no 2020 column — recorded, never reconciled")
+    check([t["aquifer"] for t in _pgt["targets"]] == ["Ogallala and Rita Blanca", "Ogallala and Rita Blanca", "Dockum", "Dockum"] and _pgt["targets"][0]["counties_named"] == _pg8 and _pgt["targets"][0]["adopted"] == "2021-08-26"
+          and _pgt["targets"][0]["statement"].startswith("At least 50 percent of volume in storage remaining") and _pgt["targets"][2]["statement"].startswith("No more than 30 feet average decline")
+          and _pgt["linkage"]["district_key_in_gcd_counties"] == "PANHANDLE GCD" and _pgt["linkage"]["district_share_by_county"]["Hutchinson"] == 0.006 and abs(sum(_pgt["linkage"]["district_share_by_county"].values()) - 1.0) < 0.01
+          and _pgt["linkage"]["dfc_2021_records"] == [t["statement"] for t in _pgt["targets"]] and "district_water_levels.json" in _pgt["linkage"]["levels_store"]
+          and "Well Number" not in json.dumps(_pgt) and not _re.search(r"\b\d{3}-\d{3}-\d{4}\b|@", json.dumps(_pgt)) and "July newsletter" in _pgt["notes"]["not_read"],
+          "  GMA 1's four adopted conditions naming these counties quoted as targets; linkage by the GCD county layer's key with the boundary's share by county (Hutchinson 0.6%); nothing but county, aquifer and District figures in the record; the newsletter's per-well table noted as checked and not read")
+    _pgcl = _dft.clause("PANHANDLE GCD", "Carson")
+    _pghl = _dft.clause("Panhandle GCD", "Hutchinson County")
+    check(_pgcl.startswith("Panhandle GCD's own 2025 District Hydrogeologic Report (read ") and "the District states its Ogallala DFC as 'at least 50 percent of the volume in storage remaining in 50 years (50/50 DFC)' and its Dockum DFC as 'the average decline in water levels will be no more than thirty feet within the District in the next 50 years'" in _pgcl
+          and "for Carson County in the Ogallala it applies a MAG of 163,315 acre-feet a year in 2020 and 121,774 in 2080 (Anaya, 2023) and reports production of 155,443 acre-feet in 2024 (2020–2024 from 120,667 to 162,265), the District's part of the county" in _pgcl
+          and "its estimated average 2025 Ogallala saturated thickness for Carson County is 141 ft (PGCD Area Only, from its Observation Network wells)" in _pgcl and "for Carson County in the Dockum it applies a MAG of 6 acre-feet a year in 2020 and 6 in 2080 (Anaya, 2023) and reports production of 2,033 acre-feet in 2024 (2020–2024 from 1,067 to 2,033)" in _pgcl
+          and "District-wide it sets its average total Ogallala production 2020–2024, 309,582 acre-feet a year, against the 2020 MAG of 981,487" in _pgcl and "of the Dockum counties it says 'Carson County exceeds the 2020 and 2030 MAG values" in _pgcl
+          and "District-wide, its Observation Network's average water-level change 2021 to 2025 was -0.77 ft a year in the Ogallala (-1.00 to -0.45), -0.12 ft a year in the Dockum, -0.39 ft a year in the Blaine (measured November to April, over 750 wells each year)" in _pgcl
+          and "GMA 1's adopted Ogallala and Rita Blanca condition naming Carson is 'At least 50 percent" in _pgcl and "and Dockum condition naming Carson is 'No more than 30 feet" in _pgcl
+          and "TWDB's 2021 county rows for the Ogallala equal the District's decade by decade; TWDB's 2021 county rows for the Dockum equal the District's decade by decade" in _pgcl and _pgcl.endswith("not a compliance finding, and not a share of the MAG for this tract")
+          and "prints no production figure ('-' for 2020–2024, no figure rather than a zero)" in _pghl and "TWDB's 2021 county rows for the Ogallala differ from the District's in every decade (2030: TWDB 123,745, the District 10,589), the District covering the county in part" in _pghl
+          and "in the Dockum it applies" not in _pghl and "of the Dockum counties" not in _pghl and "saturated thickness" not in _pghl
+          and _dft.clause("PANHANDLE GCD") == "" and _dft.clause("PANHANDLE GCD", "Kerr") == "" and _dft.clause(None, "Carson") == "" and _dft.clause("NORTH PLAINS GCD", "Dallam").startswith("North Plains GCD's own"),
+          "  the tracking clause for a Carson County parcel: the District's two DFC statements, its MAG and production for the county in each aquifer, its saturated-thickness estimate, its sentences, its District-wide level changes, GMA 1's conditions naming the county, TWDB's rows equal; Hutchinson's '-' said as no figure, TWDB's rows different for a county covered in part, no Dockum sentence; no county alone reaches an eight-county district")
+    _pgp, _pgp0, _pgph = _dpr.clause("Panhandle GCD", "Carson"), _dpr.clause("Panhandle GCD"), _dpr.clause("Panhandle GCD", "Hutchinson")
+    check("states 179,451 acre-feet produced in 2019" in _pgp
+          and "; by aquifer, the District's own 2025 District Hydrogeologic Report states 315,756 acre-feet from the Ogallala and 6,886 acre-feet from the Dockum produced in 2024 (2020–2024: Ogallala from 266,134 (2021) to 331,177 (2022) acre-feet, median 315,756; Dockum from 4,462 (2021) to 6,886 (2024) acre-feet, median 5,393) — each an aquifer's District Total as the report prints it, not summed into a whole the report does not print" in _pgp
+          and "; by county and aquifer, the District's own 2025 District Hydrogeologic Report states 155,443 acre-feet from the Ogallala and 2,033 acre-feet from the Dockum reported produced in Carson County in 2024 (the District's part of the county; reported by the District); 2020–2024: Ogallala from 120,667 (2021) to 162,265 (2023) acre-feet, median 155,443; Dockum from 1,067 (2021) to 2,033 (2024) acre-feet, median 1,481" in _pgp
+          and _pgp.endswith("a county row is the District's part of that county, not the county's whole") and "by county" not in _pgp0 and "by aquifer" in _pgp0 and _pgph == _pgp0 and not _pgp0.endswith("not the county's whole")
+          and _dpr.series("Panhandle GCD")["years"] == [2019] and sorted(_dpr.aquifer_totals("Panhandle GCD")["by_aquifer"]) == ["Dockum", "Ogallala"] and _dpr.aquifer_totals("North Plains GCD") is None
+          and _dpr.county_series("Panhandle GCD", "Carson")["by_aquifer"]["Ogallala"]["years"] == list(range(2020, 2025)) and _dpr.county_series("Panhandle GCD", "Carson")["years"] == [] and _dpr.county_series("Panhandle GCD", "Hutchinson") is None
+          and _dpr.county_series("North Plains GCD", "Dallam")["by_aquifer"] is None and "; by county, the District's own 2023 Annual Report" in _dpr.clause("North Plains GCD", "Dallam") and "by aquifer" not in _dpr.clause("North Plains GCD", "Dallam"),
+          "  the production clause for a Carson County parcel: the 2019 all-aquifer total as the headline (the later report prints none), then each aquifer's District Total and run, then the county's rows by aquifer; Hutchinson gets the aquifer totals and no county sentence; North Plains' clause unchanged")
+    _pgsl = _sl19.desired_future_conditions_line({"parcel.county": "Carson", "parcel.gma": "1", "parcel.gcd": "PANHANDLE GCD", "parcel.major_aquifer": "Ogallala"}) or ""
+    check(_pgsl.startswith("desired future conditions, GMA 1 (TWDB 2021 joint planning, adopted 2021-08-26)") and "; Panhandle GCD's own 2025 District Hydrogeologic Report" in _pgsl and _pgsl.index("Panhandle GCD's own") > _pgsl.index("GMA 1"),
+          "  the desired-future-conditions line for a Carson County parcel: GMA 1's adopted condition first, the District's own tracking after it")
+    _pgtxt = ("Contents\nTable 2: Modeled Available Groundwater for the Ogallala Aquifer in the District Summarized by\n     County for Each Decade Between 2020 and 2080. ....... 19\n\f"
+              "Table 2: Modeled Available Groundwater for the Ogallala Aquifer in the District Summarized by County for Each\n   Decade Between 2020 and 2080. Values are in Acre-Feet per Year. (Anaya, 2023).\n\n"
+              "  County      2020     2030     2040     2050     2060     2070     2080\n Carson      100      90       80       70       60       50       40\n Donley      10       9        8        7        6        5        4\n  District\n             110      99       88       77       66       55       44\n    Total\n\n"
+              "Some prose about the standard that follows the table here.\n\f"
+              "Table 3: Production Volumes of Groundwater for the Ogallala Aquifer in the District in Acre-Feet\n\n    County     2020    2021    2022    2023    2024\n  Carson      1,000   1,100   1,200   1,300   1,400\n  Donley       -       -       -       -       -\n District Total  1,000   1,100   1,200   1,300   1,401\n\f"
+              "Table 6: Estimated Average 2025 Ogallala Aquifer Saturated Thickness by County in Feet\n   (PGCD Area Only).\n\n Carson   Donley\n  141 ft   68 ft\n\f"
+              "Table 7: Average Groundwater Level Changes By Aquifer from 2021 to 2025 (in feet).\n\n Aquifer   2021   2022   2023   2024   2025   Average\n Ogallala  -1.00  -1.00  -1.00  -1.00  -1.00  -1.00\n Dockum    +0.10  +0.10  +0.10  +0.10  +0.10  +0.20\n")
+    _pgr = _pgh.parse_report(_pgtxt)
+    check(_pgr["tables"]["mag_ogallala"]["page"] == 2 and _pgr["tables"]["mag_ogallala"]["rows"]["Carson"][2080] == 40.0 and _pgr["tables"]["mag_ogallala"]["district_total"][2020] == 110.0 and _pgr["tables"]["mag_ogallala"]["total_label_as_printed"] == "District / Total (printed over three lines)"
+          and _pgr["tables"]["mag_ogallala"]["attributed_as_printed"] == "(Anaya, 2023)" and all(v["agree"] for v in _pgr["checks"]["mag_ogallala_sums"].values()) and _pgr["tables"]["mag_ogallala"]["title_as_printed"].endswith("(Anaya, 2023).")
+          and _pgr["tables"]["production_ogallala"]["rows"]["Donley"] == {y: None for y in range(2020, 2025)} and _pgr["tables"]["production_ogallala"]["dashes"] == {"Donley": [2020, 2021, 2022, 2023, 2024]} and _pgr["tables"]["production_ogallala"]["total_label_as_printed"] == "District Total"
+          and _pgr["checks"]["production_ogallala_sums"]["2024"] == {"sum_of_counties": 1400.0, "printed_total": 1401.0, "counties_summed": 1, "agree": False, "difference": -1.0}
+          and _pgr["tables"]["saturated_thickness"]["values_ft"] == {"Carson": 141.0, "Donley": 68.0} and _pgr["tables"]["saturated_thickness"]["year"] == 2025 and _pgr["tables"]["saturated_thickness"]["label_as_printed"] == "(PGCD Area Only)"
+          and _pgr["checks"]["level_change_averages"] == {"Ogallala": {"printed": -1.0, "mean_of_years": -1.0, "agree": True}, "Dockum": {"printed": 0.2, "mean_of_years": 0.1, "agree": False}}
+          and _pgr["notes"] == ["mag_dockum: no table title in the text layer", "production_dockum: no table title in the text layer"] and _pgr["statements"]["dfc_ogallala_as_printed"] is None and "production_sentence_vs_table" not in _pgr["checks"]
+          and _pgh.parse_report("nothing")["tables"] == {} and len(_pgh.parse_report("nothing")["notes"]) == 6 and _pgh.parse_report("nothing")["checks"] == {},
+          "  pgcd_hydro on synthetic pages: the contents entry passed over for the body's title, the three-line District / Total row, '-' cells as None and listed, a total that does not sum recorded, the horizontal thickness table, a printed average that is not the mean, absent tables noted and a text without tables refused whole")
     # Clearwater FY2024, checked against the printed table (page 15): permitted 8,151.57 / actual 3,628.19; Edwards 1,744.79.
     _c24 = _dpx.get(("Clearwater", 2024, "district", "TOTAL", "reported_production_af"))
     _c24p = _dpx.get(("Clearwater", 2024, "district", "TOTAL", "permitted_af"))
@@ -9677,15 +9793,15 @@ if os.path.exists(_dpp):
           and _dpx.get(("Evergreen", 2024, "district", "TOTAL", "permitted_af"), {}).get("value_af") == 1000839.0,
           "Evergreen: 172,594 af reported for 2025 by 72.3% of permits (said), public supply 23,423 as a use figure, 1,000,839 permitted district-wide")
     _pg = _dpd["districts"]["Panhandle Groundwater Conservation District"]
-    check(_pg["years"] == [2019] and len(_pg["notes"]) == 9 and _dpx[("Panhandle", 2019, "district", "TOTAL", "reported_production_af")]["value_af"] == 179451.0,
-          "Panhandle: one report in ten prints the metered volume (179,451 af); the nine that print 'Reported to the Board' are listed as such")
+    check(_pg["years"] == [2019, 2020, 2021, 2022, 2023, 2024] and len(_pg["notes"]) == 11 and _dpx[("Panhandle", 2019, "district", "TOTAL", "reported_production_af")]["value_af"] == 179451.0 and not _dpx[("Panhandle", 2019, "district", "TOTAL", "reported_production_af")].get("aquifer"),
+          "Panhandle: one annual report in ten prints the metered volume (179,451 af, all aquifers); the nine that print 'Reported to the Board' are listed as such; the 2025 District Hydrogeologic Report adds 2020–2024 by county and aquifer (batch 45)")
     # Retention: nothing below the districts' own subtotals.
     _js = json.dumps(_dpd)
     check(not _re.search(r"N2-\d\d-\d{3}[A-Z]?", _js) and "Well Name" not in _js and not _re.search(r"\bCITY OF\b|\bWSC\b|\bLLC\b", _js),
           "  no well file number, well name or holder reaches the store")
     check(all(o["scope"] in ("district", "aquifer", "use", "management zone", "county", "permit type") for o in _dpo) and all(o["category"] == "TOTAL" for o in _dpo if o["scope"] == "district")
-          and all(o["measure"] == "permits_approved_af" for o in _dpo if o["scope"] == "permit type") and all(o["district"].startswith("North Plains") for o in _dpo if o["scope"] == "county"),
-          "  every observation is a district total or a source-printed subtotal by aquifer, use, management zone, county (North Plains, which prints its production by county) or (for approvals) permit type")
+          and all(o["measure"] == "permits_approved_af" for o in _dpo if o["scope"] == "permit type") and all(o["district"].startswith(("North Plains", "Panhandle")) for o in _dpo if o["scope"] == "county"),
+          "  every observation is a district total or a source-printed subtotal by aquifer, use, management zone, county (North Plains and Panhandle, which print their production by county) or (for approvals) permit type")
     # The clause, and the groundwater line that carries it.
     _cl = _dpr.clause("Clearwater Underground Water Conservation District")
     check("states 3,853 acre-feet produced in 2025" in _cl and "against 8,196 acre-feet permitted the same year" in _cl and "47% of the permitted total" in _cl

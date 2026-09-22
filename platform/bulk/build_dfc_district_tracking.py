@@ -498,6 +498,142 @@ def wintergarden_record() -> dict:
                         "dfc_2021_records": [t["statement"] for t in targets]}}
 
 
+# ---------------------------------------------------------------- Panhandle GCD: its District Hydrogeologic Report, county by county and aquifer by aquifer
+PG = "Panhandle Groundwater Conservation District"
+PG_COUNTIES = ["Armstrong", "Carson", "Donley", "Gray", "Hutchinson", "Potter", "Roberts", "Wheeler"]
+PG_PARTIAL = ["Armstrong", "Potter", "Hutchinson"]
+
+
+def _pg_twdb_mag() -> dict:
+    """TWDB's 2021 MAG summary rows for GMA 1 (data/mag/mag_2021.csv, GAM Run 21-007): the county's rows summed across river
+    basins per decade, per aquifer — the county's whole, with no 2020 column in that posting."""
+    import csv  # noqa: PLC0415
+    path = os.path.join(ROOT, "data", "mag", "mag_2021.csv")
+    out: dict[str, dict[str, dict]] = {}
+    if not os.path.exists(path):
+        return out
+    with open(path, encoding="utf-8", newline="") as fh:
+        for r in csv.DictReader(fh):
+            if r.get("gma") != "1" or r.get("county") not in PG_COUNTIES or r.get("aquifer") not in ("Ogallala", "Dockum"):
+                continue
+            e = out.setdefault(r["aquifer"], {}).setdefault(r["county"], {"by_decade": {}, "basins": [], "gam_run": r.get("gam_run"), "columns_empty": []})
+            e["basins"].append(r.get("basin"))
+            for dec in ("y2020", "y2030", "y2040", "y2050", "y2060", "y2070", "y2080"):
+                if r.get(dec):
+                    e["by_decade"][dec[1:]] = e["by_decade"].get(dec[1:], 0) + int(r[dec])
+                elif dec[1:] not in e["columns_empty"]:
+                    e["columns_empty"].append(dec[1:])
+    return out
+
+
+def panhandle_record() -> dict:
+    import pgcd_hydro  # noqa: PLC0415
+    docs = pgcd_hydro.read_all()
+    d = docs[0]
+    r = d["report"]
+    t = r["tables"]
+    thick = t.get("saturated_thickness") or {}
+    rows: list[dict] = []
+    for aq, mk, pk in (("Ogallala", "mag_ogallala", "production_ogallala"), ("Dockum", "mag_dockum", "production_dockum")):
+        mag, prod = t.get(mk), t.get(pk)
+        counties = sorted(set((mag or {}).get("rows", {})) | set((prod or {}).get("rows", {})), key=PG_COUNTIES.index)
+        for c in counties + [None]:
+            row: dict = {"aquifer": aq, "county": c, "row": c or "District Total"}
+            if mag:
+                src = mag["rows"].get(c) if c else mag.get("district_total")
+                if src:
+                    row.update({"mag_af_per_year_by_decade": {str(y): v for y, v in src.items()}, "mag_table": mag["title_as_printed"], "mag_page": mag["page"],
+                                "mag_attributed_as_printed": mag.get("attributed_as_printed"), "mag_scope_as_printed": "in the District"})
+            if prod:
+                src = prod["rows"].get(c) if c else prod.get("district_total")
+                if src:
+                    row.update({"production_af_by_year": {str(y): v for y, v in src.items() if v is not None} or None, "production_table": prod["title_as_printed"], "production_page": prod["page"],
+                                "production_years_printed_as_dash": [str(y) for y in (prod.get("dashes") or {}).get(c, [])] if c else []})
+            if aq == "Ogallala" and c and c in (thick.get("values_ft") or {}):
+                row.update({"saturated_thickness_ft": thick["values_ft"][c], "saturated_thickness_year": thick["year"], "saturated_thickness_label_as_printed": thick.get("label_as_printed"),
+                            "saturated_thickness_table": thick["title_as_printed"], "saturated_thickness_page": thick["page"]})
+            if len(row) > 3:
+                rows.append(row)
+    lc = t.get("level_changes") or {}
+    level_changes = {"table": lc.get("title_as_printed"), "page": lc.get("page"), "period_as_printed": lc.get("period_as_printed"), "unit": "feet, negative = a deeper water level",
+                     "years": lc.get("years"), "by_aquifer": {aq: {"by_year": {str(y): v for y, v in x["by_year"].items()}, "average_as_printed": x["average_as_printed"]} for aq, x in (lc.get("rows") or {}).items()},
+                     "measurement_window_as_printed": r["statements"].get("measurement_window_as_printed"), "wells_as_printed": r["statements"].get("wells_measured_as_printed"),
+                     "scope": "District-wide averages over the District's Observation Network, one figure per aquifer per year"} if lc else None
+    # checks: the tables against themselves, the sentences against the tables, the District's MAG against TWDB's 2021 county rows
+    differ = []
+    for key, label in (("mag_ogallala_sums", "Table 2 (Ogallala MAG)"), ("production_ogallala_sums", "Table 3 (Ogallala production)"), ("mag_dockum_sums", "Table 4 (Dockum MAG)"), ("production_dockum_sums", "Table 5 (Dockum production)")):
+        for col, v in (r["checks"].get(key) or {}).items():
+            if not v["agree"]:
+                differ.append({"table": label, "column": col, "sum_of_counties": v["sum_of_counties"], "printed_total": v["printed_total"], "difference": v["difference"]})
+    twdb = _pg_twdb_mag()
+    magcmp: dict = {}
+    for aq in ("Ogallala", "Dockum"):
+        for row in rows:
+            if row["aquifer"] != aq or not row["county"] or "mag_af_per_year_by_decade" not in row:
+                continue
+            tw = (twdb.get(aq) or {}).get(row["county"])
+            if not tw:
+                magcmp.setdefault(aq, {})[row["county"]] = {"district_by_decade": row["mag_af_per_year_by_decade"], "twdb_2021_rows": None}
+                continue
+            dist = row["mag_af_per_year_by_decade"]
+            eq = [dec for dec, v in tw["by_decade"].items() if dec in dist and dist[dec] == v]
+            ne = {dec: {"district": dist[dec], "twdb": v, "difference": dist[dec] - v} for dec, v in tw["by_decade"].items() if dec in dist and dist[dec] != v}
+            magcmp.setdefault(aq, {})[row["county"]] = {"district_by_decade": dist, "twdb_2021_sum_of_basins_by_decade": tw["by_decade"], "twdb_basins": tw["basins"], "twdb_gam_run": tw["gam_run"],
+                                                         "twdb_columns_empty": tw["columns_empty"], "decades_equal": eq, "decades_differ": ne, "district_covers_the_county_in_part": row["county"] in PG_PARTIAL}
+    magcmp["reading"] = ("TWDB's 2021 posting is by county and river basin (GAM Run 21-007), the county's whole, and prints no 2020 column for GMA 1; the District's table is the MAG 'in the District' "
+                         "attributed to Anaya (2023), the same run's MAG report — equal decade by decade for the counties the District covers whole, different for the counties it covers in part; "
+                         "the District's 2020 column has no counterpart in the posting read here; recorded side by side, never reconciled")
+    prod_store = _load_json("data/water/district_production.json")
+    pobs = {(o["year"], o["scope"], o["category"], o.get("aquifer")): o["value_af"] for o in prod_store.get("observations") or [] if o.get("district") == PG and o.get("measure") == "reported_production_af"}
+    agree = disagree = 0
+    for row in rows:
+        for y, v in (row.get("production_af_by_year") or {}).items():
+            if v is None:
+                continue
+            k = (int(y), "county" if row["county"] else "district", row["county"] or "TOTAL", row["aquifer"])
+            if k in pobs:
+                if pobs[k] == v:
+                    agree += 1
+                else:
+                    disagree += 1
+    checks = {"columns_where_the_counties_and_the_printed_total_differ": differ, "sums": {k: v for k, v in r["checks"].items() if k.endswith("_sums")},
+              "level_change_averages": r["checks"].get("level_change_averages"), "production_sentence_vs_table": r["checks"].get("production_sentence_vs_table"),
+              "dockum_sentence_vs_tables": r["checks"].get("dockum_sentence_vs_tables"), "dockum_decline_sentence_vs_table_7": r["checks"].get("dockum_decline_sentence_vs_table_7"),
+              "district_mag_vs_twdb_2021_county_rows": magcmp,
+              "production_store": {"figures_equal": agree, "figures_differ": disagree, "reading": "the same tables feed district_production.json's Panhandle county and aquifer rows; every figure here is checked against that store"},
+              "reading": "each county column is summed against the District Total the report prints (a difference is the District's arithmetic, recorded); Table 7's average against the mean of its years; "
+                         "the District's sentences against its tables; its MAG against TWDB's county rows"}
+    d21 = _load_json("data/water/dfc_2021.json")
+    targets = []
+    for rec in d21.get("records", []):
+        if rec.get("gma") == 1 and rec.get("table") == "relevant" and any(c in (rec.get("statement") or "") for c in PG_COUNTIES):
+            targets.append({"aquifer": rec.get("aquifer"), "statement": rec.get("statement"), "adopted": rec.get("adopted"), "file": rec.get("file"), "parsed": rec.get("parsed"),
+                            "counties_named": [c for c in PG_COUNTIES if c in (rec.get("statement") or "")],
+                            "kind": "GMA 1's adopted condition (TWDB's summary), quoted for the counties it names — not the District's own statement of its DFC, which is in statements"})
+    gc = (_load_json("data/water/gcd_counties.json").get("districts") or {}).get("PANHANDLE GCD") or {}
+    docrec = {"report_year": d["report_year"], "label": d["label"], "url": d["url"], "linked_from": d["linked_from"], "linked_as": d["linked_as"], "sha256": d["sha256"], "bytes": d["bytes"], "pages": d["pages"],
+              "read_with": d["read_with"], "retrieved": d["retrieved"], "tables_read": [f"Table {x['table_number']} (page {x['page']})" for x in t.values()], "refused": r["notes"]}
+    return {"district": PG, "gma": 1, "counties": PG_COUNTIES, "kind": "county_aquifer_tables", "documents": [docrec], "years": [2020, 2025], "reports_read": [d["report_year"]],
+            "data_years": {"mag_decades": "2020–2080", "production": "2020–2024", "saturated_thickness": str(thick.get("year")), "level_changes": lc.get("period_as_printed")},
+            "rows": len(rows), "county_aquifer_rows": rows, "level_changes": level_changes, "statements": r["statements"], "targets": targets, "checks": checks,
+            "notes": {"what_the_tables_are": "the District's 2025 District Hydrogeologic Report, 'Groundwater Production & DFC Tracking': the modeled available groundwater IN THE DISTRICT by county for each decade 2020–2080 "
+                                            "(Ogallala, Dockum; attributed by the District to Anaya 2023, TWDB's GAM Run 21-007 MAG report), the District's production by county and aquifer 2020–2024, "
+                                            "the estimated average 2025 Ogallala saturated thickness by county (PGCD area only, from its Observation Network wells), and the average water-level change by aquifer 2021–2025",
+                      "dfc": "the District states its Ogallala DFC as the 50/50 DFC (at least 50 percent of the volume in storage remaining in 50 years) and its Dockum DFC as an average decline of no more than "
+                             "thirty feet in the next 50 years — its own statements, carried as printed beside GMA 1's adopted conditions in targets",
+                      "county_rows": "a county row is the District's part of that county: the District covers Carson, Donley, Gray, Roberts and Wheeler whole and Armstrong, Potter and Hutchinson in part by its own boundary; "
+                                     "Hutchinson's Ogallala production is printed '-' (no figure, not a zero) and it has no saturated-thickness cell",
+                      "mag": "the District's percentage of the MAG is not printed by county; its one sentence compares the District's average total production 2020–2024 with the 2020 MAG, and its Dockum sentence "
+                             "says which counties sit above or below their MAG — both checked against the tables",
+                      "level_changes": "Table 7 is District-wide by aquifer, not by county; the Dockum sentence's -0.05 ft is Figure 6's 2020–2025 line, Table 7's -0.12 ft its 2021–2025 average — both kept",
+                      "not_read": "the report's Table 1 is TWDB's 2019 water-use survey (held elsewhere); its water-quality section is figures; the July newsletter's per-well table was checked and every well is already in the levels store"},
+            "linkage": {"gma": 1, "district": PG, "district_key_in_gcd_counties": "PANHANDLE GCD", "counties": gc.get("counties") or PG_COUNTIES,
+                        "district_share_by_county": {o.get("county"): o.get("share_of_district") for o in (gc.get("overlap") or [])},
+                        "dfc_2021_records": [x["statement"] for x in targets], "mag_store": "data/mag/mag_2021.csv (GMA 1 rows for the eight counties, summed across basins per decade in checks)",
+                        "production_store": "data/water/district_production.json (Panhandle Groundwater Conservation District: reported_production_af by county and aquifer 2020–2024, the aquifer totals apart)",
+                        "levels_store": "data/water/district_water_levels.json (Panhandle Groundwater Conservation District: 765 observation wells, yearly depths 2015–2026)"}}
+
+
 def build(pdf_url: str = HW_PDF) -> dict:
     blob, headers = _get(pdf_url)
     text = pdf_text(blob)
@@ -544,17 +680,18 @@ def build(pdf_url: str = HW_PDF) -> dict:
     north_plains = north_plains_record()
     clearwater = clearwater_record()
     wintergarden = wintergarden_record()
-    meta = {"version": "dfc-district-tracking-1", "built": dt.date.today().isoformat(), "publisher": "the groundwater conservation districts themselves (Headwaters GCD; North Plains GCD; Clearwater UWCD; Wintergarden GCD)",
-            "public_evidence": "Headwaters: a PDF linked from the District's own Water Data page (hgcd.org/water-data) under the text 'Download the DFC monitoring well tracking report here.'; North Plains: the Annual Management Plan Progress Reports linked from its Annual Report page (northplainsgcd.org), the 2023 and 2024 editions from Google Drive links on that page; Clearwater: the Trinity Aquifer Status Report appendix of its FY annual reports (cuwcd.org), read from the text layers the production-report fetcher cached; Wintergarden: the drawdown tables of its 2024 and 2025 annual reports (wintergardengcd.org), from the same cache",
-            "what_this_is": "a district's own year-by-year tracking of its desired future condition — Headwaters: the DFC figure it applies to its monitor wells, the wells' yearly averages and drawdown from the baseline, the modelled available groundwater it applies, and its own comparison of permitted-plus-exempt demand with that MAG; North Plains: county by county, the average depth to water in its select monitor wells, the average well decline under the label it prints, the five- and ten-year average declines, the estimated saturated thickness and the year's production beside the 2020 MAG with its own percentage; Clearwater: layer by layer of the Trinity, the DFC it applies as feet a year and feet over its horizon, its own trend estimate, the MAG, its permit totals, the year's production and what it counts as available for permitting, from its Trinity Aquifer Status Reports FY2015–FY2025 (and an Edwards spring-flow block in the latest); Wintergarden: its monitor wells' depths year over year and since the end of 2012, outcrop and confined zone of the Carrizo-Wilcox, with the confined-zone total average drawdown it sets against the 49-foot DFC",
+    panhandle = panhandle_record()
+    meta = {"version": "dfc-district-tracking-1", "built": dt.date.today().isoformat(), "publisher": "the groundwater conservation districts themselves (Headwaters GCD; North Plains GCD; Clearwater UWCD; Wintergarden GCD; Panhandle GCD)",
+            "public_evidence": "Headwaters: a PDF linked from the District's own Water Data page (hgcd.org/water-data) under the text 'Download the DFC monitoring well tracking report here.'; North Plains: the Annual Management Plan Progress Reports linked from its Annual Report page (northplainsgcd.org), the 2023 and 2024 editions from Google Drive links on that page; Clearwater: the Trinity Aquifer Status Report appendix of its FY annual reports (cuwcd.org), read from the text layers the production-report fetcher cached; Wintergarden: the drawdown tables of its 2024 and 2025 annual reports (wintergardengcd.org), from the same cache; Panhandle: its 2025 District Hydrogeologic Report linked from its Scientific Publications & Reports page (pgcd.us), fetched once and read from its text layer",
+            "what_this_is": "a district's own year-by-year tracking of its desired future condition — Headwaters: the DFC figure it applies to its monitor wells, the wells' yearly averages and drawdown from the baseline, the modelled available groundwater it applies, and its own comparison of permitted-plus-exempt demand with that MAG; North Plains: county by county, the average depth to water in its select monitor wells, the average well decline under the label it prints, the five- and ten-year average declines, the estimated saturated thickness and the year's production beside the 2020 MAG with its own percentage; Clearwater: layer by layer of the Trinity, the DFC it applies as feet a year and feet over its horizon, its own trend estimate, the MAG, its permit totals, the year's production and what it counts as available for permitting, from its Trinity Aquifer Status Reports FY2015–FY2025 (and an Edwards spring-flow block in the latest); Wintergarden: its monitor wells' depths year over year and since the end of 2012, outcrop and confined zone of the Carrizo-Wilcox, with the confined-zone total average drawdown it sets against the 49-foot DFC; Panhandle: county by county and aquifer by aquifer, the MAG it applies for each decade 2020–2080, its production 2020–2024, its estimated 2025 Ogallala saturated thickness, and District-wide the average water-level change by aquifer 2021–2025, with its own statements of its 50/50 and Dockum DFCs",
             "kinds_kept_apart": ["targets (the District's DFC figures, attributed by it to a GAM model scenario; for North Plains, GMA 1's adopted condition quoted for the counties it names)", "observed (yearly monitor-well averages and drawdown from 2008, as printed; for North Plains, county averages under the labels printed, each with its report)",
                                  "mag_comparison (the MAG the District applies, its permitted-plus-exempt demand, and 'left to permit' — the District's interpretation; for North Plains, production against the 2020 MAG with the District's own percentage)"],
             "units": {"drawdown": "feet, negative = below the 2008 average (Headwaters); feet of average well decline for the labelled year, positive = falling (North Plains)", "averages": "as printed, no unit labelled on the table; the District's monitor-well sheets print static levels in feet above sea level and these averages fall in that range (Headwaters); average depth to water in feet and saturated thickness in feet (North Plains)",
                       "mag, demand, left to permit": "acre-feet a year"},
             "is_not": ["a measurement at any well", "a compliance determination for a parcel", "a permit, an entitlement or a share of the MAG for a tract",
-                       "the adopted condition itself — GMA 9's adopted Trinity condition, GMA 1's Ogallala conditions, GMA 8's Trinity-layer and Edwards conditions and GMA 13's Carrizo-Wilcox conditions are in dfc_2021.json; these are the Districts' own figures beside them"],
-            "retention": "district-wide, county-wide, layer and zone figures only; no holder or person appears on any document read — Clearwater's pending-application lines (applicants) are never read, and Wintergarden's monitor-well labels (names) are replaced by hashes", "districts": 4}
-    return {"meta": meta, "districts": [district, north_plains, clearwater, wintergarden]}
+                       "the adopted condition itself — GMA 9's adopted Trinity condition, GMA 1's Ogallala conditions, GMA 8's Trinity-layer and Edwards conditions, GMA 13's Carrizo-Wilcox conditions and GMA 1's Ogallala, Dockum and Blaine conditions are in dfc_2021.json; these are the Districts' own figures beside them"],
+            "retention": "district-wide, county-wide, layer and zone figures only; no holder or person appears on any document read — Clearwater's pending-application lines (applicants) are never read, and Wintergarden's monitor-well labels (names) are replaced by hashes; Panhandle's tables are county, aquifer and District figures", "districts": 5}
+    return {"meta": meta, "districts": [district, north_plains, clearwater, wintergarden, panhandle]}
 
 
 def write(store: dict, path: str = OUT) -> None:

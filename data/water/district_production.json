@@ -5,7 +5,7 @@
   "retrieved": "2026-09-22",
   "source": "the districts' own published annual and water-usage reports, read from their text layers (fetch_production_reports.py cache), one reader per district layout",
   "districts": 12,
-  "observations": 1173,
+  "observations": 1233,
   "restatements": 40,
   "measures": [
    "estimated_exempt_use_af",
@@ -20,7 +20,8 @@
    "calendar year as the source states it",
    "reported (metered) vs estimated (per-capita factor)",
    "a restated year keeps both figures with their reports",
-   "a county row (scope 'county', North Plains) is the District's part of that county, never the county's whole"
+   "a county row (scope 'county', North Plains and Panhandle) is the District's part of that county, never the county's whole",
+   "a row that carries an aquifer (Panhandle: Ogallala, Dockum) is that aquifer's figure — county rows and the aquifer's District Total alike — and the aquifers are never summed into a district total the report does not print"
   ],
   "is_not": "a district's reported production is not any parcel's share, not water available to a buyer, not sustainable yield, and a permitted volume is not a pumped one; where a year's production sits under its permitted total that is a fact about permits and reports, not about unused water",
   "retention": "no holder, permit or well identifier and no per-permit volume is carried; Clearwater's Appendix D and Coastal Plains' 2023 permit rows were read only to the subtotals the sources themselves print"
@@ -1128,9 +1129,14 @@
    "county_note": "the District spans 4 counties and publishes district totals only; nothing here is split by county"
   },
   "Panhandle Groundwater Conservation District": {
-   "observations": 1,
+   "observations": 61,
    "years": [
-    2019
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
    ],
    "documents_read": [
     {
@@ -1140,6 +1146,109 @@
      "year": 2019,
      "page": 6,
      "checks": {}
+    },
+    {
+     "label": "2025 District Hydrogeologic Report",
+     "url": "https://www.pgcd.us/_files/ugd/1e3ff1_094e14a5af874f4488f6c278a6049a2b.pdf",
+     "doc_id": null,
+     "year": 2025,
+     "sha256": "e37e74a5c2a3ad75a641627888f2568b5b2b80698cce929bf4c31f5102fa4502",
+     "pages": 57,
+     "bytes": 13350581,
+     "linked_from": "https://www.pgcd.us/scientific-publications-reports",
+     "linked_as": "the '2025 District Hydrogeologic Report' link on the Scientific Publications & Reports page",
+     "tables_read": [
+      "Table 3: Production Volumes of Groundwater for the Ogallala Aquifer (2020–2024, 8 county rows, page 21)",
+      "Table 5: Production Volumes of Groundwater for the Dockum Aquifer (2020–2024, 3 county rows, page 22)"
+     ],
+     "checks": {
+      "production_ogallala_sums": {
+       "2020": {
+        "sum_of_counties": 306439.0,
+        "printed_total": 306439.0,
+        "counties_summed": 7,
+        "agree": true,
+        "difference": 0.0
+       },
+       "2021": {
+        "sum_of_counties": 266134.0,
+        "printed_total": 266134.0,
+        "counties_summed": 7,
+        "agree": true,
+        "difference": 0.0
+       },
+       "2022": {
+        "sum_of_counties": 331177.0,
+        "printed_total": 331177.0,
+        "counties_summed": 7,
+        "agree": true,
+        "difference": 0.0
+       },
+       "2023": {
+        "sum_of_counties": 328400.0,
+        "printed_total": 328400.0,
+        "counties_summed": 7,
+        "agree": true,
+        "difference": 0.0
+       },
+       "2024": {
+        "sum_of_counties": 315756.0,
+        "printed_total": 315756.0,
+        "counties_summed": 7,
+        "agree": true,
+        "difference": 0.0
+       }
+      },
+      "production_dockum_sums": {
+       "2020": {
+        "sum_of_counties": 4683.0,
+        "printed_total": 4683.0,
+        "counties_summed": 3,
+        "agree": true,
+        "difference": 0.0
+       },
+       "2021": {
+        "sum_of_counties": 4462.0,
+        "printed_total": 4462.0,
+        "counties_summed": 3,
+        "agree": true,
+        "difference": 0.0
+       },
+       "2022": {
+        "sum_of_counties": 5393.0,
+        "printed_total": 5393.0,
+        "counties_summed": 3,
+        "agree": true,
+        "difference": 0.0
+       },
+       "2023": {
+        "sum_of_counties": 6229.0,
+        "printed_total": 6229.0,
+        "counties_summed": 3,
+        "agree": true,
+        "difference": 0.0
+       },
+       "2024": {
+        "sum_of_counties": 6886.0,
+        "printed_total": 6886.0,
+        "counties_summed": 3,
+        "agree": true,
+        "difference": 0.0
+       }
+      },
+      "production_sentence_vs_table": {
+       "sentence_average_af": 309582.0,
+       "mean_of_district_totals_af": 309581.2,
+       "years": [
+        2020,
+        2024
+       ],
+       "agree_to_the_acre_foot": true,
+       "sentence_mag_af": 981487.0,
+       "table_2020_total_af": 981487.0,
+       "mag_agrees": true
+      }
+     }
     }
    ],
    "notes": [
@@ -1151,7 +1260,9 @@
     "2022 Annual Report: performance standard 1.1 A prints no volume ('Reported to the Board')",
     "2023 Annual Report: performance standard 1.1 A prints no volume ('Reported to the Board')",
     "2024 Annual Report: performance standard 1.1 A prints no volume ('Reported to the Board')",
-    "2025 Annual Report: performance standard 1.1 A prints no volume ('Reported to the Board')"
+    "2025 Annual Report: performance standard 1.1 A prints no volume ('Reported to the Board')",
+    "2025 District Hydrogeologic Report: Hutchinson County is printed '-' for 2020–2024 in the Ogallala production table (no figure, not a zero)",
+    "the 2025 District Hydrogeologic Report prints production BY COUNTY AND AQUIFER (Ogallala, Dockum) for 2020–2024, each with a District Total row; a county row is the District's part of that county; the two aquifer totals are carried apart and never summed into a district total the report does not print (the Blaine is not tabulated)"
    ],
    "counties": [
     "Armstrong",
@@ -1163,7 +1274,7 @@
     "Roberts",
     "Wheeler"
    ],
-   "county_note": "the District spans 8 counties and publishes district totals only; nothing here is split by county"
+   "county_note": "the District spans 8 counties (all of Carson, Donley, Gray, Roberts and Wheeler and parts of Armstrong, Potter and Hutchinson by its own boundary); its annual reports print district totals only, and its 2025 District Hydrogeologic Report prints production BY COUNTY AND AQUIFER (Ogallala, Dockum) for 2020–2024 — a county row is the District's part of that county, not the county's whole, and not any parcel's share; an aquifer's District Total is that aquifer's, not the District's whole"
   },
   "Middle Pecos Groundwater Conservation District": {
    "observations": 332,
@@ -28672,6 +28783,1566 @@
    }
   },
   {
+   "district": "Panhandle Groundwater Conservation District",
+   "year": 2020,
+   "period": "the report's year (annual production 2020 through 2024 as the District prints it; calendar basis of the meter readings not stated)",
+   "scope": "county",
+   "category": "Armstrong",
+   "measure": "reported_production_af",
+   "value_af": 8620.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported by the District (its District Hydrogeologic Report's production tables; the District says its annual review of production is based on annual flow meter data records)",
+   "source": {
+    "url": "https://www.pgcd.us/_files/ugd/1e3ff1_094e14a5af874f4488f6c278a6049a2b.pdf",
+    "title": "2025 District Hydrogeologic Report",
+    "doc_id": null,
+    "sha256": "e37e74a5c2a3ad75a641627888f2568b5b2b80698cce929bf4c31f5102fa4502",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://www.pgcd.us/scientific-publications-reports",
+    "linked_as": "the '2025 District Hydrogeologic Report' link on the Scientific Publications & Reports page",
+    "page": 21,
+    "table": "Table 3: Production Volumes of Groundwater for the Ogallala Aquifer in the District in Acre-Feet"
+   },
+   "aquifer": "Ogallala",
+   "row_kind": "county",
+   "stated_in_report_year": 2025
+  },
+  {
+   "district": "Panhandle Groundwater Conservation District",
+   "year": 2020,
+   "period": "the report's year (annual production 2020 through 2024 as the District prints it; calendar basis of the meter readings not stated)",
+   "scope": "county",
+   "category": "Armstrong",
+   "measure": "reported_production_af",
+   "value_af": 959.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported by the District (its District Hydrogeologic Report's production tables; the District says its annual review of production is based on annual flow meter data records)",
+   "source": {
+    "url": "https://www.pgcd.us/_files/ugd/1e3ff1_094e14a5af874f4488f6c278a6049a2b.pdf",
+    "title": "2025 District Hydrogeologic Report",
+    "doc_id": null,
+    "sha256": "e37e74a5c2a3ad75a641627888f2568b5b2b80698cce929bf4c31f5102fa4502",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://www.pgcd.us/scientific-publications-reports",
+    "linked_as": "the '2025 District Hydrogeologic Report' link on the Scientific Publications & Reports page",
+    "page": 22,
+    "table": "Table 5: Production Volumes of Groundwater for the Dockum Aquifer in the District from 2020-2024 in Acre-Feet."
+   },
+   "aquifer": "Dockum",
+   "row_kind": "county",
+   "stated_in_report_year": 2025
+  },
+  {
+   "district": "Panhandle Groundwater Conservation District",
+   "year": 2020,
+   "period": "the report's year (annual production 2020 through 2024 as the District prints it; calendar basis of the meter readings not stated)",
+   "scope": "county",
+   "category": "Carson",
+   "measure": "reported_production_af",
+   "value_af": 146674.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported by the District (its District Hydrogeologic Report's production tables; the District says its annual review of production is based on annual flow meter data records)",
+   "source": {
+    "url": "https://www.pgcd.us/_files/ugd/1e3ff1_094e14a5af874f4488f6c278a6049a2b.pdf",
+    "title": "2025 District Hydrogeologic Report",
+    "doc_id": null,
+    "sha256": "e37e74a5c2a3ad75a641627888f2568b5b2b80698cce929bf4c31f5102fa4502",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://www.pgcd.us/scientific-publications-reports",
+    "linked_as": "the '2025 District Hydrogeologic Report' link on the Scientific Publications & Reports page",
+    "page": 21,
+    "table": "Table 3: Production Volumes of Groundwater for the Ogallala Aquifer in the District in Acre-Feet"
+   },
+   "aquifer": "Ogallala",
+   "row_kind": "county",
+   "stated_in_report_year": 2025
+  },
+  {
+   "district": "Panhandle Groundwater Conservation District",
+   "year": 2020,
+   "period": "the report's year (annual production 2020 through 2024 as the District prints it; calendar basis of the meter readings not stated)",
+   "scope": "county",
+   "category": "Carson",
+   "measure": "reported_production_af",
+   "value_af": 1443.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported by the District (its District Hydrogeologic Report's production tables; the District says its annual review of production is based on annual flow meter data records)",
+   "source": {
+    "url": "https://www.pgcd.us/_files/ugd/1e3ff1_094e14a5af874f4488f6c278a6049a2b.pdf",
+    "title": "2025 District Hydrogeologic Report",
+    "doc_id": null,
+    "sha256": "e37e74a5c2a3ad75a641627888f2568b5b2b80698cce929bf4c31f5102fa4502",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://www.pgcd.us/scientific-publications-reports",
+    "linked_as": "the '2025 District Hydrogeologic Report' link on the Scientific Publications & Reports page",
+    "page": 22,
+    "table": "Table 5: Production Volumes of Groundwater for the Dockum Aquifer in the District from 2020-2024 in Acre-Feet."
+   },
+   "aquifer": "Dockum",
+   "row_kind": "county",
+   "stated_in_report_year": 2025
+  },
+  {
+   "district": "Panhandle Groundwater Conservation District",
+   "year": 2020,
+   "period": "the report's year (annual production 2020 through 2024 as the District prints it; calendar basis of the meter readings not stated)",
+   "scope": "county",
+   "category": "Donley",
+   "measure": "reported_production_af",
+   "value_af": 32002.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported by the District (its District Hydrogeologic Report's production tables; the District says its annual review of production is based on annual flow meter data records)",
+   "source": {
+    "url": "https://www.pgcd.us/_files/ugd/1e3ff1_094e14a5af874f4488f6c278a6049a2b.pdf",
+    "title": "2025 District Hydrogeologic Report",
+    "doc_id": null,
+    "sha256": "e37e74a5c2a3ad75a641627888f2568b5b2b80698cce929bf4c31f5102fa4502",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://www.pgcd.us/scientific-publications-reports",
+    "linked_as": "the '2025 District Hydrogeologic Report' link on the Scientific Publications & Reports page",
+    "page": 21,
+    "table": "Table 3: Production Volumes of Groundwater for the Ogallala Aquifer in the District in Acre-Feet"
+   },
+   "aquifer": "Ogallala",
+   "row_kind": "county",
+   "stated_in_report_year": 2025
+  },
+  {
+   "district": "Panhandle Groundwater Conservation District",
+   "year": 2020,
+   "period": "the report's year (annual production 2020 through 2024 as the District prints it; calendar basis of the meter readings not stated)",
+   "scope": "county",
+   "category": "Gray",
+   "measure": "reported_production_af",
+   "value_af": 33454.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported by the District (its District Hydrogeologic Report's production tables; the District says its annual review of production is based on annual flow meter data records)",
+   "source": {
+    "url": "https://www.pgcd.us/_files/ugd/1e3ff1_094e14a5af874f4488f6c278a6049a2b.pdf",
+    "title": "2025 District Hydrogeologic Report",
+    "doc_id": null,
+    "sha256": "e37e74a5c2a3ad75a641627888f2568b5b2b80698cce929bf4c31f5102fa4502",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://www.pgcd.us/scientific-publications-reports",
+    "linked_as": "the '2025 District Hydrogeologic Report' link on the Scientific Publications & Reports page",
+    "page": 21,
+    "table": "Table 3: Production Volumes of Groundwater for the Ogallala Aquifer in the District in Acre-Feet"
+   },
+   "aquifer": "Ogallala",
+   "row_kind": "county",
+   "stated_in_report_year": 2025
+  },
+  {
+   "district": "Panhandle Groundwater Conservation District",
+   "year": 2020,
+   "period": "the report's year (annual production 2020 through 2024 as the District prints it; calendar basis of the meter readings not stated)",
+   "scope": "county",
+   "category": "Potter",
+   "measure": "reported_production_af",
+   "value_af": 4984.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported by the District (its District Hydrogeologic Report's production tables; the District says its annual review of production is based on annual flow meter data records)",
+   "source": {
+    "url": "https://www.pgcd.us/_files/ugd/1e3ff1_094e14a5af874f4488f6c278a6049a2b.pdf",
+    "title": "2025 District Hydrogeologic Report",
+    "doc_id": null,
+    "sha256": "e37e74a5c2a3ad75a641627888f2568b5b2b80698cce929bf4c31f5102fa4502",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://www.pgcd.us/scientific-publications-reports",
+    "linked_as": "the '2025 District Hydrogeologic Report' link on the Scientific Publications & Reports page",
+    "page": 21,
+    "table": "Table 3: Production Volumes of Groundwater for the Ogallala Aquifer in the District in Acre-Feet"
+   },
+   "aquifer": "Ogallala",
+   "row_kind": "county",
+   "stated_in_report_year": 2025
+  },
+  {
+   "district": "Panhandle Groundwater Conservation District",
+   "year": 2020,
+   "period": "the report's year (annual production 2020 through 2024 as the District prints it; calendar basis of the meter readings not stated)",
+   "scope": "county",
+   "category": "Potter",
+   "measure": "reported_production_af",
+   "value_af": 2281.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported by the District (its District Hydrogeologic Report's production tables; the District says its annual review of production is based on annual flow meter data records)",
+   "source": {
+    "url": "https://www.pgcd.us/_files/ugd/1e3ff1_094e14a5af874f4488f6c278a6049a2b.pdf",
+    "title": "2025 District Hydrogeologic Report",
+    "doc_id": null,
+    "sha256": "e37e74a5c2a3ad75a641627888f2568b5b2b80698cce929bf4c31f5102fa4502",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://www.pgcd.us/scientific-publications-reports",
+    "linked_as": "the '2025 District Hydrogeologic Report' link on the Scientific Publications & Reports page",
+    "page": 22,
+    "table": "Table 5: Production Volumes of Groundwater for the Dockum Aquifer in the District from 2020-2024 in Acre-Feet."
+   },
+   "aquifer": "Dockum",
+   "row_kind": "county",
+   "stated_in_report_year": 2025
+  },
+  {
+   "district": "Panhandle Groundwater Conservation District",
+   "year": 2020,
+   "period": "the report's year (annual production 2020 through 2024 as the District prints it; calendar basis of the meter readings not stated)",
+   "scope": "county",
+   "category": "Roberts",
+   "measure": "reported_production_af",
+   "value_af": 66044.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported by the District (its District Hydrogeologic Report's production tables; the District says its annual review of production is based on annual flow meter data records)",
+   "source": {
+    "url": "https://www.pgcd.us/_files/ugd/1e3ff1_094e14a5af874f4488f6c278a6049a2b.pdf",
+    "title": "2025 District Hydrogeologic Report",
+    "doc_id": null,
+    "sha256": "e37e74a5c2a3ad75a641627888f2568b5b2b80698cce929bf4c31f5102fa4502",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://www.pgcd.us/scientific-publications-reports",
+    "linked_as": "the '2025 District Hydrogeologic Report' link on the Scientific Publications & Reports page",
+    "page": 21,
+    "table": "Table 3: Production Volumes of Groundwater for the Ogallala Aquifer in the District in Acre-Feet"
+   },
+   "aquifer": "Ogallala",
+   "row_kind": "county",
+   "stated_in_report_year": 2025
+  },
+  {
+   "district": "Panhandle Groundwater Conservation District",
+   "year": 2020,
+   "period": "the report's year (annual production 2020 through 2024 as the District prints it; calendar basis of the meter readings not stated)",
+   "scope": "county",
+   "category": "Wheeler",
+   "measure": "reported_production_af",
+   "value_af": 14661.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported by the District (its District Hydrogeologic Report's production tables; the District says its annual review of production is based on annual flow meter data records)",
+   "source": {
+    "url": "https://www.pgcd.us/_files/ugd/1e3ff1_094e14a5af874f4488f6c278a6049a2b.pdf",
+    "title": "2025 District Hydrogeologic Report",
+    "doc_id": null,
+    "sha256": "e37e74a5c2a3ad75a641627888f2568b5b2b80698cce929bf4c31f5102fa4502",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://www.pgcd.us/scientific-publications-reports",
+    "linked_as": "the '2025 District Hydrogeologic Report' link on the Scientific Publications & Reports page",
+    "page": 21,
+    "table": "Table 3: Production Volumes of Groundwater for the Ogallala Aquifer in the District in Acre-Feet"
+   },
+   "aquifer": "Ogallala",
+   "row_kind": "county",
+   "stated_in_report_year": 2025
+  },
+  {
+   "district": "Panhandle Groundwater Conservation District",
+   "year": 2020,
+   "period": "the report's year (annual production 2020 through 2024 as the District prints it; calendar basis of the meter readings not stated)",
+   "scope": "district",
+   "category": "TOTAL",
+   "measure": "reported_production_af",
+   "value_af": 306439.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported by the District (its District Hydrogeologic Report's production tables; the District says its annual review of production is based on annual flow meter data records)",
+   "source": {
+    "url": "https://www.pgcd.us/_files/ugd/1e3ff1_094e14a5af874f4488f6c278a6049a2b.pdf",
+    "title": "2025 District Hydrogeologic Report",
+    "doc_id": null,
+    "sha256": "e37e74a5c2a3ad75a641627888f2568b5b2b80698cce929bf4c31f5102fa4502",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://www.pgcd.us/scientific-publications-reports",
+    "linked_as": "the '2025 District Hydrogeologic Report' link on the Scientific Publications & Reports page",
+    "page": 21,
+    "table": "Table 3: Production Volumes of Groundwater for the Ogallala Aquifer in the District in Acre-Feet"
+   },
+   "aquifer": "Ogallala",
+   "row_kind": "aquifer total",
+   "stated_in_report_year": 2025
+  },
+  {
+   "district": "Panhandle Groundwater Conservation District",
+   "year": 2020,
+   "period": "the report's year (annual production 2020 through 2024 as the District prints it; calendar basis of the meter readings not stated)",
+   "scope": "district",
+   "category": "TOTAL",
+   "measure": "reported_production_af",
+   "value_af": 4683.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported by the District (its District Hydrogeologic Report's production tables; the District says its annual review of production is based on annual flow meter data records)",
+   "source": {
+    "url": "https://www.pgcd.us/_files/ugd/1e3ff1_094e14a5af874f4488f6c278a6049a2b.pdf",
+    "title": "2025 District Hydrogeologic Report",
+    "doc_id": null,
+    "sha256": "e37e74a5c2a3ad75a641627888f2568b5b2b80698cce929bf4c31f5102fa4502",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://www.pgcd.us/scientific-publications-reports",
+    "linked_as": "the '2025 District Hydrogeologic Report' link on the Scientific Publications & Reports page",
+    "page": 22,
+    "table": "Table 5: Production Volumes of Groundwater for the Dockum Aquifer in the District from 2020-2024 in Acre-Feet."
+   },
+   "aquifer": "Dockum",
+   "row_kind": "aquifer total",
+   "stated_in_report_year": 2025
+  },
+  {
+   "district": "Panhandle Groundwater Conservation District",
+   "year": 2021,
+   "period": "the report's year (annual production 2020 through 2024 as the District prints it; calendar basis of the meter readings not stated)",
+   "scope": "county",
+   "category": "Armstrong",
+   "measure": "reported_production_af",
+   "value_af": 7769.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported by the District (its District Hydrogeologic Report's production tables; the District says its annual review of production is based on annual flow meter data records)",
+   "source": {
+    "url": "https://www.pgcd.us/_files/ugd/1e3ff1_094e14a5af874f4488f6c278a6049a2b.pdf",
+    "title": "2025 District Hydrogeologic Report",
+    "doc_id": null,
+    "sha256": "e37e74a5c2a3ad75a641627888f2568b5b2b80698cce929bf4c31f5102fa4502",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://www.pgcd.us/scientific-publications-reports",
+    "linked_as": "the '2025 District Hydrogeologic Report' link on the Scientific Publications & Reports page",
+    "page": 21,
+    "table": "Table 3: Production Volumes of Groundwater for the Ogallala Aquifer in the District in Acre-Feet"
+   },
+   "aquifer": "Ogallala",
+   "row_kind": "county",
+   "stated_in_report_year": 2025
+  },
+  {
+   "district": "Panhandle Groundwater Conservation District",
+   "year": 2021,
+   "period": "the report's year (annual production 2020 through 2024 as the District prints it; calendar basis of the meter readings not stated)",
+   "scope": "county",
+   "category": "Armstrong",
+   "measure": "reported_production_af",
+   "value_af": 1299.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported by the District (its District Hydrogeologic Report's production tables; the District says its annual review of production is based on annual flow meter data records)",
+   "source": {
+    "url": "https://www.pgcd.us/_files/ugd/1e3ff1_094e14a5af874f4488f6c278a6049a2b.pdf",
+    "title": "2025 District Hydrogeologic Report",
+    "doc_id": null,
+    "sha256": "e37e74a5c2a3ad75a641627888f2568b5b2b80698cce929bf4c31f5102fa4502",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://www.pgcd.us/scientific-publications-reports",
+    "linked_as": "the '2025 District Hydrogeologic Report' link on the Scientific Publications & Reports page",
+    "page": 22,
+    "table": "Table 5: Production Volumes of Groundwater for the Dockum Aquifer in the District from 2020-2024 in Acre-Feet."
+   },
+   "aquifer": "Dockum",
+   "row_kind": "county",
+   "stated_in_report_year": 2025
+  },
+  {
+   "district": "Panhandle Groundwater Conservation District",
+   "year": 2021,
+   "period": "the report's year (annual production 2020 through 2024 as the District prints it; calendar basis of the meter readings not stated)",
+   "scope": "county",
+   "category": "Carson",
+   "measure": "reported_production_af",
+   "value_af": 120667.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported by the District (its District Hydrogeologic Report's production tables; the District says its annual review of production is based on annual flow meter data records)",
+   "source": {
+    "url": "https://www.pgcd.us/_files/ugd/1e3ff1_094e14a5af874f4488f6c278a6049a2b.pdf",
+    "title": "2025 District Hydrogeologic Report",
+    "doc_id": null,
+    "sha256": "e37e74a5c2a3ad75a641627888f2568b5b2b80698cce929bf4c31f5102fa4502",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://www.pgcd.us/scientific-publications-reports",
+    "linked_as": "the '2025 District Hydrogeologic Report' link on the Scientific Publications & Reports page",
+    "page": 21,
+    "table": "Table 3: Production Volumes of Groundwater for the Ogallala Aquifer in the District in Acre-Feet"
+   },
+   "aquifer": "Ogallala",
+   "row_kind": "county",
+   "stated_in_report_year": 2025
+  },
+  {
+   "district": "Panhandle Groundwater Conservation District",
+   "year": 2021,
+   "period": "the report's year (annual production 2020 through 2024 as the District prints it; calendar basis of the meter readings not stated)",
+   "scope": "county",
+   "category": "Carson",
+   "measure": "reported_production_af",
+   "value_af": 1067.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported by the District (its District Hydrogeologic Report's production tables; the District says its annual review of production is based on annual flow meter data records)",
+   "source": {
+    "url": "https://www.pgcd.us/_files/ugd/1e3ff1_094e14a5af874f4488f6c278a6049a2b.pdf",
+    "title": "2025 District Hydrogeologic Report",
+    "doc_id": null,
+    "sha256": "e37e74a5c2a3ad75a641627888f2568b5b2b80698cce929bf4c31f5102fa4502",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://www.pgcd.us/scientific-publications-reports",
+    "linked_as": "the '2025 District Hydrogeologic Report' link on the Scientific Publications & Reports page",
+    "page": 22,
+    "table": "Table 5: Production Volumes of Groundwater for the Dockum Aquifer in the District from 2020-2024 in Acre-Feet."
+   },
+   "aquifer": "Dockum",
+   "row_kind": "county",
+   "stated_in_report_year": 2025
+  },
+  {
+   "district": "Panhandle Groundwater Conservation District",
+   "year": 2021,
+   "period": "the report's year (annual production 2020 through 2024 as the District prints it; calendar basis of the meter readings not stated)",
+   "scope": "county",
+   "category": "Donley",
+   "measure": "reported_production_af",
+   "value_af": 27495.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported by the District (its District Hydrogeologic Report's production tables; the District says its annual review of production is based on annual flow meter data records)",
+   "source": {
+    "url": "https://www.pgcd.us/_files/ugd/1e3ff1_094e14a5af874f4488f6c278a6049a2b.pdf",
+    "title": "2025 District Hydrogeologic Report",
+    "doc_id": null,
+    "sha256": "e37e74a5c2a3ad75a641627888f2568b5b2b80698cce929bf4c31f5102fa4502",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://www.pgcd.us/scientific-publications-reports",
+    "linked_as": "the '2025 District Hydrogeologic Report' link on the Scientific Publications & Reports page",
+    "page": 21,
+    "table": "Table 3: Production Volumes of Groundwater for the Ogallala Aquifer in the District in Acre-Feet"
+   },
+   "aquifer": "Ogallala",
+   "row_kind": "county",
+   "stated_in_report_year": 2025
+  },
+  {
+   "district": "Panhandle Groundwater Conservation District",
+   "year": 2021,
+   "period": "the report's year (annual production 2020 through 2024 as the District prints it; calendar basis of the meter readings not stated)",
+   "scope": "county",
+   "category": "Gray",
+   "measure": "reported_production_af",
+   "value_af": 26780.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported by the District (its District Hydrogeologic Report's production tables; the District says its annual review of production is based on annual flow meter data records)",
+   "source": {
+    "url": "https://www.pgcd.us/_files/ugd/1e3ff1_094e14a5af874f4488f6c278a6049a2b.pdf",
+    "title": "2025 District Hydrogeologic Report",
+    "doc_id": null,
+    "sha256": "e37e74a5c2a3ad75a641627888f2568b5b2b80698cce929bf4c31f5102fa4502",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://www.pgcd.us/scientific-publications-reports",
+    "linked_as": "the '2025 District Hydrogeologic Report' link on the Scientific Publications & Reports page",
+    "page": 21,
+    "table": "Table 3: Production Volumes of Groundwater for the Ogallala Aquifer in the District in Acre-Feet"
+   },
+   "aquifer": "Ogallala",
+   "row_kind": "county",
+   "stated_in_report_year": 2025
+  },
+  {
+   "district": "Panhandle Groundwater Conservation District",
+   "year": 2021,
+   "period": "the report's year (annual production 2020 through 2024 as the District prints it; calendar basis of the meter readings not stated)",
+   "scope": "county",
+   "category": "Potter",
+   "measure": "reported_production_af",
+   "value_af": 4314.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported by the District (its District Hydrogeologic Report's production tables; the District says its annual review of production is based on annual flow meter data records)",
+   "source": {
+    "url": "https://www.pgcd.us/_files/ugd/1e3ff1_094e14a5af874f4488f6c278a6049a2b.pdf",
+    "title": "2025 District Hydrogeologic Report",
+    "doc_id": null,
+    "sha256": "e37e74a5c2a3ad75a641627888f2568b5b2b80698cce929bf4c31f5102fa4502",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://www.pgcd.us/scientific-publications-reports",
+    "linked_as": "the '2025 District Hydrogeologic Report' link on the Scientific Publications & Reports page",
+    "page": 21,
+    "table": "Table 3: Production Volumes of Groundwater for the Ogallala Aquifer in the District in Acre-Feet"
+   },
+   "aquifer": "Ogallala",
+   "row_kind": "county",
+   "stated_in_report_year": 2025
+  },
+  {
+   "district": "Panhandle Groundwater Conservation District",
+   "year": 2021,
+   "period": "the report's year (annual production 2020 through 2024 as the District prints it; calendar basis of the meter readings not stated)",
+   "scope": "county",
+   "category": "Potter",
+   "measure": "reported_production_af",
+   "value_af": 2096.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported by the District (its District Hydrogeologic Report's production tables; the District says its annual review of production is based on annual flow meter data records)",
+   "source": {
+    "url": "https://www.pgcd.us/_files/ugd/1e3ff1_094e14a5af874f4488f6c278a6049a2b.pdf",
+    "title": "2025 District Hydrogeologic Report",
+    "doc_id": null,
+    "sha256": "e37e74a5c2a3ad75a641627888f2568b5b2b80698cce929bf4c31f5102fa4502",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://www.pgcd.us/scientific-publications-reports",
+    "linked_as": "the '2025 District Hydrogeologic Report' link on the Scientific Publications & Reports page",
+    "page": 22,
+    "table": "Table 5: Production Volumes of Groundwater for the Dockum Aquifer in the District from 2020-2024 in Acre-Feet."
+   },
+   "aquifer": "Dockum",
+   "row_kind": "county",
+   "stated_in_report_year": 2025
+  },
+  {
+   "district": "Panhandle Groundwater Conservation District",
+   "year": 2021,
+   "period": "the report's year (annual production 2020 through 2024 as the District prints it; calendar basis of the meter readings not stated)",
+   "scope": "county",
+   "category": "Roberts",
+   "measure": "reported_production_af",
+   "value_af": 65735.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported by the District (its District Hydrogeologic Report's production tables; the District says its annual review of production is based on annual flow meter data records)",
+   "source": {
+    "url": "https://www.pgcd.us/_files/ugd/1e3ff1_094e14a5af874f4488f6c278a6049a2b.pdf",
+    "title": "2025 District Hydrogeologic Report",
+    "doc_id": null,
+    "sha256": "e37e74a5c2a3ad75a641627888f2568b5b2b80698cce929bf4c31f5102fa4502",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://www.pgcd.us/scientific-publications-reports",
+    "linked_as": "the '2025 District Hydrogeologic Report' link on the Scientific Publications & Reports page",
+    "page": 21,
+    "table": "Table 3: Production Volumes of Groundwater for the Ogallala Aquifer in the District in Acre-Feet"
+   },
+   "aquifer": "Ogallala",
+   "row_kind": "county",
+   "stated_in_report_year": 2025
+  },
+  {
+   "district": "Panhandle Groundwater Conservation District",
+   "year": 2021,
+   "period": "the report's year (annual production 2020 through 2024 as the District prints it; calendar basis of the meter readings not stated)",
+   "scope": "county",
+   "category": "Wheeler",
+   "measure": "reported_production_af",
+   "value_af": 13374.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported by the District (its District Hydrogeologic Report's production tables; the District says its annual review of production is based on annual flow meter data records)",
+   "source": {
+    "url": "https://www.pgcd.us/_files/ugd/1e3ff1_094e14a5af874f4488f6c278a6049a2b.pdf",
+    "title": "2025 District Hydrogeologic Report",
+    "doc_id": null,
+    "sha256": "e37e74a5c2a3ad75a641627888f2568b5b2b80698cce929bf4c31f5102fa4502",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://www.pgcd.us/scientific-publications-reports",
+    "linked_as": "the '2025 District Hydrogeologic Report' link on the Scientific Publications & Reports page",
+    "page": 21,
+    "table": "Table 3: Production Volumes of Groundwater for the Ogallala Aquifer in the District in Acre-Feet"
+   },
+   "aquifer": "Ogallala",
+   "row_kind": "county",
+   "stated_in_report_year": 2025
+  },
+  {
+   "district": "Panhandle Groundwater Conservation District",
+   "year": 2021,
+   "period": "the report's year (annual production 2020 through 2024 as the District prints it; calendar basis of the meter readings not stated)",
+   "scope": "district",
+   "category": "TOTAL",
+   "measure": "reported_production_af",
+   "value_af": 266134.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported by the District (its District Hydrogeologic Report's production tables; the District says its annual review of production is based on annual flow meter data records)",
+   "source": {
+    "url": "https://www.pgcd.us/_files/ugd/1e3ff1_094e14a5af874f4488f6c278a6049a2b.pdf",
+    "title": "2025 District Hydrogeologic Report",
+    "doc_id": null,
+    "sha256": "e37e74a5c2a3ad75a641627888f2568b5b2b80698cce929bf4c31f5102fa4502",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://www.pgcd.us/scientific-publications-reports",
+    "linked_as": "the '2025 District Hydrogeologic Report' link on the Scientific Publications & Reports page",
+    "page": 21,
+    "table": "Table 3: Production Volumes of Groundwater for the Ogallala Aquifer in the District in Acre-Feet"
+   },
+   "aquifer": "Ogallala",
+   "row_kind": "aquifer total",
+   "stated_in_report_year": 2025
+  },
+  {
+   "district": "Panhandle Groundwater Conservation District",
+   "year": 2021,
+   "period": "the report's year (annual production 2020 through 2024 as the District prints it; calendar basis of the meter readings not stated)",
+   "scope": "district",
+   "category": "TOTAL",
+   "measure": "reported_production_af",
+   "value_af": 4462.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported by the District (its District Hydrogeologic Report's production tables; the District says its annual review of production is based on annual flow meter data records)",
+   "source": {
+    "url": "https://www.pgcd.us/_files/ugd/1e3ff1_094e14a5af874f4488f6c278a6049a2b.pdf",
+    "title": "2025 District Hydrogeologic Report",
+    "doc_id": null,
+    "sha256": "e37e74a5c2a3ad75a641627888f2568b5b2b80698cce929bf4c31f5102fa4502",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://www.pgcd.us/scientific-publications-reports",
+    "linked_as": "the '2025 District Hydrogeologic Report' link on the Scientific Publications & Reports page",
+    "page": 22,
+    "table": "Table 5: Production Volumes of Groundwater for the Dockum Aquifer in the District from 2020-2024 in Acre-Feet."
+   },
+   "aquifer": "Dockum",
+   "row_kind": "aquifer total",
+   "stated_in_report_year": 2025
+  },
+  {
+   "district": "Panhandle Groundwater Conservation District",
+   "year": 2022,
+   "period": "the report's year (annual production 2020 through 2024 as the District prints it; calendar basis of the meter readings not stated)",
+   "scope": "county",
+   "category": "Armstrong",
+   "measure": "reported_production_af",
+   "value_af": 8787.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported by the District (its District Hydrogeologic Report's production tables; the District says its annual review of production is based on annual flow meter data records)",
+   "source": {
+    "url": "https://www.pgcd.us/_files/ugd/1e3ff1_094e14a5af874f4488f6c278a6049a2b.pdf",
+    "title": "2025 District Hydrogeologic Report",
+    "doc_id": null,
+    "sha256": "e37e74a5c2a3ad75a641627888f2568b5b2b80698cce929bf4c31f5102fa4502",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://www.pgcd.us/scientific-publications-reports",
+    "linked_as": "the '2025 District Hydrogeologic Report' link on the Scientific Publications & Reports page",
+    "page": 21,
+    "table": "Table 3: Production Volumes of Groundwater for the Ogallala Aquifer in the District in Acre-Feet"
+   },
+   "aquifer": "Ogallala",
+   "row_kind": "county",
+   "stated_in_report_year": 2025
+  },
+  {
+   "district": "Panhandle Groundwater Conservation District",
+   "year": 2022,
+   "period": "the report's year (annual production 2020 through 2024 as the District prints it; calendar basis of the meter readings not stated)",
+   "scope": "county",
+   "category": "Armstrong",
+   "measure": "reported_production_af",
+   "value_af": 1143.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported by the District (its District Hydrogeologic Report's production tables; the District says its annual review of production is based on annual flow meter data records)",
+   "source": {
+    "url": "https://www.pgcd.us/_files/ugd/1e3ff1_094e14a5af874f4488f6c278a6049a2b.pdf",
+    "title": "2025 District Hydrogeologic Report",
+    "doc_id": null,
+    "sha256": "e37e74a5c2a3ad75a641627888f2568b5b2b80698cce929bf4c31f5102fa4502",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://www.pgcd.us/scientific-publications-reports",
+    "linked_as": "the '2025 District Hydrogeologic Report' link on the Scientific Publications & Reports page",
+    "page": 22,
+    "table": "Table 5: Production Volumes of Groundwater for the Dockum Aquifer in the District from 2020-2024 in Acre-Feet."
+   },
+   "aquifer": "Dockum",
+   "row_kind": "county",
+   "stated_in_report_year": 2025
+  },
+  {
+   "district": "Panhandle Groundwater Conservation District",
+   "year": 2022,
+   "period": "the report's year (annual production 2020 through 2024 as the District prints it; calendar basis of the meter readings not stated)",
+   "scope": "county",
+   "category": "Carson",
+   "measure": "reported_production_af",
+   "value_af": 158144.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported by the District (its District Hydrogeologic Report's production tables; the District says its annual review of production is based on annual flow meter data records)",
+   "source": {
+    "url": "https://www.pgcd.us/_files/ugd/1e3ff1_094e14a5af874f4488f6c278a6049a2b.pdf",
+    "title": "2025 District Hydrogeologic Report",
+    "doc_id": null,
+    "sha256": "e37e74a5c2a3ad75a641627888f2568b5b2b80698cce929bf4c31f5102fa4502",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://www.pgcd.us/scientific-publications-reports",
+    "linked_as": "the '2025 District Hydrogeologic Report' link on the Scientific Publications & Reports page",
+    "page": 21,
+    "table": "Table 3: Production Volumes of Groundwater for the Ogallala Aquifer in the District in Acre-Feet"
+   },
+   "aquifer": "Ogallala",
+   "row_kind": "county",
+   "stated_in_report_year": 2025
+  },
+  {
+   "district": "Panhandle Groundwater Conservation District",
+   "year": 2022,
+   "period": "the report's year (annual production 2020 through 2024 as the District prints it; calendar basis of the meter readings not stated)",
+   "scope": "county",
+   "category": "Carson",
+   "measure": "reported_production_af",
+   "value_af": 1481.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported by the District (its District Hydrogeologic Report's production tables; the District says its annual review of production is based on annual flow meter data records)",
+   "source": {
+    "url": "https://www.pgcd.us/_files/ugd/1e3ff1_094e14a5af874f4488f6c278a6049a2b.pdf",
+    "title": "2025 District Hydrogeologic Report",
+    "doc_id": null,
+    "sha256": "e37e74a5c2a3ad75a641627888f2568b5b2b80698cce929bf4c31f5102fa4502",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://www.pgcd.us/scientific-publications-reports",
+    "linked_as": "the '2025 District Hydrogeologic Report' link on the Scientific Publications & Reports page",
+    "page": 22,
+    "table": "Table 5: Production Volumes of Groundwater for the Dockum Aquifer in the District from 2020-2024 in Acre-Feet."
+   },
+   "aquifer": "Dockum",
+   "row_kind": "county",
+   "stated_in_report_year": 2025
+  },
+  {
+   "district": "Panhandle Groundwater Conservation District",
+   "year": 2022,
+   "period": "the report's year (annual production 2020 through 2024 as the District prints it; calendar basis of the meter readings not stated)",
+   "scope": "county",
+   "category": "Donley",
+   "measure": "reported_production_af",
+   "value_af": 33011.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported by the District (its District Hydrogeologic Report's production tables; the District says its annual review of production is based on annual flow meter data records)",
+   "source": {
+    "url": "https://www.pgcd.us/_files/ugd/1e3ff1_094e14a5af874f4488f6c278a6049a2b.pdf",
+    "title": "2025 District Hydrogeologic Report",
+    "doc_id": null,
+    "sha256": "e37e74a5c2a3ad75a641627888f2568b5b2b80698cce929bf4c31f5102fa4502",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://www.pgcd.us/scientific-publications-reports",
+    "linked_as": "the '2025 District Hydrogeologic Report' link on the Scientific Publications & Reports page",
+    "page": 21,
+    "table": "Table 3: Production Volumes of Groundwater for the Ogallala Aquifer in the District in Acre-Feet"
+   },
+   "aquifer": "Ogallala",
+   "row_kind": "county",
+   "stated_in_report_year": 2025
+  },
+  {
+   "district": "Panhandle Groundwater Conservation District",
+   "year": 2022,
+   "period": "the report's year (annual production 2020 through 2024 as the District prints it; calendar basis of the meter readings not stated)",
+   "scope": "county",
+   "category": "Gray",
+   "measure": "reported_production_af",
+   "value_af": 37476.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported by the District (its District Hydrogeologic Report's production tables; the District says its annual review of production is based on annual flow meter data records)",
+   "source": {
+    "url": "https://www.pgcd.us/_files/ugd/1e3ff1_094e14a5af874f4488f6c278a6049a2b.pdf",
+    "title": "2025 District Hydrogeologic Report",
+    "doc_id": null,
+    "sha256": "e37e74a5c2a3ad75a641627888f2568b5b2b80698cce929bf4c31f5102fa4502",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://www.pgcd.us/scientific-publications-reports",
+    "linked_as": "the '2025 District Hydrogeologic Report' link on the Scientific Publications & Reports page",
+    "page": 21,
+    "table": "Table 3: Production Volumes of Groundwater for the Ogallala Aquifer in the District in Acre-Feet"
+   },
+   "aquifer": "Ogallala",
+   "row_kind": "county",
+   "stated_in_report_year": 2025
+  },
+  {
+   "district": "Panhandle Groundwater Conservation District",
+   "year": 2022,
+   "period": "the report's year (annual production 2020 through 2024 as the District prints it; calendar basis of the meter readings not stated)",
+   "scope": "county",
+   "category": "Potter",
+   "measure": "reported_production_af",
+   "value_af": 5562.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported by the District (its District Hydrogeologic Report's production tables; the District says its annual review of production is based on annual flow meter data records)",
+   "source": {
+    "url": "https://www.pgcd.us/_files/ugd/1e3ff1_094e14a5af874f4488f6c278a6049a2b.pdf",
+    "title": "2025 District Hydrogeologic Report",
+    "doc_id": null,
+    "sha256": "e37e74a5c2a3ad75a641627888f2568b5b2b80698cce929bf4c31f5102fa4502",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://www.pgcd.us/scientific-publications-reports",
+    "linked_as": "the '2025 District Hydrogeologic Report' link on the Scientific Publications & Reports page",
+    "page": 21,
+    "table": "Table 3: Production Volumes of Groundwater for the Ogallala Aquifer in the District in Acre-Feet"
+   },
+   "aquifer": "Ogallala",
+   "row_kind": "county",
+   "stated_in_report_year": 2025
+  },
+  {
+   "district": "Panhandle Groundwater Conservation District",
+   "year": 2022,
+   "period": "the report's year (annual production 2020 through 2024 as the District prints it; calendar basis of the meter readings not stated)",
+   "scope": "county",
+   "category": "Potter",
+   "measure": "reported_production_af",
+   "value_af": 2769.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported by the District (its District Hydrogeologic Report's production tables; the District says its annual review of production is based on annual flow meter data records)",
+   "source": {
+    "url": "https://www.pgcd.us/_files/ugd/1e3ff1_094e14a5af874f4488f6c278a6049a2b.pdf",
+    "title": "2025 District Hydrogeologic Report",
+    "doc_id": null,
+    "sha256": "e37e74a5c2a3ad75a641627888f2568b5b2b80698cce929bf4c31f5102fa4502",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://www.pgcd.us/scientific-publications-reports",
+    "linked_as": "the '2025 District Hydrogeologic Report' link on the Scientific Publications & Reports page",
+    "page": 22,
+    "table": "Table 5: Production Volumes of Groundwater for the Dockum Aquifer in the District from 2020-2024 in Acre-Feet."
+   },
+   "aquifer": "Dockum",
+   "row_kind": "county",
+   "stated_in_report_year": 2025
+  },
+  {
+   "district": "Panhandle Groundwater Conservation District",
+   "year": 2022,
+   "period": "the report's year (annual production 2020 through 2024 as the District prints it; calendar basis of the meter readings not stated)",
+   "scope": "county",
+   "category": "Roberts",
+   "measure": "reported_production_af",
+   "value_af": 73155.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported by the District (its District Hydrogeologic Report's production tables; the District says its annual review of production is based on annual flow meter data records)",
+   "source": {
+    "url": "https://www.pgcd.us/_files/ugd/1e3ff1_094e14a5af874f4488f6c278a6049a2b.pdf",
+    "title": "2025 District Hydrogeologic Report",
+    "doc_id": null,
+    "sha256": "e37e74a5c2a3ad75a641627888f2568b5b2b80698cce929bf4c31f5102fa4502",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://www.pgcd.us/scientific-publications-reports",
+    "linked_as": "the '2025 District Hydrogeologic Report' link on the Scientific Publications & Reports page",
+    "page": 21,
+    "table": "Table 3: Production Volumes of Groundwater for the Ogallala Aquifer in the District in Acre-Feet"
+   },
+   "aquifer": "Ogallala",
+   "row_kind": "county",
+   "stated_in_report_year": 2025
+  },
+  {
+   "district": "Panhandle Groundwater Conservation District",
+   "year": 2022,
+   "period": "the report's year (annual production 2020 through 2024 as the District prints it; calendar basis of the meter readings not stated)",
+   "scope": "county",
+   "category": "Wheeler",
+   "measure": "reported_production_af",
+   "value_af": 15042.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported by the District (its District Hydrogeologic Report's production tables; the District says its annual review of production is based on annual flow meter data records)",
+   "source": {
+    "url": "https://www.pgcd.us/_files/ugd/1e3ff1_094e14a5af874f4488f6c278a6049a2b.pdf",
+    "title": "2025 District Hydrogeologic Report",
+    "doc_id": null,
+    "sha256": "e37e74a5c2a3ad75a641627888f2568b5b2b80698cce929bf4c31f5102fa4502",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://www.pgcd.us/scientific-publications-reports",
+    "linked_as": "the '2025 District Hydrogeologic Report' link on the Scientific Publications & Reports page",
+    "page": 21,
+    "table": "Table 3: Production Volumes of Groundwater for the Ogallala Aquifer in the District in Acre-Feet"
+   },
+   "aquifer": "Ogallala",
+   "row_kind": "county",
+   "stated_in_report_year": 2025
+  },
+  {
+   "district": "Panhandle Groundwater Conservation District",
+   "year": 2022,
+   "period": "the report's year (annual production 2020 through 2024 as the District prints it; calendar basis of the meter readings not stated)",
+   "scope": "district",
+   "category": "TOTAL",
+   "measure": "reported_production_af",
+   "value_af": 331177.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported by the District (its District Hydrogeologic Report's production tables; the District says its annual review of production is based on annual flow meter data records)",
+   "source": {
+    "url": "https://www.pgcd.us/_files/ugd/1e3ff1_094e14a5af874f4488f6c278a6049a2b.pdf",
+    "title": "2025 District Hydrogeologic Report",
+    "doc_id": null,
+    "sha256": "e37e74a5c2a3ad75a641627888f2568b5b2b80698cce929bf4c31f5102fa4502",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://www.pgcd.us/scientific-publications-reports",
+    "linked_as": "the '2025 District Hydrogeologic Report' link on the Scientific Publications & Reports page",
+    "page": 21,
+    "table": "Table 3: Production Volumes of Groundwater for the Ogallala Aquifer in the District in Acre-Feet"
+   },
+   "aquifer": "Ogallala",
+   "row_kind": "aquifer total",
+   "stated_in_report_year": 2025
+  },
+  {
+   "district": "Panhandle Groundwater Conservation District",
+   "year": 2022,
+   "period": "the report's year (annual production 2020 through 2024 as the District prints it; calendar basis of the meter readings not stated)",
+   "scope": "district",
+   "category": "TOTAL",
+   "measure": "reported_production_af",
+   "value_af": 5393.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported by the District (its District Hydrogeologic Report's production tables; the District says its annual review of production is based on annual flow meter data records)",
+   "source": {
+    "url": "https://www.pgcd.us/_files/ugd/1e3ff1_094e14a5af874f4488f6c278a6049a2b.pdf",
+    "title": "2025 District Hydrogeologic Report",
+    "doc_id": null,
+    "sha256": "e37e74a5c2a3ad75a641627888f2568b5b2b80698cce929bf4c31f5102fa4502",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://www.pgcd.us/scientific-publications-reports",
+    "linked_as": "the '2025 District Hydrogeologic Report' link on the Scientific Publications & Reports page",
+    "page": 22,
+    "table": "Table 5: Production Volumes of Groundwater for the Dockum Aquifer in the District from 2020-2024 in Acre-Feet."
+   },
+   "aquifer": "Dockum",
+   "row_kind": "aquifer total",
+   "stated_in_report_year": 2025
+  },
+  {
+   "district": "Panhandle Groundwater Conservation District",
+   "year": 2023,
+   "period": "the report's year (annual production 2020 through 2024 as the District prints it; calendar basis of the meter readings not stated)",
+   "scope": "county",
+   "category": "Armstrong",
+   "measure": "reported_production_af",
+   "value_af": 9025.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported by the District (its District Hydrogeologic Report's production tables; the District says its annual review of production is based on annual flow meter data records)",
+   "source": {
+    "url": "https://www.pgcd.us/_files/ugd/1e3ff1_094e14a5af874f4488f6c278a6049a2b.pdf",
+    "title": "2025 District Hydrogeologic Report",
+    "doc_id": null,
+    "sha256": "e37e74a5c2a3ad75a641627888f2568b5b2b80698cce929bf4c31f5102fa4502",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://www.pgcd.us/scientific-publications-reports",
+    "linked_as": "the '2025 District Hydrogeologic Report' link on the Scientific Publications & Reports page",
+    "page": 21,
+    "table": "Table 3: Production Volumes of Groundwater for the Ogallala Aquifer in the District in Acre-Feet"
+   },
+   "aquifer": "Ogallala",
+   "row_kind": "county",
+   "stated_in_report_year": 2025
+  },
+  {
+   "district": "Panhandle Groundwater Conservation District",
+   "year": 2023,
+   "period": "the report's year (annual production 2020 through 2024 as the District prints it; calendar basis of the meter readings not stated)",
+   "scope": "county",
+   "category": "Armstrong",
+   "measure": "reported_production_af",
+   "value_af": 2010.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported by the District (its District Hydrogeologic Report's production tables; the District says its annual review of production is based on annual flow meter data records)",
+   "source": {
+    "url": "https://www.pgcd.us/_files/ugd/1e3ff1_094e14a5af874f4488f6c278a6049a2b.pdf",
+    "title": "2025 District Hydrogeologic Report",
+    "doc_id": null,
+    "sha256": "e37e74a5c2a3ad75a641627888f2568b5b2b80698cce929bf4c31f5102fa4502",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://www.pgcd.us/scientific-publications-reports",
+    "linked_as": "the '2025 District Hydrogeologic Report' link on the Scientific Publications & Reports page",
+    "page": 22,
+    "table": "Table 5: Production Volumes of Groundwater for the Dockum Aquifer in the District from 2020-2024 in Acre-Feet."
+   },
+   "aquifer": "Dockum",
+   "row_kind": "county",
+   "stated_in_report_year": 2025
+  },
+  {
+   "district": "Panhandle Groundwater Conservation District",
+   "year": 2023,
+   "period": "the report's year (annual production 2020 through 2024 as the District prints it; calendar basis of the meter readings not stated)",
+   "scope": "county",
+   "category": "Carson",
+   "measure": "reported_production_af",
+   "value_af": 162265.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported by the District (its District Hydrogeologic Report's production tables; the District says its annual review of production is based on annual flow meter data records)",
+   "source": {
+    "url": "https://www.pgcd.us/_files/ugd/1e3ff1_094e14a5af874f4488f6c278a6049a2b.pdf",
+    "title": "2025 District Hydrogeologic Report",
+    "doc_id": null,
+    "sha256": "e37e74a5c2a3ad75a641627888f2568b5b2b80698cce929bf4c31f5102fa4502",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://www.pgcd.us/scientific-publications-reports",
+    "linked_as": "the '2025 District Hydrogeologic Report' link on the Scientific Publications & Reports page",
+    "page": 21,
+    "table": "Table 3: Production Volumes of Groundwater for the Ogallala Aquifer in the District in Acre-Feet"
+   },
+   "aquifer": "Ogallala",
+   "row_kind": "county",
+   "stated_in_report_year": 2025
+  },
+  {
+   "district": "Panhandle Groundwater Conservation District",
+   "year": 2023,
+   "period": "the report's year (annual production 2020 through 2024 as the District prints it; calendar basis of the meter readings not stated)",
+   "scope": "county",
+   "category": "Carson",
+   "measure": "reported_production_af",
+   "value_af": 1521.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported by the District (its District Hydrogeologic Report's production tables; the District says its annual review of production is based on annual flow meter data records)",
+   "source": {
+    "url": "https://www.pgcd.us/_files/ugd/1e3ff1_094e14a5af874f4488f6c278a6049a2b.pdf",
+    "title": "2025 District Hydrogeologic Report",
+    "doc_id": null,
+    "sha256": "e37e74a5c2a3ad75a641627888f2568b5b2b80698cce929bf4c31f5102fa4502",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://www.pgcd.us/scientific-publications-reports",
+    "linked_as": "the '2025 District Hydrogeologic Report' link on the Scientific Publications & Reports page",
+    "page": 22,
+    "table": "Table 5: Production Volumes of Groundwater for the Dockum Aquifer in the District from 2020-2024 in Acre-Feet."
+   },
+   "aquifer": "Dockum",
+   "row_kind": "county",
+   "stated_in_report_year": 2025
+  },
+  {
+   "district": "Panhandle Groundwater Conservation District",
+   "year": 2023,
+   "period": "the report's year (annual production 2020 through 2024 as the District prints it; calendar basis of the meter readings not stated)",
+   "scope": "county",
+   "category": "Donley",
+   "measure": "reported_production_af",
+   "value_af": 32007.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported by the District (its District Hydrogeologic Report's production tables; the District says its annual review of production is based on annual flow meter data records)",
+   "source": {
+    "url": "https://www.pgcd.us/_files/ugd/1e3ff1_094e14a5af874f4488f6c278a6049a2b.pdf",
+    "title": "2025 District Hydrogeologic Report",
+    "doc_id": null,
+    "sha256": "e37e74a5c2a3ad75a641627888f2568b5b2b80698cce929bf4c31f5102fa4502",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://www.pgcd.us/scientific-publications-reports",
+    "linked_as": "the '2025 District Hydrogeologic Report' link on the Scientific Publications & Reports page",
+    "page": 21,
+    "table": "Table 3: Production Volumes of Groundwater for the Ogallala Aquifer in the District in Acre-Feet"
+   },
+   "aquifer": "Ogallala",
+   "row_kind": "county",
+   "stated_in_report_year": 2025
+  },
+  {
+   "district": "Panhandle Groundwater Conservation District",
+   "year": 2023,
+   "period": "the report's year (annual production 2020 through 2024 as the District prints it; calendar basis of the meter readings not stated)",
+   "scope": "county",
+   "category": "Gray",
+   "measure": "reported_production_af",
+   "value_af": 39219.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported by the District (its District Hydrogeologic Report's production tables; the District says its annual review of production is based on annual flow meter data records)",
+   "source": {
+    "url": "https://www.pgcd.us/_files/ugd/1e3ff1_094e14a5af874f4488f6c278a6049a2b.pdf",
+    "title": "2025 District Hydrogeologic Report",
+    "doc_id": null,
+    "sha256": "e37e74a5c2a3ad75a641627888f2568b5b2b80698cce929bf4c31f5102fa4502",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://www.pgcd.us/scientific-publications-reports",
+    "linked_as": "the '2025 District Hydrogeologic Report' link on the Scientific Publications & Reports page",
+    "page": 21,
+    "table": "Table 3: Production Volumes of Groundwater for the Ogallala Aquifer in the District in Acre-Feet"
+   },
+   "aquifer": "Ogallala",
+   "row_kind": "county",
+   "stated_in_report_year": 2025
+  },
+  {
+   "district": "Panhandle Groundwater Conservation District",
+   "year": 2023,
+   "period": "the report's year (annual production 2020 through 2024 as the District prints it; calendar basis of the meter readings not stated)",
+   "scope": "county",
+   "category": "Potter",
+   "measure": "reported_production_af",
+   "value_af": 5430.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported by the District (its District Hydrogeologic Report's production tables; the District says its annual review of production is based on annual flow meter data records)",
+   "source": {
+    "url": "https://www.pgcd.us/_files/ugd/1e3ff1_094e14a5af874f4488f6c278a6049a2b.pdf",
+    "title": "2025 District Hydrogeologic Report",
+    "doc_id": null,
+    "sha256": "e37e74a5c2a3ad75a641627888f2568b5b2b80698cce929bf4c31f5102fa4502",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://www.pgcd.us/scientific-publications-reports",
+    "linked_as": "the '2025 District Hydrogeologic Report' link on the Scientific Publications & Reports page",
+    "page": 21,
+    "table": "Table 3: Production Volumes of Groundwater for the Ogallala Aquifer in the District in Acre-Feet"
+   },
+   "aquifer": "Ogallala",
+   "row_kind": "county",
+   "stated_in_report_year": 2025
+  },
+  {
+   "district": "Panhandle Groundwater Conservation District",
+   "year": 2023,
+   "period": "the report's year (annual production 2020 through 2024 as the District prints it; calendar basis of the meter readings not stated)",
+   "scope": "county",
+   "category": "Potter",
+   "measure": "reported_production_af",
+   "value_af": 2698.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported by the District (its District Hydrogeologic Report's production tables; the District says its annual review of production is based on annual flow meter data records)",
+   "source": {
+    "url": "https://www.pgcd.us/_files/ugd/1e3ff1_094e14a5af874f4488f6c278a6049a2b.pdf",
+    "title": "2025 District Hydrogeologic Report",
+    "doc_id": null,
+    "sha256": "e37e74a5c2a3ad75a641627888f2568b5b2b80698cce929bf4c31f5102fa4502",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://www.pgcd.us/scientific-publications-reports",
+    "linked_as": "the '2025 District Hydrogeologic Report' link on the Scientific Publications & Reports page",
+    "page": 22,
+    "table": "Table 5: Production Volumes of Groundwater for the Dockum Aquifer in the District from 2020-2024 in Acre-Feet."
+   },
+   "aquifer": "Dockum",
+   "row_kind": "county",
+   "stated_in_report_year": 2025
+  },
+  {
+   "district": "Panhandle Groundwater Conservation District",
+   "year": 2023,
+   "period": "the report's year (annual production 2020 through 2024 as the District prints it; calendar basis of the meter readings not stated)",
+   "scope": "county",
+   "category": "Roberts",
+   "measure": "reported_production_af",
+   "value_af": 67076.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported by the District (its District Hydrogeologic Report's production tables; the District says its annual review of production is based on annual flow meter data records)",
+   "source": {
+    "url": "https://www.pgcd.us/_files/ugd/1e3ff1_094e14a5af874f4488f6c278a6049a2b.pdf",
+    "title": "2025 District Hydrogeologic Report",
+    "doc_id": null,
+    "sha256": "e37e74a5c2a3ad75a641627888f2568b5b2b80698cce929bf4c31f5102fa4502",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://www.pgcd.us/scientific-publications-reports",
+    "linked_as": "the '2025 District Hydrogeologic Report' link on the Scientific Publications & Reports page",
+    "page": 21,
+    "table": "Table 3: Production Volumes of Groundwater for the Ogallala Aquifer in the District in Acre-Feet"
+   },
+   "aquifer": "Ogallala",
+   "row_kind": "county",
+   "stated_in_report_year": 2025
+  },
+  {
+   "district": "Panhandle Groundwater Conservation District",
+   "year": 2023,
+   "period": "the report's year (annual production 2020 through 2024 as the District prints it; calendar basis of the meter readings not stated)",
+   "scope": "county",
+   "category": "Wheeler",
+   "measure": "reported_production_af",
+   "value_af": 13378.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported by the District (its District Hydrogeologic Report's production tables; the District says its annual review of production is based on annual flow meter data records)",
+   "source": {
+    "url": "https://www.pgcd.us/_files/ugd/1e3ff1_094e14a5af874f4488f6c278a6049a2b.pdf",
+    "title": "2025 District Hydrogeologic Report",
+    "doc_id": null,
+    "sha256": "e37e74a5c2a3ad75a641627888f2568b5b2b80698cce929bf4c31f5102fa4502",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://www.pgcd.us/scientific-publications-reports",
+    "linked_as": "the '2025 District Hydrogeologic Report' link on the Scientific Publications & Reports page",
+    "page": 21,
+    "table": "Table 3: Production Volumes of Groundwater for the Ogallala Aquifer in the District in Acre-Feet"
+   },
+   "aquifer": "Ogallala",
+   "row_kind": "county",
+   "stated_in_report_year": 2025
+  },
+  {
+   "district": "Panhandle Groundwater Conservation District",
+   "year": 2023,
+   "period": "the report's year (annual production 2020 through 2024 as the District prints it; calendar basis of the meter readings not stated)",
+   "scope": "district",
+   "category": "TOTAL",
+   "measure": "reported_production_af",
+   "value_af": 328400.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported by the District (its District Hydrogeologic Report's production tables; the District says its annual review of production is based on annual flow meter data records)",
+   "source": {
+    "url": "https://www.pgcd.us/_files/ugd/1e3ff1_094e14a5af874f4488f6c278a6049a2b.pdf",
+    "title": "2025 District Hydrogeologic Report",
+    "doc_id": null,
+    "sha256": "e37e74a5c2a3ad75a641627888f2568b5b2b80698cce929bf4c31f5102fa4502",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://www.pgcd.us/scientific-publications-reports",
+    "linked_as": "the '2025 District Hydrogeologic Report' link on the Scientific Publications & Reports page",
+    "page": 21,
+    "table": "Table 3: Production Volumes of Groundwater for the Ogallala Aquifer in the District in Acre-Feet"
+   },
+   "aquifer": "Ogallala",
+   "row_kind": "aquifer total",
+   "stated_in_report_year": 2025
+  },
+  {
+   "district": "Panhandle Groundwater Conservation District",
+   "year": 2023,
+   "period": "the report's year (annual production 2020 through 2024 as the District prints it; calendar basis of the meter readings not stated)",
+   "scope": "district",
+   "category": "TOTAL",
+   "measure": "reported_production_af",
+   "value_af": 6229.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported by the District (its District Hydrogeologic Report's production tables; the District says its annual review of production is based on annual flow meter data records)",
+   "source": {
+    "url": "https://www.pgcd.us/_files/ugd/1e3ff1_094e14a5af874f4488f6c278a6049a2b.pdf",
+    "title": "2025 District Hydrogeologic Report",
+    "doc_id": null,
+    "sha256": "e37e74a5c2a3ad75a641627888f2568b5b2b80698cce929bf4c31f5102fa4502",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://www.pgcd.us/scientific-publications-reports",
+    "linked_as": "the '2025 District Hydrogeologic Report' link on the Scientific Publications & Reports page",
+    "page": 22,
+    "table": "Table 5: Production Volumes of Groundwater for the Dockum Aquifer in the District from 2020-2024 in Acre-Feet."
+   },
+   "aquifer": "Dockum",
+   "row_kind": "aquifer total",
+   "stated_in_report_year": 2025
+  },
+  {
+   "district": "Panhandle Groundwater Conservation District",
+   "year": 2024,
+   "period": "the report's year (annual production 2020 through 2024 as the District prints it; calendar basis of the meter readings not stated)",
+   "scope": "county",
+   "category": "Armstrong",
+   "measure": "reported_production_af",
+   "value_af": 7567.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported by the District (its District Hydrogeologic Report's production tables; the District says its annual review of production is based on annual flow meter data records)",
+   "source": {
+    "url": "https://www.pgcd.us/_files/ugd/1e3ff1_094e14a5af874f4488f6c278a6049a2b.pdf",
+    "title": "2025 District Hydrogeologic Report",
+    "doc_id": null,
+    "sha256": "e37e74a5c2a3ad75a641627888f2568b5b2b80698cce929bf4c31f5102fa4502",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://www.pgcd.us/scientific-publications-reports",
+    "linked_as": "the '2025 District Hydrogeologic Report' link on the Scientific Publications & Reports page",
+    "page": 21,
+    "table": "Table 3: Production Volumes of Groundwater for the Ogallala Aquifer in the District in Acre-Feet"
+   },
+   "aquifer": "Ogallala",
+   "row_kind": "county",
+   "stated_in_report_year": 2025
+  },
+  {
+   "district": "Panhandle Groundwater Conservation District",
+   "year": 2024,
+   "period": "the report's year (annual production 2020 through 2024 as the District prints it; calendar basis of the meter readings not stated)",
+   "scope": "county",
+   "category": "Armstrong",
+   "measure": "reported_production_af",
+   "value_af": 1516.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported by the District (its District Hydrogeologic Report's production tables; the District says its annual review of production is based on annual flow meter data records)",
+   "source": {
+    "url": "https://www.pgcd.us/_files/ugd/1e3ff1_094e14a5af874f4488f6c278a6049a2b.pdf",
+    "title": "2025 District Hydrogeologic Report",
+    "doc_id": null,
+    "sha256": "e37e74a5c2a3ad75a641627888f2568b5b2b80698cce929bf4c31f5102fa4502",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://www.pgcd.us/scientific-publications-reports",
+    "linked_as": "the '2025 District Hydrogeologic Report' link on the Scientific Publications & Reports page",
+    "page": 22,
+    "table": "Table 5: Production Volumes of Groundwater for the Dockum Aquifer in the District from 2020-2024 in Acre-Feet."
+   },
+   "aquifer": "Dockum",
+   "row_kind": "county",
+   "stated_in_report_year": 2025
+  },
+  {
+   "district": "Panhandle Groundwater Conservation District",
+   "year": 2024,
+   "period": "the report's year (annual production 2020 through 2024 as the District prints it; calendar basis of the meter readings not stated)",
+   "scope": "county",
+   "category": "Carson",
+   "measure": "reported_production_af",
+   "value_af": 155443.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported by the District (its District Hydrogeologic Report's production tables; the District says its annual review of production is based on annual flow meter data records)",
+   "source": {
+    "url": "https://www.pgcd.us/_files/ugd/1e3ff1_094e14a5af874f4488f6c278a6049a2b.pdf",
+    "title": "2025 District Hydrogeologic Report",
+    "doc_id": null,
+    "sha256": "e37e74a5c2a3ad75a641627888f2568b5b2b80698cce929bf4c31f5102fa4502",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://www.pgcd.us/scientific-publications-reports",
+    "linked_as": "the '2025 District Hydrogeologic Report' link on the Scientific Publications & Reports page",
+    "page": 21,
+    "table": "Table 3: Production Volumes of Groundwater for the Ogallala Aquifer in the District in Acre-Feet"
+   },
+   "aquifer": "Ogallala",
+   "row_kind": "county",
+   "stated_in_report_year": 2025
+  },
+  {
+   "district": "Panhandle Groundwater Conservation District",
+   "year": 2024,
+   "period": "the report's year (annual production 2020 through 2024 as the District prints it; calendar basis of the meter readings not stated)",
+   "scope": "county",
+   "category": "Carson",
+   "measure": "reported_production_af",
+   "value_af": 2033.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported by the District (its District Hydrogeologic Report's production tables; the District says its annual review of production is based on annual flow meter data records)",
+   "source": {
+    "url": "https://www.pgcd.us/_files/ugd/1e3ff1_094e14a5af874f4488f6c278a6049a2b.pdf",
+    "title": "2025 District Hydrogeologic Report",
+    "doc_id": null,
+    "sha256": "e37e74a5c2a3ad75a641627888f2568b5b2b80698cce929bf4c31f5102fa4502",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://www.pgcd.us/scientific-publications-reports",
+    "linked_as": "the '2025 District Hydrogeologic Report' link on the Scientific Publications & Reports page",
+    "page": 22,
+    "table": "Table 5: Production Volumes of Groundwater for the Dockum Aquifer in the District from 2020-2024 in Acre-Feet."
+   },
+   "aquifer": "Dockum",
+   "row_kind": "county",
+   "stated_in_report_year": 2025
+  },
+  {
+   "district": "Panhandle Groundwater Conservation District",
+   "year": 2024,
+   "period": "the report's year (annual production 2020 through 2024 as the District prints it; calendar basis of the meter readings not stated)",
+   "scope": "county",
+   "category": "Donley",
+   "measure": "reported_production_af",
+   "value_af": 31208.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported by the District (its District Hydrogeologic Report's production tables; the District says its annual review of production is based on annual flow meter data records)",
+   "source": {
+    "url": "https://www.pgcd.us/_files/ugd/1e3ff1_094e14a5af874f4488f6c278a6049a2b.pdf",
+    "title": "2025 District Hydrogeologic Report",
+    "doc_id": null,
+    "sha256": "e37e74a5c2a3ad75a641627888f2568b5b2b80698cce929bf4c31f5102fa4502",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://www.pgcd.us/scientific-publications-reports",
+    "linked_as": "the '2025 District Hydrogeologic Report' link on the Scientific Publications & Reports page",
+    "page": 21,
+    "table": "Table 3: Production Volumes of Groundwater for the Ogallala Aquifer in the District in Acre-Feet"
+   },
+   "aquifer": "Ogallala",
+   "row_kind": "county",
+   "stated_in_report_year": 2025
+  },
+  {
+   "district": "Panhandle Groundwater Conservation District",
+   "year": 2024,
+   "period": "the report's year (annual production 2020 through 2024 as the District prints it; calendar basis of the meter readings not stated)",
+   "scope": "county",
+   "category": "Gray",
+   "measure": "reported_production_af",
+   "value_af": 38111.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported by the District (its District Hydrogeologic Report's production tables; the District says its annual review of production is based on annual flow meter data records)",
+   "source": {
+    "url": "https://www.pgcd.us/_files/ugd/1e3ff1_094e14a5af874f4488f6c278a6049a2b.pdf",
+    "title": "2025 District Hydrogeologic Report",
+    "doc_id": null,
+    "sha256": "e37e74a5c2a3ad75a641627888f2568b5b2b80698cce929bf4c31f5102fa4502",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://www.pgcd.us/scientific-publications-reports",
+    "linked_as": "the '2025 District Hydrogeologic Report' link on the Scientific Publications & Reports page",
+    "page": 21,
+    "table": "Table 3: Production Volumes of Groundwater for the Ogallala Aquifer in the District in Acre-Feet"
+   },
+   "aquifer": "Ogallala",
+   "row_kind": "county",
+   "stated_in_report_year": 2025
+  },
+  {
+   "district": "Panhandle Groundwater Conservation District",
+   "year": 2024,
+   "period": "the report's year (annual production 2020 through 2024 as the District prints it; calendar basis of the meter readings not stated)",
+   "scope": "county",
+   "category": "Potter",
+   "measure": "reported_production_af",
+   "value_af": 6268.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported by the District (its District Hydrogeologic Report's production tables; the District says its annual review of production is based on annual flow meter data records)",
+   "source": {
+    "url": "https://www.pgcd.us/_files/ugd/1e3ff1_094e14a5af874f4488f6c278a6049a2b.pdf",
+    "title": "2025 District Hydrogeologic Report",
+    "doc_id": null,
+    "sha256": "e37e74a5c2a3ad75a641627888f2568b5b2b80698cce929bf4c31f5102fa4502",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://www.pgcd.us/scientific-publications-reports",
+    "linked_as": "the '2025 District Hydrogeologic Report' link on the Scientific Publications & Reports page",
+    "page": 21,
+    "table": "Table 3: Production Volumes of Groundwater for the Ogallala Aquifer in the District in Acre-Feet"
+   },
+   "aquifer": "Ogallala",
+   "row_kind": "county",
+   "stated_in_report_year": 2025
+  },
+  {
+   "district": "Panhandle Groundwater Conservation District",
+   "year": 2024,
+   "period": "the report's year (annual production 2020 through 2024 as the District prints it; calendar basis of the meter readings not stated)",
+   "scope": "county",
+   "category": "Potter",
+   "measure": "reported_production_af",
+   "value_af": 3337.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported by the District (its District Hydrogeologic Report's production tables; the District says its annual review of production is based on annual flow meter data records)",
+   "source": {
+    "url": "https://www.pgcd.us/_files/ugd/1e3ff1_094e14a5af874f4488f6c278a6049a2b.pdf",
+    "title": "2025 District Hydrogeologic Report",
+    "doc_id": null,
+    "sha256": "e37e74a5c2a3ad75a641627888f2568b5b2b80698cce929bf4c31f5102fa4502",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://www.pgcd.us/scientific-publications-reports",
+    "linked_as": "the '2025 District Hydrogeologic Report' link on the Scientific Publications & Reports page",
+    "page": 22,
+    "table": "Table 5: Production Volumes of Groundwater for the Dockum Aquifer in the District from 2020-2024 in Acre-Feet."
+   },
+   "aquifer": "Dockum",
+   "row_kind": "county",
+   "stated_in_report_year": 2025
+  },
+  {
+   "district": "Panhandle Groundwater Conservation District",
+   "year": 2024,
+   "period": "the report's year (annual production 2020 through 2024 as the District prints it; calendar basis of the meter readings not stated)",
+   "scope": "county",
+   "category": "Roberts",
+   "measure": "reported_production_af",
+   "value_af": 64204.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported by the District (its District Hydrogeologic Report's production tables; the District says its annual review of production is based on annual flow meter data records)",
+   "source": {
+    "url": "https://www.pgcd.us/_files/ugd/1e3ff1_094e14a5af874f4488f6c278a6049a2b.pdf",
+    "title": "2025 District Hydrogeologic Report",
+    "doc_id": null,
+    "sha256": "e37e74a5c2a3ad75a641627888f2568b5b2b80698cce929bf4c31f5102fa4502",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://www.pgcd.us/scientific-publications-reports",
+    "linked_as": "the '2025 District Hydrogeologic Report' link on the Scientific Publications & Reports page",
+    "page": 21,
+    "table": "Table 3: Production Volumes of Groundwater for the Ogallala Aquifer in the District in Acre-Feet"
+   },
+   "aquifer": "Ogallala",
+   "row_kind": "county",
+   "stated_in_report_year": 2025
+  },
+  {
+   "district": "Panhandle Groundwater Conservation District",
+   "year": 2024,
+   "period": "the report's year (annual production 2020 through 2024 as the District prints it; calendar basis of the meter readings not stated)",
+   "scope": "county",
+   "category": "Wheeler",
+   "measure": "reported_production_af",
+   "value_af": 12955.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported by the District (its District Hydrogeologic Report's production tables; the District says its annual review of production is based on annual flow meter data records)",
+   "source": {
+    "url": "https://www.pgcd.us/_files/ugd/1e3ff1_094e14a5af874f4488f6c278a6049a2b.pdf",
+    "title": "2025 District Hydrogeologic Report",
+    "doc_id": null,
+    "sha256": "e37e74a5c2a3ad75a641627888f2568b5b2b80698cce929bf4c31f5102fa4502",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://www.pgcd.us/scientific-publications-reports",
+    "linked_as": "the '2025 District Hydrogeologic Report' link on the Scientific Publications & Reports page",
+    "page": 21,
+    "table": "Table 3: Production Volumes of Groundwater for the Ogallala Aquifer in the District in Acre-Feet"
+   },
+   "aquifer": "Ogallala",
+   "row_kind": "county",
+   "stated_in_report_year": 2025
+  },
+  {
+   "district": "Panhandle Groundwater Conservation District",
+   "year": 2024,
+   "period": "the report's year (annual production 2020 through 2024 as the District prints it; calendar basis of the meter readings not stated)",
+   "scope": "district",
+   "category": "TOTAL",
+   "measure": "reported_production_af",
+   "value_af": 315756.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported by the District (its District Hydrogeologic Report's production tables; the District says its annual review of production is based on annual flow meter data records)",
+   "source": {
+    "url": "https://www.pgcd.us/_files/ugd/1e3ff1_094e14a5af874f4488f6c278a6049a2b.pdf",
+    "title": "2025 District Hydrogeologic Report",
+    "doc_id": null,
+    "sha256": "e37e74a5c2a3ad75a641627888f2568b5b2b80698cce929bf4c31f5102fa4502",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://www.pgcd.us/scientific-publications-reports",
+    "linked_as": "the '2025 District Hydrogeologic Report' link on the Scientific Publications & Reports page",
+    "page": 21,
+    "table": "Table 3: Production Volumes of Groundwater for the Ogallala Aquifer in the District in Acre-Feet"
+   },
+   "aquifer": "Ogallala",
+   "row_kind": "aquifer total",
+   "stated_in_report_year": 2025
+  },
+  {
+   "district": "Panhandle Groundwater Conservation District",
+   "year": 2024,
+   "period": "the report's year (annual production 2020 through 2024 as the District prints it; calendar basis of the meter readings not stated)",
+   "scope": "district",
+   "category": "TOTAL",
+   "measure": "reported_production_af",
+   "value_af": 6886.0,
+   "unit_as_printed": "acre-feet",
+   "method": "reported by the District (its District Hydrogeologic Report's production tables; the District says its annual review of production is based on annual flow meter data records)",
+   "source": {
+    "url": "https://www.pgcd.us/_files/ugd/1e3ff1_094e14a5af874f4488f6c278a6049a2b.pdf",
+    "title": "2025 District Hydrogeologic Report",
+    "doc_id": null,
+    "sha256": "e37e74a5c2a3ad75a641627888f2568b5b2b80698cce929bf4c31f5102fa4502",
+    "pdf_created": null,
+    "retrieved": "2026-09-22",
+    "linked_from": "https://www.pgcd.us/scientific-publications-reports",
+    "linked_as": "the '2025 District Hydrogeologic Report' link on the Scientific Publications & Reports page",
+    "page": 22,
+    "table": "Table 5: Production Volumes of Groundwater for the Dockum Aquifer in the District from 2020-2024 in Acre-Feet."
+   },
+   "aquifer": "Dockum",
+   "row_kind": "aquifer total",
+   "stated_in_report_year": 2025
+  },
+  {
    "district": "Panola County Groundwater Conservation District",
    "year": 2013,
    "period": "calendar year",
@@ -29278,7 +30949,8 @@
     2008,
     "district",
     "TOTAL",
-    "reported_production_af"
+    "reported_production_af",
+    null
    ],
    "latest": 24151.51,
    "earlier": [
@@ -29291,7 +30963,8 @@
     2013,
     "use",
     "Aquaculture",
-    "reported_production_af"
+    "reported_production_af",
+    null
    ],
    "latest": 4568.071,
    "earlier": [
@@ -29304,7 +30977,8 @@
     2013,
     "use",
     "Aquaculture",
-    "permitted_af"
+    "permitted_af",
+    null
    ],
    "latest": 11692.0,
    "earlier": [
@@ -29317,7 +30991,8 @@
     2013,
     "use",
     "Commercial / industrial",
-    "reported_production_af"
+    "reported_production_af",
+    null
    ],
    "latest": 6034.48,
    "earlier": [
@@ -29330,7 +31005,8 @@
     2013,
     "use",
     "Commercial / industrial",
-    "permitted_af"
+    "permitted_af",
+    null
    ],
    "latest": 15423.19,
    "earlier": [
@@ -29343,7 +31019,8 @@
     2013,
     "use",
     "Rice",
-    "reported_production_af"
+    "reported_production_af",
+    null
    ],
    "latest": 7506.753,
    "earlier": [
@@ -29356,7 +31033,8 @@
     2013,
     "use",
     "Rice",
-    "permitted_af"
+    "permitted_af",
+    null
    ],
    "latest": 23636.0,
    "earlier": [
@@ -29369,7 +31047,8 @@
     2013,
     "use",
     "Row crop",
-    "reported_production_af"
+    "reported_production_af",
+    null
    ],
    "latest": 1540.17,
    "earlier": [
@@ -29382,7 +31061,8 @@
     2013,
     "use",
     "Row crop",
-    "permitted_af"
+    "permitted_af",
+    null
    ],
    "latest": 1106.0,
    "earlier": [
@@ -29395,7 +31075,8 @@
     2013,
     "use",
     "Municipal",
-    "reported_production_af"
+    "reported_production_af",
+    null
    ],
    "latest": 3885.46,
    "earlier": [
@@ -29408,7 +31089,8 @@
     2013,
     "use",
     "Municipal",
-    "permitted_af"
+    "permitted_af",
+    null
    ],
    "latest": 4006.36,
    "earlier": [
@@ -29421,7 +31103,8 @@
     2013,
     "use",
     "Livestock",
-    "reported_production_af"
+    "reported_production_af",
+    null
    ],
    "latest": 0.0,
    "earlier": [
@@ -29434,7 +31117,8 @@
     2013,
     "use",
     "Waterfowl",
-    "reported_production_af"
+    "reported_production_af",
+    null
    ],
    "latest": 1523.45,
    "earlier": [
@@ -29447,7 +31131,8 @@
     2013,
     "use",
     "Waterfowl",
-    "permitted_af"
+    "permitted_af",
+    null
    ],
    "latest": 7689.98,
    "earlier": [
@@ -29460,7 +31145,8 @@
     2013,
     "use",
     "Pasture / hay",
-    "reported_production_af"
+    "reported_production_af",
+    null
    ],
    "latest": 1426.477,
    "earlier": [
@@ -29473,7 +31159,8 @@
     2013,
     "use",
     "Pasture / hay",
-    "permitted_af"
+    "permitted_af",
+    null
    ],
    "latest": 3035.0,
    "earlier": [
@@ -29486,7 +31173,8 @@
     2013,
     "use",
     "Turfgrass",
-    "reported_production_af"
+    "reported_production_af",
+    null
    ],
    "latest": 16354.09,
    "earlier": [
@@ -29499,7 +31187,8 @@
     2013,
     "use",
     "Turfgrass",
-    "permitted_af"
+    "permitted_af",
+    null
    ],
    "latest": 26437.45,
    "earlier": [
@@ -29512,7 +31201,8 @@
     2013,
     "use",
     "Sugarcane",
-    "reported_production_af"
+    "reported_production_af",
+    null
    ],
    "latest": 121.64,
    "earlier": [
@@ -29525,7 +31215,8 @@
     2013,
     "district",
     "TOTAL",
-    "reported_production_af"
+    "reported_production_af",
+    null
    ],
    "latest": 43205.59,
    "earlier": [
@@ -29538,7 +31229,8 @@
     2017,
     "district",
     "TOTAL",
-    "reported_production_af"
+    "reported_production_af",
+    null
    ],
    "latest": 28418.94,
    "earlier": [
@@ -29551,7 +31243,8 @@
     2009,
     "district",
     "TOTAL",
-    "reported_production_af"
+    "reported_production_af",
+    null
    ],
    "latest": 111836.33,
    "earlier": [
@@ -29564,7 +31257,8 @@
     2019,
     "district",
     "TOTAL",
-    "reported_production_af"
+    "reported_production_af",
+    null
    ],
    "latest": 101283.83,
    "earlier": [
@@ -29577,7 +31271,8 @@
     2020,
     "district",
     "TOTAL",
-    "reported_production_af"
+    "reported_production_af",
+    null
    ],
    "latest": 101477.19,
    "earlier": [
@@ -29590,7 +31285,8 @@
     2017,
     "management zone",
     "West Management Area",
-    "reported_production_af"
+    "reported_production_af",
+    null
    ],
    "latest": 1126500.0,
    "earlier": [
@@ -29603,7 +31299,8 @@
     2016,
     "management zone",
     "East Management Area",
-    "reported_production_af"
+    "reported_production_af",
+    null
    ],
    "latest": 361800.0,
    "earlier": [
@@ -29616,7 +31313,8 @@
     2017,
     "management zone",
     "East Management Area",
-    "reported_production_af"
+    "reported_production_af",
+    null
    ],
    "latest": 331800.0,
    "earlier": [
@@ -29629,7 +31327,8 @@
     2016,
     "district",
     "TOTAL",
-    "reported_production_af"
+    "reported_production_af",
+    null
    ],
    "latest": 1563600.0,
    "earlier": [
@@ -29642,7 +31341,8 @@
     2017,
     "district",
     "TOTAL",
-    "reported_production_af"
+    "reported_production_af",
+    null
    ],
    "latest": 1458300.0,
    "earlier": [
@@ -29655,7 +31355,8 @@
     2020,
     "county",
     "Dallam",
-    "reported_production_af"
+    "reported_production_af",
+    null
    ],
    "latest": 342700.0,
    "earlier": [
@@ -29669,7 +31370,8 @@
     2020,
     "county",
     "Hartley",
-    "reported_production_af"
+    "reported_production_af",
+    null
    ],
    "latest": 402200.0,
    "earlier": [
@@ -29683,7 +31385,8 @@
     2020,
     "county",
     "Moore",
-    "reported_production_af"
+    "reported_production_af",
+    null
    ],
    "latest": 199400.0,
    "earlier": [
@@ -29697,7 +31400,8 @@
     2020,
     "county",
     "Sherman",
-    "reported_production_af"
+    "reported_production_af",
+    null
    ],
    "latest": 328400.0,
    "earlier": [
@@ -29711,7 +31415,8 @@
     2020,
     "county",
     "Hansford",
-    "reported_production_af"
+    "reported_production_af",
+    null
    ],
    "latest": 195100.0,
    "earlier": [
@@ -29725,7 +31430,8 @@
     2020,
     "county",
     "Hutchinson",
-    "reported_production_af"
+    "reported_production_af",
+    null
    ],
    "latest": 79400.0,
    "earlier": [
@@ -29739,7 +31445,8 @@
     2020,
     "county",
     "Lipscomb",
-    "reported_production_af"
+    "reported_production_af",
+    null
    ],
    "latest": 54500.0,
    "earlier": [
@@ -29753,7 +31460,8 @@
     2020,
     "county",
     "Ochiltree",
-    "reported_production_af"
+    "reported_production_af",
+    null
    ],
    "latest": 105200.0,
    "earlier": [
@@ -29767,7 +31475,8 @@
     2020,
     "management zone",
     "West Management Area",
-    "reported_production_af"
+    "reported_production_af",
+    null
    ],
    "latest": 1272700.0,
    "earlier": [
@@ -29781,7 +31490,8 @@
     2020,
     "management zone",
     "East Management Area",
-    "reported_production_af"
+    "reported_production_af",
+    null
    ],
    "latest": 434200.0,
    "earlier": [
@@ -29795,7 +31505,8 @@
     2020,
     "district",
     "TOTAL",
-    "reported_production_af"
+    "reported_production_af",
+    null
    ],
    "latest": 1706900.0,
    "earlier": [

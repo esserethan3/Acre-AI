@@ -490,7 +490,7 @@ datasets:
     gap: acquisition
     why: >
       A district's OWN year-by-year tracking of its desired future condition, beside the adopted condition
-      TWDB publishes. Four districts, thirteen counties. Headwaters GCD (Kerr County) links a one-page 'DFC
+      TWDB publishes. Five districts, twenty counties (Hutchinson under two). Headwaters GCD (Kerr County) links a one-page 'DFC
       and MAG Tracking Report' (2008 thru 2025) from its Water Data page — the DFC figures it applies to its
       Middle Trinity (-56.8 ft) and Lower Trinity (-58.2 ft) monitor wells, attributed by it to GAM Task
       10-005 Scenario 6 (the scenario behind GMA 9's adopted 30 feet through 2060); those wells' yearly
@@ -522,9 +522,20 @@ datasets:
       total average drawdown (95.83 ft to 2024, 95.55 to 2025) the District itself sets against the 49-foot
       (± 5) DFC; the wells' labels (names) replaced by hashes; the 2021–2023 reports print no table. GMA
       8's per-layer and Bell Edwards conditions and GMA 13's two Carrizo-Wilcox conditions are quoted as
-      targets, never merged with the Districts' figures. Thirteen counties because four districts publish
-      such tables where they have been looked for; the remaining district annual reports were scanned for
-      such tables by their words and no other text-layer table was found.
+      targets, never merged with the Districts' figures. Panhandle GCD (Armstrong, Carson, Donley, Gray,
+      Hutchinson, Potter, Roberts, Wheeler) prints in its 2025 District Hydrogeologic Report, county by county
+      and aquifer by aquifer, the MAG it applies for each decade 2020–2080 (attributed by it to Anaya 2023,
+      TWDB's GAM Run 21-007 MAG report; equal to TWDB's 2021 county rows decade by decade for the five
+      counties it covers whole, different for the three it covers in part, the 2020 column its own), its
+      Ogallala and Dockum production 2020–2024 (Hutchinson printed '-'), its estimated 2025 Ogallala saturated
+      thickness by county (PGCD area only) and, District-wide, the average water-level change by aquifer
+      2021–2025 — with its own statements of its Ogallala DFC (the 50/50 DFC) and its Dockum DFC (no more than
+      thirty feet of average decline in 50 years) and its own reading of production against the 2020 MAG; 13
+      county-and-aquifer rows, two MAG columns where the counties sum short of the printed total (recorded),
+      every production figure equal to the production store's. Twenty counties because five districts
+      publish such tables where they have been looked for; the remaining district annual reports were scanned
+      for such tables by their words and no other text-layer table was found; Panhandle's earlier annual
+      reports print per-county permit and registration COUNTS, not tracking figures (a separate lead).
     next: >
       Read the DFC or MAG tracking tables other districts publish on their own pages (management plans'
       annual monitoring sections, annual reports' DFC compliance tables) the same way — the District's own
@@ -532,7 +543,9 @@ datasets:
       each with its document's hash, retrieval date and the checks its arithmetic allows. The tables North
       Plains (2020, 2024), Clearwater (FY2013–FY2014, FY2016–FY2017) and Southeast Texas (its GMA 14
       drawdown table) print as pictures would need an OCR checked against a text-layer year before any
-      figure enters.
+      figure enters. Panhandle's July newsletter (its per-well water-level table, 695 wells) was checked on
+      2026-09-22 and not read: every well is already in the levels store's 2015–2026 series from the District's
+      own map service; a later District Hydrogeologic Report would extend the production and tracking rows.
   dfc_non_relevant_via_district:
     state: MEASURE
     gap: linkage

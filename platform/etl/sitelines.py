@@ -2471,6 +2471,10 @@ def usgs_groundwater_line(r: dict) -> str | None:
     # measured winter series at a named public well, never the parcel's own
     # water table.
     extra = districtlevels.clause(lat, lon)
+    # A district that publishes its measurements WITHOUT positions (Brazos
+    # Valley GCD's workbook and dashboard screenshots): the county's roll-up
+    # over the District's own network, never a well near the parcel.
+    extra += districtlevels.county_clause(r.get("parcel.gcd"), r.get("parcel.county"), r.get("parcel.major_aquifer") or r.get("parcel.minor_aquifer"))
     # The Edwards Aquifer Authority's own monitoring well within 10 mi and its
     # daily-high record (eaawells.py): the Authority's reading at its well,
     # provisional unless approved, and the stage levels at an index well —

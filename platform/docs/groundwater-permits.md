@@ -843,6 +843,70 @@ positions (5663305 at the District's own GPS, 5664711 from the GWDB,
 Trinity rows, and the reader on a fixture sheet carrying each of the
 five faults.
 
+## Brazos Valley GCD: its own water-level files, read from the file browser on its website (2026-09-22, later still)
+
+Batch 10 listed BrazosValleyGCD's Halff service as not read (no public page
+loads it) and that is still so. But the District's own website carries a
+File Browser (brazosvalleygcd.org/files) and, in it, the District's own
+water-level publications: a 2020–21 measurements workbook (category 199,
+'Water Levels Measurements | All Aquifers | September 1, 2020 - November 4,
+2021': 628 rows — measurer, owner, measure date, permit id, well name,
+aquifer, county, monitoring role, depth) and, for 2022, 2023, 2024 and 2025,
+eight zips a year (one per aquifer: Brazos River Alluvium, Hooper, Simsboro,
+Calvert Bluff, Carrizo, Queen City, Sparta, Yegua-Jackson) of screenshots
+of the District's dashboard, one per monitoring well, each carrying a chart
+and a measurement table (date, method, measurement source, pumping status,
+depth to water; the 2022–23 layout adds a half-mile-wells flag). Five of
+the 2022 files are PDFs whose text layer is garbled; they are rasterised
+and read like the images.
+
+`build_district_water_levels.py` gains the source `bvgcd`: the workbook
+read with openpyxl, the 783 screenshots read by tesseract at build time
+(the title band for the well id, the table band for the rows; a whole-
+screen capture's title sits lower and is read from a deeper band; the
+2022–23 files also carry the id in their names), cached under
+`data/water/raw/bvgcd/` (gitignored). Every OCR'd row the workbook also
+holds is checked against it: 1,313 rows agree, 0 disagree. A depth read
+without its decimal point (56) is resolved by the workbook (10) or by the
+well's own range (45) or dropped and counted (1); two screenshots reading
+one well-date differently (20) keep the value nearer the well's median and
+record the pair; a table paginated past its first page (227 screenshots)
+is read for the page shown and the record says so; 9 screenshots carry no
+row and 1 no readable id. The result: 221 wells (157 in the workbook, 64
+only in screenshots; 50 the workbook flags as DFC monitoring wells), 3,464
+dated readings 1992–2025, 1,387 year rows, 21 county × aquifer roll-ups
+(Robertson 86 wells, Brazos 67, Falls 3, Limestone 1; 64 with no county).
+Retention: the measurer's name, the owner, the well's name, the staff names
+in 'Measurement Source' and the District's permit-style well id are all
+dropped — a well stands under an opaque key with its id class (BVR, BVHU,
+BVGO, BVDO, BVOP, BVNP, FCMW, LCMW, as the District prefixes it, the meaning
+not published) — and the store's retention test looks for the ids and the
+names it must not find.
+
+The District publishes NO POSITION for these wells. So they never reach a
+parcel as a nearest well; `districtlevels.county_clause` renders the
+county's roll-up on the groundwater line for a parcel whose district and
+county match, the parcel's aquifer first (TWDB's Carrizo-Wilcox mapped to
+the four formations the District files separately): "Brazos Valley GCD's
+own monitoring-well measurements — its 2020–21 workbook and its 2022–2025
+dashboard screenshots (3,464 dated readings at 221 wells, 1992–2025; read
+2026-09-22) — in Robertson County: for the aquifer mapped here
+(Carrizo-Wilcox, whose formations the District files separately): 15
+Calvert Bluff wells measured 2008–2025, median change +3.3 ft of depth to
+water (10 deeper, 5 shallower); … 35 Simsboro wells measured 2005–2025,
+median change +10.7 ft of depth to water (33 deeper, 2 shallower) · other
+aquifers the District measures in the county: … The District publishes no
+position for these wells, so this is the county's roll-up over its own
+network, not a reading at any well near this parcel; a year's figure is
+the median of the District's dated readings, and a change in depth to
+water is not the water table under this parcel, not a yield and not a
+pumping figure". A district with located wells (Headwaters) is never
+rendered this way, and a county outside the District gets nothing.
+
+The District's Halff register stays not read (no public page loads it),
+and its request letter keeps asking for the register and permitted
+volumes; the water-level files answer nothing the letter asks.
+
 ## Headwaters GCD: its own DFC tracking report beside the adopted condition (2026-09-22, later)
 
 The sixth PDF on the District's Water Data page ('Download the DFC

@@ -920,6 +920,331 @@ def hgcd() -> tuple[list[dict], dict]:
     return wells_out, meta
 
 
+# ---------------------------------------------------------------- Brazos Valley GCD: its own water-level files, from its website's file browser
+BVGCD = "Brazos Valley Groundwater Conservation District"
+BVGCD_FILES = "https://brazosvalleygcd.org/files/"
+BVGCD_RAW = os.path.join(ROOT, "data", "water", "raw", "bvgcd")
+BVGCD_XLSX = {"id": "13252", "name": "Water-Level-Measurements-All-Aquifers-September-1-2020-November-5-2021.xlsx",
+              "category": "199: Water Levels Measurements | All Aquifers | September 1, 2020 - November 4, 2021"}
+# the file browser's per-aquifer zips of the District's dashboard screenshots, one screenshot per monitoring well
+BVGCD_ZIPS = {
+    "14861": (2022, "Brazos River Alluvium", "235: Static Water Level Measurements | 2022"), "14860": (2022, "Yegua-Jackson", "235"), "14859": (2022, "Sparta", "235"),
+    "14858": (2022, "Queen City", "235"), "14857": (2022, "Carrizo", "235"), "14856": (2022, "Calvert Bluff", "235"), "14855": (2022, "Simsboro", "235"), "14854": (2022, "Hooper", "235"),
+    "17326": (2023, "Yegua-Jackson", "302: 2023 Static Water Level Measurements"), "17325": (2023, "Sparta", "302"), "17324": (2023, "Queen City", "302"), "17323": (2023, "Carrizo", "302"),
+    "17322": (2023, "Calvert Bluff", "302"), "17321": (2023, "Simsboro", "302"), "17320": (2023, "Hooper", "302"), "17319": (2023, "Brazos River Alluvium", "302"),
+    "20728": (2024, "Simsboro", "352: 2024 Static Water Level Measurements"), "20714": (2024, "Sparta", "352"), "20659": (2024, "Carrizo", "352"), "20657": (2024, "Calvert Bluff", "352"),
+    "20648": (2024, "Queen City", "352"), "20647": (2024, "Yegua-Jackson", "352"), "20646": (2024, "Brazos River Alluvium", "352"), "20645": (2024, "Hooper", "352"),
+    "24898": (2025, "Brazos River Alluvium", "388: 2025 Monitoring Well Water Level Measurements by Aquifer"), "24897": (2025, "Hooper", "388"), "24896": (2025, "Simsboro", "388"),
+    "24895": (2025, "Calvert Bluff", "388"), "24893": (2025, "Carrizo", "388"), "24892": (2025, "Queen City", "388"), "24891": (2025, "Sparta", "388"), "24890": (2025, "Yegua-Jackson", "388"),
+}
+BVGCD_METHODS = {"e-line": "electric line", "e line": "electric line", "steel tape": "steel tape", "air line": "air line", "airline": "air line", "sonic": "sonic",
+                 "unknown": "unknown (as the District's dashboard prints it)", "pressure transducer": "pressure transducer", "transducer": "pressure transducer"}
+_BV_WELL = re.compile(r"Water Levels for Well:?\s*([A-Z]{2,5}\s?-?\s?\d{1,5})")
+_BV_STATUS = r"(Static(?:\s*<\s*24\s*hrs)?|Pumping[^\d\n]{0,20}?|Recently Pumped|Recovering|Unknown)"
+_BV_R22 = re.compile(r"(\d{1,2}/\d{1,2}/\d{4})\s+(.+?)\s+" + _BV_STATUS + r"\s+([\d.,]+)\s+(true|false)\b", re.I)
+_BV_R24 = re.compile(r"(\d{1,2}/\d{1,2}/\d{4})\s+([\d.,]+)\s+(Air ?Line|E[- ]Line|Steel Tape|Sonic|Pressure Transducer|Transducer|Unknown|Other\S*)\s+(.+?)\s+" + _BV_STATUS + r"\s*$", re.I)
+
+
+def _bv_fetch(file_id: str, name: str) -> str:
+    """The file browser's download route, cached under data/water/raw/bvgcd (gitignored)."""
+    os.makedirs(BVGCD_RAW, exist_ok=True)
+    p = os.path.join(BVGCD_RAW, f"{file_id}_{name}")
+    if not os.path.exists(p):
+        blob = _get(f"{BVGCD_FILES}?upf=dl&id={file_id}")
+        with open(p + ".tmp", "wb") as fh:
+            fh.write(blob)
+        os.replace(p + ".tmp", p)
+    return p
+
+
+def _bv_method(word: str) -> str:
+    w = (word or "").strip().lower()
+    return BVGCD_METHODS.get(w, w or "not stated")
+
+
+def _bv_source_class(text: str) -> str:
+    """'BVGCD Staff - <name>' → the District's staff; anything else → as printed minus any name. Staff names are dropped."""
+    t = (text or "").strip()
+    if re.search(r"BVGCD", t, re.I):
+        return "the District's staff"
+    if re.search(r"Other", t, re.I):
+        return "other (as the dashboard prints it)"
+    return re.sub(r"\s*-\s*.*$", "", t) or "not stated"
+
+
+def bvgcd_ocr_text(image_path: str) -> str:
+    """The title band and the table band of one dashboard screenshot, through tesseract at twice the pixels; a PDF is
+    rasterised first. Cached beside the image as .ocr.txt so a rebuild does not re-read 785 images."""
+    import subprocess
+    import tempfile
+    cache = image_path + ".ocr.txt"
+    if os.path.exists(cache):
+        with open(cache, encoding="utf-8") as fh:
+            return fh.read()
+    from PIL import Image  # noqa: PLC0415
+    with tempfile.TemporaryDirectory() as td:
+        src = image_path
+        if image_path.lower().endswith(".pdf"):
+            subprocess.run(["pdftoppm", "-r", "150", "-png", "-singlefile", image_path, os.path.join(td, "p")], check=True)
+            src = os.path.join(td, "p.png")
+        im = Image.open(src).convert("L")
+        w, h = im.size
+        out = []
+        for i, (y0, y1) in enumerate(((0, int(h * 0.12)), (int(h * 0.42), h))):
+            crop = im.crop((0, y0, w, y1))
+            crop = crop.resize((crop.size[0] * 2, crop.size[1] * 2), getattr(Image, "LANCZOS", 1))
+            p = os.path.join(td, f"c{i}.png")
+            crop.save(p)
+            out.append(subprocess.run(["tesseract", p, "-", "--psm", "6"], capture_output=True, text=True).stdout)
+    text = out[0] + "\n----\n" + out[1]
+    with open(cache, "w", encoding="utf-8") as fh:
+        fh.write(text)
+    return text
+
+
+def bvgcd_title_deeper(image_path: str) -> str | None:
+    """A capture of the whole screen puts the dashboard's title below the browser's own chrome: the top 40% of the image
+    is read for it, cached apart from the two-band text."""
+    import subprocess
+    import tempfile
+    cache = image_path + ".ocr_head40.txt"
+    if os.path.exists(cache):
+        with open(cache, encoding="utf-8") as fh:
+            text = fh.read()
+    else:
+        from PIL import Image  # noqa: PLC0415
+        im = Image.open(image_path).convert("L")
+        w, h = im.size
+        crop = im.crop((0, 0, w, int(h * 0.4)))
+        crop = crop.resize((crop.size[0] * 2, crop.size[1] * 2), getattr(Image, "LANCZOS", 1))
+        with tempfile.TemporaryDirectory() as td:
+            p = os.path.join(td, "c.png")
+            crop.save(p)
+            text = subprocess.run(["tesseract", p, "-", "--psm", "6"], capture_output=True, text=True).stdout
+        with open(cache, "w", encoding="utf-8") as fh:
+            fh.write(text)
+    m = _BV_WELL.search(text.replace("\n", " "))
+    return re.sub(r"\s", "", m.group(1)) if m else None
+
+
+def bvgcd_parse_screenshot(text: str) -> tuple[str | None, list[dict], str | None]:
+    """(the District's well id from the title, the table rows, the pager line if the table is paginated). Two layouts:
+    the 2022–2023 dashboard (date, method + source, pumping status, depth, half-mile flag) and the 2024–2025 one (date,
+    depth, method, source, pumping status)."""
+    head, _, body = text.partition("\n----\n")
+    m = _BV_WELL.search(head.replace("\n", " ")) or _BV_WELL.search(body.replace("\n", " "))
+    wid = re.sub(r"\s", "", m.group(1)) if m else None
+    rows = []
+    for l in body.splitlines():
+        l = l.strip()
+        m = _BV_R24.search(l)
+        if m:
+            d, depth, method, src, status = m.groups()
+            rows.append({"date": d, "depth": depth, "method": _bv_method(method), "source": _bv_source_class(src), "status": re.sub(r"\s+", " ", status).strip(), "layout": "2024"})
+            continue
+        m = _BV_R22.search(l)
+        if m:
+            d, ms, status, depth, half = m.groups()
+            mm = re.match(r"(Air ?Line|E[- ]Line|Steel Tape|Sonic|Pressure Transducer|Transducer|Unknown)\s*(.*)$", ms, re.I)
+            rows.append({"date": d, "depth": depth, "method": _bv_method(mm.group(1)) if mm else "not stated", "source": _bv_source_class(mm.group(2) if mm else ms),
+                         "status": re.sub(r"\s+", " ", status).strip(), "half_mile_wells_exist": half.lower() == "true", "layout": "2022"})
+    pager = re.findall(r"(?m)^\s*((?:\d\s+){1,6}\d)\s*$", body)
+    return wid, rows, (pager[-1] if pager else None)
+
+
+def _bv_date(s: str) -> str | None:
+    m = re.fullmatch(r"(\d{1,2})/(\d{1,2})/(\d{4})", s.strip())
+    if not m or not (1 <= int(m.group(1)) <= 12 and 1 <= int(m.group(2)) <= 31 and 1990 <= int(m.group(3)) <= _dt.date.today().year):
+        return None
+    return f"{m.group(3)}-{int(m.group(1)):02d}-{int(m.group(2)):02d}"
+
+
+def bvgcd_workbook() -> tuple[list[dict], dict]:
+    """The District's 2020–21 workbook: one row per measurement (measurer's name, the owner's name and the well's name
+    dropped at the row; the District's permit id kept only to join the screenshots, never written)."""
+    import openpyxl  # noqa: PLC0415
+    p = _bv_fetch(BVGCD_XLSX["id"], BVGCD_XLSX["name"])
+    wb = openpyxl.load_workbook(p, read_only=True, data_only=True)
+    ws = wb.worksheets[0]
+    rows = list(ws.iter_rows(values_only=True))
+    hdr = [str(h).strip() if h is not None else "" for h in rows[0]]
+    need = {"Mrmt Date", "Permit #", "Aquifer", "County", "Monitoring", "Water Level Depth"}
+    if not need <= set(hdr):
+        raise SystemExit(f"workbook columns changed: {hdr}")
+    out, skipped = [], 0
+    for r in rows[1:]:
+        d = dict(zip(hdr, r))
+        if not d.get("Permit #") or d.get("Water Level Depth") in (None, ""):
+            skipped += 1
+            continue
+        raw_when = d["Mrmt Date"]
+        when = raw_when.date().isoformat() if isinstance(raw_when, _dt.datetime) else raw_when.isoformat() if isinstance(raw_when, _dt.date) else _bv_date(str(raw_when)[:10].replace("-", "/"))
+        try:
+            depth = float(str(d["Water Level Depth"]))
+        except (TypeError, ValueError):
+            skipped += 1
+            continue
+        out.append({"wid": str(d["Permit #"]).strip(), "date": when, "depth": depth, "aquifer": str(d["Aquifer"]).strip(), "county": str(d["County"]).strip(),
+                    "monitoring": str(d["Monitoring"]).strip()})
+    import hashlib  # noqa: PLC0415
+    with open(p, "rb") as fh:
+        blob = fh.read()
+    meta = {"file": BVGCD_XLSX["name"], "url": f"{BVGCD_FILES}?upf=dl&id={BVGCD_XLSX['id']}", "category": BVGCD_XLSX["category"], "bytes": len(blob),
+            "sha256": hashlib.sha256(blob).hexdigest(), "rows": len(out), "rows_skipped": skipped, "columns_as_published": hdr,
+            "dropped_at_the_row": ["Name (the measurer)", "Company (the owner)", "Well Name", "Permit # (kept only to join the screenshots; never written)"]}
+    return out, meta
+
+
+def bvgcd() -> tuple[list[dict], dict]:
+    """The District's own water-level publications, from the file browser on its website: the 2020–21 measurements
+    workbook (628 rows) and the 2022–2025 zips of dashboard screenshots, one per monitoring well, whose measurement table
+    is read by OCR — every OCR'd row that the workbook also holds is checked against it, and the agreement rate is on the
+    record. The District publishes NO POSITION for these wells: county from the workbook, aquifer from the workbook or
+    the folder the District filed the screenshot under. A dashboard table shows one page (about ten rows); a paginated
+    table's later pages are not in the screenshot, and the record says so."""
+    wrows, wmeta = bvgcd_workbook()
+    readings: dict[tuple[str, str], dict] = {}
+    wells: dict[str, dict] = {}
+    for r in wrows:
+        w = wells.setdefault(r["wid"], {"county": None, "aquifer": None, "aquifer_from": None, "monitoring": None, "files": []})
+        w["county"] = w["county"] or r["county"]
+        w["aquifer"] = w["aquifer"] or r["aquifer"]
+        w["aquifer_from"] = w["aquifer_from"] or "the District's workbook"
+        w["monitoring"] = w["monitoring"] or r["monitoring"]
+        readings.setdefault((r["wid"], r["date"]), {"depth": r["depth"], "origin": "workbook", "method": None, "status": None, "source": None})
+    c: dict = {"screenshots": 0, "screenshots_without_a_well_id": 0, "screenshots_without_a_row": 0, "screenshots_paginated": 0, "ocr_rows": 0,
+                            "ocr_rows_with_an_unreadable_date": 0, "ocr_rows_agreeing_with_the_workbook": 0, "ocr_rows_disagreeing_with_the_workbook": [],
+                            "ocr_depths_without_a_decimal_point": 0, "resolved_by_the_workbook": 0, "resolved_by_the_well's_own_range": 0, "dropped_unresolved": 0,
+                            "duplicate_ocr_rows_identical": 0, "duplicate_ocr_rows_conflicting": [], "zips": {}}
+    import zipfile  # noqa: PLC0415
+    import hashlib  # noqa: PLC0415
+    for zid, (year, aquifer, cat) in BVGCD_ZIPS.items():
+        zp = _bv_fetch(zid, f"{year}_{aquifer.replace(' ', '_')}.zip")
+        xdir = os.path.join(BVGCD_RAW, f"x_{zid}")
+        if not os.path.isdir(xdir):
+            with zipfile.ZipFile(zp) as z:
+                z.extractall(xdir)
+        with open(zp, "rb") as fh:
+            zb = fh.read()
+        files = sorted(p for p in (os.path.join(dp, f) for dp, _, fs in os.walk(xdir) for f in fs) if p.lower().endswith((".png", ".jpg", ".jpeg", ".pdf")))
+        zc = {"year": year, "aquifer": aquifer, "category": cat, "bytes": len(zb), "sha256": hashlib.sha256(zb).hexdigest(), "images": len(files), "wells": 0, "rows": 0}
+        for f in files:
+            c["screenshots"] += 1
+            wid, rows, pager = bvgcd_parse_screenshot(bvgcd_ocr_text(f))
+            if not wid and not f.lower().endswith(".pdf"):
+                wid = bvgcd_title_deeper(f)
+                if wid:
+                    c["well_id_taken_from_a_deeper_title_band"] = c.get("well_id_taken_from_a_deeper_title_band", 0) + 1
+            if not wid:
+                fm = re.search(r"([A-Z]{2,5}-\d{1,5})", os.path.basename(f))
+                if fm:
+                    wid = fm.group(1)
+                    c["well_id_taken_from_the_file_name"] = c.get("well_id_taken_from_the_file_name", 0) + 1
+            if not wid:
+                c["screenshots_without_a_well_id"] += 1
+                continue
+            w = wells.setdefault(wid, {"county": None, "aquifer": None, "aquifer_from": None, "monitoring": None, "files": []})
+            if w["aquifer"] is None:
+                w["aquifer"], w["aquifer_from"] = aquifer, "the folder the District filed the screenshot under"
+            w["files"].append({"zip": zid, "year": year, "rows_visible": len(rows), "paginated": bool(pager)})
+            zc["wells"] += 1
+            if pager:
+                c["screenshots_paginated"] += 1
+            if not rows:
+                c["screenshots_without_a_row"] += 1
+            for r in rows:
+                c["ocr_rows"] += 1
+                when = _bv_date(r["date"])
+                if not when:
+                    c["ocr_rows_with_an_unreadable_date"] += 1
+                    continue
+                raw = r["depth"].replace(",", "")
+                held = readings.get((wid, when))
+                if "." in raw:
+                    depth = _num(raw)
+                    if depth is None:
+                        continue
+                else:
+                    c["ocr_depths_without_a_decimal_point"] += 1
+                    if held and held["origin"] == "workbook":
+                        depth = held["depth"]
+                        c["resolved_by_the_workbook"] += 1
+                    else:
+                        others = [v["depth"] for (k, _), v in readings.items() if k == wid and v.get("depth") is not None]
+                        cands = [float(raw) / 100, float(raw) / 10, float(raw)] if raw.isdigit() else []
+                        fit = [x for x in cands if others and min(others) * 0.5 <= x <= max(others) * 1.5] if others else []
+                        if len(fit) == 1:
+                            depth = fit[0]
+                            c["resolved_by_the_well's_own_range"] += 1
+                        else:
+                            c["dropped_unresolved"] += 1
+                            continue
+                zc["rows"] += 1
+                if held:
+                    if held["origin"] == "workbook":
+                        if abs(held["depth"] - depth) < 0.005:
+                            c["ocr_rows_agreeing_with_the_workbook"] += 1
+                        else:
+                            c["ocr_rows_disagreeing_with_the_workbook"].append({"date": when, "workbook_ft": held["depth"], "ocr_ft": depth, "zip": zid})
+                        for k in ("method", "status", "source"):
+                            held[k] = held[k] or r.get(k)
+                    elif abs(held["depth"] - depth) < 0.005:
+                        c["duplicate_ocr_rows_identical"] += 1
+                    else:
+                        # two screenshots read the same well-date differently (an OCR slip in one of them): the value nearer the
+                        # median of the well's OTHER readings is kept, the pair recorded
+                        others = sorted(v["depth"] for (k, dd), v in readings.items() if k == wid and dd != when)
+                        med = others[len(others) // 2] if others else None
+                        keep = held["depth"] if med is None or abs(held["depth"] - med) <= abs(depth - med) else depth
+                        c["duplicate_ocr_rows_conflicting"].append({"date": when, "first_ft": held["depth"], "later_ft": depth, "kept_ft": keep, "zip": zid})
+                        held["depth"] = keep
+                    continue
+                readings[(wid, when)] = {"depth": depth, "origin": f"dashboard screenshot ({year} file)", "method": r.get("method"), "status": r.get("status"), "source": r.get("source")}
+        c["zips"][zid] = zc
+    # the wells, under opaque keys ordered by the District's id (the id itself is never written)
+    wells_out = []
+    years_all: list[int] = []
+    for n, wid in enumerate(sorted(wells), 1):
+        w = wells[wid]
+        rs = sorted(((d, v) for (k, d), v in readings.items() if k == wid), key=lambda x: x[0])
+        if not rs:
+            continue
+        by_year: dict[int, list] = {}
+        for d, v in rs:
+            by_year.setdefault(int(d[:4]), []).append((d, v))
+        series = []
+        for y, lst in sorted(by_year.items()):
+            lv = sorted(v["depth"] for _, v in lst)
+            med = lv[len(lv) // 2] if len(lv) % 2 else round((lv[len(lv) // 2 - 1] + lv[len(lv) // 2]) / 2, 2)
+            methods = sorted({v["method"] for _, v in lst if v.get("method")})
+            series.append({"year": y, "depth_to_water_ft": med, "level_ft_msl": None, "readings": len(lst), "first": lst[0][0], "last": lst[-1][0], "saturated_thickness_ft": None,
+                           "method": ", ".join(methods) if methods else "not stated (the workbook prints no method)", "water_use": None, "remark": None})
+        years_all.extend(by_year)
+        wells_out.append({"district": BVGCD, "state_well_number": None, "key": f"bvgcd-{n:03d}", "id_class_as_the_district_prefixes_it": wid.split("-")[0] if "-" in wid else wid[:4],
+                          "county": w["county"], "county_from": "the District's workbook" if w["county"] else None,
+                          "aquifer": w["aquifer"], "aquifer_from": w["aquifer_from"], "lat": None, "lon": None,
+                          "coordinates": "none published — the District's workbook and dashboard screenshots carry no position",
+                          "altitude_ft": None, "base_of_aquifer_depth_ft": None, "measuring_point_ft": None, "well_depth_ft": None,
+                          "monitoring_as_filed": {"Yes": "monitoring network", "DFC": "DFC monitoring well"}.get(w["monitoring"] or "", w["monitoring"]),
+                          "series_kind": "field readings", "series": series,
+                          "measurements": [{"date": d, "depth_to_water_ft": v["depth"], "method": v.get("method"), "pumping_status": v.get("status"), "measured_by": v.get("source"), "from": v["origin"]} for d, v in rs],
+                          "screenshots": w["files"] or None})
+    counties = sorted({w["county"] for w in wells_out if w["county"]})
+    meta = {"service": f"{BVGCD_FILES} → the District's own file browser: the 2020–21 measurements workbook and the 2022–2025 per-aquifer zips of dashboard screenshots",
+            "workbook": wmeta, "screenshots": {k: v for k, v in c.items()},
+            "wells": len(wells_out), "wells_in_the_workbook": sum(1 for w in wells_out if w["county"]), "wells_only_in_screenshots": sum(1 for w in wells_out if not w["county"]),
+            "wells_dfc_monitoring": sum(1 for w in wells_out if w["monitoring_as_filed"] == "DFC monitoring well"),
+            "readings": sum(len(w["series"]) for w in wells_out), "measurements": sum(len(w["measurements"]) for w in wells_out),
+            "years": [min(years_all), max(years_all)] if years_all else None, "counties": counties,
+            "by_aquifer": {a: sum(1 for w in wells_out if w["aquifer"] == a) for a in sorted({w["aquifer"] for w in wells_out if w["aquifer"]})},
+            "positions": "none — the District publishes no coordinates for these wells; the rows reach a parcel only through the county roll-up",
+            "public_evidence": "the District's own website (brazosvalleygcd.org) serves the files from its File Browser; read without login",
+            "dropped_fields": ["Name (the measurer)", "Company (the owner)", "Well Name", "Permit # / the dashboard's well id (an opaque key stands in)", "staff names in Measurement Source (the class is kept)"],
+            "measurement": "depth to water in feet as the District files it ('Water Level Depth' in the workbook; 'Final Depth to Water Feet' / 'Depth to Water (ft)' on the dashboard); a year row is the median of the year's dated readings with the count; every dated reading is kept under measurements",
+            "ocr": "the dashboard tables are read by tesseract from the District's screenshots; every OCR'd row the workbook also holds is checked against it (see screenshots.ocr_rows_agreeing_with_the_workbook); a depth OCR'd without its decimal point is resolved by the workbook or by the well's own range, else dropped and counted; a paginated table's later pages are not in the screenshot"}
+    return wells_out, meta
+
+
 def build(only: str | None = None) -> dict:
     wells, parts = [], {}
     held = {}
@@ -981,6 +1306,13 @@ def build(only: str | None = None) -> dict:
     elif held:
         wells.extend(x for x in held["wells"] if x["district"].startswith("Headwaters"))
         parts.update({k: v for k, v in held["meta"]["sources"].items() if k.startswith("hgcd")})
+    if not only or only == "bvgcd":
+        w, m = bvgcd()
+        wells.extend(w)
+        parts["bvgcd_water_levels"] = m
+    elif held:
+        wells.extend(x for x in held["wells"] if x["district"].startswith("Brazos Valley"))
+        parts.update({k: v for k, v in held["meta"]["sources"].items() if k.startswith("bvgcd")})
     # County × aquifer roll-up of the change over each well's own span.
     roll: dict[str, dict] = {}
     for w in wells:
@@ -1004,19 +1336,19 @@ def build(only: str | None = None) -> dict:
     rollup.sort(key=lambda r: (r["district"], r["county"] or "", r["aquifer"]))
     meta = {"version": "district-water-levels-1", "built": _dt.date.today().isoformat(), "retrieved": _dt.date.today().isoformat(),
             "sources": parts, "wells": len(wells), "districts": sorted({w["district"] for w in wells}),
-            "series_note": "HPWD, SPUWCD and PGCD rows are one reading a year (HPWD's in winter, its years before 2016 from the history table behind its public map, marked as such; PGCD states no month); Middle Pecos rows are a calendar year's median of near-daily telemetry, with the count and dates; Mid-East Texas rows are dated field readings (most wells one, filed by the driller at completion), a year's median where a year has several, with the measurer and method words; Hickory rows are one reading a year from the District's own layers (spring or fall, the method not stated); Headwaters rows are the year's median of the District's monthly static levels from its history sheets (readings counted, depth from the sheet's surface elevation) with the current month from its monthly table",
+            "series_note": "HPWD, SPUWCD and PGCD rows are one reading a year (HPWD's in winter, its years before 2016 from the history table behind its public map, marked as such; PGCD states no month); Middle Pecos rows are a calendar year's median of near-daily telemetry, with the count and dates; Mid-East Texas rows are dated field readings (most wells one, filed by the driller at completion), a year's median where a year has several, with the measurer and method words; Hickory rows are one reading a year from the District's own layers (spring or fall, the method not stated); Headwaters rows are the year's median of the District's monthly static levels from its history sheets (readings counted, depth from the sheet's surface elevation) with the current month from its monthly table; Brazos Valley rows are a year's median of the District's dated field readings from its 2020–21 workbook and its 2022–2025 dashboard screenshots (OCR'd, checked against the workbook), every dated reading kept under measurements, no position published",
             "readings": sum(len(w["series"]) for w in wells),
             "is_not": "a measured water level at one well on one day a year — not a yield, not pumping, not a permit, and a change at a "
                       "well is not a change at any parcel; the county roll-up is a median over the District's own wells",
-            "retention": "state well numbers are TWDB's public keys and are kept; district well ids, permit numbers, owners and comment "
-                         "fields are dropped at the row",
-            "access": "public ArcGIS REST services, a public item and the PDFs a district's own website links, read without login; counts checked against the service's own count where one is served"}
+            "retention": "state well numbers are TWDB's public keys and are kept; district well ids, permit numbers, owners, measurers' names and comment "
+                         "fields are dropped at the row (Brazos Valley's wells stand under opaque keys)",
+            "access": "public ArcGIS REST services, a public item, and the PDFs, workbook and screenshot zips a district's own website links, read without login; counts checked against the service's own count where one is served"}
     return {"meta": meta, "rollup": rollup, "wells": wells}
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--only", choices=["hpwd", "spuwcd", "mpgcd", "pgcd", "metgcd", "hickory", "hgcd"])
+    ap.add_argument("--only", choices=["hpwd", "spuwcd", "mpgcd", "pgcd", "metgcd", "hickory", "hgcd", "bvgcd"])
     ap.add_argument("--out", default=OUT)
     a = ap.parse_args()
     d = build(a.only)

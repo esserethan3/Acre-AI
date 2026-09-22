@@ -9771,6 +9771,66 @@ if os.path.exists(_dlh):
           and "telemetered" not in _dlgc and _dlgc.endswith("not the water table under this parcel, not a yield and not a pumping figure"),
           f"  a Kerr County point: the nearest Edwards well's earliest and latest year medians, the current month's method, the county's Edwards roll-up, and what a median is not: {_dlgc[:260]}")
 
+    # Batch 21: Brazos Valley GCD's own water-level publications — the 2020–21 workbook and the 2022–2025 dashboard screenshots (OCR'd, checked against the workbook), no positions.
+    import sitelines as _sl21                                                 # noqa: E402
+    _bvs = _dlhd["meta"]["sources"].get("bvgcd_water_levels") or {}
+    _bvw = [w for w in _dlhd["wells"] if w["district"].startswith("Brazos Valley")]
+    _bvk = set()
+    for w in _bvw:
+        _bvk.update(w.keys())
+    check(_bvs and _bvs["wells"] == len(_bvw) == 221 and _bvs["wells_in_the_workbook"] == 157 and _bvs["wells_only_in_screenshots"] == 64 and _bvs["workbook"]["rows"] == 628 and _bvs["workbook"]["rows_skipped"] == 0
+          and _bvs["counties"] == ["Brazos", "Falls", "Limestone", "Robertson"] and len(_bvs["by_aquifer"]) == 8 and _bvs["by_aquifer"]["Simsboro"] == 82 and _bvs["wells_dfc_monitoring"] == 50
+          and _bvs["years"] == [1992, 2025] and _bvs["measurements"] == sum(len(w["measurements"]) for w in _bvw) > 3400 and _bvs["readings"] == sum(len(w["series"]) for w in _bvw) > 1300
+          and "brazosvalleygcd.org" in _bvs["public_evidence"] and _bvs["workbook"]["sha256"] and _bvs["workbook"]["bytes"] == 45991,
+          f"Brazos Valley GCD: 221 wells (157 in the 2020–21 workbook, 64 only in screenshots), 8 aquifers over 4 counties, 50 DFC monitoring wells, dated readings 1992–2025: {_bvs.get('wells')} wells, {_bvs.get('measurements')} readings")
+    _bvc = _bvs["screenshots"]
+    check(_bvc["screenshots"] == 783 and len(_bvc["zips"]) == 32 and all(z["images"] >= z["wells"] and z["sha256"] for z in _bvc["zips"].values()) and _bvc["ocr_rows_disagreeing_with_the_workbook"] == []
+          and _bvc["ocr_rows_agreeing_with_the_workbook"] > 1200 and _bvc["dropped_unresolved"] <= 2 and _bvc["screenshots_without_a_well_id"] <= 2 and _bvc["screenshots_paginated"] > 200
+          and _bvc["ocr_depths_without_a_decimal_point"] == _bvc["resolved_by_the_workbook"] + _bvc["resolved_by_the_well's_own_range"] + _bvc["dropped_unresolved"]
+          and all(c["kept_ft"] in (c["first_ft"], c["later_ft"]) for c in _bvc["duplicate_ocr_rows_conflicting"]) and _bvc["well_id_taken_from_a_deeper_title_band"] >= 20,
+          f"  783 screenshots from 32 zips: every OCR'd row the workbook also holds agrees with it ({_bvc['ocr_rows_agreeing_with_the_workbook']} rows, 0 disagreements); depths read without a decimal point resolved by the workbook or the well's own range, else dropped and counted; conflicting duplicate reads recorded with the value kept")
+    check(all(w["lat"] is None and w["lon"] is None and w["state_well_number"] is None and w["key"].startswith("bvgcd-") and w["series_kind"] == "field readings" and w["coordinates"].startswith("none published") for w in _bvw)
+          and not _bvk & {"name", "owner", "company", "well_name", "permit", "permit_number", "district_well_id", "measurer"}
+          and not _re.search(r"BV[A-Z]{1,2}-\d{4}|FCMW-\d|LCMW-\d|Varisco|Haas|Crabtree|Wilganowski|Robertson County WSC", json.dumps(_bvw))
+          and all(w["county"] is None or w["county"] in ("Brazos", "Falls", "Limestone", "Robertson") for w in _bvw) and sum(1 for w in _bvw if w["county"] is None) == 64
+          and all(w["aquifer_from"] in ("the District's workbook", "the folder the District filed the screenshot under") for w in _bvw)
+          and all(len({r["year"] for r in w["series"]}) == len(w["series"]) for w in _bvw)
+          and all(m["depth_to_water_ft"] > 0 and (m["from"] == "workbook" or m["from"].startswith("dashboard screenshot")) and _re.fullmatch(r"\d{4}-\d{2}-\d{2}", m["date"]) for w in _bvw for m in w["measurements"])
+          and all(m["measured_by"] in (None, "the District's staff", "other (as the dashboard prints it)", "not stated") or " - " not in m["measured_by"] for w in _bvw for m in w["measurements"]),
+          "  every Brazos Valley well stands under an opaque key with no position, no state well number, no owner, measurer, well name or district id; a year row per year; every dated reading kept with its origin")
+    _bvx = [w for w in _bvw if any(m["date"] == "2020-10-22" and abs(m["depth_to_water_ft"] - 77.15) < 0.01 for m in w["measurements"])]
+    check(len(_bvx) == 1 and _bvx[0]["county"] == "Brazos" and _bvx[0]["aquifer"] == "Carrizo" and _bvx[0]["monitoring_as_filed"] == "DFC monitoring well"
+          and any(m["date"] == "2021-03-18" and abs(m["depth_to_water_ft"] - 77.68) < 0.01 and m["from"] == "workbook" for m in _bvx[0]["measurements"])
+          and any(m["date"] == "2006-05-15" and abs(m["depth_to_water_ft"] - 83.7) < 0.01 and m["from"].startswith("dashboard") for m in _bvx[0]["measurements"])
+          and any(m["date"] == "2022-02-23" and abs(m["depth_to_water_ft"] - 94.89) < 0.01 and m["method"] == "steel tape" and m["measured_by"] == "the District's staff" and m["pumping_status"] == "Static" for m in _bvx[0]["measurements"])
+          and next(r for r in _bvx[0]["series"] if r["year"] == 2017)["readings"] == 2 and next(r for r in _bvx[0]["series"] if r["year"] == 2017)["depth_to_water_ft"] == 107.47,
+          "  one DFC well re-found from the workbook (77.15 ft on 2020-10-22, 77.68 on 2021-03-18) carries its 2006 and 2022 dashboard readings with method, measurer class and pumping status, and a year row that is the year's median with the count")
+    _bvr = [r for r in _dlhd["rollup"] if r["district"].startswith("Brazos Valley")]
+    _bvrs = next((r for r in _bvr if r["county"] == "Robertson" and r["aquifer"] == "Simsboro"), None)
+    check(len(_bvr) == 21 and _bvrs and _bvrs["wells"] == 35 and _bvrs["span"] == "2005–2025" and _bvrs["wells_deeper"] + _bvrs["wells_shallower"] <= 35 and sum(1 for r in _bvr if r["county"] is None) == 6,
+          f"  21 county × aquifer roll-ups, Robertson County's Simsboro network the largest (35 wells 2005–2025); wells the screenshots alone list roll up without a county: {[(r['county'], r['aquifer'], r['wells']) for r in _bvr][:6]}")
+    _bvcl = _dlv.county_clause("BRAZOS VALLEY GCD", "Robertson", "Carrizo-Wilcox")
+    check(_bvcl.startswith("; Brazos Valley GCD's own monitoring-well measurements — its 2020–21 workbook and its 2022–2025 dashboard screenshots (") and "dated readings at 221 wells, 1992–2025" in _bvcl
+          and "in Robertson County: for the aquifer mapped here (Carrizo-Wilcox, whose formations the District files separately): " in _bvcl and "35 Simsboro wells measured 2005–2025, median change +10.7 ft of depth to water" in _bvcl
+          and "other aquifers the District measures in the county: " in _bvcl and "The District publishes no position for these wells, so this is the county's roll-up over its own network, not a reading at any well near this parcel" in _bvcl
+          and _dlv.county_clause("Brazos Valley Groundwater Conservation District", "Brazos County", "Sparta").count("Sparta") >= 1 and _dlv.county_clause("HEADWATERS GCD", "Kerr", "Trinity") == ""
+          and _dlv.county_clause("BRAZOS VALLEY GCD", "Milam", "Simsboro") == "" and _dlv.county_clause(None, "Robertson", None) == "" and _dlv.county_clause("BRAZOS VALLEY GCD", None, "Simsboro") == "",
+          "  the county clause: the parcel's Carrizo-Wilcox first as the District's four formations, then the county's other aquifers, and what a roll-up over unplaced wells is not; nothing for a district with located wells, a county outside the District, or no district")
+    _bvl = _sl21.usgs_groundwater_line({"location.lat": 31.05, "location.lon": -96.6, "parcel.county": "Robertson", "parcel.gcd": "Brazos Valley Groundwater Conservation District", "parcel.major_aquifer": "Carrizo-Wilcox"}) or ""
+    check("; Brazos Valley GCD's own monitoring-well measurements" in _bvl and "35 Simsboro wells" in _bvl, "  the groundwater line for a Robertson County parcel carries the District's county roll-up after the nearest located wells")
+    _bvt = ("Water Levels for Well: BVXX-0001\n----\nMeasurement Date | Measurement Method Measurement Source Pumping Status Final Depth To Water Feet Half Mile Wells Exist\n"
+            "12/21/2022 Steel Tape BVGCD Staff - A Name Static < 24 hrs 145.47 false\n5/15/2006 Unknown Other (see notes) Static 83.7 false\n"
+            "Reading Date | Depth to Water (ft) Method Measurement Source Pumping Status\n(4 04/03/2024 348.63 Air Line BVGCD - Some One Static < 24 hrs\n(4 10/19/2023 371.73 E-Line BVGCD Staff - Some One Static\n1 2\n")
+    _bvp = _bdwl.bvgcd_parse_screenshot(_bvt)
+    check(_bvp[0] == "BVXX-0001" and len(_bvp[1]) == 4 and _bvp[1][0]["layout"] == "2022" and _bvp[1][0]["method"] == "steel tape" and _bvp[1][0]["source"] == "the District's staff" and _bvp[1][0]["status"] == "Static < 24 hrs"
+          and _bvp[1][0]["depth"] == "145.47" and _bvp[1][0]["half_mile_wells_exist"] is False and _bvp[1][1]["source"].startswith("other") and _bvp[1][1]["method"].startswith("unknown")
+          and _bvp[1][2]["layout"] == "2024" and _bvp[1][2]["method"] == "air line" and _bvp[1][2]["depth"] == "348.63" and _bvp[1][3]["method"] == "electric line" and _bvp[2] == "1 2"
+          and "Name" not in json.dumps(_bvp[1]) and "Some One" not in json.dumps(_bvp[1]) and _bdwl._bv_date("13/40/2020") is None and _bdwl._bv_date("2/23/2022") == "2022-02-23",
+          "  the screenshot parser on fixture text: both dashboard layouts, a status with '< 24 hrs', the edit-icon glyph before a row, the method words, the staff name dropped, the pager, an impossible date refused")
+    check(_dlhd["meta"]["wells"] == len(_dlhd["wells"]) == 7110 and _dlhd["meta"]["readings"] == sum(len(w["series"]) for w in _dlhd["wells"]) and len(_dlhd["rollup"]) == 129 and "Brazos Valley" in _dlhd["meta"]["series_note"]
+          and "opaque keys" in _dlhd["meta"]["retention"],
+          f"  the levels store: 7,110 wells across nine sources, {_dlhd['meta']['readings']:,} year rows, 129 roll-ups; the series note and retention name the new source")
+
 # ---------------------------------------------------------------- district well registers and monitoring networks: three publications named for what they are
 print("\ndistrict well registers: Middle Pecos's own register decoded by its own layers, a consultant's subset and a DRAFT network named as such, owners dropped, confidential rows counted")
 import districtregisters as _drg

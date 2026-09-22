@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import functools
 import json
+import re
 import math
 import os
 
@@ -80,6 +81,67 @@ def rollup(district: str, county, aquifer) -> dict | None:
         if r["district"] == district and _k(r.get("county")) == _k(county) and _k(r["aquifer"]) == _k(str(aquifer or "").split(" (")[0]):
             return r
     return None
+
+
+def _norm_district(name) -> str:
+    n = re.sub(r"\s+", " ", str(name or "")).strip().upper()
+    n = n.replace("GROUNDWATER CONSERVATION DISTRICT", "GCD").replace("UNDERGROUND WATER CONSERVATION DISTRICT", "UWCD")
+    return re.sub(r"[^A-Z0-9 ]", "", n)
+
+
+def county_rollups(gcd, county) -> list[dict]:
+    """The county × aquifer roll-ups of the district under the parcel, for a district whose published wells carry NO
+    position (Brazos Valley GCD): matched by the district's name under any spelling and the parcel's county."""
+    d = _load()
+    if not d or not gcd or not county:
+        return []
+    key = _norm_district(gcd)
+    cty = re.sub(r"\s+county$", "", str(county).strip(), flags=re.I).lower()
+    out = []
+    for r in d.get("rollup") or []:
+        if _norm_district(r["district"]) != key or (r.get("county") or "").lower() != cty:
+            continue
+        if any(w.get("lat") is not None for w in d.get("wells", []) if w["district"] == r["district"]):
+            continue  # a district with located wells is rendered through the nearest well, not here
+        out.append(r)
+    return out
+
+
+def county_clause(gcd, county, aquifer=None) -> str:
+    """For a district that publishes its measurements without positions: the county's roll-up for the aquifer mapped under
+    the parcel first, then the county's other aquifers — the District's own wells somewhere in the county, never one near
+    the parcel."""
+    rs = county_rollups(gcd, county)
+    if not rs:
+        return ""
+    d = _load()
+    dist = rs[0]["district"]
+    src = (d.get("meta", {}).get("sources", {}) or {}).get("bvgcd_water_levels") or {}
+    short = "Brazos Valley GCD" if dist.startswith("Brazos Valley") else dist
+    cty = re.sub(r"\s+county$", "", str(county).strip(), flags=re.I)
+    aq = (str(aquifer or "").split(" (")[0]).strip().lower()
+    # the District files its wells by formation; a parcel is stamped with TWDB's aquifer name — the members of the system
+    units = {"carrizo-wilcox": {"carrizo", "simsboro", "calvert bluff", "hooper"}, "carrizo wilcox": {"carrizo", "simsboro", "calvert bluff", "hooper"},
+             "queen city": {"queen city"}, "sparta": {"sparta"}, "yegua-jackson": {"yegua-jackson"}, "yegua jackson": {"yegua-jackson"},
+             "brazos river alluvium": {"brazos river alluvium"}}.get(aq, {aq} if aq else set())
+    mine = [r for r in rs if r["aquifer"].lower() in units]
+    others = [r for r in rs if r not in mine]
+
+    def one(r, lead=""):
+        ch = r["median_change_in_depth_to_water_ft"]
+        return (f"{lead}{r['wells']} {r['aquifer']} well{'s' if r['wells'] != 1 else ''} measured {r['span']}, median change "
+                f"{'+' if ch > 0 else ''}{ch:.1f} ft of depth to water ({r['wells_deeper']} deeper, {r['wells_shallower']} shallower)")
+    bits = []
+    if mine:
+        bits.append("for the aquifer mapped here" + (f" ({aquifer}, whose formations the District files separately)" if len(mine) > 1 else "") + ": " + "; ".join(one(r) for r in mine))
+    if others:
+        bits.append(("other aquifers the District measures in the county: " if mine else "") + "; ".join(one(r) for r in others[:6]))
+    yrs = src.get("years") or []
+    period = f"{yrs[0]}–{yrs[1]}" if len(yrs) == 2 else "the years it publishes"
+    return (f"; {short}'s own monitoring-well measurements — its 2020–21 workbook and its 2022–2025 dashboard screenshots ({src.get('measurements', 0):,} dated readings at "
+            f"{src.get('wells', 0)} wells, {period}; read {meta().get('retrieved')}) — in {cty} County: " + " · ".join(bits)
+            + ". The District publishes no position for these wells, so this is the county's roll-up over its own network, not a reading at any well near this parcel; "
+              "a year's figure is the median of the District's dated readings, and a change in depth to water is not the water table under this parcel, not a yield and not a pumping figure")
 
 
 def clause(lat, lon) -> str:

@@ -9937,27 +9937,27 @@ if os.path.exists(_dlh):
     import build_district_production as _bdp25
     with open(os.path.join(_REPO, "data", "water", "district_rainfall.json"), encoding="utf-8") as _fh25:
         _drd = json.load(_fh25)
-    _drt = _drd["tables"][0]
+    _drt = next(t for t in _drd["tables"] if t["key"] == "ccgcd_kendall")
     _drs = _drt["stats"]
     _dry = {y["year"]: y for y in _drt["years"]}
-    check(_drd["meta"]["tables"] == len(_drd["tables"]) == 1 and _drt["key"] == "ccgcd_kendall" and _drt["county"] == "Kendall" and _drt["district"].startswith("Cow Creek") and len(_drt["years"]) == 134
+    check(_drd["meta"]["tables"] == len(_drd["tables"]) == 5 and _drt["kind"] == "csv" and _drt["county"] == "Kendall" and _drt["district"].startswith("Cow Creek") and len(_drt["years"]) == 134
           and _drs["complete_years"] == 133 and _drs["complete_span"] == [1893, 2025] and _drs["median_annual_in"] == 32.43 and _drs["driest_year"] == [1954, 10.29] and _drs["wettest_year"] == [1992, 64.17]
           and _drs["latest_complete_year"] == 2025 and _drs["latest_complete_year_annual_in"] == 29.55 and _drs["years_whose_printed_annual_differs_from_their_months"] == [1992] and _drs["incomplete_years"] == [[2026, 8]]
           and _drt["months_by_source"] == {"nws_boerne": {"months": 1421, "from": "1893-01", "to": "2011-05"}, "cocorahs_kendall_mean": {"months": 183, "from": "2011-06", "to": "2026-08"}}
           and _dry[1992]["annual_as_printed"] == 64.17 and _dry[1992]["annual_from_months"] == 63.67 and _dry[1992]["annual_differs_from_months"] is True
           and _dry[2026]["months_in"][8:] == [None] * 4 and _dry[2026]["complete"] is False and _dry[2026]["annual_from_months"] == 30.67 and _dry[2011]["source_by_month"][4:6] == ["nws_boerne", "cocorahs_kendall_mean"]
-          and _drt["average_row_check"]["printed_annual"] == 33.32 == _drt["average_row_check"]["mean_of_all_printed_annuals_including_incomplete_years"] and _drt["average_row_check"]["mean_over_complete_years"] == 33.34
-          and len(_drt["notes_as_printed"]) == 2 and _drt["csv_sha256"] and "never zero" in _drd["meta"]["what_a_value_is"] and _drd["meta"]["retention"].startswith("none needed"),
+          and _drt["average_row_check"]["printed_annual"] == 33.32 == _drt["average_row_check"]["mean_of_all_printed_annuals_including_incomplete_years"] and _drt["average_row_check"]["mean_over_usable_years"] == 33.34
+          and len(_drt["notes_as_printed"]) == 2 and _drt["files"]["csv"]["sha256"] and _drt["files"]["pdf"]["sha256"] and "never zero" in _drd["meta"]["what_a_value_is"] and _drd["meta"]["retention"].startswith("none needed"),
           "the district rainfall store: Cow Creek GCD's Kendall County table — 134 years, 133 complete 1893–2025, the NWS station's 1,421 months to May 2011 and the CoCoRaHS county average's 183 from June 2011, 1992's printed annual kept beside its months, 2026 eight months and not complete, the District's 'Average' row explained")
     _drc = _drf.clause("Kendall")
-    check(_drc.startswith("; Cow Creek Groundwater Conservation District's own rainfall table for Kendall County (the 'Rainfall Data' CSV its website publishes, read ")
+    check(_drc.startswith("; Cow Creek GCD's own rainfall table for Kendall County (the 'Rainfall Data' CSV its website publishes, read ")
           and "one National Weather Service cooperative station at Boerne (station index 41-0902-06), monthly totals (January 1893 to May 2011) and then the average of the CoCoRaHS volunteer rain stations in Kendall County" in _drc
-          and "2025 totalled 29.55 in against a median of 32.43 in over 133 complete years (1893–2025)" in _drc and "the driest year on the table 1954 (10.29 in) and the wettest 1992 (64.17 in)" in _drc
+          and "2025 totalled 29.55 in against a median of 32.43 in over 133 usable years (1893–2025 across both sources)" in _drc and "the driest year on the table 1954 (10.29 in) and the wettest 1992 (64.17 in)" in _drc
           and "2026 holds 8 months so far, 30.67 in (a partial year, not an annual total)" in _drc and "printed annual for 1992 differs" in _drc and _drc.endswith("not rain at this parcel, not a recharge estimate and nothing about water under it")
           and _drf.clause("Kerr") == "" and _drf.clause(None) == "" and _drf.clause("KENDALL COUNTY") == _drc,
           f"  the Kendall County clause names both sources by period, the last complete year against the median, the extremes and the partial year; Kerr gets nothing: {_drc[:110]}")
     _drl = _slg.rainfall_line({"location.lat": 29.79, "location.lon": -98.73, "parcel.county": "Kendall"})
-    check(_drl is None or ("Cow Creek Groundwater Conservation District's own rainfall table" in _drl and _drl.index("1981–2010 normal") < _drl.index("Cow Creek")),
+    check(_drl is None or ("Cow Creek GCD's own rainfall table" in _drl and _drl.index("1981–2010 normal") < _drl.index("Cow Creek")),
           "  the rainfall line carries the District's table after the normals where the normals render (the normals shapefile decides whether the line renders at all)")
     _drp = _bdr.parse_table(",Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec,Annual\n2010,1,2,3,4,5,6,7,8,9,10,11,12,78.5\n2011,1,2,3,4,5,6,7,8,9,10,11,12,78\n2012,1,2,3,,5,6,7,8,,,,,32\nAverage,1,2,3,4,5,6,7,8,9,10,11,12,78\n,,,,,,,,,,,,,\nA note.,,,,,,,,,,,,,\n", _drt["sources"])
     check([y["year"] for y in _drp["years"]] == [2010, 2011, 2012] and _drp["years"][0]["annual_differs_from_months"] is True and _drp["years"][1]["annual_differs_from_months"] is False and _drp["years"][2]["months_present"] == 7
@@ -9981,6 +9981,65 @@ if os.path.exists(_dlh):
     check(_ccf == {"as_of": "October 1, 2025", "as_of_year": 2025, "permitted_wells": 127, "permitted_af": 4378.09, "share_pct_as_printed": 34.56, "production_af": 1513.08, "prior_years": [(2024, 1400.02), (2023, 1625.01)]}
           and _bdp25.cow_creek_figures("Spacing Requirements\nAs of October 1, 2025, the District requires") is None,
           "  cow_creek_figures on the report's own sentences: the as-of date, the permit count, the permitted total, the share, the production and the prior years; nothing without the heading")
+    # Batch 26: three more districts' own rainfall tables — Hickory UWCD (McCulloch, San Saba), South Plains UWCD (Terry), Glasscock GCD — two PDF layouts.
+    _drk = {t["key"]: t for t in _drd["tables"]}
+    _drm, _drss, _drtt, _drg = _drk["hickory_mcculloch"], _drk["hickory_san_saba"], _drk["spuwcd_terry"], _drk["glasscock"]
+    check(set(_drk) == {"ccgcd_kendall", "hickory_mcculloch", "hickory_san_saba", "spuwcd_terry", "glasscock"} and _drd["meta"]["counties"] == ["Glasscock", "Kendall", "McCulloch", "San Saba", "Terry"] and len(_drd["meta"]["districts"]) == 4
+          and _drm["stats"]["years_printed"] == _drm["stats"]["usable_years"] == 137 and _drm["stats"]["usable_span"] == [1888, 2025] and _drm["stats"]["median_annual_in"] == 25.47 and _drm["stats"]["driest_year"] == [1954, 8.67] and _drm["stats"]["wettest_year"] == [1971, 46.53]
+          and _drm["stats"]["trace_months"] == 17 and _drm["summary_rows_as_printed"]["Average"]["annual"] == 25.68 and _drm["summary_rows_as_printed"]["Minimum"]["annual"] == 8.67 and _drm["title_as_printed"].startswith("Rainfall Records for McCulloch County")
+          and _drss["stats"]["usable_years"] == 108 and _drss["stats"]["usable_span"] == [1917, 2024] and _drss["stats"]["median_annual_in"] == 26.32 and _drss["stats"]["driest_year"] == [1921, 6.17] and _drss["stats"]["trace_months"] == 1
+          and all(t["months_by_source"] == {"district_table": {"months": 12 * t["stats"]["usable_years"], "from": f"{t['stats']['usable_span'][0]}-01", "to": f"{t['stats']['usable_span'][1]}-12"}} for t in (_drm, _drss)),
+          "Hickory UWCD's two county tables: McCulloch 137 years 1888–2025 (17 months printed 'Trace', the District's own Average and Minimum rows kept as printed) and San Saba 108 years 1917–2024, every month under the District's one unnamed source")
+    _dr94 = next(y for y in _drm["years"] if y["year"] == 1894)
+    _dr22 = next(y for y in _drtt["years"] if y["year"] == 1922)
+    _dr16 = next(y for y in _drtt["years"] if y["year"] == 1916)
+    check(_dr94["months_in"][10] == 0.0 and _dr94["trace_months"] == [10] and _dr94["complete"] is True and _dr94["annual_as_printed"] == 20.9
+          and _drtt["stats"]["years_printed"] == 110 and _drtt["stats"]["usable_years"] == 109 and _drtt["stats"]["usable_span"] == [1916, 2025] and _drtt["stats"]["median_annual_in"] == 16.72 and _drtt["stats"]["driest_year"] == [2011, 4.84] and _drtt["stats"]["wettest_year"] == [2004, 37.35]
+          and _dr22["note_as_printed"] == "NO RECORD AVAILABLE FOR 1922" and _dr22["months_in"] == [None] * 12 and _dr22["usable"] is False and _drtt["stats"]["years_with_a_note_instead_of_figures"] == [[1922, "NO RECORD AVAILABLE FOR 1922"]]
+          and _dr16["trace_months"] == [1] and _dr16["months_in"][1] == 0.0 and _drtt["stats"]["trace_months"] == 14 and _drtt["stats"]["years_whose_printed_annual_differs_from_their_months"] == [2022, 2023]
+          and _drtt["title_as_printed"] == "Rainfall Record--Brownfield, TX" and _drtt["sources"][0]["as_printed"] == "Source: National Weather Service" and _drtt["files"]["pdf"]["sha256"],
+          "  a trace is 0.00 in and listed, never a blank (McCulloch November 1894; Brownfield February 1916); South Plains' 1922 is a note row with no figures and not usable; its 2022 and 2023 printed annuals differ from their months; the NWS source as the District's header says")
+    _dr13 = [y for y in _drg["years"] if y["year"] == 2013]
+    _dr98 = [y for y in _drg["years"] if y["year"] == 1998]
+    _dr12 = next(y for y in _drg["years"] if y["year"] == 1912)
+    check(_drg["kind"] == "pdf_split_columns" and _drg["parse_checks"]["rows_without_a_right_half"] == 0 and [(p["left_rows"], p["right_rows"]) for p in _drg["parse_checks"]["page_pairs"]] == [(45, 45), (45, 45), (23, 21)]
+          and _drg["stats"]["years_printed"] == 110 and _drg["stats"]["usable_years"] == 90 and _drg["stats"]["usable_span"] == [1913, 2017] and _drg["stats"]["median_annual_in"] == 14.01 and _drg["stats"]["driest_year"] == [1917, 4.76] and _drg["stats"]["wettest_year"] == [1914, 28.28]
+          and _drg["months_by_source"] == {"single_record": {"months": 1012, "from": "1912-10", "to": "1998-12"}, "district_gauge_network_mean": {"months": 275, "from": "1996-01", "to": "2018-11"}}
+          and _dr12["months_in"][:9] == [None] * 9 and _dr12["months_in"][9:] == [1.05, 1.36, 0.84] and _dr12["annual_as_printed"] == 3.25 and _dr12["complete"] is False
+          and len(_dr98) == 2 and _dr98[0].get("marker_as_printed") is None and _dr98[0]["source_by_month"] == ["single_record"] * 12 and _dr98[1]["marker_as_printed"] == "*" and _dr98[1]["source_by_month"] == ["district_gauge_network_mean"] * 12
+          and _dr98[0]["annual_as_printed"] == 6.44 and _dr98[1]["annual_as_printed"] == 8.32 and _drg["stats"]["years_printed_twice"] == [1996, 1997, 1998]
+          and len(_dr13) == 1 and _dr13[0]["months_in"][4] == 2021.0 and _dr13[0]["implausible_months"] == [4] and _dr13[0]["usable"] is False and _dr13[0]["complete"] is True and _drg["stats"]["implausible_values"] == [[2013, "May", 2021.0]]
+          and next(y for y in _drg["years"] if y["year"] == 1955)["months_in"][1] is None and _drg["stats"]["by_source"]["single_record"]["usable_years"] == 72 and _drg["stats"]["by_source"]["district_gauge_network_mean"]["usable_years"] == 21
+          and "*AVERAGE RAINFALL FROM DISTRICT RAIN GAUGE NETWORK" in _drg["notes_as_printed"] and "NO RAIN DATA FOR BLANK AREAS" in _drg["notes_as_printed"],
+          "  Glasscock's split table: every row's right half found at the same height, 1912's three months and 1955's blank February null, 1996–1998 printed twice (a single record and the starred network average, each under its own source), May 2013's '2021' kept as printed and the year left out as implausible, the network's 21 usable years beside the single record's 72")
+    _drct = _drf.clause("Terry")
+    _drcg = _drf.clause("Glasscock")
+    check(_drct.startswith("; South Plains UWCD's own rainfall table for Terry County (the 'Historic Rainfall Data' PDF its website publishes, headed 'Rainfall Record--Brownfield, TX', read ")
+          and "runs 1916–2025 from the National Weather Service's record at Brownfield, as the District's own header says; 'T' marks a trace (January 1916 to December 2025)" in _drct
+          and "2025 totalled 12.80 in against a median of 16.72 in over 109 usable years (1916–2025)" in _drct and "1 year printed with a note instead of figures (1922: 'NO RECORD AVAILABLE FOR 1922'); 14 months printed as a trace (rain too little to measure, counted as 0.00 in)" in _drct
+          and "the District's printed annual for 2022, 2023 differs" in _drct and " across both sources" not in _drct
+          and _drcg.startswith("; Glasscock GCD's own rainfall table for Glasscock County (the 'Historical rainfall Data 1912-2018' PDF its website publishes, read ") and "and then the average of the District's own rain-gauge network (the rows the document stars, 1996 on) (January 1996 to November 2018)" in _drcg
+          and "2017 totalled 16.24 in against a median of 14.01 in over 90 usable years (1913–2017 across both sources)" in _drcg and "2018 holds 11 months so far, 18.40 in (a partial year, not an annual total)" in _drcg
+          and "15 years with a blank month, left out of the statistics; a printed value kept as printed but left out as implausible (May 2013: 2021 in); 3 years printed twice, once under each source (1996–1998)" in _drcg
+          and _drf.clause("McCulloch").startswith("; Hickory UWCD's own rainfall table for McCulloch County (the 'Rainfall' PDF its website publishes, headed 'Rainfall Records for McCulloch County from 1888 to 2020', read ") and "17 months printed as a trace" in _drf.clause("McCulloch")
+          and "2024 totalled 26.32 in against a median of 26.32 in over 108 usable years (1917–2024)" in _drf.clause("San Saba") and _drf.clause("Kerr") == "",
+          f"  the clauses for Terry, Glasscock, McCulloch and San Saba name each table's source as the District names it, the last complete year against the median, the table's own gaps (a note year, blank months, traces, an implausible value, years printed twice); Kerr still gets nothing: {_drct[:100]}")
+    _drpr = _bdr.parse_rows("Rainfall Record--Somewhere, TX\n   Year   Jan   Feb   Mar   Apr   May   Jun   Jul   Aug   Sep   Oct   Nov   Dec   Total\n   1950   1.00  T     0.50  1.00  1.00  1.00  1.00  1.00  1.00  1.00  Trace 1.00   10.50\n   1951 NO RECORD AVAILABLE FOR 1951\n   1952   1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00\n   1953   0.10  0.20\nAverage   1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00  1.00   12.00\n", [{"key": "src", "what": "w"}])
+    check([y["year"] for y in _drpr["years"]] == [1950, 1951, 1952] and _drpr["years"][0]["trace_months"] == [1, 10] and _drpr["years"][0]["months_in"][1] == 0.0 and _drpr["years"][0]["annual_as_printed"] == 10.5 and _drpr["years"][0]["annual_from_months"] == 9.5 and _drpr["years"][0]["annual_differs_from_months"] is True
+          and _drpr["years"][1]["note_as_printed"] == "NO RECORD AVAILABLE FOR 1951" and _drpr["years"][1]["usable"] is False and _drpr["years"][2]["annual_as_printed"] is None and _drpr["years"][2]["complete"] is True
+          and _drpr["summary_rows_as_printed"]["Average"]["annual"] == 12.0 and _drpr["notes_as_printed"] == ["Rainfall Record--Somewhere, TX"],
+          "  parse_rows on fixture text: 'T' and 'Trace' both traces at 0.00 and listed, a note year with no figures, a row without a printed total, a two-value fragment ignored, the Average row and the header line kept as printed")
+    _drsc = _bdr.parse_split_columns("level\tpage_num\tpar_num\tblock_num\tline_num\tword_num\tleft\ttop\twidth\theight\tconf\ttext\n"
+                                     + "".join(f"5\t{p}\t0\t0\t0\t0\t{x}\t{y}\t{w}\t10\t-1\t{t}\n" for p, x, y, w, t in [
+                                         (1, 60, 50, 30, "YEAR"), (1, 60, 70, 27, "1990"), (1, 100, 70, 20, "1.5"), (1, 150, 70, 20, "0.5"), (1, 200, 70, 20, "1"), (1, 250, 70, 20, "1"), (1, 300, 70, 20, "1"), (1, 350, 70, 20, "1"), (1, 400, 70, 20, "1"), (1, 450, 70, 20, "1"),
+                                         (1, 55, 90, 32, "*1991"), (1, 100, 90, 20, "2"), (1, 150, 90, 20, "2"), (1, 200, 90, 20, "2"), (1, 250, 90, 20, "2"), (1, 300, 90, 20, "2"), (1, 350, 90, 20, "2"), (1, 405, 90, 15, "2"), (1, 450, 90, 20, "2"),
+                                         (1, 60, 110, 90, "NO RAIN DATA"),
+                                         (2, 100, 70, 20, "1"), (2, 150, 70, 20, "1"), (2, 250, 70, 20, "1"), (2, 300, 70, 30, "11"),
+                                         (2, 100, 90, 20, "3"), (2, 150, 90, 20, "3"), (2, 200, 90, 20, "3"), (2, 250, 90, 20, "3"), (2, 300, 90, 30, "28")]),
+                                     [{"key": "one", "marker": None, "what": "w"}, {"key": "net", "marker": "*", "what": "n"}])
+    check([(y["year"], y.get("marker_as_printed"), y["source_by_month"][0], y["months_in"][8:], y["annual_as_printed"], y["complete"]) for y in _drsc["years"]]
+          == [(1990, None, "one", [1.0, 1.0, None, 1.0], 11.0, False), (1991, "*", "net", [3.0, 3.0, 3.0, 3.0], 28.0, True)] and _drsc["notes_as_printed"] == ["NO RAIN DATA"] and _drsc["checks"]["rows_without_a_right_half"] == 0,
+          "  parse_split_columns on fixture word boxes: the right page's cells joined to the left page's rows by height, a blank cell null, a starred row under the network source, a note line kept")
 
 # ---------------------------------------------------------------- district well registers and monitoring networks: three publications named for what they are
 print("\ndistrict well registers: Middle Pecos's own register decoded by its own layers, a consultant's subset and a DRAFT network named as such, owners dropped, confidential rows counted")

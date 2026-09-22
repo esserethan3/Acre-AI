@@ -1060,7 +1060,7 @@
    "basis":"observed",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_district_rainfall.py",
-   "bytes":57611,
+   "bytes":307891,
    "derived":false,
    "failures":{},
    "note":"",
@@ -1070,12 +1070,12 @@
    "recheck_days":60,
    "refreshed":"2026-09-22",
    "retrieved":"2026-09-22",
-   "source":"the districts' own rainfall tables \u2014 Cow Creek GCD's 'Rainfall Data' CSV for Kendall County (NWS Boerne station to May 2011, then the CoCoRaHS county average)",
+   "source":"the districts' own rainfall tables \u2014 Cow Creek GCD's 'Rainfall Data' CSV for Kendall County (NWS Boerne station to May 2011, then the CoCoRaHS county average), Hickory UWCD's McCulloch and San Saba PDFs, South Plains UWCD's NWS Brownfield PDF (Terry), Glasscock GCD's 1912\u20132018 PDF",
    "source_cadence":"monthly \u2014 the District adds the month's figure to the table",
    "status":"FRESH",
    "store":"district_rainfall.json",
    "superseded_by":"",
-   "version":"district-rainfall-1"
+   "version":"district-rainfall-2"
   },
   {
    "age_days":0,
@@ -1497,7 +1497,7 @@
    "basis":"derived",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_water_gaps.py",
-   "bytes":128015,
+   "bytes":128503,
    "derived":false,
    "failures":{},
    "note":"",

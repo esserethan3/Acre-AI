@@ -211,6 +211,96 @@ def zone_wells_clause(d: dict) -> str:
             + " — the District's own averages over its few monitor wells across Dimmit, La Salle and Zavala counties, under the labels it prints (the wells' names are not carried); not a level at any well near this parcel, not a compliance finding, and not a share of the MAG for this tract")
 
 
+def _decades(m: dict) -> str:
+    ks = sorted(m)
+    return f"{_af(m[ks[0]])} acre-feet a year in {ks[0]} and {_af(m[ks[-1]])} in {ks[-1]}" if len(ks) > 1 else f"{_af(m[ks[0]])} acre-feet a year in {ks[0]}"
+
+
+def _years_run(m: dict) -> str:
+    items = [(k, v) for k, v in sorted(m.items()) if v is not None]
+    if not items:
+        return ""
+    last = items[-1]
+    lo, hi = min(items, key=lambda t: t[1]), max(items, key=lambda t: t[1])
+    out = f"{_af(last[1])} acre-feet in {last[0]}"
+    if len(items) >= 3:
+        out += f" ({items[0][0]}–{items[-1][0]} from {_af(lo[1])} to {_af(hi[1])})"
+    return out
+
+
+def county_aquifer_clause(d: dict, county) -> str:
+    """The parcel's county from a 'county_aquifer_tables' record (Panhandle GCD): the District's own DFC statements, the MAG it
+    applies and its production by aquifer for the county, its saturated-thickness estimate, and its District-wide level changes."""
+    rows = d.get("county_aquifer_rows") or []
+    c = re.sub(r"\s+county$", "", str(county or "").strip(), flags=re.I).lower()
+    mine = [r for r in rows if r.get("county") and r["county"].lower() == c]
+    totals = {r["aquifer"]: r for r in rows if not r.get("county")}
+    st = d.get("statements") or {}
+    doc = (d.get("documents") or [{}])[0]
+    parts = []
+    dfcs = [x for x in (st.get("dfc_ogallala_as_printed"), st.get("dfc_dockum_as_printed")) if x]
+    if dfcs:
+        parts.append("the District states " + " and ".join(
+            (f"its Ogallala DFC as '{x.split(' is to have ', 1)[1]}'" if " is to have " in x else f"its Dockum DFC as '{x.split(' states that ', 1)[1]}'" if " states that " in x else f"'{x}'") for x in dfcs))
+    where = f"{mine[0]['county']} County" if mine else None
+    for r in mine:
+        aq = r["aquifer"]
+        bits = []
+        if r.get("mag_af_per_year_by_decade"):
+            bits.append(f"applies a MAG of {_decades(r['mag_af_per_year_by_decade'])} {r.get('mag_attributed_as_printed') or ''}".rstrip())
+        printed = {k: v for k, v in (r.get("production_af_by_year") or {}).items() if v is not None}
+        if printed:
+            bits.append(f"reports production of {_years_run(printed)}")
+        elif r.get("production_years_printed_as_dash"):
+            bits.append(f"prints no production figure ('-' for {r['production_years_printed_as_dash'][0]}–{r['production_years_printed_as_dash'][-1]}, no figure rather than a zero)")
+        if bits:
+            parts.append(f"for {where} in the {aq} it " + " and ".join(bits) + (", the District's part of the county" if printed else ""))
+        if r.get("saturated_thickness_ft") is not None:
+            parts.append(f"its estimated average {r.get('saturated_thickness_year')} Ogallala saturated thickness for {where} is {_ft(r['saturated_thickness_ft'])} ft "
+                         f"({(r.get('saturated_thickness_label_as_printed') or 'PGCD Area Only').strip('()')}, from its Observation Network wells)")
+    if not mine:
+        return ""
+    ps = st.get("production_vs_mag_as_printed")
+    if ps:
+        m = re.search(r"from (20\d\d)-(20\d\d) was ([\d,]+) acre-feet per year which falls below the MAG target of ([\d,]+)", ps)
+        if m:
+            parts.append(f"District-wide it sets its average total Ogallala production {m.group(1)}–{m.group(2)}, {m.group(3)} acre-feet a year, against the 2020 MAG of {m.group(4)}")
+    ds = st.get("dockum_counties_as_printed")
+    if ds and any(r["aquifer"] == "Dockum" for r in mine):
+        parts.append(f"of the Dockum counties it says '{ds}'")
+    lc = d.get("level_changes") or {}
+    ba = lc.get("by_aquifer") or {}
+    if ba:
+        words = []
+        for aq, x in ba.items():
+            ys = x.get("by_year") or {}
+            lo, hi = (min(ys.values()), max(ys.values())) if ys else (None, None)
+            words.append(f"{x['average_as_printed']:+.2f} ft a year in the {aq}" + (f" ({lo:+.2f} to {hi:+.2f})" if aq == "Ogallala" and ys else ""))
+        win = re.search(r"taken from (\w+) to (\w+)", lc.get("measurement_window_as_printed") or "")
+        parts.append(f"District-wide, its Observation Network's average water-level change {lc.get('period_as_printed', '')} was " + ", ".join(words)
+                     + (f" (measured {win.group(1)} to {win.group(2)}, {lc.get('wells_as_printed', '').split(' in ', 1)[-1] if lc.get('wells_as_printed') else 'over its network'})" if win else ""))
+    tg = [t for t in d.get("targets") or [] if mine[0]["county"] in (t.get("counties_named") or [])]
+    adopted = ""
+    if tg:
+        adopted = "; GMA 1's adopted " + " and ".join(f"{t['aquifer']} condition naming {mine[0]['county']} is '{t['statement']}' (adopted {t.get('adopted')})" for t in tg[:2])
+    mc = ((d.get("checks") or {}).get("district_mag_vs_twdb_2021_county_rows") or {})
+    cmp_ = ""
+    for aq in ("Ogallala", "Dockum"):
+        e = (mc.get(aq) or {}).get(mine[0]["county"])
+        if e and e.get("twdb_2021_sum_of_basins_by_decade") is not None:
+            if e.get("decades_differ"):
+                first = sorted(e["decades_differ"])[0]
+                dd = e["decades_differ"][first]
+                cmp_ += (f"; TWDB's 2021 county rows for the {aq} differ from the District's in every decade ({first}: TWDB {_af(dd['twdb'])}, the District {_af(dd['district'])})"
+                         + (", the District covering the county in part" if e.get("district_covers_the_county_in_part") else ""))
+            elif e.get("decades_equal"):
+                cmp_ += f"; TWDB's 2021 county rows for the {aq} equal the District's decade by decade"
+    return (f"{_short(d['district'])}'s own {doc.get('label') or 'District Hydrogeologic Report'} (read {doc.get('retrieved') or meta().get('built')}) tracks the condition county by county and aquifer by aquifer: "
+            + "; ".join(parts) + adopted + cmp_
+            + " — the District's own county, aquifer and District-wide figures beside the adopted condition (its MAG is the MAG in the District, TWDB's the county's whole, the 2020 column its own); "
+              "a county row is the District's part of that county; not a level at any well near this parcel, not a compliance finding, and not a share of the MAG for this tract")
+
+
 def clause(gcd, county=None) -> str:
     d = for_parcel(gcd, county)
     if not d:
@@ -221,6 +311,8 @@ def clause(gcd, county=None) -> str:
         return layer_years_clause(d)
     if d.get("kind") == "zone_wells":
         return zone_wells_clause(d)
+    if d.get("kind") == "county_aquifer_tables":
+        return county_aquifer_clause(d, county)
     doc = d.get("document") or {}
     obs = d.get("observed") or []
     mag = d.get("mag_comparison") or []

@@ -66,13 +66,53 @@ def series(name) -> dict | None:
     n = district(name)
     if not n:
         return None
-    obs = [o for o in (_load().get("observations") or []) if o["district"] == n and o["scope"] == "district" and o["category"] == "TOTAL"]
+    # A row that carries an aquifer (Panhandle's Ogallala and Dockum totals) is that aquifer's, not the District's whole: aquifer_totals().
+    obs = [o for o in (_load().get("observations") or []) if o["district"] == n and o["scope"] == "district" and o["category"] == "TOTAL" and not o.get("aquifer")]
     by: dict[int, dict] = {}
     for o in obs:
         by.setdefault(o["year"], {})[o["measure"]] = o
     if not by:
         return None
     return {"district": n, "years": sorted(by), "by_year": by, "info": (_load().get("districts") or {}).get(n) or {}}
+
+
+def aquifer_totals(name) -> dict | None:
+    """The reported-production totals a district prints PER AQUIFER (scope 'district', category 'TOTAL', an aquifer on the row;
+    Panhandle's Ogallala and Dockum), each aquifer's years — never summed across aquifers."""
+    n = district(name)
+    if not n:
+        return None
+    out: dict[str, dict] = {}
+    for o in (_load().get("observations") or []):
+        if o["district"] == n and o["scope"] == "district" and o["category"] == "TOTAL" and o.get("aquifer") and o["measure"] == "reported_production_af":
+            out.setdefault(o["aquifer"], {})[o["year"]] = o
+    return {"district": n, "by_aquifer": {aq: {"years": sorted(by), "by_year": by} for aq, by in out.items()}} if out else None
+
+
+def _run(rs: list[tuple[int, float]]) -> str:
+    vals = sorted(v for _, v in rs)
+    hi, lo = max(rs, key=lambda t: t[1]), min(rs, key=lambda t: t[1])
+    return f"from {_af(lo[1])} ({lo[0]}) to {_af(hi[1])} ({hi[0]}) acre-feet, median {_af(vals[len(vals) // 2])}"
+
+
+def aquifer_clause(name) -> str:
+    at = aquifer_totals(name)
+    if not at:
+        return ""
+    aqs = at["by_aquifer"]
+    last = max(y for a in aqs.values() for y in a["years"])
+    latest = [(aq, a["by_year"][last]) for aq, a in aqs.items() if last in a["by_year"]]
+    if not latest:
+        return ""
+    src = latest[0][1].get("source") or {}
+    words = " and ".join(f"{_af(o['value_af'])} acre-feet from the {aq}" for aq, o in latest)
+    out = f"; by aquifer, the District's own {src.get('title') or 'report'} states {words} produced in {last}"
+    runs = [f"{aq} {_run([(y, a['by_year'][y]['value_af']) for y in a['years']])}" for aq, a in aqs.items() if len(a["years"]) >= 3]
+    if runs:
+        y0 = min(y for a in aqs.values() for y in a["years"])
+        out += f" ({y0}–{last}: " + "; ".join(runs) + ")"
+    out += " — each an aquifer's District Total as the report prints it, not summed into a whole the report does not print"
+    return out
 
 
 def _af(v) -> str:
@@ -88,8 +128,15 @@ def county_series(name, county) -> dict | None:
     obs = [o for o in (_load().get("observations") or []) if o["district"] == n and o["scope"] == "county" and o["measure"] == "reported_production_af" and str(o["category"]).lower() == c]
     if not obs:
         return None
-    by = {o["year"]: o for o in obs}
-    return {"district": n, "county": obs[0]["category"], "years": sorted(by), "by_year": by}
+    # Rows without an aquifer (North Plains) are the county's district-regulated production; rows with one (Panhandle) are
+    # that aquifer's — grouped by aquifer, never summed across aquifers.
+    by = {o["year"]: o for o in obs if not o.get("aquifer")}
+    byaq: dict[str, dict[int, dict]] = {}
+    for o in obs:
+        if o.get("aquifer"):
+            byaq.setdefault(o["aquifer"], {})[o["year"]] = o
+    return {"district": n, "county": obs[0]["category"], "years": sorted(by), "by_year": by,
+            "by_aquifer": {aq: {"years": sorted(b), "by_year": b} for aq, b in byaq.items()} or None}
 
 
 def county_clause(name, county) -> str:
@@ -97,6 +144,22 @@ def county_clause(name, county) -> str:
     if not cs:
         return ""
     ys, by = cs["years"], cs["by_year"]
+    if not ys and cs.get("by_aquifer"):
+        aqs = cs["by_aquifer"]
+        last = max(y for a in aqs.values() for y in a["years"])
+        latest = [(aq, a["by_year"][last]) for aq, a in aqs.items() if last in a["by_year"]]
+        o = latest[0][1]
+        src = o.get("source") or {}
+        words = " and ".join(f"{_af(oo['value_af'])} acre-feet from the {aq}" for aq, oo in latest)
+        out = (f"; by county and aquifer, the District's own {src.get('title') or 'report'} states {words} reported produced in {cs['county']} County in {last} "
+               f"(the District's part of the county; {o.get('method', 'as reported').split(' (')[0]})")
+        runs = [f"{aq} {_run([(y, a['by_year'][y]['value_af']) for y in a['years']])}" for aq, a in aqs.items() if len(a["years"]) >= 3]
+        if runs:
+            y0 = min(y for a in aqs.values() for y in a["years"])
+            out += f"; {y0}–{last}: " + "; ".join(runs)
+        return out
+    if not ys:
+        return ""
     last = ys[-1]
     o = by[last]
     src = o.get("source") or {}
@@ -183,6 +246,7 @@ def clause(name, county=None) -> str:
         y, o = rest[-1]
         prev = o["restatements"][0]["value_af"]
         out += f"; {y}'s figure was restated (an earlier report printed {_af(prev)})"
+    out += aquifer_clause(name)
     out += county_clause(name, county)
     out += (f" (district report read {m.get('retrieved')}). A district total is not this parcel's share, not water available "
             f"to a buyer and not a sustainable yield; exempt wells sit outside the reported figure"

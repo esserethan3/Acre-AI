@@ -94,6 +94,7 @@ import entitypumpage                                                      # noqa
 import usgsgw                                                             # noqa: E402
 import wqp                                                                # noqa: E402
 import flowstats                                                          # noqa: E402
+import springflow                                                         # noqa: E402
 import wqpresults                                                         # noqa: E402
 import subsidence                                                         # noqa: E402
 import subsidencewells                                                    # noqa: E402
@@ -2312,16 +2313,17 @@ def springs_line(r: dict) -> str | None:
     if hit is None:
         if not m_:
             return None
-        return f"no USGS-registered spring within {springs.RADIUS_M / 1609.344:,.0f} mi of the centroid (NWIS site list, read {m_.get('retrieved') or 'undated'}) — a statement about the register, not about water here"
+        return f"no USGS-registered spring within {springs.RADIUS_M / 1609.344:,.0f} mi of the centroid (NWIS site list, read {m_.get('retrieved') or 'undated'}) — a statement about the register, not about water here" + springflow.clause(lat, lon)
     sp, m, n = hit["spring"], hit["m"], hit["within"]
     aq = f", USGS local aquifer {sp['aquifer']} ({sp['aquifer_cd']})" if sp.get("aquifer") else (f", USGS local aquifer code {sp['aquifer_cd']}" if sp.get("aquifer_cd") else "")
     more = f"; {n - 1} other registered spring{'s' if n - 1 != 1 else ''} within {springs.RADIUS_M / 1609.344:,.0f} mi" if n > 1 else ""
     gcd = r.get("parcel.gcd")
     who = f" — the district here is {gcd}" if _named(gcd) else ""
     flow = flowstats.clause(sp.get("no"), "this spring")
+    daily = springflow.clause(lat, lon, sp.get("no"))       # the nearest GAUGED spring's daily record (springflow.py), which may be another spring
     return (f"nearest USGS-registered spring: {sp.get('name') or 'unnamed'} (site {sp.get('no')}) {_dist(m)}{aq}{more} (NWIS, read {m_.get('retrieved') or 'undated'}){who}"
             + flow + " — a registered point at its recorded coordinates; whether it flows today is unread"
-            + (", though the record above says what it has done" if flow else "") + ", and it says nothing about water under this parcel")
+            + (", though the record above says what it has done" if flow else "") + ", and it says nothing about water under this parcel" + daily)
 
 
 def design_storm_line(r: dict) -> str | None:

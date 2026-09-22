@@ -91,7 +91,8 @@ def _norm_district(name) -> str:
 
 def county_rollups(gcd, county) -> list[dict]:
     """The county × aquifer roll-ups of the district under the parcel, for a district whose published wells carry NO
-    position (Brazos Valley GCD): matched by the district's name under any spelling and the parcel's county."""
+    position the nearest-well path can render (Brazos Valley GCD's wells have none; Panola County GCD's one GWDB-positioned
+    well holds a single year): matched by the district's name under any spelling and the parcel's county."""
     d = _load()
     if not d or not gcd or not county:
         return []
@@ -101,8 +102,9 @@ def county_rollups(gcd, county) -> list[dict]:
     for r in d.get("rollup") or []:
         if _norm_district(r["district"]) != key or (r.get("county") or "").lower() != cty:
             continue
-        if any(w.get("lat") is not None for w in d.get("wells", []) if w["district"] == r["district"]):
-            continue  # a district with located wells is rendered through the nearest well, not here
+        if any(w.get("lat") is not None and sum(1 for x in w.get("series") or [] if x.get("depth_to_water_ft") is not None) >= 2
+               for w in d.get("wells", []) if w["district"] == r["district"]):
+            continue  # a district with a located well the nearest-well path can render (two year rows) is rendered there, not here
         out.append(r)
     return out
 
@@ -116,8 +118,18 @@ def county_clause(gcd, county, aquifer=None) -> str:
         return ""
     d = _load()
     dist = rs[0]["district"]
-    src = (d.get("meta", {}).get("sources", {}) or {}).get("bvgcd_water_levels") or {}
-    short = "Brazos Valley GCD" if dist.startswith("Brazos Valley") else dist
+    srcs = d.get("meta", {}).get("sources", {}) or {}
+    if dist.startswith("Panola"):
+        src, short = srcs.get("pcgcd_monitor_wells") or {}, "Panola County GCD"
+        what = (f"the monthly monitor-well tables in its annual reports ({', '.join(str(y) for y in src.get('reports_read') or [])} read from the text layer; "
+                f"{len(src.get('reports_refused') or [])} other years' tables printed as pictures, a scan or without well identifiers, not read)")
+        no_position = ("The District's table prints no position for these wells (its one id the GWDB confirms carries a single year), so this is the county's roll-up over its own network, "
+                       "not a reading at any well near this parcel; a year's figure is the median of the monthly depths the table prints")
+    else:
+        src, short = srcs.get("bvgcd_water_levels") or {}, ("Brazos Valley GCD" if dist.startswith("Brazos Valley") else dist)
+        what = "its 2020–21 workbook and its 2022–2025 dashboard screenshots"
+        no_position = ("The District publishes no position for these wells, so this is the county's roll-up over its own network, not a reading at any well near this parcel; "
+                       "a year's figure is the median of the District's dated readings")
     cty = re.sub(r"\s+county$", "", str(county).strip(), flags=re.I)
     aq = (str(aquifer or "").split(" (")[0]).strip().lower()
     # the District files its wells by formation; a parcel is stamped with TWDB's aquifer name — the members of the system
@@ -129,19 +141,21 @@ def county_clause(gcd, county, aquifer=None) -> str:
 
     def one(r, lead=""):
         ch = r["median_change_in_depth_to_water_ft"]
-        return (f"{lead}{r['wells']} {r['aquifer']} well{'s' if r['wells'] != 1 else ''} measured {r['span']}, median change "
+        aqw = "monitor wells (the table names no aquifer)" if r["aquifer"] in ("not stated", "") else f"{r['aquifer']} well{'s' if r['wells'] != 1 else ''}"
+        return (f"{lead}{r['wells']} {aqw} measured {r['span']}, median change "
                 f"{'+' if ch > 0 else ''}{ch:.1f} ft of depth to water ({r['wells_deeper']} deeper, {r['wells_shallower']} shallower)")
     bits = []
     if mine:
         bits.append("for the aquifer mapped here" + (f" ({aquifer}, whose formations the District files separately)" if len(mine) > 1 else "") + ": " + "; ".join(one(r) for r in mine))
     if others:
         bits.append(("other aquifers the District measures in the county: " if mine else "") + "; ".join(one(r) for r in others[:6]))
+    if not bits:
+        return ""
     yrs = src.get("years") or []
     period = f"{yrs[0]}–{yrs[1]}" if len(yrs) == 2 else "the years it publishes"
-    return (f"; {short}'s own monitoring-well measurements — its 2020–21 workbook and its 2022–2025 dashboard screenshots ({src.get('measurements', 0):,} dated readings at "
+    return (f"; {short}'s own monitoring-well measurements — {what} ({src.get('measurements', 0):,} dated readings at "
             f"{src.get('wells', 0)} wells, {period}; read {meta().get('retrieved')}) — in {cty} County: " + " · ".join(bits)
-            + ". The District publishes no position for these wells, so this is the county's roll-up over its own network, not a reading at any well near this parcel; "
-              "a year's figure is the median of the District's dated readings, and a change in depth to water is not the water table under this parcel, not a yield and not a pumping figure")
+            + f". {no_position}, and a change in depth to water is not the water table under this parcel, not a yield and not a pumping figure")
 
 
 def clause(lat, lon) -> str:
@@ -154,7 +168,7 @@ def clause(lat, lon) -> str:
              else "Middle Pecos GCD" if dist.startswith("Middle Pecos") else "Panhandle GCD" if dist.startswith("Panhandle")
              else "Mid-East Texas GCD" if dist.startswith("Mid-East") else "Hickory UWCD" if dist.startswith("Hickory")
              else "Headwaters GCD" if dist.startswith("Headwaters") else "Coastal Plains GCD" if dist.startswith("Coastal Plains")
-             else "Clearwater UWCD" if dist.startswith("Clearwater") else dist)
+             else "Clearwater UWCD" if dist.startswith("Clearwater") else "Panola County GCD" if dist.startswith("Panola") else dist)
     change = l["depth_to_water_ft"] - f["depth_to_water_ft"]
     mi = n["km"] * 0.621371
     aq = (w.get("aquifer") or "").split(" (")[0]

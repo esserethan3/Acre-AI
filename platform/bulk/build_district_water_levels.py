@@ -1696,6 +1696,253 @@ def cuwcd() -> tuple[list[dict], dict]:
     return wells_out, meta
 
 
+# ---------------------------------------------------------------- Panola County GCD: the monthly monitor-well table each annual report prints
+PCGCD = "Panola County Groundwater Conservation District"
+PCGCD_PAGE = "https://www.pcgcd.org/documents/"        # the District's documents page; each year's annual report is a PDF under /pdfs/reports/
+PCGCD_BASE = "https://www.pcgcd.org/pdfs/reports/"
+PCGCD_REPORTS = {   # year: (file name under PCGCD_BASE, sha256 when first read, pages when first read)
+    2017: ("2017-Annual-Report.pdf", "e75ef5b75a69caba6ec8fc1034663dc17f841c5f0cef19c4de186caa5eacca39", 71),
+    2018: ("2018-Annual-Report1.pdf", "6dce67b7622c4b0f712ed7a65439c11756a967c2860ea74c28e7a80b8865d3a0", 100),
+    2019: ("2019-Annual-Report.pdf", "6b9cb16d39533c22cb61e5bdf151b1a27b20eabe5da79add9222fa6a02d90230", 70),
+    2020: ("2020-Annual-Report.pdf", "980ba354de8eaa559f875543a38c4fd0417e5a091031f3a2739f64da166c5301", 65),
+    2021: ("2021-Annual-Report.pdf", "b178c82aee2d2146c3081f68c5b380d31748419b8a49de56584d66e996ed8d55", 46),
+    2022: ("2022-Annual-Report-1.pdf", "3ec3a469190c893a58a2894c95e229856db70f589a3ade0e880ae054acd78989", 40),
+    2023: ("2023-Annual-Report-1.pdf", "4ed8c7cdb64fd1253af41f63bb63528e3826cfd9df8d085fc2e3cb79ac422f29", 44),
+    2024: ("2024-Annual-Report.pdf", "341516ce961fcc937e28023dd49541b3c017096ad465d52b39490d78962ed594", 42),
+}
+PCGCD_RAW = os.path.join(ROOT, "data", "water", "raw", "pcgcd")
+PCGCD_TITLE = "Monitor Well Water Level Data"
+PCGCD_MARKS = ("M", "N")     # the table's marks for a month without a reading; the report does not define them, so they are kept as printed and counted apart
+_PC_MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+_PC_MONTH = re.compile(r"^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)-(\d{2})$")
+_PC_ID = re.compile(r"^(PC\d{4}-\d{4}|\d{7})$")
+_PC_ID_HEAD = re.compile(r"^PC\d{4}-$")
+_PC_ID_TAIL = re.compile(r"^\d{4}$")
+_PC_NUM = re.compile(r"^-?\d+(?:\.\d+)?$")
+
+
+def pcgcd_document(year: int) -> tuple[dict, str | None]:
+    """The year's annual report (fetched once into PCGCD_RAW, hashed), its layout text, and the page that carries the
+    'Monitor Well Water Level Data' table, classified by what the text layer holds on that page: 'text' — a twelve-month
+    header and well identifiers, so the table is read from the page's word boxes (pdftotext -bbox); 'image' — the title
+    is in the text but no month header is, so the table is printed as a picture (an embedded raster of about 1,100
+    pixels across, where OCR garbles identifiers and drops decimal points, so nothing is read from it); 'scan' — no text
+    layer names the table at all; 'no_identifiers' — a month header and values but no well identifier on the page.
+    Returns (document record, word boxes or None)."""
+    import hashlib  # noqa: PLC0415
+    import subprocess  # noqa: PLC0415
+    os.makedirs(PCGCD_RAW, exist_ok=True)
+    name, sha_first, pages_first = PCGCD_REPORTS[year]
+    url = PCGCD_BASE + name
+    pdf = os.path.join(PCGCD_RAW, f"annual_report_{year}.pdf")
+    txt, side = pdf[:-4] + ".txt", pdf[:-4] + ".sha256.json"
+    # The PDF is fetched once and hashed; its layout text is extracted beside it. Disk is the binding constraint on this
+    # box, so a PDF whose text (and, where the table has one, whose table page's word boxes) is already extracted may be
+    # released after the fetch — its hash and size stay in the sidecar, and the record says the file is not retained.
+    if os.path.exists(side) and os.path.exists(txt) and not os.path.exists(pdf):
+        with open(side, encoding="utf-8") as fh:
+            sidecar = json.load(fh)
+        sha, nbytes, retained = sidecar["sha256"], sidecar["bytes"], False
+    else:
+        if not (os.path.exists(pdf) and os.path.getsize(pdf) > 0):
+            blob = _get(url)
+            with open(pdf + ".part", "wb") as fh:
+                fh.write(blob)
+            os.replace(pdf + ".part", pdf)
+        with open(pdf, "rb") as fh:
+            blob = fh.read()
+        sha, nbytes, retained = hashlib.sha256(blob).hexdigest(), len(blob), True
+        with open(side + ".part", "w", encoding="utf-8") as fh:
+            json.dump({"sha256": sha, "bytes": nbytes, "url": url}, fh)
+        os.replace(side + ".part", side)
+        if not os.path.exists(txt):
+            subprocess.run(["pdftotext", "-layout", pdf, txt], check=True, timeout=600)
+    with open(txt, encoding="utf-8", errors="replace") as fh:
+        text = fh.read()
+    pages = text.split("\f")
+    hit = [k + 1 for k, pg in enumerate(pages) if PCGCD_TITLE in pg]
+    doc = {"year": year, "label": f"{year} Annual Report", "url": url, "linked_from": PCGCD_PAGE, "bytes": nbytes, "sha256": sha, "same_document_as_first_read": sha == sha_first,
+           "pdf_retained": retained, "pages": len(pages) - (1 if not pages[-1].strip() else 0), "pages_when_first_read": pages_first, "table_page": hit[0] if hit else None,
+           "read_with": "pdftotext -layout (to find the page) and pdftotext -bbox over it (the words the parser reads)"}
+    if not hit:
+        doc.update({"table": "scan", "why": "no text layer names the table — the report is a scan, and nothing is read from it"})
+        return doc, None
+    bbox = pdf[:-4] + f".p{hit[0]}.bbox.html"
+    if not os.path.exists(bbox):
+        if not os.path.exists(pdf):
+            raise RuntimeError(f"the {year} report's table page has no cached word boxes and its PDF was released; delete {side} to refetch")
+        subprocess.run(["pdftotext", "-f", str(hit[0]), "-l", str(hit[0]), "-bbox", pdf, bbox], check=True, timeout=600)
+    with open(bbox, encoding="utf-8") as fh:
+        boxes = fh.read()
+    words = [t for *_, t in _CU_WORD.findall(boxes)]
+    months = [t for t in words if _PC_MONTH.match(t)]
+    ids = [t for t in words if _PC_ID.match(t) or _PC_ID_HEAD.match(t)]
+    if len(months) < 12:
+        doc.update({"table": "image", "why": "the title is in the text layer but no month header is — the table is printed as a picture (an embedded raster too coarse for OCR: identifiers and decimal points do not survive it), and nothing is read from it"})
+        return doc, None
+    if not ids:
+        doc.update({"table": "no_identifiers", "why": "a month header and values are in the text layer but no well identifier is printed on the page, so no value can be put under a well and nothing is read from it"})
+        return doc, None
+    doc["table"] = "text"
+    return doc, boxes
+
+
+def pcgcd_parse_table(boxes: str, year: int) -> tuple[dict[str, dict[str, float | str]], dict]:
+    """The year's table from its page's word boxes. The header row's twelve month cells (Mon-YY, YY the report's year)
+    set the column grid; each later row whose first token is a well identifier — PC####-#### or a seven-digit number as
+    the table prints it, or a four-digit tail under a 'PC####-' head printed on the line above — is a well, and each
+    other token on the row stands on the month cell it is nearest (within 6 points, or within 45% of the pitch with the
+    next cell twice as far). A numeric token is depth to water as printed; 'M' or 'N' is a month without a reading (the
+    marks the report prints and does not define); any other token is counted and not read. A row of numbers with no
+    identifier is counted and not read. Returns {identifier: {"YYYY-MM": value or mark}} and the counts."""
+    import html as _html  # noqa: PLC0415
+    counts = {"header_found": False, "rows_read": 0, "rows_without_an_identifier": 0, "values_read": 0, "marks": {m: 0 for m in PCGCD_MARKS}, "values_unassigned": 0,
+              "tokens_unread": 0, "duplicate_cells": 0, "identifiers_joined_from_two_lines": 0}
+    wells: dict[str, dict[str, float | str]] = {}
+    pages = _CU_PAGE.findall(boxes)
+    if not pages:
+        return wells, counts
+    words = [(float(a), float(b), float(c), float(d), _html.unescape(t)) for a, b, c, d, t in _CU_WORD.findall(pages[0][2])]
+    rows: dict[int, list] = {}
+    for x0, y0, x1, y1, t in words:
+        rows.setdefault(round((y0 + y1) / 2), []).append(((x0 + x1) / 2, t))
+    grid: list[dict] = []
+    reach = 0.0
+    pending_head: tuple[float, str] | None = None
+    for y in sorted(rows):
+        ws = sorted(rows[y])
+        if not grid:
+            cells = [(c, _PC_MONTH.match(t)) for c, t in ws if _PC_MONTH.match(t)]
+            cells = [(c, m) for c, m in cells if m and int(m.group(2)) == year % 100]
+            if len(cells) == 12 and [m.group(1) for _, m in cells] == list(_PC_MONTHS):
+                grid = [{"c": c, "month": k + 1} for k, (c, _) in enumerate(cells)]
+                reach = CUWCD_COLUMN_SHARE * min(b["c"] - a["c"] for a, b in zip(grid, grid[1:]))
+                counts["header_found"] = True
+            continue
+        first_c, first = ws[0]
+        ident = None
+        rest = ws[1:]
+        if _PC_ID.match(first):
+            ident = first
+        elif _PC_ID_TAIL.match(first) and pending_head is not None and abs(pending_head[0] - first_c) <= 30:
+            ident = pending_head[1] + first
+            counts["identifiers_joined_from_two_lines"] += 1
+        elif len(ws) == 1 and _PC_ID_HEAD.match(first):
+            pending_head = (first_c, first)
+            continue
+        pending_head = None
+        if ident is None:
+            if sum(1 for _, t in ws if _PC_NUM.match(t)) >= 6:
+                counts["rows_without_an_identifier"] += 1
+            continue
+        counts["rows_read"] += 1
+        cells_out = wells.setdefault(ident, {})
+        for c, t in rest:
+            col = _cu_stands(c, grid, reach)
+            if col is None:
+                counts["values_unassigned"] += 1
+                continue
+            key = f"{year}-{col['month']:02d}"
+            if _PC_NUM.match(t):
+                val: float | str = round(float(t), 2)
+            elif t in PCGCD_MARKS:
+                val = t
+            else:
+                counts["tokens_unread"] += 1
+                continue
+            if key in cells_out:
+                counts["duplicate_cells"] += 1
+                continue
+            cells_out[key] = val
+            if isinstance(val, str):
+                counts["marks"][val] += 1
+            else:
+                counts["values_read"] += 1
+    return wells, counts
+
+
+def pcgcd() -> tuple[list[dict], dict]:
+    """Panola County GCD prints, in each annual report, 'Tables 1 and 2 - Monitor Well Water Level Data': the wells it
+    reads monthly (its own well ids, some in the state-grid form) across a year of months. The 2017, 2023 and 2024
+    reports carry the table in their text layer and are read; 2018, 2020 and 2021 print it as a picture, 2019 is a
+    scan and 2022 prints no well identifier — each refused with its reason. A seven-digit id is taken as a TWDB state
+    well number only where the GWDB has a row for it (positions and county from that row); every other well stands
+    under the District's own id. A year row is the median of the year's monthly readings with the count; every monthly
+    reading is kept, dated to the month the table prints."""
+    docs: dict[int, dict] = {}
+    raw: dict[str, dict[str, float | str]] = {}
+    parse_total = {"rows_read": 0, "rows_without_an_identifier": 0, "values_read": 0, "marks": {m: 0 for m in PCGCD_MARKS}, "values_unassigned": 0, "tokens_unread": 0,
+                   "duplicate_cells": 0, "identifiers_joined_from_two_lines": 0}
+    for year in sorted(PCGCD_REPORTS):
+        doc, boxes = pcgcd_document(year)
+        if boxes is not None:
+            parsed, counts = pcgcd_parse_table(boxes, year)
+            doc["parse"] = counts
+            for k in parse_total:
+                if k == "marks":
+                    for m in PCGCD_MARKS:
+                        parse_total["marks"][m] += counts["marks"][m]
+                else:
+                    parse_total[k] += counts[k]
+            for ident, cells in parsed.items():
+                raw.setdefault(ident, {}).update(cells)
+        docs[year] = doc
+    gwdb = {}
+    try:
+        import pyarrow.parquet as pq  # noqa: PLC0415
+        t = pq.read_table(os.path.join(ROOT, "data", "gwdb", "wells.parquet"), columns=["well", "lat", "lon", "land_elev_ft", "county", "aquifer"])
+        gwdb = {r["well"]: r for r in t.to_pylist()}
+    except Exception:  # noqa: BLE001
+        gwdb = {}
+    wells_out = []
+    years_all: list[int] = []
+    for ident in sorted(raw, key=lambda k: (not k.startswith("PC"), k)):
+        cells = raw[ident]
+        readings = {d: v for d, v in cells.items() if not isinstance(v, str)}
+        marks = {d: v for d, v in cells.items() if isinstance(v, str)}
+        if not readings:
+            continue
+        g = gwdb.get(ident) if not ident.startswith("PC") else None
+        swn = ident if g else None
+        by_year: dict[int, list] = {}
+        for d, v in sorted(readings.items()):
+            by_year.setdefault(int(d[:4]), []).append((d, v))
+        series = []
+        for y, lst in sorted(by_year.items()):
+            series.append({"year": y, "depth_to_water_ft": round(_median([v for _, v in lst]), 2), "level_ft_msl": None, "readings": len(lst), "first": lst[0][0], "last": lst[-1][0],
+                           "saturated_thickness_ft": None, "method": "the District's monthly measurement as its annual report tabulates it (the method is not stated in the table)", "water_use": None, "remark": None})
+        years_all.extend(by_year)
+        wells_out.append({"district": PCGCD, "state_well_number": swn, "key": swn or f"pcgcd-{ident}",
+                          "state_well_number_from": "the table's PCGCD Well ID in the state-grid form, confirmed by a GWDB row" if swn else None,
+                          "label": None if swn else f"the District's own well id {ident} (the PCGCD Well ID as the table prints it" + (", in the state-grid form but with no GWDB row behind it)" if not ident.startswith("PC") else ")"),
+                          "county": (g or {}).get("county") or "Panola",
+                          "county_from": "TWDB GWDB, by state well number" if g and g.get("county") else "the District's county (the table prints none)",
+                          "aquifer": "not stated", "aquifer_from": "the table names none; the District's report describes its programme as monitoring the Carrizo-Wilcox Aquifer",
+                          "lat": (g or {}).get("lat"), "lon": (g or {}).get("lon"), "coordinates": "TWDB GWDB, by state well number" if g and g.get("lat") is not None else "none printed",
+                          "altitude_ft": (g or {}).get("land_elev_ft"), "base_of_aquifer_depth_ft": None, "measuring_point_ft": None, "well_depth_ft": None,
+                          "series_kind": "median of the monthly readings the District's annual report tabulates (depth to water in feet as printed; the table names no datum, and a negative value is printed as such)",
+                          "series": series, "measurements": [{"date": d, "depth_to_water_ft": v} for d, v in sorted(readings.items())],
+                          "months_without_a_reading": [{"date": d, "mark": m} for d, m in sorted(marks.items())]})
+    read_years = sorted(y for y, d in docs.items() if d.get("table") == "text")
+    refused = [{"year": y, "table": d["table"], "why": d["why"], "table_page": d.get("table_page"), "url": d["url"]} for y, d in sorted(docs.items()) if d.get("table") != "text"]
+    meta = {"service": f"{PCGCD_PAGE} → each year's annual report under {PCGCD_BASE} — 'Tables 1 and 2 - Monitor Well Water Level Data'", "documents": [docs[y] for y in sorted(docs)],
+            "reports_read": read_years, "reports_refused": refused, "parse": parse_total,
+            "wells": len(wells_out), "wells_with_a_position": sum(1 for w in wells_out if w["lat"] is not None),
+            "wells_with_a_state_well_number": sum(1 for w in wells_out if w["state_well_number"]),
+            "wells_under_a_district_id": sum(1 for w in wells_out if not w["state_well_number"]),
+            "district_ids_in_the_state_grid_form_without_a_gwdb_row": sorted(w["key"][6:] for w in wells_out if not w["state_well_number"] and not w["key"][6:].startswith("PC")),
+            "readings": sum(len(w["series"]) for w in wells_out), "measurements": sum(len(w["measurements"]) for w in wells_out),
+            "months_without_a_reading": sum(len(w["months_without_a_reading"]) for w in wells_out),
+            "years": [min(years_all), max(years_all)] if years_all else None, "counties": sorted({w["county"] for w in wells_out}),
+            "public_evidence": "the District's own website (pcgcd.org) publishes each year's annual report as a PDF under /pdfs/reports/; read without login",
+            "dropped_fields": ["nothing on the table is dropped — it prints a well id and twelve months; the water-quality table printed beside the 2023 and 2024 levels (a picture) is not read"],
+            "measurement": "depth to water in feet as the table prints it for each month of the report's year (one value per well-month; 'M' or 'N' marks a month without a reading, undefined by the report and kept as printed); "
+                           "the table names no datum, so no elevation is derived and a negative value is carried as printed; a year row is the median of the year's monthly readings with the count",
+            "identifiers": "the table's 'PCGCD Well ID' — the District's own well id (PC####-####), or a seven-digit id in the state-grid form; a seven-digit id is taken as a TWDB state well number only where the GWDB has a row for it",
+            "county": "Panola (the District's county; the table prints none) — the one GWDB-confirmed well is filed in Panola County by TWDB"}
+    return wells_out, meta
+
+
 def build(only: str | None = None) -> dict:
     wells, parts = [], {}
     held = {}
@@ -1778,6 +2025,13 @@ def build(only: str | None = None) -> dict:
     elif held:
         wells.extend(x for x in held["wells"] if x["district"].startswith("Clearwater"))
         parts.update({k: v for k, v in held["meta"]["sources"].items() if k.startswith("cuwcd")})
+    if not only or only == "pcgcd":
+        w, m = pcgcd()
+        wells.extend(w)
+        parts["pcgcd_monitor_wells"] = m
+    elif held:
+        wells.extend(x for x in held["wells"] if x["district"].startswith("Panola"))
+        parts.update({k: v for k, v in held["meta"]["sources"].items() if k.startswith("pcgcd")})
     # County × aquifer roll-up of the change over each well's own span.
     roll: dict[str, dict] = {}
     for w in wells:
@@ -1801,19 +2055,19 @@ def build(only: str | None = None) -> dict:
     rollup.sort(key=lambda r: (r["district"], r["county"] or "", r["aquifer"]))
     meta = {"version": "district-water-levels-1", "built": _dt.date.today().isoformat(), "retrieved": _dt.date.today().isoformat(),
             "sources": parts, "wells": len(wells), "districts": sorted({w["district"] for w in wells}),
-            "series_note": "HPWD, SPUWCD and PGCD rows are one reading a year (HPWD's in winter, its years before 2016 from the history table behind its public map, marked as such; PGCD states no month); Middle Pecos rows are a calendar year's median of near-daily telemetry, with the count and dates; Mid-East Texas rows are dated field readings (most wells one, filed by the driller at completion), a year's median where a year has several, with the measurer and method words; Hickory rows are one reading a year from the District's own layers (spring or fall, the method not stated); Headwaters rows are the year's median of the District's monthly static levels from its history sheets (readings counted, depth from the sheet's surface elevation) with the current month from its monthly table; Brazos Valley rows are a year's median of the District's dated field readings from its 2020–21 workbook and its 2022–2025 dashboard screenshots (OCR'd, checked against the workbook), every dated reading kept under measurements, no position published; Coastal Plains rows are a year's median of the monthly depths the District's own monitor-well report prints (2005 onward, with the report's positions, casing, depth and slotting), every dated reading kept under measurements — Clearwater UWCD's rows are year medians of the readings its annual report tabulates (quarterly, monthly at some wells, daily at the wells it or TWDB monitors continuously), every dated reading kept",
+            "series_note": "HPWD, SPUWCD and PGCD rows are one reading a year (HPWD's in winter, its years before 2016 from the history table behind its public map, marked as such; PGCD states no month); Middle Pecos rows are a calendar year's median of near-daily telemetry, with the count and dates; Mid-East Texas rows are dated field readings (most wells one, filed by the driller at completion), a year's median where a year has several, with the measurer and method words; Hickory rows are one reading a year from the District's own layers (spring or fall, the method not stated); Headwaters rows are the year's median of the District's monthly static levels from its history sheets (readings counted, depth from the sheet's surface elevation) with the current month from its monthly table; Brazos Valley rows are a year's median of the District's dated field readings from its 2020–21 workbook and its 2022–2025 dashboard screenshots (OCR'd, checked against the workbook), every dated reading kept under measurements, no position published; Coastal Plains rows are a year's median of the monthly depths the District's own monitor-well report prints (2005 onward, with the report's positions, casing, depth and slotting), every dated reading kept under measurements — Clearwater UWCD's rows are year medians of the readings its annual report tabulates (quarterly, monthly at some wells, daily at the wells it or TWDB monitors continuously), every dated reading kept; Panola County GCD's rows are year medians of the monthly depths its annual reports' tables print (2017, 2023 and 2024 read from the text layer; the other years' tables printed as pictures, a scan or without identifiers and refused), every monthly reading kept and dated to its month",
             "readings": sum(len(w["series"]) for w in wells),
             "is_not": "a measured water level at one well on one day a year — not a yield, not pumping, not a permit, and a change at a "
                       "well is not a change at any parcel; the county roll-up is a median over the District's own wells",
             "retention": "state well numbers are TWDB's public keys and are kept; district well ids, permit numbers, owners, measurers' names and comment "
-                         "fields are dropped at the row (Brazos Valley's wells stand under opaque keys; Clearwater's unnumbered columns under their table position, its report's owner names never read)",
+                         "fields are dropped at the row (Brazos Valley's wells stand under opaque keys; Clearwater's unnumbered columns under their table position, its report's owner names never read; Panola County's wells under the District's own well ids, which its table prints in place of any name)",
             "access": "public ArcGIS REST services, a public item, and the PDFs, workbook and screenshot zips a district's own website links, read without login; counts checked against the service's own count where one is served"}
     return {"meta": meta, "rollup": rollup, "wells": wells}
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--only", choices=["hpwd", "spuwcd", "mpgcd", "pgcd", "metgcd", "hickory", "hgcd", "bvgcd", "cpgcd", "cuwcd"])
+    ap.add_argument("--only", choices=["hpwd", "spuwcd", "mpgcd", "pgcd", "metgcd", "hickory", "hgcd", "bvgcd", "cpgcd", "cuwcd", "pcgcd"])
     ap.add_argument("--out", default=OUT)
     a = ap.parse_args()
     d = build(a.only)

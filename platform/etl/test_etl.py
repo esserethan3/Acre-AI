@@ -9293,6 +9293,32 @@ if os.path.exists(_dpp):
           "  the Reeves clause names the approvals, the drilling permits and the registrations, and never says 'produced'")
     check(all(o.get("source", {}).get("url") and o["source"].get("title") and o.get("method") and o.get("unit_as_printed") and o.get("period") for o in _dpo),
           "every observation carries its document, title, method, printed unit and period")
+    # Batch 16: Headwaters GCD (Kerr County) — its chart of permits, permitted and pumped 2003–2025 and its 2025 annual groundwater report.
+    _hwo = [o for o in _dpo if o["district"].startswith("Headwaters")]
+    _hwd = _dpd["districts"].get("Headwaters Groundwater Conservation District") or {}
+    _hwt = {(o["year"], o["scope"], o["category"], o["measure"]): o for o in _hwo}
+    check(len(_hwo) == 51 and _hwd.get("years") and _hwd["years"][0] == 2003 and _hwd["years"][-1] == 2025 and _hwd["counties"] == ["Kerr"] and not _hwd["notes"]
+          and _hwt[(2003, "district", "TOTAL", "permitted_af")]["value_af"] == 7027.0 and _hwt[(2003, "district", "TOTAL", "permitted_af")]["permits"] == 60
+          and _hwt[(2025, "district", "TOTAL", "permitted_af")]["value_af"] == 10127.0 and _hwt[(2025, "district", "TOTAL", "permitted_af")]["permits"] == 246
+          and _hwt[(2025, "district", "TOTAL", "reported_production_af")]["value_af"] == 4153.0 and _hwt[(2011, "district", "TOTAL", "reported_production_af")]["value_af"] == 4858.0
+          and sum(1 for o in _hwo if o["scope"] == "district" and o["category"] == "TOTAL" and o["measure"] == "permitted_af") == 23
+          and all(o["source"]["page"] == 1 and not o["source"]["title"].startswith("Download") and o["source"].get("link_text") for o in _hwo),
+          f"Headwaters 2003–2025: the chart's 23 years of permits, permitted and pumped, each with the document's own title: {len(_hwo)} observations")
+    check(_hwt[(2025, "aquifer", "Middle Trinity", "permitted_af")]["value_af"] == 5472.0 and _hwt[(2025, "aquifer", "Lower Trinity", "permitted_af")]["value_af"] == 4654.0
+          and _hwt[(2025, "aquifer", "Middle Trinity", "reported_production_af")]["value_af"] == 2894.0 and _hwt[(2025, "aquifer", "Lower Trinity", "reported_production_af")]["gallons_as_printed"] == 410181030.0
+          and _hwt[(2025, "district", "TOTAL", "estimated_exempt_use_af")]["value_af"] == 2815.0
+          and _hwt[(2025, "district", "TOTAL", "estimated_exempt_use_af")]["exempt_wells_estimated"] == 6801
+          and _hwt[(2025, "district", "TOTAL", "estimated_exempt_use_af")]["method"].startswith("estimated (TWDB")
+          and all(o["period"].startswith("the report's year") for o in _hwo if o["scope"] == "aquifer"),
+          "  the 2025 report's aquifer split of permitted and produced, and TWDB's exempt estimate, each under its own measure and method with the gallons beside")
+    _hwc = next((u["checks"] for u in _hwd.get("documents_read", []) if u.get("year") == 2025), {})
+    check(_hwc and all(abs(v) <= 1.0 for k, v in _hwc.items() if isinstance(v, (int, float))) and _hwc["report_permits_minus_chart"] == 0 and sum(_hwc["permits_by_use"].values()) == 246
+          and next(u["checks"] for u in _hwd["documents_read"] if u.get("year") is None)["years_read"] == 23,
+          f"  the report's parts sum to its totals, its gallons agree with its acre-feet, and its 2025 totals equal the chart's: {_hwc}")
+    _hwcl = _dpr.clause("Headwaters Groundwater Conservation District")
+    check("Historic Permit and Production Totals chart states 4,153 acre-feet produced in 2025" in _hwcl and "against 10,127 acre-feet permitted the same year — 41% of the permitted total" in _hwcl
+          and "reported production 2003–2025 ran from 2,233 (2003) to 4,858 (2011) acre-feet" in _hwcl and "exempt wells sit outside the reported figure" in _hwcl and "Download" not in _hwcl,
+          "  the Kerr County clause: the chart's 2025 pumped against permitted, the 2003–2025 range, and that exempt wells sit outside it")
     # Clearwater FY2024, checked against the printed table (page 15): permitted 8,151.57 / actual 3,628.19; Edwards 1,744.79.
     _c24 = _dpx.get(("Clearwater", 2024, "district", "TOTAL", "reported_production_af"))
     _c24p = _dpx.get(("Clearwater", 2024, "district", "TOTAL", "permitted_af"))
@@ -9625,6 +9651,41 @@ if os.path.exists(_dlh):
     _dlkc = _dlv.clause(30.75, -99.23)
     check("Hickory UWCD's own observation well" in _dlkc and "(Hickory)" in _dlkc and "yearly readings" in _dlkc and "Mason County" in _dlkc,
           "  a Mason County point: the District's nearest well, its formation, the yearly readings and the county median")
+    # Batch 16: Headwaters GCD's monitor-well history sheets and monthly table, read from the PDFs its own Water Data page links.
+    import build_district_water_levels as _bdwl
+    check(_bdwl._hgcd_month("Oct-12") == (2012, 10) and _bdwl._hgcd_month("10/28/12") == (2012, 10) and _bdwl._hgcd_month("05/31/2011") == (2011, 5) and _bdwl._hgcd_month("Nov-66") == (1966, 11)
+          and _bdwl._hgcd_month("Jun-31") == (2031, 6) and _bdwl._hgcd_month("--") is None and _bdwl._hgcd_month("1920.4") is None and abs(_bdwl._dms(30, 10, 36.3) - 30.176750) < 1e-5,
+          "the sheet's month labels and cell dates read as (year, month) — two-digit years before 40 are 2000s, the rest 1900s — and a degrees-minutes-seconds GPS reads as decimal")
+    _dlg = _dlhd["meta"]["sources"].get("hgcd_monitor_wells") or {}
+    _dlgw = [w for w in _dlhd["wells"] if w["district"].startswith("Headwaters")]
+    _dlgs = [r for w in _dlgw for r in w["series"]]
+    _dlgk = set()
+    for w in _dlgw:
+        _dlgk.update(w.keys())
+    check(_dlg.get("sheets", {}).get("Edwards", {}).get("wells") == 14 and _dlg["sheets"]["Middle Trinity"]["wells"] == 20 and _dlg["monthly_table"]["wells"] == sum(_dlg["monthly_table"]["wells_the_sheet_counts"]) == 55
+          and _dlg["monthly_table"]["rows_not_parsed"] == 0 and _dlg["wells"] == len(_dlgw) == 60 and _dlg["years"] == [1967, 2026] and _dlg["readings"] == len(_dlgs) and _dlg["monthly_readings_folded"] > 6000
+          and all(v["cells_dated_after_today_skipped"] == 0 for v in _dlg["sheets"].values()) and _dlg["wells_from_the_monthly_table_only"] == 26 and _dlg["coordinates_from_gwdb"] >= 20,
+          f"  Headwaters GCD: 14 Edwards and 20 Middle Trinity wells from the history sheets, 55 from the monthly table (equal to the table's own counts), 60 wells, 1967–2026: {_dlg.get('wells')} {_dlg.get('years')} {_dlg.get('readings')}")
+    check(all(w["county"] == "Kerr" for w in _dlgw) and not _dlgk & {"name", "location", "pin", "HGCD PIN", "Well Name"} and sum(1 for w in _dlgw if w["state_well_number"] is None) <= 1
+          and all(_re.fullmatch(r"\d{7}", w["state_well_number"]) for w in _dlgw if w["state_well_number"]) and sum(1 for w in _dlgw if w["lat"] is None) <= 1
+          and all(w["aquifer"] in ("Edwards", "Middle Trinity", "Lower Trinity", "Ellenburger", "commingled aquifers (as the District codes it)") for w in _dlgw)
+          and "Well Name" in _dlg["dropped_fields"] and "HGCD PIN" in _dlg["dropped_fields"] and "hgcd.org" in _dlg["public_evidence"],
+          "  every Headwaters well is Kerr County's, named by state well number only (ranch and family names and the District's PIN dropped), placed by the sheet's GPS or the GWDB, and typed by aquifer")
+    check(all(r.get("level_ft_msl") and r.get("readings", 0) >= 1 and r["depth_to_water_ft"] is not None and r["first"] <= r["last"] for r in _dlgs)
+          and all(abs((r.get("elevation_ft") or w["altitude_ft"]) - r["level_ft_msl"] - r["depth_to_water_ft"]) < 0.06 for w in _dlgw for r in w["series"] if w.get("altitude_ft"))
+          and _dlg["wells_whose_monthly_table_elevation_differs_from_the_sheet"] == sum(1 for r in _dlgs if r.get("elevation_ft")) == 2
+          and all(r["year"] == 2026 and r["source"] == "the monthly observation table" and r["method"] in ("electric line", "sonic (depth)", "satellite-telemetered recorder (the District's 'Sat')", "sonic (the District's 'Sonic-Nm')")
+                  for r in _dlgs if r.get("source")) and all(len({r["year"] for r in w["series"]}) == len(w["series"]) for w in _dlgw)
+          and max(len(w["series"]) for w in _dlgw) >= 45 and sum(1 for r in _dlgs if r.get("readings", 0) >= 12) > 100,
+          "  a year row is the median of the months read with its count, depth is the sheet's elevation minus the level, the current month carries the District's method, one row a year, the longest record 45+ years")
+    _dlgr = [r for r in _dlhd["rollup"] if r["district"].startswith("Headwaters")]
+    check({r["aquifer"] for r in _dlgr} == {"Edwards", "Middle Trinity"} and next(r for r in _dlgr if r["aquifer"] == "Edwards")["wells"] == 14 and next(r for r in _dlgr if r["aquifer"] == "Middle Trinity")["span"] == "1967–2026",
+          f"  Kerr County's roll-ups: the Edwards network's 14 wells and the Middle Trinity network from 1967: {[(r['aquifer'], r['wells'], r['span']) for r in _dlgr]}")
+    _dlgc = _dlv.clause(30.28, -99.70)
+    check(_dlgc.startswith("; Headwaters GCD's own monthly-read monitor well 5643802 (Edwards), 0.5 mi away, read depth to water 209.3 ft in 2011 (the median of 7 monthly readings) and 202.0 ft in 2026 (one reading, 2026-08, electric line) — the water table there rose 7.3 ft between those two years")
+          and "; across the District's 14 Edwards wells in Kerr County the median change 2006–2026 is " in _dlgc and "A year's median is the middle of that well's monthly static levels as the District's sheet prints them" in _dlgc
+          and "telemetered" not in _dlgc and _dlgc.endswith("not the water table under this parcel, not a yield and not a pumping figure"),
+          f"  a Kerr County point: the nearest Edwards well's earliest and latest year medians, the current month's method, the county's Edwards roll-up, and what a median is not: {_dlgc[:260]}")
 
 # ---------------------------------------------------------------- district well registers and monitoring networks: three publications named for what they are
 print("\ndistrict well registers: Middle Pecos's own register decoded by its own layers, a consultant's subset and a DRAFT network named as such, owners dropped, confidential rows counted")

@@ -542,7 +542,7 @@ stores:
     recheck_days: 180
     builder: "python3 platform/bulk/fetch_district_fee_docs.py"
   district_water_levels.json:
-    source: High Plains UWCD's own ArcGIS server (observation wells; the 1976-to-date water-level history table behind its public map, merged by state well number; well inventory), South Plains UWCD's published water-levels item, Panhandle GCD's Public Map service, Middle Pecos GCD's dashboard route, Mid-East Texas GCD's water-level table on the map service its public dashboard loads, and Hickory UWCD's two water-level layers on its own ArcGIS Online account
+    source: High Plains UWCD's own ArcGIS server (observation wells; the 1976-to-date water-level history table behind its public map, merged by state well number; well inventory), South Plains UWCD's published water-levels item, Panhandle GCD's Public Map service, Middle Pecos GCD's dashboard route, Mid-East Texas GCD's water-level table on the map service its public dashboard loads, and Hickory UWCD's two water-level layers on its own ArcGIS Online account; Headwaters GCD's monitor-well history sheets (Edwards since 2006, Middle Trinity since 1966 — monthly static levels above sea level) and its monthly observation table (55 wells), the PDFs its own Water Data page links, folded to year medians
     source_cadence: annual
     basis: undeclared
     recheck_days: 200
@@ -655,7 +655,7 @@ stores:
       public layer and says a layer MAY carry a record. Re-run when a
       district is asked or answers, or before the next acquisition batch.
   district_production.json:
-    source: the districts' own annual and water-usage reports, read from their text layers (one reader per district layout)
+    source: the districts' own annual and water-usage reports, read from their text layers (one reader per district layout); Headwaters GCD's 'Historic Permit and Production Totals' chart (permits, permitted and pumped 2003–2025, the rows printed under its bars) and its Annual Groundwater Report for 2025 (by aquifer, with TWDB's exempt estimate), both linked from its Water Data page
     source_cadence: annual
     basis: undeclared
     recheck_days: 400

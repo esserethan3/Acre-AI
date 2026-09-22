@@ -44,8 +44,8 @@ OUT = os.path.join(ROOT, "data", "water", "district_agol_probe.json")
 UA = "acre-ai water research (urllib; ArcGIS Online public catalogue)"
 SEARCH = "https://www.arcgis.com/sharing/rest/search"
 KEEP_TYPES = ("Feature Service", "Map Service", "CSV", "Image Service")
-LEVEL = re.compile(r"(depth.?to.?water|water.?level|dtw\b|static.?level|saturated|drawdown|^wl[_\d]|measur)", re.I)
-YEARCOL = re.compile(r"^(19|20)\d{2}$")
+LEVEL = re.compile(r"(depth.?to.?water|water.?level|dtw[_\b\d]|static.?level|saturated|drawdown|^wl[_\d]|measur)", re.I)
+YEARCOL = re.compile(r"^(?:dtw_?|wl_?|f)?(19|20)\d{2}$", re.I)
 PROD = re.compile(r"(pump|produc|metered|withdraw|gallons|acre.?f|af_|usage|use_?\d{4}|reported)", re.I)
 PERMIT = re.compile(r"(permit|allocat|authoriz|permittee|holder)", re.I)
 WELL = re.compile(r"(well|depth|screen|casing|drill|aquifer|owner)", re.I)
@@ -159,7 +159,13 @@ def probe(d: dict, pause: float, known: dict | None = None) -> dict:
             continue
         if SKIP_OWNERS.search(it["owner"] or ""):
             continue
-        it["layers"] = (known or {}).get(it["id"]) or describe(it)
+        held_layers = (known or {}).get(it["id"])
+        if held_layers:
+            # A held description is reused, its class re-judged from the stored field names under the current rules.
+            for L in held_layers:
+                if L.get("fields"):
+                    L["class"] = classify(L["fields"])
+        it["layers"] = held_layers or describe(it)
         kept.append(it)
     classes = sorted({L["class"] for it in kept for L in it["layers"]})
     return {"district": d["name"], "queries": _queries(d), "items_seen": len(items), "items_kept": len(kept),

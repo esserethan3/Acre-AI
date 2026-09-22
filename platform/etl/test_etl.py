@@ -9378,6 +9378,9 @@ if os.path.exists(_dpp):
           and any("do not sum to the district total" in (o.get("note") or "") for o in _dpo if o["scope"] == "management zone")
           and not any(k in _js for k in ("WellId", "Permittee", "OwnerId")),
           "  zone figures carry the note that they do not sum to the total; no per-report row, well id or owner reaches the store")
+    _pa19 = _dpx.get(("Panola", 2019, "district", "TOTAL", "reported_production_af"))
+    check(_pa19 and "read by OCR from a scan" in _pa19["method"] and _dpd["districts"]["Panola County Groundwater Conservation District"]["years"] == list(range(2013, 2025)),
+          "Panola's series is unbroken 2013–2024 once the OCR'd 2019 report is read, and 2019's method names the OCR")
     _nt = _dpx.get(("Northern", 2024, "district", "TOTAL", "reported_production_af"))
     _ntd = _dpd["districts"]["Northern Trinity Groundwater Conservation District"]["documents_read"][0]
     check(_nt and _nt["value_af"] == 11254.0 and _nt["gallons_as_printed"] == 3667024637.0 and "read by OCR" in _nt["method"]
@@ -9416,8 +9419,8 @@ if os.path.exists(_dlp):
     _dlm, _dlw = _dld["meta"], _dld["wells"]
     _dlh = [w for w in _dlw if w["district"].startswith("High Plains")]
     _dls = [w for w in _dlw if w["district"].startswith("South Plains")]
-    check(_dlm["wells"] == len(_dlw) >= 1400 and _dlm["readings"] == sum(len(w["series"]) for w in _dlw) >= 15000 and len(_dlm["districts"]) == 3,
-          f"three districts' networks, {_dlm['wells']} wells and {_dlm['readings']} year rows, counted from the rows")
+    check(_dlm["wells"] == len(_dlw) >= 2200 and _dlm["readings"] == sum(len(w["series"]) for w in _dlw) >= 24000 and len(_dlm["districts"]) == 4,
+          f"four districts' networks, {_dlm['wells']} wells and {_dlm['readings']} year rows, counted from the rows")
     _hs = _dlm["sources"]["hpwd_observation_wells"]
     check(len(_dlh) == _hs["wells"] == _hs["service_count"] and _hs["years"] == list(range(2016, 2027)),
           f"High Plains: {len(_dlh)} wells equal the service's own count, winter readings 2016–2026")
@@ -9484,6 +9487,18 @@ if os.path.exists(_dlp):
     check("Middle Pecos GCD's own telemetered monitor well 5309309" in _mpcl and "median depth to water" in _mpcl and "telemetered readings in 2021" in _mpcl
           and "between those two years' medians" in _mpcl and "not a measurement on a named day" in _mpcl and "winter" not in _mpcl,
           "  a Pecos County point is told the well's yearly medians and that a median is not a reading on a named day")
+    _dlpg = [w for w in _dlw if w["district"].startswith("Panhandle")]
+    _pgs = _dlm["sources"]["pgcd_observation_wells"]
+    _pgi = _pgs["inventory"]
+    check(len(_dlpg) == 765 == _pgs["wells"] == _pgs["service_count"] and _pgs["years"] == list(range(2015, 2027))
+          and all(_re.fullmatch(r"\d{7}", w["state_well_number"] or "") for w in _dlpg) and all(s["depth_to_water_ft"] > 0 for w in _dlpg for s in w["series"])
+          and "negative" in _pgs["sign_as_served"] and _pgi["wells"] == _pgi["service_count"] == sum(c["wells"] for c in _pgi["by_county"].values())
+          and all(sum(c["by_status"].values()) == c["wells"] == sum(c["by_use"].values()) for c in _pgi["by_county"].values()),
+          "Panhandle: 765 observation wells 2015–2026 under seven-digit state well numbers, negative depths stored positive and said so; the 15,387-well register counted by county, status and use, sums checked")
+    _pgc = _dlv.clause(35.45, -101.05)
+    check("Panhandle GCD's own observation well 0640501 (Ogallala)" in _pgc and "over 12 yearly readings" in _pgc and "winter" not in _pgc
+          and "Ogallala wells in Gray County the median change 2015–2026" in _pgc,
+          "  a Gray County point is told the District's well by state well number, its 2015 and 2026 depths, and the county median — yearly, not winter, readings")
     check("not a yield" in _dlm["is_not"] and "permit numbers" in _dlm["retention"] and "without login" in _dlm["access"],
           "the store says what a reading is not, what was dropped, and that access was public")
 

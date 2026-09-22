@@ -571,6 +571,16 @@ stores:
       One quote-first letter per authority under records_requests/water/districts/,
       with its readiness; nothing is sent by this project. Rebuilt whenever
       the locator or an acquisition changes what is already held.
+  district_agol_probe.json:
+    source: the public ArcGIS Online catalogue searched by each authority's own name, and every public service found described by its layer fields
+    source_cadence: undeclared
+    basis: undeclared
+    recheck_days: 180
+    builder: "python3 platform/bulk/probe_district_agol.py"
+    note: >-
+      A probe, not a dataset: a class is a reading of field names on a
+      public layer and says a layer MAY carry a record. Re-run when a
+      district is asked or answers, or before the next acquisition batch.
   district_production.json:
     source: the districts' own annual and water-usage reports, read from their text layers (one reader per district layout)
     source_cadence: annual

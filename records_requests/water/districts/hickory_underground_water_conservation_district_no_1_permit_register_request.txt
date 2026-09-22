@@ -17,7 +17,7 @@ Readiness: NARROWED — part of the ask is already held from a public service; t
 Counties the District's mapped boundary touches (TWDB boundary, not the District's own statement): Concho, Gillespie, Kimble, Llano, Mason, McCulloch, Menard, San Saba
 Website on record: https://hickoryuwcd.org
 Locator finding: DATABASE_APP_ONLY (read 2026-09-22); pages read: https://www.hickoryuwcd.org/, https://www.hickoryuwcd.org/san-angelo-wellfield-history, https://www.hickoryuwcd.org/rainfall, https://www.hickoryuwcd.org/transparency.html
-Already held, NOT asked for: rainfall at the District's gauges (its published layers)
+Already held, NOT asked for: rainfall at the District's gauges (its published layers), its well register as its own 'Public' web map draws it (6,135 wells: use, formation, depth, static level and yield as filed; no volume) and its water-level layers 2016–2026, all from its own ArcGIS Online account
 The ask, narrowed: the permit register and reported production, which the published layers do not carry
 Fields asked: use class, county, aquifer or formation, permitted annual volume and unit, status, term or expiration; reported production by year with unit
 Periods asked: the current register; the most recent five reporting years of production
@@ -49,7 +49,7 @@ whatever the District's system already produces:
      by permit, by use class, by aquifer or for the District as a whole — with
      the unit and the reporting year.
 
-WHAT THIS REQUEST DOES NOT COVER. The following is already published by the District and has been read; no copy is needed: rainfall at the District's gauges (its published layers). This request is for the remainder: the permit register and reported production, which the published layers do not carry.
+WHAT THIS REQUEST DOES NOT COVER. The following is already published by the District and has been read; no copy is needed: rainfall at the District's gauges (its published layers), its well register as its own 'Public' web map draws it (6,135 wells: use, formation, depth, static level and yield as filed; no volume) and its water-level layers 2016–2026, all from its own ArcGIS Online account. This request is for the remainder: the permit register and reported production, which the published layers do not carry.
 
 I am requesting EXISTING RECORDS. I am not asking the District to create a new
 report, perform analysis, or answer questions about the data. If either record

@@ -408,6 +408,94 @@ METGCD_WELLS = f"{METGCD_SVC}/0"
 METGCD_WL = f"{METGCD_SVC}/2"
 
 
+HICKORY_CURRENT = "https://services7.arcgis.com/UCWuMi7Oyffc7dIq/arcgis/rest/services/Water_Levels_2026/FeatureServer/0"
+HICKORY_HISTORY = "https://services7.arcgis.com/UCWuMi7Oyffc7dIq/arcgis/rest/services/StaticWaterLevels/FeatureServer/0"
+
+
+def hickory() -> tuple[list[dict], dict]:
+    """Hickory UWCD's water-level layers on its own ArcGIS Online account, published as public: 'Water Levels 2026'
+    (110 wells, the 2025 and 2026 readings, drawn by the District's public '2026 Water Level Map') and
+    'StaticWaterLevels' (the same 110 wells, 2016–2023 and spring and fall 2024). Joined by the District's well number,
+    which is TWDB's seven-digit state well number. A printed 0 is a missing reading, never a depth. The layers state
+    no method and no month beyond 'spring' and 'fall' for 2024; the 2024 row carries the fall reading with the spring
+    reading beside it. The per-well PDF links (the District's own historic-value sheets) are not followed."""
+    exp_c, exp_h = _count(HICKORY_CURRENT), _count(HICKORY_HISTORY)
+    cur = list(_pages(HICKORY_CURRENT, "*"))
+    hist = list(_pages(HICKORY_HISTORY, "*"))
+    if len(cur) != exp_c or len(hist) != exp_h:
+        raise SystemExit(f"Hickory water levels: service counts {exp_c} / {exp_h}, pull returned {len(cur)} / {len(hist)} — refused")
+    by_no: dict[str, dict] = {}
+    zeros = 0
+    for a in hist:
+        no = str(a.get("Well_Number") or "").strip()
+        if not no:
+            continue
+        w = by_no.setdefault(no, {"lat": a.get("Latitude"), "lon": a.get("Longitude"), "aquifer": a.get("Formation"), "series": {}})
+        for y in range(2016, 2024):
+            v = _num(a.get(f"F{y}"))
+            if v is None:
+                continue
+            if v <= 0:
+                zeros += 1
+                continue
+            w["series"][y] = {"year": y, "depth_to_water_ft": v}
+        fall, spring = _num(a.get("F2024__Fall_")), _num(a.get("F2024__Spring_"))
+        if fall is not None and fall <= 0:
+            zeros += 1
+            fall = None
+        if spring is not None and spring <= 0:
+            zeros += 1
+            spring = None
+        if fall is not None or spring is not None:
+            w["series"][2024] = {"year": 2024, "depth_to_water_ft": fall if fall is not None else spring, "season": "fall" if fall is not None else "spring",
+                                 **({"spring_depth_to_water_ft": spring} if fall is not None and spring is not None else {})}
+    unjoined = 0
+    for a in cur:
+        no = str(a.get("F1_Well_Number") or "").strip()
+        w = by_no.get(no)
+        if not w:
+            w = by_no.setdefault(no, {"lat": a.get("Latitude"), "lon": a.get("Longitude"), "aquifer": a.get("F11_Formation"), "series": {}})
+            unjoined += 1
+        for y in (2025, 2026):
+            v = _num(a.get(f"F{y}_Level"))
+            if v is None:
+                continue
+            if v <= 0:
+                zeros += 1
+                continue
+            w["series"][y] = {"year": y, "depth_to_water_ft": v}
+        if w.get("aquifer") is None:
+            w["aquifer"] = a.get("F11_Formation")
+    wells = []
+    for no, w in sorted(by_no.items()):
+        series = [dict(r, saturated_thickness_ft=None, method="not stated by the layer", water_use=None, remark=None) for _, r in sorted(w["series"].items())]
+        if not series:
+            continue
+        lat, lon = _num(w["lat"]), _num(w["lon"])
+        wells.append({"district": "Hickory Underground Water Conservation District No. 1", "state_well_number": no if re.fullmatch(r"\d{7}", no) else None,
+                      "county": (_county_of_levels(lon, lat) if lat is not None and lon is not None else None), "aquifer": w["aquifer"], "lat": lat, "lon": lon,
+                      "altitude_ft": None, "base_of_aquifer_depth_ft": None, "measuring_point_ft": None, "series": series,
+                      "series_kind": "one reading a year from the District's water-level layers (spring or fall; the month is not stated before 2024)"})
+    years = sorted({r["year"] for w in wells for r in w["series"]})
+    meta = {"service": f"{HICKORY_CURRENT}; {HICKORY_HISTORY}", "wells": len(wells), "wells_without_a_reading": len(by_no) - len(wells), "service_count_current": exp_c, "service_count_history": exp_h,
+            "wells_on_the_2026_layer_only": unjoined, "years": [years[0], years[-1]] if years else None, "readings": sum(len(w["series"]) for w in wells),
+            "printed_zeros_read_as_missing": zeros,
+            "public_evidence": "the District's own ArcGIS Online account (Hickoryuwcd) shares both layers as public; 'Water Levels 2026' is drawn by the District's public '2026 Water Level Map'",
+            "joined_on": "the District's well number, which is TWDB's seven-digit state well number, across the two layers",
+            "dropped_fields": ["Link", "Link_to (the District's per-well PDF sheets, not followed)", "Change", "Most_Recent_Change", "Latest_Date", "ObjectId"],
+            "measurement": "depth to water, feet, one reading a year; the layer states no method; 2024 carries a spring and a fall reading and the row keeps the fall one with the spring beside it",
+            "county": "by position (the layers carry no county field)"}
+    return wells, meta
+
+
+def _county_of_levels(lon, lat):
+    try:
+        import county_shapes  # noqa: E402  (platform/bulk)
+        return county_shapes.county_of(lon, lat)
+    except Exception:  # noqa: BLE001
+        return None
+
+
 def metgcd() -> tuple[list[dict], dict]:
     """Mid-East Texas GCD's water-level table, on the same public map service
     its dashboard (metgcd.halff.com/Map/Public) loads: 6,355 dated depth-to-
@@ -581,6 +669,13 @@ def build(only: str | None = None) -> dict:
     elif held:
         wells.extend(x for x in held["wells"] if x["district"].startswith("Mid-East"))
         parts.update({k: v for k, v in held["meta"]["sources"].items() if k.startswith("metgcd")})
+    if not only or only == "hickory":
+        w, m = hickory()
+        wells.extend(w)
+        parts["hickory_water_levels"] = m
+    elif held:
+        wells.extend(x for x in held["wells"] if x["district"].startswith("Hickory"))
+        parts.update({k: v for k, v in held["meta"]["sources"].items() if k.startswith("hickory")})
     # County × aquifer roll-up of the change over each well's own span.
     roll: dict[str, dict] = {}
     for w in wells:
@@ -604,7 +699,7 @@ def build(only: str | None = None) -> dict:
     rollup.sort(key=lambda r: (r["district"], r["county"] or "", r["aquifer"]))
     meta = {"version": "district-water-levels-1", "built": _dt.date.today().isoformat(), "retrieved": _dt.date.today().isoformat(),
             "sources": parts, "wells": len(wells), "districts": sorted({w["district"] for w in wells}),
-            "series_note": "HPWD, SPUWCD and PGCD rows are one reading a year (HPWD's in winter, its years before 2016 from the history table behind its public map, marked as such; PGCD states no month); Middle Pecos rows are a calendar year's median of near-daily telemetry, with the count and dates; Mid-East Texas rows are dated field readings (most wells one, filed by the driller at completion), a year's median where a year has several, with the measurer and method words",
+            "series_note": "HPWD, SPUWCD and PGCD rows are one reading a year (HPWD's in winter, its years before 2016 from the history table behind its public map, marked as such; PGCD states no month); Middle Pecos rows are a calendar year's median of near-daily telemetry, with the count and dates; Mid-East Texas rows are dated field readings (most wells one, filed by the driller at completion), a year's median where a year has several, with the measurer and method words; Hickory rows are one reading a year from the District's own layers (spring or fall, the method not stated)",
             "readings": sum(len(w["series"]) for w in wells),
             "is_not": "a measured water level at one well on one day a year — not a yield, not pumping, not a permit, and a change at a "
                       "well is not a change at any parcel; the county roll-up is a median over the District's own wells",
@@ -616,7 +711,7 @@ def build(only: str | None = None) -> dict:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--only", choices=["hpwd", "spuwcd", "mpgcd", "pgcd", "metgcd"])
+    ap.add_argument("--only", choices=["hpwd", "spuwcd", "mpgcd", "pgcd", "metgcd", "hickory"])
     ap.add_argument("--out", default=OUT)
     a = ap.parse_args()
     d = build(a.only)

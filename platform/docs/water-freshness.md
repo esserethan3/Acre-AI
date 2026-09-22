@@ -152,7 +152,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 - `district_fees.json` — derived from the district rules documents already held (fetch_district_rules.py)
 - `district_permit_registers.json` — the districts' own websites, searched for a published permit list or production report
 - `district_production.json` — the districts' own annual and water-usage reports, read from their text layers (one reader per district layout)
-- `district_water_levels.json` — High Plains UWCD's own ArcGIS server (observation wells; the 1976-to-date water-level history table behind its public map, merged by state well number; well inventory), South Plains UWCD's published water-levels item, Panhandle GCD's Public Map service, Middle Pecos GCD's dashboard route, and Mid-East Texas GCD's water-level table on the map service its public dashboard loads
+- `district_water_levels.json` — High Plains UWCD's own ArcGIS server (observation wells; the 1976-to-date water-level history table behind its public map, merged by state well number; well inventory), South Plains UWCD's published water-levels item, Panhandle GCD's Public Map service, Middle Pecos GCD's dashboard route, Mid-East Texas GCD's water-level table on the map service its public dashboard loads, and Hickory UWCD's two water-level layers on its own ArcGIS Online account
 - `eaa_permits.json` — Edwards Aquifer Authority Permit Holders List (the Authority's own CSV export)
 - `eaa_program.json` — Edwards Aquifer Authority Rules (the Authority's own rules document)
 - `gw_levels_county.json` — TWDB Groundwater Database water levels, summarised per county and aquifer

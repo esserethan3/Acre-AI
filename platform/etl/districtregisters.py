@@ -78,12 +78,31 @@ def within(lat, lon, radius_km: float = MILE_KM) -> list[tuple[float, dict]]:
     return out
 
 
-def _own_server(district: str) -> bool:
-    """True where the district publishes from its own server rather than through a vendor host (the source's own publisher word)."""
+def _source_of(district: str, kind: str | None = None) -> dict:
+    """The source record for a district (its monitoring-network source where kind is 'monitoring', else its register source)."""
     for src in (meta().get("sources") or {}).values():
-        if src.get("district") == district:
-            return str(src.get("publisher") or "").startswith("the District itself")
-    return False
+        if src.get("district") != district:
+            continue
+        is_mon = "monitoring" in str(src.get("meaning") or "").lower() and "not a well register" in str(src.get("meaning") or "").lower() or "DRAFT" in str(src.get("publisher") or "")
+        if (kind == "monitoring") == is_mon:
+            return src
+    return {}
+
+
+def _own_publication(district: str) -> str | None:
+    """Where the district publishes its register itself, the phrase for it (its own server, or its own ArcGIS Online account); None through a vendor host."""
+    pub = str(_source_of(district).get("publisher") or "")
+    if not pub.startswith("the District itself"):
+        return None
+    return "the well layers its own public map draws from its own server" if "server" in pub else "the PUBLIC-named well layer of its own web map, on its own ArcGIS Online account"
+
+
+USE_CODES = {"d&s": "domestic and stock (the District's code D&S)"}
+
+
+def _use_word(u) -> str:
+    w = _low(u)
+    return USE_CODES.get(w, w)
 
 
 def rollup(district: str, scope: str, name: str) -> dict | None:
@@ -101,7 +120,7 @@ def _low(s) -> str:
 def _well_words(w: dict) -> str:
     bits = []
     if w.get("use"):
-        bits.append(_low(w["use"]))
+        bits.append(_use_word(w["use"]))
     elif w.get("monitoring_type"):
         bits.append(f"a{'n' if w['monitoring_type'][:1].lower() in 'aeiou' else ''} {w['monitoring_type'].lower()} monitoring point")
     if w.get("aquifer"):
@@ -154,28 +173,31 @@ def clause(lat, lon) -> str:
         if kind == "monitoring":
             kinds = Counter(x.get("monitoring_type") or "untyped" for x in wells)
             kind_words = ", ".join(f"{n} {k.lower()}" for k, n in kinds.most_common(3))
-            s = (f"; {sh}'s monitoring network (a DRAFT view published by an ArcGIS Online account that is not the District's, read {read}) "
+            pub = str(_source_of(d, "monitoring").get("publisher") or "")
+            where = ("the District's own monitor-site layer, drawn by the map its website embeds" if pub.startswith("the District itself")
+                     else "a DRAFT view published by an ArcGIS Online account that is not the District's")
+            s = (f"; {sh}'s monitoring network ({where}, read {read}) "
                  f"places {len(wells)} static-level {'point' if len(wells) == 1 else 'points'}"
                  + (f" ({kind_words})" if wells else "") + (f" and {len(gauges)} rain gauge{'s' if len(gauges) != 1 else ''}" if gauges else "")
                  + f" within 1 mi — nearest {mi:.2f} mi away ({_well_words(w)}); the network says where the District reads, and carries no reading here")
         else:
             uses = Counter(x.get("use") or "use not stated" for x in wells)
-            use_words = ", ".join(f"{n} {_low(u)}" for u, n in uses.most_common(3))
+            use_words = ", ".join(f"{n} {_use_word(u)}" for u, n in uses.most_common(3))
             statuses = Counter(_low(x.get("status")) for x in wells if x.get("status") and _low(x.get("status")) not in ("unknown", "not set"))
-            status_words = ", ".join(f"{n} {st}" for st, n in statuses.most_common(3)) or "no status filed"
+            status_words = ("filed " + ", ".join(f"{n} {st}" for st, n in statuses.most_common(3))) if statuses else "no status filed"
             subset = kind == "registered well (consultant-published subset)"
             if subset:
                 head = (f"; a consultant-published subset of {sh}'s register (105 points on ArcGIS Online whose selection the item does not state, "
                         f"read {read}) places {len(wells)} {'well' if len(wells) == 1 else 'wells'} within 1 mi")
             else:
-                where = "the well layers its own public map draws from its own server" if _own_server(d) else "the public well layer it publishes through its dashboard vendor"
+                where = _own_publication(d) or "the public well layer it publishes through its dashboard vendor"
                 head = f"; {sh}'s own well register ({where}, read {read}) places {len(wells)} {'well' if len(wells) == 1 else 'wells'} within 1 mi"
-            s = head + f" — {use_words}; filed {status_words} — nearest {mi:.2f} mi away ({_well_words(w)})"
+            s = head + f" — {use_words}; {status_words} — nearest {mi:.2f} mi away ({_well_words(w)})"
             r = rollup(d, "county", w.get("county")) if w.get("county") and not subset else None
             if r and r["wells"] >= 10:
                 top = list(r["by_use"].items())[:2]
                 s += (f"; the register holds {r['wells']:,} wells across the whole of {r['name']} County, "
-                      + " and ".join(f"{n:,} {'use not stated' if u in ('(not stated)', 'not stated') else _low(u)}" for u, n in top) + " among them"
+                      + " and ".join(f"{n:,} {'use not stated' if u in ('(not stated)', 'not stated') else _use_word(u)}" for u, n in top) + " among them"
                       + (f", median filed depth {r['median_depth_ft']:,.0f} ft over the {r['wells_with_depth']:,} with one" if r.get("median_depth_ft") else ""))
             if subset:
                 s += " — not the District's register and not a count of its wells"

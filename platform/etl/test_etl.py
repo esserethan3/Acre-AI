@@ -9433,8 +9433,8 @@ if os.path.exists(_dlp):
     _dlm, _dlw = _dld["meta"], _dld["wells"]
     _dlh = [w for w in _dlw if w["district"].startswith("High Plains")]
     _dls = [w for w in _dlw if w["district"].startswith("South Plains")]
-    check(_dlm["wells"] == len(_dlw) >= 6600 and _dlm["readings"] == sum(len(w["series"]) for w in _dlw) >= 30000 and len(_dlm["districts"]) == 5,
-          f"five districts' networks and registers-with-dates, {_dlm['wells']} wells and {_dlm['readings']} year rows, counted from the rows")
+    check(_dlm["wells"] == len(_dlw) >= 6600 and _dlm["readings"] == sum(len(w["series"]) for w in _dlw) >= 30000 and len(_dlm["districts"]) >= 6,
+          f"{len(_dlm['districts'])} districts' networks and registers-with-dates, {_dlm['wells']} wells and {_dlm['readings']} year rows, counted from the rows")
     # Mid-East Texas: a register's static levels with dates, most wells one reading, named as such.
     _dlx = [w for w in _dlw if w["district"].startswith("Mid-East")]
     _dlxm = _dlm["sources"]["metgcd_water_levels"]
@@ -9612,6 +9612,19 @@ if os.path.exists(_dlh):
     _dlhc = _dlv.clause(33.58, -101.85)
     check("High Plains UWCD's own observation well" in _dlhc and "median change 19" in _dlhc,
           "  a Lubbock point's county median now spans the history — the change is dated from the 1980s, not 2016")
+    _dlk = _dlhd["meta"]["sources"].get("hickory_water_levels") or {}
+    _dlkw = [w for w in _dlhd["wells"] if w["district"].startswith("Hickory")]
+    _dlks = [r for w in _dlkw for r in w["series"]]
+    check(_dlk.get("service_count_current") == _dlk.get("service_count_history") == 110 and len(_dlkw) == _dlk["wells"] and _dlk["wells"] + _dlk["wells_without_a_reading"] == 110 + _dlk["wells_on_the_2026_layer_only"]
+          and _dlk["years"] == [2016, 2026] and _dlk["readings"] == len(_dlks) and _dlk["printed_zeros_read_as_missing"] > 0 and all(r["depth_to_water_ft"] > 0 for r in _dlks)
+          and all(_re.fullmatch(r"\d{7}", w["state_well_number"]) for w in _dlkw) and all(w.get("county") for w in _dlkw) and "Hickoryuwcd" in _dlk["public_evidence"],
+          f"  Hickory UWCD's two layers joined by TWDB's well number: {len(_dlkw)} wells with a reading of the layers' 110, {len(_dlks)} readings 2016–2026, {_dlk.get('printed_zeros_read_as_missing')} printed zeros read as missing, county by position")
+    check(any(r.get("season") == "fall" and r.get("spring_depth_to_water_ft") for r in _dlks) and all(len({r["year"] for r in w["series"]}) == len(w["series"]) for w in _dlkw)
+          and all(r["method"] == "not stated by the layer" for r in _dlks),
+          "  2024 keeps the fall reading with the spring beside it; one reading a year; the method said to be unstated")
+    _dlkc = _dlv.clause(30.75, -99.23)
+    check("Hickory UWCD's own observation well" in _dlkc and "(Hickory)" in _dlkc and "yearly readings" in _dlkc and "Mason County" in _dlkc,
+          "  a Mason County point: the District's nearest well, its formation, the yearly readings and the county median")
 
 # ---------------------------------------------------------------- district well registers and monitoring networks: three publications named for what they are
 print("\ndistrict well registers: Middle Pecos's own register decoded by its own layers, a consultant's subset and a DRAFT network named as such, owners dropped, confidential rows counted")
@@ -9651,7 +9664,7 @@ if os.path.exists(_drp):
           and sum(1 for w in _mp if w.get("state_well_number")) >= 380 and _drs["mpgcd"]["state_well_number_notes"],
           "  a printed 0 ft is missing, not a depth; a state well number is seven digits or absent, the layer's other spellings noted rather than keyed")
     check(_drm["kinds"]["registered well"] >= len(_mp) and _drm["kinds"]["registered well (consultant-published subset)"] == len(_pr)
-          and _drm["kinds"]["monitoring point"] == len(_kc) - _drm["rain_gauges"] and _drm["kinds"]["rain gauge"] == _drm["rain_gauges"] and sum(_drm["kinds"].values()) == len(_drw)
+          and _drm["kinds"]["monitoring point"] >= len(_kc) - _drm["rain_gauges"] and _drm["kinds"]["rain gauge"] == _drm["rain_gauges"] and sum(_drm["kinds"].values()) == len(_drw)
           and _drm["rain_gauges"] == 23 and all(w["kind"] == "rain gauge" for w in _kc if w.get("monitoring_type") == "Rain Gauge")
           and "not the District's account" in _drs["prairielands"]["publisher"] and "DRAFT" in _drs["kinney"]["publisher"] and "SUBSET" in _drs["prairielands"]["meaning"],
           "  every row is named for what it is: a register row, a consultant's subset row, a monitoring point or a rain gauge; the two non-district publishers are said to be so")
@@ -9706,7 +9719,7 @@ if os.path.exists(_drp):
           "the store says what was dropped, what a register is not, and that a refresh keeps the other districts")
 
     # Batch 10: the Halff GMS server's district registers — read only with public evidence, counted against each service, identity dropped.
-    _gms = {k: v for k, v in _drs.items() if k not in ("mpgcd", "prairielands", "kinney", "high_plains")}  # High Plains publishes from its own server, checked below
+    _gms = {k: v for k, v in _drs.items() if k not in ("mpgcd", "prairielands", "kinney", "high_plains", "hickory", "bseacd")}  # the districts that publish for themselves are checked below
     check(len(_gms) >= 20 and len(_drm["districts"]) >= 22 and _drm["wells"] >= 170000
           and all(("Map/Public" in v["public_evidence"] or "labelled Public" in v["public_evidence"] or "labelled PUBLIC" in v["public_evidence"] or "public variant" in v["public_evidence"]) for v in _gms.values()),
           f"{len(_gms)} Halff-hosted registers across {len(_drm['districts'])} districts, {_drm['wells']:,} wells, every source with the public page or Public label that lets it be read")
@@ -9760,6 +9773,34 @@ if os.path.exists(_drp):
     check("High Plains UWCD's own well register (the well layers its own public map draws from its own server, read 2026-" in _drc6 and "irrigation" in _drc6 and "permitted, filed current" in _drc6
           and "across the whole of Lubbock County" in _drc6 and "use not stated" in _drc6 and "(not stated)" not in _drc6,
           "  a Lubbock point: the District's register from its own server, said to be so; the nearest well permitted and current; the county's register with unstated uses worded as such")
+    # Hickory UWCD's PUBLIC-named layer and Barton Springs/EACD's monitor sites, from the districts' own ArcGIS Online accounts.
+    _hk = [w for w in _drw if w["district"].startswith("Hickory")]
+    _hks = _drs["hickory"]
+    _hkk = set()
+    for w in _hk:
+        _hkk.update(w.keys())
+    check(len(_hk) == _hks["wells_carried"] == _hks["service_count"] == _hks["rows_read"] >= 6000 and not _hks["fields_not_mapped"] and "PUBLIC" in _hks["public_evidence"]
+          and _hks["publisher"].startswith("the District itself") and not _hkk & {"A_FIELD_", "C_WELL_NAME", "I_driller", "zt_WELL_LOG", "FID"}
+          and {"A_FIELD_", "C_WELL_NAME", "I_driller"} <= set(_hks["dropped_fields"]) and _Ctr(w.get("use") for w in _hk)["D&S"] > 4000
+          and sum(1 for w in _hk if w.get("sdr_report_number")) > 3000 and all(0 < w["casing_size_in"] < 40 for w in _hk if w.get("casing_size_in")) and "Casing_Depth" in _hks["field_notes"],
+          f"  Hickory UWCD's register from the PUBLIC-named layer of its own web map: {len(_hk):,} rows equal to the layer's count; field id, name, driller and log link dropped; the doubled 'Casing_Depth' read by range and said so")
+    _bs = [w for w in _drw if w["district"].startswith("Barton Springs")]
+    _bss = _drs["bseacd"]
+    _bsk = set()
+    for w in _bs:
+        _bsk.update(w.keys())
+    check(len(_bs) == _bss["wells_carried"] == _bss["service_count"] == 82 and all(w["kind"] == "monitoring point" for w in _bs) and "embeds" in _bss["public_evidence"]
+          and not _bss["fields_not_mapped"] and not _bsk & {"WellName", "Well_Owner", "OwnerPhone", "OwnerEmail", "AddressLocation", "Directions", "Comment", "ProbeSN"}
+          and _Ctr(w.get("monitoring_type") for w in _bs)["Continuous"] > 30 and not any(w.get("county") in ("False", "True") for w in _bs) and "not a well register" in _bss["meaning"],
+          f"  Barton Springs/EACD's monitoring network: {len(_bs)} sites equal to the layer's count, every row a monitoring point; owner, contact, address, directions, comments and probe fields dropped; a County of 'False' read as none")
+    _drc7 = _drg.clause(30.75, -99.23)
+    check("Hickory UWCD's own well register (the PUBLIC-named well layer of its own web map, on its own ArcGIS Online account, read 2026-" in _drc7 and "domestic and stock (the District's code D&S)" in _drc7
+          and "filed no status filed" not in _drc7 and "; no status filed —" in _drc7 and "across the whole of Mason County" in _drc7,
+          "  a Mason County point: Hickory's register from its own account, D&S expanded, no doubled 'filed', the county's register")
+    _drc8 = _drg.clause(30.08, -97.85)
+    check("Barton Springs/Edwards Aquifer Conservation District's monitoring network (the District's own monitor-site layer, drawn by the map its website embeds" in _drc8
+          and "static-level point" in _drc8 and "carries no reading here" in _drc8 and "DRAFT" not in _drc8,
+          "  a Buda point: Barton Springs' network said to be the District's own, not a DRAFT view, and to carry no reading")
 
 # ---------------------------------------------------------------- district water-quality networks: the District's own sampling, the unit implied and said to be
 print("\ndistrict water quality: Panhandle GCD's 305-well sampling network, three rounds, a blank round never a zero, the nearest well's last sample")
@@ -9931,6 +9972,10 @@ if os.path.exists(_drq):
     check("1976-to-date history" in _hp["already_held"] and "102,677 rows" in _hp["already_held"] and "aquifer atlas" in _hp["already_held"] and "permit register" in _hp["ask"]
           and "no volume" in _hp["already_held"],
           "  High Plains' letter says the register, the water levels back to 1976 and the atlas are held, and asks only for the permitted volumes and production")
+    _hkq = next(r for r in _drr if r["district"].startswith("Hickory"))
+    check(_hkq["readiness"] == "NARROWED" and "6,135 wells" in _hkq["already_held"] and "permit register" in _hkq["ask"]
+          and not any(r["district"].startswith("Barton Springs") and "well register" in (r.get("already_held") or "") for r in _drr),
+          "  Hickory's letter says its register is held and asks only for the permitted volumes and production; Barton Springs' monitoring network is not mistaken for a register")
     # Every letter exists, carries the quote-first clause, the placeholders, and no officer's name.
     _missing, _bad = [], []
     for r in _drr:
@@ -11407,10 +11452,12 @@ _ug.PATH = os.path.join(_wtmp, "usgs_gwlevels.json"); _ug.reload()
 _ugl = _slg.LINES["usgs_groundwater"]({"location.lat": 30.2105, "location.lon": -97.7812})
 _ugl_c = _slg.LINES["usgs_groundwater"]({"location.lat": 30.2105, "location.lon": -97.7812, "parcel.gw_level_well": "5850301"})
 check(", the well the groundwater evidence line cites (state well 5850301)," in _ugl_c and "the same hole" not in _ugl_c, "when the GWDB evidence line cites the same state well number, the line says so instead of counting a second witness")
-check(_ugl == ("USGS groundwater: the nearest USGS-measured site 128 m away (USGS-301237097464801, the same hole the GWDB store holds as state well 5850301, USGS aquifer code S500EDRTRN, constructed depth 388 ft) has 3 depth-to-water readings 1949–2026, "
-               "latest 196 ft below land surface on 2026-09-01; annual medians 1949–2026 (2 years with readings): 209 ft then 198 ft, shallower; 2 such sites within 2 mi (USGS Water Data API, readings through 2026-09-01, read 2026-09-16) — "
-               "field readings at a USGS well, not this parcel's water, not today's level, not a yield or a supply"),
-      f"the line names the nearest site, its GWDB cross-reference, record, latest reading, median change and the count within 2 mi: {_ugl}")
+_ugl_usgs = ("USGS groundwater: the nearest USGS-measured site 128 m away (USGS-301237097464801, the same hole the GWDB store holds as state well 5850301, USGS aquifer code S500EDRTRN, constructed depth 388 ft) has 3 depth-to-water readings 1949–2026, "
+             "latest 196 ft below land surface on 2026-09-01; annual medians 1949–2026 (2 years with readings): 209 ft then 198 ft, shallower; 2 such sites within 2 mi (USGS Water Data API, readings through 2026-09-01, read 2026-09-16) — "
+             "field readings at a USGS well, not this parcel's water, not today's level, not a yield or a supply")
+_ugl_rest = _ugl[len(_ugl_usgs):] if _ugl.startswith(_ugl_usgs) else None
+check(_ugl_rest is not None and (_ugl_rest == "" or (_ugl_rest.startswith("; Barton Springs/Edwards Aquifer Conservation District's monitoring network (") and "carries no reading here" in _ugl_rest)),
+      f"the line names the nearest site, its GWDB cross-reference, record, latest reading, median change and the count within 2 mi, then only the District's own monitoring network beside it: {_ugl}")
 _ugl2 = _slg.LINES["usgs_groundwater"]({"location.lat": 31.0, "location.lon": -100.0})
 check(_ugl2.startswith("USGS groundwater: no USGS-measured groundwater site within 2 mi — the USGS network is sparse and this is not evidence about the water here")
       and _slg.LINES["usgs_groundwater"]({}) is None, "absence is said as absence of a site, never as evidence about the water; no coordinates, no line")

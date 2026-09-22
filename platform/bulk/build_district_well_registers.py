@@ -152,6 +152,33 @@ SOURCES = {
                                "All Others": "https://gis.hpwd.org/arcgis/rest/services/HalffService/WebMapWells/MapServer/1"},
                     "meaning": "the District's well register as its public map draws it: permit type and status, use, aquifer, county, depths and the base of the aquifer at the well",
                     "evidence": "loaded by the District's own public map (map.hpwd.org, linked from hpwd.org) from the District's own ArcGIS server gis.hpwd.org, read without login; the batch-7 read of the same server kept only counts from the LiveAllWells inventory — this is the register itself"},
+    "hickory": {"district": "Hickory Underground Water Conservation District No. 1", "layer": "https://services7.arcgis.com/UCWuMi7Oyffc7dIq/arcgis/rest/services/july2026wellsPUBLIC/FeatureServer/0",
+                "publisher": "the District itself, from its own ArcGIS Online account (Hickoryuwcd)",
+                "meaning": "the District's well register as its 'Public' web map draws it: use, formation, depth, static level as filed, casing, pump setting, power, lift, yield as filed, the aquifer's top, base and net thickness at the well, and the TWDB well-report number",
+                "evidence": "published as PUBLIC by the District's own ArcGIS Online account — the layer is named 'july2026wellsPUBLIC' and is the WELLS layer of the District's 'Public' web map; the District's website links its all-in-one map, which draws the January 2026 layer of the same register",
+                "fields": {"B_TWDB_TRACKING__": "sdr_report_number", "D_COUNTY": "county", "LATITUDE": "lat", "LONGITUDE": "lon", "H_Elev": "elevation_ft", "J_Date_Drilled": "completion_year",
+                           "K_Use": "use", "L_DEPTH": "depth_ft", "M_SWL": "static_level_ft", "N_Casing_Depth": "casing_size_in", "O_Casing_Type": "casing_type", "P_Casing_Depth": "casing_depth_ft",
+                           "Q_Pump_Set": "pump_depth_ft", "R_Power": "power_as_filed", "S_Lift_Metho": "lift_method", "T_Yield": "yield_gpm_as_filed", "ZO_Formation": "aquifer",
+                           "ZP_TOA": "top_of_aquifer_ft", "ZP_BOA": "base_of_aquifer_depth_ft", "ZR_NetThick": "net_thickness_ft"},
+                "drop": ["A_FIELD_", "C_WELL_NAME", "I_driller", "zt_WELL_LOG", "FID", "OBJECTID"],
+                "bounds": {"casing_size_in": (0.5, 36)},
+                "field_notes": "the layer labels two fields 'Casing_Depth': the first (N, values like 4.5 and 6) is read as the casing size in inches and the second (P, values like 65 and 117) as the casing depth in feet, by position and range against the District's other well layer, whose columns are CASING_SIZE, CASING_TYPE, CASING_DEPTH; a first-field value outside 0.5–36 is not an inch size and is not carried, counted; the well-log link repeats the TWDB report number and is dropped",
+                "units": "not stated by the service; feet for depth, static level, casing and pump depths and the aquifer top, base and thickness, inches for casing size and gallons per minute for yield are implied by the District's other well layer's column names"},
+    "bseacd": {"district": "Barton Springs/Edwards Aquifer Conservation District", "layer": "https://services1.arcgis.com/Uprib3b3kfYrpDX6/arcgis/rest/services/July2019/FeatureServer/0", "kind": "monitoring point",
+               "publisher": "the District itself, from its own ArcGIS Online account (jwatson@bseacd.org)",
+               "meaning": "the District's groundwater-monitoring network (its 2019 monitor-site list): where the District reads water levels, continuously or periodically, and each site's aquifer and construction as filed — not a well register and not the readings",
+               "evidence": "the District's website embeds its 'Monitoring Sites' web map (bseacd.maps.arcgis.com), which draws this layer",
+               "fields": {"SWN": "state_well_number", "Status": "monitoring_type", "County": "county", "Date_Drilled": "completion_year", "MP_ft": "measuring_point_as_filed", "TD_ft": "depth_ft",
+                          "AquiferSimple": "aquifer_short", "AquiferCode": "aquifer", "AquiferSetting": "aquifer_setting", "Periodofrecord": "period_of_record_as_filed", "ExistingPeriodOfRecord": "existing_period_of_record",
+                          "BoreholeDiameter_in": "borehole_diameter_in", "CasingType": "casing_type", "CasingDepth": "casing_depth_ft", "ProductionZoneCompletion": "completion_as_filed",
+                          "GeophysicalLog": "geophysical_log_as_filed", "SurfaceGeology": "surface_geology", "DDLat": "lat", "DDLong": "lon", "LSD_ftmsl": "elevation_ft",
+                          "MinDTW": "min_depth_to_water_ft_as_filed", "MaxDTW": "max_depth_to_water_ft_as_filed", "ReportedYield_gpm": "yield_gpm_as_filed",
+                          "SpecificCapacity_gpm_ft": "specific_capacity_gpm_per_ft_as_filed", "MaxDrawdown_ft": "max_drawdown_ft_as_filed", "WaterConductivity_uScm_mgL": "conductivity_as_filed"},
+               "drop": ["ID", "Ranking", "WellName", "OwnerPhone", "Well_Owner", "WellContact", "OwnerEmail", "AddressLocation", "Directions", "Comment", "Comments", "OBJECTID",
+                        "CableInfo", "CableLength", "Combinations_Access", "DateProbe", "Hydraulic_Parameter_notes", "LSDSource", "LatLong_Source", "MaxProbeSubmergence_ft", "MinProbeSubmergence_ft",
+                        "PSI", "ProbeModel", "ProbeSN", "WLChng", "Webmap"],
+               "field_notes": "MinDTW and MaxDTW are the site's filed range of depth to water, not dated readings; WaterConductivity's header names two units (uS/cm and mg/L) and the value is kept as filed; the probe, cable, access-combination and notes fields are equipment and access details, dropped; a County of 'False' is read as none and filled by position",
+               "carries_no_volume": "a monitoring site carries no volume and, on this layer, no reading; it says where the District measures"},
     "brazoria": {"district": "Brazoria County Groundwater Conservation District", "gms": True, "layer": "https://gisservices.halff.com/ags/rest/services/BrazoriaGMS/Brazoria_Wells_PROD/MapServer/3",
                  "evidence": "loaded by the District's public map page bcgroundwater.halff.com/Map/Public, which the District's website links"},
 }
@@ -644,7 +671,61 @@ def hpwd_register(spec: dict) -> tuple[list[dict], dict]:
     return rows, meta
 
 
-READERS = {"mpgcd": mpgcd, "prairielands": prairielands, "kinney": kinney, "high_plains": hpwd_register}
+def agol_register(spec: dict) -> tuple[list[dict], dict]:
+    """A district's own ArcGIS Online layer read through a field map the spec supplies (Hickory UWCD's PUBLIC well
+    layer; Barton Springs/EACD's monitoring sites): every row checked against the layer's count, identity fields
+    dropped by name, a field the map does not name listed as unmapped, county filled by position where blank."""
+    feats, info, expected = _rows(spec["layer"], geometry=False)
+    names = [f["name"] for f in info.get("fields") or []]
+    fmap, drop = spec["fields"], spec["drop"]
+    bounds = spec.get("bounds") or {}
+    rows, swn_notes, by_position, out_of_range = [], Counter(), 0, Counter()
+    for f in feats:
+        a = f["attributes"]
+        r: dict = {"district": spec["district"], "kind": spec.get("kind") or "registered well"}
+        for src, dst in fmap.items():
+            if src not in names:
+                continue
+            v = a.get(src)
+            if dst == "state_well_number":
+                r[dst], note = _swn(v)
+                if note:
+                    swn_notes[note] += 1
+            elif dst in ("lat", "lon"):
+                nv = _num(v)
+                r[dst] = round(nv, 6) if nv is not None else None
+            elif dst.endswith("_year"):
+                r[dst] = _year(v) if isinstance(v, (int, float)) else (int(str(v)[:4]) if v and str(v)[:4].isdigit() and 1800 < int(str(v)[:4]) <= 2100 else None)
+            elif dst.endswith(("_ft", "_in", "_gpm", "_gpm_as_filed")):
+                r[dst] = _pos(v)
+                if dst in bounds and r[dst] is not None and not (bounds[dst][0] <= r[dst] <= bounds[dst][1]):
+                    out_of_range[dst] += 1
+                    r[dst] = None
+            elif dst == "sdr_report_number":
+                r[dst] = int(v) if _pos(v) else None
+            else:
+                t = str(v).strip() if v not in (None, "") else None
+                if t and dst == "county":
+                    t = t.title()
+                r[dst] = t if t and t not in ("0", "None", "Not Set", "UNKNOWN", "Unknown", "False", "True", "N/A") else None
+        if not r.get("county") and r.get("lat") is not None and r.get("lon") is not None:
+            c = _county_of(r["lon"], r["lat"])
+            if c:
+                r["county"], r["county_by_position"] = c, True
+                by_position += 1
+        rows.append(r)
+    meta = {"layer": spec["layer"], "publisher": spec["publisher"], "meaning": spec["meaning"], "public_evidence": spec["evidence"],
+            "service_count": expected, "rows_read": len(feats), "wells_carried": len(rows), "confidential_rows_counted_not_carried": "the layer carries no Confidential field",
+            "county_filled_by_position": by_position, "values_outside_the_stated_range_not_carried": dict(out_of_range), "bounds": {k: list(v) for k, v in bounds.items()},
+            "data_last_edited": _edit(info), "dropped_fields": [n for n in names if n in drop],
+            "fields_not_mapped": sorted(n for n in names if n not in fmap and n not in drop), "state_well_number_notes": dict(swn_notes),
+            "field_notes": spec.get("field_notes"), "units": spec.get("units", "not stated by the service; the field names imply feet, inches and gallons per minute where they say so"),
+            "carries_no_volume": spec.get("carries_no_volume", "no permitted-volume or pumped-volume field; a yield is a rate filed with the well, not a metered volume"),
+            "retrieved": _dt.date.today().isoformat()}
+    return rows, meta
+
+
+READERS = {"mpgcd": mpgcd, "prairielands": prairielands, "kinney": kinney, "high_plains": hpwd_register, "hickory": agol_register, "bseacd": agol_register}
 
 
 def rollups(rows: list[dict]) -> list[dict]:

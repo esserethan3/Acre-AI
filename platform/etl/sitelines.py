@@ -73,6 +73,8 @@ import aquifergeology                                                      # noq
 import bgpz                                                                # noqa: E402
 import reclaimedauth                                                       # noqa: E402
 import prismnormals                                                        # noqa: E402
+import districtproduction                                                  # noqa: E402
+import districtlevels                                                      # noqa: E402
 import pwssources
 import pwswells                                                              # noqa: E402
 import evaporation                                                          # noqa: E402
@@ -88,6 +90,7 @@ import wqp                                                                # noqa
 import flowstats                                                          # noqa: E402
 import wqpresults                                                         # noqa: E402
 import subsidence                                                         # noqa: E402
+import subsidencewells                                                    # noqa: E402
 import gwdbtest                                                          # noqa: E402
 import sdrwell                                                           # noqa: E402
 import ucmrresults                                                       # noqa: E402
@@ -873,6 +876,13 @@ def groundwater_line(r: dict) -> str | None:
         _fee = districtfees.clause(gcd)
         if _fee:
             bits.append(_fee)
+        # AND WHAT THE DISTRICT ITSELF SAYS WAS PUMPED, where it publishes it
+        # (districtproduction.py): the reported total beside the permitted
+        # total in the district's own report, year by year — a district-wide
+        # figure, never this parcel's share.
+        _prod = districtproduction.clause(gcd)
+        if _prod:
+            bits.append(_prod.lstrip("; "))
     elif gcd:
         bits.append("no groundwater district — wells under the rule of capture, no permit")
     if aq and str(aq).upper() != "NONE":
@@ -2428,7 +2438,15 @@ def usgs_groundwater_line(r: dict) -> str | None:
     lat, lon = r.get("location.lat"), r.get("location.lon")
     if lat is None or lon is None:
         return None
-    return usgsgw.line(lat, lon, cited=r.get("parcel.gw_level_well"))
+    base = usgsgw.line(lat, lon, cited=r.get("parcel.gw_level_well"))
+    # And the nearest well in a DISTRICT's own published network, where one
+    # exists (districtlevels.py: High Plains and South Plains UWCDs) — a
+    # measured winter series at a named public well, never the parcel's own
+    # water table.
+    extra = districtlevels.clause(lat, lon)
+    if not extra:
+        return base
+    return (base or "") + extra
 
 
 def groundwater_pumpage_line(r: dict) -> str | None:
@@ -3007,7 +3025,14 @@ def subsidence_line(r: dict) -> str | None:
     if lat is None or lon is None:
         return None
     body = subsidence.line(lat, lon, r.get("parcel.county"))
-    return f"subsidence: {body}" if body else None
+    # The District's own well register around the point (subsidencewells.py): which wells and what for, never how much.
+    reg = subsidencewells.clause(lat, lon)
+    if not body and not reg:
+        return None
+    if reg and (not body or body.rstrip().endswith(".")):
+        reg = reg.lstrip("; ")
+        reg = (" " if body else "") + reg[:1].upper() + reg[1:]
+    return f"subsidence: {(body or '') + reg}"
 
 
 def watershed_line(r: dict) -> str | None:

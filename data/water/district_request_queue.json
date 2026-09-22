@@ -1,0 +1,1701 @@
+{
+ "meta": {
+  "version": "district-request-queue-1",
+  "built": "2026-09-22",
+  "requests": 64,
+  "by_readiness": {
+   "NARROWED": 8,
+   "NEEDS_CONTACT_ROUTE": 7,
+   "NEEDS_HUMAN_LOOK_FIRST": 17,
+   "READY_TO_SEND": 32
+  },
+  "sent": 0,
+  "template": "records_requests/water/district_permit_register_request_TEMPLATE.txt",
+  "letters": "records_requests/water/districts",
+  "who": "the locator's REACHED_NO_PERMIT_RECORD, SITE_REFUSED, SITE_UNREACHABLE and NO_WEBSITE authorities, plus the six DATABASE_APP_ONLY districts, each reconciled against what public services have since supplied",
+  "nothing_sent": "sending, accepting a fee or entering an agreement is a person's decision; every letter asks for the charge estimate first and accepts a link as a complete answer; requester name and address are placeholders",
+  "retention": "no officer's name or address is stored; on receipt the aggregate-only importer keeps counts, sums and a size distribution and drops holder name, permit number and per-permit volume at the row"
+ },
+ "requests": [
+  {
+   "district": "Bandera County River Authority and Groundwater District",
+   "finding": "SITE_REFUSED",
+   "readiness": "NEEDS_HUMAN_LOOK_FIRST",
+   "why": "the site refused this crawler (the site answered HTTP 403 without a readable page); a person opens it once before sending, since a refusal is a fact about the crawler and the District may publish the record",
+   "website": "http://www.bcragd.org/",
+   "read_on": "2026-09-22",
+   "counties_by_boundary": [
+    "Bandera",
+    "Kendall",
+    "Kerr"
+   ],
+   "already_held": "",
+   "ask": "the permit register and five years of reported production (the template's two records)",
+   "letter": "records_requests/water/districts/bandera_county_river_authority_and_groundwater_district_permit_register_request.txt",
+   "contact_route": [
+    "http://www.bcragd.org/",
+    "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo1.asp",
+    "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=1"
+   ],
+   "sent": false,
+   "fee_quoted": null,
+   "response": null
+  },
+  {
+   "district": "Bee Groundwater Conservation District",
+   "finding": "SITE_UNREACHABLE",
+   "readiness": "NEEDS_HUMAN_LOOK_FIRST",
+   "why": "the site did not answer this crawler (ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))); a person opens it once before sending, since a refusal is a fact about the crawler and the District may publish the record",
+   "website": "https://www.beegcd.com/",
+   "read_on": "2026-09-22",
+   "counties_by_boundary": [
+    "Bee",
+    "Goliad",
+    "Live Oak"
+   ],
+   "already_held": "",
+   "ask": "the permit register and five years of reported production (the template's two records)",
+   "letter": "records_requests/water/districts/bee_groundwater_conservation_district_permit_register_request.txt",
+   "contact_route": [
+    "https://www.beegcd.com/",
+    "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo1.asp",
+    "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=1"
+   ],
+   "sent": false,
+   "fee_quoted": null,
+   "response": null
+  },
+  {
+   "district": "Blanco-Pedernales Groundwater Conservation District",
+   "finding": "DATABASE_APP_ONLY",
+   "readiness": "NARROWED",
+   "why": "part of the ask is already held from a public service; the letter asks only for the remainder",
+   "website": "https://bpgcd.org/",
+   "read_on": "2026-09-22",
+   "counties_by_boundary": [
+    "Blanco",
+    "Burnet",
+    "Gillespie",
+    "Hays",
+    "Kendall",
+    "Llano"
+   ],
+   "already_held": "nothing: the well database's data route redirects to a login and was not entered",
+   "ask": "an export of the well and permit database the public viewer draws from (the fields the viewer shows), the permit register and reported production",
+   "letter": "records_requests/water/districts/blanco_pedernales_groundwater_conservation_district_permit_register_request.txt",
+   "contact_route": [
+    "https://bpgcd.org/",
+    "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo1.asp",
+    "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=1"
+   ],
+   "sent": false,
+   "fee_quoted": null,
+   "response": null
+  },
+  {
+   "district": "Brewster County Groundwater Conservation District",
+   "finding": "REACHED_NO_PERMIT_RECORD",
+   "readiness": "READY_TO_SEND",
+   "why": "the District's site answered HTTP 200 on 2026-09-22 and showed no permit list or production report within 2 pages",
+   "website": "http://www.westtexasgroundwater.com/",
+   "read_on": "2026-09-22",
+   "counties_by_boundary": [
+    "Brewster",
+    "Jeff Davis",
+    "Pecos",
+    "Presidio",
+    "Terrell"
+   ],
+   "already_held": "",
+   "ask": "the permit register and five years of reported production (the template's two records)",
+   "letter": "records_requests/water/districts/brewster_county_groundwater_conservation_district_permit_register_request.txt",
+   "contact_route": [
+    "http://www.westtexasgroundwater.com/",
+    "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo1.asp",
+    "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=2"
+   ],
+   "sent": false,
+   "fee_quoted": null,
+   "response": null
+  },
+  {
+   "district": "Brush Country Groundwater Conservation District",
+   "finding": "SITE_REFUSED",
+   "readiness": "NEEDS_HUMAN_LOOK_FIRST",
+   "why": "the site refused this crawler (the site answered HTTP 406 without a readable page); a person opens it once before sending, since a refusal is a fact about the crawler and the District may publish the record",
+   "website": "https://brushcountrygcd.com/",
+   "read_on": "2026-09-22",
+   "counties_by_boundary": [
+    "Brooks",
+    "Hidalgo",
+    "Jim Hogg",
+    "Jim Wells",
+    "Nueces",
+    "San Patricio"
+   ],
+   "already_held": "",
+   "ask": "the permit register and five years of reported production (the template's two records)",
+   "letter": "records_requests/water/districts/brush_country_groundwater_conservation_district_permit_register_request.txt",
+   "contact_route": [
+    "https://brushcountrygcd.com/",
+    "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo1.asp",
+    "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=2"
+   ],
+   "sent": false,
+   "fee_quoted": null,
+   "response": null
+  },
+  {
+   "district": "Central Texas Groundwater Conservation District",
+   "finding": "REACHED_NO_PERMIT_RECORD",
+   "readiness": "READY_TO_SEND",
+   "why": "the District's site answered HTTP 200 on 2026-09-22 and showed no permit list or production report within 8 pages",
+   "website": "https://www.centraltexasgcd.org/",
+   "read_on": "2026-09-22",
+   "counties_by_boundary": [
+    "Burnet",
+    "Lampasas",
+    "Llano",
+    "Travis"
+   ],
+   "already_held": "",
+   "ask": "the permit register and five years of reported production (the template's two records)",
+   "letter": "records_requests/water/districts/central_texas_groundwater_conservation_district_permit_register_request.txt",
+   "contact_route": [
+    "https://www.centraltexasgcd.org/",
+    "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo1.asp",
+    "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=2"
+   ],
+   "sent": false,
+   "fee_quoted": null,
+   "response": null
+  },
+  {
+   "district": "Clear Fork Groundwater Conservation District",
+   "finding": "NO_WEBSITE",
+   "readiness": "NEEDS_CONTACT_ROUTE",
+   "why": "no website on record at TWDB; the contact is TCEQ's GCD contact list",
+   "website": "",
+   "read_on": "2026-09-22",
+   "counties_by_boundary": [
+    "Fisher",
+    "Jones",
+    "Kent",
+    "Nolan",
+    "Scurry"
+   ],
+   "already_held": "",
+   "ask": "the permit register and five years of reported production (the template's two records)",
+   "letter": "records_requests/water/districts/clear_fork_groundwater_conservation_district_permit_register_request.txt",
+   "contact_route": [
+    "",
+    "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo1.asp",
+    "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=2"
+   ],
+   "sent": false,
+   "fee_quoted": null,
+   "response": null
+  },
+  {
+   "district": "Coke County Underground Water Conservation District",
+   "finding": "NO_WEBSITE",
+   "readiness": "NEEDS_CONTACT_ROUTE",
+   "why": "no website on record at TWDB; the contact is TCEQ's GCD contact list",
+   "website": "",
+   "read_on": "2026-09-22",
+   "counties_by_boundary": [
+    "Coke",
+    "Nolan",
+    "Runnels",
+    "Sterling",
+    "Tom Green"
+   ],
+   "already_held": "",
+   "ask": "the permit register and five years of reported production (the template's two records)",
+   "letter": "records_requests/water/districts/coke_county_underground_water_conservation_district_permit_register_request.txt",
+   "contact_route": [
+    "",
+    "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo1.asp",
+    "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=3"
+   ],
+   "sent": false,
+   "fee_quoted": null,
+   "response": null
+  },
+  {
+   "district": "Colorado County Groundwater Conservation District",
+   "finding": "REACHED_NO_PERMIT_RECORD",
+   "readiness": "READY_TO_SEND",
+   "why": "the District's site answered HTTP 200 on 2026-09-22 and showed no permit list or production report within 1 pages",
+   "website": "http://www.ccgcd.net/",
+   "read_on": "2026-09-22",
+   "counties_by_boundary": [
+    "Austin",
+    "Colorado",
+    "Wharton"
+   ],
+   "already_held": "",
+   "ask": "the permit register and five years of reported production (the template's two records)",
+   "letter": "records_requests/water/districts/colorado_county_groundwater_conservation_district_permit_register_request.txt",
+   "contact_route": [
+    "http://www.ccgcd.net/",
+    "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo1.asp",
+    "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=3"
+   ],
+   "sent": false,
+   "fee_quoted": null,
+   "response": null
+  },
+  {
+   "district": "Comal Trinity Groundwater Conservation District",
+   "finding": "DATABASE_APP_ONLY",
+   "readiness": "NARROWED",
+   "why": "part of the ask is already held from a public service; the letter asks only for the remainder",
+   "website": "https://www.comaltrinitygcd.com/",
+   "read_on": "2026-09-22",
+   "counties_by_boundary": [
+    "Bexar",
+    "Comal",
+    "Guadalupe",
+    "Kendall"
+   ],
+   "already_held": "well locations (TCEQ's Submitted Drillers Report layers, which the District's map shows)",
+   "ask": "the permit register and reported production, which the map does not carry",
+   "letter": "records_requests/water/districts/comal_trinity_groundwater_conservation_district_permit_register_request.txt",
+   "contact_route": [
+    "https://www.comaltrinitygcd.com/",
+    "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo1.asp",
+    "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=3"
+   ],
+   "sent": false,
+   "fee_quoted": null,
+   "response": null
+  },
+  {
+   "district": "Crockett County Groundwater Conservation District",
+   "finding": "NO_WEBSITE",
+   "readiness": "NEEDS_CONTACT_ROUTE",
+   "why": "no website on record at TWDB; the contact is TCEQ's GCD contact list",
+   "website": "",
+   "read_on": "2026-09-22",
+   "counties_by_boundary": [
+    "Crockett",
+    "Pecos",
+    "Schleicher",
+    "Sutton",
+    "Terrell",
+    "Val Verde"
+   ],
+   "already_held": "",
+   "ask": "the permit register and five years of reported production (the template's two records)",
+   "letter": "records_requests/water/districts/crockett_county_groundwater_conservation_district_permit_register_request.txt",
+   "contact_route": [
+    "",
+    "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo1.asp",
+    "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=4"
+   ],
+   "sent": false,
+   "fee_quoted": null,
+   "response": null
+  },
+  {
+   "district": "Culberson County Groundwater Conservation District",
+   "finding": "REACHED_NO_PERMIT_RECORD",
+   "readiness": "READY_TO_SEND",
+   "why": "the District's site answered HTTP 200 on 2026-09-22 and showed no permit list or production report within 3 pages",
+   "website": "http://www.co.culberson.tx.us/default.aspx?Culberson_County/GroundWaterConservationDistrict",
+   "read_on": "2026-09-22",
+   "counties_by_boundary": [
+    "Culberson",
+    "Hudspeth",
+    "Jeff Davis"
+   ],
+   "already_held": "",
+   "ask": "the permit register and five years of reported production (the template's two records)",
+   "letter": "records_requests/water/districts/culberson_county_groundwater_conservation_district_permit_register_request.txt",
+   "contact_route": [
+    "http://www.co.culberson.tx.us/default.aspx?Culberson_County/GroundWaterConservationDistrict",
+    "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo1.asp",
+    "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=4"
+   ],
+   "sent": false,
+   "fee_quoted": null,
+   "response": null
+  },
+  {
+   "district": "Duval County Groundwater Conservation District",
+   "finding": "REACHED_NO_PERMIT_RECORD",
+   "readiness": "READY_TO_SEND",
+   "why": "the District's site answered HTTP 200 on 2026-09-22 and showed no permit list or production report within 2 pages",
+   "website": "http://www.duvalgcd.com/",
+   "read_on": "2026-09-22",
+   "counties_by_boundary": [
+    "Duval",
+    "Jim Hogg",
+    "Jim Wells",
+    "McMullen",
+    "Webb"
+   ],
+   "already_held": "",
+   "ask": "the permit register and five years of reported production (the template's two records)",
+   "letter": "records_requests/water/districts/duval_county_groundwater_conservation_district_permit_register_request.txt",
+   "contact_route": [
+    "http://www.duvalgcd.com/",
+    "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo1.asp",
+    "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=4"
+   ],
+   "sent": false,
+   "fee_quoted": null,
+   "response": null
+  },
+  {
+   "district": "Fort Bend Subsidence District",
+   "finding": "SITE_REFUSED",
+   "readiness": "NARROWED",
+   "why": "part of the ask is already held from a public service; the letter asks only for the remainder",
+   "website": "https://fbsubsidence.org/",
+   "read_on": "2026-09-22",
+   "counties_by_boundary": [
+    "Austin",
+    "Brazoria",
+    "Fort Bend",
+    "Waller",
+    "Wharton"
+   ],
+   "already_held": "the District's well register — 2,774 wells with intended use, status, year drilled, depth and screen — from the public feature service behind its Well Radius Report (data last edited 2025-08-07), and the regulatory-area groundwater totals its Annual Groundwater Report states, from the District's public service",
+   "ask": "permitted groundwater volume by regulatory area and calendar year for the most recent five years, at whatever level the District already summarises it, and the Annual Groundwater Report as a document (the District's website answers HTTP 406 to this project's fetcher)",
+   "letter": "records_requests/water/districts/fort_bend_subsidence_district_permit_register_request.txt",
+   "contact_route": [
+    "https://fbsubsidence.org/",
+    "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo3.asp",
+    "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=4"
+   ],
+   "sent": false,
+   "fee_quoted": null,
+   "response": null
+  },
+  {
+   "district": "Garza County Underground Water Conservation District",
+   "finding": "REACHED_NO_PERMIT_RECORD",
+   "readiness": "READY_TO_SEND",
+   "why": "the District's site answered HTTP 200 on 2026-09-22 and showed no permit list or production report within 2 pages",
+   "website": "https://www.garzacounty.net/",
+   "read_on": "2026-09-22",
+   "counties_by_boundary": [
+    "Borden",
+    "Crosby",
+    "Garza",
+    "Kent",
+    "Lynn",
+    "Scurry"
+   ],
+   "already_held": "",
+   "ask": "the permit register and five years of reported production (the template's two records)",
+   "letter": "records_requests/water/districts/garza_county_underground_water_conservation_district_permit_register_request.txt",
+   "contact_route": [
+    "https://www.garzacounty.net/",
+    "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo1.asp",
+    "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=5"
+   ],
+   "sent": false,
+   "fee_quoted": null,
+   "response": null
+  },
+  {
+   "district": "Gateway Groundwater Conservation District",
+   "finding": "REACHED_NO_PERMIT_RECORD",
+   "readiness": "READY_TO_SEND",
+   "why": "the District's site answered HTTP 200 on 2026-09-22 and showed no permit list or production report within 2 pages",
+   "website": "http://gatewaygroundwater.com/",
+   "read_on": "2026-09-22",
+   "counties_by_boundary": [
+    "Baylor",
+    "Childress",
+    "Collingsworth",
+    "Cottle",
+    "Dickens",
+    "Foard",
+    "Hall",
+    "Hardeman",
+    "King",
+    "Knox",
+    "Motley",
+    "Stonewall",
+    "Wilbarger"
+   ],
+   "already_held": "",
+   "ask": "the permit register and five years of reported production (the template's two records)",
+   "letter": "records_requests/water/districts/gateway_groundwater_conservation_district_permit_register_request.txt",
+   "contact_route": [
+    "http://gatewaygroundwater.com/",
+    "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo1.asp",
+    "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=5"
+   ],
+   "sent": false,
+   "fee_quoted": null,
+   "response": null
+  },
+  {
+   "district": "Glasscock Groundwater Conservation District",
+   "finding": "REACHED_NO_PERMIT_RECORD",
+   "readiness": "READY_TO_SEND",
+   "why": "the District's site answered HTTP 200 on 2026-09-22 and showed no permit list or production report within 4 pages",
+   "website": "http://glasscock-groundwater.org/",
+   "read_on": "2026-09-22",
+   "counties_by_boundary": [
+    "Glasscock",
+    "Reagan",
+    "Sterling"
+   ],
+   "already_held": "",
+   "ask": "the permit register and five years of reported production (the template's two records)",
+   "letter": "records_requests/water/districts/glasscock_groundwater_conservation_district_permit_register_request.txt",
+   "contact_route": [
+    "http://glasscock-groundwater.org/",
+    "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo1.asp",
+    "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=5"
+   ],
+   "sent": false,
+   "fee_quoted": null,
+   "response": null
+  },
+  {
+   "district": "Goliad County Groundwater Conservation District",
+   "finding": "SITE_UNREACHABLE",
+   "readiness": "NEEDS_HUMAN_LOOK_FIRST",
+   "why": "the site did not answer this crawler (ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))); a person opens it once before sending, since a refusal is a fact about the crawler and the District may publish the record",
+   "website": "http://www.goliadcogcd.org",
+   "read_on": "2026-09-22",
+   "counties_by_boundary": [
+    "Bee",
+    "DeWitt",
+    "Goliad",
+    "Victoria"
+   ],
+   "already_held": "",
+   "ask": "the permit register and five years of reported production (the template's two records)",
+   "letter": "records_requests/water/districts/goliad_county_groundwater_conservation_district_permit_register_request.txt",
+   "contact_route": [
+    "http://www.goliadcogcd.org",
+    "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo1.asp",
+    "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=5"
+   ],
+   "sent": false,
+   "fee_quoted": null,
+   "response": null
+  },
+  {
+   "district": "Gonzales County Underground Water Conservation District",
+   "finding": "REACHED_NO_PERMIT_RECORD",
+   "readiness": "READY_TO_SEND",
+   "why": "the District's site answered HTTP 200 on 2026-09-22 and showed no permit list or production report within 1 pages",
+   "website": "http://www.gcuwcd.org/",
+   "read_on": "2026-09-22",
+   "counties_by_boundary": [
+    "Caldwell",
+    "Gonzales",
+    "Guadalupe",
+    "Karnes",
+    "Wilson"
+   ],
+   "already_held": "",
+   "ask": "the permit register and five years of reported production (the template's two records)",
+   "letter": "records_requests/water/districts/gonzales_county_underground_water_conservation_district_permit_register_request.txt",
+   "contact_route": [
+    "http://www.gcuwcd.org/",
+    "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo1.asp",
+    "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=5"
+   ],
+   "sent": false,
+   "fee_quoted": null,
+   "response": null
+  },
+  {
+   "district": "Guadalupe County Groundwater Conservation District",
+   "finding": "REACHED_NO_PERMIT_RECORD",
+   "readiness": "READY_TO_SEND",
+   "why": "the District's site answered HTTP 200 on 2026-09-22 and showed no permit list or production report within 4 pages",
+   "website": "http://gcgcd.org",
+   "read_on": "2026-09-22",
+   "counties_by_boundary": [
+    "Bexar",
+    "Caldwell",
+    "Guadalupe"
+   ],
+   "already_held": "",
+   "ask": "the permit register and five years of reported production (the template's two records)",
+   "letter": "records_requests/water/districts/guadalupe_county_groundwater_conservation_district_permit_register_request.txt",
+   "contact_route": [
+    "http://gcgcd.org",
+    "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo1.asp",
+    "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=5"
+   ],
+   "sent": false,
+   "fee_quoted": null,
+   "response": null
+  },
+  {
+   "district": "Harris-Galveston Subsidence District",
+   "finding": "SITE_REFUSED",
+   "readiness": "NARROWED",
+   "why": "part of the ask is already held from a public service; the letter asks only for the remainder",
+   "website": "https://hgsubsidence.org/",
+   "read_on": "2026-09-22",
+   "counties_by_boundary": [
+    "Brazoria",
+    "Chambers",
+    "Galveston",
+    "Harris",
+    "Liberty",
+    "Montgomery",
+    "Waller"
+   ],
+   "already_held": "the District's well register — 15,206 wells with intended use, status, year drilled, depth and screen — from the public feature service behind its Well Radius Report (data last edited 2026-04-24), and the regulatory-area groundwater totals its Annual Groundwater Report states, from the District's public service",
+   "ask": "permitted groundwater volume by regulatory area and calendar year for the most recent five years, at whatever level the District already summarises it, and the Annual Groundwater Report as a document (the District's website answers HTTP 406 to this project's fetcher)",
+   "letter": "records_requests/water/districts/harris_galveston_subsidence_district_permit_register_request.txt",
+   "contact_route": [
+    "https://hgsubsidence.org/",
+    "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo3.asp",
+    "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=5"
+   ],
+   "sent": false,
+   "fee_quoted": null,
+   "response": null
+  },
+  {
+   "district": "Hays Trinity Groundwater Conservation District",
+   "finding": "SITE_REFUSED",
+   "readiness": "NEEDS_HUMAN_LOOK_FIRST",
+   "why": "the site refused this crawler (the site answered HTTP 202 without a readable page); a person opens it once before sending, since a refusal is a fact about the crawler and the District may publish the record",
+   "website": "https://haysgroundwater.com/",
+   "read_on": "2026-09-22",
+   "counties_by_boundary": [
+    "Hays"
+   ],
+   "already_held": "",
+   "ask": "the permit register and five years of reported production (the template's two records)",
+   "letter": "records_requests/water/districts/hays_trinity_groundwater_conservation_district_permit_register_request.txt",
+   "contact_route": [
+    "https://haysgroundwater.com/",
+    "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo2.asp",
+    "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=6"
+   ],
+   "sent": false,
+   "fee_quoted": null,
+   "response": null
+  },
+  {
+   "district": "Hemphill County Underground Water Conservation District",
+   "finding": "REACHED_NO_PERMIT_RECORD",
+   "readiness": "READY_TO_SEND",
+   "why": "the District's site answered HTTP 200 on 2026-09-22 and showed no permit list or production report within 8 pages",
+   "website": "http://www.hemphilluwcd.org/",
+   "read_on": "2026-09-22",
+   "counties_by_boundary": [
+    "Hemphill",
+    "Lipscomb",
+    "Wheeler"
+   ],
+   "already_held": "",
+   "ask": "the permit register and five years of reported production (the template's two records)",
+   "letter": "records_requests/water/districts/hemphill_county_underground_water_conservation_district_permit_register_request.txt",
+   "contact_route": [
+    "http://www.hemphilluwcd.org/",
+    "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo2.asp",
+    "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=6"
+   ],
+   "sent": false,
+   "fee_quoted": null,
+   "response": null
+  },
+  {
+   "district": "Hickory Underground Water Conservation District No. 1",
+   "finding": "DATABASE_APP_ONLY",
+   "readiness": "NARROWED",
+   "why": "part of the ask is already held from a public service; the letter asks only for the remainder",
+   "website": "https://hickoryuwcd.org",
+   "read_on": "2026-09-22",
+   "counties_by_boundary": [
+    "Concho",
+    "Gillespie",
+    "Kimble",
+    "Llano",
+    "Mason",
+    "McCulloch",
+    "Menard",
+    "San Saba"
+   ],
+   "already_held": "rainfall at the District's gauges (its published layers)",
+   "ask": "the permit register and reported production, which the published layers do not carry",
+   "letter": "records_requests/water/districts/hickory_underground_water_conservation_district_no_1_permit_register_request.txt",
+   "contact_route": [
+    "https://hickoryuwcd.org",
+    "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo2.asp",
+    "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=6"
+   ],
+   "sent": false,
+   "fee_quoted": null,
+   "response": null
+  },
+  {
+   "district": "High Plains Underground Water Conservation District No. 1",
+   "finding": "DATABASE_APP_ONLY",
+   "readiness": "NARROWED",
+   "why": "part of the ask is already held from a public service; the letter asks only for the remainder",
+   "website": "http://www.hpwd.org/",
+   "read_on": "2026-09-22",
+   "counties_by_boundary": [
+    "Armstrong",
+    "Bailey",
+    "Briscoe",
+    "Castro",
+    "Cochran",
+    "Crosby",
+    "Deaf Smith",
+    "Floyd",
+    "Garza",
+    "Hale",
+    "Hockley",
+    "Lamb",
+    "Lubbock",
+    "Lynn",
+    "Motley",
+    "Oldham",
+    "Parmer",
+    "Potter",
+    "Randall",
+    "Swisher",
+    "Terry"
+   ],
+   "already_held": "the District's observation-well water levels 2016–2026 and its well inventory as counts, from its public ArcGIS services",
+   "ask": "the permit register with permitted annual volume where the District keeps one, and reported production if any is collected",
+   "letter": "records_requests/water/districts/high_plains_underground_water_conservation_district_no_1_permit_register_request.txt",
+   "contact_route": [
+    "http://www.hpwd.org/",
+    "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo2.asp",
+    "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=6"
+   ],
+   "sent": false,
+   "fee_quoted": null,
+   "response": null
+  },
+  {
+   "district": "Hill Country Underground Water Conservation District",
+   "finding": "SITE_REFUSED",
+   "readiness": "NEEDS_HUMAN_LOOK_FIRST",
+   "why": "the site refused this crawler (the site answered HTTP 406 without a readable page); a person opens it once before sending, since a refusal is a fact about the crawler and the District may publish the record",
+   "website": "https://www.hcuwcd.org/",
+   "read_on": "2026-09-22",
+   "counties_by_boundary": [
+    "Gillespie",
+    "Kerr",
+    "Kimble",
+    "Llano",
+    "Mason"
+   ],
+   "already_held": "",
+   "ask": "the permit register and five years of reported production (the template's two records)",
+   "letter": "records_requests/water/districts/hill_country_underground_water_conservation_district_permit_register_request.txt",
+   "contact_route": [
+    "https://www.hcuwcd.org/",
+    "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo2.asp",
+    "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=6"
+   ],
+   "sent": false,
+   "fee_quoted": null,
+   "response": null
+  },
+  {
+   "district": "Hudspeth County Underground Water Conservation District No. 1",
+   "finding": "NO_WEBSITE",
+   "readiness": "NEEDS_CONTACT_ROUTE",
+   "why": "no website on record at TWDB; the contact is TCEQ's GCD contact list",
+   "website": "",
+   "read_on": "2026-09-22",
+   "counties_by_boundary": [
+    "Hudspeth"
+   ],
+   "already_held": "",
+   "ask": "the permit register and five years of reported production (the template's two records)",
+   "letter": "records_requests/water/districts/hudspeth_county_underground_water_conservation_district_no_1_permit_register_request.txt",
+   "contact_route": [
+    "",
+    "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo2.asp",
+    "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=6"
+   ],
+   "sent": false,
+   "fee_quoted": null,
+   "response": null
+  },
+  {
+   "district": "Jeff Davis County Underground Water Conservation District",
+   "finding": "NO_WEBSITE",
+   "readiness": "NEEDS_CONTACT_ROUTE",
+   "why": "no website on record at TWDB; the contact is TCEQ's GCD contact list",
+   "website": "",
+   "read_on": "2026-09-22",
+   "counties_by_boundary": [
+    "Brewster",
+    "Culberson",
+    "Jeff Davis",
+    "Pecos",
+    "Presidio",
+    "Reeves"
+   ],
+   "already_held": "",
+   "ask": "the permit register and five years of reported production (the template's two records)",
+   "letter": "records_requests/water/districts/jeff_davis_county_underground_water_conservation_district_permit_register_request.txt",
+   "contact_route": [
+    "",
+    "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo2.asp",
+    "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=7"
+   ],
+   "sent": false,
+   "fee_quoted": null,
+   "response": null
+  },
+  {
+   "district": "Kenedy County Groundwater Conservation District",
+   "finding": "REACHED_NO_PERMIT_RECORD",
+   "readiness": "READY_TO_SEND",
+   "why": "the District's site answered HTTP 200 on 2026-09-22 and showed no permit list or production report within 1 pages",
+   "website": "http://www.kenedygcd.com/",
+   "read_on": "2026-09-22",
+   "counties_by_boundary": [
+    "Brooks",
+    "Hidalgo",
+    "Jim Wells",
+    "Kenedy",
+    "Kleberg",
+    "Nueces",
+    "Willacy"
+   ],
+   "already_held": "",
+   "ask": "the permit register and five years of reported production (the template's two records)",
+   "letter": "records_requests/water/districts/kenedy_county_groundwater_conservation_district_permit_register_request.txt",
+   "contact_route": [
+    "http://www.kenedygcd.com/",
+    "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo2.asp",
+    "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=7"
+   ],
+   "sent": false,
+   "fee_quoted": null,
+   "response": null
+  },
+  {
+   "district": "Lipan-Kickapoo Water Conservation District",
+   "finding": "REACHED_NO_PERMIT_RECORD",
+   "readiness": "READY_TO_SEND",
+   "why": "the District's site answered HTTP 200 on 2026-09-22 and showed no permit list or production report within 1 pages",
+   "website": "http://lipan-kickapoo.org/",
+   "read_on": "2026-09-22",
+   "counties_by_boundary": [
+    "Coke",
+    "Coleman",
+    "Concho",
+    "Irion",
+    "Runnels",
+    "Schleicher",
+    "Tom Green"
+   ],
+   "already_held": "",
+   "ask": "the permit register and five years of reported production (the template's two records)",
+   "letter": "records_requests/water/districts/lipan_kickapoo_water_conservation_district_permit_register_request.txt",
+   "contact_route": [
+    "http://lipan-kickapoo.org/",
+    "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo2.asp",
+    "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=7"
+   ],
+   "sent": false,
+   "fee_quoted": null,
+   "response": null
+  },
+  {
+   "district": "Live Oak Underground Water Conservation District",
+   "finding": "REACHED_NO_PERMIT_RECORD",
+   "readiness": "READY_TO_SEND",
+   "why": "the District's site answered HTTP 200 on 2026-09-22 and showed no permit list or production report within 1 pages",
+   "website": "http://louwcd.org/",
+   "read_on": "2026-09-22",
+   "counties_by_boundary": [
+    "Atascosa",
+    "Jim Wells",
+    "Live Oak",
+    "McMullen",
+    "San Patricio"
+   ],
+   "already_held": "",
+   "ask": "the permit register and five years of reported production (the template's two records)",
+   "letter": "records_requests/water/districts/live_oak_underground_water_conservation_district_permit_register_request.txt",
+   "contact_route": [
+    "http://louwcd.org/",
+    "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo2.asp",
+    "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=7"
+   ],
+   "sent": false,
+   "fee_quoted": null,
+   "response": null
+  },
+  {
+   "district": "Lone Star Groundwater Conservation District",
+   "finding": "SITE_REFUSED",
+   "readiness": "NEEDS_HUMAN_LOOK_FIRST",
+   "why": "the site refused this crawler (the site answered HTTP 202 without a readable page); a person opens it once before sending, since a refusal is a fact about the crawler and the District may publish the record",
+   "website": "https://www.lonestargcd.org/",
+   "read_on": "2026-09-22",
+   "counties_by_boundary": [
+    "Grimes",
+    "Harris",
+    "Montgomery",
+    "San Jacinto"
+   ],
+   "already_held": "",
+   "ask": "the permit register and five years of reported production (the template's two records)",
+   "letter": "records_requests/water/districts/lone_star_groundwater_conservation_district_permit_register_request.txt",
+   "contact_route": [
+    "https://www.lonestargcd.org/",
+    "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo2.asp",
+    "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=8"
+   ],
+   "sent": false,
+   "fee_quoted": null,
+   "response": null
+  },
+  {
+   "district": "Lone Wolf Groundwater Conservation District",
+   "finding": "REACHED_NO_PERMIT_RECORD",
+   "readiness": "READY_TO_SEND",
+   "why": "the District's site answered HTTP 200 on 2026-09-22 and showed no permit list or production report within 1 pages",
+   "website": "http://www.lonewolfgwcd.org/",
+   "read_on": "2026-09-22",
+   "counties_by_boundary": [
+    "Coke",
+    "Howard",
+    "Mitchell",
+    "Nolan",
+    "Scurry",
+    "Sterling"
+   ],
+   "already_held": "",
+   "ask": "the permit register and five years of reported production (the template's two records)",
+   "letter": "records_requests/water/districts/lone_wolf_groundwater_conservation_district_permit_register_request.txt",
+   "contact_route": [
+    "http://www.lonewolfgwcd.org/",
+    "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo2.asp",
+    "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=8"
+   ],
+   "sent": false,
+   "fee_quoted": null,
+   "response": null
+  },
+  {
+   "district": "Lost Pines Groundwater Conservation District",
+   "finding": "SITE_REFUSED",
+   "readiness": "NEEDS_HUMAN_LOOK_FIRST",
+   "why": "the site refused this crawler (the site answered HTTP 404 without a readable page); a person opens it once before sending, since a refusal is a fact about the crawler and the District may publish the record",
+   "website": "http://www.lostpineswater.org/",
+   "read_on": "2026-09-22",
+   "counties_by_boundary": [
+    "Bastrop",
+    "Burleson",
+    "Caldwell",
+    "Lee",
+    "Washington",
+    "Williamson"
+   ],
+   "already_held": "",
+   "ask": "the permit register and five years of reported production (the template's two records)",
+   "letter": "records_requests/water/districts/lost_pines_groundwater_conservation_district_permit_register_request.txt",
+   "contact_route": [
+    "http://www.lostpineswater.org/",
+    "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo2.asp",
+    "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=8"
+   ],
+   "sent": false,
+   "fee_quoted": null,
+   "response": null
+  },
+  {
+   "district": "Lower Trinity Groundwater Conservation District",
+   "finding": "REACHED_NO_PERMIT_RECORD",
+   "readiness": "READY_TO_SEND",
+   "why": "the District's site answered HTTP 200 on 2026-09-22 and showed no permit list or production report within 8 pages",
+   "website": "https://www.waterwells.info/",
+   "read_on": "2026-09-22",
+   "counties_by_boundary": [
+    "Angelina",
+    "Liberty",
+    "Montgomery",
+    "Polk",
+    "San Jacinto",
+    "Trinity",
+    "Tyler",
+    "Walker"
+   ],
+   "already_held": "",
+   "ask": "the permit register and five years of reported production (the template's two records)",
+   "letter": "records_requests/water/districts/lower_trinity_groundwater_conservation_district_permit_register_request.txt",
+   "contact_route": [
+    "https://www.waterwells.info/",
+    "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo2.asp",
+    "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=8"
+   ],
+   "sent": false,
+   "fee_quoted": null,
+   "response": null
+  },
+  {
+   "district": "McMullen Groundwater Conservation District",
+   "finding": "SITE_UNREACHABLE",
+   "readiness": "NEEDS_HUMAN_LOOK_FIRST",
+   "why": "the site did not answer this crawler (ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))); a person opens it once before sending, since a refusal is a fact about the crawler and the District may publish the record",
+   "website": "https://www.mcmullengcd.org/",
+   "read_on": "2026-09-22",
+   "counties_by_boundary": [
+    "Atascosa",
+    "La Salle",
+    "McMullen"
+   ],
+   "already_held": "",
+   "ask": "the permit register and five years of reported production (the template's two records)",
+   "letter": "records_requests/water/districts/mcmullen_groundwater_conservation_district_permit_register_request.txt",
+   "contact_route": [
+    "https://www.mcmullengcd.org/",
+    "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo2.asp",
+    "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=8"
+   ],
+   "sent": false,
+   "fee_quoted": null,
+   "response": null
+  },
+  {
+   "district": "Medina County Groundwater Conservation District",
+   "finding": "REACHED_NO_PERMIT_RECORD",
+   "readiness": "READY_TO_SEND",
+   "why": "the District's site answered HTTP 200 on 2026-09-22 and showed no permit list or production report within 1 pages",
+   "website": "https://medinagwcd.org/",
+   "read_on": "2026-09-22",
+   "counties_by_boundary": [
+    "Bandera",
+    "Frio",
+    "Medina",
+    "Uvalde"
+   ],
+   "already_held": "",
+   "ask": "the permit register and five years of reported production (the template's two records)",
+   "letter": "records_requests/water/districts/medina_county_groundwater_conservation_district_permit_register_request.txt",
+   "contact_route": [
+    "https://medinagwcd.org/",
+    "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo2.asp",
+    "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=8"
+   ],
+   "sent": false,
+   "fee_quoted": null,
+   "response": null
+  },
+  {
+   "district": "Menard County Underground Water District",
+   "finding": "NO_WEBSITE",
+   "readiness": "NEEDS_CONTACT_ROUTE",
+   "why": "no website on record at TWDB; the contact is TCEQ's GCD contact list",
+   "website": "",
+   "read_on": "2026-09-22",
+   "counties_by_boundary": [
+    "Concho",
+    "Menard"
+   ],
+   "already_held": "",
+   "ask": "the permit register and five years of reported production (the template's two records)",
+   "letter": "records_requests/water/districts/menard_county_underground_water_district_permit_register_request.txt",
+   "contact_route": [
+    "",
+    "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo2.asp",
+    "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=9"
+   ],
+   "sent": false,
+   "fee_quoted": null,
+   "response": null
+  },
+  {
+   "district": "Mesa Underground Water Conservation District",
+   "finding": "REACHED_NO_PERMIT_RECORD",
+   "readiness": "READY_TO_SEND",
+   "why": "the District's site answered HTTP 200 on 2026-09-22 and showed no permit list or production report within 4 pages",
+   "website": "https://www.mesauwcd.org/",
+   "read_on": "2026-09-22",
+   "counties_by_boundary": [
+    "Borden",
+    "Dawson",
+    "Gaines"
+   ],
+   "already_held": "",
+   "ask": "the permit register and five years of reported production (the template's two records)",
+   "letter": "records_requests/water/districts/mesa_underground_water_conservation_district_permit_register_request.txt",
+   "contact_route": [
+    "https://www.mesauwcd.org/",
+    "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo2.asp",
+    "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=9"
+   ],
+   "sent": false,
+   "fee_quoted": null,
+   "response": null
+  },
+  {
+   "district": "Mesquite Groundwater Conservation District",
+   "finding": "SITE_UNREACHABLE",
+   "readiness": "NEEDS_HUMAN_LOOK_FIRST",
+   "why": "the site did not answer this crawler (ConnectionError: HTTPConnectionPool(host='mesquitegcd.org', port=80): Max retries exceeded with url: / (Caused by NameResolutionError(\"HT); a person opens it once before sending, since a refusal is a fact about the crawler and the District may publish the record",
+   "website": "http://mesquitegcd.org/",
+   "read_on": "2026-09-22",
+   "counties_by_boundary": [
+    "Briscoe",
+    "Childress",
+    "Collingsworth",
+    "Cottle",
+    "Donley",
+    "Hall",
+    "Motley"
+   ],
+   "already_held": "",
+   "ask": "the permit register and five years of reported production (the template's two records)",
+   "letter": "records_requests/water/districts/mesquite_groundwater_conservation_district_permit_register_request.txt",
+   "contact_route": [
+    "http://mesquitegcd.org/",
+    "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo2.asp",
+    "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=9"
+   ],
+   "sent": false,
+   "fee_quoted": null,
+   "response": null
+  },
+  {
+   "district": "Middle Trinity Groundwater Conservation District",
+   "finding": "DATABASE_APP_ONLY",
+   "readiness": "NARROWED",
+   "why": "part of the ask is already held from a public service; the letter asks only for the remainder",
+   "website": "https://www.middletrinitygcd.org/",
+   "read_on": "2026-09-22",
+   "counties_by_boundary": [
+    "Bell",
+    "Bosque",
+    "Brown",
+    "Comanche",
+    "Coryell",
+    "Eastland",
+    "Erath",
+    "Hamilton",
+    "Hill",
+    "Hood",
+    "Johnson",
+    "Lampasas",
+    "McLennan",
+    "Mills",
+    "Somervell"
+   ],
+   "already_held": "aquifer and availability reference layers from the District's public services; the well and permit layers are not public",
+   "ask": "an export of the well and permit layers behind the District's map, the permit register and reported production",
+   "letter": "records_requests/water/districts/middle_trinity_groundwater_conservation_district_permit_register_request.txt",
+   "contact_route": [
+    "https://www.middletrinitygcd.org/",
+    "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo2.asp",
+    "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=9"
+   ],
+   "sent": false,
+   "fee_quoted": null,
+   "response": null
+  },
+  {
+   "district": "Neches and Trinity Valleys Groundwater Conservation District",
+   "finding": "REACHED_NO_PERMIT_RECORD",
+   "readiness": "READY_TO_SEND",
+   "why": "the District's site answered HTTP 200 on 2026-09-22 and showed no permit list or production report within 3 pages",
+   "website": "https://www.ntvgcd.org/",
+   "read_on": "2026-09-22",
+   "counties_by_boundary": [
+    "Anderson",
+    "Cherokee",
+    "Freestone",
+    "Henderson",
+    "Houston",
+    "Kaufman",
+    "Leon",
+    "Nacogdoches",
+    "Navarro",
+    "Rusk",
+    "Smith",
+    "Van Zandt"
+   ],
+   "already_held": "",
+   "ask": "the permit register and five years of reported production (the template's two records)",
+   "letter": "records_requests/water/districts/neches_and_trinity_valleys_groundwater_conservation_district_permit_register_request.txt",
+   "contact_route": [
+    "https://www.ntvgcd.org/",
+    "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo2.asp",
+    "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=9"
+   ],
+   "sent": false,
+   "fee_quoted": null,
+   "response": null
+  },
+  {
+   "district": "North Texas Groundwater Conservation District",
+   "finding": "REACHED_NO_PERMIT_RECORD",
+   "readiness": "READY_TO_SEND",
+   "why": "the District's site answered HTTP 200 on 2026-09-22 and showed no permit list or production report within 5 pages",
+   "website": "http://northtexasgcd.org/",
+   "read_on": "2026-09-22",
+   "counties_by_boundary": [
+    "Collin",
+    "Cooke",
+    "Dallas",
+    "Denton",
+    "Grayson",
+    "Rockwall",
+    "Tarrant"
+   ],
+   "already_held": "",
+   "ask": "the permit register and five years of reported production (the template's two records)",
+   "letter": "records_requests/water/districts/north_texas_groundwater_conservation_district_permit_register_request.txt",
+   "contact_route": [
+    "http://northtexasgcd.org/",
+    "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo2.asp",
+    "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=10"
+   ],
+   "sent": false,
+   "fee_quoted": null,
+   "response": null
+  },
+  {
+   "district": "Pecan Valley Groundwater Conservation District",
+   "finding": "REACHED_NO_PERMIT_RECORD",
+   "readiness": "READY_TO_SEND",
+   "why": "the District's site answered HTTP 200 on 2026-09-22 and showed no permit list or production report within 1 pages",
+   "website": "https://www.pvgcd.org/",
+   "read_on": "2026-09-22",
+   "counties_by_boundary": [
+    "DeWitt",
+    "Goliad",
+    "Gonzales",
+    "Victoria"
+   ],
+   "already_held": "",
+   "ask": "the permit register and five years of reported production (the template's two records)",
+   "letter": "records_requests/water/districts/pecan_valley_groundwater_conservation_district_permit_register_request.txt",
+   "contact_route": [
+    "https://www.pvgcd.org/",
+    "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo3.asp",
+    "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=10"
+   ],
+   "sent": false,
+   "fee_quoted": null,
+   "response": null
+  },
+  {
+   "district": "Pineywoods Groundwater Conservation District",
+   "finding": "SITE_REFUSED",
+   "readiness": "NEEDS_HUMAN_LOOK_FIRST",
+   "why": "the site refused this crawler (the site answered HTTP 403 without a readable page); a person opens it once before sending, since a refusal is a fact about the crawler and the District may publish the record",
+   "website": "http://www.pgcd.org/",
+   "read_on": "2026-09-22",
+   "counties_by_boundary": [
+    "Angelina",
+    "Cherokee",
+    "Jasper",
+    "Nacogdoches",
+    "Polk",
+    "Rusk",
+    "San Augustine",
+    "Shelby",
+    "Trinity"
+   ],
+   "already_held": "",
+   "ask": "the permit register and five years of reported production (the template's two records)",
+   "letter": "records_requests/water/districts/pineywoods_groundwater_conservation_district_permit_register_request.txt",
+   "contact_route": [
+    "http://www.pgcd.org/",
+    "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo3.asp",
+    "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=11"
+   ],
+   "sent": false,
+   "fee_quoted": null,
+   "response": null
+  },
+  {
+   "district": "Plateau Underground Water Conservation and Supply District",
+   "finding": "REACHED_NO_PERMIT_RECORD",
+   "readiness": "READY_TO_SEND",
+   "why": "the District's site answered HTTP 200 on 2026-09-22 and showed no permit list or production report within 4 pages",
+   "website": "http://plateauuwcsd.com/",
+   "read_on": "2026-09-22",
+   "counties_by_boundary": [
+    "Crockett",
+    "Menard",
+    "Schleicher"
+   ],
+   "already_held": "",
+   "ask": "the permit register and five years of reported production (the template's two records)",
+   "letter": "records_requests/water/districts/plateau_underground_water_conservation_and_supply_district_permit_register_request.txt",
+   "contact_route": [
+    "http://plateauuwcsd.com/",
+    "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo3.asp",
+    "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=11"
+   ],
+   "sent": false,
+   "fee_quoted": null,
+   "response": null
+  },
+  {
+   "district": "Plum Creek Conservation District",
+   "finding": "SITE_REFUSED",
+   "readiness": "NEEDS_HUMAN_LOOK_FIRST",
+   "why": "the site refused this crawler (the site answered HTTP 406 without a readable page); a person opens it once before sending, since a refusal is a fact about the crawler and the District may publish the record",
+   "website": "http://www.pccd.org/",
+   "read_on": "2026-09-22",
+   "counties_by_boundary": [
+    "Caldwell",
+    "Hays"
+   ],
+   "already_held": "",
+   "ask": "the permit register and five years of reported production (the template's two records)",
+   "letter": "records_requests/water/districts/plum_creek_conservation_district_permit_register_request.txt",
+   "contact_route": [
+    "http://www.pccd.org/",
+    "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo3.asp",
+    "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=11"
+   ],
+   "sent": false,
+   "fee_quoted": null,
+   "response": null
+  },
+  {
+   "district": "Presidio County Underground Water Conservation District",
+   "finding": "REACHED_NO_PERMIT_RECORD",
+   "readiness": "READY_TO_SEND",
+   "why": "the District's site answered HTTP 200 on 2026-09-22 and showed no permit list or production report within 2 pages",
+   "website": "https://pcuwcd.org/",
+   "read_on": "2026-09-22",
+   "counties_by_boundary": [
+    "Brewster",
+    "Jeff Davis",
+    "Presidio"
+   ],
+   "already_held": "",
+   "ask": "the permit register and five years of reported production (the template's two records)",
+   "letter": "records_requests/water/districts/presidio_county_underground_water_conservation_district_permit_register_request.txt",
+   "contact_route": [
+    "https://pcuwcd.org/",
+    "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo3.asp",
+    "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=11"
+   ],
+   "sent": false,
+   "fee_quoted": null,
+   "response": null
+  },
+  {
+   "district": "Real-Edwards Conservation and Reclamation District",
+   "finding": "REACHED_NO_PERMIT_RECORD",
+   "readiness": "READY_TO_SEND",
+   "why": "the District's site answered HTTP 200 on 2026-09-22 and showed no permit list or production report within 2 pages",
+   "website": "http://www.recrd.org/",
+   "read_on": "2026-09-22",
+   "counties_by_boundary": [
+    "Bandera",
+    "Edwards",
+    "Kerr",
+    "Kinney",
+    "Real",
+    "Sutton",
+    "Val Verde"
+   ],
+   "already_held": "",
+   "ask": "the permit register and five years of reported production (the template's two records)",
+   "letter": "records_requests/water/districts/real_edwards_conservation_and_reclamation_district_permit_register_request.txt",
+   "contact_route": [
+    "http://www.recrd.org/",
+    "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo3.asp",
+    "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=11"
+   ],
+   "sent": false,
+   "fee_quoted": null,
+   "response": null
+  },
+  {
+   "district": "Red River Groundwater Conservation District",
+   "finding": "SITE_UNREACHABLE",
+   "readiness": "NEEDS_HUMAN_LOOK_FIRST",
+   "why": "the site did not answer this crawler (ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))); a person opens it once before sending, since a refusal is a fact about the crawler and the District may publish the record",
+   "website": "http://redrivergcd.org/",
+   "read_on": "2026-09-22",
+   "counties_by_boundary": [
+    "Collin",
+    "Cooke",
+    "Fannin",
+    "Grayson",
+    "Hunt",
+    "Lamar"
+   ],
+   "already_held": "",
+   "ask": "the permit register and five years of reported production (the template's two records)",
+   "letter": "records_requests/water/districts/red_river_groundwater_conservation_district_permit_register_request.txt",
+   "contact_route": [
+    "http://redrivergcd.org/",
+    "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo3.asp",
+    "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=12"
+   ],
+   "sent": false,
+   "fee_quoted": null,
+   "response": null
+  },
+  {
+   "district": "Red Sands Groundwater Conservation District",
+   "finding": "SITE_REFUSED",
+   "readiness": "NEEDS_HUMAN_LOOK_FIRST",
+   "why": "the site refused this crawler (the site answered HTTP 503 without a readable page); a person opens it once before sending, since a refusal is a fact about the crawler and the District may publish the record",
+   "website": "https://rsgcd.org/",
+   "read_on": "2026-09-22",
+   "counties_by_boundary": [
+    "Hidalgo"
+   ],
+   "already_held": "",
+   "ask": "the permit register and five years of reported production (the template's two records)",
+   "letter": "records_requests/water/districts/red_sands_groundwater_conservation_district_permit_register_request.txt",
+   "contact_route": [
+    "https://rsgcd.org/",
+    "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo3.asp",
+    "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=12"
+   ],
+   "sent": false,
+   "fee_quoted": null,
+   "response": null
+  },
+  {
+   "district": "Rolling Plains Groundwater Conservation District",
+   "finding": "SITE_UNREACHABLE",
+   "readiness": "NEEDS_HUMAN_LOOK_FIRST",
+   "why": "the site did not answer this crawler (ConnectionError: HTTPConnectionPool(host='www.rpgcd.org', port=80): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTP); a person opens it once before sending, since a refusal is a fact about the crawler and the District may publish the record",
+   "website": "http://www.rpgcd.org/",
+   "read_on": "2026-09-22",
+   "counties_by_boundary": [
+    "Baylor",
+    "Foard",
+    "Haskell",
+    "Knox",
+    "Throckmorton",
+    "Wilbarger"
+   ],
+   "already_held": "",
+   "ask": "the permit register and five years of reported production (the template's two records)",
+   "letter": "records_requests/water/districts/rolling_plains_groundwater_conservation_district_permit_register_request.txt",
+   "contact_route": [
+    "http://www.rpgcd.org/",
+    "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo3.asp",
+    "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=12"
+   ],
+   "sent": false,
+   "fee_quoted": null,
+   "response": null
+  },
+  {
+   "district": "Rusk County Groundwater Conservation District",
+   "finding": "REACHED_NO_PERMIT_RECORD",
+   "readiness": "READY_TO_SEND",
+   "why": "the District's site answered HTTP 200 on 2026-09-22 and showed no permit list or production report within 1 pages",
+   "website": "http://www.rcgcd.org/",
+   "read_on": "2026-09-22",
+   "counties_by_boundary": [
+    "Gregg",
+    "Panola",
+    "Rusk",
+    "Shelby",
+    "Smith"
+   ],
+   "already_held": "",
+   "ask": "the permit register and five years of reported production (the template's two records)",
+   "letter": "records_requests/water/districts/rusk_county_groundwater_conservation_district_permit_register_request.txt",
+   "contact_route": [
+    "http://www.rcgcd.org/",
+    "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo3.asp",
+    "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=12"
+   ],
+   "sent": false,
+   "fee_quoted": null,
+   "response": null
+  },
+  {
+   "district": "San Patricio County Groundwater Conservation District",
+   "finding": "REACHED_NO_PERMIT_RECORD",
+   "readiness": "READY_TO_SEND",
+   "why": "the District's site answered HTTP 200 on 2026-09-22 and showed no permit list or production report within 2 pages",
+   "website": "http://www.spcgcd.org/",
+   "read_on": "2026-09-22",
+   "counties_by_boundary": [
+    "Aransas",
+    "Nueces",
+    "Refugio",
+    "San Patricio"
+   ],
+   "already_held": "",
+   "ask": "the permit register and five years of reported production (the template's two records)",
+   "letter": "records_requests/water/districts/san_patricio_county_groundwater_conservation_district_permit_register_request.txt",
+   "contact_route": [
+    "http://www.spcgcd.org/",
+    "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo3.asp",
+    "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=12"
+   ],
+   "sent": false,
+   "fee_quoted": null,
+   "response": null
+  },
+  {
+   "district": "Santa Rita Underground Water Conservation District",
+   "finding": "REACHED_NO_PERMIT_RECORD",
+   "readiness": "READY_TO_SEND",
+   "why": "the District's site answered HTTP 200 on 2026-09-22 and showed no permit list or production report within 6 pages",
+   "website": "http://www.santaritauwcd.org/",
+   "read_on": "2026-09-22",
+   "counties_by_boundary": [
+    "Crockett",
+    "Irion",
+    "Reagan"
+   ],
+   "already_held": "",
+   "ask": "the permit register and five years of reported production (the template's two records)",
+   "letter": "records_requests/water/districts/santa_rita_underground_water_conservation_district_permit_register_request.txt",
+   "contact_route": [
+    "http://www.santaritauwcd.org/",
+    "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo3.asp",
+    "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=13"
+   ],
+   "sent": false,
+   "fee_quoted": null,
+   "response": null
+  },
+  {
+   "district": "Saratoga Underground Water Conservation District",
+   "finding": "REACHED_NO_PERMIT_RECORD",
+   "readiness": "READY_TO_SEND",
+   "why": "the District's site answered HTTP 200 on 2026-09-22 and showed no permit list or production report within 4 pages",
+   "website": "https://www.saratogauwcd.org/",
+   "read_on": "2026-09-22",
+   "counties_by_boundary": [
+    "Coryell",
+    "Lampasas",
+    "San Saba"
+   ],
+   "already_held": "",
+   "ask": "the permit register and five years of reported production (the template's two records)",
+   "letter": "records_requests/water/districts/saratoga_underground_water_conservation_district_permit_register_request.txt",
+   "contact_route": [
+    "https://www.saratogauwcd.org/",
+    "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo3.asp",
+    "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=13"
+   ],
+   "sent": false,
+   "fee_quoted": null,
+   "response": null
+  },
+  {
+   "district": "South Plains Underground Water Conservation District",
+   "finding": "DATABASE_APP_ONLY",
+   "readiness": "NARROWED",
+   "why": "part of the ask is already held from a public service; the letter asks only for the remainder",
+   "website": "http://www.spuwcd.org/",
+   "read_on": "2026-09-22",
+   "counties_by_boundary": [
+    "Hockley",
+    "Lynn",
+    "Terry"
+   ],
+   "already_held": "the District's 139-well water-level series 2014–2025 from its published item",
+   "ask": "the permit register with permitted annual volume where the District keeps one, and reported production if any is collected",
+   "letter": "records_requests/water/districts/south_plains_underground_water_conservation_district_permit_register_request.txt",
+   "contact_route": [
+    "http://www.spuwcd.org/",
+    "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo3.asp",
+    "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=13"
+   ],
+   "sent": false,
+   "fee_quoted": null,
+   "response": null
+  },
+  {
+   "district": "Southern Trinity Groundwater Conservation District",
+   "finding": "REACHED_NO_PERMIT_RECORD",
+   "readiness": "READY_TO_SEND",
+   "why": "the District's site answered HTTP 200 on 2026-09-22 and showed no permit list or production report within 3 pages",
+   "website": "https://southerntrinitygcd.org/",
+   "read_on": "2026-09-22",
+   "counties_by_boundary": [
+    "Bosque",
+    "Coryell",
+    "Falls",
+    "Hill",
+    "Limestone",
+    "McLennan"
+   ],
+   "already_held": "",
+   "ask": "the permit register and five years of reported production (the template's two records)",
+   "letter": "records_requests/water/districts/southern_trinity_groundwater_conservation_district_permit_register_request.txt",
+   "contact_route": [
+    "https://southerntrinitygcd.org/",
+    "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo3.asp",
+    "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=13"
+   ],
+   "sent": false,
+   "fee_quoted": null,
+   "response": null
+  },
+  {
+   "district": "Southwestern Travis County Groundwater Conservation District",
+   "finding": "SITE_UNREACHABLE",
+   "readiness": "NEEDS_HUMAN_LOOK_FIRST",
+   "why": "the site did not answer this crawler (ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))); a person opens it once before sending, since a refusal is a fact about the crawler and the District may publish the record",
+   "website": "https://swtcgcd.com/",
+   "read_on": "2026-09-22",
+   "counties_by_boundary": [
+    "Hays",
+    "Travis"
+   ],
+   "already_held": "",
+   "ask": "the permit register and five years of reported production (the template's two records)",
+   "letter": "records_requests/water/districts/southwestern_travis_county_groundwater_conservation_district_permit_register_request.txt",
+   "contact_route": [
+    "https://swtcgcd.com/",
+    "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo3.asp",
+    "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=13"
+   ],
+   "sent": false,
+   "fee_quoted": null,
+   "response": null
+  },
+  {
+   "district": "Starr County Drainage and Groundwater Conservation District",
+   "finding": "NO_WEBSITE",
+   "readiness": "NEEDS_CONTACT_ROUTE",
+   "why": "no website on record at TWDB; the contact is TCEQ's GCD contact list",
+   "website": "",
+   "read_on": "2026-09-22",
+   "counties_by_boundary": [
+    "Hidalgo",
+    "Jim Hogg",
+    "Starr"
+   ],
+   "already_held": "",
+   "ask": "the permit register and five years of reported production (the template's two records)",
+   "letter": "records_requests/water/districts/starr_county_drainage_and_groundwater_conservation_district_permit_register_request.txt",
+   "contact_route": [
+    "",
+    "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo3.asp",
+    "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=14"
+   ],
+   "sent": false,
+   "fee_quoted": null,
+   "response": null
+  },
+  {
+   "district": "Terrell County Groundwater Conservation District",
+   "finding": "REACHED_NO_PERMIT_RECORD",
+   "readiness": "READY_TO_SEND",
+   "why": "the District's site answered HTTP 200 on 2026-09-22 and showed no permit list or production report within 3 pages",
+   "website": "http://www.co.terrell.tx.us/",
+   "read_on": "2026-09-22",
+   "counties_by_boundary": [
+    "Crockett",
+    "Pecos",
+    "Terrell",
+    "Val Verde"
+   ],
+   "already_held": "",
+   "ask": "the permit register and five years of reported production (the template's two records)",
+   "letter": "records_requests/water/districts/terrell_county_groundwater_conservation_district_permit_register_request.txt",
+   "contact_route": [
+    "http://www.co.terrell.tx.us/",
+    "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo3.asp",
+    "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=14"
+   ],
+   "sent": false,
+   "fee_quoted": null,
+   "response": null
+  },
+  {
+   "district": "Upper Trinity Groundwater Conservation District",
+   "finding": "SITE_REFUSED",
+   "readiness": "NEEDS_HUMAN_LOOK_FIRST",
+   "why": "the site refused this crawler (the site answered HTTP 307 without a readable page); a person opens it once before sending, since a refusal is a fact about the crawler and the District may publish the record",
+   "website": "https://uppertrinitygcd.com/",
+   "read_on": "2026-09-22",
+   "counties_by_boundary": [
+    "Clay",
+    "Cooke",
+    "Denton",
+    "Erath",
+    "Hood",
+    "Jack",
+    "Johnson",
+    "Montague",
+    "Parker",
+    "Somervell",
+    "Tarrant",
+    "Wise"
+   ],
+   "already_held": "",
+   "ask": "the permit register and five years of reported production (the template's two records)",
+   "letter": "records_requests/water/districts/upper_trinity_groundwater_conservation_district_permit_register_request.txt",
+   "contact_route": [
+    "https://uppertrinitygcd.com/",
+    "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo3.asp",
+    "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=14"
+   ],
+   "sent": false,
+   "fee_quoted": null,
+   "response": null
+  },
+  {
+   "district": "Uvalde County Underground Water Conservation District",
+   "finding": "REACHED_NO_PERMIT_RECORD",
+   "readiness": "READY_TO_SEND",
+   "why": "the District's site answered HTTP 200 on 2026-09-22 and showed no permit list or production report within 4 pages",
+   "website": "http://www.uvaldecountyuwcd.org/",
+   "read_on": "2026-09-22",
+   "counties_by_boundary": [
+    "Medina",
+    "Uvalde",
+    "Zavala"
+   ],
+   "already_held": "",
+   "ask": "the permit register and five years of reported production (the template's two records)",
+   "letter": "records_requests/water/districts/uvalde_county_underground_water_conservation_district_permit_register_request.txt",
+   "contact_route": [
+    "http://www.uvaldecountyuwcd.org/",
+    "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo3.asp",
+    "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=15"
+   ],
+   "sent": false,
+   "fee_quoted": null,
+   "response": null
+  },
+  {
+   "district": "Wes-Tex Groundwater Conservation District",
+   "finding": "REACHED_NO_PERMIT_RECORD",
+   "readiness": "READY_TO_SEND",
+   "why": "the District's site answered HTTP 200 on 2026-09-22 and showed no permit list or production report within 3 pages",
+   "website": "http://www.westexgcd.org/",
+   "read_on": "2026-09-22",
+   "counties_by_boundary": [
+    "Nolan",
+    "Taylor"
+   ],
+   "already_held": "",
+   "ask": "the permit register and five years of reported production (the template's two records)",
+   "letter": "records_requests/water/districts/wes_tex_groundwater_conservation_district_permit_register_request.txt",
+   "contact_route": [
+    "http://www.westexgcd.org/",
+    "https://www.twdb.texas.gov/groundwater/conservation_districts/gcdinfo3.asp",
+    "https://www.tceq.texas.gov/downloads/groundwater/gcd/gcd-contact-list.pdf#page=15"
+   ],
+   "sent": false,
+   "fee_quoted": null,
+   "response": null
+  }
+ ]
+}

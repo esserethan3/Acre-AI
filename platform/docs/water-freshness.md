@@ -70,7 +70,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `district_rule_docs.json` | FRESH | a district republishes its rules when its board amends them, on no common schedule | observed | — | 2026-09-17 | 5 | 180 |
 | `district_rule_passages.json` | FRESH | a district republishes its rules when its board amends them, on no common schedule | observed | — | 2026-09-17 | 5 | 180 |
 | `district_water_quality.json` | FRESH | a two-year sampling round; the 2025–2026 round was in progress at the first pull (35 wells not yet sampled) | observed | — | 2026-09-22 | 0 | 180 |
-| `district_well_registers.json` | FRESH | edited as wells are filed; each layer's own data-last-edited date is read from the service where it states one | observed | — | 2026-09-22 | 0 | 180 |
+| `district_well_registers.json.gz` | FRESH | edited as wells are filed; each layer's own data-last-edited date is read from the service where it states one | observed | — | 2026-09-22 | 0 | 180 |
 | `dmr_flows.json` | FRESH | a new fiscal-year file each year; the current year's file is revised as reports arrive | source states | — | 2026-09-16 | 6 | 90 |
 | `drought.json` | FRESH | weekly | source states | — | 2026-09-15 | 7 | 7 |
 | `drought_history.json` | FRESH | one new map a week | source states | — | 2026-09-18 | 4 | 90 |
@@ -229,7 +229,7 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 | `district_rule_docs.json` | `python3 platform/bulk/build_district_rule_docs.py --build` |
 | `district_rule_passages.json` | `python3 platform/bulk/fetch_district_rules.py --build` |
 | `district_water_quality.json` | `python3 platform/bulk/build_district_water_quality.py` |
-| `district_well_registers.json` | `python3 platform/bulk/build_district_well_registers.py` |
+| `district_well_registers.json.gz` | `python3 platform/bulk/build_district_well_registers.py` |
 | `dmr_flows.json` | `python3 platform/bulk/build_dmr_flows.py --fy <year>` |
 | `drought.json` | `python3 platform/bulk/build_drought.py` |
 | `drought_history.json` | `python3 platform/bulk/build_drought_history.py` |

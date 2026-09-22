@@ -21,6 +21,7 @@ Usage:
 from __future__ import annotations
 
 import datetime as _dt
+import gzip
 import json
 import os
 import re
@@ -60,7 +61,7 @@ DATASETS = (   # key, label, store file, how the county is found
     ("wqp_measured", "portal stations with a screened measurement", "wqp_results.json via wqp_stations", "county field"),
     ("flow_sites", "gauges and springs with flow statistics", "flow_stats.json", "point"),
     ("subsidence_gnss", "GNSS monuments with a measured subsidence rate", "subsidence.json", "point"),
-    ("district_register_wells", "wells on a district's own published register (Middle Pecos; a consultant's Prairielands subset; Kinney's monitoring points)", "district_well_registers.json", "county field, else point"),
+    ("district_register_wells", "wells on a district's own published register (23 districts on the Halff GMS server, Middle Pecos among them; a consultant's Prairielands subset; Kinney's monitoring points)", "district_well_registers.json.gz", "county field, else point"),
     ("district_wq_wells", "wells in a district's own water-quality sampling network (Panhandle GCD)", "district_water_quality.json", "county field, else point"),
     ("bracs_wells", "BRACS salinity records", "bracs.json", "county field, else point"),
     ("pws_sources", "PWS source wells and intakes", "pws_sources.json", "point"),
@@ -274,6 +275,9 @@ def _load(name):
     p = os.path.join(W, name)
     if not os.path.exists(p):
         return None
+    if p.endswith(".gz"):
+        with gzip.open(p, "rt", encoding="utf-8") as fh:
+            return json.load(fh)
     with open(p, encoding="utf-8") as fh:
         return json.load(fh)
 
@@ -395,7 +399,7 @@ def count(cs: Counties) -> tuple[dict, dict]:
     for w in (d or {}).get("wells", []):
         n = cs.named(w.get("county")) or cs.at(w.get("lat"), w.get("lon"))
         add("bracs_wells", n)
-    d = _load("district_well_registers.json")
+    d = _load("district_well_registers.json.gz")
     for w in (d or {}).get("wells", []):
         if w.get("kind") == "rain gauge":
             continue

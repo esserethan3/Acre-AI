@@ -50,16 +50,20 @@ datasets:
     state: PARTIAL
     gap: acquisition
     why: >
-      6 counties hold a well from a district's own published register or monitoring inventory: Middle Pecos
-      GCD's register (3,346 wells carried, 547 confidential rows counted) from the map service behind its
-      dashboard, a consultant's 105-point subset of Prairielands' register and Kinney County GCD's DRAFT
-      monitoring network — each named for what it is. The registers themselves are the gap: most districts
-      publish none as a file, and the ones read so far were found behind dashboards and catalogue items.
+      110 counties hold a well from a district's own published register or monitoring inventory: 176,820
+      wells across 25 districts — twenty-three districts' registers on the Halff GMS server
+      (gisservices.halff.com), each read only where the district's own public map page loads the service
+      or the district labelled it Public, plus a consultant's 105-point subset of Prairielands' register and
+      Kinney County GCD's DRAFT monitoring network, each named for what it is. Owners, addresses, parcel
+      ids and district well ids are dropped at the row; Confidential rows are counted, not carried. What
+      remains is the districts on no public host: about seventy authorities publish no register at all,
+      and five services on the same host (Brazos Valley, Gonzales, Hemphill, Presidio, the GMA 4
+      compilation) have no public page and no Public label and are listed as not read.
     next: >
-      Read the Halff GMS server (gisservices.halff.com/ags/rest/services) folder by folder — it hosts a
-      <District>_Wells_PROD map service for about thirty districts, each loaded by the district's own
-      public dashboard page (<district>.halff.com/Map/Public) or labelled _Public by the district — under
-      the same retention rule; then the districts on no vendor host through the request queue.
+      Ask the districts on no public host through the request queue (their letters now ask for the
+      register and the permitted volumes); re-check the four unread Halff services for a public page
+      each quarter; and for the twenty-three read, ask for the permitted annual volumes the layers do
+      not carry (their letters are narrowed to that).
   district_wq_wells:
     state: PARTIAL
     gap: acquisition

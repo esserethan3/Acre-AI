@@ -13,10 +13,12 @@ not asked.
 
 
 --- PREPARED FOR THIS DISTRICT (not part of the letter) ---
-Readiness: READY_TO_SEND — the District's site answered HTTP 200 on 2026-09-22 and showed no permit list or production report within 3 pages
+Readiness: NARROWED — part of the ask is already held from a public service; the letter asks only for the remainder
 Counties the District's mapped boundary touches (TWDB boundary, not the District's own statement): Culberson, Hudspeth, Jeff Davis
 Website on record: http://www.co.culberson.tx.us/default.aspx?Culberson_County/GroundWaterConservationDistrict
 Locator finding: REACHED_NO_PERMIT_RECORD (read 2026-09-22); pages read: https://www.co.culberson.tx.us/default.aspx?Culberson_County/GroundWaterConservationDistrict, https://www.co.culberson.tx.us/page/Treasurer.Reports, https://www.co.culberson.tx.us/page/Investment.Reports
+Already held, NOT asked for: the District's well register (945 wells) from the public well layer it publishes through its dashboard vendor (a service the District labelled Public (CulbersonCounty/Wells_PROD_Public); no public map page of the District's was found)
+The ask, narrowed: the permit register with permitted annual volume where the District keeps one, and reported production if any is collected — neither is on the public layer
 Fields asked: use class, county, aquifer or formation, permitted annual volume and unit, status, term or expiration; reported production by year with unit
 Periods asked: the current register; the most recent five reporting years of production
 Formats accepted: the District's existing export (database export, CSV, XLSX, delimited text); a scan if paper; a link if published
@@ -46,6 +48,8 @@ whatever the District's system already produces:
      reporting years, at whatever level the District already summarises it —
      by permit, by use class, by aquifer or for the District as a whole — with
      the unit and the reporting year.
+
+WHAT THIS REQUEST DOES NOT COVER. The following is already published by the District and has been read; no copy is needed: the District's well register (945 wells) from the public well layer it publishes through its dashboard vendor (a service the District labelled Public (CulbersonCounty/Wells_PROD_Public); no public map page of the District's was found). This request is for the remainder: the permit register with permitted annual volume where the District keeps one, and reported production if any is collected — neither is on the public layer.
 
 I am requesting EXISTING RECORDS. I am not asking the District to create a new
 report, perform analysis, or answer questions about the data. If either record

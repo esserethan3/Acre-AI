@@ -150,6 +150,7 @@ def probe(d: dict, pause: float) -> dict:
 
 
 def main(argv=None) -> int:
+    global OUT
     ap = argparse.ArgumentParser()
     ap.add_argument("--district")
     ap.add_argument("--limit", type=int)
@@ -157,7 +158,6 @@ def main(argv=None) -> int:
     ap.add_argument("--out", default=OUT, help="write the store here (a scratch path while a run is in progress)")
     ap.add_argument("--redo", action="store_true", help="re-probe districts already probed today")
     a = ap.parse_args(argv)
-    global OUT
     OUT = a.out
     with open(DIRECTORY, encoding="utf-8") as fh:
         ds = json.load(fh)["districts"]

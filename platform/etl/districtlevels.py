@@ -153,7 +153,7 @@ def clause(lat, lon) -> str:
     short = ("High Plains UWCD" if dist.startswith("High Plains") else "South Plains UWCD" if dist.startswith("South Plains")
              else "Middle Pecos GCD" if dist.startswith("Middle Pecos") else "Panhandle GCD" if dist.startswith("Panhandle")
              else "Mid-East Texas GCD" if dist.startswith("Mid-East") else "Hickory UWCD" if dist.startswith("Hickory")
-             else "Headwaters GCD" if dist.startswith("Headwaters") else dist)
+             else "Headwaters GCD" if dist.startswith("Headwaters") else "Coastal Plains GCD" if dist.startswith("Coastal Plains") else dist)
     change = l["depth_to_water_ft"] - f["depth_to_water_ft"]
     mi = n["km"] * 0.621371
     aq = (w.get("aquifer") or "").split(" (")[0]
@@ -177,7 +177,8 @@ def clause(lat, lon) -> str:
     else:
         read = f"read depth to water {f['depth_to_water_ft']:.1f} ft in {f['year']} and {l['depth_to_water_ft']:.1f} ft in {l['year']}"
         span = f"over {n['readings']} {'winter ' if dist.startswith(('High Plains', 'South Plains')) else 'yearly '}readings"
-    out = (f"; {short}'s own {'monthly-read monitor' if monthly else 'telemetered monitor' if telemetry else 'measured' if field else 'observation'} well {w.get('state_well_number') or '(unnumbered)'}"
+    ident = w.get("state_well_number") or (w.get("label") if w.get("label") else "(unnumbered)")
+    out = (f"; {short}'s own {'monthly-read monitor' if monthly else 'telemetered monitor' if telemetry else 'measured' if field else 'observation'} well {ident}"
            f"{' (' + aq + ')' if aq else ''}, {mi:.1f} mi away, {read} — the water table there "
            f"{'fell' if change > 0.5 else 'rose' if change < -0.5 else 'held'} {abs(change):.1f} ft {span}")
     if l.get("saturated_thickness_ft") is not None and f.get("saturated_thickness_ft") is not None:
@@ -194,7 +195,8 @@ def clause(lat, lon) -> str:
                 f"is {'+' if r['median_change_in_depth_to_water_ft'] > 0 else ''}{r['median_change_in_depth_to_water_ft']:.1f} ft of depth to water "
                 f"({r['wells_deeper']} deeper, {r['wells_shallower']} shallower)")
     out += (f" (district network read {meta().get('retrieved')}). "
-            + ("A year's median is the middle of that well's monthly static levels as the District's sheet prints them (depth from the sheet's surface elevation), not a measurement on a named day — " if monthly
+            + ("A year's median is the middle of that well's monthly depths to water as the District's report prints them, not a measurement on a named day — " if monthly and w.get("altitude_ft") is None
+               else "A year's median is the middle of that well's monthly static levels as the District's sheet prints them (depth from the sheet's surface elevation), not a measurement on a named day — " if monthly
                else "A year's median is the middle of that well's telemetered readings, not a measurement on a named day — " if telemetry
                else "A reading is one measured depth on one day at that well, most of them filed by the driller at completion — " if field
                else "A reading is one measured depth on one day at that well — ")

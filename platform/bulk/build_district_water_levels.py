@@ -1245,6 +1245,161 @@ def bvgcd() -> tuple[list[dict], dict]:
     return wells_out, meta
 
 
+# ---------------------------------------------------------------- Coastal Plains GCD: its monitor-well report, from its own Well Data page
+CPGCD = "Coastal Plains Groundwater Conservation District"
+CPGCD_PAGE = "https://coastalplainsgcd.com/well-data/"
+CPGCD_MW = "https://coastalplainsgcd.com/wp-content/uploads/2025/04/monitor-wells-02-2025.pdf"
+CPGCD_LINK_TEXT = "View the Monitor Well Report"
+_CP_DATE = re.compile(r"\d{1,2}/+\d{1,2}/+\d{2,4}")
+_CP_HEAD = re.compile(r"^(?P<name>[A-Z][A-Za-z0-9#' .]{2,40}?)(?:\s{2,}(?P<casing>\d{1,2})(?:\s+(?P<depth>\d{2,4})(?:\s+(?P<slot>\d+-\d+))?)?)?(?=\s{2,}|\s*$)")
+
+
+def cpgcd_parse_report(text: str) -> tuple[list[dict], dict]:
+    """The District's 'Coastal Plains GCD Monitor Wells' report: a block per well — a report number line ('#1'), a name line
+    carrying casing (in), depth (ft) and slotting, two (deg)(min)(sec) lines, a well-grid line, an SWN on one — and, under
+    it, dates lines each followed by a values line, the value under its date matched BY COLUMN (a blank cell is a month
+    with no reading). A page break does not end a well and a well can start mid-page. The well's name (an owner's, a
+    company's or a place's) and any gate code are dropped at the block; the District's own report number is kept."""
+    lines = text.replace("\f", "\n").split("\n")
+    wells: list[dict] = []
+    c = {"blocks": 0, "gate_codes_dropped": 0, "dates_without_a_value_under_them": 0, "dates_unreadable": 0, "values_read": 0, "duplicate_dates_conflicting_first_kept": 0}
+    cur: dict | None = None
+
+    def newwell(name):
+        nonlocal cur
+        cur = {"name": name, "report_number": None, "casing_in": None, "well_depth_ft": None, "slotting_ft": None, "lat": None, "lon": None, "grid": None, "swn": None, "readings": {}}
+        wells.append(cur)
+        c["blocks"] += 1
+
+    for i, l in enumerate(lines):
+        if re.match(r"^#\d+\b", l):
+            newwell(None)
+            assert cur is not None
+            cur["report_number"] = int(re.match(r"^#(\d+)", l).group(1))  # type: ignore[union-attr]
+        hm = _CP_HEAD.match(l)
+        if l and not l.startswith((" ", "#")) and hm and "Coastal Plains" not in l and l.strip() != "Name" and not re.match(r"^\d", l):
+            if cur is not None and cur["name"] is None:
+                cur["name"] = hm.group("name").strip()
+            else:
+                newwell(hm.group("name").strip())
+            assert cur is not None
+            if hm.group("casing"):
+                cur["casing_in"] = int(hm.group("casing"))
+            if hm.group("depth"):
+                cur["well_depth_ft"] = int(hm.group("depth"))
+            cur["slotting_ft"] = hm.group("slot")
+        if cur is None:
+            continue
+        cm = re.match(r"^\s*(\d+)\(deg\)\s+(\d+)\(min\)\s+([\d.]+)\(sec\)", l)
+        if cm:
+            v = round(_dms(cm.group(1), cm.group(2), cm.group(3)), 6)
+            if cur["lat"] is None:
+                cur["lat"] = v
+            elif cur["lon"] is None:
+                cur["lon"] = -v
+        g = re.search(r"Well Grid:\s*([\d-]+)", l)
+        if g:
+            cur["grid"] = g.group(1)
+        sw = re.search(r"SWN\s*-\s*(\d{7})", l)
+        if sw:
+            cur["swn"] = sw.group(1)
+        if re.search(r"Gate Code", l, re.I):
+            c["gate_codes_dropped"] += 1
+        dates = [(m.group(0), (m.start() + m.end()) / 2) for m in _CP_DATE.finditer(l)]
+        if not dates:
+            continue
+        j = i + 1
+        while j < len(lines) and not re.search(r"\d", lines[j]):
+            j += 1
+        vals = [(m.group(0), (m.start() + m.end()) / 2) for m in re.finditer(r"(?<![\d/(])-?\d+(?:\.\d+)?(?![\d/(])", lines[j])] if j < len(lines) else []
+        vals = [v for v in vals if not _CP_DATE.match(v[0])]
+        for d, x in dates:
+            near = [v for v in vals if abs(v[1] - x) <= 7]
+            if len(near) != 1:
+                c["dates_without_a_value_under_them"] += 1
+                continue
+            p = re.sub(r"/+", "/", d).split("/")
+            try:
+                mo, dy, y = int(p[0]), int(p[1]), int(p[2])
+            except ValueError:
+                c["dates_unreadable"] += 1
+                continue
+            y = y + 2000 if y < 100 else y
+            if not (1 <= mo <= 12 and 1 <= dy <= 31 and 1990 <= y <= _dt.date.today().year):
+                c["dates_unreadable"] += 1
+                continue
+            key = f"{y:04d}-{mo:02d}-{dy:02d}"
+            v = float(near[0][0])
+            if key in cur["readings"] and cur["readings"][key] != v:
+                c["duplicate_dates_conflicting_first_kept"] += 1
+                continue
+            cur["readings"][key] = v
+            c["values_read"] += 1
+    wells = [w for w in wells if w["readings"]]
+    return wells, c
+
+
+def cpgcd() -> tuple[list[dict], dict]:
+    """Coastal Plains GCD's own monitor-well report (February 2025), the PDF its Well Data page links: monthly depth to
+    water at its monitor wells since 2005, with position, casing, depth and slotting as the report prints them. County by
+    point in the county polygons; a well the report prints no position for has none."""
+    import hashlib  # noqa: PLC0415
+    blob = _get(CPGCD_MW)
+    import subprocess  # noqa: PLC0415
+    import tempfile  # noqa: PLC0415
+    with tempfile.TemporaryDirectory() as td:
+        p = os.path.join(td, "doc.pdf")
+        with open(p, "wb") as fh:
+            fh.write(blob)
+        text = subprocess.run(["pdftotext", "-layout", p, "-"], check=True, capture_output=True, text=True, errors="replace").stdout
+        try:
+            pages = int(re.search(r"Pages:\s+(\d+)", subprocess.run(["pdfinfo", p], capture_output=True, text=True).stdout).group(1))  # type: ignore[union-attr]
+        except Exception:  # noqa: BLE001
+            pages = None
+    wells, counts = cpgcd_parse_report(text)
+    cs = None
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from build_water_county_coverage import Counties  # noqa: PLC0415
+        cs = Counties()
+    except Exception:  # noqa: BLE001
+        cs = None
+    wells_out = []
+    years_all: list[int] = []
+    for n, w in enumerate(wells, 1):
+        by_year: dict[int, list] = {}
+        for d, v in sorted(w["readings"].items()):
+            by_year.setdefault(int(d[:4]), []).append((d, v))
+        series = []
+        for y, lst in sorted(by_year.items()):
+            lv = sorted(v for _, v in lst)
+            med = lv[len(lv) // 2] if len(lv) % 2 else round((lv[len(lv) // 2 - 1] + lv[len(lv) // 2]) / 2, 2)
+            series.append({"year": y, "depth_to_water_ft": med, "level_ft_msl": None, "readings": len(lst), "first": lst[0][0], "last": lst[-1][0], "saturated_thickness_ft": None,
+                           "method": "the District's monthly measurement (method not stated on the report)", "water_use": None, "remark": None})
+        years_all.extend(by_year)
+        county = cs.at(w["lat"], w["lon"]) if cs and w["lat"] is not None and w["lon"] is not None else None
+        wells_out.append({"district": CPGCD, "state_well_number": w["swn"], "key": f"cpgcd-{n:02d}", "report_number": w["report_number"],
+                          "label": f"#{w['report_number']} in the District's report" if w["report_number"] else "(a well the District's report lists without a number)",
+                          "county": county, "county_from": "the county polygon the report's own position falls in" if county else None,
+                          "aquifer": "Gulf Coast", "aquifer_from": "the District's whole area lies over the Gulf Coast Aquifer (the report names no formation)",
+                          "lat": w["lat"], "lon": w["lon"], "coordinates": "the District's report (degrees, minutes, seconds as printed)" if w["lat"] is not None else "none printed",
+                          "altitude_ft": None, "base_of_aquifer_depth_ft": None, "measuring_point_ft": None, "well_depth_ft": w["well_depth_ft"],
+                          "casing_in": w["casing_in"], "slotting_ft": w["slotting_ft"], "twdb_grid": w["grid"],
+                          "series_kind": "median of the District's monthly readings (its monitor-well report prints depth to water directly)", "series": series,
+                          "measurements": [{"date": d, "depth_to_water_ft": v} for d, v in sorted(w["readings"].items())]})
+    meta = {"service": f"{CPGCD_PAGE} → '{CPGCD_LINK_TEXT}' ({CPGCD_MW})",
+            "document": {"url": CPGCD_MW, "link_text": CPGCD_LINK_TEXT, "linked_from": CPGCD_PAGE, "bytes": len(blob), "sha256": hashlib.sha256(blob).hexdigest(), "pages": pages, "read_with": "pdftotext -layout"},
+            "parse": counts, "wells": len(wells_out), "wells_with_a_position": sum(1 for w in wells_out if w["lat"] is not None),
+            "wells_with_a_state_well_number": sum(1 for w in wells_out if w["state_well_number"]), "wells_numbered_by_the_report": sum(1 for w in wells_out if w["report_number"]),
+            "readings": sum(len(w["series"]) for w in wells_out), "measurements": sum(len(w["measurements"]) for w in wells_out),
+            "years": [min(years_all), max(years_all)] if years_all else None, "counties": sorted({w["county"] for w in wells_out if w["county"]}),
+            "public_evidence": f"the District's own website (coastalplainsgcd.com) links the report from its Well Data page as '{CPGCD_LINK_TEXT}'; read without login",
+            "dropped_fields": ["the well's name (an owner's, a company's or a place's)", "Gate Code"],
+            "measurement": "depth to water in feet as the report prints it, one value a month (a blank cell is a month with no reading); a year row is the median of the year's readings with the count; every dated reading is kept under measurements",
+            "county": "by point in the county polygons from the report's own coordinates; the District is Matagorda County by its boundary"}
+    return wells_out, meta
+
+
 def build(only: str | None = None) -> dict:
     wells, parts = [], {}
     held = {}
@@ -1313,6 +1468,13 @@ def build(only: str | None = None) -> dict:
     elif held:
         wells.extend(x for x in held["wells"] if x["district"].startswith("Brazos Valley"))
         parts.update({k: v for k, v in held["meta"]["sources"].items() if k.startswith("bvgcd")})
+    if not only or only == "cpgcd":
+        w, m = cpgcd()
+        wells.extend(w)
+        parts["cpgcd_monitor_wells"] = m
+    elif held:
+        wells.extend(x for x in held["wells"] if x["district"].startswith("Coastal Plains"))
+        parts.update({k: v for k, v in held["meta"]["sources"].items() if k.startswith("cpgcd")})
     # County × aquifer roll-up of the change over each well's own span.
     roll: dict[str, dict] = {}
     for w in wells:
@@ -1336,7 +1498,7 @@ def build(only: str | None = None) -> dict:
     rollup.sort(key=lambda r: (r["district"], r["county"] or "", r["aquifer"]))
     meta = {"version": "district-water-levels-1", "built": _dt.date.today().isoformat(), "retrieved": _dt.date.today().isoformat(),
             "sources": parts, "wells": len(wells), "districts": sorted({w["district"] for w in wells}),
-            "series_note": "HPWD, SPUWCD and PGCD rows are one reading a year (HPWD's in winter, its years before 2016 from the history table behind its public map, marked as such; PGCD states no month); Middle Pecos rows are a calendar year's median of near-daily telemetry, with the count and dates; Mid-East Texas rows are dated field readings (most wells one, filed by the driller at completion), a year's median where a year has several, with the measurer and method words; Hickory rows are one reading a year from the District's own layers (spring or fall, the method not stated); Headwaters rows are the year's median of the District's monthly static levels from its history sheets (readings counted, depth from the sheet's surface elevation) with the current month from its monthly table; Brazos Valley rows are a year's median of the District's dated field readings from its 2020–21 workbook and its 2022–2025 dashboard screenshots (OCR'd, checked against the workbook), every dated reading kept under measurements, no position published",
+            "series_note": "HPWD, SPUWCD and PGCD rows are one reading a year (HPWD's in winter, its years before 2016 from the history table behind its public map, marked as such; PGCD states no month); Middle Pecos rows are a calendar year's median of near-daily telemetry, with the count and dates; Mid-East Texas rows are dated field readings (most wells one, filed by the driller at completion), a year's median where a year has several, with the measurer and method words; Hickory rows are one reading a year from the District's own layers (spring or fall, the method not stated); Headwaters rows are the year's median of the District's monthly static levels from its history sheets (readings counted, depth from the sheet's surface elevation) with the current month from its monthly table; Brazos Valley rows are a year's median of the District's dated field readings from its 2020–21 workbook and its 2022–2025 dashboard screenshots (OCR'd, checked against the workbook), every dated reading kept under measurements, no position published; Coastal Plains rows are a year's median of the monthly depths the District's own monitor-well report prints (2005 onward, with the report's positions, casing, depth and slotting), every dated reading kept under measurements",
             "readings": sum(len(w["series"]) for w in wells),
             "is_not": "a measured water level at one well on one day a year — not a yield, not pumping, not a permit, and a change at a "
                       "well is not a change at any parcel; the county roll-up is a median over the District's own wells",
@@ -1348,7 +1510,7 @@ def build(only: str | None = None) -> dict:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--only", choices=["hpwd", "spuwcd", "mpgcd", "pgcd", "metgcd", "hickory", "hgcd", "bvgcd"])
+    ap.add_argument("--only", choices=["hpwd", "spuwcd", "mpgcd", "pgcd", "metgcd", "hickory", "hgcd", "bvgcd", "cpgcd"])
     ap.add_argument("--out", default=OUT)
     a = ap.parse_args()
     d = build(a.only)

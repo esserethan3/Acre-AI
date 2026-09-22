@@ -843,6 +843,36 @@ positions (5663305 at the District's own GPS, 5664711 from the GWDB,
 Trinity rows, and the reader on a fixture sheet carrying each of the
 five faults.
 
+## Coastal Plains GCD: its monitor-well report, the PDF its Well Data page links (2026-09-22, later still)
+
+The District's Well Data page (coastalplainsgcd.com/well-data) links
+'View the Monitor Well Report' — a ten-page PDF (February 2025) laying
+its monitor wells out one block each: the District's report number, a
+name line with casing (in), depth (ft) and slotting, two degrees-minutes-
+seconds lines, a TWDB grid cell, a state well number on one well, and
+under that the monthly readings as dates lines with a values line beneath
+each. `build_district_water_levels.py` gains the source `cpgcd`: the value
+under each date is matched BY COLUMN (a blank cell is a month with no
+reading, counted; a page break does not end a well and a well can start
+mid-page). 11 wells, 1,646 monthly depths to water 2005–2025, 156 year
+rows (the year's median with the month count; every dated reading kept
+under `measurements`); nine wells positioned by the report's own
+coordinates (county by point in the county polygons: Matagorda, the
+District's own county), two listed without a position or a number. The
+well's name (an owner's, a company's or a place's) and the two gate codes
+printed on the report are dropped at the block; the report's number is
+kept and the well is named by it. What a Matagorda County parcel is told,
+through the nearest-well clause: "Coastal Plains GCD's own monthly-read
+monitor well #2 in the District's report (Gulf Coast), 0.5 mi away, read
+depth to water 29.9 ft in 2008 (the median of 6 monthly readings) and
+36.8 ft in 2025 (one reading, 2025-01-01) — the water table there fell
+6.8 ft between those two years; across the District's 9 Gulf Coast wells
+in Matagorda County the median change 2005–2025 is +1.7 ft of depth to
+water (5 deeper, 4 shallower) … A year's median is the middle of that
+well's monthly depths to water as the District's report prints them, not
+a measurement on a named day". The District's production (2005–2023) has
+been in the production store since batch 7; this is its levels network.
+
 ## Brazos Valley GCD: its own water-level files, read from the file browser on its website (2026-09-22, later still)
 
 Batch 10 listed BrazosValleyGCD's Halff service as not read (no public page

@@ -584,6 +584,21 @@ stores:
       A contour is the District's interpolation at one date, never a
       measurement under a parcel; the water-table and base levels are read as
       elevations in feet, an inference the store records as such.
+  eaa_wells.json:
+    source: the Edwards Aquifer Authority's own data portal (data.edwardsaquifer.org, linked from edwardsaquifer.org) — the Groundwater page's 68 monitoring wells and each site's page, which embeds the site's daily high water elevation record (back to 1932 at J-17) and its sensor table
+    source_cadence: "the portal updates every site daily by 6:00 AM Central with the days before the current day"
+    basis: observed
+    recheck_days: 60
+    builder: "python3 platform/bulk/build_eaa_wells.py [--only J17WL] [--cache DIR]"
+    note: >-
+      Each site's days are counted against the portal's own sensor table (a
+      shortfall is recorded on the row; a site is refused where the page
+      carries more than the table or falls short by over one percent). Site
+      names are dropped for every site but the two index wells because the
+      portal names some sites after the private owner of the well; the
+      comment, entity, GIS-id and report-link fields are dropped. A daily
+      high is the Authority's reading at its well, provisional unless
+      approved — never the water table under a parcel, a yield or a supply.
   district_production_units.json:
     source: North Plains GCD's Groundwater Production Units layer (GPU, 5,707 polygons with acreage and type) on the NorthPlainsGCD_PROD service its public map page loads (npgcd.halff.com/Map/Public, the Halff GMS server); the per-acre rule carried with it is district_rules.yaml's VERIFIED North Plains entry (Rule 8.3, 1.5 af/ac/yr)
     source_cadence: "edited as units are formed, joined or retired; the service states no data-last-edited date"

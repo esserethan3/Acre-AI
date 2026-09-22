@@ -68,6 +68,19 @@ datasets:
     next: >
       Read any other district's study layers as they appear on a public server; ask, through the request
       queue, for the test reports behind the districts' production permits.
+  eaa_monitoring_wells:
+    state: PARTIAL
+    gap: source_absence
+    why: >
+      The Edwards Aquifer Authority publishes its own monitoring network on its data portal: 68 wells in
+      Bexar, Comal, Uvalde, Medina, Hays and Atascosa with daily high water elevations, 252,649 days from
+      1932 (J-17) to the day before the read, 64 of them with a record. The Authority is one of the few
+      authorities whose network is published day by day; the dataset covers only its six counties and
+      only the wells it reads.
+    next: >
+      Re-read on each refresh (the portal updates daily); read the portal's springs and stream sites and
+      rain gauges (18 and 85 sites) as their own datasets where they carry a record USGS does not; the
+      15-minute sensors are counted, not carried.
   district_production_units:
     state: PARTIAL
     gap: acquisition

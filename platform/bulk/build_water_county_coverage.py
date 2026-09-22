@@ -67,6 +67,7 @@ DATASETS = (   # key, label, store file, how the county is found
     ("district_drilling_permits", "a district's own drilling-permit register as a public layer (North Plains GCD, 1950 to date)", "district_drilling_permits.json", "county by expected position"),
     ("district_atlas_contours", "contour lines of a district's own aquifer atlas (High Plains UWCD 2026: water table, saturated thickness, base of aquifer)", "district_aquifer_atlas.json", "county by line midpoint"),
     ("district_study_tests", "a district's own pump-test and sampling study (High Plains UWCD's Dockum study: flow tests and TDS samples)", "district_aquifer_atlas.json via flow_tests and grab_samples", "county field, else point"),
+    ("eaa_monitoring_wells", "the Edwards Aquifer Authority's own monitoring wells with a daily-high water-elevation record (1932 onward)", "eaa_wells.json", "county field, else point"),
     ("bracs_wells", "BRACS salinity records", "bracs.json", "county field, else point"),
     ("pws_sources", "PWS source wells and intakes", "pws_sources.json", "point"),
     ("pws_restrictions", "systems reporting restrictions", "pws_restrictions.json", "county field"),
@@ -424,6 +425,10 @@ def count(cs: Counties) -> tuple[dict, dict]:
             add("district_atlas_contours", cs.at((b[1] + b[3]) / 2, (b[0] + b[2]) / 2))
     for t in (d or {}).get("flow_tests", []) + (d or {}).get("grab_samples", []):
         add("district_study_tests", cs.named(t.get("county")) or cs.at(t.get("lat"), t.get("lon")))
+    d = _load("eaa_wells.json")
+    for w in (d or {}).get("wells", []):
+        if w.get("years"):
+            add("eaa_monitoring_wells", cs.named(w.get("county")) or cs.at(w.get("lat"), w.get("lon")))
     d = _load("pws_sources.json")
     for w in (d or {}).get("wells", []) + (d or {}).get("intakes", []):
         add("pws_sources", cs.at(w.get("lat"), w.get("lon")))

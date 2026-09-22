@@ -2140,6 +2140,127 @@ def setgcd() -> tuple[list[dict], dict]:
     return wells_out, meta
 
 
+# ---------------------------------------------------------------- Post Oak Savannah GCD: the Well Monitoring Network Annual Summary in its 2023 annual report
+POSGCD = "Post Oak Savannah Groundwater Conservation District"
+POSGCD_PAGE = "https://www.posgcd.org/annual-reports"
+POSGCD_REPORT = {"label": "2023 Annual Report", "url": "https://www.posgcd.org/files/68bd40992/2023-Annual-Report.pdf",
+                 "sha256_when_first_read": "a7137200475f872e83e88a323fc6b07ca91f0163ae945a5b4fde2ccff6b0088d", "pages_when_first_read": 51}
+POSGCD_RAW = os.path.join(ROOT, "data", "water", "raw", "posgcd")
+POSGCD_TITLE = "Appendix G. Well Monitoring Network Annual Summary"
+POSGCD_METHODS = ("Electrical Line", "Steel tape", "Steel Tape", "Loggin Sonde", "Logging Sonde", "Recording Sonde", "Air Line", "Transducer", "Sonic", "Unknown", "Other")
+POSGCD_AQUIFERS = ("Brazos River Alluvium", "Colorado River Alluvium", "Little River Alluvium", "Calvert Bluff", "Yegua-Jackson", "Queen City", "Carrizo", "Simsboro", "Hooper", "Sparta", "Reklaw", "Yegua", "Jackson", "Navasota", "TBD")
+_POS_ROW = re.compile(r"^\s*(PO-\d{6})\s+(-?\d+\.\d+)\s+(-?\d+\.\d+)\s+(\d{2}/\d{2}/\d{4})\s+(?:(-?\d+\.\d+)\s+)?(.*)$")
+_POS_ID = re.compile(r"^\s*PO-\d{6}\s")
+
+
+def posgcd_document() -> tuple[dict, list[str]]:
+    """The District's 2023 annual report (fetched once into POSGCD_RAW, hashed; its layout text extracted with pdftotext)
+    and the lines of its Appendix G — the second occurrence of the title, the appendix itself, after the contents page."""
+    import hashlib  # noqa: PLC0415
+    import subprocess  # noqa: PLC0415
+    os.makedirs(POSGCD_RAW, exist_ok=True)
+    pdf = os.path.join(POSGCD_RAW, "annual_report_2023.pdf")
+    txt = pdf[:-4] + ".txt"
+    if not (os.path.exists(pdf) and os.path.getsize(pdf) > 0):
+        blob = _get(POSGCD_REPORT["url"])
+        with open(pdf + ".part", "wb") as fh:
+            fh.write(blob)
+        os.replace(pdf + ".part", pdf)
+    with open(pdf, "rb") as fh:
+        blob = fh.read()
+    if not os.path.exists(txt):
+        subprocess.run(["pdftotext", "-layout", pdf, txt], check=True, timeout=600)
+    with open(txt, encoding="utf-8", errors="replace") as fh:
+        text = fh.read()
+    pages = text.split("\f")
+    hits = [k + 1 for k, pg in enumerate(pages) if POSGCD_TITLE in pg]
+    if len(hits) < 2:
+        raise RuntimeError(f"Appendix G not found twice (contents and appendix) in the report's text: pages {hits}")
+    start = text.index(POSGCD_TITLE, text.index(POSGCD_TITLE) + len(POSGCD_TITLE))
+    sha = hashlib.sha256(blob).hexdigest()
+    doc = {**POSGCD_REPORT, "linked_from": POSGCD_PAGE, "bytes": len(blob), "sha256": sha, "same_document_as_first_read": sha == POSGCD_REPORT["sha256_when_first_read"],
+           "pages": len(pages) - (1 if not pages[-1].strip() else 0), "appendix_g_page": hits[1], "read_with": "pdftotext -layout (the appendix's rows are one line each; an aquifer name that wraps sits on the lines beside its row)"}
+    return doc, text[start:].split("\n")
+
+
+def posgcd_parse(lines: list[str]) -> tuple[list[dict], dict]:
+    """Appendix G's rows: 'District ID, Latitude, Longitude, Date, Depth to water (ft), Method, Aquifer'. The method is one
+    of the table's own words; the aquifer follows it on the row — as the table prints it, 'TBD' where the District has
+    not assigned one — or, where its name wraps (Brazos River Alluvium), sits on the line above and below the row and is
+    joined from them. A row with a date but no depth is a visit without a reading, counted and not carried. Returns the
+    readings and the counts."""
+    counts = {"rows": 0, "readings": 0, "rows_without_a_reading": 0, "aquifer_joined_from_wrapped_lines": 0, "aquifer_unresolved": 0, "method_unrecognised": 0, "methods": {}, "aquifers": {}, "duplicate_ids": 0}
+    out: list[dict] = []
+    seen: set[str] = set()
+    for i, ln in enumerate(lines):
+        m = _POS_ROW.match(ln)
+        if not m:
+            continue
+        counts["rows"] += 1
+        rest = m.group(6).strip()
+        method = next((x for x in POSGCD_METHODS if rest.startswith(x)), None)
+        if method is None and rest:
+            counts["method_unrecognised"] += 1
+        tail = rest[len(method):].strip() if method else rest
+        aquifer = next((x for x in POSGCD_AQUIFERS if tail.startswith(x)), None)
+        if aquifer is None:
+            near = " ".join(l.strip() for l in (lines[i - 1] if i else "", lines[i + 1] if i + 1 < len(lines) else "") if l.strip() and not _POS_ID.match(l) and len(l.strip()) < 40)
+            aquifer = next((x for x in POSGCD_AQUIFERS if x.replace(" ", "") in near.replace(" ", "")), None)
+            if aquifer is not None:
+                counts["aquifer_joined_from_wrapped_lines"] += 1
+            else:
+                counts["aquifer_unresolved"] += 1
+        method_norm = {"Steel tape": "Steel Tape", "Loggin Sonde": "Logging Sonde"}.get(method or "", method)
+        if m.group(5) is None:
+            counts["rows_without_a_reading"] += 1
+            continue
+        pid = m.group(1)
+        if pid in seen:
+            counts["duplicate_ids"] += 1
+            continue
+        seen.add(pid)
+        mo, dd, yy = (int(x) for x in m.group(4).split("/"))
+        out.append({"id": pid, "lat": float(m.group(2)), "lon": float(m.group(3)), "date": _dt.date(yy, mo, dd).isoformat(), "depth_to_water_ft": round(float(m.group(5)), 2), "method": method_norm, "aquifer": aquifer})
+        counts["readings"] += 1
+        counts["methods"][method_norm or "(none)"] = counts["methods"].get(method_norm or "(none)", 0) + 1
+        counts["aquifers"][aquifer or "(unresolved)"] = counts["aquifers"].get(aquifer or "(unresolved)", 0) + 1
+    return out, counts
+
+
+def posgcd() -> tuple[list[dict], dict]:
+    """Post Oak Savannah GCD (Milam and Burleson counties) prints, in Appendix G of its 2023 annual report, its Well
+    Monitoring Network Annual Summary: every well in the network with the District's own id, its position, the date of the
+    year's reading, the depth to water, the method and the aquifer. One reading per well for 2023 — a snapshot of the
+    network, not a history; the county comes from the position by point in the county polygons."""
+    doc, lines = posgcd_document()
+    rows, counts = posgcd_parse(lines)
+    wells_out = []
+    for r in sorted(rows, key=lambda x: x["id"]):
+        county = _county_of_levels(r["lon"], r["lat"])
+        wells_out.append({"district": POSGCD, "state_well_number": None, "key": f"posgcd-{r['id']}", "state_well_number_from": None,
+                          "label": f"the District's own well id {r['id']} (the District ID as Appendix G prints it)",
+                          "county": county, "county_from": "by point in the county polygons from the report's own coordinates" if county else "no county polygon at the report's coordinates",
+                          "aquifer": "not stated" if r["aquifer"] in (None, "TBD") else r["aquifer"],
+                          "aquifer_from": "the report's Aquifer column prints TBD (the District has not assigned one)" if r["aquifer"] == "TBD" else "the report's Aquifer column" if r["aquifer"] else "the report's Aquifer column carries none the reader recognises",
+                          "lat": r["lat"], "lon": r["lon"], "coordinates": "the report's own Latitude and Longitude columns", "altitude_ft": None, "base_of_aquifer_depth_ft": None, "measuring_point_ft": None, "well_depth_ft": None,
+                          "series_kind": "one reading — the depth to water the District's 2023 Well Monitoring Network Annual Summary prints for the well, on the date it prints (depth to water in feet; the table names no datum)",
+                          "series": [{"year": int(r["date"][:4]), "depth_to_water_ft": r["depth_to_water_ft"], "level_ft_msl": None, "readings": 1, "first": r["date"], "last": r["date"], "saturated_thickness_ft": None,
+                                      "method": f"the District's reading by {r['method']}" if r["method"] else "the District's reading (method not printed)", "water_use": None, "remark": None}],
+                          "measurements": [{"date": r["date"], "depth_to_water_ft": r["depth_to_water_ft"], "method": r["method"]}]})
+    counties: dict[str, int] = {}
+    for w in wells_out:
+        counties[w["county"] or "(none)"] = counties.get(w["county"] or "(none)", 0) + 1
+    meta = {"service": f"{POSGCD_PAGE} → '{POSGCD_REPORT['label']}' ({POSGCD_REPORT['url']}), Appendix G", "document": doc, "parse": counts,
+            "wells": len(wells_out), "wells_with_a_position": sum(1 for w in wells_out if w["lat"] is not None), "readings": sum(len(w["series"]) for w in wells_out), "measurements": sum(len(w["measurements"]) for w in wells_out),
+            "years": [2023, 2023] if wells_out else None, "counties": sorted(k for k in counties if k != "(none)"), "wells_by_county": counties, "aquifers": counts["aquifers"], "methods": counts["methods"],
+            "public_evidence": "the District's own website (posgcd.org) links each year's annual report from its Annual Reports page; read without login",
+            "other_years": "the 2024 and 2025 reports print the network as an inventory (District ID, owner, position, well depth, aquifer, status) with no reading and are not read — an owner's name is on every row; the 2013 and 2014 reports print the wells then reported to TWDB with the owner's name and a single level, not read; the 2015–2022 reports print no per-well table",
+            "dropped_fields": ["nothing on Appendix G is dropped — it prints no name; the 2024 and 2025 inventories, which print owners' names, are not read"],
+            "measurement": "depth to water in feet as Appendix G prints it, on the date it prints, one reading per well for 2023 (a visit with no reading printed — thirteen — is counted and not carried); the method as printed (Electrical Line, Steel Tape, Logging Sonde, Recording Sonde, Air Line, Unknown, Other); the aquifer as printed (Brazos River Alluvium, Calvert Bluff, Carrizo, Hooper, Queen City, Reklaw, Simsboro, Sparta, Yegua-Jackson; 'TBD' on five rows, carried as not stated), joined from the lines beside a row where its name wraps",
+            "county": "by point in the county polygons from the report's own coordinates (the District is Milam and Burleson counties; a well the polygons place across a line is listed under that county)"}
+    return wells_out, meta
+
+
 def build(only: str | None = None) -> dict:
     wells, parts = [], {}
     held = {}
@@ -2236,6 +2357,13 @@ def build(only: str | None = None) -> dict:
     elif held:
         wells.extend(x for x in held["wells"] if x["district"].startswith("Southeast Texas"))
         parts.update({k: v for k, v in held["meta"]["sources"].items() if k.startswith("setgcd")})
+    if not only or only == "posgcd":
+        w, m = posgcd()
+        wells.extend(w)
+        parts["posgcd_network_2023"] = m
+    elif held:
+        wells.extend(x for x in held["wells"] if x["district"].startswith("Post Oak Savannah"))
+        parts.update({k: v for k, v in held["meta"]["sources"].items() if k.startswith("posgcd")})
     # County × aquifer roll-up of the change over each well's own span.
     roll: dict[str, dict] = {}
     for w in wells:
@@ -2259,19 +2387,19 @@ def build(only: str | None = None) -> dict:
     rollup.sort(key=lambda r: (r["district"], r["county"] or "", r["aquifer"]))
     meta = {"version": "district-water-levels-1", "built": _dt.date.today().isoformat(), "retrieved": _dt.date.today().isoformat(),
             "sources": parts, "wells": len(wells), "districts": sorted({w["district"] for w in wells}),
-            "series_note": "HPWD, SPUWCD and PGCD rows are one reading a year (HPWD's in winter, its years before 2016 from the history table behind its public map, marked as such; PGCD states no month); Middle Pecos rows are a calendar year's median of near-daily telemetry, with the count and dates; Mid-East Texas rows are dated field readings (most wells one, filed by the driller at completion), a year's median where a year has several, with the measurer and method words; Hickory rows are one reading a year from the District's own layers (spring or fall, the method not stated); Headwaters rows are the year's median of the District's monthly static levels from its history sheets (readings counted, depth from the sheet's surface elevation) with the current month from its monthly table; Brazos Valley rows are a year's median of the District's dated field readings from its 2020–21 workbook and its 2022–2025 dashboard screenshots (OCR'd, checked against the workbook), every dated reading kept under measurements, no position published; Coastal Plains rows are a year's median of the monthly depths the District's own monitor-well report prints (2005 onward, with the report's positions, casing, depth and slotting), every dated reading kept under measurements — Clearwater UWCD's rows are year medians of the readings its annual report tabulates (quarterly, monthly at some wells, daily at the wells it or TWDB monitors continuously), every dated reading kept; Panola County GCD's rows are year medians of the monthly depths its annual reports' tables print (2017, 2023 and 2024 read from the text layer; the other years' tables printed as pictures, a scan or without identifiers and refused), every monthly reading kept and dated to its month; Southeast Texas GCD's rows are year medians of the spring and fall static levels its annual reports tabulate (2019–2025, depth below land surface from the measuring point and its height, the method kept), every dated reading kept",
+            "series_note": "HPWD, SPUWCD and PGCD rows are one reading a year (HPWD's in winter, its years before 2016 from the history table behind its public map, marked as such; PGCD states no month); Middle Pecos rows are a calendar year's median of near-daily telemetry, with the count and dates; Mid-East Texas rows are dated field readings (most wells one, filed by the driller at completion), a year's median where a year has several, with the measurer and method words; Hickory rows are one reading a year from the District's own layers (spring or fall, the method not stated); Headwaters rows are the year's median of the District's monthly static levels from its history sheets (readings counted, depth from the sheet's surface elevation) with the current month from its monthly table; Brazos Valley rows are a year's median of the District's dated field readings from its 2020–21 workbook and its 2022–2025 dashboard screenshots (OCR'd, checked against the workbook), every dated reading kept under measurements, no position published; Coastal Plains rows are a year's median of the monthly depths the District's own monitor-well report prints (2005 onward, with the report's positions, casing, depth and slotting), every dated reading kept under measurements — Clearwater UWCD's rows are year medians of the readings its annual report tabulates (quarterly, monthly at some wells, daily at the wells it or TWDB monitors continuously), every dated reading kept; Panola County GCD's rows are year medians of the monthly depths its annual reports' tables print (2017, 2023 and 2024 read from the text layer; the other years' tables printed as pictures, a scan or without identifiers and refused), every monthly reading kept and dated to its month; Southeast Texas GCD's rows are year medians of the spring and fall static levels its annual reports tabulate (2019–2025, depth below land surface from the measuring point and its height, the method kept), every dated reading kept; Post Oak Savannah GCD's rows are the one 2023 reading per well its Well Monitoring Network Annual Summary prints (the District's own id, position, date, depth, method and aquifer), a snapshot of the network and not a history",
             "readings": sum(len(w["series"]) for w in wells),
             "is_not": "a measured water level at one well on one day a year — not a yield, not pumping, not a permit, and a change at a "
                       "well is not a change at any parcel; the county roll-up is a median over the District's own wells",
             "retention": "state well numbers are TWDB's public keys and are kept; district well ids, permit numbers, owners, measurers' names and comment "
-                         "fields are dropped at the row (Brazos Valley's wells stand under opaque keys; Clearwater's unnumbered columns under their table position, its report's owner names never read; Panola County's wells under the District's own well ids, which its table prints in place of any name; Southeast Texas's technician column dropped at the row)",
+                         "fields are dropped at the row (Brazos Valley's wells stand under opaque keys; Clearwater's unnumbered columns under their table position, its report's owner names never read; Panola County's wells under the District's own well ids, which its table prints in place of any name; Southeast Texas's technician column dropped at the row; Post Oak Savannah's wells under the District's own ids, its summary printing no name — its 2024 and 2025 inventories, which print owners' names, are not read)",
             "access": "public ArcGIS REST services, a public item, and the PDFs, workbook and screenshot zips a district's own website links, read without login; counts checked against the service's own count where one is served"}
     return {"meta": meta, "rollup": rollup, "wells": wells}
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--only", choices=["hpwd", "spuwcd", "mpgcd", "pgcd", "metgcd", "hickory", "hgcd", "bvgcd", "cpgcd", "cuwcd", "pcgcd", "setgcd"])
+    ap.add_argument("--only", choices=["hpwd", "spuwcd", "mpgcd", "pgcd", "metgcd", "hickory", "hgcd", "bvgcd", "cpgcd", "cuwcd", "pcgcd", "setgcd", "posgcd"])
     ap.add_argument("--out", default=OUT)
     a = ap.parse_args()
     d = build(a.only)

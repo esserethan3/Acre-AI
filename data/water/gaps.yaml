@@ -194,6 +194,15 @@ datasets:
       gauge with five complete years (ghcn_cocorahs_gauges), else by the nearest closed record, which the rainfall
       line says has ended. A station's totals are the county's context beside the PRISM normals and the districts'
       own tables, never rain at a parcel.
+  nclimdiv_county:
+    state: COMPLETE
+    why: >
+      NCEI's nClimDiv county files carry every one of the 254 counties — monthly precipitation and the Palmer indices
+      (PDSI, PHDI, PMDI, Z) from January 1895 to the latest month, 33,528 county-years, 33,274 of them complete (the
+      unfinished current year is the rest). A value is NOAA's area-weighted estimate for the county from station data,
+      not a gauge: the rainfall line reads it as the county's century-long context after the nearest station's own
+      record, and the drought line reads the Palmer index as the century behind the Drought Monitor's quarter-century,
+      with the 1950s drought of record in it.
   ghcn_cocorahs_gauges:
     state: NOT_APPLICABLE
     why: >

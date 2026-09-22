@@ -190,6 +190,7 @@ DATASETS = (   # key, label, store file, how the county is found
     ("twdb_recorder_wells", "TWDB's automated water-level recorder wells (Water Data for Texas: hourly readings folded to daily highs; the well's county as the site records it, else its position)", "twdb_recorder_wells.json.gz", "county field, else point"),
     ("district_rainfall_tables", "counties whose groundwater district publishes its OWN rainfall table (Cow Creek GCD's Kendall County table, 1893 on: a NWS station's record to May 2011, then the CoCoRaHS county average) — a county's rainfall context, never rain at a parcel", "district_rainfall.json", "the table's county"),
     ("ghcn_precip_stations", "NOAA GHCN-Daily precipitation stations read here (National Weather Service cooperative and first-order stations whose daily record is current or thirty-plus years long) — a station's observed totals as the county's rainfall context, never rain at a parcel", "ghcn_precip.json.gz", "point"),
+    ("nclimdiv_county", "NOAA's nClimDiv county series (monthly precipitation and the Palmer drought indices NCEI estimates for each county's area, 1895 on) — the county's own century-long context, never a gauge and never rain at a parcel", "nclimdiv_county.json.gz", "county field"),
     ("ghcn_cocorahs_gauges", "CoCoRaHS volunteer rain gauges read from GHCN-Daily (the US1 stations that still report and have spanned five years; the other volunteer gauges are inventoried, not read) — a volunteer's daily totals as the county's rainfall context, never rain at a parcel", "ghcn_precip.json.gz", "point"),
     ("dfc_non_relevant_via_district", "counties where an aquifer is declared NON-RELEVANT for joint "
      "planning by a designation that names the AUTHORITY rather than the county, so no condition was "
@@ -556,6 +557,10 @@ def count(cs: Counties) -> tuple[dict, dict]:
     for st in (d or {}).get("stations", []):
         if (st.get("series") or {}).get("days_with_a_value"):
             add("ghcn_cocorahs_gauges" if st.get("network") == "US1" else "ghcn_precip_stations", cs.named(st.get("county")) or cs.at(st.get("lat"), st.get("lon")))
+    d = _load("nclimdiv_county.json.gz")
+    for c in (d or {}).get("counties", []):
+        if (c.get("precip") or {}).get("years"):
+            add("nclimdiv_county", cs.named(c.get("name")))
     d = _load("ters.json")
     for r in (d or {}).get("records", []):
         if r.get("county_key"):

@@ -435,9 +435,11 @@ def _popup_checks(chrome: str) -> None:
             lpath = os.path.join(APP, "leads.json")
             v2 = []
             if os.path.exists(lpath):
+                # a county with no leads exports an empty file: it proves the read
+                # but has no first feature to compare, so the smallest non-empty one
                 with open(lpath, encoding="utf-8") as fh:
                     v2 = [e for e in json.load(fh) if (e.get("file") or "").endswith(leadfile.V2)
-                          and os.path.exists(os.path.join(APP, e["file"]))]
+                          and os.path.exists(os.path.join(APP, e["file"])) and (e.get("count") or 0) > 0]
             if not v2:
                 print("  --    no compact lead export on disk; the browser's read of one not checked")
             else:

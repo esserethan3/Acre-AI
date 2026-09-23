@@ -87,12 +87,40 @@ SOURCES: dict[str, dict] = {
                              "store": "data/incentives/hud_lihtc_2026_tx.json.gz", "scope": "the parcel's 2020 tract (QCT, NMTC) and a point-in-polygon test at the roll centroid (DDA)",
                              "transform": "tract GEOID membership; centroid in HUD's generalised DDA polygon and USDA's ineligible-area polygons, flagged when within 250 m of an edge",
                              "limitation": "eligible ground only — not an allocation, a credit amount or a financing commitment; a parcel across a boundary may lie partly outside; no tract is not evaluated, never not eligible"},
-    "housing_market": {"domain": "market", "publisher": "U.S. Census Bureau (ACS 2020-2024 5-year); FHFA (annual House Price Index)",
-                       "title": "ACS table-based Summary File (B25077, B25064, B25003, B25004, B25035, B19013); FHFA HPI tract and county annual indexes",
+    "housing_market": {"domain": "market", "publisher": "U.S. Census Bureau (ACS 2020-2024 5-year); FHFA (annual House Price Index); HUD (FY2026 Fair Market Rents and Small Area FMRs)",
+                       "title": "ACS table-based Summary File (B25077, B25064, B25003, B25004, B25035, B19013); FHFA HPI tract and county annual indexes; HUD FMR/SAFMR feature services",
                        "url": "https://www.census.gov/programs-surveys/acs/data/summary-file.html", "store": "data/market/acs5_2024_tx.json.gz",
                        "scope": "the parcel's 2020 census tract, else its county, as the line says",
                        "transform": "estimates and 90% margins restated; vacancy rates derived with the Census formula for proportions; FHFA index changes between years of one series",
-                       "limitation": "area sample estimates for 2020-2024 and an area index of conforming single-family homes — never this parcel's value or rent; not used in scores or the price card"},
+                       "limitation": "area sample estimates for 2020-2024, an area index of conforming single-family homes and HUD payment standards (FMR/SAFMR, near the 40th percentile of recent movers' gross rents) — never this parcel's value or achievable rent; not used in scores or the price card"},
+    "agriculture": {"domain": "market", "publisher": "USDA National Agricultural Statistics Service (Census of Agriculture 2022 and 2017; Cropland Data Layer county statistics via CropScape)",
+                    "title": "Census of Agriculture county tables (Quick Stats bulk files); CDL county acreage by class",
+                    "url": "https://www.nass.usda.gov/AgCensus/", "store": "data/market/ag_county_tx.json.gz", "scope": "the parcel's county",
+                    "transform": "NASS's published county figures restated (withheld cells kept as their codes); CDL class acres grouped (developed, forest, wetlands) and shared out of the county total",
+                    "limitation": "county statistics: the value of land and buildings is what operators reported, averaged over every farm — never an appraisal or comparable; the CDL is a 30 m classification, not a survey; not on the price card"},
+    "levees": {"domain": "hazard", "publisher": "U.S. Army Corps of Engineers (National Levee Database)", "title": "NLD leveed areas and system routes (public service)",
+               "url": "https://levees.sec.usace.army.mil", "store": "data/hazards/levees_tx.json.gz", "scope": "point-in-polygon at the roll centroid; the nearest levee system within 2 mi",
+               "transform": "centroid in USACE's leveed-area polygon (generalised ~10 m; within 250 m of an edge is said as near it); straight line to the system route",
+               "limitation": "a leveed area is never protection certainty; FEMA's accreditation rating is about its maps, not safety; the NLD is not every levee; not used in any score"},
+    "sea_level": {"domain": "hazard", "publisher": "NOAA Office for Coastal Management", "title": "Sea Level Rise Viewer data — Texas inundation vectors (0–10 ft), rasterised at 1 arc-second",
+                  "url": "https://coast.noaa.gov/slrdata/", "store": "data/hazards/slr_tx.json.gz", "scope": "the ~30 m pixel under the roll centroid, in the 22 coastal counties NOAA maps",
+                  "transform": "NOAA's polygons burned to a lowest-level-per-pixel grid (pixel centre inside); a mixed 3×3 neighbourhood is said as an edge",
+                  "limitation": "screening data: highest-high-tide inundation with the stated rise, no storm surge, erosion, subsidence or construction; a foot of rise is not a date; not the FEMA zone; not used in any score"},
+    "radon": {"domain": "hazard", "publisher": "U.S. EPA", "title": "EPA Map of Radon Zones (text version, 2025 spreadsheet), checked against EPA's ROE radon service",
+              "url": "https://www.epa.gov/radon/epa-map-radon-zones", "store": "data/hazards/radon_zones_tx.json.gz", "scope": "the parcel's county",
+              "transform": "the county's zone restated with EPA's legend", "limitation": "a 1993 county-level screening map; EPA says it is not for deciding whether a building needs testing — no reading for any building here"},
+    "evacuation": {"domain": "access", "publisher": "Texas Department of Transportation", "title": "TxDOT Evacuation Routes (hurricane)",
+                   "url": "https://gis-txdot.opendata.arcgis.com/", "store": "data/hazards/evacuation_routes_tx.json.gz", "scope": "straight line from the roll centroid; major routes within 25 mi, contraflow/EvacuLane segments within 5 mi",
+                   "transform": "straight line centroid→route (generalised ~20 m)", "limitation": "a designation for evacuation traffic, not a capacity statement; contraflow and EvacuLanes exist only when activated"},
+    "historic": {"domain": "heritage", "publisher": "National Park Service (Cultural Resources GIS)", "title": "National Register of Historic Places — non-sensitive locations",
+                 "url": "https://mapservices.nps.gov/arcgis/rest/services/cultural_resources/nrhp_locations/MapServer", "store": "data/heritage/nrhp_tx.json.gz",
+                 "scope": "the mapped boundary around the roll centroid; listed properties within 1 mi",
+                 "transform": "centroid in NPS's circumscribed polygon; straight line to NPS's point per property (±12 m)",
+                 "limitation": "a listing, not a determination of effect; Section 106 attaches only to a federal undertaking; restricted archaeological locations, THC designations and city landmarks are not read"},
+    "mineral_sites": {"domain": "heritage", "publisher": "U.S. Geological Survey", "title": "Mineral Resources Data System (MRDS)",
+                      "url": "https://mrdata.usgs.gov/mrds/", "store": "data/heritage/mrds_tx.json.gz", "scope": "records within 3 mi of the roll centroid",
+                      "transform": "straight line to each record's reported position",
+                      "limitation": "a historical inventory (systematic updates ceased 2011): reports of a commodity at a place, not active mines, permits, mineral rights or reserves"},
     "tax": {"domain": "valuation", "publisher": "Texas Comptroller of Public Accounts", "title": "Property tax rates by taxing unit", "url": "https://comptroller.texas.gov/taxes/property-tax/rates/",
             "store": None, "scope": "the county and school district over the parcel", "transform": "rates summed; × assessed land value",
             "limitation": "special districts (MUD, ESD, hospital, college, water) are not counted"},
@@ -161,6 +189,16 @@ def _value(text: str) -> tuple:
         return None, None
 
 
+def _slr_scope(site: dict) -> bool:
+    """Is the parcel in one of the coastal counties NOAA's sea-level-rise data map? Elsewhere a
+    missing sea-level row is outside the mapping, not a gap, and adds no record."""
+    try:
+        import levees                                                     # platform/etl, on the portal's path
+        return levees.slr_in_scope(site.get("county"))
+    except ImportError:
+        return False
+
+
 def _finding(site: dict, key: str, claim: str, *, status: str = "reported", src: dict | None = None, value=None, unit=None,
              excerpt: str | None = None, locator: str | None = None, conflicts: list | None = None, extra_limit: str | None = None) -> dict:
     src = src if src is not None else SOURCES.get(key) or {}
@@ -223,6 +261,15 @@ def findings(site: dict, outline: dict | None = None) -> list[dict]:
     if not lines.get("incentive_geography"):
         out.append(_finding(site, "incentive_geography", "LIHTC, NMTC and USDA RD program geography not evaluated for this parcel (the stores are not on this host)",
                             status="unavailable"))
+    if not lines.get("sea_level") and _slr_scope(site):
+        out.append(_finding(site, "sea_level", "NOAA sea-level-rise inundation not evaluated for this coastal parcel (the store is not on this host, or the centroid is missing)",
+                            status="unavailable"))
+    for key, what in (("levees", "USACE National Levee Database"), ("radon", "EPA radon zone"), ("evacuation", "TxDOT hurricane evacuation routes"),
+                      ("historic", "National Register of Historic Places"), ("mineral_sites", "USGS mineral-site records"),
+                      ("agriculture", "USDA agriculture statistics for the county")):
+        if not lines.get(key):
+            out.append(_finding(site, key, f"{what} not evaluated for this parcel (the store is not on this host, the centroid is missing, or the county did not match)",
+                                status="unavailable"))
     if not lines.get("housing_market"):
         out.append(_finding(site, "housing_market", "ACS and FHFA housing figures not evaluated for this parcel (the stores are not on this host, or neither tract nor county matched)",
                             status="unavailable"))
@@ -260,8 +307,8 @@ def findings(site: dict, outline: dict | None = None) -> list[dict]:
                                  "limitation": {"assessed": "a value for taxation, not a price", "asking": "an asking price, not a sale", "sale": "a recorded sale price where the source states it",
                                                 "comp": "another parcel's sale; comparability is a judgement"}.get(kind, "Acre's arithmetic on stated assumptions")},
                             excerpt=e.get("basis"), locator="the price card"))
-    order = {"water": 0, "power": 1, "access": 2, "title": 3, "valuation": 4, "flood": 5, "hazard": 6, "incentives": 7, "market": 8}
-    out.sort(key=lambda f: (order.get(f["domain"], 9), STATUS.index(f["status"]) if f["status"] in STATUS else 9))
+    order = {"water": 0, "power": 1, "access": 2, "title": 3, "valuation": 4, "flood": 5, "hazard": 6, "heritage": 7, "incentives": 8, "market": 9}
+    out.sort(key=lambda f: (order.get(f["domain"], 10), STATUS.index(f["status"]) if f["status"] in STATUS else 9))
     return out
 
 

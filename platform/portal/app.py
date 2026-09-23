@@ -69,6 +69,8 @@ from sitelines import LINES                                               # noqa
 import hazards                                                            # noqa: E402
 import programgeo                                                          # noqa: E402
 import market as housingmarket                                            # noqa: E402
+import levees                                                             # noqa: E402
+import heritage                                                           # noqa: E402
 import sdrwell                                                             # noqa: E402
 from personas import fits, fit_line                                       # noqa: E402
 import industrialscore as isc                                             # noqa: E402
@@ -725,9 +727,9 @@ def target_params(request: Request, use: str | None = None) -> dict:
 SECTION_LINES = {
     "power": ("power", "fiber", "utilities"),
     "water": ("groundwater", "groundwater_evidence", "aquifer_condition", "usgs_groundwater", "groundwater_planning", "brackish_evidence", "desired_future_conditions", "recoverable_storage", "water_rights", "watermaster", "ccn_release", "water_system", "water_use", "groundwater_pumpage", "entity_pumpage", "water_plan", "streams", "watershed", "gauge", "reservoir", "springs", "drought", "rainfall", "design_storm", "evaporation", "impaired", "water_quality_monitoring", "disposal_wells", "pws_sources", "source_water_protection", "outfalls", "gw_contamination", "groundwater_model", "subsidence", "drillers_reports", "wetlands"),
-    "development": ("floodzones", "terrain", "soil", "geology", "landcover", "wildfire", "severe_weather", "hazard_index", "protected", "habitat", "environment", "air", "zoning"),
-    "transportation": ("road", "highway", "traffic", "rail", "airport"),
-    "commercial": ("growth", "project", "incentives", "incentive_geography", "housing_market", "tax", "deeds", "city", "schools", "services"),
+    "development": ("floodzones", "terrain", "soil", "geology", "landcover", "wildfire", "severe_weather", "hazard_index", "levees", "sea_level", "radon", "protected", "historic", "mineral_sites", "habitat", "environment", "air", "zoning"),
+    "transportation": ("road", "highway", "evacuation", "traffic", "rail", "airport"),
+    "commercial": ("growth", "project", "incentives", "incentive_geography", "housing_market", "agriculture", "tax", "deeds", "city", "schools", "services"),
 }
 
 
@@ -795,7 +797,9 @@ def site_payload(county: str, apn: str, target: dict, ws_id: int | None = None) 
     # hazard context for the comparison table — area and history figures, never a score input
     out["hazards"] = hazards.summary(rec.get("location.lat"), rec.get("location.lon"), rec.get("parcel.tract_geoid"), county)
     out["incentive_geography"] = programgeo.summary(rec.get("parcel.tract_geoid"), rec.get("location.lat"), rec.get("location.lon"))
-    out["housing_market"] = housingmarket.summary(rec.get("parcel.tract_geoid"), county)
+    out["housing_market"] = housingmarket.summary(rec.get("parcel.tract_geoid"), county, rec.get("location.lat"), rec.get("location.lon"))
+    out["flood_protection"] = levees.summary(rec.get("location.lat"), rec.get("location.lon"), county)
+    out["registers"] = heritage.summary(rec.get("location.lat"), rec.get("location.lon"))
     out["geometry"] = geometry.summary(geo) if geo else None; out["geometry_facts"] = geometry.facts(geo) if geo else []
     out["pads"] = pads.summary(pd) if pd else None; out["pads_facts"] = pads.facts(pd) if pd else []
     out["dataroom"] = {"n": len(docs), "summary": diligence.summary([f for d in docs for f in d.get("findings") or []])["line"] if docs else None, "lines": diligence.lines(docs)} if docs else None

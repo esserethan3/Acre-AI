@@ -317,9 +317,19 @@ def main() -> None:
           and "not evaluated" in _nu["water_service"]["claim"] and "no certificated" not in _nu["water_service"]["claim"]
           and "groundwater_district" not in _nn and "no certificated water provider" in _nn["water_service"]["claim"],
           "the evidence register keeps never-read apart from read-and-empty: an unstamped district or CCN is 'not evaluated', a NONE stamp is none")
-    check(all(_nu[k]["status"] == "unavailable" and "not evaluated" in _nu[k]["claim"] for k in ("severe_weather", "hazard_index", "incentive_geography", "housing_market"))
-          and _nu["hazard_index"]["domain"] == "hazard" and _nu["housing_market"]["domain"] == "market" and _nu["incentive_geography"]["domain"] == "incentives",
-          "a hazard, program-geography or market line that did not render is an 'unavailable' record saying not evaluated — never a clean record")
+    check(all(_nu[k]["status"] == "unavailable" and "not evaluated" in _nu[k]["claim"] for k in ("severe_weather", "hazard_index", "incentive_geography", "housing_market",
+                                                                                              "levees", "radon", "evacuation", "historic", "mineral_sites", "agriculture"))
+          and _nu["hazard_index"]["domain"] == "hazard" and _nu["housing_market"]["domain"] == "market" and _nu["incentive_geography"]["domain"] == "incentives"
+          and _nu["levees"]["domain"] == "hazard" and _nu["historic"]["domain"] == "heritage" and _nu["agriculture"]["domain"] == "market"
+          and _nu["evacuation"]["domain"] == "access",
+          "a hazard, register, program-geography or market line that did not render is an 'unavailable' record saying not evaluated — never a clean record")
+    _w2 = {f["key"]: f for f in A.evidence_mod.findings({"county": "Travis", "apn": "X-5", "overview": {"acres": 1.0}, "lines": {
+        "historic": "the centroid lies inside the mapped boundary of Sixth Street Historic District (historic district, listed 1975-12)",
+        "levees": "no levee system in the USACE National Levee Database within 2 mi", "radon": "EPA radon zone 3 for Travis County"}})}
+    check(_w2["historic"]["status"] == "reported" and "not a determination of effect" in _w2["historic"]["limitation"] and "National Park Service" in _w2["historic"]["publisher"]
+          and "never protection certainty" in _w2["levees"]["limitation"] and "not for deciding whether a building needs testing" in _w2["radon"]["limitation"]
+          and _w2["levees"]["dates"]["store_built"] is not None,
+          "the wave-2 rows are registered records carrying their publisher, store date and the limit on what they may be read as")
     _hzl = {"severe_weather": "NOAA SPC severe-weather record within 10 mi of the centroid, hail and wind 1996–2025: hail reports 4 — history, not a damage forecast",
             "hazard_index": "FEMA National Risk Index (December 2025), census tract 48091310904: composite risk Very High — not used in ACRE's scores"}
     _hf = {f["key"]: f for f in A.evidence_mod.findings({"county": "Comal", "apn": "X-4", "overview": {"acres": 10.0}, "lines": _hzl})}
@@ -330,8 +340,8 @@ def main() -> None:
     _hzs = dict(_site_demo, sections=dict(_site_demo["sections"], development=dict(_site_demo["sections"]["development"], lines=dict((_site_demo["sections"]["development"].get("lines") or {}), **_hzl))))
     _hm = A.memo_mod.html(_hzs, {"name": "Test"})
     _nohz = dict(_site_demo, sections=dict(_site_demo["sections"], development=dict(_site_demo["sections"]["development"],
-                 lines={k: v for k, v in (_site_demo["sections"]["development"].get("lines") or {}).items() if k not in ("severe_weather", "hazard_index")})))
-    check("Hazard history and area risk" in _hm and "FEMA National Risk Index (December 2025)" in _hm and "neither row feeds the scores" in _hm
+                 lines={k: v for k, v in (_site_demo["sections"]["development"].get("lines") or {}).items() if k not in ("severe_weather", "hazard_index", "levees", "sea_level", "radon")})))
+    check("Hazard history and area risk" in _hm and "FEMA National Risk Index (December 2025)" in _hm and "none of these rows feeds the scores" in _hm
           and "were not evaluated for this parcel" in A.memo_mod.html(_nohz, {"name": "Test"}),
           "the memo's development section carries a hazard subsection, and says 'not evaluated' when neither row rendered")
     _order = [t.split(" — ")[0] for _, t in _heads[2:]]

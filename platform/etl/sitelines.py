@@ -113,6 +113,8 @@ import watermaster                                                          # no
 import hazards                                                             # noqa: E402
 import programgeo                                                           # noqa: E402
 import market as housingmarket                                             # noqa: E402
+import levees                                                              # noqa: E402
+import heritage                                                            # noqa: E402
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "bulk"))
 try:
     from roads_bulk import ROAD_SYS                                        # noqa: E402
@@ -3231,7 +3233,73 @@ def housing_market_line(r: dict) -> str | None:
     and FHFA's annual house price index for the tract or county. Area figures
     with their sampling error; never this parcel's value, and not used in any
     score or on the price card."""
-    return housingmarket.housing_clause(r.get("parcel.tract_geoid"), r.get("parcel.county"))
+    return housingmarket.housing_clause(r.get("parcel.tract_geoid"), r.get("parcel.county"), r.get("location.lat"), r.get("location.lon"))
+
+
+def levees_line(r: dict) -> str | None:
+    """USACE National Levee Database at the centroid (levees.py over
+    data/hazards/levees_tx.json.gz, read at render time from location.lat,
+    location.lon): inside a leveed area (with FEMA's accreditation rating and
+    USACE's overtopping chance where published), near one's edge, or the
+    nearest levee system within 2 mi. A leveed area is never protection
+    certainty, and a levee absent from the NLD may still exist. Not used in
+    any score — the flood rows carry the FEMA zone."""
+    return levees.levee_clause(r.get("location.lat"), r.get("location.lon"))
+
+
+def sea_level_line(r: dict) -> str | None:
+    """NOAA's sea-level-rise inundation at the centroid (levees.py over
+    data/hazards/slr_tx.json.gz, rasterised from NOAA OCM's Texas vectors at
+    1 arc-second, read at location.lat, location.lon) for the 22 coastal
+    counties NOAA maps (parcel.county): the lowest whole foot of rise above
+    today's high tide at which the pixel is inundated and connected to the
+    ocean, or a low-lying unconnected area. Screening data, no dates, no
+    surge; a county NOAA does not map has no row (outside the mapping)."""
+    return levees.slr_clause(r.get("location.lat"), r.get("location.lon"), r.get("parcel.county"))
+
+
+def evacuation_line(r: dict) -> str | None:
+    """TxDOT's designated hurricane evacuation routes near the centroid
+    (levees.py over data/hazards/evacuation_routes_tx.json.gz, from
+    location.lat, location.lon): the nearest major route within 25 mi and any
+    contraflow or EvacuLane segment within 5 mi. A designation, not a capacity
+    statement."""
+    return levees.evacuation_clause(r.get("location.lat"), r.get("location.lon"))
+
+
+def radon_line(r: dict) -> str | None:
+    """EPA's Map of Radon Zones for the parcel's county (hazards.py over
+    data/hazards/radon_zones_tx.json.gz, by parcel.county): county-level
+    screening from 1993, never a reading for a building on the parcel."""
+    return hazards.radon_clause(r.get("parcel.county"))
+
+
+def historic_line(r: dict) -> str | None:
+    """The National Register of Historic Places near the centroid
+    (heritage.py over data/heritage/nrhp_tx.json.gz, NPS Cultural Resources
+    GIS, from location.lat, location.lon): a mapped boundary around the
+    centroid, and the nearest listed property within 1 mi. A listing, not a
+    determination of effect; restricted locations and state or city
+    registers are not read."""
+    return heritage.nrhp_clause(r.get("location.lat"), r.get("location.lon"))
+
+
+def mineral_sites_line(r: dict) -> str | None:
+    """USGS Mineral Resources Data System records within 3 mi of the centroid
+    (heritage.py over data/heritage/mrds_tx.json.gz, from location.lat,
+    location.lon): a historical inventory of reported commodities at places,
+    not active mines, rights or reserves."""
+    return heritage.mrds_clause(r.get("location.lat"), r.get("location.lon"))
+
+
+def agriculture_line(r: dict) -> str | None:
+    """The parcel's county in USDA NASS's Census of Agriculture (2022, with
+    2017 for change) and the Cropland Data Layer's county statistics
+    (market.py over data/market/ag_county_tx.json.gz, by parcel.county):
+    farms, land in farms, reported value of land and buildings per acre,
+    sales, irrigation and county land cover. County statistics, never this
+    parcel's value; not on the price card."""
+    return housingmarket.ag_clause(r.get("parcel.county"))
 
 
 LINES = {
@@ -3240,6 +3308,7 @@ LINES = {
     "bridges": bridges_line,
     "crossings": crossings_line,
     "highway": highway_line,
+    "evacuation": evacuation_line,
     "traffic": traffic_line,
     "city": city_line,
     "tax": tax_line,
@@ -3251,6 +3320,9 @@ LINES = {
     "wildfire": wildfire_line,
     "severe_weather": severe_weather_line,
     "hazard_index": hazard_index_line,
+    "levees": levees_line,
+    "sea_level": sea_level_line,
+    "radon": radon_line,
     "geology": geology_line,
     "floodzones": floodzones_line,
     "wetlands": wetlands_line,
@@ -3259,8 +3331,11 @@ LINES = {
     "incentives": incentives_line,
     "incentive_geography": incentive_geography_line,
     "housing_market": housing_market_line,
+    "agriculture": agriculture_line,
     "air": air_line,
     "protected": protected_line,
+    "historic": historic_line,
+    "mineral_sites": mineral_sites_line,
     "groundwater": groundwater_line,
     "groundwater_evidence": groundwater_evidence_line,
     "aquifer_condition": aquifer_condition_line,

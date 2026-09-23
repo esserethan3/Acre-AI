@@ -26,6 +26,7 @@ from array import array
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 SPC_PATH = os.path.join(ROOT, "data", "hazards", "spc_severe.json.gz")
 NRI_PATH = os.path.join(ROOT, "data", "hazards", "nri_tx.json.gz")
+RADON_PATH = os.path.join(ROOT, "data", "hazards", "radon_zones_tx.json.gz")
 MILE_M = 1609.344
 RADIUS_M = 10 * MILE_M               # hail and wind reports, tornado tracks
 NEAR_TRACK_M = 1 * MILE_M            # "a track passed within a mile"
@@ -67,6 +68,7 @@ def _spc() -> dict | None:
 def reload() -> None:
     _spc.cache_clear()
     _nri.cache_clear()
+    _radon.cache_clear()
 
 
 def spc_meta() -> dict:
@@ -294,10 +296,50 @@ def nri_clause(tract, county) -> str | None:
               "not this parcel's loss, a premium or a probability of damage, and not used in ACRE's scores")
 
 
+# ------------------------------------------------------------------ EPA radon zones
+
+def _ckey(name) -> str:
+    return "".join(ch for ch in str(name or "").lower() if ch.isalpha())
+
+
+@functools.lru_cache(maxsize=1)
+def _radon() -> dict | None:
+    if not os.path.exists(RADON_PATH):
+        return None
+    with gzip.open(RADON_PATH, "rt", encoding="utf-8") as fh:
+        d = json.load(fh)
+    d["by_name"] = {_ckey(v["name"]): k for k, v in (d.get("counties") or {}).items()}
+    return d
+
+
+def radon_for(county) -> dict | None:
+    """{"fips", "name", "zone", "legend"} for the parcel's county, or None (not evaluated)."""
+    d = _radon()
+    if d is None:
+        return None
+    f = d["by_name"].get(_ckey(county))
+    if not f:
+        return None
+    row = d["counties"][f]
+    return {"fips": f, "name": row["name"], "zone": row["zone"], "legend": (d.get("meta") or {}).get("legend", {}).get(str(row["zone"]))}
+
+
+def radon_clause(county) -> str | None:
+    r = radon_for(county)
+    if r is None:
+        return None
+    return (f"EPA radon zone {r['zone']} for {r['name']} County ({r['legend'] or 'EPA legend not in the store'}) — EPA's 1993 county-level "
+            "screening map, for targeting programs and radon-resistant building codes; EPA says it should not be used to decide whether a "
+            "building needs testing (test every home in every zone), and it is no reading for any building on this parcel")
+
+
 def summary(lat, lon, tract, county) -> dict:
     """The compact figures a comparison table needs, each None where not evaluated:
     {"nri": {level, geoid, risk, score, eal, eal_rating, top}, "severe": {…counts, period}}."""
-    out: dict = {"nri": None, "severe": None}
+    out: dict = {"nri": None, "severe": None, "radon": None}
+    rz = radon_for(county)
+    if rz:
+        out["radon"] = {"zone": rz["zone"], "county": rz["name"]}
     hit = nri_for(tract, county)
     if hit:
         row = hit["row"]

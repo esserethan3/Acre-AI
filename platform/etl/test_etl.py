@@ -23147,11 +23147,11 @@ import hazards as _hz                                                           
 import sitelines as _slhz                                                       # noqa: E402
 _hzdir = _hztf.mkdtemp()
 _atexit.register(_shutil.rmtree, _hzdir, True)
-_spc_path0, _nri_path0 = _hz.SPC_PATH, _hz.NRI_PATH
-_hz.SPC_PATH, _hz.NRI_PATH = os.path.join(_hzdir, "spc.json.gz"), os.path.join(_hzdir, "nri.json.gz")
+_spc_path0, _nri_path0, _radon_path0 = _hz.SPC_PATH, _hz.NRI_PATH, _hz.RADON_PATH
+_hz.SPC_PATH, _hz.NRI_PATH, _hz.RADON_PATH = os.path.join(_hzdir, "spc.json.gz"), os.path.join(_hzdir, "nri.json.gz"), os.path.join(_hzdir, "radon.json.gz")
 _hz.reload()
 check(_hz.severe_clause(30.0, -98.0) is None and _hz.nri_clause("48091310904", "Comal") is None
-      and _hz.summary(30.0, -98.0, "48091310904", "Comal") == {"nri": None, "severe": None},
+      and _hz.summary(30.0, -98.0, "48091310904", "Comal") == {"nri": None, "severe": None, "radon": None},
       "hazards: with no store built both clauses are silent (not evaluated), never a clean record")
 # a point at (30.0, -98.0); 0.01 deg of latitude is about 0.69 mi
 _hzdoc = {"meta": {"box": [25.3, -107.2, 37.0, -93.0], "periods": {"tornado": [1950, 2025], "hail": [1955, 2025], "wind": [1955, 2025]}},
@@ -23216,7 +23216,7 @@ check(_slhz.LINES["severe_weather"]({"location.lat": 30.0, "location.lon": -98.0
       and _slhz.LINES["hazard_index"]({"parcel.tract_geoid": "48091310904", "parcel.county": "Comal"}) == _nc1
       and _slhz.LINES["hazard_index"]({}) is None,
       "hazards: the site lines are the module's clauses, tidied, and silent where nothing was evaluated")
-_hz.SPC_PATH, _hz.NRI_PATH = _spc_path0, _nri_path0
+_hz.SPC_PATH, _hz.NRI_PATH, _hz.RADON_PATH = _spc_path0, _nri_path0, _radon_path0
 _hz.reload()
 
 # ---------------------------------------------------------------- program geography (HUD QCT/DDA, CDFI NMTC, USDA RD) and housing market (ACS, FHFA)
@@ -23226,9 +23226,9 @@ import programgeo as _pg                                                        
 import market as _mk                                                            # noqa: E402
 _pgdir = _hztf.mkdtemp()
 _atexit.register(_shutil.rmtree, _pgdir, True)
-_pg0 = (_pg.HUD_PATH, _pg.NMTC_PATH, _pg.USDA_PATH); _mk0 = (_mk.ACS_PATH, _mk.HPI_PATH)
+_pg0 = (_pg.HUD_PATH, _pg.NMTC_PATH, _pg.USDA_PATH); _mk0 = (_mk.ACS_PATH, _mk.HPI_PATH, _mk.FMR_PATH, _mk.AG_PATH)
 _pg.HUD_PATH, _pg.NMTC_PATH, _pg.USDA_PATH = (os.path.join(_pgdir, n) for n in ("hud.json.gz", "nmtc.json.gz", "usda.json.gz"))
-_mk.ACS_PATH, _mk.HPI_PATH = os.path.join(_pgdir, "acs.json.gz"), os.path.join(_pgdir, "hpi.json.gz")
+_mk.ACS_PATH, _mk.HPI_PATH, _mk.FMR_PATH, _mk.AG_PATH = (os.path.join(_pgdir, n) for n in ("acs.json.gz", "hpi.json.gz", "fmr.json.gz", "ag.json.gz"))
 _pg.reload(); _mk.reload()
 check(_pg.lihtc_clause("48091310904", 30.0, -98.0) is None and _pg.nmtc_clause("48091310904") is None and _pg.usda_clause(30.0, -98.0) is None
       and _mk.housing_clause("48091310904", "Comal") is None and _pg.summary("48091310904", 30.0, -98.0) == {"qct": None, "dda": None, "nmtc": None, "usda_rd": None},
@@ -23308,8 +23308,160 @@ check(_ms["acs"]["top_coded_value"] is True and _ms["acs"]["median_value"] == 20
 check(_slhz.LINES["housing_market"]({"parcel.tract_geoid": "48091310904", "parcel.county": "Comal"}) == _a1 + " · " + _mk.hpi_clause("48091310904", "Comal")
       and "LIHTC geography" in _slhz.LINES["incentive_geography"]({"parcel.tract_geoid": "48029110600", "location.lat": 30.0, "location.lon": -98.0}),
       "program geography / market: the site lines are the modules' clauses")
-_pg.HUD_PATH, _pg.NMTC_PATH, _pg.USDA_PATH = _pg0; _mk.ACS_PATH, _mk.HPI_PATH = _mk0
+_pg.HUD_PATH, _pg.NMTC_PATH, _pg.USDA_PATH = _pg0; _mk.ACS_PATH, _mk.HPI_PATH, _mk.FMR_PATH, _mk.AG_PATH = _mk0
 _pg.reload(); _mk.reload()
+
+# ---------------------------------------------------------------- free-data wave 2: levees, evacuation, radon, NRHP, MRDS, HUD FMR/SAFMR, NASS agriculture
+print()
+print("free-data wave 2 (levees, evacuation routes, radon, National Register, MRDS, FMR/SAFMR, agriculture)")
+import levees as _lv                                                            # noqa: E402
+import heritage as _hr                                                          # noqa: E402
+_w2dir = _hztf.mkdtemp()
+_atexit.register(_shutil.rmtree, _w2dir, True)
+_lv0, _hr0, _rd0, _mk20 = (_lv.LEVEE_PATH, _lv.EVAC_PATH), (_hr.NRHP_PATH, _hr.MRDS_PATH), _hz.RADON_PATH, (_mk.ACS_PATH, _mk.HPI_PATH, _mk.FMR_PATH, _mk.AG_PATH)
+_lv.LEVEE_PATH, _lv.EVAC_PATH = os.path.join(_w2dir, "lev.json.gz"), os.path.join(_w2dir, "evac.json.gz")
+_hr.NRHP_PATH, _hr.MRDS_PATH = os.path.join(_w2dir, "nrhp.json.gz"), os.path.join(_w2dir, "mrds.json.gz")
+_hz.RADON_PATH = os.path.join(_w2dir, "radon.json.gz")
+_mk.ACS_PATH, _mk.HPI_PATH, _mk.FMR_PATH, _mk.AG_PATH = (os.path.join(_w2dir, n) for n in ("acs.json.gz", "hpi.json.gz", "fmr.json.gz", "ag.json.gz"))
+_lv.reload(); _hr.reload(); _hz.reload(); _mk.reload()
+check(_lv.levee_clause(29.0, -95.0) is None and _lv.evacuation_clause(29.0, -95.0) is None and _hz.radon_clause("Comal") is None
+      and _hr.nrhp_clause(30.0, -98.0) is None and _hr.mrds_clause(30.0, -98.0) is None and _mk.fmr_clause("Comal", 29.7, -98.1) is None
+      and _mk.ag_clause("Comal") is None and _lv.summary(29.0, -95.0) == {"levee": None, "evacuation": None, "sea_level": None}
+      and _hr.summary(30.0, -98.0) == {"nrhp": None, "mrds": None},
+      "wave 2: with no store built every clause is silent and every summary field None (not evaluated), never a clean record")
+_gz(_lv.LEVEE_PATH, {"meta": {}, "areas": [{"id": "1", "name": "Test Bay Levee System", "sponsors": "Test County", "fema": "Accredited Levee System", "ace": 0.005,
+                                            "sources": "Gulf of Mexico", "method": "Flood Fill Method", "sq_mi": 12.5, "counties": "Test",
+                                            "bbox": [-95.05, 28.95, -94.95, 29.05], "rings": _sq(-95.05, 28.95, -94.95, 29.05)}],
+                     "routes": [{"id": "2", "name": "Test River Levee", "fema": None, "bbox": [-95.2, 29.2, -95.2, 29.3], "paths": [[[-95.2, 29.2], [-95.2, 29.3]]]}]})
+_gz(_lv.EVAC_PATH, {"meta": {}, "routes": [{"route": "IH 45", "type": "Major Evacuation Routes", "bbox": [-95.3, 28.5, -95.3, 29.5], "paths": [[[-95.3, 28.5], [-95.3, 29.5]]]},
+                                           {"route": "US 59", "type": "Potential Contraflow", "bbox": [-95.1, 28.5, -95.1, 29.5], "paths": [[[-95.1, 28.5], [-95.1, 29.5]]]}]})
+_lv.reload()
+_lc = _lv.levee_clause(29.0, -95.0)
+check(_lc.startswith("the centroid lies in the leveed area of Test Bay Levee System (12.5 sq mi, mapped by flood fill method): FEMA: Accredited Levee System; "
+                     "USACE's estimated chance of overtopping 0.5% a year (about 1 in 200)") and "never protection certainty" in _lc and "not a safety grade" in _lc
+      and "near" not in _lc.split(" — ")[0],
+      "levees: a centroid well inside a leveed area names the system, FEMA's rating and USACE's overtopping chance, and says a levee is never certainty: " + _lc)
+check("within 250 m of that area's edge" in _lv.levee_clause(29.049, -95.0) and "outside but within 250 m of the leveed area of Test Bay Levee System" in _lv.levee_clause(29.051, -95.0),
+      "levees: a centroid near a leveed-area edge is reported as near it, inside or outside")
+check("the Test River Levee levee system runs" in _lv.levee_clause(29.25, -95.19) and "no levee system in the USACE National Levee Database within 2 mi" in _lv.levee_clause(30.0, -98.0)
+      and "not every levee" in _lv.levee_clause(30.0, -98.0) and _lv.levee_clause(40.0, -90.0) is None and _lv.levee_clause(None, -95.0) is None,
+      "levees: a nearby system is named with its distance; none within 2 mi says the NLD is not every levee; outside Texas or no centroid is not evaluated")
+_ev = _lv.evacuation_clause(29.0, -95.15)
+check(_ev.startswith("nearest designated hurricane evacuation route IH 45") and "US 59 is a potential contraflow segment" in _ev and "exist only when the state activates them" in _ev
+      and "no designated TxDOT hurricane evacuation route within 25 mi" in _lv.evacuation_clause(32.0, -100.0),
+      "evacuation: the nearest major route and any contraflow segment within 5 mi are named; none within 25 mi says so: " + _ev)
+_ls = _lv.summary(29.0, -95.0)
+check(_ls["levee"]["in_leveed_area"] is True and _ls["levee"]["overtopping_ace"] == 0.005 and _ls["evacuation"]["route"] == "IH 45",
+      "levees/evacuation: the comparison summary carries the same answers as the lines")
+_gz(_hz.RADON_PATH, {"meta": {"legend": {"2": "moderate potential — average indoor radon may be between 2 and 4 pCi/L", "3": "low potential — average indoor radon may be less than 2 pCi/L"}},
+                     "counties": {"48299": {"name": "Llano", "zone": 2}, "48123": {"name": "DeWitt", "zone": 3}}})
+_hz.reload()
+check(_hz.radon_clause("Llano").startswith("EPA radon zone 2 for Llano County (moderate potential") and "test every home in every zone" in _hz.radon_clause("Llano")
+      and "zone 3 for DeWitt County" in _hz.radon_clause("De Witt") and _hz.radon_clause("Nowhere") is None and _hz.radon_clause(None) is None,
+      "radon: the county's EPA zone reads with EPA's legend and its own limit; county names match without spaces or case; an unknown county is not evaluated")
+_gz(_hr.NRHP_PATH, {"meta": {}, "points": [[-98.0, 30.001, "75000001", "Test Courthouse", "building", "Testville", "1975-12", 0],
+                                           [-98.0, 30.01, "80000002", "Old Mill", "structure", "Testville", "1980-02", 1]],
+                    "areas": [{"ref": "85000003", "name": "Main Street Historic District", "type": "district", "listed": "1985-06", "nhl": 0,
+                               "bbox": [-98.01, 29.99, -97.99, 30.01], "rings": _sq(-98.01, 29.99, -97.99, 30.01)}]})
+_gz(_hr.MRDS_PATH, {"meta": {}, "sites": [[-98.0, 30.03, "10001", "Test Pit", "Sand and Gravel, Construction", "Past Producer", "Surface", "D"],
+                                          [-98.0, 30.2, "10002", "Far Mine", "Uranium", "Occurrence", "Unknown", "C"]]})
+_hr.reload()
+_nr = _hr.nrhp_clause(30.0, -98.0)
+check(_nr.startswith("the centroid lies inside the mapped boundary of Main Street Historic District (historic district, listed 1985-06) — NPS's circumscribed polygon")
+      and "nearest listed property Test Courthouse (building, listed 1975-12) 111 m away" in _nr and "2 listed properties within 1 mi" in _nr
+      and "not a determination of effect" in _nr and "Section 106 review attaches only to a federal undertaking" in _nr,
+      "NRHP: a centroid in a mapped district boundary and a listed building nearby read as listings, never as a restriction: " + _nr)
+_nr2 = _hr.nrhp_clause(31.0, -99.0)
+check("no National Register listing in NPS's public layer within 1 mi" in _nr2 and "not a finding of no historic resources" in _nr2 and _hr.nrhp_clause(None, None) is None,
+      "NRHP: an empty search says the public layer withholds restricted sites and other registers are not read")
+_mr = _hr.mrds_clause(30.0, -98.0)
+check(_mr.startswith("nearest recorded mineral site 2.1 mi away: sand and gravel, construction — past producer, surface (record grade D")
+      and "not an active mine, a permit, a mineral right or a reserve" in _mr and "Far Mine" not in _mr and "uranium" not in _mr
+      and "no MRDS mineral-site record within 3 mi" in _hr.mrds_clause(31.0, -99.0),
+      "MRDS: records within 3 mi are named with status and grade, farther ones are not; an empty search says so: " + _mr)
+_hs2 = _hr.summary(30.0, -98.0)
+check(_hs2["nrhp"]["inside_boundary"] == ["Main Street Historic District"] and _hs2["nrhp"]["count"] == 2 and _hs2["mrds"]["count"] == 1,
+      "NRHP/MRDS: the comparison summary carries the same answers as the lines")
+_gz(_mk.FMR_PATH, {"meta": {"fiscal_year": "FY2026"},
+                   "counties": {"48091": {"code": "METRO41700M41700", "area": "San Antonio-New Braunfels, TX HUD Metro FMR Area", "rents": [1000, 1100, 1300, 1700, 2000]},
+                                "48299": {"code": "NCNTY48299N48299", "area": "Llano County, TX", "rents": [800, 850, 1100, 1500, 1700]}},
+                   "zcta": [{"zcta": "78130", "bbox": [-98.2, 29.6, -98.0, 29.8], "rings": _sq(-98.2, 29.6, -98.0, 29.8)}],
+                   "safmr": {"78130": {"METRO41700M41700": [1100, 1200, 1400, 1800, 2100]}}})
+_gz(_mk.AG_PATH, {"meta": {"codes": {"(D)": "withheld to avoid disclosing individual operations"}},
+                  "counties": {"48091": {"name": "Comal", "census": {"2022": {"farms": [1000.0, None], "acres": [200000.0, None], "avg_size": [200.0, None], "median_size": [60.0, None],
+                                                                              "pct_land": [55.0, None], "value_acre": [9000.0, None], "sales": [20000000.0, None],
+                                                                              "crop_sales": [5000000.0, None], "animal_sales": [15000000.0, None], "irrigated": ["(D)", None]},
+                                                                     "2017": {"value_acre": [6000.0, None]}},
+                                         "cdl": {"year": 2025, "classes": [[176, "Grassland/Pasture", 100000.0], [152, "Shrubland", 50000.0], [141, "Deciduous Forest", 20000.0],
+                                                                           [142, "Evergreen Forest", 30000.0], [121, "Developed/Open Space", 10000.0],
+                                                                           [122, "Developed/Low Intensity", 10000.0], [1, "Corn", 5000.0], [0, "Background", 99.0]]}},
+                               "48299": {"name": "Llano", "census": {"2022": {"farms": [900.0, None], "value_acre": ["(D)", None]}, "2017": {}}, "cdl": {}}}})
+_mk.reload()
+_f1 = _mk.fmr_clause("Comal", 29.7, -98.1)
+check(_f1.startswith("HUD FY2026 Fair Market Rents, San Antonio-New Braunfels, TX HUD Metro FMR Area: studio $1,000, 1BR $1,100, 2BR $1,300, 3BR $1,700, 4BR $2,000 a month; "
+                     "Small Area FMR for ZIP 78130: studio $1,100, 1BR $1,200, 2BR $1,400") and "not a market rent or this parcel's achievable rent" in _f1,
+      "FMR: the county's FMR area and the centroid ZIP's SAFMR read as payment standards, never a market rent: " + _f1)
+check("within 250 m of the ZIP area's edge" in _mk.fmr_clause("Comal", 29.799, -98.1) and "in no ZIP Code Tabulation Area HUD maps" in _mk.fmr_clause("Comal", 29.9, -98.1)
+      and "Small Area FMR not evaluated (no centroid)" in _mk.fmr_clause("Comal") and "Small Area FMR for ZIP" not in _mk.fmr_clause("Llano", 30.75, -98.67)
+      and _mk.fmr_clause("Nowhere") is None,
+      "FMR: a ZIP edge is flagged, a centroid in no ZCTA or no centroid is not evaluated, a non-metro county has no SAFMR, an unknown county is not evaluated")
+_ag1 = _mk.ag_clause("Comal")
+check(_ag1.startswith("Comal County agriculture (USDA NASS Census of Agriculture 2022): 1,000 farms on 200,000 acres (200 average, 60 median acres), 55% of the county's land")
+      and "average value of land and buildings $9,000 per acre as operators reported it (2017 census: $6,000; +50% nominal)" in _ag1
+      and "products sold $20.0M (crops 25%, livestock and products 75%)" in _ag1 and "irrigated acres not published (D) (withheld to avoid disclosing individual operations)" in _ag1
+      and "Cropland Data Layer 2025 county cover: grassland/pasture 44%, shrubland 22%, forest 22%, developed 9%, corn 2%" in _ag1
+      and "never an appraisal or comparable for this parcel" in _ag1 and "background" not in _ag1,
+      "agriculture: census figures with their units, a withheld cell kept as its code, CDL classes grouped and shared out of the county, never a parcel value: " + _ag1)
+_ag2 = _mk.ag_clause("Llano")
+check("900 farms" in _ag2 and "average value of land and buildings per acre not published (D)" in _ag2 and "$0" not in _ag2 and _mk.ag_clause("Nowhere") is None,
+      "agriculture: a withheld value is said as withheld, never zero; an unknown county is not evaluated")
+_ms2 = _mk.summary(None, "Comal", 29.7, -98.1)
+check(_ms2["fmr"]["two_br"] == 1300 and _ms2["fmr"]["safmr_two_br"] == 1400 and _ms2["agriculture"]["value_acre"] == 9000.0
+      and _mk.summary(None, "Llano")["agriculture"]["value_acre_code"] == "(D)",
+      "FMR/agriculture: the comparison summary carries the same figures, a withheld value as its code")
+check(_slhz.LINES["levees"]({"location.lat": 29.0, "location.lon": -95.0}) == _lc and _slhz.LINES["radon"]({"parcel.county": "Llano"}) == _hz.radon_clause("Llano")
+      and _slhz.LINES["historic"]({"location.lat": 30.0, "location.lon": -98.0}) == _nr and _slhz.LINES["mineral_sites"]({"location.lat": 30.0, "location.lon": -98.0}) == _mr
+      and _slhz.LINES["evacuation"]({"location.lat": 29.0, "location.lon": -95.15}) == _ev and _slhz.LINES["agriculture"]({"parcel.county": "Comal"}) == _ag1
+      and _slhz.LINES["housing_market"]({"parcel.county": "Comal", "location.lat": 29.7, "location.lon": -98.1}) == _f1,
+      "wave 2: the site lines are the modules' clauses (housing_market carries the FMR clause when ACS and FHFA are not built)")
+# sea-level rise: a 1-arc-second grid, tile 4, one region holding Galveston; byte = (low << 4) | connected
+import base64 as _b64, zlib as _zl                                              # noqa: E402
+_slr0 = _lv.SLR_PATH
+_lv.SLR_PATH = os.path.join(_w2dir, "slr.json.gz")
+_lv.reload()
+check(_lv.slr_clause(29.3, -94.8, "Galveston") is None, "sea level: with no store built the clause is silent (not evaluated)")
+_t = bytearray([0xFF] * 16)
+_t[0] = (15 << 4) | 3        # row 0 col 0: connected from 3 ft
+_t[1] = (15 << 4) | 3
+_t[4] = (15 << 4) | 3
+_t[5] = (15 << 4) | 3
+_t[10] = (2 << 4) | 15       # row 2 col 2: low-lying from 2 ft, never connected through 10 ft
+_t[15] = (15 << 4) | 0       # row 3 col 3: under water at today's high tide
+_res = 1 / 3600
+_gz(_lv.SLR_PATH, {"meta": {}, "res_deg": _res, "tile": 4,
+                   "regions": {"TX_North2": {"counties": ["Brazoria", "Chambers", "Galveston", "Harris", "Liberty"], "origin": [-94.8, 29.3], "w": 4, "h": 4,
+                                             "tiles": {"0_0": _b64.b64encode(_zl.compress(bytes(_t))).decode()}}}})
+_lv.reload()
+_px = lambda r, c: (29.3 - (r + 0.5) * _res, -94.8 + (c + 0.5) * _res)
+_s0 = _lv.slr_clause(*_px(0, 0), "Galveston")
+check(_s0.startswith("NOAA maps the centroid's pixel as inundated, connected to the ocean, with 3 ft of sea-level rise above today's Mean Higher High Water")
+      and "a foot of rise is not a date" in _s0 and "not the FEMA flood zone" in _s0 and "straddle" in _s0,
+      "sea level: a connected pixel reads as the lowest foot of rise, with NOAA's screening limits; a mixed neighbourhood is an edge: " + _s0)
+_s2 = _lv.slr_clause(*_px(2, 2), "Galveston")
+check("not connected to the ocean through 10 ft in NOAA's mapping, but in a low-lying area NOAA marks as below the water level from 2 ft" in _s2,
+      "sea level: a low-lying unconnected pixel is named as such, never as connected inundation: " + _s2)
+check("already under water at today's highest high tides" in _lv.slr_clause(*_px(3, 3), "Galveston")
+      and "not inundated in NOAA's sea-level-rise mapping through 10 ft" in _lv.slr_clause(29.2, -94.6, "Galveston")
+      and _lv.slr_clause(*_px(0, 0), "Travis") is None and _lv.slr_clause(None, None, "Galveston") is None
+      and _lv.slr_in_scope("San Patricio") and not _lv.slr_in_scope("Travis"),
+      "sea level: 0 ft is today's tide; a mapped county outside every polygon reads as not inundated through 10 ft; a county NOAA does not map or no centroid is not evaluated")
+check(_lv.summary(*_px(0, 0), "Galveston")["sea_level"] == {"connected_ft": 3, "low_lying_ft": None, "edge": True}
+      and _slhz.LINES["sea_level"]({"location.lat": _px(0, 0)[0], "location.lon": _px(0, 0)[1], "parcel.county": "Galveston"}) == _s0,
+      "sea level: the comparison summary and the site line carry the same answer")
+_lv.SLR_PATH = _slr0
+_lv.LEVEE_PATH, _lv.EVAC_PATH = _lv0; _hr.NRHP_PATH, _hr.MRDS_PATH = _hr0; _hz.RADON_PATH = _rd0
+_mk.ACS_PATH, _mk.HPI_PATH, _mk.FMR_PATH, _mk.AG_PATH = _mk20
+_lv.reload(); _hr.reload(); _hz.reload(); _mk.reload()
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

@@ -94,8 +94,9 @@ def _region(name: str, raw: str) -> tuple[dict, dict]:
             z.extractall(raw)
     layers = {n for n, _ in pyogrio.list_layers(gdb)}
     want = [(k, L) for k in ("slr", "low") for L in LEVELS]
-    # most regions name a layer TX_<region>_<kind>_<n>ft; TX_Central's carry a "_Levee" suffix — the
-    # suffix is recorded in the meta and NOAA's metadata for the region says how levees were treated
+    # most regions name a layer TX_<region>_<kind>_<n>ft; TX_Central's carry a "_Levee" suffix. The suffix is
+    # recorded in the meta as published; neither NOAA's region metadata XML nor the layers' own metadata says
+    # what it changes, so nothing here claims how levees were treated (checked 2026-09-23)
     lname = {}
     for k, L in want:
         for cand in (f"{name}_{k}_{L}ft", f"{name}_{k}_{L}ft_Levee"):
@@ -151,6 +152,8 @@ def _region(name: str, raw: str) -> tuple[dict, dict]:
     return ({"counties": REGIONS[name], "origin": [float(x0), float(y1)], "w": w, "h": h, "tiles": tiles},
             {"zip": BASE.format(region=name), "sha256": sha, "bytes": nbytes, "grid": [w, h], "tiles_stored": len(tiles),
              "layer_suffix": "_Levee" if any(v.endswith("_Levee") for v in lname.values()) else None,
+             "layer_suffix_note": ("NOAA publishes this region's layers with a _Levee suffix; its metadata does not say what "
+                                   "that changes") if any(v.endswith("_Levee") for v in lname.values()) else None,
              "tiles_total": nty * ntx, "layers": counts, "pixels": px})
 
 
@@ -189,6 +192,9 @@ def main() -> None:
         with open(os.path.join(a.raw, f"part_{name}.json"), encoding="utf-8") as fh:
             d = json.load(fh)
         regions[name], provenance[name] = d["region"], d["provenance"]
+        with zipfile.ZipFile(os.path.join(a.raw, f"{name}.zip")) as z:   # the vintage inside, not the server's file date
+            ds = sorted(date(*i.date_time[:3]).isoformat() for i in z.infolist())
+        provenance[name]["zip_contents_dated"] = [ds[0], ds[-1]]
     if set(regions) != set(REGIONS):
         raise SystemExit("not every region was built; nothing written")
     meta = {"source": "NOAA Office for Coastal Management — Sea Level Rise Viewer data, vectors for Texas (0–10 ft, whole feet), rasterised here",

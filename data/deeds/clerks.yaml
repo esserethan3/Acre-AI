@@ -106,13 +106,10 @@ counties:
     fips: '48009'
     official_source: 'Archer County Clerk (Local Government Code 192.001: the recorder of real-property instruments)'
     county_site: https://www.archercountytax.org
-    provider: LGS Online Solutions
-    search_url: https://public.lgsonlinesolutions.com/omr.html
-    access: robots_disallow
+    provider: county-published records search (provider not recognised)
+    search_url: https://www.co.archer.tx.us/upload/page/1326/SB 30 -1.pdf
+    access: vendor_unverified
     evidence:
-    - page: https://www.co.archer.tx.us/page/archer.County.Clerk
-      href: https://public.lgsonlinesolutions.com/omr.html
-      text: Online Marriage License Application
     - page: https://www.co.archer.tx.us/page/archer.County.Clerk
       href: https://www.co.archer.tx.us/upload/page/1326/SB 30 -1.pdf
       text: Discriminatory provisions in real property records
@@ -121,7 +118,7 @@ counties:
       text: 'the county''s own website, read 2026-09-19: answered 200 and the page names Archer County. county_site above is the address this
         code started from (the tax office''s domain)'
     clerk_page: https://www.co.archer.tx.us/page/archer.County.Clerk
-    next_action: the prepared records request for a bulk index extract; a person may use the site by hand
+    next_action: open the search by hand once, read its terms and its fields, then classify
     official_site: https://www.co.archer.tx.us/
   Armstrong:
     fips: '48011'
@@ -586,12 +583,9 @@ counties:
     official_source: 'Callahan County Clerk (Local Government Code 192.001: the recorder of real-property instruments)'
     county_site: https://www.callahancounty.org
     provider: LGS Online Solutions
-    search_url: https://public.lgsonlinesolutions.com/omr.html
+    search_url: https://public.lgsonlinesolutions.com/ors.html
     access: robots_disallow
     evidence:
-    - page: https://www.callahancounty.org/page/callahan.County.Clerk
-      href: https://public.lgsonlinesolutions.com/omr.html
-      text: Online Marriage Application
     - page: https://www.callahancounty.org/page/callahan.County.Clerk
       href: https://public.lgsonlinesolutions.com/ors.html
       text: Online Records
@@ -2870,16 +2864,13 @@ counties:
     official_source: 'Martin County Clerk (Local Government Code 192.001: the recorder of real-property instruments)'
     county_site: http://www.co.martin.tx.us/
     provider: Martin County & District Clerk (Stanton) — the clerk's own bulk-record sales; the online index is on LGS Online Solutions
-    search_url: https://public.lgsonlinesolutions.com/omr.html
+    search_url: https://public.lgsonlinesolutions.com/ors.html
     access: robots_disallow
     evidence:
     - page: email from the Martin County & District Clerk's office, 2026-09-23 13:32, subject 'Thumb Drives'
       href: ''
       text: we sell a thumb drive with all of our records from sovereignty until August 2026 (or last month) for $202.17 … all documents and indexes,
         district court minutes & indexes and probate minutes & index. After that we sell updates for $20 per update (weekly or monthly).
-    - page: http://www.co.martin.tx.us/152/County-District-Clerk
-      href: https://public.lgsonlinesolutions.com/omr.html
-      text: Online Marriage Application
     - page: http://www.co.martin.tx.us/152/County-District-Clerk
       href: https://public.lgsonlinesolutions.com/ors.html
       text: Online Record Search
@@ -3866,9 +3857,6 @@ counties:
     - page: https://www.shackelfordcounty.org
       href: https://public.lgsonlinesolutions.com/ors.html
       text: Online Records Search
-    - page: https://www.shackelfordcounty.org/page/shackelford.County.Clerk
-      href: https://public.lgsonlinesolutions.com/omr.html
-      text: Online Marriage Application
     clerk_page: https://www.shackelfordcounty.org/page/shackelford.County.Clerk
     site_note: 'URLError: <urlopen error [Errno 104] Connection reset by peer>'
     next_action: the prepared records request for a bulk index extract; a person may use the site by hand
@@ -4322,9 +4310,6 @@ counties:
     - page: https://www.uvaldecounty.gov/uvalde-county-clerk
       href: https://public.lgsonlinesolutions.com/ors.html
       text: Online Records Search
-    - page: https://www.uvaldecounty.gov/uvalde-county-clerk
-      href: https://public.lgsonlinesolutions.com/omr.html
-      text: Online Marriage Application
     - page: https://www.uvaldecounty.gov/uvalde-county-clerk
       href: https://www.uvaldecounty.gov/_files/ugd/e2f0cf_5582eb4a8da345d593d78da2bcf78fb9.pdf
       text: Helpful Q&A's to HELP you utilize our Online Records Search

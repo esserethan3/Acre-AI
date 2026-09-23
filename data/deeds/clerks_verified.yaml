@@ -34,7 +34,7 @@ counties:
       - {page: "https://countyclerk.traviscountytx.gov/departments/recording/fee-information/", href: "https://countyclerk.traviscountytx.gov/departments/recording/fee-information/", text: "recording fee information (read 2026-09-18)"}
   Martin:
     provider: "Martin County & District Clerk (Stanton) — the clerk's own bulk-record sales; the online index is on LGS Online Solutions"
-    search_url: https://public.lgsonlinesolutions.com/omr.html
+    search_url: https://public.lgsonlinesolutions.com/ors.html
     access: robots_disallow
     index_from: "the clerk's office states its thumb drive holds all records from sovereignty through August 2026 — documents and indexes; format of the index and images not yet stated"
     images: "on the thumb drive, per the clerk's office (all documents); format not yet stated"

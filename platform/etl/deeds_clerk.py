@@ -70,7 +70,11 @@ VENDORS = [("govos_publicsearch", r"\.publicsearch\.us", "GovOS Public Search", 
            ("texasonlinerecords", r"texasonlinerecords\.com", "Texas Online Records", "vendor_unverified"),
            ("countygovernmentrecords", r"countygovernmentrecords\.com", "County Government Records", "vendor_unverified"),
            ("county_publicaccess", r"/PublicAccess/", "county-hosted public access portal", "vendor_unverified")]
-NOT_LAND = re.compile(r"idocket|Odyssey|JudicialOnline|BondSearch|JailingSearch|courtcalendar|criminal|/Portal/?$|mycusthelp|taxdeed|texaslawhelp|efile|Judicial", re.I)
+# a marriage-licence application is not a land-records search, even on a land-records vendor's host; matched by
+# its address only, since a link whose text mentions marriage records often opens the same search as the deeds
+# (LGS: omr.html is its online marriage application, ors.html its records search)
+NOT_LAND = re.compile(r"idocket|Odyssey|JudicialOnline|BondSearch|JailingSearch|courtcalendar|criminal|/Portal/?$|mycusthelp|taxdeed|texaslawhelp|efile|Judicial"
+                      r"|lgsonlinesolutions\.com/omr\.html", re.I)
 HISTORICAL = re.compile(r"kofilequicklinks", re.I)
 NEXT = {"public_index_search": "index rows by instrument number for the parcels' CAD-referenced instruments (deeds_clerk --acquire); the copy-order terms before any image",
         "browser_challenge": "a person's browser session, or the prepared records request for a bulk index extract",

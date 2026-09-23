@@ -6,7 +6,6 @@ Generated 2026-09-23 by `platform/etl/deeds_clerk.py --requests`. Nothing here h
 |---|---|---|
 | Anderson | robots_disallow | `records_requests/deeds/anderson_recording_index_request.txt` |
 | Angelina | vendor_login | `records_requests/deeds/angelina_recording_index_request.txt` |
-| Archer | robots_disallow | `records_requests/deeds/archer_recording_index_request.txt` |
 | Armstrong | no_online_index | `records_requests/deeds/armstrong_recording_index_request.txt` |
 | Atascosa | robots_disallow | `records_requests/deeds/atascosa_recording_index_request.txt` |
 | Bandera | vendor_login | `records_requests/deeds/bandera_recording_index_request.txt` |

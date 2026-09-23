@@ -22392,6 +22392,11 @@ check(len(_reg["counties"]) == 254 and all(e["access"] in _dcl.NEXT for e in _re
       and _reg["counties"]["Harris"]["access"] == "public_index_search" and _reg["counties"]["Travis"]["access"] == "browser_challenge"
       and _reg["counties"]["Bexar"]["access"] == "robots_disallow" and all(e.get("fips", "").startswith("48") for e in _reg["counties"].values()),
       "deeds_clerk: the registry holds all 254 counties with a known access class and a next action; Harris verified open, Travis a challenge, the GovOS platform a robots rule")
+check(_dcl.NOT_LAND.search("https://public.lgsonlinesolutions.com/omr.html")
+      and not _dcl.NOT_LAND.search("https://public.lgsonlinesolutions.com/ors.html")
+      and not _dcl.NOT_LAND.search("Marriage & Land Records Search")
+      and not any("omr.html" in (e.get("search_url") or "") for e in _reg["counties"].values()),
+      "deeds_clerk: LGS's online marriage application (omr.html) is never taken for a county's land-records search; its records search (ors.html) is, and a link merely mentioning marriage records is kept")
 # the second read: alternate county entry points, more than one clerk link, and a clerk that publishes no index
 _alt = _dcl.alt_sites("Bosque", "https://www.bosquecountytaxoffice.com")
 _altsame = _dcl.alt_sites("San Patricio", "https://www.co.sanpatricio.tx.us/")

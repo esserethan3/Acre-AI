@@ -10,7 +10,8 @@ branch `claude/real-estate-scoring-platform-ncahlg`.
 | `evidence-register.md` | every number the meeting may hear: definition, calculation, source, geography and period, limits, and the command that reproduces it; timings with sample sizes |
 | `evaluation-plan.md` | the fair evaluation: same properties, same written criteria, a thirty-day pilot with a named decision owner, acceptance criteria and a review date; no pricing or ROI |
 | `hard-questions.md` | concise answers to the questions the group is likely to ask |
-| `fallback/` | dated PDF memos, comparison memo, CSV and GeoJSON exports and screenshots generated from the same build — they open offline; `make_fallback.py` regenerates them |
+| `fallback/<commit>/` | PDF memos, comparison memo, CSV and GeoJSON exports generated from that commit, the README naming the commit, the index build date and the date — they open offline; `make_fallback.py` writes a new folder; `baseline_38ba7a0/` is the first release's pack with the rehearsal screenshots |
+| `gap-register.md` | every gap the meeting exposed: issue, impact, evidence, next action, priority, status, verification, dependency |
 
 The product is unchanged in scope by this pack: the meeting shows one workflow — find a property,
 understand the findings, compare alternatives, inspect the evidence, save or export the decision brief.

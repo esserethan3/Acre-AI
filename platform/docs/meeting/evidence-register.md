@@ -56,23 +56,38 @@ matched parcels read against the engine, not the number of rows returned: a call
 scores only that many matched parcels and the page says so in its note ("the hard requirements matched N
 parcels and L were read"). The portal uses the default.
 
-## E. Timings on this machine (single process, no other load; sample sizes stated)
+## E. Timings on this machine (sample sizes stated)
 
-| Measurement | Value | Sample | How measured |
+Definitions. **Cold start**: a new `python3 platform/portal/app.py` process on a host whose page cache already holds
+the index files (this machine, 2026-09-23, load average 0.6–2.3 from other work). **Ready**: `/health` reports
+`parcel_ready: true` — the index warm AND every site line's stores loaded (`stores_warm: warm`). **First look**: the
+first request for a parcel in a county no request has touched in this process. **Repeat**: the same parcel again.
+Times are the HTTP round trip of `GET /api/site/{county}/{apn}?use=residential&load_mw=10&water_afy=800&acres_min=100&acres_max=600`
+from a local client (`scratchpad/bench_start.py`, `bench_flow.py`); they are single samples unless stated.
+
+| Measurement | Before (38ba7a0) | After (this release) | Sample |
 |---|---|---|---|
-| Portal start to `/health` ready with the index warm | 2.3 s | 1 cold start, 2026-09-23 | timestamp before `python3 platform/portal/app.py`, poll `/health` every 0.5 s |
-| First site page of a fresh process (loads the water stores) | 23.6 s | 1 | `GET /api/site/Comal/740306006801?…` immediately after start |
-| Site page, other parcels, first look | 2.0–3.3 s | 2 (Comal 740206013027, Kendall 1-0576-0003-0020) | same |
-| Site page, repeat look | 1.3 s | 2 | same |
-| Search, first run of a query | 2.4 s | 1 | `POST /api/search` |
-| Search, repeated query (cache) | 0.12–0.15 s | 2 | same |
-| Login page load / login to home (browser) | 0.87 s / 0.24 s | 1 | Playwright, 1920×1080 |
-| Site page in the browser (hero visible) | 1.8 s (warm) to 8.9 s (first look at a parcel, with the aerial and geometry cards loading) | 3 | Playwright |
-| Acquisition memo (HTML written, PDF on demand) | 8.5 s including the popup load | 1 | Playwright |
-| Compare page (3 sites) / comparison memo | 9.9 s / 7.8 s | 1 each | Playwright |
-| Quick launch gate (`platform/launch_check.py --quick`) | 2 m 19 s | 1 | `time` |
+| Start to first `/health` answer | 1.5 s | 1.4–1.5 s | 3 cold starts |
+| Start to index warm | 3.0 s | 3.0 s | 3 |
+| Start to `parcel_ready` (stores loaded) | not reported — `/health` said ready while the stores were cold | 30.4–30.8 s | 3 |
+| First Comal parcel (740306006801), after ready | 13.95 s (23.6 s in a fresh process before any warm-up) | 1.94–2.47 s | 2 |
+| Comal 740206013027, first look | 1.04 s | 0.48–0.52 s | 2 |
+| Kendall 1-0576-0003-0020, first look | 3.38 s | 0.61–0.63 s | 2 |
+| Repeat look, any of the three | 0.3–4.9 s | 0.23–0.39 s | 5 |
+| Other counties, first look with no search before it (Hays, Bexar, Bell, Travis, Guadalupe, Kerr, Williamson) | 3.4–6.5 s (Hays, Bexar) | 0.53–4.32 s (Travis 4.32, Bexar 3.39, Williamson 1.63, Bell 1.09, Hays 0.84, Guadalupe 0.84, Kerr 0.53) | 1 each |
+| A search, then its top three results opened (Travis, Bexar, Williamson searches) | — | search 3.8–4.7 s; opened results 0.37–2.88 s (county stores warmed in the background by the search) | 3 searches, 9 opens |
 
-Rule for the room: open each demo property once before the meeting so the audience sees the warm figures.
+What changed: county_rules.yaml parsed once per file version, not per county (was 7.3 s per new county); the
+drillers'-report search reads the shards its 2-mile circle can reach (was 18 county files for one Comal parcel,
+5.8 s); the index row is read from the county's own Parquet file (0.2–0.3 s, was 1.5–3.1 s); every site line's stores
+and the rule files load before `/health` says `parcel_ready`; a search warms its result counties in the background.
+Targets from the gap prompt: useful content ~3 s, full page ~8 s — met for every parcel measured after ready; not
+met during the 30 s warm-up (the page shows "Reading … N s so far" and a report waits for the warm-up, capped at 180 s).
+Not measured: the presenter's laptop; a host whose page cache does not hold the index (the first cold boot of this
+container took 476 s to warm the index); browser paint times after this release (§ F).
+
+Rule for the room: start the portal at least two minutes before the meeting and wait for `parcel_ready: true`
+(`curl -s http://127.0.0.1:8300/health`), then open each demo property once.
 
 ## F. Release verification
 

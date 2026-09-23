@@ -1069,6 +1069,14 @@ check(_agree, "overlay grid index agrees with the brute-force scan on every laye
 _fw = [h.get("NAME") for h in _ovx.hits(32.7555, -97.3308, "cities")]
 check(_fw == ["Fort Worth"], f"cities overlay: downtown Fort Worth is inside Fort Worth ({_fw})")
 check(not _ovx.hits(30.659, -98.440, "cities"), "cities overlay: Kingsland (unincorporated) is in no city")
+# The district layer is stored at full precision: simplified per feature, two districts' shared line
+# moved apart and left a sliver no district covered — a Kendall parcel 8 m inside Comal Trinity GCD
+# read "no district". Nothing here reaches for a nearest district; the boundary itself is right.
+if "gcd" in _ovx.layer_names():
+    _gm = json.load(open(os.path.join(_ovx.directory, "gcd.meta.json")))
+    check(not _gm.get("simplify_tolerance_m"), f"gcd overlay: stored unsimplified (tolerance {_gm.get('simplify_tolerance_m')})")
+    _kd = sorted(str(h.get("SHORTNAM") or "").strip() for h in _ovx.hits(29.930263, -98.422602, "gcd"))
+    check(_kd == ["Comal Trinity GCD"], f"gcd overlay: the Kendall parcel on the Comal Trinity line is inside Comal Trinity GCD ({_kd})")
 _ff = [h.get("UTILITY") for h in _ovx.hits(31.7246, -96.1652, "ccn_water")]
 check("CITY OF FAIRFIELD" in _ff, f"ccn_water overlay: Fairfield square is in the City of Fairfield water CCN ({_ff})")
 _fs = [h.get("UTILITY") for h in _ovx.hits(31.7246, -96.1652, "ccn_sewer")]

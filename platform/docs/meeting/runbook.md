@@ -10,12 +10,13 @@ rehearsed in a browser at 1920×1080 on 2026-09-23 against the release build (br
 | | |
 |---|---|
 | URL | `http://127.0.0.1:8300` on the demo machine (the portal binds locally; put a laptop with the repository, the index and the water stores in the room) |
-| Start | from the repository root: `python3 platform/portal/app.py` — ready in about three seconds (`curl -s http://127.0.0.1:8300/health` answers `"ready":true`) |
-| Warm-up (do this before the room fills) | open each of the three properties once. The **first** parcel page of a fresh process takes about 24 s while the water stores load; every parcel after that takes one to three seconds |
+| Start | from the repository root: `python3 platform/portal/app.py`. `/health` answers in about 1.5 s and the index is warm at about 3 s, but wait for **`"parcel_ready":true`** (about 30 s on this machine): `curl -s http://127.0.0.1:8300/health` — that is the moment every site line's stores and the rule files are loaded |
+| Warm-up (do this before the room fills) | after `parcel_ready`, run the demonstration search once and open each of the three properties once. Measured 2026-09-23 after ready: first Comal property 1.9–2.5 s, the other two 0.5–0.6 s, repeats 0.2–0.4 s. A page asked for during the warm-up shows "Reading … N s so far" and waits for it (evidence register § E) |
 | Sign in | workspace **Acre Demo**. The two accounts (admin `demo@acreai.com`, analyst `analyst@acreai.com`) and the password are in `cad_local/.portal_bootstrap.json` on the demo machine — read it there, do not print it or paste it into slides |
 | Browser | Chromium/Chrome, full screen at 1920×1080; the pages were laid out and checked at that size |
 | Restart | `Ctrl-C` the process (or `pkill -f "platform/portal/app.py"`), start it again, wait for `/health`, open one parcel to warm it. Saved projects, sites and reports live in `cad_local/portal.sqlite` and survive a restart |
-| Reports | the Reports page lists every memo generated; a memo's share link `/r/<token>` opens without a sign-in (unguessable token, revocable by an admin), `.pdf` and `.md` twins beside it |
+| Reports | the Reports page lists every memo generated with **who can open** its link: *Anyone with the link* (no sign-in; unguessable token) or *This workspace only* (members signed in; a stranger gets "no such report", signed out gets a sign-in page), and an optional lapse (7 or 30 days). Revoking removes the HTML, PDF and markdown. For the room: set memos shown on screen to *This workspace only* unless one is meant to leave |
+| If the network drops | everything the demo shows is local except the basemap tiles behind the map (CARTO) and a live aerial not yet cached; the portal's type is served locally. Without the network the map shows parcels on a blank background and an uncached aerial says it is unavailable — the scores, memos and evidence are unaffected |
 
 ## 2. The three properties (all scored for **master-planned residential · 10 MW · 800 acre-ft/yr · 100–600 acres**)
 
@@ -95,10 +96,27 @@ Steps 1–3 as above, then:
 | "Nothing qualified" | loosen the acreage band or drop a chip; the chips show what was read |
 | No aerial / no outline on a site page | the machine cannot reach the Planetary Computer or TxGIO; everything else on the page is local and unaffected |
 | Fonts look different | the page's web font did not load; the fallback font is intended and nothing else changes |
-| The portal cannot be started at all | open `platform/docs/meeting/fallback/`: the three memos and the comparison memo as PDFs (with markdown twins), the Tier 1 CSV, the GeoJSON and the rehearsal screenshots, all generated on 2026-09-23 from the same build. They open offline |
+| The portal cannot be started at all | open the newest folder under `platform/docs/meeting/fallback/` — each is named for the commit it was generated from and its README names the commit, the index's build date and the date generated (`baseline_38ba7a0/` is the first release's pack, with the rehearsal screenshots). The memos and the comparison memo as PDFs (with markdown twins), the Tier 1 CSV and the GeoJSON open offline |
 | A number on screen disagrees with a memo | generate the memo again from the page (the memo is written from the page's own target); if it still disagrees, that is a defect — note the parcel and the target and do not present the number |
 
-## 8. Known limitations to state, not hide
+## 8. Timed rehearsal (a person runs this on the meeting machine; status: **pending**)
+
+| Step | Pass when | Time budget | Time taken | Notes |
+|---|---|---|---|---|
+| Start the portal, wait for `"parcel_ready":true` | `curl -s http://127.0.0.1:8300/health` shows it | ≤ 60 s | | |
+| Sign in (credentials read from the bootstrap file on the machine, never shown) | home page | ≤ 5 s | | |
+| Run the demonstration search | Comal 740306006801 first, 76 LIKELY GO | ≤ 5 s | | |
+| Open each of the three properties | hero and "What decides this" visible; Kendall lists its two named blockers | ≤ 3 s each | | |
+| Open the evidence register on Kendall | "Records disagree": legal 124.6 ac vs roll 150.4 ac | ≤ 5 s | | |
+| Compare the three | the "What decides this" and "Evidence" rows filled | ≤ 10 s | | |
+| Generate the memo for property 1; set it to *This workspace only*; open the link in a private window | the private window asks to sign in (401 page) | ≤ 15 s | | |
+| Kill the portal and restart it (recovery drill) | back to `parcel_ready` | ≤ 60 s | | |
+| Unplug the network; reload a property | scores and memo unchanged; basemap blank; fonts intact | — | | |
+| Open the fallback pack's newest folder | four PDFs open offline | — | | |
+
+Who ran it, when, on which machine, the commit: ______________________
+
+## 9. Known limitations to state, not hide
 
 - The launch gate reports NOT LAUNCH READY on the development machine for one critical reason: 0.5 GB of
   disk headroom on a fixed allowance. It does not affect the demo; the demo machine should have ≥ 5 GB free.

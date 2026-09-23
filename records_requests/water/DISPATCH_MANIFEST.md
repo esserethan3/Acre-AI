@@ -10,6 +10,7 @@ it. Every letter asks for the charge estimate FIRST.
 | quote_first | 2 | ready: a recipient is on file, no fee has been quoted, the letter asks for the estimate first |
 | prepared_as_a_document | 1 | ready in prose rather than as a letter: `platform/docs/reclaimed-water-request.md` (Chapter 210 authorisations); its import path is built |
 | district_letters_prepared | 64 letters · 0 sent | one quote-first letter per authority under `districts/` (`prepare_district_requests.py`, from the template): the 58 the locator found without a published record (REACHED_NO_PERMIT_RECORD 32, SITE_REFUSED 12, SITE_UNREACHABLE 7, NO_WEBSITE 7) and the six DATABASE_APP_ONLY districts, each reconciled against what public services have since supplied — readiness READY_TO_SEND 26, NEEDS_HUMAN_LOOK_FIRST 15, NEEDS_CONTACT_ROUTE 6, NARROWED 17 (see the table below) |
+| hand_prepared_district_letters | 1 · 0 sent | written by hand outside the template, because the ask is not the permit register: Kinney County GCD's monitor-well levels and rain-gauge readings (`districts/kinney_county_groundwater_conservation_district_water_level_request.txt`, 2026-09-23); the District publishes its permitted production, and its network's positions are already held |
 | sent | 0 | already sent — awaiting a response |
 
 ## quote_first (2)
@@ -26,10 +27,10 @@ Each letter is the template filled for one authority, with a block at the top (n
 
 | Readiness | Meaning | Districts |
 |---|---:|---|
-| READY_TO_SEND | the site answered HTTP 200 on the read date and showed no permit list or production report | 27 |
+| READY_TO_SEND | the site answered HTTP 200 on the read date and showed no permit list or production report | 26 |
 | NEEDS_HUMAN_LOOK_FIRST | the site refused or did not answer this crawler; a person opens it once first, since a refusal is a fact about the crawler | 15 |
 | NEEDS_CONTACT_ROUTE | no website on record at TWDB; TCEQ's contact list is the route | 6 |
-| NARROWED | part of the ask is already held from a public service (HGSD/FBSD well registers and area totals; High Plains' register, water levels back to 1976 and aquifer atlas from its own server; South Plains water levels; Comal Trinity well locations; Hickory rainfall; Blanco-Pedernales nothing, its data route being behind a login; and the well registers of Middle Trinity, Brewster, Brush Country, Culberson, Duval, Lost Pines, Pecan Valley, Rusk and Starr from the public well layers their dashboards load on the Halff GMS server; Hickory's register from its own ArcGIS Online account) and the letter asks only for the remainder — the permitted volumes and production the layers do not carry | 16 |
+| NARROWED | part of the ask is already held from a public service (HGSD/FBSD well registers and area totals; High Plains' register, water levels back to 1976 and aquifer atlas from its own server; South Plains water levels; Comal Trinity well locations; Hickory rainfall; Blanco-Pedernales nothing — re-checked 2026-09-23: the public map's well layer answers without a sign-in but returns owners' names, e-mail addresses, telephone numbers, addresses, parcel ids and a gate-combination field, so it was not read and nothing from it is kept; the letter asks for an export limited to non-personal fields, and the District should be told its layer exposes them; and the well registers of Middle Trinity, Brewster, Brush Country, Culberson, Duval, Lost Pines, Pecan Valley, Rusk and Starr from the public well layers their dashboards load on the Halff GMS server; Hickory's register from its own ArcGIS Online account) and the letter asks only for the remainder — the permitted volumes and production the layers do not carry | 17 |
 
 | District | Finding | Readiness | Already held | Ask | Letter |
 |---|---|---|---|---|---|

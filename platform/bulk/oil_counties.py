@@ -53,6 +53,7 @@ COUNTIES = os.path.join(ROOT, "data", "boundaries", "tx_counties.geojson")
 CAD = os.path.join(ROOT, "cad_local")
 C_SYMBOLS = os.path.join(CAD, ".rrc_county_symbols.json")
 C_POINTS = os.path.join(CAD, ".rrc_active_oil_points.json.gz")
+C_PARTIAL = os.path.join(CAD, ".rrc_active_oil_points.partial.json.gz")
 C_BASINS = os.path.join(CAD, ".basins_eia.json")
 OUT = os.path.join(ROOT, "data", "energy", "oil_counties.csv")
 META = os.path.join(ROOT, "data", "energy", "oil_counties.meta.json")
@@ -93,9 +94,11 @@ def _ctx():
     return ssl.create_default_context(cafile=_CA if os.path.exists(_CA) else None)
 
 
-def _get(url: str, params: dict, timeout: int = 120) -> dict:
+def _get(url: str, params: dict, timeout: int = 120, attempts: int = 7) -> dict:
+    """POST a query; retry with capped back-off (2, 4, 8, 16, 32, 60 s). A service
+    that still does not answer stops the run: nothing is written from part of it."""
     data = urllib.parse.urlencode(params).encode()
-    for attempt in range(4):
+    for attempt in range(attempts):
         try:
             req = urllib.request.Request(url, data=data, headers={"User-Agent": "Mozilla/5.0 (acre-oil-counties)"})
             with urllib.request.urlopen(req, timeout=timeout, context=_ctx()) as r:
@@ -104,10 +107,10 @@ def _get(url: str, params: dict, timeout: int = 120) -> dict:
                 raise RuntimeError(str(d["error"])[:200])
             return d
         except Exception as e:                                     # noqa: BLE001
-            if attempt == 3:
+            if attempt == attempts - 1:
                 raise SystemExit(f"{url.split('/services/')[1][:60]} did not answer ({e}); stopping rather than "
                                  f"writing counts measured against part of the data")
-            time.sleep(2 * 2 ** attempt)
+            time.sleep(min(60, 2 * 2 ** attempt))
     raise AssertionError
 
 
@@ -150,6 +153,13 @@ def active_oil_points(refresh: bool) -> list:
     where = "SYMNUM IN (" + ",".join(str(s) for s in ACTIVE_OIL) + ")"
     expect = _get(RRC, {"where": where, "returnCountOnly": "true", "f": "json"})["count"]
     out, last = [], -1
+    # the pull is ~350 pages: keep a checkpoint so a dropped connection costs a page, not the run
+    if not refresh and os.path.exists(C_PARTIAL):
+        with gzip.open(C_PARTIAL, "rt") as fh:
+            cp = json.load(fh)
+        out, last = cp["points"], cp["last"]
+        print(f"  resuming the pull after OBJECTID {last}: {len(out):,} wells already held", flush=True)
+    pages = 0
     while True:
         d = _get(RRC, {"where": f"{where} AND OBJECTID > {last}", "outFields": "OBJECTID,API",
                        "orderByFields": "OBJECTID", "returnGeometry": "true", "outSR": "4326",
@@ -162,6 +172,11 @@ def active_oil_points(refresh: bool) -> list:
             if "x" in g and "y" in g:
                 out.append([(ft["attributes"].get("API") or "")[:3], g["x"], g["y"]])
         last = feats[-1]["attributes"]["OBJECTID"]
+        pages += 1
+        if pages % 10 == 0:
+            with gzip.open(C_PARTIAL + ".tmp", "wt") as fh:
+                json.dump({"last": last, "points": out}, fh)
+            os.replace(C_PARTIAL + ".tmp", C_PARTIAL)
         if len(out) % 20000 < PAGE:
             print(f"  active oil wells pulled: {len(out):,} of {expect:,}", flush=True)
         time.sleep(0.15)
@@ -170,6 +185,8 @@ def active_oil_points(refresh: bool) -> list:
     with gzip.open(C_POINTS + ".tmp", "wt") as fh:
         json.dump(out, fh)
     os.replace(C_POINTS + ".tmp", C_POINTS)
+    if os.path.exists(C_PARTIAL):
+        os.remove(C_PARTIAL)
     return out
 
 

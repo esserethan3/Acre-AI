@@ -32,3 +32,18 @@ counties:
     evidence:
       - {page: "https://www.tccsearch.org/", href: "https://www.tccsearch.org/", text: "HTTP 403, cf-mitigated: challenge (2026-09-18)"}
       - {page: "https://countyclerk.traviscountytx.gov/departments/recording/fee-information/", href: "https://countyclerk.traviscountytx.gov/departments/recording/fee-information/", text: "recording fee information (read 2026-09-18)"}
+  Martin:
+    provider: "Martin County & District Clerk (Stanton) — the clerk's own bulk-record sales; the online index is on LGS Online Solutions"
+    search_url: https://public.lgsonlinesolutions.com/omr.html
+    access: robots_disallow
+    index_from: "the clerk's office states its thumb drive holds all records from sovereignty through August 2026 — documents and indexes; format of the index and images not yet stated"
+    images: "on the thumb drive, per the clerk's office (all documents); format not yet stated"
+    fees: "thumb drive $202.17 for everything from sovereignty to August 2026; updates $20 each, weekly or monthly (deputy clerk's email of 2026-09-23 confirming that day's conversation)"
+    restrictions: "online index: robots rule disallows automated access (unchanged). Any use or redistribution terms on the drive not yet asked"
+    bulk: "OFFERED 2026-09-23: backfile thumb drive (real-property documents and indexes, district court minutes and index, probate minutes and index) plus weekly or monthly $20 updates. Not purchased; buying is the owner's decision"
+    contact: "Martin County & District Clerk, P.O. Box 906, Stanton, TX 79782; office (432) 756-3412"
+    last_verified: "2026-09-23"
+    last_successful_retrieval: null
+    next_action: "before paying, confirm the index file format (CSV/database vs a bundled viewer), the image format, the legal-description fields indexed, confidential-record handling, and any use terms; then buy the backfile and choose monthly updates"
+    evidence:
+      - {page: "email from the Martin County & District Clerk's office, 2026-09-23 13:32, subject 'Thumb Drives'", href: "", text: "we sell a thumb drive with all of our records from sovereignty until August 2026 (or last month) for $202.17 … all documents and indexes, district court minutes & indexes and probate minutes & index. After that we sell updates for $20 per update (weekly or monthly)."}

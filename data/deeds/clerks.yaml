@@ -5,7 +5,7 @@ _about: 'Every Texas county''s clerk recording office as reachable from here: th
   gives for the county''s FIPS), data/deeds/discovery4.json (a fourth read, from the sitemap the county''s own site publishes), data/deeds/publicsearch_hosts.json,
   data/deeds/vendor_robots.json (what each vendor host''s robots rule permits) and the hand-verified facts in data/deeds/clerks_verified.yaml;
   edit the verified file, not this one. Nothing here is a purchase, a login or a message sent.'
-generated: '2026-09-19'
+generated: '2026-09-23'
 access_classes:
   public_index_search: index rows by instrument number for the parcels' CAD-referenced instruments (deeds_clerk --acquire); the copy-order terms
     before any image
@@ -2869,10 +2869,14 @@ counties:
     fips: '48317'
     official_source: 'Martin County Clerk (Local Government Code 192.001: the recorder of real-property instruments)'
     county_site: http://www.co.martin.tx.us/
-    provider: LGS Online Solutions
+    provider: Martin County & District Clerk (Stanton) — the clerk's own bulk-record sales; the online index is on LGS Online Solutions
     search_url: https://public.lgsonlinesolutions.com/omr.html
     access: robots_disallow
     evidence:
+    - page: email from the Martin County & District Clerk's office, 2026-09-23 13:32, subject 'Thumb Drives'
+      href: ''
+      text: we sell a thumb drive with all of our records from sovereignty until August 2026 (or last month) for $202.17 … all documents and indexes,
+        district court minutes & indexes and probate minutes & index. After that we sell updates for $20 per update (weekly or monthly).
     - page: http://www.co.martin.tx.us/152/County-District-Clerk
       href: https://public.lgsonlinesolutions.com/omr.html
       text: Online Marriage Application
@@ -2884,8 +2888,19 @@ counties:
       EOF occurred in violation of , https://www.martincounty.org -> 200, https://irrationalmedicine.com/ -> 200, https://www.martincountytx.gov
       -> URLError: <urlopen error Tunnel connection failed: 502 Bad Gateway>, https://www.martincountytexas.gov -> URLError: <urlopen error Tunnel
       connection failed: 502 Bad Gateway>)'
-    next_action: find the county's own website by hand — the directory's address is the tax office's, and none of the usual forms of a county
-      domain carried a link to the clerk
+    next_action: before paying, confirm the index file format (CSV/database vs a bundled viewer), the image format, the legal-description fields
+      indexed, confidential-record handling, and any use terms; then buy the backfile and choose monthly updates
+    index_from: the clerk's office states its thumb drive holds all records from sovereignty through August 2026 — documents and indexes; format
+      of the index and images not yet stated
+    images: on the thumb drive, per the clerk's office (all documents); format not yet stated
+    fees: thumb drive $202.17 for everything from sovereignty to August 2026; updates $20 each, weekly or monthly (deputy clerk's email of 2026-09-23
+      confirming that day's conversation)
+    restrictions: 'online index: robots rule disallows automated access (unchanged). Any use or redistribution terms on the drive not yet asked'
+    bulk: 'OFFERED 2026-09-23: backfile thumb drive (real-property documents and indexes, district court minutes and index, probate minutes and
+      index) plus weekly or monthly $20 updates. Not purchased; buying is the owner''s decision'
+    contact: Martin County & District Clerk, P.O. Box 906, Stanton, TX 79782; office (432) 756-3412
+    last_verified: '2026-09-23'
+    last_successful_retrieval: null
   Mason:
     fips: '48319'
     official_source: 'Mason County Clerk (Local Government Code 192.001: the recorder of real-property instruments)'

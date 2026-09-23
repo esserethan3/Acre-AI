@@ -52,7 +52,7 @@ NOT_MODELLED = [
     ("road_district", "Road utility / county road district", "the commissioners court or TCEQ"),
     ("etj_release", "ETJ release or consent (Local Gov't Code Ch. 42)", "the city; statute excludes land near active military bases"),
     ("twdb_srf", "TWDB state revolving funds and rural water assistance", "TWDB; a public or district applicant"),
-    ("usda_rd", "USDA Rural Development (Section 502, water and waste)", "USDA; eligibility maps and a qualifying applicant"),
+    ("usda_rd", "USDA Rural Development (Section 502, water and waste)", "USDA; a qualifying applicant and the program's own lookup — the housing-location screen from USDA's map is on the incentive-geography row, and it is not the program"),
 ]
 
 

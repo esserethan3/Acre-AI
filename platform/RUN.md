@@ -146,6 +146,13 @@ python3 platform/etl/well_depth_surface.py --county X  # IDW borehole depth at t
                                                     # the power AND the comparable rule (docs/well-depth.md)
 python3 platform/bulk/build_nfip.py                 # OpenFEMA NFIP claims per census tract, Texas
 python3 platform/bulk/build_disasters.py            # OpenFEMA disaster declarations per county since 2015
+python3 platform/bulk/build_spc_severe.py [--raw DIR]   # NOAA SPC tornado tracks (1950 on), hail and damaging-wind reports (1955 on) around Texas → data/hazards/spc_severe.json.gz; the severe_weather line (hazards.py) counts reports within 10 mi at render time — history, never a damage forecast, never a score input
+python3 platform/bulk/build_nri.py                  # FEMA National Risk Index (release named in the data) for Texas tracts and counties, from FEMA's own feature services → data/hazards/nri_tx.json.gz; the hazard_index line — an area model for planning, not this parcel's loss, not scored
+python3 platform/bulk/build_hud_lihtc.py            # HUD 2026 LIHTC Qualified Census Tracts (2020 GEOIDs) and Difficult Development Areas (polygons) → data/incentives/hud_lihtc_2026_tx.json.gz; the incentive_geography line
+python3 platform/bulk/build_nmtc.py [--raw DIR]     # CDFI Fund NMTC 2016-2020 ACS Low-Income Communities and Distress workbook, Texas tracts → data/incentives/nmtc_lic_tx.json.gz (the Fund's own LIC and distress answers; NA kept as None)
+python3 platform/bulk/build_usda_rd.py              # USDA RD single/multi-family housing INELIGIBLE areas around Texas, from the map service behind USDA's eligibility site → data/incentives/usda_rd_housing_tx.json.gz (location only; the lookup decides)
+python3 platform/bulk/build_fhfa_hpi.py [--raw DIR]  # FHFA annual HPI (developmental, NSA) for Texas 2020 tracts and counties → data/market/fhfa_hpi_tx.json.gz; the housing_market line — an area index, never a valuation
+python3 platform/bulk/build_acs_housing.py [--raw DIR]  # ACS 2020-2024 5-year table-based Summary File (no API key): value, rent, tenure, vacancy, year built, income with MOEs and annotation codes kept → data/market/acs5_2024_tx.json.gz
 python3 platform/bulk/build_interchanges.py         # OSM freeway exit nodes (Overpass; ODbL attribution)
 python3 platform/bulk/build_permits.py              # Census Building Permits Survey, units per county 2022-24
 python3 platform/bulk/build_migration.py            # IRS county-to-county migration and the AGI that moved with it

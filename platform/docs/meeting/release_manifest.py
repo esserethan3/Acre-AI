@@ -12,7 +12,8 @@ import glob, hashlib, json, os, subprocess, sys, time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 STORES = ("data/overlays/*.geojson", "data/overlays/*.meta.json", "data/water/*.json", "data/water/*.json.gz",
-          "data/water/*.yaml", "county_rules.yaml", "data/pws/*.json", "data/gwdb/*.meta.json")
+          "data/water/*.yaml", "county_rules.yaml", "data/pws/*.json", "data/gwdb/*.meta.json",
+          "data/hazards/*.json.gz", "data/incentives/*.json.gz", "data/market/*.json.gz")
 
 
 def sha256(path: str) -> str:

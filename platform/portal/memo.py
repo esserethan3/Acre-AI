@@ -679,6 +679,7 @@ def html(site: dict, ws: dict, author: str | None = None, project: dict | None =
     env = {k: dl[k] for k in ("environment", "air", "habitat", "protected", "wetlands", "wildfire", "landcover") if k in dl}
     fld = {k: dl[k] for k in ("floodzones",) if k in dl}
     topo = {k: dl[k] for k in ("terrain", "soil", "geology") if k in dl}
+    hz = {k: dl[k] for k in ("severe_weather", "hazard_index") if k in dl}
     sewer = o.get("sewer_ccn")
 
     def _scored(k):
@@ -692,6 +693,8 @@ def html(site: dict, ws: dict, author: str | None = None, project: dict | None =
         "development": [(_scored("development"), _tiered(d) + _lines({"lines": {k: dl[k] for k in ("zoning", "structures") if k in dl}})),
                         ("Environmental", _lines({"lines": env}) or "<p class=mute>No environmental rows stamped here yet.</p>"),
                         ("Flood", f"<p>Special flood hazard area: {_pct(o.get('sfha_fraction'))} of the parcel · regulatory floodway: {_pct(o.get('floodway_fraction'))} · {_esc(card.get('flood_risk') or '')}</p>{_lines({'lines': fld})}"),
+                        ("Hazard history and area risk", (_lines({"lines": hz}) + "<p class=mute>Context for insurance and design questions, not a damage forecast; neither row feeds the scores above.</p>") if hz
+                         else "<p class=mute>Severe-weather history and FEMA's risk index were not evaluated for this parcel.</p>"),
                         ("Topography and ground", f"<p>Elevation {_elev(o.get('elev_m'))} · mean slope {_slope(o.get('slope_pct'))} · {_esc(card.get('terrain') or '')}</p>{_lines({'lines': topo})}" + _geometry_html(site)),
                         ("Restrictions and the county's gates",
                          (f"<p>{gates['n']} cited rule nodes for {_esc(site['county'])} County; {gates['unverified']} not yet verified. Load-bearing:</p><table><tr><th>Rule</th><th>Value</th><th>Status</th><th>As of</th></tr>{gate_rows}</table>"

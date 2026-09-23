@@ -110,6 +110,9 @@ import ucmrresults                                                       # noqa:
 import gammodel                                                           # noqa: E402
 import waterplan                                                            # noqa: E402
 import watermaster                                                          # noqa: E402
+import hazards                                                             # noqa: E402
+import programgeo                                                           # noqa: E402
+import market as housingmarket                                             # noqa: E402
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "bulk"))
 try:
     from roads_bulk import ROAD_SYS                                        # noqa: E402
@@ -3183,6 +3186,54 @@ def deeds_line(r: dict) -> str | None:
             + " — a district's reference, not a recorded instrument; no document read; not a title opinion or a statement of current ownership")
 
 
+def severe_weather_line(r: dict) -> str | None:
+    """NOAA SPC's severe-weather record near the centroid (hazards.py over
+    data/hazards/spc_severe.json.gz, read at render time from location.lat,
+    location.lon): hail and damaging-wind reports within 10 mi since 1996 and
+    tornado tracks within 10 mi since 1950, with the largest hail, the highest
+    measured gust and the nearest track. Reports at their filed positions, not
+    footprints; no report is not no storm; history, not a damage forecast.
+    Not used in any score."""
+    return hazards.severe_clause(r.get("location.lat"), r.get("location.lon"))
+
+
+def hazard_index_line(r: dict) -> str | None:
+    """FEMA's National Risk Index for the parcel's 2020 census tract
+    (parcel.tract_geoid; hazards.py over data/hazards/nri_tx.json.gz), or the
+    county's where the tract is missing, labelled as the county's: composite
+    risk and expected annual loss for the whole area, social vulnerability and
+    resilience, and the hazards FEMA rates Relatively High or above. An area
+    model for planning, not this parcel's loss, and not used in any score —
+    the flood and wildfire reads already carry those hazards."""
+    return hazards.nri_clause(r.get("parcel.tract_geoid"), r.get("parcel.county"))
+
+
+def incentive_geography_line(r: dict) -> str | None:
+    """The federal program geographies at the centroid (programgeo.py, read
+    at render time): HUD's 2026 LIHTC Qualified Census Tract list by the
+    parcel's own 2020 tract (parcel.tract_geoid), HUD's 2026 Difficult
+    Development Areas by point-in-polygon at location.lat, location.lon (a
+    centroid near an edge is said to be near it), the CDFI Fund's NMTC
+    Low-Income Community answer for the tract, and USDA Rural Development's
+    housing-ineligible areas at the centroid. Eligible ground, never an award
+    or an amount; a missing tract is "not evaluated", never "not eligible"."""
+    parts = [x for x in (programgeo.lihtc_clause(r.get("parcel.tract_geoid"), r.get("location.lat"), r.get("location.lon")),
+                         programgeo.nmtc_clause(r.get("parcel.tract_geoid")),
+                         programgeo.usda_clause(r.get("location.lat"), r.get("location.lon"))) if x]
+    return " · ".join(parts) or None
+
+
+def housing_market_line(r: dict) -> str | None:
+    """The housing market around the parcel (market.py, read at render time):
+    ACS 2020-2024 5-year estimates for the parcel's 2020 tract
+    (parcel.tract_geoid) or, labelled, its county (parcel.county) — median
+    value and rent with their margins, tenure, vacancy, age of stock, income —
+    and FHFA's annual house price index for the tract or county. Area figures
+    with their sampling error; never this parcel's value, and not used in any
+    score or on the price card."""
+    return housingmarket.housing_clause(r.get("parcel.tract_geoid"), r.get("parcel.county"))
+
+
 LINES = {
     "utilities": utilities_line,
     "road": road_line,
@@ -3198,12 +3249,16 @@ LINES = {
     "structures": structures_line,
     "terrain": terrain_line,
     "wildfire": wildfire_line,
+    "severe_weather": severe_weather_line,
+    "hazard_index": hazard_index_line,
     "geology": geology_line,
     "floodzones": floodzones_line,
     "wetlands": wetlands_line,
     "project": project_line,
     "growth": growth_line,
     "incentives": incentives_line,
+    "incentive_geography": incentive_geography_line,
+    "housing_market": housing_market_line,
     "air": air_line,
     "protected": protected_line,
     "groundwater": groundwater_line,

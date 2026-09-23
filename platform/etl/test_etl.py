@@ -4988,8 +4988,11 @@ with _tf_ca.TemporaryDirectory() as _d_ca:
 # red one. __wrapped__ is load-bearing, not decoration.
 import inspect as _insp                                             # noqa: E402
 import sitelines as _slw                                            # noqa: E402
+# A row read at render time from the centroid alone (severe_weather) names
+# location.* and no parcel.* field; its source is just as readable, and an
+# opaque wrapper's one comprehension line names neither.
 _opaque = [k for k, fn in _slw.LINES.items()
-           if "parcel." not in _insp.getsource(_insp.unwrap(fn))]
+           if not any(t in _insp.getsource(_insp.unwrap(fn)) for t in ("parcel.", "location."))]
 check(not _opaque,
       f"every siteline's source is readable through its tidy wrapper — the "
       f"marker audit reads it to pair a marker with its layer ({_opaque[:6]})")
@@ -23135,6 +23138,178 @@ if os.path.isdir(_sw.SHARDS) and any(f.endswith(".json.gz") for f in os.listdir(
 else:
     check(_sw._cells() == {} or True,
           "sdrwell: with no shards held the cell index is empty rather than wrong")
+
+# ---------------------------------------------------------------- hazards: SPC severe-weather reports and FEMA's NRI
+print()
+print("hazards (SPC severe weather, FEMA National Risk Index)")
+import gzip as _hzgz, tempfile as _hztf                                         # noqa: E402
+import hazards as _hz                                                           # noqa: E402
+import sitelines as _slhz                                                       # noqa: E402
+_hzdir = _hztf.mkdtemp()
+_atexit.register(_shutil.rmtree, _hzdir, True)
+_spc_path0, _nri_path0 = _hz.SPC_PATH, _hz.NRI_PATH
+_hz.SPC_PATH, _hz.NRI_PATH = os.path.join(_hzdir, "spc.json.gz"), os.path.join(_hzdir, "nri.json.gz")
+_hz.reload()
+check(_hz.severe_clause(30.0, -98.0) is None and _hz.nri_clause("48091310904", "Comal") is None
+      and _hz.summary(30.0, -98.0, "48091310904", "Comal") == {"nri": None, "severe": None},
+      "hazards: with no store built both clauses are silent (not evaluated), never a clean record")
+# a point at (30.0, -98.0); 0.01 deg of latitude is about 0.69 mi
+_hzdoc = {"meta": {"box": [25.3, -107.2, 37.0, -93.0], "periods": {"tornado": [1950, 2025], "hail": [1955, 2025], "wind": [1955, 2025]}},
+          "hail": [[30.01, -98.0, 2010, 5, 1, 1.5], [30.05, -98.0, 2015, 4, 2, 2.5], [30.0, -98.02, 1999, 6, 3, 0.75],
+                   [30.0, -98.0, 1990, 5, 5, 4.0],                     # before 1996: outside the comparable period
+                   [30.30, -98.0, 2012, 5, 5, 3.0],                    # ~20.7 mi north: outside 10 mi
+                   [30.02, -98.0, 2020, 5, 5, None]],                  # a report without a size: counted, never sized
+          "wind": [[30.0, -98.01, 2011, 7, 1, 60.0, 1], [30.0, -98.03, 2012, 7, 1, 70.0, 0], [30.03, -98.0, 2001, 7, 1, 55.0, None]],
+          "tornado": [[29.6, -98.001, 30.4, -97.999, 1974, 4, 11, 3, 55.0, 400.0, 2, 0],   # both ends ~27 mi off, the line within a few hundred feet
+                      [30.04, -98.0, None, None, 2019, 5, 1, 1, 0.1, 20.0, 0, 0],          # no end filed: its start, 2.8 mi
+                      [31.0, -98.0, 31.1, -98.0, 2000, 5, 1, 4, 5.0, 500.0, 0, 0],         # ~69 mi: outside
+                      [30.0, -97.9, 30.0, -97.85, 2008, 3, 1, None, 3.0, 50.0, 0, 0]]}     # unrated, ~6 mi east
+with _hzgz.open(_hz.SPC_PATH, "wt", encoding="utf-8") as _fh:
+    json.dump(_hzdoc, _fh)
+_hz.reload()
+_sv = _hz.severe_near(30.0, -98.0)
+check(_sv is not None and _sv["hail_n"] == 4 and _sv["hail_1in"] == 2 and _sv["hail_2in"] == 1 and _sv["hail_max"] == (2.5, 20150402),
+      f"hazards: hail since 1996 within 10 mi, sized by the NWS 1 in and 2 in marks; a pre-1996 and a far report are left out: {_sv}")
+check(_sv["wind_n"] == 3 and _sv["wind_measured"] == 1 and _sv["wind_max_measured"] == (60.0, 20110701),
+      "hazards: only a measured gust is named as the highest measured; an estimated 70 kt is counted but not called measured")
+check(_sv["tornado_n"] == 3 and _sv["tornado_sig"] == 1 and _sv["tornado_within_1mi"] == 1 and _sv["tornado_since"] == 2
+      and _sv["tornado_nearest"]["date"] == "1974-04-11" and _sv["tornado_nearest"]["m"] < 200,
+      f"hazards: a track whose ends are far off but whose line passes the point is the nearest; a start-only track is measured from its start: {_sv}")
+_svc = _hz.severe_clause(30.0, -98.0)
+check(_svc.startswith("NOAA SPC severe-weather record within 10 mi of the centroid, hail and wind 1996–2025: hail reports 4 (2 at 1 in or larger, 1 at 2 in or larger; largest 2.5 in on 2015-04-02)")
+      and "highest measured 60 kt on 2011-07-01" in _svc and "tornado tracks 3 since 1950 (2 since 1996; 1 rated F2/EF2 or stronger; 1 within 1 mi)" in _svc
+      and "nearest under 0.1 mi from the centroid, F3 on 1974-04-11" in _svc and "not storm footprints" in _svc and _svc.endswith("history, not a damage forecast"),
+      "hazards: the severe line states radius, period, units, the F/EF scale by date and what a report is not: " + _svc)
+check("EF1 on 2019-05-01 (start point only" in (_hz.severe_clause(30.04, -98.0) or ""),
+      "hazards: a track after February 2007 is rated EF, and a start-only track says so")
+_sve = _hz.severe_clause(27.0, -100.0)
+check(_sve is not None and "no hail report" in _sve and "no tornado track since 1950" in _sve and "no report is not no storm" in _sve,
+      "hazards: an empty search says the record is empty and that under-reporting is not safety, never a clean zero: " + str(_sve))
+check(_hz.severe_clause(40.0, -90.0) is None and _hz.severe_clause(None, -98.0) is None and _hz.severe_clause("x", "y") is None,
+      "hazards: a point outside the store's box or without coordinates is not evaluated")
+_nrirow = {"STCOFIPS": "48091", "COUNTY": "Comal", "POPULATION": 5000, "BUILDVALUE": 1.2e9, "RISK_SCORE": 97.81, "RISK_RATNG": "Very High",
+           "EAL_VALT": 7420801.4, "EAL_SCORE": 99.0, "EAL_RATNG": "Very High", "SOVI_RATNG": "Relatively Low", "RESL_RATNG": "Relatively High",
+           "IFLD_RISKR": "Very High", "IFLD_EALT": 5.8e6, "HAIL_RISKR": "Relatively High", "HAIL_EALT": 241104.0,
+           "TRND_RISKR": "Very High", "TRND_EALT": 585000.0, "WFIR_RISKR": "Relatively Moderate", "WFIR_EALT": 1000.0}
+with _hzgz.open(_hz.NRI_PATH, "wt", encoding="utf-8") as _fh:
+    json.dump({"meta": {"version": ["December 2025"], "hazards": {"HAIL": "hail", "TRND": "tornado", "IFLD": "inland flooding", "WFIR": "wildfire"}},
+               "tracts": {"48091310904": _nrirow},
+               "counties": {"48091": dict(_nrirow, RISK_RATNG="Relatively Moderate", RISK_SCORE=80.0, EAL_VALT=1.437e8)}}, _fh)
+_hz.reload()
+_nc1 = _hz.nri_clause("48091310904", "Comal")
+check(_nc1.startswith("FEMA National Risk Index (December 2025), census tract 48091310904: composite risk Very High (score 97.8 of 100) · "
+                      "expected annual loss $7.4M a year across the whole tract (Very High)")
+      and "hazards rated Relatively High or above: inland flooding Very High ($5.8M/yr), tornado Very High ($585K/yr), hail Relatively High ($241K/yr)" in _nc1
+      and "wildfire" not in _nc1 and "not this parcel's loss" in _nc1 and "not used in ACRE's scores" in _nc1,
+      "hazards: the tract's NRI row reads with its geography, units and rank order, and says what it is not: " + _nc1)
+_nc2 = _hz.nri_clause("48091999999", "Comal")
+check("Comal County (tract 48091999999 is not in the release; county figures, not the tract's)" in _nc2 and "$143.7M a year across the whole county" in _nc2,
+      "hazards: a tract FEMA did not rate falls back to the county, labelled as the county's: " + _nc2)
+check("the parcel carries no census tract; county figures" in _hz.nri_clause(None, "comal") and _hz.nri_clause(None, "Nowhere") is None
+      and _hz.nri_for(48091310904, "Comal")["level"] == "tract",
+      "hazards: no tract reads the county (named case-blind); an unknown county is not evaluated; a numeric GEOID is kept as a padded string")
+_hs = _hz.summary(30.0, -98.0, "48091310904", "Comal")
+check(_hs["nri"]["risk"] == "Very High" and _hs["nri"]["level"] == "tract" and _hs["nri"]["top"] == ["inland flooding", "tornado", "hail"]
+      and _hs["severe"]["hail_1in"] == 2 and _hs["severe"]["tornado"] == 3 and _hs["severe"]["radius_mi"] == 10,
+      "hazards: the comparison summary carries the same figures as the lines")
+check(_slhz.LINES["severe_weather"]({"location.lat": 30.0, "location.lon": -98.0}) == _svc
+      and _slhz.LINES["hazard_index"]({"parcel.tract_geoid": "48091310904", "parcel.county": "Comal"}) == _nc1
+      and _slhz.LINES["hazard_index"]({}) is None,
+      "hazards: the site lines are the module's clauses, tidied, and silent where nothing was evaluated")
+_hz.SPC_PATH, _hz.NRI_PATH = _spc_path0, _nri_path0
+_hz.reload()
+
+# ---------------------------------------------------------------- program geography (HUD QCT/DDA, CDFI NMTC, USDA RD) and housing market (ACS, FHFA)
+print()
+print("program geography and housing market")
+import programgeo as _pg                                                        # noqa: E402
+import market as _mk                                                            # noqa: E402
+_pgdir = _hztf.mkdtemp()
+_atexit.register(_shutil.rmtree, _pgdir, True)
+_pg0 = (_pg.HUD_PATH, _pg.NMTC_PATH, _pg.USDA_PATH); _mk0 = (_mk.ACS_PATH, _mk.HPI_PATH)
+_pg.HUD_PATH, _pg.NMTC_PATH, _pg.USDA_PATH = (os.path.join(_pgdir, n) for n in ("hud.json.gz", "nmtc.json.gz", "usda.json.gz"))
+_mk.ACS_PATH, _mk.HPI_PATH = os.path.join(_pgdir, "acs.json.gz"), os.path.join(_pgdir, "hpi.json.gz")
+_pg.reload(); _mk.reload()
+check(_pg.lihtc_clause("48091310904", 30.0, -98.0) is None and _pg.nmtc_clause("48091310904") is None and _pg.usda_clause(30.0, -98.0) is None
+      and _mk.housing_clause("48091310904", "Comal") is None and _pg.summary("48091310904", 30.0, -98.0) == {"qct": None, "dda": None, "nmtc": None, "usda_rd": None},
+      "program geography / market: with no store built every clause is silent and every summary field None (not evaluated), never 'not eligible'")
+_sq = lambda x0, y0, x1, y1: [[[x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]]]
+def _gz(path, doc):
+    with _hzgz.open(path, "wt", encoding="utf-8") as fh:
+        json.dump(doc, fh)
+_gz(_pg.HUD_PATH, {"meta": {}, "qct": ["48029110600"],
+                   "dda": [{"code": "Z78701", "type": "SA", "name": "Austin-Round Rock, TX MSA", "zcta": "78701", "bbox": [-98.1, 29.9, -97.9, 30.1], "rings": _sq(-98.1, 29.9, -97.9, 30.1)},
+                           {"code": "NCNTY48999", "type": "NM", "name": "Nowhere County", "bbox": [-100.0, 31.0, -99.0, 32.0], "rings": _sq(-100.0, 31.0, -99.0, 32.0)}]})
+_gz(_pg.NMTC_PATH, {"meta": {"published": "2026-09-09 (the page's 'Updated' date)"},
+                    "tracts": {"48029110600": [1, "Metro", 31.5, 55.2, 1.6, 1, 0, 0], "48091310904": [0, "Metro", 6.7, 88.5, 0.3, 0, 0, 0],
+                               "48001950402": [1, "Non-metro", 100, None, 0.0, 0, 0, 0]}})
+_gz(_pg.USDA_PATH, {"meta": {"retrieved": "2026-09-23", "effective_dates": ["2023-07-25"]},
+                    "areas": [{"bbox": [-98.6, 29.3, -98.3, 29.6], "rings": _sq(-98.6, 29.3, -98.3, 29.6), "effective": "2023-07-25"}]})
+_pg.reload()
+_l1 = _pg.lihtc_clause("48029110600", 30.0, -98.0)
+check("tract 48029110600 is a 2026 LIHTC Qualified Census Tract" in _l1 and "within 250 m" not in _l1
+      and "the centroid lies in a 2026 Difficult Development Area: ZIP Code Tabulation Area 78701 (Austin-Round Rock, TX MSA)" in _l1
+      and "not an allocation, a credit amount" in _l1,
+      "program geography: a QCT tract and a centroid well inside a small-area DDA read as designations with the basis-boost meaning and no award: " + _l1)
+_l2 = _pg.lihtc_clause("48091310904", 30.0995, -98.0)
+check("within 250 m of a 2026 Difficult Development Area boundary" in _l2 and "confirm on HUD" in _l2 and "not on HUD's 2026 Qualified Census Tract list" in _l2,
+      "program geography: a centroid ~60 m inside a DDA edge is reported as near the boundary, not flatly in: " + _l2)
+check("Qualified Census Tract not evaluated (the parcel carries no census tract)" in _pg.lihtc_clause(None, 31.5, -99.5)
+      and "Nowhere County (non-metro county DDA)" in _pg.lihtc_clause(None, 31.5, -99.5)
+      and "outside every 2026 Difficult Development Area" in _pg.lihtc_clause("48091310904", 33.0, -97.0),
+      "program geography: no tract is not evaluated; a non-metro county DDA is named as the county's")
+_n1 = _pg.nmtc_clause("48029110600")
+check("tract 48029110600 is an NMTC Low-Income Community (severe distress)" in _n1 and "poverty 31.5%" in _n1 and "median family income 55.2% of the benchmark" in _n1
+      and "not an allocation" in _n1 and "targeted-populations" not in _n1,
+      "NMTC: a Low-Income Community reads with its distress tier and the Fund's own figures: " + _n1)
+check("not an NMTC Low-Income Community on the CDFI Fund's tract data" in _pg.nmtc_clause("48091310904") and "targeted-populations route" in _pg.nmtc_clause("48091310904")
+      and "median family income ratio not published (NA)" in _pg.nmtc_clause("48001950402")
+      and "not in the CDFI Fund's file" in _pg.nmtc_clause("48999999999") and "not evaluated (the parcel carries no census tract)" in _pg.nmtc_clause(None),
+      "NMTC: NO names the other route; the workbook's NA stays not-published, never zero; an absent tract is not evaluated")
+check("marks INELIGIBLE" in _pg.usda_clause(29.45, -98.45) and "outside every area USDA Rural Development marks ineligible" in _pg.usda_clause(31.0, -99.0)
+      and "within 250 m of the edge" in _pg.usda_clause(29.599, -98.45) and "household income limits" in _pg.usda_clause(31.0, -99.0)
+      and _pg.usda_clause(40.0, -90.0) is None,
+      "USDA RD: inside an ineligible polygon, outside all, near an edge, and outside Texas (not evaluated) each say so; location is never loan eligibility")
+check(_pg.summary("48029110600", 30.0, -98.0) == {"qct": True, "dda": "ZIP Code Tabulation Area 78701 (Austin-Round Rock, TX MSA)", "nmtc": "severe distress", "usda_rd": "eligible location"},
+      "program geography: the comparison summary carries the same answers as the line")
+_gz(_mk.ACS_PATH, {"meta": {"annotations": {"-666666666": "estimate not computable (too few sample cases, or an open-ended median)", "-222222222": "MOE not computable (too few sample cases)"},
+                            "jam_values": {"B25077_001": {"2000001": "$2,000,000 or more"}, "B19013_001": {"250001": "$250,000 or more"}}},
+                   "tracts": {"48091310904": {"B25077_001": [317000, 28449], "B25064_001": [1615, 212], "B25003_001": [5002, 300], "B25003_002": [2851, 250],
+                                              "B25003_003": [2151, 260], "B25004_001": [300, 90], "B25004_002": [170, 60], "B25004_003": [10, 12],
+                                              "B25004_004": [60, 40], "B25004_005": [5, 8], "B25004_006": [40, 30], "B25035_001": [2013, 2], "B19013_001": [74792, 9835]},
+                              "48113007604": {"B25077_001": [2000001, -333333333], "B25064_001": [-666666666, -222222222], "B19013_001": [250001, -333333333],
+                                              "B25035_001": [1998, 4], "B25003_001": [1070, 80], "B25003_002": [1060, 80], "B25003_003": [10, 12]}},
+                   "counties": {"48091": {"B25077_001": [420000, 9000], "B25064_001": [1500, 40]}}})
+_gz(_mk.HPI_PATH, {"meta": {"counts": {"tract_years": [1975, 2025]}},
+                   "tracts": {"48113007604": [[2011, 100.0, None], [2016, 150.0, 4.0], [2020, 144.0, 1.0], [2021, 185.5, 28.8]]},
+                   "counties": {"48091": {"name": "Comal", "rows": [[2015, 200.0, 3.0], [2020, 261.0, 5.0], [2024, 384.0, 2.0], [2025, 386.3, 0.6]]}}})
+_mk.reload()
+_a1 = _mk.acs_clause("48091310904", "Comal")
+check(_a1.startswith("ACS 2020–2024 5-year, census tract 48091310904: median home value $317,000 ±$28,449 (owner-occupied) · median gross rent $1,615 ±$212 a month · 5,002 occupied homes, 57% owner-occupied")
+      and "homeowner vacancy 2.1% ±1.4 pts" in _a1 and "rental vacancy 7.3% ±2.4 pts" in _a1 and "median year built 2013 ±2" in _a1 and "not this parcel's value or rent" in _a1,
+      "ACS: estimates keep their margins; vacancy rates are derived with the Census proportion formula: " + _a1)
+_a2 = _mk.acs_clause("48113007604", "Dallas")
+check("median home value $2,000,000 or more" in _a2 and "median household income $250,000 or more" in _a2
+      and "median gross rent not published: estimate not computable" in _a2 and "2000001" not in _a2 and "-666666666" not in _a2
+      and "rental vacancy" not in _a2,
+      "ACS: jam values and annotation codes are said in words and never printed as numbers; a rate without its cells is not computed: " + _a2)
+check("Comal County (the parcel carries no census tract; county figures)" in _mk.acs_clause(None, "Comal") and _mk.acs_clause(None, "Nowhere") is None,
+      "ACS: no tract reads the county, labelled; an unknown county is not evaluated")
+_h1 = _mk.hpi_clause("48113007604", "Comal")
+check("tract 48113007604: +28.8% in 2021" in _h1 and "(the tract series ends 2021)" in _h1 and "Comal County: +0.6% in 2025, +48.0% over 2020–2025, +93.2% over 2015–2025" in _h1
+      and "never a value for this parcel" in _h1,
+      "FHFA: a tract series that stops early says when, and the county's current series follows, labelled: " + _h1)
+check("no FHFA index for tract 48091310904; Comal County:" in _mk.hpi_clause("48091310904", "Comal"),
+      "FHFA: a tract without an index says so and never becomes a zero")
+_ms = _mk.summary("48113007604", "Dallas")
+check(_ms["acs"]["top_coded_value"] is True and _ms["acs"]["median_value"] == 2000001 and _ms["acs"]["median_rent"] is None
+      and _ms["hpi"]["level"] == "tract" and _ms["hpi"]["year"] == 2021,
+      "market summary: a top-coded value is flagged so the comparison says $2M+, an unpublished rent stays None")
+check(_slhz.LINES["housing_market"]({"parcel.tract_geoid": "48091310904", "parcel.county": "Comal"}) == _a1 + " · " + _mk.hpi_clause("48091310904", "Comal")
+      and "LIHTC geography" in _slhz.LINES["incentive_geography"]({"parcel.tract_geoid": "48029110600", "location.lat": 30.0, "location.lon": -98.0}),
+      "program geography / market: the site lines are the modules' clauses")
+_pg.HUD_PATH, _pg.NMTC_PATH, _pg.USDA_PATH = _pg0; _mk.ACS_PATH, _mk.HPI_PATH = _mk0
+_pg.reload(); _mk.reload()
 
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:

@@ -28,8 +28,8 @@ from personas import fits                                           # noqa: E402
 from export_industrial_leads import screen_bands                    # noqa: E402
 
 ORDER = ("road", "highway", "traffic", "rail", "city", "zoning", "utilities", "fiber", "groundwater", "streams", "wetlands",
-         "floodzones", "terrain", "soil", "geology", "landcover", "structures", "wildfire", "services", "schools", "growth", "project",
-         "environment", "air", "protected", "habitat", "incentives", "tax", "deeds", "notes")
+         "floodzones", "terrain", "soil", "geology", "landcover", "structures", "wildfire", "severe_weather", "hazard_index", "services", "schools", "growth", "project",
+         "environment", "air", "protected", "habitat", "incentives", "incentive_geography", "housing_market", "tax", "deeds", "notes")
 CARD_ROWS = ("flood_risk", "terrain", "road_access", "highway_access", "power", "water", "rail", "wetlands", "land_cover",
              "environment", "zoning")
 

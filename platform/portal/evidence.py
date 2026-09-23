@@ -74,6 +74,25 @@ SOURCES: dict[str, dict] = {
     "floodzones": {"domain": "flood", "publisher": "FEMA", "title": "National Flood Hazard Layer (NFHL)", "url": "https://msc.fema.gov/portal/home",
                    "store": None, "scope": "the parcel-sized window at the centroid (or the drawn outline where held)",
                    "transform": "area share of each zone in the window", "limitation": "an effective map, not a study of this site; unmapped is not flood-free"},
+    "severe_weather": {"domain": "hazard", "publisher": "NOAA / NWS Storm Prediction Center", "title": "Severe weather database (SVRGIS): tornado tracks, hail and damaging-wind reports",
+                       "url": "https://www.spc.noaa.gov/wcm/", "store": "data/hazards/spc_severe.json.gz", "scope": "reports within 10 mi of the roll centroid (tornado tracks since 1950, hail and wind since 1996)",
+                       "transform": "straight-line distance from the centroid to each report, and to each tornado's straight start-end line; counted, largest hail and highest measured gust named",
+                       "limitation": "reports, not storm footprints: counts follow where people were to see the storm; no report is not no storm; history, not a damage forecast; not used in any score"},
+    "hazard_index": {"domain": "hazard", "publisher": "FEMA", "title": "National Risk Index (census tracts and counties)",
+                     "url": "https://hazards.fema.gov/nri/", "store": "data/hazards/nri_tx.json.gz", "scope": "the parcel's 2020 census tract (parcel.tract_geoid), else its county, as the line says",
+                     "transform": "FEMA's published ratings and dollar figures restated by tract GEOID; no arithmetic",
+                     "limitation": "FEMA's modelled average for the whole tract or county, for planning: not this parcel's loss, a premium or a probability; not used in any score"},
+    "incentive_geography": {"domain": "incentives", "publisher": "HUD (2026 LIHTC Qualified Census Tracts and Difficult Development Areas); CDFI Fund, U.S. Treasury (NMTC Low-Income Communities); USDA Rural Development (housing-ineligible areas)",
+                             "title": "LIHTC QCT/DDA 2026; NMTC 2016-2020 ACS Low-Income Communities and Distress; USDA RD SFH/MFH ineligible areas", "url": "https://www.huduser.gov/portal/datasets/qct.html",
+                             "store": "data/incentives/hud_lihtc_2026_tx.json.gz", "scope": "the parcel's 2020 tract (QCT, NMTC) and a point-in-polygon test at the roll centroid (DDA)",
+                             "transform": "tract GEOID membership; centroid in HUD's generalised DDA polygon and USDA's ineligible-area polygons, flagged when within 250 m of an edge",
+                             "limitation": "eligible ground only — not an allocation, a credit amount or a financing commitment; a parcel across a boundary may lie partly outside; no tract is not evaluated, never not eligible"},
+    "housing_market": {"domain": "market", "publisher": "U.S. Census Bureau (ACS 2020-2024 5-year); FHFA (annual House Price Index)",
+                       "title": "ACS table-based Summary File (B25077, B25064, B25003, B25004, B25035, B19013); FHFA HPI tract and county annual indexes",
+                       "url": "https://www.census.gov/programs-surveys/acs/data/summary-file.html", "store": "data/market/acs5_2024_tx.json.gz",
+                       "scope": "the parcel's 2020 census tract, else its county, as the line says",
+                       "transform": "estimates and 90% margins restated; vacancy rates derived with the Census formula for proportions; FHFA index changes between years of one series",
+                       "limitation": "area sample estimates for 2020-2024 and an area index of conforming single-family homes — never this parcel's value or rent; not used in scores or the price card"},
     "tax": {"domain": "valuation", "publisher": "Texas Comptroller of Public Accounts", "title": "Property tax rates by taxing unit", "url": "https://comptroller.texas.gov/taxes/property-tax/rates/",
             "store": None, "scope": "the county and school district over the parcel", "transform": "rates summed; × assessed land value",
             "limitation": "special districts (MUD, ESD, hospital, college, water) are not counted"},
@@ -194,6 +213,19 @@ def findings(site: dict, outline: dict | None = None) -> list[dict]:
     if o.get("gcd") is None or str(o.get("gcd")).strip() == "":
         out.append(_finding(site, "groundwater_district", "groundwater district not evaluated for this parcel — the designations pass has not reached it",
                             status="unavailable", src=dict(SOURCES["groundwater"], limitation="not evaluated is not \"no district\": the district, if any, permits wells here")))
+    # hazard context: a line that did not render is "not evaluated", never a clean record
+    if not lines.get("severe_weather"):
+        out.append(_finding(site, "severe_weather", "severe-weather history not evaluated for this parcel (the SPC store is not on this host, or the centroid is missing)",
+                            status="unavailable"))
+    if not lines.get("hazard_index"):
+        out.append(_finding(site, "hazard_index", "FEMA National Risk Index not evaluated for this parcel (the NRI store is not on this host, or neither tract nor county matched)",
+                            status="unavailable"))
+    if not lines.get("incentive_geography"):
+        out.append(_finding(site, "incentive_geography", "LIHTC, NMTC and USDA RD program geography not evaluated for this parcel (the stores are not on this host)",
+                            status="unavailable"))
+    if not lines.get("housing_market"):
+        out.append(_finding(site, "housing_market", "ACS and FHFA housing figures not evaluated for this parcel (the stores are not on this host, or neither tract nor county matched)",
+                            status="unavailable"))
     # acreage: the roll against the drawn outline, when both are held
     ol = outline or {}
     ga, ra = ol.get("drawn_acres") or ol.get("gis_acres"), o.get("acres")
@@ -228,7 +260,7 @@ def findings(site: dict, outline: dict | None = None) -> list[dict]:
                                  "limitation": {"assessed": "a value for taxation, not a price", "asking": "an asking price, not a sale", "sale": "a recorded sale price where the source states it",
                                                 "comp": "another parcel's sale; comparability is a judgement"}.get(kind, "Acre's arithmetic on stated assumptions")},
                             excerpt=e.get("basis"), locator="the price card"))
-    order = {"water": 0, "power": 1, "access": 2, "title": 3, "valuation": 4, "flood": 5, "incentives": 6}
+    order = {"water": 0, "power": 1, "access": 2, "title": 3, "valuation": 4, "flood": 5, "hazard": 6, "incentives": 7, "market": 8}
     out.sort(key=lambda f: (order.get(f["domain"], 9), STATUS.index(f["status"]) if f["status"] in STATUS else 9))
     return out
 

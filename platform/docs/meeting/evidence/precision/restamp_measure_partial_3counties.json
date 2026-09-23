@@ -1,0 +1,219 @@
+{
+ "run": "restamp-city-2026-09-23",
+ "runs": {
+  "restamp-city-2026-09-23": {
+   "passes": [
+    "city"
+   ],
+   "done": 3
+  }
+ },
+ "counties_done": 3,
+ "counties_failed": [],
+ "rows_after": 1789997,
+ "rows_before": 1789997,
+ "repeated_account_keys": {
+  "after": 0,
+  "before": 0
+ },
+ "rows_joined": 1789997,
+ "fields": {
+  "parcel.edwards_zone": {
+   "outside_to_inside": 55,
+   "inside_to_outside": 16,
+   "zone_to_other_zone": 325,
+   "inside_before": 185204,
+   "inside_after": 185243
+  },
+  "parcel.pgma": {
+   "outside_to_inside": 67,
+   "inside_to_outside": 24,
+   "zone_to_other_zone": 0,
+   "inside_before": 1118681,
+   "inside_after": 1118724
+  },
+  "parcel.major_aquifer": {
+   "never_evaluated_to_value": 0,
+   "value_to_never_evaluated": 0,
+   "value_to_other_value": 3700,
+   "of_which_none_to_named": 691,
+   "of_which_named_to_none": 780,
+   "never_evaluated_before": 1,
+   "never_evaluated_after": 1
+  },
+  "parcel.water_ccn": {
+   "never_evaluated_to_value": 5510,
+   "value_to_never_evaluated": 0,
+   "value_to_other_value": 419,
+   "of_which_none_to_named": 149,
+   "of_which_named_to_none": 82,
+   "never_evaluated_before": 5511,
+   "never_evaluated_after": 1
+  },
+  "parcel.sewer_ccn": {
+   "never_evaluated_to_value": 5510,
+   "value_to_never_evaluated": 0,
+   "value_to_other_value": 415,
+   "of_which_none_to_named": 207,
+   "of_which_named_to_none": 114,
+   "never_evaluated_before": 5511,
+   "never_evaluated_after": 1
+  },
+  "parcel.gcd": {
+   "never_evaluated_to_value": 0,
+   "value_to_never_evaluated": 0,
+   "value_to_other_value": 0,
+   "of_which_none_to_named": 0,
+   "of_which_named_to_none": 0,
+   "never_evaluated_before": 1,
+   "never_evaluated_after": 1
+  },
+  "parcel.in_city": {
+   "never_evaluated_to_value": 0,
+   "value_to_never_evaluated": 0,
+   "value_to_other_value": 303,
+   "of_which_none_to_named": 94,
+   "of_which_named_to_none": 71,
+   "never_evaluated_before": 1,
+   "never_evaluated_after": 1
+  },
+  "parcel.etj_of": {
+   "never_evaluated_to_value": 71,
+   "value_to_never_evaluated": 94,
+   "value_to_other_value": 193,
+   "of_which_none_to_named": 7,
+   "of_which_named_to_none": 3,
+   "never_evaluated_before": 1546121,
+   "never_evaluated_after": 1546144
+  }
+ },
+ "by_county": {
+  "parcel.edwards_zone": {
+   "counties_with_any_change": 1,
+   "rows_with_any_change": 396,
+   "top": [
+    [
+     "Bexar",
+     396
+    ]
+   ]
+  },
+  "parcel.pgma": {
+   "counties_with_any_change": 3,
+   "rows_with_any_change": 91,
+   "top": [
+    [
+     "Collin",
+     43
+    ],
+    [
+     "Bexar",
+     33
+    ],
+    [
+     "Dallas",
+     15
+    ]
+   ]
+  },
+  "parcel.major_aquifer": {
+   "counties_with_any_change": 2,
+   "rows_with_any_change": 3700,
+   "top": [
+    [
+     "Bexar",
+     3638
+    ],
+    [
+     "Collin",
+     62
+    ]
+   ]
+  },
+  "parcel.water_ccn": {
+   "counties_with_any_change": 3,
+   "rows_with_any_change": 5929,
+   "top": [
+    [
+     "Bexar",
+     5676
+    ],
+    [
+     "Dallas",
+     139
+    ],
+    [
+     "Collin",
+     114
+    ]
+   ]
+  },
+  "parcel.sewer_ccn": {
+   "counties_with_any_change": 3,
+   "rows_with_any_change": 5925,
+   "top": [
+    [
+     "Bexar",
+     5720
+    ],
+    [
+     "Dallas",
+     126
+    ],
+    [
+     "Collin",
+     79
+    ]
+   ]
+  },
+  "parcel.gcd": {
+   "counties_with_any_change": 0,
+   "rows_with_any_change": 0,
+   "top": []
+  },
+  "parcel.in_city": {
+   "counties_with_any_change": 3,
+   "rows_with_any_change": 303,
+   "top": [
+    [
+     "Dallas",
+     119
+    ],
+    [
+     "Bexar",
+     101
+    ],
+    [
+     "Collin",
+     83
+    ]
+   ]
+  },
+  "parcel.etj_of": {
+   "counties_with_any_change": 3,
+   "rows_with_any_change": 358,
+   "top": [
+    [
+     "Bexar",
+     216
+    ],
+    [
+     "Collin",
+     109
+    ],
+    [
+     "Dallas",
+     33
+    ]
+   ]
+  }
+ },
+ "edwards_two_zones": {
+  "before": 0,
+  "after": 0
+ },
+ "pgma_two": {
+  "before": 0,
+  "after": 0
+ }
+}

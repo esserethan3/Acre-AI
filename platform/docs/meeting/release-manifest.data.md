@@ -1,6 +1,6 @@
-# Release data manifest — 2026-09-23 05:36 UTC
+# Release data manifest — 2026-09-23 08:07 UTC
 
-- commit: `0c187aea7d47bb8959cbea805598879b1874fd3e`
+- commit: `0ea1c46e8b06c6fac400549a06f2c1774c8e46cf`
 - branch: `claude/real-estate-scoring-platform-ncahlg`
 - parcel index: 253 county files, 12461694 rows, 2.66 GB, built 2026-09-23
 
@@ -193,10 +193,18 @@
 | `data/pws/pws.meta.json` | 2,107 | `c377fec6d9c84b33` |
 | `data/pws/systems.json` | 2,975,089 | `38d5388209810013` |
 | `data/gwdb/gwdb.meta.json` | 4,413 | `b361251c05323564` |
+| `data/hazards/evacuation_routes_tx.json.gz` | 58,323 | `814be487f8cf565a` |
+| `data/hazards/levees_tx.json.gz` | 259,561 | `6146fd532edac34d` |
 | `data/hazards/nri_tx.json.gz` | 2,041,088 | `f1c94ce86b30241d` |
+| `data/hazards/radon_zones_tx.json.gz` | 2,641 | `ce3d910c30d07e3a` |
+| `data/hazards/slr_tx.json.gz` | 3,365,394 | `b80413f5f83527df` |
 | `data/hazards/spc_severe.json.gz` | 1,174,166 | `c89785e289af36a1` |
 | `data/incentives/hud_lihtc_2026_tx.json.gz` | 248,535 | `5582891edc27ad14` |
 | `data/incentives/nmtc_lic_tx.json.gz` | 73,443 | `86b9099591aff8aa` |
 | `data/incentives/usda_rd_housing_tx.json.gz` | 890,434 | `8f8ca69b2402d087` |
 | `data/market/acs5_2024_tx.json.gz` | 393,764 | `2909176b281a863d` |
+| `data/market/ag_county_tx.json.gz` | 81,114 | `612c35112e6b4ccf` |
 | `data/market/fhfa_hpi_tx.json.gz` | 687,316 | `388a9c6948cfac2c` |
+| `data/market/hud_fmr_tx.json.gz` | 2,720,776 | `1f08ad32cfc294d0` |
+| `data/heritage/mrds_tx.json.gz` | 58,637 | `7e0d2e9f927f743a` |
+| `data/heritage/nrhp_tx.json.gz` | 112,939 | `310d4d4422c3a3e2` |

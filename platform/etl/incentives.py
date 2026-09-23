@@ -34,6 +34,49 @@ _cache: dict = {}
 STATUS_LABEL = {"eligible": "Eligible", "likely": "Likely eligible", "uncertain": "Uncertain", "not_eligible": "Not eligible", "expired": "Expired", "discretionary": "Ask"}
 STATUS_ORDER = ["eligible", "likely", "discretionary", "uncertain", "not_eligible", "expired"]
 
+# The research state a reader needs, beside the engine's own status. Five states, never collapsed:
+#   not_researched   no program of the kind is modelled here, so nothing about it has been checked
+#   none_found       the programs checked for this use were checked, and none applies
+#   potential        a program may apply; an authority's decision or facts not held decide
+#   verified         applies on a published record (a designated tract list, a statute's threshold met on the record)
+#   quantified       a value at typical terms is computed — still an estimate, never a grant
+RESEARCH_STATES = ("not_researched", "none_found", "potential", "verified", "quantified")
+RESEARCH_LABEL = {"not_researched": "Not researched", "none_found": "None found in the sources checked", "potential": "Potential",
+                  "verified": "Verified on a published record", "quantified": "Quantified (estimate at typical terms)"}
+# District and development finance a residential or mixed-use site turns on, which the engine does not
+# model: listed so an empty result reads "not researched", never "none exist".
+NOT_MODELLED = [
+    ("mud_wcid", "Municipal utility / water control and improvement district (Water Code Ch. 49, 51, 54)", "TCEQ; the city's consent in its ETJ"),
+    ("pid", "Public improvement district (Local Gov't Code Ch. 372)", "the city, or the county outside city ETJ vetoes"),
+    ("tirz", "Tax increment reinvestment zone (Tax Code Ch. 311)", "the city or county creating the zone"),
+    ("road_district", "Road utility / county road district", "the commissioners court or TCEQ"),
+    ("etj_release", "ETJ release or consent (Local Gov't Code Ch. 42)", "the city; statute excludes land near active military bases"),
+    ("twdb_srf", "TWDB state revolving funds and rural water assistance", "TWDB; a public or district applicant"),
+    ("usda_rd", "USDA Rural Development (Section 502, water and waste)", "USDA; eligibility maps and a qualifying applicant"),
+]
+
+
+def research_state(row: dict) -> str:
+    st = row.get("status")
+    if row.get("value") and st in ("eligible", "likely"):
+        return "quantified"
+    if st == "eligible":
+        return "verified"
+    if st in ("likely", "uncertain", "discretionary"):
+        return "potential"
+    return "none_found"
+
+
+def research_summary(rows: list) -> dict:
+    """Counts by research state over the modelled programs, and the unmodelled ones by name."""
+    n = {k: 0 for k in RESEARCH_STATES}
+    for r in rows:
+        n[r["research_state"]] += 1
+    n["not_researched"] = len(NOT_MODELLED)
+    overall = ("quantified" if n["quantified"] else "verified" if n["verified"] else "potential" if n["potential"] else "none_found")
+    return {"counts": n, "overall": overall, "label": RESEARCH_LABEL[overall],
+            "not_modelled": [{"key": k, "name": nm, "decides": who, "research_state": "not_researched"} for k, nm, who in NOT_MODELLED]}
+
 
 def programs(path: str | None = None) -> dict:
     p = path or PROGRAMS
@@ -220,6 +263,8 @@ def build(rec: dict, target: dict, budget: dict | None, residual: dict | None, r
             row["status"] = "discretionary"; row["why"] = "case by case; no figure until the authority puts one on the table"
         rows.append(row)
     rows.sort(key=lambda r: (STATUS_ORDER.index(r["status"]), -(r["value"][1] if r["value"] else 0)))
+    for r in rows:
+        r["research_state"] = research_state(r)
     valued = [r for r in rows if r["value"] and r["status"] in ("eligible", "likely")]
     disc_rows = [r for r in rows if r["value"] and r["status"] == "discretionary"]
     pv_lo = sum(r["value"][0] for r in valued); pv_hi = sum(r["value"][1] for r in valued)
@@ -230,7 +275,7 @@ def build(rec: dict, target: dict, budget: dict | None, residual: dict | None, r
                     "opportunity_zone": oz if in_oz else None, "rural": rural, "rates": {"county": r_county, "city": r_city, "isd": r_isd, "year": rates.get("year")}}
     return {"use": use, "acres": acres, "jurisdiction": jurisdiction, "jobs": [round(jobs[0]), round(jobs[1])], "jobs_basis": jobs_basis,
             "investment": [round(invest_lo), round(invest_hi)], "improvements": [round(v_lo), round(v_hi)], "improvements_basis": imp_basis, "budget_total": [round(b_lo), round(b_hi)] if (b_lo or b_hi) else None,
-            "programs": rows, "valued": [r["key"] for r in valued], "discretionary_valued": [r["key"] for r in disc_rows],
+            "programs": rows, "research": research_summary(rows), "valued": [r["key"] for r in valued], "discretionary_valued": [r["key"] for r in disc_rows],
             "pv": [round(pv_lo), round(pv_hi)], "discretionary_pv": [round(sum(r["value"][0] for r in disc_rows)), round(sum(r["value"][1] for r in disc_rows))],
             "net_effective": net, "net_per_acre": [round(net[0] / acres), round(net[1] / acres)] if net and acres else None, "net_per_mw": [round(net[0] / mw), round(net[1] / mw)] if net and mw else None,
             "share_of_investment": [round(pv_lo / invest_hi, 3), round(pv_hi / invest_lo, 3)] if invest_lo and invest_hi else None,
@@ -251,7 +296,10 @@ def facts(block: dict | None) -> list[str]:
         out.append(f"incentives in reach ({who}): " + "; ".join(r["name"] + (f" {_money(r['value'][0])}–{_money(r['value'][1])}" if r.get("value") else "") for r in likely)
                    + (f" — about {_money(pv[0])}–{_money(pv[1])} at typical terms, present value" if pv[1] else ""))
     else:
-        out.append(f"no incentive the platform can value in reach ({who}) — the discretionary programmes below are still worth the ask")
+        out.append(f"no incentive the platform can value in reach ({who}) among the programs it models — the discretionary programmes below are still worth the ask")
+    rs = block.get("research") or {}
+    if rs.get("not_modelled"):
+        out.append("not researched here (not modelled): " + "; ".join(x["name"] for x in rs["not_modelled"]) + " — each is decided by its own authority and belongs in diligence before any figure is used")
     net = block.get("net_effective")
     inv = block.get("investment")
     if net and inv and pv[1]:

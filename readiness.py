@@ -713,8 +713,8 @@ def land_fit(rec: dict, target: dict) -> dict:
     return c
 
 
-def verdict(comps: dict, use: str) -> tuple[str, list[str]]:
-    reasons: list[str] = []
+def _fails(comps: dict, use: str) -> list[str]:
+    """The findings that make a parcel LIKELY NO-GO on their own, whatever the weights."""
     fails = []
     dev = comps["development"]; power = comps["power"]; water = comps["water"]; land = comps["land"]
     for p in dev["penalties"]:
@@ -726,6 +726,34 @@ def verdict(comps: dict, use: str) -> tuple[str, list[str]]:
         fails.append("water readiness under 25 against the target volume")
     if land["score"] is not None and land["score"] < 40:
         fails.append(land["penalties"][0] if land["penalties"] else "acreage far outside the target")
+    return fails
+
+
+# Hard issues that decide a deal but do not by themselves flip the verdict: named here so every
+# view lists them FIRST, above the weighted components. A residential target gives power 8% of
+# the score; a transmission gap or a missing water provider must not sink to the bottom of the
+# page because its category weighs little. Matched on the engine's own penalty wording.
+HARD_MARKERS = ("no utility water", "no new production permits", "district cap short", "moratorium",
+                "legal access", "no transmission-class line", "no substation within")
+
+
+def decisive(comps: dict, use: str) -> list[dict]:
+    """[{finding, component, kind}] — kind 'no-go' (the verdict's own triggers) or 'hard' (a named
+    blocker the weights would otherwise bury); in a fixed order that does not follow the weights."""
+    out, seen = [], set()
+    for f in _fails(comps, use):
+        comp = next((k for k in ("development", "land", "power", "water") if f in (comps[k].get("penalties") or [])), "land" if "acre" in f else ("power" if "power" in f else "water"))
+        out.append({"finding": f, "component": comp, "kind": "no-go"}); seen.add(f)
+    for k in ("water", "transportation", "development", "power", "commercial", "land"):
+        for p in comps[k].get("penalties") or []:
+            if p not in seen and any(m in p for m in HARD_MARKERS):
+                out.append({"finding": p, "component": k, "kind": "hard"}); seen.add(p)
+    return out
+
+
+def verdict(comps: dict, use: str) -> tuple[str, list[str]]:
+    reasons: list[str] = []
+    fails = _fails(comps, use)
     if fails:
         return "LIKELY NO-GO", fails
     measured = [k for k, v in comps.items() if not k.startswith("_") and v["score"] is not None]
@@ -791,6 +819,7 @@ def readiness(rec: dict, target: dict | str | None = None) -> dict:
     return {"target": target, "readiness": overall, "verdict": v, "reasons": reasons, "coverage": coverage,
             "components": {k: {"score": c["score"], "coverage": c["coverage"]} for k, c in comps.items()},
             "detail": comps, "facts": facts, "estimates": estimates, "confirm": confirm, "penalties": penalties,
+            "decisive": decisive(comps, use), "order": order,
             "success_probability": success_probability(comps, use), "weights": w,
             "note": "facts are public records with their source; estimates are Acre's reading against the target; confirm is what an engineer or the utility must answer — the engine promises neither power nor water"}
 

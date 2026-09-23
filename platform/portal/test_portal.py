@@ -11,7 +11,7 @@ Skips (exit 0, one line) when the optional stack — fastapi, duckdb, pyarrow �
 is not installed, so the pinned CI suite is not held to it.
 """
 from __future__ import annotations
-import json, os, shutil, sqlite3, subprocess, sys, tarfile, tempfile, threading, time
+import json, os, re, shutil, sqlite3, subprocess, sys, tarfile, tempfile, threading, time
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 try:
@@ -289,8 +289,42 @@ def main() -> None:
     check("<img src='data:image/png;base64," in _mh and "NAIP 2022-06-11" in _mh and "alt=\"Aerial photograph" in _mh,
           "the memo embeds the cached aerial with its alt text so the PDF carries it")
     check("the drawn outline measures 1,046.0 acres" in _mh and "<span class='tier fact'>Verified fact</span>" in _mh, "the memo states what the cached outline says")
-    check("<h2>14 · Development budget and residual land value</h2>" in _mh and "Estimated site basis" in _mh and "Maximum land basis" in _mh and "<h2>17 · Next actions</h2>" in _mh,
-          "the memo carries the budget and the residual as section 14 and the later sections renumber")
+    _heads = re.findall(r"<h2>(\d+) · ([^<]+)</h2>", _mh)
+    check([int(n) for n, _ in _heads] == list(range(1, len(_heads) + 1)) and [t for _, t in _heads][-2:] == ["Next actions", "Evidence register"]
+          and [t for _, t in _heads][-5] == "Development budget and residual land value" and "Estimated site basis" in _mh and "Maximum land basis" in _mh,
+          f"the memo numbers its {len(_heads)} sections in print order: the budget and the residual, problems, diligence, next actions, then the evidence register")
+    _ev = _site_demo.get("evidence") or []
+    _ev2 = c.get("/api/site/Bell/DEMO-1").json().get("evidence") or []
+    _need = {"id", "claim", "value", "unit", "scope", "publisher", "title", "url", "dates", "locator", "excerpt", "transformations", "status", "conflicts", "freshness", "limitation"}
+    check(_ev and all(_need <= set(f) for f in _ev) and [f["id"] for f in _ev] == [f["id"] for f in _ev2] and len({f["id"] for f in _ev}) == len(_ev)
+          and all(f["status"] in A.evidence_mod.STATUS for f in _ev),
+          f"the site carries an evidence register: {len(_ev)} findings, every field on every one, ids unique and the same on a second read")
+    check(any(f["domain"] == "valuation" and f["status"] == "estimate" for f in _ev) and any(f["key"] == "deeds" and f["status"] == "unavailable" for f in _ev)
+          and all(f["id"] in _mh for f in _ev if f["domain"] in ("water", "power", "access", "title", "valuation") or f["status"] in ("conflict", "unavailable")),
+          "an assessed value is a record, Acre's arithmetic is an estimate, a deed not held says so — and the memo prints the same ids")
+    _evj = c.get("/api/site/Bell/DEMO-1/evidence.json")
+    check(_evj.status_code == 200 and _evj.json()["summary"]["n"] == len(_ev) and TestClient(A.app).get("/api/site/Bell/DEMO-1/evidence.json").status_code == 401,
+          "the register answers alone as evidence.json; signed out nobody reads it")
+    _fake = {"county": "Kendall", "apn": "X-1", "overview": {"acres": 150.4, "water_ccn": "NONE"}, "lines": {"water_system": "water system: the centroid lies inside the mapped service area of TX0000001 X WSC"}}
+    _fx = A.evidence_mod.findings(_fake, {"drawn_acres": 150.4, "legal_acres": 124.6})
+    _st = {f["key"]: f for f in _fx}
+    check(_st["acreage.legal"]["status"] == "conflict" and len(_st["acreage.legal"]["conflicts"]) == 2 and _st["water_service_agreement"]["status"] == "conflict"
+          and _st["acreage"]["status"] == "reported" and _st["acreage"]["id"] == A.evidence_mod.fid("kendall", "X-1", "acreage"),
+          "two records that disagree are kept side by side as a conflict (legal 124.6 ac against the roll's 150.4; no CCN but inside a mapped service area), never averaged")
+    _order = [t.split(" — ")[0] for _, t in _heads[2:]]
+    _want = [A.memo_mod.SECTION_TITLES[k] for k in A.memo_mod.component_order(_site_demo)]
+    _firsts = [x for x in _order if x in A.memo_mod.SECTION_TITLES.values() or x == "Market"]
+    check([("Commercial signals" if x == "Market" else x) for x in _firsts] == _want,
+          f"the memo's component sections follow the target's weights, heaviest first: {_firsts}")
+    check("What decides this" in _mh and A.memo_mod.markdown(_site_demo, {"name": "Test"}).count("## What decides this") == 1,
+          "the memo and its markdown twin print what decides the site above the sections, whatever the weights")
+    _tie = A.memo_mod.component_order({"weights": {k: 0.2 for k in A.memo_mod.COMPONENTS}})
+    check(_tie == list(A.memo_mod.COMPONENTS), f"equal weights keep the engine's own component order: {_tie}")
+    _idx = open(os.path.join(os.path.dirname(A.__file__), "static", "index.html"), encoding="utf-8").read()
+    _ff = c.get("/static/fonts/plex-sans-400.woff2")
+    check("googleapis" not in _idx and "gstatic" not in A.CSP and _ff.status_code == 200 and _ff.content[:4] == b"wOF2"
+          and os.path.exists(os.path.join(os.path.dirname(A.__file__), "static", "fonts", "OFL.txt")),
+          "the portal's type is served from its own origin with its licence beside it — no third-party font host in the page or the CSP")
     _site_flood = c.get("/api/site/Bell/FLOOD-1").json()
     check("No aerial cached for this parcel yet" in A.memo_mod.html(_site_flood, {"name": "Test", "id": 1}), "a memo written before the first look says the aerial is not cached")
     _ajs = open(os.path.join(os.path.dirname(A.__file__), "static", "app.js"), encoding="utf-8").read()
@@ -577,9 +611,9 @@ def main() -> None:
     rep = c.post("/api/reports", json={"county": "Bell", "apn": "DEMO-1", "site_id": sid, "rank": 1, "top_pct": 50.0, "funnel": {"analysed": 2}}).json()
     check(rep["url"].startswith("/r/") and rep["seconds"] < 60, f"the memo is generated in {rep['seconds']}s with a share link")
     html = c.get(rep["url"]).text
-    check("ACQUISITION MEMO" in html and "PURSUE" in html and "17 · Next actions" in html and "14 · Development budget" in html and "Requires confirmation" in html, "the share link serves the memo with every section and the tiers")
+    check("ACQUISITION MEMO" in html and "PURSUE" in html and " · Next actions</h2>" in html and " · Development budget and residual land value</h2>" in html and "Requires confirmation" in html, "the share link serves the memo with every section and the tiers")
     check("#1 of 2 Texas parcels" in html, "the memo states the rank against the parcels analysed")
-    check("Parcel geometry — net developable acres" in html and "net developable of" in html and "Added to the exclusion" in html and "Buildable pads" in html and "largest buildable pad" in html, "the memo's section 9 carries the tract measured on its outline and its pads")
+    check("Parcel geometry — net developable acres" in html and "net developable of" in html and "Added to the exclusion" in html and "Buildable pads" in html and "largest buildable pad" in html, "the memo's topography section carries the tract measured on its outline and its pads")
     # the data room: a title commitment with a pipeline easement and a lien, read on upload
     import base64 as _b64
     _tc = "COMMITMENT FOR TITLE INSURANCE. SCHEDULE B: 10. Pipeline easement to Magellan Crude Oil, Volume 512 Page 33. 11. Reservation of all oil, gas and other minerals. 12. Federal tax lien filed against the seller."

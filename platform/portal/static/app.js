@@ -44,6 +44,35 @@ const siteHash = (county, apn, t) => { const qs = targetQS(t || TARGET); return 
 const COMP_KEYS = ['power', 'water', 'development', 'transportation', 'commercial', 'land'];
 const SECTION_TITLE = {power: 'Power readiness', water: 'Water readiness', development: 'Development readiness', transportation: 'Transportation', commercial: 'Commercial signals', land: 'Land fit'};
 const compOrder = s => { const w = (s && s.weights) || {}; return COMP_KEYS.slice().sort((a, b) => (w[b] || 0) - (w[a] || 0)); };
+const DECISIVE_KIND = {'no-go': 'Sets the verdict', hard: 'Named blocker'};
+// What decides this site: the verdict's own triggers and any named blocker, shown above the tiles whatever the weights.
+const decisiveCard = s => { const d = (s && s.decisive) || [];
+  return `<section class="card decisive" aria-labelledby="decH" style="margin:12px 0"><h2 id="decH" class="up" style="margin:0 0 6px;font-size:12px">What decides this</h2>${d.length
+    ? `<ul style="margin:0;padding-left:18px">${d.map(r => `<li><b>${esc(DECISIVE_KIND[r.kind] || r.kind)}</b> · ${esc(SECTION_TITLE[r.component] || r.component)}: ${esc(r.finding)}</li>`).join('')}</ul>`
+    : '<p class="small mute" style="margin:0">No finding on record disqualifies this site for the stated target; the verdict follows the weighted score.</p>'}</section>`; };
+const decisiveText = s => { const d = (s && s.decisive) || []; return d.length ? d.map(r => `${esc(DECISIVE_KIND[r.kind] || r.kind)}: ${esc(r.finding)}`).join('<br>') : 'none on record'; };
+const EV_STATUS = {reported: 'Reported record', estimate: 'Acre estimate', confirm: 'Needs confirmation', conflict: 'Records disagree', unavailable: 'Not held'};
+const EV_DOMAIN = {water: 'Water', power: 'Power', access: 'Access', title: 'Title and acreage', valuation: 'Valuation', flood: 'Flood', incentives: 'Incentives', other: 'Other'};
+// The evidence register: one record per finding, the decision domains first; conflicts and gaps are never folded away.
+const evidenceCard = s => { const fs = s.evidence || []; if (!fs.length) return '';
+  const sm = s.evidence_summary || {}; const b = sm.by_status || {};
+  const key = ['water', 'power', 'access', 'title', 'valuation'];
+  const lead = fs.filter(f => key.includes(f.domain) || f.status === 'conflict' || f.status === 'unavailable');
+  const row = f => `<details class="ev"><summary><span class="pill ${f.status === 'conflict' || f.status === 'unavailable' ? 'nogo' : f.status === 'confirm' ? 'inv' : 'stage'}">${esc(EV_STATUS[f.status] || f.status)}</span> <b>${esc(EV_DOMAIN[f.domain] || f.domain)}</b> · ${esc(f.claim.length > 170 ? f.claim.slice(0, 170) + '…' : f.claim)}</summary>
+    <dl class="small ev-dl"><dt>Finding id</dt><dd class="mono">${esc(f.id)}</dd>
+    ${f.value != null ? `<dt>Value</dt><dd>${esc(fmt(f.value, Math.abs(f.value) < 100 ? 2 : 0))} ${esc(f.unit || '')}</dd>` : ''}
+    <dt>Scope</dt><dd>${esc(f.scope || '—')}</dd>
+    <dt>Source</dt><dd>${esc(f.publisher || '—')}${f.title ? ' — ' + esc(f.title) : ''}${f.url ? ` · <a class="ul" href="${esc(f.url)}" target="_blank" rel="noopener noreferrer">publisher's page</a>` : ''}</dd>
+    <dt>Dates</dt><dd>${f.dates && f.dates.store_built ? `store built ${esc(f.dates.store_built)} (${esc(f.dates.basis || '')})` : 'no store date held for this line'}</dd>
+    <dt>Located in</dt><dd class="mono">${esc(f.locator || '—')}</dd>
+    ${f.excerpt ? `<dt>Record says</dt><dd>${esc(f.excerpt)}</dd>` : ''}
+    <dt>What Acre did</dt><dd>${esc(f.transformations || 'restated')}</dd>
+    ${(f.conflicts || []).length ? `<dt>Disagreeing records</dt><dd>${f.conflicts.map(c => `${esc(c.record)}: ${esc(c.says)}`).join('<br>')}</dd>` : ''}
+    <dt>What it is not</dt><dd>${esc(f.limitation || '—')}</dd></dl></details>`;
+  return `<details class="card" id="evidenceCard"><summary><h2 style="display:inline;margin:0">Evidence register</h2> <span class="small mute">— ${sm.n || fs.length} findings: ${b.reported || 0} reported records · ${b.estimate || 0} Acre estimates · ${b.confirm || 0} need confirmation · ${b.conflict || 0} where records disagree · ${b.unavailable || 0} not held · sources registered for ${sm.registered || 0}</span></summary>
+    <p class="small mute">Each finding keeps the same id on this page, in the comparison and in the memo. A finding whose source is not yet registered says so rather than borrowing a citation.</p>
+    ${lead.map(row).join('')}
+    <details><summary class="small">The other ${fs.length - lead.length} findings</summary>${fs.filter(f => !lead.includes(f)).map(row).join('')}</details></details>`; };
 const weightsLine = s => { const w = (s && s.weights) || {}; return compOrder(s).map(k => `${k} ${Math.round((w[k] || 0) * 100)}%`).join(' · '); };
 const store = {get(k, d) { try { return JSON.parse(localStorage.getItem('acre.' + k)) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('acre.' + k, JSON.stringify(v)); } catch (e) {} }};
 
@@ -540,7 +569,25 @@ async function site(county, apn) {
   const qi = apn.indexOf('?'); const hashQS = qi >= 0 ? apn.slice(qi + 1) : ''; if (qi >= 0) apn = apn.slice(0, qi);
   const asked = parseTargetQS(hashQS) || parseTargetQS(location.search) || TARGET || null;
   const tqs = targetQS(asked);
-  const s = await api(`/api/site/${encodeURIComponent(county)}/${encodeURIComponent(apn)}${tqs ? '?' + tqs : ''}`);
+  // A parcel normally opens in one to three seconds. When it does not — the first parcel after the
+  // server starts, a cold disk — the page says what it is doing and how long it has taken, instead of
+  // a bare "Loading…"; leaving the page abandons the read (the NAV token), and a failure offers a retry.
+  const nav0 = NAV, t0 = Date.now(), vw = $('#view');
+  const tick = setInterval(() => {
+    if (NAV !== nav0) { clearInterval(tick); return; }
+    const sec = Math.round((Date.now() - t0) / 1000);
+    if (sec >= 2) vw.innerHTML = `<div class="card" role="status" aria-live="polite"><p><b>Reading ${esc(county)} County, parcel ${esc(apn)}</b> — ${sec} s so far.</p><p class="small mute">A parcel normally opens in one to three seconds. The first one after the server starts can take longer while the water and evidence stores load; nothing is wrong. <a class="ul" href="#/search">Back to search</a></p></div>`;
+  }, 1000);
+  let s;
+  try { s = await api(`/api/site/${encodeURIComponent(county)}/${encodeURIComponent(apn)}${tqs ? '?' + tqs : ''}`); }
+  catch (e) {
+    clearInterval(tick); if (NAV !== nav0) return;
+    const msg = e && e.message || String(e);
+    vw.innerHTML = `<div class="card bad" role="alert"><p>${esc(msg)}</p>${/no parcel/i.test(msg) ? `<p class="small">Check the county and the appraisal-district account number, or <a class="ul" href="#/locate/${encodeURIComponent(county)}">find the parcel by address or coordinates</a>.</p>` : `<p><button class="pri sm" id="siteRetry">Try again</button></p>`}</div>`;
+    if ($('#siteRetry')) $('#siteRetry').onclick = () => route();
+    return;
+  }
+  clearInterval(tick);
   s.apn = apn;
   const o = s.overview, t = s.target, c = s.components; const cmp = store.get('compare', []);
   const inCompare = cmp.some(x => x.county === s.county && x.apn === s.apn);
@@ -556,7 +603,8 @@ async function site(county, apn) {
       <select id="gisFmt" aria-label="GIS export format"><option value="geojson">GeoJSON</option><option value="kml">KML</option><option value="csv">CSV</option><option value="xlsx">Excel</option></select><button id="btnGis">Export GIS</button><button id="btnShare">Share</button></div>
     ${(s.pipeline || []).length ? `<div class="small" style="margin-top:10px">${s.pipeline.map(p => `<span class="pill stage">${esc(STAGE_LABEL[p.stage] || p.stage)}</span> in <a class="ul" href="#/project/${p.project_id}">${esc(p.project || 'saved sites')}</a>${p.archived ? ' <span class="mute">(archived)</span>' : ''}${p.stage_reason ? ' — ' + esc(p.stage_reason) : ''} `).join('<br>')}</div>` : ''}
   </div><div style="text-align:right;min-width:190px"><div class="score">${sc(s.readiness)}</div><div class="up">Acre score</div><div style="margin:8px 0">${pill(s.verdict)}</div>
-    <div class="small mute">${Math.round((s.coverage || 0) * 100)}% of inputs measured</div><div class="small mute">success probability: ${sp.value != null ? Math.round(sp.value * 100) + '%' : 'not yet calibrated'}</div></div></div>
+    <div class="small mute">${Math.round((s.coverage || 0) * 100)}% of inputs measured</div><div class="small mute" title="Success probability is the chance a site like this advances to serious diligence, from a logistic model fitted on the outcomes this workspace records (identified → … → diligence or rejected). It is not the Acre score and is not shown until 200 outcomes exist; until then the verdict and the decisive findings are the explanation.">success probability: ${sp.value != null ? Math.round(sp.value * 100) + '%' : 'withheld — ' + esc(sp.note || 'not yet calibrated')}</div></div></div>
+  ${decisiveCard(s)}
   <div class="tiles">${compOrder(s).map(k => `<div class="tile" role="group" aria-label="${k} ${c[k].score == null ? 'not scored' : Math.round(c[k].score) + ' of 100'}, weight ${Math.round((s.weights[k] || 0) * 100)}%, ${Math.round((c[k].coverage || 0) * 100)}% of inputs measured"><span class="up" aria-hidden="true">${k}</span><b aria-hidden="true">${sc(c[k].score)}</b><div class="small mute" aria-hidden="true">weight ${Math.round((s.weights[k] || 0) * 100)}% · measured ${Math.round((c[k].coverage || 0) * 100)}%</div><div class="bar" aria-hidden="true"><i style="width:${c[k].score || 0}%"></i></div></div>`).join('')}</div>
   ${(s.pipeline || []).length ? `<details class="card" id="noteCard" style="margin:12px 0"><summary><b>Add a note</b> <span class="small mute">— what you learned about this tract: a call, a document, a number. @a colleague's first name or email tells them, and everyone following the site hears about it.</span></summary>
     <label class="small mute" for="sNote" style="display:block;margin-top:8px">Note</label><textarea id="sNote" style="width:100%" placeholder="Called the district: 1,200 AF/yr is permittable on this tract."></textarea>
@@ -584,6 +632,7 @@ async function site(county, apn) {
         <div>Market</div><div>growth ${sc(o.growth_score)}/100 · 50k+ city ${mi(o.city_50k_m)} · town ${o.drive_town_min != null ? fmt(o.drive_town_min) + ' min' : mi(o.town_5k_m)} · hospital ${o.drive_hospital_min != null ? fmt(o.drive_hospital_min) + ' min' : '—'}</div>
       </div></div>
       ${compOrder(s).map(k => section(SECTION_TITLE[k], s.sections[k], k)).join('')}
+      ${evidenceCard(s)}
     </div>
     <div class="grid" style="align-content:start">
       <div class="card"><h2 style="margin:0 0 6px">Potential problems</h2><ul class="t">${(s.penalties.length ? s.penalties : ['none measured']).slice(0, 10).map(p => `<li class="small">${esc(p)}</li>`).join('')}</ul></div>
@@ -914,6 +963,7 @@ function powerHtml(s) {
 }
 
 const ISTATUS = {eligible: ['Eligible', 'ok'], likely: ['Likely eligible', 'ok'], uncertain: ['Uncertain', 'warn'], not_eligible: ['Not eligible', 'stage'], expired: ['Expired', 'stage'], discretionary: ['Ask', 'stage']};
+const INC_STATE = {not_researched: 'not researched', none_found: 'none found in the sources checked', potential: 'potential', verified: 'verified on a published record', quantified: 'quantified (estimate)'};
 function incentivesHtml(s) {
   const b = s.incentives;
   if (!b) return `<h2 id="incH" style="margin:0 0 6px">Incentives</h2><p class="small mute">${esc((s.incentive_facts || [])[0] || 'No incentives read for this parcel.')}</p>`;
@@ -923,6 +973,8 @@ function incentivesHtml(s) {
     <p class="small mute">${esc(j.county || '')} County${j.city ? `, ${esc(j.city)}` : j.etj_of ? `, ${esc(j.etj_of)}'s ETJ` : ', unincorporated'}${j.school_district ? `, ${esc(j.school_district)}` : ''}${j.opportunity_zone ? ` · Opportunity Zone (${esc(j.opportunity_zone)})` : ''} · ${esc(j.tier.basis || '')} (JETI tier: ${money(j.tier.investment)} and ${fmt(j.tier.jobs)} jobs) · rates ${j.rates.county != null ? 'county ' + j.rates.county.toFixed(4) : 'county —'}${j.rates.city != null ? ' · city ' + j.rates.city.toFixed(4) : ''}${j.rates.isd != null ? ' · ISD ' + j.rates.isd.toFixed(4) : ' · ISD —'} per $100 (${esc(String(j.rates.year || ''))})</p>
     ${(s.incentive_facts || []).slice(0, 2).map(t => `<p><span class="tier est">Acre estimate<span class="sr">: </span></span>${esc(t)}</p>`).join('')}
     <div class="tbl"><table class="small"><caption class="sr">Incentive programmes for this parcel and program</caption><thead><tr><th>Programme</th><th>Status</th><th>Terms</th><th class="n">Value (PV)</th><th>Why, and whom to ask</th></tr></thead><tbody>${shown.map(p => `<tr><td><b>${esc(p.name)}</b><div class="mute">${esc(p.level)} · ${esc(p.decides || '')}</div></td><td><span class="pill ${(ISTATUS[p.status] || ['', 'stage'])[1]}">${esc((ISTATUS[p.status] || [p.status])[0])}</span></td><td>${esc(p.terms || '')}</td><td class="n">${rng(p.value)}${p.valued_how ? `<div class="mute">${esc(p.valued_how)}</div>` : ''}</td><td>${esc(p.why || '')}${p.ask && p.ask !== '—' ? `<div class="mute">Ask: ${esc(p.ask)}</div>` : ''}</td></tr>`).join('')}</tbody></table></div>
+    ${b.research ? `<p class="small"><b>Research state:</b> ${esc(b.research.label)} · ${Object.entries(b.research.counts || {}).filter(([k, v]) => v).map(([k, v]) => `${v} ${esc(INC_STATE[k] || k)}`).join(' · ')}</p>
+      <details class="small"><summary>${(b.research.not_modelled || []).length} kinds of program not researched here (not modelled)</summary><ul class="t">${(b.research.not_modelled || []).map(x => `<li>${esc(x.name)} — decided by ${esc(x.decides)}</li>`).join('')}</ul></details>` : ''}
     ${out.length ? `<details class="small"><summary>${out.length} programme${out.length === 1 ? '' : 's'} not in reach</summary><ul class="t">${out.map(p => `<li>${esc(p.name)} — ${esc(p.why || '')}</li>`).join('')}</ul></details>` : ''}
     ${(s.incentive_facts || []).slice(2).map(t => `<p class="small mute">${esc(t)}</p>`).join('')}
     <p class="small mute">Jobs assumed ${fmt(b.jobs[0])}–${fmt(b.jobs[1])} (${esc(b.jobs_basis)}); improvements ${rng(b.improvements)} (${esc(b.improvements_basis || '')}). ${esc((b.notes || [])[0] || '')} Programmes file ${esc(String(b.version || ''))}.</p>`;
@@ -1120,12 +1172,13 @@ async function compare() {
       ['Rail', s => mi(s.overview.rail_m)], ['Fiber', s => mi(s.overview.fiber_m)]],
     commercial: [['Commercial', s => sc(s.components.commercial.score)], ['Market', s => `growth ${sc(s.overview.growth_score)}/100 · 50k+ city ${mi(s.overview.city_50k_m)}`], ['$/acre assessed', s => money(s.overview.land_value_per_acre)],
       ['Owner', s => s.overview.owner_is_entity == null ? '—' : s.overview.owner_is_entity ? 'entity' : 'individual'],
-      ['Incentives in reach', s => s.incentives ? esc((s.incentives.programs || []).filter(p => p.status === 'eligible' || p.status === 'likely').map(p => p.name.replace(/ \(.*$/, '')).join('; ') || 'none valued') : '—'],
+      ['Incentives in reach', s => s.incentives ? esc((s.incentives.programs || []).filter(p => p.status === 'eligible' || p.status === 'likely').map(p => p.name.replace(/ \(.*$/, '')).join('; ') || ((s.incentives.research ? s.incentives.research.label.toLowerCase() : 'none found in the sources checked') + '; district finance (MUD, PID, TIRZ) not researched')) : '—'],
       ['Incentives (PV)', s => s.incentives && s.incentives.pv ? money(s.incentives.pv[0]) + '–' + money(s.incentives.pv[1]) : '—'],
       ['Investment before', s => s.incentives && s.incentives.investment ? money(s.incentives.investment[0]) + '–' + money(s.incentives.investment[1]) : '—'],
       ['Net effective cost', s => s.incentives && s.incentives.net_effective ? money(s.incentives.net_effective[0]) + '–' + money(s.incentives.net_effective[1]) + (powerUse && s.incentives.net_per_mw ? ` (${money(s.incentives.net_per_mw[0])}–${money(s.incentives.net_per_mw[1])} a MW)` : '') : '—']],
     land: [['Land fit', s => sc(s.components.land.score)]]};
-  const rows = [['Acres', s => fmt(s.acres)], ['Acre score', s => sc(s.readiness)], ['Verdict', s => pill(s.verdict)], ['Inputs measured', s => Math.round((s.coverage || 0) * 100) + '%'],
+  const rows = [['Acres', s => fmt(s.acres)], ['Acre score', s => sc(s.readiness)], ['Verdict', s => pill(s.verdict)], ['What decides this', decisiveText], ['Evidence', s => { const b = (s.evidence_summary || {}).by_status || {}; return `${b.conflict || 0} disagree · ${b.unavailable || 0} not held · ${b.confirm || 0} to confirm`; }],
+    ['Records that disagree', s => esc((s.evidence || []).filter(f => f.status === 'conflict').map(f => f.claim).join('; ') || 'none found')], ['Inputs measured', s => Math.round((s.coverage || 0) * 100) + '%'],
     ...compOrder(s0).flatMap(k => groups[k]),
     ['Network knows', s => s.knowledge && s.knowledge.n ? `${s.knowledge.n} entr${s.knowledge.n === 1 ? 'y' : 'ies'} · ${(s.knowledge.authorities || []).length} authorit${(s.knowledge.authorities || []).length === 1 ? 'y' : 'ies'}` : '—'],
     ['Research', s => s.research && s.research.n ? `${s.research.verified} of ${s.research.n} verified · ${s.research.unknown} unknown` : '—'],
@@ -1328,16 +1381,23 @@ async function reports() {
   const kindOf = x => x.kind || (x.apn ? 'site' : x.project_id ? 'pipeline' : 'comparison');
   const KIND = {site: 'Site memo', pipeline: 'Pipeline memo', comparison: 'Comparison memo', shortlist: 'Shortlist memo', county: 'County brief', counties: 'Counties compared', packet: 'Site packet'};
   const n = {site: 0, pipeline: 0, comparison: 0, shortlist: 0, county: 0, counties: 0, packet: 0}; r.reports.forEach(x => { n[kindOf(x)] = (n[kindOf(x)] || 0) + 1; });
-  $('#view').innerHTML = `<h1>Reports</h1><p class="mute small">Every memo keeps a share link anyone can open without a login${r.pdf ? ', a PDF' : ''} and a markdown twin. Revoking a link takes all three away.</p>
+  $('#view').innerHTML = `<h1>Reports</h1><p class="mute small">Every memo keeps a share link${r.pdf ? ', a PDF' : ''} and a markdown twin. Each link opens either for <b>anyone with the link</b> (no login) or for <b>this workspace only</b> (members signed in); either can be set to lapse. Revoking a link takes all three away.</p>
   <div class="row small" style="margin:8px 0;gap:12px"><label>Kind <select id="rpKind" aria-label="Memo kind"><option value="">All (${r.reports.length})</option><option value="site">Site memos (${n.site})</option><option value="pipeline">Pipeline memos (${n.pipeline})</option><option value="comparison">Comparison memos (${n.comparison})</option><option value="shortlist">Shortlist memos (${n.shortlist})</option><option value="county">County briefs (${n.county})</option><option value="counties">Counties compared (${n.counties})</option><option value="packet">Site packets (${n.packet})</option></select></label><label>Title <input id="rpQ" placeholder="filter by title" aria-label="Filter by title" style="width:220px"></label><span class="mute" id="rpN" aria-live="polite"></span></div>
-  <div class="tbl"><table><caption class="sr">Reports</caption><thead><tr><th>Title</th><th>Kind</th><th>Author</th><th>Created</th><th><span class="sr">Actions</span></th></tr></thead><tbody id="rpBody"></tbody></table></div>`;
-  const row = x => `<tr><td><a href="/r/${esc(x.token)}" target="_blank">${esc(x.title)}</a></td><td class="small">${KIND[kindOf(x)]}</td><td>${esc(x.author || '')}</td><td class="small">${when(x.created)}</td><td class="row"><a class="chip" href="/r/${esc(x.token)}" target="_blank">Open</a>${r.pdf ? `<a class="chip" href="/r/${esc(x.token)}.pdf" target="_blank">PDF</a>` : ''}<a class="chip" href="/r/${esc(x.token)}.md" target="_blank">Markdown</a>${x.apn ? `<a class="chip" href="#/site/${encodeURIComponent(x.county)}/${encodeURIComponent(x.apn)}">Site</a>` : x.project_id ? `<a class="chip" href="#/project/${x.project_id}">Project</a>` : ''}<button class="sm cp" data-u="${esc(location.origin + '/r/' + x.token)}">Copy link</button>${canRevoke ? `<button class="sm rv" data-id="${x.id}" data-t="${esc(x.title || '')}">Revoke</button>` : ''}</td></tr>`;
+  <div class="tbl"><table><caption class="sr">Reports</caption><thead><tr><th>Title</th><th>Kind</th><th>Author</th><th>Created</th><th>Who can open</th><th><span class="sr">Actions</span></th></tr></thead><tbody id="rpBody"></tbody></table></div>`;
+  const row = x => `<tr><td><a href="/r/${esc(x.token)}" target="_blank">${esc(x.title)}</a></td><td class="small">${KIND[kindOf(x)]}</td><td>${esc(x.author || '')}</td><td class="small">${when(x.created)}</td><td class="small">${canRevoke
+      ? `<select class="sm acc" data-id="${x.id}" aria-label="Who can open ${esc(x.title)}"><option value="link" ${(x.access || 'link') === 'link' ? 'selected' : ''}>Anyone with the link</option><option value="workspace" ${x.access === 'workspace' ? 'selected' : ''}>This workspace only</option></select>
+         <select class="sm exp" data-id="${x.id}" aria-label="When the link for ${esc(x.title)} lapses"><option value="">${x.expires ? 'lapses ' + esc(new Date(x.expires * 1000).toISOString().slice(0, 10)) : 'No expiry'}</option><option value="none">No expiry</option><option value="7">Lapse in 7 days</option><option value="30">Lapse in 30 days</option></select>`
+      : `${x.access === 'workspace' ? 'This workspace only' : 'Anyone with the link'}${x.expires ? ' · lapses ' + esc(new Date(x.expires * 1000).toISOString().slice(0, 10)) : ''}`}</td><td class="row"><a class="chip" href="/r/${esc(x.token)}" target="_blank">Open</a>${r.pdf ? `<a class="chip" href="/r/${esc(x.token)}.pdf" target="_blank">PDF</a>` : ''}<a class="chip" href="/r/${esc(x.token)}.md" target="_blank">Markdown</a>${x.apn ? `<a class="chip" href="#/site/${encodeURIComponent(x.county)}/${encodeURIComponent(x.apn)}">Site</a>` : x.project_id ? `<a class="chip" href="#/project/${x.project_id}">Project</a>` : ''}<button class="sm cp" data-u="${esc(location.origin + '/r/' + x.token)}">Copy link</button>${canRevoke ? `<button class="sm rv" data-id="${x.id}" data-t="${esc(x.title || '')}">Revoke</button>` : ''}</td></tr>`;
   const draw = () => {
     const k = $('#rpKind').value, qq = $('#rpQ').value.trim().toLowerCase();
     const rows = r.reports.filter(x => (!k || kindOf(x) === k) && (!qq || (x.title || '').toLowerCase().includes(qq)));
     $('#rpN').textContent = rows.length === r.reports.length ? '' : `${rows.length} of ${r.reports.length}`;
-    $('#rpBody').innerHTML = rows.map(row).join('') || `<tr><td colspan="5" class="mute">${r.reports.length ? 'No memo matches the filter.' : 'None yet — open a site and press Generate Report.'}</td></tr>`;
+    $('#rpBody').innerHTML = rows.map(row).join('') || `<tr><td colspan="6" class="mute">${r.reports.length ? 'No memo matches the filter.' : 'None yet — open a site and press Generate Report.'}</td></tr>`;
     document.querySelectorAll('.cp').forEach(b => b.onclick = async () => { try { await navigator.clipboard.writeText(b.dataset.u); toast('Copied'); } catch (e) { toast(b.dataset.u); } });
+    const share = async (id, body, msg) => { try { await api(`/api/reports/${id}`, {method: 'PATCH', body}); toast(msg); route(); } catch (e) { if (!e.toasted) toast(e.message, 5000); } };
+    document.querySelectorAll('.acc').forEach(el => el.onchange = () => share(el.dataset.id, {access: el.value}, el.value === 'workspace' ? 'Only signed-in members of this workspace can open it now' : 'Anyone holding the link can open it now'));
+    document.querySelectorAll('.exp').forEach(el => el.onchange = () => { if (!el.value) return; const x = r.reports.find(y => String(y.id) === el.dataset.id) || {};
+      share(el.dataset.id, {access: x.access || 'link', expires_days: el.value === 'none' ? null : Number(el.value)}, el.value === 'none' ? 'The link no longer lapses' : `The link lapses in ${el.value} days`); });
     document.querySelectorAll('.rv').forEach(b => b.onclick = async () => { if (!confirm(`Revoke the share link for “${b.dataset.t}”? Anyone holding the link loses it, and the PDF and markdown go with it.`)) return; try { await api(`/api/reports/${b.dataset.id}`, {method: 'DELETE'}); toast('Share link revoked'); route(); } catch (e) { if (!e.toasted) toast(e.message, 5000); } });
   };
   $('#rpKind').onchange = draw; $('#rpQ').oninput = draw; draw();

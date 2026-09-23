@@ -261,6 +261,8 @@ ul{margin:6px 0 6px 18px;padding:0}li{margin:3px 0}
 .tier{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-right:6px;padding:1px 5px;border-radius:2px;color:#fff}
 .tier.fact{background:var(--fact)}.tier.est{background:var(--est)}.tier.conf{background:var(--conf)}.tier.pen{background:var(--nogo)}
 .rec{background:var(--tint);padding:16px 18px;border-left:4px solid var(--acc);margin:18px 0}
+.decisive{border:1px solid var(--line);border-left:4px solid var(--nogo);padding:10px 14px;margin:14px 0;break-inside:avoid}.decisive b{font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+@media (max-width:640px){.page{padding:20px 16px}.tiles{grid-template-columns:repeat(3,1fr)}.head{flex-direction:column}}
 .foot{margin-top:40px;border-top:1px solid var(--line);padding-top:10px;font-size:11px;color:var(--mute)}
 @media print{.page{padding:0}body{font-size:12px}h2{break-after:avoid}.tiles{break-inside:avoid}}
 """
@@ -566,6 +568,55 @@ def _outline_lines(site: dict) -> str:
     return "<ul>" + "".join(f"<li><span class='tier fact'>Verified fact</span> {_esc(t)}</li>" for t in fs) + "</ul>" if fs else ""
 
 
+COMPONENTS = ("power", "water", "development", "transportation", "commercial", "land")
+
+
+def component_order(site: dict) -> list[str]:
+    """The components heaviest-first under the target's weights; a tie keeps the
+    engine's own order (COMPONENTS), so two memos for the same target read alike."""
+    order = [k for k in (site.get("order") or []) if k in COMPONENTS]
+    if not order:
+        wts = site.get("weights") or {}
+        order = sorted(COMPONENTS, key=lambda k: -(wts.get(k) or 0))
+    return order + [k for k in COMPONENTS if k not in order]
+
+
+DECISIVE_KIND = {"no-go": "Sets the verdict", "hard": "Named blocker"}
+
+
+def _decisive_html(site: dict) -> str:
+    """What decides this site, always printed above the sections whatever the weights:
+    the verdict's own triggers and any named blocker (no utility water, a moratorium,
+    unverified legal access …), so a light weight cannot bury a disqualifier."""
+    rows = site.get("decisive") or []
+    if not rows:
+        return "<div class=decisive><b>What decides this</b><p class=mute>No finding on record disqualifies this site for the stated target; the verdict follows the weighted score.</p></div>"
+    return ("<div class=decisive><b>What decides this</b><ul>"
+            + "".join(f"<li><span class='tier {'pen' if r.get('kind') == 'no-go' else 'conf'}'>{_esc(DECISIVE_KIND.get(r.get('kind'), r.get('kind') or ''))}</span> "
+                      f"{_esc(SECTION_TITLES.get(r.get('component'), r.get('component') or ''))}: {_esc(r.get('finding'))}</li>" for r in rows)
+            + "</ul></div>")
+
+
+EV_STATUS = {"reported": "Reported record", "estimate": "Acre estimate", "confirm": "Needs confirmation", "conflict": "Records disagree", "unavailable": "Not held"}
+EV_KEY_DOMAINS = ("water", "power", "access", "title", "valuation")
+
+
+def _evidence_html(site: dict) -> str:
+    """The memo's register: the findings a decision turns on, and every one where records disagree or
+    nothing is held, with the ids the site page uses. The full register is the site's evidence.json."""
+    fs = [f for f in site.get("evidence") or [] if f.get("domain") in EV_KEY_DOMAINS or f.get("status") in ("conflict", "unavailable")]
+    if not fs:
+        return "<p class=mute>No evidence register was built for this memo.</p>"
+    sm = site.get("evidence_summary") or {}
+    rows = "".join(f"<tr><td><code>{_esc(f['id'])}</code></td><td>{_esc(f['claim'][:220])}{' …' if len(f['claim']) > 220 else ''}"
+                   + ("".join(f"<br><small>{_esc(c.get('record'))}: {_esc(c.get('says'))}</small>" for c in f.get("conflicts") or []))
+                   + f"</td><td>{_esc(EV_STATUS.get(f['status'], f['status']))}</td><td>{_esc(f.get('publisher') or '—')}"
+                   + (f"<br><small>store built {_esc(f['dates']['store_built'])}</small>" if (f.get('dates') or {}).get('store_built') else "")
+                   + f"</td><td><small>{_esc(f.get('limitation') or '—')}</small></td></tr>" for f in fs)
+    return (f"<p class=mute>{sm.get('n', len(fs))} findings on the site page; {len(fs)} printed here (water, power, access, title and acreage, valuation, and every one where records disagree or nothing is held). "
+            "The ids match the site page's evidence register.</p><table><tr><th>Id</th><th>Finding</th><th>Status</th><th>Source</th><th>What it is not</th></tr>" + rows + "</table>")
+
+
 def html(site: dict, ws: dict, author: str | None = None, project: dict | None = None, rank=None, top_pct=None, funnel: dict | None = None) -> str:
     o = site["overview"]; s = site["sections"]; t = site["target"]; v = site["verdict"]; r = site["readiness"]
     use = t.get("label") or t.get("use")
@@ -594,6 +645,7 @@ def html(site: dict, ws: dict, author: str | None = None, project: dict | None =
              f"<div style='margin-top:6px'><span class='verdict {_cls(v)}'>{_esc(v)}</span></div></div></div>",
              f"<div class=rec><b>{rec_word}</b>" + (f" — {_esc(top)}" if top else "") + "<br>" + " ".join(f"<p>{_esc(p)}</p>" for p in (site.get('analysis') or [])[:2]) + "</div>",
              f"<div class=tiles>{tiles}</div>",
+             _decisive_html(site),
              "<h2>1 · Site overview</h2><table>"
              f"<tr><th>Location</th><td>{_esc(site['county'])} County · {o.get('lat') or 0:.5f}, {o.get('lon') or 0:.5f}</td></tr>"
              f"<tr><th>Size</th><td>{o.get('acres') or 0:,.1f} acres ({_esc(o.get('site_class') or '')})</td></tr>"
@@ -611,39 +663,55 @@ def html(site: dict, ws: dict, author: str | None = None, project: dict | None =
              f"<tr><th>Roll signals</th><td>{'new account since the prior roll' if o.get('roll_new') else 'owner changed since the prior roll' if o.get('roll_owner_changed') else 'no change since the prior roll'}"
              f"{' · recent buyer' if o.get('recent_buyer') else ''}</td></tr></table>"
              "<p class=mute>Names, mailing addresses and legal descriptions are licensed appraisal-roll fields and are not printed; the workspace's contact sheet carries them under the licence.</p>"]
-    for k in ("power", "water"):
-        parts.append(f"<h2>{3 if k == 'power' else 4} · {SECTION_TITLES[k]} — {'—' if s[k]['score'] is None else round(s[k]['score'])}/100</h2>{_tiered(s[k])}{_lines(s[k])}" + (_power_html(site) if k == "power" else ""))
-    sewer = o.get("sewer_ccn")
-    parts.append("<h2>5 · Sewer</h2><p>" + (f"Sewer CCN: {_esc(sewer)}." if sewer and str(sewer).upper() not in ("NONE", "NULL") else
-                                            "No sewer CCN at the parcel — wastewater is on-site treatment or a TPDES permit, and belongs in the pro forma.") + "</p>")
-    parts.append(f"<h2>6 · Transportation — {'—' if s['transportation']['score'] is None else round(s['transportation']['score'])}/100</h2>{_tiered(s['transportation'])}{_lines(s['transportation'])}")
+    # The component sections follow the target's weights (heaviest first; a tie keeps the
+    # engine's own component order), numbered as they print, so a memo scored for a
+    # residential community leads with development and a data-center memo with power.
     d = s["development"]; dl = d.get("lines") or {}
     env = {k: dl[k] for k in ("environment", "air", "habitat", "protected", "wetlands", "wildfire", "landcover") if k in dl}
     fld = {k: dl[k] for k in ("floodzones",) if k in dl}
     topo = {k: dl[k] for k in ("terrain", "soil", "geology") if k in dl}
-    parts.append(f"<h2>7 · Environmental</h2>{_lines({'lines': env}) or '<p class=mute>No environmental rows stamped here yet.</p>'}")
-    parts.append(f"<h2>8 · Flood</h2><p>Special flood hazard area: {_pct(o.get('sfha_fraction'))} of the parcel · regulatory floodway: {_pct(o.get('floodway_fraction'))} · {_esc(card.get('flood_risk') or '')}</p>{_lines({'lines': fld})}")
-    parts.append(f"<h2>9 · Topography and ground</h2><p>Elevation {_elev(o.get('elev_m'))} · mean slope {_slope(o.get('slope_pct'))} · {_esc(card.get('terrain') or '')}</p>{_lines({'lines': topo})}" + _geometry_html(site))
-    parts.append(f"<h2>10 · Development readiness — {'—' if d['score'] is None else round(d['score'])}/100</h2>{_tiered(d)}"
-                 + _lines({"lines": {k: dl[k] for k in ("zoning", "structures") if k in dl}}))
-    parts.append("<h2>11 · Restrictions and the county's gates</h2>"
-                 + (f"<p>{gates['n']} cited rule nodes for {_esc(site['county'])} County; {gates['unverified']} not yet verified. Load-bearing:</p><table><tr><th>Rule</th><th>Value</th><th>Status</th><th>As of</th></tr>{gate_rows}</table>"
-                    if gates.get("n") else f"<p class=mute>{_esc(gates.get('note') or '')}</p>") + _encumbrances_html(site) + _timeline_html(site))
-    parts.append(f"<h2>12 · Market — {'—' if s['commercial']['score'] is None else round(s['commercial']['score'])}/100</h2>{_tiered(s['commercial'])}{_lines(s['commercial'])}<h3>Buyer fits</h3><table>{fits_rows}</table>")
-    parts.append("<h2>13 · Comparable land and price</h2>"
-                 + (f"<table><tr><th>Evidence tier</th><td>{_esc(price.get('tier'))} — {_esc(price.get('provenance') or '')}</td></tr>"
-                    f"<tr><th>Estimated acquisition</th><td>{_money(acq.get('value'))} ({_esc(acq.get('basis') or '')})</td></tr>"
-                    f"<tr><th>Comparable implied value</th><td>{_money(imp.get('value'))}{(' (' + _esc(imp.get('basis')) + ')') if imp.get('basis') else ''}</td></tr>"
-                    + (f"<tr><th>Spread</th><td>{_money(price.get('spread'))} ({price.get('spread_pct'):+.0f}%)</td></tr>" if price.get("spread") is not None else "")
-                    + (f"<tr><th>Acquisition score</th><td>{price['acquisition_score']:.0f}/100 — {_esc(price.get('label'))}</td></tr>" if price.get("acquisition_score") is not None else "")
-                    + (f"<tr><th>Floor</th><td>{_esc(price['usda_floor'])}</td></tr>" if price.get("usda_floor") else "") + "</table>"
-                    if price.get("tier") else f"<p class=mute>{_esc(price.get('why_none') or 'no price card')}</p>")
-                 + (f"<p>{_esc(card['potential_entitled_value'].get('basis'))}: {_money(card['potential_entitled_value'].get('value'))} (an assumption table, not a comp)</p>" if isinstance(card.get("potential_entitled_value"), dict) else "")
-                 + _values_html(site) + _acquisition_html(site))
-    parts.append("<h2>14 · Development budget and residual land value</h2>" + _budget_html(site) + _feasibility_html(site) + _incentives_html(site))
-    parts.append("<h2>15 · Potential problems</h2><ul>" + "".join(f"<li>{_esc(p)}</li>" for p in problems(site)) + "</ul>")
-    parts.append("<h2>16 · Outstanding diligence</h2>" + _research_html(site) + _knowledge_html(site) + _verifications_html(site) + _dataroom_html(site) + "<ol>" + "".join(f"<li>{_esc(p)}</li>" for p in site.get("diligence") or diligence(site)) + "</ol>")
-    parts.append("<h2>17 · Next actions</h2><ol>" + "".join(f"<li>{_esc(p)}</li>" for p in site.get("next_actions") or next_actions(site)) + "</ol>")
+    sewer = o.get("sewer_ccn")
+
+    def _scored(k):
+        return f"{SECTION_TITLES[k]} — {'—' if s[k]['score'] is None else round(s[k]['score'])}/100"
+    blocks = {
+        "power": [(_scored("power"), _tiered(s["power"]) + _lines(s["power"]) + _power_html(site))],
+        "water": [(_scored("water"), _tiered(s["water"]) + _lines(s["water"])),
+                  ("Sewer", "<p>" + (f"Sewer CCN: {_esc(sewer)}." if sewer and str(sewer).upper() not in ("NONE", "NULL") else
+                                     "No sewer CCN at the parcel — wastewater is on-site treatment or a TPDES permit, and belongs in the pro forma.") + "</p>")],
+        "transportation": [(_scored("transportation"), _tiered(s["transportation"]) + _lines(s["transportation"]))],
+        "development": [(_scored("development"), _tiered(d) + _lines({"lines": {k: dl[k] for k in ("zoning", "structures") if k in dl}})),
+                        ("Environmental", _lines({"lines": env}) or "<p class=mute>No environmental rows stamped here yet.</p>"),
+                        ("Flood", f"<p>Special flood hazard area: {_pct(o.get('sfha_fraction'))} of the parcel · regulatory floodway: {_pct(o.get('floodway_fraction'))} · {_esc(card.get('flood_risk') or '')}</p>{_lines({'lines': fld})}"),
+                        ("Topography and ground", f"<p>Elevation {_elev(o.get('elev_m'))} · mean slope {_slope(o.get('slope_pct'))} · {_esc(card.get('terrain') or '')}</p>{_lines({'lines': topo})}" + _geometry_html(site)),
+                        ("Restrictions and the county's gates",
+                         (f"<p>{gates['n']} cited rule nodes for {_esc(site['county'])} County; {gates['unverified']} not yet verified. Load-bearing:</p><table><tr><th>Rule</th><th>Value</th><th>Status</th><th>As of</th></tr>{gate_rows}</table>"
+                          if gates.get("n") else f"<p class=mute>{_esc(gates.get('note') or '')}</p>") + _encumbrances_html(site) + _timeline_html(site))],
+        "commercial": [(_scored("commercial").replace(SECTION_TITLES["commercial"], "Market"), _tiered(s["commercial"]) + _lines(s["commercial"]) + f"<h3>Buyer fits</h3><table>{fits_rows}</table>"),
+                       ("Comparable land and price",
+                        (f"<table><tr><th>Evidence tier</th><td>{_esc(price.get('tier'))} — {_esc(price.get('provenance') or '')}</td></tr>"
+                         f"<tr><th>Estimated acquisition</th><td>{_money(acq.get('value'))} ({_esc(acq.get('basis') or '')})</td></tr>"
+                         f"<tr><th>Comparable implied value</th><td>{_money(imp.get('value'))}{(' (' + _esc(imp.get('basis')) + ')') if imp.get('basis') else ''}</td></tr>"
+                         + (f"<tr><th>Spread</th><td>{_money(price.get('spread'))} ({price.get('spread_pct'):+.0f}%)</td></tr>" if price.get("spread") is not None else "")
+                         + (f"<tr><th>Acquisition score</th><td>{price['acquisition_score']:.0f}/100 — {_esc(price.get('label'))}</td></tr>" if price.get("acquisition_score") is not None else "")
+                         + (f"<tr><th>Floor</th><td>{_esc(price['usda_floor'])}</td></tr>" if price.get("usda_floor") else "") + "</table>"
+                         if price.get("tier") else f"<p class=mute>{_esc(price.get('why_none') or 'no price card')}</p>")
+                        + (f"<p>{_esc(card['potential_entitled_value'].get('basis'))}: {_money(card['potential_entitled_value'].get('value'))} (an assumption table, not a comp)</p>" if isinstance(card.get("potential_entitled_value"), dict) else "")
+                        + _values_html(site) + _acquisition_html(site))],
+        "land": [(_scored("land"), _tiered(s["land"]) + _lines(s["land"]))] if "land" in s else [],
+    }
+    n = 2
+    for k in component_order(site):
+        for title, body in blocks.get(k) or []:
+            n += 1
+            parts.append(f"<h2>{n} · {title}</h2>{body}")
+    for title, body in (("Development budget and residual land value", _budget_html(site) + _feasibility_html(site) + _incentives_html(site)),
+                        ("Potential problems", "<ul>" + "".join(f"<li>{_esc(p)}</li>" for p in problems(site)) + "</ul>"),
+                        ("Outstanding diligence", _research_html(site) + _knowledge_html(site) + _verifications_html(site) + _dataroom_html(site) + "<ol>" + "".join(f"<li>{_esc(p)}</li>" for p in site.get("diligence") or diligence(site)) + "</ol>"),
+                        ("Next actions", "<ol>" + "".join(f"<li>{_esc(p)}</li>" for p in site.get("next_actions") or next_actions(site)) + "</ol>"),
+                        ("Evidence register", _evidence_html(site))):
+        n += 1
+        parts.append(f"<h2>{n} · {title}</h2>{body}")
     sp = site.get("success_probability") or {}
     spv = ("%.0f%%" % (100 * sp["value"])) if sp.get("value") is not None else "not yet calibrated"
     parts.append(f"<div class=foot>Generated {time.strftime('%Y-%m-%d %H:%M')} by Acre AI for {_esc(ws.get('name'))}" + (f" · prepared by {_esc(author)}" if author else "")
@@ -662,7 +730,11 @@ def markdown(site: dict, ws: dict) -> str:
          f"**ACRE SCORE {'—' if site['readiness'] is None else round(site['readiness'])}/100 — {site['verdict']}** · {o.get('acres') or 0:,.1f} acres · target {t.get('label') or t.get('use')}, "
          f"{t.get('load_mw', 0):,.0f} MW, {t.get('water_afy', 0):,.0f} acre-ft/yr", ""]
     L += [f"- {p}" for p in site.get("analysis") or []]
-    for k in ("power", "water", "development", "transportation", "commercial", "land"):
+    L += ["", "## What decides this", ""] + ([f"- {DECISIVE_KIND.get(r.get('kind'), r.get('kind'))} — {SECTION_TITLES.get(r.get('component'), r.get('component'))}: {r.get('finding')}" for r in site.get("decisive") or []]
+                                           or ["- No finding on record disqualifies this site for the stated target; the verdict follows the weighted score."])
+    for k in component_order(site):
+        if k not in s:
+            continue
         c = s[k]
         L += ["", f"## {SECTION_TITLES[k]} — {'—' if c['score'] is None else round(c['score'])}/100", ""]
         L += [f"- FACT {f}" for f in c["facts"]] + [f"- ESTIMATE {f}" for f in c["estimates"]] + [f"- CONFIRM {f}" for f in c["confirm"]] + [f"- AGAINST {f}" for f in c["penalties"]]
@@ -670,6 +742,9 @@ def markdown(site: dict, ws: dict) -> str:
     L += ["", "## Potential problems", ""] + [f"- {p}" for p in problems(site)]
     L += ["", "## Outstanding diligence", ""] + [f"{i + 1}. {p}" for i, p in enumerate(site.get("diligence") or diligence(site))]
     L += ["", "## Next actions", ""] + [f"{i + 1}. {p}" for i, p in enumerate(site.get("next_actions") or next_actions(site))]
+    ev = [f for f in site.get("evidence") or [] if f.get("domain") in EV_KEY_DOMAINS or f.get("status") in ("conflict", "unavailable")]
+    if ev:
+        L += ["", "## Evidence register", ""] + [f"- `{f['id']}` {EV_STATUS.get(f['status'], f['status'])} — {f['claim']} (source: {f.get('publisher') or '—'}; not: {f.get('limitation') or '—'})" for f in ev]
     L += ["", f"_Generated {time.strftime('%Y-%m-%d')} for {ws.get('name')}. Owner names and legal descriptions are not printed._"]
     return "\n".join(L) + "\n"
 

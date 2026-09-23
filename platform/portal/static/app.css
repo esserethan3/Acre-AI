@@ -1,3 +1,10 @@
+/* IBM Plex, served from /static/fonts (SIL Open Font License 1.1, static/fonts/OFL.txt): no third-party font host, so the page renders the same offline */
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:400;font-display:swap;src:url(/static/fonts/plex-sans-400.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:500;font-display:swap;src:url(/static/fonts/plex-sans-500.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:600;font-display:swap;src:url(/static/fonts/plex-sans-600.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:700;font-display:swap;src:url(/static/fonts/plex-sans-700.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/static/fonts/plex-mono-400.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url(/static/fonts/plex-mono-500.woff2) format('woff2')}
 :root{--ink:#16232e;--ink2:#4c5a66;--mute:#5f6d78;--line:#d8dee3;--line2:#e9edf0;--paper:#f4f6f7;--panel:#ffffff;--tint:#eef2f4;
   --acc:#1f5560;--acc2:#2b7a86;--acc-ink:#ffffff;--rail:#0f1b23;--rail-ink:#c9d4db;--rail-mute:#7f909b;--rail-hi:#1c2c37;
   --go:#1f7a4d;--inv:#8f5e14;--nogo:#b3261e;--fact:#1f5560;--est:#8a5a12;--conf:#6b3fa0;--shadow:0 1px 2px rgba(20,35,46,.08),0 6px 20px rgba(20,35,46,.06)}
@@ -83,3 +90,7 @@ main:focus{outline:none}
 .overdue,.overdue .mute{color:var(--nogo)}
 li.done{opacity:.6}
 a.ul{text-decoration:underline}
+
+/* evidence register */
+.ev{border-top:1px solid var(--line2);padding:6px 0}.ev summary{cursor:pointer;line-height:1.45}.ev-dl{display:grid;grid-template-columns:max-content 1fr;gap:2px 12px;margin:6px 0 4px 8px}.ev-dl dt{color:var(--mute);font-weight:600}.ev-dl dd{margin:0;overflow-wrap:anywhere}
+@media (max-width:640px){.ev-dl{grid-template-columns:1fr}}

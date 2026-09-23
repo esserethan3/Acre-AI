@@ -128,6 +128,8 @@ def connect(path: str | None = None) -> sqlite3.Connection:
     if "kind" not in {r[1] for r in con.execute("pragma table_info(reports)")}:      # which memo a report is: site, pipeline, comparison or shortlist (inferred for the ones written before)
         con.execute("alter table reports add column kind text")
         con.execute("update reports set kind = case when apn is not null then 'site' when project_id is not null then 'pipeline' else 'comparison' end"); con.commit()
+    if "access" not in {r[1] for r in con.execute("pragma table_info(reports)")}:    # who a share link opens for — 'link' (anyone holding it, as every link did before) or 'workspace' (its signed-in members) — and when it stops
+        con.execute("alter table reports add column access text default 'link'"); con.execute("alter table reports add column expires real"); con.commit()
     if "area_json" not in {r[1] for r in con.execute("pragma table_info(saved_searches)")}:   # the map area a saved search is screened inside, if it was saved with one
         con.execute("alter table saved_searches add column area_json text"); con.commit()
     if "user_id" not in {r[1] for r in con.execute("pragma table_info(alerts)")}:      # an alert addressed to one person (an assignment, a mention); null is the workspace's

@@ -1,0 +1,231 @@
+"""
+evidence — one record per finding, the same record on the site page, the
+comparison and the memo.
+
+A site page says many things about a parcel: that a water utility's service
+area covers it, that the nearest reported well is 1,557 m away, that the roll
+values the land at $1.70M, that the nearest mapped road is 370 m from the
+centroid. Each of those is a FINDING, and a reader deciding what to believe
+needs the same eleven things about every one of them:
+
+    id              stable for this parcel and this finding, whatever the
+                    wording or the numbers do between data releases
+    claim           the sentence the product says
+    value / unit    the figure the claim turns on, when there is one
+    scope           what the finding is about: the parcel, a point near it,
+                    the county, the district — never wider than the source
+    publisher, title, url
+                    who published the record and where it can be read
+    dates           when the publisher dated it (where the store keeps that),
+                    and when this host's copy was built
+    locator         the store and the field or record the finding came from
+    excerpt         the record's own words or values, not the product's
+    transformations what Acre did between the record and the claim
+                    (a straight-line distance, a nearest-within, a factor)
+    status          reported (a record, restated) · estimate (Acre's
+                    arithmetic) · confirm (an authority must answer) ·
+                    conflict (two records disagree; both kept) ·
+                    unavailable (the record was looked for and is not held)
+    conflicts       the other record, when status is conflict
+    freshness       the store's own recheck state where one is declared
+    limitation      what the finding is NOT
+
+The registry below covers the findings a decision turns on (water service,
+groundwater, power, access, title, valuation, flood, incentives). A line
+without a registry entry still becomes a finding — marked
+"source not yet registered" rather than given a borrowed citation.
+"""
+from __future__ import annotations
+import gzip, hashlib, json, os, re, time
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+# key -> the source behind a site line. `store` is the local file the line reads
+# (relative to the repository root); its build date is read from the store's own
+# meta where it keeps one, else the file's date on this host, and said which.
+SOURCES: dict[str, dict] = {
+    "water_system": {"domain": "water", "publisher": "Texas Water Development Board (service areas); U.S. EPA SDWIS (system inventory)",
+                     "title": "Public water system service areas; SDWIS Federal Reporting Services", "url": "https://www.twdb.texas.gov/mapping/gisdata.asp",
+                     "store": "data/pws/systems.json", "scope": "the parcel's centroid against a mapped service-area boundary",
+                     "transform": "point-in-polygon at the roll centroid; SDWIS fields restated", "limitation": "a service area is where a system says it serves, not a main at the fence, not capacity for a new subdivision"},
+    "utilities": {"domain": "water", "publisher": "Public Utility Commission of Texas", "title": "Water and sewer certificates of convenience and necessity (CCN) service areas",
+                  "url": "https://www.puc.texas.gov/industry/water/utilities/gis.aspx", "store": "data/overlays/ccn_water.geojson", "scope": "the parcel's centroid",
+                  "transform": "point-in-polygon at the roll centroid", "limitation": "a CCN is an obligation to serve on terms, not a line at the fence or a capacity figure"},
+    "groundwater": {"domain": "water", "publisher": "Texas Water Development Board", "title": "Groundwater conservation districts; major and minor aquifers",
+                    "url": "https://www.twdb.texas.gov/mapping/gisdata.asp", "store": None, "scope": "the parcel's centroid",
+                    "transform": "stamped on the parcel by the designations pass", "limitation": "an aquifer mapped beneath is not water available to this parcel"},
+    "groundwater_evidence": {"domain": "water", "publisher": "Texas Water Development Board", "title": "Groundwater Database (GWDB) water levels and water quality",
+                             "url": "https://www.twdb.texas.gov/groundwater/data/gwdbrpt.asp", "store": "data/gwdb/gwdb.meta.json", "scope": "the nearest measured well, at the distance stated",
+                             "transform": "nearest well by straight line; annual medians; the aquifer compared", "limitation": "a level or sample at another well is not the parcel's water; a different aquifer is weaker evidence"},
+    "drillers_reports": {"domain": "water", "publisher": "Texas Water Development Board / TDLR", "title": "Submitted Drillers Reports (SDR) database",
+                         "url": "https://www.twdb.texas.gov/groundwater/data/drillersdb.asp", "store": "data/water/sdr_tech.json", "scope": "the nearest reported well within 2 miles",
+                         "transform": "nearest report by straight line", "limitation": "a level recorded while a well was drilled is not today's level, not a yield and not the aquifer's"},
+    "power": {"domain": "power", "publisher": "HIFLD (transmission, substations, service territories); U.S. EIA-860 (generators); ERCOT (interconnection queue)",
+              "title": "Electric transmission lines, substations, retail service territories; Form EIA-860; GIS report", "url": "https://hifld-geoplatform.opendata.arcgis.com/",
+              "store": None, "scope": "straight-line distance from the roll centroid",
+              "transform": "nearest line and substation by straight line", "limitation": "a line or substation nearby is not capacity on it; only the utility's study says what a load can take"},
+    "road": {"domain": "access", "publisher": "Texas Department of Transportation", "title": "Roadway Inventory", "url": "https://gis-txdot.opendata.arcgis.com/",
+             "store": None, "scope": "centroid to the nearest mapped public road's centreline",
+             "transform": "straight line centroid→centreline", "limitation": "adjacency to a mapped road is not frontage, not physical access and not recorded legal access"},
+    "deeds": {"domain": "title", "publisher": "the county appraisal district's roll export (deed references it carries)", "title": "Certified appraisal roll — deed volume/page or instrument",
+              "url": None, "store": None, "scope": "the account",
+              "transform": "the district's reference restated; not read from the clerk's record", "limitation": "a roll's deed reference is a pointer, not the instrument; nothing here is a title search or a title opinion"},
+    "floodzones": {"domain": "flood", "publisher": "FEMA", "title": "National Flood Hazard Layer (NFHL)", "url": "https://msc.fema.gov/portal/home",
+                   "store": None, "scope": "the parcel-sized window at the centroid (or the drawn outline where held)",
+                   "transform": "area share of each zone in the window", "limitation": "an effective map, not a study of this site; unmapped is not flood-free"},
+    "tax": {"domain": "valuation", "publisher": "Texas Comptroller of Public Accounts", "title": "Property tax rates by taxing unit", "url": "https://comptroller.texas.gov/taxes/property-tax/rates/",
+            "store": None, "scope": "the county and school district over the parcel", "transform": "rates summed; × assessed land value",
+            "limitation": "special districts (MUD, ESD, hospital, college, water) are not counted"},
+    "incentives": {"domain": "incentives", "publisher": "program statutes and the programs' own pages (see platform/docs/incentives.md)", "title": "Texas development incentive programs",
+                   "url": None, "store": "data/incentives/programs.yaml", "scope": "the programs the engine models for the stated use",
+                   "transform": "eligibility rules by jurisdiction and use", "limitation": "a program not modelled has not been checked; 'none valued' is not 'none exist'"},
+    "desired_future_conditions": {"domain": "water", "publisher": "Texas Water Development Board (groundwater management areas' adopted DFCs)", "title": "Desired future conditions, 2021 joint planning",
+                                  "url": "https://www.twdb.texas.gov/groundwater/dfc/", "store": "data/water/dfc_2021.json", "scope": "the groundwater management area and county",
+                                  "transform": "restated", "limitation": "a planning target for an aquifer, not a permit or an allocation for any parcel"},
+    "water_use": {"domain": "water", "publisher": "Texas Water Development Board", "title": "Water Use Survey — historical estimates", "url": "https://www.twdb.texas.gov/waterplanning/waterusesurvey/",
+                  "store": "data/water/water_use.json", "scope": "the county, or the system named", "transform": "restated by year",
+                  "limitation": "county use is not water available to a parcel"},
+    "wastewater_capacity": {"domain": "water", "publisher": "TCEQ (discharge permits)", "title": "Wastewater outfalls and permitted flows", "url": "https://www.tceq.texas.gov/permitting/wastewater",
+                            "store": None, "scope": "plants near the parcel", "transform": "nearest by straight line", "limitation": "a permitted flow is not spare capacity"},
+}
+
+STATUS = ("reported", "estimate", "confirm", "conflict", "unavailable")
+STATUS_LABEL = {"reported": "Reported record", "estimate": "Acre estimate", "confirm": "Needs confirmation", "conflict": "Records disagree", "unavailable": "Not held"}
+
+_META: dict = {}
+
+
+def _store_dates(rel: str | None) -> dict:
+    """{built, basis} for a store: the store's own meta date where its first 64 KB carries one
+    ('built', 'retrieved', 'as_of', 'generated'), else the file's date on this host, and say which.
+    Cached per (path, mtime) so a report never re-reads a store."""
+    if not rel:
+        return {}
+    p = os.path.join(ROOT, rel)
+    try:
+        st = os.stat(p)
+    except OSError:
+        return {"built": None, "basis": "store not on this host"}
+    key = (p, st.st_mtime_ns)
+    if key in _META:
+        return _META[key]
+    head = ""
+    try:
+        op = gzip.open if p.endswith(".gz") else open
+        with op(p, "rt", encoding="utf-8", errors="replace") as fh:
+            head = fh.read(65536)
+    except OSError:
+        pass
+    m = re.search(r'"(retrieved|built|as_of|generated|asof)"\s*:\s*"(\d{4}-\d{2}-\d{2})', head)
+    out = ({"built": m.group(2), "basis": f"the store's own '{m.group(1)}' date"} if m
+           else {"built": time.strftime("%Y-%m-%d", time.gmtime(st.st_mtime)), "basis": "the file's date on this host"})
+    _META[key] = out
+    return out
+
+
+def fid(county: str, apn: str, key: str) -> str:
+    """Stable for a parcel and a finding: the same id whatever the claim's wording or numbers."""
+    return "ev-" + hashlib.sha1(f"{str(county).lower()}|{apn}|{key}".encode()).hexdigest()[:10]
+
+
+_NUM = re.compile(r"(-?[\d,]+(?:\.\d+)?)\s*(ft|m|mi|MW|kV|mg/L|acres?|ac|%|gpm|acre-ft/yr)\b")
+
+
+def _value(text: str) -> tuple:
+    m = _NUM.search(text or "")
+    if not m:
+        return None, None
+    try:
+        return float(m.group(1).replace(",", "")), m.group(2)
+    except ValueError:
+        return None, None
+
+
+def _finding(site: dict, key: str, claim: str, *, status: str = "reported", src: dict | None = None, value=None, unit=None,
+             excerpt: str | None = None, locator: str | None = None, conflicts: list | None = None, extra_limit: str | None = None) -> dict:
+    src = src if src is not None else SOURCES.get(key) or {}
+    if value is None and unit is None:
+        value, unit = _value(claim)
+    dates = _store_dates(src.get("store"))
+    lim = "; ".join(x for x in (src.get("limitation"), extra_limit) if x) or None
+    return {"id": fid(site.get("county"), site.get("apn"), key), "key": key, "domain": src.get("domain") or "other",
+            "claim": claim, "value": value, "unit": unit, "scope": src.get("scope"),
+            "publisher": src.get("publisher") or "source not yet registered for this line (platform/docs/data-rights.md lists the layer)",
+            "title": src.get("title"), "url": src.get("url"),
+            "dates": {"published": None, "store_built": dates.get("built"), "basis": dates.get("basis")},
+            "locator": locator or (f"{src['store']}" if src.get("store") else f"site line '{key}'"),
+            "excerpt": excerpt, "transformations": src.get("transform"), "status": status,
+            "conflicts": conflicts or [], "freshness": None, "limitation": lim, "registered": bool(src)}
+
+
+def findings(site: dict, outline: dict | None = None) -> list[dict]:
+    """Every finding on the site page as an evidence record, the decision-relevant domains first.
+    `outline` is the cached TxGIO parcel outline (outline.cached), when one is held."""
+    o = site.get("overview") or {}
+    lines = site.get("lines") or {}
+    out: list[dict] = []
+    for key, text in lines.items():
+        if not text:
+            continue
+        st = "reported"
+        if key == "road" and "unverified" in text:
+            st = "confirm"
+        out.append(_finding(site, key, text, status=st))
+    # water service: the CCN and the service area are two records; when one says a provider and the
+    # other none, both are kept and the finding says they disagree
+    ccn, svc = o.get("water_ccn"), (lines.get("water_system") or "")
+    ccn_none = not ccn or str(ccn).upper() in ("NONE", "NULL")
+    if ccn_none and "inside the mapped service area" in svc:
+        out.append(_finding(site, "water_service_agreement", "no water CCN at the centroid, but the centroid lies inside a public water system's mapped service area",
+                            status="conflict", src={"domain": "water", "scope": "the parcel's centroid", "publisher": "PUC (CCN) and TWDB (service areas)",
+                                                    "limitation": "which record governs service is the provider's answer, not the map's"},
+                            conflicts=[{"record": "PUC CCN", "says": "none"}, {"record": "TWDB service area", "says": svc[:160]}]))
+    elif ccn_none:
+        out.append(_finding(site, "water_service", "no certificated water provider (CCN) at the parcel", status="unavailable",
+                            src=dict(SOURCES["utilities"], limitation="no CCN on the map is not proof no provider will serve; a well or an extension agreement is the route to price")))
+    # acreage: the roll against the drawn outline, when both are held
+    ol = outline or {}
+    ga, ra = ol.get("drawn_acres") or ol.get("gis_acres"), o.get("acres")
+    legal = ol.get("legal_acres")
+    if legal and ra and abs(legal - ra) / max(ra, 1e-9) > 0.05:
+        out.append(_finding(site, "acreage.legal", f"the parcel layer's legal acreage {legal:,.1f} ac against the roll's {ra:,.1f} ac ({abs(legal - ra) / ra:.0%} apart)",
+                            status="conflict", value=legal, unit="acres",
+                            src={"domain": "title", "publisher": "TxGIO StratMap parcel layer (the district's legal acreage field); appraisal roll", "scope": "the account",
+                                 "limitation": "neither is a survey; the deed's own description and a survey settle it"},
+                            conflicts=[{"record": "legal acreage (parcel layer)", "says": f"{legal:,.1f} ac"}, {"record": "appraisal roll", "says": f"{ra:,.1f} ac"}]))
+    if ga and ra:
+        gap = abs(ga - ra) / max(ra, 1e-9)
+        out.append(_finding(site, "acreage", f"roll acreage {ra:,.1f} ac; the drawn outline measures {ga:,.1f} ac ({gap:.0%} apart)",
+                            status="conflict" if gap > 0.05 else "reported", value=ra, unit="acres",
+                            src={"domain": "title", "publisher": "appraisal roll; TxGIO StratMap parcel outline", "scope": "the account",
+                                 "limitation": "neither is a survey; a gap over 5% is a question for the title company and a surveyor"},
+                            conflicts=[{"record": "appraisal roll", "says": f"{ra:,.1f} ac"}, {"record": "TxGIO outline", "says": f"{ga:,.1f} ac"}] if gap > 0.05 else []))
+    else:
+        out.append(_finding(site, "acreage", f"roll acreage {ra or 0:,.1f} ac; no drawn outline held to check it against", status="unavailable" if not ga else "reported",
+                            value=ra, unit="acres", src={"domain": "title", "publisher": "appraisal roll", "scope": "the account",
+                                                         "limitation": "a roll acreage is the district's, not a survey"}))
+    # title: the roll's deed reference, or its absence — never a title opinion
+    if not lines.get("deeds"):
+        out.append(_finding(site, "deeds", "no deed reference held for this account; the county clerk's index was not read", status="unavailable",
+                            extra_limit="title, easements and access are the title company's; the clerk's record is the source"))
+    # valuation: every value on the card with its kind — assessed, asking, closed, modeled
+    for i, e in enumerate((site.get("values") or {}).get("entries") or []):
+        kind = e.get("kind") or "value"
+        out.append(_finding(site, f"value.{kind}.{i}", f"{e.get('label')}: ${e.get('value'):,.0f}" + (f" (${e['per_acre']:,.0f}/ac)" if e.get("per_acre") is not None else ""),
+                            status="estimate" if kind == "modeled" else "reported", value=e.get("value"), unit="USD",
+                            src={"domain": "valuation", "publisher": e.get("source"), "scope": "the parcel", "transform": e.get("basis"),
+                                 "limitation": {"assessed": "a value for taxation, not a price", "asking": "an asking price, not a sale", "sale": "a recorded sale price where the source states it",
+                                                "comp": "another parcel's sale; comparability is a judgement"}.get(kind, "Acre's arithmetic on stated assumptions")},
+                            excerpt=e.get("basis"), locator="the price card"))
+    order = {"water": 0, "power": 1, "access": 2, "title": 3, "valuation": 4, "flood": 5, "incentives": 6}
+    out.sort(key=lambda f: (order.get(f["domain"], 9), STATUS.index(f["status"]) if f["status"] in STATUS else 9))
+    return out
+
+
+def summary(fs: list[dict]) -> dict:
+    """Counts by status, and the share of findings whose source is registered."""
+    n = {s: 0 for s in STATUS}
+    for f in fs:
+        n[f["status"]] = n.get(f["status"], 0) + 1
+    reg = sum(1 for f in fs if f["registered"])
+    return {"n": len(fs), "by_status": n, "registered": reg}

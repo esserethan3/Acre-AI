@@ -41,6 +41,7 @@ import db                                                                 # noqa
 import memo as memo_mod                                                   # noqa: E402
 import aerial                                                             # noqa: E402
 import outline                                                            # noqa: E402
+import evidence as evidence_mod                                            # noqa: E402
 import locate                                                             # noqa: E402
 import assembly                                                           # noqa: E402
 import costs                                                              # noqa: E402
@@ -65,6 +66,7 @@ import readiness as rd                                                    # noqa
 import movement                                                          # noqa: E402
 import criteria as cr                                                     # noqa: E402
 from sitelines import LINES                                               # noqa: E402
+import sdrwell                                                             # noqa: E402
 from personas import fits, fit_line                                       # noqa: E402
 import industrialscore as isc                                             # noqa: E402
 from pricecard import price_card, load_market, market_path                # noqa: E402
@@ -72,7 +74,7 @@ import values                                                             # noqa
 import incentives                                                         # noqa: E402
 import power_econ                                                         # noqa: E402
 import market_import as mkimp                                             # noqa: E402
-from site_memo import gates_for                                           # noqa: E402
+from site_memo import gates_for, _rules_spec                              # noqa: E402
 from export_industrial_leads import screen_bands                          # noqa: E402
 
 INDEX = os.environ.get("ACRE_INDEX") or cr.INDEX
@@ -128,6 +130,12 @@ class Headers(BaseHTTPMiddleware):
         resp.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
         if request.url.path.startswith("/api/"):
             resp.headers.setdefault("Cache-Control", "no-store")
+        elif request.url.path.startswith("/r/"):
+            # a share link's token is the key to the memo: no referrer carries it to a page the memo links to, no cache
+            # or crawler keeps a copy, and the server does not write request lines to its log (log_level="warning")
+            resp.headers["Referrer-Policy"] = "no-referrer"
+            resp.headers.setdefault("Cache-Control", "private, no-store")
+            resp.headers.setdefault("X-Robots-Tag", "noindex, nofollow")
         elif (resp.headers.get("content-type") or "").startswith("text/html"):
             resp.headers.setdefault("Content-Security-Policy", CSP)
         return resp
@@ -136,8 +144,8 @@ class Headers(BaseHTTPMiddleware):
 # Scripts only from this origin (the page's script is a file, not inline);
 # styles inline too, because the page and the memo set them in markup and
 # MapLibre's basemap and glyphs need their hosts named.
-CSP = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
-       "font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.basemaps.cartocdn.com; "
+CSP = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
+       "font-src 'self' data:; img-src 'self' data: blob: https://*.basemaps.cartocdn.com; "
        "connect-src 'self' https://*.basemaps.cartocdn.com; worker-src 'self' blob:; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'")
 
 
@@ -235,6 +243,101 @@ def warm_index() -> dict:
     return _index_warm
 
 
+# The evidence stores behind the site lines (the drillers' reports, the USGS and GWDB
+# well sets, the BRACS geology, the water-system areas, the water-quality stations …)
+# are statewide files each module loads on first use and keeps. Measured on this
+# hardware: the first site page of a fresh process spent 24–48 s loading them and
+# 0.14 s on every later parcel. Whoever opened the first parcel paid it. They are
+# loaded here instead, on the start-up thread after the index, by rendering every
+# line once for one real parcel the index holds (the first with a position — not a
+# demo parcel, not a fixture). A site request that arrives mid-warm waits for it
+# rather than loading the same stores a second time on another thread.
+_stores_warm: dict = {"state": "cold", "seconds": None, "at": None, "error": None, "lines": None}
+_stores_ready = threading.Event()
+STORES_WAIT = 180.0                              # longest a site request waits on the warm before loading for itself
+
+
+def warm_stores() -> dict:
+    """Load every site line's evidence stores once, off the request path."""
+    if _stores_warm["state"] in ("warming", "warm"):
+        return _stores_warm
+    if os.environ.get("ACRE_STORES_WARM") == "0":
+        _stores_warm.update({"state": "off"}); _stores_ready.set()
+        return _stores_warm
+    _stores_warm["state"] = "warming"; _stores_ready.clear()
+    t0 = now(); failed = []
+    try:
+        with _index_lock:
+            row = index_con().execute('select county, apn from parcels where "location.lat" is not null limit 1').fetchone()
+        rec = index_row(row[0], row[1]) if row else None
+        if rec is None:
+            raise RuntimeError("no parcel with a position in the index")
+        for k, fn in LINES.items():
+            try:
+                fn(rec)
+            except Exception:                    # noqa: BLE001 — one store failing must not stop the others warming
+                failed.append(k)
+        for name, fn in (("county_rules", _rules_spec), ("district_rules", rd.district_rules)):
+            try:
+                fn()                             # the rule files: seconds of YAML parsing, paid here rather than by the first report
+            except Exception:                    # noqa: BLE001
+                failed.append(name)
+        try:
+            prewarm_counties([r["county"] for r in q("select county, max(updated) as u from sites group by county order by u desc limit ?", (COUNTY_WARM_MAX,))])
+        except Exception:                        # noqa: BLE001
+            pass
+        _stores_warm.update({"state": "warm", "seconds": round(now() - t0, 1), "at": now(), "lines": len(LINES),
+                             "error": ("lines that raised while warming: " + ", ".join(failed)) if failed else None})
+    except Exception as e:                       # noqa: BLE001 — a failed warm leaves the lazy path, never a dead portal
+        _stores_warm.update({"state": "cold", "seconds": round(now() - t0, 1), "at": now(), "error": str(e)[:200]})
+    finally:
+        _stores_ready.set()
+    return _stores_warm
+
+
+_county_warm: dict = {}                          # county (lower) -> seconds its first-touch stores took
+_county_warm_lock = threading.Lock()
+COUNTY_WARM_MAX = 12                             # counties per call: a search's top counties, not the state
+
+
+def prewarm_counties(counties) -> None:
+    """Load a county's first-touch stores (the drillers'-report shard, the
+    screen bands, the gate rows) on a background thread, so the first report
+    opened from a search or a saved site does not pay for them. Keyed on the
+    county alone; the stores themselves check their own file versions."""
+    todo = []
+    with _county_warm_lock:
+        for c in counties or []:
+            k = str(c or "").strip().lower()
+            if k and k not in _county_warm and len(todo) < COUNTY_WARM_MAX:
+                _county_warm[k] = None; todo.append(str(c).strip())
+    if not todo:
+        return
+
+    def run():
+        for c in todo:
+            t0 = now()
+            for fn in (lambda: sdrwell._shard(c), lambda: _market(c), lambda: _gates(c)):
+                try:
+                    fn()
+                except Exception:                # noqa: BLE001 — a warm that fails leaves the lazy path
+                    pass
+            _county_warm[c.lower()] = round(now() - t0, 2)
+    threading.Thread(target=run, name="acre-county-warm", daemon=True).start()
+
+
+def await_stores() -> None:
+    """A site request that lands while the stores warm waits for them (bounded) instead of loading them twice."""
+    if _stores_warm["state"] == "warming":
+        _stores_ready.wait(timeout=STORES_WAIT)
+
+
+def parcel_ready() -> bool:
+    """Process readiness is not first-parcel readiness: the index must be warm (or its warm off) and the stores loaded."""
+    index_ok = _index_warm["state"] == "warm" or os.environ.get("ACRE_INDEX_WARM") == "0"
+    return index_ok and _stores_warm["state"] in ("warm", "off")
+
+
 def open_index() -> None:
     """Build the DuckDB view off the request path.
 
@@ -261,6 +364,9 @@ def start_warm() -> None:
         open_index()
         if os.environ.get("ACRE_INDEX_WARM") != "0":
             warm_index()
+            warm_stores()
+        else:
+            _stores_warm.update({"state": "off"}); _stores_ready.set()
 
     threading.Thread(target=run, name="acre-index-warm", daemon=True).start()
 
@@ -470,9 +576,28 @@ def _decode(rec: dict) -> dict:
     return out
 
 
+def _county_file(county: str) -> str | None:
+    """The county's own Parquet file, matched without regard to case — or None where there is none."""
+    want = str(county or "").strip().lower() + ".parquet"
+    try:
+        for fn in os.listdir(INDEX):
+            if fn.lower() == want:
+                return os.path.join(INDEX, fn)
+    except OSError:
+        return None
+    return None
+
+
 def index_row(county: str, apn: str) -> dict | None:
+    # One parcel is read from its own county's file, not from the view over all 253:
+    # measured, the view spent 1.5 s of a 2.0 s warm site page finding one row, the
+    # county file a few milliseconds. The view is the fallback where no file matches.
+    path = _county_file(county)
     with _index_lock:
-        cur = index_con().execute('select * from parcels where lower(county)=lower(?) and apn=?', (county, apn))
+        if path:
+            cur = index_con().execute("select * from read_parquet(?) where apn=?", (path, apn))
+        else:
+            cur = index_con().execute('select * from parcels where lower(county)=lower(?) and apn=?', (county, apn))
         cols = [d[0] for d in cur.description]
         row = cur.fetchone()
     if not row:
@@ -514,14 +639,13 @@ _rules_cache: dict = {}
 
 def _county_rules(county: str) -> dict | None:
     """The county's encoded rule set (county_rules.yaml), read once."""
-    if "_all" not in _rules_cache:
-        try:
-            import yaml
-            with open(os.path.join(ROOT, "county_rules.yaml"), encoding="utf-8") as fh:
-                _rules_cache["_all"] = {str(c.get("name", "")).lower(): c for c in (yaml.safe_load(fh) or {}).get("counties", [])}
-        except Exception:
-            _rules_cache["_all"] = {}
-    return _rules_cache["_all"].get(str(county or "").lower())
+    try:
+        spec = _rules_spec()                     # shared with the gate rows: one parse per file version
+    except Exception:
+        return None
+    if _rules_cache.get("spec") is not spec:
+        _rules_cache.update(spec=spec, all={str(c.get("name", "")).lower(): c for c in spec.get("counties") or []})
+    return _rules_cache["all"].get(str(county or "").lower())
 
 
 def _market(county: str) -> tuple[dict, dict]:
@@ -605,6 +729,7 @@ SECTION_LINES = {
 
 
 def site_payload(county: str, apn: str, target: dict, ws_id: int | None = None) -> dict:
+    await_stores()
     rec = index_row(county, apn)
     if rec is None:
         raise HTTPException(404, f"no parcel {apn} in {county} County in the index")
@@ -655,6 +780,7 @@ def site_payload(county: str, apn: str, target: dict, ws_id: int | None = None) 
            "target": r["target"], "readiness": r["readiness"], "verdict": r["verdict"], "reasons": r["reasons"], "coverage": r["coverage"],
            "components": r["components"], "weights": r["weights"], "success_probability": r["success_probability"],
            "facts": r["facts"], "estimates": r["estimates"], "confirm": r["confirm"], "penalties": r["penalties"], "engine_note": r["note"],
+           "decisive": r.get("decisive") or [], "order": r.get("order") or [],
            "overview": overview, "sections": sections, "lines": lines,
            "fits": [{"key": k, **v, "line": fit_line(v)} for k, v in ft.items()],
            "development_score": {"score": sc.get("score"), "band": sc.get("band"), "confidence": sc.get("confidence"), "why_none": sc.get("why_none"), "subscores": subs},
@@ -711,6 +837,11 @@ def site_payload(county: str, apn: str, target: dict, ws_id: int | None = None) 
             out["knowledge"], out["knowledge_facts"] = None, [f"knowledge network not read: {type(e).__name__}"]
     else:
         out["knowledge"], out["knowledge_facts"] = None, []
+    try:                                             # one record per finding: the same ids on the page, the comparison and the memo
+        out["evidence"] = evidence_mod.findings(out, outline.cached(county, apn))
+        out["evidence_summary"] = evidence_mod.summary(out["evidence"])
+    except Exception as e:                           # noqa: BLE001 — the register is a view of the page; it never takes the page down
+        out["evidence"], out["evidence_summary"] = [], {"n": 0, "by_status": {}, "registered": 0, "error": type(e).__name__}
     out["analysis"] = memo_mod.analysis(out)
     out["diligence"] = memo_mod.diligence(out)
     out["next_actions"] = memo_mod.next_actions(out)
@@ -1259,6 +1390,7 @@ async def search(request: Request):
                    project_id=client_project_id(u, d.get("project_id")), overrides=ov or None, area=ar)
     f["seconds"] = round(now() - t0, 1)
     mark_pipeline(u, f)
+    prewarm_counties(dict.fromkeys(r.get("county") for r in (list(f.get("tier1") or []) + list(f.get("qualified_rows") or []))[:40]))
     if not u.get("api"):
         db.log(_dbcon, u["workspace_id"], u["id"], f"searched: {text[:120]} → {f['qualified']:,} qualified, {len(f['tier1'])} Tier 1")
     return f
@@ -2449,6 +2581,17 @@ def _aerial_of(county: str, apn: str, fetch: bool):
     o = outline.fetch(rec["parcel.county"], apn, float(lon), float(lat)) if fetch else outline.cached(rec["parcel.county"], apn)
     m = aerial.fetch(rec["parcel.county"], apn, float(lon), float(lat), ac, outline=o) if fetch else aerial.cached(rec["parcel.county"], apn)
     return rec, m
+
+
+@app.get("/api/site/{county}/{apn}/evidence.json")
+def site_evidence(request: Request, county: str, apn: str, use: str | None = None, load_mw: float | None = None, water_afy: float | None = None,
+                  acres_min: float | None = None, acres_max: float | None = None):
+    """The site's evidence register alone: one record per finding with its id, claim, source, dates, status and limits."""
+    u = current(request)
+    target = target_from(u["workspace"], {"use": use, "load_mw": load_mw, "water_afy": water_afy, "acres_min": acres_min, "acres_max": acres_max})
+    out = site_payload(county, apn, target, u["workspace_id"])
+    return {"county": out["county"], "apn": out["apn"], "summary": out["evidence_summary"], "findings": out["evidence"],
+            "statuses": evidence_mod.STATUS_LABEL}
 
 
 @app.get("/api/site/{county}/{apn}/outline.json")
@@ -3727,6 +3870,93 @@ async def alerts_read(request: Request):
 
 # ------------------------------------------------------------------ reports --
 
+SHARE_ACCESS = {"link": "anyone with the link", "workspace": "members of the workspace, signed in"}
+SHARE_MAX_DAYS = 365
+
+
+def share_settings(d: dict) -> tuple[str, float | None]:
+    """(access, expires) from a request body: access 'link' (the default, as every link was) or
+    'workspace'; expires_days 1–365 from now, or none for a link that does not lapse."""
+    access = _s(d.get("access"), 12) or "link"
+    if access not in SHARE_ACCESS:
+        raise HTTPException(400, f"access is one of: {', '.join(SHARE_ACCESS)}")
+    days = d.get("expires_days")
+    if days in (None, "", 0):
+        return access, None
+    try:
+        days = float(days)
+    except (TypeError, ValueError):
+        raise HTTPException(400, "expires_days is a number of days")
+    if not 0 < days <= SHARE_MAX_DAYS:
+        raise HTTPException(400, f"expires_days is between 1 and {SHARE_MAX_DAYS}")
+    return access, now() + days * 86400
+
+
+def apply_share(rid: int, d: dict) -> None:
+    """A new memo's share settings, when its request named them. Settings that do not parse
+    take the new memo back out rather than leave it open to anyone with the link."""
+    if d.get("access") is None and d.get("expires_days") in (None, ""):
+        return
+    try:
+        access, expires = share_settings(d)
+    except HTTPException:
+        r = q1("select path from reports where id=?", (rid,)) or {}
+        base = r.get("path") or ""
+        for f in ([base, base[:-5] + ".md", base[:-5] + ".pdf"] if base.endswith(".html") else [base]):
+            try:
+                if f and os.path.exists(f):
+                    os.remove(f)
+            except OSError:
+                pass
+        x("delete from reports where id=?", (rid,))
+        raise
+    x("update reports set access=?, expires=? where id=?", (access, expires, rid))
+
+
+def shared_report(request: Request, token: str) -> dict:
+    """The report behind a share token, if this request may read it. The check is the server's,
+    on every form of the memo (HTML, PDF, markdown): an expired link answers 410; a workspace-only
+    link answers 401 without a session and 404 to a member of another workspace — the same answer
+    as a token that never existed, so a stranger learns nothing from trying one."""
+    r = q1("select * from reports where token=?", (token,))
+    if not r:
+        raise HTTPException(404, "no such report")
+    if r.get("expires") is not None and r["expires"] < now():
+        raise HTTPException(410, "this share link has expired — ask the workspace that sent it for a new one")
+    if (r.get("access") or "link") == "workspace":
+        try:
+            u = current(request)
+        except HTTPException as e:
+            if e.status_code == 401:
+                raise HTTPException(401, "this memo is shared with its workspace only — sign in to read it")
+            raise
+        if u["workspace_id"] != r["workspace_id"]:
+            raise HTTPException(404, "no such report")
+        if u["role"] == "external":                 # a project guest reads the memos of the projects they are on, as /api/reports lists them
+            pid = r.get("project_id")
+            if pid is None and r.get("site_id"):
+                pid = (q1("select project_id from sites where id=?", (r["site_id"],)) or {}).get("project_id")
+            if pid is None or pid not in _member_projects(u):
+                raise HTTPException(404, "no such report")
+    return r
+
+
+@app.patch("/api/reports/{rid}")
+async def report_share_settings(request: Request, rid: int):
+    """Who a share link opens for, and when it stops: {access: 'link'|'workspace', expires_days: 1–365 or null}."""
+    u = current(request); require(u, "admin", "analyst"); d = await body(request)
+    r = q1("select * from reports where id=? and workspace_id=?", (rid, u["workspace_id"]))
+    if not r:
+        raise HTTPException(404, "no such report")
+    if r.get("project_id"):
+        project_for(u, int(r["project_id"]))
+    access, expires = share_settings({"access": d.get("access", r.get("access") or "link"), "expires_days": d.get("expires_days")})
+    x("update reports set access=?, expires=? where id=?", (access, expires, rid))
+    db.log(_dbcon, u["workspace_id"], u["id"], f"share link for report {rid} opens for {SHARE_ACCESS[access]}"
+           + (f", until {time.strftime('%Y-%m-%d', time.gmtime(expires))}" if expires else ", with no expiry"))
+    return {"id": rid, "access": access, "expires": expires}
+
+
 @app.delete("/api/reports/{rid}")
 def report_revoke(request: Request, rid: int):
     """Revoke a share link: the memo's row and its HTML, markdown and PDF go, and /r/{token} answers 404 from then on."""
@@ -3744,7 +3974,7 @@ def report_revoke(request: Request, rid: int):
         except OSError:
             pass
     x("delete from reports where id=?", (rid,))
-    db.log(_dbcon, u["workspace_id"], u["id"], f"share link revoked: {r.get('title') or r.get('token')}")
+    db.log(_dbcon, u["workspace_id"], u["id"], f"share link revoked: {r.get('title') or 'report ' + str(rid)}")
     return {"ok": True, "revoked": rid}
 
 
@@ -3792,8 +4022,9 @@ async def report_create(request: Request):
     title = f"{out['county']} County {apn} — {out['verdict']} {out['readiness'] or '—'}/100"
     rid = x("insert into reports (workspace_id, site_id, county, apn, token, created_by, created, path, title, kind) values (?,?,?,?,?,?,?,?,?,'site')",
             (u["workspace_id"], site_id, out["county"], apn, token, u["id"], now(), path, title))
+    apply_share(rid, d)
     if site_id:
-        x("insert into site_events (site_id, user_id, at, kind, text) values (?,?,?,?,?)", (site_id, u["id"], now(), "report", f"memo generated ({token})"))
+        x("insert into site_events (site_id, user_id, at, kind, text) values (?,?,?,?,?)", (site_id, u["id"], now(), "report", f"memo generated (report {rid})"))
     db.log(_dbcon, u["workspace_id"], u["id"], f"memo: {title}")
     return {"id": rid, "token": token, "url": f"/r/{token}", "title": title, "seconds": round(now() - t0, 1), "pdf": bool(CHROME)}
 
@@ -3850,8 +4081,9 @@ async def project_packet(request: Request, pid: int):
     title = f"Packet: {p['name']} — {len(parts)} site{'' if len(parts) == 1 else 's'}"
     rid = x("insert into reports (workspace_id, site_id, county, apn, token, created_by, created, path, title, project_id, kind) values (?,?,?,?,?,?,?,?,?,?,'packet')",
             (u["workspace_id"], None, None, None, token, u["id"], now(), path, title[:200], pid))
+    apply_share(rid, d)
     for pt in parts:
-        x("insert into site_events (site_id, user_id, at, kind, text) values (?,?,?,?,?)", (pt["site"]["id"], u["id"], now(), "report", f"packet sent ({token})"))
+        x("insert into site_events (site_id, user_id, at, kind, text) values (?,?,?,?,?)", (pt["site"]["id"], u["id"], now(), "report", f"packet sent (report {rid})"))
     db.log(_dbcon, u["workspace_id"], u["id"], f"packet: {p['name']} ({len(parts)} sites)")
     return {"id": rid, "token": token, "url": f"/r/{token}", "title": title, "sites": len(parts), "left_out": missed,
             "seconds": round(now() - t0, 1), "pdf": bool(CHROME)}
@@ -3971,6 +4203,7 @@ async def project_report(request: Request, pid: int):
     title = f"{p['name']} — pipeline memo: {len(entries)} site{'s' if len(entries) != 1 else ''}, {live} live, {go} likely go"
     rid = x("insert into reports (workspace_id, site_id, county, apn, token, created_by, created, path, title, project_id, kind) values (?,?,?,?,?,?,?,?,?,?,'pipeline')",
             (u["workspace_id"], None, None, None, token, u["id"], now(), path, title, pid))
+    apply_share(rid, await body(request))
     x("update projects set updated=? where id=?", (now(), pid))
     db.log(_dbcon, u["workspace_id"], u["id"], f"pipeline memo: {title}")
     return {"id": rid, "token": token, "url": f"/r/{token}", "title": title, "sites": len(entries), "live": live, "likely_go": go, "seconds": round(now() - t0, 1), "pdf": bool(CHROME)}
@@ -4020,6 +4253,7 @@ async def compare_report(request: Request):
     title = f"Comparison memo: {len(entries)} sites, {go} likely go — " + named
     rid = x("insert into reports (workspace_id, site_id, county, apn, token, created_by, created, path, title, project_id, kind) values (?,?,?,?,?,?,?,?,?,?,'comparison')",
             (u["workspace_id"], None, None, None, token, u["id"], now(), path, title[:200], None))
+    apply_share(rid, d)
     db.log(_dbcon, u["workspace_id"], u["id"], f"comparison memo: {len(entries)} sites")
     return {"id": rid, "token": token, "url": f"/r/{token}", "title": title, "sites": len(entries), "likely_go": go, "stages": [e["site"]["stage"] for e in entries],
             "seconds": round(now() - t0, 1), "pdf": bool(CHROME)}
@@ -4388,6 +4622,7 @@ async def search_report(request: Request):
     title = f"Shortlist memo: {len(entries)} sites, {go} likely go — {text[:110]}"
     rid = x("insert into reports (workspace_id, site_id, county, apn, token, created_by, created, path, title, project_id, kind) values (?,?,?,?,?,?,?,?,?,?,'shortlist')",
             (u["workspace_id"], None, None, None, token, u["id"], now(), path, title[:200], None))
+    apply_share(rid, d)
     db.log(_dbcon, u["workspace_id"], u["id"], f"shortlist memo: {len(entries)} sites — {text[:80]}")
     return {"id": rid, "token": token, "url": f"/r/{token}", "title": title, "sites": len(entries), "likely_go": go,
             "analysed": f["analysed"], "matched": f["matched"], "qualified": f["qualified"], "seconds": round(now() - t0, 1), "pdf": bool(CHROME)}
@@ -4439,6 +4674,7 @@ async def county_report(request: Request):
     title = f"County brief: {name} — {facts['parcels']:,} parcels" + (f", {ask['matched']:,} meet the ask" if ask else "")
     rid = x("insert into reports (workspace_id, site_id, county, apn, token, created_by, created, path, title, project_id, kind) values (?,?,?,?,?,?,?,?,?,?,'county')",
             (u["workspace_id"], None, None, None, token, u["id"], now(), path, title[:200], None))
+    apply_share(rid, d)
     db.log(_dbcon, u["workspace_id"], u["id"], f"county brief: {name}")
     return {"id": rid, "token": token, "url": f"/r/{token}", "title": title, "county": name, "parcels": facts["parcels"],
             "matched": (ask or {}).get("matched"), "gates": len(brief["gates"]), "seconds": round(now() - t0, 1), "pdf": bool(CHROME)}
@@ -4498,6 +4734,7 @@ async def counties_report(request: Request):
     title = "Counties compared: " + ", ".join(want) + (f" — {sum((c_['ask'] or {}).get('matched') or 0 for c_ in cols):,} meet the ask" if text else "")
     rid = x("insert into reports (workspace_id, site_id, county, apn, token, created_by, created, path, title, project_id, kind) values (?,?,?,?,?,?,?,?,?,?,'counties')",
             (u["workspace_id"], None, None, None, token, u["id"], now(), path, title[:200], None))
+    apply_share(rid, d)
     db.log(_dbcon, u["workspace_id"], u["id"], "counties compared: " + ", ".join(want))
     return {"id": rid, "token": token, "url": f"/r/{token}", "title": title, "counties": want,
             "matched": {c_["county"]: (c_["ask"] or {}).get("matched") for c_ in cols} if text else None,
@@ -4505,9 +4742,9 @@ async def counties_report(request: Request):
 
 
 @app.get("/r/{token}.pdf")
-def report_pdf(token: str):
-    r = q1("select * from reports where token=?", (token,))
-    if not r or not os.path.exists(r["path"]):
+def report_pdf(request: Request, token: str):
+    r = shared_report(request, token)
+    if not os.path.exists(r["path"]):
         raise HTTPException(404, "no such report")
     if not CHROME:
         raise HTTPException(501, "no headless browser on this host — the share link prints from the browser")
@@ -4524,10 +4761,8 @@ def report_pdf(token: str):
 
 
 @app.get("/r/{token}.md")
-def report_md(token: str):
-    r = q1("select * from reports where token=?", (token,))
-    if not r:
-        raise HTTPException(404, "no such report")
+def report_md(request: Request, token: str):
+    r = shared_report(request, token)
     mdp = (r.get("path") or "")[:-5] + ".md"
     if os.path.exists(mdp):                                             # written beside the HTML at generation, against the same target
         with open(mdp, encoding="utf-8") as fh:
@@ -4543,10 +4778,23 @@ def report_md(token: str):
     return PlainTextResponse(memo_mod.markdown(out, ws))
 
 
+SHARE_PAGE = ("<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Acre memo</title>"
+              "<style>body{{font:15px/1.5 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#16232e;background:#f4f6f7;margin:0}}"
+              "main{{max-width:520px;margin:12vh auto;padding:24px 16px}}a{{color:#1f5560}}</style></head><body><main><h1 style='font-size:20px'>{title}</h1><p>{text}</p>{link}</main></body></html>")
+
+
 @app.get("/r/{token}")
-def report_share(token: str):
-    r = q1("select * from reports where token=?", (token,))
-    if not r or not os.path.exists(r["path"]):
+def report_share(request: Request, token: str):
+    try:
+        r = shared_report(request, token)
+    except HTTPException as e:
+        if e.status_code == 401:                     # a person with a browser, not a script: say what to do, keep the status
+            return HTMLResponse(SHARE_PAGE.format(title="Shared with its workspace", text="This memo opens for members of the workspace that wrote it. Sign in to Acre AI, then open the link again.",
+                                                  link="<p><a href='/'>Sign in</a></p>"), status_code=401)
+        if e.status_code == 410:
+            return HTMLResponse(SHARE_PAGE.format(title="This link has lapsed", text=e.detail, link=""), status_code=410)
+        raise
+    if not os.path.exists(r["path"]):
         raise HTTPException(404, "no such report")
     with open(r["path"], encoding="utf-8") as fh:
         return HTMLResponse(fh.read())
@@ -4644,6 +4892,8 @@ def data(request: Request):
     st["api"]["scopes"] = "A key is made with a scope: write acts as an analyst of the workspace; read acts as a viewer — the search, the sites and the lists answer, every write is refused."
     st["monitor"] = monitor_status()
     st["index_warm"] = {k: v for k, v in _index_warm.items() if k != "at"}
+    st["stores_warm"] = {k: v for k, v in _stores_warm.items() if k != "at"}
+    st["county_warm"] = {"counties": sum(1 for v in _county_warm.values() if v is not None), "pending": sum(1 for v in _county_warm.values() if v is None)}
     st["sources"] = "platform/docs/data-rights.md"
     return st
 
@@ -5178,6 +5428,7 @@ def _health_payload() -> dict:
     rd_ = index_ready()
     return {"ok": rd_["ready"], "ready": rd_["ready"], "why": rd_["why"],
             "index": index_status(), "index_warm": {k: v for k, v in _index_warm.items() if k != "at"},
+            "stores_warm": {k: v for k, v in _stores_warm.items() if k != "at"}, "parcel_ready": parcel_ready(),
             "reports": bool(CHROME), "monitor_last": m["last"], "monitor_stale": m["stale"]}
 
 

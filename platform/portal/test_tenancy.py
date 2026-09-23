@@ -239,6 +239,45 @@ def main() -> None:
     check(d.get(f"/api/projects/{B['projects']}").status_code == 200, "B reads B's own project")
     check(d.get(f"/api/projects/{apid}").status_code == 404, "and B cannot read A's, symmetrically")
 
+    # ------------------------------------------- share links, by access mode --
+    # A memo's share link opens for anyone holding it ('link', the behaviour every
+    # earlier link keeps) or for its workspace's signed-in members ('workspace');
+    # either can lapse. The server decides, on the HTML, the markdown and the PDF.
+    print("\nshare links: anyone with the link, workspace only, expiry")
+    anon = TestClient(A.app)
+    ml = c.post("/api/reports", json={"county": "Bell", "apn": "DEMO-1"})
+    check(ml.status_code == 200, f"A writes a memo ({ml.status_code})")
+    tl, rl = ml.json()["token"], ml.json()["id"]
+    check(anon.get(f"/r/{tl}").status_code == 200 and anon.get(f"/r/{tl}.md").status_code == 200,
+          "a memo shared by link opens for anyone holding the link, as every earlier link did")
+    mw = c.post("/api/reports", json={"county": "Bell", "apn": "DEMO-1", "access": "workspace", "expires_days": 7})
+    check(mw.status_code == 200, f"A writes a workspace-only memo that lapses in 7 days ({mw.status_code})")
+    tw, rw = mw.json()["token"], mw.json()["id"]
+    for suf in ("", ".md", ".pdf"):
+        ra, rb_ = anon.get(f"/r/{tw}{suf}"), d.get(f"/r/{tw}{suf}")
+        check(ra.status_code == 401 and "DEMO-1" not in ra.text and "Bell County" not in ra.text, f"/r/{{token}}{suf} workspace-only: signed out is asked to sign in (401) and sees none of the memo")
+        check(rb_.status_code == 404 and rb_.json().get("detail") == "no such report",
+              f"/r/{{token}}{suf} workspace-only: another workspace's member gets the answer a token that never existed gets (404)")
+    check(c.get(f"/r/{tw}").status_code == 200 and c.get(f"/r/{tw}.md").status_code == 200, "a signed-in member of the workspace reads it")
+    h = c.get(f"/r/{tw}").headers
+    check(h.get("referrer-policy") == "no-referrer" and "no-store" in (h.get("cache-control") or "") and "noindex" in (h.get("x-robots-tag") or ""),
+          "a share page sends no referrer (the token stays out of other sites' logs), and is neither cached nor indexed")
+    check(d.patch(f"/api/reports/{rw}", json={"access": "link"}).status_code == 404 and anon.get(f"/r/{tw}").status_code == 401,
+          "customer B cannot open A's workspace-only memo to the world")
+    check(c.patch(f"/api/reports/{rl}", json={"access": "workspace"}).status_code == 200 and anon.get(f"/r/{tl}").status_code == 401 and c.get(f"/r/{tl}").status_code == 200,
+          "switching a link to workspace-only takes it from everyone holding the link, and keeps it for the workspace")
+    check(c.patch(f"/api/reports/{rl}", json={"access": "link"}).status_code == 200 and anon.get(f"/r/{tl}").status_code == 200,
+          "and switching it back restores the link, intentionally")
+    A.x("update reports set expires=? where id=?", (A.now() - 1, rl))
+    check(anon.get(f"/r/{tl}").status_code == 410 and c.get(f"/r/{tl}.md").status_code == 410, "a lapsed link answers 410 to everyone, the workspace included")
+    check(c.patch(f"/api/reports/{rl}", json={"expires_days": None}).status_code == 200 and anon.get(f"/r/{tl}").status_code == 200, "clearing the expiry reopens it")
+    n_before = A.q1("select count(*) as n from reports")["n"]
+    check(c.post("/api/reports", json={"county": "Bell", "apn": "DEMO-1", "access": "public"}).status_code == 400
+          and c.post("/api/reports", json={"county": "Bell", "apn": "DEMO-1", "expires_days": 9999}).status_code == 400
+          and A.q1("select count(*) as n from reports")["n"] == n_before,
+          "an unknown access mode or an expiry past a year is refused, and leaves no memo open behind it")
+    check(c.delete(f"/api/reports/{rw}").status_code == 200 and c.get(f"/r/{tw}").status_code == 404, "revoking a workspace-only link removes it for the workspace too")
+
     print("\nall tenancy tests passed" if not _fails else f"\n{_fails} tenancy test(s) failed")
     sys.exit(1 if _fails else 0)
 

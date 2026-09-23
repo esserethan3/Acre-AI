@@ -108,6 +108,7 @@ def analysis(site: dict) -> list[str]:
         else:
             why.append(reason[0].upper() + reason[1:] + ("" if reason.endswith(".") else "."))
     paras.append(f"{lead} Site readiness is {r:.0f}/100 on {site['coverage']:.0%} measured inputs. " + " ".join(why) if r is not None else lead)
+    by: dict = {}                      # paragraph per component, emitted in the target's weight order below
     p = s["power"]
     if p["score"] is not None:
         line = f"Power scores {p['score']:.0f}/100. " + _clauses(p["facts"][:3])
@@ -115,7 +116,7 @@ def analysis(site: dict) -> list[str]:
             line += " Acre's reading: " + "; ".join(p["estimates"][:2]) + "."
         if p["confirm"]:
             line += " Still to confirm: " + "; ".join(p["confirm"][:2]) + "."
-        paras.append(line)
+        by["power"] = line
     w = s["water"]
     if w["score"] is not None:
         line = f"Water scores {w['score']:.0f}/100 against {t.get('water_afy', 0):,.0f} acre-feet a year. " + _clauses(w["facts"][:3])
@@ -123,16 +124,16 @@ def analysis(site: dict) -> list[str]:
             line += " Acre's reading: " + "; ".join(w["estimates"][:2]) + "."
         if w["confirm"]:
             line += " Still to confirm: " + "; ".join(w["confirm"][:2]) + "."
-        paras.append(line)
+        by["water"] = line
     d = s["development"]
     if d["score"] is not None:
         line = f"Development scores {d['score']:.0f}/100. " + _clauses(d["facts"][:3])
         if d["penalties"]:
             line += " Against it: " + "; ".join(d["penalties"][:3]) + "."
-        paras.append(line)
+        by["development"] = line
     tr = s["transportation"]
     if tr["score"] is not None:
-        paras.append(f"Transportation scores {tr['score']:.0f}/100. " + _clauses(tr["facts"][:3]))
+        by["transportation"] = f"Transportation scores {tr['score']:.0f}/100. " + _clauses(tr["facts"][:3])
     c = s["commercial"]
     if c["score"] is not None:
         line = f"Commercially, " + _clauses(c["facts"][:3])
@@ -140,7 +141,12 @@ def analysis(site: dict) -> list[str]:
             line += (" The owner of record is an entity" if o.get("owner_is_entity") else " The owner of record is an individual or family")
             line += _tenure_clause(o)
             line += (", with an out-of-state mailing address." if o.get("owner_out_of_state") else ".")
-        paras.append(line)
+        by["commercial"] = line
+    # The engine's weights for this target decide which paragraph comes first: power for a data
+    # center, development and the market for a residential community. Ties keep the engine's order.
+    wts = site.get("weights") or {}
+    for k in sorted(by, key=lambda k_: -(wts.get(k_) or 0)):
+        paras.append(by[k])
     sp = site.get("success_probability") or {}
     if sp.get("value") is not None:
         paras.append(f"Acre's success probability for sites like this is {sp['value']:.0%}, from {sp.get('note')}.")
@@ -566,8 +572,9 @@ def html(site: dict, ws: dict, author: str | None = None, project: dict | None =
     rec_word = {"LIKELY GO": "PURSUE", "INVESTIGATE": "INVESTIGATE", "LIKELY NO-GO": "PASS"}.get(v, "INVESTIGATE")
     top = _top_pct_text(rank, top_pct, (funnel or {}).get("analysed") or 0)
     comps = site["components"]
+    wts = site.get("weights") or {}                     # the tiles follow the target's weights, as the portal's do
     tiles = "".join(f"<div class=tile><b>{'—' if comps[k]['score'] is None else round(comps[k]['score'])}</b><span>{SECTION_TITLES[k].split()[0]}</span></div>"
-                    for k in ("power", "water", "development", "transportation", "commercial", "land"))
+                    for k in sorted(("power", "water", "development", "transportation", "commercial", "land"), key=lambda k_: -(wts.get(k_) or 0)))
     price = site.get("price") or {}
     acq = (price.get("estimated_acquisition") or {}); imp = (price.get("comparable_implied_value") or {})
     fits_rows = "".join(f"<tr><th>{_esc(f['persona'])}</th><td>{_esc(f.get('line') or '')}</td></tr>" for f in site.get("fits") or [])

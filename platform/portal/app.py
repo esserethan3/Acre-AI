@@ -584,6 +584,17 @@ def target_from(ws: dict, params: dict) -> dict:
     return t
 
 
+def target_params(request: Request, use: str | None = None) -> dict:
+    """The target a per-site route scores against: every field the page's own hash carries
+    (use, load_mw, water_afy, acres_min, acres_max) read off the query string, so the Investigate,
+    Acquisition, Verification and text routes score the parcel exactly as the site page does —
+    not against the use's default band, which can turn a page's LIKELY GO into a NO-GO."""
+    d = {k: v for k, v in request.query_params.items() if k in ("use", "load_mw", "water_afy", "acres_min", "acres_max") and v not in (None, "")}
+    if use:
+        d["use"] = use
+    return d
+
+
 SECTION_LINES = {
     "power": ("power", "fiber", "utilities"),
     "water": ("groundwater", "groundwater_evidence", "aquifer_condition", "usgs_groundwater", "groundwater_planning", "brackish_evidence", "desired_future_conditions", "recoverable_storage", "water_rights", "watermaster", "ccn_release", "water_system", "water_use", "groundwater_pumpage", "entity_pumpage", "water_plan", "streams", "watershed", "gauge", "reservoir", "springs", "drought", "rainfall", "design_storm", "evaporation", "impaired", "water_quality_monitoring", "disposal_wells", "pws_sources", "source_water_protection", "outfalls", "gw_contamination", "groundwater_model", "subsidence", "drillers_reports", "wetlands"),
@@ -628,7 +639,7 @@ def site_payload(county: str, apn: str, target: dict, ws_id: int | None = None) 
         "roll_new": rec.get("parcel.roll_new"), "roll_owner_changed": rec.get("parcel.roll_owner_changed"),
         "electric_utility": rec.get("parcel.electric_utility"), "water_ccn": rec.get("parcel.water_ccn"), "sewer_ccn": rec.get("parcel.sewer_ccn"),
         "aquifer": rec.get("parcel.major_aquifer"), "gcd": rec.get("parcel.gcd"), "elev_m": rec.get("parcel.elev_m"), "slope_pct": rec.get("parcel.dem_slope_pct"),
-        "sfha_fraction": rec.get("parcel.sfha_fraction"), "floodway_fraction": rec.get("parcel.floodway_fraction"),
+        "sfha_fraction": rec.get("parcel.sfha_fraction"), "floodway_fraction": rec.get("parcel.floodway_fraction"), "flood_zones_checked": bool(rec.get("parcel.flood_zones_checked")),
         "grid_hv_kv": rec.get("parcel.grid_hv_kv"), "grid_hv_m": rec.get("parcel.grid_hv_m"), "substation_m": rec.get("parcel.substation_m"),
         "interstate_m": rec.get("parcel.interstate_m"), "highway_m": rec.get("parcel.highway_m"), "exit_m": rec.get("parcel.exit_m") or rec.get("parcel.interchange_m"),
         "rail_m": rec.get("parcel.rail_m"), "airport_m": rec.get("parcel.airport_m"), "fiber_m": rec.get("parcel.fiber_m"),
@@ -1496,7 +1507,7 @@ def site_requests(request: Request, county: str, apn: str, use: str | None = Non
     rec = index_row(county, apn)
     if rec is None:
         raise HTTPException(404, "no such parcel")
-    site = site_payload(county, apn, target_from(u["workspace"], {"use": use}), u["workspace_id"])
+    site = site_payload(county, apn, target_from(u["workspace"], target_params(request, use)), u["workspace_id"])
     rows = _request_rows(u["workspace_id"], rec["parcel.county"], apn)
     have = {r["kind"] for r in rows if r["status"] != "withdrawn"}
     return {"requests": rows, "suggested": [p for p in verify.plan(site) if p["kind"] not in have], "kinds": verify.KINDS, "states": verify.STATES}
@@ -1694,11 +1705,11 @@ def _research_rows(ws_id: int, county: str, apn: str) -> list:
     return q("select * from research where workspace_id=? and lower(county)=lower(?) and apn=? order by created", (ws_id, county, apn))
 
 
-def _plan(u: dict, county: str, apn: str, use: str | None = None) -> tuple[dict, dict, list]:
+def _plan(u: dict, county: str, apn: str, use: str | None = None, params: dict | None = None) -> tuple[dict, dict, list]:
     rec = index_row(county, apn)
     if rec is None:
         raise HTTPException(404, "no such parcel")
-    site = site_payload(county, apn, target_from(u["workspace"], {"use": use}), u["workspace_id"])
+    site = site_payload(county, apn, target_from(u["workspace"], dict(params or {}, use=use) if use else (params or {})), u["workspace_id"])
     plan = research.merge(research.unknowns(site), _request_rows(u["workspace_id"], rec["parcel.county"], apn), _research_rows(u["workspace_id"], rec["parcel.county"], apn),
                           _doc_rows(u["workspace_id"], rec["parcel.county"], apn))
     return rec, site, plan
@@ -1707,7 +1718,7 @@ def _plan(u: dict, county: str, apn: str, use: str | None = None) -> tuple[dict,
 @app.get("/api/site/{county}/{apn}/research")
 def research_get(request: Request, county: str, apn: str, use: str | None = None):
     u = current(request)
-    _, _, plan = _plan(u, county, apn, use)
+    _, _, plan = _plan(u, county, apn, use, target_params(request))
     return {"plan": plan, "progress": research.progress(plan), "states": research.STATES, "methods": research.METHODS, "transitions": research.TRANSITIONS}
 
 
@@ -1971,7 +1982,7 @@ def acquisition(request: Request, county: str, apn: str, use: str | None = None)
     communications, the tasks, the history and the opening the evidence suggests."""
     u = current(request); require(u, "admin", "analyst", "viewer")
     rec, _ = _acq_site(u, county, apn)
-    site = site_payload(county, apn, target_from(u["workspace"], {"use": use}), u["workspace_id"])
+    site = site_payload(county, apn, target_from(u["workspace"], target_params(request, use)), u["workspace_id"])
     rows = _acq_rows(u["workspace_id"], rec["parcel.county"], apn)
     return {**rows, "history": offers.history(rows["offers"], rows["tasks"], rows["comms"]), "suggested": offers.suggest(site),
             "kinds": offers.KINDS, "states": offers.STATES, "transitions": offers.TRANSITIONS, "roles": offers.ROLE_LABEL, "comm_kinds": offers.COMM_KINDS, "task_kinds": offers.TASK_KINDS,
@@ -2842,7 +2853,7 @@ def site_values(request: Request, county: str, apn: str, use: str | None = None)
     """The value ledger: assessed, asking, transaction and modeled figures
     side by side with their sources, and the price card they feed."""
     u = current(request)
-    out = site_payload(county, apn, target_from(u["workspace"], {"use": use}), u["workspace_id"])
+    out = site_payload(county, apn, target_from(u["workspace"], target_params(request, use)), u["workspace_id"])
     return {"values": out.get("values"), "facts": out.get("value_facts"), "price": out.get("price")}
 
 
@@ -3006,7 +3017,7 @@ def site_power(request: Request, county: str, apn: str, use: str | None = None, 
 @app.get("/api/site/{county}/{apn}/text")
 def site_text(request: Request, county: str, apn: str, use: str | None = None):
     u = current(request)
-    out = site_payload(county, apn, target_from(u["workspace"], {"use": use}), u["workspace_id"])
+    out = site_payload(county, apn, target_from(u["workspace"], target_params(request, use)), u["workspace_id"])
     return PlainTextResponse(memo_mod.markdown(out, u["workspace"]))
 
 
@@ -3776,6 +3787,8 @@ async def report_create(request: Request):
     path = os.path.join(REPORTS_DIR, f"{token}.html")
     with open(path, "w", encoding="utf-8") as fh:
         fh.write(html)
+    with open(path[:-5] + ".md", "w", encoding="utf-8") as fh:               # the markdown twin, scored against the SAME target as the HTML
+        fh.write(memo_mod.markdown(out, u["workspace"]))
     title = f"{out['county']} County {apn} — {out['verdict']} {out['readiness'] or '—'}/100"
     rid = x("insert into reports (workspace_id, site_id, county, apn, token, created_by, created, path, title, kind) values (?,?,?,?,?,?,?,?,?,'site')",
             (u["workspace_id"], site_id, out["county"], apn, token, u["id"], now(), path, title))
@@ -4515,12 +4528,14 @@ def report_md(token: str):
     r = q1("select * from reports where token=?", (token,))
     if not r:
         raise HTTPException(404, "no such report")
-    if not r.get("apn"):                                                # a pipeline or comparison memo: its markdown was written beside it
-        mdp = (r.get("path") or "")[:-5] + ".md"
-        if not os.path.exists(mdp):
-            raise HTTPException(404, "no such report")
+    mdp = (r.get("path") or "")[:-5] + ".md"
+    if os.path.exists(mdp):                                             # written beside the HTML at generation, against the same target
         with open(mdp, encoding="utf-8") as fh:
             return PlainTextResponse(fh.read())
+    if not r.get("apn"):                                                # a pipeline or comparison memo without its twin
+        raise HTTPException(404, "no such report")
+    # A site memo from before the twin was written: regenerated against the workspace default target,
+    # which is the only target this table records. The HTML and PDF are the memo of record.
     ws = q1("select * from workspaces where id=?", (r["workspace_id"],))
     if not ws:
         raise HTTPException(404, "no such report")

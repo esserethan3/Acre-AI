@@ -166,11 +166,17 @@ def _candidates(lat, lon, radius_m: float, county=None) -> list:
     except (TypeError, ValueError):
         return []
     cells = _cells()
-    span = int(math.ceil(radius_m / (111_320.0 * pointgrid.CELL))) + 1
-    r0, c0 = int(math.floor(la / pointgrid.CELL)), int(math.floor(lo / pointgrid.CELL))
+    # Only the cells a circle of radius_m can reach: a row span in latitude
+    # degrees, a column span widened by 1/cos(lat). A wider box (it was ±2
+    # cells, ~55 km, for a 2-mile search) pulled in every shard with one
+    # mislocated well nearby — 18 counties' files for one Comal parcel.
+    lat_deg = radius_m / 110_000.0                 # under a degree's true length: errs wide
+    lon_deg = lat_deg / max(math.cos(math.radians(la)), 0.1)
+    r_lo, r_hi = int(math.floor((la - lat_deg) / pointgrid.CELL)), int(math.floor((la + lat_deg) / pointgrid.CELL))
+    c_lo, c_hi = int(math.floor((lo - lon_deg) / pointgrid.CELL)), int(math.floor((lo + lon_deg) / pointgrid.CELL))
     names = set()
-    for r in range(r0 - span, r0 + span + 1):
-        for c in range(c0 - span, c0 + span + 1):
+    for r in range(r_lo, r_hi + 1):
+        for c in range(c_lo, c_hi + 1):
             names.update(cells.get(f"{r},{c}") or ())
     own = _county_name(county)
     if own:

@@ -23079,10 +23079,33 @@ if os.path.isdir(_sw.SHARDS) and any(f.endswith(".json.gz") for f in os.listdir(
     _cand = _sw._candidates(30.75, -98.67, _sw.RADIUS_M, "Llano")
     check("Llano" in _cand and _cand[0] == "Llano",
           f"sdrwell: the parcel's own county is always asked, and asked first ({_cand[:3]})")
-    check(1 < len(_cand) < 25,
-          f"sdrwell: the search reaches neighbours without loading the state ({len(_cand)} shards)")
-    check(set(_cand) >= {"Burnet", "Blanco"},
-          f"sdrwell: a Llano point reaches the counties that actually adjoin it ({sorted(_cand)})")
+    # The box is the cells a 2-mile circle can reach, no wider: an earlier ±2-cell box (~55 km)
+    # pulled in every shard with one mislocated well nearby — 18 counties' files for one Comal
+    # parcel, 5.8 s of the first report. Narrowing it must not lose a well inside the radius, so
+    # the proof is the answer: the nearest well is the same whether the candidates come from the
+    # narrow box or from every shard a ±0.3° box touches.
+    check(0 < len(_cand) < 25,
+          f"sdrwell: the search reads only the shards with a well the circle can reach, never the state ({len(_cand)} shards: {sorted(_cand)})")
+    _edge = _sw._candidates(30.5220, -98.3665, _sw.RADIUS_M, "Llano")
+    check("Burnet" in _edge,
+          f"sdrwell: a point by the Llano–Burnet line reaches the Burnet shard ({sorted(_edge)})")
+
+    def _wide(lat, lon, radius_m, county=None):
+        cells = _sw._cells(); names = set()
+        r0, c0 = int(_math.floor(lat / _sw.pointgrid.CELL)), int(_math.floor(lon / _sw.pointgrid.CELL))
+        for r in range(r0 - 3, r0 + 4):
+            for c in range(c0 - 3, c0 + 4):
+                names.update(cells.get(f"{r},{c}") or ())
+        return sorted(names)
+    _narrow_fn = _sw._candidates
+    _same = 0; _pts = [(30.75, -98.67), (30.5220, -98.3665), (29.78, -98.25), (29.93, -98.42), (31.05, -97.45)]
+    for _la, _lo in _pts:
+        _a = _sw.nearest(_la, _lo, None)
+        _sw._candidates = _wide
+        _b = _sw.nearest(_la, _lo, None)
+        _sw._candidates = _narrow_fn
+        _same += (_a and (_a[0], round(_a[1], 3))) == (_b and (_b[0], round(_b[1], 3)))
+    check(_same == len(_pts), f"sdrwell: the narrow box finds the same nearest well as a ±0.3° box at {_same} of {len(_pts)} points")
     # A parcel with no county still gets a search: the coordinates are enough.
     check(_sw._candidates(30.75, -98.67, _sw.RADIUS_M, None),
           "sdrwell: a parcel with no county named is searched on its coordinates rather than refused")

@@ -64,13 +64,27 @@ def _gate_value(g: dict) -> str:
     return "—" if v is None else str(v)[:60]
 
 
+_SPEC: dict = {}
+
+
+def _rules_spec() -> dict:
+    """county_rules.yaml parsed once per file version (path, mtime, size) —
+    the file is ~7 s to parse, and a report must not pay that per county."""
+    import yaml
+    import gate_table as gt
+    st = os.stat(gt.RULES)
+    key = (str(gt.RULES), st.st_mtime_ns, st.st_size)
+    if _SPEC.get("key") != key:
+        with open(gt.RULES, encoding="utf-8") as fh:
+            _SPEC.update(key=key, spec=yaml.safe_load(fh) or {})
+    return _SPEC["spec"]
+
+
 def gates_for(county: str) -> list[dict]:
     """The county's cited rule nodes from county_rules.yaml (gate_table.walk), or []."""
     try:
-        import yaml
         import gate_table as gt
-        with open(gt.RULES, encoding="utf-8") as fh:
-            spec = yaml.safe_load(fh)
+        spec = _rules_spec()
     except Exception:
         return []
     for c in spec.get("counties") or []:

@@ -54,7 +54,11 @@ def _reproject(geom: dict, tr) -> dict:
     return geom
 
 
-def build(src: str, tol_m: float = 30.0) -> None:
+# Tolerance 0 (coordinates to 5 decimals, ~1 m): the PUC's own vertices. At 30 m, measured against
+# the source on 2026-09-23 (precision_audit.py, every indexed centroid), 7,560 parcels in 192 counties
+# took a different water CCN and 3,714 in 147 a different sewer CCN — all within 30 m of an edge —
+# and 12 water and 10 sewer service areas simplified to nothing and vanished from the layer.
+def build(src: str, tol_m: float = 0.0) -> None:
     os.makedirs(OUT, exist_ok=True)
     for kind in ("WATER", "SEWER"):
         feats, types, dropped = [], collections.Counter(), 0

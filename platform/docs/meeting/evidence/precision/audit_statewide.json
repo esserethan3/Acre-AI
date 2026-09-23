@@ -1,0 +1,1496 @@
+{
+ "edwards_zones": {
+  "layer": "edwards_zones",
+  "stamp_field": "parcel.edwards_zone",
+  "stamp_mode": "first",
+  "simplify_tolerance_m": 60.0,
+  "version": {
+   "committed_features": 24,
+   "source_features": 24,
+   "paired": 24,
+   "source_missing_from_committed": [],
+   "hausdorff_m": {
+    "median": 54.3,
+    "p95": 60.0,
+    "max": 76.3
+   },
+   "pairs_beyond_3x_tolerance": 0,
+   "invalid": {
+    "committed": 4,
+    "source": 0
+   }
+  },
+  "points": {
+   "parcels": 12461694,
+   "no_centroid_not_evaluated": 1696,
+   "evaluated": 12459998,
+   "stamp_matches_committed": 12459998,
+   "same": 12457824,
+   "fn": 313,
+   "fp": 334,
+   "fp_and_fn": 1527
+  },
+  "differs_by_county": {
+   "Williamson": 599,
+   "Travis": 469,
+   "Bexar": 426,
+   "Hays": 369,
+   "Comal": 205,
+   "Medina": 51,
+   "Uvalde": 21,
+   "Bandera": 13,
+   "Kendall": 9,
+   "Real": 6,
+   "Blanco": 2,
+   "Burnet": 2,
+   "Kinney": 2
+  },
+  "counties_affected": 13,
+  "difference_edge_distance": {
+   "<= 1 m": 135,
+   "<= 5 m": 461,
+   "<= 30 m": 927,
+   "<= 60 m": 180,
+   "<= 10 m": 471
+  },
+  "multi_membership": {
+   "source": {},
+   "committed": {
+    "2": 186
+   }
+  },
+  "examples": [
+   {
+    "county": "Bandera",
+    "apn": "14550-04000-2510",
+    "stamp": null,
+    "committed": [],
+    "source": [
+     "Edwards Aquifer Contributing Zone"
+    ],
+    "edge_m": 0.1
+   },
+   {
+    "county": "Bandera",
+    "apn": "71600-00000-0720",
+    "stamp": "Edwards Aquifer Contributing Zone",
+    "committed": [
+     "Edwards Aquifer Contributing Zone"
+    ],
+    "source": [],
+    "edge_m": 0.9
+   },
+   {
+    "county": "Bandera",
+    "apn": "14550-04000-2480",
+    "stamp": null,
+    "committed": [],
+    "source": [
+     "Edwards Aquifer Contributing Zone"
+    ],
+    "edge_m": 0.6
+   },
+   {
+    "county": "Bandera",
+    "apn": "71500-00000-0530",
+    "stamp": "Edwards Aquifer Contributing Zone",
+    "committed": [
+     "Edwards Aquifer Contributing Zone"
+    ],
+    "source": [],
+    "edge_m": 1.5
+   },
+   {
+    "county": "Bandera",
+    "apn": "71500-00000-1817",
+    "stamp": "Edwards Aquifer Contributing Zone",
+    "committed": [
+     "Edwards Aquifer Contributing Zone"
+    ],
+    "source": [],
+    "edge_m": 3.0
+   },
+   {
+    "county": "Bandera",
+    "apn": "71500-00000-1818",
+    "stamp": "Edwards Aquifer Contributing Zone",
+    "committed": [
+     "Edwards Aquifer Contributing Zone"
+    ],
+    "source": [],
+    "edge_m": 1.4
+   },
+   {
+    "county": "Bandera",
+    "apn": "21000-00000-0500",
+    "stamp": "Edwards Aquifer Contributing Zone",
+    "committed": [
+     "Edwards Aquifer Contributing Zone"
+    ],
+    "source": [],
+    "edge_m": 29.7
+   },
+   {
+    "county": "Bandera",
+    "apn": "21000-00000-0510",
+    "stamp": "Edwards Aquifer Contributing Zone",
+    "committed": [
+     "Edwards Aquifer Contributing Zone"
+    ],
+    "source": [],
+    "edge_m": 35.2
+   },
+   {
+    "county": "Bandera",
+    "apn": "31455-04000-2510",
+    "stamp": null,
+    "committed": [],
+    "source": [
+     "Edwards Aquifer Contributing Zone"
+    ],
+    "edge_m": 0.1
+   },
+   {
+    "county": "Bandera",
+    "apn": "01129-02910-0003",
+    "stamp": "Edwards Aquifer Contributing Zone",
+    "committed": [
+     "Edwards Aquifer Contributing Zone"
+    ],
+    "source": [],
+    "edge_m": 3.4
+   },
+   {
+    "county": "Bandera",
+    "apn": "141836",
+    "stamp": "Edwards Aquifer Contributing Zone",
+    "committed": [
+     "Edwards Aquifer Contributing Zone"
+    ],
+    "source": [],
+    "edge_m": 0.1
+   },
+   {
+    "county": "Bandera",
+    "apn": "141852~2",
+    "stamp": "Edwards Aquifer Contributing Zone",
+    "committed": [
+     "Edwards Aquifer Contributing Zone"
+    ],
+    "source": [],
+    "edge_m": 1.0
+   }
+  ],
+  "seconds": 229,
+  "scope": "statewide (every indexed county)"
+ },
+ "pgma": {
+  "layer": "pgma",
+  "stamp_field": "parcel.pgma",
+  "stamp_mode": "first",
+  "simplify_tolerance_m": 100.0,
+  "version": {
+   "committed_features": 7,
+   "source_features": 7,
+   "paired": 7,
+   "source_missing_from_committed": [],
+   "hausdorff_m": {
+    "median": 94.1,
+    "p95": 98.6,
+    "max": 98.9
+   },
+   "pairs_beyond_3x_tolerance": 0,
+   "invalid": {
+    "committed": 0,
+    "source": 0
+   }
+  },
+  "points": {
+   "parcels": 12461694,
+   "no_centroid_not_evaluated": 1696,
+   "evaluated": 12459998,
+   "stamp_matches_committed": 12459998,
+   "same": 12459169,
+   "fp": 295,
+   "fn": 520,
+   "fp_and_fn": 14
+  },
+  "differs_by_county": {
+   "Travis": 325,
+   "El Paso": 160,
+   "Collin": 43,
+   "Rockwall": 39,
+   "Bexar": 33,
+   "Burnet": 30,
+   "Hamilton": 23,
+   "Coryell": 19,
+   "Medina": 18,
+   "Dallas": 15,
+   "Jack": 12,
+   "Gillespie": 11,
+   "Lampasas": 11,
+   "Hunt": 8,
+   "Hill": 7,
+   "Navarro": 7,
+   "Uvalde": 7,
+   "Briscoe": 6,
+   "Ellis": 6,
+   "Comal": 5,
+   "Hudspeth": 5,
+   "Blanco": 4,
+   "Bosque": 4,
+   "Hartley": 4,
+   "McLennan": 4,
+   "Johnson": 3,
+   "Mason": 3,
+   "Somervell": 3,
+   "Bell": 2,
+   "Cooke": 2,
+   "Erath": 2,
+   "Falls": 2,
+   "Glasscock": 1,
+   "Hays": 1,
+   "Henderson": 1,
+   "Kaufman": 1,
+   "Lamar": 1,
+   "Wise": 1
+  },
+  "counties_affected": 38,
+  "difference_edge_distance": {
+   "<= 1 m": 47,
+   "<= 5 m": 117,
+   "<= 60 m": 169,
+   "<= 30 m": 326,
+   "<= 10 m": 139,
+   "<= 100 m": 31
+  },
+  "multi_membership": {
+   "source": {},
+   "committed": {}
+  },
+  "examples": [
+   {
+    "county": "Bell",
+    "apn": "0533810500",
+    "stamp": "Central Texas Trinity Aquifer Aquifer",
+    "committed": [
+     "Central Texas Trinity Aquifer Aquifer"
+    ],
+    "source": [],
+    "edge_m": 0.6
+   },
+   {
+    "county": "Bell",
+    "apn": "0649000000",
+    "stamp": "Central Texas Trinity Aquifer Aquifer",
+    "committed": [
+     "Central Texas Trinity Aquifer Aquifer"
+    ],
+    "source": [],
+    "edge_m": 0.6
+   },
+   {
+    "county": "Bexar",
+    "apn": "04492-000-0013",
+    "stamp": "Hill Country PGMA",
+    "committed": [
+     "Hill Country PGMA"
+    ],
+    "source": [],
+    "edge_m": 4.2
+   },
+   {
+    "county": "Bexar",
+    "apn": "04577-124-0060",
+    "stamp": "Hill Country PGMA",
+    "committed": [
+     "Hill Country PGMA"
+    ],
+    "source": [],
+    "edge_m": 4.9
+   },
+   {
+    "county": "Bexar",
+    "apn": "04577-124-0070",
+    "stamp": "Hill Country PGMA",
+    "committed": [
+     "Hill Country PGMA"
+    ],
+    "source": [],
+    "edge_m": 30.2
+   },
+   {
+    "county": "Bexar",
+    "apn": "04930-000-0052",
+    "stamp": "Hill Country PGMA",
+    "committed": [
+     "Hill Country PGMA"
+    ],
+    "source": [],
+    "edge_m": 10.9
+   },
+   {
+    "county": "Bexar",
+    "apn": "04930-103-0040",
+    "stamp": null,
+    "committed": [],
+    "source": [
+     "Hill Country PGMA"
+    ],
+    "edge_m": 52.7
+   },
+   {
+    "county": "Bexar",
+    "apn": "14789-038-0130",
+    "stamp": null,
+    "committed": [],
+    "source": [
+     "Hill Country PGMA"
+    ],
+    "edge_m": 19.4
+   },
+   {
+    "county": "Bexar",
+    "apn": "14789-038-0160",
+    "stamp": null,
+    "committed": [],
+    "source": [
+     "Hill Country PGMA"
+    ],
+    "edge_m": 13.1
+   },
+   {
+    "county": "Bexar",
+    "apn": "14789-038-0410",
+    "stamp": null,
+    "committed": [],
+    "source": [
+     "Hill Country PGMA"
+    ],
+    "edge_m": 2.0
+   },
+   {
+    "county": "Bexar",
+    "apn": "19216-031-0800",
+    "stamp": "Hill Country PGMA",
+    "committed": [
+     "Hill Country PGMA"
+    ],
+    "source": [],
+    "edge_m": 0.2
+   },
+   {
+    "county": "Bexar",
+    "apn": "04550-110-0100",
+    "stamp": "Hill Country PGMA",
+    "committed": [
+     "Hill Country PGMA"
+    ],
+    "source": [],
+    "edge_m": 27.9
+   }
+  ],
+  "seconds": 117,
+  "scope": "statewide (every indexed county)"
+ },
+ "aquifers": {
+  "layer": "aquifers",
+  "stamp_field": "parcel.major_aquifer",
+  "stamp_mode": "all_slash",
+  "simplify_tolerance_m": 200.0,
+  "version": {
+   "committed_features": 134,
+   "source_features": 139,
+   "paired": 134,
+   "source_missing_from_committed": [
+    "Ogallala",
+    "Carrizo",
+    "Trinity",
+    "Trinity",
+    "Edwards"
+   ],
+   "hausdorff_m": {
+    "median": 182.7,
+    "p95": 198.9,
+    "max": 740.1
+   },
+   "pairs_beyond_3x_tolerance": 1,
+   "invalid": {
+    "committed": 10,
+    "source": 0
+   }
+  },
+  "points": {
+   "parcels": 12461694,
+   "no_centroid_not_evaluated": 1696,
+   "evaluated": 12459998,
+   "stamp_matches_committed": 12459998,
+   "same": 12437377,
+   "fp": 10394,
+   "fn": 10831,
+   "fp_and_fn": 1396
+  },
+  "differs_by_county": {
+   "Bexar": 3638,
+   "Travis": 2688,
+   "Williamson": 1136,
+   "Comal": 929,
+   "Cameron": 794,
+   "Guadalupe": 785,
+   "Kerr": 757,
+   "Wichita": 748,
+   "El Paso": 648,
+   "San Patricio": 564,
+   "Hays": 450,
+   "Ector": 435,
+   "Bowie": 388,
+   "Gillespie": 319,
+   "Hutchinson": 300,
+   "Medina": 296,
+   "Jones": 273,
+   "Nueces": 271,
+   "Kaufman": 262,
+   "Kinney": 242,
+   "Eastland": 235,
+   "Potter": 222,
+   "Val Verde": 198,
+   "Howard": 193,
+   "Parker": 190,
+   "Bastrop": 187,
+   "Burnet": 174,
+   "Bandera": 173,
+   "Caldwell": 173,
+   "Brazos": 172,
+   "Rockwall": 167,
+   "Webb": 162,
+   "Hopkins": 153,
+   "Brown": 147,
+   "Henderson": 143,
+   "Aransas": 140,
+   "Randall": 128,
+   "Blanco": 115,
+   "Sabine": 115,
+   "Callahan": 114,
+   "Montague": 112,
+   "Wise": 107,
+   "Newton": 106,
+   "Navarro": 93,
+   "Kendall": 86,
+   "Comanche": 84,
+   "Van Zandt": 84,
+   "Jefferson": 82,
+   "Jasper": 77,
+   "Atascosa": 74,
+   "Crane": 74,
+   "Taylor": 70,
+   "Fayette": 69,
+   "Polk": 66,
+   "Franklin": 65,
+   "Starr": 63,
+   "Collin": 62,
+   "Bell": 59,
+   "Foard": 51,
+   "Brazoria": 49,
+   "Tom Green": 49,
+   "Trinity": 49,
+   "Hall": 48,
+   "Martin": 46,
+   "Titus": 46,
+   "Fisher": 45,
+   "McCulloch": 43,
+   "Freestone": 42,
+   "Grayson": 42,
+   "Limestone": 40,
+   "Irion": 38,
+   "Mason": 35,
+   "Angelina": 34,
+   "Karnes": 34,
+   "Reeves": 34,
+   "Lubbock": 33,
+   "Uvalde": 33,
+   "Washington": 32,
+   "Nolan": 31,
+   "Grimes": 30,
+   "Haskell": 30,
+   "Live Oak": 30,
+   "Coke": 29,
+   "Stonewall": 29,
+   "Oldham": 28,
+   "Parmer": 28,
+   "Harrison": 27,
+   "Menard": 26,
+   "Panola": 26,
+   "Baylor": 25,
+   "Jack": 24,
+   "Rains": 24,
+   "Erath": 23,
+   "Falls": 23,
+   "Gonzales": 23,
+   "Knox": 23,
+   "Walker": 23,
+   "Sterling": 22,
+   "Armstrong": 20,
+   "Hunt": 20,
+   "Milam": 20,
+   "Cass": 19,
+   "Concho": 19,
+   "Collingsworth": 17,
+   "Culberson": 17,
+   "Wilbarger": 17,
+   "Glasscock": 16,
+   "Hudspeth": 16,
+   "Burleson": 15,
+   "Clay": 15,
+   "Cooke": 15,
+   "Moore": 15,
+   "Palo Pinto": 15,
+   "Lee": 14,
+   "Wheeler": 14,
+   "DeWitt": 13,
+   "Hansford": 13,
+   "Hardeman": 13,
+   "Lavaca": 13,
+   "Mills": 13,
+   "Red River": 13,
+   "San Augustine": 13,
+   "Tyler": 12,
+   "Pecos": 11,
+   "Willacy": 11,
+   "Briscoe": 9,
+   "Childress": 8,
+   "Dickens": 8,
+   "Gaines": 8,
+   "Garza": 8,
+   "Motley": 8,
+   "Real": 8,
+   "Upton": 8,
+   "Delta": 7,
+   "Gray": 7,
+   "Robertson": 7,
+   "Sherman": 7,
+   "Crosby": 6,
+   "Fannin": 6,
+   "Kent": 6,
+   "Marion": 6,
+   "Borden": 5,
+   "Hartley": 5,
+   "Kimble": 5,
+   "Archer": 4,
+   "Bee": 4,
+   "Hemphill": 4,
+   "Madison": 4,
+   "Tarrant": 4,
+   "Andrews": 3,
+   "Carson": 3,
+   "Chambers": 3,
+   "Dawson": 3,
+   "Houston": 3,
+   "Lamar": 3,
+   "McMullen": 3,
+   "Terrell": 3,
+   "Winkler": 3,
+   "Young": 3,
+   "Floyd": 2,
+   "Jeff Davis": 2,
+   "Lampasas": 2,
+   "Maverick": 2,
+   "Midland": 2,
+   "Ochiltree": 2,
+   "Brewster": 1,
+   "Dallam": 1,
+   "Dimmit": 1,
+   "Duval": 1,
+   "Hidalgo": 1,
+   "Kleberg": 1,
+   "Lipscomb": 1,
+   "Loving": 1,
+   "Lynn": 1,
+   "Orange": 1,
+   "Swisher": 1,
+   "Throckmorton": 1,
+   "Yoakum": 1,
+   "Zavala": 1
+  },
+  "counties_affected": 179,
+  "difference_edge_distance": {
+   "<= 30 m": 6523,
+   "<= 100 m": 3904,
+   "<= 60 m": 6346,
+   "<= 10 m": 2199,
+   "<= 5 m": 1825,
+   "<= 200 m": 1336,
+   "<= 1 m": 488
+  },
+  "multi_membership": {
+   "source": {
+    "2": 1063146,
+    "3": 10923
+   },
+   "committed": {
+    "2": 1062127,
+    "3": 10969
+   }
+  },
+  "examples": [
+   {
+    "county": "Andrews",
+    "apn": "11500-00270-0000",
+    "stamp": "Edwards-Trinity / Ogallala",
+    "committed": [
+     "Edwards-Trinity",
+     "Ogallala"
+    ],
+    "source": [
+     "Ogallala"
+    ],
+    "edge_m": 24.3
+   },
+   {
+    "county": "Andrews",
+    "apn": "13500-00320-0000",
+    "stamp": "Ogallala",
+    "committed": [
+     "Ogallala"
+    ],
+    "source": [
+     "Edwards-Trinity",
+     "Ogallala"
+    ],
+    "edge_m": 65.1
+   },
+   {
+    "county": "Andrews",
+    "apn": "12400-00100-0000",
+    "stamp": "Edwards-Trinity",
+    "committed": [
+     "Edwards-Trinity"
+    ],
+    "source": [
+     "Ogallala"
+    ],
+    "edge_m": 27.3
+   },
+   {
+    "county": "Angelina",
+    "apn": "0044-026E-201-000-00",
+    "stamp": "NONE",
+    "committed": [],
+    "source": [
+     "Carrizo"
+    ],
+    "edge_m": 12.0
+   },
+   {
+    "county": "Angelina",
+    "apn": "0044-026E-201-001-00",
+    "stamp": "NONE",
+    "committed": [],
+    "source": [
+     "Carrizo"
+    ],
+    "edge_m": 46.8
+   },
+   {
+    "county": "Angelina",
+    "apn": "0279-040-008-000-00",
+    "stamp": "NONE",
+    "committed": [],
+    "source": [
+     "Carrizo"
+    ],
+    "edge_m": 8.1
+   },
+   {
+    "county": "Angelina",
+    "apn": "0228-023-003-000-00",
+    "stamp": "Carrizo",
+    "committed": [
+     "Carrizo"
+    ],
+    "source": [],
+    "edge_m": 62.9
+   },
+   {
+    "county": "Angelina",
+    "apn": "0575-028B-072-000-00",
+    "stamp": "NONE",
+    "committed": [],
+    "source": [
+     "Carrizo"
+    ],
+    "edge_m": 3.5
+   },
+   {
+    "county": "Angelina",
+    "apn": "0279-040-007-000-00",
+    "stamp": "NONE",
+    "committed": [],
+    "source": [
+     "Carrizo"
+    ],
+    "edge_m": 6.5
+   },
+   {
+    "county": "Angelina",
+    "apn": "0982-023-001-000-00",
+    "stamp": "Carrizo",
+    "committed": [
+     "Carrizo"
+    ],
+    "source": [],
+    "edge_m": 86.5
+   },
+   {
+    "county": "Angelina",
+    "apn": "0377-040-011-000-00",
+    "stamp": "Carrizo",
+    "committed": [
+     "Carrizo"
+    ],
+    "source": [],
+    "edge_m": 12.7
+   },
+   {
+    "county": "Angelina",
+    "apn": "4055-026E-003-002-00",
+    "stamp": "NONE",
+    "committed": [],
+    "source": [
+     "Carrizo"
+    ],
+    "edge_m": 25.7
+   }
+  ],
+  "seconds": 392,
+  "scope": "statewide (every indexed county)"
+ },
+ "ccn_water": {
+  "layer": "ccn_water",
+  "stamp_field": "parcel.water_ccn",
+  "stamp_mode": "all",
+  "simplify_tolerance_m": 30.0,
+  "version": {
+   "committed_features": 3993,
+   "source_features": 4005,
+   "paired": 3993,
+   "source_missing_from_committed": [
+    "ACTON MUNICIPAL UTILITY DISTRICT",
+    "BRUSHY CREEK WSC",
+    "MARSHA WSC",
+    "WELLBORN SUD",
+    "WELLBORN SUD",
+    "WELLBORN SUD",
+    "TEXAS WATER UTILITIES LP",
+    "AUTUMN SHADOWS MHP",
+    "AUTUMN SHADOWS MHP",
+    "AUTUMN SHADOWS MHP",
+    "AUTUMN SHADOWS MHP",
+    "CITY OF CASTROVILLE"
+   ],
+   "hausdorff_m": {
+    "median": 21.9,
+    "p95": 29.5,
+    "max": 29769.0
+   },
+   "pairs_beyond_3x_tolerance": 54,
+   "invalid": {
+    "committed": 66,
+    "source": 33
+   }
+  },
+  "points": {
+   "parcels": 12461694,
+   "no_centroid_not_evaluated": 1696,
+   "evaluated": 12459998,
+   "stamp_matches_committed": 12116088,
+   "same": 12452438,
+   "fp_and_fn": 1152,
+   "fn": 3832,
+   "fp": 2576,
+   "stamp_absent": 343908,
+   "stamp_differs_from_committed": 2
+  },
+  "differs_by_county": {
+   "Travis": 460,
+   "Tarrant": 322,
+   "Montgomery": 304,
+   "Henderson": 235,
+   "Hood": 235,
+   "Smith": 193,
+   "Bexar": 191,
+   "Denton": 187,
+   "Harris": 146,
+   "Dallas": 144,
+   "Williamson": 143,
+   "Franklin": 129,
+   "Johnson": 123,
+   "Bell": 120,
+   "Collin": 119,
+   "Comal": 115,
+   "Polk": 110,
+   "Brazoria": 107,
+   "McLennan": 104,
+   "Medina": 100,
+   "Llano": 98,
+   "Cameron": 93,
+   "San Jacinto": 92,
+   "Hidalgo": 91,
+   "Navarro": 88,
+   "Burnet": 87,
+   "Walker": 87,
+   "Sabine": 86,
+   "Galveston": 85,
+   "Hays": 85,
+   "Camp": 81,
+   "Liberty": 78,
+   "Trinity": 78,
+   "Hill": 71,
+   "Grayson": 69,
+   "Nacogdoches": 67,
+   "Rockwall": 65,
+   "Leon": 63,
+   "Brazos": 62,
+   "Parker": 61,
+   "Anderson": 60,
+   "Wood": 60,
+   "Aransas": 58,
+   "Kaufman": 56,
+   "Cherokee": 54,
+   "Harrison": 54,
+   "Kerr": 52,
+   "El Paso": 50,
+   "Fort Bend": 49,
+   "Matagorda": 49,
+   "Ellis": 46,
+   "Limestone": 46,
+   "Wise": 46,
+   "Hunt": 45,
+   "Marion": 45,
+   "Van Zandt": 45,
+   "Waller": 45,
+   "Bosque": 43,
+   "Bowie": 43,
+   "Angelina": 42,
+   "Guadalupe": 41,
+   "Newton": 41,
+   "Chambers": 32,
+   "Rusk": 31,
+   "Upshur": 31,
+   "Brown": 29,
+   "Gregg": 29,
+   "Cooke": 28,
+   "Kendall": 28,
+   "Coryell": 27,
+   "Bandera": 26,
+   "Bastrop": 26,
+   "Houston": 26,
+   "Panola": 26,
+   "Washington": 26,
+   "Fannin": 25,
+   "Freestone": 25,
+   "Tyler": 25,
+   "Burleson": 24,
+   "Comanche": 24,
+   "Milam": 24,
+   "Jefferson": 23,
+   "Lamar": 23,
+   "Palo Pinto": 23,
+   "Stephens": 23,
+   "Taylor": 23,
+   "Val Verde": 22,
+   "Robertson": 21,
+   "Cass": 20,
+   "Lubbock": 20,
+   "San Augustine": 20,
+   "Falls": 19,
+   "Wilson": 19,
+   "Jasper": 18,
+   "Live Oak": 18,
+   "Maverick": 18,
+   "Zapata": 18,
+   "Fayette": 16,
+   "Hopkins": 16,
+   "Calhoun": 15,
+   "Erath": 15,
+   "Nueces": 14,
+   "Shelby": 14,
+   "Tom Green": 14,
+   "Hamilton": 13,
+   "Orange": 13,
+   "Atascosa": 12,
+   "Caldwell": 12,
+   "San Patricio": 12,
+   "Starr": 12,
+   "Bee": 11,
+   "Hutchinson": 11,
+   "Grimes": 10,
+   "Titus": 9,
+   "Jackson": 8,
+   "Midland": 8,
+   "Wichita": 8,
+   "Gillespie": 7,
+   "Lee": 7,
+   "San Saba": 7,
+   "Uvalde": 7,
+   "Webb": 7,
+   "Archer": 6,
+   "Coke": 6,
+   "DeWitt": 6,
+   "Delta": 6,
+   "Hardin": 6,
+   "Haskell": 6,
+   "Lamb": 6,
+   "Lampasas": 6,
+   "Callahan": 5,
+   "Deaf Smith": 5,
+   "Jack": 5,
+   "Knox": 5,
+   "Morris": 5,
+   "Randall": 5,
+   "Young": 5,
+   "Andrews": 4,
+   "Brewster": 4,
+   "Colorado": 4,
+   "Crosby": 4,
+   "Goliad": 4,
+   "Gonzales": 4,
+   "Hartley": 4,
+   "Jones": 4,
+   "Kleberg": 4,
+   "Refugio": 4,
+   "Austin": 3,
+   "Castro": 3,
+   "Hale": 3,
+   "Kimble": 3,
+   "Madison": 3,
+   "Red River": 3,
+   "Baylor": 2,
+   "Blanco": 2,
+   "Dimmit": 2,
+   "Eastland": 2,
+   "Fisher": 2,
+   "Foard": 2,
+   "Garza": 2,
+   "Gray": 2,
+   "La Salle": 2,
+   "McMullen": 2,
+   "Montague": 2,
+   "Pecos": 2,
+   "Rains": 2,
+   "Real": 2,
+   "Runnels": 2,
+   "Schleicher": 2,
+   "Wharton": 2,
+   "Willacy": 2,
+   "Bailey": 1,
+   "Coleman": 1,
+   "Cottle": 1,
+   "Dawson": 1,
+   "Dickens": 1,
+   "Duval": 1,
+   "Hardeman": 1,
+   "Howard": 1,
+   "Jim Wells": 1,
+   "Karnes": 1,
+   "Lavaca": 1,
+   "McCulloch": 1,
+   "Mills": 1,
+   "Moore": 1,
+   "Ochiltree": 1,
+   "Oldham": 1,
+   "Reeves": 1,
+   "Shackelford": 1,
+   "Stonewall": 1,
+   "Swisher": 1,
+   "Wilbarger": 1
+  },
+  "counties_affected": 192,
+  "difference_edge_distance": {
+   "<= 30 m": 1706,
+   "<= 1 m": 1316,
+   "<= 10 m": 1798,
+   "<= 5 m": 2740
+  },
+  "multi_membership": {
+   "source": {
+    "2": 192133,
+    "3": 1444
+   },
+   "committed": {
+    "2": 192310,
+    "3": 1449
+   }
+  },
+  "examples": [
+   {
+    "county": "Anderson",
+    "apn": "2320-00000-10100",
+    "stamp": "SLOCUM WSC",
+    "committed": [
+     "SLOCUM WSC"
+    ],
+    "source": [
+     "IONI WATER SUPPLY"
+    ],
+    "edge_m": 13.4
+   },
+   {
+    "county": "Anderson",
+    "apn": "3180-00000-00200",
+    "stamp": "NONE",
+    "committed": [],
+    "source": [
+     "CONSOLIDATED WSC"
+    ],
+    "edge_m": 0.6
+   },
+   {
+    "county": "Anderson",
+    "apn": "2320-00000-07200",
+    "stamp": "IONI WATER SUPPLY",
+    "committed": [
+     "IONI WATER SUPPLY"
+    ],
+    "source": [
+     "SLOCUM WSC"
+    ],
+    "edge_m": 0.8
+   },
+   {
+    "county": "Anderson",
+    "apn": "5970-01000-01500",
+    "stamp": "PLEASANT SPRINGS WSC",
+    "committed": [
+     "PLEASANT SPRINGS WSC"
+    ],
+    "source": [
+     "CITY OF PALESTINE"
+    ],
+    "edge_m": 6.4
+   },
+   {
+    "county": "Anderson",
+    "apn": "0043-1176-0401-0200",
+    "stamp": "NONE",
+    "committed": [],
+    "source": [
+     "ANDERSON CNTY CEDAR CREEK WSC"
+    ],
+    "edge_m": 3.0
+   },
+   {
+    "county": "Anderson",
+    "apn": "0933-0110-0100-0000",
+    "stamp": "NONE",
+    "committed": [],
+    "source": [
+     "RUSK RURAL WSC"
+    ],
+    "edge_m": 5.4
+   },
+   {
+    "county": "Anderson",
+    "apn": "0513-0458-1501-0000",
+    "stamp": "SLOCUM WSC",
+    "committed": [
+     "SLOCUM WSC"
+    ],
+    "source": [
+     "WALSTON SPRINGS WSC"
+    ],
+    "edge_m": 11.6
+   },
+   {
+    "county": "Anderson",
+    "apn": "5970-01000-02600",
+    "stamp": "PLEASANT SPRINGS WSC",
+    "committed": [
+     "PLEASANT SPRINGS WSC"
+    ],
+    "source": [
+     "CITY OF PALESTINE"
+    ],
+    "edge_m": 11.7
+   },
+   {
+    "county": "Anderson",
+    "apn": "0733-1601-0400-0000",
+    "stamp": "LONE PINE WSC",
+    "committed": [
+     "LONE PINE WSC"
+    ],
+    "source": [],
+    "edge_m": 4.2
+   },
+   {
+    "county": "Anderson",
+    "apn": "0023-0004-1200-0000",
+    "stamp": "NONE",
+    "committed": [],
+    "source": [
+     "FRANKSTON RURAL WSC"
+    ],
+    "edge_m": 2.5
+   },
+   {
+    "county": "Anderson",
+    "apn": "0106-0736-0400-0000",
+    "stamp": "NONE",
+    "committed": [],
+    "source": [
+     "POYNOR COMMUNITY WSC"
+    ],
+    "edge_m": 0.1
+   },
+   {
+    "county": "Anderson",
+    "apn": "5970-01000-01700",
+    "stamp": "PLEASANT SPRINGS WSC",
+    "committed": [
+     "PLEASANT SPRINGS WSC"
+    ],
+    "source": [
+     "CITY OF PALESTINE"
+    ],
+    "edge_m": 6.6
+   }
+  ],
+  "seconds": 149,
+  "scope": "statewide (every indexed county)"
+ },
+ "ccn_sewer": {
+  "layer": "ccn_sewer",
+  "stamp_field": "parcel.sewer_ccn",
+  "stamp_mode": "all",
+  "simplify_tolerance_m": 30.0,
+  "version": {
+   "committed_features": 1474,
+   "source_features": 1484,
+   "paired": 1474,
+   "source_missing_from_committed": [
+    "ACTON MUNICIPAL UTILITY DISTRICT",
+    "ACTON MUNICIPAL UTILITY DISTRICT",
+    "CITY OF HARDIN",
+    "SOUTHLAND REGIONAL SVC CORP",
+    "TEXAS WATER UTILITIES LP",
+    "AUTUMN SHADOWS MHP",
+    "AUTUMN SHADOWS MHP",
+    "AUTUMN SHADOWS MHP",
+    "AUTUMN SHADOWS MHP",
+    "CITY OF CASTROVILLE"
+   ],
+   "hausdorff_m": {
+    "median": 22.6,
+    "p95": 29.4,
+    "max": 10005.6
+   },
+   "pairs_beyond_3x_tolerance": 28,
+   "invalid": {
+    "committed": 32,
+    "source": 16
+   }
+  },
+  "points": {
+   "parcels": 12461694,
+   "no_centroid_not_evaluated": 1696,
+   "evaluated": 12459998,
+   "stamp_matches_committed": 12116089,
+   "same": 12456284,
+   "stamp_absent": 343908,
+   "fn": 2178,
+   "fp": 1330,
+   "fp_and_fn": 206,
+   "stamp_differs_from_committed": 1
+  },
+  "differs_by_county": {
+   "Travis": 266,
+   "Montgomery": 220,
+   "Bexar": 219,
+   "Tarrant": 167,
+   "Bell": 145,
+   "Denton": 139,
+   "Dallas": 126,
+   "Hood": 125,
+   "Galveston": 118,
+   "Henderson": 116,
+   "Williamson": 112,
+   "Harris": 109,
+   "Collin": 80,
+   "Burnet": 75,
+   "Cameron": 71,
+   "Hays": 67,
+   "Brazoria": 56,
+   "Hidalgo": 54,
+   "Fort Bend": 51,
+   "Aransas": 48,
+   "Chambers": 48,
+   "Liberty": 48,
+   "Smith": 47,
+   "San Jacinto": 45,
+   "Nacogdoches": 44,
+   "El Paso": 40,
+   "Grayson": 39,
+   "Kaufman": 39,
+   "Guadalupe": 35,
+   "McLennan": 34,
+   "Hill": 33,
+   "Johnson": 31,
+   "Hunt": 29,
+   "Gregg": 26,
+   "Medina": 25,
+   "Wise": 25,
+   "Bastrop": 23,
+   "Nueces": 23,
+   "Brazos": 22,
+   "Cherokee": 22,
+   "Comal": 22,
+   "Llano": 22,
+   "Jefferson": 21,
+   "San Patricio": 21,
+   "Walker": 21,
+   "Bowie": 20,
+   "Lubbock": 18,
+   "Angelina": 17,
+   "Coryell": 17,
+   "Ellis": 16,
+   "Navarro": 16,
+   "Polk": 14,
+   "Sabine": 14,
+   "Orange": 13,
+   "Parker": 13,
+   "Starr": 13,
+   "Val Verde": 13,
+   "Kendall": 12,
+   "Trinity": 12,
+   "Washington": 12,
+   "Wood": 12,
+   "Comanche": 11,
+   "Erath": 11,
+   "Bee": 10,
+   "Jasper": 10,
+   "Kerr": 10,
+   "Palo Pinto": 10,
+   "Tom Green": 10,
+   "Waller": 10,
+   "Somervell": 9,
+   "Brown": 8,
+   "Gillespie": 8,
+   "Hutchinson": 8,
+   "Lamar": 8,
+   "Midland": 8,
+   "Cooke": 7,
+   "Gonzales": 7,
+   "Maverick": 7,
+   "Caldwell": 6,
+   "Hardin": 6,
+   "Lamb": 6,
+   "San Saba": 6,
+   "DeWitt": 5,
+   "Deaf Smith": 5,
+   "Fannin": 5,
+   "Franklin": 5,
+   "Jack": 5,
+   "Lee": 5,
+   "Upshur": 5,
+   "Andrews": 4,
+   "Eastland": 4,
+   "Falls": 4,
+   "Lampasas": 4,
+   "Refugio": 4,
+   "Rockwall": 4,
+   "Rusk": 4,
+   "Webb": 4,
+   "Young": 4,
+   "Atascosa": 3,
+   "Cass": 3,
+   "Castro": 3,
+   "Clay": 3,
+   "Colorado": 3,
+   "Fayette": 3,
+   "Hamilton": 3,
+   "Harrison": 3,
+   "Uvalde": 3,
+   "Bandera": 2,
+   "Baylor": 2,
+   "Calhoun": 2,
+   "Gray": 2,
+   "Houston": 2,
+   "Jones": 2,
+   "Karnes": 2,
+   "La Salle": 2,
+   "Leon": 2,
+   "Lipscomb": 2,
+   "Morris": 2,
+   "Panola": 2,
+   "Pecos": 2,
+   "Rains": 2,
+   "Schleicher": 2,
+   "Wharton": 2,
+   "Wichita": 2,
+   "Wilson": 2,
+   "Zapata": 2,
+   "Austin": 1,
+   "Bailey": 1,
+   "Blanco": 1,
+   "Burleson": 1,
+   "Coleman": 1,
+   "Duval": 1,
+   "Goliad": 1,
+   "Hardeman": 1,
+   "Hopkins": 1,
+   "Knox": 1,
+   "Lavaca": 1,
+   "Madison": 1,
+   "Milam": 1,
+   "Oldham": 1,
+   "Reeves": 1,
+   "Shelby": 1,
+   "Stephens": 1,
+   "Swisher": 1,
+   "Van Zandt": 1,
+   "Wilbarger": 1,
+   "Willacy": 1
+  },
+  "counties_affected": 147,
+  "difference_edge_distance": {
+   "<= 5 m": 1343,
+   "<= 1 m": 633,
+   "<= 10 m": 872,
+   "<= 30 m": 866
+  },
+  "multi_membership": {
+   "source": {
+    "2": 54812,
+    "3": 8
+   },
+   "committed": {
+    "2": 54860,
+    "3": 8
+   }
+  },
+  "examples": [
+   {
+    "county": "Andrews",
+    "apn": "01605-00430-0000",
+    "stamp": "NONE",
+    "committed": [],
+    "source": [
+     "CITY OF ANDREWS"
+    ],
+    "edge_m": 1.2
+   },
+   {
+    "county": "Andrews",
+    "apn": "09200-00317-0000",
+    "stamp": "NONE",
+    "committed": [],
+    "source": [
+     "CITY OF ANDREWS"
+    ],
+    "edge_m": 1.4
+   },
+   {
+    "county": "Andrews",
+    "apn": "03860-00070-0000",
+    "stamp": "NONE",
+    "committed": [],
+    "source": [
+     "CITY OF ANDREWS"
+    ],
+    "edge_m": 2.0
+   },
+   {
+    "county": "Andrews",
+    "apn": "949",
+    "stamp": "NONE",
+    "committed": [],
+    "source": [
+     "CITY OF ANDREWS"
+    ],
+    "edge_m": 0.1
+   },
+   {
+    "county": "Angelina",
+    "apn": "0039-107-074-000-00",
+    "stamp": "CITY OF DIBOLL",
+    "committed": [
+     "CITY OF DIBOLL"
+    ],
+    "source": [],
+    "edge_m": 1.4
+   },
+   {
+    "county": "Angelina",
+    "apn": "0039-107-082-000-00",
+    "stamp": "CITY OF DIBOLL",
+    "committed": [
+     "CITY OF DIBOLL"
+    ],
+    "source": [],
+    "edge_m": 9.6
+   },
+   {
+    "county": "Angelina",
+    "apn": "0039-107-221-000-00",
+    "stamp": "NONE",
+    "committed": [],
+    "source": [
+     "CITY OF DIBOLL"
+    ],
+    "edge_m": 0.9
+   },
+   {
+    "county": "Angelina",
+    "apn": "0049-379-008-000-00",
+    "stamp": "NONE",
+    "committed": [],
+    "source": [
+     "CITY OF LUFKIN"
+    ],
+    "edge_m": 6.1
+   },
+   {
+    "county": "Angelina",
+    "apn": "0070-375-043-000-00",
+    "stamp": "CITY OF LUFKIN",
+    "committed": [
+     "CITY OF LUFKIN"
+    ],
+    "source": [],
+    "edge_m": 6.1
+   },
+   {
+    "county": "Angelina",
+    "apn": "0212-366-010-000-00",
+    "stamp": "CITY OF LUFKIN",
+    "committed": [
+     "CITY OF LUFKIN"
+    ],
+    "source": [],
+    "edge_m": 18.1
+   },
+   {
+    "county": "Angelina",
+    "apn": "3250-330-001-009-00",
+    "stamp": "NONE",
+    "committed": [],
+    "source": [
+     "BRIAR VILLAGE SEWER UTILITY"
+    ],
+    "edge_m": 0.5
+   },
+   {
+    "county": "Angelina",
+    "apn": "3250-330-001-055-00",
+    "stamp": "NONE",
+    "committed": [],
+    "source": [
+     "BRIAR VILLAGE SEWER UTILITY"
+    ],
+    "edge_m": 0.3
+   }
+  ],
+  "seconds": 107,
+  "scope": "statewide (every indexed county)"
+ }
+}

@@ -35,6 +35,8 @@ import sys, tempfile, threading, time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 APP = os.path.join(ROOT, "platform", "app")
+sys.path.insert(0, os.path.join(ROOT, "platform", "etl"))
+import leadfile                                                    # noqa: E402
 PORT = 8099
 BUDGET_MS = 12000
 
@@ -426,6 +428,28 @@ def _popup_checks(chrome: str) -> None:
             check(bool(ibody) and "reso" not in ibody and "avai" not in ibody
                   and "phys" not in ibody and "liab" not in ibody,
                   "the industrial popup shows only its own bars")
+
+            # A compact export (etl/leadfile.py) opened the way a user opens
+            # one: chosen, fetched, gunzipped and expanded by the page — then
+            # compared with what the Python reader makes of the same file.
+            lpath = os.path.join(APP, "leads.json")
+            v2 = []
+            if os.path.exists(lpath):
+                with open(lpath, encoding="utf-8") as fh:
+                    v2 = [e for e in json.load(fh) if (e.get("file") or "").endswith(leadfile.V2)
+                          and os.path.exists(os.path.join(APP, e["file"]))]
+            if not v2:
+                print("  --    no compact lead export on disk; the browser's read of one not checked")
+            else:
+                e = min(v2, key=lambda e: e.get("count") or 0)
+                want = leadfile.load(os.path.join(APP, e["file"]))["features"]
+                got, gerr = ev("(async () => { await show(" + json.dumps(e["key"]) + "); return {n: features.length,"
+                               " first: features[0] ? features[0].properties : null}; })()")
+                check(bool(got) and got["n"] == len(want),
+                      f"the compact export {e['file']} opens in the browser with all {len(want)} features"
+                      + ("" if got else f" — {gerr}"))
+                check(bool(got) and bool(want) and got["first"] == want[0]["properties"],
+                      "...and its first feature's properties equal the Python reader's, key for key")
     finally:
         if proc:
             proc.terminate()
@@ -587,15 +611,23 @@ def main() -> None:
         if not m:
             continue
         claimed = int(m.group(1).replace(",", ""))
-        for cand in (f"{key}.geojson", f"scored_{key}.geojson"):
-            p = os.path.join(APP, cand)
-            if os.path.exists(p):
-                with open(p, encoding="utf-8") as fh:
-                    actual = len(json.load(fh).get("features", []))
-                if claimed > actual:
-                    over.append(f"{key}: says {claimed}, has {actual}")
-                break
+        # either lead format (etl/leadfile.py), or a scored layer
+        p = leadfile.path_for(APP, key) or leadfile.path_for(APP, f"scored_{key}")
+        if p:
+            actual = len(leadfile.load(p).get("features", []))
+            if claimed > actual:
+                over.append(f"{key}: says {claimed}, has {actual}")
     check(not over, f"no dataset advertises more than it holds ({over[:2]})")
+
+    # A manifest entry that names its file must name one that is there — a
+    # compact export swapped in without its entry, or the reverse, is a 404
+    # on stage.
+    lpath = os.path.join(APP, "leads.json")
+    if os.path.exists(lpath):
+        with open(lpath, encoding="utf-8") as fh:
+            named = [e for e in json.load(fh) if e.get("file")]
+        gone = [e["file"] for e in named if not os.path.exists(os.path.join(APP, e["file"]))]
+        check(not gone, f"every lead entry's named file exists ({len(named)} named; missing {gone[:3]})")
 
     _popup_checks(chrome)
 

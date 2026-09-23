@@ -18,6 +18,7 @@ import argparse, glob, json, os, statistics, sys, time
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT); sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import industrial_sensitivity as isens                                  # noqa: E402
+import leadfile                                                         # noqa: E402
 import lead_clusters as lc                                              # noqa: E402
 APP = os.path.join(ROOT, "platform", "app")
 CAD = os.path.join(ROOT, "cad_local")
@@ -30,8 +31,8 @@ def _med(xs):
 
 def sensitivity_all(limit: int | None = None) -> list[dict]:
     out = []
-    for p in sorted(glob.glob(os.path.join(APP, "leads_industrial_*.geojson")))[:limit]:
-        county = os.path.basename(p)[len("leads_industrial_"):-len(".geojson")]
+    for p in leadfile.paths(APP, "leads_industrial_")[:limit]:
+        county = leadfile.key_of(p)[len("leads_industrial_"):]
         recs = isens.records_from_export(p)
         if len(recs) < 20:
             continue

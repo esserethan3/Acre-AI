@@ -57,7 +57,7 @@ USDA Rural Development was a named, unmodelled program in the incentives
 engine; this wave adds its housing-location screen and the engine's entry now
 points there without claiming the program.
 
-## Wave 2 — integrated (eight sources at *validated*; CDL at the parcel parked)
+## Wave 2 — integrated (eight sources at *validated*; CDL at the parcel for Comal and Kendall, statewide parked)
 
 | Source | Store (size) | Publisher route | Vintage / effective | Join | Units and meaning | Missing means |
 |---|---|---|---|---|---|---|
@@ -78,7 +78,18 @@ Sea level, measured on this host: 4,000 indexed parcels sampled from ten coastal
 
 **Sea-level build note.** `build_slr.py` downloads NOAA's five Texas zips (217 MB together) into RAM scratch (`/dev/shm/acre_raw/slr`, never the repository disk), reads each geodatabase with pyogrio, clips every polygon to 512-pixel tiles and burns the lowest foot per pixel for the connected (`_slr_`) and low-lying (`_low_`) layers, 0–10 ft. Three regions build at once; each writes a resumable part, so an interrupted build restarts where it stopped. Measured 2026-09-23: TX_Central 603 s, TX_North1 1,130 s, TX_North2 864 s, TX_South1 283 s, TX_South2 622 s (about 25 minutes wall-clock with three workers); 234 of 362 tiles hold a mapped pixel and are stored. Re-assembling from the parts writes the same bytes (the gzip header carries no timestamp), so a rebuild is checkable by checksum.
 
+### CDL at the parcel — Comal and Kendall (2026-09-23)
+
+| Source | Store (size) | Publisher route | Vintage | Join | Units and meaning | Missing means |
+|---|---|---|---|---|---|---|
+| USDA NASS Cropland Data Layer, county clips | `data/agriculture/cdl/CDL_2025_48091.tif` (Comal, 3.4 MB) and `CDL_2025_48259.tif` (Kendall, 2.6 MB), `cdl.meta.json` (sha256, shape, pixel counts per class) — `build_cdl_county.py --counties Comal Kendall` | CropScape `GetCDLFile` (`nassgeodata.gmu.edu/axis2/services/CDLService/GetCDLFile?year=2025&fips=…`), the clip NASS serves for the county | CDL 2025 (one growing season), 30 m, EPSG:5070; retrieved 2026-09-23 | with a drawn outline cached (`cad_local/outlines/`): the pixels whose centres fall inside it (even-odd rings, so holes are excluded). Otherwise the one pixel under the centroid | class shares of the classified pixels, their approximate acres (1 pixel = 0.222 ac), and the share of the outline's pixels that carry any class | value 0 is background outside the county clip: no data, kept apart from every class and never reported as "no cropland". Another county: the line is absent and the evidence view says "not evaluated — county clips are held for Comal and Kendall only" |
+
+The line is `cropland` in the Commercial section, the memo, the digest and the lead exports (`platform/etl/cropland.py`). Every reading ends with the caveat that a one-season satellite classification is not proof of current planting, yield or agricultural-use appraisal. Read on the three demonstration parcels:
+- 740306006801: Evergreen Forest 70%, Shrubland 21% …, 439 classified pixels ≈ 98 ac against the 100.7 ac outline;
+- 740206013027: Shrubland 88%, Sorghum 6% …, 655 pixels ≈ 146 ac;
+- Kendall 1-0576-0003-0020: Shrubland 91% …, 667 pixels ≈ 148 ac against 150.4 ac.
+
 ### Parked in this wave
 
-* **CDL at the parcel.** The Cropland Data Layer's county statistics are integrated; reading the class under a parcel needs the Texas CDL raster (30 m, statewide) on disk or a stamping pass over the county files — the first does not fit this host's free disk (about 200 MB), the second is a corpus rewrite this contract excludes. Unblock: disk headroom for the clipped Texas raster, or a planned stamping pass.
+* **CDL at the parcel, statewide.** Two counties are integrated at the parcel (below). Statewide is still parked, and nothing here is a corpus rewrite. County clips average about 3 MB, so all 254 would be roughly 0.8 GB of repository data. That is not possible on this host's ~0.5 GB free disk. Unblock: disk headroom, or a decision to fetch clips per county on demand.
 * **NOAA map-service route for sea-level rise** (tried first and abandoned): the "Low-lying Areas" layer exported as a blanket over ground well above the level at every scale tried, and the depth raster does not draw through `export`; the bulk vectors above are the route used.

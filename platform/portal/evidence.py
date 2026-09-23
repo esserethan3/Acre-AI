@@ -98,6 +98,12 @@ SOURCES: dict[str, dict] = {
                     "url": "https://www.nass.usda.gov/AgCensus/", "store": "data/market/ag_county_tx.json.gz", "scope": "the parcel's county",
                     "transform": "NASS's published county figures restated (withheld cells kept as their codes); CDL class acres grouped (developed, forest, wetlands) and shared out of the county total",
                     "limitation": "county statistics: the value of land and buildings is what operators reported, averaged over every farm — never an appraisal or comparable; the CDL is a 30 m classification, not a survey; not on the price card"},
+    "cropland": {"domain": "market", "publisher": "USDA National Agricultural Statistics Service (Cropland Data Layer)",
+                 "title": "Cropland Data Layer county clips (CropScape GetCDLFile), 30 m, EPSG:5070",
+                 "url": "https://nassgeodata.gmu.edu/CropScape/", "store": "data/agriculture/cdl/cdl.meta.json",
+                 "scope": "the pixels whose centres fall inside the parcel's drawn outline when one is cached, else the one pixel under the centroid — the line says which",
+                 "transform": "the outline reprojected to CONUS Albers and burned onto the county clip (pixel centres, even-odd rings); class names from NASS's county statistics; value 0 (outside the clip) kept apart as no data",
+                 "limitation": "a one-season 30 m satellite classification with NASS's published per-class accuracy — never proof of current planting, yield or agricultural-use appraisal; clips held for a few counties only; not used in any score"},
     "levees": {"domain": "hazard", "publisher": "U.S. Army Corps of Engineers (National Levee Database)", "title": "NLD leveed areas and system routes (public service)",
                "url": "https://levees.sec.usace.army.mil", "store": "data/hazards/levees_tx.json.gz", "scope": "point-in-polygon at the roll centroid; the nearest levee system within 2 mi",
                "transform": "centroid in USACE's leveed-area polygon (generalised ~10 m; within 250 m of an edge is said as near it); straight line to the system route",
@@ -189,6 +195,16 @@ def _value(text: str) -> tuple:
         return None, None
 
 
+def _cdl_counties() -> str:
+    """The counties whose Cropland Data Layer clip is held, named for the not-evaluated record."""
+    try:
+        import cropland                                                   # platform/etl, on the portal's path
+        names = sorted(c.get("name") for c in (cropland.meta().get("counties") or {}).values() if c.get("name"))
+    except ImportError:
+        names = []
+    return " and ".join([", ".join(names[:-1]), names[-1]] if len(names) > 1 else names) or "no county"
+
+
 def _slr_scope(site: dict) -> bool:
     """Is the parcel in one of the coastal counties NOAA's sea-level-rise data map? Elsewhere a
     missing sea-level row is outside the mapping, not a gap, and adds no record."""
@@ -270,6 +286,9 @@ def findings(site: dict, outline: dict | None = None) -> list[dict]:
         if not lines.get(key):
             out.append(_finding(site, key, f"{what} not evaluated for this parcel (the store is not on this host, the centroid is missing, or the county did not match)",
                                 status="unavailable"))
+    if not lines.get("cropland"):
+        out.append(_finding(site, "cropland", f"USDA Cropland Data Layer at the parcel not evaluated — county clips are held for {_cdl_counties()} only",
+                            status="unavailable"))
     if not lines.get("housing_market"):
         out.append(_finding(site, "housing_market", "ACS and FHFA housing figures not evaluated for this parcel (the stores are not on this host, or neither tract nor county matched)",
                             status="unavailable"))

@@ -26,10 +26,11 @@ from sitelines import LINES                                         # noqa: E402
 from pricecard import price_card, load_market                       # noqa: E402
 from personas import fits                                           # noqa: E402
 from export_industrial_leads import screen_bands                    # noqa: E402
+import leadfile                                                     # noqa: E402
 
 ORDER = ("road", "highway", "traffic", "rail", "city", "zoning", "utilities", "fiber", "groundwater", "streams", "wetlands",
          "floodzones", "terrain", "soil", "geology", "landcover", "structures", "wildfire", "severe_weather", "hazard_index", "levees", "sea_level", "radon", "services", "schools", "growth", "project",
-         "environment", "air", "protected", "historic", "mineral_sites", "habitat", "incentives", "incentive_geography", "housing_market", "agriculture", "evacuation", "tax", "deeds", "notes")
+         "environment", "air", "protected", "historic", "mineral_sites", "habitat", "incentives", "incentive_geography", "housing_market", "agriculture", "cropland", "evacuation", "tax", "deeds", "notes")
 CARD_ROWS = ("flood_risk", "terrain", "road_access", "highway_access", "power", "water", "rail", "wetlands", "land_cover",
              "environment", "zoning")
 
@@ -197,12 +198,12 @@ def lead_apns(county: str, kind: str, top: int) -> list[str]:
     order — industrial (leads_industrial_<County>.geojson) or value
     (leads_<County>.geojson); [] when the export is not on disk."""
     stem = "leads_industrial_" if kind == "industrial" else "leads_"
-    cands = [os.path.join(ROOT, "platform", "app", f"{stem}{c}.geojson") for c in (county, county.lower(), county.lower().replace(" ", "_"))]
-    p = next((c for c in cands if os.path.exists(c)), None)     # the exports key the county in lower case
+    app = os.path.join(ROOT, "platform", "app")
+    cands = [leadfile.path_for(app, f"{stem}{c}") for c in (county, county.lower(), county.lower().replace(" ", "_"))]
+    p = next((c for c in cands if c), None)     # the exports key the county in lower case; either format
     if p is None:
         return []
-    with open(p, encoding="utf-8") as fh:
-        feats = json.load(fh).get("features", [])
+    feats = leadfile.load(p).get("features", [])
     feats.sort(key=lambda f: (f.get("properties") or {}).get("rank") or 10 ** 9)
     return [str((f.get("properties") or {}).get("apn")) for f in feats[:top] if (f.get("properties") or {}).get("apn")]
 

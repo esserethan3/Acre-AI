@@ -40,6 +40,7 @@ APP = os.path.join(ROOT, "platform", "app")
 import industrialscore as isc                                          # noqa: E402
 from export_leads import write_manifest, slug                          # noqa: E402
 from sitelines import LINES                                            # noqa: E402
+import leadfile                                                        # noqa: E402
 from pricecard import price_card, price_line, load_market              # noqa: E402
 from personas import fits, fit_line                                     # noqa: E402
 sys.path.insert(0, os.path.join(ROOT, "platform", "bulk"))
@@ -213,9 +214,9 @@ def export(county: str, top_n: int = TOP_N) -> dict | None:
             feats.append(f)
     if not feats:
         return None
-    dest = os.path.join(APP, f"leads_industrial_{slug(county)}.geojson")
-    with open(dest, "w", encoding="utf-8") as fh:
-        json.dump({"type": "FeatureCollection", "features": feats}, fh)
+    # compact, atomic, and proven equal to these features before it replaces anything
+    w = leadfile.write(APP, f"leads_industrial_{slug(county)}", {"type": "FeatureCollection", "features": feats})
+    dest = w["path"]
     lo = min(f["properties"]["score"] for f in feats)
     hi = max(f["properties"]["score"] for f in feats)
     mix: dict = {}
@@ -226,9 +227,13 @@ def export(county: str, top_n: int = TOP_N) -> dict | None:
     geom = "Polygon" if npoly == len(feats) else "Point" if npoly == 0 else "Mixed"
     measured = {k: v / n_scored for k, v in n_meas.items()}
     print(f"  {county}: {len(feats):,} of {len(ranked):,} scored -> "
-          f"{os.path.basename(dest)}  (score {lo:.0f}–{hi:.0f}, {npoly:,} with "
+          f"{os.path.basename(dest)} ({w['bytes'] / 1e6:.2f} MB)  (score {lo:.0f}–{hi:.0f}, {npoly:,} with "
           f"boundaries)  " + " ".join(f"{k}:{v}" for k, v in sorted(mix.items())))
-    return manifest_entry(county, len(feats), len(ranked), lo, hi, mix, geom, measured)
+    entry = manifest_entry(county, len(feats), len(ranked), lo, hi, mix, geom, measured)
+    entry.update(file=os.path.basename(dest), format=leadfile.FORMAT,
+                 **leadfile.freshness({"parcel_file": src,
+                                       "value_screen": os.path.join(ROOT, "cad_local", f"{county}.value_screen.json")}))
+    return entry
 
 
 def main() -> None:

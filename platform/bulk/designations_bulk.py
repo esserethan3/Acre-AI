@@ -165,12 +165,16 @@ def groundwater(gcd_hits: list, aq_hits: list, ed_hits: list, pgma_hits: list, l
     out["parcel.gcd"] = " / ".join(names) if names else "NONE"
     aq = sorted({str(h.get("AQ_NAME") or "").strip().title() for h in aq_hits} - {""})
     out["parcel.major_aquifer"] = " / ".join(aq) if aq else "NONE"
+    # Every zone and PGMA the point is in, never the alphabetically first of them: TCEQ's
+    # Edwards zones do not overlap in the source, but a layer simplified at 60 m made 186
+    # centroids fall in two at once (measured 2026-09-23, precision_audit.py), and picking
+    # one silently hid the conflict. Two names on the stamp is the honest answer.
     ed = sorted({str(h.get("TYPE") or "").strip() for h in ed_hits} - {""})
     if ed:
-        out["parcel.edwards_zone"] = ed[0]
+        out["parcel.edwards_zone"] = " / ".join(ed)
     pg = sorted({str(h.get("PGMA_SHORT") or h.get("PGMA_NAME") or "").strip() for h in pgma_hits} - {""})
     if pg:
-        out["parcel.pgma"] = pg[0]
+        out["parcel.pgma"] = " / ".join(pg)
     if lcra_hits:
         out["parcel.lcra_wqz"] = True
     return out

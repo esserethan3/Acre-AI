@@ -32,6 +32,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 APP = os.path.join(ROOT, "platform", "app")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sitelines import LINES                                              # noqa: E402
+import leadfile                                                          # noqa: E402
 from pricecard import price_card, price_line, load_market                # noqa: E402
 from personas import fit, fit_line                                       # noqa: E402
 
@@ -600,6 +601,7 @@ def feature(t: dict, rank: int, vet: dict | None = None,
         props["incentive_geography"] = LINES["incentive_geography"](site)
         props["housing_market"] = LINES["housing_market"](site)
         props["agriculture"] = LINES["agriculture"](site)
+        props["cropland"] = LINES["cropland"](site)
         props["air"] = LINES["air"](site)
         props["protected"] = LINES["protected"](site)
         props["historic"] = LINES["historic"](site)
@@ -738,11 +740,13 @@ def export(county: str) -> dict | None:
         if f:
             feats.append(f)
     fc = {"type": "FeatureCollection", "features": feats}
-    dest = os.path.join(APP, f"leads_{slug(county)}.geojson")
-    with open(dest, "w", encoding="utf-8") as fh:
-        json.dump(fc, fh)
+    key = f"leads_{slug(county)}"
+    w = leadfile.write(APP, key, fc)               # compact, atomic, proven equal before it replaces anything
     entry = manifest_entry(county, screen, len(feats))
-    print(f"  {county}: {len(feats):,} leads -> {os.path.basename(dest)}")
+    entry.update(file=os.path.basename(w["path"]), format=leadfile.FORMAT,
+                 **leadfile.freshness({"value_screen": src, "vet": vet_path, "tcad_refine": ref_path}))
+    print(f"  {county}: {len(feats):,} leads -> {os.path.basename(w['path'])} "
+          f"({w['bytes'] / 1e6:.2f} MB; {w['plain_bytes'] / 1e6:.1f} MB as plain GeoJSON)")
     return entry
 
 

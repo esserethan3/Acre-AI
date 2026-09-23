@@ -75,6 +75,7 @@ the engine's gates, and puts them on the same map (score = % discount):
 ```bash
 bash platform/bulk/refresh_leads.sh                # the whole chain, one command
 bash platform/bulk/refresh_leads.sh Travis         # ... or one county
+python3 platform/bulk/refresh_exports.py [--skip C ...] [--export-only --counties C ...]   # the same steps plus the industrial export, county by county in one process, resumable (cad_local/export_refresh.json), atomic, memory- and disk-guarded; exports written compact (etl/leadfile.py)
 
 # or step by step:
 python3 platform/bulk/value_screen.py --all        # mispricing screen
@@ -107,6 +108,8 @@ python3 platform/bulk/county_repair.py --apply       # stamp the verdict onto th
 python3 platform/bulk/roll_diff.py --all --recount   # re-derive the within-a-mile roll fields with the shells left out (no download)
 python3 platform/bulk/build_overlays.py <src_dir>   # agency boundary shapefiles → data/overlays/*.geojson (the generic converter)
 python3 platform/bulk/build_ccn.py <src_dir>        # PUC water and sewer CCN service areas → ccn_water/ccn_sewer.geojson (ccn_bulk stamps them)
+python3 platform/bulk/build_edwards_zones.py [--from saved.geojson]   # TCEQ's regulatory Edwards Aquifer zones (EdwardsViewer_PRD layer 9) at the source's own precision → edwards_zones.geojson (the designations pass stamps them)
+python3 platform/bulk/precision_audit.py RAW_DIR [--layers ...] [--counties ...]   # every indexed centroid against a layer's committed polygons AND its source geometry: membership changes, edge distance in metres (EPSG:3083), source-version check, stamp check → cad_local/precision_audit.json
 python3 platform/bulk/build_districts.py            # every Texas water and utility district, fourteen kinds, as one overlay
 python3 platform/bulk/build_lake_bands.py <src_dir> # the reservoir bands where a river authority, not the county, permits septic
 python3 platform/bulk/build_facilities.py           # rail, airports, military land
@@ -154,6 +157,7 @@ python3 platform/bulk/build_usda_rd.py              # USDA RD single/multi-famil
 python3 platform/bulk/build_fhfa_hpi.py [--raw DIR]  # FHFA annual HPI (developmental, NSA) for Texas 2020 tracts and counties → data/market/fhfa_hpi_tx.json.gz; the housing_market line — an area index, never a valuation
 python3 platform/bulk/build_hud_fmr.py               # HUD FY2026 Fair Market Rents by county (FMR area found at a point inside each county) and Small Area FMRs by ZCTA polygon → data/market/hud_fmr_tx.json.gz; on the housing_market line — payment standards, never a market rent
 python3 platform/bulk/build_ag_county.py             # USDA NASS Census of Agriculture 2022 and 2017 county rows (Quick Stats bulk files, no key; downloaded to $ACRE_RAW) and CropScape CDL county class acres → data/market/ag_county_tx.json.gz; the agriculture line — county statistics, never a parcel value
+python3 platform/bulk/build_cdl_county.py --counties Comal Kendall [--year 2025]   # the USDA NASS Cropland Data Layer clipped to a county (CropScape GetCDLFile, 30 m, EPSG:5070) → data/agriculture/cdl/; the cropland line — the pixels inside a cached outline, else the one pixel under the centroid; value 0 is no data
 python3 platform/bulk/build_levees.py                # USACE National Levee Database (public service) leveed areas and system routes naming Texas → data/hazards/levees_tx.json.gz; the levees line
 python3 platform/bulk/build_slr.py [--raw DIR] [--workers N]   # NOAA OCM sea-level-rise vectors for the five Texas coastal geographies (0-10 ft), rasterised at 1 arc-second in RAM scratch → data/hazards/slr_tx.json.gz; the sea_level line (22 coastal counties)
 python3 platform/bulk/build_evacuation.py            # TxDOT hurricane evacuation routes (TRF_GIS_TXDOT feature service) → data/hazards/evacuation_routes_tx.json.gz; the evacuation line

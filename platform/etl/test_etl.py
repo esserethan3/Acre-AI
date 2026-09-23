@@ -2042,10 +2042,134 @@ for probe in ("../cad_local/delta.md", "../cad_local/lead_history.json"):
                         cwd=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))).returncode
     check(rc == 0, f"{probe.split('/')[-1]} is gitignored (StratMap-derived — never committed)")
 
-for probe in ("app/leads.json", "app/leads_testville.geojson"):
+for probe in ("app/leads.json", "app/leads_testville.geojson", "app/leads_testville.geojson.gz",
+              "app/.leads_testville.geojson.gz.partial"):
     rc = subprocess.run(["git", "check-ignore", "-q", probe],
                         cwd=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))).returncode
     check(rc == 0, f"{probe} is gitignored (StratMap-derived — never committed)")
+
+print()
+print("compact lead exports (leadfile)")
+
+import leadfile                                                        # noqa: E402
+import gzip as _gz_lf, tempfile as _tf_lf                              # noqa: E402
+
+_lf_fc = {"type": "FeatureCollection", "features": [
+    {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-98.1, 29.7]},
+     "properties": {"rank": 1, "score": 71.5, "apn": "A-1", "drought": "D2 — severe drought · 12 wk",
+                    "groundwater": "Comal Trinity GCD — Trinity aquifer", "mixed": "text",
+                    "power": "138 kV line 1.2 km — HIFLD", "tags": ["a", "b"]}},
+    {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-98.2, 29.8]},
+     "properties": {"rank": 2, "score": 64.0, "apn": "A-2", "drought": "D2 — severe drought · 12 wk",
+                    "groundwater": "no groundwater district at the parcel's centroid", "mixed": 4,
+                    "power": "69 kV line 300 m — HIFLD"}},
+    {"type": "Feature", "geometry": {"type": "Point", "coordinates": [-98.3, 29.9]},
+     "properties": {"rank": 3, "score": 64.0, "apn": "A-3", "drought": "D2 — severe drought · 12 wk",
+                    "groundwater": "Comal Trinity GCD — Trinity aquifer", "power": "none within 5 km — HIFLD",
+                    "café": "ünïcode ✓"}}]}
+_lf_c = leadfile.compact(_lf_fc)
+check(sorted(_lf_c["shared"]) == ["drought", "groundwater"],
+      "only string keys whose values repeat are shared (drought, groundwater); one-off strings, "
+      "numbers and a key that is sometimes a number stay inline")
+check(_lf_c["features"][0]["properties"]["drought"] == 0 and _lf_c["features"][2]["properties"]["groundwater"] == 0
+      and _lf_c["shared"]["groundwater"][1].startswith("no groundwater district"),
+      "a shared value is its position in the key's table, first appearance first")
+check(leadfile.expand(json.loads(json.dumps(_lf_c)))["features"] == _lf_fc["features"],
+      "expanded, the compact document is the original features, property for property")
+check(leadfile.encode(_lf_fc) == leadfile.encode(json.loads(json.dumps(_lf_fc))) and leadfile.encode(_lf_fc)[:2] == b"\x1f\x8b",
+      "the compact file is gzip and the same export writes the same bytes")
+with _tf_lf.TemporaryDirectory() as _d:
+    with open(os.path.join(_d, "leads_testville.geojson"), "w") as _fh:
+        json.dump(_lf_fc, _fh)
+    check(leadfile.load(os.path.join(_d, "leads_testville.geojson"))["features"] == _lf_fc["features"],
+          "a plain (v1) export reads through the same loader unchanged")
+    _w = leadfile.write(_d, "leads_testville", _lf_fc)
+    check(os.path.basename(_w["path"]) == "leads_testville.geojson.gz" and _w["features"] == 3
+          and not os.path.exists(os.path.join(_d, "leads_testville.geojson")),
+          "write puts the compact file in place and removes the plain one it supersedes")
+    check(leadfile.load(_w["path"])["features"] == _lf_fc["features"] and "shared" not in leadfile.load(_w["path"]),
+          "the written file reads back as plain GeoJSON features")
+    check(not [f for f in os.listdir(_d) if f.endswith(".partial")], "no temp file is left behind")
+    with open(os.path.join(_d, "leads_industrial_testville.geojson"), "w") as _fh:
+        json.dump(_lf_fc, _fh)
+    check([leadfile.key_of(x) for x in leadfile.paths(_d)] == ["leads_industrial_testville", "leads_testville"]
+          and leadfile.paths(_d, "leads_industrial_")[0].endswith(".geojson"),
+          "paths lists one file per dataset across both formats, by key")
+    # a compact file that does not read back equal is never renamed into place
+    with open(os.path.join(_d, "leads_other.geojson"), "w") as _fh:
+        json.dump(_lf_fc, _fh)
+    _orig_load = leadfile.load
+    leadfile.load = lambda path: {"features": []}
+    try:
+        leadfile.write(_d, "leads_other", _lf_fc)
+        _refused = False
+    except ValueError:
+        _refused = True
+    finally:
+        leadfile.load = _orig_load
+    check(_refused and not os.path.exists(os.path.join(_d, "leads_other.geojson.gz"))
+          and os.path.exists(os.path.join(_d, "leads_other.geojson"))
+          and not [f for f in os.listdir(_d) if f.endswith(".partial")],
+          "a compact file that does not read back equal is refused: nothing replaced, the plain file kept, no temp left")
+    _fr = leadfile.freshness({"value_screen": _w["path"], "vet": os.path.join(_d, "absent.json")})
+    check(_re.match(r"\d{4}-\d\d-\d\d \d\d:\d\d$", _fr["built"]) is not None
+          and _fr["inputs"]["vet"] is None and _fr["inputs"]["value_screen"] is not None,
+          "freshness records the build minute and each input's last write, None for an absent input")
+
+print()
+print("cropland: the Cropland Data Layer at a parcel (cropland.py)")
+
+import cropland as _cl                                                  # noqa: E402
+import numpy as _np_cl                                                  # noqa: E402
+with _tf_lf.TemporaryDirectory() as _d:
+    import rasterio as _rio
+    from rasterio.transform import from_origin as _from_origin
+    from pyproj import Transformer as _Tr
+    # a 4 x 4 clip in CONUS Albers around a known point: background (0) on the top row,
+    # Shrubland (152) and Sorghum (4) below it
+    _x0, _y0 = _Tr.from_crs(4326, 5070, always_xy=True).transform(-98.30, 29.80)
+    _ox, _oy = _x0 - 60, _y0 + 60
+    _band = _np_cl.array([[0, 0, 0, 0], [152, 152, 152, 4], [152, 152, 4, 4], [152, 152, 152, 152]], dtype=_np_cl.uint8)
+    with _rio.open(os.path.join(_d, "CDL_2025_99999.tif"), "w", driver="GTiff", width=4, height=4, count=1, dtype="uint8",
+                   crs="EPSG:5070", transform=_from_origin(_ox, _oy, 30, 30)) as _w:
+        _w.write(_band, 1)
+    _save = (_cl.CDL, _cl._meta, dict(_cl._open), _cl.OUTLINES)
+    _cl.CDL, _cl._meta, _cl.OUTLINES = _d, {"counties": {"99999": {"name": "Testville", "year": 2025, "file": "CDL_2025_99999.tif"}},
+                                            "class_names": {"152": "Shrubland", "4": "Sorghum"}}, os.path.join(_d, "outlines")
+    _cl._open.clear()
+    try:
+        _inv = _Tr.from_crs(5070, 4326, always_xy=True)
+        _lon, _lat = _inv.transform(_ox + 45, _oy - 45)            # centre of the pixel at row 1, col 1: Shrubland
+        _p = _cl.point_sample("Testville County", _lon, _lat)
+        check(_p == {"year": 2025, "code": 152, "name": "Shrubland", "nodata": False},
+              "a centroid reads the ONE pixel under it and names the class from NASS's own table")
+        _lon0, _lat0 = _inv.transform(_ox + 15, _oy - 15)          # the background row
+        _p0 = _cl.point_sample("Testville", _lon0, _lat0)
+        _c0 = _cl.clause({"parcel.county": "Testville", "location.lon": _lon0, "location.lat": _lat0})
+        check(_p0["nodata"] and _p0["code"] == 0 and "no data" in _c0 and "not the same as no cropland" in _c0,
+              "value 0 is no data, said so, and never read as 'no cropland' or as a non-crop class")
+        _c1 = _cl.clause({"parcel.county": "Testville", "location.lon": _lon, "location.lat": _lat})
+        check("Shrubland at the centroid" in _c1 and "ONE 30 m pixel" in _c1 and "not the parcel's crop mix" in _c1
+              and "Cropland Data Layer 2025, 30 m" in _c1 and "not proof of current planting" in _c1,
+              "without an outline the line is a one-pixel sample, labelled so, with source, year, resolution and caveat")
+        # an outline over the whole clip: 16 pixel centres, 4 of them background
+        _ring = [list(_inv.transform(x, y)) for x, y in ((_ox, _oy), (_ox + 120, _oy), (_ox + 120, _oy - 120), (_ox, _oy - 120), (_ox, _oy))]
+        _s = _cl.area_summary("Testville", [_ring])
+        check(_s["pixels"] == 16 and _s["valid"] == 12 and [c["code"] for c in _s["classes"]] == [152, 4]
+              and abs(_s["classes"][0]["share"] - 9 / 12) < 1e-9,
+              "an outline counts pixel centres inside it; shares are of CLASSIFIED pixels, the background kept out of them")
+        os.makedirs(os.path.join(_d, "outlines", "Testville"))
+        with open(os.path.join(_d, "outlines", "Testville", "T-1.json"), "w") as _fh:
+            json.dump({"rings": [_ring]}, _fh)
+        _c2 = _cl.clause({"parcel.county": "Testville", "apn": "T-1", "location.lon": _lon, "location.lat": _lat})
+        check("pixel centres inside the drawn outline" in _c2 and "Shrubland 75%" in _c2 and "Sorghum 25%" in _c2
+              and "of 12 classified pixels" in _c2 and "75% of the outline's pixels carry a class" in _c2,
+              "with a cached outline the line is an area summary with its valid-data fraction")
+        check(_cl.clause({"parcel.county": "Travis", "location.lon": -97.7, "location.lat": 30.3}) is None,
+              "a county with no clip has no cropland line — absent, not 'no cropland'")
+    finally:
+        _cl.CDL, _cl._meta, _cl.OUTLINES = _save[0], _save[1], _save[3]
+        _cl._open.clear(); _cl._open.update(_save[2])
 
 print()
 print("energy leads export (product #2)")
@@ -3149,6 +3273,14 @@ check(_gw["parcel.gcd"] == "Hill Country UWCD" and _gw["parcel.major_aquifer"] =
       "district, aquifers (sorted, title case), Edwards zone and PGMA stamp")
 check(_ib3.groundwater([], [], [], []) == {"parcel.gcd": "NONE", "parcel.major_aquifer": "NONE"},
       "checked and outside: NONE for the district and the aquifer, nothing for the zones")
+# Two zones at one point is a conflict to show, not a tie to break: the 60 m simplified Edwards
+# layer put 186 centroids in two zones at once (precision_audit, 2026-09-23) and the stamp kept
+# the alphabetically first. Both are stamped now.
+_gw2 = _ib3.groundwater([], [], [{"TYPE": "Edwards Aquifer Recharge Zone"}, {"TYPE": "Edwards Aquifer Contributing Zone"}],
+                        [{"PGMA_SHORT": "Hill Country PGMA"}, {"PGMA_SHORT": "Hill Country PGMA"}])
+check(_gw2["parcel.edwards_zone"] == "Edwards Aquifer Contributing Zone / Edwards Aquifer Recharge Zone"
+      and _gw2["parcel.pgma"] == "Hill Country PGMA",
+      "a point in two Edwards zones is stamped with both, never the first alone; a repeated name is one")
 check(_ib3.groundwater([], [], [], [], [{"NAME": "LCRA Water Quality Zone"}]).get("parcel.lcra_wqz") is True
       and "LCRA permit" in _sl.groundwater_line({"parcel.gcd": "NONE", "parcel.major_aquifer": "NONE", "parcel.lcra_wqz": True}),
       "the LCRA Water Quality Zone is stamped and said")

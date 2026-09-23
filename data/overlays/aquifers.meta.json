@@ -3,7 +3,7 @@
  "source_url": "https://www.twdb.texas.gov/mapping/gisdata/doc/major_aquifers.zip",
  "vintage": "TWDB published major-aquifer delineation (undated file; stable geology)",
  "note": "AQ_NAME values: TRINITY, EDWARDS, EDWARDS-TRINITY, CARRIZO, etc. Feeds parcel.over_trinity_or_edwards. Aquifer OUTCROP/subcrop boundaries move only when TWDB remaps them \u2014 treat as slow-moving, not static.",
- "retrieved": "2026-08-26",
- "features": 134,
- "simplify_tolerance_m": 200
+ "retrieved": "2026-09-23",
+ "features": 139,
+ "simplify_tolerance_m": 0
 }

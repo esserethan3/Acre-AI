@@ -37,6 +37,7 @@ sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cadio                                                       # noqa: E402
 from landoverlay import Overlays                                   # noqa: E402
+from polytree import PolyTree                                     # noqa: E402
 
 
 CCN_FIELDS = ("parcel.water_ccn", "parcel.water_ccn_no", "parcel.sewer_ccn", "parcel.sewer_ccn_no")
@@ -44,16 +45,23 @@ CCN_FIELDS = ("parcel.water_ccn", "parcel.water_ccn_no", "parcel.sewer_ccn", "pa
 
 def stamp(path: str, ov: Overlays) -> dict:
     data, st = cadio.read_lite(path, ("location.lat", "location.lon") + CCN_FIELDS)   # streamed: a giant stays under a gigabyte
+    recs = [r for r in data.values() if isinstance(r, dict)
+            and r.get("location.lat") is not None and r.get("location.lon") is not None]
+    # The shared bulk tree (polytree.py), as the designations pass uses: the CCN layers are
+    # held at the PUC's own precision (build_ccn.py), and the per-point ring walk this pass
+    # used to do grows with every vertex. Every CCN covering the point, as before.
+    trees, hits_all = {}, {}
+    if recs:
+        lons = [r["location.lon"] for r in recs]; lats = [r["location.lat"] for r in recs]
+        bb = (min(lons), min(lats), max(lons), max(lats))
+        for kind in ("water", "sewer"):
+            trees[kind] = PolyTree(ov._layer(f"ccn_{kind}").get("features", []), bbox=bb)
+            hits_all[kind] = trees[kind].all_many(lons, lats)
     n = w = s = 0
-    for rec in data.values():
-        if not isinstance(rec, dict):
-            continue
-        la, lo = rec.get("location.lat"), rec.get("location.lon")
-        if la is None or lo is None:
-            continue
+    for i, rec in enumerate(recs):
         n += 1
         for kind in ("water", "sewer"):
-            hits = ov.hits(la, lo, f"ccn_{kind}")
+            hits = hits_all[kind][i]
             names = sorted({str(h.get("UTILITY") or "").strip() for h in hits if h.get("UTILITY")})
             nos = sorted({str(h.get("CCN_NO") or "").strip() for h in hits if h.get("CCN_NO")})
             rec[f"parcel.{kind}_ccn"] = " | ".join(names) if names else "NONE"

@@ -61,9 +61,10 @@ enforced on every route and covered by a tenancy test suite; scrypt passwords wi
 tokens with expiry and a sessions page; share links that are unguessable tokens an admin can revoke; an
 audit log. The security review is in `platform/docs/portal-security.md`.
 
-**"Why does the first parcel take twenty seconds?"** The first site page of a fresh process loads the water
-stores into memory; every later parcel takes one to three seconds. The runbook says to open one parcel before
-the room fills.
+**"Why was the first parcel slow?"** A fresh process loads the water stores into memory. Since the
+2026-09-23 warm-up change, the portal reports ready only once they are loaded. The first Comal parcel then
+opens in 1.9–2.5 s and later ones in 0.2–0.4 s (`evidence-register.md` § E). The runbook's warm-up opens each
+demonstration parcel once before the room fills.
 
 **"What is 'Research 0 of 21 verified'?"** The investigation plan lists the questions the engine could not
 answer from public records (21 for the first property). None has yet been put to an authority, so none is

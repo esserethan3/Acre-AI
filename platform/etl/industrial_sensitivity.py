@@ -28,10 +28,11 @@ in the vet and the export, never weights here — a forbidden site cannot
 score "acceptable" by compensation.
 """
 from __future__ import annotations
-import argparse, glob, json, os, random, sys
+import argparse, json, os, random, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)
 import industrialscore as isc                                              # noqa: E402
+import leadfile                                                            # noqa: E402
 
 CLASSES = ((0, 40), (40, 60), (60, 80), (80, 101))
 PERTURB = 0.20
@@ -120,8 +121,7 @@ def analyse(records: list, weights: dict | None = None) -> dict:
 
 def records_from_export(path: str) -> list:
     """Sub-score values from an industrial export's feature properties (i_<sub> keys)."""
-    with open(path, encoding="utf-8") as fh:
-        feats = json.load(fh).get("features", [])
+    feats = leadfile.load(path).get("features", [])
     out = []
     for f in feats:
         p = f.get("properties") or {}
@@ -160,8 +160,8 @@ def main() -> None:
     if a.synthetic:
         report(f"synthetic ({a.synthetic})", analyse(synthetic(a.synthetic)))
         return
-    paths = (sorted(glob.glob(os.path.join(APP, f"leads_industrial_{a.county.lower()}.geojson"))) if a.county
-             else sorted(glob.glob(os.path.join(APP, "leads_industrial_*.geojson"))))   # the export's file names
+    paths = ([p for p in [leadfile.path_for(APP, f"leads_industrial_{a.county.lower()}")] if p] if a.county
+             else leadfile.paths(APP, "leads_industrial_"))   # the export's file names, either format
     if not paths:
         raise SystemExit("no industrial export on disk — run export_industrial_leads first, or --synthetic N")
     for p in paths:

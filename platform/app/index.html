@@ -384,6 +384,7 @@ function openPopup(lngLat, p) {
         ${row('incentive geography', p.incentive_geography)}
         ${row('housing market', p.housing_market)}
         ${row('agriculture (county)', p.agriculture)}
+        ${row('cropland (CDL)', p.cropland)}
         ${row('air quality', p.air)}
         ${row('protected land', p.protected)}
         ${row('National Register', p.historic)}
@@ -503,14 +504,29 @@ async function show(key) {
       (ds.redacted ? 'Owner and assessor values withheld under the source license — scores unaffected. ' : '') +
       (ds.attribution || []).join(' · ') + '</span>';
   }
+  // When this county's export was built, and from what (the inputs' last write
+  // times — not a claim that every source behind them is current). An entry
+  // without a build date says so rather than implying it is current.
+  if (ds.kind === 'leads') {
+    const inp = Object.entries(ds.inputs || {}).filter(([, t]) => t).map(([k, t]) => `${k.replace('_', ' ')} ${t}`);
+    el('note').innerHTML += '<br><span style="color:#8a949a">' +
+      (ds.built ? `Built ${ds.built} UTC` + (inp.length ? ` from ${inp.join(', ')}` : '') + '.'
+                : 'Build date not recorded for this export.') + '</span>';
+  }
   const badge = el('badge');
   badge.textContent = ds.provisional ? 'provisional spec — wide bands' : 'verified county spec';
   badge.className = 'badge ' + (ds.provisional ? 'prov' : 'spec');
   el('kindbadge').hidden = ds.kind !== 'deep';
   el('licbadge').hidden = !ds.redacted;
 
-  const fc = await (await fetch(ds.kind === 'leads'
-      ? `${ds.key}.geojson` : `scored_${ds.key}.geojson`)).json();
+  let fc;
+  try {
+    fc = await readFeatures(await fetch(ds.kind === 'leads'
+        ? (ds.file || `${ds.key}.geojson`) : `scored_${ds.key}.geojson`));
+  } catch (e) {
+    el('note').innerHTML += `<br><b>This dataset could not be opened:</b> ${e.message}`;
+    return;
+  }
   features = fc.features;
   await whenStyleReady();
   ensureLayers();
@@ -546,6 +562,34 @@ async function show(key) {
     (function walk(c) { Array.isArray(c[0]) ? c.forEach(walk) : b.extend(c); })(f.geometry.coordinates);
   });
   if (!b.isEmpty()) map.fitBounds(b, { padding: { top: 40, bottom: 40, left: 340, right: 290 }, maxZoom: 14 });
+}
+
+/* A lead export is plain GeoJSON, or the compact form (etl/leadfile.py): gzip,
+   with each repeated string stored once in `shared` and referenced by position.
+   Either way the map gets the same FeatureCollection. The gzip magic bytes, not
+   the file name, decide — a server that already decoded it hands over JSON. */
+async function readFeatures(resp) {
+  if (!resp.ok) throw new Error(`the file answered ${resp.status}`);
+  const buf = new Uint8Array(await resp.arrayBuffer());
+  let text;
+  if (buf[0] === 0x1f && buf[1] === 0x8b) {
+    if (typeof DecompressionStream === 'undefined')
+      throw new Error('this browser cannot read compressed exports (no DecompressionStream)');
+    const stream = new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'));
+    text = await new Response(stream).text();
+  } else {
+    text = new TextDecoder().decode(buf);
+  }
+  const fc = JSON.parse(text);
+  const shared = fc.shared;
+  if (shared) {
+    for (const f of fc.features) {
+      const p = f.properties;
+      for (const k in shared) if (k in p) p[k] = shared[k][p[k]];
+    }
+    delete fc.shared;
+  }
+  return fc;
 }
 
 async function boot() {

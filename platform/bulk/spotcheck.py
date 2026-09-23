@@ -135,9 +135,11 @@ import argparse, json, os, random, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "platform", "etl"))
 import cadio                                                       # noqa: E402
 import intake_chain as ic                                          # noqa: E402
 from explain_parcel import explain                                 # noqa: E402
+import leadfile                                                    # noqa: E402
 
 
 def finished_counties() -> list[str]:
@@ -928,8 +930,8 @@ def exports(county: str | None, control: str = "Bell") -> int:
         return 1
     leaks, files, feats = [], 0, 0
     for c in counties:
-        paths = [os.path.join(APP, f"leads_{k}{slug(c)}.geojson") for k in LEAD_KINDS]
-        paths = [p for p in paths if os.path.exists(p)]
+        paths = [leadfile.path_for(APP, f"leads_{k}{slug(c)}") for k in LEAD_KINDS]
+        paths = [p for p in paths if p]
         if not paths:
             continue
         # The APNs the exports actually name, so the roll read holds only those.
@@ -937,9 +939,8 @@ def exports(county: str | None, control: str = "Bell") -> int:
         docs: dict = {}
         for path in paths:
             try:
-                with open(path, encoding="utf-8") as fh:
-                    docs[path] = json.load(fh)
-            except (OSError, ValueError) as e:
+                docs[path] = leadfile.load(path)
+            except (OSError, ValueError, EOFError) as e:
                 print(f"{os.path.basename(path)}: unreadable ({type(e).__name__} {e})")
                 continue
             for ft in docs[path].get("features") or []:

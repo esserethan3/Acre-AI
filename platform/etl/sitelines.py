@@ -115,6 +115,7 @@ import programgeo                                                           # no
 import market as housingmarket                                             # noqa: E402
 import levees                                                              # noqa: E402
 import heritage                                                            # noqa: E402
+import cropland                                                            # noqa: E402
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "bulk"))
 try:
     from roads_bulk import ROAD_SYS                                        # noqa: E402
@@ -3302,6 +3303,17 @@ def agriculture_line(r: dict) -> str | None:
     return housingmarket.ag_clause(r.get("parcel.county"))
 
 
+def cropland_line(r: dict) -> str | None:
+    """The USDA NASS Cropland Data Layer at the parcel (cropland.py over
+    data/agriculture/cdl/, county clips held for Comal and Kendall): the class
+    mix of the 30 m pixels inside the drawn outline when the portal has cached
+    one (cad_local/outlines, keyed by apn), else the class of the one pixel
+    under location.lat, location.lon, said to be one pixel. No clip for the
+    county, no line. A one-season classification — never proof of current
+    planting, yield or agricultural-use appraisal; not used in any score."""
+    return cropland.clause(r)
+
+
 LINES = {
     "utilities": utilities_line,
     "road": road_line,
@@ -3332,6 +3344,7 @@ LINES = {
     "incentive_geography": incentive_geography_line,
     "housing_market": housing_market_line,
     "agriculture": agriculture_line,
+    "cropland": cropland_line,
     "air": air_line,
     "protected": protected_line,
     "historic": historic_line,

@@ -108,11 +108,13 @@ Steps 1–3 as above, then:
 | Run the demonstration search | Comal 740306006801 first, 76 LIKELY GO | ≤ 5 s | | |
 | Open each of the three properties | hero and "What decides this" visible; Kendall lists its two named blockers | ≤ 3 s each | | |
 | Open the evidence register on Kendall | "Records disagree": legal 124.6 ac vs roll 150.4 ac | ≤ 5 s | | |
+| On property 1, find the **cropland (CDL)** row in Commercial | "USDA NASS Cropland Data Layer 2025, 30 m" with the class mix and the caveat; a non-Comal/Kendall parcel says "not evaluated" in the evidence view | ≤ 5 s | | |
 | Compare the three | the "What decides this" and "Evidence" rows filled | ≤ 10 s | | |
 | Generate the memo for property 1; set it to *This workspace only*; open the link in a private window | the private window asks to sign in (401 page) | ≤ 15 s | | |
 | Kill the portal and restart it (recovery drill) | back to `parcel_ready` | ≤ 60 s | | |
 | Unplug the network; reload a property | scores and memo unchanged; basemap blank; fonts intact | — | | |
 | Open the fallback pack's newest folder | four PDFs open offline | — | | |
+| Read `answer-sheet.md` aloud once, timing each of the six answers | each answer under 30 s, the numbers match the page | — | | |
 
 Who ran it, when, on which machine, the commit: ______________________
 
@@ -130,6 +132,10 @@ Who ran it, when, on which machine, the commit: ______________________
   authority yet.
 - Share links are unauthenticated by design (unguessable, revocable); the site-page link copied by **Share**
   needs a sign-in.
-- A parcel's district stamp comes from TWDB's district polygons; at a county line a parcel can carry
-  "no district" while the county is inside one (seen at one Kendall parcel near the Comal line). The
-  district's own map decides.
+- Districts, service areas, aquifers and Edwards zones are read at the parcel's centroid: point membership
+  only. That does not mean the whole parcel is inside, and a parcel across a line is not flagged. The layers
+  are the agencies' own geometry, unsimplified since 2026-09-23 (`answer-sheet.md` §3). The Kendall
+  "no district" case (D1) is closed. 35 of the 5,729 earlier district contradictions remain boundary-sensitive
+  and unresolved. The district's own map decides.
+- The cropland line (USDA CDL 2025) is held for Comal and Kendall only. It is a one-season satellite
+  classification, not what is planted now.

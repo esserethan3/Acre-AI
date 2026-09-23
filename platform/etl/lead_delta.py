@@ -26,8 +26,10 @@ sale. Both outputs are gitignored: derived from licensed rows like the rest.
 """
 
 from __future__ import annotations
-import argparse, glob, json, os
+import argparse, json, os
 from datetime import date
+
+import leadfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 APP = os.path.join(ROOT, "platform", "app")
@@ -55,10 +57,9 @@ def diff_leads(prev: dict, cur: dict) -> dict:
 def current_leads() -> dict[str, dict]:
     """{county: {apn: discount}} straight off the exported map layers."""
     out = {}
-    for src in sorted(glob.glob(os.path.join(APP, "leads_*.geojson"))):
-        county = os.path.basename(src)[6:-8].title()
-        with open(src, encoding="utf-8") as fh:
-            feats = json.load(fh)["features"]
+    for src in leadfile.paths(APP):                 # either export format, one file per dataset
+        county = leadfile.key_of(src)[len("leads_"):].title()
+        feats = leadfile.load(src)["features"]
         out[county] = {f["properties"]["apn"]: f["properties"]["score"]
                        for f in feats if f["properties"].get("vet") != "BLOCKED"}
     return out
@@ -71,7 +72,7 @@ def main() -> None:
 
     cur = current_leads()
     if not cur:
-        raise SystemExit("no app/leads_*.geojson — run refresh_leads.sh first")
+        raise SystemExit("no app/leads_*.geojson[.gz] — run refresh_leads.sh first")
     hist = {}
     if os.path.exists(HIST):
         with open(HIST, encoding="utf-8") as fh:

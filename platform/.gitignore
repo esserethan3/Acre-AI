@@ -64,6 +64,9 @@ app/tx/*
 
 # Value-screen lead exports — derived from StratMap parcel attributes, so they
 # stay on the machine that built them, exactly like app/tx/parcels. The app
-# treats a missing leads.json as "no leads yet".
+# treats a missing leads.json as "no leads yet". The compact form
+# (etl/leadfile.py) and its in-flight temp file are the same data.
 app/leads_*.geojson
+app/leads_*.geojson.gz
+app/.leads_*.partial
 app/leads.json

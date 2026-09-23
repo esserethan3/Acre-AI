@@ -77,7 +77,11 @@ LAYERS = {
                  "made independently by 2024-2026 sources, so staleness is corroborating "
                  "rather than load-bearing. Re-pull when TWDB publishes an update."),
     }),
-    "aquifers": ("major_aquifers/NEW_major_aquifers_dd.shp", 200, {
+    # Full precision, as the districts above. At 200 m, measured 2026-09-23 (precision_audit.py):
+    # 22,621 parcels in 179 counties took a different major aquifer (all within 200 m of an edge)
+    # and 5 aquifer polygons simplified to nothing. Aquifers legitimately stack, so a point can
+    # carry two; the designations pass stamps every one.
+    "aquifers": ("major_aquifers/NEW_major_aquifers_dd.shp", 0, {
         "source": "Texas Water Development Board — Major Aquifers",
         "source_url": "https://www.twdb.texas.gov/mapping/gisdata/doc/major_aquifers.zip",
         "vintage": "TWDB published major-aquifer delineation (undated file; stable geology)",
@@ -86,7 +90,8 @@ LAYERS = {
                  "boundaries move only when TWDB remaps them — treat as slow-moving, "
                  "not static."),
     }),
-    "pgma": ("pgmas_DD_NAD83/pgma09_dd83.shp", 100, {
+    # Full precision: at 100 m, 829 parcels in 38 counties changed PGMA (measured 2026-09-23).
+    "pgma": ("pgmas_DD_NAD83/pgma09_dd83.shp", 0, {
         "source": "TCEQ Priority Groundwater Management Areas (via TWDB GIS data page)",
         "source_url": "https://www.twdb.texas.gov/mapping/gisdata/doc/pgmas_DD_NAD83.zip",
         "vintage": "2009",

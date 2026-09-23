@@ -1,0 +1,1324 @@
+{
+ "excluded": "Kendall (re-stamped before the snapshot)",
+ "fields": {
+  "parcel.opportunity_zone": {
+   "null_to_value": 162343,
+   "value_to_other_value": 0,
+   "value_to_null": 0
+  },
+  "parcel.nonattainment": {
+   "null_to_value": 162343,
+   "value_to_other_value": 0,
+   "value_to_null": 0
+  },
+  "parcel.electric_utility": {
+   "null_to_value": 162343,
+   "value_to_other_value": 0,
+   "value_to_null": 0
+  },
+  "parcel.electric_utility_type": {
+   "null_to_value": 162340,
+   "value_to_other_value": 0,
+   "value_to_null": 0
+  },
+  "parcel.protected_area": {
+   "null_to_value": 32913,
+   "value_to_other_value": 4,
+   "value_to_null": 1
+  },
+  "parcel.protected_area_kind": {
+   "null_to_value": 4566,
+   "value_to_other_value": 0,
+   "value_to_null": 0
+  },
+  "parcel.protected_area_type": {
+   "null_to_value": 32913,
+   "value_to_other_value": 0,
+   "value_to_null": 1
+  },
+  "parcel.protected_area_m": {
+   "null_to_value": 28347,
+   "value_to_other_value": 17803,
+   "value_to_null": 1
+  },
+  "parcel.gcd": {
+   "null_to_value": 162343,
+   "value_to_other_value": 5700,
+   "value_to_null": 0
+  },
+  "parcel.major_aquifer": {
+   "null_to_value": 162343,
+   "value_to_other_value": 0,
+   "value_to_null": 0
+  },
+  "parcel.edwards_zone": {
+   "null_to_value": 3110,
+   "value_to_other_value": 0,
+   "value_to_null": 0
+  },
+  "parcel.pgma": {
+   "null_to_value": 29127,
+   "value_to_other_value": 0,
+   "value_to_null": 0
+  },
+  "parcel.lcra_wqz": {
+   "null_to_value": 0,
+   "value_to_other_value": 0,
+   "value_to_null": 0
+  },
+  "parcel.critical_habitat": {
+   "null_to_value": 1006,
+   "value_to_other_value": 0,
+   "value_to_null": 0
+  }
+ },
+ "rows_before": 12432947,
+ "rows_after": 12432947,
+ "rows_joined": 12432947,
+ "gcd_null_before": 164039,
+ "gcd_null_before_now_evaluated": 162343,
+ "gcd_null_now_by_county": [
+  [
+   "Liberty",
+   1145
+  ],
+  [
+   "Rusk",
+   119
+  ],
+  [
+   "Ector",
+   56
+  ],
+  [
+   "Chambers",
+   41
+  ],
+  [
+   "Upton",
+   36
+  ],
+  [
+   "Montague",
+   32
+  ],
+  [
+   "Stonewall",
+   23
+  ],
+  [
+   "Sabine",
+   20
+  ],
+  [
+   "Clay",
+   20
+  ],
+  [
+   "Morris",
+   11
+  ],
+  [
+   "Crockett",
+   11
+  ],
+  [
+   "Gregg",
+   8
+  ],
+  [
+   "Bell",
+   8
+  ],
+  [
+   "Haskell",
+   8
+  ],
+  [
+   "Irion",
+   8
+  ],
+  [
+   "Denton",
+   8
+  ],
+  [
+   "Hunt",
+   8
+  ],
+  [
+   "Cameron",
+   7
+  ],
+  [
+   "Hidalgo",
+   7
+  ],
+  [
+   "Hall",
+   6
+  ],
+  [
+   "Karnes",
+   6
+  ],
+  [
+   "San Patricio",
+   6
+  ],
+  [
+   "Hansford",
+   6
+  ],
+  [
+   "Ward",
+   5
+  ],
+  [
+   "Nolan",
+   5
+  ],
+  [
+   "Refugio",
+   5
+  ],
+  [
+   "Throckmorton",
+   5
+  ],
+  [
+   "Franklin",
+   4
+  ],
+  [
+   "Jack",
+   4
+  ],
+  [
+   "McCulloch",
+   4
+  ],
+  [
+   "Matagorda",
+   4
+  ],
+  [
+   "Loving",
+   4
+  ],
+  [
+   "Palo Pinto",
+   3
+  ],
+  [
+   "King",
+   3
+  ],
+  [
+   "Travis",
+   3
+  ],
+  [
+   "Foard",
+   3
+  ],
+  [
+   "Hopkins",
+   3
+  ],
+  [
+   "Taylor",
+   3
+  ],
+  [
+   "Lynn",
+   3
+  ],
+  [
+   "Johnson",
+   3
+  ],
+  [
+   "Fisher",
+   3
+  ],
+  [
+   "Fort Bend",
+   2
+  ],
+  [
+   "Rains",
+   2
+  ],
+  [
+   "Hardeman",
+   2
+  ],
+  [
+   "San Augustine",
+   2
+  ],
+  [
+   "Wheeler",
+   2
+  ],
+  [
+   "Dickens",
+   2
+  ],
+  [
+   "Grayson",
+   2
+  ],
+  [
+   "Upshur",
+   2
+  ],
+  [
+   "Cottle",
+   1
+  ],
+  [
+   "Leon",
+   1
+  ],
+  [
+   "Dawson",
+   1
+  ],
+  [
+   "Gaines",
+   1
+  ],
+  [
+   "Sterling",
+   1
+  ],
+  [
+   "Martin",
+   1
+  ],
+  [
+   "Collin",
+   1
+  ],
+  [
+   "Reagan",
+   1
+  ],
+  [
+   "Galveston",
+   1
+  ],
+  [
+   "Hutchinson",
+   1
+  ],
+  [
+   "Panola",
+   1
+  ],
+  [
+   "Bowie",
+   1
+  ],
+  [
+   "Jeff Davis",
+   1
+  ]
+ ],
+ "contradictions_5729": {
+  "now_matches_full_precision": 5694,
+  "unchanged": 32,
+  "other": 3
+ },
+ "contradictions_residual_by_county": [
+  [
+   "Denton",
+   5
+  ],
+  [
+   "Hays",
+   5
+  ],
+  [
+   "Brazoria",
+   2
+  ],
+  [
+   "Caldwell",
+   2
+  ],
+  [
+   "Fort Bend",
+   2
+  ],
+  [
+   "Galveston",
+   2
+  ],
+  [
+   "Guadalupe",
+   2
+  ],
+  [
+   "Randall",
+   2
+  ],
+  [
+   "Travis",
+   2
+  ],
+  [
+   "Walker",
+   2
+  ],
+  [
+   "Comal",
+   1
+  ],
+  [
+   "Crockett",
+   1
+  ],
+  [
+   "Dallas",
+   1
+  ],
+  [
+   "Freestone",
+   1
+  ],
+  [
+   "Jasper",
+   1
+  ],
+  [
+   "Menard",
+   1
+  ],
+  [
+   "Panola",
+   1
+  ],
+  [
+   "Tarrant",
+   1
+  ],
+  [
+   "Yoakum",
+   1
+  ]
+ ],
+ "kendall_from_comparison": {
+  "rows_differing_before": 32,
+  "now_match": 32
+ },
+ "gcd_transitions_top": [
+  [
+   "(never stamped)",
+   "NONE",
+   91596
+  ],
+  [
+   "(never stamped)",
+   "Hill Country UWCD",
+   19684
+  ],
+  [
+   "(never stamped)",
+   "Neches & Trinity Valleys GCD",
+   14397
+  ],
+  [
+   "(never stamped)",
+   "High Plains UWCD No.1",
+   5539
+  ],
+  [
+   "(never stamped)",
+   "Harris-Galveston Coastal Subsidence District",
+   5312
+  ],
+  [
+   "(never stamped)",
+   "Southeast Texas GCD",
+   5047
+  ],
+  [
+   "(never stamped)",
+   "Edwards Aquifer Authority",
+   4420
+  ],
+  [
+   "(never stamped)",
+   "Middle Trinity GCD",
+   3043
+  ],
+  [
+   "(never stamped)",
+   "Corpus Christi ASRCD",
+   2842
+  ],
+  [
+   "(never stamped)",
+   "Red River GCD",
+   1615
+  ],
+  [
+   "(never stamped)",
+   "Panola County GCD",
+   1454
+  ],
+  [
+   "(never stamped)",
+   "Upper Trinity GCD",
+   1077
+  ],
+  [
+   "(never stamped)",
+   "Edwards Aquifer Authority / Trinity Glen Rose GCD",
+   1036
+  ],
+  [
+   "(never stamped)",
+   "Southern Trinity GCD",
+   918
+  ],
+  [
+   "(never stamped)",
+   "Brazos Valley GCD",
+   819
+  ],
+  [
+   "North Texas GCD",
+   "NONE",
+   598
+  ],
+  [
+   "(never stamped)",
+   "Edwards Aquifer Authority / Uvalde County UWCD",
+   505
+  ],
+  [
+   "NONE",
+   "Northern Trinity GCD",
+   355
+  ],
+  [
+   "(never stamped)",
+   "Mesa UWCD",
+   340
+  ],
+  [
+   "(never stamped)",
+   "Prairielands GCD",
+   328
+  ],
+  [
+   "(never stamped)",
+   "Duval County GCD",
+   326
+  ],
+  [
+   "(never stamped)",
+   "Brewster County GCD",
+   309
+  ],
+  [
+   "Northern Trinity GCD / Prairielands GCD",
+   "Prairielands GCD",
+   297
+  ],
+  [
+   "Harris-Galveston Coastal Subsidence District",
+   "Fort Bend Subsidence District",
+   243
+  ],
+  [
+   "(never stamped)",
+   "Lower Trinity GCD",
+   235
+  ]
+ ],
+ "gcd_transitions_total": 168043,
+ "gcd_changed_by_county": [
+  [
+   "Liberty",
+   36966
+  ],
+  [
+   "Gillespie",
+   19699
+  ],
+  [
+   "Smith",
+   14900
+  ],
+  [
+   "Henderson",
+   13703
+  ],
+  [
+   "Cameron",
+   9717
+  ],
+  [
+   "Jones",
+   9512
+  ],
+  [
+   "Nueces",
+   8310
+  ],
+  [
+   "Sabine",
+   6129
+  ],
+  [
+   "Bexar",
+   5643
+  ],
+  [
+   "Galveston",
+   5429
+  ],
+  [
+   "Hale",
+   5310
+  ],
+  [
+   "Newton",
+   4958
+  ],
+  [
+   "Comanche",
+   2841
+  ],
+  [
+   "Grayson",
+   1629
+  ],
+  [
+   "Panola",
+   1458
+  ],
+  [
+   "Hidalgo",
+   1213
+  ],
+  [
+   "Kaufman",
+   1146
+  ],
+  [
+   "Parker",
+   1083
+  ],
+  [
+   "Shelby",
+   1046
+  ],
+  [
+   "McLennan",
+   933
+  ],
+  [
+   "Lavaca",
+   852
+  ],
+  [
+   "Robertson",
+   845
+  ],
+  [
+   "Midland",
+   824
+  ],
+  [
+   "Morris",
+   820
+  ],
+  [
+   "Hopkins",
+   734
+  ],
+  [
+   "Hays",
+   702
+  ],
+  [
+   "Dallas",
+   691
+  ],
+  [
+   "Uvalde",
+   542
+  ],
+  [
+   "Johnson",
+   486
+  ],
+  [
+   "Limestone",
+   439
+  ],
+  [
+   "Travis",
+   413
+  ],
+  [
+   "Zapata",
+   387
+  ],
+  [
+   "Red River",
+   373
+  ],
+  [
+   "Tarrant",
+   344
+  ],
+  [
+   "Dawson",
+   340
+  ],
+  [
+   "Ellis",
+   338
+  ],
+  [
+   "Duval",
+   333
+  ],
+  [
+   "Brewster",
+   309
+  ],
+  [
+   "Comal",
+   303
+  ],
+  [
+   "Williamson",
+   299
+  ],
+  [
+   "Mills",
+   276
+  ],
+  [
+   "Hutchinson",
+   272
+  ],
+  [
+   "Marion",
+   263
+  ],
+  [
+   "Fort Bend",
+   258
+  ],
+  [
+   "Guadalupe",
+   253
+  ],
+  [
+   "Hockley",
+   236
+  ],
+  [
+   "Jefferson",
+   228
+  ],
+  [
+   "Bosque",
+   228
+  ],
+  [
+   "Lampasas",
+   223
+  ],
+  [
+   "Medina",
+   202
+  ],
+  [
+   "Taylor",
+   200
+  ],
+  [
+   "Rains",
+   194
+  ],
+  [
+   "Randall",
+   188
+  ],
+  [
+   "Ector",
+   187
+  ],
+  [
+   "Harris",
+   172
+  ],
+  [
+   "San Patricio",
+   139
+  ],
+  [
+   "Brazoria",
+   132
+  ],
+  [
+   "Franklin",
+   124
+  ],
+  [
+   "Young",
+   110
+  ],
+  [
+   "Denton",
+   99
+  ],
+  [
+   "Goliad",
+   95
+  ],
+  [
+   "Bell",
+   94
+  ],
+  [
+   "Caldwell",
+   90
+  ],
+  [
+   "Callahan",
+   83
+  ],
+  [
+   "Willacy",
+   82
+  ],
+  [
+   "Aransas",
+   76
+  ],
+  [
+   "Webb",
+   75
+  ],
+  [
+   "Montgomery",
+   68
+  ],
+  [
+   "Runnels",
+   63
+  ],
+  [
+   "Rusk",
+   61
+  ],
+  [
+   "Waller",
+   59
+  ],
+  [
+   "Jim Wells",
+   53
+  ],
+  [
+   "Collin",
+   50
+  ],
+  [
+   "Freestone",
+   44
+  ],
+  [
+   "Howard",
+   41
+  ],
+  [
+   "Wise",
+   39
+  ],
+  [
+   "Bastrop",
+   38
+  ],
+  [
+   "DeWitt",
+   37
+  ],
+  [
+   "La Salle",
+   36
+  ],
+  [
+   "Blanco",
+   31
+  ],
+  [
+   "Gregg",
+   31
+  ],
+  [
+   "Bee",
+   31
+  ],
+  [
+   "Burnet",
+   29
+  ],
+  [
+   "Real",
+   26
+  ],
+  [
+   "Parmer",
+   26
+  ],
+  [
+   "Hamilton",
+   25
+  ],
+  [
+   "Chambers",
+   21
+  ],
+  [
+   "Coryell",
+   20
+  ],
+  [
+   "Gonzales",
+   19
+  ],
+  [
+   "Walker",
+   19
+  ],
+  [
+   "Tom Green",
+   19
+  ],
+  [
+   "Atascosa",
+   17
+  ],
+  [
+   "Menard",
+   16
+  ],
+  [
+   "Martin",
+   16
+  ],
+  [
+   "Terry",
+   16
+  ],
+  [
+   "Refugio",
+   16
+  ],
+  [
+   "Wharton",
+   15
+  ],
+  [
+   "Hardin",
+   15
+  ],
+  [
+   "Wilson",
+   15
+  ],
+  [
+   "Potter",
+   15
+  ],
+  [
+   "Houston",
+   14
+  ],
+  [
+   "Rockwall",
+   14
+  ],
+  [
+   "Bandera",
+   13
+  ],
+  [
+   "Colorado",
+   13
+  ],
+  [
+   "Jack",
+   13
+  ],
+  [
+   "Reeves",
+   12
+  ],
+  [
+   "Navarro",
+   12
+  ],
+  [
+   "Carson",
+   10
+  ],
+  [
+   "Yoakum",
+   10
+  ],
+  [
+   "Concho",
+   10
+  ],
+  [
+   "Angelina",
+   10
+  ],
+  [
+   "Fayette",
+   10
+  ],
+  [
+   "Llano",
+   9
+  ],
+  [
+   "Hall",
+   9
+  ],
+  [
+   "Madison",
+   8
+  ],
+  [
+   "Kerr",
+   8
+  ],
+  [
+   "Hunt",
+   8
+  ],
+  [
+   "Jeff Davis",
+   8
+  ],
+  [
+   "Cherokee",
+   8
+  ],
+  [
+   "Brown",
+   8
+  ],
+  [
+   "Polk",
+   7
+  ],
+  [
+   "Milam",
+   7
+  ],
+  [
+   "Anderson",
+   6
+  ],
+  [
+   "Grimes",
+   6
+  ],
+  [
+   "Culberson",
+   6
+  ],
+  [
+   "Schleicher",
+   6
+  ],
+  [
+   "Tyler",
+   6
+  ],
+  [
+   "Edwards",
+   6
+  ],
+  [
+   "McMullen",
+   6
+  ],
+  [
+   "Nacogdoches",
+   5
+  ],
+  [
+   "Calhoun",
+   5
+  ],
+  [
+   "Live Oak",
+   5
+  ],
+  [
+   "Hood",
+   5
+  ],
+  [
+   "Erath",
+   5
+  ],
+  [
+   "Jackson",
+   5
+  ],
+  [
+   "Kinney",
+   5
+  ],
+  [
+   "San Jacinto",
+   5
+  ],
+  [
+   "Crockett",
+   5
+  ],
+  [
+   "Austin",
+   5
+  ],
+  [
+   "Jasper",
+   4
+  ],
+  [
+   "Crosby",
+   4
+  ],
+  [
+   "Palo Pinto",
+   4
+  ],
+  [
+   "Ward",
+   4
+  ],
+  [
+   "Frio",
+   4
+  ],
+  [
+   "Sherman",
+   4
+  ],
+  [
+   "Eastland",
+   4
+  ],
+  [
+   "Orange",
+   4
+  ],
+  [
+   "Burleson",
+   4
+  ],
+  [
+   "Crane",
+   4
+  ],
+  [
+   "Karnes",
+   4
+  ],
+  [
+   "Wheeler",
+   4
+  ],
+  [
+   "Falls",
+   3
+  ],
+  [
+   "Nolan",
+   3
+  ],
+  [
+   "Harrison",
+   3
+  ],
+  [
+   "Washington",
+   3
+  ],
+  [
+   "Motley",
+   3
+  ],
+  [
+   "Pecos",
+   3
+  ],
+  [
+   "Bailey",
+   3
+  ],
+  [
+   "Presidio",
+   3
+  ],
+  [
+   "Brazos",
+   2
+  ],
+  [
+   "Mitchell",
+   2
+  ],
+  [
+   "Fannin",
+   2
+  ],
+  [
+   "Trinity",
+   2
+  ],
+  [
+   "Lee",
+   2
+  ],
+  [
+   "Starr",
+   2
+  ],
+  [
+   "Kleberg",
+   2
+  ],
+  [
+   "Stonewall",
+   2
+  ],
+  [
+   "Knox",
+   2
+  ],
+  [
+   "Jim Hogg",
+   2
+  ],
+  [
+   "Gaines",
+   2
+  ],
+  [
+   "Andrews",
+   2
+  ],
+  [
+   "Zavala",
+   2
+  ],
+  [
+   "Armstrong",
+   2
+  ],
+  [
+   "Haskell",
+   2
+  ],
+  [
+   "Cooke",
+   2
+  ],
+  [
+   "Val Verde",
+   2
+  ],
+  [
+   "Coke",
+   2
+  ],
+  [
+   "McCulloch",
+   2
+  ],
+  [
+   "Van Zandt",
+   2
+  ],
+  [
+   "Floyd",
+   1
+  ],
+  [
+   "Loving",
+   1
+  ],
+  [
+   "Hemphill",
+   1
+  ],
+  [
+   "Sterling",
+   1
+  ],
+  [
+   "Brooks",
+   1
+  ],
+  [
+   "Foard",
+   1
+  ],
+  [
+   "Kimble",
+   1
+  ],
+  [
+   "Lamar",
+   1
+  ],
+  [
+   "Victoria",
+   1
+  ],
+  [
+   "Irion",
+   1
+  ],
+  [
+   "San Saba",
+   1
+  ],
+  [
+   "Terrell",
+   1
+  ],
+  [
+   "Matagorda",
+   1
+  ]
+ ],
+ "gcd_unchanged": 12264904,
+ "gcd_state_now": {
+  "evaluated, no district": 4632095,
+  "district": 7827903,
+  "never stamped": 1696
+ },
+ "no_position_now": 1696,
+ "no_position_never_stamped": 1696,
+ "counties_indexed": 253
+}

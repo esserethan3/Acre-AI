@@ -30,8 +30,10 @@ are not in the geojson, so they cannot be here either.
 """
 
 from __future__ import annotations
-import argparse, csv, glob, json, os
+import argparse, csv, json, os
 from datetime import date
+
+import leadfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 APP = os.path.join(ROOT, "platform", "app")
@@ -42,7 +44,7 @@ COLS = ["county", "rank", "apn", "acres", "vpa", "score", "play", "lots",
         "cluster", "held", "recent_buyer", "flags", "legal", "district", "pgma",
         # the intake rows, as the map shows them — one sentence each
         "if_public_water", "utilities", "road", "highway", "streams", "rail", "airport", "city", "zoning",
-        "schools", "services", "soil", "landcover", "wildfire", "severe_weather", "hazard_index", "levees", "sea_level", "radon", "geology", "floodzones", "wetlands", "incentives", "incentive_geography", "housing_market", "agriculture", "air", "protected", "historic", "mineral_sites", "habitat", "evacuation", "groundwater", "traffic", "tax", "project", "growth", "environment", "power", "fiber",
+        "schools", "services", "soil", "landcover", "wildfire", "severe_weather", "hazard_index", "levees", "sea_level", "radon", "geology", "floodzones", "wetlands", "incentives", "incentive_geography", "housing_market", "agriculture", "cropland", "air", "protected", "historic", "mineral_sites", "habitat", "evacuation", "groundwater", "traffic", "tax", "project", "growth", "environment", "power", "fiber",
         "lat", "lon"]
 
 
@@ -111,8 +113,8 @@ def main() -> None:
         manifest = {e["key"]: e for e in json.load(fh)}
 
     all_rows, confirmed = [], []
-    for src in sorted(glob.glob(os.path.join(APP, "leads_*.geojson"))):
-        key = os.path.basename(src)[:-8]
+    for src in leadfile.paths(APP):                 # either export format, one file per dataset
+        key = leadfile.key_of(src)
         entry = manifest.get(key)
         # The energy, solar and industrial products have their own sheets and
         # columns; this digest is the value-lead sheet only.
@@ -121,8 +123,7 @@ def main() -> None:
         if not entry and key.split("_")[1] in ("energy", "solar", "industrial"):
             continue
         county = entry["county"] if entry else key.split("_", 1)[1].title()
-        with open(src, encoding="utf-8") as fh:
-            feats = json.load(fh)["features"]     # already rank-ordered
+        feats = leadfile.load(src)["features"]    # already rank-ordered
         all_rows.append((county, entry, rows_of(county, feats, args.top)))
         # The confirmed set is NOT capped per county: it is the whole point of
         # having spent the live queries, and there are only a few hundred of

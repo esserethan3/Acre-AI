@@ -114,7 +114,7 @@ run_sharded() {   # run_sharded <script> — --county per county, 3-wide then th
 
 echo "== 4. industrial sites, every county"; date -u +%H:%M
 run_sharded $ETL/export_industrial_leads.py
-ls platform/app/leads_industrial_*.geojson 2>/dev/null | wc -l | awk '{print "   industrial datasets: " $1}'
+ls platform/app/leads_industrial_*.geojson platform/app/leads_industrial_*.geojson.gz 2>/dev/null | wc -l | awk '{print "   industrial datasets: " $1}'
 
 echo "== 4b. the lot-strategy maps the manifest already lists, re-scored with the site rows and the floodway gate"
 python3 - <<'PY3' | while read -r c; do python3 $ETL/export_scored.py --county "$c" --from-cad > /dev/null 2>&1 || echo "   FAILED export_scored $c"; done

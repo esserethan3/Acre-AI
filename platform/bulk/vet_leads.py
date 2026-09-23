@@ -273,12 +273,13 @@ def vet_county(county: str, spec: dict, ov: Overlays) -> dict | None:
         out[apn] = {k: v for k, v in out[apn].items() if v is not None}
 
     dest = os.path.join(ROOT, "cad_local", f"{county}.vet.json")
-    with open(dest, "w", encoding="utf-8") as fh:
+    with open(dest + ".tmp", "w", encoding="utf-8") as fh:        # temp and rename: never a half-written vet
         json.dump({"_generated": date.today().isoformat(),
                    "_note": ("Local-only gate vet. CLEAR means every gate that could run "
                              "passed; unknown_gates lists the ones starved of input "
                              "(frontage, FEMA flood) — 'clear so far', not 'clear'."),
                    "parcels": out}, fh)
+    os.replace(dest + ".tmp", dest)
     return {"county": county, **verdicts, "total": len(out)}
 
 

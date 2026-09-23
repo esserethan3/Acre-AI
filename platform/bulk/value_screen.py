@@ -469,9 +469,12 @@ def screen_county(county: str, spec: dict, min_acres: float = 2.0,
         "targets": targets,
         "parcels": out_rows,
     }
+    # Temp file and rename: the portal's price card reads this file, and a run
+    # killed mid-write used to leave it truncated in place.
     dest = os.path.join(ROOT, "cad_local", f"{county}.value_screen.json")
-    with open(dest, "w", encoding="utf-8") as fh:
+    with open(dest + ".tmp", "w", encoding="utf-8") as fh:
         json.dump(result, fh)
+    os.replace(dest + ".tmp", dest)
     return result
 
 

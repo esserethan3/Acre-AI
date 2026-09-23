@@ -729,7 +729,7 @@ SECTION_LINES = {
     "water": ("groundwater", "groundwater_evidence", "aquifer_condition", "usgs_groundwater", "groundwater_planning", "brackish_evidence", "desired_future_conditions", "recoverable_storage", "water_rights", "watermaster", "ccn_release", "water_system", "water_use", "groundwater_pumpage", "entity_pumpage", "water_plan", "streams", "watershed", "gauge", "reservoir", "springs", "drought", "rainfall", "design_storm", "evaporation", "impaired", "water_quality_monitoring", "disposal_wells", "pws_sources", "source_water_protection", "outfalls", "gw_contamination", "groundwater_model", "subsidence", "drillers_reports", "wetlands"),
     "development": ("floodzones", "terrain", "soil", "geology", "landcover", "wildfire", "severe_weather", "hazard_index", "levees", "sea_level", "radon", "protected", "historic", "mineral_sites", "habitat", "environment", "air", "zoning"),
     "transportation": ("road", "highway", "evacuation", "traffic", "rail", "airport"),
-    "commercial": ("growth", "project", "incentives", "incentive_geography", "housing_market", "agriculture", "tax", "deeds", "city", "schools", "services"),
+    "commercial": ("growth", "project", "incentives", "incentive_geography", "housing_market", "agriculture", "cropland", "tax", "deeds", "city", "schools", "services"),
 }
 
 

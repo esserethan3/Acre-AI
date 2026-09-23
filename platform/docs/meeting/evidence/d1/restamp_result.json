@@ -1,0 +1,96 @@
+{
+ "done": [
+  {
+   "county": "Denton",
+   "records": 350175,
+   "stamped": 350167,
+   "index_rows": 350175,
+   "sha_before": "13989fb3e3aafe3c",
+   "sha_after": "2ebc54d190c2ac5c",
+   "seconds": 605
+  },
+  {
+   "county": "Travis",
+   "records": 380875,
+   "stamped": 380872,
+   "index_rows": 380875,
+   "sha_before": "0e9c6acee0543665",
+   "sha_after": "d7620968cbe30e8d",
+   "seconds": 732
+  },
+  {
+   "county": "Fort Bend",
+   "records": 367024,
+   "stamped": 367022,
+   "index_rows": 367024,
+   "sha_before": "369fd57c8ec0aea1",
+   "sha_after": "91e6f29ce8c5515f",
+   "seconds": 708
+  },
+  {
+   "county": "Harris",
+   "records": 536511,
+   "stamped": 536511,
+   "index_rows": 536511,
+   "sha_before": "92f45dc676205855",
+   "sha_after": "ac232ac904928e54",
+   "seconds": 898
+  },
+  {
+   "county": "Montgomery",
+   "records": 316269,
+   "stamped": 316269,
+   "index_rows": 316269,
+   "sha_before": "a6b9e9b8058b25bb",
+   "sha_after": "bdf362fdebd46fc8",
+   "seconds": 624
+  },
+  {
+   "county": "Williamson",
+   "records": 282858,
+   "stamped": 282858,
+   "index_rows": 282858,
+   "sha_before": "5d03a432237e31a9",
+   "sha_after": "eae610897b0da445",
+   "seconds": 558
+  },
+  {
+   "county": "Tarrant",
+   "records": 689838,
+   "stamped": 689838,
+   "index_rows": 689838,
+   "sha_before": "3aea9cd9a8993d01",
+   "sha_after": "b5de0b85023ec8fe",
+   "seconds": 1234
+  },
+  {
+   "county": "Bexar",
+   "records": 708864,
+   "stamped": 708864,
+   "index_rows": 708767,
+   "sha_before": "8237112f83f94732",
+   "sha_after": "2e2a9dd3e6509cfa",
+   "seconds": 1321
+  },
+  {
+   "county": "Collin",
+   "records": 387674,
+   "stamped": 387673,
+   "index_rows": 387674,
+   "sha_before": "2f79121a5a9bcbcf",
+   "sha_after": "ce716aaf738ddf73",
+   "seconds": 720
+  },
+  {
+   "county": "Dallas",
+   "records": 693556,
+   "stamped": 693556,
+   "index_rows": 693556,
+   "sha_before": "82d336e6738f4551",
+   "sha_after": "ea254e1e82d3c403",
+   "seconds": 1122
+  }
+ ],
+ "failed": [],
+ "schema": "37441ce9fd05f960"
+}

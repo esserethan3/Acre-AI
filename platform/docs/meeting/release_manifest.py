@@ -44,12 +44,17 @@ def main() -> None:
     built = None
     try:                                     # the index's own record of when each county was indexed (as make_fallback reads it)
         meta = json.load(open(os.path.join(ROOT, "cad_local", "index", ".meta.json")))
-        built = max(str((c or {}).get("indexed") or "") for c in (meta.get("counties") or {}).values())[:10] or None
+        built = max(str((c or {}).get("indexed") or "") for c in (meta.get("counties") or {}).values())[:16] or None
     except (OSError, ValueError):
         built = None
+    # the index's own record of every county's build (minute, rows, bytes, schema): two releases with the same
+    # commit and store hashes but a re-stamped county differ here, and nowhere else in this manifest
+    meta_path = os.path.join(ROOT, "cad_local", "index", ".meta.json")
+    meta_sha = sha256(meta_path)[:16] if os.path.exists(meta_path) else None
     size = sum(os.path.getsize(p) for p in idx)
     out += [f"- parcel index: {len(idx)} county files, {rows if rows is not None else 'not counted'} rows, "
-            f"{size / 1e9:.2f} GB{f', built {built}' if built else ''}", "",
+            f"{size / 1e9:.2f} GB{f', last county indexed {built}' if built else ''}",
+            f"- index build record: `cad_local/index/.meta.json` sha256 `{meta_sha or 'missing'}`", "",
             "| store | bytes | sha256 |", "|---|---:|---|"]
     seen = set()
     for pat in STORES:

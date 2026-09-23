@@ -376,7 +376,10 @@ else:
 # error. Pin the lead-layer names both sides must agree on.
 print("\npopup contract")
 _doc = open(os.path.join(APP, "index.html"), encoding="utf-8").read()
-_pop = _doc.split("function openPopup", 1)[1].split("setHTML", 1)[1][:6000]
+# the popup body runs from setHTML to the next top-level function — bounded by the
+# code's own structure, not a character count, so adding a row cannot push the
+# rows after it out of view (a fixed 6,000-character window once did)
+_pop = re.split(r"\n(?:async\s+)?function\s", _doc.split("function openPopup", 1)[1].split("setHTML", 1)[1], maxsplit=1)[0]
 _read = set(re.findall(r"\bp\.([a-z_][a-z0-9_]*)", _pop))
 
 _el = open(os.path.join(os.path.dirname(APP), "etl", "export_leads.py"),

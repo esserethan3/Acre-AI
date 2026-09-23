@@ -95,6 +95,8 @@ def _authority(spec: str, o: dict) -> str:
     if k == "sewer_ccn":
         return str(o.get("sewer_ccn")) if _named(o.get("sewer_ccn")) else "the sewer CCN holder or TCEQ (a TPDES permit)"
     if k == "gcd":
+        if o.get("gcd") is None:                  # the district pass never reached this parcel: find out first
+            return "the groundwater district, if any (not evaluated for this parcel), and a hydrogeologist"
         return str(o.get("gcd")) if _named(o.get("gcd")) else "the county (no groundwater district) and a hydrogeologist"
     if k == "city":
         if _named(o.get("in_city")):

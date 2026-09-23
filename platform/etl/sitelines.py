@@ -905,7 +905,7 @@ def groundwater_line(r: dict) -> str | None:
         if _unit:
             bits.append(_unit.lstrip("; "))
     elif gcd:
-        bits.append("no groundwater district — wells under the rule of capture, no permit")
+        bits.append("no groundwater district at the parcel's centroid — wells under the rule of capture, no permit")
     if aq and str(aq).upper() != "NONE":
         bits.append(f"{aq} aquifer")
     elif aq:

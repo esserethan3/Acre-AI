@@ -73,6 +73,15 @@ def _pct(v) -> str:
     return "—" if v is None else f"{100 * v:.0f}%"
 
 
+def _stamp(v, none_text: str) -> str:
+    """A stamped field's three states, kept apart: never read (None) is "not evaluated", read and
+    empty ("NONE") is the row's own words for none, anything else is the value. A parcel the pass
+    never reached must not read as one it found outside every district."""
+    if v is None or str(v).strip() == "":
+        return "not evaluated"
+    return none_text if str(v).strip().upper() == "NONE" else str(v)
+
+
 def _esc(s) -> str:
     return _html.escape("" if s is None else str(s))
 
@@ -649,11 +658,11 @@ def html(site: dict, ws: dict, author: str | None = None, project: dict | None =
              "<h2>1 · Site overview</h2><table>"
              f"<tr><th>Location</th><td>{_esc(site['county'])} County · {o.get('lat') or 0:.5f}, {o.get('lon') or 0:.5f}</td></tr>"
              f"<tr><th>Size</th><td>{o.get('acres') or 0:,.1f} acres ({_esc(o.get('site_class') or '')})</td></tr>"
-             f"<tr><th>Jurisdiction</th><td>city limits: {_esc(o.get('in_city') or 'none')} · ETJ: {_esc(o.get('etj_of') or 'none')} · zoning: {_esc(o.get('zoning') or 'none mapped')}{(' — ' + _esc(o.get('zoning_desc'))) if o.get('zoning_desc') else ''}</td></tr>"
+             f"<tr><th>Jurisdiction</th><td>city limits: {_esc(_stamp(o.get('in_city'), 'none'))} · ETJ: {_esc(_stamp(o.get('etj_of'), 'none'))} · zoning: {_esc(o.get('zoning') or 'none mapped')}{(' — ' + _esc(o.get('zoning_desc'))) if o.get('zoning_desc') else ''}</td></tr>"
              f"<tr><th>Assessed land value</th><td>{_money(o.get('land_value'))} ({_money(o.get('land_value_per_acre'))}/acre)</td></tr>"
              f"<tr><th>Electric utility</th><td>{_esc(o.get('electric_utility') or '—')}</td></tr>"
-             f"<tr><th>Water / sewer CCN</th><td>{_esc(o.get('water_ccn') or 'none')} / {_esc(o.get('sewer_ccn') or 'none')}</td></tr>"
-             f"<tr><th>Aquifer / district</th><td>{_esc(o.get('aquifer') or '—')} / {_esc(o.get('gcd') or 'no groundwater district')}</td></tr>"
+             f"<tr><th>Water / sewer CCN</th><td>{_esc(_stamp(o.get('water_ccn'), 'none'))} / {_esc(_stamp(o.get('sewer_ccn'), 'none'))}</td></tr>"
+             f"<tr><th>Aquifer / district</th><td>{_esc(_stamp(o.get('aquifer'), 'outside every major aquifer'))} / {_esc(_stamp(o.get('gcd'), 'no groundwater district at the centroid'))}</td></tr>"
              f"<tr><th>Development score</th><td>{_esc(ds)}</td></tr></table>",
              _aerial_figure(site) + _outline_lines(site) + _changes_html(site),
              "<h2>2 · Ownership</h2><table>"

@@ -320,6 +320,14 @@ def main() -> None:
           "the memo and its markdown twin print what decides the site above the sections, whatever the weights")
     _tie = A.memo_mod.component_order({"weights": {k: 0.2 for k in A.memo_mod.COMPONENTS}})
     check(_tie == list(A.memo_mod.COMPONENTS), f"equal weights keep the engine's own component order: {_tie}")
+    _st = A.memo_mod._stamp
+    check(_st(None, "none") == "not evaluated" and _st("NONE", "no groundwater district at the centroid") == "no groundwater district at the centroid"
+          and _st("Cow Creek GCD", "x") == "Cow Creek GCD",
+          "a stamped field keeps its three states: never read is 'not evaluated', read and empty is the row's none, else the value")
+    _unst = dict(_site_demo, overview=dict(_site_demo.get("overview") or {}, gcd=None, water_ccn=None))
+    _mu = A.memo_mod.html(_unst, {"name": "Test"})
+    check(("not evaluated" in _mu and "no groundwater district" not in _mu.split("Aquifer / district", 1)[-1][:200]),
+          "a parcel the district pass never reached does not print 'no groundwater district' in the memo overview")
     _idx = open(os.path.join(os.path.dirname(A.__file__), "static", "index.html"), encoding="utf-8").read()
     _ff = c.get("/static/fonts/plex-sans-400.woff2")
     check("googleapis" not in _idx and "gstatic" not in A.CSP and _ff.status_code == 200 and _ff.content[:4] == b"wOF2"

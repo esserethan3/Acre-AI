@@ -143,7 +143,7 @@ t.unref();
 # stops rendering fails here instead of on someone's screen.
 _LEAD = {
     "habitat": "designated critical habitat: Fountain darter (final) — ESA Section 7 consultation with a federal nexus (a 404 permit, federal money), Section 9 take rules without one; time and survey cost, not a bar — USFWS",
-    "groundwater": "no groundwater district — wells under the rule of capture, no permit · Ellenburger-San Saba aquifer — TWDB and TCEQ boundaries; yield is a driller's question",
+    "groundwater": "no groundwater district at the parcel's centroid — wells under the rule of capture, no permit · Ellenburger-San Saba aquifer — TWDB and TCEQ boundaries; yield is a driller's question",
     "protected": "Inks Lake State Park (state park) 640 m away — public land next door — PAD-US",
     "floodzones": "no floodway, velocity or 0.2% zone on the parcel — FEMA NFHL, inside FEMA's mapped area",
     "tax": "1.58% — Llano County 0.2595 + Llano ISD 0.7843 + Llano (city) 0.5387 (2025, per $100) · ≈ $1,240/yr on the assessed land value — MUD, ESD, hospital, college and water districts not counted",

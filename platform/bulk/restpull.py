@@ -9,6 +9,7 @@ No credentials, no tokens: every layer these builders read is public.
 from __future__ import annotations
 
 import gzip
+import io
 import hashlib
 import json
 import os
@@ -81,7 +82,9 @@ def write(path: str, obj: dict) -> float:
     """Atomic gzip-JSON write; returns MB on disk."""
     os.makedirs(os.path.dirname(path), exist_ok=True)
     tmp = path + ".tmp"
-    with gzip.open(tmp, "wt", encoding="utf-8") as fh:
+    # mtime=0 and no file name in the gzip header: the same content writes the same bytes, so a re-run is checkable by checksum
+    with open(tmp, "wb") as raw, gzip.GzipFile(filename="", mode="wb", fileobj=raw, mtime=0) as gz, \
+            io.TextIOWrapper(gz, encoding="utf-8") as fh:
         json.dump(obj, fh, separators=(",", ":"))
     os.replace(tmp, path)
     return os.path.getsize(path) / 1e6

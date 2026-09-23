@@ -23445,8 +23445,12 @@ _lv.reload()
 _px = lambda r, c: (29.3 - (r + 0.5) * _res, -94.8 + (c + 0.5) * _res)
 _s0 = _lv.slr_clause(*_px(0, 0), "Galveston")
 check(_s0.startswith("NOAA maps the centroid's pixel as inundated, connected to the ocean, with 3 ft of sea-level rise above today's Mean Higher High Water")
-      and "a foot of rise is not a date" in _s0 and "not the FEMA flood zone" in _s0 and "straddle" in _s0,
-      "sea level: a connected pixel reads as the lowest foot of rise, with NOAA's screening limits; a mixed neighbourhood is an edge: " + _s0)
+      and "a foot of rise is not a date" in _s0 and "not the FEMA flood zone" in _s0
+      and "the pixels within ~30 m of it range from inundated at 3 ft to not inundated through 10 ft, so the parcel may straddle levels" in _s0,
+      "sea level: a connected pixel reads as the lowest foot of rise, with NOAA's screening limits; a mixed neighbourhood says its measured spread: " + _s0)
+check("the pixels within ~30 m of it range from under water at today's highest high tides to not inundated through 10 ft" in _lv.slr_clause(*_px(3, 3), "Galveston")
+      and "range from" not in _lv.slr_clause(29.2, -94.6, "Galveston"),
+      "sea level: the spread names the neighbourhood's own levels (0 ft said as today's tide); a uniform neighbourhood says no spread")
 _s2 = _lv.slr_clause(*_px(2, 2), "Galveston")
 check("not connected to the ocean through 10 ft in NOAA's mapping, but in a low-lying area NOAA marks as below the water level from 2 ft" in _s2,
       "sea level: a low-lying unconnected pixel is named as such, never as connected inundation: " + _s2)
@@ -23455,7 +23459,10 @@ check("already under water at today's highest high tides" in _lv.slr_clause(*_px
       and _lv.slr_clause(*_px(0, 0), "Travis") is None and _lv.slr_clause(None, None, "Galveston") is None
       and _lv.slr_in_scope("San Patricio") and not _lv.slr_in_scope("Travis"),
       "sea level: 0 ft is today's tide; a mapped county outside every polygon reads as not inundated through 10 ft; a county NOAA does not map or no centroid is not evaluated")
-check(_lv.summary(*_px(0, 0), "Galveston")["sea_level"] == {"connected_ft": 3, "low_lying_ft": None, "edge": True}
+check(_lv.summary(*_px(0, 0), "Galveston")["sea_level"] == {"connected_ft": 3, "low_lying_ft": None, "edge": True,
+                                                             "within_30m": {"lowest_ft": 3, "highest_ft": 3, "some_not_inundated": True}}
+      and _lv.summary(*_px(0, 0), "Travis") == {"levee": None, "evacuation": None, "sea_level": None, "sea_level_outside_mapping": True}
+      and "sea_level_outside_mapping" not in _lv.summary(*_px(0, 0), "Galveston") and "sea_level_outside_mapping" not in _lv.summary(*_px(0, 0))
       and _slhz.LINES["sea_level"]({"location.lat": _px(0, 0)[0], "location.lon": _px(0, 0)[1], "parcel.county": "Galveston"}) == _s0,
       "sea level: the comparison summary and the site line carry the same answer")
 _lv.SLR_PATH = _slr0

@@ -57,8 +57,11 @@ def main() -> int:
     lines.append(f"- comparison memo: {j.get('sites')} sites, {j.get('likely_go')} likely go ({j['url']})"); print(lines[-1])
     csv, _ = call("POST", "/api/export", {"format": "csv", "text": QUERY}); open(os.path.join(a.out, f"{day}_search_comal_residential_tier1.csv"), "wb").write(csv)
     gj, _ = call("POST", "/api/export", {"format": "geojson", "rows": [{"county": c, "apn": p} for c, p in PROPS]}); open(os.path.join(a.out, f"{day}_three_properties.geojson"), "wb").write(gj)
+    # this script takes no screenshots: the pack names a screenshots folder only when one is actually in it
+    shots = (", and screenshots of the rehearsed workflow under `screenshots/`" if os.path.isdir(os.path.join(a.out, "screenshots"))
+             else "; this pack holds no screenshots (the first release's are in `fallback/baseline_38ba7a0/screenshots/`)")
     with open(os.path.join(a.out, "README.md"), "w", encoding="utf-8") as fh:
-        fh.write(f"# Fallback pack — commit {sha}{' (uncommitted changes present)' if dirty else ''}, {data_version}, generated {day}\n\nIf the portal cannot be opened in the room, these dated files carry the same content: one acquisition memo per demonstration property (PDF and markdown twin, scored for master-planned residential, 10 MW, 800 acre-ft/yr, 100–600 acres), the three-site comparison memo, the CSV export of the demonstration search's Tier 1, a GeoJSON of the three properties, and screenshots of every step of the rehearsed workflow under `screenshots/`. Nothing here is edited by hand; regenerate with `python3 platform/docs/meeting/make_fallback.py` while the portal runs.\n\n" + "\n".join(lines) + "\n")
+        fh.write(f"# Fallback pack — commit {sha}{' (uncommitted changes present)' if dirty else ''}, {data_version}, generated {day}\n\nIf the portal cannot be opened in the room, these dated files carry the same content: one acquisition memo per demonstration property (PDF and markdown twin, scored for master-planned residential, 10 MW, 800 acre-ft/yr, 100–600 acres), the three-site comparison memo, the CSV export of the demonstration search's Tier 1, a GeoJSON of the three properties{shots}. Nothing here is edited by hand; regenerate with `python3 platform/docs/meeting/make_fallback.py` while the portal runs.\n\n" + "\n".join(lines) + "\n")
     print("written to", a.out); return 0
 
 

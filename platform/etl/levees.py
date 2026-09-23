@@ -251,7 +251,11 @@ def slr_at(lat, lon, county) -> dict | None:
         v = _slr_px(reg, name, row, col, tile)
         conn, low = v & 15, v >> 4
         near = {_slr_px(reg, name, row + dr, col + dc, tile) & 15 for dr in (-1, 0, 1) for dc in (-1, 0, 1)}
-        return {"connected": conn if conn <= 10 else None, "low": low if low <= 10 else None, "edge": len(near) > 1, "region": name}
+        wet = [x for x in near if x <= 10]
+        # the 3x3 block around the centroid's pixel (~90 m): mixed levels are the rule on a gentle coast (87% of
+        # 982 sampled inundated coastal centroids), so the spread is said as measured rather than as a bare warning
+        return {"connected": conn if conn <= 10 else None, "low": low if low <= 10 else None, "edge": len(near) > 1, "region": name,
+                "near": {"lowest_ft": min(wet) if wet else None, "highest_ft": max(wet) if wet else None, "some_not_inundated": any(x > 10 for x in near)}}
     return None
 
 
@@ -271,7 +275,12 @@ def slr_clause(lat, lon, county) -> str | None:
                 f"level from {low} ft of rise (it may flood without an open connection)")
     else:
         what = "not inundated in NOAA's sea-level-rise mapping through 10 ft of rise above today's Mean Higher High Water"
-    edge = "; the centroid sits at the edge of a mapped level at this ~30 m pixel size — the parcel may straddle it" if h["edge"] else ""
+    edge = ""
+    if h["edge"]:
+        n = h["near"]
+        lo = "under water at today's highest high tides" if n["lowest_ft"] == 0 else f"inundated at {n['lowest_ft']} ft"
+        hi = "not inundated through 10 ft" if n["some_not_inundated"] else f"inundated at {n['highest_ft']} ft"
+        edge = f"; the pixels within ~30 m of it range from {lo} to {hi}, so the parcel may straddle levels"
     return (what + edge + " — NOAA Office for Coastal Management screening data: highest-high-tide inundation with the stated rise, excluding "
             "storm surge and wind-driven tides, erosion, subsidence and future construction; a foot of rise is not a date; not the FEMA flood zone")
 
@@ -280,7 +289,10 @@ def summary(lat, lon, county=None) -> dict:
     out: dict = {"levee": None, "evacuation": None, "sea_level": None}
     s = slr_at(lat, lon, county)
     if s is not None:
-        out["sea_level"] = {"connected_ft": s["connected"], "low_lying_ft": s["low"], "edge": s["edge"]}
+        out["sea_level"] = {"connected_ft": s["connected"], "low_lying_ft": s["low"], "edge": s["edge"],
+                            "within_30m": s["near"] if s["edge"] else None}
+    elif county and not slr_in_scope(county):
+        out["sea_level_outside_mapping"] = True     # NOAA maps 22 coastal counties; elsewhere is outside the mapping, not missing
     h = levee_at(lat, lon)
     if h is not None:
         a = h["in"] or h["edge"]

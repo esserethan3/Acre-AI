@@ -45,8 +45,17 @@ For the presenter's hand at the 2026-09-24 workshop. Longer answers: `hard-quest
   - All five layers were rebuilt at the source's own vertices (coordinates rounded to about 1 m).
   - A check on 1.34 million parcels in Comal, Kendall, Bexar, Hays and Travis leaves only differences
     within 1 m of an edge (16, 3, 40, 44 and 25 parcels).
-  - The county files and the index are being re-stamped from the rebuilt layers. The status is in
-    `gap-register.md` D11.
+  - All 253 counties with parcels were re-stamped from the rebuilt layers on 2026-09-23 (none failed)
+    and the index rebuilt.
+  - Afterwards each stamp was checked against the rebuilt layer at every indexed centroid. Still
+    different: water CCN 1 parcel, sewer CCN 7, Edwards 0, PGMA 3, aquifers 1.
+  - The 343,908 parcels that had never been evaluated for a CCN are all evaluated now.
+  - Cities: 2,902 differ, 2,898 of them on Pearland's west edge in Brazoria. TxDOT's own Pearland
+    polygon is invalid (it crosses itself), so which reading is right needs Pearland's city-limit map.
+    Recorded, not changed.
+  - We have no per-parcel before/after for the whole state: the before-snapshot was lost in a restart.
+    Dallas, Collin and Bexar were measured before it: city status changed on 303 parcels, and 5,510
+    were newly evaluated for a water CCN. Details in `gap-register.md` D11.
 - **The three demonstration parcels** read the same in all six layers under the source geometry. Each
   centroid is at least 119 m from any edge.
 - **Groundwater districts** (D1, closed): TWDB's polygons unsimplified. 35 of the 5,729 earlier
@@ -94,8 +103,9 @@ For the presenter's hand at the 2026-09-24 workshop. Longer answers: `hard-quest
   - search → site brief → compare → comparison memo → acquisition memo → CSV/GeoJSON export;
   - the evidence labels;
   - the cropland line in Comal and Kendall.
+- **Done since the rehearsal:** the statewide re-stamp from the rebuilt layers (D11). The residual is
+  2,898 parcels on Pearland's west edge, waiting on Pearland's own city-limit map.
 - **In progress:**
-  - the statewide re-stamp from the rebuilt layers (D11);
   - the statewide refresh of the standalone lead-map exports (B7);
   - the outstanding records requests and letters, prepared but not sent (the Kinney letter included).
 - **Not claimed:**

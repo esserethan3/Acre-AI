@@ -42,8 +42,10 @@ destination, so it was not used.
 |---|---|---|
 | `platform/docs/meeting/evidence/precision/audit_statewide.json`: the per-layer audit of the old simplified layers against the agencies' geometry at every indexed centroid (counts, counties, distance bands, a sample of examples by account id) | 27 KB+ | yes (committed) |
 | `platform/docs/meeting/evidence/precision/verify_rebuilt_5counties.json`: the same audit of the rebuilt layers on Comal, Kendall, Bexar, Hays and Travis | 16 KB | yes (committed) |
-| `/dev/shm/acre_prec/index_before.parquet`: every indexed parcel's designation and CCN columns before the precision re-stamp (12,461,694 rows) | 108 MB | **no: RAM scratch, lost on a restart.** It does not fit on the root disk beside the running re-stamp. If it is lost before the after-measurement, the before/after counts cannot be rebuilt; the audit's source-versus-old-layer counts stand in their place |
+| `/dev/shm/acre_prec/index_before.parquet`: every indexed parcel's designation and CCN columns before the precision re-stamp (12,461,694 rows) | 108 MB | **lost at the 17:25 UTC restart** (RAM scratch). A per-parcel before/after of the whole run cannot be rebuilt; D11 uses the pre-re-stamp audit as the baseline and the three-county before/after taken before the restart |
 | `/dev/shm/acre_prec/raw`: the agencies' source files the audit read (PUC CCN zips, TWDB aquifer and PGMA zips, TCEQ Edwards and TxDOT city GeoJSON) | 81 MB | no; re-fetched by the builders |
+| `platform/docs/meeting/evidence/precision/restamp_verify_statewide.json`: every stamp against the committed full-precision layer at every indexed centroid, after the re-stamp | small | yes (committed) |
+| `platform/docs/meeting/evidence/precision/restamp_measure_partial_3counties.json`: before/after for Dallas, Collin and Bexar, taken before the restart | small | yes (committed) |
 | `cad_local/restamp_ledger.json`, `cad_local/export_refresh.json`: the re-stamp and export-refresh ledgers | small | root disk (survives a restart, not the session) |
 
 ## Exposure that remains

@@ -253,6 +253,8 @@ def audit_layer(layer: str, raw: str, counties: list[str] | None, tol_m: float) 
     by_county = collections.Counter()
     bands = collections.Counter()
     examples = []
+    stamp_by_county = collections.Counter()               # where a stamp disagrees with the committed recompute
+    stamp_examples = []
     multi_src, multi_com = collections.Counter(), collections.Counter()
     for f in files:
         county = os.path.basename(f)[:-8]
@@ -289,6 +291,10 @@ def audit_layer(layer: str, raw: str, counties: list[str] | None, tol_m: float) 
             else:
                 want = c if mode != "first" else ({sorted(c)[0]} if c else set())
                 tot["stamp_matches_committed" if st == want else "stamp_differs_from_committed"] += 1
+                if st != want:
+                    stamp_by_county[county] += 1
+                    if len(stamp_examples) < 12:
+                        stamp_examples.append({"county": county, "apn": r[0], "stamp": r[3], "committed": sorted(c)})
             if c == s:
                 tot["same"] += 1
                 continue
@@ -313,7 +319,8 @@ def audit_layer(layer: str, raw: str, counties: list[str] | None, tol_m: float) 
         "counties_affected": len(by_county), "difference_edge_distance": dict(bands),
         "multi_membership": {"source": {str(k): v for k, v in sorted(multi_src.items())},
                              "committed": {str(k): v for k, v in sorted(multi_com.items())}},
-        "examples": examples, "seconds": round(time.time() - t0),
+        "examples": examples, "stamp_differs_by_county": dict(stamp_by_county.most_common()),
+        "stamp_examples": stamp_examples, "seconds": round(time.time() - t0),
     }
 
 

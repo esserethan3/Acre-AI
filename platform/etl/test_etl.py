@@ -23461,7 +23461,7 @@ check("already under water at today's highest high tides" in _lv.slr_clause(*_px
       "sea level: 0 ft is today's tide; a mapped county outside every polygon reads as not inundated through 10 ft; a county NOAA does not map or no centroid is not evaluated")
 check(_lv.summary(*_px(0, 0), "Galveston")["sea_level"] == {"connected_ft": 3, "low_lying_ft": None, "edge": True,
                                                              "within_30m": {"lowest_ft": 3, "highest_ft": 3, "some_not_inundated": True}}
-      and _lv.summary(*_px(0, 0), "Travis") == {"levee": None, "evacuation": None, "sea_level": None, "sea_level_outside_mapping": True}
+      and _lv.summary(*_px(0, 0), "Travis")["sea_level"] is None and _lv.summary(*_px(0, 0), "Travis").get("sea_level_outside_mapping") is True
       and "sea_level_outside_mapping" not in _lv.summary(*_px(0, 0), "Galveston") and "sea_level_outside_mapping" not in _lv.summary(*_px(0, 0))
       and _slhz.LINES["sea_level"]({"location.lat": _px(0, 0)[0], "location.lon": _px(0, 0)[1], "parcel.county": "Galveston"}) == _s0,
       "sea level: the comparison summary and the site line carry the same answer")

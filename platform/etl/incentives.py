@@ -297,9 +297,6 @@ def facts(block: dict | None) -> list[str]:
                    + (f" — about {_money(pv[0])}–{_money(pv[1])} at typical terms, present value" if pv[1] else ""))
     else:
         out.append(f"no incentive the platform can value in reach ({who}) among the programs it models — the discretionary programmes below are still worth the ask")
-    rs = block.get("research") or {}
-    if rs.get("not_modelled"):
-        out.append("not researched here (not modelled): " + "; ".join(x["name"] for x in rs["not_modelled"]) + " — each is decided by its own authority and belongs in diligence before any figure is used")
     net = block.get("net_effective")
     inv = block.get("investment")
     if net and inv and pv[1]:
@@ -315,6 +312,9 @@ def facts(block: dict | None) -> list[str]:
     short = [r for r in block.get("programs") or [] if r["status"] == "not_eligible" and r.get("kind") in ("value_limitation", "sales_tax_exemption", "refund", "grant") and "fall" in (r.get("why") or "")]
     if short:
         out.append("short of a threshold: " + "; ".join(f"{r['name']} ({r['why']})" for r in short))
+    rs = block.get("research") or {}
+    if rs.get("not_modelled"):
+        out.append("not researched here (not modelled): " + "; ".join(x["name"] for x in rs["not_modelled"]) + " — each is decided by its own authority and belongs in diligence before any figure is used")
     return out
 
 

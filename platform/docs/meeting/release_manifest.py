@@ -30,7 +30,9 @@ def git(*args: str) -> str:
 
 def main() -> None:
     sha = git("rev-parse", "HEAD")
-    dirty = bool(git("status", "--porcelain", "--untracked-files=no"))
+    # the documented usage redirects into release-manifest.data.md, which the shell truncates before this runs:
+    # that file is this script's own output, not an uncommitted change to the release
+    dirty = bool(git("status", "--porcelain", "--untracked-files=no", "--", ".", ":!platform/docs/meeting/release-manifest.data.md"))
     out = [f"# Release data manifest — {time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime())}", "",
            f"- commit: `{sha}`{' (with uncommitted changes)' if dirty else ''}",
            f"- branch: `{git('rev-parse', '--abbrev-ref', 'HEAD')}`"]

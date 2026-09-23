@@ -3289,6 +3289,18 @@ check("rule of capture" in _gl2 and "Ellenburger-San Saba aquifer" in _gl2 and _
       "no district is said as the rule of capture; the aquifer is named; unstamped is silent")
 check("groundwater" in _sl.LINES and "parcel.gcd" in _sl.SITE_FIELDS and "parcel.pgma" in _sl.SITE_FIELDS,
       "the groundwater line is registered and its fields travel")
+# The precision audit repairs an invalid MultiPolygon part by part: a city whose annexation pieces
+# overlap covers a point inside any piece (as the stamping passes read it). make_valid on the whole
+# MultiPolygon turns each overlap into a hole — 170 of TxDOT's 1,227 city polygons self-intersect
+# this way, and the audit then called 161,475 correctly stamped parcels "outside" (2026-09-23).
+import importlib.util as _ilu_pa
+_paspec = _ilu_pa.spec_from_file_location("precision_audit", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "bulk", "precision_audit.py"))
+_pa = _ilu_pa.module_from_spec(_paspec); _paspec.loader.exec_module(_pa)
+from shapely.geometry import MultiPolygon as _MP, Polygon as _PG, Point as _PT
+_ovl = _MP([_PG([(0, 0), (2, 0), (2, 2), (0, 2)]), _PG([(1, 1), (3, 1), (3, 3), (1, 3)])])
+check(not _ovl.is_valid and _pa.repair(_ovl).is_valid and _pa.repair(_ovl).covers(_PT(1.5, 1.5))
+      and _pa.repair(_ovl).covers(_PT(0.5, 0.5)) and not _pa.repair(_ovl).covers(_PT(2.5, 0.5)),
+      "precision_audit: an invalid MultiPolygon of overlapping parts is repaired part by part, so a point in the overlap stays inside")
 
 print("card water context")
 _cw = _isc.card({"parcel.gross_acres": 40.0, "parcel.highway_m": 900.0, "parcel.water_ccn": "NONE",

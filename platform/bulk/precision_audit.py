@@ -212,6 +212,24 @@ def _members(tree_geoms, keys, pts) -> list[set]:
     return out
 
 
+def repair(g):
+    """A valid polygon for the predicate. An invalid MultiPolygon is repaired
+    PART BY PART and the parts merged: a city whose annexation pieces overlap
+    covers a point inside any piece, which is how the stamping passes read it.
+    make_valid on the whole MultiPolygon instead turns every overlap into a
+    hole (170 of TxDOT's 1,227 city polygons self-intersect this way), and the
+    audit then reported 161,475 correctly stamped parcels as outside their city."""
+    if g.is_valid:
+        return g
+    if g.geom_type == "MultiPolygon":
+        parts = [p if p.is_valid else shapely.make_valid(p) for p in g.geoms]
+        try:
+            return shapely.union_all(parts)
+        except shapely.errors.GEOSException:
+            return shapely.union_all([p.buffer(0) for p in parts])
+    return shapely.make_valid(g)
+
+
 def _stamp_set(v, mode: str) -> set | None:
     if v is None:
         return None
@@ -233,8 +251,8 @@ def audit_layer(layer: str, raw: str, counties: list[str] | None, tol_m: float) 
     src = source_features(layer, raw)
     ver = version_check(layer, com, src, keyf, tol_m)
     # valid polygons for the predicate; an invalid ring is repaired the way GEOS does and counted above
-    cg = [g if g.is_valid else shapely.make_valid(g) for _, g in com]
-    sg = [g if g.is_valid else shapely.make_valid(g) for _, g in src]
+    cg = [repair(g) for _, g in com]
+    sg = [repair(g) for _, g in src]
     ck = [keyf(p) for p, _ in com]
     sk = [keyf(p) for p, _ in src]
     ctree, stree = shapely.STRtree(cg), shapely.STRtree(sg)

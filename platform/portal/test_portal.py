@@ -1321,8 +1321,8 @@ def main() -> None:
     for _k in (_k1, _k2, _k3, _k4):
         c.delete(f"/api/tasks/{_k}")
     check("const nav = NAV;" in _ajs and "nav !== NAV && !opts.any) return STALE" in _ajs and "NAV++;" in _ajs and "ext ? [] : (await api('/api/search/examples'))" in _ajs
-          and "/acquisition' + (t?.use ? `?use=${encodeURIComponent(t.use)}` : ''), {quiet: true})" in _ajs and "if (ME.user.role === 'external') { card.innerHTML = `<h2 id=\"acqH\"" in _ajs,
-          "the script holds a navigation token so a read that returns after the page moved on never paints it; a consultant's Home skips the search examples; the acquisition card's refusal stays on the card")
+          and "/acquisition' + tq(t), {quiet: true})" in _ajs and "const tq = t => { const q = targetQS(targetOf(t));" in _ajs and "if (ME.user.role === 'external') { card.innerHTML = `<h2 id=\"acqH\"" in _ajs,
+          "the script holds a navigation token so a read that returns after the page moved on never paints it; a consultant's Home skips the search examples; the acquisition card is read against the page's whole target and its refusal stays on the card")
     check('id="cal"' in _ajs and "id=\"calGo\"" in _ajs and "'/api/calendar'" in _ajs and "calOff" in _ajs and "mine_url" in _ajs, "the Settings page carries the calendar card with its issue, its two links and its removal")
     _seen0 = A.q1("select last_seen from sessions where rowid=?", (_ss["this"],))["last_seen"]
     A.x("update sessions set last_seen=? where rowid=?", (_seen0 - 3600, _ss["this"])); s1.get("/api/me")

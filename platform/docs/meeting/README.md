@@ -1,0 +1,16 @@
+# Meeting pack — ACRE AI workshop, 2026-09-24
+
+Everything a presenter needs, in the order it is used. Prepared 2026-09-23 from the release build on
+branch `claude/real-estate-scoring-platform-ncahlg`.
+
+| File | What it is |
+|---|---|
+| `runbook.md` | how to open, warm and recover the portal; the three demonstration properties with their links; the five-minute and twelve-minute scripts (click / say / expect / if not); the segment where the group picks a property; the all-day agenda; known limitations |
+| `executive-brief.html` | the one-page printable brief (print to PDF from the browser, Letter, no headers) |
+| `evidence-register.md` | every number the meeting may hear: definition, calculation, source, geography and period, limits, and the command that reproduces it; timings with sample sizes |
+| `evaluation-plan.md` | the fair evaluation: same properties, same written criteria, a thirty-day pilot with a named decision owner, acceptance criteria and a review date; no pricing or ROI |
+| `hard-questions.md` | concise answers to the questions the group is likely to ask |
+| `fallback/` | dated PDF memos, comparison memo, CSV and GeoJSON exports and screenshots generated from the same build — they open offline; `make_fallback.py` regenerates them |
+
+The product is unchanged in scope by this pack: the meeting shows one workflow — find a property,
+understand the findings, compare alternatives, inspect the evidence, save or export the decision brief.

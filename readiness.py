@@ -779,10 +779,15 @@ def readiness(rec: dict, target: dict | str | None = None) -> dict:
     coverage = round(sum(w[k] * comps[k]["coverage"] for k in comps), 2)
     scored: dict = dict(comps); scored["_overall"] = overall; scored["_coverage"] = coverage
     v, reasons = verdict(scored, use)
-    facts = [f for c in comps.values() for f in c["facts"]]
-    estimates = [f for c in comps.values() for f in c["estimates"]]
-    confirm = [f for c in comps.values() for f in c["confirm"]]
-    penalties = [f for c in comps.values() for f in c["penalties"]]
+    # The combined lists follow the target's weights, so the first highlight a
+    # search row or a memo shows is from the component that matters most to THIS
+    # use: power leads a data-center read, development and the market lead a
+    # residential one. Ties keep the components' own order (power, water, ...).
+    order = sorted(comps, key=lambda k: -w.get(k, 0.0))
+    facts = [f for k in order for f in comps[k]["facts"]]
+    estimates = [f for k in order for f in comps[k]["estimates"]]
+    confirm = [f for k in order for f in comps[k]["confirm"]]
+    penalties = [f for k in order for f in comps[k]["penalties"]]
     return {"target": target, "readiness": overall, "verdict": v, "reasons": reasons, "coverage": coverage,
             "components": {k: {"score": c["score"], "coverage": c["coverage"]} for k, c in comps.items()},
             "detail": comps, "facts": facts, "estimates": estimates, "confirm": confirm, "penalties": penalties,

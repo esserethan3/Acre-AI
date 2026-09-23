@@ -27,6 +27,24 @@ const DEAD_STAGES = ['rejected', 'closed'];          // a packet is built from t
 const STAGE_LABEL = {identified: 'Identified', viewed: 'Viewed', contacted: 'Contacted', interested: 'Owner interested', loi: 'LOI', diligence: 'Diligence', rejected: 'Rejected', closed: 'Closed'};
 const USE_LABEL = {data_center: 'Data center', industrial: 'Industrial', residential: 'Master-planned residential', land: 'Land investment'};
 let ME = null, LAST = null, MAP = null, PROJECTS = null;
+// THE TARGET TRAVELS WITH THE PARCEL. A search is scored against the ask's own use, load, water and acreage; the site page,
+// the memo and the comparison must be scored against the same target, or the same parcel shows two scores. The target the
+// last search resolved is kept here and written into every site link as a hash query (#/site/County/APN?use=…&acres_min=…),
+// so a reload, a shared link and the compare tray all carry it; the site page's own selector rewrites that query.
+let TARGET = null;
+const TARGET_KEYS = ['use', 'load_mw', 'water_afy', 'acres_min', 'acres_max'];
+const targetOf = t => t ? {use: t.use, load_mw: t.load_mw, water_afy: t.water_afy, acres_min: t.acres ? t.acres[0] : t.acres_min, acres_max: t.acres ? t.acres[1] : t.acres_max} : null;
+const targetQS = t => { if (!t || !t.use) return ''; const q = new URLSearchParams(); TARGET_KEYS.forEach(k => { if (t[k] !== null && t[k] !== undefined && t[k] !== '') q.set(k, t[k]); }); return q.toString(); };
+const parseTargetQS = qs => { const q = new URLSearchParams(qs || ''); const t = {}; TARGET_KEYS.forEach(k => { if (q.has(k) && q.get(k) !== '') t[k] = k === 'use' ? q.get(k) : +q.get(k); }); return t.use ? t : null; };
+const tq = t => { const q = targetQS(targetOf(t)); return q ? '?' + q : ''; };   // '?use=…&load_mw=…&acres_min=…' or '' — every per-site route scores against the page's own target
+const siteHash = (county, apn, t) => { const qs = targetQS(t || TARGET); return `#/site/${encodeURIComponent(county)}/${encodeURIComponent(apn)}${qs ? '?' + qs : ''}`; };
+// The six readiness components in the order THIS target weighs them (the engine's WEIGHTS,
+// carried on the site payload): power leads a data-center read, development and the market lead a
+// residential one. Ties keep the engine's own order. Tiles, section cards and the compare table all use it.
+const COMP_KEYS = ['power', 'water', 'development', 'transportation', 'commercial', 'land'];
+const SECTION_TITLE = {power: 'Power readiness', water: 'Water readiness', development: 'Development readiness', transportation: 'Transportation', commercial: 'Commercial signals', land: 'Land fit'};
+const compOrder = s => { const w = (s && s.weights) || {}; return COMP_KEYS.slice().sort((a, b) => (w[b] || 0) - (w[a] || 0)); };
+const weightsLine = s => { const w = (s && s.weights) || {}; return compOrder(s).map(k => `${k} ${Math.round((w[k] || 0) * 100)}%`).join(' · '); };
 const store = {get(k, d) { try { return JSON.parse(localStorage.getItem('acre.' + k)) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('acre.' + k, JSON.stringify(v)); } catch (e) {} }};
 
 window.addEventListener('unhandledrejection', e => { if (e.reason && (e.reason.toasted || e.reason.message === 'sign in')) e.preventDefault(); });
@@ -150,7 +168,7 @@ function rowsTable(rows, opts = {}) {
 }
 // what stands on the tract, for the results table: sq ft of mapped footprint in the parcel-sized circle, "none" when the pass measured zero, a dash when unstamped
 function builtCell(r) { if (r.bldg_count === null || r.bldg_count === undefined) return '<span class="mute">—</span>'; if (!r.bldg_count) return 'none'; return `${fmt((r.bldg_footprint_m2 || 0) * 10.7639)} sq ft`; }
-function bindRows(el) { el.querySelectorAll('tr.click').forEach(tr => tr.onclick = () => location.hash = `#/site/${encodeURIComponent(tr.dataset.c)}/${encodeURIComponent(tr.dataset.a)}`); }
+function bindRows(el) { el.querySelectorAll('tr.click').forEach(tr => tr.onclick = () => location.hash = siteHash(tr.dataset.c, tr.dataset.a)); }
 let SCENARIO = null;                                   // the search-page scenario in force (profile overrides), or null
 let AREA = null;                                       // the map area the search is screened inside ({bbox|circle, label, for: the ask it was drawn for}), or null
 async function searchView(q, overrides) {
@@ -164,10 +182,10 @@ async function searchView(q, overrides) {
   const v = $('#view'); v.innerHTML = `<h1>Screening ${fmt(ME.index.parcels)} parcels…</h1><p class="mute">${esc(q)}</p>`;
   const reuse = !!(LAST && LAST.since && !SCENARIO && !AREA && LAST.profile && LAST.profile.text === q);   // a saved search just run from its page: show that run, with what entered and left since the last one
   const body_ = {text: q}; if (SCENARIO) body_.overrides = SCENARIO; if (areaBody) body_.area = areaBody;
-  const f = reuse ? LAST : await api('/api/search', {body: body_}); LAST = f;
+  const f = reuse ? LAST : await api('/api/search', {body: body_}); LAST = f; TARGET = targetOf(f.target);
   const since = reuse ? f.since : null; delete f.since;
   const recent = [q, ...store.get('recent', []).filter(x => x !== q)].slice(0, 6); store.set('recent', recent);
-  const siteLinks = xs => xs.map(x => `<a class="ul" href="#/site/${encodeURIComponent(x.county)}/${encodeURIComponent(x.apn)}">${esc(x.county)} ${esc(x.apn)}</a>`).join(', ');
+  const siteLinks = xs => xs.map(x => `<a class="ul" href="${siteHash(x.county, x.apn)}">${esc(x.county)} ${esc(x.apn)}</a>`).join(', ');
   const p = f.profile; const top = f.tier1[0];
   v.innerHTML = `
   <div class="row"><h1 style="margin:0">AI Search</h1><span class="mute small">${f.seconds}s</span>
@@ -519,8 +537,11 @@ function tiered(sec) {
 function linesTable(lines) { const e = Object.entries(lines || {}); return e.length ? `<div class="kv" style="margin-top:8px">${e.map(([k, v]) => `<div>${esc(k)}</div><div>${esc(v)}</div>`).join('')}</div>` : ''; }
 function section(title, sec, n) { return `<div class="card" id="sec-${n}"><div class="row"><h2 style="margin:0">${title}</h2><b class="n right" style="font-size:22px">${sc(sec.score)}<span class="mute" style="font-size:12px">/100</span></b></div><div class="small mute">inputs measured ${sec.coverage != null ? Math.round(sec.coverage * 100) + '%' : '—'}</div>${tiered(sec)}${linesTable(sec.lines)}</div>`; }
 async function site(county, apn) {
-  const use = new URLSearchParams(location.search).get('use');
-  const s = await api(`/api/site/${encodeURIComponent(county)}/${encodeURIComponent(apn)}${use ? '?use=' + use : ''}`);
+  const qi = apn.indexOf('?'); const hashQS = qi >= 0 ? apn.slice(qi + 1) : ''; if (qi >= 0) apn = apn.slice(0, qi);
+  const asked = parseTargetQS(hashQS) || parseTargetQS(location.search) || TARGET || null;
+  const tqs = targetQS(asked);
+  const s = await api(`/api/site/${encodeURIComponent(county)}/${encodeURIComponent(apn)}${tqs ? '?' + tqs : ''}`);
+  s.apn = apn;
   const o = s.overview, t = s.target, c = s.components; const cmp = store.get('compare', []);
   const inCompare = cmp.some(x => x.county === s.county && x.apn === s.apn);
   const sp = s.success_probability || {};
@@ -529,14 +550,14 @@ async function site(county, apn) {
   <div class="hero"><div>
     <div class="up">${esc(s.county)} County · Texas</div><h1>Parcel ${esc(s.apn)}</h1>
     <div class="mute">${fmt(o.acres, 1)} acres · ${esc(o.site_class || '')} · <span class="mono">${(o.lat || 0).toFixed(5)}, ${(o.lon || 0).toFixed(5)}</span> · ${esc(o.in_city && o.in_city !== 'NONE' ? 'in ' + o.in_city : o.etj_of && o.etj_of !== 'NONE' ? o.etj_of + ' ETJ' : 'unincorporated')}</div>
-    <div class="small mute" style="margin-top:6px">Target: ${esc(t.label || USE_LABEL[t.use] || t.use)} · ${fmt(t.load_mw)} MW · ${fmt(t.water_afy)} acre-ft/yr · ${fmt(t.acres[0])}–${fmt(t.acres[1])} acres
+    <div class="small mute" style="margin-top:6px">Scored for: ${esc(t.label || USE_LABEL[t.use] || t.use)} · ${fmt(t.load_mw)} MW · ${fmt(t.water_afy)} acre-ft/yr · ${fmt(t.acres[0])}–${fmt(t.acres[1])} acres <span title="${asked ? 'the target the search asked for' : 'the workspace default — run a search to score this parcel against your own criteria'}">(${asked ? 'your search' : 'workspace default'})</span>
       <select id="useSel" aria-label="Target use" class="sm" style="margin-left:8px">${Object.entries(USE_LABEL).map(([k, l]) => `<option value="${k}" ${k === t.use ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
     <div class="row" style="margin-top:14px"><button class="pri" id="btnReport">Generate Report</button><button id="btnSave">Save Site</button><button id="btnCompare">${inCompare ? 'In compare tray ✓' : 'Compare Sites'}</button><button id="btnProject">Add to Project</button>
       <select id="gisFmt" aria-label="GIS export format"><option value="geojson">GeoJSON</option><option value="kml">KML</option><option value="csv">CSV</option><option value="xlsx">Excel</option></select><button id="btnGis">Export GIS</button><button id="btnShare">Share</button></div>
     ${(s.pipeline || []).length ? `<div class="small" style="margin-top:10px">${s.pipeline.map(p => `<span class="pill stage">${esc(STAGE_LABEL[p.stage] || p.stage)}</span> in <a class="ul" href="#/project/${p.project_id}">${esc(p.project || 'saved sites')}</a>${p.archived ? ' <span class="mute">(archived)</span>' : ''}${p.stage_reason ? ' — ' + esc(p.stage_reason) : ''} `).join('<br>')}</div>` : ''}
   </div><div style="text-align:right;min-width:190px"><div class="score">${sc(s.readiness)}</div><div class="up">Acre score</div><div style="margin:8px 0">${pill(s.verdict)}</div>
     <div class="small mute">${Math.round((s.coverage || 0) * 100)}% of inputs measured</div><div class="small mute">success probability: ${sp.value != null ? Math.round(sp.value * 100) + '%' : 'not yet calibrated'}</div></div></div>
-  <div class="tiles">${['power', 'water', 'development', 'transportation', 'commercial', 'land'].map(k => `<div class="tile" role="group" aria-label="${k} ${c[k].score == null ? 'not scored' : Math.round(c[k].score) + ' of 100'}, weight ${Math.round((s.weights[k] || 0) * 100)}%, ${Math.round((c[k].coverage || 0) * 100)}% of inputs measured"><span class="up" aria-hidden="true">${k}</span><b aria-hidden="true">${sc(c[k].score)}</b><div class="small mute" aria-hidden="true">weight ${Math.round((s.weights[k] || 0) * 100)}% · measured ${Math.round((c[k].coverage || 0) * 100)}%</div><div class="bar" aria-hidden="true"><i style="width:${c[k].score || 0}%"></i></div></div>`).join('')}</div>
+  <div class="tiles">${compOrder(s).map(k => `<div class="tile" role="group" aria-label="${k} ${c[k].score == null ? 'not scored' : Math.round(c[k].score) + ' of 100'}, weight ${Math.round((s.weights[k] || 0) * 100)}%, ${Math.round((c[k].coverage || 0) * 100)}% of inputs measured"><span class="up" aria-hidden="true">${k}</span><b aria-hidden="true">${sc(c[k].score)}</b><div class="small mute" aria-hidden="true">weight ${Math.round((s.weights[k] || 0) * 100)}% · measured ${Math.round((c[k].coverage || 0) * 100)}%</div><div class="bar" aria-hidden="true"><i style="width:${c[k].score || 0}%"></i></div></div>`).join('')}</div>
   ${(s.pipeline || []).length ? `<details class="card" id="noteCard" style="margin:12px 0"><summary><b>Add a note</b> <span class="small mute">— what you learned about this tract: a call, a document, a number. @a colleague's first name or email tells them, and everyone following the site hears about it.</span></summary>
     <label class="small mute" for="sNote" style="display:block;margin-top:8px">Note</label><textarea id="sNote" style="width:100%" placeholder="Called the district: 1,200 AF/yr is permittable on this tract."></textarea>
     <div class="row" style="margin-top:6px"><button class="pri sm" id="sNoteGo">Add note</button><span class="small mute">It lands on this parcel's record in ${esc(s.pipeline[0].project || 'the pipeline')}.</span></div>
@@ -556,18 +577,13 @@ async function site(county, apn) {
         <div>Transmission</div><div>${o.grid_hv_kv ? fmt(o.grid_hv_kv) + ' kV at ' + mi(o.grid_hv_m) : '—'} · substation ${mi(o.substation_m)}${o.grid_upgrade ? ` · planned: ${esc(o.grid_upgrade)} (${mi(o.grid_upgrade_m)})` : ''}</div>
         <div>Water / sewer CCN</div><div>${esc(noneWord(o.water_ccn, 'no water CCN'))} / ${esc(noneWord(o.sewer_ccn, 'no sewer CCN'))}</div>
         <div>Aquifer / district</div><div>${esc(noneWord(o.aquifer, 'outside every major aquifer'))} / ${esc(noneWord(o.gcd, 'no groundwater district'))}</div>
-        <div>Flood</div><div>SFHA ${o.sfha_fraction != null ? Math.round(o.sfha_fraction * 100) + '%' : '—'} · floodway ${o.floodway_fraction != null ? Math.round(o.floodway_fraction * 100) + '%' : '—'}</div>
+        <div>Flood</div><div>SFHA ${o.sfha_fraction != null ? Math.round(o.sfha_fraction * 100) + '%' : '—'} · floodway ${o.floodway_fraction != null ? Math.round(o.floodway_fraction * 100) + '%' : o.flood_zones_checked ? 'none mapped' : 'not measured'}</div>
         <div>Terrain</div><div>elev ${fmt(o.elev_m)} m · mean slope ${o.slope_pct != null ? o.slope_pct.toFixed(1) + '%' : '—'}</div>
         <div>Access</div><div>interstate ${mi(o.interstate_m)} · highway ${mi(o.highway_m)} · exit ${o.exit_m != null ? mi(o.exit_m) : o.drive_exit_min != null ? fmt(o.drive_exit_min) + ' min drive' : '—'} · rail ${mi(o.rail_m)} · airport ${mi(o.airport_m)}</div>
         <div>Fiber</div><div>${mi(o.fiber_m)}</div>
         <div>Market</div><div>growth ${sc(o.growth_score)}/100 · 50k+ city ${mi(o.city_50k_m)} · town ${o.drive_town_min != null ? fmt(o.drive_town_min) + ' min' : mi(o.town_5k_m)} · hospital ${o.drive_hospital_min != null ? fmt(o.drive_hospital_min) + ' min' : '—'}</div>
       </div></div>
-      ${section('Power readiness', s.sections.power, 'power')}
-      ${section('Water readiness', s.sections.water, 'water')}
-      ${section('Development readiness', s.sections.development, 'development')}
-      ${section('Transportation', s.sections.transportation, 'transportation')}
-      ${section('Commercial signals', s.sections.commercial, 'commercial')}
-      ${section('Land fit', s.sections.land, 'land')}
+      ${compOrder(s).map(k => section(SECTION_TITLE[k], s.sections[k], k)).join('')}
     </div>
     <div class="grid" style="align-content:start">
       <div class="card"><h2 style="margin:0 0 6px">Potential problems</h2><ul class="t">${(s.penalties.length ? s.penalties : ['none measured']).slice(0, 10).map(p => `<li class="small">${esc(p)}</li>`).join('')}</ul></div>
@@ -616,9 +632,9 @@ async function site(county, apn) {
   $('#fDeal').onchange = () => { const dev = $('#fDeal').value === 'develop'; $('#fHold').value = dev ? 3 : 24; $('#fHold').previousSibling.textContent = dev ? 'Hold after stabilisation (years) ' : 'Hold (months) '; $('#fLtc').value = dev ? 0.55 : 0; $('#fRate').value = dev ? 0.085 : 0.09; };
   $('#feasForm').onsubmit = e => { e.preventDefault(); runFeasibility(s, t); };
   $('#scenForm').onsubmit = e => { e.preventDefault(); loadSiteScenarios(s, t); };
-  $('#useSel').onchange = () => { history.replaceState(null, '', location.pathname + '?use=' + $('#useSel').value + location.hash); route(); };
+  $('#useSel').onchange = () => { location.hash = siteHash(s.county, s.apn, {use: $('#useSel').value}); };
   $('#btnReport').onclick = async () => { const b = $('#btnReport'); b.disabled = true; b.textContent = 'Writing the memo…';
-    try { const r = await api('/api/reports', {body: {county: s.county, apn: s.apn, use: t.use, load_mw: t.load_mw, water_afy: t.water_afy, site_id: (s.pipeline || [])[0]?.id, project_id: (s.pipeline || [])[0]?.project_id,
+    try { const r = await api('/api/reports', {body: {county: s.county, apn: s.apn, use: t.use, load_mw: t.load_mw, water_afy: t.water_afy, acres_min: t.acres ? t.acres[0] : undefined, acres_max: t.acres ? t.acres[1] : undefined, site_id: (s.pipeline || [])[0]?.id, project_id: (s.pipeline || [])[0]?.project_id,
       rank: LAST?.tier1.find(x => x.county === s.county && x.apn === s.apn)?.rank, top_pct: LAST?.tier1.find(x => x.county === s.county && x.apn === s.apn)?.top_pct, funnel: LAST ? {analysed: LAST.analysed} : null}});
       toast(`Memo ready in ${r.seconds}s`); window.open(r.url, '_blank'); } finally { b.disabled = false; b.textContent = 'Generate Report'; } };
   const add = () => pickProject(async pid => { const r = await api(`/api/projects/${pid}/sites`, {body: {sites: [{county: s.county, apn: s.apn, how: 'site page'}]}}); toast(r.added ? 'Added to the project' : 'Already in that project'); route(); });
@@ -632,9 +648,9 @@ async function site(county, apn) {
     $('#sNoteGo').onclick = async () => { const n = $('#sNote').value.trim(); if (!n) { toast('Say what you learned first.'); return; }
       try { await api(`/api/sites/${sidNote}`, {method: 'PATCH', body: {note: n}}); $('#sNote').value = ''; toast('Note added'); notes(); } catch (e) { if (!e.toasted) toast(e.message, 5000); } };
   }
-  $('#btnCompare').onclick = () => { const l = store.get('compare', []); if (!l.some(x => x.county === s.county && x.apn === s.apn)) l.push({county: s.county, apn: s.apn}); store.set('compare', l.slice(-6)); location.hash = '#/compare'; };
+  $('#btnCompare').onclick = () => { const l = store.get('compare', []); if (!l.some(x => x.county === s.county && x.apn === s.apn)) l.push({county: s.county, apn: s.apn, ...targetOf(t)}); store.set('compare', l.slice(-6)); location.hash = '#/compare'; };
   $('#btnGis').onclick = () => download('/api/export', {format: $('#gisFmt').value, rows: [{county: s.county, apn: s.apn, lon: s.lon, lat: s.lat, acres: s.acres, readiness: s.readiness, verdict: s.verdict, components: s.components, reasons: s.reasons, highlights: s.facts.slice(0, 6), penalties: s.penalties}]}, `acre-${s.county}-${s.apn}`);
-  $('#btnShare').onclick = async () => { try { await navigator.clipboard.writeText(location.href.split('?')[0]); toast('Link copied — teammates in this workspace can open it. For someone outside, generate a report and share its link.'); } catch (e) { toast(location.href); } };
+  $('#btnShare').onclick = async () => { const link = location.origin + location.pathname + siteHash(s.county, s.apn, t); try { await navigator.clipboard.writeText(link); toast('Link copied — it opens this parcel scored for the same target. Teammates in this workspace can open it; for someone outside, generate a report and share its link.'); } catch (e) { toast(link); } };
 }
 
 /* -------------------------------------------------------------- knowledge --- */
@@ -676,7 +692,7 @@ const RSTATE = {unknown: 'stage', requested: 'inv', received: 'inv', verified: '
 const rpill = st => `<span class="pill ${RSTATE[st] || 'stage'}">${esc(st)}</span>`;
 async function loadResearch(s, t) {
   const card = $('#researchCard'); if (!card) return;
-  let r; try { r = await api(apath(s) + '/research' + (t?.use ? `?use=${encodeURIComponent(t.use)}` : '')); } catch (e) { card.innerHTML = `<h2 id="researchH" style="margin:0 0 6px">Investigate</h2><p class="small mute">${esc(e.message)}</p>`; return; }
+  let r; try { r = await api(apath(s) + '/research' + tq(t)); } catch (e) { card.innerHTML = `<h2 id="researchH" style="margin:0 0 6px">Investigate</h2><p class="small mute">${esc(e.message)}</p>`; return; }
   if (!document.contains(card)) return;
   const canEdit = ['admin', 'analyst'].includes(ME.user.role); const p = r.progress; const showAll = !!card.dataset.all;
   const rows = r.plan.filter(q => showAll || q.status !== 'verified');
@@ -718,7 +734,7 @@ const dateIn = ts => ts ? new Date(ts * 1000).toISOString().slice(0, 10) : '';
 async function loadAcquisition(s, t) {
   const card = $('#acqCard'); if (!card) return;
   if (ME.user.role === 'external') { card.innerHTML = `<h2 id="acqH" style="margin:0 0 6px">Acquisition</h2><p class="small mute">The negotiation is the client's; the pipeline stage above is what a consultant sees.</p>`; return; }
-  let a; try { a = await api(apath(s) + '/acquisition' + (t?.use ? `?use=${encodeURIComponent(t.use)}` : ''), {quiet: true}); } catch (e) { card.innerHTML = `<h2 id="acqH" style="margin:0 0 6px">Acquisition</h2><p class="small mute">${esc(e.message)}${ME.user.role === 'external' ? ' — the negotiation is the client\'s; the pipeline stage above is what a consultant sees.' : ''}</p>`; return; }
+  let a; try { a = await api(apath(s) + '/acquisition' + tq(t), {quiet: true}); } catch (e) { card.innerHTML = `<h2 id="acqH" style="margin:0 0 6px">Acquisition</h2><p class="small mute">${esc(e.message)}${ME.user.role === 'external' ? ' — the negotiation is the client\'s; the pipeline stage above is what a consultant sees.' : ''}</p>`; return; }
   if (!document.contains(card)) return;
   const canEdit = ['admin', 'analyst'].includes(ME.user.role); const h = a.history; const sg = a.suggested; const byId = {}; a.offers.forEach(o => byId[o.id] = o);
   const cname = id => { const c = a.contacts.find(x => x.id === id); return c ? c.name : ''; };
@@ -833,7 +849,7 @@ function renderScenario(out, r) {
 }
 async function loadSiteScenarios(s, t) {
   const box = $('#scenOut'); box.innerHTML = '<p class="small mute">Running the engine against each target…</p>';
-  const q = new URLSearchParams({use: t.use || ''}); if ($('#scMw').value.trim()) q.set('load_mw', $('#scMw').value); if ($('#scAf').value.trim()) q.set('water_afy', $('#scAf').value);
+  const q = new URLSearchParams({use: t.use || ''}); if ($('#scMw').value.trim()) q.set('load_mw', $('#scMw').value); if ($('#scAf').value.trim()) q.set('water_afy', $('#scAf').value); if (t.acres) { q.set('acres_min', t.acres[0]); q.set('acres_max', t.acres[1]); }
   let r; try { r = await api(`/api/site/${encodeURIComponent(s.county)}/${encodeURIComponent(s.apn)}/scenarios.json?${q}`); } catch (e) { box.innerHTML = `<p class="small warn">${esc(e.message)}</p>`; return; }
   const b = r.base_row || r.rows[0];
   box.innerHTML = `<div class="tbl"><table><thead><tr><th class="n">MW</th><th class="n">AF/yr</th><th class="n">Acre score</th><th>Verdict</th><th class="n">Power</th><th class="n">Water</th><th class="n">Dev.</th><th class="n">Budget</th><th class="n">Residual</th><th class="n">Open questions</th></tr></thead><tbody>
@@ -845,7 +861,7 @@ async function loadSiteScenarios(s, t) {
 const pctf = v => (v === null || v === undefined) ? '—' : (v * 100).toFixed(1) + '%';
 async function runFeasibility(s, t) {
   const body = $('#feasBody'); body.innerHTML = '<p class="small mute">Running the cases…</p>';
-  const deal = $('#fDeal').value; const q = new URLSearchParams({deal, use: t.use || ''}); if (t.load_mw) q.set('load_mw', t.load_mw); if (t.water_afy) q.set('water_afy', t.water_afy);
+  const deal = $('#fDeal').value; const q = new URLSearchParams({deal, use: t.use || ''}); if (t.load_mw) q.set('load_mw', t.load_mw); if (t.water_afy) q.set('water_afy', t.water_afy); if (t.acres) { q.set('acres_min', t.acres[0]); q.set('acres_max', t.acres[1]); }
   if ($('#fOffer').value) q.set('offer', $('#fOffer').value); if (deal === 'land') q.set('hold_months', $('#fHold').value); else q.set('hold_years', $('#fHold').value);
   q.set('ltc', $('#fLtc').value || 0); q.set('rate', $('#fRate').value || 0.09);
   let r; try { r = await api(`/api/site/${encodeURIComponent(s.county)}/${encodeURIComponent(s.apn)}/underwrite.json?${q}`); } catch (e) { body.innerHTML = `<p class="small warn">${esc(e.message)}</p>`; return; }
@@ -1026,7 +1042,7 @@ async function loadConcept(s, program, value) {
 /* -------------------------------------------------------- verification --- */
 const VSTATE = {draft: 'stage', requested: 'inv', received: 'inv', verified: 'go', withdrawn: 'stage'};
 const vpill = st => `<span class="pill ${VSTATE[st] || 'stage'}">${esc(st)}</span>`;
-const vpath = s => `/api/site/${encodeURIComponent(s.county)}/${encodeURIComponent(s.apn)}/requests` + (s.target?.use ? `?use=${encodeURIComponent(s.target.use)}` : '');
+const vpath = s => `/api/site/${encodeURIComponent(s.county)}/${encodeURIComponent(s.apn)}/requests` + tq(s.target);
 function verifyFields(kind, kinds, r) {
   return (kinds[kind]?.result_fields || []).map(([k, label, type]) => `<label class="small mute" style="display:block;margin-top:8px">${esc(label)}<input class="vres" data-k="${esc(k)}" type="${type === 'number' ? 'number' : 'text'}" ${type === 'number' ? 'step="any"' : ''} value="${esc(r?.result?.[k] ?? '')}" style="width:100%"></label>`).join('');
 }
@@ -1083,29 +1099,46 @@ async function loadVerify(s, t) {
 async function compare() {
   const l = store.get('compare', []); const v = $('#view');
   if (!l.length) { v.innerHTML = '<h1>Compare sites</h1><p class="mute">Open a site and press Compare Sites to put it in the tray.</p>'; return; }
-  const ss = await Promise.all(l.map(x => api(`/api/site/${encodeURIComponent(x.county)}/${encodeURIComponent(x.apn)}`).catch(() => null)));
-  const rows = [['Acres', s => fmt(s.acres)], ['Acre score', s => sc(s.readiness)], ['Verdict', s => pill(s.verdict)], ['Power', s => sc(s.components.power.score)], ['Water', s => sc(s.components.water.score)], ['Development', s => sc(s.components.development.score)],
-    ['Transportation', s => sc(s.components.transportation.score)], ['Commercial', s => sc(s.components.commercial.score)], ['Transmission', s => s.overview.grid_hv_kv ? fmt(s.overview.grid_hv_kv) + ' kV · ' + mi(s.overview.grid_hv_m) : '—'], ['Substation', s => mi(s.overview.substation_m)],
-    ['Utility', s => esc(s.overview.electric_utility || '—')], ['Aquifer', s => esc(s.overview.aquifer || '—')], ['Water CCN', s => esc(s.overview.water_ccn || 'none')], ['SFHA', s => s.overview.sfha_fraction != null ? Math.round(s.overview.sfha_fraction * 100) + '%' : '—'], ['Slope', s => s.overview.slope_pct != null ? s.overview.slope_pct.toFixed(1) + '%' : '—'],
-    ['Incentives in reach', s => s.incentives ? esc((s.incentives.programs || []).filter(p => p.status === 'eligible' || p.status === 'likely').map(p => p.name.replace(/ \(.*$/, '')).join('; ') || 'none valued') : '—'],
-    ['Incentives (PV)', s => s.incentives && s.incentives.pv ? money(s.incentives.pv[0]) + '–' + money(s.incentives.pv[1]) : '—'],
-    ['Investment before', s => s.incentives && s.incentives.investment ? money(s.incentives.investment[0]) + '–' + money(s.incentives.investment[1]) : '—'],
-    ['Net effective cost', s => s.incentives && s.incentives.net_effective ? money(s.incentives.net_effective[0]) + '–' + money(s.incentives.net_effective[1]) + (s.incentives.net_per_mw ? ` (${money(s.incentives.net_per_mw[0])}–${money(s.incentives.net_per_mw[1])} a MW)` : '') : '—'],
-    ['Load zone', s => s.power_economics ? esc(s.power_economics.grid === 'ERCOT' ? (s.power_economics.zone || '—') : 'outside ERCOT (' + s.power_economics.grid + ')') : '—'],
-    ['Power, latest year', s => { const b = s.power_economics; const y = b && b.latest_year; const v = y && b.prices_by_year[y]; return v ? `$${fmt(v.mean, 2)}/MWh (${esc(y)})` : '—'; }],
-    ['Annual power cost', s => { const b = s.power_economics; const x = b && (b.scenarios || []).find(z => z.kind === 'market' && z.year === b.latest_year); return x ? `${money(x.total[0])}–${money(x.total[1])} ($${fmt(x.per_mwh[0])}–${fmt(x.per_mwh[1])}/MWh)` : '—'; }],
+  const ct = targetOf(l.find(x => x.use) || TARGET) || null; const cqs = targetQS(ct);
+  const ss = await Promise.all(l.map(x => api(`/api/site/${encodeURIComponent(x.county)}/${encodeURIComponent(x.apn)}${cqs ? '?' + cqs : ''}`).catch(() => null)));
+  const t0 = ss.find(Boolean)?.target;
+  const use = (ct && ct.use) || (t0 && t0.use) || (ME.workspace && ME.workspace.default_use) || 'data_center';
+  const powerUse = use === 'data_center' || use === 'industrial';          // the per-MW economics rows only mean something for a load
+  const s0 = ss.find(Boolean) || {};
+  const juris = s => { const o = s.overview; return esc(o.in_city && o.in_city !== 'NONE' ? 'in ' + o.in_city : o.etj_of && o.etj_of !== 'NONE' ? o.etj_of + ' ETJ' : 'unincorporated'); };
+  const groups = {
+    power: [['Power', s => sc(s.components.power.score)], ['Transmission', s => s.overview.grid_hv_kv ? fmt(s.overview.grid_hv_kv) + ' kV · ' + mi(s.overview.grid_hv_m) : '—'], ['Substation', s => mi(s.overview.substation_m)],
+      ['Utility', s => esc(s.overview.electric_utility || '—')],
+      ...(powerUse ? [['Load zone', s => s.power_economics ? esc(s.power_economics.grid === 'ERCOT' ? (s.power_economics.zone || '—') : 'outside ERCOT (' + s.power_economics.grid + ')') : '—'],
+        ['Power, latest year', s => { const b = s.power_economics; const y = b && b.latest_year; const v = y && b.prices_by_year[y]; return v ? `$${fmt(v.mean, 2)}/MWh (${esc(y)})` : '—'; }],
+        ['Annual power cost', s => { const b = s.power_economics; const x = b && (b.scenarios || []).find(z => z.kind === 'market' && z.year === b.latest_year); return x ? `${money(x.total[0])}–${money(x.total[1])} ($${fmt(x.per_mwh[0])}–${fmt(x.per_mwh[1])}/MWh)` : '—'; }]] : [])],
+    water: [['Water', s => sc(s.components.water.score)], ['Aquifer', s => esc(s.overview.aquifer || '—')], ['Groundwater district', s => esc(noneWord(s.overview.gcd, 'no district — rule of capture'))],
+      ['Water CCN', s => esc(noneWord(s.overview.water_ccn, 'none'))], ['Sewer CCN', s => esc(noneWord(s.overview.sewer_ccn, 'none'))]],
+    development: [['Development', s => sc(s.components.development.score)], ['Jurisdiction', juris], ['SFHA', s => s.overview.sfha_fraction != null ? Math.round(s.overview.sfha_fraction * 100) + '%' : 'not measured'],
+      ['Floodway', s => s.overview.floodway_fraction != null ? Math.round(s.overview.floodway_fraction * 100) + '%' : s.overview.flood_zones_checked ? 'none mapped' : 'not measured'], ['Slope', s => s.overview.slope_pct != null ? s.overview.slope_pct.toFixed(1) + '%' : 'not measured']],
+    transportation: [['Transportation', s => sc(s.components.transportation.score)], ['Interstate', s => mi(s.overview.interstate_m)], ['Freeway exit', s => s.overview.exit_m != null ? mi(s.overview.exit_m) : s.overview.drive_exit_min != null ? fmt(s.overview.drive_exit_min) + ' min drive' : '—'],
+      ['Rail', s => mi(s.overview.rail_m)], ['Fiber', s => mi(s.overview.fiber_m)]],
+    commercial: [['Commercial', s => sc(s.components.commercial.score)], ['Market', s => `growth ${sc(s.overview.growth_score)}/100 · 50k+ city ${mi(s.overview.city_50k_m)}`], ['$/acre assessed', s => money(s.overview.land_value_per_acre)],
+      ['Owner', s => s.overview.owner_is_entity == null ? '—' : s.overview.owner_is_entity ? 'entity' : 'individual'],
+      ['Incentives in reach', s => s.incentives ? esc((s.incentives.programs || []).filter(p => p.status === 'eligible' || p.status === 'likely').map(p => p.name.replace(/ \(.*$/, '')).join('; ') || 'none valued') : '—'],
+      ['Incentives (PV)', s => s.incentives && s.incentives.pv ? money(s.incentives.pv[0]) + '–' + money(s.incentives.pv[1]) : '—'],
+      ['Investment before', s => s.incentives && s.incentives.investment ? money(s.incentives.investment[0]) + '–' + money(s.incentives.investment[1]) : '—'],
+      ['Net effective cost', s => s.incentives && s.incentives.net_effective ? money(s.incentives.net_effective[0]) + '–' + money(s.incentives.net_effective[1]) + (powerUse && s.incentives.net_per_mw ? ` (${money(s.incentives.net_per_mw[0])}–${money(s.incentives.net_per_mw[1])} a MW)` : '') : '—']],
+    land: [['Land fit', s => sc(s.components.land.score)]]};
+  const rows = [['Acres', s => fmt(s.acres)], ['Acre score', s => sc(s.readiness)], ['Verdict', s => pill(s.verdict)], ['Inputs measured', s => Math.round((s.coverage || 0) * 100) + '%'],
+    ...compOrder(s0).flatMap(k => groups[k]),
     ['Network knows', s => s.knowledge && s.knowledge.n ? `${s.knowledge.n} entr${s.knowledge.n === 1 ? 'y' : 'ies'} · ${(s.knowledge.authorities || []).length} authorit${(s.knowledge.authorities || []).length === 1 ? 'y' : 'ies'}` : '—'],
     ['Research', s => s.research && s.research.n ? `${s.research.verified} of ${s.research.n} verified · ${s.research.unknown} unknown` : '—'],
     ['Offer on the table', s => s.acquisition && s.acquisition.our_last ? `${money(s.acquisition.our_last.price)} (${esc(s.acquisition.our_last.status)}, ${esc(s.acquisition.our_last.date)})` : '—'],
     ['Their last / gap', s => s.acquisition && s.acquisition.their_last ? `${money(s.acquisition.their_last.price)}${s.acquisition.gap != null ? ` · gap ${Math.round(s.acquisition.gap_pct * 100)}%` : ''}` : '—'],
     ['Deadlines', s => s.acquisition && s.acquisition.open_tasks ? `${s.acquisition.open_tasks} open${s.acquisition.overdue ? `, ${s.acquisition.overdue} overdue` : ''}${s.acquisition.next_due ? ` · next ${esc(s.acquisition.next_due.date)}` : ''}` : '—'],
-    ['Interstate', s => mi(s.overview.interstate_m)], ['Rail', s => mi(s.overview.rail_m)], ['Fiber', s => mi(s.overview.fiber_m)], ['$/acre assessed', s => money(s.overview.land_value_per_acre)], ['Owner', s => s.overview.owner_is_entity == null ? '—' : s.overview.owner_is_entity ? 'entity' : 'individual'], ['Problems', s => esc((s.penalties || []).slice(0, 3).join('; ') || 'none measured')]];
+    ['Problems', s => esc((s.penalties || []).slice(0, 3).join('; ') || 'none measured')]];
   const canEdit = ['admin', 'analyst'].includes(ME.user.role);
-  v.innerHTML = `<div class="row"><h1 style="margin:0">Compare sites</h1>${canEdit && ss.filter(Boolean).length >= 2 ? `<button class="right sm pri" id="cmpMemo">Comparison memo</button>` : '<span class="right"></span>'}<button class="sm" id="clearCmp">Clear tray</button></div><div class="tbl" style="margin-top:12px"><table><thead><tr><th><span class="sr">Actions</span></th>${ss.map((s, i) => `<th>${s ? `<a href="#/site/${encodeURIComponent(s.county)}/${encodeURIComponent(s.apn)}">${esc(s.county)} ${esc(s.apn)}</a>` : esc(l[i].county + ' ' + l[i].apn)}</th>`).join('')}</tr></thead><tbody>
+  v.innerHTML = `<div class="row"><h1 style="margin:0">Compare sites</h1>${t0 ? `<span class="small mute">scored for ${esc(t0.label || USE_LABEL[t0.use] || t0.use)} · ${fmt(t0.load_mw)} MW · ${fmt(t0.water_afy)} acre-ft/yr · ${fmt(t0.acres[0])}–${fmt(t0.acres[1])} acres</span>` : ''}${canEdit && ss.filter(Boolean).length >= 2 ? `<button class="right sm pri" id="cmpMemo">Comparison memo</button>` : '<span class="right"></span>'}<button class="sm" id="clearCmp">Clear tray</button></div>${s0.weights ? `<p class="small mute" style="margin:6px 0 0">Every column is scored against the same target; the rows follow its weights — ${esc(weightsLine(s0))}. A dash is an input not measured, never a finding of none.</p>` : ''}<div class="tbl" style="margin-top:12px"><table><thead><tr><th><span class="sr">Actions</span></th>${ss.map((s, i) => `<th>${s ? `<a href="#/site/${encodeURIComponent(s.county)}/${encodeURIComponent(s.apn)}">${esc(s.county)} ${esc(s.apn)}</a>` : esc(l[i].county + ' ' + l[i].apn)}</th>`).join('')}</tr></thead><tbody>
     ${rows.map(([k, f]) => `<tr><th>${k}</th>${ss.map(s => `<td>${s ? f(s) : '—'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   $('#clearCmp').onclick = () => { store.set('compare', []); route(); };
   if ($('#cmpMemo')) $('#cmpMemo').onclick = async () => { const b = $('#cmpMemo'); b.disabled = true; b.textContent = 'Writing…';
-    try { const r = await api('/api/reports/compare', {body: {sites: l.map(x => ({county: x.county, apn: x.apn}))}}); toast(`Comparison memo ready in ${r.seconds}s — ${r.sites} sites, ${r.likely_go} likely go`); window.open(r.url, '_blank'); }
+    try { const r = await api('/api/reports/compare', {body: {sites: l.map(x => ({county: x.county, apn: x.apn})), ...(ct || {})}}); toast(`Comparison memo ready in ${r.seconds}s — ${r.sites} sites, ${r.likely_go} likely go`); window.open(r.url, '_blank'); }
     catch (e) { toast(e.message, 5000); } finally { b.disabled = false; b.textContent = 'Comparison memo'; } };
 }
 

@@ -7,6 +7,7 @@ county, resumable.
     python3 platform/bulk/refresh_exports.py --skip Comal Kendall
     python3 platform/bulk/refresh_exports.py --export-only --counties Kendall
     python3 platform/bulk/refresh_exports.py --status           # the ledger, summarised
+    python3 platform/bulk/refresh_exports.py --reconcile OUT.json [--deep]   # per-county freshness
 
 Per county, the same steps as refresh_leads.sh plus the industrial export:
 value screen -> vet -> value export -> industrial export. They run in ONE
@@ -96,15 +97,67 @@ def need_mb(county: str) -> int:
     return int(old * 1.2) + MARGIN_MB
 
 
-def status(run: str) -> None:
-    led = _load_ledger().get(run, {})
-    rows = led.get("counties", {})
-    by = {}
-    for c, r in rows.items():
+def _by_status(run: str) -> dict:
+    by: dict = {}
+    for c, r in _load_ledger().get(run, {}).get("counties", {}).items():
         by.setdefault(r.get("status"), []).append(c)
+    return by
+
+
+def status(run: str) -> None:
+    rows = _load_ledger().get(run, {}).get("counties", {})
+    by = _by_status(run)
     print(f"run {run}: " + ", ".join(f"{k} {len(v)}" for k, v in sorted(by.items())))
     for c in sorted(by.get("failed", [])):
         print(f"  failed {c}: {rows[c].get('step')}: {rows[c].get('error')}")
+
+
+def _minute(p: str) -> str | None:
+    if not os.path.exists(p):
+        return None
+    return time.strftime("%Y-%m-%d %H:%M", time.gmtime(os.path.getmtime(p)))
+
+
+def reconcile(counties: list[str], manifest: list[dict], app: str = APP, deep: bool = False) -> dict:
+    """Per county, is each map export (value, industrial) built from the files
+    now on disk? An export is CURRENT when its file exists and it was built no
+    earlier than the county's parcel file, value screen and vet were last
+    written; STALE when one of those was rewritten after it was built; MISSING
+    when the manifest has no entry or the entry's file is absent. deep=True
+    also reads every file back and compares its feature count with the
+    manifest's. Write times are compared at the manifest's UTC-minute grain."""
+    import leadfile
+    by_key = {e.get("key"): e for e in manifest}
+    out: dict = {"counties": {}, "totals": {}}
+    for c in sorted(counties):
+        slug = c.lower().replace(" ", "_")
+        files = {"parcel_file": _minute(os.path.join(CAD, f"{c}.json")),
+                 "value_screen": _minute(os.path.join(CAD, f"{c}.value_screen.json")),
+                 "vet": _minute(os.path.join(CAD, f"{c}.vet.json"))}
+        row = {}
+        for kind, key in (("value", f"leads_{slug}"), ("industrial", f"leads_industrial_{slug}")):
+            e = by_key.get(key)
+            # an entry written before the compact format names no file; the plain one is then the export
+            p = (os.path.join(app, e["file"]) if e.get("file") else leadfile.path_for(app, key)) if e else None
+            if not e or not p or not os.path.exists(p):
+                row[kind] = {"state": "missing"}
+                continue
+            built = e.get("built") or ""
+            newer = sorted(k for k, t in files.items() if t and t > built)
+            r = {"state": "stale" if newer else "current", "built": built or None, "count": e.get("count"),
+                 "format": e.get("format") or "plain GeoJSON"}
+            if newer:
+                r["rewritten_after_build"] = newer if built else ["no build time recorded"]
+            if deep:
+                n = len(leadfile.load(p).get("features") or [])
+                if n != e.get("count"):
+                    r["state"], r["read_back"] = "count_mismatch", n
+            row[kind] = r
+        out["counties"][c] = row
+        for kind, r in row.items():
+            t = out["totals"].setdefault(kind, {})
+            t[r["state"]] = t.get(r["state"], 0) + 1
+    return out
 
 
 def main() -> int:
@@ -117,9 +170,23 @@ def main() -> int:
     ap.add_argument("--max-rss-mb", type=int, default=9000)
     ap.add_argument("--min-mem-mb", type=int, default=2500)
     ap.add_argument("--status", action="store_true")
+    ap.add_argument("--reconcile", metavar="OUT.json",
+                    help="write each county's export freshness (current / stale / missing) and exit")
+    ap.add_argument("--deep", action="store_true", help="with --reconcile: read every file back and compare counts")
     a = ap.parse_args()
     if a.status:
         status(a.run)
+        return 0
+    if a.reconcile:
+        import counties as cty
+        with open(os.path.join(APP, "leads.json"), encoding="utf-8") as fh:
+            man = json.load(fh)
+        res = reconcile(a.counties or cty.report(CAD, ".json", "parcel data"), man, deep=a.deep)
+        res["run"] = {"id": a.run, "ledger": {k: len(v) for k, v in _by_status(a.run).items()}}
+        res["_generated"] = time.strftime("%Y-%m-%d %H:%M", time.gmtime())
+        with open(a.reconcile, "w", encoding="utf-8") as fh:
+            json.dump(res, fh, indent=1)
+        print(json.dumps({"totals": res["totals"], "run": res["run"]}))
         return 0
 
     import counties as cty

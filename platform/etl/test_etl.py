@@ -2116,6 +2116,52 @@ with _tf_lf.TemporaryDirectory() as _d:
           and _fr["inputs"]["vet"] is None and _fr["inputs"]["value_screen"] is not None,
           "freshness records the build minute and each input's last write, None for an absent input")
 
+# refresh_exports.reconcile: per county, is each export built from the files now on disk?
+import time as _time_rx                                                  # noqa: E402
+_rspec = _ilu.spec_from_file_location(
+    "refresh_exports", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "bulk", "refresh_exports.py"))
+_rex = _ilu.module_from_spec(_rspec); _rspec.loader.exec_module(_rex)
+with _tf_lf.TemporaryDirectory() as _d:
+    _cad, _app = os.path.join(_d, "cad"), os.path.join(_d, "app")
+    os.makedirs(_cad); os.makedirs(_app)
+    _t0 = 1_790_000_000                                           # a fixed UTC instant; inputs at t0, rewrites at t0 + 2 h
+    for _c in ("Alpha", "Beta", "Gamma"):
+        for _suf in (".json", ".value_screen.json", ".vet.json"):
+            with open(os.path.join(_cad, _c + _suf), "w") as _fh:
+                _fh.write("{}")
+            os.utime(os.path.join(_cad, _c + _suf), (_t0, _t0))
+    os.utime(os.path.join(_cad, "Beta.json"), (_t0 + 7200, _t0 + 7200))     # Beta's parcel file re-stamped after its export
+    _built = _time_rx.strftime("%Y-%m-%d %H:%M", _time_rx.gmtime(_t0 + 600))
+    _man = []
+    for _c in ("Alpha", "Beta"):
+        for _k in (f"leads_{_c.lower()}", f"leads_industrial_{_c.lower()}"):
+            leadfile.write(_app, _k, _lf_fc)
+            _man.append({"key": _k, "county": _c, "count": 3, "built": _built, "format": "leads-v2", "file": _k + ".geojson.gz"})
+    with open(os.path.join(_app, "leads_gamma.geojson"), "w") as _fh:           # an entry from before the compact format:
+        json.dump(_lf_fc, _fh)                                                   # no file named, no build time
+    _man.append({"key": "leads_gamma", "county": "Gamma", "count": 3})
+    _man[0]["count"] = 4                                                         # Alpha's value entry disagrees with its file
+    _cad_was = _rex.CAD
+    _rex.CAD = _cad
+    try:
+        _rc = _rex.reconcile(["Alpha", "Beta", "Gamma"], _man, app=_app, deep=True)
+        _rs = _rex.reconcile(["Alpha"], _man, app=_app, deep=False)
+    finally:
+        _rex.CAD = _cad_was
+    _cs = _rc["counties"]
+    check(_cs["Alpha"]["industrial"]["state"] == "current" and _cs["Beta"]["value"]["state"] == "stale"
+          and _cs["Beta"]["value"]["rewritten_after_build"] == ["parcel_file"],
+          "reconcile: built after its inputs is current; a parcel file rewritten after the build makes it stale and names it")
+    check(_cs["Gamma"]["value"]["state"] == "stale" and _cs["Gamma"]["value"]["format"] == "plain GeoJSON"
+          and _cs["Gamma"]["value"]["rewritten_after_build"] == ["no build time recorded"]
+          and _cs["Gamma"]["industrial"]["state"] == "missing",
+          "reconcile: an undated plain export is stale, never current; no entry is missing")
+    check(_cs["Alpha"]["value"]["state"] == "count_mismatch" and _cs["Alpha"]["value"]["read_back"] == 3
+          and _rs["counties"]["Alpha"]["value"]["state"] == "current",
+          "reconcile --deep reads each file back: a count that disagrees with the manifest is reported, not passed")
+    check(_rc["totals"]["value"] == {"count_mismatch": 1, "stale": 2} and _rc["totals"]["industrial"] == {"current": 1, "stale": 1, "missing": 1},
+          "reconcile totals count every county once per export kind")
+
 print()
 print("cropland: the Cropland Data Layer at a parcel (cropland.py)")
 

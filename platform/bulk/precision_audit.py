@@ -72,7 +72,7 @@ LAYERS = {
     "edwards_zones": (lambda p: str(p.get("TYPE") or "").strip(), "parcel.edwards_zone", "first"),
     "pgma": (lambda p: str(p.get("PGMA_SHORT") or p.get("PGMA_NAME") or "").strip(), "parcel.pgma", "first"),
     "aquifers": (lambda p: _title(p, "AQ_NAME"), "parcel.major_aquifer", "all_slash"),
-    "cities": (lambda p: str(p.get("NAME") or "").strip(), "parcel.in_city", "all"),
+    "cities": (lambda p: str(p.get("NAME") or p.get("CITY_NM") or "").strip(), "parcel.in_city", "all"),   # TxDOT names the field CITY_NM; the committed layer renamed it NAME
 }
 
 

@@ -102,16 +102,42 @@ def district_rules() -> dict:
     return _district_cache["d"]
 
 
+GCD_DIRECTORY = os.path.join(ROOT, "data", "water", "gcd_directory.json")
+
+
+def rules_keys() -> dict:
+    """TWDB's short district name — what the designations pass stamps on
+    parcel.gcd — to the district's key in district_rules.yaml, from the
+    authority directory's own crosswalk. The rules file keys a district by
+    whatever name its rule text uses ("Cow Creek Groundwater Conservation
+    District"), so an exact match on the stamped "Cow Creek GCD" missed 59 of
+    the 96 encoded districts and printed "not yet encoded" for each."""
+    if "k" not in _district_cache:
+        keys = {}
+        try:
+            with open(GCD_DIRECTORY, encoding="utf-8") as fh:
+                for row in json.load(fh).get("districts") or []:
+                    short = ((row.get("overlay") or {}).get("short_name") or "").strip()
+                    if short and row.get("rules_key"):
+                        keys[short] = row["rules_key"]
+        except (OSError, ValueError):                           # no directory: exact names still resolve
+            pass
+        _district_cache["k"] = keys
+    return _district_cache["k"]
+
+
 def district_rule(gcd) -> tuple[str, dict] | None:
     """The first district on the parcel ("A / B" where boundaries overlap)
-    with an entry in the rules file."""
+    with an entry in the rules file, by its own name or through the
+    directory's crosswalk; the name returned is the rules file's."""
     if not gcd or str(gcd).upper() in ("NONE", "NULL"):
         return None
-    rules = district_rules()
+    rules, keys = district_rules(), rules_keys()
     for name in str(gcd).split(" / "):
         name = name.strip()
-        if name in rules:
-            return name, rules[name]
+        key = name if name in rules else keys.get(name)
+        if key and key in rules:
+            return key, rules[key]
     return None
 
 
@@ -299,7 +325,10 @@ def water_readiness(rec: dict, target: dict) -> dict:
                     c["facts"].append(f"{name}'s rules set no per-acre production cap — permits are by need, spacing and historic use ({cite})")
                 elif rule.get("status") == "PARTIAL":
                     c["confirm"].append(f"{name} caps production per contiguous controlled acre ({rule.get('basis')}) — the figure for this aquifer, from the district")
-                if rule.get("moratorium"):
+                # A halt is a dated finding (moratorium: true with moratorium_as_of). Most entries
+                # carry `moratorium` as the reader's description — "no moratorium ... appears in
+                # the rules" — and a non-empty string is not a halt.
+                if rule.get("moratorium") is True or rule.get("moratorium_as_of"):
                     stale = False
                     try:
                         import datetime as _dt

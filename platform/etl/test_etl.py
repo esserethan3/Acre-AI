@@ -5272,6 +5272,42 @@ _w4 = _rd.readiness(dict(_rd.DEMO, **{"parcel.gcd": "Hays Trinity GCD"}), "data_
 check(any("halt on new production permits" in c_ for c_ in _w4["confirm"]) or any("no new production permits" in p_ for p_ in _w4["penalties"]), "a permit moratorium is a penalty while fresh and a confirmation once past its check window")
 _w5 = _rd.readiness(dict(_rd.DEMO, **{"parcel.gcd": "Some New GCD"}), "data_center")["detail"]["water"]
 check(any("not yet encoded" in c_ for c_ in _w5["confirm"]), "a district without an entry is a confirmation that names the gap")
+# The designations pass stamps TWDB's short name; the rules file keys a district
+# by its rule text's own name. Exact matching found 37 of 96 encoded districts,
+# so Cow Creek (VERIFIED 0.7 af/ac) read "not yet encoded" on the Kendall demo parcel.
+_cc = _rd.district_rule("Cow Creek GCD")
+check(bool(_cc) and _cc[0] == "Cow Creek Groundwater Conservation District" and _cc[1].get("production_limit_afy_per_acre") == 0.7,
+      f"the stamped short name reaches its rules entry through the directory's crosswalk ({_cc and _cc[0]})")
+_ct = _rd.district_rule("Comal Trinity GCD / Edwards Aquifer Authority")
+check(bool(_ct) and _ct[0] == "Comal Trinity Groundwater Conservation District",
+      f"with two districts on the parcel the first one's entry is read, not skipped for the second ({_ct and _ct[0]})")
+check((_rd.district_rule("Edwards Aquifer Authority") or ("",))[0] == "Edwards Aquifer Authority", "a name that is already a rules key still resolves as itself")
+check(_rd.district_rule("Some New GCD") is None and _rd.district_rule("NONE") is None, "an unknown district and a checked-outside parcel stay unresolved")
+with open(_rd.GCD_DIRECTORY, encoding="utf-8") as _fh:
+    _dir_rows = json.load(_fh)["districts"]
+_reach = [(_r["overlay"]["short_name"], _r["rules_key"]) for _r in _dir_rows if _r.get("rules_key") and (_r.get("overlay") or {}).get("short_name")]
+_unreached = [_s for _s, _k in _reach if (_rd.district_rule(_s) or ("",))[0] != _k]
+check(len(_reach) >= 90 and not _unreached,
+      f"every encoded district is reachable from the name the designations pass stamps ({len(_reach) - len(_unreached)} of {len(_reach)}; unreached: {_unreached[:5]})")
+_kw = _rd.readiness(dict(_rd.DEMO, **{"parcel.gcd": "Cow Creek GCD", "parcel.gross_acres": 100.0}), "data_center")["detail"]["water"]
+check(not any("not yet encoded" in c_ for c_ in _kw["confirm"]) and any("0.7 acre-ft per contiguous acre" in f for f in _kw["facts"]),
+      "the water read states Cow Creek's verified cap instead of calling the district unencoded")
+# `moratorium` is usually the reader's description ("no moratorium ... appears in the
+# rules"); only a dated finding is a halt. 34 entries carry the described form; the 9
+# whose names matched exactly (Coke County UWCD, Clear Fork GCD, Starr County GCD ...)
+# printed "a halt on new production permits on None (None)", and the crosswalk would
+# have spread it to the other 25.
+_nm = _rd.readiness(dict(_rd.DEMO, **{"parcel.gcd": "Comal Trinity GCD"}), "data_center")["detail"]["water"]
+check(not any("halt on new production permits" in x or "on None" in x for x in _nm["confirm"] + _nm["penalties"]),
+      "a district whose rules say there is no moratorium is not reported as halting permits")
+_wr = _rd.district_rules()
+_undated = [n for n, v in _wr.items() if v.get("moratorium") and v.get("moratorium") is not True and not v.get("moratorium_as_of")]
+_halted = []
+for _n in _undated:
+    _x = _rd.readiness(dict(_rd.DEMO, **{"parcel.gcd": _n}), "data_center")["detail"]["water"]
+    if any("halt on new production permits" in y or "no new production permits" in y for y in _x["confirm"] + _x["penalties"]):
+        _halted.append(_n)
+check(len(_undated) >= 20 and not _halted, f"none of the {len(_undated)} districts with a described, undated moratorium field reads as halted ({_halted[:3]})")
 _t = _rd.readiness(dict(_rd.DEMO, **{"ownership.tenure_min_years": 7.5, "ownership.tenure_basis": "owner unchanged since the 2019-03 roll", "ownership.tenure_checked": "2019,2022"}), "data_center")["detail"]["commercial"]
 check(any(f.startswith("held at least 7 years") for f in _t["facts"]), "the tenure bracket reads as 'held at least N years' with its basis — a floor of 7.5 is at least 7, not 8")
 _t2 = _rd.readiness(dict(_rd.DEMO, **{"ownership.tenure_max_years": 4.2, "ownership.tenure_basis": "owner changed after the 2022-07 roll"}), "data_center")["detail"]["commercial"]

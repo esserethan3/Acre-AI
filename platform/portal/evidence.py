@@ -52,8 +52,9 @@ SOURCES: dict[str, dict] = {
                   "url": "https://www.puc.texas.gov/industry/water/utilities/gis.aspx", "store": "data/overlays/ccn_water.geojson", "scope": "the parcel's centroid",
                   "transform": "point-in-polygon at the roll centroid", "limitation": "a CCN is an obligation to serve on terms, not a line at the fence or a capacity figure"},
     "groundwater": {"domain": "water", "publisher": "Texas Water Development Board", "title": "Groundwater conservation districts; major and minor aquifers",
-                    "url": "https://www.twdb.texas.gov/mapping/gisdata.asp", "store": None, "scope": "the parcel's centroid",
-                    "transform": "stamped on the parcel by the designations pass", "limitation": "an aquifer mapped beneath is not water available to this parcel"},
+                    "url": "https://www.twdb.texas.gov/mapping/gisdata.asp", "store": "data/overlays/gcd.meta.json", "scope": "the parcel's centroid",
+                    "transform": "stamped on the parcel by the designations pass: point-in-polygon at the roll centroid against TWDB's district layer, stored unsimplified",
+                    "limitation": "an aquifer mapped beneath is not water available to this parcel; the district is the one at the centroid — a parcel across a boundary may lie partly in another"},
     "groundwater_evidence": {"domain": "water", "publisher": "Texas Water Development Board", "title": "Groundwater Database (GWDB) water levels and water quality",
                              "url": "https://www.twdb.texas.gov/groundwater/data/gwdbrpt.asp", "store": "data/gwdb/gwdb.meta.json", "scope": "the nearest measured well, at the distance stated",
                              "transform": "nearest well by straight line; annual medians; the aquifer compared", "limitation": "a level or sample at another well is not the parcel's water; a different aquifer is weaker evidence"},
@@ -174,8 +175,13 @@ def findings(site: dict, outline: dict | None = None) -> list[dict]:
     # water service: the CCN and the service area are two records; when one says a provider and the
     # other none, both are kept and the finding says they disagree
     ccn, svc = o.get("water_ccn"), (lines.get("water_system") or "")
-    ccn_none = not ccn or str(ccn).upper() in ("NONE", "NULL")
-    if ccn_none and "inside the mapped service area" in svc:
+    # three states: never read (None) is not evaluated, read and empty (NONE) is none, else a holder
+    ccn_unread = ccn is None or str(ccn).strip() == ""
+    ccn_none = not ccn_unread and str(ccn).upper() in ("NONE", "NULL")
+    if ccn_unread:
+        out.append(_finding(site, "water_service", "water CCN not evaluated for this parcel — the CCN pass has not reached it", status="unavailable",
+                            src=dict(SOURCES["utilities"], limitation="not evaluated is not \"no provider\": run the CCN pass or ask the PUC")))
+    elif ccn_none and "inside the mapped service area" in svc:
         out.append(_finding(site, "water_service_agreement", "no water CCN at the centroid, but the centroid lies inside a public water system's mapped service area",
                             status="conflict", src={"domain": "water", "scope": "the parcel's centroid", "publisher": "PUC (CCN) and TWDB (service areas)",
                                                     "limitation": "which record governs service is the provider's answer, not the map's"},
@@ -183,6 +189,11 @@ def findings(site: dict, outline: dict | None = None) -> list[dict]:
     elif ccn_none:
         out.append(_finding(site, "water_service", "no certificated water provider (CCN) at the parcel", status="unavailable",
                             src=dict(SOURCES["utilities"], limitation="no CCN on the map is not proof no provider will serve; a well or an extension agreement is the route to price")))
+    # groundwater district: never read is its own record, so a parcel the designations pass has not
+    # reached never reads as one found outside every district
+    if o.get("gcd") is None or str(o.get("gcd")).strip() == "":
+        out.append(_finding(site, "groundwater_district", "groundwater district not evaluated for this parcel — the designations pass has not reached it",
+                            status="unavailable", src=dict(SOURCES["groundwater"], limitation="not evaluated is not \"no district\": the district, if any, permits wells here")))
     # acreage: the roll against the drawn outline, when both are held
     ol = outline or {}
     ga, ra = ol.get("drawn_acres") or ol.get("gis_acres"), o.get("acres")

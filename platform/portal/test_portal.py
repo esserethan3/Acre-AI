@@ -311,6 +311,12 @@ def main() -> None:
     check(_st["acreage.legal"]["status"] == "conflict" and len(_st["acreage.legal"]["conflicts"]) == 2 and _st["water_service_agreement"]["status"] == "conflict"
           and _st["acreage"]["status"] == "reported" and _st["acreage"]["id"] == A.evidence_mod.fid("kendall", "X-1", "acreage"),
           "two records that disagree are kept side by side as a conflict (legal 124.6 ac against the roll's 150.4; no CCN but inside a mapped service area), never averaged")
+    _nu = {f["key"]: f for f in A.evidence_mod.findings({"county": "Kendall", "apn": "X-2", "overview": {"acres": 10.0}, "lines": {}})}
+    _nn = {f["key"]: f for f in A.evidence_mod.findings({"county": "Kendall", "apn": "X-3", "overview": {"acres": 10.0, "gcd": "NONE", "water_ccn": "NONE"}, "lines": {}})}
+    check(_nu["groundwater_district"]["status"] == "unavailable" and "not evaluated" in _nu["groundwater_district"]["claim"]
+          and "not evaluated" in _nu["water_service"]["claim"] and "no certificated" not in _nu["water_service"]["claim"]
+          and "groundwater_district" not in _nn and "no certificated water provider" in _nn["water_service"]["claim"],
+          "the evidence register keeps never-read apart from read-and-empty: an unstamped district or CCN is 'not evaluated', a NONE stamp is none")
     _order = [t.split(" — ")[0] for _, t in _heads[2:]]
     _want = [A.memo_mod.SECTION_TITLES[k] for k in A.memo_mod.component_order(_site_demo)]
     _firsts = [x for x in _order if x in A.memo_mod.SECTION_TITLES.values() or x == "Market"]

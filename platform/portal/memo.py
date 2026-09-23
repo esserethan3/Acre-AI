@@ -574,10 +574,10 @@ COMPONENTS = ("power", "water", "development", "transportation", "commercial", "
 def component_order(site: dict) -> list[str]:
     """The components heaviest-first under the target's weights; a tie keeps the
     engine's own order (COMPONENTS), so two memos for the same target read alike."""
-    order = [k for k in (site.get("order") or []) if k in COMPONENTS]
+    order: list[str] = [str(k) for k in (site.get("order") or []) if k in COMPONENTS]
     if not order:
         wts = site.get("weights") or {}
-        order = sorted(COMPONENTS, key=lambda k: -(wts.get(k) or 0))
+        order = [str(k) for k in sorted(COMPONENTS, key=lambda k: -(wts.get(k) or 0))]
     return order + [k for k in COMPONENTS if k not in order]
 
 

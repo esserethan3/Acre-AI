@@ -1,23 +1,23 @@
-# Release data manifest — 2026-09-23 10:49 UTC
+# Release data manifest — 2026-09-23 21:12 UTC
 
-- commit: `a2047221f9e493af88721650692395686fdb134a`
+- commit: `24be334c18ce2dd2fe0eaa08f28f4a2bb99edecd`
 - branch: `claude/real-estate-scoring-platform-ncahlg`
-- parcel index: 253 county files, 12461694 rows, 2.66 GB, last county indexed 2026-09-23 10:41
-- index build record: `cad_local/index/.meta.json` sha256 `3c8eef287a230648`
+- parcel index: 253 county files, 12461694 rows, 2.66 GB, last county indexed 2026-09-23 20:48
+- index build record: `cad_local/index/.meta.json` sha256 `aca0569adfbc6b7f`
 
 | store | bytes | sha256 |
 |---|---:|---|
 | `data/overlays/airport_boundaries.geojson` | 103,018 | `d6b7057420f831f3` |
-| `data/overlays/aquifers.geojson` | 1,794,409 | `f1fb3843ae1aa69f` |
+| `data/overlays/aquifers.geojson` | 18,928,852 | `166248f050420cbc` |
 | `data/overlays/brackish_aquifers.geojson` | 1,455,042 | `f899c55abb724c2d` |
 | `data/overlays/capture_zones.geojson` | 10,706,969 | `41deff325b5fa6ca` |
-| `data/overlays/ccn_sewer.geojson` | 1,788,265 | `ecebc8ac11db7196` |
-| `data/overlays/ccn_water.geojson` | 5,418,739 | `4476b148daf30d71` |
-| `data/overlays/cities.geojson` | 2,821,516 | `c3d0d8bc48f7e4c5` |
+| `data/overlays/ccn_sewer.geojson` | 15,161,563 | `78653998651bbdb2` |
+| `data/overlays/ccn_water.geojson` | 42,677,626 | `4cdfface8e2bb1af` |
+| `data/overlays/cities.geojson` | 16,473,468 | `5bdd691d23d61664` |
 | `data/overlays/collapse_structures.geojson` | 10,803 | `fdcf776abd6a5d6d` |
 | `data/overlays/critical_habitat.geojson` | 5,282,203 | `9282698c167ef5d6` |
 | `data/overlays/districts.geojson` | 5,336,958 | `eb733289f5393cba` |
-| `data/overlays/edwards_zones.geojson` | 199,840 | `d358e5888132c6b4` |
+| `data/overlays/edwards_zones.geojson` | 1,447,149 | `b4aa01edf447e2f7` |
 | `data/overlays/electric_territories.geojson` | 1,646,239 | `2c26d5712c64f409` |
 | `data/overlays/fd_watersheds.geojson` | 1,286,518 | `52de354e06cbd1cc` |
 | `data/overlays/gam_boundaries.geojson` | 272,018 | `797881973e26d58c` |
@@ -30,7 +30,7 @@
 | `data/overlays/minor_aquifers.geojson` | 1,320,277 | `183f3e2ac64e5bae` |
 | `data/overlays/nonattainment.geojson` | 77,085 | `fc964b94426f4d7d` |
 | `data/overlays/opportunity_zones.geojson` | 1,322,002 | `0012f326cb64dda9` |
-| `data/overlays/pgma.geojson` | 52,799 | `0e7c0d597b6256f0` |
+| `data/overlays/pgma.geojson` | 846,086 | `3c6dee07d1d33c99` |
 | `data/overlays/precip_normals.geojson` | 529,915 | `b631ceca325ea3ca` |
 | `data/overlays/protected_areas.geojson` | 16,106,694 | `4ffd2cf69dad006a` |
 | `data/overlays/pws_areas.geojson` | 5,186,798 | `a62f058149d8d584` |
@@ -41,16 +41,16 @@
 | `data/overlays/watershed_plans.geojson` | 1,889,638 | `183b5859f9a002ab` |
 | `data/overlays/zoning.geojson` | 52,078,519 | `610e25ff2cd0e1a2` |
 | `data/overlays/airport_boundaries.meta.json` | 405 | `7238d6b80f5eafe1` |
-| `data/overlays/aquifers.meta.json` | 538 | `4b8b2d37e2843a91` |
+| `data/overlays/aquifers.meta.json` | 536 | `bf2154aa988e66fe` |
 | `data/overlays/brackish_aquifers.meta.json` | 637 | `8f8e3849563517e3` |
 | `data/overlays/capture_zones.meta.json` | 1,514 | `d7925e5400e6a4dc` |
-| `data/overlays/ccn_sewer.meta.json` | 921 | `635900b5c9af4ee4` |
-| `data/overlays/ccn_water.meta.json` | 921 | `648b635ce3caa0c4` |
-| `data/overlays/cities.meta.json` | 911 | `b9e38b8450edb8f3` |
+| `data/overlays/ccn_sewer.meta.json` | 919 | `cc039324d5463639` |
+| `data/overlays/ccn_water.meta.json` | 919 | `6e86bf5f4c890924` |
+| `data/overlays/cities.meta.json` | 1,116 | `49683636127f8ec5` |
 | `data/overlays/collapse_structures.meta.json` | 519 | `a77586ed8812b552` |
 | `data/overlays/critical_habitat.meta.json` | 758 | `93c8abc8303e8de8` |
 | `data/overlays/districts.meta.json` | 2,089 | `b07543a584e4fa12` |
-| `data/overlays/edwards_zones.meta.json` | 627 | `fa5b09dba575b197` |
+| `data/overlays/edwards_zones.meta.json` | 949 | `2f220a78b184a2b6` |
 | `data/overlays/electric_territories.meta.json` | 730 | `6b8687ccc352c753` |
 | `data/overlays/fd_watersheds.meta.json` | 579 | `333d7d5f94ba98fc` |
 | `data/overlays/gam_boundaries.meta.json` | 1,299 | `913083c11d7fe35f` |
@@ -63,7 +63,7 @@
 | `data/overlays/minor_aquifers.meta.json` | 541 | `ec63c7aa07c22c86` |
 | `data/overlays/nonattainment.meta.json` | 813 | `5bfc6ea30f2a92b3` |
 | `data/overlays/opportunity_zones.meta.json` | 617 | `9803789d03024506` |
-| `data/overlays/pgma.meta.json` | 501 | `c2ad08c4795b383e` |
+| `data/overlays/pgma.meta.json` | 499 | `4c0e2f12009501db` |
 | `data/overlays/precip_normals.meta.json` | 637 | `9d8faa10b918fdd6` |
 | `data/overlays/protected_areas.meta.json` | 911 | `28cf9f064f59b92d` |
 | `data/overlays/pws_areas.meta.json` | 4,166 | `7e4613c971d34ac7` |

@@ -1,6 +1,6 @@
-# Release data manifest — 2026-09-23 21:12 UTC
+# Release data manifest — 2026-09-24 01:15 UTC
 
-- commit: `24be334c18ce2dd2fe0eaa08f28f4a2bb99edecd`
+- commit: `bc09d725cdacb6998981d7ef0f1af861c5d9d65a`
 - branch: `claude/real-estate-scoring-platform-ncahlg`
 - parcel index: 253 county files, 12461694 rows, 2.66 GB, last county indexed 2026-09-23 20:48
 - index build record: `cad_local/index/.meta.json` sha256 `aca0569adfbc6b7f`

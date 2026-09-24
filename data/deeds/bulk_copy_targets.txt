@@ -1,0 +1,49 @@
+# Counties where a bulk copy of the county clerk's recording index is wanted, whatever its online access.
+# The Permian Basin list, 2026-09-24: counties where at least half the active oil wells on the Railroad
+# Commission's well map lie inside the EIA's Permian Basin outline (data/energy/oil_counties.csv).
+# deeds_clerk.py --requests drafts a letter for each (never sent).
+
+# Midland Basin
+Midland
+Martin
+Howard
+Upton
+Reagan
+Glasscock
+Crockett
+Irion
+Sterling
+Dawson
+Borden
+# Delaware Basin
+Ward
+Reeves
+Loving
+Culberson
+# Central Basin Platform & shelves (conventional)
+Andrews
+Ector
+Pecos
+Crane
+Gaines
+Yoakum
+Hockley
+Scurry
+Winkler
+Mitchell
+Garza
+Cochran
+Terry
+Crosby
+Tom Green
+Kent
+Coke
+Lubbock
+Schleicher
+Dickens
+Edwards
+Lynn
+Sutton
+Val Verde
+Terrell
+Jeff Davis

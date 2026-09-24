@@ -22392,6 +22392,21 @@ check(len(_reg["counties"]) == 254 and all(e["access"] in _dcl.NEXT for e in _re
       and _reg["counties"]["Harris"]["access"] == "public_index_search" and _reg["counties"]["Travis"]["access"] == "browser_challenge"
       and _reg["counties"]["Bexar"]["access"] == "robots_disallow" and all(e.get("fips", "").startswith("48") for e in _reg["counties"].values()),
       "deeds_clerk: the registry holds all 254 counties with a known access class and a next action; Harris verified open, Travis a challenge, the GovOS platform a robots rule")
+import tempfile as _tf_bulk
+with _tf_bulk.TemporaryDirectory() as _bd:
+    _tp = os.path.join(_bd, "targets.txt")
+    with open(_tp, "w") as _fh:
+        _fh.write("# comment\nMartin\n\nTom Green  # trailing note\n")
+    _bt = _dcl.bulk_targets(_tp)
+    _lp = os.path.join(_bd, "x.txt")
+    with open(_lp, "w") as _fh:
+        _fh.write("Head\nPrepared: 2026-09-23\nBody\n")
+    _same = _dcl._same_but_date(_lp, "Head\nPrepared: 2026-09-24\nBody\n")
+    _diff = _dcl._same_but_date(_lp, "Head\nPrepared: 2026-09-24\nBody changed\n")
+check(_bt == {"Martin", "Tom Green"} and _dcl.bulk_targets(os.path.join(_bd, "missing.txt")) == set()
+      and _same and not _diff
+      and {"Ector", "Howard", "Loving"} <= _dcl.bulk_targets(),
+      "deeds_clerk: bulk-copy targets read one county per line (comments ignored), so every Permian county gets a request letter; a re-run leaves a letter that differs only in its date untouched")
 check(_dcl.NOT_LAND.search("https://public.lgsonlinesolutions.com/omr.html")
       and not _dcl.NOT_LAND.search("https://public.lgsonlinesolutions.com/ors.html")
       and not _dcl.NOT_LAND.search("Marriage & Land Records Search")

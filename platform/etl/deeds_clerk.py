@@ -53,6 +53,9 @@ VERIFIED = os.path.join(DATA, "clerks_verified.yaml")
 REGISTRY = os.path.join(DATA, "clerks.yaml")
 REPORT = os.path.join(ROOT, "platform", "docs", "deeds-registry.md")
 REQUESTS = os.path.join(ROOT, "records_requests", "deeds")
+# Counties where a bulk copy of the recording index is wanted whatever the online access: the
+# Permian Basin list (a county whose active oil wells are mostly inside the EIA Permian outline).
+BULK_TARGETS = os.path.join(ROOT, "data", "deeds", "bulk_copy_targets.txt")
 COLLECTORS = os.path.join(ROOT, "data", "tax_delinquency", "collectors.csv")
 COUNTIES = os.path.join(ROOT, "data", "boundaries", "tx_counties.geojson")
 UA = "Mozilla/5.0 (X11; Linux x86_64) AcreAI-research/1.0 (county clerk records; contact via the repository)"
@@ -1436,20 +1439,45 @@ Thank you,
 """
 
 
+def bulk_targets(path: str = BULK_TARGETS) -> set:
+    """County names, one per line; blank lines and # comments ignored. No file, no targets."""
+    if not os.path.exists(path):
+        return set()
+    with open(path, encoding="utf-8") as fh:
+        return {ln.split("#")[0].strip() for ln in fh if ln.split("#")[0].strip()}
+
+
+def _same_but_date(path: str, text: str) -> bool:
+    """True when the letter on disk differs from `text` only in its Prepared date, so a re-run
+    does not re-date every letter already drafted."""
+    if not os.path.exists(path):
+        return False
+    with open(path, encoding="utf-8") as fh:
+        old = fh.read()
+    strip = lambda t: re.sub(r"^Prepared: .*$", "", t, count=1, flags=re.M)
+    return strip(old) == strip(text)
+
+
 def requests(dest_dir: str = REQUESTS) -> list:
     reg = load_yaml(REGISTRY)
     os.makedirs(dest_dir, exist_ok=True)
     written = []
     today = time.strftime("%Y-%m-%d")
+    bulk = bulk_targets()
     for c, e in reg.get("counties", {}).items():
-        if e.get("access") not in ("browser_challenge", "robots_disallow", "vendor_login", "no_online_index"):
-            continue
+        why = e.get("access")
+        if why not in ("browser_challenge", "robots_disallow", "vendor_login", "no_online_index"):
+            if c not in bulk:
+                continue
+            why = f"bulk copy wanted ({why})"
         p = os.path.join(dest_dir, f"{c.lower().replace(' ', '_')}_recording_index_request.txt")
-        with open(p, "w", encoding="utf-8") as fh:
-            fh.write(REQUEST.format(county=c, site=e.get("official_site") or e.get("county_site") or "—", search=e.get("search_url") or "—", access=e.get("access"), today=today))
-        written.append((c, e.get("access"), p))
+        text = REQUEST.format(county=c, site=e.get("official_site") or e.get("county_site") or "—", search=e.get("search_url") or "—", access=e.get("access"), today=today)
+        if not _same_but_date(p, text):
+            with open(p, "w", encoding="utf-8") as fh:
+                fh.write(text)
+        written.append((c, why, p))
     man = [f"# Recording-index requests — dispatch manifest", "",
-           f"Generated {today} by `platform/etl/deeds_clerk.py --requests`. Nothing here has been sent; a person sends a request and records the reply in `data/deeds/clerks_verified.yaml`. A request is prepared only where the clerk's index cannot be retrieved from here by automated means the site permits: a bot challenge, a robots rule, a vendor login, or an office that publishes no online index at all.", "",
+           f"Generated {today} by `platform/etl/deeds_clerk.py --requests`. Nothing here has been sent; a person sends a request and records the reply in `data/deeds/clerks_verified.yaml`. A request is prepared only where the clerk's index cannot be retrieved from here by automated means the site permits: a bot challenge, a robots rule, a vendor login, or an office that publishes no online index at all. A county named in `data/deeds/bulk_copy_targets.txt` gets one too, whatever its access, because a bulk copy of its index is wanted.", "",
            "| County | Why | Request |", "|---|---|---|"]
     for c, a, p in written:
         man.append(f"| {c} | {a} | `{os.path.relpath(p, ROOT)}` |")

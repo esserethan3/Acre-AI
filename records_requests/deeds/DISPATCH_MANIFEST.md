@@ -1,10 +1,11 @@
 # Recording-index requests — dispatch manifest
 
-Generated 2026-09-23 by `platform/etl/deeds_clerk.py --requests`. Nothing here has been sent; a person sends a request and records the reply in `data/deeds/clerks_verified.yaml`. A request is prepared only where the clerk's index cannot be retrieved from here by automated means the site permits: a bot challenge, a robots rule, a vendor login, or an office that publishes no online index at all.
+Generated 2026-09-24 by `platform/etl/deeds_clerk.py --requests`. Nothing here has been sent; a person sends a request and records the reply in `data/deeds/clerks_verified.yaml`. A request is prepared only where the clerk's index cannot be retrieved from here by automated means the site permits: a bot challenge, a robots rule, a vendor login, or an office that publishes no online index at all. A county named in `data/deeds/bulk_copy_targets.txt` gets one too, whatever its access, because a bulk copy of its index is wanted.
 
 | County | Why | Request |
 |---|---|---|
 | Anderson | robots_disallow | `records_requests/deeds/anderson_recording_index_request.txt` |
+| Andrews | bulk copy wanted (vendor_unverified) | `records_requests/deeds/andrews_recording_index_request.txt` |
 | Angelina | vendor_login | `records_requests/deeds/angelina_recording_index_request.txt` |
 | Armstrong | no_online_index | `records_requests/deeds/armstrong_recording_index_request.txt` |
 | Atascosa | robots_disallow | `records_requests/deeds/atascosa_recording_index_request.txt` |
@@ -31,6 +32,7 @@ Generated 2026-09-23 by `platform/etl/deeds_clerk.py --requests`. Nothing here h
 | Comanche | vendor_login | `records_requests/deeds/comanche_recording_index_request.txt` |
 | Concho | robots_disallow | `records_requests/deeds/concho_recording_index_request.txt` |
 | Coryell | vendor_login | `records_requests/deeds/coryell_recording_index_request.txt` |
+| Crane | bulk copy wanted (vendor_unverified) | `records_requests/deeds/crane_recording_index_request.txt` |
 | Crockett | no_online_index | `records_requests/deeds/crockett_recording_index_request.txt` |
 | Crosby | no_online_index | `records_requests/deeds/crosby_recording_index_request.txt` |
 | Culberson | no_online_index | `records_requests/deeds/culberson_recording_index_request.txt` |
@@ -42,6 +44,8 @@ Generated 2026-09-23 by `platform/etl/deeds_clerk.py --requests`. Nothing here h
 | Denton | robots_disallow | `records_requests/deeds/denton_recording_index_request.txt` |
 | Dickens | robots_disallow | `records_requests/deeds/dickens_recording_index_request.txt` |
 | Donley | no_online_index | `records_requests/deeds/donley_recording_index_request.txt` |
+| Ector | bulk copy wanted (vendor_unverified) | `records_requests/deeds/ector_recording_index_request.txt` |
+| Edwards | bulk copy wanted (unresearched) | `records_requests/deeds/edwards_recording_index_request.txt` |
 | Ellis | no_online_index | `records_requests/deeds/ellis_recording_index_request.txt` |
 | Falls | vendor_login | `records_requests/deeds/falls_recording_index_request.txt` |
 | Fayette | vendor_login | `records_requests/deeds/fayette_recording_index_request.txt` |
@@ -51,7 +55,10 @@ Generated 2026-09-23 by `platform/etl/deeds_clerk.py --requests`. Nothing here h
 | Franklin | no_online_index | `records_requests/deeds/franklin_recording_index_request.txt` |
 | Freestone | robots_disallow | `records_requests/deeds/freestone_recording_index_request.txt` |
 | Frio | robots_disallow | `records_requests/deeds/frio_recording_index_request.txt` |
+| Gaines | bulk copy wanted (vendor_unverified) | `records_requests/deeds/gaines_recording_index_request.txt` |
+| Garza | bulk copy wanted (vendor_unverified) | `records_requests/deeds/garza_recording_index_request.txt` |
 | Gillespie | robots_disallow | `records_requests/deeds/gillespie_recording_index_request.txt` |
+| Glasscock | bulk copy wanted (vendor_unverified) | `records_requests/deeds/glasscock_recording_index_request.txt` |
 | Goliad | robots_disallow | `records_requests/deeds/goliad_recording_index_request.txt` |
 | Grayson | robots_disallow | `records_requests/deeds/grayson_recording_index_request.txt` |
 | Gregg | robots_disallow | `records_requests/deeds/gregg_recording_index_request.txt` |
@@ -62,9 +69,11 @@ Generated 2026-09-23 by `platform/etl/deeds_clerk.py --requests`. Nothing here h
 | Hidalgo | robots_disallow | `records_requests/deeds/hidalgo_recording_index_request.txt` |
 | Hockley | robots_disallow | `records_requests/deeds/hockley_recording_index_request.txt` |
 | Houston | robots_disallow | `records_requests/deeds/houston_recording_index_request.txt` |
+| Howard | bulk copy wanted (vendor_unverified) | `records_requests/deeds/howard_recording_index_request.txt` |
 | Hutchinson | vendor_login | `records_requests/deeds/hutchinson_recording_index_request.txt` |
 | Irion | robots_disallow | `records_requests/deeds/irion_recording_index_request.txt` |
 | Jackson | no_online_index | `records_requests/deeds/jackson_recording_index_request.txt` |
+| Jeff Davis | bulk copy wanted (vendor_unverified) | `records_requests/deeds/jeff_davis_recording_index_request.txt` |
 | Jefferson | robots_disallow | `records_requests/deeds/jefferson_recording_index_request.txt` |
 | Jim Hogg | robots_disallow | `records_requests/deeds/jim_hogg_recording_index_request.txt` |
 | Jim Wells | robots_disallow | `records_requests/deeds/jim_wells_recording_index_request.txt` |
@@ -80,6 +89,8 @@ Generated 2026-09-23 by `platform/etl/deeds_clerk.py --requests`. Nothing here h
 | Limestone | robots_disallow | `records_requests/deeds/limestone_recording_index_request.txt` |
 | Live Oak | robots_disallow | `records_requests/deeds/live_oak_recording_index_request.txt` |
 | Llano | robots_disallow | `records_requests/deeds/llano_recording_index_request.txt` |
+| Loving | bulk copy wanted (vendor_unverified) | `records_requests/deeds/loving_recording_index_request.txt` |
+| Lubbock | bulk copy wanted (unresearched) | `records_requests/deeds/lubbock_recording_index_request.txt` |
 | Lynn | no_online_index | `records_requests/deeds/lynn_recording_index_request.txt` |
 | Madison | robots_disallow | `records_requests/deeds/madison_recording_index_request.txt` |
 | Martin | robots_disallow | `records_requests/deeds/martin_recording_index_request.txt` |
@@ -99,6 +110,7 @@ Generated 2026-09-23 by `platform/etl/deeds_clerk.py --requests`. Nothing here h
 | Nueces | robots_disallow | `records_requests/deeds/nueces_recording_index_request.txt` |
 | Oldham | no_online_index | `records_requests/deeds/oldham_recording_index_request.txt` |
 | Parmer | no_online_index | `records_requests/deeds/parmer_recording_index_request.txt` |
+| Pecos | bulk copy wanted (unresearched) | `records_requests/deeds/pecos_recording_index_request.txt` |
 | Potter | robots_disallow | `records_requests/deeds/potter_recording_index_request.txt` |
 | Rains | robots_disallow | `records_requests/deeds/rains_recording_index_request.txt` |
 | Reagan | robots_disallow | `records_requests/deeds/reagan_recording_index_request.txt` |
@@ -113,16 +125,20 @@ Generated 2026-09-23 by `platform/etl/deeds_clerk.py --requests`. Nothing here h
 | San Augustine | vendor_login | `records_requests/deeds/san_augustine_recording_index_request.txt` |
 | San Jacinto | vendor_login | `records_requests/deeds/san_jacinto_recording_index_request.txt` |
 | San Patricio | robots_disallow | `records_requests/deeds/san_patricio_recording_index_request.txt` |
+| Schleicher | bulk copy wanted (vendor_unverified) | `records_requests/deeds/schleicher_recording_index_request.txt` |
+| Scurry | bulk copy wanted (vendor_unverified) | `records_requests/deeds/scurry_recording_index_request.txt` |
 | Shackelford | robots_disallow | `records_requests/deeds/shackelford_recording_index_request.txt` |
 | Sherman | robots_disallow | `records_requests/deeds/sherman_recording_index_request.txt` |
 | Smith | robots_disallow | `records_requests/deeds/smith_recording_index_request.txt` |
 | Starr | robots_disallow | `records_requests/deeds/starr_recording_index_request.txt` |
 | Sterling | no_online_index | `records_requests/deeds/sterling_recording_index_request.txt` |
 | Stonewall | robots_disallow | `records_requests/deeds/stonewall_recording_index_request.txt` |
+| Sutton | bulk copy wanted (vendor_unverified) | `records_requests/deeds/sutton_recording_index_request.txt` |
 | Tarrant | robots_disallow | `records_requests/deeds/tarrant_recording_index_request.txt` |
 | Terrell | no_online_index | `records_requests/deeds/terrell_recording_index_request.txt` |
 | Terry | robots_disallow | `records_requests/deeds/terry_recording_index_request.txt` |
 | Throckmorton | no_online_index | `records_requests/deeds/throckmorton_recording_index_request.txt` |
+| Tom Green | bulk copy wanted (vendor_unverified) | `records_requests/deeds/tom_green_recording_index_request.txt` |
 | Travis | browser_challenge | `records_requests/deeds/travis_recording_index_request.txt` |
 | Upton | no_online_index | `records_requests/deeds/upton_recording_index_request.txt` |
 | Uvalde | robots_disallow | `records_requests/deeds/uvalde_recording_index_request.txt` |
@@ -134,6 +150,8 @@ Generated 2026-09-23 by `platform/etl/deeds_clerk.py --requests`. Nothing here h
 | Wheeler | robots_disallow | `records_requests/deeds/wheeler_recording_index_request.txt` |
 | Williamson | robots_disallow | `records_requests/deeds/williamson_recording_index_request.txt` |
 | Wilson | robots_disallow | `records_requests/deeds/wilson_recording_index_request.txt` |
+| Winkler | bulk copy wanted (vendor_unverified) | `records_requests/deeds/winkler_recording_index_request.txt` |
+| Yoakum | bulk copy wanted (vendor_unverified) | `records_requests/deeds/yoakum_recording_index_request.txt` |
 | Young | robots_disallow | `records_requests/deeds/young_recording_index_request.txt` |
 | Zapata | robots_disallow | `records_requests/deeds/zapata_recording_index_request.txt` |
 | Zavala | no_online_index | `records_requests/deeds/zavala_recording_index_request.txt` |

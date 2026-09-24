@@ -65,28 +65,29 @@ ACTIVE_OIL = {4: "Oil Well", 6: "Oil/Gas Well", 19: "Shut-In Oil"}
 PLUGGED_OIL = {7: "Plugged Oil Well", 10: "Plugged Oil / Gas"}
 GAS = {5: "Gas Well", 20: "Shut-In Gas"}
 
-# play families: the EIA play names that make each one (Permian plays are stacked)
+# Oil play families: the EIA play names that make each one (Permian plays are
+# stacked). Only the OIL plays group a county. The gas plays in the same EIA layer
+# (Haynesville-Bossier, Barnett, Woodford, Bend) draw huge outlines over old
+# conventional oil country (the East Texas Field, the Bend Arch), so an oil well
+# inside them says nothing about the gas play; those counties group by basin and
+# the row still lists every play share.
 FAMILIES = [
     ("Permian Basin: Delaware Basin (Wolfcamp / Bone Spring)", {"Wolfcamp", "Bone Spring", "Delaware"}),
     ("Permian Basin: Midland Basin (Spraberry / Wolfcamp)", {"Spraberry", "Wolfcamp - Midland"}),
     ("Eagle Ford", {"Eagle Ford"}),
-    ("Barnett (Fort Worth Basin)", {"Barnett"}),
-    ("Haynesville-Bossier (East Texas)", {"Haynesville-Bossier"}),
-    ("Bend (Palo Duro Basin)", {"Bend"}),
-    ("Woodford (Anadarko / Ardmore)", {"Woodford"}),
 ]
 BASIN_LABEL = {
     "PERMIAN": "Permian Basin: outside the Delaware/Midland shale plays (Central Basin Platform, shelves; conventional)",
     "WESTERN GULF": "Gulf Coast (Western Gulf Basin): outside the Eagle Ford (conventional, Austin Chalk)",
-    "TX-LA-MS SALT": "East Texas (TX-LA-MS Salt Basin): outside Haynesville-Bossier (Woodbine and other conventional)",
-    "FORT WORTH": "North Texas (Fort Worth Basin / Bend Arch): outside the Barnett",
+    "TX-LA-MS SALT": "East Texas (TX-LA-MS Salt Basin): conventional oil, the East Texas Field (Woodbine) and others",
+    "FORT WORTH": "North-Central Texas (Fort Worth Basin / Bend Arch): conventional oil, Barnett shale gas",
     "ANADARKO": "Panhandle (Anadarko Basin)",
     "PALO DURO": "Palo Duro Basin",
     "MARFA": "Marfa Basin",
-    "ARDMORE": "Ardmore Basin",
-    "MARIETTA": "Marietta Basin",
+    "ARDMORE": "North Texas (Marietta and Ardmore basins)",
+    "MARIETTA": "North Texas (Marietta and Ardmore basins)",
 }
-OUTSIDE = "Outside the EIA-mapped basins"
+OUTSIDE = "Outside the EIA-drawn basin outlines"
 HISTORIC = "Plugged oil wells only (no active oil well on record)"
 
 

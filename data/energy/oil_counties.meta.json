@@ -1,0 +1,41 @@
+{
+ "built": "2026-09-24 00:01 UTC",
+ "wells_source": "Railroad Commission of Texas, public GIS map service, Well Locations (RRC_Public_Viewer_Srvs/MapServer/1)",
+ "plays_source": "U.S. EIA, TightOil_ShaleGas_Plays_Lower48_EIA",
+ "basins_source": "U.S. EIA, SedimentaryBasins_US_EIA (Lower 48 Sedimentary Basins)",
+ "active_oil_symbols": {
+  "4": "Oil Well",
+  "6": "Oil/Gas Well",
+  "19": "Shut-In Oil"
+ },
+ "plugged_oil_symbols": {
+  "7": "Plugged Oil Well",
+  "10": "Plugged Oil / Gas"
+ },
+ "gas_symbols": {
+  "5": "Gas Well",
+  "20": "Shut-In Gas"
+ },
+ "counties_with_active_oil": 226,
+ "counties_with_plugged_oil_only": 11,
+ "counties_with_no_oil_well": 17,
+ "active_oil_wells": 344984,
+ "active_oil_points_located": 345031,
+ "offshore_or_other_code_wells": 2367,
+ "groups": {
+  "Gulf Coast (Western Gulf Basin): outside the Eagle Ford (conventional, Austin Chalk)": 64,
+  "North-Central Texas (Fort Worth Basin / Bend Arch): conventional oil, Barnett shale gas": 37,
+  "East Texas (TX-LA-MS Salt Basin): conventional oil, the East Texas Field (Woodbine) and others": 28,
+  "Permian Basin: outside the Delaware/Midland shale plays (Central Basin Platform, shelves; conventional)": 26,
+  "Outside the EIA-drawn basin outlines": 25,
+  "Eagle Ford": 14,
+  "Permian Basin: Midland Basin (Spraberry / Wolfcamp)": 11,
+  "Plugged oil wells only (no active oil well on record)": 11,
+  "Panhandle (Anadarko Basin)": 10,
+  "Palo Duro Basin": 5,
+  "Permian Basin: Delaware Basin (Wolfcamp / Bone Spring)": 4,
+  "North Texas (Marietta and Ardmore basins)": 2
+ },
+ "rule": "a county is grouped by where most of its active oil wells are: a play family when >= 50% of them lie inside that family's EIA play boundaries, else the EIA basin holding the most of them",
+ "caveat": "a well inside a play boundary is not proof it produces from that play's formation; the producing reservoir is in the RRC production data by field and lease, not in this layer"
+}

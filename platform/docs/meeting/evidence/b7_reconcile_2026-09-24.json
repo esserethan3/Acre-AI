@@ -1,0 +1,3561 @@
+{
+ "counties": {
+  "Anderson": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 23:38",
+    "count": 531,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 23:39",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Andrews": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:51",
+    "count": 255,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:51",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Angelina": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 23:46",
+    "count": 689,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 23:47",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Aransas": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:34",
+    "count": 224,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:35",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Archer": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:11",
+    "count": 292,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:11",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Armstrong": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:26",
+    "count": 68,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:27",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Atascosa": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 23:13",
+    "count": 1008,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 23:13",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Austin": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:56",
+    "count": 509,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:56",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Bailey": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:30",
+    "count": 38,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:31",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Bandera": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 23:22",
+    "count": 993,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 23:23",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Bastrop": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 23:52",
+    "count": 756,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 23:52",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Baylor": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:39",
+    "count": 15,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:40",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Bee": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 23:09",
+    "count": 588,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 23:10",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Bell": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-24 00:25",
+    "count": 995,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-24 00:26",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Bexar": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-24 01:01",
+    "count": 1017,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-24 01:02",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Blanco": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:19",
+    "count": 469,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:20",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Borden": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:23",
+    "count": 0,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:23",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Bosque": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:37",
+    "count": 264,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:37",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Bowie": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 23:31",
+    "count": 644,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 23:31",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Brazoria": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-24 00:19",
+    "count": 1294,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-24 00:20",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Brazos": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 23:48",
+    "count": 633,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 23:49",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Brewster": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:59",
+    "count": 447,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:59",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Briscoe": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:23",
+    "count": 50,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:23",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Brooks": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:33",
+    "count": 131,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:34",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Brown": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:57",
+    "count": 222,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:58",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Burleson": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:38",
+    "count": 320,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:39",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Burnet": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 23:33",
+    "count": 864,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 23:34",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Caldwell": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:47",
+    "count": 235,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:48",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Calhoun": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:48",
+    "count": 185,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:48",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Callahan": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:04",
+    "count": 92,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:05",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Cameron": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-24 00:27",
+    "count": 1306,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-24 00:27",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Camp": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:15",
+    "count": 118,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:15",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Carson": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:44",
+    "count": 121,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:45",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Cass": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 23:03",
+    "count": 536,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 23:03",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Castro": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:38",
+    "count": 78,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:39",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Chambers": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 23:14",
+    "count": 913,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 23:14",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Cherokee": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 23:37",
+    "count": 1100,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 23:38",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Childress": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:42",
+    "count": 36,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:43",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Clay": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:11",
+    "count": 486,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:12",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Cochran": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:29",
+    "count": 8,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:30",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Coke": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:46",
+    "count": 40,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:46",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Coleman": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:59",
+    "count": 51,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:59",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Collin": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-24 01:04",
+    "count": 1008,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-24 01:06",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Collingsworth": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:31",
+    "count": 21,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:31",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Colorado": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:39",
+    "count": 232,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:40",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Comal": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:18",
+    "count": 566,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:19",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Comanche": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:24",
+    "count": 255,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:24",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Concho": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:46",
+    "count": 27,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:46",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Cooke": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 23:23",
+    "count": 625,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 23:23",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Coryell": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:40",
+    "count": 575,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:41",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Cottle": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:25",
+    "count": 18,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:26",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Crane": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:34",
+    "count": 43,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:34",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Crockett": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:48",
+    "count": 0,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:48",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Crosby": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:39",
+    "count": 106,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:39",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Culberson": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:52",
+    "count": 20,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:52",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Dallam": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:32",
+    "count": 118,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:33",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Dallas": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-24 01:08",
+    "count": 851,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-24 01:10",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Dawson": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:55",
+    "count": 0,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:56",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "DeWitt": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:53",
+    "count": 665,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:54",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Deaf Smith": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:55",
+    "count": 196,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:55",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Delta": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:43",
+    "count": 131,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:44",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Denton": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-24 00:31",
+    "count": 707,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-24 00:32",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Dickens": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:27",
+    "count": 0,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:27",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Dimmit": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:54",
+    "count": 169,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:54",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Duval": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:06",
+    "count": 123,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:07",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Eastland": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:41",
+    "count": 407,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:42",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Ector": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 23:53",
+    "count": 298,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 23:53",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Edwards": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:46",
+    "count": 185,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:47",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "El Paso": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-24 00:56",
+    "count": 0,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-24 00:57",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Ellis": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-24 00:11",
+    "count": 814,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-24 00:11",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Erath": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 23:02",
+    "count": 651,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 23:02",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Falls": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:26",
+    "count": 498,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:27",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Fannin": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:52",
+    "count": 618,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:53",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Fayette": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:54",
+    "count": 431,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:55",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Fisher": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:49",
+    "count": 123,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:50",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Floyd": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:40",
+    "count": 13,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:41",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Foard": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:28",
+    "count": 97,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:28",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Fort Bend": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-24 00:38",
+    "count": 1063,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-24 00:39",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Franklin": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:23",
+    "count": 221,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:24",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Freestone": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:35",
+    "count": 0,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:35",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Frio": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:10",
+    "count": 0,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:10",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Gaines": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:18",
+    "count": 646,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:18",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Galveston": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-24 00:12",
+    "count": 389,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-24 00:13",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Garza": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:31",
+    "count": 84,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:32",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Gillespie": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:32",
+    "count": 947,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:32",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Glasscock": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:24",
+    "count": 6,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:25",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Goliad": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:57",
+    "count": 175,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:57",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Gonzales": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:45",
+    "count": 544,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:45",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Gray": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:07",
+    "count": 138,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:07",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Grayson": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-24 00:03",
+    "count": 804,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-24 00:03",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Gregg": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 23:59",
+    "count": 611,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-24 00:00",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Grimes": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:46",
+    "count": 451,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:46",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Guadalupe": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-24 00:04",
+    "count": 653,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-24 00:05",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Hale": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:25",
+    "count": 219,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:25",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Hall": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:37",
+    "count": 27,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:38",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Hamilton": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:09",
+    "count": 253,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:10",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Hansford": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:36",
+    "count": 36,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:37",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Hardeman": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:45",
+    "count": 132,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:45",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Hardin": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 23:18",
+    "count": 897,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 23:18",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Harris": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-24 00:42",
+    "count": 1161,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-24 00:43",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Harrison": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 23:47",
+    "count": 1054,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 23:48",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Hartley": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:32",
+    "count": 70,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:32",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Haskell": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:54",
+    "count": 0,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:54",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Hays": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-24 00:15",
+    "count": 768,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-24 00:15",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Hemphill": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:27",
+    "count": 98,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:28",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Henderson": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 23:54",
+    "count": 988,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 23:55",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Hidalgo": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-24 00:29",
+    "count": 3517,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-24 00:30",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Hill": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 23:24",
+    "count": 591,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 23:25",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Hockley": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:21",
+    "count": 276,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:22",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Hood": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 23:43",
+    "count": 325,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 23:44",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Hopkins": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:30",
+    "count": 0,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:31",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Houston": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:49",
+    "count": 1171,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:49",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Howard": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:28",
+    "count": 459,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:29",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Hudspeth": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:12",
+    "count": 10,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:12",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Hunt": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 23:45",
+    "count": 871,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 23:46",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Hutchinson": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:15",
+    "count": 0,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:15",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Irion": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:25",
+    "count": 0,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:25",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Jack": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:16",
+    "count": 402,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:16",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Jackson": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:46",
+    "count": 345,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:47",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Jasper": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:57",
+    "count": 602,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:57",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Jeff Davis": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:38",
+    "count": 93,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:38",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Jefferson": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 23:56",
+    "count": 562,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 23:56",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Jim Hogg": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:26",
+    "count": 53,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:26",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Jim Wells": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 23:14",
+    "count": 0,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 23:15",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Johnson": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 23:50",
+    "count": 1072,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 23:51",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Jones": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:33",
+    "count": 750,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:34",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Karnes": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:22",
+    "count": 506,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:22",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Kaufman": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 23:58",
+    "count": 833,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 23:58",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Kendall": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:16",
+    "count": 857,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:17",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Kenedy": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:20",
+    "count": 8,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:20",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Kent": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:23",
+    "count": 16,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:24",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Kerr": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 23:06",
+    "count": 1347,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 23:06",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Kimble": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:04",
+    "count": 453,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:04",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "King": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:20",
+    "count": 4,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:21",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Kinney": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:50",
+    "count": 56,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:50",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Kleberg": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:33",
+    "count": 204,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:33",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Knox": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:48",
+    "count": 22,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:48",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "La Salle": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:58",
+    "count": 159,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:58",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Lamar": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 23:10",
+    "count": 896,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 23:11",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Lamb": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:56",
+    "count": 62,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:56",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Lampasas": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:13",
+    "count": 372,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:13",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Lavaca": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:38",
+    "count": 315,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:38",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Lee": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:36",
+    "count": 388,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:37",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Leon": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:50",
+    "count": 826,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:51",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Liberty": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-24 00:06",
+    "count": 1243,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-24 00:07",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Limestone": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:29",
+    "count": 360,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:29",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Lipscomb": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:25",
+    "count": 0,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:25",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Live Oak": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:14",
+    "count": 0,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:14",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Llano": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 23:09",
+    "count": 485,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 23:09",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Loving": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:21",
+    "count": 0,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:21",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Lubbock": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-24 00:21",
+    "count": 566,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-24 00:22",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Lynn": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:44",
+    "count": 153,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:44",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Madison": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:02",
+    "count": 253,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:02",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Marion": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:20",
+    "count": 132,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:20",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Martin": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:50",
+    "count": 172,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:51",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Mason": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:49",
+    "count": 0,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:49",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Matagorda": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:51",
+    "count": 344,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:51",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Maverick": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:43",
+    "count": 474,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:44",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "McCulloch": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:00",
+    "count": 184,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:00",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "McLennan": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-24 00:08",
+    "count": 868,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-24 00:09",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "McMullen": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:31",
+    "count": 49,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:31",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Medina": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 23:20",
+    "count": 1198,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 23:20",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Menard": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:34",
+    "count": 163,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:35",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Midland": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-24 00:00",
+    "count": 506,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-24 00:01",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Milam": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 23:07",
+    "count": 148,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 23:08",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Mills": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:53",
+    "count": 50,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:54",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Mitchell": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:47",
+    "count": 61,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:47",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Montague": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:43",
+    "count": 1132,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:43",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Montgomery": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-24 00:45",
+    "count": 1642,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-24 00:47",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Moore": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:57",
+    "count": 147,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:58",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Morris": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:05",
+    "count": 0,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:05",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Motley": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:22",
+    "count": 0,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:22",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Nacogdoches": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 23:29",
+    "count": 0,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 23:29",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Navarro": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 23:39",
+    "count": 748,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 23:40",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Newton": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:26",
+    "count": 320,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:26",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Nolan": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:13",
+    "count": 153,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:14",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Nueces": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-24 00:23",
+    "count": 628,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-24 00:23",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Ochiltree": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:33",
+    "count": 77,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:33",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Oldham": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:22",
+    "count": 68,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:23",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Orange": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 23:41",
+    "count": 455,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 23:41",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Palo Pinto": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 23:07",
+    "count": 422,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 23:07",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Panola": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:34",
+    "count": 0,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:34",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Parker": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-24 00:17",
+    "count": 1816,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-24 00:18",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Parmer": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:35",
+    "count": 162,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:36",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Pecos": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:03",
+    "count": 133,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:03",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Polk": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 23:42",
+    "count": 501,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 23:42",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Potter": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 23:16",
+    "count": 0,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 23:16",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Presidio": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:00",
+    "count": 105,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:01",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Rains": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:03",
+    "count": 170,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:03",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Randall": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 23:27",
+    "count": 0,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 23:27",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Reagan": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:30",
+    "count": 14,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:30",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Real": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:41",
+    "count": 476,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:42",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Red River": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:58",
+    "count": 0,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:58",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Reeves": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:14",
+    "count": 90,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:15",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Refugio": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:01",
+    "count": 247,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:01",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Roberts": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:21",
+    "count": 5,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:21",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Robertson": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:18",
+    "count": 0,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:18",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Rockwall": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 23:44",
+    "count": 151,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 23:44",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Runnels": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:09",
+    "count": 0,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:09",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Rusk": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 23:32",
+    "count": 1081,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 23:32",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Sabine": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:20",
+    "count": 159,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:21",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "San Augustine": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:07",
+    "count": 296,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:08",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "San Jacinto": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 23:00",
+    "count": 208,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 23:01",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "San Patricio": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 23:26",
+    "count": 424,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 23:26",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "San Saba": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:06",
+    "count": 378,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:06",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Schleicher": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:36",
+    "count": 160,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:36",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Scurry": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:08",
+    "count": 214,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:09",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Shackelford": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:42",
+    "count": 129,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:42",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Shelby": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:35",
+    "count": 208,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:36",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Sherman": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:24",
+    "count": 104,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:24",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Smith": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-24 00:09",
+    "count": 0,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-24 00:10",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Somervell": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:51",
+    "count": 197,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:52",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Starr": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 23:26",
+    "count": 496,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 23:27",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Stephens": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:01",
+    "count": 115,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:02",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Sterling": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:21",
+    "count": 12,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:22",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Stonewall": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:27",
+    "count": 78,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:27",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Sutton": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:35",
+    "count": 91,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:35",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Swisher": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:37",
+    "count": 24,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:37",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Tarrant": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-24 00:53",
+    "count": 883,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-24 00:55",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Taylor": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-24 00:01",
+    "count": 1081,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-24 00:02",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Terrell": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:29",
+    "count": 0,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:29",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Terry": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:47",
+    "count": 0,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:48",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Throckmorton": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:28",
+    "count": 90,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:29",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Titus": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:30",
+    "count": 375,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:30",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Tom Green": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 23:34",
+    "count": 694,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 23:35",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Travis": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-24 00:35",
+    "count": 1135,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-24 00:36",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Trinity": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:55",
+    "count": 334,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:55",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Tyler": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:51",
+    "count": 256,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:52",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Upshur": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 23:17",
+    "count": 632,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 23:17",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Upton": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:45",
+    "count": 8,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:45",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Uvalde": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:27",
+    "count": 777,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:28",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Val Verde": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 23:02",
+    "count": 0,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 23:03",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Van Zandt": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 23:30",
+    "count": 1005,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 23:30",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Victoria": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 23:15",
+    "count": 813,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 23:16",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Walker": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 23:11",
+    "count": 623,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 23:12",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Waller": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 23:28",
+    "count": 365,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 23:28",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Ward": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:17",
+    "count": 111,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:17",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Washington": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:44",
+    "count": 289,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:44",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Webb": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 23:57",
+    "count": 811,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 23:57",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Wharton": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:58",
+    "count": 692,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:59",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Wheeler": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:49",
+    "count": 103,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:49",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Wichita": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 23:40",
+    "count": 521,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 23:41",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Wilbarger": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:08",
+    "count": 108,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:08",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Willacy": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:16",
+    "count": 170,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:17",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Williamson": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-24 00:49",
+    "count": 1010,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-24 00:50",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Wilson": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 23:00",
+    "count": 1002,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 23:00",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Winkler": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:40",
+    "count": 12,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:40",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Wise": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 23:36",
+    "count": 892,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 23:36",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Wood": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 23:25",
+    "count": 451,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 23:25",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Yoakum": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:43",
+    "count": 69,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:43",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Young": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 22:23",
+    "count": 403,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 22:23",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Zapata": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:52",
+    "count": 180,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:53",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  },
+  "Zavala": {
+   "value": {
+    "state": "current",
+    "built": "2026-09-23 21:53",
+    "count": 115,
+    "format": "leads-v2"
+   },
+   "industrial": {
+    "state": "current",
+    "built": "2026-09-23 21:53",
+    "count": 300,
+    "format": "leads-v2"
+   }
+  }
+ },
+ "totals": {
+  "value": {
+   "current": 253
+  },
+  "industrial": {
+   "current": 253
+  }
+ },
+ "run": {
+  "id": "export-refresh-2026-09-23",
+  "ledger": {
+   "done": 64
+  }
+ },
+ "_generated": "2026-09-24 01:11"
+}

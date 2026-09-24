@@ -55,8 +55,9 @@ destination, so it was not used.
   means many hours of downloads and passes, and some sources may have changed in the meantime. This exposure
   existed before today; the restart did not create it.
 - **The standalone map's exports (`platform/app/leads_*`)** are derived. They are rebuilt by
-  `bash platform/bulk/refresh_leads.sh` plus `python3 platform/etl/export_industrial_leads.py --all`; B7 in
-  the gap register has the measured time.
+  `python3 platform/bulk/refresh_exports.py --run <run id>`, which is resumable and validates each file
+  before replacing it. `--reconcile OUT.json --deep` then checks them. The 2026-09-23/24 statewide run took
+  about 4 h on this host (B7 in the gap register).
 - **Scratchpad evidence** lasts only as long as the session.
 
 The smallest missing resource: an authorized private storage location of about 25 GB (for example a bucket

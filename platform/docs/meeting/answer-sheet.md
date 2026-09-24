@@ -103,11 +103,13 @@ For the presenter's hand at the 2026-09-24 workshop. Longer answers: `hard-quest
   - search → site brief → compare → comparison memo → acquisition memo → CSV/GeoJSON export;
   - the evidence labels;
   - the cropland line in Comal and Kendall.
-- **Done since the rehearsal:** the statewide re-stamp from the rebuilt layers (D11). The residual is
-  2,898 parcels on Pearland's west edge, waiting on Pearland's own city-limit map.
-- **In progress:**
-  - the statewide refresh of the standalone lead-map exports (B7);
-  - the outstanding records requests and letters, prepared but not sent (the Kinney letter included).
+- **Done since the rehearsal:**
+  - the statewide re-stamp from the rebuilt layers (D11). The residual is 2,898 parcels on Pearland's west
+    edge, waiting on Pearland's own city-limit map;
+  - the statewide refresh of the standalone lead-map exports (B7). 253 of 253 counties with parcel data
+    are current, and every file was read back with no count mismatch (01:11 UTC 2026-09-24).
+- **In progress:** the outstanding records requests and letters, prepared but not sent (the Kinney letter
+  included).
 - **Not claimed:**
   - feasibility, a service commitment, available water, a permit, a price, legal access or title;
   - any comparison with a competitor.

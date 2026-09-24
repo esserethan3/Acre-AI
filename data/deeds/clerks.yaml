@@ -5,7 +5,7 @@ _about: 'Every Texas county''s clerk recording office as reachable from here: th
   gives for the county''s FIPS), data/deeds/discovery4.json (a fourth read, from the sitemap the county''s own site publishes), data/deeds/publicsearch_hosts.json,
   data/deeds/vendor_robots.json (what each vendor host''s robots rule permits) and the hand-verified facts in data/deeds/clerks_verified.yaml;
   edit the verified file, not this one. Nothing here is a purchase, a login or a message sent.'
-generated: '2026-09-23'
+generated: '2026-09-24'
 access_classes:
   public_index_search: index rows by instrument number for the parcels' CAD-referenced instruments (deeds_clerk --acquire); the copy-order terms
     before any image
@@ -1080,16 +1080,34 @@ counties:
     fips: '48115'
     official_source: 'Dawson County Clerk (Local Government Code 192.001: the recorder of real-property instruments)'
     county_site: https://www.co.dawson.tx.us
-    provider: null
+    provider: Dawson County Clerk (Lamesa) — the clerk's own bulk-record sales, fulfilled by LGS, the clerk's software company
     search_url: null
     access: no_online_index
     evidence:
+    - page: Dawson County Clerk, 'Bulk Data Request' sheet (one page, undated; received 2026-09-24)
+      href: ''
+      text: 'FEE: $750.00 … YOU WILL RECEIVE ALL DIGITIZED RECORDS FROM 1970-PRESENT WITH INDEXING AND IMAGES … USB 3.0 EXTERNAL HARD DRIVE 1
+        TERABYTE OR LARGER … OUR SOFTWARE COMPANY HANDLES ALL BULK DATA REQUEST AND I AM UNABLE TO GIVE A TIMELINE OF HOW LONG LGS WILL TAKE …
+        $25.00 MONTH OR $300.00 YEARLY FEE … LGS … WILL BE IN CONTACT WITH YOU TO SET UP YOUR ACCOUNT THROUGH AN FTP SITE.'
     - page: https://www.co.dawson.tx.us/page/dawson.County.Clerk
       href: https://www.co.dawson.tx.us/page/dawson.County.Clerk
       text: 'clerk page read 2026-09-18: names recording, records, and no link on the pages read is a real-property records search'
     clerk_page: https://www.co.dawson.tx.us/page/dawson.County.Clerk
-    next_action: 'the prepared records request, addressed to the clerk: this office publishes no online index, so there is nothing here to read
-      and a person asking for a copy or an extract is the only route'
+    index_from: the clerk's bulk-data sheet states all digitized records from 1970 to present, with indexing and images; records before 1970 are
+      not on the offer as written; format of the index and images not stated
+    images: included in the bulk copy, per the clerk's sheet (1970 to present); format not stated
+    fees: bulk copy $750.00, check payable to Dawson County Clerk; monthly updates $25.00 a month or $300.00 a year, available by the 15th of
+      the following month (clerk's bulk-data sheet, received 2026-09-24)
+    restrictions: no online index found on the clerk's pages (unchanged). Use or redistribution terms on the copy not yet asked
+    bulk: 'OFFERED (sheet received 2026-09-24): send the fee, an unopened USB 3.0 external hard drive of 1 TB or more and a pre-paid return envelope,
+      with a written request and contact details. LGS handles every bulk request and the clerk gives no timeline for it; monthly updates are set
+      up by LGS as an FTP account. Not purchased; buying is the owner''s decision'
+    contact: Dawson County Clerk, 400 South 1st Street, Room 205, Lamesa, TX 79331; questions by email to the clerk's office (address on the sheet)
+    last_verified: '2026-09-24'
+    last_successful_retrieval: null
+    next_action: before paying, ask whether a pre-1970 backfile exists, the index file format (CSV/database vs a bundled viewer), the image format,
+      the legal-description fields indexed, confidential-record handling, any use terms, and LGS's usual turnaround; then decide on the $750 copy
+      and the $300/yr updates
   DeWitt:
     fips: '48123'
     official_source: 'DeWitt County Clerk (Local Government Code 192.001: the recorder of real-property instruments)'
@@ -1548,10 +1566,17 @@ counties:
     fips: '48173'
     official_source: 'Glasscock County Clerk (Local Government Code 192.001: the recorder of real-property instruments)'
     county_site: https://www.co.glasscock.tx.us
-    provider: county-published records search (provider not recognised)
+    provider: Glasscock County Clerk (Garden City) — the clerk's own bulk-record sales; an online search is linked at idocmarket.com (not exercised
+      here)
     search_url: https://idocmarket.com/GLATX1/Document/Search
     access: vendor_unverified
     evidence:
+    - page: email from the Glasscock County Clerk's office (deputy clerk), 2026-09-24 15:53
+      href: ''
+      text: Our cost for data from sovereignty through September 30, 2026 is $3,008.75 … a check made payable to Glasscock County Clerk along
+        with a 2TB USB and a mailer … If you would like to continue receiving data on a monthly basis, the cost per month is $80 … I will send
+        you the bulk data at the beginning of October to cover everything through September … receive data every week or once a month … pre-packaged
+        USB's or CD's along with mailers.
     - page: https://www.co.glasscock.tx.us
       href: https://idocmarket.com/GLATX1/Document/Search
       text: Search Public Records
@@ -1559,6 +1584,19 @@ counties:
       href: https://idocmarket.com/robots.txt
       text: 'robots.txt read 2026-09-19 (none group): no Disallow line — does not forbid this link''s own path (/GLATX1/Document/Search)'
     clerk_page: https://www.co.glasscock.tx.us/page/County.District.Clerk
+    index_from: the deputy clerk's email states data from sovereignty through September 30, 2026; what the data holds (index, images or both)
+      and its format not yet stated
+    images: not stated in the reply
+    fees: backfile $3,008.75 (sovereignty through 2026-09-30), check payable to Glasscock County Clerk; ongoing data $80 a month, delivered weekly
+      or monthly (deputy clerk's email of 2026-09-24 15:53)
+    restrictions: 'online search: idocmarket.com''s robots.txt has no Disallow line (read 2026-09-19); its terms not read. Use or redistribution
+      terms on the bulk data not yet asked'
+    bulk: 'OFFERED 2026-09-24: send the fee with a 2 TB USB drive and a mailer; the backfile ships at the beginning of October covering everything
+      through September. Updates weekly or monthly on pre-packaged USBs or CDs with mailers the buyer supplies, as a stock left at the office
+      or sent each month. Not purchased; buying is the owner''s decision'
+    contact: Glasscock County Clerk's office; the deputy clerk answered by email
+    last_verified: '2026-09-24'
+    last_successful_retrieval: null
     next_action: the host's robots rule does not forbid retrieval; what remains is the vendor's own terms of use and its search fields, read by
       hand once, before anything is fetched from it
   Goliad:

@@ -22408,6 +22408,13 @@ check(_ccrows["Madison"]["clerk_email"] == "adrian.lawson@madisoncountytx.org" a
       and "x@madisoncountytx.org" in _ccrows["Madison"]["other_emails"] and _ccrows["Madison"]["confidence"] == "reviewed"
       and _ccrows["Denton"]["clerk_email"] == "" and _ccrows["Denton"]["confidence"] == "none" and "michelle.arnett" in _ccrows["Denton"]["other_emails"],
       "clerk_contacts: the hand review writes a deputy's address as the clerk office's and clears a pick it found was another office's")
+_ccgap = {"Reeves": {"county": "Reeves", "clerk_email": ""}, "Anderson": {"county": "Anderson", "clerk_email": ""},
+          "Harris": {"county": "Harris", "clerk_email": "x@cco.hctx.net"}}
+_cc.fill_gaps(_ccgap)
+check(_ccgap["Reeves"]["clerk_email"] == "yabila@reevescounty.org" and _ccgap["Reeves"]["confidence"] == "state directory"
+      and _ccgap["Anderson"]["clerk_email"] == "mstaples@co.anderson.tx.us" and _ccgap["Anderson"]["confidence"] == "located"
+      and _ccgap["Harris"]["clerk_email"] == "x@cco.hctx.net" and _ccgap["Harris"]["oca_clerk_email"] == "teneshia.hudspeth@cco.hctx.net",
+      "clerk_contacts: a county with no page address takes the hand-located one, then the 2025 OCA directory's; a page pick stands and carries the directory's clerk beside it")
 # the registry: 254 counties, every access class a known word with a next action, the two verified leads as verified
 import yaml as _yaml_d
 _reg = _yaml_d.safe_load(open(os.path.join(_dr.ROOT, "data", "deeds", "clerks.yaml"), encoding="utf-8"))

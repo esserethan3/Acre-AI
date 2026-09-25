@@ -25,7 +25,7 @@ address, and data/deeds/clerk_contacts_reviewed.yaml (a hand review: a deputy's
 address in the clerk's office counts) is applied last. Nothing is sent to anyone; this only reads public pages.
 """
 from __future__ import annotations
-import concurrent.futures as cf, csv, html, os, re, sys, time, urllib.error, urllib.parse, urllib.request
+import concurrent.futures as cf, csv, html, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 import yaml
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -33,7 +33,9 @@ REG = os.path.join(ROOT, "data", "deeds", "clerks.yaml")
 VERIFIED = os.path.join(ROOT, "data", "deeds", "clerks_verified.yaml")
 OUT = os.path.join(ROOT, "data", "deeds", "clerk_contacts.csv")
 REVIEWED = os.path.join(ROOT, "data", "deeds", "clerk_contacts_reviewed.yaml")
-COLS = ["county", "fips", "clerk_email", "also_email", "confidence", "why", "other_emails", "phone", "mailing_address", "contact_form", "source_page", "status"]
+LOCATED = os.path.join(ROOT, "data", "deeds", "clerk_contacts_located.csv")
+OCA = os.path.join(ROOT, "data", "deeds", "oca_county_clerks_2025.json")
+COLS = ["county", "fips", "clerk_email", "also_email", "confidence", "why", "oca_clerk", "oca_clerk_email", "other_emails", "phone", "mailing_address", "contact_form", "source_page", "status"]
 FOOTER = re.compile(r"(Useful Links|Nondiscrimination|Disclaimer|Copyright|All rights reserved)\W*$", re.I)
 UA = "Mozilla/5.0 (X11; Linux x86_64) AcreAI-research/1.0 (county clerk contact list)"
 
@@ -324,6 +326,7 @@ def main() -> None:
                 r["other_emails"] = (r["clerk_email"] + " " + r["other_emails"]).strip()
             r.update(clerk_email=m.group(0).lower(), confidence="clerk", why="given in the clerk's own correspondence (clerks_verified.yaml)", status="found")
     apply_reviews(rows)
+    fill_gaps(rows)
     write(rows)
     from collections import Counter
     print(Counter(r["confidence"] for r in rows.values()), f"{time.time() - t0:.0f}s", OUT)
@@ -353,6 +356,39 @@ def apply_reviews(rows: dict) -> None:
                      status="address found was not the clerk's office — locate by hand")
 
 
+def fill_gaps(rows: dict) -> None:
+    """Every county carries the 2025 OCA directory's clerk and clerk email beside
+    the page pick. A county whose own page yielded no address takes, in order,
+    the address located by hand (data/deeds/clerk_contacts_located.csv, main
+    sheet) and then the OCA directory's clerk email (or office email)."""
+    try:
+        oca = json.load(open(OCA, encoding="utf-8")).get("counties", {})
+    except (OSError, ValueError):
+        oca = {}
+    located = {}
+    try:
+        with open(LOCATED, encoding="utf-8") as fh:
+            for r in csv.DictReader(fh):
+                if r["sheet"] == "main" and EMAIL.fullmatch(r["email"].strip()):
+                    located.setdefault(r["county"], r)
+    except OSError:
+        pass
+    for c, r in rows.items():
+        o = oca.get(c) or {}
+        r["oca_clerk"], r["oca_clerk_email"] = o.get("clerk", ""), o.get("clerk_email") or o.get("office_email", "")
+        if r.get("clerk_email"):
+            continue
+        if c in located:
+            L = located[c]
+            r.update(clerk_email=L["email"].strip().lower(), confidence="located",
+                     why=f"located by hand: {L['role'] or 'clerk office'} ({L['source_type']}{', ' + L['source_date'] if L['source_date'] else ''})",
+                     source_page=L["source_url"] or r.get("source_page", ""), status="found")
+        elif r["oca_clerk_email"]:
+            r.update(clerk_email=r["oca_clerk_email"], confidence="state directory",
+                     why=f"2025 OCA county clerk directory: {r['oca_clerk'] or 'the clerk'} (p{o.get('page', '')}, dated {o.get('date', '')})",
+                     source_page=f"https://www.txcourts.gov/media/1460591/2025-county-clerk-offices.pdf#page={o.get('page', '')}", status="found")
+
+
 def write(rows: dict) -> None:
     with open(OUT, "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=COLS)
@@ -366,6 +402,7 @@ if __name__ == "__main__":
         with open(OUT, encoding="utf-8") as fh:
             held = {r["county"]: r for r in csv.DictReader(fh)}
         apply_reviews(held)
+        fill_gaps(held)
         write(held)
         from collections import Counter
         print(Counter(r["confidence"] for r in held.values()), OUT)

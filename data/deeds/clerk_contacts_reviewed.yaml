@@ -41,5 +41,5 @@ counties:
   Starr:      {reject: rguerra@co.starr.tx.us, note: "a site-footer address"}
   Denton:     {reject: michelle.arnett@dentoncounty.gov, note: "the law librarian"}
   Maverick:   {reject: marco.info@co.maverick.tx.us, note: "the site-wide customer-service address"}
-  Polk:       {reject: shock@co.polk.tx.us, note: "an error page's contact address"}
+  Polk:       {use: [shock@co.polk.tx.us], note: "Schelana Hock, Polk County Clerk (2025 OCA directory); the address first seemed an error-page contact"}
   Throckmorton: {reject: donna.beaver@throckmortoncountytx.gov, note: "not confirmed: the page did not load on review"}

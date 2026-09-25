@@ -22385,6 +22385,21 @@ check(_dl.startswith("2 deed references on the appraisal district's record — l
 _dl2 = _slines.LINES["deeds"]({"parcel.deed_refs": 1, "parcel.deed_ref_latest": "2011-03-21", "parcel.deed_ref_latest_kind": "cad_recorded_date", "parcel.deed_ref_latest_id": "2011-12345", "parcel.deed_ref_latest_id_kind": "unverified", "parcel.deed_index_rows": 2, "parcel.deed_transfers": 0})
 check("the district's recorded date, identifier 2011-12345 (form not verified against the clerk)" in _dl2 and "no conveyance among them — a deed of trust or other instrument is not a transfer" in _dl2,
       "sitelines: an unverified identifier form says so, and linked rows without a conveyance say what they are not")
+# the clerk mailing list: addresses read from the page, protected ones decoded, vendors dropped, the clerk's own ranked first
+import clerk_contacts as _cc
+_cfhex = "2a" + "".join(f"{ord(ch) ^ 0x2a:02x}" for ch in "coclerk@co.test.tx.us")
+_ccpage = ('<p>County Clerk Jane Doe <a href="mailto:jdoe@co.test.tx.us">email</a></p>'
+           '<p>E-recording: erecording@cscglobal.com</p><p>Tax Office taxes@co.test.tx.us</p>'
+           f'<span class="__cf_email__" data-cfemail="{_cfhex}">[protected]</span><img src="logo@2x.png">')
+_ccfound = dict(_cc.emails_on(_ccpage))
+_cchosts = {"co.test.tx.us"}
+check(_cc.cf_decode(_cfhex) == "coclerk@co.test.tx.us"
+      and set(_ccfound) == {"jdoe@co.test.tx.us", "taxes@co.test.tx.us", "coclerk@co.test.tx.us"}
+      and _cc.score("coclerk@co.test.tx.us", "", _cchosts)[0] > _cc.score("jdoe@co.test.tx.us", "", _cchosts)[0]
+      and _cc.score("taxes@co.test.tx.us", "Tax Office", _cchosts)[0] < 2
+      and _cc.score("districtclerk@co.test.tx.us", "", _cchosts)[0] < 2
+      and _cc.phones_on("Telephone: (940) 889.3322 Fax: (940) 889.4300") == ["(940) 889-3322"],
+      "clerk_contacts: protected addresses are decoded, vendor and image names dropped, the clerk's own address outranks another office's, and a fax is not a phone")
 # the registry: 254 counties, every access class a known word with a next action, the two verified leads as verified
 import yaml as _yaml_d
 _reg = _yaml_d.safe_load(open(os.path.join(_dr.ROOT, "data", "deeds", "clerks.yaml"), encoding="utf-8"))

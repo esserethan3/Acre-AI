@@ -55,6 +55,7 @@ counties:
     restrictions: "no online index found on the clerk's pages (unchanged). Use or redistribution terms on the copy not yet asked"
     bulk: "OFFERED (sheet received 2026-09-24): send the fee, an unopened USB 3.0 external hard drive of 1 TB or more and a pre-paid return envelope, with a written request and contact details. LGS handles every bulk request and the clerk gives no timeline for it; monthly updates are set up by LGS as an FTP account. Not purchased; buying is the owner's decision"
     contact: "Dawson County Clerk, 400 South 1st Street, Room 205, Lamesa, TX 79331; questions by email to the clerk's office (address on the sheet)"
+    clerk_email: "clare.christy@co.dawson.tx.us"
     last_verified: "2026-09-24"
     last_successful_retrieval: null
     next_action: "before paying, ask whether a pre-1970 backfile exists, the index file format (CSV/database vs a bundled viewer), the image format, the legal-description fields indexed, confidential-record handling, any use terms, and LGS's usual turnaround; then decide on the $750 copy and the $300/yr updates"

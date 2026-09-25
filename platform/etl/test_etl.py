@@ -22398,8 +22398,16 @@ check(_cc.cf_decode(_cfhex) == "coclerk@co.test.tx.us"
       and _cc.score("coclerk@co.test.tx.us", "", _cchosts)[0] > _cc.score("jdoe@co.test.tx.us", "", _cchosts)[0]
       and _cc.score("taxes@co.test.tx.us", "Tax Office", _cchosts)[0] < 2
       and _cc.score("districtclerk@co.test.tx.us", "", _cchosts)[0] < 2
-      and _cc.phones_on("Telephone: (940) 889.3322 Fax: (940) 889.4300") == ["(940) 889-3322"],
-      "clerk_contacts: protected addresses are decoded, vendor and image names dropped, the clerk's own address outranks another office's, and a fax is not a phone")
+      and _cc.phones_on("Telephone: (940) 889.3322 Fax: (940) 889.4300") == ["(940) 889-3322"]
+      and _cc.score("webby@co.test.tx.us", "Department Contacts Useful Links Nondiscrimination Disclaimer", _cchosts)[0] < 2,
+      "clerk_contacts: protected addresses are decoded, vendor and image names dropped, the clerk's own address outranks another office's, a footer address is not the clerk's, and a fax is not a phone")
+_ccrows = {"Madison": {"county": "Madison", "clerk_email": "x@madisoncountytx.org", "other_emails": ""},
+           "Denton": {"county": "Denton", "clerk_email": "michelle.arnett@dentoncounty.gov", "other_emails": ""}}
+_cc.apply_reviews(_ccrows)
+check(_ccrows["Madison"]["clerk_email"] == "adrian.lawson@madisoncountytx.org" and _ccrows["Madison"]["also_email"] == "georgia.hernandez@madisoncountytx.org"
+      and "x@madisoncountytx.org" in _ccrows["Madison"]["other_emails"] and _ccrows["Madison"]["confidence"] == "reviewed"
+      and _ccrows["Denton"]["clerk_email"] == "" and _ccrows["Denton"]["confidence"] == "none" and "michelle.arnett" in _ccrows["Denton"]["other_emails"],
+      "clerk_contacts: the hand review writes a deputy's address as the clerk office's and clears a pick it found was another office's")
 # the registry: 254 counties, every access class a known word with a next action, the two verified leads as verified
 import yaml as _yaml_d
 _reg = _yaml_d.safe_load(open(os.path.join(_dr.ROOT, "data", "deeds", "clerks.yaml"), encoding="utf-8"))

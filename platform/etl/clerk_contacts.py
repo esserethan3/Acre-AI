@@ -4,6 +4,7 @@ email address (and phone) each county publishes for its county clerk, read from
 the county's own pages.
 
     python3 platform/etl/clerk_contacts.py            # data/deeds/clerk_contacts.csv
+    python3 platform/etl/clerk_contacts.py --reviews  # re-apply data/deeds/clerk_contacts_reviewed.yaml to the CSV, no fetching
 
 For every county in data/deeds/clerks.yaml:
     1. the clerk page the registry holds (or, where it holds none, the county
@@ -20,7 +21,8 @@ own domain. The best is written as clerk_email with a confidence:
     other        an address on the page with nothing tying it to the clerk
     none         no address found (the phone, if any, is still written)
 data/deeds/clerks_verified.yaml wins where a clerk's own correspondence gave an
-address. Nothing is sent to anyone; this only reads public pages.
+address, and data/deeds/clerk_contacts_reviewed.yaml (a hand review: a deputy's
+address in the clerk's office counts) is applied last. Nothing is sent to anyone; this only reads public pages.
 """
 from __future__ import annotations
 import concurrent.futures as cf, csv, html, os, re, sys, time, urllib.error, urllib.parse, urllib.request
@@ -30,6 +32,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 REG = os.path.join(ROOT, "data", "deeds", "clerks.yaml")
 VERIFIED = os.path.join(ROOT, "data", "deeds", "clerks_verified.yaml")
 OUT = os.path.join(ROOT, "data", "deeds", "clerk_contacts.csv")
+REVIEWED = os.path.join(ROOT, "data", "deeds", "clerk_contacts_reviewed.yaml")
+COLS = ["county", "fips", "clerk_email", "also_email", "confidence", "why", "other_emails", "phone", "mailing_address", "contact_form", "source_page", "status"]
+FOOTER = re.compile(r"(Useful Links|Nondiscrimination|Disclaimer|Copyright|All rights reserved)\W*$", re.I)
 UA = "Mozilla/5.0 (X11; Linux x86_64) AcreAI-research/1.0 (county clerk contact list)"
 
 EMAIL = re.compile(r"(?<![\w.+-])[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}(?![\w-])")
@@ -129,6 +134,8 @@ def score(email: str, ctx: str, county_hosts: set) -> tuple[int, str]:
     if FREEMAIL.search(email):
         s -= 1; why.append("personal mail service")
     near = ctx[-220:]
+    if FOOTER.search(ctx[-90:].split("<a")[0].strip() or ctx[-90:]):
+        return s - 6, "; ".join(why + ["a site-footer address"])
     if re.search(r"county\s*clerk|county\s*(?:&|and)\s*district\s*clerk", near, re.I):
         s += 3; why.append("text beside it names the county clerk")
     elif OTHER_OFFICE.search(near) and not CLERK_TXT.search(near):
@@ -204,7 +211,7 @@ def find_clerk_page(site: str) -> str | None:
 
 
 def one(county: str, e: dict) -> dict:
-    row = {"county": county, "fips": e.get("fips", ""), "clerk_email": "", "confidence": "none", "why": "",
+    row = {"county": county, "fips": e.get("fips", ""), "clerk_email": "", "also_email": "", "confidence": "none", "why": "",
            "other_emails": "", "phone": "", "mailing_address": "", "contact_form": "", "source_page": "", "status": ""}
     hosts = {host(e.get("county_site")), host(e.get("official_site")), host(e.get("clerk_page"))}
     page_url = e.get("clerk_page")
@@ -316,15 +323,51 @@ def main() -> None:
             if r["clerk_email"] and r["clerk_email"] != m.group(0).lower():
                 r["other_emails"] = (r["clerk_email"] + " " + r["other_emails"]).strip()
             r.update(clerk_email=m.group(0).lower(), confidence="clerk", why="given in the clerk's own correspondence (clerks_verified.yaml)", status="found")
-    cols = ["county", "fips", "clerk_email", "confidence", "why", "other_emails", "phone", "mailing_address", "contact_form", "source_page", "status"]
-    with open(OUT, "w", newline="", encoding="utf-8") as fh:
-        w = csv.DictWriter(fh, fieldnames=cols)
-        w.writeheader()
-        for c in sorted(rows):
-            w.writerow({k: rows[c].get(k, "") for k in cols})
+    apply_reviews(rows)
+    write(rows)
     from collections import Counter
     print(Counter(r["confidence"] for r in rows.values()), f"{time.time() - t0:.0f}s", OUT)
 
 
+def apply_reviews(rows: dict) -> None:
+    """The hand review, applied last: `use` writes the reviewed addresses (the
+    first as clerk_email, the rest as also_email); `reject` clears a pick the
+    reviewer found is not the clerk's office and keeps it among other_emails."""
+    try:
+        rev = (yaml.safe_load(open(REVIEWED, encoding="utf-8")) or {}).get("counties", {})
+    except OSError:
+        return
+    for c, d in rev.items():
+        r = rows.get(c)
+        if not r:
+            continue
+        if d.get("use"):
+            use = [u.lower() for u in d["use"]]
+            if r.get("clerk_email") and r["clerk_email"] not in use:
+                r["other_emails"] = (r["clerk_email"] + " " + r.get("other_emails", "")).strip()
+            r.update(clerk_email=use[0], also_email=" ".join(use[1:]), confidence="reviewed",
+                     why=f"hand review: {d.get('note', '')}", status="found")
+        elif d.get("reject") and r.get("clerk_email", "").lower() == str(d["reject"]).lower():
+            r["other_emails"] = (r["clerk_email"] + " " + r.get("other_emails", "")).strip()
+            r.update(clerk_email="", also_email="", confidence="none", why=f"hand review: {d.get('note', '')}",
+                     status="address found was not the clerk's office — locate by hand")
+
+
+def write(rows: dict) -> None:
+    with open(OUT, "w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=COLS)
+        w.writeheader()
+        for c in sorted(rows):
+            w.writerow({k: rows[c].get(k, "") for k in COLS})
+
+
 if __name__ == "__main__":
-    main()
+    if "--reviews" in sys.argv:
+        with open(OUT, encoding="utf-8") as fh:
+            held = {r["county"]: r for r in csv.DictReader(fh)}
+        apply_reviews(held)
+        write(held)
+        from collections import Counter
+        print(Counter(r["confidence"] for r in held.values()), OUT)
+    else:
+        main()

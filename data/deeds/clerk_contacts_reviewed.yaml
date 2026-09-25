@@ -1,0 +1,45 @@
+# Hand review of data/deeds/clerk_contacts.csv (2026-09-25). A deputy or staff
+# address in the county clerk's office is as good as the clerk's own for a bulk
+# records request. Each decision names what the clerk page shows beside the
+# address. clerk_contacts.py applies this file last; a re-run keeps it.
+#   use:    addresses to write (first is the send-to address, the rest go in also_email)
+#   reject: the address the reader picked is not the clerk's office; leave the county to locate
+counties:
+  Borden:     {use: [jana.underwood@co.borden.tx.us], note: "email in the clerk office's contact block (PO Box 124, Gail)"}
+  Brooks:     {use: [esilvas@co.brooks.tx.us], note: "email in the clerk office's contact block (Falfurrias)"}
+  Camp:       {use: [sandra.knight@co.camp.tx.us], note: "County Clerk Sandra Knight's contact block"}
+  Carson:     {use: [gayla.cates@co.carson.tx.us], note: "Clerk Gayla Cates's contact block"}
+  Chambers:   {use: [hhawthorne@chamberstx.gov], note: "Contact Us: Heather Hawthorne, County Clerk"}
+  Coke:       {use: [carolla.orcutt@co.coke.tx.us], note: "clerk's contact block (Robert Lee)"}
+  Coleman:    {use: [smendoza@colemancounty.gov], note: "clerk office's contact block (Coleman)"}
+  Crockett:   {use: [ninfa.preddy@co.crockett.tx.us], note: "County Clerk Ninfa Preddy"}
+  Dallas:     {use: [cc-inquiry@dallascounty.org], note: "the County Clerk page's address for information and Public Information Act requests"}
+  Duval:      {use: [duvalcoclk@yahoo.com, mggarcia@co.duval.tx.us], note: "the clerk office's own address beside its phone, and its administrative assistant"}
+  Freestone:  {use: [copydesk@co.freestone.tx.us], note: "the page's address 'to request Bulk Land Records from 1933 to present'"}
+  Hartley:    {use: [mmead@hartleycountytx.gov], note: "clerk office's contact block (Channing)"}
+  Karnes:     {use: [griselda.cantu@co.karnes.tx.us], note: "listed under Deputy Clerks"}
+  Kerr:       {use: [ccrecords@cc.kerrcountytx.gov], note: "County Clerk records address (cc.kerrcountytx.gov)"}
+  Lee:        {use: [sharon.blasig@co.lee.tx.us], note: "clerk office's contact block (Giddings)"}
+  Lipscomb:   {use: [chrissy.dunn@co.lipscomb.tx.us], note: "clerk office's contact block (Lipscomb)"}
+  McMullen:   {use: [mattie.martinez@mcmullencounty.org], note: "clerk office's contact block (Tilden)"}
+  Nolan:      {use: [sharla.keith@co.nolan.tx.us], note: "listed as deputy clerk (Sweetwater)"}
+  Presidio:   {use: [carolina.catano@co.presidio.tx.us], note: "Presidio County Clerk Carolina Catano"}
+  Red River:  {use: [chassidy.chandler@redrivercountytx.gov], note: "clerk office's contact block (Annex, Clarksville)"}
+  Roberts:    {use: [toni.rankin@co.roberts.tx.us], note: "clerk office's contact block (Miami)"}
+  Sherman:    {use: [laurarogers@co.sherman.tx.us], note: "clerk office's contact block (Stratford)"}
+  Terrell:    {use: [brivera@co.terrell.tx.us], note: "District and County Clerk (Sanderson)"}
+  Titus:      {use: [lbrosnan@co.titus.tx.us], note: "Staff: County Clerk Leslie Brosnan"}
+  Willacy:    {use: [susan.garza@willacy.gov], note: "clerk office's contact block (Raymondville)"}
+  Morris:     {use: [brittany.andrews@co.morris.tx.us], note: "County Clerk Brittany Andrews"}
+  Stonewall:  {use: [holly.mclaury@stonewallcountytx.org], note: "District / County Clerk Holly McLaury"}
+  Sutton:     {use: [county.district_clerk@co.sutton.tx.us], note: "the combined County & District Clerk's address (County Clerk Pam Thorp)"}
+  Hemphill:   {use: [sylviag@hemphill-clerk.com], note: "in the clerk office's contact block (Canadian); the clerk's own domain"}
+  Madison:    {use: [adrian.lawson@madisoncountytx.org, georgia.hernandez@madisoncountytx.org], note: "County Clerk Adrian Lawson; Georgia Hernandez, Chief Deputy Clerk / Official Public Records"}
+  Brown:      {reject: info@browncountytx.gov, note: "the courthouse's general inbox, not the clerk's"}
+  Runnels:    {reject: info@runnelscounty.org, note: "the courthouse's general inbox, not the clerk's"}
+  Harrison:   {reject: charlesn@co.harrison.tx.us, note: "a site-footer address"}
+  Starr:      {reject: rguerra@co.starr.tx.us, note: "a site-footer address"}
+  Denton:     {reject: michelle.arnett@dentoncounty.gov, note: "the law librarian"}
+  Maverick:   {reject: marco.info@co.maverick.tx.us, note: "the site-wide customer-service address"}
+  Polk:       {reject: shock@co.polk.tx.us, note: "an error page's contact address"}
+  Throckmorton: {reject: donna.beaver@throckmortoncountytx.gov, note: "not confirmed: the page did not load on review"}

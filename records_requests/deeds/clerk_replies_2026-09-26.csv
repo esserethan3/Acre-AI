@@ -17,7 +17,7 @@ Montague,quoted (attachment),see attached Open Records doc,send a check to start
 Atascosa,answered (attachment),see attachment,see attachment,see attachment,
 Colorado,needs your selection,list of available books attached,you highlight which books you want,,
 Navarro,needs your address,digitized 1974–present,estimate after you send your mailing address,,
-Wichita,needs clarification,"clerk asked whether you meant Wichita County, Kansas",,,"reply: Wichita County, Texas"
+Wichita,wrong state (Kansas),"first To coclerk@wichitacounty.org is Wichita County, Kansas; clerk asked which county",,,2026-09-27: told Kansas to disregard; resent to annette.stanley@co.wichita.tx.us
 Burleson,question,clerk asked whether you are with a company,,,reply
 Titus,question,clerk will ask Tyler Tech; asked how other clerks handled it,,,
 Lee,reply with no text,reply shows only the clerk's signature — answers may be in formatting/attachment; open it,,,
@@ -30,11 +30,12 @@ San Patricio,acknowledged,sent to two vendors (1848–1983 and 1983–present),,
 Val Verde,acknowledged,received,,,
 Kerr,auto-reply,will process within 72 hours,,,
 Fort Bend,auto-reply,will respond in 1–2 business days,,,
-Matagorda,address change,coclerk@ and swurtz@ moving to @matagordatx.gov,,,use new addresses for follow-ups
-Jeff Davis,BOUNCED (To),jdcjclerk@co.jeff-davis.tx.us — remote server misconfigured; cc jennifer.wright@jeffdaviscounty.texas.gov not bounced,,,call or resend to the cc address
+Matagorda,address change,coclerk@ and swurtz@ moving to @matagordatx.gov,,,2026-09-27: resent to coclerk@matagordatx.gov cc swurtz@matagordatx.gov
+Jeff Davis,BOUNCED (To),jdcjclerk@co.jeff-davis.tx.us — remote server misconfigured; cc jennifer.wright@jeffdaviscounty.texas.gov not bounced,,,2026-09-27: resent to jennifer.wright@jeffdaviscounty.texas.gov
 Grimes,bounce (cc only),vanessa.burzynski@ blocked; To Barbara Kimich delivered,,,
-Menard,bounce (cc only),christy.eggleston@ blocked; To jpclerk@ delivered but may be the JP clerk,,,call to confirm
+Menard,wrong office (To),To jpclerk@ is the Justice of the Peace office (per county clerk page); cc christy.eggleston@ rejected (550 5.4.1),,,correct address districtcountyclerk@co.menard.tx.us; not resent (your call)
 Coke,cc gone,Jennifer Burdett no longer employed; To Carolla Orcutt is correct,,,
 Collin,out of office,cc Stacey Kemp out; contact Erin Johnson ekjohnson@co.collin.tx.us 972-548-4156,,,
-Tom Green,out of office,out today,,,
+Tom Green,out of office,out today,,,2026-09-27: resent to realestate@co.tom-green.tx.us cc clerk
 Cameron,out of office,staff training,,,
+Brazoria,not delivered,joyceh@brazoria-county.com (state directory) — domain's mail server times out; Gmail gives up 2026-09-28,,,2026-09-27: resent to cclerkpublic@brazoriacountytx.gov (clerk's general inbox per brazoriacountyclerktx.gov)

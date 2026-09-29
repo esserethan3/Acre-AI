@@ -109,6 +109,7 @@ import sdrwell                                                           # noqa:
 import ucmrresults                                                       # noqa: E402
 import gammodel                                                           # noqa: E402
 import waterplan                                                            # noqa: E402
+import providerlinks                                                        # noqa: E402
 import watermaster                                                          # noqa: E402
 import hazards                                                             # noqa: E402
 import programgeo                                                           # noqa: E402
@@ -176,7 +177,14 @@ def utilities_line(r: dict) -> str | None:
     spills = _sso.clause(r.get("parcel.county"))
     if spills:
         tail += f". {spills[0].upper()}{spills[1:]}"
-    return " · ".join(bits) + tail + (f". {who}" if who else "")
+    # The systems whose reported service area overlaps the certificated area,
+    # as candidates in those words (providerlinks.py): the CCN reaches no PWS
+    # id, so this is the evidence there is, said as evidence.
+    links = providerlinks.ccn_pws_clause(r.get("parcel.water_ccn_no")) if _named(w) and r.get("parcel.water_ccn_no") else ""
+    line = " · ".join(bits) + tail + (f". {who}" if who else "")
+    if links:
+        line = line.rstrip(".") + f". Water CCN {r.get('parcel.water_ccn_no')}{links}"
+    return line
 
 
 def _m(v: float) -> str:
@@ -2471,7 +2479,11 @@ def water_system_line(r: dict) -> str | None:
             f"the boundary: not a will-serve commitment, not an available-capacity figure and not a tap; the system's own capacity statement is the record to request{ccn_note}"
             + ("" if any(pwsrestrict.restriction(a["pwsid"]) for a in areas[:2]) else
                ("; the system is not on TCEQ's list of systems reporting water-use restrictions — a list systems report themselves onto, so not a finding that none is in force" if pwsrestrict.meta() else ""))
-            + _infra)
+            + _infra
+            # The certificates whose area overlaps each system's, as candidates
+            # in those words (providerlinks.py) — after everything the line
+            # states, because a candidate is not a fact about the system.
+            + "".join(f"; for {a['pwsid']}, " + c[2:] for a in areas[:2] for c in [providerlinks.pws_ccn_clause(a["pwsid"])] if c.startswith("; ")))
 
 
 def water_use_line(r: dict) -> str | None:
@@ -2607,6 +2619,70 @@ def water_plan_line(r: dict) -> str | None:
     line = (head + body + f" (TWDB {plan}, read {vint}) — regional planning projections for water user groups summed by county, "
             "not a permit, not supply available to this parcel and not a finding about it; the water-system and CCN lines say who serves here")
     return line + (_plan_cycle_clause(cty, "2027") or "")
+
+
+def water_planning_area_line(r: dict) -> str | None:
+    """The 2027 State Water Plan water user group whose boundary holds the
+    centroid (waterplan.planning_area_at over data/overlays/wug_2027.geojson,
+    read at render time from location.lat, location.lon, with parcel.county
+    for the county-other case and parcel.gross_acres for the parcel's
+    extent), with that group's own plan figures from the entity level of
+    swp_2027.json: population, demand, existing supply and its sources,
+    need and unmet need, the recommended strategies and the projects that
+    serve it. A centroid outside every utility boundary is counted under
+    the county's County-Other group, named from the county and said so.
+    Every boundary within the parcel's own extent about the centroid is
+    named as the centroid-and-radius approximation it is. A planning
+    boundary is where the plan counts demand — never the CCN, the reported
+    service area, a supply entitlement or connection capacity."""
+    lat, lon = r.get("location.lat"), r.get("location.lon")
+    cty = r.get("parcel.county")
+    if not waterplan.has_layer():
+        return None
+    if lat is None or lon is None:
+        if not _named(cty):
+            return None
+        return (f"planning area: not evaluated for a water user group — the record carries no centroid to place in TWDB's 2027 plan boundaries; "
+                f"{cty} County's plan roll-up is on the water-plan line")
+    pa = waterplan.planning_area_at(lat, lon, county=cty if _named(cty) else None, acres=r.get("parcel.gross_acres"))
+    if pa is None:
+        return None
+    lm, wm = pa["layer"], waterplan.cycle_meta("2027")
+    tol = lm.get("tolerance_m")
+    if pa["inside"]:
+        parts = []
+        for a in pa["inside"]:
+            g = a.get("group") or {}
+            im = a.get("inside_m")
+            edge = (f", {im:,.0f} m inside its boundary" + (" — a boundary case at this layer's precision" if tol is not None and im <= tol + 5 else "")
+                    if im is not None else "")
+            parts.append(f"{a['name']} ({a.get('subtype') or 'group'}, planning region {a.get('region') or '?'}; plan database entity {a.get('id') or 'unjoined'}){edge}"
+                         + (f": {waterplan.describe_group(g)}" if g else ": no entity record joined to this boundary")
+                         + providerlinks.wug_clause(a.get("id")))
+        head = "planning area: the centroid lies inside the 2027 State Water Plan boundary of " + "; and of ".join(parts)
+    else:
+        co = pa.get("county_other")
+        head = "planning area: the centroid lies outside every utility boundary TWDB drew for the 2027 State Water Plan"
+        if co:
+            head += (f", so its municipal demand is counted under {co['name']} (plan database entity {co['id']}) — named from the county, not from a "
+                     f"drawn polygon; the layer's county-other areas are the county less its utilities and the overlay's meta records the sample that showed it: "
+                     f"{waterplan.describe_group(co)}")
+        elif pa.get("county_named"):
+            head += f"; the workbook carries no County-Other group for {cty} County under that name, so none is named"
+        else:
+            head += "; the county is not named on the record, so its County-Other group cannot be named"
+    near = pa.get("near") or []
+    if near:
+        r_m = pa.get("radius_m") or 0
+        acres = r.get("parcel.gross_acres")
+        head += (f"; within the parcel's own extent ({float(acres):,.1f} acres, about {r_m:,.0f} m about the centroid — a circle standing in for the outline, "
+                 f"not an intersection with it) the boundary of " + "; and of ".join(f"{n['name']} ({n.get('subtype') or 'group'}) lies {n['boundary_m']:,.0f} m away" for n in near[:3])
+                 + (f"; {len(near) - 3} more not listed" if len(near) > 3 else "") + " — the parcel may straddle a planning boundary")
+    return (head + f" (TWDB WUG_2027 boundaries, read {lm.get('retrieved') or 'undated'}, {lm.get('matched') or '?'} of {lm.get('served') or '?'} joined to the "
+            f"plan workbook by name and twelve decade figures{', simplified to about ' + str(tol) + ' m' if tol else ''}; workbook v{wm.get('workbook_version') or '?'}, "
+            f"{wm.get('workbook_version_statement') or 'version unstated'}) — a planning boundary is where the plan counts demand: not the utility's CCN, "
+            "not its reported service area, not a supply entitlement and not connection capacity; the utilities and water-system lines say who serves here, "
+            "and the plan's figures are its estimates in acre-feet a year, not commitments")
 
 
 def _project_text(p: dict) -> str:
@@ -3367,6 +3443,7 @@ LINES = {
     "entity_pumpage": entity_pumpage_line,
     "usgs_groundwater": usgs_groundwater_line,
     "water_plan": water_plan_line,
+    "water_planning_area": water_planning_area_line,
     "gauge": gauge_line,
     "reservoir": reservoir_line,
     "drought": drought_line,

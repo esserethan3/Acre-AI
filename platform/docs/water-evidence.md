@@ -665,6 +665,81 @@ by id in `pws_areas.meta.json` (`without_geometry`, with the reason: no
 rings at the service, at full precision too); no boundary is drawn for
 them and `pwsarea.py` says nothing about them.
 
+Since 2026-09-29 the same line also prints, for each system, the water CCNs
+whose certificated area overlaps the system's reported area as "candidate
+water CCNs by boundary overlap: 10640 SAN ANTONIO WATER SYSTEM (the two areas
+are coincident: 100% of the system's area inside the CCN area, 99% the other
+way; names agree) — candidates, unverified …" from
+`data/water/provider_links.json` (`build_provider_links.py`,
+`providerlinks.py`); the utilities line prints the same relation from the
+CCN's side, and the planning-area line from the plan entity's. The link
+between a certificate and a system is NOT held anywhere public — the PUC
+publishes CCNs with no PWS id and TCEQ dropped CCN information from its
+database in 2014 — so an overlap of two agencies' drawings is printed as the
+candidate it is, with the shares and the name witness, and never used to
+attach a system's record to a parcel. See [ccn-provider.md](ccn-provider.md).
+
+## Planning area (TWDB 2027 plan water user group boundaries + the plan workbook's entity level) — whose planning demand the centroid is counted under
+
+`build_swp_workbook.py --cycle 2027` now keeps the 2027 State Water Plan
+data summary workbook per WATER USER GROUP as well as per county: 2,993
+groups by the planning database's own `Whole WUG EntityRWPId`, each with
+its county-and-basin split rows (population, demand, existing supply,
+need, surplus and unmet need by decade), its existing supplies by source
+and seller, its strategies with supply and unit cost, and the projects
+that serve it; 3,177 projects stored once each with sponsors, capital
+cost, online decade, components and the groups and counties served. The
+builder sums the splits back to the county roll-up for every county and
+decade and refuses to write if they differ (`meta.reconciliation`).
+`build_wug_areas.py` pages TWDB's `WUG_2027` boundary layer (1,959
+municipal polygons) and joins every polygon to its workbook entity **by
+name and all twelve decade figures** — the layer's `EntityID` is an
+alphabetical sequence that matched the planning id on 4 of 1,053
+overlapping numbers, and it is not a PWS id or a CCN either — then
+writes the 1,705 utility and collective-reporting polygons to
+`data/overlays/wug_2027.geojson` (5 m topology-preserving simplification,
+the full-precision pages kept uncommitted). The 254 county-other polygons
+are derived at lookup: the meta records a 10,160-point statewide sample
+in which no point fell in a utility and a county-other polygon at once,
+98.5% fell in exactly one polygon, 137 fell in none (coastal counties'
+bays), 11 in two utility polygons and 5 across a county line.
+
+`waterplan.planning_area_at` finds the boundary holding the centroid at
+render time, the metres from the centroid to that boundary, and — from
+`parcel.gross_acres` — every boundary within the parcel's own extent
+about the centroid; the `water_planning_area` site line reads "planning
+area: the centroid lies inside the 2027 State Water Plan boundary of New
+Braunfels (Utility, planning region L; plan database entity 1987), 515 m
+inside its boundary: projected population 140,358 in 2030 and 594,914 in
+2080; demand 28,111 acre-ft/yr in 2030 and 118,858 in 2080; existing
+supply 30,496 in 2030 (Canyon Lake/Reservoir bought from
+Guadalupe-Blanco River Authority 8,400; …); identified need 0 in 2030 and
+88,362 in 2080; recommended strategies would supply 24,543 in 2030 and
+94,513 in 2080, led by …; 10 recommended projects serve the group,
+capital cost $602,429,000 in the plan's estimate, largest … (TWDB
+WUG_2027 boundaries, read 2026-09-29, 1959 of 1959 joined to the plan
+workbook by name and twelve decade figures, simplified to about 5 m;
+workbook v1, …) — a planning boundary is where the plan counts demand:
+not the utility's CCN, not its reported service area, not a supply
+entitlement and not connection capacity; the utilities and water-system
+lines say who serves here, and the plan's figures are its estimates in
+acre-feet a year, not commitments". Outside every utility boundary the
+line says the demand is counted under the county's County-Other group
+"named from the county, not from a drawn polygon" and gives that group's
+figures; a centroid within the layer's tolerance of its boundary is
+called "a boundary case at this layer's precision"; a boundary the
+parcel's extent reaches is named with its distance as "a circle standing
+in for the outline, not an intersection with it — the parcel may
+straddle a planning boundary"; a record with no centroid is "not
+evaluated for a water user group" with the county named; a centroid with
+no county on the record says why county-other cannot be named. On the
+four pilot-county lead layers held in `platform/app/` (Comal, Hays,
+Kendall, Gillespie: 1,698 leads) the line placed 1,199 inside a utility
+boundary, 499 under county-other and named a second boundary within the
+parcel's extent for 115, at 4 ms a lead; downtown San Antonio reads San
+Antonio Water System, western Kerr County reads County-Other, Kerr. No
+score reads it.
+
 ## Water loss audits (TWDB) — the utility's own water balance
 
 `build_water_loss.py` reads TWDB's historical water-loss audit workbook

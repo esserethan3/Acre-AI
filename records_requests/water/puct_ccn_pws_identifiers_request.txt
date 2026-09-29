@@ -1,0 +1,87 @@
+PUBLIC INFORMATION ACT REQUEST — UTILITY REGISTRY IDENTIFIERS (CCN NUMBER TO PUBLIC WATER SYSTEM ID)
+Agency: Public Utility Commission of Texas (PUCT)
+Office: Central Records (Public Information Act requests)
+Contact page: https://www.puc.texas.gov/agency/about/contact/pia/
+E-mail the page names for requests: centralrecords@puc.texas.gov
+Prepared: 2026-09-29
+Prepared by ACRE AI for submission by a person. NOT SENT.
+
+Supersedes: tceq_water_utility_database_request.txt (2026-09-21), which asked TCEQ
+for a CCN-to-PWS crosswalk from its Water Utility Database. TCEQ's own guidance
+(https://www.tceq.texas.gov/downloads/drinking-water/plan-technical-review/guidance/viewplaninst.pdf)
+states that when the utility programs transferred to the PUC on 1 September 2014,
+"Information concerning CCN and rates information has been removed and iWUD has
+been restructured and renamed the Water Districts Database". The CCN record has
+been the PUC's since that date, so the PUC is the custodian to ask.
+
+---
+
+To the Public Information Officer:
+
+Under the Texas Public Information Act, Chapter 552 of the Government Code, I
+am requesting an electronic copy of the identifier fields the Commission's
+water and sewer utility registry (the database behind the Commission's
+Certificate of Convenience and Necessity records, whatever its current name)
+maintains for each certificated water or sewer utility, in the registry's
+existing native electronic format — a database export, CSV, XLSX or delimited
+text, whatever the system already produces.
+
+I am requesting EXISTING RECORDS. I am not asking the Commission to create a
+new report, perform analysis or answer questions about the data. If the
+information exists in more than one table, a copy of each is sufficient, with
+the field list or data dictionary the Commission already keeps.
+
+Where the registry maintains them, please include for each utility record:
+
+  - the Commission's utility identifier and the utility's name
+  - each water CCN number and each sewer CCN number associated with the
+    utility, with the status and the grant, amendment, transfer and
+    cancellation dates the record carries
+  - each TCEQ public water system identification number (PWS ID) the record
+    associates with the utility or with a CCN, as captured on CCN
+    applications, sale-transfer-merger filings or the registry itself
+  - the utility's classification (investor-owned utility, municipality, water
+    supply corporation, district, other) as the registry classifies it
+  - the counties the record names
+  - the date of the record's last update
+
+If the registry does not hold PWS identification numbers as a field, please
+say so, and provide instead the CCN application and sale-transfer-merger
+records' PWS identification field for currently certificated utilities, if
+that exists as a retrievable field.
+
+I am not requesting the names, home addresses, e-mail addresses or telephone
+numbers of individuals, and I am not requesting rate or tariff documents.
+
+Please treat this request as a request for the charge estimate FIRST, under
+Section 552.2615. I will confirm in writing before any production begins and
+before any charge is incurred. If the estimated charge would exceed $40, please
+provide the itemised estimate and do not proceed until I have accepted it.
+
+If any part of the request is withheld, please identify the exception relied
+upon and provide the remainder.
+
+Thank you.
+
+---
+Notes for the person sending this (not part of the letter):
+  - The PUC's CCN mapping data (ftp.puc.texas.gov, PUCT_CCN_WATER_TXSP.zip,
+    read 2026-09-23) carries the CCN number and the utility's name and no
+    PWS id; its investor-owned register (data.texas.gov auk8-env9, read
+    2026-09-17) carries the CCN number and no PWS id either. The CCN
+    application forms the Commission publishes (CCN-Obtain-Water.pdf) ask the
+    applicant for the TCEQ PWS id, which is why the registry or the
+    application records are the place the pairing exists.
+  - Until an answer arrives, data/water/provider_links.json carries every
+    CCN whose certificated area overlaps a system's reported service area as a
+    CANDIDATE with the overlap's shares — evidence, said as evidence, never
+    the link.
+  - When the response arrives, note the date and the Commission's reference,
+    then:  python3 platform/etl/import_provider_links.py <file> --source "PUCT PIA response <ref>, received <date>"
+    The importer accepts rows on identifiers only, holds rows whose identifier
+    is not yet in a held layer as unresolved, rejects name-only rows, writes
+    the contradiction on any accepted row that disagrees with a coincident
+    boundary candidate, and tells you to rerun build_provider_links.py.
+  - TCEQ's side of the same pairing — whether SDWIS/State carries a CCN field
+    on the system record — is asked in tceq_sdwis_facility_capacity_request.txt
+    and is a different custodian's record; both can be sent.

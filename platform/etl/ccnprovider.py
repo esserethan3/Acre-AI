@@ -71,10 +71,13 @@ READS = {
 UNRESOLVED_PWS = (
     "SDWIS records (connections, population served, compliance, enforcement, lead and copper, site visits) "
     "and the TWDB water-loss audits are keyed by PWS identifier; this parcel reaches a CCN number, and no "
-    "CCN-to-PWS crosswalk is published that this box can reach — the Texas open data portal carries the PUC's "
-    "investor-owned register and no CCN/PWS mapping, and TCEQ's Water Utility Database, which carries both, "
-    "sits behind a viewer this programme records as unreachable. Resolved by that crosswalk, or by the "
-    "provider naming its PWS id."
+    "CCN-to-PWS crosswalk is published that this box can reach — the PUC has been the custodian of CCN records "
+    "since 1 September 2014 and publishes them with no PWS id (its investor-owned register and its CCN mapping "
+    "data), and TCEQ's former Water Utility Database dropped its CCN information in that transfer and is now the "
+    "Water Districts Database (TCEQ's own guidance, viewplaninst.pdf). Where a system's reported service area "
+    "overlaps the certificated area, provider_links.json carries it as a CANDIDATE with the overlap's shares, "
+    "never as the link. Resolved by the provider naming its PWS id under the CCN, by the PUC's utility record "
+    "naming it, or by SDWIS/State's CCN field where TCEQ holds one — the prepared requests ask for exactly that."
 )
 
 NOT_IN_THIS_STORE = (

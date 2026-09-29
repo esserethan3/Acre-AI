@@ -64,14 +64,49 @@ a **CCN number**.
 
 **No CCN-to-PWS crosswalk is published that this box can reach.** Searched
 2026-09-21: the Texas open data portal carries the PUC's investor-owned register
-(`auk8-env9`) and no CCN/PWS mapping. TCEQ's Water Utility Database carries both
-identifiers and sits behind the Drinking Water Watch viewer that this programme
-already records as unreachable from here.
+(`auk8-env9`) and no CCN/PWS mapping. **Corrected 2026-09-29:** the earlier
+version of this page said TCEQ's Water Utility Database carries both
+identifiers. TCEQ's own guidance
+(`viewplaninst.pdf`) says that when the utility programs transferred to the
+PUC on 1 September 2014, "Information concerning CCN and rates information has
+been removed and iWUD has been restructured and renamed the Water Districts
+Database". The CCN record has been the PUC's since then, and the PUC publishes
+it (its CCN mapping data on `ftp.puc.texas.gov`, read 2026-09-23; its
+investor-owned register) with no PWS id. The prepared TCEQ letter was withdrawn
+and replaced by `records_requests/water/puct_ccn_pws_identifiers_request.txt`,
+addressed to the custodian; TCEQ's side (a CCN field on the SDWIS/State system
+record, if held) stays in the SDWIS capacity letter. TCEQ's Drinking Water Watch
+is decommissioned in favour of `dwv.tceq.texas.gov`, a single-page application
+whose backend is not a public export route.
 
 So **no SDWIS record is attached to any parcel through a CCN**. Every read carries
-`pws_link: "unresolved"` and the reason, naming what would resolve it — that
-crosswalk, or the provider stating its own PWS id. Matching a CCN holder's name to
-a water system's name would be exactly the join this repo does not make.
+`pws_link: "unresolved"` and the reason, naming what would resolve it — the
+PUC's registry pairing, or the provider stating its own PWS id. Matching a CCN
+holder's name to a water system's name would be exactly the join this repo does
+not make.
+
+**What IS held, as evidence: the provider relationship table**
+(`platform/bulk/build_provider_links.py` → `data/water/provider_links.json`,
+read by `platform/etl/providerlinks.py`). Every CCN whose certificated area
+overlaps a system's reported service area (TWDB's provisional boundaries) is a
+**CANDIDATE** row carrying the share of each area inside the other, the shape
+of the overlap (coincident; one enveloped by the other; partial) and whether the
+two records' names agree — recorded as a witness, never as the basis. Polygons
+are dissolved by identifier first, so a certificate granted as fourteen bounded
+areas meets a system once. On 2026-09-29: 1,874 CCN numbers, 1,757 with at
+least one candidate, 117 with none; 2,040 of the 4,733 CCN–system pairs are
+coincident drawings and 1,463 pairs agree on the name. The **VERIFIED** rows
+are the 324 CCNs the PUC's own register lists under the number the CCN layer
+carries (an identifier the PUC published), and whatever a records response
+establishes: `platform/etl/import_provider_links.py` accepts a response row on
+identifiers only, holds a row whose identifier is not yet in a held layer as
+unresolved, rejects name-only rows, writes on an accepted row any contradiction
+with a coincident boundary candidate, and hands off to the builder. The
+utilities line prints the candidates as "candidate water systems by boundary
+overlap … — candidates, unverified" and says what would verify them; the
+water-system line does the same from the system's side; the planning-area line
+does it for the plan entity. Wastewater permits carry a permittee name and no
+CCN or PWS id, so no permit is linked to anything, and the table's meta says so.
 
 ## What the register does not carry
 

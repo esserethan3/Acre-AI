@@ -12298,6 +12298,231 @@ if os.path.exists(os.path.join(_swroot, "data", "water", "swp_2027.json")):
           and "2026 Board-adopted Regional Water Plans" in _wpl.cycle_meta("2027").get("workbook_version_statement", ""),
           "the committed 2027 store carries Travis County's roll-up and the workbook's own version statement")
 
+# ---------------------------------------------------------------- the entity level of the plan workbook, the WUG boundary join, and the planning-area line
+print("build_swp_workbook.entities / reconcile / build_wug_areas.match / waterplan.planning_area_at / the planning-area line")
+import build_wug_areas as _bwa                                          # noqa: E402
+_DEC = ("2030", "2040", "2050", "2060", "2070", "2080")
+
+
+def _dcols(prefix, *vals):
+    return {f"{prefix} {d}": v for d, v in zip(_DEC, vals)}
+
+
+_ent = {"WUGPopulation&Demand": ([], [dict({"Whole WUG EntityRWPId": 11, "Split WUG EntityRWPId": 111, "WUG Name": "Riverton", "WUG Split Region": "K", "WUG Split County": "Fixture", "WUG Split Basin": "Colorado", "WUG Type": "Municipal", "WUG Subtype": "Utility", "WUG selected by planning region as major water provider?": "Yes"}, **_dcols("Projected Population", 100, 110, 120, 130, 140, 150), **_dcols("Projected Water Demand", 10, 11, 12, 13, 14, 15)),
+                                     dict({"Whole WUG EntityRWPId": 11, "Split WUG EntityRWPId": 112, "WUG Name": "Riverton", "WUG Split Region": "K", "WUG Split County": "Other", "WUG Split Basin": "Brazos", "WUG Type": "Municipal", "WUG Subtype": "Utility", "WUG selected by planning region as major water provider?": "Yes"}, **_dcols("Projected Population", 50, 50, 50, 50, 50, 50), **_dcols("Projected Water Demand", 5, 5, 5, 5, 5, 5)),
+                                     dict({"Whole WUG EntityRWPId": 12, "Split WUG EntityRWPId": 121, "WUG Name": "County-Other, Fixture", "WUG Split Region": "K", "WUG Split County": "Fixture", "WUG Split Basin": "Colorado", "WUG Type": "Municipal", "WUG Subtype": "County-Other"}, **_dcols("Projected Population", 900, 900, 900, 900, 900, 900), **_dcols("Projected Water Demand", 90, 90, 90, 90, 90, 90)),
+                                     dict({"Whole WUG EntityRWPId": None, "WUG Name": None}),
+                                     dict({"Whole WUG EntityRWPId": 13, "Split WUG EntityRWPId": 131, "WUG Name": "Irrigation, Fixture", "WUG Split Region": "K", "WUG Split County": "Fixture", "WUG Split Basin": "Colorado", "WUG Type": "Irrigation", "WUG Subtype": "Irrigation"}, **_dcols("Projected Water Demand", 200, 200, 200, 200, 200, 200))]),
+        "WUGSurplus&Need": ([], [dict({"Whole WUG EntityRWPId": 11, "Split WUG EntityRWPId": 111, "WUG Name": "Riverton", "WUG Split Region": "K", "WUG Split County": "Fixture", "WUG Split Basin": "Colorado", "WUG Type": "Municipal", "WUG Subtype": "Utility", "WUG has a water supply need in at least one planning decade?": "Yes"}, **_dcols("Existing WUG Supply Total", 8, 8, 8, 8, 8, 8), **_dcols("Water Supply Need Only", 2, 3, 4, 5, 6, 7), **_dcols("Water Supply Need (-)/Surplus (+)", -2, -3, -4, -5, -6, -7)),
+                                 dict({"Whole WUG EntityRWPId": 11, "Split WUG EntityRWPId": 112, "WUG Name": "Riverton", "WUG Split Region": "K", "WUG Split County": "Other", "WUG Split Basin": "Brazos", "WUG Type": "Municipal", "WUG Subtype": "Utility", "WUG has a water supply need in at least one planning decade?": "Yes"}, **_dcols("Existing WUG Supply Total", 9, 9, 9, 9, 9, 9), **_dcols("Water Supply Need Only", 0, 0, 0, 0, 0, 0), **_dcols("Water Supply Need (-)/Surplus (+)", 4, 4, 4, 4, 4, 4)),
+                                 dict({"Whole WUG EntityRWPId": 12, "Split WUG EntityRWPId": 121, "WUG Name": "County-Other, Fixture", "WUG Split Region": "K", "WUG Split County": "Fixture", "WUG Split Basin": "Colorado", "WUG Type": "Municipal", "WUG Subtype": "County-Other", "WUG has a water supply need in at least one planning decade?": "No"}, **_dcols("Existing WUG Supply Total", 100, 100, 100, 100, 100, 100), **_dcols("Water Supply Need Only", 0, 0, 0, 0, 0, 0), **_dcols("Water Supply Need (-)/Surplus (+)", 10, 10, 10, 10, 10, 10)),
+                                 dict({"Whole WUG EntityRWPId": 13, "Split WUG EntityRWPId": 131, "WUG Name": "Irrigation, Fixture", "WUG Split Region": "K", "WUG Split County": "Fixture", "WUG Split Basin": "Colorado", "WUG Type": "Irrigation", "WUG Subtype": "Irrigation"}, **_dcols("Existing WUG Supply Total", 200, 200, 200, 200, 200, 200), **_dcols("Water Supply Need Only", 0, 0, 0, 0, 0, 0))]),
+        "WUGSurplus&UnmetNeed": ([], [dict({"Whole WUG EntityRWPId": 11, "Split WUG EntityRWPId": 111, "WUG Name": "Riverton", "WUG Split Region": "K", "WUG Split County": "Fixture", "WUG Split Basin": "Colorado", "WUG Type": "Municipal", "WUG Subtype": "Utility", "WUG has a water supply unmet need in at least one planning decade?": "Yes"}, **_dcols("Water Supply Unmet Need Only", 0, 0, 0, 0, 1, 2), **_dcols("Recommended Strategy Supply Total", 2, 3, 4, 5, 5, 5))]),
+        "WUGExistingSuppliesBySource": ([], [dict({"Whole WUG EntityRWPId": 11, "Split WUG EntityRWPId": 111, "WUG Name": "Riverton", "Source Id": 7, "Source Name": "Trinity Aquifer", "Source Type": "Groundwater", "Source Subtype": "Groundwater", "Salinity Type": "Fresh", "Source County": "Fixture", "Seller EntityRWPId": None, "Seller Name": "Self-supplied"}, **_dcols("Existing WUG Supply", 8, 8, 8, 8, 8, 8)),
+                                             dict({"Whole WUG EntityRWPId": 11, "Split WUG EntityRWPId": 112, "WUG Name": "Riverton", "Source Id": 7, "Source Name": "Trinity Aquifer", "Source Type": "Groundwater", "Source Subtype": "Groundwater", "Salinity Type": "Fresh", "Source County": "Fixture", "Seller EntityRWPId": None, "Seller Name": "Self-supplied"}, **_dcols("Existing WUG Supply", 9, 9, 9, 9, 9, 9))]),
+        "WMSSupply": ([], [dict({"Whole WUG EntityRWPId": 11, "Split WUG EntityRWPId": 111, "Benefiting WUG Name": "Riverton", "WUG Split County": "Fixture", "WMS Id": 501, "State Water Plan WMS Name": "New Well Field", "State Water Plan WMS Type": "Groundwater wells and other", "WMS Recommendation Type": "Recommended", "WMS Sponsor EntityRWPId": 11, "WMS Sponsor/Seller Name": "Riverton", "Source Id": 7, "Source Name": "Trinity Aquifer", "Source Type": "Groundwater"}, **_dcols("Strategy Supply", 2, 3, 4, 5, 5, 5), **_dcols("WUG Level Unit Cost", 900, 900, 900, 900, 900, 900)),
+                           dict({"Whole WUG EntityRWPId": 11, "Split WUG EntityRWPId": 112, "Benefiting WUG Name": "Riverton", "WUG Split County": "Other", "WMS Id": 501, "State Water Plan WMS Name": "New Well Field", "State Water Plan WMS Type": "Groundwater wells and other", "WMS Recommendation Type": "Recommended", "WMS Sponsor EntityRWPId": 11, "WMS Sponsor/Seller Name": "Riverton", "Source Id": 7, "Source Name": "Trinity Aquifer", "Source Type": "Groundwater"}, **_dcols("Strategy Supply", 1, 1, 1, 1, 1, 1), **_dcols("WUG Level Unit Cost", 900, 900, 900, 900, 900, 900))]),
+        "WMSInfrastructureProjects": ([], [{"WMS Project Id": 9001, "Project Name": "Riverton Well Field", "List of Project Sponsors": " Riverton, Fixture County WSC", "Capital Cost": 5000000, "Online Decade": 2030, "Project Recommendation Type": "Recommended", "Project Sponsor Region": "K", "Planning Region(s) Served by Project": " K", "Project Components": " Well, Pipeline"},
+                                           {"WMS Project Id": None, "Project Name": "blank"}]),
+        "WMSSupply&ProjectRelationships": ([], [{"WMS Project Id": 9001, "Whole WUG EntityRWPId": 11, "Split WUG EntityRWPId": 111, "WUG Split County": "Fixture", "WUG Name": "Riverton", "Benefiting WUG Name": "Riverton"},
+                                                {"WMS Project Id": 9001, "Whole WUG EntityRWPId": 11, "Split WUG EntityRWPId": 112, "WUG Split County": "Other", "WUG Name": "Riverton", "Benefiting WUG Name": "Riverton"},
+                                                {"WMS Project Id": 9001, "Whole WUG EntityRWPId": 12, "Split WUG EntityRWPId": 121, "WUG Split County": "Fixture", "WUG Name": "County-Other, Fixture", "Benefiting WUG Name": "County-Other, Fixture"}]),
+        "ExistingSourceTotalAvailability": ([], [])}
+_e = _bsw.entities(_ent)
+_w11 = _e["wugs"]["11"]
+check(set(_e["wugs"]) == {"11", "12", "13"} and _e["rows_without_entity_id"] == 1 and _w11["name"] == "Riverton" and _w11["major_provider"] and _w11["counties"] == ["Fixture", "Other"]
+      and len(_w11["splits"]) == 2 and _w11["population"]["2030"] == 150.0 and _w11["demand"]["2080"] == 20.0 and _w11["existing_supply"]["2030"] == 17.0
+      and _w11["need"] == {"2030": 2.0, "2040": 3.0, "2050": 4.0, "2060": 5.0, "2070": 6.0, "2080": 7.0} and _w11["surplus"]["2030"] == 4.0 and _w11["has_need"] and _w11["has_unmet_need"] and _w11["unmet_need"]["2080"] == 2.0,
+      f"a group keeps its splits and its totals are the sums of its own splits; a blank row is dropped and counted: {_w11['counties']} {_w11['population']}")
+check(len(_w11["supplies"]) == 1 and _w11["supplies"][0]["supply"]["2030"] == 17.0 and _w11["supplies"][0]["seller"] == "Self-supplied"
+      and len(_w11["strategies"]) == 1 and _w11["strategies"][0]["supply"] == {"2030": 3.0, "2040": 4.0, "2050": 5.0, "2060": 6.0, "2070": 6.0, "2080": 6.0} and _w11["strategies"][0]["unit_cost"]["2030"] == 900.0,
+      "an existing supply is one entry per source and seller summed over the splits; a strategy one entry per WMS and source, its unit cost carried once")
+_p = _e["projects"]
+check(list(_p) == ["9001"] and _p["9001"]["sponsors"] == ["Riverton", "Fixture County WSC"] and _p["9001"]["components"] == ["Well", "Pipeline"] and _p["9001"]["wugs"] == ["11", "12"] and _p["9001"]["counties"] == ["Fixture", "Other"]
+      and _w11["projects"] == ["9001"] and _e["wugs"]["12"]["projects"] == ["9001"] and _p["9001"]["capital_cost"] == 5000000.0,
+      f"a project serving two groups in two counties is one record with one capital cost, listing the groups and counties it serves: {_p}")
+_sw2 = _bsw.summarize(_ent)
+_rc = _bsw.reconcile(_sw2, _e["wugs"])
+check(_rc["agrees"] and _rc["counties_checked"] == 2 and _rc["mismatches"] == [] and _sw2["Fixture"]["demand"]["2030"] == 300.0,
+      f"the entity splits sum to the county roll-up built from the same sheets, county by county and decade by decade: {_rc}")
+_rc2 = _bsw.reconcile(dict(_sw2, Fixture=dict(_sw2["Fixture"], demand=dict(_sw2["Fixture"]["demand"], **{"2030": 297.0}))), _e["wugs"])
+check(not _rc2["agrees"] and _rc2["mismatches"][0]["county"] == "Fixture" and _rc2["mismatches"][0]["decade"] == "2030" and _rc2["mismatches"][0]["sum_of_splits"] == 300.0,
+      "a county figure the splits do not reach is listed with both numbers, not rounded away")
+
+# the boundary join: name and twelve figures, never the layer's EntityID
+_lay = [{"attributes": dict({"EntityID": "22", "EntityName": "RIVERTON", "EntityPrim": "K", "EntityWugS": "UTILITY"}, **{f"P{d}": v for d, v in zip(_DEC, (150, 160, 170, 180, 190, 200))}, **{f"D{d}": v for d, v in zip(_DEC, (15, 16, 17, 18, 19, 20))}),
+         "geometry": {"rings": [[[0.0, 30.0], [0.0, 30.01], [0.01, 30.01], [0.01, 30.0], [0.0, 30.0]], [[0.001, 30.001], [0.002, 30.001], [0.002, 30.002], [0.001, 30.002], [0.001, 30.001]]]}},
+        {"attributes": dict({"EntityID": "11", "EntityName": "CITY OF RIVERTON", "EntityPrim": "K", "EntityWugS": "UTILITY"}, **{f"P{d}": v for d, v in zip(_DEC, (150, 160, 170, 180, 190, 200))}, **{f"D{d}": v for d, v in zip(_DEC, (15, 16, 17, 18, 19, 20))}),
+         "geometry": {"rings": [[[0.012, 30.0], [0.012, 30.01], [0.02, 30.01], [0.02, 30.0], [0.012, 30.0]]]}},
+        {"attributes": dict({"EntityID": "23", "EntityName": "SOMEWHERE ELSE", "EntityPrim": "K", "EntityWugS": "UTILITY"}, **{f"P{d}": v for d, v in zip(_DEC, (150, 160, 170, 180, 190, 200))}, **{f"D{d}": v for d, v in zip(_DEC, (15, 16, 17, 18, 19, 20))}),
+         "geometry": {"rings": [[[0.03, 30.0], [0.03, 30.01], [0.04, 30.01], [0.04, 30.0], [0.03, 30.0]]]}},
+        {"attributes": dict({"EntityID": "24", "EntityName": "COUNTY-OTHER, FIXTURE", "EntityPrim": "K", "EntityWugS": "COUNTY-OTHER"}, **{f"P{d}": 900 for d in _DEC}, **{f"D{d}": 90 for d in _DEC}),
+         "geometry": {"rings": [[[0.0, 30.02], [0.0, 30.03], [0.01, 30.03], [0.01, 30.02], [0.0, 30.02]]]}}]
+_j, _jr = _bwa.match(_lay, _e["wugs"])
+check(_j == {"22": "11", "11": "11", "24": "12"} and _jr["matched"] == 3 and len(_jr["unmatched"]) == 1 and _jr["unmatched"][0]["entity_id"] == "23" and "none has this name" in _jr["unmatched"][0]["why"],
+      f"a polygon joins on its name and all twelve figures; 'CITY OF' is a style, not a different entity; the same figures under another name stay unjoined, and the layer's EntityID 11 does not join to workbook 11 by number: {_j} {_jr['unmatched']}")
+_g = _bwa.rings_to_geometry(_lay[0]["geometry"]["rings"])
+check(_g["type"] == "Polygon" and len(_g["coordinates"]) == 2 and _g["coordinates"][1][0] == [0.001, 30.001]
+      and _bwa.rings_to_geometry([[[0.0, 30.0], [0.0, 30.01], [0.01, 30.01], [0.01, 30.0], [0.0, 30.0]], [[1.0, 30.0], [1.0, 30.01], [1.01, 30.01], [1.01, 30.0], [1.0, 30.0]]])["type"] == "MultiPolygon"
+      and _bwa.rings_to_geometry([]) is None,
+      "Esri rings assemble as served: a counter-clockwise ring inside a clockwise one is its hole, two outer rings a MultiPolygon, nothing unioned or rounded")
+_ov_feats, _hows = _bwa.normalize(_lay, _j, _e["wugs"])
+check([f["properties"]["ENTITY_ID"] for f in _ov_feats] == ["11", "22", "23"] and _ov_feats[0]["properties"]["RWP_ID"] == "11" and _ov_feats[2]["properties"]["RWP_ID"] is None
+      and _ov_feats[1]["properties"]["NAME"] == "Riverton" and all(f["bbox"] for f in _ov_feats) and sum(_hows.values()) == 3,
+      f"the overlay holds the utility polygons with the workbook id and name (an unjoined one with none), and no county-other polygon: {[f['properties'] for f in _ov_feats]} {_hows}")
+
+# the lookup and the line over a fixture overlay and store
+_watmp = _tfsw.mkdtemp()
+os.makedirs(os.path.join(_watmp, "data", "overlays"), exist_ok=True)
+os.makedirs(os.path.join(_watmp, "data", "water"), exist_ok=True)
+with open(os.path.join(_watmp, "data", "overlays", "wug_2027.geojson"), "w", encoding="utf-8") as fh:
+    _jsw.dump({"type": "FeatureCollection", "features": _ov_feats}, fh)
+with open(os.path.join(_watmp, "data", "overlays", "wug_2027.meta.json"), "w", encoding="utf-8") as fh:
+    _jsw.dump({"retrieved": "2026-09-29", "features": 3, "served": 4, "join": {"matched": 3}, "simplification": {"tolerance_m_approx": 5}}, fh)
+with open(os.path.join(_watmp, "data", "water", "swp_2027.json"), "w", encoding="utf-8") as fh:
+    _jsw.dump({"meta": {"cycle": "2027", "workbook_version": 1, "workbook_version_statement": "First version; fixture."}, "counties": _sw2, "wugs": _e["wugs"], "projects": _e["projects"]}, fh)
+_waroot = _wpl.ROOT; _wpl.ROOT = _watmp; _wpl.reload()
+_pa = _wpl.planning_area_at(30.005, 0.005, county="Fixture", acres=1)
+check(_pa and [a["id"] for a in _pa["inside"]] == ["11"] and _pa["inside"][0]["entity_id"] == "22" and 430 < _pa["inside"][0]["inside_m"] < 450 and _pa["inside"][0]["group"]["name"] == "Riverton"
+      and _pa["county_other"] is None and _pa["near"] == [] and _pa["basis"] == "centroid" and _pa["layer"]["retrieved"] == "2026-09-29",
+      f"a centroid inside a boundary names the group it is joined to, with the metres to the nearest edge (here the hole's corner), and no county-other: {_pa and _pa['inside']}")
+_pb = _wpl.planning_area_at(30.005, 0.0111, county="Fixture County", acres=12)
+check(_pb and _pb["inside"] == [] and _pb["county_other"]["id"] == "12" and _pb["county_other"]["name"] == "County-Other, Fixture" and [n["entity_id"] for n in _pb["near"]] == ["11", "22"]
+      and 80 < _pb["near"][0]["boundary_m"] < 95 and 100 < _pb["near"][1]["boundary_m"] < 115 and 120 < _pb["radius_m"] < 130,
+      f"a centroid outside every boundary is the county's own County-Other group, found by name; boundaries within the parcel's radius are named nearest first with their distance: {_pb and (_pb['near'], _pb['radius_m'])}")
+_pc = _wpl.planning_area_at(30.005, 0.0111, county="Fixture", acres=1)
+check(_pc and _pc["near"] == [] and _wpl.planning_area_at(30.005, 0.0111, county=None, acres=12)["county_other"] is None and _wpl.planning_area_at(None, 0.0111) is None
+      and _wpl.county_other("fixture")["id"] == "12" and _wpl.county_other("Nowhere") is None and _wpl.wug("11")["name"] == "Riverton" and _wpl.wug("nope") is None,
+      "a one-acre parcel reaches no boundary 87 m away; no county means no county-other; no centroid means no answer")
+_dg = _wpl.describe_group(_w11)
+check(_dg.startswith("projected population 150 in 2030 and 200 in 2080; demand 15 acre-ft/yr in 2030 and 20 in 2080; existing supply 17 in 2030 (Trinity Aquifer 17); identified need 2 in 2030 and 7 in 2080, of which 2 unmet in 2080 after the recommended strategies; recommended strategies would supply 3 in 2030 and 6 in 2080, led by New Well Field (Groundwater wells and other, 6 in 2080); 1 recommended project serves the group, capital cost $5,000,000 in the plan's estimate, largest Riverton Well Field ($5,000,000, online 2030, sponsor Riverton, Fixture County WSC); selected by its planning region as a major water provider")
+      and "existing supply 100 in 2030; no identified need in any decade; 1 recommended project serves the group" in _wpl.describe_group(_e["wugs"]["12"]),
+      f"a group is described from its own figures — population, demand, supply and its sources, need and unmet need, strategies, projects, the major-provider flag: {_dg}")
+_ln = _slg.water_planning_area_line({"location.lat": 30.005, "location.lon": 0.005, "parcel.county": "Fixture", "parcel.gross_acres": 1})
+check(_ln.startswith("planning area: the centroid lies inside the 2027 State Water Plan boundary of Riverton (Utility, planning region K; plan database entity 11), 4")
+      and "m inside its boundary: projected population 150 in 2030" in _ln and "(TWDB WUG_2027 boundaries, read 2026-09-29, 3 of 4 joined to the plan workbook by name and twelve decade figures, simplified to about 5 m; workbook v1, First version; fixture.)" in _ln
+      and _ln.endswith("not the utility's CCN, not its reported service area, not a supply entitlement and not connection capacity; the utilities and water-system lines say who serves here, and the plan's figures are its estimates in acre-feet a year, not commitments")
+      and "boundary case" not in _ln,
+      f"inside a boundary the line names the group, its distance to the edge, its plan figures, the layer's vintage and join, and what a planning boundary is not: {_ln}")
+_lo = _slg.water_planning_area_line({"location.lat": 30.005, "location.lon": 0.0111, "parcel.county": "Fixture", "parcel.gross_acres": 12})
+check(_lo.startswith("planning area: the centroid lies outside every utility boundary TWDB drew for the 2027 State Water Plan, so its municipal demand is counted under County-Other, Fixture (plan database entity 12) — named from the county, not from a drawn polygon;")
+      and "within the parcel's own extent (12.0 acres, about 124 m about the centroid — a circle standing in for the outline, not an intersection with it) the boundary of Riverton (Utility) lies 87 m away; and of Riverton (Utility) lies 106 m away — the parcel may straddle a planning boundary" in _lo,
+      f"outside every boundary the line says county-other by derivation and names the boundaries the parcel's extent reaches, as an approximation: {_lo}")
+_le = _slg.water_planning_area_line({"location.lat": 30.0001, "location.lon": 0.0001, "parcel.county": "Fixture"})
+check(" — a boundary case at this layer's precision" in _le, f"a centroid a few metres inside a boundary is called a boundary case: {_le[:200]}")
+_ln2 = _slg.water_planning_area_line({"parcel.county": "Fixture"})
+check(_ln2 == "planning area: not evaluated for a water user group — the record carries no centroid to place in TWDB's 2027 plan boundaries; Fixture County's plan roll-up is on the water-plan line"
+      and _slg.water_planning_area_line({}) is None and _slg.water_planning_area_line({"location.lat": 30.005, "location.lon": 0.0111}).endswith("not commitments")
+      and "the county is not named on the record, so its County-Other group cannot be named" in _slg.water_planning_area_line({"location.lat": 30.005, "location.lon": 0.0111}),
+      "no centroid is 'not evaluated', said with the county; no centroid and no county is nothing; a centroid with no county says why county-other cannot be named")
+_wpl.ROOT = _waroot; _wpl.reload()
+check("water_planning_area" in _slg.LINES and _slg.LINES["water_planning_area"]({"parcel.county": "Fixture"}) is None or _wpl.has_layer(),
+      "the line is registered under water_planning_area and, without the layer on disk, says nothing rather than guessing")
+if _wpl.has_layer() and os.path.exists(os.path.join(_waroot, "data", "water", "swp_2027.json")):
+    _wm = _wpl.cycle_meta("2027")
+    check(_wm.get("wugs", 0) > 2900 and _wm.get("projects", 0) > 3000 and _wm.get("reconciliation", {}).get("agrees") is True and _wm["identifiers"]["wugs"].startswith("Whole WUG EntityRWPId"),
+          f"the committed 2027 store carries every water user group and project, and its splits reconcile to the county roll-up: {_wm.get('wugs')} groups, {_wm.get('projects')} projects")
+    _lm = _wpl.layer_meta()
+    _ck = (_lm.get("county_other") or {}).get("check") or {}
+    check(_lm.get("served") == 1959 and _lm["join"]["matched"] == 1959 and _lm["join"]["unmatched"] == [] and _lm["features"] == 1705 and _ck.get("ran") and _ck.get("in_a_utility_and_a_county_other_polygon") == 0
+          and _ck.get("exactly_one_polygon_share", 0) > 0.98 and "examples" in _ck,
+          f"the committed overlay joined every served polygon, holds the 1,705 utility and collective polygons, and records the statewide partition sample with its exceptions: {_lm.get('served')}/{_lm['join']['matched']}, {_ck.get('exactly_one_polygon_share')}")
+    _sa = _wpl.planning_area_at(29.4241, -98.4936, county="Bexar", acres=0.2)      # downtown San Antonio
+    check(_sa and len(_sa["inside"]) == 1 and "san antonio" in (_sa["inside"][0]["name"] or "").lower() and _sa["inside"][0]["group"]["type"] == "Municipal" and _sa["inside"][0]["group"]["demand"]["2030"] > 200000,
+          f"downtown San Antonio's centroid is in the San Antonio Water System's planning boundary with the plan's own demand: {_sa and _sa['inside'][0]['name']}")
+    _kr = _wpl.planning_area_at(30.20, -99.55, county="Kerr", acres=100)         # the Divide, western Kerr County
+    check(_kr and _kr["inside"] == [] and _kr["county_other"] and _kr["county_other"]["name"] == "County-Other, Kerr" and _kr["county_other"]["counties"] == ["Kerr"],
+          f"a tract on the Kerr County divide is outside every utility boundary and counted under County-Other, Kerr: {_kr and (_kr['inside'], (_kr['county_other'] or {}).get('name'))}")
+    _cw = _wpl.wug("20937")
+    check(_cw and _cw["name"] == "3009 Water" and _cw["counties"] == ["Comal"] and len(_cw["splits"]) == 2 and _cw["demand"]["2030"] == 400.0 and _cw["supplies"][0]["source"] == "Trinity Aquifer",
+          "the Comal County group 3009 Water is held with its two basin splits, its demand and its Trinity supply")
+
+# ---------------------------------------------------------------- the provider relationship table: verified rows, overlap candidates, the importer's accounting
+print("build_provider_links / providerlinks / import_provider_links — links between CCNs, systems and plan entities, in the words the evidence earns")
+import build_provider_links as _bpl                                     # noqa: E402
+import providerlinks as _pl                                             # noqa: E402
+import import_provider_links as _ipl                                    # noqa: E402
+check(_bpl.names_agree("CITY OF BOERNE", "Boerne") is True and _bpl.names_agree("SAN ANTONIO WATER SYSTEM", "San Antonio Water System") is True
+      and _bpl.names_agree("BOERNE STAGE FIELD POA", "SAN ANTONIO WATER SYSTEM") is False and _bpl.names_agree("", "X") is None,
+      "names agree across 'City of' and case, differ when they differ, and are blank when one is blank — a witness, never the basis")
+check(_bpl.shape_word(0.95, 0.9) == "COINCIDENT" and _bpl.shape_word(1.0, 0.0001) == "A_INSIDE_B" and _bpl.shape_word(0.1, 0.99) == "B_INSIDE_A" and _bpl.shape_word(0.5, 0.5) == "PARTIAL",
+      "the shape of an overlap is arithmetic on the shares: coincident, enveloped either way, or partial")
+from shapely.geometry import box as _sbox                                # noqa: E402
+_A = [("10", "Riverton", _sbox(0.0, 30.0, 0.01, 30.01)), ("11", "Tiny POA", _sbox(0.001, 30.001, 0.0011, 30.0011)), ("12", "Elsewhere", _sbox(1.0, 31.0, 1.01, 31.01))]
+_B = [("TX1", "City of Riverton", _sbox(0.0005, 30.0, 0.0105, 30.01)), ("TX2", "Sliver", _sbox(0.0099, 30.0, 0.02, 30.01))]
+_ov = {(o["a"], o["b"]): o for o in _bpl.overlaps(_A, _B, 0.05)}
+check(set(_ov) == {("10", "TX1"), ("11", "TX1")} and _ov[("10", "TX1")]["shape"] == "COINCIDENT" and 0.94 < _ov[("10", "TX1")]["share_of_a"] < 0.96
+      and _ov[("11", "TX1")]["shape"] == "A_INSIDE_B" and _ov[("11", "TX1")]["share_of_a"] == 1.0 and _ov[("11", "TX1")]["mutual_share"] < 0.001,
+      f"overlaps keep every pair over the sliver threshold with each area's share of the other and the shape; a 1% sliver is not a candidate and a distant polygon never is: {sorted(_ov)}")
+_lt = _tfsw.mkdtemp()
+_links = {"meta": {"built": "2026-09-29", "sources": {"pws_areas": {"retrieved": "2026-09-16"}}},
+          "links": [{"id": "ccn_water<->puc_iou:10:10", "kind": "ccn_water<->puc_iou", "a": {"type": "ccn_water", "id": "10", "name": "Riverton"}, "b": {"type": "puc_iou", "id": "10", "name": "Riverton"}, "status": "VERIFIED", "basis": "register", "evidence": [{"source": "PUC register", "identifier": "CCN number"}], "what_would_verify": None},
+                    {"id": "ccn_water<->pws:10:TX1", "kind": "ccn_water<->pws", "a": {"type": "ccn_water", "id": "10", "name": "Riverton"}, "b": {"type": "pws", "id": "TX1", "name": "CITY OF RIVERTON"}, "status": "CANDIDATE", "basis": "overlap", "evidence": [{"source": "boundary overlap", "share_of_a": 0.95, "share_of_b": 0.9, "mutual_share": 0.9, "shape": "COINCIDENT"}, {"source": "names", "names_agree": True}], "what_would_verify": "the utility's own statement"},
+                    {"id": "ccn_water<->pws:10:TX2", "kind": "ccn_water<->pws", "a": {"type": "ccn_water", "id": "10", "name": "Riverton"}, "b": {"type": "pws", "id": "TX2", "name": "SLIVER WSC"}, "status": "CANDIDATE", "basis": "overlap", "evidence": [{"source": "boundary overlap", "share_of_a": 0.06, "share_of_b": 0.004, "mutual_share": 0.004, "shape": "PARTIAL"}, {"source": "names", "names_agree": False}], "what_would_verify": "the utility's own statement"},
+                    {"id": "ccn_water<->pws:11:TX1", "kind": "ccn_water<->pws", "a": {"type": "ccn_water", "id": "11", "name": "Tiny POA"}, "b": {"type": "pws", "id": "TX1", "name": "CITY OF RIVERTON"}, "status": "CANDIDATE", "basis": "overlap", "evidence": [{"source": "boundary overlap", "share_of_a": 1.0, "share_of_b": 0.0001, "mutual_share": 0.0001, "shape": "A_INSIDE_B"}, {"source": "names", "names_agree": False}], "what_would_verify": "the utility's own statement"},
+                    {"id": "ccn_water<->pws:12:TX9", "kind": "ccn_water<->pws", "a": {"type": "ccn_water", "id": "12", "name": "Elsewhere"}, "b": {"type": "pws", "id": "TX9", "name": "ELSEWHERE WSC"}, "status": "VERIFIED", "basis": "a records response", "evidence": [{"source": "PUCT PIA response ref 1", "document": "docket 12345", "effective": "2020-01-01"}], "what_would_verify": None}],
+          "by": {"ccn_water": {"10": [0, 1, 2], "11": [3], "12": [4]}, "pws": {"TX1": [1, 3], "TX2": [2], "TX9": [4]}, "wug": {}}}
+with open(os.path.join(_lt, "links.json"), "w", encoding="utf-8") as fh:
+    _jsw.dump(_links, fh)
+_plp = _pl.PATH; _pl.PATH = os.path.join(_lt, "links.json"); _pl.reload()
+_c10 = _pl.candidates("ccn_water", "10", "pws")
+check([c["id"] for c in _c10] == ["TX1", "TX2"] and _c10[0]["shape"] == "COINCIDENT" and _c10[0]["share_here"] == 0.95 and _c10[0]["names_agree"] is True and _c10[1]["names_agree"] is False,
+      "a CCN's candidate systems come ranked by mutual share with the shares read from the CCN's side")
+_cx1 = _pl.candidates("pws", "TX1", "ccn_water")
+check([c["id"] for c in _cx1] == ["10", "11"] and _cx1[0]["share_here"] == 0.9 and _cx1[1]["shape"] == "B_INSIDE_A" and _cx1[1]["share_here"] == 0.0001,
+      f"read from the system's side the shares swap and an enveloped CCN's shape flips: {[(c['id'], c['shape'], c['share_here']) for c in _cx1]}")
+_cl = _pl.ccn_pws_clause("10")
+check(_cl.startswith("; candidate water systems by boundary overlap: TX1 CITY OF RIVERTON (the two areas are coincident: 95% of the CCN area inside the system's area, 90% the other way; names agree); TX2 SLIVER WSC (the two areas overlap in part: 6% of the CCN area inside the system's area, 0.4% the other way; names differ) — candidates, unverified: an overlap of two agencies' drawings is not a record that the one serves the other, and a name match is not one either; verified by the utility's own statement (provider links built 2026-09-29)"),
+      f"the utilities clause says candidate and unverified in those words, gives both shares and the name witness, and names what would verify: {_cl}")
+_cv = _pl.ccn_pws_clause("12")
+check("water systems linked by record: TX9 ELSEWHERE WSC — VERIFIED by docket 12345" in _cv and "candidate" not in _cv,
+      f"a verified row is said as verified by its document and is not called a candidate: {_cv}")
+_ce = _pl.pws_ccn_clause("TX1")
+check("11 Tiny POA (the CCN area lies almost wholly inside the system's area, which is far larger: under 0.1% of the system's area inside the CCN area, 100% the other way; names differ)" in _ce
+      and _ce.index("10 Riverton") < _ce.index("11 Tiny POA"),
+      f"from the system's side an enveloped certificate is called enveloped and ranks after the coincident one: {_ce}")
+check(_pl.ccn_pws_clause("99").startswith("; no system's area overlaps this CCN area's area") is False and "no candidate, and no published crosswalk" in _pl.ccn_pws_clause("99")
+      and _pl.ccn_pws_clause(None) == "" and _pl.ccn_pws_clause("") == "",
+      "a CCN with no overlapping system says so — no candidate — and no CCN says nothing")
+_pl.PATH = _plp; _pl.reload()
+
+# the importer: identifiers only, three outcomes, a contradiction kept on the row
+check(_ipl.map_columns(["CCN Number", "PWS ID", "Utility Name", "Effective Date"]) == {"ccn_no": "CCN Number", "pwsid": "PWS ID", "name": "Utility Name", "effective": "Effective Date"},
+      "response columns are matched on their words, not their exact spelling")
+check(_ipl.norm_id("pwsid", "1300001") == "TX1300001" and _ipl.norm_id("pwsid", "tx-1300001") == "TX1300001" and _ipl.norm_id("pwsid", "13000") is None
+      and _ipl.norm_id("ccn_no", " 10676 ") == "10676" and _ipl.norm_id("ccn_no", "A0047") == "A0047" and _ipl.norm_id("ccn_no", "Boerne") is None
+      and _ipl.norm_id("rwp_id", "253.0") == "253" and _ipl.norm_id("permit", "TX0027243") == "TX0027243" and _ipl.norm_id("permit", "27243") is None,
+      "identifiers are normalised to the forms this platform keys on and anything else is malformed")
+_held = {"ccn_no": {"10676", "10692"}, "pwsid": {"TX1300001"}, "rwp_id": set(), "permit": set()}
+_rows = [{"CCN Number": "10676", "PWS ID": "1300001", "Utility Name": "City of Boerne", "Effective Date": "3/1/2019"},
+         {"CCN Number": "10692", "PWS ID": "TX9999999", "Utility Name": "SJWTX", "Effective Date": ""},
+         {"CCN Number": "", "PWS ID": "", "Utility Name": "Somebody WSC", "Effective Date": ""},
+         {"CCN Number": "10676", "PWS ID": "bad", "Utility Name": "", "Effective Date": ""}]
+_j = _ipl.judge(_rows, _ipl.map_columns(list(_rows[0])), "ccn_water<->pws", _held, {("ccn_water<->pws", "10676"): ["TX1300002"]}, "PUCT PIA response ref 7, received 2026-10-01", {("pws", "TX1300001"): "CITY OF BOERNE"})
+check(len(_j["accepted"]) == 1 and _j["accepted"][0]["id"] == "ccn_water<->pws:10676:TX1300001" and _j["accepted"][0]["status"] == "VERIFIED"
+      and _j["accepted"][0]["evidence"][0]["effective"] == "2019-03-01" and _j["accepted"][0]["evidence"][0]["name_as_stated"] == "City of Boerne" and _j["accepted"][0]["b"]["name"] == "CITY OF BOERNE"
+      and _j["accepted"][0]["conflicts_with_candidate"]["coincident_candidates_in_the_held_layers"] == ["TX1300002"],
+      f"a row on two held identifiers is accepted as VERIFIED with its date and stated name, and its contradiction of a coincident candidate is written on it: {_j['accepted']}")
+check(len(_j["unresolved"]) == 1 and _j["unresolved"][0]["status"] == "UNRESOLVED" and "pwsid not held here" in _j["unresolved"][0]["why"]
+      and len(_j["rejected"]) == 2 and _j["rejected"][0]["why"] == "row names a utility and no identifier — a name is not a link" and _j["rejected"][1]["why"].startswith("malformed or missing pwsid"),
+      f"a well-formed id this platform does not hold is kept unresolved; a name-only row and a malformed id are rejected with the reason: {_j['unresolved']} {_j['rejected']}")
+_m1 = _ipl.merge({}, _j, "src", "ccn_water<->pws", "r1.csv")
+_j2 = _ipl.judge([{"CCN Number": "10692", "PWS ID": "TX9999999", "Utility Name": "", "Effective Date": ""}], _ipl.map_columns(["CCN Number", "PWS ID", "Utility Name", "Effective Date"]), "ccn_water<->pws", {"ccn_no": {"10692"}, "pwsid": {"TX9999999"}, "rwp_id": set(), "permit": set()}, {}, "src2", {})
+_m2 = _ipl.merge(_m1, _j2, "src2", "ccn_water<->pws", "r2.csv")
+check(len(_m1["rows"]) == 1 and len(_m1["unresolved"]) == 1 and len(_m2["rows"]) == 2 and _m2["unresolved"] == [] and len(_m2["meta"]["imports"]) == 2 and _m2["meta"]["imports"][1]["accepted"] == 1,
+      "a later import that carries the identifier a refreshed inventory now holds settles the unresolved row, and every import is logged with its counts")
+if os.path.exists(_pl.PATH) and _pl.has_store():
+    _pm = _pl.meta()
+    check(_pm["by_status"].get("VERIFIED", 0) >= 300 and _pm["by_status"].get("CANDIDATE", 0) > 5000 and _pm["coverage"]["ccn_numbers"] > 1800
+          and _pm["coverage"]["wug_with_a_pws_candidate"] >= 1700 and "wastewater_permit<->provider" in _pm["unresolved"] and "Public Utility Commission" in _pm["custodians"]["ccn"],
+          f"the committed relationship table holds the PUC register's verified rows, thousands of overlap candidates, the plan entities' candidates, and names the wastewater gap and the CCN custodian: {_pm['by_status']}")
+    _bo = _pl.candidates("wug", "253", "pws")
+    check(_bo and _bo[0]["id"] == "TX1300001" and _bo[0]["shape"] == "COINCIDENT" and _bo[0]["names_agree"] is True,
+          f"the Boerne planning entity's first candidate system is CITY OF BOERNE, coincident, names agreeing — a candidate still: {_bo[:1]}")
+    _saws = _pl.candidates("pws", "TX0150018", "ccn_water")
+    check(_saws and _saws[0]["id"] == "10640" and len([c for c in _saws if c["id"] == "10640"]) == 1,
+          "the San Antonio Water System's area meets its own CCN once, not once per polygon the certificate was granted as")
+
 # ---------------------------------------------------------------- desired future conditions: TWDB's per-GMA summaries read by their gutters, kept verbatim, parsed only where plain
 print("build_dfc / dfc: adopted desired future conditions per GMA, county, district and aquifer")
 import build_dfc as _bdf                                                # noqa: E402

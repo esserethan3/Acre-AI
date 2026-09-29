@@ -5,6 +5,18 @@ Contact page: https://www.tceq.texas.gov/agency/data/records-services/reqinfo
 Prepared: 2026-09-21
 Prepared by ACRE AI for submission by a person. NOT SENT.
 
+WITHDRAWN 2026-09-29 — DO NOT SEND. This letter assumed TCEQ's Water Utility
+Database still holds CCN numbers. TCEQ's own guidance says otherwise: when the
+utility programs transferred to the PUC on 1 September 2014, "Information
+concerning CCN and rates information has been removed and iWUD has been
+restructured and renamed the Water Districts Database" (viewplaninst.pdf,
+https://www.tceq.texas.gov/downloads/drinking-water/plan-technical-review/guidance/viewplaninst.pdf).
+The CCN record is the PUC's. The replacement letter is
+puct_ccn_pws_identifiers_request.txt; TCEQ's side of the pairing (a CCN field
+on the SDWIS/State system record, if held) is already asked for in
+tceq_sdwis_facility_capacity_request.txt. Kept for the record of what was
+assumed and why it was wrong.
+
 ---
 
 To the Public Information Officer:

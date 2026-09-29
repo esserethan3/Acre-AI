@@ -35,11 +35,14 @@
    "overlays": []
   },
   "absence_here_is_not_rot": "Most of this estate is gitignored on purpose \u2014 the GWDB parquet, the 191 MB well register and three of the overlays \u2014 so a checkout without the data legitimately holds four of the ten files and thirty of the thirty-three overlays. A declaration whose file is not present is therefore recorded rather than refused; refusing on it made this builder unrunnable wherever the data does not live. What still refuses is the direction that can hide something: a file PRESENT with no declaration, and an overlay PRESENT that is classified neither way. This list is empty in the committed gaps.json, which is built where the whole estate is on disk, and that is what shows nothing has rotted.",
-  "water_overlays": 22,
+  "water_overlays": 23,
   "overlays_not_water": 11,
   "the_scope_of_this_page": "Every water dataset held, wherever it lives. The datasets table is the county coverage matrix, whose stores are data/water/*.json. Water data also sits in data/mag/ (the modeled available groundwater, a CSV), data/gwdb/ (the observation store, parquet), data/wells/, data/pws/ and the shared overlay directory, and those are enumerated separately below. The first version of this page had only the matrix and so published a dataset count that silently excluded the modeled available groundwater \u2014 acquired, parsed and rendered on the groundwater-planning line the whole time. Nothing in the page disclosed the limit, which is what made it a defect rather than a scope. Each of those directories is now read off disk and every file in it must be declared.",
   "overlay_reach_is_not_measured": "Overlays.where(lat, lon) returns hits from every layer in the directory without naming any of them, so a layer can be read by a module whose source never mentions it; and the layer names are ordinary words, so searching for the name finds text that is not a read. Both errors point the same way \u2014 towards claiming reach that was not established \u2014 so overlay reach is left unmeasured and said to be, rather than guessed.",
-  "the_builder_refuses": "This builder writes nothing if a dataset in the county matrix has no declaration, if a declaration names a dataset the matrix no longer has, if a PARTIAL lacks a gap type or a next action, or if a store on disk is read by no module and is not declared as deliberately so."
+  "the_builder_refuses": "This builder writes nothing if a dataset in the county matrix has no declaration, if a declaration names a dataset the matrix no longer has, if a PARTIAL lacks a gap type or a next action, or if a store on disk is read by no module and is not declared as deliberately so.",
+  "amendments": [
+   "2026-09-29: overlay `wug_2027` row added from gaps.yaml without a rebuild \u2014 the machine that added the layer did not hold the whole estate, and a rebuild there would have dropped the rows for the stores it lacks; the rest of the inventory is as built on 2026-09-22"
+  ]
  },
  "datasets": [
   {
@@ -2476,6 +2479,13 @@
    "state": "COMPLETE",
    "gap": null,
    "why": "Watershed protection plan areas. Already carried as a matrix dataset in its own right.",
+   "next": null
+  },
+  {
+   "layer": "wug_2027",
+   "state": "COMPLETE",
+   "gap": null,
+   "why": "TWDB's 2027 State Water Plan water user group boundaries (build_wug_areas.py): the 1,688 utility and 17 collective-reporting polygons, every one joined to the plan workbook's own entity by name and its twelve decade figures (the layer's EntityID is an alphabetical sequence, not the planning database id, a PWS id or a CCN). The 254 county-other polygons are not written: the layer partitions the state (10,160 sampled points, none in a utility and a county-other polygon at once), so a centroid outside every utility polygon is its county's County-Other group, named from the county; the exceptions the sample found \u2014 points over coastal bays in no polygon, 11 in two utility polygons, 5 where TWDB's and the Census county lines differ \u2014 are counted in the meta with examples. A planning boundary is where the plan counts demand, never the CCN, the reported service area, a supply entitlement or connection capacity, and the planning-area line says so.\n",
    "next": null
   }
  ],

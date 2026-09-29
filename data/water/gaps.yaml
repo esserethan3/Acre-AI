@@ -1355,6 +1355,21 @@ datasets:
       rather than a wider pattern.
 
 stores_without_a_coverage_row:
+  provider_links.json:
+    state: PARTIAL
+    gap: linkage
+    why: >
+      The provider relationship table (build_provider_links.py): every link held between a CCN, a public
+      water system and a 2027-plan water user group, with its evidence and its status. VERIFIED where an
+      authoritative record names both identifiers (the PUC's register under the CCN number the CCN layer
+      carries); CANDIDATE where two agencies' boundaries overlap, with each area's share of the other, the
+      shape of the overlap and whether the names agree carried as a witness. The CCN-to-PWS link itself is
+      unresolved: the PUC publishes CCNs with no PWS id, TCEQ's former Water Utility Database dropped its
+      CCN information when the utility programmes moved to the PUC in 2014, and EPA's SDWIS carries no CCN.
+      Wastewater permits carry a permittee name and no CCN or PWS id, so no permit is linked to anything.
+    next: "send the prepared PUCT request for the utility registry's CCN-to-PWS identifiers (records_requests/water/puct_ccn_pws_identifiers_request.txt) and import the response with platform/etl/import_provider_links.py, which accepts, holds unresolved or rejects each row and reruns the builder"
+    rendered: true
+    note: "read at render time by providerlinks.py on the utilities, water-system and planning-area lines; derived from the held layers and registers, rebuilt with them"
   county_coverage.json:
     state: NOT_APPLICABLE
     why: "the coverage matrix itself. A report is not evidence in the report it is, and nothing on a site line should read it."
@@ -1585,6 +1600,19 @@ overlays:
     ccn_sewer:
       state: COMPLETE
       why: "PUC certificates of convenience and necessity for retail sewer service, on the same footing as the water CCN."
+    wug_2027:
+      state: COMPLETE
+      why: >
+        TWDB's 2027 State Water Plan water user group boundaries (build_wug_areas.py): the 1,688 utility and 17
+        collective-reporting polygons, every one joined to the plan workbook's own entity by name and its twelve
+        decade figures (the layer's EntityID is an alphabetical sequence, not the planning database id, a PWS id or
+        a CCN). The 254 county-other polygons are not written: the layer partitions the state (10,160 sampled
+        points, none in a utility and a county-other polygon at once), so a centroid outside every utility polygon
+        is its county's County-Other group, named from the county; the exceptions the sample found — points over
+        coastal bays in no polygon, 11 in two utility polygons, 5 where TWDB's and the Census county lines differ —
+        are counted in the meta with examples. A planning boundary is where the plan counts demand, never the CCN,
+        the reported service area, a supply entitlement or connection capacity, and the planning-area line says so.
+      note: "read at render time by waterplan.planning_area_at for the water_planning_area line; the entity-level figures come from swp_2027.json's wugs and projects"
     pws_areas:
       state: PARTIAL
       gap: source_absence

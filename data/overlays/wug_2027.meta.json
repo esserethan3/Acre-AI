@@ -1,0 +1,304 @@
+{
+ "version": "wug-areas-1",
+ "source": "Texas Water Development Board \u2014 2027 State Water Plan water user group boundaries (WUG_2027), joined to the 2027 plan data summary workbook",
+ "source_url": "https://gis2.twdb.texas.gov/server/rest/services/OOP_WSP_PSA/WUG_2027/MapServer/0",
+ "plan_page": "https://www.twdb.texas.gov/waterplanning/swp/2027/",
+ "vintage": "TWDB map service as read 2026-09-29",
+ "retrieved": "2026-09-29",
+ "service_crs": "NAD83 / Texas South Central (ftUS), wkid 102741 (latestWkid 2279); features requested in WGS84 (outSR 4326)",
+ "served": 1959,
+ "served_by_subtype": {
+  "Collective Reporting": 17,
+  "County-Other": 254,
+  "Utility": 1688
+ },
+ "features": 1705,
+ "written": "utility and collective-reporting polygons; county-other is derived at lookup (see county_other)",
+ "join": {
+  "to": "data/water/swp_2027.json",
+  "workbook_version": 1,
+  "workbook_version_statement": "First version of 2027 Texas Water Planning Data Summary workbook. This dataset is based on the 2026 Board-adopted Regional Water Plans.",
+  "key": "RWP_ID = the workbook's Whole WUG EntityRWPId",
+  "basis": "entity name and the twelve decade figures (population and demand 2030\u20132080) equal to one workbook municipal group",
+  "matched": 1959,
+  "unmatched": [],
+  "layer_entity_id": "the layer's own EntityID, kept as ENTITY_ID; it is NOT the planning database id, a PWS id or a CCN number"
+ },
+ "county_other": {
+  "polygons_served": 254,
+  "workbook_ids_joined": 254,
+  "how": "a centroid outside every polygon in this overlay is in the county-other area of the county it lies in; the lookup names that county's County-Other group from the workbook by the county's name",
+  "check": {
+   "ran": true,
+   "points": 10160,
+   "per_county": 40,
+   "seed": 7,
+   "hit_pattern": {
+    "0 utility, 1 county-other": 7000,
+    "1 utility, 0 county-other": 3012,
+    "0 utility, 0 county-other": 137,
+    "2 utility, 0 county-other": 11
+   },
+   "in_a_utility_and_a_county_other_polygon": 0,
+   "in_no_polygon": 137,
+   "in_two_utility_polygons": 11,
+   "county_other_polygon_not_the_points_county": 5,
+   "in_no_polygon_on_a_mapped_water_body": null,
+   "in_no_polygon_by_county": {
+    "Aransas": 22,
+    "Calhoun": 22,
+    "Galveston": 19,
+    "Chambers": 11,
+    "Matagorda": 11,
+    "Nueces": 11,
+    "Cameron": 10,
+    "Kleberg": 8,
+    "Jefferson": 5,
+    "Kenedy": 4,
+    "Willacy": 4,
+    "Brazoria": 3,
+    "Orange": 3,
+    "Refugio": 2,
+    "Harris": 1,
+    "Jackson": 1
+   },
+   "answers_changed_by_simplification": 1,
+   "examples": {
+    "in_no_polygon": [
+     {
+      "county": "Aransas",
+      "lat": 28.14942,
+      "lon": -96.8514,
+      "on_mapped_water_body": null
+     },
+     {
+      "county": "Aransas",
+      "lat": 28.06395,
+      "lon": -97.1663,
+      "on_mapped_water_body": null
+     },
+     {
+      "county": "Aransas",
+      "lat": 28.07656,
+      "lon": -96.98541,
+      "on_mapped_water_body": null
+     },
+     {
+      "county": "Aransas",
+      "lat": 28.25692,
+      "lon": -96.92408,
+      "on_mapped_water_body": null
+     },
+     {
+      "county": "Aransas",
+      "lat": 27.97189,
+      "lon": -97.07763,
+      "on_mapped_water_body": null
+     },
+     {
+      "county": "Aransas",
+      "lat": 28.13533,
+      "lon": -96.92024,
+      "on_mapped_water_body": null
+     },
+     {
+      "county": "Aransas",
+      "lat": 28.12714,
+      "lon": -96.84133,
+      "on_mapped_water_body": null
+     },
+     {
+      "county": "Aransas",
+      "lat": 28.07376,
+      "lon": -97.1953,
+      "on_mapped_water_body": null
+     },
+     {
+      "county": "Aransas",
+      "lat": 28.12737,
+      "lon": -96.99814,
+      "on_mapped_water_body": null
+     },
+     {
+      "county": "Aransas",
+      "lat": 28.15464,
+      "lon": -96.9663,
+      "on_mapped_water_body": null
+     },
+     {
+      "county": "Aransas",
+      "lat": 28.07965,
+      "lon": -97.02427,
+      "on_mapped_water_body": null
+     },
+     {
+      "county": "Aransas",
+      "lat": 27.93378,
+      "lon": -96.9143,
+      "on_mapped_water_body": null
+     }
+    ],
+    "in_two_utility_polygons": [
+     {
+      "county": "Collin",
+      "lat": 33.30453,
+      "lon": -96.53992,
+      "polygons": [
+       "NORTH COLLIN SUD",
+       "MELISSA"
+      ]
+     },
+     {
+      "county": "Ellis",
+      "lat": 32.39125,
+      "lon": -96.98537,
+      "polygons": [
+       "MIDLOTHIAN",
+       "MOUNTAIN PEAK SUD"
+      ]
+     },
+     {
+      "county": "Harris",
+      "lat": 29.59044,
+      "lon": -95.10729,
+      "polygons": [
+       "CLEAR LAKE CITY WATER AUTHORITY",
+       "HOUSTON"
+      ]
+     },
+     {
+      "county": "Henderson",
+      "lat": 32.0982,
+      "lon": -95.80696,
+      "polygons": [
+       "BRUSHY CREEK WSC",
+       "VIRGINIA HILL WSC"
+      ]
+     },
+     {
+      "county": "Hunt",
+      "lat": 33.24081,
+      "lon": -96.2839,
+      "polygons": [
+       "CADDO BASIN SUD",
+       "HICKORY CREEK SUD"
+      ]
+     },
+     {
+      "county": "Johnson",
+      "lat": 32.52532,
+      "lon": -97.36746,
+      "polygons": [
+       "BURLESON",
+       "JOHNSON COUNTY SUD"
+      ]
+     },
+     {
+      "county": "Kaufman",
+      "lat": 32.54543,
+      "lon": -96.15101,
+      "polygons": [
+       "BECKER JIBA WSC",
+       "COLLEGE MOUND SUD"
+      ]
+     },
+     {
+      "county": "Kaufman",
+      "lat": 32.59823,
+      "lon": -96.27691,
+      "polygons": [
+       "KAUFMAN",
+       "NORTH KAUFMAN WSC"
+      ]
+     },
+     {
+      "county": "Milam",
+      "lat": 30.69715,
+      "lon": -96.89935,
+      "polygons": [
+       "SOUTHWEST MILAM WSC",
+       "MILANO WSC"
+      ]
+     },
+     {
+      "county": "Tarrant",
+      "lat": 32.87314,
+      "lon": -97.35734,
+      "polygons": [
+       "FORT WORTH",
+       "SAGINAW"
+      ]
+     },
+     {
+      "county": "Travis",
+      "lat": 30.48032,
+      "lon": -97.56647,
+      "polygons": [
+       "MANVILLE WSC",
+       "LAKESIDE WCID 2-B"
+      ]
+     }
+    ],
+    "county_other_polygon_not_the_points_county": [
+     {
+      "county": "Dickens",
+      "lat": 33.58024,
+      "lon": -101.03894,
+      "polygon": "COUNTY-OTHER, CROSBY"
+     },
+     {
+      "county": "Dimmit",
+      "lat": 28.42123,
+      "lon": -99.39602,
+      "polygon": "COUNTY-OTHER, LA SALLE"
+     },
+     {
+      "county": "Gregg",
+      "lat": 32.65886,
+      "lon": -94.74158,
+      "polygon": "COUNTY-OTHER, UPSHUR"
+     },
+     {
+      "county": "Karnes",
+      "lat": 28.67981,
+      "lon": -97.83756,
+      "polygon": "COUNTY-OTHER, BEE"
+     },
+     {
+      "county": "Lee",
+      "lat": 30.32393,
+      "lon": -96.73099,
+      "polygon": "COUNTY-OTHER, BURLESON"
+     }
+    ],
+    "answers_changed_by_simplification": [
+     {
+      "county": "Frio",
+      "lat": 29.03475,
+      "lon": -98.94512,
+      "full_precision": [
+       "243"
+      ],
+      "simplified": [
+       "county-other:Frio"
+      ]
+     }
+    ]
+   },
+   "exactly_one_polygon_share": 0.9854,
+   "reading": "10,012 of 10,160 sampled points (98.5%) fall in exactly one polygon; none falls in a utility polygon and a county-other polygon at once, so 'outside every utility polygon' is the layer's own rule for county-other. The exceptions: 137 points in no polygon at all, in 16 counties led by Aransas (22), Calhoun (22), Galveston (19), Chambers (11) (no water-body overlay is on disk to test them against; the leading counties are the coastal ones whose Census polygon takes in their bays) \u2014 a centroid there is reported as county-other by derivation, which the layer itself does not say; 11 points inside two utility polygons, which the lookup reports as both; 5 points whose county-other polygon is a neighbouring county's, where TWDB's and the Census county lines differ; and 1 whose answer the 5 m simplification changed."
+  }
+ },
+ "simplification": {
+  "tolerance_deg": 5e-05,
+  "tolerance_m_approx": 5,
+  "topology_preserved": true,
+  "outcomes": {
+   "simplified": 1525,
+   "repaired (zero buffer) and simplified": 180
+  },
+  "coordinates_rounded_to": "6 decimals (~0.1 m)",
+  "full_precision_pages": "data/water/raw/swp/wug_2027 (not committed; --no-download rebuilds from them)"
+ },
+ "note": "RWP_ID is the plan database's entity id (the key into swp_2027.json's wugs), ENTITY_ID the layer's own sequence, NAME the workbook's spelling, SUBTYPE Utility or Collective Reporting, REGION the entity's primary planning region. A planning boundary: the area whose projected demand the plan counts under the entity \u2014 not the CCN, not the reported service area, not a supply entitlement and not connection capacity. Read at render time by waterplan.planning_area_at for the planning-area line."
+}

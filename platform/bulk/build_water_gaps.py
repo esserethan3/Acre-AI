@@ -538,11 +538,78 @@ def build(out_md: str = OUT_MD, out_json: str = OUT_JSON) -> dict:
     return m
 
 
+def amend_overlay(name: str, out_md: str = OUT_MD, out_json: str = OUT_JSON) -> dict:
+    """Add ONE overlay's row to the committed inventory from its gaps.yaml
+    declaration, without rebuilding the inventory.
+
+    WHY THIS EXISTS. The committed gaps.json must be built where the whole
+    estate is on disk (its meta says declared_but_not_on_disk is empty, and
+    the suite checks that), and it must classify every overlay a checkout
+    holds (the suite checks that too). A machine that adds a water layer but
+    lacks the gitignored GWDB parquet and well register cannot rebuild the
+    inventory without dropping those rows, and cannot commit the new layer
+    without classifying it. This writes the one row the builder would have
+    written for the layer, records the amendment in meta with the date, and
+    leaves every other row and the inventory's build date alone. A full
+    rebuild on a complete estate supersedes it."""
+    import yaml
+    with open(DECL, encoding="utf-8") as fh:
+        decl = yaml.safe_load(fh) or {}
+    ov_water = (decl.get("overlays") or {}).get("water") or {}
+    if name not in ov_water:
+        raise SystemExit(f"{name} is not declared under overlays.water in gaps.yaml")
+    if name not in overlay_names():
+        raise SystemExit(f"{name}.geojson is not on disk")
+    d = ov_water[name]
+    if d.get("state") not in STATES:
+        raise SystemExit(f"overlay {name}: state {d.get('state')!r} is not one of {STATES}")
+    if d["state"] == "PARTIAL" and (d.get("gap") not in GAP_KINDS or not (d.get("next") or "").strip()):
+        raise SystemExit(f"overlay {name}: PARTIAL needs a gap of {GAP_KINDS} and a next executable action")
+    row = {"layer": name, "state": d["state"], "gap": d.get("gap"), "why": d.get("why"), "next": d.get("next")}
+    with open(out_json, encoding="utf-8") as fh:
+        gj = json.load(fh)
+    rows = [o for o in gj["water_overlays"] if o["layer"] != name] + [row]
+    rows.sort(key=lambda o: o["layer"])
+    gj["water_overlays"] = rows
+    gj["overlays_that_are_not_water"] = sorted(set(gj.get("overlays_that_are_not_water") or []) - {name})
+    gj["meta"]["water_overlays"] = len(rows)
+    today = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
+    note = (f"{today}: overlay `{name}` row added from gaps.yaml without a rebuild — the machine that added the layer did not "
+            f"hold the whole estate, and a rebuild there would have dropped the rows for the stores it lacks; the rest of "
+            f"the inventory is as built on {gj['meta'].get('built')}")
+    gj["meta"].setdefault("amendments", []).append(note)
+    with open(out_json, "w", encoding="utf-8") as fh:
+        json.dump(gj, fh, indent=1)
+    with open(out_md, encoding="utf-8") as fh:
+        lines = fh.read().split("\n")
+    line = f"| `{name}` | {row['state']} | {_cell(row['why'])} |"
+    try:
+        start = lines.index("| layer | state | what it is |")
+    except ValueError:
+        raise SystemExit(f"{out_md}: the overlay table was not found")
+    i = start + 2
+    while i < len(lines) and lines[i].startswith("| `"):
+        i += 1
+    table = [x for x in lines[start + 2:i] if not x.startswith(f"| `{name}` |")] + [line]
+    table.sort(key=lambda x: x.split("`")[1])
+    rest = lines[i:]
+    rest = [x for x in rest if not x.startswith("Amended ")]
+    lines = lines[:start + 2] + table + ["", "Amended " + note + "."] + rest[1:] if rest and rest[0] == "" else lines[:start + 2] + table + rest
+    with open(out_md, "w", encoding="utf-8") as fh:
+        fh.write("\n".join(lines))
+    return row
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="Water gap inventory → platform/docs/water-gaps.md")
     ap.add_argument("--out-md", default=OUT_MD)
     ap.add_argument("--out-json", default=OUT_JSON)
+    ap.add_argument("--amend-overlay", metavar="LAYER", help="add one declared overlay's row to the committed inventory without rebuilding it")
     a = ap.parse_args()
+    if a.amend_overlay:
+        r = amend_overlay(a.amend_overlay, a.out_md, a.out_json)
+        print(f"amended {a.out_json} and {a.out_md}: overlay {r['layer']} {r['state']}")
+        return
     build(a.out_md, a.out_json)
 
 

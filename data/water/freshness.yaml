@@ -905,6 +905,11 @@ stores:
     basis: undeclared
     recheck_days: 180
     builder: "see platform/RUN.md"
+  provider_links.json:
+    source: derived here from the CCN, service-area and plan-boundary layers and the PUC register
+    derived: true
+    basis: "not a source — rebuild it whenever ccn_water, pws_areas, wug_2027 or puc_water_utilities.json is refreshed, and after import_provider_links.py accepts a records response"
+    builder: "python3 platform/bulk/build_provider_links.py"
   county_coverage.json:
     source: derived here from the other water stores
     derived: true

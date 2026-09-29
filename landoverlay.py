@@ -129,6 +129,32 @@ class Overlays:
                 out.append(f.get("properties") or {})
         return out
 
+    def near(self, lat: float, lon: float, layer: str, dlat: float, dlon: float) -> list[dict]:
+        """Every feature of `layer` whose bbox touches the box dlat/dlon
+        degrees about the point — the candidates for a distance test the
+        caller makes with the geometry. Features without a bbox are included,
+        as in hits(). Containment is not implied."""
+        feats = self._layer(layer).get("features", [])
+        grid = self._index(layer)
+        c = self._CELL
+        idx: set = set()
+        for ci in range(int((lon - dlon) // c), int((lon + dlon) // c) + 1):
+            for cj in range(int((lat - dlat) // c), int((lat + dlat) // c) + 1):
+                idx.update(grid.get((ci, cj), ()))
+        unboxed = self._layers.get("__unboxed__" + layer)
+        if unboxed is None:
+            unboxed = [i for i, f in enumerate(feats) if not f.get("bbox")]
+            self._layers["__unboxed__" + layer] = unboxed
+        out = []
+        for i in sorted(idx) + unboxed:
+            f = feats[i]
+            bb = f.get("bbox")
+            if bb and (bb[0] > lon + dlon or bb[2] < lon - dlon or bb[1] > lat + dlat or bb[3] < lat - dlat):
+                continue
+            if f.get("geometry"):
+                out.append(f)
+        return out
+
     def where(self, lat: float, lon: float) -> dict[str, list[dict]]:
         """Every layer's hits for one point. Empty list = point is outside."""
         return {name: self.hits(lat, lon, name) for name in self.layer_names()}

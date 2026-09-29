@@ -37,3 +37,12 @@ brotli==1.2.0
 # only the geodatabase is extracted, so the archive's full uncompressed size
 # (1 GB for the Gulf Coast grid) never has to land on disk.
 py7zr==1.1.3
+
+# The Claude reads: enrich_legal.py (legal descriptions) and order_reader.py
+# (county subdivision regulations / OSSF orders). pymupdf gives order_reader the
+# per-page text layer its quote checks run against; without it the reader falls
+# back to pypdf, and without either every PDF is sent as a scan and its quotes
+# come back unchecked. Both scripts need ANTHROPIC_API_KEY only for --run,
+# --submit and --collect; a dry run is offline.
+anthropic==1.9.0
+pymupdf==1.28.2

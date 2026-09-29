@@ -23746,6 +23746,162 @@ _lv.LEVEE_PATH, _lv.EVAC_PATH = _lv0; _hr.NRHP_PATH, _hr.MRDS_PATH = _hr0; _hz.R
 _mk.ACS_PATH, _mk.HPI_PATH, _mk.FMR_PATH, _mk.AG_PATH = _mk20
 _lv.reload(); _hr.reload(); _hz.reload(); _mk.reload()
 
+# ---- order_reader: the checks between a model's reading and a human ---------
+print()
+print("order_reader — quote, figure and floor checks (no API in tests)")
+import importlib as _il_or                                              # noqa: E402
+import tempfile as _tf_or                                               # noqa: E402
+_or = _il_or.import_module("order_reader")
+
+
+def _or_closed(s, path="$"):
+    """Structured outputs refuse an open object or a constraint they cannot enforce."""
+    bad = []
+    if isinstance(s, dict):
+        if s.get("type") == "object":
+            if s.get("additionalProperties") is not False or sorted(s.get("required", [])) != sorted(s["properties"]):
+                bad.append(path)
+        bad += [path + "." + k for k in ("minimum", "maximum", "minLength", "maxLength", "multipleOf") if k in s]
+        for k, v in s.items():
+            bad += _or_closed(v, f"{path}.{k}")
+    elif isinstance(s, list):
+        for i, v in enumerate(s):
+            bad += _or_closed(v, f"{path}[{i}]")
+    return bad
+
+
+check(_or_closed(_or.SCHEMA) == [],
+      f"order_reader: the answer schema is valid for structured outputs (closed objects, all keys required): {_or_closed(_or.SCHEMA)}")
+check(set(_or.WATER) == {"individual_well", "centralized_groundwater", "public_water_ccn", "surface_water", "rainwater_only", "any"}
+      and set(_or.SEWER) == {"ossf_septic", "public_sewer", "centralized_wwtp", "any"},
+      "order_reader: water/sewer enums are county_rules.schema.json's, so a candidate row drops straight into lot_size_rules")
+
+_LAYER = ("Sec. 300.180 Individual lots served by a water well and an individual on-site sewage fa-\n"
+          "cility (OSSF) shall have a minimum lot size of five (5) acres.  The total number of lots\n"
+          "in the subdivision shall not be more than the total number of acres divided by six (6).\n"
+          "Lots served by public water shall contain no less than 21,780 square feet.")
+check(_or.quote_status("shall have a minimum lot size of five (5) acres", _LAYER) == "verbatim"
+      and _or.quote_status("individual on-site sewage facility (OSSF) shall have", _LAYER) == "verbatim"
+      and _or.quote_status("the total number of acres divided by six (6).", _LAYER.replace("  ", " ")) == "verbatim",
+      "order_reader: a quote survives line breaks, a hyphenated break and case, and nothing else is forgiven")
+check(_or.quote_status("“shall have a minimum lot size of five (5) acres”", _LAYER) == "verbatim",
+      "order_reader: curly quotes around a quote are typography, not a mismatch")
+check(_or.quote_status("minimum lot size of five (5) acres ... divided by six (6)", _LAYER) == "verbatim"
+      and _or.quote_status("minimum lot size of five (5) acres … divided by ten (10)", _LAYER) == "not_found",
+      "order_reader: an elided quote is checked piece by piece, and one bad piece fails it")
+check(_or.quote_status("shall have a minimum lot size of ten (10) acres", _LAYER) == "not_found",
+      "order_reader: a quote with a different figure is not in the document")
+check(_or.quote_status("Individual lots served by a water well and an individual on-site sewage facility (OSSF) shall have a minimum lot size of five (5) acres. The total number of lots in the subdivision shall not be more than the total number of acres divided by six (6) (see Table 300.240).", _LAYER) == "near",
+      "order_reader: one small divergence in a long quote (a parenthetical the layer lacks) reads as near, not verbatim")
+check(_or.quote_status("anything at all", "   ") == "unchecked",
+      "order_reader: with no text layer a quote is UNCHECKED, never passed")
+
+check({5.0, 6.0} <= _or.numbers_in("minimum lot size of five (5) acres ... divided by six (6)")
+      and 21780.0 in _or.numbers_in("no less than 21,780 square feet")
+      and 0.5 in _or.numbers_in("one-half acre") and 0.5 in _or.numbers_in("½ acre"),
+      "order_reader: figures are found as numerals, with thousands commas, and as words")
+check(_or.grounded(5.0, [{"text": "five (5) acres"}]) and not _or.grounded(5.0, [{"text": "one (1) acre"}])
+      and _or.grounded(None, []),
+      "order_reader: a figure must be in its own quotes; no figure needs none")
+check(_or.to_acres({"value": 21780, "unit": "square_feet"}) == 0.5 and _or.to_acres({"value": 2, "unit": "acres"}) == 2.0,
+      "order_reader: square feet are converted by the code, not by the model")
+
+
+def _or_read(kind="subdivision_regulations", status="adopted", rules=None):
+    return {"document": {"title": "Development Rules", "jurisdiction_stated": "Example County, Texas",
+                         "is_texas_county_instrument": True, "instrument_kind": kind, "status": status,
+                         "adoption_date": "January 23, 2024", "latest_amendment_date": None, "date_quote": None},
+            "rules": rules or [], "no_residential_lot_rule": not rules, "no_rule_explanation": None,
+            "other_constraints": [], "open_questions": []}
+
+
+def _or_rule(value=5, unit="acres", dens=6.0, quotes=None, water="individual_well", defers=False):
+    return {"water_source": water, "sewer_source": "ossf_septic", "overlay": None, "applies_to": "residential lots",
+            "min_lot": {"value": value, "unit": unit} if value is not None else None,
+            "min_lot_measured_on": "net_of_floodplain", "density_acres_per_lot": dens, "density_measured_on": "gross",
+            "defers_to_state_rule": defers, "section": "300.180",
+            "quotes": quotes if quotes is not None else [
+                {"text": "shall have a minimum lot size of five (5) acres.", "page": 12},
+                {"text": "total number of acres divided by six (6).", "page": 12}],
+            "reading_note": "Divisor governs."}
+
+
+_DOC = {"path": "sources/example/rules.pdf", "sha256": "0" * 64, "bytes": 1, "pages": 30, "mode": "text",
+        "text_pages": [_LAYER], "ocr_text": None}
+_META = {"read_on": "2026-09-29", "model_served": "claude-opus-5-5"}
+_r = _or_read(rules=[_or_rule()])
+_v = _or.verify(_r, _DOC)
+_c = _or.candidates("Example", _r, _v, _DOC, _META)
+check(_v["rules"][0]["grounded"] and _v["rules"][0]["confidence"] == _or.CONFIDENCE_CAP == 0.75
+      and len(_c) == 1 and _c[0]["min_lot_acres"]["candidate_value"] == 6.0
+      and _c[0]["min_lot_acres"]["stated_min_lot_size"] == 5.0 and _c[0]["min_lot_acres"]["max_density_divisor"] == 6.0
+      and _c[0]["min_lot_acres"]["provenance"]["status"] == "UNVERIFIED"
+      and "value" not in _c[0]["min_lot_acres"] and _c[0]["min_lot_acres"]["provenance"]["pages"] == [12],
+      "order_reader: Blanco's shape — the divisor governs, the stated minimum rides beside it, and the row is a candidate_value, UNVERIFIED, never a value")
+_r = _or_read(rules=[_or_rule(quotes=[{"text": "shall have a minimum lot size of ten (10) acres.", "page": 12}], value=10, dens=None)])
+_v = _or.verify(_r, _DOC)
+check(not _v["rules"][0]["grounded"] and _v["rules"][0]["confidence"] == 0.0
+      and "QUOTE NOT IN DOCUMENT" in _v["rules"][0]["flags"] and _or.candidates("Example", _r, _v, _DOC, _META) == [],
+      "order_reader: a quote the document does not contain drops the rule, however plausible the figure")
+_r = _or_read(rules=[_or_rule(value=10, dens=None, quotes=[{"text": "shall have a minimum lot size of five (5) acres.", "page": 12}])])
+_v = _or.verify(_r, _DOC)
+check(not _v["rules"][0]["grounded"] and any(f.startswith("FIGURE 10") for f in _v["rules"][0]["flags"])
+      and _or.candidates("Example", _r, _v, _DOC, _META) == [],
+      "order_reader: a real quote cannot carry a figure it does not contain")
+_r = _or_read(rules=[_or_rule(value=21780, unit="square_feet", dens=None, water="individual_well",
+                              quotes=[{"text": "Lots served by public water shall contain no less than 21,780 square feet.", "page": 3}])])
+_v = _or.verify(_r, _DOC)
+check(any("BELOW the 30 TAC 285.4 floor of 1.0" in f for f in _v["rules"][0]["flags"]),
+      "order_reader: half an acre on a well and septic is below the state floor, so it is flagged as a misread pairing")
+for _k, _s in (("public_notice", "adopted"), ("groundwater_district_rules", "adopted"), ("subdivision_regulations", "draft")):
+    _r = _or_read(kind=_k, status=_s, rules=[_or_rule()])
+    _v = _or.verify(_r, _DOC)
+    check(_or.candidates("Example", _r, _v, _DOC, _META) == [] and _v["document_flags"],
+          f"order_reader: a {_k} ({_s}) is recorded for what it is and yields no county lot rule")
+_r = _or_read(rules=[_or_rule(value=None, dens=None, defers=True, quotes=[{"text": "Sec. 300.180", "page": 1}])])
+check(_or.candidates("Example", _r, _or.verify(_r, _DOC), _DOC, _META) == [],
+      "order_reader: 'meets TCEQ requirements' leaves the floor where it is — no candidate row")
+_SCAN = {**_DOC, "mode": "pdf", "text_pages": ["", ""], "ocr_text": None}
+_r = _or_read(rules=[_or_rule()])
+_v = _or.verify(_r, _SCAN)
+_c = _or.candidates("Example", _r, _v, _SCAN, _META)
+check({q["status"] for q in _v["rules"][0]["quotes"]} == {"unchecked"} and _v["rules"][0]["confidence"] == 0.5
+      and len(_c) == 1 and "nothing (scan" in _c[0]["min_lot_acres"]["provenance"]["note"],
+      "order_reader: a scan's reading is kept at lower confidence, and its note says the quotes were not checked")
+check(_or.verify(_r, {**_SCAN, "ocr_text": _LAYER})["rules"][0]["confidence"] == 0.75,
+      "order_reader: an OCR sidecar upgrades a scan's quotes to checked on re-verify")
+
+_ok = json.dumps(_or_read(rules=[_or_rule()]))
+check(_or.finish("Example", _DOC, {"stop_reason": "refusal"})["unread_reason"].startswith("refused")
+      and _or.finish("Example", _DOC, {"stop_reason": "max_tokens", "text": _ok[:50]})["unread_reason"].startswith("output truncated")
+      and _or.finish("Example", _DOC, {"stop_reason": "end_turn", "text": "not json"})["unread_reason"] == "answer was not valid JSON"
+      and _or.finish("Example", _DOC, {"stop_reason": "end_turn", "text": _ok})["candidates"],
+      "order_reader: refused, truncated or unparseable answers are UNREAD, never half-used")
+
+_tmp = _tf_or.mkdtemp()
+os.makedirs(os.path.join(_tmp, "san-saba"))
+for _n, _body in (("regs.pdf", b"%PDF-1.4"), ("regs.txt", b"x"), ("order.pdf", b"%PDF-1.4"),
+                  ("order-ocr.txt", b"x"), ("notice.txt", b"page one\fpage two")):
+    with open(os.path.join(_tmp, "san-saba", _n), "wb") as _fh:
+        _fh.write(_body)
+_src0, _or.SOURCES = _or.SOURCES, _tmp
+_found = [os.path.basename(p) for p in _or.discover("San Saba")]
+check(_found == ["notice.txt", "order.pdf", "regs.pdf"],
+      f"order_reader: a PDF's .txt and -ocr.txt are its text layer, not more documents; a standalone .txt is read: {_found}")
+_d = _or.load_document(os.path.join(_tmp, "san-saba", "notice.txt"))
+_p = _or.build_params("San Saba", _d)
+check(_d["mode"] == "text" and _d["pages"] == 2 and "=== PAGE 2 ===\npage two" in _p["messages"][0]["content"][0]["text"]
+      and _p["model"] == _or.MODEL and _p["output_config"]["effort"] == "high"
+      and _p["output_config"]["format"]["schema"] is _or.SCHEMA and "fallbacks" not in _p,
+      "order_reader: text is sent with page markers under the schema, and without fallbacks (the Batch API rejects them)")
+_or.SOURCES = _src0
+
+_rec = _or.finish("Example", _DOC, {"stop_reason": "end_turn", "text": _ok})
+_md = _or.report([_rec, _or.finish("Other", _DOC, {"stop_reason": "refusal"})])
+check("## Example" in _md and "| individual_well | ossf_septic | 5 ac | 6.0 |" in _md
+      and "**UNREAD:** refused" in _md and "Candidate rows:** 1" in _md,
+      "order_reader: the review sheet shows each rule with its quote checks, and says which reads failed")
+
 # ---------------------------------------------------------------- the last gate: every block above counts, whatever was appended after the earlier gates
 if _fails:
     print(f"{len(_fails)} FAILED")

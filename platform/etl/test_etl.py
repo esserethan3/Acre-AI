@@ -12523,6 +12523,65 @@ if os.path.exists(_pl.PATH) and _pl.has_store():
     check(_saws and _saws[0]["id"] == "10640" and len([c for c in _saws if c["id"] == "10640"]) == 1,
           "the San Antonio Water System's area meets its own CCN once, not once per polygon the certificate was granted as")
 
+# ---------------------------------------------------------------- documented charges: every figure re-found in its source, printed in its own unit, never added across kinds
+print("build_provider_costs.verify / providercosts — documented utility and district charges")
+import build_provider_costs as _bpc                                    # noqa: E402
+import providercosts as _pcs                                            # noqa: E402
+check(_bpc.norm("5/8″ |  | $12.70 | \n | $16.00") == "5/8″ $12.70 $16.00" and _bpc.norm("Export Fee…......$0.20/1,000 gallons") == "Export Fee … $0.20/1,000 gallons"
+      and _bpc.norm("$1 per acre-\nfoot per year") == "$1 per acre-foot per year" and _bpc.norm("accompany ​permit") == "accompany permit",
+      "the normaliser folds table pipes, dotted leaders, hyphenated line breaks and zero-width characters, and nothing else")
+_ft = {"s1": _bpc.norm("METER SIZE 5/8″ | $12.70 | $16.00 3/4″ | 16.48 | 20.66")}
+_fx = [{"provider": "p", "key": "a", "amount": "12.70", "unit": "USD per month", "quote": "5/8″ $12.70 $16.00", "source": "s1"},
+       {"provider": "p", "key": "b", "amount": "12.70", "unit": "USD per month", "quote": "5/8″ $13.70 $16.00", "source": "s1"},
+       {"provider": "p", "key": "c", "amount": "99.00", "unit": "USD per month", "quote": "5/8″ $12.70 $16.00", "source": "s1"},
+       {"provider": "p", "key": "d", "amount": "1", "unit": "USD", "quote": "anything", "source": "missing"}]
+_vs = [f["status"] for f in _bpc.verify(_fx, _ft)]
+check(_vs == ["VERIFIED", "NOT_FOUND_IN_SOURCE", "AMOUNT_NOT_IN_QUOTE", "SOURCE_UNAVAILABLE"],
+      f"a figure is VERIFIED only when its quote is in the source and its amount in the quote; the three ways to fail are named apart: {_vs}")
+check(_pcs.money({"amount": "10", "unit": "USD per acre-foot per year"}) == "$10 per acre-foot per year" and _pcs.money({"amount": "500.00", "unit": "USD"}) == "$500.00"
+      and _pcs.money({"amount": "20", "unit": "cents per 1,000 gallons", "is_ceiling": True}) == "up to 20 cents per 1,000 gallons",
+      "money prints the amount in the source's unit, drops the currency word behind the sign, and calls a ceiling a ceiling")
+_ct = _tfsw.mkdtemp()
+_cstore = {"meta": {"built": "2026-09-30"}, "providers": {
+    "u": {"name": "Fixture Water", "kind": "municipally owned water and sewer utility", "identifiers": {"pwsids": ["TX9990001"], "ccn_water": ["99901"]}, "rate_regulated_by": "its council",
+          "figures": [{"key": "water.general.availability.5/8″.inside", "amount": "12.70", "unit": "USD per month", "status": "VERIFIED", "retrieved": "2026-09-30"},
+                      {"key": "water.general.availability.5/8″.outside", "amount": "16.00", "unit": "USD per month", "status": "VERIFIED", "retrieved": "2026-09-30"},
+                      {"key": "water.general.availability.2″.inside", "amount": "65.62", "unit": "USD per month", "status": "VERIFIED", "retrieved": "2026-09-30"},
+                      {"key": "water.general.availability.2″.outside", "amount": "81.23", "unit": "USD per month", "status": "VERIFIED", "retrieved": "2026-09-30"},
+                      {"key": "eaa_pass_through", "amount": "0.3659", "unit": "USD per 1,000 gallons", "status": "NOT_FOUND_IN_SOURCE", "retrieved": "2026-09-30"}]},
+    "d": {"name": "Fixture GCD", "kind": "groundwater conservation district", "district_name": "Fixture Groundwater Conservation District", "doc_label": "FY26 fee schedule",
+          "figures": [{"key": "production.other", "component": "production fee, non-agricultural use", "amount": "10", "unit": "USD per acre-foot per year", "status": "VERIFIED", "effective": "2025-09-10", "retrieved": "2026-09-30"},
+                      {"key": "application.permit", "component": "permit application", "amount": "500", "unit": "USD", "status": "VERIFIED", "effective": "2025-09-10", "retrieved": "2026-09-30"},
+                      {"key": "export.ceiling", "component": "export fee ceiling", "amount": "20", "unit": "cents per 1,000 gallons", "status": "VERIFIED", "effective": "2025-09-10", "is_ceiling": True, "retrieved": "2026-09-30"}]}}}
+with open(os.path.join(_ct, "costs.json"), "w", encoding="utf-8") as fh:
+    _jsw.dump(_cstore, fh)
+_pcp = _pcs.PATH; _pcs.PATH = os.path.join(_ct, "costs.json"); _pcs.reload()
+_cu = _pcs.pws_clause("tx9990001")
+check(_cu.startswith("; documented charges — Fixture Water's own rate schedules, fee pages and regulations, read 2026-09-30, every figure checked against the page it was read from: general class (commercial, industrial, apartment) water service availability $65.62/month on a 2″ meter inside city limits ($81.23 outside; 5/8″ $12.70/$16.00); rates set by its council — the provider's published charges for a customer it agrees to serve: not a will-serve, not capacity, and not the cost of extending a main to this tract")
+      and "0.3659" not in _cu and _pcs.ccn_clause("99901") == _cu and _pcs.pws_clause("TX0000000") == "" and _pcs.ccn_clause(None) == "",
+      f"a utility's clause prints only its VERIFIED figures with class, meter and side, is reached by PWS id or CCN number alike, and says what a tariff is not: {_cu}")
+_cd = _pcs.district_clause("fixture groundwater conservation district")
+check(_cd == ("the District's own published FY26 fee schedule (read 2026-09-30, every figure checked against the document): production fee, non-agricultural use $10 per acre-foot per year; "
+              "applications: permit application $500; export fee ceiling up to 20 cents per 1,000 gallons (effective 2025-09-10) — the price of permitted water and of applying for a permit, "
+              "not a permit and not a statement that one would be granted") and _pcs.district_clause("Nowhere GCD") == "",
+      f"a district's clause groups production, applications and export, names the document and the date, and says a fee is not a permit: {_cd}")
+_pcs.PATH = _pcp; _pcs.reload()
+if os.path.exists(_pcs.PATH):
+    _cm = _pcs.meta()
+    check(_cm.get("by_status", {}).get("VERIFIED", 0) >= 190 and _cm["by_status"].get("VERIFIED") == _cm.get("figures") and len(_cm.get("not_published") or []) >= 5,
+          f"the committed store holds only VERIFIED figures — {_cm.get('figures')} of them over {_cm.get('providers')} providers — and names the districts whose schedule could not be read: {_cm.get('by_status')}")
+    _sa = _pcs.pws_clause("TX0150018")
+    check("water service availability $65.62/month on a 2″ meter inside city limits ($81.23 outside; 5/8″ $12.70/$16.00)" in _sa and "impact fees on plats recorded on or after 2024-07-01, per EDU: water supply $2,592 + flow $1,368 + system development $1,510/$1,744/$2,027 by elevation" in _sa
+          and "an Edwards Aquifer Authority permit-fee pass-through of $0.3659 per 1,000 gal (2026)" in _sa and "service-line installation estimates ¾″ $1,400.00 short/$2,100.00 long" in _sa and _pcs.ccn_clause("10640") == _sa,
+          "SAWS's clause carries its 2026 availability and volume charges, its 2024 impact fees, the EAA pass-through and the service-line estimates, by PWS id or CCN")
+    _cc = _pcs.district_clause("Cow Creek Groundwater Conservation District")
+    check("production fee, non-agricultural use $10 per acre-foot per year" in _cc and "up to 20 cents per 1,000 gallons" in _cc,
+          "Cow Creek's schedule reaches the groundwater line as $10 an acre-foot with its export ceiling called a ceiling")
+    check("general aquifer management fee (General Fund) $62 per acre-foot of permitted withdrawal" in _pcs.district_clause("Edwards Aquifer Authority"),
+          "the Edwards Aquifer Authority's 2026 aquifer management fee is read from its adopted budget")
+    _gl = _slg.groundwater_line({"parcel.county": "Kendall", "parcel.gcd": "Cow Creek Groundwater Conservation District", "parcel.major_aquifer": "Trinity", "location.lat": 29.8, "location.lon": -98.7}) or ""
+    check("the District's own published FY 2025–26 fee schedule" in _gl, f"the groundwater line prints the verified schedule for a parcel in Cow Creek's district: {_gl[:160]}")
+
 # ---------------------------------------------------------------- desired future conditions: TWDB's per-GMA summaries read by their gutters, kept verbatim, parsed only where plain
 print("build_dfc / dfc: adopted desired future conditions per GMA, county, district and aquifer")
 import build_dfc as _bdf                                                # noqa: E402

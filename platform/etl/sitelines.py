@@ -110,6 +110,7 @@ import ucmrresults                                                       # noqa:
 import gammodel                                                           # noqa: E402
 import waterplan                                                            # noqa: E402
 import providerlinks                                                        # noqa: E402
+import providercosts                                                        # noqa: E402
 import watermaster                                                          # noqa: E402
 import hazards                                                             # noqa: E402
 import programgeo                                                           # noqa: E402
@@ -184,7 +185,8 @@ def utilities_line(r: dict) -> str | None:
     line = " · ".join(bits) + tail + (f". {who}" if who else "")
     if links:
         line = line.rstrip(".") + f". Water CCN {r.get('parcel.water_ccn_no')}{links}"
-    return line
+    costs = providercosts.ccn_clause(r.get("parcel.water_ccn_no")) if _named(w) and r.get("parcel.water_ccn_no") else ""
+    return line + costs
 
 
 def _m(v: float) -> str:
@@ -900,7 +902,7 @@ def groundwater_line(r: dict) -> str | None:
         # district publishes one it has been read. A rate is not a bill and a
         # penalty for overproduction is not the price of permitted water; the
         # clause keeps both distinctions.
-        _fee = districtfees.clause(gcd)
+        _fee = providercosts.district_clause(gcd) or districtfees.clause(gcd)
         if _fee:
             bits.append(_fee)
         # AND WHAT THE DISTRICT ITSELF SAYS WAS PUMPED, where it publishes it
@@ -2483,7 +2485,8 @@ def water_system_line(r: dict) -> str | None:
             # The certificates whose area overlaps each system's, as candidates
             # in those words (providerlinks.py) — after everything the line
             # states, because a candidate is not a fact about the system.
-            + "".join(f"; for {a['pwsid']}, " + c[2:] for a in areas[:2] for c in [providerlinks.pws_ccn_clause(a["pwsid"])] if c.startswith("; ")))
+            + "".join(f"; for {a['pwsid']}, " + c[2:] for a in areas[:2] for c in [providerlinks.pws_ccn_clause(a["pwsid"])] if c.startswith("; "))
+            + "".join(providercosts.pws_clause(a["pwsid"]) for a in areas[:2]))
 
 
 def water_use_line(r: dict) -> str | None:

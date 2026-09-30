@@ -1355,6 +1355,21 @@ datasets:
       rather than a wider pattern.
 
 stores_without_a_coverage_row:
+  provider_costs.json:
+    state: PARTIAL
+    gap: acquisition
+    why: >
+      Documented charges (build_provider_costs.py from the curated provider_costs.yaml): SAWS's rate schedules,
+      water supply fee, pass-throughs, impact fees per EDU and per meter size, service-line estimates and pro-rata
+      charges, and the published fee schedules of Trinity Glen Rose, Comal Trinity, Barton Springs/Edwards,
+      Cow Creek and Plum Creek, the Edwards Aquifer Authority's aquifer management fee and Guadalupe County GCD's
+      permit fee — 195 figures, every one carrying the sentence or table row it was read from and re-checked
+      against the source at rebuild. Six pilot counties only so far, and the other municipal and SUD providers
+      in them are not yet read; Headwaters, Hays Trinity, Hill Country, Bandera and Medina publish no schedule
+      this crawler could reach. A tariff is not a will-serve and no main-extension cost is here.
+    next: "read the remaining pilot providers' rate and impact-fee pages (New Braunfels Utilities, Kerrville, Boerne, Fredericksburg, San Marcos, Kyle, Canyon Lake Water Service, GBRA, the SUDs) into provider_costs.yaml with quotes, and rerun build_provider_costs.py; a person opens the Cloudflare-fronted district sites once"
+    rendered: true
+    note: "read at render time by providercosts.py on the water-system (by PWS id), utilities (by CCN) and groundwater (by district) lines"
   provider_links.json:
     state: PARTIAL
     gap: linkage

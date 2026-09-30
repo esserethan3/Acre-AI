@@ -905,6 +905,12 @@ stores:
     basis: undeclared
     recheck_days: 180
     builder: "see platform/RUN.md"
+  provider_costs.json:
+    source: the providers' own rate pages, fee schedules and budgets, as curated in provider_costs.yaml
+    source_cadence: "annual (SAWS rates change each January; impact fees every five years under LGC ch. 395; districts adopt fee schedules by fiscal year)"
+    basis: source states
+    recheck_days: 120
+    builder: "python3 platform/bulk/build_provider_costs.py"
   provider_links.json:
     source: derived here from the CCN, service-area and plan-boundary layers and the PUC register
     derived: true

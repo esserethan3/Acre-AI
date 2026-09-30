@@ -679,6 +679,41 @@ database in 2014 — so an overlap of two agencies' drawings is printed as the
 candidate it is, with the shares and the name witness, and never used to
 attach a system's record to a parcel. See [ccn-provider.md](ccn-provider.md).
 
+## Documented charges (the providers' own tariffs, fees and schedules) — what serving here is published to cost
+
+`data/water/provider_costs.yaml` is a curated table: for SAWS and the pilot
+counties' groundwater districts, every charge the provider publishes, each
+with its customer class, meter size, side of the city limits, tier,
+effective date, the unit exactly as printed and the sentence or table row
+it was read from. `build_provider_costs.py` fetches (or reads the cached
+copy of) every source, converts HTML and PDF to text the same way,
+normalises whitespace, table pipes, dotted leaders and hyphenated breaks
+and nothing else, and marks a figure VERIFIED only if its quote is in that
+text and its amount in the quote; a source whose sha256 has changed is
+flagged for re-reading. On 2026-09-30, 195 of 195 figures verified. No
+OCR is involved and none is accepted: a scan fails the check rather than
+passing it. `providercosts.py` prints them — on the water-system line by
+PWS id ("documented charges — San Antonio Water System's own rate
+schedules, fee pages and regulations, read 2026-09-30, every figure
+checked against the page it was read from: general class (commercial,
+industrial, apartment) water service availability $65.62/month on a 2″
+meter inside city limits ($81.23 outside; 5/8″ $12.70/$16.00); general
+water volume $1.958 per 1,000 gal at base use rising to $3.427 above 175%
+of base …; impact fees on plats recorded on or after 2024-07-01, per EDU:
+water supply $2,592 + flow $1,368 + system development $1,510/$1,744/$2,027
+by elevation (a 5/8″ meter is 1 EDU, $5,470.00–$5,987.00 in total; a 2″
+meter is 14 EDU, $76,580.00–$83,818.00) … — the provider's published
+charges for a customer it agrees to serve: not a will-serve, not capacity,
+and not the cost of extending a main to this tract"), on the utilities line
+by CCN number, and on the groundwater line by district ("the District's own
+published FY 2025–26 fee schedule …: production fee, non-agricultural use
+$10 per acre-foot per year … — the price of permitted water and of applying
+for a permit, not a permit"). Kinds of money are never added: an
+availability charge, a volume charge and an impact fee are printed apart.
+What is not here is said in the store's meta: the other pilot utilities'
+tariffs, and the schedules of five districts whose sites refused this
+crawler or publish none.
+
 ## Planning area (TWDB 2027 plan water user group boundaries + the plan workbook's entity level) — whose planning demand the centroid is counted under
 
 `build_swp_workbook.py --cycle 2027` now keeps the 2027 State Water Plan

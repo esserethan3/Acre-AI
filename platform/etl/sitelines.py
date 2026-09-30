@@ -111,6 +111,7 @@ import gammodel                                                           # noqa
 import waterplan                                                            # noqa: E402
 import providerlinks                                                        # noqa: E402
 import providercosts                                                        # noqa: E402
+import planreviews                                                         # noqa: E402
 import watermaster                                                          # noqa: E402
 import hazards                                                             # noqa: E402
 import programgeo                                                           # noqa: E402
@@ -186,6 +187,9 @@ def utilities_line(r: dict) -> str | None:
     if links:
         line = line.rstrip(".") + f". Water CCN {r.get('parcel.water_ccn_no')}{links}"
     costs = providercosts.ccn_clause(r.get("parcel.water_ccn_no")) if _named(w) and r.get("parcel.water_ccn_no") else ""
+    # Wastewater charges that belong to a provider's sewer certificate, not to
+    # its water identity (a plant-specific CIAC is not a water charge).
+    costs += providercosts.sewer_ccn_clause(r.get("parcel.sewer_ccn_no")) if _named(s) and r.get("parcel.sewer_ccn_no") else ""
     return line + costs
 
 
@@ -2473,7 +2477,7 @@ def water_system_line(r: dict) -> str | None:
         facts = pwsarea.describe_system(s)
         when = f", boundary updated {a['updated']}" if a.get("updated") else ""
         flag = "" if a["active"] else " (TWDB flags the boundary inactive)"
-        parts.append(f"{a['pwsid']} {a['name']}{flag}{when}" + (f" — SDWIS: {facts}" if facts else " — no SDWIS inventory record read") + pwsfacilities.clause(a["pwsid"]) + pwswells.clause(a["pwsid"]) + pwsconnections.clause(a["pwsid"]) + municipalintake.clause(a["pwsid"]) + pwslcr.clause(a["pwsid"]) + pwssitevisits.clause(a["pwsid"]) + pwscompliance.clause(a["pwsid"]) + pwsenforcement.clause(a["pwsid"]) + pwsrestrict.clause(a["pwsid"]) + waterloss.clause(a["pwsid"]) + conservation.clause(a["pwsid"]) + ucmrresults.clause(a["pwsid"]))
+        parts.append(f"{a['pwsid']} {a['name']}{flag}{when}" + (f" — SDWIS: {facts}" if facts else " — no SDWIS inventory record read") + pwsfacilities.clause(a["pwsid"]) + pwswells.clause(a["pwsid"]) + pwsconnections.clause(a["pwsid"]) + municipalintake.clause(a["pwsid"]) + pwslcr.clause(a["pwsid"]) + pwssitevisits.clause(a["pwsid"]) + pwscompliance.clause(a["pwsid"]) + pwsenforcement.clause(a["pwsid"]) + pwsrestrict.clause(a["pwsid"]) + waterloss.clause(a["pwsid"]) + conservation.clause(a["pwsid"]) + ucmrresults.clause(a["pwsid"]) + planreviews.clause(a["pwsid"]))
     more = f"; {len(areas) - 2} more overlapping area{'s' if len(areas) > 3 else ''} not listed" if len(areas) > 2 else ""
     sv = pwsarea.systems_meta().get("retrieved")
     return (f"water system: the centroid lies inside the mapped service area of {'; and of '.join(parts)}{more} "

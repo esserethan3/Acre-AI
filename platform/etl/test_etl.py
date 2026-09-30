@@ -12572,7 +12572,7 @@ check(_cu.startswith("; documented charges — Fixture Water's own rate schedule
       f"a utility's clause prints only its VERIFIED figures with class, meter and side, is reached by PWS id or CCN number alike, and says what a tariff is not: {_cu}")
 _cg = _pcs.ccn_clause("99902")
 check(_cg == ("; documented charges — Fixture City's own rate schedules, fee pages and regulations, read 2026-09-30, every figure checked against the page it was read from: "
-              "monthly water charge 5/8\" inside $50.69; 5/8\" outside $92.31; 6\" inside $1,266.58 (effective 2025-10-01); water volume per 1,000 gal residential inside $7.04–$21.13 by tier; "
+              "monthly water charge 5/8\" inside $50.69; 5/8\" outside $92.31; 6\" inside $1,266.58 (effective 2025-10-01); water volume per 1,000 gal residential inside $7.04 in its lowest tier to $21.13 in its highest; "
               "monthly sewer charge residential inside $24.28 (no effective date printed); one-time: maximum impact fees, 5/8\" meter, total $25,692.00 one-time; 1 more in the store (effective 2023-02-01); "
               "rates set by its council — the provider's published charges for a customer it agrees to serve: not a will-serve, not capacity, and not the cost of extending a main to this tract")
       and "99.99" not in _cg and _pcs.pws_clause("TX9990002") == _cg,
@@ -12585,14 +12585,14 @@ check(_cd == ("the District's own published FY26 fee schedule (read 2026-09-30, 
 _pcs.PATH = _pcp; _pcs.reload()
 if os.path.exists(_pcs.PATH):
     _cm = _pcs.meta()
-    check(_cm.get("by_status", {}).get("VERIFIED", 0) >= 290 and _cm["by_status"].get("VERIFIED") == _cm.get("figures") and _cm.get("providers", 0) >= 13 and len(_cm.get("not_published") or []) >= 11,
+    check(_cm.get("by_status", {}).get("VERIFIED", 0) >= 290 and sum(_cm["by_status"].get(k, 0) for k in ("VERIFIED", "VERIFIED_VISUAL")) == _cm.get("figures") and _cm.get("providers", 0) >= 16 and len(_cm.get("not_published") or []) >= 9,
           f"the committed store holds only VERIFIED figures — {_cm.get('figures')} of them over {_cm.get('providers')} providers — and names the districts and utilities whose schedule could not be read: {_cm.get('by_status')}")
     _np = {n["provider"]: n["finding"] for n in _cm.get("not_published") or []}
     check(_np.get("City of Boerne") == "NO_RATES_PAGE_FOUND" and _np.get("Crystal Clear Special Utility District") == "SITE_REFUSED_THIS_CRAWLER" and all(n.get("next") for n in _cm["not_published"]),
           "each provider whose schedule was not read is listed with why and what would read it")
     _kv = _pcs.pws_clause("TX1330001")
     check("City of Kerrville's own rate schedules" in _kv and "monthly water charge commercial inside $21.68; residential inside $25.41; commercial outside $33.35; residential outside $38.12 (no effective date printed)" in _kv
-          and "residential inside $3.51–$10.89 by tier" in _kv and "rates set by the Kerrville City Council" in _kv and _pcs.ccn_clause("12928") == _kv,
+          and "residential inside $3.51 in its lowest tier to $10.89 in its highest" in _kv and "rates set by the Kerrville City Council" in _kv and _pcs.ccn_clause("12928") == _kv,
           "Kerrville's undated rates page prints its account fees by class and side and its tiers as spans, by PWS id or CCN 12928")
     _nb = _pcs.ccn_clause("10677")
     check("New Braunfels Utilities's own rate schedules" in _nb and "5/8-Inch residential $19.39; 5/8-Inch small commercial $26.57; 2-Inch residential $48.31" in _nb and "(effective 2026-08-01 (fiscal year 2027))" in _nb
@@ -12603,11 +12603,12 @@ if os.path.exists(_pcs.PATH):
     check("City of San Marcos's own" in _sm and "5/8-3/4\" inside $32.76; 5/8-3/4\" outside $40.95; 2\" inside $262.01; 2\" outside $327.51 (effective 2025-10-01)" in _sm and "monthly sewer charge 5/8-3/4\" inside $33.73; 5/8-3/4\" outside $42.16" in _sm,
           "San Marcos's inside- and outside-city minimums are attributed to the right page and table")
     _ky = _pcs.pws_clause("TX1050002")
-    check("City of Kyle's own" in _ky and "5/8\" inside $50.69; 5/8\" outside $92.31; 2\" inside $405.30; 2\" outside $738.66" in _ky and "single-family residential inside $7.04–$21.13 by tier; single-family residential outside $12.21–$36.57 by tier" in _ky,
+    check("City of Kyle's own" in _ky and "5/8\" inside $50.69; 5/8\" outside $92.31; 2\" inside $405.30; 2\" outside $738.66" in _ky and "single-family residential inside $7.04 in its lowest tier to $21.13 in its highest; single-family residential outside $12.21 in its lowest tier to $36.57 in its highest" in _ky,
           "Kyle's FY26 rate sheet prints its minimums by meter and side and its residential tiers as a span")
     _gv = _pcs.provider("green_valley_sud")
-    check(_gv is not None and not (_gv.get("identifiers") or {}).get("pwsids") and not (_gv.get("identifiers") or {}).get("ccn_water") and "water acquisition fee $7,480.77 per connection (one-time)" in _pcs._utility(_gv),
-          "Green Valley SUD's fee notice is in the store but reaches no line, because the notice states no PWS id or CCN and the repository does not join by name")
+    check(_gv is not None and _gv.get("identifier_evidence") and all(e.get("found") for e in _gv["identifier_evidence"])
+          and all(e["source"] == "gvsud_wdd_district" for e in _gv["identifier_evidence"]) and "per connection (one-time)" not in _pcs._utility(_gv) and "states no basis" in _pcs._utility(_gv),
+          "Green Valley SUD's fee notice reaches a line only through TCEQ's district record, re-found at rebuild — never by its name — and without a per-connection unit the notice does not state")
     _ws = _slg.water_system_line({"parcel.county": "Kerr", "water.pws_areas": [{"pwsid": "TX1330001", "name": "CITY OF KERRVILLE", "within_m": 0}], "location.lat": 30.05, "location.lon": -99.14}) or ""
     check("documented charges — City of Kerrville's own rate schedules" in _ws or "TX1330001" not in _ws,
           f"where the water-system line names Kerrville's system, it carries Kerrville's documented charges: {_ws[:200]}")
@@ -12622,6 +12623,152 @@ if os.path.exists(_pcs.PATH):
           "the Edwards Aquifer Authority's 2026 aquifer management fee is read from its adopted budget")
     _gl = _slg.groundwater_line({"parcel.county": "Kendall", "parcel.gcd": "Cow Creek Groundwater Conservation District", "parcel.major_aquifer": "Trinity", "location.lat": 29.8, "location.lon": -98.7}) or ""
     check("the District's own published FY 2025–26 fee schedule" in _gl, f"the groundwater line prints the verified schedule for a parcel in Cow Creek's district: {_gl[:160]}")
+
+# ---------------------------------------------------------------- scanned tariffs, split tariffs, sewer joins and fee bases: where a price can be wrong for this tract
+print("build_provider_costs OCR and identity checks / providercosts split tariffs, exclusions, sewer joins, maximum vs collected")
+import pymupdf as _pmu                                                  # noqa: E402
+_sc = _tfsw.mkdtemp()
+_scan = os.path.join(_sc, "scan.pdf"); _born = os.path.join(_sc, "born.pdf")
+_d = _pmu.open(); _pg = _d.new_page()
+_pix = _pmu.Pixmap(_pmu.csRGB, _pmu.IRect(0, 0, 60, 80), False); _pix.clear_with(255)
+_pg.insert_image(_pg.rect, pixmap=_pix); _pg.insert_text((72, 100), "3\" $19080.00", render_mode=3); _d.save(_scan)
+_d = _pmu.open(); _pg = _d.new_page(); _pg.insert_text((72, 100), "3\" $1,080.00"); _d.save(_born)
+_sp, _bp = _bpc.pdf_pages(_scan), _bpc.pdf_pages(_born)
+check(_sp[0][1] is True and _bp[0][1] is False and "$19080.00" in _sp[0][0],
+      "a page that is a full-page image under invisible text is an OCR page; a born-digital page is not")
+_ftx = {"scan": _sp[0][0], "born": _bp[0][0]}
+_fpg = {"scan": _sp, "born": _bp}
+_fsh = {"scan": ("abc", "abc"), "born": ("def", "def")}
+_ff = [{"provider": "p", "key": "ocr", "amount": "19080.00", "unit": "USD", "quote": "3\" $19080.00", "source": "scan"},
+       {"provider": "p", "key": "vis", "amount": "1,080.00", "unit": "USD", "quote": "3\" $1,080.00", "source": "scan",
+        "visual_check": {"pdf_page": 1, "tariff_page": 21, "read": "rendered and read", "checked": "2026-09-30"}},
+       {"provider": "p", "key": "born", "amount": "1,080.00", "unit": "USD", "quote": "3\" $1,080.00", "source": "born"}]
+_fv = _bpc.verify(_ff, _ftx, _fpg, _fsh)
+check([f["status"] for f in _fv] == ["OCR_ONLY_UNCONFIRMED", "VERIFIED_VISUAL", "VERIFIED"] and _fv[1]["ocr_text_agrees"] is False,
+      f"a price found only in an OCR layer never prints; one read from the rendered page does, with the OCR's disagreement recorded: {[f['status'] for f in _fv]}")
+_fv2 = _bpc.verify(_ff[1:2], _ftx, _fpg, {"scan": ("changed", "abc")})
+check(_fv2[0]["status"] == "SOURCE_CHANGED_RECHECK",
+      "a visual reading is tied to the file it was made from: a changed file sends the figure back for a new reading")
+_idp = {"name": "X SUD", "identifiers": {"pwsids": ["TX9990003"], "ccn_water": ["99903"]},
+        "identifier_evidence": [{"source": "reg", "quote": "X SUD 9990003 ACTIVE 99903"}]}
+_ok = _bpc.check_identity(_idp, {"reg": "Associated Public Water Systems X SUD 9990003 ACTIVE 99903 X SPECIAL UTILITY DISTRICT"})
+_no = _bpc.check_identity(_idp, {"reg": "a registry page that no longer lists the system"})
+check(_ok["identifiers"]["pwsids"] == ["TX9990003"] and _ok["identifiers_checked"].startswith("registry row re-found")
+      and _no["identifiers"] == {} and _no["identifiers_withdrawn"]["pwsids"] == ["TX9990003"],
+      "a provider joined through a registry row keeps its identifiers only while the row is re-found; otherwise it joins nothing")
+_sstore = {"meta": {"built": "2026-09-30"}, "providers": {
+    "g": {"name": "Split Co — general schedule", "kind": "investor-owned water utility", "identifiers": {"pwsids": ["TX9990011", "TX9990012"], "ccn_water": []},
+          "ccn_split": {"99911": "the tariff for CCN 99911 sets different schedules by system; the CCN does not say which one a tract is on"},
+          "pws_notes": {"TX9990012": "the pass-through does not apply to this system"}, "pending": ["Docket 1 — a pending pass-through"],
+          "figures": [{"key": "water.minimum.5/8", "amount": "44.00", "unit": "USD per month", "meter": "5/8\"", "status": "VERIFIED_VISUAL", "retrieved": "2026-09-30", "effective": "2019-01-01"},
+                      {"key": "pass_through.water", "component": "water pass-through", "amount": "1.26", "unit": "USD per 1,000 gallons", "status": "VERIFIED_VISUAL",
+                       "excludes_pwsids": ["TX9990012"], "retrieved": "2026-09-30", "effective": "2025-10-01"}]},
+    "s": {"name": "Sewer SUD", "kind": "special utility district", "identifiers": {"pwsids": ["TX9990021"], "ccn_water": ["99921"], "ccn_sewer": ["29921"]},
+          "wastewater_join": "sewer_ccn",
+          "figures": [{"key": "water_acquisition_fee", "component": "water acquisition fee", "amount": "7,480.77", "unit": "USD", "service": "water", "status": "VERIFIED", "retrieved": "2026-09-30", "effective": "2026-05-01"},
+                      {"key": "ciac.plant_a", "component": "CIAC, plant A", "amount": "7,983.67", "unit": "USD", "service": "wastewater", "condition": "applies where plant A serves",
+                       "status": "VERIFIED", "retrieved": "2026-09-30", "effective": "2026-05-01"}]},
+    "c": {"name": "Fee City", "kind": "municipally owned water and sewer utility", "identifiers": {"pwsids": ["TX9990031"]},
+          "figures": [{"key": "impact.collected.total", "component": "impact fee per service unit", "amount": "7,000.00", "unit": "USD per service unit", "fee_basis": "collected", "status": "VERIFIED", "retrieved": "2026-09-30", "effective": "2021-07-01"},
+                      {"key": "impact.maximum.total", "component": "impact fee per service unit, maximum allowed assessment", "amount": "7,187.00", "unit": "USD per service unit", "fee_basis": "maximum_allowed", "status": "VERIFIED", "retrieved": "2026-09-30", "effective": "2021-07-01"},
+                      {"key": "water.minimum.x", "amount": "99.00", "unit": "USD per month", "status": "OCR_ONLY_UNCONFIRMED", "retrieved": "2026-09-30"}]}}}
+with open(os.path.join(_sc, "costs.json"), "w", encoding="utf-8") as fh:
+    _jsw.dump(_sstore, fh)
+_pcp2 = _pcs.PATH; _pcs.PATH = os.path.join(_sc, "costs.json"); _pcs.reload()
+_c11, _c12 = _pcs.pws_clause("TX9990011"), _pcs.pws_clause("TX9990012")
+_csplit = _pcs.ccn_clause("99911")
+check("$44.00" in _c11 and "$1.26" in _c11 and "$44.00" in _c12 and "$1.26" not in _c12 and "the pass-through does not apply to this system" in _c12
+      and "pending and not printed: Docket 1" in _c11,
+      f"a charge the source excludes for one system is dropped for that system alone, and a pending docket is named without its figures: {_c12[-220:]}")
+check(_csplit.startswith("; documented charges withheld at the CCN — ") and "$" not in _csplit,
+      f"a CCN whose tariff sets several schedules prints none of them, and says why: {_csplit}")
+_sw1, _swc, _sws = _pcs.pws_clause("TX9990021"), _pcs.ccn_clause("99921"), _pcs.sewer_ccn_clause("29921")
+check("7,480.77" in _sw1 and "7,983.67" not in _sw1 and "7,983.67" not in _swc and "7,983.67" in _sws and "applies where plant A serves" in _sws
+      and "7,480.77" not in _sws and _pcs.sewer_ccn_clause("99921") == "",
+      "a wastewater charge joined on a sewer certificate is never printed through the water identity, and the water charge never through the sewer one")
+_cf = _pcs.pws_clause("TX9990031")
+check("$7,000.00 per service unit — the amount the city collects" in _cf and "$7,187.00 per service unit — the maximum the city may assess, not the fee it collects" in _cf and "$99.00" not in _cf,
+      f"a statutory maximum is always said as a maximum next to the fee collected, and an OCR-only figure never prints: {_cf}")
+_pcs.PATH = _pcp2; _pcs.reload()
+if os.path.exists(_pcs.PATH):
+    _cm2 = _pcs.meta()
+    check(set(_cm2.get("by_status") or {}) <= {"VERIFIED", "VERIFIED_VISUAL"} and (_cm2.get("counts") or {}).get("providers_that_render", 0) >= 16,
+          f"the committed store holds only renderable figures and says how many providers have figures, identifiers and render: {_cm2.get('counts')}")
+    _sj = _pcs.pws_clause("TX0460019")
+    check("$44.00" in _sj and "$3.30 in its lowest tier to $8.00 in its highest" in _sj and "$1.26 per 1,000 gallons used" in _sj and "$41.37" not in _sj
+          and "Saddle Ridge" in _sj and "60060" in _sj,
+          "SJWTX's general schedule prints the column in force until changed, never a superseded phase-in column, with the Saddle Ridge exception and the pending pass-through named")
+    check("$1.26" not in _pcs.pws_clause("TX0460202") and "does not apply to the Elm Ridge Water system" in _pcs.pws_clause("TX0460202"),
+          "the Elm Ridge system gets SJWTX's base rates without the pass-through the order does not extend to it")
+    check(_pcs.ccn_clause("10692").startswith("; documented charges withheld at the CCN") and "$" not in _pcs.ccn_clause("10692"),
+          "SJWTX's water CCN carries nine schedules, so the utilities line prints none and says the serving system decides")
+    _kw = _pcs.provider("sjwtx_kendall_west")
+    _kw3 = next(f for f in _kw["figures"] if f["key"] == 'water.minimum.3"')
+    check(_kw3["amount"] == "1,080.00" and _kw3["status"] == "VERIFIED_VISUAL" and _kw3["ocr_text_agrees_when_read"] is False and "$1,080.00" in _pcs.pws_clause("TX1300033"),
+          "Kendall West's 3-inch minimum is the $1,080.00 on the page, not the '$19080.00' of its OCR layer")
+    _fb = _pcs.pws_clause("TX0860001")
+    check("— the amount the city collects" in _fb and "— the maximum the city may assess, not the fee it collects" in _fb and "78.41" not in _fb and "78.71" not in _fb
+          and "double the inside rates" in _fb and "Ord. No. 2025-29" in _fb,
+          "Fredericksburg's clause keeps the collected and maximum impact fees apart, prints the outside-city rule rather than a computed figure, and withholds the rate its two sources disagree on")
+    _gv = _pcs.provider("green_valley_sud")
+    check(_gv["identifiers"].get("pwsids") == ["TX0940020"] and _gv["identifiers_checked"].startswith("registry row re-found")
+          and "7,480.77" in _pcs.pws_clause("TX0940020") and "Santa Clara" not in _pcs.pws_clause("TX0940020") and "Santa Clara" not in _pcs.ccn_clause("10646")
+          and "Santa Clara" in _pcs.sewer_ccn_clause("20973") and "states no basis" in _pcs.sewer_ccn_clause("20973"),
+          "Green Valley SUD joins through TCEQ's district record: its water fee on PWS TX0940020 and CCN 10646, its plant CIACs only on sewer CCN 20973, and no unit the notice does not state")
+
+# ---------------------------------------------------------------- TCEQ plan reviews: a design put to TCEQ, never a capacity or a will-serve
+print("build_plan_reviews / planreviews — TCEQ water-system plan reviews by PWS id")
+import build_plan_reviews as _bpr                                       # noqa: E402
+import planreviews as _prv                                              # noqa: E402
+check([s["text"] for s in _bpr.stated_sizes("1 MG ELEV TANK")] == ["1 MG"] and _bpr.stated_sizes("KLINE RD 16-INCH TRANSMISSION LINE") == []
+      and [s["unit"] for s in _bpr.stated_sizes("0.5 MGD PLANT EXPANSION, 500 GPM PUMPS")] == ["MGD", "GPM"] and _bpr.stated_sizes("PLANT 11 EXPANSION") == [],
+      "a size is kept only where a description states one with a unit; a pipe diameter or a plant number is not a size")
+check(_bpr.words("HOMESTEAD GST AND BOOSTER PUMP STATION") == ["ground storage", "pump station"] and "subdivision unit or phase" in _bpr.words("DISTR SYS-DOVE SONG UNIT 1"),
+      "the description's own words say what kind of work a plan is; nothing else does")
+_ch = _bpr.chains([{"doc_id": "1", "log": "P-1", "reference_logs": []}, {"doc_id": "2", "log": "P-2", "reference_logs": ["P-1"]},
+                   {"doc_id": "3", "log": "P-3", "reference_logs": ["P-2"]}, {"doc_id": "4", "log": "P-4", "reference_logs": []}])
+check(sorted(len(g) for g in _ch) == [1, 3],
+      "a submission, its resubmission and its completion report are one chain, counted once")
+_lr, _nx = _bpr.list_rows('<tr><td></td><td>GREEN VALLEY SUD</td><td>PWS ID 0940020</td><td></td><td>500267</td><td>06/17/2026</td><td>06/24/2026</td></tr>'
+                          '<a href="index.cfm?fuseaction=ListDocumentsByType&amp;Command=NEXT&amp;StartDocID=1">next</a>')
+check(_lr == [{"site": "GREEN VALLEY SUD", "pwsid": "TX0940020", "doc_id": "500267", "received": "06/17/2026", "final_action": "06/24/2026"}] and "Command=NEXT" in _nx,
+      "a listing row gives the site, the PWS ID it was filed under and the dates; the next page is followed by its own link")
+_pr = _bpr.pending_report("<tr><td>ALEDO HEIGHTS SUBDIVISION</td><td>1840232</td><td>P-08242026-193</td><td>ERIC SMITH</td><td>(512)239-2288</td><td>08/24/2026</td><td>Oct 23, 2026</td></tr>")
+check(_pr == [{"system": "ALEDO HEIGHTS SUBDIVISION", "pwsid": "TX1840232", "log": "P-08242026-193", "reviewer": "ERIC SMITH", "received": "2026-08-24", "estimated_review": "Oct 23, 2026"}],
+      "a plan waiting for review is read with its PWS ID, log number and dates")
+_pt = _tfsw.mkdtemp()
+_pstore = {"meta": {"retrieved": "2026-09-30", "pending_report_date": "2026-09-29"}, "by_pws": {
+    "TX9990041": {"name_used": "FIXTURE SUD", "chains": 2, "chain_members": [["2", "1"]], "first_received": "2010-10-04", "last_received": "2026-06-17",
+                  "documents": [{"doc_id": "3", "log": "P-3", "description": "PARK PLACE 2B", "received": "2026-06-17", "final_action": "2026-06-24", "status_code": "AK", "stated_sizes": [], "description_words": []},
+                                {"doc_id": "2", "log": "P-2", "description": "PLANT NO.9 GST IMPROVEMENTS", "received": "2024-04-29", "final_action": "2024-05-26", "status_code": "CA", "stated_sizes": [], "description_words": ["ground storage", "plant"], "reference_logs": ["P-1"]},
+                                {"doc_id": "1", "log": "P-1", "description": "PLANT NO.9 GST", "received": "2023-01-01", "final_action": "2023-02-01", "status_code": "A", "stated_sizes": [], "description_words": ["ground storage", "plant"]},
+                                {"doc_id": "0", "log": "P-0", "description": "1 MG ELEV TANK", "received": "2010-10-04", "final_action": "2010-11-12", "status_code": "A",
+                                 "stated_sizes": [{"text": "1 MG"}], "description_words": ["elevated storage"]}],
+                  "pending": [{"log": "P-09092026-072", "received": "2026-09-09", "estimated_review": "Nov 08, 2026"}]},
+    "TX9990042": {"name_used": "NOTHING FILED", "documents": [], "chains": 0, "pending": []}}}
+with open(os.path.join(_pt, "pr.json"), "w", encoding="utf-8") as fh:
+    _jsw.dump(_pstore, fh)
+_prp = _prv.PATH; _prv.PATH = os.path.join(_pt, "pr.json"); _prv.reload()
+_pc1 = _prv.clause("TX9990041", today="2026-09-30")
+check(_pc1.startswith("; TCEQ plan reviews for TX9990041 (Water District Database, read 2026-09-30): 4 water-system plan documents received 2010–2026, 2 once resubmissions")
+      and '"PARK PLACE 2B" (log P-3, received 2026-06-17, final action 2026-06-24, status code AK)' in _pc1 and "log P-09092026-072 received 2026-09-09, review estimated Nov 08, 2026" in _pc1
+      and "1 MG ELEV TANK" not in _pc1 and "not a capacity figure" in _pc1 and "not an approval or a will-serve for this tract" in _pc1,
+      f"the clause names what was filed and when TCEQ acted, one entry per chain, only the last ten years of storage and plant work, and what a plan review is not: {_pc1[:400]}")
+_low = _pc1.lower()
+check(not any(w in _low for w in ("available capacity", "remaining capacity", "headroom", "can serve", "will serve", "connections available", "spare capacity")),
+      "the plan-review clause never states or implies capacity available to a tract")
+_pc2 = _prv.clause("TX9990042")
+check("none listed for TX9990042" in _pc2 and "not a finding that none exists" in _pc2 and _prv.clause("TX0000000") == "",
+      "a system with nothing listed says so as a limit of the search, and a system outside the store says nothing")
+_prv.PATH = _prp; _prv.reload()
+if os.path.exists(_prv.PATH):
+    _pm = _prv.meta()
+    check(_pm.get("systems", 0) >= 16 and _pm.get("documents", 0) >= 200 and _pm.get("chains", 0) <= _pm.get("documents", 0)
+          and "not statewide" in (_pm.get("scope") or "") and "legend is not published" in (_pm.get("codes") or ""),
+          f"the committed plan-review store covers the pilot providers' systems, counts chains no higher than documents, and states its scope and the missing code legend: {_pm.get('systems')} systems, {_pm.get('documents')} documents, {_pm.get('chains')} chains")
+    _gvp = _prv.clause("TX0940020")
+    check(_gvp.startswith("; TCEQ plan reviews for TX0940020") and "not a capacity figure" in _gvp,
+          f"Green Valley SUD's plan reviews reach its water-system line by PWS id: {_gvp[:200]}")
 
 # ---------------------------------------------------------------- desired future conditions: TWDB's per-GMA summaries read by their gutters, kept verbatim, parsed only where plain
 print("build_dfc / dfc: adopted desired future conditions per GMA, county, district and aquifer")

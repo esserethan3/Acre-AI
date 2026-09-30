@@ -682,8 +682,9 @@ attach a system's record to a parcel. See [ccn-provider.md](ccn-provider.md).
 ## Documented charges (the providers' own tariffs, fees and schedules) — what serving here is published to cost
 
 `data/water/provider_costs.yaml` is a curated table: for SAWS, New
-Braunfels Utilities, Kerrville, Kyle, San Marcos, Green Valley SUD and the
-pilot counties' groundwater districts, every charge the provider publishes, each
+Braunfels Utilities, Kerrville, Kyle, San Marcos, Fredericksburg, SJWTX
+(the PUC-regulated Canyon Lake systems), Green Valley SUD and the pilot
+counties' groundwater districts, every charge the provider publishes, each
 with its customer class, meter size, side of the city limits, tier,
 effective date, the unit exactly as printed and the sentence or table row
 it was read from. `build_provider_costs.py` fetches (or reads the cached
@@ -691,9 +692,9 @@ copy of) every source, converts HTML and PDF to text the same way,
 normalises whitespace, table pipes, dotted leaders and hyphenated breaks
 and nothing else, and marks a figure VERIFIED only if its quote is in that
 text and its amount in the quote; a source whose sha256 has changed is
-flagged for re-reading. On 2026-09-30, 291 of 291 figures verified. No
-OCR is involved and none is accepted: a scan fails the check rather than
-passing it. `providercosts.py` prints them — on the water-system line by
+flagged for re-reading. On 2026-09-30, 316 figures verified this way and
+23 more were read from rendered scan pages (below); none prints from an OCR
+layer. `providercosts.py` prints them — on the water-system line by
 PWS id ("documented charges — San Antonio Water System's own rate
 schedules, fee pages and regulations, read 2026-09-30, every figure
 checked against the page it was read from: general class (commercial,
@@ -726,13 +727,117 @@ attributed by page and, on the sewer page, by the position of the table
 under its heading, because the PDF's text stream prints both headings
 after both tables. Green Valley SUD's fee notice is in the store but reaches
 no line: the notice states no PWS id or CCN, and the repository does not
-join by name. What is not here is said in the store's meta with a reason
-each: Boerne (no rates page found), Fredericksburg (page empty to this
-crawler), Crystal Clear SUD (challenge page), Canyon Lake Water Service
-(script-only site; its PUC tariff is the record to read), GBRA (no fee
-figures in its developer guide), Goforth, East Central and County Line SUDs
-(unreachable), and the schedules of five districts whose sites refused this
+join by name. That was the position until 2026-09-30; the registry join below now
+connects it. What is not here is said in the store's meta with a reason
+each: Boerne (no rates page found), Crystal Clear SUD (challenge page),
+GBRA (no fee figures in its developer guide), Goforth, East Central and
+County Line SUDs (unreachable), SJWTX's seven other area schedules and its
+sewer tariff, and the schedules of five districts whose sites refused this
 crawler or publish none.
+
+### Scans, split tariffs and fee bases (added 2026-09-30)
+
+**Scans.** A text layer does not make a document born-digital. The PUC's
+Interchange passes every filing through a recognition engine, so SJWTX's
+stamped tariff has text, and the text is OCR: Kendall West's 3-inch minimum
+is $1,080.00 on the page and "$19080.00" in the layer. The builder now marks
+a PDF page OCR when a full-page image carries invisible text, and a figure
+found only on OCR pages is `OCR_ONLY_UNCONFIRMED` and never prints. The 23
+SJWTX figures were read from the pages rendered at 100 dpi; each carries a
+`visual_check` (PDF page, tariff page, how it was read, when) and is
+`VERIFIED_VISUAL` only while the cached file's sha256 is the one recorded at
+the reading. Whether the OCR agrees is recorded; in 13 of 23 it does not.
+
+**Which schedule.** SJWTX, Inc. dba The Texas Water Company (formerly
+Canyon Lake Water Service Company; water CCN 10692, sewer CCN 20877) has one
+PUC tariff with nine rate schedules: a general schedule and separate pages
+for Saddle Ridge, Deer Creek, Clear Water Estates, Kendall West, Bridlegate,
+Latigo Ranch, Summit Ridge and Texas Country Water (Tariff Control No.
+58457, approved 2026-02-06; the Deer Creek pages were replaced by Tariff
+Control No. 59040, approved 2026-04-23). The CCN cannot say which schedule a
+tract is on, so the utilities line prints no SJWTX figure by the CCN and
+says why. The water-system line prints the general schedule for the seven
+systems the tariff's own list leaves on it (TX0460019, TX0460172, TX0160019,
+TX0460246, TX0460235, TX0460250, TX0460202), naming the Saddle Ridge and
+Clear Water Estates exceptions inside two of them, and the Kendall West
+schedule for TX1300033. The base rates are the "1/1/2019 (until changed)"
+column of a phase-in table whose earlier columns are superseded; the $1.26
+water pass-through is effective 2025-10-01 for the systems the Docket No.
+58457 order names, which do not include Elm Ridge (TX0460202), so Elm
+Ridge's line has no pass-through. Dockets 60060 (a pass-through filed
+2026-07-30) and 58739 (a system improvement charge amendment at SOAH) are
+pending and named without their proposed figures. The tariff's extension
+policy is quoted: developers may be required to fund all facilities needed
+to meet PUC rules — a per-project cost, not a published figure.
+
+**Codified is not current by assumption.** Fredericksburg's rates were
+read from its Code of Ordinances (Appendix A, Art. 16.000) through
+Municode's API, which says the code is codified through Ord. No. 2026-36
+(2026-09-15) with no uncodified ordinances pending; the water, sewer and
+connection sections cite Ord. No. 2025-29 (adopted 2025-09-16) and Sec.
+16.100(f) puts it in effect on 2025-10-01, which the City's rate pages
+repeat. The earlier lead named "chapter 32"; chapter 32 of this code is
+Solid Waste. The impact-fee section states both a maximum allowed
+assessment ($7,187 per service unit) and the amount collected ($7,000,
+since 2021-07-01); the line prints both and labels the maximum as a
+maximum. The outside-city rule (double the inside rates, including
+minimums) is printed as the rule, not as computed figures. The Code and the
+City's page disagree on the outside-city commercial sewer-only rate ($78.41
+against $78.71), so that rate is withheld and the conflict kept in the
+store.
+
+**Identity through a registry.** Green Valley SUD's fee notice names no
+system. TCEQ's Water District Database record for the district (3419500)
+lists public water system 0940020 under CCN 10646 and the district's CCNs as
+10646 and 20973 (its sewer certificate in the PUC layer). The builder
+re-finds those rows at every rebuild and withdraws the identifiers if they
+are gone. The water acquisition fee joins on the water identity; the two
+CIACs are for named wastewater plants and join only on sewer CCN 20973,
+each with the plant it applies to, because which plant would serve a tract
+is not in this record. The notice states no basis for any of the three
+fees, and the earlier "per connection" unit, which it does not state, was
+removed.
+
+## TCEQ water-system plan reviews — designs put to TCEQ, by PWS id
+
+`build_plan_reviews.py` reads TCEQ's Water District Database, where every
+public-water-system plan put to TCEQ's Plan and Technical Review section is
+a "WATER SYSTEM PLAN REVIEW" document. The database lists documents by site
+name, not by PWS ID, so each system is reached by jumping the alphabetical
+list to its name (from the TWDB service-area layer) and keeping only the rows
+filed under the system's own PWS ID; a plan filed under another site name
+for the same system is missed, and the store records the name used. Scope:
+the 16 systems of the providers with curated charges plus the City of Boerne
+— not statewide. Each document keeps its log number, TCEQ's description,
+the log numbers it refers back to, the review-type and status codes as TCEQ
+prints them, and the received, letterhead and final-action dates. On
+2026-09-30: 913 documents, 851 once a submission, its
+resubmissions and its completion report are joined by their reference log
+numbers; the PTR Plan Review Report (run 2026-09-29) lists 379 plans
+waiting statewide, 8 of them for these systems. Every cached page
+re-parses to the same store.
+
+What the documents establish, and what they do not. A plan review is TCEQ
+checking a design against 30 TAC 290.38–290.47 before construction. It
+establishes that a plan for this system was submitted, what TCEQ called it,
+and when TCEQ acted. It does not establish that anything was built or is in
+service, the system's capacity, its available connections, or that any
+tract can be served. 22 descriptions state a size ("KNIGHTS CROSS
+1.0MG STANDPIPE", "22.5 MGD PUMP STATION/GST/DISINFECTION", "CROSS MOUNTAIN
+1.0 MILLION GALLON GST"); the size is kept verbatim as the size of a
+submitted design, never added across documents, never set against demand.
+TCEQ does not publish the legend of its status codes (A, CA, AK, D, W and
+spelled-out values appear) or its review-type codes (1B, 3B, 7F, 31…), so
+they are printed raw; 322 documents carry no status code at all.
+
+On the water-system line, by PWS id: the count and years, the two latest
+documents, up to three storage, supply or plant items from the last ten
+years (one per chain, chosen by the words in TCEQ's own description), and
+the plans waiting for review — then what a plan review is not, and that the
+capacity statement (production, storage and pumping against connections)
+is the utility's to give. Example, Green Valley SUD (TX0940020): "PLANT NO.9
+GST IMPROVEMENTS" received 2026-04-29, final action 2026-05-26, status code
+CA.
 
 ## Planning area (TWDB 2027 plan water user group boundaries + the plan workbook's entity level) — whose planning demand the centroid is counted under
 

@@ -10,7 +10,7 @@ Three dates, kept apart:
 
 A store can be retrieved today and still hold data that ends in 2024. A recheck interval is this platform's decision about how often to look; it is not a promise by the source, and for several sources it is deliberately far longer than the source's own cadence.
 
-**Every store file in the estate is accounted for.** 117 declarations naming 128 files — a declaration is an ACQUISITION and a file is a file. One pull often lands as several: the GWDB download is seven files under data/gwdb/, and declaring each would report seven sources where there is one. Every store file the estate holds is accounted for either by its own declaration or by another declaration's also_files, and the builder walks the disk and refuses to write this page while any file is not. How many of those files a given checkout actually has varies -- several are gitignored -- so this page counts what the declarations name, which does not. An undeclared file stops this page being written rather than being left out of it.
+**Every store file in the estate is accounted for.** 118 declarations naming 129 files — a declaration is an ACQUISITION and a file is a file. One pull often lands as several: the GWDB download is seven files under data/gwdb/, and declaring each would report seven sources where there is one. Every store file the estate holds is accounted for either by its own declaration or by another declaration's also_files, and the builder walks the disk and refuses to write this page while any file is not. How many of those files a given checkout actually has varies -- several are gitignored -- so this page counts what the declarations name, which does not. An undeclared file stops this page being written rather than being left out of it.
 
 | Status | Stores | Meaning |
 |---|---:|---|
@@ -18,7 +18,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | DUE | 2 | past its recheck interval, under twice it |
 | NO_DATE | 3 | the store records no date to measure from |
 | UNDECLARED | 30 | no cadence established for the source yet — the interval is a default, not a finding |
-| FRESH | 70 | rechecked inside its interval |
+| FRESH | 71 | rechecked inside its interval |
 | ONE_OFF | 7 | a closed archive; never stale, only superseded |
 | DERIVED | 2 | built here from the other stores |
 | MISSING | 1 | declared but not on disk |
@@ -107,6 +107,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `municipal_intake.json` | FRESH | annual | source states | — | 2026-09-18 | 12 | 180 |
 | `nclimdiv_county.json.gz` | FRESH | monthly — NCEI replaces the files under a new date suffix early each month with the previous month added and the latest two years revised | modeled | — | 2026-09-22 | 8 | 35 |
 | `nclimdiv_county_rows.json.gz` | FRESH | monthly — rebuilt with nclimdiv_county.json.gz by the same builder | modeled | — | 2026-09-22 | 8 | 35 |
+| `plan_reviews.json` | FRESH | continuous (TCEQ logs each plan as it is received; the pending report is regenerated on request) | observed | — | 2026-09-30 | 0 | 30 |
 | `prism_normals.json` | FRESH | decadal | a normal period is fixed for a decade; the 2001–2030 normals are the next release and nothing between now and then changes these grids | 2022-11-29 | 2026-09-21 | 9 | 365 |
 | `provider_costs.json` | FRESH | annual (SAWS rates change each January; the cities and NBU adopt rates with their budgets, October or August; impact fees every five years under LGC ch. 395; districts adopt fee schedules by fiscal year) | source states | — | 2026-09-30 | 0 | 120 |
 | `pws/facilities.json` | FRESH | quarterly | source states | — | 2026-09-18 | 12 | 120 |
@@ -157,7 +158,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 
 ## Cadences still to establish
 
-32 of 117. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
+32 of 118. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
 
 - `ccn_release.json` — PUC certificate of convenience and necessity releases
 - `district_fee_requests.json` — derived from district_fees.json and district_fee_docs.json; nothing is fetched or sent
@@ -284,6 +285,7 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 | `municipal_intake.json` | `python3 platform/bulk/build_municipal_intake.py --force` |
 | `nclimdiv_county.json.gz` | `python3 platform/bulk/build_nclimdiv_county.py` |
 | `nclimdiv_county_rows.json.gz` | `python3 platform/bulk/build_nclimdiv_county.py` |
+| `plan_reviews.json` | `python3 platform/bulk/build_plan_reviews.py` |
 | `prism_normals.json` | `python3 platform/bulk/build_prism_normals.py --fetch` |
 | `provider_costs.json` | `python3 platform/bulk/build_provider_costs.py` |
 | `pws/facilities.json` | `python3 platform/bulk/build_pws_facilities.py --force` |

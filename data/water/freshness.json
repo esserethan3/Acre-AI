@@ -4,7 +4,7 @@
   "by_status":{
    "DERIVED":2,
    "DUE":2,
-   "FRESH":70,
+   "FRESH":71,
    "MISSING":1,
    "NO_DATE":3,
    "ONE_OFF":7,
@@ -13,9 +13,9 @@
   },
   "declarations":"data/water/freshness.yaml",
   "failures_read_from":"the fetchers' own manifests under data/water/raw/, which are not in git; where they are absent the failures recorded in this file at the last build are carried forward, so a checkout that never ran the fetchers reports the known gaps rather than none",
-  "files_the_declarations_name":128,
+  "files_the_declarations_name":129,
   "note":"published, retrieved and refreshed are three different dates and are never merged. A recheck interval is this platform's decision, not the source's promise.",
-  "stores":117,
+  "stores":118,
   "why_the_two_counts_differ":"a declaration is an ACQUISITION and a file is a file. One pull often lands as several: the GWDB download is seven files under data/gwdb/, and declaring each would report seven sources where there is one. Every store file the estate holds is accounted for either by its own declaration or by another declaration's also_files, and the builder walks the disk and refuses to write this page while any file is not. How many of those files a given checkout actually has varies -- several are gitignored -- so this page counts what the declarations name, which does not."
  },
  "stores":[
@@ -1878,6 +1878,29 @@
    "version":"nclimdiv-county-1"
   },
   {
+   "age_days":0,
+   "also_files":[],
+   "basis":"observed",
+   "basis_note":"the database states no as-of date; the store records its retrieval date and the pending report's printed run date",
+   "builder":"python3 platform/bulk/build_plan_reviews.py",
+   "bytes":665717,
+   "derived":false,
+   "failures":{},
+   "note":"",
+   "one_off":false,
+   "present":true,
+   "published":"",
+   "recheck_days":30,
+   "refreshed":"2026-09-30",
+   "retrieved":"2026-09-30",
+   "source":"TCEQ Water District Database \u2014 water system plan review documents and the PTR Plan Review Report",
+   "source_cadence":"continuous (TCEQ logs each plan as it is received; the pending report is regenerated on request)",
+   "status":"FRESH",
+   "store":"plan_reviews.json",
+   "superseded_by":"",
+   "version":"plan-reviews-1"
+  },
+  {
    "age_days":9,
    "also_files":[],
    "basis":"a normal period is fixed for a decade; the 2001\u20132030 normals are the next release and nothing between now and then changes these grids",
@@ -1906,7 +1929,7 @@
    "basis":"source states",
    "basis_note":"",
    "builder":"python3 platform/bulk/build_provider_costs.py",
-   "bytes":170665,
+   "bytes":218750,
    "derived":false,
    "failures":{},
    "note":"",
@@ -1921,7 +1944,7 @@
    "status":"FRESH",
    "store":"provider_costs.json",
    "superseded_by":"",
-   "version":"provider-costs-1"
+   "version":"provider-costs-2"
   },
   {
    "age_days":12,

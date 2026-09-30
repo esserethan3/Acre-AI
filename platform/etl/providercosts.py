@@ -18,6 +18,8 @@ import functools
 import json
 import os
 
+RENDERABLE = ("VERIFIED", "VERIFIED_VISUAL")
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PATH = os.path.join(ROOT, "data", "water", "provider_costs.json")
 
@@ -49,6 +51,10 @@ def _index() -> dict:
             idx[("pws", str(pid).upper())] = k
         for no in ids.get("ccn_water") or []:
             idx[("ccn", str(no))] = k
+        for no in ids.get("ccn_sewer") or []:
+            idx[("sewer_ccn", str(no))] = k
+        for no in (p.get("ccn_split") or {}):
+            idx[("ccn_split", str(no))] = k
         if p.get("district_name"):
             idx[("district", _norm(p["district_name"]))] = k
     return idx
@@ -70,9 +76,9 @@ def provider_for(kind: str, ident) -> dict | None:
 
 
 def fig(p: dict, key: str) -> dict | None:
-    """One VERIFIED figure of a provider by key, or None."""
+    """One renderable figure of a provider by key, or None."""
     for f in p.get("figures") or []:
-        if f.get("key") == key and f.get("status") == "VERIFIED":
+        if f.get("key") == key and f.get("status") in RENDERABLE:
             return f
     return None
 
@@ -168,7 +174,7 @@ def _municipal(p: dict) -> str:
     (monthly water, water volume by tier, water supply fee, sewer, one-time
     fees), a handful of each so the line stays a line; the store holds the
     rest. A figure that failed the check is not here."""
-    figs = [f for f in p.get("figures") or [] if f.get("status") == "VERIFIED"]
+    figs = [f for f in p.get("figures") or [] if f.get("status") in RENDERABLE]
     if not figs:
         return ""
     key = lambda f: f.get("key") or ""
@@ -187,7 +193,9 @@ def _municipal(p: dict) -> str:
         out = []
         for (cls, loc), fs in sorted(by.items(), key=lambda kv: (kv[0][1] == "outside", kv[0][0])):
             lo, hi = min(fs, key=lambda f: _num(f["amount"])), max(fs, key=lambda f: _num(f["amount"]))
-            span = f"${lo['amount']}" if lo is hi else f"${lo['amount']}–${hi['amount']} by tier"
+            # A span is said as the two ends of one class's own tier ladder, so
+            # it cannot be read as a price any customer may choose from.
+            span = f"${lo['amount']}" if lo is hi or lo["amount"] == hi["amount"] else f"${lo['amount']} in its lowest tier to ${hi['amount']} in its highest"
             out.append(" ".join(x for x in (cls, loc, span) if x))
         return "; ".join(out[:5]) + (f"; {len(out) - 5} more classes in the store" if len(out) > 5 else "")
     parts = []
@@ -200,6 +208,9 @@ def _municipal(p: dict) -> str:
     wsf = [f for f in figs if key(f).startswith("water_supply_fee")]
     if wsf:
         parts.append("; ".join(f"{f.get('component') or 'water supply fee'} {money(f)}" for f in wsf[:2]))
+    extra = [f for f in figs if key(f).startswith(("pass_through.", "surcharge."))]
+    if extra:
+        parts.append("on top of those: " + "; ".join(f"{f.get('component')} {money(f)}" + (f" ({f['condition']})" if f.get("condition") else "") for f in extra[:4]) + _eff(extra, w_month))
     s_month = [f for f in figs if key(f).startswith("sewer.") and any(w in key(f) for w in monthly_words)]
     s_vol = [f for f in figs if key(f).startswith("sewer.") and ".volume" in key(f)]
     if s_month:
@@ -210,9 +221,23 @@ def _municipal(p: dict) -> str:
     once_all = [f for f in figs if any(key(f).startswith(w) for w in once_words)]
     once = [f for f in once_all if not f.get("meter") or "5/8" in str(f["meter"]) or str(f["meter"]).startswith("2")]
     if once_all:
-        parts.append("one-time: " + "; ".join(f"{f.get('component')} {money(f)}" for f in once[:6])
+        parts.append("one-time: " + "; ".join(_once_text(f) for f in once[:6])
                      + (f"; {len(once_all) - min(len(once), 6)} more in the store" if len(once_all) > min(len(once), 6) else "") + _eff(once_all, w_month))
     return "; ".join(parts)
+
+
+def _once_text(f: dict) -> str:
+    """A one-time charge with its condition, and a statutory maximum said as
+    a maximum: Chapter 395 lets a city adopt a maximum and collect less, and
+    the maximum is not what a customer pays."""
+    t = f"{f.get('component')} {money(f)}"
+    if f.get("fee_basis") == "maximum_allowed":
+        t += " — the maximum the city may assess, not the fee it collects"
+    elif f.get("fee_basis") == "collected":
+        t += " — the amount the city collects"
+    if f.get("condition"):
+        t += f" ({f['condition']})"
+    return t
 
 
 def money(f: dict) -> str:
@@ -229,7 +254,7 @@ def money(f: dict) -> str:
 
 def _district(p: dict) -> str:
     """A district's verified charges, production fees first, then applications, export and transport."""
-    figs = [f for f in p.get("figures") or [] if f.get("status") == "VERIFIED"]
+    figs = [f for f in p.get("figures") or [] if f.get("status") in RENDERABLE]
     if not figs:
         return ""
     def group(prefix):
@@ -253,8 +278,22 @@ def _wrap(p: dict, body: str, what: str) -> str:
         return ""
     return (f"; documented charges — {p.get('name')}'s own {what}, read {_srcdate(p)}, every figure checked against the page it was read from: {body}"
             + (f"; rates set by {p['rate_regulated_by']}" if p.get("rate_regulated_by") else "")
+            + "".join(f"; {r}" for r in p.get("stated_rules") or [])
             + " — the provider's published charges for a customer it agrees to serve: not a will-serve, not capacity, and not the cost of extending a main to this tract"
-            + ("; " + p["extension_policy"] if p.get("extension_policy") else ""))
+            + ("; " + p["extension_policy"] if p.get("extension_policy") else "")
+            + ("; pending and not printed: " + "; ".join(p["pending"]) if p.get("pending") else "")
+            + ("; withheld: " + "; ".join(p["withheld"]) if p.get("withheld") else ""))
+
+
+def _for_pws(p: dict, pwsid) -> dict:
+    """The provider as it applies to one system: figures the source excludes
+    for that system dropped (a pass-through an order does not extend to it),
+    wastewater charges that need a sewer identity dropped from a water join."""
+    pid = str(pwsid or "").strip().upper()
+    figs = [f for f in p.get("figures") or []
+            if pid not in [str(x).upper() for x in f.get("excludes_pwsids") or []]
+            and not (p.get("wastewater_join") == "sewer_ccn" and f.get("service") == "wastewater")]
+    return dict(p, figures=figs)
 
 
 def _utility(p: dict) -> str:
@@ -263,23 +302,58 @@ def _utility(p: dict) -> str:
     generic form of its verified figures, and a district its fee schedule."""
     if p.get("renderer") == "saws":
         return _saws(p)
-    if p.get("kind", "").startswith("municipally owned") or "utility district" in p.get("kind", ""):
-        return _municipal(p)
-    return _district(p)
+    kind = p.get("kind", "")
+    if p.get("district_name") or "conservation district" in kind or "aquifer authority" in kind.lower():
+        return _district(p)
+    return _municipal(p)
+
+
+def _what(p: dict) -> str:
+    return p.get("doc_what") or "rate schedules, fee pages and regulations"
+
+
+def _note(p: dict, pwsid) -> str:
+    n = (p.get("pws_notes") or {}).get(str(pwsid or "").strip().upper())
+    return f"; for {str(pwsid).upper()}: {n}" if n else ""
 
 
 def pws_clause(pwsid) -> str:
     p = provider_for("pws", pwsid)
     if not p:
         return ""
-    return _wrap(p, _utility(p), "rate schedules, fee pages and regulations")
+    q = _for_pws(p, pwsid)
+    out = _wrap(q, _utility(q), _what(q))
+    return out + _note(p, pwsid) if out else ""
 
 
 def ccn_clause(ccn_no) -> str:
+    """By water CCN. A CCN whose approved tariff sets different rates for
+    different systems inside it is said as that, with no figure: the CCN
+    does not say which schedule a tract is on."""
+    if ccn_no is not None and str(ccn_no).strip():
+        ks = _index().get(("ccn_split", str(ccn_no).strip()))
+        if ks:
+            p = provider(ks)
+            return f"; documented charges withheld at the CCN — {(p.get('ccn_split') or {}).get(str(ccn_no).strip())}"
     p = provider_for("ccn", ccn_no)
     if not p:
         return ""
-    return _wrap(p, _utility(p), "rate schedules, fee pages and regulations")
+    q = _for_pws(p, None)
+    return _wrap(q, _utility(q), _what(q))
+
+
+def sewer_ccn_clause(ccn_no) -> str:
+    """By sewer CCN, for a provider whose wastewater charges are joined on its
+    own sewer certificate rather than on its water identity."""
+    if ccn_no is None or not str(ccn_no).strip():
+        return ""
+    k = _index().get(("sewer_ccn", str(ccn_no).strip()))
+    p = provider(k) if k else None
+    if not p or p.get("wastewater_join") != "sewer_ccn":
+        return ""
+    q = dict(p, figures=[f for f in p.get("figures") or [] if f.get("service") == "wastewater"])
+    body = _utility(q)
+    return _wrap(q, body, _what(q)).replace("; documented charges —", "; documented wastewater charges —", 1) if body else ""
 
 
 def district_clause(district) -> str:

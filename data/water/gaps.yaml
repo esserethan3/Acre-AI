@@ -1359,23 +1359,36 @@ stores_without_a_coverage_row:
     state: PARTIAL
     gap: acquisition
     why: >
-      Documented charges (build_provider_costs.py from the curated provider_costs.yaml): SAWS's rate schedules,
-      water supply fee, pass-throughs, impact fees per EDU and per meter size, service-line estimates and pro-rata
-      charges; New Braunfels Utilities' FY27 water and wastewater rate tables, Schedule E impact fees and 2023
-      connection fees; Kerrville's, Kyle's and San Marcos's rate schedules; Green Valley SUD's 2026 water
-      acquisition and CIAC fee notice; and the published fee schedules of Trinity Glen Rose, Comal Trinity,
-      Barton Springs/Edwards, Cow Creek and Plum Creek, the Edwards Aquifer Authority's aquifer management fee
-      and Guadalupe County GCD's permit fee — 291 figures, every one carrying the sentence or table row it was
-      read from and re-checked against the source at rebuild. Six pilot counties only so far. Not read, each
-      with its reason in the store's meta: Boerne (no rates page found), Fredericksburg (page empty to this
-      crawler), Crystal Clear SUD (challenge page), Canyon Lake Water Service (script-only site; its tariff is
-      at the PUC), GBRA (no fee figures in its developer guide), Goforth, East Central and County Line SUDs
-      (sites unreachable), and Headwaters, Hays Trinity, Hill Country, Bandera and Medina districts. Green
-      Valley SUD's notice states no PWS id or CCN, so its figures reach no line. A tariff is not a will-serve
-      and no main-extension cost is here.
-    next: "read Canyon Lake Water Service's PUC tariff and Fredericksburg's chapter 32 into provider_costs.yaml with quotes; a person opens the Cloudflare-fronted district and SUD sites once and finds Boerne's fee ordinance; identify Green Valley SUD's PWS id and CCN from a record rather than its name; rerun build_provider_costs.py"
+      Documented charges (build_provider_costs.py from the curated provider_costs.yaml): SAWS; New Braunfels
+      Utilities; Kerrville, Kyle and San Marcos; Fredericksburg from its codified fee schedule (Code of Ordinances
+      Appendix A, Art. 16.000 as amended by Ord. No. 2025-29), with its collected and maximum impact fees kept apart;
+      SJWTX, Inc. dba The Texas Water Company's PUC-approved tariff (Tariff Control No. 58457) — the general Canyon
+      Lake schedule and the Kendall West schedule, read from the rendered pages of the stamped filing because the
+      PUC's copy is a scan with an OCR text layer; Green Valley SUD's 2026 fee notice, joined through TCEQ's district
+      record; and the pilot districts' fee schedules — 339 figures, 316 re-found in born-digital text and 23 read from
+      rendered scan pages tied to the file's sha256. Six pilot counties only. Not read, each with its reason in the
+      store's meta: SJWTX's seven other area schedules and its sewer tariff, Boerne, Crystal Clear SUD, GBRA,
+      Goforth, East Central and County Line SUDs, and five districts. A tariff is not a will-serve and no
+      main-extension cost is here.
+    next: "read SJWTX's remaining area schedules (Deer Creek per Tariff Control No. 59040) and its sewer tariff (CCN 20877); a person opens the Cloudflare-fronted district and SUD sites once and finds Boerne's fee ordinance; rerun build_provider_costs.py; re-read the SJWTX tariff when Dockets 60060 or 58739 are decided"
     rendered: true
-    note: "read at render time by providercosts.py on the water-system (by PWS id), utilities (by CCN) and groundwater (by district) lines"
+    note: "read at render time by providercosts.py on the water-system (by PWS id), utilities (by water CCN, and by sewer CCN for a provider whose wastewater charges join there) and groundwater (by district) lines; a CCN whose tariff carries several schedules prints none"
+  plan_reviews.json:
+    state: PARTIAL
+    gap: acquisition
+    why: >
+      TCEQ water-system plan reviews (build_plan_reviews.py from TCEQ's Water District Database) for the public water
+      systems of the providers with curated charges plus the City of Boerne — sixteen systems in the pilot counties,
+      not statewide. Each document keeps its log number, TCEQ's description of the project, its reference log numbers
+      (resubmissions and completion reports are joined into one chain), the review type and status codes as TCEQ
+      prints them, and the received, letterhead and final-action dates; the PTR report adds the plans waiting for
+      review. A size is kept only where a description states one, as the size of a submitted design. The database
+      lists documents by site name, so a plan filed under another name for the same system is missed; TCEQ does not
+      publish the legend of its status and type codes; and nothing here is a capacity figure — the system's own
+      capacity statement is held by the utility.
+    next: "widen the target list to every PWS in the pilot counties (and then statewide) by name from the TWDB service-area layer; ask TCEQ Plan and Technical Review for the legend of the WDD status and review-type codes; the capacity record itself is the SDWIS/State facility extract already requested in records_requests/water/ (prepared, NOT sent)"
+    rendered: true
+    note: "read at render time by planreviews.py on the water-system line, by PWS id"
   provider_links.json:
     state: PARTIAL
     gap: linkage

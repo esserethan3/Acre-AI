@@ -12626,16 +12626,22 @@ if os.path.exists(_pcs.PATH):
 
 # ---------------------------------------------------------------- scanned tariffs, split tariffs, sewer joins and fee bases: where a price can be wrong for this tract
 print("build_provider_costs OCR and identity checks / providercosts split tariffs, exclusions, sewer joins, maximum vs collected")
-import pymupdf as _pmu                                                  # noqa: E402
 _sc = _tfsw.mkdtemp()
-_scan = os.path.join(_sc, "scan.pdf"); _born = os.path.join(_sc, "born.pdf")
-_d = _pmu.open(); _pg = _d.new_page()
-_pix = _pmu.Pixmap(_pmu.csRGB, _pmu.IRect(0, 0, 60, 80), False); _pix.clear_with(255)
-_pg.insert_image(_pg.rect, pixmap=_pix); _pg.insert_text((72, 100), "3\" $19080.00", render_mode=3); _d.save(_scan)
-_d = _pmu.open(); _pg = _d.new_page(); _pg.insert_text((72, 100), "3\" $1,080.00"); _d.save(_born)
-_sp, _bp = _bpc.pdf_pages(_scan), _bpc.pdf_pages(_born)
-check(_sp[0][1] is True and _bp[0][1] is False and "$19080.00" in _sp[0][0],
-      "a page that is a full-page image under invisible text is an OCR page; a born-digital page is not")
+try:
+    import pymupdf as _pmu                                              # optional (requirements-optional.txt), as for order_reader
+    _scan = os.path.join(_sc, "scan.pdf"); _born = os.path.join(_sc, "born.pdf")
+    _d = _pmu.open(); _pg = _d.new_page()
+    _pix = _pmu.Pixmap(_pmu.csRGB, _pmu.IRect(0, 0, 60, 80), False); _pix.clear_with(255)
+    _pg.insert_image(_pg.rect, pixmap=_pix); _pg.insert_text((72, 100), "3\" $19080.00", render_mode=3); _d.save(_scan)
+    _d = _pmu.open(); _pg = _d.new_page(); _pg.insert_text((72, 100), "3\" $1,080.00"); _d.save(_born)
+    _sp, _bp = _bpc.pdf_pages(_scan), _bpc.pdf_pages(_born)
+    check(_sp[0][1] is True and _bp[0][1] is False and "$19080.00" in _sp[0][0],
+          "a page that is a full-page image under invisible text is an OCR page; a born-digital page is not")
+except ImportError:
+    print("  (pymupdf not installed here — OCR page detection is untested on this box; the verify rules below run on page lists)")
+# The verify rules on the page lists pdf_pages() returns: (normalised text, is OCR).
+_sp = [(_bpc.norm('3" $19080.00'), True)]
+_bp = [(_bpc.norm('3" $1,080.00'), False)]
 _ftx = {"scan": _sp[0][0], "born": _bp[0][0]}
 _fpg = {"scan": _sp, "born": _bp}
 _fsh = {"scan": ("abc", "abc"), "born": ("def", "def")}

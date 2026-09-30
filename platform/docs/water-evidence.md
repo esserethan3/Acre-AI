@@ -681,8 +681,9 @@ attach a system's record to a parcel. See [ccn-provider.md](ccn-provider.md).
 
 ## Documented charges (the providers' own tariffs, fees and schedules) — what serving here is published to cost
 
-`data/water/provider_costs.yaml` is a curated table: for SAWS and the pilot
-counties' groundwater districts, every charge the provider publishes, each
+`data/water/provider_costs.yaml` is a curated table: for SAWS, New
+Braunfels Utilities, Kerrville, Kyle, San Marcos, Green Valley SUD and the
+pilot counties' groundwater districts, every charge the provider publishes, each
 with its customer class, meter size, side of the city limits, tier,
 effective date, the unit exactly as printed and the sentence or table row
 it was read from. `build_provider_costs.py` fetches (or reads the cached
@@ -690,7 +691,7 @@ copy of) every source, converts HTML and PDF to text the same way,
 normalises whitespace, table pipes, dotted leaders and hyphenated breaks
 and nothing else, and marks a figure VERIFIED only if its quote is in that
 text and its amount in the quote; a source whose sha256 has changed is
-flagged for re-reading. On 2026-09-30, 195 of 195 figures verified. No
+flagged for re-reading. On 2026-09-30, 291 of 291 figures verified. No
 OCR is involved and none is accepted: a scan fails the check rather than
 passing it. `providercosts.py` prints them — on the water-system line by
 PWS id ("documented charges — San Antonio Water System's own rate
@@ -710,8 +711,27 @@ published FY 2025–26 fee schedule …: production fee, non-agricultural use
 $10 per acre-foot per year … — the price of permitted water and of applying
 for a permit, not a permit"). Kinds of money are never added: an
 availability charge, a volume charge and an impact fee are printed apart.
-What is not here is said in the store's meta: the other pilot utilities'
-tariffs, and the schedules of five districts whose sites refused this
+SAWS's clause is assembled by hand from its figure keys; every other
+utility prints the generic form — the monthly charge by meter and side,
+volume as a span by class and tier, sewer, one-time fees, with each
+schedule's own effective date said once and an undated page called
+undated ("documented charges — New Braunfels Utilities's own rate
+schedules …: monthly water charge 5/8-Inch residential $19.39; 5/8-Inch
+small commercial $26.57; 2-Inch residential $48.31 … (effective 2026-08-01
+(fiscal year 2027)); … one-time: maximum impact fees, simple 5/8" x 3/4"
+meter, water $19,448.00 plus sewer $6,244.00, total $25,692.00 one-time …
+(effective 2023-02-01, for plats recorded prior to 1987-06-20 or after
+2023-01-31 …)"). San Marcos's inside-city and outside-city tables were
+attributed by page and, on the sewer page, by the position of the table
+under its heading, because the PDF's text stream prints both headings
+after both tables. Green Valley SUD's fee notice is in the store but reaches
+no line: the notice states no PWS id or CCN, and the repository does not
+join by name. What is not here is said in the store's meta with a reason
+each: Boerne (no rates page found), Fredericksburg (page empty to this
+crawler), Crystal Clear SUD (challenge page), Canyon Lake Water Service
+(script-only site; its PUC tariff is the record to read), GBRA (no fee
+figures in its developer guide), Goforth, East Central and County Line SUDs
+(unreachable), and the schedules of five districts whose sites refused this
 crawler or publish none.
 
 ## Planning area (TWDB 2027 plan water user group boundaries + the plan workbook's entity level) — whose planning demand the centroid is counted under

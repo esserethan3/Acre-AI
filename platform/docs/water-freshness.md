@@ -108,7 +108,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `nclimdiv_county.json.gz` | FRESH | monthly — NCEI replaces the files under a new date suffix early each month with the previous month added and the latest two years revised | modeled | — | 2026-09-22 | 8 | 35 |
 | `nclimdiv_county_rows.json.gz` | FRESH | monthly — rebuilt with nclimdiv_county.json.gz by the same builder | modeled | — | 2026-09-22 | 8 | 35 |
 | `prism_normals.json` | FRESH | decadal | a normal period is fixed for a decade; the 2001–2030 normals are the next release and nothing between now and then changes these grids | 2022-11-29 | 2026-09-21 | 9 | 365 |
-| `provider_costs.json` | FRESH | annual (SAWS rates change each January; impact fees every five years under LGC ch. 395; districts adopt fee schedules by fiscal year) | source states | — | 2026-09-30 | 0 | 120 |
+| `provider_costs.json` | FRESH | annual (SAWS rates change each January; the cities and NBU adopt rates with their budgets, October or August; impact fees every five years under LGC ch. 395; districts adopt fee schedules by fiscal year) | source states | — | 2026-09-30 | 0 | 120 |
 | `pws/facilities.json` | FRESH | quarterly | source states | — | 2026-09-18 | 12 | 120 |
 | `pws/pws.meta.json` | FRESH | quarterly | source states | — | 2026-09-09 | 21 | 120 |
 | `pws_compliance.json` | FRESH | quarterly | source states | — | 2026-09-18 | 12 | 120 |

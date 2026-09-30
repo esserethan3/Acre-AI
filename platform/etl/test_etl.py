@@ -12543,12 +12543,22 @@ check(_pcs.money({"amount": "10", "unit": "USD per acre-foot per year"}) == "$10
       "money prints the amount in the source's unit, drops the currency word behind the sign, and calls a ceiling a ceiling")
 _ct = _tfsw.mkdtemp()
 _cstore = {"meta": {"built": "2026-09-30"}, "providers": {
-    "u": {"name": "Fixture Water", "kind": "municipally owned water and sewer utility", "identifiers": {"pwsids": ["TX9990001"], "ccn_water": ["99901"]}, "rate_regulated_by": "its council",
+    "u": {"name": "Fixture Water", "kind": "municipally owned water and sewer utility", "renderer": "saws", "identifiers": {"pwsids": ["TX9990001"], "ccn_water": ["99901"]}, "rate_regulated_by": "its council",
           "figures": [{"key": "water.general.availability.5/8″.inside", "amount": "12.70", "unit": "USD per month", "status": "VERIFIED", "retrieved": "2026-09-30"},
                       {"key": "water.general.availability.5/8″.outside", "amount": "16.00", "unit": "USD per month", "status": "VERIFIED", "retrieved": "2026-09-30"},
                       {"key": "water.general.availability.2″.inside", "amount": "65.62", "unit": "USD per month", "status": "VERIFIED", "retrieved": "2026-09-30"},
                       {"key": "water.general.availability.2″.outside", "amount": "81.23", "unit": "USD per month", "status": "VERIFIED", "retrieved": "2026-09-30"},
                       {"key": "eaa_pass_through", "amount": "0.3659", "unit": "USD per 1,000 gallons", "status": "NOT_FOUND_IN_SOURCE", "retrieved": "2026-09-30"}]},
+    "m": {"name": "Fixture City", "kind": "municipally owned water and sewer utility", "identifiers": {"pwsids": ["TX9990002"], "ccn_water": ["99902"]}, "rate_regulated_by": "its council",
+          "figures": [{"key": "water.minimum.inside", "amount": "50.69", "unit": "USD per month", "meter": "5/8\"", "location": "inside city limits", "effective": "2025-10-01", "status": "VERIFIED", "retrieved": "2026-09-30"},
+                      {"key": "water.minimum.outside", "amount": "92.31", "unit": "USD per month", "meter": "5/8\"", "location": "outside city limits (ETJ)", "effective": "2025-10-01", "status": "VERIFIED", "retrieved": "2026-09-30"},
+                      {"key": "water.minimum.6in.inside", "amount": "1,266.58", "unit": "USD per month", "meter": "6\"", "location": "inside city limits", "effective": "2025-10-01", "status": "VERIFIED", "retrieved": "2026-09-30"},
+                      {"key": "water.residential.volume.tier1.inside", "amount": "7.04", "unit": "USD per 1,000 gallons", "customer_class": "residential", "tier": "0 to 4,000 gal", "location": "inside city limits", "effective": "2025-10-01", "status": "VERIFIED", "retrieved": "2026-09-30"},
+                      {"key": "water.residential.volume.top.inside", "amount": "21.13", "unit": "USD per 1,000 gallons", "customer_class": "residential", "tier": "over 50,001 gal", "location": "inside city limits", "effective": "2025-10-01", "status": "VERIFIED", "retrieved": "2026-09-30"},
+                      {"key": "water.residential.volume.top.outside", "amount": "99.99", "unit": "USD per 1,000 gallons", "customer_class": "residential", "location": "outside city limits", "effective": "2025-10-01", "status": "NOT_FOUND_IN_SOURCE", "retrieved": "2026-09-30"},
+                      {"key": "sewer.residential.account.inside", "amount": "24.28", "unit": "USD per month per account", "customer_class": "residential", "location": "inside city limits", "effective": "undated", "status": "VERIFIED", "retrieved": "2026-09-30"},
+                      {"key": "impact.total.5/8\"", "amount": "25,692.00", "unit": "USD one-time", "component": "maximum impact fees, 5/8\" meter, total", "meter": "5/8\"", "effective": "2023-02-01", "status": "VERIFIED", "retrieved": "2026-09-30"},
+                      {"key": "impact.total.4\"", "amount": "770,760.00", "unit": "USD one-time", "component": "maximum impact fees, 4\" meter, total", "meter": "4\"", "effective": "2023-02-01", "status": "VERIFIED", "retrieved": "2026-09-30"}]},
     "d": {"name": "Fixture GCD", "kind": "groundwater conservation district", "district_name": "Fixture Groundwater Conservation District", "doc_label": "FY26 fee schedule",
           "figures": [{"key": "production.other", "component": "production fee, non-agricultural use", "amount": "10", "unit": "USD per acre-foot per year", "status": "VERIFIED", "effective": "2025-09-10", "retrieved": "2026-09-30"},
                       {"key": "application.permit", "component": "permit application", "amount": "500", "unit": "USD", "status": "VERIFIED", "effective": "2025-09-10", "retrieved": "2026-09-30"},
@@ -12560,6 +12570,13 @@ _cu = _pcs.pws_clause("tx9990001")
 check(_cu.startswith("; documented charges — Fixture Water's own rate schedules, fee pages and regulations, read 2026-09-30, every figure checked against the page it was read from: general class (commercial, industrial, apartment) water service availability $65.62/month on a 2″ meter inside city limits ($81.23 outside; 5/8″ $12.70/$16.00); rates set by its council — the provider's published charges for a customer it agrees to serve: not a will-serve, not capacity, and not the cost of extending a main to this tract")
       and "0.3659" not in _cu and _pcs.ccn_clause("99901") == _cu and _pcs.pws_clause("TX0000000") == "" and _pcs.ccn_clause(None) == "",
       f"a utility's clause prints only its VERIFIED figures with class, meter and side, is reached by PWS id or CCN number alike, and says what a tariff is not: {_cu}")
+_cg = _pcs.ccn_clause("99902")
+check(_cg == ("; documented charges — Fixture City's own rate schedules, fee pages and regulations, read 2026-09-30, every figure checked against the page it was read from: "
+              "monthly water charge 5/8\" inside $50.69; 5/8\" outside $92.31; 6\" inside $1,266.58 (effective 2025-10-01); water volume per 1,000 gal residential inside $7.04–$21.13 by tier; "
+              "monthly sewer charge residential inside $24.28 (no effective date printed); one-time: maximum impact fees, 5/8\" meter, total $25,692.00 one-time; 1 more in the store (effective 2023-02-01); "
+              "rates set by its council — the provider's published charges for a customer it agrees to serve: not a will-serve, not capacity, and not the cost of extending a main to this tract")
+      and "99.99" not in _cg and _pcs.pws_clause("TX9990002") == _cg,
+      f"a utility without a hand-written clause prints its verified figures by kind — monthly by meter and side, volume as a span by class and tier, sewer, one-time fees — with each schedule's own effective date said once, an undated page called undated, a failed figure absent and the odd meter sizes counted rather than listed: {_cg}")
 _cd = _pcs.district_clause("fixture groundwater conservation district")
 check(_cd == ("the District's own published FY26 fee schedule (read 2026-09-30, every figure checked against the document): production fee, non-agricultural use $10 per acre-foot per year; "
               "applications: permit application $500; export fee ceiling up to 20 cents per 1,000 gallons (effective 2025-09-10) — the price of permitted water and of applying for a permit, "
@@ -12568,8 +12585,32 @@ check(_cd == ("the District's own published FY26 fee schedule (read 2026-09-30, 
 _pcs.PATH = _pcp; _pcs.reload()
 if os.path.exists(_pcs.PATH):
     _cm = _pcs.meta()
-    check(_cm.get("by_status", {}).get("VERIFIED", 0) >= 190 and _cm["by_status"].get("VERIFIED") == _cm.get("figures") and len(_cm.get("not_published") or []) >= 5,
-          f"the committed store holds only VERIFIED figures — {_cm.get('figures')} of them over {_cm.get('providers')} providers — and names the districts whose schedule could not be read: {_cm.get('by_status')}")
+    check(_cm.get("by_status", {}).get("VERIFIED", 0) >= 290 and _cm["by_status"].get("VERIFIED") == _cm.get("figures") and _cm.get("providers", 0) >= 13 and len(_cm.get("not_published") or []) >= 11,
+          f"the committed store holds only VERIFIED figures — {_cm.get('figures')} of them over {_cm.get('providers')} providers — and names the districts and utilities whose schedule could not be read: {_cm.get('by_status')}")
+    _np = {n["provider"]: n["finding"] for n in _cm.get("not_published") or []}
+    check(_np.get("City of Boerne") == "NO_RATES_PAGE_FOUND" and _np.get("Crystal Clear Special Utility District") == "SITE_REFUSED_THIS_CRAWLER" and all(n.get("next") for n in _cm["not_published"]),
+          "each provider whose schedule was not read is listed with why and what would read it")
+    _kv = _pcs.pws_clause("TX1330001")
+    check("City of Kerrville's own rate schedules" in _kv and "monthly water charge commercial inside $21.68; residential inside $25.41; commercial outside $33.35; residential outside $38.12 (no effective date printed)" in _kv
+          and "residential inside $3.51–$10.89 by tier" in _kv and "rates set by the Kerrville City Council" in _kv and _pcs.ccn_clause("12928") == _kv,
+          "Kerrville's undated rates page prints its account fees by class and side and its tiers as spans, by PWS id or CCN 12928")
+    _nb = _pcs.ccn_clause("10677")
+    check("New Braunfels Utilities's own rate schedules" in _nb and "5/8-Inch residential $19.39; 5/8-Inch small commercial $26.57; 2-Inch residential $48.31" in _nb and "(effective 2026-08-01 (fiscal year 2027))" in _nb
+          and "maximum impact fees, simple 5/8\" x 3/4\" meter, water $19,448.00 plus sewer $6,244.00, total $25,692.00 one-time" in _nb and "water connection fee, 5/8” Meter $490.00" in _nb and "2023-02-01, for plats recorded prior to 1987-06-20 or after 2023-01-31" in _nb
+          and _pcs.pws_clause("TX0460001") == _nb,
+          "NBU's clause carries the FY27 availability charges, the Schedule E impact-fee totals with water and sewer said apart, the 2023 connection fees, and each schedule's own effective date")
+    _sm = _pcs.pws_clause("TX1050001")
+    check("City of San Marcos's own" in _sm and "5/8-3/4\" inside $32.76; 5/8-3/4\" outside $40.95; 2\" inside $262.01; 2\" outside $327.51 (effective 2025-10-01)" in _sm and "monthly sewer charge 5/8-3/4\" inside $33.73; 5/8-3/4\" outside $42.16" in _sm,
+          "San Marcos's inside- and outside-city minimums are attributed to the right page and table")
+    _ky = _pcs.pws_clause("TX1050002")
+    check("City of Kyle's own" in _ky and "5/8\" inside $50.69; 5/8\" outside $92.31; 2\" inside $405.30; 2\" outside $738.66" in _ky and "single-family residential inside $7.04–$21.13 by tier; single-family residential outside $12.21–$36.57 by tier" in _ky,
+          "Kyle's FY26 rate sheet prints its minimums by meter and side and its residential tiers as a span")
+    _gv = _pcs.provider("green_valley_sud")
+    check(_gv is not None and not (_gv.get("identifiers") or {}).get("pwsids") and not (_gv.get("identifiers") or {}).get("ccn_water") and "water acquisition fee $7,480.77 per connection (one-time)" in _pcs._utility(_gv),
+          "Green Valley SUD's fee notice is in the store but reaches no line, because the notice states no PWS id or CCN and the repository does not join by name")
+    _ws = _slg.water_system_line({"parcel.county": "Kerr", "water.pws_areas": [{"pwsid": "TX1330001", "name": "CITY OF KERRVILLE", "within_m": 0}], "location.lat": 30.05, "location.lon": -99.14}) or ""
+    check("documented charges — City of Kerrville's own rate schedules" in _ws or "TX1330001" not in _ws,
+          f"where the water-system line names Kerrville's system, it carries Kerrville's documented charges: {_ws[:200]}")
     _sa = _pcs.pws_clause("TX0150018")
     check("water service availability $65.62/month on a 2″ meter inside city limits ($81.23 outside; 5/8″ $12.70/$16.00)" in _sa and "impact fees on plats recorded on or after 2024-07-01, per EDU: water supply $2,592 + flow $1,368 + system development $1,510/$1,744/$2,027 by elevation" in _sa
           and "an Edwards Aquifer Authority permit-fee pass-through of $0.3659 per 1,000 gal (2026)" in _sa and "service-line installation estimates ¾″ $1,400.00 short/$2,100.00 long" in _sa and _pcs.ccn_clause("10640") == _sa,

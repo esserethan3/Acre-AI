@@ -128,6 +128,93 @@ def _saws(p: dict) -> str:
     return "; ".join(parts)
 
 
+def _num(a) -> float:
+    try:
+        return float(str(a).replace(",", ""))
+    except ValueError:
+        return 0.0
+
+
+def _loc(f: dict) -> str:
+    l = str(f.get("location") or "").lower()
+    return "inside" if l.startswith("inside") else "outside" if l.startswith("outside") else ""
+
+
+def _label(f: dict, *fields) -> str:
+    bits = []
+    for k in fields:
+        v = _loc(f) if k == "location" else f.get(k)
+        if v:
+            bits.append(str(v))
+    return " ".join(bits)
+
+
+def _eff(rows, *same_as) -> str:
+    """" (effective 2025-10-01)" for a bucket, or "" when the bucket's dates
+    are the ones an earlier bucket already stated; "undated" said as such."""
+    eff = sorted({str(f.get("effective")) for f in rows if f.get("effective")})
+    if not eff:
+        return ""
+    for prev in same_as:
+        if prev and sorted({str(f.get("effective")) for f in prev if f.get("effective")}) == eff:
+            return ""
+    if eff == ["undated"]:
+        return " (no effective date printed)"
+    return " (effective " + (eff[0] if len(eff) == 1 else "; ".join(eff)) + ")"
+
+
+def _municipal(p: dict) -> str:
+    """A utility's verified charges, assembled by kind from the figure keys
+    (monthly water, water volume by tier, water supply fee, sewer, one-time
+    fees), a handful of each so the line stays a line; the store holds the
+    rest. A figure that failed the check is not here."""
+    figs = [f for f in p.get("figures") or [] if f.get("status") == "VERIFIED"]
+    if not figs:
+        return ""
+    key = lambda f: f.get("key") or ""
+    monthly_words = (".availability", ".minimum", ".account")
+    def pick_monthly(rows, n=4):
+        def score(f):
+            m = str(f.get("meter") or "")
+            return (0 if "5/8" in m else 1 if m.startswith("2") else 2 if not m else 3, _loc(f) == "outside", str(f.get("customer_class") or ""))
+        rows = sorted(rows, key=score)
+        text = "; ".join(f"{_label(f, 'meter', 'customer_class', 'location')} ${f['amount']}".replace("  ", " ").strip() for f in rows[:n])
+        return text + (f"; {len(rows) - n} more in the store" if len(rows) > n else "")
+    def volume_spans(rows):
+        by = {}
+        for f in rows:
+            by.setdefault((str(f.get("customer_class") or ""), _loc(f)), []).append(f)
+        out = []
+        for (cls, loc), fs in sorted(by.items(), key=lambda kv: (kv[0][1] == "outside", kv[0][0])):
+            lo, hi = min(fs, key=lambda f: _num(f["amount"])), max(fs, key=lambda f: _num(f["amount"]))
+            span = f"${lo['amount']}" if lo is hi else f"${lo['amount']}–${hi['amount']} by tier"
+            out.append(" ".join(x for x in (cls, loc, span) if x))
+        return "; ".join(out[:5]) + (f"; {len(out) - 5} more classes in the store" if len(out) > 5 else "")
+    parts = []
+    w_month = [f for f in figs if key(f).startswith("water.") and any(w in key(f) for w in monthly_words)]
+    w_vol = [f for f in figs if key(f).startswith("water.") and ".volume" in key(f)]
+    if w_month:
+        parts.append("monthly water charge " + pick_monthly(w_month) + _eff(w_month))
+    if w_vol:
+        parts.append("water volume per 1,000 gal " + volume_spans(w_vol) + _eff(w_vol, w_month))
+    wsf = [f for f in figs if key(f).startswith("water_supply_fee")]
+    if wsf:
+        parts.append("; ".join(f"{f.get('component') or 'water supply fee'} {money(f)}" for f in wsf[:2]))
+    s_month = [f for f in figs if key(f).startswith("sewer.") and any(w in key(f) for w in monthly_words)]
+    s_vol = [f for f in figs if key(f).startswith("sewer.") and ".volume" in key(f)]
+    if s_month:
+        parts.append("monthly sewer charge " + pick_monthly(s_month, 3) + _eff(s_month, w_month))
+    if s_vol:
+        parts.append("sewer volume per 1,000 gal " + volume_spans(s_vol) + _eff(s_vol, s_month, w_month))
+    once_words = ("impact.", "connection.", "ciac.", "water_acquisition_fee", "csi_", "new_service", "new_account", "deposit.", "tap.")
+    once_all = [f for f in figs if any(key(f).startswith(w) for w in once_words)]
+    once = [f for f in once_all if not f.get("meter") or "5/8" in str(f["meter"]) or str(f["meter"]).startswith("2")]
+    if once_all:
+        parts.append("one-time: " + "; ".join(f"{f.get('component')} {money(f)}" for f in once[:6])
+                     + (f"; {len(once_all) - min(len(once), 6)} more in the store" if len(once_all) > min(len(once), 6) else "") + _eff(once_all, w_month))
+    return "; ".join(parts)
+
+
 def money(f: dict) -> str:
     """"$10 per acre-foot per year", "20 cents per 1,000 gallons" — the amount
     in the unit the source states, the currency word dropped once the sign
@@ -170,20 +257,29 @@ def _wrap(p: dict, body: str, what: str) -> str:
             + ("; " + p["extension_policy"] if p.get("extension_policy") else ""))
 
 
+def _utility(p: dict) -> str:
+    """SAWS's clause (renderer: saws in the YAML) is assembled from its own
+    figure keys; every other utility or special utility district prints the
+    generic form of its verified figures, and a district its fee schedule."""
+    if p.get("renderer") == "saws":
+        return _saws(p)
+    if p.get("kind", "").startswith("municipally owned") or "utility district" in p.get("kind", ""):
+        return _municipal(p)
+    return _district(p)
+
+
 def pws_clause(pwsid) -> str:
     p = provider_for("pws", pwsid)
     if not p:
         return ""
-    body = _saws(p) if p.get("kind", "").startswith("municipally owned") else _district(p)
-    return _wrap(p, body, "rate schedules, fee pages and regulations")
+    return _wrap(p, _utility(p), "rate schedules, fee pages and regulations")
 
 
 def ccn_clause(ccn_no) -> str:
     p = provider_for("ccn", ccn_no)
     if not p:
         return ""
-    body = _saws(p) if p.get("kind", "").startswith("municipally owned") else _district(p)
-    return _wrap(p, body, "rate schedules, fee pages and regulations")
+    return _wrap(p, _utility(p), "rate schedules, fee pages and regulations")
 
 
 def district_clause(district) -> str:

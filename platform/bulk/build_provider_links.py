@@ -27,7 +27,16 @@ WHAT COUNTS AS WHAT.
              overlay's own meta); TCEQ's source inventory names TWDB's state
              well number (pws ↔ gwdb_well, in pws_source_wells.json). A
              records response imported by import_provider_links.py is
-             verified too, with its source document on the row.
+             verified too, with its source document on the row. TCEQ's Water
+             Districts Database record for a district lists the public water
+             systems it operates with their CCN and the district's own CCNs
+             (build_district_registry.py): those rows the registry builder
+             ACCEPTED on identifiers are VERIFIED here — district ↔ pws,
+             ccn_water ↔ pws, district ↔ ccn_water, district ↔ ccn_sewer —
+             with the district number and the record's address on the row.
+             A pair a record verifies appears once: the boundary overlap for
+             the same pair is added to that row as a second piece of
+             evidence, not written as a second row.
   CANDIDATE  two boundaries drawn by different agencies overlap. The share
              of each polygon's area inside the other is recorded, and
              whether the two records' names agree is recorded beside it as
@@ -56,6 +65,7 @@ Inputs (all already held):
   data/water/pws_source_wells.json      the verified PWS ↔ GWDB well join (counted, not copied)
   data/water/npdes_permits.json         wastewater permits (counted as unresolved)
   data/water/provider_links.verified.json   rows imported from records responses, if any
+  data/water/district_registry.json     TCEQ Water Districts Database district records, judged on identifiers
 
 Usage:
   python3 platform/bulk/build_provider_links.py [--min-share 0.05]
@@ -76,6 +86,7 @@ OV = os.path.join(ROOT, "data", "overlays")
 W = os.path.join(ROOT, "data", "water")
 OUT = os.path.join(W, "provider_links.json")
 VERIFIED_IN = os.path.join(W, "provider_links.verified.json")
+REGISTRY_IN = os.path.join(W, "district_registry.json")
 MIN_SHARE = 0.05                  # an overlap under this share of BOTH polygons is a sliver, not a candidate
 
 VERIFY_CCN_PWS = ("the utility's own statement of the PWS id it operates under the CCN (a will-serve letter or tariff names both), "
@@ -223,7 +234,28 @@ def build(min_share: float = MIN_SHARE, out_path: str = OUT) -> dict:
     # VERIFIED, imported from records responses (import_provider_links.py).
     for r in verified_in.get("rows") or []:
         rows.append(r)
-    imported_pairs = {(r["a"]["id"], r["b"]["id"]) for r in verified_in.get("rows") or []}
+    # VERIFIED from TCEQ's district registry (build_district_registry.py): only
+    # the rows it accepted on identifiers. A pair a records response already
+    # verifies keeps that row and gains the registry as further evidence.
+    registry = _load_json(REGISTRY_IN) or {"meta": {}, "links": []}
+    by_id = {r["id"]: r for r in rows}
+    n_reg = 0
+    for l in registry.get("links") or []:
+        if l.get("status") != "ACCEPTED":
+            continue
+        ev = [dict(e, identifiers=f"district {l['evidence'][0].get('district')}") for e in l.get("evidence") or []]
+        if l["id"] in by_id:
+            by_id[l["id"]]["evidence"] += ev
+            continue
+        what = {"district<->pws": "operates the public water system", "ccn_water<->pws": "operates the public water system under this water CCN",
+                "district<->ccn_water": "holds this water CCN", "district<->ccn_sewer": "holds this sewer CCN"}.get(l["kind"], "is linked")
+        r = _row(l["kind"], (l["a"]["type"], l["a"]["id"], l["a"].get("name") or ""), (l["b"]["type"], l["b"]["id"], l["b"].get("name") or ""),
+                 "VERIFIED", f"TCEQ's Water Districts Database record for district {l['evidence'][0].get('district')} states that the district {what}",
+                 ev, None)
+        rows.append(r)
+        by_id[r["id"]] = r
+        n_reg += 1
+    imported_pairs = {(r["a"]["id"], r["b"]["id"]) for r in rows if r.get("status") == "VERIFIED" and r["kind"] in ("ccn_water<->pws", "wug<->pws", "wug<->ccn_water")}
 
     # CANDIDATES by boundary overlap, with the name as a second witness.
     def cands(kind, A, B, atype, btype, bnames, verify):
@@ -233,6 +265,10 @@ def build(min_share: float = MIN_SHARE, out_path: str = OUT) -> dict:
             ev = [{"source": f"boundary overlap: {atype} layer vs {btype} layer", "computed": today,
                    "share_of_a": o["share_of_a"], "share_of_b": o["share_of_b"], "mutual_share": o["mutual_share"], "shape": o["shape"]},
                   {"source": "names on the two records", "names_agree": agree}]
+            if (o["a"], o["b"]) in imported_pairs and f"{kind}:{o['a']}:{o['b']}" in by_id:
+                by_id[f"{kind}:{o['a']}:{o['b']}"]["evidence"] += ev      # the record's row gains the overlap; no second row
+                n += 1
+                continue
             status = "VERIFIED" if (o["a"], o["b"]) in imported_pairs else "CANDIDATE"
             rows.append(_row(kind, (atype, o["a"], o["a_name"]), (btype, o["b"], bnames.get(o["b"], o["b_name"])), status,
                              "two agencies' boundaries overlap" + ("; the names agree" if agree else "; the names differ" if agree is False else ""),
@@ -247,7 +283,7 @@ def build(min_share: float = MIN_SHARE, out_path: str = OUT) -> dict:
 
     # Indexes and per-identifier summaries: how many candidates each side has,
     # so a consumer can say "one candidate" and "three candidates" apart.
-    by: dict = {"ccn_water": defaultdict(list), "pws": defaultdict(list), "wug": defaultdict(list)}
+    by: dict = {"ccn_water": defaultdict(list), "pws": defaultdict(list), "wug": defaultdict(list), "district": defaultdict(list), "ccn_sewer": defaultdict(list)}
     for i, r in enumerate(rows):
         for side in ("a", "b"):
             t = r[side]["type"]
@@ -278,13 +314,17 @@ def build(min_share: float = MIN_SHARE, out_path: str = OUT) -> dict:
                                                          "matched": (wug_meta.get("join") or {}).get("matched")}},
             "unresolved": {"wastewater_permit<->provider": {"permits": npdes.get("permits"), "why": "ICIS-NPDES and TCEQ's outfalls carry a permittee NAME and no CCN or PWS id; "
                                                                                                     "a name is not a link, so no permit is attached to any provider here",
-                                                              "what_would_resolve": "the permittee's own statement of its PWS id or CCN, or TCEQ's Water Districts Database "
-                                                                                    "record for a district naming its permits and its PWS ids"}},
+                                                              "what_would_resolve": "the permittee's own statement of its PWS id or CCN, or TCEQ's permit record naming the "
+                                                                                    "district or utility number; TCEQ's Water Districts Database records name a district's PWS ids "
+                                                                                    "and CCNs (build_district_registry.py) but no wastewater permit, so they do not close this"}},
             "sources": {"ccn_water": {"vintage": ccn_meta.get("vintage"), "retrieved": ccn_meta.get("retrieved")},
                         "pws_areas": {"vintage": pws_meta.get("vintage"), "retrieved": pws_meta.get("retrieved")},
                         "wug_2027": {"vintage": wug_meta.get("vintage"), "retrieved": wug_meta.get("retrieved")},
                         "puc_iou": {"retrieved": (puc.get("meta") or {}).get("retrieved")},
-                        "imported_verified_rows": len(verified_in.get("rows") or [])},
+                        "imported_verified_rows": len(verified_in.get("rows") or []),
+                        "district_registry": {"retrieved": (registry.get("meta") or {}).get("retrieved"), "districts": (registry.get("meta") or {}).get("districts"),
+                                              "verified_rows_added": n_reg, "registry_links": (registry.get("meta") or {}).get("links"),
+                                              "scope": "districts TCEQ's Water Districts Database places in the six pilot counties — not statewide"}},
             "custodians": {"ccn": "Public Utility Commission of Texas (since 1 September 2014; TCEQ's guidance viewplaninst.pdf: 'Information concerning CCN and rates "
                                   "information has been removed' from the former Water Utility Database, now the Water Districts Database)",
                            "pws": "TCEQ (SDWIS/State; EPA's SDWIS federal copy is what is held here)",

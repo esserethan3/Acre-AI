@@ -12776,6 +12776,81 @@ if os.path.exists(_prv.PATH):
     check(_gvp.startswith("; TCEQ plan reviews for TX0940020") and "not a capacity figure" in _gvp,
           f"Green Valley SUD's plan reviews reach its water-system line by PWS id: {_gvp[:200]}")
 
+# ---------------------------------------------------------------- TCEQ's district registry: who holds which system and which certificate, on identifiers
+print("build_district_registry / providerlinks.district_clause — TCEQ Water Districts Database district records")
+import build_district_registry as _bdr                                  # noqa: E402
+_T = lambda *cs: "<tr>" + "".join(f"<td>{c}</td>" for c in cs) + "</tr>"
+_rec_html = ("<p>District Name: FIXTURE SPECIAL UTILITY DISTRICT (9990100)</p><table>" + _T("", "PWS Name", "PWSID", "Status", "CCN", "Utility Name")
+             + _T("", "FIXTURE SUD", "9990050", "ACTIVE", "19990", "FIXTURE SUD") + _T("", "FIXTURE SUD EAST", "9990051", "ACTIVE", "29990", "FIXTURE SUD")
+             + _T("", "FIXTURE OLD PLANT", "9990052", "INACTIVE", "18888", "FIXTURE SUD") + _T("", "FIXTURE ?", "bad", "ACTIVE", "", "")
+             + _T("", "Water System occurrences retrieved.") + _T("Associated Utility Systems") + _T("", "Utility Name", "Status", "", "CCN")
+             + _T("", "FIXTURE SUD", "ACTIVE", "", "19990") + _T("", "FIXTURE SUD", "ACTIVE", "", "29990") + _T("", "FIXTURE SUD", "ACTIVE", "", "17777")
+             + _T("", "Utility occurrences retrieved.") + _T("Counties") + _T("", "Code", "County Name", "Primary", "")
+             + _T("", "46", "COMAL", "N", "") + _T("", "94", "GUADALUPE", "Y", "") + _T("", "Occurrences retrieved.")
+             + _T("District Type:", "SPECIAL UTILITY DISTRICT") + _T("Primary County:", "GUADALUPE") + _T("", "Function", "Entry Date")
+             + _T("", "SUPPLY TREATED OR RETAIL WATER", "11/02/2000") + "</table>")
+_rr = _bdr.parse_record(_rec_html)
+check(_rr["name"] == "FIXTURE SPECIAL UTILITY DISTRICT" and _rr["number"] == "9990100" and [p["pwsid"] for p in _rr["pws"]] == ["9990050", "9990051", "9990052", "bad"]
+      and [u["ccn"] for u in _rr["utilities"]] == ["19990", "29990", "17777"] and [c["county"] for c in _rr["counties"]] == ["COMAL", "GUADALUPE"]
+      and _rr["counties"][1]["primary"] and _rr["props"].get("District Type") == "SPECIAL UTILITY DISTRICT" and _rr["functions"][0]["function"] == "SUPPLY TREATED OR RETAIL WATER",
+      f"a district record is read table by table: its systems with their CCNs, its certificates, its counties with the primary flagged, its type and functions: {_rr['pws'][:1]}")
+_rh = {"pws": {"TX9990050", "TX9990051"}, "ccn_water": {"19990"}, "ccn_sewer": {"29990"}, "district": {"9990100"},
+       "names": {"pws": {}, "ccn_water": {}, "ccn_sewer": {}}}
+_jl = {(l["kind"], l["a"]["id"], l["b"]["id"]): (l["status"], l.get("why") or "") for l in _bdr.judge("9990100", "FIXTURE SUD", _rr, _rh, "u", "2026-09-30")}
+check(_jl[("ccn_water<->pws", "19990", "TX9990050")][0] == "ACCEPTED" and _jl[("district<->pws", "9990100", "TX9990050")][0] == "ACCEPTED"
+      and _jl[("ccn_water<->pws", "29990", "TX9990051")][0] == "UNRESOLVED" and "SEWER" in _jl[("ccn_water<->pws", "29990", "TX9990051")][1]
+      and _jl[("district<->pws", "9990100", "TX9990052")] == ("UNRESOLVED", "PWS id not in the held SDWIS inventory")
+      and _jl[("ccn_water<->pws", "18888", "TX9990052")][0] == "UNRESOLVED" and _jl[("district<->pws", "9990100", "BAD")][0] == "REJECTED",
+      "a system's registry CCN is its water CCN only where the PUC's water layer holds it; a sewer certificate on a water-system row is never linked as its water CCN; unheld and malformed ids are kept apart")
+check(_jl[("district<->ccn_water", "9990100", "19990")][0] == "ACCEPTED" and _jl[("district<->ccn_sewer", "9990100", "29990")][0] == "ACCEPTED"
+      and ("district<->ccn_water", "9990100", "29990") not in _jl and _jl[("district<->ccn", "9990100", "17777")][0] == "UNRESOLVED",
+      "a district's certificate is typed water or sewer by the PUC layer that holds it, never by the utility's name, and one neither layer holds is left untyped")
+_lm = _bdr.list_match(_T("", "ACTON MUD", "980500", "DELETED/DISSOLVED").replace("<td>ACTON MUD</td>", '<td><a href="index.cfm?fuseaction=DetailDistrict&ID=1&command=list">ACTON MUD</a></td>')
+                      + _T("", "ACTON MUD", "0980500", "ACTIVE").replace("<td>ACTON MUD</td>", '<td><a href="index.cfm?fuseaction=DetailDistrict&ID=2&command=list">ACTON MUD</a></td>'), "0980500")
+check(_lm and _lm["wdd_id"] == "2" and _lm["status"] == "ACTIVE",
+      "a district number resolves to its record by the number on the list row, leading zeros aside, preferring the record that is not dissolved")
+_cl, _cn = _bdr.county_list(_T("", "COMAL TRINITY GCD", "2392438", "A") + _T("", "COMAL COUNTY UWCD", "2389500", "D")
+                            + '<a href="index.cfm?fuseaction=popuplistdistricts&amp;Command=NEXT&amp;CountyCode=46">next</a>')
+check([(r["number"], r["status"]) for r in _cl] == [("2392438", "A"), ("2389500", "D")] and "CountyCode=46" in _cn,
+      "a county's district list gives each district's number and status, and its next page by its own link")
+check(_bdr.count_report(_T("", "SPECIAL UTILITY DISTRICT", "2", "0", "0", "0") + _T("", "Total by Activity Status", "16", "1", "1", "42"))
+      == {"SPECIAL UTILITY DISTRICT": {"active": 2, "inactive": 0, "unknown": 0, "dissolved": 0}},
+      "TCEQ's District Count Report is read type by type, without its totals row")
+if os.path.exists(_bdr.OUT):
+    with open(_bdr.OUT, encoding="utf-8") as fh:
+        _reg = _jsw.load(fh)
+    _cov = _reg["meta"]["coverage"]
+    check(set(_cov) == {"BEXAR", "COMAL", "GILLESPIE", "HAYS", "KENDALL", "KERR"}
+          and all(v["active_or_inactive_in_report"] == v["active_or_inactive_listed"] == v["active_or_inactive_read"] for v in _cov.values()),
+          f"in every pilot county the districts TCEQ's count report counts, the districts its list names and the records read are the same number: {[(k, v['active_or_inactive_read']) for k, v in _cov.items()]}")
+    _xc = _reg["meta"]["boundary_layer_cross_check"]
+    check(any(x.startswith("2393850") for x in _xc["registry_districts_not_in_boundary_layer"]) and any(x.startswith("2339850") for x in _xc["boundary_layer_pilot_numbers_not_in_registry_lists"])
+          and any("GUADALUPE-BLANCO" in x for x in _xc["registry_districts_not_in_boundary_layer"]),
+          "the boundary layer is a cross-check: a transposed district number and the authorities it does not carry are listed, not silently dropped")
+    _gvr = _reg["districts"].get("3419500") or {}
+    check(_gvr.get("pilot_counties") == ["BEXAR", "COMAL"] and _gvr.get("primary_county") == "GUADALUPE" and not _reg["meta"]["problems"],
+          "a district headquartered outside the pilot (Green Valley SUD, Guadalupe) is read because the registry lists it in Bexar and Comal")
+import providerlinks as _plk2                                           # noqa: E402
+_plk2.reload()
+if _plk2.has_store():
+    _pl = _plk2._load()
+    _ids = [r["id"] for r in _pl["links"]]
+    _gvl = next((r for r in _pl["links"] if r["id"] == "ccn_water<->pws:10646:TX0940020"), None)
+    check(len(_ids) == len(set(_ids)) and _gvl is not None and _gvl["status"] == "VERIFIED"
+          and any(e.get("district") == "3419500" for e in _gvl["evidence"]) and any(e.get("shape") == "COINCIDENT" for e in _gvl["evidence"]),
+          "a pair the registry verifies appears once, carrying the registry row and the boundary overlap as two pieces of evidence")
+    _c10646 = _plk2.ccn_pws_clause("10646")
+    check("TX0940020 GREEN VALLEY SUD — VERIFIED by TCEQ's Water Districts Database record for district 3419500" in _c10646
+          and "TX0940020 GREEN VALLEY SUD (" not in _c10646,
+          "the utilities line says the Green Valley CCN–system link is verified by the district record, and no longer lists it as a candidate")
+    _dw, _ds = _plk2.district_clause("ccn_water", "10646"), _plk2.district_clause("ccn_sewer", "20973")
+    check(_dw.startswith("; TCEQ's Water Districts Database (read ") and "water CCN 10646 is held by GREEN VALLEY SPECIAL UTILITY DISTRICT (district 3419500" in _dw
+          and "sewer CCN 20973 is held by GREEN VALLEY SPECIAL UTILITY DISTRICT" in _ds and "not a statement that this tract is served or could be" in _dw
+          and _plk2.district_clause("ccn_water", "20973") == "" and _plk2.district_clause("ccn_sewer", "10646") == "",
+          "a district's water and sewer certificates are said under their own kinds, never crossed, and the clause says a registry row is not service")
+    check(_plk2.district_clause("ccn_water", "10640") == "" and _plk2.district_clause("pws", "TX0150018") == "",
+          "a certificate or system no district record names gets no district clause")
+
 # ---------------------------------------------------------------- desired future conditions: TWDB's per-GMA summaries read by their gutters, kept verbatim, parsed only where plain
 print("build_dfc / dfc: adopted desired future conditions per GMA, county, district and aquifer")
 import build_dfc as _bdf                                                # noqa: E402

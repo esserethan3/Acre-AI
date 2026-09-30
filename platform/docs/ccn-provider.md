@@ -79,6 +79,18 @@ record, if held) stays in the SDWIS capacity letter. TCEQ's Drinking Water Watch
 is decommissioned in favour of `dwv.tceq.texas.gov`, a single-page application
 whose backend is not a public export route.
 
+**Districts are the exception (added 2026-09-30).** The Water Districts
+Database kept one thing the transfer did not remove: a district's record
+lists the public water systems it operates, each with its CCN, and the
+district's own certificates. `build_district_registry.py` reads the record of
+every active or inactive district TCEQ lists in the six pilot counties
+(126; in each county the same number as TCEQ's District Count Report) and
+judges each pair on identifiers; the accepted pairs are VERIFIED rows in the
+relationship table and the utilities and water-system lines say them
+("VERIFIED by TCEQ's Water Districts Database record for district 3419500").
+Cities and investor-owned utilities have no district record, so for them
+the pairing still waits on the PUC request.
+
 So **no SDWIS record is attached to any parcel through a CCN**. Every read carries
 `pws_link: "unresolved"` and the reason, naming what would resolve it — the
 PUC's registry pairing, or the provider stating its own PWS id. Matching a CCN

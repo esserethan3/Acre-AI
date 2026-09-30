@@ -20,6 +20,7 @@ import os
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PATH = os.path.join(ROOT, "data", "water", "provider_links.json")
+REGISTRY = os.path.join(ROOT, "data", "water", "district_registry.json")
 SHAPE_WORDS = {"COINCIDENT": "the two areas are coincident", "A_INSIDE_B": "the first lies almost wholly inside the second, which is far larger",
                "B_INSIDE_A": "the second lies almost wholly inside the first, which is far larger", "PARTIAL": "the two areas overlap in part"}
 
@@ -34,6 +35,15 @@ def _load() -> dict:
 
 def reload() -> None:
     _load.cache_clear()
+    _registry.cache_clear()
+
+
+@functools.lru_cache(maxsize=1)
+def _registry() -> dict:
+    if not os.path.exists(REGISTRY):
+        return {"meta": {}, "districts": {}}
+    with open(REGISTRY, encoding="utf-8") as fh:
+        return json.load(fh)
 
 
 def meta() -> dict:
@@ -84,7 +94,7 @@ def candidates(kind: str, ident, other_type: str) -> list[dict]:
                     "share_here": sa if this_is_a else sb, "share_there": sb if this_is_a else sa,
                     "mutual_share": _ev(r, "mutual_share"), "names_agree": _ev(r, "names_agree"),
                     "verify": r.get("what_would_verify"), "source": next((e.get("source") for e in r.get("evidence") or [] if e.get("source")), None),
-                    "document": _ev(r, "document")})
+                    "document": _ev(r, "document"), "district": _ev(r, "district")})
     out.sort(key=lambda c: (c["status"] != "VERIFIED", -(c["mutual_share"] or 0.0), c["id"]))
     return out
 
@@ -100,6 +110,8 @@ def _pct(v) -> str:
 
 def _cand_text(c: dict, this_word: str, other_word: str) -> str:
     if c["status"] == "VERIFIED":
+        if c.get("district"):
+            return f"{c['id']} {c['name']} — VERIFIED by TCEQ's Water Districts Database record for district {c['district']}"
         return f"{c['id']} {c['name']} — VERIFIED by {c.get('document') or c.get('source') or 'a records response'}"
     shape = SHAPE_WORDS.get(c["shape"] or "", "the two areas overlap")
     shape = shape.replace("the first", f"the {this_word}").replace("the second", f"the {other_word}")
@@ -147,3 +159,44 @@ def wug_clause(rwp_id) -> str:
     a = _clause("wug", rwp_id, "pws", "planning boundary", "system's area", "water systems")
     b = _clause("wug", rwp_id, "ccn_water", "planning boundary", "CCN area", "water CCNs")
     return a + b
+
+
+def _district_facts(number: str) -> str:
+    d = (_registry().get("districts") or {}).get(str(number).lstrip("0")) or (_registry().get("districts") or {}).get(str(number))
+    if not d:
+        for k, v in (_registry().get("districts") or {}).items():
+            if k.zfill(7) == str(number).zfill(7):
+                d = v
+                break
+    if not d:
+        return ""
+    bits = [str(d.get("type") or "").lower() or None, f"{d.get('wdd_status', '').lower()} in the registry" if d.get("wdd_status") else None,
+            "counties " + ", ".join(c.title() for c in d.get("counties") or []) if d.get("counties") else None]
+    retail = any("RETAIL" in f.upper() for f in d.get("functions") or [])
+    if d.get("functions"):
+        bits.append("functions include supplying treated or retail water" if retail else "no retail water function listed")
+    return "; ".join(b for b in bits if b)
+
+
+def district_clause(kind: str, ident) -> str:
+    """The district TCEQ's Water Districts Database names as holding this CCN
+    or operating this system, from the VERIFIED registry rows — a registry
+    fact about who holds what, not a statement that this tract is served."""
+    if not has_store() or ident is None or not str(ident).strip():
+        return ""
+    ident = str(ident).strip()
+    rows = [r for r in links_for(kind, ident) if r.get("status") == "VERIFIED" and r["kind"].startswith("district<->")]
+    if not rows:
+        return ""
+    what = {"ccn_water": f"water CCN {ident} is held by", "ccn_sewer": f"sewer CCN {ident} is held by", "pws": f"{ident} is operated by"}[kind]
+    parts = []
+    for r in rows[:2]:
+        d = r["a"] if r["a"]["type"] == "district" else r["b"]
+        facts = _district_facts(d["id"])
+        others = [x for x in links_for("district", d["id"]) if x.get("status") == "VERIFIED" and x["kind"] in ("district<->pws", "district<->ccn_water", "district<->ccn_sewer")]
+        holds = sorted({(x["b"]["type"], x["b"]["id"]) for x in others} - {(kind, ident)})
+        also = ("; the same record lists " + ", ".join(f"{'sewer CCN' if t == 'ccn_sewer' else 'water CCN' if t == 'ccn_water' else 'system'} {i}" for t, i in holds[:4])) if holds else ""
+        parts.append(f"{d.get('name') or 'a district'} (district {d['id']}{'; ' + facts if facts else ''}){also}")
+    read = (_registry().get("meta") or {}).get("retrieved") or "undated"
+    return (f"; TCEQ's Water Districts Database (read {read}): {what} " + "; and by ".join(parts)
+            + " — a registry record of who holds what, not a statement that this tract is served or could be")

@@ -672,12 +672,53 @@ are coincident: 100% of the system's area inside the CCN area, 99% the other
 way; names agree) — candidates, unverified …" from
 `data/water/provider_links.json` (`build_provider_links.py`,
 `providerlinks.py`); the utilities line prints the same relation from the
-CCN's side, and the planning-area line from the plan entity's. The link
-between a certificate and a system is NOT held anywhere public — the PUC
-publishes CCNs with no PWS id and TCEQ dropped CCN information from its
-database in 2014 — so an overlap of two agencies' drawings is printed as the
-candidate it is, with the shares and the name witness, and never used to
-attach a system's record to a parcel. See [ccn-provider.md](ccn-provider.md).
+CCN's side, and the planning-area line from the plan entity's. For a city
+or an investor-owned utility the link between a certificate and a system is
+not held anywhere public — the PUC publishes CCNs with no PWS id and TCEQ
+dropped its CCN and rate information in 2014 — so an overlap of two
+agencies' drawings is printed as the candidate it is, with the shares and
+the name witness, and never used to attach a system's record to a parcel.
+For a district it is held: see the next section and
+[ccn-provider.md](ccn-provider.md).
+
+### TCEQ's district registry — which systems and certificates a district holds (added 2026-09-30)
+
+A district's record in TCEQ's Water Districts Database lists the public
+water systems it operates (name, PWS ID, status, CCN, utility name) and the
+utility certificates it holds, with its type, functions, counties (the
+primary one flagged) and activity status. `build_district_registry.py`
+takes the district list WDD gives for each pilot county — which includes a
+district headquartered next door, such as Green Valley SUD (Guadalupe), and
+the authorities, such as GBRA and the Edwards Aquifer Authority — and reads
+every active or inactive district's record: 126, and in each county exactly
+the number TCEQ's own District Count Report gives (Bexar 17, Comal 39,
+Gillespie 4, Hays 61, Kendall 12, Kerr 3). Each pair is judged on
+identifiers: a PWS ID against SDWIS's Texas inventory, a CCN against the
+PUC's water and sewer layers — which also say whether it is a water or a
+sewer certificate, so a water system is never linked to a sewer CCN as its
+water certificate. Accepted: 28 district–system, 15 CCN–system, 10
+district–water-CCN and 7 district–sewer-CCN pairs, now VERIFIED rows in
+`provider_links.json`; where a boundary overlap exists for the same pair it
+is added to that row as evidence instead of a second, candidate row (10
+such). None of the 15 CCN–system pairs contradicts a coincident candidate.
+Unresolved, with reasons: 6 district–system and 2 CCN–system rows whose
+system SDWIS no longer lists, 13 CCN–system rows and 21 district
+certificates that neither PUC layer holds.
+
+TCEQ's district boundary layer is kept as a cross-check. It lacks 25 of the
+registry's districts (the groundwater districts, GBRA and the EAA among
+them), and 7 of its pilot-county numbers are unknown to the registry lists;
+one is a transposition (Comal County WCID 6 is 2393850 in the registry and
+2339850 in the layer). The records name no wastewater permit, so permits
+stay unlinked.
+
+On the utilities line, by water and by sewer CCN, and on the water-system
+line, by PWS ID: "TCEQ's Water Districts Database (read 2026-09-30): water
+CCN 10646 is held by GREEN VALLEY SPECIAL UTILITY DISTRICT (district 3419500;
+special utility district; active in the registry; counties Bexar, Comal,
+Guadalupe; functions include supplying treated or retail water); the same
+record lists sewer CCN 20973, system TX0940020 — a registry record of who
+holds what, not a statement that this tract is served or could be."
 
 ## Documented charges (the providers' own tariffs, fees and schedules) — what serving here is published to cost
 

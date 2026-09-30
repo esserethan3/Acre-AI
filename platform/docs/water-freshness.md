@@ -10,7 +10,7 @@ Three dates, kept apart:
 
 A store can be retrieved today and still hold data that ends in 2024. A recheck interval is this platform's decision about how often to look; it is not a promise by the source, and for several sources it is deliberately far longer than the source's own cadence.
 
-**Every store file in the estate is accounted for.** 118 declarations naming 129 files — a declaration is an ACQUISITION and a file is a file. One pull often lands as several: the GWDB download is seven files under data/gwdb/, and declaring each would report seven sources where there is one. Every store file the estate holds is accounted for either by its own declaration or by another declaration's also_files, and the builder walks the disk and refuses to write this page while any file is not. How many of those files a given checkout actually has varies -- several are gitignored -- so this page counts what the declarations name, which does not. An undeclared file stops this page being written rather than being left out of it.
+**Every store file in the estate is accounted for.** 119 declarations naming 130 files — a declaration is an ACQUISITION and a file is a file. One pull often lands as several: the GWDB download is seven files under data/gwdb/, and declaring each would report seven sources where there is one. Every store file the estate holds is accounted for either by its own declaration or by another declaration's also_files, and the builder walks the disk and refuses to write this page while any file is not. How many of those files a given checkout actually has varies -- several are gitignored -- so this page counts what the declarations name, which does not. An undeclared file stops this page being written rather than being left out of it.
 
 | Status | Stores | Meaning |
 |---|---:|---|
@@ -18,7 +18,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | DUE | 2 | past its recheck interval, under twice it |
 | NO_DATE | 3 | the store records no date to measure from |
 | UNDECLARED | 30 | no cadence established for the source yet — the interval is a default, not a finding |
-| FRESH | 71 | rechecked inside its interval |
+| FRESH | 72 | rechecked inside its interval |
 | ONE_OFF | 7 | a closed archive; never stale, only superseded |
 | DERIVED | 2 | built here from the other stores |
 | MISSING | 1 | declared but not on disk |
@@ -77,6 +77,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `district_plan_ocr.json` | FRESH | it turns over when a district files a new plan, which Texas Water Code 36.1072 puts on a five-year readoption cycle; a re-run is only needed when fetch_district_mgmt_plans.py holds a plan it could not read | observed | — | 2026-09-18 | 12 | 180 |
 | `district_production_units.json` | FRESH | edited as units are formed, joined or retired; the service states no data-last-edited date | observed | — | 2026-09-22 | 8 | 180 |
 | `district_rainfall.json` | FRESH | monthly — the District adds the month's figure to the table | observed | — | 2026-09-22 | 8 | 60 |
+| `district_registry.json` | FRESH | continuous (TCEQ updates a district's record as filings arrive) | observed | — | 2026-09-30 | 0 | 90 |
 | `district_request_queue.json` | FRESH | derived | derived | — | 2026-09-22 | 8 | 180 |
 | `district_rule_docs.json` | FRESH | a district republishes its rules when its board amends them, on no common schedule | observed | — | 2026-09-17 | 13 | 180 |
 | `district_rule_passages.json` | FRESH | a district republishes its rules when its board amends them, on no common schedule | observed | — | 2026-09-17 | 13 | 180 |
@@ -144,7 +145,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 | `ucmr.json` | ONE_OFF | — | source states | — | 2026-09-16 | 14 | — |
 | `water_plan.json` | ONE_OFF | — | source states | — | 2026-09-16 | 14 | — |
 | `county_coverage.json` | DERIVED | — | not a source — rebuild it whenever any store above is refreshed | — | 2026-09-22 | 8 | — |
-| `provider_links.json` | DERIVED | — | not a source — rebuild it whenever ccn_water, pws_areas, wug_2027 or puc_water_utilities.json is refreshed, and after import_provider_links.py accepts a records response | — | 2026-09-29 | 1 | — |
+| `provider_links.json` | DERIVED | — | not a source — rebuild it whenever ccn_water, pws_areas, wug_2027, puc_water_utilities.json or district_registry.json is refreshed, and after import_provider_links.py accepts a records response | — | 2026-09-30 | 0 | — |
 
 ## Closed archives, and what would supersede them
 
@@ -158,7 +159,7 @@ A store can be retrieved today and still hold data that ends in 2024. A recheck 
 
 ## Cadences still to establish
 
-32 of 118. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
+32 of 119. These carry the default recheck interval because nobody here has established what the source actually does. Each is a small research task — read the source's own page or metadata for a stated update schedule — and until then the interval is an assumption and is labelled one.
 
 - `ccn_release.json` — PUC certificate of convenience and necessity releases
 - `district_fee_requests.json` — derived from district_fees.json and district_fee_docs.json; nothing is fetched or sent
@@ -255,6 +256,7 @@ The manifests these come from are not in git. Where they are absent — a fresh 
 | `district_plan_ocr.json` | `python3 platform/bulk/ocr_mgmt_plans.py --build` |
 | `district_production_units.json` | `python3 platform/bulk/build_district_production_units.py` |
 | `district_rainfall.json` | `python3 platform/bulk/build_district_rainfall.py` |
+| `district_registry.json` | `python3 platform/bulk/build_district_registry.py` |
 | `district_request_queue.json` | `python3 platform/bulk/prepare_district_requests.py` |
 | `district_rule_docs.json` | `python3 platform/bulk/build_district_rule_docs.py --build` |
 | `district_rule_passages.json` | `python3 platform/bulk/fetch_district_rules.py --build` |

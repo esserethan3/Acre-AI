@@ -918,10 +918,17 @@ stores:
     basis_note: "the database states no as-of date; the store records its retrieval date and the pending report's printed run date"
     recheck_days: 30
     builder: "python3 platform/bulk/build_plan_reviews.py"
+  district_registry.json:
+    source: "TCEQ Water Districts Database — district records, the county district lists and the District Count Report"
+    source_cadence: "continuous (TCEQ updates a district's record as filings arrive)"
+    basis: observed
+    basis_note: "the records state no as-of date; the store records its retrieval date"
+    recheck_days: 90
+    builder: "python3 platform/bulk/build_district_registry.py"
   provider_links.json:
     source: derived here from the CCN, service-area and plan-boundary layers and the PUC register
     derived: true
-    basis: "not a source — rebuild it whenever ccn_water, pws_areas, wug_2027 or puc_water_utilities.json is refreshed, and after import_provider_links.py accepts a records response"
+    basis: "not a source — rebuild it whenever ccn_water, pws_areas, wug_2027, puc_water_utilities.json or district_registry.json is refreshed, and after import_provider_links.py accepts a records response"
     builder: "python3 platform/bulk/build_provider_links.py"
   county_coverage.json:
     source: derived here from the other water stores

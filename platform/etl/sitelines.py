@@ -186,6 +186,10 @@ def utilities_line(r: dict) -> str | None:
     line = " · ".join(bits) + tail + (f". {who}" if who else "")
     if links:
         line = line.rstrip(".") + f". Water CCN {r.get('parcel.water_ccn_no')}{links}"
+    # The district TCEQ's registry names as holding each certificate — a
+    # registry record of who holds what, said as that.
+    line += providerlinks.district_clause("ccn_water", r.get("parcel.water_ccn_no")) if _named(w) and r.get("parcel.water_ccn_no") else ""
+    line += providerlinks.district_clause("ccn_sewer", r.get("parcel.sewer_ccn_no")) if _named(s) and r.get("parcel.sewer_ccn_no") else ""
     costs = providercosts.ccn_clause(r.get("parcel.water_ccn_no")) if _named(w) and r.get("parcel.water_ccn_no") else ""
     # Wastewater charges that belong to a provider's sewer certificate, not to
     # its water identity (a plant-specific CIAC is not a water charge).
@@ -2490,6 +2494,7 @@ def water_system_line(r: dict) -> str | None:
             # in those words (providerlinks.py) — after everything the line
             # states, because a candidate is not a fact about the system.
             + "".join(f"; for {a['pwsid']}, " + c[2:] for a in areas[:2] for c in [providerlinks.pws_ccn_clause(a["pwsid"])] if c.startswith("; "))
+            + "".join(providerlinks.district_clause("pws", a["pwsid"]) for a in areas[:2])
             + "".join(providercosts.pws_clause(a["pwsid"]) for a in areas[:2]))
 
 

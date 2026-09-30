@@ -1389,6 +1389,22 @@ stores_without_a_coverage_row:
     next: "widen the target list to every PWS in the pilot counties (and then statewide) by name from the TWDB service-area layer; ask TCEQ Plan and Technical Review for the legend of the WDD status and review-type codes; the capacity record itself is the SDWIS/State facility extract already requested in records_requests/water/ (prepared, NOT sent)"
     rendered: true
     note: "read at render time by planreviews.py on the water-system line, by PWS id"
+  district_registry.json:
+    state: PARTIAL
+    gap: acquisition
+    why: >
+      TCEQ's Water Districts Database, district by district (build_district_registry.py): for every active or
+      inactive district TCEQ lists in Bexar, Comal, Gillespie, Hays, Kendall and Kerr — 126 records, the
+      same number as TCEQ's own District Count Report for each county — the public water systems each district
+      operates with their CCN, the district's own certificates, its type, functions and counties. Every link is
+      judged on identifiers: a PWS id against SDWIS's Texas inventory, a CCN against the PUC's water and sewer
+      layers (which also type it water or sewer). Unresolved rows keep their reason — a CCN neither PUC layer
+      holds, a PWS SDWIS no longer lists, or a water system paired with a certificate the PUC holds only as
+      sewer. Pilot counties only; TCEQ's boundary layer is a cross-check, and its transposed or unknown
+      numbers are listed. A registry row says who holds what, not that a tract is served.
+    next: "run build_district_registry.py for the remaining counties (its county list and count report take any county code); the unresolved CCNs wait on a refreshed PUC CCN layer"
+    rendered: true
+    note: "its accepted rows become VERIFIED links in provider_links.json; providerlinks.district_clause says them on the utilities (by water and sewer CCN) and water-system (by PWS id) lines"
   provider_links.json:
     state: PARTIAL
     gap: linkage
@@ -1397,11 +1413,14 @@ stores_without_a_coverage_row:
       water system and a 2027-plan water user group, with its evidence and its status. VERIFIED where an
       authoritative record names both identifiers (the PUC's register under the CCN number the CCN layer
       carries); CANDIDATE where two agencies' boundaries overlap, with each area's share of the other, the
-      shape of the overlap and whether the names agree carried as a witness. The CCN-to-PWS link itself is
-      unresolved: the PUC publishes CCNs with no PWS id, TCEQ's former Water Utility Database dropped its
-      CCN information when the utility programmes moved to the PUC in 2014, and EPA's SDWIS carries no CCN.
-      Wastewater permits carry a permittee name and no CCN or PWS id, so no permit is linked to anything.
-    next: "send the prepared PUCT request for the utility registry's CCN-to-PWS identifiers (records_requests/water/puct_ccn_pws_identifiers_request.txt) and import the response with platform/etl/import_provider_links.py, which accepts, holds unresolved or rejects each row and reruns the builder"
+      shape of the overlap and whether the names agree carried as a witness. For districts, TCEQ's Water
+      Districts Database records now verify the link (district_registry.json): in the six pilot counties
+      15 CCN-to-system, 28 district-to-system, 10 district-to-water-CCN and 7 district-to-sewer-CCN rows,
+      each judged on identifiers. For every other CCN — the cities and the investor-owned utilities, which
+      have no district record — the CCN-to-PWS link is still unresolved: the PUC publishes CCNs with no PWS
+      id, and EPA's SDWIS carries no CCN. Wastewater permits carry a permittee name and no CCN or PWS id,
+      and the district records name no permit, so no permit is linked to anything.
+    next: "extend build_district_registry.py past the pilot counties; send the prepared PUCT request for the utility registry's CCN-to-PWS identifiers (records_requests/water/puct_ccn_pws_identifiers_request.txt) for the non-district utilities and import the response with platform/etl/import_provider_links.py"
     rendered: true
     note: "read at render time by providerlinks.py on the utilities, water-system and planning-area lines; derived from the held layers and registers, rebuilt with them"
   county_coverage.json:

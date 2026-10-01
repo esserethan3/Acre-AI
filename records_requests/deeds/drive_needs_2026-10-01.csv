@@ -1,0 +1,127 @@
+county,need,buy_size,note
+Lubbock,Must send our drive,4TB,county asked for 4TB
+Tarrant,Must send our drive,5TB (confirm size first),"""+ drive"", size not stated; very large county"
+Anderson,Must send our drive,2TB,county asked for 2TB
+Brazoria,Must send our drive,2TB,county asked for 2TB
+Cass,Must send our drive,2TB,county asked for 2TB
+Childress,Must send our drive,2TB,county asked for 2TB
+Concho,Must send our drive,2TB,county asked for 2TB
+Glasscock,Must send our drive,2TB,county asked for 2TB
+Hall,Must send our drive,2TB,county asked for 2TB
+Hemphill,Must send our drive,2TB,county asked for 2TB
+Houston,Must send our drive,2TB,county asked for 2TB
+Jones,Must send our drive,2TB,county asked for 2TB
+Lee,Must send our drive,2TB,county asked for 2TB
+Wheeler,Must send our drive,2TB,county asked for 2TB
+Atascosa,Must send our drive,2TB,county asked for 1-2TB
+Nolan,Must send our drive,2TB,county asked for 2TB USB 2.0 (USB 3.0 drives work in 2.0 ports)
+Galveston,Must send our drive,2TB,county asked for 1TB+; large county
+Bailey,Must send our drive,2TB,size not stated (Wood data ~250 GB)
+Calhoun,Must send our drive,2TB,size not stated (Wood data ~250 GB)
+Carson,Must send our drive,2TB,size not stated (Wood data ~250 GB)
+Clay,Must send our drive,2TB,size not stated (Wood data ~250 GB)
+Crane,Must send our drive,2TB,size not stated (Wood data ~250 GB)
+Ector,Must send our drive,2TB,size not stated (Wood data ~250 GB)
+Fisher,Must send our drive,2TB,size not stated (Wood data ~250 GB)
+Foard,Must send our drive,2TB,size not stated (Wood data ~250 GB)
+Gaines,Must send our drive,2TB,size not stated (Wood data ~250 GB)
+Gonzales,Must send our drive,2TB,size not stated (Wood data ~250 GB)
+Hardin,Must send our drive,2TB,size not stated (Wood data ~250 GB)
+Haskell,Must send our drive,2TB,size not stated (Wood data ~250 GB)
+Irion,Must send our drive,2TB,size not stated (Wood data ~250 GB)
+Lamb,Must send our drive,2TB,size not stated (Wood data ~250 GB)
+Lampasas,Must send our drive,2TB,size not stated (Wood data ~250 GB)
+Loving,Must send our drive,2TB,size not stated (Wood data ~250 GB)
+Reagan,Must send our drive,2TB,size not stated (Wood data ~250 GB)
+Runnels,Must send our drive,2TB,size not stated (Wood data ~250 GB)
+San Saba,Must send our drive,2TB,size not stated (Wood data ~250 GB)
+Shackelford,Must send our drive,2TB,size not stated (Wood data ~250 GB)
+Stonewall,Must send our drive,2TB,size not stated (Wood data ~250 GB)
+Upshur,Must send our drive,2TB,size not stated (Wood data ~250 GB)
+Wood,Must send our drive,2TB,size not stated (Wood data ~250 GB)
+Archer,Must send our drive,1TB,"county asked for 1TB (Dawson: USB 3.0, 1TB+)"
+Dawson,Must send our drive,1TB,"county asked for 1TB (Dawson: USB 3.0, 1TB+)"
+Gregg,Must send our drive,1TB,"county asked for 1TB (Dawson: USB 3.0, 1TB+)"
+Jack,Must send our drive,1TB,"county asked for 1TB (Dawson: USB 3.0, 1TB+)"
+Lavaca,Must send our drive,1TB,"county asked for 1TB (Dawson: USB 3.0, 1TB+)"
+Lynn,Must send our drive,1TB,"county asked for 1TB (Dawson: USB 3.0, 1TB+)"
+Willacy,Must send our drive,1TB,"county asked for 1TB (Dawson: USB 3.0, 1TB+)"
+Brazos,Must send our drive,1TB,"1TB+, data ~600 GB"
+McLennan,Must send our drive,1TB,county asked for 500GB+
+Orange,Must send our drive,1TB,county asked for 500GB+
+Howard,Must send our drive,1TB,256GB is fine
+Mitchell,Must send our drive,1TB,200GB minimum
+Brown,Must send our drive,3 x 64GB flash drives,most buyers send three 64GB flash drives
+Garza,Optional: our drive saves money,2TB,saves $300 ($625 vs $925)
+Dimmit,Optional: our drive saves money,2TB,"$500 via LGS + our drive vs $1,308.03 county"
+Panola,Optional: our drive saves money,2TB,$321 vs $483.69
+Gray,Optional: our drive saves money,2TB,$519 vs $632.03
+Navarro,Optional: our drive saves money,1TB,$100 drive charge dropped
+Washington,Optional: our drive saves money,1TB,$215 vs $255 (their drive is only 320GB)
+Morris,Optional: our drive saves money,1TB,or use FTP
+Andrews,County supplies media (no drive),-,
+Angelina,County supplies media (no drive),-,
+Bandera,County supplies media (no drive),-,
+Bastrop,County supplies media (no drive),-,
+Burnet,County supplies media (no drive),-,
+Comal,County supplies media (no drive),-,
+Cooke,County supplies media (no drive),-,
+Cottle,County supplies media (no drive),-,
+Erath,County supplies media (no drive),-,
+Fort Bend,County supplies media (no drive),-,
+Guadalupe,County supplies media (no drive),-,
+Kerr,County supplies media (no drive),-,
+Kinney,County supplies media (no drive),-,
+Martin,County supplies media (no drive),-,
+Montague,County supplies media (no drive),-,
+Taylor,County supplies media (no drive),-,
+Callahan,County supplies media (no drive),-,
+Colorado,County supplies media (no drive),-,
+Limestone,County supplies media (no drive),-,
+Tom Green,County supplies media (no drive),-,
+Hidalgo,County supplies media (no drive),-,
+Rockwall,County supplies media (no drive),-,
+Borden,County supplies media (no drive),-,
+Cameron,County supplies media (no drive),-,Neumo quote includes a USB
+Hockley,County supplies media (no drive),-,Neumo quote includes a USB
+Kendall,County supplies media (no drive),-,Neumo quote includes a USB
+Leon,County supplies media (no drive),-,Neumo quote includes a USB
+Medina,County supplies media (no drive),-,Neumo quote includes a USB
+Montgomery,County supplies media (no drive),-,Neumo quote includes a USB
+Parmer,County supplies media (no drive),-,Neumo quote includes a USB
+Reeves,County supplies media (no drive),-,Neumo quote includes a USB
+Wilson,County supplies media (no drive),-,Neumo quote includes a USB
+San Patricio,County supplies media (no drive),-,Neumo quote includes a USB
+Coleman,Unknown - ask or wait for quote,?,
+Pecos,Unknown - ask or wait for quote,?,
+Sutton,Unknown - ask or wait for quote,?,
+Starr,Unknown - ask or wait for quote,?,
+Red River,Unknown - ask or wait for quote,?,
+Kaufman,Unknown - ask or wait for quote,?,
+Throckmorton,Unknown - ask or wait for quote,?,
+Mills,Unknown - ask or wait for quote,?,
+Sterling,Unknown - ask or wait for quote,?,
+Burleson,Unknown - ask or wait for quote,?,
+Dallas,Unknown - ask or wait for quote,?,
+Collin,Unknown - ask or wait for quote,?,
+Cherokee,Unknown - ask or wait for quote,?,
+Jackson,Unknown - ask or wait for quote,?,
+Smith,Unknown - ask or wait for quote,?,
+Freestone,Unknown - ask or wait for quote,?,
+Denton,Unknown - ask or wait for quote,?,
+Grayson,Unknown - ask or wait for quote,?,
+Travis,Unknown - ask or wait for quote,?,
+Fannin,Unknown - ask or wait for quote,?,
+Rains,Unknown - ask or wait for quote,?,
+Rusk,Unknown - ask or wait for quote,?,
+San Jacinto,Unknown - ask or wait for quote,?,
+Wise,Unknown - ask or wait for quote,?,
+Ward,Unknown - ask or wait for quote,?,
+Wilbarger,Unknown - ask or wait for quote,?,
+Marion,Unknown - ask or wait for quote,?,
+Coke,Unknown - ask or wait for quote,?,
+Duval,Unknown - ask or wait for quote,?,
+Titus,Unknown - ask or wait for quote,?,
+El Paso,Unknown - ask or wait for quote,?,
+Young,Unknown - ask or wait for quote,?,
+Nacogdoches,Unknown - ask or wait for quote,?,

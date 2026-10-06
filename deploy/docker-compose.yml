@@ -46,6 +46,23 @@ services:
       - caddy-config:/config
     depends_on: [portal]
 
+  # County deed records (the clerks' bulk index + image deliveries), on demand only:
+  #   DEED_DRIVE=/media/drive docker compose -f deploy/docker-compose.yml --env-file deploy/.env run --rm deeds-import Loving
+  # The drive is read-only; the store is a host folder (ACRE_DEEDS) so it can sit on its own large disk.
+  deeds-import:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    profiles: ["tools"]
+    entrypoint: ["python3", "platform/deeds/import_drive.py"]
+    healthcheck:
+      disable: true
+    environment:
+      ACRE_DEEDS: /deeds
+    volumes:
+      - ${ACRE_DEEDS:-/srv/acre/deeds}:/deeds
+      - ${DEED_DRIVE:-/mnt/county-drive}:/drive:ro
+
 volumes:
   acre-state:
   caddy-data:

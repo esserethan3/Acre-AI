@@ -40,6 +40,8 @@ jobs:
       # claim, and every refusal added because a component once returned a
       # confident nothing. It was not running here, so a green CI said nothing
       # about any of it.
+      - name: Deed-records import suite
+        run: python platform/deeds/test_import.py
       - name: Tax-delinquency suite
         run: python platform/delinquency/test_delinquency.py
       - name: Portal suite

@@ -73,6 +73,35 @@ shows in cron's mail and in `cli.py status`; the ledger
 Denton's account-to-parcel crosswalk is rebuilt by hand from the county's full
 roll when that changes (`platform/RUN.md`), not weekly.
 
+## County deed records
+
+The county clerks' bulk deliveries (each county's recording index and document images, mailed
+back on a drive) go into one store on the host, `ACRE_DEEDS` in `deploy/.env`. Each delivery
+lands as `$ACRE_DEEDS/<county>/<label>/` exactly as it came off the drive, with
+`manifest.csv` (every file, its size and date) and `summary.json` (bytes, image and index
+counts, the index files found) beside it.
+
+This is the large part of the system: the indexes are small, but the images run to terabytes.
+Harris alone is about 10 TB, Williamson's delivery needs an 8 TB drive, and most small
+counties need 1–2 TB. Put `ACRE_DEEDS` on its own large disk (a mounted drive array or a NAS
+share), not on the VM's 200 GB system disk. Moving the store later is a copy and a change
+to `.env`. Nothing else names the path.
+
+Mount the clerk's drive on the host, then:
+
+```bash
+DEED_DRIVE=/media/drive docker compose -f deploy/docker-compose.yml --env-file deploy/.env run --rm deeds-import Loving --plan   # size it, copy nothing
+DEED_DRIVE=/media/drive docker compose -f deploy/docker-compose.yml --env-file deploy/.env run --rm deeds-import Loving
+DEED_DRIVE=/media/disc  docker compose -f deploy/docker-compose.yml --env-file deploy/.env run --rm deeds-import Loving --label 2026-11-update
+```
+
+The `deeds-import` service runs only when asked (compose profile `tools`); `up -d` does not
+start it. It mounts the drive read-only and refuses to start if the store's disk cannot take
+the whole delivery plus 2%. A re-run resumes: files already copied are skipped, and a file
+interrupted mid-copy is never left looking complete. On a checkout without Docker the same
+tool runs directly, `python3 platform/deeds/import_drive.py Loving /media/drive`, and stores
+under `cad_local/deeds/` unless `ACRE_DEEDS` says otherwise.
+
 ## Backups
 
 ```bash

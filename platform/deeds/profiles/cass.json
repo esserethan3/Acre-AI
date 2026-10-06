@@ -1,0 +1,22 @@
+{
+  "county": "Cass",
+  "vendor_note": "Five pipe-delimited files, no header row (layout read from the sample delivery, Sept 2026). Columns marked _ are not yet identified.",
+  "documents": {"file": "*DOCUMENT.TXT", "format": "delimited", "delimiter": "|", "header": false,
+    "columns": ["instrument", "_", "recorded", "doc_type", "_", "_", "pages", "volume", "page", "_", "_", "book_type",
+                "instrument_date", "_", "consideration", "_", "_", "_", "_", "_"]},
+  "grantors": {"file": "*GRANTORS.TXT", "format": "delimited", "delimiter": "|", "header": false,
+    "columns": ["instrument", "_", "seq", "last", "first"]},
+  "grantees": {"file": "*GRANTEES.TXT", "format": "delimited", "delimiter": "|", "header": false,
+    "columns": ["instrument", "_", "seq", "last", "first"]},
+  "legals": {"file": "*LEGAL.TXT", "format": "delimited", "delimiter": "|", "header": false,
+    "columns": ["instrument", "_", "seq", "kind", "text"],
+    "kind_column": "kind",
+    "by_kind": {
+      "SUBDIVISION": ["instrument", "_", "seq", "kind", "_", "subdivision", "lot", "block", "_", "_", "_", "_", "text"],
+      "SURVEY": ["instrument", "_", "seq", "kind", "survey", "abstract", "acres", "_", "_", "_", "_", "_", "_", "_", "text"],
+      "FREEFORM": ["instrument", "_", "seq", "kind", "text"]
+    }},
+  "xrefs": {"file": "*CROSSREF.TXT", "format": "delimited", "delimiter": "|", "header": false,
+    "columns": ["instrument", "ref_volume", "ref_page", "_", "ref_instrument", "_", "ref_doc_type", "_"]},
+  "images": {"extensions": [".tif", ".tiff"]}
+}

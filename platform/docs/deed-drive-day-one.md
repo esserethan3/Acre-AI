@@ -45,9 +45,12 @@ About 15 minutes of your time; the copy runs on its own.
 
 ## What happens next
 
-- The sample pack shows which export the county uses. A reader for that format turns its index
-  into the common deed table (instrument, volume/page, recording date, document type, grantor,
-  grantee, legal description, image file).
+- The sample pack shows which export the county uses. A profile for it
+  (`platform/deeds/profiles/<county>.json`, see the README there) maps its files into the common
+  deed tables with `platform/deeds/index_format.py`: documents (instrument, volume/page,
+  recording date, document type and class, consideration, pages, image files), parties (grantor /
+  grantee), legals (subdivision, lot, block, section, township, survey, abstract, acres) and
+  cross-references, with a check report of anything that does not line up.
 - The backup copy is imported into the deed store (`platform/deeds/import_drive.py`, see
   `platform/docs/deploy.md`, "County deed records"), and its images go to the OCR reader
   (`platform/docs/deed-ocr-plan.md`).

@@ -44,6 +44,8 @@ jobs:
         run: python platform/deeds/test_import.py
       - name: Deed-drive inspector suite
         run: python platform/deeds/test_inspect.py
+      - name: Deed-index format suite
+        run: python platform/deeds/test_index_format.py
       - name: Tax-delinquency suite
         run: python platform/delinquency/test_delinquency.py
       - name: Portal suite

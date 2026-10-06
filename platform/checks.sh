@@ -34,6 +34,7 @@ run "map build suite"         python3 platform/bulk/test_tx_map.py
 run "app smoke"               python3 platform/bulk/smoke_app.py
 run "engine regression suite" python3 landbacktest.py
 run "deed-records import suite" python3 platform/deeds/test_import.py
+run "deed-drive inspector suite" python3 platform/deeds/test_inspect.py
 run "tax-delinquency suite"   python3 platform/delinquency/test_delinquency.py
 run "portal suite"            python3 platform/portal/test_portal.py
 run "tenancy suite"           python3 platform/portal/test_tenancy.py

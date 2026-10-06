@@ -87,7 +87,7 @@ counties need 1–2 TB. Put `ACRE_DEEDS` on its own large disk (a mounted drive 
 share), not on the VM's 200 GB system disk. Moving the store later is a copy and a change
 to `.env`. Nothing else names the path.
 
-Mount the clerk's drive on the host, then:
+Before importing, inspect the drive and back it up on the office computer: `platform/docs/deed-drive-day-one.md` (Windows, `platform/deeds/Inspect-County-Drive.bat`). Then mount the backup copy (or the drive) on the host:
 
 ```bash
 DEED_DRIVE=/media/drive docker compose -f deploy/docker-compose.yml --env-file deploy/.env run --rm deeds-import Loving --plan   # size it, copy nothing

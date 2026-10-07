@@ -102,7 +102,8 @@ def parse(text: str) -> dict:
          "slope_max_pct": None, "min_tree_pct": None, "max_tree_pct": None, "pipeline_max_mi": None, "hospital_max_mi": None, "max_land_value": None, "min_school_rating": None, "exclude_etj": False, "require_oz": False, "exclude_nonattainment": False, "exclude_line": False, "exclude_pipelines": False, "exclude_wetlands": False, "exclude_critical_habitat": False, "exclude_edwards": False, "exclude_protected": False, "exclude_city_limits": False, "require_city_or_etj": False, "water_ccn_required": False, "sewer_ccn_required": False,
          "fiber_max_mi": None, "strong_water": False, "min_readiness": None, "counties": [], "bbox": None, "circle": None, "region_label": None,
          "single_owner": False, "min_tenure_years": None, "exclude_recent_buyers": False, "max_price_per_acre": None,
-         "special_appraisal": None, "homestead": None, "structures": None, "understood": [], "ignored": []}
+         "special_appraisal": None, "homestead": None, "structures": None,
+         "strategy": None, "min_strategy_score": None, "strategy_strict": True, "understood": [], "ignored": []}
     # the use
     for key, words in (("data_center", ("data center", "datacenter", "data-center", "hyperscale")), ("industrial", ("industrial", "manufacturing", "plant", "warehouse", "distribution", "logistics", "factory")),
                        ("residential", ("residential", "master-planned", "master planned", "subdivision", "homes", "housing", "community")), ("land", ("investment", "land bank", "hold", "appreciation"))):
@@ -309,6 +310,26 @@ def parse(text: str) -> dict:
                  "paved", "gravel", "deed restriction", "covenant", "survey", "title", "view", "fence", "barn", "irrigat", "crop", "hunting", "lease", "rent", "cap rate", "owner financ", "seller financ"):
         if re.search(r"\b" + re.escape(word), t) and not any(word in u for u in p["understood"]):
             p["ignored"].append(word)
+    # the develop-and-sell-lots strategy and its score (strategyscore.py): a land
+    # developer's question, ranked on the lot-yield engine's score rather than on
+    # readiness. "above 85" is strict — 85.0 does not pass — and "at least" is not.
+    if re.search(r"develop(?:ing)?\s*(?:and|&)\s*sell(?:ing)?\s*(?:the\s*)?lots|lot development|subdivide and sell|sell(?:ing)? lots|develop[- ]and[- ]sell", t):
+        p["strategy"] = "develop_and_sell_lots"; p["understood"].append("strategy: develop and sell lots (ranked by its score)")
+    m = (re.search(r"(?:score[sd]?|scoring|rated)\s*(?:is\s*|of\s*)?(strictly above|above|over|greater than|more than|higher than|>=|>|at least|no less than|minimum(?: of)?)\s*" + _NUM, t)
+         or re.search(r"(strictly above|above|over|at least|more than)\s*" + _NUM + r"\s*(?:/\s*100\s*)?(?:on the |for |in the )?(?:develop|lot|strategy)", t))
+    if m and (p["strategy"] or re.search(r"develop|lot", t)):
+        p["strategy"] = p["strategy"] or "develop_and_sell_lots"
+        p["min_strategy_score"] = _n(m.group(2))
+        p["strategy_strict"] = m.group(1) not in (">=", "at least", "no less than") and not m.group(1).startswith("minimum")
+        p["understood"].append(f"develop-and-sell-lots score {'above' if p['strategy_strict'] else 'at least'} {p['min_strategy_score']:g}")
+    if p["strategy"]:
+        # The strategy carries its own floodway gate (over half the tract blocks it,
+        # landspec FLOODWAY_DOMINANT), so the search's default quarter-floodway
+        # pre-screen would drop parcels the score would rank. A stated floodway cap
+        # still applies.
+        p["exclude_floodway"] = False
+    if p["strategy"] and not p["use"]:
+        p["use"] = "residential"; p["understood"].append("use: master-planned residential (readiness shown beside the strategy score)")
     p["use_stated"] = bool(p["use"])
     if not p["use"]:
         p["use"] = "industrial"; p["understood"].append("use not stated — screened as industrial")
@@ -328,7 +349,9 @@ def target_of(p: dict) -> dict:
 
 NUMERIC_TERMS = ("acres_min", "acres_max", "transmission_max_mi", "transmission_min_kv", "substation_max_mi", "flood_max_pct", "floodway_max_pct",
                  "interstate_max_mi", "highway_max_mi", "rail_max_mi", "airport_max_mi", "fiber_max_mi", "exit_max_mi",
-                 "slope_max_pct", "min_tenure_years", "max_price_per_acre", "pipeline_max_mi", "hospital_max_mi", "max_land_value", "min_tree_pct", "max_tree_pct")
+                 "slope_max_pct", "min_tenure_years", "max_price_per_acre", "pipeline_max_mi", "hospital_max_mi", "max_land_value", "min_tree_pct", "max_tree_pct",
+                 "min_strategy_score")
+STRATEGIES = {"develop_and_sell_lots": ("score.dsl", "develop-and-sell-lots score")}
 
 
 def _numeric_profile(p: dict) -> dict:
@@ -485,6 +508,16 @@ def terms(p: dict) -> list:
                   f'("parcel.land_value" is null or "parcel.land_value" / nullif("parcel.gross_acres", 0) <= {p["max_price_per_acre"]})',
                   '"parcel.land_value" / nullif("parcel.gross_acres", 0)',
                   f'"parcel.land_value" / nullif("parcel.gross_acres", 0) - {p["max_price_per_acre"]}', "dollars an acre", p["max_price_per_acre"]))
+    if p.get("strategy") in STRATEGIES:
+        # a blocked parcel (public owner, floodway-dominated, a county lot floor) keeps its
+        # score on the page but is not a candidate, whatever the number
+        col, word = STRATEGIES[p["strategy"]]
+        t.append((f"passes the {word.replace(' score', '')} gates", f'coalesce("{col}_gates_passed", false) = true', None))
+    if p.get("strategy") and p.get("min_strategy_score") is not None:
+        col, word = STRATEGIES[p["strategy"]]
+        op = ">" if p.get("strategy_strict", True) else ">="
+        t.append((f'a {word} {"above" if op == ">" else "of at least"} {p["min_strategy_score"]:g}', f'"{col}" {op} {p["min_strategy_score"]}', f'"{col}"',
+                  f'{p["min_strategy_score"]} - coalesce("{col}", 0)', "points", p["min_strategy_score"]))
     if p.get("counties"):
         t.append(("in " + ", ".join(p["counties"][:6]) + (" and others" if len(p["counties"]) > 6 else ""),
                   "county in (" + ",".join("'" + c.replace("'", "''") + "'" for c in p["counties"]) + ")", None))
@@ -531,6 +564,9 @@ def funnel(p: dict, con=None, limit: int = 15000, index_dir: str = INDEX, tier1_
     where = where_sql(p)
     matched = (con.execute(f"select count(*) from parcels where {where}").fetchone() or (0,))[0]
     target = target_of(p)
+    strat = STRATEGIES.get(p.get("strategy") or "")
+    if strat:
+        return _strategy_funnel(p, con, total, where, matched, target, strat, limit, tier1_n)
     order = ('"parcel.grid_hv_m" asc nulls last, "parcel.gross_acres" desc' if target["use"] in ("data_center", "industrial")
              else '"parcel.growth_score" desc nulls last, "parcel.gross_acres" desc')
     cur = con.execute(f"select * from parcels where {where} order by {order} limit {limit}")
@@ -563,6 +599,50 @@ def funnel(p: dict, con=None, limit: int = 15000, index_dir: str = INDEX, tier1_
             "where": where, "note": (f"the hard requirements matched {matched:,} parcels and {limit:,} were read against the readiness engine "
                                     + ("(the closest to transmission first)" if target["use"] in ("data_center", "industrial") else "(the highest growth first)")
                                     + "; tighten the profile to read them all" if matched > limit else None)}
+
+
+def _strategy_funnel(p, con, total, where, matched, target, strat, limit, tier1_n) -> dict:
+    """The funnel for a strategy search: the hard requirements (county, acreage, the
+    strategy score's floor) in SQL, then every match ranked by the strategy score —
+    the same number, band and model version the site page and the memo show, read
+    from the index columns strategyscore.index_fields wrote. Readiness is computed
+    and shown beside it, never used to drop or reorder a row."""
+    col, word = strat
+    cols = {d[0] for d in con.execute("select * from parcels limit 0").description}
+    if col not in cols:
+        return {"profile": p, "target": target, "analysed": total, "matched": 0, "read": 0, "qualified": 0, "tier1": [], "qualified_rows": [],
+                "truncated": False, "where": where, "strategy": p["strategy"],
+                "note": f"this index carries no {word} — rebuild it with build_index.py --strategy-scores"}
+    base = where_sql({**p, "min_strategy_score": None, "strategy": None})
+    unscored = (con.execute(f'select count(*) from parcels where {base} and "{col}" is null').fetchone() or (0,))[0]
+    cur = con.execute(f'select * from parcels where {where} and "{col}" is not null order by "{col}" desc, "parcel.gross_acres" desc limit {limit}')
+    names = [d[0] for d in cur.description]
+    rows = []
+    for row in cur.fetchall():
+        rec = {c: v for c, v in zip(names, row) if v is not None}
+        r = rd.readiness(rec, target)
+        rows.append({"county": rec["county"], "apn": rec["apn"], "lon": rec.get("location.lon"), "lat": rec.get("location.lat"),
+                     "acres": rec.get("parcel.gross_acres"), "strategy_score": rec.get(col),
+                     "strategy_band": [rec.get(col + "_lo"), rec.get(col + "_hi")], "strategy_version": rec.get(col + "_version"),
+                     "strategy_financial": rec.get(col + "_financial"), "strategy_imputed": rec.get(col + "_imputed"),
+                     "strategy_gates_passed": rec.get(col + "_gates_passed"),
+                     "readiness": r["readiness"], "verdict": r["verdict"], "reasons": r["reasons"], "components": r["components"],
+                     "coverage": r["coverage"], "highlights": r["facts"][:6], "penalties": r["penalties"][:4],
+                     "bldg_count": rec.get("parcel.bldg_count"), "bldg_footprint_m2": rec.get("parcel.bldg_footprint_m2")})
+    tier1 = rows[:tier1_n]
+    for i, x in enumerate(rows):
+        x["rank"] = i + 1
+        x["top_pct"] = round(100.0 * (i + 1) / max(total, 1), 4)
+    versions = sorted({x["strategy_version"] for x in rows if x.get("strategy_version")})
+    note = []
+    if unscored:
+        note.append(f"{unscored:,} parcel(s) meet the other requirements but carry no {word} in the index (indexed without --strategy-scores) and are not ranked")
+    if matched > limit:
+        note.append(f"{matched:,} matched and the {limit:,} highest-scoring were read")
+    return {"profile": p, "target": target, "analysed": total, "matched": matched, "read": len(rows), "qualified": len(rows),
+            "tier1": tier1, "qualified_rows": rows[:300], "truncated": matched > limit, "where": where,
+            "strategy": p["strategy"], "strategy_label": word, "strategy_versions": versions, "unscored": unscored,
+            "note": "; ".join(note) or None}
 
 
 def by_county(p: dict, con=None, index_dir: str = INDEX, top: int = 40) -> dict:
@@ -692,6 +772,11 @@ def funnel_text(f: dict) -> str:
     if f.get("note"):
         out.append("note: " + f["note"])
     for x in f["tier1"]:
+        if f.get("strategy"):
+            lo, hi = x["strategy_band"]
+            out.append(f"  {x['rank']:>2}. {x['county']} {x['apn']}  {x['acres'] or 0:,.0f} ac  {f['strategy_label']} {x['strategy_score']:.1f} "
+                       f"(width {lo:.1f}–{hi:.1f}, {x['strategy_version']})  financial {x['strategy_financial'] or '—'}  readiness {x['readiness'] if x['readiness'] is None else round(x['readiness'])}")
+            continue
         out.append(f"  {x['rank']:>2}. {x['county']} {x['apn']}  {x['acres'] or 0:,.0f} ac  readiness {x['readiness']:,.0f}  {x['verdict']}  top {x['top_pct']:.3f}%  — {x['highlights'][0] if x['highlights'] else ''}")
     return "\n".join(out)
 

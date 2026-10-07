@@ -626,6 +626,66 @@ def _evidence_html(site: dict) -> str:
             "The ids match the site page's evidence register.</p><table><tr><th>Id</th><th>Finding</th><th>Status</th><th>Source</th><th>What it is not</th></tr>" + rows + "</table>")
 
 
+STATUS_WORD = {"measured": "measured", "estimated": "estimated", "assumed": "assumed", "unknown": "unknown"}
+
+
+def _whole(v) -> str:
+    return "—" if v is None else f"{v:.0f}"
+
+
+def _dsl(site: dict) -> dict:
+    return ((site.get("strategy_scores") or {}).get("develop_and_sell_lots")) or {}
+
+
+def _strategy_line(site: dict) -> str:
+    d = _dsl(site)
+    if d.get("score") is None:
+        return d.get("why_none") or "not scored"
+    b = d.get("band") or [None, None]
+    return (f"{d['score']:.1f}/100 (confidence width {b[0]:.1f}–{b[1]:.1f}; model {d.get('model_version')})"
+            + ("" if d.get("gates_passed") else " — blocked by a gate"))
+
+
+def _strategy_html(site: dict) -> str:
+    """The develop-and-sell-lots score in full: the same payload the site page shows and the
+    search ranked by — components, deductions, the lot products with their assumptions, and
+    every input that was not measured, labelled measured / estimated / assumed / unknown."""
+    d = _dsl(site)
+    if not d:
+        return ""
+    if d.get("score") is None:
+        return f"<h3>Develop and sell lots</h3><p class=mute>{_esc(d.get('why_none') or 'not scored')}</p>"
+    rows = "".join(
+        f"<tr><th>{_esc(k)}</th><td>{c['weight']:.2f}</td><td>{_whole(c['used'])}"
+        f"{' <i>(imputed — not scored)</i>' if c['imputed'] else ''}</td><td>{c['confidence']:.2f}</td>"
+        f"<td>{_esc('; '.join((c.get('drivers') or [])[:2]))}</td></tr>"
+        for k, c in d["components"].items())
+    lots = d.get("lots") or {}
+    prod = "".join(
+        f"<tr><td>{pr['lot_acres']:g} ac</td><td>{pr['lots']:,}</td><td>{pr['street_row_acres']:,}</td><td>~{pr['sellout_months']:,} (assumed rate)</td>"
+        f"<td>{_money(pr['required_price'])}</td><td>{_money(pr['evidence_low'])}–{_money(pr['evidence_high'])}</td><td>{_esc(pr['verdict'])}</td></tr>"
+        if "lots" in pr else f"<tr><td>{_esc(pr.get('product'))}</td><td colspan=6 class=mute>{_esc(pr.get('skipped') or '')}</td></tr>"
+        for pr in lots.get("products") or [])
+    ev = [e for c in d["components"].values() for e in c.get("evidence") or []]
+    evrows = "".join(f"<tr><td>{_esc(e.get('item'))}</td><td>{_esc('—' if e.get('value') is None else str(e.get('value'))[:60])}</td>"
+                     f"<td>{_esc(STATUS_WORD.get(e.get('status'), e.get('status')))}</td><td>{_esc(e.get('source') or '')}</td><td>{_esc(e.get('treatment') or '')}</td></tr>"
+                     for e in ev)
+    idx = d.get("index") or {}
+    return ("<h3>Develop and sell lots — strategy score</h3>"
+            f"<p><b>{_esc(_strategy_line(site))}</b>. {_esc(d.get('band_formula') or '')}"
+            + (f" The search index carries {idx['score']:.1f} under {_esc(idx.get('model_version'))}." if idx.get("score") is not None else "")
+            + "</p>"
+            + ("<p class=warn>Blocked: " + _esc("; ".join(g["reason"] for g in d.get("blocking") or [])) + "</p>" if not d.get("gates_passed") else "")
+            + f"<table><tr><th>Component</th><th>Weight</th><th>Value used</th><th>Confidence</th><th>Drivers</th></tr>{rows}</table>"
+            + (f"<p>Lot test: <b>{_esc(lots.get('verdict'))}</b>{(' — ' + _esc(lots['why'])) if lots.get('why') else ''}. "
+               f"Net developable {lots.get('net_acres') or 0:,.0f} of {lots.get('gross_acres') or 0:,.0f} gross acres; absorption "
+               f"{lots.get('absorption_months_per_lot')} months a lot ({_esc(lots.get('absorption_source') or '')}).</p>"
+               f"<table><tr><th>Product</th><th>Lots</th><th>Street ROW ac</th><th>Sell-out, months</th><th>Required $/lot</th><th>Asking band</th><th>Verdict</th></tr>{prod}</table>"
+               if lots.get("verdict") else "")
+            + ("<p>Deductions and caveats:</p><ul>" + "".join(f"<li>{_esc(x['component'])}: {_esc(x['text'])}</li>" for x in d.get("deductions") or []) + "</ul>")
+            + f"<details><summary>Every input, measured / estimated / assumed / unknown</summary><table><tr><th>Input</th><th>Value</th><th>Standing</th><th>Source</th><th>Treatment</th></tr>{evrows}</table></details>")
+
+
 def html(site: dict, ws: dict, author: str | None = None, project: dict | None = None, rank=None, top_pct=None, funnel: dict | None = None) -> str:
     o = site["overview"]; s = site["sections"]; t = site["target"]; v = site["verdict"]; r = site["readiness"]
     use = t.get("label") or t.get("use")
@@ -663,8 +723,10 @@ def html(site: dict, ws: dict, author: str | None = None, project: dict | None =
              f"<tr><th>Electric utility</th><td>{_esc(o.get('electric_utility') or '—')}</td></tr>"
              f"<tr><th>Water / sewer CCN</th><td>{_esc(_stamp(o.get('water_ccn'), 'none'))} / {_esc(_stamp(o.get('sewer_ccn'), 'none'))}</td></tr>"
              f"<tr><th>Aquifer / district</th><td>{_esc(_stamp(o.get('aquifer'), 'outside every major aquifer'))} / {_esc(_stamp(o.get('gcd'), 'no groundwater district at the centroid'))}</td></tr>"
-             f"<tr><th>Development score</th><td>{_esc(ds)}</td></tr></table>",
+             f"<tr><th>Industrial development score</th><td>{_esc(ds)}</td></tr>"
+             f"<tr><th>Develop-and-sell-lots score</th><td>{_esc(_strategy_line(site))}</td></tr></table>",
              _aerial_figure(site) + _outline_lines(site) + _changes_html(site),
+             _strategy_html(site),
              "<h2>2 · Ownership</h2><table>"
              f"<tr><th>Owner of record</th><td>{'an entity' if o.get('owner_is_entity') else 'an individual or family' if o.get('owner_is_entity') is not None else 'not read'}"
              f"{' with an out-of-state mailing address' if o.get('owner_out_of_state') else ''}</td></tr>"
@@ -742,6 +804,10 @@ def markdown(site: dict, ws: dict) -> str:
          f"**ACRE SCORE {'—' if site['readiness'] is None else round(site['readiness'])}/100 — {site['verdict']}** · {o.get('acres') or 0:,.1f} acres · target {t.get('label') or t.get('use')}, "
          f"{t.get('load_mw', 0):,.0f} MW, {t.get('water_afy', 0):,.0f} acre-ft/yr", ""]
     L += [f"- {p}" for p in site.get("analysis") or []]
+    if _dsl(site):
+        import strategyscore as _sts
+        L += ["", "## Develop and sell lots — strategy score", ""] + (
+            [f"    {x}" for x in _sts.memo_lines(_dsl(site))] if _dsl(site).get("score") is not None else [f"- {_dsl(site).get('why_none') or 'not scored'}"])
     L += ["", "## What decides this", ""] + ([f"- {DECISIVE_KIND.get(r.get('kind'), r.get('kind'))} — {SECTION_TITLES.get(r.get('component'), r.get('component'))}: {r.get('finding')}" for r in site.get("decisive") or []]
                                            or ["- No finding on record disqualifies this site for the stated target; the verdict follows the weighted score."])
     for k in component_order(site):

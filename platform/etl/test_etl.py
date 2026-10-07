@@ -165,15 +165,19 @@ check(s2d.score_row(SPEC, _wet, "develop_and_sell_lots")["physical"]
 # asymmetry is the point: absent flood means 0.0 (an assumption), absent slope
 # means None (an admission). Pin both so a future tidy-up cannot "consistently"
 # default slope to zero and quietly assert flat ground across the Hill Country.
-_slope_row = row_from_rec("Comal", "S-1", dict(REC, **{"parcel.avg_slope_pct": 21.0}))
-check(_slope_row["avg_slope_pct"] == 21.0, "avg_slope_pct carried into the row")
+# dsl-2: the row's slope is the zonal mean over the polygon (parcel.slope_pct);
+# the relief / sqrt(area) proxy in parcel.avg_slope_pct is not read at all.
+_slope_row = row_from_rec("Comal", "S-1", dict(REC, **{"parcel.slope_pct": 21.0, "parcel.avg_slope_pct": 0.8}))
+check(_slope_row["avg_slope_pct"] == 21.0, "the zonal slope (not the 0.8% relief proxy) is carried into the row")
 check(s2d.build_parcel(_slope_row).avg_slope_pct == 21.0,
-      "avg_slope_pct reaches Parcel (not silently dropped)")
+      "the zonal slope reaches Parcel (not silently dropped)")
+check(row_from_rec("Comal", "S-0", dict(REC, **{"parcel.avg_slope_pct": 0.8}))["avg_slope_pct"] is None,
+      "the relief proxy alone is NOT a slope: with no zonal reading the slope is unmeasured")
 check(s2d.build_parcel(row_from_rec("Comal", "S-2", REC)).avg_slope_pct is None,
       "absent avg_slope_pct stays None — NOT defaulted to flat ground")
 _steep = s2d.score_row(SPEC, _slope_row, "develop_and_sell_lots")
 _flat = s2d.score_row(SPEC, row_from_rec("Comal", "S-3",
-                                         dict(REC, **{"parcel.avg_slope_pct": 2.0})),
+                                         dict(REC, **{"parcel.slope_pct": 2.0})),
                       "develop_and_sell_lots")
 check(_steep["physical"] < _flat["physical"], "steeper ground scores lower on physical")
 
@@ -779,8 +783,11 @@ def _fin(county, **kw):
            road_frontage_ft=60.0, **kw)
     return _sf(c, p, _yb(SPEC, c, p))
 
-flat = _fin("Burnet", land_value=1_800_000, avg_slope_pct=2.0)
-steep = _fin("Burnet", land_value=1_800_000, avg_slope_pct=18.0)
+# dsl-2 tests 10-acre lots on 100 acres (the 5-acre product's sell-out passes
+# the 18-month hold); at $18k/acre both cases sit on the DOES NOT PENCIL floor,
+# so the slope effect is pinned on a cheaper basis.
+flat = _fin("Burnet", land_value=400_000, avg_slope_pct=2.0)
+steep = _fin("Burnet", land_value=400_000, avg_slope_pct=18.0)
 check(steep.value < flat.value,
       f"steeper ground costs more to develop and scores worse ({flat.value:.1f} -> {steep.value:.1f})")
 
@@ -862,6 +869,20 @@ check(rg.owner_occupied(False, "4615 BUNNY RUN", None) is None,
       "no situs address -> occupancy unknown, not assumed")
 check(rg.owner_occupied(None, None, "900 CR 200") is None, "no mailing address -> unknown")
 check(len(_rec["rings"][0]) == 5, "parcel polygon survives as rings for the deep pass")
+# One property id drawn as several features is one parcel: acres add, value does not.
+_pa = {"parcel.gross_acres": 1683.4, "location.lat": 30.0, "location.lon": -98.0, "parcel.land_value": 24165600.0,
+       "rings": [[[0, 0], [1, 0], [1, 1], [0, 0]]], "_owner": "HIGHLAND MANAGEMENT INC"}
+_pb = {"parcel.gross_acres": 733.2, "location.lat": 30.1, "location.lon": -98.1, "parcel.land_value": 24165600.0,
+       "rings": [[[2, 2], [3, 2], [3, 3], [2, 2]]], "_owner": "HIGHLAND MANAGEMENT INC"}
+_m = rg.merge_parts(_pa, _pb)
+check(abs(_m["parcel.gross_acres"] - 2416.6) < 0.01 and _m["parcel.pieces"] == 2 and len(_m["parcel.part_rings"]) == 1,
+      "pieces of one parcel merge: acres summed, every piece kept")
+check(_m["parcel.land_value"] == 24165600.0, "the account's assessed value is not multiplied by its piece count")
+check(_m["rings"] == _pa["rings"] and 30.0 < _m["location.lat"] < 30.1, "the larger piece is the ring list; the centroid is acre-weighted")
+_mp = {"type": "MultiPolygon", "coordinates": [[[[0, 0], [0.001, 0], [0.001, 0.001], [0, 0]]],
+                                               [[[1, 1], [1.02, 1], [1.02, 1.02], [1, 1]]]]}
+check(rg.rings_of(_mp)[0][1] == [1.02, 1] and len(rg.parts_of(_mp)) == 1,
+      "a multipolygon's largest piece is chosen by AREA, the rest kept as parts")
 
 # Tenure is the field that replaces a constant, so pin its arithmetic.
 check(rg.tenure_years("2011-06-01", today="2026-08-09") == 15.2, "tenure measured from transfer date")

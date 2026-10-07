@@ -74,6 +74,7 @@ import heritage                                                           # noqa
 import sdrwell                                                             # noqa: E402
 from personas import fits, fit_line                                       # noqa: E402
 import industrialscore as isc                                             # noqa: E402
+import strategyscore as sts                                              # noqa: E402
 from pricecard import price_card, load_market, market_path                # noqa: E402
 import values                                                             # noqa: E402
 import incentives                                                         # noqa: E402
@@ -733,6 +734,22 @@ SECTION_LINES = {
 }
 
 
+def strategy_payload(county: str, apn: str, rec: dict) -> dict:
+    """The develop-and-sell-lots payload for one index row, with the index's own copy of the
+    score beside it: they are the same function on the same row, so a difference means the
+    index was built before the record changed (or under another model version) and says so."""
+    try:
+        d = sts.develop_lots(county, apn, rec)
+    except Exception as e:                       # noqa: BLE001 — shown, not hidden
+        return {"strategy": sts.STRATEGY, "label": sts.LABEL, "score": None, "why_none": f"{type(e).__name__}: {e}"}
+    idx, ver = rec.get("score.dsl"), rec.get("score.dsl_version")
+    d["index"] = {"score": idx, "model_version": ver,
+                  "agrees": None if idx is None else (abs(float(idx) - float(d["score"] or 0)) < 0.05 and ver == d["model_version"]),
+                  "note": ("this county's index carries no develop-and-sell-lots score (built without --strategy-scores); the search cannot rank on it"
+                           if idx is None else None)}
+    return d
+
+
 def site_payload(county: str, apn: str, target: dict, ws_id: int | None = None) -> dict:
     await_stores()
     rec = index_row(county, apn)
@@ -747,6 +764,7 @@ def site_payload(county: str, apn: str, target: dict, ws_id: int | None = None) 
     ft = fits(rec)
     sc = isc.score(rec)
     cd = isc.card(rec, sc)
+    dsl = strategy_payload(county, apn, rec)
     market, bands = _market(county)
     ac = rec.get("parcel.gross_acres")
     mk = _market_for(ws_id, county, apn, market.get(apn) or {})
@@ -788,7 +806,12 @@ def site_payload(county: str, apn: str, target: dict, ws_id: int | None = None) 
            "decisive": r.get("decisive") or [], "order": r.get("order") or [],
            "overview": overview, "sections": sections, "lines": lines,
            "fits": [{"key": k, **v, "line": fit_line(v)} for k, v in ft.items()],
-           "development_score": {"score": sc.get("score"), "band": sc.get("band"), "confidence": sc.get("confidence"), "why_none": sc.get("why_none"), "subscores": subs},
+           "development_score": {"kind": "industrial", "label": "Industrial development score", "score": sc.get("score"), "band": sc.get("band"),
+                                 "confidence": sc.get("confidence"), "why_none": sc.get("why_none"), "subscores": subs},
+           # The land-developer strategy score, kept apart from the industrial one above:
+           # strategyscore.develop_lots on this same index row — the number the search
+           # ranked by (score.dsl) and the memo prints.
+           "strategy_scores": {sts.STRATEGY: dsl},
            "card": {k: v for k, v in cd.items() if k in ("flood_risk", "terrain", "road_access", "highway_access", "power", "water", "rail", "wetlands",
                                                             "land_cover", "environment", "zoning", "not_measured", "potential_entitled_value")},
            "price": pc, "gates": {"n": len(gates), "unverified": len(unverified), "load_bearing": load_bearing[:12],

@@ -1699,6 +1699,7 @@ SITE_FIELDS = (
     "parcel.tax_suit_evidence", "parcel.tax_delinquency_match", "parcel.tax_delinquency_asof", "parcel.tax_delinquency_checked",
     "parcel.tax_sale_stage", "parcel.tax_sale_asof",
     "parcel.water_ccn", "parcel.water_ccn_no", "parcel.sewer_ccn", "parcel.sewer_ccn_no",
+    "parcel.water_ccn_share", "parcel.sewer_ccn_share",   # share of the polygon inside the service area (ccn_bulk --share)
     "parcel.highway_m", "parcel.highway_class", "parcel.highway_name", "parcel.interstate_m",
     "parcel.interchange_m", "parcel.interchange",
     "parcel.road_checked_m", "parcel.nearest_road_m", "parcel.nearest_road", "parcel.nearest_road_sys",
@@ -1711,6 +1712,9 @@ SITE_FIELDS = (
     "parcel.bldg_checked_m", "parcel.bldg_count", "parcel.bldg_footprint_m2", "parcel.bldg_largest_m2",
     "parcel.bldg_nearest_m", "parcel.bldg_source",
     "parcel.elev_m", "parcel.dem_slope_pct", "parcel.dem_slope_p90_pct", "parcel.relief_m", "parcel.dem_res_m", "parcel.avg_slope_pct",
+    # zonal_slope_bulk: the slope summarised over the parcel's own polygon — the engine's slope input since dsl-2
+    "parcel.slope_pct", "parcel.slope_p90_pct", "parcel.slope_over8_share", "parcel.slope_over15_share",
+    "parcel.slope_cells", "parcel.slope_coverage", "parcel.slope_res_m", "parcel.slope_method",
     "parcel.fuel_model", "parcel.fuel_group", "parcel.burnable_pct", "parcel.high_fuel_pct",
     "parcel.hospital", "parcel.hospital_m", "parcel.fire_station", "parcel.fire_station_m",
     "parcel.school", "parcel.school_m", "parcel.cemetery", "parcel.cemetery_m",
@@ -1759,7 +1763,12 @@ SITE_FIELDS = (
     "parcel.rock_formation", "parcel.rock_unit_cd", "parcel.rock_period", "parcel.lithology",
     "parcel.lithology_class", "parcel.fault_m", "parcel.collapse_structure",
     "parcel.flood_zones_checked", "parcel.floodway_fraction", "parcel.flood_500yr_fraction",
-    "parcel.flood_ve_fraction",
+    "parcel.flood_ve_fraction", "parcel.sfha_source",
+    # outline_bulk: measured on the parcel's own outline. Frontage is written only
+    # when positive (a zero is a road-layer gap, see frontage_bulk); it is the
+    # engine's road_frontage_ft input through the site document.
+    "parcel.road_frontage_ft", "parcel.outline_gross_acres", "parcel.outline_net_developable_acres",
+    "parcel.outline_slope_mean_pct", "parcel.outline_frontage_m", "parcel.outline_measured",
     "parcel.opportunity_zone", "parcel.nonattainment", "parcel.electric_utility",
     "parcel.electric_utility_type", "parcel.protected_area", "parcel.protected_area_kind",
     "parcel.protected_area_type", "parcel.protected_area_m",

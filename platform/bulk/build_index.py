@@ -58,6 +58,7 @@ from __future__ import annotations
 import argparse, hashlib, json, os, re, sys, time
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
 import cadio                                                       # noqa: E402
 
 INDEX = os.path.join(ROOT, "cad_local", "index")
@@ -189,7 +190,20 @@ BOOL_NAMES = {"ownership.owner_is_entity", "ownership.owner_out_of_state", "parc
               # The wildfire pass's measured-absence marker.
               "parcel.whp_checked"}
 KEEP_TOP = ("location.lon", "location.lat", "ownership.owner_is_entity", "ownership.owner_out_of_state", "ownership.tenure_years",
-            "ownership.tenure_min_years", "ownership.tenure_max_years", "ownership.tenure_basis", "ownership.tenure_checked")
+            "ownership.tenure_min_years", "ownership.tenure_max_years", "ownership.tenure_basis", "ownership.tenure_checked",
+            # The develop-and-sell-lots inputs that are flags derived from the
+            # licensed owner fields, never the fields themselves (strategyscore.flags),
+            # so the index copy of a parcel scores exactly as the county record does.
+            "ownership.owner_occupied", "ownership.owner_public", "ownership.owner_on_record")
+
+# The develop-and-sell-lots score, written by --strategy-scores from
+# strategyscore.develop_lots: the number the site page and the memo show, so the
+# search can filter and rank on it. Null where the county was indexed without it.
+import strategyscore as _ss                                         # noqa: E402
+STRATEGY_FIELDS = _ss.INDEX_FIELDS
+BOOL_NAMES |= {"ownership.owner_occupied", "ownership.owner_public", "ownership.owner_on_record",
+               "parcel.over_trinity_or_edwards", "parcel.over_edwards_recharge", "score.dsl_gates_passed"}
+NUMERIC_NAMES |= {"score.dsl", "score.dsl_lo", "score.dsl_hi", "score.dsl_unknowns"}
 
 
 def kind(field: str) -> str:
@@ -234,7 +248,7 @@ def _str(v):
 def field_set() -> list:
     """Every parcel.* field the dictionary knows, plus the kept top-level ones —
     the schema is the union so every county's file has the same columns."""
-    fields = set(KEEP_TOP)
+    fields = set(KEEP_TOP) | set(STRATEGY_FIELDS) | set(_ss.FLAG_FIELDS)
     try:
         with open(os.path.join(ROOT, "platform", "docs", "site-fields.md"), encoding="utf-8") as fh:
             fields |= set(re.findall(r"`(parcel\.[a-z0-9_]+)`", fh.read()))
@@ -384,7 +398,7 @@ from slope_bulk import FIELDS as _SLOPE                           # noqa: E402
 ACREAGE_WINDOWED: tuple[str, ...] = tuple(sorted(set(_BLDG) | set(_FUEL) | set(_COVER) | set(_SLOPE)))
 
 
-def build_county(path: str, fields: list, out_dir: str = INDEX) -> dict:
+def build_county(path: str, fields: list, out_dir: str = INDEX, strategy_scores: bool = False) -> dict:
     import pyarrow as pa, pyarrow.parquet as pq
     county = os.path.basename(path).split(".")[0]
     os.makedirs(out_dir, exist_ok=True)
@@ -395,6 +409,7 @@ def build_county(path: str, fields: list, out_dir: str = INDEX) -> dict:
     dest = os.path.join(out_dir, f"{county}.parquet"); tmp = dest + ".tmp"
     writer = pq.ParquetWriter(tmp, schema, compression="zstd")
     cols: dict = {f: [] for f in fields}; apns: list = []; n = 0; bad = 0; refused = 0; quarantined = 0
+    scored = 0; score_errors: dict = {}
     def flush():
         table = pa.table({"county": pa.array([county] * len(apns), pa.string()), "apn": pa.array(apns, pa.string()),
                           **{f: pa.array(cols[f], schema.field(f).type) for f in fields}}, schema=schema)
@@ -435,6 +450,17 @@ def build_county(path: str, fields: list, out_dir: str = INDEX) -> dict:
                     if wf in rec:
                         rec[wf] = None
                 refused += 1
+        if strategy_scores:
+            # The derived flags always; the score only for a parcel whose acreage
+            # stood (an acreage refused above leaves the score null, not guessed).
+            rec = {**rec, **_ss.flags(rec)}
+            if _num(rec.get("parcel.gross_acres")):
+                try:
+                    rec.update(_ss.index_fields(_ss.develop_lots(county, str(apn), rec)))
+                    scored += 1
+                except Exception as e:                              # noqa: BLE001 — counted and reported, never silent
+                    k = type(e).__name__
+                    score_errors[k] = score_errors.get(k, 0) + 1
         apns.append(str(apn))
         for f in fields:
             cols[f].append(conv[f](rec.get(f)))
@@ -451,6 +477,9 @@ def build_county(path: str, fields: list, out_dir: str = INDEX) -> dict:
         out["acreage_refused"] = refused       # said out loud, never silently dropped
     if quarantined:
         out["quarantined"] = quarantined       # likewise: absent from the index, not from the record
+    if strategy_scores:
+        out["strategy_scores"] = {"strategy": _ss.STRATEGY, "scored": scored, "errors": score_errors,
+                                  "model_version": __import__("landscore").MODEL_VERSION}
     return out
 
 
@@ -493,6 +522,8 @@ def main() -> None:
     ap.add_argument("--stale", action="store_true", help="rebuild the counties whose file is newer than its index entry (and any not indexed)")
     ap.add_argument("--workers", type=int, default=2); ap.add_argument("--redo", action="store_true", help="rebuild counties already indexed")
     ap.add_argument("--cad-dir", default=os.path.join(ROOT, "cad_local"))
+    ap.add_argument("--strategy-scores", action="store_true",
+                    help="also score every parcel for develop-and-sell-lots (strategyscore.py) into the score.dsl* columns; ~15 ms a parcel")
     a = ap.parse_args()
     meta = load_meta()
     if a.status:
@@ -533,12 +564,13 @@ def main() -> None:
     from concurrent.futures import ProcessPoolExecutor
     t0 = time.time()
     with ProcessPoolExecutor(max_workers=max(1, a.workers)) as ex:
-        for r in ex.map(build_county, paths, [fields] * len(paths)):
+        for r in ex.map(build_county, paths, [fields] * len(paths), [INDEX] * len(paths), [a.strategy_scores] * len(paths)):
             meta.setdefault("counties", {})[r["county"]] = r
             meta["fields"] = fields; meta["schema"] = schema
             meta["type_rule"] = "build_index.kind: STRING_NAMES, then BOOL_NAMES, then NUMERIC_NAMES/NUMERIC_SUFFIX"
             save_meta(meta)
-            print(f"{r['county']:<14} {r['rows']:>9,} rows  {r['bytes'] / 1e6:>7.1f} MB  {time.strftime('%H:%M')}", flush=True)
+            print(f"{r['county']:<14} {r['rows']:>9,} rows  {r['bytes'] / 1e6:>7.1f} MB  {time.strftime('%H:%M')}"
+                  + (f"  develop-and-sell-lots scored {r['strategy_scores']['scored']:,} (errors {r['strategy_scores']['errors'] or 0})" if r.get("strategy_scores") else ""), flush=True)
     done = meta["counties"]
     print(f"{len(done)} counties indexed, {sum(v['rows'] for v in done.values()):,} rows, {sum(v['bytes'] for v in done.values()) / 1e9:.2f} GB  {time.time() - t0:.0f}s")
 

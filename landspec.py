@@ -241,6 +241,12 @@ class Ownership:
     # gate, which is a question about whether the parcel can be bought at all,
     # not about how attractive it is.
     owner_name: str | None = None
+    # The same two facts as flags, for a reader that may not carry the name:
+    # the portal index keeps no owner names (license), so it carries what the
+    # gates need from one — does PUBLIC_OWNER match it, and is there a name at
+    # all. None defers to owner_name. strategyscore.flags() derives both.
+    owner_public: bool | None = None
+    owner_on_record: bool | None = None
     tenure_years: float | None = None
     owner_occupied: bool | None = None
     owner_out_of_state: bool | None = None
@@ -277,7 +283,24 @@ class Parcel:
     # Not 0.0 by default like sfha_fraction: a floodway is a building ban
     # (44 CFR 60.3(d)), and silence must not read as "none".
     floodway_fraction: float | None = None
-    avg_slope_pct: float | None = None      # box relief from a DEM; drives the terrain deduction
+    # Mean slope of the ground inside the parcel, per cent. Since model dsl-2
+    # this is the zonal 3DEP mean over the polygon (zonal_slope_bulk); the old
+    # relief / sqrt(area) grade is no longer read. None = not measured.
+    avg_slope_pct: float | None = None
+    slope_over15_share: float | None = None   # share of the parcel's cells steeper than 15%
+    slope_method: str | None = None           # how avg_slope_pct was measured, said on every reading
+    # False when FEMA has not mapped the parcel: sfha_fraction is then 0.0 by
+    # default but is NOT a measurement of no floodplain.
+    flood_measured: bool = True
+    # PUC CCN evidence, beyond the strategy it implies: the certificate holder
+    # and the share of the parcel's polygon inside its service area (None when
+    # only the centroid was tested).
+    water_ccn_name: str | None = None
+    water_ccn_share: float | None = None
+    sewer_ccn_name: str | None = None
+    # SSURGO septic absorption rating of the map unit at the parcel's centroid
+    # (soil_bulk): "Very limited" | "Somewhat limited" | "Not limited". None = not read.
+    septic_suitability: str | None = None
     water_frontage_ft: float | None = None  # shoreline frontage on a lake/river; premium driver
     # None means NOT MEASURED, and the distinction is the whole point:
     # frontage_bulk leaves zero frontage ABSENT because it cannot tell a
@@ -637,9 +660,10 @@ def run_gates(spec: dict, county: dict, parcel: Parcel) -> list[GateResult]:
     # do not have does NOT, because "no owner recorded" is a data gap and
     # gating on it would silently delete parcels for a missing field.
     owner = parcel.ownership.owner_name
-    pub = bool(owner) and bool(PUBLIC_OWNER.search(str(owner)))
+    pub = (parcel.ownership.owner_public if parcel.ownership.owner_public is not None
+           else bool(owner) and bool(PUBLIC_OWNER.search(str(owner))))
     out.append(GateResult("PUBLICLY_OWNED", not pub,
-                          "" if not pub else f"public owner: {owner}", curable=False))
+                          "" if not pub else f"public owner: {owner or 'per the roll (name not indexed)'}", curable=False))
 
     # --- universal: the record is a stub --------------------------------------
     # A parcel row carrying neither an owner of record nor an assessed land value
@@ -656,7 +680,7 @@ def run_gates(spec: dict, county: dict, parcel: Parcel) -> list[GateResult]:
     # Refuse rather than guess. Curable, because this is a data gap: a better
     # county export makes these parcels scorable, and nothing about the land has
     # changed.
-    has_data = bool(owner) or bool(parcel.land_value)
+    has_data = bool(owner) or bool(parcel.ownership.owner_on_record) or bool(parcel.land_value)
     out.append(GateResult("NO_ATTRIBUTE_DATA", has_data,
                           "" if has_data else "no owner and no land value on record",
                           curable=True))

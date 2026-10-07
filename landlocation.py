@@ -42,7 +42,12 @@ from landspec import attenuate
 # (lat, lon, relative employment weight). Coordinates are real. Weights are
 # ESTIMATES pending LEHD LODES. Austin CBD normalised to 100.
 
-JOB_CENTERS: dict[str, tuple[float, float, float]] = {
+# dsl-1's hand-picked list, kept as the baseline the dsl-2 change is measured
+# against. It had no inclusion rule: Marble Falls (weight 10) and Kerrville
+# were in, while Killeen (30,658 LODES jobs), Temple (53,845) and Waco (89,032)
+# were not — so a north Burnet parcel 22 km from Killeen scored as though its
+# nearest employment were Austin, 115 minutes away.
+JOB_CENTERS_DSL1: dict[str, tuple[float, float, float]] =  {
     "Austin CBD":            (30.2672, -97.7431, 100.0),
     "North Austin / Domain": (30.4013, -97.7259,  72.0),
     "Tesla Giga Texas":      (30.2237, -97.6183,  30.0),
@@ -59,6 +64,77 @@ JOB_CENTERS: dict[str, tuple[float, float, float]] = {
     "Fredericksburg":        (30.2752, -98.8720,  11.0),
     "Kerrville":             (30.0474, -99.1403,  13.0),
 }
+
+
+# dsl-2: ONE RULE. Every Texas Census place with at least JOB_CENTER_MIN_JOBS
+# LODES 2022 workplace jobs whose job-weighted centroid lies within
+# JOB_CENTER_RADIUS_MI straight-line miles of a county this model covers
+# (TERRAIN_FRICTION's counties). Weight = the place's jobs relative to Austin's,
+# x 100 — the same "Austin = 100" scale as before, now from a published count
+# instead of an estimate. data/market/lodes_place_jobs_2022.json is the source.
+#
+# The floor is the data file's own (5,000), not a choice made here. A gravity
+# model should hold all the employment it can see; a first cut at 15,000 left
+# out Marble Falls (6,996 jobs), Burnet County's own job centre and one the
+# dsl-1 list carried, while keeping Killeen and Temple. On Burnet's 159
+# candidates the floor moves median accessibility from 3.8 to 4.2 on the LINEAR
+# gravity scale (the score's log scale magnifies that, which is why the major-
+# centre rule below is separate). The dsl-1 -> dsl-2 drop in location (median
+# 39.1 -> 34.2 there) comes from the weights: dsl-1's estimates gave Round Rock
+# 34, Cedar Park 22 and Georgetown 20 where the published counts give 9.7, 3.4
+# and 3.6, and from Marble Falls no longer counting as a major centre.
+JOB_CENTER_MIN_JOBS = 5_000
+# A "major employment center" for the proximity modifier in score_location_full
+# (+6 within 25 minutes, -8 beyond 75) is a place with at least this many jobs.
+# The gravity sum above weighs every centre by its jobs, so a 7,000-job town
+# counts for what it is; the modifier is a yes/no about a MAJOR centre, and
+# letting the nearest town of any size answer it gave a Marble Falls parcel the
+# same +6 as one 20 minutes from Round Rock. dsl-1 had the same defect through
+# its hand list.
+MAJOR_CENTER_MIN_JOBS = 15_000
+JOB_CENTER_RADIUS_MI = 100.0
+_COUNTY_CENTROIDS = {          # county seats, for the radius test only
+    "Travis": (30.2672, -97.7431), "Hays": (29.8833, -97.9414), "Comal": (29.7030, -98.1245),
+    "Kendall": (29.7947, -98.7320), "Blanco": (30.0980, -98.4214), "Gillespie": (30.2752, -98.8720),
+    "Bandera": (29.7266, -99.0737), "Real": (29.7280, -99.7620), "Burnet": (30.7582, -98.2283),
+    "Medina": (29.3546, -99.1392), "Atascosa": (28.9128, -98.5476), "Guadalupe": (29.5688, -97.9647),
+    "Williamson": (30.6333, -97.6772),
+}
+
+
+def _job_centers_from_lodes() -> dict[str, tuple[float, float, float]]:
+    import json, os
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "market", "lodes_place_jobs_2022.json")
+    try:
+        places = json.load(open(path))["places"]
+    except (OSError, ValueError, KeyError):
+        return dict(JOB_CENTERS_DSL1)          # the data file is part of the repo; this is a guard, not a mode
+    austin = next((p["jobs"] for p in places.values() if p["name"].startswith("Austin city")), None) or 1
+    out = {}
+    for p in places.values():
+        if p["jobs"] < JOB_CENTER_MIN_JOBS:
+            continue
+        near = min(_hav(p["lat"], p["lon"], la, lo) for la, lo in _COUNTY_CENTROIDS.values())
+        if near <= JOB_CENTER_RADIUS_MI:
+            name = p["name"].replace(" city, TX", "").replace(", TX", "")
+            out[f"{name} ({p['jobs']:,} jobs)"] = (p["lat"], p["lon"], round(100.0 * p["jobs"] / austin, 2))
+            if p["jobs"] >= MAJOR_CENTER_MIN_JOBS:
+                MAJOR_CENTERS.add(f"{name} ({p['jobs']:,} jobs)")
+    return out
+
+
+MAJOR_CENTERS: set = set()
+
+
+def _hav(a_lat, a_lon, b_lat, b_lon) -> float:
+    R = 3958.8
+    p1, p2 = math.radians(a_lat), math.radians(b_lat)
+    h = (math.sin(math.radians(b_lat - a_lat) / 2) ** 2
+         + math.cos(p1) * math.cos(p2) * math.sin(math.radians(b_lon - a_lon) / 2) ** 2)
+    return 2 * R * math.asin(math.sqrt(h))
+
+
+JOB_CENTERS: dict[str, tuple[float, float, float]] = _job_centers_from_lodes()
 
 # Ratio of actual road distance to straight-line, by county. Hill Country
 # terrain, river crossings and limited crossing points push this well above the
@@ -194,7 +270,7 @@ def score_location_full(county: dict, loc: LocationInputs):
         minutes = estimate_minutes(name, loc.lat, loc.lon)
         conf = attenuate(conf, 0.62)
         f = TERRAIN_FRICTION.get(name, DEFAULT_FRICTION)
-        pens.append(f"drive times ESTIMATED (haversine x {f} terrain friction), not routed")
+        pens.append(f"drive times ESTIMATED: straight-line miles × {f} terrain friction at {EFFECTIVE_MPH:g} mph — not routed")
     else:
         return (None, [], ["no coordinates and no isochrones — location undeterminable"], 0.0)
 
@@ -219,11 +295,13 @@ def score_location_full(county: dict, loc: LocationInputs):
     # modifier meaningful, and never pins.
     delta = 0.0
 
-    best = min(minutes.values())
+    major = {k: v for k, v in minutes.items() if not MAJOR_CENTERS or k in MAJOR_CENTERS} or minutes
+    best_name = min(major, key=major.get)
+    best = major[best_name]
     if best <= 25:
-        delta += 6; drivers.append(f"{best:.0f} min to a major employment center")
+        delta += 6; drivers.append(f"{best:.0f} min to a major employment center ({best_name}, {MAJOR_CENTER_MIN_JOBS:,}+ jobs)")
     elif best >= 75:
-        delta -= 8; pens.append(f"nearest employment center {best:.0f} min away")
+        delta -= 8; pens.append(f"nearest major employment center ({MAJOR_CENTER_MIN_JOBS:,}+ jobs) is {best_name}, {best:.0f} min away")
 
     if loc.school_rating:
         pts = SCHOOL_POINTS.get(loc.school_rating.upper()[:1], 0)

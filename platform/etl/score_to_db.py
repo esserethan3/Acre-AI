@@ -101,11 +101,14 @@ def _f(v):
 def build_parcel(row: dict) -> Parcel:
     from load_cad_local import site_of, water_strategy_for
     site = site_of(row)
+    sfha = row.get("sfha_fraction")
     own = Ownership(
         # Feeds the PUBLICLY_OWNED gate. The row has carried this since the
         # first loader; Ownership had nowhere to put it, so the engine scored
         # parks and city halls as acquisition targets.
         owner_name=row.get("owner_name"),
+        owner_public=row.get("owner_public"),
+        owner_on_record=row.get("owner_on_record"),
         owner_out_of_state=row.get("owner_out_of_state"),
         owner_is_entity=row.get("owner_is_entity"),
         owner_occupied=row.get("owner_occupied"),
@@ -134,7 +137,11 @@ def build_parcel(row: dict) -> Parcel:
                   # covered — but that default is optimistic, not neutral: it
                   # scores an unmeasured parcel as flood-free. Filling this
                   # column is what turns that assumption into a measurement.
-                  sfha_fraction=_f(row.get("sfha_fraction")) or 0.0,
+                  sfha_fraction=_f(sfha) or 0.0,
+                  # dsl-2: a parcel FEMA has not mapped keeps sfha 0.0 for the
+                  # arithmetic but is marked unmeasured, so nothing reads the
+                  # default as "no floodplain" (5,405 Burnet parcels).
+                  flood_measured=sfha is not None,
                   # From the site document (floodzones_bulk); None where the
                   # pass has not run, and None passes the gate honestly.
                   floodway_fraction=(_f(site.get("floodway_fraction")) if site.get("flood_zones_checked") else None),
@@ -144,7 +151,17 @@ def build_parcel(row: dict) -> Parcel:
                   # and attenuates confidence. Defaulting slope to 0 would
                   # silently assert flat ground on unsampled parcels, which in
                   # the Hill Country is the least safe assumption available.
+                  # dsl-2: the zonal slope over the polygon (zonal_slope_bulk),
+                  # carried in the avg_slope_pct column by record_to_row. The
+                  # relief / sqrt(area) proxy is no longer read anywhere here.
                   avg_slope_pct=_f(row.get("avg_slope_pct")),
+                  slope_over15_share=_f(site.get("slope_over15_share")),
+                  slope_method=site.get("slope_method"),
+                  water_ccn_name=(site.get("water_ccn") if site.get("water_ccn") not in (None, "NONE") else None),
+                  water_ccn_share=_f(site.get("water_ccn_share")),
+                  sewer_ccn_name=(site.get("sewer_ccn") if site.get("sewer_ccn") not in (None, "NONE") else None),
+                  septic_suitability=site.get("septic_suitability"),
+                  road_frontage_ft=_f(site.get("road_frontage_ft")),
                   # WHERE the parcel sits, from the jurisdiction polygons. Both
                   # default False in Parcel, and defaulting them here is not
                   # neutral: Travis's 5-acre well floor keys on
@@ -175,6 +192,7 @@ def score_row(spec: dict, row: dict, strategy: str) -> dict:
     lo, hi = (r["band"] or (None, None))
     acq = subs["acquisition"]
     return {
+        "model_version": r.get("model_version"),
         "apn": row["apn"], "strategy": strategy, "score": r["score"],
         "band_lo": lo, "band_hi": hi, "gates_passed": r["gates_passed"],
         "conduct": getattr(acq, "conduct", "STANDARD"), "provisional": provisional,

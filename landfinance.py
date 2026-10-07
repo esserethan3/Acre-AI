@@ -31,6 +31,7 @@ acquisition task in this project.
 """
 
 from __future__ import annotations
+import math
 from dataclasses import dataclass
 
 from landcost import SiteConditions, cost_stack
@@ -140,6 +141,127 @@ def analyse(county: dict, site: SiteConditions, terms: DealTerms) -> dict:
         "confidence": conf,
         "notes": notes,
     }
+
+
+# ---------------------------------------------------------------------------
+# dsl-2: the development test, on the land that can be developed, in the lot
+# product the price evidence describes, over the time it would take to sell.
+#
+# What analyse() above got wrong for a large tract, measured on Burnet:
+#   * lots = gross acres / the legal minimum lot. A 3,868-acre ranch became
+#     3,868 one-acre lots, with no floodplain, steep ground or streets taken out.
+#   * the price test compared that ONE-acre lot's required price with Burnet's
+#     FIVE-acre-lot asking prices (band_key sends everything under 7.5 ac/lot
+#     to the "5ac" band).
+#   * carry was costed over an 18-month hold while its own absorption estimate
+#     said 6,189 months — and the 0.85 haircut that "corrected" it was a guess.
+#
+# analyse_development fixes the arithmetic it can support and refuses the
+# verdict it cannot:
+#   1. net developable acres = gross less the MEASURED floodplain and ground
+#      over 15%; a constraint that was not measured is not subtracted and is
+#      named as such.
+#   2. the lot product is the one the price evidence is about (5 ac, 10 ac),
+#      and never below the county's legal minimum; streets come out at the
+#      county's right-of-way width over the cost model's own centreline length.
+#   3. the sell-out is lots x ABSORPTION_MONTHS_PER_LOT and carry is costed over
+#      it (landcost.carry_costs reads months_to_buildout).
+#   4. ABSORPTION_MONTHS_PER_LOT has no cited source. Where the sell-out it
+#      implies is longer than the 18-month hold the price evidence and the
+#      margin test describe, the verdict rests on that unsourced number more
+#      than on anything measured, so it is returned as INSUFFICIENTLY
+#      SUPPORTED: every figure is still shown, the score is None, and the
+#      engine imputes its no-evidence prior and widens the band.
+# ---------------------------------------------------------------------------
+
+SUPPORTED_SELLOUT_MONTHS = 18          # the hold the margin test and the asking-price bands describe
+LOT_PRODUCTS = {"5ac": 5.0, "10ac": 10.0}   # the lot size each evidence band is about
+SQFT_PER_ACRE = 43_560.0
+
+
+def analyse_development(county: dict, *, gross_acres: float, land_value: float | None,
+                        net_acres: float, min_lot_ac: float, terrain: str, aquifer: str,
+                        water_source: str, over_edwards_recharge: bool = False) -> dict:
+    """The dsl-2 development test. Returns a dict with `verdict`, `score`
+    (None unless supported), `supported`, the chosen product's figures and
+    every product tried, each with its assumptions."""
+    from landcost import road_geometry
+    bands = LOT_PRICE_EVIDENCE.get(county["name"], {})
+    out = {"net_acres": net_acres, "gross_acres": gross_acres, "products": [],
+           "absorption_months_per_lot": ABSORPTION_MONTHS_PER_LOT,
+           "absorption_source": "model constant, no cited source (rural large-lot estimate)",
+           "supported_sellout_months": SUPPORTED_SELLOUT_MONTHS}
+    if not land_value or gross_acres <= 0:
+        out.update(verdict="NO_LAND_BASIS", score=None, supported=False,
+                   why="no assessed land value — the cost stack has no land basis")
+        return out
+    if not bands:
+        out.update(verdict="NO_PRICE_EVIDENCE", score=None, supported=False,
+                   why=f"no finished-lot price evidence for {county['name']}")
+        return out
+    per_acre = land_value / gross_acres
+    for key, lot_ac in LOT_PRODUCTS.items():
+        if key not in bands:
+            continue
+        if lot_ac < min_lot_ac:
+            out["products"].append({"product": key, "skipped": f"{lot_ac:g}-acre lots are below the legal minimum {min_lot_ac:g} ac"})
+            continue
+        lots0 = int(net_acres // lot_ac)
+        if lots0 < 1:
+            out["products"].append({"product": key, "skipped": f"{net_acres:,.0f} net acres hold no {lot_ac:g}-acre lot"})
+            continue
+        site = SiteConditions(gross_acres=net_acres, lot_count=lots0, terrain=terrain, aquifer=aquifer,
+                              water_source=water_source, over_edwards_recharge=over_edwards_recharge)
+        lf, std = road_geometry(county, site)
+        row_ft = float(std.get("min_row_ft", 60))
+        row_ac = lf * row_ft / SQFT_PER_ACRE
+        lots = int(max(net_acres - row_ac, 0.0) // lot_ac)
+        if lots < 1:
+            out["products"].append({"product": key, "skipped": "no lot remains after the street right-of-way"})
+            continue
+        sellout = lots * ABSORPTION_MONTHS_PER_LOT
+        site = SiteConditions(gross_acres=net_acres, lot_count=lots, terrain=terrain, aquifer=aquifer,
+                              water_source=water_source, over_edwards_recharge=over_edwards_recharge,
+                              months_to_buildout=int(max(SUPPORTED_SELLOUT_MONTHS, round(sellout))))
+        # Land basis is the WHOLE tract's assessed value: the buyer pays for the
+        # floodplain and the hillside too.
+        cs = cost_stack(county, site, per_acre * gross_acres)
+        required = cs["cost_per_lot"] / (1.0 - DealTerms.target_margin - SELLING_COST_PCT)
+        lo, hi, ev_conf, ev_note = bands[key]
+        mid = (lo + hi) / 2.0
+        if required > hi:
+            verdict, score = "DOES NOT PENCIL", 5.0
+        elif required > mid:
+            verdict, score = "TOP OF MARKET REQUIRED", 25.0 + 25.0 * (hi - required) / max(hi - mid, 1.0)
+        else:
+            verdict, score = "PENCILS", 55.0 + 45.0 * min(1.0, (mid - required) / max(mid - lo, 1.0))
+        supported = sellout <= SUPPORTED_SELLOUT_MONTHS
+        out["products"].append({
+            "product": key, "lot_acres": lot_ac, "lots": lots, "street_row_acres": round(row_ac, 1),
+            "row_width_ft": row_ft, "street_centreline_lf": round(lf),
+            "sellout_months": round(sellout), "phases_of_18_months": int(math.ceil(sellout / 18.0)),
+            "cost_per_lot": round(cs["cost_per_lot"]), "carry_total": round(cs["carry"]),
+            "required_price": round(required), "evidence_low": lo, "evidence_high": hi,
+            "evidence_confidence": ev_conf, "evidence_note": ev_note + " — asking prices, not closed sales",
+            "verdict": verdict, "score": round(max(0.0, min(100.0, score)), 1), "supported": supported})
+    tried = [p for p in out["products"] if "lots" in p]
+    if not tried:
+        out.update(verdict="NO_PRODUCT", score=None, supported=False,
+                   why="no lot product with price evidence fits this tract")
+        return out
+    ok = [p for p in tried if p["supported"]]
+    best = max(ok or tried, key=lambda p: p["score"])
+    out["chosen"] = best
+    if ok:
+        out.update(verdict=best["verdict"], score=best["score"], supported=True,
+                   confidence=min(bands[best["product"]][2], 0.75))
+    else:
+        out.update(verdict="INSUFFICIENTLY SUPPORTED", score=None, supported=False,
+                   why=(f"selling {best['lots']:,} {best['lot_acres']:g}-acre lots takes ~{best['sellout_months']:,} months "
+                        f"at the model's unsourced {ABSORPTION_MONTHS_PER_LOT} months per lot — past the "
+                        f"{SUPPORTED_SELLOUT_MONTHS}-month hold the price evidence describes; a market absorption "
+                        f"study is needed before this tract's economics can be scored"))
+    return out
 
 
 def render(r: dict, county_name: str) -> None:

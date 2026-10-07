@@ -78,11 +78,87 @@ def stamp(path: str, ov: Overlays) -> dict:
     return {"parcels": n, "water": w, "sewer": s}
 
 
+
+SHARE_FIELDS = ("parcel.water_ccn_share", "parcel.sewer_ccn_share")
+
+
+def share(path: str, ov: Overlays, min_acres: float = 0.0) -> dict:
+    """Share of each parcel's POLYGON (every piece) inside a bounded water and
+    sewer CCN. The centroid test above answers "which certificate covers the
+    middle of the tract"; on a 2,000-acre ranch that can be a sliver along one
+    side. The engine uses the share to decide whether the tract plats on public
+    water (dsl-2): inside for at least half its area, or not.
+
+        parcel.water_ccn_share  0..1, areal (EPSG:5070), every bounded water CCN
+        parcel.sewer_ccn_share  0..1, the same for sewer
+
+    Written only where the parcel has rings and at least `min_acres`."""
+    import pyproj
+    from shapely.geometry import shape, Polygon
+    from shapely.ops import unary_union, transform as sh_transform
+    from shapely.strtree import STRtree
+    from shapely import make_valid
+    data = cadio.load(path)
+    recs = {apn: r for apn, r in data.items() if isinstance(r, dict) and r.get("rings")
+            and (r.get("parcel.gross_acres") or 0) >= min_acres}
+    st = cadio.read_lite(path, ("location.lon",))[1]
+    if not recs:
+        return {"parcels": 0}
+    to_alb = pyproj.Transformer.from_crs("EPSG:4326", "EPSG:5070", always_xy=True).transform
+    lons = [p[0] for r in recs.values() for p in r["rings"][0]]
+    lats = [p[1] for r in recs.values() for p in r["rings"][0]]
+    bb = (min(lons) - 0.05, min(lats) - 0.05, max(lons) + 0.05, max(lats) + 0.05)
+    layers = {}
+    for kind in ("water", "sewer"):
+        geoms = []
+        for f in ov._layer(f"ccn_{kind}").get("features", []):
+            try:
+                g = shape(f["geometry"])
+            except Exception:
+                continue
+            x0, y0, x1, y1 = g.bounds
+            if x1 < bb[0] or x0 > bb[2] or y1 < bb[1] or y0 > bb[3]:
+                continue
+            g = g if g.is_valid else make_valid(g)
+            geoms.append(sh_transform(to_alb, g))
+        layers[kind] = (STRtree(geoms), geoms)
+    updates = {}
+    for apn, r in recs.items():
+        pieces = [r["rings"]] + list(r.get("parcel.part_rings") or [])
+        polys = []
+        for rings in pieces:
+            try:
+                p = Polygon(rings[0], [h for h in rings[1:] if len(h) >= 4] or None)
+                p = p if p.is_valid else make_valid(p)
+                polys.append(sh_transform(to_alb, p))
+            except Exception:
+                continue
+        if not polys:
+            continue
+        parcel = unary_union(polys)
+        if parcel.area <= 0:
+            continue
+        u = {}
+        for kind, (tree, geoms) in layers.items():
+            idx = tree.query(parcel)
+            if len(idx) == 0:
+                u[f"parcel.{kind}_ccn_share"] = 0.0
+                continue
+            inter = unary_union([geoms[i] for i in idx]).intersection(parcel).area
+            u[f"parcel.{kind}_ccn_share"] = round(min(1.0, inter / parcel.area), 3)
+        updates[apn] = u
+    cadio.stamp(path, updates, st, drop=SHARE_FIELDS if not min_acres else ())
+    w = sum(1 for u in updates.values() if u.get("parcel.water_ccn_share", 0) > 0)
+    return {"parcels": len(updates), "water_any": w,
+            "water_half": sum(1 for u in updates.values() if u.get("parcel.water_ccn_share", 0) >= 0.5)}
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--county")
     ap.add_argument("--all", action="store_true")
     ap.add_argument("--cad-dir", default=os.path.join(ROOT, "cad_local"))
+    ap.add_argument("--share", action="store_true", help="also stamp the share of each polygon inside a water / sewer CCN")
+    ap.add_argument("--share-min-acres", type=float, default=0.0)
     a = ap.parse_args()
     if not a.county and not a.all:
         ap.error("--county NAME or --all")
@@ -103,6 +179,11 @@ def main() -> None:
             tot[k] += r[k]
         print(f"{os.path.basename(p)[:-5]:16s} {r['parcels']:9,d} parcels  water CCN {r['water']:8,d}  "
               f"sewer CCN {r['sewer']:8,d}  ({time.time()-t0:.0f}s)", flush=True)
+        if a.share:
+            t1 = time.time()
+            sh = share(p, ov, a.share_min_acres)
+            print(f"{'':16s} polygon share: {sh.get('parcels', 0):,} parcels  any water CCN {sh.get('water_any', 0):,}  "
+                  f"half or more inside {sh.get('water_half', 0):,}  ({time.time()-t1:.0f}s)", flush=True)
     if len(paths) > 1:
         print(f"TOTAL {tot['parcels']:,} parcels: water CCN {tot['water']:,} ({tot['water']*100/max(tot['parcels'],1):.1f}%), "
               f"sewer CCN {tot['sewer']:,} ({tot['sewer']*100/max(tot['parcels'],1):.1f}%)")

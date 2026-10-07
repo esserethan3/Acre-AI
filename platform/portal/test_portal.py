@@ -62,6 +62,11 @@ def make_index():
     demo = dict(rd.DEMO, **{"location.lon": -97.45, "location.lat": 31.05, "parcel.county": "Bell"})
     bad = dict(demo, **{"parcel.floodway_fraction": 0.7, "parcel.sfha_fraction": 0.9, "parcel.gross_acres": 380.0})
     recs = [("DEMO-1", demo), ("FLOOD-1", bad)]
+    # the develop-and-sell-lots columns, written exactly as build_index --strategy-scores writes them
+    import strategyscore as sts
+    for apn, r in recs:
+        r.update(sts.flags(r))
+        r.update(sts.index_fields(sts.develop_lots("Bell", apn, r)))
     os.makedirs(os.environ["ACRE_INDEX"], exist_ok=True)
     table = pyarrow.table({"county": pyarrow.array(["Bell"] * 2, pyarrow.string()), "apn": pyarrow.array([a for a, _ in recs], pyarrow.string()),
                            **{f: pyarrow.array([conv[f](r.get(f)) for _, r in recs], schema.field(f).type) for f in fields}}, schema=schema)
@@ -293,6 +298,34 @@ def main() -> None:
     check([int(n) for n, _ in _heads] == list(range(1, len(_heads) + 1)) and [t for _, t in _heads][-2:] == ["Next actions", "Evidence register"]
           and [t for _, t in _heads][-5] == "Development budget and residual land value" and "Estimated site basis" in _mh and "Maximum land basis" in _mh,
           f"the memo numbers its {len(_heads)} sections in print order: the budget and the residual, problems, diligence, next actions, then the evidence register")
+    # THE DEVELOP-AND-SELL-LOTS SCORE IS ONE NUMBER. The search ranked on one score, the site page
+    # showed a second (industrial) and the lot-yield score lived only in exports; a developer could
+    # not tell which the shortlist was ranked by. Search, site page and memo now read the same
+    # versioned payload, labelled apart from the industrial score.
+    _dsl = _site_demo["strategy_scores"]["develop_and_sell_lots"]
+    check(_dsl["score"] is not None and _dsl["model_version"].startswith("dsl-2") and _dsl["index"]["agrees"] is True
+          and _site_demo["development_score"]["label"] == "Industrial development score" and _dsl["label"] == "Develop and sell lots"
+          and set(_dsl["components"]) == {"water", "physical", "entitlement", "financial", "location", "acquisition"}
+          and all(e.get("status") in ("measured", "estimated", "assumed", "unknown") for c_ in _dsl["components"].values() for e in c_["evidence"]),
+          f"the site payload carries the develop-and-sell-lots score {_dsl['score']} ({_dsl['model_version']}) apart from the industrial score, agreeing with the index")
+    _fs = c.post("/api/search", json={"text": "develop and sell lots in Bell County, 300 acres or larger"}).json()
+    _fr = next((x for x in _fs["tier1"] if x["apn"] == "DEMO-1"), None)
+    check(_fs.get("strategy") == "develop_and_sell_lots" and _fr is not None and _fr["strategy_score"] == _dsl["score"]
+          and _fr["strategy_band"] == list(_dsl["band"]) and _fr["strategy_version"] == _dsl["model_version"]
+          and all(a["strategy_score"] >= b["strategy_score"] for a, b in zip(_fs["qualified_rows"], _fs["qualified_rows"][1:]))
+          and not any(x["apn"] == "FLOOD-1" for x in _fs["qualified_rows"]),
+          "a strategy search ranks by the same score, band and version the site page shows, and a gate-blocked parcel is not a candidate")
+    _above = c.post("/api/search", json={"text": f"develop and sell lots in Bell County, 300 acres or larger, score above {_dsl['score']}"}).json()
+    _atl = c.post("/api/search", json={"text": f"develop and sell lots in Bell County, 300 acres or larger, score at least {_dsl['score']}"}).json()
+    check(not any(x["apn"] == "DEMO-1" for x in _above["qualified_rows"]) and any(x["apn"] == "DEMO-1" for x in _atl["qualified_rows"]),
+          "'score above N' is strict and 'at least N' is not: a parcel scoring exactly N is excluded by the first and kept by the second")
+    _mdsl = A.memo_mod.markdown(_site_demo, {"name": "Test", "id": 1})
+    check("Develop and sell lots — strategy score" in _mh and f"{_dsl['score']:.1f}/100" in _mh and _dsl["model_version"] in _mh
+          and "Industrial development score" in _mh and f"Develop and sell lots score {_dsl['score']:.1f}" in _mdsl,
+          "the memo (HTML and markdown) prints the same develop-and-sell-lots score and model version as the site page and the search")
+    _js = open(os.path.join(os.path.dirname(A.__file__), "static", "app.js"), encoding="utf-8").read()
+    check('id="dslCard"' in _js and "Industrial development score" in _js and "strategy_score" in _js,
+          "the site page has its own develop-and-sell-lots card and the results table a strategy column, apart from the industrial score")
     _ev = _site_demo.get("evidence") or []
     _ev2 = c.get("/api/site/Bell/DEMO-1").json().get("evidence") or []
     _need = {"id", "claim", "value", "unit", "scope", "publisher", "title", "url", "dates", "locator", "excerpt", "transformations", "status", "conflicts", "freshness", "limitation"}

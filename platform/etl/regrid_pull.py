@@ -199,18 +199,81 @@ def apn_of(props: dict) -> str | None:
     return None
 
 
-def rings_of(geom: dict | None) -> list | None:
-    """GeoJSON Polygon/MultiPolygon -> the ring list landingest expects."""
+def polygons_of(geom: dict | None) -> list:
+    """Every polygon of a GeoJSON Polygon/MultiPolygon, each as its ring list."""
     if not geom:
-        return None
+        return []
     t, c = geom.get("type"), geom.get("coordinates")
     if not c:
-        return None
+        return []
     if t == "Polygon":
-        return c
+        return [c]
     if t == "MultiPolygon":
-        return max(c, key=lambda poly: len(poly[0]) if poly and poly[0] else 0)
-    return None
+        return [p for p in c if p and p[0]]
+    return []
+
+
+def _ring_acres(ring: list) -> float:
+    """Planar area of a lon/lat ring in acres (equirectangular at the ring's
+    latitude): good to well under a percent at county scale, and only used to
+    weight pieces against one another."""
+    import math
+    if not ring or len(ring) < 3:
+        return 0.0
+    lat0 = math.radians(sum(p[1] for p in ring) / len(ring))
+    kx, ky = 111_320.0 * math.cos(lat0), 110_574.0
+    s = 0.0
+    for (x1, y1), (x2, y2) in zip(ring, ring[1:] + ring[:1]):
+        s += (x1 * kx) * (y2 * ky) - (x2 * kx) * (y1 * ky)
+    return abs(s) / 2.0 / 4046.856
+
+
+def rings_of(geom: dict | None) -> list | None:
+    """GeoJSON Polygon/MultiPolygon -> the ring list landingest expects: the
+    LARGEST piece by area (the passes clip to one ring list). Every piece is
+    kept separately in `parts_of` so a pass that can read them all does."""
+    polys = polygons_of(geom)
+    if not polys:
+        return None
+    return max(polys, key=lambda poly: _ring_acres(poly[0]))
+
+
+def parts_of(geom: dict | None) -> list | None:
+    """All pieces beyond the one in `rings`, or None when there is only one."""
+    polys = polygons_of(geom)
+    if len(polys) < 2:
+        return None
+    big = rings_of(geom)
+    return [p for p in polys if p is not big]
+
+
+def merge_parts(a: dict, b: dict) -> dict:
+    """Two features carrying one property id -> one parcel: acres summed, the
+    centroid weighted by acres, the larger piece's rings kept as `rings` and
+    every other piece in `parcel.part_rings`, and any field the pieces disagree
+    on recorded rather than silently picked."""
+    out = dict(a)
+    wa, wb = a.get("parcel.gross_acres") or 0.0, b.get("parcel.gross_acres") or 0.0
+    out["parcel.gross_acres"] = round(wa + wb, 5) if (wa or wb) else None
+    if a.get("location.lat") is not None and b.get("location.lat") is not None and (wa + wb) > 0:
+        out["location.lat"] = (a["location.lat"] * wa + b["location.lat"] * wb) / (wa + wb)
+        out["location.lon"] = (a["location.lon"] * wa + b["location.lon"] * wb) / (wa + wb)
+    big, small = (a, b) if wa >= wb else (b, a)
+    if big.get("rings"):
+        out["rings"] = big["rings"]
+    parts = list(a.get("parcel.part_rings") or []) + list(b.get("parcel.part_rings") or [])
+    if small.get("rings"):
+        parts.append(small["rings"])
+    if parts:
+        out["parcel.part_rings"] = parts
+    out["parcel.pieces"] = (a.get("parcel.pieces") or 1) + (b.get("parcel.pieces") or 1)
+    # The assessed value is the ACCOUNT's, repeated on every piece (identical on
+    # all 43 of Burnet's multi-piece parcels), so it is never added up.
+    conflicts = [k for k in ("_owner", "_mail_addr", "ownership.owner_out_of_state", "parcel.land_value")
+                 if a.get(k) is not None and b.get(k) is not None and a.get(k) != b.get(k)]
+    if conflicts:
+        out["parcel.piece_conflicts"] = sorted(set((a.get("parcel.piece_conflicts") or []) + conflicts))
+    return out
 
 
 def from_geojson(path: str, keep_geometry: bool = True):
@@ -221,8 +284,12 @@ def from_geojson(path: str, keep_geometry: bool = True):
         apn = apn_of(props)
         if not apn:
             continue
-        rec = convert_record(props, rings_of(f.get("geometry")) if keep_geometry else None)
+        geom = f.get("geometry")
+        rec = convert_record(props, rings_of(geom) if keep_geometry else None)
         if rec:
+            if keep_geometry and parts_of(geom):
+                rec["parcel.part_rings"] = parts_of(geom)
+                rec["parcel.pieces"] = 1 + len(rec["parcel.part_rings"])
             yield apn, rec
 
 
@@ -285,15 +352,19 @@ def main():
     collisions = 0
     for apn, rec in rows:
         if apn in records:
+            # One district property id on several features is one parcel drawn
+            # in pieces, not two parcels. Kept apart under '~n' keys, Burnet's
+            # 57338 scored as 1,683 acres when the district records 2,416.6,
+            # and a 600-acre ranch in two halves would never reach a 500-acre
+            # screen at all. Merged here, every piece kept.
             collisions += 1
-            # `~`, matching stratmap_convert: the key travels in an unencoded
-            # URL path segment, and real district APNs already contain `#`.
-            apn = f"{apn}~{collisions}"      # keep both, flag the ambiguity in the key
+            records[apn] = merge_parts(records[apn], rec)
+            continue
         records[apn] = rec
     if not records:
         sys.exit("no parcels converted — check the file is a Regrid standard export")
     if collisions:
-        print(f"WARNING: {collisions:,} duplicate parcel id(s); kept both, suffixed '~n'")
+        print(f"merged {collisions:,} additional piece(s) into parcels drawn as several features")
 
     records["_license"] = REGRID_LICENSE      # non-dict: every reader skips it as a parcel
     out = os.path.abspath(os.path.join(args.out_dir, f"{args.county}.json"))

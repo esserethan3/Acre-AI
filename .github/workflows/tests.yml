@@ -34,6 +34,12 @@ jobs:
         run: python platform/bulk/smoke_app.py
       - name: Engine regression suite
         run: python landbacktest.py
+      # One check per error the Burnet develop-and-sell-lots audit demonstrated
+      # (slope proxy, unmapped flood, CCN share, 1-acre/18-month financial,
+      # occupancy proxy, drought prior, job centres), plus the portal's
+      # index-equals-record and strict-threshold contracts.
+      - name: Develop-score dsl-2 suite
+        run: python platform/etl/test_dsl2.py
       # The delinquency suite guards the rules this programme cannot get wrong:
       # the PII wall between DelinquentRecord and ParcelDelinquency, the
       # semantic quarantine that keeps an unpaid balance from becoming a debt

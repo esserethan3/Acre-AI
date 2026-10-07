@@ -117,7 +117,15 @@ def water_strategy_for(site: dict) -> str:
     for a lot count (a well needs more land per lot) but the honest one for
     cost. "NONE" is the pass's own marker for checked-and-outside."""
     ccn = site.get("water_ccn")
-    return "public_water_ccn" if ccn and ccn != "NONE" else "individual_well"
+    if not ccn or ccn == "NONE":
+        return "individual_well"
+    # dsl-2: where the polygon share is measured (ccn_bulk --share), the tract
+    # plats on public water only when the certificate covers at least half of
+    # it. A centroid inside a CCN on a 2,000-acre ranch can be a sliver.
+    share = site.get("water_ccn_share")
+    if share is not None and float(share) < 0.5:
+        return "individual_well"
+    return "public_water_ccn"
 
 # Default terms for a county export with no declared `_license`. Every county
 # pulled so far is a free public download, so this is true today — but it is a
@@ -144,7 +152,13 @@ def record_to_row(county: str, apn: str, rec: dict, license: str = DEFAULT_LICEN
         rec.get("parcel.area_supply_well_count"),
         rec.get("parcel.area_well_median_depth_ft"),
         rec.get("parcel.sfha_fraction"),
-        rec.get("parcel.avg_slope_pct"),
+        # dsl-2: the slope column carries the zonal mean over the polygon
+        # (zonal_slope_bulk). The relief / sqrt(area) grade that terrain_bulk
+        # --slope writes to parcel.avg_slope_pct read 0.8% on a ranch whose
+        # ground averages 16.5%; it stays on the record as the baseline and is
+        # not loaded. No zonal reading -> None, which every reader treats as
+        # unmeasured.
+        rec.get("parcel.slope_pct"),
         site_document(rec, county),
         license,
     )

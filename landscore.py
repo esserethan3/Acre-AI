@@ -47,6 +47,17 @@ STRATEGIES: dict[str, dict[str, float]] = {
 }
 
 
+# The develop-and-sell-lots model's version, stamped on every result so a
+# score can always be traced to the rules that produced it. dsl-1 is the
+# baseline every Burnet audit before 2026-10-08 measured; dsl-2 is the
+# correction documented in platform/docs/develop-score-dsl2.md: zonal slope
+# over the polygon, a financial test on net developable acres in the lot
+# product the price evidence is about, CCN share of the polygon, flood-unmapped
+# kept unknown, owner-occupancy as a proxy, LODES job centers. Weights unchanged.
+MODEL_VERSION = "dsl-2 (2026-10-08)"
+BASELINE_VERSION = "dsl-1 (2026-07 to 2026-10-07)"
+
+
 @dataclass
 class SubScore:
     name: str
@@ -54,6 +65,18 @@ class SubScore:
     drivers: list[str] = field(default_factory=list)
     penalties: list[str] = field(default_factory=list)
     confidence: float = 1.0      # 0-1
+    # Every input the sub-score read, each with its standing: "measured" (a
+    # source observed it), "estimated" (computed from measured inputs by a
+    # stated method), "assumed" (a model constant or default), or "unknown"
+    # (not observed) — and for an unknown, what the score did about it.
+    evidence: list = field(default_factory=list)
+    detail: dict = field(default_factory=dict)
+
+
+def ev(item: str, value, status: str, source: str = "", treatment: str = "") -> dict:
+    """One evidence row: what, its value, measured/estimated/assumed/unknown, where from, and for an
+    unknown how the score treated it."""
+    return {"item": item, "value": value, "status": status, "source": source, "treatment": treatment}
 
 
 def clamp(x: float, lo: float = 0.0, hi: float = 100.0) -> float:
@@ -163,8 +186,8 @@ def _apply_well_evidence(parcel: Parcel, s: float, conf: float,
 
     if parcel.existing_well:
         s += 12
-        drivers.append("existing water well of record on the parcel — proven supply, "
-                       "and a drilling cost already paid")
+        drivers.append("a supply well of record inside the parcel (TWDB) — groundwater reached here once; "
+                       "not a yield test or a permit")
     if n is None:
         # No evidence either way. In a no-GCD county that ignorance is the whole
         # problem, so leave the low confidence exactly where it is.
@@ -208,13 +231,40 @@ def score_water(county: dict, parcel: Parcel) -> SubScore:
     Absence of regulation is absence of management, never a passing grade.
     """
     s, drivers, pens, conf = 60.0, [], [], 1.0
+    evid: list = []
     gcds = county.get("groundwater_districts", []) or []
     has_district = any(g.get("district_type") not in (None, "none") for g in gcds)
 
+    # Four evidence levels, and only the first is ever in hand from public data:
+    #   1. service-area OVERLAP — the PUC CCN map (who holds the certificate)
+    #   2. CONFIRMED SERVICE — a will-serve letter or service agreement
+    #   3. DEMONSTRATED CAPACITY — the utility's production and storage against
+    #      the new connections (TCEQ capacity, not a public bulk dataset)
+    #   4. LINE EXTENSION COST — how far the nearest main is and who pays
+    # dsl-1 scored level 1 at 85 with full confidence, as though 2-4 were known.
+    # dsl-2 keeps the value (a certificate holder must serve on request, Water
+    # Code 13.250, and the supply is outside the GCD drought regime — the
+    # reason for 85) but lowers confidence to what an overlap establishes, and
+    # requires the overlap to cover at least half the polygon where the share
+    # is measured.
     if parcel.water_strategy == "public_water_ccn":
         s = 85.0
-        drivers.append("public water CCN — insulated from GCD drought regime")
-        return SubScore("water", s, drivers, pens, conf)
+        share = parcel.water_ccn_share
+        where = (f"{share:.0%} of the parcel's polygon" if share is not None else "the parcel's centroid")
+        drivers.append(f"inside {parcel.water_ccn_name or 'a'} water CCN ({where}) — duty to serve on request, "
+                       "outside the GCD drought regime")
+        pens.append("service-area overlap only: no will-serve letter, capacity or line-extension cost on record")
+        conf = 0.6
+        evid += [ev("water service area (CCN)", parcel.water_ccn_name, "measured", "PUC CCN service-area map",
+                    f"{where} inside"),
+                 ev("confirmed service (will-serve letter)", None, "unknown", "", "no deduction; confidence 0.6"),
+                 ev("utility capacity for new connections", None, "unknown", "", "no deduction; confidence 0.6"),
+                 ev("line-extension distance and cost", None, "unknown", "", "not in the score")]
+        return SubScore("water", s, drivers, pens, conf, evid)
+    if parcel.water_ccn_name and parcel.water_ccn_share is not None:
+        evid.append(ev("water service area (CCN)", parcel.water_ccn_name, "measured", "PUC CCN service-area map",
+                       f"covers {parcel.water_ccn_share:.0%} of the polygon — under half, so the tract is scored on wells"))
+        pens.append(f"{parcel.water_ccn_name} CCN covers only {parcel.water_ccn_share:.0%} of the parcel — scored as well water")
 
     if not has_district:
         # Williamson case. Do NOT reward the absence of a drought stage.
@@ -231,7 +281,9 @@ def score_water(county: dict, parcel: Parcel) -> SubScore:
         # exactly what drillers' reports provide. Regulatory silence still earns
         # nothing; actual completed supply wells nearby earn a little.
         s, conf = _apply_well_evidence(parcel, s, conf, drivers, pens, no_district=True)
-        return SubScore("water", clamp(s), drivers, pens, conf)
+        evid += _well_evidence(parcel)
+        evid.append(ev("groundwater district", None, "measured", "county spec", "none — scored at 45, not rewarded"))
+        return SubScore("water", clamp(s), drivers, pens, conf, evid)
 
     # BUGFIX 2026-07-21. Previously only feeds explicitly flagged
     # `runtime_required` cut confidence when unpolled. Every other district with a
@@ -308,7 +360,10 @@ def score_water(county: dict, parcel: Parcel) -> SubScore:
         conf = min(conf, 1.0 - 0.55 * share)
         s -= 10.0 * share
         for name in unpolled:
-            pens.append(f"{name}: STAGE NOT POLLED — provisional")
+            pens.append(f"{name}: drought stage not polled — missing-data prior −{10.0 * share:.0f} applied")
+            evid.append(ev(f"{name} drought stage", None, "unknown", "district announcements (not polled)",
+                           f"missing-data prior: −{10.0 * share:.0f} points and confidence ≤ {1.0 - 0.55 * share:.2f} — "
+                           "an unseen Hill Country district is likelier restricted than not"))
 
     # Either the county-wide flag or this parcel's own point-in-PGMA answer;
     # the penalty applies once, whichever said so.
@@ -321,19 +376,50 @@ def score_water(county: dict, parcel: Parcel) -> SubScore:
     # makes a permit issue. Skip the uplift when a district is refusing permits.
     if s > 10.0:
         s, conf = _apply_well_evidence(parcel, s, conf, drivers, pens, no_district=False)
+    evid += _well_evidence(parcel)
 
-    return SubScore("water", clamp(s), drivers, pens, conf)
+    return SubScore("water", clamp(s), drivers, pens, conf, evid)
+
+
+def _well_evidence(parcel: Parcel) -> list:
+    """What the drillers' reports say, at the level they say it: a well of record
+    shows groundwater was reached there once; nearby counts and depths are
+    context. None of it is a yield test, a permit or capacity for a subdivision."""
+    out = []
+    if parcel.existing_well:
+        out.append(ev("supply well of record inside the parcel", True, "measured", "TWDB drillers' reports (2001 on)",
+                      "+12: groundwater was reached here once — not a yield test or a permit for many lots"))
+    else:
+        out.append(ev("supply well of record inside the parcel", None, "unknown", "TWDB drillers' reports (2001 on)",
+                      "no change: reports begin 2001, so none on record is not none drilled"))
+    out.append(ev("completed supply wells within ~1 mile", parcel.area_supply_well_count,
+                  "measured" if parcel.area_supply_well_count is not None else "unknown", "TWDB drillers' reports",
+                  "" if parcel.area_supply_well_count is not None else "no change"))
+    out.append(ev("median depth of those wells, ft", parcel.area_well_median_depth_ft,
+                  "measured" if parcel.area_well_median_depth_ft is not None else "unknown", "TWDB drillers' reports",
+                  "" if parcel.area_well_median_depth_ft is not None else "no change"))
+    return out
 
 
 def score_physical(county: dict, parcel: Parcel) -> SubScore:
     s, conf, drivers, pens = 70.0, 1.0, [], []
+    evid: list = []
     usable = parcel.gross_acres * (1.0 - parcel.sfha_fraction)
-    if parcel.sfha_fraction > 0.30:
+    if not parcel.flood_measured:
+        # Outside FEMA's mapped panels: 0.0 is the default, not a measurement.
+        conf = attenuate(conf, 0.85)
+        pens.append("floodplain not mapped by FEMA here — unknown; no deduction")
+        evid.append(ev("1% floodplain share", None, "unknown", "FEMA NFHL (no panel)", "no deduction; confidence ×0.85"))
+    elif parcel.sfha_fraction > 0.30:
         s -= 25; pens.append(f"{parcel.sfha_fraction:.0%} floodplain")
     elif parcel.sfha_fraction > 0.10:
         s -= 10; pens.append(f"{parcel.sfha_fraction:.0%} floodplain")
     else:
-        drivers.append("minimal floodplain")
+        drivers.append(f"{parcel.sfha_fraction:.0%} in the 1% floodplain (FEMA)")
+    if parcel.flood_measured:
+        evid.append(ev("1% floodplain share", round(parcel.sfha_fraction, 3), "measured", "FEMA NFHL clipped to the polygon"))
+    if parcel.floodway_fraction is not None:
+        evid.append(ev("regulatory floodway share", round(parcel.floodway_fraction, 3), "measured", "FEMA NFHL"))
 
     # UNMEASURED IS NOT ZERO. road_frontage_ft defaulted to 0.0, so every parcel
     # the frontage pass had not reached took this 20-point penalty as though it
@@ -344,6 +430,12 @@ def score_physical(county: dict, parcel: Parcel) -> SubScore:
         conf = attenuate(conf, 0.85)
         pens.append("road frontage not measured — no platting-trigger deduction "
                     "applied either way")
+        evid.append(ev("road frontage, ft", None, "unknown", "", "no deduction either way; confidence ×0.85"))
+    else:
+        evid.append(ev("road frontage, ft", round(parcel.road_frontage_ft), "measured",
+                       "parcel boundary beside a mapped public road"))
+    if parcel.road_frontage_ft is None:
+        pass
     elif parcel.road_frontage_ft >= 500:
         s += 8; drivers.append(f"{parcel.road_frontage_ft:.0f} ft road frontage")
     elif parcel.road_frontage_ft < 50:
@@ -356,20 +448,28 @@ def score_physical(county: dict, parcel: Parcel) -> SubScore:
     # Terrain. In the Hill Country this is the deduction that separates a buildable
     # tract from a scenic one you cannot cost-effectively develop.
     sl = parcel.avg_slope_pct
+    how = parcel.slope_method or "3DEP"
     if sl is None:
         conf = attenuate(conf, 0.80)
         pens.append("slope not measured — terrain deduction not applied")
+        evid.append(ev("mean slope inside the parcel, %", None, "unknown", "", "no deduction; confidence ×0.80"))
+    else:
+        evid.append(ev("mean slope inside the parcel, %", sl, "measured", how))
+        if parcel.slope_over15_share is not None:
+            evid.append(ev("share of the parcel steeper than 15%", parcel.slope_over15_share, "measured", how))
+    if sl is None:
+        pass
     elif sl > 25:
         s -= 22; usable *= 0.55
-        pens.append(f"severe slope ~{sl:.0f}% — heavy cut/fill, low net-developable")
+        pens.append(f"severe slope ~{sl:.0f}% ({how}) — heavy cut/fill, low net-developable")
     elif sl > 15:
         s -= 12; usable *= 0.72
-        pens.append(f"steep slope ~{sl:.0f}%")
+        pens.append(f"steep slope ~{sl:.0f}% ({how})")
     elif sl > 8:
         s -= 5; usable *= 0.88
-        pens.append(f"rolling terrain ~{sl:.0f}%")
+        pens.append(f"rolling terrain ~{sl:.0f}% ({how})")
     else:
-        s += 3; drivers.append(f"gentle terrain ~{sl:.0f}%")
+        s += 3; drivers.append(f"gentle terrain ~{sl:.0f}% ({how})")
 
     # Water frontage. On the Highland Lakes this is the dominant value driver, and
     # the spec flags it (Burnet, Blanco) — model it as an explicit premium.
@@ -393,13 +493,32 @@ def score_physical(county: dict, parcel: Parcel) -> SubScore:
     if ml is None:
         conf = attenuate(conf, 0.85)
         pens.append("mineral lease status not checked")
+        evid.append(ev("active mineral lease", None, "unknown", "", "no deduction; confidence ×0.85"))
     elif ml:
         s -= 14
         pens.append("active mineral lease — dominant estate may occupy the surface")
     else:
         drivers.append("no active mineral lease of record")
 
-    return SubScore("physical", clamp(s), drivers, pens, conf)
+    # Wastewater. The septic rating is measured but carries no points here:
+    # the cost model already prices every lot on an aerobic (engineered) OSSF,
+    # which is what a "Very limited" rating requires, so deducting again would
+    # count it twice. It is shown so a buyer sees it, with its scope.
+    if parcel.septic_suitability:
+        sp = parcel.septic_suitability
+        (pens if sp.lower().startswith("very") else drivers).append(
+            f"septic absorption '{sp}' (SSURGO, dominant soil at the centroid) — measured, not scored; "
+            "lots are costed on an aerobic system")
+        evid.append(ev("septic absorption-field rating", sp, "measured",
+                       "USDA SSURGO dominant component of the map unit at the parcel's centroid — not the whole tract",
+                       "not scored: the cost model already assumes an aerobic (engineered) OSSF on every lot"))
+    else:
+        evid.append(ev("septic absorption-field rating", None, "unknown", "", "not scored"))
+    if parcel.sewer_ccn_name:
+        evid.append(ev("sewer service area (CCN)", parcel.sewer_ccn_name, "measured", "PUC CCN map",
+                       "not scored: no capacity or connection on record"))
+
+    return SubScore("physical", clamp(s), drivers, pens, conf, evid)
 
 
 def score_entitlement(county: dict, parcel: Parcel) -> SubScore:
@@ -517,56 +636,70 @@ FINANCIAL_NO_BASIS_BASE = 25.0
 
 
 def score_financial(county: dict, parcel: Parcel, yb: dict) -> SubScore:
+    """dsl-2. The development test on NET developable acres, in the lot product
+    the county's price evidence is about, costed over its sell-out — or, where
+    the sell-out rests on the model's unsourced absorption rate, not scored
+    (None: the composite imputes FINANCIAL_NO_BASIS_BASE and widens the band)
+    with every figure still shown. See landfinance.analyse_development."""
     s, drivers, pens, conf = 60.0, [], [], 1.0
+    evid: list = []
     ul = yb.get("underwritable_lots")
+    gross = parcel.gross_acres or 0.0
+    if ul and parcel.land_value and gross > 0:
+        from landfinance import analyse_development
+        sf = parcel.sfha_fraction if parcel.flood_measured else 0.0
+        st = parcel.slope_over15_share
+        net = gross * (1.0 - sf) * (1.0 - (st or 0.0))
+        evid.append(ev("gross acres", round(gross, 1), "measured", "parcel polygon / appraisal roll"))
+        evid.append(ev("less 1% floodplain", round(gross * sf, 1) if parcel.flood_measured else None,
+                       "measured" if parcel.flood_measured else "unknown", "FEMA NFHL",
+                       "" if parcel.flood_measured else "not subtracted (unmapped)"))
+        evid.append(ev("less ground over 15% slope", round(gross * (1 - sf) * st, 1) if st is not None else None,
+                       "measured" if st is not None else "unknown", parcel.slope_method or "3DEP",
+                       "" if st is not None else "not subtracted (unmeasured)"))
+        evid.append(ev("net developable acres", round(net, 1), "estimated",
+                       "gross × (1 − floodplain share) × (1 − share over 15%); wetlands, easements and corridors not subtracted"))
+        a = analyse_development(county, gross_acres=gross, land_value=parcel.land_value, net_acres=net,
+                                min_lot_ac=float(yb.get("min_buildable_lot_ac") or yb.get("state_floor_ac") or 1.0),
+                                terrain=_terrain_class(parcel.avg_slope_pct),
+                                aquifer=(county.get("primary_aquifers") or ["Trinity"])[0].split()[0],
+                                water_source=parcel.water_strategy, over_edwards_recharge=parcel.over_edwards_recharge)
+        evid.append(ev("legal lot ceiling (minimum lot size)", ul, "estimated",
+                       f"usable acres ÷ the {yb.get('min_buildable_lot_ac')} ac county minimum — a ceiling, not a product"))
+        for pr in a.get("products", []):
+            if "lots" not in pr:
+                evid.append(ev(f"{pr['product']} lot product", None, "assumed", "", pr.get("skipped", "")))
+                continue
+            evid.append(ev(f"{pr['lot_acres']:g}-acre lots after streets", pr["lots"], "estimated",
+                           f"net acres less {pr['street_row_acres']:,} ac of {pr['row_width_ft']:.0f} ft right-of-way "
+                           f"(cost model's centreline estimate), ÷ {pr['lot_acres']:g} ac"))
+            evid.append(ev(f"{pr['lot_acres']:g}-acre sell-out, months", pr["sellout_months"], "assumed",
+                           a["absorption_source"] + f" × {pr['lots']:,} lots; {pr['phases_of_18_months']} phases of 18 months"))
+            evid.append(ev(f"{pr['lot_acres']:g}-acre required price vs asking-price band",
+                           f"${pr['required_price']:,} vs ${pr['evidence_low']:,.0f}–${pr['evidence_high']:,.0f}",
+                           "estimated", f"cost model (planning-level −20%/+35%), carry over the sell-out; band: {pr['evidence_note']}",
+                           pr["verdict"].lower()))
+        if a.get("score") is not None:
+            ch = a["chosen"]
+            drivers.append(f"{ch['verdict'].lower()}: {ch['lots']:,} {ch['lot_acres']:g}-acre lots need "
+                           f"${ch['required_price']:,}/lot vs asking ${ch['evidence_low']:,.0f}-${ch['evidence_high']:,.0f}")
+            return SubScore("financial", clamp(a["score"]), drivers, pens,
+                            attenuate(conf, max(a.get("confidence") or 0.15, 0.15)), evid, a)
+        why = a.get("why") or a.get("verdict")
+        pens.append(f"not scored — {why}")
+        evid.append(ev("financial verdict", a.get("verdict"), "unknown", "",
+                       f"insufficiently supported: imputed at the no-evidence prior {FINANCIAL_NO_BASIS_BASE:.0f} "
+                       "and the band widened"))
+        return SubScore("financial", None, drivers, pens, 0.0, evid, a)
 
-    # The real economics first: cost stack -> required lot price -> does that
-    # price exist in this submarket? A verdict beats a density heuristic.
-    if ul:
-        pf = _pro_forma(county, parcel, int(ul))
-        if pf and pf.get("score") is not None:
-            drivers.append(f"{pf['verdict'].lower()}: needs "
-                           f"${pf['required_price']:,.0f}/lot vs evidence "
-                           f"${pf['evidence_low']:,.0f}-${pf['evidence_high']:,.0f}")
-            drivers.append(f"all-in ${pf['cost']['cost_per_lot']:,.0f}/lot "
-                           f"({pf['cost']['accuracy'].split('—')[0].strip()})")
-            for n in pf["notes"][1:]:
-                (pens if pf["verdict"] != "PENCILS" else drivers).append(n)
-            # The price band is asking-price evidence, not closed comps, and its
-            # own confidence is 0.20-0.45. Carry that through honestly: a
-            # pro-forma verdict built on thin price evidence must not read as
-            # more certain than the heuristic it replaces.
-            return SubScore("financial", clamp(pf["score"]), drivers, pens,
-                            attenuate(conf, max(pf["confidence"], 0.15)))
-        if pf:
-            # The cost stack ran but no price band covers this county at this lot
-            # size, so we know what it costs and nothing about what it sells for.
-            # Falling back to the density heuristic is right; doing so at full
-            # confidence is not — that is the silent-default failure this engine
-            # exists to avoid.
-            conf = attenuate(conf, 0.5)
-            pens.append(f"no lot-price evidence for {county['name']} at this lot size — "
-                        f"cost model ran, market test could not")
-        elif not parcel.land_value:
-            # No land basis -> no economic verdict, only a yield heuristic. Two
-            # things have to give way, and the old code moved neither far enough.
-            #
-            # The ANCHOR. Starting at 60 and climbing for density put this path
-            # at a median of 75.0 on the very parcels whose real pro forma scored
-            # 37.6 -- higher than the measured path on 100% of 1,491 Burnet
-            # parcels, by a mean of 43.9 points. The heuristic answers an easier
-            # question (can lots fit) than the verdict it stands in for (do the
-            # economics work), so it must not score as though it had passed the
-            # harder test. Re-anchored to FINANCIAL_NO_BASIS_BASE.
-            #
-            # The CONFIDENCE. The fallback was reporting 0.60 against the pro
-            # forma's own 0.30 -- the substitute was twice as sure as the model
-            # it replaced. A path that knows strictly less must be strictly less
-            # confident, so it now lands below the pro forma's floor.
-            s = FINANCIAL_NO_BASIS_BASE
-            conf = attenuate(conf, 0.25)
-            pens.append("no assessed land value — the pro forma cannot run without a "
-                        "land basis, so this is a yield heuristic, not an economic verdict")
+    if ul and not parcel.land_value:
+        # No land basis -> no economic verdict, only a yield heuristic. See
+        # FINANCIAL_NO_BASIS_BASE for why it is anchored low and unconfident.
+        s = FINANCIAL_NO_BASIS_BASE
+        conf = attenuate(conf, 0.25)
+        pens.append("no assessed land value — the pro forma cannot run without a "
+                    "land basis, so this is a yield heuristic, not an economic verdict")
+        evid.append(ev("assessed land value", None, "unknown", "", f"heuristic anchored at {FINANCIAL_NO_BASIS_BASE:.0f}"))
 
     if ul is None:
         conf = 0.3
@@ -587,7 +720,7 @@ def score_financial(county: dict, parcel: Parcel, yb: dict) -> SubScore:
     if (county.get("platting", {}).get("water_availability_testing_requirement")):
         s -= 15; pens.append("test/monitor well program required pre-plat")
 
-    return SubScore("financial", clamp(s), drivers, pens, conf)
+    return SubScore("financial", clamp(s), drivers, pens, conf, evid)
 
 
 def score_location(county: dict, parcel: Parcel) -> SubScore:
@@ -668,7 +801,14 @@ ACQUISITION_NO_OWNER = 15.0
 # sub-score with no prior here still redistributes, which is correct for a
 # dimension that is genuinely INAPPLICABLE rather than merely unmeasured -- but
 # add the prior deliberately, do not let a new None fall through by accident.
-UNSCORED_PRIOR = {"acquisition": ACQUISITION_NO_OWNER}
+UNSCORED_PRIOR = {"acquisition": ACQUISITION_NO_OWNER,
+                  # dsl-2: a development test that cannot be supported (no price
+                  # evidence for the product, or a sell-out resting on the
+                  # unsourced absorption rate) is imputed where "we could not
+                  # test the economics" already sits, never redistributed —
+                  # redistribution would hand its 15% to the sub-scores we did
+                  # measure and lift exactly the tracts we know least about.
+                  "financial": FINANCIAL_NO_BASIS_BASE}
 
 
 def score_acquisition(county: dict, parcel: Parcel) -> SubScore:
@@ -700,10 +840,28 @@ def score_acquisition(county: dict, parcel: Parcel) -> SubScore:
         elif o.tenure_years < 3:
             s -= 12; pens.append(f"acquired {o.tenure_years:.0f}y ago — unlikely to re-trade")
 
+    # What the deduction is for: an owner who LIVES on the land and is attached
+    # to it. The evidence held is an address match — the owner's mailing
+    # address is the parcel's own — which is a proxy for occupancy, not a
+    # homestead exemption (no exemption field is in the roll extract). An
+    # entity cannot hold a residence homestead, so a ranch LLC mailed at its
+    # own gate is an office address, not attachment, and takes no deduction.
+    evid: list = []
     if o.owner_occupied is False:
-        s += 10; drivers.append("absentee owner")
+        s += 10; drivers.append("absentee owner (mailing address is elsewhere)")
+        evid.append(ev("owner mailed at the parcel address", False, "measured", "roll mailing vs situs address"))
+    elif o.owner_occupied is True and o.owner_is_entity:
+        drivers.append("entity owner mailed at the parcel — an office address, not a homestead; no deduction")
+        evid.append(ev("owner mailed at the parcel address", True, "measured", "roll mailing vs situs address",
+                       "entity owner: no occupancy deduction"))
     elif o.owner_occupied is True:
-        s -= 8;  pens.append("owner-occupied — homestead attachment")
+        s -= 8;  pens.append("owner mailed at the parcel address — likely occupied (an address match, "
+                             "not a verified homestead exemption)")
+        evid.append(ev("owner mailed at the parcel address", True, "measured", "roll mailing vs situs address",
+                       "−8: a proxy for occupancy; homestead exemption not verified"))
+    else:
+        evid.append(ev("owner mailed at the parcel address", None, "unknown", "", "no change"))
+    evid.append(ev("homestead exemption", None, "unknown", "not in the roll extract", "not used"))
 
     if o.owner_out_of_state:
         s += 9; drivers.append("out-of-state owner")
@@ -751,7 +909,11 @@ def score_acquisition(county: dict, parcel: Parcel) -> SubScore:
     if coverage < 0.5:
         pens.append(f"only {coverage:.0%} of ownership fields known — provisional")
 
-    sub = SubScore("acquisition", clamp(s), drivers, pens, conf)
+    if o.tenure_years is not None:
+        evid.append(ev("years since last transfer", round(o.tenure_years, 1), "measured", "roll / Regrid transfer date"))
+    if o.owner_is_entity is not None:
+        evid.append(ev("owner is an entity", o.owner_is_entity, "estimated", "owner-name keywords"))
+    sub = SubScore("acquisition", clamp(s), drivers, pens, conf, evid)
     sub.conduct = "SENSITIVE" if sensitive else "STANDARD"      # type: ignore[attr-defined]
     sub.sensitive_signals = sensitive                            # type: ignore[attr-defined]
     return sub
@@ -825,9 +987,17 @@ def score(spec: dict, county: dict, parcel: Parcel, strategy: str) -> dict:
     gates = run_gates(spec, county, parcel)
     blocked = [g for g in gates if not g.passed]
 
+    unknowns = [dict(e, subscore=k) for k, sub in subs.items() for e in (sub.evidence or []) if e.get("status") == "unknown"]
+    for k in imputed:
+        unknowns.append(ev(f"{k} sub-score", None, "unknown", "", f"imputed at its no-evidence prior {UNSCORED_PRIOR[k]:.0f}; band widened"))
     return {
+        "model_version": MODEL_VERSION,
         "county": county["name"],
         "strategy": strategy,
+        "weights": dict(weights),
+        "missing_data": unknowns,
+        "band_formula": "score ± 100 × (0.5 × weight of imputed sub-scores + 0.4 × Σ weight × (1 − confidence) "
+                        "+ 0.25 × (1 − county spec confidence)) — a confidence width, not a best/worst-case bound",
         "gates_passed": not blocked,
         "blocking_gates": [(g.gate_id, g.reason, g.curable) for g in blocked],
         "score": None if point is None else round(point, 1),

@@ -37,7 +37,7 @@ termination clause. See docs/data-licensing.md.
 """
 
 from __future__ import annotations
-import os, sys, json, csv, argparse
+import os, re, sys, json, csv, argparse
 
 sys.path.insert(0, os.path.dirname(__file__))
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
@@ -71,7 +71,8 @@ PLACEHOLDER_APNS = {"", "0", "00", "000", "0000", "none", "null", "n/a", "na", "
 
 ENTITY_TOKENS = ("LLC", "L L C", "INC", "CORP", "LP", "L P", "LTD", "TRUST", "TR",
                  "COMPANY", "CO ", "PARTNERS", "HOLDINGS", "PROPERTIES", "ESTATE",
-                 "CHURCH", "MINISTRIES", "FOUNDATION", "ASSOCIATION", "ASSN")
+                 "CHURCH", "MINISTRIES", "FOUNDATION", "ASSOCIATION", "ASSN",
+                 "PARTNERSHIP", "LIMITED PARTNER", "TRUSTEE", "TRUSTEES", "TRS", "MINISTRY")
 
 
 def is_entity(owner: str | None) -> bool | None:
@@ -79,8 +80,13 @@ def is_entity(owner: str | None) -> bool | None:
     name to read — an absent name is unknown, not evidence of a natural person."""
     if not owner:
         return None
-    u = f" {str(owner).upper()} "
-    return any(t in u for t in ENTITY_TOKENS)
+    # Punctuation out first: "BAR 9.9, L.P." carries its entity as "L.P.", which
+    # neither "LP" nor "L P" matched, so a ranch partnership read as a person.
+    # Whole words, not substrings: "TR" matched inside PATRICIA and TRAVIS and
+    # "INC" inside VINCE, which made 3,128 Burnet owners -- people -- entities.
+    u = " ".join(str(owner).upper().replace(".", " ").replace(",", " ").split())
+    return any(re.search(r"(?<![A-Z0-9])" + re.escape(t.strip()) + r"(?![A-Z0-9])", u)
+               for t in ENTITY_TOKENS)
 
 
 def out_of_state(mail_state: str | None, home: str = "TX") -> bool | None:
@@ -89,6 +95,38 @@ def out_of_state(mail_state: str | None, home: str = "TX") -> bool | None:
     if not mail_state:
         return None
     return str(mail_state).strip().upper() != home
+
+
+_ADDR_WORDS = {"COUNTY ROAD": "CR", "COUNTY RD": "CR", "HIGHWAY": "HWY", "RANCH ROAD": "RR",
+               "FARM TO MARKET": "FM", "STREET": "ST", "ROAD": "RD", "DRIVE": "DR", "LANE": "LN",
+               "COVE": "CV", "TRAIL": "TRL", "AVENUE": "AVE", "BOULEVARD": "BLVD", "CIRCLE": "CIR"}
+
+
+def _addr_key(addr: str | None) -> str | None:
+    """A street address reduced to what two spellings of it share: upper case,
+    no punctuation, the common suffixes and road types abbreviated."""
+    if not addr:
+        return None
+    a = " " + " ".join(str(addr).upper().replace(".", " ").replace(",", " ").split()) + " "
+    for long, short in _ADDR_WORDS.items():
+        a = a.replace(f" {long} ", f" {short} ")
+    return a.strip() or None
+
+
+def owner_occupied(oos: bool | None, mail_addr: str | None, situs: str | None) -> bool | None:
+    """Owner-occupied means the owner's MAILING address is the parcel's own
+    address. An out-of-state owner is not; an in-state owner is when the two
+    addresses match and is not when both are known and differ; otherwise unknown.
+
+    The first version set this True for every in-state owner with any mailing
+    address, which flagged Austin-mailed ranch LLCs as homesteads and cost
+    them the acquisition score's owner-occupied deduction."""
+    if oos:
+        return False
+    m, s = _addr_key(mail_addr), _addr_key(situs)
+    if not m or not s:
+        return None
+    return m == s
 
 
 def tenure_years(transfer_date: str | None, today: str | None = None) -> float | None:
@@ -131,7 +169,9 @@ def convert_record(props: dict, rings: list | None = None) -> dict | None:
     oos = out_of_state(rec.pop("_mail_state", None))
     if oos is not None:
         rec["ownership.owner_out_of_state"] = oos
-        rec["ownership.owner_occupied"] = not oos and bool(rec.get("_mail_addr"))
+    occ = owner_occupied(oos, rec.get("_mail_addr"), rec.get("_situs"))
+    if occ is not None:
+        rec["ownership.owner_occupied"] = occ
     ten = tenure_years(props.get("last_ownership_transfer_date") or props.get("saledate"))
     if ten is not None:
         rec["ownership.tenure_years"] = ten

@@ -851,6 +851,16 @@ check(_rec["parcel.gross_acres"] == 41.2, "ll_gisacre maps to gross acres as a f
 check(_rec["ownership.owner_is_entity"] is True, "LLC in the owner name reads as an entity")
 check(_rec["ownership.owner_out_of_state"] is True, "a CO mailing state reads as absentee")
 check(_rec["ownership.owner_occupied"] is False, "out-of-state owner is not owner-occupied")
+# Owner-occupied is the mailing address being the parcel's own, not "lives in Texas".
+check(rg.owner_occupied(False, "340 E VAUGHAN ST", "340 E Vaughan St.") is True,
+      "an in-state owner mailed at the parcel's own address is owner-occupied")
+check(rg.owner_occupied(False, "450 COUNTY ROAD 200B", "450 CR 200B") is True,
+      "county-road spellings of one address still match")
+check(rg.owner_occupied(False, "9901 MATEO CV", "2840 COUNTY ROAD 322") is False,
+      "an in-state owner mailed elsewhere is not owner-occupied (the old rule said yes)")
+check(rg.owner_occupied(False, "4615 BUNNY RUN", None) is None,
+      "no situs address -> occupancy unknown, not assumed")
+check(rg.owner_occupied(None, None, "900 CR 200") is None, "no mailing address -> unknown")
 check(len(_rec["rings"][0]) == 5, "parcel polygon survives as rings for the deep pass")
 
 # Tenure is the field that replaces a constant, so pin its arithmetic.
@@ -865,6 +875,13 @@ check("ownership.owner_out_of_state" not in _bare, "no mailing state -> absentee
 check("ownership.tenure_years" not in _bare, "no transfer date -> tenure stays unknown")
 check(rg.is_entity(None) is None, "no owner name -> entity is unknown, not False")
 check(rg.is_entity("DOE JOHN") is False, "a natural person is not an entity")
+check(rg.is_entity("BAR 9.9, L.P.") is True and rg.is_entity("THOMPSON FAMILY LIMITED PARTNER") is True,
+      "a partnership spelled with periods, or as LIMITED PARTNER, reads as an entity")
+check(rg.is_entity("GALLAGHER PATRICIA ANN") is False and rg.is_entity("TRAVIS BERTHA") is False
+      and rg.is_entity("LEMIEUX VINCE J & EILEEN M") is False,
+      "entity words match whole words: TR in PATRICIA or INC in VINCE is a person")
+check(rg.is_entity("SMITH LINDA L TRUSTEE") is True and rg.is_entity("SMITH FAMILY TRUST") is True,
+      "a trustee or a trust still reads as an entity")
 
 check(rg.apn_of({"ll_uuid": "u-1"}) == "u-1", "ll_uuid is the fallback when no county number")
 check(rg.apn_of({}) is None, "a feature with no identifier is skipped, not invented")

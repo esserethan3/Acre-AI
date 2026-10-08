@@ -208,7 +208,7 @@ function rowsTable(rows, opts = {}) {
 // strategy ask by and the memo prints, with its components, the lot products it tried, its
 // deductions and every input marked measured / estimated / assumed / unknown. Kept apart from the
 // Acre score above (readiness for the target use) and the industrial development score below.
-const FIN_SHORT = {insufficient_evidence: 'insufficient — 25 imputed (not a finding)', supported: 'supported finding', heuristic: 'heuristic — no pro forma ran (not a finding)'};
+const FIN_SHORT = {insufficient_evidence: 'insufficient — 25 imputed (not a finding)', supported: 'supported finding', heuristic: 'no pro forma — 25 placeholder (not a finding)'};
 // acquisition acreage, mapped polygon, district legal and net developable, side by side and never substituted
 function acreageBlock(a) {
   if (!a) return '';

@@ -39,7 +39,53 @@ LABEL = "Develop and sell lots"
 INDEX_FIELDS = ("score.dsl", "score.dsl_lo", "score.dsl_hi", "score.dsl_version", "score.dsl_gates_passed",
                 "score.dsl_financial", "score.dsl_imputed", "score.dsl_unknowns")
 FLAG_FIELDS = ("ownership.owner_public", "ownership.owner_on_record",
-               "parcel.over_trinity_or_edwards", "parcel.over_edwards_recharge")
+               "parcel.over_trinity_or_edwards", "parcel.over_edwards_recharge",
+               "ownership.holding_class")
+
+# NOT A DEVELOPMENT HOLDING (2026-10-08, statewide screen). The statewide run's
+# best-case top 60 was mostly land no developer can buy to plat lots: a refinery
+# carried on fourteen accounts, Corps of Engineers lake land, a railroad
+# corridor, quarries, landfills, a conservancy preserve. A lot developer's
+# screen gates these out, as it gates out public owners. Two sources, either
+# sufficient, and a name or code we do not have never gates (the same asymmetry
+# as PUBLICLY_OWNED):
+#   - the appraisal district's state land-use category (PTAD), when EVERY code
+#     on the account is commercial/industrial (F), utility or railroad (J),
+#     mineral (G), personal property (L, N) or totally exempt (X). A ranch with
+#     one commercial improvement (E1,F1) is still a ranch.
+#   - the owner's name names a non-development holder: railroad, utility or
+#     pipeline, waste, quarry/cement/aggregate, refinery/chemical, cemetery,
+#     church, conservation trust, school or university, airport.
+HOLDING_CODES = {"F": "commercial or industrial property", "J": "utility or railroad property",
+                 "G": "mineral interest", "L": "business personal property", "N": "intangible property",
+                 "X": "totally exempt property"}
+import re as _re
+NON_DEVELOPMENT_OWNER = [
+    ("railroad", _re.compile(r"\bRAILWAY\b|\bRAIL ?ROAD (CO|COMPANY)\b|\bBNSF\b|UNION PACIFIC|KANSAS CITY SOUTHERN|\bRR CO\b", _re.I)),
+    ("utility or pipeline", _re.compile(r"PIPE ?LINE|ELECTRIC (COOP|CO\b|COMPANY|DELIVERY|POWER)|POWER (CO\b|COMPANY|AUTHORITY)|TRANSMISSION|\bONCOR\b|CENTERPOINT|\bLCRA\b|ENERGY TRANSFER|KINDER MORGAN|GAS (CO\b|COMPANY|UTILIT)", _re.I)),
+    ("waste or landfill", _re.compile(r"\bWASTE\b|DISPOSAL|LANDFILL|BROWNING[- ]FERRIS|REPUBLIC SERVICES", _re.I)),
+    ("quarry, cement or aggregate", _re.compile(r"QUARR|AGGREGATE|CEMENT|CONCRETE (CO\b|COMPANY|PRODUCTS|MATERIALS|PLANT)|\b(WHITE|CHEMICAL) LIME\b|LIME (CO\b|COMPANY)|SAND (&|AND) GRAVEL|\bSILICA\b|\bTXI\b|VULCAN (MATERIALS|CONSTRUCTION)|MARTIN MARIETTA|HANSON AGGREGATES|HEIDELBERG MATERIALS|HOLCIM|LAFARGE|CEMEX|LHOIST", _re.I)),
+    ("refinery or chemical plant", _re.compile(r"REFIN|PETROCHEM|CHEMICAL|\bEXXON|\bMOBIL\b|CHEVRON|PHILLIPS 66|VALERO|LYONDELL|\bBASF\b|MOTIVA|MARATHON PETROLEUM", _re.I)),
+    ("cemetery or church", _re.compile(r"CEMETERY|\bCHURCH\b|DIOCESE|BAPTIST|METHODIST|CATHOLIC|LUTHERAN|PRESBYTERIAN|EPISCOPAL|\bMINISTR", _re.I)),
+    ("conservation land", _re.compile(r"CONSERVANCY|LAND TRUST|CONSERVATION (FUND|TRUST|SOCIETY|INTERNATIONAL|FOUNDATION)|AUDUBON|WILDLIFE REFUGE|NATURE CENTER", _re.I)),
+    ("school, university or institute", _re.compile(r"UNIVERSITY|\bCOLLEGE\b|INSTITUTE\b|\bACADEMY\b|BOARD OF REGENTS", _re.I)),
+    ("airport", _re.compile(r"AIRPORT", _re.I)),
+    ("industrial plant", _re.compile(r"\bSTEEL\b|SEMICONDUCTOR|MANUFACTURING|\bMFG\b|GENERATING|POWER PLANT", _re.I)),
+]
+
+
+def holding_class(rec: dict) -> str | None:
+    """Why the account is not land a lot developer can buy, or None."""
+    if "ownership.holding_class" in rec:
+        return rec["ownership.holding_class"]
+    codes = [c.strip().upper() for c in str(rec.get("parcel.state_land_use") or "").split(",") if c.strip()]
+    if codes and all(c[:1] in HOLDING_CODES for c in codes):
+        return f"appraisal class {codes[0]}: {HOLDING_CODES[codes[0][:1]]}"
+    owner = str(rec.get("_owner") or "")
+    for label, rx in NON_DEVELOPMENT_OWNER:
+        if owner and rx.search(owner):
+            return f"the owner is a non-development holder ({label})"
+    return None
 _state: dict = {}
 
 
@@ -97,6 +143,7 @@ def flags(rec: dict) -> dict:
         out["ownership.owner_on_record"] = rec["ownership.owner_on_record"]
     else:
         out["ownership.owner_on_record"] = bool(owner)
+    out["ownership.holding_class"] = holding_class(rec)
     lat, lon = rec.get("location.lat"), rec.get("location.lon")
     if "parcel.over_trinity_or_edwards" in rec:
         out["parcel.over_trinity_or_edwards"] = rec["parcel.over_trinity_or_edwards"]
@@ -160,14 +207,18 @@ def develop_lots(county: str, apn: str, rec: dict) -> dict:
         if "verdict" in pr:
             pr["verdict_label"] = (pr["verdict"] if lots["supported"] else
                                    f"indicative only at the assumed absorption rate — not a finding ({pr['verdict'].lower()})")
+    blocking = [{"gate": g[0], "reason": g[1], "curable": g[2]} for g in r["blocking_gates"]]
+    hold = holding_class(rec)
+    if hold:
+        blocking.append({"gate": "NOT_A_DEVELOPMENT_HOLDING", "reason": hold, "curable": False})
     band = list(r["band"]) if r.get("band") else None
     out = {"strategy": STRATEGY, "label": LABEL, "model_version": r["model_version"], "county": county, "apn": str(apn),
             "acres": _r(rec.get("parcel.acquisition_acres") if rec.get("parcel.acquisition_acres") is not None else rec.get("parcel.gross_acres")),
             "acreage": acreage(rec, lots.get("net_acres")),
             "score": r["score"], "band": band, "band_label": BAND_LABEL,
             "band_formula": r["band_formula"], "spec_confidence": r["spec_confidence"], "provisional_county": provisional,
-            "gates_passed": r["gates_passed"],
-            "blocking": [{"gate": g[0], "reason": g[1], "curable": g[2]} for g in r["blocking_gates"]],
+            "gates_passed": bool(r["gates_passed"]) and not hold,
+            "blocking": blocking,
             "components": comps, "deductions": deductions, "assumptions": assumptions,
             "missing_data": r["missing_data"], "imputed": list(r.get("imputed_subscores") or []),
             "lots": lots, "inputs": {"slope_pct": parcel.avg_slope_pct, "slope_method": parcel.slope_method,
@@ -182,7 +233,7 @@ MATERIAL_DISCREPANCY_PCT = 10.0
 FIN_STATUS = {
     "insufficient_evidence": "INSUFFICIENT EVIDENCE — 25 imputed as a placeholder; not a finding that the project fails",
     "supported": "SUPPORTED FINDING",
-    "heuristic": "HEURISTIC — no pro forma ran (no land basis, or no legal lot yield); a density estimate, not a finding",
+    "heuristic": "NO PRO FORMA RAN (no land basis, or no county minimum lot size) — 25 held as a placeholder; not a finding",
 }
 
 
@@ -210,6 +261,12 @@ def acreage(rec: dict, net_acres=None) -> dict:
     acq = rec.get("parcel.acquisition_acres")
     poly = rec.get("parcel.gross_acres")
     d = rec.get("parcel.acres_discrepancy_pct")
+    if net_acres is None and poly:
+        # The lot test computes this when it runs; where it cannot (no land basis, no county
+        # minimum) the same arithmetic on the same measurements still describes the ground.
+        sf = rec.get("parcel.sfha_fraction")
+        st = rec.get("parcel.slope_over15_share")
+        net_acres = float(poly) * (1.0 - float(sf or 0.0)) * (1.0 - float(st or 0.0))
     return {"acquisition_acres": _r(acq if acq is not None else poly),
             "acquisition_basis": rec.get("parcel.acquisition_acres_basis") or "mapped polygon",
             "legal_acres": _r(rec.get("parcel.legal_acres")), "polygon_acres": _r(poly),
@@ -257,8 +314,11 @@ def next_steps(p: dict) -> list:
     mn = _ev(p, "active mineral lease")
     if mn and mn.get("status") == "unknown":
         out.append("Check the mineral estate and any active lease.")
-    if (p.get("lots") or {}).get("financial_status") == "insufficient_evidence":
+    fs = (p.get("lots") or {}).get("financial_status")
+    if fs == "insufficient_evidence":
         out.append("Commission a market absorption study before relying on any lot economics.")
+    elif fs == "heuristic":
+        out.append("Confirm the county's minimum lot size for this water source and the land basis, then run the lot test and a market absorption study.")
     return out
 
 

@@ -184,6 +184,35 @@ the score floor ("above N" is strict, "at least N" is not), ranked by the
 score. The develop-and-sell-lots score is labelled apart from the readiness
 "Acre score" and the "Industrial development score".
 
+## Statewide coverage (2026-10-08)
+
+The statewide screen (`docs/statewide-develop-lots-screen-2026-10-08.md`) ran
+the model on every Texas county, and six defects surfaced that a single-county
+run could not show. Each one is fixed, and each has a regression check:
+
+1. **Job centres.** A county outside the 13 the model was built for adds the
+   places within 100 miles of its own centre (`landlocation.job_centers_for`).
+   The 13 keep exactly the set they had.
+2. **Public owners.** The gate reads the statewide spellings: "U S A", a county
+   without "of", port, transit and airport authorities, special districts and
+   parks boards.
+3. **Not a development holding.** A develop-and-sell-lots gate
+   (`strategyscore.holding_class`) excludes two kinds of account:
+   - accounts whose every state land-use code is commercial/industrial,
+     utility, mineral or exempt;
+   - accounts whose owner names a railroad, utility, landfill, quarry, refinery,
+     church, conservation trust, school, airport or plant.
+4. **No county minimum.** The financial line opens at the no-basis anchor (25),
+   not 60.
+5. **Flood share.** Tracts of 100+ acres are measured by area over every piece,
+   not by a dozen sample points (`terrain_bulk.FloodIndex`, also used by
+   `floodzones_bulk`).
+6. **Label.** The no-pro-forma financial state says 25 is held as a placeholder.
+
+In Burnet, only the new gate changes anything: two aggregate and lime holdings
+(53.3 and 56.6) now fail it. No Burnet score moves. Burnet's flood shares predate
+the area method; see the statewide report's limitations.
+
 ## Reproduce
 
 ```sh

@@ -1,0 +1,97 @@
+{
+ "voice": "af_heart",
+ "speed": 1.05,
+ "scenes": [
+  {
+   "id": "intro",
+   "lines": [
+    {"cap": "Acre AI finds land worth developing, anywhere in Texas.",
+     "say": "Acre AI finds land worth developing, anywhere in Texas."},
+    {"cap": "We screened every tract of 500 acres or more in all 254 Texas counties, over 92,000 of them, for developing and selling lots.",
+     "say": "We screened every tract of five hundred acres or more in all two hundred fifty-four Texas counties, over ninety-two thousand of them, for developing and selling lots."}
+   ]
+  },
+  {
+   "id": "statewide",
+   "lines": [
+    {"cap": "Statewide first: 500 acres or more, with a develop-and-sell-lots score of at least 65.",
+     "say": "Statewide first. Five hundred acres or more, with a develop and sell lots score of at least sixty-five."},
+    {"cap": "Acre turns the request into filters, checks every tract against the strategy's eligibility gates, and ranks what's left.",
+     "say": "Acre turns the request into filters, checks every tract against the strategy's eligibility gates, and ranks what's left."},
+    {"cap": "56 tracts make the cut. Most are on the Dallas–Fort Worth growth edge, with more near Houston, San Antonio and Austin.",
+     "say": "Fifty-six tracts make the cut. Most are on the Dallas Fort Worth growth edge, with more near Houston, San Antonio and Austin."}
+   ]
+  },
+  {
+   "id": "hill",
+   "lines": [
+    {"cap": "Now the Hill Country: sixteen counties, with a score of at least 60.",
+     "say": "Now the Hill Country. Sixteen counties, with a score of at least sixty."},
+    {"cap": "22 tracts qualify, each with its score, an uncertainty range and the model version.",
+     "say": "Twenty-two tracts qualify, each with its score, an uncertainty range, and the model version."},
+    {"cap": "The financial line holds a placeholder of 25 on each one until a market study tests the lot economics. It is not a finding.",
+     "say": "The financial line holds a placeholder of twenty-five on each one, until a market study tests the lot economics. It is not a finding."},
+    {"cap": "On the map, the leaders run from Austin's southern edge to the hills north of San Antonio.",
+     "say": "On the map, the leaders run from Austin's southern edge to the hills north of San Antonio."}
+   ]
+  },
+  {
+   "id": "p1",
+   "lines": [
+    {"cap": "First, the top-ranked tract: 1,012 acres on Austin's southern edge, scoring 66.7.",
+     "say": "First, the top-ranked tract. One thousand twelve acres on Austin's southern edge, scoring sixty-six point seven."},
+    {"cap": "It sits in both a water and a sewer service area, with about 1,263 feet of mapped frontage on State Highway 45.",
+     "say": "It sits in both a water and a sewer service area, with about one thousand two hundred sixty-three feet of mapped frontage on State Highway forty-five."},
+    {"cap": "Austin is roughly half an hour away by estimate, and about 920 acres are estimated developable after floodplain and steep ground.",
+     "say": "Austin is roughly half an hour away by estimate, and about nine hundred twenty acres are estimated developable after floodplain and steep ground."}
+   ]
+  },
+  {
+   "id": "p2",
+   "lines": [
+    {"cap": "Next, Hill Country ranch land north of San Antonio: 1,515 acres, scoring 66.6.",
+     "say": "Next, Hill Country ranch land north of San Antonio. One thousand five hundred fifteen acres, scoring sixty-six point six."},
+    {"cap": "A public water provider's service area covers the whole tract, with about 1,768 feet of mapped frontage on State Highway 46.",
+     "say": "A public water provider's service area covers the whole tract, with about one thousand seven hundred sixty-eight feet of mapped frontage on State Highway forty-six."},
+    {"cap": "About 1,394 acres are estimated developable, and the lot test stays indicative until absorption is confirmed.",
+     "say": "About one thousand three hundred ninety-four acres are estimated developable, and the lot test stays indicative until absorption is confirmed."}
+   ]
+  },
+  {
+   "id": "p3",
+   "lines": [
+    {"cap": "Third, 752 acres inside the City of Bulverde, scoring 64.4.",
+     "say": "Third, seven hundred fifty-two acres inside the City of Bulverde, scoring sixty-four point four."},
+    {"cap": "Public water covers the tract, the ground is gentle at about 6% average slope, and about 704 acres are estimated developable.",
+     "say": "Public water covers the tract, the ground is gentle at about six percent average slope, and about seven hundred four acres are estimated developable."}
+   ]
+  },
+  {
+   "id": "compare",
+   "lines": [
+    {"cap": "Side by side, the three show what a developer looks for first.",
+     "say": "Side by side, the three show what a developer looks for first."},
+    {"cap": "All three are in a public water service area. Two front state highways, and the Austin tract adds a sewer service area.",
+     "say": "All three are in a public water service area. Two front state highways, and the Austin tract adds a sewer service area."},
+    {"cap": "Each comes with a short list of next steps: will-serve letters, a wastewater plan, title and survey, and a market study.",
+     "say": "Each comes with a short list of next steps. Will-serve letters, a wastewater plan, title and survey, and a market study."}
+   ]
+  },
+  {
+   "id": "memo",
+   "lines": [
+    {"cap": "The decision memo packages the score, the evidence and the next steps for the acquisition team.",
+     "say": "The decision memo packages the score, the evidence, and the next steps for the acquisition team."},
+    {"cap": "It shows what is measured, what is estimated and what to confirm next, ready to share.",
+     "say": "It shows what is measured, what is estimated, and what to confirm next, ready to share."}
+   ]
+  },
+  {
+   "id": "close",
+   "lines": [
+    {"cap": "Acre AI: every large tract in Texas, ranked and explained, so your team can move first on the strongest land.",
+     "say": "Acre AI. Every large tract in Texas, ranked and explained, so your team can move first on the strongest land."}
+   ]
+  }
+ ]
+}

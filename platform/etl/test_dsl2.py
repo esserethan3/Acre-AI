@@ -232,6 +232,40 @@ check(pl["lots"]["financial_status"] == "insufficient_evidence" and all("not a f
       and "statistical" in pl["band_label"],
       "an unsupported lot test's product verdicts are labelled indicative, and the band is labelled a heuristic range")
 
+print("statewide coverage (2026-10-08)")
+check(LL.job_centers_for("Burnet") is LL.JOB_CENTERS and LL.job_centers_for("Travis") is LL.JOB_CENTERS,
+      "the 13 counties the model was built for keep exactly the job centres they had, so no published score moves")
+den = LL.job_centers_for("Denton")
+check(any(n.startswith("Dallas") for n in den) and any(n.startswith("Fort Worth") for n in den) and set(LL.JOB_CENTERS) <= set(den),
+      "a county outside the 13 adds the places within 100 miles of its own centre (Denton sees Dallas and Fort Worth)")
+v_den = LL.score_location_full({"name": "Denton"}, LocationInputs(lat=33.2, lon=-97.3))[0]
+check(v_den > 50, f"a Denton tract 30 miles from Dallas is no longer scored as remote (location {v_den:.0f})")
+from landspec import PUBLIC_OWNER                                   # noqa: E402
+pub = ["U S A", "U S ARMY CORP OF ENGINEERS", "U S GOVERNMENT", "TRAVIS COUNTY", "TRAVIS COUNTY TRUSTEE", "PORT OF HOUSTON AUTHORITY",
+       "HARRIS COUNTY FLOOD CONTROL DISTRICT", "DART", "DALLAS & FT WORTH CITIES", "MARBLE FALLS CITY OF"]
+private = ["USA REAL ESTATE LLC", "COUNTY LINE RANCH LLC", "HILL COUNTY RANCH LLC", "DARTMOUTH HOLDINGS", "CITIES SERVICE OIL CO", "SMITH JOHN"]
+check(all(PUBLIC_OWNER.search(n) for n in pub) and not any(PUBLIC_OWNER.search(n) for n in private),
+      "the public-owner gate reads the statewide spellings (U S A, a county without 'of', port and transit authorities) and no private name")
+hc = ss.holding_class
+check(hc({"_owner": "BNSF RAILWAY"}) and hc({"_owner": "EXXON MOBIL CORPORATION"}) and hc({"_owner": "CAPITOL AGGREGATES INC"})
+      and hc({"_owner": "NATURE CONSERVANCY THE"}) and hc({"_owner": "TEXAS DISPOSAL SYSTEMS"}),
+      "railroads, refineries, quarries, conservation land and landfills are not development holdings")
+check(not hc({"_owner": "RAILROAD CREEK RANCH LLC"}) and not hc({"_owner": "LIMESTONE RANCH LP"}) and not hc({"_owner": "HANSON JOHN"})
+      and not hc({"_owner": "CONCRETE ISLAND LLC"}),
+      "a ranch named for a creek, a rock or a family is not gated by its name")
+check(hc({"parcel.state_land_use": "F2"}) and hc({"parcel.state_land_use": "J5"}) and hc({"parcel.state_land_use": "X"})
+      and not hc({"parcel.state_land_use": "E1,F1"}) and not hc({"parcel.state_land_use": "D1"}) and not hc({}),
+      "an all-industrial, utility or exempt appraisal class gates; a ranch with one commercial improvement, open-space land, or no code does not")
+ph = ss.develop_lots("Burnet", "P3", {**full, "_owner": "CAPITOL AGGREGATES INC", "parcel.gross_acres": 2000.0, "parcel.land_value": 4_000_000.0})
+check(not ph["gates_passed"] and any(b["gate"] == "NOT_A_DEVELOPMENT_HOLDING" and not b["curable"] for b in ph["blocking"])
+      and ss.flags({"_owner": "CAPITOL AGGREGATES INC"})["ownership.holding_class"],
+      "a quarry holding fails the develop-and-sell-lots gates, and the flag travels to the index (no owner name needed there)")
+
+trav, _ = s2d.county_for(SPEC, "Travis")
+fin_nomin = LS.score_financial(trav, burnet(county="Travis", water_strategy="public_water_ccn"), {"underwritable_lots": None})
+check(fin_nomin.value == LS.FINANCIAL_NO_BASIS_BASE and any("county minimum unknown" in x for x in fin_nomin.penalties),
+      "with no county minimum on file the financial line opens at the no-basis anchor (25), not the 60 a tested tract starts from")
+
 print()
 if FAILS:
     print(f"{len(FAILS)} dsl-2 check(s) FAILED")

@@ -126,6 +126,71 @@ def _job_centers_from_lodes() -> dict[str, tuple[float, float, float]]:
 MAJOR_CENTERS: set = set()
 
 
+# STATEWIDE COVERAGE (2026-10-08). The radius test above runs from the 13
+# counties the model was built for, so a tract in Denton or Fort Bend was
+# scored against Austin and San Antonio and never saw Dallas or Houston — a
+# coverage gap, not a judgement about those places. A county outside the 13
+# now adds every place within the same radius of ITS OWN centre (the county
+# polygon's centroid from data/boundaries/tx_counties.geojson; the radius test
+# needs a point, not a seat). The 13 keep exactly the set they had, so no score
+# published for them moves (test_dsl2 checks Burnet's).
+_ALL_PLACES: dict[str, tuple[float, float, float, int]] = {}
+_EXTRA: dict[str, dict] = {}
+
+
+def _load_places() -> None:
+    import json, os
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "market", "lodes_place_jobs_2022.json")
+    try:
+        places = json.load(open(path))["places"]
+    except (OSError, ValueError, KeyError):
+        return
+    austin = next((p["jobs"] for p in places.values() if p["name"].startswith("Austin city")), None) or 1
+    for p in places.values():
+        if p["jobs"] >= JOB_CENTER_MIN_JOBS:
+            name = p["name"].replace(" city, TX", "").replace(", TX", "")
+            _ALL_PLACES[f"{name} ({p['jobs']:,} jobs)"] = (p["lat"], p["lon"], round(100.0 * p["jobs"] / austin, 2), p["jobs"])
+
+
+def _county_centre(county: str) -> tuple[float, float] | None:
+    import json, os
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "boundaries", "tx_counties.geojson")
+    if "__centres" not in _EXTRA:
+        cen = {}
+        try:
+            for f in json.load(open(path))["features"]:
+                props = f.get("properties") or {}
+                nm = str(props.get("CNTY_NM") or props.get("NAME") or props.get("name") or props.get("county") or "").replace(" County", "").strip()
+                g = f.get("geometry") or {}
+                polys = g["coordinates"] if g.get("type") == "MultiPolygon" else [g.get("coordinates") or []]
+                pts = [pt for poly in polys for pt in (poly[0] if poly else [])]
+                if nm and pts:
+                    cen[nm.lower()] = (sum(pt[1] for pt in pts) / len(pts), sum(pt[0] for pt in pts) / len(pts))
+        except (OSError, ValueError, KeyError):
+            pass
+        _EXTRA["__centres"] = cen
+    return _EXTRA["__centres"].get(county.lower())
+
+
+def job_centers_for(county: str) -> dict[str, tuple[float, float, float]]:
+    """The job centres a parcel in `county` is scored against."""
+    if not county or county in _COUNTY_CENTROIDS:
+        return JOB_CENTERS
+    if county not in _EXTRA:
+        if not _ALL_PLACES:
+            _load_places()
+        c = _county_centre(county)
+        add = {}
+        if c is not None:
+            for name, (la, lo, w, jobs) in _ALL_PLACES.items():
+                if name not in JOB_CENTERS and _hav(la, lo, c[0], c[1]) <= JOB_CENTER_RADIUS_MI:
+                    add[name] = (la, lo, w)
+                    if jobs >= MAJOR_CENTER_MIN_JOBS:
+                        MAJOR_CENTERS.add(name)
+        _EXTRA[county] = {**JOB_CENTERS, **add}
+    return _EXTRA[county]
+
+
 def _hav(a_lat, a_lon, b_lat, b_lon) -> float:
     R = 3958.8
     p1, p2 = math.radians(a_lat), math.radians(b_lat)
@@ -180,7 +245,7 @@ def haversine_mi(a_lat, a_lon, b_lat, b_lon) -> float:
 def estimate_minutes(county: str, lat: float, lon: float) -> dict[str, float]:
     f = TERRAIN_FRICTION.get(county, DEFAULT_FRICTION)
     out = {}
-    for name, (clat, clon, _w) in JOB_CENTERS.items():
+    for name, (clat, clon, _w) in job_centers_for(county).items():
         road_mi = haversine_mi(lat, lon, clat, clon) * f
         out[name] = (road_mi / EFFECTIVE_MPH) * 60.0
     return out
@@ -215,7 +280,9 @@ def gravity_accessibility(minutes: dict[str, float]) -> tuple[float, list[str]]:
     """
     total = 0.0
     contrib: list[tuple[float, str]] = []
-    for name, (_a, _b, w) in JOB_CENTERS.items():
+    # the model's own centres in their fixed order, then any a statewide county adds
+    extra = [(n, _ALL_PLACES[n][2]) for n in minutes if n not in JOB_CENTERS and n in _ALL_PLACES]
+    for name, w in [(n, v[2]) for n, v in JOB_CENTERS.items()] + extra:
         t = minutes.get(name, 999.0)
         t_eff = math.sqrt(t * t + T0 * T0)
         c = w / (t_eff ** BETA)

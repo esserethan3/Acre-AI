@@ -67,7 +67,7 @@ def run(path: str, cad_dir: str, dry: bool = False) -> dict:
     county = os.path.basename(path)[:-5]
     # Streamed: the pass reads centroids, acreage and the parcel rings where
     # rings_bulk drew them; a giant loaded whole is eight gigabytes.
-    data, st = cadio.read_lite(path, ("location.lon", "location.lat", "rings", "parcel.gross_acres") + FIELDS)
+    data, st = cadio.read_lite(path, ("location.lon", "location.lat", "rings", "parcel.part_rings", "parcel.gross_acres") + FIELDS)
     recs = [r for r in data.values() if isinstance(r, dict) and r.get("location.lon") is not None]
     if not recs:
         raise SystemExit("no coordinates")
@@ -103,7 +103,7 @@ def run(path: str, cad_dir: str, dry: bool = False) -> dict:
         for s in range(0, len(mapped), 20000):
             part = mapped[s:s + 20000]
             fracs = idx.fractions_many([(r.get("rings"), r["location.lon"], r["location.lat"],
-                                         r.get("parcel.gross_acres")) for r in part])
+                                         r.get("parcel.gross_acres"), r.get("parcel.part_rings")) for r in part])
             for r, fr in zip(part, fracs):
                 if fr:
                     r[FIELD[key]] = fr

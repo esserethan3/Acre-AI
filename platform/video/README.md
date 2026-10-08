@@ -21,3 +21,16 @@ python3 assemble.py take out acre-ai-burnet-developer-walkthrough
 ```
 
 `audio/`, `take*/` and `out/` are build output and stay out of git.
+
+## The statewide film (2026-10-08)
+
+`statewide/` holds the second film: a statewide search, then the Hill Country,
+with three examples (Travis 0456180304, Comal 780802000100, Comal 740151001800).
+It uses the same `tts.py` and `assemble.py`; its recorder reads the narration
+next to it and the audio from `ACRE_VIDEO_AUDIO`.
+
+```sh
+python3 tts.py statewide/narration.json /tmp/sw_audio <kokoro model dir>
+ACRE_VIDEO_AUDIO=/tmp/sw_audio ACRE_DEMO_PASSWORD=... python3 statewide/record.py take
+ACRE_VIDEO_AUDIO=/tmp/sw_audio python3 assemble.py take out acre-ai-texas-hill-country-walkthrough
+```

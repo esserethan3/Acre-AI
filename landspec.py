@@ -64,7 +64,18 @@ PUBLIC_OWNER = re.compile(
     # through, which is the failure mode this gate exists to prevent.
     r"\b(CITY|TOWN|COUNTY|VILLAGE) OF\b|"
     r"SCHOOL DIST|\bISD\b|MUNICIPAL UTILITY|\bMUD\b|WATER (CONTROL|IMPROVEMENT) DIST|"
-    r"CORPS OF ENGINEERS|TXDOT|DEPARTMENT OF TRANSPORT|HOUSING AUTHORITY)", re.I)
+    r"CORPS OF ENGINEERS|TXDOT|DEPARTMENT OF TRANSPORT|HOUSING AUTHORITY|"
+    # Statewide spellings the Burnet-built list missed (2026-10-08 statewide
+    # screen): "U S A", "U S ARMY CORP OF ENGINEERS", "U S GOVERNMENT", a county
+    # named without "of" ("TRAVIS COUNTY", "TRAVIS COUNTY TRUSTEE"), port,
+    # transit, river and airport authorities, DART, the DFW airport's "DALLAS &
+    # FT WORTH CITIES", flood-control and other special districts, and the
+    # state university systems.
+    r"^\s*U\.? ?S\.? ?A\.?\s*$|\bU\.? ?S\.? (ARMY|GOVERNMENT|GOVT|DEPT|POSTAL|NAVY|AIR FORCE)\b|CORPS? OF ENGINEERS|"
+    r"^[A-Z .'-]+ COUNTY( TRUSTEE)?\s*$|\b(PORT|TRANSIT|RIVER|NAVIGATION|AIRPORT) AUTHORITY\b|^\s*PORT OF |"
+    r"^\s*(DART|DALLAS AREA RAPID TRANSIT)\s*$|\bCITIES\s*$|"
+    r"\b(FLOOD CONTROL|NAVIGATION|DRAINAGE|IRRIGATION|HOSPITAL|COLLEGE|FRESH WATER SUPPLY|SPECIAL UTILITY) DIST|"
+    r"UNIVERSITY OF TEXAS|TEXAS A ?& ?M\b|TEXAS TECH UNIV|BOARD OF REGENTS|\bSTATE OF TX\b|PARKS? BOARD|PARKS (AND|&) REC)", re.I)
 
 
 # ---------------------------------------------------------------- loading ----

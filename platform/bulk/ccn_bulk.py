@@ -120,7 +120,9 @@ def share(path: str, ov: Overlays, min_acres: float = 0.0) -> dict:
             if x1 < bb[0] or x0 > bb[2] or y1 < bb[1] or y0 > bb[3]:
                 continue
             g = g if g.is_valid else make_valid(g)
-            geoms.append(sh_transform(to_alb, g))
+            g = sh_transform(to_alb, g)
+            # projection can turn a valid ring into a self-touching one; repair after it too
+            geoms.append(g if g.is_valid else make_valid(g))
         layers[kind] = (STRtree(geoms), geoms)
     updates = {}
     for apn, r in recs.items():
@@ -129,13 +131,16 @@ def share(path: str, ov: Overlays, min_acres: float = 0.0) -> dict:
         for rings in pieces:
             try:
                 p = Polygon(rings[0], [h for h in rings[1:] if len(h) >= 4] or None)
-                p = p if p.is_valid else make_valid(p)
-                polys.append(sh_transform(to_alb, p))
+                p = sh_transform(to_alb, p if p.is_valid else make_valid(p))
+                polys.append(p if p.is_valid else make_valid(p))
             except Exception:
                 continue
         if not polys:
             continue
-        parcel = unary_union(polys)
+        try:
+            parcel = unary_union(polys)
+        except Exception:                        # a topology conflict that make_valid left behind
+            parcel = unary_union([q.buffer(0) for q in polys])
         if parcel.area <= 0:
             continue
         u = {}
@@ -144,7 +149,10 @@ def share(path: str, ov: Overlays, min_acres: float = 0.0) -> dict:
             if len(idx) == 0:
                 u[f"parcel.{kind}_ccn_share"] = 0.0
                 continue
-            inter = unary_union([geoms[i] for i in idx]).intersection(parcel).area
+            try:
+                inter = unary_union([geoms[i] for i in idx]).intersection(parcel).area
+            except Exception:
+                inter = unary_union([geoms[i].buffer(0) for i in idx]).intersection(parcel.buffer(0)).area
             u[f"parcel.{kind}_ccn_share"] = round(min(1.0, inter / parcel.area), 3)
         updates[apn] = u
     cadio.stamp(path, updates, st, drop=SHARE_FIELDS if not min_acres else ())

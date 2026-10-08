@@ -204,6 +204,46 @@ class FloodIndex:
                 shapely.prepare(u)
                 self.union = u
 
+    # A LARGE TRACT IS MEASURED BY AREA, NOT SAMPLED. The point ladder below stops at
+    # a dozen interior points, which on a 1,500-acre ranch is a grid ~300 m apart: a
+    # creek's 100 m floodplain strip falls between the points and reads 0%. On the
+    # 2026-10-08 statewide screen the sample read 0% where the boundary held 86 acres
+    # (5.7%) of SFHA, and 6.7% where it held 17.1%. Past AREA_MIN_ACRES the share is
+    # the parcel polygon's intersection with the SFHA polygons, by area.
+    AREA_MIN_ACRES = 100.0
+
+    def _area_fraction(self, rings: list, parts: list | None = None) -> float | None:
+        """Every piece of the tract (`rings` and `parcel.part_rings`), by area."""
+        from shapely.geometry import Polygon
+        from shapely.ops import unary_union as _uu
+        try:
+            pieces = []
+            for rg in [rings] + [x for x in (parts or []) if x]:
+                q = Polygon(rg[0], [r for r in rg[1:] if len(r) >= 4])
+                if not q.is_valid:
+                    q = _valid(q)
+                if q is not None and not q.is_empty:
+                    pieces.append(q)
+            p = _uu(pieces) if pieces else None
+            if p is None or p.is_empty or p.area <= 0:
+                return None
+            if not self.geoms:
+                return 0.0
+            if getattr(self, "_tree", None) is None:
+                from shapely.strtree import STRtree
+                self._tree = STRtree(self.geoms)
+            hits = [self.geoms[int(i)] for i in self._tree.query(p)]
+            if not hits:
+                return 0.0
+            from shapely.ops import unary_union
+            try:
+                inter = unary_union(hits).intersection(p).area
+            except Exception:
+                inter = unary_union([h.buffer(0) for h in hits]).intersection(p.buffer(0)).area
+            return round(min(1.0, inter / p.area), 3)
+        except Exception:
+            return None
+
     def inside_many(self, xs, ys):
         """Boolean array: is each (x, y) inside any indexed polygon."""
         np, shapely = self.np, self.shapely
@@ -242,14 +282,24 @@ class FloodIndex:
         parcel's sample points in ONE tree query. Per-parcel calls cost a
         millisecond of Python each; a county is hundreds of thousands."""
         np = self.np
-        xs, ys, counts = [], [], []
-        for rings, lon, lat, acres in items:
+        xs, ys, counts, by_area = [], [], [], {}
+        for k, item in enumerate(items):
+            rings, lon, lat, acres = item[:4]
+            if rings and (acres or 0) >= self.AREA_MIN_ACRES:
+                fr = self._area_fraction(rings, item[4] if len(item) > 4 else None)
+                if fr is not None:
+                    by_area[k] = fr
+                    counts.append(0)
+                    continue
             pts = self.sample_points(rings, lon, lat, acres)
             counts.append(len(pts))
             xs.extend(p[0] for p in pts); ys.extend(p[1] for p in pts)
         mask = self.inside_many(xs, ys)
         out, pos = [], 0
-        for c in counts:
+        for k, c in enumerate(counts):
+            if k in by_area:
+                out.append(by_area[k])
+                continue
             if c == 0:
                 out.append(None)
                 continue
@@ -261,6 +311,10 @@ class FloodIndex:
                  acres: float | None) -> float | None:
         """Share of the parcel inside an SFHA. Clips to the polygon when we have
         one, and falls back to the connector's centroid box when we do not."""
+        if rings and (acres or 0) >= self.AREA_MIN_ACRES:
+            fr = self._area_fraction(rings)
+            if fr is not None:
+                return fr
         pts = self.sample_points(rings, lon, lat, acres)
         if not pts:
             return None
@@ -554,7 +608,7 @@ def main():
     if args.slope or args.shortlist:
         data, _stamp = cadio.read(cad)          # the shortlist scores whole records; it is a hand-run mode on one county
     else:
-        data, _stamp = cadio.read_lite(cad, ("location.lon", "location.lat", "rings", "parcel.gross_acres",
+        data, _stamp = cadio.read_lite(cad, ("location.lon", "location.lat", "rings", "parcel.part_rings", "parcel.gross_acres",
                                              "parcel.avg_slope_pct", "parcel.sfha_fraction"))
     parcels = sum(1 for r in data.values() if isinstance(r, dict))
 
@@ -614,7 +668,7 @@ def main():
         for s in range(0, len(mapped), CHUNK):
             part = mapped[s:s + CHUNK]
             fracs = idx.fractions_many([(rec.get("rings"), rec["location.lon"], rec["location.lat"],
-                                         rec.get("parcel.gross_acres")) for rec in part])
+                                         rec.get("parcel.gross_acres"), rec.get("parcel.part_rings")) for rec in part])
             for rec, fr in zip(part, fracs):
                 if fr is not None:
                     rec["parcel.sfha_fraction"] = fr

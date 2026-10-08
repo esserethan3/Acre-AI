@@ -83,7 +83,9 @@ def render() -> tuple[str, int, int, int]:
     # loaded, and the launch gate reads it out of the index.
     EXTRA = ("county_repair.py", os.path.join(ROOT, "platform", "etl", "stratmap_convert.py"),
              # the acquisition acreage the inventory stamps (--stamp-cad)
-             os.path.join(ROOT, "platform", "etl", "county_inventory.py"))
+             os.path.join(ROOT, "platform", "etl", "county_inventory.py"),
+             # the statewide large-tract pull (identity, measured acreage, land-use class)
+             "large_tracts.py")
     others = []
     for path in [e if os.path.isabs(e) else os.path.join(BULK, e) for e in EXTRA] \
             + sorted(glob.glob(os.path.join(BULK, "*_bulk.py"))):

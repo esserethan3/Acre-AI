@@ -218,6 +218,14 @@ _many = _fi.fractions_many([(_par, -98.45, 30.25, 40.0), (_ring_par, -98.485, 30
 check(_many == [0.0, 1.0, 1.0, 0.0]
       and _many[2] == _fi.fraction(None, -98.485, 30.215, 2.0),
       "the batched fractions equal the one-at-a-time ones, with and without rings")
+# A large tract is measured by area: a floodplain strip 5% of a square tract falls
+# between a dozen sample points (0%), and the area intersection reads it (5%).
+_big = [[[-98.5, 30.2], [-98.4, 30.2], [-98.4, 30.3], [-98.5, 30.3], [-98.5, 30.2]]]
+_strip = [[[-98.5, 30.2], [-98.4, 30.2], [-98.4, 30.205], [-98.5, 30.205], [-98.5, 30.2]]]   # one polygon: a 5% strip
+_fi5 = _tbx.FloodIndex([_strip])
+check(_fi5.fraction(_big, -98.45, 30.25, 2500.0) == 0.05 and _fi5.fraction(_big, -98.45, 30.25, 50.0) == 0.0
+      and _fi5.fractions_many([(_big, -98.45, 30.25, 2500.0)]) == [0.05],
+      "a tract past AREA_MIN_ACRES reads its floodplain strip by area (5%), where a dozen sample points read 0%")
 
 # ---- 3DEP multipoint sampling: the service answers out of order -------------
 # The elevation service returns samples sorted by VALUE, not in request order,

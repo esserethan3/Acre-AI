@@ -702,6 +702,15 @@ def score_financial(county: dict, parcel: Parcel, yb: dict) -> SubScore:
         evid.append(ev("assessed land value", None, "unknown", "", f"heuristic anchored at {FINANCIAL_NO_BASIS_BASE:.0f}"))
 
     if ul is None:
+        # The same anchor as a missing land basis, for the same reason: with no
+        # county minimum on file for this water source no lot count exists and the
+        # pro forma cannot run, and the 60.0 the normal path opens at let "we
+        # could not test the economics" outscore "we tested them" by five points.
+        # Found on the statewide screen (2026-10-08): Travis's rules cover well
+        # and groundwater-system lots only, so every Travis tract on a public
+        # water CCN took 60 and led the state. No Burnet result moves (Burnet has
+        # a minimum for every water source).
+        s = FINANCIAL_NO_BASIS_BASE
         conf = 0.3
         pens.append("no underwritable lot count — county minimum unknown")
     else:

@@ -9,6 +9,7 @@ import imageio_ffmpeg
 
 TAKE, OUT, BASE = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2]), sys.argv[3]
 HERE = os.path.dirname(os.path.abspath(__file__))
+AUDIO = os.environ.get("ACRE_VIDEO_AUDIO", os.path.join(HERE, "audio"))
 FF = imageio_ffmpeg.get_ffmpeg_exe()
 os.makedirs(OUT, exist_ok=True)
 fr = json.load(open(os.path.join(TAKE, "frames.json")))
@@ -35,7 +36,7 @@ with open(lst, "w") as fh:
 SR = 24000
 mix = np.zeros(int((total + 0.5) * SR), dtype=np.float32)
 for x in tl:
-    a, sr = sf.read(os.path.join(HERE, "audio", f"{x['scene']}_{x['i']}.wav"), dtype="float32")
+    a, sr = sf.read(os.path.join(AUDIO, f"{x['scene']}_{x['i']}.wav"), dtype="float32")
     assert sr == SR
     i0 = int(x["rel"] * SR)
     mix[i0:i0 + len(a)] += a[: max(0, len(mix) - i0)]

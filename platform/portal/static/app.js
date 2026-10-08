@@ -198,7 +198,7 @@ async function home() {
 /* -------------------------------------------------------------- search --- */
 function rowsTable(rows, opts = {}) {
   const dsl = rows.some(r => r.strategy_score != null);
-  if (dsl) return strategyRows(rows, opts);
+  if (dsl || opts.strategy) return strategyRows(rows, opts);   // a strategy search with no result keeps its own columns
   return `<div class="tbl"><table><thead><tr>${opts.select ? '<th><span class="sr">Select</span></th>' : ''}<th class="n">#</th><th>County</th><th>Parcel</th><th class="n" title="Acquisition acreage: the district's legal acreage where recorded, else the mapped polygon">Acres</th>${dsl ? '<th class="n" title="Develop-and-sell-lots strategy score (strategyscore.py) with its heuristic uncertainty range (not a statistical interval) and model version; the list is ranked by it">Lots score</th><th>Financial evidence</th>' : ''}<th class="n">${dsl ? 'Acre score' : 'Score'}</th><th>Verdict</th><th class="n">Pwr</th><th class="n">Wtr</th><th class="n">Dev</th><th class="n">Trn</th><th class="n">Com</th><th class="n" title="mapped building footprints in a parcel-sized circle on the centroid (Overture), square feet">Built</th><th>Why</th>${opts.stage ? '<th>Stage</th>' : ''}</tr></thead><tbody>
   ${rows.map(r => `<tr class="click${r.stage ? ' inpipe' : ''}${r.new ? ' isnew' : ''}" data-c="${esc(r.county)}" data-a="${esc(r.apn)}">${opts.select ? `<td><input type="checkbox" class="rsel" data-c="${esc(r.county)}" data-a="${esc(r.apn)}" aria-label="Select ${esc(r.county)} ${esc(r.apn)}"></td>` : ''}<td class="n">${r.rank || ''}</td><td>${esc(r.county)}</td><td class="mono">${esc(r.apn)}${r.new ? ' <span class="pill new">new</span>' : ''}</td><td class="n">${fmt(r.acres)}${r.acres_discrepancy_pct >= 10 ? `<div class="small warn" title="district legal ${fmt(r.legal_acres, 1)} ac vs mapped polygon ${fmt(r.polygon_acres, 1)} ac">polygon ${fmt(r.polygon_acres)} (${fmt(r.acres_discrepancy_pct)}% apart)</div>` : ''}</td>${dsl ? `<td class="n"><b>${fmt(r.strategy_score, 1)}</b><div class="small mute">${fmt(r.strategy_band?.[0], 1)}–${fmt(r.strategy_band?.[1], 1)} · ${esc((r.strategy_version || '').split(' ')[0])}</div></td><td class="small">${esc(FIN_SHORT[r.strategy_financial] || r.strategy_financial || '—')}${r.strategy_gates_passed === false ? ' <span class="warn">blocked</span>' : ''}</td>` : ''}<td class="n">${dsl ? sc(r.readiness) : `<b>${sc(r.readiness)}</b>`}</td><td>${pill(r.verdict)}</td>
     ${['power', 'water', 'development', 'transportation', 'commercial'].map(k => `<td class="n">${sc(r.components?.[k]?.score)}</td>`).join('')}<td class="n small">${builtCell(r)}</td><td class="small">${esc((r.highlights || [])[0] || (r.reasons || [])[0] || '')}</td>${opts.stage ? `<td>${r.stage ? `<span class="pill stage">${esc(STAGE_LABEL[r.stage] || r.stage)}</span>${r.project ? `<div class="small mute">${esc(r.project)}</div>` : ''}` : ''}</td>` : ''}</tr>`).join('')}
@@ -295,7 +295,7 @@ async function searchView(q, overrides) {
   ${f.strategy && !top ? '<p class="warn">Nothing qualified. Loosen the acreage or the score floor, or drop a requirement the chips show was read too strictly.</p>' : ''}
   ${top && f.strategy ? `<p class="small mute">${fmt(f.qualified)} parcel${f.qualified === 1 ? '' : 's'} met every requirement and passed the strategy's eligibility gates, ranked by the ${esc(f.strategy_label)} (model ${esc((f.strategy_versions || []).join(', '))}). These are screening results: a financial value of 25 is imputed for insufficient evidence, and lot-test results are indicative.</p>` : ''}
   ${f.strategy ? '' : top ? `<p class="small mute">Tier 1 is ${f.tier1.length} of ${fmt(f.analysed)} Texas parcels analysed (the top ${pct(100 * f.tier1.length / f.analysed)}) and ${f.tier1.length} of the ${fmt(f.qualified)} that qualified. Target: ${esc(USE_LABEL[f.target.use] || f.target.use)}, ${fmt(f.target.load_mw)} MW, ${fmt(f.target.water_afy)} acre-ft/yr, ${fmt(f.target.acres[0])}–${fmt(f.target.acres[1])} acres.</p>` : '<p class="warn">Nothing qualified. Loosen a distance or the acreage, or drop a requirement the chips show was read too strictly.</p>'}
-  <h2 class="row">Tier 1${f.in_pipeline ? `<label class="small right" style="font-weight:400"><input type="checkbox" id="hidePipe"> hide the ${f.in_pipeline} already in a pipeline</label>` : ''}</h2>${rowsTable(f.tier1, {stage: !!f.in_pipeline, select: canEdit})}
+  <h2 class="row">Tier 1${f.in_pipeline ? `<label class="small right" style="font-weight:400"><input type="checkbox" id="hidePipe"> hide the ${f.in_pipeline} already in a pipeline</label>` : ''}</h2>${rowsTable(f.tier1, {stage: !!f.in_pipeline, select: canEdit, strategy: !!f.strategy})}
   ${f.qualified > f.tier1.length ? `<h2>Qualified, next ${Math.min(75, f.qualified_rows.length - f.tier1.length)}</h2>${rowsTable(f.qualified_rows.filter(r => !f.tier1.some(t => t.apn === r.apn && t.county === r.county)).slice(0, 75), {stage: !!f.in_pipeline, select: canEdit})}` : ''}`;
   bindRows(v); if ($('#hidePipe')) $('#hidePipe').onchange = () => v.querySelectorAll('tr.inpipe').forEach(tr => { tr.hidden = $('#hidePipe').checked; });
   if (canEdit) {
@@ -392,7 +392,7 @@ function saveSearchDialog(q, f) {
   api('/api/projects').then(pl => { $('#ssProj').innerHTML += pl.projects.map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join(''); });
   $('#ssGo').onclick = async () => {
     const a_ = f.profile && f.profile.area;
-    await api('/api/searches', {body: {text: q, name: $('#ssName').value, project_id: $('#ssProj').value || null, monitor: $('#ssMon').checked,
+    await api('/api/searches', {body: {text: q, name: $('#ssName').value, project_id: $('#ssProj').value ? +$('#ssProj').value : null, monitor: $('#ssMon').checked,
       area: a_ ? (a_.bbox ? {bbox: a_.bbox} : {circle: a_.circle}) : null,
       counts: {analysed: f.analysed, matched: f.matched, qualified: f.qualified, tier1: f.tier1.length}, keys: f.tier1.map(r => `${r.county}|${r.apn}`)}});
     toast('Saved'); closeDrawer();
@@ -686,8 +686,8 @@ async function site(county, apn) {
     <label class="small mute" for="sNote" style="display:block;margin-top:8px">Note</label><textarea id="sNote" style="width:100%" placeholder="Called the district: 1,200 AF/yr is permittable on this tract."></textarea>
     <div class="row" style="margin-top:6px"><button class="pri sm" id="sNoteGo">Add note</button><span class="small mute">It lands on this parcel's record in ${esc(s.pipeline[0].project || 'the pipeline')}.</span></div>
     <div id="sNoteList" class="small" style="margin-top:10px"></div></details>` : ''}
-  <div class="grid" style="grid-template-columns:2fr 1fr">
-    <div class="grid">
+  <div class="grid" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr)">   <!-- minmax, here and in each column: a wide table scrolls inside its card instead of squeezing the other column -->
+    <div class="grid" style="grid-template-columns:minmax(0,1fr)">
       <figure class="card aerial" id="aerialCard" hidden><img id="aerialImg" alt="" loading="lazy"><figcaption id="aerialCap" class="small mute"></figcaption></figure>
       <section class="card" id="changeCard" aria-labelledby="changeH" hidden><h2 id="changeH" style="margin:0 0 6px">What changed</h2><p class="small mute" id="changeStatus">Comparing two NAIP years on this window — ten to twenty seconds on the first look…</p><div id="changeBody"></div></section>
       <section class="card" id="geomCard" aria-labelledby="geomH" hidden><h2 id="geomH" style="margin:0 0 6px">Parcel geometry</h2><p class="small mute" id="geomStatus">Measuring the tract on its outline — flood, wetlands, grade, corridors, frontage…</p><div id="geomBody"></div></section>
@@ -710,7 +710,7 @@ async function site(county, apn) {
       ${compOrder(s).map(k => section(SECTION_TITLE[k], s.sections[k], k)).join('')}
       ${evidenceCard(s)}
     </div>
-    <div class="grid" style="align-content:start">
+    <div class="grid" style="align-content:start;grid-template-columns:minmax(0,1fr)">
       <div class="card"><h2 style="margin:0 0 6px">Potential problems</h2><ul class="t">${(s.penalties.length ? s.penalties : ['none measured']).slice(0, 10).map(p => `<li class="small">${esc(p)}</li>`).join('')}</ul></div>
       <div class="card"><h2 style="margin:0 0 6px">Outstanding diligence</h2><ol class="small" style="padding-left:18px">${(s.diligence || []).map(p => `<li>${esc(p)}</li>`).join('')}</ol></div>
       <div class="card"><h2 style="margin:0 0 6px">Next actions</h2><ol class="small" style="padding-left:18px">${(s.next_actions || []).map(p => `<li>${esc(p)}</li>`).join('')}</ol></div>
@@ -962,11 +962,11 @@ async function loadRoom(s) {
 /* ------------------------------------------------------------ scenarios --- */
 function renderScenario(out, r) {
   const b = r.base, v = r.variants[0]; const d = (a, c) => { const x = (c || 0) - (a || 0); return x === 0 ? '<span class="mute">±0</span>' : `<span class="${x > 0 ? 'ok' : 'warn'}">${x > 0 ? '+' : ''}${fmt(x)}</span>`; };
-  const site = x => `<a href="#/site/${encodeURIComponent(x.county)}/${encodeURIComponent(x.apn)}">${esc(x.county)} ${esc(x.apn)}</a> <span class="small mute">${sc(x.readiness)} · ${esc(x.verdict || '')}</span>`;
+  const site = x => `<a href="#/site/${encodeURIComponent(x.county)}/${encodeURIComponent(x.apn)}">${esc(x.county)} ${esc(x.apn)}</a> <span class="small mute">${x.strategy_score != null ? `lots score ${fmt(x.strategy_score, 1)} · ${fmt(x.acres)} ac` : `${sc(x.readiness)} · ${esc(x.verdict || '')}`}</span>`;   // a strategy search names the score it ranks on
   out.innerHTML = `<p class="small"><b>${esc(v.label)}</b> against <b>${esc(b.label)}</b> · ${r.seconds}s</p>
     <div class="tbl"><table><thead><tr><th>Step</th><th class="n">As asked</th><th class="n">Scenario</th><th class="n">Change</th></tr></thead><tbody>
       ${[['Texas parcels analysed', 'analysed'], ['Meet the hard requirements', 'matched'], ['Qualified', 'qualified'], ['Tier 1', 'tier1']].map(([l, k]) => `<tr><td>${l}</td><td class="n">${fmt(b.counts[k])}</td><td class="n">${fmt(v.counts[k])}</td><td class="n">${d(b.counts[k], v.counts[k])}</td></tr>`).join('')}
-      <tr><td>Target</td><td class="n small">${fmt(b.target.load_mw)} MW · ${fmt(b.target.water_afy)} AF/yr · ${fmt(b.target.acres[0])}–${fmt(b.target.acres[1])} ac</td><td class="n small">${fmt(v.target.load_mw)} MW · ${fmt(v.target.water_afy)} AF/yr · ${fmt(v.target.acres[0])}–${fmt(v.target.acres[1])} ac</td><td></td></tr></tbody></table></div>
+      <tr><td>Target</td>${[b, v].map(x => `<td class="n small">${(b.top[0] || {}).strategy_score != null ? '' : `${fmt(x.target.load_mw)} MW · ${fmt(x.target.water_afy)} AF/yr · `}${fmt(x.target.acres[0])}–${fmt(x.target.acres[1])} ac${x.overrides && x.overrides.flood_max_pct != null ? ` · floodplain ≤ ${fmt(x.overrides.flood_max_pct)}%` : ''}</td>`).join('')}<td></td></tr></tbody></table></div>
     <div class="grid2" style="margin-top:8px"><div><h4 class="up">Enter Tier 1 (${v.entrants.length})</h4>${v.entrants.length ? `<ul class="t small">${v.entrants.slice(0, 10).map(x => `<li>${site(x)}</li>`).join('')}</ul>` : '<p class="small mute">none</p>'}</div>
       <div><h4 class="up">Leave Tier 1 (${v.leavers.length})</h4>${v.leavers.length ? `<ul class="t small">${v.leavers.slice(0, 10).map(x => `<li>${site(x)}</li>`).join('')}</ul>` : '<p class="small mute">none</p>'}</div></div>
     ${v.moved.length ? `<h4 class="up" style="margin-top:8px">Scores that moved (still Tier 1)</h4><ul class="t small">${v.moved.map(m => `<li><a href="#/site/${encodeURIComponent(m.county)}/${encodeURIComponent(m.apn)}">${esc(m.county)} ${esc(m.apn)}</a> ${sc(m.before)} → ${sc(m.after)} · ${esc(m.verdict || '')}</li>`).join('')}</ul>` : ''}

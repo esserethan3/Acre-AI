@@ -60,3 +60,29 @@ python3 tts.py landrecords/narration.json /tmp/lr_audio <kokoro model dir>
 ACRE_VIDEO_AUDIO=/tmp/lr_audio ACRE_DEMO_PASSWORD=... python3 landrecords/record.py take
 ACRE_VIDEO_AUDIO=/tmp/lr_audio python3 assemble.py take out acre-ai-land-records-walkthrough
 ```
+
+## The product demonstration (2026-10-08)
+
+`demo/` is the demonstration for land-development teams: one Texas land search,
+followed from the question to the acquisition hand-off, in eight chapters, with a
+separate deep dive on Railroad Commission wells and pay zones. It records at
+2560×1440 (1707×860 CSS px at 1.5×). The assembler adds a 150 px band under the portal
+frame for the captions, the chapter and the data status ("LIVE …" or "SAMPLE
+INSTRUMENTS · FICTITIOUS PARTIES"), so captions never cover the screen.
+
+Each narration line starts when the choreography reaches it, so a slow response
+becomes a pause instead of a voice describing a screen that has not arrived. The
+preview is recorded last and assembled first.
+
+Files the film downloads (the memo PDF and the runsheet Excel) are opened in a plain
+viewer page built from the downloaded file itself.
+
+The storyboard, the feature coverage, the evidence note and the exports are in
+`docs/video/acre-ai-demo/`.
+
+```sh
+python3 tts.py demo/narration.json /tmp/demo_audio <kokoro model dir>
+ACRE_VIDEO_AUDIO=/tmp/demo_audio ACRE_DEMO_PASSWORD=... python3 demo/record.py /tmp/take          # a fresh demo workspace
+ACRE_VIDEO_AUDIO=/tmp/demo_audio python3 demo/assemble.py /tmp/take /tmp/out acre-ai-demo main
+ACRE_VIDEO_AUDIO=/tmp/demo_audio python3 demo/assemble.py /tmp/take /tmp/out acre-ai-demo-deep-dive deep
+```

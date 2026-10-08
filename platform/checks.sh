@@ -40,6 +40,7 @@ run "deed-index format suite" python3 platform/deeds/test_index_format.py
 run "tax-delinquency suite"   python3 platform/delinquency/test_delinquency.py
 run "portal suite"            python3 platform/portal/test_portal.py
 run "tenancy suite"           python3 platform/portal/test_tenancy.py
+run "land records suite"      python3 platform/portal/test_records.py
 run "portal browser smoke"    python3 platform/portal/smoke_portal.py
 
 if [ "$1" = "--pyright" ]; then

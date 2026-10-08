@@ -55,7 +55,9 @@ copies made from it for review.
 - **Preview re-take:** the 30-second preview was re-recorded on its own after the main
   take, on the same workspace, so that the task list appears only after the water line
   has finished. `platform/video/demo/splice.py` puts it in place of the first preview.
-  The other scenes are the main take as recorded.
+  The other scenes are the main take as recorded, with one edit: in chapter 7 the
+  runsheet line started 4.5 s before the runsheet tab opened, so it was moved to start
+  when the tab is on screen. The recorder now cues that line there.
 - **Storyboard:** `platform/video/demo/storyboard.py` writes `storyboard.md` from the
   final edit.
 

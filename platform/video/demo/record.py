@@ -905,11 +905,12 @@ async def main():
             await r.wait("#drawer:not([hidden]) table"); await zz(0.6)
             await r.hl("document.getElementById('drawer')", 4)
             await r.shot("copy_request")
-            await cue(6, 0.0)
+            await cue(5, DUR[("recsample", 5)])                     # the draft stays up until its line has ended
             await r.click("document.getElementById('drawerClose')", 0.5, 0.5, 800)
             await zz(0.3)
             await r.click("[...document.querySelectorAll('.rec-tabs a')].find(a => a.textContent.trim().startsWith('Runsheet'))", 0.5, 0.5, 900)
             await r.wait("#rsCard .rec-note"); await zz(0.5)
+            await cue(6, 0.0)                                       # the runsheet line plays over the runsheet
             await r.click("document.querySelector('.rec-note[data-id=S01]')", 0.5, 0.5, 900)
             await r.type(RS_NOTE, 2.4)
             await r.click("document.querySelector('#rsCard b')", 0.5, 0.5, 600)        # blur: the note saves

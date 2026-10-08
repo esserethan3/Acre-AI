@@ -1,0 +1,52 @@
+{
+ "county": "Travis",
+ "apn": "0456180304",
+ "as_of": "2026-10-08",
+ "surveys": [
+  {
+   "abstract": "A-218",
+   "abstract_no": "218",
+   "county_code": "453",
+   "survey": "DOWMAN, H M",
+   "block": "",
+   "section": "536",
+   "survey2": "",
+   "objectid": 281102,
+   "acres": 1475.1,
+   "tract_acres_in": 997.7,
+   "share_of_tract": 0.99,
+   "share_of_survey": 0.676,
+   "named_by_district": true
+  },
+  {
+   "abstract": "A-428",
+   "abstract_no": "428",
+   "county_code": "453",
+   "survey": "IRVINE, J S",
+   "block": "",
+   "section": "4",
+   "survey2": "",
+   "objectid": 281100,
+   "acres": 701.4,
+   "tract_acres_in": 5.6,
+   "share_of_tract": 0.006,
+   "share_of_survey": 0.008,
+   "named_by_district": false
+  }
+ ],
+ "counts": {
+  "on_tract": 1,
+  "on_tract_active": 0,
+  "on_tract_permitted": 0,
+  "on_tract_plugged": 1,
+  "within_radius": 2,
+  "laterals_under": 0,
+  "pipelines_crossing": 24
+ },
+ "located": 3,
+ "wells_without_permit_data": 0,
+ "zones": [],
+ "wells": [],
+ "basis": "A zone is the reservoir named in the RRC field the well was completed in (the word in the field name's parentheses), at the completion depth its permit states; the year is the completion date the RRC records. A regulatory field is not a log pick, and a completion is not a statement of what still produces.",
+ "source": "RRC public map service (locations) and Drilling Permit (W-1) query (operator, fields, depths, dates)"
+}

@@ -1,0 +1,402 @@
+'use strict';
+/* Land records desk: find the abstract, the tract it holds, the instruments recorded against it and the wells on it.
+   Routes: #/records[/advanced] · #/records/tract/{county}/{apn}[/documents|analysis|zones|runsheet] · #/records/doc/{county}/{apn}/{id}
+   Server: landrecords.py (RRC surveys, wells, W-1 permits), instruments.py (clerk rows or the labelled sample set, OCR reading, runsheet). */
+const REC = {sample: store.get('rec.sample', {}), last: store.get('rec.last', {})};
+const recKey = (c, a) => `${c}|${a}`;
+const recSample = (c, a) => !!REC.sample[recKey(c, a)];
+const recQS = (c, a) => recSample(c, a) ? '?sample=1' : '';
+const recPath = (c, a) => `/api/records/tract/${encodeURIComponent(c)}/${encodeURIComponent(a)}`;
+const recHash = (c, a, tab) => `#/records/tract/${encodeURIComponent(c)}/${encodeURIComponent(a)}${tab ? '/' + tab : ''}`;
+const IMAGERY = ['https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryTopo/MapServer/tile/{z}/{y}/{x}'];
+const KIND_LABEL = {conveyance: 'Conveyance', lease: 'Lease', release: 'Release', assignment: 'Assignment', pooling: 'Pooling', easement: 'Easement', lien: 'Lien', plat: 'Plat', other: 'Other'};
+const STATE_COL = {active: '#2fbf71', permitted: '#f2b33d', 'plugged or dry': '#9aa3ab', other: '#c9ced3'};
+const mlab = m => m ? `<span class="mlab ${esc(m.split(' ')[0])}">${esc(m)}</span>` : '';
+const src = (k, t) => `<span class="rec-src ${k}">${esc(t || k)}</span>`;
+const nameCase = s => String(s || '').split(' ').map(w => /^(LLC|LP|T&P|RR|II|III)[,.]?$/.test(w) ? w : /^(OF|AND|THE)$/.test(w) ? w.toLowerCase() : w.charAt(0) + w.slice(1).toLowerCase()).join(' ');
+const parties = r => `<span class="parties">${esc((r.grantors || []).map(nameCase).join('; ') || '—')}<span class="arr">→</span>${esc((r.grantees || []).map(nameCase).join('; ') || '—')}</span>`;
+let RECMAP = null;
+
+function recRings(rings) { return {type: 'Polygon', coordinates: rings}; }
+function recBounds(rings) {
+  let x0 = 180, y0 = 90, x1 = -180, y1 = -90;
+  (rings || []).forEach(r => r.forEach(([x, y]) => { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }));
+  return [[x0, y0], [x1, y1]];
+}
+function recMap(el, bounds, imagery = true) {
+  if (RECMAP) { try { RECMAP.remove(); } catch (e) {} RECMAP = null; }
+  const m = new maplibregl.Map({container: el, style: {version: 8, glyphs: new URL('/vendor/glyphs/', location.href).href + '{fontstack}/{range}.pbf',
+    sources: {base: {type: 'raster', tileSize: 256, maxzoom: 16, tiles: imagery ? IMAGERY : BASE_TILES, attribution: BASE_ATTRIB}},
+    layers: [{id: 'bg', type: 'background', paint: {'background-color': '#1b2329'}}, {id: 'base', type: 'raster', source: 'base', paint: {'raster-opacity': imagery ? 0.92 : 1}}]},
+    bounds, fitBoundsOptions: {padding: 40}, attributionControl: true});
+  m.addControl(new maplibregl.NavigationControl({showCompass: false}), 'top-right');
+  RECMAP = m;
+  return new Promise(res => m.on('load', () => res(m)));
+}
+function recLine(m, id, data, color, width = 2, dash) {
+  m.addSource(id, {type: 'geojson', data});
+  m.addLayer({id, type: 'line', source: id, paint: {'line-color': color, 'line-width': width, ...(dash ? {'line-dasharray': dash} : {})}});
+}
+function recFill(m, id, data, color, opacity) {
+  m.addSource(id, {type: 'geojson', data});
+  m.addLayer({id: id + '-f', type: 'fill', source: id, paint: {'fill-color': color, 'fill-opacity': opacity}});
+  m.addLayer({id: id + '-l', type: 'line', source: id, paint: {'line-color': color, 'line-width': 2}});
+}
+function recLabel(m, id, features, color = '#ffffff', size = 13) {
+  m.addSource(id, {type: 'geojson', data: {type: 'FeatureCollection', features}});
+  m.addLayer({id, type: 'symbol', source: id, layout: {'text-field': ['get', 't'], 'text-font': ['Open Sans Bold'], 'text-size': size, 'text-allow-overlap': true},
+    paint: {'text-color': color, 'text-halo-color': '#111', 'text-halo-width': 1.6}});
+}
+const centroid = rings => { const r = rings[0]; let x = 0, y = 0; r.forEach(p => { x += p[0]; y += p[1]; }); return [x / r.length, y / r.length]; };
+
+/* ------------------------------------------------------------- desk home --- */
+async function recordsView(sub, ...rest) {
+  if (RECMAP) { try { RECMAP.remove(); } catch (e) {} RECMAP = null; }
+  if (sub === 'tract') return recTract(...rest);
+  if (sub === 'doc') return recDoc(...rest);
+  if (sub === 'advanced') return recAdvanced();
+  return recHome(sub);
+}
+
+function recHeader(kicker, title, sub, right = '') {
+  return `<div class="rec-head"><div><div class="rec-kicker">${esc(kicker)}</div><h1>${title}</h1><div class="sub">${sub}</div></div><div class="row">${right}</div></div>`;
+}
+
+async function recHome(tab) {
+  tab = tab || REC.last.tab || 'abstract';
+  const v = $('#view');
+  const TABS = [['abstract', 'Abstract & survey'], ['parcel', 'Parcel or account'], ['party', 'Owner or party'], ['instrument', 'Instrument'], ['wells', 'Wells (API)']];
+  const L = REC.last;
+  const county = `<div><label for="rcCounty">County</label><input id="rcCounty" list="rcCounties" value="${esc(L.county || 'Travis')}"></div>`;
+  const forms = {
+    abstract: `${county}<div><label for="rcAbs">Abstract</label><input id="rcAbs" value="${esc(L.abstract || '')}" placeholder="218"></div><div><label for="rcSur">Survey</label><input id="rcSur" value="${esc(L.survey || '')}" placeholder="Dowman"></div><div><label for="rcBlk">Block</label><input id="rcBlk" value="${esc(L.block || '')}" placeholder="41 T1S"></div><div><label for="rcSec">Section</label><input id="rcSec" value="${esc(L.section || '')}" placeholder="13"></div>`,
+    parcel: `${county}<div style="grid-column:span 3"><label for="rcApn">Appraisal account or GEO ID</label><input id="rcApn" value="${esc(L.apn || '')}" placeholder="0456180304"></div>`,
+    party: `${county}<div style="grid-column:span 3"><label for="rcParty">Grantor or grantee on a recorded instrument</label><input id="rcParty" value="${esc(L.party || '')}"></div>`,
+    instrument: `${county}<div><label for="rcVol">Volume</label><input id="rcVol"></div><div><label for="rcPg">Page</label><input id="rcPg"></div><div><label for="rcInst">Instrument no.</label><input id="rcInst"></div>`,
+    wells: `<div style="grid-column:span 2"><label for="rcApi">API number</label><input id="rcApi" value="${esc(L.api || '')}" placeholder="42-329-37813"></div>`,
+  };
+  v.innerHTML = recHeader('Land records', 'Find the abstract. Know what is recorded against it.',
+      'Every Texas tract sits in an original survey. Name the abstract, the survey, the block and section, an account, a party or a well, and Acre finds the land, the instruments and the wells on it.',
+      `<a class="ul" href="#/records/advanced">Advanced search →</a>`) +
+    `<div class="rec-stats" id="rcStats">${'<div class="rec-stat"><b>…</b><span>&nbsp;</span></div>'.repeat(5)}</div>
+     <div class="card"><div class="rec-tabs" role="tablist">${TABS.map(([k, t]) => `<a href="#/records/${k}" class="${k === tab ? 'on' : ''}" role="tab" aria-selected="${k === tab}">${t}</a>`).join('')}</div>
+     <form id="rcForm" class="rec-search">${forms[tab] || forms.abstract}<div><button class="pri" type="submit" style="width:100%">Find</button></div></form>
+     <datalist id="rcCounties"></datalist></div>
+     <div id="rcOut" style="margin-top:14px"></div>`;
+  api('/api/records/stats', {quiet: true}).then(s => {
+    $('#rcStats').innerHTML = [[fmt(s.counties), 'counties covered'], [fmt(s.surveys_mapped), 'original surveys mapped ' + src('glo', 'GLO·RRC')],
+      [fmt(s.wells_located), 'wells located ' + src('rrc', 'RRC')], [fmt(s.parcels_mapped), 'parcels analysed ' + src('acre', 'Acre')],
+      (s.clerk_counties || []).length ? [fmt(s.clerk_counties.length), `counties with clerk records loaded ${src('clerk', 'Clerk')}`] : ['0 <span style="font-size:15px" class="mute">of 254</span>', `county clerk indexes loaded ${src('clerk', 'Clerk')}<br><span class="small">a labelled sample set shows the desk meanwhile</span>`]]
+      .map(([b, t]) => `<div class="rec-stat"><b>${b}</b><span>${t}</span></div>`).join('');
+  }).catch(() => {});
+  api('/api/records/counties', {quiet: true}).then(r => { $('#rcCounties').innerHTML = (r.counties || []).map(n => `<option value="${esc(n)}">`).join(''); }).catch(() => {});
+  $('#rcForm').onsubmit = async e => {
+    e.preventDefault();
+    const val = id => ($('#' + id) ? $('#' + id).value.trim() : '');
+    const c = val('rcCounty');
+    REC.last = {...REC.last, tab, county: c || REC.last.county, abstract: val('rcAbs'), survey: val('rcSur'), block: val('rcBlk'), section: val('rcSec'), apn: val('rcApn'), party: val('rcParty'), api: val('rcApi')};
+    store.set('rec.last', REC.last);
+    const out = $('#rcOut'); out.innerHTML = '<p class="mute">Searching…</p>';
+    if (tab === 'parcel') { location.hash = recHash(c, val('rcApn')); return; }
+    if (tab === 'wells') return recApiLookup(val('rcApi'), out);
+    if (tab === 'party' || tab === 'instrument') {
+      const r = await api('/api/records/search', {body: {county: c, party: val('rcParty'), volume: val('rcVol'), page: val('rcPg'), inst: val('rcInst'), search_in: ['documents'], sample: Object.keys(REC.sample).some(k => k.startsWith(c + '|'))}});
+      out.innerHTML = `<div class="card">${r.documents.length ? recDocTable(r.documents, {compact: true}) : `<p>No recorded instrument in the loaded clerk records names that. ${src('clerk', 'Clerk')}</p><p class="small mute">Party search reads the county clerk's index rows Acre holds — not the appraisal roll. No clerk records are loaded for ${esc(c)} County yet.</p>`}</div>`;
+      return;
+    }
+    const qs = new URLSearchParams({county: c}); ['abstract', 'survey', 'block', 'section'].forEach(k => { if (REC.last[k]) qs.set(k, REC.last[k]); });
+    const r = await api('/api/records/surveys?' + qs);
+    recSurveyResult(r, out, c);
+  };
+}
+
+async function recApiLookup(apiNo, out) {
+  out.innerHTML = '<p class="mute">Asking the Railroad Commission…</p>';
+  const r = await api('/api/records/well?api=' + encodeURIComponent(apiNo));
+  if (!r.well) { out.innerHTML = `<div class="card">${esc(r.why || 'Nothing came back for that API number.')}</div>`; return; }
+  const w = r.well, s = w.survey || {};
+  out.innerHTML = `<div class="card"><h2 style="margin-top:0">${esc(r.api10)} ${src('rrc', 'RRC')}</h2><div class="kv">
+    <div>Operator</div><div>${esc(w.operator || '—')}</div><div>Lease · well</div><div>${esc(w.lease || '—')} · ${esc(w.well_no || '')}</div>
+    <div>Fields</div><div>${(w.fields || []).map(f => `${esc(f.field)}${f.depth_ft ? ` <span class="mute">at ${fmt(f.depth_ft)} ft</span>` : ''}`).join('<br>') || '—'}</div>
+    <div>Spud · completed</div><div>${esc(w.spud || '—')} · ${esc(w.completed || '—')}</div><div>Survey</div><div>${esc([s.section && 'Section ' + s.section, s.block && 'Block ' + s.block, s.survey, s.abstract && 'A-' + s.abstract, s.county && s.county + ' County'].filter(Boolean).join(', ') || '—')}</div></div>
+    ${s.county ? `<div class="row" style="margin-top:10px"><button class="pri sm" id="rcGoSurvey">Find this survey →</button></div>` : ''}</div>`;
+  if ($('#rcGoSurvey')) $('#rcGoSurvey').onclick = () => { REC.last = {...REC.last, tab: 'abstract', county: s.county, abstract: s.abstract, block: s.block, section: s.section, survey: ''}; store.set('rec.last', REC.last); location.hash = '#/records/abstract'; setTimeout(() => $('#rcForm') && $('#rcForm').requestSubmit(), 400); };
+}
+
+async function recSurveyResult(r, out, county) {
+  if (!r.surveys || !r.surveys.length) { out.innerHTML = `<div class="card">${esc(r.why || 'No survey answers that in ' + county + ' County.')}</div>`; return; }
+  const s0 = r.surveys[0], ps = r.parcels || [];
+  const inIdx = ps.filter(p => p.apn);
+  out.innerHTML = `<div class="rec-split"><div><div id="rcMap" class="rec-map"></div><div class="small mute" style="margin-top:6px">Survey outline: the GLO's original surveys as the RRC maps them ${src('glo', 'GLO·RRC')} · parcels: TxGIO StratMap ${src('cad', 'CAD')}. A drawn outline is not a boundary survey.</div></div>
+    <div class="grid" style="gap:12px">
+      <div class="card" id="rcAbsCard"><div class="up">Abstract${r.surveys.length > 1 ? 's' : ''} (${r.surveys.length})</div>
+        ${r.surveys.slice(0, 6).map((s, i) => `<div class="row" style="padding:8px 0;border-bottom:1px solid var(--line2)"><div><b style="font-size:16px">${esc(s.abstract)}</b> ${i === 0 ? mlab('EXACT') : ''}<div class="small">${esc(s.label)}</div></div><div class="right n">${fmt(s.acres)} ac</div></div>`).join('')}</div>
+      <div class="card" id="rcParcels"><div class="row"><div class="up">Parcels drawn in ${esc(s0.abstract)} (${ps.length})</div><span class="right small mute">${inIdx.length} in the Acre index</span></div>
+        <div class="tbl" style="max-height:300px;overflow:auto"><table><thead><tr><th>Account</th><th class="n">Acres in survey</th><th class="n">Share</th><th></th></tr></thead><tbody>
+        ${ps.slice(0, 40).map(p => `<tr class="${p.apn ? 'click' : ''}" ${p.apn ? `data-c="${esc(county)}" data-a="${esc(p.apn)}"` : ''}><td class="mono">${esc(p.geo_id || p.prop_id)}</td><td class="n">${fmt(p.acres_in, 1)}</td><td class="n">${Math.round(p.share_in * 100)}%</td><td>${p.apn ? '<a>Open →</a>' : ''}</td></tr>`).join('')}
+        </tbody></table></div></div></div></div>`;
+  out.querySelectorAll('tr.click').forEach(tr => tr.onclick = () => location.hash = recHash(tr.dataset.c, tr.dataset.a));
+  const m = await recMap('rcMap', recBounds(s0.rings));
+  recFill(m, 'parc', {type: 'FeatureCollection', features: ps.filter(p => !p.apn).map(p => ({type: 'Feature', geometry: recRings(p.rings)}))}, '#e8eef2', 0.06);
+  recFill(m, 'idx', {type: 'FeatureCollection', features: inIdx.map(p => ({type: 'Feature', geometry: recRings(p.rings), properties: {apn: p.apn}}))}, '#4fd1c5', 0.30);
+  recLine(m, 'svy', {type: 'FeatureCollection', features: r.surveys.slice(0, 6).map(s => ({type: 'Feature', geometry: recRings(s.rings)}))}, '#ff4d3d', 3.2);
+  recLabel(m, 'svyl', [{type: 'Feature', geometry: {type: 'Point', coordinates: centroid(s0.rings)}, properties: {t: s0.abstract}}], '#ffffff', 22);
+  m.on('click', 'idx-f', e => { const a = e.features[0].properties.apn; location.hash = recHash(county, a); });
+  m.on('mouseenter', 'idx-f', () => m.getCanvas().style.cursor = 'pointer'); m.on('mouseleave', 'idx-f', () => m.getCanvas().style.cursor = '');
+}
+
+/* -------------------------------------------------------- advanced search --- */
+async function recAdvanced() {
+  const v = $('#view');
+  const L = store.get('rec.adv', {county: 'Midland', block: '41 T1S', section: '13', operator: '', field: ''});
+  const f = (id, label, tag, ph = '', wide = false) => `<div class="${wide ? 'wide' : ''}"><label for="ra_${id}">${label} ${tag}</label><input id="ra_${id}" value="${esc(L[id] || '')}" placeholder="${esc(ph)}"></div>`;
+  const G = src('glo', 'GLO·RRC'), C = src('cad', 'CAD'), K = src('clerk', 'Clerk'), R = src('rrc', 'RRC'), A = src('acre', 'Acre');
+  const types = ['Deed', 'Release', 'Easement', 'Plat', 'Oil and gas lease', 'Pooling', 'Lien', 'Probate', 'Assignment'];
+  v.innerHTML = recHeader('Land records', 'Advanced search', 'Every field is optional except the county. The tag beside each field says where its answer comes from.',
+      `<a class="ul" href="#/records">← Land records</a>`) +
+    `<form id="raForm"><div class="card" style="margin-bottom:12px"><div class="row"><b>Search in</b>
+      ${[['abstracts', 'Abstracts and surveys'], ['parcels', 'Parcels'], ['documents', 'Documents'], ['wells', 'Wells']].map(([k, t]) => `<label class="chip on" style="cursor:pointer"><input type="checkbox" class="raIn" value="${k}" checked style="margin-right:5px">${t}</label>`).join('')}
+      <span class="right"></span><button class="pri" type="submit">Search</button><button type="button" id="raSave">Save this search</button></div>
+      <div class="row" style="margin-top:8px"><label class="small"><input type="checkbox" id="ra_sample" ${L.sample ? 'checked' : ''}> include the sample instrument set where no clerk records are loaded</label><span id="raCount" class="mono right" style="font-size:15px"></span></div></div>
+    <div class="rec-adv">
+      <div class="rec-group"><h3>Abstract &amp; survey</h3><div class="rec-fields">${f('county', 'County', '', 'Midland', true)}${f('abstract', 'Abstract number', G)}${f('survey', 'Survey or subdivision', G)}${f('block', 'Block', G)}${f('section', 'Section', G)}${f('acres_min', 'Acres from', C)}${f('acres_max', 'Acres to', C)}</div></div>
+      <div class="rec-group"><h3>Parcel &amp; owner</h3><div class="rec-fields">${f('apn', 'Appraisal account or GEO ID', C, '', true)}<div class="wide small mute">Street address: use Find a parcel. The appraisal roll's owner and address stay with the district's file; owner search below reads recorded instruments.</div></div></div>
+      <div class="rec-group"><h3>Names &amp; text</h3><div class="rec-fields">${f('grantor', 'Grantor', K)}${f('grantee', 'Grantee', K)}${f('party', 'Party, either side', K, '', true)}${f('term', 'Any term in the index', K, '', true)}${f('text', 'Words inside the documents', A, 'read by OCR', true)}</div></div>
+      <div class="rec-group"><h3>Instrument &amp; recording</h3><div class="rec-fields">${f('volume', 'Volume', K)}${f('page', 'Page', K)}${f('inst', 'Instrument no.', K)}${f('film', 'Film code', K)}
+        <div class="wide"><label>Document type ${K}</label><div>${types.map(t => `<label class="chip" style="cursor:pointer"><input type="checkbox" class="raType" value="${esc(t)}" ${(L.doc_types || []).includes(t) ? 'checked' : ''} style="margin-right:4px">${esc(t)}</label>`).join('')}</div></div>
+        ${f('recorded_from', 'Recorded from', K, 'YYYY-MM-DD')}${f('recorded_to', 'Recorded to', K, 'YYYY-MM-DD')}</div></div>
+      <div class="rec-group"><h3>Oil &amp; gas</h3><div class="rec-fields">${f('rrc_lease', 'RRC lease name', R)}${f('api', 'API number', R)}${f('operator', 'Operator', R)}${f('field', 'Field or reservoir', R)}${f('completed_from', 'Completed from', R, 'YYYY-MM-DD')}${f('completed_to', 'Completed to', R, 'YYYY-MM-DD')}</div></div>
+    </div>
+    </form>
+    <div id="raOut" style="margin-top:14px"></div>`;
+  const read = () => { const o = {}; v.querySelectorAll('input[id^=ra_]').forEach(i => { o[i.id.slice(3)] = i.type === 'checkbox' ? i.checked : i.value.trim(); });
+    o.search_in = [...v.querySelectorAll('.raIn:checked')].map(i => i.value); o.doc_types = [...v.querySelectorAll('.raType:checked')].map(i => i.value); return o; };
+  v.querySelectorAll('.raIn').forEach(i => i.onchange = () => i.parentElement.classList.toggle('on', i.checked));
+  $('#raSave').onclick = async () => { const p = read(); const r = await api('/api/records/searches', {body: {name: `${p.county} — ${[p.abstract && 'A-' + p.abstract, p.block && 'Blk ' + p.block, p.section && 'Sec ' + p.section, p.operator, p.field].filter(Boolean).join(', ')}`, params: p}}); toast(`Saved: ${r.name}`); };
+  $('#raForm').onsubmit = async e => {
+    e.preventDefault(); const p = read(); store.set('rec.adv', p);
+    $('#raCount').textContent = 'Searching…'; $('#raOut').innerHTML = '';
+    const r = await api('/api/records/search', {body: p});
+    const c = r.counts; const plural = (n, w) => `${fmt(n)} ${w}${n === 1 ? '' : 's'}`;
+    $('#raCount').innerHTML = `${plural(c.abstracts, 'abstract')} · ${plural(c.parcels, 'parcel')} · ${plural(c.documents, 'document')} · ${plural(c.wells, 'well')} match`;
+    const inIdx = (r.parcels || []).filter(x => x.apn);
+    $('#raOut').innerHTML = (r.sample && c.documents ? `<div class="rec-sample"><b>SAMPLE INSTRUMENTS</b> — no clerk records are loaded for ${esc(p.county)} County; the documents below are a fictitious set that shows the desk. They are not this tract's record.</div>` : '') +
+      `${inIdx.length ? `<div class="row" style="margin:0 0 12px"><a class="pri" style="padding:8px 14px;border-radius:4px;background:var(--rec);color:var(--rec-ink)" id="raOpen" href="${recHash(p.county, inIdx[0].apn)}">Open ${esc(inIdx[0].abstract || 'the tract')} and see its ${fmt(c.documents)} documents →</a></div>` : ''}
+      <div class="grid g2">
+      <div class="card"><div class="up">Abstracts (${c.abstracts})</div>${(r.abstracts || []).map(s => `<div class="row" style="padding:6px 0;border-bottom:1px solid var(--line2)"><b>${esc(s.abstract)}</b><span class="small">${esc(s.label)}</span><span class="right n">${fmt(s.acres)} ac</span></div>`).join('') || '<p class="mute small">none</p>'}
+        <div class="up" style="margin-top:12px">Parcels (${c.parcels})</div>${(r.parcels || []).slice(0, 12).map(x => `<div class="row" style="padding:6px 0;border-bottom:1px solid var(--line2)"><span class="mono">${esc(x.geo_id || x.prop_id)}</span><span class="small mute">${fmt(x.acres_in, 1)} ac in ${esc(x.abstract || '')}</span>${x.apn ? `<a class="right" href="${recHash(p.county, x.apn)}">Open the tract →</a>` : ''}</div>`).join('') || '<p class="mute small">none</p>'}</div>
+      <div class="card"><div class="up">Documents (${c.documents})</div>${c.documents ? recDocTable(r.documents.slice(0, 14), {compact: true}) : '<p class="mute small">none</p>'}
+        <div class="up" style="margin-top:12px">Wells (${c.wells})</div>${(r.wells || []).slice(0, 10).map(w => `<div class="row small" style="padding:5px 0;border-bottom:1px solid var(--line2)"><span class="mono">${esc(w.api10)}</span><span>${esc(w.operator || '')}</span><span class="right mute">${esc((w.fields || []).map(f => f.field).join(', '))}</span></div>`).join('') || '<p class="mute small">none</p>'}</div></div>
+`;
+    if (p.sample && inIdx.length) { REC.sample[recKey(p.county, inIdx[0].apn)] = true; store.set('rec.sample', REC.sample); }
+  };
+}
+
+function recDocTable(rows, o = {}) {
+  return `<div class="tbl"><table class="rec-doc"><thead><tr>${o.select ? '<th></th>' : ''}<th class="n">#</th><th>Instrument</th><th>Grantor → grantee</th><th>Filed</th><th>Vol/Pg or Inst.</th>${o.compact ? '' : '<th class="n">Pages</th>'}<th>Match</th>${o.compact ? '' : '<th class="n">Copy</th><th></th>'}</tr></thead><tbody>
+    ${rows.map(r => `<tr data-id="${esc(r.id)}">${o.select ? `<td><input type="checkbox" class="rdSel" value="${esc(r.id)}" aria-label="select #${r.no}"></td>` : ''}<td class="n">${r.no}</td>
+      <td><span class="dot k-${esc(r.class)}"></span>${esc(r.type)}${r.sample ? ' <span class="rec-src acre">sample</span>' : ''}</td><td>${parties(r)}</td><td class="mono small">${esc(r.filed || '')}</td><td class="mono small">${esc(r.ref || '')}</td>
+      ${o.compact ? '' : `<td class="n">${r.pages || '—'}</td>`}<td>${mlab(r.match)}</td>
+      ${o.compact ? '' : `<td class="n small">$${fmt((r.pages || 1) * 1, 2)}</td><td>${r.readable ? `<a class="rdOpen" href="#/records/doc/${encodeURIComponent(o.county_name || '')}/${encodeURIComponent(o.apn || '')}/${esc(r.id)}">Preview</a>` : '<span class="small mute">index only</span>'}</td>`}</tr>`).join('')}
+    </tbody></table></div>`;
+}
+
+/* ------------------------------------------------------------------ tract --- */
+async function recTract(county, apn, tab = 'overview') {
+  const v = $('#view');
+  const h = await api(recPath(county, apn) + recQS(county, apn));
+  const s0 = (h.surveys || [])[0];
+  const w = h.wells || {};
+  const TABS = [['overview', 'Overview'], ['documents', `Documents<span class="ct">${h.documents}</span>`], ['analysis', 'Analysis'], ['zones', 'Pay zones &amp; wells'], ['runsheet', 'Runsheet']];
+  v.innerHTML = recHeader(`Matched tract · ${h.county} County`, `${esc(h.survey_label || 'Account ' + apn)}`,
+      `Account <span class="mono">${esc(apn)}</span> · ${fmt(h.acres, 1)} acres${h.dsl_score != null ? ` · develop-and-sell-lots score <b>${fmt(h.dsl_score, 1)}</b>` : ''} · ${fmt(w.on_tract)} well${w.on_tract === 1 ? '' : 's'} on the tract ${src('rrc', 'RRC')}`,
+      `<a class="ul" href="${siteHash(h.county, apn)}">Site page →</a>`) +
+    (h.source === 'sample' ? `<div class="rec-sample"><b>SAMPLE INSTRUMENTS</b> — no clerk records are loaded for ${esc(h.county)} County yet. The instruments on this tract are a fictitious set, watermarked and labelled, that shows how the desk works. They are not this tract's title. Surveys, parcels and wells are real. <a href="#" id="rcSampleOff">Hide the sample</a></div>` : '') +
+    `<nav class="rec-tabs">${TABS.map(([k, t]) => `<a href="${recHash(county, apn, k)}" class="${k === tab ? 'on' : ''}">${t}</a>`).join('')}</nav><div id="rcBody"></div>`;
+  if ($('#rcSampleOff')) $('#rcSampleOff').onclick = e => { e.preventDefault(); delete REC.sample[recKey(county, apn)]; store.set('rec.sample', REC.sample); route(); };
+  const body = $('#rcBody');
+  if (tab === 'documents') return recDocuments(h, county, apn, body);
+  if (tab === 'analysis') return recAnalysis(h, county, apn, body);
+  if (tab === 'zones') return recZones(h, county, apn, body);
+  if (tab === 'runsheet') return recRunsheet(h, county, apn, body);
+  return recOverview(h, county, apn, body);
+}
+
+function recNoDocs(h, county, apn) {
+  return `<p>No clerk records are loaded for ${esc(h.county)} County yet. ${src('clerk', 'Clerk')} When the county's index is loaded, every instrument whose legal description names ${esc(h.survey_label || 'this tract')} lands here, matched and labelled.</p>
+    ${h.sample_available ? `<p><button class="pri" id="rcSampleOn">Show the sample instrument set</button> <span class="small mute">a fictitious, watermarked set that shows how the desk works</span></p>` : ''}`;
+}
+function recBindSample(county, apn) { if ($('#rcSampleOn')) $('#rcSampleOn').onclick = () => { REC.sample[recKey(county, apn)] = true; store.set('rec.sample', REC.sample); route(); }; }
+
+async function recOverview(h, county, apn, body) {
+  const w = h.wells || {};
+  body.innerHTML = `<div class="rec-split"><div><div id="rcMap" class="rec-map"></div>
+      <div class="small mute" id="ovLegend" style="margin-top:6px"><span class="dot" style="background:#ff4d3d"></span>survey ${src('glo', 'GLO·RRC')} <span class="dot" style="background:#4fd1c5;margin-left:10px"></span>tract ${src('cad', 'CAD')} <span class="dot" style="background:${STATE_COL.active};margin-left:10px"></span>active well <span class="dot" style="background:${STATE_COL.permitted}"></span>permitted <span class="dot" style="background:${STATE_COL['plugged or dry']}"></span>plugged or dry <span class="dot" style="background:#f2b33d;border-radius:0;height:3px;margin-left:10px"></span>lateral <span class="dot" style="background:#c58cff;border-radius:0;height:3px;margin-left:10px"></span>pipeline ${src('rrc', 'RRC')}</div></div>
+    <div class="grid" style="gap:12px">
+      <div class="card" id="ovAbs"><div class="up">Abstracts on this tract (${(h.surveys || []).length})</div>
+        ${(h.surveys || []).map(s => `<div style="padding:8px 0;border-bottom:1px solid var(--line2)"><div class="row"><b style="font-size:16px">${esc(s.abstract)}</b>${s.named_by_district ? mlab('EXACT') : mlab('ABSTRACT')}<span class="right n">${Math.round(s.share_of_tract * 100)}% of the tract</span></div><div class="small">${esc((s.section && s.block ? 'Section ' + s.section + ', Block ' + s.block + ', ' : s.section ? 'No. ' + s.section + ', ' : '') + s.survey + ' Survey')} · ${fmt(s.tract_acres_in, 1)} ac inside</div></div>`).join('')}
+        <div class="small mute" style="margin-top:6px">EXACT: the appraisal district's own legal description names this abstract or section.</div></div>
+      <div class="card" id="ovCounts"><div class="grid g3" style="gap:8px;text-align:center">
+        <div><b class="n" style="font-size:24px">${fmt(h.documents)}</b><div class="small mute">documents</div></div>
+        <div><b class="n" style="font-size:24px">${fmt(w.on_tract)}</b><div class="small mute">wells on the tract</div></div>
+        <div><b class="n" style="font-size:24px">${fmt(w.within_radius)}</b><div class="small mute">wells within 2 mi</div></div></div>
+        ${w.laterals_under ? `<p class="small" style="margin:10px 0 0">${fmt(w.laterals_under)} horizontal lateral${w.laterals_under === 1 ? ' runs' : 's run'} under the tract.</p>` : ''}${w.pipelines_crossing ? `<p class="small" style="margin:6px 0 0">${fmt(w.pipelines_crossing)} mapped pipeline segments cross it.</p>` : ''}</div>
+      <div class="card" id="ovDocs">${h.documents ? `<div class="up">Recorded instruments</div><p>${Object.entries(h.chips || {}).map(([k, n]) => `<span class="chip static">${esc(k)} ${n}</span>`).join('')}</p><a class="ul" href="${recHash(county, apn, 'documents')}">Open the ${h.documents} documents →</a>` : recNoDocs(h, county, apn)}</div>
+    </div></div>`;
+  recBindSample(county, apn);
+  const zw = await api(`${recPath(county, apn)}/wells?radius=2`, {quiet: true}).catch(() => null);
+  const tr = (zw && zw.tract_rings) || null;
+  const rings = tr || ((h.surveys || [])[0] || {}).rings;
+  if (!rings) return;
+  const m = await recMap('rcMap', recBounds(rings));
+  (h.surveys || []).forEach((s, i) => { if (s.rings && s.rings.length) recLine(m, 'svy' + i, {type: 'Feature', geometry: recRings(s.rings)}, '#ff4d3d', 3); });
+  if (tr) recFill(m, 'tract', {type: 'Feature', geometry: recRings(tr)}, '#4fd1c5', 0.16);
+  if (zw) {
+    recLine(m, 'lat', {type: 'FeatureCollection', features: (zw.laterals || []).map(l => ({type: 'Feature', geometry: {type: 'LineString', coordinates: l.path}}))}, '#f2b33d', 2, [2, 1]);
+    recLine(m, 'pipe', {type: 'FeatureCollection', features: (zw.pipelines || []).map(l => ({type: 'Feature', geometry: {type: 'LineString', coordinates: l.path}}))}, '#c58cff', 1.6);
+    m.addSource('wells', {type: 'geojson', data: {type: 'FeatureCollection', features: (zw.wells || []).map(x => ({type: 'Feature', geometry: {type: 'Point', coordinates: [x.lon, x.lat]}, properties: {st: x.state, on: x.on_tract ? 1 : 0}}))}});
+    m.addLayer({id: 'wells', type: 'circle', source: 'wells', paint: {'circle-radius': ['case', ['==', ['get', 'on'], 1], 5, 3.2], 'circle-color': ['match', ['get', 'st'], 'active', STATE_COL.active, 'permitted', STATE_COL.permitted, 'plugged or dry', STATE_COL['plugged or dry'], STATE_COL.other], 'circle-stroke-color': '#111', 'circle-stroke-width': 1}});
+  }
+  if ((h.surveys || [])[0]) recLabel(m, 'svyl', [{type: 'Feature', geometry: {type: 'Point', coordinates: centroid(h.surveys[0].rings)}, properties: {t: h.surveys[0].abstract}}], '#ffffff', 20);
+}
+
+async function recDocuments(h, county, apn, body) {
+  const d = await api(`${recPath(county, apn)}/documents${recQS(county, apn)}`);
+  if (!d.instruments.length) { body.innerHTML = `<div class="card">${recNoDocs(h, county, apn)}</div>`; recBindSample(county, apn); return; }
+  const chips = ['All'].concat([...new Set(d.instruments.map(r => r.chip))]);
+  let on = 'All';
+  const draw = () => {
+    const rows = d.instruments.filter(r => on === 'All' || r.chip === on);
+    $('#rdTable').innerHTML = recDocTable(rows, {select: true, county_name: county, apn});
+    $('#rdTable').querySelectorAll('.rdSel').forEach(i => i.onchange = sel);
+    $('#rdChips').querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c.dataset.k === on));
+  };
+  const sel = () => {
+    const ids = [...body.querySelectorAll('.rdSel:checked')].map(i => i.value);
+    const pick = d.instruments.filter(r => ids.includes(r.id)); const pages = pick.reduce((a, r) => a + (r.pages || 1), 0);
+    $('#rdSelN').innerHTML = ids.length ? `<b>Your copy request:</b> ${ids.length} instrument${ids.length === 1 ? '' : 's'} selected · ${pages} page${pages === 1 ? '' : 's'} · about <b>$${fmt(pages * d.copy_fee_per_page, 2)}</b> at the clerk's page rate` : '<span class="mute">Tick instruments to build a copy request.</span>';
+    $('#rdBuild').disabled = !ids.length;
+  };
+  body.innerHTML = `<div class="row" id="rdChips" style="margin-bottom:10px">${chips.map(k => `<span class="chip ${k === on ? 'on' : ''}" data-k="${esc(k)}">${esc(k)}${k === 'All' ? ` ${d.instruments.length}` : ` ${d.instruments.filter(r => r.chip === k).length}`}</span>`).join('')}</div>
+    <div class="grid" style="grid-template-columns:minmax(0,1fr) 270px;gap:14px;align-items:start"><div class="card" id="rdTable"></div>
+    <div class="card" id="rdLegend"><div class="up">How these were matched</div><div class="rec-legend" style="margin-top:8px">
+      <span>${mlab('EXACT')}</span><span>${esc(d.labels.EXACT)}</span><span>${mlab('ABSTRACT')}</span><span>${esc(d.labels.ABSTRACT)}</span><span>${mlab('NAME ONLY')}</span><span>${esc(d.labels['NAME ONLY'])}</span></div>
+      <p class="small mute" style="margin-bottom:0">Copy: Texas clerks charge up to $1.00 a page for a non-certified copy. "Index only" rows have no copy in hand yet.</p></div></div>
+    <div class="rec-bar"><span id="rdSelN"></span><button class="pri right" id="rdBuild" disabled>Build copy request</button></div>`;
+  $('#rdChips').querySelectorAll('.chip').forEach(c => c.onclick = () => { on = c.dataset.k; draw(); sel(); });
+  draw(); sel();
+  $('#rdBuild').onclick = async () => {
+    const ids = [...body.querySelectorAll('.rdSel:checked')].map(i => i.value);
+    const r = await api(`${recPath(county, apn)}/copy-request`, {body: {ids, sample: recSample(county, apn), save: true}});
+    openDrawer(`<h2 style="margin-top:0">Copy request — draft</h2><p class="small">${esc(r.status)}</p><table><thead><tr><th>#</th><th>Instrument</th><th>Ref</th><th class="n">Pages</th></tr></thead><tbody>${r.instruments.map(i => `<tr><td>${i.no}</td><td>${esc(i.type)}</td><td class="mono small">${esc(i.ref)}</td><td class="n">${i.pages}</td></tr>`).join('')}</tbody></table>
+      <p><b>${r.pages} pages · about $${fmt(r.fee_estimate, 2)}</b></p><p class="small mute">${esc(r.fee_basis)}</p>`);
+  };
+}
+
+async function recDoc(county, apn, iid) {
+  const v = $('#view');
+  const r = await api(`${recPath(county, apn)}/doc/${encodeURIComponent(iid)}${recQS(county, apn)}`);
+  const i = r.instrument, rd = r.read;
+  v.innerHTML = recHeader(`Preview · #${i.no} of the ${esc(county)} tract`, `${esc(i.type)}, ${esc(i.ref)}`, `${parties(i)} · filed ${esc(i.filed || '—')} · ${mlab(i.match)} <span class="small mute">${esc(i.match_why)}</span>`,
+      `<a class="ul" href="${recHash(county, apn, 'documents')}">← Documents</a>`) +
+    (i.sample ? `<div class="rec-sample"><b>SAMPLE DOCUMENT</b> — fictitious parties, drawn for demonstration and read back by OCR like any scan. Not a recorded instrument.</div>` : '') +
+    (rd ? `<div class="grid" style="grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start">
+      <div><div class="row" style="margin-bottom:6px">${r.page_urls.map((u, n) => `<button class="sm rdPg ${n === 0 ? 'pri' : ''}" data-n="${n}">Page ${n + 1}</button>`).join('')}<span class="small mute right"><span class="hl party" style="position:static;display:inline-block;width:12px;height:10px"></span> parties <span class="hl term" style="position:static;display:inline-block;width:12px;height:10px;margin-left:6px"></span> terms <span class="hl legal" style="position:static;display:inline-block;width:12px;height:10px;margin-left:6px"></span> land <span style="display:inline-block;width:12px;height:10px;border:2px solid #b3261e;margin-left:6px"></span> look</span></div>
+        <div class="rec-page" id="rdPage"><img id="rdImg" alt="page image"></div></div>
+      <div class="grid" style="gap:12px">
+        <div class="card" id="rdSum"><div class="row"><div class="up">Machine-read summary</div><span class="right small mute">read quality ${fmt(rd.quality, 0)}% · ${esc(rd.engine)}</span></div>
+          ${rd.fields.map(f => `<div class="rec-fieldrow"><span class="lab">${esc(f.label)}</span><span class="v">${esc(f.value)}${f.row ? ` <span class="small mute">(#${f.row} in this set)</span>` : f.key === 'refers_to' ? ' <span class="small bad">not in this set</span>' : ''}</span><span><div class="conf ${f.low ? 'low' : ''}" title="${fmt(f.confidence)}%"><i style="width:${Math.max(4, f.confidence || 0)}%"></i></div><div class="small mute n" style="text-align:right">${fmt(f.confidence)}%</div></span></div>`).join('')}</div>
+        <div class="card" id="rdLook"><div class="up">Needs a human look (${rd.needs_look.length})</div>${rd.needs_look.map(l => `<div class="rec-look"><b>${esc(l.what)}</b>${l.confidence != null ? ` — read at ${l.confidence}% confidence` : ''}<div class="mono small">“${esc(l.text)}”${l.page ? ` · page ${l.page}` : ''}</div></div>`).join('') || '<p class="small mute">nothing flagged</p>'}</div>
+        <details class="card" id="rdTextBox"><summary class="up" style="cursor:pointer">Read text (${fmt(rd.words)} words)</summary><div class="rec-text" style="margin-top:8px">${esc(rd.text)}</div></details>
+        <p class="small mute" id="rdDisc">${esc(rd.disclaimer)}</p></div></div>` : `<div class="card">${esc(r.why)}</div>`);
+  if (!rd) return;
+  const [W, H] = r.page_size;
+  const show = n => {
+    $('#rdImg').src = r.page_urls[n];
+    $('#rdPage').querySelectorAll('.hl').forEach(e => e.remove());
+    (rd.highlights[n] || []).forEach(b => { const d = document.createElement('div'); d.className = 'hl ' + b.kind;
+      Object.assign(d.style, {left: (b.x - 3) / W * 100 + '%', top: (b.y - 3) / H * 100 + '%', width: (b.w + 6) / W * 100 + '%', height: (b.h + 6) / H * 100 + '%'}); $('#rdPage').appendChild(d); });
+    v.querySelectorAll('.rdPg').forEach(b => b.classList.toggle('pri', +b.dataset.n === n));
+  };
+  v.querySelectorAll('.rdPg').forEach(b => b.onclick = () => show(+b.dataset.n));
+  show(0);
+}
+
+async function recAnalysis(h, county, apn, body) {
+  body.innerHTML = '<p class="mute">Reading the instruments…</p>';
+  const a = await api(`${recPath(county, apn)}/analysis${recQS(county, apn)}`);
+  if (!a.instruments.length) { body.innerHTML = `<div class="card">${recNoDocs(h, county, apn)}</div>`; recBindSample(county, apn); return; }
+  const c = a.counts;
+  const y0 = Math.floor(+c.first_year / 10) * 10, y1 = Math.ceil((+c.last_year + 1) / 10) * 10;
+  const W = 1000, X = y => 100 + (y - y0) / (y1 - y0) * (W - 130);
+  const lanes = ['conveyance', 'lease', 'assignment', 'pooling', 'release', 'easement', 'lien', 'plat'];
+  const LY = k => 26 + lanes.indexOf(k) * 22;
+  const yr = r => { const d = r.filed || r.dated || ''; return +d.slice(0, 4) + (+d.slice(5, 7) - 1) / 12; };
+  const svg = `<svg viewBox="0 0 ${W} ${LY('plat') + 40}" width="100%" role="img" aria-label="chain of title timeline">
+    ${Array.from({length: (y1 - y0) / 10 + 1}, (_, i) => y0 + i * 10).map(y => `<line x1="${X(y)}" x2="${X(y)}" y1="14" y2="${LY('plat') + 12}" stroke="var(--line)" /><text x="${X(y)}" y="${LY('plat') + 30}" text-anchor="middle" font-size="11" fill="var(--mute)">${y}</text>`).join('')}
+    ${lanes.map(k => `<text x="4" y="${LY(k) + 4}" font-size="10.5" fill="var(--mute)">${KIND_LABEL[k]}</text><line x1="96" x2="${W - 20}" y1="${LY(k)}" y2="${LY(k)}" stroke="var(--line2)" stroke-dasharray="2 4" />`).join('')}
+    ${a.chain.map((ch, i) => i ? `<line x1="${X(yr(a.instruments.find(r => r.no === a.chain[i - 1].no)))}" x2="${X(yr(a.instruments.find(r => r.no === ch.no)))}" y1="${LY('conveyance')}" y2="${LY('conveyance')}" stroke="var(--c-conveyance)" stroke-width="3" />` : '').join('')}
+    ${a.instruments.map(r => `<g><circle cx="${X(yr(r))}" cy="${LY(lanes.includes(r.class) ? r.class : 'plat')}" r="${r.class === 'conveyance' ? 8 : 6}" fill="var(--c-${r.class})" stroke="var(--panel)" stroke-width="2"><title>#${r.no} ${esc(r.type)} ${esc(r.filed || '')}</title></circle><text x="${X(yr(r))}" y="${LY(lanes.includes(r.class) ? r.class : 'plat') - 11}" text-anchor="middle" font-size="10" fill="var(--ink2)">${r.no}</text></g>`).join('')}
+  </svg>`;
+  body.innerHTML = `<div class="tiles" id="anTiles" style="grid-template-columns:repeat(5,1fr)">
+      <div class="tile"><span class="small mute">Documents read</span><b>${c.read} <span style="font-size:15px" class="mute">of ${c.documents}</span></b><div class="bar"><i style="width:${c.read / c.documents * 100}%"></i></div></div>
+      <div class="tile"><span class="small mute">Leases found</span><b>${c.leases}</b></div>
+      <div class="tile"><span class="small mute">Wells on the tract ${src('rrc', 'RRC')}</span><b>${fmt(c.wells_on_tract)}</b><span class="small mute">${fmt(c.wells_on_tract_active)} active</span></div>
+      <div class="tile"><span class="small mute">Read quality</span><b>${fmt(c.quality, 0)}%</b><span class="small mute">${c.needs_look} items need a look</span></div>
+      <div class="tile"><span class="small mute">Flags from the text</span><b>${a.flags.length}</b><span class="small mute">${a.flags.filter(f => f.severity === 'material').length} material</span></div></div>
+    <div class="card" id="anChain"><div class="row"><h2 style="margin:0">Chain of title, ${c.first_year}–${c.last_year}</h2><span class="right small mute">${a.chain.length} conveyances · ${a.chain.every(x => x.connects !== false) ? '<span class="ok">each grantor is the grantee before it</span>' : '<span class="bad">a gap in the chain</span>'}</span></div>${svg}</div>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card" id="anFlags"><h2 style="margin-top:0">Flags from the text</h2>${a.flags.map(f => `<div class="rec-flag ${f.severity}"><b>${esc(f.title)}</b><span class="small">${esc(f.detail)}</span></div>`).join('') || '<p class="mute">none</p>'}</div>
+      <div class="card" id="anLeases"><h2 style="margin-top:0">Leases</h2><div class="tbl"><table><thead><tr><th>#</th><th>Lessor → lessee</th><th>Dated</th><th>Term</th><th>Royalty</th><th>Status</th></tr></thead><tbody>
+        ${a.leases.map(L => `<tr><td>${L.no}</td><td class="small">${esc((L.lessor || []).map(nameCase).join('; '))} → ${esc((L.lessee || []).map(nameCase).join('; '))}</td><td class="mono small" style="white-space:nowrap">${esc(L.dated || '')}</td><td>${esc(L.term || '—')}</td><td>${esc(L.royalty || '—')}</td><td class="small">${esc(L.status)}${L.released_by.length ? ` (#${L.released_by.join(', #')})` : ''}${L.pooled_by.length ? `; pooled #${L.pooled_by.join(', #')}` : ''}</td></tr>`).join('')}</tbody></table></div>
+        <p class="small mute">${esc(a.note)}</p></div></div>`;
+}
+
+async function recZones(h, county, apn, body) {
+  body.innerHTML = '<p class="mute">Loading the wells…</p>';
+  const z = await api(`${recPath(county, apn)}/wells?radius=2`);
+  const on = (z.wells || []).filter(w => w.on_tract), off = (z.wells || []).filter(w => !w.on_tract);
+  const years = (z.years || []).map(Number);
+  const last = years.length ? years[years.length - 1] : 0, first = years.length ? years[0] : 0;
+  const cut = last - first > 24 ? last - 19 : first;            // a long quiet past folds into one column, so the active years read
+  const ys = years.length ? (cut > first ? ['early'] : []).concat(Array.from({length: last - cut + 1}, (_, i) => cut + i)) : [];
+  const yv = (r, y) => y === 'early' ? Object.entries(r.years).filter(([k]) => +k < cut).reduce((a, [, n]) => a + n, 0) : r.years[y];
+  const max = Math.max(1, ...z.zones.flatMap(r => ys.map(y => yv(r, y) || 0)));
+  const cell = n => { if (!n) return '<td style="background:var(--line2)"></td>'; const t = 0.25 + 0.75 * n / max; return `<td class="${t > 0.55 ? 'hot' : ''}" style="background:color-mix(in srgb, var(--rec) ${Math.round(t * 100)}%, var(--panel))">${n}</td>`; };
+  const yh = y => y === 'early' ? `<th title="before ${cut}">&lt;'${String(cut).slice(2)}</th>` : `<th>${y % 5 === 0 || y === cut ? "'" + String(y).slice(2) : ''}</th>`;
+  const byZoneOn = {}; on.forEach(w => (w.fields || []).forEach(f => { const k = f.field; byZoneOn[k] = (byZoneOn[k] || 0) + 1; }));
+  body.innerHTML = `<div class="tiles" id="pzTiles" style="grid-template-columns:repeat(5,1fr)">
+      <div class="tile"><span class="small mute">Wells on the tract</span><b>${fmt((z.counts || {}).on_tract)}</b><span class="small mute">${fmt((z.counts || {}).on_tract_active)} active</span></div>
+      <div class="tile"><span class="small mute">Offset wells within ${z.radius_mi} mi</span><b>${fmt((z.counts || {}).within_radius)}</b><span class="small mute">${fmt(off.length)} with RRC detail</span></div>
+      <div class="tile"><span class="small mute">Reservoirs completed</span><b>${fmt(z.zones.length)}</b></div>
+      <div class="tile"><span class="small mute">Laterals under the tract</span><b>${fmt((z.counts || {}).laterals_under)}</b></div>
+      <div class="tile"><span class="small mute">RRC detail held</span><b>${fmt((z.wells || []).length)}<span class="mute" style="font-size:14px"> / ${fmt(z.located)}</span></b>${z.wells_without_permit_data ? `<button class="sm" id="pzFetch" ${z.fetching ? 'disabled' : ''}>${z.fetching ? 'fetching…' : 'Fetch the rest'}</button>` : z.wells_without_api ? `<span class="small mute">${z.wells_without_api} located with no API number</span>` : ''}</div></div>
+    <div class="card" id="pzHeat"><div class="row"><h2 style="margin:0">Completions by reservoir and year — this tract and ${z.radius_mi} miles around it</h2><span class="right">${src('rrc', 'RRC W-1')}</span></div>
+      ${z.zones.length ? `<div class="tbl" style="margin-top:10px"><table class="heat"><thead><tr><th></th>${ys.map(yh).join('')}<th class="n">On tract</th><th class="n">Offset</th></tr></thead><tbody>
+        ${z.zones.map(r => `<tr><th class="z">${esc(r.zone)} <span class="mute small">${r.depth_min ? fmt(r.depth_min) + (r.depth_max !== r.depth_min ? '–' + fmt(r.depth_max) : '') + ' ft' : ''}</span></th>${ys.map(y => cell(yv(r, y))).join('')}<td class="n mono">${r.on_tract}</td><td class="n mono">${r.offset}</td></tr>`).join('')}
+        </tbody></table></div>` : '<p class="mute">No completion detail held yet.</p>'}
+      <p class="small mute" id="pzBasis" style="margin-bottom:0"><b>What backs this view.</b> ${esc(z.basis)} Source: ${esc(z.source)}.</p></div>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card" id="pzWells"><h2 style="margin-top:0">Wells on this tract (${on.length} with RRC detail)</h2><div class="tbl" style="max-height:420px;overflow:auto"><table><thead><tr><th>API</th><th>Operator · lease</th><th>Status</th><th>Completed</th><th>Reservoirs</th></tr></thead><tbody>
+        ${on.map(w => `<tr><td class="mono small" style="white-space:nowrap">${esc(w.api10)}</td><td class="small">${esc(w.operator || '—')}<br><span class="mute">${esc(w.lease || '')} ${esc(w.well_no || '')}</span></td><td class="small"><span class="dot" style="background:${STATE_COL[w.state] || STATE_COL.other}"></span>${esc(w.status)}${w.profile ? `<br><span class="mute">${esc(w.profile)}</span>` : ''}</td><td class="mono small" style="white-space:nowrap">${esc(w.completed || '—')}</td><td class="small">${(w.fields || []).map(f => `${esc(f.field)}${f.depth_ft ? ` <span class="mute">${fmt(f.depth_ft)} ft</span>` : ''}`).join('<br>') || '—'}</td></tr>`).join('')}</tbody></table></div></div>
+      <div class="card" id="pzBy"><h2 style="margin-top:0">By reservoir, on the tract</h2>${Object.entries(byZoneOn).sort((a, b) => b[1] - a[1]).map(([k, n]) => `<div class="row" style="padding:5px 0;border-bottom:1px solid var(--line2)"><span>${esc(k)}</span><b class="right n">${n}</b></div>`).join('') || '<p class="mute">none</p>'}
+        <p class="small mute">A well can be completed in more than one reservoir. Wells say nothing about who owns the minerals: that is in the instruments, and in a title examiner's opinion.</p></div></div>`;
+  if ($('#pzFetch')) $('#pzFetch').onclick = async () => { await api(`${recPath(county, apn)}/wells/fetch?radius=2`, {method: 'POST'}); toast('Asking the RRC for each well, one at a time — this takes a few minutes'); $('#pzFetch').disabled = true; };
+}
+
+async function recRunsheet(h, county, apn, body) {
+  body.innerHTML = '<p class="mute">Building the runsheet…</p>';
+  const [a, n] = await Promise.all([api(`${recPath(county, apn)}/analysis${recQS(county, apn)}`), api(`${recPath(county, apn)}/notes`)]);
+  if (!a.instruments.length) { body.innerHTML = `<div class="card">${recNoDocs(h, county, apn)}</div>`; recBindSample(county, apn); return; }
+  const notes = n.notes || {};
+  body.innerHTML = `<div class="card" id="rsCard"><div class="row" style="margin-bottom:10px"><div><b>${esc(h.survey_label || '')}</b><div class="small mute">${a.instruments.length} instruments, ${a.counts.first_year}–${a.counts.last_year} · ${esc(h.county)} County, account ${esc(apn)}</div></div>
+      <span class="right"></span><button class="sm" id="rsPdf">Export PDF</button><button class="sm" id="rsXlsx">Export to Excel</button><button class="sm" id="rsCsv">CSV</button></div>
+    <div class="tbl"><table class="rec-rs"><thead><tr><th class="n">No.</th><th>Instrument</th><th>Dated</th><th>Filed</th><th>Vol/Pg</th><th>Parties</th><th>Effect on title</th><th>Match</th><th style="min-width:180px">Your notes</th></tr></thead><tbody>
+    ${a.instruments.map(r => `<tr><td class="n">${r.no}</td><td><span class="dot k-${esc(r.class)}"></span>${esc(r.type)}</td><td class="mono small">${esc(r.dated || '')}</td><td class="mono small">${esc(r.filed || '')}</td><td class="mono small">${esc(r.ref)}</td><td class="small">${parties(r)}</td><td class="small">${esc(r.effect)}</td><td>${mlab(r.match)}</td><td><textarea class="rec-note" data-id="${esc(r.id)}" aria-label="notes on #${r.no}">${esc(notes[r.id] || '')}</textarea></td></tr>`).join('')}
+    </tbody></table></div><div class="rec-foot">A working list for a landman or attorney, not a title opinion. Effects are read from the instruments by software; check each against the copy.</div></div>`;
+  body.querySelectorAll('.rec-note').forEach(t => t.onchange = () => api(`${recPath(county, apn)}/notes`, {body: {id: t.dataset.id, note: t.value}}).then(() => toast('Note saved')));
+  const ex = f => download(`${recPath(county, apn)}/runsheet.${f}${recQS(county, apn)}`, undefined, `runsheet.${f}`);
+  $('#rsPdf').onclick = () => ex('pdf'); $('#rsXlsx').onclick = () => ex('xlsx'); $('#rsCsv').onclick = () => ex('csv');
+}
+
+VIEWS.records = recordsView;

@@ -53,6 +53,8 @@ import underwrite                                                         # noqa
 import timeline                                                           # noqa: E402
 import diligence                                                          # noqa: E402
 import encumbrances                                                       # noqa: E402
+import landrecords                                                        # noqa: E402
+import instruments                                                        # noqa: E402
 import changes                                                            # noqa: E402
 import offers                                                             # noqa: E402
 import research                                                           # noqa: E402
@@ -2935,6 +2937,387 @@ def document_get(request: Request, did: int):
         raise HTTPException(404, "no such document")
     with open(dr["path"], "rb") as fh:
         return Response(fh.read(), media_type="application/octet-stream", headers={"Content-Disposition": f'attachment; filename="{_safe_name(dr["name"])}"'})
+
+
+# ------------------------------------------------------------ land records --
+# The land desk (landrecords.py, instruments.py): the original survey and
+# abstract under a tract, the wells on and around it with the RRC's permit
+# detail, and the recorded instruments matched to it, read and put in order.
+# Party names come only from clerk index rows (public records) and the sample
+# set, and are served by these routes to the signed-in workspace alone — never
+# the appraisal roll's owner, which stays in the county file (see the top).
+_RECORDS_WARM: dict = {}
+_RECORDS_ZONES: dict = {}
+
+
+def _rec_tract(county: str, apn: str) -> dict:
+    rec = index_row(county, apn)
+    if rec is None:
+        raise HTTPException(404, "no such parcel")
+    return rec
+
+
+def _in_index(county: str, apn: str) -> bool:
+    try:
+        return index_row(county, apn) is not None
+    except Exception:                                              # noqa: BLE001
+        return False
+
+
+def _rec_header(rec: dict, county: str, apn: str) -> dict:
+    sv = landrecords.surveys_on(rec["parcel.county"], apn)
+    s0 = (sv.get("surveys") or [None])[0]
+    try:
+        dsl = strategy_payload(rec["parcel.county"], apn, rec)
+    except Exception:                                              # noqa: BLE001
+        dsl = None
+    return {"county": rec["parcel.county"], "apn": apn, "acres": rec.get("parcel.acquisition_acres") or rec.get("parcel.gross_acres"),
+            "lat": rec.get("location.lat"), "lon": rec.get("location.lon"), "surveys": sv.get("surveys") or [],
+            "survey_label": landrecords.survey_label(s0) if s0 else None, "legal_terms": sv.get("legal_terms"),
+            "dsl_score": (dsl or {}).get("score") if isinstance(dsl, dict) else None}
+
+
+@app.get("/api/records/stats")
+def records_stats(request: Request):
+    """The desk's reach: surveys and wells the RRC maps statewide, parcels in the index, counties with clerk rows loaded."""
+    current(request)
+    out = {}
+    try:
+        out["surveys_mapped"] = landrecords._gis(landrecords.L_SURVEYS, {"where": "1=1", "returnCountOnly": "true"}).get("count")
+        out["wells_located"] = landrecords._gis(landrecords.L_WELLS, {"where": "1=1", "returnCountOnly": "true"}).get("count")
+    except RuntimeError as e:
+        out["rrc_error"] = str(e)
+    with _index_lock:
+        row = index_con().execute("select count(*) from parcels").fetchone()
+    out["parcels_mapped"] = row[0] if row else None
+    import glob as _g
+    out["clerk_counties"] = sorted(os.path.basename(p).split(".")[0] for p in _g.glob(os.path.join(ROOT, "cad_local", "*.instruments.json")))
+    out["counties"] = 254
+    out["sources"] = {"surveys": "RRC public map service, Surveys layer (GLO original surveys)", "wells": "RRC public map service, well locations",
+                      "parcels": "Acre AI index (TxGIO StratMap and enriched county rolls)", "clerk": "county clerk index rows loaded into Acre AI"}
+    return out
+
+
+@app.get("/api/records/counties")
+def records_counties(request: Request):
+    current(request)
+    return {"counties": landrecords.county_names()}
+
+
+@app.get("/api/records/well")
+def records_well(request: Request, api: str):
+    """One well by API number: the RRC's permit and completion detail, and the survey it names."""
+    current(request)
+    a = re.sub(r"[^0-9]", "", api)
+    a = a[2:] if len(a) == 10 and a.startswith("42") else a
+    if len(a) != 8:
+        return {"well": None, "why": "an API number is 42, a three-digit county code and five digits: 42-329-37813"}
+    try:
+        p = landrecords.permit(a)
+    except RuntimeError as e:
+        raise HTTPException(502, str(e))
+    s = landrecords.well_summary(p)
+    return {"api10": landrecords.api10(a), "well": s if (s.get("operator") or s.get("fields")) else None,
+            "why": None if s.get("operator") else "the RRC holds no permit or wellbore record for that API number", "source": (p or {}).get("source")}
+
+
+@app.get("/api/records/surveys")
+def records_surveys(request: Request, county: str, abstract: str | None = None, survey: str | None = None, block: str | None = None,
+                    section: str | None = None, parcels: int = 1):
+    """Find an abstract: the survey polygons that answer, and the appraisal accounts drawn inside the first."""
+    current(request)
+    try:
+        r = landrecords.survey_search(county, abstract, survey, block, section)
+    except RuntimeError as e:
+        raise HTTPException(502, str(e))
+    if parcels and r.get("surveys"):
+        try:
+            r["parcels"] = landrecords.parcels_in(county, r["surveys"][0]["rings"], _in_index)
+        except Exception as e:                                     # noqa: BLE001
+            r["parcels"], r["parcels_error"] = [], f"the parcel layer did not answer: {e}"
+    return r
+
+
+@app.post("/api/records/search")
+async def records_search(request: Request):
+    """Advanced search across abstracts, parcels, documents and wells. Every field is optional; the
+    county anchors the survey search, and documents and wells are searched on the tracts it finds."""
+    u = current(request); d = await body(request)
+    county = str(d.get("county") or "").strip()
+    within = set(d.get("search_in") or ["abstracts", "parcels", "documents", "wells"])
+    out: dict = {"abstracts": [], "parcels": [], "documents": [], "wells": [], "notes": []}
+    if not county:
+        raise HTTPException(400, "name a county")
+    has_survey = any(d.get(k) for k in ("abstract", "survey", "block", "section"))
+    tracts: list[tuple[str, str]] = []
+    if d.get("apn"):
+        rec = index_row_loose(county, str(d["apn"]))
+        if rec:
+            tracts.append((rec["parcel.county"], rec["apn"]))
+        else:
+            out["notes"].append(f"no account {d['apn']} in the index for {county}")
+    if has_survey:
+        r = landrecords.survey_search(county, d.get("abstract"), d.get("survey"), d.get("block"), d.get("section"))
+        out["abstracts"] = [{k: v for k, v in s.items() if k != "rings"} | {"rings": s["rings"]} for s in r.get("surveys") or []]
+        if "parcels" in within or "documents" in within or "wells" in within:
+            for s in (r.get("surveys") or [])[:3]:
+                for p in landrecords.parcels_in(county, s["rings"], _in_index):
+                    amin, amax = d.get("acres_min"), d.get("acres_max")
+                    ac = p.get("legal_acres") or p.get("drawn_acres")
+                    if amin not in (None, "") and (ac or 0) < float(amin):
+                        continue
+                    if amax not in (None, "") and (ac or 0) > float(amax):
+                        continue
+                    p["abstract"] = s.get("abstract"); p["survey_label"] = s.get("label")
+                    out["parcels"].append({k: v for k, v in p.items() if k != "rings"} | {"rings": p["rings"]})
+                    if p.get("apn") and (county, p["apn"]) not in tracts:
+                        tracts.append((county, p["apn"]))
+    sample = bool(d.get("sample"))
+    docf = {k: str(d.get(k) or "").strip().upper() for k in ("grantor", "grantee", "party", "term", "text", "volume", "page", "inst", "film")}
+    types = [t.lower() for t in d.get("doc_types") or []]
+    rfrom, rto = str(d.get("recorded_from") or ""), str(d.get("recorded_to") or "")
+    if "documents" in within:
+        pools: list[tuple[str, str | None, list]] = [(c, a, instruments.for_tract(c, a, sample)["instruments"]) for c, a in tracts[:12]]
+        if not tracts and any(docf[k] for k in ("grantor", "grantee", "party", "volume", "page", "inst", "film")):
+            # a party or a recording reference with no land named: the county's whole index, not one tract's
+            rows = instruments.clerk_rows(county) or (instruments.sample_rows(*instruments.sample_tract()) if sample and county.lower() == instruments.sample_tract()[0].lower() else [])
+            pools.append((county, None, [{**r, "class": instruments.kind_of(r.get("type"))[0], "chip": instruments.kind_of(r.get("type"))[1], "ref": instruments.ref_of(r),
+                                          "match": None, "no": i + 1} for i, r in enumerate(rows)]))
+        for c, a, rows_ in pools:
+            for r in rows_:
+                names_g = " ".join(r.get("grantors") or []).upper(); names_e = " ".join(r.get("grantees") or []).upper()
+                if docf["grantor"] and docf["grantor"] not in names_g: continue
+                if docf["grantee"] and docf["grantee"] not in names_e: continue
+                if docf["party"] and docf["party"] not in names_g + " " + names_e: continue
+                if docf["volume"] and docf["volume"] != str(r.get("volume") or "").upper(): continue
+                if docf["page"] and docf["page"] != str(r.get("page") or "").upper(): continue
+                if docf["inst"] and docf["inst"] not in str(r.get("inst") or "").upper(): continue
+                if docf["film"] and docf["film"] not in str(r.get("film_code") or "").upper(): continue
+                if types and not any(tt in (r.get("type") or "").lower() or tt == (r.get("chip") or "").lower().rstrip("s") for tt in types): continue
+                f = r.get("filed") or ""
+                if rfrom and f and f < rfrom: continue
+                if rto and f and f > rto: continue
+                if docf["term"] and docf["term"] not in json.dumps(r).upper(): continue
+                if docf["text"]:
+                    pg = instruments.pages_of(r)
+                    if not pg or docf["text"].lower() not in instruments.read(r, pg).get("text", "").lower():
+                        continue
+                out["documents"].append({**{k: v for k, v in r.items()}, "county": c, "apn": a, "sample": r.get("sample")})
+    if "wells" in within:
+        wf = {k: str(d.get(k) or "").strip().upper() for k in ("api", "operator", "field", "rrc_lease")}
+        cfrom, cto = str(d.get("completed_from") or ""), str(d.get("completed_to") or "")
+        for c, a in tracts[:6]:
+            try:
+                pz = landrecords.pay_zones(c, a, 0.0)
+            except RuntimeError as e:
+                out["notes"].append(str(e)); continue
+            for w in pz["wells"]:
+                if wf["api"] and wf["api"].replace("-", "")[-8:] not in (w.get("api") or ""): continue
+                if wf["operator"] and wf["operator"] not in (w.get("operator") or "").upper(): continue
+                if wf["field"] and not any(wf["field"] in (f.get("field") or "").upper() for f in w.get("fields") or []): continue
+                if wf["rrc_lease"] and wf["rrc_lease"] not in (w.get("lease") or "").upper(): continue
+                comp = w.get("completed") or ""
+                if cfrom and (not comp or comp < cfrom): continue
+                if cto and (not comp or comp > cto): continue
+                out["wells"].append({**w, "county": c, "apn": a})
+    out["counts"] = {k: len(out[k]) for k in ("abstracts", "parcels", "documents", "wells")}
+    out["sample"] = sample
+    db.log(_dbcon, u["workspace_id"], u["id"], f"records search in {county}: " + ", ".join(f"{v} {k}" for k, v in out["counts"].items()))
+    return out
+
+
+@app.get("/api/records/searches")
+def records_searches_list(request: Request):
+    u = current(request)
+    return {"searches": [dict(r) | {"params": json.loads(r["params_json"])} for r in q("select * from records_searches where workspace_id=? order by created desc", (u["workspace_id"],))]}
+
+
+@app.post("/api/records/searches")
+async def records_search_save(request: Request):
+    u = current(request); d = await body(request)
+    name = str(d.get("name") or "").strip()[:120] or "Records search"
+    sid = x("insert into records_searches (workspace_id, user_id, name, params_json, created) values (?,?,?,?,?)",
+            (u["workspace_id"], u["id"], name, json.dumps(d.get("params") or {}), now()))
+    return {"id": sid, "name": name}
+
+
+@app.get("/api/records/tract/{county}/{apn}")
+def records_tract(request: Request, county: str, apn: str, sample: int = 0):
+    current(request)
+    rec = _rec_tract(county, apn)
+    h = _rec_header(rec, county, apn)
+    t = instruments.for_tract(rec["parcel.county"], apn, bool(sample))
+    try:
+        w = landrecords.wells_around(rec["parcel.county"], apn, 2.0)
+        h["wells"] = w.get("counts"); h["wells_notes"] = w.get("notes")
+    except RuntimeError as e:
+        h["wells"], h["wells_error"] = None, str(e)
+    chips: dict = {}
+    for r in t["instruments"]:
+        chips[r["chip"]] = chips.get(r["chip"], 0) + 1
+    h.update({"documents": len(t["instruments"]), "chips": chips, "source": t["source"], "sample_available": t["sample_available"],
+              "clerk_loaded": t["clerk_loaded"]})
+    return h
+
+
+@app.get("/api/records/tract/{county}/{apn}/documents")
+def records_documents(request: Request, county: str, apn: str, sample: int = 0):
+    current(request)
+    rec = _rec_tract(county, apn)
+    t = instruments.for_tract(rec["parcel.county"], apn, bool(sample))
+    for r in t["instruments"]:
+        r["readable"] = bool(instruments.pages_of(r))
+    return {"instruments": t["instruments"], "source": t["source"], "sample_available": t["sample_available"], "clerk_loaded": t["clerk_loaded"],
+            "labels": {"EXACT": "the legal description names this tract's survey unit (abstract or survey, and its section and block)",
+                       "ABSTRACT": "the legal description names the abstract or survey only — it may cover another part of it",
+                       "NAME ONLY": "no legal description names the tract; a party on it is in the tract's chain"},
+            "copy_fee_per_page": instruments.COPY_FEE_PER_PAGE}
+
+
+@app.get("/api/records/tract/{county}/{apn}/doc/{inst}")
+def records_doc(request: Request, county: str, apn: str, inst: str, sample: int = 0):
+    """One instrument, read: its page images, the terms pulled from them, what needs a person. An
+    instrument is a public record matched to the tract, not a workspace row, so its key is no id."""
+    iid = inst
+    current(request)
+    rec = _rec_tract(county, apn)
+    t = instruments.for_tract(rec["parcel.county"], apn, bool(sample))
+    r = next((x for x in t["instruments"] if x["id"] == iid), None)
+    if r is None:
+        raise HTTPException(404, "no such instrument on this tract")
+    pg = instruments.pages_of(r)
+    if not pg:
+        return {"instrument": r, "read": None, "why": "index row only: the copy is not in hand — add it to a copy request to read it"}
+    rd = instruments.read(r, pg)
+    known = {instruments.ref_of(x) for x in t["instruments"]} | {f"Inst. {x.get('inst')}" for x in t["instruments"] if x.get("inst")}
+    missing = [f["value"] for f in rd["fields"] if f["key"] == "refers_to" and f["value"] not in known]
+    looks = list(rd["needs_look"]) + [{"page": None, "what": "refers to an earlier instrument not in this set", "text": m, "confidence": None} for m in missing]
+    by = {x.get("inst") and f"Inst. {x['inst']}": x["no"] for x in t["instruments"]} | {instruments.ref_of(x): x["no"] for x in t["instruments"]}
+    for f in rd["fields"]:
+        if f["key"] == "refers_to":
+            f["row"] = by.get(f["value"])
+    return {"instrument": r, "read": {**rd, "needs_look": looks}, "page_urls": [f"/api/records/page/{r['source']}/{iid}/{i + 1}.png" for i in range(len(pg))],
+            "page_size": [1275, 1650]}
+
+
+@app.get("/api/records/page/{source}/{inst}/{n}.png")
+def records_page(request: Request, source: str, inst: str, n: int):
+    current(request)
+    iid = inst
+    if source != "sample":
+        raise HTTPException(404, "no page image held")
+    pg = instruments.render_sample(re.sub(r"[^A-Z0-9]", "", iid.upper()))
+    if not pg or n < 1 or n > len(pg):
+        raise HTTPException(404, "no such page")
+    with open(pg[n - 1], "rb") as fh:
+        return Response(fh.read(), media_type="image/png", headers={"cache-control": "private, max-age=3600"})
+
+
+@app.get("/api/records/tract/{county}/{apn}/analysis")
+def records_analysis(request: Request, county: str, apn: str, sample: int = 0):
+    current(request)
+    rec = _rec_tract(county, apn)
+    try:
+        w = landrecords.wells_around(rec["parcel.county"], apn, 0.0)
+    except RuntimeError:
+        w = None
+    return instruments.analysis(rec["parcel.county"], apn, bool(sample), w)
+
+
+def _warm(county: str, apn: str, radius: float) -> None:
+    k = (county, apn)
+    try:
+        landrecords.warm(county, apn, radius, verbose=False)
+    finally:
+        _RECORDS_WARM.pop(k, None)
+
+
+@app.get("/api/records/tract/{county}/{apn}/wells")
+def records_wells(request: Request, county: str, apn: str, radius: float = 2.0):
+    current(request)
+    rec = _rec_tract(county, apn)
+    key = (rec["parcel.county"], apn, max(0.0, min(radius, 5.0)))
+    hit = _RECORDS_ZONES.get(key)
+    if hit and time.time() - hit[0] < 600 and key[:2] not in _RECORDS_WARM:   # six hundred permits read from disk: a second, kept ten minutes
+        pz = dict(hit[1])
+    else:
+        try:
+            pz = landrecords.pay_zones(*key)
+        except RuntimeError as e:
+            raise HTTPException(502, str(e))
+        _RECORDS_ZONES[key] = (time.time(), dict(pz))
+    pz["fetching"] = (rec["parcel.county"], apn) in _RECORDS_WARM
+    t = landrecords.tract(rec["parcel.county"], apn) or {}
+    pz["tract_rings"] = t.get("rings")
+    return pz
+
+
+@app.post("/api/records/tract/{county}/{apn}/wells/fetch")
+def records_wells_fetch(request: Request, county: str, apn: str, radius: float = 2.0):
+    """Ask the RRC for every well's permit detail, one at a time, in the background."""
+    u = current(request); require(u, "admin", "analyst")
+    rec = _rec_tract(county, apn)
+    k = (rec["parcel.county"], apn)
+    if k not in _RECORDS_WARM:
+        th = threading.Thread(target=_warm, args=(k[0], apn, max(0.0, min(radius, 5.0))), daemon=True)
+        _RECORDS_WARM[k] = th; th.start()
+    return {"fetching": True}
+
+
+@app.get("/api/records/tract/{county}/{apn}/notes")
+def records_notes(request: Request, county: str, apn: str):
+    u = current(request)
+    rec = _rec_tract(county, apn)
+    return {"notes": {r["inst_id"]: r["note"] for r in q("select inst_id, note from records_notes where workspace_id=? and lower(county)=lower(?) and apn=?",
+                                                         (u["workspace_id"], rec["parcel.county"], apn))}}
+
+
+@app.post("/api/records/tract/{county}/{apn}/notes")
+async def records_note_set(request: Request, county: str, apn: str):
+    u = current(request); d = await body(request)
+    rec = _rec_tract(county, apn)
+    iid = str(d.get("id") or "")[:40]
+    note = str(d.get("note") or "")[:2000]
+    x("insert into records_notes (workspace_id, county, apn, inst_id, note, by_user, at) values (?,?,?,?,?,?,?) "
+      "on conflict (workspace_id, county, apn, inst_id) do update set note=excluded.note, by_user=excluded.by_user, at=excluded.at",
+      (u["workspace_id"], rec["parcel.county"], apn, iid, note, u["id"], now()))
+    return {"ok": True}
+
+
+@app.get("/api/records/tract/{county}/{apn}/runsheet.{fmt}")
+def records_runsheet(request: Request, county: str, apn: str, fmt: str, sample: int = 0):
+    u = current(request)
+    rec = _rec_tract(county, apn)
+    co = rec["parcel.county"]
+    try:
+        w = landrecords.wells_around(co, apn, 0.0)
+    except RuntimeError:
+        w = None
+    an = instruments.analysis(co, apn, bool(sample), w)
+    notes = {r["inst_id"]: r["note"] for r in q("select inst_id, note from records_notes where workspace_id=? and lower(county)=lower(?) and apn=?", (u["workspace_id"], co, apn))}
+    name = f"runsheet-{co}-{apn}".replace(" ", "_") + ("-SAMPLE" if an.get("source") == "sample" else "")
+    db.log(_dbcon, u["workspace_id"], u["id"], f"exported the runsheet for {co} {apn} as {fmt}")
+    if fmt == "csv":
+        return Response(instruments.runsheet_csv(co, apn, an, notes), media_type="text/csv", headers={"content-disposition": f'attachment; filename="{name}.csv"'})
+    if fmt == "xlsx":
+        return Response(instruments.runsheet_xlsx(co, apn, an, notes), media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                        headers={"content-disposition": f'attachment; filename="{name}.xlsx"'})
+    if fmt == "pdf":
+        return Response(instruments.runsheet_pdf(co, apn, an, notes), media_type="application/pdf", headers={"content-disposition": f'attachment; filename="{name}.pdf"'})
+    raise HTTPException(400, "csv, xlsx or pdf")
+
+
+@app.post("/api/records/tract/{county}/{apn}/copy-request")
+async def records_copy_request(request: Request, county: str, apn: str):
+    """The copies to ask the clerk for, priced at the statutory page rate. A draft: nothing is ordered, paid or sent."""
+    u = current(request); d = await body(request)
+    rec = _rec_tract(county, apn)
+    t = instruments.for_tract(rec["parcel.county"], apn, bool(d.get("sample")))
+    cr = instruments.copy_request(t["instruments"], [str(i) for i in d.get("ids") or []])
+    if d.get("save") and cr["instruments"]:
+        cr["id"] = x("insert into copy_requests (workspace_id, county, apn, items_json, pages, fee_estimate, status, created_by, created) values (?,?,?,?,?,?,?,?,?)",
+                     (u["workspace_id"], rec["parcel.county"], apn, json.dumps(cr["instruments"]), cr["pages"], cr["fee_estimate"], "draft", u["id"], now()))
+    return cr
 
 
 @app.get("/api/site/{county}/{apn}/encumbrances.json")

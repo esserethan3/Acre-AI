@@ -34,3 +34,27 @@ python3 tts.py statewide/narration.json /tmp/sw_audio <kokoro model dir>
 ACRE_VIDEO_AUDIO=/tmp/sw_audio ACRE_DEMO_PASSWORD=... python3 statewide/record.py take
 ACRE_VIDEO_AUDIO=/tmp/sw_audio python3 assemble.py take out acre-ai-texas-hill-country-walkthrough
 ```
+
+## The land records film (2026-10-08)
+
+`landrecords/` keeps the statewide film's scenes and adds twelve numbered
+sections in the style of the land-desk design mockup. Each section opens on a
+lower-third title with a red rule, and a corner tag says what is on screen:
+live public data, live RRC permits, or the sample instrument set. The film is
+recorded in the portal's dark theme.
+
+The sections, after the statewide and Hill Country scenes:
+
+- Land: Travis A-218 and the 1,012-acre tract.
+- Advanced search, the matched tract, parcel documents, preview and machine
+  reading, analysis, pay zones and wells, and the runsheet: all on Midland
+  Section 13, Block 41 T1S, A-334.
+
+See `docs/land-records-desk-2026-10-08.md`.
+
+```sh
+python3 platform/portal/landrecords.py warm --county Midland --apn 00004110.013.1000 --radius-mi 2   # RRC permits, ~1.2 s a request
+python3 tts.py landrecords/narration.json /tmp/lr_audio <kokoro model dir>
+ACRE_VIDEO_AUDIO=/tmp/lr_audio ACRE_DEMO_PASSWORD=... python3 landrecords/record.py take
+ACRE_VIDEO_AUDIO=/tmp/lr_audio python3 assemble.py take out acre-ai-land-records-walkthrough
+```

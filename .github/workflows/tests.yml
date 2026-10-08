@@ -56,9 +56,11 @@ jobs:
         run: python platform/delinquency/test_delinquency.py
       - name: Portal suite
         run: python platform/portal/test_portal.py
+      - name: Land records suite (surveys, permits, pay zones, matching, runsheet; offline)
+        run: python platform/portal/test_records.py
       - name: Tenancy suite (every id-taking route, customer A against customer B, by enumeration)
         run: python platform/portal/test_tenancy.py
       - name: Portal browser smoke (uvicorn on the two-parcel index, headless Chromium through every page)
         run: python platform/portal/smoke_portal.py
       - name: Pyright over the portal and the engines
-        run: python -m pip install pyright==1.1.408 && pyright platform/portal/app.py platform/portal/db.py platform/portal/memo.py platform/portal/monitor.py platform/portal/outcomes.py platform/portal/aerial.py platform/portal/outline.py platform/portal/verify.py platform/portal/geometry.py platform/portal/pads.py platform/portal/concept.py platform/portal/diligence.py platform/portal/encumbrances.py platform/portal/changes.py platform/portal/offers.py platform/portal/research.py platform/portal/knowledge.py platform/portal/hooks.py platform/portal/digest.py platform/portal/wsexport.py platform/portal/totp.py platform/portal/locate.py platform/etl/assembly.py platform/etl/costs.py platform/etl/underwrite.py platform/etl/timeline.py platform/etl/values.py platform/etl/incentives.py platform/etl/power_econ.py readiness.py criteria.py
+        run: python -m pip install pyright==1.1.408 && pyright platform/portal/app.py platform/portal/db.py platform/portal/memo.py platform/portal/monitor.py platform/portal/outcomes.py platform/portal/aerial.py platform/portal/outline.py platform/portal/verify.py platform/portal/geometry.py platform/portal/pads.py platform/portal/concept.py platform/portal/diligence.py platform/portal/encumbrances.py platform/portal/changes.py platform/portal/offers.py platform/portal/research.py platform/portal/knowledge.py platform/portal/hooks.py platform/portal/digest.py platform/portal/wsexport.py platform/portal/totp.py platform/portal/locate.py platform/portal/landrecords.py platform/portal/instruments.py platform/portal/records_sample.py platform/etl/assembly.py platform/etl/costs.py platform/etl/underwrite.py platform/etl/timeline.py platform/etl/values.py platform/etl/incentives.py platform/etl/power_econ.py readiness.py criteria.py

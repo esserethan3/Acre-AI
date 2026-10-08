@@ -120,7 +120,7 @@ async function boot() {
   $('#login').hidden = true; $('#shell').hidden = false;
   $('#wsName').textContent = ME.workspace.name; $('#whoami').textContent = `${ME.user.name || ME.user.email} · ${ME.user.role}`;
   const ext = ME.user.role === 'external';                       // a consultant sees their projects, not the workspace's search, team or keys
-  document.querySelectorAll('#rail a[data-nav]').forEach(a => { if (['search', 'team', 'map', 'data', 'knowledge', 'tasks'].includes(a.dataset.nav)) a.hidden = ext; });
+  document.querySelectorAll('#rail a[data-nav]').forEach(a => { if (['search', 'records', 'team', 'map', 'data', 'knowledge', 'tasks'].includes(a.dataset.nav)) a.hidden = ext; });
   $('#topSearch').hidden = ext;
   $('#indexLine').textContent = `${fmt(ME.index.parcels)} parcels · ${ME.index.counties} counties`;
   badge(ME.unread_alerts);
@@ -144,7 +144,7 @@ function route() {
   document.querySelectorAll('#rail a[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === name || (name === 'project' && a.dataset.nav === 'projects') || (name === 'site' && a.dataset.nav === 'sites')));
   closeDrawer(); if (name !== 'map' && MAP) { MAP.remove(); MAP = null; }
   const fn = VIEWS[name] || home; const view = $('#view'); view.innerHTML = '<p class="mute">Loading…</p>';
-  const TITLES = {home: 'Home', map: 'Map', assemble: 'Parcel Assembly', search: 'AI Search', locate: 'Find a parcel', projects: 'Projects', project: 'Project', searches: 'Saved Searches', sites: 'Sites', reports: 'Reports', alerts: 'Alerts', tasks: 'Tasks', digest: 'Digest', knowledge: 'Knowledge network', data: 'Data / Exports', team: 'Team', settings: 'Settings', site: 'Site Intelligence', compare: 'Compare sites'};
+  const TITLES = {home: 'Home', map: 'Map', assemble: 'Parcel Assembly', search: 'AI Search', locate: 'Find a parcel', projects: 'Projects', project: 'Project', searches: 'Saved Searches', sites: 'Sites', reports: 'Reports', alerts: 'Alerts', tasks: 'Tasks', digest: 'Digest', knowledge: 'Knowledge network', data: 'Data / Exports', team: 'Team', settings: 'Settings', site: 'Site Intelligence', compare: 'Compare sites', records: 'Land records'};
   document.title = `${TITLES[name] || 'Home'} · Acre AI`;                         // 2.4.2: the tab names the view
   Promise.resolve(fn(...parts.slice(1).map(decodeURIComponent)))
     .then(() => { labelControls(view); if (!location.hash.includes('#view')) view.focus({preventScroll: true}); })   // 2.4.3: a route change lands keyboard and screen-reader users on the new view, not on nothing
@@ -672,7 +672,7 @@ async function site(county, apn) {
     ${strat ? `<div class="small mute" style="margin-top:6px">Screened for: develop and sell lots · ${fmt(asked.acres_min || 0)}+ acquisition acres (your search)</div>` : ''}
     <div class="small mute" style="margin-top:6px"${strat ? ' hidden' : ''}>Scored for: ${esc(t.label || USE_LABEL[t.use] || t.use)} · ${fmt(t.load_mw)} MW · ${fmt(t.water_afy)} acre-ft/yr · ${fmt(t.acres[0])}–${fmt(t.acres[1])} acres <span title="${asked ? 'the target the search asked for' : 'the workspace default — run a search to score this parcel against your own criteria'}">(${asked ? 'your search' : 'workspace default'})</span>
       <select id="useSel" aria-label="Target use" class="sm" style="margin-left:8px">${Object.entries(USE_LABEL).map(([k, l]) => `<option value="${k}" ${k === t.use ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
-    <div class="row" style="margin-top:14px"><button class="pri" id="btnReport">Generate Report</button><button id="btnSave">Save Site</button><button id="btnCompare">${inCompare ? 'In compare tray ✓' : 'Compare Sites'}</button><button id="btnProject">Add to Project</button>
+    <div class="row" style="margin-top:14px"><button class="pri" id="btnReport">Generate Report</button><button id="btnSave">Save Site</button><a id="btnRecords" class="ul" style="padding:6px 8px" href="#/records/tract/${encodeURIComponent(s.county)}/${encodeURIComponent(s.apn)}">Land records</a><button id="btnCompare">${inCompare ? 'In compare tray ✓' : 'Compare Sites'}</button><button id="btnProject">Add to Project</button>
       <select id="gisFmt" aria-label="GIS export format"><option value="geojson">GeoJSON</option><option value="kml">KML</option><option value="csv">CSV</option><option value="xlsx">Excel</option></select><button id="btnGis">Export GIS</button><button id="btnShare">Share</button></div>
     ${(s.pipeline || []).length ? `<div class="small" style="margin-top:10px">${s.pipeline.map(p => `<span class="pill stage">${esc(STAGE_LABEL[p.stage] || p.stage)}</span> in <a class="ul" href="#/project/${p.project_id}">${esc(p.project || 'saved sites')}</a>${p.archived ? ' <span class="mute">(archived)</span>' : ''}${p.stage_reason ? ' — ' + esc(p.stage_reason) : ''} `).join('<br>')}</div>` : ''}
   </div><div style="text-align:right;min-width:190px">${strat ? `<div class="score" id="heroDsl">${fmt(dsl.score, 1)}</div><div class="up">Develop &amp; sell lots</div>

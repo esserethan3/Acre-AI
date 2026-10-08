@@ -97,6 +97,11 @@ create table if not exists webhooks (id integer primary key, workspace_id intege
 create table if not exists webhook_deliveries (id integer primary key, webhook_id integer not null, workspace_id integer not null, event text not null, at real,
     status text not null, attempts integer default 0, http integer, error text, ms integer, body_json text, delivered_at real);
 create index if not exists idx_deliveries_hook on webhook_deliveries (webhook_id, id);
+create table if not exists records_notes (workspace_id integer not null, county text not null, apn text not null, inst_id text not null, note text,
+    by_user integer, at real, primary key (workspace_id, county, apn, inst_id));   -- a runsheet row's notes: the workspace's own, never the record's
+create table if not exists records_searches (id integer primary key, workspace_id integer not null, user_id integer, name text not null, params_json text not null, created real);
+create table if not exists copy_requests (id integer primary key, workspace_id integer not null, county text not null, apn text not null, items_json text not null,
+    pages integer, fee_estimate real, status text default 'draft', created_by integer, created real);   -- a list of copies to ask a clerk for: a draft until a person sends it
 """
 
 

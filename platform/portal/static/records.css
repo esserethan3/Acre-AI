@@ -1,0 +1,63 @@
+/* Land records desk (records.js): the abstract, the wells, the instruments. Built on app.css's tokens. */
+:root{--rec:#b3261e;--rec-ink:#ffffff;--c-conveyance:#2b7a86;--c-lease:#b07612;--c-release:#4f7d2a;--c-assignment:#9a5b22;--c-pooling:#6d47a8;--c-easement:#55697a;--c-lien:#b3261e;--c-plat:#7d858c;--c-other:#7d858c;
+  --hl-party:rgba(31,122,77,.28);--hl-term:rgba(196,127,23,.30);--hl-legal:rgba(43,122,134,.28);--hl-ref:rgba(109,71,168,.24);--hl-look:rgba(179,38,30,.26)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--rec:#e0574c;--rec-ink:#140806;--c-conveyance:#5fb4c1;--c-lease:#e0a446;--c-release:#8cbf5f;--c-assignment:#d08a4e;--c-pooling:#a585e0;--c-easement:#8fa6b8;--c-lien:#e0574c;--c-plat:#a3abb2;--c-other:#a3abb2}}
+:root[data-theme="dark"]{--rec:#e0574c;--rec-ink:#140806;--c-conveyance:#5fb4c1;--c-lease:#e0a446;--c-release:#8cbf5f;--c-assignment:#d08a4e;--c-pooling:#a585e0;--c-easement:#8fa6b8;--c-lien:#e0574c;--c-plat:#a3abb2;--c-other:#a3abb2}
+
+.rec-head{display:flex;gap:18px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;border-bottom:2px solid var(--rec);padding-bottom:12px;margin-bottom:14px}
+.rec-head h1{font-size:26px}.rec-head .sub{color:var(--ink2);font-size:14px}
+.rec-kicker{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--rec);font-weight:700}
+.rec-tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin:4px 0 14px;flex-wrap:wrap}
+.rec-tabs a{padding:9px 14px;color:var(--ink2);border-bottom:2px solid transparent;margin-bottom:-1px;font-weight:500}
+.rec-tabs a:hover{text-decoration:none;color:var(--ink)}.rec-tabs a.on{color:var(--ink);border-bottom-color:var(--rec);font-weight:600}
+.rec-tabs a .ct{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--mute);margin-left:4px}
+.rec-stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:12px 0 16px}
+.rec-stat{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+.rec-stat b{display:block;font-family:"IBM Plex Mono",monospace;font-size:22px;line-height:1.15;font-variant-numeric:tabular-nums}
+.rec-stat span{font-size:12px;color:var(--mute)}
+.rec-search{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;align-items:end}
+.rec-search label{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:600;margin-bottom:3px}
+.rec-search input,.rec-search select{width:100%}
+.rec-split{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px;align-items:start}
+.rec-map{height:520px;border:1px solid var(--line);border-radius:6px}
+.rec-map.short{height:430px}
+.mlab{display:inline-block;padding:2px 7px;border-radius:3px;font:700 10.5px/1.4 "IBM Plex Sans",sans-serif;letter-spacing:.06em;color:#fff;white-space:nowrap}
+.mlab.EXACT{background:var(--go)}.mlab.ABSTRACT{background:var(--inv)}.mlab.NAME{background:var(--conf)}
+.rec-src{display:inline-block;font:700 9.5px/1.3 "IBM Plex Mono",monospace;letter-spacing:.04em;padding:1px 5px;border-radius:2px;border:1px solid var(--line);color:var(--ink2);margin-left:6px;vertical-align:middle;text-transform:uppercase}
+.rec-src.glo{border-color:var(--c-conveyance);color:var(--c-conveyance)}.rec-src.rrc{border-color:var(--c-lease);color:var(--c-lease)}.rec-src.clerk{border-color:var(--c-pooling);color:var(--c-pooling)}.rec-src.cad{border-color:var(--c-easement);color:var(--c-easement)}.rec-src.acre{border-color:var(--rec);color:var(--rec)}
+.rec-group{border:1px solid var(--line);border-radius:6px;padding:12px 14px;background:var(--panel)}
+.rec-group h3{margin:0 0 10px;color:var(--ink);letter-spacing:.08em}
+.rec-adv{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px}
+.rec-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rec-fields label{font-size:11.5px;color:var(--mute);display:block;margin-bottom:2px}.rec-fields input,.rec-fields select{width:100%}
+.rec-fields .wide{grid-column:1/-1}
+.rec-sample{background:color-mix(in srgb,var(--rec) 12%,var(--panel));border:1px solid var(--rec);color:var(--ink);border-radius:6px;padding:9px 12px;margin:0 0 12px;font-size:13px}
+.rec-sample b{color:var(--rec);letter-spacing:.06em}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.k-conveyance{background:var(--c-conveyance)}.k-lease{background:var(--c-lease)}.k-release{background:var(--c-release)}.k-assignment{background:var(--c-assignment)}.k-pooling{background:var(--c-pooling)}.k-easement{background:var(--c-easement)}.k-lien{background:var(--c-lien)}.k-plat,.k-other{background:var(--c-plat)}
+.rec-doc td{vertical-align:middle}.rec-doc .parties{font-size:12.5px}.rec-doc .parties .arr{color:var(--mute);margin:0 4px}
+.rec-bar{position:sticky;bottom:-60px;margin-top:12px;background:var(--panel);border:1px solid var(--rec);border-radius:6px;padding:10px 14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;box-shadow:var(--shadow)}
+.rec-legend{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;font-size:12.5px;align-items:center}
+.rec-page{position:relative;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#fcfbf7}
+.rec-page img{display:block;width:100%;height:auto}
+.rec-page .hl{position:absolute;border-radius:2px;pointer-events:none;mix-blend-mode:multiply}
+.hl.party{background:var(--hl-party)}.hl.term{background:var(--hl-term)}.hl.legal{background:var(--hl-legal)}.hl.ref{background:var(--hl-ref)}.hl.look{background:transparent;border:2px solid #b3261e;box-shadow:0 0 0 3px rgba(179,38,30,.18)}
+.rec-fieldrow{display:grid;grid-template-columns:120px 1fr 64px;gap:8px;padding:7px 0;border-bottom:1px solid var(--line2);align-items:center;font-size:13px}
+.rec-fieldrow .lab{color:var(--mute)}.rec-fieldrow .v{font-weight:500}
+.conf{height:5px;background:var(--line2);border-radius:3px;overflow:hidden}.conf i{display:block;height:100%;background:var(--go)}.conf.low i{background:var(--nogo)}
+.rec-look{border-left:3px solid var(--rec);padding:6px 10px;margin:6px 0;background:color-mix(in srgb,var(--rec) 6%,transparent);font-size:13px}
+.rec-text{white-space:pre-wrap;font:12px/1.5 "IBM Plex Mono",monospace;max-height:260px;overflow:auto;background:var(--tint);padding:10px;border-radius:4px}
+.heat{border-collapse:separate;border-spacing:3px;width:auto}
+.heat th{font-size:10.5px;padding:2px 4px;text-align:center;color:var(--mute)}.heat th.z{text-align:left;font-size:12.5px;letter-spacing:0;text-transform:none;color:var(--ink);white-space:nowrap;padding-right:10px}
+.heat td{width:30px;height:28px;padding:0;text-align:center;font:600 11px/28px "IBM Plex Mono",monospace;border-radius:3px;border:0;color:var(--ink)}
+.heat td.hot{color:#fff}
+.rec-flag{border:1px solid var(--line);border-left:4px solid var(--inv);border-radius:4px;padding:8px 12px;margin:8px 0;background:var(--panel)}
+.rec-flag.material{border-left-color:var(--nogo)}.rec-flag.minor{border-left-color:var(--inv)}
+.rec-flag b{display:block;margin-bottom:2px}
+.rec-note{width:100%;min-height:30px;font-size:12px;padding:4px 6px}
+.rec-foot{margin-top:12px;font-size:12px;color:var(--mute);border-top:1px solid var(--line2);padding-top:8px}
+@media (max-width:1100px){.rec-split{grid-template-columns:1fr}.rec-stats{grid-template-columns:repeat(2,1fr)}.rec-search{grid-template-columns:repeat(2,minmax(0,1fr))}}
+main#view:focus-visible{outline:none}   /* the view takes focus on every route change (app.js); the ring belongs on its controls, not around the page */
+.rec-doc td.mono,.rec-rs td.mono{white-space:nowrap}
+.rec-fields .chip input{width:auto;margin-right:4px}
+.rec-fields label.chip{display:inline-block;margin:0 4px 4px 0;font-size:12px;color:var(--ink)}

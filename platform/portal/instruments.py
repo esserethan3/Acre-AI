@@ -1,0 +1,762 @@
+"""
+instruments — the recorded documents that run with a tract: found by the legal
+description they carry, labelled by how they were matched, read by software
+(OCR, then rules), put in order as a chain of title and a runsheet.
+
+WHERE THE INSTRUMENTS COME FROM
+  clerk    the county clerk's index rows, as deeds_clerk.py stores them
+           (cad_local/<County>.instruments.json): type, file date, volume and
+           page or instrument number, grantors, grantees, the legal fields.
+           A clerk row is public record; the names on it are served by these
+           routes to the signed-in workspace only (as offers.py serves its
+           contacts) and never enter the index, the engine or the memo.
+  sample   records_sample.py: a fictitious set, watermarked, flagged on every
+           row, shown only when someone asks for it on a tract whose county
+           has no clerk rows loaded. It exists to show the desk, not a title.
+
+HOW A ROW IS MATCHED TO A TRACT — the label says which, and why
+  EXACT     the legal description names the tract's survey unit: its abstract
+            or survey AND its section and block (or survey number)
+  ABSTRACT  the legal description names the abstract or survey only — the
+            instrument may cover any part of a larger survey
+  NAME ONLY no legal description on the row names the tract; a party on it is
+            a party in the tract's EXACT chain. A blanket lien ("all lands of
+            grantor in the county") reads this way and needs a person.
+
+READING. A page image is read by tesseract (word boxes and confidences), then
+by rules per instrument type for the terms a landman pulls first: parties,
+date, primary term, royalty, the land, reservations, the instrument it
+refers to. Every value carries the confidence of the words it came from;
+anything under the bar, and any reference to an instrument not in hand, is
+listed as needing a human look. Read by software, not a person: not legal
+advice and not a title opinion.
+"""
+from __future__ import annotations
+import csv, io, json, math, os, re, subprocess, sys, time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+for p in (HERE, os.path.join(ROOT, "platform", "bulk")):
+    if p not in sys.path:
+        sys.path.insert(0, p)
+import landrecords                                                   # noqa: E402
+
+PAGES = os.path.join(landrecords.CACHE, "pages")
+READS = os.path.join(landrecords.CACHE, "reads")
+LOW_CONF = 80.0                       # a word read under this is a word a person should look at
+COPY_FEE_PER_PAGE = 1.00              # Tex. Loc. Gov't Code §§118.011, 118.0145: a non-certified copy, up to $1 a page
+READ_VERSION = "rd-2"
+
+KIND = {  # type text -> (class, chip)
+    "deed": ("conveyance", "Deeds"), "warranty deed": ("conveyance", "Deeds"), "special warranty deed": ("conveyance", "Deeds"),
+    "probate": ("conveyance", "Probate"), "oil and gas lease": ("lease", "Leases"), "assignment": ("assignment", "Leases"),
+    "release of lien": ("release", "Releases"), "release": ("release", "Releases"), "partial release": ("release", "Releases"),
+    "pooling": ("pooling", "Pooling"), "easement": ("easement", "Easements"), "right-of-way": ("easement", "Easements"),
+    "deed of trust": ("lien", "Liens"), "lien": ("lien", "Liens"), "plat": ("plat", "Plats"),
+}
+
+
+def kind_of(type_text: str | None) -> tuple[str, str]:
+    t = (type_text or "").lower()
+    for k in ("release of lien", "partial release", "release", "deed of trust", "probate", "assignment", "oil and gas lease", "pooling",
+              "right-of-way", "easement", "special warranty deed", "warranty deed", "plat", "lien", "deed"):
+        if k in t:
+            return KIND[k]
+    return ("other", "Other")
+
+
+# ---------------------------------------------------------------- loading --
+def _norm(s: str | None) -> str:
+    return re.sub(r"[^A-Z0-9 ]", "", re.sub(r"\s+", " ", (s or "").upper())).strip()
+
+
+def _party(s: str) -> str:
+    n = _norm(s)
+    n = re.sub(r"^(THE )?ESTATE OF ", "", n)
+    n = re.sub(r" (DECEASED|DECD|ET UX|ET AL|ETUX|ETAL)$", "", n)
+    return n
+
+
+def clerk_rows(county: str) -> list[dict]:
+    path = os.path.join(ROOT, "cad_local", f"{county}.instruments.json")
+    if not os.path.exists(path):
+        return []
+    import cadio
+    out = []
+    for k, r in cadio.iter_records(path):
+        if k.startswith("_") or not isinstance(r, dict) or not r.get("found", True):
+            continue
+        lg = r.get("_legal") or {}
+        out.append({"id": f"C{k}", "source": "clerk", "sample": False, "type": r.get("type_code") or "Instrument",
+                    "dated": None, "filed": _iso(r.get("file_date_raw")), "volume": r.get("volume"), "page": r.get("page"),
+                    "inst": r.get("file_no"), "pages": int(re.sub(r"[^0-9]", "", str(r.get("pages") or "")) or 0) or None,
+                    "film_code": r.get("film_code"), "grantors": r.get("_grantors") or [], "grantees": r.get("_grantees") or [],
+                    "legal": {kk: (v if isinstance(v, str) else " ".join(v)) for kk, v in lg.items()}, "index_only": True,
+                    "retrieved": r.get("retrieved")})
+    return out
+
+
+def _iso(s) -> str | None:
+    m = re.match(r"\s*(\d{1,2})/(\d{1,2})/(\d{4})", str(s or ""))
+    if m:
+        return f"{m.group(3)}-{int(m.group(1)):02d}-{int(m.group(2)):02d}"
+    m = re.match(r"\s*(\d{4})-(\d{2})-(\d{2})", str(s or ""))
+    return m.group(0).strip() if m else None
+
+
+def sample_rows(county: str, apn: str) -> list[dict]:
+    import records_sample as rs
+    if county.lower() != rs.COUNTY.lower() or str(apn) != rs.APN:
+        return []
+    out = []
+    for d in rs.SET:
+        out.append({**{k: v for k, v in d.items() if k != "body"}, "source": "sample", "sample": True, "index_only": bool(d.get("index_only"))})
+    return out
+
+
+def sample_tract() -> tuple[str, str]:
+    import records_sample as rs
+    return rs.COUNTY, rs.APN
+
+
+def sample_available(county: str, apn: str) -> bool:
+    import records_sample as rs
+    return county.lower() == rs.COUNTY.lower() and str(apn) == rs.APN
+
+
+# --------------------------------------------------------------- matching --
+def _unit(legal: dict) -> dict:
+    """The survey unit a row's legal fields name: abstract, survey, section, block."""
+    L = {k.lower(): str(v) for k, v in (legal or {}).items() if v}
+    get = lambda *ks: next((L[k] for k in ks if L.get(k)), "")
+    return {"abstract": re.sub(r"[^0-9]", "", get("abst", "abstract", "abs")).lstrip("0"),
+            "survey": _norm(get("survey", "sur")), "section": re.sub(r"[^0-9A-Z]", "", get("sec", "section").upper()).lstrip("0"),
+            "block": landrecords._blk(get("block", "blk")), "lot": get("lot")}
+
+
+def match(inst: dict, surveys: list[dict], chain_parties: set) -> dict:
+    u = _unit(inst.get("legal") or {})
+    for s in surveys:
+        ab = (s.get("abstract_no") or "").lstrip("0")
+        sv = _norm(s.get("survey"))
+        abs_hit = bool(u["abstract"]) and u["abstract"] == ab
+        sur_hit = bool(u["survey"]) and bool(sv) and (u["survey"] in sv or sv in u["survey"])
+        sec_hit = bool(u["section"]) and u["section"] == (s.get("section") or "").lstrip("0")
+        blk_ok = (not s.get("block")) or (u["block"] and landrecords._blk(s["block"]).startswith(u["block"].split(" ")[0]))
+        if (abs_hit or sur_hit) and sec_hit and blk_ok:
+            return {"label": "EXACT", "why": f"its legal description names {landrecords.survey_label(s)}"}
+    for s in surveys:
+        ab = (s.get("abstract_no") or "").lstrip("0")
+        sv = _norm(s.get("survey"))
+        if (u["abstract"] and u["abstract"] == ab) or (u["survey"] and sv and u["survey"] in sv and not u["section"]):
+            return {"label": "ABSTRACT", "why": f"its legal description names {s.get('abstract') or s.get('survey')} but no section — it may cover another part of the survey"}
+    names = {_party(p) for p in (inst.get("grantors") or []) + (inst.get("grantees") or [])}
+    if names & chain_parties:
+        return {"label": "NAME ONLY", "why": "no legal description on the row names this tract; a party on it is in the tract's chain"}
+    return {"label": None, "why": "no legal description or party ties it to this tract"}
+
+
+def for_tract(county: str, apn: str, use_sample: bool = False) -> dict:
+    sv = landrecords.surveys_on(county, apn)
+    surveys = sv.get("surveys") or []
+    rows = clerk_rows(county)
+    source = "clerk"
+    if not rows and use_sample and sample_available(county, apn):
+        rows, source = sample_rows(county, apn), "sample"
+    first = [(r, match(r, surveys, set())) for r in rows]
+    chain = {_party(p) for r, m in first if m["label"] == "EXACT" for p in (r.get("grantors") or []) + (r.get("grantees") or [])}
+    out = []
+    for r, m in first:
+        if m["label"] is None:
+            m = match(r, surveys, chain)
+        if m["label"] is None:
+            continue
+        k, chip = kind_of(r.get("type"))
+        out.append({**r, "match": m["label"], "match_why": m["why"], "class": k, "chip": chip, "ref": ref_of(r)})
+    out.sort(key=lambda r: (r.get("filed") or r.get("dated") or "", r["id"]))
+    for i, r in enumerate(out, 1):
+        r["no"] = i
+    return {"instruments": out, "source": source if rows else None, "surveys": surveys,
+            "sample_available": sample_available(county, apn) and not clerk_rows(county),
+            "clerk_loaded": bool(clerk_rows(county))}
+
+
+def ref_of(r: dict) -> str:
+    if r.get("volume") and r.get("page"):
+        return f"Vol {r['volume']} Pg {r['page']}"
+    if r.get("inst"):
+        return f"Inst. {r['inst']}"
+    return r.get("film_code") or "—"
+
+
+# ------------------------------------------------------------------ pages --
+def _font(names, size):
+    from PIL import ImageFont
+    for n in names:
+        for d in ("/usr/share/fonts/truetype/liberation", "/usr/share/fonts/truetype/freefont", "/usr/share/fonts/truetype/dejavu"):
+            p = os.path.join(d, n)
+            if os.path.exists(p):
+                return ImageFont.truetype(p, size)
+    return ImageFont.load_default()
+
+
+def _wrap(draw, text, font, width):
+    out = []
+    for para in text.split("\n"):
+        words, line = para.split(" "), ""
+        for w in words:
+            t = (line + " " + w).strip()
+            if draw.textlength(t, font=font) <= width:
+                line = t
+            else:
+                out.append(line); line = w
+        out.append(line)
+    return out
+
+
+def _ordinal(n: int) -> str:
+    return f"{n}{'th' if 11 <= n % 100 <= 13 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
+
+
+def _month(iso: str) -> str:
+    return ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][int(iso[5:7]) - 1]
+
+
+def render_sample(inst_id: str) -> list[str]:
+    """Draw a sample instrument's pages (letter, 150 dpi), watermarked; cached."""
+    import records_sample as rs
+    from PIL import Image, ImageDraw
+    d = next((x for x in rs.SET if x["id"] == inst_id), None)
+    if not d or d.get("index_only") or not d.get("body"):
+        return []
+    folder = os.path.join(PAGES, "sample")
+    os.makedirs(folder, exist_ok=True)
+    paths = [os.path.join(folder, f"{inst_id}-p{i + 1}.png") for i in range(d["pages"])]
+    if all(os.path.exists(p) for p in paths):
+        return paths
+    W, H, M = 1275, 1650, 120
+    body_f = _font(["LiberationMono-Regular.ttf", "FreeMono.ttf", "DejaVuSansMono.ttf"], 22)
+    head_f = _font(["LiberationMono-Bold.ttf", "FreeMonoBold.ttf", "DejaVuSansMono-Bold.ttf"], 27)
+    small = _font(["LiberationSans-Regular.ttf", "FreeSans.ttf", "DejaVuSans.ttf"], 17)
+    hand = _font(["FreeSerifItalic.ttf", "LiberationSerif-Italic.ttf", "DejaVuSerif-Italic.ttf"], 30)
+    pages = [Image.new("RGB", (W, H), (252, 251, 247)) for _ in paths]
+    # watermark first, faint enough to binarise away
+    for im in pages:
+        wm = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        wd = ImageDraw.Draw(wm)
+        big = _font(["LiberationSans-Bold.ttf", "FreeSansBold.ttf", "DejaVuSans-Bold.ttf"], 120)
+        wd.text((W / 2, H / 2), "SAMPLE", font=big, fill=(200, 40, 40, 34), anchor="mm")
+        wm = wm.rotate(35, resample=Image.Resampling.BICUBIC, center=(W / 2, H / 2))
+        im.paste(wm, (0, 0), wm)
+    # recording stamp on page 1: says SAMPLE, names no clerk
+    dr = ImageDraw.Draw(pages[0])
+    ref = (f"Vol {d['volume']} Pg {d['page']}" if d.get("volume") else "") + (("  " if d.get("volume") else "") + f"Inst. {d['inst']}" if d.get("inst") else "")
+    sx, sy = W - M - 330, 70
+    dr.rectangle([sx, sy, sx + 330, sy + 92], outline=(120, 60, 60), width=2)
+    for i, t in enumerate(["SAMPLE RECORDING STAMP", f"Filed {d['filed']}", ref]):
+        dr.text((sx + 12, sy + 10 + i * 26), t, font=small, fill=(120, 60, 60))
+    y, page = 200, 0
+    lines = []
+    ack = ["THE STATE OF TEXAS  §\nCOUNTY OF MIDLAND    §",
+           f"This instrument was acknowledged before me on the {_ordinal(int(d['dated'][8:10]))} day of {_month(d['dated'])}, {d['dated'][:4]}, by the person or persons named above.",
+           "______________________\nNotary Public, State of Texas (SAMPLE)"]
+    for i, para in enumerate(d["body"] + ack):
+        f = head_f if i == 0 else body_f
+        for ln in _wrap(dr, para, f, W - 2 * M):
+            lines.append((ln, f, i == 0))
+        lines.append(("", body_f, False))
+    per_page = max(1, math.ceil(len(lines) / len(pages)))
+    for n, (ln, f, centre) in enumerate(lines):
+        page = min(len(pages) - 1, n // per_page)
+        if n % per_page == 0:
+            y = 200 if page == 0 else 140
+        dr = ImageDraw.Draw(pages[page])
+        if centre:
+            dr.text((W / 2, y), ln, font=f, fill=(25, 25, 30), anchor="mt")
+        else:
+            dr.text((M, y), ln, font=f, fill=(25, 25, 30))
+        y += 36 if f is body_f else 46
+    for i, im in enumerate(pages):
+        dr = ImageDraw.Draw(im)
+        dr.text((W / 2, H - 70), rs.NOTICE, font=small, fill=(150, 40, 40), anchor="mm")
+        dr.text((W - M, H - 40), f"Page {i + 1} of {len(pages)}", font=small, fill=(90, 90, 90), anchor="rm")
+    if d.get("margin_note"):
+        # a hand-written correction in ink: each letter drawn on its own, a little off the line and off the
+        # upright, then softened — what a pen does and a typeface does not, and what OCR reads less surely
+        import random
+        from PIL import ImageFilter
+        rnd = random.Random(inst_id)
+        note = Image.new("RGBA", (720, 110), (0, 0, 0, 0))
+        x = 6
+        for ch in d["margin_note"]:
+            if ch == " ":
+                x += 13 + rnd.randint(0, 5); continue
+            gl = Image.new("RGBA", (48, 60), (0, 0, 0, 0))
+            ImageDraw.Draw(gl).text((8, 6), ch, font=hand, fill=(28, 46, 138, 240))
+            gl = gl.rotate(rnd.uniform(-14, 14), resample=Image.Resampling.BICUBIC)
+            note.alpha_composite(gl, (x, 22 + rnd.randint(-6, 6)))
+            x += int(hand.getlength(ch)) + rnd.randint(-2, 2)
+        note = note.filter(ImageFilter.GaussianBlur(0.9)).rotate(-3, resample=Image.Resampling.BICUBIC, expand=True)
+        pages[0].paste(note, (M - 10, 92), note)
+    for im, p in zip(pages, paths):
+        im.save(p, optimize=True)
+    return paths
+
+
+# ------------------------------------------------------------------- OCR --
+def ocr(path: str) -> list[dict]:
+    """tesseract's words with their boxes and confidences."""
+    out = subprocess.run(["tesseract", path, "stdout", "--psm", "3", "-l", "eng", "tsv"], capture_output=True, text=True, timeout=120)
+    words = []
+    rd = csv.reader(io.StringIO(out.stdout), delimiter="\t", quoting=csv.QUOTE_NONE)
+    head = next(rd, None)
+    for r in rd:
+        if len(r) < 12 or r[0] != "5":
+            continue
+        t = r[11].strip()
+        if not t:
+            continue
+        words.append({"t": t, "conf": float(r[10]), "x": int(r[6]), "y": int(r[7]), "w": int(r[8]), "h": int(r[9]),
+                      "block": int(r[2]), "par": int(r[3]), "line": int(r[4])})
+    return words
+
+
+# ------------------------------------------------------------------ rules --
+NUMW = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "ten": 10}
+P = {
+    "dated": r"(?:made|executed|signed|dated)\s+(?:on\s+)?(?:this|the)\s+(?:the\s+)?(\d{1,2})(?:st|nd|rd|th)?\s+day\s+of\s+([A-Z][a-z]+),?\s+(\d{4})",
+    "lessor": r"between\s+(.{3,80}?),\s+(?:a\s+[^,]{3,40},\s+)?as\s+Lessor",
+    "lessee": r"Lessor,?\s+and\s+(.{3,80}?),\s+(?:a\s+[^,]{3,40},\s+)?as\s+Lessee",
+    "term": r"term\s+of\s+([a-z\-]+)\s*\((\d+)\)\s*(years?|months?)",
+    "royalty": r"royalt\w*[^.]{0,120}?\b(one-[a-z]+|three-sixteenths|[a-z]+-[a-z]+)\s*\((\d+/\d+)\)",
+    "land": r"((?:All of|The\s+(?:North|South|East|West)\s+one-half\s+\([NSEW]/2\)\s+of)\s+Section\s+\d+.{0,160}?containing\s+[\d,.]+\s+acres)",
+    "grantor": r"(?:That\s+)?([A-Z][A-Z0-9 .,&'-]{2,70}?),\s+(?:a\s+[^,]{3,40},\s+)?as\s+(?:Grantor|Releasor|Assignor|Operator)",
+    "grantee": r"(?:unto|to|by)\s+(?:the\s+said\s+)?([A-Z][A-Z0-9 .,&'-]{2,70}?),\s+(?:a\s+[^,]{3,40},\s+)?(?:as\s+)?(?:Grantee|Releasee|Assignee|Beneficiary)",
+    "reservation": r"(reserved\s+unto\s+Grantor.{0,80}?undivided\s+([a-z\-]+)\s*\((\d+/\d+)\)\s+interest\s+in\s+and\s+to\s+all\s+of\s+the\s+oil,?\s+gas\s+and\s+other\s+minerals)",
+    "refers_to": r"(?:recorded\s+in\s+Volume\s+(\d+),\s*Page\s+(\d+)|recorded\s+as\s+Instrument\s+No\.?\s*([0-9]{4}-[0-9]{5,8})|Vol\.?\s*(\d+)\s*P[gG]\.?\s*(\d+))",
+    "unit": r"(SAMPLE\s+\d+\s+UNIT|[A-Z][A-Z0-9 ]{2,40}\s+UNIT),\s+containing\s+([\d,.]+)\s+acres",
+    "unit_tract": r"Tract\s+1:\s+(.{0,140}?Section\s+(\d+).{0,120}?containing\s+([\d,.]+)\s+acres)",
+    "width": r"easement\s+([a-z\-]+)\s*\((\d+)\)\s*feet\s+in\s+width\s+for\s+(?:an?\s+)?([a-z ]{3,40}?)[,.]",
+    "decedent": r"ESTATE\s+OF\s+([A-Z][A-Z .'-]{2,40}?),\s+DECEASED",
+    "devisee": r"to\s+([A-Z][A-Z0-9 .,&'-]{2,60}?),\s+the\s+sole\s+devisee",
+}
+HL = {"lessor": "party", "lessee": "party", "grantor": "party", "grantee": "party", "decedent": "party", "devisee": "party",
+      "dated": "term", "term": "term", "royalty": "term", "reservation": "term", "width": "term", "unit": "term",
+      "land": "legal", "unit_tract": "legal", "refers_to": "ref"}
+LABEL = {"lessor": "Lessor", "lessee": "Lessee", "grantor": "Grantor", "grantee": "Grantee", "dated": "Dated", "term": "Primary term",
+         "royalty": "Royalty", "land": "Land", "reservation": "Mineral reservation", "refers_to": "Refers to", "unit": "Unit",
+         "unit_tract": "This tract in the unit", "width": "Easement", "decedent": "Decedent", "devisee": "Devisee"}
+WANT = {"lease": ["lessor", "lessee", "dated", "term", "royalty", "land"],
+        "conveyance": ["grantor", "grantee", "dated", "land", "reservation", "decedent", "devisee"],
+        "release": ["grantor", "grantee", "dated", "refers_to", "land"], "assignment": ["grantor", "grantee", "dated", "refers_to", "land"],
+        "pooling": ["grantor", "unit", "unit_tract", "refers_to"], "easement": ["grantor", "grantee", "dated", "width", "land"],
+        "lien": ["grantor", "grantee", "dated"], "other": ["grantor", "grantee", "dated", "land"]}
+
+
+def _text_index(pages_words: list[list[dict]]):
+    """One string for the document, and for every character the word it came from."""
+    text, owner = [], []
+    for pi, words in enumerate(pages_words):
+        last = None
+        for wi, w in enumerate(words):
+            key = (w["block"], w["par"], w["line"])
+            sep = " " if last is None or key == last else "\n"
+            if text:
+                text.append(sep); owner.append(None)
+            text.append(w["t"]); owner.extend([(pi, wi)] * len(w["t"]))
+            last = key
+        text.append("\n\f"); owner.extend([None, None])
+    return "".join(text), owner
+
+
+def _value(key: str, m: re.Match) -> str:
+    g = m.groups()
+    if key == "dated":
+        return f"{g[1]} {int(g[0])}, {g[2]}"
+    if key == "term":
+        return f"{g[1]} {g[2]}"
+    if key == "royalty":
+        return g[1]
+    if key == "reservation":
+        return f"{g[2]} of the oil, gas and other minerals"
+    if key == "refers_to":
+        if g[0]:
+            return f"Vol {g[0]} Pg {g[1]}"
+        if g[2]:
+            return f"Inst. {g[2]}"
+        return f"Vol {g[3]} Pg {g[4]}"
+    if key == "unit":
+        return f"{g[0].title()}, {g[1]} acres"
+    if key == "unit_tract":
+        desc = re.sub(r"\s+", " ", g[0])[:90]
+        return f"{g[2]} acres — {desc}"
+    if key == "width":
+        return f"{g[1]} ft {g[2].strip()}"
+    return re.sub(r"\s+", " ", g[0]).strip(" ,.")
+
+
+def read(inst: dict, pages: list[str]) -> dict:
+    """OCR the pages and pull the terms; cached per instrument and reader version."""
+    os.makedirs(READS, exist_ok=True)
+    cache = os.path.join(READS, f"{inst.get('source')}-{inst['id']}-{READ_VERSION}.json")
+    if os.path.exists(cache) and all(os.path.getmtime(cache) >= os.path.getmtime(p) for p in pages):
+        with open(cache) as fh:
+            return json.load(fh)
+    pw = [ocr(p) for p in pages]
+    text, owner = _text_index(pw)
+    flat = re.sub(r"[ \t]+", " ", text)
+    k = inst.get("class") or kind_of(inst.get("type"))[0]
+    fields, hl = [], [[] for _ in pages]
+    seen_refs = []
+    for key in WANT.get(k, WANT["other"]) + (["refers_to"] if "refers_to" not in WANT.get(k, []) else []):
+        rx = re.compile(P[key], re.S | (re.I if key not in ("grantor", "grantee", "decedent", "devisee", "unit") else 0))
+        ms = list(rx.finditer(text)) if key == "refers_to" else [m for m in [rx.search(text)] if m]
+        for m in ms:
+            idx = {owner[i] for i in range(m.start(), m.end()) if i < len(owner) and owner[i] is not None}
+            words = [pw[pi][wi] for pi, wi in sorted(idx)]
+            conf = round(sum(w["conf"] for w in words) / len(words), 1) if words else None
+            v = _value(key, m)
+            if key == "refers_to":
+                if v in seen_refs or v in (ref_of(inst), f"Inst. {inst.get('inst')}"):
+                    continue
+                seen_refs.append(v)
+            fields.append({"key": key, "label": LABEL[key], "value": v, "confidence": conf,
+                           "low": conf is not None and conf < LOW_CONF, "kind": HL[key]})
+            for pi, wi in sorted(idx):
+                w = pw[pi][wi]
+                hl[pi].append({"x": w["x"], "y": w["y"], "w": w["w"], "h": w["h"], "kind": HL[key], "key": key})
+    # handwriting and anything else read poorly: words outside the typed body, or under the bar, grouped by line
+    looks = []
+    for pi, words in enumerate(pw):
+        lines: dict = {}
+        for w in words:
+            lines.setdefault((w["block"], w["par"], w["line"]), []).append(w)
+        groups = []
+        for ws in lines.values():                     # a line can run across a gap into a different hand: split it there
+            ws = sorted(ws, key=lambda w: w["x"])
+            cur = [ws[0]]
+            for w in ws[1:]:
+                if w["x"] - (cur[-1]["x"] + cur[-1]["w"]) > 150:
+                    groups.append(cur); cur = [w]
+                else:
+                    cur.append(w)
+            groups.append(cur)
+        for ws in groups:
+            c = sum(w["conf"] for w in ws) / len(ws)
+            if (c < 85 or min(w["conf"] for w in ws) < 60) and len("".join(w["t"] for w in ws)) >= 6:
+                x0 = min(w["x"] for w in ws); y0 = min(w["y"] for w in ws)
+                x1 = max(w["x"] + w["w"] for w in ws); y1 = max(w["y"] + w["h"] for w in ws)
+                hand = max(w["h"] for w in ws) > 1.6 * sorted(x["h"] for x in words)[len(words) // 2]
+                looks.append({"page": pi + 1, "what": "handwriting — a note in the margin, read with low confidence" if hand else "a line read with low confidence",
+                              "text": " ".join(w["t"] for w in ws), "confidence": round(c), "box": [x0, y0, x1 - x0, y1 - y0]})
+                hl[pi].append({"x": x0, "y": y0, "w": x1 - x0, "h": y1 - y0, "kind": "look", "key": "look"})
+    allw = [w for ws in pw for w in ws]
+    q = round(sum(w["conf"] for w in allw) / len(allw), 1) if allw else None
+    out = {"id": inst["id"], "pages": len(pages), "words": len(allw), "quality": q, "fields": fields, "needs_look": looks,
+           "highlights": hl, "text": flat.replace("\f", "").strip(), "engine": "tesseract " + _tess_version(), "version": READ_VERSION,
+           "read_at": time.strftime("%Y-%m-%d %H:%M"),
+           "disclaimer": "Read by software, not a person. Values carry the OCR confidence of the words they came from. Not legal advice and not a title opinion."}
+    with open(cache, "w") as fh:
+        json.dump(out, fh)
+    return out
+
+
+_TV = []
+
+
+def _tess_version() -> str:
+    if not _TV:
+        try:
+            _TV.append(subprocess.run(["tesseract", "--version"], capture_output=True, text=True).stdout.split("\n")[0].split()[-1])
+        except Exception:                                               # noqa: BLE001
+            _TV.append("")
+    return _TV[0]
+
+
+def pages_of(inst: dict) -> list[str]:
+    if inst.get("source") == "sample":
+        return render_sample(inst["id"])
+    return []
+
+
+def read_all(county: str, apn: str, use_sample: bool) -> dict:
+    t = for_tract(county, apn, use_sample)
+    reads = {}
+    for r in t["instruments"]:
+        pg = pages_of(r)
+        if pg:
+            reads[r["id"]] = read(r, pg)
+    return {**t, "reads": reads}
+
+
+# --------------------------------------------------------------- analysis --
+def _f(rd: dict | None, key: str) -> str | None:
+    for f in (rd or {}).get("fields") or []:
+        if f["key"] == key:
+            return f["value"]
+    return None
+
+
+def _refs(rd: dict | None) -> list[str]:
+    return [f["value"] for f in (rd or {}).get("fields") or [] if f["key"] == "refers_to"]
+
+
+_KEEP_UP = {"LLC", "LP", "LTD", "LTD.", "CO.", "CO", "CORP.", "CORP", "INC", "INC.", "II", "III", "RR", "T&P", "USA"}
+
+
+def name_case(s: str | None) -> str:
+    """EXAMPLE FAMILY PARTNERS, LTD. -> Example Family Partners, Ltd.; keeps LLC, LP and the like as written."""
+    out = []
+    for w in (s or "").split(" "):
+        bare = w.strip(",.")
+        out.append(w if bare.upper() in {k.strip(".") for k in _KEEP_UP} and bare.upper() not in ("LTD", "CO", "CORP", "INC") else w.capitalize() if w.isupper() else w)
+    return " ".join(out)
+
+
+def _part(land: str) -> str:
+    m = re.search(r"\(([NSEW]{1,2}/\d)\)", land or "")
+    return f"the {m.group(1)} of the section" if m else (land or "").split(" of Section")[0]
+
+
+def effect(r: dict, rd: dict | None) -> str:
+    k = r.get("class")
+    gtor = ", ".join(name_case(x) for x in r.get("grantors") or []) or "—"
+    gtee = ", ".join(name_case(x) for x in r.get("grantees") or []) or "—"
+    if r.get("index_only") or not rd:
+        base = {"easement": f"Easement to {gtee} — copy not in hand; width and route unread", "plat": "Plat of record — copy not in hand",
+                "conveyance": f"Conveyance to {gtee} — copy not in hand", "lease": f"Lease to {gtee} — copy not in hand"}.get(k or "")
+        return base or f"{r.get('type')} — index row only; copy not in hand"
+    if k == "conveyance":
+        if "probate" in (r.get("type") or "").lower():
+            return f"Passes the estate of {name_case(_f(rd, 'decedent') or gtor)} to {name_case(_f(rd, 'devisee') or gtee)} (will as muniment of title)"
+        res = _f(rd, "reservation")
+        return f"Conveys the tract to {gtee}" + (f"; reserves {res} to the grantor" if res else "")
+    if k == "lease":
+        bits = [x for x in (_f(rd, "term") and f"{_f(rd, 'term')} primary term", _f(rd, "royalty") and f"{_f(rd, 'royalty')} royalty") if x]
+        land = _f(rd, "land") or ""
+        part = f" — {_part(land)} only" if land and not land.lower().startswith("all of") else ""
+        return f"Leases the minerals to {gtee}" + (": " + ", ".join(bits) if bits else "") + part
+    if k == "release":
+        refs = _refs(rd)
+        land = _f(rd, "land") or ""
+        part = f" as to {_part(land)}" if land and not land.lower().startswith("all of") else ""
+        what = "the lien at" if "lien" in (r.get("type") or "").lower() else "the lease at"
+        return f"Releases {what} {refs[0] if refs else 'an earlier instrument'}{part}"
+    if k == "assignment":
+        refs = _refs(rd)
+        return f"Assigns the lease at {refs[0] if refs else '—'} to {gtee}"
+    if k == "pooling":
+        return f"Pools part of the tract into the {_f(rd, 'unit') or 'unit'}" + (f"; this tract contributes {(_f(rd, 'unit_tract') or '').split(' — ')[0]}" if _f(rd, "unit_tract") else "")
+    if k == "easement":
+        w = _f(rd, "width")
+        return f"Grants {gtee} an easement" + (f": {w}" if w else "")
+    if k == "lien":
+        return f"Liens the grantor's land for a loan from {gtee}" + (" — blanket description, names no tract" if r.get("match") == "NAME ONLY" else "")
+    return r.get("type") or "—"
+
+
+def analysis(county: str, apn: str, use_sample: bool, wells: dict | None = None) -> dict:
+    a = read_all(county, apn, use_sample)
+    rows, reads = a["instruments"], a["reads"]
+    for r in rows:
+        r["effect"] = effect(r, reads.get(r["id"]))
+    # chain of title: the conveyances in order, each grantor checked against the last grantee
+    chain, last = [], None
+    for r in rows:
+        if r["class"] != "conveyance":
+            continue
+        g = {_party(x) for x in r.get("grantors") or []}
+        link = None if last is None else bool(g & last)
+        chain.append({"no": r["no"], "id": r["id"], "date": r.get("filed") or r.get("dated"), "from": r.get("grantors"), "to": r.get("grantees"),
+                      "type": r["type"], "connects": link, "match": r["match"]})
+        last = {_party(x) for x in r.get("grantees") or []}
+    # leases and what became of each
+    leases = []
+    for r in rows:
+        if r["class"] != "lease":
+            continue
+        rd = reads.get(r["id"])
+        me = {ref_of(r), r.get("inst") and f"Inst. {r['inst']}"}
+        rel = [x for x in rows if x["class"] == "release" and set(_refs(reads.get(x["id"]))) & me]
+        asg = [x for x in rows if x["class"] == "assignment" and set(_refs(reads.get(x["id"]))) & me]
+        pol = [x for x in rows if x["class"] == "pooling" and set(_refs(reads.get(x["id"]))) & me]
+        term = _f(rd, "term")
+        tm = re.match(r"\d+", term or "")
+        yrs = int(tm.group(0)) if tm else None
+        dated = r.get("dated") or r.get("filed")
+        ends = f"{int(dated[:4]) + yrs}{dated[4:]}" if dated and yrs else None
+        partial = [x for x in rel if "partial" in (x.get("type") or "").lower()]
+        full = [x for x in rel if x not in partial]
+        status = ("released" if full else "partly released" if partial else "no release found")
+        leases.append({"no": r["no"], "id": r["id"], "lessor": r.get("grantors"), "lessee": r.get("grantees"), "dated": dated,
+                       "term": term, "royalty": _f(rd, "royalty"), "land": _f(rd, "land"), "primary_term_ends": ends,
+                       "status": status, "released_by": [x["no"] for x in rel], "assigned_by": [x["no"] for x in asg],
+                       "pooled_by": [x["no"] for x in pol]})
+    flags = []
+    on = (wells or {}).get("counts") or {}
+    today = time.strftime("%Y-%m-%d")
+    for L in leases:
+        if L["status"] == "no release found" and L["primary_term_ends"] and L["primary_term_ends"] < today:
+            flags.append({"severity": "material", "title": f"Possible unreleased {L['dated'][:4]} lease (#{L['no']})",
+                          "detail": (f"Its primary term ended {L['primary_term_ends']}; no release was found among the instruments read. "
+                                     + (f"The RRC shows {on.get('on_tract_active')} active wells on the tract, so a lease past its term may be held by production — "
+                                        if on.get("on_tract_active") else "")
+                                     + "confirm with the lessee and a title examiner before relying on the minerals being open."), "rows": [L["no"]]})
+    for r in rows:
+        if r["class"] == "pooling":
+            ut = _f(reads.get(r["id"]), "unit_tract")
+            if ut:
+                ac = float(re.sub(r"[^0-9.]", "", ut.split(" acres")[0]) or 0)
+                tr = landrecords.tract(county, apn) or {}
+                if tr.get("acres") and ac and ac < 0.95 * float(tr["acres"]):
+                    flags.append({"severity": "material", "title": f"Pooling covers part of the tract (#{r['no']})",
+                                  "detail": f"{_f(reads.get(r['id']), 'unit')}: {ac:,.0f} of the tract's {float(tr['acres']):,.0f} acres are in the unit. "
+                                            "Production on the unit holds the lease only as to the pooled part unless the lease says otherwise.", "rows": [r["no"]]})
+        if r["class"] == "conveyance":
+            res = _f(reads.get(r["id"]), "reservation")
+            if res:
+                flags.append({"severity": "material", "title": f"Minerals reserved in the {(r.get('dated') or '')[:4]} deed (#{r['no']})",
+                              "detail": f"The deed reserves {res}. The surface and the minerals may be held by different people; a lease from the surface owner alone may cover only part.",
+                              "rows": [r["no"]]})
+        if r["class"] == "lien" and r["match"] == "NAME ONLY":
+            rel = [x for x in rows if x["class"] == "release" and ref_of(r) in _refs(reads.get(x["id"]))]
+            flags.append({"severity": "minor" if rel else "material",
+                          "title": f"Blanket lien on all of the grantor's land (#{r['no']})" + (" — released" if rel else ""),
+                          "detail": "Its description names no tract, so it was matched by name only." + (f" Released by #{rel[0]['no']}." if rel else " No release found."), "rows": [r["no"]] + [x["no"] for x in rel]})
+    for c in chain:
+        if c["connects"] is False:
+            flags.append({"severity": "material", "title": f"Gap in the chain at #{c['no']}", "detail": "The grantor is not the grantee of the conveyance before it.", "rows": [c["no"]]})
+    for r in rows:
+        rd = reads.get(r["id"])
+        for ref in _refs(rd):
+            if not any(ref in (ref_of(x), f"Inst. {x.get('inst')}") for x in rows):
+                flags.append({"severity": "minor", "title": f"#{r['no']} refers to an instrument not in this set",
+                              "detail": f"{ref} — pull it before relying on #{r['no']}.", "rows": [r["no"]]})
+    flags.sort(key=lambda f: {"blocking": 0, "material": 1, "minor": 2}.get(f["severity"], 3))   # what matters first; a stable sort keeps their order
+    unread = [r["no"] for r in rows if r["id"] not in reads]
+    quality = [reads[k]["quality"] for k in reads if reads[k].get("quality") is not None]
+    looks = sum(len(reads[k]["needs_look"]) for k in reads)
+    return {"instruments": rows, "reads": {k: {kk: v for kk, v in rd.items() if kk not in ("text", "highlights")} for k, rd in reads.items()},
+            "chain": chain, "leases": leases, "flags": flags, "source": a["source"], "surveys": a["surveys"],
+            "sample_available": a["sample_available"], "clerk_loaded": a["clerk_loaded"],
+            "counts": {"documents": len(rows), "read": len(reads), "unread": unread, "leases": len(leases),
+                       "wells_on_tract": on.get("on_tract"), "wells_on_tract_active": on.get("on_tract_active"),
+                       "quality": round(sum(quality) / len(quality), 1) if quality else None, "needs_look": looks,
+                       "first_year": min((r.get("filed") or "9999")[:4] for r in rows) if rows else None,
+                       "last_year": max((r.get("filed") or "0000")[:4] for r in rows) if rows else None},
+            "note": "A working analysis of the instruments read, for a landman or an attorney. Not a title opinion."}
+
+
+# --------------------------------------------------------------- runsheet --
+COLUMNS = ["No.", "Instrument", "Dated", "Filed", "Vol/Pg or Inst.", "Grantor", "Grantee", "Effect on title", "Match", "Your notes"]
+
+
+def _cell(v):
+    """A cell that would start a spreadsheet formula is quoted, as in every Acre export: a note is free text."""
+    return "'" + v if isinstance(v, str) and v[:1] in ("=", "+", "-", "@", "\t", "\r") else v
+
+
+def runsheet_rows(an: dict, notes: dict) -> list[list]:
+    out = []
+    for r in an["instruments"]:
+        out.append([r["no"], r["type"], r.get("dated") or "", r.get("filed") or "", ref_of(r), "; ".join(r.get("grantors") or []),
+                    "; ".join(r.get("grantees") or []), r.get("effect") or "", r["match"], notes.get(r["id"], "")])
+    return [[_cell(v) for v in row] for row in out]
+
+
+def runsheet_head(county: str, apn: str, an: dict) -> list[str]:
+    s = (an.get("surveys") or [{}])[0]
+    head = [f"Runsheet — {county} County, account {apn}", landrecords.survey_label(s) if s else "",
+            f"{an['counts']['documents']} instruments, {an['counts']['first_year']}–{an['counts']['last_year']}; prepared {time.strftime('%Y-%m-%d')} by Acre AI",
+            "A working list for a landman or attorney, not a title opinion."]
+    if an.get("source") == "sample":
+        head.insert(1, "SAMPLE INSTRUMENTS — fictitious parties, shown to demonstrate the desk; not this tract's record")
+    return head
+
+
+def runsheet_csv(county: str, apn: str, an: dict, notes: dict) -> str:
+    b = io.StringIO()
+    w = csv.writer(b)
+    for h in runsheet_head(county, apn, an):
+        w.writerow([h])
+    w.writerow([])
+    w.writerow(COLUMNS)
+    w.writerows(runsheet_rows(an, notes))
+    return b.getvalue()
+
+
+def runsheet_xlsx(county: str, apn: str, an: dict, notes: dict) -> bytes:
+    from openpyxl import Workbook
+    from openpyxl.styles import Alignment, Font, PatternFill
+    wb = Workbook(); ws = wb.create_sheet("Runsheet", 0)
+    for extra in [w for w in wb.worksheets if w is not ws]:
+        wb.remove(extra)
+    head = runsheet_head(county, apn, an)
+    for i, h in enumerate(head, 1):
+        ws.cell(row=i, column=1, value=h).font = Font(bold=(i == 1), color="B3261E" if h.startswith("SAMPLE") else "16232E", size=13 if i == 1 else 10)
+    r0 = len(head) + 2
+    for j, c in enumerate(COLUMNS, 1):
+        cell = ws.cell(row=r0, column=j, value=c)
+        cell.font = Font(bold=True, color="FFFFFF"); cell.fill = PatternFill("solid", fgColor="16232E")
+    for i, row in enumerate(runsheet_rows(an, notes), r0 + 1):
+        for j, v in enumerate(row, 1):
+            c = ws.cell(row=i, column=j, value=v)
+            c.alignment = Alignment(wrap_text=True, vertical="top")
+    for j, wdt in enumerate([5, 26, 11, 11, 18, 26, 26, 52, 11, 30], 1):
+        ws.column_dimensions[chr(64 + j)].width = wdt
+    ws.freeze_panes = f"A{r0 + 1}"
+    b = io.BytesIO(); wb.save(b)
+    return b.getvalue()
+
+
+def runsheet_pdf(county: str, apn: str, an: dict, notes: dict) -> bytes:
+    import pymupdf as fitz
+    doc = fitz.open()
+    W, H = 792, 612                                       # letter, landscape
+    widths = [24, 80, 52, 52, 66, 76, 76, 170, 46, 0]
+    widths[-1] = W - 60 - sum(widths[:-1])
+    # the base-14 Helvetica carries Latin-1 only: a dash or an arrow it lacks prints as "?"
+    plain = lambda v: str(v).replace("\u2014", "-").replace("\u2013", "-").replace("\u2192", "->").replace("\u00a7", "Sec. ")
+    rows = [[plain(v) for v in r] for r in runsheet_rows(an, notes)]
+    head = [plain(h) for h in runsheet_head(county, apn, an)]
+
+    def new_page():
+        pg = doc.new_page(width=W, height=H)
+        y = 32
+        for i, h in enumerate(head):
+            pg.insert_text((30, y), h, fontsize=12 if i == 0 else 8, fontname="helv", color=(0.7, 0.15, 0.12) if h.startswith("SAMPLE") else (0.09, 0.14, 0.18))
+            y += 15 if i == 0 else 11
+        y += 6
+        x = 30
+        pg.draw_rect(fitz.Rect(30, y, W - 30, y + 14), color=None, fill=(0.09, 0.14, 0.18))
+        for c, wdt in zip(COLUMNS, widths):
+            pg.insert_text((x + 2, y + 10), c, fontsize=7, fontname="hebo", color=(1, 1, 1))
+            x += wdt
+        return pg, y + 16
+    pg, y = new_page()
+    for row in rows:
+        cells = [str(v) for v in row]
+        hts = []
+        for v, wdt in zip(cells, widths):
+            # word wrap loses part of every line to the word that would not fit: a quarter is ample
+            n = max(1, math.ceil(1.25 * fitz.get_text_length(v, fontname="helv", fontsize=6.5) / max(wdt - 4, 10)))
+            hts.append(n * 9 + 5)
+        h = max(hts)
+        if y + h > H - 30:
+            pg, y = new_page()
+        x = 30
+        for v, wdt in zip(cells, widths):
+            pg.insert_textbox(fitz.Rect(x + 2, y, x + wdt - 2, y + h), v, fontsize=6.5, fontname="helv", color=(0.09, 0.14, 0.18))
+            x += wdt
+        pg.draw_line((30, y + h), (W - 30, y + h), color=(0.85, 0.87, 0.89), width=0.5)
+        y += h + 2
+    return doc.tobytes()
+
+
+def copy_request(rows: list[dict], ids: list[str]) -> dict:
+    pick = [r for r in rows if r["id"] in ids]
+    pages = sum(int(r.get("pages") or 1) for r in pick)
+    return {"instruments": [{"no": r["no"], "id": r["id"], "type": r["type"], "ref": ref_of(r), "pages": r.get("pages") or 1} for r in pick],
+            "pages": pages, "fee_estimate": round(pages * COPY_FEE_PER_PAGE, 2),
+            "fee_basis": "Texas county clerks charge up to $1.00 a page for a non-certified copy (Local Government Code §§118.011, 118.0145); a certified copy adds the clerk's certificate. Online vendors set their own prices.",
+            "status": "draft — nothing is ordered, paid or sent from here; the list is for you to review"}

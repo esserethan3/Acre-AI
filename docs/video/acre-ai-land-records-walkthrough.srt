@@ -1,0 +1,444 @@
+1
+00:00:00,550 --> 00:00:04,740
+Acre AI finds land worth developing, anywhere in Texas.
+
+2
+00:00:04,790 --> 00:00:10,371
+We screened every tract of 500 acres or more in all 254 Texas counties,
+
+3
+00:00:10,421 --> 00:00:14,955
+over 92,000 of them, for developing and selling lots.
+
+4
+00:00:15,005 --> 00:00:18,445
+This walkthrough covers the whole desk: the statewide screen,
+
+5
+00:00:18,495 --> 00:00:22,686
+then the land records behind a tract, its instruments and its wells.
+
+6
+00:00:26,440 --> 00:00:28,885
+Statewide first: 500 acres or more,
+
+7
+00:00:28,935 --> 00:00:32,829
+with a develop-and-sell-lots score of at least 65.
+
+8
+00:00:32,879 --> 00:00:34,989
+Acre turns the request into filters,
+
+9
+00:00:35,039 --> 00:00:40,349
+checks every tract against the strategy's eligibility gates, and ranks what's left.
+
+10
+00:00:40,399 --> 00:00:44,980
+56 tracts make the cut. Most are on the Dallas–Fort Worth growth edge,
+
+11
+00:00:45,030 --> 00:00:48,440
+with more near Houston, San Antonio and Austin.
+
+12
+00:00:52,193 --> 00:00:56,527
+Now the Hill Country: sixteen counties, with a score of at least 60.
+
+13
+00:00:56,577 --> 00:00:58,927
+22 tracts qualify, each with its score,
+
+14
+00:00:58,977 --> 00:01:01,954
+an uncertainty range and the model version.
+
+15
+00:01:02,004 --> 00:01:05,774
+The financial line holds a placeholder of 25 on each one
+
+16
+00:01:05,824 --> 00:01:10,656
+until a market study tests the lot economics. It is not a finding.
+
+17
+00:01:10,706 --> 00:01:16,027
+On the map, the leaders run from Austin's southern edge to the hills north of San Antonio.
+
+18
+00:01:20,629 --> 00:01:27,503
+First, the top-ranked tract: 1,012 acres on Austin's southern edge, scoring 66.7.
+
+19
+00:01:27,553 --> 00:01:31,385
+It sits in both a water and a sewer service area,
+
+20
+00:01:31,435 --> 00:01:36,599
+with about 1,263 feet of mapped frontage on State Highway 45.
+
+21
+00:01:36,649 --> 00:01:39,824
+Austin is roughly half an hour away by estimate,
+
+22
+00:01:39,874 --> 00:01:45,849
+and about 920 acres are estimated developable after floodplain and steep ground.
+
+23
+00:01:46,254 --> 00:01:54,044
+Next, Hill Country ranch land north of San Antonio: 1,515 acres, scoring 66.6.
+
+24
+00:01:54,094 --> 00:01:58,880
+A public water provider's service area covers the whole tract,
+
+25
+00:01:58,930 --> 00:02:04,019
+with about 1,768 feet of mapped frontage on State Highway 46.
+
+26
+00:02:04,069 --> 00:02:07,429
+About 1,394 acres are estimated developable,
+
+27
+00:02:07,479 --> 00:02:13,040
+and the lot test stays indicative until absorption is confirmed.
+
+28
+00:02:13,444 --> 00:02:19,395
+Third, 752 acres inside the City of Bulverde, scoring 64.4.
+
+29
+00:02:19,445 --> 00:02:24,962
+Public water covers the tract, the ground is gentle at about 6% average slope,
+
+30
+00:02:25,012 --> 00:02:28,595
+and about 704 acres are estimated developable.
+
+31
+00:02:32,349 --> 00:02:36,131
+Side by side, the three show what a developer looks for first.
+
+32
+00:02:36,181 --> 00:02:40,392
+All three are in a public water service area. Two front state highways,
+
+33
+00:02:40,442 --> 00:02:43,593
+and the Austin tract adds a sewer service area.
+
+34
+00:02:43,643 --> 00:02:47,304
+Each comes with a short list of next steps: will-serve letters,
+
+35
+00:02:47,354 --> 00:02:51,253
+a wastewater plan, title and survey, and a market study.
+
+36
+00:02:51,659 --> 00:02:53,731
+The decision memo packages the score,
+
+37
+00:02:53,781 --> 00:02:57,379
+the evidence and the next steps for the acquisition team.
+
+38
+00:02:57,429 --> 00:03:02,507
+It shows what is measured, what is estimated and what to confirm next, ready to share.
+
+39
+00:03:08,099 --> 00:03:12,012
+Every Texas tract lies in an original land survey, and deeds,
+
+40
+00:03:12,062 --> 00:03:15,326
+leases and drilling permits describe land that way.
+
+41
+00:03:15,376 --> 00:03:18,304
+Acre now finds land by its abstract too.
+
+42
+00:03:18,354 --> 00:03:24,309
+The desk covers all 254 counties: over 311,000 original surveys mapped,
+
+43
+00:03:24,359 --> 00:03:30,439
+about 1.4 million wells located, and every parcel Acre has analysed.
+
+44
+00:03:30,489 --> 00:03:33,574
+Search Travis County, Abstract 218. The H. M.
+
+45
+00:03:33,624 --> 00:03:36,987
+Dowman survey comes back with its outline and the
+
+46
+00:03:37,037 --> 00:03:40,153
+nine appraisal accounts drawn inside it.
+
+47
+00:03:40,203 --> 00:03:44,028
+One of them is our top Hill Country tract, 1,012 acres.
+
+48
+00:03:44,078 --> 00:03:49,972
+The district's own legal description names Abstract 218, so the match is exact.
+
+49
+00:03:50,022 --> 00:03:53,152
+As each county's clerk records are loaded, every deed,
+
+50
+00:03:53,202 --> 00:03:57,447
+lease and easement that names this abstract will land on this page.
+
+51
+00:04:01,205 --> 00:04:03,978
+The same principles apply to any land acquisition,
+
+52
+00:04:04,028 --> 00:04:06,688
+and they matter most where minerals are in play.
+
+53
+00:04:06,738 --> 00:04:08,932
+So let's go to the Permian Basin.
+
+54
+00:04:08,982 --> 00:04:13,375
+Advanced search takes the abstract, survey, block and section, the account,
+
+55
+00:04:13,425 --> 00:04:17,048
+the parties, the recording details and the oil and gas fields.
+
+56
+00:04:17,098 --> 00:04:19,975
+Each tag shows where the answer comes from.
+
+57
+00:04:20,025 --> 00:04:25,288
+Midland County, Block 41, Township 1 South, Section 13. One abstract matches,
+
+58
+00:04:25,338 --> 00:04:29,188
+with its parcel, its documents and the wells on it.
+
+59
+00:04:29,238 --> 00:04:33,143
+The search can be saved and run again whenever new records arrive.
+
+60
+00:04:37,110 --> 00:04:40,454
+Section 13 is 641 acres in one account,
+
+61
+00:04:40,504 --> 00:04:47,794
+scoring 60.5 for developing and selling lots, and Abstract 334 covers all of it.
+
+62
+00:04:47,844 --> 00:04:52,953
+On the aerial, the Railroad Commission's well locations sit right on their pads:
+
+63
+00:04:53,003 --> 00:04:58,426
+32 wells on the tract, 30 of them active, and nearly 600 more within two miles.
+
+64
+00:04:58,476 --> 00:05:02,737
+Pipelines and a horizontal lateral that cross the tract are drawn as well,
+
+65
+00:05:02,787 --> 00:05:06,115
+because each one shapes how the surface can be used.
+
+66
+00:05:09,870 --> 00:05:14,056
+The documents tab lists every instrument recorded against the tract,
+
+67
+00:05:14,106 --> 00:05:19,854
+oldest first: grantor to grantee, filing date, volume and page, and how it was matched.
+
+68
+00:05:19,904 --> 00:05:22,776
+Until Midland County's clerk records are loaded,
+
+69
+00:05:22,826 --> 00:05:26,367
+these 14 are a labelled sample set with fictitious parties,
+
+70
+00:05:26,417 --> 00:05:28,816
+so you can see how the desk works.
+
+71
+00:05:28,866 --> 00:05:32,196
+Exact means the legal description names this section.
+
+72
+00:05:32,246 --> 00:05:34,746
+Abstract means it names only the survey.
+
+73
+00:05:34,796 --> 00:05:38,954
+Name only means a party ties it to the chain, like a blanket lien,
+
+74
+00:05:39,004 --> 00:05:40,928
+and a person should look.
+
+75
+00:05:40,978 --> 00:05:45,144
+Tick the copies you need and Acre totals the pages at the clerk's rate.
+
+76
+00:05:45,194 --> 00:05:48,997
+It's a draft request: nothing is ordered until you send it.
+
+77
+00:05:52,823 --> 00:05:54,879
+Open the 2010 oil and gas lease.
+
+78
+00:05:54,929 --> 00:05:59,011
+Acre reads the page image the way it would read any scan.
+
+79
+00:05:59,061 --> 00:06:03,001
+It pulls the lessor and lessee, the date, a three-year primary term,
+
+80
+00:06:03,051 --> 00:06:05,054
+a one-quarter royalty and the land,
+
+81
+00:06:05,104 --> 00:06:08,427
+each with the confidence of the words it came from.
+
+82
+00:06:08,477 --> 00:06:12,648
+Anything it can't trust goes to a human: here, a handwritten margin note,
+
+83
+00:06:12,698 --> 00:06:16,671
+and a reference to an earlier instrument that isn't in the set.
+
+84
+00:06:16,721 --> 00:06:20,963
+The full text is one click away. It's read by software, not a person,
+
+85
+00:06:21,013 --> 00:06:22,930
+and it isn't legal advice.
+
+86
+00:06:26,680 --> 00:06:30,852
+Analysis puts the instruments in order, from 1974 to 2016.
+
+87
+00:06:30,902 --> 00:06:35,671
+In the chain of title, each grantor is the grantee before it.
+
+88
+00:06:35,721 --> 00:06:39,540
+Twelve of the fourteen documents were read, three leases were found,
+
+89
+00:06:39,590 --> 00:06:43,276
+and the Railroad Commission adds the 32 wells on the tract.
+
+90
+00:06:43,326 --> 00:06:47,453
+Then the flags: a 2014 lease with no release in the record,
+
+91
+00:06:47,503 --> 00:06:50,709
+a pooled unit that covers only half the tract,
+
+92
+00:06:50,759 --> 00:06:53,850
+and minerals reserved in the 1974 deed.
+
+93
+00:06:53,900 --> 00:06:56,161
+Each flag points to the rows behind it,
+
+94
+00:06:56,211 --> 00:06:59,177
+so a landman knows exactly what to pull next.
+
+95
+00:07:02,932 --> 00:07:06,913
+Pay zones show what the wells on and around the tract were completed in,
+
+96
+00:07:06,963 --> 00:07:11,280
+from the Railroad Commission's permits: each reservoir at its permitted depth,
+
+97
+00:07:11,330 --> 00:07:12,724
+by completion year.
+
+98
+00:07:12,774 --> 00:07:17,241
+On this tract, every well with permit detail was completed in the
+
+99
+00:07:17,291 --> 00:07:20,507
+Spraberry and the Strawn between 2011 and 2013.
+
+100
+00:07:20,557 --> 00:07:26,238
+Around it, newer horizontal wells kept completing in the Spraberry into 2025.
+
+101
+00:07:26,288 --> 00:07:30,071
+Below, every well on the tract with its operator, lease, status,
+
+102
+00:07:30,121 --> 00:07:32,307
+completion date and reservoirs.
+
+103
+00:07:32,357 --> 00:07:35,642
+It's the Commission's record of completions, not a log pick,
+
+104
+00:07:35,692 --> 00:07:38,310
+and it says nothing about who owns the minerals.
+
+105
+00:07:38,360 --> 00:07:40,716
+That is what the instruments are for.
+
+106
+00:07:44,472 --> 00:07:49,187
+Finally, the runsheet: every instrument with its effect on title in plain words,
+
+107
+00:07:49,237 --> 00:07:52,128
+its match, and a column for your own notes.
+
+108
+00:07:52,178 --> 00:07:57,476
+Export it to Excel or PDF for a landman or an attorney. It's a working list,
+
+109
+00:07:57,526 --> 00:07:59,533
+not a title opinion.
+
+110
+00:07:59,937 --> 00:08:03,784
+Acre AI: find the land, read the records, and know what you're buying,
+
+111
+00:08:03,834 --> 00:08:06,195
+from the Hill Country to the Permian.
+

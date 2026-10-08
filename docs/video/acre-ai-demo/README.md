@@ -11,7 +11,8 @@ follows one Texas land search from the question to the hand-off:
 6. Hand the work to the acquisition team.
 
 Every capability shown is a real interaction with the running portal, recorded live at
-2560×1440. The main film and an optional deep dive are separate files.
+2560×1440. The main film (11:30) and an optional deep dive (1:06) are separate files.
+Both carry burned-in captions, a soft caption track and MP4 chapters.
 
 | File | What it is |
 |---|---|
@@ -29,15 +30,16 @@ copies made from it for review.
 
 | # | Chapter | Shows |
 |---|---|---|
-| — | Preview | The outcome first: three tracts compared, the material water finding, the next task |
-| 1 | The ask, and what it covers | The Burnet ask exactly as given (>85) returns a genuine zero; the coverage counts reconciled; the Hill Country ask at 60 returns 22 |
-| 2 | Why not, and what if | Near misses stay near misses; a 65-point tract fails the holder gate; the scenario changes the question, not the land |
-| 3 | One tract, on the map | Travis 0456180304: the outline, the constraints measured on it, net developable acreage as an estimate, frontage that is not access, the survey and pipelines |
-| 4 | Water and wastewater | Who serves it, what that proves, wastewater proximity, wells on the tract, and two will-serve letters drafted (not sent) |
-| 5 | What the score is, and isn't | The components; financial 25 as a placeholder; the heuristic range; unknown inputs; readiness kept apart; the four strategies |
-| 6 | Three tracts, three decisions | Advance Travis 0456180304; hold Comal 780802000100 (wastewater); exclude Travis 0456080104 (holder gate) |
-| 7 | From a record to a next step | The real abstract match and pipelines, then a labelled sample: a mineral reservation followed to its page, OCR uncertainty, a missing reference, a draft copy request, and the runsheet opened in Excel |
-| 8 | Hand it to the acquisition team | A project, a monitored saved search, a note, a dated task, and the memo downloaded as a PDF and opened |
+| — | Preview (0:00) | The outcome first: three tracts compared, the material water finding, the next task |
+| 1 | The ask, and what it covers (0:28) | The Burnet ask exactly as given (>85) returns a genuine zero; the coverage counts reconciled; the Hill Country ask at 60 returns 22 |
+| 2 | Why not, and what if (1:53) | Near misses stay near misses; a 65-point tract fails the holder gate; the scenario changes the question, not the land |
+| 3 | One tract, on the map (3:06) | Travis 0456180304: the outline, the constraints measured on it, net developable acreage as an estimate, frontage that is not access, the survey and pipelines |
+| 4 | Water and wastewater (4:29) | Who serves it, what that proves, wastewater proximity, wells on the tract, and two will-serve letters drafted (not sent) |
+| 5 | What the score is, and isn't (5:57) | The components; financial 25 as a placeholder; the heuristic range; unknown inputs; readiness kept apart; the four strategies |
+| 6 | Three tracts, three decisions (7:03) | Advance Travis 0456180304; hold Comal 780802000100 (wastewater); exclude Travis 0456080104 (holder gate) |
+| 7 | From a record to a next step (7:58) | The real abstract match and pipelines, then a labelled sample: a mineral reservation followed to its page, OCR uncertainty, a missing reference, a draft copy request, and the runsheet opened in Excel |
+| 8 | Hand it to the acquisition team (9:55) | A project, a monitored saved search, a note, a dated task, and the memo downloaded as a PDF and opened |
+| — | The decision and what remains (11:05) | The end card: what the team knows, what remains unverified, the next decision, and the data credits |
 | A | Deep dive (separate file) | Railroad Commission wells, permits and pay zones on Midland Section 13 |
 
 ## How it was made

@@ -150,12 +150,18 @@ def develop_lots(county: str, apn: str, rec: dict) -> dict:
             "products": fin.get("products") or [], "chosen": (fin.get("chosen") or {}).get("product"),
             "legal_lot_ceiling": (r.get("yield") or {}).get("underwritable_lots")}
     lots.update(financial_status(comps["financial"], lots))
+    if not lots["supported"]:
+        # the per-product price comparison is arithmetic on an unsupported sell-out: it stays visible,
+        # labelled indicative, and never reads as a finding that the tract fails
+        for e in comps["financial"]["evidence"]:
+            if "required price" in str(e.get("item", "")) and e.get("treatment"):
+                e["treatment"] = f"indicative only at the assumed absorption rate — not a finding ({e['treatment']})"
     for pr in lots["products"]:
         if "verdict" in pr:
             pr["verdict_label"] = (pr["verdict"] if lots["supported"] else
                                    f"indicative only at the assumed absorption rate — not a finding ({pr['verdict'].lower()})")
     band = list(r["band"]) if r.get("band") else None
-    return {"strategy": STRATEGY, "label": LABEL, "model_version": r["model_version"], "county": county, "apn": str(apn),
+    out = {"strategy": STRATEGY, "label": LABEL, "model_version": r["model_version"], "county": county, "apn": str(apn),
             "acres": _r(rec.get("parcel.acquisition_acres") if rec.get("parcel.acquisition_acres") is not None else rec.get("parcel.gross_acres")),
             "acreage": acreage(rec, lots.get("net_acres")),
             "score": r["score"], "band": band, "band_label": BAND_LABEL,
@@ -167,6 +173,8 @@ def develop_lots(county: str, apn: str, rec: dict) -> dict:
             "lots": lots, "inputs": {"slope_pct": parcel.avg_slope_pct, "slope_method": parcel.slope_method,
                                      "water_strategy": parcel.water_strategy, "flood_measured": parcel.flood_measured,
                                      "water_ccn": parcel.water_ccn_name, "water_ccn_share": parcel.water_ccn_share}}
+    out["next_steps"] = next_steps(out)
+    return out
 
 
 BAND_LABEL = "heuristic uncertainty range (not a statistical confidence interval)"
@@ -208,6 +216,50 @@ def acreage(rec: dict, net_acres=None) -> dict:
             "discrepancy_pct": d, "material_discrepancy": bool(d is not None and d >= MATERIAL_DISCREPANCY_PCT),
             "net_developable_acres": _r(net_acres),
             "net_basis": "estimated from the mapped polygon: less 1% floodplain and ground over 15% slope"}
+
+
+def _ev(p: dict, item: str):
+    for c in (p.get("components") or {}).values():
+        for e in c.get("evidence") or []:
+            if e.get("item") == item:
+                return e
+    return None
+
+
+def next_steps(p: dict) -> list:
+    """What an acquisition team does next, from the evidence the score rests on and the questions it left
+    open (pure). Each step names what is not yet known; none claims capacity, access, approval or profit."""
+    out = []
+    w = _ev(p, "water service area (CCN)")
+    if w and w.get("value"):
+        out.append(f"Request a will-serve letter and capacity confirmation from {w['value']}: the tract is in its certificated area, but service is not confirmed.")
+    else:
+        out.append("Water: no certificated provider covers half the tract. Scope groundwater with a test well and the district's permitting rules.")
+    sw, sp = _ev(p, "sewer service area (CCN)"), _ev(p, "septic absorption-field rating")
+    if sw and sw.get("value"):
+        out.append(f"Ask {sw['value']} whether it will provide wastewater service, and at what capacity and connection cost.")
+    else:
+        rating = sp.get("value") if sp and sp.get("value") else "not rated"
+        out.append(f"Wastewater: no sewer certificate, and the soil survey rates septic fields '{rating}'. Have an engineer scope on-site treatment or a package plant.")
+    fr = _ev(p, "road frontage, ft")
+    if fr and fr.get("value") is not None and fr.get("status") != "unknown":
+        out.append(f"Confirm legal access with a title commitment and survey: about {float(fr['value']):,.0f} ft of mapped road frontage is not proof of legal access.")
+    else:
+        out.append("Confirm legal access with a title commitment and survey: road frontage has not been measured.")
+    a = p.get("acreage") or {}
+    if a.get("material_discrepancy"):
+        out.append(f"Order a boundary survey to settle the acreage: {a.get('legal_acres') or 0:,.1f} legal acres against a {a.get('polygon_acres') or 0:,.1f}-acre mapped outline.")
+    fl = _ev(p, "1% floodplain share")
+    if fl and fl.get("status") == "unknown":
+        out.append("Floodplain: FEMA has not mapped this tract. Commission a flood study before laying out lots.")
+    elif fl and (fl.get("value") or 0) > 0:
+        out.append(f"Confirm the FEMA floodplain limits ({100 * float(fl['value']):.1f}% of the tract mapped) before laying out lots.")
+    mn = _ev(p, "active mineral lease")
+    if mn and mn.get("status") == "unknown":
+        out.append("Check the mineral estate and any active lease.")
+    if (p.get("lots") or {}).get("financial_status") == "insufficient_evidence":
+        out.append("Commission a market absorption study before relying on any lot economics.")
+    return out
 
 
 def index_fields(p: dict) -> dict:

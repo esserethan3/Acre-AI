@@ -32,10 +32,10 @@ let ME = null, LAST = null, MAP = null, PROJECTS = null;
 // last search resolved is kept here and written into every site link as a hash query (#/site/County/APN?use=…&acres_min=…),
 // so a reload, a shared link and the compare tray all carry it; the site page's own selector rewrites that query.
 let TARGET = null;
-const TARGET_KEYS = ['use', 'load_mw', 'water_afy', 'acres_min', 'acres_max'];
-const targetOf = t => t ? {use: t.use, load_mw: t.load_mw, water_afy: t.water_afy, acres_min: t.acres ? t.acres[0] : t.acres_min, acres_max: t.acres ? t.acres[1] : t.acres_max} : null;
+const TARGET_KEYS = ['use', 'load_mw', 'water_afy', 'acres_min', 'acres_max', 'strategy'];
+const targetOf = t => t ? {use: t.use, load_mw: t.load_mw, water_afy: t.water_afy, acres_min: t.acres ? t.acres[0] : t.acres_min, acres_max: t.acres ? t.acres[1] : t.acres_max, strategy: t.strategy || undefined} : null;
 const targetQS = t => { if (!t || !t.use) return ''; const q = new URLSearchParams(); TARGET_KEYS.forEach(k => { if (t[k] !== null && t[k] !== undefined && t[k] !== '') q.set(k, t[k]); }); return q.toString(); };
-const parseTargetQS = qs => { const q = new URLSearchParams(qs || ''); const t = {}; TARGET_KEYS.forEach(k => { if (q.has(k) && q.get(k) !== '') t[k] = k === 'use' ? q.get(k) : +q.get(k); }); return t.use ? t : null; };
+const parseTargetQS = qs => { const q = new URLSearchParams(qs || ''); const t = {}; TARGET_KEYS.forEach(k => { if (q.has(k) && q.get(k) !== '') t[k] = (k === 'use' || k === 'strategy') ? q.get(k) : +q.get(k); }); return t.use ? t : null; };
 const tq = t => { const q = targetQS(targetOf(t)); return q ? '?' + q : ''; };   // '?use=…&load_mw=…&acres_min=…' or '' — every per-site route scores against the page's own target
 const siteHash = (county, apn, t) => { const qs = targetQS(t || TARGET); return `#/site/${encodeURIComponent(county)}/${encodeURIComponent(apn)}${qs ? '?' + qs : ''}`; };
 // The six readiness components in the order THIS target weighs them (the engine's WEIGHTS,
@@ -74,6 +74,12 @@ const evidenceCard = s => { const fs = s.evidence || []; if (!fs.length) return 
     ${lead.map(row).join('')}
     <details><summary class="small">The other ${fs.length - lead.length} findings</summary>${fs.filter(f => !lead.includes(f)).map(row).join('')}</details></details>`; };
 const weightsLine = s => { const w = (s && s.weights) || {}; return compOrder(s).map(k => `${k} ${Math.round((w[k] || 0) * 100)}%`).join(' · '); };
+// THE BACKDROP. CARTO's light basemap began answering every keyless request with an "API KEY REQUIRED"
+// tile, which left every map in the portal on a blank ground. The USGS National Map topographic service is
+// public domain and keyless, and its roads, towns, streams and contours are what a land screen wants anyway.
+const BASE_TILES = ['https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/{z}/{y}/{x}'];
+const BASE_ATTRIB = 'USGS The National Map (public domain)';
+const BASE_SRC = {type: 'raster', tileSize: 256, maxzoom: 16, tiles: BASE_TILES, attribution: BASE_ATTRIB};
 const store = {get(k, d) { try { return JSON.parse(localStorage.getItem('acre.' + k)) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('acre.' + k, JSON.stringify(v)); } catch (e) {} }};
 
 window.addEventListener('unhandledrejection', e => { if (e.reason && (e.reason.toasted || e.reason.message === 'sign in')) e.preventDefault(); });
@@ -192,6 +198,7 @@ async function home() {
 /* -------------------------------------------------------------- search --- */
 function rowsTable(rows, opts = {}) {
   const dsl = rows.some(r => r.strategy_score != null);
+  if (dsl) return strategyRows(rows, opts);
   return `<div class="tbl"><table><thead><tr>${opts.select ? '<th><span class="sr">Select</span></th>' : ''}<th class="n">#</th><th>County</th><th>Parcel</th><th class="n" title="Acquisition acreage: the district's legal acreage where recorded, else the mapped polygon">Acres</th>${dsl ? '<th class="n" title="Develop-and-sell-lots strategy score (strategyscore.py) with its heuristic uncertainty range (not a statistical interval) and model version; the list is ranked by it">Lots score</th><th>Financial evidence</th>' : ''}<th class="n">${dsl ? 'Acre score' : 'Score'}</th><th>Verdict</th><th class="n">Pwr</th><th class="n">Wtr</th><th class="n">Dev</th><th class="n">Trn</th><th class="n">Com</th><th class="n" title="mapped building footprints in a parcel-sized circle on the centroid (Overture), square feet">Built</th><th>Why</th>${opts.stage ? '<th>Stage</th>' : ''}</tr></thead><tbody>
   ${rows.map(r => `<tr class="click${r.stage ? ' inpipe' : ''}${r.new ? ' isnew' : ''}" data-c="${esc(r.county)}" data-a="${esc(r.apn)}">${opts.select ? `<td><input type="checkbox" class="rsel" data-c="${esc(r.county)}" data-a="${esc(r.apn)}" aria-label="Select ${esc(r.county)} ${esc(r.apn)}"></td>` : ''}<td class="n">${r.rank || ''}</td><td>${esc(r.county)}</td><td class="mono">${esc(r.apn)}${r.new ? ' <span class="pill new">new</span>' : ''}</td><td class="n">${fmt(r.acres)}${r.acres_discrepancy_pct >= 10 ? `<div class="small warn" title="district legal ${fmt(r.legal_acres, 1)} ac vs mapped polygon ${fmt(r.polygon_acres, 1)} ac">polygon ${fmt(r.polygon_acres)} (${fmt(r.acres_discrepancy_pct)}% apart)</div>` : ''}</td>${dsl ? `<td class="n"><b>${fmt(r.strategy_score, 1)}</b><div class="small mute">${fmt(r.strategy_band?.[0], 1)}–${fmt(r.strategy_band?.[1], 1)} · ${esc((r.strategy_version || '').split(' ')[0])}</div></td><td class="small">${esc(FIN_SHORT[r.strategy_financial] || r.strategy_financial || '—')}${r.strategy_gates_passed === false ? ' <span class="warn">blocked</span>' : ''}</td>` : ''}<td class="n">${dsl ? sc(r.readiness) : `<b>${sc(r.readiness)}</b>`}</td><td>${pill(r.verdict)}</td>
     ${['power', 'water', 'development', 'transportation', 'commercial'].map(k => `<td class="n">${sc(r.components?.[k]?.score)}</td>`).join('')}<td class="n small">${builtCell(r)}</td><td class="small">${esc((r.highlights || [])[0] || (r.reasons || [])[0] || '')}</td>${opts.stage ? `<td>${r.stage ? `<span class="pill stage">${esc(STAGE_LABEL[r.stage] || r.stage)}</span>${r.project ? `<div class="small mute">${esc(r.project)}</div>` : ''}` : ''}</td>` : ''}</tr>`).join('')}
@@ -215,7 +222,7 @@ function strategyCard(s) {
   const ev = Object.entries(d.components).flatMap(([k, c]) => (c.evidence || []).map(e => ({...e, k})));
   return `<section class="card" id="dslCard" aria-labelledby="dslH"><div class="row"><h2 id="dslH" style="margin:0">Develop and sell lots</h2><span class="right"></span>
     <b class="score" style="font-size:28px">${fmt(d.score, 1)}</b><span class="small mute">/100 · heuristic range ${fmt(d.band[0], 1)}–${fmt(d.band[1], 1)} · model ${esc(d.model_version)}</span></div>
-    <p class="small mute">The land-developer strategy score — not the Acre score above and not the industrial development score. ${esc(d.band_formula || '')}.${ix.score != null ? ` The search index carries ${fmt(ix.score, 1)} (${esc(ix.model_version)})${ix.agrees ? ' — the same.' : ' — <b>differs</b>: the index predates this record.'}` : ' ' + esc(ix.note || '')}</p>
+    <p class="small mute">The land-developer strategy score, kept separate from the Acre readiness score and the industrial development score.${ix.score != null && !ix.agrees ? ' <b class="warn">The search list holds a different figure for this parcel; it was computed before this record changed.</b>' : ''}</p>
     ${d.gates_passed ? '' : `<p class="warn small">Blocked: ${esc(d.blocking.map(g => g.reason).join('; '))}</p>`}
     <div class="tbl"><table><thead><tr><th>Component</th><th class="n">Weight</th><th class="n">Value used</th><th class="n">Confidence</th><th>Drivers</th></tr></thead><tbody>
     ${Object.entries(d.components).map(([k, c]) => `<tr><td>${esc(k)}</td><td class="n">${fmt(c.weight * 100)}%</td><td class="n">${c.used == null ? '—' : fmt(c.used)}${c.imputed ? ' <span class="tier pen" title="a placeholder for missing evidence, not a finding">imputed placeholder — insufficient evidence</span>' : ''}</td><td class="n">${fmt(c.confidence, 2)}</td><td class="small">${esc((c.drivers || []).slice(0, 2).join('; '))}</td></tr>`).join('')}
@@ -227,9 +234,22 @@ function strategyCard(s) {
     ${(L.products || []).map(p => p.lots != null ? `<tr><td>${fmt(p.lot_acres)} ac</td><td class="n">${fmt(p.lots)}</td><td class="n">${fmt(p.street_row_acres, 1)}</td><td class="n">~${fmt(p.sellout_months)} <span class="tier conf">assumed rate</span></td><td class="n">${money(p.required_price)}</td><td>${money(p.evidence_low)}–${money(p.evidence_high)}</td><td>${esc(p.verdict_label || p.verdict)}</td></tr>` : `<tr><td>${esc(p.product)}</td><td colspan="6" class="small mute">${esc(p.skipped || '')}</td></tr>`).join('')}
     </tbody></table></div>` : ''}
     ${(d.deductions || []).length ? `<h3>Deductions and caveats</h3><ul class="t small">${d.deductions.map(x => `<li><span class="mono">${esc(x.component)}</span> ${esc(x.text)}</li>`).join('')}</ul>` : ''}
+    <details class="small"><summary>How the range is computed</summary><p class="mute">${esc(d.band_formula || '')}</p></details>
     <details><summary class="small"><b>Every input</b> — measured, estimated, assumed or unknown (${ev.filter(e => e.status === 'unknown').length} unknown)</summary><div class="tbl"><table><thead><tr><th>Input</th><th>Value</th><th>Standing</th><th>Source</th><th>Treatment</th></tr></thead><tbody>
     ${ev.map(e => `<tr><td>${esc(e.item)}</td><td class="small">${esc(e.value == null ? '—' : String(e.value).slice(0, 60))}</td><td><span class="tier ${(STANDING[e.status] || ['est'])[0]}">${esc((STANDING[e.status] || [0, e.status])[1])}</span></td><td class="small">${esc(e.source || '')}</td><td class="small">${esc(e.treatment || '')}</td></tr>`).join('')}
     </tbody></table></div></details></section>`;
+}
+// A strategy search's results: the score it ranked on, its range and model, the financial evidence status, the
+// gates, and readiness as the second number — without the readiness component columns, which answer another question.
+function strategyRows(rows, opts = {}) {
+  return `<div class="tbl"><table><thead><tr>${opts.select ? '<th><span class="sr">Select</span></th>' : ''}<th class="n">#</th><th>County</th><th>Parcel</th><th class="n" title="Acquisition acreage: the district's legal acreage where recorded, else the mapped polygon">Acres</th><th class="n">Develop &amp; sell lots</th><th>Financial evidence</th><th>Gates</th><th class="n">Acre readiness</th>${opts.stage ? '<th>Stage</th>' : ''}</tr></thead><tbody>
+  ${rows.map(r => `<tr class="click${r.stage ? ' inpipe' : ''}${r.new ? ' isnew' : ''}" data-c="${esc(r.county)}" data-a="${esc(r.apn)}">${opts.select ? `<td><input type="checkbox" class="rsel" data-c="${esc(r.county)}" data-a="${esc(r.apn)}" aria-label="Select ${esc(r.county)} ${esc(r.apn)}"></td>` : ''}<td class="n">${r.rank || ''}</td><td>${esc(r.county)}</td><td class="mono">${esc(r.apn)}${r.new ? ' <span class="pill new">new</span>' : ''}</td>
+    <td class="n">${fmt(r.acres)}${r.acres_discrepancy_pct >= 10 ? `<div class="small warn" title="district legal ${fmt(r.legal_acres, 1)} ac vs mapped polygon ${fmt(r.polygon_acres, 1)} ac">mapped ${fmt(r.polygon_acres)} (${fmt(r.acres_discrepancy_pct)}% apart)</div>` : ''}</td>
+    <td class="n"><b style="font-size:17px">${fmt(r.strategy_score, 1)}</b><div class="small mute">range ${fmt(r.strategy_band?.[0], 1)}–${fmt(r.strategy_band?.[1], 1)} · ${esc((r.strategy_version || '').split(' ')[0])}</div></td>
+    <td class="small">${esc(FIN_SHORT[r.strategy_financial] || r.strategy_financial || '—')}</td>
+    <td>${r.strategy_gates_passed === false ? '<span class="tier pen">blocked</span>' : '<span class="tier fact">passed</span>'}</td>
+    <td class="n">${sc(r.readiness)}</td>${opts.stage ? `<td>${r.stage ? `<span class="pill stage">${esc(STAGE_LABEL[r.stage] || r.stage)}</span>` : ''}</td>` : ''}</tr>`).join('')}
+  </tbody></table></div>`;
 }
 // what stands on the tract, for the results table: sq ft of mapped footprint in the parcel-sized circle, "none" when the pass measured zero, a dash when unstamped
 function builtCell(r) { if (r.bldg_count === null || r.bldg_count === undefined) return '<span class="mute">—</span>'; if (!r.bldg_count) return 'none'; return `${fmt((r.bldg_footprint_m2 || 0) * 10.7639)} sq ft`; }
@@ -247,7 +267,7 @@ async function searchView(q, overrides) {
   const v = $('#view'); v.innerHTML = `<h1>Screening ${fmt(ME.index.parcels)} parcels…</h1><p class="mute">${esc(q)}</p>`;
   const reuse = !!(LAST && LAST.since && !SCENARIO && !AREA && LAST.profile && LAST.profile.text === q);   // a saved search just run from its page: show that run, with what entered and left since the last one
   const body_ = {text: q}; if (SCENARIO) body_.overrides = SCENARIO; if (areaBody) body_.area = areaBody;
-  const f = reuse ? LAST : await api('/api/search', {body: body_}); LAST = f; TARGET = targetOf(f.target);
+  const f = reuse ? LAST : await api('/api/search', {body: body_}); LAST = f; TARGET = targetOf({...f.target, strategy: f.strategy});
   const since = reuse ? f.since : null; delete f.since;
   const recent = [q, ...store.get('recent', []).filter(x => x !== q)].slice(0, 6); store.set('recent', recent);
   const siteLinks = xs => xs.map(x => `<a class="ul" href="${siteHash(x.county, x.apn)}">${esc(x.county)} ${esc(x.apn)}</a>`).join(', ');
@@ -258,7 +278,7 @@ async function searchView(q, overrides) {
     <select id="expFmt" aria-label="Export format"><option value="csv">CSV</option><option value="geojson">GeoJSON</option><option value="kml">KML</option><option value="xlsx">Excel</option></select><button id="exp">Export Tier 1</button><button id="expAll">Export all qualified</button><a href="#/map" class="chip">Show on map</a></div>
   <p style="margin:8px 0 4px"><b>${esc(q)}</b></p>
   <div>${p.understood.map(u => `<span class="chip static">${esc(u)}</span>`).join('')}${p.ignored.length ? `<span class="chip static bad">not read: ${esc(p.ignored.join(', '))}</span>` : ''}${p.area ? `<button class="chip" id="areaClear" title="Screen the whole state again">${esc(p.area.label)} ✕</button>` : ''}</div>
-  <div class="funnel"><div class="step"><span class="up">Texas parcels analysed</span><b>${fmt(f.analysed)}</b></div><div class="step"><span class="up">Meet the hard requirements</span><b>${fmt(f.matched)}</b></div><div class="step"><span class="up">${f.strategy ? `Ranked by the ${esc(f.strategy_label)}` : `Qualified (readiness ≥ ${p.min_readiness || 55}, no NO-GO)`}</span><b>${fmt(f.qualified)}</b></div><div class="step hi"><span class="up">Tier 1</span><b>${f.tier1.length}</b></div></div>
+  <div class="funnel"><div class="step"><span class="up">${f.strategy ? 'Parcels analysed' : 'Texas parcels analysed'}</span><b>${fmt(f.analysed)}</b></div><div class="step"><span class="up">Meet the hard requirements</span><b>${fmt(f.matched)}</b></div><div class="step"><span class="up">${f.strategy ? `Ranked by the ${esc(f.strategy_label)}` : `Qualified (readiness ≥ ${p.min_readiness || 55}, no NO-GO)`}</span><b>${fmt(f.qualified)}</b></div><div class="step hi"><span class="up">Tier 1</span><b>${f.tier1.length}</b></div></div>
   ${f.note ? `<p class="small warn">${esc(f.note)}</p>` : ''}
   <details class="card" id="whereCard" style="margin:10px 0"><summary><b>Where they are</b> <span class="small mute">— the parcels that meet the hard requirements, county by county</span></summary><div id="whereOut"><p class="mute small">Counting…</p></div></details>
   <details class="card" id="whyCard" style="margin:10px 0"><summary><b>Why not this parcel?</b> <span class="small mute">— a broker names a tract; the screen says which requirement it fails</span></summary>
@@ -272,7 +292,9 @@ async function searchView(q, overrides) {
   <details id="scenarioBox" class="card" style="margin:10px 0"${SCENARIO ? ' open' : ''}><summary><b>Scenario</b> <span class="small mute">— change the ask and see what moves: the load, the water, the acres, the miles; the parcels do not change, the question does</span></summary>
     <form id="scForm" class="row" style="margin-top:8px" aria-label="Scenario">${[['load_mw', 'MW'], ['water_afy', 'AF/yr'], ['acres_min', 'Acres min'], ['acres_max', 'Acres max'], ['transmission_max_mi', 'Transmission mi'], ['transmission_min_kv', 'kV'], ['exit_max_mi', 'Exit mi'], ['interstate_max_mi', 'Interstate mi'], ['flood_max_pct', 'Flood %'], ['floodway_max_pct', 'Floodway %'], ['min_readiness', 'Readiness ≥']].map(([k, l]) => `<label class="small">${l} <input class="sc" data-k="${k}" type="number" step="any" value="${(SCENARIO && SCENARIO[k] != null) ? SCENARIO[k] : (p[k] ?? '')}" style="width:74px"></label>`).join('')}
       <button class="pri sm" type="submit">Compare</button><button class="sm" type="button" id="scApply">Apply</button>${SCENARIO ? '<button class="sm" type="button" id="scClear">Back to the ask</button>' : ''}</form><div id="scOut"></div></details>
-  ${top ? `<p class="small mute">Tier 1 is ${f.tier1.length} of ${fmt(f.analysed)} Texas parcels analysed (the top ${pct(100 * f.tier1.length / f.analysed)}) and ${f.tier1.length} of the ${fmt(f.qualified)} that qualified. Target: ${esc(USE_LABEL[f.target.use] || f.target.use)}, ${fmt(f.target.load_mw)} MW, ${fmt(f.target.water_afy)} acre-ft/yr, ${fmt(f.target.acres[0])}–${fmt(f.target.acres[1])} acres.</p>` : '<p class="warn">Nothing qualified. Loosen a distance or the acreage, or drop a requirement the chips show was read too strictly.</p>'}
+  ${f.strategy && !top ? '<p class="warn">Nothing qualified. Loosen the acreage or the score floor, or drop a requirement the chips show was read too strictly.</p>' : ''}
+  ${top && f.strategy ? `<p class="small mute">${fmt(f.qualified)} parcel${f.qualified === 1 ? '' : 's'} met every requirement and passed the strategy's eligibility gates, ranked by the ${esc(f.strategy_label)} (model ${esc((f.strategy_versions || []).join(', '))}). These are screening results: a financial value of 25 is imputed for insufficient evidence, and lot-test results are indicative.</p>` : ''}
+  ${f.strategy ? '' : top ? `<p class="small mute">Tier 1 is ${f.tier1.length} of ${fmt(f.analysed)} Texas parcels analysed (the top ${pct(100 * f.tier1.length / f.analysed)}) and ${f.tier1.length} of the ${fmt(f.qualified)} that qualified. Target: ${esc(USE_LABEL[f.target.use] || f.target.use)}, ${fmt(f.target.load_mw)} MW, ${fmt(f.target.water_afy)} acre-ft/yr, ${fmt(f.target.acres[0])}–${fmt(f.target.acres[1])} acres.</p>` : '<p class="warn">Nothing qualified. Loosen a distance or the acreage, or drop a requirement the chips show was read too strictly.</p>'}
   <h2 class="row">Tier 1${f.in_pipeline ? `<label class="small right" style="font-weight:400"><input type="checkbox" id="hidePipe"> hide the ${f.in_pipeline} already in a pipeline</label>` : ''}</h2>${rowsTable(f.tier1, {stage: !!f.in_pipeline, select: canEdit})}
   ${f.qualified > f.tier1.length ? `<h2>Qualified, next ${Math.min(75, f.qualified_rows.length - f.tier1.length)}</h2>${rowsTable(f.qualified_rows.filter(r => !f.tier1.some(t => t.apn === r.apn && t.county === r.county)).slice(0, 75), {stage: !!f.in_pipeline, select: canEdit})}` : ''}`;
   bindRows(v); if ($('#hidePipe')) $('#hidePipe').onchange = () => v.querySelectorAll('tr.inpipe').forEach(tr => { tr.hidden = $('#hidePipe').checked; });
@@ -399,13 +421,18 @@ async function mapView() {
   // PMTiles: one file of every 1+ acre parcel (build_tiles.py), fetched by byte range from /tiles — no tile server
   if (window.pmtiles && !window.__pmtilesArmed) { maplibregl.addProtocol('pmtiles', new pmtiles.Protocol().tile); window.__pmtilesArmed = true; }
   const BASEMAP = {version: 8, glyphs: new URL('/vendor/glyphs/', location.href).href + '{fontstack}/{range}.pbf',
-    sources: {carto: {type: 'raster', tileSize: 256, maxzoom: 19, tiles: ['https://a.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png', 'https://b.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png'], attribution: '© OpenStreetMap contributors © CARTO'}},
+    sources: {carto: BASE_SRC},
     layers: [{id: 'bg', type: 'background', paint: {'background-color': '#EFF2F0'}}, {id: 'carto', type: 'raster', source: 'carto'}]};
   MAP = new maplibregl.Map({container: 'map', style: BASEMAP, center: [-98.9, 31.2], zoom: 5.4});
   MAP.addControl(new maplibregl.NavigationControl(), 'top-right'); MAP.addControl(new maplibregl.ScaleControl({unit: 'imperial'}), 'bottom-right');
   const fc = rows => ({type: 'FeatureCollection', features: rows.filter(r => r.lon != null).map(r => ({type: 'Feature', geometry: {type: 'Point', coordinates: [r.lon, r.lat]},
-    properties: {county: r.county, apn: r.apn, acres: r.acres, readiness: r.readiness, verdict: r.verdict, tier1: !!r.rank, stage: r.stage || ''}}))});
-  const color = ['match', ['get', 'verdict'], 'LIKELY GO', '#1f7a4d', 'LIKELY NO-GO', '#b3261e', '#b7791f'];
+    properties: {county: r.county, apn: r.apn, acres: r.acres, readiness: r.readiness, verdict: r.verdict, tier1: !!r.rank, stage: r.stage || '',
+      rank: r.rank || 0, dsl: r.strategy_score ?? null, dsl_txt: r.strategy_score != null ? fmt(r.strategy_score, 1) : '', fin: r.strategy_financial || '', ver: (r.strategy_version || '').split(' ')[0]}}))});
+  // A strategy search paints its pins by the strategy score it ranked on (the same versioned number as the list,
+  // the site page and the memo), not by the readiness verdict, which is a different score for a different question.
+  const STRAT = !!(LAST && LAST.strategy);
+  const color = STRAT ? ['interpolate', ['linear'], ['coalesce', ['get', 'dsl'], 0], 50, '#8fb3a3', 58, '#2f7a6a', 62, '#1f5560']
+    : ['match', ['get', 'verdict'], 'LIKELY GO', '#1f7a4d', 'LIKELY NO-GO', '#b3261e', '#b7791f'];
   // style.load fires once the style JSON and its sources exist, before any tile arrives: a basemap that cannot reach its tiles costs the backdrop, not the sites
   let armed = false; const arm = () => { if (armed || !MAP) return; armed = true;
     fetch('/tx/counties.geojson').then(r => r.json()).then(g => { CG = g; MAP.addSource('counties', {type: 'geojson', data: g}); MAP.addLayer({id: 'county-line', type: 'line', source: 'counties', paint: {'line-color': '#7a8791', 'line-width': 0.6, 'line-opacity': 0.6}}, MAP.getLayer('sites') ? 'sites' : undefined);
@@ -431,11 +458,15 @@ async function mapView() {
     const rows = LAST ? [...LAST.qualified_rows.filter(r => !LAST.tier1.some(t => t.apn === r.apn && t.county === r.county)), ...LAST.tier1] : [];
     MAP.addSource('sites', {type: 'geojson', data: fc(rows)}); listSites(rows, []);
     MAP.addLayer({id: 'sites', type: 'circle', source: 'sites', paint: {'circle-radius': ['case', ['get', 'tier1'], 7, 4], 'circle-color': color, 'circle-opacity': ['case', ['get', 'tier1'], 0.95, 0.5], 'circle-stroke-width': ['case', ['get', 'tier1'], 1.5, 0], 'circle-stroke-color': '#fff'}});
+    if (STRAT) MAP.addLayer({id: 'sites-label', type: 'symbol', source: 'sites', layout: {'text-field': ['concat', '#', ['to-string', ['get', 'rank']], '  ', ['get', 'dsl_txt']], 'text-font': ['Open Sans Bold'], 'text-size': 13, 'text-offset': [0, -1.4], 'text-allow-overlap': false},
+      paint: {'text-color': '#123c44', 'text-halo-color': '#ffffff', 'text-halo-width': 1.6}});
     MAP.addSource('psites', {type: 'geojson', data: fc([])});
     MAP.addLayer({id: 'psites', type: 'circle', source: 'psites', paint: {'circle-radius': 8, 'circle-color': '#1f5560', 'circle-stroke-width': 2, 'circle-stroke-color': '#fff'}});
     if (rows.length) { const b = new maplibregl.LngLatBounds(); rows.forEach(r => r.lon != null && b.extend([r.lon, r.lat])); MAP.fitBounds(b, {padding: 40, maxZoom: 10}); }
     for (const layer of ['sites', 'psites']) {
-      MAP.on('click', layer, e => { const p = e.features[0].properties; new maplibregl.Popup().setLngLat(e.lngLat).setHTML(`<b>${esc(p.county)} ${esc(p.apn)}</b><br>${fmt(p.acres)} ac · readiness ${sc(p.readiness)} · ${esc(p.verdict)}${p.stage ? ' · ' + esc(STAGE_LABEL[p.stage] || p.stage) : ''}<br><a href="#/site/${encodeURIComponent(p.county)}/${encodeURIComponent(p.apn)}">Open site →</a>`).addTo(MAP); });
+      MAP.on('click', layer, e => { const p = e.features[0].properties; new maplibregl.Popup().setLngLat(e.lngLat).setHTML(STRAT && p.dsl_txt
+          ? `<b>${esc(p.county)} ${esc(p.apn)}</b><br>${fmt(p.acres)} acquisition acres<br>Develop &amp; sell lots <b>${esc(p.dsl_txt)}</b> <span class="mute">(${esc(p.ver)})</span><br><span class="small">${esc(FIN_SHORT[p.fin] || p.fin)}</span><br><a href="${siteHash(p.county, p.apn)}">Open site →</a>`
+          : `<b>${esc(p.county)} ${esc(p.apn)}</b><br>${fmt(p.acres)} ac · readiness ${sc(p.readiness)} · ${esc(p.verdict)}${p.stage ? ' · ' + esc(STAGE_LABEL[p.stage] || p.stage) : ''}<br><a href="${siteHash(p.county, p.apn)}">Open site →</a>`).addTo(MAP); });
       MAP.on('mouseenter', layer, () => MAP.getCanvas().style.cursor = 'pointer'); MAP.on('mouseleave', layer, () => MAP.getCanvas().style.cursor = '');
     }
   };
@@ -514,8 +545,9 @@ function listSites(rows, psites) {
   const seen = new Set(); const all = [];
   for (const r of [...psites.map(r => ({...r, from: 'project'})), ...rows.map(r => ({...r, from: r.rank ? 'Tier 1' : 'qualified'}))]) { const k = r.county + '|' + r.apn; if (seen.has(k) || r.lon == null) continue; seen.add(k); all.push(r); }
   if (!all.length) { el.innerHTML = `<p class="small mute">No sites are plotted. Run a search to plot its Tier 1 and qualified sites, or choose a project above.</p>`; return; }
-  el.innerHTML = `<h3 style="margin:10px 0 4px">Plotted sites <span class="mute small">(${all.length})</span></h3><div class="tbl"><table><thead><tr><th>County</th><th>Parcel</th><th class="n">Acres</th><th class="n">Score</th><th>Verdict</th><th>Plotted as</th></tr></thead><tbody>${all.map(r =>
-    `<tr><td>${esc(r.county)}</td><td><a href="#/site/${encodeURIComponent(r.county)}/${encodeURIComponent(r.apn)}">${esc(r.apn)}</a></td><td class="n">${fmt(r.acres)}</td><td class="n">${sc(r.readiness)}</td><td>${pill(r.verdict)}</td><td class="small">${esc(r.from)}${r.stage ? ' · ' + esc(STAGE_LABEL[r.stage] || r.stage) : ''}</td></tr>`).join('')}</tbody></table></div>`;
+  const strat = all.some(r => r.strategy_score != null);
+  el.innerHTML = `<h3 style="margin:10px 0 4px">Plotted sites <span class="mute small">(${all.length})</span></h3><div class="tbl"><table><thead><tr><th>County</th><th>Parcel</th><th class="n">Acres</th><th class="n">${strat ? 'Lots score' : 'Score'}</th><th>${strat ? 'Financial evidence' : 'Verdict'}</th><th>Plotted as</th></tr></thead><tbody>${all.map(r =>
+    `<tr><td>${esc(r.county)}</td><td><a href="${siteHash(r.county, r.apn)}">${esc(r.apn)}</a></td><td class="n">${fmt(r.acres)}</td><td class="n">${strat ? `<b>${fmt(r.strategy_score, 1)}</b>` : sc(r.readiness)}</td><td>${strat ? `<span class="small">${esc(FIN_SHORT[r.strategy_financial] || r.strategy_financial || '—')}</span>` : pill(r.verdict)}</td><td class="small">${esc(r.from)}${r.stage ? ' · ' + esc(STAGE_LABEL[r.stage] || r.stage) : ''}</td></tr>`).join('')}</tbody></table></div>`;
 }
 let VIEW_KEY = '';
 function describeView() {
@@ -581,7 +613,7 @@ function renderAssemblages(out, r) {
   // the map: every assemblage's union outline, ranked colours, a popup with its line
   if (!window.maplibregl) return;
   const fc = {type: 'FeatureCollection', features: A.map(a => ({type: 'Feature', geometry: a.geometry, properties: {rank: a.rank, line: `#${a.rank} · ${fmt(a.acres)} ac · ${a.tracts} tracts · ${a.owners} owners · ${a.complexity}`}}))};
-  const m = new maplibregl.Map({container: 'asmMap', style: {version: 8, sources: {carto: {type: 'raster', tileSize: 256, tiles: ['https://a.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png'], attribution: '© OpenStreetMap contributors © CARTO'}}, layers: [{id: 'bg', type: 'background', paint: {'background-color': '#EFF2F0'}}, {id: 'carto', type: 'raster', source: 'carto'}]}, center: r.centre, zoom: 11});
+  const m = new maplibregl.Map({container: 'asmMap', style: {version: 8, sources: {carto: BASE_SRC}, layers: [{id: 'bg', type: 'background', paint: {'background-color': '#EFF2F0'}}, {id: 'carto', type: 'raster', source: 'carto'}]}, center: r.centre, zoom: 11});
   window.__asmMap = m;
   m.addControl(new maplibregl.NavigationControl(), 'top-right');
   const arm = () => { if (m.getSource('asm')) return; m.addSource('asm', {type: 'geojson', data: fc});
@@ -626,22 +658,29 @@ async function site(county, apn) {
   clearInterval(tick);
   s.apn = apn;
   const o = s.overview, t = s.target, c = s.components; const cmp = store.get('compare', []);
+  // Opened from a develop-and-sell-lots search: that score leads the page, and readiness for the
+  // target use stands beside it as the second number — the same parcel never shows one score as another.
+  const dsl = (s.strategy_scores || {}).develop_and_sell_lots;
+  const strat = !!(asked && asked.strategy === 'develop_and_sell_lots' && dsl && dsl.score != null);
   const inCompare = cmp.some(x => x.county === s.county && x.apn === s.apn);
   const sp = s.success_probability || {};
   const v = $('#view');
   v.innerHTML = `
   <div class="hero"><div>
     <div class="up">${esc(s.county)} County · Texas</div><h1>Parcel ${esc(s.apn)}</h1>
-    <div class="mute">${fmt(o.acres, 1)} acres <span title="${esc(o.acres_basis || '')}">(${o.legal_acres != null ? 'district legal' : 'mapped polygon'})</span>${o.acres_discrepancy_pct >= 10 ? ` <span class="warn">· mapped polygon ${fmt(o.polygon_acres, 1)} ac, ${fmt(o.acres_discrepancy_pct)}% apart</span>` : ''} · ${esc(o.site_class || '')} · <span class="mono">${(o.lat || 0).toFixed(5)}, ${(o.lon || 0).toFixed(5)}</span> · ${esc(o.in_city && o.in_city !== 'NONE' ? 'in ' + o.in_city : o.etj_of && o.etj_of !== 'NONE' ? o.etj_of + ' ETJ' : 'unincorporated')}</div>
-    <div class="small mute" style="margin-top:6px">Scored for: ${esc(t.label || USE_LABEL[t.use] || t.use)} · ${fmt(t.load_mw)} MW · ${fmt(t.water_afy)} acre-ft/yr · ${fmt(t.acres[0])}–${fmt(t.acres[1])} acres <span title="${asked ? 'the target the search asked for' : 'the workspace default — run a search to score this parcel against your own criteria'}">(${asked ? 'your search' : 'workspace default'})</span>
+    <div class="mute">${fmt(o.acres, 1)} acres <span title="${esc(o.acres_basis || '')}">(${o.legal_acres != null ? 'district legal' : 'mapped polygon'})</span>${o.acres_discrepancy_pct >= 10 ? ` <span class="warn">· mapped polygon ${fmt(o.polygon_acres, 1)} ac, ${fmt(o.acres_discrepancy_pct)}% apart</span>` : ''} · ${strat ? '' : esc(o.site_class || '') + ' ·'} <span class="mono">${(o.lat || 0).toFixed(5)}, ${(o.lon || 0).toFixed(5)}</span> · ${esc(o.in_city && o.in_city !== 'NONE' ? 'in ' + o.in_city : o.etj_of && o.etj_of !== 'NONE' ? o.etj_of + ' ETJ' : 'unincorporated')}</div>
+    ${strat ? `<div class="small mute" style="margin-top:6px">Screened for: develop and sell lots · ${fmt(asked.acres_min || 0)}+ acquisition acres (your search)</div>` : ''}
+    <div class="small mute" style="margin-top:6px"${strat ? ' hidden' : ''}>Scored for: ${esc(t.label || USE_LABEL[t.use] || t.use)} · ${fmt(t.load_mw)} MW · ${fmt(t.water_afy)} acre-ft/yr · ${fmt(t.acres[0])}–${fmt(t.acres[1])} acres <span title="${asked ? 'the target the search asked for' : 'the workspace default — run a search to score this parcel against your own criteria'}">(${asked ? 'your search' : 'workspace default'})</span>
       <select id="useSel" aria-label="Target use" class="sm" style="margin-left:8px">${Object.entries(USE_LABEL).map(([k, l]) => `<option value="${k}" ${k === t.use ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
     <div class="row" style="margin-top:14px"><button class="pri" id="btnReport">Generate Report</button><button id="btnSave">Save Site</button><button id="btnCompare">${inCompare ? 'In compare tray ✓' : 'Compare Sites'}</button><button id="btnProject">Add to Project</button>
       <select id="gisFmt" aria-label="GIS export format"><option value="geojson">GeoJSON</option><option value="kml">KML</option><option value="csv">CSV</option><option value="xlsx">Excel</option></select><button id="btnGis">Export GIS</button><button id="btnShare">Share</button></div>
     ${(s.pipeline || []).length ? `<div class="small" style="margin-top:10px">${s.pipeline.map(p => `<span class="pill stage">${esc(STAGE_LABEL[p.stage] || p.stage)}</span> in <a class="ul" href="#/project/${p.project_id}">${esc(p.project || 'saved sites')}</a>${p.archived ? ' <span class="mute">(archived)</span>' : ''}${p.stage_reason ? ' — ' + esc(p.stage_reason) : ''} `).join('<br>')}</div>` : ''}
-  </div><div style="text-align:right;min-width:190px"><div class="score">${sc(s.readiness)}</div><div class="up">Acre score</div><div style="margin:8px 0">${pill(s.verdict)}</div>
-    <div class="small mute">${Math.round((s.coverage || 0) * 100)}% of inputs measured</div><div class="small mute" title="Success probability is the chance a site like this advances to serious diligence, from a logistic model fitted on the outcomes this workspace records (identified → … → diligence or rejected). It is not the Acre score and is not shown until 200 outcomes exist; until then the verdict and the decisive findings are the explanation.">success probability: ${sp.value != null ? Math.round(sp.value * 100) + '%' : 'withheld — ' + esc(sp.note || 'not yet calibrated')}</div></div></div>
-  ${decisiveCard(s)}
-  ${strategyCard(s)}
+  </div><div style="text-align:right;min-width:190px">${strat ? `<div class="score" id="heroDsl">${fmt(dsl.score, 1)}</div><div class="up">Develop &amp; sell lots</div>
+    <div class="small mute">heuristic range ${fmt(dsl.band[0], 1)}–${fmt(dsl.band[1], 1)} · model ${esc((dsl.model_version || '').split(' ')[0])}</div>
+    <div class="small" style="margin:6px 0">${dsl.gates_passed ? '<span class="tier fact">gates passed</span>' : '<span class="tier pen">blocked by a gate</span>'}</div>
+    <div class="small mute">Acre readiness ${sc(s.readiness)} · ${esc(s.verdict)}</div>` : `<div class="score">${sc(s.readiness)}</div><div class="up">Acre score</div><div style="margin:8px 0">${pill(s.verdict)}</div>`}
+    <div class="small mute"${strat ? ' hidden' : ''}>${Math.round((s.coverage || 0) * 100)}% of inputs measured</div><div class="small mute"${strat ? ' hidden' : ''} title="Success probability is the chance a site like this advances to serious diligence, from a logistic model fitted on the outcomes this workspace records (identified → … → diligence or rejected). It is not the Acre score and is not shown until 200 outcomes exist; until then the verdict and the decisive findings are the explanation.">success probability: ${sp.value != null ? Math.round(sp.value * 100) + '%' : 'withheld — ' + esc(sp.note || 'not yet calibrated')}</div></div></div>
+  ${strat ? strategyCard(s) + decisiveCard(s) : decisiveCard(s) + strategyCard(s)}
   <div class="tiles">${compOrder(s).map(k => `<div class="tile" role="group" aria-label="${k} ${c[k].score == null ? 'not scored' : Math.round(c[k].score) + ' of 100'}, weight ${Math.round((s.weights[k] || 0) * 100)}%, ${Math.round((c[k].coverage || 0) * 100)}% of inputs measured"><span class="up" aria-hidden="true">${k}</span><b aria-hidden="true">${sc(c[k].score)}</b><div class="small mute" aria-hidden="true">weight ${Math.round((s.weights[k] || 0) * 100)}% · measured ${Math.round((c[k].coverage || 0) * 100)}%</div><div class="bar" aria-hidden="true"><i style="width:${c[k].score || 0}%"></i></div></div>`).join('')}</div>
   ${(s.pipeline || []).length ? `<details class="card" id="noteCard" style="margin:12px 0"><summary><b>Add a note</b> <span class="small mute">— what you learned about this tract: a call, a document, a number. @a colleague's first name or email tells them, and everyone following the site hears about it.</span></summary>
     <label class="small mute" for="sNote" style="display:block;margin-top:8px">Note</label><textarea id="sNote" style="width:100%" placeholder="Called the district: 1,200 AF/yr is permittable on this tract."></textarea>
@@ -720,7 +759,7 @@ async function site(county, apn) {
   $('#scenForm').onsubmit = e => { e.preventDefault(); loadSiteScenarios(s, t); };
   $('#useSel').onchange = () => { location.hash = siteHash(s.county, s.apn, {use: $('#useSel').value}); };
   $('#btnReport').onclick = async () => { const b = $('#btnReport'); b.disabled = true; b.textContent = 'Writing the memo…';
-    try { const r = await api('/api/reports', {body: {county: s.county, apn: s.apn, use: t.use, load_mw: t.load_mw, water_afy: t.water_afy, acres_min: t.acres ? t.acres[0] : undefined, acres_max: t.acres ? t.acres[1] : undefined, site_id: (s.pipeline || [])[0]?.id, project_id: (s.pipeline || [])[0]?.project_id,
+    try { const r = await api('/api/reports', {body: {county: s.county, apn: s.apn, strategy: strat ? 'develop_and_sell_lots' : undefined, use: t.use, load_mw: t.load_mw, water_afy: t.water_afy, acres_min: t.acres ? t.acres[0] : undefined, acres_max: t.acres ? t.acres[1] : undefined, site_id: (s.pipeline || [])[0]?.id, project_id: (s.pipeline || [])[0]?.project_id,
       rank: LAST?.tier1.find(x => x.county === s.county && x.apn === s.apn)?.rank, top_pct: LAST?.tier1.find(x => x.county === s.county && x.apn === s.apn)?.top_pct, funnel: LAST ? {analysed: LAST.analysed} : null}});
       toast(`Memo ready in ${r.seconds}s`); window.open(r.url, '_blank'); } finally { b.disabled = false; b.textContent = 'Generate Report'; } };
   const add = () => pickProject(async pid => { const r = await api(`/api/projects/${pid}/sites`, {body: {sites: [{county: s.county, apn: s.apn, how: 'site page'}]}}); toast(r.added ? 'Added to the project' : 'Already in that project'); route(); });
@@ -734,7 +773,7 @@ async function site(county, apn) {
     $('#sNoteGo').onclick = async () => { const n = $('#sNote').value.trim(); if (!n) { toast('Say what you learned first.'); return; }
       try { await api(`/api/sites/${sidNote}`, {method: 'PATCH', body: {note: n}}); $('#sNote').value = ''; toast('Note added'); notes(); } catch (e) { if (!e.toasted) toast(e.message, 5000); } };
   }
-  $('#btnCompare').onclick = () => { const l = store.get('compare', []); if (!l.some(x => x.county === s.county && x.apn === s.apn)) l.push({county: s.county, apn: s.apn, ...targetOf(t)}); store.set('compare', l.slice(-6)); location.hash = '#/compare'; };
+  $('#btnCompare').onclick = () => { const l = store.get('compare', []); if (!l.some(x => x.county === s.county && x.apn === s.apn)) l.push({county: s.county, apn: s.apn, ...targetOf(t), strategy: strat ? 'develop_and_sell_lots' : undefined}); store.set('compare', l.slice(-6)); location.hash = '#/compare'; };
   $('#btnGis').onclick = () => download('/api/export', {format: $('#gisFmt').value, rows: [{county: s.county, apn: s.apn, lon: s.lon, lat: s.lat, acres: s.acres, readiness: s.readiness, verdict: s.verdict, components: s.components, reasons: s.reasons, highlights: s.facts.slice(0, 6), penalties: s.penalties}]}, `acre-${s.county}-${s.apn}`);
   $('#btnShare').onclick = async () => { const link = location.origin + location.pathname + siteHash(s.county, s.apn, t); try { await navigator.clipboard.writeText(link); toast('Link copied — it opens this parcel scored for the same target. Teammates in this workspace can open it; for someone outside, generate a report and share its link.'); } catch (e) { toast(link); } };
 }
@@ -975,7 +1014,7 @@ async function loadGeometry(s) {
   if (!document.contains(card)) return;                       // the page moved on while the measurement ran
   const m = g.geometry; const st = $('#geomStatus'); if (!st) return; st.hidden = true;
   const cons = (m.constraints || []);
-  $('#geomBody').innerHTML = `<p><span class="tier fact">Verified fact<span class="sr">: </span></span><b>${fmt(m.net_developable_acres, 1)} net developable of ${fmt(m.gross_acres, 1)} acres</b> <span class="small mute">(${Math.round((m.net_share || 0) * 100)}%) on the district's outline${m.net_pieces > 1 ? `, in ${m.net_pieces} pieces — the largest ${fmt(m.net_largest_piece_acres, 1)} acres` : ''}</span></p>
+  $('#geomBody').innerHTML = `<p><span class="tier est">Estimate<span class="sr">: </span></span><b>${fmt(m.net_developable_acres, 1)} net developable of ${fmt(m.gross_acres, 1)} acres</b> <span class="small mute">(${Math.round((m.net_share || 0) * 100)}%) on the district's outline${m.net_pieces > 1 ? `, in ${m.net_pieces} pieces — the largest ${fmt(m.net_largest_piece_acres, 1)} acres` : ''}</span></p>
     <div class="tbl"><table><thead><tr><th>Constraint</th><th class="n">Acres inside</th><th class="n">Added</th><th>Basis</th></tr></thead><tbody>${cons.map(c => `<tr><td>${esc(c.label)}</td><td class="n">${fmt(c.acres, 1)}</td><td class="n">${c.added_acres == null ? '<span class="mute">—</span>' : fmt(c.added_acres, 1)}</td><td class="small mute">${esc(c.basis)}</td></tr>`).join('')}
     <tr><td><b>Net developable</b></td><td class="n"><b>${fmt(m.net_developable_acres, 1)}</b></td><td class="n">${fmt(m.excluded_acres, 1)} out</td><td class="small mute">${esc(m.basis || '')}</td></tr></tbody></table></div>
     <ul class="t">${(g.facts || []).filter(f => !f.startsWith('net developable')).map(f => `<li class="small">${esc(f)}</li>`).join('')}</ul>
@@ -1091,7 +1130,7 @@ async function loadPads(s) {
   if (!P.length || !window.maplibregl) return;
   const c = P[0].centroid || null;
   if (!document.getElementById('padMap')) return;                       // the page moved on while the geometry loaded
-  const m = new maplibregl.Map({container: 'padMap', style: {version: 8, sources: {carto: {type: 'raster', tileSize: 256, tiles: ['https://a.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png'], attribution: '© OpenStreetMap contributors © CARTO'}}, layers: [{id: 'bg', type: 'background', paint: {'background-color': '#EFF2F0'}}, {id: 'carto', type: 'raster', source: 'carto'}]}, center: c || [s.lon, s.lat], zoom: 14, attributionControl: true});
+  const m = new maplibregl.Map({container: 'padMap', style: {version: 8, sources: {carto: BASE_SRC}, layers: [{id: 'bg', type: 'background', paint: {'background-color': '#EFF2F0'}}, {id: 'carto', type: 'raster', source: 'carto'}]}, center: c || [s.lon, s.lat], zoom: 14, attributionControl: true});
   m.addControl(new maplibregl.NavigationControl(), 'top-right'); m.addControl(new maplibregl.ScaleControl({unit: 'imperial'}), 'bottom-right');
   const arm = () => { if (m.getSource('pads')) return;
     m.addSource('excluded', {type: 'geojson', data: {type: 'Feature', properties: {}, geometry: p.excluded}}); m.addLayer({id: 'excluded-fill', type: 'fill', source: 'excluded', paint: {'fill-color': '#b3261e', 'fill-opacity': 0.22}});
@@ -1235,7 +1274,30 @@ async function compare() {
     ['Deadlines', s => s.acquisition && s.acquisition.open_tasks ? `${s.acquisition.open_tasks} open${s.acquisition.overdue ? `, ${s.acquisition.overdue} overdue` : ''}${s.acquisition.next_due ? ` · next ${esc(s.acquisition.next_due.date)}` : ''}` : '—'],
     ['Problems', s => esc((s.penalties || []).slice(0, 3).join('; ') || 'none measured')]];
   const canEdit = ['admin', 'analyst'].includes(ME.user.role);
-  v.innerHTML = `<div class="row"><h1 style="margin:0">Compare sites</h1>${t0 ? `<span class="small mute">scored for ${esc(t0.label || USE_LABEL[t0.use] || t0.use)} · ${fmt(t0.load_mw)} MW · ${fmt(t0.water_afy)} acre-ft/yr · ${fmt(t0.acres[0])}–${fmt(t0.acres[1])} acres</span>` : ''}${canEdit && ss.filter(Boolean).length >= 2 ? `<button class="right sm pri" id="cmpMemo">Comparison memo</button>` : '<span class="right"></span>'}<button class="sm" id="clearCmp">Clear tray</button></div>${s0.weights ? `<p class="small mute" style="margin:6px 0 0">Every column is scored against the same target; the rows follow its weights — ${esc(weightsLine(s0))}. A dash is an input not measured, never a finding of none.</p>` : ''}<div class="tbl" style="margin-top:12px"><table><thead><tr><th><span class="sr">Actions</span></th>${ss.map((s, i) => `<th>${s ? `<a href="#/site/${encodeURIComponent(s.county)}/${encodeURIComponent(s.apn)}">${esc(s.county)} ${esc(s.apn)}</a>` : esc(l[i].county + ' ' + l[i].apn)}</th>`).join('')}</tr></thead><tbody>
+  // The develop-and-sell-lots view of the same sites: the score the strategy search ranked on, its financial
+  // evidence status, the acreage kept apart three ways, and the screening evidence a land team reads first.
+  const D = s => (s && s.strategy_scores || {}).develop_and_sell_lots;
+  const evOf = (s, item) => { const d = D(s); if (!d) return null; for (const c of Object.values(d.components || {})) { const e = (c.evidence || []).find(x => x.item === item); if (e) return e; } return null; };
+  const evv = (s, item, f) => { const e = evOf(s, item); if (!e) return '<span class="mute">—</span>'; if (e.status === 'unknown' || e.value == null) return '<span class="tier pen">unknown</span>'; return f ? f(e.value) : esc(String(e.value)); };
+  const OPENQ = {'confirmed service (will-serve letter)': 'will-serve letter', 'utility capacity for new connections': 'utility capacity', 'line-extension distance and cost': 'line-extension cost',
+    'road frontage, ft': 'legal access and frontage', '1% floodplain share': 'floodplain mapping', 'active mineral lease': 'mineral lease', 'homestead exemption': 'homestead status'};
+  const dslRows = [
+    ['Develop &amp; sell lots', s => { const d = D(s); return d && d.score != null ? `<b style="font-size:20px">${fmt(d.score, 1)}</b> <span class="small mute">heuristic range ${fmt(d.band[0], 1)}–${fmt(d.band[1], 1)}</span>` : '—'; }],
+    ['Gates', s => { const d = D(s); return !d ? '—' : d.gates_passed ? '<span class="tier fact">passed</span>' : `<span class="tier pen">blocked</span> ${esc(d.blocking.map(g => g.reason).join('; '))}`; }],
+    ['Financial evidence', s => { const L = (D(s) || {}).lots || {}; return L.financial_status ? `<span class="tier ${L.financial_status === 'supported' ? 'fact' : 'pen'}">${esc(FIN_SHORT[L.financial_status] || L.financial_status)}</span>` : '—'; }],
+    ['Acquisition acreage', s => { const a = (D(s) || {}).acreage; return a ? `${fmt(a.acquisition_acres, 1)} <span class="small mute">${a.legal_acres != null ? 'district legal' : 'mapped'}</span>` : fmt(s.acres); }],
+    ['Mapped polygon', s => { const a = (D(s) || {}).acreage; return a ? `${fmt(a.polygon_acres, 1)}${a.material_discrepancy ? ` <span class="warn small">${fmt(a.discrepancy_pct)}% apart — survey</span>` : ''}` : '—'; }],
+    ['Net developable (est.)', s => { const a = (D(s) || {}).acreage; return a && a.net_developable_acres != null ? `${fmt(a.net_developable_acres)} <span class="tier est">estimated</span>` : '—'; }],
+    ['Water', s => { const e = evOf(s, 'water service area (CCN)'); return e && e.value ? `${esc(e.value)} CCN <span class="small mute">${esc(e.treatment || '')} — overlap, not confirmed service</span>` : 'wells (no CCN covering half the tract)'; }],
+    ['Wastewater', s => { const sw = evOf(s, 'sewer service area (CCN)'); const sp = evOf(s, 'septic absorption-field rating'); return `${sw && sw.value ? esc(sw.value) + ' sewer CCN' : 'no sewer CCN'} · septic ${sp && sp.value ? esc(sp.value) : 'not rated'} <span class="small mute">(soil survey)</span>`; }],
+    ['1% floodplain', s => evv(s, '1% floodplain share', v => `${fmt(100 * v, 1)}% of the tract`)],
+    ['Slope', s => { const m = evOf(s, 'mean slope inside the parcel, %'); const o = evOf(s, 'share of the parcel steeper than 15%'); return m && m.value != null ? `mean ${fmt(m.value, 1)}% · ${fmt(100 * ((o && o.value) || 0), 1)}% over 15%` : '<span class="tier pen">unknown</span>'; }],
+    ['Road frontage', s => evv(s, 'road frontage, ft', v => `${fmt(v)} ft on a mapped road <span class="small mute">(not legal access)</span>`) + ` <span class="small mute">· highway ${mi(s.overview.highway_m)}</span>`],
+    ['Jurisdiction', s => esc(s.overview.in_city && s.overview.in_city !== 'NONE' ? 'in ' + s.overview.in_city : s.overview.etj_of && s.overview.etj_of !== 'NONE' ? s.overview.etj_of + ' ETJ' : 'unincorporated')],
+    ['Open questions', s => { const d = D(s); if (!d) return '—'; const qs = (d.missing_data || []).map(e => OPENQ[e.item]).filter(Boolean); const a = d.acreage || {}; if (a.material_discrepancy) qs.push('survey: legal vs mapped acreage'); if ((d.lots || {}).financial_status === 'insufficient_evidence') qs.push('absorption study'); return esc([...new Set(qs)].join(' · ')); }],
+  ];
+  const hasDsl = ss.some(s => D(s) && D(s).score != null);
+  v.innerHTML = `<div class="row"><h1 style="margin:0">Compare sites</h1>${hasDsl ? '<span class="small mute">screened for develop and sell lots; readiness detail below</span>' : ''}${t0 && !hasDsl ? `<span class="small mute">scored for ${esc(t0.label || USE_LABEL[t0.use] || t0.use)} · ${fmt(t0.load_mw)} MW · ${fmt(t0.water_afy)} acre-ft/yr · ${fmt(t0.acres[0])}–${fmt(t0.acres[1])} acres</span>` : ''}${canEdit && ss.filter(Boolean).length >= 2 ? `<button class="right sm pri" id="cmpMemo">Comparison memo</button>` : '<span class="right"></span>'}<button class="sm" id="clearCmp">Clear tray</button></div>${s0.weights && !hasDsl ? `<p class="small mute" style="margin:6px 0 0">Every column is scored against the same target; the rows follow its weights — ${esc(weightsLine(s0))}. A dash is an input not measured, never a finding of none.</p>` : ''}${hasDsl ? `<h2 style="margin:14px 0 6px">Develop and sell lots — screening comparison</h2><div class="tbl" id="dslCompare"><table><thead><tr><th></th>${ss.map(s => `<th>${s ? esc(s.county) + ' ' + esc(s.apn) : '—'}</th>`).join('')}</tr></thead><tbody>${dslRows.map(([k, f]) => `<tr><th>${k}</th>${ss.map(s => `<td>${s ? f(s) : '—'}</td>`).join('')}</tr>`).join('')}</tbody></table></div><h2 style="margin:18px 0 6px">Readiness detail</h2>` : ''}<div class="tbl" style="margin-top:12px"><table><thead><tr><th><span class="sr">Actions</span></th>${ss.map((s, i) => `<th>${s ? `<a href="#/site/${encodeURIComponent(s.county)}/${encodeURIComponent(s.apn)}">${esc(s.county)} ${esc(s.apn)}</a>` : esc(l[i].county + ' ' + l[i].apn)}</th>`).join('')}</tr></thead><tbody>
     ${rows.map(([k, f]) => `<tr><th>${k}</th>${ss.map(s => `<td>${s ? f(s) : '—'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   $('#clearCmp').onclick = () => { store.set('compare', []); route(); };
   if ($('#cmpMemo')) $('#cmpMemo').onclick = async () => { const b = $('#cmpMemo'); b.disabled = true; b.textContent = 'Writing…';

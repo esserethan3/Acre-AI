@@ -682,9 +682,9 @@ def _strategy_html(site: dict) -> str:
                      for e in ev)
     idx = d.get("index") or {}
     return ("<h3>Develop and sell lots — strategy score</h3>"
-            f"<p><b>{_esc(_strategy_line(site))}</b>. {_esc(d.get('band_formula') or '')}"
-            + (f" The search index carries {idx['score']:.1f} under {_esc(idx.get('model_version'))}." if idx.get("score") is not None else "")
-            + "</p>"
+            f"<p><b>{_esc(_strategy_line(site))}</b>.</p>"
+            + (f"<p class=warn>The search list holds {idx['score']:.1f} for this parcel, computed before this record changed.</p>"
+               if idx.get("score") is not None and not idx.get("agrees") else "")
             + ("<p class=warn>Blocked: " + _esc("; ".join(g["reason"] for g in d.get("blocking") or [])) + "</p>" if not d.get("gates_passed") else "")
             + _acreage_p(d.get("acreage"))
             + f"<table><tr><th>Component</th><th>Weight</th><th>Value used</th><th>Confidence</th><th>Drivers</th></tr>{rows}</table>"
@@ -696,6 +696,8 @@ def _strategy_html(site: dict) -> str:
                f"<th>{'Finding' if lots.get('supported') else 'Indicative only (not a finding)'}</th></tr>{prod}</table>"
                if lots.get("verdict") else "")
             + ("<p>Deductions and caveats:</p><ul>" + "".join(f"<li>{_esc(x['component'])}: {_esc(x['text'])}</li>" for x in d.get("deductions") or []) + "</ul>")
+            + ("<h3>Next steps for the acquisition team</h3><ol>" + "".join(f"<li>{_esc(x)}</li>" for x in d.get("next_steps") or []) + "</ol>" if d.get("next_steps") else "")
+            + f"<p class=mute>How the range is computed: {_esc(d.get('band_formula') or '')}.</p>"
             + f"<details><summary>Every input, measured / estimated / assumed / unknown</summary><table><tr><th>Input</th><th>Value</th><th>Standing</th><th>Source</th><th>Treatment</th></tr>{evrows}</table></details>")
 
 
@@ -718,19 +720,31 @@ def html(site: dict, ws: dict, author: str | None = None, project: dict | None =
     ds = f"{dev['score']:.0f}/100 (band {dev['band'][0]:.0f}–{dev['band'][1]:.0f}, confidence {dev['confidence']:.0%})" if dev.get("score") is not None else (dev.get("why_none") or "not scored")
     card = site.get("card") or {}
     tenure = "—" if o.get("tenure_years") is None else f"{o['tenure_years']:.0f} years on the roll"
+    strat = site.get("strategy_context") == "develop_and_sell_lots" and _dsl(site).get("score") is not None
+    d_ = _dsl(site)
+    head_score = (f"<div style='text-align:right'><div class=score>{d_['score']:.1f}</div><div class=mute style='font-size:11px;letter-spacing:.08em'>DEVELOP &amp; SELL LOTS</div>"
+                  f"<div class=mute style='font-size:11px'>heuristic range {d_['band'][0]:.1f}–{d_['band'][1]:.1f} · model {_esc((d_.get('model_version') or '').split(' ')[0])}</div>"
+                  f"<div class=mute style='font-size:11px;margin-top:4px'>Acre readiness {'—' if r is None else round(r)} · {_esc(v)}</div></div></div>") if strat else (
+                  f"<div style='text-align:right'><div class=score>{'—' if r is None else round(r)}</div><div class=mute style='font-size:11px;letter-spacing:.08em'>ACRE SCORE</div>"
+                  f"<div style='margin-top:6px'><span class='verdict {_cls(v)}'>{_esc(v)}</span></div></div></div>")
+    head_target = (f"screened for: develop and sell lots, {_rd.figure(t['acres'][0])}+ acquisition acres" if strat else
+                   f"target: {_esc(use)}, {t.get('load_mw', 0):,.0f} MW, {t.get('water_afy', 0):,.0f} acre-ft/yr, {_rd.figure(t['acres'][0])}–{_rd.figure(t['acres'][1])} acres")
+    rec_html = (f"<div class=rec><b>SCREENING RESULT</b> — ranked by the develop-and-sell-lots score. "
+                f"{_esc((d_.get('lots') or {}).get('financial_label') or '')}. This memo screens the tract; it does not establish profitability, "
+                f"utility capacity, legal access or development approval.</div>") if strat else (
+                f"<div class=rec><b>{rec_word}</b>" + (f" — {_esc(top)}" if top else "") + "<br>" + " ".join(f"<p>{_esc(p)}</p>" for p in (site.get('analysis') or [])[:2]) + "</div>")
     parts = [f"<!doctype html><html lang=en><head><meta charset=utf-8><title>Acre memo — {_esc(site['county'])} County {_esc(site['apn'])}</title><style>{CSS}</style></head><body><div class=page>",
              f"<div class=head><div><div class=brand>ACRE AI · ACQUISITION MEMO</div><h1>{_esc(site['county'])} County, parcel {_esc(site['apn'])}</h1>"
-             f"<div class=mute>{o.get('acres') or 0:,.1f} acres · {_esc(o.get('site_class') or '')} · {o.get('lat') or 0:.5f}, {o.get('lon') or 0:.5f} · target: {_esc(use)}, "
-             f"{t.get('load_mw', 0):,.0f} MW, {t.get('water_afy', 0):,.0f} acre-ft/yr, {_rd.figure(t['acres'][0])}–{_rd.figure(t['acres'][1])} acres</div>"
+             f"<div class=mute>{o.get('acres') or 0:,.1f} acres · {'' if strat else _esc(o.get('site_class') or '') + ' · '}{o.get('lat') or 0:.5f}, {o.get('lon') or 0:.5f} · {head_target}</div>"
              + (f"<div class=mute>Project: {_esc(project['name'])}</div>" if project else "") + "</div>"
-             f"<div style='text-align:right'><div class=score>{'—' if r is None else round(r)}</div><div class=mute style='font-size:11px;letter-spacing:.08em'>ACRE SCORE</div>"
-             f"<div style='margin-top:6px'><span class='verdict {_cls(v)}'>{_esc(v)}</span></div></div></div>",
-             f"<div class=rec><b>{rec_word}</b>" + (f" — {_esc(top)}" if top else "") + "<br>" + " ".join(f"<p>{_esc(p)}</p>" for p in (site.get('analysis') or [])[:2]) + "</div>",
+             + head_score,
+             rec_html,
+             _strategy_html(site) if strat else "",
              f"<div class=tiles>{tiles}</div>",
              _decisive_html(site),
              "<h2>1 · Site overview</h2><table>"
              f"<tr><th>Location</th><td>{_esc(site['county'])} County · {o.get('lat') or 0:.5f}, {o.get('lon') or 0:.5f}</td></tr>"
-             f"<tr><th>Size</th><td>{o.get('acres') or 0:,.1f} acres ({_esc(o.get('site_class') or '')}) — {_esc(o.get('acres_basis') or 'mapped polygon')}"
+             f"<tr><th>Size</th><td>{o.get('acres') or 0:,.1f} acres{'' if strat else ' (' + _esc(o.get('site_class') or '') + ')'} — {_esc(o.get('acres_basis') or 'mapped polygon')}"
              + (f"; mapped polygon {o['polygon_acres']:,.1f} acres, <b>{o['acres_discrepancy_pct']:.0f}% apart — a survey settles which acreage is being bought</b>"
                 if (o.get("acres_discrepancy_pct") or 0) >= 10 and o.get("polygon_acres") else "") + "</td></tr>"
              f"<tr><th>Jurisdiction</th><td>city limits: {_esc(_stamp(o.get('in_city'), 'none'))} · ETJ: {_esc(_stamp(o.get('etj_of'), 'none'))} · zoning: {_esc(o.get('zoning') or 'none mapped')}{(' — ' + _esc(o.get('zoning_desc'))) if o.get('zoning_desc') else ''}</td></tr>"
@@ -741,7 +755,7 @@ def html(site: dict, ws: dict, author: str | None = None, project: dict | None =
              f"<tr><th>Industrial development score</th><td>{_esc(ds)}</td></tr>"
              f"<tr><th>Develop-and-sell-lots score</th><td>{_esc(_strategy_line(site))}</td></tr></table>",
              _aerial_figure(site) + _outline_lines(site) + _changes_html(site),
-             _strategy_html(site),
+             "" if strat else _strategy_html(site),
              "<h2>2 · Ownership</h2><table>"
              f"<tr><th>Owner of record</th><td>{'an entity' if o.get('owner_is_entity') else 'an individual or family' if o.get('owner_is_entity') is not None else 'not read'}"
              f"{' with an out-of-state mailing address' if o.get('owner_out_of_state') else ''}</td></tr>"

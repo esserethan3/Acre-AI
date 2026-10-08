@@ -1,0 +1,159 @@
+{
+ "voice": "af_heart",
+ "speed": 1.05,
+ "scenes": [
+  {
+   "id": "intro",
+   "lines": [
+    {
+     "cap": "Acre AI helps land development teams find and screen acquisition targets.",
+     "say": "Acre AI helps land development teams find and screen acquisition targets."
+    },
+    {
+     "cap": "In this walkthrough, we screen Burnet County, Texas, for tracts suited to developing and selling lots.",
+     "say": "In this walkthrough, we screen Burnet County, Texas, for tracts suited to developing and selling lots."
+    }
+   ]
+  },
+  {
+   "id": "search",
+   "lines": [
+    {
+     "cap": "We ask for Burnet County, at least 500 acres of acquisition acreage, and a develop-and-sell-lots score of at least 58.",
+     "say": "We ask for Burnet County, at least five hundred acres of acquisition acreage, and a develop and sell lots score of at least fifty-eight."
+    },
+    {
+     "cap": "Acre reads each requirement back as a filter, then checks every parcel in the county against it.",
+     "say": "Acre reads each requirement back as a filter, then checks every parcel in the county against it."
+    },
+    {
+     "cap": "Of 50,556 parcels, 12 meet every requirement and pass the strategy's eligibility gates.",
+     "say": "Of fifty thousand, five hundred fifty-six parcels, twelve meet every requirement and pass the strategy's eligibility gates."
+    }
+   ]
+  },
+  {
+   "id": "results",
+   "lines": [
+    {
+     "cap": "Results are ranked by the develop-and-sell-lots score, shown with its uncertainty range and model version.",
+     "say": "Results are ranked by the develop and sell lots score, shown with its uncertainty range and model version."
+    },
+    {
+     "cap": "Each financial value is 25, imputed because the evidence is insufficient. It is not a finding that a project fails.",
+     "say": "Each financial value is twenty-five, imputed because the evidence is insufficient. It is not a finding that a project fails."
+    },
+    {
+     "cap": "On the map, each pin carries its rank and score.",
+     "say": "On the map, each pin carries its rank and score."
+    },
+    {
+     "cap": "These are screening results, so we open three examples and read the evidence behind each one.",
+     "say": "These are screening results, so we open three examples and read the evidence behind each one."
+    }
+   ]
+  },
+  {
+   "id": "p59158",
+   "lines": [
+    {
+     "cap": "Parcel 59158 ranks first, at 60.6, on 1,372 acquisition acres.",
+     "say": "Parcel five, nine, one, five, eight ranks first, at sixty point six, on one thousand, three hundred seventy-two acquisition acres."
+    },
+    {
+     "cap": "The score combines six weighted components, each with its own confidence.",
+     "say": "The score combines six weighted components, each with its own confidence."
+    },
+    {
+     "cap": "Water is a service-area overlap: the City of Georgetown's certificated area covers the tract, but no will-serve letter or capacity is on record.",
+     "say": "Water is a service area overlap. The City of Georgetown's certificated area covers the tract, but no will-serve letter or capacity is on record."
+    },
+    {
+     "cap": "The ground averages about 5.5% slope, and under 1% lies in the mapped floodplain.",
+     "say": "The ground averages about five and a half percent slope, and under one percent lies in the mapped floodplain."
+    },
+    {
+     "cap": "Net developable acreage is estimated at about 1,355 acres, kept separate from the acreage you would buy.",
+     "say": "Net developable acreage is estimated at about one thousand, three hundred fifty-five acres, kept separate from the acreage you would buy."
+    },
+    {
+     "cap": "The lot test runs, but without a sourced absorption rate its results are indicative only.",
+     "say": "The lot test runs, but without a sourced absorption rate, its results are indicative only."
+    },
+    {
+     "cap": "For wastewater, there is no sewer certificate, and the soil survey rates septic fields very limited.",
+     "say": "For wastewater, there is no sewer certificate, and the soil survey rates septic fields very limited."
+    },
+    {
+     "cap": "Road frontage has not been measured, so legal access remains an open question.",
+     "say": "Road frontage has not been measured, so legal access remains an open question."
+    }
+   ]
+  },
+  {
+   "id": "p57301",
+   "lines": [
+    {
+     "cap": "Parcel 57301 scores 60.4. It is the only qualifying tract inside a sewer service area, with about 705 feet of mapped road frontage.",
+     "say": "Parcel five, seven, three, zero, one scores sixty point four. It is the only qualifying tract inside a sewer service area, with about seven hundred five feet of mapped road frontage."
+    },
+    {
+     "cap": "But its legal acreage, 825 acres, differs from the mapped outline by about 86 acres, so a survey comes first.",
+     "say": "But its legal acreage, eight hundred twenty-five acres, differs from the mapped outline by about eighty-six acres, so a survey comes first."
+    }
+   ]
+  },
+  {
+   "id": "p54121",
+   "lines": [
+    {
+     "cap": "Parcel 54121 is the largest, at about 2,400 acres, with a score of 58.1.",
+     "say": "Parcel five, four, one, two, one is the largest, at about two thousand, four hundred acres, with a score of fifty-eight point one."
+    },
+    {
+     "cap": "About 9% of it lies in the mapped floodplain, which reduces its estimated developable acreage.",
+     "say": "About nine percent of it lies in the mapped floodplain, which reduces its estimated developable acreage."
+    }
+   ]
+  },
+  {
+   "id": "compare",
+   "lines": [
+    {
+     "cap": "Side by side, the comparison shows where diligence money should go first.",
+     "say": "Side by side, the comparison shows where diligence money should go first."
+    },
+    {
+     "cap": "All three need a will-serve letter, capacity confirmation, and an absorption study before any lot economics can be scored.",
+     "say": "All three need a will-serve letter, capacity confirmation, and an absorption study before any lot economics can be scored."
+    },
+    {
+     "cap": "Each needs title and survey work to confirm legal access, and parcel 57301 needs its acreage settled.",
+     "say": "Each needs title and survey work to confirm legal access, and parcel five, seven, three, zero, one needs its acreage settled."
+    }
+   ]
+  },
+  {
+   "id": "memo",
+   "lines": [
+    {
+     "cap": "Finally, the decision memo carries the same score, the same evidence labels, and the open questions.",
+     "say": "Finally, the decision memo carries the same score, the same evidence labels, and the open questions."
+    },
+    {
+     "cap": "It closes with next steps for the acquisition team: will-serve letters, wastewater scoping, access and acreage, and an absorption study before any offer.",
+     "say": "It closes with next steps for the acquisition team. Will-serve letters, wastewater scoping, access and acreage, and an absorption study before any offer."
+    }
+   ]
+  },
+  {
+   "id": "close",
+   "lines": [
+    {
+     "cap": "Acre AI: find the targets, understand the constraints early, and spend diligence money where it counts.",
+     "say": "Acre AI. Find the targets, understand the constraints early, and spend diligence money where it counts."
+    }
+   ]
+  }
+ ]
+}

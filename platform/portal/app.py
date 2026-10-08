@@ -151,8 +151,8 @@ class Headers(BaseHTTPMiddleware):
 # styles inline too, because the page and the memo set them in markup and
 # MapLibre's basemap and glyphs need their hosts named.
 CSP = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
-       "font-src 'self' data:; img-src 'self' data: blob: https://*.basemaps.cartocdn.com; "
-       "connect-src 'self' https://*.basemaps.cartocdn.com; worker-src 'self' blob:; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'")
+       "font-src 'self' data:; img-src 'self' data: blob: https://basemap.nationalmap.gov; "
+       "connect-src 'self' https://basemap.nationalmap.gov; worker-src 'self' blob:; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'")
 
 
 app.add_middleware(Headers)
@@ -4048,6 +4048,9 @@ async def report_create(request: Request):
     if project and project.get("target_json") and not d.get("use"):
         target = db.loads(project["target_json"]) or target
     out = site_payload(county, apn, target, u["workspace_id"])
+    # Written from a develop-and-sell-lots search: the memo leads with that score (readiness beside it).
+    if d.get("strategy") == sts.STRATEGY and (out.get("strategy_scores") or {}).get(sts.STRATEGY, {}).get("score") is not None:
+        out["strategy_context"] = sts.STRATEGY
     rank = d.get("rank"); top_pct = d.get("top_pct"); funnel = d.get("funnel")
     html = memo_mod.html(out, u["workspace"], author=u.get("name") or u.get("email"), project=project, rank=rank, top_pct=top_pct, funnel=funnel)
     token = secrets.token_urlsafe(12)
@@ -4058,6 +4061,8 @@ async def report_create(request: Request):
     with open(path[:-5] + ".md", "w", encoding="utf-8") as fh:               # the markdown twin, scored against the SAME target as the HTML
         fh.write(memo_mod.markdown(out, u["workspace"]))
     title = f"{out['county']} County {apn} — {out['verdict']} {out['readiness'] or '—'}/100"
+    if out.get("strategy_context"):
+        title = f"{out['county']} County {apn} — develop and sell lots {out['strategy_scores'][sts.STRATEGY]['score']:.1f}/100"
     rid = x("insert into reports (workspace_id, site_id, county, apn, token, created_by, created, path, title, kind) values (?,?,?,?,?,?,?,?,?,'site')",
             (u["workspace_id"], site_id, out["county"], apn, token, u["id"], now(), path, title))
     apply_share(rid, d)

@@ -589,7 +589,13 @@ def measure(county: str, apn: str, rec: dict | None = None, root: str | None = N
     if not o or not o.get("rings"):
         return None
     hit = cached(county, apn, root)
-    if hit and hit.get("complete"):
+    # A complete measurement is kept. An incomplete one is asked again on the next
+    # look when a SERVICE did not answer (that can change in a minute), but when the
+    # only gaps are layers this host does not hold at all (the wetlands inventory, a
+    # county's grid or road cache) asking again cannot help, and on a large ranch it
+    # costs minutes of FEMA, 3DEP and RRC reads on every look; that measurement is
+    # reused for the day it was taken, still listing what it did not measure.
+    if hit and (hit.get("complete") or (hit.get("measured") == time.strftime("%Y-%m-%d") and host_absent_only(hit))):
         return hit
     rings = o["rings"]
     x0, y0, x1, y1 = outline.bbox(rings)
@@ -606,13 +612,22 @@ def measure(county: str, apn: str, rec: dict | None = None, root: str | None = N
         return g
     g["county"] = county; g["apn"] = apn; g["measured"] = time.strftime("%Y-%m-%d"); g["outline_fetched"] = o.get("fetched")
     g["complete"] = not g["unmeasured"]
-    if g["complete"]:
+    if g["complete"] or host_absent_only(g):
         p = paths(county, apn, root)
         os.makedirs(os.path.dirname(p), exist_ok=True)
         with open(p + ".tmp", "w", encoding="utf-8") as fh:
             json.dump(g, fh)
         os.replace(p + ".tmp", p)
     return g
+
+
+HOST_ABSENT = ("not on this host", "no grid cache", "no road cache")
+
+
+def host_absent_only(g: dict) -> bool:
+    """True when every unmeasured layer is one this host does not hold (pure)."""
+    u = g.get("unmeasured") or []
+    return bool(u) and all(any(k in x for k in HOST_ABSENT) for x in u)
 
 
 # --------------------------------------------------------------------- words --

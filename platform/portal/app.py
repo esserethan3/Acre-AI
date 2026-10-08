@@ -55,6 +55,7 @@ import diligence                                                          # noqa
 import encumbrances                                                       # noqa: E402
 import landrecords                                                        # noqa: E402
 import instruments                                                        # noqa: E402
+import waterdesk                                                          # noqa: E402
 import changes                                                            # noqa: E402
 import offers                                                             # noqa: E402
 import research                                                           # noqa: E402
@@ -3262,6 +3263,30 @@ def records_wells_fetch(request: Request, county: str, apn: str, radius: float =
         th = threading.Thread(target=_warm, args=(k[0], apn, max(0.0, min(radius, 5.0))), daemon=True)
         _RECORDS_WARM[k] = th; th.start()
     return {"fetching": True}
+
+
+@app.get("/api/records/tract/{county}/{apn}/water")
+def records_water(request: Request, county: str, apn: str, radius: float = 2.0):
+    """The water desk: the supply wells drillers reported around the tract, what they found, and the
+    water available to it — provider, aquifer, regional plan, conditions now — from the site's own lines."""
+    u = current(request)
+    rec = _rec_tract(county, apn)
+    key = ("water", rec["parcel.county"], apn, max(0.25, min(radius, 5.0)))
+    hit = _RECORDS_ZONES.get(key)
+    if hit and time.time() - hit[0] < 600:
+        return hit[1]
+    try:
+        w = waterdesk.water_wells(rec["parcel.county"], apn, key[3])
+    except RuntimeError as e:
+        w = {"wells": [], "summary": None, "why": str(e)}
+    try:
+        lines = site_payload(county, apn, target_from(u["workspace"], {"use": "residential"}), u["workspace_id"]).get("lines") or {}
+    except HTTPException:
+        lines = {}
+    t = landrecords.tract(rec["parcel.county"], apn) or {}
+    out = {**w, "availability": waterdesk.availability(lines, rec), "tract_rings": t.get("rings")}
+    _RECORDS_ZONES[key] = (time.time(), out)
+    return out
 
 
 @app.get("/api/records/tract/{county}/{apn}/notes")

@@ -8,6 +8,7 @@ each one, the analysis, the pay zones and wells, and the runsheet.
 Code:
 
 - `platform/portal/landrecords.py`: surveys, parcels, wells, permits and pay zones.
+- `platform/portal/waterdesk.py`: water wells and water availability (the Water tab).
 - `platform/portal/instruments.py`: instruments, matching, reading, analysis and the runsheet.
 - `platform/portal/records_sample.py`: the sample instrument set.
 - `platform/portal/static/records.js` and `records.css`: the views.
@@ -94,6 +95,60 @@ The roll's legal text is parsed on the server and never served.
   non-certified copy rate (up to $1.00 a page, Local Government Code
   §§118.011, 118.0145). It is saved as a draft (`copy_requests`). Nothing is
   ordered, paid or sent from the portal.
+
+## Water: water wells and water availability
+
+Each tract has a **Water** tab.
+
+**Water wells.** These come from TWDB's Submitted Drillers' Reports.
+
+- **Locations:** the TWDB WellReports map service, asked once per tract and
+  cached. It gives use, completion date, borehole depth, the injurious-water
+  flag and whether a plugging report exists. Owner name and address fields are
+  never requested.
+- **Detail:** the SDR full download (`data/water/sdr_tech/`). It gives:
+  - the depth to water measured while the well was made;
+  - the yield and the kind of test behind it;
+  - the water-bearing strata, in the driller's own words.
+
+Only supply wells are shown: domestic, irrigation, stock, public supply,
+industrial and rig supply. Soil borings, monitor wells and test holes are
+counted apart.
+
+**Water availability.** These are the site page's own water lines, grouped by
+a buyer's four questions:
+
+- **Who serves it:** the water system, CCN release screening, wastewater
+  capacity, public water sources and source-water protection.
+- **What the aquifer allows:** modeled available groundwater, desired future
+  conditions, aquifer condition, pumpage, recoverable storage, brackish
+  evidence, aquifer geology and the groundwater model.
+- **What the region plans:** the state water plan, the planning area and
+  county water use.
+- **Conditions now:** drought, the nearest reservoir, springs, the stream
+  gauge, rainfall and evaporation.
+
+Each line keeps its own caveats. None of it is a will-serve letter, a permit or
+water allocated to the tract.
+
+**What a report is and is not.** A driller's report is evidence that somebody
+drilled there for that use on that date.
+
+- The water level was taken while the well was being made; it is not today's
+  level.
+- A test yield is not a sustained rate, and most yields are the driller's
+  estimate.
+- The digitised record starts around 2000, so a blank is silence, not proof of
+  no water.
+
+For the Comal tract in the film (780802000100, 1,515 acres), within 2 miles:
+
+- 177 supply wells, 8 of them on the tract;
+- water found at a median 370 ft, in wells drilled to a median 820 ft;
+- a median reported yield of 13 gpm, mostly estimates;
+- SJWTX's water CCN covers 100% of the tract;
+- Comal County's modeled available groundwater is 43,088 acre-ft/yr from the
+  Trinity.
 
 ## Pay zones
 

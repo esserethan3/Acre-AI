@@ -14,8 +14,8 @@
      "say": "We screened every tract of five hundred acres or more in all two hundred fifty-four Texas counties, over ninety-two thousand of them, for developing and selling lots."
     },
     {
-     "cap": "This walkthrough covers the whole desk: the statewide screen, then the land records behind a tract, its instruments and its wells.",
-     "say": "This walkthrough covers the whole desk. The statewide screen, then the land records behind a tract, its instruments, and its wells."
+     "cap": "This walkthrough covers the whole desk: the statewide screen, then the land records behind a tract, its water, its instruments and its wells.",
+     "say": "This walkthrough covers the whole desk. The statewide screen, then the land records behind a tract, its water, its instruments, and its wells."
     }
    ]
   },
@@ -185,9 +185,43 @@
    ]
   },
   {
-   "id": "adv",
+   "id": "water",
    "section": [
     "06",
+    "Water",
+    "Water wells and water availability"
+   ],
+   "lines": [
+    {
+     "cap": "Water decides what Hill Country land can become, so every tract gets a water desk: the wells drilled around it, and the water available to it.",
+     "say": "Water decides what Hill Country land can become, so every tract gets a water desk. The wells drilled around it, and the water available to it."
+    },
+    {
+     "cap": "Back on our Comal ranch tract, the state's drillers' reports hold 177 water supply wells within two miles, eight of them on the tract itself.",
+     "say": "Back on our Comal ranch tract, the state's drillers' reports hold one hundred seventy-seven water supply wells within two miles, eight of them on the tract itself."
+    },
+    {
+     "cap": "Drillers found water at a median 370 feet, in wells about 820 feet deep, reporting yields around 13 gallons a minute, mostly their own estimates. Where they name the water-bearing rock, it's the Trinity, the Glen Rose or the Cow Creek.",
+     "say": "Drillers found water at a median three hundred seventy feet, in wells about eight hundred twenty feet deep, reporting yields around thirteen gallons a minute, mostly their own estimates. Where they name the water-bearing rock, it's the Trinity, the Glen Rose, or the Cow Creek."
+    },
+    {
+     "cap": "Each report shows the depth to water, the yield test and the water-bearing strata, so you can see what a new well is likely to find before you drill.",
+     "say": "Each report shows the depth to water, the yield test, and the water-bearing strata, so you can see what a new well is likely to find before you drill."
+    },
+    {
+     "cap": "For availability, SJWTX's water service area covers the whole tract. Behind it sit the county's modeled available groundwater, about 43,000 acre-feet a year from the Trinity, the aquifer's trend, pumping and the latest drought map.",
+     "say": "For availability, S J W T X's water service area covers the whole tract. Behind it sit the county's modeled available groundwater, about forty-three thousand acre-feet a year from the Trinity, the aquifer's trend, pumping, and the latest drought map."
+    },
+    {
+     "cap": "And the state water plan sets Comal County's projected demand against its existing supply, so the team knows what to ask the utility and the groundwater district.",
+     "say": "And the state water plan sets Comal County's projected demand against its existing supply, so the team knows what to ask the utility and the groundwater district."
+    }
+   ]
+  },
+  {
+   "id": "adv",
+   "section": [
+    "07",
     "Advanced search",
     "Survey · parcel · parties · recording · oil and gas"
    ],
@@ -213,7 +247,7 @@
   {
    "id": "tract",
    "section": [
-    "07",
+    "08",
     "Matched tract",
     "Section 13, Block 41 T1S · A-334 · Midland County"
    ],
@@ -235,7 +269,7 @@
   {
    "id": "docs",
    "section": [
-    "08",
+    "09",
     "Parcel documents",
     "Every instrument, labelled by how it matched"
    ],
@@ -262,7 +296,7 @@
   {
    "id": "preview",
    "section": [
-    "09",
+    "10",
     "Preview and machine reading",
     "Read by software, checked by a person"
    ],
@@ -289,7 +323,7 @@
   {
    "id": "analysis",
    "section": [
-    "10",
+    "11",
     "Analysis",
     "Chain of title, leases and flags"
    ],
@@ -316,7 +350,7 @@
   {
    "id": "zones",
    "section": [
-    "11",
+    "12",
     "Pay zones and wells",
     "What the wells on and around the tract were completed in"
    ],
@@ -343,7 +377,7 @@
   {
    "id": "runsheet",
    "section": [
-    "12",
+    "13",
     "Runsheet",
     "A working list for a landman or an attorney"
    ],
@@ -363,8 +397,8 @@
    "id": "close",
    "lines": [
     {
-     "cap": "Acre AI: find the land, read the records, and know what you're buying, from the Hill Country to the Permian.",
-     "say": "Acre AI. Find the land, read the records, and know what you're buying, from the Hill Country to the Permian."
+     "cap": "Acre AI: find the land, know its water, read the records, and know what you're buying, from the Hill Country to the Permian.",
+     "say": "Acre AI. Find the land, know its water, read the records, and know what you're buying, from the Hill Country to the Permian."
     }
    ]
   }

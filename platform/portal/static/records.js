@@ -13,7 +13,7 @@ const KIND_LABEL = {conveyance: 'Conveyance', lease: 'Lease', release: 'Release'
 const STATE_COL = {active: '#2fbf71', permitted: '#f2b33d', 'plugged or dry': '#9aa3ab', other: '#c9ced3'};
 const mlab = m => m ? `<span class="mlab ${esc(m.split(' ')[0])}">${esc(m)}</span>` : '';
 const src = (k, t) => `<span class="rec-src ${k}">${esc(t || k)}</span>`;
-const nameCase = s => String(s || '').split(' ').map(w => /^(LLC|LP|T&P|RR|II|III)[,.]?$/.test(w) ? w : /^(OF|AND|THE)$/.test(w) ? w.toLowerCase() : w.charAt(0) + w.slice(1).toLowerCase()).join(' ');
+const nameCase = s => String(s || '').split(' ').map(w => /^(LLC|LP|T&P|RR|II|III)[,.]?$/.test(w) || !/[AEIOUY]/i.test(w) ? w : /^(OF|AND|THE)$/.test(w) ? w.toLowerCase() : w.charAt(0) + w.slice(1).toLowerCase()).join(' ');   // a word with no vowel is an acronym: SJWTX, WSC
 const parties = r => `<span class="parties">${esc((r.grantors || []).map(nameCase).join('; ') || '—')}<span class="arr">→</span>${esc((r.grantees || []).map(nameCase).join('; ') || '—')}</span>`;
 let RECMAP = null;
 
@@ -201,13 +201,67 @@ function recDocTable(rows, o = {}) {
     </tbody></table></div>`;
 }
 
+/* ------------------------------------------------------------------ water --- */
+const USE_COL = {'Domestic': '#5ec8f2', 'Irrigation': '#3f8cff', 'Public Supply': '#c58cff', 'Stock': '#7fe0b0', 'Industrial': '#f2b33d', 'Rig Supply': '#e0574c', 'Fracking Supply': '#ff8a80'};
+async function recWater(h, county, apn, body) {
+  body.innerHTML = '<p class="mute">Reading the drillers’ reports and the water records…</p>';
+  const z = await api(`${recPath(county, apn)}/water?radius=2`);
+  const s = z.summary || {}, a = z.availability || {groups: []}, pv = {...(a.provider || {})};
+  ['water_ccn', 'sewer_ccn'].forEach(k => { if (/^(NONE|NULL)?$/i.test(String(pv[k] || '').trim())) pv[k] = null; });
+  const pct = v => v == null ? '' : ` · ${Math.round(v * 100)}% of the tract`;
+  const ft = v => v == null ? '—' : `${fmt(v)} ft`;
+  const uses = Object.entries(s.by_use || {}).sort((x, y) => y[1] - x[1]);
+  body.innerHTML = `<div class="tiles" id="wtTiles" style="grid-template-columns:repeat(6,1fr)">
+      <div class="tile"><span class="small mute">Water provider ${src('cad', 'PUC CCN')}</span><b style="font-size:16px;line-height:1.3">${esc(pv.water_ccn ? nameCase(pv.water_ccn) : 'No water CCN')}</b><span class="small mute">${pv.water_ccn ? pct(pv.water_ccn_share).slice(3) : 'a well, or a provider to ask'}</span></div>
+      <div class="tile"><span class="small mute">Sewer provider ${src('cad', 'PUC CCN')}</span><b style="font-size:16px;line-height:1.3">${esc(pv.sewer_ccn ? nameCase(pv.sewer_ccn) : 'No sewer CCN')}</b><span class="small mute">${pv.sewer_ccn ? pct(pv.sewer_ccn_share).slice(3) : 'septic or a package plant'}</span></div>
+      <div class="tile"><span class="small mute">Supply wells within ${z.radius_mi} mi ${src('glo', 'TWDB')}</span><b>${fmt(s.supply_wells)}</b><span class="small mute">${fmt(s.on_tract)} on the tract</span></div>
+      <div class="tile"><span class="small mute">Water found at (median)</span><b>${ft(s.median_level_ft)}</b><span class="small mute">below surface, while drilling · ${fmt(s.with_level)} reports</span></div>
+      <div class="tile"><span class="small mute">Well depth (median)</span><b>${ft(s.median_depth_ft)}</b><span class="small mute">${s.first_year ? `drilled ${s.first_year}–${s.last_year}` : ''}</span></div>
+      <div class="tile"><span class="small mute">Yield reported (median)</span><b>${s.median_yield_gpm == null ? '—' : fmt(s.median_yield_gpm, s.median_yield_gpm < 10 ? 1 : 0) + ' gpm'}</b><span class="small mute">${fmt(s.with_yield)} tests · ${fmt(s.pump_tests)} pumping tests</span></div></div>
+    <div class="rec-split"><div><div id="wtMap" class="rec-map short"></div>
+      <div class="small mute" id="wtLegend" style="margin-top:6px">${uses.map(([u, n]) => `<span class="dot" style="background:${USE_COL[u] || '#c9ced3'}"></span>${esc(u)} ${n} `).join(' ')} <span class="dot" style="background:#4fd1c5;margin-left:8px"></span>tract · ${fmt(s.other_holes_n)} soil borings, monitor and test holes left out</div>
+      <div class="card" id="wtChart" style="margin-top:12px"><div class="row"><h2 style="margin:0">What drillers found</h2><span class="right small mute">depth to water while drilling, by year · dot size is the yield reported</span></div>${wtChart(z.wells || [])}</div></div>
+      <div class="grid" style="gap:12px" id="wtAvail"><div class="row"><h2 style="margin:0">Water availability</h2><span class="right small mute">${esc(a.note || '')}</span></div>
+        ${a.groups.map(g => `<div class="card wt-group" data-g="${esc(g.key)}"><div class="row"><div class="up">${esc(g.title)}</div><span class="right">${src('glo', g.source)}</span></div>
+          ${g.items.map(i => `<details class="wt-item"><summary>${esc(i.head.length > 200 ? i.head.slice(0, 196).replace(/\s+\S*$/, '') + ' …' : i.head)}</summary><div class="small" style="margin-top:6px">${esc(i.text)}</div></details>`).join('')}</div>`).join('') || '<div class="card mute">No water lines are written for this parcel yet.</div>'}</div></div>
+    <div class="card" id="wtWells" style="margin-top:14px"><div class="row"><h2 style="margin:0">Water wells on and around the tract (${fmt((z.wells || []).length)})</h2><span class="right">${src('glo', 'TWDB SDR')}</span></div>
+      <div class="tbl" style="max-height:440px;overflow:auto;margin-top:8px"><table><thead><tr><th>Report</th><th>Use</th><th>Completed</th><th class="n">Depth</th><th class="n">Water level</th><th class="n">Yield</th><th>Water-bearing strata</th><th class="n">Distance</th></tr></thead><tbody>
+      ${(z.wells || []).slice(0, 120).map(w => `<tr><td class="mono small">${esc(w.report)}</td><td class="small"><span class="dot" style="background:${USE_COL[w.use] || '#c9ced3'}"></span>${esc(w.use)}${w.plugged ? ' <span class="mute">(plugged)</span>' : ''}</td><td class="mono small" style="white-space:nowrap">${esc(w.completed || '—')}</td>
+        <td class="n">${ft(w.depth_ft)}</td><td class="n">${w.level_ft == null ? '—' : fmt(w.level_ft) + ' ft'}</td><td class="n small">${w.yield_gpm == null ? '—' : fmt(w.yield_gpm, w.yield_gpm < 10 ? 1 : 0) + ' gpm'}${w.test ? `<br><span class="mute">${esc(w.test.toLowerCase())}</span>` : ''}</td>
+        <td class="small">${esc(w.strata || '—')}</td><td class="n small">${w.on_tract ? '<b>on the tract</b>' : fmt(w.dist_mi, 1) + ' mi'}</td></tr>`).join('')}</tbody></table></div>
+      <p class="small mute" id="wtBasis" style="margin-bottom:0"><b>What backs this view.</b> ${esc(z.basis || z.why || '')} Source: ${esc(z.source || '')}.</p></div>`;
+  const rings = z.tract_rings || ((h.surveys || [])[0] || {}).rings;
+  if (!rings) return;
+  const m = await recMap('wtMap', recBounds(rings));
+  m.fitBounds(recBounds(rings), {padding: 90, duration: 0});
+  recFill(m, 'tract', {type: 'Feature', geometry: recRings(rings)}, '#4fd1c5', 0.14);
+  m.addSource('ww', {type: 'geojson', data: {type: 'FeatureCollection', features: (z.wells || []).map(w => ({type: 'Feature', geometry: {type: 'Point', coordinates: [w.lon, w.lat]}, properties: {c: USE_COL[w.use] || '#c9ced3', on: w.on_tract ? 1 : 0}}))}});
+  m.addLayer({id: 'ww', type: 'circle', source: 'ww', paint: {'circle-radius': ['case', ['==', ['get', 'on'], 1], 6, 4], 'circle-color': ['get', 'c'], 'circle-stroke-color': '#0b1218', 'circle-stroke-width': 1.2}});
+}
+
+function wtChart(wells) {
+  const pts = wells.filter(w => w.level_ft != null && w.completed);
+  if (!pts.length) return '<p class="mute small">No report around the tract records a depth to water.</p>';
+  const W = 640, H = 230, L = 52, R = 14, T = 12, B = 30;
+  const ys = pts.map(w => +w.completed.slice(0, 4) + (+w.completed.slice(5, 7) - 1) / 12);
+  const x0 = Math.floor(Math.min(...ys) / 5) * 5, x1 = Math.ceil((Math.max(...ys) + 0.01) / 5) * 5;
+  const lv = pts.map(w => w.level_ft); const top = Math.max(50, Math.ceil(Math.max(...lv) / 100) * 100);
+  const X = y => L + (y - x0) / (x1 - x0) * (W - L - R), Y = v => T + v / top * (H - T - B);
+  const ticks = [0, top / 4, top / 2, 3 * top / 4, top];
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="depth to water by year">
+    ${ticks.map(v => `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line2)"/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end" font-size="10" fill="var(--mute)">${fmt(v)} ft</text>`).join('')}
+    ${Array.from({length: (x1 - x0) / 5 + 1}, (_, i) => x0 + i * 5).map(y => `<text x="${X(y)}" y="${H - 8}" text-anchor="middle" font-size="10" fill="var(--mute)">${y}</text>`).join('')}
+    ${pts.map((w, i) => `<circle cx="${X(ys[i]).toFixed(1)}" cy="${Y(w.level_ft).toFixed(1)}" r="${(2.5 + Math.min(7, Math.sqrt(w.yield_gpm || 0) / 1.6)).toFixed(1)}" fill="${USE_COL[w.use] || '#c9ced3'}" fill-opacity=".75" stroke="var(--panel)" stroke-width=".8"><title>${esc(w.report)} · ${esc(w.use)} · ${fmt(w.level_ft)} ft · ${w.yield_gpm == null ? 'no yield' : fmt(w.yield_gpm) + ' gpm'}</title></circle>`).join('')}
+  </svg>`;
+}
+
 /* ------------------------------------------------------------------ tract --- */
 async function recTract(county, apn, tab = 'overview') {
   const v = $('#view');
   const h = await api(recPath(county, apn) + recQS(county, apn));
   const s0 = (h.surveys || [])[0];
   const w = h.wells || {};
-  const TABS = [['overview', 'Overview'], ['documents', `Documents<span class="ct">${h.documents}</span>`], ['analysis', 'Analysis'], ['zones', 'Pay zones &amp; wells'], ['runsheet', 'Runsheet']];
+  const TABS = [['overview', 'Overview'], ['water', 'Water'], ['documents', `Documents<span class="ct">${h.documents}</span>`], ['analysis', 'Analysis'], ['zones', 'Pay zones &amp; wells'], ['runsheet', 'Runsheet']];
   v.innerHTML = recHeader(`Matched tract · ${h.county} County`, `${esc(h.survey_label || 'Account ' + apn)}`,
       `Account <span class="mono">${esc(apn)}</span> · ${fmt(h.acres, 1)} acres${h.dsl_score != null ? ` · develop-and-sell-lots score <b>${fmt(h.dsl_score, 1)}</b>` : ''} · ${fmt(w.on_tract)} well${w.on_tract === 1 ? '' : 's'} on the tract ${src('rrc', 'RRC')}`,
       `<a class="ul" href="${siteHash(h.county, apn)}">Site page →</a>`) +
@@ -215,6 +269,7 @@ async function recTract(county, apn, tab = 'overview') {
     `<nav class="rec-tabs">${TABS.map(([k, t]) => `<a href="${recHash(county, apn, k)}" class="${k === tab ? 'on' : ''}">${t}</a>`).join('')}</nav><div id="rcBody"></div>`;
   if ($('#rcSampleOff')) $('#rcSampleOff').onclick = e => { e.preventDefault(); delete REC.sample[recKey(county, apn)]; store.set('rec.sample', REC.sample); route(); };
   const body = $('#rcBody');
+  if (tab === 'water') return recWater(h, county, apn, body);
   if (tab === 'documents') return recDocuments(h, county, apn, body);
   if (tab === 'analysis') return recAnalysis(h, county, apn, body);
   if (tab === 'zones') return recZones(h, county, apn, body);

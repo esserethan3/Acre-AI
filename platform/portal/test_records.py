@@ -19,6 +19,7 @@ os.environ.setdefault("ACRE_RECORDS", tempfile.mkdtemp(prefix="acre-records-"))
 import landrecords as L                                             # noqa: E402
 import instruments as I                                             # noqa: E402
 import records_sample as RS                                         # noqa: E402
+import waterdesk as WD                                              # noqa: E402
 
 FAILS = []
 
@@ -133,6 +134,38 @@ an = {"instruments": [{"no": 1, "id": "S01", "type": "Warranty deed", "dated": "
       "counts": {"documents": 1, "first_year": "1974", "last_year": "1974"}, "surveys": [], "source": "sample"}
 csvt = I.runsheet_csv("Midland", "x", an, {"S01": "=HYPERLINK(\"http://x\")"})
 check("runsheet CSV: a formula in a note is quoted", "'=HYPERLINK" in csvt and "SAMPLE INSTRUMENTS" in csvt, csvt[-200:])
+
+# ---- the water desk: what a driller's report says, and what it does not
+check("water: the latest level on a report", WD._level({"levels": [{"ft": 120.0, "date": "2006-01-01"}, {"ft": 141.0, "date": "2008-02-20"}]}) == (141.0, "2008-02-20"))
+check("water: a banded yield is its midpoint, and never a pumping test", WD._yield({"tests": [{"type": "Pump", "form": "range", "gpm_low": 10.0, "gpm_high": 20.0}]}) == (15.0, "Pump", False))
+check("water: an exact pumping test is marked as one", WD._yield({"tests": [{"type": "Pump", "form": "number", "gpm": 40.0}]}) == (40.0, "Pump", True))
+check("water: strata keep the driller's own word", WD._strata({"strata": [{"top_ft": 843.0, "bottom_ft": 943.0, "water": "Trinity"}]}) == '843–943 ft "Trinity"')
+_q, _d = WD._query, WD._detail
+_t = L.tract
+try:
+    L.tract = lambda c, a: {"county": c, "apn": a, "lon": -98.0, "lat": 30.0, "acres": 640.0, "_legal": "",
+                            "rings": [[[-98.005, 29.995], [-97.995, 29.995], [-97.995, 30.005], [-98.005, 30.005], [-98.005, 29.995]]]}
+    WD._query = lambda bbox: [
+        {"WellReportTrackingNumber": "1", "ProposedUse": "Domestic", "LatitudeDD": 30.0, "LongitudeDD": -98.0, "BoreholeDepthFt": 800.0, "DateOfWellCompletion": 1199145600000},
+        {"WellReportTrackingNumber": "2", "ProposedUse": "Irrigation", "LatitudeDD": 30.01, "LongitudeDD": -98.0, "BoreholeDepthFt": 900.0, "PluggingReportTrackingNumber": "P9"},
+        {"WellReportTrackingNumber": "3", "ProposedUse": "Environmental Soil Boring", "LatitudeDD": 30.0, "LongitudeDD": -98.001, "BoreholeDepthFt": 20.0},
+        {"WellReportTrackingNumber": "4", "ProposedUse": "Domestic", "LatitudeDD": 30.2, "LongitudeDD": -98.0, "BoreholeDepthFt": 500.0}]
+    WD._detail = lambda tn, lat, lon, county: {"1": {"levels": [{"ft": 370.0, "date": "2008-01-01"}], "tests": [{"type": "Estimated", "form": "number", "gpm": 12.0}]}}.get(tn)
+    ww = WD.water_wells("Comal", "x", 2.0)
+    sm = ww["summary"]
+    check("water: supply wells only, a soil boring counted apart", sm["supply_wells"] == 2 and sm["other_holes"] == {"Environmental Soil Boring": 1}, sm)
+    check("water: a well beyond the radius is left out", all(w["report"] != "4" for w in ww["wells"]))
+    check("water: on the tract, plugged, level and yield carried", [(w["report"], w["on_tract"], w["plugged"]) for w in ww["wells"]] == [("1", True, False), ("2", False, True)]
+          and sm["median_level_ft"] == 370.0 and sm["median_yield_gpm"] == 12.0, (ww["wells"], sm))
+    check("water: the basis says a blank is silence", "silence" in ww["basis"])
+finally:
+    WD._query, WD._detail, L.tract = _q, _d, _t
+av = WD.availability({"water_system": "water system: inside X — a mapped area, not a will-serve letter", "drought": "drought (week of 2026-09-08): D1 over half the county",
+                      "groundwater_planning": "modeled available groundwater: Trinity 43,088 acre-ft/yr — not an allocation"}, {"parcel.water_ccn": "SJWTX INC", "parcel.water_ccn_share": 1.0})
+check("water availability: grouped in the buyer's order", [g["key"] for g in av["groups"]] == ["service", "groundwater", "now"], [g["key"] for g in av["groups"]])
+check("water availability: a card heads with the claim and keeps the caveat whole", av["groups"][0]["items"][0]["head"] == "water system: inside X"
+      and "not a will-serve letter" in av["groups"][0]["items"][0]["text"], av["groups"][0]["items"][0])
+check("water availability: the provider comes from the parcel's CCN", av["provider"]["water_ccn"] == "SJWTX INC")
 
 # ---- the reader, where tesseract is installed
 if shutil.which("tesseract"):

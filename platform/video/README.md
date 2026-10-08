@@ -37,8 +37,8 @@ ACRE_VIDEO_AUDIO=/tmp/sw_audio python3 assemble.py take out acre-ai-texas-hill-c
 
 ## The land records film (2026-10-08)
 
-`landrecords/` keeps the statewide film's scenes and adds twelve numbered
-sections in the style of the land-desk design mockup. Each section opens on a
+`landrecords/` keeps the statewide film's scenes and adds numbered sections
+(13 in all, Water among them) in the style of the land-desk design mockup. Each section opens on a
 lower-third title with a red rule, and a corner tag says what is on screen:
 live public data, live RRC permits, or the sample instrument set. The film is
 recorded in the portal's dark theme.
@@ -46,6 +46,8 @@ recorded in the portal's dark theme.
 The sections, after the statewide and Hill Country scenes:
 
 - Land: Travis A-218 and the 1,012-acre tract.
+- Water: the Comal ranch tract's water wells, what drillers found there, and
+  its water availability.
 - Advanced search, the matched tract, parcel documents, preview and machine
   reading, analysis, pay zones and wells, and the runsheet: all on Midland
   Section 13, Block 41 T1S, A-334.

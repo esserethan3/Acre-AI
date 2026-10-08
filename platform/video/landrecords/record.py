@@ -88,15 +88,15 @@ TITLE = """<div class="k">ACRE <span>AI</span></div><div class="rule" style="mar
 <div class="fine">Screening results from the current scoring model (dsl-2), not an appraisal, a feasibility study or an approval. Software reading is not legal advice or a title opinion.</div>"""
 END = """<div class="k">ACRE <span>AI</span></div><div class="rule" style="margin-top:28px"></div>
 <h1>Next: each county's clerk records, loaded and matched.</h1>
-<p>Live today: the statewide screen, original surveys, parcels, and Railroad Commission wells and permits. The Midland instruments shown are a labelled sample set until that county's records are loaded.</p>
+<p>Live today: the statewide screen, original surveys, parcels, TWDB water wells and water availability, and Railroad Commission wells and permits. The Midland instruments shown are a labelled sample set until that county's records are loaded.</p>
 <div class="fine">Screening results: the financial value is a placeholder until lot economics are tested, and lot tests are indicative. Software reading is not a title opinion.</div>
-<div class="fine" style="margin-top:8px">Data: TxGIO StratMap parcels · parcel data © Loveland Technologies, regrid.com (Burnet) · Railroad Commission of Texas (surveys, wells, permits) · Texas GLO surveys · FEMA NFHL · USGS 3DEP · PUC CCN · USDA SSURGO · TxDOT · Census LODES · imagery and basemap USGS The National Map</div>"""
+<div class="fine" style="margin-top:8px">Data: TxGIO StratMap parcels · parcel data © Loveland Technologies, regrid.com (Burnet) · Railroad Commission of Texas (surveys, wells, permits) · Texas GLO surveys · TWDB drillers' reports, GAM/MAG and State Water Plan · TCEQ · FEMA NFHL · USGS 3DEP · PUC CCN · USDA SSURGO · TxDOT · Census LODES · imagery and basemap USGS The National Map</div>"""
 
 P1, P2, P3 = ("Travis", "0456180304"), ("Comal", "780802000100"), ("Comal", "740151001800")
 M1 = ("Midland", "00004110.013.1000")
 LEAD_SEC = 3.6      # a numbered section opens on its title, before the first line
-SEC_HTML = '<div class="n">{n} / 12</div><h2>{t}</h2><div class="rule"></div><p>{p}</p>'
-TAGS = {"land": ("LIVE PUBLIC DATA · GLO · RRC · TxGIO", True), "adv": ("LIVE PUBLIC DATA · SAMPLE INSTRUMENTS", False), "tract": ("LIVE PUBLIC DATA · RAILROAD COMMISSION", True),
+SEC_HTML = '<div class="n">{n} / 13</div><h2>{t}</h2><div class="rule"></div><p>{p}</p>'
+TAGS = {"land": ("LIVE PUBLIC DATA · GLO · RRC · TxGIO", True), "water": ("LIVE PUBLIC DATA · TWDB · PUC · TCEQ", True), "adv": ("LIVE PUBLIC DATA · SAMPLE INSTRUMENTS", False), "tract": ("LIVE PUBLIC DATA · RAILROAD COMMISSION", True),
         "docs": ("SAMPLE INSTRUMENTS · FICTITIOUS PARTIES", False), "preview": ("SAMPLE DOCUMENT · FICTITIOUS PARTIES", False), "analysis": ("SAMPLE INSTRUMENTS · LIVE RRC WELLS", False),
         "zones": ("LIVE · RAILROAD COMMISSION PERMITS", True), "runsheet": ("SAMPLE INSTRUMENTS · FICTITIOUS PARTIES", False)}
 
@@ -269,6 +269,7 @@ async def main():
         await page.wait_for_selector("#rcParcels", timeout=180000); await page.wait_for_timeout(5000)
         for c, a in (P1, M1):
             await page.goto(f"{B}/#/records/tract/{c}/{a}"); await page.wait_for_selector("#ovAbs", timeout=180000); await page.wait_for_timeout(5000)
+        await page.goto(f"{B}/#/records/tract/{P2[0]}/{P2[1]}/water"); await page.wait_for_selector("#wtTiles", timeout=300000); await page.wait_for_timeout(6000)
         await page.evaluate("""Promise.all([
           fetch('/api/records/tract/Midland/00004110.013.1000/analysis?sample=1'), fetch('/api/records/tract/Midland/00004110.013.1000/doc/S08?sample=1'),
           fetch('/api/records/tract/Midland/00004110.013.1000/documents?sample=1'), fetch('/api/records/tract/Midland/00004110.013.1000/wells?radius=2'),
@@ -514,7 +515,9 @@ async def main():
                 await page.goto(B + "/" + h)
             else:
                 await page.evaluate(f"location.hash = {json.dumps(h)}")
-            await page.wait_for_selector(wait_sel, timeout=timeout); await zz(0.7)
+            await page.wait_for_selector(wait_sel, timeout=timeout)
+            await page.evaluate("(() => { const v = document.getElementById('view'); if (v) v.scrollTop = 0; document.scrollingElement.scrollTop = 0; })()")   # a long page before must not leave the next one scrolled
+            await zz(0.7)
             await page.evaluate("window.__rec.fade(false)"); await zz(0.45)
             await r.restore_cursor()
 
@@ -564,7 +567,65 @@ async def main():
             await r.shot("land_travis")
         await r.scene("land", land)
 
-        # ------------------------------------------------------------------ 06 advanced search
+        # ------------------------------------------------------------------ 06 water
+        async def water(cue):
+            await spa(f"#/records/tract/{P2[0]}/{P2[1]}/water", "#wtTiles")
+            await r.hl("document.querySelector('.rec-head')", 8)
+            await r.point(".rec-tabs a.on", 0.5, 0.5, 900)
+            await zz(0.8)
+            await r.hl("document.getElementById('wtMap')", 4)
+            await r.move(560, 560, 1300)
+            await r.shot("water_head")
+            await cue(1, 0.0)
+            await r.hl("document.querySelector('#wtTiles .tile:nth-child(3)')", 6)
+            await r.point("#wtTiles .tile:nth-child(3) b", 0.5, 0.5, 900)
+            await zz(1.4)
+            await r.hl("document.getElementById('wtMap')", 4)
+            await r.move(600, 560, 1200)
+            await zz(0.6)
+            await r.move(520, 600, 900)
+            await r.shot("water_wells")
+            await cue(2, 0.0)
+            for i in (4, 5, 6):
+                await r.hl(f"document.querySelector('#wtTiles .tile:nth-child({i})')", 6)
+                await r.point(f"#wtTiles .tile:nth-child({i}) b", 0.5, 0.5, 750)
+                await zz(1.5)
+            await r.unhl()
+            await r.scroll_el("document.getElementById('wtChart')", 120, 1100)
+            await r.hl("document.getElementById('wtChart')", 6)
+            await r.point("#wtChart svg", 0.45, 0.4, 1000)
+            await r.shot("water_found")
+            await cue(3, 0.0)
+            await r.unhl()
+            await r.scroll_el("document.getElementById('wtWells')", 80, 1300)
+            await r.hl("document.getElementById('wtWells')", 6)
+            await r.point("#wtWells tbody tr:nth-child(2) td:nth-child(5)", 0.5, 0.5, 900)
+            await zz(1.2)
+            await r.point("#wtWells tbody tr:nth-child(2) td:nth-child(6)", 0.5, 0.5, 700)
+            await zz(1.0)
+            await r.point("#wtWells tbody tr:nth-child(2) td:nth-child(7)", 0.4, 0.5, 700)
+            await r.shot("water_table")
+            await cue(4, 0.0)
+            await r.unhl()
+            await r.scroll_by(-6000, 1100)
+            await r.hl("document.querySelector('#wtTiles .tile:nth-child(1)')", 6)
+            await r.point("#wtTiles .tile:nth-child(1) b", 0.5, 0.5, 900)
+            await zz(1.0)
+            await r.hl("document.querySelector('.wt-group[data-g=\"groundwater\"]')", 6)
+            await r.scroll_el("document.querySelector('.wt-group[data-g=\"groundwater\"]')", 90, 1100)
+            await r.click(".wt-group[data-g='groundwater'] details:nth-of-type(1) summary", 0.3, 0.5, 900)
+            await zz(1.6)
+            await r.point(".wt-group[data-g='groundwater'] details:nth-of-type(3) summary", 0.3, 0.5, 900)
+            await r.shot("water_avail")
+            await cue(5, 0.0)
+            await r.unhl()
+            await r.scroll_el("document.querySelector('.wt-group[data-g=\"plan\"]')", 140, 1200)
+            await r.hl("document.querySelector('.wt-group[data-g=\"plan\"]')", 6)
+            await r.click(".wt-group[data-g='plan'] details:nth-of-type(1) summary", 0.3, 0.5, 900)
+            await r.shot("water_plan")
+        await r.scene("water", water)
+
+        # ------------------------------------------------------------------ 07 advanced search
         async def adv(cue):
             await spa("#/records/advanced", "#raForm")
             await r.hl("document.querySelector('.rec-adv')", 8)
@@ -581,12 +642,15 @@ async def main():
             await r.click("#ra_block", 0.4, 0.5, 700); await r.type("41 T1S", 0.8)
             await r.click("#ra_section", 0.4, 0.5, 600); await r.type("13", 0.4)
             await r.unhl()
+            await r.scroll_by(-4000, 700)
             await r.click("#ra_sample", 0.5, 0.5, 900)
             await r.click("#raForm button[type=submit]", 0.5, 0.5, 900)
             for _ in range(900):               # the portal's CSP refuses wait_for_function's eval; poll instead
                 if await page.evaluate("/match/.test(document.getElementById('raCount').textContent)"):
                     break
                 await asyncio.sleep(0.2)
+            else:
+                raise SystemExit("the advanced search never answered — the take is not usable")
             await zz(0.8)
             await r.hl("document.getElementById('raCount')", 8)
             await r.point("#raCount", 0.5, 0.5, 900)

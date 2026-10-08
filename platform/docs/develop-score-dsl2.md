@@ -128,9 +128,10 @@ property page and in the memo.
 - `weights`;
 - `band_formula`.
 
-The band is a confidence width: score ± 100 × (0.5 × weight of imputed
+The band is a heuristic uncertainty range: score ± 100 × (0.5 × weight of imputed
 sub-scores + 0.4 × Σ weight × (1 − confidence) + 0.25 × (1 − county spec
-confidence)). It is **not** a best/worst-case bound.
+confidence)). The coefficients are judgement, not fitted: it is **not** a
+statistically calibrated confidence interval and **not** a best/worst-case bound.
 
 Every evidence row is labelled one of:
 
@@ -138,6 +139,30 @@ Every evidence row is labelled one of:
 - estimated;
 - assumed;
 - unknown.
+
+## One acreage everywhere
+
+The acquisition acreage is the district's legal acreage where recorded, else
+the mapped polygon. `county_inventory.py --stamp-cad` writes it as
+`parcel.acquisition_acres` with its basis, beside `parcel.legal_acres` and
+`parcel.acres_discrepancy_pct`. The search's acreage terms
+(`criteria.ACRES`), the result rows, the property page and the memo read it,
+and a discrepancy of 10% or more is shown as material. The engine's net
+developable estimate is measured on the polygon and labelled as such, so it
+is never confused with the acreage being bought. No score depends on the
+acquisition acreage.
+
+## Financial: three states, never confused
+
+The financial line is always one of three states:
+
+- an **imputed placeholder** (25, insufficient evidence — not a finding);
+- a **supported finding** (which can be "does not pencil");
+- the **no-pro-forma heuristic**.
+
+`strategyscore.financial_status` decides which, and every surface prints its
+label. When the lot test is unsupported, the per-product verdicts are labelled
+"indicative only at the assumed absorption rate — not a finding".
 
 ## One number everywhere
 

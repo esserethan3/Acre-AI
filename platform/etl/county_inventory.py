@@ -29,6 +29,24 @@ listed as DISCREPANT and carried into the candidate set rather than decided by
 whichever number happened to be first. A parcel with no measure at all is
 UNRESOLVED and counted separately.
 
+ONE ACQUISITION ACREAGE (--stamp-cad). The same rule is stamped on the county
+file so the search, the property page and the memo read the acreage the
+inventory decided eligibility on, with the others beside it:
+
+    parcel.legal_acres                  the district's LEGAL_AREA from StratMap
+                                        (through the polygon pairing in
+                                        <county>_reconciliation.csv where the
+                                        two sources key the parcel differently)
+    parcel.acquisition_acres            the acreage a buyer is quoted: legal
+                                        acres where recorded, else the mapped
+                                        polygon (parcel.gross_acres)
+    parcel.acquisition_acres_basis      which of the two it is
+    parcel.acres_discrepancy_pct        |polygon - legal| / the larger, per
+                                        cent; 10 or more is shown as material
+
+The mapped polygon stays parcel.gross_acres and stays the engine's basis for
+NET DEVELOPABLE acres (ground that can be measured), so no score moves.
+
 Writes (committed, public values only):
     data/inventory/<county>_inventory.json   counts, per-source totals, key and
                                              acreage discrepancies, the files
@@ -249,6 +267,48 @@ def reconcile(county, sm, sm_rows, rg, rg_rows, min_acres):
     return inv, cand
 
 
+MATERIAL_DISCREPANCY_PCT = 10.0
+LEGAL_BASIS = "district legal acreage (StratMap LEGAL_AREA, roll 2026-03-01)"
+POLYGON_BASIS = "mapped polygon (no legal acreage recorded)"
+
+
+def acreage_fields(legal, polygon) -> dict:
+    """The stamp for one parcel (pure; tested)."""
+    legal = legal if legal and legal > 0 else None
+    polygon = polygon if polygon and polygon > 0 else None
+    out = {"parcel.legal_acres": None if legal is None else round(legal, 3)}
+    if legal is not None:
+        out["parcel.acquisition_acres"] = round(legal, 3)
+        out["parcel.acquisition_acres_basis"] = LEGAL_BASIS
+    elif polygon is not None:
+        out["parcel.acquisition_acres"] = round(polygon, 3)
+        out["parcel.acquisition_acres_basis"] = POLYGON_BASIS
+    if legal is not None and polygon is not None:
+        out["parcel.acres_discrepancy_pct"] = round(100.0 * abs(polygon - legal) / max(polygon, legal), 1)
+    return {k: v for k, v in out.items() if v is not None}
+
+
+def stamp_cad(cad_path: str, sm: dict, pairs: dict) -> dict:
+    """Lay acreage_fields over every record of the county file."""
+    sys.path.insert(0, os.path.join(ROOT, "platform", "bulk"))
+    import cadio
+    st = cadio.stamp_of(cad_path)
+    lite = cadio.read_lite(cad_path, ("parcel.gross_acres",))[0]
+    updates, legal_n, paired = {}, 0, 0
+    for apn, r in lite.items():
+        key = str(apn) if not (len(str(apn)) == 36 and str(apn).count("-") == 4) else f"uuid:{apn}"
+        s = sm.get(key)
+        if s is None and key in pairs:
+            s = sm.get(pairs[key]); paired += s is not None
+        u = acreage_fields(s and s.get("legal"), r.get("parcel.gross_acres"))
+        legal_n += "parcel.legal_acres" in u
+        if u:
+            updates[apn] = u
+    cadio.stamp(cad_path, updates, st)
+    return {"stamped": len(updates), "with_legal_acres": legal_n, "legal_through_pairing": paired,
+            "material_discrepancies": sum(1 for u in updates.values() if (u.get("parcel.acres_discrepancy_pct") or 0) >= MATERIAL_DISCREPANCY_PCT)}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("county")
@@ -257,6 +317,7 @@ def main(argv=None):
     ap.add_argument("--min-acres", type=float, default=500.0)
     ap.add_argument("--formats", action="store_true", help="also count every Regrid format (slow: opens each)")
     ap.add_argument("--out", default=OUT)
+    ap.add_argument("--stamp-cad", help="also stamp the acquisition acreage on this county file (cad_local/<County>.json)")
     a = ap.parse_args(argv)
     t0 = time.time()
     sm, sm_rows = read_stratmap(a.stratmap)
@@ -275,12 +336,26 @@ def main(argv=None):
     inv["seconds"] = round(time.time() - t0, 1)
     os.makedirs(a.out, exist_ok=True)
     slug = a.county.lower().replace(" ", "_")
+    try:                                    # county_reconcile's section survives a re-run of the inventory
+        inv["reconciliation"] = json.load(open(os.path.join(a.out, f"{slug}_inventory.json")))["reconciliation"]
+    except (OSError, ValueError, KeyError):
+        pass
     with open(os.path.join(a.out, f"{slug}_inventory.json"), "w") as fh:
         json.dump(inv, fh, indent=1, default=list)
     with open(os.path.join(a.out, f"{slug}_candidates.csv"), "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(cand[0].keys()) if cand else ["prop_id"])
         w.writeheader()
         w.writerows(sorted(cand, key=lambda c: -c["primary_acres"]))
+    if a.stamp_cad:
+        pairs = {}
+        rp = os.path.join(a.out, f"{slug}_reconciliation.csv")
+        if os.path.exists(rp):
+            with open(rp, newline="") as fh:
+                pairs = {r["key"]: r["best_match_key"] for r in csv.DictReader(fh)
+                         if r["side"] == "regrid_only" and r["category"].endswith("(pair)")}
+        inv["acreage_stamp"] = stamp_cad(a.stamp_cad, sm, pairs)
+        with open(os.path.join(a.out, f"{slug}_inventory.json"), "w") as fh:
+            json.dump(inv, fh, indent=1, default=list)
     print(json.dumps({k: v for k, v in inv.items() if k not in ("unresolved_acreage", "geo_id_conflict_examples")}, indent=1, default=list))
     return 0
 

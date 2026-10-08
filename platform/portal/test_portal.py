@@ -323,7 +323,13 @@ def main() -> None:
     check("Develop and sell lots — strategy score" in _mh and f"{_dsl['score']:.1f}/100" in _mh and _dsl["model_version"] in _mh
           and "Industrial development score" in _mh and f"Develop and sell lots score {_dsl['score']:.1f}" in _mdsl,
           "the memo (HTML and markdown) prints the same develop-and-sell-lots score and model version as the site page and the search")
+    check(_dsl["acreage"]["acquisition_acres"] == _site_demo["overview"]["acres"] and _dsl["acreage"]["polygon_acres"] is not None
+          and _dsl["lots"].get("financial_label") and "statistical" in _dsl["band_label"] and "Financial:" in _mh
+          and _dsl["lots"]["financial_label"] in _mh and "heuristic uncertainty range" in _mh,
+          f"the page and the memo carry one acquisition acreage, the financial evidence status ({_dsl['lots'].get('financial_status')}) and the band as a heuristic range")
     _js = open(os.path.join(os.path.dirname(A.__file__), "static", "app.js"), encoding="utf-8").read()
+    check("Indicative only (not a finding)" in _js and "imputed placeholder — insufficient evidence" in _js and "acreageBlock(d.acreage)" in _js,
+          "the page labels an imputed financial value as a placeholder and unsupported lot verdicts as indicative, and shows the acreage block")
     check('id="dslCard"' in _js and "Industrial development score" in _js and "strategy_score" in _js,
           "the site page has its own develop-and-sell-lots card and the results table a strategy column, apart from the industrial score")
     _ev = _site_demo.get("evidence") or []

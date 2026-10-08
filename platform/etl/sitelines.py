@@ -1767,6 +1767,7 @@ SITE_FIELDS = (
     # outline_bulk: measured on the parcel's own outline. Frontage is written only
     # when positive (a zero is a road-layer gap, see frontage_bulk); it is the
     # engine's road_frontage_ft input through the site document.
+    "parcel.legal_acres", "parcel.acquisition_acres", "parcel.acquisition_acres_basis", "parcel.acres_discrepancy_pct",
     "parcel.road_frontage_ft", "parcel.outline_gross_acres", "parcel.outline_net_developable_acres",
     "parcel.outline_slope_mean_pct", "parcel.outline_frontage_m", "parcel.outline_measured",
     "parcel.opportunity_zone", "parcel.nonattainment", "parcel.electric_utility",

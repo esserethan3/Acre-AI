@@ -997,7 +997,7 @@ def score(spec: dict, county: dict, parcel: Parcel, strategy: str) -> dict:
         "weights": dict(weights),
         "missing_data": unknowns,
         "band_formula": "score ± 100 × (0.5 × weight of imputed sub-scores + 0.4 × Σ weight × (1 − confidence) "
-                        "+ 0.25 × (1 − county spec confidence)) — a confidence width, not a best/worst-case bound",
+                        "+ 0.25 × (1 − county spec confidence)) — a heuristic uncertainty range: not a statistically calibrated confidence interval, and not a best/worst-case bound",
         "gates_passed": not blocked,
         "blocking_gates": [(g.gate_id, g.reason, g.curable) for g in blocked],
         "score": None if point is None else round(point, 1),

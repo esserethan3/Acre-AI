@@ -352,6 +352,17 @@ NUMERIC_TERMS = ("acres_min", "acres_max", "transmission_max_mi", "transmission_
                  "slope_max_pct", "min_tenure_years", "max_price_per_acre", "pipeline_max_mi", "hospital_max_mi", "max_land_value", "min_tree_pct", "max_tree_pct",
                  "min_strategy_score")
 STRATEGIES = {"develop_and_sell_lots": ("score.dsl", "develop-and-sell-lots score")}
+# ONE ACREAGE FOR EVERY SCREEN. The acquisition acreage county_inventory stamps
+# (the district's legal acreage where recorded, else the mapped polygon); where
+# a county has not been stamped it is the polygon, as before. The search, the
+# site page and the memo all read this, and the polygon stays beside it.
+ACRES = 'coalesce("parcel.acquisition_acres", "parcel.gross_acres")'
+
+
+def acres_of(rec: dict):
+    """The same acreage for a row in Python: acquisition acres, else the polygon."""
+    v = rec.get("parcel.acquisition_acres")
+    return v if v is not None else rec.get("parcel.gross_acres")
 
 
 def _numeric_profile(p: dict) -> dict:
@@ -403,11 +414,11 @@ def terms(p: dict) -> list:
     p = _numeric_profile(p)
     t: list = [("the parcel has a location in the index", '"location.lon" is not null', None)]
     if p.get("acres_min"):
-        t.append((f'at least {p["acres_min"]:,.0f} acres', f'"parcel.gross_acres" >= {p["acres_min"]}', '"parcel.gross_acres"',
-                  f'{p["acres_min"]} - "parcel.gross_acres"', "acres", p["acres_min"]))
+        t.append((f'at least {p["acres_min"]:,.0f} acres', f'{ACRES} >= {p["acres_min"]}', ACRES,
+                  f'{p["acres_min"]} - {ACRES}', "acres", p["acres_min"]))
     if p.get("acres_max"):
-        t.append((f'no more than {p["acres_max"]:,.0f} acres', f'"parcel.gross_acres" <= {p["acres_max"]}', '"parcel.gross_acres"',
-                  f'"parcel.gross_acres" - {p["acres_max"]}', "acres", p["acres_max"]))
+        t.append((f'no more than {p["acres_max"]:,.0f} acres', f'{ACRES} <= {p["acres_max"]}', ACRES,
+                  f'{ACRES} - {p["acres_max"]}', "acres", p["acres_max"]))
     if p.get("transmission_max_mi"):
         t.append((f'high-voltage transmission within {p["transmission_max_mi"]:g} miles', f'"parcel.grid_hv_m" <= {p["transmission_max_mi"] * MI}', f'"parcel.grid_hv_m" / {MI}',
                   f'"parcel.grid_hv_m" / {MI} - {p["transmission_max_mi"]}', "miles", p["transmission_max_mi"]))
@@ -505,9 +516,9 @@ def terms(p: dict) -> list:
         t.append(("no mapped building on the tract", 'coalesce("parcel.bldg_count", 0) = 0', '"parcel.bldg_count"'))
     if p.get("max_price_per_acre"):
         t.append((f'assessed land value no more than ${p["max_price_per_acre"]:,.0f} an acre',
-                  f'("parcel.land_value" is null or "parcel.land_value" / nullif("parcel.gross_acres", 0) <= {p["max_price_per_acre"]})',
-                  '"parcel.land_value" / nullif("parcel.gross_acres", 0)',
-                  f'"parcel.land_value" / nullif("parcel.gross_acres", 0) - {p["max_price_per_acre"]}', "dollars an acre", p["max_price_per_acre"]))
+                  f'("parcel.land_value" is null or "parcel.land_value" / nullif({ACRES}, 0) <= {p["max_price_per_acre"]})',
+                  f'"parcel.land_value" / nullif({ACRES}, 0)',
+                  f'"parcel.land_value" / nullif({ACRES}, 0) - {p["max_price_per_acre"]}', "dollars an acre", p["max_price_per_acre"]))
     if p.get("strategy") in STRATEGIES:
         # a blocked parcel (public owner, floodway-dominated, a county lot floor) keeps its
         # score on the page but is not a candidate, whatever the number
@@ -567,8 +578,8 @@ def funnel(p: dict, con=None, limit: int = 15000, index_dir: str = INDEX, tier1_
     strat = STRATEGIES.get(p.get("strategy") or "")
     if strat:
         return _strategy_funnel(p, con, total, where, matched, target, strat, limit, tier1_n)
-    order = ('"parcel.grid_hv_m" asc nulls last, "parcel.gross_acres" desc' if target["use"] in ("data_center", "industrial")
-             else '"parcel.growth_score" desc nulls last, "parcel.gross_acres" desc')
+    order = (f'"parcel.grid_hv_m" asc nulls last, {ACRES} desc' if target["use"] in ("data_center", "industrial")
+             else f'"parcel.growth_score" desc nulls last, {ACRES} desc')
     cur = con.execute(f"select * from parcels where {where} order by {order} limit {limit}")
     cols = [d[0] for d in cur.description]
     rows = []
@@ -580,7 +591,9 @@ def funnel(p: dict, con=None, limit: int = 15000, index_dir: str = INDEX, tier1_
         if p.get("strong_water") and (r["components"]["water"]["score"] or 0) < 60:
             continue
         rows.append({"county": rec["county"], "apn": rec["apn"], "lon": rec.get("location.lon"), "lat": rec.get("location.lat"),
-                     "acres": rec.get("parcel.gross_acres"), "readiness": r["readiness"], "verdict": r["verdict"], "reasons": r["reasons"],
+                     "acres": acres_of(rec), "polygon_acres": rec.get("parcel.gross_acres"), "legal_acres": rec.get("parcel.legal_acres"),
+                     "acres_basis": rec.get("parcel.acquisition_acres_basis"), "acres_discrepancy_pct": rec.get("parcel.acres_discrepancy_pct"),
+                     "readiness": r["readiness"], "verdict": r["verdict"], "reasons": r["reasons"],
                      "components": r["components"], "coverage": r["coverage"], "highlights": r["facts"][:6], "penalties": r["penalties"][:4],
                      "bldg_count": rec.get("parcel.bldg_count"), "bldg_footprint_m2": rec.get("parcel.bldg_footprint_m2")})
     qualified = [x for x in rows if x["verdict"] != "LIKELY NO-GO" and x["readiness"] >= (p.get("min_readiness") or 55)]
@@ -615,14 +628,16 @@ def _strategy_funnel(p, con, total, where, matched, target, strat, limit, tier1_
                 "note": f"this index carries no {word} — rebuild it with build_index.py --strategy-scores"}
     base = where_sql({**p, "min_strategy_score": None, "strategy": None})
     unscored = (con.execute(f'select count(*) from parcels where {base} and "{col}" is null').fetchone() or (0,))[0]
-    cur = con.execute(f'select * from parcels where {where} and "{col}" is not null order by "{col}" desc, "parcel.gross_acres" desc limit {limit}')
+    cur = con.execute(f'select * from parcels where {where} and "{col}" is not null order by "{col}" desc, {ACRES} desc limit {limit}')
     names = [d[0] for d in cur.description]
     rows = []
     for row in cur.fetchall():
         rec = {c: v for c, v in zip(names, row) if v is not None}
         r = rd.readiness(rec, target)
         rows.append({"county": rec["county"], "apn": rec["apn"], "lon": rec.get("location.lon"), "lat": rec.get("location.lat"),
-                     "acres": rec.get("parcel.gross_acres"), "strategy_score": rec.get(col),
+                     "acres": acres_of(rec), "polygon_acres": rec.get("parcel.gross_acres"), "legal_acres": rec.get("parcel.legal_acres"),
+                     "acres_basis": rec.get("parcel.acquisition_acres_basis"), "acres_discrepancy_pct": rec.get("parcel.acres_discrepancy_pct"),
+                     "strategy_score": rec.get(col),
                      "strategy_band": [rec.get(col + "_lo"), rec.get(col + "_hi")], "strategy_version": rec.get(col + "_version"),
                      "strategy_financial": rec.get(col + "_financial"), "strategy_imputed": rec.get(col + "_imputed"),
                      "strategy_gates_passed": rec.get(col + "_gates_passed"),
@@ -653,8 +668,8 @@ def by_county(p: dict, con=None, index_dir: str = INDEX, top: int = 40) -> dict:
     con = con or connect(index_dir)
     where = where_sql(p)
     rows = con.execute(
-        f'select county, count(*) as n, median("parcel.gross_acres") as acres, median("parcel.grid_hv_m") as hv_m, '
-        f'max("parcel.gross_acres") as acres_max from parcels where {where} group by county order by n desc, county'
+        f'select county, count(*) as n, median({ACRES}) as acres, median("parcel.grid_hv_m") as hv_m, '
+        f'max({ACRES}) as acres_max from parcels where {where} group by county order by n desc, county'
     ).fetchall()
     out = [{"county": r[0], "matched": int(r[1]), "acres_median": round(r[2], 1) if r[2] is not None else None,
             "transmission_median_mi": round(r[3] / MI, 1) if r[3] is not None else None,
@@ -673,7 +688,7 @@ def explain(p: dict, county: str, apn: str, con=None, index_dir: str = INDEX) ->
     ts = terms(p)
     sel = ", ".join(f"({t.sql}) as t{i}" for i, t in enumerate(ts))
     vals = ", ".join(f"({t.value}) as v{i}" for i, t in enumerate(ts) if t.value)
-    q = (f'select {sel}' + (", " + vals if vals else "") + ', "parcel.gross_acres" as acres, county as cty '
+    q = (f'select {sel}' + (", " + vals if vals else "") + f', {ACRES} as acres, county as cty '
          f"from parcels where county = ? and apn = ? limit 1")
     row = con.execute(q, [county, apn]).fetchone()
     if row is None:
@@ -727,7 +742,7 @@ def near_misses(p: dict, con=None, index_dir: str = INDEX, per_term: int = 6, wi
     fail_g = " ".join(f"when not t{i} then g{i}" for i, t in enumerate(rest) if t.gap)
     fail_v = " ".join(f"when not t{i} then v{i}" for i, t in enumerate(rest) if t.value)
     fail_r = " ".join(f"when not t{i} then r{i}" for i, t in enumerate(rest) if t.gap)
-    base = (f'with e as (select county, apn, "parcel.gross_acres" as ac, "location.lon" as lon, "location.lat" as lat, '
+    base = (f'with e as (select county, apn, {ACRES} as ac, "location.lon" as lon, "location.lat" as lat, '
             + ", ".join(e_cols) + f" from parcels where {ts[0].sql}), "
             f"m as (select *, {misses} as misses from e), "
             "f as (select county, apn, ac, lon, lat, (case " + fail_i + " end) as fi, "
@@ -775,7 +790,7 @@ def funnel_text(f: dict) -> str:
         if f.get("strategy"):
             lo, hi = x["strategy_band"]
             out.append(f"  {x['rank']:>2}. {x['county']} {x['apn']}  {x['acres'] or 0:,.0f} ac  {f['strategy_label']} {x['strategy_score']:.1f} "
-                       f"(width {lo:.1f}–{hi:.1f}, {x['strategy_version']})  financial {x['strategy_financial'] or '—'}  readiness {x['readiness'] if x['readiness'] is None else round(x['readiness'])}")
+                       f"(heuristic range {lo:.1f}–{hi:.1f}, {x['strategy_version']})  financial {x['strategy_financial'] or '—'}  readiness {x['readiness'] if x['readiness'] is None else round(x['readiness'])}")
             continue
         out.append(f"  {x['rank']:>2}. {x['county']} {x['apn']}  {x['acres'] or 0:,.0f} ac  readiness {x['readiness']:,.0f}  {x['verdict']}  top {x['top_pct']:.3f}%  — {x['highlights'][0] if x['highlights'] else ''}")
     return "\n".join(out)

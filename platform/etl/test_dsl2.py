@@ -151,8 +151,8 @@ rv = run(burnet())
 check(rv["model_version"].startswith("dsl-2") and rv["weights"] == {"location": 0.22, "physical": 0.18, "water": 0.20,
                                                                     "entitlement": 0.20, "financial": 0.15, "acquisition": 0.05},
       "the result carries model dsl-2 and the develop-and-sell-lots weights are unchanged")
-check(isinstance(rv["missing_data"], list) and any(e["item"] == "financial sub-score" for e in rv["missing_data"]) and "confidence width" in rv["band_formula"],
-      "missing data is listed (the imputed financial sub-score among it) and the band is described as a confidence width")
+check(isinstance(rv["missing_data"], list) and any(e["item"] == "financial sub-score" for e in rv["missing_data"]) and "heuristic uncertainty range" in rv["band_formula"] and "not a statistically calibrated" in rv["band_formula"],
+      "missing data is listed (the imputed financial sub-score among it) and the band is described as a heuristic range, not a calibrated interval")
 
 print("portal")
 import strategyscore as ss                                          # noqa: E402
@@ -192,6 +192,45 @@ check(u0["parcel.sfha_fraction"] == 0.04 and u0["parcel.flood_zones_checked"] an
       "an outline that finds FEMA panels fills a parcel the county pass left unmapped, and says where the figure came from")
 u1 = ob.fields_from({**summ, "pieces": [dict(summ["pieces"][0], frontage_m=100)]}, {"parcel.sfha_fraction": 0.1})
 check(u1["parcel.road_frontage_ft"] == 328 and "parcel.sfha_fraction" not in u1, "positive frontage is written in feet; a county-pass flood figure is not overwritten")
+
+print("reconciliation and acreage")
+import county_reconcile as cr_                                       # noqa: E402
+check(cr_.classify(100.0, 98.0, 98.0, 100.0) == "same_parcel_other_id" and cr_.classify(100.0, 40.0, 97.0, 45.0) == "split_or_merged"
+      and cr_.classify(100.0, 95.0, 95.0, 400.0) == "split_or_merged" and cr_.classify(100.0, 5.0, 5.0, 50.0) == "no_counterpart"
+      and cr_.classify(100.0, 50.0, 60.0, 80.0) == "boundary_revision" and cr_.classify(0.0, 0, 0, 0) == "invalid",
+      "a one-sided key is classified by its polygon: same parcel under another id, split/merged, redrawn, no counterpart, invalid")
+af = ci.acreage_fields(457.02, 915.94)
+check(af["parcel.acquisition_acres"] == 457.02 and "legal" in af["parcel.acquisition_acres_basis"] and af["parcel.acres_discrepancy_pct"] == 50.1,
+      "the acquisition acreage is the district's legal figure where recorded, with the polygon discrepancy beside it")
+af2 = ci.acreage_fields(None, 12.5)
+check(af2["parcel.acquisition_acres"] == 12.5 and "polygon" in af2["parcel.acquisition_acres_basis"] and "parcel.acres_discrepancy_pct" not in af2,
+      "no legal acreage -> the mapped polygon, said so, and no discrepancy invented")
+w = criteria.where_sql(criteria.parse("Burnet County, 500 acres or larger, develop and sell lots"))
+check('coalesce("parcel.acquisition_acres", "parcel.gross_acres") >= 500' in w and '"parcel.gross_acres" >= 500' not in w,
+      "the search's acreage term reads the same acquisition acreage the inventory decided eligibility on")
+check(criteria.acres_of({"parcel.acquisition_acres": 457.0, "parcel.gross_acres": 916.0}) == 457.0 and criteria.acres_of({"parcel.gross_acres": 9.0}) == 9.0,
+      "a result row shows the acquisition acreage, the polygon where none is stamped")
+a_ = ss.acreage({"parcel.acquisition_acres": 457.02, "parcel.gross_acres": 915.94, "parcel.legal_acres": 457.02,
+                 "parcel.acquisition_acres_basis": "district legal", "parcel.acres_discrepancy_pct": 50.1}, 870.0)
+check(a_["acquisition_acres"] == 457.0 and a_["polygon_acres"] == 915.9 and a_["net_developable_acres"] == 870.0 and a_["material_discrepancy"],
+      "the payload keeps acquisition, polygon and net developable acreage apart and flags a material discrepancy")
+import candidate_dispositions as cd_                                 # noqa: E402
+check(cd_.disposition(457.0, True, True, 58.6, False, 500) == "excluded: acquisition acreage under 500"
+      and cd_.disposition(642.0, True, False, 52.9, False, 500) == "excluded: blocked by a strategy gate"
+      and cd_.disposition(1372.0, True, True, 60.6, True, 500) == "in search"
+      and cd_.disposition(1372.0, True, True, 60.6, False, 500).startswith("ERROR"),
+      "each candidate gets one disposition, and a parcel that meets every term but is missing from the search is an error")
+
+print("financial status and the band")
+fs = ss.financial_status({"imputed": True, "used": 25.0}, {"supported": False, "verdict": "INSUFFICIENTLY SUPPORTED"})
+fs2 = ss.financial_status({"imputed": False, "used": 5.0}, {"supported": True, "verdict": "DOES NOT PENCIL"})
+check(fs["financial_status"] == "insufficient_evidence" and "placeholder" in fs["financial_label"] and "not a finding" in fs["financial_label"]
+      and fs2["financial_status"] == "supported" and "SUPPORTED FINDING: DOES NOT PENCIL" == fs2["financial_label"],
+      "an imputed 25 reads as insufficient evidence, never as a finding that the project fails; a supported 'does not pencil' reads as a finding")
+pl = ss.develop_lots("Burnet", "P2", {**full, "_owner": "EXAMPLE RANCH LLC", "parcel.gross_acres": 2000.0, "parcel.land_value": 4_000_000.0})
+check(pl["lots"]["financial_status"] == "insufficient_evidence" and all("not a finding" in x["verdict_label"] for x in pl["lots"]["products"] if "verdict" in x)
+      and "statistical" in pl["band_label"],
+      "an unsupported lot test's product verdicts are labelled indicative, and the band is labelled a heuristic range")
 
 print()
 if FAILS:

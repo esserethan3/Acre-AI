@@ -642,8 +642,18 @@ def _strategy_line(site: dict) -> str:
     if d.get("score") is None:
         return d.get("why_none") or "not scored"
     b = d.get("band") or [None, None]
-    return (f"{d['score']:.1f}/100 (confidence width {b[0]:.1f}–{b[1]:.1f}; model {d.get('model_version')})"
+    return (f"{d['score']:.1f}/100 (heuristic uncertainty range {b[0]:.1f}–{b[1]:.1f}, not a statistical interval; model {d.get('model_version')})"
             + ("" if d.get("gates_passed") else " — blocked by a gate"))
+
+
+def _acreage_p(a) -> str:
+    if not a:
+        return ""
+    return (f"<p>Acreage: acquisition <b>{a['acquisition_acres'] or 0:,.1f}</b> acres ({_esc(a['acquisition_basis'])}); mapped polygon "
+            f"{a['polygon_acres'] or 0:,.1f}" + (f"; district legal {a['legal_acres']:,.1f}" if a.get("legal_acres") else "")
+            + (f"; <b>material discrepancy, {a['discrepancy_pct']:.0f}% apart</b>" if a.get("material_discrepancy") else "")
+            + (f"; net developable {a['net_developable_acres']:,.0f} (estimated from the polygon, not the acquisition acreage)" if a.get("net_developable_acres") else "")
+            + ".</p>")
 
 
 def _strategy_html(site: dict) -> str:
@@ -657,13 +667,13 @@ def _strategy_html(site: dict) -> str:
         return f"<h3>Develop and sell lots</h3><p class=mute>{_esc(d.get('why_none') or 'not scored')}</p>"
     rows = "".join(
         f"<tr><th>{_esc(k)}</th><td>{c['weight']:.2f}</td><td>{_whole(c['used'])}"
-        f"{' <i>(imputed — not scored)</i>' if c['imputed'] else ''}</td><td>{c['confidence']:.2f}</td>"
+        f"{' <i>(imputed placeholder — insufficient evidence, not a finding)</i>' if c['imputed'] else ''}</td><td>{c['confidence']:.2f}</td>"
         f"<td>{_esc('; '.join((c.get('drivers') or [])[:2]))}</td></tr>"
         for k, c in d["components"].items())
     lots = d.get("lots") or {}
     prod = "".join(
         f"<tr><td>{pr['lot_acres']:g} ac</td><td>{pr['lots']:,}</td><td>{pr['street_row_acres']:,}</td><td>~{pr['sellout_months']:,} (assumed rate)</td>"
-        f"<td>{_money(pr['required_price'])}</td><td>{_money(pr['evidence_low'])}–{_money(pr['evidence_high'])}</td><td>{_esc(pr['verdict'])}</td></tr>"
+        f"<td>{_money(pr['required_price'])}</td><td>{_money(pr['evidence_low'])}–{_money(pr['evidence_high'])}</td><td>{_esc(pr.get('verdict_label') or pr['verdict'])}</td></tr>"
         if "lots" in pr else f"<tr><td>{_esc(pr.get('product'))}</td><td colspan=6 class=mute>{_esc(pr.get('skipped') or '')}</td></tr>"
         for pr in lots.get("products") or [])
     ev = [e for c in d["components"].values() for e in c.get("evidence") or []]
@@ -676,11 +686,14 @@ def _strategy_html(site: dict) -> str:
             + (f" The search index carries {idx['score']:.1f} under {_esc(idx.get('model_version'))}." if idx.get("score") is not None else "")
             + "</p>"
             + ("<p class=warn>Blocked: " + _esc("; ".join(g["reason"] for g in d.get("blocking") or [])) + "</p>" if not d.get("gates_passed") else "")
+            + _acreage_p(d.get("acreage"))
             + f"<table><tr><th>Component</th><th>Weight</th><th>Value used</th><th>Confidence</th><th>Drivers</th></tr>{rows}</table>"
+            + (f"<p>Financial: <b>{_esc(lots.get('financial_label'))}</b></p>" if lots.get("financial_label") else "")
             + (f"<p>Lot test: <b>{_esc(lots.get('verdict'))}</b>{(' — ' + _esc(lots['why'])) if lots.get('why') else ''}. "
                f"Net developable {lots.get('net_acres') or 0:,.0f} of {lots.get('gross_acres') or 0:,.0f} gross acres; absorption "
                f"{lots.get('absorption_months_per_lot')} months a lot ({_esc(lots.get('absorption_source') or '')}).</p>"
-               f"<table><tr><th>Product</th><th>Lots</th><th>Street ROW ac</th><th>Sell-out, months</th><th>Required $/lot</th><th>Asking band</th><th>Verdict</th></tr>{prod}</table>"
+               f"<table><tr><th>Product</th><th>Lots</th><th>Street ROW ac</th><th>Sell-out, months</th><th>Required $/lot</th><th>Asking band</th>"
+               f"<th>{'Finding' if lots.get('supported') else 'Indicative only (not a finding)'}</th></tr>{prod}</table>"
                if lots.get("verdict") else "")
             + ("<p>Deductions and caveats:</p><ul>" + "".join(f"<li>{_esc(x['component'])}: {_esc(x['text'])}</li>" for x in d.get("deductions") or []) + "</ul>")
             + f"<details><summary>Every input, measured / estimated / assumed / unknown</summary><table><tr><th>Input</th><th>Value</th><th>Standing</th><th>Source</th><th>Treatment</th></tr>{evrows}</table></details>")
@@ -717,7 +730,9 @@ def html(site: dict, ws: dict, author: str | None = None, project: dict | None =
              _decisive_html(site),
              "<h2>1 · Site overview</h2><table>"
              f"<tr><th>Location</th><td>{_esc(site['county'])} County · {o.get('lat') or 0:.5f}, {o.get('lon') or 0:.5f}</td></tr>"
-             f"<tr><th>Size</th><td>{o.get('acres') or 0:,.1f} acres ({_esc(o.get('site_class') or '')})</td></tr>"
+             f"<tr><th>Size</th><td>{o.get('acres') or 0:,.1f} acres ({_esc(o.get('site_class') or '')}) — {_esc(o.get('acres_basis') or 'mapped polygon')}"
+             + (f"; mapped polygon {o['polygon_acres']:,.1f} acres, <b>{o['acres_discrepancy_pct']:.0f}% apart — a survey settles which acreage is being bought</b>"
+                if (o.get("acres_discrepancy_pct") or 0) >= 10 and o.get("polygon_acres") else "") + "</td></tr>"
              f"<tr><th>Jurisdiction</th><td>city limits: {_esc(_stamp(o.get('in_city'), 'none'))} · ETJ: {_esc(_stamp(o.get('etj_of'), 'none'))} · zoning: {_esc(o.get('zoning') or 'none mapped')}{(' — ' + _esc(o.get('zoning_desc'))) if o.get('zoning_desc') else ''}</td></tr>"
              f"<tr><th>Assessed land value</th><td>{_money(o.get('land_value'))} ({_money(o.get('land_value_per_acre'))}/acre)</td></tr>"
              f"<tr><th>Electric utility</th><td>{_esc(o.get('electric_utility') or '—')}</td></tr>"

@@ -81,7 +81,9 @@ def render() -> tuple[str, int, int, int]:
     # carry that suffix, and its fields are no less real for it —
     # county_repair writes the county-geometry verdict onto records already
     # loaded, and the launch gate reads it out of the index.
-    EXTRA = ("county_repair.py", os.path.join(ROOT, "platform", "etl", "stratmap_convert.py"))
+    EXTRA = ("county_repair.py", os.path.join(ROOT, "platform", "etl", "stratmap_convert.py"),
+             # the acquisition acreage the inventory stamps (--stamp-cad)
+             os.path.join(ROOT, "platform", "etl", "county_inventory.py"))
     others = []
     for path in [e if os.path.isabs(e) else os.path.join(BULK, e) for e in EXTRA] \
             + sorted(glob.glob(os.path.join(BULK, "*_bulk.py"))):

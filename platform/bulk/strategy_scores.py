@@ -9,7 +9,7 @@ license-clean record of the result.
         --inventory data/inventory/burnet_candidates.csv \
         --out data/burnet/scores_dsl2.jsonl [--cad cad_local/Burnet.json] [--threshold 85]
 
-One JSON line per parcel: the model version, score, confidence width, gates,
+One JSON line per parcel: the model version, score, heuristic uncertainty range, gates,
 every component (weight, value used, imputed or not, confidence), the lot test
 (verdict, why, the products tried with lots, street right-of-way, sell-out,
 required price and the asking band), the deductions, the unknowns, and the
@@ -62,7 +62,8 @@ def clean(p: dict, legal_acres: float | None) -> dict:
              for k, c in p["components"].items()}
     lots = dict(p["lots"])
     return {"apn": p["apn"], "county": p["county"], "strategy": p["strategy"], "model_version": p["model_version"],
-            "legal_acres": legal_acres, "polygon_acres": p.get("acres"),
+            "legal_acres": legal_acres, "polygon_acres": (p.get("acreage") or {}).get("polygon_acres"),
+            "acquisition_acres": p.get("acres"), "acreage": p.get("acreage"),
             "score": p["score"], "band": p["band"], "band_formula": p["band_formula"],
             "gates_passed": p["gates_passed"], "blocking": p["blocking"],
             "components": comps, "imputed": p["imputed"], "lots": lots,

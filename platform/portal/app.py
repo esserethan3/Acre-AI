@@ -766,7 +766,9 @@ def site_payload(county: str, apn: str, target: dict, ws_id: int | None = None) 
     cd = isc.card(rec, sc)
     dsl = strategy_payload(county, apn, rec)
     market, bands = _market(county)
-    ac = rec.get("parcel.gross_acres")
+    # The acquisition acreage (the district's legal acreage where recorded, else the mapped
+    # polygon) — the same figure the search filtered on; the polygon and the discrepancy stay beside it.
+    ac = cr.acres_of(rec)
     mk = _market_for(ws_id, county, apn, market.get(apn) or {})
     pc = price_card({"acres": ac, "land_value": rec.get("parcel.land_value"), **(bands.get(apn) or {})}, mk, dev_score=sc.get("score"))
     gates = _gates(county)
@@ -777,7 +779,9 @@ def site_payload(county: str, apn: str, target: dict, ws_id: int | None = None) 
             for k, v in (sc.get("subscores") or {}).items()}
     lv = rd._num(rec.get("parcel.land_value")) if hasattr(rd, "_num") else rec.get("parcel.land_value")
     overview = {
-        "acres": ac, "site_class": isc.site_class(ac or 0) if ac else None, "lon": rec.get("location.lon"), "lat": rec.get("location.lat"),
+        "acres": ac, "polygon_acres": rec.get("parcel.gross_acres"), "legal_acres": rec.get("parcel.legal_acres"),
+        "acres_basis": rec.get("parcel.acquisition_acres_basis") or "mapped polygon", "acres_discrepancy_pct": rec.get("parcel.acres_discrepancy_pct"),
+        "site_class": isc.site_class(ac or 0) if ac else None, "lon": rec.get("location.lon"), "lat": rec.get("location.lat"),
         "county": county, "in_city": rec.get("parcel.in_city"), "etj_of": rec.get("parcel.etj_of"), "zoning": rec.get("parcel.zoning_code"),
         "zoning_desc": rec.get("parcel.zoning_desc"), "land_value": lv, "land_value_per_acre": (lv / ac if lv and ac else None),
         "owner_is_entity": rec.get("ownership.owner_is_entity"), "owner_out_of_state": rec.get("ownership.owner_out_of_state"),

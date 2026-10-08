@@ -5412,7 +5412,7 @@ try:
     _cr.where_sql({"acres_min": "1) or 1=1 --"}); check(False, "a profile term that is not a number is refused before it reaches SQL")
 except ValueError as _e:
     check("acres_min" in str(_e), "a profile term that is not a number is refused before it reaches SQL")
-check('"parcel.gross_acres" >= 12.0' in _cr.where_sql({"acres_min": "12"}) and "county in ('O''Brien')" in _cr.where_sql({"counties": ["O'Brien"]}),
+check('coalesce("parcel.acquisition_acres", "parcel.gross_acres") >= 12.0' in _cr.where_sql({"acres_min": "12"}) and "county in ('O''Brien')" in _cr.where_sql({"counties": ["O'Brien"]}),
       "numeric strings are coerced and county names quoted — where_sql trusts no caller")
 _pq = _cr.parse("100 to 1,000 acres within 40 miles of Houston held more than 15 years")
 check("ownership.tenure_min_years" in _cr.where_sql(_pq) and "reaches 7.5 years" in " ".join(_pq["understood"]), "the screen reads the tenure bracket and says how far back the rolls reach")

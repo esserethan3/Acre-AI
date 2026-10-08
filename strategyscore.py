@@ -149,9 +149,16 @@ def develop_lots(county: str, apn: str, rec: dict) -> dict:
             "supported_sellout_months": fin.get("supported_sellout_months"),
             "products": fin.get("products") or [], "chosen": (fin.get("chosen") or {}).get("product"),
             "legal_lot_ceiling": (r.get("yield") or {}).get("underwritable_lots")}
+    lots.update(financial_status(comps["financial"], lots))
+    for pr in lots["products"]:
+        if "verdict" in pr:
+            pr["verdict_label"] = (pr["verdict"] if lots["supported"] else
+                                   f"indicative only at the assumed absorption rate — not a finding ({pr['verdict'].lower()})")
     band = list(r["band"]) if r.get("band") else None
     return {"strategy": STRATEGY, "label": LABEL, "model_version": r["model_version"], "county": county, "apn": str(apn),
-            "acres": _r(rec.get("parcel.gross_acres")), "score": r["score"], "band": band,
+            "acres": _r(rec.get("parcel.acquisition_acres") if rec.get("parcel.acquisition_acres") is not None else rec.get("parcel.gross_acres")),
+            "acreage": acreage(rec, lots.get("net_acres")),
+            "score": r["score"], "band": band, "band_label": BAND_LABEL,
             "band_formula": r["band_formula"], "spec_confidence": r["spec_confidence"], "provisional_county": provisional,
             "gates_passed": r["gates_passed"],
             "blocking": [{"gate": g[0], "reason": g[1], "curable": g[2]} for g in r["blocking_gates"]],
@@ -162,12 +169,53 @@ def develop_lots(county: str, apn: str, rec: dict) -> dict:
                                      "water_ccn": parcel.water_ccn_name, "water_ccn_share": parcel.water_ccn_share}}
 
 
+BAND_LABEL = "heuristic uncertainty range (not a statistical confidence interval)"
+MATERIAL_DISCREPANCY_PCT = 10.0
+FIN_STATUS = {
+    "insufficient_evidence": "INSUFFICIENT EVIDENCE — 25 imputed as a placeholder; not a finding that the project fails",
+    "supported": "SUPPORTED FINDING",
+    "heuristic": "HEURISTIC — no pro forma ran (no land basis, or no legal lot yield); a density estimate, not a finding",
+}
+
+
+def financial_status(fin_comp: dict, lots: dict) -> dict:
+    """Which of three things the financial component is (pure): an IMPUTED placeholder for
+    missing evidence, a SUPPORTED finding (which may be that the project does not pencil), or
+    the no-land-basis heuristic. The number alone cannot tell them apart; this can."""
+    if fin_comp.get("imputed"):
+        st = "insufficient_evidence"
+        label = FIN_STATUS[st]
+    elif lots.get("supported"):
+        st = "supported"
+        label = f"{FIN_STATUS[st]}: {lots.get('verdict')}"
+    else:
+        st = "heuristic"
+        label = FIN_STATUS[st]
+    return {"financial_status": st, "financial_label": label,
+            "financial_value_used": fin_comp.get("used"), "financial_imputed": bool(fin_comp.get("imputed"))}
+
+
+def acreage(rec: dict, net_acres=None) -> dict:
+    """The acreage block every reader shows: what a buyer is quoted (acquisition), the mapped
+    polygon the ground measurements use, the district's legal figure, how far apart they are,
+    and the net developable estimate — kept apart, never substituted for one another."""
+    acq = rec.get("parcel.acquisition_acres")
+    poly = rec.get("parcel.gross_acres")
+    d = rec.get("parcel.acres_discrepancy_pct")
+    return {"acquisition_acres": _r(acq if acq is not None else poly),
+            "acquisition_basis": rec.get("parcel.acquisition_acres_basis") or "mapped polygon",
+            "legal_acres": _r(rec.get("parcel.legal_acres")), "polygon_acres": _r(poly),
+            "discrepancy_pct": d, "material_discrepancy": bool(d is not None and d >= MATERIAL_DISCREPANCY_PCT),
+            "net_developable_acres": _r(net_acres),
+            "net_basis": "estimated from the mapped polygon: less 1% floodplain and ground over 15% slope"}
+
+
 def index_fields(p: dict) -> dict:
     """The search columns: the same score, band and version the payload carries."""
     b = p.get("band") or (None, None)
     return {"score.dsl": p.get("score"), "score.dsl_lo": b[0], "score.dsl_hi": b[1],
             "score.dsl_version": p.get("model_version"), "score.dsl_gates_passed": p.get("gates_passed"),
-            "score.dsl_financial": p["lots"].get("verdict"), "score.dsl_imputed": ",".join(p.get("imputed") or []) or None,
+            "score.dsl_financial": p["lots"].get("financial_status"), "score.dsl_imputed": ",".join(p.get("imputed") or []) or None,
             "score.dsl_unknowns": float(len(p.get("missing_data") or []))}
 
 
@@ -176,19 +224,28 @@ def memo_lines(p: dict) -> list:
     if p.get("score") is None:
         return [f"{LABEL}: not scored ({p.get('model_version')})"]
     b = p.get("band") or (None, None)
-    out = [f"{LABEL} score {p['score']:.1f} (confidence width {b[0]:.1f}–{b[1]:.1f}; model {p['model_version']})"
+    out = [f"{LABEL} score {p['score']:.1f} ({BAND_LABEL}: {b[0]:.1f}–{b[1]:.1f}; model {p['model_version']})"
            + ("" if p["gates_passed"] else " — BLOCKED: " + "; ".join(g["reason"] for g in p["blocking"]))]
+    a = p.get("acreage") or {}
+    if a:
+        out.append(f"  acreage: acquisition {a['acquisition_acres'] or 0:,.1f} ac ({a['acquisition_basis']}); mapped polygon "
+                   f"{a['polygon_acres'] or 0:,.1f} ac" + (f"; district legal {a['legal_acres']:,.1f} ac" if a.get("legal_acres") else "")
+                   + (f"; MATERIAL DISCREPANCY {a['discrepancy_pct']:.0f}%" if a.get("material_discrepancy") else "")
+                   + (f"; net developable {a['net_developable_acres']:,.0f} ac (estimated)" if a.get("net_developable_acres") else ""))
     for k, c in p["components"].items():
-        v = f"{c['used']:.0f}" + (" (imputed — not scored)" if c["imputed"] else "")
+        v = f"{c['used']:.0f}" + (" (IMPUTED placeholder — insufficient evidence, not a finding)" if c["imputed"] else "")
         out.append(f"  {k:<12} weight {c['weight']:.2f}  {v}  confidence {c['confidence']:.2f}")
     lots = p["lots"]
+    if lots.get("financial_label"):
+        out.append(f"  financial: {lots['financial_label']}")
     if lots.get("verdict"):
         out.append(f"  lot test: {lots['verdict']}" + (f" — {lots['why']}" if lots.get("why") else ""))
         for pr in lots.get("products") or []:
             if "lots" in pr:
                 out.append(f"    {pr['lot_acres']:g}-ac lots: {pr['lots']:,} after {pr['street_row_acres']:,} ac of streets on "
                            f"{lots['net_acres']:,.0f} net ac; sell-out ~{pr['sellout_months']:,} mo (assumed rate); "
-                           f"needs ${pr['required_price']:,}/lot vs asking ${pr['evidence_low']:,.0f}–${pr['evidence_high']:,.0f}")
+                           f"needs ${pr['required_price']:,}/lot vs asking ${pr['evidence_low']:,.0f}–${pr['evidence_high']:,.0f}: "
+                           f"{pr.get('verdict_label') or pr['verdict']}")
     for d in p["deductions"][:8]:
         out.append(f"  deduction ({d['component']}): {d['text']}")
     unk = [e for e in p["missing_data"] if e.get("item")]

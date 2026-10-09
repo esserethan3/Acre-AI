@@ -87,35 +87,6 @@
   "redacted": false
  },
  {
-  "key": "burnet_develop_and_sell_lots",
-  "county": "Burnet",
-  "strategy": "develop_and_sell_lots",
-  "kind": "bulk",
-  "label": "Burnet County \u2014 Subdivide",
-  "count": 500,
-  "score_min": 73.8,
-  "score_max": 75.6,
-  "geometry": "Point",
-  "provisional": false,
-  "note": "Bulk baseline: scored against the verified county ordinance spec.",
-  "excluded": [
-   {
-    "reason": "yields no conforming lot",
-    "count": 19413
-   },
-   {
-    "reason": "gate:GCD_PERMIT_MORATORIUM",
-    "count": 17889
-   },
-   {
-    "reason": "gate:FLOODPLAIN_DOMINANT",
-    "count": 3243
-   }
-  ],
-  "attribution": [],
-  "redacted": false
- },
- {
   "key": "comal_develop_and_sell_lots",
   "county": "Comal",
   "strategy": "develop_and_sell_lots",

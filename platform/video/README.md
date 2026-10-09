@@ -17,7 +17,7 @@ ACRE_DEMO_PASSWORD=... ACRE_PORTAL_DB=/tmp/v/portal.sqlite ACRE_REPORTS=/tmp/v/r
 cd platform/video
 python3 tts.py narration.json audio <kokoro model dir>   # kokoro-v1.0.onnx + voices-v1.0.bin
 ACRE_DEMO_PASSWORD=... python3 record.py take
-python3 assemble.py take out acre-ai-burnet-developer-walkthrough
+python3 assemble.py take out <film name>      # the Burnet walkthrough was purged with the Regrid data (2026-10-09)
 ```
 
 `audio/`, `take*/` and `out/` are build output and stay out of git.

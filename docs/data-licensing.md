@@ -18,6 +18,19 @@ product is a **derived score**. Verified against the vendors' published terms
 
 Regrid publishes a standard license, which makes it the tractable one.
 
+### Purged — 2026-10-09
+
+The Regrid subscription was cancelled. On 2026-10-09, on Ethan's instruction, everything that involved the Regrid
+data was destroyed:
+- the Data Store export (`cad_local/regrid/`), the county file built on it (`cad_local/Burnet.json`), its index file
+  and every per-parcel Burnet cache, on the build box;
+- every Burnet derivative that had been committed (`data/burnet/`, `data/inventory/burnet_*`,
+  `platform/app/scored_burnet_develop_and_sell_lots.geojson`, the Burnet report, storyboard and captions), removed
+  from this branch's entire history (history rewritten; the branch was force-pushed).
+
+Burnet is out of the index until it is rebuilt from a public source (TxGIO StratMap Land Parcels). Copies outside
+this repository (other branches, the VM's data directory, files already delivered) are not covered by this note.
+
 ### Standing permissions on file — Burnet County, 2026-08-09
 
 Obtained in writing from Regrid before any data was processed. Keep this

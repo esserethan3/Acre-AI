@@ -6,8 +6,8 @@ property page and memo show it beside the number.
 
 | Version | In force | Where it lives |
 |---|---|---|
-| `dsl-1 (2026-07 to 2026-10-07)` | baseline | git `cacc29a2`; Burnet results in `data/burnet/scores_dsl1_*.jsonl` |
-| `dsl-2 (2026-10-08)` | current | this document; Burnet results in `data/burnet/scores_dsl2.jsonl` |
+| `dsl-1 (2026-07 to 2026-10-07)` | baseline | git history; the Burnet results were purged with the Regrid data (2026-10-09) |
+| `dsl-2 (2026-10-08)` | current | this document; the Burnet results were purged with the Regrid data (2026-10-09) |
 
 **The weights did not change**: location 0.22, physical 0.18, water 0.20,
 entitlement 0.20, financial 0.15, acquisition 0.05. Nothing below was tuned
@@ -214,6 +214,10 @@ In Burnet, only the new gate changes anything: two aggregate and lime holdings
 the area method; see the statewide report's limitations.
 
 ## Reproduce
+
+The Burnet run below was built on the Regrid export. That export and everything derived from it were
+purged on 2026-10-09 (see `docs/data-licensing.md`), so these commands no longer have inputs; they are kept as the
+record of how the run was made. Burnet can be rebuilt from TxGIO's public StratMap file instead.
 
 ```sh
 python3 platform/etl/regrid_pull.py cad_local/regrid/burnet/tx_burnet.geojson --county Burnet   # the licensed export, not in git

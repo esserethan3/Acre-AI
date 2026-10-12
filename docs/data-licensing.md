@@ -31,6 +31,10 @@ data was destroyed:
 Burnet is out of the index until it is rebuilt from a public source (TxGIO StratMap Land Parcels). Copies outside
 this repository (other branches, the VM's data directory, files already delivered) are not covered by this note.
 
+On 2026-10-12 the Regrid Burnet exports that had been uploaded to the build session (`tx_burnet` in CSV, SQL, KML,
+GeoJSON, Shapefile and GeoPackage form, eight archives, about 1.4 GB unpacked) were found in the session's upload folder
+and destroyed as well.
+
 ### Standing permissions on file — Burnet County, 2026-08-09
 
 Obtained in writing from Regrid before any data was processed. Keep this

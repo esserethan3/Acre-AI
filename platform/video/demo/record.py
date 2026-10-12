@@ -1058,7 +1058,7 @@ async def main():
             await r.point("window.__rec.find('#dslCard li', 'service-area overlap')", 0.5, 0.5, 900)
             await r.shot("pv_finding")
             await cue(2, 7.2)                                       # the finding stays up until its line has nearly ended
-            await r.spa("#/tasks", "#view h1", 0.6)
+            await r.spa("#/tasks", "#view tbody tr", 0.6)                 # the list itself, so the line never runs ahead of it
             await cue(3, 0.0)
             await r.hl(f"window.__rec.find('#view tbody tr', {json.dumps(TASK[:30])})", 3)
             await r.point(f"window.__rec.find('#view tbody tr', {json.dumps(TASK[:30])})", 0.4, 0.5, 900)

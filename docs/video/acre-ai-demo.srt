@@ -1,424 +1,428 @@
 1
-00:00:01,607 --> 00:00:07,968
+00:00:01,882 --> 00:00:08,243
 Acre AI, recorded live: one Texas land search, followed from the question to the hand-off.
 
 2
-00:00:08,018 --> 00:00:13,214
+00:00:08,293 --> 00:00:13,489
 Three tracts side by side: one to advance, one to hold, and one the screen excludes.
 
 3
-00:00:15,191 --> 00:00:19,954
+00:00:15,571 --> 00:00:20,334
 The material finding: water and sewer service areas overlap the lead tract,
 
 4
-00:00:20,004 --> 00:00:23,813
+00:00:20,384 --> 00:00:24,193
 but no will-serve letter or capacity is on record.
 
 5
-00:00:23,956 --> 00:00:26,507
+00:00:24,376 --> 00:00:26,927
 And the next steps are already on the team's list.
 
 6
-00:00:32,561 --> 00:00:38,580
-We start with the question a land team actually asked: Burnet County, 500 acres or more,
+00:00:32,982 --> 00:00:40,196
+We start with the question a land team actually asks: Hill Country, 500 acres or larger, develop and sell lots,
 
 7
-00:00:38,630 --> 00:00:42,585
-and a Develop and sell lots score strictly above 85.
+00:00:40,246 --> 00:00:41,990
+and show me the best.
 
 8
-00:00:42,635 --> 00:00:50,135
-Acre reads it back as filters, so you can check what it understood: the county, the acreage, the strategy and the score floor.
+00:00:42,040 --> 00:00:48,312
+Acre reads it back as filters, so you can check what it understood: a sixteen-county region, the acreage,
 
 9
-00:00:50,185 --> 00:00:54,394
-The answer is zero. Not a near result, not a substitute: zero.
+00:00:48,362 --> 00:00:55,836
+the strategy, and that the results are ranked by its score. No score floor was set, so nothing is cut off by a number.
 
 10
-00:00:54,444 --> 00:01:00,075
-The header says what was searched: 142,582 parcels in 253 counties.
+00:00:55,886 --> 00:01:00,652
+The funnel says what happened: 92,026 parcels analysed;
 
 11
-00:01:00,125 --> 00:01:07,366
-That's Burnet's full roll plus every tract of 500 acres or more in 252 other counties.
+00:01:00,702 --> 00:01:08,864
+3,010 meet every hard requirement and pass the eligibility gates; the 25 best are Tier 1.
 
 12
-00:01:07,416 --> 00:01:12,279
-Donley County isn't in the state's parcel collection.
+00:01:08,914 --> 00:01:13,776
+The header says what was searched: 92,026 parcels in 252 counties,
 
 13
-00:01:12,329 --> 00:01:20,123
-The edge of the ask shows how far off the rest are: 140 Burnet tracts meet everything but the score,
+00:01:13,826 --> 00:01:20,621
+every tract of 500 acres or more in the state's parcel collection. Two counties are missing:
 
 14
-00:01:20,173 --> 00:01:27,759
-and miss it by a median of about 33 points. The closest, parcel 59158, is 24.4 points short.
+00:01:20,671 --> 00:01:25,733
+Donley isn't in that collection, and Burnet's roll isn't loaded.
 
 15
-00:01:27,809 --> 00:01:32,067
-So the Burnet answer stays at zero. Lowering that bar is the team's call;
+00:01:27,095 --> 00:01:36,364
+Tier 1 is the top of the ranking, not a pass mark. Number one is a 1,012-acre Travis tract at 66.7; number two,
 
 16
-00:01:32,117 --> 00:01:35,372
-here we keep the method and widen the ground.
+00:01:36,414 --> 00:01:43,248
+a 1,515-acre Comal ranch at 66.6. The highest score anywhere in the index is 68.8,
 
 17
-00:01:35,880 --> 00:01:41,994
-The Hill Country at a score of 60 is a different question, and the chips show it: a sixteen-county region,
+00:01:43,298 --> 00:01:46,942
+so these sit near the top of the state.
 
 18
-00:01:42,044 --> 00:01:44,215
-and a floor of at least 60.
+00:01:46,992 --> 00:01:53,974
+Each passed every eligibility gate, and each carries its score, its uncertainty range and the model version.
 
 19
-00:01:44,541 --> 00:01:49,780
-22 tracts qualify. Each passed every eligibility gate, and each carries its score,
+00:01:54,024 --> 00:02:00,313
+Below the 25, the next 75 qualified tracts follow in order, so nothing is hidden by the cut.
 
 20
-00:01:49,830 --> 00:01:52,969
-its uncertainty range and the model version.
+00:02:04,319 --> 00:02:12,116
+Acre also shows what nearly made it: 503 Hill Country tracts miss only the acreage. The nearest, in Uvalde County,
 
 21
-00:01:56,974 --> 00:02:05,535
-Acre also shows what nearly made it: 3,128 Hill Country tracts miss only the score. The nearest is 0.6 points short,
+00:02:12,166 --> 00:02:18,732
+is a fifth of an acre short, and it stays a near miss; the line doesn't move to let it in.
 
 22
-00:02:05,585 --> 00:02:10,558
-and it stays a near miss; the floor doesn't move to let it in.
+00:02:18,782 --> 00:02:25,158
+193 others are large enough but fail an eligibility gate. Ask about one by its account:
 
 23
-00:02:10,608 --> 00:02:17,364
-Twenty-two others clear the score but fail an eligibility gate. Ask about one by its account:
+00:02:25,208 --> 00:02:33,630
+this 1,107-acre Travis tract meets four of five requirements, and its score of 65 would have ranked it third.
 
 24
-00:02:17,414 --> 00:02:23,639
-this 1,107-acre Travis tract meets five of six requirements, with a score of 65.
-
-25
-00:02:23,689 --> 00:02:30,464
+00:02:33,680 --> 00:02:40,455
 The one it fails is the gate, and its page names the reason: the appraisal roll lists a waste or landfill holder,
 
-26
-00:02:30,514 --> 00:02:33,361
+25
+00:02:40,505 --> 00:02:43,352
 so it isn't land a lot developer can buy.
 
+26
+00:02:43,402 --> 00:02:48,291
+No ranking would admit it. It's excluded from this search, and nobody spends a week on it.
+
 27
-00:02:33,411 --> 00:02:39,301
-No change to the score floor would admit it. It's excluded from this search, and nobody spends a week on it.
+00:02:54,300 --> 00:03:02,218
+Scenario changes the question, not the land. Raise the minimum to 1,000 acres: 231 tracts still qualify,
 
 28
-00:02:44,746 --> 00:02:52,486
-Scenario changes the question, not the land. Raise the minimum to 1,000 acres, and 6 of the 22 remain.
+00:03:02,268 --> 00:03:06,623
+18 of the 25 leave Tier 1, and the two leaders stay.
 
 29
-00:02:52,536 --> 00:02:59,605
-Put the minimum back and cap the floodplain at 5 percent instead: now 8 remain, and both leaders leave the list.
+00:03:06,673 --> 00:03:14,045
+Put the minimum back and cap the floodplain at 5 percent instead: 14 leave, and this time both leaders go with them.
 
 30
-00:03:01,038 --> 00:03:06,583
+00:03:16,608 --> 00:03:22,153
 The tracts didn't change; the requirement did. We keep the ask as written, and follow the leader.
 
 31
-00:03:11,910 --> 00:03:18,553
-On the map, the 22 run along Austin's southern edge and into the hills north of San Antonio.
+00:03:28,019 --> 00:03:35,751
+On the map, every ranked tract is drawn, and the darker markers show where the best sit: along Austin's southern edge,
 
 32
-00:03:18,603 --> 00:03:23,920
-Number one is 1,012 acres in Austin's extraterritorial jurisdiction.
+00:03:35,801 --> 00:03:40,235
+through the hills north of San Antonio, and west into Medina County.
 
 33
-00:03:23,970 --> 00:03:32,165
-Its page leads with the score: 66.7, a heuristic range of 49 to 84, and every gate passed.
+00:03:40,285 --> 00:03:45,139
+Number one is 1,012 acres in Austin's extraterritorial jurisdiction.
 
 34
-00:03:32,215 --> 00:03:37,347
-The aerial carries the district's own outline. Every measurement starts from that boundary.
+00:03:45,189 --> 00:03:53,384
+Its page leads with the score: 66.7, a heuristic range of 49 to 84, and every gate passed.
 
 35
-00:03:37,397 --> 00:03:45,324
-Parcel geometry intersects it with each constraint layer: no regulatory floodway, 88 acres of 1% floodplain,
+00:03:53,434 --> 00:03:58,566
+The aerial carries the district's own outline. Every measurement starts from that boundary.
 
 36
-00:03:45,374 --> 00:03:52,982
-about 4 acres steeper than 15%, and about 5 acres of pipeline easement at a typical 50-foot width.
+00:03:58,616 --> 00:04:06,543
+Parcel geometry intersects it with each constraint layer: no regulatory floodway, 88 acres of 1% floodplain,
 
 37
-00:03:53,032 --> 00:04:00,153
-The added column counts each acre once, so overlaps aren't subtracted twice. The result is an estimate:
+00:04:06,593 --> 00:04:14,201
+about 4 acres steeper than 15%, and about 5 acres of pipeline easement at a typical 50-foot width.
 
 38
-00:04:00,203 --> 00:04:06,561
-about 916 net developable acres on the mapped outline. Wetlands weren't measured here.
+00:04:14,251 --> 00:04:21,372
+The added column counts each acre once, so overlaps aren't subtracted twice. The result is an estimate:
 
 39
-00:04:06,611 --> 00:04:13,536
-Access is measured, not assumed: about 1,250 feet of the boundary runs beside State Highway 45.
+00:04:21,422 --> 00:04:27,780
+about 916 net developable acres on the mapped outline. Wetlands weren't measured here.
 
 40
-00:04:13,586 --> 00:04:19,096
-Frontage on a mapped road isn't legal access; that's a title question.
+00:04:27,830 --> 00:04:34,755
+Access is measured, not assumed: about 1,250 feet of the boundary runs beside State Highway 45.
 
 41
-00:04:19,146 --> 00:04:24,461
-On the land records map, the same outline sits inside its original survey, Abstract 218,
+00:04:34,805 --> 00:04:40,315
+Frontage on a mapped road isn't legal access; that's a title question.
 
 42
-00:04:24,511 --> 00:04:29,322
-with the Railroad Commission's pipelines drawn where they cross the tract.
+00:04:40,365 --> 00:04:45,680
+On the land records map, the same outline sits inside its original survey, Abstract 218,
 
 43
-00:04:33,325 --> 00:04:38,701
-Water decides what this land can become, so the water desk asks three questions in order.
+00:04:45,730 --> 00:04:50,541
+with the Railroad Commission's pipelines drawn where they cross the tract.
 
 44
-00:04:38,751 --> 00:04:44,364
-Who serves it? Creedmoor-Maha's certificated water area covers the whole tract,
+00:04:54,545 --> 00:04:59,921
+Water decides what this land can become, so the water desk asks three questions in order.
 
 45
-00:04:44,414 --> 00:04:54,102
-and Austin's sewer certificate covers 98%. The centroid sits inside Creedmoor-Maha's mapped system boundary, updated in July 2024.
+00:04:59,971 --> 00:05:05,584
+Who serves it? Creedmoor-Maha's certificated water area covers the whole tract,
 
 46
-00:04:54,152 --> 00:04:59,879
-What does that prove? A certificated area is a duty to serve on request. It isn't a connection,
+00:05:05,634 --> 00:05:15,322
+and Austin's sewer certificate covers 98%. The centroid sits inside Creedmoor-Maha's mapped system boundary, updated in July 2024.
 
 47
-00:04:59,929 --> 00:05:04,190
-capacity or a will-serve letter, and none of those is on record.
+00:05:15,372 --> 00:05:21,098
+What does that prove? A certificated area is a duty to serve on request. It isn't a connection,
 
 48
-00:05:04,240 --> 00:05:11,187
-The wastewater line is proximity only: the largest permitted treatment plant within ten miles is Kyle's,
+00:05:21,148 --> 00:05:25,410
+capacity or a will-serve letter, and none of those is on record.
 
 49
-00:05:11,237 --> 00:05:16,384
-9.5 miles away. It says nothing about Austin's capacity for this tract.
+00:05:25,460 --> 00:05:32,407
+The wastewater line is proximity only: the largest permitted treatment plant within ten miles is Kyle's,
 
 50
-00:05:16,434 --> 00:05:24,207
-What do the wells show? Drillers' reports put 13 supply wells within two miles and three on the tract,
+00:05:32,457 --> 00:05:37,604
+9.5 miles away. It says nothing about Austin's capacity for this tract.
 
 51
-00:05:24,257 --> 00:05:32,832
-drilled in 2007 and 2008 to 520 to 600 feet, with yields the drillers estimated at 5 to 8 gallons a minute.
+00:05:37,654 --> 00:05:45,426
+What do the wells show? Drillers' reports put 13 supply wells within two miles and three on the tract,
 
 52
-00:05:32,882 --> 00:05:37,592
-That's context for a fallback supply, not a forecast of what a new well would make.
+00:05:45,476 --> 00:05:54,052
+drilled in 2007 and 2008 to 520 to 600 feet, with yields the drillers estimated at 5 to 8 gallons a minute.
 
 53
-00:05:37,642 --> 00:05:41,898
-So the open question is capacity and connection. From the site page,
+00:05:54,102 --> 00:05:58,812
+That's context for a fallback supply, not a forecast of what a new well would make.
 
 54
-00:05:41,948 --> 00:05:45,254
-Acre drafts the will-serve request to Creedmoor-Maha,
+00:05:58,862 --> 00:06:03,118
+So the open question is capacity and connection. From the site page,
 
 55
-00:05:45,304 --> 00:05:50,866
-with the program's working demand of 800 acre-feet a year for the team to confirm.
+00:06:03,168 --> 00:06:06,474
+Acre drafts the will-serve request to Creedmoor-Maha,
 
 56
-00:05:50,916 --> 00:05:57,088
-Then the sewer request to the City of Austin. Both are saved as drafts; nothing is sent from the portal.
+00:06:06,524 --> 00:06:12,086
+with the program's working demand of 800 acre-feet a year for the team to confirm.
 
 57
-00:06:01,089 --> 00:06:07,590
-The Develop and sell lots score weighs six components, each with a weight, the value used and a confidence.
+00:06:12,136 --> 00:06:18,308
+Then the sewer request to the City of Austin. Both are saved as drafts; nothing is sent from the portal.
 
 58
-00:06:07,640 --> 00:06:15,572
-Financial reads 25, and the label says why: no pro forma ran, because the county's minimum lot size isn't on file.
+00:06:22,309 --> 00:06:28,810
+The Develop and sell lots score weighs six components, each with a weight, the value used and a confidence.
 
 59
-00:06:15,622 --> 00:06:21,524
-25 is a placeholder for missing evidence, not a finding that the project fails.
+00:06:28,860 --> 00:06:36,792
+Financial reads 25, and the label says why: no pro forma ran, because the county's minimum lot size isn't on file.
 
 60
-00:06:21,574 --> 00:06:30,237
-The range, 49 to 84, widens with missing inputs and low confidence. It's a heuristic, not a statistical interval.
+00:06:36,842 --> 00:06:42,744
+25 is a placeholder for missing evidence, not a finding that the project fails.
 
 61
-00:06:30,287 --> 00:06:36,411
-Every input is marked measured, estimated, assumed or unknown, with its source. Six are unknown,
+00:06:42,794 --> 00:06:51,457
+The range, 49 to 84, widens with missing inputs and low confidence. It's a heuristic, not a statistical interval.
 
 62
-00:06:36,461 --> 00:06:41,205
-including confirmed service, utility capacity and the mineral lease.
+00:06:51,507 --> 00:06:57,631
+Every input is marked measured, estimated, assumed or unknown, with its source. Six are unknown,
 
 63
-00:06:41,255 --> 00:06:46,827
-Acre readiness, 54, answers a different question: readiness for a master-planned community.
+00:06:57,681 --> 00:07:02,425
+including confirmed service, utility capacity and the mineral lease.
 
 64
-00:06:46,877 --> 00:06:51,573
-The search ranked on the lots score, and the page keeps the two apart.
+00:07:02,475 --> 00:07:08,047
+Acre readiness, 54, answers a different question: readiness for a master-planned community.
 
 65
-00:06:51,623 --> 00:06:58,577
-Develop and sell lots is the one strategy score in the portal today. The engine also weights hold and entitle,
+00:07:08,097 --> 00:07:12,793
+The search ranked on the lots score, and the page keeps the two apart.
 
 66
-00:06:58,627 --> 00:07:03,384
-recreational hold and ag-exempt split; those aren't in the portal yet.
+00:07:12,843 --> 00:07:19,797
+Develop and sell lots is the one strategy score in the portal today. The engine also weights hold and entitle,
 
 67
-00:07:07,395 --> 00:07:16,365
-Side by side, the three scores are nearly the same: 66.7, 66.6 and 65. The decisions are not.
+00:07:19,847 --> 00:07:24,604
+recreational hold and ag-exempt split; those aren't in the portal yet.
 
 68
-00:07:16,415 --> 00:07:22,414
-The Travis tract advances to diligence. Water and sewer service areas both overlap it,
+00:07:28,615 --> 00:07:37,585
+Side by side, the three scores are nearly the same: 66.7, 66.6 and 65. The decisions are not.
 
 69
-00:07:22,464 --> 00:07:29,937
-the floodplain is mapped at 8.7%, and its open questions are service, capacity and the mineral lease.
+00:07:37,635 --> 00:07:43,634
+The Travis tract advances to diligence. Water and sewer service areas both overlap it,
 
 70
-00:07:29,987 --> 00:07:34,473
-The 1,515-acre Comal ranch is on hold. It has no sewer certificate,
+00:07:43,684 --> 00:07:51,157
+the floodplain is mapped at 8.7%, and its open questions are service, capacity and the mineral lease.
 
 71
-00:07:34,523 --> 00:07:42,272
-and the soil survey rates septic fields very limited, so the wastewater path needs an engineer's scope first.
+00:07:51,207 --> 00:07:55,693
+The 1,515-acre Comal ranch is on hold. It has no sewer certificate,
 
 72
-00:07:42,322 --> 00:07:49,510
-The third is excluded by the holder gate. Its floodplain, slope and frontage were never measured, and don't need to be.
+00:07:55,743 --> 00:08:03,492
+and the soil survey rates septic fields very limited, so the wastewater path needs an engineer's scope first.
 
 73
-00:07:49,560 --> 00:07:53,694
-What would change these calls: a will-serve with capacity for the lead tract,
+00:08:03,542 --> 00:08:10,730
+The third is excluded by the holder gate. Its floodplain, slope and frontage were never measured, and don't need to be.
 
 74
-00:07:53,744 --> 00:07:58,608
-a workable wastewater plan for the ranch, or a correction to the holder on the roll.
+00:08:10,780 --> 00:08:14,914
+What would change these calls: a will-serve with capacity for the lead tract,
 
 75
-00:08:02,617 --> 00:08:09,348
-Records answer what maps can't. The lead tract lies 99% in Abstract 218, and the match is exact:
+00:08:14,964 --> 00:08:19,828
+a workable wastewater plan for the ranch, or a correction to the holder on the roll.
 
 76
-00:08:09,398 --> 00:08:14,499
-the appraisal district's own legal description names that abstract.
+00:08:23,833 --> 00:08:30,563
+Records answer what maps can't. The lead tract lies 99% in Abstract 218, and the match is exact:
 
 77
-00:08:14,549 --> 00:08:20,350
-That locates the tract in its survey. It isn't proof of ownership, and it isn't a chain of title.
+00:08:30,613 --> 00:08:35,715
+the appraisal district's own legal description names that abstract.
 
 78
-00:08:20,400 --> 00:08:24,528
-The Railroad Commission maps 24 pipeline segments across the tract.
+00:08:35,765 --> 00:08:41,566
+That locates the tract in its survey. It isn't proof of ownership, and it isn't a chain of title.
 
 79
-00:08:24,578 --> 00:08:31,300
-The grants that govern them are recorded instruments, and Travis County's clerk index isn't loaded yet.
+00:08:41,616 --> 00:08:45,744
+The Railroad Commission maps 24 pipeline segments across the tract.
 
 80
-00:08:32,798 --> 00:08:38,366
-To show what the desk does once a county's records are in, we switch to a labelled sample:
+00:08:45,794 --> 00:08:52,516
+The grants that govern them are recorded instruments, and Travis County's clerk index isn't loaded yet.
 
 81
-00:08:38,416 --> 00:08:46,339
-fourteen fictitious instruments on a real Midland County section. Every party is invented, and every page is watermarked.
+00:08:54,053 --> 00:08:59,621
+To show what the desk does once a county's records are in, we switch to a labelled sample:
 
 82
-00:08:46,389 --> 00:08:52,729
-Analysis puts them in a chain and raises flags. For a lot developer, this one is material:
+00:08:59,671 --> 00:09:07,594
+fourteen fictitious instruments on a real Midland County section. Every party is invented, and every page is watermarked.
 
 83
-00:08:52,779 --> 00:08:56,060
-the 1974 deed reserved half the minerals.
+00:09:07,644 --> 00:09:13,984
+Analysis puts them in a chain and raises flags. For a lot developer, this one is material:
 
 84
-00:08:56,110 --> 00:09:03,796
-Open the deed. Acre reads the page image itself, and highlights the reservation at 96% confidence.
+00:09:14,034 --> 00:09:17,315
+the 1974 deed reserved half the minerals.
 
 85
-00:09:03,846 --> 00:09:10,277
-A 2016 road and surface-use easement to the operator names this section too. Where it runs isn't mapped;
+00:09:17,365 --> 00:09:25,051
+Open the deed. Acre reads the page image itself, and highlights the reservation at 96% confidence.
 
 86
-00:09:10,327 --> 00:09:13,127
-that's for the instrument and a survey.
+00:09:25,101 --> 00:09:31,532
+A 2016 road and surface-use easement to the operator names this section too. Where it runs isn't mapped;
 
 87
-00:09:13,177 --> 00:09:20,505
-The reader also says what it can't trust. On the 2010 lease, a handwritten margin note goes to a person,
+00:09:31,582 --> 00:09:34,382
+that's for the instrument and a survey.
 
 88
-00:09:20,555 --> 00:09:25,039
-and a reference to Volume 2950, Page 210 isn't in the set.
+00:09:34,432 --> 00:09:41,760
+The reader also says what it can't trust. On the 2010 lease, a handwritten margin note goes to a person,
 
 89
-00:09:25,089 --> 00:09:29,304
-So the next step is concrete: tick the deed, the lease and the easement,
+00:09:41,810 --> 00:09:46,294
+and a reference to Volume 2950, Page 210 isn't in the set.
 
 90
-00:09:29,354 --> 00:09:34,985
-and Acre drafts a copy request at the clerk's page rate. It's a draft; nothing is ordered.
+00:09:46,344 --> 00:09:50,559
+So the next step is concrete: tick the deed, the lease and the easement,
 
 91
-00:09:39,605 --> 00:09:45,366
-The runsheet carries every row, its effect on title and the team's notes, and exports to Excel.
+00:09:50,609 --> 00:09:56,240
+and Acre drafts a copy request at the clerk's page rate. It's a draft; nothing is ordered.
 
 92
-00:09:48,455 --> 00:09:54,892
-Opened, the file is headed as the sample it is. It's a working list for a landman, not a title opinion.
+00:10:00,385 --> 00:10:06,146
+The runsheet carries every row, its effect on title and the team's notes, and exports to Excel.
 
 93
-00:09:58,893 --> 00:10:04,576
-Now the hand-off. From the results, tick the two tracts still in play and start a project for them.
+00:10:09,591 --> 00:10:16,028
+Opened, the file is headed as the sample it is. It's a working list for a landman, not a title opinion.
 
 94
-00:10:09,822 --> 00:10:15,693
-Save the search into the same project with monitoring on: it re-runs on the monitor's schedule,
+00:10:21,010 --> 00:10:26,693
+Now the hand-off. From the results, tick the two tracts still in play and start a project for them.
 
 95
-00:10:15,743 --> 00:10:23,717
-and a tract entering or leaving Tier 1 becomes an alert. Nothing has re-run in this demo yet, so there's no alert to show.
+00:10:32,295 --> 00:10:38,166
+Save the search into the same project with monitoring on: it re-runs on the monitor's schedule,
 
 96
-00:10:23,767 --> 00:10:28,470
-On the lead tract, the decision goes in as a note, so the reasoning travels with it.
+00:10:38,216 --> 00:10:46,190
+and a tract entering or leaving Tier 1 becomes an alert. Nothing has re-run in this demo yet, so there's no alert to show.
 
 97
-00:10:34,802 --> 00:10:39,279
-And the next step becomes a task with a date: send the two will-serve requests.
+00:10:46,240 --> 00:10:50,943
+On the lead tract, the decision goes in as a note, so the reasoning travels with it.
 
 98
-00:10:41,830 --> 00:10:47,474
-The acquisition memo packages it: the screening result, the score and its components, the deductions,
+00:10:57,419 --> 00:11:01,896
+And the next step becomes a task with a date: send the two will-serve requests.
 
 99
-00:10:47,524 --> 00:10:49,530
-and the next steps, numbered.
+00:11:04,548 --> 00:11:10,192
+The acquisition memo packages it: the screening result, the score and its components, the deductions,
 
 100
-00:10:49,580 --> 00:10:54,574
-The project holds it all: the two tracts, the monitored search, the task and the memo.
+00:11:10,242 --> 00:11:12,248
+and the next steps, numbered.
 
 101
-00:10:54,624 --> 00:11:02,313
-Every memo keeps a PDF. Download it and open the file: the same parcel, figures and caveats, ready to send.
+00:11:12,298 --> 00:11:17,292
+The project holds it all: the two tracts, the monitored search, the task and the memo.
 
 102
-00:11:06,050 --> 00:11:13,494
-The team now has a shortlist with reasons: one tract to advance, one to hold and one excluded, each with its evidence.
+00:11:17,342 --> 00:11:25,031
+Every memo keeps a PDF. Download it and open the file: the same parcel, figures and caveats, ready to send.
 
 103
-00:11:13,544 --> 00:11:18,886
-What's unverified is on the list, not hidden: capacity and connection, legal access,
+00:11:29,350 --> 00:11:36,794
+The team now has a shortlist with reasons: one tract to advance, one to hold and one excluded, each with its evidence.
 
 104
-00:11:18,936 --> 00:11:21,938
-the mineral estate and the lot economics.
+00:11:36,844 --> 00:11:42,186
+What's unverified is on the list, not hidden: capacity and connection, legal access,
 
 105
-00:11:21,988 --> 00:11:25,752
-Next for Acre: each county's clerk records, loaded and matched,
+00:11:42,236 --> 00:11:45,238
+the mineral estate and the lot economics.
 
 106
-00:11:25,802 --> 00:11:30,314
+00:11:45,288 --> 00:11:49,052
+Next for Acre: each county's clerk records, loaded and matched,
+
+107
+00:11:49,102 --> 00:11:53,616
 so the records desk runs on real instruments instead of the sample.
 

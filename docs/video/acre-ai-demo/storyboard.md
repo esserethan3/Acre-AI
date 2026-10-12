@@ -5,7 +5,7 @@ Times are in the edited film; the preview was recorded last and placed first.
 Every shot is a real interaction with the running portal. Its text is the result the
 portal showed in the recording.
 
-## Main film (11:30.4)
+## Main film (11:53.7)
 
 ### 0:00.0 · Preview
 
@@ -13,10 +13,10 @@ Status band: **LIVE · ACRE INDEX · DEMO WORKSPACE**
 
 | Time | Narration |
 |---|---|
-| 0:01.6 | Acre AI, recorded live: one Texas land search, followed from the question to the hand-off. |
-| 0:08.0 | Three tracts side by side: one to advance, one to hold, and one the screen excludes. |
-| 0:15.2 | The material finding: water and sewer service areas overlap the lead tract, but no will-serve letter or capacity is on record. |
-| 0:24.0 | And the next steps are already on the team's list. |
+| 0:01.9 | Acre AI, recorded live: one Texas land search, followed from the question to the hand-off. |
+| 0:08.3 | Three tracts side by side: one to advance, one to hold, and one the screen excludes. |
+| 0:15.6 | The material finding: water and sewer service areas overlap the lead tract, but no will-serve letter or capacity is on record. |
+| 0:24.4 | And the next steps are already on the team's list. |
 
 | Portal action | Visible result |
 |---|---|
@@ -26,93 +26,89 @@ Status band: **LIVE · ACRE INDEX · DEMO WORKSPACE**
 | Tasks page (`#/tasks`); highlight the task | Send the will-serve requests …, due 2026-10-15, site Travis 0456180304, project Hill Country lots — Q4 2026 |
 | Title card returns | The cut into chapter 1 |
 
-### 0:28.8 · 1. The ask, and what it covers
+### 0:29.2 · 1. The ask, and what it covers
 
 Status band: **LIVE · ACRE INDEX · MODEL dsl-2**
 
 | Time | Narration |
 |---|---|
-| 0:32.6 | We start with the question a land team actually asked: Burnet County, 500 acres or more, and a Develop and sell lots score strictly above 85. |
-| 0:42.6 | Acre reads it back as filters, so you can check what it understood: the county, the acreage, the strategy and the score floor. |
-| 0:50.2 | The answer is zero. Not a near result, not a substitute: zero. |
-| 0:54.4 | The header says what was searched: 142,582 parcels in 253 counties. That's Burnet's full roll plus every tract of 500 acres or more in 252 other counties. Donley County isn't in the state's parcel collection. |
-| 1:12.3 | The edge of the ask shows how far off the rest are: 140 Burnet tracts meet everything but the score, and miss it by a median of about 33 points. The closest, parcel 59158, is 24.4 points short. |
-| 1:27.8 | So the Burnet answer stays at zero. Lowering that bar is the team's call; here we keep the method and widen the ground. |
+| 0:33.0 | We start with the question a land team actually asks: Hill Country, 500 acres or larger, develop and sell lots, and show me the best. |
+| 0:42.0 | Acre reads it back as filters, so you can check what it understood: a sixteen-county region, the acreage, the strategy, and that the results are ranked by its score. No score floor was set, so nothing is cut off by a number. |
+| 0:55.9 | The funnel says what happened: 92,026 parcels analysed; 3,010 meet every hard requirement and pass the eligibility gates; the 25 best are Tier 1. |
+| 1:08.9 | The header says what was searched: 92,026 parcels in 252 counties, every tract of 500 acres or more in the state's parcel collection. Two counties are missing: Donley isn't in that collection, and Burnet's roll isn't loaded. |
 
 | Portal action | Visible result |
 |---|---|
-| Home → click the search box, type the Burnet ask, press Enter | AI Search runs. Chips: 500+ acres · Burnet County · strategy: develop and sell lots · score above 85 · use |
-| Highlight the chips | What the ask was read as |
-| Highlight the funnel | 142,582 analysed · 0 meet the hard requirements · 0 ranked · Tier 1: 0 |
-| Highlight the header '142,582 parcels · 253 counties'; audit callout | 50,556 Burnet (full roll) + 92,026 tracts of 500+ acres in 252 other counties; Donley not covered |
-| Open 'The edge of the ask' | 140 parcels miss only 'score above 85'; 0 within 25%; median miss 32.65 points; nearest Burnet 59158 (24.40 points short) |
-| Highlight 'Nothing qualified' | The zero stands; the floor is not lowered |
+| Home → click the search box, type the ask, press Enter | AI Search runs. Chips: 500+ acres · region: Hill Country (16 counties) · strategy: develop and sell lots (ranked by its score) · use |
+| Highlight the chips; point at the region, then at 'ranked by its score' | What the ask was read as: no score floor |
+| Highlight the funnel | 92,026 analysed · 3,010 meet the hard requirements · 3,010 ranked by the develop-and-sell-lots score · Tier 1: 25 |
+| Highlight the header '92,026 parcels · 252 counties'; audit callout | 92,026 tracts of 500+ acres in 252 counties (TxGIO StratMap 2026); Donley (not in TxGIO's collection) and Burnet (roll not loaded) not covered |
 
-### 1:35.3 · 1 (cont.) The Hill Country ask
+### 1:25.9 · 1 (cont.) The ranking
 
 Status band: **LIVE · ACRE INDEX · MODEL dsl-2**
 
 | Time | Narration |
 |---|---|
-| 1:35.9 | The Hill Country at a score of 60 is a different question, and the chips show it: a sixteen-county region, and a floor of at least 60. |
-| 1:44.5 | 22 tracts qualify. Each passed every eligibility gate, and each carries its score, its uncertainty range and the model version. |
+| 1:27.1 | Tier 1 is the top of the ranking, not a pass mark. Number one is a 1,012-acre Travis tract at 66.7; number two, a 1,515-acre Comal ranch at 66.6. The highest score anywhere in the index is 68.8, so these sit near the top of the state. |
+| 1:47.0 | Each passed every eligibility gate, and each carries its score, its uncertainty range and the model version. Below the 25, the next 75 qualified tracts follow in order, so nothing is hidden by the cut. |
 
 | Portal action | Visible result |
 |---|---|
-| Type the Hill Country ask in the top bar, Enter | Chips: region: Hill Country (16 counties) · score at least 60. Funnel: 22 / 22 / 22 |
-| Scroll to Tier 1; highlight row 1 | #1 Travis 0456180304, 1,012 ac, 66.7, range 49.1–84.3 · dsl-2, financial: no pro forma — 25 placeholder (not a finding), gates passed |
+| Scroll to Tier 1; highlight row 1, then row 2 | #1 Travis 0456180304, 1,012 ac, 66.7, range 49.1–84.3 · dsl-2, gates passed; #2 Comal 780802000100, 1,515 ac, 66.6, range 48.4–84.9 |
+| Highlight row 1's gates and version; scroll to 'Qualified, next 75' | Every row: score, range, model version, financial evidence, GATES PASSED; the next 75 qualified tracts follow the 25 |
 
-### 1:53.2 · 2. Why not, and what if
+### 2:00.5 · 2. Why not, and what if
 
 Status band: **LIVE · ACRE INDEX · MODEL dsl-2**
 
 | Time | Narration |
 |---|---|
-| 1:57.0 | Acre also shows what nearly made it: 3,128 Hill Country tracts miss only the score. The nearest is 0.6 points short, and it stays a near miss; the floor doesn't move to let it in. |
-| 2:10.6 | Twenty-two others clear the score but fail an eligibility gate. Ask about one by its account: this 1,107-acre Travis tract meets five of six requirements, with a score of 65. |
-| 2:23.7 | The one it fails is the gate, and its page names the reason: the appraisal roll lists a waste or landfill holder, so it isn't land a lot developer can buy. |
-| 2:33.4 | No change to the score floor would admit it. It's excluded from this search, and nobody spends a week on it. |
+| 2:04.3 | Acre also shows what nearly made it: 503 Hill Country tracts miss only the acreage. The nearest, in Uvalde County, is a fifth of an acre short, and it stays a near miss; the line doesn't move to let it in. |
+| 2:18.8 | 193 others are large enough but fail an eligibility gate. Ask about one by its account: this 1,107-acre Travis tract meets four of five requirements, and its score of 65 would have ranked it third. |
+| 2:33.7 | The one it fails is the gate, and its page names the reason: the appraisal roll lists a waste or landfill holder, so it isn't land a lot developer can buy. |
+| 2:43.4 | No ranking would admit it. It's excluded from this search, and nobody spends a week on it. |
 
 | Portal action | Visible result |
 |---|---|
-| Open 'The edge of the ask'; highlight the score row and the nearest | 3,128 short on score, 694 within 25%, median 18.20 points; nearest Travis 0126470401 (0.60 points short) |
-| Highlight 'passes the develop-and-sell-lots gates' | 22 parcels fail only a gate |
-| Open 'Why not this parcel?'; type Travis / 0456080104; Ask | Travis County 0456080104, 1,107.5 acres, 5 of 6 met; gates: not met; score 65: met |
+| Open 'The edge of the ask'; highlight the acreage row and the nearest | 503 short on acreage, 218 within 25%, median miss 161.25 acres; nearest Uvalde A0766-0006-00 (0.19 acres short) |
+| Highlight 'passes the develop-and-sell-lots gates' | 193 parcels fail only a gate |
+| Open 'Why not this parcel?'; type Travis / 0456080104; Ask | Travis County 0456080104, 1,107.5 acres, 4 of 5 hard requirements met; gates: not met |
 | Click 'Site Intelligence →' | Hero: 65.0, BLOCKED BY A GATE |
 | Scroll to the Develop and sell lots card; highlight 'Blocked:' | Blocked: the owner is a non-development holder (waste or landfill) |
 
-### 2:39.5 · 2 (cont.) Scenario
+### 2:48.5 · 2 (cont.) Scenario
 
 Status band: **LIVE · ACRE INDEX · MODEL dsl-2**
 
 | Time | Narration |
 |---|---|
-| 2:44.7 | Scenario changes the question, not the land. Raise the minimum to 1,000 acres, and 6 of the 22 remain. |
-| 2:52.5 | Put the minimum back and cap the floodplain at 5 percent instead: now 8 remain, and both leaders leave the list. |
-| 3:01.0 | The tracts didn't change; the requirement did. We keep the ask as written, and follow the leader. |
+| 2:54.3 | Scenario changes the question, not the land. Raise the minimum to 1,000 acres: 231 tracts still qualify, 18 of the 25 leave Tier 1, and the two leaders stay. |
+| 3:06.7 | Put the minimum back and cap the floodplain at 5 percent instead: 14 leave, and this time both leaders go with them. |
+| 3:16.6 | The tracts didn't change; the requirement did. We keep the ask as written, and follow the leader. |
 
 | Portal action | Visible result |
 |---|---|
-| Back to the search; open Scenario; Acres min 1000; Compare | Tier 1 22 → 6 (−16); target 1,000–3,000 ac |
-| Acres min back to 500; Flood % 5; Compare | Tier 1 22 → 8 (−14); Leave Tier 1 list opens with Travis 0456180304 (66.7) and Comal 780802000100 (66.6) |
+| Back to the search; open Scenario; Acres min 1000; Compare | Meet the hard requirements 3,010 → 231 (−2,779); Tier 1 25 → 25; Leave Tier 1 (18), led by Travis 0464080504 (64.6, 840 ac); 7 of the base Tier 1 stay |
+| Acres min back to 500; Flood % 5; Compare | Meet the hard requirements 3,010 → 2,946 (−64); Leave Tier 1 (14) opens with Travis 0456180304 (66.7) and Comal 780802000100 (66.6); 11 stay |
 
-### 3:06.8 · 3. One tract, on the map
+### 3:22.4 · 3. One tract, on the map
 
 Status band: **LIVE PUBLIC DATA · FEMA · USGS · RRC · TxDOT**
 
 | Time | Narration |
 |---|---|
-| 3:11.9 | On the map, the 22 run along Austin's southern edge and into the hills north of San Antonio. Number one is 1,012 acres in Austin's extraterritorial jurisdiction. |
-| 3:24.0 | Its page leads with the score: 66.7, a heuristic range of 49 to 84, and every gate passed. |
-| 3:32.2 | The aerial carries the district's own outline. Every measurement starts from that boundary. |
-| 3:37.4 | Parcel geometry intersects it with each constraint layer: no regulatory floodway, 88 acres of 1% floodplain, about 4 acres steeper than 15%, and about 5 acres of pipeline easement at a typical 50-foot width. |
-| 3:53.0 | The added column counts each acre once, so overlaps aren't subtracted twice. The result is an estimate: about 916 net developable acres on the mapped outline. Wetlands weren't measured here. |
-| 4:06.6 | Access is measured, not assumed: about 1,250 feet of the boundary runs beside State Highway 45. Frontage on a mapped road isn't legal access; that's a title question. |
-| 4:19.1 | On the land records map, the same outline sits inside its original survey, Abstract 218, with the Railroad Commission's pipelines drawn where they cross the tract. |
+| 3:28.0 | On the map, every ranked tract is drawn, and the darker markers show where the best sit: along Austin's southern edge, through the hills north of San Antonio, and west into Medina County. Number one is 1,012 acres in Austin's extraterritorial jurisdiction. |
+| 3:45.2 | Its page leads with the score: 66.7, a heuristic range of 49 to 84, and every gate passed. |
+| 3:53.4 | The aerial carries the district's own outline. Every measurement starts from that boundary. |
+| 3:58.6 | Parcel geometry intersects it with each constraint layer: no regulatory floodway, 88 acres of 1% floodplain, about 4 acres steeper than 15%, and about 5 acres of pipeline easement at a typical 50-foot width. |
+| 4:14.3 | The added column counts each acre once, so overlaps aren't subtracted twice. The result is an estimate: about 916 net developable acres on the mapped outline. Wetlands weren't measured here. |
+| 4:27.8 | Access is measured, not assumed: about 1,250 feet of the boundary runs beside State Highway 45. Frontage on a mapped road isn't legal access; that's a title question. |
+| 4:40.4 | On the land records map, the same outline sits inside its original survey, Abstract 218, with the Railroad Commission's pipelines drawn where they cross the tract. |
 
 | Portal action | Visible result |
 |---|---|
-| 'Show on map'; frame the 22; fly to #1; click its point; popup | Ranked points labelled '#1 66.7' and so on; the popup's 'Site Intelligence →' |
+| 'Show on map'; frame Tier 1; fly to #1; click its point; popup | Every ranked tract drawn and labelled by rank and score, the best in darker markers (Travis, Hays, Comal, Medina); the popup's 'Open site →' |
 | Open the site page; highlight the hero | Travis 0456180304 · 1,012.2 acres (district legal) · Austin ETJ · 66.7 · range 49.1–84.3 · gates passed · readiness 54 |
 | Scroll to the aerial | NAIP 2022-06-08 with the district outline (cyan) |
 | Parcel geometry: highlight floodway, 1% floodplain, >15% grade, pipelines in turn | 0.0 / 87.8 (87.8 added) / 3.8 (2.9 added) / 5.3 (5.2 added) acres |
@@ -120,20 +116,20 @@ Status band: **LIVE PUBLIC DATA · FEMA · USGS · RRC · TxDOT**
 | Highlight the frontage line | road frontage 1,254 ft on SH 45; not a survey of access |
 | Back to the top → 'Land records' → overview map | Survey A-218 (red), the tract (teal), RRC pipelines (purple), I-35 and SH 45 on the USGS imagery |
 
-### 4:29.5 · 4. Water and wastewater
+### 4:50.7 · 4. Water and wastewater
 
 Status band: **LIVE PUBLIC DATA · PUC · TWDB · TCEQ · EPA**
 
 | Time | Narration |
 |---|---|
-| 4:33.3 | Water decides what this land can become, so the water desk asks three questions in order. |
-| 4:38.8 | Who serves it? Creedmoor-Maha's certificated water area covers the whole tract, and Austin's sewer certificate covers 98%. The centroid sits inside Creedmoor-Maha's mapped system boundary, updated in July 2024. |
-| 4:54.2 | What does that prove? A certificated area is a duty to serve on request. It isn't a connection, capacity or a will-serve letter, and none of those is on record. |
-| 5:04.2 | The wastewater line is proximity only: the largest permitted treatment plant within ten miles is Kyle's, 9.5 miles away. It says nothing about Austin's capacity for this tract. |
-| 5:16.4 | What do the wells show? Drillers' reports put 13 supply wells within two miles and three on the tract, drilled in 2007 and 2008 to 520 to 600 feet, with yields the drillers estimated at 5 to 8 gallons a minute. |
-| 5:32.9 | That's context for a fallback supply, not a forecast of what a new well would make. |
-| 5:37.6 | So the open question is capacity and connection. From the site page, Acre drafts the will-serve request to Creedmoor-Maha, with the program's working demand of 800 acre-feet a year for the team to confirm. |
-| 5:50.9 | Then the sewer request to the City of Austin. Both are saved as drafts; nothing is sent from the portal. |
+| 4:54.5 | Water decides what this land can become, so the water desk asks three questions in order. |
+| 4:60.0 | Who serves it? Creedmoor-Maha's certificated water area covers the whole tract, and Austin's sewer certificate covers 98%. The centroid sits inside Creedmoor-Maha's mapped system boundary, updated in July 2024. |
+| 5:15.4 | What does that prove? A certificated area is a duty to serve on request. It isn't a connection, capacity or a will-serve letter, and none of those is on record. |
+| 5:25.5 | The wastewater line is proximity only: the largest permitted treatment plant within ten miles is Kyle's, 9.5 miles away. It says nothing about Austin's capacity for this tract. |
+| 5:37.7 | What do the wells show? Drillers' reports put 13 supply wells within two miles and three on the tract, drilled in 2007 and 2008 to 520 to 600 feet, with yields the drillers estimated at 5 to 8 gallons a minute. |
+| 5:54.1 | That's context for a fallback supply, not a forecast of what a new well would make. |
+| 5:58.9 | So the open question is capacity and connection. From the site page, Acre drafts the will-serve request to Creedmoor-Maha, with the program's working demand of 800 acre-feet a year for the team to confirm. |
+| 6:12.1 | Then the sewer request to the City of Austin. Both are saved as drafts; nothing is sent from the portal. |
 
 | Portal action | Visible result |
 |---|---|
@@ -146,18 +142,18 @@ Status band: **LIVE PUBLIC DATA · PUC · TWDB · TCEQ · EPA**
 | 'Site page →'; Verification card; 'Draft the letter' on Water will-serve; the letter; Save the draft | A draft to Creedmoor-Maha WSC: will-serve for about 800 acre-ft/yr, connection point, fees |
 | 'Draft the letter' on Sewer will-serve; Save | Two drafts listed under Verification |
 
-### 5:57.3 · 5. What the score is, and isn't
+### 6:18.5 · 5. What the score is, and isn't
 
 Status band: **LIVE · MODEL dsl-2 (2026-10-08)**
 
 | Time | Narration |
 |---|---|
-| 6:01.1 | The Develop and sell lots score weighs six components, each with a weight, the value used and a confidence. |
-| 6:07.6 | Financial reads 25, and the label says why: no pro forma ran, because the county's minimum lot size isn't on file. 25 is a placeholder for missing evidence, not a finding that the project fails. |
-| 6:21.6 | The range, 49 to 84, widens with missing inputs and low confidence. It's a heuristic, not a statistical interval. |
-| 6:30.3 | Every input is marked measured, estimated, assumed or unknown, with its source. Six are unknown, including confirmed service, utility capacity and the mineral lease. |
-| 6:41.3 | Acre readiness, 54, answers a different question: readiness for a master-planned community. The search ranked on the lots score, and the page keeps the two apart. |
-| 6:51.6 | Develop and sell lots is the one strategy score in the portal today. The engine also weights hold and entitle, recreational hold and ag-exempt split; those aren't in the portal yet. |
+| 6:22.3 | The Develop and sell lots score weighs six components, each with a weight, the value used and a confidence. |
+| 6:28.9 | Financial reads 25, and the label says why: no pro forma ran, because the county's minimum lot size isn't on file. 25 is a placeholder for missing evidence, not a finding that the project fails. |
+| 6:42.8 | The range, 49 to 84, widens with missing inputs and low confidence. It's a heuristic, not a statistical interval. |
+| 6:51.5 | Every input is marked measured, estimated, assumed or unknown, with its source. Six are unknown, including confirmed service, utility capacity and the mineral lease. |
+| 7:02.5 | Acre readiness, 54, answers a different question: readiness for a master-planned community. The search ranked on the lots score, and the page keeps the two apart. |
+| 7:12.8 | Develop and sell lots is the one strategy score in the portal today. The engine also weights hold and entitle, recreational hold and ag-exempt split; those aren't in the portal yet. |
 
 | Portal action | Visible result |
 |---|---|
@@ -168,17 +164,17 @@ Status band: **LIVE · MODEL dsl-2 (2026-10-08)**
 | Back to the hero; highlight readiness | Acre readiness 54 · INVESTIGATE |
 | Highlight the card title | The other three strategies are engine-only (said, not shown) |
 
-### 7:03.6 · 6. Three tracts, three decisions
+### 7:24.8 · 6. Three tracts, three decisions
 
 Status band: **LIVE · ACRE INDEX · MODEL dsl-2**
 
 | Time | Narration |
 |---|---|
-| 7:07.4 | Side by side, the three scores are nearly the same: 66.7, 66.6 and 65. The decisions are not. |
-| 7:16.4 | The Travis tract advances to diligence. Water and sewer service areas both overlap it, the floodplain is mapped at 8.7%, and its open questions are service, capacity and the mineral lease. |
-| 7:30.0 | The 1,515-acre Comal ranch is on hold. It has no sewer certificate, and the soil survey rates septic fields very limited, so the wastewater path needs an engineer's scope first. |
-| 7:42.3 | The third is excluded by the holder gate. Its floodplain, slope and frontage were never measured, and don't need to be. |
-| 7:49.6 | What would change these calls: a will-serve with capacity for the lead tract, a workable wastewater plan for the ranch, or a correction to the holder on the roll. |
+| 7:28.6 | Side by side, the three scores are nearly the same: 66.7, 66.6 and 65. The decisions are not. |
+| 7:37.6 | The Travis tract advances to diligence. Water and sewer service areas both overlap it, the floodplain is mapped at 8.7%, and its open questions are service, capacity and the mineral lease. |
+| 7:51.2 | The 1,515-acre Comal ranch is on hold. It has no sewer certificate, and the soil survey rates septic fields very limited, so the wastewater path needs an engineer's scope first. |
+| 8:03.5 | The third is excluded by the holder gate. Its floodplain, slope and frontage were never measured, and don't need to be. |
+| 8:10.8 | What would change these calls: a will-serve with capacity for the lead tract, a workable wastewater plan for the ranch, or a correction to the holder on the roll. |
 
 | Portal action | Visible result |
 |---|---|
@@ -188,15 +184,15 @@ Status band: **LIVE · ACRE INDEX · MODEL dsl-2**
 | Highlight the Gates cell for Travis 0456080104, then its floodplain cell | blocked: the owner is a non-development holder (waste or landfill) · unknown |
 | Highlight the Open questions row | What would change each call |
 
-### 7:58.8 · 7. From a record to a next step
+### 8:20.0 · 7. From a record to a next step
 
 Status band: **LIVE PUBLIC DATA · GLO · RRC · TxGIO**
 
 | Time | Narration |
 |---|---|
-| 8:02.6 | Records answer what maps can't. The lead tract lies 99% in Abstract 218, and the match is exact: the appraisal district's own legal description names that abstract. |
-| 8:14.5 | That locates the tract in its survey. It isn't proof of ownership, and it isn't a chain of title. |
-| 8:20.4 | The Railroad Commission maps 24 pipeline segments across the tract. The grants that govern them are recorded instruments, and Travis County's clerk index isn't loaded yet. |
+| 8:23.8 | Records answer what maps can't. The lead tract lies 99% in Abstract 218, and the match is exact: the appraisal district's own legal description names that abstract. |
+| 8:35.8 | That locates the tract in its survey. It isn't proof of ownership, and it isn't a chain of title. |
+| 8:41.6 | The Railroad Commission maps 24 pipeline segments across the tract. The grants that govern them are recorded instruments, and Travis County's clerk index isn't loaded yet. |
 
 | Portal action | Visible result |
 |---|---|
@@ -204,20 +200,20 @@ Status band: **LIVE PUBLIC DATA · GLO · RRC · TxGIO**
 | Highlight the EXACT basis | EXACT: the appraisal district's own legal description names this abstract or section |
 | Highlight the counts, then the clerk notice | 0 documents · 1 well on the tract · 24 mapped pipeline segments · no clerk records for Travis County yet |
 
-### 8:31.5 · 7 (cont.) The labelled sample
+### 8:52.7 · 7 (cont.) The labelled sample
 
 Status band: **SAMPLE INSTRUMENTS · FICTITIOUS PARTIES**
 
 | Time | Narration |
 |---|---|
-| 8:32.8 | To show what the desk does once a county's records are in, we switch to a labelled sample: fourteen fictitious instruments on a real Midland County section. Every party is invented, and every page is watermarked. |
-| 8:46.4 | Analysis puts them in a chain and raises flags. For a lot developer, this one is material: the 1974 deed reserved half the minerals. |
-| 8:56.1 | Open the deed. Acre reads the page image itself, and highlights the reservation at 96% confidence. |
-| 9:03.8 | A 2016 road and surface-use easement to the operator names this section too. Where it runs isn't mapped; that's for the instrument and a survey. |
-| 9:13.2 | The reader also says what it can't trust. On the 2010 lease, a handwritten margin note goes to a person, and a reference to Volume 2950, Page 210 isn't in the set. |
-| 9:25.1 | So the next step is concrete: tick the deed, the lease and the easement, and Acre drafts a copy request at the clerk's page rate. It's a draft; nothing is ordered. |
-| 9:39.6 | The runsheet carries every row, its effect on title and the team's notes, and exports to Excel. |
-| 9:48.5 | Opened, the file is headed as the sample it is. It's a working list for a landman, not a title opinion. |
+| 8:54.1 | To show what the desk does once a county's records are in, we switch to a labelled sample: fourteen fictitious instruments on a real Midland County section. Every party is invented, and every page is watermarked. |
+| 9:07.6 | Analysis puts them in a chain and raises flags. For a lot developer, this one is material: the 1974 deed reserved half the minerals. |
+| 9:17.4 | Open the deed. Acre reads the page image itself, and highlights the reservation at 96% confidence. |
+| 9:25.1 | A 2016 road and surface-use easement to the operator names this section too. Where it runs isn't mapped; that's for the instrument and a survey. |
+| 9:34.4 | The reader also says what it can't trust. On the 2010 lease, a handwritten margin note goes to a person, and a reference to Volume 2950, Page 210 isn't in the set. |
+| 9:46.3 | So the next step is concrete: tick the deed, the lease and the easement, and Acre drafts a copy request at the clerk's page rate. It's a draft; nothing is ordered. |
+| 10:00.4 | The runsheet carries every row, its effect on title and the team's notes, and exports to Excel. |
+| 10:09.6 | Opened, the file is headed as the sample it is. It's a working list for a landman, not a title opinion. |
 
 | Portal action | Visible result |
 |---|---|
@@ -231,19 +227,19 @@ Status band: **SAMPLE INSTRUMENTS · FICTITIOUS PARTIES**
 | Runsheet tab; type a note on #1; Export to Excel | Note saved; runsheet-Midland-00004110.013.1000-SAMPLE.xlsx downloaded |
 | Open the downloaded file | Row 2: 'SAMPLE INSTRUMENTS — fictitious parties, shown to demonstrate the desk; not this tract's record'; row #1 with its effect on title and the note in 'Your notes' |
 
-### 9:55.1 · 8. Hand it to the acquisition team
+### 10:16.2 · 8. Hand it to the acquisition team
 
 Status band: **LIVE · DEMO WORKSPACE**
 
 | Time | Narration |
 |---|---|
-| 9:58.9 | Now the hand-off. From the results, tick the two tracts still in play and start a project for them. |
-| 10:09.8 | Save the search into the same project with monitoring on: it re-runs on the monitor's schedule, and a tract entering or leaving Tier 1 becomes an alert. Nothing has re-run in this demo yet, so there's no alert to show. |
-| 10:23.8 | On the lead tract, the decision goes in as a note, so the reasoning travels with it. |
-| 10:34.8 | And the next step becomes a task with a date: send the two will-serve requests. |
-| 10:41.8 | The acquisition memo packages it: the screening result, the score and its components, the deductions, and the next steps, numbered. |
-| 10:49.6 | The project holds it all: the two tracts, the monitored search, the task and the memo. |
-| 10:54.6 | Every memo keeps a PDF. Download it and open the file: the same parcel, figures and caveats, ready to send. |
+| 10:21.0 | Now the hand-off. From the results, tick the two tracts still in play and start a project for them. |
+| 10:32.3 | Save the search into the same project with monitoring on: it re-runs on the monitor's schedule, and a tract entering or leaving Tier 1 becomes an alert. Nothing has re-run in this demo yet, so there's no alert to show. |
+| 10:46.2 | On the lead tract, the decision goes in as a note, so the reasoning travels with it. |
+| 10:57.4 | And the next step becomes a task with a date: send the two will-serve requests. |
+| 11:04.5 | The acquisition memo packages it: the screening result, the score and its components, the deductions, and the next steps, numbered. |
+| 11:12.3 | The project holds it all: the two tracts, the monitored search, the task and the memo. |
+| 11:17.3 | Every memo keeps a PDF. Download it and open the file: the same parcel, figures and caveats, ready to send. |
 
 | Portal action | Visible result |
 |---|---|
@@ -255,13 +251,13 @@ Status band: **LIVE · DEMO WORKSPACE**
 | Project page | Board: 2 identified · Saved searches: monitored · Deadlines: the task · Reports: the memo |
 | Reports → PDF (download) → open the file | The downloaded PDF: page 1 (screening result, score, components, deductions, next steps) |
 
-### 11:05.0 · Close
+### 11:28.3 · Close
 
 | Time | Narration |
 |---|---|
-| 11:06.1 | The team now has a shortlist with reasons: one tract to advance, one to hold and one excluded, each with its evidence. |
-| 11:13.5 | What's unverified is on the list, not hidden: capacity and connection, legal access, the mineral estate and the lot economics. |
-| 11:22.0 | Next for Acre: each county's clerk records, loaded and matched, so the records desk runs on real instruments instead of the sample. |
+| 11:29.4 | The team now has a shortlist with reasons: one tract to advance, one to hold and one excluded, each with its evidence. |
+| 11:36.8 | What's unverified is on the list, not hidden: capacity and connection, legal access, the mineral estate and the lot economics. |
+| 11:45.3 | Next for Acre: each county's clerk records, loaded and matched, so the records desk runs on real instruments instead of the sample. |
 
 | Portal action | Visible result |
 |---|---|

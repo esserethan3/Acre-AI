@@ -39,7 +39,7 @@ SHOTS = {
         ("Acres min back to 500; Flood % 5; Compare", "Meet the hard requirements 3,010 → 2,946 (−64); Leave Tier 1 (14) opens with Travis 0456180304 (66.7) and Comal 780802000100 (66.6); 11 stay"),
     ],
     "anchor": [
-        ("'Show on map'; frame the 25; fly to #1; click its point; popup", "Ranked points labelled '#1 66.7' and so on, in Travis, Hays, Comal and Medina; the popup's 'Site Intelligence →'"),
+        ("'Show on map'; frame Tier 1; fly to #1; click its point; popup", "Every ranked tract drawn and labelled by rank and score, the best in darker markers (Travis, Hays, Comal, Medina); the popup's 'Open site →'"),
         ("Open the site page; highlight the hero", "Travis 0456180304 · 1,012.2 acres (district legal) · Austin ETJ · 66.7 · range 49.1–84.3 · gates passed · readiness 54"),
         ("Scroll to the aerial", "NAIP 2022-06-08 with the district outline (cyan)"),
         ("Parcel geometry: highlight floodway, 1% floodplain, >15% grade, pipelines in turn", "0.0 / 87.8 (87.8 added) / 3.8 (2.9 added) / 5.3 (5.2 added) acres"),

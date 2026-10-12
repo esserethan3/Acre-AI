@@ -24,7 +24,10 @@ drive's sample pack (`inspect_drive.py`); no code changes.
 - Columns are named by position (`columns`) or, when the file has a header row, renamed from the
   county's names (`rename`). `_` marks a column not used yet.
 - Document columns: `instrument`, `book_type`, `volume`, `page`, `recorded`, `instrument_date`,
-  `doc_type` (a code) or `doc_desc` (words), `consideration`, `pages`.
+  `doc_type` (a code) or `doc_desc` (words), `remarks` (the clerk's free-text comment, where the
+  index has one), `consideration`, `pages`. The code, the description, the remarks and the legal
+  description feed the `water` facet (see `WATER_RULES` in `index_format.py`); the check report's
+  `water_codes` lists the county's own codes that flagged so a profile author can confirm them.
 - Parties come either as separate `grantors`/`grantees` sections or one `parties` section with a
   `role` column and a `role_map` (for example `{"OR": "grantor", "EE": "grantee"}`). Names are
   `name`, or `last` and `first`.

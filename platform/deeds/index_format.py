@@ -12,7 +12,8 @@ readers here turn any of them into the same four tables:
 
     documents  one row per recorded instrument: county, instrument, book_type, volume, page,
                recorded, instrument_date, doc_type (the county's code), doc_class (ours),
-               consideration, pages, image_paths, source
+               water (the water facet: which kind of water instrument it is, or blank),
+               water_terms (the words that said so), consideration, pages, image_paths, source
     parties    county, instrument, role (grantor | grantee), seq, name, name_norm
     legals     county, instrument, seq, kind, subdivision, lot, block, section, township,
                survey, abstract, acres, text  (parsed out of free text when the county gives
@@ -39,7 +40,7 @@ import zipfile
 from xml.etree import ElementTree
 
 DOC_FIELDS = ["county", "instrument", "book_type", "volume", "page", "recorded", "instrument_date", "doc_type",
-              "doc_class", "consideration", "pages", "image_paths", "source"]
+              "doc_class", "water", "water_terms", "consideration", "pages", "image_paths", "source"]
 PARTY_FIELDS = ["county", "instrument", "role", "seq", "name", "name_norm"]
 LEGAL_FIELDS = ["county", "instrument", "seq", "kind", "subdivision", "lot", "block", "section", "township",
                 "survey", "abstract", "acres", "text"]
@@ -133,6 +134,49 @@ def doc_class(code):
         if re.search(pat, c):
             return cls
     return "other"
+
+
+# ---------------------------------------------------------------- the water facet
+# A county clerk records no hydrology, but the instruments that decide WHO CONTROLS a tract's water are here and
+# nowhere else: groundwater severed or reserved in a deed, a water lease or purchase agreement (the frac-water
+# market), a water-line easement, a well-site agreement, a saltwater-disposal agreement, a utility district.
+# The first rule whose pattern matches names the class; the words every rule matched are kept as the terms.
+# Fields are joined with " | " and a pattern never reaches across one, so a reservation in the remarks is not
+# read against the legal description. Checked in order: the specific instrument before the bare word.
+WATER_RULES = [
+    ("swd", r"SALT[- ]?WATER DISPOSAL|\bSWD\b|PRODUCED WATER|DISPOSAL WELL"),
+    ("groundwater_deed", r"GROUND[- ]?WATER (?:DEED|CONVEYANCE|ESTATE)|WATER RIGHTS? DEED|DEED (?:OF|TO) (?:ALL )?(?:GROUND[- ]?)?WATER"
+                         r"|CONVEY\w*(?: OF)?(?: ALL)? (?:GROUND[- ]?)?WATER RIGHTS?"),
+    ("water_reservation", r"RESERV\w*[^|]{0,40}?(?:GROUND[- ]?)?WATER|(?:GROUND[- ]?)?WATER[^|]{0,40}?RESERV\w*"),
+    ("water_district", r"MUNICIPAL UTILITY DISTRICT|WATER CONTROL (?:AND|&) IMPROVEMENT|FRESH ?WATER SUPPLY DISTRICT|WATER SUPPLY CORP|\bWSC\b"),
+    ("water_lease", r"(?:GROUND[- ]?)?WATER (?:LEASE|PURCHASE|SUPPLY|SALES?|SOURCE|USE|SERVICES?)(?: (?:AGREEMENT|CONTRACT|LEASE))?"
+                    r"|FRAC(?:K|KING)? WATER|WATER FOR (?:OIL|GAS|DRILLING)"),
+    ("water_easement", r"WATER ?(?:LINE|PIPE ?LINE|MAIN|TRANSMISSION)|(?:EASEMENT|RIGHT[- ]OF[- ]WAY)[^|]{0,40}?WATER|WATER[^|]{0,40}?(?:EASEMENT|RIGHT[- ]OF[- ]WAY)"),
+    ("water_well", r"WATER WELL|WELL[- ]?SITE|WATER FACILIT"),
+    ("water_other", r"GROUND[- ]?WATER|\bWATER\b|AQUIFER|\bH2O\b|IRRIGATION"),
+]
+# In a legal description "WATER" is as often a street or a subdivision name (CLEARWATER never matches: no word
+# boundary inside it; WATER STREET does). So a legal description only speaks when it names the instrument's subject.
+WATER_IN_LEGAL = r"GROUND[- ]?WATER|WATER RIGHTS?|WATER WELL|WATER LEASE|WATER ?(?:LINE|PIPE ?LINE)|AQUIFER|SALT[- ]?WATER|\bSWD\b"
+
+
+def water_class(*texts, legal=False):
+    """(class, terms) for the water facet of one instrument, from its type code, description and remarks;
+    with legal=True the text is a legal description and must name a water subject before any rule is tried."""
+    t = " | ".join(str(x or "") for x in texts).upper()
+    if not t.strip(" |"):
+        return "", ""
+    if legal and not re.search(WATER_IN_LEGAL, t):
+        return "", ""
+    cls, terms = "", []
+    for name, pat in WATER_RULES:
+        for m in re.finditer(pat, t):
+            w = re.sub(r"\s+", " ", m.group(0)).strip()
+            if w and w not in terms:
+                terms.append(w)
+        if terms and not cls:
+            cls = name
+    return cls, "; ".join(terms)[:200]
 
 
 # ---------------------------------------------------------------- legal descriptions
@@ -326,10 +370,11 @@ def build(profile, root):
         cls = doc_class(code)
         if cls in ("other", "unknown") and desc:
             cls = doc_class(desc)
+        water, water_terms = water_class(code, desc, r.get("remarks"))
         d = {"county": county, "instrument": key, "book_type": r.get("book_type") or dspec.get("book_type", ""),
              "volume": r.get("volume", ""), "page": r.get("page", ""), "recorded": recorded,
              "instrument_date": parse_date(r.get("instrument_date")), "doc_type": code or desc,
-             "doc_class": cls, "consideration": parse_money(r.get("consideration")),
+             "doc_class": cls, "water": water, "water_terms": water_terms, "consideration": parse_money(r.get("consideration")),
              "pages": parse_int(r.get("pages")), "image_paths": "", "source": r["_source"]}
         if key in docs:                       # same instrument listed twice: keep the first, fill gaps
             for k, v in d.items():
@@ -376,6 +421,8 @@ def build(profile, root):
             row["acres"] = parse_money(row["acres"]) if row["acres"] else None
             row["text"] = text
             out["legals"].append(row)
+            if key in docs and not docs[key]["water"] and text:     # a legal description naming the water subject
+                docs[key]["water"], docs[key]["water_terms"] = water_class(text, legal=True)
 
     if profile.get("xrefs"):
         for r in records(root, profile["xrefs"]):
@@ -430,6 +477,11 @@ def check(out, stats):
     for d in out["documents"]:
         if d["doc_class"] in ("other", "unknown"):
             unknown_codes[d["doc_type"]] = unknown_codes.get(d["doc_type"], 0) + 1
+    by_water, water_codes = {}, {}
+    for d in out["documents"]:
+        if d.get("water"):
+            by_water[d["water"]] = by_water.get(d["water"], 0) + 1
+            water_codes[d["doc_type"]] = water_codes.get(d["doc_type"], 0) + 1
     rep = {
         "documents": len(out["documents"]), "parties": len(out["parties"]), "legals": len(out["legals"]), "xrefs": len(out["xrefs"]),
         "recorded_range": [dates[0], dates[-1]] if dates else None,
@@ -442,6 +494,8 @@ def check(out, stats):
         "parties_with_unknown_role": stats["skipped_parties"],
         "by_class": dict(sorted(by_class.items(), key=lambda kv: -kv[1])),
         "codes_not_classified": dict(sorted(unknown_codes.items(), key=lambda kv: -kv[1])[:40]),
+        "by_water": dict(sorted(by_water.items(), key=lambda kv: -kv[1])),
+        "water_codes": dict(sorted(water_codes.items(), key=lambda kv: -kv[1])[:40]),
         "images": stats.get("images"),
     }
     return rep

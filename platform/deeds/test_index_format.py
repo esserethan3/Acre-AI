@@ -199,6 +199,50 @@ try:
         n = con.execute(f"select count(*) from '{dest}/parties.parquet' p join '{dest}/documents.parquet' d using (instrument) where p.role = 'grantee'").fetchone()[0]
         check(saved["parquet"] and n == 2, "Parquet tables join on instrument (what the search reads)")
 
+    print("the water facet")
+    W = lambda *t, **k: F.water_class(*t, **k)[0]
+    cases = {("WL", "WATER LEASE"): "water_lease", ("MEMORANDUM OF WATER PURCHASE AGREEMENT",): "water_lease",
+             ("GROUNDWATER DEED",): "groundwater_deed", ("WD", "WARRANTY DEED", "GRANTOR RESERVES ALL GROUNDWATER RIGHTS"): "water_reservation",
+             ("SALTWATER DISPOSAL AGREEMENT",): "swd", ("ESMT", "WATER LINE EASEMENT"): "water_easement",
+             ("WATER WELL AGREEMENT",): "water_well", ("FRESH WATER SUPPLY DISTRICT NO 1 ASSESSMENT",): "water_district",
+             ("AFFIDAVIT", "", "AQUIFER STORAGE"): "water_other", ("WD", "WARRANTY DEED"): "", ("OGL", "OIL AND GAS LEASE"): "",
+             ("", "", ""): ""}
+    got = {k: W(*k) for k in cases}
+    check(got == cases, f"the instruments that decide who controls a tract's water sort into their classes ({[k for k in cases if got[k] != cases[k]]})")
+    check(F.water_class("WD", "WARRANTY DEED", "RESERVING ALL GROUND WATER") == ("water_reservation", "RESERVING ALL GROUND WATER; GROUND WATER"),
+          "the words that said so are kept as the terms")
+    check(W("LOT 1 CLEARWATER ADDITION", legal=True) == "" and W("WATER STREET LOT 4", legal=True) == ""
+          and W("N/2 SEC 4 BLK 36 WATER LINE EASEMENT", legal=True) == "water_easement" and W("ALL GROUNDWATER UNDER SEC 9", legal=True) == "water_other",
+          "a legal description speaks only when it names a water subject; a water-named subdivision or street does not")
+    w = os.path.join(tmp, "waterish")
+    put(w, "idx/DOCS.TXT",
+        "INST|RECDATE|TYPE|DESC|REMARKS|LEGAL\r\n"
+        "W1|01/05/2021|WL|WATER LEASE||SEC 3 BLK 36 T-2-N T&P RR CO\r\n"
+        "W2|02/05/2021|WD|WARRANTY DEED|GRANTOR RESERVES ALL GROUNDWATER RIGHTS|SEC 3 BLK 36 T-2-N T&P RR CO\r\n"
+        "W3|03/05/2021|ESMT|EASEMENT||WATER LINE EASEMENT ACROSS N/2 SEC 4 BLK 36 T-2-N\r\n"
+        "W4|04/05/2021|AGMT|SALTWATER DISPOSAL AGREEMENT||SEC 5 BLK 36 T-2-N\r\n"
+        "W5|05/05/2021|WD|WARRANTY DEED||LOT 1 CLEARWATER ADDITION\r\n"
+        "W6|06/05/2021|GWD|GROUNDWATER DEED||SEC 6 BLK 36 T-2-N\r\n")
+    dw = {"file": "idx/DOCS.TXT", "format": "delimited", "delimiter": "|", "header": True}
+    prof_w = {"county": "Testw",
+              "documents": dict(dw, rename={"INST": "instrument", "RECDATE": "recorded", "TYPE": "doc_type", "DESC": "doc_desc", "REMARKS": "remarks"}),
+              "legals": dict(dw, rename={"INST": "instrument", "LEGAL": "text"})}
+    out, stats = F.build(prof_w, w)
+    rep = F.check(out, stats)
+    docs = {d["instrument"]: d for d in out["documents"]}
+    want = {"W1": "water_lease", "W2": "water_reservation", "W3": "water_easement", "W4": "swd", "W5": "", "W6": "groundwater_deed"}
+    got = {k: docs[k]["water"] for k in want}
+    check(got == want, f"built documents carry the facet from code, description, remarks or legal text ({[k for k in want if got[k] != want[k]]})")
+    check(docs["W2"]["doc_class"] == "deed" and docs["W2"]["water_terms"].startswith("RESERVES ALL GROUNDWATER")
+          and docs["W3"]["doc_class"] == "easement", "the facet sits beside doc_class, never replacing it")
+    check(rep["by_water"] == {"water_lease": 1, "water_reservation": 1, "water_easement": 1, "swd": 1, "groundwater_deed": 1}
+          and rep["water_codes"] == {"WL": 1, "WD": 1, "ESMT": 1, "AGMT": 1, "GWD": 1},
+          "the check report counts the facet and lists the county's own codes behind it")
+    F.write(out, rep, os.path.join(w, "normalized"))
+    with open(os.path.join(w, "normalized", "documents.csv"), encoding="utf-8") as fh:
+        hdr = next(csv.reader(fh))
+    check("water" in hdr and "water_terms" in hdr and hdr.index("water") == hdr.index("doc_class") + 1, "the written table has the two water columns")
+
     print("command line")
     rc = F.main(["build", "--profile", os.path.join(HERE, "profiles", "cass.json"), "--root", a])
     check(rc == 0 and os.path.exists(os.path.join(a, "normalized", "documents.csv")), "build writes to <delivery>/normalized by default")

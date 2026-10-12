@@ -1,68 +1,84 @@
-# Acre AI demonstration: evidence and coverage note (2026-10-08)
+# Acre AI demonstration: evidence and coverage note (2026-10-12)
 
 This note records what the film's figures rest on: the reconciled counts, the sources
 and their dates, why each parcel was chosen, what is a sample, and what is still
-unresolved. Every figure was read back from the running portal on 2026-10-08. The
+unresolved. Every figure was read back from the running portal on 2026-10-12. The
 index snapshot is `cad_local/index`, built 2026-10-08 05:07, model dsl-2 (2026-10-08).
 
-## 1. What "142,582 parcels · 253 counties" means
+## 1. What "92,026 parcels · 252 counties" means
 
-The portal header and Data / Exports show 142,582 parcels in 253 counties. The land
+The portal header and Data / Exports show 92,026 parcels in 252 counties. The land
 records desk shows 254 counties, because original surveys and wells are mapped for all
 254. These are different datasets.
 
 | Count | Value | What it is |
 |---|---|---|
-| Parcel records in the search index | **142,582** | `cad_local/index/*.parquet`: 253 county files (`.meta.json` row counts sum to 142,582) |
-| Burnet County | 50,556 | Burnet's full enriched appraisal roll, every parcel of any size |
-| Other counties | 92,026 | Every tract that reaches 500 acres by any measure in 252 other counties: one record per tract, with 13,757 duplicate accounts on an identical boundary folded in (`data/inventory/statewide_large_tracts.csv.gz`, TxGIO StratMap Land Parcels 2026) |
-| Counties missing | 1 | **Donley County.** It is not in TxGIO's Land Parcels collection (`platform/bulk/deficit_repair.py`), so the index has no Donley rows |
-| With 500+ acquisition acres, outside Burnet | 80,276 | Scored on local layers (statewide screen prescore) |
+| Parcel records in the search index | **92,026** | `cad_local/index/*.parquet`: 252 county files (`.meta.json` row counts sum to 92,026) |
+| What each county holds | 500+ acre tracts | Every tract that reaches 500 acres by any measure: one record per tract, with 13,757 duplicate accounts on an identical boundary folded in (`data/inventory/statewide_large_tracts.csv.gz`, TxGIO StratMap Land Parcels 2026) |
+| Counties missing | 2 | **Donley County** is not in TxGIO's Land Parcels collection (`platform/bulk/deficit_repair.py`), so the index has no Donley rows. **Burnet County**'s enriched roll was built from a licensed Regrid export and was destroyed on 2026-10-12 under that licence (`docs/data-licensing.md`); Burnet's 500+ acre tracts from the state collection have not been loaded in its place |
 | Fully measured on the slow layers | 1,214 | The statewide shortlist. Flood by area, 3DEP slope, SSURGO, TWDB wells and TxDOT roads. A tract left off it could not reach the cut even in its best case |
-| Scored with dsl-2 in the index | 142,582 | Every row carries `score.dsl*`; no county reported a scoring error |
+| Scored with dsl-2 in the index | 92,026 | Every row carries `score.dsl*`; no county reported a scoring error |
+| Highest dsl-2 score in the index | 68.8 | Dallas 65003826510010000 (551 acres). No tract in the index scores 70 or more |
 | Original surveys mapped (land records) | 311,195 | RRC public map service, Surveys layer, all 254 counties |
 | Wells located (land records) | 1,397,367 | RRC public map service, statewide |
 | County clerk indexes loaded | **0 of 254** | No recorded instruments are held. The instruments in the film are the labelled sample |
 
-**What changed from the 9:23 film.** It said Acre screened "every tract of 500 acres or
-more in all 254 Texas counties". That is wrong on two counts:
+**What changed from the 11:30 film of 2026-10-08.** That film opened on a Burnet County
+ask with a score floor strictly above 85, which returned a genuine zero, and then
+widened to the Hill Country at a floor of 60. Two things changed:
 
-- Donley County is missing.
-- Burnet is held at every size, not only at 500+.
+- Burnet's roll is gone from the index (above), so the header now reads 92,026 parcels
+  in 252 counties, not 142,582 in 253. The running portal's `.meta.json` still carried
+  a Burnet entry after the purge; it was corrected on 2026-10-12 to match the files on
+  disk.
+- No tract anywhere in the index scores above 68.8, so a floor of 85 is unreachable by
+  any ask. On the client's direction the film now asks for the best tracts and ranks
+  them, with no score floor at all. Tier 1 is the top 25 of the ranking, not a pass mark,
+  and the film says so.
 
-The new film states the reconciled scope over the header, in an audit callout.
-
-**Not limited by paging or the viewport.** The searches run in SQL over the whole index
+**Not limited by paging or the viewport.** The search runs in SQL over the whole index
 (`criteria.py`). The counts on screen are the funnel's counts, not the rows shown:
 
-- The Burnet ask (>85) matched 0.
-- The Hill Country ask (≥60) matched 22, and all 22 are listed (Tier 1 = 22).
-- The map draws the result set. It is not a search of the viewport unless "Search this
-  view" is pressed, and the film does not press it.
+- 3,010 tracts met every hard requirement and passed the gates. The page lists Tier 1
+  (25) and the next 75 qualified; the response carries 300 ranked rows.
+- The map draws Tier 1 and the ranked rows it holds. It is not a search of the viewport
+  unless "Search this view" is pressed, and the film does not press it.
 
-## 2. The searches shown
+## 2. The search shown
 
 | Search (typed exactly) | Read as (chips) | Result |
 |---|---|---|
-| Burnet County, 500 acres or larger, develop and sell lots, score above 85 | 500+ acres · Burnet County · strategy: develop and sell lots · score above 85 · use: master-planned residential (readiness beside it) | **0**. Burnet has 147 tracts at 500+ acquisition acres, and 140 of them pass every gate. All 140 fail only the score, by a median of 32.65 points. The best, Burnet 59158, scores 60.6 (24.4 points short) |
-| Hill Country, 500 acres or larger, develop and sell lots, score at least 60 | 500+ acres · region: Hill Country (16 counties) · strategy · score at least 60 · use | **22** qualify, all of which passed every gate |
+| Hill Country, 500 acres or larger, develop and sell lots, show me the best | 500+ acres · region: Hill Country (16 counties) · strategy: develop and sell lots (ranked by its score) · use: master-planned residential (readiness shown beside the strategy score) | 92,026 analysed · **3,010** meet the hard requirements and pass the gates · 3,010 ranked · **Tier 1: 25**. Search time 2.2–2.7 s |
 
-**Thresholds.** The Burnet ask keeps the user's original strict >85. The Hill Country
-ask uses ≥60, the threshold of the earlier Hill Country film. The film says these are
-different questions. It does not lower the Burnet bar to get a result.
+**The region.** The Hill Country region is defined as 16 counties (Bandera, Blanco,
+Burnet, Comal, Edwards, Gillespie, Hays, Kendall, Kerr, Kimble, Llano, Mason, Medina,
+Real, Travis, Uvalde). Burnet has no rows in the index (section 1), so 15 of the 16
+contribute tracts. The chip reports the definition.
 
-**Edge of the Hill Country ask.**
+**Tier 1.** The 25 run from 66.7 (Travis 0456180304, 1,012 acres) to 58.5 (Travis
+0509670135, 1,258 acres), in Travis, Comal, Hays and Medina counties. The anchor ranks
+21st in the statewide ask ("Texas, 500 acres or larger, develop and sell lots, show me
+the best": 71,745 match, led by Dallas at 68.8).
 
-- 3,128 tracts miss only the score; 694 are within 25%. The nearest is Travis
-  0126470401, at 59.4 and 1,043 acres. It is shown as a near miss, not admitted.
-- 22 tracts clear the score but fail a gate.
+**Edge of the ask** (69,431 parcels miss exactly one requirement; 68,735 of them only
+the region):
 
-**Scenario** (Tier 1 against the 22 as asked):
+- 503 Hill Country tracts miss only the acreage; 218 are within 25% of 500 acres; the
+  median miss is 161.25 acres. The nearest is Uvalde A0766-0006-00 at 499.81 acres
+  (0.19 short). It is shown as a near miss, not admitted.
+- 193 tracts of 500 acres or more in the region fail only a gate.
 
-| Change | Tier 1 | What happens |
-|---|---|---|
-| Acres ≥1,000 | 6 | 16 leave |
-| Floodplain ≤5% | 8 | 14 leave, including both leaders: Travis 0456180304 at 8.7% and Comal 780802000100 at 5.7% |
+**Why not this parcel.** Travis 0456080104, 1,107.5 acres: 4 of 5 hard requirements
+met; "passes the develop-and-sell-lots gates" not met. Its score, 65.0, would have
+placed it third, between Comal 780802000100 (66.6) and Travis 0464080504 (64.6).
+
+**Scenario** (Tier 1 is always the top 25 of whatever qualifies, so the moving figures
+are the hard-requirement count and who leaves):
+
+| Change | Meet the hard requirements | Tier 1 | What happens |
+|---|---|---|---|
+| Acres ≥1,000 | 3,010 → 231 | 25 → 25 | 18 leave and 18 enter; 7 stay, among them both leaders (1,012 and 1,515 acres). The first to leave is Travis 0464080504 (64.6, 840 acres) |
+| Floodplain ≤5% | 3,010 → 2,946 | 25 → 25 | 14 leave and 14 enter; 11 stay. Both leaders leave: Travis 0456180304 at 8.7% and Comal 780802000100 at 5.7% |
 
 The scenario changes the search criteria, not any parcel's data or score.
 
@@ -73,9 +89,9 @@ figure below was read from the portal before recording.
 
 | Role | Parcel | Acquisition acres | Score (range) | Gates | Decisive evidence |
 |---|---|---|---|---|---|
-| **Advance** to diligence (the anchor) | Travis 0456180304 | 1,012.2, district legal. Mapped polygon 1,008.0; outline as drawn 1,011.6 | 66.7 (49.1–84.3) | Passed | **Water.** Creedmoor-Maha WSC CCN covers 100%. The centroid is inside TWDB's mapped system boundary (updated 2024-07-01).<br>**Sewer.** City of Austin CCN covers 98%.<br>**Wastewater proximity.** Kyle's plant (NPDES TX0119466) is the largest within 10 mi, at 9.5 mi.<br>**Flood and grade.** 1% floodplain 87.8 ac (8.7%); no floodway; >15% grade 3.8 ac.<br>**Pipelines.** Enterprise natural-gas lines, 5.3 ac at a typical 50-ft easement; 24 RRC segments cross the tract.<br>**Access.** 1,254 ft of the boundary runs beside SH 45 (geometry card); the scoring record says 1,263 ft.<br>**Net developable.** 915.7 ac on the outline (geometry, an estimate). The scoring record's estimate is 920.<br>**Title.** Abstract 218, EXACT.<br>**Water wells.** 13 supply wells within 2 mi and 3 on the tract (2007–08; 520–600 ft; driller-estimated 5–8 gpm).<br>**Unknown.** Six inputs, including confirmed service, capacity and the mineral lease. |
-| **Hold** pending evidence | Comal 780802000100 | 1,515.2 legal; 1,506.4 mapped | 66.6 (48.4–84.9) | Passed | **Water.** SJWTX CCN 100%, but the centroid lies outside every TWDB-mapped public water system area.<br>**Wastewater.** No sewer CCN, and the SSURGO septic absorption rating is "Very limited". The page's next step is for an engineer to scope on-site treatment or a package plant.<br>**Edwards recharge zone.** Brings the WPAP deduction.<br>**Flood and slope.** 5.7% floodplain; mean slope 5.8%.<br>**Financial.** 25, imputed for insufficient evidence. |
-| **Exclude** from this search | Travis 0456080104 | 1,107.5 legal; 1,104.8 mapped | 65.0 (44.9–85.2) | **Blocked** | **Holder gate.** "The owner is a non-development holder (waste or landfill)". This is read from the owner name, which the portal never serves.<br>**Unmeasured.** Floodplain, slope and frontage were never measured (10 unknowns).<br>**Admission.** No score floor would admit it. Only a correction to the holder on the roll could. |
+| **Advance** to diligence (the anchor, Tier 1 #1) | Travis 0456180304 | 1,012.2, district legal. Mapped polygon 1,008.0; outline as drawn 1,011.6 | 66.7 (49.1–84.3) | Passed | **Water.** Creedmoor-Maha WSC CCN covers 100%. The centroid is inside TWDB's mapped system boundary (updated 2024-07-01).<br>**Sewer.** City of Austin CCN covers 98%.<br>**Wastewater proximity.** Kyle's plant (NPDES TX0119466) is the largest within 10 mi, at 9.5 mi.<br>**Flood and grade.** 1% floodplain 87.8 ac (8.7%); no floodway; >15% grade 3.8 ac.<br>**Pipelines.** Enterprise natural-gas lines, 5.3 ac at a typical 50-ft easement; 24 RRC segments cross the tract.<br>**Access.** 1,254 ft of the boundary runs beside SH 45 (geometry card); the scoring record says 1,263 ft.<br>**Net developable.** 915.7 ac on the outline (geometry, an estimate). The scoring record's estimate is 920.<br>**Title.** Abstract 218, EXACT.<br>**Water wells.** 13 supply wells within 2 mi and 3 on the tract (2007–08; 520–600 ft; driller-estimated 5–8 gpm).<br>**Unknown.** Six inputs, including confirmed service, capacity and the mineral lease. |
+| **Hold** pending evidence (Tier 1 #2) | Comal 780802000100 | 1,515.2 legal; 1,506.4 mapped | 66.6 (48.4–84.9) | Passed | **Water.** SJWTX CCN 100%, but the centroid lies outside every TWDB-mapped public water system area.<br>**Wastewater.** No sewer CCN, and the SSURGO septic absorption rating is "Very limited". The page's next step is for an engineer to scope on-site treatment or a package plant.<br>**Edwards recharge zone.** Brings the WPAP deduction.<br>**Flood and slope.** 5.7% floodplain; mean slope 5.8%.<br>**Financial.** 25, imputed for insufficient evidence. |
+| **Exclude** from this search | Travis 0456080104 | 1,107.5 legal; 1,104.8 mapped | 65.0 (44.9–85.2) | **Blocked** | **Holder gate.** "The owner is a non-development holder (waste or landfill)". This is read from the owner name, which the portal never serves.<br>**Unmeasured.** Floodplain, slope and frontage were never measured (10 unknowns).<br>**Admission.** No ranking would admit it. Only a correction to the holder on the roll could. |
 
 **Why these three and not the next ones.** The anchor carries the most complete
 evidence. The Comal ranch has nearly the same score but a different, material open
@@ -90,7 +106,6 @@ used.
 | Layer | Source | Date or vintage |
 |---|---|---|
 | Parcels, outlines, legal acres | TxGIO StratMap Land Parcels 2026; Travis Appraisal District outline | Roll 2026; outline fetched 2026-10-08 |
-| Burnet roll | Burnet enriched county record. Parcel data © Loveland Technologies, regrid.com | As in the Burnet work; the raw values are not in git |
 | Flood | FEMA NFHL | Measured on the outline 2026-10-08 |
 | Grade | USGS 3DEP, 10 m (Horn slope) | Measured 2026-10-08 |
 | Pipelines, wells, surveys | Railroad Commission of Texas public map service; GLO surveys via the RRC Surveys layer | Cached 2026-10-08 |
@@ -101,6 +116,8 @@ used.
 | Aerial | USDA NAIP, 0.6 m | 2022-06-08 |
 | Soils | USDA SSURGO, dominant component at the centroid | As held |
 | Roads and frontage | TxDOT roadway inventory and OpenStreetMap | As held |
+
+No Regrid-derived data remains on the platform or in this film (`docs/data-licensing.md`).
 
 ## 5. What is a sample
 
@@ -123,6 +140,9 @@ used.
 
 ## 6. What the film does not claim
 
+- **Tier 1 is not a pass mark.** It is the top 25 of a ranking. The film says that the
+  highest score in the index is 68.8, so the leaders are near the top of the state, and
+  it does not call any score "high" on an absolute scale.
 - **A service area is not service.** CCN overlap is not a connection, capacity, a
   will-serve letter or an allocation.
 - **Wells are context, not a forecast.**
@@ -147,9 +167,10 @@ used.
 
 ## 7. Unresolved limitations
 
-- **Donley County** is not covered.
-- **Most counties hold only their 500+ acre tracts.** Smaller parcels are absent outside
-  Burnet, so Assemble and the "every parcel" map tiles are incomplete there.
+- **Donley County** is not covered, and **Burnet County** has no rows until its 500+
+  acre tracts are loaded from the state collection.
+- **Every county holds only its 500+ acre tracts.** Smaller parcels are absent, so
+  Assemble and the "every parcel" map tiles are incomplete everywhere.
 - **Shortlist and comparison memos rank by readiness**, not the lots score. They were
   not shown; see the future list in `feature-coverage.md`.
 - **Wetlands and transmission** are not measured on this host, so pads and encumbrances
@@ -160,4 +181,4 @@ used.
   and runsheet run on the sample set until one is.
 - **Recorded speed.** The film was recorded at half speed and played at double speed.
   Cursor motion therefore looks natural, while portal responses appear twice as fast as
-  they were. The search times the portal prints ("1.9s" and so on) are the real ones.
+  they were. The search times the portal prints ("2.7s" and so on) are the real ones.

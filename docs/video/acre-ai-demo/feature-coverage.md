@@ -1,7 +1,7 @@
-# Acre AI demonstration: feature inventory and coverage (2026-10-08)
+# Acre AI demonstration: feature inventory and coverage (2026-10-12)
 
 This inventory was audited against the running portal (`platform/portal/app.py` with the
-`cad_local/index` snapshot of 2026-10-08 05:07) and the code, not against progress notes.
+`cad_local/index` snapshot of 2026-10-08 05:07, Burnet removed on 2026-10-12) and the code, not against progress notes.
 Each feature was opened or called. A data file on its own does not count as a working
 feature.
 
@@ -24,19 +24,19 @@ feature.
 
 | Feature | Where it lives | What works today | Data / source status | Existing video (9:23) | Demonstration now | Used |
 |---|---|---|---|---|---|---|
-| AI Search: a plain-language ask read back as filter chips, then the funnel | `#/search`; `criteria.py`, `/api/search` | Real. The chips show county or region, acreage, strategy and score floor. The funnel shows analysed, meet the requirements, ranked and Tier 1 | Index of 142,582 parcels in 253 counties (see the evidence note) | Statewide at 65 and Hill Country at 60; only the results were shown | The Burnet ask is typed exactly (>85) and gives a real zero. Then the Hill Country ask at 60, with its scope change visible in the chips | Main, ch. 1 |
-| Coverage counter "142,582 parcels · 253 counties" | App header; Data / Exports | Real | Burnet's full roll plus every 500+ acre tract in 252 other counties. Donley County is missing (not in TxGIO's collection) | Claimed "every 500+ acre tract in all 254 counties", which was **wrong** | Reconciled on screen in an audit callout | Main, ch. 1 |
-| Develop and sell lots score (dsl-2): score, heuristic range, gates, financial status | Search rows, site page `#dslCard`, compare, site memo | Real | `strategyscore.py`. The index carries `score.dsl*` for all 142,582 rows | Shown | Components, the financial placeholder, the range basis, "Every input" and the unknowns | Main, ch. 5 |
-| The edge of the ask | Search page card, `/api/search/edge` | Real. Shows the parcels one requirement short, the median miss and the nearest | Index | Not shown | Burnet: 140 tracts short on score only, median miss 32.65 points. Hill Country: 3,128 short on score (nearest 0.6 points) and 22 failing a gate | Main, ch. 1–2 |
-| Why not this parcel? | Search page card, `/api/search/explain` | Real. Shows each hard requirement for a named account | Index | Not shown | Travis 0456080104 meets 5 of 6. It fails the gate; its page names the reason (a waste or landfill holder) | Main, ch. 2 |
-| Scenario (search) | Search page card, `/api/search/scenarios` | Real. It changes the ask, not the parcels. The lists now show the lots score for a strategy search (fix in this change) | Index. The fields still include data-centre inputs (MW, AF/yr, kV) | Not shown | Acres ≥1,000 leaves 6 of 22. Floodplain ≤5% leaves 8 of 22, and both leaders leave | Main, ch. 2 |
+| AI Search: a plain-language ask read back as filter chips, then the funnel | `#/search`; `criteria.py`, `/api/search` | Real. The chips show county or region, acreage, strategy and, when one is asked, a score floor; "show me the best" ranks with no floor. The funnel shows analysed, meet the requirements, ranked and Tier 1 (the top 25) | Index of 92,026 parcels in 252 counties (see the evidence note) | The 11:30 film opened on a Burnet ask (>85) that returned zero, then the Hill Country at 60 | The Hill Country ask is typed with no score floor: 3,010 qualify, the 25 best are Tier 1, the next 75 follow | Main, ch. 1 |
+| Coverage counter "92,026 parcels · 252 counties" | App header; Data / Exports | Real | Every 500+ acre tract in 252 counties. Donley County is missing (not in TxGIO's collection); Burnet's licensed roll was removed on 2026-10-12 and its state-collection tracts are not loaded | The 11:30 film reconciled 142,582 in 253, with Burnet's full roll | Reconciled on screen in an audit callout | Main, ch. 1 |
+| Develop and sell lots score (dsl-2): score, heuristic range, gates, financial status | Search rows, site page `#dslCard`, compare, site memo | Real | `strategyscore.py`. The index carries `score.dsl*` for all 92,026 rows | Shown | Components, the financial placeholder, the range basis, "Every input" and the unknowns | Main, ch. 5 |
+| The edge of the ask | Search page card, `/api/search/edge` | Real. Shows the parcels one requirement short, the median miss and the nearest | Index | The 11:30 film: Burnet's 140 short on score; the Hill Country's 3,128 | Hill Country: 503 short on acreage only (nearest 0.19 acres) and 193 failing a gate | Main, ch. 2 |
+| Why not this parcel? | Search page card, `/api/search/explain` | Real. Shows each hard requirement for a named account | Index | Shown in the 11:30 film (5 of 6) | Travis 0456080104 meets 4 of 5. It fails the gate; its page names the reason (a waste or landfill holder) | Main, ch. 2 |
+| Scenario (search) | Search page card, `/api/search/scenarios` | Real. It changes the ask, not the parcels. The lists now show the lots score for a strategy search (fix in this change) | Index. The fields still include data-centre inputs (MW, AF/yr, kV) | Shown in the 11:30 film against the 22 | Acres ≥1,000: 231 qualify, 18 of the 25 leave Tier 1, the leaders stay. Floodplain ≤5%: 14 leave, and both leaders leave | Main, ch. 2 |
 | Where they are (county group-by) and the counties memo | Search page card | Real | Index | Not shown | Not shown (time) | Deferred |
 | Shortlist memo | Search page button | Works, but **ranks by readiness, not the lots score**. It named Comal 730386000100 "the leader" | Index and site payloads | Not shown | Not shown, because it would contradict the strategy ranking | Future (fix) |
 | Export Tier 1 / all qualified (CSV, GeoJSON, KML, Excel) | Search page | Real | Index | Not shown | Not shown. The memo PDF and the runsheet Excel are the files opened | Deferred |
 | Add to a project (selected rows or Tier 1) | Search page | Real | Workspace database | Not shown | Two tracts are ticked into a new project | Main, ch. 8 |
 | Save search, with monitoring | Search page; Saved Searches | Real: saved with project and monitor flag. The monitor process (`monitor.py`) does not run in this demo deployment | Workspace database | "Can be saved" was said only | Saved into the project with monitoring on. The film says no re-run or alert has happened | Main, ch. 8 |
-| Map: ranked results, popups, painting the ask by county, search this view | `#/map` | Real. The "every parcel" vector tiles are not built (`tiles.parcels: false`) | Index | Shown | The 22 results are framed, then a fly to #1 and its popup | Main, ch. 3 |
-| Assemble (contiguous parcels) | `#/assemble`, `/api/assemble` | **Incomplete**: it reads candidates from the index. Only Burnet holds its full roll; other counties hold only 500+ acre tracts, so most assemblages cannot form. Around the anchor at 2 mi it found 1 candidate. Around Burnet 59158 it found 167 assemblages | Index plus TxGIO outlines | Not shown | Not shown. It would need full county rolls to be fair outside Burnet. It also reports "owners on the roll", which must not be read as unified ownership | Future |
+| Map: ranked results, popups, painting the ask by county, search this view | `#/map` | Real. The "every parcel" vector tiles are not built (`tiles.parcels: false`) | Index | Shown | Tier 1 is framed, then a fly to #1 and its popup | Main, ch. 3 |
+| Assemble (contiguous parcels) | `#/assemble`, `/api/assemble` | **Incomplete**: it reads candidates from the index, and every county holds only its 500+ acre tracts, so most assemblages cannot form. Around the anchor at 2 mi it found 1 candidate | Index plus TxGIO outlines | Not shown | Not shown. It would need full county rolls to be fair. It also reports "owners on the roll", which must not be read as unified ownership | Future |
 | Locate by address or coordinates | `#/locate` | Not exercised in this audit | — | Not shown | — | Deferred |
 
 ## The site page (one parcel)
@@ -122,8 +122,8 @@ developers.
 4. **Water-well popups and a link to each TWDB driller's report** from the water map.
 5. **Wetlands on the host** (USFWS NWI), so that net developable acreage and pads can
    complete.
-6. **Full county rolls beyond Burnet** in the index, so that Assemble and the "every
-   parcel" map tiles work statewide.
+6. **Full county rolls** in the index, so that Assemble and the "every parcel" map
+   tiles work statewide; and Burnet's 500+ acre tracts loaded from the state collection.
 7. **The other three strategies** in the portal, behind the same evidence model, each with
    its own label.
 8. **A strategy-shaped Scenario panel** (lot size, floodplain cap, frontage, wastewater

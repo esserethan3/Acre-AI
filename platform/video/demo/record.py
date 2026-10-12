@@ -32,13 +32,12 @@ B = os.environ.get("ACRE_PORTAL", "http://127.0.0.1:8320")
 SLOW = float(os.environ.get("ACRE_SLOW", "2.0"))
 W_CSS, H_CSS, DPR = 1707, 860, 1.5
 CHROME_PAD = int(os.environ.get("ACRE_CHROME_PAD", "87"))   # headless keeps this much of the window for its own frame
-Q1 = "Burnet County, 500 acres or larger, develop and sell lots, score above 85"
-Q2 = "Hill Country, 500 acres or larger, develop and sell lots, score at least 60"
+Q = "Hill Country, 500 acres or larger, develop and sell lots, show me the best"
 STRAT_QS = "use=residential&load_mw=10&water_afy=800&acres_min=500&acres_max=3000&strategy=develop_and_sell_lots"
 A, C, X, M = ("Travis", "0456180304"), ("Comal", "780802000100"), ("Travis", "0456080104"), ("Midland", "00004110.013.1000")
 A_LONLAT = (-97.797211, 30.102015)
 PROJECT = "Hill Country lots — Q4 2026"
-SEARCH_NAME = "Hill Country lots, score ≥ 60"
+SEARCH_NAME = "Hill Country lots, the best at 500+ acres"
 NOTE = "Screening decision: advance to diligence. Will-serve drafts saved for Creedmoor-Maha WSC (water) and the City of Austin (sewer)."
 TASK = "Send the will-serve requests: Creedmoor-Maha WSC (water) and City of Austin (sewer)"
 TASK_DUE = "2026-10-15"
@@ -122,7 +121,7 @@ INIT = r"""
 })();
 """
 
-FINE = ("Recorded live in the Acre AI portal on 8 October 2026. Portal responses play at twice their real speed; the search times the portal "
+FINE = ("Recorded live in the Acre AI portal on 12 October 2026. Portal responses play at twice their real speed; the search times the portal "
         "prints are real. Screening results from model dsl-2 (2026-10-08), not an appraisal, a feasibility study, a title opinion or an approval.")
 TITLE = f"""<div class="k">ACRE <span>AI</span></div><div class="rule" style="margin-top:26px"></div>
 <h1>From a Texas land search to an acquisition hand-off</h1>
@@ -135,7 +134,7 @@ SAMPLE_CARD = """<div class="k">ACRE <span>AI</span> · LAND RECORDS</div><div c
 <p><b style="color:#ff8a80">Sample:</b> all 14 instruments shown next. Every party is fictitious (Sample, Example, Demo, Specimen, Placeholder), every page is watermarked, and no Midland record was bought or read.</p>
 <div class="fine">Shown because no county's clerk index is loaded yet (0 of 254). The sample demonstrates the desk; it is not this tract's record.</div>"""
 END = """<div class="k">ACRE <span>AI</span></div><div class="rule" style="margin-top:22px"></div>
-<h1 style="font-size:40px;margin:14px 0 18px">Hill Country, 500+ acres, Develop and sell lots ≥ 60: the screening decision</h1>
+<h1 style="font-size:40px;margin:14px 0 18px">Hill Country, 500+ acres, Develop and sell lots, the best: the screening decision</h1>
 <div class="cols">
  <div class="col"><b>What the team knows</b><ul>
   <li><b style="display:inline;letter-spacing:0;text-transform:none;font-size:17.5px">Advance</b> Travis 0456180304: 66.7, every gate passed; water and sewer service areas overlap; 8.7% in the 1% floodplain; about 916 net developable acres (estimate); Abstract 218, exact.</li>
@@ -151,7 +150,7 @@ END = """<div class="k">ACRE <span>AI</span></div><div class="rule" style="margi
   <li>Re-screen the Comal ranch when an engineer scopes its wastewater.</li>
   <li>Next for the product: county clerk indexes loaded and matched (0 of 254 today; the instruments shown were a labelled sample).</li></ul></div>
 </div>
-<div class="fine" style="margin-top:14px">Data: TxGIO StratMap parcels · Burnet parcel data © Loveland Technologies, regrid.com · Railroad Commission of Texas (surveys, wells, pipelines, permits) · Texas GLO · TWDB drillers' reports, GAM/MAG, State Water Plan · PUC CCN · TCEQ · EPA NPDES · FEMA NFHL · USGS 3DEP and The National Map · USDA NAIP and SSURGO · TxDOT · Census LODES</div>"""
+<div class="fine" style="margin-top:14px">Data: TxGIO StratMap Land Parcels 2026 · Railroad Commission of Texas (surveys, wells, pipelines, permits) · Texas GLO · TWDB drillers' reports, GAM/MAG, State Water Plan · PUC CCN · TCEQ · EPA NPDES · FEMA NFHL · USGS 3DEP and The National Map · USDA NAIP and SSURGO · TxDOT · Census LODES</div>"""
 SEC_HTML = '<div class="n">{n}</div><h2>{t}</h2><div class="rule"></div><p>{p}</p>'
 
 
@@ -447,17 +446,17 @@ async def main():
             await page.evaluate(f"location.hash = {json.dumps(h)}"); await page.wait_for_selector(sel, timeout=300000); await page.wait_for_timeout(ms)
         warm = os.environ.get("ACRE_WARM", "1") == "1"
         if warm:
-            for q in (Q1, Q2):
+            for q in (Q,):
                 await warm_hash("#/search/" + urllib.parse.quote(q), ".funnel")
                 await page.click("#edgeCard summary"); await page.wait_for_selector("#edgeOut table", timeout=300000); await page.wait_for_timeout(600)
             await page.evaluate("""(async () => { const q = %s; const post = (p, b) => fetch(p, {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify(b)});
               await post('/api/search/explain', {text: q, county: 'Travis', apn: '0456080104'});
               await post('/api/search/scenarios', {text: q, variants: [{overrides: {acres_min: 1000}}]});
-              await post('/api/search/scenarios', {text: q, variants: [{overrides: {flood_max_pct: 5}}]}); })()""" % json.dumps(Q2))
+              await post('/api/search/scenarios', {text: q, variants: [{overrides: {flood_max_pct: 5}}]}); })()""" % json.dumps(Q))
             for c, a in (A, C, X):
                 await warm_hash(f"#/site/{c}/{a}?{STRAT_QS}", "#dslCard", 2500)
             await page.wait_for_selector("#geomBody table", timeout=300000); await page.wait_for_timeout(1500)
-            await warm_hash("#/search/" + urllib.parse.quote(Q2), ".funnel")
+            await warm_hash("#/search/" + urllib.parse.quote(Q), ".funnel")
             await warm_hash("#/map", "#map", 6000)
             for c, a in (A, M):
                 await warm_hash(f"#/records/tract/{c}/{a}", "#ovAbs", 5000)
@@ -493,63 +492,54 @@ async def main():
             await r.shot("home")
             await cue(0, 0.2)
             await r.click("document.getElementById('homeQ')", 0.15, 0.5, 700)
-            await r.type(Q1, 5.0)
+            await r.type(Q, 5.0)
             await zz(0.4)
             await page.keyboard.press("Enter")
             await r.wait(".funnel"); await zz(0.6)
-            await r.shot("burnet_funnel")
+            await r.shot("funnel")
             await cue(1, 0.1)
             await r.hl("document.querySelector('#view .chip.static').parentElement", 6)
-            await r.point("document.querySelector('#view .chip.static').parentElement", 0.55, 0.5, 900)
+            await r.point("window.__rec.find('#view .chip.static', 'Hill Country')", 0.5, 0.5, 900)
+            await cue(1, 5.0)
+            await r.point("window.__rec.find('#view .chip.static', 'ranked by its score')", 0.75, 0.5, 900)
             await r.shot("chips")
             await cue(2, 0.1)
             await r.hl("document.querySelector('.funnel')", 6)
             await r.point("document.querySelectorAll('.funnel .step')[1]", 0.3, 0.6, 900)
-            await r.shot("zero")
+            await cue(2, 6.0)
+            await r.point("document.querySelectorAll('.funnel .step')[3]", 0.3, 0.6, 900)
+            await r.shot("funnel_hl")
             await cue(3, 0.1)
             await r.hl("document.getElementById('indexLine')", 8)
             await r.point("document.getElementById('indexLine')", 0.5, 0.7, 1000)
             b = await r.bbox("document.getElementById('indexLine')")
-            note = ("<div class='h'>COVERAGE · FROM THE DATA AUDIT</div><b>142,582</b> parcels = <b>50,556</b> Burnet County, its full appraisal roll<br>"
-                    "+ <b>92,026</b> tracts of 500+ acres in 252 other counties (TxGIO StratMap 2026)<br>"
-                    "Donley County: not in TxGIO's parcel collection, so not covered.<br><span style='color:#9fb3bb'>253 of Texas's 254 counties.</span>")
+            note = ("<div class='h'>COVERAGE · FROM THE DATA AUDIT</div><b>92,026</b> tracts of 500+ acres in <b>252</b> counties (TxGIO StratMap Land Parcels 2026): "
+                    "one record per tract, duplicate accounts on one boundary folded in.<br>"
+                    "Not covered: <b>Donley</b> (not in TxGIO's parcel collection) and <b>Burnet</b> (its roll is not loaded).<br><span style='color:#9fb3bb'>252 of Texas's 254 counties.</span>")
             await E(f"window.__rec.note({json.dumps(note)}, {max(20, (b or {'x': 1100})['x'] + (b or {'width': 200})['width'] - 560)}, {(b or {'y': 20})['y'] + 46})")
             await r.shot("coverage")
-            await cue(4, 0.0)
-            await E("window.__rec.note(null)")
-            await r.click("document.querySelector('#edgeCard summary')", 0.2, 0.5, 900)
-            await r.wait("#edgeOut table"); await zz(0.5)
-            await r.scroll_el("document.getElementById('edgeCard')", 140, 900)
-            await r.hl("document.querySelector('#edgeOut tbody tr')", 4)
-            await cue(4, 6.5)
-            await r.hl2("[...document.querySelectorAll('#edgeOut tbody tr td')].pop()")
-            await r.point("[...document.querySelectorAll('#edgeOut tbody tr td')].pop().querySelector('a')", -0.15, 0.5, 900)
-            await r.shot("edge")
-            await cue(5, 0.1)
+            await cue(3, 9.0)
             await r.unhl()
-            await r.hl("window.__rec.find('#view p.warn', 'Nothing qualified')", 6)
         await r.scene("ask", ask)
 
         async def hill(cue):
+            await E("window.__rec.note(null)")
             await r.unhl()
-            await cue(0, 0.0)
-            await r.click("document.getElementById('topQ')", 0.5, 0.5, 900)
-            await page.keyboard.press("Control+A")
-            await r.type(Q2, 4.2)
-            await zz(0.3); await page.keyboard.press("Enter")
-            await r.wait_js(f"document.querySelector('#view p b') && document.querySelector('#view p b').textContent === {json.dumps(Q2)} && !!document.querySelector('.funnel')")
-            await page.evaluate("(() => { const s = window.__rec.scroller(); s.scrollTop = 0; })()")
-            await zz(0.5)
-            await r.hl("document.querySelector('#view .chip.static').parentElement", 6)
-            await r.point("window.__rec.find('#view .chip.static', 'Hill Country')", 0.5, 0.5, 900)
-            await r.shot("hc_chips")
-            await cue(1, 0.0)
-            await r.hl("document.querySelector('.funnel')", 6)
-            await zz(1.6)
             await r.scroll_el("document.querySelector('#view h2')", 90, 1100)
+            await cue(0, 0.0)
             await r.hl("document.querySelector('#view .tbl table tbody tr')", 4)
             await r.point("document.querySelectorAll('#view .tbl table tbody tr')[0].querySelectorAll('td')[5]", 0.1, 0.3, 900)
-            await r.shot("hc_rows")
+            await cue(0, 6.5)
+            await r.hl("document.querySelectorAll('#view .tbl table tbody tr')[1]", 4)
+            await r.point("document.querySelectorAll('#view .tbl table tbody tr')[1].querySelectorAll('td')[5]", 0.1, 0.3, 900)
+            await r.shot("rows")
+            await cue(1, 0.0)
+            await r.hl("document.querySelector('#view .tbl table tbody tr')", 4)
+            await r.point("document.querySelectorAll('#view .tbl table tbody tr')[0].querySelectorAll('td')[7]", 0.5, 0.5, 900)
+            await cue(1, 6.0)
+            await r.scroll_el("window.__rec.find('#view h2', 'Qualified, next')", 90, 1400)
+            await r.hl("window.__rec.find('#view h2', 'Qualified, next')", 6)
+            await r.shot("next75")
         await r.scene("hill", hill)
 
         # ================================================================== 2 · why not, and what if
@@ -595,7 +585,7 @@ async def main():
         await r.scene("whynot", whynot)
 
         async def scenario(cue):
-            await r.spa("#/search/" + urllib.parse.quote(Q2), ".funnel", 0.8)
+            await r.spa("#/search/" + urllib.parse.quote(Q), ".funnel", 0.8)
             await r.click("document.querySelector('#scenarioBox summary')", 0.2, 0.5, 900)
             await r.scroll_el("document.getElementById('scenarioBox')", 90, 800)
             await cue(0, 0.0)
@@ -603,8 +593,11 @@ async def main():
             await page.keyboard.press("Control+A"); await r.type("1000", 0.6)
             await r.click("document.querySelector('#scForm button[type=submit]')", 0.5, 0.5, 700)
             await r.wait("#scOut table"); await zz(0.3)
-            await r.hl("window.__rec.row('#scOut', 'Tier 1')", 4)
-            await r.point("window.__rec.row('#scOut', 'Tier 1').querySelectorAll('td')[2]", 0.8, 0.5, 900)
+            await r.hl("window.__rec.row('#scOut', 'Meet the hard')", 4)
+            await r.point("window.__rec.row('#scOut', 'Meet the hard').querySelectorAll('td')[2]", 0.8, 0.5, 900)
+            await cue(0, 5.0)
+            await r.hl2("window.__rec.find('#scOut .grid2 > div', 'Leave Tier 1')")
+            await r.point("window.__rec.find('#scOut .grid2 > div', 'Leave Tier 1').querySelector('li')", 0.75, 0.5, 900)
             await r.shot("sc_acres")
             await cue(1, 0.0)
             await r.unhl()
@@ -615,7 +608,8 @@ async def main():
             await E("document.getElementById('scOut').innerHTML = ''")
             await r.click("document.querySelector('#scForm button[type=submit]')", 0.5, 0.5, 700)
             await r.wait("#scOut table"); await zz(0.3)
-            await r.hl("window.__rec.row('#scOut', 'Tier 1')", 4)
+            await E("window.__rec.hl2(null)")
+            await r.hl("window.__rec.row('#scOut', 'Meet the hard')", 4)
             await zz(1.6)
             await r.hl2("window.__rec.find('#scOut .grid2 > div', 'Leave Tier 1')")
             await r.point("window.__rec.find('#scOut .grid2 > div', 'Leave Tier 1').querySelector('li')", 0.75, 0.5, 900)
@@ -630,7 +624,7 @@ async def main():
             await r.click("document.querySelector('#view a.chip[href=\"#/map\"]')", 0.5, 0.5, 900)
             await r.wait("#map"); await zz(2.5)
             await cue(0, 0.0)
-            await E("""(() => { const rows = [...(LAST.qualified_rows || []), ...(LAST.tier1 || [])]; const b = new maplibregl.LngLatBounds();
+            await E("""(() => { const rows = [...(LAST.tier1 || [])]; const b = new maplibregl.LngLatBounds();
               rows.forEach(x => x.lon != null && b.extend([x.lon, x.lat])); MAP.fitBounds(b, {padding: {top: 60, bottom: 60, left: 80, right: 80}, maxZoom: 10, duration: %d}); })()""" % int(900 * SLOW))
             await zz(3.2)
             await E("MAP.flyTo({center: [%f, %f], zoom: 12.6, duration: %d})" % (A_LONLAT[0], A_LONLAT[1], int(2600 * SLOW)))
@@ -933,7 +927,7 @@ async def main():
 
         # ================================================================== 8 · hand it to the acquisition team
         async def handoff(cue):
-            await r.goto(B + "/#/search/" + urllib.parse.quote(Q2), ".funnel", 1.0)
+            await r.goto(B + "/#/search/" + urllib.parse.quote(Q), ".funnel", 1.0)
             await cue(0, 0.0)
             await r.scroll_el("document.querySelector('#view h2')", 90, 1000)
             for apn in (A[1], C[1]):

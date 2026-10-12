@@ -18,30 +18,28 @@ SHOTS = {
         ("Title card returns", "The cut into chapter 1"),
     ],
     "ask": [
-        ("Home → click the search box, type the Burnet ask, press Enter", "AI Search runs. Chips: 500+ acres · Burnet County · strategy: develop and sell lots · score above 85 · use"),
-        ("Highlight the chips", "What the ask was read as"),
-        ("Highlight the funnel", "142,582 analysed · 0 meet the hard requirements · 0 ranked · Tier 1: 0"),
-        ("Highlight the header '142,582 parcels · 253 counties'; audit callout", "50,556 Burnet (full roll) + 92,026 tracts of 500+ acres in 252 other counties; Donley not covered"),
-        ("Open 'The edge of the ask'", "140 parcels miss only 'score above 85'; 0 within 25%; median miss 32.65 points; nearest Burnet 59158 (24.40 points short)"),
-        ("Highlight 'Nothing qualified'", "The zero stands; the floor is not lowered"),
+        ("Home → click the search box, type the ask, press Enter", "AI Search runs. Chips: 500+ acres · region: Hill Country (16 counties) · strategy: develop and sell lots (ranked by its score) · use"),
+        ("Highlight the chips; point at the region, then at 'ranked by its score'", "What the ask was read as: no score floor"),
+        ("Highlight the funnel", "92,026 analysed · 3,010 meet the hard requirements · 3,010 ranked by the develop-and-sell-lots score · Tier 1: 25"),
+        ("Highlight the header '92,026 parcels · 252 counties'; audit callout", "92,026 tracts of 500+ acres in 252 counties (TxGIO StratMap 2026); Donley (not in TxGIO's collection) and Burnet (roll not loaded) not covered"),
     ],
     "hill": [
-        ("Type the Hill Country ask in the top bar, Enter", "Chips: region: Hill Country (16 counties) · score at least 60. Funnel: 22 / 22 / 22"),
-        ("Scroll to Tier 1; highlight row 1", "#1 Travis 0456180304, 1,012 ac, 66.7, range 49.1–84.3 · dsl-2, financial: no pro forma — 25 placeholder (not a finding), gates passed"),
+        ("Scroll to Tier 1; highlight row 1, then row 2", "#1 Travis 0456180304, 1,012 ac, 66.7, range 49.1–84.3 · dsl-2, gates passed; #2 Comal 780802000100, 1,515 ac, 66.6, range 48.4–84.9"),
+        ("Highlight row 1's gates and version; scroll to 'Qualified, next 75'", "Every row: score, range, model version, financial evidence, GATES PASSED; the next 75 qualified tracts follow the 25"),
     ],
     "whynot": [
-        ("Open 'The edge of the ask'; highlight the score row and the nearest", "3,128 short on score, 694 within 25%, median 18.20 points; nearest Travis 0126470401 (0.60 points short)"),
-        ("Highlight 'passes the develop-and-sell-lots gates'", "22 parcels fail only a gate"),
-        ("Open 'Why not this parcel?'; type Travis / 0456080104; Ask", "Travis County 0456080104, 1,107.5 acres, 5 of 6 met; gates: not met; score 65: met"),
+        ("Open 'The edge of the ask'; highlight the acreage row and the nearest", "503 short on acreage, 218 within 25%, median miss 161.25 acres; nearest Uvalde A0766-0006-00 (0.19 acres short)"),
+        ("Highlight 'passes the develop-and-sell-lots gates'", "193 parcels fail only a gate"),
+        ("Open 'Why not this parcel?'; type Travis / 0456080104; Ask", "Travis County 0456080104, 1,107.5 acres, 4 of 5 hard requirements met; gates: not met"),
         ("Click 'Site Intelligence →'", "Hero: 65.0, BLOCKED BY A GATE"),
         ("Scroll to the Develop and sell lots card; highlight 'Blocked:'", "Blocked: the owner is a non-development holder (waste or landfill)"),
     ],
     "scenario": [
-        ("Back to the search; open Scenario; Acres min 1000; Compare", "Tier 1 22 → 6 (−16); target 1,000–3,000 ac"),
-        ("Acres min back to 500; Flood % 5; Compare", "Tier 1 22 → 8 (−14); Leave Tier 1 list opens with Travis 0456180304 (66.7) and Comal 780802000100 (66.6)"),
+        ("Back to the search; open Scenario; Acres min 1000; Compare", "Meet the hard requirements 3,010 → 231 (−2,779); Tier 1 25 → 25; Leave Tier 1 (18), led by Travis 0464080504 (64.6, 840 ac); 7 of the base Tier 1 stay"),
+        ("Acres min back to 500; Flood % 5; Compare", "Meet the hard requirements 3,010 → 2,946 (−64); Leave Tier 1 (14) opens with Travis 0456180304 (66.7) and Comal 780802000100 (66.6); 11 stay"),
     ],
     "anchor": [
-        ("'Show on map'; frame the 22; fly to #1; click its point; popup", "Ranked points labelled '#1 66.7' and so on; the popup's 'Site Intelligence →'"),
+        ("'Show on map'; frame the 25; fly to #1; click its point; popup", "Ranked points labelled '#1 66.7' and so on, in Travis, Hays, Comal and Medina; the popup's 'Site Intelligence →'"),
         ("Open the site page; highlight the hero", "Travis 0456180304 · 1,012.2 acres (district legal) · Austin ETJ · 66.7 · range 49.1–84.3 · gates passed · readiness 54"),
         ("Scroll to the aerial", "NAIP 2022-06-08 with the district outline (cyan)"),
         ("Parcel geometry: highlight floodway, 1% floodplain, >15% grade, pipelines in turn", "0.0 / 87.8 (87.8 added) / 3.8 (2.9 added) / 5.3 (5.2 added) acres"),
@@ -128,7 +126,7 @@ def main():
         md += [f"## {title} ({mmss(e['total'])})", ""]
         for sg in e["segments"]:
             sid = sg["scene"]; s = SCN[sid]; ch = s.get("chapter")
-            head = f"{ch[0]}. {ch[1]}" if ch else {"preview": "Preview", "hill": "1 (cont.) The Hill Country ask", "scenario": "2 (cont.) Scenario",
+            head = f"{ch[0]}. {ch[1]}" if ch else {"preview": "Preview", "hill": "1 (cont.) The ranking", "scenario": "2 (cont.) Scenario",
                                                     "recsample": "7 (cont.) The labelled sample", "close": "Close"}.get(sid, sid)
             md += [f"### {mmss(sg['out'])} · {head}", ""]
             if s.get("tag"):

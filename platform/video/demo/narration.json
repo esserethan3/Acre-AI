@@ -44,28 +44,20 @@
    ],
    "lines": [
     {
-     "cap": "We start with the question a land team actually asked: Burnet County, 500 acres or more, and a Develop and sell lots score strictly above 85.",
-     "say": "We start with the question a land team actually asked. Burnet County, five hundred acres or more, and a Develop and sell lots score strictly above eighty-five."
+     "cap": "We start with the question a land team actually asks: Hill Country, 500 acres or larger, develop and sell lots, and show me the best.",
+     "say": "We start with the question a land team actually asks. Hill Country, five hundred acres or larger, develop and sell lots, and show me the best."
     },
     {
-     "cap": "Acre reads it back as filters, so you can check what it understood: the county, the acreage, the strategy and the score floor.",
-     "say": "Acre reads it back as filters, so you can check what it understood. The county, the acreage, the strategy, and the score floor."
+     "cap": "Acre reads it back as filters, so you can check what it understood: a sixteen-county region, the acreage, the strategy, and that the results are ranked by its score. No score floor was set, so nothing is cut off by a number.",
+     "say": "Acre reads it back as filters, so you can check what it understood. A sixteen-county region, the acreage, the strategy, and that the results are ranked by its score. No score floor was set, so nothing is cut off by a number."
     },
     {
-     "cap": "The answer is zero. Not a near result, not a substitute: zero.",
-     "say": "The answer is zero. Not a near result, not a substitute. Zero."
+     "cap": "The funnel says what happened: 92,026 parcels analysed; 3,010 meet every hard requirement and pass the eligibility gates; the 25 best are Tier 1.",
+     "say": "The funnel says what happened. Ninety-two thousand and twenty-six parcels analysed. Three thousand and ten meet every hard requirement and pass the eligibility gates. The twenty-five best are Tier 1."
     },
     {
-     "cap": "The header says what was searched: 142,582 parcels in 253 counties. That's Burnet's full roll plus every tract of 500 acres or more in 252 other counties. Donley County isn't in the state's parcel collection.",
-     "say": "The header says what was searched. A hundred forty-two thousand, five hundred eighty-two parcels, in two hundred fifty-three counties. That's Burnet's full roll, plus every tract of five hundred acres or more in two hundred fifty-two other counties. Donley County isn't in the state's parcel collection."
-    },
-    {
-     "cap": "The edge of the ask shows how far off the rest are: 140 Burnet tracts meet everything but the score, and miss it by a median of about 33 points. The closest, parcel 59158, is 24.4 points short.",
-     "say": "The edge of the ask shows how far off the rest are. A hundred forty Burnet tracts meet everything but the score, and miss it by a median of about thirty-three points. The closest, parcel five nine one five eight, is twenty-four point four points short."
-    },
-    {
-     "cap": "So the Burnet answer stays at zero. Lowering that bar is the team's call; here we keep the method and widen the ground.",
-     "say": "So the Burnet answer stays at zero. Lowering that bar is the team's call. Here, we keep the method, and widen the ground."
+     "cap": "The header says what was searched: 92,026 parcels in 252 counties, every tract of 500 acres or more in the state's parcel collection. Two counties are missing: Donley isn't in that collection, and Burnet's roll isn't loaded.",
+     "say": "The header says what was searched. Ninety-two thousand and twenty-six parcels, in two hundred fifty-two counties. Every tract of five hundred acres or more in the state's parcel collection. Two counties are missing. Donley isn't in that collection, and Burnet's roll isn't loaded."
     }
    ]
   },
@@ -78,12 +70,12 @@
    ],
    "lines": [
     {
-     "cap": "The Hill Country at a score of 60 is a different question, and the chips show it: a sixteen-county region, and a floor of at least 60.",
-     "say": "The Hill Country at a score of sixty is a different question, and the chips show it. A sixteen-county region, and a floor of at least sixty."
+     "cap": "Tier 1 is the top of the ranking, not a pass mark. Number one is a 1,012-acre Travis tract at 66.7; number two, a 1,515-acre Comal ranch at 66.6. The highest score anywhere in the index is 68.8, so these sit near the top of the state.",
+     "say": "Tier 1 is the top of the ranking, not a pass mark. Number one is a ten hundred and twelve acre Travis tract, at sixty-six point seven. Number two, a fifteen hundred and fifteen acre Comal ranch, at sixty-six point six. The highest score anywhere in the index is sixty-eight point eight, so these sit near the top of the state."
     },
     {
-     "cap": "22 tracts qualify. Each passed every eligibility gate, and each carries its score, its uncertainty range and the model version.",
-     "say": "Twenty-two tracts qualify. Each passed every eligibility gate, and each carries its score, its uncertainty range, and the model version."
+     "cap": "Each passed every eligibility gate, and each carries its score, its uncertainty range and the model version. Below the 25, the next 75 qualified tracts follow in order, so nothing is hidden by the cut.",
+     "say": "Each passed every eligibility gate, and each carries its score, its uncertainty range, and the model version. Below the twenty-five, the next seventy-five qualified tracts follow in order, so nothing is hidden by the cut."
     }
    ]
   },
@@ -101,20 +93,20 @@
    ],
    "lines": [
     {
-     "cap": "Acre also shows what nearly made it: 3,128 Hill Country tracts miss only the score. The nearest is 0.6 points short, and it stays a near miss; the floor doesn't move to let it in.",
-     "say": "Acre also shows what nearly made it. Three thousand, one hundred twenty-eight Hill Country tracts miss only the score. The nearest is point six points short, and it stays a near miss. The floor doesn't move to let it in."
+     "cap": "Acre also shows what nearly made it: 503 Hill Country tracts miss only the acreage. The nearest, in Uvalde County, is a fifth of an acre short, and it stays a near miss; the line doesn't move to let it in.",
+     "say": "Acre also shows what nearly made it. Five hundred and three Hill Country tracts miss only the acreage. The nearest, in Uvalde County, is a fifth of an acre short, and it stays a near miss. The line doesn't move to let it in."
     },
     {
-     "cap": "Twenty-two others clear the score but fail an eligibility gate. Ask about one by its account: this 1,107-acre Travis tract meets five of six requirements, with a score of 65.",
-     "say": "Twenty-two others clear the score, but fail an eligibility gate. Ask about one by its account. This eleven hundred and seven acre Travis tract meets five of six requirements, with a score of sixty-five."
+     "cap": "193 others are large enough but fail an eligibility gate. Ask about one by its account: this 1,107-acre Travis tract meets four of five requirements, and its score of 65 would have ranked it third.",
+     "say": "A hundred ninety-three others are large enough, but fail an eligibility gate. Ask about one by its account. This eleven hundred and seven acre Travis tract meets four of five requirements, and its score of sixty-five would have ranked it third."
     },
     {
      "cap": "The one it fails is the gate, and its page names the reason: the appraisal roll lists a waste or landfill holder, so it isn't land a lot developer can buy.",
      "say": "The one it fails is the gate, and its page names the reason. The appraisal roll lists a waste or landfill holder, so it isn't land a lot developer can buy."
     },
     {
-     "cap": "No change to the score floor would admit it. It's excluded from this search, and nobody spends a week on it.",
-     "say": "No change to the score floor would admit it. It's excluded from this search, and nobody spends a week on it."
+     "cap": "No ranking would admit it. It's excluded from this search, and nobody spends a week on it.",
+     "say": "No ranking would admit it. It's excluded from this search, and nobody spends a week on it."
     }
    ]
   },
@@ -127,12 +119,12 @@
    ],
    "lines": [
     {
-     "cap": "Scenario changes the question, not the land. Raise the minimum to 1,000 acres, and 6 of the 22 remain.",
-     "say": "Scenario changes the question, not the land. Raise the minimum to one thousand acres, and six of the twenty-two remain."
+     "cap": "Scenario changes the question, not the land. Raise the minimum to 1,000 acres: 231 tracts still qualify, 18 of the 25 leave Tier 1, and the two leaders stay.",
+     "say": "Scenario changes the question, not the land. Raise the minimum to one thousand acres. Two hundred thirty-one tracts still qualify, eighteen of the twenty-five leave Tier 1, and the two leaders stay."
     },
     {
-     "cap": "Put the minimum back and cap the floodplain at 5 percent instead: now 8 remain, and both leaders leave the list.",
-     "say": "Put the minimum back, and cap the floodplain at five percent instead. Now eight remain, and both leaders leave the list."
+     "cap": "Put the minimum back and cap the floodplain at 5 percent instead: 14 leave, and this time both leaders go with them.",
+     "say": "Put the minimum back, and cap the floodplain at five percent instead. Fourteen leave, and this time both leaders go with them."
     },
     {
      "cap": "The tracts didn't change; the requirement did. We keep the ask as written, and follow the leader.",
@@ -154,8 +146,8 @@
    ],
    "lines": [
     {
-     "cap": "On the map, the 22 run along Austin's southern edge and into the hills north of San Antonio. Number one is 1,012 acres in Austin's extraterritorial jurisdiction.",
-     "say": "On the map, the twenty-two run along Austin's southern edge, and into the hills north of San Antonio. Number one is ten hundred and twelve acres, in Austin's extraterritorial jurisdiction."
+     "cap": "On the map, the 25 run along Austin's southern edge, through the hills north of San Antonio, and west into Medina County. Number one is 1,012 acres in Austin's extraterritorial jurisdiction.",
+     "say": "On the map, the twenty-five run along Austin's southern edge, through the hills north of San Antonio, and west into Medina County. Number one is ten hundred and twelve acres, in Austin's extraterritorial jurisdiction."
     },
     {
      "cap": "Its page leads with the score: 66.7, a heuristic range of 49 to 84, and every gate passed.",

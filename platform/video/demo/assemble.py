@@ -1,4 +1,7 @@
-"""Assemble the demonstration: python3 assemble.py <take dir> <out dir> <basename> [main|deep]
+"""Assemble a film: python3 assemble.py <take dir> <out dir> <basename> [main|deep]
+
+ACRE_VIDEO_NARRATION names another film's narration.json (default: this folder's); its "order" gives the scenes of
+each part in film order, and a scene's "band" labels the caption band when it is not a chapter.
 
 Cuts the take into its scenes and puts them in film order (the preview, recorded last, goes first; the deep
 dive is its own file), lays each narration line at its time, and writes:
@@ -17,9 +20,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 AUDIO = os.environ.get("ACRE_VIDEO_AUDIO", os.path.join(HERE, "audio"))
 FF = imageio_ffmpeg.get_ffmpeg_exe()
 CRF = os.environ.get("ACRE_CRF", "18")
-ORDER = {"main": ["preview", "ask", "hill", "whynot", "scenario", "anchor", "water", "score", "compare", "recreal", "recsample", "handoff", "close"],
-         "deep": ["deep"]}[PART]
-NARR = json.load(open(os.path.join(HERE, "narration.json")))
+NARR = json.load(open(os.environ.get("ACRE_VIDEO_NARRATION", os.path.join(HERE, "narration.json"))))
+ORDER = (NARR.get("order") or {"main": ["preview", "ask", "hill", "whynot", "scenario", "anchor", "water", "score", "compare", "recreal", "recsample", "handoff", "close"],
+                               "deep": ["deep"]})[PART]
+SCN = {s["id"]: s for s in NARR["scenes"]}
 NCH = NARR.get("chapters", 8)
 os.makedirs(OUT, exist_ok=True)
 fr = json.load(open(os.path.join(TAKE, "frames.json")))
@@ -169,6 +173,9 @@ for sg in segs:
     elif sg["scene"] in ("preview",):
         chapter_now = None
         chap_rows.append((a, ["", "Preview: the outcome first", ""]))
+    elif SCN.get(sg["scene"], {}).get("band"):                       # a scene outside the chapters names its own band label
+        chapter_now = ["", SCN[sg["scene"]]["band"], ""]
+        chap_rows.append((a, chapter_now))
     elif sg["scene"] == "close":
         chapter_now = ["", "The decision and what remains", ""]
         chap_rows.append((a, chapter_now))

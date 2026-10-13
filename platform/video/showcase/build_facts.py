@@ -100,6 +100,7 @@ def build(county, apn, market, where):
            "slope_pct": ov.get("slope_pct"), "land_value": ov.get("land_value"), "employment": emp, "septic": septic,
            "wells": {k: ws.get(k) for k in ("supply_wells", "on_tract", "median_depth_ft", "median_level_ft", "median_yield_gpm", "with_yield", "first_year", "last_year")},
            "water_radius_mi": water.get("radius_mi"), "unknown": unknown, "survey": recs.get("survey_label"), "rrc": recs.get("wells") or {}, "index": index_row(county, apn),
+           "electric_utility": ov.get("electric_utility"), "electric_utility_type": ov.get("electric_utility_type"),
            "card_road": site.get("card", {}).get("road_access"), "card_highway": site.get("card", {}).get("highway_access"), "net_developable_dsl": dsl["acreage"].get("net_developable_acres"), "net_basis_dsl": dsl["acreage"].get("net_basis"),
            "geometry": g, "geometry_facts": gf, "geometry_net": net, "geometry_source": geom.get("source"), "geometry_why": geom.get("why"),
            "facts_list": site.get("facts"), "drivers": {k: v.get("drivers") for k, v in comps.items()}, "penalties": {k: v.get("penalties") for k, v in comps.items()}}
@@ -128,7 +129,7 @@ def present(p):
     if (tx.get("acres") or 0) >= 1: enc.append(f"transmission easements about {ac(tx['acres'])} acres")
     net = f"about {ac(g.get('net_developable_acres'))} of {ac(gross)} outline acres ({(g.get('net_share') or 0) * 100:.0f}%), largest piece {ac(g.get('net_largest_piece_acres'))} acres; an estimate"
     fr = g.get("frontage") or []
-    rd = lambda f: f["name"] if f.get("system") in ("IH", "US", "SH", "FM", "RM", "SL", "SS", "BI", "BU", "PR") else f"a mapped road ({f['name']})"
+    rd = lambda f: f["name"] + {"CR": " (a county road)", "LS": " (a local street)"}.get(f.get("system") or "", "")
     roads_unmeasured = any("roads" in u for u in g.get("unmeasured") or [])
     access = (("; ".join(f"{f['ft']:,} ft of boundary beside {rd(f)}" for f in fr) + " (frontage, not legal access)") if fr
               else "road frontage not measured in this county; access is a title question" if roads_unmeasured
@@ -139,12 +140,37 @@ def present(p):
     r = p["rrc"]
     rrc = (f"{r.get('on_tract') or 0} well{'s' if (r.get('on_tract') or 0) != 1 else ''} on the tract" + (f" ({r.get('on_tract_active') or 0} active, {r.get('on_tract_plugged') or 0} plugged)" if r.get("on_tract") else "")
            + f"; {r.get('laterals_under') or 0} horizontal lateral{'s' if (r.get('laterals_under') or 0) != 1 else ''} under it; {r.get('pipelines_crossing') or 0} mapped pipeline segment{'s cross' if (r.get('pipelines_crossing') or 0) != 1 else ' crosses'} it")
-    p["facts"] = [("Jurisdiction", p["jurisdiction"][0].upper() + p["jurisdiction"][1:]), ("Water", water), ("Sewer", sewer), ("Flood", flood),
-                  ("Ground", ground + ("; " + ", ".join(enc) if enc else "")), ("Developable ground", net), ("Access", access), ("Oil and gas (RRC)", rrc), ("Groundwater", wells),
-                  ("Drive times (straight-line estimates, not routed)", re.sub(r" \([\d,]+ jobs\) ~(\d+)min", r" about \1 min", p["employment"].replace("nearest employment: ", "")) or "not estimated")]
+    ix = p.get("index") or {}
+    km = lambda m: f"{m / 1609.344:.1f} mi" if m is not None else "?"
+    sysname = {"CR": "county road", "LS": "local street", "FM": "farm-to-market road", "RM": "ranch road", "FS": "farm-to-market spur", "RS": "ranch road spur", "SH": "state highway",
+               "SA": "state highway alternate", "US": "US highway", "UA": "US highway alternate", "UP": "US highway spur", "IH": "interstate", "PR": "park road", "RE": "recreational road",
+               "SL": "state loop", "SS": "state spur", "BI": "business interstate", "BU": "business US highway", "BS": "business state highway", "BF": "business farm-to-market road"}
+    road_in = ""
+    if ix.get("nearest_road"):
+        code = str(ix.get("nearest_road_sys") or "")
+        road_in = f"nearest mapped public road {ix['nearest_road']} ({sysname.get(code, code or 'road')}), {km(ix.get('nearest_road_m'))} from the centroid"
+    if ix.get("highway_name"):
+        road_in += ("; " if road_in else "") + f"{ix['highway_name']} {km(ix.get('highway_m'))} away"
+    p["road_in"] = road_in or "no road on file"
+    el = p.get("electric_utility") or ix.get("electric_utility")
+    power = (f"{title_case_provider(el).replace(' / ', ' or ')} (retail service territory; " + ("dual-certificated ground; " if "/" in el else "") + "a line and capacity to confirm with the provider)") if el and el != "NONE" else "electric provider not on file"
+    p["power"] = power
+    towns = []
+    if ix.get("town_5k"): towns.append(f"{ix['town_5k']} {km(ix.get('town_5k_m'))}")
+    if ix.get("city_50k") and ix.get("city_50k") != ix.get("town_5k"): towns.append(f"{ix['city_50k']} {km(ix.get('city_50k_m'))}")
+    p["towns"] = "; ".join(towns) + " (straight-line)" if towns else ""
+    aq = ", ".join(x for x in (ix.get("major_aquifer"), ix.get("minor_aquifer")) if x and x != "NONE"); gcd = ix.get("gcd") if ix.get("gcd") not in (None, "", "NONE") else None
+    gw_extra = (f"; {aq}" if aq else "") + (f"; {gcd}" if gcd else "")
+    p["facts"] = [("Jurisdiction", p["jurisdiction"][0].upper() + p["jurisdiction"][1:]), ("Water", water), ("Power", power), ("Flood", flood),
+                  ("Ground", ground + ("; " + ", ".join(enc) if enc else "")), ("Developable ground", net), ("The road in", (access + "; " + road_in) if road_in else access),
+                  ("Oil and gas (RRC)", rrc), ("Groundwater", wells + gw_extra),
+                  ("Town and city (straight-line)", (" · ".join(towns) if towns else "") + ("; " if towns else "") + re.sub(r" \([\d,]+ jobs\) ~(\d+)min", r" about \1 min", p["employment"].replace("nearest employment: ", "")))]
+    p["sewer_fact"] = sewer
     p["fine"] = ("Acreage from the appraisal roll; flood, grade, easements and frontage measured by Acre on the district's mapped outline (FEMA NFHL, USGS 3DEP, RRC and HIFLD lines, TxDOT and OpenStreetMap roads); "
                  "service areas from the PUC's CCN map; oil and gas wells, laterals and pipelines from the Railroad Commission; water wells from TWDB drillers' reports. Estimates, not a survey, a flood study or a title search.")
     p["water_short"] = title_case_provider(p["water_ccn"]) if p["water_ccn"] != "NONE" else "none certificated"
+    p["power_short"] = title_case_provider(el).replace(" / ", " or ") if el and el != "NONE" else "not on file"
+    p["wells_short"] = f"{w['supply_wells']} within {p['water_radius_mi']:g} mi" if w.get("supply_wells") else "none on record"
     p["sewer_short"] = title_case_provider(p["sewer_ccn"]) if p["sewer_ccn"] != "NONE" else "none certificated"
     p["flood_short"] = f"{(sfha.get('share') or 0) * 100:.0f}%"
     p["net_short"] = f"{ac(g.get('net_developable_acres'))} ac"

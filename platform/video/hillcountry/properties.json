@@ -1,0 +1,2315 @@
+{
+ "generated_from": "http://127.0.0.1:8320",
+ "generated": "2026-10-13",
+ "properties": [
+  {
+   "county": "Blanco",
+   "apn": "26870000002895001",
+   "market": "Blanco County",
+   "where": "Unincorporated Blanco County, outside every city's extraterritorial jurisdiction, on Ranch Road 962 between Round Mountain and Cypress Mill, south of Marble Falls.",
+   "acres": 838.6,
+   "acres_basis": "district legal acreage (StratMap LEGAL_AREA, 2026 roll)",
+   "polygon_acres": 832.754,
+   "jurisdiction": "unincorporated, outside every city's extraterritorial jurisdiction",
+   "in_city": null,
+   "etj_of": null,
+   "water_ccn": "NONE",
+   "water_pct": "",
+   "sewer_ccn": "NONE",
+   "sewer_pct": "",
+   "sfha_fraction": 0.0,
+   "floodway_fraction": null,
+   "slope_pct": null,
+   "land_value": 9637840.0,
+   "employment": "nearest employment: Austin (823,259 jobs) ~73min, San Antonio (797,782 jobs) ~144min, Round Rock (79,769 jobs) ~82min",
+   "septic": "septic absorption 'Very limited' (SSURGO, dominant soil at the centroid) \u2014 measured, not scored; lots are costed on an aerobic system",
+   "wells": {
+    "supply_wells": 80,
+    "on_tract": 3,
+    "median_depth_ft": 300.0,
+    "median_level_ft": 77.6,
+    "median_yield_gpm": 22.0,
+    "with_yield": 65,
+    "first_year": 2002,
+    "last_year": 2026
+   },
+   "water_radius_mi": 2.0,
+   "unknown": [
+    "Blanco-Pedernales Groundwater Conservation District drought stage",
+    "active mineral lease",
+    "financial verdict",
+    "homestead exemption",
+    "owner mailed at the parcel address",
+    "road frontage, ft"
+   ],
+   "survey": "MITCHELL, W Survey, A-386",
+   "rrc": {
+    "on_tract": 0,
+    "on_tract_active": 0,
+    "on_tract_permitted": 0,
+    "on_tract_plugged": 0,
+    "within_radius": 0,
+    "laterals_under": 0,
+    "pipelines_crossing": 1
+   },
+   "index": {
+    "nearest_road": "RM 962",
+    "nearest_road_sys": "RM",
+    "nearest_road_m": 708.9,
+    "highway_name": "US 281",
+    "highway_m": 6134.0,
+    "city_50k": "Austin",
+    "city_50k_m": 34466.9,
+    "town_5k": "Marble Falls",
+    "town_5k_m": 8515.3,
+    "electric_utility": "Pedernales Electric Coop, Inc / Central Texas Elec Coop, Inc",
+    "electric_utility_type": "cooperative",
+    "grid_line_kv": null,
+    "grid_line_m": null,
+    "gcd": "Blanco-Pedernales GCD",
+    "major_aquifer": "Trinity",
+    "minor_aquifer": null,
+    "area_supply_well_count": 7.0,
+    "area_well_median_depth_ft": 260.0,
+    "dem_slope_pct": null,
+    "dem_slope_p90_pct": null
+   },
+   "electric_utility": "Pedernales Electric Coop, Inc / Central Texas Elec Coop, Inc",
+   "electric_utility_type": null,
+   "card_road": "RM 962 709 m \u2014 centroid to centreline, not frontage; legal access unverified",
+   "card_highway": "US 281 3.8 mi",
+   "net_developable_dsl": 830.3,
+   "net_basis_dsl": "estimated from the mapped polygon: less 1% floodplain and ground over 15% slope",
+   "geometry": {
+    "gross_acres": 836.1,
+    "roll_acres": 832.754,
+    "unmeasured": [
+     "wetlands (the USFWS inventory is not on this host)",
+     "transmission (no grid cache for the county)"
+    ],
+    "frontage": [
+     {
+      "system": "RM",
+      "name": "RM 962",
+      "m": 1820,
+      "ft": 5971
+     }
+    ],
+    "frontage_m": 1820,
+    "slope": {
+     "cells": 33839,
+     "mean_pct": 6.49,
+     "p90_pct": 9.99,
+     "over_8_acres": 180.73,
+     "over_15_acres": 14.88,
+     "res_m": 10.0,
+     "source": "USGS 3DEP"
+    },
+    "excluded_acres": 16.45,
+    "net_developable_acres": 819.65,
+    "net_share": 0.9803,
+    "net_pieces": 6,
+    "net_largest_piece_acres": 804.59,
+    "hard_excluded_acres": 0.0,
+    "conditional_acres": 16.45,
+    "unconstrained_acres": 819.65,
+    "measured": "2026-10-13",
+    "outline_fetched": "2026-10-13",
+    "constraints": [
+     {
+      "key": "floodway",
+      "label": "Regulatory floodway",
+      "acres": 0.0,
+      "added_acres": 0.0,
+      "share": 0.0,
+      "constraint_class": "hard"
+     },
+     {
+      "key": "sfha",
+      "label": "1% annual chance floodplain (SFHA)",
+      "acres": 0.0,
+      "added_acres": 0.0,
+      "share": 0.0,
+      "constraint_class": "conditional"
+     },
+     {
+      "key": "x500",
+      "label": "0.2% annual chance zone",
+      "acres": 0.0,
+      "added_acres": null,
+      "share": 0.0,
+      "constraint_class": "conditional"
+     },
+     {
+      "key": "steep",
+      "label": "Ground over 15% grade",
+      "acres": 14.84,
+      "added_acres": 14.84,
+      "share": 0.0177,
+      "constraint_class": "conditional"
+     },
+     {
+      "key": "pipelines",
+      "label": "Pipeline easements",
+      "acres": 1.61,
+      "added_acres": 1.61,
+      "share": 0.0019,
+      "constraint_class": "conditional"
+     }
+    ],
+    "crossings": [
+     {
+      "kind": "pipeline",
+      "kv": null,
+      "commodity": "NATURAL GAS",
+      "operator": "PETROLEUM FUELS COMPANY, INC.",
+      "owner": null,
+      "crossing_m": 428,
+      "row_acres": 1.61
+     }
+    ]
+   },
+   "geometry_facts": [
+    "net developable 819.6 of 836.1 acres on the outline itself (98%) \u2014 taken out: ground over 15% grade 14.8, pipeline easements 1.6; the developable ground is in 6 pieces, the largest 804.6 acres",
+    "of the 836.1 acres, 0.0 are HARD exclusion (the regulatory floodway \u2014 44 CFR 60.3(d)) and 16.4 more carry a CONDITIONAL constraint: a permit, a cost or a design change, not a ban. 819.6 acres carry no mapped constraint at all",
+    "estimated usable acreage by project: industrial 834.5 ac (largest contiguous 822.5); solar 834.5 ac (largest contiguous 822.5); screening default 819.6 ac (largest contiguous 804.6); data center 819.6 ac (largest contiguous 804.6) \u2014 industrial reaches 834.5 because it keeps steep. ESTIMATED under the stated screening assumptions: not surveyed acreage, not an engineering determination and not an approval",
+    "grade on the tract: mean 6.5%, p90 10.0%; 180.7 acres over 8% and 14.9 over 15% (3DEP at 10 m)",
+    "a NATURAL GAS line (PETROLEUM FUELS COMPANY, INC., 20.0 in) crosses for 1,404 ft; about 1.6 acres at a 50 ft easement",
+    "road frontage 5,971 ft on RM 962 \u2014 24% of the boundary runs beside a mapped road (centreline within 20 m; not a survey of access)",
+    "not measured on this look: wetlands (the USFWS inventory is not on this host); transmission (no grid cache for the county) \u2014 nothing subtracted for it"
+   ],
+   "geometry_net": {
+    "pieces": 6,
+    "largest": 804.59
+   },
+   "geometry_source": "the district's outline (TxGIO StratMap) against FEMA NFHL, the USFWS wetlands inventory, USGS 3DEP at 10 m, HIFLD lines, RRC pipelines, TxDOT and OpenStreetMap roads, Overture footprints",
+   "geometry_why": null,
+   "facts_list": [
+    "0% of the parcel in the 1% floodplain (FEMA NFHL)",
+    "no regulatory floodway on the parcel (NFHL)",
+    "change on the tract between NAIP 2012 and 2022: 0.1 acres \u2014 cleared or graded \u2014 a fragile count; read the photographs",
+    "SSURGO rates dwellings on slab 'Very limited' \u2014 Slope",
+    "unincorporated and outside every ETJ \u2014 county subdivision rules only, no zoning (TxDOT city limits, LGC 212.001)",
+    "owned by an entity (roll)",
+    "assessed land value $9,637,840 \u2014 $11,573/acre (appraisal roll; not a price)",
+    "Trinity aquifer under the parcel (TWDB)",
+    "Blanco-Pedernales GCD permits wells here (TWDB district boundaries)",
+    "Blanco-Pedernales Groundwater Conservation District's rules set no per-acre production cap \u2014 permits are by need, spacing and historic use (Rules of the Blanco-Pedernales Groundwater Conservation District, adopted effective February 11 2002; amended 2006, 2008 and by Board Order September 21 2017; publication date January 18 2024, as of 2024-01-18; NO_CAP)",
+    "Hill Country PGMA \u2014 a TCEQ priority groundwater management area (expected critical groundwater problems)",
+    "7 supply wells on record within the search radius, median depth 260 ft (TWDB drillers' reports)",
+    "no certificated water provider here (PUC CCN)",
+    "freeway exit 6.5 mi (freeway exit, OSM)",
+    "US 281 3.8 mi (TxDOT)",
+    "833 acres on the roll"
+   ],
+   "drivers": {
+    "water": [
+     "a supply well of record inside the parcel (TWDB) \u2014 groundwater reached here once; not a yield test or a permit",
+     "7.0 completed supply wells within ~1 mile"
+    ],
+    "physical": [
+     "0% in the 1% floodplain (FEMA)",
+     "gentle terrain ~6% (3DEP 30 m, Horn slope, zonal over the parcel polygon)",
+     "833 usable acres"
+    ],
+    "entitlement": [],
+    "financial": [],
+    "location": [
+     "nearest employment: Austin (823,259 jobs) ~73min, San Antonio (797,782 jobs) ~144min, Round Rock (79,769 jobs) ~82min"
+    ],
+    "acquisition": [
+     "entity owner \u2014 transacts on economics, not sentiment"
+    ]
+   },
+   "penalties": {
+    "water": [
+     "Blanco-Pedernales Groundwater Conservation District: drought stage not polled \u2014 missing-data prior \u221210 applied"
+    ],
+    "physical": [
+     "road frontage not measured \u2014 no platting-trigger deduction applied either way",
+     "mineral lease status not checked",
+     "septic absorption 'Very limited' (SSURGO, dominant soil at the centroid) \u2014 measured, not scored; lots are costed on an aerobic system"
+    ],
+    "entitlement": [],
+    "financial": [
+     "not scored \u2014 selling 147 5-acre lots takes ~235 months at the model's unsourced 1.6 months per lot \u2014 past the 18-month hold the price evidence describes; a market absorption study is needed before this tract's economics can be scored"
+    ],
+    "location": [
+     "drive times ESTIMATED: straight-line miles \u00d7 1.62 terrain friction at 44 mph \u2014 not routed",
+     "no TEA school rating wired"
+    ],
+    "acquisition": [
+     "only 17% of ownership fields known \u2014 provisional"
+    ]
+   },
+   "h1": "839 acres \u00b7 Blanco County",
+   "road_in": "nearest mapped public road RM 962 (ranch road), 0.4 mi from the centroid; US 281 3.8 mi away",
+   "power": "Pedernales Electric Coop, Inc or Central Texas Elec Coop, Inc (retail service territory; dual-certificated ground; a line and capacity to confirm with the provider)",
+   "towns": "Marble Falls 5.3 mi; Austin 21.4 mi (straight-line)",
+   "facts": [
+    [
+     "Jurisdiction",
+     "Unincorporated, outside every city's extraterritorial jurisdiction"
+    ],
+    [
+     "Water",
+     "no certificated provider"
+    ],
+    [
+     "Power",
+     "Pedernales Electric Coop, Inc or Central Texas Elec Coop, Inc (retail service territory; dual-certificated ground; a line and capacity to confirm with the provider)"
+    ],
+    [
+     "Flood",
+     "outside the 1% floodplain; no regulatory floodway"
+    ],
+    [
+     "Ground",
+     "mean grade 6.5%; 15 acres over 15%; pipeline easements about 2 acres"
+    ],
+    [
+     "Developable ground",
+     "about 820 of 836 outline acres (98%), largest piece 805 acres; an estimate"
+    ],
+    [
+     "The road in",
+     "5,971 ft of boundary beside RM 962 (frontage, not legal access); nearest mapped public road RM 962 (ranch road), 0.4 mi from the centroid; US 281 3.8 mi away"
+    ],
+    [
+     "Oil and gas (RRC)",
+     "0 wells on the tract; 0 horizontal laterals under it; 1 mapped pipeline segment crosses it"
+    ],
+    [
+     "Groundwater",
+     "80 supply wells on record within 2.0 mi, 3 on the tract; median depth 300 ft, median yield 22 gpm (drillers' reports); Trinity; Blanco-Pedernales GCD"
+    ],
+    [
+     "Town and city (straight-line)",
+     "Marble Falls 5.3 mi \u00b7 Austin 21.4 mi; Austin about 73 min, San Antonio about 144 min, Round Rock about 82 min"
+    ]
+   ],
+   "sewer_fact": "no certificated provider",
+   "fine": "Acreage from the appraisal roll; flood, grade, easements and frontage measured by Acre on the district's mapped outline (FEMA NFHL, USGS 3DEP, RRC and HIFLD lines, TxDOT and OpenStreetMap roads); service areas from the PUC's CCN map; oil and gas wells, laterals and pipelines from the Railroad Commission; water wells from TWDB drillers' reports. Estimates, not a survey, a flood study or a title search.",
+   "water_short": "none certificated",
+   "power_short": "Pedernales Electric Coop, Inc or Central Texas Elec Coop, Inc",
+   "wells_short": "80 within 2 mi",
+   "sewer_short": "none certificated",
+   "flood_short": "0%",
+   "net_short": "820 ac"
+  },
+  {
+   "county": "Llano",
+   "apn": "20135-000-0020-S",
+   "market": "Llano County",
+   "where": "Unincorporated Llano County, outside every city's extraterritorial jurisdiction, in the granite hills above Kingsland and Lake LBJ.",
+   "acres": 1399.522,
+   "acres_basis": "district legal acreage (StratMap LEGAL_AREA, 2026 roll)",
+   "polygon_acres": 1314.136,
+   "jurisdiction": "unincorporated, outside every city's extraterritorial jurisdiction",
+   "in_city": null,
+   "etj_of": null,
+   "water_ccn": "NONE",
+   "water_pct": "",
+   "sewer_ccn": "NONE",
+   "sewer_pct": "",
+   "sfha_fraction": 0.076,
+   "floodway_fraction": null,
+   "slope_pct": null,
+   "land_value": 21476570.0,
+   "employment": "nearest employment: Austin (823,259 jobs) ~92min, San Antonio (797,782 jobs) ~157min, Marble Falls (6,996 jobs) ~20min",
+   "septic": "septic absorption 'Very limited' (SSURGO, dominant soil at the centroid) \u2014 measured, not scored; lots are costed on an aerobic system",
+   "wells": {
+    "supply_wells": 434,
+    "on_tract": 2,
+    "median_depth_ft": 112.5,
+    "median_level_ft": 27.0,
+    "median_yield_gpm": 20.0,
+    "with_yield": 399,
+    "first_year": 2001,
+    "last_year": 2026
+   },
+   "water_radius_mi": 2.0,
+   "unknown": [
+    "active mineral lease",
+    "financial verdict",
+    "homestead exemption",
+    "owner mailed at the parcel address",
+    "road frontage, ft"
+   ],
+   "survey": "CANTER, J Survey, A-135",
+   "rrc": {
+    "on_tract": 0,
+    "on_tract_active": 0,
+    "on_tract_permitted": 0,
+    "on_tract_plugged": 0,
+    "within_radius": 0,
+    "laterals_under": 0,
+    "pipelines_crossing": 0
+   },
+   "index": {
+    "nearest_road": "Lula Haywood",
+    "nearest_road_sys": "CR",
+    "nearest_road_m": 1197.3,
+    "highway_name": "SH 71",
+    "highway_m": 8785.8,
+    "city_50k": "Leander",
+    "city_50k_m": 47288.3,
+    "town_5k": "Granite Shoals",
+    "town_5k_m": 4874.8,
+    "electric_utility": "Pedernales Electric Coop, Inc / Central Texas Elec Coop, Inc",
+    "electric_utility_type": "cooperative",
+    "grid_line_kv": null,
+    "grid_line_m": null,
+    "gcd": "NONE",
+    "major_aquifer": "NONE",
+    "minor_aquifer": null,
+    "area_supply_well_count": 12.0,
+    "area_well_median_depth_ft": 120.0,
+    "dem_slope_pct": null,
+    "dem_slope_p90_pct": null
+   },
+   "electric_utility": "Pedernales Electric Coop, Inc / Central Texas Elec Coop, Inc",
+   "electric_utility_type": null,
+   "card_road": "Lula Haywood 0.7 mi \u2014 centroid to centreline, not frontage; legal access unverified",
+   "card_highway": "SH 71 5.5 mi",
+   "net_developable_dsl": 1214.3,
+   "net_basis_dsl": "estimated from the mapped polygon: less 1% floodplain and ground over 15% slope",
+   "geometry": {
+    "gross_acres": 1319.33,
+    "roll_acres": 1314.136,
+    "unmeasured": [
+     "wetlands (the USFWS inventory is not on this host)",
+     "transmission (no grid cache for the county)"
+    ],
+    "frontage": [
+     {
+      "system": "CR",
+      "name": "Lula Haywood",
+      "m": 39,
+      "ft": 126
+     }
+    ],
+    "frontage_m": 39,
+    "slope": {
+     "cells": 53435,
+     "mean_pct": 5.18,
+     "p90_pct": 9.79,
+     "over_8_acres": 209.35,
+     "over_15_acres": 26.29,
+     "res_m": 10.0,
+     "source": "USGS 3DEP"
+    },
+    "excluded_acres": 124.49,
+    "net_developable_acres": 1194.85,
+    "net_share": 0.9056,
+    "net_pieces": 22,
+    "net_largest_piece_acres": 1194.58,
+    "hard_excluded_acres": 0.0,
+    "conditional_acres": 240.43,
+    "unconstrained_acres": 1078.9,
+    "measured": "2026-10-13",
+    "outline_fetched": "2026-10-13",
+    "constraints": [
+     {
+      "key": "floodway",
+      "label": "Regulatory floodway",
+      "acres": 0.0,
+      "added_acres": 0.0,
+      "share": 0.0,
+      "constraint_class": "hard"
+     },
+     {
+      "key": "sfha",
+      "label": "1% annual chance floodplain (SFHA)",
+      "acres": 100.16,
+      "added_acres": 100.16,
+      "share": 0.0759,
+      "constraint_class": "conditional"
+     },
+     {
+      "key": "x500",
+      "label": "0.2% annual chance zone",
+      "acres": 120.65,
+      "added_acres": null,
+      "share": 0.0914,
+      "constraint_class": "conditional"
+     },
+     {
+      "key": "steep",
+      "label": "Ground over 15% grade",
+      "acres": 26.31,
+      "added_acres": 24.33,
+      "share": 0.0199,
+      "constraint_class": "conditional"
+     },
+     {
+      "key": "pipelines",
+      "label": "Pipeline easements",
+      "acres": 0.0,
+      "added_acres": 0.0,
+      "share": 0.0,
+      "constraint_class": "conditional"
+     }
+    ],
+    "crossings": []
+   },
+   "geometry_facts": [
+    "net developable 1,194.8 of 1,319.3 acres on the outline itself (91%) \u2014 taken out: 1% annual chance floodplain (sfha) 100.2, ground over 15% grade 26.3; the developable ground is in 22 pieces, the largest 1,194.6 acres",
+    "of the 1,319.3 acres, 0.0 are HARD exclusion (the regulatory floodway \u2014 44 CFR 60.3(d)) and 240.4 more carry a CONDITIONAL constraint: a permit, a cost or a design change, not a ban. 1,078.9 acres carry no mapped constraint at all",
+    "estimated usable acreage by project: solar 1,319.3 ac (largest contiguous 1,319.3); industrial 1,219.2 ac (largest contiguous 1,219.2); screening default 1,194.8 ac (largest contiguous 1,194.6); data center 1,194.8 ac (largest contiguous 1,194.6) \u2014 solar reaches 1,319.3 because it keeps sfha, steep. ESTIMATED under the stated screening assumptions: not surveyed acreage, not an engineering determination and not an approval",
+    "120.7 acres more in the 0.2% zone \u2014 freeboard and a lender's insurance, not a ban",
+    "grade on the tract: mean 5.2%, p90 9.8%; 209.3 acres over 8% and 26.3 over 15% (3DEP at 10 m)",
+    "road frontage 126 ft on Lula Haywood \u2014 0% of the boundary runs beside a mapped road (centreline within 20 m; not a survey of access)",
+    "not measured on this look: wetlands (the USFWS inventory is not on this host); transmission (no grid cache for the county) \u2014 nothing subtracted for it"
+   ],
+   "geometry_net": {
+    "pieces": 22,
+    "largest": 1194.58
+   },
+   "geometry_source": "the district's outline (TxGIO StratMap) against FEMA NFHL, the USFWS wetlands inventory, USGS 3DEP at 10 m, HIFLD lines, RRC pipelines, TxDOT and OpenStreetMap roads, Overture footprints",
+   "geometry_why": null,
+   "facts_list": [
+    "8% of the parcel in the 1% floodplain (FEMA NFHL)",
+    "no regulatory floodway on the parcel (NFHL)",
+    "change on the tract between NAIP 2012 and 2022: 0.4 acres \u2014 cleared or graded, water gone \u2014 a fragile count; read the photographs",
+    "SSURGO rates dwellings on slab 'Not limited'",
+    "unincorporated and outside every ETJ \u2014 county subdivision rules only, no zoning (TxDOT city limits, LGC 212.001)",
+    "assessed land value $21,476,570 \u2014 $16,343/acre (appraisal roll; not a price)",
+    "outside every major aquifer (TWDB)",
+    "no groundwater district \u2014 a well needs no permit (the rule of capture)",
+    "12 supply wells on record within the search radius, median depth 120 ft (TWDB drillers' reports)",
+    "no certificated water provider here (PUC CCN)",
+    "freeway exit 11.8 mi (freeway exit, OSM)",
+    "SH 71 5.5 mi (TxDOT)",
+    "1,314 acres on the roll"
+   ],
+   "drivers": {
+    "water": [
+     "a supply well of record inside the parcel (TWDB) \u2014 groundwater reached here once; not a yield test or a permit",
+     "12.0 completed supply wells within ~1 mile",
+     "neighbouring wells median only ~120 ft \u2014 shallow and cheap to drill"
+    ],
+    "physical": [
+     "8% in the 1% floodplain (FEMA)",
+     "gentle terrain ~4% (3DEP 30 m, Horn slope, zonal over the parcel polygon)",
+     "1214 usable acres"
+    ],
+    "entitlement": [],
+    "financial": [],
+    "location": [
+     "nearest employment: Austin (823,259 jobs) ~92min, San Antonio (797,782 jobs) ~157min, Marble Falls (6,996 jobs) ~20min"
+    ],
+    "acquisition": []
+   },
+   "penalties": {
+    "water": [
+     "NO GCD \u2014 unmanaged and unmeasured, not abundant"
+    ],
+    "physical": [
+     "road frontage not measured \u2014 no platting-trigger deduction applied either way",
+     "mineral lease status not checked",
+     "septic absorption 'Very limited' (SSURGO, dominant soil at the centroid) \u2014 measured, not scored; lots are costed on an aerobic system"
+    ],
+    "entitlement": [],
+    "financial": [
+     "not scored \u2014 no finished-lot price evidence for Llano"
+    ],
+    "location": [
+     "drive times ESTIMATED: straight-line miles \u00d7 1.45 terrain friction at 44 mph \u2014 not routed",
+     "no TEA school rating wired"
+    ],
+    "acquisition": [
+     "only 8% of ownership fields known \u2014 provisional"
+    ]
+   },
+   "h1": "1,400 acres \u00b7 Llano County",
+   "road_in": "nearest mapped public road Lula Haywood (county road), 0.7 mi from the centroid; SH 71 5.5 mi away",
+   "power": "Pedernales Electric Coop, Inc or Central Texas Elec Coop, Inc (retail service territory; dual-certificated ground; a line and capacity to confirm with the provider)",
+   "towns": "Granite Shoals 3.0 mi; Leander 29.4 mi (straight-line)",
+   "facts": [
+    [
+     "Jurisdiction",
+     "Unincorporated, outside every city's extraterritorial jurisdiction"
+    ],
+    [
+     "Water",
+     "no certificated provider"
+    ],
+    [
+     "Power",
+     "Pedernales Electric Coop, Inc or Central Texas Elec Coop, Inc (retail service territory; dual-certificated ground; a line and capacity to confirm with the provider)"
+    ],
+    [
+     "Flood",
+     "100 acres in the 1% floodplain (8% of the outline); no regulatory floodway"
+    ],
+    [
+     "Ground",
+     "mean grade 5.2%; 26 acres over 15%"
+    ],
+    [
+     "Developable ground",
+     "about 1,195 of 1,319 outline acres (91%), largest piece 1,195 acres; an estimate"
+    ],
+    [
+     "The road in",
+     "126 ft of boundary beside Lula Haywood (a county road) (frontage, not legal access); nearest mapped public road Lula Haywood (county road), 0.7 mi from the centroid; SH 71 5.5 mi away"
+    ],
+    [
+     "Oil and gas (RRC)",
+     "0 wells on the tract; 0 horizontal laterals under it; 0 mapped pipeline segments cross it"
+    ],
+    [
+     "Groundwater",
+     "434 supply wells on record within 2.0 mi, 2 on the tract; median depth 112 ft, median yield 20 gpm (drillers' reports)"
+    ],
+    [
+     "Town and city (straight-line)",
+     "Granite Shoals 3.0 mi \u00b7 Leander 29.4 mi; Austin about 92 min, San Antonio about 157 min, Marble Falls about 20 min"
+    ]
+   ],
+   "sewer_fact": "no certificated provider",
+   "fine": "Acreage from the appraisal roll; flood, grade, easements and frontage measured by Acre on the district's mapped outline (FEMA NFHL, USGS 3DEP, RRC and HIFLD lines, TxDOT and OpenStreetMap roads); service areas from the PUC's CCN map; oil and gas wells, laterals and pipelines from the Railroad Commission; water wells from TWDB drillers' reports. Estimates, not a survey, a flood study or a title search.",
+   "water_short": "none certificated",
+   "power_short": "Pedernales Electric Coop, Inc or Central Texas Elec Coop, Inc",
+   "wells_short": "434 within 2 mi",
+   "sewer_short": "none certificated",
+   "flood_short": "8%",
+   "net_short": "1,195 ac"
+  },
+  {
+   "county": "Lampasas",
+   "apn": "20598-010-000-00",
+   "market": "Lampasas County",
+   "where": "Unincorporated Lampasas County, outside every city's extraterritorial jurisdiction, north-west of Lampasas along US 183.",
+   "acres": 3441.05,
+   "acres_basis": "district legal acreage (StratMap LEGAL_AREA, 2026 roll)",
+   "polygon_acres": 3446.122,
+   "jurisdiction": "unincorporated, outside every city's extraterritorial jurisdiction",
+   "in_city": null,
+   "etj_of": null,
+   "water_ccn": "CORIX UTILITIES TEXAS INC",
+   "water_pct": "100% of the parcel's polygon inside",
+   "sewer_ccn": "NONE",
+   "sewer_pct": "",
+   "sfha_fraction": null,
+   "floodway_fraction": null,
+   "slope_pct": null,
+   "land_value": 23366110.0,
+   "employment": "nearest employment: Austin (823,259 jobs) ~124min, San Antonio (797,782 jobs) ~222min, Killeen (30,658 jobs) ~63min",
+   "septic": "",
+   "wells": {
+    "supply_wells": 38,
+    "on_tract": 0,
+    "median_depth_ft": 250.0,
+    "median_level_ft": 116.0,
+    "median_yield_gpm": 4.0,
+    "with_yield": 23,
+    "first_year": 2003,
+    "last_year": 2026
+   },
+   "water_radius_mi": 2.0,
+   "unknown": [
+    "1% floodplain share",
+    "active mineral lease",
+    "confirmed service (will-serve letter)",
+    "financial verdict",
+    "homestead exemption",
+    "less 1% floodplain",
+    "less ground over 15% slope",
+    "line-extension distance and cost",
+    "mean slope inside the parcel, %",
+    "owner mailed at the parcel address",
+    "road frontage, ft",
+    "septic absorption-field rating",
+    "utility capacity for new connections"
+   ],
+   "survey": "STEVENS, T S Survey, A-598",
+   "rrc": {
+    "on_tract": 0,
+    "on_tract_active": 0,
+    "on_tract_permitted": 0,
+    "on_tract_plugged": 0,
+    "within_radius": 0,
+    "laterals_under": 0,
+    "pipelines_crossing": 0
+   },
+   "index": {
+    "nearest_road": "FM 580",
+    "nearest_road_sys": "FM",
+    "nearest_road_m": 1334.9,
+    "highway_name": "US 183",
+    "highway_m": 2811.2,
+    "city_50k": "Killeen",
+    "city_50k_m": 42906.7,
+    "town_5k": "Lampasas",
+    "town_5k_m": 5656.5,
+    "electric_utility": "Pedernales Electric Coop, Inc / Hamilton County Elec Coop Assn",
+    "electric_utility_type": "cooperative",
+    "grid_line_kv": null,
+    "grid_line_m": null,
+    "gcd": "Saratoga UWCD",
+    "major_aquifer": "Trinity",
+    "minor_aquifer": null,
+    "area_supply_well_count": null,
+    "area_well_median_depth_ft": null,
+    "dem_slope_pct": null,
+    "dem_slope_p90_pct": null
+   },
+   "electric_utility": "Pedernales Electric Coop, Inc / Hamilton County Elec Coop Assn",
+   "electric_utility_type": null,
+   "card_road": "FM 580 0.8 mi \u2014 centroid to centreline, not frontage; legal access unverified",
+   "card_highway": "US 183 1.7 mi",
+   "net_developable_dsl": 3446.1,
+   "net_basis_dsl": "estimated from the mapped polygon: less 1% floodplain and ground over 15% slope",
+   "geometry": {
+    "gross_acres": 3459.36,
+    "roll_acres": 3446.122,
+    "unmeasured": [
+     "wetlands (the USFWS inventory is not on this host)",
+     "transmission (no grid cache for the county)"
+    ],
+    "frontage": [
+     {
+      "system": "FM",
+      "name": "FM 580",
+      "m": 4995,
+      "ft": 16389
+     },
+     {
+      "system": "CR",
+      "name": "County Road 1139",
+      "m": 410,
+      "ft": 1344
+     }
+    ],
+    "frontage_m": 5405,
+    "slope": {
+     "cells": 140073,
+     "mean_pct": 5.26,
+     "p90_pct": 8.85,
+     "over_8_acres": 445.78,
+     "over_15_acres": 81.92,
+     "res_m": 10.0,
+     "source": "USGS 3DEP"
+    },
+    "excluded_acres": 81.9,
+    "net_developable_acres": 3377.46,
+    "net_share": 0.9763,
+    "net_pieces": 13,
+    "net_largest_piece_acres": 3033.57,
+    "hard_excluded_acres": 0.0,
+    "conditional_acres": 81.9,
+    "unconstrained_acres": 3377.46,
+    "measured": "2026-10-13",
+    "outline_fetched": "2026-10-13",
+    "constraints": [
+     {
+      "key": "floodway",
+      "label": "Regulatory floodway",
+      "acres": 0.0,
+      "added_acres": 0.0,
+      "share": 0.0,
+      "constraint_class": "hard"
+     },
+     {
+      "key": "sfha",
+      "label": "1% annual chance floodplain (SFHA)",
+      "acres": 0.0,
+      "added_acres": 0.0,
+      "share": 0.0,
+      "constraint_class": "conditional"
+     },
+     {
+      "key": "x500",
+      "label": "0.2% annual chance zone",
+      "acres": 0.0,
+      "added_acres": null,
+      "share": 0.0,
+      "constraint_class": "conditional"
+     },
+     {
+      "key": "steep",
+      "label": "Ground over 15% grade",
+      "acres": 81.9,
+      "added_acres": 81.9,
+      "share": 0.0237,
+      "constraint_class": "conditional"
+     },
+     {
+      "key": "pipelines",
+      "label": "Pipeline easements",
+      "acres": 0.0,
+      "added_acres": 0.0,
+      "share": 0.0,
+      "constraint_class": "conditional"
+     }
+    ],
+    "crossings": []
+   },
+   "geometry_facts": [
+    "net developable 3,377.5 of 3,459.4 acres on the outline itself (98%) \u2014 taken out: ground over 15% grade 81.9; the developable ground is in 13 pieces, the largest 3,033.6 acres",
+    "of the 3,459.4 acres, 0.0 are HARD exclusion (the regulatory floodway \u2014 44 CFR 60.3(d)) and 81.9 more carry a CONDITIONAL constraint: a permit, a cost or a design change, not a ban. 3,377.5 acres carry no mapped constraint at all",
+    "estimated usable acreage by project: industrial 3,459.4 ac (largest contiguous 3,113.7); solar 3,459.4 ac (largest contiguous 3,113.7); screening default 3,377.5 ac (largest contiguous 3,033.6); data center 3,377.5 ac (largest contiguous 3,033.6) \u2014 industrial reaches 3,459.4 because it keeps steep. ESTIMATED under the stated screening assumptions: not surveyed acreage, not an engineering determination and not an approval",
+    "grade on the tract: mean 5.3%, p90 8.8%; 445.8 acres over 8% and 81.9 over 15% (3DEP at 10 m)",
+    "road frontage 16,389 ft on FM 580, 1,344 ft on County Road 1139 \u2014 27% of the boundary runs beside a mapped road (centreline within 20 m; not a survey of access)",
+    "not measured on this look: wetlands (the USFWS inventory is not on this host); transmission (no grid cache for the county) \u2014 nothing subtracted for it"
+   ],
+   "geometry_net": {
+    "pieces": 13,
+    "largest": 3033.57
+   },
+   "geometry_source": "the district's outline (TxGIO StratMap) against FEMA NFHL, the USFWS wetlands inventory, USGS 3DEP at 10 m, HIFLD lines, RRC pipelines, TxDOT and OpenStreetMap roads, Overture footprints",
+   "geometry_why": null,
+   "facts_list": [
+    "change on the tract between NAIP 2012 and 2022: 61.0 acres \u2014 new hard surface, cleared or graded, water gone",
+    "unincorporated and outside every ETJ \u2014 county subdivision rules only, no zoning (TxDOT city limits, LGC 212.001)",
+    "owned by an entity (roll)",
+    "assessed land value $23,366,110 \u2014 $6,780/acre (appraisal roll; not a price)",
+    "Trinity aquifer under the parcel (TWDB)",
+    "Saratoga UWCD permits wells here (TWDB district boundaries)",
+    "Saratoga Underground Water Conservation District's rules set no per-acre production cap \u2014 permits are by need, spacing and historic use (Rules of the Saratoga Underground Water Conservation District, published August 13 2007; amended June 13 2022, December 1 2023 and November 14 2024, as of 2024-11-14; NO_CAP)",
+    "inside CORIX UTILITIES TEXAS INC's water CCN \u2014 certificated and obliged to serve (PUC)",
+    "freeway exit 21.2 mi (freeway exit, OSM)",
+    "US 183 1.7 mi (TxDOT)",
+    "3,446 acres on the roll"
+   ],
+   "drivers": {
+    "water": [
+     "inside CORIX UTILITIES TEXAS INC water CCN (100% of the parcel's polygon) \u2014 duty to serve on request, outside the GCD drought regime"
+    ],
+    "physical": [
+     "3446 usable acres"
+    ],
+    "entitlement": [],
+    "financial": [],
+    "location": [
+     "nearest employment: Austin (823,259 jobs) ~124min, San Antonio (797,782 jobs) ~222min, Killeen (30,658 jobs) ~63min"
+    ],
+    "acquisition": [
+     "entity owner \u2014 transacts on economics, not sentiment"
+    ]
+   },
+   "penalties": {
+    "water": [
+     "service-area overlap only: no will-serve letter, capacity or line-extension cost on record"
+    ],
+    "physical": [
+     "floodplain not mapped by FEMA here \u2014 unknown; no deduction",
+     "road frontage not measured \u2014 no platting-trigger deduction applied either way",
+     "slope not measured \u2014 terrain deduction not applied",
+     "mineral lease status not checked"
+    ],
+    "entitlement": [],
+    "financial": [
+     "not scored \u2014 no finished-lot price evidence for Lampasas"
+    ],
+    "location": [
+     "drive times ESTIMATED: straight-line miles \u00d7 1.45 terrain friction at 44 mph \u2014 not routed",
+     "no TEA school rating wired"
+    ],
+    "acquisition": [
+     "only 17% of ownership fields known \u2014 provisional"
+    ]
+   },
+   "h1": "3,441 acres \u00b7 Lampasas County",
+   "road_in": "nearest mapped public road FM 580 (farm-to-market road), 0.8 mi from the centroid; US 183 1.7 mi away",
+   "power": "Pedernales Electric Coop, Inc or Hamilton County Elec Coop Assn (retail service territory; dual-certificated ground; a line and capacity to confirm with the provider)",
+   "towns": "Lampasas 3.5 mi; Killeen 26.7 mi (straight-line)",
+   "facts": [
+    [
+     "Jurisdiction",
+     "Unincorporated, outside every city's extraterritorial jurisdiction"
+    ],
+    [
+     "Water",
+     "Corix Utilities Texas Inc. certificated service area (100% of the outline)"
+    ],
+    [
+     "Power",
+     "Pedernales Electric Coop, Inc or Hamilton County Elec Coop Assn (retail service territory; dual-certificated ground; a line and capacity to confirm with the provider)"
+    ],
+    [
+     "Flood",
+     "outside the 1% floodplain; no regulatory floodway"
+    ],
+    [
+     "Ground",
+     "mean grade 5.3%; 82 acres over 15%"
+    ],
+    [
+     "Developable ground",
+     "about 3,377 of 3,459 outline acres (98%), largest piece 3,034 acres; an estimate"
+    ],
+    [
+     "The road in",
+     "16,389 ft of boundary beside FM 580; 1,344 ft of boundary beside County Road 1139 (a county road) (frontage, not legal access); nearest mapped public road FM 580 (farm-to-market road), 0.8 mi from the centroid; US 183 1.7 mi away"
+    ],
+    [
+     "Oil and gas (RRC)",
+     "0 wells on the tract; 0 horizontal laterals under it; 0 mapped pipeline segments cross it"
+    ],
+    [
+     "Groundwater",
+     "38 supply wells on record within 2.0 mi, 0 on the tract; median depth 250 ft, median yield 4 gpm (drillers' reports); Trinity; Saratoga UWCD"
+    ],
+    [
+     "Town and city (straight-line)",
+     "Lampasas 3.5 mi \u00b7 Killeen 26.7 mi; Austin about 124 min, San Antonio about 222 min, Killeen about 63 min"
+    ]
+   ],
+   "sewer_fact": "no certificated provider",
+   "fine": "Acreage from the appraisal roll; flood, grade, easements and frontage measured by Acre on the district's mapped outline (FEMA NFHL, USGS 3DEP, RRC and HIFLD lines, TxDOT and OpenStreetMap roads); service areas from the PUC's CCN map; oil and gas wells, laterals and pipelines from the Railroad Commission; water wells from TWDB drillers' reports. Estimates, not a survey, a flood study or a title search.",
+   "water_short": "Corix Utilities Texas Inc.",
+   "power_short": "Pedernales Electric Coop, Inc or Hamilton County Elec Coop Assn",
+   "wells_short": "38 within 2 mi",
+   "sewer_short": "none certificated",
+   "flood_short": "0%",
+   "net_short": "3,377 ac"
+  },
+  {
+   "county": "Mills",
+   "apn": "2018100000370",
+   "market": "Mills County",
+   "where": "Unincorporated Mills County, outside every city's extraterritorial jurisdiction, in the ranch country south of Goldthwaite.",
+   "acres": 939.1,
+   "acres_basis": "district legal acreage (StratMap LEGAL_AREA, 2026 roll)",
+   "polygon_acres": 924.651,
+   "jurisdiction": "unincorporated, outside every city's extraterritorial jurisdiction",
+   "in_city": null,
+   "etj_of": null,
+   "water_ccn": "CORIX UTILITIES TEXAS INC",
+   "water_pct": "97% of the parcel's polygon inside",
+   "sewer_ccn": "NONE",
+   "sewer_pct": "",
+   "sfha_fraction": null,
+   "floodway_fraction": null,
+   "slope_pct": null,
+   "land_value": 2905910.0,
+   "employment": "nearest employment: Austin (823,259 jobs) ~167min, San Antonio (797,782 jobs) ~249min, Round Rock (79,769 jobs) ~152min",
+   "septic": "",
+   "wells": {
+    "supply_wells": 26,
+    "on_tract": 0,
+    "median_depth_ft": 195.0,
+    "median_level_ft": 46.0,
+    "median_yield_gpm": 2.0,
+    "with_yield": 20,
+    "first_year": 2004,
+    "last_year": 2025
+   },
+   "water_radius_mi": 2.0,
+   "unknown": [
+    "1% floodplain share",
+    "active mineral lease",
+    "confirmed service (will-serve letter)",
+    "financial verdict",
+    "homestead exemption",
+    "less 1% floodplain",
+    "less ground over 15% slope",
+    "line-extension distance and cost",
+    "mean slope inside the parcel, %",
+    "road frontage, ft",
+    "septic absorption-field rating",
+    "utility capacity for new connections"
+   ],
+   "survey": "No. 57, DUNN, K Survey, A-181",
+   "rrc": {
+    "on_tract": 0,
+    "on_tract_active": 0,
+    "on_tract_permitted": 0,
+    "on_tract_plugged": 0,
+    "within_radius": 3,
+    "laterals_under": 0,
+    "pipelines_crossing": 0
+   },
+   "index": {
+    "nearest_road": "County Road 427",
+    "nearest_road_sys": "CR",
+    "nearest_road_m": 1029.4,
+    "highway_name": "US 183",
+    "highway_m": 6812.0,
+    "city_50k": "Killeen",
+    "city_50k_m": 74695.1,
+    "town_5k": "Lampasas",
+    "town_5k_m": 40923.8,
+    "electric_utility": "Oncor Electric Delivery Company LLC / Hamilton County Elec Coop Assn",
+    "electric_utility_type": "investor owned",
+    "grid_line_kv": null,
+    "grid_line_m": null,
+    "gcd": "NONE",
+    "major_aquifer": "NONE",
+    "minor_aquifer": null,
+    "area_supply_well_count": null,
+    "area_well_median_depth_ft": null,
+    "dem_slope_pct": null,
+    "dem_slope_p90_pct": null
+   },
+   "electric_utility": "Oncor Electric Delivery Company LLC / Hamilton County Elec Coop Assn",
+   "electric_utility_type": null,
+   "card_road": "County Road 427 0.6 mi \u2014 centroid to centreline, not frontage; legal access unverified",
+   "card_highway": "US 183 4.2 mi",
+   "net_developable_dsl": 924.7,
+   "net_basis_dsl": "estimated from the mapped polygon: less 1% floodplain and ground over 15% slope",
+   "geometry": {
+    "gross_acres": 928.35,
+    "roll_acres": 924.651,
+    "unmeasured": [
+     "wetlands (the USFWS inventory is not on this host)",
+     "transmission (no grid cache for the county)"
+    ],
+    "frontage": [
+     {
+      "system": "CR",
+      "name": "County Road 427",
+      "m": 402,
+      "ft": 1318
+     }
+    ],
+    "frontage_m": 402,
+    "slope": {
+     "cells": 37662,
+     "mean_pct": 7.85,
+     "p90_pct": 14.97,
+     "over_8_acres": 323.51,
+     "over_15_acres": 92.64,
+     "res_m": 10.0,
+     "source": "USGS 3DEP"
+    },
+    "excluded_acres": 92.31,
+    "net_developable_acres": 836.04,
+    "net_share": 0.9006,
+    "net_pieces": 20,
+    "net_largest_piece_acres": 834.63,
+    "hard_excluded_acres": 0.0,
+    "conditional_acres": 92.31,
+    "unconstrained_acres": 836.04,
+    "measured": "2026-10-13",
+    "outline_fetched": "2026-10-13",
+    "constraints": [
+     {
+      "key": "floodway",
+      "label": "Regulatory floodway",
+      "acres": 0.0,
+      "added_acres": 0.0,
+      "share": 0.0,
+      "constraint_class": "hard"
+     },
+     {
+      "key": "sfha",
+      "label": "1% annual chance floodplain (SFHA)",
+      "acres": 0.0,
+      "added_acres": 0.0,
+      "share": 0.0,
+      "constraint_class": "conditional"
+     },
+     {
+      "key": "x500",
+      "label": "0.2% annual chance zone",
+      "acres": 0.0,
+      "added_acres": null,
+      "share": 0.0,
+      "constraint_class": "conditional"
+     },
+     {
+      "key": "steep",
+      "label": "Ground over 15% grade",
+      "acres": 92.31,
+      "added_acres": 92.31,
+      "share": 0.0994,
+      "constraint_class": "conditional"
+     },
+     {
+      "key": "pipelines",
+      "label": "Pipeline easements",
+      "acres": 0.0,
+      "added_acres": 0.0,
+      "share": 0.0,
+      "constraint_class": "conditional"
+     }
+    ],
+    "crossings": []
+   },
+   "geometry_facts": [
+    "net developable 836.0 of 928.4 acres on the outline itself (90%) \u2014 taken out: ground over 15% grade 92.3; the developable ground is in 20 pieces, the largest 834.6 acres",
+    "of the 928.4 acres, 0.0 are HARD exclusion (the regulatory floodway \u2014 44 CFR 60.3(d)) and 92.3 more carry a CONDITIONAL constraint: a permit, a cost or a design change, not a ban. 836.0 acres carry no mapped constraint at all",
+    "estimated usable acreage by project: industrial 928.4 ac (largest contiguous 928.4); solar 928.4 ac (largest contiguous 928.4); screening default 836.0 ac (largest contiguous 834.6); data center 836.0 ac (largest contiguous 834.6) \u2014 industrial reaches 928.4 because it keeps steep. ESTIMATED under the stated screening assumptions: not surveyed acreage, not an engineering determination and not an approval",
+    "grade on the tract: mean 7.8%, p90 15.0%; 323.5 acres over 8% and 92.6 over 15% (3DEP at 10 m)",
+    "road frontage 1,318 ft on County Road 427 \u2014 5% of the boundary runs beside a mapped road (centreline within 20 m; not a survey of access)",
+    "not measured on this look: wetlands (the USFWS inventory is not on this host); transmission (no grid cache for the county) \u2014 nothing subtracted for it"
+   ],
+   "geometry_net": {
+    "pieces": 20,
+    "largest": 834.63
+   },
+   "geometry_source": "the district's outline (TxGIO StratMap) against FEMA NFHL, the USFWS wetlands inventory, USGS 3DEP at 10 m, HIFLD lines, RRC pipelines, TxDOT and OpenStreetMap roads, Overture footprints",
+   "geometry_why": null,
+   "facts_list": [
+    "change on the tract between NAIP 2012 and 2022: 18.9 acres \u2014 cleared or graded",
+    "unincorporated and outside every ETJ \u2014 county subdivision rules only, no zoning (TxDOT city limits, LGC 212.001)",
+    "owned by an entity (roll)",
+    "owner's mailing address is out of state (roll)",
+    "assessed land value $2,905,910 \u2014 $3,143/acre (appraisal roll; not a price)",
+    "outside every major aquifer (TWDB)",
+    "no groundwater district \u2014 a well needs no permit (the rule of capture)",
+    "inside CORIX UTILITIES TEXAS INC's water CCN \u2014 certificated and obliged to serve (PUC)",
+    "US 183 4.2 mi (TxDOT)",
+    "925 acres on the roll"
+   ],
+   "drivers": {
+    "water": [
+     "inside CORIX UTILITIES TEXAS INC water CCN (97% of the parcel's polygon) \u2014 duty to serve on request, outside the GCD drought regime"
+    ],
+    "physical": [
+     "925 usable acres"
+    ],
+    "entitlement": [],
+    "financial": [],
+    "location": [
+     "nearest employment: Austin (823,259 jobs) ~167min, San Antonio (797,782 jobs) ~249min, Round Rock (79,769 jobs) ~152min"
+    ],
+    "acquisition": [
+     "absentee owner (mailing address is elsewhere)",
+     "out-of-state owner",
+     "entity owner \u2014 transacts on economics, not sentiment"
+    ]
+   },
+   "penalties": {
+    "water": [
+     "service-area overlap only: no will-serve letter, capacity or line-extension cost on record"
+    ],
+    "physical": [
+     "floodplain not mapped by FEMA here \u2014 unknown; no deduction",
+     "road frontage not measured \u2014 no platting-trigger deduction applied either way",
+     "slope not measured \u2014 terrain deduction not applied",
+     "mineral lease status not checked"
+    ],
+    "entitlement": [],
+    "financial": [
+     "not scored \u2014 no finished-lot price evidence for Mills"
+    ],
+    "location": [
+     "drive times ESTIMATED: straight-line miles \u00d7 1.45 terrain friction at 44 mph \u2014 not routed",
+     "nearest major employment center (15,000+ jobs) is Killeen (30,658 jobs), 102 min away",
+     "no TEA school rating wired"
+    ],
+    "acquisition": [
+     "only 25% of ownership fields known \u2014 provisional"
+    ]
+   },
+   "h1": "939 acres \u00b7 Mills County",
+   "road_in": "nearest mapped public road County Road 427 (county road), 0.6 mi from the centroid; US 183 4.2 mi away",
+   "power": "Oncor Electric Delivery Company LLC or Hamilton County Elec Coop Assn (retail service territory; dual-certificated ground; a line and capacity to confirm with the provider)",
+   "towns": "Lampasas 25.4 mi; Killeen 46.4 mi (straight-line)",
+   "facts": [
+    [
+     "Jurisdiction",
+     "Unincorporated, outside every city's extraterritorial jurisdiction"
+    ],
+    [
+     "Water",
+     "Corix Utilities Texas Inc. certificated service area (97% of the outline)"
+    ],
+    [
+     "Power",
+     "Oncor Electric Delivery Company LLC or Hamilton County Elec Coop Assn (retail service territory; dual-certificated ground; a line and capacity to confirm with the provider)"
+    ],
+    [
+     "Flood",
+     "outside the 1% floodplain; no regulatory floodway"
+    ],
+    [
+     "Ground",
+     "mean grade 7.8%; 92 acres over 15%"
+    ],
+    [
+     "Developable ground",
+     "about 836 of 928 outline acres (90%), largest piece 835 acres; an estimate"
+    ],
+    [
+     "The road in",
+     "1,318 ft of boundary beside County Road 427 (a county road) (frontage, not legal access); nearest mapped public road County Road 427 (county road), 0.6 mi from the centroid; US 183 4.2 mi away"
+    ],
+    [
+     "Oil and gas (RRC)",
+     "0 wells on the tract; 0 horizontal laterals under it; 0 mapped pipeline segments cross it"
+    ],
+    [
+     "Groundwater",
+     "26 supply wells on record within 2.0 mi, 0 on the tract; median depth 195 ft, median yield 2 gpm (drillers' reports)"
+    ],
+    [
+     "Town and city (straight-line)",
+     "Lampasas 25.4 mi \u00b7 Killeen 46.4 mi; Austin about 167 min, San Antonio about 249 min, Round Rock about 152 min"
+    ]
+   ],
+   "sewer_fact": "no certificated provider",
+   "fine": "Acreage from the appraisal roll; flood, grade, easements and frontage measured by Acre on the district's mapped outline (FEMA NFHL, USGS 3DEP, RRC and HIFLD lines, TxDOT and OpenStreetMap roads); service areas from the PUC's CCN map; oil and gas wells, laterals and pipelines from the Railroad Commission; water wells from TWDB drillers' reports. Estimates, not a survey, a flood study or a title search.",
+   "water_short": "Corix Utilities Texas Inc.",
+   "power_short": "Oncor Electric Delivery Company LLC or Hamilton County Elec Coop Assn",
+   "wells_short": "26 within 2 mi",
+   "sewer_short": "none certificated",
+   "flood_short": "0%",
+   "net_short": "836 ac"
+  },
+  {
+   "county": "Gillespie",
+   "apn": "A0215-0033-000000-00",
+   "market": "Gillespie County",
+   "where": "Unincorporated Gillespie County, outside every city's extraterritorial jurisdiction, in the hills south of Fredericksburg toward US 87.",
+   "acres": 574.78,
+   "acres_basis": "district legal acreage (StratMap LEGAL_AREA, 2026 roll)",
+   "polygon_acres": 1917.351,
+   "jurisdiction": "unincorporated, outside every city's extraterritorial jurisdiction",
+   "in_city": null,
+   "etj_of": null,
+   "water_ccn": "NONE",
+   "water_pct": "",
+   "sewer_ccn": "NONE",
+   "sewer_pct": "",
+   "sfha_fraction": 0.0,
+   "floodway_fraction": null,
+   "slope_pct": null,
+   "land_value": 5992410.0,
+   "employment": "nearest employment: San Antonio (797,782 jobs) ~111min, Austin (823,259 jobs) ~142min, Fredericksburg (8,642 jobs) ~13min",
+   "septic": "septic absorption 'Very limited' (SSURGO, dominant soil at the centroid) \u2014 measured, not scored; lots are costed on an aerobic system",
+   "wells": {
+    "supply_wells": 153,
+    "on_tract": 1,
+    "median_depth_ft": 340.0,
+    "median_level_ft": 200.0,
+    "median_yield_gpm": 29.5,
+    "with_yield": 140,
+    "first_year": 2001,
+    "last_year": 2026
+   },
+   "water_radius_mi": 2.0,
+   "unknown": [
+    "Hill Country Underground Water Conservation District drought stage",
+    "active mineral lease",
+    "financial verdict",
+    "homestead exemption",
+    "road frontage, ft"
+   ],
+   "survey": "No. 845, H&GN RR CO Survey, A-307",
+   "rrc": {
+    "on_tract": 0,
+    "on_tract_active": 0,
+    "on_tract_permitted": 0,
+    "on_tract_plugged": 0,
+    "within_radius": 1,
+    "laterals_under": 0,
+    "pipelines_crossing": 0
+   },
+   "index": {
+    "nearest_road": "Feller-Hahn Rd",
+    "nearest_road_sys": "CR",
+    "nearest_road_m": 814.1,
+    "highway_name": "US 87",
+    "highway_m": 3097.3,
+    "city_50k": "San Antonio",
+    "city_50k_m": 54185.9,
+    "town_5k": "Fredericksburg",
+    "town_5k_m": 6496.0,
+    "electric_utility": "Pedernales Electric Coop, Inc / Central Texas Elec Coop, Inc",
+    "electric_utility_type": "cooperative",
+    "grid_line_kv": null,
+    "grid_line_m": null,
+    "gcd": "Hill Country UWCD",
+    "major_aquifer": "Trinity",
+    "minor_aquifer": null,
+    "area_supply_well_count": 11.0,
+    "area_well_median_depth_ft": 218.0,
+    "dem_slope_pct": null,
+    "dem_slope_p90_pct": null
+   },
+   "electric_utility": "Pedernales Electric Coop, Inc / Central Texas Elec Coop, Inc",
+   "electric_utility_type": null,
+   "card_road": "Feller-Hahn Rd 814 m \u2014 centroid to centreline, not frontage; legal access unverified",
+   "card_highway": "US 87 1.9 mi \u00b7 interstate 13.1 mi",
+   "net_developable_dsl": 1869.4,
+   "net_basis_dsl": "estimated from the mapped polygon: less 1% floodplain and ground over 15% slope",
+   "geometry": {
+    "gross_acres": 573.11,
+    "roll_acres": 1917.351,
+    "unmeasured": [
+     "wetlands (the USFWS inventory is not on this host)",
+     "transmission (no grid cache for the county)"
+    ],
+    "frontage": [
+     {
+      "system": "CR",
+      "name": "Feller-Hahn Rd",
+      "m": 558,
+      "ft": 1830
+     }
+    ],
+    "frontage_m": 558,
+    "slope": {
+     "cells": 23324,
+     "mean_pct": 7.7,
+     "p90_pct": 16.46,
+     "over_8_acres": 183.7,
+     "over_15_acres": 69.29,
+     "res_m": 10.0,
+     "source": "USGS 3DEP"
+    },
+    "excluded_acres": 69.04,
+    "net_developable_acres": 504.07,
+    "net_share": 0.8795,
+    "net_pieces": 21,
+    "net_largest_piece_acres": 441.28,
+    "hard_excluded_acres": 0.0,
+    "conditional_acres": 69.04,
+    "unconstrained_acres": 504.07,
+    "measured": "2026-10-13",
+    "outline_fetched": "2026-10-13",
+    "constraints": [
+     {
+      "key": "floodway",
+      "label": "Regulatory floodway",
+      "acres": 0.0,
+      "added_acres": 0.0,
+      "share": 0.0,
+      "constraint_class": "hard"
+     },
+     {
+      "key": "sfha",
+      "label": "1% annual chance floodplain (SFHA)",
+      "acres": 0.0,
+      "added_acres": 0.0,
+      "share": 0.0,
+      "constraint_class": "conditional"
+     },
+     {
+      "key": "x500",
+      "label": "0.2% annual chance zone",
+      "acres": 0.0,
+      "added_acres": null,
+      "share": 0.0,
+      "constraint_class": "conditional"
+     },
+     {
+      "key": "steep",
+      "label": "Ground over 15% grade",
+      "acres": 69.04,
+      "added_acres": 69.04,
+      "share": 0.1205,
+      "constraint_class": "conditional"
+     },
+     {
+      "key": "pipelines",
+      "label": "Pipeline easements",
+      "acres": 0.0,
+      "added_acres": 0.0,
+      "share": 0.0,
+      "constraint_class": "conditional"
+     }
+    ],
+    "crossings": []
+   },
+   "geometry_facts": [
+    "net developable 504.1 of 573.1 acres on the outline itself (88%) \u2014 taken out: ground over 15% grade 69.0; the developable ground is in 21 pieces, the largest 441.3 acres",
+    "of the 573.1 acres, 0.0 are HARD exclusion (the regulatory floodway \u2014 44 CFR 60.3(d)) and 69.0 more carry a CONDITIONAL constraint: a permit, a cost or a design change, not a ban. 504.1 acres carry no mapped constraint at all",
+    "estimated usable acreage by project: industrial 573.1 ac (largest contiguous 573.1); solar 573.1 ac (largest contiguous 573.1); screening default 504.1 ac (largest contiguous 441.3); data center 504.1 ac (largest contiguous 441.3) \u2014 industrial reaches 573.1 because it keeps steep. ESTIMATED under the stated screening assumptions: not surveyed acreage, not an engineering determination and not an approval",
+    "grade on the tract: mean 7.7%, p90 16.5%; 183.7 acres over 8% and 69.3 over 15% (3DEP at 10 m)",
+    "road frontage 1,830 ft on Feller-Hahn Rd \u2014 6% of the boundary runs beside a mapped road (centreline within 20 m; not a survey of access)",
+    "not measured on this look: wetlands (the USFWS inventory is not on this host); transmission (no grid cache for the county) \u2014 nothing subtracted for it"
+   ],
+   "geometry_net": {
+    "pieces": 21,
+    "largest": 441.28
+   },
+   "geometry_source": "the district's outline (TxGIO StratMap) against FEMA NFHL, the USFWS wetlands inventory, USGS 3DEP at 10 m, HIFLD lines, RRC pipelines, TxDOT and OpenStreetMap roads, Overture footprints",
+   "geometry_why": null,
+   "facts_list": [
+    "0% of the parcel in the 1% floodplain (FEMA NFHL)",
+    "no regulatory floodway on the parcel (NFHL)",
+    "change on the tract between NAIP 2012 and 2022: 6.9 acres \u2014 new hard surface, cleared or graded, new water, water gone \u2014 a fragile count; read the photographs",
+    "SSURGO rates dwellings on slab 'Very limited' \u2014 Depth to hard bedrock",
+    "unincorporated and outside every ETJ \u2014 county subdivision rules only, no zoning (TxDOT city limits, LGC 212.001)",
+    "owned by an entity (roll)",
+    "owner's mailing address is out of state (roll)",
+    "assessed land value $5,992,410 \u2014 $3,125/acre (appraisal roll; not a price)",
+    "Trinity aquifer under the parcel (TWDB)",
+    "Hill Country UWCD permits wells here (TWDB district boundaries)",
+    "Hill Country PGMA \u2014 a TCEQ priority groundwater management area (expected critical groundwater problems)",
+    "11 supply wells on record within the search radius, median depth 218 ft (TWDB drillers' reports)",
+    "no certificated water provider here (PUC CCN)",
+    "freeway exit 13.8 mi (exit 520, OSM)",
+    "interstate 13.1 mi (TxDOT)",
+    "1,917 acres on the roll"
+   ],
+   "drivers": {
+    "water": [
+     "a supply well of record inside the parcel (TWDB) \u2014 groundwater reached here once; not a yield test or a permit",
+     "11.0 completed supply wells within ~1 mile"
+    ],
+    "physical": [
+     "0% in the 1% floodplain (FEMA)",
+     "gentle terrain ~5% (3DEP 30 m, Horn slope, zonal over the parcel polygon)",
+     "1917 usable acres"
+    ],
+    "entitlement": [],
+    "financial": [],
+    "location": [
+     "nearest employment: San Antonio (797,782 jobs) ~111min, Austin (823,259 jobs) ~142min, Fredericksburg (8,642 jobs) ~13min"
+    ],
+    "acquisition": [
+     "absentee owner (mailing address is elsewhere)",
+     "out-of-state owner",
+     "entity owner \u2014 transacts on economics, not sentiment"
+    ]
+   },
+   "penalties": {
+    "water": [
+     "Hill Country Underground Water Conservation District: drought stage not polled \u2014 missing-data prior \u221210 applied"
+    ],
+    "physical": [
+     "road frontage not measured \u2014 no platting-trigger deduction applied either way",
+     "mineral lease status not checked",
+     "septic absorption 'Very limited' (SSURGO, dominant soil at the centroid) \u2014 measured, not scored; lots are costed on an aerobic system"
+    ],
+    "entitlement": [],
+    "financial": [
+     "not scored \u2014 selling 172 10-acre lots takes ~275 months at the model's unsourced 1.6 months per lot \u2014 past the 18-month hold the price evidence describes; a market absorption study is needed before this tract's economics can be scored"
+    ],
+    "location": [
+     "drive times ESTIMATED: straight-line miles \u00d7 1.58 terrain friction at 44 mph \u2014 not routed",
+     "nearest major employment center (15,000+ jobs) is Leon Valley (24,220 jobs), 108 min away",
+     "no TEA school rating wired"
+    ],
+    "acquisition": [
+     "only 25% of ownership fields known \u2014 provisional"
+    ]
+   },
+   "h1": "575 acres \u00b7 Gillespie County",
+   "road_in": "nearest mapped public road Feller-Hahn Rd (county road), 0.5 mi from the centroid; US 87 1.9 mi away",
+   "power": "Pedernales Electric Coop, Inc or Central Texas Elec Coop, Inc (retail service territory; dual-certificated ground; a line and capacity to confirm with the provider)",
+   "towns": "Fredericksburg 4.0 mi; San Antonio 33.7 mi (straight-line)",
+   "facts": [
+    [
+     "Jurisdiction",
+     "Unincorporated, outside every city's extraterritorial jurisdiction"
+    ],
+    [
+     "Water",
+     "no certificated provider"
+    ],
+    [
+     "Power",
+     "Pedernales Electric Coop, Inc or Central Texas Elec Coop, Inc (retail service territory; dual-certificated ground; a line and capacity to confirm with the provider)"
+    ],
+    [
+     "Flood",
+     "outside the 1% floodplain; no regulatory floodway"
+    ],
+    [
+     "Ground",
+     "mean grade 7.7%; 69 acres over 15%"
+    ],
+    [
+     "Developable ground",
+     "about 504 of 573 outline acres (88%), largest piece 441 acres; an estimate"
+    ],
+    [
+     "The road in",
+     "1,830 ft of boundary beside Feller-Hahn Rd (a county road) (frontage, not legal access); nearest mapped public road Feller-Hahn Rd (county road), 0.5 mi from the centroid; US 87 1.9 mi away"
+    ],
+    [
+     "Oil and gas (RRC)",
+     "0 wells on the tract; 0 horizontal laterals under it; 0 mapped pipeline segments cross it"
+    ],
+    [
+     "Groundwater",
+     "153 supply wells on record within 2.0 mi, 1 on the tract; median depth 340 ft, median yield 29.5 gpm (drillers' reports); Trinity; Hill Country UWCD"
+    ],
+    [
+     "Town and city (straight-line)",
+     "Fredericksburg 4.0 mi \u00b7 San Antonio 33.7 mi; San Antonio about 111 min, Austin about 142 min, Fredericksburg about 13 min"
+    ]
+   ],
+   "sewer_fact": "no certificated provider",
+   "fine": "Acreage from the appraisal roll; flood, grade, easements and frontage measured by Acre on the district's mapped outline (FEMA NFHL, USGS 3DEP, RRC and HIFLD lines, TxDOT and OpenStreetMap roads); service areas from the PUC's CCN map; oil and gas wells, laterals and pipelines from the Railroad Commission; water wells from TWDB drillers' reports. Estimates, not a survey, a flood study or a title search.",
+   "water_short": "none certificated",
+   "power_short": "Pedernales Electric Coop, Inc or Central Texas Elec Coop, Inc",
+   "wells_short": "153 within 2 mi",
+   "sewer_short": "none certificated",
+   "flood_short": "0%",
+   "net_short": "504 ac"
+  },
+  {
+   "county": "Kendall",
+   "apn": "1-0003-0098-0051",
+   "market": "Kendall County",
+   "where": "Unincorporated Kendall County, outside every city's extraterritorial jurisdiction, north of Boerne off Ranch Road 474 toward Sisterdale.",
+   "acres": 584.52,
+   "acres_basis": "district legal acreage (StratMap LEGAL_AREA, 2026 roll)",
+   "polygon_acres": 576.895,
+   "jurisdiction": "unincorporated, outside every city's extraterritorial jurisdiction",
+   "in_city": null,
+   "etj_of": null,
+   "water_ccn": "NONE",
+   "water_pct": "",
+   "sewer_ccn": "NONE",
+   "sewer_pct": "",
+   "sfha_fraction": 0.043,
+   "floodway_fraction": null,
+   "slope_pct": null,
+   "land_value": 14674730.0,
+   "employment": "nearest employment: San Antonio (797,782 jobs) ~70min, Austin (823,259 jobs) ~131min, Boerne (11,802 jobs) ~25min",
+   "septic": "septic absorption 'Very limited' (SSURGO, dominant soil at the centroid) \u2014 measured, not scored; lots are costed on an aerobic system",
+   "wells": {
+    "supply_wells": 30,
+    "on_tract": 3,
+    "median_depth_ft": 220.0,
+    "median_level_ft": 119.0,
+    "median_yield_gpm": 11.0,
+    "with_yield": 28,
+    "first_year": 2003,
+    "last_year": 2026
+   },
+   "water_radius_mi": 2.0,
+   "unknown": [
+    "Cow Creek Groundwater Conservation District drought stage",
+    "active mineral lease",
+    "financial verdict",
+    "homestead exemption",
+    "owner mailed at the parcel address",
+    "road frontage, ft"
+   ],
+   "survey": "No. 98, AVERY, W Survey, A-3",
+   "rrc": {
+    "on_tract": 0,
+    "on_tract_active": 0,
+    "on_tract_permitted": 0,
+    "on_tract_plugged": 0,
+    "within_radius": 1,
+    "laterals_under": 0,
+    "pipelines_crossing": 0
+   },
+   "index": {
+    "nearest_road": "RM 474",
+    "nearest_road_sys": "RM",
+    "nearest_road_m": 1074.2,
+    "highway_name": "SH 46",
+    "highway_m": 13999.0,
+    "city_50k": "San Antonio",
+    "city_50k_m": 23129.5,
+    "town_5k": "Boerne",
+    "town_5k_m": 15626.5,
+    "electric_utility": "Bandera Electric Coop, Inc / Pedernales Electric Coop, Inc",
+    "electric_utility_type": "cooperative",
+    "grid_line_kv": null,
+    "grid_line_m": null,
+    "gcd": "Cow Creek GCD",
+    "major_aquifer": "Trinity",
+    "minor_aquifer": null,
+    "area_supply_well_count": 6.0,
+    "area_well_median_depth_ft": 400.0,
+    "dem_slope_pct": null,
+    "dem_slope_p90_pct": null
+   },
+   "electric_utility": "Bandera Electric Coop, Inc / Pedernales Electric Coop, Inc",
+   "electric_utility_type": null,
+   "card_road": "RM 474 0.7 mi \u2014 centroid to centreline, not frontage; legal access unverified",
+   "card_highway": "SH 46 8.7 mi \u00b7 interstate 9.6 mi",
+   "net_developable_dsl": 512.9,
+   "net_basis_dsl": "estimated from the mapped polygon: less 1% floodplain and ground over 15% slope",
+   "geometry": {
+    "gross_acres": 579.25,
+    "roll_acres": 576.895,
+    "unmeasured": [
+     "wetlands (the USFWS inventory is not on this host)",
+     "transmission (no grid cache for the county)"
+    ],
+    "frontage": [
+     {
+      "system": "RM",
+      "name": "RM 474",
+      "m": 208,
+      "ft": 683
+     }
+    ],
+    "frontage_m": 208,
+    "slope": {
+     "cells": 23537,
+     "mean_pct": 7.53,
+     "p90_pct": 19.22,
+     "over_8_acres": 144.95,
+     "over_15_acres": 81.59,
+     "res_m": 10.0,
+     "source": "USGS 3DEP"
+    },
+    "excluded_acres": 88.44,
+    "net_developable_acres": 490.82,
+    "net_share": 0.8473,
+    "net_pieces": 76,
+    "net_largest_piece_acres": 476.7,
+    "hard_excluded_acres": 0.0,
+    "conditional_acres": 88.44,
+    "unconstrained_acres": 490.81,
+    "measured": "2026-10-13",
+    "outline_fetched": "2026-10-13",
+    "constraints": [
+     {
+      "key": "floodway",
+      "label": "Regulatory floodway",
+      "acres": 0.0,
+      "added_acres": 0.0,
+      "share": 0.0,
+      "constraint_class": "hard"
+     },
+     {
+      "key": "sfha",
+      "label": "1% annual chance floodplain (SFHA)",
+      "acres": 24.28,
+      "added_acres": 24.28,
+      "share": 0.0419,
+      "constraint_class": "conditional"
+     },
+     {
+      "key": "x500",
+      "label": "0.2% annual chance zone",
+      "acres": 0.0,
+      "added_acres": null,
+      "share": 0.0,
+      "constraint_class": "conditional"
+     },
+     {
+      "key": "steep",
+      "label": "Ground over 15% grade",
+      "acres": 81.22,
+      "added_acres": 64.16,
+      "share": 0.1402,
+      "constraint_class": "conditional"
+     },
+     {
+      "key": "pipelines",
+      "label": "Pipeline easements",
+      "acres": 0.0,
+      "added_acres": 0.0,
+      "share": 0.0,
+      "constraint_class": "conditional"
+     }
+    ],
+    "crossings": []
+   },
+   "geometry_facts": [
+    "net developable 490.8 of 579.2 acres on the outline itself (85%) \u2014 taken out: 1% annual chance floodplain (sfha) 24.3, ground over 15% grade 81.2; the developable ground is in 76 pieces, the largest 476.7 acres",
+    "of the 579.2 acres, 0.0 are HARD exclusion (the regulatory floodway \u2014 44 CFR 60.3(d)) and 88.4 more carry a CONDITIONAL constraint: a permit, a cost or a design change, not a ban. 490.8 acres carry no mapped constraint at all",
+    "estimated usable acreage by project: solar 579.2 ac (largest contiguous 579.2); industrial 555.0 ac (largest contiguous 555.0); screening default 490.8 ac (largest contiguous 476.7); data center 490.8 ac (largest contiguous 476.7) \u2014 solar reaches 579.2 because it keeps sfha, steep. ESTIMATED under the stated screening assumptions: not surveyed acreage, not an engineering determination and not an approval",
+    "grade on the tract: mean 7.5%, p90 19.2%; 144.9 acres over 8% and 81.6 over 15% (3DEP at 10 m)",
+    "road frontage 683 ft on RM 474 \u2014 3% of the boundary runs beside a mapped road (centreline within 20 m; not a survey of access)",
+    "not measured on this look: wetlands (the USFWS inventory is not on this host); transmission (no grid cache for the county) \u2014 nothing subtracted for it"
+   ],
+   "geometry_net": {
+    "pieces": 76,
+    "largest": 476.7
+   },
+   "geometry_source": "the district's outline (TxGIO StratMap) against FEMA NFHL, the USFWS wetlands inventory, USGS 3DEP at 10 m, HIFLD lines, RRC pipelines, TxDOT and OpenStreetMap roads, Overture footprints",
+   "geometry_why": null,
+   "facts_list": [
+    "4% of the parcel in the 1% floodplain (FEMA NFHL)",
+    "no regulatory floodway on the parcel (NFHL)",
+    "change on the tract between NAIP 2012 and 2022: 0.8 acres \u2014 cleared or graded \u2014 a fragile count; read the photographs",
+    "SSURGO rates dwellings on slab 'Very limited' \u2014 Depth to hard bedrock",
+    "unincorporated and outside every ETJ \u2014 county subdivision rules only, no zoning (TxDOT city limits, LGC 212.001)",
+    "owned by an entity (roll)",
+    "assessed land value $14,674,730 \u2014 $25,437/acre (appraisal roll; not a price)",
+    "Trinity aquifer under the parcel (TWDB)",
+    "Cow Creek GCD permits wells here (TWDB district boundaries)",
+    "Cow Creek Groundwater Conservation District's rules cap production at 0.7 acre-ft per contiguous acre a year \u2014 404 acre-ft/yr on this tract's 577 acres (Rules of the Cow Creek Groundwater Conservation District, as amended, effective July 13, 2026, as of 2026-07-13; VERIFIED)",
+    "Hill Country PGMA \u2014 a TCEQ priority groundwater management area (expected critical groundwater problems)",
+    "6 supply wells on record within the search radius, median depth 400 ft (TWDB drillers' reports)",
+    "no certificated water provider here (PUC CCN)",
+    "freeway exit 9.6 mi (exit 533, OSM)",
+    "interstate 9.6 mi (TxDOT)",
+    "577 acres on the roll"
+   ],
+   "drivers": {
+    "water": [
+     "a supply well of record inside the parcel (TWDB) \u2014 groundwater reached here once; not a yield test or a permit",
+     "6.0 completed supply wells within ~1 mile"
+    ],
+    "physical": [
+     "4% in the 1% floodplain (FEMA)",
+     "gentle terrain ~6% (3DEP 30 m, Horn slope, zonal over the parcel polygon)",
+     "552 usable acres"
+    ],
+    "entitlement": [],
+    "financial": [],
+    "location": [
+     "nearest employment: San Antonio (797,782 jobs) ~70min, Austin (823,259 jobs) ~131min, Boerne (11,802 jobs) ~25min"
+    ],
+    "acquisition": [
+     "entity owner \u2014 transacts on economics, not sentiment"
+    ]
+   },
+   "penalties": {
+    "water": [
+     "Cow Creek Groundwater Conservation District: drought stage not polled \u2014 missing-data prior \u221210 applied",
+     "neighbouring wells median ~400 ft"
+    ],
+    "physical": [
+     "road frontage not measured \u2014 no platting-trigger deduction applied either way",
+     "mineral lease status not checked",
+     "septic absorption 'Very limited' (SSURGO, dominant soil at the centroid) \u2014 measured, not scored; lots are costed on an aerobic system"
+    ],
+    "entitlement": [],
+    "financial": [
+     "not scored \u2014 selling 91 5-acre lots takes ~146 months at the model's unsourced 1.6 months per lot \u2014 past the 18-month hold the price evidence describes; a market absorption study is needed before this tract's economics can be scored"
+    ],
+    "location": [
+     "drive times ESTIMATED: straight-line miles \u00d7 1.6 terrain friction at 44 mph \u2014 not routed",
+     "no TEA school rating wired"
+    ],
+    "acquisition": [
+     "only 17% of ownership fields known \u2014 provisional"
+    ]
+   },
+   "h1": "585 acres \u00b7 Kendall County",
+   "road_in": "nearest mapped public road RM 474 (ranch road), 0.7 mi from the centroid; SH 46 8.7 mi away",
+   "power": "Bandera Electric Coop, Inc or Pedernales Electric Coop, Inc (retail service territory; dual-certificated ground; a line and capacity to confirm with the provider)",
+   "towns": "Boerne 9.7 mi; San Antonio 14.4 mi (straight-line)",
+   "facts": [
+    [
+     "Jurisdiction",
+     "Unincorporated, outside every city's extraterritorial jurisdiction"
+    ],
+    [
+     "Water",
+     "no certificated provider"
+    ],
+    [
+     "Power",
+     "Bandera Electric Coop, Inc or Pedernales Electric Coop, Inc (retail service territory; dual-certificated ground; a line and capacity to confirm with the provider)"
+    ],
+    [
+     "Flood",
+     "24 acres in the 1% floodplain (4% of the outline); no regulatory floodway"
+    ],
+    [
+     "Ground",
+     "mean grade 7.5%; 81 acres over 15%"
+    ],
+    [
+     "Developable ground",
+     "about 491 of 579 outline acres (85%), largest piece 477 acres; an estimate"
+    ],
+    [
+     "The road in",
+     "683 ft of boundary beside RM 474 (frontage, not legal access); nearest mapped public road RM 474 (ranch road), 0.7 mi from the centroid; SH 46 8.7 mi away"
+    ],
+    [
+     "Oil and gas (RRC)",
+     "0 wells on the tract; 0 horizontal laterals under it; 0 mapped pipeline segments cross it"
+    ],
+    [
+     "Groundwater",
+     "30 supply wells on record within 2.0 mi, 3 on the tract; median depth 220 ft, median yield 11 gpm (drillers' reports); Trinity; Cow Creek GCD"
+    ],
+    [
+     "Town and city (straight-line)",
+     "Boerne 9.7 mi \u00b7 San Antonio 14.4 mi; San Antonio about 70 min, Austin about 131 min, Boerne about 25 min"
+    ]
+   ],
+   "sewer_fact": "no certificated provider",
+   "fine": "Acreage from the appraisal roll; flood, grade, easements and frontage measured by Acre on the district's mapped outline (FEMA NFHL, USGS 3DEP, RRC and HIFLD lines, TxDOT and OpenStreetMap roads); service areas from the PUC's CCN map; oil and gas wells, laterals and pipelines from the Railroad Commission; water wells from TWDB drillers' reports. Estimates, not a survey, a flood study or a title search.",
+   "water_short": "none certificated",
+   "power_short": "Bandera Electric Coop, Inc or Pedernales Electric Coop, Inc",
+   "wells_short": "30 within 2 mi",
+   "sewer_short": "none certificated",
+   "flood_short": "4%",
+   "net_short": "491 ac"
+  },
+  {
+   "county": "Kerr",
+   "apn": "0178-0147-014001",
+   "market": "Kerr County",
+   "where": "Unincorporated Kerr County inside Kerrville's extraterritorial jurisdiction, south of the city along State Highway 16.",
+   "acres": 511.491,
+   "acres_basis": "district legal acreage (StratMap LEGAL_AREA, 2026 roll)",
+   "polygon_acres": 540.232,
+   "jurisdiction": "unincorporated, inside Kerrville's extraterritorial jurisdiction",
+   "in_city": null,
+   "etj_of": "Kerrville",
+   "water_ccn": "CITY OF KERRVILLE",
+   "water_pct": "100% of the parcel's polygon inside",
+   "sewer_ccn": "NONE",
+   "sewer_pct": "",
+   "sfha_fraction": 0.0,
+   "floodway_fraction": null,
+   "slope_pct": null,
+   "land_value": 5624054.0,
+   "employment": "nearest employment: San Antonio (797,782 jobs) ~103min, Kerrville (14,409 jobs) ~8min, Austin (823,259 jobs) ~172min",
+   "septic": "septic absorption 'Very limited' (SSURGO, dominant soil at the centroid) \u2014 measured, not scored; lots are costed on an aerobic system",
+   "wells": {
+    "supply_wells": 88,
+    "on_tract": 2,
+    "median_depth_ft": 620.0,
+    "median_level_ft": 420.0,
+    "median_yield_gpm": 30.0,
+    "with_yield": 79,
+    "first_year": 2001,
+    "last_year": 2026
+   },
+   "water_radius_mi": 2.0,
+   "unknown": [
+    "active mineral lease",
+    "confirmed service (will-serve letter)",
+    "financial verdict",
+    "homestead exemption",
+    "line-extension distance and cost",
+    "road frontage, ft",
+    "utility capacity for new connections"
+   ],
+   "survey": "HOYT, N Survey, A-178",
+   "rrc": {
+    "on_tract": 0,
+    "on_tract_active": 0,
+    "on_tract_permitted": 0,
+    "on_tract_plugged": 0,
+    "within_radius": 0,
+    "laterals_under": 0,
+    "pipelines_crossing": 0
+   },
+   "index": {
+    "nearest_road": "Robertson Rd",
+    "nearest_road_sys": "CR",
+    "nearest_road_m": 700.1,
+    "highway_name": "SH 16",
+    "highway_m": 1090.9,
+    "city_50k": "San Antonio",
+    "city_50k_m": 56251.0,
+    "town_5k": "Kerrville",
+    "town_5k_m": 1089.5,
+    "electric_utility": "Bandera Electric Coop, Inc / Pedernales Electric Coop, Inc",
+    "electric_utility_type": "cooperative",
+    "grid_line_kv": null,
+    "grid_line_m": null,
+    "gcd": "Headwaters UWCD",
+    "major_aquifer": "Edwards-Trinity",
+    "minor_aquifer": null,
+    "area_supply_well_count": 11.0,
+    "area_well_median_depth_ft": 610.0,
+    "dem_slope_pct": null,
+    "dem_slope_p90_pct": null
+   },
+   "electric_utility": "Bandera Electric Coop, Inc / Pedernales Electric Coop, Inc",
+   "electric_utility_type": null,
+   "card_road": "Robertson Rd 700 m \u2014 centroid to centreline, not frontage; legal access unverified",
+   "card_highway": "SH 16 0.7 mi \u00b7 interstate 5.5 mi",
+   "net_developable_dsl": 344.7,
+   "net_basis_dsl": "estimated from the mapped polygon: less 1% floodplain and ground over 15% slope",
+   "geometry": {
+    "gross_acres": 542.22,
+    "roll_acres": 540.232,
+    "unmeasured": [
+     "wetlands (the USFWS inventory is not on this host)",
+     "transmission (no grid cache for the county)"
+    ],
+    "frontage": [
+     {
+      "system": "CR",
+      "name": "County Road 0918",
+      "m": 308,
+      "ft": 1010
+     },
+     {
+      "system": "CR",
+      "name": "Whisper Valley Rd",
+      "m": 294,
+      "ft": 966
+     },
+     {
+      "system": "CR",
+      "name": "Robertson Rd",
+      "m": 32,
+      "ft": 103
+     },
+     {
+      "system": "CR",
+      "name": "Valley Ridge Dr",
+      "m": 29,
+      "ft": 96
+     }
+    ],
+    "frontage_m": 663,
+    "slope": {
+     "cells": 21985,
+     "mean_pct": 14.38,
+     "p90_pct": 29.03,
+     "over_8_acres": 365.17,
+     "over_15_acres": 215.53,
+     "res_m": 10.0,
+     "source": "USGS 3DEP"
+    },
+    "excluded_acres": 215.11,
+    "net_developable_acres": 327.11,
+    "net_share": 0.6033,
+    "net_pieces": 61,
+    "net_largest_piece_acres": 162.41,
+    "hard_excluded_acres": 0.0,
+    "conditional_acres": 215.11,
+    "unconstrained_acres": 327.11,
+    "measured": "2026-10-13",
+    "outline_fetched": "2026-10-13",
+    "constraints": [
+     {
+      "key": "floodway",
+      "label": "Regulatory floodway",
+      "acres": 0.0,
+      "added_acres": 0.0,
+      "share": 0.0,
+      "constraint_class": "hard"
+     },
+     {
+      "key": "sfha",
+      "label": "1% annual chance floodplain (SFHA)",
+      "acres": 0.0,
+      "added_acres": 0.0,
+      "share": 0.0,
+      "constraint_class": "conditional"
+     },
+     {
+      "key": "x500",
+      "label": "0.2% annual chance zone",
+      "acres": 0.0,
+      "added_acres": null,
+      "share": 0.0,
+      "constraint_class": "conditional"
+     },
+     {
+      "key": "steep",
+      "label": "Ground over 15% grade",
+      "acres": 215.11,
+      "added_acres": 215.11,
+      "share": 0.3967,
+      "constraint_class": "conditional"
+     },
+     {
+      "key": "pipelines",
+      "label": "Pipeline easements",
+      "acres": 0.0,
+      "added_acres": 0.0,
+      "share": 0.0,
+      "constraint_class": "conditional"
+     }
+    ],
+    "crossings": []
+   },
+   "geometry_facts": [
+    "net developable 327.1 of 542.2 acres on the outline itself (60%) \u2014 taken out: ground over 15% grade 215.1; the developable ground is in 61 pieces, the largest 162.4 acres",
+    "of the 542.2 acres, 0.0 are HARD exclusion (the regulatory floodway \u2014 44 CFR 60.3(d)) and 215.1 more carry a CONDITIONAL constraint: a permit, a cost or a design change, not a ban. 327.1 acres carry no mapped constraint at all",
+    "estimated usable acreage by project: industrial 542.2 ac (largest contiguous 542.2); solar 542.2 ac (largest contiguous 542.2); screening default 327.1 ac (largest contiguous 162.4); data center 327.1 ac (largest contiguous 162.4) \u2014 industrial reaches 542.2 because it keeps steep. ESTIMATED under the stated screening assumptions: not surveyed acreage, not an engineering determination and not an approval",
+    "grade on the tract: mean 14.4%, p90 29.0%; 365.2 acres over 8% and 215.5 over 15% (3DEP at 10 m)",
+    "road frontage 1,010 ft on County Road 0918, 966 ft on Whisper Valley Rd, 103 ft on Robertson Rd, 96 ft on Valley Ridge Dr \u2014 10% of the boundary runs beside a mapped road (centreline within 20 m; not a survey of access)",
+    "not measured on this look: wetlands (the USFWS inventory is not on this host); transmission (no grid cache for the county) \u2014 nothing subtracted for it"
+   ],
+   "geometry_net": {
+    "pieces": 61,
+    "largest": 162.41
+   },
+   "geometry_source": "the district's outline (TxGIO StratMap) against FEMA NFHL, the USFWS wetlands inventory, USGS 3DEP at 10 m, HIFLD lines, RRC pipelines, TxDOT and OpenStreetMap roads, Overture footprints",
+   "geometry_why": null,
+   "facts_list": [
+    "0% of the parcel in the 1% floodplain (FEMA NFHL)",
+    "no regulatory floodway on the parcel (NFHL)",
+    "change on the tract between NAIP 2012 and 2022: 3.3 acres \u2014 cleared or graded",
+    "SSURGO rates dwellings on slab 'Very limited' \u2014 Depth to hard bedrock",
+    "unincorporated, inside Kerrville's ETJ \u2014 the city plats, the county permits septic; no zoning (TxDOT city limits, LGC 212.001)",
+    "owned by an entity (roll)",
+    "owner's mailing address is out of state (roll)",
+    "assessed land value $5,624,054 \u2014 $10,410/acre (appraisal roll; not a price)",
+    "Edwards-Trinity aquifer under the parcel (TWDB)",
+    "Headwaters UWCD permits wells here (TWDB district boundaries)",
+    "Headwaters Groundwater Conservation District's rules cap production at 0.245 acre-ft per contiguous acre a year \u2014 132 acre-ft/yr on this tract's 540 acres (Headwaters GCD Rules, adopted by the HGCD Board of Directors May 14, 2025, as of 2025-05-14; VERIFIED)",
+    "Hill Country PGMA \u2014 a TCEQ priority groundwater management area (expected critical groundwater problems)",
+    "11 supply wells on record within the search radius, median depth 610 ft (TWDB drillers' reports)",
+    "inside CITY OF KERRVILLE's water CCN \u2014 certificated and obliged to serve (PUC)",
+    "freeway exit 5.7 mi (exit 508, OSM)",
+    "interstate 5.5 mi (TxDOT)",
+    "540 acres on the roll"
+   ],
+   "drivers": {
+    "water": [
+     "inside CITY OF KERRVILLE water CCN (100% of the parcel's polygon) \u2014 duty to serve on request, outside the GCD drought regime"
+    ],
+    "physical": [
+     "0% in the 1% floodplain (FEMA)",
+     "475 usable acres"
+    ],
+    "entitlement": [],
+    "financial": [],
+    "location": [
+     "nearest employment: San Antonio (797,782 jobs) ~103min, Kerrville (14,409 jobs) ~8min, Austin (823,259 jobs) ~172min"
+    ],
+    "acquisition": [
+     "absentee owner (mailing address is elsewhere)",
+     "out-of-state owner",
+     "entity owner \u2014 transacts on economics, not sentiment"
+    ]
+   },
+   "penalties": {
+    "water": [
+     "service-area overlap only: no will-serve letter, capacity or line-extension cost on record"
+    ],
+    "physical": [
+     "road frontage not measured \u2014 no platting-trigger deduction applied either way",
+     "rolling terrain ~12% (3DEP 30 m, Horn slope, zonal over the parcel polygon)",
+     "mineral lease status not checked",
+     "septic absorption 'Very limited' (SSURGO, dominant soil at the centroid) \u2014 measured, not scored; lots are costed on an aerobic system"
+    ],
+    "entitlement": [],
+    "financial": [
+     "not scored \u2014 no finished-lot price evidence for Kerr"
+    ],
+    "location": [
+     "drive times ESTIMATED: straight-line miles \u00d7 1.45 terrain friction at 44 mph \u2014 not routed",
+     "nearest major employment center (15,000+ jobs) is Leon Valley (24,220 jobs), 96 min away",
+     "no TEA school rating wired"
+    ],
+    "acquisition": [
+     "only 25% of ownership fields known \u2014 provisional"
+    ]
+   },
+   "h1": "511 acres \u00b7 Kerr County",
+   "road_in": "nearest mapped public road Robertson Rd (county road), 0.4 mi from the centroid; SH 16 0.7 mi away",
+   "power": "Bandera Electric Coop, Inc or Pedernales Electric Coop, Inc (retail service territory; dual-certificated ground; a line and capacity to confirm with the provider)",
+   "towns": "Kerrville 0.7 mi; San Antonio 35.0 mi (straight-line)",
+   "facts": [
+    [
+     "Jurisdiction",
+     "Unincorporated, inside Kerrville's extraterritorial jurisdiction"
+    ],
+    [
+     "Water",
+     "City of Kerrville certificated service area (100% of the outline)"
+    ],
+    [
+     "Power",
+     "Bandera Electric Coop, Inc or Pedernales Electric Coop, Inc (retail service territory; dual-certificated ground; a line and capacity to confirm with the provider)"
+    ],
+    [
+     "Flood",
+     "outside the 1% floodplain; no regulatory floodway"
+    ],
+    [
+     "Ground",
+     "mean grade 14.4%; 215 acres over 15%"
+    ],
+    [
+     "Developable ground",
+     "about 327 of 542 outline acres (60%), largest piece 162 acres; an estimate"
+    ],
+    [
+     "The road in",
+     "1,010 ft of boundary beside County Road 0918 (a county road); 966 ft of boundary beside Whisper Valley Rd (a county road); 103 ft of boundary beside Robertson Rd (a county road); 96 ft of boundary beside Valley Ridge Dr (a county road) (frontage, not legal access); nearest mapped public road Robertson Rd (county road), 0.4 mi from the centroid; SH 16 0.7 mi away"
+    ],
+    [
+     "Oil and gas (RRC)",
+     "0 wells on the tract; 0 horizontal laterals under it; 0 mapped pipeline segments cross it"
+    ],
+    [
+     "Groundwater",
+     "88 supply wells on record within 2.0 mi, 2 on the tract; median depth 620 ft, median yield 30 gpm (drillers' reports); Edwards-Trinity; Headwaters UWCD"
+    ],
+    [
+     "Town and city (straight-line)",
+     "Kerrville 0.7 mi \u00b7 San Antonio 35.0 mi; San Antonio about 103 min, Kerrville about 8 min, Austin about 172 min"
+    ]
+   ],
+   "sewer_fact": "no certificated provider",
+   "fine": "Acreage from the appraisal roll; flood, grade, easements and frontage measured by Acre on the district's mapped outline (FEMA NFHL, USGS 3DEP, RRC and HIFLD lines, TxDOT and OpenStreetMap roads); service areas from the PUC's CCN map; oil and gas wells, laterals and pipelines from the Railroad Commission; water wells from TWDB drillers' reports. Estimates, not a survey, a flood study or a title search.",
+   "water_short": "City of Kerrville",
+   "power_short": "Bandera Electric Coop, Inc or Pedernales Electric Coop, Inc",
+   "wells_short": "88 within 2 mi",
+   "sewer_short": "none certificated",
+   "flood_short": "0%",
+   "net_short": "327 ac"
+  },
+  {
+   "county": "Bandera",
+   "apn": "00250-05020-0004",
+   "market": "Bandera County",
+   "where": "Unincorporated Bandera County, outside every city's extraterritorial jurisdiction, in the hills east of Bandera toward Pipe Creek.",
+   "acres": 627.436,
+   "acres_basis": "district legal acreage (StratMap LEGAL_AREA, 2026 roll)",
+   "polygon_acres": 577.445,
+   "jurisdiction": "unincorporated, outside every city's extraterritorial jurisdiction",
+   "in_city": null,
+   "etj_of": null,
+   "water_ccn": "NONE",
+   "water_pct": "",
+   "sewer_ccn": "NONE",
+   "sewer_pct": "",
+   "sfha_fraction": 0.024,
+   "floodway_fraction": null,
+   "slope_pct": null,
+   "land_value": 4571000.0,
+   "employment": "nearest employment: San Antonio (797,782 jobs) ~76min, Austin (823,259 jobs) ~205min, Boerne (11,802 jobs) ~40min",
+   "septic": "septic absorption 'Very limited' (SSURGO, dominant soil at the centroid) \u2014 measured, not scored; lots are costed on an aerobic system",
+   "wells": {
+    "supply_wells": 192,
+    "on_tract": 0,
+    "median_depth_ft": 435.0,
+    "median_level_ft": 131.0,
+    "median_yield_gpm": 25.0,
+    "with_yield": 153,
+    "first_year": 2002,
+    "last_year": 2026
+   },
+   "water_radius_mi": 2.0,
+   "unknown": [
+    "Bandera County River Authority and Groundwater District drought stage",
+    "active mineral lease",
+    "financial verdict",
+    "homestead exemption",
+    "owner mailed at the parcel address",
+    "road frontage, ft"
+   ],
+   "survey": "LABRACQUE, F Survey, A-250",
+   "rrc": {
+    "on_tract": 0,
+    "on_tract_active": 0,
+    "on_tract_permitted": 0,
+    "on_tract_plugged": 0,
+    "within_radius": 0,
+    "laterals_under": 0,
+    "pipelines_crossing": 0
+   },
+   "index": {
+    "nearest_road": "Comanche Path",
+    "nearest_road_sys": "CR",
+    "nearest_road_m": 754.6,
+    "highway_name": "SH 16",
+    "highway_m": 4988.1,
+    "city_50k": "San Antonio",
+    "city_50k_m": 21750.9,
+    "town_5k": "San Antonio",
+    "town_5k_m": 21750.9,
+    "electric_utility": "Bandera Electric Coop, Inc",
+    "electric_utility_type": "cooperative",
+    "grid_line_kv": null,
+    "grid_line_m": null,
+    "gcd": "Bandera County River Authority & Ground Water District",
+    "major_aquifer": "Trinity",
+    "minor_aquifer": null,
+    "area_supply_well_count": 27.0,
+    "area_well_median_depth_ft": 470.0,
+    "dem_slope_pct": null,
+    "dem_slope_p90_pct": null
+   },
+   "electric_utility": "Bandera Electric Coop, Inc",
+   "electric_utility_type": null,
+   "card_road": "Comanche Path 755 m \u2014 centroid to centreline, not frontage; legal access unverified",
+   "card_highway": "SH 16 3.1 mi \u00b7 interstate 15.8 mi",
+   "net_developable_dsl": 561.9,
+   "net_basis_dsl": "estimated from the mapped polygon: less 1% floodplain and ground over 15% slope",
+   "geometry": {
+    "gross_acres": 579.44,
+    "roll_acres": 577.445,
+    "unmeasured": [
+     "wetlands (the USFWS inventory is not on this host)",
+     "transmission (no grid cache for the county)"
+    ],
+    "frontage": [
+     {
+      "system": "CR",
+      "name": "English Crossing Rd",
+      "m": 846,
+      "ft": 2777
+     }
+    ],
+    "frontage_m": 846,
+    "slope": {
+     "cells": 23475,
+     "mean_pct": 3.97,
+     "p90_pct": 7.07,
+     "over_8_acres": 43.14,
+     "over_15_acres": 7.73,
+     "res_m": 10.0,
+     "source": "USGS 3DEP"
+    },
+    "excluded_acres": 21.89,
+    "net_developable_acres": 557.55,
+    "net_share": 0.9622,
+    "net_pieces": 7,
+    "net_largest_piece_acres": 556.7,
+    "hard_excluded_acres": 0.0,
+    "conditional_acres": 24.15,
+    "unconstrained_acres": 555.29,
+    "measured": "2026-10-13",
+    "outline_fetched": "2026-10-13",
+    "constraints": [
+     {
+      "key": "floodway",
+      "label": "Regulatory floodway",
+      "acres": 0.0,
+      "added_acres": 0.0,
+      "share": 0.0,
+      "constraint_class": "hard"
+     },
+     {
+      "key": "sfha",
+      "label": "1% annual chance floodplain (SFHA)",
+      "acres": 14.38,
+      "added_acres": 14.38,
+      "share": 0.0248,
+      "constraint_class": "conditional"
+     },
+     {
+      "key": "x500",
+      "label": "0.2% annual chance zone",
+      "acres": 2.56,
+      "added_acres": null,
+      "share": 0.0044,
+      "constraint_class": "conditional"
+     },
+     {
+      "key": "steep",
+      "label": "Ground over 15% grade",
+      "acres": 7.79,
+      "added_acres": 7.51,
+      "share": 0.0134,
+      "constraint_class": "conditional"
+     },
+     {
+      "key": "pipelines",
+      "label": "Pipeline easements",
+      "acres": 0.0,
+      "added_acres": 0.0,
+      "share": 0.0,
+      "constraint_class": "conditional"
+     }
+    ],
+    "crossings": []
+   },
+   "geometry_facts": [
+    "net developable 557.5 of 579.4 acres on the outline itself (96%) \u2014 taken out: 1% annual chance floodplain (sfha) 14.4, ground over 15% grade 7.8; the developable ground is in 7 pieces, the largest 556.7 acres",
+    "of the 579.4 acres, 0.0 are HARD exclusion (the regulatory floodway \u2014 44 CFR 60.3(d)) and 24.1 more carry a CONDITIONAL constraint: a permit, a cost or a design change, not a ban. 555.3 acres carry no mapped constraint at all",
+    "estimated usable acreage by project: solar 579.4 ac (largest contiguous 579.4); industrial 565.1 ac (largest contiguous 565.1); screening default 557.5 ac (largest contiguous 556.7); data center 557.5 ac (largest contiguous 556.7) \u2014 solar reaches 579.4 because it keeps sfha, steep. ESTIMATED under the stated screening assumptions: not surveyed acreage, not an engineering determination and not an approval",
+    "2.6 acres more in the 0.2% zone \u2014 freeboard and a lender's insurance, not a ban",
+    "grade on the tract: mean 4.0%, p90 7.1%; 43.1 acres over 8% and 7.7 over 15% (3DEP at 10 m)",
+    "road frontage 2,777 ft on English Crossing Rd \u2014 13% of the boundary runs beside a mapped road (centreline within 20 m; not a survey of access)",
+    "not measured on this look: wetlands (the USFWS inventory is not on this host); transmission (no grid cache for the county) \u2014 nothing subtracted for it"
+   ],
+   "geometry_net": {
+    "pieces": 7,
+    "largest": 556.7
+   },
+   "geometry_source": "the district's outline (TxGIO StratMap) against FEMA NFHL, the USFWS wetlands inventory, USGS 3DEP at 10 m, HIFLD lines, RRC pipelines, TxDOT and OpenStreetMap roads, Overture footprints",
+   "geometry_why": null,
+   "facts_list": [
+    "2% of the parcel in the 1% floodplain (FEMA NFHL)",
+    "no regulatory floodway on the parcel (NFHL)",
+    "change on the tract between NAIP 2012 and 2022: 7.6 acres \u2014 new hard surface, cleared or graded, greened \u2014 a fragile count; read the photographs",
+    "SSURGO rates dwellings on slab 'Somewhat limited' \u2014 Depth to soft bedrock",
+    "unincorporated and outside every ETJ \u2014 county subdivision rules only, no zoning (TxDOT city limits, LGC 212.001)",
+    "assessed land value $4,571,000 \u2014 $7,916/acre (appraisal roll; not a price)",
+    "Trinity aquifer under the parcel (TWDB)",
+    "Bandera County River Authority & Ground Water District permits wells here (TWDB district boundaries)",
+    "Hill Country PGMA \u2014 a TCEQ priority groundwater management area (expected critical groundwater problems)",
+    "27 supply wells on record within the search radius, median depth 470 ft (TWDB drillers' reports)",
+    "no certificated water provider here (PUC CCN)",
+    "freeway exit 15.9 mi (exit 539, OSM)",
+    "interstate 15.8 mi (TxDOT)",
+    "577 acres on the roll"
+   ],
+   "drivers": {
+    "water": [
+     "a supply well of record inside the parcel (TWDB) \u2014 groundwater reached here once; not a yield test or a permit",
+     "27.0 completed supply wells within ~1 mile \u2014 groundwater demonstrably reachable here"
+    ],
+    "physical": [
+     "2% in the 1% floodplain (FEMA)",
+     "gentle terrain ~4% (3DEP 30 m, Horn slope, zonal over the parcel polygon)",
+     "564 usable acres"
+    ],
+    "entitlement": [],
+    "financial": [],
+    "location": [
+     "nearest employment: San Antonio (797,782 jobs) ~76min, Austin (823,259 jobs) ~205min, Boerne (11,802 jobs) ~40min"
+    ],
+    "acquisition": []
+   },
+   "penalties": {
+    "water": [
+     "Bandera County River Authority and Groundwater District: drought stage not polled \u2014 missing-data prior \u221210 applied",
+     "neighbouring wells median ~470 ft"
+    ],
+    "physical": [
+     "road frontage not measured \u2014 no platting-trigger deduction applied either way",
+     "mineral lease status not checked",
+     "septic absorption 'Very limited' (SSURGO, dominant soil at the centroid) \u2014 measured, not scored; lots are costed on an aerobic system"
+    ],
+    "entitlement": [],
+    "financial": [
+     "not scored \u2014 selling 51 10-acre lots takes ~82 months at the model's unsourced 1.6 months per lot \u2014 past the 18-month hold the price evidence describes; a market absorption study is needed before this tract's economics can be scored"
+    ],
+    "location": [
+     "drive times ESTIMATED: straight-line miles \u00d7 1.75 terrain friction at 44 mph \u2014 not routed",
+     "no TEA school rating wired"
+    ],
+    "acquisition": [
+     "only 17% of ownership fields known \u2014 provisional"
+    ]
+   },
+   "h1": "627 acres \u00b7 Bandera County",
+   "road_in": "nearest mapped public road Comanche Path (county road), 0.5 mi from the centroid; SH 16 3.1 mi away",
+   "power": "Bandera Electric Coop, Inc (retail service territory; a line and capacity to confirm with the provider)",
+   "towns": "San Antonio 13.5 mi (straight-line)",
+   "facts": [
+    [
+     "Jurisdiction",
+     "Unincorporated, outside every city's extraterritorial jurisdiction"
+    ],
+    [
+     "Water",
+     "no certificated provider"
+    ],
+    [
+     "Power",
+     "Bandera Electric Coop, Inc (retail service territory; a line and capacity to confirm with the provider)"
+    ],
+    [
+     "Flood",
+     "14 acres in the 1% floodplain (2% of the outline); no regulatory floodway"
+    ],
+    [
+     "Ground",
+     "mean grade 4.0%; 8 acres over 15%"
+    ],
+    [
+     "Developable ground",
+     "about 558 of 579 outline acres (96%), largest piece 557 acres; an estimate"
+    ],
+    [
+     "The road in",
+     "2,777 ft of boundary beside English Crossing Rd (a county road) (frontage, not legal access); nearest mapped public road Comanche Path (county road), 0.5 mi from the centroid; SH 16 3.1 mi away"
+    ],
+    [
+     "Oil and gas (RRC)",
+     "0 wells on the tract; 0 horizontal laterals under it; 0 mapped pipeline segments cross it"
+    ],
+    [
+     "Groundwater",
+     "192 supply wells on record within 2.0 mi, 0 on the tract; median depth 435 ft, median yield 25 gpm (drillers' reports); Trinity; Bandera County River Authority & Ground Water District"
+    ],
+    [
+     "Town and city (straight-line)",
+     "San Antonio 13.5 mi; San Antonio about 76 min, Austin about 205 min, Boerne about 40 min"
+    ]
+   ],
+   "sewer_fact": "no certificated provider",
+   "fine": "Acreage from the appraisal roll; flood, grade, easements and frontage measured by Acre on the district's mapped outline (FEMA NFHL, USGS 3DEP, RRC and HIFLD lines, TxDOT and OpenStreetMap roads); service areas from the PUC's CCN map; oil and gas wells, laterals and pipelines from the Railroad Commission; water wells from TWDB drillers' reports. Estimates, not a survey, a flood study or a title search.",
+   "water_short": "none certificated",
+   "power_short": "Bandera Electric Coop, Inc",
+   "wells_short": "192 within 2 mi",
+   "sewer_short": "none certificated",
+   "flood_short": "2%",
+   "net_short": "558 ac"
+  }
+ ]
+}

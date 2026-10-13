@@ -10,11 +10,26 @@ FILM = os.environ.get("ACRE_FILM_DIR", HERE)
 D = json.load(open(os.path.join(FILM, "properties.json")))
 SELECTION = open(os.path.join(FILM, "evidence_selection.md")).read().rstrip().splitlines()   # how this film's tracts were chosen
 P = D["properties"]
+NARR = json.load(open(os.path.join(FILM, "narration.json")))
+TITLE = NARR.get("title", "Acre AI showcase")
+COUNTIES = sorted({p["county"] for p in P})
+
+
+def unmeasured(key):
+    """The film's counties where a layer was not measured, from each tract's own record."""
+    return sorted({p["county"] for p in P if any(key in u for u in p["geometry"].get("unmeasured") or [])})
+
+
+def measured_note(key):
+    miss = unmeasured(key); have = [c for c in COUNTIES if c not in miss]
+    if not miss: return "measured in every county of the film"
+    if not have: return "no cache for any county of the film"
+    return f"measured in {', '.join(have)}; no cache for {', '.join(miss)}"
 
 
 def main():
     out = sys.argv[1]
-    md = [f"# Acre AI showcase: evidence and selection note ({D.get('generated', '')})", "",
+    md = [f"# {TITLE}: evidence and selection note ({D.get('generated', '')})", "",
           "This note records what the film's figures rest on and how the eight tracts were chosen. Every figure was",
           f"read from the running portal (`{D.get('generated_from', '')}`) by `platform/video/showcase/build_facts.py` on",
           f"{D.get('generated', '')} and written to `properties.json`; the cards, the end table and this note are built",
@@ -48,14 +63,14 @@ def main():
         md.append(f"- **{i}. {p['county']} {p['apn']}:** unknown inputs on the record: {', '.join(p['unknown'])}.")
     md += ["", "## 3. Sources and dates", "",
            "| Layer | Source | Date or vintage |", "|---|---|---|",
-           "| Parcels, outlines, legal acres | TxGIO StratMap Land Parcels 2026; the appraisal districts' outlines | Roll 2026; outlines fetched 2026-10-08 (Travis, Comal) and 2026-10-13 (the rest) |",
-           "| Flood | FEMA NFHL | Measured on the outline 2026-10-13 |",
-           "| Grade | USGS 3DEP, 10 m (Horn slope) | Measured 2026-10-13 |",
-           "| Pipelines, surveys | Railroad Commission of Texas public map service; GLO surveys via the RRC Surveys layer | Cached 2026-10-13 |",
-           "| Transmission | HIFLD lines (Travis only; no grid cache for the other counties) | As held |",
-           "| Roads and frontage | TxDOT roadway inventory and OpenStreetMap (Tarrant, Travis, Comal; no road cache for the other counties) | As held |",
+           f"| Parcels, outlines, legal acres | TxGIO StratMap Land Parcels 2026; the appraisal districts' outlines | Roll 2026; outlines fetched by {D.get('generated', '')} |",
+           f"| Flood | FEMA NFHL | Measured on the outline {D.get('generated', '')} |",
+           f"| Grade | USGS 3DEP, 10 m (Horn slope) | Measured {D.get('generated', '')} |",
+           f"| Pipelines, surveys | Railroad Commission of Texas public map service; GLO surveys via the RRC Surveys layer | Cached {D.get('generated', '')} |",
+           f"| Transmission | HIFLD lines ({measured_note('transmission')}) | As held |",
+           f"| Roads and frontage | TxDOT Roadway Inventory (county roads and the state system) and, where held, OpenStreetMap ({measured_note('roads')}) | As held |",
            "| Water and sewer CCNs | PUC CCN service areas | As held in the index |",
-           "| Water wells | TWDB Submitted Drillers' Reports | Cached 2026-10-13 |",
+           f"| Water wells | TWDB Submitted Drillers' Reports | Cached {D.get('generated', '')} |",
            "| Aerial | USDA NAIP, 0.6 m | 2022 |",
            "| Soils | USDA SSURGO, dominant component at the centroid | As held |",
            "| Employment | Census LODES | As held |", "",
@@ -67,9 +82,10 @@ def main():
            "- **Drive times are straight-line estimates.**",
            "- **Wells are context.** Depths and yields are the drillers' own reports, not a forecast of a new well.",
            "- **No prices.** Assessed values are on the portal and are not prices; the film shows none.",
+           *(["- **The records desk runs on a labelled sample.** No county's deed index is loaded in the portal; the instruments shown are fictitious and watermarked. The counts on the status card are read from the clerk tracker (`records_requests/deeds/clerk_replies_tracker.csv`) on the film date: a county counts as replied unless its status is a resend, a no-reply, a bounce or a wrong address, and as quoted when its status says quoted, phone quote, partly quoted, purchased or ordered."] if NARR.get("records_status_card") else []),
            "- **One line was taken off the screen.** The portal prints the develop-and-sell-lots score in the site hero and in the land-records header. The recorder keeps the hero out of view and removes the score fragment from the records header before each records shot; the title card discloses this. Nothing else in the portal was changed.", "",
            "## 5. Limitations", "",
-           "- Wetlands are not measured on this host; transmission lines only where a grid cache exists (Travis); roads only where a road cache exists (Tarrant, Travis, Comal).",
+           f"- Wetlands are not measured on this host; transmission lines: {measured_note('transmission')}; roads: {measured_note('roads')}.",
            "- Donley County is not in the state's parcel collection and Burnet's tracts are not loaded, so neither could appear.",
            "- Owner names are never shown or served; the gates read them only to exclude non-development holders."]
     open(out, "w").write("\n".join(md) + "\n")

@@ -61,13 +61,17 @@ def card(i, p):
             f'<div class="facts">{facts}</div><div class="fine" style="margin-top:18px">{html.escape(p["fine"])}</div>')
 
 
+COLS = {"water": ("Water service area", "water_short", ""), "sewer": ("Sewer service area", "sewer_short", ""), "power": ("Electric provider", "power_short", ""),
+        "wells": ("Supply wells on record", "wells_short", ""), "flood": ("1% floodplain", "flood_short", "n"), "net": ("Developable (est.)", "net_short", "n")}
+
+
 def end_card():
+    cols = [COLS[k] for k in (NARR.get("end_table") or ["water", "sewer", "flood", "net"])]
     rows = "".join(f'<tr><td><b>{i + 1}</b></td><td>{html.escape(p["county"])} County · {html.escape(p["apn"])}</td><td>{html.escape(p["market"])}</td><td class="n">{p["acres"]:,.0f}</td>'
-                   f'<td>{html.escape(p["water_short"])}</td><td>{html.escape(p["sewer_short"])}</td><td class="n">{html.escape(p["flood_short"])}</td><td class="n">{html.escape(p["net_short"])}</td></tr>'
-                   for i, p in enumerate(PROPS))
+                   + "".join(f'<td class="{cls}">{html.escape(str(p.get(key, "")))}</td>' for _, key, cls in cols) + '</tr>' for i, p in enumerate(PROPS))
     return (f'{CARD_CSS}<div class="k">ACRE <span>AI</span></div><div class="rule" style="margin-top:22px"></div>'
             f'<h1 style="font-size:40px;margin:14px 0 14px">{len(PROPS)} tracts, side by side</h1>'
-            f'<table class="sx"><tr><th></th><th>Tract</th><th>Market</th><th>Acres</th><th>Water service area</th><th>Sewer service area</th><th>1% floodplain</th><th>Developable (est.)</th></tr>{rows}</table>'
+            f'<table class="sx"><tr><th></th><th>Tract</th><th>Market</th><th>Acres</th>' + "".join(f"<th>{html.escape(h)}</th>" for h, _, _ in cols) + f'</tr>{rows}</table>'
             f'<p style="margin-top:12px;font-size:18px"><b style="color:#fff">To verify on every tract:</b> {html.escape(NARR.get("verify_line", ""))}</p>'
             f'<div class="fine" style="margin-top:12px">{html.escape(NARR.get("credits", ""))}</div>')
 

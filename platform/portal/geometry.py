@@ -226,21 +226,34 @@ def pipelines(bb: tuple) -> list[tuple[dict, list]] | None:
 
 def road_lines(county: str, bb: tuple, cad_dir: str | None = None) -> list[tuple[str, str, list]] | None:
     """(system, name, path) for the mapped roads touching the box: the TxDOT
-    state system from the highway pass's cache, then OpenStreetMap's drivable
+    Roadway Inventory from the road pass's cache (county roads and local streets
+    included) or, without one, the state system from the highway pass's cache,
+    then OpenStreetMap's drivable
     ways from the drive-time extract, by name where the way has one and as
     "local road" where it does not. None when neither is on this host."""
     cad_dir = cad_dir or os.path.join(ROOT, "cad_local")
     xmin, ymin, xmax, ymax = bb
     out = []
-    hp = os.path.join(cad_dir, f".highways_{county}.json")
     found = False
-    if os.path.exists(hp):
+    # The road pass's cache (TxDOT Roadway Inventory: county roads and local streets as
+    # well as the state system, each with its name) when the county has one; else the
+    # highway pass's cache, the state system alone.
+    rn = os.path.join(cad_dir, f".roadnet_{county}.json")
+    hp = os.path.join(cad_dir, f".highways_{county}.json")
+    if os.path.exists(rn):
+        found = True
+        with open(rn, encoding="utf-8") as fh:
+            segs = [(str(s[0]), str(s[1]), s[2]) for s in json.load(fh) if len(s) >= 3 and s[2]]
+    elif os.path.exists(hp):
         found = True
         with open(hp, encoding="utf-8") as fh:
             h = json.load(fh)
-        for sysname, name, path in (h.get("interstates") or []) + (h.get("highways") or []):
-            if any(xmin <= x <= xmax and ymin <= y <= ymax for x, y in path) or _crosses_box(path, bb):
-                out.append((sysname, name, path))
+        segs = [(s, n, path) for s, n, path in (h.get("interstates") or []) + (h.get("highways") or [])]
+    else:
+        segs = []
+    for sysname, name, path in segs:
+        if any(xmin <= x <= xmax and ymin <= y <= ymax for x, y in path) or _crosses_box(path, bb):
+            out.append((sysname, name, path))
     fips = None
     try:
         with open(os.path.join(ROOT, "platform", "app", "tx", "counties.geojson"), encoding="utf-8") as fh:

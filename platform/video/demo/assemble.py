@@ -210,12 +210,21 @@ vf = (f"scale={W}:{H}:flags=lanczos,setsar=1,fps=30,pad=2560:1440:0:0:color=0x0a
       f"fade=t=in:st=0:d=0.6,fade=t=out:st={total - 1.2:.2f}:d=1.2,"
       f"subtitles='{ass_esc}'")
 mp4 = os.path.join(OUT, BASE + ".mp4")
-cmd = [FF, "-y", "-hide_banner", "-loglevel", "error", "-safe", "0", "-f", "concat", "-i", lst, "-i", wav, "-i", srt, "-i", meta,
-       "-filter_complex", f"[0:v]{vf}[v];[1:a]loudnorm=I=-16:TP=-1.5:LRA=11,afade=t=in:st=0:d=0.3,afade=t=out:st={total - 1.0:.2f}:d=1.0,aresample=48000[a]",
-       "-map", "[v]", "-map", "[a]", "-map", "2:s", "-map_metadata", "3", "-map_chapters", "3",
-       "-c:v", "libx264", "-preset", "slow", "-crf", CRF, "-profile:v", "high", "-pix_fmt", "yuv420p", "-r", "30", "-tune", "stillimage",
-       "-c:a", "aac", "-b:a", "160k", "-c:s", "mov_text", "-metadata:s:s:0", "language=eng",
-       "-t", f"{total:.2f}", "-movflags", "+faststart", mp4]
-subprocess.run(cmd, check=True)
 json.dump({"total": total, "segments": segs, "lines": [{k: v for k, v in x.items()} for x in lines]}, open(os.path.join(OUT, BASE + "_edit.json"), "w"), indent=1)
+# Two passes: the picture first (the concat list through the filter chain into H.264), then the mux with the
+# narration, the caption track and the chapters, copying the picture. One pass that did both was killed for
+# memory on a 19-minute film; the picture pass alone holds about 1 GB.
+video_only = os.path.join(OUT, BASE + "_video.mp4")
+cmd1 = [FF, "-y", "-hide_banner", "-loglevel", "error", "-safe", "0", "-f", "concat", "-i", lst,
+        "-filter_complex", f"[0:v]{vf}[v]", "-map", "[v]",
+        "-c:v", "libx264", "-preset", "slow", "-crf", CRF, "-profile:v", "high", "-pix_fmt", "yuv420p", "-r", "30", "-tune", "stillimage",
+        "-t", f"{total:.2f}", video_only]
+subprocess.run(cmd1, check=True)
+cmd2 = [FF, "-y", "-hide_banner", "-loglevel", "error", "-i", video_only, "-i", wav, "-i", srt, "-i", meta,
+        "-filter_complex", f"[1:a]loudnorm=I=-16:TP=-1.5:LRA=11,afade=t=in:st=0:d=0.3,afade=t=out:st={total - 1.0:.2f}:d=1.0,aresample=48000[a]",
+        "-map", "0:v", "-map", "[a]", "-map", "2:s", "-map_metadata", "3", "-map_chapters", "3",
+        "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-c:s", "mov_text", "-metadata:s:s:0", "language=eng",
+        "-t", f"{total:.2f}", "-movflags", "+faststart", mp4]
+subprocess.run(cmd2, check=True)
+os.remove(video_only)
 print("wrote", mp4, round(total, 1), "s;", len(cues2), "caption cues;", len(chap_rows), "chapters")

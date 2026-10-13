@@ -54,6 +54,11 @@ def q(s):
     return urllib.parse.quote(s)
 
 
+def road_label(n):
+    """TxDOT's inventory name as the card prints it: a county road's leading zeros dropped."""
+    return re.sub(r"\bCounty Road 0+(\d)", r"County Road \1", str(n or ""))
+
+
 def title_case_provider(s):
     """'CITY OF FORT WORTH' -> 'City of Fort Worth'; keeps WSC, SUD, MUD, Inc."""
     keep = {"WSC", "SUD", "MUD", "LLC", "ISD", "PUD", "FWSD", "WCID", "SAWS", "SJWTX"}
@@ -129,7 +134,7 @@ def present(p):
     if (tx.get("acres") or 0) >= 1: enc.append(f"transmission easements about {ac(tx['acres'])} acres")
     net = f"about {ac(g.get('net_developable_acres'))} of {ac(gross)} outline acres ({(g.get('net_share') or 0) * 100:.0f}%), largest piece {ac(g.get('net_largest_piece_acres'))} acres; an estimate"
     fr = g.get("frontage") or []
-    rd = lambda f: f["name"] + {"CR": " (a county road)", "LS": " (a local street)"}.get(f.get("system") or "", "")
+    rd = lambda f: road_label(f["name"]) + {"CR": " (a county road)", "LS": " (a local street)"}.get(f.get("system") or "", "")
     roads_unmeasured = any("roads" in u for u in g.get("unmeasured") or [])
     access = (("; ".join(f"{f['ft']:,} ft of boundary beside {rd(f)}" for f in fr) + " (frontage, not legal access)") if fr
               else "road frontage not measured in this county; access is a title question" if roads_unmeasured
@@ -148,11 +153,14 @@ def present(p):
     road_in = ""
     if ix.get("nearest_road"):
         code = str(ix.get("nearest_road_sys") or "")
-        road_in = f"nearest mapped public road {ix['nearest_road']} ({sysname.get(code, code or 'road')}), {km(ix.get('nearest_road_m'))} from the centroid"
+        road_in = f"nearest mapped public road {road_label(ix['nearest_road'])} ({sysname.get(code, code or 'road')}), {km(ix.get('nearest_road_m'))} from the centroid"
     if ix.get("highway_name"):
         road_in += ("; " if road_in else "") + f"{ix['highway_name']} {km(ix.get('highway_m'))} away"
     p["road_in"] = road_in or "no road on file"
     el = p.get("electric_utility") or ix.get("electric_utility")
+    if el:                                                          # the PUC's registered names, written out
+        el = re.sub(r"\bElec\b", "Electric", el); el = re.sub(r"\bCoop\b", "Cooperative", el); el = re.sub(r"\bAssn\b", "Association", el)
+        el = re.sub(r", Inc\b\.?", ", Inc.", el).replace("Company LLC", "Company")
     power = (f"{title_case_provider(el).replace(' / ', ' or ')} (retail service territory; " + ("dual-certificated ground; " if "/" in el else "") + "a line and capacity to confirm with the provider)") if el and el != "NONE" else "electric provider not on file"
     p["power"] = power
     towns = []
@@ -169,11 +177,14 @@ def present(p):
     p["fine"] = ("Acreage from the appraisal roll; flood, grade, easements and frontage measured by Acre on the district's mapped outline (FEMA NFHL, USGS 3DEP, RRC and HIFLD lines, TxDOT and OpenStreetMap roads); "
                  "service areas from the PUC's CCN map; oil and gas wells, laterals and pipelines from the Railroad Commission; water wells from TWDB drillers' reports. Estimates, not a survey, a flood study or a title search.")
     p["water_short"] = title_case_provider(p["water_ccn"]) if p["water_ccn"] != "NONE" else "none certificated"
-    p["power_short"] = title_case_provider(el).replace(" / ", " or ") if el and el != "NONE" else "not on file"
+    p["power_short"] = re.sub(r" Cooperative(, Inc\.| Association)?| Delivery Company", "", el).replace(" / ", " or ") if el and el != "NONE" else "not on file"   # the table's short form
     p["wells_short"] = f"{w['supply_wells']} within {p['water_radius_mi']:g} mi" if w.get("supply_wells") else "none on record"
     p["sewer_short"] = title_case_provider(p["sewer_ccn"]) if p["sewer_ccn"] != "NONE" else "none certificated"
     p["flood_short"] = f"{(sfha.get('share') or 0) * 100:.0f}%"
     p["net_short"] = f"{ac(g.get('net_developable_acres'))} ac"
+    road = road_label((fr[0]["name"] if fr and fr[0].get("system") != "local" else ix.get("nearest_road")) or "")
+    town = f"{ix['town_5k']} {km(ix.get('town_5k_m'))}" if ix.get("town_5k") else ""
+    p["table_label"] = " · ".join(x for x in (town, road) if x) or p["market"]        # the end table's second column
     return p
 
 

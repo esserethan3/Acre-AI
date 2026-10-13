@@ -256,6 +256,7 @@ scenes.append({"id": "close", "part": "main", "band": "Eight tracts, side by sid
     "Acre's part was to find them, measure them and say what is known. The clerk's records are the next layer, and they are on their way. The step after that is a call to the co-op and the district, and a title order on the two or three worth the week.",
 ])})
 
+NARR["market_col"] = "Nearest town · road"
 NARR["scenes"] = scenes
 NARR["order"] = {"main": [s["id"] for s in scenes]}
 json.dump(NARR, open(NARR_PATH, "w"), indent=1, ensure_ascii=False)

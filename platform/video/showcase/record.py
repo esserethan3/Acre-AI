@@ -67,11 +67,11 @@ COLS = {"water": ("Water service area", "water_short", ""), "sewer": ("Sewer ser
 
 def end_card():
     cols = [COLS[k] for k in (NARR.get("end_table") or ["water", "sewer", "flood", "net"])]
-    rows = "".join(f'<tr><td><b>{i + 1}</b></td><td>{html.escape(p["county"])} County · {html.escape(p["apn"])}</td><td>{html.escape(p["market"])}</td><td class="n">{p["acres"]:,.0f}</td>'
+    rows = "".join(f'<tr><td><b>{i + 1}</b></td><td>{html.escape(p["county"])} County · {html.escape(p["apn"])}</td><td>{html.escape(p.get("table_label") or p["market"])}</td><td class="n">{p["acres"]:,.0f}</td>'
                    + "".join(f'<td class="{cls}">{html.escape(str(p.get(key, "")))}</td>' for _, key, cls in cols) + '</tr>' for i, p in enumerate(PROPS))
     return (f'{CARD_CSS}<div class="k">ACRE <span>AI</span></div><div class="rule" style="margin-top:22px"></div>'
             f'<h1 style="font-size:40px;margin:14px 0 14px">{len(PROPS)} tracts, side by side</h1>'
-            f'<table class="sx"><tr><th></th><th>Tract</th><th>Market</th><th>Acres</th>' + "".join(f"<th>{html.escape(h)}</th>" for h, _, _ in cols) + f'</tr>{rows}</table>'
+            f'<table class="sx"><tr><th></th><th>Tract</th><th>{html.escape(NARR.get("market_col", "Market"))}</th><th>Acres</th>' + "".join(f"<th>{html.escape(h)}</th>" for h, _, _ in cols) + f'</tr>{rows}</table>'
             f'<p style="margin-top:12px;font-size:18px"><b style="color:#fff">To verify on every tract:</b> {html.escape(NARR.get("verify_line", ""))}</p>'
             f'<div class="fine" style="margin-top:12px">{html.escape(NARR.get("credits", ""))}</div>')
 
@@ -222,11 +222,11 @@ async def main():
             await r.shot("records_card")
             await cue(0, 0.0)
             await E(f"location.hash = '#/records/tract/{M[0]}/{M[1]}/documents'")
-            await r.wait("#rcSampleOn", 600); await zz(0.5)
+            await r.wait("#rcSampleOn", 600); await E(NO_SCORE); await zz(0.5)
             await cue(1, 0.0)
             await E("window.__rec.card(null); document.getElementById('__card').className = ''"); await zz(0.8)
             await r.click("document.getElementById('rcSampleOn')", 0.5, 0.5, 900)
-            await r.wait("#rdTable table", 600); await zz(0.6)
+            await r.wait("#rdTable table", 600); await E(NO_SCORE); await zz(0.6)
             await pin("document.querySelector('.rec-sample')")
             await r.hl("document.querySelector('.rec-sample')", 5)
             await r.shot("sample_on")
@@ -235,7 +235,7 @@ async def main():
             await r.point("document.querySelector('#rdTable tbody tr td:nth-child(3)')", 0.4, 0.5, 900)
             await cue(2, 0.0)
             await r.click("[...document.querySelectorAll('.rec-tabs a')].find(a => a.textContent.trim().startsWith('Analysis'))", 0.5, 0.5, 900)
-            await r.wait("#anFlags", 600); await zz(0.6)
+            await r.wait("#anFlags", 600); await E(NO_SCORE); await zz(0.6)
             await r.scroll_el("document.getElementById('anFlags')", 80, 1100)
             await r.hl("window.__rec.find('#anFlags .rec-flag', 'Minerals reserved')", 4)
             await r.point("window.__rec.find('#anFlags .rec-flag', 'Minerals reserved')", 0.3, 0.3, 900)
@@ -243,7 +243,7 @@ async def main():
             await cue(3, 0.0)
             await r.scroll_top(700)
             await r.click("[...document.querySelectorAll('.rec-tabs a')].find(a => a.textContent.trim().startsWith('Runsheet'))", 0.5, 0.5, 900)
-            await r.wait("#rsCard .rec-note", 600); await zz(0.6)
+            await r.wait("#rsCard .rec-note", 600); await E(NO_SCORE); await zz(0.6)
             await r.hl("document.getElementById('rsCard')", 4)
             await r.shot("runsheet")
             await cue(4, 0.0)

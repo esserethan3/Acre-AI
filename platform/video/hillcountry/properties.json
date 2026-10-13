@@ -244,7 +244,7 @@
    },
    "h1": "839 acres \u00b7 Blanco County",
    "road_in": "nearest mapped public road RM 962 (ranch road), 0.4 mi from the centroid; US 281 3.8 mi away",
-   "power": "Pedernales Electric Coop, Inc or Central Texas Elec Coop, Inc (retail service territory; dual-certificated ground; a line and capacity to confirm with the provider)",
+   "power": "Pedernales Electric Cooperative, Inc. or Central Texas Electric Cooperative, Inc. (retail service territory; dual-certificated ground; a line and capacity to confirm with the provider)",
    "towns": "Marble Falls 5.3 mi; Austin 21.4 mi (straight-line)",
    "facts": [
     [
@@ -257,7 +257,7 @@
     ],
     [
      "Power",
-     "Pedernales Electric Coop, Inc or Central Texas Elec Coop, Inc (retail service territory; dual-certificated ground; a line and capacity to confirm with the provider)"
+     "Pedernales Electric Cooperative, Inc. or Central Texas Electric Cooperative, Inc. (retail service territory; dual-certificated ground; a line and capacity to confirm with the provider)"
     ],
     [
      "Flood",
@@ -291,11 +291,12 @@
    "sewer_fact": "no certificated provider",
    "fine": "Acreage from the appraisal roll; flood, grade, easements and frontage measured by Acre on the district's mapped outline (FEMA NFHL, USGS 3DEP, RRC and HIFLD lines, TxDOT and OpenStreetMap roads); service areas from the PUC's CCN map; oil and gas wells, laterals and pipelines from the Railroad Commission; water wells from TWDB drillers' reports. Estimates, not a survey, a flood study or a title search.",
    "water_short": "none certificated",
-   "power_short": "Pedernales Electric Coop, Inc or Central Texas Elec Coop, Inc",
+   "power_short": "Pedernales Electric or Central Texas Electric",
    "wells_short": "80 within 2 mi",
    "sewer_short": "none certificated",
    "flood_short": "0%",
-   "net_short": "820 ac"
+   "net_short": "820 ac",
+   "table_label": "Marble Falls 5.3 mi \u00b7 RM 962"
   },
   {
    "county": "Llano",
@@ -524,7 +525,7 @@
    },
    "h1": "1,400 acres \u00b7 Llano County",
    "road_in": "nearest mapped public road Lula Haywood (county road), 0.7 mi from the centroid; SH 71 5.5 mi away",
-   "power": "Pedernales Electric Coop, Inc or Central Texas Elec Coop, Inc (retail service territory; dual-certificated ground; a line and capacity to confirm with the provider)",
+   "power": "Pedernales Electric Cooperative, Inc. or Central Texas Electric Cooperative, Inc. (retail service territory; dual-certificated ground; a line and capacity to confirm with the provider)",
    "towns": "Granite Shoals 3.0 mi; Leander 29.4 mi (straight-line)",
    "facts": [
     [
@@ -537,7 +538,7 @@
     ],
     [
      "Power",
-     "Pedernales Electric Coop, Inc or Central Texas Elec Coop, Inc (retail service territory; dual-certificated ground; a line and capacity to confirm with the provider)"
+     "Pedernales Electric Cooperative, Inc. or Central Texas Electric Cooperative, Inc. (retail service territory; dual-certificated ground; a line and capacity to confirm with the provider)"
     ],
     [
      "Flood",
@@ -571,11 +572,12 @@
    "sewer_fact": "no certificated provider",
    "fine": "Acreage from the appraisal roll; flood, grade, easements and frontage measured by Acre on the district's mapped outline (FEMA NFHL, USGS 3DEP, RRC and HIFLD lines, TxDOT and OpenStreetMap roads); service areas from the PUC's CCN map; oil and gas wells, laterals and pipelines from the Railroad Commission; water wells from TWDB drillers' reports. Estimates, not a survey, a flood study or a title search.",
    "water_short": "none certificated",
-   "power_short": "Pedernales Electric Coop, Inc or Central Texas Elec Coop, Inc",
+   "power_short": "Pedernales Electric or Central Texas Electric",
    "wells_short": "434 within 2 mi",
    "sewer_short": "none certificated",
    "flood_short": "8%",
-   "net_short": "1,195 ac"
+   "net_short": "1,195 ac",
+   "table_label": "Granite Shoals 3.0 mi \u00b7 Lula Haywood"
   },
   {
    "county": "Lampasas",
@@ -814,7 +816,7 @@
    },
    "h1": "3,441 acres \u00b7 Lampasas County",
    "road_in": "nearest mapped public road FM 580 (farm-to-market road), 0.8 mi from the centroid; US 183 1.7 mi away",
-   "power": "Pedernales Electric Coop, Inc or Hamilton County Elec Coop Assn (retail service territory; dual-certificated ground; a line and capacity to confirm with the provider)",
+   "power": "Pedernales Electric Cooperative, Inc. or Hamilton County Electric Cooperative Association (retail service territory; dual-certificated ground; a line and capacity to confirm with the provider)",
    "towns": "Lampasas 3.5 mi; Killeen 26.7 mi (straight-line)",
    "facts": [
     [
@@ -827,7 +829,7 @@
     ],
     [
      "Power",
-     "Pedernales Electric Coop, Inc or Hamilton County Elec Coop Assn (retail service territory; dual-certificated ground; a line and capacity to confirm with the provider)"
+     "Pedernales Electric Cooperative, Inc. or Hamilton County Electric Cooperative Association (retail service territory; dual-certificated ground; a line and capacity to confirm with the provider)"
     ],
     [
      "Flood",
@@ -861,11 +863,12 @@
    "sewer_fact": "no certificated provider",
    "fine": "Acreage from the appraisal roll; flood, grade, easements and frontage measured by Acre on the district's mapped outline (FEMA NFHL, USGS 3DEP, RRC and HIFLD lines, TxDOT and OpenStreetMap roads); service areas from the PUC's CCN map; oil and gas wells, laterals and pipelines from the Railroad Commission; water wells from TWDB drillers' reports. Estimates, not a survey, a flood study or a title search.",
    "water_short": "Corix Utilities Texas Inc.",
-   "power_short": "Pedernales Electric Coop, Inc or Hamilton County Elec Coop Assn",
+   "power_short": "Pedernales Electric or Hamilton County Electric",
    "wells_short": "38 within 2 mi",
    "sewer_short": "none certificated",
    "flood_short": "0%",
-   "net_short": "3,377 ac"
+   "net_short": "3,377 ac",
+   "table_label": "Lampasas 3.5 mi \u00b7 FM 580"
   },
   {
    "county": "Mills",
@@ -1099,7 +1102,7 @@
    },
    "h1": "939 acres \u00b7 Mills County",
    "road_in": "nearest mapped public road County Road 427 (county road), 0.6 mi from the centroid; US 183 4.2 mi away",
-   "power": "Oncor Electric Delivery Company LLC or Hamilton County Elec Coop Assn (retail service territory; dual-certificated ground; a line and capacity to confirm with the provider)",
+   "power": "Oncor Electric Delivery Company or Hamilton County Electric Cooperative Association (retail service territory; dual-certificated ground; a line and capacity to confirm with the provider)",
    "towns": "Lampasas 25.4 mi; Killeen 46.4 mi (straight-line)",
    "facts": [
     [
@@ -1112,7 +1115,7 @@
     ],
     [
      "Power",
-     "Oncor Electric Delivery Company LLC or Hamilton County Elec Coop Assn (retail service territory; dual-certificated ground; a line and capacity to confirm with the provider)"
+     "Oncor Electric Delivery Company or Hamilton County Electric Cooperative Association (retail service territory; dual-certificated ground; a line and capacity to confirm with the provider)"
     ],
     [
      "Flood",
@@ -1146,11 +1149,12 @@
    "sewer_fact": "no certificated provider",
    "fine": "Acreage from the appraisal roll; flood, grade, easements and frontage measured by Acre on the district's mapped outline (FEMA NFHL, USGS 3DEP, RRC and HIFLD lines, TxDOT and OpenStreetMap roads); service areas from the PUC's CCN map; oil and gas wells, laterals and pipelines from the Railroad Commission; water wells from TWDB drillers' reports. Estimates, not a survey, a flood study or a title search.",
    "water_short": "Corix Utilities Texas Inc.",
-   "power_short": "Oncor Electric Delivery Company LLC or Hamilton County Elec Coop Assn",
+   "power_short": "Oncor Electric or Hamilton County Electric",
    "wells_short": "26 within 2 mi",
    "sewer_short": "none certificated",
    "flood_short": "0%",
-   "net_short": "836 ac"
+   "net_short": "836 ac",
+   "table_label": "Lampasas 25.4 mi \u00b7 County Road 427"
   },
   {
    "county": "Gillespie",
@@ -1385,7 +1389,7 @@
    },
    "h1": "575 acres \u00b7 Gillespie County",
    "road_in": "nearest mapped public road Feller-Hahn Rd (county road), 0.5 mi from the centroid; US 87 1.9 mi away",
-   "power": "Pedernales Electric Coop, Inc or Central Texas Elec Coop, Inc (retail service territory; dual-certificated ground; a line and capacity to confirm with the provider)",
+   "power": "Pedernales Electric Cooperative, Inc. or Central Texas Electric Cooperative, Inc. (retail service territory; dual-certificated ground; a line and capacity to confirm with the provider)",
    "towns": "Fredericksburg 4.0 mi; San Antonio 33.7 mi (straight-line)",
    "facts": [
     [
@@ -1398,7 +1402,7 @@
     ],
     [
      "Power",
-     "Pedernales Electric Coop, Inc or Central Texas Elec Coop, Inc (retail service territory; dual-certificated ground; a line and capacity to confirm with the provider)"
+     "Pedernales Electric Cooperative, Inc. or Central Texas Electric Cooperative, Inc. (retail service territory; dual-certificated ground; a line and capacity to confirm with the provider)"
     ],
     [
      "Flood",
@@ -1432,11 +1436,12 @@
    "sewer_fact": "no certificated provider",
    "fine": "Acreage from the appraisal roll; flood, grade, easements and frontage measured by Acre on the district's mapped outline (FEMA NFHL, USGS 3DEP, RRC and HIFLD lines, TxDOT and OpenStreetMap roads); service areas from the PUC's CCN map; oil and gas wells, laterals and pipelines from the Railroad Commission; water wells from TWDB drillers' reports. Estimates, not a survey, a flood study or a title search.",
    "water_short": "none certificated",
-   "power_short": "Pedernales Electric Coop, Inc or Central Texas Elec Coop, Inc",
+   "power_short": "Pedernales Electric or Central Texas Electric",
    "wells_short": "153 within 2 mi",
    "sewer_short": "none certificated",
    "flood_short": "0%",
-   "net_short": "504 ac"
+   "net_short": "504 ac",
+   "table_label": "Fredericksburg 4.0 mi \u00b7 Feller-Hahn Rd"
   },
   {
    "county": "Kendall",
@@ -1670,7 +1675,7 @@
    },
    "h1": "585 acres \u00b7 Kendall County",
    "road_in": "nearest mapped public road RM 474 (ranch road), 0.7 mi from the centroid; SH 46 8.7 mi away",
-   "power": "Bandera Electric Coop, Inc or Pedernales Electric Coop, Inc (retail service territory; dual-certificated ground; a line and capacity to confirm with the provider)",
+   "power": "Bandera Electric Cooperative, Inc. or Pedernales Electric Cooperative, Inc. (retail service territory; dual-certificated ground; a line and capacity to confirm with the provider)",
    "towns": "Boerne 9.7 mi; San Antonio 14.4 mi (straight-line)",
    "facts": [
     [
@@ -1683,7 +1688,7 @@
     ],
     [
      "Power",
-     "Bandera Electric Coop, Inc or Pedernales Electric Coop, Inc (retail service territory; dual-certificated ground; a line and capacity to confirm with the provider)"
+     "Bandera Electric Cooperative, Inc. or Pedernales Electric Cooperative, Inc. (retail service territory; dual-certificated ground; a line and capacity to confirm with the provider)"
     ],
     [
      "Flood",
@@ -1717,11 +1722,12 @@
    "sewer_fact": "no certificated provider",
    "fine": "Acreage from the appraisal roll; flood, grade, easements and frontage measured by Acre on the district's mapped outline (FEMA NFHL, USGS 3DEP, RRC and HIFLD lines, TxDOT and OpenStreetMap roads); service areas from the PUC's CCN map; oil and gas wells, laterals and pipelines from the Railroad Commission; water wells from TWDB drillers' reports. Estimates, not a survey, a flood study or a title search.",
    "water_short": "none certificated",
-   "power_short": "Bandera Electric Coop, Inc or Pedernales Electric Coop, Inc",
+   "power_short": "Bandera Electric or Pedernales Electric",
    "wells_short": "30 within 2 mi",
    "sewer_short": "none certificated",
    "flood_short": "4%",
-   "net_short": "491 ac"
+   "net_short": "491 ac",
+   "table_label": "Boerne 9.7 mi \u00b7 RM 474"
   },
   {
    "county": "Kerr",
@@ -1976,7 +1982,7 @@
    },
    "h1": "511 acres \u00b7 Kerr County",
    "road_in": "nearest mapped public road Robertson Rd (county road), 0.4 mi from the centroid; SH 16 0.7 mi away",
-   "power": "Bandera Electric Coop, Inc or Pedernales Electric Coop, Inc (retail service territory; dual-certificated ground; a line and capacity to confirm with the provider)",
+   "power": "Bandera Electric Cooperative, Inc. or Pedernales Electric Cooperative, Inc. (retail service territory; dual-certificated ground; a line and capacity to confirm with the provider)",
    "towns": "Kerrville 0.7 mi; San Antonio 35.0 mi (straight-line)",
    "facts": [
     [
@@ -1989,7 +1995,7 @@
     ],
     [
      "Power",
-     "Bandera Electric Coop, Inc or Pedernales Electric Coop, Inc (retail service territory; dual-certificated ground; a line and capacity to confirm with the provider)"
+     "Bandera Electric Cooperative, Inc. or Pedernales Electric Cooperative, Inc. (retail service territory; dual-certificated ground; a line and capacity to confirm with the provider)"
     ],
     [
      "Flood",
@@ -2005,7 +2011,7 @@
     ],
     [
      "The road in",
-     "1,010 ft of boundary beside County Road 0918 (a county road); 966 ft of boundary beside Whisper Valley Rd (a county road); 103 ft of boundary beside Robertson Rd (a county road); 96 ft of boundary beside Valley Ridge Dr (a county road) (frontage, not legal access); nearest mapped public road Robertson Rd (county road), 0.4 mi from the centroid; SH 16 0.7 mi away"
+     "1,010 ft of boundary beside County Road 918 (a county road); 966 ft of boundary beside Whisper Valley Rd (a county road); 103 ft of boundary beside Robertson Rd (a county road); 96 ft of boundary beside Valley Ridge Dr (a county road) (frontage, not legal access); nearest mapped public road Robertson Rd (county road), 0.4 mi from the centroid; SH 16 0.7 mi away"
     ],
     [
      "Oil and gas (RRC)",
@@ -2023,11 +2029,12 @@
    "sewer_fact": "no certificated provider",
    "fine": "Acreage from the appraisal roll; flood, grade, easements and frontage measured by Acre on the district's mapped outline (FEMA NFHL, USGS 3DEP, RRC and HIFLD lines, TxDOT and OpenStreetMap roads); service areas from the PUC's CCN map; oil and gas wells, laterals and pipelines from the Railroad Commission; water wells from TWDB drillers' reports. Estimates, not a survey, a flood study or a title search.",
    "water_short": "City of Kerrville",
-   "power_short": "Bandera Electric Coop, Inc or Pedernales Electric Coop, Inc",
+   "power_short": "Bandera Electric or Pedernales Electric",
    "wells_short": "88 within 2 mi",
    "sewer_short": "none certificated",
    "flood_short": "0%",
-   "net_short": "327 ac"
+   "net_short": "327 ac",
+   "table_label": "Kerrville 0.7 mi \u00b7 County Road 918"
   },
   {
    "county": "Bandera",
@@ -2258,7 +2265,7 @@
    },
    "h1": "627 acres \u00b7 Bandera County",
    "road_in": "nearest mapped public road Comanche Path (county road), 0.5 mi from the centroid; SH 16 3.1 mi away",
-   "power": "Bandera Electric Coop, Inc (retail service territory; a line and capacity to confirm with the provider)",
+   "power": "Bandera Electric Cooperative, Inc. (retail service territory; a line and capacity to confirm with the provider)",
    "towns": "San Antonio 13.5 mi (straight-line)",
    "facts": [
     [
@@ -2271,7 +2278,7 @@
     ],
     [
      "Power",
-     "Bandera Electric Coop, Inc (retail service territory; a line and capacity to confirm with the provider)"
+     "Bandera Electric Cooperative, Inc. (retail service territory; a line and capacity to confirm with the provider)"
     ],
     [
      "Flood",
@@ -2305,11 +2312,12 @@
    "sewer_fact": "no certificated provider",
    "fine": "Acreage from the appraisal roll; flood, grade, easements and frontage measured by Acre on the district's mapped outline (FEMA NFHL, USGS 3DEP, RRC and HIFLD lines, TxDOT and OpenStreetMap roads); service areas from the PUC's CCN map; oil and gas wells, laterals and pipelines from the Railroad Commission; water wells from TWDB drillers' reports. Estimates, not a survey, a flood study or a title search.",
    "water_short": "none certificated",
-   "power_short": "Bandera Electric Coop, Inc",
+   "power_short": "Bandera Electric",
    "wells_short": "192 within 2 mi",
    "sewer_short": "none certificated",
    "flood_short": "2%",
-   "net_short": "558 ac"
+   "net_short": "558 ac",
+   "table_label": "San Antonio 13.5 mi \u00b7 English Crossing Rd"
   }
  ]
 }

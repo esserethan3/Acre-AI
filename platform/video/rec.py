@@ -42,7 +42,7 @@ INIT = r"""
   #__card .fine{font-size:15px;color:#8fa4ad;margin-top:24px;letter-spacing:.02em;max-width:1300px}
   #__card .flow{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 4px}#__card .flow span{font-size:17px;color:#dfe9ec;border:1px solid #35535d;border-radius:20px;padding:6px 14px;background:rgba(255,255,255,.03)}
   #__card .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:8px 0 6px;max-width:1460px}
-  #__card .col{border-top:3px solid #3fb37f;padding-top:12px}#__card .col.u{border-top-color:#e3a21a}#__card .col.n{border-top-color:#6fb3bf}
+  #__card .col{border-top:3px solid #3fb37f;padding-top:12px}#__card .col.u{border-top-color:#e3a21a}#__card .col.n{border-top-color:#6fb3bf}#__card .col.t{border-top-color:#6fb3bf}
   #__card .col b{display:block;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:#fff;margin-bottom:8px}
   #__card .col li{font-size:17.5px;color:#c9d6db;margin:0 0 7px;line-height:1.38}#__card .col ul{margin:0;padding-left:20px}
   #__card.sample{background:radial-gradient(120% 120% at 20% 10%,#3a1916 0%,#1a0d0c 60%,#120908 100%)}#__card.sample .rule{background:#e0574c}#__card.sample .k span{color:#ff8a80}

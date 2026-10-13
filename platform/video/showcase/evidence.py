@@ -6,7 +6,9 @@ them says how the tracts were chosen and what the film does not claim.
 import json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-D = json.load(open(os.path.join(HERE, "properties.json")))
+FILM = os.environ.get("ACRE_FILM_DIR", HERE)
+D = json.load(open(os.path.join(FILM, "properties.json")))
+SELECTION = open(os.path.join(FILM, "evidence_selection.md")).read().rstrip().splitlines()   # how this film's tracts were chosen
 P = D["properties"]
 
 
@@ -18,24 +20,8 @@ def main():
           f"{D.get('generated', '')} and written to `properties.json`; the cards, the end table and this note are built",
           "from that file. The index snapshot is `cad_local/index` (92,026 parcels in 252 counties, model dsl-2 of",
           "2026-10-08 behind the screen); no score or ranking is shown in the film.", "",
-          "## 1. How the tracts were chosen", "",
-          "1. The statewide ask \"Texas, 500 acres or larger, develop and sell lots, show me the best\" was run on",
-          "   2026-10-13: 92,026 tracts analysed, 71,745 meet the hard requirements and pass the eligibility gates,",
-          "   and the portal returned its 300 highest-ranked.",
-          "2. Each of the 300 was assigned to its nearest metro (straight-line distance to the city centre).",
-          "3. In each of eight markets the highest-ranked tract was taken, with two judgment calls:",
-          "   - **Dallas.** The screen's first tract statewide (Dallas 65003826510010000, 551 acres, Sunnyvale) is",
-          "     left out: 32% of it lies in the 1% floodplain and 22% in a regulatory floodway. The south and east",
-          "     Dallas tracts shown (Ellis, Hunt) are the next in their markets.",
-          "   - **Houston.** The first Houston-area tract (Chambers 00022-07000-00000-220101, 740 acres) has 10% in",
-          "     the floodplain, a floodway, and eight pipeline crossings taking 24 acres. The tract shown (Chambers",
-          "     00023-00000-00800-350001) is the next with no floodplain; it carries four crossings taking 6 acres.",
-          "   - **Fort Worth.** The first Fort Worth tract (Tarrant A 4-3, 587 acres) carries an access penalty on its",
-          "     record (the nearest mapped public road is 1,129 m from its centroid); the one shown (Tarrant A 4-7B02)",
-          "     is the next, with measured frontage.",
-          "4. The ranking decided the order of consideration only. The film presents the tracts in a geographic",
-          "   order and never states a score, a rank or the model's name.", "",
-          "## 2. The eight tracts", "",
+          "## 1. How the tracts were chosen", ""] + SELECTION + ["",
+          "## 2. The tracts", "",
           "| # | Tract | Market | Roll acres | Outline acres | Jurisdiction | Water CCN | Sewer CCN | 1% floodplain | Floodway | Over 15% | Easements | Developable (est.) | Frontage |",
           "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for i, p in enumerate(P, 1):

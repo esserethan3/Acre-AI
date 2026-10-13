@@ -6,15 +6,22 @@ actions record.py performs for every tract, with the result each one showed read
 import json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-NARR = json.load(open(os.path.join(HERE, "narration.json")))
+FILM = os.environ.get("ACRE_FILM_DIR", HERE)
+NARR = json.load(open(os.path.join(FILM, "narration.json")))
 SCN = {s["id"]: s for s in NARR["scenes"]}
-PROPS = json.load(open(os.path.join(HERE, "properties.json")))["properties"]
+PROPS = json.load(open(os.path.join(FILM, "properties.json")))["properties"]
 
 
 def shots(sid):
     if sid == "intro":
         return [("Title card", "The film's flow: where it is, how big, who serves it, flood and ground, access, what to verify. The recording date and speed are disclosed; no score or ranking is shown"),
                 ("Scope card", "92,026 tracts of 500+ acres in 252 counties; the eligibility gates; one tract per market; the two judgment calls")]
+    if sid == "records":
+        return [("Card: what the clerk's official public records will add", "deeds and the chain of title, mineral and water reservations, easements and access, liens and releases, plats and covenants; leads from recent filings"),
+                ("Midland Section 13 documents tab → 'Show the sample instrument set'", "The portal's own sample banner; 14 fictitious, watermarked instruments with match labels (no clerk index is loaded yet)"),
+                ("Analysis tab; highlight the flag", "Minerals reserved in the 1974 deed (#1): 1/2 of the oil, gas and other minerals"),
+                ("Runsheet tab", "Every instrument with its effect on title and the team's notes; exports to Excel"),
+                ("Card: where that stands", "251 of 254 county clerks asked; 199 replied; 148 quoted; the first county copies on their way")]
     if sid == "close":
         return [("End card", "The eight tracts in one table: county and account, market, acres, water and sewer service areas, 1% floodplain share, developable estimate; what to verify; data credits")]
     if sid.startswith("p"):

@@ -1,16 +1,19 @@
-"""Write properties.json for the showcase from the running portal: python3 build_facts.py [portal url]
+"""Write properties.json for a showcase film from the running portal: python3 build_facts.py [portal url]
 
 Each tract's card, the end table and the evidence note are built from these figures, read from the portal's own
-site payload, its parcel geometry measured on the district outline, and its water desk. The tracts and their
-market labels are the list below; the figures are never typed by hand.
+site payload, its parcel geometry measured on the district outline, its water desk and its land-records page,
+plus the index row (nearest road, highway, town, provider, wells). The film's folder (ACRE_FILM_DIR, default this
+one) holds tracts.json: county, account, market label and the "where" sentence; the figures are never typed by hand.
 """
 import json, os, re, sys, urllib.parse, urllib.request, http.cookiejar
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+FILM = os.environ.get("ACRE_FILM_DIR", HERE)
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 B = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8320"
 QS = "use=residential&load_mw=10&water_afy=800&acres_min=500&acres_max=3000&strategy=develop_and_sell_lots"
 # county, account, market label, the "where" sentence (its figures are checked against the payload below)
-TRACTS = [
+_TRACTS = [
     ("Denton", "A0972A-000-0008-0000", "Fort Worth, north", "Inside Fort Worth's city limits in Denton County, on the city's northern edge."),
     ("Tarrant", "A 4-7B02", "Fort Worth", "Inside Fort Worth's city limits in Tarrant County."),
     ("Ellis", "72.0061.000.007.00.105", "Dallas, south", "Inside the city limits of Red Oak in Ellis County, on the southern edge of the Dallas metro."),
@@ -20,6 +23,21 @@ TRACTS = [
     ("Comal", "780802000100", "Hill Country", "Unincorporated Comal County, outside every city's extraterritorial jurisdiction, in the hills north of San Antonio."),
     ("Chambers", "00023-00000-00800-350001", "Houston, east", "Unincorporated Chambers County inside Baytown's extraterritorial jurisdiction, east of Houston."),
 ]
+TRACTS = [tuple(t) for t in json.load(open(os.path.join(FILM, "tracts.json")))] if os.path.exists(os.path.join(FILM, "tracts.json")) else _TRACTS
+
+
+def index_row(county, apn):
+    """The tract's own row in the search index: the facts the site payload does not carry forward."""
+    try:
+        import pyarrow.parquet as pq
+        t = pq.read_table(os.path.join(ROOT, "cad_local", "index", f"{county}.parquet"))
+        want = [c for c in ("parcel.nearest_road", "parcel.nearest_road_sys", "parcel.nearest_road_m", "parcel.highway_name", "parcel.highway_m", "parcel.city_50k", "parcel.city_50k_m",
+                            "parcel.town_5k", "parcel.town_5k_m", "parcel.electric_utility", "parcel.electric_utility_type", "parcel.grid_line_kv", "parcel.grid_line_m", "parcel.gcd",
+                            "parcel.major_aquifer", "parcel.minor_aquifer", "parcel.area_supply_well_count", "parcel.area_well_median_depth_ft", "parcel.dem_slope_pct", "parcel.dem_slope_p90_pct") if c in t.column_names]
+        rows = t.filter(__import__("pyarrow").compute.equal(t["apn"], apn)).select(want).to_pylist()
+        return {k.replace("parcel.", ""): v for k, v in (rows[0] if rows else {}).items()}
+    except Exception as ex:                                       # noqa: BLE001 - the index is optional for the film
+        return {"error": str(ex)[:120]}
 
 cj = http.cookiejar.CookieJar(); op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cj))
 
@@ -81,7 +99,8 @@ def build(county, apn, market, where):
            "sfha_fraction": ov.get("sfha_fraction"), "floodway_fraction": ov.get("floodway_fraction"),
            "slope_pct": ov.get("slope_pct"), "land_value": ov.get("land_value"), "employment": emp, "septic": septic,
            "wells": {k: ws.get(k) for k in ("supply_wells", "on_tract", "median_depth_ft", "median_level_ft", "median_yield_gpm", "with_yield", "first_year", "last_year")},
-           "water_radius_mi": water.get("radius_mi"), "unknown": unknown, "survey": recs.get("survey_label"), "rrc": recs.get("wells") or {}, "net_developable_dsl": dsl["acreage"].get("net_developable_acres"), "net_basis_dsl": dsl["acreage"].get("net_basis"),
+           "water_radius_mi": water.get("radius_mi"), "unknown": unknown, "survey": recs.get("survey_label"), "rrc": recs.get("wells") or {}, "index": index_row(county, apn),
+           "card_road": site.get("card", {}).get("road_access"), "card_highway": site.get("card", {}).get("highway_access"), "net_developable_dsl": dsl["acreage"].get("net_developable_acres"), "net_basis_dsl": dsl["acreage"].get("net_basis"),
            "geometry": g, "geometry_facts": gf, "geometry_net": net, "geometry_source": geom.get("source"), "geometry_why": geom.get("why"),
            "facts_list": site.get("facts"), "drivers": {k: v.get("drivers") for k, v in comps.items()}, "penalties": {k: v.get("penalties") for k, v in comps.items()}}
     return out
@@ -135,7 +154,7 @@ def present(p):
 def main():
     call("/api/login", {"email": os.environ.get("ACRE_DEMO_EMAIL", "demo@acreai.com"), "password": os.environ.get("ACRE_DEMO_PASSWORD", "demo-pass-123")})
     props = [present(build(*t)) for t in TRACTS]
-    json.dump({"generated_from": B, "generated": __import__("datetime").date.today().isoformat(), "properties": props}, open(os.path.join(HERE, "properties.json"), "w"), indent=1)
+    json.dump({"generated_from": B, "generated": __import__("datetime").date.today().isoformat(), "properties": props}, open(os.path.join(FILM, "properties.json"), "w"), indent=1)
     for p in props:
         print(f"\n== {p['county']} {p['apn']} · {p['acres']:.0f} ac · {p['jurisdiction']} · water {p['water_ccn']} ({p['water_pct']}) · sewer {p['sewer_ccn']} ({p['sewer_pct']})")
         print("   sfha", p["sfha_fraction"], "floodway", p["floodway_fraction"], "slope", p["slope_pct"], "| emp:", p["employment"][:140])

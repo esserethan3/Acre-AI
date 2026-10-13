@@ -29,9 +29,10 @@ SLOW = float(os.environ.get("ACRE_SLOW", "2.0"))
 W_CSS, H_CSS, DPR = 1707, 860, 1.5
 CHROME_PAD = int(os.environ.get("ACRE_CHROME_PAD", "87"))
 STRAT_QS = "use=residential&load_mw=10&water_afy=800&acres_min=500&acres_max=3000&strategy=develop_and_sell_lots"
-NARR = json.load(open(os.path.join(HERE, "narration.json")))
+FILM = os.environ.get("ACRE_FILM_DIR", HERE)                          # the film's folder: narration.json, properties.json
+NARR = json.load(open(os.path.join(FILM, "narration.json")))
 SCN = {s["id"]: s for s in NARR["scenes"]}
-PROPS = json.load(open(os.path.join(HERE, "properties.json")))["properties"]
+PROPS = json.load(open(os.path.join(FILM, "properties.json")))["properties"]
 DUR = {(d["scene"], d["i"]): d["dur"] for d in json.load(open(os.path.join(AUDIO, "durations.json")))}
 rec.configure(OUT=OUT, DRY=DRY, FROM=FROM, ONLY=ONLY, B=B, SLOW=SLOW, W_CSS=W_CSS, H_CSS=H_CSS, DPR=DPR, DUR=DUR, SCN=SCN, NCH=len(PROPS),
               LEAD=0.6, GAP=0.42, TAIL=0.5, LEAD_SEC=3.8)
@@ -39,10 +40,12 @@ rec.configure(OUT=OUT, DRY=DRY, FROM=FROM, ONLY=ONLY, B=B, SLOW=SLOW, W_CSS=W_CS
 FINE = ("Recorded live in the Acre AI portal on 13 October 2026. Every tract passed Acre's eligibility screen for a develop-and-sell-lots program. "
         "No score or ranking is shown: the portal's score line was taken off the land-records header for the recording, and the site page's score block is kept out of view; nothing else was changed. "
         "Portal responses play at twice their real speed. Not an appraisal, a feasibility study, a title opinion or an approval.")
-TITLE = f"""<div class="k">ACRE <span>AI</span></div><div class="rule" style="margin-top:26px"></div>
-<h1>The best large tracts for development in Texas, market by market</h1>
-<div class="flow"><span>Where it is</span><span>How big</span><span>Who serves it</span><span>Flood and ground</span><span>Access</span><span>What to verify</span></div>
-<div class="fine">{FINE}</div>"""
+_TC = NARR.get("title_card") or {}
+TITLE = (f"""<div class="k">ACRE <span>AI</span></div><div class="rule" style="margin-top:26px"></div>
+<h1>{html.escape(_TC.get("h1", "The best large tracts for development in Texas, market by market"))}</h1>
+<div class="flow">{"".join(f"<span>{html.escape(x)}</span>" for x in _TC.get("flow", ["Where it is", "How big", "Who serves it", "Flood and ground", "Access", "What to verify"]))}</div>
+<div class="fine">{html.escape(_TC.get("fine", FINE))}</div>""")
+M = ("Midland", "00004110.013.1000")                                  # the labelled sample instrument set lives on this real section
 SCOPE = NARR.get("scope_card", "")
 NO_SCORE = "document.querySelectorAll('.rec-head .sub').forEach(e => { e.innerHTML = e.innerHTML.replace(/ · develop-and-sell-lots score <b>[^<]*<\\/b>/, ''); })"
 CARD_CSS = ("<style>#__card table.sx{border-collapse:collapse;margin:10px 0 6px;max-width:1560px;font-size:16.5px}#__card table.sx th{font:700 12.5px/1 'IBM Plex Mono',monospace;letter-spacing:.12em;color:#ffb648;text-align:left;padding:0 18px 10px 0;text-transform:uppercase}"
@@ -206,6 +209,47 @@ async def main():
             return choreo
         for i, p in enumerate(PROPS, 1):
             await r.scene(f"p{i}", tract(i, p))
+
+        # ================================================================== what the clerk's records will add (the labelled sample shows the desk)
+        async def records(cue):
+            await r.unhl()
+            await show_card(NARR.get("records_card", ""))
+            await zz(0.9)
+            await r.shot("records_card")
+            await cue(0, 0.0)
+            await E(f"location.hash = '#/records/tract/{M[0]}/{M[1]}/documents'")
+            await r.wait("#rcSampleOn", 600); await zz(0.5)
+            await cue(1, 0.0)
+            await E("window.__rec.card(null); document.getElementById('__card').className = ''"); await zz(0.8)
+            await r.click("document.getElementById('rcSampleOn')", 0.5, 0.5, 900)
+            await r.wait("#rdTable table", 600); await zz(0.6)
+            await pin("document.querySelector('.rec-sample')")
+            await r.hl("document.querySelector('.rec-sample')", 5)
+            await r.shot("sample_on")
+            await cue(1, 7.0)
+            await r.hl("document.getElementById('rdTable')", 4)
+            await r.point("document.querySelector('#rdTable tbody tr td:nth-child(3)')", 0.4, 0.5, 900)
+            await cue(2, 0.0)
+            await r.click("[...document.querySelectorAll('.rec-tabs a')].find(a => a.textContent.trim().startsWith('Analysis'))", 0.5, 0.5, 900)
+            await r.wait("#anFlags", 600); await zz(0.6)
+            await r.scroll_el("document.getElementById('anFlags')", 80, 1100)
+            await r.hl("window.__rec.find('#anFlags .rec-flag', 'Minerals reserved')", 4)
+            await r.point("window.__rec.find('#anFlags .rec-flag', 'Minerals reserved')", 0.3, 0.3, 900)
+            await r.shot("flag")
+            await cue(3, 0.0)
+            await r.scroll_top(700)
+            await r.click("[...document.querySelectorAll('.rec-tabs a')].find(a => a.textContent.trim().startsWith('Runsheet'))", 0.5, 0.5, 900)
+            await r.wait("#rsCard .rec-note", 600); await zz(0.6)
+            await r.hl("document.getElementById('rsCard')", 4)
+            await r.shot("runsheet")
+            await cue(4, 0.0)
+            await r.unhl()
+            await show_card(NARR.get("records_status_card", ""))
+            await zz(0.9)
+            await r.shot("records_status")
+            await cue(4, 2.0)
+        if "records" in SCN:
+            await r.scene("records", records)
 
         # ================================================================== side by side
         async def close(cue):

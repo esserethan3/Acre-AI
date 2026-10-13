@@ -8,7 +8,7 @@ layer drivetime_bulk.py routes on:
     python3 platform/bulk/build_roads_osm.py --all --pbf data/osm/texas-latest.osm.pbf   # one pass over a state extract
 
     data/osm/roads/<fips>.json.gz     nodes (id -> lon, lat) and edges
-                                      (u, v, metres, seconds, one-way) for every
+                                      (u, v, metres, seconds, one-way, name) for every
                                       drivable way in the county's box padded by
                                       PAD_KM, so a route may leave the county
     data/osm/roads.meta.json          provenance: the Overpass mirror, the date,
@@ -116,7 +116,7 @@ def tiles(bbox: tuple) -> list:
 
 
 def build_graph(ways: list) -> dict:
-    """OSM ways -> nodes {id: [lon, lat]} and edges [u, v, metres, seconds, oneway]."""
+    """OSM ways -> nodes {id: [lon, lat]} and edges [u, v, metres, seconds, oneway, name]."""
     nodes, edges, seen = {}, [], set()
     for w in ways:
         tags = w.get("tags") or {}
@@ -126,6 +126,7 @@ def build_graph(ways: list) -> dict:
         if len(ids) != len(geom) or len(ids) < 2:
             continue
         v = speed_mps(tags)
+        name = (tags.get("name") or tags.get("ref") or "").strip()[:60]     # the way's name, so frontage can say which road
         oneway = 1 if tags.get("oneway") in ("yes", "1", "true") or tags.get("junction") == "roundabout" else (-1 if tags.get("oneway") == "-1" else 0)
         for i in range(len(ids) - 1):
             a, b = ids[i], ids[i + 1]
@@ -139,7 +140,7 @@ def build_graph(ways: list) -> dict:
             if key in seen:
                 continue
             seen.add(key)
-            edges.append([a, b, round(m, 1), round(m / v, 1), 1 if oneway else 0])
+            edges.append([a, b, round(m, 1), round(m / v, 1), 1 if oneway else 0, name])
     return {"nodes": nodes, "edges": edges}
 
 

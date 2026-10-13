@@ -227,8 +227,8 @@ def pipelines(bb: tuple) -> list[tuple[dict, list]] | None:
 def road_lines(county: str, bb: tuple, cad_dir: str | None = None) -> list[tuple[str, str, list]] | None:
     """(system, name, path) for the mapped roads touching the box: the TxDOT
     state system from the highway pass's cache, then OpenStreetMap's drivable
-    ways from the drive-time extract as "local road". None when neither is on
-    this host."""
+    ways from the drive-time extract, by name where the way has one and as
+    "local road" where it does not. None when neither is on this host."""
     cad_dir = cad_dir or os.path.join(ROOT, "cad_local")
     xmin, ymin, xmax, ymax = bb
     out = []
@@ -260,7 +260,7 @@ def road_lines(county: str, bb: tuple, cad_dir: str | None = None) -> list[tuple
             if not a or not b:
                 continue
             if (xmin <= a[0] <= xmax and ymin <= a[1] <= ymax) or (xmin <= b[0] <= xmax and ymin <= b[1] <= ymax):
-                out.append(("OSM", "local road", [a, b]))
+                out.append(("OSM", (e[5] if len(e) > 5 and e[5] else "") or "local road", [a, b]))   # a named way is reported by name
     return out if found else None
 
 
@@ -427,7 +427,7 @@ def analyse(rings: list, lon0: float, lat0: float, *, flood, wetlands, slope, li
             ln = _apply(LineString(path), fwd)
             if ln.distance(parcel) > ROAD_NEAR_M * 2:
                 continue
-            (osm if sysname == "OSM" else named).append((sysname, name, ln))
+            (osm if sysname == "OSM" and name == "local road" else named).append((sysname, name, ln))   # named OSM ways count as named roads
         by_name: dict = {}
         named_union = unary_union([ln for _, _, ln in named]) if named else None
         segs: dict = {}

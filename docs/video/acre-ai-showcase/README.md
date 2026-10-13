@@ -10,7 +10,7 @@ of consideration (see the evidence note); the film presents the tracts in a geog
 order and states only measured facts.
 
 Every capability shown is a real interaction with the running portal, recorded live at
-2560×1440. The film carries burned-in captions, a soft caption track and MP4
+2560×1440 (12:17). The film carries burned-in captions, a soft caption track and MP4
 chapters, one per tract.
 
 | File | What it is |
@@ -27,18 +27,18 @@ made from it for review.
 | # | Chapter | Market | What the chapter shows |
 |---|---|---|---|
 | — | The screen (0:00) | — | Title card; what was screened (92,026 tracts in 252 counties) and what "suitable" means |
-| 1 | Denton County · 551 acres | Fort Worth, north | Inside the city limits; City of Fort Worth water; outside the floodplain; a 24-inch gas line |
-| 2 | Tarrant County · 689 acres | Fort Worth | Inside the city limits; City of Fort Worth water (57%); 4% floodplain; frontage on a mapped road |
-| 3 | Ellis County · 749 acres | Dallas, south | Inside Red Oak; Rockett SUD water; 1% floodplain; no pipelines |
-| 4 | Hunt County · 872 acres | Dallas, east | Unincorporated, no zoning; Caddo Basin SUD water; Greenville sewer; 2% floodplain |
-| 5 | Bexar County · 892 acres | San Antonio | Inside the city limits; SAWS water and sewer; 6% floodplain |
-| 6 | Travis County · 1,012 acres | Austin | Inside Austin's ETJ; Creedmoor-Maha water; Austin sewer; 9% floodplain; SH 45 frontage |
-| 7 | Comal County · 1,515 acres | Hill Country | Unincorporated; SJWTX water; no sewer certificate; 6% floodplain; SH 46 frontage |
-| 8 | Chambers County · 1,017 acres | Houston, east | Inside Baytown's ETJ; Baytown Area Water Authority water; Gulf Coast Authority sewer; outside the floodplain |
-| — | Eight tracts, side by side | — | The end card: the table, what to verify on every tract, the data credits |
+| 1 | Denton County · 551 acres (0:55) | Fort Worth, north | Inside the city limits; City of Fort Worth water; outside the floodplain; Barnett Shale ground with 18 wells on the tract |
+| 2 | Tarrant County · 689 acres (2:20) | Fort Worth | Inside the city limits; City of Fort Worth water (57%); 4% floodplain; 15 wells on the tract; frontage on a mapped road |
+| 3 | Ellis County · 749 acres (3:41) | Dallas, south | Inside Red Oak; Rockett SUD water; 1% floodplain; no pipelines |
+| 4 | Hunt County · 872 acres (4:54) | Dallas, east | Unincorporated, no zoning; Caddo Basin SUD water; Greenville sewer; 2% floodplain |
+| 5 | Bexar County · 892 acres (6:10) | San Antonio | Inside the city limits; SAWS water and sewer; 6% floodplain |
+| 6 | Travis County · 1,012 acres (7:20) | Austin | Inside Austin's ETJ; Creedmoor-Maha water; Austin sewer; 9% floodplain; SH 45 frontage |
+| 7 | Comal County · 1,515 acres (8:39) | Hill Country | Unincorporated; SJWTX water; no sewer certificate; 6% floodplain; SH 46 frontage |
+| 8 | Chambers County · 1,017 acres (10:13) | Houston, east | Inside Baytown's ETJ; Baytown Area Water Authority water; Gulf Coast Authority sewer; outside the floodplain |
+| — | Eight tracts, side by side (11:31) | — | The end card: the table, what to verify on every tract, the data credits |
 
 Each tract's chapter follows the same five shots: the fact card; the land-records map with
-the district's outline in its survey and the Railroad Commission's pipelines; the aerial;
+the district's outline in its survey and the Railroad Commission's wells, laterals and pipelines; the aerial;
 the parcel geometry measured on the outline (floodplain, floodway, grade, easements, net
 developable acres, frontage); and the water desk (service areas, wells).
 

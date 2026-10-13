@@ -3,7 +3,20 @@
  "speed": 1.05,
  "title": "Acre AI: the best large tracts for development in Texas, market by market",
  "chapters": 8,
- "order": {"main": ["intro", "p1", "p2", "p3", "p4", "p5", "p6", "p7", "p8", "close"]},
+ "order": {
+  "main": [
+   "intro",
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5",
+   "p6",
+   "p7",
+   "p8",
+   "close"
+  ]
+ },
  "scope_card": "<div class=\"k\">ACRE <span>AI</span></div><div class=\"rule\" style=\"margin-top:26px\"></div><h1>What was screened</h1><p><b style=\"color:#fff\">92,026 tracts</b> of 500 acres or more, in 252 of Texas's 254 counties (TxGIO StratMap Land Parcels 2026).</p><p><b style=\"color:#fff\">Suitable</b> means the tract passed Acre's eligibility gates for a develop-and-sell-lots program: 500 acres or more; not public or protected land held in fee; and not held by an owner who does not sell land for development, such as a railroad, a utility or pipeline company, a waste, quarry, cement or chemical operator, a cemetery or church, a conservation trust, a school or an airport.</p><p><b style=\"color:#fff\">Shown:</b> for each of eight markets, the suitable tract Acre's screen reads as the strongest, with every figure measured on the appraisal district's own mapped outline. No score or ranking appears in this film.</p><div class=\"fine\">Two judgment calls, both in the evidence note: the screen's first tract near Dallas is left out because a third of it lies in the floodplain and a fifth in a regulatory floodway, and the first near Houston for its floodplain and pipeline crossings; the next suitable tract in each market is shown instead.</div>",
  "verify_line": "a will-serve letter and capacity from each provider · legal access · title, easements and the mineral estate · zoning or plat rules · wetlands and environmental condition",
  "credits": "Data: TxGIO StratMap Land Parcels 2026 · FEMA NFHL · USGS 3DEP · Railroad Commission of Texas (surveys, pipelines) · HIFLD · TxDOT and OpenStreetMap · PUC CCN · TWDB drillers' reports · USDA NAIP and SSURGO · Census LODES",
@@ -12,165 +25,330 @@
    "id": "intro",
    "part": "main",
    "band": "The screen",
-   "tag": ["LIVE · ACRE INDEX · PUBLIC DATA", true],
+   "tag": [
+    "LIVE · ACRE INDEX · PUBLIC DATA",
+    true
+   ],
    "lines": [
-    {"cap": "Acre AI, recorded live. The best large tracts for development in Texas, market by market, with no scores on screen: only what each tract is, who serves it, and what the ground allows.",
-     "say": "Acre AI, recorded live. The best large tracts for development in Texas, market by market, with no scores on screen. Only what each tract is, who serves it, and what the ground allows."},
-    {"cap": "Every tract passed Acre's eligibility screen for a lot-development program: 500 acres or more, not public or protected land, and not held by an owner who doesn't sell land for development: a railroad, a utility, a quarry, a church, a school.",
-     "say": "Every tract passed Acre's eligibility screen for a lot-development program. Five hundred acres or more, not public or protected land, and not held by an owner who doesn't sell land for development. A railroad, a utility, a quarry, a church, a school."},
-    {"cap": "Acre screened 92,026 tracts of 500 acres or more, in 252 of Texas's 254 counties.",
-     "say": "Acre screened ninety-two thousand and twenty-six tracts of five hundred acres or more, in two hundred fifty-two of Texas's two hundred fifty-four counties."},
-    {"cap": "What follows is one tract for each of eight markets: Fort Worth, north and west; Dallas, south and east; San Antonio; Austin; the Hill Country; and Houston's east side. Every figure is measured on the appraisal district's own outline.",
-     "say": "What follows is one tract for each of eight markets. Fort Worth, north and west. Dallas, south and east. San Antonio. Austin. The Hill Country. And Houston's east side. Every figure is measured on the appraisal district's own outline."}
+    {
+     "cap": "Acre AI, recorded live. The best large tracts for development in Texas, market by market, with no scores on screen: only what each tract is, who serves it, and what the ground allows.",
+     "say": "Acre AI, recorded live. The best large tracts for development in Texas, market by market, with no scores on screen. Only what each tract is, who serves it, and what the ground allows."
+    },
+    {
+     "cap": "Every tract passed Acre's eligibility screen for a lot-development program: 500 acres or more, not public or protected land, and not held by an owner who doesn't sell land for development: a railroad, a utility, a quarry, a church, a school.",
+     "say": "Every tract passed Acre's eligibility screen for a lot-development program. Five hundred acres or more, not public or protected land, and not held by an owner who doesn't sell land for development. A railroad, a utility, a quarry, a church, a school."
+    },
+    {
+     "cap": "Acre screened 92,026 tracts of 500 acres or more, in 252 of Texas's 254 counties.",
+     "say": "Acre screened ninety-two thousand and twenty-six tracts of five hundred acres or more, in two hundred fifty-two of Texas's two hundred fifty-four counties."
+    },
+    {
+     "cap": "What follows is one tract for each of eight markets: Fort Worth, north and west; Dallas, south and east; San Antonio; Austin; the Hill Country; and Houston's east side. Every figure is measured on the appraisal district's own outline.",
+     "say": "What follows is one tract for each of eight markets. Fort Worth, north and west. Dallas, south and east. San Antonio. Austin. The Hill Country. And Houston's east side. Every figure is measured on the appraisal district's own outline."
+    }
    ]
   },
   {
-   "id": "p1", "part": "main",
-   "chapter": [1, "Denton County · 551 acres", "Fort Worth, north: inside the city limits; City of Fort Worth water; outside the floodplain."],
-   "tag": ["LIVE · ACRE INDEX · PUBLIC DATA", true],
+   "id": "p1",
+   "part": "main",
+   "chapter": [
+    1,
+    "Denton County · 551 acres",
+    "Fort Worth, north: inside the city limits; City of Fort Worth water; outside the floodplain."
+   ],
+   "tag": [
+    "LIVE · ACRE INDEX · PUBLIC DATA",
+    true
+   ],
    "lines": [
-    {"cap": "Tract one: 551 acres in Denton County, inside Fort Worth's city limits on the city's northern edge. Downtown Fort Worth is about half an hour away, by Acre's straight-line estimate.",
-     "say": "Tract one. Five hundred fifty-one acres in Denton County, inside Fort Worth's city limits, on the city's northern edge. Downtown Fort Worth is about half an hour away, by Acre's straight-line estimate."},
-    {"cap": "On the land-records map, the district's outline sits in its original survey. A 24-inch natural-gas line crosses the tract, drawn where the Railroad Commission maps it.",
-     "say": "On the land-records map, the district's outline sits in its original survey. A twenty-four inch natural-gas line crosses the tract, drawn where the Railroad Commission maps it."},
-    {"cap": "On the 2022 aerial, the outline encloses 572 acres against 551 on the roll: open ground on the city's edge.",
-     "say": "On the twenty twenty-two aerial, the outline encloses five hundred seventy-two acres, against five hundred fifty-one on the roll. Open ground on the city's edge."},
-    {"cap": "Measured on that outline: none of it in the 1% floodplain, no floodway, and a mean grade under 2%. The pipeline easements take about 19 acres. About 552 acres are developable, as an estimate, nearly all of it in one piece.",
-     "say": "Measured on that outline. None of it in the one percent floodplain, no floodway, and a mean grade under two percent. The pipeline easements take about nineteen acres. About five hundred fifty-two acres are developable, as an estimate, nearly all of it in one piece."},
-    {"cap": "Who serves it: the City of Fort Worth's water certificate covers the whole tract. Sewer is the city's to extend; no certificate is on the map. Drillers' reports put 83 supply wells within two miles, one on the tract, at a median depth of 400 feet. Still to verify: a will-serve letter, capacity, legal access and the mineral estate.",
-     "say": "Who serves it? The City of Fort Worth's water certificate covers the whole tract. Sewer is the city's to extend. No certificate is on the map. Drillers' reports put eighty-three supply wells within two miles, one on the tract, at a median depth of four hundred feet. Still to verify. A will-serve letter, capacity, legal access, and the mineral estate."}
+    {
+     "cap": "Tract one: 551 acres in Denton County, inside Fort Worth's city limits on the city's northern edge. Downtown Fort Worth is about half an hour away, by Acre's straight-line estimate.",
+     "say": "Tract one. Five hundred fifty-one acres in Denton County, inside Fort Worth's city limits, on the city's northern edge. Downtown Fort Worth is about half an hour away, by Acre's straight-line estimate."
+    },
+    {
+     "cap": "On the land-records map, the district's outline sits in the Overton Survey, Abstract 972. This is Barnett Shale ground: the Railroad Commission maps 18 wells on the tract, 14 of them active, 17 horizontal laterals under it, and 46 pipeline segments crossing it. A lot plan here starts from the pads.",
+     "say": "On the land-records map, the district's outline sits in the Overton Survey, Abstract nine seventy-two. This is Barnett Shale ground. The Railroad Commission maps eighteen wells on the tract, fourteen of them active, seventeen horizontal laterals under it, and forty-six pipeline segments crossing it. A lot plan here starts from the pads."
+    },
+    {
+     "cap": "On the 2022 aerial, the outline encloses 572 acres against 551 on the roll: open ground on the city's edge.",
+     "say": "On the twenty twenty-two aerial, the outline encloses five hundred seventy-two acres, against five hundred fifty-one on the roll. Open ground on the city's edge."
+    },
+    {
+     "cap": "Measured on that outline: none of it in the 1% floodplain, no floodway, and a mean grade under 2%. The pipeline easements take about 19 acres. About 552 acres are developable, as an estimate, nearly all of it in one piece.",
+     "say": "Measured on that outline. None of it in the one percent floodplain, no floodway, and a mean grade under two percent. The pipeline easements take about nineteen acres. About five hundred fifty-two acres are developable, as an estimate, nearly all of it in one piece."
+    },
+    {
+     "cap": "Who serves it: the City of Fort Worth's water certificate covers the whole tract. Sewer is the city's to extend; no certificate is on the map. Drillers' reports put 83 supply wells within two miles, one on the tract, at a median depth of 400 feet. Still to verify: a will-serve letter, capacity, legal access and the mineral estate.",
+     "say": "Who serves it? The City of Fort Worth's water certificate covers the whole tract. Sewer is the city's to extend. No certificate is on the map. Drillers' reports put eighty-three supply wells within two miles, one on the tract, at a median depth of four hundred feet. Still to verify. A will-serve letter, capacity, legal access, and the mineral estate."
+    }
    ]
   },
   {
-   "id": "p2", "part": "main",
-   "chapter": [2, "Tarrant County · 689 acres", "Fort Worth: inside the city limits; City of Fort Worth water; 4% in the floodplain; frontage on a mapped road."],
-   "tag": ["LIVE · ACRE INDEX · PUBLIC DATA", true],
+   "id": "p2",
+   "part": "main",
+   "chapter": [
+    2,
+    "Tarrant County · 689 acres",
+    "Fort Worth: inside the city limits; City of Fort Worth water; 4% in the floodplain; frontage on a mapped road."
+   ],
+   "tag": [
+    "LIVE · ACRE INDEX · PUBLIC DATA",
+    true
+   ],
    "lines": [
-    {"cap": "Tract two: 689 acres in Tarrant County, inside Fort Worth's city limits, about half an hour from downtown by the same estimate.",
-     "say": "Tract two. Six hundred eighty-nine acres in Tarrant County, inside Fort Worth's city limits, about half an hour from downtown by the same estimate."},
-    {"cap": "The outline in its survey, with natural-gas lines crossing it; the longest runs nearly six thousand feet.",
-     "say": "The outline in its survey, with natural-gas lines crossing it. The longest runs nearly six thousand feet."},
-    {"cap": "On the aerial, 687 acres inside the outline, against 689 on the roll.",
-     "say": "On the aerial, six hundred eighty-seven acres inside the outline, against six hundred eighty-nine on the roll."},
-    {"cap": "Measured: 24 acres in the 1% floodplain, 4% of the tract, and no floodway. A mean grade of 3%, with one acre over 15. Pipeline easements take about 21 acres. About 641 acres are developable as an estimate, in seven pieces, the largest 411. And 593 feet of the boundary runs beside a mapped road: frontage, not legal access.",
-     "say": "Measured. Twenty-four acres in the one percent floodplain, four percent of the tract, and no floodway. A mean grade of three percent, with one acre over fifteen. Pipeline easements take about twenty-one acres. About six hundred forty-one acres are developable as an estimate, in seven pieces, the largest four hundred eleven. And five hundred ninety-three feet of the boundary runs beside a mapped road. Frontage, not legal access."},
-    {"cap": "Who serves it: the City of Fort Worth's water certificate covers 57% of the outline; the rest, inside the city, is the city's call. No sewer certificate is on the map. 95 supply wells are on record within two miles, two on the tract, at a median depth of 520 feet. To verify: will-serve, capacity, access and minerals.",
-     "say": "Who serves it? The City of Fort Worth's water certificate covers fifty-seven percent of the outline. The rest, inside the city, is the city's call. No sewer certificate is on the map. Ninety-five supply wells are on record within two miles, two on the tract, at a median depth of five hundred twenty feet. To verify. Will-serve, capacity, access, and minerals."}
+    {
+     "cap": "Tract two: 689 acres in Tarrant County, inside Fort Worth's city limits, about half an hour from downtown by the same estimate.",
+     "say": "Tract two. Six hundred eighty-nine acres in Tarrant County, inside Fort Worth's city limits, about half an hour from downtown by the same estimate."
+    },
+    {
+     "cap": "The outline in the Leath Survey, Abstract 962, with 15 wells on the tract, nine active, 22 laterals under it and 22 pipeline segments crossing; the longest gas line runs nearly six thousand feet.",
+     "say": "The outline in the Leath Survey, Abstract nine sixty-two, with fifteen wells on the tract, nine active, twenty-two laterals under it, and twenty-two pipeline segments crossing. The longest gas line runs nearly six thousand feet."
+    },
+    {
+     "cap": "On the aerial, 687 acres inside the outline, against 689 on the roll.",
+     "say": "On the aerial, six hundred eighty-seven acres inside the outline, against six hundred eighty-nine on the roll."
+    },
+    {
+     "cap": "Measured: 24 acres in the 1% floodplain, 4% of the tract, and no floodway. A mean grade of 3%, with one acre over 15. Pipeline easements take about 21 acres. About 641 acres are developable as an estimate, in seven pieces, the largest 411. And 593 feet of the boundary runs beside a mapped road: frontage, not legal access.",
+     "say": "Measured. Twenty-four acres in the one percent floodplain, four percent of the tract, and no floodway. A mean grade of three percent, with one acre over fifteen. Pipeline easements take about twenty-one acres. About six hundred forty-one acres are developable as an estimate, in seven pieces, the largest four hundred eleven. And five hundred ninety-three feet of the boundary runs beside a mapped road. Frontage, not legal access."
+    },
+    {
+     "cap": "Who serves it: the City of Fort Worth's water certificate covers 57% of the outline; the rest, inside the city, is the city's call. No sewer certificate is on the map. 95 supply wells are on record within two miles, two on the tract, at a median depth of 520 feet. To verify: will-serve, capacity, access and minerals.",
+     "say": "Who serves it? The City of Fort Worth's water certificate covers fifty-seven percent of the outline. The rest, inside the city, is the city's call. No sewer certificate is on the map. Ninety-five supply wells are on record within two miles, two on the tract, at a median depth of five hundred twenty feet. To verify. Will-serve, capacity, access, and minerals."
+    }
    ]
   },
   {
-   "id": "p3", "part": "main",
-   "chapter": [3, "Ellis County · 749 acres", "Dallas, south: inside Red Oak's city limits; Rockett SUD water; 1% in the floodplain; no pipelines."],
-   "tag": ["LIVE · ACRE INDEX · PUBLIC DATA", true],
+   "id": "p3",
+   "part": "main",
+   "chapter": [
+    3,
+    "Ellis County · 749 acres",
+    "Dallas, south: inside Red Oak's city limits; Rockett SUD water; 1% in the floodplain; no pipelines."
+   ],
+   "tag": [
+    "LIVE · ACRE INDEX · PUBLIC DATA",
+    true
+   ],
    "lines": [
-    {"cap": "Tract three: 749 acres in Ellis County, inside the city limits of Red Oak on the southern edge of the Dallas metro. Downtown Dallas is about three quarters of an hour away.",
-     "say": "Tract three. Seven hundred forty-nine acres in Ellis County, inside the city limits of Red Oak, on the southern edge of the Dallas metro. Downtown Dallas is about three quarters of an hour away."},
-    {"cap": "The outline in its survey. No pipeline crosses this one.",
-     "say": "The outline in its survey. No pipeline crosses this one."},
-    {"cap": "On the aerial, 748 acres inside the outline, against 749 on the roll.",
-     "say": "On the aerial, seven hundred forty-eight acres inside the outline, against seven hundred forty-nine on the roll."},
-    {"cap": "Measured: six acres in the 1% floodplain, 1% of the tract, with three acres of regulatory floodway. Flat ground at a mean grade under 2%, with 14 acres over 15. About 732 acres are developable as an estimate, the largest piece 660 acres.",
-     "say": "Measured. Six acres in the one percent floodplain, one percent of the tract, with three acres of regulatory floodway. Flat ground at a mean grade under two percent, with fourteen acres over fifteen. About seven hundred thirty-two acres are developable as an estimate, the largest piece six hundred sixty acres."},
-    {"cap": "Who serves it: Rockett Special Utility District's water certificate covers the whole tract. Sewer is Red Oak's to extend; no certificate is on the map. Only six supply wells are on record within two miles, none on the tract, drilled to a median of 1,080 feet. To verify: will-serve, capacity, access and minerals.",
-     "say": "Who serves it? Rockett Special Utility District's water certificate covers the whole tract. Sewer is Red Oak's to extend. No certificate is on the map. Only six supply wells are on record within two miles, none on the tract, drilled to a median of ten hundred eighty feet. To verify. Will-serve, capacity, access, and minerals."}
+    {
+     "cap": "Tract three: 749 acres in Ellis County, inside the city limits of Red Oak on the southern edge of the Dallas metro. Downtown Dallas is about three quarters of an hour away.",
+     "say": "Tract three. Seven hundred forty-nine acres in Ellis County, inside the city limits of Red Oak, on the southern edge of the Dallas metro. Downtown Dallas is about three quarters of an hour away."
+    },
+    {
+     "cap": "The outline in the Morris Survey, Abstract 719. No well, no lateral and no pipeline on this one.",
+     "say": "The outline in the Morris Survey, Abstract seven nineteen. No well, no lateral, and no pipeline on this one."
+    },
+    {
+     "cap": "On the aerial, 748 acres inside the outline, against 749 on the roll.",
+     "say": "On the aerial, seven hundred forty-eight acres inside the outline, against seven hundred forty-nine on the roll."
+    },
+    {
+     "cap": "Measured: six acres in the 1% floodplain, 1% of the tract, with three acres of regulatory floodway. Flat ground at a mean grade under 2%, with 14 acres over 15. About 732 acres are developable as an estimate, the largest piece 660 acres.",
+     "say": "Measured. Six acres in the one percent floodplain, one percent of the tract, with three acres of regulatory floodway. Flat ground at a mean grade under two percent, with fourteen acres over fifteen. About seven hundred thirty-two acres are developable as an estimate, the largest piece six hundred sixty acres."
+    },
+    {
+     "cap": "Who serves it: Rockett Special Utility District's water certificate covers the whole tract. Sewer is Red Oak's to extend; no certificate is on the map. Only six supply wells are on record within two miles, none on the tract, drilled to a median of 1,080 feet. To verify: will-serve, capacity, access and minerals.",
+     "say": "Who serves it? Rockett Special Utility District's water certificate covers the whole tract. Sewer is Red Oak's to extend. No certificate is on the map. Only six supply wells are on record within two miles, none on the tract, drilled to a median of ten hundred eighty feet. To verify. Will-serve, capacity, access, and minerals."
+    }
    ]
   },
   {
-   "id": "p4", "part": "main",
-   "chapter": [4, "Hunt County · 872 acres", "Dallas, east: unincorporated, no zoning; Caddo Basin SUD water; City of Greenville sewer; 2% in the floodplain."],
-   "tag": ["LIVE · ACRE INDEX · PUBLIC DATA", true],
+   "id": "p4",
+   "part": "main",
+   "chapter": [
+    4,
+    "Hunt County · 872 acres",
+    "Dallas, east: unincorporated, no zoning; Caddo Basin SUD water; City of Greenville sewer; 2% in the floodplain."
+   ],
+   "tag": [
+    "LIVE · ACRE INDEX · PUBLIC DATA",
+    true
+   ],
    "lines": [
-    {"cap": "Tract four: 872 acres in Hunt County, east of the Dallas metro; unincorporated and outside every city's extraterritorial jurisdiction, so county subdivision rules apply and there is no zoning. Greenville is about a quarter of an hour away; downtown Dallas, about an hour and twenty minutes.",
-     "say": "Tract four. Eight hundred seventy-two acres in Hunt County, east of the Dallas metro. Unincorporated, and outside every city's extraterritorial jurisdiction, so county subdivision rules apply and there is no zoning. Greenville is about a quarter of an hour away. Downtown Dallas, about an hour and twenty minutes."},
-    {"cap": "The outline in its survey, with a refined-products pipeline crossing it for about a mile and a half.",
-     "say": "The outline in its survey, with a refined-products pipeline crossing it for about a mile and a half."},
-    {"cap": "On the aerial, 872 acres inside the outline, matching the roll.",
-     "say": "On the aerial, eight hundred seventy-two acres inside the outline, matching the roll."},
-    {"cap": "Measured: 17 acres in the 1% floodplain, 2% of the tract, and no floodway. Flat ground at a mean grade under 2%. The pipeline easement takes about nine acres. About 846 acres are developable as an estimate, in five pieces, the largest 389.",
-     "say": "Measured. Seventeen acres in the one percent floodplain, two percent of the tract, and no floodway. Flat ground at a mean grade under two percent. The pipeline easement takes about nine acres. About eight hundred forty-six acres are developable as an estimate, in five pieces, the largest three hundred eighty-nine."},
-    {"cap": "Who serves it: Caddo Basin Special Utility District's water certificate covers the whole tract, and the City of Greenville holds the sewer certificate. No supply wells are on record within two miles. To verify: will-serve and capacity from both, legal access, and the mineral estate.",
-     "say": "Who serves it? Caddo Basin Special Utility District's water certificate covers the whole tract, and the City of Greenville holds the sewer certificate. No supply wells are on record within two miles. To verify. Will-serve and capacity from both, legal access, and the mineral estate."}
+    {
+     "cap": "Tract four: 872 acres in Hunt County, east of the Dallas metro; unincorporated and outside every city's extraterritorial jurisdiction, so county subdivision rules apply and there is no zoning. Greenville is about a quarter of an hour away; downtown Dallas, about an hour and twenty minutes.",
+     "say": "Tract four. Eight hundred seventy-two acres in Hunt County, east of the Dallas metro. Unincorporated, and outside every city's extraterritorial jurisdiction, so county subdivision rules apply and there is no zoning. Greenville is about a quarter of an hour away. Downtown Dallas, about an hour and twenty minutes."
+    },
+    {
+     "cap": "The outline in the Murphy Survey, Abstract 647: one plugged well on the tract, and a refined-products pipeline crossing it for about a mile and a half.",
+     "say": "The outline in the Murphy Survey, Abstract six forty-seven. One plugged well on the tract, and a refined-products pipeline crossing it for about a mile and a half."
+    },
+    {
+     "cap": "On the aerial, 872 acres inside the outline, matching the roll.",
+     "say": "On the aerial, eight hundred seventy-two acres inside the outline, matching the roll."
+    },
+    {
+     "cap": "Measured: 17 acres in the 1% floodplain, 2% of the tract, and no floodway. Flat ground at a mean grade under 2%. The pipeline easement takes about nine acres. About 846 acres are developable as an estimate, in five pieces, the largest 389.",
+     "say": "Measured. Seventeen acres in the one percent floodplain, two percent of the tract, and no floodway. Flat ground at a mean grade under two percent. The pipeline easement takes about nine acres. About eight hundred forty-six acres are developable as an estimate, in five pieces, the largest three hundred eighty-nine."
+    },
+    {
+     "cap": "Who serves it: Caddo Basin Special Utility District's water certificate covers the whole tract, and the City of Greenville holds the sewer certificate. No supply wells are on record within two miles. To verify: will-serve and capacity from both, legal access, and the mineral estate.",
+     "say": "Who serves it? Caddo Basin Special Utility District's water certificate covers the whole tract, and the City of Greenville holds the sewer certificate. No supply wells are on record within two miles. To verify. Will-serve and capacity from both, legal access, and the mineral estate."
+    }
    ]
   },
   {
-   "id": "p5", "part": "main",
-   "chapter": [5, "Bexar County · 892 acres", "San Antonio: inside the city limits; San Antonio Water System water and sewer; 6% in the floodplain."],
-   "tag": ["LIVE · ACRE INDEX · PUBLIC DATA", true],
+   "id": "p5",
+   "part": "main",
+   "chapter": [
+    5,
+    "Bexar County · 892 acres",
+    "San Antonio: inside the city limits; San Antonio Water System water and sewer; 6% in the floodplain."
+   ],
+   "tag": [
+    "LIVE · ACRE INDEX · PUBLIC DATA",
+    true
+   ],
    "lines": [
-    {"cap": "Tract five: 892 acres inside the city limits of San Antonio, in Bexar County, about twenty minutes from downtown by the estimate.",
-     "say": "Tract five. Eight hundred ninety-two acres inside the city limits of San Antonio, in Bexar County, about twenty minutes from downtown by the estimate."},
-    {"cap": "The outline in its survey; one natural-gas line crosses it, for about four thousand feet.",
-     "say": "The outline in its survey. One natural-gas line crosses it, for about four thousand feet."},
-    {"cap": "On the aerial, 895 acres inside the outline, against 892 on the roll.",
-     "say": "On the aerial, eight hundred ninety-five acres inside the outline, against eight hundred ninety-two on the roll."},
-    {"cap": "Measured: 54 acres in the 1% floodplain, 6% of the tract, and no floodway. A mean grade under 4%, with ten acres over 15. The pipeline easement takes about five acres. About 829 acres are developable as an estimate; the ground is in pieces, the largest 415 acres.",
-     "say": "Measured. Fifty-four acres in the one percent floodplain, six percent of the tract, and no floodway. A mean grade under four percent, with ten acres over fifteen. The pipeline easement takes about five acres. About eight hundred twenty-nine acres are developable as an estimate. The ground is in pieces, the largest four hundred fifteen acres."},
-    {"cap": "Who serves it: the San Antonio Water System holds both certificates, water and sewer, over the whole tract. Eleven supply wells are on record within two miles, one on the tract, at a median depth of 650 feet. To verify: will-serve and capacity, legal access, and the mineral estate.",
-     "say": "Who serves it? The San Antonio Water System holds both certificates, water and sewer, over the whole tract. Eleven supply wells are on record within two miles, one on the tract, at a median depth of six hundred fifty feet. To verify. Will-serve and capacity, legal access, and the mineral estate."}
+    {
+     "cap": "Tract five: 892 acres inside the city limits of San Antonio, in Bexar County, about twenty minutes from downtown by the estimate.",
+     "say": "Tract five. Eight hundred ninety-two acres inside the city limits of San Antonio, in Bexar County, about twenty minutes from downtown by the estimate."
+    },
+    {
+     "cap": "The outline in the Lasoya Survey, Abstract 450. No wells; one natural-gas line crosses it, for about four thousand feet.",
+     "say": "The outline in the Lasoya Survey, Abstract four fifty. No wells. One natural-gas line crosses it, for about four thousand feet."
+    },
+    {
+     "cap": "On the aerial, 895 acres inside the outline, against 892 on the roll.",
+     "say": "On the aerial, eight hundred ninety-five acres inside the outline, against eight hundred ninety-two on the roll."
+    },
+    {
+     "cap": "Measured: 54 acres in the 1% floodplain, 6% of the tract, and no floodway. A mean grade under 4%, with ten acres over 15. The pipeline easement takes about five acres. About 829 acres are developable as an estimate; the ground is in pieces, the largest 415 acres.",
+     "say": "Measured. Fifty-four acres in the one percent floodplain, six percent of the tract, and no floodway. A mean grade under four percent, with ten acres over fifteen. The pipeline easement takes about five acres. About eight hundred twenty-nine acres are developable as an estimate. The ground is in pieces, the largest four hundred fifteen acres."
+    },
+    {
+     "cap": "Who serves it: the San Antonio Water System holds both certificates, water and sewer, over the whole tract. Eleven supply wells are on record within two miles, one on the tract, at a median depth of 650 feet. To verify: will-serve and capacity, legal access, and the mineral estate.",
+     "say": "Who serves it? The San Antonio Water System holds both certificates, water and sewer, over the whole tract. Eleven supply wells are on record within two miles, one on the tract, at a median depth of six hundred fifty feet. To verify. Will-serve and capacity, legal access, and the mineral estate."
+    }
    ]
   },
   {
-   "id": "p6", "part": "main",
-   "chapter": [6, "Travis County · 1,012 acres", "Austin: inside the city's ETJ; Creedmoor-Maha water; City of Austin sewer; 9% in the floodplain; frontage on SH 45."],
-   "tag": ["LIVE · ACRE INDEX · PUBLIC DATA", true],
+   "id": "p6",
+   "part": "main",
+   "chapter": [
+    6,
+    "Travis County · 1,012 acres",
+    "Austin: inside the city's ETJ; Creedmoor-Maha water; City of Austin sewer; 9% in the floodplain; frontage on SH 45."
+   ],
+   "tag": [
+    "LIVE · ACRE INDEX · PUBLIC DATA",
+    true
+   ],
    "lines": [
-    {"cap": "Tract six: 1,012 acres in Travis County, unincorporated but inside Austin's extraterritorial jurisdiction, on the city's southern edge. Buda is minutes away, and downtown Austin about half an hour.",
-     "say": "Tract six. Ten hundred and twelve acres in Travis County, unincorporated but inside Austin's extraterritorial jurisdiction, on the city's southern edge. Buda is minutes away, and downtown Austin about half an hour."},
-    {"cap": "The outline in its survey, Abstract 218, with two 138-kilovolt lines and a natural-gas line crossing it.",
-     "say": "The outline in its survey, Abstract two eighteen, with two one-thirty-eight kilovolt lines and a natural-gas line crossing it."},
-    {"cap": "On the aerial, 1,012 acres inside the outline, matching the roll.",
-     "say": "On the aerial, ten hundred and twelve acres inside the outline, matching the roll."},
-    {"cap": "Measured: 88 acres in the 1% floodplain, 9% of the tract, and no floodway. A mean grade under 5%, with four acres over 15. The transmission and pipeline easements take about 13 acres. About 910 acres are developable as an estimate, the largest piece 702 acres. And 1,254 feet of the boundary runs beside State Highway 45.",
-     "say": "Measured. Eighty-eight acres in the one percent floodplain, nine percent of the tract, and no floodway. A mean grade under five percent, with four acres over fifteen. The transmission and pipeline easements take about thirteen acres. About nine hundred ten acres are developable as an estimate, the largest piece seven hundred and two acres. And twelve hundred fifty-four feet of the boundary runs beside State Highway forty-five."},
-    {"cap": "Who serves it: Creedmoor-Maha's water certificate covers the whole tract, and the City of Austin holds the sewer certificate. Thirteen supply wells are on record within two miles, three on the tract, at a median depth of 520 feet. To verify: will-serve and capacity from both, legal access, and the mineral estate.",
-     "say": "Who serves it? Creedmoor-Maha's water certificate covers the whole tract, and the City of Austin holds the sewer certificate. Thirteen supply wells are on record within two miles, three on the tract, at a median depth of five hundred twenty feet. To verify. Will-serve and capacity from both, legal access, and the mineral estate."}
+    {
+     "cap": "Tract six: 1,012 acres in Travis County, unincorporated but inside Austin's extraterritorial jurisdiction, on the city's southern edge. Buda is minutes away, and downtown Austin about half an hour.",
+     "say": "Tract six. Ten hundred and twelve acres in Travis County, unincorporated but inside Austin's extraterritorial jurisdiction, on the city's southern edge. Buda is minutes away, and downtown Austin about half an hour."
+    },
+    {
+     "cap": "The outline in Abstract 218, the Dowman Survey: one plugged well, 24 mapped pipeline segments, and two 138-kilovolt lines crossing it.",
+     "say": "The outline in Abstract two eighteen, the Dowman Survey. One plugged well, twenty-four mapped pipeline segments, and two one-thirty-eight kilovolt lines crossing it."
+    },
+    {
+     "cap": "On the aerial, 1,012 acres inside the outline, matching the roll.",
+     "say": "On the aerial, ten hundred and twelve acres inside the outline, matching the roll."
+    },
+    {
+     "cap": "Measured: 88 acres in the 1% floodplain, 9% of the tract, and no floodway. A mean grade under 5%, with four acres over 15. The transmission and pipeline easements take about 13 acres. About 910 acres are developable as an estimate, the largest piece 702 acres. And 1,254 feet of the boundary runs beside State Highway 45.",
+     "say": "Measured. Eighty-eight acres in the one percent floodplain, nine percent of the tract, and no floodway. A mean grade under five percent, with four acres over fifteen. The transmission and pipeline easements take about thirteen acres. About nine hundred ten acres are developable as an estimate, the largest piece seven hundred and two acres. And twelve hundred fifty-four feet of the boundary runs beside State Highway forty-five."
+    },
+    {
+     "cap": "Who serves it: Creedmoor-Maha's water certificate covers the whole tract, and the City of Austin holds the sewer certificate. Thirteen supply wells are on record within two miles, three on the tract, at a median depth of 520 feet. To verify: will-serve and capacity from both, legal access, and the mineral estate.",
+     "say": "Who serves it? Creedmoor-Maha's water certificate covers the whole tract, and the City of Austin holds the sewer certificate. Thirteen supply wells are on record within two miles, three on the tract, at a median depth of five hundred twenty feet. To verify. Will-serve and capacity from both, legal access, and the mineral estate."
+    }
    ]
   },
   {
-   "id": "p7", "part": "main",
-   "chapter": [7, "Comal County · 1,515 acres", "Hill Country: unincorporated, no zoning; SJWTX water; no sewer certificate; 6% in the floodplain; frontage on SH 46."],
-   "tag": ["LIVE · ACRE INDEX · PUBLIC DATA", true],
+   "id": "p7",
+   "part": "main",
+   "chapter": [
+    7,
+    "Comal County · 1,515 acres",
+    "Hill Country: unincorporated, no zoning; SJWTX water; no sewer certificate; 6% in the floodplain; frontage on SH 46."
+   ],
+   "tag": [
+    "LIVE · ACRE INDEX · PUBLIC DATA",
+    true
+   ],
    "lines": [
-    {"cap": "Tract seven: 1,515 acres in Comal County, in the hills north of San Antonio; unincorporated and outside every city's extraterritorial jurisdiction. New Braunfels is about twenty-five minutes away, downtown San Antonio about forty-five.",
-     "say": "Tract seven. Fifteen hundred and fifteen acres in Comal County, in the hills north of San Antonio. Unincorporated, and outside every city's extraterritorial jurisdiction. New Braunfels is about twenty-five minutes away, downtown San Antonio about forty-five."},
-    {"cap": "The outline in its survey, with two natural-gas lines crossing it.",
-     "say": "The outline in its survey, with two natural-gas lines crossing it."},
-    {"cap": "On the aerial, 1,512 acres inside the outline, against 1,515 on the roll: Hill Country ground, with the relief to match.",
-     "say": "On the aerial, fifteen hundred and twelve acres inside the outline, against fifteen hundred and fifteen on the roll. Hill Country ground, with the relief to match."},
-    {"cap": "Measured: 86 acres in the 1% floodplain, 6%, and no floodway. The ground is the steepest of the eight: a mean grade of 6%, with 51 acres over 15. Pipeline easements take about three acres. About 1,376 acres are developable as an estimate, the largest piece 1,054 acres. And 1,754 feet of the boundary runs beside State Highway 46.",
-     "say": "Measured. Eighty-six acres in the one percent floodplain, six percent, and no floodway. The ground is the steepest of the eight. A mean grade of six percent, with fifty-one acres over fifteen. Pipeline easements take about three acres. About thirteen hundred seventy-six acres are developable as an estimate, the largest piece ten hundred fifty-four acres. And seventeen hundred fifty-four feet of the boundary runs beside State Highway forty-six."},
-    {"cap": "Who serves it: SJWTX's water certificate covers the whole tract. No sewer provider is certificated here, so wastewater is the project's to build or a provider's to extend. Groundwater is well documented: 177 supply wells within two miles, eight on the tract, at a median depth of 820 feet. To verify: will-serve and capacity, a wastewater plan, legal access and the mineral estate.",
-     "say": "Who serves it? S J W T X's water certificate covers the whole tract. No sewer provider is certificated here, so wastewater is the project's to build, or a provider's to extend. Groundwater is well documented. One hundred seventy-seven supply wells within two miles, eight on the tract, at a median depth of eight hundred twenty feet. To verify. Will-serve and capacity, a wastewater plan, legal access, and the mineral estate."}
+    {
+     "cap": "Tract seven: 1,515 acres in Comal County, in the hills north of San Antonio; unincorporated and outside every city's extraterritorial jurisdiction. New Braunfels is about twenty-five minutes away, downtown San Antonio about forty-five.",
+     "say": "Tract seven. Fifteen hundred and fifteen acres in Comal County, in the hills north of San Antonio. Unincorporated, and outside every city's extraterritorial jurisdiction. New Braunfels is about twenty-five minutes away, downtown San Antonio about forty-five."
+    },
+    {
+     "cap": "The outline in Abstract 971, a railroad survey. No wells; two natural-gas lines cross it.",
+     "say": "The outline in Abstract nine seventy-one, a railroad survey. No wells. Two natural-gas lines cross it."
+    },
+    {
+     "cap": "On the aerial, 1,512 acres inside the outline, against 1,515 on the roll: Hill Country ground, with the relief to match.",
+     "say": "On the aerial, fifteen hundred and twelve acres inside the outline, against fifteen hundred and fifteen on the roll. Hill Country ground, with the relief to match."
+    },
+    {
+     "cap": "Measured: 86 acres in the 1% floodplain, 6%, and no floodway. The ground is the steepest of the eight: a mean grade of 6%, with 51 acres over 15. Pipeline easements take about three acres. About 1,376 acres are developable as an estimate, the largest piece 1,054 acres. And 1,754 feet of the boundary runs beside State Highway 46.",
+     "say": "Measured. Eighty-six acres in the one percent floodplain, six percent, and no floodway. The ground is the steepest of the eight. A mean grade of six percent, with fifty-one acres over fifteen. Pipeline easements take about three acres. About thirteen hundred seventy-six acres are developable as an estimate, the largest piece ten hundred fifty-four acres. And seventeen hundred fifty-four feet of the boundary runs beside State Highway forty-six."
+    },
+    {
+     "cap": "Who serves it: SJWTX's water certificate covers the whole tract. No sewer provider is certificated here, so wastewater is the project's to build or a provider's to extend. Groundwater is well documented: 177 supply wells within two miles, eight on the tract, at a median depth of 820 feet. To verify: will-serve and capacity, a wastewater plan, legal access and the mineral estate.",
+     "say": "Who serves it? S J W T X's water certificate covers the whole tract. No sewer provider is certificated here, so wastewater is the project's to build, or a provider's to extend. Groundwater is well documented. One hundred seventy-seven supply wells within two miles, eight on the tract, at a median depth of eight hundred twenty feet. To verify. Will-serve and capacity, a wastewater plan, legal access, and the mineral estate."
+    }
    ]
   },
   {
-   "id": "p8", "part": "main",
-   "chapter": [8, "Chambers County · 1,017 acres", "Houston, east: inside Baytown's ETJ; Baytown Area Water Authority water; Gulf Coast Authority sewer; outside the floodplain."],
-   "tag": ["LIVE · ACRE INDEX · PUBLIC DATA", true],
+   "id": "p8",
+   "part": "main",
+   "chapter": [
+    8,
+    "Chambers County · 1,017 acres",
+    "Houston, east: inside Baytown's ETJ; Baytown Area Water Authority water; Gulf Coast Authority sewer; outside the floodplain."
+   ],
+   "tag": [
+    "LIVE · ACRE INDEX · PUBLIC DATA",
+    true
+   ],
    "lines": [
-    {"cap": "Tract eight: 1,017 acres in Chambers County, east of Houston; unincorporated, inside Baytown's extraterritorial jurisdiction. Baytown is about a quarter of an hour away, downtown Houston a little over an hour.",
-     "say": "Tract eight. Ten hundred and seventeen acres in Chambers County, east of Houston. Unincorporated, inside Baytown's extraterritorial jurisdiction. Baytown is about a quarter of an hour away, downtown Houston a little over an hour."},
-    {"cap": "The outline in its survey, with four pipelines crossing it: natural gas and crude.",
-     "say": "The outline in its survey, with four pipelines crossing it. Natural gas and crude."},
-    {"cap": "On the aerial, 1,043 acres inside the outline, against 1,017 on the roll: flat coastal ground.",
-     "say": "On the aerial, ten hundred forty-three acres inside the outline, against ten hundred and seventeen on the roll. Flat coastal ground."},
-    {"cap": "Measured: none of it in the 1% floodplain, and no floodway; a mean grade under 1%. The pipeline easements take about six acres. About 1,037 acres are developable as an estimate, the largest piece 790 acres.",
-     "say": "Measured. None of it in the one percent floodplain, and no floodway. A mean grade under one percent. The pipeline easements take about six acres. About ten hundred thirty-seven acres are developable as an estimate, the largest piece seven hundred ninety acres."},
-    {"cap": "Who serves it: the Baytown Area Water Authority's water certificate covers the whole tract, and the Gulf Coast Authority holds the sewer certificate. 92 supply wells are on record within two miles, five on the tract, at a median depth of 210 feet. To verify: will-serve and capacity from both, legal access, and the mineral estate.",
-     "say": "Who serves it? The Baytown Area Water Authority's water certificate covers the whole tract, and the Gulf Coast Authority holds the sewer certificate. Ninety-two supply wells are on record within two miles, five on the tract, at a median depth of two hundred ten feet. To verify. Will-serve and capacity from both, legal access, and the mineral estate."}
+    {
+     "cap": "Tract eight: 1,017 acres in Chambers County, east of Houston; unincorporated, inside Baytown's extraterritorial jurisdiction. Baytown is about a quarter of an hour away, downtown Houston a little over an hour.",
+     "say": "Tract eight. Ten hundred and seventeen acres in Chambers County, east of Houston. Unincorporated, inside Baytown's extraterritorial jurisdiction. Baytown is about a quarter of an hour away, downtown Houston a little over an hour."
+    },
+    {
+     "cap": "The outline in the Smith Survey, Abstract 23: seven wells on the tract, six of them plugged and none active, six laterals under it, and seven pipeline segments crossing, natural gas and crude.",
+     "say": "The outline in the Smith Survey, Abstract twenty-three. Seven wells on the tract, six of them plugged and none active, six laterals under it, and seven pipeline segments crossing. Natural gas and crude."
+    },
+    {
+     "cap": "On the aerial, 1,043 acres inside the outline, against 1,017 on the roll: flat coastal ground.",
+     "say": "On the aerial, ten hundred forty-three acres inside the outline, against ten hundred and seventeen on the roll. Flat coastal ground."
+    },
+    {
+     "cap": "Measured: none of it in the 1% floodplain, and no floodway; a mean grade under 1%. The pipeline easements take about six acres. About 1,037 acres are developable as an estimate, the largest piece 790 acres.",
+     "say": "Measured. None of it in the one percent floodplain, and no floodway. A mean grade under one percent. The pipeline easements take about six acres. About ten hundred thirty-seven acres are developable as an estimate, the largest piece seven hundred ninety acres."
+    },
+    {
+     "cap": "Who serves it: the Baytown Area Water Authority's water certificate covers the whole tract, and the Gulf Coast Authority holds the sewer certificate. 92 supply wells are on record within two miles, five on the tract, at a median depth of 210 feet. To verify: will-serve and capacity from both, legal access, and the mineral estate.",
+     "say": "Who serves it? The Baytown Area Water Authority's water certificate covers the whole tract, and the Gulf Coast Authority holds the sewer certificate. Ninety-two supply wells are on record within two miles, five on the tract, at a median depth of two hundred ten feet. To verify. Will-serve and capacity from both, legal access, and the mineral estate."
+    }
    ]
   },
   {
-   "id": "close", "part": "main",
+   "id": "close",
+   "part": "main",
    "band": "Eight tracts, side by side",
-   "tag": ["LIVE · ACRE INDEX · PUBLIC DATA", true],
+   "tag": [
+    "LIVE · ACRE INDEX · PUBLIC DATA",
+    true
+   ],
    "lines": [
-    {"cap": "Eight tracts, side by side: 551 to 1,515 acres. Every one lies inside a certificated water service area. Four have a certificated sewer provider; on the other four, sewer is the city's to extend or the project's to build. Floodplain runs from none to 9%.",
-     "say": "Eight tracts, side by side. Five hundred fifty-one to fifteen hundred and fifteen acres. Every one lies inside a certificated water service area. Four have a certificated sewer provider. On the other four, sewer is the city's to extend, or the project's to build. Floodplain runs from none to nine percent."},
-    {"cap": "What remains to verify on every one: a will-serve letter and capacity from the provider, legal access, title and easements, the mineral estate, and zoning or plat rules. None of that is a public map; it comes from the provider, the clerk and the city.",
-     "say": "What remains to verify on every one. A will-serve letter and capacity from the provider, legal access, title and easements, the mineral estate, and zoning or plat rules. None of that is a public map. It comes from the provider, the clerk, and the city."},
-    {"cap": "Acre's part was to find them, measure them and say what is known. The next step is a call to each provider, and a title order on the two or three worth the week.",
-     "say": "Acre's part was to find them, measure them, and say what is known. The next step is a call to each provider, and a title order on the two or three worth the week."}
+    {
+     "cap": "Eight tracts, side by side: 551 to 1,515 acres. Every one lies inside a certificated water service area. Four have a certificated sewer provider; on the other four, sewer is the city's to extend or the project's to build. Floodplain runs from none to 9%.",
+     "say": "Eight tracts, side by side. Five hundred fifty-one to fifteen hundred and fifteen acres. Every one lies inside a certificated water service area. Four have a certificated sewer provider. On the other four, sewer is the city's to extend, or the project's to build. Floodplain runs from none to nine percent."
+    },
+    {
+     "cap": "What remains to verify on every one: a will-serve letter and capacity from the provider, legal access, title and easements, the mineral estate, and zoning or plat rules. None of that is a public map; it comes from the provider, the clerk and the city.",
+     "say": "What remains to verify on every one. A will-serve letter and capacity from the provider, legal access, title and easements, the mineral estate, and zoning or plat rules. None of that is a public map. It comes from the provider, the clerk, and the city."
+    },
+    {
+     "cap": "Acre's part was to find them, measure them and say what is known. The next step is a call to each provider, and a title order on the two or three worth the week.",
+     "say": "Acre's part was to find them, measure them, and say what is known. The next step is a call to each provider, and a title order on the two or three worth the week."
+    }
    ]
   }
  ]

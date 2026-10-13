@@ -95,7 +95,7 @@ Drive times are the portal's straight-line estimates (miles × 1.45 at 44 mph), 
 - **Drive times are straight-line estimates.**
 - **Wells are context.** Depths and yields are the drillers' own reports, not a forecast of a new well.
 - **No prices.** Assessed values are on the portal and are not prices; the film shows none.
-- **Nothing in the portal was hidden or altered.** The portal prints the develop-and-sell-lots score in the site hero and the records header; the recorder never scrolls those into view.
+- **One line was taken off the screen.** The portal prints the develop-and-sell-lots score in the site hero and in the land-records header. The recorder keeps the hero out of view and removes the score fragment from the records header before each records shot; the title card discloses this. Nothing else in the portal was changed.
 
 ## 5. Limitations
 

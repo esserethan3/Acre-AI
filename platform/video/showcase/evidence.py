@@ -81,7 +81,7 @@ def main():
            "- **Drive times are straight-line estimates.**",
            "- **Wells are context.** Depths and yields are the drillers' own reports, not a forecast of a new well.",
            "- **No prices.** Assessed values are on the portal and are not prices; the film shows none.",
-           "- **Nothing in the portal was hidden or altered.** The portal prints the develop-and-sell-lots score in the site hero and the records header; the recorder never scrolls those into view.", "",
+           "- **One line was taken off the screen.** The portal prints the develop-and-sell-lots score in the site hero and in the land-records header. The recorder keeps the hero out of view and removes the score fragment from the records header before each records shot; the title card discloses this. Nothing else in the portal was changed.", "",
            "## 5. Limitations", "",
            "- Wetlands are not measured on this host; transmission lines only where a grid cache exists (Travis); roads only where a road cache exists (Tarrant, Travis, Comal).",
            "- Donley County is not in the state's parcel collection and Burnet's tracts are not loaded, so neither could appear.",

@@ -50,8 +50,10 @@ developable acres, frontage); and the water desk (service areas, wells).
   that file; no figure is typed by hand.
 - **Recorder:** `platform/video/showcase/record.py` drives headless Chromium against the
   portal through the shared `platform/video/rec.py`. The portal prints the strategy score
-  in the site hero and the records header; the recorder scrolls those out of view and
-  never shows them. Nothing in the portal is hidden or altered.
+  in the site hero and in the land-records header. The recorder keeps the hero out of
+  view, and removes the score fragment from the records header before each records shot
+  (the overview page is too short to scroll it away). The title card says so. Nothing
+  else in the portal is changed.
 - **Narration:** `platform/video/showcase/narration.json`, voiced by `platform/video/tts.py`
   (Kokoro, `af_heart`).
 - **Assembly:** `platform/video/demo/assemble.py` with `ACRE_VIDEO_NARRATION` pointing at

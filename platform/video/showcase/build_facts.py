@@ -49,6 +49,7 @@ def build(county, apn, market, where):
     site = call(f"/api/site/{q(county)}/{q(apn)}?{QS}")
     geom = call(f"/api/site/{q(county)}/{q(apn)}/geometry.json")
     water = call(f"/api/records/tract/{q(county)}/{q(apn)}/water")
+    recs = call(f"/api/records/tract/{q(county)}/{q(apn)}")
     ov = site["overview"]; dsl = site["strategy_scores"]["develop_and_sell_lots"]
     acres = ov["legal_acres"] or ov["acres"]
     none = lambda v: None if v in (None, "", "NONE") else v
@@ -80,7 +81,7 @@ def build(county, apn, market, where):
            "sfha_fraction": ov.get("sfha_fraction"), "floodway_fraction": ov.get("floodway_fraction"),
            "slope_pct": ov.get("slope_pct"), "land_value": ov.get("land_value"), "employment": emp, "septic": septic,
            "wells": {k: ws.get(k) for k in ("supply_wells", "on_tract", "median_depth_ft", "median_level_ft", "median_yield_gpm", "with_yield", "first_year", "last_year")},
-           "water_radius_mi": water.get("radius_mi"), "unknown": unknown, "net_developable_dsl": dsl["acreage"].get("net_developable_acres"), "net_basis_dsl": dsl["acreage"].get("net_basis"),
+           "water_radius_mi": water.get("radius_mi"), "unknown": unknown, "survey": recs.get("survey_label"), "rrc": recs.get("wells") or {}, "net_developable_dsl": dsl["acreage"].get("net_developable_acres"), "net_basis_dsl": dsl["acreage"].get("net_basis"),
            "geometry": g, "geometry_facts": gf, "geometry_net": net, "geometry_source": geom.get("source"), "geometry_why": geom.get("why"),
            "facts_list": site.get("facts"), "drivers": {k: v.get("drivers") for k, v in comps.items()}, "penalties": {k: v.get("penalties") for k, v in comps.items()}}
     return out
@@ -116,11 +117,14 @@ def present(p):
     w = p["wells"]
     wells = (f"{w['supply_wells']} supply wells on record within {p['water_radius_mi']} mi, {w['on_tract']} on the tract; median depth {ac(w['median_depth_ft'])} ft, median yield {w['median_yield_gpm']:g} gpm (drillers' reports)"
              if w.get("supply_wells") else "no supply wells on record within the search radius")
+    r = p["rrc"]
+    rrc = (f"{r.get('on_tract') or 0} well{'s' if (r.get('on_tract') or 0) != 1 else ''} on the tract" + (f" ({r.get('on_tract_active') or 0} active, {r.get('on_tract_plugged') or 0} plugged)" if r.get("on_tract") else "")
+           + f"; {r.get('laterals_under') or 0} horizontal lateral{'s' if (r.get('laterals_under') or 0) != 1 else ''} under it; {r.get('pipelines_crossing') or 0} mapped pipeline segment{'s cross' if (r.get('pipelines_crossing') or 0) != 1 else ' crosses'} it")
     p["facts"] = [("Jurisdiction", p["jurisdiction"][0].upper() + p["jurisdiction"][1:]), ("Water", water), ("Sewer", sewer), ("Flood", flood),
-                  ("Ground", ground + ("; " + ", ".join(enc) if enc else "")), ("Developable ground", net), ("Access", access), ("Groundwater", wells),
+                  ("Ground", ground + ("; " + ", ".join(enc) if enc else "")), ("Developable ground", net), ("Access", access), ("Oil and gas (RRC)", rrc), ("Groundwater", wells),
                   ("Drive times (straight-line estimates, not routed)", re.sub(r" \([\d,]+ jobs\) ~(\d+)min", r" about \1 min", p["employment"].replace("nearest employment: ", "")) or "not estimated")]
     p["fine"] = ("Acreage from the appraisal roll; flood, grade, easements and frontage measured by Acre on the district's mapped outline (FEMA NFHL, USGS 3DEP, RRC and HIFLD lines, TxDOT and OpenStreetMap roads); "
-                 "service areas from the PUC's CCN map; wells from TWDB drillers' reports. Estimates, not a survey, a flood study or a title search.")
+                 "service areas from the PUC's CCN map; oil and gas wells, laterals and pipelines from the Railroad Commission; water wells from TWDB drillers' reports. Estimates, not a survey, a flood study or a title search.")
     p["water_short"] = title_case_provider(p["water_ccn"]) if p["water_ccn"] != "NONE" else "none certificated"
     p["sewer_short"] = title_case_provider(p["sewer_ccn"]) if p["sewer_ccn"] != "NONE" else "none certificated"
     p["flood_short"] = f"{(sfha.get('share') or 0) * 100:.0f}%"

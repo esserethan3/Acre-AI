@@ -8,8 +8,9 @@ timeline.json for demo/assemble.py (run it with ACRE_VIDEO_NARRATION pointing at
 
 Each tract is a chapter: its fact card, the land-records map with the district outline, the aerial, the parcel
 geometry measured on the outline, and the water desk. The portal prints the develop-and-sell-lots score in the
-site hero and the records header; the film never scrolls those into view, so no score or rank appears. Nothing in
-the portal is hidden or altered. --dry, ACRE_FROM, ACRE_ONLY, ACRE_SLOW and ACRE_WARM work as in demo/record.py.
+site hero and the records header. The hero is kept out of view; the records header's score fragment is removed
+from the rendered page before each records shot (NO_SCORE below), and the title card says so. Nothing else in the
+portal is changed. --dry, ACRE_FROM, ACRE_ONLY, ACRE_SLOW and ACRE_WARM work as in demo/record.py.
 """
 import asyncio, html, json, os, sys, time, urllib.parse
 from playwright.async_api import async_playwright
@@ -35,13 +36,15 @@ DUR = {(d["scene"], d["i"]): d["dur"] for d in json.load(open(os.path.join(AUDIO
 rec.configure(OUT=OUT, DRY=DRY, FROM=FROM, ONLY=ONLY, B=B, SLOW=SLOW, W_CSS=W_CSS, H_CSS=H_CSS, DPR=DPR, DUR=DUR, SCN=SCN, NCH=len(PROPS),
               LEAD=0.6, GAP=0.42, TAIL=0.5, LEAD_SEC=3.8)
 
-FINE = ("Recorded live in the Acre AI portal on 13 October 2026. Every tract passed Acre's eligibility screen for a develop-and-sell-lots program; "
-        "no score or ranking is shown. Portal responses play at twice their real speed. Not an appraisal, a feasibility study, a title opinion or an approval.")
+FINE = ("Recorded live in the Acre AI portal on 13 October 2026. Every tract passed Acre's eligibility screen for a develop-and-sell-lots program. "
+        "No score or ranking is shown: the portal's score line was taken off the land-records header for the recording, and the site page's score block is kept out of view; nothing else was changed. "
+        "Portal responses play at twice their real speed. Not an appraisal, a feasibility study, a title opinion or an approval.")
 TITLE = f"""<div class="k">ACRE <span>AI</span></div><div class="rule" style="margin-top:26px"></div>
 <h1>The best large tracts for development in Texas, market by market</h1>
 <div class="flow"><span>Where it is</span><span>How big</span><span>Who serves it</span><span>Flood and ground</span><span>Access</span><span>What to verify</span></div>
 <div class="fine">{FINE}</div>"""
 SCOPE = NARR.get("scope_card", "")
+NO_SCORE = "document.querySelectorAll('.rec-head .sub').forEach(e => { e.innerHTML = e.innerHTML.replace(/ · develop-and-sell-lots score <b>[^<]*<\\/b>/, ''); })"
 CARD_CSS = ("<style>#__card table.sx{border-collapse:collapse;margin:10px 0 6px;max-width:1560px;font-size:16.5px}#__card table.sx th{font:700 12.5px/1 'IBM Plex Mono',monospace;letter-spacing:.12em;color:#ffb648;text-align:left;padding:0 18px 10px 0;text-transform:uppercase}"
             "#__card table.sx td{padding:7px 18px 7px 0;border-top:1px solid #2b434b;color:#dfe9ec;vertical-align:top}#__card table.sx td.n{text-align:right;font-family:'IBM Plex Mono',monospace}#__card table.sx td b{color:#fff}"
             "#__card .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 26px;margin:10px 0 4px;max-width:1500px}#__card .facts div{border-left:3px solid #3fb37f;padding:2px 0 2px 14px}"
@@ -165,7 +168,7 @@ async def main():
                 await r.shot(f"{pid}_card")
                 await cue(0, 0.0)
                 await E(f"location.hash = {json.dumps(rec_hash(p))}")          # the land-records map loads under the card
-                await r.wait("#ovAbs", 600); await r.wait("#rcMap canvas", 600); await zz(3.0)
+                await r.wait("#ovAbs", 600); await E(NO_SCORE); await r.wait("#rcMap canvas", 600); await zz(3.0)
                 await pin("document.getElementById('rcMap')")
                 await zz(0.3)
                 await cue(1, 0.0)
@@ -193,6 +196,7 @@ async def main():
                 await r.hl("window.__rec.find('#geomBody li', 'road frontage') || window.__rec.row('#geomBody', 'Net developable')", 4)
                 await r.shot(f"{pid}_geom")
                 await trans(rec_hash(p, "water"), ["#wtTiles"], "document.getElementById('wtTiles')", 0.6)
+                await E(NO_SCORE)
                 await cue(4, 0.0)
                 await r.hl("document.getElementById('wtTiles')", 4)
                 await r.point("document.getElementById('wtTiles')", 0.2, 0.5, 900)

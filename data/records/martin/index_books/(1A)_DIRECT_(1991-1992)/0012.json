@@ -1,0 +1,25 @@
+{
+ "county": "Martin",
+ "book": "(1A) DIRECT (1991-1992)",
+ "page": 12,
+ "side": "direct",
+ "record_book": "OPR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-14",
+ "rows": [
+  {
+   "grantor": "AT+T Master Pension Trust Agree. dated Jan. 1, 1984, et al",
+   "surname": "AT+T Master Pension Trust Agree. dated Jan. 1, 1984, et al",
+   "given": "",
+   "grantee": "State St. Bank + Trust Co., Successor Trustee, et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "2nd Correction Mod. DT, etc.",
+   "inst_date": "12 21 84",
+   "file_date": "12 31 92",
+   "book": "24",
+   "page": "727"
+  }
+ ],
+ "notes": "Corporations, Firms and Special, A, fifth sheet (one row)"
+}

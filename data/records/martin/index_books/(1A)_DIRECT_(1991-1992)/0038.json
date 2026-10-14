@@ -1,0 +1,25 @@
+{
+ "county": "Martin",
+ "book": "(1A) DIRECT (1991-1992)",
+ "page": 38,
+ "side": "direct",
+ "record_book": "OPR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-14",
+ "rows": [
+  {
+   "grantor": "Boston Safe Deposit + Trust Co., Trustee, et al",
+   "surname": "Boston Safe Deposit + Trust Co., Trustee, et al",
+   "given": "",
+   "grantee": "Boston Safe Deposit + Trust Co., Trustee, et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Correction Mod. DT, etc.",
+   "inst_date": "12 1 85",
+   "file_date": "12 31 92",
+   "book": "24",
+   "page": "718"
+  }
+ ],
+ "notes": "Corporations, Firms and Special, B, fifth sheet (one row)"
+}

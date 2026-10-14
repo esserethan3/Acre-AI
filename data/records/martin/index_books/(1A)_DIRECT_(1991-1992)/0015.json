@@ -1,0 +1,38 @@
+{
+ "county": "Martin",
+ "book": "(1A) DIRECT (1991-1992)",
+ "page": 15,
+ "side": "direct",
+ "record_book": "OPR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-14",
+ "rows": [
+  {
+   "grantor": "Baldwin, Barbara N., Co-Tr., et al",
+   "surname": "Baldwin, et al",
+   "given": "Barbara N., Co-Tr.",
+   "grantee": "Howard R. Baldwin, Trustee, et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Convey.",
+   "inst_date": "12 16 92",
+   "file_date": "12 23 92",
+   "book": "24",
+   "page": "514"
+  },
+  {
+   "grantor": "Baldwin Family Trust dated 9-8-88, et al",
+   "surname": "Baldwin Family Trust dated 9-8-88, et al",
+   "given": "",
+   "grantee": "Howard R. Baldwin, Trustee, et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Convey.",
+   "inst_date": "12 16 92",
+   "file_date": "12 23 92",
+   "book": "24",
+   "page": "514"
+  }
+ ],
+ "notes": "Baa to Bam tab, second sheet (two rows)"
+}

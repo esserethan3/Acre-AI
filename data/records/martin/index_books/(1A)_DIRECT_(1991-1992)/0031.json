@@ -1,0 +1,51 @@
+{
+ "county": "Martin",
+ "book": "(1A) DIRECT (1991-1992)",
+ "page": 31,
+ "side": "direct",
+ "record_book": "OPR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-14",
+ "rows": [
+  {
+   "grantor": "Bruner, Shirley, et al",
+   "surname": "Bruner, et al",
+   "given": "Shirley",
+   "grantee": "RK Petroleum Corp.",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Conditional Amend. + Ratif. O+GL",
+   "inst_date": "1 15 90",
+   "file_date": "3 12 91",
+   "book": "4",
+   "page": "36"
+  },
+  {
+   "grantor": "Bruner, Shirley Womack",
+   "surname": "Bruner",
+   "given": "Shirley Womack",
+   "grantee": "Cap Rock Electric Coop Inc.",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Grant of Utility ROW + Easement",
+   "inst_date": "2 17 92",
+   "file_date": "2 28 92",
+   "book": "15",
+   "page": "318"
+  },
+  {
+   "grantor": "Bruce, Barbara",
+   "surname": "Bruce",
+   "given": "Barbara",
+   "grantee": "Cap Rock Elect. Coop. Inc.",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Utility ROW + Ease.",
+   "inst_date": "3 6 92",
+   "file_date": "3 20 92",
+   "book": "16",
+   "page": "221"
+  }
+ ],
+ "notes": "Bru tab"
+}

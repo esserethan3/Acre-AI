@@ -1,0 +1,25 @@
+{
+ "county": "Martin",
+ "book": "(1A) DIRECT (1991-1992)",
+ "page": 33,
+ "side": "direct",
+ "record_book": "OPR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-14",
+ "rows": [
+  {
+   "grantor": "Buchanan Trust, The Michael Buchanan and Laurie, et al",
+   "surname": "Buchanan Trust, et al",
+   "given": "The Michael Buchanan and Laurie",
+   "grantee": "Michael Buchanan, et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Convey.",
+   "inst_date": "11 5 92",
+   "file_date": "11 12 92",
+   "book": "23",
+   "page": "612"
+  }
+ ],
+ "notes": "Bu tab, second sheet (one row)"
+}

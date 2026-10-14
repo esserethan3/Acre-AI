@@ -1,0 +1,51 @@
+{
+ "county": "Martin",
+ "book": "15 DIRECT (1988-1990)",
+ "page": 218,
+ "side": "direct",
+ "record_book": "DR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-14",
+ "rows": [
+  {
+   "grantor": "Mann, Grace M., et al",
+   "surname": "Mann, et al",
+   "given": "Grace M.",
+   "grantee": "American Trading + Prod. Corp., et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Agreement to Extend Primary Term O+GL",
+   "inst_date": "1 5 88",
+   "file_date": "3 11 88",
+   "book": "294",
+   "page": "501"
+  },
+  {
+   "grantor": "Maney, Elizabeth A.",
+   "surname": "Maney",
+   "given": "Elizabeth A.",
+   "grantee": "Estevan Vasquez, et ux",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "W.D. with Assumption",
+   "inst_date": "7 18 88",
+   "file_date": "8 26 88",
+   "book": "301",
+   "page": "235"
+  },
+  {
+   "grantor": "Mann, Frances B.",
+   "surname": "Mann",
+   "given": "Frances B.",
+   "grantee": "Helen G. Leftwich",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "P/A",
+   "inst_date": "10 24 89",
+   "file_date": "10 25 89",
+   "book": "313",
+   "page": "389"
+  }
+ ],
+ "notes": "M tab (Man-), first page; rest blank"
+}

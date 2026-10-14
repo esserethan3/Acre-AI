@@ -1,0 +1,64 @@
+{
+ "county": "Martin",
+ "book": "15 DIRECT (1988-1990)",
+ "page": 220,
+ "side": "direct",
+ "record_book": "DR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-14",
+ "rows": [
+  {
+   "grantor": "Marion, John L., Co-Trustee, et al",
+   "surname": "Marion, et al",
+   "given": "John L., Co-Trustee",
+   "grantee": "Anne Windfohr Phillips",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Assign., Bill of Sale + Convey.",
+   "inst_date": "9 25 90",
+   "file_date": "10 10 90",
+   "book": "323",
+   "page": "527"
+  },
+  {
+   "grantor": "Martin, Floyd, et ux",
+   "surname": "Martin, et ux",
+   "given": "Floyd",
+   "grantee": "Rojelio Ramos, et ux",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "W.D.",
+   "inst_date": "10 25 90",
+   "file_date": "10 31 90",
+   "book": "324",
+   "page": "117"
+  },
+  {
+   "grantor": "Martin, (In Re: John G.)",
+   "surname": "Martin",
+   "given": "(In Re: John G.)",
+   "grantee": "The Public",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Affid. of Identity",
+   "inst_date": "11 6 90",
+   "file_date": "11 12 90",
+   "book": "324",
+   "page": "421"
+  },
+  {
+   "grantor": "Marik, Kathleen May Winters",
+   "surname": "Marik",
+   "given": "Kathleen May Winters",
+   "grantee": "Richard Wall Winters",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "C/C P.A.",
+   "inst_date": "10 22 90",
+   "file_date": "12 10 90",
+   "book": "325",
+   "page": "273"
+  }
+ ],
+ "notes": "M tab (Mar-), second page; rest blank"
+}

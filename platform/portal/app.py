@@ -3197,7 +3197,8 @@ def records_doc(request: Request, county: str, apn: str, inst: str, sample: int 
     for f in rd["fields"]:
         if f["key"] == "refers_to":
             f["row"] = by.get(f["value"])
-    return {"instrument": r, "read": {**rd, "needs_look": looks}, "page_urls": [f"/api/records/page/{r['source']}/{iid}/{i + 1}.png" for i in range(len(pg))],
+    page_id = f"{rec['parcel.county']}-{iid}" if r["source"] == "clerk" else iid
+    return {"instrument": r, "read": {**rd, "needs_look": looks}, "page_urls": [f"/api/records/page/{r['source']}/{page_id}/{i + 1}.png" for i in range(len(pg))],
             "page_size": [1275, 1650]}
 
 
@@ -3205,6 +3206,18 @@ def records_doc(request: Request, county: str, apn: str, inst: str, sample: int 
 def records_page(request: Request, source: str, inst: str, n: int):
     current(request)
     iid = inst
+    if source == "clerk":
+        # C<file number>: the instrument's pages from the county's held volume, found through its own record
+        m = re.match(r"^([A-Za-z ]+?)-C([0-9A-Za-z.\-]+)$", iid)
+        if not m:
+            raise HTTPException(404, "a clerk page is addressed as <County>-C<file number>")
+        county, fno = m.group(1), m.group(2)
+        r = next((x for x in instruments.clerk_rows(county) if x["id"] == f"C{fno}"), None)
+        pg = instruments.pages_of(r) if r else []
+        if not pg or n < 1 or n > len(pg):
+            raise HTTPException(404, "no page image held")
+        with open(pg[n - 1], "rb") as fh:
+            return Response(fh.read(), media_type="image/png", headers={"cache-control": "private, max-age=3600"})
     if source != "sample":
         raise HTTPException(404, "no page image held")
     pg = instruments.render_sample(re.sub(r"[^A-Z0-9]", "", iid.upper()))

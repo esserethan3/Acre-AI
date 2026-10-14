@@ -87,11 +87,11 @@ def clerk_rows(county: str) -> list[dict]:
         if k.startswith("_") or not isinstance(r, dict) or not r.get("found", True):
             continue
         lg = r.get("_legal") or {}
-        out.append({"id": f"C{k}", "source": "clerk", "sample": False, "type": r.get("type_code") or "Instrument",
+        out.append({"id": f"C{k}", "source": "clerk", "sample": False, "county": county, "book": r.get("book") or "OPR", "type": r.get("type_code") or "Instrument",
                     "dated": None, "filed": _iso(r.get("file_date_raw")), "volume": r.get("volume"), "page": r.get("page"),
                     "inst": r.get("file_no"), "pages": int(re.sub(r"[^0-9]", "", str(r.get("pages") or "")) or 0) or None,
                     "film_code": r.get("film_code"), "grantors": r.get("_grantors") or [], "grantees": r.get("_grantees") or [],
-                    "legal": {kk: (v if isinstance(v, str) else " ".join(v)) for kk, v in lg.items()}, "index_only": True,
+                    "legal": {kk: (v if isinstance(v, str) else " ".join(v)) for kk, v in lg.items()}, "legal_raw": r.get("legal_raw") or "", "index_only": True,
                     "retrieved": r.get("retrieved")})
     return out
 
@@ -134,13 +134,25 @@ def _unit(legal: dict) -> dict:
             "block": landrecords._blk(get("block", "blk")), "lot": get("lot")}
 
 
+def _same_survey(a: str, b: str) -> bool:
+    """Two survey names as an index and the survey layer spell them: spacing and punctuation aside
+    ('LASALLE CSL' and 'LA SALLE CSL'), and one letter's slip ('BRISCO' for 'BRISCOE')."""
+    import difflib
+    x, y = a.replace(" ", ""), b.replace(" ", "")
+    if not x or not y:
+        return False
+    if x in y or y in x:
+        return True
+    return len(x) >= 6 and len(y) >= 6 and difflib.SequenceMatcher(None, x, y).ratio() >= 0.9
+
+
 def match(inst: dict, surveys: list[dict], chain_parties: set) -> dict:
     u = _unit(inst.get("legal") or {})
     for s in surveys:
         ab = (s.get("abstract_no") or "").lstrip("0")
         sv = _norm(s.get("survey"))
         abs_hit = bool(u["abstract"]) and u["abstract"] == ab
-        sur_hit = bool(u["survey"]) and bool(sv) and (u["survey"] in sv or sv in u["survey"])
+        sur_hit = bool(u["survey"]) and bool(sv) and _same_survey(u["survey"], sv)
         sec_hit = bool(u["section"]) and u["section"] == (s.get("section") or "").lstrip("0")
         blk_ok = (not s.get("block")) or (u["block"] and landrecords._blk(s["block"]).startswith(u["block"].split(" ")[0]))
         if (abs_hit or sur_hit) and sec_hit and blk_ok:
@@ -148,10 +160,12 @@ def match(inst: dict, surveys: list[dict], chain_parties: set) -> dict:
     for s in surveys:
         ab = (s.get("abstract_no") or "").lstrip("0")
         sv = _norm(s.get("survey"))
-        if (u["abstract"] and u["abstract"] == ab) or (u["survey"] and sv and u["survey"] in sv and not u["section"]):
+        if (u["abstract"] and u["abstract"] == ab) or (u["survey"] and sv and _same_survey(u["survey"], sv) and not u["section"]):
             return {"label": "ABSTRACT", "why": f"its legal description names {s.get('abstract') or s.get('survey')} but no section — it may cover another part of the survey"}
     names = {_party(p) for p in (inst.get("grantors") or []) + (inst.get("grantees") or [])}
-    if names & chain_parties:
+    unnamed = not (inst.get("legal") or {}) and (inst.get("legal_raw") or "").strip().upper() in ("", "SEE RECORD")
+    if names & chain_parties and unnamed:                                   # a row whose index entry names any other land is not this tract's
+
         return {"label": "NAME ONLY", "why": "no legal description on the row names this tract; a party on it is in the tract's chain"}
     return {"label": None, "why": "no legal description or party ties it to this tract"}
 
@@ -473,9 +487,57 @@ def _tess_version() -> str:
     return _TV[0]
 
 
+VOL_DIR = os.path.join(ROOT, "cad_local", "raw")                     # <county>/volumes/<BOOK>/<vol>.pdf, as lgs_drive.py fetches them
+PAGE_DIR = os.path.join(ROOT, "cad_local", "pages")                   # rendered pages, <county>/<BOOK>/<vol>/<page>.png
+
+
+def volume_path(county: str, book: str, vol: str) -> str | None:
+    p = os.path.join(VOL_DIR, county.lower(), "volumes", (book or "OPR").upper(), f"{str(vol).lstrip('0') or vol}.pdf")
+    return p if os.path.exists(p) else None
+
+
+def volume_offset(county: str, book: str, vol: str) -> int:
+    """PDF page index of book page 1, minus one: 0 when the scan starts at page 1, else the
+    value calibrated into cad_local/raw/<county>/volumes/offsets.json ({"OPR/60": 2})."""
+    p = os.path.join(VOL_DIR, county.lower(), "volumes", "offsets.json")
+    if not os.path.exists(p):
+        return 0
+    try:
+        return int(json.load(open(p)).get(f"{(book or 'OPR').upper()}/{str(vol).lstrip('0')}", 0))
+    except (ValueError, OSError):
+        return 0
+
+
+def render_volume_pages(county: str, book: str, vol: str, page: int, n: int) -> list[str]:
+    """Book pages page..page+n-1 of a held volume as PNG files (150 dpi), rendered once."""
+    src = volume_path(county, book, vol)
+    if not src:
+        return []
+    import fitz                                                       # PyMuPDF
+    out = []; off = volume_offset(county, book, vol)
+    d = os.path.join(PAGE_DIR, county.lower(), (book or "OPR").upper(), str(vol).lstrip("0")); os.makedirs(d, exist_ok=True)
+    doc = None
+    for k in range(max(1, n)):
+        fn = os.path.join(d, f"{page + k}.png")
+        if not os.path.exists(fn):
+            doc = doc or fitz.open(src)
+            idx = page + k - 1 + off
+            if idx < 0 or idx >= len(doc):
+                break
+            doc[idx].get_pixmap(dpi=150).save(fn)
+        out.append(fn)
+    if doc: doc.close()
+    return out
+
+
 def pages_of(inst: dict) -> list[str]:
     if inst.get("source") == "sample":
         return render_sample(inst["id"])
+    if inst.get("source") == "clerk" and inst.get("volume") and inst.get("page") and inst.get("county"):
+        try:
+            return render_volume_pages(inst["county"], inst.get("book") or "OPR", inst["volume"], int(inst["page"]), int(inst.get("pages") or 1))
+        except (ValueError, TypeError):
+            return []
     return []
 
 

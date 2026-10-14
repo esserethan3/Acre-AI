@@ -319,9 +319,11 @@ async function recDocuments(h, county, apn, body) {
   const d = await api(`${recPath(county, apn)}/documents${recQS(county, apn)}`);
   if (!d.instruments.length) { body.innerHTML = `<div class="card">${recNoDocs(h, county, apn)}</div>`; recBindSample(county, apn); return; }
   const chips = ['All'].concat([...new Set(d.instruments.map(r => r.chip))]);
-  let on = 'All';
+  const nName = d.instruments.filter(r => r.match === 'NAME ONLY').length;
+  let on = 'All', match = nName > 200 && nName < d.instruments.length ? 'named' : 'all';   // a loaded county: thousands of name-only rows start folded
   const draw = () => {
-    const rows = d.instruments.filter(r => on === 'All' || r.chip === on);
+    const rows = d.instruments.filter(r => (on === 'All' || r.chip === on) && (match === 'all' || r.match !== 'NAME ONLY'));
+    const mb = $('#rdMatch'); if (mb) { mb.textContent = match === 'all' ? `Hide the ${nName} name-only rows` : `Show the ${nName} name-only rows too`; }
     $('#rdTable').innerHTML = recDocTable(rows, {select: true, county_name: county, apn});
     $('#rdTable').querySelectorAll('.rdSel').forEach(i => i.onchange = sel);
     $('#rdChips').querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c.dataset.k === on));
@@ -339,6 +341,7 @@ async function recDocuments(h, county, apn, body) {
       <p class="small mute" style="margin-bottom:0">Copy: Texas clerks charge up to $1.00 a page for a non-certified copy. "Index only" rows have no copy in hand yet.</p></div></div>
     <div class="rec-bar"><span id="rdSelN"></span><button class="pri right" id="rdBuild" disabled>Build copy request</button></div>`;
   $('#rdChips').querySelectorAll('.chip').forEach(c => c.onclick = () => { on = c.dataset.k; draw(); sel(); });
+  if (nName) { const b = document.createElement('button'); b.id = 'rdMatch'; b.className = 'sec'; b.style.marginLeft = 'auto'; b.onclick = () => { match = match === 'all' ? 'named' : 'all'; draw(); sel(); }; $('#rdChips').appendChild(b); }
   draw(); sel();
   $('#rdBuild').onclick = async () => {
     const ids = [...body.querySelectorAll('.rdSel:checked')].map(i => i.value);

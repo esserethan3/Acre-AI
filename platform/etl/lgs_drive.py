@@ -15,7 +15,7 @@ stored in the repository. Downloads are skipped when the file is already in plac
 the listed size, so a run can be repeated.
 """
 from __future__ import annotations
-import argparse, base64, json, os, re, sys, time, urllib.parse, urllib.request
+import argparse, base64, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 API = "https://my.microsoftpersonalcontent.com/_api/v2.0"
@@ -35,23 +35,37 @@ class Drive:
         self._token = None; self._token_at = 0.0; self._root = None
 
     def token(self) -> str:
+        """A visitor token, bound to the share: a token only reads the folder's items once the
+        share has been redeemed with it, so every fresh token redeems the link first."""
         if self._token and time.time() - self._token_at < 20 * 60:
             return self._token
         r = urllib.request.Request(TOKEN_URL, data=json.dumps({"appId": APP_ID}).encode(), headers={"Content-Type": "application/json"})
         with urllib.request.urlopen(r, timeout=60) as h:
             self._token = json.loads(h.read())["token"]; self._token_at = time.time()
+        r = urllib.request.Request(f"{API}/shares/{self.enc}/driveItem", headers=self._headers(self._token))
+        with urllib.request.urlopen(r, timeout=60) as h:
+            h.read()
         return self._token
 
+    @staticmethod
+    def _headers(token: str) -> dict:
+        return {"Authorization": "Badger " + token, "Prefer": "autoredeem", "Accept": "application/json"}
+
     def _get(self, url: str) -> dict:
+        last = None
         for attempt in range(4):
             try:
-                r = urllib.request.Request(url, headers={"Authorization": "Badger " + self.token(), "Prefer": "autoredeem", "Accept": "application/json"})
+                r = urllib.request.Request(url, headers=self._headers(self.token()))
                 with urllib.request.urlopen(r, timeout=90) as h:
                     return json.loads(h.read())
+            except urllib.error.HTTPError as e:
+                last = e
+                if e.code in (401, 403):
+                    self._token = None                     # expired or unbound: the next call takes a fresh, redeemed token
+                time.sleep(2 * (attempt + 1))
             except Exception as e:
-                if attempt == 3: raise
-                time.sleep(2 * (attempt + 1)); self._token = None
-        raise RuntimeError("unreachable")
+                last = e; time.sleep(2 * (attempt + 1))
+        raise RuntimeError(f"{url[:120]}: {last}")
 
     def root(self) -> dict:
         if self._root is None:
@@ -95,6 +109,8 @@ class Drive:
         if os.path.exists(fn) and os.path.getsize(fn) == node.get("size"):
             return fn
         url = node.get("@content.downloadUrl") or self._get(f"{API}/drives/{self.root()['parentReference']['driveId']}/items/{node['id']}").get("@content.downloadUrl")
+        if not url:
+            raise RuntimeError(f"{rel}: the drive gave no download address")
         for attempt in range(4):
             try:
                 with urllib.request.urlopen(urllib.request.Request(url), timeout=1800) as h, open(fn + ".part", "wb") as fh:
@@ -110,17 +126,18 @@ class Drive:
         raise RuntimeError("unreachable")
 
     def get(self, path: str) -> list[str]:
-        """A file, or every file under a folder (one level), by path."""
+        """A file, or every file under a folder at any depth, by path."""
         node = self.item(path)
         if "folder" not in node:
             return [self.download(node, path)]
         out = []
-        for k in self.children(node["id"]):
-            if "folder" in k:
-                for kk in self.children(k["id"]):
-                    if "folder" not in kk: out.append(self.download(kk, f"{path}/{k['name']}/{kk['name']}"))
-            else:
-                out.append(self.download(k, f"{path}/{k['name']}"))
+        def walk(n, rel):
+            for k in self.children(n["id"]):
+                if "folder" in k:
+                    walk(k, f"{rel}/{k['name']}")
+                elif k.get("size"):
+                    out.append(self.download(k, f"{rel}/{k['name']}")); print(out[-1], k.get("size"), flush=True)
+        walk(node, path)
         return out
 
     def volume(self, book: str, vol: int) -> str:
@@ -151,7 +168,7 @@ def main() -> None:
         print(f"{t['name']}: {len(t.get('children', []))} folders, {sum((c.get('size') or 0) for c in t.get('children', [])) / 1e9:.1f} GB")
         for c in t.get("children", []): show(c, 1)
     if a.get:
-        for fn in d.get(a.get): print(fn, os.path.getsize(fn))
+        print(len(d.get(a.get)), "files in place")
     if a.volumes and a.vol:
         fn = d.volume(a.volumes, a.vol); print(fn, os.path.getsize(fn))
 

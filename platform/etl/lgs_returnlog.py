@@ -35,7 +35,7 @@ INST = re.compile(r"^(\d{5,10})\s")
 COLS = {"number": (0, 12), "type": (12, 39), "vol": (39, 45), "page": (45, 51), "file_date": (51, 63), "time": (63, 74), "inst_date": (74, 86), "legal": (86, 144)}
 GRANTOR, GRANTEE, RETURN = (2, 50), (50, 98), 98
 
-SURVEY_WORDS = {"T&P RR": "T&P RR CO", "T & P RR": "T&P RR CO", "T&P RR CO": "T&P RR CO", "H&TC RR": "H&TC RR CO", "T&P": "T&P RR CO"}
+SURVEY_PATTERNS = [(r"\bT ?& ?P\b", "T&P RR CO"), (r"\bH ?& ?TC\b", "H&TC RR CO"), (r"\bT ?& ?NO\b", "T&NO RR CO"), (r"\bG ?C ?& ?S ?F\b", "GC&SF RR CO")]
 
 
 def lines_of(path: str) -> list[str]:
@@ -61,8 +61,8 @@ def parse_legal(text: str) -> dict:
     m = re.search(r"\bT-? ?(\d+)-? ?([NS])\b", t)
     if m: blk = (blk + " " if blk else "") + f"T{m.group(1)}{m.group(2)}"
     if blk: out["Block"] = blk
-    for k, v in SURVEY_WORDS.items():
-        if re.search(r"\b" + re.escape(k) + r"\b", t):
+    for pat, v in SURVEY_PATTERNS:
+        if re.search(pat, t):
             out["Survey"] = v; break
     m = re.search(r"\b([A-Z][A-Z&' ]{1,24}?) CSL\b", t)
     if m: out["Survey"] = m.group(1).strip() + " CSL"
@@ -115,18 +115,42 @@ def parse_lines(lines: list[str], source: str) -> tuple[list[dict], dict]:
     for r in out:
         r["_legal"] = parse_legal(r["legal_raw"])
         r["found"] = True
+        r["book"] = "OPR"                                  # the return log indexes the Official Public Records volumes
+    # the page span of each instrument: to the next instrument's first page in the same volume (the log carries no page count)
+    by_vol: dict = {}
+    for r in out:
+        try: by_vol.setdefault(r["volume"], []).append((int(r["page"]), r))
+        except ValueError: pass
+    for vol, items in by_vol.items():
+        items.sort(key=lambda x: x[0])
+        for i, (pg, r) in enumerate(items):
+            nxt = items[i + 1][0] if i + 1 < len(items) else None
+            r["pages"] = (nxt - pg) if nxt and 0 < nxt - pg <= 60 else None
     return out, dict(tally)
 
 
+def is_numeric_log(path: str) -> bool:
+    """A Word document whose first lines name the numeric return log (the grantor and grantee
+    documents beside it name their own index)."""
+    try:
+        import docx
+        head = " ".join(p.text for p in docx.Document(path).paragraphs[:6]).upper()
+    except Exception:
+        return False
+    return "RETURN LOG" in head and "NUMERIC" in head
+
+
 def numeric_logs(src: str) -> list[tuple[str, str]]:
-    """(year, path) for every numeric log under src: <year>/<year>N.docx."""
+    """(year, path) for every numeric log under src, at any depth: <year>/<year>N.docx for the
+    early years, <year>/NUMERIC/<month>.docx or <year>/<month>/… for the later ones."""
     out = []
     for y in sorted(os.listdir(src)):
         d = os.path.join(src, y)
-        if not os.path.isdir(d): continue
-        for f in sorted(os.listdir(d)):
-            if re.fullmatch(r"\d{4}N\.docx", f, re.I):
-                out.append((y, os.path.join(d, f)))
+        if not os.path.isdir(d) or not re.match(r"\d{4}", y): continue
+        for root, _, files in os.walk(d):
+            for f in sorted(files):
+                if f.lower().endswith(".docx") and (re.fullmatch(r"\d{4}N\.docx", f, re.I) or is_numeric_log(os.path.join(root, f))):
+                    out.append((y[:4], os.path.join(root, f)))
     return out
 
 

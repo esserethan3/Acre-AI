@@ -1,0 +1,51 @@
+{
+ "county": "Martin",
+ "book": "(1A) DIRECT (1991-1992)",
+ "page": 100,
+ "side": "direct",
+ "record_book": "OPR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-14",
+ "rows": [
+  {
+   "grantor": "Feelin' Fit Products, Inc., et al",
+   "surname": "Feelin' Fit Products, Inc., et al",
+   "given": "",
+   "grantee": "Feelin' Fit Products, Inc.",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Agree. Assign. + BOS",
+   "inst_date": "1 1 93",
+   "file_date": "12 28 92",
+   "book": "24",
+   "page": "587"
+  },
+  {
+   "grantor": "Farmers Home Admin., et al",
+   "surname": "Farmers Home Admin., et al",
+   "given": "",
+   "grantee": "J. C. Tunnell, et ux",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Rel. of DT",
+   "inst_date": "12 29 92",
+   "file_date": "12 30 92",
+   "book": "24",
+   "page": "642"
+  },
+  {
+   "grantor": "Four Way Gin Co., Inc., et al",
+   "surname": "Four Way Gin Co., Inc., et al",
+   "given": "",
+   "grantee": "Southern Cotton Oil Co., a Div. of Archer Daniels Midland Co.",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Notice of FF Amend.",
+   "inst_date": "- - -",
+   "file_date": "12 31 92",
+   "book": "24",
+   "page": "656"
+  }
+ ],
+ "notes": "Corporations, Firms and Special, F, tenth sheet"
+}

@@ -1,0 +1,103 @@
+{
+ "county": "Martin",
+ "book": "(1A) DIRECT (1991-1992)",
+ "page": 233,
+ "side": "direct",
+ "record_book": "OPR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-14",
+ "rows": [
+  {
+   "grantor": "Qualia, Charles R.",
+   "surname": "Qualia",
+   "given": "Charles R.",
+   "grantee": "Southwest Royalties, Inc.",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Assign. of O+GL",
+   "inst_date": "10 23 90",
+   "file_date": "6 10 91",
+   "book": "6",
+   "page": "668"
+  },
+  {
+   "grantor": "Quattlebaum, Bill, et al",
+   "surname": "Quattlebaum, et al",
+   "given": "Bill",
+   "grantee": "Bill Quattlebaum, Trst., et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Resign. of Trst. - Appt. of Sub. Trst.",
+   "inst_date": "9 11 91",
+   "file_date": "9 16 91",
+   "book": "9",
+   "page": "661"
+  },
+  {
+   "grantor": "Queen, Annie B.",
+   "surname": "Queen",
+   "given": "Annie B.",
+   "grantee": "Phillips Petroleum Co.",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "R.O.W. Contract",
+   "inst_date": "12 1 91",
+   "file_date": "1 16 92",
+   "book": "13",
+   "page": "645"
+  },
+  {
+   "grantor": "Queen, Sharon",
+   "surname": "Queen",
+   "given": "Sharon",
+   "grantee": "Phillips Petroleum Co.",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "R.O.W. Contract",
+   "inst_date": "11 14 91",
+   "file_date": "1 16 92",
+   "book": "13",
+   "page": "647"
+  },
+  {
+   "grantor": "Queen, Jennifer",
+   "surname": "Queen",
+   "given": "Jennifer",
+   "grantee": "Phillips Petroleum Co.",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "R.O.W. Contract",
+   "inst_date": "10 29 91",
+   "file_date": "1 16 92",
+   "book": "13",
+   "page": "649"
+  },
+  {
+   "grantor": "Queen, Alma Lee",
+   "surname": "Queen",
+   "given": "Alma Lee",
+   "grantee": "Phillips Petroleum Co.",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "R.O.W. Contract",
+   "inst_date": "10 25 91",
+   "file_date": "1 16 92",
+   "book": "13",
+   "page": "651"
+  },
+  {
+   "grantor": "Quido, Joyce, et al",
+   "surname": "Quido, et al",
+   "given": "Joyce",
+   "grantee": "Osado Properties, et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Notice Seismic Opt. Agr.",
+   "inst_date": "5 22 92",
+   "file_date": "8 10 92",
+   "book": "20",
+   "page": "569"
+  }
+ ],
+ "notes": "Q tab"
+}

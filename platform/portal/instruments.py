@@ -126,12 +126,29 @@ def _read_clerk_rows(county: str, path: str) -> list[dict]:
     return out
 
 
+_MONTHS = {"JAN": 1, "FEB": 2, "MAR": 3, "MCH": 3, "APR": 4, "APL": 4, "MAY": 5, "JUN": 6, "JUL": 7, "AUG": 8, "SEP": 9, "OCT": 10, "NOV": 11, "DEC": 12}
+
+
 def _iso(s) -> str | None:
-    m = re.match(r"\s*(\d{1,2})/(\d{1,2})/(\d{4})", str(s or ""))
+    """A clerk's date as ISO: the vendor's M/D/YYYY, ISO itself, or an index book's hand-written
+    'M D YY' and 'Mch 11 85' (a two-digit year in the ledgers is the 1800s or 1900s; the books end in 1992)."""
+    t = str(s or "").strip()
+    m = re.match(r"(\d{1,2})/(\d{1,2})/(\d{4})", t)
     if m:
         return f"{m.group(3)}-{int(m.group(1)):02d}-{int(m.group(2)):02d}"
-    m = re.match(r"\s*(\d{4})-(\d{2})-(\d{2})", str(s or ""))
-    return m.group(0).strip() if m else None
+    m = re.match(r"(\d{4})-(\d{2})-(\d{2})", t)
+    if m:
+        return m.group(0)
+    m = re.match(r"(?:RE-?\s*)?(\d{1,2}|[A-Za-z]{3,5})\.?\s+(\d{1,2})\s+(\d{2}|\d{4})\s*$", t, re.I)
+    if not m:
+        return None
+    mo = int(m.group(1)) if m.group(1).isdigit() else _MONTHS.get(m.group(1)[:3].upper(), 0)
+    d, y = int(m.group(2)), int(m.group(3))
+    if not (1 <= mo <= 12 and 1 <= d <= 31):
+        return None
+    if y < 100:
+        y += 1900                                            # the loader writes the ledgers' dates with the century; this is the fallback
+    return f"{y:04d}-{mo:02d}-{d:02d}"
 
 
 def sample_rows(county: str, apn: str) -> list[dict]:
@@ -187,10 +204,25 @@ def _survey_keys(surveys: list[dict]) -> list[tuple]:
     return [((s.get("abstract_no") or "").lstrip("0"), _norm(s.get("survey")), (s.get("section") or "").lstrip("0"), landrecords._blk(s["block"]) if s.get("block") else "", s) for s in surveys]
 
 
+_FIRM = re.compile(r"\b(INC|CO|CORP|CORPORATION|COMPANY|LTD|LP|LLC|BANK|TRUST|PARTNERS|PARTNERSHIP|ASSN|ASSOCIATION|CHURCH|DISTRICT|COUNTY|CITY|STATE|OF)\b")
+
+
+def _name_forms(p: str) -> set:
+    """A party as the clerk wrote it, and for a person the other name order too: the vendor's index
+    writes 'YATER WILLA JO', the hand-written index books write the grantee 'Willa Jo Yater'."""
+    n = _party(p)
+    out = {n}
+    w = n.split()
+    if 2 <= len(w) <= 4 and not _FIRM.search(n):
+        out.add(" ".join([w[-1]] + w[:-1]))                 # Willa Jo Yater -> YATER WILLA JO
+        out.add(" ".join(w[1:] + [w[0]]))                   # YATER WILLA JO -> WILLA JO YATER
+    return out
+
+
 def _names_of(inst: dict) -> frozenset:
     n = inst.get("_names")
     if n is None:
-        n = inst["_names"] = frozenset(_party(p) for p in (inst.get("grantors") or []) + (inst.get("grantees") or []))
+        n = inst["_names"] = frozenset().union(*(_name_forms(p) for p in (inst.get("grantors") or []) + (inst.get("grantees") or [])))
     return n
 
 

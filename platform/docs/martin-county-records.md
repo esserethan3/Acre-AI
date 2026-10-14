@@ -70,10 +70,31 @@ first page in the same volume; the log carries no page count.
   a synthetic volume; running it needs the command allowed, or the volumes placed beside the
   portal by hand. 88 GB will not fit this container in any case; volumes are fetched on demand
   and cached.
-- **1883 to 1992.** The index for those years exists only as scanned index books (direct and
-  reverse, by period). Typed pages read with tesseract; the handwritten decades need a vision
-  model (Claude through the API, structured extraction into index rows). Accuracy and cost per
-  page are measured on a sample before any full run.
+- **1883 to 1992: the index books.** The index for those years exists only as 26 scanned,
+  hand-written ledgers (direct by grantor and reverse by grantee, by period; the 1991-1992 book
+  points into the OPR volumes and the mechanics-lien book, the earlier books into the deed
+  records). Every page of every book is handwriting, so OCR reads nothing; each page is read by
+  a vision model into rows. The readings live in the repository under
+  `data/records/martin/index_books/<book>/<page>.json` (county, book, page, side, the record book
+  the page points into, the rows as written with "?" on a word not read with confidence, and a
+  note on the page), and `lgs_returnlog.py --index-books data/records/martin/index_books` loads
+  them into the instruments file as rows keyed `IB-<book>-<page>-<line>`, with the book's own
+  period supplying the century of the ledgers' two-digit years. `platform/etl/lgs_htr.py` is the
+  automatic reader (one page per call, the ledger's column headings in the prompt, a resumable
+  run); it needs an `ANTHROPIC_API_KEY` in the environment. Without one the pages are read in the
+  session, page by page, which is how the first book was done.
+
+  Done: **(1A) DIRECT (1991-1992)**, all 316 pages (two printed key-table sheets, eight blank
+  sheets and one tab divider carry no rows): 7,759 rows, 7,694 into OPR volumes 1 to 24, 65 into
+  the mechanics-lien book MML 10. Plus one gold page (page 40 of 1 DIRECT-REVERSE 1883-1907,
+  43 rows) read as the check sample. The desk reads the ledgers' name order both ways ("Yater
+  Willa Jo" and "Willa Jo Yater" are the same party), so an index-book row reaches a tract
+  through its parties like any other "SEE RECORD" row.
+
+  To do, in this order: the DIRECT books 1883-1990 (1, 2&3, 4&5, 6, 7, 8, 9, 10, 11, 12, 13, 14,
+  15: about 3,800 pages, downloaded to `cad_local/raw/martin/Index Books/`), then the REVERSE
+  books (the same instruments by grantee: a cross-check, not new instruments). At the rate of the
+  first book that is roughly 90,000 rows.
 - **The instrument text itself.** Every volume page can be read the same way: tesseract for
   typed pages (free, slow: on the order of days of CPU for the whole county), a vision model
   for handwritten pages (paid per page). The reader already pulls terms and flags from page
@@ -86,12 +107,12 @@ first page in the same volume; the log carries no page count.
 
 | | |
 |---|---|
-| Instruments in `Martin.instruments.json` | 134,676, file numbers 1993 through August 2026 |
+| Instruments in `Martin.instruments.json` | 142,478: 134,676 with file numbers 1993 through August 2026, plus 7,802 index-book rows 1983–1992 (the (1A) DIRECT book and the gold page) |
 | From the numeric return logs (Word, 1993 to 2019) | 1993 to 1995 and 1996 to 2019, one document a year to 2011 and one a month after |
 | From the numeric index PDFs (the vendor's web print, 2020 to 2026) | 2020 to August 2026, one a month |
 | Added from the yearly grantor index PDFs | 1,158, almost all in 2017, where the monthly logs miss two months |
-| Legal description parsed to a survey unit | 90,924 (68%) |
-| "SEE RECORD" or another entry that names no land | 14,135 "SEE RECORD" (10%), plus "SEE INSTRUMENT", "MULTIPLE PROPERTIES" and references |
+| Legal description parsed to a survey unit | 90,924 (64%; the index books carry no legal description, every row of theirs is "See Record") |
+| "SEE RECORD" or another entry that names no land | 21,894 "SEE RECORD" (15%; 14,135 in the vendor's index, 7,759 in the index book), plus "SEE INSTRUMENT", "MULTIPLE PROPERTIES" and references |
 | Duplicate file numbers across overlapping monthly prints | 9,495, the later print kept |
 | Without a party | 18 |
 

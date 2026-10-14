@@ -191,6 +191,28 @@ def numeric_logs(src: str) -> list[tuple[str, str]]:
     return out
 
 
+LEDGER_MONTHS = {"JAN": 1, "FEB": 2, "MAR": 3, "MCH": 3, "APR": 4, "APL": 4, "MAY": 5, "JUN": 6, "JUL": 7, "AUG": 8, "SEP": 9, "OCT": 10, "NOV": 11, "DEC": 12}
+
+
+def ledger_date(raw, span: tuple | None) -> str:
+    """An index book's hand-written date ('9 4 91', 'Mch 11 85', 'Apl 15 1887', 'Re- 8 7 92') as the
+    vendor's M/D/YYYY, the century of a two-digit year taken from the book's own period; anything
+    else (a blank, a '?') is kept as written."""
+    t = str(raw or "").strip()
+    m = re.match(r"(?:RE-?\s*)?(\d{1,2}|[A-Za-z]{3,5})\.?\s+(\d{1,2})\s+(\d{2}|\d{4})\s*$", t, re.I)
+    if not m:
+        return t
+    mo = int(m.group(1)) if m.group(1).isdigit() else LEDGER_MONTHS.get(m.group(1)[:3].upper(), 0)
+    d, y = int(m.group(2)), int(m.group(3))
+    if not (1 <= mo <= 12 and 1 <= d <= 31):
+        return t
+    if y < 100:
+        c = (span[0] // 100) * 100 if span else 1900
+        y = c + y if (not span or c + y <= span[1] + 1) else c - 100 + y        # '07' in the 1883-1907 book is 1907, '85' is 1885; '91' in 1991-1992 is 1991
+        if span and y < span[0] - 15 and c + 100 + y - c <= span[1] + 1: y += 100
+    return f"{mo:02d}/{d:02d}/{y:04d}"
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--county", required=True); ap.add_argument("--src", required=True)
@@ -244,18 +266,23 @@ def main() -> None:
         for book in sorted(os.listdir(a.index_books)):
             bd = os.path.join(a.index_books, book)
             if not os.path.isdir(bd) or book == "gold": continue
+            m_span = re.search(r"\((\d{4})-(\d{4})\)", book)
+            span = (int(m_span.group(1)), int(m_span.group(2))) if m_span else None
             for f in sorted(os.listdir(bd)):
                 if not f.endswith(".json"): continue
                 pg = json.load(open(os.path.join(bd, f)))
                 for i, row in enumerate(pg.get("rows") or [], 1):
                     bk = str(row.get("book") or "").strip(); pgno = str(row.get("page") or "").strip()
+                    m_bk = re.match(r"^([A-Za-z]+)\s*(\d.*)$", bk)      # "MML 10": the mechanics-lien book, volume 10
+                    rb = m_bk.group(1).upper() if m_bk else (pg.get("record_book") or "DR")
+                    if m_bk: bk = m_bk.group(2)
                     key = f"IB-{book}-{pg['page']:04d}-{i:02d}"
                     if key in records: continue
                     g1 = [x for x in [row.get("grantor", "")] if x]; g2 = [x for x in [row.get("grantee", "")] if x]
                     records[key] = {"file_no": key, "type_code": row.get("kind") or "", "volume": bk.lstrip("0") or bk, "page": pgno.split("-")[0].lstrip("0") or pgno,
-                                    "page_span_text": pgno, "file_date_raw": row.get("file_date") or "", "inst_date_raw": row.get("inst_date") or "", "acres": row.get("acres") or "",
+                                    "page_span_text": pgno, "file_date_raw": ledger_date(row.get("file_date"), span), "inst_date_raw": ledger_date(row.get("inst_date"), span), "acres": row.get("acres") or "",
                                     "_grantors": g1, "_grantees": g2, "_legal": parse_legal(row.get("legal") or ""), "legal_raw": row.get("legal") or "",
-                                    "book": pg.get("record_book") or "DR", "found": True, "index_year": book, "retrieved": today,
+                                    "book": rb, "found": True, "index_year": book, "retrieved": today,
                                     "source": f"index book {book} page {pg['page']} line {i} ({pg.get('read_by') or pg.get('model') or 'reading'})",
                                     "index_side": pg.get("side"), "read_confidence": "the page's reading; '?' marks words not read"}
                     n_ib += 1

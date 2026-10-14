@@ -1,0 +1,170 @@
+#!/usr/bin/env python3
+"""
+lgs_returnlog — a county clerk's LGS "instrument return log" (the numeric index the
+vendor prints one Word document a year) into the portal's instrument records.
+    python3 platform/etl/lgs_returnlog.py --county Martin --src <dir>            # parse, report, no write
+    python3 platform/etl/lgs_returnlog.py --county Martin --src <dir> --write    # cad_local/Martin.instruments.json
+<dir> holds one folder per year with the year's documents; the numeric log is the
+one named <year>N.docx (the GR and GE documents are the same rows sorted by party).
+
+The log is a fixed-width report in Courier, 144 columns:
+    NUMBER      TYPE                       VOL   PAGE  FILE DATE   TIME       INST DATE   LEGAL DESCRIPTION
+      GRANTOR(S)                                      GRANTEE(S)                                      RETURN ADDRESS
+An instrument is one line and then its party lines (grantor at column 2, grantee at
+column 50, both continuing on further lines, and across a page break past the next
+page's header). The return address column is not kept: it is the mailing address of a
+party, not a fact about the land.
+
+What this writes, per instrument (cad_local/<County>.instruments.json, the file
+platform/portal/instruments.clerk_rows reads): the file number, the clerk's type text,
+volume and page, file and instrument dates, the grantors and grantees as the index
+spells them, the legal description as printed, and the survey unit parsed out of it
+(section, block with its township, survey, abstract, lot, league and labor) so the
+records desk can match the row to a tract's survey. "SEE RECORD" means the index
+carries no legal description: the row can match a tract by its parties only, until
+the instrument's page is read.
+"""
+from __future__ import annotations
+import argparse, collections, datetime, json, os, re, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+CAD = os.path.join(ROOT, "cad_local")
+
+HEAD = re.compile(r"INSTRUMENT RETURN LOG|^\s*MAILED OUT|^NUMBER\s+TYPE|^\s*GRANTOR\(S\)")
+INST = re.compile(r"^(\d{5,10})\s")
+COLS = {"number": (0, 12), "type": (12, 39), "vol": (39, 45), "page": (45, 51), "file_date": (51, 63), "time": (63, 74), "inst_date": (74, 86), "legal": (86, 144)}
+GRANTOR, GRANTEE, RETURN = (2, 50), (50, 98), 98
+
+SURVEY_WORDS = {"T&P RR": "T&P RR CO", "T & P RR": "T&P RR CO", "T&P RR CO": "T&P RR CO", "H&TC RR": "H&TC RR CO", "T&P": "T&P RR CO"}
+
+
+def lines_of(path: str) -> list[str]:
+    import docx
+    return [p.text.replace("\xa0", " ") for p in docx.Document(path).paragraphs]
+
+
+def col(line: str, key: str) -> str:
+    a, b = COLS[key]
+    return line[a:b].strip()
+
+
+def parse_legal(text: str) -> dict:
+    """The survey unit named by a legal description as the index prints it."""
+    t = re.sub(r"\s+", " ", (text or "").upper()).strip()
+    out: dict = {}
+    if not t or t == "SEE RECORD":
+        return out
+    m = re.search(r"\bSEC(?:TION)?\.? ?(\d+[A-Z]?)\b", t)
+    if m: out["Sec"] = m.group(1)
+    m = re.search(r"\bBLK\.? ?([A-Z0-9]+)\b", t)
+    blk = m.group(1) if m else ""
+    m = re.search(r"\bT-? ?(\d+)-? ?([NS])\b", t)
+    if m: blk = (blk + " " if blk else "") + f"T{m.group(1)}{m.group(2)}"
+    if blk: out["Block"] = blk
+    for k, v in SURVEY_WORDS.items():
+        if re.search(r"\b" + re.escape(k) + r"\b", t):
+            out["Survey"] = v; break
+    m = re.search(r"\b([A-Z][A-Z&' ]{1,24}?) CSL\b", t)
+    if m: out["Survey"] = m.group(1).strip() + " CSL"
+    m = re.search(r"\b(?:A-|ABST\.? ?|ABSTRACT ?)(\d+)\b", t)
+    if m: out["Abst"] = m.group(1)
+    m = re.search(r"\bLOTS? ?([0-9A-Z,&\- ]+?)(?= BLK| BLOCK| OF| ADD| SUB|$)", t)
+    if m: out["Lot"] = m.group(1).strip(" ,")
+    m = re.search(r"\bLBR\.? ?(\d+)\b", t)
+    if m: out["Labor"] = m.group(1)
+    m = re.search(r"\bLGE\.? ?(\d+)\b", t)
+    if m: out["League"] = m.group(1)
+    m = re.search(r"\b(\d+(?:\.\d+)?) ?A(?:C|CRES)?\b", t)
+    if m: out["Acres"] = m.group(1)
+    m = re.match(r"^((?:[NSEW]{1,2}/[0-9]+ ?)+)", t)
+    if m: out["Part"] = m.group(1).strip()
+    if "Sec" not in out and out.get("League") and "CSL" in (out.get("Survey") or ""):
+        out["Sec"] = out["League"]        # a county school land survey is laid out in leagues; the survey layer carries the league as the section
+    return out
+
+
+def parse_lines(lines: list[str], source: str) -> tuple[list[dict], dict]:
+    """Instrument records from the log's lines, with a tally of what was skipped."""
+    out, cur, tally = [], None, collections.Counter()
+    for raw in lines:
+        line = raw.rstrip("\n")
+        if not line.strip():
+            continue                                   # a blank line ends a page, not an instrument: its parties can continue past the page header
+        if HEAD.search(line):
+            tally["header lines"] += 1
+            continue
+        m = INST.match(line)
+        if m and len(line) >= COLS["inst_date"][0]:
+            if cur: out.append(cur)
+            cur = {"file_no": m.group(1), "type_code": col(line, "type"), "volume": col(line, "vol").lstrip("0") or col(line, "vol"),
+                   "page": col(line, "page").lstrip("0") or col(line, "page"), "file_date_raw": col(line, "file_date"), "file_time": col(line, "time"),
+                   "inst_date_raw": col(line, "inst_date"), "legal_raw": col(line, "legal"), "_grantors": [], "_grantees": [], "source": source}
+            continue
+        if cur is None:
+            tally["lines outside an instrument"] += 1
+            continue
+        g1 = line[GRANTOR[0]:GRANTOR[1]].strip(); g2 = line[GRANTEE[0]:GRANTEE[1]].strip()
+        if not g1 and not g2 and line[RETURN:].strip() == "" and line[COLS["legal"][0]:].strip():
+            cur["legal_raw"] = (cur["legal_raw"] + " " + line[COLS["legal"][0]:].strip()).strip()   # a wrapped legal description
+            continue
+        if g1: cur["_grantors"].append(g1)
+        if g2: cur["_grantees"].append(g2)
+        if not g1 and not g2:
+            tally["return-address lines"] += 1
+    if cur: out.append(cur)
+    for r in out:
+        r["_legal"] = parse_legal(r["legal_raw"])
+        r["found"] = True
+    return out, dict(tally)
+
+
+def numeric_logs(src: str) -> list[tuple[str, str]]:
+    """(year, path) for every numeric log under src: <year>/<year>N.docx."""
+    out = []
+    for y in sorted(os.listdir(src)):
+        d = os.path.join(src, y)
+        if not os.path.isdir(d): continue
+        for f in sorted(os.listdir(d)):
+            if re.fullmatch(r"\d{4}N\.docx", f, re.I):
+                out.append((y, os.path.join(d, f)))
+    return out
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--county", required=True); ap.add_argument("--src", required=True)
+    ap.add_argument("--write", action="store_true"); ap.add_argument("--cad-dir", default=CAD)
+    a = ap.parse_args()
+    logs = numeric_logs(a.src)
+    if not logs:
+        sys.exit(f"no <year>N.docx under {a.src}")
+    records, by_year, tallies, dup = {}, collections.Counter(), collections.Counter(), 0
+    today = datetime.date.today().isoformat()
+    for year, path in logs:
+        rows, tally = parse_lines(lines_of(path), f"LGS return log {os.path.basename(path)}")
+        for k, v in tally.items(): tallies[k] += v
+        for r in rows:
+            r["retrieved"] = today; r["index_year"] = year
+            if r["file_no"] in records: dup += 1
+            records[r["file_no"]] = r
+        by_year[year] = len(rows)
+        print(f"{year}: {len(rows):6,d} instruments from {os.path.basename(path)}" + (f"  skipped {tally}" if tally.get("lines outside an instrument") else ""), flush=True)
+    types = collections.Counter(r["type_code"] for r in records.values())
+    with_legal = sum(1 for r in records.values() if r["_legal"])
+    see_record = sum(1 for r in records.values() if r["legal_raw"].upper() == "SEE RECORD")
+    no_party = sum(1 for r in records.values() if not r["_grantors"] and not r["_grantees"])
+    print(f"\n{len(records):,d} instruments, {len(by_year)} years ({min(by_year)}–{max(by_year)}), {dup} duplicate file numbers overwritten, {no_party} with no party")
+    print(f"legal description parsed on {with_legal:,d} ({with_legal / max(1, len(records)):.0%}); 'SEE RECORD' on {see_record:,d} ({see_record / max(1, len(records)):.0%})")
+    print("types:", ", ".join(f"{t} {n:,d}" for t, n in types.most_common(12)))
+    print("tallies:", dict(tallies))
+    if a.write:
+        path = os.path.join(a.cad_dir, f"{a.county}.instruments.json")
+        meta = {"_meta": {"county": a.county, "source": "LGS instrument return log (numeric), one document a year", "years": dict(sorted(by_year.items())),
+                          "instruments": len(records), "built": today, "builder": "platform/etl/lgs_returnlog.py"}}
+        with open(path, "w", encoding="utf-8") as fh:
+            json.dump({**meta, **records}, fh)
+        print("wrote", path, f"{os.path.getsize(path) / 1e6:.1f} MB")
+
+
+if __name__ == "__main__":
+    main()

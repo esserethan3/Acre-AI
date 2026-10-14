@@ -1,0 +1,90 @@
+{
+ "county": "Martin",
+ "book": "15 DIRECT (1988-1990)",
+ "page": 57,
+ "side": "direct",
+ "record_book": "DR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-14",
+ "rows": [
+  {
+   "grantor": "Coleman, George L., aka George L. Coleman, Jr.",
+   "surname": "Coleman, aka George L. Coleman, Jr.",
+   "given": "George L.",
+   "grantee": "George L. Coleman, Trustee, et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Deed",
+   "inst_date": "6 1 90",
+   "file_date": "8 15 90",
+   "book": "322",
+   "page": "97"
+  },
+  {
+   "grantor": "Cobb, James A., Deceased",
+   "surname": "Cobb, Deceased",
+   "given": "James A.",
+   "grantee": "In Re: Estate of",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Cert. of Auth. of Probate Proceedings",
+   "inst_date": "9 26 90",
+   "file_date": "10 2 90",
+   "book": "323",
+   "page": "277"
+  },
+  {
+   "grantor": "Coffman, Duard K.",
+   "surname": "Coffman",
+   "given": "Duard K.",
+   "grantee": "Montgomery Production, Inc.",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Partial Assign. + B.O.S.",
+   "inst_date": "6 1 90",
+   "file_date": "12 11 90",
+   "book": "325",
+   "page": "293"
+  },
+  {
+   "grantor": "Coleman, Carla Jean?, et al",
+   "surname": "Coleman, et al",
+   "given": "Carla Jean?",
+   "grantee": "Stephen C. Cole",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "OG+ML",
+   "inst_date": "10 22 90",
+   "file_date": "12 18 90",
+   "book": "325",
+   "page": "445"
+  },
+  {
+   "grantor": "Coleman, Marvin H., by Trustee, et al",
+   "surname": "Coleman, et al",
+   "given": "Marvin H., by Trustee",
+   "grantee": "Philip M. Coleman",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Assign.",
+   "inst_date": "12 19 90",
+   "file_date": "12 27 90",
+   "book": "325",
+   "page": "657"
+  },
+  {
+   "grantor": "Cole, Stephen C., et al",
+   "surname": "Cole, et al",
+   "given": "Stephen C.",
+   "grantee": "Parker + Parsley Development Partners, L.P., et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Assign. OG+ML",
+   "inst_date": "12 13 90",
+   "file_date": "12 28 90",
+   "book": "325",
+   "page": "667"
+  }
+ ],
+ "notes": "Co tab, second page"
+}

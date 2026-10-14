@@ -33,6 +33,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 HEAD = re.compile(r"INSTRUMENT RETURN LOG|^\s*MAILED OUT|^NUMBER\s+TYPE|^\s*GRANTOR\(S\)")
 INST = re.compile(r"^(\d{5,10})\s")
+# number, type, volume, page, file date, time, instrument date, legal: the same report whichever print,
+# the columns a little different between the Word and the PDF prints, so the line is read by its parts
+INST_LINE = re.compile(r"^(\d{5,10})\s+(.*?)\s+(\d{1,6})\s+(\d{1,5})\s+(\d\d/\d\d/\d{4})\s*(\d{1,2}:\d\d[ap]m)?\s*(\d\d/\d\d/\d{4})?\s*(.*)$")
 COLS = {"number": (0, 12), "type": (12, 39), "vol": (39, 45), "page": (45, 51), "file_date": (51, 63), "time": (63, 74), "inst_date": (74, 86), "legal": (86, 144)}
 GRANTOR, GRANTEE, RETURN = (2, 50), (50, 98), 98
 
@@ -40,12 +43,36 @@ SURVEY_PATTERNS = [(r"\bT ?& ?P\b", "T&P RR CO"), (r"\bH ?& ?TC\b", "H&TC RR CO"
 
 
 def lines_of(path: str) -> list[str]:
+    """The report's lines: a Word document's paragraphs, or a text PDF's layout text (the
+    later years come from the vendor's web system as PDFs in the same report)."""
+    if path.lower().endswith(".pdf"):
+        import subprocess
+        txt = subprocess.run(["pdftotext", "-layout", path, "-"], capture_output=True, text=True, check=True).stdout
+        return [l for l in txt.replace("\f", "\n").splitlines()]
     import docx
     return [p.text.replace("\xa0", " ") for p in docx.Document(path).paragraphs]
 
 
-def col(line: str, key: str) -> str:
-    a, b = COLS[key]
+def layout_from(lines: list[str]) -> tuple[dict, tuple, tuple, int]:
+    """The column edges as this document prints them, read from its own header lines; the
+    Word and the PDF prints of the report differ by a column or two."""
+    cols, party = dict(COLS), None
+    for l in lines[:40]:
+        if l.lstrip().startswith("NUMBER") and "LEGAL" in l:
+            keys = [("number", "NUMBER"), ("type", "TYPE"), ("vol", "VOL"), ("page", "PAGE"), ("file_date", "FILE DATE"), ("time", "TIME"), ("inst_date", "INST DATE"), ("legal", "LEGAL")]
+            starts = [l.find(w) for _, w in keys]
+            if min(starts) >= 0:
+                ends = starts[1:] + [max(len(l), 144)]
+                cols = {k: (a, b) for (k, _), a, b in zip(keys, starts, ends)}
+        if "GRANTOR(S)" in l and "GRANTEE(S)" in l:
+            g1, g2, ra = l.find("GRANTOR(S)"), l.find("GRANTEE(S)"), l.find("RETURN ADDRESS")
+            party = ((g1, g2), (g2, ra if ra > 0 else g2 + 48), ra if ra > 0 else g2 + 48)
+    g = party or (GRANTOR, GRANTEE, RETURN)
+    return cols, g[0], g[1], g[2]
+
+
+def col(line: str, key: str, cols: dict | None = None) -> str:
+    a, b = (cols or COLS)[key]
     return line[a:b].strip()
 
 
@@ -87,6 +114,7 @@ def parse_legal(text: str) -> dict:
 def parse_lines(lines: list[str], source: str) -> tuple[list[dict], dict]:
     """Instrument records from the log's lines, with a tally of what was skipped."""
     out, cur, tally = [], None, collections.Counter()
+    cols, grantor_c, grantee_c, return_c = layout_from(lines)
     for raw in lines:
         line = raw.rstrip("\n")
         if not line.strip():
@@ -94,19 +122,23 @@ def parse_lines(lines: list[str], source: str) -> tuple[list[dict], dict]:
         if HEAD.search(line):
             tally["header lines"] += 1
             continue
-        m = INST.match(line)
-        if m and len(line) >= COLS["inst_date"][0]:
+        m = INST_LINE.match(line) if INST.match(line) else None
+        if m:
             if cur: out.append(cur)
-            cur = {"file_no": m.group(1), "type_code": col(line, "type"), "volume": col(line, "vol").lstrip("0") or col(line, "vol"),
-                   "page": col(line, "page").lstrip("0") or col(line, "page"), "file_date_raw": col(line, "file_date"), "file_time": col(line, "time"),
-                   "inst_date_raw": col(line, "inst_date"), "legal_raw": col(line, "legal"), "_grantors": [], "_grantees": [], "source": source}
+            no, typ, vol, pg, fdate, ftime, idate, legal = m.groups()
+            cur = {"file_no": no, "type_code": typ.strip(), "volume": vol.lstrip("0") or vol, "page": pg.lstrip("0") or pg,
+                   "file_date_raw": fdate, "file_time": ftime or "", "inst_date_raw": idate or "", "legal_raw": (legal or "").strip(),
+                   "_grantors": [], "_grantees": [], "source": source}
+            continue
+        if INST.match(line) and len(line) >= cols["inst_date"][0]:
+            tally["instrument lines not understood"] += 1
             continue
         if cur is None:
             tally["lines outside an instrument"] += 1
             continue
-        g1 = line[GRANTOR[0]:GRANTOR[1]].strip(); g2 = line[GRANTEE[0]:GRANTEE[1]].strip()
-        if not g1 and not g2 and line[RETURN:].strip() == "" and line[COLS["legal"][0]:].strip():
-            cur["legal_raw"] = (cur["legal_raw"] + " " + line[COLS["legal"][0]:].strip()).strip()   # a wrapped legal description
+        g1 = line[grantor_c[0]:grantor_c[1]].strip(); g2 = line[grantee_c[0]:grantee_c[1]].strip()
+        if not g1 and not g2 and line[return_c:].strip() == "" and line[cols["legal"][0]:].strip():
+            cur["legal_raw"] = (cur["legal_raw"] + " " + line[cols["legal"][0]:].strip()).strip()   # a wrapped legal description
             continue
         if g1: cur["_grantors"].append(g1)
         if g2: cur["_grantees"].append(g2)
@@ -131,11 +163,15 @@ def parse_lines(lines: list[str], source: str) -> tuple[list[dict], dict]:
 
 
 def is_numeric_log(path: str) -> bool:
-    """A Word document whose first lines name the numeric return log (the grantor and grantee
-    documents beside it name their own index)."""
+    """A document whose first lines name the numeric return log (the grantor and grantee
+    documents beside it name their own index): a Word document, or a text PDF."""
     try:
-        import docx
-        head = " ".join(p.text for p in docx.Document(path).paragraphs[:6]).upper()
+        if path.lower().endswith(".pdf"):
+            import subprocess
+            head = subprocess.run(["pdftotext", "-l", "1", path, "-"], capture_output=True, text=True, check=True).stdout[:600].upper()
+        else:
+            import docx
+            head = " ".join(p.text for p in docx.Document(path).paragraphs[:6]).upper()
     except Exception:
         return False
     return "RETURN LOG" in head and "NUMERIC" in head
@@ -150,7 +186,7 @@ def numeric_logs(src: str) -> list[tuple[str, str]]:
         if not os.path.isdir(d) or not re.match(r"\d{4}", y): continue
         for root, _, files in os.walk(d):
             for f in sorted(files):
-                if f.lower().endswith(".docx") and (re.fullmatch(r"\d{4}N\.docx", f, re.I) or is_numeric_log(os.path.join(root, f))):
+                if f.lower().endswith((".docx", ".pdf")) and (re.fullmatch(r"\d{4}N\.docx", f, re.I) or is_numeric_log(os.path.join(root, f))):
                     out.append((y[:4], os.path.join(root, f)))
     return out
 

@@ -1,0 +1,85 @@
+# Martin County: the clerk's records, as delivered, and how they load
+
+Martin County's clerk sold Acre its complete back file (tracker: purchased, thumb drive,
+"sovereignty through Aug 2026: all documents and indexes, plus district court minutes and
+index and probate minutes and index"). The vendor is LGS. The drive's contents were put on
+a OneDrive folder ("Texas GLO Project/data/raw", shared as a link) and that link is what
+`platform/etl/lgs_drive.py` reads. Nothing is written back to the drive.
+
+## What is on the drive (88.4 GB, 18 folders, read 2026-10-14)
+
+| Folder | What it is | Size |
+|---|---|---|
+| Official Public Records | OPR Vol 1 to 1000+, one scanned PDF per volume (1993 to present) | 37.1 GB |
+| Deed Records | DR Vol 1 to 330, one PDF per volume (to 1992) | 17.2 GB |
+| Deed Trust | DT volumes as PDFs, plus a TIFF image set | 14.2 GB |
+| Index Books | Direct and reverse index books 1883 to 1992, scanned (26 PDFs, plus TIFFs) | 7.8 GB |
+| OGL Records | Oil and gas lease volumes 1 to 45 | 3.7 GB |
+| District Court Minutes, Probate Minutes | 65 and 66 volumes | 6.1 GB |
+| Field Notes, Plats Vol 1 to 5, ACL, liens, abstracts of judgement | Volumes as PDFs | 1.5 GB |
+| OPR Index | The vendor's instrument return log (numeric) and grantor and grantee logs: one Word document a year to 2011, then one a month; 1993 to 1995 as scanned PDFs | 150 MB |
+| Updated OPR Indexes | The clerk's yearly GRANTOR and GRANTEE INDEX as text PDFs, 1993 to 2022 | 60 MB |
+| Probate Index, DCM Index | Excel workbooks | 5 MB |
+
+The volumes are whole books, not one file per instrument: an instrument is reached by
+volume and page. Everything from 1993 on is in the OPR volumes; the deed-record,
+deed-of-trust and oil-and-gas-lease volumes are the earlier books.
+
+## What loads today
+
+**The index, 1993 to present.** `platform/etl/lgs_returnlog.py` parses the numeric return
+logs (a fixed-width Courier report: number, type, volume and page, file date and time,
+instrument date, legal description, then the grantor and grantee lines) and writes
+`cad_local/Martin.instruments.json`, the file the records desk reads. The yearly GRANTOR
+INDEX PDFs (`platform/etl/lgs_grantorindex.py`) fill 1993 to 1995, which have no return log,
+and any number a log lacks; on 1996 both sources give the same 2,104 instruments.
+
+    export ACRE_LGS_LINK='<the share link>'
+    python3 platform/etl/lgs_drive.py --county Martin --get "OPR Index"
+    python3 platform/etl/lgs_drive.py --county Martin --get "Updated OPR Indexes"
+    python3 platform/etl/lgs_returnlog.py --county Martin --src "cad_local/raw/martin/OPR Index" \
+        --grantor-index "cad_local/raw/martin/Updated OPR Indexes" --write
+
+Each record keeps the legal description as printed and the survey unit parsed from it
+(section, block with township, survey, abstract, lot, league and labor). Martin's land is
+laid out in school-land leagues ("LGE 248 HARTLEY CSL") and T&P railroad blocks ("SEC 29
+BLK 37 T-2-N T&P RR"); the survey layer carries a league as the section, and the parser
+does the same, so the desk's matcher finds them. "SEE RECORD" (about a fifth of rows) means
+the index carries no legal description: those rows reach a tract only through its parties,
+and only when they name no other land.
+
+On the desk, a tract's documents tab now lists its instruments with the match label
+(EXACT, ABSTRACT, NAME ONLY), the type chips, the copy-request builder and the runsheet.
+On the large ranches the name-only rows run to thousands (operators on every lease in the
+county), so they start folded behind a toggle.
+
+**Images by volume and page.** `instruments.pages_of` renders a clerk row's pages from a
+held volume (`cad_local/raw/martin/volumes/<BOOK>/<vol>.pdf`, fetched by
+`lgs_drive.py --volumes OPR --vol 60`), at 150 dpi into `cad_local/pages`, through the page
+endpoint; the reader, the flags and the runsheet then work on the real instrument. A
+per-volume page offset (`volumes/offsets.json`, `{"OPR/60": 2}`) covers scans that do not
+start at book page 1. The page span of an instrument is taken from the next instrument's
+first page in the same volume; the log carries no page count.
+
+## What does not load yet, and what it takes
+
+- **Volumes in this environment.** The session's data-handling guard blocks downloading the
+  volume scans here (they carry people's names). The code path is written and unit-tested on
+  a synthetic volume; running it needs the command allowed, or the volumes placed beside the
+  portal by hand. 88 GB will not fit this container in any case; volumes are fetched on demand
+  and cached.
+- **1883 to 1992.** The index for those years exists only as scanned index books (direct and
+  reverse, by period). Typed pages read with tesseract; the handwritten decades need a vision
+  model (Claude through the API, structured extraction into index rows). Accuracy and cost per
+  page are measured on a sample before any full run.
+- **The instrument text itself.** Every volume page can be read the same way: tesseract for
+  typed pages (free, slow: on the order of days of CPU for the whole county), a vision model
+  for handwritten pages (paid per page). The reader already pulls terms and flags from page
+  images; the transcription is what feeds it.
+- **Durability.** `cad_local` is not in git and this container is reclaimed when idle. The
+  instruments file rebuilds from the drive in minutes; rendered pages and transcriptions need a
+  home of their own (a bucket, or the machine the portal runs on).
+
+## Counts
+
+Filled by the build; see the console output of `lgs_returnlog.py` for the per-year tallies.

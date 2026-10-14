@@ -29,6 +29,7 @@ import argparse, collections, datetime, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CAD = os.path.join(ROOT, "cad_local")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 HEAD = re.compile(r"INSTRUMENT RETURN LOG|^\s*MAILED OUT|^NUMBER\s+TYPE|^\s*GRANTOR\(S\)")
 INST = re.compile(r"^(\d{5,10})\s")
@@ -158,10 +159,11 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--county", required=True); ap.add_argument("--src", required=True)
     ap.add_argument("--write", action="store_true"); ap.add_argument("--cad-dir", default=CAD)
+    ap.add_argument("--grantor-index", help="folder of the yearly GRANTOR INDEX PDFs: fills the years and numbers the return logs lack")
     a = ap.parse_args()
     logs = numeric_logs(a.src)
     if not logs:
-        sys.exit(f"no <year>N.docx under {a.src}")
+        sys.exit(f"no numeric return log under {a.src}")
     records, by_year, tallies, dup = {}, collections.Counter(), collections.Counter(), 0
     today = datetime.date.today().isoformat()
     for year, path in logs:
@@ -171,8 +173,18 @@ def main() -> None:
             r["retrieved"] = today; r["index_year"] = year
             if r["file_no"] in records: dup += 1
             records[r["file_no"]] = r
-        by_year[year] = len(rows)
-        print(f"{year}: {len(rows):6,d} instruments from {os.path.basename(path)}" + (f"  skipped {tally}" if tally.get("lines outside an instrument") else ""), flush=True)
+        by_year[year] += len(rows)
+        print(f"{year}: {len(rows):6,d} instruments from {os.path.relpath(path, a.src)}" + (f"  skipped {tally}" if tally.get("lines outside an instrument") else ""), flush=True)
+    if a.grantor_index:
+        from lgs_grantorindex import yearly, parse_pdf
+        for year, pdf in yearly(a.grantor_index):
+            recs, _ = parse_pdf(pdf)
+            added = 0
+            for no, r in recs.items():
+                if no not in records:
+                    r["retrieved"] = today; r["index_year"] = year; records[no] = r; added += 1
+            by_year[year] += added
+            print(f"{year}: {len(recs):6,d} in the grantor index, {added:,d} added (not in a return log)", flush=True)
     types = collections.Counter(r["type_code"] for r in records.values())
     with_legal = sum(1 for r in records.values() if r["_legal"])
     see_record = sum(1 for r in records.values() if r["legal_raw"].upper() == "SEE RECORD")

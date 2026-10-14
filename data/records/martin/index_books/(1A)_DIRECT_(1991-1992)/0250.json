@@ -1,0 +1,38 @@
+{
+ "county": "Martin",
+ "book": "(1A) DIRECT (1991-1992)",
+ "page": 250,
+ "side": "direct",
+ "record_book": "OPR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-14",
+ "rows": [
+  {
+   "grantor": "Shipley, Gladys Dennis",
+   "surname": "Shipley",
+   "given": "Gladys Dennis",
+   "grantee": "Darrell Jensen",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Rel. of Vendors Lien",
+   "inst_date": "11 27 92",
+   "file_date": "12 4 92",
+   "book": "24",
+   "page": "90"
+  },
+  {
+   "grantor": "Schafer, Rhonda Lugene Morris, et al",
+   "surname": "Schafer, et al",
+   "given": "Rhonda Lugene Morris",
+   "grantee": "Ernest Udell Morris",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Mineral Deed",
+   "inst_date": "4 17 92",
+   "file_date": "12 22 92",
+   "book": "24",
+   "page": "193"
+  }
+ ],
+ "notes": "Sch-Sh tab, second page"
+}

@@ -1,0 +1,51 @@
+{
+ "county": "Martin",
+ "book": "(1A) DIRECT (1991-1992)",
+ "page": 247,
+ "side": "direct",
+ "record_book": "OPR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-14",
+ "rows": [
+  {
+   "grantor": "Sansbury, J. A., A-I-F, et al",
+   "surname": "Sansbury, et al",
+   "given": "J. A., A-I-F",
+   "grantee": "Columbine I, L.P. / Queenstown Oil + Gas, Inc.",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Assign. + Convey.",
+   "inst_date": "7 1 92",
+   "file_date": "8 24 92",
+   "book": "21",
+   "page": "195"
+  },
+  {
+   "grantor": "Saunders, Dan, et al (In Re: Espanola Johnson Jones)",
+   "surname": "Saunders, et al (In Re: Espanola Johnson Jones)",
+   "given": "Dan",
+   "grantee": "The Public",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Affid. of Heirship",
+   "inst_date": "3 5 92",
+   "file_date": "10 16 92",
+   "book": "23",
+   "page": "47"
+  },
+  {
+   "grantor": "Saunders, Dan, Sheriff, Martin Co., Tx",
+   "surname": "Saunders, Sheriff, Martin Co., Tx",
+   "given": "Dan",
+   "grantee": "Jose M. G. Fernandez, et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Sheriff's Deed",
+   "inst_date": "12 15 92",
+   "file_date": "12 16 92",
+   "book": "24",
+   "page": "361"
+  }
+ ],
+ "notes": "San-Sau tab, second page"
+}

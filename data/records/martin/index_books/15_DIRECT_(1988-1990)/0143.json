@@ -1,0 +1,90 @@
+{
+ "county": "Martin",
+ "book": "15 DIRECT (1988-1990)",
+ "page": 143,
+ "side": "direct",
+ "record_book": "DR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-14",
+ "rows": [
+  {
+   "grantor": "Graham Royalty, Ltd., Man. G.P., et al",
+   "surname": "Graham Royalty, Ltd., Man. G.P., et al",
+   "given": "",
+   "grantee": "Hanna Oil Properties, Inc., et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Deed, Assign., B.O.S. + Convey.",
+   "inst_date": "11 1 90",
+   "file_date": "11 20 90",
+   "book": "324",
+   "page": "577"
+  },
+  {
+   "grantor": "Gemm Oil Company",
+   "surname": "Gemm Oil Company",
+   "given": "",
+   "grantee": "George Tope Company, Inc.",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Assign. O+GL",
+   "inst_date": "11 1 90",
+   "file_date": "12 7 90",
+   "book": "325",
+   "page": "208"
+  },
+  {
+   "grantor": "GAEA Services, Inc.",
+   "surname": "GAEA Services, Inc.",
+   "given": "",
+   "grantee": "Tom Newsom",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Convey. + Assign. Amended",
+   "inst_date": "11 1 90",
+   "file_date": "12 26 90",
+   "book": "325",
+   "page": "564"
+  },
+  {
+   "grantor": "GAEA Services, Inc.",
+   "surname": "GAEA Services, Inc.",
+   "given": "",
+   "grantee": "Walt Ordemann",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Convey. + Assign. Amended",
+   "inst_date": "11 1 90",
+   "file_date": "12 26 90",
+   "book": "325",
+   "page": "569"
+  },
+  {
+   "grantor": "GAEA Services, Inc.",
+   "surname": "GAEA Services, Inc.",
+   "given": "",
+   "grantee": "Robert E. Sarafan",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Convey. + Assign. Amended",
+   "inst_date": "11 1 90",
+   "file_date": "12 26 90",
+   "book": "325",
+   "page": "574"
+  },
+  {
+   "grantor": "GAEA Services, Inc.",
+   "surname": "GAEA Services, Inc.",
+   "given": "",
+   "grantee": "Newsom Family Trust",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Convey. + Assign. Amended",
+   "inst_date": "11 1 90",
+   "file_date": "12 26 90",
+   "book": "325",
+   "page": "579"
+  }
+ ],
+ "notes": "G firms tab, fourth page (end of G); rest blank"
+}

@@ -1,0 +1,90 @@
+{
+ "county": "Martin",
+ "book": "(1A) DIRECT (1991-1992)",
+ "page": 313,
+ "side": "direct",
+ "record_book": "OPR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-14",
+ "rows": [
+  {
+   "grantor": "Young, Carol Lloyd, et al",
+   "surname": "Young, et al",
+   "given": "Carol Lloyd",
+   "grantee": "Ruben Swift, et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "W.D.",
+   "inst_date": "10 1 90",
+   "file_date": "2 5 90",
+   "book": "2",
+   "page": "302"
+  },
+  {
+   "grantor": "Yost, Clayton Lowe, et al",
+   "surname": "Yost, et al",
+   "given": "Clayton Lowe",
+   "grantee": "SASI Minerals Company, et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Corr. Assign., B.O.S. + Convey.",
+   "inst_date": "7 18 90",
+   "file_date": "5 2 91",
+   "book": "5",
+   "page": "541"
+  },
+  {
+   "grantor": "Yost, Carson R., et al",
+   "surname": "Yost, et al",
+   "given": "Carson R.",
+   "grantee": "SASI Minerals Company, et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Corr. Assign., B.O.S. + Convey.",
+   "inst_date": "7 18 90",
+   "file_date": "5 2 91",
+   "book": "5",
+   "page": "541"
+  },
+  {
+   "grantor": "Yost, Samantha Adelaide, et al",
+   "surname": "Yost, et al",
+   "given": "Samantha Adelaide",
+   "grantee": "SASI Minerals Company, et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Corr. Assign., B.O.S. + Convey.",
+   "inst_date": "7 18 90",
+   "file_date": "5 2 91",
+   "book": "5",
+   "page": "541"
+  },
+  {
+   "grantor": "Young, Mary Helen",
+   "surname": "Young",
+   "given": "Mary Helen",
+   "grantee": "Parker + Parsley Development Co.",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Assign. of Int. + BOS",
+   "inst_date": "8 1 91",
+   "file_date": "11 7 91",
+   "book": "11",
+   "page": "662"
+  },
+  {
+   "grantor": "Yorke, A. Jones, IV, et al",
+   "surname": "Yorke, IV, et al",
+   "given": "A. Jones",
+   "grantee": "Parker + Parsley Devel. Co., et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Part/Rel. O+GL",
+   "inst_date": "9 30 92",
+   "file_date": "12 11 92",
+   "book": "24",
+   "page": "316"
+  }
+ ],
+ "notes": "Yo tab"
+}

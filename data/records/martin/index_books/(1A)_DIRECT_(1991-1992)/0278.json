@@ -1,0 +1,103 @@
+{
+ "county": "Martin",
+ "book": "(1A) DIRECT (1991-1992)",
+ "page": 278,
+ "side": "direct",
+ "record_book": "OPR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-14",
+ "rows": [
+  {
+   "grantor": "Trolinder, Jolene",
+   "surname": "Trolinder",
+   "given": "Jolene",
+   "grantee": "Charles M. Frances",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "OG+ML",
+   "inst_date": "5 14 91",
+   "file_date": "7 12 91",
+   "book": "7",
+   "page": "741"
+  },
+  {
+   "grantor": "Truitt, Robert R., Jr., Sub-Trustee (In Re: Charles M. McKaskle, et al)",
+   "surname": "Truitt, Jr., Sub-Trustee (In Re: Charles M. McKaskle, et al)",
+   "given": "Robert R.",
+   "grantee": "The State National Bank of Big Spring, Tx, et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Sub-Trst. Deed + Affid.",
+   "inst_date": "8 6 91",
+   "file_date": "8 13 91",
+   "book": "8",
+   "page": "607"
+  },
+  {
+   "grantor": "Trapolin, Ivor A., et al",
+   "surname": "Trapolin, et al",
+   "given": "Ivor A.",
+   "grantee": "Texaco Explor. + Prod. Inc., Succ. in Interest, et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Assign. O+GL + Convey. Agr.",
+   "inst_date": "5 1 90",
+   "file_date": "8 28 91",
+   "book": "9",
+   "page": "241"
+  },
+  {
+   "grantor": "Trapolin, Ivor A., et al",
+   "surname": "Trapolin, et al",
+   "given": "Ivor A.",
+   "grantee": "Art Schmidt, et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Assign. O/R Int.",
+   "inst_date": "5 1 90",
+   "file_date": "8 28 91",
+   "book": "9",
+   "page": "281"
+  },
+  {
+   "grantor": "Trimble, Glenda J.",
+   "surname": "Trimble",
+   "given": "Glenda J.",
+   "grantee": "Philip E. Whisnand",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "C/C D.T.",
+   "inst_date": "5 4 92",
+   "file_date": "5 5 92",
+   "book": "17",
+   "page": "710"
+  },
+  {
+   "grantor": "Trousil, Ed P., et al",
+   "surname": "Trousil, et al",
+   "given": "Ed P.",
+   "grantee": "Ed P. Trousil, et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Assign. O.R.I.",
+   "inst_date": "4 1 90",
+   "file_date": "6 1 92",
+   "book": "18",
+   "page": "547"
+  },
+  {
+   "grantor": "Tracy, Ada Ann Obst",
+   "surname": "Tracy",
+   "given": "Ada Ann Obst",
+   "grantee": "CapRock Electric Co-op, Inc.",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Counterpart Util. ROW + Ease.",
+   "inst_date": "4 14 92",
+   "file_date": "6 4 92",
+   "book": "18",
+   "page": "634"
+  }
+ ],
+ "notes": "Tr tab"
+}

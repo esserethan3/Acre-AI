@@ -1,0 +1,51 @@
+{
+ "county": "Martin",
+ "book": "15 DIRECT (1988-1990)",
+ "page": 129,
+ "side": "direct",
+ "record_book": "DR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-14",
+ "rows": [
+  {
+   "grantor": "Gibson, George",
+   "surname": "Gibson",
+   "given": "George",
+   "grantee": "Sandstone Oil + Gas",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Assign. + Bill of Sale",
+   "inst_date": "7 1 90",
+   "file_date": "10 9 90",
+   "book": "323",
+   "page": "497"
+  },
+  {
+   "grantor": "George, Clement E.",
+   "surname": "George",
+   "given": "Clement E.",
+   "grantee": "Robert B. Coleman",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Assign. O/R Int.",
+   "inst_date": "10 15 90",
+   "file_date": "10 18 90",
+   "book": "323",
+   "page": "665"
+  },
+  {
+   "grantor": "Gillespie, Charles W. (In Re: John G. Martin)",
+   "surname": "Gillespie",
+   "given": "Charles W. (In Re: John G. Martin)",
+   "grantee": "The Public",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Affid. of Identity",
+   "inst_date": "11 6 90",
+   "file_date": "11 12 90",
+   "book": "324",
+   "page": "421"
+  }
+ ],
+ "notes": "G tab (Ge-/Gi-), third page; rest blank"
+}

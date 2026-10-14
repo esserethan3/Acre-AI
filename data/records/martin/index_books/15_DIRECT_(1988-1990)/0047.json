@@ -1,0 +1,25 @@
+{
+ "county": "Martin",
+ "book": "15 DIRECT (1988-1990)",
+ "page": 47,
+ "side": "direct",
+ "record_book": "DR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-14",
+ "rows": [
+  {
+   "grantor": "Campbell Ranch, by John Campbell",
+   "surname": "Campbell Ranch, by John Campbell",
+   "given": "",
+   "grantee": "CapRock Electric Co-op, Inc.",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Easement + R/W",
+   "inst_date": "9 25 90",
+   "file_date": "10 5 90",
+   "book": "323",
+   "page": "379"
+  }
+ ],
+ "notes": "Ca tab, second page"
+}

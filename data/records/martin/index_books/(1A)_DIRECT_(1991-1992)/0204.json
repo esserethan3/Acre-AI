@@ -1,0 +1,38 @@
+{
+ "county": "Martin",
+ "book": "(1A) DIRECT (1991-1992)",
+ "page": 204,
+ "side": "direct",
+ "record_book": "OPR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-14",
+ "rows": [
+  {
+   "grantor": "Odom, Eddie L., et ux",
+   "surname": "Odom, et ux",
+   "given": "Eddie L.",
+   "grantee": "The Public",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Desig. of Homestead, etc.",
+   "inst_date": "12 23 92",
+   "file_date": "12 23 92",
+   "book": "24",
+   "page": "557"
+  },
+  {
+   "grantor": "Odom, Eddie Lane, et ux",
+   "surname": "Odom, et ux",
+   "given": "Eddie Lane",
+   "grantee": "Eddie Odom, Inc.",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "W.D.",
+   "inst_date": "12 23 92",
+   "file_date": "12 23 92",
+   "book": "24",
+   "page": "561"
+  }
+ ],
+ "notes": "O tab, second page"
+}

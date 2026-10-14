@@ -1,0 +1,51 @@
+{
+ "county": "Martin",
+ "book": "(1A) DIRECT (1991-1992)",
+ "page": 211,
+ "side": "direct",
+ "record_book": "OPR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-14",
+ "rows": [
+  {
+   "grantor": "Payne, Michael Darrell, et ux",
+   "surname": "Payne, et ux",
+   "given": "Michael Darrell",
+   "grantee": "The Public",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Affid. Desig. of Homestead + Non-Homestead",
+   "inst_date": "10 16 92",
+   "file_date": "10 23 92",
+   "book": "23",
+   "page": "155"
+  },
+  {
+   "grantor": "Payne, Michael Darrell, et ux",
+   "surname": "Payne, et ux",
+   "given": "Michael Darrell",
+   "grantee": "Stanton Nat'l Bank",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "D.T.",
+   "inst_date": "10 16 92",
+   "file_date": "10 23 92",
+   "book": "23",
+   "page": "158"
+  },
+  {
+   "grantor": "Paul, Leslie",
+   "surname": "Paul",
+   "given": "Leslie",
+   "grantee": "CapRock Electric Coop, Inc.",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Counterpart Utility R.O.W.",
+   "inst_date": "6 18 92",
+   "file_date": "12 29 92",
+   "book": "24",
+   "page": "611"
+  }
+ ],
+ "notes": "Pa tab, third page"
+}

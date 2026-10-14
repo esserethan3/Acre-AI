@@ -1,0 +1,103 @@
+{
+ "county": "Martin",
+ "book": "15 DIRECT (1988-1990)",
+ "page": 110,
+ "side": "direct",
+ "record_book": "DR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-14",
+ "rows": [
+  {
+   "grantor": "Folsom, R. Steve",
+   "surname": "Folsom",
+   "given": "R. Steve",
+   "grantee": "Nobles Petroleum Co.",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Assign. OG+ML",
+   "inst_date": "3 1 88",
+   "file_date": "5 2 88",
+   "book": "296",
+   "page": "597"
+  },
+  {
+   "grantor": "Folsom, Robert S.",
+   "surname": "Folsom",
+   "given": "Robert S.",
+   "grantee": "Nobles Petroleum Co., Inc.",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Partial Assign. OG+ML",
+   "inst_date": "6 30 88",
+   "file_date": "7 14 88",
+   "book": "299",
+   "page": "653"
+  },
+  {
+   "grantor": "Folsom, R. Steve, et al",
+   "surname": "Folsom, et al",
+   "given": "R. Steve",
+   "grantee": "Nobles Petroleum Co., Inc., et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Corr. Assign. OG+ML",
+   "inst_date": "3 1 88",
+   "file_date": "7 14 88",
+   "book": "299",
+   "page": "655"
+  },
+  {
+   "grantor": "Folk, Danny, et ux (In Re:)",
+   "surname": "Folk, et ux (In Re:)",
+   "given": "Danny",
+   "grantee": "First Nat'l Bank of Stanton",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Sub. Trustee's Deed",
+   "inst_date": "4 7 88",
+   "file_date": "12 30 88",
+   "book": "304",
+   "page": "761"
+  },
+  {
+   "grantor": "Foley, Marion, et al",
+   "surname": "Foley",
+   "given": "Marion, et al",
+   "grantee": "T. G. Shaw Oil Co., Ltd.",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Royalty Deed",
+   "inst_date": "6 16 89",
+   "file_date": "7 10 89",
+   "book": "310",
+   "page": "378"
+  },
+  {
+   "grantor": "Folkner, Raymond O., et al",
+   "surname": "Folkner, et al",
+   "given": "Raymond O.",
+   "grantee": "Val Stephens, et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Contract + Grant Deed",
+   "inst_date": "10 15 88",
+   "file_date": "7 31 90",
+   "book": "321",
+   "page": "697"
+  },
+  {
+   "grantor": "Folkner, Lois, et al",
+   "surname": "Folkner, et al",
+   "given": "Lois",
+   "grantee": "Val Stephens, et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Contract + Grant Deed",
+   "inst_date": "10 15 88",
+   "file_date": "7 31 90",
+   "book": "321",
+   "page": "697"
+  }
+ ],
+ "notes": "F tab (Fo-), first page; rest blank"
+}

@@ -1,0 +1,25 @@
+{
+ "county": "Martin",
+ "book": "15 DIRECT (1988-1990)",
+ "page": 112,
+ "side": "direct",
+ "record_book": "DR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-14",
+ "rows": [
+  {
+   "grantor": "Fox, A. Marjean, et al",
+   "surname": "Fox, et al",
+   "given": "A. Marjean",
+   "grantee": "Fred A. Fox, Trustee, et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Assign. O+GL",
+   "inst_date": "12 1 90",
+   "file_date": "11 12 90",
+   "book": "324",
+   "page": "383"
+  }
+ ],
+ "notes": "F tab (Fo-), third page; one row, rest blank"
+}

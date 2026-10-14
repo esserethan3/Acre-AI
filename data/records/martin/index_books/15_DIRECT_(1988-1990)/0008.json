@@ -1,0 +1,51 @@
+{
+ "county": "Martin",
+ "book": "15 DIRECT (1988-1990)",
+ "page": 8,
+ "side": "direct",
+ "record_book": "DR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-14",
+ "rows": [
+  {
+   "grantor": "Armistead, J. David, et al",
+   "surname": "Armistead, et al",
+   "given": "J. David",
+   "grantee": "Mary Dox Weiner, et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Assign.",
+   "inst_date": "6 20 90",
+   "file_date": "12 17 90",
+   "book": "325",
+   "page": "392"
+  },
+  {
+   "grantor": "Armistead, Suzanne W., et al",
+   "surname": "Armistead, et al",
+   "given": "Suzanne W.",
+   "grantee": "Mary Dox Weiner, et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Assign.",
+   "inst_date": "6 20 90",
+   "file_date": "12 17 90",
+   "book": "325",
+   "page": "392"
+  },
+  {
+   "grantor": "Asbury, Ralph T.",
+   "surname": "Asbury",
+   "given": "Ralph T.",
+   "grantee": "Ralph T. Asbury, Trustee, et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "M.D.",
+   "inst_date": "12 6 90",
+   "file_date": "12 27 90",
+   "book": "325",
+   "page": "659"
+  }
+ ],
+ "notes": "Ar-As tab, second page"
+}

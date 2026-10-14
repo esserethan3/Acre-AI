@@ -1,0 +1,38 @@
+{
+ "county": "Martin",
+ "book": "15 DIRECT (1988-1990)",
+ "page": 176,
+ "side": "direct",
+ "record_book": "DR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-14",
+ "rows": [
+  {
+   "grantor": "Ingram, Ruby, et al",
+   "surname": "Ingram, et al",
+   "given": "Ruby",
+   "grantee": "Sun Operating Limited Partnership",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "OG+ML",
+   "inst_date": "12 6 90",
+   "file_date": "12 17 90",
+   "book": "325",
+   "page": "429"
+  },
+  {
+   "grantor": "Irwin, Suzanne R.",
+   "surname": "Irwin",
+   "given": "Suzanne R.",
+   "grantee": "Adobe Resources Corp.",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Convey. + Assign.",
+   "inst_date": "11 1 90",
+   "file_date": "12 28 90",
+   "book": "325",
+   "page": "742"
+  }
+ ],
+ "notes": "I tab, second page; two rows, rest blank; the Ingram filing month reads like 11 (taken as 12 17 90, matching vol. 325 page 429)"
+}

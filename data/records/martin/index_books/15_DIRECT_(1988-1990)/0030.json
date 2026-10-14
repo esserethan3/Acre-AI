@@ -1,0 +1,64 @@
+{
+ "county": "Martin",
+ "book": "15 DIRECT (1988-1990)",
+ "page": 30,
+ "side": "direct",
+ "record_book": "DR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-14",
+ "rows": [
+  {
+   "grantor": "Bowers, Andrew B., Dec'd (In Re: Estate)",
+   "surname": "Bowers, Dec'd (In Re: Estate)",
+   "given": "Andrew B.",
+   "grantee": "The Public",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Affidavit",
+   "inst_date": "4 17 90",
+   "file_date": "4 23 90",
+   "book": "319",
+   "page": "287"
+  },
+  {
+   "grantor": "Boyce, Betty Fay, et al",
+   "surname": "Boyce, et al",
+   "given": "Betty Fay",
+   "grantee": "Jeanann? Smith",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "W.D.",
+   "inst_date": "5 22 90",
+   "file_date": "5 24 90",
+   "book": "320",
+   "page": "125"
+  },
+  {
+   "grantor": "Boyce, Betty Fay, et al",
+   "surname": "Boyce, et al",
+   "given": "Betty Fay",
+   "grantee": "Jerry Paul Vogler, et ux",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Ratif.",
+   "inst_date": "4 25 90",
+   "file_date": "6 19 90",
+   "book": "320",
+   "page": "641"
+  },
+  {
+   "grantor": "Boyd, J. C., A-I-F",
+   "surname": "Boyd",
+   "given": "J. C., A-I-F",
+   "grantee": "Florence Marie Hall, Indiv. + Trustee, et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Assign. of O+GL",
+   "inst_date": "6 28 89",
+   "file_date": "8 15 90",
+   "book": "322",
+   "page": "91"
+  }
+ ],
+ "notes": "Bos-Boz tab, second page"
+}

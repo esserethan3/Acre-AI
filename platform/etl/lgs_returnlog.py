@@ -211,8 +211,25 @@ def main() -> None:
             records[r["file_no"]] = r
         by_year[year] += len(rows)
         print(f"{year}: {len(rows):6,d} instruments from {os.path.relpath(path, a.src)}" + (f"  skipped {tally}" if tally.get("lines outside an instrument") else ""), flush=True)
+    # the monthly numeric index PDFs the vendor's web system prints from 2020 on (a different report from the return log)
+    from lgs_grantorindex import is_instrument_index, parse_pdf
+    for y in sorted(os.listdir(a.src)):
+        d = os.path.join(a.src, y)
+        if not os.path.isdir(d) or not re.match(r"\d{4}", y): continue
+        for root, _, files in os.walk(d):
+            for f in sorted(files):
+                path = os.path.join(root, f)
+                if f.lower().endswith(".pdf") and "numeric" in f.lower() and is_instrument_index(path):
+                    recs, tally = parse_pdf(path); added = 0
+                    for no, r in recs.items():
+                        r["retrieved"] = today; r["index_year"] = y[:4]
+                        if no in records: dup += 1
+                        else: added += 1
+                        records[no] = r
+                    by_year[y[:4]] += added
+                    print(f"{y[:4]}: {len(recs):6,d} instruments from {os.path.relpath(path, a.src)} (numeric index)" + (f"  {tally}" if tally else ""), flush=True)
     if a.grantor_index:
-        from lgs_grantorindex import yearly, parse_pdf
+        from lgs_grantorindex import yearly
         for year, pdf in yearly(a.grantor_index):
             recs, _ = parse_pdf(pdf)
             added = 0

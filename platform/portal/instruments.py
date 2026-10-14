@@ -56,11 +56,26 @@ KIND = {  # type text -> (class, chip)
 }
 
 
+# the clerks' own abbreviations on the index, as Martin County's vendor prints them: pattern -> KIND key
+ABBREV = [(r"\b(?:PART(?:IAL)? )?REL(?:EASE)?\b|\bRELS?\b", "release"), (r"\bDT\b|DEED OF TRUST|\bD/T\b|DT ASG", "deed of trust"),
+          (r"\bOGL\b|OIL,? ?GAS|\bOGML\b|\bLEASE\b|\bLSE\b", "oil and gas lease"), (r"\bASG|ASSIGN|\bASGMT|\bASGN", "assignment"),
+          (r"\bPROB|PROBATE|MUNIMENT|\bWILL\b|HEIRSHIP|\bEST(?:ATE)? ", "probate"), (r"POOL|DESIGN_POO|UNITIZ|\bUNIT ", "pooling"),
+          (r"\bROW\b|R/W|RIGHT[- ]OF[- ]WAY|EASEM?E?N?T|PIPELINE", "easement"), (r"\bPLAT\b", "plat"),
+          (r"\bLIEN\b|\bMML\b|\bFTL\b|\bSTL\b|ABSTRACT (?:OF )?JUDG|\bAJ\b|JUDGM|MECHANIC|TAX LIEN|\bUCC\b|FINANC", "lien"),
+          (r"\bWDVL\b|WARRANTY DEED|\bW/?D\b|\bGEN WD\b|SPEC(?:IAL)?_? ?WD|\bSWD\b|MINERAL DEED|\bMD\b|\bMIN(?:ERAL)? ?(?:&|AND) ?ROY|ROYALTY DEED|\bMRC\b|\bMROR|\bDEED\b|CONVE|^CONV\b|GIFT DEED|QUIT ?CLAIM|\bQCD\b|PARTITION", "deed"),
+          (r"C/C.?PROB|HRSHP|HEIRSHIP|\bPROB\b", "probate"), (r"MEMO.?OGL|MEMO.*LEASE|\bPEA\b", "oil and gas lease"), (r"\bEASE\b|PL EASE|\bPLE\b", "easement"),
+          (r"ABOSCON|\bABOS\b|\bA ?B ?/?S\b", "assignment")]
+
+
 def kind_of(type_text: str | None) -> tuple[str, str]:
     t = (type_text or "").lower()
     for k in ("release of lien", "partial release", "release", "deed of trust", "probate", "assignment", "oil and gas lease", "pooling",
               "right-of-way", "easement", "special warranty deed", "warranty deed", "plat", "lien", "deed"):
         if k in t:
+            return KIND[k]
+    up = (type_text or "").upper()
+    for pat, k in ABBREV:
+        if re.search(pat, up):
             return KIND[k]
     return ("other", "Other")
 
@@ -77,10 +92,25 @@ def _party(s: str) -> str:
     return n
 
 
+_CLERK_CACHE: dict = {}
+
+
 def clerk_rows(county: str) -> list[dict]:
+    """The county's loaded instruments, read once per file version: a county's file runs to
+    tens of megabytes and every records call needs it."""
     path = os.path.join(ROOT, "cad_local", f"{county}.instruments.json")
     if not os.path.exists(path):
         return []
+    stamp = (os.path.getmtime(path), os.path.getsize(path))
+    hit = _CLERK_CACHE.get(county)
+    if hit and hit[0] == stamp:
+        return hit[1]
+    out = _read_clerk_rows(county, path)
+    _CLERK_CACHE[county] = (stamp, out)
+    return out
+
+
+def _read_clerk_rows(county: str, path: str) -> list[dict]:
     import cadio
     out = []
     for k, r in cadio.iter_records(path):
@@ -137,52 +167,87 @@ def _unit(legal: dict) -> dict:
 def _same_survey(a: str, b: str) -> bool:
     """Two survey names as an index and the survey layer spell them: spacing and punctuation aside
     ('LASALLE CSL' and 'LA SALLE CSL'), and one letter's slip ('BRISCO' for 'BRISCOE')."""
-    import difflib
     x, y = a.replace(" ", ""), b.replace(" ", "")
     if not x or not y:
         return False
     if x in y or y in x:
         return True
-    return len(x) >= 6 and len(y) >= 6 and difflib.SequenceMatcher(None, x, y).ratio() >= 0.9
+    if len(x) < 6 or len(y) < 6 or x[0] != y[0] or abs(len(x) - len(y)) > 2:
+        return False
+    import difflib
+    return difflib.SequenceMatcher(None, x, y).ratio() >= 0.9
 
 
-def match(inst: dict, surveys: list[dict], chain_parties: set) -> dict:
-    u = _unit(inst.get("legal") or {})
-    for s in surveys:
-        ab = (s.get("abstract_no") or "").lstrip("0")
-        sv = _norm(s.get("survey"))
+# an index entry that names no land: blank, "see record", "see instrument", "multiple properties", a reference to another instrument
+_UNNAMED = re.compile(r"^(?:|SEE (?:RECORD|INSTRUMENT|EXHIBIT.*|ATTACHED.*)|MULTIPLE PROPERTIES.*|NO EXHIBIT.*|REF .*|BLANKET.*|VARIOUS.*|ALL (?:PROPERTY|LAND).*)$")
+
+
+def _survey_keys(surveys: list[dict]) -> list[tuple]:
+    """Each survey's comparable parts, normalised once per call rather than once per row."""
+    return [((s.get("abstract_no") or "").lstrip("0"), _norm(s.get("survey")), (s.get("section") or "").lstrip("0"), landrecords._blk(s["block"]) if s.get("block") else "", s) for s in surveys]
+
+
+def _names_of(inst: dict) -> frozenset:
+    n = inst.get("_names")
+    if n is None:
+        n = inst["_names"] = frozenset(_party(p) for p in (inst.get("grantors") or []) + (inst.get("grantees") or []))
+    return n
+
+
+def match(inst: dict, surveys: list[dict], chain_parties: set, keys: list[tuple] | None = None) -> dict:
+    u = inst.get("_unit")
+    if u is None:
+        u = inst["_unit"] = _unit(inst.get("legal") or {})           # kept on the cached row: a county's file is read once, matched on every call
+    keys = keys if keys is not None else _survey_keys(surveys)
+    if not (u["survey"] or u["abstract"] or u["section"]):
+        keys = []                                                     # nothing to match a survey against
+    for ab, sv, sec, blk, s in keys:
         abs_hit = bool(u["abstract"]) and u["abstract"] == ab
         sur_hit = bool(u["survey"]) and bool(sv) and _same_survey(u["survey"], sv)
-        sec_hit = bool(u["section"]) and u["section"] == (s.get("section") or "").lstrip("0")
-        blk_ok = (not s.get("block")) or (u["block"] and landrecords._blk(s["block"]).startswith(u["block"].split(" ")[0]))
+        sec_hit = bool(u["section"]) and u["section"] == sec
+        blk_ok = (not blk) or (u["block"] and blk.startswith(u["block"].split(" ")[0]))
         if (abs_hit or sur_hit) and sec_hit and blk_ok:
             return {"label": "EXACT", "why": f"its legal description names {landrecords.survey_label(s)}"}
-    for s in surveys:
-        ab = (s.get("abstract_no") or "").lstrip("0")
-        sv = _norm(s.get("survey"))
+    for ab, sv, sec, blk, s in keys:
         if (u["abstract"] and u["abstract"] == ab) or (u["survey"] and sv and _same_survey(u["survey"], sv) and not u["section"]):
             return {"label": "ABSTRACT", "why": f"its legal description names {s.get('abstract') or s.get('survey')} but no section — it may cover another part of the survey"}
-    names = {_party(p) for p in (inst.get("grantors") or []) + (inst.get("grantees") or [])}
-    unnamed = not (inst.get("legal") or {}) and (inst.get("legal_raw") or "").strip().upper() in ("", "SEE RECORD")
-    if names & chain_parties and unnamed:                                   # a row whose index entry names any other land is not this tract's
+    unnamed = not (inst.get("legal") or {}) and _UNNAMED.match((inst.get("legal_raw") or "").strip().upper()) is not None
+    if unnamed and chain_parties and _names_of(inst) & chain_parties:       # a row whose index entry names any other land is not this tract's
 
         return {"label": "NAME ONLY", "why": "no legal description on the row names this tract; a party on it is in the tract's chain"}
     return {"label": None, "why": "no legal description or party ties it to this tract"}
 
 
-def for_tract(county: str, apn: str, use_sample: bool = False) -> dict:
+_SURVEY_CACHE: dict = {}
+
+
+def surveys_cached(county: str, apn: str) -> dict:
+    """The tract's surveys from the survey layer, kept ten minutes: the desk asks for them on every tab."""
+    k = (county, apn); hit = _SURVEY_CACHE.get(k)
+    if hit and time.time() - hit[0] < 600:
+        return hit[1]
     sv = landrecords.surveys_on(county, apn)
+    _SURVEY_CACHE[k] = (time.time(), sv)
+    return sv
+
+
+def for_tract(county: str, apn: str, use_sample: bool = False) -> dict:
+    sv = surveys_cached(county, apn)
     surveys = sv.get("surveys") or []
     rows = clerk_rows(county)
     source = "clerk"
     if not rows and use_sample and sample_available(county, apn):
         rows, source = sample_rows(county, apn), "sample"
-    first = [(r, match(r, surveys, set())) for r in rows]
-    chain = {_party(p) for r, m in first if m["label"] == "EXACT" for p in (r.get("grantors") or []) + (r.get("grantees") or [])}
+    keys = _survey_keys(surveys)
+    first = [(r, match(r, surveys, set(), keys)) for r in rows]
+    # the tract's chain: the parties on the conveyances and probate matched EXACT (the owners), not the
+    # operators on every lease and assignment, whose names run through the whole county's index
+    owners = [r for r, m in first if m["label"] == "EXACT" and kind_of(r.get("type"))[0] == "conveyance"]
+    chain = set().union(*(_names_of(r) for r in owners)) if owners else set()
     out = []
     for r, m in first:
         if m["label"] is None:
-            m = match(r, surveys, chain)
+            m = match(r, surveys, chain, keys)
         if m["label"] is None:
             continue
         k, chip = kind_of(r.get("type"))

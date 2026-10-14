@@ -29,10 +29,12 @@ deed-of-trust and oil-and-gas-lease volumes are the earlier books.
 
 **The index, 1993 to present.** `platform/etl/lgs_returnlog.py` parses the numeric return
 logs (a fixed-width Courier report: number, type, volume and page, file date and time,
-instrument date, legal description, then the grantor and grantee lines) and writes
-`cad_local/Martin.instruments.json`, the file the records desk reads. The yearly GRANTOR
-INDEX PDFs (`platform/etl/lgs_grantorindex.py`) fill 1993 to 1995, which have no return log,
-and any number a log lacks; on 1996 both sources give the same 2,104 instruments.
+instrument date, legal description, then the grantor and grantee lines; Word documents to
+2019, text PDFs from 2018, the column edges read from each print's own header) and, from 2020
+on, the vendor's monthly INSTRUMENT# INDEX print (`platform/etl/lgs_grantorindex.py`, which
+also reads the yearly GRANTOR INDEX PDFs that fill any number a log lacks). It writes
+`cad_local/Martin.instruments.json`, the file the records desk reads; on 1996 the return log
+and the yearly grantor index give the same 2,104 instruments.
 
     export ACRE_LGS_LINK='<the share link>'
     python3 platform/etl/lgs_drive.py --county Martin --get "OPR Index"
@@ -80,6 +82,26 @@ first page in the same volume; the log carries no page count.
   instruments file rebuilds from the drive in minutes; rendered pages and transcriptions need a
   home of their own (a bucket, or the machine the portal runs on).
 
-## Counts
+## Counts (build of 2026-10-14)
 
-Filled by the build; see the console output of `lgs_returnlog.py` for the per-year tallies.
+| | |
+|---|---|
+| Instruments in `Martin.instruments.json` | 134,676, file numbers 1993 through August 2026 |
+| From the numeric return logs (Word, 1993 to 2019) | 1993 to 1995 and 1996 to 2019, one document a year to 2011 and one a month after |
+| From the numeric index PDFs (the vendor's web print, 2020 to 2026) | 2020 to August 2026, one a month |
+| Added from the yearly grantor index PDFs | 1,158, almost all in 2017, where the monthly logs miss two months |
+| Legal description parsed to a survey unit | 90,924 (68%) |
+| "SEE RECORD" or another entry that names no land | 14,135 "SEE RECORD" (10%), plus "SEE INSTRUMENT", "MULTIPLE PROPERTIES" and references |
+| Duplicate file numbers across overlapping monthly prints | 9,495, the later print kept |
+| Without a party | 18 |
+
+Per year (index rows): 1993–95 9,125 · 1996 2,101 · 1997 2,149 · 1998 1,951 · 1999 1,604 · 2000 1,777 · 2001 1,585 ·
+2002 1,777 · 2003 2,081 · 2004 2,212 · 2005 2,214 · 2006 2,711 · 2007 3,883 · 2008 4,314 · 2009 3,654 · 2010 4,607 ·
+2011 4,275 · 2012 7,282 · 2013 7,645 · 2014 4,820 · 2015 5,092 · 2016 5,568 · 2017 5,376 (+1,141) · 2018 7,030 ·
+2019 7,283 · 2020 5,684 · 2021 5,989 · 2022 7,164 · 2023 6,435 · 2024 6,756 · 2025 5,713 · 2026 3,156 (to August).
+
+On the forty largest tracts in the index (4,518 acres down), every one finds instruments: 12,215 EXACT,
+1,853 ABSTRACT and 168,902 NAME ONLY rows in all; a documents call takes about a second once the
+county's file is cached in the portal (the first call after a restart reads the 70 MB file, three seconds).
+The 1996 yearly grantor index and the 1996 return log agree to the instrument (2,104 each), which is
+the check that both parsers read the reports right.

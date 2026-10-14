@@ -6,8 +6,10 @@ lgs_htr — handwritten (and typed) index-book pages read by a vision model into
     python3 platform/etl/lgs_htr.py --county Martin --book ... --pages 40 --model claude-haiku-5-5 --dry-run
 The book's PDF is under cad_local/raw/<county>/Index Books/ (lgs_drive.py --get); pages are rendered
 at 200 dpi and each is sent to the model with the ledger's own column headings and a fixed JSON
-shape. The answer is written to cad_local/raw/<county>/indexbooks/<book>/<page>.json as it comes,
+shape. The answer is written to data/records/<county>/index_books/<book>/<page>.json as it comes,
 so a run resumes where it stopped, and usage (input and output tokens, seconds) is logged per page.
+The readings are the county's public index and live in the repository (data/records/<county>/index_books/<book>/);
+the page images stay under cad_local (gitignored).
 
 A county's general index of deeds, direct (by grantor) or reverse (by grantee), carries per line:
 the two parties, the kind of instrument, the date of the instrument, the date of filing, and the
@@ -41,6 +43,11 @@ Answer with a JSON object {{"rows": [...], "notes": "<anything about the page: a
 
 SIDES = {"direct": ("direct, by GRANTOR", "GRANTOR, GRANTEE, Kind of Instrument, Date of Instrument (Month Day Year), Date of Filing (Month Day Year Hour Min), Book, Page"),
          "reverse": ("reverse, by GRANTEE", "GRANTEE, GRANTOR, Kind of Instrument, Date of Instrument (Month Day Year), Date of Filing (Month Day Year Hour Min), Book, Page")}
+
+
+def reading_dir(county: str, book: str) -> str:
+    """Where a book's page readings live: in the repository, by county and book."""
+    return os.path.join(ROOT, "data", "records", county.lower(), "index_books", re.sub(r"[^A-Za-z0-9()&.-]+", "_", book))
 
 
 def book_pdf(county: str, book: str) -> str:
@@ -96,9 +103,13 @@ def main() -> None:
     ap.add_argument("--county", required=True); ap.add_argument("--book", required=True)
     ap.add_argument("--pages", help="e.g. 1-40 or 7,9,12"); ap.add_argument("--all", action="store_true")
     ap.add_argument("--model", default=MODEL); ap.add_argument("--dry-run", action="store_true"); ap.add_argument("--side", default=None, help="direct or reverse when the heading cannot be read")
+    ap.add_argument("--record-book", default=None, help="the record book the index points into: DR (deed records, the default) or OPR (the 1991-1992 book)")
     a = ap.parse_args()
     pdf = book_pdf(a.county, a.book); total = n_pages(pdf)
-    out_dir = os.path.join(ROOT, "cad_local", "raw", a.county.lower(), "indexbooks", re.sub(r"[^A-Za-z0-9()&.-]+", "_", a.book)); os.makedirs(out_dir, exist_ok=True)
+    slug = re.sub(r"[^A-Za-z0-9()&.-]+", "_", a.book)
+    img_dir = os.path.join(ROOT, "cad_local", "raw", a.county.lower(), "indexbooks", slug); os.makedirs(img_dir, exist_ok=True)
+    out_dir = reading_dir(a.county, a.book); os.makedirs(out_dir, exist_ok=True)
+    record_book = "OPR" if a.record_book is None and re.search(r"\(1A\)", a.book) else (a.record_book or "DR")
     if a.all: pages = list(range(1, total + 1))
     elif a.pages:
         pages = []
@@ -117,19 +128,19 @@ def main() -> None:
         fn = os.path.join(out_dir, f"{p:04d}.json")
         if os.path.exists(fn):
             done += 1; continue
-        png = render(pdf, p, out_dir)
+        png = render(pdf, p, img_dir)
         side = side_of(png, default_side)
         if a.dry_run:
             px += os.path.getsize(png); continue
         data, usage = ask(client, a.model, png, side)
-        rec = {"county": a.county, "book": a.book, "page": p, "side": side, "model": a.model, "rows": data.get("rows", []), "notes": data.get("notes", ""), "usage": usage, "read": time.strftime("%Y-%m-%d %H:%M")}
+        rec = {"county": a.county, "book": a.book, "page": p, "side": side, "record_book": record_book, "model": a.model, "rows": data.get("rows", []), "notes": data.get("notes", ""), "usage": usage, "read": time.strftime("%Y-%m-%d %H:%M")}
         if "raw" in data: rec["raw"] = data["raw"]
         json.dump(rec, open(fn, "w"), indent=1)
         tok_in += usage["input_tokens"]; tok_out += usage["output_tokens"]; done += 1
         print(f"{a.book} p{p} ({side}): {len(rec['rows'])} rows, {usage['input_tokens']}+{usage['output_tokens']} tokens, {usage['seconds']}s", flush=True)
     if a.dry_run:
         # a 200 dpi ledger page is roughly 1,600 image tokens at the model's scaling, plus the prompt; the answer about 60 tokens a row
-        print(f"{len(pages)} pages rendered under {out_dir}; about {len(pages) * 1700:,} input and {len(pages) * 2800:,} output tokens if every page is read")
+        print(f"{len(pages)} pages rendered under {img_dir}; about {len(pages) * 1700:,} input and {len(pages) * 2800:,} output tokens if every page is read")
     else:
         print(f"{done} pages done; this run {tok_in:,} input + {tok_out:,} output tokens")
 

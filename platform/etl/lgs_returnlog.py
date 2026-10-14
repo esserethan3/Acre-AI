@@ -196,6 +196,7 @@ def main() -> None:
     ap.add_argument("--county", required=True); ap.add_argument("--src", required=True)
     ap.add_argument("--write", action="store_true"); ap.add_argument("--cad-dir", default=CAD)
     ap.add_argument("--grantor-index", help="folder of the yearly GRANTOR INDEX PDFs: fills the years and numbers the return logs lack")
+    ap.add_argument("--index-books", help="folder of index-book page readings (lgs_htr.py output, data/records/<county>/index_books): the years before the return logs")
     a = ap.parse_args()
     logs = numeric_logs(a.src)
     if not logs:
@@ -238,6 +239,28 @@ def main() -> None:
                     r["retrieved"] = today; r["index_year"] = year; records[no] = r; added += 1
             by_year[year] += added
             print(f"{year}: {len(recs):6,d} in the grantor index, {added:,d} added (not in a return log)", flush=True)
+    if a.index_books:
+        n_ib = 0
+        for book in sorted(os.listdir(a.index_books)):
+            bd = os.path.join(a.index_books, book)
+            if not os.path.isdir(bd) or book == "gold": continue
+            for f in sorted(os.listdir(bd)):
+                if not f.endswith(".json"): continue
+                pg = json.load(open(os.path.join(bd, f)))
+                for i, row in enumerate(pg.get("rows") or [], 1):
+                    bk = str(row.get("book") or "").strip(); pgno = str(row.get("page") or "").strip()
+                    key = f"IB-{book}-{pg['page']:04d}-{i:02d}"
+                    if key in records: continue
+                    g1 = [x for x in [row.get("grantor", "")] if x]; g2 = [x for x in [row.get("grantee", "")] if x]
+                    records[key] = {"file_no": key, "type_code": row.get("kind") or "", "volume": bk.lstrip("0") or bk, "page": pgno.split("-")[0].lstrip("0") or pgno,
+                                    "page_span_text": pgno, "file_date_raw": row.get("file_date") or "", "inst_date_raw": row.get("inst_date") or "", "acres": row.get("acres") or "",
+                                    "_grantors": g1, "_grantees": g2, "_legal": parse_legal(row.get("legal") or ""), "legal_raw": row.get("legal") or "",
+                                    "book": pg.get("record_book") or "DR", "found": True, "index_year": book, "retrieved": today,
+                                    "source": f"index book {book} page {pg['page']} line {i} ({pg.get('read_by') or pg.get('model') or 'reading'})",
+                                    "index_side": pg.get("side"), "read_confidence": "the page's reading; '?' marks words not read"}
+                    n_ib += 1
+        by_year["index books"] = n_ib
+        print(f"index books: {n_ib:,d} rows from {a.index_books}", flush=True)
     types = collections.Counter(r["type_code"] for r in records.values())
     with_legal = sum(1 for r in records.values() if r["_legal"])
     see_record = sum(1 for r in records.values() if r["legal_raw"].upper() == "SEE RECORD")

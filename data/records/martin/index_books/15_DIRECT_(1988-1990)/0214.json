@@ -1,0 +1,90 @@
+{
+ "county": "Martin",
+ "book": "15 DIRECT (1988-1990)",
+ "page": 214,
+ "side": "direct",
+ "record_book": "DR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-14",
+ "rows": [
+  {
+   "grantor": "Lee + Hite, et al",
+   "surname": "Lee + Hite, et al",
+   "given": "",
+   "grantee": "Lee + Hite, et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Corr. Assign. O/R Int.",
+   "inst_date": "7 16 87",
+   "file_date": "8 6 90",
+   "book": "321",
+   "page": "747"
+  },
+  {
+   "grantor": "Lamesa Nat'l Bank, Trustee",
+   "surname": "Lamesa Nat'l Bank, Trustee",
+   "given": "",
+   "grantee": "RK Petroleum Corp.",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "OG+ML",
+   "inst_date": "9 24 90",
+   "file_date": "11 2 90",
+   "book": "324",
+   "page": "213"
+  },
+  {
+   "grantor": "L + L Construction, et al",
+   "surname": "L + L Construction, et al",
+   "given": "",
+   "grantee": "L + L Construction, et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "M+ML",
+   "inst_date": "11 16 90",
+   "file_date": "12 3 90",
+   "book": "MML 10",
+   "page": "277"
+  },
+  {
+   "grantor": "L + L Construction",
+   "surname": "L + L Construction",
+   "given": "",
+   "grantee": "First National Bank of Stanton",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Transfer of Lien",
+   "inst_date": "11 16 90",
+   "file_date": "12 3 90",
+   "book": "MML 10",
+   "page": "282"
+  },
+  {
+   "grantor": "L-Square, Inc., et al",
+   "surname": "L-Square, Inc., et al",
+   "given": "",
+   "grantee": "Montgomery Production, Inc., et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Partial Assign. + B.O.S.",
+   "inst_date": "4 1 89",
+   "file_date": "12 11 90",
+   "book": "325",
+   "page": "297"
+  },
+  {
+   "grantor": "Li Wi Limited No. 1 (In Re:), by D. J. Witherspoon",
+   "surname": "Li Wi Limited No. 1 (In Re:), by D. J. Witherspoon",
+   "given": "",
+   "grantee": "The Public",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Affid.",
+   "inst_date": "12 13 90",
+   "file_date": "12 26 90",
+   "book": "325",
+   "page": "654"
+  }
+ ],
+ "notes": "L firms tab, third page (last); two rows point into MML 10; rest blank"
+}

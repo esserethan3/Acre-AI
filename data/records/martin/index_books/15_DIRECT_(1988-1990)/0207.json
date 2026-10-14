@@ -1,0 +1,64 @@
+{
+ "county": "Martin",
+ "book": "15 DIRECT (1988-1990)",
+ "page": 207,
+ "side": "direct",
+ "record_book": "DR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-14",
+ "rows": [
+  {
+   "grantor": "Loeb, Rene",
+   "surname": "Loeb",
+   "given": "Rene",
+   "grantee": "Sage Energy Co.",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Assign. O+GL",
+   "inst_date": "8 1 88",
+   "file_date": "9 23 88",
+   "book": "301",
+   "page": "719"
+  },
+  {
+   "grantor": "Lobb?, James W., et al",
+   "surname": "Lobb?, et al",
+   "given": "James W.",
+   "grantee": "Finley Company, et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Memo. Oper. Agree., Sec. Agree., F.S.",
+   "inst_date": "8 15 89",
+   "file_date": "10 4 89",
+   "book": "312",
+   "page": "540"
+  },
+  {
+   "grantor": "Locker, George L.",
+   "surname": "Locker",
+   "given": "George L.",
+   "grantee": "Sandstone Oil + Gas",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Assign. + Bill of Sale",
+   "inst_date": "7 1 90",
+   "file_date": "10 9 90",
+   "book": "323",
+   "page": "500"
+  },
+  {
+   "grantor": "Locker, M. Elizabeth",
+   "surname": "Locker",
+   "given": "M. Elizabeth",
+   "grantee": "Sandstone Oil + Gas",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Assign. + Bill of Sale",
+   "inst_date": "7 1 90",
+   "file_date": "10 9 90",
+   "book": "323",
+   "page": "503"
+  }
+ ],
+ "notes": "L tab (Lo-), first page; rest blank"
+}

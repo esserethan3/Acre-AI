@@ -1,0 +1,64 @@
+{
+ "county": "Martin",
+ "book": "(1A) DIRECT (1991-1992)",
+ "page": 64,
+ "side": "direct",
+ "record_book": "OPR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-14",
+ "rows": [
+  {
+   "grantor": "Donald, Charles Russell, Dec'd, et al (In Re: aka C. Russell Donald)",
+   "surname": "Donald, Dec'd, et al (In Re: aka C. Russell Donald)",
+   "given": "Charles Russell",
+   "grantee": "The Public",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Affid. of Heirship",
+   "inst_date": "12 19 91",
+   "file_date": "3 11 92",
+   "book": "15",
+   "page": "688"
+  },
+  {
+   "grantor": "Dodson, D. R.",
+   "surname": "Dodson",
+   "given": "D. R.",
+   "grantee": "Parker + Parsley Development Co.",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Partial Assign. OG+L",
+   "inst_date": "12 14 91",
+   "file_date": "3 17 92",
+   "book": "16",
+   "page": "17"
+  },
+  {
+   "grantor": "Doga?, Dewey R., Jr., A-I-F, et al",
+   "surname": "Doga?, et al",
+   "given": "Dewey R., Jr., A-I-F",
+   "grantee": "Roy Lee Beasley, et ux",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Rel. Lien",
+   "inst_date": "6 29 92",
+   "file_date": "7 30 92",
+   "book": "20",
+   "page": "392"
+  },
+  {
+   "grantor": "Donnelly Trust, et al",
+   "surname": "Donnelly Trust, et al",
+   "given": "",
+   "grantee": "Georgean Pruitt, Trustee, et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Assign. Int. OG+L",
+   "inst_date": "9 9 92",
+   "file_date": "10 5 92",
+   "book": "22",
+   "page": "531"
+  }
+ ],
+ "notes": "Do tab (four rows)"
+}

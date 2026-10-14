@@ -1,0 +1,77 @@
+{
+ "county": "Martin",
+ "book": "(1A) DIRECT (1991-1992)",
+ "page": 74,
+ "side": "direct",
+ "record_book": "OPR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-14",
+ "rows": [
+  {
+   "grantor": "Eiland, Walter Paige",
+   "surname": "Eiland",
+   "given": "Walter Paige",
+   "grantee": "Abraxas Petroleum Co.",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "OG+ML",
+   "inst_date": "5 30 91",
+   "file_date": "8 7 91",
+   "book": "8",
+   "page": "419"
+  },
+  {
+   "grantor": "Eiland, Guy Mervyn",
+   "surname": "Eiland",
+   "given": "Guy Mervyn",
+   "grantee": "Abraxas Petroleum Co.",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "OG+ML",
+   "inst_date": "5 30 91",
+   "file_date": "8 13 91",
+   "book": "8",
+   "page": "643"
+  },
+  {
+   "grantor": "Eiland, Amelia Elaine",
+   "surname": "Eiland",
+   "given": "Amelia Elaine",
+   "grantee": "Greg Mauzy",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "OG+ML",
+   "inst_date": "7 24 91",
+   "file_date": "9 23 91",
+   "book": "10",
+   "page": "310"
+  },
+  {
+   "grantor": "Eiland, Amelia Elaine",
+   "surname": "Eiland",
+   "given": "Amelia Elaine",
+   "grantee": "Greg Mauzy",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "OG+ML",
+   "inst_date": "7 24 91",
+   "file_date": "9 23 91",
+   "book": "10",
+   "page": "312"
+  },
+  {
+   "grantor": "Eggleston, Don W., et ux",
+   "surname": "Eggleston, et ux",
+   "given": "Don W.",
+   "grantee": "Stanton Nat'l Bank",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "DT",
+   "inst_date": "12 4 92",
+   "file_date": "12 8 92",
+   "book": "24",
+   "page": "153"
+  }
+ ],
+ "notes": "Ei-Eg tab"
+}

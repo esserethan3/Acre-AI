@@ -1,0 +1,103 @@
+{
+ "county": "Martin",
+ "book": "(1A) DIRECT (1991-1992)",
+ "page": 63,
+ "side": "direct",
+ "record_book": "OPR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-14",
+ "rows": [
+  {
+   "grantor": "Denney, Faye Sheree",
+   "surname": "Denney",
+   "given": "Faye Sheree",
+   "grantee": "Amerada Hess Corp., et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Pooling Agree.",
+   "inst_date": "6 1 91",
+   "file_date": "6 21 91",
+   "book": "7",
+   "page": "189"
+  },
+  {
+   "grantor": "Dennis, Helen L.",
+   "surname": "Dennis",
+   "given": "Helen L.",
+   "grantee": "Ann Rawlings",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Power of Atty.",
+   "inst_date": "7 30 91",
+   "file_date": "7 31 91",
+   "book": "8",
+   "page": "230"
+  },
+  {
+   "grantor": "Denton, Claude, Jr.",
+   "surname": "Denton, Jr.",
+   "given": "Claude",
+   "grantee": "Mary Louise Rogers",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Quit Claim Deed",
+   "inst_date": "8 12 92",
+   "file_date": "8 18 92",
+   "book": "21",
+   "page": "20"
+  },
+  {
+   "grantor": "Denton, Lillie L., Dec'd",
+   "surname": "Denton, Dec'd",
+   "given": "Lillie L.",
+   "grantee": "Estate of",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "C/C Prob. Proc.",
+   "inst_date": "7 29 92",
+   "file_date": "8 18 92",
+   "book": "21",
+   "page": "32"
+  },
+  {
+   "grantor": "Dennis, et ux (In Re: Archie L. Dennis)",
+   "surname": "Dennis, et ux (In Re: Archie L. Dennis)",
+   "given": "",
+   "grantee": "The Public",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Affid.",
+   "inst_date": "7 14 92",
+   "file_date": "8 18 92",
+   "book": "21",
+   "page": "37"
+  },
+  {
+   "grantor": "Dennis, Archie L., et al",
+   "surname": "Dennis, et al",
+   "given": "Archie L.",
+   "grantee": "Glenda G. Dennis",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Gift Deed",
+   "inst_date": "8 11 92",
+   "file_date": "8 18 92",
+   "book": "21",
+   "page": "38"
+  },
+  {
+   "grantor": "Denton, Claude, Jr.",
+   "surname": "Denton, Jr.",
+   "given": "Claude",
+   "grantee": "Cheryl Denton Frie?, et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "W.D.",
+   "inst_date": "8 12 92",
+   "file_date": "10 19 92",
+   "book": "23",
+   "page": "105"
+  }
+ ],
+ "notes": "Den tab"
+}

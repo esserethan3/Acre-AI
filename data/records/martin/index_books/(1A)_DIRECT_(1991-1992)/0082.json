@@ -1,0 +1,25 @@
+{
+ "county": "Martin",
+ "book": "(1A) DIRECT (1991-1992)",
+ "page": 82,
+ "side": "direct",
+ "record_book": "OPR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-14",
+ "rows": [
+  {
+   "grantor": "Fallon, Betty H., et al",
+   "surname": "Fallon, et al",
+   "given": "Betty H.",
+   "grantee": "J. Cleo Thompson + James C. Thompson, Jr., a Partnership, et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Stip.",
+   "inst_date": "6 1 92",
+   "file_date": "9 28 92",
+   "book": "22",
+   "page": "381"
+  }
+ ],
+ "notes": "Fa tab (one row)"
+}

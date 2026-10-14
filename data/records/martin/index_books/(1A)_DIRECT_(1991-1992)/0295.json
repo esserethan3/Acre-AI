@@ -1,0 +1,77 @@
+{
+ "county": "Martin",
+ "book": "(1A) DIRECT (1991-1992)",
+ "page": 295,
+ "side": "direct",
+ "record_book": "OPR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-14",
+ "rows": [
+  {
+   "grantor": "Ware, Herbert E., Jr.",
+   "surname": "Ware",
+   "given": "Herbert E., Jr.",
+   "grantee": "Ted Collins, Jr.",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Assign.",
+   "inst_date": "10 1 90",
+   "file_date": "1 10 91",
+   "book": "1",
+   "page": "367"
+  },
+  {
+   "grantor": "Warren, J. N., G.P., et al",
+   "surname": "Warren, et al",
+   "given": "J. N., G.P.",
+   "grantee": "Henry R. Speyrer, et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "C/C First Amend. Ptr. Agree.",
+   "inst_date": "3 27 91",
+   "file_date": "4 5 91",
+   "book": "4",
+   "page": "823"
+  },
+  {
+   "grantor": "Warner, Hughey",
+   "surname": "Warner",
+   "given": "Hughey",
+   "grantee": "Floyd Martin",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "W.D.",
+   "inst_date": "8 30 91",
+   "file_date": "9 5 91",
+   "book": "9",
+   "page": "409"
+  },
+  {
+   "grantor": "Ward, Emma Jane Beam",
+   "surname": "Ward",
+   "given": "Emma Jane Beam",
+   "grantee": "William A. Chalfant",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Paid-up O+GL",
+   "inst_date": "11 1 91",
+   "file_date": "1 17 92",
+   "book": "13",
+   "page": "681"
+  },
+  {
+   "grantor": "Ware, Pamela, Trustee, et al",
+   "surname": "Ware, et al",
+   "given": "Pamela, Trustee",
+   "grantee": "Frank H. Chappell, Jr., Trustee, et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Assign. O+GL",
+   "inst_date": "3 1 91",
+   "file_date": "5 6 92",
+   "book": "18",
+   "page": "10"
+  }
+ ],
+ "notes": "War tab"
+}

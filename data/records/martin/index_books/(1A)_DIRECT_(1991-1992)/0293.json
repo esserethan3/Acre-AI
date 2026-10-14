@@ -1,0 +1,77 @@
+{
+ "county": "Martin",
+ "book": "(1A) DIRECT (1991-1992)",
+ "page": 293,
+ "side": "direct",
+ "record_book": "OPR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-14",
+ "rows": [
+  {
+   "grantor": "Vroman, Harold Relyea, Dec'd",
+   "surname": "Vroman, Dec'd",
+   "given": "Harold Relyea",
+   "grantee": "In Re: Estate of",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "C/C Probate Proceed.",
+   "inst_date": "10 17 91",
+   "file_date": "1 2 92",
+   "book": "13",
+   "page": "311"
+  },
+  {
+   "grantor": "von Kluck, Alfred L., aka Vom Kluck",
+   "surname": "von Kluck, aka Vom Kluck",
+   "given": "Alfred L.",
+   "grantee": "Osado Properties, et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "OG+ML",
+   "inst_date": "4 10 92",
+   "file_date": "7 1 92",
+   "book": "19",
+   "page": "658"
+  },
+  {
+   "grantor": "Vogler, Henry",
+   "surname": "Vogler",
+   "given": "Henry",
+   "grantee": "Seminole Pipeline Co.",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Supp. P.L. ROW Agr.",
+   "inst_date": "3 16 92",
+   "file_date": "8 5 92",
+   "book": "20",
+   "page": "498"
+  },
+  {
+   "grantor": "Vogler, Jerry",
+   "surname": "Vogler",
+   "given": "Jerry",
+   "grantee": "GPM Gas Corp.",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "R.O.W. Grant",
+   "inst_date": "10 15 92",
+   "file_date": "11 4 92",
+   "book": "23",
+   "page": "457"
+  },
+  {
+   "grantor": "Vogler, Henry",
+   "surname": "Vogler",
+   "given": "Henry",
+   "grantee": "GPM Gas Corp.",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "R.O.W. Grant",
+   "inst_date": "10 27 92",
+   "file_date": "12 14 92",
+   "book": "24",
+   "page": "354"
+  }
+ ],
+ "notes": "Vo-Vr tab"
+}

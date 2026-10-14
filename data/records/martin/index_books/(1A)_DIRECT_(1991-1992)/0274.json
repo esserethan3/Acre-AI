@@ -1,0 +1,103 @@
+{
+ "county": "Martin",
+ "book": "(1A) DIRECT (1991-1992)",
+ "page": 274,
+ "side": "direct",
+ "record_book": "OPR",
+ "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
+ "read": "2026-10-14",
+ "rows": [
+  {
+   "grantor": "Tinier, Mary F., et al",
+   "surname": "Tinier, et al",
+   "given": "Mary F.",
+   "grantee": "Smith + Smith Pipe Inc. DBA Smith Pipe of Abilene",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Assign., Convey. + B.O.S.",
+   "inst_date": "12 1 90",
+   "file_date": "1 31 91",
+   "book": "2",
+   "page": "171"
+  },
+  {
+   "grantor": "Tixier, Allene K.",
+   "surname": "Tixier",
+   "given": "Allene K.",
+   "grantee": "Parker + Parsley Devel. Partners, L.P.",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "OG+ML",
+   "inst_date": "2 25 91",
+   "file_date": "8 1 91",
+   "book": "8",
+   "page": "274"
+  },
+  {
+   "grantor": "Tipton, Marjorie",
+   "surname": "Tipton",
+   "given": "Marjorie",
+   "grantee": "C. T. Carden",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Roy. Deed",
+   "inst_date": "11 8 91",
+   "file_date": "11 15 91",
+   "book": "11",
+   "page": "769"
+  },
+  {
+   "grantor": "Tipton, Leon J., et al",
+   "surname": "Tipton, et al",
+   "given": "Leon J.",
+   "grantee": "The Public",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Affid. of Heirship with Corroborating Affid. attached",
+   "inst_date": "1 17 92",
+   "file_date": "1 27 92",
+   "book": "14",
+   "page": "175"
+  },
+  {
+   "grantor": "Tipton, Leroy A., et al",
+   "surname": "Tipton, et al",
+   "given": "Leroy A.",
+   "grantee": "The Public",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Affid. of Heirship with Corroborating Affid. attached",
+   "inst_date": "1 17 92",
+   "file_date": "1 27 92",
+   "book": "14",
+   "page": "175"
+  },
+  {
+   "grantor": "Terrell, Mary Agnes, Est. of, et al",
+   "surname": "Terrell, et al",
+   "given": "Mary Agnes, Est. of",
+   "grantee": "Salvation Army, et al",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Royalty Deed",
+   "inst_date": "1 13 92",
+   "file_date": "1 27 92",
+   "book": "14",
+   "page": "180"
+  },
+  {
+   "grantor": "Tipton, Marjorie, Trustee",
+   "surname": "Tipton, Trustee",
+   "given": "Marjorie",
+   "grantee": "Enron Gas Processing Co.",
+   "legal": "See Record",
+   "acres": "",
+   "kind": "Pipeline Ease.",
+   "inst_date": "9 28 90",
+   "file_date": "7 8 92",
+   "book": "20",
+   "page": "36"
+  }
+ ],
+ "notes": "Te-Ti tab, second page"
+}

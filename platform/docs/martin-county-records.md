@@ -140,6 +140,20 @@ first page in the same volume; the log carries no page count.
   probate and court files, and matches live otherwise; rebuild after `Martin.instruments.json` is
   rebuilt. The match also ties records by the roll owner now, and reads index-book names as the ledgers
   write them (capacities, "et al" and notes in brackets set aside).
+- **The index books' land descriptions.** From the 1930s to the mid-1980s the ledgers describe the land
+  in their own shorthand: "Sec 26-35-3-N" or "NW1/4 11-37-1S" (section, block, township), "B-35",
+  "Tsp 1-N", "Sect.", "Sec No.", a T&P section written "Sur 25", "Labor 22, League 260, Borden Co. Sch.
+  Land", several sections at once ("Sec 40-42-44 Blk 35"). `ledger_legal` in `lgs_returnlog.py` rewrites
+  that into the vendor index's terms; a description that names no land ("See Rec", a ditto mark,
+  acreage alone, "See Vol. 54, Page 12") reads as "See Record" and the row can still reach a tract by a
+  party in its chain; a REVERSE line supplies the description where the DIRECT line wrote "See
+  Record". The matcher, `MATCH_VERSION` pf-3, holds a row's township to the survey's (Block 35 T1N is
+  not 35 T2N, and block 4 is not block 41, which the old prefix test let through), takes any of several
+  sections named in one block, reads a section, block and township with no survey named as the T&P
+  grid (the vendor's index writes "SEC 30 BLK 37 T-2-N" that way too), ties a row that names the
+  tract's section with no survey or block by a party in its chain (NAME ONLY), and gives a row naming
+  a survey laid out in blocks but no section an ABSTRACT link only where it names the tract's block
+  (540 rows naming "T&P" alone had reached up to 319 tracts each).
 - **The instrument text itself.** Every volume page can be read the same way: tesseract for
   typed pages (free, slow: on the order of days of CPU for the whole county), a vision model
   for handwritten pages (paid per page). The reader already pulls terms and flags from page

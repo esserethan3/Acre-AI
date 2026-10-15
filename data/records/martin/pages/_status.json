@@ -1,0 +1,121 @@
+{
+ "pipeline": "pages-2",
+ "built": "2026-10-15 21:14",
+ "by_series": {
+  "ACL": {
+   "files": 22,
+   "page_occurrences": 15128,
+   "pages in progress": 0,
+   "pages awaiting": 15128
+  },
+  "Abstract of Judgement": {
+   "files": 2,
+   "page_occurrences": 1244,
+   "pages in progress": 0,
+   "pages awaiting": 1244
+  },
+  "DCM Index": {
+   "files": 5,
+   "files_not_paged": 5
+  },
+  "Deed Records": {
+   "files": 330,
+   "page_occurrences": 231941,
+   "files_done": 1,
+   "pages handwriting_unreadable": 607,
+   "pages image_mostly": 31,
+   "pages blank": 1,
+   "pages in progress": 0,
+   "pages awaiting": 231302
+  },
+  "Deed Trust": {
+   "files": 32573,
+   "page_occurrences": 97581,
+   "pages in progress": 0,
+   "pages awaiting": 97581,
+   "paged_files_unknown_count": 32432
+  },
+  "District Court Minutes": {
+   "files": 65,
+   "paged_files_unknown_count": 65
+  },
+  "Federal Tax Lein": {
+   "files": 2,
+   "paged_files_unknown_count": 2
+  },
+  "Field Notes": {
+   "files": 2137,
+   "paged_files_unknown_count": 2137
+  },
+  "Index Books": {
+   "files": 10559,
+   "paged_files_unknown_count": 10559
+  },
+  "Mechanics Lein": {
+   "files": 6,
+   "paged_files_unknown_count": 6
+  },
+  "OGL Records": {
+   "files": 45,
+   "paged_files_unknown_count": 44,
+   "page_occurrences": 640,
+   "files_done": 1,
+   "pages transcribed": 584,
+   "pages partial": 54,
+   "pages handwriting_unreadable": 2
+  },
+  "OPR Index": {
+   "files": 751,
+   "paged_files_unknown_count": 323,
+   "files_not_paged": 428
+  },
+  "Official Public Records": {
+   "files": 1123,
+   "page_occurrences": 5694,
+   "files_done": 6,
+   "pages transcribed": 4601,
+   "pages partial": 227,
+   "pages handwriting_unreadable": 55,
+   "pages blank": 4,
+   "pages image_mostly": 7,
+   "pages in progress": 262,
+   "pages awaiting": 538,
+   "paged_files_unknown_count": 1116
+  },
+  "Plats Vol 1-5": {
+   "files": 35,
+   "paged_files_unknown_count": 35
+  },
+  "Probate Index": {
+   "files": 23,
+   "files_not_paged": 23
+  },
+  "Probate Minutes": {
+   "files": 4416,
+   "files_not_paged": 21,
+   "paged_files_unknown_count": 4395
+  },
+  "State Tax Lein": {
+   "files": 1,
+   "paged_files_unknown_count": 1
+  },
+  "Updated OPR Indexes": {
+   "files": 60,
+   "paged_files_unknown_count": 60
+  }
+ },
+ "total": {
+  "files": 52155,
+  "page_occurrences": 352228,
+  "pages in progress": 262,
+  "pages awaiting": 345793,
+  "files_not_paged": 477,
+  "files_done": 8,
+  "pages handwriting_unreadable": 664,
+  "pages image_mostly": 38,
+  "pages blank": 5,
+  "paged_files_unknown_count": 51175,
+  "pages transcribed": 5185,
+  "pages partial": 281
+ }
+}

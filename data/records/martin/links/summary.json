@@ -1,24 +1,25 @@
 {
- "built": "2026-10-15 20:39",
+ "built": "2026-10-15 21:14",
  "links": "links-1",
- "documents": 1994,
+ "documents": 2480,
  "citations": {
-  "volume and page: not_read_yet": 831,
-  "volume and page: other_county": 325,
-  "volume and page: not_delivered": 48,
-  "instrument number: not_located": 115,
-  "volume and page: resolved": 17
+  "volume and page: not_read_yet": 3264,
+  "instrument number: not_located": 311,
+  "volume and page: not_delivered": 72,
+  "volume and page: other_county": 389,
+  "volume and page: resolved": 21,
+  "instrument number: resolved": 6
  },
  "tract_links": {
-  "candidate": 686,
-  "names_only": 615,
-  "same_survey_only": 1266,
-  "corroborated": 173,
-  "conflict": 32
+  "candidate": 1148,
+  "names_only": 3448,
+  "corroborated": 427,
+  "same_survey_only": 1542,
+  "conflict": 34
  },
  "review_queue": {
-  "possible instrument without an index entry": 34,
-  "tract link: conflict": 32
+  "possible instrument without an index entry": 69,
+  "tract link: conflict": 34
  },
  "tracts_considered": 460,
  "note": "links from the instruments read so far; a tract link is a lead with its evidence, not a title finding"

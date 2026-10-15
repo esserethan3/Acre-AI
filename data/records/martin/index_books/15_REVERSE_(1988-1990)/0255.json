@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 255,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Miller, Richard R.",
+   "grantor": "Perry Company",
+   "kind": "Assignment",
+   "inst_date": "1 26 90",
+   "file_date": "2 16 90",
+   "file_time": "",
+   "book": "317",
+   "page": "68",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Miller, Richard R.",
+   "grantor": "Perry Company",
+   "kind": "Assignment",
+   "inst_date": "3 1 90",
+   "file_date": "3 15 90",
+   "file_time": "",
+   "book": "318",
+   "page": "240",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Miller, et al, Jim P.",
+   "grantor": "Evergreen Cemetery Association",
+   "kind": "W.D.",
+   "inst_date": "3 9 90",
+   "file_date": "4 3 90",
+   "file_time": "",
+   "book": "316",
+   "page": "621",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Miller, et al, Gordean",
+   "grantor": "Evergreen Cemetery Association",
+   "kind": "W.D.",
+   "inst_date": "3 9 90",
+   "file_date": "4 3 90",
+   "file_time": "",
+   "book": "316",
+   "page": "621",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Miller, Roger",
+   "grantor": "Margaret Miller, P/A., etal",
+   "kind": "P/A.",
+   "inst_date": "1 11 90",
+   "file_date": "5 2 90",
+   "file_time": "",
+   "book": "319",
+   "page": "481",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Miller, et al, Roger",
+   "grantor": "Roger Miller, et al",
+   "kind": "W.D.",
+   "inst_date": "1 10 90",
+   "file_date": "5 2 90",
+   "file_time": "",
+   "book": "319",
+   "page": "485",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Miller, etal, Claude",
+   "grantor": "Roger Miller, et al",
+   "kind": "W.D.",
+   "inst_date": "1 10 90",
+   "file_date": "5 2 90",
+   "file_time": "",
+   "book": "319",
+   "page": "485",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Miller, et al, Ralph",
+   "grantor": "Roger Miller, etal",
+   "kind": "W.D.",
+   "inst_date": "1 10 90",
+   "file_date": "5 2 90",
+   "file_time": "",
+   "book": "319",
+   "page": "485",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Miller, et al, Ronald",
+   "grantor": "Roger Miller, etal",
+   "kind": "W.D.",
+   "inst_date": "1 10 90",
+   "file_date": "5 2 90",
+   "file_time": "",
+   "book": "319",
+   "page": "485",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Miller, Jim P.",
+   "grantor": "Evergreen Cemetery Association",
+   "kind": "W.D.",
+   "inst_date": "5 17 90",
+   "file_date": "7 5 90",
+   "file_time": "",
+   "book": "321",
+   "page": "233",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mills, et al, Harry C.",
+   "grantor": "Beacon Exploration, Inc.",
+   "kind": "Mem. of Op. Agree.",
+   "inst_date": "12 11 89",
+   "file_date": "7 16 90",
+   "file_time": "",
+   "book": "321",
+   "page": "482",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Meek, Deceased, J. M.",
+   "grantor": "In Re: Estate of",
+   "kind": "C/C Order Admitting Will, etc.",
+   "inst_date": "6 21 90",
+   "file_date": "9 10 90",
+   "file_time": "",
+   "book": "322",
+   "page": "482",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Midkiff, etal, Mary Sale, Indep. Executrix",
+   "grantor": "Adobe Resources Corporation, etal",
+   "kind": "Waterflood & Lease Con. Agree.",
+   "inst_date": "11 6 89",
+   "file_date": "9 10 90",
+   "file_time": "",
+   "book": "322",
+   "page": "487",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Millstone, etal, Daniel",
+   "grantor": "Adobe Drilling Prog.-1971, Ltd, etal",
+   "kind": "Convey & Assign",
+   "inst_date": "1 1 90",
+   "file_date": "10 9 90",
+   "file_time": "",
+   "book": "323",
+   "page": "429",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Millstone, etal, Daniel",
+   "grantor": "Adobe Drilling Prog.-1972, Ltd, etal",
+   "kind": "Convey & Assign",
+   "inst_date": "1 1 90",
+   "file_date": "10 9 90",
+   "file_time": "",
+   "book": "323",
+   "page": "453",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Millar, etal, Michael L., Trustee",
+   "grantor": "Adobe Drilling Prog.-1973, Ltd, etal",
+   "kind": "Convey & Assign",
+   "inst_date": "1 1 90",
+   "file_date": "10 9 90",
+   "file_time": "",
+   "book": "323",
+   "page": "483",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Michelsen, etal, Laura",
+   "grantor": "Mildred Wilson",
+   "kind": "Mineral Deed",
+   "inst_date": "10 31 90",
+   "file_date": "11 2 90",
+   "file_time": "",
+   "book": "324",
+   "page": "187",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Michelsen, etal, Richard E.",
+   "grantor": "Mildred Wilson",
+   "kind": "Mineral Deed",
+   "inst_date": "10 31 90",
+   "file_date": "11 2 90",
+   "file_time": "",
+   "book": "324",
+   "page": "187",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Michelsen, etal, Laura",
+   "grantor": "Mildred Wilson",
+   "kind": "Mineral Deed",
+   "inst_date": "10 31 90",
+   "file_date": "11 2 90",
+   "file_time": "",
+   "book": "324",
+   "page": "188",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Michelsen, etal, Richard E.",
+   "grantor": "Mildred Wilson",
+   "kind": "Mineral Deed",
+   "inst_date": "10 31 90",
+   "file_date": "11 2 90",
+   "file_time": "",
+   "book": "324",
+   "page": "188",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Millhollow Educational Trust Estate, Nettie, etal",
+   "grantor": "Conoco, Inc., etal",
+   "kind": "Release & Quitclaim O&G L",
+   "inst_date": "10 1 90",
+   "file_date": "11 6 90",
+   "file_time": "",
+   "book": "324",
+   "page": "243",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Miller, Deceased, Claude Curtis",
+   "grantor": "In Re: Estate of",
+   "kind": "C/C Probate Proceedings",
+   "inst_date": "11 21 90",
+   "file_date": "11 26 90",
+   "file_time": "",
+   "book": "324",
+   "page": "628",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 39. Heading: Reverse General Index to Deeds, Martin County, Texas. Columns include Description of Land (all 'See Record') and No. of Acres (blank). No hour/min columns.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 2287,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01D77ih8vNc5dad3Up4FPsga"
+ },
+ "read": "2026-10-15 13:40"
+}

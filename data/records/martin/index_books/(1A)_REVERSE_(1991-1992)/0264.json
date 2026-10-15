@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 264,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Tiner, et al, Mary J.",
+   "grantor": "Hallwood Energy Partners, L.P., et al",
+   "kind": "Assign. County Leas",
+   "inst_date": "12 1 90",
+   "file_date": "1 31 91",
+   "file_time": "",
+   "book": "2",
+   "page": "171",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tate, et al, Charles David",
+   "grantor": "Charles David Tate, et al",
+   "kind": "Pooling Design.",
+   "inst_date": "9 30 91",
+   "file_date": "11 7 91",
+   "file_time": "",
+   "book": "11",
+   "page": "640",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Terrell, et al, Ruby",
+   "grantor": "Evelyn Joyce Hannigan, Independent Executrix, et al",
+   "kind": "Ray. Deed",
+   "inst_date": "1 13 92",
+   "file_date": "1 27 92",
+   "file_time": "",
+   "book": "14",
+   "page": "180",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Terrell, et al, Tom C.",
+   "grantor": "Evelyn Joyce Hannigan, Independent Executrix, et al",
+   "kind": "Ray. Deed",
+   "inst_date": "1 13 92",
+   "file_date": "1 27 92",
+   "file_time": "",
+   "book": "14",
+   "page": "180",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Terrell, et al, John E.",
+   "grantor": "Evelyn Joyce Hannigan, Independent Executrix, et al",
+   "kind": "Ray. Deed",
+   "inst_date": "1 13 92",
+   "file_date": "1 27 92",
+   "file_time": "",
+   "book": "14",
+   "page": "180",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tivier, Allene Kaderli",
+   "grantor": "Robert Dickson, AIF, et al",
+   "kind": "Release OG&ML",
+   "inst_date": "10 19 92",
+   "file_date": "11 17 92",
+   "file_time": "",
+   "book": "23",
+   "page": "680",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 31 of Reverse General Index to Official Public Records, Martin County, Texas. Columns Description of Land (filled 'See Record') and No. of Acres are present; no hour/min columns. Handwriting is hard to read in places, so some names are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 743,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_016tBUwm8oBHaZfeYoAPbZA7"
+ },
+ "read": "2026-10-15 13:40"
+}

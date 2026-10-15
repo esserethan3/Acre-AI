@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 155,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Hall, et al, Florence Marie, Indiv. and Trustee",
+   "grantor": "Cabot Energy Co, succ. to Depco Inc",
+   "kind": "Instrument of Surrender",
+   "inst_date": "3 14 90",
+   "file_date": "3 26 90",
+   "file_time": "",
+   "book": "318",
+   "page": "467",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hale, Jr, et ux, Joe W.",
+   "grantor": "Mobil Producing Texas & NM Inc, et al",
+   "kind": "Blanket Release O&GL",
+   "inst_date": "4 18 90",
+   "file_date": "5 3 90",
+   "file_time": "",
+   "book": "319",
+   "page": "597",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hale, et ux, Joe W., Jr.",
+   "grantor": "Mobil Producing Texas & New Mexico, Inc, et al",
+   "kind": "Partial Rel. O&G L",
+   "inst_date": "4 23 90",
+   "file_date": "5 8 90",
+   "file_time": "",
+   "book": "319",
+   "page": "635",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hair, Joseph Allan",
+   "grantor": "C. N. Hair, Jr.",
+   "kind": "Assign.",
+   "inst_date": "6 1 90",
+   "file_date": "6 19 90",
+   "file_time": "",
+   "book": "320",
+   "page": "605",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hall, et al, Florence Marie, Individ. & Trustee",
+   "grantor": "R K Petroleum Corp.",
+   "kind": "Release of O&GL",
+   "inst_date": "7 6 90",
+   "file_date": "7 12 90",
+   "file_time": "",
+   "book": "321",
+   "page": "329",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hall Testamentary Trusts, et al, Florence Thelma",
+   "grantor": "R K Petroleum Corp.",
+   "kind": "Release of O&GL",
+   "inst_date": "7 6 90",
+   "file_date": "7 12 90",
+   "file_time": "",
+   "book": "321",
+   "page": "329",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hall, Jerry E.",
+   "grantor": "Patricia Jones, aka Patricia Hall",
+   "kind": "Mineral Deed",
+   "inst_date": "7 12 90",
+   "file_date": "7 12 90",
+   "file_time": "",
+   "book": "321",
+   "page": "333",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hall, Florence Marie, Indiv. & Trustee, et al",
+   "grantor": "Shell Western E&P Inc, et al",
+   "kind": "Assign O&GL",
+   "inst_date": "6 28 89",
+   "file_date": "8 15 90",
+   "file_time": "",
+   "book": "322",
+   "page": "91",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hall, et al, Florence Thelma, Testamentary Trust",
+   "grantor": "Shell Western E&P Inc, et al",
+   "kind": "Assign O&GL",
+   "inst_date": "6 28 89",
+   "file_date": "8 15 90",
+   "file_time": "",
+   "book": "322",
+   "page": "91",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hale, et al, William Z., A.I.F.",
+   "grantor": "Amoco Production Co, et al",
+   "kind": "O&GL Lse",
+   "inst_date": "12 19 89",
+   "file_date": "8 23 90",
+   "file_time": "",
+   "book": "322",
+   "page": "252",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hadlock, Esther Allie, et al",
+   "grantor": "Esther Allie Hadlock, et al",
+   "kind": "W.D.",
+   "inst_date": "7 1 90",
+   "file_date": "8 28 90",
+   "file_time": "",
+   "book": "322",
+   "page": "337",
+   "remarks": "See Record; grantee and Individually"
+  },
+  {
+   "grantee": "Hall, et al, Florence Marie, Trustee",
+   "grantor": "Ann Operating Ltd. Partnership, et al",
+   "kind": "Release of Non-Producing O,G&ML",
+   "inst_date": "8 7 90",
+   "file_date": "9 5 90",
+   "file_time": "",
+   "book": "322",
+   "page": "401",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hall Testamentary Trusts, et al, Florence Thelma",
+   "grantor": "Ann Operating Ltd. Partnership, et al",
+   "kind": "Release of Non-Producing O,G&ML",
+   "inst_date": "8 7 90",
+   "file_date": "9 5 90",
+   "file_time": "",
+   "book": "322",
+   "page": "401",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hall, Susan Angela",
+   "grantor": "Edwin Michael Hall",
+   "kind": "W.D.",
+   "inst_date": "11 21 90",
+   "file_date": "11 21 90",
+   "file_time": "",
+   "book": "324",
+   "page": "105",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hagins, et ux, Fieldie W.",
+   "grantor": "J. C. Rich, et ux",
+   "kind": "W.D.",
+   "inst_date": "8 27 87",
+   "file_date": "12 12 90",
+   "file_time": "",
+   "book": "325",
+   "page": "320",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 51 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Columns include Description of Land (all 'See Record') and No. of Acres (blank). Handwriting is hard to read, so some values are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1739,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01KddbPYQE18uVbtxUsjXnaF"
+ },
+ "read": "2026-10-15 13:40"
+}

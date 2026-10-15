@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 304,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Perschbacher, et al, Ronald L., Sub. Trte",
+   "grantor": "NCNB Texas National Bank",
+   "kind": "Removal of Trtee & appt. of sub. Trtee",
+   "inst_date": "6 7 90",
+   "file_date": "6 11 90",
+   "file_time": "",
+   "book": "320",
+   "page": "465",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pena, et al, John E.",
+   "grantor": "Shell Western E&P Inc., et al",
+   "kind": "Rel O&G L",
+   "inst_date": "9 28 90",
+   "file_date": "10 2 90",
+   "file_time": "",
+   "book": "323",
+   "page": "230",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Peterson, et ux, Albert R.",
+   "grantor": "Lillian Doris Newcomer, et al",
+   "kind": "W.D.",
+   "inst_date": "9 26 90",
+   "file_date": "10 12 90",
+   "file_time": "",
+   "book": "323",
+   "page": "563",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Perez, et ux, Richard Pena",
+   "grantor": "William C. Strault, et ux",
+   "kind": "W.D.",
+   "inst_date": "11 14 90",
+   "file_date": "11 14 90",
+   "file_time": "",
+   "book": "324",
+   "page": "449",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Perales, et ux, Felipe",
+   "grantor": "Edward C. Barela, et al",
+   "kind": "W.D. with Assumption",
+   "inst_date": "11 30 90",
+   "file_date": "12 10 90",
+   "file_time": "",
+   "book": "325",
+   "page": "217",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 75 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. The 'Description of Land or Addition' column holds 'See Record' on every entry; I put that in remarks. There are no hour/minute columns. Handwriting is hard to read in places, so some names are uncertain (e.g. first grantee surname, 'Strault', 'Rel O&G L').",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 665,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01NPJgvPbF67TnfW9inn5XG2"
+ },
+ "read": "2026-10-15 13:40"
+}

@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 43,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Carlin, C.S.",
+   "grantor": "Marjorie Tipton",
+   "kind": "Roy Det",
+   "inst_date": "1 24 90",
+   "file_date": "5 17 90",
+   "file_time": "",
+   "book": "320",
+   "page": "9",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Carter, Joyce Lynn",
+   "grantor": "H.C. Mayfield, et al",
+   "kind": "W.D.",
+   "inst_date": "5 16 90",
+   "file_date": "5 25 90",
+   "file_time": "",
+   "book": "320",
+   "page": "162",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Carder, et al, Douglas Jack",
+   "grantor": "William E. Robnett, et al",
+   "kind": "Release of Lien",
+   "inst_date": "5 17 90",
+   "file_date": "6 12 90",
+   "file_time": "",
+   "book": "320",
+   "page": "505",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Carder, et al, Sherry A.",
+   "grantor": "William E. Robnett, et al",
+   "kind": "Release of Lien",
+   "inst_date": "5 17 90",
+   "file_date": "6 12 90",
+   "file_time": "",
+   "book": "320",
+   "page": "505",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Carmony, et al, John R.",
+   "grantor": "Rosewood Resources, Inc, et al",
+   "kind": "Assign O&GL",
+   "inst_date": "9 2 89",
+   "file_date": "6 18 90",
+   "file_time": "",
+   "book": "320",
+   "page": "585",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Canon, David Robert Otis",
+   "grantor": "In the matter of the Estate of",
+   "kind": "Probate Proc.",
+   "inst_date": "5 29 90",
+   "file_date": "6 22 90",
+   "file_time": "",
+   "book": "320",
+   "page": "675",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Capps, Janice Faye Powell",
+   "grantor": "Kenneth W. Powell, co-Trustee, et al",
+   "kind": "W.D.",
+   "inst_date": "8 10 89",
+   "file_date": "10 1 90",
+   "file_time": "",
+   "book": "323",
+   "page": "190",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Carlton, et al, Jonathan Charles",
+   "grantor": "Shell Western E&P Inc, et al",
+   "kind": "Rel O&GL",
+   "inst_date": "9 28 90",
+   "file_date": "10 2 90",
+   "file_time": "",
+   "book": "323",
+   "page": "230",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cartwright, et al, Constance B.",
+   "grantor": "Adobe Drilling Prog. 1974, Ltd, et al",
+   "kind": "Convey & Assign",
+   "inst_date": "1 1 90",
+   "file_date": "10 9 90",
+   "file_time": "",
+   "book": "323",
+   "page": "491",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 41. Heading: Reverse General Index to Deeds, Martin County, Texas. Handwritten entries; the description column reads 'See Record' on every row (put in remarks). No hour/min columns. Some words are hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 994,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011WXiKSFWdXKA3upAPCL9Ww"
+ },
+ "read": "2026-10-15 13:40"
+}

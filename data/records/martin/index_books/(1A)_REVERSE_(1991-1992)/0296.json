@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 296,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Yost, et al, Clayton Lowe",
+   "grantor": "Torch Oil & Gas Co. a Delaware Corp. et al",
+   "kind": "Corr. Assign. B.O.S. Conv.",
+   "inst_date": "7 18 90",
+   "file_date": "5 2 91",
+   "file_time": "",
+   "book": "5",
+   "page": "541",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Yost, et al, Carson R.",
+   "grantor": "Torch Oil & Gas Co. a Delaware Corp. et al",
+   "kind": "Corr. Assign. B.O.S. Conv.",
+   "inst_date": "7 18 90",
+   "file_date": "5 2 91",
+   "file_time": "",
+   "book": "5",
+   "page": "541",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Yost, et al, Samantha Adelaide",
+   "grantor": "Torch Oil & Gas Co. a Delaware Corp. et al",
+   "kind": "Corr. Assign. B.O.S. Conv.",
+   "inst_date": "7 18 90",
+   "file_date": "5 2 91",
+   "file_time": "",
+   "book": "5",
+   "page": "541",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Young, et al, George M., Jr.",
+   "grantor": "Pentzu Resources, Inc.",
+   "kind": "Assign. O&GL",
+   "inst_date": "5 31 91",
+   "file_date": "6 4 91",
+   "file_time": "",
+   "book": "6",
+   "page": "586",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Young, et al, George M., Jr.",
+   "grantor": "Pentzu Resources, Inc.",
+   "kind": "Assign. O&GL",
+   "inst_date": "5 31 91",
+   "file_date": "6 4 91",
+   "file_time": "",
+   "book": "6",
+   "page": "589",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Young, Jr, et al, George M.",
+   "grantor": "Pentzu Resources, Inc.",
+   "kind": "Assign. O&GL",
+   "inst_date": "5 31 91",
+   "file_date": "7 29 91",
+   "file_time": "",
+   "book": "8",
+   "page": "214",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Young, Jr, et al, George M.",
+   "grantor": "Pentzu Resources, Inc.",
+   "kind": "Assign. O&GL",
+   "inst_date": "5 31 91",
+   "file_date": "7 29 91",
+   "file_time": "",
+   "book": "8",
+   "page": "216",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Young, et al, J.B.",
+   "grantor": "R.K. Petroleum Corp.",
+   "kind": "Assign. Inc. O&GL",
+   "inst_date": "1 1 92",
+   "file_date": "1 22 92",
+   "file_time": "",
+   "book": "14",
+   "page": "22",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Young, et al, Bobby",
+   "grantor": "Angelo Davenport",
+   "kind": "P.O.A.",
+   "inst_date": "3 13 92",
+   "file_date": "3 13 92",
+   "file_time": "",
+   "book": "15",
+   "page": "767",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Young, et al, J. T.",
+   "grantor": "Angelo Davenport",
+   "kind": "P.O.A.",
+   "inst_date": "3 13 92",
+   "file_date": "3 13 92",
+   "file_time": "",
+   "book": "15",
+   "page": "767",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Young, et al, Thomas W.",
+   "grantor": "GUC Management, Inc.",
+   "kind": "Mineral Deed",
+   "inst_date": "6 1 88",
+   "file_date": "7 24 92",
+   "file_time": "",
+   "book": "20",
+   "page": "301",
+   "remarks": "See Record; RE-"
+  },
+  {
+   "grantee": "Young, et al, Thomas W.",
+   "grantor": "GUC Management, Inc.",
+   "kind": "Mineral Deed",
+   "inst_date": "6 1 88",
+   "file_date": "8 3 92",
+   "file_time": "",
+   "book": "20",
+   "page": "425",
+   "remarks": "See Record; RE-"
+  },
+  {
+   "grantee": "Yorke IV, et al, W. Jones",
+   "grantor": "Parker & Parsley Development Co. et al",
+   "kind": "Part. Rel. O&GL",
+   "inst_date": "9 30 92",
+   "file_date": "12 11 92",
+   "file_time": "",
+   "book": "24",
+   "page": "316",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 73. Heading: Reverse General Index to Official Public Records \u2014 Martin County, Texas. Description column reads 'See Record' on every line; recorded in remarks. Acreage column blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 1459,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_016tBUwm8oBHaZfeYoAPbZA7"
+ },
+ "read": "2026-10-15 13:40"
+}

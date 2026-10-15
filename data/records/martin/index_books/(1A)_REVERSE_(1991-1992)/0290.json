@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 290,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Wren, Glen A.",
+   "grantor": "Chalmers Wren, et ux",
+   "kind": "Gift Deed",
+   "inst_date": "2 27 91",
+   "file_date": "2 28 91",
+   "file_time": "",
+   "book": "3",
+   "page": "589",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wren, Bobby L.",
+   "grantor": "Chalmers Wren, et ux",
+   "kind": "Gift Deed",
+   "inst_date": "2 27 91",
+   "file_date": "2 28 91",
+   "file_time": "",
+   "book": "3",
+   "page": "591",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wren, Jr., Chalmer",
+   "grantor": "Chalmers Wren, et ux",
+   "kind": "Gift Deed",
+   "inst_date": "2 27 91",
+   "file_date": "2 28 91",
+   "file_time": "",
+   "book": "3",
+   "page": "593",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wren, Bobby L.",
+   "grantor": "Chalmers Wren, et ux",
+   "kind": "Correction Gift Deed",
+   "inst_date": "2 27 91",
+   "file_date": "3 6 91",
+   "file_time": "",
+   "book": "3",
+   "page": "807",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wren, Glen A.",
+   "grantor": "Chalmers Wren, et ux",
+   "kind": "Correction Gift Deed",
+   "inst_date": "2 27 91",
+   "file_date": "3 6 91",
+   "file_time": "",
+   "book": "3",
+   "page": "809",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wright, Deceased, Margaret G.",
+   "grantor": "Estate of",
+   "kind": "C/C Last Will, Etc.",
+   "inst_date": "12 18 89",
+   "file_date": "12 2 91",
+   "file_time": "",
+   "book": "12",
+   "page": "348",
+   "remarks": "(See Record)"
+  },
+  {
+   "grantee": "Wright, et al, Mary Hibbert",
+   "grantor": "Robert E. Hibbert, Indep. Exec. et al",
+   "kind": "Distribution Deed",
+   "inst_date": "12 11 91",
+   "file_date": "1 13 92",
+   "file_time": "",
+   "book": "13",
+   "page": "570",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wright, Deceased, H. W.",
+   "grantor": "In Re: Estate of",
+   "kind": "C/C Probate Proceedings",
+   "inst_date": "1 36 92",
+   "file_date": "2 4 92",
+   "file_time": "",
+   "book": "14",
+   "page": "385",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wright, et ux, Norman R.",
+   "grantor": "First National Bank of Stanton, Tx",
+   "kind": "Release",
+   "inst_date": "6 25 92",
+   "file_date": "6 25 92",
+   "file_time": "",
+   "book": "19",
+   "page": "449",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Waliger Trust, Ernest M.",
+   "grantor": "E. Jeffery Waliger, A-I-F, et al",
+   "kind": "Special W.D.",
+   "inst_date": "7 9 92",
+   "file_date": "7 13 92",
+   "file_time": "",
+   "book": "20",
+   "page": "139",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wright, et al, Joseph S.",
+   "grantor": "Parker & Parsley Development Co., et al",
+   "kind": "Part. Rel. O&GL",
+   "inst_date": "9 30 92",
+   "file_date": "12 11 92",
+   "file_time": "",
+   "book": "24",
+   "page": "316",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Official Public Records \u2014 Martin County, Texas, page 65. Grantee index with separate Surname/Given Name columns. Remaining lines blank. Dates given as month day year; the Date of Filing has no time column. The 'Waliger' and 'Wright' surname readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 1232,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_016tBUwm8oBHaZfeYoAPbZA7"
+ },
+ "read": "2026-10-15 13:40"
+}

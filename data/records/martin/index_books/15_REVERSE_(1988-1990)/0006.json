@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 6,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Anderson) Family Trust dated 9-27-90, etal, Ho",
+   "grantor": "Elmer Mack Anderson, et ux",
+   "kind": "Quitclaim of mineral Int to Trust",
+   "inst_date": "9 27 90",
+   "file_date": "10 8 90",
+   "file_time": "",
+   "book": "323",
+   "page": "397",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Anderson, et al, Richard L.",
+   "grantor": "Adobe Drilling Program-1971, Ltd. etal",
+   "kind": "Convey & Assign",
+   "inst_date": "1 1 90",
+   "file_date": "10 9 90",
+   "file_time": "",
+   "book": "323",
+   "page": "429",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Anderson, et al, Richard L.",
+   "grantor": "Adobe Drilling Prog.-1972, Ltd. etal",
+   "kind": "Convey & Assign",
+   "inst_date": "1 1 90",
+   "file_date": "10 9 90",
+   "file_time": "",
+   "book": "325",
+   "page": "453",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Anderson, et al, Richard L.",
+   "grantor": "Adobe Drilling Prog. 1974, Ltd. et al",
+   "kind": "Convey & Assign",
+   "inst_date": "1 1 90",
+   "file_date": "10 9 90",
+   "file_time": "",
+   "book": "323",
+   "page": "498",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Anderson, et al, Frank C., Jr. (Omega Oil Corp) successor",
+   "grantor": "Blair Energy, Inc.",
+   "kind": "Rel & Reassign O&G L",
+   "inst_date": "11 30 82",
+   "file_date": "10 16 90",
+   "file_time": "",
+   "book": "323",
+   "page": "618",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Anderson, W. Leland (aka W. L. Anderson)",
+   "grantor": "Blair Energy, Inc.",
+   "kind": "Rel & Reassign O&G L",
+   "inst_date": "11 30 82",
+   "file_date": "10 16 90",
+   "file_time": "",
+   "book": "323",
+   "page": "630",
+   "remarks": "Description: See Record"
+  }
+ ],
+ "notes": "Page number 5 at top left. Heading: Reverse General Index to Deeds - Martin County, Texas. Columns include Description of Land and No. of Acres, which are blank except 'See Record'. No filing time column. Only the first six lines are filled.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 804,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011WXiKSFWdXKA3upAPCL9Ww"
+ },
+ "read": "2026-10-15 13:40"
+}

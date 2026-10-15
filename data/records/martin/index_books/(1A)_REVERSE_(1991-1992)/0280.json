@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 280,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Vroman, Deceased, Harold Relyea",
+   "grantor": "In Re: Estate of",
+   "kind": "c/c Probate Proceedings",
+   "inst_date": "10 17 91",
+   "file_date": "1 2 92",
+   "file_time": "",
+   "book": "13",
+   "page": "341",
+   "remarks": "See Records"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Official Public Records, Martin County, Texas; page number 47. Only one entry is on the page; the rest of the ruled lines are blank. The grantee surname reads 'Vroman, Deceased' (first letter uncertain) and the given name 'Harold Relyea' (uncertain). The Description of Land column reads 'See Records' and is placed in remarks. The acreage/lot column is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 261,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_016tBUwm8oBHaZfeYoAPbZA7"
+ },
+ "read": "2026-10-15 13:40"
+}

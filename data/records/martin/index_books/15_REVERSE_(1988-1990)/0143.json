@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 143,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Goldstein, et al, Francer R, Trustee dated 2-7-89",
+   "grantor": "Joseph M. Goldstein",
+   "kind": "assign O+G Int.",
+   "inst_date": "2 7 89",
+   "file_date": "3 27 89",
+   "file_time": "",
+   "book": "307",
+   "page": "37",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Goldstein Family, Trust, et al",
+   "grantor": "Joseph M Goldstein",
+   "kind": "assign O&G Int",
+   "inst_date": "2 7 89",
+   "file_date": "3 27 89",
+   "file_time": "",
+   "book": "307",
+   "page": "37",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Golden, et al, Amy Elizabeth Pruitt",
+   "grantor": "NCNB Texas National Bank, et al",
+   "kind": "assign OG&M Int",
+   "inst_date": "2 14 89",
+   "file_date": "3 31 89",
+   "file_time": "",
+   "book": "307",
+   "page": "108",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Golden, etal, Raymond, Trustee FBO Evelyn Gruss Lipper UAD 12-10-48",
+   "grantor": "Martin D. Gruss, etal",
+   "kind": "assign, Conveyance, etc.",
+   "inst_date": "1 1 89",
+   "file_date": "7 24 89",
+   "file_time": "",
+   "book": "310",
+   "page": "549",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gonzales, et al, Johnny",
+   "grantor": "Onetta Morton",
+   "kind": "Quit Claim Deed",
+   "inst_date": "7 27 89",
+   "file_date": "7 27 89",
+   "file_time": "",
+   "book": "310",
+   "page": "623",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gonzales, et al, Lola",
+   "grantor": "Onetta Morton",
+   "kind": "Quit Claim Deed",
+   "inst_date": "7 27 89",
+   "file_date": "7 27 89",
+   "file_time": "",
+   "book": "310",
+   "page": "623",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gonzales, et ux, Leandro H.",
+   "grantor": "W. V. Stephenson, aka William V. Stephenson Indep. Exec., et al",
+   "kind": "W.D.",
+   "inst_date": "8 1 89",
+   "file_date": "8 1 89",
+   "file_time": "",
+   "book": "310",
+   "page": "695",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Goeppinger, et al, Edward",
+   "grantor": "Henry Holding Corp.",
+   "kind": "assign of O&G L",
+   "inst_date": "5 1 90",
+   "file_date": "5 9 90",
+   "file_time": "",
+   "book": "319",
+   "page": "651",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Goeppinger, et al, Edward, Trustee",
+   "grantor": "Henry Holding Corp",
+   "kind": "assign O&G L",
+   "inst_date": "9 12 90",
+   "file_date": "9 13 90",
+   "file_time": "",
+   "book": "322",
+   "page": "535",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Goeppinger Family Trust, etal, E. J.",
+   "grantor": "Henry Holding Corp.",
+   "kind": "assign O&G L",
+   "inst_date": "9 12 90",
+   "file_date": "9 13 90",
+   "file_time": "",
+   "book": "322",
+   "page": "535",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Goeppinger, etal, Edward, Trustee",
+   "grantor": "Henry Holding Corp",
+   "kind": "assign O&G L",
+   "inst_date": "9 12 90",
+   "file_date": "9 13 90",
+   "file_time": "",
+   "book": "322",
+   "page": "566",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Goeppinger Family Trust, etal, E. J.",
+   "grantor": "Henry Holding Corp.",
+   "kind": "assign O&G L",
+   "inst_date": "9 12 90",
+   "file_date": "9 13 90",
+   "file_time": "",
+   "book": "322",
+   "page": "566",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gomez, Julis R., Sr.",
+   "grantor": "Miguel Eiwes, et ux",
+   "kind": "W.D.",
+   "inst_date": "10 4 90",
+   "file_date": "10 5 90",
+   "file_time": "",
+   "book": "323",
+   "page": "353",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gomez, Sr., Julis R.",
+   "grantor": "L. C. Slape",
+   "kind": "W.D. with Vendor's Lien",
+   "inst_date": "11 15 90",
+   "file_date": "11 20 90",
+   "file_time": "",
+   "book": "324",
+   "page": "583",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 41 at top right. Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee surnames G (Goldstein\u2013Gomez). Columns for acres and description present; description says 'See Record' on each line. No crossed-out lines.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5337,
+  "output_tokens": 1576,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01KddbPYQE18uVbtxUsjXnaF"
+ },
+ "read": "2026-10-15 13:40"
+}

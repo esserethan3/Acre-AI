@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 131,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Denirty, et al, Elliott",
+   "grantor": "Simor Oil + Gas Inc., et al",
+   "kind": "Assign O&GL",
+   "inst_date": "7 1 87",
+   "file_date": "1 26 88",
+   "file_time": "",
+   "book": "293",
+   "page": "189",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Disler, et al, Joel T. Mgar Partner",
+   "grantor": "Universus, Inc., et al",
+   "kind": "Assign",
+   "inst_date": "4 7 88",
+   "file_date": "5 17 88",
+   "file_time": "",
+   "book": "297",
+   "page": "250",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Givens, et al, Betty A.",
+   "grantor": "Betty A. Givens, Trustee, et al",
+   "kind": "Deed",
+   "inst_date": "6 27 88",
+   "file_date": "6 30 88",
+   "file_time": "",
+   "book": "299",
+   "page": "323",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Givens, et al, David B.",
+   "grantor": "Betty A. Givens, Trustee, et al",
+   "kind": "Deed",
+   "inst_date": "6 27 88",
+   "file_date": "6 30 88",
+   "file_time": "",
+   "book": "299",
+   "page": "323",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "George, et al, Clem E., Trustee",
+   "grantor": "M. A. Hanna Co., et al",
+   "kind": "Assign B.O.S",
+   "inst_date": "12 1 88",
+   "file_date": "1 6 89",
+   "file_time": "",
+   "book": "305",
+   "page": "119",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "George, et al, Betty S.",
+   "grantor": "M. A. Hanna Co., et al",
+   "kind": "Assign B.O.S",
+   "inst_date": "12 1 88",
+   "file_date": "1 6 89",
+   "file_time": "",
+   "book": "305",
+   "page": "119",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "George, et al, Kenn S., Trust",
+   "grantor": "M. A. Hanna Co., et al",
+   "kind": "Assign B.O.S",
+   "inst_date": "12 1 88",
+   "file_date": "1 6 89",
+   "file_time": "",
+   "book": "305",
+   "page": "119",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Givens, et al, Betty A.",
+   "grantor": "Betty A. Givens Trustee, et al",
+   "kind": "Deed",
+   "inst_date": "3 16 89",
+   "file_date": "3 20 89",
+   "file_time": "",
+   "book": "306",
+   "page": "765",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Givens, et al, David B.",
+   "grantor": "Betty A. Givens Trustee, et al",
+   "kind": "Deed",
+   "inst_date": "3 16 89",
+   "file_date": "3 20 89",
+   "file_time": "",
+   "book": "306",
+   "page": "725",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Girby, et ux, Pete",
+   "grantor": "Albert O. Guthe, et ux",
+   "kind": "W.D",
+   "inst_date": "4 19 89",
+   "file_date": "4 20 89",
+   "file_time": "",
+   "book": "308",
+   "page": "137",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Girby, et al, Pete",
+   "grantor": "Pete Girby, et al",
+   "kind": "Bldrs & Mech. Lien Contr. & D.T.",
+   "inst_date": "3 15 89",
+   "file_date": "5 11 89",
+   "file_time": "",
+   "book": "MML 10",
+   "page": "155",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Givens, et al, Betty A.",
+   "grantor": "Betty A. Givens, Trustee, et al",
+   "kind": "Deed",
+   "inst_date": "4 2 90",
+   "file_date": "4 23 90",
+   "file_time": "",
+   "book": "319",
+   "page": "275",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Givens, et al, David B.",
+   "grantor": "Betty A. Givens, Trustee, et al",
+   "kind": "Deed",
+   "inst_date": "4 2 90",
+   "file_date": "4 23 90",
+   "file_time": "",
+   "book": "319",
+   "page": "275",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Givens Estate Trust, Linda",
+   "grantor": "Jack Givens",
+   "kind": "Assign O,G&ML",
+   "inst_date": "10 31 90",
+   "file_date": "11 8 90",
+   "file_time": "",
+   "book": "324",
+   "page": "305",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds \u2014 Martin County, Texas; page number 37 (partly obscured). Handwritten entries; the first fourteen ruled lines are filled, the rest blank. Some readings of surnames are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1493,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01KddbPYQE18uVbtxUsjXnaF"
+ },
+ "read": "2026-10-15 13:40"
+}

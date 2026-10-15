@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 144,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Goodall, et al, Deborah Ann",
+   "grantor": "United States Bankruptcy Court of Southern Dist. of Texas",
+   "kind": "C/C Voluntary Petition",
+   "inst_date": "11 30 87",
+   "file_date": "1 4 88",
+   "file_time": "",
+   "book": "292",
+   "page": "393",
+   "remarks": "In re: Ann Good, Inc. (written above the grantee)"
+  },
+  {
+   "grantee": "Gotte, et al, Richard",
+   "grantor": "William E. Wood, Indep. Exec., Ad",
+   "kind": "Special W.D.",
+   "inst_date": "12 8 88",
+   "file_date": "12 13 88",
+   "file_time": "",
+   "book": "304",
+   "page": "343",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Goodnight, Ronald R.",
+   "grantor": "Donald A. French, Ind. + Indy. Exv., etal) See Record",
+   "kind": "Mineral + Royalty Deed",
+   "inst_date": "3 5 87",
+   "file_date": "11 22 89",
+   "file_time": "",
+   "book": "314",
+   "page": "394",
+   "remarks": ""
+  },
+  {
+   "grantee": "Goodrich, Alton C., Living Trust",
+   "grantor": "Alton C. Goodrich, et ux",
+   "kind": "W.D.",
+   "inst_date": "1 18 90",
+   "file_date": "1 22 90",
+   "file_time": "",
+   "book": "316",
+   "page": "159",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gorham, Kenneth C.",
+   "grantor": "Federal Deposit Insurance Corp",
+   "kind": "C/C P/A",
+   "inst_date": "2 7 90",
+   "file_date": "2 12 90",
+   "file_time": "",
+   "book": "316",
+   "page": "682",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Goodall, etal, Gregg E. Successor Trustee",
+   "grantor": "Central Texas Operating, Inc.",
+   "kind": "Appt of Suc Trust & Removal Sub Trst, etc",
+   "inst_date": "10 10 90",
+   "file_date": "10 11 90",
+   "file_time": "",
+   "book": "323",
+   "page": "547",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 43 of Reverse General Index to Deeds, Martin County, Texas. Handwritten entries; the rest of the page is blank. Some words are hard to read, so the transcriptions are best readings.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 761,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01KddbPYQE18uVbtxUsjXnaF"
+ },
+ "read": "2026-10-15 13:40"
+}

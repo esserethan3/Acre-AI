@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 232,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Lookabaugpe, et al, Edwin C.",
+   "grantor": "Rosewood Resources, Inc.",
+   "kind": "Assign of O.R.",
+   "inst_date": "11 3 89",
+   "file_date": "11 29 89",
+   "file_time": "",
+   "book": "314",
+   "page": "529",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Looney, et ux, Derrick W.",
+   "grantor": "James L. Billingsley, et ux",
+   "kind": "W/D w/ Understood",
+   "inst_date": "12 29 89",
+   "file_date": "12 29 89",
+   "file_time": "",
+   "book": "315",
+   "page": "349",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Louder, et al, Johnny",
+   "grantor": "Farm Credit Bank of Texas, et al (In Re: James F. Epley, Jr., dec'd)",
+   "kind": "Spec WD W/Affidavit",
+   "inst_date": "1 10 90",
+   "file_date": "1 26 90",
+   "file_time": "",
+   "book": "316",
+   "page": "219",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Louder, Johnny",
+   "grantor": "John Edward Epley",
+   "kind": "Deed of Relinquishment",
+   "inst_date": "1 30 90",
+   "file_date": "2 7 90",
+   "file_time": "",
+   "book": "316",
+   "page": "549",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Long, Wendell Ray",
+   "grantor": "Farm Credit Bank of Texas",
+   "kind": "Release Lien",
+   "inst_date": "2 5 90",
+   "file_date": "2 16 90",
+   "file_time": "",
+   "book": "317",
+   "page": "61",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Long, et al, Bettie Bow",
+   "grantor": "Parkland Parsley Producing Properties 87-A LTD, et al.",
+   "kind": "Rel of O&G ML",
+   "inst_date": "3 30 90",
+   "file_date": "4 12 90",
+   "file_time": "",
+   "book": "319",
+   "page": "55",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Louder, James C.",
+   "grantor": "Tull Ray Louder, et ux",
+   "kind": "Gift Deed",
+   "inst_date": "7 12 90",
+   "file_date": "8 9 90",
+   "file_time": "",
+   "book": "322",
+   "page": "1",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lowe, et al, Mary Ralph Trustee",
+   "grantor": "Torch Oil & Gas Co.",
+   "kind": "Assign, BOS, Convey",
+   "inst_date": "5 1 90",
+   "file_date": "8 20 90",
+   "file_time": "",
+   "book": "322",
+   "page": "143",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lowe Trust, et al, Erma",
+   "grantor": "Torch Oil & Gas Co.",
+   "kind": "Assign, BOS, Convey",
+   "inst_date": "5 1 90",
+   "file_date": "8 20 90",
+   "file_time": "",
+   "book": "322",
+   "page": "143",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Low, et al, Carl E.",
+   "grantor": "RX Petroleum Corp",
+   "kind": "Assign Int O&GL",
+   "inst_date": "8 15 90",
+   "file_date": "8 27 90",
+   "file_time": "",
+   "book": "322",
+   "page": "302",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Longcope, et al, Louise S.",
+   "grantor": "Shell Western E&P Inc, et al",
+   "kind": "Rel O&GL",
+   "inst_date": "9 22 90",
+   "file_date": "10 2 90",
+   "file_time": "",
+   "book": "323",
+   "page": "230",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lock, et al, Michael L, by Michael J. Neick",
+   "grantor": "Snyder Oil Corp. Successor in Interest, et al",
+   "kind": "Assign O&GL & B.O.S.",
+   "inst_date": "10 1 90",
+   "file_date": "10 19 90",
+   "file_time": "",
+   "book": "323",
+   "page": "189",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Longcope, et al, Louise S.",
+   "grantor": "Louise S. Longcope, et al",
+   "kind": "Deed of Conveyance",
+   "inst_date": "6 1 90",
+   "file_date": "11 12 90",
+   "file_time": "",
+   "book": "324",
+   "page": "366",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Longcope Trust #0320-1, The Louise S.",
+   "grantor": "Louise S. Longcope, et al",
+   "kind": "Deed of Conveyance",
+   "inst_date": "6 1 90",
+   "file_date": "11 12 90",
+   "file_time": "",
+   "book": "324",
+   "page": "366",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lowery, Deceased, David Dunn",
+   "grantor": "In Re: Estate of",
+   "kind": "C/C Probate Proceedings",
+   "inst_date": "10 5 90",
+   "file_date": "11 28 90",
+   "file_time": "",
+   "book": "324",
+   "page": "669",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Long, et al, Charles E. III",
+   "grantor": "Midland Oil & Gas, Inc.",
+   "kind": "Part. Assign O&GL",
+   "inst_date": "12 7 90",
+   "file_date": "12 11 90",
+   "file_time": "",
+   "book": "325",
+   "page": "287",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Louder, et al, Wanda Kim",
+   "grantor": "JMW Resources, Inc.",
+   "kind": "Rel O+GL",
+   "inst_date": "10 25 90",
+   "file_date": "12 27 90",
+   "file_time": "",
+   "book": "325",
+   "page": "655",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Louder, et al, Wanda Kim",
+   "grantor": "JMW Resources, Inc.",
+   "kind": "Rel O+GL",
+   "inst_date": "10 25 90",
+   "file_date": "12 27 90",
+   "file_time": "",
+   "book": "325",
+   "page": "656",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 13, Reverse General Index to Deeds, Martin County, Texas. Five lines (Longstrings, Colorado; grantors Branchi Corp, United American Energy Corp, BCD Industries Inc, Bryan Neely, JETSCO Inc; Book 315 pages 421, 425, 429, 433, 437) are struck through and marked 'error', so omitted. Small handwritten notes near Wanda Kim lines unclear.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2059,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01D77ih8vNc5dad3Up4FPsga"
+ },
+ "read": "2026-10-15 13:40"
+}

@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 282,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Warner, et al, Irving",
+   "grantor": "Kanch Exploration, Inc.",
+   "kind": "Quit Claim Deed",
+   "inst_date": "1 1 91",
+   "file_date": "1 25 91",
+   "file_time": "",
+   "book": "1",
+   "page": "841",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Warner, et al, Irving",
+   "grantor": "Kanch Exploration, Inc.",
+   "kind": "Correction Quit Claim Deed",
+   "inst_date": "1 1 91",
+   "file_date": "2 27 91",
+   "file_time": "",
+   "book": "3",
+   "page": "583",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Warren, et al, J.N., G.P.",
+   "grantor": "J.N. Warren, et al, G.P.",
+   "kind": "CK Unit Agmnt Part. Agree",
+   "inst_date": "3 27 91",
+   "file_date": "4 5 91",
+   "file_time": "",
+   "book": "4",
+   "page": "823",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Warwick, et al, Mrs. Grady W.",
+   "grantor": "Western States Limited Partnership, 1970, et al",
+   "kind": "Gen assign O&G Deed",
+   "inst_date": "1 1 84",
+   "file_date": "12 10 91",
+   "file_time": "",
+   "book": "12",
+   "page": "588",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ware, et al, Pamela, Trustee",
+   "grantor": "Frank H. Chappell, Jr., et al",
+   "kind": "assign O&GL",
+   "inst_date": "3 1 91",
+   "file_date": "5 6 92",
+   "file_time": "",
+   "book": "18",
+   "page": "10",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 51 of Reverse General Index to Official Public Records, Martin County, Texas. Grantee surname and given name are in separate columns. The 'See Record' entries sit in the Description of Land column. The page has no hour/min filing columns. Some handwriting in the kind column and the grantor of row 4 is uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 658,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_016tBUwm8oBHaZfeYoAPbZA7"
+ },
+ "read": "2026-10-15 13:40"
+}

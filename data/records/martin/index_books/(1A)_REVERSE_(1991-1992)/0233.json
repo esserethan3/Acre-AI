@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 233,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Redwine, et al, Miriam Ferguson",
+   "grantor": "Delton L. Chesser, Trustee",
+   "kind": "Spec. W.D.",
+   "inst_date": "4 9 92",
+   "file_date": "4 16 92",
+   "file_time": "",
+   "book": "17",
+   "page": "200",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Reed, et al, Billy G.",
+   "grantor": "R. J. Shartes, et al",
+   "kind": "Contract + Farm Lease Agree.",
+   "inst_date": "5 19 92",
+   "file_date": "6 4 92",
+   "file_time": "",
+   "book": "18",
+   "page": "649",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Regan Trust, et al, Roberta M.",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "Release of O&GL",
+   "inst_date": "7 27 92",
+   "file_date": "8 6 92",
+   "file_time": "",
+   "book": "20",
+   "page": "518",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Reed, et al, A. D.",
+   "grantor": "A. D. Reed, et al",
+   "kind": "Not. Seismic Opt Agr.",
+   "inst_date": "5 21 92",
+   "file_date": "8 10 92",
+   "file_time": "",
+   "book": "20",
+   "page": "597",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Reed, et al, Mary E.",
+   "grantor": "A. D. Reed, et al",
+   "kind": "Not. Seismic Opt Agr.",
+   "inst_date": "5 21 92",
+   "file_date": "8 10 92",
+   "file_time": "",
+   "book": "20",
+   "page": "597",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Riggs, et al, J. H., Trustee",
+   "grantor": "Roger E. Canler, Indep Exec, et al",
+   "kind": "Executor's Deed",
+   "inst_date": "9 14 92",
+   "file_date": "9 21 92",
+   "file_time": "",
+   "book": "22",
+   "page": "232",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Richardson, et al, Billie Marie",
+   "grantor": "James W. Meador Jr., Indep Exec, et al",
+   "kind": "W.D.",
+   "inst_date": "8 25 92",
+   "file_date": "9 23 92",
+   "file_time": "",
+   "book": "22",
+   "page": "323",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 91 of Reverse General Index to Official Public Records, Martin County, Texas. Only the first seven lines are filled; the rest are blank. The Description of Land column holds 'See Record' on the first line, with ditto marks below. The Acres column is empty. The page has no filing time column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 845,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01ChTjxJwbdgwYR6toBupuBe"
+ },
+ "read": "2026-10-15 13:40"
+}

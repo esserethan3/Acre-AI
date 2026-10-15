@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 253,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Swife, et al, Ruben",
+   "grantor": "Mark Lloyd, et al",
+   "kind": "W.D.",
+   "inst_date": "10 1 90",
+   "file_date": "2 5 91",
+   "file_time": "",
+   "book": "2",
+   "page": "302",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Swife, et al, Kathy",
+   "grantor": "Mark Lloyd, et al",
+   "kind": "W.D.",
+   "inst_date": "10 1 90",
+   "file_date": "2 5 91",
+   "file_time": "",
+   "book": "2",
+   "page": "302",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Swann, Wendell E.",
+   "grantor": "Nancy Jane Swann",
+   "kind": "Mineral & Royalty Deed",
+   "inst_date": "3 6 91",
+   "file_date": "3 19 91",
+   "file_time": "",
+   "book": "4",
+   "page": "436",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sunday, et al, C. W., Trustee",
+   "grantor": "River Oaks Trust Co, Admin, et al",
+   "kind": "Deed, assign, BOS & Conv.",
+   "inst_date": "5 1 91",
+   "file_date": "5 20 91",
+   "file_time": "",
+   "book": "6",
+   "page": "188",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Swinson, Michael W.",
+   "grantor": "MWS Producing, Inc.",
+   "kind": "Assign",
+   "inst_date": "7 1 91",
+   "file_date": "7 24 91",
+   "file_time": "",
+   "book": "8",
+   "page": "160",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Swafford, Nancy Ann",
+   "grantor": "Ellen M. Sanson",
+   "kind": "Mineral Deed",
+   "inst_date": "10 16 91",
+   "file_date": "10 23 91",
+   "file_time": "",
+   "book": "11",
+   "page": "271",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sutherlin, Kevin",
+   "grantor": "Wells Fargo Bank N.A.",
+   "kind": "Mineral Deed",
+   "inst_date": "11 1 91",
+   "file_date": "12 23 91",
+   "file_time": "",
+   "book": "13",
+   "page": "86",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sukman, Carole J.",
+   "grantor": "William Kruezer",
+   "kind": "Correction Pare Assign",
+   "inst_date": "10 15 79",
+   "file_date": "2 4 92",
+   "file_time": "",
+   "book": "14",
+   "page": "405",
+   "remarks": "See Record; RE-"
+  },
+  {
+   "grantee": "Svoboda, Richard L.",
+   "grantor": "Roland L. Meyer",
+   "kind": "Assign O&GL",
+   "inst_date": "3 27 92",
+   "file_date": "4 28 92",
+   "file_time": "",
+   "book": "17",
+   "page": "499",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Swank, et al, William D.",
+   "grantor": "Eula Swank Cov.",
+   "kind": "Durable P/A",
+   "inst_date": "4 3 91",
+   "file_date": "6 8 92",
+   "file_time": "",
+   "book": "19",
+   "page": "59",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sojig, Linda Suzanne",
+   "grantor": "Linda Suzanne Sojig Indep Exec, et al",
+   "kind": "Assign O&G Int.",
+   "inst_date": "8 25 92",
+   "file_date": "9 8 92",
+   "file_time": "",
+   "book": "21",
+   "page": "529",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Swinson, Michael W.",
+   "grantor": "MWS Producing Inc",
+   "kind": "Assign B.O.S.",
+   "inst_date": "9 15 92",
+   "file_date": "12 29 92",
+   "file_time": "",
+   "book": "24",
+   "page": "621",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 25. Heading: Reverse General Index to Official Public Records, Martin County, Texas. Grantee surnames beginning with S (Su-Sw). Handwritten, some readings uncertain. Description of land column holds 'See Record'; acres column blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 1289,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01ChTjxJwbdgwYR6toBupuBe"
+ },
+ "read": "2026-10-15 13:40"
+}

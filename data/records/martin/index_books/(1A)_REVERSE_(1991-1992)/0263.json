@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 263,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Tidwell, deceased, Lee Roy",
+   "grantor": "In Re: Estate of",
+   "kind": "CIC Probate Proceedings",
+   "inst_date": "1 16 91",
+   "file_date": "1 22 91",
+   "file_time": "",
+   "book": "1",
+   "page": "739",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Temple, et al, Wm R.",
+   "grantor": "James C. Henry",
+   "kind": "Assign and BOS",
+   "inst_date": "5 1 91",
+   "file_date": "6 10 91",
+   "file_time": "",
+   "book": "6",
+   "page": "671",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Temple, et al, Wm R.",
+   "grantor": "Henry Holding Corp.",
+   "kind": "Assign O&GL",
+   "inst_date": "12 18 91",
+   "file_date": "1 17 92",
+   "file_time": "",
+   "book": "13",
+   "page": "669",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 29 at top right. Heading: Reverse General Index to Official Public Records, Martin County, Texas. Grantee column is split into Surname and Given Name. The Description of Land column holds 'See Record' for each entry, and I put that in remarks. There is no filing-time column. Only three lines are filled in; the rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 421,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_016tBUwm8oBHaZfeYoAPbZA7"
+ },
+ "read": "2026-10-15 13:40"
+}

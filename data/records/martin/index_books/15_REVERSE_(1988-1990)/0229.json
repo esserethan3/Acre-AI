@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 229,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Loftin, Carrie Jane",
+   "grantor": "MBank Preston, Trustee, et al",
+   "kind": "assign.",
+   "inst_date": "8 5 87",
+   "file_date": "5 9 88",
+   "file_time": "",
+   "book": "296",
+   "page": "723",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lock, etal, Michael E.",
+   "grantor": "Robert E. Lankseth",
+   "kind": "assign. O/R Int.",
+   "inst_date": "1 1 88",
+   "file_date": "5 11 88",
+   "file_time": "",
+   "book": "297",
+   "page": "105",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lock, etal, Michael E.",
+   "grantor": "Sea Lock 1984-A",
+   "kind": "assign.",
+   "inst_date": "7 1 88",
+   "file_date": "9 13 88",
+   "file_time": "",
+   "book": "301",
+   "page": "459",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lobb, etal, James W.",
+   "grantor": "Amerind Oil Co. G.P. etal",
+   "kind": "memo of agree. etc",
+   "inst_date": "8 15 89",
+   "file_date": "10 4 89",
+   "file_time": "",
+   "book": "312",
+   "page": "540",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Locker, George R.",
+   "grantor": "First City, Texas-Midland, NA",
+   "kind": "Release of Lien",
+   "inst_date": "5 31 90",
+   "file_date": "6 5 90",
+   "file_time": "",
+   "book": "320",
+   "page": "351",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 11. Heading: Reverse General Index to Deeds - Martin County, Texas. The 'Description of Land or Addition' column holds 'See Record' on every row (put in remarks). The acres column is blank. There is no time column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 580,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01D77ih8vNc5dad3Up4FPsga"
+ },
+ "read": "2026-10-15 13:40"
+}

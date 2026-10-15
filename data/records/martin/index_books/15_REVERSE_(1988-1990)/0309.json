@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 309,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Purselley, Johnny Wade",
+   "grantor": "Helen T. Veitch, Trustee, etal",
+   "kind": "Mineral & Royalty Deed",
+   "inst_date": "2 26 88",
+   "file_date": "3 11 88",
+   "file_time": "",
+   "book": "294",
+   "page": "507",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Purky, etal, Vinson",
+   "grantor": "Morris E. Hinshaw, Indep Exec of the Est of Vinson Wimberly Dec'd",
+   "kind": "Indep Exec'rs Mineral Deed of Dist",
+   "inst_date": "7 4 88",
+   "file_date": "7 14 88",
+   "file_time": "",
+   "book": "299",
+   "page": "647",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Purvis, etal, Howard D.",
+   "grantor": "Howard D. Purvis, etal",
+   "kind": "Assign O+GL",
+   "inst_date": "3 23 89",
+   "file_date": "4 14 89",
+   "file_time": "",
+   "book": "308",
+   "page": "27",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Puckett, Dec'd, Robert Edward",
+   "grantor": "In Re: Estate of",
+   "kind": "Auth. Copy of Order, etc. & Will",
+   "inst_date": "10 18 89",
+   "file_date": "4 2 90",
+   "file_time": "",
+   "book": "318",
+   "page": "577",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 83. Heading: Reverse General Index to Deeds, Martin County, Texas. The filing-date columns have no hour/minute. Only four lines are filled in; the rest of the page is blank. Some handwriting in the kind column is hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 554,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01NPJgvPbF67TnfW9inn5XG2"
+ },
+ "read": "2026-10-15 13:40"
+}

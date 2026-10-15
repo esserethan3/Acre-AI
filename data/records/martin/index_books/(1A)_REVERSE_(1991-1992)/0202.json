@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 202,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Price, Clifton R.",
+   "grantor": "Bradley H. Bains, Sub. Trustee (In Re: Douglas A. Murray, etux)",
+   "kind": "Sub Trustee Deed",
+   "inst_date": "7 2 91",
+   "file_date": "7 2 91",
+   "file_time": "",
+   "book": "7",
+   "page": "407",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Priddy, C.H.",
+   "grantor": "Magnatec Corp",
+   "kind": "Assign O&G L. B.D.S. etc.",
+   "inst_date": "2 1 91",
+   "file_date": "12 9 91",
+   "file_time": "",
+   "book": "12",
+   "page": "576",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Preston, et al, W.B., Jr.",
+   "grantor": "Martha Bowden, Indep. Exec, et al",
+   "kind": "Min. & Roy. Deed",
+   "inst_date": "2 1 92",
+   "file_date": "2 21 92",
+   "file_time": "",
+   "book": "15",
+   "page": "107",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Preston, et al, Martha Jane",
+   "grantor": "Martha Bowden, Indep. Exec, et al",
+   "kind": "Min. & Roy. Deed",
+   "inst_date": "2 1 92",
+   "file_date": "2 21 92",
+   "file_time": "",
+   "book": "15",
+   "page": "107",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Price, et al, Aselie Key",
+   "grantor": "Olive J. Key",
+   "kind": "C/C W.D.",
+   "inst_date": "5 14 85",
+   "file_date": "8 19 92",
+   "file_time": "",
+   "book": "21",
+   "page": "73",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Price, et al, Aselie Key",
+   "grantor": "Luella D. Key",
+   "kind": "Quit Claim Deed",
+   "inst_date": "12 31 73",
+   "file_date": "8 19 92",
+   "file_time": "",
+   "book": "21",
+   "page": "76",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Price, et al, Aselie Key",
+   "grantor": "Luella D. Key, Ind & Exec, et al",
+   "kind": "W.D.",
+   "inst_date": "1 1 65",
+   "file_date": "8 19 92",
+   "file_time": "",
+   "book": "21",
+   "page": "89",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Price, et al, Aselie Key",
+   "grantor": "Luella D. Key, Ind & Exec, et al",
+   "kind": "W.D.",
+   "inst_date": "12 31 64",
+   "file_date": "8 19 92",
+   "file_time": "",
+   "book": "21",
+   "page": "91",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Presley, et al, Ava Lena",
+   "grantor": "James W. Meader, Jr., Indep Exec, et al",
+   "kind": "W.D.",
+   "inst_date": "8 25 92",
+   "file_date": "9 23 92",
+   "file_time": "",
+   "book": "22",
+   "page": "323",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pruitt, et al, Gearjean, Trst.",
+   "grantor": "Ameritrust Texas, N.A. Trst, et al",
+   "kind": "Assign Int O&GL",
+   "inst_date": "9 9 92",
+   "file_date": "10 5 92",
+   "file_time": "",
+   "book": "22",
+   "page": "531",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pruitt Revocable Trst dated 9-18-92, Gearjean, et al",
+   "grantor": "Ameritrust Texas, N.A. Trst, et al",
+   "kind": "Assign Int O&GL",
+   "inst_date": "9 9 92",
+   "file_date": "10 5 92",
+   "file_time": "",
+   "book": "22",
+   "page": "531",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pruitt Trust No. 2, et al",
+   "grantor": "Ameritrust Texas, N.A. Trst, et al",
+   "kind": "Assign Int O&GL",
+   "inst_date": "9 9 92",
+   "file_date": "10 5 92",
+   "file_time": "",
+   "book": "22",
+   "page": "531",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pruitt, Tommy D.",
+   "grantor": "Pearl Pruitt",
+   "kind": "Min. Deed",
+   "inst_date": "11 25 92",
+   "file_date": "12 10 92",
+   "file_time": "",
+   "book": "24",
+   "page": "280",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 81 of Reverse General Index to Official Public Records, Martin County, Texas. Printed heading has no hour/min columns. The 'Description of Land or Addition' column holds 'See Record', placed in remarks. Acres column is blank. Rest of page is empty.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 1500,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01ChTjxJwbdgwYR6toBupuBe"
+ },
+ "read": "2026-10-15 13:40"
+}

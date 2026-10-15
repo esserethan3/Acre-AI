@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 125,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "First RepublicBank Midland, N.A., formerly, RepublicBank First Nat'l Midland, Trustee, et al",
+   "grantor": "Sun Operating Limited Partnership, et al",
+   "kind": "Release of Non-Producing O.G.&M.L.",
+   "inst_date": "8 27 90",
+   "file_date": "9 5 90",
+   "file_time": "",
+   "book": "322",
+   "page": "402",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "First RepublicBank Midland, N.A., formerly RepublicBank First Nat'l Midland, Co-Trustee, et al",
+   "grantor": "Sun Operating Limited Partnership, et al",
+   "kind": "Release of Non-Producing O.G.&M.L.",
+   "inst_date": "8 27 90",
+   "file_date": "9 5 90",
+   "file_time": "",
+   "book": "322",
+   "page": "403",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Feagan Energy Inc",
+   "grantor": "Lucy L. Hines, Indiv. & Indep. Executrix, et al",
+   "kind": "Ratification Agreement",
+   "inst_date": "6 21 84",
+   "file_date": "9 13 90",
+   "file_time": "",
+   "book": "322",
+   "page": "576",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "First Nat'l Bank, Big Spring, TX, et al",
+   "grantor": "A. J. Pirkle, Jr.",
+   "kind": "Rotg + Rental D/T",
+   "inst_date": "8 14 90",
+   "file_date": "9 20 90",
+   "file_time": "",
+   "book": "322",
+   "page": "736",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "First National Bank, Stanton, Texas",
+   "grantor": "Graves Plumbing, Heating and Air Conditioning, Inc.",
+   "kind": "W.D.",
+   "inst_date": "9 28 90",
+   "file_date": "10 1 90",
+   "file_time": "",
+   "book": "323",
+   "page": "187",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "First National Bank, Lamesa, Tx, et al",
+   "grantor": "Sam Salch",
+   "kind": "Ratification & R.D.O.",
+   "inst_date": "8 30 90",
+   "file_date": "10 4 90",
+   "file_time": "",
+   "book": "323",
+   "page": "345",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Faw Distributors, Inc., et al",
+   "grantor": "Adobe Drilling Prog-1971, Ltd., et al",
+   "kind": "Convey. Assign.",
+   "inst_date": "1 1 90",
+   "file_date": "10 9 90",
+   "file_time": "",
+   "book": "323",
+   "page": "429",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "First National Bank, O'Donnell, TX, et al",
+   "grantor": "John Salch",
+   "kind": "Ratification & R.D.O.",
+   "inst_date": "10 5 90",
+   "file_date": "11 2 90",
+   "file_time": "",
+   "book": "324",
+   "page": "183",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fall Creek of San Angelo, et al",
+   "grantor": "Greg Hays, et ux",
+   "kind": "Assigng O.G.&M.L.",
+   "inst_date": "10 26 90",
+   "file_date": "11 2 90",
+   "file_time": "",
+   "book": "324",
+   "page": "189",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fortuna Royalty Company",
+   "grantor": "Beach Exploration, Inc.",
+   "kind": "Assign of O&GL",
+   "inst_date": "1 2 90",
+   "file_date": "11 12 90",
+   "file_time": "",
+   "book": "324",
+   "page": "359",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "First Nat'l Bank of Seminole, Tx, et al",
+   "grantor": "C. M. Brown, et ux",
+   "kind": "Ratification & R.D.O.",
+   "inst_date": "10 10 90",
+   "file_date": "11 15 90",
+   "file_time": "",
+   "book": "324",
+   "page": "461",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "First National Bank of Hudson, Texas",
+   "grantor": "Granville Walter Graves",
+   "kind": "Correction W.D.",
+   "inst_date": "10 23 89",
+   "file_date": "11 15 90",
+   "file_time": "",
+   "book": "324",
+   "page": "463",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "First Nat'l Bank of Stanton",
+   "grantor": "J&L Construction",
+   "kind": "Transfer of Lien",
+   "inst_date": "11 16 90",
+   "file_date": "12 3 90",
+   "file_time": "",
+   "book": "MML 10",
+   "page": "282",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 101, Reverse General Index to Deeds, Martin County, Texas. Grantee section F. Grantee column is a single column (not split). Description of land column reads 'See Record' on each line (placed in remarks). No crossed-out lines.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1552,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01SEKp4EZDf5TMAGip4r7E25"
+ },
+ "read": "2026-10-15 13:40"
+}

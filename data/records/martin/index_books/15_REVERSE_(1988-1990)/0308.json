@@ -1,0 +1,230 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 308,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Prendergast, et al, Thomas L.",
+   "grantor": "Thomas A. Prendergast, et al",
+   "kind": "Assign & Bill of Sale",
+   "inst_date": "9 1 87",
+   "file_date": "1 15 88",
+   "file_time": "",
+   "book": "293",
+   "page": "25",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pruitt, Nina, Trustee",
+   "grantor": "Fruit City Nat'l Bank of Midland, Trustee",
+   "kind": "Assign & Lien",
+   "inst_date": "2 2 88",
+   "file_date": "2 9 88",
+   "file_time": "",
+   "book": "293",
+   "page": "567",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Price, et al, Kathryn K.",
+   "grantor": "Alta Energy Corp, Trustee",
+   "kind": "Assign O&G Int",
+   "inst_date": "1 1 88",
+   "file_date": "4 6 88",
+   "file_time": "",
+   "book": "295",
+   "page": "331",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Price, et al, Kathryn K.",
+   "grantor": "Alta Energy Corp, Trustee",
+   "kind": "Corrected Assign O&G Int",
+   "inst_date": "1 1 88",
+   "file_date": "5 13 88",
+   "file_time": "",
+   "book": "297",
+   "page": "176",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Prendergast, et al, Thomas",
+   "grantor": "William F. Farah, et al",
+   "kind": "Assign O&G L",
+   "inst_date": "7 7 88",
+   "file_date": "8 22 88",
+   "file_time": "",
+   "book": "301",
+   "page": "237",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Probst, et al, Robert L.",
+   "grantor": "Louis L. Good, a-i-f, et al",
+   "kind": "Mineral Deed",
+   "inst_date": "9 1 88",
+   "file_date": "9 26 88",
+   "file_time": "",
+   "book": "302",
+   "page": "27",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pruitt, et al, Georjean",
+   "grantor": "NCNB Texas National Bank, et al",
+   "kind": "Assign OG&M L",
+   "inst_date": "2 14 89",
+   "file_date": "3 31 89",
+   "file_time": "",
+   "book": "307",
+   "page": "108",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pruitt, et al, Charles Christopher",
+   "grantor": "NCNB Texas National Bank, et al",
+   "kind": "Assign OG&M L",
+   "inst_date": "2 14 89",
+   "file_date": "3 31 89",
+   "file_time": "",
+   "book": "307",
+   "page": "108",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pruitt, C. Taylor, Family Trust",
+   "grantor": "Georjean Pruitt",
+   "kind": "Quit Claim Deed",
+   "inst_date": "1 1 82",
+   "file_date": "4 10 89",
+   "file_time": "",
+   "book": "307",
+   "page": "661",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pratt, et al, Hazel",
+   "grantor": "R. W. Self, Ind. Exec., et al",
+   "kind": "Mineral Deed",
+   "inst_date": "7 6 89",
+   "file_date": "7 10 89",
+   "file_time": "",
+   "book": "310",
+   "page": "355",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Prendergast, et al, Thomas",
+   "grantor": "Shell Western E&P, Inc, a subsidiary of Shell Oil Co, et al",
+   "kind": "Assign O&G L",
+   "inst_date": "6 28 89",
+   "file_date": "9 25 89",
+   "file_time": "",
+   "book": "312",
+   "page": "367",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Prudhomme, et al, Phillipe",
+   "grantor": "Phillipe Prudhomme, et al",
+   "kind": "Part. Assign & B.O.S.",
+   "inst_date": "8 1 89",
+   "file_date": "1 2 90",
+   "file_time": "",
+   "book": "315",
+   "page": "368",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Prendergast, et al, Thomas",
+   "grantor": "Shell-Western E&P Inc, a subsidiary of Shell Oil Co, et al",
+   "kind": "Assign O&G L",
+   "inst_date": "12 14 89",
+   "file_date": "4 2 90",
+   "file_time": "",
+   "book": "318",
+   "page": "588",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pruden, et al, Terry A., Trustee",
+   "grantor": "KRM Petroleum Corp.",
+   "kind": "Removal of Trustee & Appt Sub. Trustee",
+   "inst_date": "6 11 90",
+   "file_date": "6 14 90",
+   "file_time": "",
+   "book": "320",
+   "page": "523",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pruden, et al, Terry A., Trustee",
+   "grantor": "KRM Petroleum Corp.",
+   "kind": "Removal of Trustee & Appt Sub. Trustee",
+   "inst_date": "6 11 90",
+   "file_date": "6 14 90",
+   "file_time": "",
+   "book": "320",
+   "page": "531",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pruit, et ux, Van R.",
+   "grantor": "Barbara Bruce",
+   "kind": "W.D.",
+   "inst_date": "6 9 90",
+   "file_date": "6 25 90",
+   "file_time": "",
+   "book": "320",
+   "page": "703",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Prescott, et al, James Allen",
+   "grantor": "RK Petroleum Corp",
+   "kind": "Assign Int O&G L",
+   "inst_date": "8 15 90",
+   "file_date": "8 27 90",
+   "file_time": "",
+   "book": "322",
+   "page": "302",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pruden, et al, Dorothy D.",
+   "grantor": "Adobe Drilling Prog. 1971, Ltd., et al",
+   "kind": "Convey & Assign",
+   "inst_date": "1 1 90",
+   "file_date": "10 9 90",
+   "file_time": "",
+   "book": "323",
+   "page": "429",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pruden, et al, William H., II",
+   "grantor": "Adobe Drilling Prog. 1972, Ltd., et al",
+   "kind": "Convey & Assign",
+   "inst_date": "1 1 90",
+   "file_date": "10 9 90",
+   "file_time": "",
+   "book": "323",
+   "page": "453",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 81. Heading: Reverse General Index to Deeds - Martin County, Texas. The description column says 'See Record' on each line. Lines are handwritten; some readings are uncertain. Remainder of page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2132,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01NPJgvPbF67TnfW9inn5XG2"
+ },
+ "read": "2026-10-15 13:40"
+}

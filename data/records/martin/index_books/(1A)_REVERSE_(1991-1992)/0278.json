@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 278,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Vargas, et ux, Roberto",
+   "grantor": "Rue Sutton Willbanks",
+   "kind": "W.D.",
+   "inst_date": "12 20 91",
+   "file_date": "1 15 92",
+   "file_time": "",
+   "book": "13",
+   "page": "613",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vaughn, et al, William, Jr.",
+   "grantor": "O'Neill Properties, Ltd, et al",
+   "kind": "Assign O&GL",
+   "inst_date": "1 16 92",
+   "file_date": "1 20 92",
+   "file_time": "",
+   "book": "13",
+   "page": "731",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vaughn, Jr., William, et al",
+   "grantor": "O'Neill Properties, Ltd, et al",
+   "kind": "Corr Assign O&GL",
+   "inst_date": "2 24 92",
+   "file_date": "2 28 92",
+   "file_time": "",
+   "book": "15",
+   "page": "275",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Van Vleet, Lois",
+   "grantor": "Delmas Bowlin, et ux",
+   "kind": "W.D.",
+   "inst_date": "2 2 92",
+   "file_date": "3 3 92",
+   "file_time": "",
+   "book": "15",
+   "page": "401",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vannoy, et al, Bernice",
+   "grantor": "Averill Badgett, et al",
+   "kind": "Partition & Convey.",
+   "inst_date": "4 14 92",
+   "file_date": "4 14 92",
+   "file_time": "",
+   "book": "17",
+   "page": "161",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vannoy, et al, Bernice",
+   "grantor": "Averill Badgett, et al",
+   "kind": "Partition & Convey.",
+   "inst_date": "4 14 92",
+   "file_date": "RE-4 16 92",
+   "file_time": "",
+   "book": "17",
+   "page": "231",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vanhorn, et al, J. D.",
+   "grantor": "Collet Oil Ventures, Inc., et al",
+   "kind": "Surf. Int. Cross-Convey",
+   "inst_date": "10 1 88",
+   "file_date": "6 17 92",
+   "file_time": "",
+   "book": "19",
+   "page": "190",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vannoy, et al, Bernice",
+   "grantor": "Averill Badgett, et al",
+   "kind": "Correction Part & Convey",
+   "inst_date": "4 14 92",
+   "file_date": "12 9 92",
+   "file_time": "",
+   "book": "24",
+   "page": "212",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Vannoy, et al, Bernice",
+   "grantor": "Averill Badgett, et al",
+   "kind": "Deed of Partition",
+   "inst_date": "12 9 92",
+   "file_date": "12 9 92",
+   "file_time": "",
+   "book": "24",
+   "page": "230",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 43. Heading: Reverse General Index to Official Public Records - Martin County, Texas. Columns are Grantee (surname, given name), Grantor, Description of Land, No. of Acres, Kind of Instrument, Date of Instrument, Date of Filing, Book, Page. Description column reads 'See Record' on every line; acres blank. No filing time column. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 1065,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_016tBUwm8oBHaZfeYoAPbZA7"
+ },
+ "read": "2026-10-15 13:40"
+}

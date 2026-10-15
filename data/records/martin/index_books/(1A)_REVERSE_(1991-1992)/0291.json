@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 291,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Wycho, et al, Joyce",
+   "grantor": "R. G. Shorter, et al",
+   "kind": "Contract & Farm Lease Agree.",
+   "inst_date": "5 19 92",
+   "file_date": "6 4 92",
+   "file_time": "",
+   "book": "18",
+   "page": "649",
+   "remarks": "Description of land: See Records"
+  },
+  {
+   "grantee": "Wuliger Trust, et al, Ernest M.",
+   "grantor": "E. Jeffrey Wuliger, A-I-F, etal",
+   "kind": "Special W.D.",
+   "inst_date": "7 9 92",
+   "file_date": "7 13 92",
+   "file_time": "",
+   "book": "20",
+   "page": "139",
+   "remarks": "Description of land: See Records"
+  },
+  {
+   "grantee": "Wuliger, et al, Timothy J.",
+   "grantor": "Ernest M. Wuliger",
+   "kind": "c/c General P/A",
+   "inst_date": "7 27 92",
+   "file_date": "10 22 92",
+   "file_time": "",
+   "book": "23",
+   "page": "141",
+   "remarks": "Description of land: See Records"
+  },
+  {
+   "grantee": "Wuliger, et al, E. Jeffrey",
+   "grantor": "Ernest M. Wuliger",
+   "kind": "c/c General P/A",
+   "inst_date": "7 27 92",
+   "file_date": "10 22 92",
+   "file_time": "",
+   "book": "23",
+   "page": "141",
+   "remarks": "Description of land: See Records"
+  },
+  {
+   "grantee": "Wuliger, et al, Gregory J.",
+   "grantor": "Ernest M. Wuliger",
+   "kind": "c/c General P/A",
+   "inst_date": "7 27 92",
+   "file_date": "10 22 92",
+   "file_time": "",
+   "book": "23",
+   "page": "141",
+   "remarks": "Description of land: See Records"
+  },
+  {
+   "grantee": "Wuliger Trust, Ernest M.",
+   "grantor": "E. Jeffrey Wuliger, Attorney-in-Fact, et al",
+   "kind": "Special W.D.",
+   "inst_date": "6 12 92",
+   "file_date": "10 22 92",
+   "file_time": "",
+   "book": "23",
+   "page": "145",
+   "remarks": "Description of land: See Records"
+  }
+ ],
+ "notes": "Page 67, Reverse General Index to Official Public Records, Martin County, Texas. Printed columns include Description of Land, No. of Acres; no time column. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 746,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_016tBUwm8oBHaZfeYoAPbZA7"
+ },
+ "read": "2026-10-15 13:40"
+}

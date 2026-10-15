@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 32,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Brown, Deceased, Albert B.",
+   "grantor": "In Re: Estate of",
+   "kind": "C/C Probate Proceedings",
+   "inst_date": "4 19 90",
+   "file_date": "4 24 90",
+   "file_time": "",
+   "book": "319",
+   "page": "321",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Brown, James C.",
+   "grantor": "United Bank N.A.",
+   "kind": "Release of Lien",
+   "inst_date": "4 27 90",
+   "file_date": "5 22 90",
+   "file_time": "",
+   "book": "320",
+   "page": "64",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Brown, H. L. Jr.",
+   "grantor": "Jack G. Wilkinson, et al",
+   "kind": "O&G ML",
+   "inst_date": "2 13 90",
+   "file_date": "6 27 90",
+   "file_time": "",
+   "book": "321",
+   "page": "34",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bro, Brian E.",
+   "grantor": "Lori L. Bro",
+   "kind": "Partial Rel. of Lien",
+   "inst_date": "6 1 90",
+   "file_date": "6 28 90",
+   "file_time": "",
+   "book": "321",
+   "page": "69",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Brown, Dovie",
+   "grantor": "Bonnie Shepard",
+   "kind": "Mineral Deed",
+   "inst_date": "7 31 90",
+   "file_date": "7 31 90",
+   "file_time": "",
+   "book": "321",
+   "page": "695",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Brown, et al, Roger Dale",
+   "grantor": "Anadarko Petroleum Corp, et al",
+   "kind": "Rel. General",
+   "inst_date": "8 3 90",
+   "file_date": "8 27 90",
+   "file_time": "",
+   "book": "322",
+   "page": "295",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Brampton, G.C. Jr.",
+   "grantor": "John R. Hoppe, et ux",
+   "kind": "W.D.",
+   "inst_date": "8 24 90",
+   "file_date": "8 28 90",
+   "file_time": "",
+   "book": "322",
+   "page": "343",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Brown, Robert F.",
+   "grantor": "Day Ferguson",
+   "kind": "Acknow. of Tenancy Agreement",
+   "inst_date": "8 20 90",
+   "file_date": "10 16 90",
+   "file_time": "",
+   "book": "323",
+   "page": "652",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Brown, Deceased, Docia",
+   "grantor": "In Re: Estate of",
+   "kind": "C/C Probate Proceedings",
+   "inst_date": "11 7 90",
+   "file_date": "11 19 90",
+   "file_time": "",
+   "book": "324",
+   "page": "505",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Brown, et al, H. L. Jr.",
+   "grantor": "J. G. Shaw Oil Co. Ltd., et al",
+   "kind": "Ratification of R.D.O.",
+   "inst_date": "4 23 90",
+   "file_date": "11 26 90",
+   "file_time": "",
+   "book": "324",
+   "page": "621",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Brown, et al David",
+   "grantor": "David Brown, et al",
+   "kind": "Mechanic's lien contract",
+   "inst_date": "11 16 90",
+   "file_date": "12 3 90",
+   "file_time": "",
+   "book": "MML 10",
+   "page": "277",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Brown, et ux David",
+   "grantor": "Larry D. White",
+   "kind": "W.D.",
+   "inst_date": "11 16 90",
+   "file_date": "12 3 90",
+   "file_time": "",
+   "book": "325",
+   "page": "7",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 33 at top left. Heading: Reverse General Index to Deeds \u2014 Martin County, Texas. Columns include Description of Land and No. of Acres (blank except 'See Record'); no time columns. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5337,
+  "output_tokens": 1262,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011WXiKSFWdXKA3upAPCL9Ww"
+ },
+ "read": "2026-10-15 13:40"
+}

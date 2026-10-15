@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 300,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Parsley, et al, Joe M.",
+   "grantor": "Parker & Parsley 89-B, LP & GP, et al",
+   "kind": "Part. Assign O&G L",
+   "inst_date": "8 1 90",
+   "file_date": "11 14 90",
+   "file_time": "",
+   "book": "324",
+   "page": "437",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parsley, et al, Joe M.",
+   "grantor": "Parker & Parsley Petroleum Co.",
+   "kind": "Part. Assign O&G L",
+   "inst_date": "8 1 90",
+   "file_date": "11 14 90",
+   "file_time": "",
+   "book": "324",
+   "page": "442",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parsley, et al, Joe M.",
+   "grantor": "Parker & Parsley Pet. Co.",
+   "kind": "Part. Assign O&G L",
+   "inst_date": "8 1 90",
+   "file_date": "11 15 90",
+   "file_time": "",
+   "book": "324",
+   "page": "455",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parsley, et al, Joe M.",
+   "grantor": "Parker & Parsley Pet. Co.",
+   "kind": "Part. Assign O&G L",
+   "inst_date": "8 1 90",
+   "file_date": "11 15 90",
+   "file_time": "",
+   "book": "324",
+   "page": "456",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parsley, et al, Joe M.",
+   "grantor": "Parker & Parsley Petroleum Co.",
+   "kind": "Partial assign O&G L",
+   "inst_date": "8 1 90",
+   "file_date": "11 21 90",
+   "file_time": "",
+   "book": "324",
+   "page": "588",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parsley, et al, Joe M.",
+   "grantor": "Parker & Parsley Petroleum Co.",
+   "kind": "Part. Assign O&G L",
+   "inst_date": "10 31 90",
+   "file_date": "11 29 90",
+   "file_time": "",
+   "book": "324",
+   "page": "690",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parsley, et al, Joe M.",
+   "grantor": "Parker & Parsley Petroleum Co.",
+   "kind": "Part. Assign O&G L",
+   "inst_date": "10 26 90",
+   "file_date": "11 29 90",
+   "file_time": "",
+   "book": "324",
+   "page": "693",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parsley, et al, Joe M.",
+   "grantor": "Parker & Parsley Petroleum Co.",
+   "kind": "Part. Assign O&G L",
+   "inst_date": "10 8 90",
+   "file_date": "12 18 90",
+   "file_time": "",
+   "book": "325",
+   "page": "455",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parsley, et al, Joe M.",
+   "grantor": "Parker & Parsley Petroleum Co.",
+   "kind": "Part. Assign O&G L",
+   "inst_date": "10 8 90",
+   "file_date": "12 18 90",
+   "file_time": "",
+   "book": "325",
+   "page": "457",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parsley, et al, Joe M.",
+   "grantor": "Parker & Parsley Petroleum Co.",
+   "kind": "Part. Assign O&G L",
+   "inst_date": "10 8 90",
+   "file_date": "12 18 90",
+   "file_time": "",
+   "book": "325",
+   "page": "459",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parsley, et al, Joe M.",
+   "grantor": "Parker & Parsley Petroleum Co.",
+   "kind": "Part. Assign O&G L",
+   "inst_date": "10 8 90",
+   "file_date": "12 18 90",
+   "file_time": "",
+   "book": "325",
+   "page": "461",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parsley, et al, Joe M.",
+   "grantor": "Parker & Parsley Petroleum Co.",
+   "kind": "Part. Assign O&G L",
+   "inst_date": "10 8 90",
+   "file_date": "12 18 90",
+   "file_time": "",
+   "book": "325",
+   "page": "463",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parsley, et al, Joe M.",
+   "grantor": "Parker & Parsley Petroleum Co.",
+   "kind": "Part. Assign O&G L",
+   "inst_date": "11 1 90",
+   "file_date": "12 19 90",
+   "file_time": "",
+   "book": "325",
+   "page": "491",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parsley, et al, Joe M.",
+   "grantor": "Parker & Parsley Petroleum Co.",
+   "kind": "Part. Assign O&G L",
+   "inst_date": "11 1 90",
+   "file_date": "12 19 90",
+   "file_time": "",
+   "book": "325",
+   "page": "494",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parsley, et al, Joe M.",
+   "grantor": "Parker & Parsley Producing Properties 87-A, Ltd, et al",
+   "kind": "Part. Assign O&G L",
+   "inst_date": "11 1 90",
+   "file_date": "12 19 90",
+   "file_time": "",
+   "book": "325",
+   "page": "497",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parsley, et al, Joe M.",
+   "grantor": "Parker & Parsley Petroleum Co.",
+   "kind": "Part. Assign O&G L",
+   "inst_date": "11 1 90",
+   "file_date": "12 21 90",
+   "file_time": "",
+   "book": "325",
+   "page": "549",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Patterson, Willa W.",
+   "grantor": "New Operating Co.",
+   "kind": "Assign. B.O.S. & Convey.",
+   "inst_date": "12 1 90",
+   "file_date": "12 26 90",
+   "file_time": "",
+   "book": "325",
+   "page": "641",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parsley, et al, Joe M.",
+   "grantor": "Parker & Parsley Petroleum Co.",
+   "kind": "Partial assign O&G L",
+   "inst_date": "10 8 90",
+   "file_date": "12 28 90",
+   "file_time": "",
+   "book": "325",
+   "page": "673",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parsley, et al, Joe M.",
+   "grantor": "Parker & Parsley Private Investment 89 GP, et al",
+   "kind": "Partial assign O&G L",
+   "inst_date": "10 8 90",
+   "file_date": "12 28 90",
+   "file_time": "",
+   "book": "325",
+   "page": "676",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parsley, et al, Joe M.",
+   "grantor": "Parker & Parsley Petroleum Co.",
+   "kind": "Partial assign O&G L",
+   "inst_date": "11 1 90",
+   "file_date": "12 28 90",
+   "file_time": "",
+   "book": "325",
+   "page": "680",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parsley, et al, Joe M.",
+   "grantor": "Parker & Parsley Petroleum Co.",
+   "kind": "Partial assign O&G L",
+   "inst_date": "10 8 90",
+   "file_date": "12 28 90",
+   "file_time": "",
+   "book": "325",
+   "page": "683",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 69 handwritten top left. Heading: Reverse General Index to Deeds, Martin County, Texas. No filing time column filled. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5287,
+  "output_tokens": 2346,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01NPJgvPbF67TnfW9inn5XG2"
+ },
+ "read": "2026-10-15 13:40"
+}

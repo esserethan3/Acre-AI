@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 60,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Crim, et al, Clifton R.",
+   "grantor": "Clifton R. Crim, et al",
+   "kind": "Lease agree.",
+   "inst_date": "12 15 87",
+   "file_date": "1 14 88",
+   "file_time": "",
+   "book": "292",
+   "page": "728",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Craddick, et al, Thomas R.",
+   "grantor": "Tamarack Petroleum Co. Inc. et al",
+   "kind": "amended Declaration of Pooling",
+   "inst_date": "9 3 82",
+   "file_date": "3 16 88",
+   "file_time": "",
+   "book": "294",
+   "page": "567",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Craddick, et al, Thomas R.",
+   "grantor": "Tamarack Petroleum Co. Inc., et al",
+   "kind": "amended Declaration of Pooling",
+   "inst_date": "7 24 81",
+   "file_date": "3 16 88",
+   "file_time": "",
+   "book": "294",
+   "page": "572",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Craddick, et al, Thomas R.",
+   "grantor": "Tamarack Petroleum Co. Inc., et al",
+   "kind": "amended Designation of Pooled Unit, Township",
+   "inst_date": "7 24 81",
+   "file_date": "Re 4 8 88",
+   "file_time": "",
+   "book": "295",
+   "page": "434",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Craddick, et al, Thomas R.",
+   "grantor": "Tamarack Petroleum Co. Inc., et al",
+   "kind": "amended Designation of Water Basin Unit",
+   "inst_date": "9 3 82",
+   "file_date": "Re 4 8 88",
+   "file_time": "",
+   "book": "295",
+   "page": "440",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Crawford, P. Kent",
+   "grantor": "Phillips Petroleum Co.",
+   "kind": "Power of atty.",
+   "inst_date": "2 18 88",
+   "file_date": "4 11 88",
+   "file_time": "",
+   "book": "295",
+   "page": "532",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cravatt, Marilyn Joan",
+   "grantor": "Howard Clark Cravatt",
+   "kind": "assign + convey",
+   "inst_date": "8 3 82",
+   "file_date": "6 23 88",
+   "file_time": "",
+   "book": "299",
+   "page": "171",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Craig, et al, Mary Grace",
+   "grantor": "Morris E. Hinshaw, Ind. Exec, etal",
+   "kind": "Ind. Exec. mix. Dist. of Distribution",
+   "inst_date": "7 1 88",
+   "file_date": "7 14 88",
+   "file_time": "",
+   "book": "299",
+   "page": "647",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Crawford, et al, Jerry C.",
+   "grantor": "Macoil, Inc.",
+   "kind": "assign O&GL",
+   "inst_date": "8 12 88",
+   "file_date": "8 15 88",
+   "file_time": "",
+   "book": "300",
+   "page": "595",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Crabb, Lidia",
+   "grantor": "Gay Crabb Karger",
+   "kind": "agreed Judgment",
+   "inst_date": "5 18 88",
+   "file_date": "12 20 88",
+   "file_time": "",
+   "book": "304",
+   "page": "571",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Crawford, W. Donham, Decd",
+   "grantor": "Est of Kuykendall Electric",
+   "kind": "Probate Proceedings",
+   "inst_date": "12 28 88",
+   "file_date": "1 3 89",
+   "file_time": "",
+   "book": "304",
+   "page": "793",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Craft, etal Robert P.",
+   "grantor": "Wireline Service Co. Inc.",
+   "kind": "Special W.D.",
+   "inst_date": "1 12 89",
+   "file_date": "1 18 89",
+   "file_time": "",
+   "book": "305",
+   "page": "349",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Crible, et ux, Randy Lee",
+   "grantor": "David W. Decker, et ux",
+   "kind": "W.D.",
+   "inst_date": "11 10 89",
+   "file_date": "11 20 89",
+   "file_time": "",
+   "book": "314",
+   "page": "345",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Craig, etal, C. R.",
+   "grantor": "DeKalb Energy Co., Succ. to Depco Inc.",
+   "kind": "Instrument of Surrender",
+   "inst_date": "3 14 90",
+   "file_date": "3 26 90",
+   "file_time": "",
+   "book": "318",
+   "page": "467",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Crim, etal, Clifton R.",
+   "grantor": "Conoco Inc. et al",
+   "kind": "Release & Quitclaim O&GL",
+   "inst_date": "10 1 90",
+   "file_date": "11 6 90",
+   "file_time": "",
+   "book": "324",
+   "page": "243",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Craig, deceased, Carl Robert",
+   "grantor": "In Re. Estate of",
+   "kind": "CIC Probate Proceedings",
+   "inst_date": "10 16 90",
+   "file_date": "11 6 90",
+   "file_time": "",
+   "book": "324",
+   "page": "265",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 55 of Reverse General Index to Deeds, Martin County, Texas. Description column reads 'See Record' on every line. No filing times recorded. Remainder of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5337,
+  "output_tokens": 1756,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011WXiKSFWdXKA3upAPCL9Ww"
+ },
+ "read": "2026-10-15 13:40"
+}

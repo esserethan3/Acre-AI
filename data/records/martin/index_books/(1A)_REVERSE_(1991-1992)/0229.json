@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 229,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Qualia, Charles R.",
+   "grantor": "Gordon Harrison",
+   "kind": "O,G&ML",
+   "inst_date": "12 27 90",
+   "file_date": "2 5 91",
+   "file_time": "",
+   "book": "2",
+   "page": "313",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Qualia, Charles R.",
+   "grantor": "Vernon A. Harrison",
+   "kind": "O,G&ML",
+   "inst_date": "12 27 90",
+   "file_date": "2 5 91",
+   "file_time": "",
+   "book": "2",
+   "page": "315",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Qualia, Charles R.",
+   "grantor": "Loya Marie Harrison",
+   "kind": "O,G&ML",
+   "inst_date": "12 27 90",
+   "file_date": "2 5 91",
+   "file_time": "",
+   "book": "2",
+   "page": "317",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Qualia, Charles R.",
+   "grantor": "Norma H. Poe",
+   "kind": "O,G&ML",
+   "inst_date": "12 27 90",
+   "file_date": "2 5 91",
+   "file_time": "",
+   "book": "2",
+   "page": "319",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Qualia, Charles R.",
+   "grantor": "Jane Elrod Gaither",
+   "kind": "O,G&ML",
+   "inst_date": "2 7 91",
+   "file_date": "3 12 91",
+   "file_time": "",
+   "book": "4",
+   "page": "31",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Qualia, Charles R.",
+   "grantor": "Charles T. Hatchett",
+   "kind": "O,G&ML",
+   "inst_date": "1 29 91",
+   "file_date": "3 12 91",
+   "file_time": "",
+   "book": "4",
+   "page": "34",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Queen, et al, Annie O.",
+   "grantor": "Robert B. Snell, Exec & Trustee, et al",
+   "kind": "Deed of Distribution",
+   "inst_date": "3 28 91",
+   "file_date": "4 22 91",
+   "file_time": "",
+   "book": "5",
+   "page": "310",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Quattlebaum, et al, Bill, Trustee",
+   "grantor": "Southern Cotton Oil Co, et al",
+   "kind": "Resign of Trustee, appt sub. Trustee",
+   "inst_date": "9 11 91",
+   "file_date": "9 16 91",
+   "file_time": "",
+   "book": "9",
+   "page": "661",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Quy, et al, Cynthia Lou",
+   "grantor": "Lucia Pickett",
+   "kind": "P/A",
+   "inst_date": "12 6 91",
+   "file_date": "12 18 91",
+   "file_time": "",
+   "book": "13",
+   "page": "11",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Quaid, Glenda",
+   "grantor": "Tom Smith aka Eugene Thomas Smith",
+   "kind": "Gen. Dev. P/A",
+   "inst_date": "4 27 92",
+   "file_date": "4 27 92",
+   "file_time": "",
+   "book": "17",
+   "page": "494",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Quaid, et al, Ann Strand",
+   "grantor": "Marsha Jr. Tommerup",
+   "kind": "W.D.",
+   "inst_date": "5 11 92",
+   "file_date": "5 26 92",
+   "file_time": "",
+   "book": "18",
+   "page": "323",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Quido, et al, Joyce",
+   "grantor": "Joyce Quido, et al",
+   "kind": "Nat Seismic Opt Agree",
+   "inst_date": "5 22 92",
+   "file_date": "8 10 92",
+   "file_time": "",
+   "book": "20",
+   "page": "569",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 85. Reverse General Index to Official Public Records, Martin County, Texas. Grantee surnames Qu-. Remaining lines blank. Description of land column says 'See Record' for every entry; I put it in remarks. Handwriting is hard to read in places.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 1295,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01ChTjxJwbdgwYR6toBupuBe"
+ },
+ "read": "2026-10-15 13:40"
+}

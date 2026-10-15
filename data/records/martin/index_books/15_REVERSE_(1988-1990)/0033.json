@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 33,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Bruce, et al E.L. Indep. Exec.",
+   "grantor": "Della Wade, et al",
+   "kind": "Partition Deed",
+   "inst_date": "2 1 88",
+   "file_date": "4 5 88",
+   "file_time": "",
+   "book": "295",
+   "page": "311",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Deeds, Martin County, Texas; page number 35. Only one entry on the page; the rest of the ruled lines are blank. The grantee is written in a single column, with no separate given name. The description column reads 'See Record'; the acres/lot column is blank. The first grantee word is hard to read and could be 'Bruce' or 'Bince'.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 240,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011WXiKSFWdXKA3upAPCL9Ww"
+ },
+ "read": "2026-10-15 13:40"
+}

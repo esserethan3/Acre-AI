@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 35,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Burke, et al, Kenneth C.",
+   "grantor": "C.S. Adkins, Jr., et al",
+   "kind": "Assign & BOS",
+   "inst_date": "7 1 89",
+   "file_date": "4 9 90",
+   "file_time": "",
+   "book": "318",
+   "page": "735",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Burson Family Management Trust, et al",
+   "grantor": "C.S. Adkins, Jr. et al",
+   "kind": "Assign & BOS",
+   "inst_date": "7 1 89",
+   "file_date": "4 9 90",
+   "file_time": "",
+   "book": "318",
+   "page": "735",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Burleson, et al, Lewis B.",
+   "grantor": "Lewis B. Burleson, Inc.",
+   "kind": "Assign O&G Ls",
+   "inst_date": "3 1 90",
+   "file_date": "4 19 90",
+   "file_time": "",
+   "book": "319",
+   "page": "229",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Burleson, et al, Lewis B.",
+   "grantor": "Lewis B. Burleson, Inc.",
+   "kind": "Assign O&G Ls",
+   "inst_date": "3 1 90",
+   "file_date": "4 19 90",
+   "file_time": "",
+   "book": "319",
+   "page": "231",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bullard, et al, Faye",
+   "grantor": "Rosewood Resources, Inc.",
+   "kind": "Release of Lease",
+   "inst_date": "5 22 90",
+   "file_date": "6 22 90",
+   "file_time": "",
+   "book": "320",
+   "page": "663",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Burleson, et al, Lewis B.",
+   "grantor": "Pentex Resources, Inc.",
+   "kind": "Assign. O&G Ls + Bill of Sale",
+   "inst_date": "7 18 90",
+   "file_date": "7 25 90",
+   "file_time": "",
+   "book": "321",
+   "page": "643",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Burleson, Lewis B.",
+   "grantor": "Pentex Land Co.",
+   "kind": "Mineral Deed",
+   "inst_date": "8 10 90",
+   "file_date": "8 22 90",
+   "file_time": "",
+   "book": "322",
+   "page": "253",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Burk, et al, Richard E.",
+   "grantor": "First National Bank at Lubbock, et al",
+   "kind": "Appointing of Substi. Trustee",
+   "inst_date": "12 5 90",
+   "file_date": "12 10 90",
+   "file_time": "",
+   "book": "325",
+   "page": "283",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Burch, et ux, Rodger",
+   "grantor": "Guy Sparks, et ux",
+   "kind": "W.D.",
+   "inst_date": "12 14 90",
+   "file_date": "12 14 90",
+   "file_time": "",
+   "book": "325",
+   "page": "383",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 37. Heading: Reverse General Index to Deeds, Martin County, Texas. Grantee index, Bur- section. Columns for description of land and acres present; remainder of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1005,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011WXiKSFWdXKA3upAPCL9Ww"
+ },
+ "read": "2026-10-15 13:40"
+}

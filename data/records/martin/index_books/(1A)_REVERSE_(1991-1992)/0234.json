@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 234,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Reschke, et al, Mrs. Alfred W.",
+   "grantor": "Kaneb Exploration, Inc.",
+   "kind": "Quit Claim Deed",
+   "inst_date": "1 1 91",
+   "file_date": "1 25 91",
+   "file_time": "",
+   "book": "1",
+   "page": "841",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rivkin, et al, Rose, Trustee",
+   "grantor": "Kaneb Exploration, Inc.",
+   "kind": "Quit Claim Deed",
+   "inst_date": "1 1 91",
+   "file_date": "1 25 91",
+   "file_time": "",
+   "book": "1",
+   "page": "841",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Reschke, et al, Mrs. Alfred W.",
+   "grantor": "Kaneb Exploration, Inc.",
+   "kind": "Correction Quit Claim Deed",
+   "inst_date": "1 1 91",
+   "file_date": "2 27 91",
+   "file_time": "",
+   "book": "3",
+   "page": "583",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rivkin, et al, Rose, Trustee",
+   "grantor": "Kaneb Exploration, Inc.",
+   "kind": "Correction Quit Claim Deed",
+   "inst_date": "1 1 91",
+   "file_date": "2 27 91",
+   "file_time": "",
+   "book": "3",
+   "page": "583",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Renzulli Trust #1, et al, the Josephine",
+   "grantor": "First National Bank of Abilene, trustee, et al",
+   "kind": "Paid-up O&GL",
+   "inst_date": "3 12 91",
+   "file_date": "5 9 91",
+   "file_time": "",
+   "book": "5",
+   "page": "713",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rempel, et ux, Peter",
+   "grantor": "Joe W. Hall, et ux",
+   "kind": "W.D.",
+   "inst_date": "7 11 91",
+   "file_date": "9 12 91",
+   "file_time": "",
+   "book": "9",
+   "page": "570",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Reyna, et ux, Gonzalo",
+   "grantor": "Guy H. Spinks, et ux",
+   "kind": "Special W.D.",
+   "inst_date": "9 24 91",
+   "file_date": "9 24 91",
+   "file_time": "",
+   "book": "10",
+   "page": "335",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rix, Louis B., Jr.",
+   "grantor": "Ruth Ann (Walton) Quimbello",
+   "kind": "Royalty Transfer",
+   "inst_date": "1 13 92",
+   "file_date": "1 23 92",
+   "file_time": "",
+   "book": "14",
+   "page": "56",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rix, Deceased, Lola Belle",
+   "grantor": "In Re: Estate of",
+   "kind": "C/C Probate Proceedings",
+   "inst_date": "1 20 92",
+   "file_date": "1 23 92",
+   "file_time": "",
+   "book": "14",
+   "page": "58",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rios, et al, Juan R., Jr.",
+   "grantor": "Patricia Kingsfield Allensworth",
+   "kind": "WD WVL",
+   "inst_date": "5 14 92",
+   "file_date": "5 14 92",
+   "file_time": "",
+   "book": "18",
+   "page": "119",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rivas, et ux, Joe L.",
+   "grantor": "Calvin B. Smith",
+   "kind": "Rel. of Lien",
+   "inst_date": "5 19 92",
+   "file_date": "5 26 92",
+   "file_time": "",
+   "book": "18",
+   "page": "436",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ritchie, et al, J.M.C., O.P.",
+   "grantor": "Parker & Parsley Development Capital",
+   "kind": "Part. Rel. O&GL",
+   "inst_date": "9 30 92",
+   "file_date": "12 11 92",
+   "file_time": "",
+   "book": "24",
+   "page": "316",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 93, Reverse General Index to Official Public Records, Martin County, Texas. Columns include Description of Land (all 'See Record') and No. of Acres (blank); the remarks field holds the description. Grantee is split into surname and given name. No filing time column. Handwritten; some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 1390,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01ChTjxJwbdgwYR6toBupuBe"
+ },
+ "read": "2026-10-15 13:40"
+}

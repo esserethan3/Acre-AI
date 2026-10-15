@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 190,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Jeffcoat, etal, Allie Mae, Trustee",
+   "grantor": "Allie Mae Tanner aka Allie Mae Jeffcoat",
+   "kind": "Indiv. Grant Deed",
+   "inst_date": "11 16 90",
+   "file_date": "11 20 90",
+   "file_time": "",
+   "book": "324",
+   "page": "558",
+   "remarks": "Description of land: See Record. (aka) written above the given name."
+  }
+ ],
+ "notes": "Page number 79 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Only one line has an entry; the rest of the page is blank. The marks in the right margin are tab or page marks, not entries.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 231,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01KddbPYQE18uVbtxUsjXnaF"
+ },
+ "read": "2026-10-15 13:40"
+}

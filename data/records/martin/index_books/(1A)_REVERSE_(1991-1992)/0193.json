@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 193,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Osado Properties, et al",
+   "grantor": "Larry D. Hall, et al",
+   "kind": "Nat. Seismic Opt. Agr.",
+   "inst_date": "5 18 92",
+   "file_date": "8 10 92",
+   "file_time": "",
+   "book": "20",
+   "page": "593",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Osado Properties, et al",
+   "grantor": "Richard L. Oaks, et al",
+   "kind": "Nat. Seismic Opt. Agr.",
+   "inst_date": "5 21 92",
+   "file_date": "8 10 92",
+   "file_time": "",
+   "book": "20",
+   "page": "595",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Osado Properties, et al",
+   "grantor": "A. D. Reed, et al",
+   "kind": "Nat. Seismic Opt. Agr.",
+   "inst_date": "5 21 92",
+   "file_date": "8 10 92",
+   "file_time": "",
+   "book": "20",
+   "page": "597",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Osado Properties, et al",
+   "grantor": "Eugene B. Hope, et al",
+   "kind": "Nat. Seismic Opt. Agr.",
+   "inst_date": "6 3 92",
+   "file_date": "8 21 92",
+   "file_time": "",
+   "book": "21",
+   "page": "120",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Oklahoma Operating Company",
+   "grantor": "Meridian Reserve Inc. Liquidating Trust",
+   "kind": "QC Assign & BOS",
+   "inst_date": "5 1 92",
+   "file_date": "9 3 92",
+   "file_time": "",
+   "book": "21",
+   "page": "393",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Osado Properties, et al",
+   "grantor": "M. A. Dyer",
+   "kind": "Paid-up OG & ML",
+   "inst_date": "7 13 92",
+   "file_date": "9 3 92",
+   "file_time": "",
+   "book": "21",
+   "page": "401",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Osado Properties, et al",
+   "grantor": "Marsha Dyer Gleason",
+   "kind": "Paid-up OG & ML",
+   "inst_date": "7 13 92",
+   "file_date": "9 3 92",
+   "file_time": "",
+   "book": "21",
+   "page": "403",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Osado Properties, et al",
+   "grantor": "M. E. Dyer, Jr., et ux",
+   "kind": "Paid-up OG & ML",
+   "inst_date": "7 13 92",
+   "file_date": "9 3 92",
+   "file_time": "",
+   "book": "21",
+   "page": "405",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "O'Neill Properties, Ltd., et al",
+   "grantor": "J. Cleo Thompson & James C. Thompson, Jr. a Partnership, et al",
+   "kind": "Stipulation",
+   "inst_date": "6 1 92",
+   "file_date": "9 28 92",
+   "file_time": "",
+   "book": "22",
+   "page": "381",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Osado Properties",
+   "grantor": "B. C. Snell, aka Bonnie Snell, et ux",
+   "kind": "Mem. OG & M.",
+   "inst_date": "9 25 92",
+   "file_date": "10 7 92",
+   "file_time": "",
+   "book": "22",
+   "page": "621",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Overscan Corp, et al",
+   "grantor": "C. J. Carden",
+   "kind": "Corr. Assign. of Ovrg Int",
+   "inst_date": "11 8 91",
+   "file_date": "10 15 92",
+   "file_time": "",
+   "book": "23",
+   "page": "6",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Orla Drilling Fund #1, et al",
+   "grantor": "Parker & Parsley Development Co., et al",
+   "kind": "Part. Rel. O & GL",
+   "inst_date": "9 30 92",
+   "file_date": "12 11 92",
+   "file_time": "",
+   "book": "24",
+   "page": "316",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Orla Petco, Inc., et al",
+   "grantor": "Parker & Parsley Development Co., et al",
+   "kind": "Part. Rel. O & GL",
+   "inst_date": "9 30 92",
+   "file_date": "12 11 92",
+   "file_time": "",
+   "book": "24",
+   "page": "316",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Oil Management Corp.",
+   "grantor": "Enron Oil & Gas Company, et al",
+   "kind": "Assign & BOS",
+   "inst_date": "12 1 92",
+   "file_date": "12 29 92",
+   "file_time": "",
+   "book": "24",
+   "page": "605",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 105 of Reverse General Index to Official Public Records, Martin County, Texas. Remaining lines blank. Filing time column absent. Description column reads 'See Record' then ditto marks.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 1543,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01ChTjxJwbdgwYR6toBupuBe"
+ },
+ "read": "2026-10-15 13:40"
+}

@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 241,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Madison, et al, Roy C.",
+   "grantor": "Kenneth A. Peeler",
+   "kind": "Part Assign & B.O.S.",
+   "inst_date": "9 1 90",
+   "file_date": "12 14 90",
+   "file_time": "",
+   "book": "325",
+   "page": "369",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Madison, et al, Dick R.",
+   "grantor": "Roy Rotan",
+   "kind": "Part Assign & B.O.S.",
+   "inst_date": "9 1 90",
+   "file_date": "12 14 90",
+   "file_time": "",
+   "book": "325",
+   "page": "373",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Madison, et al, Roy C.",
+   "grantor": "Roy Rotan",
+   "kind": "Part Assign & B.O.S.",
+   "inst_date": "9 1 90",
+   "file_date": "12 14 90",
+   "file_time": "",
+   "book": "325",
+   "page": "373",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Madison, et al, Dick R.",
+   "grantor": "Petro Plex Partners",
+   "kind": "Part Assign & B.O.S.",
+   "inst_date": "9 1 90",
+   "file_date": "12 14 90",
+   "file_time": "",
+   "book": "325",
+   "page": "377",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Madison, et al, Roy C.",
+   "grantor": "Petro Plex Partners",
+   "kind": "Part Assign & B.O.S.",
+   "inst_date": "9 1 90",
+   "file_date": "12 14 90",
+   "file_time": "",
+   "book": "325",
+   "page": "377",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds \u2014 Martin County, Texas; page number 111. The 'See Record' entries are written in the Description of Land column. The rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 579,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01D77ih8vNc5dad3Up4FPsga"
+ },
+ "read": "2026-10-15 13:40"
+}

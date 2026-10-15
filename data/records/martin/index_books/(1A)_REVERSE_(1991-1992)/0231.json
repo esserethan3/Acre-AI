@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 231,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Rawlings, et al, Donald",
+   "grantor": "Mike E. Hale, et al",
+   "kind": "Contract & Sale for Removal of House",
+   "inst_date": "2 20 91",
+   "file_date": "2 21 91",
+   "file_time": "",
+   "book": "3",
+   "page": "441",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rasmussen, et al, Tom",
+   "grantor": "Tom Rasmussen, et al",
+   "kind": "4th Amend DT, Mtg, Assn, SA & F.S.",
+   "inst_date": "12 27 90",
+   "file_date": "5 9 91",
+   "file_time": "",
+   "book": "5",
+   "page": "729",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ranck, et al, William W., Trustee",
+   "grantor": "William W. Ranck, aka W.W. Ranck",
+   "kind": "Conveyance O,G&M Int.",
+   "inst_date": "6 1 91",
+   "file_date": "7 2 91",
+   "file_time": "",
+   "book": "7",
+   "page": "371",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ranck, et al, Betty J., Trustee",
+   "grantor": "William W. Ranck, aka W.W. Ranck",
+   "kind": "Conveyance O,G&M Int.",
+   "inst_date": "6 1 91",
+   "file_date": "7 2 91",
+   "file_time": "",
+   "book": "7",
+   "page": "375",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Raper, et al, C. L.",
+   "grantor": "Amoco Production Co.",
+   "kind": "PIA",
+   "inst_date": "7 1 91",
+   "file_date": "7 17 91",
+   "file_time": "",
+   "book": "7",
+   "page": "825",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rawlings, Ann",
+   "grantor": "Hellan L. Dennis",
+   "kind": "PIA",
+   "inst_date": "7 30 91",
+   "file_date": "7 31 91",
+   "file_time": "",
+   "book": "8",
+   "page": "230",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Raybourn, et al, Susan Elizabeth Cowden",
+   "grantor": "Courtney H. Cowden, Sr.",
+   "kind": "Mineral Deed",
+   "inst_date": "12 20 91",
+   "file_date": "12 20 91",
+   "file_time": "",
+   "book": "13",
+   "page": "69",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Raybourn, et al, Susan Elizabeth Cowden",
+   "grantor": "Courtney H. Cowden, Sr.",
+   "kind": "Mineral Deed",
+   "inst_date": "1 1 92",
+   "file_date": "1 2 92",
+   "file_time": "",
+   "book": "13",
+   "page": "358",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rawlings, et ux, Donald Jr.",
+   "grantor": "R. W. Sell, Indiv. & Ind Exec, et al",
+   "kind": "WD w/VL",
+   "inst_date": "11 22 91",
+   "file_date": "2 10 92",
+   "file_time": "",
+   "book": "14",
+   "page": "541",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rangel, Elsa",
+   "grantor": "Bell Glynn",
+   "kind": "W.D. with V.L.",
+   "inst_date": "9 2 92",
+   "file_date": "9 9 92",
+   "file_time": "",
+   "book": "22",
+   "page": "1",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rasco Trust Agreement, et al, Lorene Nichols",
+   "grantor": "Lorene Nichols Rasco, et al",
+   "kind": "Trust Agreement",
+   "inst_date": "9 2 92",
+   "file_date": "9 18 92",
+   "file_time": "",
+   "book": "22",
+   "page": "195",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rasco, et al, Lorene Nichols, Trustee",
+   "grantor": "Lorene Nichols Rasco, et al",
+   "kind": "Trust Agreement",
+   "inst_date": "9 2 92",
+   "file_date": "9 18 92",
+   "file_time": "",
+   "book": "22",
+   "page": "195",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 89 of Reverse General Index to Official Public Records, Martin County, Texas. Grantee index with surname and given name columns. Remaining lines are blank. The 'See Record' text is in the land description column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 1371,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01ChTjxJwbdgwYR6toBupuBe"
+ },
+ "read": "2026-10-15 13:40"
+}

@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 209,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Krier, et al, Martha Ann McDonald",
+   "grantor": "Lamesa Nat'l Bank, Trustee, etal",
+   "kind": "assign",
+   "inst_date": "12 28 84",
+   "file_date": "3 10 88",
+   "file_time": "",
+   "book": "294",
+   "page": "453",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Krier, etal, Stephen T.",
+   "grantor": "Beach Exploration, Inc.",
+   "kind": "assign",
+   "inst_date": "6 11 87",
+   "file_date": "7 5 88",
+   "file_time": "",
+   "book": "299",
+   "page": "391",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Krier, et al, Stephen T.",
+   "grantor": "Beach Exploration, Inc.",
+   "kind": "assign",
+   "inst_date": "6 11 87",
+   "file_date": "7 5 88",
+   "file_time": "",
+   "book": "299",
+   "page": "398",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Krier, et al, Stephen T.",
+   "grantor": "Beach Exploration, Inc.",
+   "kind": "assign",
+   "inst_date": "6 11 87",
+   "file_date": "7 5 88",
+   "file_time": "",
+   "book": "299",
+   "page": "403",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Krier, et al, Stephen T.",
+   "grantor": "Beach Exploration, Inc.",
+   "kind": "assign",
+   "inst_date": "6 11 87",
+   "file_date": "7 5 88",
+   "file_time": "",
+   "book": "299",
+   "page": "407",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Krier, et al, Stephen T.",
+   "grantor": "Beach Exploration, Inc.",
+   "kind": "assign",
+   "inst_date": "6 11 87",
+   "file_date": "7 5 88",
+   "file_time": "",
+   "book": "299",
+   "page": "413",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Krier, et al, Stephen T.",
+   "grantor": "Beach Exploration, Inc.",
+   "kind": "assign",
+   "inst_date": "6 11 87",
+   "file_date": "7 5 88",
+   "file_time": "",
+   "book": "299",
+   "page": "417",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Krier, et al, Stephen T.",
+   "grantor": "Beach Exploration, Inc.",
+   "kind": "assign",
+   "inst_date": "6 11 87",
+   "file_date": "7 5 88",
+   "file_time": "",
+   "book": "299",
+   "page": "423",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kreydick, etal, Mr. and Mrs. Walter",
+   "grantor": "Macoil, Inc.",
+   "kind": "assign O&GL",
+   "inst_date": "8 12 88",
+   "file_date": "8 15 88",
+   "file_time": "",
+   "book": "300",
+   "page": "595",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Krueger, etal, William",
+   "grantor": "RK Petroleum Corp.",
+   "kind": "assign Int O&GL",
+   "inst_date": "6 5 87",
+   "file_date": "8 19 88",
+   "file_time": "",
+   "book": "301",
+   "page": "99",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Krueger, et al, William",
+   "grantor": "R.K. Petroleum Corp.",
+   "kind": "Assign of Int in O&GL",
+   "inst_date": "6 1 89",
+   "file_date": "6 30 89",
+   "file_time": "",
+   "book": "310",
+   "page": "243",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kramb, et al, Lottie",
+   "grantor": "R.W. Self, Ind Exec, etal",
+   "kind": "Mineral Deed",
+   "inst_date": "7 6 89",
+   "file_date": "7 10 89",
+   "file_time": "",
+   "book": "310",
+   "page": "355",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Krueger, et al, William",
+   "grantor": "R.K. Petroleum Corp.",
+   "kind": "Assign of Int in O&GL",
+   "inst_date": "6 1 89",
+   "file_date": "10 17 89",
+   "file_time": "",
+   "book": "313",
+   "page": "55",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Krueger, et al, William",
+   "grantor": "Lamesa Royalty Corporation",
+   "kind": "Consent to Assign",
+   "inst_date": "10 31 89",
+   "file_date": "11 15 89",
+   "file_time": "",
+   "book": "314",
+   "page": "240",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Krueger, et al, William",
+   "grantor": "R.K. Petroleum Corp.",
+   "kind": "Assign of Interest in O&GL",
+   "inst_date": "10 5 89",
+   "file_date": "12 20 89",
+   "file_time": "",
+   "book": "315",
+   "page": "165",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Krueger, et al, William",
+   "grantor": "R.K. Petroleum Corp.",
+   "kind": "Assign of Int. in O&GL",
+   "inst_date": "2 2 90",
+   "file_date": "2 16 90",
+   "file_time": "",
+   "book": "317",
+   "page": "55",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Krafve Living Trust, etal, Richard N.",
+   "grantor": "Richard N. Krafve",
+   "kind": "Quitclaim Deed",
+   "inst_date": "5 7 90",
+   "file_date": "5 18 90",
+   "file_time": "",
+   "book": "320",
+   "page": "15",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Krafve, etal, Richard N., & Trustee",
+   "grantor": "Richard N. Krafve",
+   "kind": "Quitclaim Deed",
+   "inst_date": "5 7 90",
+   "file_date": "5 18 90",
+   "file_time": "",
+   "book": "320",
+   "page": "15",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Krafve Living Trust, etal, Richard N.",
+   "grantor": "Richard N. Krafve",
+   "kind": "Quitclaim Deed",
+   "inst_date": "5 15 90",
+   "file_date": "5 18 90",
+   "file_time": "",
+   "book": "320",
+   "page": "31",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Krafve, etal, Richard N., & Trustee",
+   "grantor": "Richard N. Krafve",
+   "kind": "Quitclaim Deed",
+   "inst_date": "5 15 90",
+   "file_date": "5 18 90",
+   "file_time": "",
+   "book": "320",
+   "page": "31",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Krafve, et al, Richard N., Trustee & dated 6 28 65",
+   "grantor": "Richard N. Krafve",
+   "kind": "Quitclaim Deed",
+   "inst_date": "7 23 90",
+   "file_date": "7 27 90",
+   "file_time": "",
+   "book": "321",
+   "page": "658",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Krafve Living Trust, etal, Richard N.",
+   "grantor": "Richard N. Krafve",
+   "kind": "Quitclaim Deed",
+   "inst_date": "7 23 90",
+   "file_date": "7 27 90",
+   "file_time": "",
+   "book": "321",
+   "page": "658",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 95 of Reverse General Index to Deeds, Martin County, Texas. Last two lines (Kyger/Kygger, et al, Murray/Melvin; Conoco Inc, et al; 10 1 90, filed 11 6 90, Book 324 p 243) are struck through and marked Error, so omitted. A line near the bottom of the Krafve entries has 'Error' written in the margin. Page has no time column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2368,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01D77ih8vNc5dad3Up4FPsga"
+ },
+ "read": "2026-10-15 13:40"
+}

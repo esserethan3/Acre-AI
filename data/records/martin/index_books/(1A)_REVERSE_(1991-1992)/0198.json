@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 198,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Penn No. 2 Trust, et al, Robert Revid",
+   "grantor": "Henry Petroleum Corp, et al",
+   "kind": "Op. Agree.",
+   "inst_date": "10 15 83",
+   "file_date": "1 21 91",
+   "file_time": "",
+   "book": "1",
+   "page": "671",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Penn No. 2 Trust, et al, David Calothon",
+   "grantor": "Henry Petroleum Corp, et al",
+   "kind": "Op. Agree.",
+   "inst_date": "10 15 83",
+   "file_date": "1 21 91",
+   "file_time": "",
+   "book": "1",
+   "page": "671",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Penn No. 2 Trust, et al, William Traiver",
+   "grantor": "Henry Petroleum Corp, et al",
+   "kind": "Op. Agree.",
+   "inst_date": "10 15 83",
+   "file_date": "1 21 91",
+   "file_time": "",
+   "book": "1",
+   "page": "671",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Penn Trust, et al, Frank Walter",
+   "grantor": "Henry Petroleum Corp, et al",
+   "kind": "Op. Agree.",
+   "inst_date": "10 15 83",
+   "file_date": "1 21 91",
+   "file_time": "",
+   "book": "1",
+   "page": "671",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pinkerton, et al, Billie",
+   "grantor": "Loreta McReynolds aka Mrs. Minter McReynolds",
+   "kind": "W.D.",
+   "inst_date": "1 22 91",
+   "file_date": "1 29 91",
+   "file_time": "",
+   "book": "2",
+   "page": "33",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pinkerton, et al, Charlie",
+   "grantor": "Loreta McReynolds aka Mrs Minter McReynolds",
+   "kind": "W.D.",
+   "inst_date": "1 22 91",
+   "file_date": "1 29 91",
+   "file_time": "",
+   "book": "2",
+   "page": "33",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Peppers III, R. John",
+   "grantor": "Langham Petroleum Explor. Corp, et al",
+   "kind": "Assgn O/R",
+   "inst_date": "8 5 91",
+   "file_date": "8 12 91",
+   "file_time": "",
+   "book": "8",
+   "page": "578",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pendill, et al, Mr. W. Henry",
+   "grantor": "Western States Limited Partnership, 1970, et al",
+   "kind": "Gen Assgn Deed",
+   "inst_date": "1 1 84",
+   "file_date": "12 10 91",
+   "file_time": "",
+   "book": "12",
+   "page": "588",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pennzoil, et al, Martha Terrell",
+   "grantor": "Evelyn Joyce Hourigan, Independent Executrix, et al",
+   "kind": "Rav Deed",
+   "inst_date": "1 13 92",
+   "file_date": "1 27 92",
+   "file_time": "",
+   "book": "14",
+   "page": "180",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pinkerton, et ux, Edna Lee",
+   "grantor": "Farm Credit Bank of Texas",
+   "kind": "Sub. Rel. of Lien",
+   "inst_date": "2 4 92",
+   "file_date": "2 25 92",
+   "file_time": "",
+   "book": "15",
+   "page": "201",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Piotrowski, et al, Judy Wilkinson",
+   "grantor": "Modean Wilkinson",
+   "kind": "Gift Deed",
+   "inst_date": "6 30 92",
+   "file_date": "7 1 92",
+   "file_time": "",
+   "book": "19",
+   "page": "696",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pinkerton, Ronald Wayne",
+   "grantor": "Keda P. Cross, Indiv & Indep Exec, et al",
+   "kind": "Gift Deed",
+   "inst_date": "7 1 92",
+   "file_date": "7 1 92",
+   "file_time": "",
+   "book": "19",
+   "page": "698",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pinkerton, Betty P. Anderson",
+   "grantor": "Carrall R. Anderson, Exec, et al",
+   "kind": "Min. Deed / Deed of Distr.",
+   "inst_date": "11 10 92",
+   "file_date": "11 13 92",
+   "file_time": "",
+   "book": "23",
+   "page": "627",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Official Public Records \u2014 Martin County, Texas. Page number 73. Columns include description of land, acres; all blank except 'See Record'. First four grantee surnames partly unclear (Penn No. 2 Trust vs Penn Trust). No crossed-out lines.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 1535,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01ChTjxJwbdgwYR6toBupuBe"
+ },
+ "read": "2026-10-15 13:40"
+}

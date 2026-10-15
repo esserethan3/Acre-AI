@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 187,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Iverson, etal, Wendell W., Trustee of the S.I.L. Jr. 1990 Trust",
+   "grantor": "Marjorie W. Iverson",
+   "kind": "Conveyance",
+   "inst_date": "10 1 90",
+   "file_date": "11 29 90",
+   "file_time": "",
+   "book": "324",
+   "page": "699",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Iverson, etal, Wendell W., Trustee of the P.I.P. 1990 Trust",
+   "grantor": "Marjorie W. Iverson",
+   "kind": "Conveyance",
+   "inst_date": "10 1 90",
+   "file_date": "11 29 90",
+   "file_time": "",
+   "book": "324",
+   "page": "699",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Iverson, etal, Wendell W., Trustee of the W.W.I. 1990 Trust",
+   "grantor": "Marjorie W. Iverson",
+   "kind": "Conveyance",
+   "inst_date": "10 1 90",
+   "file_date": "11 29 90",
+   "file_time": "",
+   "book": "324",
+   "page": "699",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 75 at top left. Heading: Reverse General Index to Deeds, Martin County, Texas. Only three entries; the rest of the page is blank. The grantee names are written across both the surname and given name columns. Description of land column reads 'See Record'. There are no filing time columns.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 463,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01KddbPYQE18uVbtxUsjXnaF"
+ },
+ "read": "2026-10-15 13:40"
+}

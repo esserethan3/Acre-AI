@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 171,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Hunter, etal Sam, Decd U/W/O",
+   "grantor": "Rust E. Reid, Trustee, etal",
+   "kind": "Assign., Conv. & Bill of Sale",
+   "inst_date": "12 22 87",
+   "file_date": "1 4 88",
+   "file_time": "",
+   "book": "292",
+   "page": "389",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Hunter, et al S. Chester, Settlor",
+   "grantor": "Rust E. Reid, Trustee, et al",
+   "kind": "Assign., Conv. & Bill of Sale",
+   "inst_date": "12 22 87",
+   "file_date": "1 4 88",
+   "file_time": "",
+   "book": "292",
+   "page": "389",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Amlhut, etal Douglas W.",
+   "grantor": "Bonnie L. Millsaid, et vir",
+   "kind": "Assign O/R Int",
+   "inst_date": "6 1 88",
+   "file_date": "8 3 88",
+   "file_time": "",
+   "book": "300",
+   "page": "287",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Hunt, etal Roy L., managing Ptr.",
+   "grantor": "HOC, Ltd.",
+   "kind": "Cert of Cancellation of Limited Partnership",
+   "inst_date": "6 22 88",
+   "file_date": "9 26 88",
+   "file_time": "",
+   "book": "302",
+   "page": "38",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Huse, etal Eugene F.",
+   "grantor": "Tom Brown Inc.",
+   "kind": "Partial Assign",
+   "inst_date": "9 2 88",
+   "file_date": "12 9 88",
+   "file_time": "",
+   "book": "304",
+   "page": "262",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Huse, etal Eugene F.",
+   "grantor": "Tom Brown Inc",
+   "kind": "Partial Assign",
+   "inst_date": "12 1 88",
+   "file_date": "2 9 89",
+   "file_time": "",
+   "book": "305",
+   "page": "789",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Hursh, Mark Thomas",
+   "grantor": "Brenda Lou Hursh",
+   "kind": "Quit Claim Deed",
+   "inst_date": "4 4 89",
+   "file_date": "4 5 89",
+   "file_time": "",
+   "book": "307",
+   "page": "447",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Hursh, Mark Thomas",
+   "grantor": "Brenda Lou Hursh",
+   "kind": "Quit Claim Deed",
+   "inst_date": "4 4 89",
+   "file_date": "4 5 89",
+   "file_time": "",
+   "book": "307",
+   "page": "449",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Hutchinson, Brodie",
+   "grantor": "M-T Petroleum, Inc.",
+   "kind": "Assign",
+   "inst_date": "4 1 89",
+   "file_date": "4 12 89",
+   "file_time": "",
+   "book": "307",
+   "page": "695",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Huse, etal Eugene F.",
+   "grantor": "Tom Brown, Inc., etal",
+   "kind": "Corr. Partial Assign",
+   "inst_date": "9 2 88",
+   "file_date": "6 19 89",
+   "file_time": "",
+   "book": "309",
+   "page": "583",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Hunter, et al, Eddie Lue, Trustee",
+   "grantor": "JMW Resources, Inc.",
+   "kind": "Rem. of Trustee & Appt. of Sub Trustee",
+   "inst_date": "9 12 89",
+   "file_date": "9 12 89",
+   "file_time": "",
+   "book": "312",
+   "page": "37",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Hutchison, decd, Julia Frances Farnham",
+   "grantor": "In Re: Estate of",
+   "kind": "Authenticated Copy of Probate Proc.",
+   "inst_date": "6 13 89",
+   "file_date": "9 13 89",
+   "file_time": "",
+   "book": "312",
+   "page": "66",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Hunter, S. Chester",
+   "grantor": "NCNB Texas National Bank, Trustee, etal",
+   "kind": "Assign Conveyance & B.O.S.",
+   "inst_date": "10 17 89",
+   "file_date": "11 8 89",
+   "file_time": "",
+   "book": "314",
+   "page": "18",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Hursley, Frank M. Dec'd",
+   "grantor": "In Re: Estate of",
+   "kind": "Exemplified Copy of Probate",
+   "inst_date": "9 27 89",
+   "file_date": "1 11 90",
+   "file_time": "",
+   "book": "315",
+   "page": "616",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Hursley, Doris Berger Dec'd",
+   "grantor": "In Re: Estate of",
+   "kind": "Exemplified Copy of Probate",
+   "inst_date": "11 19 86",
+   "file_date": "1 11 90",
+   "file_time": "",
+   "book": "315",
+   "page": "631",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Huse, et al, Eugene F.",
+   "grantor": "Tom Brown Inc.",
+   "kind": "Partial Assign",
+   "inst_date": "11 1 89",
+   "file_date": "1 22 90",
+   "file_time": "",
+   "book": "316",
+   "page": "160",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Hursley, Doris Berger aka Doris B. Hursley & Doris Hursley",
+   "grantor": "Estate of",
+   "kind": "Exemp. Copy of Probate Proceedings",
+   "inst_date": "5 17 90",
+   "file_date": "1 4 90",
+   "file_time": "",
+   "book": "320",
+   "page": "317",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Huse, et al, Eugene F.",
+   "grantor": "Tom Brown, Inc.",
+   "kind": "Partial Assignment",
+   "inst_date": "6 1 90",
+   "file_date": "7 10 90",
+   "file_time": "",
+   "book": "321",
+   "page": "282",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Huse, Victor",
+   "grantor": "Wesley Robert Huse",
+   "kind": "General P/A",
+   "inst_date": "5 6 90",
+   "file_date": "7 11 90",
+   "file_time": "",
+   "book": "321",
+   "page": "317",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Huse, et al, Jerry",
+   "grantor": "Rhonda Huse Campbell",
+   "kind": "P/A",
+   "inst_date": "9 11 90",
+   "file_date": "7 11 90",
+   "file_time": "",
+   "book": "321",
+   "page": "320",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Huse, et al, Victor",
+   "grantor": "Rhonda Huse Campbell",
+   "kind": "P/A",
+   "inst_date": "9 11 90",
+   "file_date": "7 11 90",
+   "file_time": "",
+   "book": "321",
+   "page": "320",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Hursley, Frank M., Decd",
+   "grantor": "In Re: Est of",
+   "kind": "Exemplified Copy of Probate",
+   "inst_date": "9 21 90",
+   "file_date": "11 21 90",
+   "file_time": "",
+   "book": "324",
+   "page": "591",
+   "remarks": "Description: See Record"
+  }
+ ],
+ "notes": "Page 71 of Reverse General Index to Deeds, Martin County, Texas. Columns include Description of Land, No. of Acres; no time column. Some handwriting uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2427,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01KddbPYQE18uVbtxUsjXnaF"
+ },
+ "read": "2026-10-15 13:40"
+}

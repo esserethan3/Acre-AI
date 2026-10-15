@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 76,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Dean, John Henry, III",
+   "grantor": "Patricia Dean Boswell",
+   "kind": "Spec. W.D.",
+   "inst_date": "3 18 89",
+   "file_date": "3 28 89",
+   "file_time": "",
+   "book": "307",
+   "page": "85",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dean, Mrs Carrie Slaughter, Dec'd",
+   "grantor": "In Re: Est of",
+   "kind": "Probate Proceedings",
+   "inst_date": "3 10 89",
+   "file_date": "4 5 89",
+   "file_time": "",
+   "book": "301",
+   "page": "424",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Decker, et ux David W.",
+   "grantor": "B&B Cattle Co., etal",
+   "kind": "W.D.",
+   "inst_date": "3 1 89",
+   "file_date": "4 12 89",
+   "file_time": "",
+   "book": "307",
+   "page": "793",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Delgado, et ux Victor",
+   "grantor": "Samuel Gonzales aka Sam Gonzales",
+   "kind": "W.D.",
+   "inst_date": "6 27 89",
+   "file_date": "6 27 89",
+   "file_time": "",
+   "book": "310",
+   "page": "225",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dill, et ux, Tommy A.",
+   "grantor": "Grand Lodge Indep. Order of Odd Fellows of the State of Texas",
+   "kind": "W.D.",
+   "inst_date": "8 5 89",
+   "file_date": "8 30 89",
+   "file_time": "",
+   "book": "311",
+   "page": "435",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "DeAngelo, James R.",
+   "grantor": "Federal Deposit Insurance Corp",
+   "kind": "C/C P/A",
+   "inst_date": "2 8 90",
+   "file_date": "2 12 90",
+   "file_time": "",
+   "book": "316",
+   "page": "676",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "De La Rosa, Robert",
+   "grantor": "Mary Ann Pharris, et al",
+   "kind": "General W.D.",
+   "inst_date": "11 17 89",
+   "file_date": "2 26 90",
+   "file_time": "",
+   "book": "317",
+   "page": "400",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "De La Rosa, et ux, Robert",
+   "grantor": "Lacy Mashburn",
+   "kind": "Release of Lien",
+   "inst_date": "4 4 77",
+   "file_date": "2 26 90",
+   "file_time": "",
+   "book": "317",
+   "page": "405",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Deatherage, et al, Ronnie",
+   "grantor": "Ronnie Deatherage, et al",
+   "kind": "Lease Contract R-O-W",
+   "inst_date": "3 2 90",
+   "file_date": "3 12 90",
+   "file_time": "",
+   "book": "318",
+   "page": "71",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dickerson, et al, R. Carl, Trustee",
+   "grantor": "James S. Dickerson, agt, A-I-F",
+   "kind": "General W.D.",
+   "inst_date": "4 13 90",
+   "file_date": "4 26 90",
+   "file_time": "",
+   "book": "319",
+   "page": "383",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dickerson, et al, James S., Trustee",
+   "grantor": "James S. Dickerson, agt, A-I-F",
+   "kind": "General W.D.",
+   "inst_date": "4 13 90",
+   "file_date": "4 26 90",
+   "file_time": "",
+   "book": "319",
+   "page": "383",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dickerson, et al, Richard S., Trustee",
+   "grantor": "James S. Dickerson, agt, A-I-F",
+   "kind": "General W.D.",
+   "inst_date": "4 13 90",
+   "file_date": "4 26 90",
+   "file_time": "",
+   "book": "319",
+   "page": "383",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dean, et al, James H.",
+   "grantor": "Mesa Operating Ltd. Part., et al",
+   "kind": "Release",
+   "inst_date": "5 2 90",
+   "file_date": "5 15 90",
+   "file_time": "",
+   "book": "319",
+   "page": "743",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dickerson, Eddie Dean, Sr.",
+   "grantor": "Enid Dickerson",
+   "kind": "Power of Atty",
+   "inst_date": "6 23 90",
+   "file_date": "6 25 90",
+   "file_time": "",
+   "book": "320",
+   "page": "775",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dickenson, Eddie Dean",
+   "grantor": "Enid Dickenson",
+   "kind": "Revocation of Recorded P/A",
+   "inst_date": "8 9 90",
+   "file_date": "8 10 90",
+   "file_time": "",
+   "book": "322",
+   "page": "32",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dickenson, Billy Gene (Bill)",
+   "grantor": "K. Dickenson",
+   "kind": "Gen. Durable P/A",
+   "inst_date": "8 21 90",
+   "file_date": "8 21 90",
+   "file_time": "",
+   "book": "322",
+   "page": "173",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dickenson, et al, Billy Gene (Billy)",
+   "grantor": "Katie Enid Dickenson",
+   "kind": "Gen. Durable P/A",
+   "inst_date": "9 11 90",
+   "file_date": "9 11 90",
+   "file_time": "",
+   "book": "322",
+   "page": "523",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dickenson, et al, Delbert",
+   "grantor": "Katie Enid Dickenson",
+   "kind": "Gen. Durable P/A",
+   "inst_date": "9 11 90",
+   "file_date": "9 11 90",
+   "file_time": "",
+   "book": "322",
+   "page": "523",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Delgado, et ux, Victor L.",
+   "grantor": "Samuel Gonzales aka Sam Gonzales",
+   "kind": "W.D.",
+   "inst_date": "11 14 90",
+   "file_date": "11 16 90",
+   "file_time": "",
+   "book": "324",
+   "page": "466",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dillard, et al, Robert W., A-I-F",
+   "grantor": "J. David Armistead, et al",
+   "kind": "Assign.",
+   "inst_date": "6 20 90",
+   "file_date": "12 6 90",
+   "file_time": "",
+   "book": "325",
+   "page": "134",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dillard, et al, Robert W., A-I-F",
+   "grantor": "J. David Armistead, et al",
+   "kind": "Assign.",
+   "inst_date": "6 20 90",
+   "file_date": "12 17 90",
+   "file_time": "",
+   "book": "325",
+   "page": "392",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 65. Heading: Reverse General Index to Deeds - Martin County, Texas. Grantee surnames Dean to Dillard. Columns include Description of Land (all 'See Record') and No. of Acres (blank); no filing time column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5337,
+  "output_tokens": 2268,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01SEKp4EZDf5TMAGip4r7E25"
+ },
+ "read": "2026-10-15 13:40"
+}

@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 151,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "GAEA Services, Inc.",
+   "grantor": "Earl R. Bruno, Jr., etal",
+   "kind": "Conveyance Agreement",
+   "inst_date": "8 1 90",
+   "file_date": "8 9 90",
+   "file_time": "",
+   "book": "322",
+   "page": "19",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "GAEA Services, Inc.",
+   "grantor": "Earl R. Bruno, Jr., etal",
+   "kind": "Conveyance Agreement",
+   "inst_date": "8 1 90",
+   "file_date": "8 9 90",
+   "file_time": "",
+   "book": "322",
+   "page": "25",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Green Bay Packaging, Inc., etal",
+   "grantor": "Henry Holding Corp.",
+   "kind": "assign O&GL",
+   "inst_date": "9 12 90",
+   "file_date": "9 13 90",
+   "file_time": "",
+   "book": "322",
+   "page": "535",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Graham Royalty Ltd., Agent of AIF and managing General Partner, etal",
+   "grantor": "Prudential-Bache Energy Production Inc., etal",
+   "kind": "Deed assign etc.",
+   "inst_date": "11 1 90",
+   "file_date": "11 20 90",
+   "file_time": "",
+   "book": "324",
+   "page": "571",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Graham Royalty Ltd., Mgr. Gen. Partner, etal",
+   "grantor": "Prudential-Bache Energy Income Part. Partnership VP-20, etal",
+   "kind": "Deed assign etc.",
+   "inst_date": "11 1 90",
+   "file_date": "11 20 90",
+   "file_time": "",
+   "book": "324",
+   "page": "577",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Gemm Oil Company",
+   "grantor": "First City, Texas-Midland, N.A. (formerly First City National Bank of Midland)",
+   "kind": "Release of DT, Assignment Recitation",
+   "inst_date": "11 15 90",
+   "file_date": "11 27 90",
+   "file_time": "",
+   "book": "324",
+   "page": "663",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "George Tope Company, Inc.",
+   "grantor": "First City, Texas-Midland, N.A. (formerly First City Nat'l Bank of Midland)",
+   "kind": "Release of DT, Assignment Recitation",
+   "inst_date": "11 15 90",
+   "file_date": "11 27 90",
+   "file_time": "",
+   "book": "324",
+   "page": "665",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "George Tope Company, Inc.",
+   "grantor": "Gemm Oil Company",
+   "kind": "assign O&GL",
+   "inst_date": "11 1 90",
+   "file_date": "12 7 90",
+   "file_time": "",
+   "book": "325",
+   "page": "208",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 103, Reverse General Index to Deeds, Martin County, Texas. Surname/Given columns not split for these entries. The 'Description of Land' column holds 'See Record'; the acres column is blank. The rest of the page is empty.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5361,
+  "output_tokens": 998,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01KddbPYQE18uVbtxUsjXnaF"
+ },
+ "read": "2026-10-15 13:40"
+}

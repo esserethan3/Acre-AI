@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 301,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Pickett, Roy, Sub. Trustee",
+   "grantor": "american Savings & Loan asso. of Brazoria Co.",
+   "kind": "appoint Sub Trustee",
+   "inst_date": "2 22 89",
+   "file_date": "3 2 89",
+   "file_time": "",
+   "book": "306",
+   "page": "511",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "Pickett, et al, Roy, Sub. Trustee",
+   "grantor": "Associates Nat'l Mortgage (Corp.)",
+   "kind": "Removal of Sub Trustee & appoint Sub Trustee",
+   "inst_date": "5 15 89",
+   "file_date": "6 9 89",
+   "file_time": "",
+   "book": "309",
+   "page": "445",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "Pickett, et al, Roy, Sub. Trustee",
+   "grantor": "Charles B. Lewis",
+   "kind": "appoint Sub Trustee",
+   "inst_date": "11 13 89",
+   "file_date": "12 6 89",
+   "file_time": "",
+   "book": "314",
+   "page": "665",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "Pickett, et al, Roy",
+   "grantor": "Anadarko Petroleum Corp, dsl",
+   "kind": "Rel",
+   "inst_date": "8 3 90",
+   "file_date": "8 27 90",
+   "file_time": "",
+   "book": "322",
+   "page": "295",
+   "remarks": "Description of land: See Record"
+  }
+ ],
+ "notes": "Page 71, Reverse General Index to Deeds, Martin County, Texas. The second line (Pickett, Roy, Sub Trustee, et al; grantor Roy Pickett, Sub Trustee, et al; 5 2 89, filed 5 23 89, Book 309 Page 25) is struck through and marked 'Error', so it was omitted. The first line has a correction note about 'Charles A. Clayton' written between lines.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 629,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01NPJgvPbF67TnfW9inn5XG2"
+ },
+ "read": "2026-10-15 13:40"
+}

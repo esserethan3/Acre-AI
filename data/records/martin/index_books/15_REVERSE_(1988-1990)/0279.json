@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 279,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Nolen, et ux A.Z.",
+   "grantor": "Amoco Production Co., et al",
+   "kind": "Rel of Leases",
+   "inst_date": "4 5 88",
+   "file_date": "4 20 88",
+   "file_time": "",
+   "book": "296",
+   "page": "281",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Norton, et al, S. Howard",
+   "grantor": "Beach Exploration, Inc.",
+   "kind": "assign",
+   "inst_date": "6 11 87",
+   "file_date": "7 5 88",
+   "file_time": "",
+   "book": "299",
+   "page": "391",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Norton, et al, S. Howard",
+   "grantor": "Beach Exploration, Inc.",
+   "kind": "assign",
+   "inst_date": "6 11 87",
+   "file_date": "7 5 88",
+   "file_time": "",
+   "book": "299",
+   "page": "398",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Norton, et al, S. Howard",
+   "grantor": "Beach Exploration, Inc.",
+   "kind": "assign",
+   "inst_date": "6 11 87",
+   "file_date": "7 5 88",
+   "file_time": "",
+   "book": "299",
+   "page": "403",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Norton, et al, S. Howard",
+   "grantor": "Beach Exploration, Inc.",
+   "kind": "assign",
+   "inst_date": "6 11 87",
+   "file_date": "7 5 88",
+   "file_time": "",
+   "book": "299",
+   "page": "407",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Norton, et al, S. Howard",
+   "grantor": "Beach Exploration, Inc.",
+   "kind": "assign",
+   "inst_date": "6 11 87",
+   "file_date": "7 5 88",
+   "file_time": "",
+   "book": "299",
+   "page": "413",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Norton, et al, S. Howard",
+   "grantor": "Beach Exploration, Inc.",
+   "kind": "assign",
+   "inst_date": "6 11 87",
+   "file_date": "7 5 88",
+   "file_time": "",
+   "book": "299",
+   "page": "417",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Norton, et al, S. Howard",
+   "grantor": "Beach Exploration, Inc.",
+   "kind": "assign",
+   "inst_date": "6 11 87",
+   "file_date": "7 5 88",
+   "file_time": "",
+   "book": "299",
+   "page": "423",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nobles, et al, Joe E., Indiv",
+   "grantor": "Nobles Petroleum Co. Inc., et al",
+   "kind": "assign",
+   "inst_date": "5 1 88",
+   "file_date": "7 14 88",
+   "file_time": "",
+   "book": "299",
+   "page": "718",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nobles, et al, Frances Jean",
+   "grantor": "Mary Lou Wise, et al",
+   "kind": "Correction Agreement attached",
+   "inst_date": "",
+   "file_date": "10 12 88",
+   "file_time": "",
+   "book": "302",
+   "page": "259",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Northrup, Preston G. et al",
+   "grantor": "The Board of Trustees of Trinity Univ., Trustee, et al",
+   "kind": "Agree. to Extend Term of O.G.M.L.",
+   "inst_date": "10 26 88",
+   "file_date": "1 26 89",
+   "file_time": "",
+   "book": "305",
+   "page": "468",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Norton, et al, John R. II Living Trust",
+   "grantor": "Remuda Operating Co., et al",
+   "kind": "assign",
+   "inst_date": "1 1 89",
+   "file_date": "2 13 89",
+   "file_time": "",
+   "book": "305",
+   "page": "852",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Northern, Scot D.",
+   "grantor": "Petroleum Royalty Search, Inc.",
+   "kind": "Mineral & Royalty Deed",
+   "inst_date": "11 17 89",
+   "file_date": "11 20 89",
+   "file_time": "",
+   "book": "314",
+   "page": "379",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Northern, et al, Scot D., as Joint Tenants w/Rights of Survivorship",
+   "grantor": "A.F. Giebel Employees Pay Pool, et al",
+   "kind": "Assign of O.G.L.",
+   "inst_date": "2 1 90",
+   "file_date": "2 21 90",
+   "file_time": "",
+   "book": "317",
+   "page": "307",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nostrand, et al, Gerald H., Co-Trustee",
+   "grantor": "The First Natl Bank of Colorado Springs, et al",
+   "kind": "Distribution Deed",
+   "inst_date": "11 21 89",
+   "file_date": "3 7 90",
+   "file_time": "",
+   "book": "317",
+   "page": "739",
+   "remarks": "See Record; Under Spec. Acct # 06-10562-0"
+  },
+  {
+   "grantee": "Nostrand, et al, Dolores M. Share Trust",
+   "grantor": "The First Natl Bank of Colorado Springs, et al",
+   "kind": "Distribution Deed",
+   "inst_date": "11 21 89",
+   "file_date": "3 7 90",
+   "file_time": "",
+   "book": "317",
+   "page": "739",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Norton, Barbara L.",
+   "grantor": "J. H. Baldwin, Jr.",
+   "kind": "Partial Assign of Oil & Gas Lease",
+   "inst_date": "12 1 89",
+   "file_date": "3 9 90",
+   "file_time": "",
+   "book": "318",
+   "page": "32",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nostrand, et al, Gerald H., Co-Tr",
+   "grantor": "First Nat'l Bank of Colorado Springs, et al",
+   "kind": "Distribution Deed",
+   "inst_date": "11 21 89",
+   "file_date": "3 9 90",
+   "file_time": "",
+   "book": "318",
+   "page": "47",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nostrand Share Trust, et al, Dolores M.",
+   "grantor": "First Nat'l Bank of Colorado Springs, et al",
+   "kind": "Distribution Deed",
+   "inst_date": "11 21 89",
+   "file_date": "3 9 90",
+   "file_time": "",
+   "book": "318",
+   "page": "47",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nolan, et al, Lavelda",
+   "grantor": "Ray Webb, Ind. Exec., et al",
+   "kind": "Deed of Partial Distribution",
+   "inst_date": "7 3 90",
+   "file_date": "8 21 90",
+   "file_time": "",
+   "book": "322",
+   "page": "231",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 59. Heading: Reverse General Index to Deeds, Martin County, Texas. Columns include Description of Land (all 'See Record'), No. of Acres blank; no filing time column. Handwritten, some entries hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2207,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01NPJgvPbF67TnfW9inn5XG2"
+ },
+ "read": "2026-10-15 13:40"
+}

@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 120,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Fulton, etal Harold A, Trustee",
+   "grantor": "Harold A. Fulton, et ux",
+   "kind": "assign O&GL",
+   "inst_date": "4 4 88",
+   "file_date": "4 13 88",
+   "file_time": "",
+   "book": "295",
+   "page": "643",
+   "remarks": "W/A 2-25-88"
+  },
+  {
+   "grantee": "Fulton, etal Dorthy A, Trustee",
+   "grantor": "Harold A. Fulton, et ux",
+   "kind": "assign O&GL",
+   "inst_date": "4 4 88",
+   "file_date": "4 13 88",
+   "file_time": "",
+   "book": "295",
+   "page": "643",
+   "remarks": "W/A 2-25-88"
+  },
+  {
+   "grantee": "Fuller, et al, Tommy E.",
+   "grantor": "Federal Land Bank of Texas",
+   "kind": "Subord of Lien O&GL",
+   "inst_date": "5 12 88",
+   "file_date": "5 24 88",
+   "file_time": "",
+   "book": "297",
+   "page": "595",
+   "remarks": ""
+  },
+  {
+   "grantee": "Fuller, et al Odell",
+   "grantor": "Federal Land Bank of Texas",
+   "kind": "Subord of Lien O&GL",
+   "inst_date": "5 12 88",
+   "file_date": "5 24 88",
+   "file_time": "",
+   "book": "297",
+   "page": "595",
+   "remarks": ""
+  },
+  {
+   "grantee": "Fuller, etal Marcus W.",
+   "grantor": "Jeanne Hill Collin, etal",
+   "kind": "Stip",
+   "inst_date": "8 25 88",
+   "file_date": "9 26 88",
+   "file_time": "",
+   "book": "302",
+   "page": "3",
+   "remarks": ""
+  },
+  {
+   "grantee": "Fuller, etal Lawrence L.",
+   "grantor": "Jeanne Hill Collin, etal",
+   "kind": "Stip",
+   "inst_date": "8 25 88",
+   "file_date": "9 26 88",
+   "file_time": "",
+   "book": "302",
+   "page": "3",
+   "remarks": ""
+  },
+  {
+   "grantee": "Fuller, etal Thomas R.",
+   "grantor": "Lignum Oil Co.",
+   "kind": "Assign",
+   "inst_date": "9 1 86",
+   "file_date": "2 6 89",
+   "file_time": "",
+   "book": "305",
+   "page": "755",
+   "remarks": ""
+  },
+  {
+   "grantee": "Fulton, et ux Donald Henry II",
+   "grantor": "Coldwell Banker Reloc. Man. Ser., Inc., al",
+   "kind": "Warranty Deed",
+   "inst_date": "4 27 89",
+   "file_date": "5 4 89",
+   "file_time": "",
+   "book": "308",
+   "page": "409",
+   "remarks": ""
+  },
+  {
+   "grantee": "Fulton, Joe Kirk, et al",
+   "grantor": "H. L. Brown, et al",
+   "kind": "assign",
+   "inst_date": "5 1 89",
+   "file_date": "5 25 89",
+   "file_time": "",
+   "book": "309",
+   "page": "123",
+   "remarks": "Indiv. as Trustee"
+  },
+  {
+   "grantee": "Fulton, etal, K. H. & Evelyn",
+   "grantor": "H. L. Brown, et al",
+   "kind": "Assign",
+   "inst_date": "5 1 89",
+   "file_date": "5 25 89",
+   "file_time": "",
+   "book": "309",
+   "page": "123",
+   "remarks": "1975 Trust"
+  },
+  {
+   "grantee": "Fullinwider, Etal J. M.",
+   "grantor": "V. F. Petroleum Inc.",
+   "kind": "Partial assign O&GL",
+   "inst_date": "2 1 89",
+   "file_date": "1 4 89",
+   "file_time": "",
+   "book": "315",
+   "page": "389",
+   "remarks": ""
+  },
+  {
+   "grantee": "Fulbright, William E., Sub. Trtee.",
+   "grantor": "B.R. McMarries",
+   "kind": "appt. of Sub Trstee",
+   "inst_date": "8 7 90",
+   "file_date": "8 10 90",
+   "file_time": "",
+   "book": "322",
+   "page": "43",
+   "remarks": "In Re: Neil McMarries, et ux"
+  },
+  {
+   "grantee": "Fuller, et al, Jack 2, Trustee",
+   "grantor": "Jack 2. Fuller, Trustee, etal",
+   "kind": "assign O&GL",
+   "inst_date": "7 31 90",
+   "file_date": "9 4 90",
+   "file_time": "",
+   "book": "322",
+   "page": "391",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page 29, Reverse General Index to Deeds, Martin County, Texas. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1386,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01SEKp4EZDf5TMAGip4r7E25"
+ },
+ "read": "2026-10-15 13:40"
+}

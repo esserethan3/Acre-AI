@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 203,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Kelly, Marguerite",
+   "grantor": "Gregory A. Robinson, Exec, et al",
+   "kind": "Deed of Distribution",
+   "inst_date": "12 28 89",
+   "file_date": "8 3 90",
+   "file_time": "",
+   "book": "321",
+   "page": "733",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Keeble, et al, William Ritchie III",
+   "grantor": "Texas Commerce Bank-San Angelo, N.A., Indep. Admin., et al",
+   "kind": "Exec Deed of Distribution",
+   "inst_date": "6 25 90",
+   "file_date": "9 19 90",
+   "file_time": "",
+   "book": "322",
+   "page": "650",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Keeble, et al, Floyd Cummings Dodson",
+   "grantor": "Texas Commerce Bank-San Angelo, N.A., Indep. Admin., et al",
+   "kind": "Exec Deed of Distribution",
+   "inst_date": "6 25 90",
+   "file_date": "9 19 90",
+   "file_time": "",
+   "book": "322",
+   "page": "650",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kelly 1976 Family Trust, et al, The",
+   "grantor": "Adair Drilling Prog 1973, Ltd, et al",
+   "kind": "Convey & Assign",
+   "inst_date": "1 1 90",
+   "file_date": "10 9 90",
+   "file_time": "",
+   "book": "323",
+   "page": "483",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Keating III, et al, Raymond B., Trustee",
+   "grantor": "Raymond B. Keating, III, Trustee, et al",
+   "kind": "Assign O,G&M Interests",
+   "inst_date": "1 1 89",
+   "file_date": "11 12 90",
+   "file_time": "",
+   "book": "324",
+   "page": "375",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Reverse General Index to Deeds \u2014 Martin County, Texas; page number 87. Remaining lines blank. Handwritten entries; some words uncertain (e.g. 'Adair' and 'Exec' readings).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 679,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01D77ih8vNc5dad3Up4FPsga"
+ },
+ "read": "2026-10-15 13:40"
+}

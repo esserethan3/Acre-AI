@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 299,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Young Oil Corporation, et al",
+   "grantor": "Hallwood Energy Partners LP, et al",
+   "kind": "Assign, Convey & BOS",
+   "inst_date": "12 1 90",
+   "file_date": "1 31 91",
+   "file_time": "",
+   "book": "2",
+   "page": "171",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "Zeus Corp, et al",
+   "grantor": "Callen Oil Ventures, Inc, et al",
+   "kind": "Assign & Convey",
+   "inst_date": "10 1 88",
+   "file_date": "6 17 92",
+   "file_time": "",
+   "book": "19",
+   "page": "190",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "ZEUS Oil, Inc., et al",
+   "grantor": "Thomas M. Newsom, et al",
+   "kind": "Assign & BOS",
+   "inst_date": "7 1 92",
+   "file_date": "7 14 92",
+   "file_time": "",
+   "book": "20",
+   "page": "161",
+   "remarks": "Description of land: See Record"
+  },
+  {
+   "grantee": "ZEUS Oil, Inc. a Texas Corp.",
+   "grantor": "GAEA Services, Inc. a Tx. Corp. etal",
+   "kind": "Assign & BOS",
+   "inst_date": "7 1 92",
+   "file_date": "7 14 92",
+   "file_time": "",
+   "book": "20",
+   "page": "168",
+   "remarks": "Description of land: See Record"
+  }
+ ],
+ "notes": "Page 87 of the Reverse General Index to Official Public Records, Martin County, Texas (grantee index). Only the first four lines carry entries; the rest of the page is blank. The grantee is written in a single column, not split into surname and given name. The kind-of-instrument cell for the second line is hard to read, so it is a best guess. Several names are uncertain: Callen, Newsom.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 590,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_016tBUwm8oBHaZfeYoAPbZA7"
+ },
+ "read": "2026-10-15 13:40"
+}

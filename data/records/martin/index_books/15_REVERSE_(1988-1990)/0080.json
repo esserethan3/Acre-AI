@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 80,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Dodson, et al, D. R.",
+   "grantor": "Parker & Parsley Private Investment 87 GP, et al",
+   "kind": "Part Assign O&GL",
+   "inst_date": "2 21 90",
+   "file_date": "3 13 90",
+   "file_time": "",
+   "book": "318",
+   "page": "116",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dodson, et al, D. R.",
+   "grantor": "Parker & Parsley Petroleum Co.",
+   "kind": "Part Assign O&GL",
+   "inst_date": "12 1 89",
+   "file_date": "3 26 90",
+   "file_time": "",
+   "book": "318",
+   "page": "481",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dodson, et al, D. R.",
+   "grantor": "Parker & Parsley Petroleum Co, et al",
+   "kind": "Corr. Part. Assign O&GL",
+   "inst_date": "3 20 87",
+   "file_date": "7 2 90",
+   "file_time": "",
+   "book": "321",
+   "page": "157",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Doggett, Verla R. & James R.",
+   "grantor": "Evergreen Cemetery Association",
+   "kind": "W.D.",
+   "inst_date": "6 28 90",
+   "file_date": "7 9 90",
+   "file_time": "",
+   "book": "321",
+   "page": "277",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dodson, et ux, D. R.",
+   "grantor": "S&P Holdings, Inc, et al",
+   "kind": "Corr. Cross Assgn. O&G X",
+   "inst_date": "1 1 90",
+   "file_date": "8 3 90",
+   "file_time": "",
+   "book": "321",
+   "page": "717",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dodson, deceased, Lera, UWO dated 10-29-71, et al",
+   "grantor": "Floyd C. Dodson, Jr.",
+   "kind": "Special W.D.",
+   "inst_date": "7 31 90",
+   "file_date": "9 19 90",
+   "file_time": "",
+   "book": "322",
+   "page": "646",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dodson, deceased, Lera, UWO dated 10-29-71, et al",
+   "grantor": "Dwain F. Dodson",
+   "kind": "Special W.D.",
+   "inst_date": "6 30 90",
+   "file_date": "9 19 90",
+   "file_time": "",
+   "book": "322",
+   "page": "647",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dodson, deceased, Lera, UWO dated 10-29-71, et al",
+   "grantor": "Floyd Cummings Dodson Kuhle",
+   "kind": "Special W.D.",
+   "inst_date": "6 30 90",
+   "file_date": "9 19 90",
+   "file_time": "",
+   "book": "322",
+   "page": "648",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dodson, deceased, Lera, UWO dated 10-29-71, et al",
+   "grantor": "William Ritchie Kuhle, III",
+   "kind": "Special W.D.",
+   "inst_date": "6 30 90",
+   "file_date": "9 19 90",
+   "file_time": "",
+   "book": "322",
+   "page": "649",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dodson, et al, Floyd C.",
+   "grantor": "Texas Commerce Bank-San Angelo, N.A. Indep. Admin., et al",
+   "kind": "Gen Deed of Distribution",
+   "inst_date": "6 25 90",
+   "file_date": "9 19 90",
+   "file_time": "",
+   "book": "322",
+   "page": "650",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dodson, et al, Dwain F.",
+   "grantor": "Texas Commerce Bank-San Angelo, N.A. Indep. Admin., et al",
+   "kind": "Gen Deed of Distribution",
+   "inst_date": "6 25 90",
+   "file_date": "9 19 90",
+   "file_time": "",
+   "book": "322",
+   "page": "650",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Doggett, et ux, Richard",
+   "grantor": "Anna Lou Robinson, et al",
+   "kind": "W.D.",
+   "inst_date": "12 3 90",
+   "file_date": "12 7 90",
+   "file_time": "",
+   "book": "325",
+   "page": "159",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Deeds - Martin County, Texas. Page number 69 at top right. The Description of Land column reads 'See Record' on every line; acres column blank. No filing time column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1422,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01SEKp4EZDf5TMAGip4r7E25"
+ },
+ "read": "2026-10-15 13:40"
+}

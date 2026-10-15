@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 74,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Davis, William W., Deceased",
+   "grantor": "In Re: Est of",
+   "kind": "Probate Proceeding",
+   "inst_date": "4 2 90",
+   "file_date": "4 12 90",
+   "file_time": "",
+   "book": "319",
+   "page": "115",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Davis, et vir, Dorothy Hale",
+   "grantor": "Farm Credit Bank of Texas fka Federal Land Bank of Texas",
+   "kind": "Release of Lien",
+   "inst_date": "7 26 89",
+   "file_date": "6 11 90",
+   "file_time": "",
+   "book": "320",
+   "page": "504",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Davis, Bill R.",
+   "grantor": "John Davis, et ux",
+   "kind": "non Participating Royalty Deed",
+   "inst_date": "7 31 90",
+   "file_date": "8 24 90",
+   "file_time": "",
+   "book": "322",
+   "page": "291",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Davidson, et al, Mike",
+   "grantor": "Anadarko Petroleum Corp, et al",
+   "kind": "Rel",
+   "inst_date": "8 3 90",
+   "file_date": "8 27 90",
+   "file_time": "",
+   "book": "322",
+   "page": "295",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Davis, et al, George Edward",
+   "grantor": "RK Petroleum Corp",
+   "kind": "Assign Int O+G L",
+   "inst_date": "8 15 90",
+   "file_date": "8 27 90",
+   "file_time": "",
+   "book": "322",
+   "page": "302",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Davison, et al, Leland Donald, co-trustee",
+   "grantor": "Sun Operating Limited Partnership, et al",
+   "kind": "Release of Non Producing O.G.&M.L.",
+   "inst_date": "8 27 90",
+   "file_date": "9 5 90",
+   "file_time": "",
+   "book": "322",
+   "page": "403",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Davison, et al, u/w/o Allie Gayle, dec'd",
+   "grantor": "Sun Operating Limited Partnership, et al",
+   "kind": "Release of Non Producing O.G.&M.L.",
+   "inst_date": "8 27 90",
+   "file_date": "9 5 90",
+   "file_time": "",
+   "book": "322",
+   "page": "403",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Day, et al, Phillip J., Sub. Trustee",
+   "grantor": "Bluebonnet Savings Bank, FSB, a federal savings bank",
+   "kind": "Removal of Trustee & Appt Sub. Trustee",
+   "inst_date": "9 6 90",
+   "file_date": "9 10 90",
+   "file_time": "",
+   "book": "322",
+   "page": "507",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Davidson, Scott",
+   "grantor": "David W. Davidson",
+   "kind": "Mineral Deed",
+   "inst_date": "10 3 90",
+   "file_date": "10 3 90",
+   "file_time": "",
+   "book": "323",
+   "page": "341",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Davis, et al, Bernice",
+   "grantor": "Bernice Davis, et al",
+   "kind": "Farm Lease",
+   "inst_date": "12 21 90",
+   "file_date": "12 31 90",
+   "file_time": "",
+   "book": "325",
+   "page": "765",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 63 at top left. Heading: Reverse General Index to Deeds \u2014 Martin County, Texas. Entries are for grantee surnames Davis/Davidson/Davison/Day. The 'Description of Land' column holds 'See Record' on every row, which is placed in remarks. The No. of Acres column is blank. The rest of the page is empty.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5337,
+  "output_tokens": 1197,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01SEKp4EZDf5TMAGip4r7E25"
+ },
+ "read": "2026-10-15 13:40"
+}

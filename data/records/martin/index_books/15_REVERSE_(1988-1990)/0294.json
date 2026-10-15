@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 294,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Page, Paul",
+   "grantor": "George Gibson, etal",
+   "kind": "Partial assign. O&G L.",
+   "inst_date": "2 1 88",
+   "file_date": "2 22 88",
+   "file_time": "",
+   "book": "294",
+   "page": "155",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Page, etal Sandra",
+   "grantor": "Robert E. Landreth",
+   "kind": "assign O/R Int",
+   "inst_date": "1 1 88",
+   "file_date": "5 11 88",
+   "file_time": "",
+   "book": "297",
+   "page": "105",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Page, Paul",
+   "grantor": "Enron Oil & Gas Co. Successor, etal",
+   "kind": "Partial assign O&G L.",
+   "inst_date": "5 12 88",
+   "file_date": "5 24 88",
+   "file_time": "",
+   "book": "297",
+   "page": "607",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Page, Paul",
+   "grantor": "Enron Oil & Gas Corp. Successor, etal",
+   "kind": "Partial assign O&G L.",
+   "inst_date": "5 12 88",
+   "file_date": "5 24 88",
+   "file_time": "",
+   "book": "297",
+   "page": "611",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Page, Paul",
+   "grantor": "Union Texas Petroleum Corp",
+   "kind": "Partial assign O&G L.",
+   "inst_date": "4 18 88",
+   "file_date": "5 24 88",
+   "file_time": "",
+   "book": "297",
+   "page": "615",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Page, Paul",
+   "grantor": "Union Texas Petroleum Corp",
+   "kind": "Partial assign O&G L.",
+   "inst_date": "4 18 88",
+   "file_date": "5 24 88",
+   "file_time": "",
+   "book": "297",
+   "page": "619",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Page, et al, Sandra",
+   "grantor": "Arnold Sikes",
+   "kind": "assign",
+   "inst_date": "9 19 89",
+   "file_date": "9 25 89",
+   "file_time": "",
+   "book": "312",
+   "page": "342",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pace, John J.",
+   "grantor": "Federal Deposit Insurance Corp",
+   "kind": "C/C P/A",
+   "inst_date": "2 7 90",
+   "file_date": "2 12 90",
+   "file_time": "",
+   "book": "316",
+   "page": "688",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Page, Paul",
+   "grantor": "Sierra Nevada Oil Co., etal",
+   "kind": "Assign & B.O.S.",
+   "inst_date": "1 1 90",
+   "file_date": "2 15 90",
+   "file_time": "",
+   "book": "317",
+   "page": "29",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Palma, Guido L., Dec'd",
+   "grantor": "In Re: Estate of",
+   "kind": "Cert. Exemplified Copy Probate",
+   "inst_date": "3 14 90",
+   "file_date": "4 27 90",
+   "file_time": "",
+   "book": "319",
+   "page": "391",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Page, Dennis",
+   "grantor": "Brady Gaskins, Trustee, et al",
+   "kind": "Distribution Deed",
+   "inst_date": "2 19 90",
+   "file_date": "5 30 90",
+   "file_time": "",
+   "book": "320",
+   "page": "191",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Padilla, etal, Richard",
+   "grantor": "Richard Padilla, etal",
+   "kind": "MML",
+   "inst_date": "6 12 90",
+   "file_date": "6 14 90",
+   "file_time": "",
+   "book": "MML 10",
+   "page": "249",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Palma, etal, Ellen, Exec.",
+   "grantor": "Ellen H. Palma, Exec., etal",
+   "kind": "Assign",
+   "inst_date": "8 1 90",
+   "file_date": "9 20 90",
+   "file_time": "",
+   "book": "322",
+   "page": "711",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Palma, etal Est. of Guido L., Dec'd",
+   "grantor": "Ellen H. Palma, Exec., etal",
+   "kind": "Assign",
+   "inst_date": "8 1 90",
+   "file_date": "9 20 90",
+   "file_time": "",
+   "book": "322",
+   "page": "711",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Palma, et al, Ellen H. F/B/O",
+   "grantor": "Ellen H. Palma, Exec, etal",
+   "kind": "Assign",
+   "inst_date": "8 1 90",
+   "file_date": "10 1 90",
+   "file_time": "",
+   "book": "323",
+   "page": "192",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Palma, et al, Est. of Guido P, Dec'd",
+   "grantor": "Ellen H. Palma, Exec, etal",
+   "kind": "Assign",
+   "inst_date": "8 1 90",
+   "file_date": "10 1 90",
+   "file_time": "",
+   "book": "323",
+   "page": "192",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 67, Reverse General Index to Deeds, Martin County, Texas. Two struck-through lines marked Error omitted: Parker, et al Richard / MGF Oil Corp (4 20 89, book 308 p 403) and Pace, Billie Jackel? / Robert E. Duke (12 1 89, book 316 p 438).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1720,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01NPJgvPbF67TnfW9inn5XG2"
+ },
+ "read": "2026-10-15 13:40"
+}

@@ -1,0 +1,208 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 113,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Ferguson, et al, Robert Earl",
+   "grantor": "James W. Owens, et al",
+   "kind": "Assign of Mineral Int",
+   "inst_date": "12 8 87",
+   "file_date": "1 2 88",
+   "file_time": "",
+   "book": "292",
+   "page": "440",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Fitzpatrick, et al, Jame M. III",
+   "grantor": "Trafalgar House Oil & Gas Inc.",
+   "kind": "Assign O/R Int.",
+   "inst_date": "3 12 88",
+   "file_date": "7 27 88",
+   "file_time": "",
+   "book": "300",
+   "page": "159",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Ferguson, et al, Glenn C., Trustee under Inter-vivos Trust dated July 27, 1973, Etc.",
+   "grantor": "Ferguson & Bosworth, et al",
+   "kind": "Assign O/R Int",
+   "inst_date": "5 1 88",
+   "file_date": "1 30 89",
+   "file_time": "",
+   "book": "305",
+   "page": "522",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Findley (decd), Tommie",
+   "grantor": "Estate of",
+   "kind": "C/C Probate Proceedings",
+   "inst_date": "4 17 89",
+   "file_date": "5 25 89",
+   "file_time": "",
+   "book": "309",
+   "page": "114",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Fischman, Bernard D., et al, Trustee FBO Ernest Bruss Lipper U/AD 12-10-48",
+   "grantor": "Martin D. Bruss, et al",
+   "kind": "Assign & Conveyance, etc",
+   "inst_date": "1 1 89",
+   "file_date": "7 24 89",
+   "file_time": "",
+   "book": "310",
+   "page": "549",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Findley, Tommie, Decd",
+   "grantor": "In Re: Est. of",
+   "kind": "C/C Probate Proceedings",
+   "inst_date": "9 19 89",
+   "file_date": "9 22 89",
+   "file_time": "",
+   "book": "312",
+   "page": "319",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Ferls, Joseph J.",
+   "grantor": "Federal Deposit Insurance Corp",
+   "kind": "C/C P/A",
+   "inst_date": "2 8 90",
+   "file_date": "2 12 90",
+   "file_time": "",
+   "book": "316",
+   "page": "679",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Fitz-Gerald, et al, Gerald Jr.",
+   "grantor": "Union Texas Petroleum Corp",
+   "kind": "Release O,G&L",
+   "inst_date": "2 28 90",
+   "file_date": "3 5 90",
+   "file_time": "",
+   "book": "317",
+   "page": "631",
+   "remarks": "Description: See Record; added: Indiv & Indep Exec"
+  },
+  {
+   "grantee": "Fitz Gerald, et al, Gerald, Estate of",
+   "grantor": "Union Texas Petroleum Corp",
+   "kind": "Release O,G&L",
+   "inst_date": "2 28 90",
+   "file_date": "3 5 90",
+   "file_time": "",
+   "book": "317",
+   "page": "631",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Fitz-Gerald, et al, Elizabeth E., Estate of",
+   "grantor": "Union Texas Petroleum Corp",
+   "kind": "Release of O,G&L",
+   "inst_date": "2 28 90",
+   "file_date": "3 5 90",
+   "file_time": "",
+   "book": "317",
+   "page": "631",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Ferrell, et al, Rosemary",
+   "grantor": "Rosemary Ferrell, et al",
+   "kind": "Statement of Clarification",
+   "inst_date": "6 20 84",
+   "file_date": "4 25 90",
+   "file_time": "",
+   "book": "319",
+   "page": "369",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Fitz-gerald, Jr., Gerald",
+   "grantor": "Robert Dickson, A.I.F., et al",
+   "kind": "Release of O,G&ML",
+   "inst_date": "4 12 90",
+   "file_date": "5 24 90",
+   "file_time": "",
+   "book": "320",
+   "page": "130",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Fink, et al, Darrell M.",
+   "grantor": "C.T. Carden",
+   "kind": "Assign of Undivided Int in Pay. Sur.",
+   "inst_date": "6 20 90",
+   "file_date": "7 2 90",
+   "file_time": "",
+   "book": "321",
+   "page": "162",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Fisher, et al, Allen M",
+   "grantor": "Evergreen Cemetery Assoc.",
+   "kind": "W.D.",
+   "inst_date": "6 28 90",
+   "file_date": "7 26 90",
+   "file_time": "",
+   "book": "321",
+   "page": "653",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Fisher, et al, Sue",
+   "grantor": "Evergreen Cemetery Assoc.",
+   "kind": "W.D.",
+   "inst_date": "6 28 90",
+   "file_date": "7 26 90",
+   "file_time": "",
+   "book": "321",
+   "page": "653",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Fisher, Frances Sue",
+   "grantor": "Allen M. Fisher, D.O.",
+   "kind": "Gen. Durable P/A",
+   "inst_date": "8 22 90",
+   "file_date": "8 23 90",
+   "file_time": "",
+   "book": "322",
+   "page": "241",
+   "remarks": "Description: See Record"
+  },
+  {
+   "grantee": "Fisher, Allen Michael",
+   "grantor": "Frances Sue Fisher",
+   "kind": "Gen. Durable P/A",
+   "inst_date": "8 24 90",
+   "file_date": "8 24 90",
+   "file_time": "",
+   "book": "322",
+   "page": "293",
+   "remarks": "Description: See Record"
+  }
+ ],
+ "notes": "Page 19, Reverse General Index to Deeds, Martin County, Texas. Two lines for Fitts, Ethel Rose (grantor Robert T. Duke; O+G L, 4 19 84 and Ratif. R.D.O., 4 20 84, filed 6 2 89) are struck through and marked Error, so omitted. Land description column reads See Record on each entry.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5337,
+  "output_tokens": 2033,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01SEKp4EZDf5TMAGip4r7E25"
+ },
+ "read": "2026-10-15 13:40"
+}

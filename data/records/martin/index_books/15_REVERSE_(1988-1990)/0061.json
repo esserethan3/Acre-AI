@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 61,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Crump, E. Lea",
+   "grantor": "Crump Petroleum Corp.",
+   "kind": "Assign Bill of Sale",
+   "inst_date": "3 1 88",
+   "file_date": "4 8 88",
+   "file_time": "",
+   "book": "295",
+   "page": "463",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Crouch, et al, J. H. Jr.",
+   "grantor": "Ace Energy Co. et al",
+   "kind": "Partial Rel O&G L",
+   "inst_date": "2 16 88",
+   "file_date": "5 3 88",
+   "file_time": "",
+   "book": "296",
+   "page": "627",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cross, et vir, Kela P.",
+   "grantor": "Jesus Salas Garza, et ux",
+   "kind": "WD",
+   "inst_date": "6 20 88",
+   "file_date": "7 21 88",
+   "file_time": "",
+   "book": "300",
+   "page": "73",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Crosthwaite, et ux, Paul",
+   "grantor": "Melvin Daniel McKinney",
+   "kind": "General WD",
+   "inst_date": "8 17 88",
+   "file_date": "8 18 88",
+   "file_time": "",
+   "book": "301",
+   "page": "68",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Crocker, William B., III",
+   "grantor": "Nettie Millhollen Trust Est Educational",
+   "kind": "Rel",
+   "inst_date": "9 23 88",
+   "file_date": "9 23 88",
+   "file_time": "",
+   "book": "302",
+   "page": "1",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Crump, E. Lea",
+   "grantor": "Marcum Drilling Co.",
+   "kind": "Assign of O&G Intr.",
+   "inst_date": "10 1 88",
+   "file_date": "10 5 89",
+   "file_time": "",
+   "book": "312",
+   "page": "587",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Crow, et ux, Woody W.",
+   "grantor": "Tommy Rex Merrill McEwen, et al",
+   "kind": "W.D.",
+   "inst_date": "10 11 89",
+   "file_date": "10 18 89",
+   "file_time": "",
+   "book": "313",
+   "page": "85",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Crow, et ux, Woody W.",
+   "grantor": "Wiley Keith Carr, et ux",
+   "kind": "W.D.",
+   "inst_date": "4 12 90",
+   "file_date": "5 3 90",
+   "file_time": "",
+   "book": "319",
+   "page": "599",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Crudup, decd, Edward W.",
+   "grantor": "In Re: Estate of",
+   "kind": "C/c Wills Acct & Affid",
+   "inst_date": "4 30 90",
+   "file_date": "5 22 90",
+   "file_time": "",
+   "book": "320",
+   "page": "55",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Crossdale, et al, Rick",
+   "grantor": "Edith Young Smith",
+   "kind": "Mineral Deed",
+   "inst_date": "6 20 90",
+   "file_date": "7 25 90",
+   "file_time": "",
+   "book": "321",
+   "page": "645",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Crossdale, Rick",
+   "grantor": "E. L. Kent",
+   "kind": "Mineral Deed",
+   "inst_date": "6 12 90",
+   "file_date": "8 6 90",
+   "file_time": "",
+   "book": "321",
+   "page": "743",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Collison, Lee B.",
+   "grantor": "Joyce Beth Gregory",
+   "kind": "Special W.D.",
+   "inst_date": "8 2 90",
+   "file_date": "8 9 90",
+   "file_time": "",
+   "book": "321",
+   "page": "765",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Crossdale, Rick",
+   "grantor": "Edith Young Smith Indiv & Indep. Exec, et al",
+   "kind": "Corrected Deed",
+   "inst_date": "12 19 90",
+   "file_date": "12 31 90",
+   "file_time": "",
+   "book": "325",
+   "page": "795",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 57, Reverse General Index to Deeds, Martin County, Texas. Grantee surname/given name are combined in one column. Faint partial line after the last entry is illegible and omitted. Remarks column holds 'See Record' (Description of land column).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 1385,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011WXiKSFWdXKA3upAPCL9Ww"
+ },
+ "read": "2026-10-15 13:40"
+}

@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 237,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Runge, Jr., etal, Carl",
+   "grantor": "Conoco Inc., etal",
+   "kind": "Release & Quitclaim of O&G L",
+   "inst_date": "1 14 91",
+   "file_date": "2 6 91",
+   "file_time": "",
+   "book": "2",
+   "page": "329",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Runge, etal, Thomas M (Dr.)",
+   "grantor": "Conoco Inc., etal",
+   "kind": "Release & Quitclaim of O&G L",
+   "inst_date": "1 14 91",
+   "file_date": "2 6 91",
+   "file_time": "",
+   "book": "2",
+   "page": "329",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Runge, Deceased, Carl R.",
+   "grantor": "In Re: Estate of",
+   "kind": "c/c Probate Proceeding",
+   "inst_date": "5 21 91",
+   "file_date": "5 23 91",
+   "file_time": "",
+   "book": "6",
+   "page": "317",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ruthl, et ux, Dale G.",
+   "grantor": "Fireman's Fund Mortgage Corp, fka Manufacturers Hanover Mortgage Corp",
+   "kind": "Deed of Release",
+   "inst_date": "10 5 91",
+   "file_date": "10 15 91",
+   "file_time": "",
+   "book": "11",
+   "page": "31",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "RFM Mineral Trust, etal",
+   "grantor": "Roy Franklin Morgan Jr., etal",
+   "kind": "Spcl W.D.",
+   "inst_date": "5 14 91",
+   "file_date": "10 25 91",
+   "file_time": "",
+   "book": "12",
+   "page": "283",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rutledge, Shirilla",
+   "grantor": "Jon Rutledge",
+   "kind": "P/A",
+   "inst_date": "2 19 92",
+   "file_date": "2 21 92",
+   "file_time": "",
+   "book": "15",
+   "page": "62",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rutledge, Jon",
+   "grantor": "Shirilla Rutledge",
+   "kind": "P/A",
+   "inst_date": "2 19 92",
+   "file_date": "2 21 92",
+   "file_time": "",
+   "book": "15",
+   "page": "63",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rutledge, Jon",
+   "grantor": "O. I. Madison, Sr., etal",
+   "kind": "Farm Lease",
+   "inst_date": "8 18 92",
+   "file_date": "8 18 92",
+   "file_time": "",
+   "book": "21",
+   "page": "41",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rutledge, Jon",
+   "grantor": "William J. Madison, etal",
+   "kind": "Farm Lease",
+   "inst_date": "8 18 92",
+   "file_date": "8 18 92",
+   "file_time": "",
+   "book": "21",
+   "page": "42",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Russo, etal, Elizabeth Keiz",
+   "grantor": "Luther S. Keiz",
+   "kind": "Convey.",
+   "inst_date": "7 23 92",
+   "file_date": "8 19 92",
+   "file_time": "",
+   "book": "21",
+   "page": "111",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Reverse General Index to Official Public Records, Martin County, Texas; page number 97. Columns include Description of Land, No. of Acres; the 'See Record' text is in the description column. Rest of page blank. Some handwriting is hard to read.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5377,
+  "output_tokens": 1115,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01ChTjxJwbdgwYR6toBupuBe"
+ },
+ "read": "2026-10-15 13:40"
+}

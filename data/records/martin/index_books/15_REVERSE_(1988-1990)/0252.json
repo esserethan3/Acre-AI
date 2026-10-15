@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 252,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "McKinney, Melvin Daniel",
+   "grantor": "Frances T. Hale, etal",
+   "kind": "Deed",
+   "inst_date": "7 15 88",
+   "file_date": "8 15 88",
+   "file_time": "",
+   "book": "300",
+   "page": "568",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McHargue Family Trust, et al The",
+   "grantor": "James Paul McHargue, et ux",
+   "kind": "Trust Deed",
+   "inst_date": "10 27 88",
+   "file_date": "10 31 88",
+   "file_time": "",
+   "book": "303",
+   "page": "64",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McHargue, etal, James Paul, Trustee",
+   "grantor": "James Paul McHargue, et ux",
+   "kind": "Trust Deed",
+   "inst_date": "10 27 88",
+   "file_date": "10 31 88",
+   "file_time": "",
+   "book": "303",
+   "page": "64",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McHargue, etal, James Paul, Jr., Trustee",
+   "grantor": "James Paul McHargue, et ux",
+   "kind": "Trust Deed",
+   "inst_date": "10 27 88",
+   "file_date": "10 31 88",
+   "file_time": "",
+   "book": "303",
+   "page": "64",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McKnight, etal, Joan",
+   "grantor": "Saddler Bridges Co-Trustee, etal",
+   "kind": "Deed & Dist Resignation",
+   "inst_date": "2 6 89",
+   "file_date": "4 17 89",
+   "file_time": "",
+   "book": "308",
+   "page": "57",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McKashle, decd, M.",
+   "grantor": "In Re: Estate of",
+   "kind": "C/C Probate Proceedings",
+   "inst_date": "6 11 90",
+   "file_date": "7 13 90",
+   "file_time": "",
+   "book": "321",
+   "page": "335",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McKashle, decd, M.",
+   "grantor": "In Re: Estate of",
+   "kind": "C/C Judge's Probate Docket",
+   "inst_date": "6 11 90",
+   "file_date": "7 13 90",
+   "file_time": "",
+   "book": "321",
+   "page": "356",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McKashle, Decd, Vergie",
+   "grantor": "In Re: Estate of",
+   "kind": "C/C Probate Proceedings",
+   "inst_date": "6 11 90",
+   "file_date": "7 13 90",
+   "file_time": "",
+   "book": "321",
+   "page": "359",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McKashle, Decd, Vergie",
+   "grantor": "In Re: Estate of",
+   "kind": "C/C Judge's Prob. Docket",
+   "inst_date": "6 11 90",
+   "file_date": "7 13 90",
+   "file_time": "",
+   "book": "321",
+   "page": "385",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McLarty, et al, John",
+   "grantor": "Stephen S. Durish, Receiver, et al",
+   "kind": "Release of Lien",
+   "inst_date": "8 24 90",
+   "file_date": "11 13 90",
+   "file_time": "",
+   "book": "324",
+   "page": "427",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McLarty, et al, Marvin B.",
+   "grantor": "Stephen S. Durish, Receiver, et al",
+   "kind": "Release of Lien",
+   "inst_date": "8 24 90",
+   "file_date": "11 13 90",
+   "file_time": "",
+   "book": "324",
+   "page": "427",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 35. Heading: Reverse General Index to Deeds \u2014 Martin County, Texas. Columns include Description of Land (all 'See Record') and No. of Acres (blank); no time column. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5337,
+  "output_tokens": 1204,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01D77ih8vNc5dad3Up4FPsga"
+ },
+ "read": "2026-10-15 13:40"
+}

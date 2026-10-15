@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 162,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Hefley, et al, Roy",
+   "grantor": "Marguerite Kelly",
+   "kind": "Q-C Deed",
+   "inst_date": "7 31 90",
+   "file_date": "8 3 90",
+   "file_time": "",
+   "book": "321",
+   "page": "736",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hefley, et al, Barbara Jean",
+   "grantor": "Marguerite Kelly",
+   "kind": "Q.C. Deed",
+   "inst_date": "7 31 90",
+   "file_date": "8 3 90",
+   "file_time": "",
+   "book": "321",
+   "page": "736",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hill, et al, Douglas L.",
+   "grantor": "Douglas L. Hill, et al",
+   "kind": "Assign O&L",
+   "inst_date": "5 31 90",
+   "file_date": "8 13 90",
+   "file_time": "",
+   "book": "322",
+   "page": "61",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hill, John H.",
+   "grantor": "Mark E. Strawbridge",
+   "kind": "Assign O&L",
+   "inst_date": "6 2 90",
+   "file_date": "8 29 90",
+   "file_time": "",
+   "book": "322",
+   "page": "351",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hillman, et al, Charlsa Ann Gregory",
+   "grantor": "Roca Resource Company, et al",
+   "kind": "Stipulation of Interest",
+   "inst_date": "7 16 90",
+   "file_date": "9 13 90",
+   "file_time": "",
+   "book": "322",
+   "page": "569",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hillman, et al, John M., Partner",
+   "grantor": "Roca Resource Company, et al",
+   "kind": "Stipulation of Interest",
+   "inst_date": "7 16 90",
+   "file_date": "9 13 90",
+   "file_time": "",
+   "book": "322",
+   "page": "569",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Hillman, et al, Doug R., Partner",
+   "grantor": "Roca Resource Company, et al",
+   "kind": "Stipulation of Interest",
+   "inst_date": "7 16 90",
+   "file_date": "9 13 90",
+   "file_time": "",
+   "book": "322",
+   "page": "569",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "High, Charley Clayton",
+   "grantor": "Patricia Ann High",
+   "kind": "W.D.",
+   "inst_date": "12 8 89",
+   "file_date": "9 27 90",
+   "file_time": "",
+   "book": "323",
+   "page": "167",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 59 at top right. Heading: Reverse General Index to Deeds - Martin County, Texas. Remaining lines blank. The 'Description of Land' column contains 'See Record' for each entry; it is placed in remarks. Kind of instrument for the Hill entries is hard to read (Assign O&L / 'Assign 0&L' guess).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 922,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01KddbPYQE18uVbtxUsjXnaF"
+ },
+ "read": "2026-10-15 13:40"
+}

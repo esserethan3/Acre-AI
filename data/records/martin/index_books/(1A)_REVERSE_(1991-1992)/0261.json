@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 261,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Stanton National Bank",
+   "grantor": "Don W. Eggleston, et ux",
+   "kind": "DT",
+   "inst_date": "12 4 92",
+   "file_date": "12 8 92",
+   "file_time": "",
+   "book": "24",
+   "page": "151",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "SMG Real Properties, Inc, etal",
+   "grantor": "Parker & Parsley Development Co, etal",
+   "kind": "Part. Rel. of O&GL",
+   "inst_date": "9 30 92",
+   "file_date": "12 11 92",
+   "file_time": "",
+   "book": "24",
+   "page": "316",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sparco Producing, Inc.",
+   "grantor": "Pauline W. Rudy",
+   "kind": "Assign",
+   "inst_date": "11 1 92",
+   "file_date": "12 15 92",
+   "file_time": "",
+   "book": "24",
+   "page": "358",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Southwest Royalties, Inc.",
+   "grantor": "NationsBank of Texas, N.A.",
+   "kind": "Partial Rel. of Lien",
+   "inst_date": "11 20 92",
+   "file_date": "12 18 92",
+   "file_time": "",
+   "book": "24",
+   "page": "435",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Seminole Pipeline Co",
+   "grantor": "Community Nat'l Bank",
+   "kind": "Subord of Lien Grant of Easement, etc. Partial Release",
+   "inst_date": "12 11 92",
+   "file_date": "12 21 92",
+   "file_time": "",
+   "book": "24",
+   "page": "472",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "STZ Petroleum Inc, etal",
+   "grantor": "Charter Nat'l Bank-Colonial",
+   "kind": "Partial Release",
+   "inst_date": "12 15 92",
+   "file_date": "12 21 92",
+   "file_time": "",
+   "book": "24",
+   "page": "474",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Scott Dickerson, Homes",
+   "grantor": "Braxton Best Glass, etal",
+   "kind": "M.L. Contract",
+   "inst_date": "9 15 92",
+   "file_date": "Re- 12 21 92",
+   "file_time": "",
+   "book": "MML 10",
+   "page": "383",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "777 Land & Cattle Co - Mayfield Trust",
+   "grantor": "Kathryn Ann Mayfield, etal",
+   "kind": "Convey",
+   "inst_date": "9 1 92",
+   "file_date": "12 23 92",
+   "file_time": "",
+   "book": "24",
+   "page": "516",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Southern Cotton Oil Company, a division of Archer Daniels Midland Company",
+   "grantor": "Four Way Gin Co. Inc. etal",
+   "kind": "Notice FF Amend.",
+   "inst_date": "",
+   "file_date": "12 31 92",
+   "file_time": "",
+   "book": "24",
+   "page": "656",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "State Street Bank & Trust Co. as Trustee, etal",
+   "grantor": "Pacific Enterprises Oil Co. (USA) Successor in Interest, et al",
+   "kind": "Corr. Mtg, DT, etc.",
+   "inst_date": "12 1 85",
+   "file_date": "12 31 92",
+   "file_time": "",
+   "book": "24",
+   "page": "705",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "State Street Bank & Trust Co. as Trustee, etal",
+   "grantor": "Pacific Enterprises Oil Co. (USA) Successor in Interest, et al",
+   "kind": "Corr. Mtg, DT, etc.",
+   "inst_date": "12 1 85",
+   "file_date": "12 31 92",
+   "file_time": "",
+   "book": "24",
+   "page": "715",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "State Street Bank & Trust Co. as Succ. Trst, etal",
+   "grantor": "Pacific Enterprises Oil Co. (USA) Successor in Interest, etal",
+   "kind": "2nd Corr. Mtg, D.T., etc.",
+   "inst_date": "12 21 84",
+   "file_date": "12 31 92",
+   "file_time": "",
+   "book": "24",
+   "page": "727",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 79 at top left. Heading: Reverse General Index to Official Public Records \u2014 Martin County, Texas. A final line appears faded/illegible with ditto marks and is not transcribed. Grantee column is split into surname and given name but entries are mostly written across.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5382,
+  "output_tokens": 1451,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_016tBUwm8oBHaZfeYoAPbZA7"
+ },
+ "read": "2026-10-15 13:40"
+}

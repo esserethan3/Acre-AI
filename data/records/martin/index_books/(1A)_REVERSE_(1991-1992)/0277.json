@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "(1A) REVERSE (1991-1992)",
+ "page": 277,
+ "side": "reverse",
+ "record_book": "OPR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Urban, et al, S. D.",
+   "grantor": "Amoco Production Co.",
+   "kind": "PIA",
+   "inst_date": "7 1 91",
+   "file_date": "7 17 91",
+   "file_time": "",
+   "book": "7",
+   "page": "825",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Unger, Isaac",
+   "grantor": "Clayton Hugh Harris, et ux",
+   "kind": "W.D.",
+   "inst_date": "10 27 92",
+   "file_date": "10 28 92",
+   "file_time": "",
+   "book": "23",
+   "page": "257",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 41 of the Reverse General Index to Official Public Records, Martin County, Texas. The grantee surname and given name columns are not separated in the handwriting. Only two lines carry entries and the rest of the page is blank. The land description of the second line is a ditto mark, which expands to 'See Record'. The grantee 'Unger' is read from the handwriting, 'Unger, Isaac', and could be 'Ungers'. No time-of-filing column is printed.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5370,
+  "output_tokens": 353,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_016tBUwm8oBHaZfeYoAPbZA7"
+ },
+ "read": "2026-10-15 13:40"
+}

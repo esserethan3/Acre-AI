@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "15 REVERSE (1988-1990)",
+ "page": 3,
+ "side": "reverse",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Adkin, Deborah",
+   "grantor": "Gleen Holloway, et ux",
+   "kind": "W.D.",
+   "inst_date": "5 20 88",
+   "file_date": "5 20 88",
+   "file_time": "",
+   "book": "297",
+   "page": "385",
+   "remarks": ""
+  },
+  {
+   "grantee": "Aaron, Alan A., Sub. Trustee",
+   "grantor": "First Republic Bank Midland, N.A. Successor, et al (In Re: Royce Lease Vault, etal)",
+   "kind": "Appoint. Sub. Trustee",
+   "inst_date": "7 6 88",
+   "file_date": "7 7 88",
+   "file_time": "",
+   "book": "299",
+   "page": "537",
+   "remarks": ""
+  },
+  {
+   "grantee": "Adam, etal Ray Brian, Jr., Trust",
+   "grantor": "Marie Clayton Adam",
+   "kind": "WD",
+   "inst_date": "8 4 88",
+   "file_date": "8 15 88",
+   "file_time": "",
+   "book": "300",
+   "page": "564",
+   "remarks": ""
+  },
+  {
+   "grantee": "Aaron, Alan A., Substitute Trustee",
+   "grantor": "Dane Home Savings Assoc FKA Home Savings Assoc.",
+   "kind": "Appoint. Sub. Trustee",
+   "inst_date": "9 8 88",
+   "file_date": "9 12 88",
+   "file_time": "",
+   "book": "301",
+   "page": "457",
+   "remarks": ""
+  },
+  {
+   "grantee": "Adam, Roy B. Dec'd",
+   "grantor": "In Re: Est of",
+   "kind": "Probate Proceedings",
+   "inst_date": "10 27 88",
+   "file_date": "10 27 88",
+   "file_time": "",
+   "book": "302",
+   "page": "723",
+   "remarks": ""
+  },
+  {
+   "grantee": "Aalto, etal Pertti E., A-I-F",
+   "grantor": "Union Tx Petroleum Corp., etal",
+   "kind": "Consent to assign of Lease Int.",
+   "inst_date": "10 28 87",
+   "file_date": "10 31 88",
+   "file_time": "",
+   "book": "302",
+   "page": "761",
+   "remarks": ""
+  },
+  {
+   "grantee": "Adkin, etal Hugh L.",
+   "grantor": "M. A. Hanna Co., etal",
+   "kind": "Assign + Bill of Sale",
+   "inst_date": "11 1 88",
+   "file_date": "11 22 88",
+   "file_time": "",
+   "book": "303",
+   "page": "737",
+   "remarks": ""
+  },
+  {
+   "grantee": "Adkin, etal Hugh L.",
+   "grantor": "M. A. Hanna Co., etal",
+   "kind": "Assign. B.O.S.",
+   "inst_date": "12 1 88",
+   "file_date": "1 6 89",
+   "file_time": "",
+   "book": "305",
+   "page": "119",
+   "remarks": ""
+  },
+  {
+   "grantee": "Achiller, etal Joe A. for (Lantern Petroleum Corp)",
+   "grantor": "Mabee Ranch, Inc., etal",
+   "kind": "Mabee Station Tank Storage Lease Agree",
+   "inst_date": "3 1 89",
+   "file_date": "2 9 89",
+   "file_time": "",
+   "book": "305",
+   "page": "786",
+   "remarks": ""
+  },
+  {
+   "grantee": "Aikens, etal, Brooks M., Trustee",
+   "grantor": "Western National Bank",
+   "kind": "Removal of Trustee & App of Sub Trustee",
+   "inst_date": "10 11 89",
+   "file_date": "10 17 89",
+   "file_time": "",
+   "book": "313",
+   "page": "59",
+   "remarks": ""
+  },
+  {
+   "grantee": "Aggen, Richard O.",
+   "grantor": "James Murphy & Co., Inc.",
+   "kind": "Part Assign O G & M",
+   "inst_date": "10 20 88",
+   "file_date": "11 3 89",
+   "file_time": "",
+   "book": "313",
+   "page": "609",
+   "remarks": ""
+  },
+  {
+   "grantee": "Aggen, Richard O.",
+   "grantor": "James Murphy & Co., Inc.",
+   "kind": "Part Assign O G & M",
+   "inst_date": "10 20 88",
+   "file_date": "11 3 89",
+   "file_time": "",
+   "book": "313",
+   "page": "612",
+   "remarks": ""
+  },
+  {
+   "grantee": "Adams, Deceased, Fred H.",
+   "grantor": "In Re: Estate of",
+   "kind": "Ck Probate Proceedings",
+   "inst_date": "10 20 89",
+   "file_date": "11 7 89",
+   "file_time": "",
+   "book": "313",
+   "page": "689",
+   "remarks": ""
+  },
+  {
+   "grantee": "Aalto, etal Pertti E., A-I-F",
+   "grantor": "Union Tx Petroleum Corp., etal",
+   "kind": "Partial Assign O&G",
+   "inst_date": "3 31 89",
+   "file_date": "12 4 89",
+   "file_time": "",
+   "book": "314",
+   "page": "574",
+   "remarks": ""
+  },
+  {
+   "grantee": "Adkins, etal, C. S. Jr., etal",
+   "grantor": "C. S. Adkins, Jr., etal",
+   "kind": "Assign & B.O.S.",
+   "inst_date": "7 1 89",
+   "file_date": "4 9 90",
+   "file_time": "",
+   "book": "318",
+   "page": "735",
+   "remarks": ""
+  },
+  {
+   "grantee": "Addington, Decd, Iva Ara Lee",
+   "grantor": "In Re: Estate of",
+   "kind": "C/C Judgment Ded. Hurdin",
+   "inst_date": "5 24 90",
+   "file_date": "5 31 90",
+   "file_time": "",
+   "book": "320",
+   "page": "209",
+   "remarks": ""
+  },
+  {
+   "grantee": "Aguirre, et ux, Manuel",
+   "grantor": "James B. Lewis Land & Oil Co.",
+   "kind": "W.D.",
+   "inst_date": "2 4 90",
+   "file_date": "9 13 90",
+   "file_time": "",
+   "book": "322",
+   "page": "585",
+   "remarks": ""
+  },
+  {
+   "grantee": "Ackerman, et al, Arnold H.",
+   "grantor": "Adobe Drilling Prog.-1972, Ltd, etal",
+   "kind": "Convey & Assign Rel. Lien",
+   "inst_date": "1 1 90",
+   "file_date": "10 9 90",
+   "file_time": "",
+   "book": "323",
+   "page": "453",
+   "remarks": ""
+  },
+  {
+   "grantee": "Adams, et ux Larry",
+   "grantor": "George S. Glynn, et ux",
+   "kind": "Rel. Lien",
+   "inst_date": "10 15 90",
+   "file_date": "10 15 90",
+   "file_time": "",
+   "book": "323",
+   "page": "601",
+   "remarks": ""
+  },
+  {
+   "grantee": "Abatt, et al, Helen Ramsey",
+   "grantor": "Andrews Savings & Loan Assoc",
+   "kind": "Release of Lien",
+   "inst_date": "10 10 90",
+   "file_date": "11 6 90",
+   "file_time": "",
+   "book": "324",
+   "page": "285",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page 1 of Reverse General Index to Deeds, Martin County, Texas. Grantor column mostly 'See Record' under description. Two lines marked Error and struck through were omitted: Ashley, Lorenzo A. Dec'd (In Re: Est of, probate proceeding, 7 8 88 / 8 23 88, book 301 p 173) and Aaron, etal Alan A. Sub. Trustee (Alan Adams Aaron, Sub. Trustee, 10 5 88 / 10 10 88, 302/29).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5350,
+  "output_tokens": 2286,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_011WXiKSFWdXKA3upAPCL9Ww"
+ },
+ "read": "2026-10-15 13:40"
+}

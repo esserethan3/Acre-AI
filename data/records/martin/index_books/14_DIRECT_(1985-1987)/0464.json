@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "14 DIRECT (1985-1987)",
+ "page": 464,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "First City Natl Bank of Midland, Tx., et al",
+   "grantor": "Upton, et al, Cecil P., By Tr. Under the Will",
+   "kind": "Conveyance",
+   "inst_date": "4 3 86",
+   "file_date": "4 8 86",
+   "file_time": "",
+   "book": "271",
+   "page": "733",
+   "remarks": "Description: See Record; No. of acres or lot: Conveyance"
+  }
+ ],
+ "notes": "Page number 69 at top right. Heading: Direct General Index to Deeds - Martin County, Texas. Only one entry on the page; the rest is blank. Handwriting is hard to read; the grantor line reads 'By Tr. Under the Will' above 'Upton, et al' / 'Cecil P.'. The filing time columns are not present on the page.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 264,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_013ba16CLna6FzA7bgpnN4iT"
+ },
+ "read": "2026-10-15 04:54"
+}

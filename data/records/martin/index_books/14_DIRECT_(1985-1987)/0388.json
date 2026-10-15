@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "14 DIRECT (1985-1987)",
+ "page": 388,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Union Texas Petroleum Corp.",
+   "grantor": "Strain, et al, Larry Hosted",
+   "kind": "Ratif of Lease",
+   "inst_date": "9 22 87",
+   "file_date": "10 12 87",
+   "file_time": "",
+   "book": "289",
+   "page": "233",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Union Texas Petroleum Corp.",
+   "grantor": "Strain, et al, Edd Homan",
+   "kind": "Ratif of Lease",
+   "inst_date": "9 22 87",
+   "file_date": "10 12 87",
+   "file_time": "",
+   "book": "289",
+   "page": "233",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "American Trading & Production Corp.",
+   "grantor": "Streit, et al Est of Zella, Decd, aka Mrs. L. S. Streit",
+   "kind": "O,G+M Lse.",
+   "inst_date": "10 6 87",
+   "file_date": "12 7 87",
+   "file_time": "",
+   "book": "291",
+   "page": "244",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jack L. & Olga L. Stubblefield (Trustees)",
+   "grantor": "Stubblefield, Olga L.",
+   "kind": "W.D.",
+   "inst_date": "10 28 87",
+   "file_date": "12 14 87",
+   "file_time": "",
+   "book": "291",
+   "page": "518",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Olga L. Stubblefield",
+   "grantor": "Stubblefield, vir, Jack L.",
+   "kind": "W.D.",
+   "inst_date": "10 28 87",
+   "file_date": "12 14 87",
+   "file_time": "",
+   "book": "291",
+   "page": "520",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 23 handwritten at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Description of Land column contains 'See Record' (put in remarks). Handwriting is hard to read; some names (e.g., Larry Hosted, vir) are uncertain. Index tabs on right edge.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 651,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_016gX2HTncymcV69J4c2NNAw"
+ },
+ "read": "2026-10-15 04:54"
+}

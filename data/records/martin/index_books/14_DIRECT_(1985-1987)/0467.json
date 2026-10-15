@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "14 DIRECT (1985-1987)",
+ "page": 467,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Phillips Petro. Co. et al.",
+   "grantor": "Yeager Development Co., Ltd - 83",
+   "kind": "Amendatory Agreement",
+   "inst_date": "9 19 84",
+   "file_date": "1 21 85",
+   "file_time": "",
+   "book": "250",
+   "page": "619",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "XOIL 1981 Special Drilling Partners, L.P. etal",
+   "grantor": "XOIL 1981 Special Drilling Partners, Ltd, etal",
+   "kind": "Assign. OR Royalty",
+   "inst_date": "6 30 84",
+   "file_date": "5 13 85",
+   "file_time": "",
+   "book": "256",
+   "page": "115",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "XOIL 1981 Special Drilling Partners, L.P. et al",
+   "grantor": "XOIL Energy Resources, Inc., et al",
+   "kind": "Assign. OR Royalty",
+   "inst_date": "6 30 84",
+   "file_date": "5 13 85",
+   "file_time": "",
+   "book": "256",
+   "page": "115",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "XOIL 1981 Special Drilling Partners, L.P. etal",
+   "grantor": "XOIL 1981 Special Drilling Partners, L.P. etal",
+   "kind": "Assign. OR Royalty",
+   "inst_date": "6 30 84",
+   "file_date": "5 13 85",
+   "file_time": "",
+   "book": "256",
+   "page": "120",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "XOIL 1981 Special Drilling Partners, L.P., etal",
+   "grantor": "XOIL Energy Resources, Inc., et al",
+   "kind": "Assign. OR Royalty",
+   "inst_date": "6 30 84",
+   "file_date": "5 13 85",
+   "file_time": "",
+   "book": "256",
+   "page": "120",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "G. Beal Carter",
+   "grantor": "Yellow Jacket Tools, et al",
+   "kind": "Assign. + Bill of Sale",
+   "inst_date": "10 1 85",
+   "file_date": "1 3 86",
+   "file_time": "",
+   "book": "267",
+   "page": "492",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Yeager Properties, Inc.",
+   "grantor": "Yeager Development Co. Ltd. 81, et al",
+   "kind": "Assign. + Conveyance",
+   "inst_date": "4 1 86",
+   "file_date": "6 20 86",
+   "file_time": "",
+   "book": "273",
+   "page": "545",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Yeager Properties, Inc.",
+   "grantor": "Yeager Development Co, Ltd, 83, et al",
+   "kind": "Assign. + Conv.",
+   "inst_date": "4 1 86",
+   "file_date": "6 20 86",
+   "file_time": "",
+   "book": "273",
+   "page": "547",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lass Petroleum Corp.",
+   "grantor": "Young Oil Corp.",
+   "kind": "Assign. B+M?",
+   "inst_date": "4 1 86",
+   "file_date": "9 11 86",
+   "file_time": "",
+   "book": "276",
+   "page": "696",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 87. Heading: Direct General Index to Deeds - Martin County, Texas. Remainder of page blank. Description column reads 'See Record' on each row. Handwriting is difficult, so some names and kinds are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1107,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_013ba16CLna6FzA7bgpnN4iT"
+ },
+ "read": "2026-10-15 04:54"
+}

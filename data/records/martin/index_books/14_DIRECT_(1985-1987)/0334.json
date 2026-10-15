@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "14 DIRECT (1985-1987)",
+ "page": 334,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Prudential-Bache Energy Income Production Partnership III P-12, etal",
+   "grantor": "Prudential-Bache Energy Income Production Partnership VP-18, etal",
+   "kind": "Assign & Bill of Sale",
+   "inst_date": "12 1 87",
+   "file_date": "12 28 87",
+   "file_time": "",
+   "book": "292",
+   "page": "144",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Prudential-Bache Energy Income Production Partnership III P-12, etal",
+   "grantor": "Prudential-Bache Energy Income Production Partnership VP-19, etal",
+   "kind": "Assign & Bill of Sale",
+   "inst_date": "12 1 87",
+   "file_date": "12 28 87",
+   "file_time": "",
+   "book": "292",
+   "page": "144",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Prudential-Bache Energy Income Production Partnership III P-12, etal",
+   "grantor": "Prudential-Bache Energy Income Limited Partnership VP-110, etal",
+   "kind": "Assign & Bill of Sale",
+   "inst_date": "12 1 87",
+   "file_date": "12 28 87",
+   "file_time": "",
+   "book": "292",
+   "page": "144",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Prudential-Bache Energy Income Production Partnership III P-12, etal",
+   "grantor": "Prudential-Bache Energy Income Limited Partnership VP-17, etal",
+   "kind": "Assign & Bill of Sale",
+   "inst_date": "12 1 87",
+   "file_date": "12 28 87",
+   "file_time": "",
+   "book": "292",
+   "page": "144",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Prudential-Bache Energy Income Production Partnership III P-12, etal",
+   "grantor": "Prudential-Bache Energy Production, Inc., etal",
+   "kind": "Assign & Bill of Sale",
+   "inst_date": "12 1 87",
+   "file_date": "12 28 87",
+   "file_time": "",
+   "book": "292",
+   "page": "144",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Graham Royalty, Ltd.",
+   "grantor": "Prudential-Bache Energy Production Inc.",
+   "kind": "Consent & Special P/A",
+   "inst_date": "12 14 87",
+   "file_date": "12 28 87",
+   "file_time": "",
+   "book": "292",
+   "page": "160",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parker & Parsley Private Investment 87B, etal",
+   "grantor": "Parker & Parsley Petroleum Co.",
+   "kind": "Partial Assign O&G",
+   "inst_date": "10 31 87",
+   "file_date": "12 29 87",
+   "file_time": "",
+   "book": "292",
+   "page": "169",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parker & Parsley Petroleum Co. etal",
+   "grantor": "Parker & Parsley Petroleum Co. etal",
+   "kind": "Correction Assign",
+   "inst_date": "8 28 86",
+   "file_date": "12 30 87",
+   "file_time": "",
+   "book": "292",
+   "page": "253",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parker & Parsley Petroleum Co. etal",
+   "grantor": "Parker & Parsley Petroleum Co. etal",
+   "kind": "Correction Assign",
+   "inst_date": "8 29 86",
+   "file_date": "12 30 87",
+   "file_time": "",
+   "book": "292",
+   "page": "257",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Casa Energy, Inc.",
+   "grantor": "Pex Oil Corporation",
+   "kind": "Partial Assign O&G L",
+   "inst_date": "12 21 87",
+   "file_date": "12 31 87",
+   "file_time": "",
+   "book": "292",
+   "page": "297",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parker & Parsley 87-A, Ltd., etal",
+   "grantor": "Parker & Parsley Petroleum Co.",
+   "kind": "Partial Assign O&G L",
+   "inst_date": "9 30 87",
+   "file_date": "12 31 87",
+   "file_time": "",
+   "book": "292",
+   "page": "319",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page headed 'Direct General Index to Deeds - Martin County, Texas', page number 107 top right. Grantor is not split into surname/given columns; full names are in the surname column. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1386,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Ep3fFuj6aWW5stu2LzZNb4"
+ },
+ "read": "2026-10-15 04:54"
+}

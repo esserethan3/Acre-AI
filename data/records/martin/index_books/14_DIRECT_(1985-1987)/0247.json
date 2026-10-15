@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "14 DIRECT (1985-1987)",
+ "page": 247,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Johnny Dow Booth",
+   "grantor": "Lohmar, et ux, Donald",
+   "kind": "W. Dwl V.L.",
+   "inst_date": "12 6 84",
+   "file_date": "1 8 85",
+   "file_time": "",
+   "book": "251",
+   "page": "129",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Sage Energy Co.",
+   "grantor": "Lack, Rene",
+   "kind": "Assign. O&G Ls.",
+   "inst_date": "1 1 85",
+   "file_date": "1 25 85",
+   "file_time": "",
+   "book": "251",
+   "page": "32",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Discovery Operating, Inc.",
+   "grantor": "Lock, Michael E.",
+   "kind": "Assign.",
+   "inst_date": "2 1 85",
+   "file_date": "3 28 85",
+   "file_time": "",
+   "book": "253",
+   "page": "628",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Discovery Operating, Inc., et al",
+   "grantor": "Locke, et al, Michael E.",
+   "kind": "Corr. Assign.",
+   "inst_date": "2 1 85",
+   "file_date": "8 26 85",
+   "file_time": "",
+   "book": "261",
+   "page": "281",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jet Oil Company",
+   "grantor": "Locke, et al, Lois R.",
+   "kind": "O,G+M L.",
+   "inst_date": "1 9 86",
+   "file_date": "2 27 86",
+   "file_time": "",
+   "book": "270",
+   "page": "277",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Johnny Dow Booth",
+   "grantor": "Lohmar, Donald",
+   "kind": "Release & Lien",
+   "inst_date": "5 31 86",
+   "file_date": "11 6 86",
+   "file_time": "",
+   "book": "278",
+   "page": "545",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jay Bowden, et al.",
+   "grantor": "Locker, et al, George R.",
+   "kind": "Unit Agreement",
+   "inst_date": "9 21 88",
+   "file_date": "9 22 87",
+   "file_time": "",
+   "book": "288",
+   "page": "547",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 11 of Direct General Index to Deeds, Martin County, Texas. Columns are Grantor surname/given name, Grantee, Description of land (all 'See Record'), No. of acres, Kind of instrument, dates, Book, Page. No file time column. Remaining lines blank. The last instrument year is written like '88' but is probably 87.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 805,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01EPUqr1uVzGQ5rWe6LtPNEY"
+ },
+ "read": "2026-10-15 04:54"
+}

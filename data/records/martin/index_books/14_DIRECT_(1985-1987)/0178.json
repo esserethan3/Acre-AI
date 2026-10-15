@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "14 DIRECT (1985-1987)",
+ "page": 178,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Parker + Parsley Petroleum Co., etal",
+   "grantor": "Hill, etal, John Robert, Exec",
+   "kind": "Division Order, Bill of Sale",
+   "inst_date": "9 1 87",
+   "file_date": "12 2 87",
+   "file_time": "",
+   "book": "291",
+   "page": "62",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parker + Parsley Petroleum Co., etal",
+   "grantor": "Hill, etal Est, Emmett, Dec'd",
+   "kind": "Division Order, Bill of Sale",
+   "inst_date": "9 1 87",
+   "file_date": "12 2 87",
+   "file_time": "",
+   "book": "291",
+   "page": "62",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parker + Parsley Petroleum Co., etal",
+   "grantor": "Hill, etal, James Robert",
+   "kind": "Division Order, Bill of Sale",
+   "inst_date": "9 1 87",
+   "file_date": "12 2 87",
+   "file_time": "",
+   "book": "291",
+   "page": "70",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 59 handwritten at top left. Heading: Direct General Index to Deeds - Martin County, Texas. Only three lines are filled; the rest are blank. The kind of instrument text is hard to read (appears to be 'Division Order + Bill of Sale'). The grantor on line 2 is uncertain; the surname column appears to read 'Hill, etal Est.' with the given name 'Emmett, Dec'd'. Right-edge tab marks are printed.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 509,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_017VXVmaj6pb2gcCaUGXDtoJ"
+ },
+ "read": "2026-10-15 04:54"
+}

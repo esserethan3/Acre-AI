@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "14 DIRECT (1985-1987)",
+ "page": 390,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "R K Petroleum Corp.",
+   "grantor": "Suhman, et al, Carole J., Ind. Exec.",
+   "kind": "Notice of Pooled Unit",
+   "inst_date": "5 5 87",
+   "file_date": "7 2 87",
+   "file_time": "",
+   "book": "286",
+   "page": "262",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Marshall Ulrich Swanson",
+   "grantor": "Swanson, et al, Marshall Ulrich",
+   "kind": "Convy.",
+   "inst_date": "10 27 87",
+   "file_date": "10 28 87",
+   "file_time": "",
+   "book": "289",
+   "page": "663",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Marshall Ulrich Swanson",
+   "grantor": "Swanson, et al, Est. of Robert Leonard, Dec'd",
+   "kind": "Convy.",
+   "inst_date": "10 27 87",
+   "file_date": "10 28 87",
+   "file_time": "",
+   "book": "289",
+   "page": "663",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 25 at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Handwritten entries are hard to read; the first grantor surname (Suhman?) and the kind of instrument on row 1 are uncertain. The 'Description of Land' column reads 'See Record' on each line. Remaining lines are blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 451,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_016gX2HTncymcV69J4c2NNAw"
+ },
+ "read": "2026-10-15 04:54"
+}

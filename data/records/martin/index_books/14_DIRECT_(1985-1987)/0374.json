@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "14 DIRECT (1985-1987)",
+ "page": 374,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Federal Nat'l Mortgage Assn",
+   "grantor": "Slater, Stanley, Sub. Trustee (In Re: Woody Hampton Crow, etal)",
+   "kind": "Sub. Trustee's Deed",
+   "inst_date": "12 1 87",
+   "file_date": "12 1 87",
+   "file_time": "",
+   "book": "290",
+   "page": "699",
+   "remarks": "Description of land: See Records"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Slater, Stanley (In Re: Federal Nat'l Mortgage Assn, etal)",
+   "kind": "Affid.",
+   "inst_date": "12 1 87",
+   "file_date": "12 1 87",
+   "file_time": "",
+   "book": "290",
+   "page": "702",
+   "remarks": "Description of land: See Records"
+  }
+ ],
+ "notes": "Page number 13 at top left. Heading: Direct General Index to Deeds, Martin County, Texas. The grantor surname and given name columns are not cleanly separated; the grantor text runs across both columns, with 'Sub. Trustee' in the given name column on the first line. Handwriting is hard to read, so some words are uncertain. The Date of Filing has no hour or minute columns.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 391,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_016gX2HTncymcV69J4c2NNAw"
+ },
+ "read": "2026-10-15 04:54"
+}

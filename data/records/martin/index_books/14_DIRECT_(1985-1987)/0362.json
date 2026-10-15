@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "14 DIRECT (1985-1987)",
+ "page": 362,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Homer P. Lopez",
+   "grantor": "Saunders, Dan",
+   "kind": "W.D.",
+   "inst_date": "2 19 85",
+   "file_date": "12 11 87",
+   "file_time": "",
+   "book": "291",
+   "page": "499",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nettie Millhollen Educational Trust Estate",
+   "grantor": "Saunders, Dan",
+   "kind": "acceptance of Trust",
+   "inst_date": "12 29 87",
+   "file_date": "12 29 87",
+   "file_time": "",
+   "book": "292",
+   "page": "239",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 3 at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Only two entries; the rest of the page is blank. The description of land column reads 'See Record' for both and is put in remarks. The grantee on line 2 is written 'Nettie Millhollen Educational Trust Estate', with the spelling uncertain. The first grantor's given name cell is blank, and 'Dan' is written after the surname in the surname column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 355,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_016gX2HTncymcV69J4c2NNAw"
+ },
+ "read": "2026-10-15 04:54"
+}

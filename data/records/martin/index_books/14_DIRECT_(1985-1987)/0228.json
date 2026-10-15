@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "14 DIRECT (1985-1987)",
+ "page": 228,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Allen H. Krafve, etal",
+   "grantor": "Krafve, etal, Allen H. Co-trustee U/A Gen. Partner",
+   "kind": "Deed",
+   "inst_date": "11 30 84",
+   "file_date": "2 25 85",
+   "file_time": "",
+   "book": "252",
+   "page": "55",
+   "remarks": "See Record; dated 9-4-70; marginal mark 'P-C'"
+  },
+  {
+   "grantee": "Decatur 1984-1",
+   "grantor": "Kraus, et al., Helen R.",
+   "kind": "Assign. O&G La",
+   "inst_date": "4 25 85",
+   "file_date": "5 6 85",
+   "file_time": "",
+   "book": "255",
+   "page": "610",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "McDonald Co.",
+   "grantor": "Krier, etal, Martha Ann McDonald",
+   "kind": "Assign.",
+   "inst_date": "12 31 84",
+   "file_date": "7 3 85",
+   "file_time": "",
+   "book": "259",
+   "page": "25-1",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Donald A. Kramer",
+   "grantor": "Kramer, Robert",
+   "kind": "Partial Assign. O&G Lse",
+   "inst_date": "12 12 85",
+   "file_date": "12 19 85",
+   "file_time": "",
+   "book": "266",
+   "page": "625",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Donald A. Kramer",
+   "grantor": "Kramer, Robert C.",
+   "kind": "Partial Assign. O&G Lse",
+   "inst_date": "12 12 85",
+   "file_date": "12 19 85",
+   "file_time": "",
+   "book": "266",
+   "page": "627",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bernard M. S. Leger, etal",
+   "grantor": "Krueger, etal, William",
+   "kind": "Agreement to Compromise Suit",
+   "inst_date": "12 4 84",
+   "file_date": "12 30 85",
+   "file_time": "",
+   "book": "267",
+   "page": "63",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Dora Ashley",
+   "grantor": "Krebbiel, C. D. A-1-F",
+   "kind": "Partial Release",
+   "inst_date": "1 17 86",
+   "file_date": "1 21 86",
+   "file_time": "",
+   "book": "269",
+   "page": "165",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robert D. Rothchild",
+   "grantor": "Kramer, Robert",
+   "kind": "Partial Assign. O&G Lse",
+   "inst_date": "5 1 86",
+   "file_date": "5 13 86",
+   "file_time": "",
+   "book": "272",
+   "page": "596",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robert D. Rothchild",
+   "grantor": "Kramer, Robert",
+   "kind": "Partial Assign. O&G Lse",
+   "inst_date": "5 1 86",
+   "file_date": "5 13 86",
+   "file_time": "",
+   "book": "272",
+   "page": "598",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "HCW Exploration, Inc.",
+   "grantor": "Krafve, Allen H.",
+   "kind": "Partial Assign. O&G Lse",
+   "inst_date": "1 1 87",
+   "file_date": "12 22 86",
+   "file_time": "",
+   "book": "279",
+   "page": "725",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "HCW Exploration, Inc.",
+   "grantor": "Krafve, Richard N.",
+   "kind": "Partial Assign. O&G Lse",
+   "inst_date": "1 1 87",
+   "file_date": "2 20 87",
+   "file_time": "",
+   "book": "282",
+   "page": "350",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "RX Petroleum Corp.",
+   "grantor": "Krueger, etal, William",
+   "kind": "Ratif. of Oil & Gas Lse",
+   "inst_date": "5 5 87",
+   "file_date": "7 2 87",
+   "file_time": "",
+   "book": "286",
+   "page": "262",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Carlow Corp.",
+   "grantor": "Kratz, Richard L.",
+   "kind": "Assign. O&G Lse",
+   "inst_date": "7 1 87",
+   "file_date": "8 24 87",
+   "file_time": "",
+   "book": "287",
+   "page": "632",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "American Trading + Production Corp.",
+   "grantor": "Kretschmer, etvir, Grace L.",
+   "kind": "O,G&M Lse. Assign.",
+   "inst_date": "10 6 87",
+   "file_date": "11 20 87",
+   "file_time": "",
+   "book": "290",
+   "page": "485",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parker + Parsley Petroleum Co., etal",
+   "grantor": "Kruse, etal, Adolph",
+   "kind": "O,G&M Lse. Being Hole",
+   "inst_date": "9 1 87",
+   "file_date": "12 2 87",
+   "file_time": "",
+   "book": "291",
+   "page": "147",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 95 of Direct General Index to Deeds, Martin County, Texas. Grantor surnames K (Kr...). Handwritten; kind-of-instrument entries are hard to read, so some are approximate. No crossed-out lines.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1644,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01EPUqr1uVzGQ5rWe6LtPNEY"
+ },
+ "read": "2026-10-15 04:54"
+}

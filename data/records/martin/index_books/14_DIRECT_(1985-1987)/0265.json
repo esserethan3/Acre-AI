@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "14 DIRECT (1985-1987)",
+ "page": 265,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "DEPCO, Inc.",
+   "grantor": "McClain, B. J.",
+   "kind": "D&Mz",
+   "inst_date": "12 15 86",
+   "file_date": "1 23 87",
+   "file_time": "",
+   "book": "281",
+   "page": "233",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "DEPCO, Inc., et al",
+   "grantor": "McClain, Myrtle Nora",
+   "kind": "Ratif. + Lestd O&G",
+   "inst_date": "12 15 86",
+   "file_date": "1 23 87",
+   "file_time": "",
+   "book": "281",
+   "page": "259",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "DEPCO, Inc., et al",
+   "grantor": "McClain, B. J.",
+   "kind": "Ratif. + Lestd O&G",
+   "inst_date": "12 15 86",
+   "file_date": "1 23 87",
+   "file_time": "",
+   "book": "281",
+   "page": "245",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "DEPCO, Inc.",
+   "grantor": "McClain, et ux, Charles O.",
+   "kind": "D&Mz",
+   "inst_date": "12 15 86",
+   "file_date": "1 27 87",
+   "file_time": "",
+   "book": "281",
+   "page": "325",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "DEPCO, Inc., et al",
+   "grantor": "McClain, et ux, Charles O.",
+   "kind": "Ratif. + Lestd O&G",
+   "inst_date": "12 15 86",
+   "file_date": "1 27 87",
+   "file_time": "",
+   "book": "281",
+   "page": "329",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Discovery Operating, Inc.",
+   "grantor": "McCullough, M. E.",
+   "kind": "Corr. Assign.",
+   "inst_date": "7 1 86",
+   "file_date": "3 23 87",
+   "file_time": "",
+   "book": "283",
+   "page": "479",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fortuna Royalty Co.",
+   "grantor": "McCullough, Richart",
+   "kind": "Assign. O&G Lse",
+   "inst_date": "1 1 87",
+   "file_date": "5 6 87",
+   "file_time": "",
+   "book": "285",
+   "page": "7",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Eunice Harrison, et al",
+   "grantor": "McCarty, et al, J. A.",
+   "kind": "Rel. O&G Lse",
+   "inst_date": "5 29 87",
+   "file_date": "7 20 87",
+   "file_time": "",
+   "book": "286",
+   "page": "692",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wm. W. McClure, Jr.",
+   "grantor": "McClure, et al, Wm. W., Jr., Trustee",
+   "kind": "Convey",
+   "inst_date": "10 1 85",
+   "file_date": "10 6 87",
+   "file_time": "",
+   "book": "289",
+   "page": "166",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wm. W. McClure, Jr.",
+   "grantor": "McClure, et al, W. W., Dec'd",
+   "kind": "Convey",
+   "inst_date": "10 1 85",
+   "file_date": "10 6 87",
+   "file_time": "",
+   "book": "289",
+   "page": "166",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parker + Parsley Petroleum Co., et al",
+   "grantor": "McCarty, et al, J. A.",
+   "kind": "Assign + Bill of Sale",
+   "inst_date": "9 1 87",
+   "file_date": "11 2 87",
+   "file_time": "",
+   "book": "289",
+   "page": "742",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 29 at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Handwritten entries in the Mc- section; the kind of instrument column is hard to read, so those entries are best guesses. The rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1210,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01EPUqr1uVzGQ5rWe6LtPNEY"
+ },
+ "read": "2026-10-15 04:54"
+}

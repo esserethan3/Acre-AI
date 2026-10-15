@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "14 DIRECT (1985-1987)",
+ "page": 153,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Alpine Oil Co",
+   "grantor": "Goodwin, et al, Jean, Exec.",
+   "kind": "Assign O&G L",
+   "inst_date": "4 23 85",
+   "file_date": "4 29 85",
+   "file_time": "",
+   "book": "255",
+   "page": "518",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Alpine Oil Co",
+   "grantor": "Goodwin, et al, Est. of Rex E. Decd",
+   "kind": "Assign O&G L",
+   "inst_date": "4 23 85",
+   "file_date": "4 29 85",
+   "file_time": "",
+   "book": "255",
+   "page": "518",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Roy E. Kinsey",
+   "grantor": "Gossett, et al, Bryan",
+   "kind": "Assign O/Royalty",
+   "inst_date": "6 5 85",
+   "file_date": "6 7 85",
+   "file_time": "",
+   "book": "257",
+   "page": "475",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Anthony G. DeLorenzo, et al",
+   "grantor": "Gossett, Carolyn T.",
+   "kind": "Partial Assign O&G Int",
+   "inst_date": "11 1 86",
+   "file_date": "2 21 86",
+   "file_time": "",
+   "book": "270",
+   "page": "186",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Joseph E. Godfrey, et al",
+   "grantor": "Gossett, Carolyn T.",
+   "kind": "Partial Assign O&G Int",
+   "inst_date": "11 1 86",
+   "file_date": "2 21 86",
+   "file_time": "",
+   "book": "270",
+   "page": "190",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Anthony G. DeLorenzo, et al",
+   "grantor": "Gossett, Carolyn T.",
+   "kind": "Partial Assign O&G Int",
+   "inst_date": "11 1 86",
+   "file_date": "2 21 86",
+   "file_time": "",
+   "book": "270",
+   "page": "194",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In Re: Estate of Deceased",
+   "grantor": "Goodwin, Rex Eldon",
+   "kind": "Ct. Probate Will Letter attached",
+   "inst_date": "5 9 86",
+   "file_date": "5 19 86",
+   "file_time": "",
+   "book": "272",
+   "page": "748",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Gotcher, et al, Allison, In Re: Mc. Glasscock, Decd",
+   "kind": "Affidavit of Heirship",
+   "inst_date": "5 16 86",
+   "file_date": "5 21 86",
+   "file_time": "",
+   "book": "273",
+   "page": "4",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Everett Coon",
+   "grantor": "Goolsby, Jessie",
+   "kind": "Roy. Deed",
+   "inst_date": "7 9 86",
+   "file_date": "7 24 86",
+   "file_time": "",
+   "book": "274",
+   "page": "531",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Electric Cooperative (Inc)",
+   "grantor": "Goodrich, Alton C.",
+   "kind": "Easement & R/W",
+   "inst_date": "6 24 86",
+   "file_date": "12 31 86",
+   "file_time": "",
+   "book": "280",
+   "page": "213",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "See Clendenin, et vir",
+   "grantor": "Goodwin, et al, Jean",
+   "kind": "Release O&G Lse",
+   "inst_date": "11 24 86",
+   "file_date": "2 20 87",
+   "file_time": "",
+   "book": "282",
+   "page": "248",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Federal Savings & Loan Ins. Corp. As Receiver, et al",
+   "grantor": "Goodall, et al, Deborah, Trustee for Rankin Goodall Irrevocable Tr.",
+   "kind": "Erection & Assign of Net Profits Int & Royalty Int.",
+   "inst_date": "4 1 87",
+   "file_date": "4 28 87",
+   "file_time": "",
+   "book": "284",
+   "page": "525",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Deborah Goodall, Tr., et al",
+   "grantor": "Goodall, et al, Deborah, Trustee for Rankin Goodall Irrevocable Tr.",
+   "kind": "Assign O&G Lse",
+   "inst_date": "4 1 87",
+   "file_date": "4 28 87",
+   "file_time": "",
+   "book": "284",
+   "page": "539",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cap Rock Electric Coop, Inc.",
+   "grantor": "Goodrich, Alton C.",
+   "kind": "Easement + R/W",
+   "inst_date": "3 11 87",
+   "file_date": "5 5 87",
+   "file_time": "",
+   "book": "284",
+   "page": "759",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parker + Parsley Petroleum Co., et al",
+   "grantor": "Goodwin, et al, Jean",
+   "kind": "Assign O&G Lse",
+   "inst_date": "7 1 87",
+   "file_date": "8 12 87",
+   "file_time": "",
+   "book": "287",
+   "page": "459",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Carlow Corp.",
+   "grantor": "Gottschalk, Carl A.",
+   "kind": "Assign O&G Lse",
+   "inst_date": "7 1 87",
+   "file_date": "8 24 87",
+   "file_time": "",
+   "book": "287",
+   "page": "627",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "In the matter of the Estate of",
+   "grantor": "Goodwin, Vernon, Decd",
+   "kind": "Exemplified Copy of Probate",
+   "inst_date": "8 27 87",
+   "file_date": "9 1 87",
+   "file_time": "",
+   "book": "288",
+   "page": "1",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "ANNGOOD, Inc.",
+   "grantor": "Goodall, Deborah, Trustee",
+   "kind": "Assign O&G Int",
+   "inst_date": "11 24 87",
+   "file_date": "11 30 87",
+   "file_time": "",
+   "book": "290",
+   "page": "683",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saxon Oil Development Partners LP",
+   "grantor": "Gossett, et al, Carolyn T.",
+   "kind": "Assign + Convey",
+   "inst_date": "10 1 87",
+   "file_date": "12 11 87",
+   "file_time": "",
+   "book": "291",
+   "page": "361",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saxon Oil Development Partners LP",
+   "grantor": "Gossett, et al, William A.",
+   "kind": "Assign + Convey",
+   "inst_date": "10 1 87",
+   "file_date": "12 11 87",
+   "file_time": "",
+   "book": "291",
+   "page": "36",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 43. Heading: Direct General Index to Deeds, Martin County, Texas. The last line (Grothe, et al, In Re Estate of Hedwig Grothe, Decd; The Public; Affid. of Heirship; 12 17 87, filed 12 22 87, 292/45) is marked 'error' and struck through, so it is omitted. Remaining lines are blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5336,
+  "output_tokens": 2278,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_017VXVmaj6pb2gcCaUGXDtoJ"
+ },
+ "read": "2026-10-15 04:54"
+}

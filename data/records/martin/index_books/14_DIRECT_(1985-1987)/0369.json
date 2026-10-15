@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "14 DIRECT (1985-1987)",
+ "page": 369,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "R X Petroleum Corp.",
+   "grantor": "Schmidt, Art",
+   "kind": "Assign. O&G Lse.",
+   "inst_date": "12 1 87",
+   "file_date": "12 3 87",
+   "file_time": "",
+   "book": "291",
+   "page": "153",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "M. M. Casey, etal",
+   "grantor": "Schwienfurth, etal Mark F.",
+   "kind": "Rd. OG&M Lse.",
+   "inst_date": "11 18 87",
+   "file_date": "12 8 87",
+   "file_time": "",
+   "book": "291",
+   "page": "273",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Schutts Land + Cattle Co.",
+   "grantor": "Schutts, Robert",
+   "kind": "assign. O+G Lse Int.",
+   "inst_date": "12 1 84",
+   "file_date": "12 11 87",
+   "file_time": "",
+   "book": "291",
+   "page": "347",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saxon Oil Development Partners L.P.",
+   "grantor": "Scott, etal, Kenneth N.",
+   "kind": "assign. + Convey.",
+   "inst_date": "10 1 87",
+   "file_date": "12 11 87",
+   "file_time": "",
+   "book": "291",
+   "page": "361",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saxon Oil Development Partners L.P.",
+   "grantor": "Scott, etal, Mary B.",
+   "kind": "assign. + Convey.",
+   "inst_date": "10 1 87",
+   "file_date": "12 11 87",
+   "file_time": "",
+   "book": "291",
+   "page": "361",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Schulz, etal, Cornelia",
+   "kind": "Affid. of Heirship",
+   "inst_date": "12 17 87",
+   "file_date": "12 22 87",
+   "file_time": "",
+   "book": "292",
+   "page": "45",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 9 at top right. Heading: Direct General Index to Deeds, Martin County, Texas. The word 'Error' is written above the grantee and date entries of the Scott lines (Kenneth N. and Mary B.), but the lines themselves seem to carry valid entries, so I kept them. The Schulz line has a handwritten note in the grantor column (something like 'Dec'd Hedwig Schulz'), only partly legible.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 767,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_016gX2HTncymcV69J4c2NNAw"
+ },
+ "read": "2026-10-15 04:54"
+}

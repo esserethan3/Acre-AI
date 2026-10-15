@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "14 DIRECT (1985-1987)",
+ "page": 296,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "The Public",
+   "grantor": "Nunley, Donald Roy",
+   "kind": "Posting Affd.",
+   "inst_date": "2 7 86",
+   "file_date": "3 4 86",
+   "file_time": "",
+   "book": "270",
+   "page": "469",
+   "remarks": "In Re: 2+S Land Inc. (See Record)"
+  },
+  {
+   "grantee": "Travelers Ins. Co.",
+   "grantor": "Nunley, Donald Roy",
+   "kind": "Substitute Trustee Deed",
+   "inst_date": "3 4 86",
+   "file_date": "3 4 86",
+   "file_time": "",
+   "book": "270",
+   "page": "484",
+   "remarks": "Substitute Trustee; See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Nunley, Donald Roy",
+   "kind": "Posting Affd.",
+   "inst_date": "3 24 86",
+   "file_date": "4 1 86",
+   "file_time": "",
+   "book": "271",
+   "page": "543",
+   "remarks": "In Re: R+S Land Co., Inc.; See Record"
+  },
+  {
+   "grantee": "Carlton Bell, etal",
+   "grantor": "Nye, Richard B.",
+   "kind": "Assign.",
+   "inst_date": "4 1 86",
+   "file_date": "1 28 87",
+   "file_time": "",
+   "book": "281",
+   "page": "375",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Carlow Corp.",
+   "grantor": "Nuccio, Vincent",
+   "kind": "Assign. of Int. in Oil & Gas Lse.",
+   "inst_date": "7 1 87",
+   "file_date": "8 3 87",
+   "file_time": "",
+   "book": "287",
+   "page": "215",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 61. Heading: Direct General Index to Deeds \u2014 Martin County, Texas. Grantor surnames Nunley/Nye/Nuccio. Handwritten; some kind-of-instrument and remark entries are hard to read. No crossed-out lines.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 621,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Ep3fFuj6aWW5stu2LzZNb4"
+ },
+ "read": "2026-10-15 04:54"
+}

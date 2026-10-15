@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "14 DIRECT (1985-1987)",
+ "page": 299,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "RK Petroleum Corp.",
+   "grantor": "National Cooperative Refinery, Assn., et al",
+   "kind": "Ratif. of Pollut. Trust",
+   "inst_date": "5 5 87",
+   "file_date": "7 2 87",
+   "file_time": "",
+   "book": "286",
+   "page": "262",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "First Energy Properties of Tex., Inc.",
+   "grantor": "National Oil Program Ltd.-82B",
+   "kind": "Sub. Trustee Deed",
+   "inst_date": "7 7 87",
+   "file_date": "7 7 87",
+   "file_time": "",
+   "book": "286",
+   "page": "376",
+   "remarks": "See Record; In re"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "National Oil Program Ltd.-82B",
+   "kind": "Affid",
+   "inst_date": "6 18 87",
+   "file_date": "7 7 87",
+   "file_time": "",
+   "book": "286",
+   "page": "381",
+   "remarks": "See Record; In re"
+  },
+  {
+   "grantee": "First Energy Properties of Texas, Inc., et al",
+   "grantor": "National Oil Program Ltd.-82-A, et al",
+   "kind": "Sub. Trustee Deed",
+   "inst_date": "7 7 87",
+   "file_date": "7 17 87",
+   "file_time": "",
+   "book": "286",
+   "page": "591",
+   "remarks": "See Record; In re"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "National Oil Program Ltd.-82A, et al",
+   "kind": "Affid",
+   "inst_date": "6 18 87",
+   "file_date": "7 17 87",
+   "file_time": "",
+   "book": "286",
+   "page": "606",
+   "remarks": "See Record; In re"
+  },
+  {
+   "grantee": "First Energy Properties of Texas, Inc.",
+   "grantor": "National Oil Program Ltd.-82-B, et al",
+   "kind": "Sub. Trustee Deed",
+   "inst_date": "7 7 87",
+   "file_date": "7 17 87",
+   "file_time": "",
+   "book": "286",
+   "page": "631",
+   "remarks": "See Record; In re"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "National Oil Program Ltd.-82-B, et al",
+   "kind": "Affid",
+   "inst_date": "6 18 87",
+   "file_date": "7 17 87",
+   "file_time": "",
+   "book": "286",
+   "page": "641",
+   "remarks": "See Record; In re"
+  },
+  {
+   "grantee": "The Northern Trust Co., Trustee, et al",
+   "grantor": "Nugget Oil Corp.",
+   "kind": "Assign. O&G Lse.",
+   "inst_date": "6 26 87",
+   "file_date": "7 24 87",
+   "file_time": "",
+   "book": "286",
+   "page": "723",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robert R. Ross, et ux",
+   "grantor": "Nettie Millhollon Educational Trust Est., et al",
+   "kind": "O&G Lse",
+   "inst_date": "6 22 86",
+   "file_date": "7 28 87",
+   "file_time": "",
+   "book": "287",
+   "page": "65",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nippon Central N.S. Oil Co., Ltd., et al",
+   "grantor": "Nippon Central N.S. Oil Co., Ltd., et al",
+   "kind": "Assign. of Overriding Royalty",
+   "inst_date": "8 28 87",
+   "file_date": "9 24 87",
+   "file_time": "",
+   "book": "288",
+   "page": "713",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "American Production Partnership-V, et al",
+   "grantor": "Ninian Oil Corp.",
+   "kind": "Assign. of Oil & Gas Lease",
+   "inst_date": "10 30 87",
+   "file_date": "11 13 87",
+   "file_time": "",
+   "book": "290",
+   "page": "269",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phoenix Mutual Life Ins. Co., et al",
+   "grantor": "Ninian Oil Finance Corp.",
+   "kind": "Conveyance of Net Profits Payment",
+   "inst_date": "10 30 87",
+   "file_date": "11 13 87",
+   "file_time": "",
+   "book": "290",
+   "page": "276",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page numbered 103, Direct General Index to Deeds, Martin County, Texas. Handwritten; several kind-of-instrument entries are hard to read, so those readings are approximate.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1374,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Ep3fFuj6aWW5stu2LzZNb4"
+ },
+ "read": "2026-10-15 04:54"
+}

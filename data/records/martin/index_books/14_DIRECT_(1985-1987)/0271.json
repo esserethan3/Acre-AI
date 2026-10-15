@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "14 DIRECT (1985-1987)",
+ "page": 271,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "The Public",
+   "grantor": "McMorries, Don, Ind. Ex. In Re: R. H. Cassiburg",
+   "kind": "Affid.",
+   "inst_date": "6 2 87",
+   "file_date": "6 2 87",
+   "file_time": "",
+   "book": "285",
+   "page": "467",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "McMorries, Don, Ind. Ex. In Re:",
+   "kind": "Trustee's Deed",
+   "inst_date": "6 2 87",
+   "file_date": "6 2 87",
+   "file_time": "",
+   "book": "285",
+   "page": "470",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Richard A. Jennings, Trustee",
+   "grantor": "McVay, Ted",
+   "kind": "Assign. 10/R",
+   "inst_date": "9 1 87",
+   "file_date": "9 3 87",
+   "file_time": "",
+   "book": "288",
+   "page": "41",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exxon Gas Processing Co.",
+   "grantor": "McMorries, Don",
+   "kind": "Pipeline Easement",
+   "inst_date": "7 1 87",
+   "file_date": "10 7 87",
+   "file_time": "",
+   "book": "289",
+   "page": "178",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R. C. Kimball",
+   "grantor": "McMahon, etal, Ruth Currie",
+   "kind": "Ob+mz",
+   "inst_date": "9 9 87",
+   "file_date": "11 16 87",
+   "file_time": "",
+   "book": "290",
+   "page": "317",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Atlantic Richfield Co.",
+   "grantor": "McMorries, etux, Billy Ray",
+   "kind": "OG+MZ",
+   "inst_date": "10 28 87",
+   "file_date": "12 14 87",
+   "file_time": "",
+   "book": "291",
+   "page": "503",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 37 at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Only 6 lines filled; the rest of the page is blank. Handwritten, with some uncertain readings. The first line has 'R. H. Cassiburg' written above the grantor name. The grantee and description columns are partly merged on the Jennings line (description 'See Record' appears to be in the description column). Kind of instrument readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 756,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01EPUqr1uVzGQ5rWe6LtPNEY"
+ },
+ "read": "2026-10-15 04:54"
+}

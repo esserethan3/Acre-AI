@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "14 DIRECT (1985-1987)",
+ "page": 315,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "First National Bank, Stanton",
+   "grantor": "Phillips, J. Ross",
+   "kind": "Transfer of Lien",
+   "inst_date": "6 15 87",
+   "file_date": "6 16 87",
+   "file_time": "",
+   "book": "MML 9",
+   "page": "715",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John Philips, et al",
+   "grantor": "Philips, et al, John",
+   "kind": "Assign. O&G Lse",
+   "inst_date": "6 3 87",
+   "file_date": "6 22 87",
+   "file_time": "",
+   "book": "285",
+   "page": "755",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "HCW Inc.",
+   "grantor": "Phillips, et al, Dave",
+   "kind": "Assign.",
+   "inst_date": "3 1 87",
+   "file_date": "6 25 87",
+   "file_time": "",
+   "book": "286",
+   "page": "55",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Trinity Production Co.",
+   "grantor": "Platt, et al, C. Ronald",
+   "kind": "Assign.",
+   "inst_date": "7 1 87",
+   "file_date": "9 10 87",
+   "file_time": "",
+   "book": "289",
+   "page": "293",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jet Oil Co.",
+   "grantor": "Phillips, et al, Edgar",
+   "kind": "O&G Lse",
+   "inst_date": "9 1 87",
+   "file_date": "9 14 87",
+   "file_time": "",
+   "book": "288",
+   "page": "422",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jet Oil Co.",
+   "grantor": "Phillips, et al, Fred",
+   "kind": "O&G Lse",
+   "inst_date": "9 1 87",
+   "file_date": "9 14 87",
+   "file_time": "",
+   "book": "288",
+   "page": "422",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jet Oil Co.",
+   "grantor": "Phillips, et al, Edgar Allen",
+   "kind": "O&G Lse",
+   "inst_date": "9 1 87",
+   "file_date": "9 14 87",
+   "file_time": "",
+   "book": "288",
+   "page": "422",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parker & Parsley Petroleum Co., et al",
+   "grantor": "Fletcher, et al, Eugene",
+   "kind": "Assign. O&G Lse Bill of Sale",
+   "inst_date": "9 1 87",
+   "file_date": "12 2 87",
+   "file_time": "",
+   "book": "291",
+   "page": "119",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 77 at top left. Heading: Direct General Index to Deeds \u2014 Martin County, Texas. Remaining lines blank. Kind of instrument entries are hard to read; some are approximate.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 859,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Ep3fFuj6aWW5stu2LzZNb4"
+ },
+ "read": "2026-10-15 04:54"
+}

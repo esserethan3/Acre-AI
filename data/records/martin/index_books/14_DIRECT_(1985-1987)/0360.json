@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "14 DIRECT (1985-1987)",
+ "page": 360,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Carlow Corp.",
+   "grantor": "Saltmar, et al, Pauline",
+   "kind": "Assgt. of Int. in O&G Lse.",
+   "inst_date": "7 1 87",
+   "file_date": "9 3 87",
+   "file_time": "",
+   "book": "281",
+   "page": "216",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Douglas H. Christensen",
+   "grantor": "Sackett, et ux, J. B.",
+   "kind": "O,G+M Lse.",
+   "inst_date": "7 15 87",
+   "file_date": "8 26 87",
+   "file_time": "",
+   "book": "287",
+   "page": "661",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Kitty Goldschmidt, Trustee, et al",
+   "grantor": "Salter, et al, Donald, Trustee",
+   "kind": "Indenture",
+   "inst_date": "6 29 87",
+   "file_date": "10 6 87",
+   "file_time": "",
+   "book": "289",
+   "page": "159",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips 66 Natural Gas Co.",
+   "grantor": "Salch, et al, John",
+   "kind": "R/W Contract",
+   "inst_date": "7 28 87",
+   "file_date": "10 27 87",
+   "file_time": "",
+   "book": "289",
+   "page": "643",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phillips 66 Natural Gas Co.",
+   "grantor": "Salch, et al, John",
+   "kind": "R/W Contract",
+   "inst_date": "7 28 87",
+   "file_date": "10 27 87",
+   "file_time": "",
+   "book": "289",
+   "page": "647",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Adobe Resources Corp.",
+   "grantor": "Sale, et al, Lula Mae, Co-Trustee",
+   "kind": "Pipeline R/W Agmt.",
+   "inst_date": "10 22 87",
+   "file_date": "11 19 87",
+   "file_time": "",
+   "book": "290",
+   "page": "443",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 1 at top left. Heading: Direct General Index to Deeds \u2014 Martin County, Texas. Grantor split into surname/given name columns. Rest of the page is blank. Some kind-of-instrument entries are hard to read (first row is partly smudged).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 723,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_016gX2HTncymcV69J4c2NNAw"
+ },
+ "read": "2026-10-15 04:54"
+}

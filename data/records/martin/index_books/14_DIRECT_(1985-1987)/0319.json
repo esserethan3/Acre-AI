@@ -1,0 +1,186 @@
+{
+ "county": "Martin",
+ "book": "14 DIRECT (1985-1987)",
+ "page": 319,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Shell Oil Co.",
+   "grantor": "Purvis, J. H.",
+   "kind": "Assign. ORRs Lt.",
+   "inst_date": "11 20 84",
+   "file_date": "1 21 85",
+   "file_time": "",
+   "book": "250",
+   "page": "609",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rosie L. Young",
+   "grantor": "Purser, et al, William Riley",
+   "kind": "W.D.",
+   "inst_date": "1 14 85",
+   "file_date": "1 23 85",
+   "file_time": "",
+   "book": "250",
+   "page": "731",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Purvis, et al, J. H.",
+   "kind": "Affid.",
+   "inst_date": "3 25 85",
+   "file_date": "3 26 85",
+   "file_time": "",
+   "book": "253",
+   "page": "585",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jack D. Wilkinson, et al",
+   "grantor": "Purvis, J. H.",
+   "kind": "Release O&G Lse.",
+   "inst_date": "3 25 85",
+   "file_date": "3 26 85",
+   "file_time": "",
+   "book": "253",
+   "page": "587",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Amoco Production Co.",
+   "grantor": "Puller, et al, Bill",
+   "kind": "O&G Lse. Assign.",
+   "inst_date": "9 10 84",
+   "file_date": "4 24 85",
+   "file_time": "",
+   "book": "255",
+   "page": "309",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exxon Corp.",
+   "grantor": "Pyle, Dec'd, et al, Ada, U/X/O",
+   "kind": "O&G Lse.",
+   "inst_date": "10 1 85",
+   "file_date": "12 17 85",
+   "file_time": "",
+   "book": "266",
+   "page": "497",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Exxon Corp., et al",
+   "grantor": "Pyle, Dec'd, et al, Ada, U/X/O",
+   "kind": "Partial Division Order",
+   "inst_date": "10 1 85",
+   "file_date": "12 17 85",
+   "file_time": "",
+   "book": "266",
+   "page": "505",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Marcum Drilling Co.",
+   "grantor": "Purvis, J. H.",
+   "kind": "Assign. O/R Lse.",
+   "inst_date": "12 30 82",
+   "file_date": "2 21 86",
+   "file_time": "",
+   "book": "270",
+   "page": "173",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Don Furman",
+   "grantor": "Puckett, et ux, Blake M.",
+   "kind": "O&G+MX",
+   "inst_date": "4 28 86",
+   "file_date": "7 14 86",
+   "file_time": "",
+   "book": "274",
+   "page": "353",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Don Furman",
+   "grantor": "Puckett, et ux, Jack J.",
+   "kind": "O&G+MX",
+   "inst_date": "4 25 86",
+   "file_date": "7 14 86",
+   "file_time": "",
+   "book": "274",
+   "page": "355",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Don Furman",
+   "grantor": "Puckett, Robert E.",
+   "kind": "O&G+MX",
+   "inst_date": "4 25 86",
+   "file_date": "7 14 86",
+   "file_time": "",
+   "book": "274",
+   "page": "357",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "First Natl Bank of Midland",
+   "grantor": "Purvis, Howard D.",
+   "kind": "Assign.",
+   "inst_date": "7 29 83",
+   "file_date": "1 9 87",
+   "file_time": "",
+   "book": "280",
+   "page": "459",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "James Ruben Purvis, et al",
+   "grantor": "Purvis, et al, J. H.",
+   "kind": "Assign. + Convey.",
+   "inst_date": "10 31 87",
+   "file_date": "11 13 87",
+   "file_time": "",
+   "book": "290",
+   "page": "259",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "James Ruben Purvis, et al",
+   "grantor": "Purvis, et al, Margaret",
+   "kind": "Assign. + Convey.",
+   "inst_date": "10 31 87",
+   "file_date": "11 13 87",
+   "file_time": "",
+   "book": "290",
+   "page": "259",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Phoenix Grayburg Field Water Unit (agreement)",
+   "grantor": "Purvis, James H.",
+   "kind": "Ratif. of Unit Agree., etc",
+   "inst_date": "11 5 87",
+   "file_date": "11 19 87",
+   "file_time": "",
+   "book": "290",
+   "page": "451",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 83. Heading: Direct General Index to Deeds, Martin County, Texas. Rest of page blank. No time columns.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1529,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Ep3fFuj6aWW5stu2LzZNb4"
+ },
+ "read": "2026-10-15 04:54"
+}

@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "14 DIRECT (1985-1987)",
+ "page": 468,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Gene Wheeler, etal",
+   "grantor": "Yates, etal, Marshall A.",
+   "kind": "M+M L",
+   "inst_date": "10 23 87",
+   "file_date": "10 26 87",
+   "file_time": "",
+   "book": "MML 9",
+   "page": "737",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saxon Oil Development Partnership, et al",
+   "grantor": "Yates, etal, Karol Kay",
+   "kind": "Assign. & Convey.",
+   "inst_date": "10 1 87",
+   "file_date": "12 11 87",
+   "file_time": "",
+   "book": "291",
+   "page": "361",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Saxon Oil Development Partnership, et al",
+   "grantor": "Yates, etal, Wilbur F.",
+   "kind": "Assign. & Convey.",
+   "inst_date": "10 1 87",
+   "file_date": "12 11 87",
+   "file_time": "",
+   "book": "291",
+   "page": "361",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Yates, et al Bobbye, Tamarion Gray, Dec'd (Life Est of)",
+   "kind": "Affid. of Heirship",
+   "inst_date": "12 16 87",
+   "file_date": "12 17 87",
+   "file_time": "",
+   "book": "291",
+   "page": "593",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Yates, et al Bobbye, Est of George Gray, Dec'd",
+   "kind": "Affid. of Heirship",
+   "inst_date": "12 16 87",
+   "file_date": "12 17 87",
+   "file_time": "",
+   "book": "291",
+   "page": "594",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 71 at top right. Heading: Direct General Index to Deeds, Martin County, Texas. Grantor names in last two rows are partly unclear. The rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 607,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_013ba16CLna6FzA7bgpnN4iT"
+ },
+ "read": "2026-10-15 04:54"
+}

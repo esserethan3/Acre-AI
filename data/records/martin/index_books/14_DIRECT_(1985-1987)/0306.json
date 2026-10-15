@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "14 DIRECT (1985-1987)",
+ "page": 306,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Mitchell R. Ritter, et al",
+   "grantor": "O'Brien Goins Simpson, Exploration Co, et al",
+   "kind": "Assign O/R Int",
+   "inst_date": "10 17 85",
+   "file_date": "12 17 87",
+   "file_time": "",
+   "book": "291",
+   "page": "767",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mitchell R. Ritter, et al",
+   "grantor": "O'Brien Goins Simpson, Exploration Co, et al",
+   "kind": "Assign O/R Int",
+   "inst_date": "10 17 85",
+   "file_date": "12 17 87",
+   "file_time": "",
+   "book": "291",
+   "page": "770",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mitchell R. Ritter, et al",
+   "grantor": "O'Brien Goins Simpson, Exploration Co, et al",
+   "kind": "Assign O/R Int",
+   "inst_date": "10 17 85",
+   "file_date": "12 17 87",
+   "file_time": "",
+   "book": "291",
+   "page": "773",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mitchell R. Ritter, et al",
+   "grantor": "O'Brien Goins Simpson, Exploration Co, et al",
+   "kind": "Assign O/R Int",
+   "inst_date": "10 17 85",
+   "file_date": "12 17 87",
+   "file_time": "",
+   "book": "291",
+   "page": "777",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mitchell R. Ritter, et al",
+   "grantor": "O'Brien Goins Simpson, Exploration Co, et al",
+   "kind": "Assign O/R Int",
+   "inst_date": "10 17 85",
+   "file_date": "12 17 87",
+   "file_time": "",
+   "book": "291",
+   "page": "779",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mitchell R. Ritter, et al",
+   "grantor": "O'Brien Goins Simpson, Exploration Co, et al",
+   "kind": "Assign O/R Int",
+   "inst_date": "10 17 85",
+   "file_date": "12 17 87",
+   "file_time": "",
+   "book": "291",
+   "page": "781",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mitchell R. Ritter, et al",
+   "grantor": "O'Brien, Goins Simpson, Exploration Co, et al",
+   "kind": "Assign O/R Int",
+   "inst_date": "10 17 85",
+   "file_date": "12 17 87",
+   "file_time": "",
+   "book": "291",
+   "page": "783",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 105 handwritten at top right. Heading: Direct General Index to Deeds - Martin County, Texas. Grantor surname/given name columns run together. Tab letter marks along the left edge. Remaining lines are blank. Description column reads 'See Record'; no acreage entries.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 895,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Ep3fFuj6aWW5stu2LzZNb4"
+ },
+ "read": "2026-10-15 04:54"
+}

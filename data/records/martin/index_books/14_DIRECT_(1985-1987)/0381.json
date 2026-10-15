@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "14 DIRECT (1985-1987)",
+ "page": 381,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Rickey Mims",
+   "grantor": "Sprawls, et al, Raymond",
+   "kind": "W.D.",
+   "inst_date": "8 4 87",
+   "file_date": "9 23 87",
+   "file_time": "",
+   "book": "288",
+   "page": "760",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ex Re: Estate of",
+   "grantor": "Sparks, Lou Ella, Dec'd",
+   "kind": "Probate Cert.",
+   "inst_date": "9 24 87",
+   "file_date": "9 29 87",
+   "file_time": "",
+   "book": "288",
+   "page": "777",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Betty A. Allen et al",
+   "grantor": "Sprawls, et al, Raymond",
+   "kind": "W.D. Corr.",
+   "inst_date": "9 11 87",
+   "file_date": "11 2 87",
+   "file_time": "",
+   "book": "290",
+   "page": "114",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Parker & Parsley Petroleum Co.",
+   "grantor": "Sparks, et ux, Louis",
+   "kind": "Partial assmt of O&G M L",
+   "inst_date": "12 1 87",
+   "file_date": "12 21 87",
+   "file_time": "",
+   "book": "292",
+   "page": "11",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Shell Western E+P Inc.",
+   "grantor": "Sparks, et al, Don L.",
+   "kind": "Assign. O+G L",
+   "inst_date": "12 4 87",
+   "file_date": "12 29 87",
+   "file_time": "",
+   "book": "292",
+   "page": "209",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 19 at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Grantor surnames (Sprawls/Sparks/Sparer) are hard to read; the third row's surname may be Sprawls. The 4th row's surname may be Sparks. Date of Instrument and Date of Filing columns have no hour/min columns. The remainder of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 646,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_016gX2HTncymcV69J4c2NNAw"
+ },
+ "read": "2026-10-15 04:54"
+}

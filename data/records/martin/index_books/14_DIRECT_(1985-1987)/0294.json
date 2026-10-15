@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "14 DIRECT (1985-1987)",
+ "page": 294,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Joe E. Nobles",
+   "grantor": "Nichols, Martha",
+   "kind": "Partial Assgmt. O,G+M Lse.",
+   "inst_date": "4 1 87",
+   "file_date": "7 21 87",
+   "file_time": "",
+   "book": "286",
+   "page": "635",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "HWS Producing, Inc.",
+   "grantor": "Nichols, et ux, Elois",
+   "kind": "O,G+M Lse.",
+   "inst_date": "7 15 87",
+   "file_date": "9 29 87",
+   "file_time": "",
+   "book": "288",
+   "page": "755",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mark W. Kennemer aka Mark Kennemer, et ux",
+   "grantor": "Nichols, et al, Ronald R.",
+   "kind": "W.D.",
+   "inst_date": "9 21 87",
+   "file_date": "9 30 87",
+   "file_time": "",
+   "book": "289",
+   "page": "1",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mark W. Kennemer aka Mark Kennemer, et ux",
+   "grantor": "Nichols, et al, Gary D.",
+   "kind": "W.D.",
+   "inst_date": "9 21 87",
+   "file_date": "9 30 87",
+   "file_time": "",
+   "book": "289",
+   "page": "1",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Furmax-Shaw, Inc.",
+   "grantor": "Nichelson, et al, Ray Wake",
+   "kind": "O,G+M Lse.",
+   "inst_date": "6 24 87",
+   "file_date": "11 19 87",
+   "file_time": "",
+   "book": "290",
+   "page": "459",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 57 at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Grantor surnames Nichols/Nichelson. Rest of page blank. Several readings are uncertain (names, kind of instrument on the first line).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 628,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01Ep3fFuj6aWW5stu2LzZNb4"
+ },
+ "read": "2026-10-15 04:54"
+}

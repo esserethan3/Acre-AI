@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "14 DIRECT (1985-1987)",
+ "page": 342,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "In the matter of the Est. of",
+   "grantor": "Rit, Jessie Lee, Dec'd",
+   "kind": "C/C Probate",
+   "inst_date": "1 16 87",
+   "file_date": "1 26 87",
+   "file_time": "",
+   "book": "281",
+   "page": "269",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Santiago Rivas",
+   "grantor": "Rivas, et al, Alberto",
+   "kind": "W.D.",
+   "inst_date": "5 10 86",
+   "file_date": "3 30 87",
+   "file_time": "",
+   "book": "283",
+   "page": "695",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Santiago Rivas",
+   "grantor": "Rivas, et al, Baltazar T.",
+   "kind": "W.D.",
+   "inst_date": "5 10 86",
+   "file_date": "3 30 87",
+   "file_time": "",
+   "book": "283",
+   "page": "695",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Santiago Rivas",
+   "grantor": "Rivas, et al, Juan T.",
+   "kind": "W.D.",
+   "inst_date": "5 10 86",
+   "file_date": "3 30 87",
+   "file_time": "",
+   "book": "283",
+   "page": "695",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Santiago Rivas",
+   "grantor": "Rivas, et al, Jose T.",
+   "kind": "W.D.",
+   "inst_date": "5 10 86",
+   "file_date": "3 30 87",
+   "file_time": "",
+   "book": "283",
+   "page": "695",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Texas Electric Service Co.",
+   "grantor": "Ringener, et al, W. A., b-i-f & agent",
+   "kind": "Easement + R/W",
+   "inst_date": "5 28 87",
+   "file_date": "7 23 87",
+   "file_time": "",
+   "book": "286",
+   "page": "717",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Texas Electric Service Co.",
+   "grantor": "Ringener, et al, W. J., b-i-f & agent",
+   "kind": "Easement + R/W",
+   "inst_date": "5 28 87",
+   "file_date": "7 23 87",
+   "file_time": "",
+   "book": "286",
+   "page": "717",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Texas Electric Service Co.",
+   "grantor": "Ringener, et al, Merl, b-i-f & agent",
+   "kind": "Easement + R/W",
+   "inst_date": "5 28 87",
+   "file_date": "7 23 87",
+   "file_time": "",
+   "book": "286",
+   "page": "717",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Texas Electric Service Co.",
+   "grantor": "Ringener, et al, Lela M., b-i-f & agent",
+   "kind": "Easement + R/W",
+   "inst_date": "5 28 87",
+   "file_date": "7 23 87",
+   "file_time": "",
+   "book": "286",
+   "page": "717",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jet Oil Co.",
+   "grantor": "Ringener, et al, Francis",
+   "kind": "O&G La",
+   "inst_date": "9 1 87",
+   "file_date": "9 14 87",
+   "file_time": "",
+   "book": "288",
+   "page": "422",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mitchell R. Ritter, et al",
+   "grantor": "Ritter, et al, Mitchell R.",
+   "kind": "Assign. O&G Lse.",
+   "inst_date": "10 17 85",
+   "file_date": "12 17 87",
+   "file_time": "",
+   "book": "291",
+   "page": "769",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mitchell R. Ritter, et al",
+   "grantor": "Ritter, et al, Mitchell R.",
+   "kind": "Assign. O&G Lse.",
+   "inst_date": "10 17 85",
+   "file_date": "12 17 87",
+   "file_time": "",
+   "book": "291",
+   "page": "770",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mitchell R. Ritter, et al",
+   "grantor": "Ritter, et al, Mitchell R.",
+   "kind": "Assign. O&G Lse.",
+   "inst_date": "10 17 85",
+   "file_date": "12 17 87",
+   "file_time": "",
+   "book": "291",
+   "page": "773",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mitchell R. Ritter, et al",
+   "grantor": "Ritter, et al, Mitchell R.",
+   "kind": "Assign. O&G Lse.",
+   "inst_date": "10 17 85",
+   "file_date": "12 17 87",
+   "file_time": "",
+   "book": "291",
+   "page": "777",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mitchell R. Ritter, et al",
+   "grantor": "Ritter, et al, Mitchell R.",
+   "kind": "Assign. O&G Lse.",
+   "inst_date": "10 17 85",
+   "file_date": "12 17 87",
+   "file_time": "",
+   "book": "291",
+   "page": "779",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mitchell R. Ritter, et al",
+   "grantor": "Ritter, et al, Mitchell R.",
+   "kind": "Assign. O&G Lse.",
+   "inst_date": "10 17 85",
+   "file_date": "12 17 87",
+   "file_time": "",
+   "book": "291",
+   "page": "781",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mitchell R. Ritter, et al",
+   "grantor": "Ritter, et al, Mitchell R.",
+   "kind": "Assign. O&G Lse.",
+   "inst_date": "10 17 85",
+   "file_date": "12 17 87",
+   "file_time": "",
+   "book": "291",
+   "page": "783",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Ripley, Atty in Chg., Edward L.",
+   "kind": "C/C Notice of Filing Ch. 11 under the US Bankruptcy Code",
+   "inst_date": "12 14 87",
+   "file_date": "12 22 87",
+   "file_time": "",
+   "book": "292",
+   "page": "31",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 93 at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Grantor section R (Ri-Rip). Handwritten; some words uncertain. No time column present.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1948,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_016gX2HTncymcV69J4c2NNAw"
+ },
+ "read": "2026-10-15 04:54"
+}

@@ -5,7 +5,7 @@
  "side": "direct",
  "record_book": "DR",
  "read_by": "assistant reading of the page image (vision), '?' marks a word not read with confidence",
- "read": "2026-10-14",
+ "read": "2026-10-15",
  "rows": [
   {
    "grantor": "Cox, John L., et al",
@@ -385,8 +385,8 @@
    "page": "815"
   },
   {
-   "grantor": "Cozzens?, Gail Alice, L.P., et al",
-   "surname": "Cozzens?, et al",
+   "grantor": "Cozzens, Gail Alice, L.P., et al",
+   "surname": "Cozzens, et al",
    "given": "Gail Alice, L.P.",
    "grantee": "Gail Alice Cozzens, et al",
    "legal": "See Record",

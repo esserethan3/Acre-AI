@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "1 DIRECT-REVERSE (1883-1907)",
+ "page": 125,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "C. C. Slaughter",
+   "grantor": "Odom, A. B.",
+   "kind": "Transfer of V.L.",
+   "inst_date": "May 10 1907",
+   "file_date": "May 11 1907",
+   "file_time": "9 a.m",
+   "book": "8",
+   "page": "85",
+   "remarks": ""
+  },
+  {
+   "grantee": "J. B. Aadden",
+   "grantor": "Orson, Frank",
+   "kind": "W.D.",
+   "inst_date": "May 11 1907",
+   "file_date": "May 22 1907",
+   "file_time": "11",
+   "book": "7",
+   "page": "361",
+   "remarks": ""
+  },
+  {
+   "grantee": "H & B Co",
+   "grantor": "Odom, W. N. Atty",
+   "kind": "W.D.",
+   "inst_date": "June 15 1907",
+   "file_date": "July 17 1907",
+   "file_time": "10",
+   "book": "7",
+   "page": "486",
+   "remarks": ""
+  },
+  {
+   "grantee": "C. H. Norton",
+   "grantor": "Odom, A. G.",
+   "kind": "W.D.",
+   "inst_date": "July 31 1907",
+   "file_date": "Aug 1 1907",
+   "file_time": "1 p.m",
+   "book": "7",
+   "page": "528",
+   "remarks": ""
+  },
+  {
+   "grantee": "J. M. Caldwell et al",
+   "grantor": "Overman, E. M.",
+   "kind": "Deed",
+   "inst_date": "June 20 1907",
+   "file_date": "Sep 14 1907",
+   "file_time": "6:30",
+   "book": "8",
+   "page": "368",
+   "remarks": ""
+  },
+  {
+   "grantee": "R. E. Griggs",
+   "grantor": "O'Brien, J. A.",
+   "kind": "Release",
+   "inst_date": "June 29 1907",
+   "file_date": "Sep 11 1907",
+   "file_time": "1",
+   "book": "8",
+   "page": "385",
+   "remarks": ""
+  },
+  {
+   "grantee": "H. B. Co.",
+   "grantor": "Odom, W. Metus",
+   "kind": "Deed",
+   "inst_date": "Aug 15 1907",
+   "file_date": "Sep 16 1907",
+   "file_time": "5",
+   "book": "8",
+   "page": "388",
+   "remarks": ""
+  }
+ ],
+ "notes": "Heading: GENERAL INDEX OF DEEDS.\u2014Direct. Seven entries; rest of the page is blank. A mark/ink blot appears in the margin beside the Overman line and a small mark beside the Orson line, neither is a strike-through. Some readings are uncertain (e.g. 'Aadden', 'Metus', 'V.L.').",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5384,
+  "output_tokens": 768,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01VR9Bf86cFrgMKQRVgUMWmM"
+ },
+ "read": "2026-10-15 12:05"
+}

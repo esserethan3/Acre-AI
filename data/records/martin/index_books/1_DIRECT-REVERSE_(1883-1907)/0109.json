@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "1 DIRECT-REVERSE (1883-1907)",
+ "page": 109,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "E. H. Morris",
+   "grantor": "Middleton, E. L. et ux",
+   "kind": "S.L.D.",
+   "inst_date": "",
+   "file_date": "",
+   "file_time": "",
+   "book": "",
+   "page": "",
+   "remarks": ""
+  },
+  {
+   "grantee": "Silas King",
+   "grantor": "Mott, J. C.",
+   "kind": "Release",
+   "inst_date": "Mar 5 1907",
+   "file_date": "Mar 6 1907",
+   "file_time": "6 P.M.",
+   "book": "6",
+   "page": "461",
+   "remarks": ""
+  },
+  {
+   "grantee": "H. B. Cox",
+   "grantor": "Moor, A. et ux",
+   "kind": "W.D.",
+   "inst_date": "Feby 5 1907",
+   "file_date": "Mar 29 1907",
+   "file_time": "1:30 P.M.",
+   "book": "7",
+   "page": "199",
+   "remarks": ""
+  },
+  {
+   "grantee": "S. C. Grist",
+   "grantor": "Merrell, W. M.",
+   "kind": "Release",
+   "inst_date": "Mar 14 1907",
+   "file_date": "Apr 6 1907",
+   "file_time": "2 P.M.",
+   "book": "6",
+   "page": "524",
+   "remarks": ""
+  },
+  {
+   "grantee": "J. T. Smith",
+   "grantor": "Merrell, W. M.",
+   "kind": "Release",
+   "inst_date": "Mar 14 1907",
+   "file_date": "Apr 6 1907",
+   "file_time": "2 P.M.",
+   "book": "6",
+   "page": "525",
+   "remarks": ""
+  },
+  {
+   "grantee": "J. H. T. Johnson",
+   "grantor": "Washburn, T. Exter",
+   "kind": "W.D.",
+   "inst_date": "Feb 26 1907",
+   "file_date": "Apr 8 1907",
+   "file_time": "8 a.m.",
+   "book": "7",
+   "page": "221",
+   "remarks": ""
+  },
+  {
+   "grantee": "C. C. Barry",
+   "grantor": "Moore, O. Setux",
+   "kind": "W.D.",
+   "inst_date": "Apr 15 1907",
+   "file_date": "Apr 16 1907",
+   "file_time": "8 a.m.",
+   "book": "7",
+   "page": "227",
+   "remarks": ""
+  },
+  {
+   "grantee": "G. W. Moore",
+   "grantor": "Moore, O. Setux",
+   "kind": "W.D.",
+   "inst_date": "Apr 15 1907",
+   "file_date": "Apr 16 1907",
+   "file_time": "8 a.m.",
+   "book": "7",
+   "page": "226",
+   "remarks": ""
+  },
+  {
+   "grantee": "Geo. E. Layne",
+   "grantor": "Morgan, F. P.",
+   "kind": "W.D.",
+   "inst_date": "Apr 30 1907",
+   "file_date": "May 1 1907",
+   "file_time": "1 P.M.",
+   "book": "7",
+   "page": "298",
+   "remarks": ""
+  },
+  {
+   "grantee": "J. C. Mott",
+   "grantor": "Mott, Chas. S.",
+   "kind": "W.D.",
+   "inst_date": "Apr 27 1907",
+   "file_date": "May 4 1907",
+   "file_time": "8 a.m.",
+   "book": "7",
+   "page": "302",
+   "remarks": ""
+  },
+  {
+   "grantee": "A. G. Young",
+   "grantor": "Moore, J. W. & L. H.",
+   "kind": "W.D.",
+   "inst_date": "May 20 1907",
+   "file_date": "May 30 1907",
+   "file_time": "10 a.m.",
+   "book": "7",
+   "page": "380",
+   "remarks": ""
+  },
+  {
+   "grantee": "Z. T. Elkin",
+   "grantor": "Murray, L. E.",
+   "kind": "W.D.",
+   "inst_date": "May 30 1907",
+   "file_date": "May 31 1907",
+   "file_time": "5 P.M.",
+   "book": "7",
+   "page": "383",
+   "remarks": ""
+  },
+  {
+   "grantee": "G. W. Norton",
+   "grantor": "Martin, W. E.",
+   "kind": "Affidavit",
+   "inst_date": "June 1 1907",
+   "file_date": "June ? 1907",
+   "file_time": "11:45 a.m.",
+   "book": "7",
+   "page": "?",
+   "remarks": ""
+  },
+  {
+   "grantee": "A. H. Barrom",
+   "grantor": "Minton, R. Estate",
+   "kind": "W.D.",
+   "inst_date": "Aug - 1907",
+   "file_date": "Aug 9 1907",
+   "file_time": "1 P.M.",
+   "book": "7",
+   "page": "541",
+   "remarks": ""
+  },
+  {
+   "grantee": "T. D. Kiman",
+   "grantor": "Martin, T. R.",
+   "kind": "W.D.",
+   "inst_date": "July 31 1907",
+   "file_date": "Aug 15 1907",
+   "file_time": "1 P.M.",
+   "book": "7",
+   "page": "556",
+   "remarks": ""
+  },
+  {
+   "grantee": "T. D. Kiman",
+   "grantor": "Martin, T. R.",
+   "kind": "W.D.",
+   "inst_date": "July 31 1907",
+   "file_date": "Aug 15 1907",
+   "file_time": "1 P.M.",
+   "book": "7",
+   "page": "555",
+   "remarks": ""
+  },
+  {
+   "grantee": "F. S. Dietz",
+   "grantor": "Martin, T. R.",
+   "kind": "W.D.",
+   "inst_date": "Aug 8 1907",
+   "file_date": "Aug 17 1907",
+   "file_time": "9 a.m.",
+   "book": "7",
+   "page": "560",
+   "remarks": ""
+  },
+  {
+   "grantee": "J. M. Caldwell et al",
+   "grantor": "Miller, Emma",
+   "kind": "Deed",
+   "inst_date": "May 17 1907",
+   "file_date": "Sep 14 1907",
+   "file_time": "6:30 P.M.",
+   "book": "8",
+   "page": "347",
+   "remarks": ""
+  },
+  {
+   "grantee": "J. M. Caldwell et al",
+   "grantor": "Murphy, Daniel, Estate",
+   "kind": "Deed",
+   "inst_date": "June 28 1907",
+   "file_date": "Sep 14 1907",
+   "file_time": "6:30 P.M.",
+   "book": "8",
+   "page": "366",
+   "remarks": ""
+  },
+  {
+   "grantee": "A. S. Myers",
+   "grantor": "Meeks, Sa. Ex.; B. B. Cockran ex.",
+   "kind": "W.D.",
+   "inst_date": "Sep 3 1907",
+   "file_date": "Sep 19 1907",
+   "file_time": "11:30 a.m.",
+   "book": "8",
+   "page": "396",
+   "remarks": "grantors bracketed together"
+  },
+  {
+   "grantee": "J. H. T. Johnson",
+   "grantor": "Washburn, T. Exter",
+   "kind": "W.D.",
+   "inst_date": "Feb 26 1907",
+   "file_date": "Apr 8 1907",
+   "file_time": "8 a.m.",
+   "book": "7",
+   "page": "223",
+   "remarks": ""
+  }
+ ],
+ "notes": "Heading: GENERAL INDEX OF DEEDS\u2014Direct. One line struck through (Martin S. W. to R. L. Slaughter, W.D., Dec 11 1906, filed Dec 13 1906, book 7 p 177) omitted. The first row has no dates/book/page.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5355,
+  "output_tokens": 2133,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01VR9Bf86cFrgMKQRVgUMWmM"
+ },
+ "read": "2026-10-15 12:05"
+}

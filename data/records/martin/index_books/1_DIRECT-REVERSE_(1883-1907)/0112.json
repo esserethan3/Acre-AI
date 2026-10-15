@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "1 DIRECT-REVERSE (1883-1907)",
+ "page": 112,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Mullaney, D. J.",
+   "grantor": "Comptroller",
+   "kind": "W. Tax Receipt",
+   "inst_date": "July 22 1907",
+   "file_date": "July 24 1907",
+   "file_time": "8 a m",
+   "book": "8",
+   "page": "277 to 285",
+   "remarks": ""
+  },
+  {
+   "grantee": "Megonigle, S. S.",
+   "grantor": "D. J. Wilson",
+   "kind": "W.D.",
+   "inst_date": "Apl 29 1907",
+   "file_date": "July 13 1907",
+   "file_time": "1 P.m",
+   "book": "8",
+   "page": "271",
+   "remarks": ""
+  },
+  {
+   "grantee": "Minton, A. A.",
+   "grantor": "Thomas M. Konz",
+   "kind": "W.D.",
+   "inst_date": "Feby 29 1907",
+   "file_date": "Aug 9 1907",
+   "file_time": "1 P.m",
+   "book": "7",
+   "page": "540",
+   "remarks": ""
+  },
+  {
+   "grantee": "Martin, T. R.",
+   "grantor": "W. G. Strickland",
+   "kind": "W.D.",
+   "inst_date": "July 5 1907",
+   "file_date": "Aug 15 1907",
+   "file_time": "1 P.m",
+   "book": "7",
+   "page": "554",
+   "remarks": ""
+  },
+  {
+   "grantee": "",
+   "grantor": "F. O. Aiken",
+   "kind": "Release",
+   "inst_date": "June 30 1907",
+   "file_date": "Aug 15 1907",
+   "file_time": "1 P.m",
+   "book": "8",
+   "page": "312",
+   "remarks": ""
+  },
+  {
+   "grantee": "Macks & Cockran",
+   "grantor": "D. J. Wilson",
+   "kind": "W.D.",
+   "inst_date": "July 8 1907",
+   "file_date": "Aug 31 1907",
+   "file_time": "1 P.m",
+   "book": "7",
+   "page": "598",
+   "remarks": ""
+  },
+  {
+   "grantee": "Moore, T. S.",
+   "grantor": "H. B. Cry",
+   "kind": "W.D.",
+   "inst_date": "July 10 1907",
+   "file_date": "Sep 17 1907",
+   "file_time": "9:00 a m",
+   "book": "7",
+   "page": "618",
+   "remarks": ""
+  },
+  {
+   "grantee": "",
+   "grantor": "Cox & Young",
+   "kind": "W.D.",
+   "inst_date": "July 10 1907",
+   "file_date": "Sep 7 1907",
+   "file_time": "9:00 a m",
+   "book": "7",
+   "page": "617",
+   "remarks": ""
+  },
+  {
+   "grantee": "Mott, J. C.",
+   "grantor": "C. L. Green",
+   "kind": "W.D.",
+   "inst_date": "Apl 29 1907",
+   "file_date": "Sep 28 1907",
+   "file_time": "11:30 a m",
+   "book": "7",
+   "page": "640",
+   "remarks": ""
+  },
+  {
+   "grantee": "Miller, H. T.",
+   "grantor": "J. M. Caldwell et al",
+   "kind": "W.D.",
+   "inst_date": "Apl 20 1907",
+   "file_date": "Sep 23 1907",
+   "file_time": "1 P m",
+   "book": "7",
+   "page": "631",
+   "remarks": ""
+  },
+  {
+   "grantee": "Meyers, S. A.",
+   "grantor": "B. B. Cochran et ux",
+   "kind": "W.D.",
+   "inst_date": "Sep 3 1907",
+   "file_date": "Sep 19 1907",
+   "file_time": "11 a m",
+   "book": "8",
+   "page": "396",
+   "remarks": ""
+  },
+  {
+   "grantee": "Moore, R. S.",
+   "grantor": "J. R. Vance",
+   "kind": "Release",
+   "inst_date": "Sep 31 1907",
+   "file_date": "Oct 1 1907",
+   "file_time": "9 a m",
+   "book": "8",
+   "page": "411",
+   "remarks": ""
+  }
+ ],
+ "notes": "Heading: GENERAL INDEX OF DEEDS\u2014Reverse. Columns on this page are Grantee then Grantor. Handwritten entries are in the M surname section. Several readings are uncertain, including the instrument kind on the first row and the month abbreviations.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5328,
+  "output_tokens": 1218,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01VR9Bf86cFrgMKQRVgUMWmM"
+ },
+ "read": "2026-10-15 12:05"
+}

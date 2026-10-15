@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "1 DIRECT-REVERSE (1883-1907)",
+ "page": 92,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Knudson, Jacob",
+   "grantor": "J. C. Hoot et ux",
+   "kind": "W.D.",
+   "inst_date": "July 20 1907",
+   "file_date": "July 22 1907",
+   "file_time": "3:30 P.M.",
+   "book": "7",
+   "page": "501",
+   "remarks": "J. F. Edmundson atty fs"
+  },
+  {
+   "grantee": "Konz, Paul & L. Green",
+   "grantor": "P. A. Peters",
+   "kind": "W.D.",
+   "inst_date": "July 19 1907",
+   "file_date": "July 22 1907",
+   "file_time": "5:30 P.M.",
+   "book": "8",
+   "page": "275",
+   "remarks": ""
+  },
+  {
+   "grantee": "Konz, John",
+   "grantor": "State of Texas",
+   "kind": "Patent",
+   "inst_date": "Dec 3 1884",
+   "file_date": "July 13 1907",
+   "file_time": "1 P.M.",
+   "book": "8",
+   "page": "270",
+   "remarks": ""
+  },
+  {
+   "grantee": "Kaderli, N.",
+   "grantor": "J. M. Caldwell et al",
+   "kind": "W.D.",
+   "inst_date": "July 16 1907",
+   "file_date": "July 27 1907",
+   "file_time": "1 P.M.",
+   "book": "7",
+   "page": "511",
+   "remarks": ""
+  },
+  {
+   "grantee": "Konz, Paul",
+   "grantor": "N. Kaderli",
+   "kind": "W.D.",
+   "inst_date": "July 27 1907",
+   "file_date": "July 27 1907",
+   "file_time": "1 P.M.",
+   "book": "7",
+   "page": "512",
+   "remarks": ""
+  },
+  {
+   "grantee": "Knudson, Jacob",
+   "grantor": "H. B. Cox",
+   "kind": "W.D.",
+   "inst_date": "July 29 1907",
+   "file_date": "July 31 1907",
+   "file_time": "11 A.M.",
+   "book": "7",
+   "page": "522",
+   "remarks": ""
+  },
+  {
+   "grantee": "Knudson, Jacob",
+   "grantor": "H. B. Cox",
+   "kind": "2 C.D.",
+   "inst_date": "July 29 1907",
+   "file_date": "July 31 1907",
+   "file_time": "11 A.M.",
+   "book": "8",
+   "page": "285",
+   "remarks": ""
+  },
+  {
+   "grantee": "Kaderli, N.",
+   "grantor": "J. A. Rizer",
+   "kind": "W.D.",
+   "inst_date": "June 27 1907",
+   "file_date": "July 12 1907",
+   "file_time": "9 A.M.",
+   "book": "7",
+   "page": "479",
+   "remarks": ""
+  },
+  {
+   "grantee": "King, Silas",
+   "grantor": "John Hulitt et ux",
+   "kind": "W.D.",
+   "inst_date": "July 17 1907",
+   "file_date": "Aug 10 1907",
+   "file_time": "10 A.M.",
+   "book": "7",
+   "page": "542",
+   "remarks": ""
+  },
+  {
+   "grantee": "King, Silas",
+   "grantor": "John Hulitt et ux",
+   "kind": "W.D.",
+   "inst_date": "July 17 1907",
+   "file_date": "Aug 10 1907",
+   "file_time": "10 A.M.",
+   "book": "7",
+   "page": "543",
+   "remarks": ""
+  },
+  {
+   "grantee": "King, Silas",
+   "grantor": "John Hulitt et ux",
+   "kind": "W.D.",
+   "inst_date": "July 17 1907",
+   "file_date": "Aug 10 1907",
+   "file_time": "10 A.M.",
+   "book": "7",
+   "page": "544",
+   "remarks": ""
+  },
+  {
+   "grantee": "King, Silas",
+   "grantor": "John Hulitt et ux",
+   "kind": "W.D.",
+   "inst_date": "July 17 1907",
+   "file_date": "Aug 10 1907",
+   "file_time": "10 A.M.",
+   "book": "7",
+   "page": "545",
+   "remarks": ""
+  },
+  {
+   "grantee": "Kaderli, N. O.",
+   "grantor": "J. R. Rizer",
+   "kind": "W.D.",
+   "inst_date": "July 22 1907",
+   "file_date": "Aug 13 1907",
+   "file_time": "1 P.M.",
+   "book": "7",
+   "page": "549",
+   "remarks": ""
+  },
+  {
+   "grantee": "Kyle, W. D.",
+   "grantor": "R. N. Grisham",
+   "kind": "W.D.",
+   "inst_date": "Aug 17 1907",
+   "file_date": "Aug 21 1907",
+   "file_time": "9 A.M.",
+   "book": "7",
+   "page": "574",
+   "remarks": ""
+  },
+  {
+   "grantee": "Knudson, Jacob",
+   "grantor": "W. D. Kidd",
+   "kind": "W.D.",
+   "inst_date": "Aug 30 1907",
+   "file_date": "Sep 3 1907",
+   "file_time": "1 P.M.",
+   "book": "8",
+   "page": "334",
+   "remarks": ""
+  },
+  {
+   "grantee": "Knudson, Jacob",
+   "grantor": "Irma Troth",
+   "kind": "2 C.D.",
+   "inst_date": "Aug 26 1907",
+   "file_date": "Aug 3? 1907",
+   "file_time": "",
+   "book": "8",
+   "page": "327",
+   "remarks": ""
+  },
+  {
+   "grantee": "King, Silas",
+   "grantor": "C. O. Hemming",
+   "kind": "W.D.",
+   "inst_date": "July ? 1907",
+   "file_date": "Sep 6 1907",
+   "file_time": "11 A.M.",
+   "book": "8",
+   "page": "339",
+   "remarks": ""
+  },
+  {
+   "grantee": "Kleppes, J. L.",
+   "grantor": "Electria McLain",
+   "kind": "W.D.",
+   "inst_date": "Aug 16 1907",
+   "file_date": "Sep 27 1907",
+   "file_time": "3 P.M.",
+   "book": "7",
+   "page": "638",
+   "remarks": ""
+  },
+  {
+   "grantee": "Kyle, Mrs. M. E.",
+   "grantor": "J. M. Caldwell et al",
+   "kind": "W.D.",
+   "inst_date": "Sep 24 1907",
+   "file_date": "Sep 27 1907",
+   "file_time": "11 A.M.",
+   "book": "7",
+   "page": "637",
+   "remarks": ""
+  },
+  {
+   "grantee": "Knudson, Jacob",
+   "grantor": "T. F. Grisham",
+   "kind": "W.D.",
+   "inst_date": "Sep 23 1907",
+   "file_date": "Sep 23 1907",
+   "file_time": "5 P.M.",
+   "book": "7",
+   "page": "634",
+   "remarks": ""
+  }
+ ],
+ "notes": "Heading: GENERAL INDEX OF DEEDS\u2014Reverse (columns printed Grantee then Grantor). Some entries are hard to read (handwriting faint). Ditto marks expanded.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5328,
+  "output_tokens": 1980,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01VR9Bf86cFrgMKQRVgUMWmM"
+ },
+ "read": "2026-10-15 12:05"
+}

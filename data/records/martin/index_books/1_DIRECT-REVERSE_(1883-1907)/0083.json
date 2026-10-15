@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "1 DIRECT-REVERSE (1883-1907)",
+ "page": 83,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "E. W. Flanagan",
+   "grantor": "Johnson, A. L., et ux",
+   "kind": "W.D.",
+   "inst_date": "May 8 1907",
+   "file_date": "May 8 1907",
+   "file_time": "4 P M",
+   "book": "7",
+   "page": "311",
+   "remarks": ""
+  },
+  {
+   "grantee": "O. Fom",
+   "grantor": "Jones, Cyrus",
+   "kind": "Release",
+   "inst_date": "May 11 1907",
+   "file_date": "May 22 1907",
+   "file_time": "11 A M",
+   "book": "8",
+   "page": "151",
+   "remarks": ""
+  },
+  {
+   "grantee": "I. A. Hutchins",
+   "grantor": "Jones, W. C.",
+   "kind": "W.D.",
+   "inst_date": "July - 1907",
+   "file_date": "July 27 1907",
+   "file_time": "1 P M",
+   "book": "7",
+   "page": "510",
+   "remarks": ""
+  },
+  {
+   "grantee": "W. C. Jones",
+   "grantor": "Jones, L. P., et ux",
+   "kind": "W.D.",
+   "inst_date": "May 25 1907",
+   "file_date": "July 27 1907",
+   "file_time": "1 P M",
+   "book": "7",
+   "page": "514",
+   "remarks": ""
+  }
+ ],
+ "notes": "Page headed 'GENERAL INDEX OF DEEDS.\u2014Direct.' Only four entries; the rest of the page is blank. Handwriting is hard to read, so several names are uncertain (e.g. 'O. Fom', 'Cyrus'). The kind on the last line is a ditto-like mark, read as W.D. The file times on lines 3 and 4 are partly ditto marks, read as 1 P M.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5355,
+  "output_tokens": 517,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01VR9Bf86cFrgMKQRVgUMWmM"
+ },
+ "read": "2026-10-15 12:05"
+}

@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "1 DIRECT-REVERSE (1883-1907)",
+ "page": 99,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantor": "King, Silas etux",
+   "grantee": "John H. Good etal",
+   "kind": "W.D.",
+   "inst_date": "Sep 7 1907",
+   "file_date": "Sep 11 1907",
+   "file_time": "11 a.m.",
+   "book": "7",
+   "page": "613",
+   "remarks": ""
+  },
+  {
+   "grantor": "King, Silas etux",
+   "grantee": "M. L. Burkhead",
+   "kind": "W.D.",
+   "inst_date": "Sep 4 1907",
+   "file_date": "Sep 4 1907",
+   "file_time": "0 P.m.",
+   "book": "7",
+   "page": "601",
+   "remarks": ""
+  },
+  {
+   "grantor": "Konz, Anna M.",
+   "grantee": "C. Tom",
+   "kind": "W.D.",
+   "inst_date": "Sep 6 1907",
+   "file_date": "Sep 7 1907",
+   "file_time": "9 a.m.",
+   "book": "7",
+   "page": "616",
+   "remarks": ""
+  },
+  {
+   "grantor": "Knudson, Jacob",
+   "grantee": "R. N. Grisham",
+   "kind": "W.D.",
+   "inst_date": "Sep 23 1907",
+   "file_date": "Sep 23 1907",
+   "file_time": "3 P.m.",
+   "book": "7",
+   "page": "632",
+   "remarks": ""
+  },
+  {
+   "grantor": "Knudson, Jacob",
+   "grantee": "R. W. Higginbotham, John G. Harris",
+   "kind": "W.D.",
+   "inst_date": "Sep 9 1907",
+   "file_date": "Sep 23 1907",
+   "file_time": "10 a.m.",
+   "book": "7",
+   "page": "630",
+   "remarks": ""
+  },
+  {
+   "grantor": "Konz, Paul + A. L. Green",
+   "grantee": "L. H. Berry",
+   "kind": "W.D.",
+   "inst_date": "Sep 18 1907",
+   "file_date": "Sep 18 1907",
+   "file_time": "3:45 P.m.",
+   "book": "7",
+   "page": "623",
+   "remarks": ""
+  },
+  {
+   "grantor": "Knudson, Jacob",
+   "grantee": "A. R. Nysborg",
+   "kind": "W.D.",
+   "inst_date": "Sep 24 1907",
+   "file_date": "Sep 24 1907",
+   "file_time": "3:10 P.m.",
+   "book": "7",
+   "page": "636",
+   "remarks": ""
+  },
+  {
+   "grantor": "Konz, Anna M.",
+   "grantee": "Joseph Bell",
+   "kind": "Release",
+   "inst_date": "",
+   "file_date": "Sep 18 1907",
+   "file_time": "3:35 P.m.",
+   "book": "8",
+   "page": "391",
+   "remarks": ""
+  },
+  {
+   "grantor": "Knudson, Jacob",
+   "grantee": "Ray Bachman",
+   "kind": "W.D.",
+   "inst_date": "Sept 30 1907",
+   "file_date": "Sept 30 1907",
+   "file_time": "1 P.m.",
+   "book": "8",
+   "page": "403",
+   "remarks": ""
+  },
+  {
+   "grantor": "Knudson, Jacob",
+   "grantee": "H. A. Jesse",
+   "kind": "W.D.",
+   "inst_date": "Sept 24 1907",
+   "file_date": "Oct 2 1907",
+   "file_time": "11 a.m.",
+   "book": "8",
+   "page": "421",
+   "remarks": ""
+  },
+  {
+   "grantor": "Konz, Anna M.",
+   "grantee": "N. E. & F. H. Tyson",
+   "kind": "Release",
+   "inst_date": "Oct 2 1907",
+   "file_date": "Oct 2 1907",
+   "file_time": "3 P.m.",
+   "book": "8",
+   "page": "419",
+   "remarks": ""
+  },
+  {
+   "grantor": "Konz, Anna M.",
+   "grantee": "East addition to Stanton town plat",
+   "kind": "",
+   "inst_date": "Jan 19 1907",
+   "file_date": "Jan 26 1907",
+   "file_time": "7 P.m.",
+   "book": "6",
+   "page": "310",
+   "remarks": ""
+  }
+ ],
+ "notes": "Heading: General Index of Deeds\u2014Direct. Handwritten entries, 1907. Kind of instrument for the last row is unclear (possibly 'town plat'). Release row has no instrument date.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5328,
+  "output_tokens": 1247,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01VR9Bf86cFrgMKQRVgUMWmM"
+ },
+ "read": "2026-10-15 12:05"
+}

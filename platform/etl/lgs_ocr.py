@@ -1,0 +1,381 @@
+#!/usr/bin/env python3
+"""
+lgs_ocr — every page of a county's delivered archive through a recorded processing route, file by
+file from the manifest (lgs_manifest.py), with a durable result per page and a checkpoint that a
+restart resumes from.
+    export ACRE_LGS_LINK='<the share link>'
+    python3 platform/etl/lgs_ocr.py --county Martin --run --hours 1.8        # process queued files until the time is up
+    python3 platform/etl/lgs_ocr.py --county Martin --run --only "Deed Records/DR VOL 1.pdf"
+    python3 platform/etl/lgs_ocr.py --county Martin --status                 # the queue and the page states, from the results on disk
+
+A page's route, in order: its native image (a PDF page's own scan, extracted as stored, or a TIFF
+frame) is hashed, so the same scan delivered twice (a volume's PDF and its TIFF set) is read once
+and every occurrence is linked to that reading; the image's ink is measured, so a page is called
+blank from the image, never from an empty reading; tesseract reads it at 300 dpi (words, lines with
+boxes, confidences); a page read poorly is checked for rotation and read again turned; the reading
+is classed:
+    transcribed            typed or printed text read with good confidence (machine reading, not reviewed)
+    partial                some text read well, some not (a stamp, a signature block, mixed hands)
+    handwriting_unreadable cursive that the local reader cannot read: the machine text is kept, marked
+                           unreliable, and the page goes to the transcription queue
+    image_mostly           a drawing (a plat, a map) or a page with little text: kept for visual review
+    blank                  the image has (almost) no ink
+    duplicate              the same scan as a page already read: the result is the other page's
+    failed                 the page could not be decoded or read: the error is kept and the page retried
+Results go to data/records/<county>/pages/<series>/<source_id>.jsonl.gz (one line a page) once a whole
+file is done; pages finished before an interruption wait in cad_local/ocr_work/<source_id>.partial.jsonl
+and are not read again. A cached copy of a source file is deleted once its results are written (the
+delivery itself is untouched, on the drive). Nothing is uploaded anywhere.
+"""
+from __future__ import annotations
+import argparse, collections, csv, gzip, hashlib, io, json, os, re, shutil, subprocess, sys, tempfile, time
+from concurrent.futures import ProcessPoolExecutor
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+PIPELINE = "pages-1"
+DPI = 300
+SERIES_ORDER = ["Official Public Records", "OGL Records", "Deed Records", "Deed Trust", "Mechanics Lein", "Federal Tax Lein", "State Tax Lein",
+                "Abstract of Judgement", "ACL", "Plats Vol 1-5", "Field Notes", "District Court Minutes", "Probate Minutes", "Index Books",
+                "OPR Index", "Updated OPR Indexes"]            # PDFs before the TIFF sets that repeat them, so a repeat is found, not read twice
+
+
+def slug(s: str) -> str:
+    return re.sub(r"[^A-Za-z0-9._-]+", "_", s).strip("_")
+
+
+def out_dir(county: str) -> str:
+    return os.path.join(ROOT, "data", "records", county.lower(), "pages")
+
+
+def work_dir() -> str:
+    return os.environ.get("ACRE_OCR_WORK") or os.path.join(ROOT, "cad_local", "ocr_work")
+
+
+def result_path(county: str, rec: dict) -> str:
+    return os.path.join(out_dir(county), slug(rec["series"]), rec["source_id"] + ".jsonl.gz")
+
+
+def engine() -> str:
+    v = subprocess.run(["tesseract", "--version"], capture_output=True, text=True).stdout.split("\n")[0].strip()
+    return f"{v} (eng, LSTM, psm 3, {DPI} dpi)"
+
+
+# ------------------------------------------------------------------ images --
+def pdf_image_list(path: str) -> dict:
+    """Per page: the scans stored on it (pdfimages -list)."""
+    out = collections.defaultdict(list)
+    txt = subprocess.run(["pdfimages", "-list", path], capture_output=True, text=True).stdout.splitlines()[2:]
+    for line in txt:
+        p = line.split()
+        if len(p) >= 14 and p[2] == "image":
+            out[int(p[0])].append({"w": int(p[3]), "h": int(p[4]), "color": p[5], "bpc": int(p[7]), "enc": p[8], "xppi": p[12], "yppi": p[13]})
+    return out
+
+
+def native_image(path: str, fmt: str, pos: int, tmp: str, imgs: list | None):
+    """The page as scanned. A PDF page holding one scan gives that scan, extracted as stored; any other
+    PDF page (several images, vector content) is rendered at 300 dpi."""
+    from PIL import Image
+    Image.MAX_IMAGE_PIXELS = None
+    if fmt == "pdf":
+        if imgs and len(imgs) == 1:
+            base = os.path.join(tmp, f"n{pos}")
+            subprocess.run(["pdfimages", "-f", str(pos), "-l", str(pos), "-png", path, base], check=True, capture_output=True, timeout=300)
+            fn = next(os.path.join(tmp, f) for f in os.listdir(tmp) if f.startswith(f"n{pos}-") and f.endswith(".png"))
+            im = Image.open(fn); im.load(); os.remove(fn)
+            try:
+                dpi = float(imgs[0]["xppi"])
+            except ValueError:
+                dpi = 300.0
+            return im, dpi, "native scan"
+        base = os.path.join(tmp, f"r{pos}")
+        subprocess.run(["pdftoppm", "-f", str(pos), "-l", str(pos), "-r", str(DPI), "-gray", "-png", path, base], check=True, capture_output=True, timeout=300)
+        fn = next(os.path.join(tmp, f) for f in os.listdir(tmp) if f.startswith(f"r{pos}-") and f.endswith(".png"))
+        im = Image.open(fn); im.load(); os.remove(fn)
+        return im, float(DPI), "rendered (page is not a single scan)"
+    im = Image.open(path)
+    im.seek(pos - 1); im.load()
+    dpi = (im.info.get("dpi") or (300, 300))[0] or 300
+    return im.copy(), float(dpi), "native scan"
+
+
+def image_hash(im) -> str:
+    return hashlib.sha1(f"{im.mode}{im.size}".encode() + im.tobytes()).hexdigest()
+
+
+def to_ocr(im, dpi: float):
+    """Gray at 300 dpi, the resolution tesseract is tuned for."""
+    from PIL import Image
+    g = im.convert("L")
+    if dpi and abs(dpi - DPI) > 10:
+        s = DPI / dpi
+        g = g.resize((max(1, round(g.width * s)), max(1, round(g.height * s))), Image.Resampling.LANCZOS)
+    return g
+
+
+def ink(g) -> float:
+    """Share of dark pixels, on a small copy: the image test for a blank page."""
+    small = g.resize((max(1, g.width // 8), max(1, g.height // 8)))
+    h = small.histogram()
+    return round(sum(h[:128]) / max(1, small.width * small.height), 4)
+
+
+# ------------------------------------------------------------------- reading --
+def tesseract(png: str, base: str, psm: int = 3) -> dict:
+    subprocess.run(["tesseract", png, base, "-l", "eng", "--psm", str(psm), "tsv"], check=True, capture_output=True, timeout=600,
+                   env={**os.environ, "OMP_THREAD_LIMIT": "1"})
+    lines: dict = collections.OrderedDict(); words = []
+    with open(base + ".tsv") as fh:
+        for r in csv.DictReader(fh, delimiter="\t", quoting=csv.QUOTE_NONE):
+            t = (r.get("text") or "").strip()
+            if r["level"] != "5" or not t:
+                continue
+            c = float(r["conf"]); x, y, w, h = (int(r[k]) for k in ("left", "top", "width", "height"))
+            words.append(c)
+            k = (r["block_num"], r["par_num"], r["line_num"])
+            L = lines.setdefault(k, {"x": x, "y": y, "x2": x + w, "y2": y + h, "t": [], "c": []})
+            L["x"] = min(L["x"], x); L["y"] = min(L["y"], y); L["x2"] = max(L["x2"], x + w); L["y2"] = max(L["y2"], y + h)
+            L["t"].append(t); L["c"].append(c)
+    os.remove(base + ".tsv")
+    out_lines = [[L["x"], L["y"], L["x2"] - L["x"], L["y2"] - L["y"], round(sum(L["c"]) / len(L["c"])), " ".join(L["t"])] for L in lines.values()]
+    good = [c for c in words if c >= 0]
+    return {"lines": out_lines, "words": len(words), "mean_conf": round(sum(good) / len(good), 1) if good else 0.0,
+            "low_conf_share": round(sum(1 for c in good if c < 60) / len(good), 3) if good else 1.0}
+
+
+def osd_rotation(png: str) -> tuple[int, float]:
+    r = subprocess.run(["tesseract", png, "-", "--psm", "0"], capture_output=True, text=True, timeout=120, env={**os.environ, "OMP_THREAD_LIMIT": "1"})
+    m = re.search(r"Rotate: (\d+)", r.stdout); c = re.search(r"Orientation confidence: ([\d.]+)", r.stdout)
+    return (int(m.group(1)) if m else 0), (float(c.group(1)) if c else 0.0)
+
+
+def classify(rd: dict, ink_share: float) -> str:
+    if ink_share < 0.004 and rd["words"] < 5:
+        return "blank"
+    if rd["words"] >= 25 and rd["mean_conf"] >= 70 and rd["low_conf_share"] <= 0.30:
+        return "transcribed"
+    if rd["words"] < 25 and ink_share >= 0.02:
+        return "image_mostly"
+    if rd["mean_conf"] < 50 and rd["low_conf_share"] >= 0.55:
+        return "handwriting_unreadable"
+    return "partial"
+
+
+_LABEL = re.compile(r"^\s*(?:page\s*)?(\d{1,5})\s*$", re.I)
+
+
+def printed_label(lines: list, height: int) -> dict | None:
+    """A page number printed in the top or bottom margin, read from the OCR lines: kept apart from the
+    page's position in the file, never assumed equal to it."""
+    for x, y, w, h, c, t in lines:
+        if (y < height * 0.07 or y > height * 0.94) and c >= 60:
+            m = _LABEL.match(t)
+            if m:
+                return {"label": m.group(1), "where": "top margin" if y < height * 0.07 else "bottom margin", "conf": c}
+    for x, y, w, h, c, t in lines[:3]:
+        m = re.match(r"^\s*(\d{1,5})\b", t)
+        if m and y < height * 0.07 and c >= 60:
+            return {"label": m.group(1), "where": "start of the first line", "conf": c}
+    return None
+
+
+def process_page(args: tuple) -> dict:
+    path, fmt, pos, imgs, page_id, known = args
+    t0 = time.time()
+    rec = {"page_id": page_id, "pos": pos, "pipeline": PIPELINE, "processed": time.strftime("%Y-%m-%dT%H:%M:%S")}
+    tmp = tempfile.mkdtemp(prefix="pg", dir=work_dir())
+    try:
+        im, dpi, how = native_image(path, fmt, pos, tmp, imgs)
+        rec.update({"img_hash": image_hash(im), "w": im.width, "h": im.height, "dpi": dpi, "mode": im.mode, "image_from": how})
+        if rec["img_hash"] in known:
+            rec.update({"status": "duplicate", "duplicate_of": known[rec["img_hash"]], "ms": int((time.time() - t0) * 1000)})
+            return rec
+        g = to_ocr(im, dpi); del im
+        rec["ink"] = ink(g)
+        png = os.path.join(tmp, "p.png"); g.save(png)
+        rd = tesseract(png, os.path.join(tmp, "o"))
+        rot = 0
+        if rd["mean_conf"] < 60 and rec["ink"] >= 0.004:
+            r, conf = osd_rotation(png)
+            if r and conf >= 2.0:
+                g2 = g.rotate(-r, expand=True); g2.save(png)
+                rd2 = tesseract(png, os.path.join(tmp, "o"))
+                if rd2["mean_conf"] > rd["mean_conf"] + 5:
+                    rd, rot = rd2, r; g = g2
+        rec.update({"rotated": rot, "words": rd["words"], "mean_conf": rd["mean_conf"], "low_conf_share": rd["low_conf_share"],
+                    "lines": rd["lines"], "ocr_w": g.width, "ocr_h": g.height})
+        rec["status"] = classify(rd, rec["ink"])
+        lab = printed_label(rd["lines"], g.height)
+        if lab: rec["printed_label"] = lab
+        rec["text"] = "\n".join(l[5] for l in rd["lines"])
+        if rec["status"] == "handwriting_unreadable":
+            rec["text_reliability"] = "unreliable: cursive read by a typed-text engine; kept for search hints only, not a transcription"
+    except Exception as e:                                                        # noqa: BLE001 - the page is kept, marked, retried
+        rec.update({"status": "failed", "error": f"{type(e).__name__}: {str(e)[:300]}"})
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    rec["ms"] = int((time.time() - t0) * 1000)
+    return rec
+
+
+# ------------------------------------------------------------------- queue --
+def manifest(county: str) -> list[dict]:
+    p = os.path.join(ROOT, "data", "records", county.lower(), "manifest", "files.jsonl")
+    return [json.loads(l) for l in open(p)]
+
+
+def known_hashes(county: str) -> dict:
+    """img_hash -> page_id for every page already read (not itself a duplicate)."""
+    out = {}
+    base = out_dir(county)
+    for root, _, files in os.walk(base):
+        for f in files:
+            if f.endswith(".jsonl.gz"):
+                with gzip.open(os.path.join(root, f), "rt") as fh:
+                    for line in fh:
+                        r = json.loads(line)
+                        if r.get("img_hash") and r.get("status") not in ("duplicate", "failed"):
+                            out.setdefault(r["img_hash"], r["page_id"])
+    return out
+
+
+def queue(county: str, only: list[str] | None = None) -> list[dict]:
+    rows = [r for r in manifest(county) if r.get("format") in ("pdf", "tiff", "jpeg", "png") and r.get("pages")]
+    if only:
+        rows = [r for r in rows if r["path"] in only]
+    rank = {s: i for i, s in enumerate(SERIES_ORDER)}
+    rows.sort(key=lambda r: (rank.get(r["series"], 99), r["format"] != "pdf", r["path"]))
+    return [r for r in rows if not os.path.exists(result_path(county, r))]
+
+
+def free_gb(path: str) -> float:
+    st = os.statvfs(path)
+    return st.f_bavail * st.f_frsize / 1e9
+
+
+def process_file(county: str, rec: dict, drive, workers: int, known: dict, keep: bool, deadline: float) -> str:
+    os.makedirs(work_dir(), exist_ok=True)
+    dest = result_path(county, rec)
+    if rec.get("dup_of"):
+        canon = next((r for r in manifest(county) if r["source_id"] == rec["dup_of"]), None)
+        if canon and os.path.exists(result_path(county, canon)):
+            lines = [{"page_id": f"{rec['source_id']}#p{n}", "pos": n, "status": "duplicate", "duplicate_of": f"{canon['source_id']}#p{n}",
+                      "pipeline": PIPELINE, "why": "the same file (size and drive checksum) as " + canon["path"]} for n in range(1, rec["pages"] + 1)]
+            write_result(dest, lines); return "duplicate file"
+    need = (rec["bytes"] or 0) / 1e9 + 1.5
+    if free_gb(work_dir()) < need:
+        raise SystemExit(f"stopping: {free_gb(work_dir()):.1f} GB free, {need:.1f} GB needed for {rec['path']}")
+    local = os.path.join(drive.raw, rec["path"])
+    pinned = os.path.exists(local)                                  # a copy that was already here is left in place
+    node = {"id": rec["drive_id"], "size": rec["bytes"]}
+    local = drive.download(node, rec["path"])
+    partial = os.path.join(work_dir(), rec["source_id"] + ".partial.jsonl")
+    done = {}
+    if os.path.exists(partial):
+        for line in open(partial):
+            try:
+                r = json.loads(line); done[r["pos"]] = r
+            except json.JSONDecodeError:
+                pass                                                 # a torn last line from an interruption: that page is read again
+    fmt = rec["format"]
+    imgs = pdf_image_list(local) if fmt == "pdf" else {}
+    todo = [n for n in range(1, rec["pages"] + 1) if n not in done or done[n].get("status") == "failed" and done[n].get("tries", 1) < 3]
+    with open(partial, "a") as fh, ProcessPoolExecutor(max_workers=workers) as ex:
+        args = [(local, fmt, n, imgs.get(n), f"{rec['source_id']}#p{n}", known) for n in todo]
+        for r in ex.map(process_page, args, chunksize=1):
+            if r["status"] == "failed":
+                r["tries"] = done.get(r["pos"], {}).get("tries", 0) + 1
+            done[r["pos"]] = r
+            fh.write(json.dumps(r) + "\n"); fh.flush()
+            if r.get("img_hash") and r["status"] not in ("duplicate", "failed"):
+                known.setdefault(r["img_hash"], r["page_id"])
+            if time.time() > deadline:
+                break
+    if len(done) < rec["pages"] or any(done[n]["status"] == "failed" and done[n].get("tries", 1) < 3 for n in done):
+        return f"{len(done)}/{rec['pages']} pages, continuing next run"
+    write_result(dest, [done[n] for n in sorted(done)])
+    os.remove(partial)
+    if not keep and not pinned:
+        os.remove(local)
+    return "done"
+
+
+def write_result(dest: str, lines: list[dict]) -> None:
+    os.makedirs(os.path.dirname(dest), exist_ok=True)
+    tmp = dest + ".tmp"
+    with gzip.open(tmp, "wt") as fh:
+        for r in lines:
+            fh.write(json.dumps(r, separators=(",", ":")) + "\n")
+    os.replace(tmp, dest)
+
+
+def status(county: str) -> dict:
+    files = manifest(county); by = collections.defaultdict(collections.Counter)
+    for rec in files:
+        s = by[rec["series"]]
+        s["files"] += 1
+        if rec.get("format") not in ("pdf", "tiff", "jpeg", "png"):
+            s["files_not_paged"] += 1; continue
+        if rec.get("pages") is None:
+            s["paged_files_unknown_count"] += 1; continue
+        s["page_occurrences"] += rec["pages"]
+        p = result_path(county, rec)
+        if os.path.exists(p):
+            s["files_done"] += 1
+            with gzip.open(p, "rt") as fh:
+                for line in fh:
+                    s["pages " + json.loads(line)["status"]] += 1
+        else:
+            part = os.path.join(work_dir(), rec["source_id"] + ".partial.jsonl")
+            n = sum(1 for _ in open(part)) if os.path.exists(part) else 0
+            s["pages in progress"] += n; s["pages awaiting"] += rec["pages"] - n
+    tot = collections.Counter()
+    for v in by.values(): tot.update(v)
+    return {"pipeline": PIPELINE, "built": time.strftime("%Y-%m-%d %H:%M"), "by_series": {k: dict(v) for k, v in sorted(by.items())}, "total": dict(tot)}
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--county", required=True); ap.add_argument("--link", default=os.environ.get("ACRE_LGS_LINK"))
+    ap.add_argument("--run", action="store_true"); ap.add_argument("--status", action="store_true")
+    ap.add_argument("--only", action="append"); ap.add_argument("--series", action="append")
+    ap.add_argument("--workers", type=int, default=4); ap.add_argument("--hours", type=float, default=1.8)
+    ap.add_argument("--keep", action="store_true", help="keep the cached source copies after reading")
+    ap.add_argument("--max-files", type=int)
+    a = ap.parse_args()
+    if a.status:
+        s = status(a.county); os.makedirs(out_dir(a.county), exist_ok=True)
+        json.dump(s, open(os.path.join(out_dir(a.county), "_status.json"), "w"), indent=1); print(json.dumps(s["total"], indent=1)); return
+    if not a.run:
+        ap.error("--run or --status")
+    from lgs_drive import Drive
+    drive = Drive(a.link, a.county)
+    q = queue(a.county, a.only)
+    if a.series:
+        q = [r for r in q if r["series"] in a.series]
+    if a.max_files:
+        q = q[:a.max_files]
+    deadline = time.time() + a.hours * 3600
+    known = known_hashes(a.county)
+    log_path = os.path.join(out_dir(a.county), "_runs.jsonl"); os.makedirs(out_dir(a.county), exist_ok=True)
+    print(f"{len(q):,} files queued; {len(known):,} page images already read; engine {engine()}", flush=True)
+    for rec in q:
+        if time.time() > deadline:
+            break
+        t0 = time.time()
+        try:
+            res = process_file(a.county, rec, drive, a.workers, known, a.keep, deadline)
+        except SystemExit:
+            raise
+        except Exception as e:                                                    # noqa: BLE001 - the file stays queued
+            res = f"error: {type(e).__name__}: {str(e)[:200]}"
+        entry = {"at": time.strftime("%Y-%m-%dT%H:%M:%S"), "path": rec["path"], "source_id": rec["source_id"], "pages": rec["pages"],
+                 "result": res, "seconds": round(time.time() - t0), "pipeline": PIPELINE, "engine": engine(), "workers": a.workers}
+        with open(log_path, "a") as fh:
+            fh.write(json.dumps(entry) + "\n")
+        print(json.dumps(entry), flush=True)
+
+
+if __name__ == "__main__":
+    main()

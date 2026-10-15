@@ -55,6 +55,7 @@ import diligence                                                          # noqa
 import encumbrances                                                       # noqa: E402
 import landrecords                                                        # noqa: E402
 import instruments                                                        # noqa: E402
+import docarchive                                                         # noqa: E402
 import waterdesk                                                          # noqa: E402
 import changes                                                            # noqa: E402
 import offers                                                             # noqa: E402
@@ -3201,6 +3202,77 @@ def records_doc(request: Request, county: str, apn: str, inst: str, sample: int 
     page_id = f"{rec['parcel.county']}-{iid}" if r["source"] == "clerk" else iid
     return {"instrument": r, "read": {**rd, "needs_look": looks}, "page_urls": [f"/api/records/page/{r['source']}/{page_id}/{i + 1}.png" for i in range(len(pg))],
             "page_size": [1275, 1650]}
+
+
+# A county's delivered archive (docarchive.py): every supplied file and page, the page readings and
+# the instruments assembled from them, searchable whether or not a document matches any tract.
+def _arch_county(county: str) -> str:
+    c = re.sub(r"[^A-Za-z ]", "", county).strip().title()
+    if not c or not os.path.exists(os.path.join(ROOT, "data", "records", c.lower(), "manifest", "files.jsonl")):
+        raise HTTPException(404, "no delivered archive is loaded for that county")
+    return c
+
+
+@app.get("/api/archive/{county}/coverage")
+def archive_coverage(request: Request, county: str):
+    current(request)
+    c = _arch_county(county)
+    docarchive.build(c)
+    return docarchive.coverage(c)
+
+
+@app.get("/api/archive/{county}/search")
+def archive_search(request: Request, county: str, q: str = "", series: str | None = None, kind: str | None = None, status: str | None = None,
+                   date_from: str | None = None, date_to: str | None = None, field: str | None = None, limit: int = 50, offset: int = 0):
+    current(request)
+    c = _arch_county(county)
+    docarchive.build(c)
+    return docarchive.search(c, q, series, kind, status, date_from, date_to, field, max(1, min(limit, 200)), max(0, offset))
+
+
+@app.get("/api/archive/{county}/doc/{doc_id}.csv")
+def archive_doc_csv(request: Request, county: str, doc_id: str):
+    current(request)
+    c = _arch_county(county)
+    body = docarchive.export_doc_csv(c, doc_id)
+    if not body:
+        raise HTTPException(404, "no such document")
+    return Response(body, media_type="text/csv", headers={"content-disposition": f'attachment; filename="{re.sub(r"[^A-Za-z0-9_-]", "_", doc_id)}.csv"'})
+
+
+@app.get("/api/archive/{county}/doc/{doc_id}")
+def archive_doc(request: Request, county: str, doc_id: str):
+    current(request)
+    c = _arch_county(county)
+    d = docarchive.doc(c, doc_id)
+    if d is None:
+        raise HTTPException(404, "no such document")
+    return d
+
+
+@app.get("/api/archive/{county}/page/{page_id}.png")
+def archive_page_png(request: Request, county: str, page_id: str):
+    current(request)
+    c = _arch_county(county)
+    import lgs_pageimg
+    try:
+        p = lgs_pageimg.page_png(c, page_id)
+    except KeyError:
+        raise HTTPException(404, "no such page in the delivery")
+    except Exception as e:                                                     # noqa: BLE001 - the drive is out of reach, or the page will not render
+        raise HTTPException(503, f"the page image could not be fetched from the delivery: {type(e).__name__}")
+    with open(p, "rb") as fh:
+        return Response(fh.read(), media_type="image/png", headers={"cache-control": "private, max-age=86400"})
+
+
+@app.get("/api/archive/{county}/page/{page_id}")
+def archive_page(request: Request, county: str, page_id: str):
+    current(request)
+    c = _arch_county(county)
+    pg = docarchive.page(c, page_id)
+    if pg is None:
+        raise HTTPException(404, "no such page")
+    return pg
 
 
 @app.get("/api/records/page/{source}/{inst}/{n}.png")

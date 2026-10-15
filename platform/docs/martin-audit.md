@@ -34,8 +34,12 @@ work done on the indexes. Here each is checked against the manifest of every del
   spreadsheet faults repaired and said so (254 cells Excel had turned into dates, 611 with pages typed
   without commas); 59 are left as written. They are reconciled against the probate and district court
   minutes volumes as those are read.
-- **The GRANTOR and GRANTEE logs** in OPR Index list the same instruments as the numeric logs, sorted by
-  party (January 2017: 497, 497 and 497, the same numbers). The check across every year is below.
+- **The GRANTOR and GRANTEE logs** in OPR Index (369 documents, 1993 to 2026) list the same instruments as
+  the numeric logs, sorted by party. Every six-digit instrument number in them (224,238 mentions) was looked
+  up in the instruments file: all are there but seven, and none of the seven is a missing instrument: three
+  are post-office boxes in return addresses (145595, 115220, 108827), one an IRA account number in a party's
+  name (119205), and three are numbers the clerk marked WITHDRAWN (980750 in 1998, 104488 in 2010, 111929 in
+  2011). The party logs add no instrument the numeric logs lack.
 
 ## A series that was unfamiliar: ACL
 

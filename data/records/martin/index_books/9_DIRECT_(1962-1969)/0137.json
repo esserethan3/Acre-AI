@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 137,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "H. O. Head",
+   "grantor": "Evergreen Cemetery Association",
+   "kind": "W.D.",
+   "inst_date": "12 30 68",
+   "file_date": "12 30 68",
+   "file_time": "",
+   "book": "117",
+   "page": "487",
+   "remarks": "E/2 Lot 7, Blk 40, Sect. 2 Evergreen Cemetery"
+  }
+ ],
+ "notes": "Page 99 of the Direct General Index to Deeds, Martin County, Texas. Only the first line has an entry; the rest of the page is blank. The grantor is written in a single column with no separate surname and given name. The file time columns are not on this page. The No. of Acres or Lot or Blk column is blank, and the land description is placed in the remarks. The year digits are hard to read, so 68 is my best reading.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 267,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01WE7d5pPo42vTt18gBfuU7G"
+ },
+ "read": "2026-10-15 05:53"
+}

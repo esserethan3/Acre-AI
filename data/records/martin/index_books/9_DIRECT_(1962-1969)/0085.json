@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 85,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Estate of",
+   "grantor": "Crudup, Herbert E., Dec'd",
+   "kind": "C/C Probate",
+   "inst_date": "8 2 63",
+   "file_date": "5 24 68",
+   "file_time": "",
+   "book": "113",
+   "page": "460",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "George a. Moberly",
+   "grantor": "Crudup, et al, Katherine",
+   "kind": "OG+ML",
+   "inst_date": "5 8 68",
+   "file_date": "6 20 68",
+   "file_time": "",
+   "book": "114",
+   "page": "209",
+   "remarks": "SE/4 Sec 8, BLK-37, T-1S; 167.6 acres"
+  },
+  {
+   "grantee": "George a. Moberly",
+   "grantor": "Crudup, et al, Georgia c.",
+   "kind": "OG+ML",
+   "inst_date": "5 8 68",
+   "file_date": "6 20 68",
+   "file_time": "",
+   "book": "114",
+   "page": "209",
+   "remarks": "SE/4 Sec 8, BLK-37, T-1S; 167.6 acres"
+  },
+  {
+   "grantee": "George a. Moberly",
+   "grantor": "Crudup, et al, Robert Lee",
+   "kind": "OG+ML",
+   "inst_date": "5 8 68",
+   "file_date": "6 20 68",
+   "file_time": "",
+   "book": "114",
+   "page": "209",
+   "remarks": "SE/4 Sec 8, BLK-37, T-1S; 167.6 acres"
+  },
+  {
+   "grantee": "Chalfont, Mazee + Hansen, Inc.",
+   "grantor": "Crumley, et al, James T.",
+   "kind": "OG+ML",
+   "inst_date": "8 22 68",
+   "file_date": "9 24 68",
+   "file_time": "",
+   "book": "115",
+   "page": "379",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Chalfont, Mazee + Hansen, Inc.",
+   "grantor": "Crumley, et al, Albert",
+   "kind": "OG+ML",
+   "inst_date": "8 22 68",
+   "file_date": "9 24 68",
+   "file_time": "",
+   "book": "115",
+   "page": "379",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Chalfont, Mazee + Hansen, Inc.",
+   "grantor": "Crumley, et al, Roy",
+   "kind": "OG+ML",
+   "inst_date": "8 22 68",
+   "file_date": "9 24 68",
+   "file_time": "",
+   "book": "115",
+   "page": "379",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John L. Cox",
+   "grantor": "Crump, et al, Jessie B., Indiv. + Trustee",
+   "kind": "OG+ML",
+   "inst_date": "10 15 68",
+   "file_date": "12 6 68",
+   "file_time": "",
+   "book": "117",
+   "page": "207",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John L. Cox",
+   "grantor": "Crump, et al, Jo + Jessie Fund",
+   "kind": "OG+ML",
+   "inst_date": "10 15 68",
+   "file_date": "12 6 68",
+   "file_time": "",
+   "book": "117",
+   "page": "207",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R. L. Corley",
+   "grantor": "Crosby?, et ux, S. E.",
+   "kind": "OG+ML",
+   "inst_date": "9 10 68",
+   "file_date": "12 16 68",
+   "file_time": "",
+   "book": "117",
+   "page": "311",
+   "remarks": "SW/4 Sec 36, BLK-37, T-1N; 167.8 acres"
+  }
+ ],
+ "notes": "Page number 57. Heading: Direct General Index to Deeds, Martin County, Texas. The last surname (Crosby?) appears partly struck or smudged but the line is filled in with data, so included. A faint smudged line below the last entry is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1179,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01QfjhS1TJi6FWmd8mAMX9Lw"
+ },
+ "read": "2026-10-15 05:53"
+}

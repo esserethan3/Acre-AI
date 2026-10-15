@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 257,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "William J. Phelan",
+   "grantor": "Kraus, Herman A.",
+   "kind": "Roy. Deed",
+   "inst_date": "8 14 61",
+   "file_date": "12 20 62",
+   "file_time": "",
+   "book": "91",
+   "page": "96",
+   "remarks": "N/2 of SW/4 sec 12, B-35, T-1N; 7 acres"
+  },
+  {
+   "grantee": "R. H. Fulton",
+   "grantor": "Krug, Walter W.",
+   "kind": "Assign. O&G Award. Roy",
+   "inst_date": "2 29 63",
+   "file_date": "3 12 63",
+   "file_time": "",
+   "book": "92",
+   "page": "69",
+   "remarks": "W/2 sec 14, B-35, T-1N"
+  },
+  {
+   "grantee": "Austral Oil Co. Inc.",
+   "grantor": "Kretschmer, et al, Grace",
+   "kind": "O G & M L",
+   "inst_date": "4 29 65",
+   "file_date": "6 16 65",
+   "file_time": "",
+   "book": "41",
+   "page": "444",
+   "remarks": "sec 2, Blk-35, T-3N; 643.7 acres"
+  },
+  {
+   "grantee": "Joe S. Grube",
+   "grantor": "Krause, et ux, Johnny C.",
+   "kind": "W.D.",
+   "inst_date": "2 4 66",
+   "file_date": "3 8 66",
+   "file_time": "",
+   "book": "101",
+   "page": "108",
+   "remarks": "Lot 2, Blk 4, Clardy Addn, Stanton"
+  },
+  {
+   "grantee": "Phillips Pet. Co. et al",
+   "grantor": "Krafjie, et al, Richard + Virginia",
+   "kind": "Casinghead Gas Contract",
+   "inst_date": "11 9 66",
+   "file_date": "2 6 66",
+   "file_time": "",
+   "book": "105",
+   "page": "97",
+   "remarks": "SW/4 sec 14, Blk-39, T-1S"
+  },
+  {
+   "grantee": "Phillips Pet. Co. et al",
+   "grantor": "Krafur, et al, Richard + Virginia",
+   "kind": "Casinghead Gas Contract",
+   "inst_date": "2 7 67",
+   "file_date": "3 24 67",
+   "file_time": "",
+   "book": "106",
+   "page": "24",
+   "remarks": "SW/4 sec 23, Blk-37, T-1S"
+  },
+  {
+   "grantee": "Beulah Wheeldon Carnrike",
+   "grantor": "Krause, et al, Dan M.",
+   "kind": "Rel. O+G L",
+   "inst_date": "8 16 67",
+   "file_date": "9 12 67",
+   "file_time": "",
+   "book": "45",
+   "page": "181",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Beulah Wheeldon Carnrike",
+   "grantor": "Krause, et al, Dan M. Trustee",
+   "kind": "Rel. O+G L",
+   "inst_date": "8 16 67",
+   "file_date": "9 13 67",
+   "file_time": "",
+   "book": "45",
+   "page": "181",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 95 of Direct General Index to Deeds, Martin County, Texas (Cott Universal Index). Handwritten entries; the rest of the page is blank. Some readings are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1004,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01MWp3Qz3Z7XEbG5aDtQkNpc"
+ },
+ "read": "2026-10-15 05:53"
+}

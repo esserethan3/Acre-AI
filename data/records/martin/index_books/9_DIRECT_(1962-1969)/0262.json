@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 262,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is not a filled-in deed index. It is a blank printed Cott Universal Index form (No. 1-4) titled 'Frequently Occurring Corporations, Firms, Etc.', with ruled lines and no handwritten or typed entries. Its columns are 'Column 2', 'PAGE', 'Enter Names First in Column 1' and 'PAGE'. A side panel lists mixed-group page references: L p. 99, M p. 101, N p. 103, O p. 105, P/Q p. 107, R p. 109. The edge tab reads 'L to R, Corporations, Firms and Special'. The bottom of the page carries printed instructions (Cottco Universal\u2014The Adaptable Index). No grantor, grantee or instrument entries are present, so rows is empty.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 273,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01MWp3Qz3Z7XEbG5aDtQkNpc"
+ },
+ "read": "2026-10-15 05:53"
+}

@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 16,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantor": "Alco Controls Corp. et al",
+   "grantee": "Monroe Davis",
+   "kind": "Release",
+   "inst_date": "6 10 68",
+   "file_date": "9 19 68",
+   "file_time": "",
+   "book": "115",
+   "page": "305",
+   "remarks": "Description: Sec 20, Blk 36, T-3N; 162 acres; 'Sec' written above the description"
+  },
+  {
+   "grantor": "Allar Company, a corp, The",
+   "grantee": "J. A. Fraser",
+   "kind": "OG+M L",
+   "inst_date": "9 12 68",
+   "file_date": "10 10 68",
+   "file_time": "",
+   "book": "116",
+   "page": "11",
+   "remarks": "See Record"
+  },
+  {
+   "grantor": "Allar Company, The",
+   "grantee": "John L. Cox",
+   "kind": "OG+M L",
+   "inst_date": "10 7 68",
+   "file_date": "10 15 68",
+   "file_time": "",
+   "book": "116",
+   "page": "113",
+   "remarks": "See Record"
+  },
+  {
+   "grantor": "Allar Company, The",
+   "grantee": "John L. Cox",
+   "kind": "OG+M L",
+   "inst_date": "10 7 68",
+   "file_date": "10 15 68",
+   "file_time": "",
+   "book": "116",
+   "page": "115",
+   "remarks": "See Record"
+  },
+  {
+   "grantor": "Alico Management Co. et al",
+   "grantee": "William L. Lee, et al",
+   "kind": "assign.",
+   "inst_date": "10 11 68",
+   "file_date": "10 17 68",
+   "file_time": "",
+   "book": "116",
+   "page": "137",
+   "remarks": "See Record"
+  },
+  {
+   "grantor": "Allar Company, The",
+   "grantee": "John L. Cox",
+   "kind": "OG+M L",
+   "inst_date": "11 21 68",
+   "file_date": "11 26 68",
+   "file_time": "",
+   "book": "117",
+   "page": "159",
+   "remarks": "See Record"
+  },
+  {
+   "grantor": "American-Amicable Life Ins. Co.",
+   "grantee": "John L. Cox",
+   "kind": "Subord.",
+   "inst_date": "1 15 68",
+   "file_date": "12 19 68",
+   "file_time": "",
+   "book": "117",
+   "page": "330",
+   "remarks": "See Record"
+  },
+  {
+   "grantor": "Austral Oil Co., Inc. et al",
+   "grantee": "Austral Oil Co., Inc. et al",
+   "kind": "assign.",
+   "inst_date": "12 9 68",
+   "file_date": "12 27 68",
+   "file_time": "",
+   "book": "117",
+   "page": "393",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 77 at top right. Heading: Direct General Index to Deeds, Martin County, Texas. Rest of page blank. Printed columns include Description of Land and No. of Acres, which are placed in remarks.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 842,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01VAqnFwUTQagr7thQnSMZad"
+ },
+ "read": "2026-10-15 05:53"
+}

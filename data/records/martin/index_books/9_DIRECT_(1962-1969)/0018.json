@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 18,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "J. D. House, et ux",
+   "grantor": "Baker, et ux, Laymon L.",
+   "kind": "W.D.",
+   "inst_date": "12 8 65",
+   "file_date": "12 10 65",
+   "file_time": "",
+   "book": "100",
+   "page": "335",
+   "remarks": "Lot 8, Blk 3, Park Place addit, Stanton"
+  },
+  {
+   "grantee": "Russell Maguire",
+   "grantor": "Baker, et ux, Buck",
+   "kind": "O,G+M L",
+   "inst_date": "5 23 66",
+   "file_date": "6 24 66",
+   "file_time": "",
+   "book": "43",
+   "page": "52",
+   "remarks": "NE/4 sec 15, Blk 34, T-3N; 160 acres"
+  },
+  {
+   "grantee": "Jack C. Tunstill",
+   "grantor": "Baker, etal, Marjorie",
+   "kind": "O,G+M L",
+   "inst_date": "8 10 66",
+   "file_date": "12 3 66",
+   "file_time": "",
+   "book": "44",
+   "page": "107",
+   "remarks": "W/2 of S 320.5 ac. sec 6, Blk 34, T-2N; 160.25 acres"
+  },
+  {
+   "grantee": "Jack C. Tunstill",
+   "grantor": "Baker, etal, Marjorie",
+   "kind": "Subord.",
+   "inst_date": "10 4 66",
+   "file_date": "3 16 67",
+   "file_time": "",
+   "book": "44",
+   "page": "394",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "City of Ackerly, Texas, The",
+   "grantor": "Baker, et ux, Buck",
+   "kind": "R/W Easement",
+   "inst_date": "4 4 67",
+   "file_date": "5 3 67",
+   "file_time": "",
+   "book": "106",
+   "page": "366",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The First Nat'l Bank, Amarillo, Texas, Trustee",
+   "grantor": "Babb, etal, L.P., Jr.",
+   "kind": "Q.C. Deed",
+   "inst_date": "7 1 67",
+   "file_date": "7 21 67",
+   "file_time": "",
+   "book": "107",
+   "page": "261",
+   "remarks": "sec 23, Blk 38, T-1N"
+  },
+  {
+   "grantee": "Algie Nichols, et ux",
+   "grantor": "Baker, et ux, Buck",
+   "kind": "Deed",
+   "inst_date": "9 30 67",
+   "file_date": "10 12 67",
+   "file_time": "",
+   "book": "108",
+   "page": "367",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Thelma H. Baldwin, Trustee, etal",
+   "grantor": "Baldwin, etal, Thelma H. Trustee",
+   "kind": "Conveyance In Trust",
+   "inst_date": "3 5 68",
+   "file_date": "3 22 68",
+   "file_time": "",
+   "book": "112",
+   "page": "5",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "S. L. Parham",
+   "grantor": "Bailey, et ux, Walker",
+   "kind": "O,G+M L",
+   "inst_date": "3 14 68",
+   "file_date": "4 3 68",
+   "file_time": "",
+   "book": "45",
+   "page": "529",
+   "remarks": "E/2 sec 31, Blk 35, T-2N; 320 acres"
+  },
+  {
+   "grantee": "T. J. Godwin, et ux",
+   "grantor": "Baker, et ux, Buck",
+   "kind": "W.D.",
+   "inst_date": "10 19 65",
+   "file_date": "6 28 68",
+   "file_time": "",
+   "book": "114",
+   "page": "249",
+   "remarks": "see record"
+  },
+  {
+   "grantee": "T. J. Godwin, et ux",
+   "grantor": "Baker, et ux, Buck",
+   "kind": "Release",
+   "inst_date": "10 19 65",
+   "file_date": "6 28 68",
+   "file_time": "",
+   "book": "114",
+   "page": "251",
+   "remarks": "see record"
+  },
+  {
+   "grantee": "Mrs. E. R. Perry, etal",
+   "grantor": "Badgett, Mary L.",
+   "kind": "Q.C. Deed",
+   "inst_date": "9 20 68",
+   "file_date": "10 10 68",
+   "file_time": "",
+   "book": "116",
+   "page": "19",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Pennzoil United, Inc.",
+   "grantor": "Baker, etal, Ann McAshan By atty-in-fact + agent",
+   "kind": "O,G+M L",
+   "inst_date": "11 14 68",
+   "file_date": "12 6 68",
+   "file_time": "",
+   "book": "117",
+   "page": "211",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Louise Corn Clemens",
+   "grantor": "Baker, etal, Ann McAshan",
+   "kind": "Power of Attorney",
+   "inst_date": "10 2 68",
+   "file_date": "12 17 68",
+   "file_time": "",
+   "book": "117",
+   "page": "321",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 11 at top left. Heading: Direct General Index to Deeds - Martin County, Texas. Grantor index for names starting Ba. Columns for filing hour/min not present.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1576,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01VAqnFwUTQagr7thQnSMZad"
+ },
+ "read": "2026-10-15 05:53"
+}

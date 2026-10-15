@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 46,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "R. D. Kirkpatrick",
+   "grantor": "Brown, etal, Charles Brown",
+   "kind": "Deed",
+   "inst_date": "8 6 68",
+   "file_date": "8 7 68",
+   "file_time": "",
+   "book": "114",
+   "page": "525",
+   "remarks": "Sec 4, Blk-35, T-1S; 647 acres"
+  },
+  {
+   "grantee": "R. D. Kirkpatrick",
+   "grantor": "Brown, etal, Willie Mae",
+   "kind": "Deed",
+   "inst_date": "8 6 68",
+   "file_date": "8 7 68",
+   "file_time": "",
+   "book": "114",
+   "page": "525",
+   "remarks": "Sec 4, Blk-35, T-1S; 647 acres"
+  },
+  {
+   "grantee": "H. M. Fuller",
+   "grantor": "Brown, etal, A. B.",
+   "kind": "O&G ML",
+   "inst_date": "8 2 68",
+   "file_date": "8 10 68",
+   "file_time": "",
+   "book": "115",
+   "page": "34",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Garden Gras Oil & Exploration Co.",
+   "grantor": "Brown, etal, Thomas C.",
+   "kind": "amend.",
+   "inst_date": "6 19 68",
+   "file_date": "8 14 68",
+   "file_time": "",
+   "book": "115",
+   "page": "64",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John L. Cox",
+   "grantor": "Broaddus, etal, Animad",
+   "kind": "O&G M L",
+   "inst_date": "9 6 68",
+   "file_date": "10 15 68",
+   "file_time": "",
+   "book": "116",
+   "page": "111",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John L. Cox",
+   "grantor": "Broaddus, etal, Estate of William L.",
+   "kind": "O&G M L",
+   "inst_date": "9 6 68",
+   "file_date": "10 15 68",
+   "file_time": "",
+   "book": "116",
+   "page": "111",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Raynaldo Sierra, et ux",
+   "grantor": "Brown, A. D.",
+   "kind": "W.D.",
+   "inst_date": "7 17 68",
+   "file_date": "10 29 68",
+   "file_time": "",
+   "book": "116",
+   "page": "270",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Brothers, etal, Estate of William Vergel, Dec'd",
+   "kind": "Affid.",
+   "inst_date": "11 14 68",
+   "file_date": "11 14 68",
+   "file_time": "",
+   "book": "117",
+   "page": "45",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Marguerite Ginazzis",
+   "grantor": "Brothers, Mary H.",
+   "kind": "Power of Attorney",
+   "inst_date": "11 14 68",
+   "file_date": "11 14 68",
+   "file_time": "",
+   "book": "117",
+   "page": "47",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robert F. Brown, et ux",
+   "grantor": "Brown, Alma",
+   "kind": "W.D.",
+   "inst_date": "11 13 68",
+   "file_date": "11 15 68",
+   "file_time": "",
+   "book": "117",
+   "page": "49",
+   "remarks": "1/8 sht. in Sec 15, Blk-36, T-3N"
+  },
+  {
+   "grantee": "R. G. Douglas, et ux",
+   "grantor": "Brown, et ux, Glen L.",
+   "kind": "W.D.",
+   "inst_date": "6 1 68",
+   "file_date": "11 29 68",
+   "file_time": "",
+   "book": "117",
+   "page": "175",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Direct General Index to Deeds, Martin County, Texas; page number 33 at top right. Columns also include Description of Land, No. of Acres. A stray number is written at the bottom left (illegible).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1191,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01VAqnFwUTQagr7thQnSMZad"
+ },
+ "read": "2026-10-15 05:53"
+}

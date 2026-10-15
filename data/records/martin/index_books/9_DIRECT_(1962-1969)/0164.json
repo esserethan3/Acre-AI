@@ -1,0 +1,120 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 164,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "R. K. Patterson, et al",
+   "grantor": "Galloway, et vir, Mary Helen Gethman",
+   "kind": "OG+MX",
+   "inst_date": "6 21 61",
+   "file_date": "3 28 62",
+   "file_time": "",
+   "book": "37",
+   "page": "161",
+   "remarks": "S/2 sec 30, B-35, T-2N; 325.8 acres"
+  },
+  {
+   "grantee": "Clarlie S. Vaight, et ux",
+   "grantor": "Gadberry, et ux, G. N.",
+   "kind": "W.D.",
+   "inst_date": "8 3 62",
+   "file_date": "9 15 62",
+   "file_time": "",
+   "book": "90",
+   "page": "224",
+   "remarks": "Lot 7, S 29.1 ft of 6, B-3, Belvue Addit."
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Gaar, C. B. (Flomie Garr)",
+   "kind": "Affid.",
+   "inst_date": "7 23 64",
+   "file_date": "8 26 64",
+   "file_time": "",
+   "book": "93",
+   "page": "339",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. Mack Barnes",
+   "grantor": "Gaar, et vir, Flonie",
+   "kind": "OG+MX",
+   "inst_date": "5 27 64",
+   "file_date": "8 26 64",
+   "file_time": "",
+   "book": "40",
+   "page": "499",
+   "remarks": "N/2 sec 37, B-37, T-1N; 320 acres"
+  },
+  {
+   "grantee": "Southwestern Natural Gas, Inc.",
+   "grantor": "Gandy, Norman",
+   "kind": "Assign. O+G L",
+   "inst_date": "6 29 67",
+   "file_date": "7 11 67",
+   "file_time": "",
+   "book": "107",
+   "page": "248",
+   "remarks": "N. 140 ac. Labor 25, Leag. 259, Borden CSL; 140 acres"
+  },
+  {
+   "grantee": "Andy O'Neal",
+   "grantor": "Gandy, Norman",
+   "kind": "Assign. Overriding Royalty",
+   "inst_date": "6 30 67",
+   "file_date": "1 10 68",
+   "file_time": "",
+   "book": "110",
+   "page": "419",
+   "remarks": "N. 140 ac. Labor 25, Leag. 259, Borden CSL; 140 acres"
+  },
+  {
+   "grantee": "S. L. Parham",
+   "grantor": "Galloway, et al, Mary Helen Gethman",
+   "kind": "OG+MX",
+   "inst_date": "5 9 68",
+   "file_date": "6 7 68",
+   "file_time": "",
+   "book": "114",
+   "page": "50",
+   "remarks": "S/2 sec 30, BLK-35, T-2N; 325.8 acres"
+  },
+  {
+   "grantee": "Pennzoil United, Inc.",
+   "grantor": "Gandy, et al, Aline McAshan, By atty-in-fact agent",
+   "kind": "O+G L",
+   "inst_date": "11 14 68",
+   "file_date": "12 6 68",
+   "file_time": "",
+   "book": "117",
+   "page": "211",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Louise Corn Clemens",
+   "grantor": "Gandy, et al, Aline McAshan",
+   "kind": "Power of Attorney",
+   "inst_date": "10 2 68",
+   "file_date": "12 17 68",
+   "file_time": "",
+   "book": "117",
+   "page": "321",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page numbered 31. Heading: Direct General Index to Deeds, Martin County, Texas. Remaining ruled lines are blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1109,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01WE7d5pPo42vTt18gBfuU7G"
+ },
+ "read": "2026-10-15 05:53"
+}

@@ -1,0 +1,164 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 216,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Midland Savings Association",
+   "grantor": "Hague, C.E. Sub. Trustee",
+   "kind": "Trustee's Deed",
+   "inst_date": "8 6 68",
+   "file_date": "8 7 68",
+   "file_time": "",
+   "book": "114",
+   "page": "526",
+   "remarks": "Lot 10, Blk 5, Ridges Addit, Stanton"
+  },
+  {
+   "grantee": "Reagan J. Caraway",
+   "grantor": "Holcomb, etal, E.B.",
+   "kind": "OG+MX",
+   "inst_date": "8 27 68",
+   "file_date": "9 24 68",
+   "file_time": "",
+   "book": "115",
+   "page": "354",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Reagan J. Caraway",
+   "grantor": "Holcomb, etal, F.E.",
+   "kind": "OG+MX",
+   "inst_date": "8 27 68",
+   "file_date": "9 24 68",
+   "file_time": "",
+   "book": "115",
+   "page": "354",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Reagan J. Caraway",
+   "grantor": "Holcomb, etal, E.B.",
+   "kind": "OG+MX",
+   "inst_date": "8 27 68",
+   "file_date": "9 24 68",
+   "file_time": "",
+   "book": "115",
+   "page": "357",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Reagan J. Caraway",
+   "grantor": "Holcomb, etal, F.E.",
+   "kind": "OG+MX",
+   "inst_date": "8 27 68",
+   "file_date": "9 24 68",
+   "file_time": "",
+   "book": "115",
+   "page": "357",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Reagan J. Caraway",
+   "grantor": "Holcomb, etal, E.B.",
+   "kind": "OG+MX",
+   "inst_date": "8 27 68",
+   "file_date": "9 24 68",
+   "file_time": "",
+   "book": "115",
+   "page": "360",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Reagan J. Caraway",
+   "grantor": "Holcomb, etal, F.E.",
+   "kind": "OG+MX",
+   "inst_date": "8 27 68",
+   "file_date": "9 24 68",
+   "file_time": "",
+   "book": "115",
+   "page": "360",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Reagan J. Caraway",
+   "grantor": "Holcomb, etal, E.B.",
+   "kind": "OG+MX",
+   "inst_date": "8 27 68",
+   "file_date": "9 24 68",
+   "file_time": "",
+   "book": "115",
+   "page": "363",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Reagan J. Caraway",
+   "grantor": "Holcomb, etal, F.E.",
+   "kind": "OG+MX",
+   "inst_date": "8 27 68",
+   "file_date": "9 24 68",
+   "file_time": "",
+   "book": "115",
+   "page": "363",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jackie D. Thomason, et ux",
+   "grantor": "Hodges, et ux, Jake D.",
+   "kind": "W.D.",
+   "inst_date": "9 25 68",
+   "file_date": "9 25 68",
+   "file_time": "",
+   "book": "115",
+   "page": "386",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Clarence Fryar, et ux",
+   "grantor": "Hooks, et ux, Jay",
+   "kind": "W.D.",
+   "inst_date": "10 18 68",
+   "file_date": "10 19 68",
+   "file_time": "",
+   "book": "116",
+   "page": "179",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mobil Pipe Line Company",
+   "grantor": "Holcomb, Mrs. E.H.",
+   "kind": "R/W",
+   "inst_date": "10 17 68",
+   "file_date": "11 2 68",
+   "file_time": "",
+   "book": "116",
+   "page": "318",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mary Prudie Brown",
+   "grantor": "Hock, etal, Ernest",
+   "kind": "W.D.",
+   "inst_date": "6 1 68",
+   "file_date": "11 29 68",
+   "file_time": "",
+   "book": "117",
+   "page": "173",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Direct General Index to Deeds, Martin County, Texas; page number 65 at top right. A dash-only line at top is blank. Handwritten entries, 1968.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1349,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_016uwqFxFTTQeXrVT2TxmQhc"
+ },
+ "read": "2026-10-15 05:53"
+}

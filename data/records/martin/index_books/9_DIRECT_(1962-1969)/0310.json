@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 310,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Secretary of Housing, et al",
+   "grantor": "Myers, etal, Lola M.",
+   "kind": "Special W.D.",
+   "inst_date": "6 10 68",
+   "file_date": "8 13 68",
+   "file_time": "",
+   "book": "115",
+   "page": "60",
+   "remarks": "Lot 1, Blk 3, Clardy Addn, Stanton"
+  },
+  {
+   "grantee": "Urban Renewal Agency of the City of Stanton, Texas",
+   "grantor": "Mitchell, etux, Artis",
+   "kind": "W.D.",
+   "inst_date": "6 26 68",
+   "file_date": "8 15 68",
+   "file_time": "",
+   "book": "115",
+   "page": "76",
+   "remarks": "Lot 2, Blk 87, O.D. Stanton"
+  }
+ ],
+ "notes": "Page numbered 43. Heading: Direct General Index to Deeds - Martin County, Texas. Only two lines are filled in; the rest are blank. The first grantor surname is hard to read (possibly Myers/Nyers). The second grantee appears to continue from the first line's grantee area, so its wording is uncertain. No file time column is printed.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 369,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01MWp3Qz3Z7XEbG5aDtQkNpc"
+ },
+ "read": "2026-10-15 05:53"
+}

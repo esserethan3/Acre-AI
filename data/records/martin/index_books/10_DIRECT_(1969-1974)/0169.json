@@ -1,0 +1,76 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 169,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Clyde White, et al",
+   "grantor": "Graham, et al, Lillian Sue",
+   "kind": "WD",
+   "inst_date": "12 18 73",
+   "file_date": "1 4 74",
+   "file_time": "",
+   "book": "151",
+   "page": "243",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Clyde White, et al",
+   "grantor": "Graham, et al, Mrs. G.",
+   "kind": "WD",
+   "inst_date": "12 18 73",
+   "file_date": "1 4 74",
+   "file_time": "",
+   "book": "151",
+   "page": "243",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Clyde White, et al",
+   "grantor": "Graham, et al, J. W.",
+   "kind": "WD",
+   "inst_date": "12 18 73",
+   "file_date": "1 4 74",
+   "file_time": "",
+   "book": "151",
+   "page": "243",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Clyde White, et al",
+   "grantor": "Graham, et al, J. E.",
+   "kind": "WD",
+   "inst_date": "12 18 73",
+   "file_date": "1 4 74",
+   "file_time": "",
+   "book": "151",
+   "page": "243",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Cuptal Oil Company",
+   "grantor": "Graham, Harry L.",
+   "kind": "assign",
+   "inst_date": "12 21 73",
+   "file_date": "1 21 74",
+   "file_time": "",
+   "book": "151",
+   "page": "273",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: Direct General Index to Deeds, Martin County, Texas. Page number 45 handwritten at top left. The 'Description of Land' column contains 'See Record' for each entry, recorded in remarks. The 'No. of Acres or Lot or Blk' column is blank. No filing time column is present. The rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 577,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_017qgExgFhvtpdZ7CtY4X52w"
+ },
+ "read": "2026-10-15 05:53"
+}

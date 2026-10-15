@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 134,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "J.B. Everts, Indiv.",
+   "grantor": "Everts, et al, J.B. Admin.",
+   "kind": "Admin. Deed",
+   "inst_date": "12 2 68",
+   "file_date": "12 27 68",
+   "file_time": "",
+   "book": "117",
+   "page": "366",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J.B. Everts, Indiv.",
+   "grantor": "Everts, et al, Estate of Mary Jane, Dec'd",
+   "kind": "Admin. Deed",
+   "inst_date": "12 2 68",
+   "file_date": "12 27 68",
+   "file_time": "",
+   "book": "117",
+   "page": "366",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Velma Ellen Lewis",
+   "grantor": "Everts, et al, J.B. Admin.",
+   "kind": "Admin. Deed",
+   "inst_date": "12 22 68",
+   "file_date": "12 30 68",
+   "file_time": "",
+   "book": "117",
+   "page": "485",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Velma Ellen Lewis",
+   "grantor": "Everts, et al, Estate of Mary Jane, Dec'd",
+   "kind": "Admin. Deed",
+   "inst_date": "12 22 68",
+   "file_date": "12 30 68",
+   "file_time": "",
+   "book": "117",
+   "page": "485",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Direct General Index to Deeds - Martin County, Texas. Page number 11 at top right. The description of land column reads 'See Record' on each line and is put under remarks. The acres column is blank. No filing time column is present. The grantor given-name column holds 'J.B. Admin.' or 'Estate of Mary Jane, Dec'd'. The rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5398,
+  "output_tokens": 566,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01WE7d5pPo42vTt18gBfuU7G"
+ },
+ "read": "2026-10-15 05:53"
+}

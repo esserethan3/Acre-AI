@@ -1,0 +1,54 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 253,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Ellis Rudy",
+   "grantor": "Knapp, et al, Estate of Joseph H. Davis",
+   "kind": "Deed & assign.",
+   "inst_date": "9 30 68",
+   "file_date": "10 16 68",
+   "file_time": "",
+   "book": "116",
+   "page": "128",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ellis Rudy",
+   "grantor": "Knapp, et al, J. Paul",
+   "kind": "Deed & assign.",
+   "inst_date": "9 30 68",
+   "file_date": "10 16 68",
+   "file_time": "",
+   "book": "116",
+   "page": "128",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jefferson Davis, et al",
+   "grantor": "Kluthe, et al, Joseph G.",
+   "kind": "assign.",
+   "inst_date": "8 28 68",
+   "file_date": "11 4 68",
+   "file_time": "",
+   "book": "116",
+   "page": "365",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page header: 'Direct General Index to Deeds \u2014 Martin County, Texas', page number 91. Only three lines are filled in; the rest of the page is blank. The first grantor's given name has 'Estate of' written above it, and the surname is 'Knapp, et al'. The given name is read as 'Joseph H. Davis' but is uncertain. The remarks column holds 'See Record' in the description of land column. No filing times are given.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 452,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_016uwqFxFTTQeXrVT2TxmQhc"
+ },
+ "read": "2026-10-15 05:53"
+}

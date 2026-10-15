@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 36,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "The Public",
+   "grantor": "Boone, Carson E.",
+   "kind": "Affid.",
+   "inst_date": "7 9 62",
+   "file_date": "8 17 62",
+   "file_time": "",
+   "book": "90",
+   "page": "99",
+   "remarks": "\u2014"
+  },
+  {
+   "grantee": "Gas Properties Co. et al",
+   "grantor": "Bourg, et al, Edward J.",
+   "kind": "Assign. etc.",
+   "inst_date": "10 1 63",
+   "file_date": "1 6 64",
+   "file_time": "",
+   "book": "94",
+   "page": "281",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ruby Bond",
+   "grantor": "Bond, et al, David L. Jr.",
+   "kind": "Deed of Gift",
+   "inst_date": "12 31 63",
+   "file_date": "2 6 64",
+   "file_time": "",
+   "book": "94",
+   "page": "476",
+   "remarks": "S/2 Sec 23, B-35, T-3-N; 320 acres"
+  },
+  {
+   "grantee": "Ruby Bond",
+   "grantor": "Bond, et al, Marvin M.",
+   "kind": "Deed of Gift",
+   "inst_date": "12 31 63",
+   "file_date": "2 6 64",
+   "file_time": "",
+   "book": "94",
+   "page": "476",
+   "remarks": "S/2 Sec 23, B-35, T-3-N; 320 acres"
+  },
+  {
+   "grantee": "Ruby Bond",
+   "grantor": "Bond, et al, William W.",
+   "kind": "Deed of Gift",
+   "inst_date": "12 31 63",
+   "file_date": "2 6 64",
+   "file_time": "",
+   "book": "94",
+   "page": "476",
+   "remarks": "S/2 Sec 23, B-35, T-3-N; 320 acres"
+  },
+  {
+   "grantee": "Ruby Bond",
+   "grantor": "Bond, et al, Robert M.",
+   "kind": "Deed of Gift",
+   "inst_date": "12 31 63",
+   "file_date": "2 6 64",
+   "file_time": "",
+   "book": "94",
+   "page": "476",
+   "remarks": "S/2 Sec 23, B-35, T-3-N; 320 acres"
+  },
+  {
+   "grantee": "Ruby Bond",
+   "grantor": "Bond, et al, George A.",
+   "kind": "Deed of Gift",
+   "inst_date": "12 31 63",
+   "file_date": "2 6 64",
+   "file_time": "",
+   "book": "94",
+   "page": "476",
+   "remarks": "S/2 Sec 23, B-35, T-3-N; 320 acres"
+  },
+  {
+   "grantee": "Ruby Bond",
+   "grantor": "Bond, et al, Ted P.",
+   "kind": "Deed of Gift",
+   "inst_date": "12 31 63",
+   "file_date": "2 6 64",
+   "file_time": "",
+   "book": "94",
+   "page": "476",
+   "remarks": "S/2 Sec 23, B-35, T-3-N; 320 acres"
+  },
+  {
+   "grantee": "Pan American Pet. Corp.",
+   "grantor": "Boren, William J.",
+   "kind": "Change of Depositary",
+   "inst_date": "1 18 65",
+   "file_date": "2 3 65",
+   "file_time": "",
+   "book": "41",
+   "page": "287",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Housing Authority of City of Stanton, Texas",
+   "grantor": "Boone, et al, Bertie S.",
+   "kind": "W.D.",
+   "inst_date": "2 9 65",
+   "file_date": "4 16 65",
+   "file_time": "",
+   "book": "98",
+   "page": "207",
+   "remarks": "Lot 3, Blk -65, O.T. Stanton"
+  },
+  {
+   "grantee": "Nancy D. Boone, et al",
+   "grantor": "Boone, et al, Carson E.",
+   "kind": "Part. of Community Property",
+   "inst_date": "3 24 65",
+   "file_date": "4 29 65",
+   "file_time": "",
+   "book": "98",
+   "page": "243",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Carson E. Boone, et al",
+   "grantor": "Boone, et al, Nancy D.",
+   "kind": "Part. of Community Property",
+   "inst_date": "3 24 65",
+   "file_date": "4 29 65",
+   "file_time": "",
+   "book": "98",
+   "page": "243",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Bond, William H. (Est of David L. Bond, Dec'd)",
+   "kind": "Affidavit to Any Fact",
+   "inst_date": "7 20 66",
+   "file_date": "7 28 66",
+   "file_time": "",
+   "book": "102",
+   "page": "448",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Bond, David L. Dec'd. Est. of By William H. Bond",
+   "kind": "Affidavit to Any Fact",
+   "inst_date": "7 20 66",
+   "file_date": "7 28 66",
+   "file_time": "",
+   "book": "102",
+   "page": "448",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Southwestern Natural Gas Inc.",
+   "grantor": "Boren, William J.",
+   "kind": "OG+M Lse",
+   "inst_date": "9 16 66",
+   "file_date": "10 14 66",
+   "file_time": "",
+   "book": "44",
+   "page": "34",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Southwestern Natural Gas, Inc.",
+   "grantor": "Boren, William J.",
+   "kind": "Amend. of OG+M Lse",
+   "inst_date": "5 5 67",
+   "file_date": "5 23 67",
+   "file_time": "",
+   "book": "44",
+   "page": "514",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Southwestern Natural Gas, Inc.",
+   "grantor": "Boren, William J.",
+   "kind": "OG+M Lse",
+   "inst_date": "5 16 67",
+   "file_date": "8 4 67",
+   "file_time": "",
+   "book": "45",
+   "page": "97",
+   "remarks": "NE/4 of Sec 13,14,19 and 20, Blk 39, T-2-N"
+  },
+  {
+   "grantee": "Dick Bench",
+   "grantor": "Bomer, Don O.",
+   "kind": "Assign. of Overriding Royalty",
+   "inst_date": "9 11 68",
+   "file_date": "9 12 68",
+   "file_time": "",
+   "book": "115",
+   "page": "261",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 25. Heading: Direct General Index to Deeds, Martin County, Texas. Handwritten entries; the rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 2006,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01VAqnFwUTQagr7thQnSMZad"
+ },
+ "read": "2026-10-15 05:53"
+}

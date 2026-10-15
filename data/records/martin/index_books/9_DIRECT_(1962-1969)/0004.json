@@ -1,0 +1,175 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 4,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Urban Renewal Agency, City of Stanton, Tex.",
+   "grantor": "Aguilar, et ux, Marcelo",
+   "kind": "W.D.",
+   "inst_date": "5 26 67",
+   "file_date": "7 7 67",
+   "file_time": "",
+   "book": "107",
+   "page": "199",
+   "remarks": "Lots 4+5, Blk 93, O.T. Stanton"
+  },
+  {
+   "grantee": "R. V. Middleton",
+   "grantor": "Adams, et ux, Fred H.",
+   "kind": "O,G+M,L.",
+   "inst_date": "6 29 67",
+   "file_date": "7 14 67",
+   "file_time": "",
+   "book": "45",
+   "page": "62",
+   "remarks": "NW/4, Sec. 39, Blk 34, T 3 N."
+  },
+  {
+   "grantee": "Ira a. Abrahamson, Jr.",
+   "grantor": "Abeles, Arthur a.",
+   "kind": "Unit. + Exchange agreement",
+   "inst_date": "4 5 67",
+   "file_date": "8 29 67",
+   "file_time": "",
+   "book": "108",
+   "page": "8",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Arthur a. Abeles, et al",
+   "grantor": "Abrahamson, et al, Ira a. Jr.",
+   "kind": "Unit. + Exchange agreement",
+   "inst_date": "4 24 67",
+   "file_date": "8 29 67",
+   "file_time": "",
+   "book": "108",
+   "page": "50",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Urban Renewal Agency of the City of Stanton, Texas",
+   "grantor": "Aguirre, et ux, Cruz",
+   "kind": "W.D.",
+   "inst_date": "10 16 67",
+   "file_date": "10 23 67",
+   "file_time": "",
+   "book": "109",
+   "page": "258",
+   "remarks": "Lots 7,8,9,10,11 + 12, Blk 97, O.T. Stanton"
+  },
+  {
+   "grantee": "Mobil Oil Corporation",
+   "grantor": "Adams, et ux, Elmer Gibson",
+   "kind": "O,G+M,L.",
+   "inst_date": "3 12 68",
+   "file_date": "4 10 68",
+   "file_time": "",
+   "book": "45",
+   "page": "549",
+   "remarks": "Labor 6, League 361, Borden C S L; 190.42 acres"
+  },
+  {
+   "grantee": "Mobil Oil Corporation",
+   "grantor": "Adams, et ux, Elmer Gibson",
+   "kind": "Desig. of Dy. Extension Pooling Order",
+   "inst_date": "4 11 68",
+   "file_date": "4 30 68",
+   "file_time": "",
+   "book": "112",
+   "page": "277",
+   "remarks": "Labor 6, League 361, Borden C S L"
+  },
+  {
+   "grantee": "General Gin Co. a corp.",
+   "grantor": "Acuff, et ux, Grady",
+   "kind": "Deed",
+   "inst_date": "4 15 68",
+   "file_date": "5 3 68",
+   "file_time": "",
+   "book": "112",
+   "page": "351",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Albert L. Lauder",
+   "grantor": "Adams, et al, Mildred",
+   "kind": "Power of attorney",
+   "inst_date": "11 17 66",
+   "file_date": "5 9 68",
+   "file_time": "",
+   "book": "112",
+   "page": "409",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rapp Oil Corporation",
+   "grantor": "Abeles, Arthur a.",
+   "kind": "Assign.",
+   "inst_date": "3 15 68",
+   "file_date": "5 11 68",
+   "file_time": "",
+   "book": "112",
+   "page": "527",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rapp Oil Corporation",
+   "grantor": "Abrahamson, Ira a., Jr.",
+   "kind": "Assign.",
+   "inst_date": "3 15 68",
+   "file_date": "5 11 68",
+   "file_time": "",
+   "book": "113",
+   "page": "199",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rapp Oil Corporation",
+   "grantor": "Abrahamson, Ira a., Sr.",
+   "kind": "Assign.",
+   "inst_date": "3 15 68",
+   "file_date": "8 8 68",
+   "file_time": "",
+   "book": "114",
+   "page": "557",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rapp Oil Corporation",
+   "grantor": "Abrahamson, etal, Ira a. Sr.",
+   "kind": "Suppl. Assign.",
+   "inst_date": "9 28 68",
+   "file_date": "10 7 68",
+   "file_time": "",
+   "book": "115",
+   "page": "483",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Rapp Oil Corporation",
+   "grantor": "Abrahamson, etal, Ira a. Jr.",
+   "kind": "Suppl. Assign.",
+   "inst_date": "9 28 68",
+   "file_date": "10 7 68",
+   "file_time": "",
+   "book": "115",
+   "page": "483",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page 1 of Direct General Index to Deeds, Martin County, Texas (Cotto Universal Index). Surname/Given columns. Entries A names. No file time column used. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1626,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01VAqnFwUTQagr7thQnSMZad"
+ },
+ "read": "2026-10-15 05:53"
+}

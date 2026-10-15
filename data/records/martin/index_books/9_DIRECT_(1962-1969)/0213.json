@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 213,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Una Lee (Herren) Morris",
+   "grantor": "Herren, et al, Ila mae",
+   "kind": "W.D.",
+   "inst_date": "11 29 67",
+   "file_date": "12 13 67",
+   "file_time": "",
+   "book": "110",
+   "page": "216",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Alfred Herren",
+   "grantor": "Herren, et al, Ila mae",
+   "kind": "W.D.",
+   "inst_date": "11 29 67",
+   "file_date": "12 13 67",
+   "file_time": "",
+   "book": "110",
+   "page": "217",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Eloy Gonzales, et ux",
+   "grantor": "Hernandez, et ux, Antonio",
+   "kind": "W.D.",
+   "inst_date": "11 21 67",
+   "file_date": "2 7 68",
+   "file_time": "",
+   "book": "111",
+   "page": "108",
+   "remarks": "Lots 5 +6, Blk A, Bell addit, Stanton"
+  },
+  {
+   "grantee": "Urban Renewal agency of the City of Stanton, Texas",
+   "grantor": "Herndon, et ux, J. T.",
+   "kind": "W.D.",
+   "inst_date": "5 10 68",
+   "file_date": "6 26 68",
+   "file_time": "",
+   "book": "114",
+   "page": "234",
+   "remarks": "W 34 ft of Lot 8 + alley of Lot 9, Blk 42"
+  },
+  {
+   "grantee": "Robert E. Herzog, et al",
+   "grantor": "Herzog, et al, Robert E.",
+   "kind": "Contract of Sale of Purchase",
+   "inst_date": "8 9 68",
+   "file_date": "8 20 68",
+   "file_time": "",
+   "book": "115",
+   "page": "129",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lorena Linney",
+   "grantor": "Herzog, et al, Frances",
+   "kind": "Q.C. Deed",
+   "inst_date": "8 22 68",
+   "file_date": "8 23 68",
+   "file_time": "",
+   "book": "115",
+   "page": "147",
+   "remarks": "Lots 1, 2+3, Blk 3, Stacey addit, Stanton"
+  },
+  {
+   "grantee": "Frances Linney Herzog, et al",
+   "grantor": "Herzog, et al, Frances Linney",
+   "kind": "Partition Deed",
+   "inst_date": "10 9 68",
+   "file_date": "11 5 68",
+   "file_time": "",
+   "book": "116",
+   "page": "369",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 63 at top left. Heading: Direct General Index to Deeds, Martin County, Texas. Handwritten entries, grantor section He-; only 7 entries, rest of the page blank. Some handwriting is uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 856,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_016uwqFxFTTQeXrVT2TxmQhc"
+ },
+ "read": "2026-10-15 05:53"
+}

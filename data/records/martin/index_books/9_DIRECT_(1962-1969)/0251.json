@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 251,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Lomesa Nat'l Bank, Lomesa, Tex, Trustee",
+   "grantor": "Kingsfield, et ux, R. G.",
+   "kind": "O.C. Deed",
+   "inst_date": "10 5 67",
+   "file_date": "10 18 67",
+   "file_time": "",
+   "book": "109",
+   "page": "227",
+   "remarks": "SE/4 League 265 Dickens CSL"
+  },
+  {
+   "grantee": "Robert K. Kerlan, M.D. et al",
+   "grantor": "Kerlan, et al, Robert K. M.D.",
+   "kind": "Partial assign. O+G L",
+   "inst_date": "2 5 68",
+   "file_date": "3 14 68",
+   "file_time": "",
+   "book": "111",
+   "page": "452",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "F. R. Mitchell",
+   "grantor": "King, Charles F.",
+   "kind": "Mineral Deed",
+   "inst_date": "4 25 68",
+   "file_date": "4 26 68",
+   "file_time": "",
+   "book": "112",
+   "page": "251",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "James F. Krejci, et al",
+   "grantor": "King, et al, Charles R.",
+   "kind": "Assign. of overriding Royalty",
+   "inst_date": "7 5 67",
+   "file_date": "7 1 68",
+   "file_time": "",
+   "book": "114",
+   "page": "356",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Kirk, et al, Frank",
+   "kind": "Affid. of Heirship",
+   "inst_date": "6 17 68",
+   "file_date": "8 22 68",
+   "file_time": "",
+   "book": "115",
+   "page": "143",
+   "remarks": "See Record; (Est. C.S. Carwile Dec'd)"
+  },
+  {
+   "grantee": "James F. Krejci, et al",
+   "grantor": "King, et al, Charles R.",
+   "kind": "Assign. of overriding Royalty",
+   "inst_date": "7 5 67",
+   "file_date": "9 13 68",
+   "file_time": "",
+   "book": "115",
+   "page": "267",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wes-Tex Drilling Company",
+   "grantor": "King, et al, Charles R.",
+   "kind": "Assign. O+G L",
+   "inst_date": "8 6 66",
+   "file_date": "10 11 68",
+   "file_time": "",
+   "book": "116",
+   "page": "45",
+   "remarks": "NE/4 Sec 60, Blk A, B+C"
+  },
+  {
+   "grantee": "Wes-Tex Drilling Company",
+   "grantor": "King, et al, Charles R.",
+   "kind": "Assign. O+G L",
+   "inst_date": "8 6 66",
+   "file_date": "10 11 68",
+   "file_time": "",
+   "book": "116",
+   "page": "47",
+   "remarks": "SE/4 Sec 60, Blk A, B+C"
+  },
+  {
+   "grantee": "Wes-Tex Drilling Company",
+   "grantor": "King, et al, Charles R.",
+   "kind": "Assign O+G L",
+   "inst_date": "8 6 66",
+   "file_date": "10 11 68",
+   "file_time": "",
+   "book": "116",
+   "page": "48",
+   "remarks": "NW/4 Sec 61, Blk A, B+C"
+  },
+  {
+   "grantee": "Wes-Tex Drilling Company",
+   "grantor": "King, et al, Charles R.",
+   "kind": "Assign. O+G L",
+   "inst_date": "8 6 66",
+   "file_date": "10 11 68",
+   "file_time": "",
+   "book": "116",
+   "page": "49",
+   "remarks": "NE/4 Sec 61, Blk A, B+C"
+  },
+  {
+   "grantee": "Wes-Tex Drilling Company",
+   "grantor": "King, et al, Charles R.",
+   "kind": "Assign. O+G L",
+   "inst_date": "9 27 66",
+   "file_date": "10 11 68",
+   "file_time": "",
+   "book": "116",
+   "page": "50",
+   "remarks": "SW/4 Sec 61, Blk A, B+C"
+  },
+  {
+   "grantee": "Wes-Tex Drilling Company",
+   "grantor": "King, et al, Charles R.",
+   "kind": "Assign. O+G L",
+   "inst_date": "9 27 66",
+   "file_date": "10 11 68",
+   "file_time": "",
+   "book": "116",
+   "page": "52",
+   "remarks": "SE/4 Sec 61, Blk A, B+C"
+  },
+  {
+   "grantee": "Wes-Tex Drilling Company",
+   "grantor": "King, et al, Charles R.",
+   "kind": "Assign. O+G L",
+   "inst_date": "9 27 66",
+   "file_date": "10 15 68",
+   "file_time": "",
+   "book": "116",
+   "page": "102",
+   "remarks": "NE/4 Sec 42, Blk 35, T-3N"
+  },
+  {
+   "grantee": "Wes-Tex Drilling Company",
+   "grantor": "King, et al, Charles R.",
+   "kind": "Assign. O+G L",
+   "inst_date": "9 27 66",
+   "file_date": "10 15 68",
+   "file_time": "",
+   "book": "116",
+   "page": "103",
+   "remarks": "SE/4 Sec 42, Blk 35, T-3N"
+  },
+  {
+   "grantee": "Wes-Tex Drilling Company",
+   "grantor": "King, et al, Charles R.",
+   "kind": "Assign. O+G L",
+   "inst_date": "9 27 66",
+   "file_date": "10 15 68",
+   "file_time": "",
+   "book": "116",
+   "page": "105",
+   "remarks": "NW/4 Sec 42, Blk 35, T-3N"
+  },
+  {
+   "grantee": "Wes-Tex Drilling Company",
+   "grantor": "King, et al, Charles R.",
+   "kind": "Assign. O+G L",
+   "inst_date": "9 27 66",
+   "file_date": "10 15 68",
+   "file_time": "",
+   "book": "116",
+   "page": "106",
+   "remarks": "SW/4 Sec 42, Blk 35, T-3N"
+  },
+  {
+   "grantee": "Joseph G. Kluthe",
+   "grantor": "Kipp, et al, John Muir",
+   "kind": "Amend. Assign. O+G L",
+   "inst_date": "8 28 68",
+   "file_date": "11 4 68",
+   "file_time": "",
+   "book": "116",
+   "page": "356",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jefferson Davis, et al",
+   "grantor": "Kipp, et al, John Muir",
+   "kind": "Assign",
+   "inst_date": "8 28 68",
+   "file_date": "11 4 68",
+   "file_time": "",
+   "book": "116",
+   "page": "365",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Direct General Index to Deeds, Martin County, Texas; page number 89 at top right. Rest of page blank. Handwritten; some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 2070,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_016uwqFxFTTQeXrVT2TxmQhc"
+ },
+ "read": "2026-10-15 05:53"
+}

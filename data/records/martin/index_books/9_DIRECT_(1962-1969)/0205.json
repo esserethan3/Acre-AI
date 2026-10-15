@@ -1,0 +1,219 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 205,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Leonard B. Epley, etal",
+   "grantor": "Hazlewood, etal, Roscoe",
+   "kind": "D.C. Deed",
+   "inst_date": "12 20 66",
+   "file_date": "1 18 67",
+   "file_time": "",
+   "book": "104",
+   "page": "531",
+   "remarks": "NW/4 Sec 2, Blk-37, T-1N"
+  },
+  {
+   "grantee": "Leonard B. Epley, etal",
+   "grantor": "Hazlewood, etal, L.B.",
+   "kind": "D.C. Deed",
+   "inst_date": "12 20 66",
+   "file_date": "1 18 67",
+   "file_time": "",
+   "book": "104",
+   "page": "531",
+   "remarks": "\" \" \""
+  },
+  {
+   "grantee": "L.B. Hazlewood, etal",
+   "grantor": "Hazlewood, etal, Leita",
+   "kind": "Correction Deed",
+   "inst_date": "1 5 67",
+   "file_date": "2 15 67",
+   "file_time": "",
+   "book": "105",
+   "page": "153",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "L.B. Hazlewood, etal",
+   "grantor": "Hazlewood, etal, L.B.",
+   "kind": "Correction Deed",
+   "inst_date": "1 5 67",
+   "file_date": "2 15 67",
+   "file_time": "",
+   "book": "105",
+   "page": "153",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "L.B. Hazlewood, etal",
+   "grantor": "Hazlewood, etal, Roscoe",
+   "kind": "Correction Deed",
+   "inst_date": "1 5 67",
+   "file_date": "2 15 67",
+   "file_time": "",
+   "book": "105",
+   "page": "153",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "L.B. Hazlewood, etal",
+   "grantor": "Hazlewood, etal, O.C.",
+   "kind": "Correction Deed",
+   "inst_date": "1 5 67",
+   "file_date": "2 15 67",
+   "file_time": "",
+   "book": "105",
+   "page": "153",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "L.B. Hazlewood, etal",
+   "grantor": "Hazlewood, etal, L.C.",
+   "kind": "Correction Deed",
+   "inst_date": "1 5 67",
+   "file_date": "2 15 67",
+   "file_time": "",
+   "book": "105",
+   "page": "153",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "L. V. Welch, et ux",
+   "grantor": "Hazlewood, etal, Roscoe",
+   "kind": "W.D.",
+   "inst_date": "2 18 67",
+   "file_date": "2 23 67",
+   "file_time": "",
+   "book": "105",
+   "page": "218",
+   "remarks": "N/2 Sec 47, Blk-37, T-1N"
+  },
+  {
+   "grantee": "Lucy Barber",
+   "grantor": "Hazlewood, etal, Roscoe",
+   "kind": "D.C. Deed",
+   "inst_date": "9 27 67",
+   "file_date": "9 29 67",
+   "file_time": "",
+   "book": "108",
+   "page": "275",
+   "remarks": "Lots 3+4, Blk-56, O.T. Stanton"
+  },
+  {
+   "grantee": "Windell Thomason, et al",
+   "grantor": "Hatchett, et ux, E. E.",
+   "kind": "OG+ML",
+   "inst_date": "9 18 67",
+   "file_date": "10 20 67",
+   "file_time": "",
+   "book": "45",
+   "page": "265",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ellis Rudy",
+   "grantor": "Hayes, etal, Grace C.",
+   "kind": "Mineral + Roy. Deed",
+   "inst_date": "10 10 67",
+   "file_date": "11 24 67",
+   "file_time": "",
+   "book": "110",
+   "page": "101",
+   "remarks": "Sec 34, Blk-35, T-3N"
+  },
+  {
+   "grantee": "John L. Cox",
+   "grantor": "Hatch, etal, Odessa Cutler",
+   "kind": "OG+ML",
+   "inst_date": "12 28 67",
+   "file_date": "1 18 67",
+   "file_time": "",
+   "book": "45",
+   "page": "373",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mary L. Hathcoat, etal",
+   "grantor": "Hathcoat, etal, Henry C.",
+   "kind": "agree.",
+   "inst_date": "1 23 68",
+   "file_date": "3 18 68",
+   "file_time": "",
+   "book": "111",
+   "page": "472",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mary L. Hathcoat, etal",
+   "grantor": "Hathcoat, etal, Mary L.",
+   "kind": "agree.",
+   "inst_date": "1 23 68",
+   "file_date": "3 18 68",
+   "file_time": "",
+   "book": "111",
+   "page": "472",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mary L. Hathcoat",
+   "grantor": "Hathcoat, Henry C.",
+   "kind": "W.D.",
+   "inst_date": "1 23 68",
+   "file_date": "3 18 68",
+   "file_time": "",
+   "book": "111",
+   "page": "474",
+   "remarks": "Lot 1 + N/2 of Lot 2, Blk 19, O.T. Stanton"
+  },
+  {
+   "grantee": "Johnie Montez, Jr. et ux",
+   "grantor": "Hathcoat, et ux, Henry C.",
+   "kind": "W.D.",
+   "inst_date": "9 16 68",
+   "file_date": "9 16 68",
+   "file_time": "",
+   "book": "115",
+   "page": "275",
+   "remarks": "Lot 1, N/2 of Lot 2, Blk 19, O.T. Stanton"
+  },
+  {
+   "grantee": "John L. Cox",
+   "grantor": "Hayes, etal, Comer, Guardian",
+   "kind": "OG+ML",
+   "inst_date": "10 14 68",
+   "file_date": "10 16 68",
+   "file_time": "",
+   "book": "116",
+   "page": "129",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. P. Strand",
+   "grantor": "Havins, etal, Judith Elaine",
+   "kind": "W.D.",
+   "inst_date": "12 5 68",
+   "file_date": "12 12 68",
+   "file_time": "",
+   "book": "117",
+   "page": "287",
+   "remarks": "N/2 Sec 7, Blk-36, T-1S"
+  }
+ ],
+ "notes": "Page 57, Direct General Index to Deeds, Martin County, Texas. Grantor surnames Hazlewood\u2013Havins. Rest of page blank. Filing times column absent.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 2019,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_016uwqFxFTTQeXrVT2TxmQhc"
+ },
+ "read": "2026-10-15 05:53"
+}

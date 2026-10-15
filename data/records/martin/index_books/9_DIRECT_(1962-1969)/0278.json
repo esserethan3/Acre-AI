@@ -1,0 +1,65 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 278,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Pepp Oil Corporation",
+   "grantor": "Land & Lease Company",
+   "kind": "Assign.",
+   "inst_date": "8 30 68",
+   "file_date": "9 6 68",
+   "file_time": "",
+   "book": "115",
+   "page": "231",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Purdue & Parsley, a partnership, and",
+   "grantor": "Lone Star Producing Co., et al",
+   "kind": "Partial assign.",
+   "inst_date": "9 16 68",
+   "file_date": "9 21 68",
+   "file_time": "",
+   "book": "115",
+   "page": "325",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Legal Security Ins. Co. of Dallas, et al",
+   "grantor": "Legal Security Life Ins. Co. of Dallas, et al",
+   "kind": "Cancellation of Sales Contract",
+   "inst_date": "5 16 68",
+   "file_date": "10 19 68",
+   "file_time": "",
+   "book": "116",
+   "page": "168",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lexington Oil Corp. et al",
+   "grantor": "Lexington Oil Corp. et al",
+   "kind": "Conveyance & Assign.",
+   "inst_date": "12 13 68",
+   "file_date": "12 27 68",
+   "file_time": "",
+   "book": "117",
+   "page": "431",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 99 at top right. Heading: Direct General Index to Deeds, Martin County, Texas. Grantor is a single column (surname and given name not split). Only four entries; the rest of the page is blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 503,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01MWp3Qz3Z7XEbG5aDtQkNpc"
+ },
+ "read": "2026-10-15 05:53"
+}

@@ -1,0 +1,263 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 148,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Tom Brown",
+   "grantor": "Foster, et ux, Hugh M., Jr.",
+   "kind": "OG+ML",
+   "inst_date": "10 1 66",
+   "file_date": "11 8 66",
+   "file_time": "",
+   "book": "44",
+   "page": "66",
+   "remarks": "N/2 Sec 13, Blk 38, T-1S; 320 acres"
+  },
+  {
+   "grantee": "Jack C. Tunstill",
+   "grantor": "Forester, et al, E. H.",
+   "kind": "OG+ML",
+   "inst_date": "7 8 66",
+   "file_date": "12 7 66",
+   "file_time": "",
+   "book": "44",
+   "page": "112",
+   "remarks": "NW/4 Sec 6, Blk 34, T-2N; 166.5 acres"
+  },
+  {
+   "grantee": "Jack C. Tunstill",
+   "grantor": "Forester, et al, E. H.",
+   "kind": "OG+ML",
+   "inst_date": "7 8 66",
+   "file_date": "12 7 66",
+   "file_time": "",
+   "book": "44",
+   "page": "114",
+   "remarks": "NE/4 Sec 6, Blk 34, T-2N; 166.5 acres"
+  },
+  {
+   "grantee": "Phillips Pet. Co., et al",
+   "grantor": "Fournier, et al, Donna",
+   "kind": "Casinghead Gas Contract",
+   "inst_date": "11 9 66",
+   "file_date": "2 6 67",
+   "file_time": "",
+   "book": "105",
+   "page": "97",
+   "remarks": "SW/4 Sec 14, Blk 37, T-1S"
+  },
+  {
+   "grantee": "Equitable Life Assur. Soc. of U.S.",
+   "grantor": "Farrest, et ux, F. A.",
+   "kind": "Homestead Designation",
+   "inst_date": "5 23 67",
+   "file_date": "6 3 67",
+   "file_time": "",
+   "book": "107",
+   "page": "61",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Waggoner & Zeller Oil Co.",
+   "grantor": "Ford, Don Henry",
+   "kind": "Assign of Lease",
+   "inst_date": "9 20 66",
+   "file_date": "10 4 67",
+   "file_time": "",
+   "book": "108",
+   "page": "292",
+   "remarks": "NW/4 Sec 41, Blk 34, T-3N"
+  },
+  {
+   "grantee": "Ellis Rudy",
+   "grantor": "Fowler, et al, Cranfill",
+   "kind": "Mineral & Roy. Deed",
+   "inst_date": "10 10 67",
+   "file_date": "11 24 67",
+   "file_time": "",
+   "book": "110",
+   "page": "101",
+   "remarks": "Sec 36, Blk 35, T-3N"
+  },
+  {
+   "grantee": "Paige Eiland, et ux",
+   "grantor": "Fowler, et al, Mary Elizabeth (Est. of H. A. Hanston, Decd)",
+   "kind": "W.D.",
+   "inst_date": "12 26 67",
+   "file_date": "1 4 68",
+   "file_time": "",
+   "book": "110",
+   "page": "333",
+   "remarks": "Lots 7 & 8, Blk 2, Park Place Addn, Stanton"
+  },
+  {
+   "grantee": "John L. Cox",
+   "grantor": "Ford, et al, James P.",
+   "kind": "O&GL",
+   "inst_date": "2 19 68",
+   "file_date": "3 26 68",
+   "file_time": "",
+   "book": "45",
+   "page": "483",
+   "remarks": "E/2 of SE/4 Sec 34, Blk 35, T-1N; 80 acres"
+  },
+  {
+   "grantee": "Stephen Hardy Edwards, et ux",
+   "grantor": "Ford, et al, Patsy Howard, By: agents & atty-in-fact",
+   "kind": "Deed",
+   "inst_date": "6 10 68",
+   "file_date": "6 10 68",
+   "file_time": "",
+   "book": "114",
+   "page": "91",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Stephen Hardy Edwards, et ux",
+   "grantor": "Ford, et al, Raymond Everett, By: agents & atty-in-fact",
+   "kind": "Deed",
+   "inst_date": "6 10 68",
+   "file_date": "6 10 68",
+   "file_time": "",
+   "book": "114",
+   "page": "91",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "SybLe Parham, et al",
+   "grantor": "Foster, et vir, Doris Jean",
+   "kind": "Mineral Deed",
+   "inst_date": "5 31 68",
+   "file_date": "7 25 68",
+   "file_time": "",
+   "book": "114",
+   "page": "405",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Floyd W. Smith",
+   "grantor": "Farrest, et ux, F. A.",
+   "kind": "W.D.",
+   "inst_date": "2 28 68",
+   "file_date": "8 29 68",
+   "file_time": "",
+   "book": "115",
+   "page": "202",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Foreman, et al, S. J. (Est. Jennie Lou Overly, Dec'd)",
+   "kind": "Affid. of Heirship",
+   "inst_date": "9 7 68",
+   "file_date": "9 10 68",
+   "file_time": "",
+   "book": "115",
+   "page": "242",
+   "remarks": "See Record; also marked (Est. Ollie B. Overly, Dec'd)"
+  },
+  {
+   "grantee": "Veterans' Land Board, State of Texas",
+   "grantor": "Farrest, et al, F. A.",
+   "kind": "W.D.",
+   "inst_date": "10 18 68",
+   "file_date": "10 31 68",
+   "file_time": "",
+   "book": "116",
+   "page": "286",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Veterans' Land Board, State of Texas",
+   "grantor": "Farrest, et al, F. A.",
+   "kind": "W.D.",
+   "inst_date": "10 18 68",
+   "file_date": "10 31 68",
+   "file_time": "",
+   "book": "116",
+   "page": "295",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Weldon Brice",
+   "grantor": "Farrest, et al, F. A.",
+   "kind": "W.D.",
+   "inst_date": "11 1 68",
+   "file_date": "11 1 68",
+   "file_time": "",
+   "book": "116",
+   "page": "307",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wayne D. Strand",
+   "grantor": "Farrest, et al, F. A.",
+   "kind": "W.D.",
+   "inst_date": "11 1 68",
+   "file_date": "11 1 68",
+   "file_time": "",
+   "book": "116",
+   "page": "309",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "W. D. Strand, et ux",
+   "grantor": "Farrest, et al, F. A.",
+   "kind": "W.D.",
+   "inst_date": "11 1 68",
+   "file_date": "11 1 68",
+   "file_time": "",
+   "book": "116",
+   "page": "311",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Myrtle Fay Rhodes",
+   "grantor": "Foreman, et al, Johnnie M.",
+   "kind": "Mineral Deed",
+   "inst_date": "8 16 68",
+   "file_date": "11 11 68",
+   "file_time": "",
+   "book": "116",
+   "page": "441",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Myrtle Fay Rhodes",
+   "grantor": "Foreman, et al, Johnnie M.",
+   "kind": "Deed",
+   "inst_date": "8 16 68",
+   "file_date": "11 11 68",
+   "file_time": "",
+   "book": "116",
+   "page": "450",
+   "remarks": "Lot 14, Blk 41, O.T. Stanton, Texas"
+  },
+  {
+   "grantee": "Homer Lee Hull, et al",
+   "grantor": "Foster, et al, Charolette Lanette",
+   "kind": "Contract of Sale of Land",
+   "inst_date": "9 4 68",
+   "file_date": "11 12 68",
+   "file_time": "",
+   "book": "116",
+   "page": "453",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page numbered 25; heading 'Direct General Index to Deeds \u2013 Martin County, Texas'. Grantor is split into surname and given name columns; no filing time column is filled. Lower part of page is blank. No crossed-out lines.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 2559,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01WE7d5pPo42vTt18gBfuU7G"
+ },
+ "read": "2026-10-15 05:53"
+}

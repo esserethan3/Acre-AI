@@ -1,0 +1,43 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 152,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Tom Brown, Inc.",
+   "grantor": "Garrett, etal, Dorothy Ann by Trustee",
+   "kind": "O&G L",
+   "inst_date": "10 25 73",
+   "file_date": "1 7 74",
+   "file_time": "",
+   "book": "151",
+   "page": "265",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tom Brown, Inc.",
+   "grantor": "Garrett, etal, Melinda Sue by Trustee",
+   "kind": "O&G L",
+   "inst_date": "10 25 23",
+   "file_date": "1 7 74",
+   "file_time": "",
+   "book": "151",
+   "page": "265",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 33. Heading: Direct General Index to Deeds - Martin County, Texas. Only two entries; the rest of the page is blank. The 'by Trustee' notes are written above the given names. In the description column, 'See Record' is written. The year on the second row looks like 23 as written (probably 73). The kind of instrument is written something like 'O&G L'.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 340,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_017qgExgFhvtpdZ7CtY4X52w"
+ },
+ "read": "2026-10-15 05:53"
+}

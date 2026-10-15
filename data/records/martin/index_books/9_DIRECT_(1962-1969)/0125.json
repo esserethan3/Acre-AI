@@ -1,0 +1,87 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 125,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Margaret C. Egeberg, et al",
+   "grantor": "Egeberg, et al, Margaret C.",
+   "kind": "Q.C. Deed + Agree.",
+   "inst_date": "9 25 67",
+   "file_date": "10 27 67",
+   "file_time": "",
+   "book": "109",
+   "page": "301",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Clifton R. Crins",
+   "grantor": "Eiland, et al, Guy A. Trustee, Nettie Mikhallon Educational Trust Estate",
+   "kind": "Release",
+   "inst_date": "10 30 67",
+   "file_date": "10 30 67",
+   "file_time": "",
+   "book": "109",
+   "page": "319",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "George R. Gibson",
+   "grantor": "Eidson, Brick P.",
+   "kind": "OD+mt",
+   "inst_date": "12 27 67",
+   "file_date": "1 15 68",
+   "file_time": "",
+   "book": "45",
+   "page": "365",
+   "remarks": "NE/4 sec. 27, Blk-35, T-1N; 160 acres"
+  },
+  {
+   "grantee": "Urban Renewal Agency of the City of Stanton, Texas",
+   "grantor": "Eiland, et al, Guy A. Trustee",
+   "kind": "W.D.",
+   "inst_date": "4 15 68",
+   "file_date": "4 22 68",
+   "file_time": "",
+   "book": "112",
+   "page": "197",
+   "remarks": "Lot 1, Blk 1, Billington addit. Stanton"
+  },
+  {
+   "grantee": "Floyd H. Sarley, Jr., et ux",
+   "grantor": "Eiland, et ux, Paige",
+   "kind": "W.D.",
+   "inst_date": "8 26 68",
+   "file_date": "8 26 68",
+   "file_time": "",
+   "book": "115",
+   "page": "181",
+   "remarks": "Lots 11,12 & 13, Blk 12, O.T. Stanton"
+  },
+  {
+   "grantee": "Mobil Pipe Line Company",
+   "grantor": "Eiland, et ux, G. A.",
+   "kind": "R/W",
+   "inst_date": "10 16 68",
+   "file_date": "11 2 68",
+   "file_time": "",
+   "book": "116",
+   "page": "322",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Direct General Index to Deeds, Manor(?) County, Texas. Page number 3 at top left. Printed Cottco Universal Index form; the form has no time columns. Surnames Egeberg/Eiland/Eidson.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 786,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01QfjhS1TJi6FWmd8mAMX9Lw"
+ },
+ "read": "2026-10-15 05:53"
+}

@@ -1,0 +1,109 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 47,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Oma Womack",
+   "grantor": "Bruner, etal, Shirley Laverne, et al",
+   "kind": "Deed",
+   "inst_date": "11 24 61",
+   "file_date": "2 10 62",
+   "file_time": "",
+   "book": "87",
+   "page": "457",
+   "remarks": "sec 16, B-36, T-2N"
+  },
+  {
+   "grantee": "H. G. Counts & Co.",
+   "grantor": "Brumley, etux, C. W.",
+   "kind": "M&M L",
+   "inst_date": "5 16 62",
+   "file_date": "1 23 63",
+   "file_time": "",
+   "book": "MM 5",
+   "page": "19",
+   "remarks": "lot 8, Blk-1, Clarke Addit. Stanton"
+  },
+  {
+   "grantee": "Oma Womack",
+   "grantor": "Bruner, etal, Shirley Laverne, et al",
+   "kind": "Deed",
+   "inst_date": "11 24 61",
+   "file_date": "3 22 63",
+   "file_time": "",
+   "book": "92",
+   "page": "157",
+   "remarks": "sec 16, B-36, T-2N"
+  },
+  {
+   "grantee": "Martin County, Texas",
+   "grantor": "Bruce, etal, M. C.",
+   "kind": "R/W",
+   "inst_date": "11 24 63",
+   "file_date": "11 19 63",
+   "file_time": "",
+   "book": "94",
+   "page": "54",
+   "remarks": "N 20 ft, Labor 23 Leg. 260, BCS Fed"
+  },
+  {
+   "grantee": "Martin County, Texas",
+   "grantor": "Bruce, etal, S. P. Jr., agent & atty in fact",
+   "kind": "R/W",
+   "inst_date": "11 24 63",
+   "file_date": "11 19 63",
+   "file_time": "",
+   "book": "94",
+   "page": "54",
+   "remarks": ""
+  },
+  {
+   "grantee": "Martin County, Texas",
+   "grantor": "Bruce, etal, E. S.",
+   "kind": "R/W",
+   "inst_date": "11 24 63",
+   "file_date": "11 19 63",
+   "file_time": "",
+   "book": "94",
+   "page": "54",
+   "remarks": ""
+  },
+  {
+   "grantee": "First Nat'l Bank, Midland",
+   "grantor": "Bruton, Addington G.",
+   "kind": "Assignm-",
+   "inst_date": "11 25 64",
+   "file_date": "12 14 64",
+   "file_time": "",
+   "book": "MM 5",
+   "page": "531",
+   "remarks": "Lots 6, 7 & 8, Blk-34, O.T. Stanton"
+  },
+  {
+   "grantee": "Pan American Pet. Corp.",
+   "grantor": "Bruner, etux, Shirley Laverne",
+   "kind": "O,G&M L",
+   "inst_date": "6 9 66",
+   "file_date": "6 11 66",
+   "file_time": "",
+   "book": "43",
+   "page": "8",
+   "remarks": "S/2 sec 46, Blk-36, T-2N; 320.75 acres"
+  }
+ ],
+ "notes": "Page 35 of Direct General Index to Deeds, Martin County, Texas. Rest of page blank. The page number in the last entry's book column may be partly unclear; the third R/W line's page looks overwritten/smudged (read as 54).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 973,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01VAqnFwUTQagr7thQnSMZad"
+ },
+ "read": "2026-10-15 05:53"
+}

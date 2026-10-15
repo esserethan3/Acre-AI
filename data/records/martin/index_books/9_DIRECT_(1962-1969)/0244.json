@@ -1,0 +1,142 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 244,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "M. L. Graves, et ux",
+   "grantor": "Kaderli, et al, M. D.",
+   "kind": "H. D.",
+   "inst_date": "3 26 68",
+   "file_date": "4 5 68",
+   "file_time": "",
+   "book": "112",
+   "page": "121",
+   "remarks": "S 130 ac. of SE/4 sec 29, Blk-36, T-1-S; 130 acres"
+  },
+  {
+   "grantee": "C. H. Gilmore, et ux",
+   "grantor": "Kaderli, et al, H. H.",
+   "kind": "H. D.",
+   "inst_date": "3 27 68",
+   "file_date": "4 5 68",
+   "file_time": "",
+   "book": "112",
+   "page": "125",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "C. H. Gilmore, et ux",
+   "grantor": "Kaderli, et al, M. D.",
+   "kind": "H. D.",
+   "inst_date": "3 27 68",
+   "file_date": "4 5 68",
+   "file_time": "",
+   "book": "112",
+   "page": "125",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "L. O. Kaderli, et al",
+   "grantor": "Kaderli, et al, H. H.",
+   "kind": "Correction Deed",
+   "inst_date": "5 10 68",
+   "file_date": "6 24 68",
+   "file_time": "",
+   "book": "114",
+   "page": "217",
+   "remarks": "See record"
+  },
+  {
+   "grantee": "L. O. Kaderli, et al",
+   "grantor": "Kaderli, et al, M. D.",
+   "kind": "Correction Deed",
+   "inst_date": "5 10 68",
+   "file_date": "6 24 68",
+   "file_time": "",
+   "book": "114",
+   "page": "217",
+   "remarks": "see record"
+  },
+  {
+   "grantee": "L. O. Kaderli, et al",
+   "grantor": "Kaderli, et al, L. O. By his atty. in fact",
+   "kind": "Correction Deed",
+   "inst_date": "5 10 68",
+   "file_date": "6 24 68",
+   "file_time": "",
+   "book": "114",
+   "page": "217",
+   "remarks": "see record"
+  },
+  {
+   "grantee": "L. O. Kaderli, et al",
+   "grantor": "Kaderli, et al, A. T.",
+   "kind": "Correction Deed",
+   "inst_date": "5 10 68",
+   "file_date": "6 24 68",
+   "file_time": "",
+   "book": "114",
+   "page": "217",
+   "remarks": "see record"
+  },
+  {
+   "grantee": "L. O. Kaderli, et al",
+   "grantor": "Kaderli, et al, Alta Williel",
+   "kind": "Correction Deed",
+   "inst_date": "5 10 68",
+   "file_date": "6 24 68",
+   "file_time": "",
+   "book": "114",
+   "page": "217",
+   "remarks": "see record"
+  },
+  {
+   "grantee": "L. O. Kaderli, et al",
+   "grantor": "Kaderli, et al, Est of Jane Nichols, dec. By executrix",
+   "kind": "Correction Deed",
+   "inst_date": "5 10 68",
+   "file_date": "6 24 68",
+   "file_time": "",
+   "book": "114",
+   "page": "217",
+   "remarks": "see record"
+  },
+  {
+   "grantee": "Jefferson Davis, et al",
+   "grantor": "Kane, etal, Richard",
+   "kind": "assign.",
+   "inst_date": "8 28 68",
+   "file_date": "11 4 68",
+   "file_time": "",
+   "book": "116",
+   "page": "360",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jefferson Davis, et al",
+   "grantor": "Kane, etal, Gerald",
+   "kind": "assign.",
+   "inst_date": "8 28 68",
+   "file_date": "11 4 68",
+   "file_time": "",
+   "book": "116",
+   "page": "360",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 85. Heading: Direct General Index to Deeds - Martin County, Texas. No filing time column. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1181,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_016uwqFxFTTQeXrVT2TxmQhc"
+ },
+ "read": "2026-10-15 05:53"
+}

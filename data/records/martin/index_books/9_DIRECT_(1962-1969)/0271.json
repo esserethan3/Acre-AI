@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 271,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "William Marvin Davis, etux",
+   "grantor": "Lewis, et al, Ara Alva",
+   "kind": "W.D.",
+   "inst_date": "1 29 68",
+   "file_date": "2 14 68",
+   "file_time": "",
+   "book": "111",
+   "page": "131",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fred B. Lewis, et al",
+   "grantor": "Lewis, et al, Fred B.",
+   "kind": "Partial Assign. O+G L",
+   "inst_date": "2 5 68",
+   "file_date": "3 20 68",
+   "file_time": "",
+   "book": "111",
+   "page": "521",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fred B. Lewis, et al",
+   "grantor": "Lewis, et al, Hylda O. H.",
+   "kind": "Partial Assign. O+G L",
+   "inst_date": "2 5 68",
+   "file_date": "3 20 68",
+   "file_time": "",
+   "book": "111",
+   "page": "521",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Repp Oil Corporation",
+   "grantor": "Levering, Walter B.",
+   "kind": "Assign.",
+   "inst_date": "3 15 68",
+   "file_date": "5 11 68",
+   "file_time": "",
+   "book": "112",
+   "page": "487",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R. S. Lewis, et al",
+   "grantor": "Lewis, et al, R. S.",
+   "kind": "Boundary Line Agree.",
+   "inst_date": "6 7 68",
+   "file_date": "6 11 68",
+   "file_time": "",
+   "book": "114",
+   "page": "145",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robert H. Lewis, et al",
+   "grantor": "Lewis, et al, Robert H.",
+   "kind": "Partial Assign. O+G L",
+   "inst_date": "6 10 68",
+   "file_date": "6 20 68",
+   "file_time": "",
+   "book": "114",
+   "page": "205",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Howard H. Parker, et al",
+   "grantor": "Lewis, Kathleen",
+   "kind": "OG+M L",
+   "inst_date": "7 9 68",
+   "file_date": "8 8 68",
+   "file_time": "",
+   "book": "114",
+   "page": "535",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Howard H. Parker, et al",
+   "grantor": "Lewis, Kathleen",
+   "kind": "OG+M L",
+   "inst_date": "7 9 68",
+   "file_date": "8 8 68",
+   "file_time": "",
+   "book": "114",
+   "page": "537",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Mobil Pipe Line Company",
+   "grantor": "Lewis, et ux, R. S.",
+   "kind": "R/W",
+   "inst_date": "10 16 68",
+   "file_date": "11 2 68",
+   "file_time": "",
+   "book": "116",
+   "page": "321",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Repp Oil Corporation",
+   "grantor": "Levering, et al, Walter B.",
+   "kind": "Suppl. assign.",
+   "inst_date": "10 6 68",
+   "file_date": "11 18 68",
+   "file_time": "",
+   "book": "117",
+   "page": "68",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Direct General Index to Deeds, Martin County, Texas. Page number 9 at top left. Remaining lines are blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1046,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01MWp3Qz3Z7XEbG5aDtQkNpc"
+ },
+ "read": "2026-10-15 05:53"
+}

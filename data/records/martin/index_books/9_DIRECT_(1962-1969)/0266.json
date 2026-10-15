@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 266,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Alcoa Meteorical Soc. Inc. etal",
+   "grantor": "Landreth, etal, George H.",
+   "kind": "assign.",
+   "inst_date": "6 28 67",
+   "file_date": "7 22 67",
+   "file_time": "",
+   "book": "107",
+   "page": "271",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ira a. Abrahamson, Jr. etal",
+   "grantor": "Larson, etal, F. S.",
+   "kind": "Unit + Exchange agreement",
+   "inst_date": "- - 67",
+   "file_date": "8 29 67",
+   "file_time": "",
+   "book": "108",
+   "page": "42",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "City of Stanton, Texas",
+   "grantor": "Lauder, et ux, Herman H. Jr.",
+   "kind": "R/W Easement",
+   "inst_date": "7 17 67",
+   "file_date": "9 11 67",
+   "file_time": "",
+   "book": "108",
+   "page": "105",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Urban Renewal Agency of the City of Stanton, Texas",
+   "grantor": "Latimer, et ux, Louis",
+   "kind": "W.D.",
+   "inst_date": "9 15 67",
+   "file_date": "9 29 67",
+   "file_time": "",
+   "book": "108",
+   "page": "269",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Bruce L. Key, et ux",
+   "grantor": "Law, etal, Lasona J. Indep. Exec. Est. of Effie Ferguson, Dec'd",
+   "kind": "W.D.",
+   "inst_date": "11 28 67",
+   "file_date": "11 29 67",
+   "file_time": "",
+   "book": "110",
+   "page": "106",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Juliette Inge Walcott",
+   "grantor": "Laughlin, etal, Boyd",
+   "kind": "Rel. O+G X",
+   "inst_date": "12 1 67",
+   "file_date": "12 6 67",
+   "file_time": "",
+   "book": "45",
+   "page": "316",
+   "remarks": "Vol. 23, Page 337"
+  },
+  {
+   "grantee": "J. C. Layton, et al",
+   "grantor": "Layton, etal, J. C.",
+   "kind": "Partial assign. O+G X",
+   "inst_date": "2 5 68",
+   "file_date": "2 23 68",
+   "file_time": "",
+   "book": "111",
+   "page": "228",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Skelly Oil Co. etal",
+   "grantor": "Longham, etal, Carrie D. Indiv. + Comm. Admin.",
+   "kind": "Lease agree.",
+   "inst_date": "2 28 68",
+   "file_date": "3 19 68",
+   "file_time": "",
+   "book": "111",
+   "page": "495",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Skelly Oil Co. etal",
+   "grantor": "Langden, etal, Estate of D. L. Dec'd",
+   "kind": "Lease agree.",
+   "inst_date": "2 28 68",
+   "file_date": "3 19 68",
+   "file_time": "",
+   "book": "111",
+   "page": "495",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Thelma H. Baldwin, Trustee, etal",
+   "grantor": "Lankford, etal, Lucy",
+   "kind": "Conveyance In Trust",
+   "inst_date": "3 5 68",
+   "file_date": "3 22 68",
+   "file_time": "",
+   "book": "112",
+   "page": "5",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The State of Texas",
+   "grantor": "Larson, Mattie Viola",
+   "kind": "R/W Easement",
+   "inst_date": "3 20 68",
+   "file_date": "3 25 68",
+   "file_time": "",
+   "book": "112",
+   "page": "17",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "James L. Merrin, Trustee, etal",
+   "grantor": "Landua, etal, H. L. Exec.",
+   "kind": "assign. O+G X",
+   "inst_date": "3 26 68",
+   "file_date": "4 12 68",
+   "file_time": "",
+   "book": "45",
+   "page": "551",
+   "remarks": "SW/4 sec 38, Blk 36, T-4N"
+  },
+  {
+   "grantee": "Repp Oil Corporation",
+   "grantor": "Larson, Frank S.",
+   "kind": "assign.",
+   "inst_date": "3 15 68",
+   "file_date": "5 11 68",
+   "file_time": "",
+   "book": "113",
+   "page": "95",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Repp Oil Corporation",
+   "grantor": "Larson, etal, Frank S.",
+   "kind": "Suppl. assign.",
+   "inst_date": "10 6 68",
+   "file_date": "11 18 68",
+   "file_time": "",
+   "book": "117",
+   "page": "68",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Frank Harris",
+   "grantor": "Langston, et ux, O. G.",
+   "kind": "W.D.",
+   "inst_date": "11 15 68",
+   "file_date": "12 4 68",
+   "file_time": "",
+   "book": "117",
+   "page": "177",
+   "remarks": "E/2 sec 3, Blk-36, T-3N"
+  },
+  {
+   "grantee": "B. R. Seidenberger, et ux",
+   "grantor": "Larsen, Mattie Viola",
+   "kind": "W.D.",
+   "inst_date": "12 17 68",
+   "file_date": "12 31 68",
+   "file_time": "",
+   "book": "117",
+   "page": "492",
+   "remarks": "S/2 of NW/4 sec 10, Blk-35, T-1S; 80.75 acres"
+  }
+ ],
+ "notes": "Page 3 of Direct General Index to Deeds, Martin County, Texas. Grantor surnames L (Lan\u2013Lar...). Lower part of page blank. Handwritten; some readings uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1808,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01MWp3Qz3Z7XEbG5aDtQkNpc"
+ },
+ "read": "2026-10-15 05:53"
+}

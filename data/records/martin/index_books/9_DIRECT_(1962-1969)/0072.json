@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 72,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "R. H. Fulton",
+   "grantor": "Collins, et al, H. B.",
+   "kind": "OG+M L",
+   "inst_date": "2 2 67",
+   "file_date": "3 9 67",
+   "file_time": "",
+   "book": "44",
+   "page": "395",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "R. H. Fulton",
+   "grantor": "Cochran, F. B. Jr.",
+   "kind": "OG+M L",
+   "inst_date": "7 27 67",
+   "file_date": "8 11 67",
+   "file_time": "",
+   "book": "45",
+   "page": "115",
+   "remarks": "N 140 ac. of W 278 ac.; Sec 42, Blk 38, T-3N; 140 acres"
+  },
+  {
+   "grantee": "R. H. Fulton",
+   "grantor": "Collins, et al, H. B.",
+   "kind": "OG+M L",
+   "inst_date": "1 27 68",
+   "file_date": "3 29 68",
+   "file_time": "",
+   "book": "45",
+   "page": "505",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Lynn White",
+   "grantor": "Clinton, et ux, George Vance",
+   "kind": "W.D.",
+   "inst_date": "7 29 68",
+   "file_date": "8 26 68",
+   "file_time": "",
+   "book": "115",
+   "page": "176",
+   "remarks": "W/2 of W/2 of SE/4; Sec 10, Blk 35, T-1S; 40 acres"
+  },
+  {
+   "grantee": "Carson Echols, et ux",
+   "grantor": "Clemmons, Tom",
+   "kind": "Rlo+G L",
+   "inst_date": "8 29 68",
+   "file_date": "9 24 68",
+   "file_time": "",
+   "book": "115",
+   "page": "372",
+   "remarks": "Labors 19+20, Leag. 264, Kent CS Land"
+  },
+  {
+   "grantee": "B. J. Turney",
+   "grantor": "Clift, et al, Ruth",
+   "kind": "Mineral Deed",
+   "inst_date": "10 18 68",
+   "file_date": "9 30 68",
+   "file_time": "",
+   "book": "115",
+   "page": "407",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "B. J. Turney",
+   "grantor": "Clift, et al, Est. of C. H.",
+   "kind": "Mineral Deed",
+   "inst_date": "10 18 68",
+   "file_date": "9 30 68",
+   "file_time": "",
+   "book": "115",
+   "page": "407",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Floyd Oliver",
+   "grantor": "Coffield, et al, Annette",
+   "kind": "W.D.",
+   "inst_date": "6 7 68",
+   "file_date": "10 21 68",
+   "file_time": "",
+   "book": "116",
+   "page": "211",
+   "remarks": "W/2 of N/2 Sec 138, Blk A, Mary A. Curtis Survey; 160 acres"
+  },
+  {
+   "grantee": "Floyd Oliver",
+   "grantor": "Coffield, et al, Mary",
+   "kind": "W.D.",
+   "inst_date": "6 7 68",
+   "file_date": "10 21 68",
+   "file_time": "",
+   "book": "116",
+   "page": "211",
+   "remarks": "W/2 of N/2 Sec 138, Blk A, Mary A. Curtis Survey; 160 acres"
+  },
+  {
+   "grantee": "Layton Oliver",
+   "grantor": "Coffield, et al, Annette",
+   "kind": "W.D.",
+   "inst_date": "6 7 68",
+   "file_date": "10 21 68",
+   "file_time": "",
+   "book": "116",
+   "page": "214",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Layton Oliver",
+   "grantor": "Coffield, et al, Mary",
+   "kind": "W.D.",
+   "inst_date": "6 7 68",
+   "file_date": "10 21 68",
+   "file_time": "",
+   "book": "116",
+   "page": "214",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Nancy Hause Cochran, Trustee",
+   "grantor": "Cochran, F. B., Jr.",
+   "kind": "Mineral Deed",
+   "inst_date": "10 22 68",
+   "file_date": "10 25 68",
+   "file_time": "",
+   "book": "116",
+   "page": "261",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 49. Heading: Direct General Index to Deeds, Martin County, Texas. Grantor section C. Small handwritten marginal marks beside some lines. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1354,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01QfjhS1TJi6FWmd8mAMX9Lw"
+ },
+ "read": "2026-10-15 05:53"
+}

@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 175,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Frank Stanton, et al",
+   "grantor": "Goff, et al, R. W.",
+   "kind": "Partial Release Overriding Royalty",
+   "inst_date": "2 13 63",
+   "file_date": "9 12 63",
+   "file_time": "",
+   "book": "93",
+   "page": "321",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wm. Cameron & Co.",
+   "grantor": "Godwin, et ux, T. J.",
+   "kind": "M+M L",
+   "inst_date": "2 17 64",
+   "file_date": "? 18 64",
+   "file_time": "",
+   "book": "M M 5",
+   "page": "363",
+   "remarks": "1.0 ac tract out of NE/4 Sec 15, B-34, T-3N"
+  },
+  {
+   "grantee": "Buck Baker",
+   "grantor": "Godwin, et ux, T. J.",
+   "kind": "W.D.",
+   "inst_date": "2 18 64",
+   "file_date": "2 18 64",
+   "file_time": "",
+   "book": "95",
+   "page": "2",
+   "remarks": "tract out of NE/4 Sec 15, B-34, T-3N; 1.0 acre"
+  },
+  {
+   "grantee": "Buck Baker",
+   "grantor": "Godwin, et ux, T. J.",
+   "kind": "W.D.",
+   "inst_date": "2 18 64",
+   "file_date": "2 18 64",
+   "file_time": "",
+   "book": "95",
+   "page": "4",
+   "remarks": "0.5 acre"
+  },
+  {
+   "grantee": "Melvin Caldwell, et ux",
+   "grantor": "Jackson, et al, Nettie D.",
+   "kind": "W.D.",
+   "inst_date": "2 19 64",
+   "file_date": "2 20 64",
+   "file_time": "",
+   "book": "95",
+   "page": "71",
+   "remarks": "Lots 5+6, B-91, town of Stanton; note in margin: (wrong, see page 43)"
+  },
+  {
+   "grantee": "Leonard Goldman, M.D. et al",
+   "grantor": "Goldman, et al, Leonard M.D.",
+   "kind": "Partial Release of B.L.",
+   "inst_date": "9 6 67",
+   "file_date": "9 26 67",
+   "file_time": "",
+   "book": "108",
+   "page": "243",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Gonzales, et al, Est. of Jacinto, Dec'd",
+   "kind": "Affid.",
+   "inst_date": "3 1 68",
+   "file_date": "3 15 68",
+   "file_time": "",
+   "book": "111",
+   "page": "463",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Gonzales, et al, Est. of Fermin, Dec'd",
+   "kind": "Affid.",
+   "inst_date": "3 1 68",
+   "file_date": "3 15 68",
+   "file_time": "",
+   "book": "111",
+   "page": "463",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Urban Renewal Agency of The City of Stanton, Texas",
+   "grantor": "Gonzales, Fermin",
+   "kind": "W.D.",
+   "inst_date": "3 1 68",
+   "file_date": "3 15 68",
+   "file_time": "",
+   "book": "111",
+   "page": "465",
+   "remarks": "Lots 2+3, Blk 97, O.T. Stanton"
+  },
+  {
+   "grantee": "Maximo Barrera, et ux",
+   "grantor": "Gonzales, et ux, Eloy",
+   "kind": "W.D.",
+   "inst_date": "10 10 68",
+   "file_date": "10 10 68",
+   "file_time": "",
+   "book": "116",
+   "page": "10",
+   "remarks": "Lot 5+6, Blk 'A', Bell addit. O.T. Stanton"
+  }
+ ],
+ "notes": "Page 41 of Direct General Index to Deeds, Martin County, Texas. Columns include acres/lot column. A marginal note '(wrong, see page 43)' is beside the Jackson line, but the line is not struck through, so it is included. Remaining lines are blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1228,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01WE7d5pPo42vTt18gBfuU7G"
+ },
+ "read": "2026-10-15 05:53"
+}

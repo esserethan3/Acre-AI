@@ -1,0 +1,252 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 83,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "A.C. Childs",
+   "grantor": "Crim, et ux, Ray",
+   "kind": "W.D.",
+   "inst_date": "5 1 62",
+   "file_date": "5 2 62",
+   "file_time": "",
+   "book": "88",
+   "page": "525",
+   "remarks": "Part E/2 of SE/4 sec 15, B-36, T-1S; 1 ac"
+  },
+  {
+   "grantee": "Cities Service Pet. Co.",
+   "grantor": "Cravens, George Dee",
+   "kind": "O+G L",
+   "inst_date": "1 19 62",
+   "file_date": "5 24 62",
+   "file_time": "",
+   "book": "37",
+   "page": "496",
+   "remarks": "Part NW/4 sec 17, B-35, T-2N; 100 ac"
+  },
+  {
+   "grantee": "Carlos Brantley, et ux",
+   "grantor": "Crim, et ux, Ray",
+   "kind": "W.D.",
+   "inst_date": "6 14 62",
+   "file_date": "6 14 62",
+   "file_time": "",
+   "book": "89",
+   "page": "342",
+   "remarks": "tract out of E/2 of SW/4 sec 15, B-36, T-1S; 1.0 ac"
+  },
+  {
+   "grantee": "Cities Service Pet. Co.",
+   "grantor": "Cravens, et ux, C.R.",
+   "kind": "O+G L",
+   "inst_date": "1 19 62",
+   "file_date": "6 30 62",
+   "file_time": "",
+   "book": "38",
+   "page": "67",
+   "remarks": "SW/4 sec 14, B-35, T-2N; 165.18 ac"
+  },
+  {
+   "grantee": "Carlos Brantley, et ux",
+   "grantor": "Crim, et ux, Ray",
+   "kind": "Correction W.D.",
+   "inst_date": "6 14 62",
+   "file_date": "8 7 62",
+   "file_time": "",
+   "book": "90",
+   "page": "55",
+   "remarks": "tract out of E/2 of SW/4 sec 15, B-36, T-1S; 1.0 ac"
+  },
+  {
+   "grantee": "Jefferson Davis",
+   "grantor": "Craig, C.R.",
+   "kind": "OG+M L",
+   "inst_date": "9 21 62",
+   "file_date": "10 5 62",
+   "file_time": "",
+   "book": "38",
+   "page": "302",
+   "remarks": "sec 38, B-36, T-2N; 648 ac"
+  },
+  {
+   "grantee": "Texaco Inc.",
+   "grantor": "Crabb, Genevieve",
+   "kind": "OG+M L",
+   "inst_date": "10 23 62",
+   "file_date": "11 23 62",
+   "file_time": "",
+   "book": "38",
+   "page": "493",
+   "remarks": "NW/4 sec 23, B-35, T-2N; 160 ac"
+  },
+  {
+   "grantee": "Texaco Inc.",
+   "grantor": "Crabb, Genevieve",
+   "kind": "OG+M L",
+   "inst_date": "10 23 62",
+   "file_date": "11 23 62",
+   "file_time": "",
+   "book": "38",
+   "page": "494",
+   "remarks": "NE/4 sec 22, B-35, T-2N; 160 ac"
+  },
+  {
+   "grantee": "Texaco Inc.",
+   "grantor": "Crabb, Genevieve",
+   "kind": "OG+M L",
+   "inst_date": "10 23 62",
+   "file_date": "11 23 62",
+   "file_time": "",
+   "book": "38",
+   "page": "496",
+   "remarks": "NE/4 sec 18, B-35, T-2N; 160 ac"
+  },
+  {
+   "grantee": "Texaco Inc.",
+   "grantor": "Crabb, C.R. J.",
+   "kind": "OG+M L",
+   "inst_date": "10 23 62",
+   "file_date": "1 15 63",
+   "file_time": "",
+   "book": "39",
+   "page": "21",
+   "remarks": "SE/4 sec 18, NW/4 sec 23, NE/4 sec 22, B-35, T-2N; 486 ac"
+  },
+  {
+   "grantee": "Texaco Inc.",
+   "grantor": "Crabb, etal, John Ed",
+   "kind": "OG+M L",
+   "inst_date": "10 23 62",
+   "file_date": "1 15 63",
+   "file_time": "",
+   "book": "39",
+   "page": "22",
+   "remarks": "First Nat'l Bank agent and atty for; 486 ac"
+  },
+  {
+   "grantee": "J.C. Grenshaw",
+   "grantor": "Cravens, et ux, C.R.",
+   "kind": "W.D.",
+   "inst_date": "5 18 63",
+   "file_date": "5 22 63",
+   "file_time": "",
+   "book": "92",
+   "page": "421",
+   "remarks": "SW/4, Sec. 14, B35, T-2N containing 165.18 ac more or less"
+  },
+  {
+   "grantee": "Robinson Bros. Oil Prod.",
+   "grantor": "Cravett, etclur, Lota Carter",
+   "kind": "OG+M L",
+   "inst_date": "10 27 62",
+   "file_date": "9 10 63",
+   "file_time": "",
+   "book": "93",
+   "page": "386",
+   "remarks": "SE/4 of SE/4 sec 2, B-35, T-1N; 40 ac"
+  },
+  {
+   "grantee": "Pioneer Builders, Inc.",
+   "grantor": "Cravens, et ux, Dee",
+   "kind": "M+M L",
+   "inst_date": "5 11 64",
+   "file_date": "6 1 64",
+   "file_time": "",
+   "book": "MM 5",
+   "page": "439",
+   "remarks": "0.217 ac tract out of SE/4 sec 15, B-36, T-1S"
+  },
+  {
+   "grantee": "Dee Cravens, et ux",
+   "grantor": "Cravens, et ux, Charlie",
+   "kind": "W.D.",
+   "inst_date": "4 22 64",
+   "file_date": "6 1 64",
+   "file_time": "",
+   "book": "96",
+   "page": "1",
+   "remarks": "same land; 0.217 ac"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Crayton, W.H.",
+   "kind": "Proof of Heirship",
+   "inst_date": "7 17 64",
+   "file_date": "7 17 64",
+   "file_time": "",
+   "book": "96",
+   "page": "181",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Herman Cain, et ux",
+   "grantor": "Crayton, et al, Roy M.",
+   "kind": "W.D.",
+   "inst_date": "10 23 63",
+   "file_date": "7 18 64",
+   "file_time": "",
+   "book": "96",
+   "page": "203",
+   "remarks": "tract out of NE/4 of NE/4 sec 22, B-36, T-1S"
+  },
+  {
+   "grantee": "Herman Cain, et ux",
+   "grantor": "Crayton, et al, William M.",
+   "kind": "W.D.",
+   "inst_date": "10 23 63",
+   "file_date": "7 18 64",
+   "file_time": "",
+   "book": "96",
+   "page": "203",
+   "remarks": ""
+  },
+  {
+   "grantee": "Siblings Company",
+   "grantor": "Crawford, R.R.",
+   "kind": "Royalty Deed",
+   "inst_date": "9 8 66",
+   "file_date": "9 9 66",
+   "file_time": "",
+   "book": "103",
+   "page": "142",
+   "remarks": "155.68 ac of S/2 sec 24, Blk-37, T-1S"
+  },
+  {
+   "grantee": "Malcolm W. Tunnell, et ux",
+   "grantor": "Cravens, et ux, D.C.",
+   "kind": "W.D.",
+   "inst_date": "7 17 67",
+   "file_date": "7 20 67",
+   "file_time": "",
+   "book": "107",
+   "page": "259",
+   "remarks": "S/2 of Sec. 1, Blk. 37, T-1N"
+  },
+  {
+   "grantee": "Midwest Oil Corporation",
+   "grantor": "Crain, H.L.",
+   "kind": "OG+M L",
+   "inst_date": "4 18 68",
+   "file_date": "4 25 68",
+   "file_time": "",
+   "book": "112",
+   "page": "233",
+   "remarks": "S/2 sec 65, Blk-A-B+C"
+  }
+ ],
+ "notes": "Page 55, Direct General Index to Deeds, Martin County, Texas. Grantor names Crim/Cravens/Crabb/Craig/Crayton etc. No filing time column filled. Handwriting uncertain in places (e.g., Crabb/Crabbe, Crim/Crain).",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 2552,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01QfjhS1TJi6FWmd8mAMX9Lw"
+ },
+ "read": "2026-10-15 05:53"
+}

@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 121,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page is a blank printed form, not a filled-in deed index. The heading reads 'FIRST SEARCH FREQUENTLY OCCURRING NAMES BELOW' (Cotico Universal Index No. 1-4, The Cott Index Company, Columbus, Ohio). The columns are labeled Column 4, Column 3, Column 2 and 'Enter Names First in Column 1', each with a PAGE column. A Key Table for Mixed Names runs down the right side with sections E, F, G, Ha/He/Hi/Hy, Ho/Hu, I/J and K, each listing surname-letter ranges and page numbers. The footer says: 'TO THE INDEXER: Assign the first \"set out\" name of this unit to page 111.' The side tab reads 'E to K Corporations, Firms and ...'. No ruled line carries a handwritten or typed entry, so there are no rows to transcribe.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 321,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01QfjhS1TJi6FWmd8mAMX9Lw"
+ },
+ "read": "2026-10-15 05:53"
+}

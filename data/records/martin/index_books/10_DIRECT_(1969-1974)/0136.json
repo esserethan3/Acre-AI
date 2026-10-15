@@ -1,0 +1,98 @@
+{
+ "county": "Martin",
+ "book": "10 DIRECT (1969-1974)",
+ "page": 136,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Juan Rivas, et ux",
+   "grantor": "Foreman, et ux, S. J.",
+   "kind": "W.D.",
+   "inst_date": "10 18 72",
+   "file_date": "12 27 72",
+   "file_time": "",
+   "book": "146",
+   "page": "197",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Juan Rivas, et ux",
+   "grantor": "Foreman, et ux, S. J.",
+   "kind": "W.D.",
+   "inst_date": "11 2 72",
+   "file_date": "12 27 72",
+   "file_time": "",
+   "book": "146",
+   "page": "199",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Florencio Garza, et ux",
+   "grantor": "Foreman, et ux, S. J.",
+   "kind": "W.D.",
+   "inst_date": "1 10 73",
+   "file_date": "1 17 73",
+   "file_time": "",
+   "book": "146",
+   "page": "450",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Farmers Home Administration",
+   "grantor": "Foster, et ux, Hugh R.",
+   "kind": "Assignment of Income W.D.",
+   "inst_date": "8 1 73",
+   "file_date": "8 6 73",
+   "file_time": "",
+   "book": "149",
+   "page": "149",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Florencio Garza, et ux",
+   "grantor": "Foreman, et ux, S. J.",
+   "kind": "Correction",
+   "inst_date": "1 10 73",
+   "file_date": "10 2 73",
+   "file_time": "",
+   "book": "149",
+   "page": "829",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Robert B. Holt",
+   "grantor": "Fowler, et al, Tom D.",
+   "kind": "Assign.",
+   "inst_date": "9 27 73",
+   "file_date": "10 19 73",
+   "file_time": "",
+   "book": "150",
+   "page": "122",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Evelyn Mathis",
+   "grantor": "Foreman, et ux, S. J.",
+   "kind": "W.D.",
+   "inst_date": "7 10 73",
+   "file_date": "10 29 73",
+   "file_time": "",
+   "book": "150",
+   "page": "201",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Direct General Index to Deeds, Martin County, Texas; page number 25 at top right. Rows 1 and 2 grantor given as 'Foreman, Lux' (likely et ux). Fourth row's kind cell is crowded with overwritten text (Assignment of Income, W.D.), uncertain. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 801,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_017qgExgFhvtpdZ7CtY4X52w"
+ },
+ "read": "2026-10-15 05:53"
+}

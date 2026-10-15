@@ -1,0 +1,197 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 30,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Pan American Pet. Corp.",
+   "grantor": "Bernsent, etux, Franklin E.",
+   "kind": "O&G ML",
+   "inst_date": "1 31 66",
+   "file_date": "3 8 66",
+   "file_time": "",
+   "book": "42",
+   "page": "186",
+   "remarks": "N/2 and SW/4 sec. 70, BLK-B, B+C; 480 acres"
+  },
+  {
+   "grantee": "R.C. Maxson",
+   "grantor": "Bentley, etux, J.J.",
+   "kind": "W.D.",
+   "inst_date": "1 19 66",
+   "file_date": "5 3 66",
+   "file_time": "",
+   "book": "101",
+   "page": "517",
+   "remarks": "Lots 1+2, BLK-41, Stanton"
+  },
+  {
+   "grantee": "Paula G. Benedum",
+   "grantor": "Berry, etal, O.H.",
+   "kind": "Assign.",
+   "inst_date": "6 16 66",
+   "file_date": "6 21 66",
+   "file_time": "",
+   "book": "102",
+   "page": "161",
+   "remarks": "SE/4 sec 37, BLK-36, T-1S"
+  },
+  {
+   "grantee": "B.F. White",
+   "grantor": "Bentley, etux, Jack",
+   "kind": "Ray Deed",
+   "inst_date": "8 11 66",
+   "file_date": "8 12 66",
+   "file_time": "",
+   "book": "102",
+   "page": "519",
+   "remarks": "sec 37, BLK-36, T-1S"
+  },
+  {
+   "grantee": "Tom Brown",
+   "grantor": "Bittle, etal, Zetta Louise",
+   "kind": "OG+ML",
+   "inst_date": "10 1 66",
+   "file_date": "11 8 66",
+   "file_time": "",
+   "book": "44",
+   "page": "65",
+   "remarks": "N/2 sec 13, BLK-38, T-1S; 320 acres"
+  },
+  {
+   "grantee": "Zella Williams",
+   "grantor": "Bennett, etal, Hettie Zelda",
+   "kind": "Deed",
+   "inst_date": "6 3 61",
+   "file_date": "5 22 67",
+   "file_time": "",
+   "book": "106",
+   "page": "504",
+   "remarks": "Lot 4, BLK 64, O.T. Stanton"
+  },
+  {
+   "grantee": "City of Stanton, Texas",
+   "grantor": "Bergstrom, etux, Stanley L.",
+   "kind": "R/W Easement",
+   "inst_date": "7 6 67",
+   "file_date": "9 11 67",
+   "file_time": "",
+   "book": "108",
+   "page": "96",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "D.P. Huddleston, et al",
+   "grantor": "Bertram, etal, Montez",
+   "kind": "Disclaimer",
+   "inst_date": "6 7 67",
+   "file_date": "12 14 67",
+   "file_time": "",
+   "book": "110",
+   "page": "821",
+   "remarks": "East 120 ac. of NE/4 sec 1, BLK-36, T-3N; 120 acres"
+  },
+  {
+   "grantee": "William Bishop, Trustee",
+   "grantor": "Bishop, etal, Herman a.",
+   "kind": "Min. Deed",
+   "inst_date": "12 29 67",
+   "file_date": "1 10 68",
+   "file_time": "",
+   "book": "110",
+   "page": "416",
+   "remarks": "sec. 30, BLK-36, T-3N; 40 acres"
+  },
+  {
+   "grantee": "William Bishop, Trustee",
+   "grantor": "Bishop, etal, William E.",
+   "kind": "Min. Deed",
+   "inst_date": "12 29 67",
+   "file_date": "1 10 68",
+   "file_time": "",
+   "book": "110",
+   "page": "416",
+   "remarks": "\" \" ; 40 acres"
+  },
+  {
+   "grantee": "Willis E. Gresham, Jr.",
+   "grantor": "Biggell, etal, Art",
+   "kind": "W.D.",
+   "inst_date": "3 11 68",
+   "file_date": "3 19 68",
+   "file_time": "",
+   "book": "111",
+   "page": "483",
+   "remarks": "E/2 of NW/4 sec 71, BLK-B, B+C"
+  },
+  {
+   "grantee": "Phillips Petroleum Co.",
+   "grantor": "Bentley, etal, J.J.",
+   "kind": "R/W Contract",
+   "inst_date": "3 13 68",
+   "file_date": "3 20 68",
+   "file_time": "",
+   "book": "111",
+   "page": "513",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Bennett, etal, Tom (Est. of C.S. Corvile, Decd)",
+   "kind": "Affid. of Heirship",
+   "inst_date": "6 17 68",
+   "file_date": "8 22 68",
+   "file_time": "",
+   "book": "115",
+   "page": "143",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John L. Cox",
+   "grantor": "Byars, C.C.",
+   "kind": "OG+ML",
+   "inst_date": "9 12 68",
+   "file_date": "9 17 68",
+   "file_time": "",
+   "book": "115",
+   "page": "282",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ellis Rudy",
+   "grantor": "Binning, etal, Roland Jr., Trustee Indiv.",
+   "kind": "Deed + assign.",
+   "inst_date": "10 3 68",
+   "file_date": "10 16 68",
+   "file_time": "",
+   "book": "116",
+   "page": "122",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Ellis Rudy",
+   "grantor": "Binning, etal, Roland, Sr., Estate of, Decd",
+   "kind": "Deed + Assign.",
+   "inst_date": "10 3 68",
+   "file_date": "10 16 68",
+   "file_time": "",
+   "book": "116",
+   "page": "122",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 19. Heading: Direct General Index to Deeds, Martin County, Texas. Grantor surnames B (Ber-Bin). Columns for filing hour/min are absent; Acres column and Description column exist, which I put in remarks.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1839,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01VAqnFwUTQagr7thQnSMZad"
+ },
+ "read": "2026-10-15 05:53"
+}

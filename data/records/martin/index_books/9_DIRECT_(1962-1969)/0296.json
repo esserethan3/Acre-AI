@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 296,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Mott Unit, et al",
+   "grantor": "McGarr, et al, W. H.",
+   "kind": "Ratification of Pooling",
+   "inst_date": "10 27 61",
+   "file_date": "2 3 62",
+   "file_time": "",
+   "book": "87",
+   "page": "401",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "John L. Cox",
+   "grantor": "McGarr, et al, W. H.",
+   "kind": "Assign O+G L",
+   "inst_date": "2 23 62",
+   "file_date": "3 28 62",
+   "file_time": "",
+   "book": "98",
+   "page": "161",
+   "remarks": "W/2 sec 23, B-36, T-1S"
+  },
+  {
+   "grantee": "Chas. J. Wolfford",
+   "grantor": "McGinnis, et ux, J. B.",
+   "kind": "OG&MX",
+   "inst_date": "1 25 62",
+   "file_date": "4 6 62",
+   "file_time": "",
+   "book": "37",
+   "page": "275",
+   "remarks": "Part N/2 sec 1, B-35, T-2N; 280 acres"
+  },
+  {
+   "grantee": "M. R. Koger",
+   "grantor": "McGinnis, et ux, J. B.",
+   "kind": "OG&MX",
+   "inst_date": "4 16 62",
+   "file_date": "4 19 62",
+   "file_time": "",
+   "book": "37",
+   "page": "322",
+   "remarks": "NE/4 sec 36, B-37, T-1N; 160 acres"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "McGarr, W. H.",
+   "kind": "Affid.",
+   "inst_date": "12 13 62",
+   "file_date": "12 21 62",
+   "file_time": "",
+   "book": "91",
+   "page": "98",
+   "remarks": "Curtis Norman Prod. Co."
+  },
+  {
+   "grantee": "John L. Cox",
+   "grantor": "McGarr, et al, W. H.",
+   "kind": "Ratification & Stipulation",
+   "inst_date": "7 15 63",
+   "file_date": "8 15 63",
+   "file_time": "",
+   "book": "93",
+   "page": "242",
+   "remarks": "SE/4 + W/2 of NE/4 sec 46, B-36, T-1N"
+  },
+  {
+   "grantee": "Sarah McGarr",
+   "grantor": "McGarr, W. H.",
+   "kind": "Assign O+G L",
+   "inst_date": "9 1 63",
+   "file_date": "9 19 63",
+   "file_time": "",
+   "book": "39",
+   "page": "399",
+   "remarks": "SE1/4, W1/2 of NE1/4, Sec 46, B36, T-1-N"
+  },
+  {
+   "grantee": "John L. Cox",
+   "grantor": "McGarr, et al, W. H.",
+   "kind": "Release of Prod. Payment",
+   "inst_date": "3 19 65",
+   "file_date": "3 31 65",
+   "file_time": "",
+   "book": "98",
+   "page": "169",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Warren D. Burton, Trustee",
+   "grantor": "McGregor, Malcom, Referee in Bankruptcy (In the matter of Cecil H. Elder)",
+   "kind": "Appoint. of Trustee By Referee",
+   "inst_date": "4 22 66",
+   "file_date": "7 13 66",
+   "file_time": "",
+   "book": "102",
+   "page": "320",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "McGregor, Malcom, Referee in Bankruptcy (In the matter of Cecil H. Elder)",
+   "kind": "Order of Sale",
+   "inst_date": "8 8 66",
+   "file_date": "8 11 66",
+   "file_time": "",
+   "book": "102",
+   "page": "574",
+   "remarks": "SW/4 + E/2 of SE/4 sec 47, BBR-36, T-1N"
+  },
+  {
+   "grantee": "George R. Brown",
+   "grantor": "McGinnis, et ux, J. B.",
+   "kind": "OG+MX",
+   "inst_date": "1 27 67",
+   "file_date": "3 4 67",
+   "file_time": "",
+   "book": "44",
+   "page": "344",
+   "remarks": "Part sec 1, BBR-35, T-2N; 280 acres"
+  },
+  {
+   "grantee": "Cities Service Oil Co. a corp.",
+   "grantor": "McGregor, et al, Anne",
+   "kind": "OG+MX",
+   "inst_date": "7 2 68",
+   "file_date": "8 19 68",
+   "file_time": "",
+   "book": "115",
+   "page": "111",
+   "remarks": "sec 10, BBR-36, T-3N; 640 acres"
+  }
+ ],
+ "notes": "Page header: Direct General Index to Deeds, Martin County, Texas, page 33. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1430,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01MWp3Qz3Z7XEbG5aDtQkNpc"
+ },
+ "read": "2026-10-15 05:53"
+}

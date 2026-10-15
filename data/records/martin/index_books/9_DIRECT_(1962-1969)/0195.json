@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 195,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Southland Royalty Company",
+   "grantor": "Hall, et al, Florence Marie, Indiv. + Trustee",
+   "kind": "O,G+M Lse.",
+   "inst_date": "3 11 68",
+   "file_date": "5 7 68",
+   "file_time": "",
+   "book": "112",
+   "page": "390",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Southland Royalty Company",
+   "grantor": "Hall, et al, Est. G. J., Dec'd",
+   "kind": "O,G+M Lse.",
+   "inst_date": "3 11 68",
+   "file_date": "5 7 68",
+   "file_time": "",
+   "book": "112",
+   "page": "390",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Southland Royalty Company",
+   "grantor": "Hall, et al, Florence Thelma, Indiv., Exec. + Trustee",
+   "kind": "O,G+M Lse.",
+   "inst_date": "3 11 68",
+   "file_date": "5 7 68",
+   "file_time": "",
+   "book": "112",
+   "page": "393",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Southland Royalty Company",
+   "grantor": "Hall, et al, Florence Marie, Indiv. + Trustee",
+   "kind": "O,G+M Lse.",
+   "inst_date": "3 11 68",
+   "file_date": "5 7 68",
+   "file_time": "",
+   "book": "112",
+   "page": "393",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Southland Royalty Company",
+   "grantor": "Hall, et al, Est. G. J., Dec'd",
+   "kind": "O,G+M Lse.",
+   "inst_date": "3 11 68",
+   "file_date": "5 7 68",
+   "file_time": "",
+   "book": "112",
+   "page": "393",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Fred Brashers",
+   "grantor": "Hall, et al, Florence J., Exec.",
+   "kind": "Rel. O&G L",
+   "inst_date": "5 10 68",
+   "file_date": "6 4 68",
+   "file_time": "",
+   "book": "114",
+   "page": "31",
+   "remarks": "SE/4 Sec 20, Blk-35, T-2N"
+  },
+  {
+   "grantee": "Fred Brashers",
+   "grantor": "Hall, et al, Est. of G. J. Dec'd",
+   "kind": "Rel. O&G L",
+   "inst_date": "5 10 68",
+   "file_date": "6 4 68",
+   "file_time": "",
+   "book": "114",
+   "page": "31",
+   "remarks": "SE/4 Sec 20, Blk-35, T-2N"
+  },
+  {
+   "grantee": "Rapp Oil Corporation",
+   "grantor": "Halle, A. Arthur, Jr.",
+   "kind": "Assign.",
+   "inst_date": "3 15 68",
+   "file_date": "6 10 68",
+   "file_time": "",
+   "book": "114",
+   "page": "76",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Flora Lewis Rogers, et al",
+   "grantor": "Hall, et al, Florence J., Exec.",
+   "kind": "Rel. O&G L",
+   "inst_date": "7 5 68",
+   "file_date": "7 8 68",
+   "file_time": "",
+   "book": "114",
+   "page": "297",
+   "remarks": "Sec 37, Blk-36, T-1S"
+  },
+  {
+   "grantee": "Flora Lewis Rogers, et al",
+   "grantor": "Hall, et al, Estate of G. J., Dec'd",
+   "kind": "Rel. O&G L",
+   "inst_date": "7 5 68",
+   "file_date": "7 8 68",
+   "file_time": "",
+   "book": "114",
+   "page": "297",
+   "remarks": "Sec 37, Blk-36, T-1S"
+  },
+  {
+   "grantee": "John L. Cox",
+   "grantor": "Hale, et ux, Jack",
+   "kind": "O,G+M Lse.",
+   "inst_date": "7 16 68",
+   "file_date": "7 24 68",
+   "file_time": "",
+   "book": "114",
+   "page": "401",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Skelly Oil Company",
+   "grantor": "Hale, et ux, J. E.",
+   "kind": "R/W Grant",
+   "inst_date": "7 1 68",
+   "file_date": "8 2 68",
+   "file_time": "",
+   "book": "114",
+   "page": "493",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Page number 51 handwritten top left. Heading: Direct General Index to Deeds, Martin County, Texas. Filing time columns absent. Remaining lines blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1383,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_016uwqFxFTTQeXrVT2TxmQhc"
+ },
+ "read": "2026-10-15 05:53"
+}

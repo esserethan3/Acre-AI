@@ -1,0 +1,241 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 116,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "M. L. Graves",
+   "grantor": "Douglass, Earl",
+   "kind": "Pipe Line R&E",
+   "inst_date": "3 28 62",
+   "file_date": "3 30 62",
+   "file_time": "",
+   "book": "88",
+   "page": "246",
+   "remarks": "NE/4 Sec 26, B-36, T-1S"
+  },
+  {
+   "grantee": "Texas Electric Service Co.",
+   "grantor": "Douglass, Earl, et ux",
+   "kind": "Easement + ROW",
+   "inst_date": "2 21 62",
+   "file_date": "4 18 62",
+   "file_time": "",
+   "book": "88",
+   "page": "393",
+   "remarks": "SW/4 + N/2 of SW/4 Sec 26, B-36, T-1S"
+  },
+  {
+   "grantee": "Cleo Seurlark",
+   "grantor": "Doshier, H. H., et ux",
+   "kind": "W.D.",
+   "inst_date": "8 17 62",
+   "file_date": "9 28 62",
+   "file_time": "",
+   "book": "90",
+   "page": "278",
+   "remarks": "Lot 12, N 21 2/3 ft of 11, B-87, Stanton"
+  },
+  {
+   "grantee": "W. H. DeLay, et ux",
+   "grantor": "Doshier, W. E., et ux",
+   "kind": "W.D.",
+   "inst_date": "9 17 63",
+   "file_date": "9 19 63",
+   "file_time": "",
+   "book": "93",
+   "page": "345",
+   "remarks": "Lots 10, 11 + 12, Blk-62, Town of Stanton"
+  },
+  {
+   "grantee": "George Hilger",
+   "grantor": "Douglass, W. A., et al",
+   "kind": "W.D.",
+   "inst_date": "2 12 64",
+   "file_date": "5 18 64",
+   "file_time": "",
+   "book": "95",
+   "page": "457",
+   "remarks": "tract 119.50 x 189.0 out of E/2 of SE/4 Sec 15, B-36, T-1S"
+  },
+  {
+   "grantee": "First Nat'l Bank, Stanton",
+   "grantor": "Douglass, W. E.",
+   "kind": "Assign. M+M L",
+   "inst_date": "7 7 64",
+   "file_date": "7 16 64",
+   "file_time": "",
+   "book": "MM 5",
+   "page": "454",
+   "remarks": "N/2 + SE/4 Sec 29, B-35, T-1N"
+  },
+  {
+   "grantee": "Dorothy Burger",
+   "grantor": "Doshier, W. W.",
+   "kind": "Assign. of Lien",
+   "inst_date": "12 22 64",
+   "file_date": "12 22 64",
+   "file_time": "",
+   "book": "MM 5",
+   "page": "537",
+   "remarks": "Vol. 5, Page 625"
+  },
+  {
+   "grantee": "C. W. Guthrie",
+   "grantor": "Dosier, et ux, W. M.",
+   "kind": "O G & M L",
+   "inst_date": "2 17 65",
+   "file_date": "2 23 65",
+   "file_time": "",
+   "book": "41",
+   "page": "335",
+   "remarks": "W 220 ac. of N/2 Sec 13, Blk 34, T-3N; 220 acres"
+  },
+  {
+   "grantee": "Forest Oil Corporation",
+   "grantor": "Dorn, et al, Ruth H., Trustee",
+   "kind": "Release Production Payment",
+   "inst_date": "12 20 65",
+   "file_date": "1 26 66",
+   "file_time": "",
+   "book": "100",
+   "page": "547",
+   "remarks": "Vol. 79, Page 245"
+  },
+  {
+   "grantee": "Jeff H. Chenault",
+   "grantor": "Dayle, et ux, A. E.",
+   "kind": "W.D.",
+   "inst_date": "5 5 66",
+   "file_date": "5 6 66",
+   "file_time": "",
+   "book": "101",
+   "page": "532",
+   "remarks": "tract out of Sec 24, Blk 37, T-1S"
+  },
+  {
+   "grantee": "C. O. Puckett",
+   "grantor": "Douglass, et ux, E. H.",
+   "kind": "O G & M L",
+   "inst_date": "3 28 66",
+   "file_date": "5 17 66",
+   "file_time": "",
+   "book": "42",
+   "page": "506",
+   "remarks": "E/2 of NE/4 Sec 33, Blk-34, T-3N; 80 acres"
+  },
+  {
+   "grantee": "Urban Renewal agency of The City of Stanton, Texas",
+   "grantor": "Doshier, et ux, H. H.",
+   "kind": "W.D.",
+   "inst_date": "9 1 66",
+   "file_date": "11 28 66",
+   "file_time": "",
+   "book": "104",
+   "page": "98",
+   "remarks": "Lot 2, Blk-83, O.T. Stanton"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Doshier, H. H., By George Winslow",
+   "kind": "affid.",
+   "inst_date": "3 7 67",
+   "file_date": "3 13 67",
+   "file_time": "",
+   "book": "105",
+   "page": "507",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Doshier, et ux, H. H.",
+   "kind": "affid.",
+   "inst_date": "3 13 67",
+   "file_date": "3 13 67",
+   "file_time": "",
+   "book": "105",
+   "page": "509",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Urban Renewal agency of the City of Stanton, et al",
+   "grantor": "Doshier, et al, W. E.",
+   "kind": "Contract + Agree.",
+   "inst_date": "9 29 67",
+   "file_date": "10 10 67",
+   "file_time": "",
+   "book": "108",
+   "page": "341",
+   "remarks": "Lot 14 + S/2 of 15, Blk 49, O.T. Stanton"
+  },
+  {
+   "grantee": "W. H. Doshier, et ux",
+   "grantor": "Doshier, et ux, W. E.",
+   "kind": "W.D.",
+   "inst_date": "11 4 67",
+   "file_date": "11 16 67",
+   "file_time": "",
+   "book": "110",
+   "page": "480",
+   "remarks": "Lot 14 + S/2 Lot 15, Blk-49, O.T. Stanton"
+  },
+  {
+   "grantee": "Arnold L. Douglass, M.D. et al",
+   "grantor": "Douglass, et al, Arnold L., M.D.",
+   "kind": "Partial Assign. O+G L",
+   "inst_date": "2 5 68",
+   "file_date": "2 27 68",
+   "file_time": "",
+   "book": "111",
+   "page": "267",
+   "remarks": "See Record; Same"
+  },
+  {
+   "grantee": "La Nova Williams, Trustee, et al",
+   "grantor": "Dosier, et ux, William Mervin",
+   "kind": "W.D.",
+   "inst_date": "3 20 68",
+   "file_date": "3 31 68",
+   "file_time": "",
+   "book": "111",
+   "page": "543",
+   "remarks": "Sec 28, Blk-34, T-3N"
+  },
+  {
+   "grantee": "Roy Wade, et al",
+   "grantor": "Douglass, et al, Kirk",
+   "kind": "Rel. O G & M L",
+   "inst_date": "7 26 68",
+   "file_date": "8 28 68",
+   "file_time": "",
+   "book": "115",
+   "page": "200",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Wayne Doshier",
+   "grantor": "Doshier, et ux, W. E.",
+   "kind": "W.D.",
+   "inst_date": "10 9 68",
+   "file_date": "10 16 68",
+   "file_time": "",
+   "book": "116",
+   "page": "120",
+   "remarks": "Lots 10, 11 & 12, Blk-63, O.T. Stanton"
+  }
+ ],
+ "notes": "Page number 71. Heading: Direct General Index to Deeds, Martin County, Texas. Filing time columns not present. Handwritten readings of some names/numbers are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 2372,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01QfjhS1TJi6FWmd8mAMX9Lw"
+ },
+ "read": "2026-10-15 05:53"
+}

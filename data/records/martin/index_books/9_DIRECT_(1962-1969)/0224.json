@@ -1,0 +1,32 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 224,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Abraham Hyatt, et al",
+   "grantor": "Hyatt, et al, Abraham",
+   "kind": "Partial Assign. of O&G L",
+   "inst_date": "9 6 67",
+   "file_date": "9 25 67",
+   "file_time": "",
+   "book": "108",
+   "page": "239",
+   "remarks": "Description of land: See Record"
+  }
+ ],
+ "notes": "Page header: Direct General Index to Deeds - Martin County, Texas; page number 73 at top right. Only one entry on the page, the rest of the lines are blank. The kind of instrument is hard to read (appears to be 'Partial Assign. of O&G L' or similar). The page has no filing-time column.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 225,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_016uwqFxFTTQeXrVT2TxmQhc"
+ },
+ "read": "2026-10-15 05:53"
+}

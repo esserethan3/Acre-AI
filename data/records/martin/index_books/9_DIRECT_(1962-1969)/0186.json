@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 186,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "Jogruss Oil Corp.",
+   "grantor": "Gruss, Caroline",
+   "kind": "assign. OG+M L",
+   "inst_date": "12 29 67",
+   "file_date": "1 9 68",
+   "file_time": "",
+   "book": "110",
+   "page": "402",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jogruss Oil Corp.",
+   "grantor": "Gruss, Caroline",
+   "kind": "assign. OG+M L",
+   "inst_date": "12 29 67",
+   "file_date": "1 9 68",
+   "file_time": "",
+   "book": "110",
+   "page": "404",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jogruss Oil Corp.",
+   "grantor": "Gruss, Caroline",
+   "kind": "assign. OG+M L",
+   "inst_date": "12 29 67",
+   "file_date": "1 9 68",
+   "file_time": "",
+   "book": "110",
+   "page": "405",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jogruss Oil Corp.",
+   "grantor": "Gruss, Caroline",
+   "kind": "assign. OG+M L",
+   "inst_date": "12 29 67",
+   "file_date": "1 9 68",
+   "file_time": "",
+   "book": "110",
+   "page": "407",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jogruss Oil Corp.",
+   "grantor": "Gruss, et al, Caroline, Indiv + Trustee for Evelyn Rebecca Gruss + Martin David Gruss",
+   "kind": "assign. OG+M L",
+   "inst_date": "12 29 67",
+   "file_date": "1 9 68",
+   "file_time": "",
+   "book": "110",
+   "page": "408",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jogruss Oil Corp.",
+   "grantor": "Gruss, et al, Benjamin, Trustee for Martin David Gruss",
+   "kind": "assign. OG+M L",
+   "inst_date": "12 29 67",
+   "file_date": "1 9 68",
+   "file_time": "",
+   "book": "110",
+   "page": "408",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jogruss Oil Corp.",
+   "grantor": "Gruss, et al, Evelyn Rebecca By Trustees",
+   "kind": "assign. OG+M L",
+   "inst_date": "12 29 67",
+   "file_date": "1 9 68",
+   "file_time": "",
+   "book": "110",
+   "page": "408",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jogruss Oil Corp.",
+   "grantor": "Gruss, et al, Martin David By Trustees",
+   "kind": "assign. OG+M L",
+   "inst_date": "12 29 67",
+   "file_date": "1 9 68",
+   "file_time": "",
+   "book": "110",
+   "page": "408",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Jogruss Oil Corp.",
+   "grantor": "Gruss, etux, Joseph S.",
+   "kind": "assign. OG+M L",
+   "inst_date": "12 29 67",
+   "file_date": "1 9 68",
+   "file_time": "",
+   "book": "110",
+   "page": "411",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "H. L. Clements, etux",
+   "grantor": "Gruss, et al, Joseph S.",
+   "kind": "Rel. OG+M L",
+   "inst_date": "10 26 68",
+   "file_date": "11 11 68",
+   "file_time": "",
+   "book": "116",
+   "page": "438",
+   "remarks": "NE/4 Sec 10, Blk 36, T-1N"
+  }
+ ],
+ "notes": "Page number 47 at top right. Heading: Direct General Index to Deeds, Martin County, Texas. Rows 5-8 have small handwritten annotations in the grantor cell. Handwriting is hard to read, so some values are uncertain.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1169,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01WE7d5pPo42vTt18gBfuU7G"
+ },
+ "read": "2026-10-15 05:53"
+}

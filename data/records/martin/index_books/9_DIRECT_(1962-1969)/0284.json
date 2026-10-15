@@ -1,0 +1,153 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 284,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "E. M. Reese, et al",
+   "grantor": "Maguire, et al, Est. of Russell by agent and atty-in-fact",
+   "kind": "Rel. O+G L",
+   "inst_date": "3 15 68",
+   "file_date": "7 30 68",
+   "file_time": "",
+   "book": "114",
+   "page": "474",
+   "remarks": "N/2 Sec 35, Blk 35, T-3N; 320 acres"
+  },
+  {
+   "grantee": "E. M. Reese, et al",
+   "grantor": "Maguire, et al, Cary McIllwaine, Successor Trustee",
+   "kind": "Rel. O+G L",
+   "inst_date": "3 15 68",
+   "file_date": "7 30 68",
+   "file_time": "",
+   "book": "114",
+   "page": "474",
+   "remarks": "Sec 35, Blk 35, T-3N; 320 acres"
+  },
+  {
+   "grantee": "E. M. Reese, et al",
+   "grantor": "Maguire, et al, Cary, Jr. by Successor Trustee",
+   "kind": "Rel. O+G L",
+   "inst_date": "3 15 68",
+   "file_date": "7 30 68",
+   "file_time": "",
+   "book": "114",
+   "page": "474",
+   "remarks": "Sec 35, Blk 35, T-3N; 320 acres"
+  },
+  {
+   "grantee": "Texas Electric Service Co.",
+   "grantor": "Mabee, Guy",
+   "kind": "Easement & R/W",
+   "inst_date": "8 1 68",
+   "file_date": "9 4 68",
+   "file_time": "",
+   "book": "115",
+   "page": "215",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Texas Electric Service Co.",
+   "grantor": "Mabee, Guy",
+   "kind": "Easement",
+   "inst_date": "8 1 68",
+   "file_date": "9 4 68",
+   "file_time": "",
+   "book": "115",
+   "page": "217",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Monroe Davis",
+   "grantor": "Maguire, et al, Est. of Russell",
+   "kind": "Release",
+   "inst_date": "6 10 68",
+   "file_date": "9 19 68",
+   "file_time": "",
+   "book": "115",
+   "page": "305",
+   "remarks": "SE/4 Sec 20, Blk 36, T-3N; 162 acres"
+  },
+  {
+   "grantee": "Monroe Davis",
+   "grantor": "Maguire, et al, Suzanne S. Maguire, Trustee for Marina M. Chickering",
+   "kind": "Release",
+   "inst_date": "6 10 68",
+   "file_date": "9 19 68",
+   "file_time": "",
+   "book": "115",
+   "page": "305",
+   "remarks": "Sec 20, Blk 36, T-3N; 162 acres"
+  },
+  {
+   "grantee": "Monroe Davis",
+   "grantor": "Maguire, et al, Cary McIllwaine",
+   "kind": "Release",
+   "inst_date": "6 10 68",
+   "file_date": "9 19 68",
+   "file_time": "",
+   "book": "115",
+   "page": "305",
+   "remarks": "Sec 20, Blk 36, T-3N; 162 acres"
+  },
+  {
+   "grantee": "John L. Cox",
+   "grantor": "Madison, et ux, E. P.",
+   "kind": "O+G L",
+   "inst_date": "9 17 68",
+   "file_date": "9 19 68",
+   "file_time": "",
+   "book": "115",
+   "page": "319",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. A. Fraser",
+   "grantor": "Madison, et al, L. C.",
+   "kind": "OG+M L",
+   "inst_date": "8 21 68",
+   "file_date": "10 5 68",
+   "file_time": "",
+   "book": "115",
+   "page": "459",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "J. A. Fraser",
+   "grantor": "Madison, et al, L. C.",
+   "kind": "Subord.",
+   "inst_date": "8 21 68",
+   "file_date": "10 5 68",
+   "file_time": "",
+   "book": "115",
+   "page": "465",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Thomas E. Smith, et al",
+   "grantor": "Madison, et al, L. C.",
+   "kind": "Correction Deed",
+   "inst_date": "9 16 68",
+   "file_date": "10 5 68",
+   "file_time": "",
+   "book": "115",
+   "page": "469",
+   "remarks": "See Record"
+  }
+ ],
+ "notes": "Heading: Direct General Index to Deeds, Martin County, Texas; page number 17 at top left. No filing time column filled. Rest of page blank. Page numbers for rows 2 and 3 appear as 474/478-like, read as 474.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 1402,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01MWp3Qz3Z7XEbG5aDtQkNpc"
+ },
+ "read": "2026-10-15 05:53"
+}

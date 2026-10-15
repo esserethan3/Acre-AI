@@ -1,0 +1,20 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 261,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [],
+ "notes": "This page does not match the described deed-index layout. It is a printed 'Cott Universal Index No. 1-4' sheet headed 'First Search Frequently Occurring Names Below', with a 'Key Table for Mixed Names' on the right covering L, Ma, Mc, Me, Mi, Mo, Mu, My, N, O, P, Q and R. Its columns are Column 4, Page, Column 3, Page, Column 2, Page, 'Enter Names First in Column 1', Page. It has no grantor, grantee, kind, date, book or page columns. Only three handwritten index entries appear: 'La Salle' page 3, 'Le Blanc' page 5, and 'Pieler' pages '71 + 83'. These are name-to-page index references, not deed entries, so no rows are transcribed. A footer reads 'To the indexer: Assign the first set out name of this unit to page 111'.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5360,
+  "output_tokens": 313,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01MWp3Qz3Z7XEbG5aDtQkNpc"
+ },
+ "read": "2026-10-15 05:53"
+}

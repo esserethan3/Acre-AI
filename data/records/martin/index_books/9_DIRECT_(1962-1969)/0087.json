@@ -1,0 +1,131 @@
+{
+ "county": "Martin",
+ "book": "9 DIRECT (1962-1969)",
+ "page": 87,
+ "side": "direct",
+ "record_book": "DR",
+ "model": "claude-sonnet-5-5",
+ "read_by": "claude-sonnet-5-5 via lgs_htr.py; '?' marks a word not read with confidence",
+ "rows": [
+  {
+   "grantee": "The Public",
+   "grantor": "Currie, Robert (Albert D. Houselson, Dec'd)",
+   "kind": "Heirship Affid",
+   "inst_date": "5 31 66",
+   "file_date": "2 21 67",
+   "file_time": "",
+   "book": "105",
+   "page": "207",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Tidewater Oil Company",
+   "grantor": "Culp, et al, Janis Marie",
+   "kind": "O,G+M L.",
+   "inst_date": "3 14 67",
+   "file_date": "5 1 67",
+   "file_time": "",
+   "book": "44",
+   "page": "477",
+   "remarks": "E/2 Sec 2, Blk-36, T-3N; 320 acres"
+  },
+  {
+   "grantee": "Otto Seato",
+   "grantor": "Cunningham, J.C.",
+   "kind": "Ray Deed",
+   "inst_date": "5 25 67",
+   "file_date": "5 29 67",
+   "file_time": "",
+   "book": "107",
+   "page": "31",
+   "remarks": "N/2 Sec 12, Blk-35, T-1N"
+  },
+  {
+   "grantee": "Ellis Rudy",
+   "grantor": "Cullen, et al, William B.",
+   "kind": "Mineral + Roy Deed",
+   "inst_date": "10 14 67",
+   "file_date": "11 24 67",
+   "file_time": "",
+   "book": "110",
+   "page": "99",
+   "remarks": "Sec 34, Blk-35, T-3N"
+  },
+  {
+   "grantee": "Forrest J. Curry, et al",
+   "grantor": "Curry, et al, Forrest J.",
+   "kind": "Partial Assign. O+D?",
+   "inst_date": "2 5 68",
+   "file_date": "2 29 68",
+   "file_time": "",
+   "book": "111",
+   "page": "279",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Chevron Pipe Line Company",
+   "grantor": "Currie, et al, Robert H.",
+   "kind": "R/W Agree",
+   "inst_date": "2 15 68",
+   "file_date": "3 29 68",
+   "file_time": "",
+   "book": "112",
+   "page": "45",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Chevron Pipe Line Company",
+   "grantor": "Currie, et al, Agnes",
+   "kind": "R/W Agree",
+   "inst_date": "2 15 68",
+   "file_date": "3 29 68",
+   "file_time": "",
+   "book": "112",
+   "page": "45",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Chevron Pipe Line Company",
+   "grantor": "Currie, et al, Margaret A.",
+   "kind": "R/W Agree",
+   "inst_date": "2 15 68",
+   "file_date": "3 29 68",
+   "file_time": "",
+   "book": "112",
+   "page": "45",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "The Public",
+   "grantor": "Cutler, et al, Est. J. J. Dec'd",
+   "kind": "Affid. of Heirship",
+   "inst_date": "8 28 68",
+   "file_date": "9 3 68",
+   "file_time": "",
+   "book": "115",
+   "page": "214",
+   "remarks": "See Record"
+  },
+  {
+   "grantee": "Edwards Sepulveda",
+   "grantor": "Cuellar, Estella",
+   "kind": "W.D.",
+   "inst_date": "8 27 68",
+   "file_date": "9 23 68",
+   "file_time": "",
+   "book": "115",
+   "page": "346",
+   "remarks": "Lot 5, Blk A, East addit., Stanton"
+  }
+ ],
+ "notes": "Page number 59. Heading: Direct General Index to Deeds - Martin County, Texas. Grantor surnames starting Cu-/Cur-. Rest of page blank.",
+ "usage": {
+  "model": "claude-sonnet-5-5",
+  "effort": "low",
+  "input_tokens": 5349,
+  "output_tokens": 1119,
+  "stop_reason": "end_turn",
+  "batch": "msgbatch_01QfjhS1TJi6FWmd8mAMX9Lw"
+ },
+ "read": "2026-10-15 05:53"
+}

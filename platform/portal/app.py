@@ -3303,6 +3303,41 @@ def archive_report(request: Request, county: str):
                             "paged_files_unknown_count": "files whose page count is not known yet; while any remain no complete-coverage claim is made"}}
 
 
+ARCHIVE_VERDICTS = ("correct", "wrong", "unsure")
+
+
+@app.get("/api/archive/{county}/doc/{doc_id}/reviews")
+def archive_doc_reviews(request: Request, county: str, doc_id: str):
+    """People's checks of this instrument's extracted values, oldest first (the last for a value is its standing verdict)."""
+    u = current(request)
+    c = _arch_county(county)
+    return {"reviews": [dict(r) for r in q("select id, target, value_as_read, verdict, corrected, note, by_email, at from archive_reviews "
+                                           "where workspace_id=? and county=? and doc_id=? order by id", (u["workspace_id"], c, doc_id))]}
+
+
+@app.post("/api/archive/{county}/doc/{doc_id}/reviews")
+async def archive_doc_review_add(request: Request, county: str, doc_id: str):
+    u = current(request); require(u, "admin", "analyst")
+    c = _arch_county(county); d = await body(request)
+    target = str(d.get("target") or "")[:60]; verdict = str(d.get("verdict") or "")
+    if not re.fullmatch(r"(field|clause):\d+|boundary|land:[A-Za-z0-9_.-]+|page:[A-Za-z0-9_#.-]+", target) or verdict not in ARCHIVE_VERDICTS:
+        raise HTTPException(400, "target is field:<n>, clause:<n>, boundary, land:<apn> or page:<id>; verdict is correct, wrong or unsure")
+    x("insert into archive_reviews (workspace_id, county, doc_id, target, value_as_read, verdict, corrected, note, by_user, by_email, at) values (?,?,?,?,?,?,?,?,?,?,?)",
+      (u["workspace_id"], c, doc_id, target, str(d.get("value_as_read") or "")[:2000], verdict, (str(d["corrected"])[:2000] if d.get("corrected") else None),
+       (str(d["note"])[:2000] if d.get("note") else None), u["id"], u.get("email"), now()))
+    return {"ok": True}
+
+
+@app.get("/api/archive/{county}/reviews.jsonl")
+def archive_reviews_export(request: Request, county: str):
+    """Every review in the workspace, for the accuracy report (lgs_verify.py --reviews)."""
+    u = current(request); require(u, "admin", "analyst")
+    c = _arch_county(county)
+    rows = q("select doc_id, target, value_as_read, verdict, corrected, note, by_email, at from archive_reviews where workspace_id=? and county=? order by id",
+             (u["workspace_id"], c))
+    return Response("".join(json.dumps({**dict(r), "review_kind": "human"}) + "\n" for r in rows), media_type="application/x-ndjson")
+
+
 @app.get("/api/archive/{county}/page/{page_id}.png")
 def archive_page_png(request: Request, county: str, page_id: str):
     current(request)

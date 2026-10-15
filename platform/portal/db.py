@@ -99,6 +99,10 @@ create table if not exists webhook_deliveries (id integer primary key, webhook_i
 create index if not exists idx_deliveries_hook on webhook_deliveries (webhook_id, id);
 create table if not exists records_notes (workspace_id integer not null, county text not null, apn text not null, inst_id text not null, note text,
     by_user integer, at real, primary key (workspace_id, county, apn, inst_id));   -- a runsheet row's notes: the workspace's own, never the record's
+create table if not exists archive_reviews (id integer primary key, workspace_id integer not null, county text not null, doc_id text not null,
+    target text not null, value_as_read text, verdict text not null, corrected text, note text, by_user integer, by_email text, at real);
+    -- a person's check of one machine-extracted value: appended, never overwritten, so every correction keeps its history
+create index if not exists idx_archive_reviews_doc on archive_reviews (county, doc_id);
 create table if not exists records_searches (id integer primary key, workspace_id integer not null, user_id integer, name text not null, params_json text not null, created real);
 create table if not exists copy_requests (id integer primary key, workspace_id integer not null, county text not null, apn text not null, items_json text not null,
     pages integer, fee_estimate real, status text default 'draft', created_by integer, created real);   -- a list of copies to ask a clerk for: a draft until a person sends it

@@ -33,7 +33,7 @@ from concurrent.futures import ProcessPoolExecutor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-PIPELINE = "pages-1"
+PIPELINE = "pages-2"                                            # pages-2: the ruled-table retry
 DPI = 300
 SERIES_ORDER = ["Official Public Records", "OGL Records", "Deed Records", "Deed Trust", "Mechanics Lein", "Federal Tax Lein", "State Tax Lein",
                 "Abstract of Judgement", "ACL", "Plats Vol 1-5", "Field Notes", "District Court Minutes", "Probate Minutes", "Index Books",
@@ -254,6 +254,27 @@ def text_layer(path: str, pos: int) -> dict | None:
     return {"lines": lines, "w": w, "h": h, "words": sum(len(l[5].split()) for l in lines)}
 
 
+def erase_rules(g, min_run: int = 100):
+    """The page with its long horizontal and vertical rules turned white, or None when it has few (not a table
+    or ruled form). A rule is a dark run of a third of an inch or more at 300 dpi."""
+    import numpy as np
+    from PIL import Image
+    from scipy import ndimage
+    a = np.asarray(g); dark = a < 128
+    h = np.asarray(ndimage.binary_opening(dark, structure=np.ones((1, min_run), bool)), dtype=bool)
+    v = np.asarray(ndimage.binary_opening(dark, structure=np.ones((min_run, 1), bool)), dtype=bool)
+    rows = int((h.sum(axis=1) > min_run).sum()); cols = int((v.sum(axis=0) > min_run).sum())
+    if rows < 8 or cols < 6:
+        return None
+    mask = np.asarray(ndimage.binary_dilation(np.logical_or(h, v), iterations=1), dtype=bool)
+    b = a.copy(); b[mask] = 255
+    return Image.fromarray(b)
+
+
+def confident_words(rd: dict) -> int:
+    return sum(len(l[5].split()) for l in rd.get("lines") or [] if l[4] >= 60)
+
+
 def process_page(args: tuple) -> dict:
     path, fmt, pos, imgs, page_id = args[:5]
     t0 = time.time()
@@ -293,6 +314,13 @@ def process_page(args: tuple) -> dict:
                 rd2 = tesseract(png, os.path.join(tmp, "o"))
                 if rd2["mean_conf"] > rd["mean_conf"] + 5:
                     rd, rot = rd2, r; g = g2
+        first = classify(rd, rec["ink"])
+        if first == "partial" or (first == "handwriting_unreadable" and rd["mean_conf"] >= 45):
+            ge = erase_rules(g)                                                   # a table or ruled form: its rules break the lines of text
+            if ge is not None:
+                ge.save(png); rd3 = tesseract(png, os.path.join(tmp, "o"))
+                if confident_words(rd3) > 1.2 * confident_words(rd) + 5:
+                    rd = rd3; rec["method"] = "ruling lines erased before reading (a table or ruled form)"
         rec.update({"rotated": rot, "words": rd["words"], "mean_conf": rd["mean_conf"], "low_conf_share": rd["low_conf_share"],
                     "lines": rd["lines"], "ocr_w": g.width, "ocr_h": g.height})
         rec["status"] = classify(rd, rec["ink"])
@@ -500,6 +528,54 @@ def status(county: str) -> dict:
     return {"pipeline": PIPELINE, "built": time.strftime("%Y-%m-%d %H:%M"), "by_series": {k: dict(v) for k, v in sorted(by.items())}, "total": dict(tot)}
 
 
+def reread(county: str, drive, statuses: tuple = ("partial",), limit: int = 500, workers: int = 4) -> dict:
+    """Read again, with the current pipeline, pages an older pipeline left in the given states: each page is
+    taken out of its volume on the share by byte range (no whole-volume download), read, and its record
+    replaced in the result file; the reading it replaces is kept on it as "supersedes"."""
+    from lgs_drive import API
+    from lgs_manifest import RemoteFile
+    from lgs_pageimg import PagePDF
+    man = {r["source_id"]: r for r in manifest(county)}
+    drive_id = drive.root()["parentReference"]["driveId"]
+    todo = []
+    for root, _, files in os.walk(out_dir(county)):
+        for f in sorted(files):
+            if f.endswith(".jsonl.gz"):
+                path = os.path.join(root, f)
+                with gzip.open(path, "rt") as fh:
+                    for line in fh:
+                        r = json.loads(line)
+                        if r.get("status") in statuses and r.get("pipeline") != PIPELINE and man.get(f.split(".")[0], {}).get("format") == "pdf":
+                            todo.append((path, r))
+    todo = todo[:limit]; done: dict = collections.defaultdict(dict); tally = collections.Counter()
+    work = os.path.join(work_dir(), "reread"); os.makedirs(work, exist_ok=True)
+    jobs = []
+    for path, r in todo:
+        sid, n = r["page_id"].split("#p"); rec = man[sid]
+        url = lambda rec=rec: drive._get(f"{API}/drives/{drive_id}/items/{rec['drive_id']}")["@content.downloadUrl"]
+        one = os.path.join(work, f"{sid}_{n}.pdf")
+        try:
+            open(one, "wb").write(PagePDF(RemoteFile(url, rec["bytes"])).one_page_pdf(int(n)))
+        except Exception as e:                                                    # noqa: BLE001 - left as it was
+            tally["could not be taken out of its volume"] += 1; print(r["page_id"], type(e).__name__, e, flush=True); continue
+        jobs.append((path, r, one))
+    with ProcessPoolExecutor(max_workers=workers) as ex:
+        outs = ex.map(process_page, [(one, "pdf", 1, pdf_image_list(one).get(1), r["page_id"]) for _, r, one in jobs], chunksize=1)
+        for (path, r, one), new in zip(jobs, outs):
+            os.remove(one)
+            new["pos"] = r["pos"]
+            if r.get("printed_label") and not new.get("printed_label"):
+                new["printed_label"] = r["printed_label"]
+            new["supersedes"] = {k: r.get(k) for k in ("pipeline", "processed", "status", "words", "mean_conf")}
+            done[path][r["page_id"]] = new
+            tally[f"{r['status']} -> {new['status']}"] += 1
+    for path, repl in done.items():
+        with gzip.open(path, "rt") as fh:
+            rows = [json.loads(l) for l in fh]
+        write_result(path, [repl.get(x["page_id"], x) for x in rows])
+    return dict(tally)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--county", required=True); ap.add_argument("--link", default=os.environ.get("ACRE_LGS_LINK"))
@@ -508,12 +584,16 @@ def main() -> None:
     ap.add_argument("--workers", type=int, default=4); ap.add_argument("--hours", type=float, default=1.8)
     ap.add_argument("--keep", action="store_true", help="keep the cached source copies after reading")
     ap.add_argument("--max-files", type=int)
+    ap.add_argument("--reread", type=int, metavar="N", help="read again up to N partial pages an older pipeline left")
     a = ap.parse_args()
     if a.status:
         s = status(a.county); os.makedirs(out_dir(a.county), exist_ok=True)
         json.dump(s, open(os.path.join(out_dir(a.county), "_status.json"), "w"), indent=1); print(json.dumps(s["total"], indent=1)); return
+    if a.reread:
+        from lgs_drive import Drive
+        print(json.dumps(reread(a.county, Drive(a.link, a.county), limit=a.reread, workers=a.workers), indent=1)); return
     if not a.run:
-        ap.error("--run or --status")
+        ap.error("--run, --status or --reread")
     from lgs_drive import Drive
     drive = Drive(a.link, a.county)
     q = queue(a.county, a.only)

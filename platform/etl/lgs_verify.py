@@ -119,7 +119,15 @@ def run(county: str) -> dict:
 
 def main() -> None:
     ap = argparse.ArgumentParser(); ap.add_argument("--county", required=True)
-    r = run(ap.parse_args().county)
+    ap.add_argument("--reviews", help="a reviews.jsonl exported from the portal (/api/archive/<county>/reviews.jsonl): kept as human_reviews.jsonl")
+    a = ap.parse_args()
+    if a.reviews:
+        vdir = os.path.join(ROOT, "data", "records", a.county.lower(), "verification"); os.makedirs(vdir, exist_ok=True)
+        rows = [json.loads(l) for l in open(a.reviews) if l.strip()]
+        with open(os.path.join(vdir, "human_reviews.jsonl"), "w") as fh:
+            for x in rows:
+                fh.write(json.dumps({**x, "review_kind": "human"}) + "\n")
+    r = run(a.county)
     print(json.dumps(r["summary"], indent=1)); print(json.dumps(r["human_reviews"]))
     for p in r["pages"]:
         print(p["page_id"], p.get("machine_status"), p.get("word_recall"), p.get("wer"), p.get("cer"), [f["found"] for f in p.get("fields", [])])

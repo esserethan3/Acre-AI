@@ -100,6 +100,14 @@ try:
     check("its page count, read when it was processed, joins the manifest", O.manifest("Q")[0]["pages"] == 1)
     O.ROOT = old_root
 
+    # ---- a ruled table: its rules are erased before it is read again, a plain page is left alone
+    from PIL import Image, ImageDraw
+    tab = Image.new("L", (2400, 1800), 255); dr = ImageDraw.Draw(tab)
+    for y in range(100, 1700, 80): dr.line([(100, y), (2300, y)], fill=0, width=3)
+    for x in range(100, 2400, 300): dr.line([(x, 100), (x, 1660)], fill=0, width=3)
+    check("a ruled table's rules are found and erased", O.erase_rules(tab) is not None and int((__import__("numpy").asarray(O.erase_rules(tab)) < 128).sum()) < 2000)
+    check("a typed page without rules is not taken for a table", O.erase_rules(page_image("WARRANTY DEED\nThat I, John Smith").convert("L")) is None)
+
     # ---- instrument boundaries
     def pg(pid, lines, status="transcribed"):
         return {"page_id": pid, "status": status, "lines": [[0, i * 40, 500, 30, 90, t] for i, t in enumerate(lines)]}

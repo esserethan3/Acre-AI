@@ -337,6 +337,10 @@ def manifest(county: str) -> list[dict]:
         if not r.get("format"):
             r["format"] = EXT_FORMAT.get(str(r.get("ext", "")).lower())
             if r["format"]: r["format_from"] = "file name (not counted yet)"
+        if r.get("pages") is None and r["format"] and os.path.exists(result_path(county, r)):   # read whole, its count since lost
+            with gzip.open(result_path(county, r), "rt") as fh:
+                r["pages"] = sum(1 for _ in fh)
+            r["counted_at_processing"] = True; r.pop("page_error", None)
     return rows
 
 
@@ -356,13 +360,19 @@ def known_hashes(county: str) -> dict:
 
 
 def queue(county: str, only: list[str] | None = None) -> list[dict]:
-    rows = [r for r in manifest(county) if r.get("format") in ("pdf", "tiff", "jpeg", "png") and r.get("pages")]
-    rows += [{**r, "format": "tiff"} for r in manifest(county)                  # the small per-page TIFFs: counted when read
-             if r.get("pages") is None and str(r.get("page_error", "")).startswith("deferred")]
+    man = manifest(county)
+    # a file whose pages the manifest has not counted yet is counted when it is downloaded to be read
+    rows = [r for r in man if r.get("format") in ("pdf", "tiff", "jpeg", "png") and not str(r.get("page_error", "")).startswith("deferred")]
+    # the small per-page TIFFs wait until every PDF of their series is read, so that where a TIFF repeats a PDF page
+    # the PDF's reading is the one kept and the TIFF page is recorded as its duplicate
+    waiting = {r["series"] for r in man if r.get("format") == "pdf" and not os.path.exists(result_path(county, r))}
+    rows += [{**r, "format": "tiff"} for r in man
+             if r.get("pages") is None and str(r.get("page_error", "")).startswith("deferred") and r["series"] not in waiting]
     if only:
         rows = [r for r in rows if r["path"] in only]
     rank = {s: i for i, s in enumerate(SERIES_ORDER)}
-    rows.sort(key=lambda r: (rank.get(r["series"], 99), r["format"] != "pdf", r["path"]))
+    started = {f.split(".")[0] for f in os.listdir(work_dir()) if f.endswith(".partial.jsonl")} if os.path.isdir(work_dir()) else set()
+    rows.sort(key=lambda r: (r["source_id"] not in started, rank.get(r["series"], 99), r["format"] != "pdf", r["path"]))   # files begun, first
     return [r for r in rows if not os.path.exists(result_path(county, r))]
 
 
@@ -380,11 +390,17 @@ def process_file(county: str, rec: dict, drive, workers: int, known, keep: bool,
     """known is the HashStore (or a dict, in tests)."""
     os.makedirs(work_dir(), exist_ok=True)
     dest = result_path(county, rec)
-    if rec.get("dup_of") and rec.get("pages"):
+    if rec.get("dup_of"):
         canon = next((r for r in manifest(county) if r["source_id"] == rec["dup_of"]), None)
         if canon and os.path.exists(result_path(county, canon)):
+            with gzip.open(result_path(county, canon), "rt") as fh:
+                n_canon = sum(1 for _ in fh)                                # the same bytes: the same pages
             lines = [{"page_id": f"{rec['source_id']}#p{n}", "pos": n, "status": "duplicate", "duplicate_of": f"{canon['source_id']}#p{n}",
-                      "pipeline": PIPELINE, "why": "the same file (size and drive checksum) as " + canon["path"]} for n in range(1, rec["pages"] + 1)]
+                      "pipeline": PIPELINE, "why": "the same file (size and drive checksum) as " + canon["path"]} for n in range(1, n_canon + 1)]
+            if rec.get("pages") is None:
+                with open(counted_path(county), "a") as cf:
+                    cf.write(json.dumps({"source_id": rec["source_id"], "pages": n_canon, "format": rec["format"], "counted": time.strftime("%Y-%m-%dT%H:%M:%S"),
+                                         "how": "the same file as " + canon["source_id"]}) + "\n")
             write_result(dest, lines); return "duplicate file"
     need = (rec["bytes"] or 0) / 1e9 + 1.5
     if free_gb(work_dir()) < need:
@@ -402,15 +418,22 @@ def process_file(county: str, rec: dict, drive, workers: int, known, keep: bool,
             except json.JSONDecodeError:
                 pass                                                 # a torn last line from an interruption: that page is read again
     fmt = rec["format"]
-    if rec.get("pages") is None:                                    # a deferred per-page TIFF: its page count is read now and kept
-        from lgs_manifest import tiff_pages
-        with open(local, "rb") as tf:
-            rec["pages"] = tiff_pages(tf)["pages"]
+    if rec.get("pages") is None:                                    # not counted by the manifest: counted now, from the downloaded copy, and kept
+        if fmt == "pdf":
+            info = subprocess.run(["pdfinfo", local], capture_output=True, text=True, timeout=300).stdout
+            m = re.search(r"^Pages:\s+(\d+)", info, re.M); rec["pages"] = int(m.group(1)) if m else None; how = "pdfinfo on the downloaded file"
+        elif fmt == "tiff":
+            from lgs_manifest import tiff_pages
+            with open(local, "rb") as tf:
+                rec["pages"] = tiff_pages(tf)["pages"]
+            how = "image directories in the downloaded file"
+        else:
+            rec["pages"] = 1; how = "a single image"
         if not rec["pages"]:
-            raise RuntimeError(f"no TIFF pages readable in {rec['path']}")
+            raise RuntimeError(f"no pages readable in {rec['path']}")
         with open(counted_path(county), "a") as cf:
-            cf.write(json.dumps({"source_id": rec["source_id"], "pages": rec["pages"], "format": "tiff", "counted": time.strftime("%Y-%m-%dT%H:%M:%S"),
-                                 "how": "frames in the downloaded file"}) + "\n")
+            cf.write(json.dumps({"source_id": rec["source_id"], "pages": rec["pages"], "format": fmt, "counted": time.strftime("%Y-%m-%dT%H:%M:%S"),
+                                 "how": how}) + "\n")
     imgs = pdf_image_list(local) if fmt == "pdf" else {}
     todo = [n for n in range(1, rec["pages"] + 1) if n not in done or done[n].get("status") == "failed" and done[n].get("tries", 1) < 3]
     with open(partial, "a") as fh, ProcessPoolExecutor(max_workers=workers) as ex:
